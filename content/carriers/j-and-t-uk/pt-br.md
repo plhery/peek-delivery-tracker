@@ -3,7 +3,7 @@ title: Rastreamento J&T Express UK: códigos JTUK e status
 description: Rastreie encomendas da J&T Express UK no Reino Unido: formato JTUK de 16 caracteres, status explicados, taxas de importação, atrasos e suporte.
 slug: rastreamento-jt-express-uk
 published: 2026-11-24
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 A J&T Express UK realiza entregas de encomendas no Reino Unido. Se uma loja despachou seu pedido com a J&T, o código começa por `JTUK`: cole-o na caixa acima ou consulte no rastreador da própria J&T em www.jtexpress.uk/tracking. Quem fornece o número é a loja, no e-mail de envio ou na página do pedido. Se houver problema com o pedido, comece pela loja; o atendimento da J&T Express UK responde pelo +44 (0)333 888 0016 e por support@jtexpress.uk.
@@ -101,7 +101,7 @@ O entregador não conseguiu concluir a entrega porque faltava algum dado ou houv
 
 ### Por que meu código J&T não é encontrado?
 
-Confira se começa por `JTUK` seguido de 12 dígitos: códigos de outras redes da J&T, como `JTDE` na Alemanha, não são do Reino Unido. Se estiver certo, a J&T pode ainda não ter recebido o pacote ("Aguardando J&T Express UK"); se após dois dias continuar sem registro, o Peek pede para conferir o código, trocar a transportadora ou excluir. Persistindo por vários dias, fale com a loja.
+Confira se começa por `JTUK` seguido de 12 dígitos: códigos de outras redes da J&T, como `JTDE` na Alemanha, não são do Reino Unido. Se estiver certo, a J&T pode ainda não ter recebido o pacote ("Aguardando J&T Express UK"); se após dois dias continuar sem registro, o Peek avisa e acrescenta que uma encomenda do exterior pode levar dias para aparecer. Persistindo por vários dias, fale com a loja.
 
 ### Como entrar em contato com a J&T Express UK?
 

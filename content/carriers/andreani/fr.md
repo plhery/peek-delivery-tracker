@@ -3,7 +3,7 @@ title: Suivi Andreani : numéros de colis et statuts en Argentine
 description: Suivre un colis Andreani en Argentine : format des numéros à 15 chiffres, sens des statuts en espagnol et démarches si le suivi n’avance plus.
 slug: suivi-andreani
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Andreani est un transporteur de colis en Argentine. Le catalogue de Peek le répertorie en Argentine et au Brésil, aussi sous les noms Correo Andreani et Grupo Logístico Andreani. Si tu as commandé en ligne, la boutique peut expédier ton colis avec Andreani : le numéro de suivi se trouve dans son e-mail d’expédition ou sur ta page de commande. Colle le numéro, ou un lien de suivi andreani.com, dans la case ci-dessus. Le suivi d’Andreani est sur andreani.com ; Peek interroge ce suivi et cette page explique chaque étape en français.
@@ -61,7 +61,7 @@ Peek n’a pas pu lire le site web d’Andreani : cette page ne donne donc ni d�
 
 **Seulement `Pendiente de ingreso`.** L’expéditeur a créé l’envoi mais n’a pas encore remis le colis à Andreani. Peek affiche « Étiquette créée ». Demande à la boutique si la commande a bien été expédiée.
 
-**Aucun résultat.** Il se peut que le suivi d’Andreani ne connaisse pas encore le numéro. Classé sous Andreani, le colis affiche « En attente de Andreani » et Peek continue d’interroger le transporteur. Si Andreani ne connaît toujours pas le numéro après deux jours, Peek te demande de le vérifier, de choisir un autre transporteur ou de supprimer le colis : vérifie-le auprès de la boutique. Voir [pourquoi un suivi ne se met plus à jour](guide:tracking-not-updating).
+**Aucun résultat.** Il se peut que le suivi d’Andreani ne connaisse pas encore le numéro. Classé sous Andreani, le colis affiche « En attente de Andreani » et Peek continue d’interroger le transporteur. Si Andreani ne connaît toujours pas le numéro après deux jours, Peek l’indique et précise qu’un colis venu de l’étranger peut mettre plusieurs jours à apparaître : vérifie le numéro auprès de la boutique. Voir [pourquoi un suivi ne se met plus à jour](guide:tracking-not-updating).
 
 **Silencieux depuis plusieurs jours.** Quand la ligne la plus récente a quatre jours ou plus et que le colis reste sur « Étiquette créée », « Pris en charge » ou « En transit », Peek le signale avec le jour de cette ligne : « Aucune mise à jour depuis … ». Les colis restent souvent sans nouvelle le week-end. Si rien ne change, contacte la boutique.
 
@@ -83,7 +83,7 @@ Pour une commande en ligne, contacte d’abord la boutique : c’est elle qui a 
 
 Un numéro à 15 chiffres ne suffit pas à [Peek](/) pour savoir qu’il appartient à Andreani. Colle-le tout de même : Peek suit plus de 5 500 transporteurs.
 
-**Un numéro commençant par `36000`, `31000` ou `30000`.** Peek interroge à la fois Andreani et BRT (des services de suivi seulement si aucun des deux ne connaît le numéro) et affiche « Vérification des services de suivi… » pendant la recherche. Si Andreani connaît le colis, la ligne sous le numéro nomme Andreani et affiche « a ce colis », puis Peek le classe chez Andreani. Sinon, elle indique « pas encore trouvé · Peek continue de vérifier ». Ajoute-le quand même : la carte affiche « Probablement Andreani » et « En attente du premier scan de Andreani », et Peek continue d’interroger Andreani toutes les 6 heures après les premières heures si le colis est dans l’app iPhone ou Android, ou dans ton compte. Pour une recherche sans compte, Peek vérifie durant les 6 premières heures, puis lorsque tu ouvres le lien (au plus toutes les 6 heures, puis au plus une fois par jour après deux jours) et, si les notifications sont activées, une fois par jour jusqu’à 30 jours après la recherche. Après une semaine sans résultat, il propose de vérifier le numéro auprès de l’expéditeur ou de choisir un autre transporteur.
+**Un numéro commençant par `36000`, `31000` ou `30000`.** Peek interroge à la fois Andreani et BRT (des services de suivi seulement si aucun des deux ne connaît le numéro) et affiche « Vérification des services de suivi… » pendant la recherche. Si Andreani connaît le colis, la ligne sous le numéro nomme Andreani et affiche « a ce colis », puis Peek le classe chez Andreani. Sinon, elle indique « pas encore trouvé · Peek continue de vérifier ». Ajoute-le quand même : la page du colis demande « Sais-tu qui le livre ? », avec Andreani en premier, et Peek continue d’interroger Andreani toutes les 6 heures après les premières heures si le colis est dans l’app iPhone ou Android, ou dans ton compte. Pour une recherche sans compte, Peek vérifie durant les 6 premières heures, puis lorsque tu ouvres le lien (au plus toutes les 6 heures, puis au plus une fois par jour après deux jours) et, si les notifications sont activées, une fois par jour jusqu’à 30 jours après la recherche. Après une semaine sans résultat, il propose de vérifier le numéro auprès de l’expéditeur.
 
 **Un lien andreani.com.** Colle le lien de suivi contenant `/envio/`. Peek affiche aussitôt Andreani (« Transporteur détecté ») et suit le numéro extrait du lien, y compris une référence avec des lettres.
 

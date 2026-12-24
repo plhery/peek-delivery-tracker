@@ -3,7 +3,7 @@ title: Śledzenie FAR International: numery, statusy i kontakt
 description: Śledź paczkę FAR International (泛远国际) z Chin: format numeru FAR…YQ, znaczenie statusów, kto doręcza przesyłkę, cło w UE i dane kontaktowe.
 slug: sledzenie-far-international
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-25
 ---
 
 FAR International (泛远国际, FAR International Logistics) to firma logistyki transgranicznej z Hangzhou w Chinach, założona w 2004 roku. Sklepy internetowe i platformy zlecają jej wysyłki za granicę: FAR odbiera i sprawdza paczki w Chinach, a jej partnerzy odpowiadają za transport międzynarodowy, odprawę celną oraz przekazanie przesyłki lokalnemu przewoźnikowi w twoim kraju. Numer sprawdzisz na [angielskiej stronie Track and Trace FAR](https://www.far800.com/en/logistics) lub wklejając go w pole powyżej. Numer podaje sklep w szczegółach wysyłki zamówienia.
@@ -94,7 +94,7 @@ Peek czyta bezpośrednio śledzenie FAR: status, każdy wpis z miejscem i godzin
 
 Gdy FAR zwróci numer ostatniej mili, Peek odpytuje odpowiedniego przewoźnika: pocztę kraju, z którego sprawdzasz, dla numeru pocztowego (dwie litery, dziewięć cyfr, dwie litery), np. [Correos](carrier:correos-spain) w Hiszpanii, lub jedynego przewoźnika wynikającego z formatu. Gdy ten przewoźnik pokaże skan co najmniej tak nowy jak ostatni wpis FAR, Peek przejmuje śledzenie tam z zachowaniem historii FAR i pokazuje doręczyciela (np. „Doręcza: Correos”). Bez takiego przewoźnika zostaje przy FAR.
 
-Gdy masz przesyłkę otwartą w Peeku — albo w dniu doręczenia z włączonymi powiadomieniami — Peek odpytuje FAR bezpośrednio nawet co 10 minut, a od 6:00 czasu lokalnego w dniu wyjścia do doręczenia nawet co 2 minuty, dopóki odpowiada własne śledzenie FAR (przez same usługi śledzenia co godzinę, co 3 godziny po dniu bez nowości i do co 15 minut tego dnia); w pozostałym czasie oraz po dwóch dniach bez zmian (12 godzin, gdy paczka ma status „Zarejestrowana” albo „Przyjęta przez przewoźnika”) sprawdza co godzinę, a po siedmiu dniach bez nowości na etapie „Zarejestrowana” — co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Powiadomienia ustawisz na „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. Peek nie kontaktuje się w twoim imieniu z FAR ani ze sprzedawcą.
+Gdy masz przesyłkę otwartą w Peeku — albo w dniu doręczenia z włączonymi powiadomieniami — Peek odpytuje FAR bezpośrednio nawet co 10 minut, a od 6:00 czasu lokalnego w dniu wyjścia do doręczenia nawet co 2 minuty, dopóki odpowiada własne śledzenie FAR (przez same usługi śledzenia co godzinę, co 3 godziny po dniu bez nowości i do co 15 minut tego dnia); w pozostałym czasie oraz po dwóch dniach bez zmian (12 godzin, gdy paczka ma status „Zarejestrowana” albo „Przyjęta przez przewoźnika”) sprawdza co godzinę, a po siedmiu dniach bez nowości na etapie „Zarejestrowana” — co 6 godzin. W dniu doręczenia po kilku godzinach bez nowości Peek sprawdza rzadziej. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Powiadomienia ustawisz na „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. Peek nie kontaktuje się w twoim imieniu z FAR ani ze sprzedawcą.
 
 ## Pytania o śledzenie FAR International
 

@@ -3,7 +3,7 @@ title: Suivi CityMail : numéros, statuts et livraison en Suède
 description: Suivre un colis CityMail en Suède : format du numéro BCM, sens des statuts en suédois, délais de livraison, points relais, casiers et contact.
 slug: suivi-citymail
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 CityMail est une entreprise suédoise qui livre des colis et du courrier. Fondée en 1991, elle compte 1 200 employés, 104 bureaux locaux et quatre terminaux. Les boutiques en ligne l’utilisent pour leurs colis, et les entreprises pour les lettres, imprimés publicitaires et magazines. Suis un colis sur la [page de suivi CityMail](https://www.citymail.se/spara-paket/) (*Spåra paket*), grâce au lien envoyé par SMS par CityMail, ou colle le numéro dans la case ci-dessus. Le numéro de suivi figure dans le SMS ou l’e-mail envoyé par CityMail au sujet du colis.
@@ -77,7 +77,7 @@ Peek ne peut contacter ni CityMail ni la boutique à ta place. Sur citymail.se :
 - **Un numéro `BCM`.** Colle-le dans [Peek](/) : Peek nomme aussitôt CityMail avec « Transporteur détecté ». Espaces, tirets et minuscules ne posent aucun problème.
 - **Un lien vers le suivi CityMail.** Un lien `tracking.citymail.se` contenant `?search=` et ta référence identifie aussi CityMail immédiatement, quelle que soit la référence.
 - **Une autre référence.** Peek ne reconnaît pas CityMail à ce format et ne l’interroge pas automatiquement. Colle-la tout de même : Peek suit plus de 5 500 transporteurs. Appuie ensuite sur « Changer » et choisis CityMail, même si Peek affiche « Vérification des services de suivi… » pour d’autres transporteurs ou en a nommé un autre. Sur un colis déjà ajouté, utilise « Changer de transporteur ». Pour CityMail, Peek accepte de 8 à 35 lettres et chiffres comportant au moins un chiffre ; sinon, il indique que CityMail « n’émet pas de numéros comme celui-ci ».
-- **Pas encore listé.** Tant que CityMail ne connaît pas la référence, le colis affiche « En attente de CityMail » et Peek continue de vérifier. Après deux jours, Peek te demande de vérifier le numéro, de choisir un autre transporteur ou de supprimer le colis.
+- **Pas encore listé.** Tant que CityMail ne connaît pas la référence, le colis affiche « En attente de CityMail » et Peek continue de vérifier. Après deux jours, Peek l’indique et précise qu’un colis venu de l’étranger peut mettre plusieurs jours à apparaître.
 
 **Ce que montre Peek.** Le statut et chaque scan avec son heure et son lieu, dans les mots suédois de CityMail. Comme CityMail n’indique pas de fuseau horaire, Peek lit ses heures en heure de Suède. La réservation et l’annonce s’affichent en « Étiquette créée ». L’arrivée au terminal et le trajet vers le point relais apparaissent en « En transit » : aucun libellé CityMail dans Peek ne correspond à « En livraison ». `Paketet har levererats till ombud` s’affiche en « Prêt à être retiré » avec le nom du point relais. Les libellés de remise montrent « Livré ». L’échec de livraison montre « Tentative de livraison », avec les mots de CityMail sous « Ce que dit CityMail ». Le retour affiche « Renvoyé à l’expéditeur ».
 

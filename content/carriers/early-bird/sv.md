@@ -3,7 +3,7 @@ title: Early Bird spårning — nattleverans, paketskåp och hjälp
 description: Spåra Early Bird-paket i Sverige: 20-siffriga kollinummer, leverans 01:00–07:00, iBoxen-paketskåp i 5 dagar, överlämning till PostNord/DSV och kontakt.
 slug: early-bird-sparning
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-25
 ---
 
 **Early Bird** är ett svenskt paketföretag som ägs av Sveriges ledande mediehus och levererar e-handelspaket med tidningsbuden — nattetid eller tidigt på morgonen direkt till din postlåda eller ytterdörr i nästan hela Sverige ([earlybird.se](https://earlybird.se/)). Du kan spåra paketet på [Early Bird Spåra och hjälp](https://earlybird.se/spara-och-hjalp), via länken i sms eller mejl från Early Bird, eller genom att klistra in kollinumret i fältet ovan.
@@ -62,7 +62,7 @@ Enligt [Early Birds vanliga frågor](https://earlybird.se/vanliga-fragor):
 
 ## Spåra Early Bird med Peek
 
-- **Ett 20-siffrigt Early Bird-nummer.** Klistra in det i [Peek](/). Eftersom PostNords nummer ser likadana ut visar Peek "Checking tracking services…" och frågar Early Bird först, tillsammans med PostNord och andra transportörer som numret passar. När Early Bird känner till det säger Peek "Early Bird has this parcel." Om ingen transportör känner till det ännu utser Peek Early Bird som trolig transportör: paketet visar "Probably Early Bird" och "Waiting for Early Bird’s first scan", och Peek fortsätter fråga. För att lägga det under Early Bird trycker du på "Change" innan du spårar och väljer Early Bird under "Fits this number", eller använder "Change carrier" senare.
+- **Ett 20-siffrigt Early Bird-nummer.** Klistra in det i [Peek](/). Eftersom PostNords nummer ser likadana ut visar Peek "Checking tracking services…" och frågar Early Bird först, tillsammans med PostNord och andra transportörer som numret passar. När Early Bird känner till det säger Peek "Early Bird has this parcel." Om ingen transportör känner till det ännu frågar paketets sida "Do you know who delivers it?" med Early Bird som första alternativ, och Peek fortsätter kontrollera. För att lägga det under Early Bird trycker du på "Change" innan du spårar och väljer Early Bird under "Fits this number", eller använder "Change carrier" senare.
 - **En länk till Early Birds spårning.** En earlybird.se-länk till `spara-och-hjalp`, `en/track-and-help` eller `tracking` med `id=`, eller en track.earlybird.se-länk med `a=`, utser Early Bird direkt, vilket nummer det än gäller.
 - **En annan referens.** Klistra in den ändå: Peek följer över 5 500 transportörer. För att spåra den hos Early Bird trycker du på "Change" och söker efter Early Bird, eller använder "Change carrier" senare. För Early Bird tar Peek 8 till 30 bokstäver och siffror, och ett 20-siffrigt nummer som börjar med `00` behöver en giltig kontrollsiffra. Annars säger Peek att Early Bird "doesn’t issue numbers like this one".
 - **Inte listat ännu.** Ett paket under Early Bird visar "Waiting for Early Bird" tills Early Bird listar det, och Peek fortsätter fråga. Om Early Bird säger att numret är fel visar Peek "Check the tracking number".

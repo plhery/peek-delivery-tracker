@@ -3,7 +3,7 @@ title: Morning Global 物流查询：BR…MG单号、状态与客服联系
 description: 查询香港 Morning Global（MG）发出的跨境包裹：BR…MG 单号格式、各节点含义、欧美末端派送与欧盟处理费说明，以及全球客服联络方式。
 slug: morning-global-mg-wuliu-chaxun
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Morning Global（简称 MG）成立于 1987 年，是香港快递集团 Morning Express Group 旗下的国际物流板块。公司为跨境电商卖家和购物平台提供出境包裹运输服务，在香港及中国内地多地设有办事处，包裹抵达目的国后通常交由当地合作伙伴完成末端投递。你可以在 Morning Global 网站的 [Trace & Track 英文查询页](https://www.morninglobal.com/trace-track/)输入卖家提供的单号，或直接粘贴到上方查询框中。
@@ -67,7 +67,7 @@ Morning Global 追踪页面在 `Shipment Journey` 下方按条列出物流记录
 
 Morning Global 的签约方是委托发货的商家。遇到包裹延误、丢失、破损或退回，请先联系网店或下单平台处理。
 
-**暂未查到记录。** 若单号符合 `BR…MG` 结构但尚无结果，Peek 会标记可能为 Morning Global 并等待首次扫描；如果该单号同时满足邮政校验码规则，Peek 会同时询问 Morning Global 与 Chronopost 并以实际认领者为准。若持续一周仍无任何更新，请联系商家核对单号。
+**暂未查到记录。** 若单号符合 `BR…MG` 结构但尚无结果，包裹页会询问“你知道是哪家快递公司在运送吗？”，Morning Global 排在第一位，Peek 会持续查询；如果该单号同时满足邮政校验码规则，Peek 会同时询问 Morning Global 与 Chronopost 并以实际认领者为准。若持续一周仍无任何更新，请联系商家核对单号。
 
 **停在 `Order Created`。** 表示商家仅完成了线上下单，尚未把实物交给 Morning Global，请向商家询问实际交货日期。
 

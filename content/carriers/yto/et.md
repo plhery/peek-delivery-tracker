@@ -3,7 +3,7 @@ title: YTO Express jälgimine: YT numbrid, staatused ja kontakt
 description: Jälgi YTO Express (圆通) pakki: millised on YT ja YTG numbrid, mida tähendavad hiinakeelsed skannid, kus pakid Hiinas ootavad ja kontakt.
 slug: yto-express-paki-jalgimine
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 YTO Express (圆通速递, Yuantong) on 2000. aastal Shanghais asutatud Hiina ekspressveoettevõte, millel on üle 5 000 harukontori kogu Hiinas. YTO number kuulub sageli Hiina-sisesele pakile: tellimusele Taobaost, Pinduoduost või Douyinist — platvormidelt, mida YTO teenindab — teel edasisaatja lattu või tuttava aadressile. Jälgi seda [YTO jälgimislehel](https://www.yto.net.cn/ytoExpress/waybill/search), mis on ainult hiina keeles, või ülalolevas kastis. YTO välismaateenust juhib YTO International, millel on oma jälgimine aadressil [ytoglobal.com](https://www.ytoglobal.com/service).
@@ -96,7 +96,7 @@ Peek loeb YTO enda jälgimist Hiinas, mitte YTO Internationali oma. See näitab 
 
 YTO ei anna eeldatavat kohaletoimetamise kuupäeva. Peek jätab välja väljastusaadressid: need on YTO enda jälgijas. YTO vastab igale kehtiva kujuga numbrile, nii et skannide puudumine ei tõesta veel viga: Peek kontrollib edasi. Kui YTO alla lisatud pakil pole ka kahe päeva pärast YTO-s kirjet ja miski muu pole selle kohta vastanud, annab Peek sellest teada ja lisab, et välismaalt saadetud pakk võib ilmuda alles mõne päeva pärast. Peeki kontol kontrollitakse numbrit seejärel uuesti ainult 3 ja 7 päeva pärast lisamist ning pärast 14 päeva enam mitte, kui just pakki ei värskendata või selle linki ei avata.
 
-Kuni hoiad pakki lahti või selle tarnepäeval sisselülitatud teavitustega, kontrollib see kuni iga 10 minuti järel või iga 2 minuti järel alates kella 6.00 Hiina aja järgi päeval, mil YTO skannib paki kohaletoimetamisel olevaks, senikaua kui YTO enda jälgija vastab (ainult jälgimisteenuste kaudu kord tunnis, pärast vaikset päeva iga 3 tunni järel ja sel päeval kuni iga 15 minuti järel); muul ajal kord tunnis. Pärast kaht päeva ilma uue skannita (12 tundi, kui see näitab „Received by carrier“) kontrollib see kord tunnis ja pärast seitset uudisteta päeva staatuses „Label created“ iga 6 tunni järel. Kui paki teavitused on välja lülitatud ja keegi pole viimase tunni jooksul Peeki ega paki linki avanud, kontrollib Peek seda iga 6 tunni järel, ka siis, kui pakk on juba kulleri käes. See saab sind teavitada valikutega „Every scan“, „Important steps“ või „Delivery only“. Sinu eest YTO ega müüjaga ühendust võtta see ei saa.
+Kuni hoiad pakki lahti või selle tarnepäeval sisselülitatud teavitustega, kontrollib see kuni iga 10 minuti järel või iga 2 minuti järel alates kella 6.00 Hiina aja järgi päeval, mil YTO skannib paki kohaletoimetamisel olevaks, senikaua kui YTO enda jälgija vastab (ainult jälgimisteenuste kaudu kord tunnis, pärast vaikset päeva iga 3 tunni järel ja sel päeval kuni iga 15 minuti järel); muul ajal kord tunnis. Tarnepäeval kontrollib Peek pärast mõnda uudisteta tundi harvemini. Pärast kaht päeva ilma uue skannita (12 tundi, kui see näitab „Received by carrier“) kontrollib see kord tunnis ja pärast seitset uudisteta päeva staatuses „Label created“ iga 6 tunni järel. Kui paki teavitused on välja lülitatud ja keegi pole viimase tunni jooksul Peeki ega paki linki avanud, kontrollib Peek seda iga 6 tunni järel, ka siis, kui pakk on juba kulleri käes. See saab sind teavitada valikutega „Every scan“, „Important steps“ või „Delivery only“. Sinu eest YTO ega müüjaga ühendust võtta see ei saa.
 
 ## Küsimused YTO Express jälgimise kohta
 
@@ -110,7 +110,7 @@ Allkirjaga vastu võetud: kuller andis paki üle ja registreeris selle (`PDA正�
 
 ### Miks mu YTO number ei näita jälgimist?
 
-YTO ei ole pakki veel skanninud, number on vale või saateleht on vanem, kui YTO seda otsitavana hoiab: kolm kuni kuus kuud, ütleb privaatsuspoliitika. Kontrolli numbrit müüjalt või kleebi see Peeki, mis kontrollib edasi ja palub sul juhul, kui YTO-l ka kahe päeva pärast selle kohta kirjet pole, numbrit kontrollida, valida teine vedaja või pakk kustutada.
+YTO ei ole pakki veel skanninud, number on vale või saateleht on vanem, kui YTO seda otsitavana hoiab: kolm kuni kuus kuud, ütleb privaatsuspoliitika. Kontrolli numbrit müüjalt või kleebi see Peeki, mis kontrollib edasi ning, kui YTO-l ka kahe päeva pärast selle kohta kirjet pole, annab sellest teada ja lisab, et välismaalt saadetud pakk võib ilmuda alles mõne päeva pärast.
 
 ### Kas YTO Express tarnib väljaspool Hiinat?
 

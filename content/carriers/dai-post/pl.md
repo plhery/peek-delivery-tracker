@@ -3,7 +3,7 @@ title: Śledzenie DAI Post: numery, statusy i pomoc w dostawie
 description: Śledź paczkę DAI Post (Parcel Right) w Australii, Nowej Zelandii i Singapurze: formaty numerów, znaczenie statusów, dostawa bez podpisu, odbiór i kontakt.
 slug: sledzenie-dai-post
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 DAI Post to australijska firma kurierska dla sklepów internetowych założona w Melbourne w 2000 roku. Przewozi paczki ze Stanów Zjednoczonych, Wielkiej Brytanii, Europy i Azji do odbiorców w Australii, Nowej Zelandii i Singapurze. Jej własna dostawa ostatniej mili nazywa się Parcel Right. Paczkę sprawdzisz na [stronie śledzenia DAI Post](https://daipost.com/track) lub wklejając numer w pole powyżej. Numer znajdziesz w potwierdzeniu zamówienia ze sklepu; jeśli go nie masz, zapytaj sklep.
@@ -91,14 +91,14 @@ Ani strona kontaktowa, ani strona pomocy nie podają telefonu ani godzin pracy: 
 
 [Peek](/) śledzi paczkę DAI Post po samym numerze: bez konta i bez kodu pocztowego.
 
-- **Numer `NZC`.** Jeśli Peek wskaże New Zealand Couriers, wybierz „Zmień”, a potem DAI Post. Jeśli dwa dni po pierwszej odpowiedzi DAI Post nadal nie zna numeru, Peek poprosi cię o jego sprawdzenie, wybór innego przewoźnika albo usunięcie paczki.
-- **20-cyfrowy numer zaczynający się od `0039358094`.** Wklej go mimo to: Peek obsługuje ponad 5 500 przewoźników. Podczas sprawdzania zobaczysz „Sprawdzanie usług śledzenia…”, a DAI Post należy do pierwszych pytanych. Jeśli ma paczkę, Peek ją wskaże; jeśli jeszcze nie, paczka pokaże „Oczekiwanie na pierwszy skan przewoźnika DAI Post”, a karta „Prawdopodobnie DAI Post”; po tygodniu Peek zasugeruje sprawdzenie numeru u nadawcy. Aby wybrać DAI Post ręcznie, kliknij „Zmień”: widnieje w „Pasują do numeru”.
+- **Numer `NZC`.** Jeśli Peek wskaże New Zealand Couriers, wybierz „Zmień”, a potem DAI Post. Jeśli dwa dni po pierwszej odpowiedzi DAI Post nadal nie zna numeru, Peek o tym poinformuje i doda, że przesyłka z zagranicy może pojawić się dopiero po kilku dniach.
+- **20-cyfrowy numer zaczynający się od `0039358094`.** Wklej go mimo to: Peek obsługuje ponad 5 500 przewoźników. Podczas sprawdzania zobaczysz „Sprawdzanie usług śledzenia…”, a DAI Post należy do pierwszych pytanych. Jeśli ma paczkę, Peek ją wskaże; jeśli jeszcze nie, jej strona zapyta „Wiesz, kto dostarcza przesyłkę?”, z DAI Post na pierwszym miejscu; po tygodniu Peek zasugeruje sprawdzenie numeru u nadawcy. Aby wybrać DAI Post ręcznie, kliknij „Zmień”: widnieje w „Pasują do numeru”.
 - **Każdy inny numer.** Wklej go mimo to, kliknij „Zmień” i wybierz DAI Post (wyszukaj DAI Post lub Parcel Right). Na już dodanej paczce użyj „Zmień przewoźnika”.
 - **Link.** Wklej link śledzenia z daipost.com, parcelright.com.au albo parcelrig.ht: Peek wyodrębni numer i od razu wskaże DAI Post.
 
 Peek wyświetla status, każdy wpis w brzmieniu DAI Post, miejscowość i kraj każdego skanu, przewidywaną datę dostawy (gdy DAI Post ją podaje) oraz godzinę doręczenia. Nie pokazuje punktu odbioru, nazwy usługi, wagi ani potwierdzenia doręczenia. „Otwórz stronę przewoźnika DAI Post” otwiera numer w oficjalnym śledzeniu. W kodzie Peek część paczek [Asendia](carrier:asendia) oraz część paczek [ePost Global](carrier:epost-global) do Nowej Zelandii trafia do DAI Post, więc ich śledzenie zawiera jego skany.
 
-Gdy paczka jest otwarta w Peek albo w dniu doręczenia przy włączonych powiadomieniach, Peek sprawdza ją nawet co 10 minut, a co 2 minuty od 6:00 czasu lokalnego w dniu, gdy DAI Post zeskanuje ją w doręczeniu, dopóki odpowiada własny tracker DAI Post (wyłącznie przez serwisy śledzenia co godzinę, co 3 godziny po dniu bez nowości i do co 15 minut w tym dniu). Po dwóch dniach bez zmian (12 godzinach przy „Zarejestrowana” lub „Przyjęta przez przewoźnika”) sprawdza co godzinę, a po siedmiu dniach bez zmian przy „Zarejestrowana” co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Powiadomienia mogą obejmować „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. Peek nie może skontaktować się za ciebie z DAI Post ani ze sklepem.
+Gdy paczka jest otwarta w Peek albo w dniu doręczenia przy włączonych powiadomieniach, Peek sprawdza ją nawet co 10 minut, a co 2 minuty od 6:00 czasu lokalnego w dniu, gdy DAI Post zeskanuje ją w doręczeniu, dopóki odpowiada własny tracker DAI Post (wyłącznie przez serwisy śledzenia co godzinę, co 3 godziny po dniu bez nowości i do co 15 minut w tym dniu). W dniu doręczenia po kilku godzinach bez nowości Peek sprawdza rzadziej. Po dwóch dniach bez zmian (12 godzinach przy „Zarejestrowana” lub „Przyjęta przez przewoźnika”) sprawdza co godzinę, a po siedmiu dniach bez zmian przy „Zarejestrowana” co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Powiadomienia mogą obejmować „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. Peek nie może skontaktować się za ciebie z DAI Post ani ze sklepem.
 
 ## Pytania o śledzenie DAI Post
 

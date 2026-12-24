@@ -3,7 +3,7 @@ title: Sledování SPX Express Brazílie: objednávky Shopee a stavy
 description: Sledujte zásilku SPX Express (Shopee Xpress) v Brazílii: čísla BR, portugalské stavy, 3 pokusy o doručení, Agência Shopee a vrácení peněz.
 slug: spx-express-brazil-sledovani-zasilek
 published: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-25
 ---
 
 SPX Express (Shopee Xpress) je vlastní logistická síť Shopee v Brazílii, která doručuje objednávky Entrega Padrão až ke dveřím (až 3 pokusy) nebo na výdejní místo Agência Shopee (uloženo 7 pracovních dnů). Sledujte své sledovací číslo `BR` v aplikaci Shopee („Eu“ > „Minhas Compras“ > „Status de Envio“), na webu spx.com.br nebo vložením do pole výše.
@@ -103,7 +103,7 @@ Peek čte stejné sledování jako spx.com.br a zobrazuje stav, vlastní řádky
 
 Dokud SPX číslo ještě nezná, Peek zobrazuje „Waiting for SPX Express Brazil“ a dál kontroluje. Pokud ho SPX nezná ani po dvou dnech a nic jiného na něj neodpovědělo, Peek na to upozorní a dodá, že se zásilka ze zahraničí může objevit až po několika dnech. V účtu Peek se pak číslo znovu ověří jen 3 a 7 dní po přidání a po 14 dnech už ne, pokud zásilku nikdo neobnoví ani neotevře její odkaz. Pokud je zásilka stále na cestě a 4 dny nepřibyde nový sken, Peek zobrazí „Get help from SPX Express Brazil“, což otevře stránku s provozní dobou zákaznického servisu Shopee.
 
-Dokud máte zásilku otevřenou nebo v den jejího doručení se zapnutými oznámeními, Peek kontroluje až každých 10 minut, nebo každé 2 minuty od 6:00 místního času v den, kdy SPX naskenuje zásilku do rozvozu, dokud odpovídá vlastní sledování SPX; jinak každou hodinu. Pouze přes sledovací služby každou hodinu, každé 3 hodiny po klidném dni a až každých 15 minut v ten den, dokud ji máte otevřenou nebo máte zapnutá oznámení. Po dvou dnech bez zpráv (12 hodin, dokud zásilka stále ukazuje „Label created“ nebo „Received by carrier“) Peek kontroluje každou hodinu, a každých 6 hodin po sedmi dnech bez novinek ve stavu „Label created“. Když má balík vypnutá oznámení a nikdo za poslední hodinu neotevřel Peek ani odkaz balíku, Peek ho kontroluje každých 6 hodin, i když je balík v rozvozu. Může vás upozorňovat v režimech „Every scan“, „Important steps“ nebo „Delivery only“. Nemůže za vás kontaktovat SPX ani Shopee.
+Dokud máte zásilku otevřenou nebo v den jejího doručení se zapnutými oznámeními, Peek kontroluje až každých 10 minut, nebo každé 2 minuty od 6:00 místního času v den, kdy SPX naskenuje zásilku do rozvozu, dokud odpovídá vlastní sledování SPX; jinak každou hodinu. V den doručení Peek po několika hodinách bez zpráv kontroluje méně často. Pouze přes sledovací služby každou hodinu, každé 3 hodiny po klidném dni a až každých 15 minut v ten den, dokud ji máte otevřenou nebo máte zapnutá oznámení. Po dvou dnech bez zpráv (12 hodin, dokud zásilka stále ukazuje „Label created“ nebo „Received by carrier“) Peek kontroluje každou hodinu, a každých 6 hodin po sedmi dnech bez novinek ve stavu „Label created“. Když má balík vypnutá oznámení a nikdo za poslední hodinu neotevřel Peek ani odkaz balíku, Peek ho kontroluje každých 6 hodin, i když je balík v rozvozu. Může vás upozorňovat v režimech „Every scan“, „Important steps“ nebo „Delivery only“. Nemůže za vás kontaktovat SPX ani Shopee.
 
 ## Otázky ke sledování SPX Express Brazil
 

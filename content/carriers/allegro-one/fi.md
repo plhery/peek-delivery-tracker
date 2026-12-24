@@ -3,7 +3,7 @@ title: Allegro One seuranta: One Box, One Punkt ja One Kurier
 description: Seuraa Allegro One -pakettia (One Box, One Punkt, One Kurier): A0/AD0-numerot, tilojen merkitykset, 2 päivän noutoajat, viiveet ja reklamaatiot.
 slug: allegro-one-paketin-seuranta
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 Allegro One on Allegron jakeluverkosto Puolassa — Allegro One Box -pakettiautomaatit, Allegro One Punkt -noutopisteet ja Allegro One Kurier -kotiinkuljetus — jota hoidetaan Allegro Deliveryn alla rinnan DPD:n, DHL:n ja ORLEN Paczkan kanssa. Seuraa `A0`-, `AD0`- tai `AD`-pakettiasi kohdassa "Moje przesyłki" osoitteessa allegro.pl, Allegro-sovelluksessa tai liittämällä numero yllä olevaan kenttään; alla ovat englanninkielisten tilojen merkitykset, 2 päivän noutoajat ja reklamaatiosäännöt.
@@ -86,7 +86,7 @@ Allegro hoitaa asiakaspalvelun Allegro Delivery -paketeille, Allegro One mukaan 
 
 Se lukee Allegron seurannan englanniksi tai puolaksi, jos käytät Peekiä puolaksi, ja näyttää sanamuodot kirjoitetussa muodossaan historian ja toimitusajan kanssa. Allegro ei anna paikkoja, joten kartalle ei voi merkitä mitään, eikä noutopisteen nimeä, arvioitua toimituspäivää, painoa tai lähettäjää.
 
-Kun pidät pakettia auki tai sen toimituspäivänä ilmoitusten ollessa päällä, se tarkistaa enintään 10 minuutin välein tai 2 minuutin välein klo 6.00 paikallista aikaa alkaen sinä päivänä, jona Allegro One skannaa paketin jakeluun, kun Allegro Onen oma seuranta vastaa (pelkkien seurantapalvelujen kautta tunnin välein, hiljaisen vuorokauden jälkeen 3 tunnin välein ja tuona päivänä enintään 15 minuutin välein); muutoin tunnin välein. Se voi ilmoittaa sinulle jokaisesta skannauksesta, vain tärkeistä vaiheista tai vain toimituspäivänä. Kahden uutisettoman päivän jälkeen (12 tunnin jälkeen, kun paketti näyttää yhä "Label created" tai "Received by carrier") Peek tarkistaa tunnin välein, ja 6 tunnin välein seitsemän päivän jälkeen ilman uutisia tilassa "Label created". Kun paketin ilmoitukset ovat pois päältä eikä kukaan ole avannut Peekiä tai paketin linkkiä viimeisen tunnin aikana, Peek tarkistaa sen 6 tunnin välein, myös silloin kun paketti on jakelussa.
+Kun pidät pakettia auki tai sen toimituspäivänä ilmoitusten ollessa päällä, se tarkistaa enintään 10 minuutin välein tai 2 minuutin välein klo 6.00 paikallista aikaa alkaen sinä päivänä, jona Allegro One skannaa paketin jakeluun, kun Allegro Onen oma seuranta vastaa (pelkkien seurantapalvelujen kautta tunnin välein, hiljaisen vuorokauden jälkeen 3 tunnin välein ja tuona päivänä enintään 15 minuutin välein); muutoin tunnin välein. Kun toimituspäivänä on kulunut muutama tunti ilman uutisia, Peek tarkistaa harvemmin. Se voi ilmoittaa sinulle jokaisesta skannauksesta, vain tärkeistä vaiheista tai vain toimituspäivänä. Kahden uutisettoman päivän jälkeen (12 tunnin jälkeen, kun paketti näyttää yhä "Label created" tai "Received by carrier") Peek tarkistaa tunnin välein, ja 6 tunnin välein seitsemän päivän jälkeen ilman uutisia tilassa "Label created". Kun paketin ilmoitukset ovat pois päältä eikä kukaan ole avannut Peekiä tai paketin linkkiä viimeisen tunnin aikana, Peek tarkistaa sen 6 tunnin välein, myös silloin kun paketti on jakelussa.
 
 ## Kysymyksiä Allegro One -seurannasta
 

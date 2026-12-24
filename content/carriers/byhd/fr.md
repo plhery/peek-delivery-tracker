@@ -3,7 +3,7 @@ title: Suivi BYHD : numéros BYHD, statuts et transporteur final
 description: Suis un colis BYHD (博益弘达) depuis Shenzhen : format du numéro BYHD, statuts connus, second numéro du transporteur final et suivi dans Peek.
 slug: suivi-byhd
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 BYHD (博益弘达, Bo Yi Hong Da en pinyin) est le nom court de 深圳市博益弘达物流有限公司, un transitaire basé à Shenzhen, en Chine, qui expédie des colis à l’international pour des vendeurs en ligne. Ses numéros de bordereau sont composés de `BYHD` suivi de neuf chiffres : colle le tien dans le champ ci-dessus, ou saisis-le dans la case 快递查询 (recherche de colis) du site de BYHD, byhd56.com, qui ouvre son outil de suivi. Attends-toi à un historique court chez BYHD et à un second numéro : celui attribué par le transporteur chargé de la livraison finale.
@@ -50,7 +50,7 @@ Le suivi BYHD indique le numéro du transporteur qui livre dans ton pays, mais p
 
 **Bloqué sur `Goods leaving the operation center`.** C’est la dernière étape connue côté BYHD : le silence qui suit ne signifie donc pas que le colis est immobilisé. Suis-le avec le numéro du transporteur final indiqué sur le suivi de BYHD, ou demande-le au vendeur. Voir [suivre un colis venant de Chine](guide:tracking-from-china) et [pourquoi le suivi ne se met plus à jour](guide:tracking-not-updating).
 
-**Rien de trouvé.** Pour un numéro inconnu, le suivi BYHD affiche un résultat portant le numéro sous 参考号 (référence) avec tous les autres champs vides. Peek y lit un numéro inconnu et affiche « En attente de BYHD », continue de vérifier et, deux jours après la première réponse de ce type, te demande de vérifier le numéro, de choisir un autre transporteur ou de supprimer le colis. Compare aussi toi-même le numéro caractère par caractère avec le message du vendeur.
+**Rien de trouvé.** Pour un numéro inconnu, le suivi BYHD affiche un résultat portant le numéro sous 参考号 (référence) avec tous les autres champs vides. Peek y lit un numéro inconnu et affiche « En attente de BYHD », continue de vérifier et, deux jours après la première réponse de ce type, l’indique et précise qu’un colis venu de l’étranger peut mettre plusieurs jours à apparaître. Compare aussi toi-même le numéro caractère par caractère avec le message du vendeur.
 
 **Perdu, endommagé ou retourné.** BYHD ne publie aucune procédure de réclamation et sa page de mentions légales est vide. Comme c’est le vendeur qui a réservé l’expédition chez BYHD, demande au vendeur ou à la place de marché un remboursement ou un renvoi. Voir [colis perdu](guide:lost-parcel), [colis retourné à l’expéditeur](guide:returned-to-sender) et [marqué livré mais pas reçu](guide:delivered-not-received).
 

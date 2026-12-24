@@ -3,7 +3,7 @@ title: YTO Express sledování zásilek: YT čísla, stavy a kontakt
 description: Sledujte balík YTO Express (圆通): jak vypadají čísla YT a YTG, co znamenají čínské skeny, kde zásilky v Číně čekají a jak kontaktovat YTO.
 slug: yto-express-sledovani-zasilek
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 YTO Express (圆通速递, Yuantong) je čínská expresní společnost založená v Šanghaji v roce 2000 s více než 5 000 pobočkami po celé Číně. Číslo YTO často patří zásilce uvnitř Číny: objednávce z Taobao, Pinduoduo nebo Douyin — platforem, které YTO obsluhuje — na cestě do skladu přeposílací služby nebo na adresu známého. Sledujte ji na [sledovací stránce YTO](https://www.yto.net.cn/ytoExpress/waybill/search), která je pouze v čínštině, nebo v poli výše. Zahraniční službu YTO provozuje YTO International, jež má vlastní sledování na [ytoglobal.com](https://www.ytoglobal.com/service).
@@ -96,7 +96,7 @@ Peek čte vlastní sledování YTO v Číně, nikoli sledování YTO Internation
 
 YTO neuvádí předpokládané datum doručení. Peek vynechává adresy výdejních míst: ty má vlastní sledování YTO. YTO odpovídá na každé číslo v platném tvaru, takže chybějící skeny zatím neznamenají chybu: Peek dál kontroluje. Pokud zásilka zařazená pod YTO nemá u YTO žádný záznam ani po dvou dnech a nic jiného na ni neodpovědělo, Peek na to upozorní a dodá, že se zásilka ze zahraničí může objevit až po několika dnech. V účtu Peek se pak číslo znovu ověří jen 3 a 7 dní po přidání a po 14 dnech už ne, pokud zásilku nikdo neobnoví ani neotevře její odkaz.
 
-Dokud máte zásilku otevřenou nebo v den jejího doručení se zapnutými oznámeními, kontroluje až každých 10 minut, nebo každé 2 minuty od 6:00 čínského času v den, kdy YTO zásilku naskenuje jako předanou k doručení, dokud odpovídá vlastní sledování YTO (pouze přes sledovací služby každou hodinu, po dni klidu každé 3 hodiny a v ten den až každých 15 minut); jinak každou hodinu. Po dvou dnech bez nového skenu (po 12 hodinách, pokud ukazuje „Received by carrier“) kontroluje každou hodinu a po sedmi dnech bez novinek ve stavu „Label created“ každých 6 hodin. Když má balík vypnutá oznámení a nikdo za poslední hodinu neotevřel Peek ani odkaz balíku, Peek ho kontroluje každých 6 hodin, i když je balík v rozvozu. Může vás upozorňovat volbami „Every scan“, „Important steps“ nebo „Delivery only“. Nemůže za vás kontaktovat YTO ani prodejce.
+Dokud máte zásilku otevřenou nebo v den jejího doručení se zapnutými oznámeními, kontroluje až každých 10 minut, nebo každé 2 minuty od 6:00 čínského času v den, kdy YTO zásilku naskenuje jako předanou k doručení, dokud odpovídá vlastní sledování YTO (pouze přes sledovací služby každou hodinu, po dni klidu každé 3 hodiny a v ten den až každých 15 minut); jinak každou hodinu. V den doručení Peek po několika hodinách bez zpráv kontroluje méně často. Po dvou dnech bez nového skenu (po 12 hodinách, pokud ukazuje „Received by carrier“) kontroluje každou hodinu a po sedmi dnech bez novinek ve stavu „Label created“ každých 6 hodin. Když má balík vypnutá oznámení a nikdo za poslední hodinu neotevřel Peek ani odkaz balíku, Peek ho kontroluje každých 6 hodin, i když je balík v rozvozu. Může vás upozorňovat volbami „Every scan“, „Important steps“ nebo „Delivery only“. Nemůže za vás kontaktovat YTO ani prodejce.
 
 ## Otázky o sledování YTO Express
 
@@ -110,7 +110,7 @@ Podepsáno při převzetí: kurýr balík předal a zaznamenal to (`PDA正常签
 
 ### Proč moje číslo YTO nezobrazuje žádné sledování?
 
-YTO balík ještě nenaskenovalo, číslo je chybné nebo je nákladní list starší, než jak dlouho ho YTO udržuje vyhledatelný: tři až šest měsíců, uvádějí zásady ochrany soukromí. Ověřte číslo u prodejce nebo ho vložte do Peeku, který dál kontroluje a pokud o něm YTO ani po dvou dnech nemá záznam, vyzve vás ke kontrole čísla, výběru jiného dopravce nebo smazání balíku.
+YTO balík ještě nenaskenovalo, číslo je chybné nebo je nákladní list starší, než jak dlouho ho YTO udržuje vyhledatelný: tři až šest měsíců, uvádějí zásady ochrany soukromí. Ověřte číslo u prodejce nebo ho vložte do Peeku, který dál kontroluje a pokud o něm YTO ani po dvou dnech nemá záznam, upozorní na to a dodá, že se balík ze zahraničí může objevit až po několika dnech.
 
 ### Doručuje YTO Express mimo Čínu?
 

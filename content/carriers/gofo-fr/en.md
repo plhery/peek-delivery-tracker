@@ -3,7 +3,7 @@ title: GOFO France tracking: GFFR numbers, statuses and help
 description: Track a GOFO parcel in France: what GFFR and CIFR numbers look like, what GOFO's French statuses mean, and who to ask when a parcel is late or lost.
 slug: gofo-france-tracking
 published: 2026-10-11
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 GOFO France is the French network of GOFO, a parcel carrier with networks in several countries, and it delivers parcels within France. Peek's carrier list also knows it as CIRRO Parcel France. Its tracking numbers start with `GFFR` or `CIFR`: track one on [GOFO's French tracking page](https://www.gofo.com/fr/tracking-results/), or paste it in the box above. No number yet? See [how to find a tracking number](guide:find-tracking-number).
@@ -72,7 +72,7 @@ Contact GOFO about the delivery itself: proof of delivery, a new attempt, the ad
 
 ## Tracking a GOFO France parcel with Peek
 
-[Peek](/) recognises `GFFR` (13 digits, or 14 digits passing its check digit) and `CIFR` (13 or 14 digits) numbers straight away. You can also paste a tracking link from GOFO's French tracking page on `gofo.com` or `gofoexpress.fr`. A `PK` reference works too: Peek asks GOFO France about it and names GOFO France once GOFO finds it; while GOFO doesn't know it yet, the parcel shows "Probably GOFO France" and "Waiting for GOFO France’s first scan", keeps its regular pace for 30 days on a parcel in a Peek account, and after a week without a scan Peek shows "GOFO France still doesn’t list it after a week. Check the number with the sender, or choose another carrier."
+[Peek](/) recognises `GFFR` (13 digits, or 14 digits passing its check digit) and `CIFR` (13 or 14 digits) numbers straight away. You can also paste a tracking link from GOFO's French tracking page on `gofo.com` or `gofoexpress.fr`. A `PK` reference works too: Peek asks GOFO France about it and names GOFO France once GOFO finds it; while GOFO doesn't know it yet, the parcel's page asks "Do you know who delivers it?", with GOFO first. Peek keeps its regular pace for 30 days on a parcel in a Peek account, and after a week the page adds "Still not found after a week: check the number with the sender."
 
 Peek can track `GFFR` or `CIFR` with 13 or 14 digits, or `PK` with 20 digits, at GOFO France; for any other number it says "GOFO France doesn’t issue numbers like this one". While GOFO France's own tracker answers, "Open the GOFO France website" opens the parcel on `gofo.com`.
 

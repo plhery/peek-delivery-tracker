@@ -3,7 +3,7 @@ title: Śledzenie CityMail: numery, statusy i dostawa w Szwecji
 description: Śledź paczkę CityMail w Szwecji: jak wygląda numer BCM, co oznaczają szwedzkie statusy, godziny doręczeń, punkty odbioru, automaty i kontakt.
 slug: sledzenie-citymail
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-25
 ---
 
 CityMail to szwedzka firma doręczająca paczki i listy. Działa od 1991 roku i ma 1 200 pracowników, 104 oddziały lokalne i cztery terminale. Sklepy internetowe wysyłają z nią paczki, a firmy – listy, druki reklamowe i czasopisma. Paczkę sprawdzisz na [stronie śledzenia CityMail](https://www.citymail.se/spara-paket/) (*Spåra paket*), przez link w SMS-ie od CityMail albo wklejając numer w pole powyżej. Numer śledzenia znajduje się w SMS-ie lub e-mailu od CityMail dotyczącym przesyłki.
@@ -77,7 +77,7 @@ Peek nie może skontaktować się za ciebie z CityMail ani ze sklepem. Na cityma
 - **Numer `BCM`.** Wklej go w [Peek](/): Peek od razu rozpoznaje CityMail z dopiskiem „Wykryty przewoźnik”. Spacje, myślniki i małe litery nie przeszkadzają.
 - **Link do śledzenia CityMail.** Link z `tracking.citymail.se` zawierający `?search=` i referencję również natychmiast wskazuje CityMail, niezależnie od formatu referencji.
 - **Inna referencja.** Peek nie rozpozna CityMail po samym kształcie i sam jej nie zapyta. Wklej ją mimo to: Peek obsługuje ponad 5 500 przewoźników. Następnie kliknij „Zmień” i wybierz CityMail, nawet gdy Peek pokazuje „Sprawdzanie usług śledzenia…” albo wskazał inną firmę. Na już dodanej przesyłce użyj „Zmień przewoźnika”. Dla CityMail Peek przyjmuje od 8 do 35 liter i cyfr z co najmniej jedną cyfrą; w przeciwnym razie informuje, że CityMail „nie wydaje takich numerów”.
-- **Jeszcze nie widnieje.** Dopóki CityMail nie zna referencji, paczka pokazuje „Oczekiwanie na przewoźnika CityMail”, a Peek sprawdza dalej. Po dwóch dniach Peek prosi o sprawdzenie numeru, wybór innego przewoźnika lub usunięcie paczki.
+- **Jeszcze nie widnieje.** Dopóki CityMail nie zna referencji, paczka pokazuje „Oczekiwanie na przewoźnika CityMail”, a Peek sprawdza dalej. Jeśli po dwóch dniach nadal jej nie zna, Peek o tym informuje i dodaje, że przesyłka z zagranicy może pojawić się dopiero po kilku dniach.
 
 **Co pokazuje Peek.** Status i każdy skan z czasem i miejscem w szwedzkich słowach CityMail. Ponieważ CityMail nie podaje strefy czasowej, Peek odczytuje godziny według czasu szwedzkiego. Zamówienie i awizacja wyświetlają się jako „Zarejestrowana”. Terminal i droga do punktu odbioru jako „W transporcie”: żaden komunikat CityMail w Peek nie odpowiada „W doręczeniu”. `Paketet har levererats till ombud` pokazuje się jako „Do odbioru” z nazwą punktu, doręczenia jako „Dostarczona”, nieudana dostawa jako „Próba doręczenia” z tekstem CityMail pod „Co mówi CityMail”, a zwrot jako „Odesłana do nadawcy”.
 

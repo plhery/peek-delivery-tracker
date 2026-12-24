@@ -3,7 +3,7 @@ title: SPX Express Brasilien spårning: Shopee-ordrar och statusar
 description: Spåra ett SPX Express (Shopee Xpress)-paket i Brasilien: BR-nummer, portugisiska statusar, 3 leveransförsök, Agência Shopee och återbetalning.
 slug: spx-express-brazil-spara-paket
 published: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-25
 ---
 
 SPX Express (Shopee Xpress) är Shopees eget logistiknätverk i Brasilien som levererar Entrega Padrão-beställningar till din dörr (upp till 3 försök) eller till ett Agência Shopee-ombud (ligger kvar i 7 arbetsdagar). Spåra ditt `BR`-spårningsnummer i Shopee-appen ("Eu" > "Minhas Compras" > "Status de Envio"), på spx.com.br eller genom att klistra in det i fältet ovan.
@@ -103,7 +103,7 @@ Peek läser samma spårning som spx.com.br och visar statusen, SPX:s egna rader 
 
 Så länge SPX inte känner till numret ännu visar Peek "Waiting for SPX Express Brazil" och fortsätter kontrollera. Om SPX fortfarande inte känner till det två dagar senare och inget annat har svarat på det, meddelar Peek detta och tillägger att det kan dröja flera dagar innan ett paket från utlandet dyker upp. På ett Peek-konto kontrolleras numret därefter på nytt bara 3 och 7 dagar efter att det lades till, och efter 14 dagar kontrolleras det inte längre, såvida inte paketet uppdateras manuellt eller dess länk öppnas. Om paketet fortfarande är på väg och det går 4 dagar utan ny skanning visar Peek "Get help from SPX Express Brazil", som öppnar sidan med Shopees kundtjänsttider.
 
-Medan du har paketet öppet, eller på leveransdagen med aviseringar på, kontrollerar Peek upp till var 10:e minut, eller varannan minut från 6:00 lokal tid den dag SPX skannar paketet som ute för leverans, medan SPX:s egen spårning svarar; annars varje timme. Enbart via spårningstjänster: varje timme, var 3:e timme efter en tyst dag och upp till var 15:e minut den dagen medan du har paketet öppet eller aviseringar är på. Efter två dagar utan nyheter (12 timmar medan paketet fortfarande visar "Label created" eller "Received by carrier") kontrollerar Peek varje timme, och var 6:e timme efter sju dagar utan nyheter på "Label created". När paketets aviseringar är avstängda och ingen har öppnat Peek eller paketets länk den senaste timmen, kontrollerar Peek det var 6:e timme, även när det är ute för leverans. Det kan avisera dig med "Every scan", "Important steps" eller "Delivery only". Det kan inte kontakta SPX eller Shopee åt dig.
+Medan du har paketet öppet, eller på leveransdagen med aviseringar på, kontrollerar Peek upp till var 10:e minut, eller varannan minut från 6:00 lokal tid den dag SPX skannar paketet som ute för leverans, medan SPX:s egen spårning svarar; annars varje timme. På leveransdagen kontrollerar Peek mer sällan efter några timmar utan nyheter. Enbart via spårningstjänster: varje timme, var 3:e timme efter en tyst dag och upp till var 15:e minut den dagen medan du har paketet öppet eller aviseringar är på. Efter två dagar utan nyheter (12 timmar medan paketet fortfarande visar "Label created" eller "Received by carrier") kontrollerar Peek varje timme, och var 6:e timme efter sju dagar utan nyheter på "Label created". När paketets aviseringar är avstängda och ingen har öppnat Peek eller paketets länk den senaste timmen, kontrollerar Peek det var 6:e timme, även när det är ute för leverans. Det kan avisera dig med "Every scan", "Important steps" eller "Delivery only". Det kan inte kontakta SPX eller Shopee åt dig.
 
 ## Frågor om SPX Express Brazil-spårning
 

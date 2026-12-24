@@ -3,7 +3,7 @@ title: YTO Express praćenje pošiljke: YT brojevi, statusi i kontakt
 description: Pratite paket YTO Express (圆通): kako izgledaju brojevi YT i YTG, što znače kineski skenovi, gdje paketi čekaju u Kini i kako kontaktirati YTO.
 slug: yto-express-pracenje-posiljke
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 YTO Express (圆通速递, Yuantong) je kineska ekspresna tvrtka osnovana u Šangaju 2000. godine, s više od 5.000 poslovnica diljem Kine. Broj YTO često pripada paketu unutar Kine: narudžbi s platformi Taobao, Pinduoduo ili Douyin, koje YTO opslužuje, na putu prema skladištu posrednika za prosljeđivanje ili adresi poznanika. Pratite ga na [stranici za praćenje YTO-a](https://www.yto.net.cn/ytoExpress/waybill/search), koja je samo na kineskom, ili u polju iznad. Inozemnu uslugu YTO-a vodi YTO International, koji ima vlastito praćenje na [ytoglobal.com](https://www.ytoglobal.com/service).
@@ -96,7 +96,7 @@ Peek čita vlastito praćenje YTO-a u Kini, ne YTO Internationalovo. Prikazuje s
 
 YTO ne daje očekivani datum dostave. Peek izostavlja adrese preuzimanja: njih ima vlastito praćenje YTO-a. YTO odgovara na svaki broj valjanog oblika, pa izostanak skenova još ne dokazuje pogrešku: Peek nastavlja provjeravati. Ako paket spremljen pod YTO ni dva dana kasnije nema zapis kod YTO-a i ništa drugo nije odgovorilo za njega, Peek to javlja i dodaje da se paket iz inozemstva može pojaviti tek za nekoliko dana. Na Peek računu broj se zatim ponovno provjerava samo 3 i 7 dana nakon dodavanja, a nakon 14 dana više ne, osim ako se paket osvježi ili se otvori njegova poveznica.
 
-Dok imate paket otvoren ili na dan njegove dostave s uključenim obavijestima, provjerava do svakih 10 minuta, ili svake 2 minute od 6:00 po kineskom vremenu na dan kad YTO skenira paket kao predan na dostavu, dok odgovara vlastito praćenje YTO-a (samo putem servisa za praćenje svakog sata, svaka 3 sata nakon mirnog dana i do svakih 15 minuta na taj dan); inače svakog sata. Nakon dva dana bez novog skena (12 sati dok prikazuje „Received by carrier“) provjerava svaki sat, a svakih 6 sati nakon sedam dana bez novosti na „Label created“. Kada su obavijesti za paket isključene i nitko u posljednjih sat vremena nije otvorio Peek ni poveznicu paketa, Peek ga provjerava svakih 6 sati, čak i kada je paket na dostavi. Može vas obavještavati uz „Every scan“, „Important steps“ ili „Delivery only“. Ne može umjesto vas kontaktirati YTO ni prodavača.
+Dok imate paket otvoren ili na dan njegove dostave s uključenim obavijestima, provjerava do svakih 10 minuta, ili svake 2 minute od 6:00 po kineskom vremenu na dan kad YTO skenira paket kao predan na dostavu, dok odgovara vlastito praćenje YTO-a (samo putem servisa za praćenje svakog sata, svaka 3 sata nakon mirnog dana i do svakih 15 minuta na taj dan); inače svakog sata. Na dan dostave Peek nakon nekoliko sati bez novosti provjerava rjeđe. Nakon dva dana bez novog skena (12 sati dok prikazuje „Received by carrier“) provjerava svaki sat, a svakih 6 sati nakon sedam dana bez novosti na „Label created“. Kada su obavijesti za paket isključene i nitko u posljednjih sat vremena nije otvorio Peek ni poveznicu paketa, Peek ga provjerava svakih 6 sati, čak i kada je paket na dostavi. Može vas obavještavati uz „Every scan“, „Important steps“ ili „Delivery only“. Ne može umjesto vas kontaktirati YTO ni prodavača.
 
 ## Pitanja o praćenju YTO Express
 
@@ -110,7 +110,7 @@ Potpisano pri preuzimanju: kurir je predao paket i to zabilježio (`PDA正常签
 
 ### Zašto moj YTO broj ne pokazuje praćenje?
 
-YTO još nije skenirao paket, broj je pogrešan ili je tovarni list stariji nego što ga YTO drži pretraživim: tri do šest mjeseci, navode pravila privatnosti. Provjerite broj kod prodavača ili ga zalijepite u Peek, koji nastavlja provjeravati i, ako YTO ni dva dana kasnije nema zapis o njemu, traži da ga provjerite, odaberete drugog prijevoznika ili izbrišete paket.
+YTO još nije skenirao paket, broj je pogrešan ili je tovarni list stariji nego što ga YTO drži pretraživim: tri do šest mjeseci, navode pravila privatnosti. Provjerite broj kod prodavača ili ga zalijepite u Peek, koji nastavlja provjeravati i, ako YTO ni dva dana kasnije nema zapis o njemu, to javlja i dodaje da se paket iz inozemstva može pojaviti tek za nekoliko dana.
 
 ### Dostavlja li YTO Express izvan Kine?
 

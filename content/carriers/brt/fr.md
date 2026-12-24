@@ -3,7 +3,7 @@ title: Suivi colis BRT : numéro, statuts et livraison d’Italie
 description: Suivre un colis BRT venu d’Italie : où trouver le BRTcode, sens des statuts anglais, relais par DPD en France, Belgique et Suisse, retrait et contact.
 slug: brt-suivi
 published: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 BRT est un transporteur express italien qui appartient, comme DPD et [Chronopost](carrier:chronopost), au groupe Geopost. Tu suis un colis depuis le lien reçu par SMS ou e-mail de BRT, sur [brt.it](https://www.brt.it/en/) ou en collant ton numéro ci-dessus. BRT envoie ce numéro – le *BRTcode* – dès qu’il reçoit le colis et que l’expéditeur lui a transmis tes coordonnées.
@@ -95,13 +95,13 @@ Colle le numéro dans [Peek](/). Pour un code `EOB` et la plupart des 15 chiffre
 
 Peek interroge BRT sans navigateur, place les scans sur la carte et montre le poids, en omettant noms, adresses, référence, nombre de colis et volume. Du point relais, il n’affiche que le dernier jour de retrait, quand BRT le donne. Il affiche le jour de livraison prévu que BRT donne pour certains colis ; sinon, sur 14 chiffres, il peut reprendre le créneau estimé de DPD ou de [Chronopost](carrier:chronopost) tant qu’il reste valide. Les heures sont lues sur le fuseau italien – le même qu’en France, Belgique et Suisse – et les scans amenés vers l’Italie par [Chronopost](carrier:chronopost) ou DPD sont rattachés au suivi.
 
-Tant que tu as le colis ouvert, ou le jour de sa livraison avec les notifications activées, Peek contrôle jusqu’à toutes les 10 minutes ; le jour de tournée, jusqu’à toutes les 2 minutes dès 6 h 00 locales (ou 30 minutes avant un créneau DPD ou Chronopost) tant que BRT ou DPD répond en direct (toutes les 5 minutes si la vérification ouvre un navigateur). Sinon, il contrôle toutes les heures, comme après deux jours sans scan ou 12 heures sur « Étiquette créée » ou « Pris en charge », et toutes les 6 heures après sept jours sans nouvelle sur « Étiquette créée ». Via les seuls services de suivi : toutes les heures, toutes les 3 heures après un jour sans scan et jusqu’à toutes les 15 minutes le jour de livraison, tant que tu as le colis ouvert ou les notifications activées. Lorsque les notifications du colis sont désactivées et que personne n'a ouvert Peek ni son lien depuis une heure, Peek le vérifie toutes les 6 heures, même en cours de livraison. Choisis tes alertes entre « Chaque scan », « Étapes importantes » ou « Livraison seulement ».
+Tant que tu as le colis ouvert, ou le jour de sa livraison avec les notifications activées, Peek contrôle jusqu’à toutes les 10 minutes ; le jour de tournée, jusqu’à toutes les 2 minutes dès 6 h 00 locales (ou 30 minutes avant un créneau DPD ou Chronopost) tant que BRT ou DPD répond en direct (toutes les 5 minutes si la vérification ouvre un navigateur). Sinon, il contrôle toutes les heures, comme après deux jours sans scan ou 12 heures sur « Étiquette créée » ou « Pris en charge », et toutes les 6 heures après sept jours sans nouvelle sur « Étiquette créée ». Le jour de la livraison, après quelques heures sans nouvelles, Peek vérifie moins souvent, sauf si un créneau horaire est annoncé. Via les seuls services de suivi : toutes les heures, toutes les 3 heures après un jour sans scan et jusqu’à toutes les 15 minutes le jour de livraison, tant que tu as le colis ouvert ou les notifications activées. Lorsque les notifications du colis sont désactivées et que personne n'a ouvert Peek ni son lien depuis une heure, Peek le vérifie toutes les 6 heures, même en cours de livraison. Choisis tes alertes entre « Chaque scan », « Étapes importantes » ou « Livraison seulement ».
 
 ## Questions fréquentes sur le suivi BRT
 
 ### Où se trouve mon colis BRT en ce moment ?
 
-La dernière ligne te répond : `ARRIVED AT DEPOT` nomme l’agence sous *Filiale*, `FOR DELIVERY` la tournée en cours. Sans scan, Peek affiche « En attente de BRT » (ou « En attente du premier scan de BRT » sur un code `EOB` avant choix du transporteur).
+La dernière ligne te répond : `ARRIVED AT DEPOT` nomme l’agence sous *Filiale*, `FOR DELIVERY` la tournée en cours. Sans scan, Peek affiche « En attente de BRT » (ou, pour un code `EOB` ajouté sans transporteur, demande « Sais-tu qui le livre ? », avec BRT en premier).
 
 ### BRT et DPD, est-ce la même entreprise ?
 

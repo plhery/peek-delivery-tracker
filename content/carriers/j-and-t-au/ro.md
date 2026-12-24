@@ -3,7 +3,7 @@ title: Urmărire J&T Express Australia: numere JTAU și statusuri
 description: Urmărește un colet J&T Express Australia: cum arată un număr JTAU, ce înseamnă fiecare status și ce faci când coletul întârzie sau se pierde.
 slug: jt-express-australia-urmarire-colet
 published: 2026-12-04
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 J&T Express Australia (J&T Express Australia Pty Ltd, Villawood NSW) este filiala australiană a J&T Express, grupul de coletărie din spatele J&T din Asia de Sud-Est și China. Livrează colete în Australia pentru platforme de comerț electronic, mărci și comercianți, inclusiv comenzi din străinătate după ce au trecut de vamă. Dacă magazinul ți-a trimis comanda prin J&T, numărul de urmărire începe cu `JTAU`: lipește-l în câmpul de mai sus sau caută-l în [trackerul propriu J&T](https://www.jtexpress.au/tracking). Magazinul care a expediat comanda are numărul în e-mailul de expediere sau pe pagina comenzii tale.
@@ -102,7 +102,7 @@ Peek arată statusul, fiecare scanare la ora ei exactă și ora livrării. J&T o
 
 Până când J&T scanează coletul, Peek continuă să întrebe și afișează "Waiting for J&T Express Australia" (sau, dacă J&T tot nu cunoaște numărul după două zile, o solicitare de a-l verifica). Când trackerul J&T nu poate fi accesat sau nu cunoaște numărul, Peek întreabă servicii de urmărire și afișează istoricul lor, cu propriile lor cuvinte.
 
-Cât timp coletul este deschis sau în ziua livrării cu notificările pornite, Peek verifică până la fiecare 10 minute și la fiecare 2 minute de la 6:00 ora locală în ziua în care J&T îl scanează ieșit la livrare, cât timp J&T răspunde (doar prin servicii de urmărire: din oră în oră, la fiecare 3 ore după o zi liniștită, până la fiecare 15 minute în ziua respectivă); altfel din oră în oră. După două zile liniștite (12 ore la "Received by carrier"), din oră în oră, și la fiecare 6 ore după șapte zile la "Label created". Când notificările coletului sunt oprite și nimeni nu a deschis Peek sau linkul coletului în ultima oră, Peek îl verifică la fiecare 6 ore, chiar și când coletul este ieșit la livrare. Alerte: "Every scan", "Important steps" sau "Delivery only". Peek nu poate contacta J&T sau magazinul, schimba adresa sau reprograma livrarea.
+Cât timp coletul este deschis sau în ziua livrării cu notificările pornite, Peek verifică până la fiecare 10 minute și la fiecare 2 minute de la 6:00 ora locală în ziua în care J&T îl scanează ieșit la livrare, cât timp J&T răspunde (doar prin servicii de urmărire: din oră în oră, la fiecare 3 ore după o zi liniștită, până la fiecare 15 minute în ziua respectivă); altfel din oră în oră. În ziua livrării, după câteva ore fără noutăți, Peek verifică mai rar. După două zile liniștite (12 ore la "Received by carrier"), din oră în oră, și la fiecare 6 ore după șapte zile la "Label created". Când notificările coletului sunt oprite și nimeni nu a deschis Peek sau linkul coletului în ultima oră, Peek îl verifică la fiecare 6 ore, chiar și când coletul este ieșit la livrare. Alerte: "Every scan", "Important steps" sau "Delivery only". Peek nu poate contacta J&T sau magazinul, schimba adresa sau reprograma livrarea.
 
 ## Întrebări despre urmărirea J&T Express Australia
 
@@ -116,7 +116,7 @@ Vama s-a încheiat. Coletul a venit din străinătate, a trecut de vamă, iar J&
 
 ### De ce nu este găsit numărul meu de urmărire J&T?
 
-Verifică să înceapă cu `JTAU` și să aibă 12 cifre după: numerele altor rețele J&T, cum ar fi `JTUK` în Marea Britanie, nu sunt australiene. Dacă numărul este corect, este posibil ca J&T să nu aibă încă coletul: trackerul său afișează `No tracking records yet`, iar Peek arată "Waiting for J&T Express Australia". Dacă J&T tot nu cunoaște numărul după două zile și nimic altceva nu a răspuns pentru el, Peek îți cere să îl verifici, să alegi alt curier sau să ștergi coletul. Dacă J&T tot nu are nicio înregistrare după câteva zile, întreabă magazinul.
+Verifică să înceapă cu `JTAU` și să aibă 12 cifre după: numerele altor rețele J&T, cum ar fi `JTUK` în Marea Britanie, nu sunt australiene. Dacă numărul este corect, este posibil ca J&T să nu aibă încă coletul: trackerul său afișează `No tracking records yet`, iar Peek arată "Waiting for J&T Express Australia". Dacă J&T tot nu cunoaște numărul după două zile și nimic altceva nu a răspuns pentru el, Peek anunță acest lucru și adaugă că un colet din străinătate poate apărea abia după câteva zile. Dacă J&T tot nu are nicio înregistrare după câteva zile, întreabă magazinul.
 
 ### Cum contactez J&T Express Australia?
 

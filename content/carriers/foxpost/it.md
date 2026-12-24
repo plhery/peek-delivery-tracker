@@ -3,7 +3,7 @@ title: Tracking Foxpost: stati, locker e contatti
 description: Traccia un pacco Foxpost in Ungheria: numero CLFOX, significato degli stati ungheresi, ritiro ai locker, giacenza e contatti.
 slug: tracking-foxpost
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Foxpost è un servizio pacchi ungherese che consegna ai propri locker e a domicilio in tutta l'Ungheria; da gennaio 2026 ha assorbito anche Packeta Hungary. Traccia una spedizione su [foxpost.hu](https://foxpost.hu/csomagkovetes/) oppure incolla il codice nel box qui sopra. Il codice si trova alla fine dell'e-mail inviata da Foxpost alla creazione del pacco e inizia di solito con `CLFOX`.
@@ -74,7 +74,7 @@ Sulle pagine contatti di Foxpost:
 
 ## Tracciare pacchi Foxpost con Peek
 
-[Peek](/) identifica subito Foxpost per un numero `CLFOX`. Per un numero di consegna a domicilio che inizia con `66639` (10–20 cifre), Peek interroga prima Foxpost insieme ad altri corrieri di pari lunghezza e mostra Foxpost appena lo riconosce. Finché Foxpost non lo conosce, Peek mostra «Probabilmente Foxpost» e continua a controllare. Puoi anche scegliere Foxpost con «Cambia» oppure incollare un link foxpost.hu con `code=` (da /csomagkovetes/ o /en/parcel-tracking), che individua Foxpost qualunque sia il codice. Un numero `Z` passa a Packeta.
+[Peek](/) identifica subito Foxpost per un numero `CLFOX`. Per un numero di consegna a domicilio che inizia con `66639` (10–20 cifre), Peek interroga prima Foxpost insieme ad altri corrieri di pari lunghezza e mostra Foxpost appena lo riconosce. Finché Foxpost non lo conosce, la pagina del pacco chiede «Sai chi lo consegna?», con Foxpost per primo, e Peek continua a controllare. Puoi anche scegliere Foxpost con «Cambia» oppure incollare un link foxpost.hu con `code=` (da /csomagkovetes/ o /en/parcel-tracking), che individua Foxpost qualunque sia il codice. Un numero `Z` passa a Packeta.
 
 Peek riporta la cronologia di Foxpost leggendo gli orari in ora di Budapest. Alcune scansioni restano in ungherese. Può mostrare il mittente (di solito il negozio) e il locker verso cui il pacco è diretto o in cui attende, e avvisarti a ogni cambio di stato. Mancano data prevista e peso, e restano esclusi numero d'ordine e dettagli di pagamento.
 

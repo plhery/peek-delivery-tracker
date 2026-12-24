@@ -3,7 +3,7 @@ title: Onlog Express tracking: AA codes, Brazil statuses & help
 description: Track an Onlog Express parcel in Brazil: AA 12-character tracking codes, distribution centre scan meanings, scam fee warnings and São Paulo customer support.
 slug: onlog-express-tracking
 published: 2026-11-23
-updated: 2026-12-18
+updated: 2026-12-25
 ---
 
 **Onlog Express** (*Onlog Franqueadora*) is a Brazilian parcel-delivery and logistics network headquartered in São Paulo with over 20 years of logistics-partnership experience and more than 18 million parcels delivered across Brazil ([onlogexpress.com.br](https://onlogexpress.com.br/)). Connecting e-commerce merchants and businesses to nationwide delivery operators across service tiers ranging from urgent minute-level and same-day dispatch (*Entrega em Minutos*, *Entrega no Dia*) to priority (*Expresso D1*) and economy (*Econômico D2*) alongside fulfillment and international freight, Onlog provides public tracking by object code or CPF/CNPJ at [conecta.log.br/rastreio.php](https://conecta.log.br/rastreio.php). You can check a shipment there or paste your 12-character `AA` tracking code into the box above.
@@ -59,7 +59,7 @@ As read on [onlogexpress.com.br](https://onlogexpress.com.br/) on 18 December 20
 
 ## Track an Onlog Express parcel with Peek
 
-When you enter a 12-character `AA` code (`AA4829173605` or `AA7391846208`, invented) [Peek](/) checks tracking services and then Onlog Express (from France it asks [Colis Privé](carrier:colis-prive) first, from Australia [Aramex Australia](carrier:aramex-au), from New Zealand [Aramex New Zealand](carrier:aramex-nz), and all three when your country isn't set; from anywhere else those three come last). You see "Onlog Express has this parcel." once Onlog confirms it. If none of them knows it yet once Onlog Express has been asked, Peek shows "Probably Onlog Express" and "Waiting for Onlog Express’s first scan", keeps its regular pace for 30 days on a parcel in a Peek account, and after a week without a scan the parcel's page says "Onlog Express still doesn’t list it after a week. Check the number with the sender, or choose another carrier."
+When you enter a 12-character `AA` code (`AA4829173605` or `AA7391846208`, invented) [Peek](/) checks tracking services and then Onlog Express (from France it asks [Colis Privé](carrier:colis-prive) first, from Australia [Aramex Australia](carrier:aramex-au), from New Zealand [Aramex New Zealand](carrier:aramex-nz), and all three when your country isn't set; from anywhere else those three come last). You see "Onlog Express has this parcel." once Onlog confirms it. If none of them knows it yet once Onlog Express has been asked, the parcel's page asks "Do you know who delivers it?", with Onlog Express first. Peek keeps its regular pace for 30 days on a parcel in a Peek account, and after a week the page adds "Still not found after a week: check the number with the sender."
 
 Peek also recognises pasted `onlog.app.br` tracking links carrying an `AA` code straight away. Peek can track only `AA` followed by 10 digits at Onlog Express (searching "ONLOG" or "Onlog Franqueadora" finds it via "Change" too); for any other number it says "Onlog Express doesn’t issue numbers like this one". Once Onlog Express's tracker has answered for a parcel, "Open the Onlog Express website" opens the shipment on `onlog.app.br`; while only a tracking service has answered, the link opens that service's site.
 

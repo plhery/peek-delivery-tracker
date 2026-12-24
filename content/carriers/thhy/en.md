@@ -3,7 +3,7 @@ title: Tianhui Hengyuan (THHY) tracking: AT numbers and scans
 description: Track a Tianhui Hengyuan (天汇恒源, THHY) AT…TH or TH…CN parcel from China: scripted Hualei tracks vs real scans, who delivers and seller help.
 slug: tianhui-hengyuan-tracking
 published: 2026-10-30
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Tianhui Hengyuan (天汇恒源, also written THHY or TH) is a Chinese cross-border forwarder whose waybills are `AT`, ten digits and `TH`, or `TH`, eleven digits and `CN`. Paste your number in the box above to check real scans: Peek knows of no website for the company, and after its own early scans its Hualei tracker appends scripted lines that don't show where your parcel really is.
@@ -66,7 +66,7 @@ Peek found no delivery times from Tianhui Hengyuan, and no rules for delivery at
 
 **The tracker shows your parcel further along than Peek.** Peek holds those lines back: they're the scripted ones (above), or lines written ahead of the time they carry (below). Go by the delivery estimate the shop gave, and ask the seller once it has passed.
 
-**Nothing found.** For a number it doesn't know, Tianhui Hengyuan's tracker shows one result with your number under 参考号 (reference) and every other field empty. Peek shows "Waiting for Tianhui Hengyuan", then, two days after the tracker first said it doesn't know the number, if nothing else answers for it, asks you to check the number, choose another carrier or delete the parcel. So compare the number with the seller's message, character by character.
+**Nothing found.** For a number it doesn't know, Tianhui Hengyuan's tracker shows one result with your number under 参考号 (reference) and every other field empty. Peek shows "Waiting for Tianhui Hengyuan", then, two days after the tracker first said it doesn't know the number, if nothing else answers for it, says so and adds that a parcel from abroad can take days to show up. Compare the number with the seller's message, character by character.
 
 **Delivered, but nothing came.** A delivered scan comes from the company that delivers, not from Tianhui Hengyuan's own lines: ask that company first, then tell the seller. More in [delivered but not received](guide:delivered-not-received).
 

@@ -3,7 +3,7 @@ title: Śledzenie J&T Express UK: numery JTUK i statusy
 description: Śledź paczkę J&T Express UK: jak wygląda numer JTUK, co oznaczają kolejne statusy, cło w Wielkiej Brytanii i co zrobić w razie opóźnienia lub zaginięcia.
 slug: sledzenie-jt-express-uk
 published: 2026-11-21
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 J&T Express UK doręcza przesyłki w Wielkiej Brytanii. Jeśli sklep wysłał zamówienie przez J&T, numer śledzenia zaczyna się od `JTUK`: wklej go w pole powyżej albo sprawdź w śledzeniu J&T na www.jtexpress.uk/tracking. Numer podaje sklep w e-mailu o wysyłce lub na stronie zamówienia. Z problemem z zamówieniem zacznij od sklepu; obsługa klienta J&T Express UK odpowiada pod numerem +44 (0)333 888 0016 i adresem support@jtexpress.uk.
@@ -101,7 +101,7 @@ Kurier nie mógł doręczyć przesyłki, bo brakowało danych albo nie pasowały
 
 ### Dlaczego mój numer śledzenia J&T nie został znaleziony?
 
-Sprawdź, czy zaczyna się od `JTUK` i ma potem 12 cyfr: numery innych sieci J&T, takich jak `JTDE` w Niemczech, nie należą do sieci brytyjskiej. Jeśli numer jest poprawny, J&T może jeszcze nie mieć paczki i Peek pokazuje „Oczekiwanie na przewoźnika J&T Express UK”. Jeśli po dwóch dniach nadal go nie zna, a żadne inne źródło nie odpowiedziało, Peek poprosi o sprawdzenie numeru, wybór innego przewoźnika lub usunięcie paczki. Gdy po kilku dniach nic się nie pojawi, zapytaj sklep.
+Sprawdź, czy zaczyna się od `JTUK` i ma potem 12 cyfr: numery innych sieci J&T, takich jak `JTDE` w Niemczech, nie należą do sieci brytyjskiej. Jeśli numer jest poprawny, J&T może jeszcze nie mieć paczki i Peek pokazuje „Oczekiwanie na przewoźnika J&T Express UK”. Jeśli po dwóch dniach nadal go nie zna, a żadne inne źródło nie odpowiedziało, Peek o tym poinformuje i doda, że przesyłka z zagranicy może pojawić się dopiero po kilku dniach. Gdy po kilku dniach nic się nie pojawi, zapytaj sklep.
 
 ### Jak skontaktować się z J&T Express UK?
 

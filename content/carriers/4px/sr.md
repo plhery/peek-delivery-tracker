@@ -3,7 +3,7 @@ title: 4PX praćenje: brojevi, statusi i kontakt
 description: Pratite 4PX paket iz Kine: kako izgleda 4PX broj, šta znači svaki status, ko dostavlja poslednju milju i kome se obratiti kada praćenje stane.
 slug: 4px-pracenje-posiljke
 published: 2026-12-03
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 4PX (递四方速递, 4PX Express Co., Ltd.) je prekogranična logistička kompanija sa sedištem u Šendženu u Kini, koja šalje pakete u inostranstvo za onlajn prodavce i predaje ih prevozniku u Vašoj zemlji za završnu dostavu. Broj pratite na sopstvenom sajtu kompanije 4PX, [track.4px.com](https://track.4px.com/), ili u polju iznad. Broj dobijate od prodavnice ili platforme na kojoj ste kupovali, u podacima o dostavi Vaše porudžbine.
@@ -76,7 +76,7 @@ Provereno 11. oktobra 2026., sajt za praćenje 4PX navodi jedan kontakt za sve p
 
 Peek čita 4PX na engleskom i prikazuje status, istoriju sa lokacijom svakog skeniranja na mapi, vreme dostave, odredišnu zemlju i lokalnog prevoznika sa njegovim brojem kada je taj prevoznik na Peekovoj listi (na primer USPS). Paket se tada može pratiti tamo čim pokaže noviji napredak. 4PX ne daje očekivani datum dostave ni težinu.
 
-Vremena skeniranja čitaju se u vremenskim zonama kompanije 4PX — skeniranje bez zone po lokalnom satu tog mesta — i prikazuju u vremenskoj zoni Vašeg uređaja. Dok imate paket otvoren, ili na dan dostave sa uključenim obaveštenjima, Peek proverava do svakih 10 minuta, a od 6:00 po lokalnom vremenu na dan kada paket krene u dostavu do svake 2 minute, sve dok odgovara sopstveni sistem 4PX-a; inače svakog sata. Putem servisa za praćenje proverava svakog sata, svaka 3 sata posle mirnog dana i do svakih 15 minuta na dan dostave pod istim uslovom. Kada drugi prevoznik preuzme dostavu, Peek nastavlja ritmom dostavnog prevoznika. Može Vas obaveštavati o svakom skeniranju, samo važnim koracima ili opcijom „Delivery only”. Posle dva dana bez novosti (12 sati dok paket još prikazuje „Label created” ili „Received by carrier”) Peek proverava svakog sata, a svakih 6 sati posle sedam dana bez novosti na „Label created”. Kada su obaveštenja za paket isključena i niko u poslednjih sat vremena nije otvorio Peek ni link paketa, Peek ga proverava na svakih 6 sati, čak i kada je paket na dostavi. Ne može da kontaktira 4PX ni prodavnicu umesto Vas.
+Vremena skeniranja čitaju se u vremenskim zonama kompanije 4PX — skeniranje bez zone po lokalnom satu tog mesta — i prikazuju u vremenskoj zoni Vašeg uređaja. Dok imate paket otvoren, ili na dan dostave sa uključenim obaveštenjima, Peek proverava do svakih 10 minuta, a od 6:00 po lokalnom vremenu na dan kada paket krene u dostavu do svake 2 minute, sve dok odgovara sopstveni sistem 4PX-a; inače svakog sata. Putem servisa za praćenje proverava svakog sata, svaka 3 sata posle mirnog dana i do svakih 15 minuta na dan dostave pod istim uslovom. Na dan dostave Peek posle nekoliko sati bez novosti proverava ređe. Kada drugi prevoznik preuzme dostavu, Peek nastavlja ritmom dostavnog prevoznika. Može Vas obaveštavati o svakom skeniranju, samo važnim koracima ili opcijom „Delivery only”. Posle dva dana bez novosti (12 sati dok paket još prikazuje „Label created” ili „Received by carrier”) Peek proverava svakog sata, a svakih 6 sati posle sedam dana bez novosti na „Label created”. Kada su obaveštenja za paket isključena i niko u poslednjih sat vremena nije otvorio Peek ni link paketa, Peek ga proverava na svakih 6 sati, čak i kada je paket na dostavi. Ne može da kontaktira 4PX ni prodavnicu umesto Vas.
 
 ## Pitanja o praćenju 4PX
 

@@ -3,7 +3,7 @@ title: Sledování BRT: čísla, stavy a nezastižené doručení
 description: Sledujte balík BRT v Itálii či z Itálie: kde najít BRTcode nebo číslo zásilky, anglické stavy BRT, nezastižené doručení, boxy a kontakty.
 slug: brt-sledovani-zasilek
 published: 2026-10-10
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 BRT je italský expresní kurýr patřící do skupiny Geopost stejně jako DPD. Balík sledujte pomocí odkazu v SMS či e-mailu od BRT, přes „Where is my shipment?“ na [brt.it](https://www.brt.it/en/) nebo vložením čísla do pole výše. Toto číslo — BRTcode — posílá BRT v okamžiku převzetí balíku, pokud mu odesílatel předal vaše kontaktní údaje.
@@ -93,7 +93,7 @@ Kanály BRT pro příjemce podle stavu z 5. listopadu 2026:
 
 Peek umisťuje místo každého skenu na mapu, zobrazuje hmotnost a může vás upozornit na změnu stavu. Vynechává odesílatele, příjemce, referenci obchodníka, počet balíků a objem. Neukazuje název ani adresu výdejního místa, jen poslední den k vyzvednutí, pokud ho BRT uvede. Peek ukazuje očekávaný den, který BRT u některých balíků uvádí; když chybí, může u 14místného čísla zobrazit odhad doručení ze sledování DPD, které čísla BRT také čte, nebo od Chronopostu, pokud balík do Itálie přivezl Chronopost. Odhad zmizí, jakmile jeho den uplyne, nebo dříve, pokud BRT balík doručí či vrátí, uloží na výdejním místě, provede neúspěšný pokus o doručení nebo nahlásí problém. Časy skenů BRT nenesou časové pásmo: Peek je čte v italském čase nebo v místním čase depa v zahraničí a vlastní historii BRT uvádí v pořadí BRT.
 
-Dokud máte balík otevřený nebo v den jeho doručení se zapnutými oznámeními, Peek kontroluje až každých 10 minut a až každé 2 minuty v den, kdy balík vyjede na doručení, od 6:00 místního času, případně když odhad DPD nebo Chronopostu udává časové okno, od půl hodiny před jeho otevřením, dokud odpovídá vlastní sledování BRT nebo DPD (každých 5 minut, když sledování DPD vyžaduje prohlížeč; pouze přes sledovací služby každou hodinu, po dni klidu každé 3 hodiny a v ten den až každých 15 minut); jinak každou hodinu. Po dvou dnech bez zpráv (12 hodinách, dokud balík stále ukazuje „Label created“ nebo „Received by carrier“) kontroluje Peek každou hodinu a po sedmi dnech bez novinek ve stavu „Label created“ každých 6 hodin. Když má balík vypnutá oznámení a nikdo za poslední hodinu neotevřel Peek ani odkaz balíku, Peek ho kontroluje každých 6 hodin, i když je balík v rozvozu.
+Dokud máte balík otevřený nebo v den jeho doručení se zapnutými oznámeními, Peek kontroluje až každých 10 minut a až každé 2 minuty v den, kdy balík vyjede na doručení, od 6:00 místního času, případně když odhad DPD nebo Chronopostu udává časové okno, od půl hodiny před jeho otevřením, dokud odpovídá vlastní sledování BRT nebo DPD (každých 5 minut, když sledování DPD vyžaduje prohlížeč; pouze přes sledovací služby každou hodinu, po dni klidu každé 3 hodiny a v ten den až každých 15 minut); jinak každou hodinu. V den doručení Peek po několika hodinách bez zpráv kontroluje méně často, pokud není uvedeno časové okno. Po dvou dnech bez zpráv (12 hodinách, dokud balík stále ukazuje „Label created“ nebo „Received by carrier“) kontroluje Peek každou hodinu a po sedmi dnech bez novinek ve stavu „Label created“ každých 6 hodin. Když má balík vypnutá oznámení a nikdo za poslední hodinu neotevřel Peek ani odkaz balíku, Peek ho kontroluje každých 6 hodin, i když je balík v rozvozu.
 
 ## Otázky ke sledování BRT
 

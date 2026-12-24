@@ -3,7 +3,7 @@ title: Sledenje CNE Express: številke 3A5V, statusi in stik
 description: Sledite paketu CNE Express (递一物流) iz Kitajske: oblika 3A5V…, statusi Arrived at destination in carina, lokalni partnerji, roki dostave in stik.
 slug: cne-express-sledenje-posiljki
 published: 2026-12-05
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Sledite paketu CNE Express (递一物流, CNE EXPRESS CO LTD, ustanovljen v Šanghaju leta 2003) iz Kitajske tako, da prilepite njegovo številko `3A5V` + 9 števk v zgornje polje ali v [angleški sledilnik CNE](https://www.cne.com/en/track). CNE pošilja čezmejna naročila za prodajalce na eBay, Walmart, TikTok, Temu in SHEIN ter končno dostavo predaja lokalnim partnerjem, kot so USPS, Royal Mail, DHL, La Poste, Evri, GLS ali DPD — preverite `Last mile number` pod `Shipment Information` na sledilniku CNE ali prepustite Peeku, da samodejno spremlja prepoznane predaje.
@@ -107,7 +107,7 @@ Peek bere lastno sledenje CNE: status, vsako vrstico z njenim krajem, ciljno dr�
 
 Ko CNE imenuje dostavnega prevoznika in poda njegovo številko, Peek vpraša tudi tega prevoznika: enega od zgornjih treh, pošto vaše države pri številki poštne pošiljke (dve črki, devet števk, dve črki) ali edinega prevoznika, na katerega kaže oblika te številke. Ko ta prevoznik pokaže skeniranje, vsaj tako sveže kot najnovejše pri CNE, Peek sledi paketu tam in ohrani zgodovino CNE.
 
-Dokler imate paket odprt ali na dan dostave z vklopljenimi obvestili, Peek preverja do vsakih 10 minut, in do vsaki 2 minuti od 6.00 po uri najnovejšega skeniranja (UTC, ko skeniranje ne navaja časovnega pasu) na dan, ko CNE skenira paket za dostavo, dokler odgovarja lastno sledenje CNE (samo prek storitev sledenja vsako uro, vsake 3 ure po mirnem dnevu in do vsakih 15 minut tisti dan); sicer vsako uro. Ko dostavo prevzame drug prevoznik, Peek sledi njegovemu ritmu. Po dveh dneh brez novosti (12 urah, dokler paket še kaže "Label created" ali "Received by carrier") Peek preverja vsako uro, po sedmih dneh brez novosti pri "Label created" pa vsakih 6 ur. Ko so obvestila za paket izklopljena in v zadnji uri nihče ni odprl Peeka ali povezave do paketa, ga Peek preverja vsakih 6 ur, tudi ko je paket že na dostavi. Obvešča vas lahko za "Every scan", "Important steps" ali "Delivery only". Ne more pa v vašem imenu stopiti v stik s CNE ali prodajalcem.
+Dokler imate paket odprt ali na dan dostave z vklopljenimi obvestili, Peek preverja do vsakih 10 minut, in do vsaki 2 minuti od 6.00 po uri najnovejšega skeniranja (UTC, ko skeniranje ne navaja časovnega pasu) na dan, ko CNE skenira paket za dostavo, dokler odgovarja lastno sledenje CNE (samo prek storitev sledenja vsako uro, vsake 3 ure po mirnem dnevu in do vsakih 15 minut tisti dan); sicer vsako uro. Na dan dostave Peek po nekaj urah brez novosti preverja redkeje. Ko dostavo prevzame drug prevoznik, Peek sledi njegovemu ritmu. Po dveh dneh brez novosti (12 urah, dokler paket še kaže "Label created" ali "Received by carrier") Peek preverja vsako uro, po sedmih dneh brez novosti pri "Label created" pa vsakih 6 ur. Ko so obvestila za paket izklopljena in v zadnji uri nihče ni odprl Peeka ali povezave do paketa, ga Peek preverja vsakih 6 ur, tudi ko je paket že na dostavi. Obvešča vas lahko za "Every scan", "Important steps" ali "Delivery only". Ne more pa v vašem imenu stopiti v stik s CNE ali prodajalcem.
 
 ## Vprašanja o sledenju CNE Express
 

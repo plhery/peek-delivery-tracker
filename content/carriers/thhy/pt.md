@@ -3,7 +3,7 @@ title: Seguimento Tianhui Hengyuan (THHY): números AT e registos
 description: Acompanha uma encomenda Tianhui Hengyuan (天汇恒源, THHY) da China: formato AT…TH, que linhas são registos reais ou automáticos e a quem pedir ajuda.
 slug: seguimento-tianhui-hengyuan
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 A Tianhui Hengyuan (天汇恒源, também escrita THHY ou TH) é um transitário chinês. Se uma loja na China enviou a tua encomenda através dele, o número é `AT`, dez dígitos e `TH`, ou `TH`, onze dígitos e `CN`: cola-o na caixa acima. O Peek não conhece nenhum site oficial da empresa, e o rastreador funciona num endereço de servidor numérico. Lê esse seguimento com cautela: após as primeiras linhas próprias da Tianhui Hengyuan, as seguintes são escritas segundo um guião e não mostram onde a encomenda realmente está.
@@ -66,7 +66,7 @@ O Peek não encontrou prazos de entrega da Tianhui Hengyuan nem regras sobre ten
 
 **O rastreador mostra a encomenda mais avançada do que o Peek.** O Peek retém essas linhas: são as linhas de guião (acima) ou linhas escritas antes da hora que apresentam (abaixo). Guia-te pela estimativa da loja e fala com o vendedor quando esse prazo passar.
 
-**Nada encontrado.** Para um número desconhecido, o rastreador da Tianhui Hengyuan devolve um resultado com o teu número em `参考号` (referência) e todos os restantes campos vazios. O Peek mostra então «À espera de Tianhui Hengyuan», e, dois dias depois de o rastreador dizer que não conhece o número, se mais nada responder por ele, pede-te para o verificares, escolheres outra transportadora ou eliminares a encomenda. Compara cada carácter com a mensagem do vendedor.
+**Nada encontrado.** Para um número desconhecido, o rastreador da Tianhui Hengyuan devolve um resultado com o teu número em `参考号` (referência) e todos os restantes campos vazios. O Peek mostra então «À espera de Tianhui Hengyuan», e, dois dias depois de o rastreador dizer que não conhece o número, se mais nada responder por ele, indica-o e acrescenta que uma encomenda do estrangeiro pode demorar dias a aparecer. Compara cada carácter com a mensagem do vendedor.
 
 **Entregue, mas nada chegou.** Um registo real de entrega vem da transportadora final, não das linhas próprias da Tianhui Hengyuan: pergunta primeiro a essa transportadora e depois informa o vendedor. Mais em [entregue mas não recebida](guide:delivered-not-received).
 

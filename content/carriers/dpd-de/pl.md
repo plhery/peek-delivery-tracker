@@ -3,7 +3,7 @@ title: Śledzenie DPD Niemcy (DPD Germany): numer, statusy i pomoc
 description: Śledź paczkę DPD Niemcy do Polski lub na terenie Niemiec: 14-cyfrowy numer, znaczenie angielskich statusów, Predict, przekazanie do DPD Polska i kontakt.
 slug: sledzenie-dpd-niemcy
 published: 2026-11-17
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 DPD w Niemczech to spółka DPD Deutschland GmbH (Aschaffenburg) z grupy Geopost, dysponująca siecią [ponad 12 000 punktów odbioru](https://www.dpd.com/de/de/) w Niemczech. Gdy czekasz na zamówienie z niemieckiego sklepu z dostawą do Polski albo na adres w Niemczech, status sprawdzisz po 14-cyfrowym numerze na stronie DPD lub w polu powyżej.
@@ -80,7 +80,7 @@ Umowę z DPD zawiera nadawca: według DPD Deutschland to sprzedawca odpowiada za
 
 Pole „Kod pocztowy odbiorcy” jest opcjonalne i przyjmuje tylko 5-cyfrowy kod niemiecki (dla Polski zostaw puste). Bez kodu Peek czyta niemiecką aplikację DPD: skany z mapą, wagę, wymiary, planowany dzień lub okno oraz — w punkcie Pickup — nazwę i adres punktu. Z poprawnym 5-cyfrowym kodem niemieckim odpytuje zweryfikowane śledzenie: potwierdzone skany, nadawcę i okno (bez wymiarów i adresu punktu). Po odrzuceniu kodu pokazuje komunikat „DPD Germany nie przyjmuje kodu pocztowego …, więc widać mniej szczegółów.”. Potwierdzenie odbioru jest pomijane, a niemieckie godziny przeliczane („Godziny w twojej strefie czasowej: …”).
 
-Peek sprawdza status do co 10 minut, gdy masz paczkę otwartą albo w dniu doręczenia masz włączone powiadomienia, a w pozostałych przypadkach co godzinę (także po dwóch dniach ciszy albo 12 godzinach na „Zarejestrowana” lub „Przyjęta przez przewoźnika”, a po siedmiu dniach bez nowości na „Zarejestrowana” co 6 godzin). W „W doręczeniu” sprawdza do co 2 minut od 6:00 czasu lokalnego — lub 30 minut przed oknem DPD — dopóki odpowiada bezpośrednio DPD. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Przez same zewnętrzne serwisy śledzenia sprawdza co godzinę, po dobie bez skanu co 3 godziny, a w dniu doręczenia do co 15 minut, gdy masz paczkę otwartą albo włączone powiadomienia („Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”).
+Peek sprawdza status do co 10 minut, gdy masz paczkę otwartą albo w dniu doręczenia masz włączone powiadomienia, a w pozostałych przypadkach co godzinę (także po dwóch dniach ciszy albo 12 godzinach na „Zarejestrowana” lub „Przyjęta przez przewoźnika”, a po siedmiu dniach bez nowości na „Zarejestrowana” co 6 godzin). W „W doręczeniu” sprawdza do co 2 minut od 6:00 czasu lokalnego — lub 30 minut przed oknem DPD — dopóki odpowiada bezpośrednio DPD. W dniu doręczenia po kilku godzinach bez nowości Peek sprawdza rzadziej, chyba że podano okno czasowe. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Przez same zewnętrzne serwisy śledzenia sprawdza co godzinę, po dobie bez skanu co 3 godziny, a w dniu doręczenia do co 15 minut, gdy masz paczkę otwartą albo włączone powiadomienia („Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”).
 
 ## Najczęstsze pytania o śledzenie DPD Niemcy
 

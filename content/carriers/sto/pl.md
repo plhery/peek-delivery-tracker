@@ -3,7 +3,7 @@ title: Śledzenie STO Express: numery 申通快递, statusy i kontakt
 description: Śledź przesyłkę STO Express (申通快递) w Chinach: formaty numerów, znaczenie 签收 i pozostałych skanów STO, punkty odbioru, automaty i kontakt z STO.
 slug: sledzenie-sto-express
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 STO Express (申通快递, Shentong) to chińska firma kurierska założona w 1993 roku, przedstawiająca się jako pierwsze prywatne przedsiębiorstwo kurierskie w Chinach. Numer STO należy zazwyczaj do przesyłki krajowej w Chinach — często zamówienia internetowego jadącego do ciebie, znajomego lub magazynu spedytora. Sprawdzisz ją na [stronie STO](https://www.sto.cn/pc), w polu `查快递` (wyłącznie po chińsku), albo w polu powyżej.
@@ -58,7 +58,7 @@ Aby zmienić dane odbiorcy, internetowa obsługa klienta STO ma dedykowany temat
 
 ## Paczka STO nie aktualizuje się, zaginęła lub wróciła
 
-**Jeszcze nic nie ma.** Śledzenie STO nic nie zwraca dla nieznanego jeszcze numeru ani po upływie rocznego limitu. Jeśli pozostaje puste, sprawdź numer u sprzedawcy. W tym czasie paczka przypisana do STO Express pokazuje „Oczekiwanie na przewoźnika STO Express”; dwa dni po pierwszej pustej odpowiedzi STO Peek poprosi cię o sprawdzenie numeru, wybór innego przewoźnika lub usunięcie paczki.
+**Jeszcze nic nie ma.** Śledzenie STO nic nie zwraca dla nieznanego jeszcze numeru ani po upływie rocznego limitu. Jeśli pozostaje puste, sprawdź numer u sprzedawcy. W tym czasie paczka przypisana do STO Express pokazuje „Oczekiwanie na przewoźnika STO Express”; dwa dni po pierwszej pustej odpowiedzi STO Peek o tym poinformuje i doda, że przesyłka z zagranicy może pojawić się dopiero po kilku dniach.
 
 **Brak aktualizacji.** Gdy przesyłka w statusie „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie” nie ma nowego skanu przez 4 dni, Peek pokazuje datę ostatniego skanu („Brak aktualizacji od …”) i „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.” z linkiem „Poproś przewoźnika STO Express o pomoc” do internetowej obsługi klienta STO, gdzie brak aktualizacji (`快递单号没有记录更新`) jest jednym z tematów. Zobacz [dlaczego śledzenie przestaje się aktualizować](guide:tracking-not-updating) oraz [śledzenie paczek z Chin](guide:tracking-from-china).
 
@@ -81,7 +81,7 @@ Ta strona nie podaje numeru telefonu: Peek podaje tylko kontakty odczytane w tek
 
 Sam układ numeru STO nie wystarcza Peek do pewnego rozpoznania. Wklej go mimo to: [Peek](/) obsługuje ponad 5500 przewoźników.
 
-Przy 15-cyfrowym numerze zaczynającym się od `77` Peek od razu pyta STO Express i BRT, wyświetlając „Sprawdzanie usług śledzenia…”. Jeśli STO ma przesyłkę, pojawia się „STO Express ma tę przesyłkę.” i Peek zapisuje ją tam. Jeśli nie — „jeszcze nie znaleziono · Peek sprawdza dalej”. Dodaj ją mimo to: zobaczysz „Prawdopodobnie STO Express” i „Oczekiwanie na pierwszy skan przewoźnika STO Express”, a Peek dalej pyta STO. Po tygodniu bez wyniku prosi o sprawdzenie numeru u nadawcy lub wybór innego przewoźnika.
+Przy 15-cyfrowym numerze zaczynającym się od `77` Peek od razu pyta STO Express i BRT, wyświetlając „Sprawdzanie usług śledzenia…”. Jeśli STO ma przesyłkę, pojawia się „STO Express ma tę przesyłkę.” i Peek zapisuje ją tam. Jeśli nie — „jeszcze nie znaleziono · Peek sprawdza dalej”. Dodaj ją mimo to: jej strona zapyta „Wiesz, kto dostarcza przesyłkę?”, z STO Express na pierwszym miejscu, a Peek dalej pyta STO. Po tygodniu bez wyniku prosi o sprawdzenie numeru u nadawcy.
 
 Automatycznie Peek pyta STO wyłącznie dla numerów zaczynających się od `77`. Przy 12 cyfrach sprawdza innych przewoźników tego formatu (m.in. BRT) i usługi śledzenia; jeśli rozpoznają STO Express, Peek przypisuje paczkę do STO i przy kolejnym sprawdzeniu pyta je bezpośrednio.
 
@@ -89,7 +89,7 @@ Aby Peek czytał śledzenie STO od początku, stuknij „Zmień” i wybierz STO
 
 Peek czyta własne śledzenie STO, stojące za jego obsługą online. Dla każdego skanu pokazuje etap (tabela wyżej), miasto placówki STO (jej chińską nazwę, gdy nie może ustalić miejscowości) oraz godzinę z zegara chińskiego przeliczoną na twoją strefę czasową („Godziny w twojej strefie czasowej:”). Powtórzony skan pojawia się raz, a waga widnieje, jeśli zapisały ją wagi STO. STO nie podaje przewidywanej daty dostawy, więc Peek jej nie wyświetla. Peek śledzi tylko numer STO — numer spedytora dodaj jako osobną przesyłkę.
 
-Dopóki masz przesyłkę otwartą w Peek — lub w dniu doręczenia z włączonymi powiadomieniami — Peek odpytuje bezpośrednio STO nawet co 10 minut, a od 6:00 czasu pekińskiego w dniu skanu w doręczenie nawet co 2 minuty, dopóki tracker STO odpowiada (przez same usługi śledzenia co godzinę, co 3 godziny po dniu bez nowości i do co 15 minut tego dnia); poza tym, oraz po dwóch dniach bez wiadomości (12 godzin przy statusie „Zarejestrowana” lub „Przyjęta przez przewoźnika”), sprawdza co godzinę; po siedmiu dniach bez wiadomości przy statusie „Zarejestrowana” co 6 godzin, chyba że jej doręczenie jest przewidziane na ten dzień. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Może wysyłać powiadomienia dla opcji „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. Peek nie skontaktuje się za ciebie ze STO, spedytorem ani ze sprzedawcą.
+Dopóki masz przesyłkę otwartą w Peek — lub w dniu doręczenia z włączonymi powiadomieniami — Peek odpytuje bezpośrednio STO nawet co 10 minut, a od 6:00 czasu pekińskiego w dniu skanu w doręczenie nawet co 2 minuty, dopóki tracker STO odpowiada (przez same usługi śledzenia co godzinę, co 3 godziny po dniu bez nowości i do co 15 minut tego dnia); poza tym, oraz po dwóch dniach bez wiadomości (12 godzin przy statusie „Zarejestrowana” lub „Przyjęta przez przewoźnika”), sprawdza co godzinę; po siedmiu dniach bez wiadomości przy statusie „Zarejestrowana” co 6 godzin, chyba że jej doręczenie jest przewidziane na ten dzień. W dniu doręczenia po kilku godzinach bez nowości Peek sprawdza rzadziej. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Może wysyłać powiadomienia dla opcji „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. Peek nie skontaktuje się za ciebie ze STO, spedytorem ani ze sprzedawcą.
 
 ## Pytania o śledzenie STO Express
 

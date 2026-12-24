@@ -3,7 +3,7 @@ title: GEODIS Poland sledovanie: číslo PL, statusy a doručenie
 description: Sledujte zásielku GEODIS Poland (bývalý PEKAES) cez Strefa Klienta: čísla PL + 16 číslic, význam statusov, doručovanie paliet, reklamácie a +48 22 460 26 26.
 slug: geodis-poland-sledovanie-zasielky
 published: 2026-11-27
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 GEODIS Poland (GEODIS Road Network so sídlom v Błonie, do akvizície spoločnosťou GEODIS v roku 2021 známa ako PEKAES) je poľská paletová a balíková sieť skupiny GEODIS patriacej pod SNCF, ktorá v rámci Poľska štandardne uvádza 24 až 48 hodín (palety na súkromné adresy prichádzajú pondelok až piatok, 8:00 až 16:00). Ďalší postup závisí od toho, čo vám dal odosielateľ:
@@ -78,7 +78,7 @@ Kanály GEODIS v Poľsku (overené 14. novembra 2026):
 
 ## Sledovanie zásielky GEODIS Poland cez Peek
 
-Formát `PL` a 16 číslic nepatrí výlučne GEODIS (`PL` je kód Poľska), takže Peek ho nevie priradiť len z tvaru čísla. Vložte ho napriek tomu: Peek sleduje viac než 5 500 dopravcov. Opýta sa GEODIS Poland, či číslo pozná, a zobrazí „GEODIS Poland has this parcel.“, keď áno. Ak ho GEODIS ešte neeviduje, zobrazí „Probably GEODIS Poland“ a „Waiting for GEODIS Poland’s first scan“, kým priebežne kontroluje; ak ho nepozná ani po týždni, navrhne overiť číslo u odosielateľa alebo vybrať iného dopravcu. Dopravcu môžete vybrať sami cez „Change“ pod „Fits this number“ alebo vyhľadaním (nájde ho aj zadanie `Pekaes`); samotné „GEODIS“ je GEODIS France. Pri už pridanej zásielke použite „Change carrier“. Odkaz na Strefa Klienta s číslom priradí GEODIS Poland automaticky.
+Formát `PL` a 16 číslic nepatrí výlučne GEODIS (`PL` je kód Poľska), takže Peek ho nevie priradiť len z tvaru čísla. Vložte ho napriek tomu: Peek sleduje viac než 5 500 dopravcov. Opýta sa GEODIS Poland, či číslo pozná, a zobrazí „GEODIS Poland has this parcel.“, keď áno. Ak ho GEODIS ešte neeviduje, stránka zásielky sa opýta „Do you know who delivers it?“, s GEODIS Poland na prvom mieste, a Peek priebežne kontroluje; ak ho GEODIS nepozná ani po týždni, Peek navrhne overiť číslo u odosielateľa. Dopravcu môžete vybrať sami cez „Change“ pod „Fits this number“ alebo vyhľadaním (nájde ho aj zadanie `Pekaes`); samotné „GEODIS“ je GEODIS France. Pri už pridanej zásielke použite „Change carrier“. Odkaz na Strefa Klienta s číslom priradí GEODIS Poland automaticky.
 
 Peek číta Strefa Klienta v angličtine a zobrazuje stav, každý sken s miestom terminálu, čas doručenia a krajinu určenia. Skeny na poľských termináloch sa čítajú vo varšavskom čase; zahraničný terminál má vlastný čas. Peek ich ukazuje v časovom pásme vášho zariadenia; na peektracker.com a v aplikáciách iPhone a Android história končí riadkom „Times are in your time zone:“ a názvom pásma. Keď `Pseudoscan` zruší staršie skeny, Peek ich odstráni tiež, a `Claim Received` nemení stav. Systém GEODIS neuvádza očakávaný dátum doručenia, hmotnosť, názov služby, meno príjemcu ani potvrdenie o doručení. Peek vynecháva počet kusov a kódy terminálov. Kým je zásielka na ceste, Peek môže ukončiť trasu na vašej mape v meste doručenia; zdieľané odkazy ho neukazujú.
 

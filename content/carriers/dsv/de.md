@@ -3,7 +3,7 @@ title: DSV Sendungsverfolgung: Nummern, Status & DB Schenker
 description: DSV- oder ehemalige DB-Schenker-Sendung verfolgen (Straße, Luft, See): Nummernformate, Statusbedeutung, Zustellung, Reklamation und Kontakt.
 slug: dsv-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 DSV ist ein dänischer Transport- und Logistikkonzern für Straßen-, Luft- und Seefracht, der 2025 Schenker (DB Schenker) von der Deutschen Bahn übernommen hat. Auf dsv.com hat das Feld „Track your shipment“ zwei Eingaben: „Track DSV shipment“ öffnet DSVs Tracker myDSV, „Track Schenker shipment“ den früheren DB-Schenker-Tracker. Ein Konto ist nicht nötig. Die Nummer erhältst du vom Auftraggeber des Transports, meist vom Absender oder Shop – füge sie oben ein.
@@ -92,7 +92,7 @@ Eine zentrale Telefonnummer für die Sendungsverfolgung nennt DSV nicht.
 
 ## DSV-Sendung mit Peek verfolgen
 
-Füge eine 14-stellige Nummer wie `DEKLM482917365` ein: Peek fragt beim Hinzufügen bei DSV nach („Tracking-Dienste werden geprüft…“) und zeigt „DSV hat dieses Paket.“, sobald DSV sie kennt. Ist sie noch nicht gelistet, zeigt die Karte „Warten auf den ersten Scan von DSV“ mit dem Hinweis „Wahrscheinlich DSV“, während Peek weiter fragt; nach einer Woche bittet Peek, die Nummer zu prüfen oder einen anderen Paketdienst zu wählen.
+Füge eine 14-stellige Nummer wie `DEKLM482917365` ein: Peek fragt beim Hinzufügen bei DSV nach („Tracking-Dienste werden geprüft…“) und zeigt „DSV hat dieses Paket.“, sobald DSV sie kennt. Ist sie noch nicht gelistet, fragt die Paketseite „Weißt du, wer es liefert?“, mit DSV an erster Stelle, während Peek weiter prüft; nach einer Woche bittet Peek dich, die Nummer beim Absender zu prüfen.
 
 Andere Nummernformate erkennt Peek nicht automatisch als DSV. Füge sie trotzdem ein: Peek verfolgt über 5500 Paketdienste. Um DSV selbst zu wählen, tippe auf „Ändern“ und suche nach DSV – auch „Schenker“ findet es („Auch DB Schenker“). Bei einem gespeicherten Paket nutze „Paketdienst ändern“. Ein mydsv.com-Link (`?query=`) ordnet die Sendung sofort DSV zu, ebenso ein Schenker-Link von dsv.com mit `refNumber=`.
 
@@ -102,7 +102,7 @@ Peek zeigt Status, jeden Schritt im DSV-Wortlaut samt Ort und Land sowie den erw
 
 Übergibt das schwedische Unternehmen Early Bird dein Paket an DSV oder DB Schenker, nennt Peek DSV als zustellenden Paketdienst und folgt DSV, sobald neuere Scans vorliegen.
 
-Solange die Sendung in Peek geöffnet ist, oder an ihrem Zustelltag mit aktiven Benachrichtigungen, prüft Peek sie bis zu alle 10 Minuten, und alle 2 Minuten ab 6:00 Uhr Ortszeit an dem Tag, an dem DSV sie in die Zustellung scannt, solange DSVs eigener Tracker antwortet (über Tracking-Dienste allein stündlich, nach einem Tag ohne Neuigkeiten alle 3 Stunden und an diesem Tag bis zu alle 15 Minuten); sonst stündlich. Es benachrichtigt dich nach Wahl bei „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“. Nach zwei Tagen ohne Neuigkeiten (12 Stunden bei „Etikett erstellt“ oder „Beim Paketdienst eingegangen“) prüft Peek stündlich, und nach sieben Tagen ohne Neuigkeiten bei „Etikett erstellt“ alle 6 Stunden. Sind die Benachrichtigungen für die Sendung aus und hat seit einer Stunde niemand Peek oder den Link zur Sendung geöffnet, prüft Peek sie alle 6 Stunden, auch wenn sie in Zustellung ist. Bleibt die Sendung vier Tage ohne neuen Eintrag bei „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“, zeigt Peek „Keine Aktualisierung seit …“ mit dem Tag dieses Eintrags und einen Link „Hol dir Hilfe bei DSV“. Es kann weder DSV oder den Absender kontaktieren noch Lieferungen buchen oder Schäden melden.
+Solange die Sendung in Peek geöffnet ist, oder an ihrem Zustelltag mit aktiven Benachrichtigungen, prüft Peek sie bis zu alle 10 Minuten, und alle 2 Minuten ab 6:00 Uhr Ortszeit an dem Tag, an dem DSV sie in die Zustellung scannt, solange DSVs eigener Tracker antwortet (über Tracking-Dienste allein stündlich, nach einem Tag ohne Neuigkeiten alle 3 Stunden und an diesem Tag bis zu alle 15 Minuten); sonst stündlich. Am Zustelltag prüft Peek nach einigen Stunden ohne Neuigkeiten wieder seltener. Es benachrichtigt dich nach Wahl bei „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“. Nach zwei Tagen ohne Neuigkeiten (12 Stunden bei „Etikett erstellt“ oder „Beim Paketdienst eingegangen“) prüft Peek stündlich, und nach sieben Tagen ohne Neuigkeiten bei „Etikett erstellt“ alle 6 Stunden. Sind die Benachrichtigungen für die Sendung aus und hat seit einer Stunde niemand Peek oder den Link zur Sendung geöffnet, prüft Peek sie alle 6 Stunden, auch wenn sie in Zustellung ist. Bleibt die Sendung vier Tage ohne neuen Eintrag bei „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“, zeigt Peek „Keine Aktualisierung seit …“ mit dem Tag dieses Eintrags und einen Link „Hol dir Hilfe bei DSV“. Es kann weder DSV oder den Absender kontaktieren noch Lieferungen buchen oder Schäden melden.
 
 ## Fragen zur DSV-Sendungsverfolgung
 

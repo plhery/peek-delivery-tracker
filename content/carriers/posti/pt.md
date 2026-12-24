@@ -3,7 +3,7 @@ title: Rastreio Posti: código JJFI, estados, cacifos e contactos
 description: Segue uma encomenda Posti na Finlândia: formato do código JJFI, significado dos estados em inglês, prazos nos cacifos, alfândega e contactos.
 slug: rastreio-posti
 published: 2026-11-22
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 A Posti é o operador postal e de encomendas da Finlândia. Segue uma encomenda na [página de rastreio da Posti](https://www.posti.fi/en/tracking) ou na app OmaPosti com o seu código (*item ID*), ou cola o número na caixa acima. O número vem do remetente e aparece também no aviso de chegada da Posti na OmaPosti, por SMS ou por email.
@@ -92,7 +92,7 @@ Na Estónia, Letónia e Lituânia, a Posti chama-se SmartPosti: a pesquisa do Pe
 
 O Peek lê a Posti em inglês e mostra cada estado com a linha explicativa, a localidade no mapa, peso, dimensões e nome e morada do ponto de levantamento. As horas aparecem no fuso do teu dispositivo; em peektracker.com e nas apps para iPhone e Android, o histórico termina com «Horas no teu fuso horário:» e o respetivo nome. Após quatro dias sem um novo registo, a nota do Peek sobre a encomenda mostra «Pede ajuda a Posti», que leva ao apoio ao cliente Posti. O Peek mostra o dia de entrega previsto pela Posti ou a faixa horária escolhida, mas não o código de levantamento nem o remetente. Um código que cubra várias encomendas não é seguido e encomendas antigas aparecem como não encontradas.
 
-Enquanto mantiveres a encomenda aberta no ecrã, ou no dia da entrega com as notificações ligadas, o Peek verifica até a cada 10 minutos, ou a cada 2 minutos a partir das 6h00 hora local no dia em que a Posti regista a encomenda em distribuição enquanto o rastreio da Posti responder (só através de serviços de seguimento, de hora a hora, de 3 em 3 horas após um dia sem novidades e até de 15 em 15 minutos nesse dia). Fora desses casos, e após dois dias sem novidades (12 horas enquanto ainda mostrar «Etiqueta criada» ou «Aceite pela transportadora»), verifica de hora a hora, e de 6 em 6 horas após sete dias sem novidades em «Etiqueta criada». Quando outra transportadora assume a entrega, o Peek acompanha o seu ritmo. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-a de 6 em 6 horas, mesmo em distribuição. Podes configurar alertas para «Todos os registos», «Passos importantes» ou «Só a entrega».
+Enquanto mantiveres a encomenda aberta no ecrã, ou no dia da entrega com as notificações ligadas, o Peek verifica até a cada 10 minutos, ou a cada 2 minutos a partir das 6h00 hora local no dia em que a Posti regista a encomenda em distribuição enquanto o rastreio da Posti responder (só através de serviços de seguimento, de hora a hora, de 3 em 3 horas após um dia sem novidades e até de 15 em 15 minutos nesse dia). Fora desses casos, e após dois dias sem novidades (12 horas enquanto ainda mostrar «Etiqueta criada» ou «Aceite pela transportadora»), verifica de hora a hora, e de 6 em 6 horas após sete dias sem novidades em «Etiqueta criada». No dia da entrega, após algumas horas sem novidades, o Peek verifica com menos frequência. Quando outra transportadora assume a entrega, o Peek acompanha o seu ritmo. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-a de 6 em 6 horas, mesmo em distribuição. Podes configurar alertas para «Todos os registos», «Passos importantes» ou «Só a entrega».
 
 ## Perguntas sobre o rastreio Posti
 

@@ -3,7 +3,7 @@ title: Rastreamento UPS: códigos 1Z, status Exception e alfândega
 description: Rastreie encomendas UPS no Brasil e no exterior: formato do código 1Z, significado de Exception e outros status, Access Points e alfândega.
 slug: rastreamento-ups
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Os códigos de rastreamento da UPS (United Parcel Service) geralmente começam com `1Z`. Cole o código ou um link de rastreamento da UPS na caixa acima para acompanhar a encomenda; a página oficial de consulta fica em `ups.com`.
@@ -64,9 +64,9 @@ Consta `DELIVERED`, mas você não recebeu? A página de `ups.com` pode mostrar 
 
 ## Rastrear encomendas UPS com o Peek
 
-O [Peek](/) identifica a UPS na hora para códigos `1Z` com dígito verificador válido; com dígito inválido, a UPS recusa como erro de digitação. Links contendo um código `1Z` também funcionam. O Peek consulta a UPS diretamente apenas para códigos `1Z`; outros formatos seguem para serviços de rastreamento.
+O [Peek](/) identifica a UPS na hora para códigos `1Z` com dígito verificador válido; com dígito inválido, a UPS recusa como erro de digitação. Links contendo um código `1Z` também funcionam. O Peek consulta a UPS diretamente para códigos `1Z`, para os de 18 dígitos que começam com `80` e para os de 26 que começam com `9261`; outros formatos seguem para serviços de rastreamento.
 
-O Peek consulta `ups.com` via navegador em servidor próprio: enquanto você mantém o pacote aberto ou no dia da entrega com alertas ativados, até a cada 10 minutos, e a cada 5 minutos a partir das 6h no horário local no dia em que a UPS registra saída para entrega, enquanto o rastreador da UPS responde (só pelos serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos nesse dia); caso contrário, de hora em hora. Após dois dias sem novidades (ou 12 horas em "Etiqueta criada" ou "Recebida pela transportadora"), verifica de hora em hora, e a cada 6 horas após sete dias sem novidades em "Etiqueta criada". Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega. Se a UPS recusar a consulta, serviços de rastreamento completam o histórico. O Peek exibe etapa, mapa com horário exato de cada leitura, data prevista (sem faixa horária), hora da entrega e nome/endereço do Access Point enquanto aguarda retirada, com alertas para "Cada movimentação", "Etapas importantes" ou "Só a entrega".
+O Peek consulta `ups.com` via navegador em servidor próprio: enquanto você mantém o pacote aberto ou no dia da entrega com alertas ativados, até a cada 10 minutos, e a cada 5 minutos a partir das 6h no horário local no dia em que a UPS registra saída para entrega, enquanto o rastreador da UPS responde (só pelos serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos nesse dia); caso contrário, de hora em hora. No dia da entrega, após algumas horas sem novidades, o Peek verifica com menos frequência, a não ser que haja uma janela de entrega. Após dois dias sem novidades (ou 12 horas em "Etiqueta criada" ou "Recebida pela transportadora"), verifica de hora em hora, e a cada 6 horas após sete dias sem novidades em "Etiqueta criada". Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega. Se a UPS recusar a consulta, serviços de rastreamento completam o histórico. O Peek exibe etapa, mapa com horário exato de cada leitura, data prevista (sem faixa horária), hora da entrega e nome/endereço do Access Point enquanto aguarda retirada, com alertas para "Cada movimentação", "Etapas importantes" ou "Só a entrega".
 
 O Peek omite comprovante, local exato onde foi deixado, fotos e peso. Quando a UPS transfere um envio Ground Saver ao USPS e informa o código, o Peek acompanha lá assim que o USPS mostra progresso ("Entrega por USPS").
 

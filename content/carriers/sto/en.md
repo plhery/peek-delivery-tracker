@@ -3,7 +3,7 @@ title: STO Express tracking: 申通快递 numbers, statuses, contact
 description: Track an STO Express (申通快递) parcel in China: what its numbers look like, what 签收 and STO's other scans mean, where parcels wait and how to reach STO.
 slug: sto-express-tracking
 published: 2026-11-03
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 STO Express (申通快递, Shentong) is a Chinese express company that started in 1993 and calls itself China's first private express company. An STO number usually belongs to a parcel inside China, often an online order on its way to you, a friend or a forwarder's warehouse. Track it on [STO's site](https://www.sto.cn/pc), in the `查快递` (track a parcel) box, which is in Chinese, or in the box above.
@@ -58,7 +58,7 @@ To change the recipient's details, STO's online customer service has a topic for
 
 ## STO parcel not updating, lost or returned
 
-**Nothing yet.** STO's tracking answers nothing for a number it doesn't know yet, and nothing for one past its one-year limit. If it stays empty, check the number with the seller. Meanwhile, a parcel filed under STO Express shows "Waiting for STO Express"; two days after STO first answers with nothing, Peek asks you to check the number, choose another carrier or delete the parcel.
+**Nothing yet.** STO's tracking answers nothing for a number it doesn't know yet, and nothing for one past its one-year limit. If it stays empty, check the number with the seller. Meanwhile, a parcel filed under STO Express shows "Waiting for STO Express"; two days after STO first answers with nothing, Peek says so and adds that a parcel from abroad can take days to show up.
 
 **No update.** When a parcel at "Received by carrier" or "In transit" has had no new scan for 4 days, Peek shows the day of the last scan ("No tracking update since …") and "Parcels often go quiet on long flights, at customs or over a weekend.", with "Get help from STO Express" (to STO's Chinese online customer service). No tracking update (`快递单号没有记录更新`) is one of the topics in STO's online customer service. See [why tracking stops updating](guide:tracking-not-updating) and [tracking parcels from China](guide:tracking-from-china).
 
@@ -81,7 +81,7 @@ This page lists no phone number: Peek gives only contacts read in the text of ST
 
 An STO number's shape alone doesn't tell Peek it's STO's. Paste it all the same: [Peek](/) follows more than 5,500 carriers.
 
-For a `77` number with 15 digits, Peek asks STO Express, [BRT](carrier:brt) and (in China, or as a last resort elsewhere) [Yunda Express](carrier:yunda), showing "Checking tracking services…" meanwhile. If STO Express knows it (even if BRT or Yunda knows it too), STO Express wins and Peek names STO Express. If none of them, nor a tracking service, knows it, the line under the number says "not found yet · Peek keeps checking". Add it all the same: the parcel shows "Probably STO Express" and "Waiting for STO Express’s first scan", and Peek keeps asking STO. After a week with nothing, it asks you to check the number with the sender or choose another carrier.
+For a `77` number with 15 digits, Peek asks STO Express, [BRT](carrier:brt) and (in China, or as a last resort elsewhere) [Yunda Express](carrier:yunda), showing "Checking tracking services…" meanwhile. If STO Express knows it (even if BRT or Yunda knows it too), STO Express wins and Peek names STO Express. If none of them, nor a tracking service, knows it, the line under the number says "not found yet · Peek keeps checking". Add it all the same: the parcel's page asks "Do you know who delivers it?", with STO Express first, and Peek keeps asking STO. After a week with nothing, it asks you to check the number with the sender.
 
 Typed anywhere outside this page, Peek asks STO Express on its own only for `77` 15-digit numbers. For a 12-digit or 13-digit number, Peek asks some of the other carriers whose rules fit, and tracking services, and asks STO Express only if a tracking service names it. Typed in the box on this page, 12-, 13- and 15-digit numbers are asked of STO Express straight away too, and when several carriers know the number, you choose yours (on `77` 15-digit numbers, STO Express wins).
 

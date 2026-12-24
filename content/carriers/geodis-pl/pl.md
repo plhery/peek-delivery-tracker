@@ -3,7 +3,7 @@ title: GEODIS Polska (Pekaes): śledzenie przesyłki i statusy
 description: Śledzenie przesyłki GEODIS (dawniej Pekaes) po numerze z PL i 16 cyframi: co znaczą statusy, jak wygląda dostawa i odbiór z terminala, reklamacja i telefon.
 slug: geodis-polska-sledzenie
 published: 2026-10-30
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 GEODIS Polska to polska sieć przewozu palet i paczek francuskiej grupy GEODIS, której właścicielem są koleje SNCF. GEODIS przejął PEKAES w 2021 roku, a dziś sieć prowadzi spółka GEODIS Road Network z siedzibą w Błoniu. Co zrobić, zależy od tego, co przekazał ci nadawca:
@@ -78,7 +78,7 @@ Według stron GEODIS (stan na 30 października 2026):
 
 ## Śledzenie przesyłki GEODIS w Peek
 
-PL i 16 cyfr to nie znak rozpoznawczy GEODIS (PL oznacza Polskę), więc Peek nie rozpozna GEODIS Poland po samym numerze. I tak wklej numer: Peek śledzi ponad 5500 przewoźników. Zapyta GEODIS Poland, czy zna ten numer, a gdy zna, pokaże „GEODIS Poland ma tę przesyłkę.” Jeśli GEODIS jeszcze go nie zna, zobaczysz „Prawdopodobnie GEODIS Poland” i „Oczekiwanie na pierwszy skan przewoźnika GEODIS Poland”, a Peek będzie pytać dalej. Przewoźnika wybierzesz też sam: kliknij „Zmień” w wierszu przewoźnika i wskaż „GEODIS Poland” w sekcji „Pasują do numeru” albo wyszukaj go – znajdziesz go także, wpisując Pekaes. Samo „GEODIS” to GEODIS we Francji. Przy dodanej już przesyłce użyj „Zmień przewoźnika”. Link do Strefy Klienta z numerem przesyłki nie wymaga żadnego z tych kroków: Peek od razu przypisuje go do GEODIS Poland.
+PL i 16 cyfr to nie znak rozpoznawczy GEODIS (PL oznacza Polskę), więc Peek nie rozpozna GEODIS Poland po samym numerze. I tak wklej numer: Peek śledzi ponad 5500 przewoźników. Zapyta GEODIS Poland, czy zna ten numer, a gdy zna, pokaże „GEODIS Poland ma tę przesyłkę.” Jeśli GEODIS jeszcze go nie zna, strona przesyłki zapyta „Wiesz, kto dostarcza przesyłkę?”, z GEODIS Poland na pierwszym miejscu, a Peek będzie pytać dalej. Przewoźnika wybierzesz też sam: kliknij „Zmień” w wierszu przewoźnika i wskaż „GEODIS Poland” w sekcji „Pasują do numeru” albo wyszukaj go – znajdziesz go także, wpisując Pekaes. Samo „GEODIS” to GEODIS we Francji. Przy dodanej już przesyłce użyj „Zmień przewoźnika”. Link do Strefy Klienta z numerem przesyłki nie wymaga żadnego z tych kroków: Peek od razu przypisuje go do GEODIS Poland.
 
 Peek czyta angielską wersję Strefy Klienta i pokazuje status, każdy skan z lokalizacją terminala, godzinę doręczenia i kraj dostawy. Skany z polskich terminali odczytuje w czasie warszawskim, a skan z terminala za granicą ma godzinę lokalną tego terminala. Gdy wiersz `Pseudoscan` skasuje wcześniejsze skany, Peek też je pomija, a `Claim Received` nie zmienia statusu. Strona GEODIS nie podaje przewidywanej daty dostawy, wagi, nazwy usługi, nazwiska odbiorcy ani dowodu doręczenia. Peek pomija liczbę sztuk i kody terminali. Gdy przesyłka jest w drodze, Peek może zakończyć trasę na twojej mapie w miejscowości dostawy; udostępnione linki jej nie pokazują.
 

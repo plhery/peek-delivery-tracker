@@ -3,7 +3,7 @@ title: Śledzenie Posti: kod JJFI, statusy, automaty i kontakt
 description: Śledzenie przesyłek Posti (Finlandia) i SmartPosti: kody JJFI i FI, znaczenie statusów po angielsku, 5 dni w automacie OmaPosti, cło (3 € i 2 €) i kontakt.
 slug: sledzenie-posti
 published: 2026-11-22
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Posti to fiński operator pocztowy i paczkowy (działający w Estonii, na Łotwie i Litwie jako SmartPosti). Wklej identyfikator przesyłki (*item ID*, np. 21-znakowy kod `JJFI…` albo międzynarodowy numer `…FI`) w pole powyżej lub sprawdź go na [stronie śledzenia Posti](https://www.posti.fi/en/tracking) i w aplikacji OmaPosti, aby zobaczyć angielskie statusy, kod odbioru i termin przechowywania.
@@ -92,7 +92,7 @@ W Estonii, na Łotwie i Litwie Posti działa jako SmartPosti: wyszukiwarka Peek 
 
 Peek czyta Posti po angielsku i wyświetla każdy status z opisem wyjaśniającym, miejscowość każdego skanu na mapie, wagę, wymiary oraz nazwę i adres punktu odbioru. Godziny wyświetlają się w strefie Twojego urządzenia; na peektracker.com oraz w aplikacjach na iPhone'a i Androida historia kończy się wierszem „Godziny w twojej strefie czasowej:” z jej nazwą. Po czterech dniach bez nowego skanu notka Peek przy przesyłce pokazuje „Poproś przewoźnika Posti o pomoc”, co prowadzi do obsługi klienta Posti. Peek pokazuje szacowany przez Posti dzień doręczenia lub wybrany przedział godzin, ale nie kod odbioru ani nadawcę. Numer obejmujący wiele paczek nie jest śledzony, a stare paczki widnieją jako nieznalezione.
 
-Gdy masz paczkę otwartą na ekranie albo w dniu doręczenia przy włączonych powiadomieniach, Peek sprawdza status do co 10 minut, a w dniu zeskanowania w doręczeniu od 6:00 czasu lokalnego co 2 minuty, dopóki odpowiada własny system Posti (przez same usługi śledzenia co godzinę, co 3 godziny po dniu bez nowości i do co 15 minut tego dnia). Poza tym oraz po dwóch dniach bez nowych zdarzeń (po 12 godzinach, gdy przesyłka ma jeszcze status „Zarejestrowana” lub „Przyjęta przez przewoźnika”) sprawdza raz na godzinę, a po siedmiu dniach bez nowości na etapie „Zarejestrowana” — co 6 godzin. Gdy doręczenie przejmie inny przewoźnik, Peek przejmuje jego tempo. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Powiadomienia ustawisz na „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”.
+Gdy masz paczkę otwartą na ekranie albo w dniu doręczenia przy włączonych powiadomieniach, Peek sprawdza status do co 10 minut, a w dniu zeskanowania w doręczeniu od 6:00 czasu lokalnego co 2 minuty, dopóki odpowiada własny system Posti (przez same usługi śledzenia co godzinę, co 3 godziny po dniu bez nowości i do co 15 minut tego dnia). Poza tym oraz po dwóch dniach bez nowych zdarzeń (po 12 godzinach, gdy przesyłka ma jeszcze status „Zarejestrowana” lub „Przyjęta przez przewoźnika”) sprawdza raz na godzinę, a po siedmiu dniach bez nowości na etapie „Zarejestrowana” — co 6 godzin. W dniu doręczenia po kilku godzinach bez nowości Peek sprawdza rzadziej. Gdy doręczenie przejmie inny przewoźnik, Peek przejmuje jego tempo. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Powiadomienia ustawisz na „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”.
 
 ## Pytania o śledzenie Posti
 

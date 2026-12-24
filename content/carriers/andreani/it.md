@@ -3,7 +3,7 @@ title: Tracciamento Andreani: numeri e stati in Argentina
 description: Traccia un pacco Andreani in Argentina: come sono i numeri a 15 cifre, cosa significano gli stati in spagnolo e cosa fare se il pacco è fermo.
 slug: tracciamento-andreani
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Andreani è un corriere di pacchi in Argentina. Il catalogo di Peek lo elenca in Argentina e Brasile, anche come Correo Andreani e Grupo Logístico Andreani. Se hai fatto un acquisto online, il negozio potrebbe spedire con Andreani: il numero di tracciamento è nell’e-mail di spedizione o nella pagina dell’ordine. Incolla il numero, oppure un link di tracciamento andreani.com, nella casella qui sopra. Il tracciamento di Andreani è su andreani.com; Peek legge direttamente quel servizio e questa pagina spiega ogni passaggio in italiano.
@@ -61,7 +61,7 @@ Peek non ha potuto leggere il sito web di Andreani, quindi questa pagina non rip
 
 **Solo `Pendiente de ingreso`.** Il mittente ha creato la spedizione ma non ha ancora affidato il pacco ad Andreani. Peek mostra «Etichetta creata». Chiedi al negozio se ha già spedito l’ordine.
 
-**Nessun risultato.** Il tracciamento di Andreani potrebbe non conoscere ancora il numero. Registrato sotto Andreani, il pacco mostra «In attesa di Andreani» e Peek continua a chiedere. Se dopo due giorni Andreani non conosce ancora il numero, Peek ti chiede di controllarlo, scegliere un altro corriere o eliminare il pacco: verificalo con il negozio. Vedi [perché il tracciamento non si aggiorna](guide:tracking-not-updating).
+**Nessun risultato.** Il tracciamento di Andreani potrebbe non conoscere ancora il numero. Registrato sotto Andreani, il pacco mostra «In attesa di Andreani» e Peek continua a chiedere. Se dopo due giorni Andreani non conosce ancora il numero, Peek lo segnala e aggiunge che un pacco dall’estero può impiegare giorni a comparire: verifica il numero con il negozio. Vedi [perché il tracciamento non si aggiorna](guide:tracking-not-updating).
 
 **Fermo da giorni.** Se la riga più recente ha quattro giorni o più e il pacco è ancora su «Etichetta creata», «Preso in carico» o «In transito», Peek lo segnala con il giorno di quella riga: «Nessun aggiornamento da …». Spesso nel fine settimana non ci sono scansioni. Se non cambia nulla, chiedi al negozio.
 
@@ -83,7 +83,7 @@ Per un acquisto online, rivolgiti prima al negozio: ha prenotato la spedizione e
 
 Un numero di 15 cifre da solo non dice a [Peek](/) che si tratta di Andreani. Incollalo comunque: Peek segue più di 5.500 corrieri.
 
-**Un numero che inizia con `36000`, `31000` o `30000`.** Peek interroga Andreani e BRT insieme (servizi di tracciamento solo se nessuno dei due conosce il numero) e mostra intanto «Verifica dei servizi di tracciamento…». Se Andreani ha il pacco, la riga sotto il numero indica Andreani con «ha questo pacco» e Peek lo archivia lì. In caso contrario mostra «non ancora trovato · Peek continua a controllare». Aggiungilo comunque: il pacco mostrerà «Probabilmente Andreani» e «In attesa della prima scansione di Andreani», e Peek continuerà a chiedere ad Andreani ogni 6 ore dopo le prime ore se è nell’app iPhone o Android o nel tuo account. Per una ricerca senza account, Peek controlla nelle prime 6 ore, poi quando apri il link (al massimo ogni 6 ore, e al massimo una volta al giorno dopo i primi due giorni) e, con le notifiche attive, una volta al giorno fino a 30 giorni dalla ricerca. Dopo una settimana senza esito, invita a verificare il numero con il mittente o a scegliere un altro corriere.
+**Un numero che inizia con `36000`, `31000` o `30000`.** Peek interroga Andreani e BRT insieme (servizi di tracciamento solo se nessuno dei due conosce il numero) e mostra intanto «Verifica dei servizi di tracciamento…». Se Andreani ha il pacco, la riga sotto il numero indica Andreani con «ha questo pacco» e Peek lo archivia lì. In caso contrario mostra «non ancora trovato · Peek continua a controllare». Aggiungilo comunque: la pagina del pacco chiederà «Sai chi lo consegna?», con Andreani per primo, e Peek continuerà a chiedere ad Andreani ogni 6 ore dopo le prime ore se è nell’app iPhone o Android o nel tuo account. Per una ricerca senza account, Peek controlla nelle prime 6 ore, poi quando apri il link (al massimo ogni 6 ore, e al massimo una volta al giorno dopo i primi due giorni) e, con le notifiche attive, una volta al giorno fino a 30 giorni dalla ricerca. Dopo una settimana senza esito, invita a verificare il numero con il mittente.
 
 **Un link andreani.com.** Incolla il link di tracciamento con `/envio/`. Peek indica subito Andreani («Corriere rilevato») e segue il numero nel link, anche se contiene lettere.
 

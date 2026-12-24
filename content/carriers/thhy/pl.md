@@ -3,7 +3,7 @@ title: Śledzenie Tianhui Hengyuan (THHY): numery AT i skany
 description: Śledź przesyłkę Tianhui Hengyuan (天汇恒源, THHY) z Chin: jak wygląda numer AT…TH, które wpisy są prawdziwymi skanami, a które generowane z góry.
 slug: sledzenie-tianhui-hengyuan
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Tianhui Hengyuan (天汇恒源, zapisywane też jako THHY lub TH) to chiński spedytor. Jeśli sklep w Chinach nadał przez niego twoje zamówienie, numer ma postać `AT`, dziesięć cyfr i `TH` albo `TH`, jedenaście cyfr i `CN` — wklej go w polu powyżej. Peek nie zna żadnej strony internetowej tej firmy, a jej śledzenie działa pod gołym adresem serwera. Czytaj te zapisy ostrożnie: po pierwszych własnych wpisach Tianhui Hengyuan kolejne są generowane według skryptu i nie pokazują, gdzie faktycznie znajduje się paczka.
@@ -66,7 +66,7 @@ Peek nie znalazł czasów dostawy Tianhui Hengyuan ani zasad dotyczących prób 
 
 **Tracker pokazuje dalsze etapy niż Peek.** Peek wstrzymuje te linie: to wpisy ze skryptu (wyżej) albo wpisy utworzone z wyprzedzeniem względem swojej daty (niżej). Kieruj się terminem podanym przez sklep i odezwij się do sprzedawcy, gdy minie.
 
-**Nic nie znaleziono.** Dla nieznanego numeru tracker Tianhui Hengyuan zwraca jeden wynik z twoim numerem w polu `参考号` (referencja) i wszystkimi pozostałymi polami pustymi. Peek pokazuje wtedy „Oczekiwanie na przewoźnika Tianhui Hengyuan”, a jeśli dwa dni po tym, jak tracker odpowiedział, że nie zna numeru, nic innego na niego nie odpowiada, prosi o sprawdzenie numeru, wybór innego przewoźnika lub usunięcie przesyłki. Porównaj więc numer znak po znaku z wiadomością od sprzedawcy.
+**Nic nie znaleziono.** Dla nieznanego numeru tracker Tianhui Hengyuan zwraca jeden wynik z twoim numerem w polu `参考号` (referencja) i wszystkimi pozostałymi polami pustymi. Peek pokazuje wtedy „Oczekiwanie na przewoźnika Tianhui Hengyuan”, a jeśli dwa dni po tym, jak tracker odpowiedział, że nie zna numeru, nic innego na niego nie odpowiada, informuje o tym i dodaje, że przesyłka z zagranicy może pojawić się dopiero po kilku dniach. Porównaj numer znak po znaku z wiadomością od sprzedawcy.
 
 **Dostarczona, ale nic nie przyszło.** Skan doręczenia pochodzi od firmy doręczającej, a nie z własnych wpisów Tianhui Hengyuan: najpierw zapytaj tego przewoźnika, a potem sprzedawcę. Zobacz [dostarczona, ale nieotrzymana](guide:delivered-not-received).
 

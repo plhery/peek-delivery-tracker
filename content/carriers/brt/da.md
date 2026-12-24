@@ -3,7 +3,7 @@ title: BRT sporing: numre, statusser og missede leveringer
 description: Spor en BRT-pakke i eller fra Italien: hvor du finder BRTcode eller forsendelsesnummer, BRT's engelske statusser, misset levering, bokse og kontakt.
 slug: brt-spor-pakke
 published: 2026-10-10
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 BRT er en italiensk ekspreskurér, der ligesom DPD er en del af Geopost-koncernen. Spor en pakke med linket i BRT's SMS eller e-mail, med "Where is my shipment?" på [brt.it](https://www.brt.it/en/) eller ved at indsætte nummeret i feltet ovenfor. BRT sender det nummer, BRTcode, når den overtager pakken, hvis afsenderen gav dine kontaktoplysninger.
@@ -93,7 +93,7 @@ Bologna-nummeret på BRT's dokumenter er dets kontor, ikke kundeservice.
 
 Peek placerer hver scannings sted på et kort, viser vægten og kan give besked, når status ændrer sig. Den udelader afsender, modtager, butiksreference, kolliantal og volumen. Den viser hverken navn eller adresse på afhentningsstedet, kun sidste afhentningsdag, når BRT oplyser den. Peek viser den forventede dag, som BRT giver for nogle pakker; mangler den, kan det for et 14-cifret nummer vise leveringsestimatet fra DPD's sporing, som også læser BRT's numre, eller fra Chronoposts, hvis Chronopost bragte pakken til Italien. Estimatet forsvinder, når dets dag er forbi, eller tidligere hvis BRT leverer eller returnerer pakken, lægger den på et afhentningssted, gør et mislykket leveringsforsøg eller melder om et problem. BRT's scanningstider har ingen tidszone: Peek læser dem i italiensk tid, eller i et depots lokale tid i udlandet, og viser BRT's egen historik i BRT's rækkefølge.
 
-Mens du har pakken åben, eller på dens leveringsdag med notifikationer slået til, tjekker Peek op til hvert 10. minut, og op til hvert 2. minut på den dag pakken går ud til levering, fra kl. 6.00 lokal tid eller, når DPD's eller Chronoposts estimat giver et tidsvindue, fra en halv time før det åbner, mens BRT's eller DPD's egen sporing svarer (hvert 5. minut når DPD's sporing kræver en browser; kun gennem sporingstjenester hver time, hver 3. time efter en stille dag og op til hvert 15. minut den dag); ellers hver time. Efter to dage uden nyt (12 timer mens pakken stadig viser "Label created" eller "Received by carrier") tjekker Peek hver time, og hver 6. time efter syv dage uden nyt på "Label created". Når pakkens notifikationer er slået fra, og ingen har åbnet Peek eller pakkens link inden for den seneste time, tjekker Peek den hver 6. time, også når den er ude til levering.
+Mens du har pakken åben, eller på dens leveringsdag med notifikationer slået til, tjekker Peek op til hvert 10. minut, og op til hvert 2. minut på den dag pakken går ud til levering, fra kl. 6.00 lokal tid eller, når DPD's eller Chronoposts estimat giver et tidsvindue, fra en halv time før det åbner, mens BRT's eller DPD's egen sporing svarer (hvert 5. minut når DPD's sporing kræver en browser; kun gennem sporingstjenester hver time, hver 3. time efter en stille dag og op til hvert 15. minut den dag); ellers hver time. På leveringsdagen tjekker Peek sjældnere efter nogle timer uden nyt, medmindre der er oplyst et leveringstidsrum. Efter to dage uden nyt (12 timer mens pakken stadig viser "Label created" eller "Received by carrier") tjekker Peek hver time, og hver 6. time efter syv dage uden nyt på "Label created". Når pakkens notifikationer er slået fra, og ingen har åbnet Peek eller pakkens link inden for den seneste time, tjekker Peek den hver 6. time, også når den er ude til levering.
 
 ## Spørgsmål om BRT-sporing
 

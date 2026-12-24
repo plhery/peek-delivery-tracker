@@ -3,7 +3,7 @@ title: Tracciamento TSJY (通世集运): numeri d’ordine e stati
 description: Traccia un pacco consolidato TSJY (通世集运) dalla Cina: formato di un numero TSJY…CN, significato degli stati in cinese e quando subentra 17FEIA.
 slug: tracciamento-tsjy
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-25
 ---
 
 TSJY (通世集运) è un servizio di consolidamento pacchi in Cina gestito da 苏州通世供应链有限公司, azienda logistica di Suzhou. Acquisti su siti cinesi come Taobao, Tmall, Pinduoduo, JD o Douyin e i negozi spediscono gli articoli al magazzino TSJY di Suzhou. TSJY li custodisce, li riunisce in un unico pacco e li spedisce all’estero. Traccia il tuo codice TSJY sul [sito di TSJY](https://www.tsjy56.com/), sotto 订单查询 (ricerca ordini), oppure incollalo nella casella qui sopra.
@@ -116,7 +116,7 @@ Peek legge il tracker di TSJY: ogni riga con luogo e ora. Omette origine, paese 
 
 Quando TSJY fornisce un codice 17FEIA, o un numero di linea la cui forma punta a un corriere noto a Peek, Peek interroga quel corriere. Finché quel corriere non mostra una scansione almeno recente quanto l’ultima di TSJY, Peek resta sul tracciamento TSJY mostrando già chi consegna («Consegna con 17FEIA», oppure «Annunciato a 17FEIA, non ancora ricevuto» finché 17FEIA ha solo l’annuncio senza proprie scansioni) e quel numero. Poi Peek segue il pacco lì e conserva la cronologia di TSJY.
 
-Mentre tieni il pacco aperto in Peek, oppure il giorno della consegna con le notifiche attive, Peek controlla fino a ogni 10 minuti finché il tracker proprio di TSJY risponde (quando subentra 17FEIA o il corriere finale, Peek segue la cadenza di quel corriere, inclusa fino a ogni 2 minuti dalle 6:00 ora locale il giorno della consegna se il suo tracker diretto risponde; tramite i soli servizi di tracciamento, ogni ora, ogni 3 ore dopo un giorno senza novità e fino a ogni 15 minuti nel giorno della consegna). Altrimenti, e dopo due giorni senza novità (12 ore finché il pacco resta su «Etichetta creata» o «Preso in carico»), Peek controlla ogni ora; e se resta su «Etichetta creata» per sette giorni, ogni 6 ore. Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Può avvisarti per «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Peek non può contattare TSJY, 17FEIA né i negozi al posto tuo.
+Mentre tieni il pacco aperto in Peek, oppure il giorno della consegna con le notifiche attive, Peek controlla fino a ogni 10 minuti finché il tracker proprio di TSJY risponde (quando subentra 17FEIA o il corriere finale, Peek segue la cadenza di quel corriere, inclusa fino a ogni 2 minuti dalle 6:00 ora locale il giorno della consegna se il suo tracker diretto risponde; tramite i soli servizi di tracciamento, ogni ora, ogni 3 ore dopo un giorno senza novità e fino a ogni 15 minuti nel giorno della consegna). Altrimenti, e dopo due giorni senza novità (12 ore finché il pacco resta su «Etichetta creata» o «Preso in carico»), Peek controlla ogni ora; e se resta su «Etichetta creata» per sette giorni, ogni 6 ore. Nel giorno della consegna, dopo qualche ora senza novità, Peek controlla meno spesso. Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Può avvisarti per «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Peek non può contattare TSJY, 17FEIA né i negozi al posto tuo.
 
 ## Domande sul tracciamento TSJY
 

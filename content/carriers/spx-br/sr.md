@@ -3,7 +3,7 @@ title: Praćenje SPX Express Brazil: Shopee porudžbine i statusi
 description: Pratite SPX Express (Shopee Xpress) pošiljku u Brazilu: BR brojevi, portugalski statusi, 3 pokušaja dostave, Agência Shopee i povraćaj novca.
 slug: spx-express-brazil-pracenje-posiljke
 published: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-25
 ---
 
 SPX Express (Shopee Xpress) je sopstvena logistička mreža Shopee-a u Brazilu koja dostavlja porudžbine Entrega Padrão na vaša vrata (do 3 pokušaja) ili na preuzimno mesto Agência Shopee (čuva se 7 radnih dana). Pratite svoj `BR` broj za praćenje u aplikaciji Shopee („Eu” > „Minhas Compras” > „Status de Envio”), na spx.com.br ili tako što ćete ga nalepiti u polje iznad.
@@ -103,7 +103,7 @@ Peek čita isto praćenje kao spx.com.br i prikazuje status, sopstvene redove SP
 
 Dok SPX još ne zna broj, Peek prikazuje „Waiting for SPX Express Brazil” i nastavlja da proverava. Ako ga SPX i dalje ne zna dva dana kasnije i ništa drugo nije odgovorilo za njega, Peek to javlja i dodaje da paket iz inostranstva može da se pojavi tek za nekoliko dana. Na Peek nalogu broj se zatim ponovo proverava samo 3 i 7 dana posle dodavanja, a posle 14 dana više ne, osim ako se paket osveži ili se otvori njegov link. Ako je paket još na putu i prođu 4 dana bez novog skena, Peek prikazuje „Get help from SPX Express Brazil”, što otvara stranicu radnog vremena korisničke podrške Shopee-a.
 
-Dok imate paket otvoren ili na dan njegove dostave sa uključenim obaveštenjima, Peek proverava do svakih 10 minuta, ili svaka 2 minuta od 6:00 po lokalnom vremenu na dan kada SPX skenira paket kao na dostavi, dok odgovara sopstveni traker SPX-a; inače na sat vremena. Samo putem servisa za praćenje na sat vremena, svaka 3 sata posle mirnog dana i do svakih 15 minuta tog dana dok ga držite otvorenim ili su obaveštenja uključena. Posle dva dana bez vesti (12 sati dok paket još pokazuje „Label created” ili „Received by carrier”) Peek proverava na sat vremena, a svakih 6 sati posle sedam dana bez novosti na „Label created”. Kada su obaveštenja za paket isključena i niko u poslednjih sat vremena nije otvorio Peek ni link paketa, Peek ga proverava na svakih 6 sati, čak i kada je paket na dostavi. Može da vas obaveštava uz „Every scan”, „Important steps” ili „Delivery only”. Ne može da kontaktira SPX ili Shopee umesto vas.
+Dok imate paket otvoren ili na dan njegove dostave sa uključenim obaveštenjima, Peek proverava do svakih 10 minuta, ili svaka 2 minuta od 6:00 po lokalnom vremenu na dan kada SPX skenira paket kao na dostavi, dok odgovara sopstveni traker SPX-a; inače na sat vremena. Na dan dostave Peek posle nekoliko sati bez novosti proverava ređe. Samo putem servisa za praćenje na sat vremena, svaka 3 sata posle mirnog dana i do svakih 15 minuta tog dana dok ga držite otvorenim ili su obaveštenja uključena. Posle dva dana bez vesti (12 sati dok paket još pokazuje „Label created” ili „Received by carrier”) Peek proverava na sat vremena, a svakih 6 sati posle sedam dana bez novosti na „Label created”. Kada su obaveštenja za paket isključena i niko u poslednjih sat vremena nije otvorio Peek ni link paketa, Peek ga proverava na svakih 6 sati, čak i kada je paket na dostavi. Može da vas obaveštava uz „Every scan”, „Important steps” ili „Delivery only”. Ne može da kontaktira SPX ili Shopee umesto vas.
 
 ## Pitanja o praćenju SPX Express Brazila
 

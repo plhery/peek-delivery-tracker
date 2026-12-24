@@ -3,7 +3,7 @@ title: FAN Courier International Tracking: AWB und Status
 description: Verfolge ein FAN Courier International-Paket: AWB-Format, Status auf fancourier.eu, Locker, verpasste Zustellungen, Beschwerden und Kontakt.
 slug: fan-courier-international-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-25
 ---
 
 FAN Courier International ist der grenzüberschreitende Dienst des rumänischen Paketdienstes FAN Courier, ausgelegt für Online-Shops mit Versand in ganz Europa. Er befördert Pakete auf der Straße über ein eigenes Partnernetzwerk und betreibt ein eigenes Tracking: Gib die AWB-Nummer auf [der Seite Track Delivery von fancourier.eu](https://fancourier.eu/track-order) ein. Die AWB erhältst du vom versendenden Shop, meist in der Versandmail.
@@ -82,7 +82,7 @@ fancourier.eu nennt E-Mail und Formular, aber keine Telefonnummer. Für ein Pake
 
 ## Ein FAN Courier International-Paket mit Peek verfolgen
 
-Füge die AWB oben ins Feld ein. Eine Nummer aus 16 Ziffern, `F` und 4 Ziffern passt nur zu FAN Courier International, sodass [Peek](/) direkt beim Hinzufügen dort nachfragt: die Zeile zeigt „Peek fragt bei FAN Courier International nach …“ und danach „FAN Courier International hat dieses Paket.“, sobald FAN sie kennt. Eine ganz neue AWB kann „noch nicht gefunden · Peek prüft weiter“ zeigen, und Peek fragt nach dem Hinzufügen weiter nach. Zum manuellen Auswählen tippe auf „Ändern“: FAN Courier International steht unter „Passt zu dieser Nummer“ und wird auch über „FAN Courier (EU)“ gefunden.
+Füge die AWB oben ins Feld ein. Eine Nummer aus 16 Ziffern, `F` und 4 Ziffern passt nur zu FAN Courier International, sodass [Peek](/) direkt beim Hinzufügen dort nachfragt: die Zeile zeigt „Peek fragt bei FAN Courier International nach…“ und danach „FAN Courier International hat dieses Paket.“, sobald FAN sie kennt. Eine ganz neue AWB kann „noch nicht gefunden · Peek prüft weiter“ zeigen, und Peek fragt nach dem Hinzufügen weiter nach. Zum manuellen Auswählen tippe auf „Ändern“: FAN Courier International steht unter „Passt zu dieser Nummer“ und wird auch über „FAN Courier (EU)“ gefunden.
 
 Eine 13-stellige AWB gehört zu FAN Courier: Peek fragt [FAN Courier](carrier:fan-courier) und andere Dienste mit ähnlichem Muster, niemals FAN Courier International. Wählst du trotzdem FAN Courier International, meldet die Zeile „vergibt keine Nummern wie diese“, und Peek fragt nicht nach. Ein von fancourier.eu kopierter Link enthält keine auslesbare Nummer – füge die AWB selbst ein.
 

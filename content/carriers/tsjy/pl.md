@@ -3,7 +3,7 @@ title: Śledzenie TSJY (通世集运): numery zamówień i statusy
 description: Śledź skonsolidowaną paczkę TSJY (通世集运) z Chin: jak wygląda numer TSJY…CN, co oznaczają chińskie statusy i kiedy przesyłkę przejmuje 17FEIA.
 slug: sledzenie-tsjy
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-25
 ---
 
 TSJY (通世集运) to usługa konsolidacji przesyłek w Chinach prowadzona przez 苏州通世供应链有限公司, firmę logistyczną z Suzhou. Kupujesz na chińskich platformach takich jak Taobao, Tmall, Pinduoduo, JD lub Douyin, a sklepy wysyłają towary do magazynu TSJY w Suzhou. TSJY przechowuje je, pakuje razem i wysyła za granicę. Swój numer TSJY sprawdzisz na [stronie TSJY](https://www.tsjy56.com/) w zakładce 订单查询 (wyszukiwanie zamówienia) lub po wklejeniu go w pole powyżej.
@@ -116,7 +116,7 @@ Peek odczytuje system TSJY: każdy wpis z miejscem i godziną. Pomija nadanie, k
 
 Gdy TSJY podaje numer 17FEIA albo numer linii wskazujący na przewoźnika znanego Peek, Peek pyta tego przewoźnika. Dopóki ten nie pokaże skanu co najmniej tak świeżego jak najnowszy w TSJY, Peek zostaje na śledzeniu TSJY, pokazując już, kto doręcza („Doręcza: 17FEIA”, lub „Zgłoszona przewoźnikowi 17FEIA, jeszcze nieprzyjęta”, gdy 17FEIA ma tylko zgłoszenie bez własnego skanu) wraz z jego numerem. Potem Peek śledzi przesyłkę u niego i zachowuje historię TSJY.
 
-Dopóki masz paczkę otwartą w Peek albo w dniu doręczenia przy włączonych powiadomieniach, Peek sprawdza ją nawet co 10 minut, dopóki własny system TSJY odpowiada (gdy 17FEIA lub lokalny kurier przejmuje przesyłkę, Peek przechodzi na rytm tego przewoźnika — w tym nawet co 2 minuty od 6:00 czasu lokalnego w dniu doręczenia, jeśli jego własny system odpowiada; przez same usługi śledzenia co godzinę, co 3 godziny po dniu bez nowości i do co 15 minut w dniu doręczenia). Poza tym oraz po dwóch dniach bez wieści (po 12 godzinach, gdy przesyłka nadal ma status „Zarejestrowana” lub „Przyjęta przez przewoźnika”) Peek sprawdza co godzinę, a jeśli przez siedem dni pozostaje na etapie „Zarejestrowana” — co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Może wysyłać powiadomienia „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. Peek nie kontaktuje się w twoim imieniu z TSJY, 17FEIA ani ze sklepami.
+Dopóki masz paczkę otwartą w Peek albo w dniu doręczenia przy włączonych powiadomieniach, Peek sprawdza ją nawet co 10 minut, dopóki własny system TSJY odpowiada (gdy 17FEIA lub lokalny kurier przejmuje przesyłkę, Peek przechodzi na rytm tego przewoźnika — w tym nawet co 2 minuty od 6:00 czasu lokalnego w dniu doręczenia, jeśli jego własny system odpowiada; przez same usługi śledzenia co godzinę, co 3 godziny po dniu bez nowości i do co 15 minut w dniu doręczenia). Poza tym oraz po dwóch dniach bez wieści (po 12 godzinach, gdy przesyłka nadal ma status „Zarejestrowana” lub „Przyjęta przez przewoźnika”) Peek sprawdza co godzinę, a jeśli przez siedem dni pozostaje na etapie „Zarejestrowana” — co 6 godzin. W dniu doręczenia po kilku godzinach bez nowości Peek sprawdza rzadziej. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Może wysyłać powiadomienia „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. Peek nie kontaktuje się w twoim imieniu z TSJY, 17FEIA ani ze sklepami.
 
 ## Pytania o śledzenie TSJY
 

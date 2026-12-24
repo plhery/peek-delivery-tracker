@@ -3,7 +3,7 @@ title: Śledzenie CVC (Си Ви Си): paczka w Bułgarii
 description: Śledź paczkę CVC (Си Ви Си, e-CVC) w Bułgarii w Peek: jak dodać numer i wybrać CVC, co oznaczają bułgarskie statusy i co zrobić, gdy przesyłka stoi.
 slug: sledzenie-cvc
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 CVC to bułgarski przewoźnik. Katalog Peek zna go także pod nazwami Си Ви Си, Си Ви Си ЕООД oraz e-CVC. Aby śledzić paczkę CVC, wklej link do śledzenia CVC w pole powyżej albo wklej sam numer i wybierz CVC jako przewoźnika: Peek nie rozpozna numeru CVC po samym kształcie. Numer podaje sklep lub osoba, która nadała paczkę. Własne śledzenie CVC działa pod adresem my.e-cvc.bg/track po bułgarsku: prosi o numer listu przewozowego i ma jeden przycisk, „Провери” (Sprawdź).
@@ -45,7 +45,7 @@ Strony CVC nie podają czasów dostaw, liczby prób doręczenia, adresów oddzia
 
 ## Paczka CVC bez aktualizacji, zaginiona lub zwrócona
 
-**Na razie nic.** Możliwe, że CVC jeszcze nie zarejestrowało numeru. Peek pokazuje wtedy „Oczekiwanie na przewoźnika CVC” i sprawdza dalej. Jeśli dwa dni po pierwszej takiej odpowiedzi CVC nadal nie zna numeru, Peek prosi o sprawdzenie numeru, wybór innego przewoźnika lub usunięcie paczki. Porównaj numer z e-mailem ze sklepu. Gdy po kilku dniach wciąż nic nie przychodzi, otwórz śledzenie CVC przyciskiem „Otwórz stronę przewoźnika CVC” na stronie paczki i zapytaj sklep, czy paczka faktycznie została wysłana.
+**Na razie nic.** Możliwe, że CVC jeszcze nie zarejestrowało numeru. Peek pokazuje wtedy „Oczekiwanie na przewoźnika CVC” i sprawdza dalej. Jeśli dwa dni po pierwszej takiej odpowiedzi CVC nadal nie zna numeru, Peek o tym informuje i dodaje, że przesyłka z zagranicy może pojawić się dopiero po kilku dniach. Porównaj numer z e-mailem ze sklepu. Gdy po kilku dniach wciąż nic nie przychodzi, otwórz śledzenie CVC przyciskiem „Otwórz stronę przewoźnika CVC” na stronie paczki i zapytaj sklep, czy paczka faktycznie została wysłana.
 
 **Brak wiadomości od kilku dni.** Po czterech dniach bez nowego wpisu przesyłka będąca wciąż na etapie „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie” dostaje oznaczenie „Brak aktualizacji od …” z dniem tej linii. Zobacz [dlaczego śledzenie się nie aktualizuje](guide:tracking-not-updating).
 

@@ -3,7 +3,7 @@ title: Allegro One csomagkövetés: One Box, One Punkt, One Kurier
 description: Allegro One csomag követése (One Box, One Punkt, One Kurier): A0/AD0 számok, státuszjelentések, 2 napos átvételi határidők, késések és panaszok.
 slug: allegro-one-csomagkovetes
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 Az Allegro One az Allegro lengyelországi kézbesítési hálózata — az Allegro One Box csomagautomaták, az Allegro One Punkt átvételi pontok és az Allegro One Kurier házhoz szállítás —, amely az Allegro Delivery keretében a DPD, a DHL és az ORLEN Paczka mellett működik. Kövesd az `A0`, `AD0` vagy `AD` csomagodat a „Moje przesyłki” részben az allegro.pl oldalon, az Allegro alkalmazásban, vagy a szám fenti mezőbe illesztésével; alább megtalálod az angol státuszok jelentését, a 2 napos átvételi határidőket és a panaszkezelési szabályokat.
@@ -86,7 +86,7 @@ A [Peek](/) azonnal Allegro One-ként ismeri fel az `A0` vagy `AD` plusz 8 betű
 
 Az Allegro nyomkövetését angolul olvassa (vagy lengyelül, ha lengyelül használod a Peeket), és a megfogalmazásokat úgy jeleníti meg, ahogy le vannak írva, az előzményekkel és a kézbesítési idővel. Az Allegro nem ad meg helyszíneket, így a térképre nincs mit kitűzni, és nem ad meg átvételi pont nevet, várható kézbesítést, súlyt vagy feladót sem.
 
-Amíg meg van nyitva nálad a csomag, vagy a kézbesítés napján bekapcsolt értesítésekkel, akár 10 percenként ellenőriz, vagy 2 percenként helyi idő szerint reggel 6 órától azon a napon, amikor az Allegro One kézbesítésre szkenneli a csomagot, amíg az Allegro One saját nyomkövetője válaszol (csak nyomkövetési szolgáltatásokon keresztül óránként, egy csendes nap után 3 óránként, aznap pedig akár 15 percenként); egyébként óránként. Értesítést küldhet minden szkennelésről, csak a fontos lépésekről vagy kizárólag a kézbesítés napján. Két hírmentes nap után (12 óra után, amíg a csomag még „Label created” vagy „Received by carrier” állapotot mutat) a Peek óránként ellenőriz, ha pedig a csomag hét napja újdonság nélkül áll „Label created” állapotban, 6 óránként. Ha a csomag értesítései ki vannak kapcsolva, és az elmúlt órában senki sem nyitotta meg a Peeket vagy a csomag linkjét, a Peek 6 óránként ellenőrzi, akkor is, ha a csomag már kézbesítés alatt van.
+Amíg meg van nyitva nálad a csomag, vagy a kézbesítés napján bekapcsolt értesítésekkel, akár 10 percenként ellenőriz, vagy 2 percenként helyi idő szerint reggel 6 órától azon a napon, amikor az Allegro One kézbesítésre szkenneli a csomagot, amíg az Allegro One saját nyomkövetője válaszol (csak nyomkövetési szolgáltatásokon keresztül óránként, egy csendes nap után 3 óránként, aznap pedig akár 15 percenként); egyébként óránként. Ha a kézbesítés napján néhány óráig nincs új hír, a Peek ritkábban ellenőriz. Értesítést küldhet minden szkennelésről, csak a fontos lépésekről vagy kizárólag a kézbesítés napján. Két hírmentes nap után (12 óra után, amíg a csomag még „Label created” vagy „Received by carrier” állapotot mutat) a Peek óránként ellenőriz, ha pedig a csomag hét napja újdonság nélkül áll „Label created” állapotban, 6 óránként. Ha a csomag értesítései ki vannak kapcsolva, és az elmúlt órában senki sem nyitotta meg a Peeket vagy a csomag linkjét, a Peek 6 óránként ellenőrzi, akkor is, ha a csomag már kézbesítés alatt van.
 
 ## Kérdések az Allegro One csomagkövetésről
 

@@ -3,7 +3,7 @@ title: FedEx tracking: numbers, statuses and missed deliveries
 description: Track a FedEx parcel by 12-, 15-, 20- or 22-digit number: Delivery exception, Clearance delay and other statuses, customs fees and lost-parcel rights.
 slug: fedex-tracking
 published: 2026-10-13
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Track a FedEx parcel by pasting your 12-digit, 15-digit, 20-digit FedEx Ground Economy or 22-digit tracking number (or a `fedex.com` tracking link) in the box above, or look it up directly on `fedex.com`. Below you'll find what scans such as `Delivery exception` and `Clearance delay` mean, how UK and Ireland import charges work, and your 30-day rights if an online order doesn't arrive.
@@ -69,7 +69,7 @@ Marked `Delivered` but not there? Check who signed on `fedex.com`, ask your hous
 
 [Peek](/) asks FedEx about 12- and 15-digit numbers whose check digit is right, though other carriers share those shapes. Peek first asks any carrier whose own rules fit the number, such as [BRT](carrier:brt) for 15 digits, then FedEx before tracking services. A number that fails the check, or a 15-digit one starting `8880`, `8881`, `30000`, `31000` or `36000`, isn't offered to FedEx: pick the carrier with "Change".
 
-Ground Economy's 20-digit numbers (`6129` or `7489`) with a valid check digit, and non-`420` 34-digit FedEx label barcodes, are named FedEx straight away. For 22-digit `96…` barcodes (a shape [Austrian Post](carrier:austrian-post), [USPS](carrier:usps) and [Estafeta](carrier:estafeta) share) and `420…` 34-digit label barcodes, FedEx is preferred: once FedEx has been asked without finding them yet, Peek shows "Probably FedEx" and "Waiting for FedEx’s first scan", keeps its regular pace for 30 days on a parcel in a Peek account, and after a week without a scan the parcel's page says "FedEx still doesn’t list it after a week. Check the number with the sender, or choose another carrier."
+Ground Economy's 20-digit numbers (`6129` or `7489`) with a valid check digit, and non-`420` 34-digit FedEx label barcodes, are named FedEx straight away. For 22-digit `96…` barcodes (a shape [Austrian Post](carrier:austrian-post), [USPS](carrier:usps) and [Estafeta](carrier:estafeta) share) and `420…` 34-digit label barcodes, FedEx is preferred: once FedEx has been asked without finding them yet, the parcel's page asks "Do you know who delivers it?", with FedEx first. Peek keeps its regular pace for 30 days on a parcel in a Peek account, and after a week the page adds "Still not found after a week: check the number with the sender."
 
 Pasting a `fedex.com` tracking link names FedEx straight away. Peek can track 12-, 15- or 20-digit numbers, or a checksum-valid 22- or 34-digit FedEx label barcode, at FedEx; for any other number it says "FedEx doesn’t issue numbers like this one". FedEx's 13-digit domestic numbers from Poland are followed as [FedEx Poland](carrier:fedex-pl). Once FedEx has answered for a parcel, tap "Open the FedEx website" to view the shipment on `fedex.com`.
 

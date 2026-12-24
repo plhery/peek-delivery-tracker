@@ -3,7 +3,7 @@ title: Seguimiento Express One: estados, puntos y contacto
 description: Sigue un paquete de Express One en Hungría: de dónde sale el número, significado de estados, puntos de recogida, taquillas y contacto.
 slug: seguimiento-express-one
 published: 2026-11-22
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Express One Hungary es una mensajería húngara propiedad de [Austrian Post](carrier:austrian-post) que reparte para tiendas online con unos 700 repartidores y más de 2300 puntos de recogida y taquillas. Sigue un paquete con su ID de paquete en [tracking.expressone.hu](https://tracking.expressone.hu/) o pégalo en el recuadro de arriba. El número llega en el correo que envía Express One cuando el paquete queda registrado y entra en su red.
@@ -84,7 +84,7 @@ Un número de 13 dígitos no se consulta automáticamente en Express One: [Peek]
 
 Los escaneos de Express One llevan hora sin zona horaria: Peek los interpreta según el reloj del lugar del escaneo (hora de Hungría para escaneos en Hungría) y los muestra en tu zona horaria («Horas en tu zona horaria:»). Lee el estado y, en escaneos de hub, la ciudad y el país. `Successful delivery` cuenta como entregado y un trayecto de vuelta como devuelto. Un escaneo desconocido mantiene su texto sin etapa. No incluye entrega prevista, peso, punto de recogida, barra de progreso ni firma.
 
-Peek consulta directamente a Express One hasta cada 10 minutos, o cada 2 minutos desde las 6:00 según el reloj del último escaneo (hora de Hungría en Hungría) el día en que Express One lo marca en reparto, mientras el paquete esté abierto en Peek o el día de entrega con las notificaciones activadas; si no, cada hora. Tras dos días sin novedades (12 horas si sigue en «Etiqueta creada» o «Admitido por el transportista»), Peek comprueba cada hora. Para las notificaciones puedes elegir «Cada escaneo», «Pasos importantes» o «Solo la entrega». Tras cuatro días sin escaneos en tránsito, fuera de aduana o incidencia marcada, Peek muestra «Sin novedades desde el…», recuerda que «Los paquetes suelen quedarse sin novedades en vuelos largos, en la aduana o el fin de semana.» y ofrece «Pide ayuda a Express One».
+Peek consulta directamente a Express One hasta cada 10 minutos, o cada 2 minutos desde las 6:00 según el reloj del último escaneo (hora de Hungría en Hungría) el día en que Express One lo marca en reparto, mientras el paquete esté abierto en Peek o el día de entrega con las notificaciones activadas; si no, cada hora. El día de entrega, tras unas horas sin novedades, Peek comprueba con menos frecuencia. Tras dos días sin novedades (12 horas si sigue en «Etiqueta creada» o «Admitido por el transportista»), Peek comprueba cada hora. Para las notificaciones puedes elegir «Cada escaneo», «Pasos importantes» o «Solo la entrega». Tras cuatro días sin escaneos en tránsito, fuera de aduana o incidencia marcada, Peek muestra «Sin novedades desde el…», recuerda que «Los paquetes suelen quedarse sin novedades en vuelos largos, en la aduana o el fin de semana.» y ofrece «Pide ayuda a Express One».
 
 ## Preguntas frecuentes sobre Express One
 

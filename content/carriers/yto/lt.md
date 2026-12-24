@@ -3,7 +3,7 @@ title: YTO Express siuntų sekimas: YT numeriai, būsenos, kontaktai
 description: Sekite YTO Express (圆通) siuntą: kaip atrodo YT ir YTG numeriai, ką reiškia kiniški nuskaitymai, kur siuntos laukia Kinijoje ir kontaktai.
 slug: yto-express-siuntu-sekimas
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 „YTO Express“ (圆通速递, Yuantong) yra Kinijos skubiųjų siuntų bendrovė, įkurta Šanchajuje 2000 m., turinti daugiau nei 5 000 padalinių visoje Kinijoje. YTO numeris dažnai priklauso siuntai Kinijos viduje: užsakymui iš „Taobao“, „Pinduoduo“ arba „Douyin“ — platformų, kurias aptarnauja YTO — pakeliui į tarpininko sandėlį arba pažįstamo adresą. Sekite jį [YTO sekimo puslapyje](https://www.yto.net.cn/ytoExpress/waybill/search), kuris yra tik kinų kalba, arba laukelyje aukščiau. YTO paslaugas užsienyje vykdo „YTO International“, turinti savo sekimą svetainėje [ytoglobal.com](https://www.ytoglobal.com/service).
@@ -96,7 +96,7 @@ Peek skaito paties YTO sekimą Kinijoje, o ne „YTO International“. Jis rodo 
 
 YTO nepateikia numatomos pristatymo datos. Peek praleidžia atsiėmimo adresus: juos turi paties YTO sekiklis. YTO atsako į bet kurį galiojančio formato numerį, todėl nuskaitymų nebuvimas dar neįrodo klaidos: Peek tikrina toliau. Jei po YTO priskirta siunta po dviejų dienų vis dar neturi įrašo YTO sistemoje ir niekas kitas dėl jos neatsakė, Peek apie tai praneša ir priduria, kad siunta iš užsienio gali pasirodyti tik po kelių dienų. Peek paskyroje numeris paskui vėl tikrinamas tik praėjus 3 ir 7 dienoms nuo pridėjimo, o po 14 dienų nebetikrinamas, nebent siunta atnaujinama rankiniu būdu arba atidaroma jos nuoroda.
 
-Kol laikote siuntą atidarytą arba jos pristatymo dieną su įjungtais pranešimais, tikrina iki kas 10 minučių arba kas 2 minutes nuo 6.00 val. Kinijos laiku tą dieną, kai YTO nuskaito siuntą kaip pristatomą, kol atsako paties YTO sekiklis (tik per sekimo paslaugas — kas valandą, kas 3 valandas po ramios dienos ir iki kas 15 minučių tą dieną); kitu metu — kas valandą. Po dviejų dienų be naujo nuskaitymo (po 12 valandų, kol rodo „Received by carrier“) tikrina kas valandą, o po septynių dienų be naujienų ties „Label created“ — kas 6 valandas. Kai siuntos pranešimai išjungti ir per pastarąją valandą niekas neatidarė Peek ar siuntos nuorodos, Peek ją tikrina kas 6 valandas, net kai siunta išvežta pristatyti. Gali pranešti per „Every scan“, „Important steps“ arba „Delivery only“. Susisiekti su YTO ar pardavėju už jus negali.
+Kol laikote siuntą atidarytą arba jos pristatymo dieną su įjungtais pranešimais, tikrina iki kas 10 minučių arba kas 2 minutes nuo 6.00 val. Kinijos laiku tą dieną, kai YTO nuskaito siuntą kaip pristatomą, kol atsako paties YTO sekiklis (tik per sekimo paslaugas — kas valandą, kas 3 valandas po ramios dienos ir iki kas 15 minučių tą dieną); kitu metu — kas valandą. Pristatymo dieną po kelių valandų be naujienų Peek tikrina rečiau. Po dviejų dienų be naujo nuskaitymo (po 12 valandų, kol rodo „Received by carrier“) tikrina kas valandą, o po septynių dienų be naujienų ties „Label created“ — kas 6 valandas. Kai siuntos pranešimai išjungti ir per pastarąją valandą niekas neatidarė Peek ar siuntos nuorodos, Peek ją tikrina kas 6 valandas, net kai siunta išvežta pristatyti. Gali pranešti per „Every scan“, „Important steps“ arba „Delivery only“. Susisiekti su YTO ar pardavėju už jus negali.
 
 ## Klausimai apie YTO Express sekimą
 
@@ -110,7 +110,7 @@ Pasirašyta gavus: kurjeris perdavė siuntą ir tai užfiksavo (`PDA正常签收
 
 ### Kodėl mano YTO numeris nerodo sekimo?
 
-YTO dar nenuskaitė siuntos, numeris klaidingas arba važtaraštis senesnis nei YTO jį laiko paieškoje: tris–šešis mėnesius, nurodo privatumo politika. Patikrinkite numerį su pardavėju arba įklijuokite jį į Peek, kuris tikrina toliau ir, jei YTO po dviejų dienų vis dar neturi įrašo, paprašo jį patikrinti, pasirinkti kitą vežėją arba ištrinti siuntą.
+YTO dar nenuskaitė siuntos, numeris klaidingas arba važtaraštis senesnis nei YTO jį laiko paieškoje: tris–šešis mėnesius, nurodo privatumo politika. Patikrinkite numerį su pardavėju arba įklijuokite jį į Peek, kuris tikrina toliau ir, jei YTO po dviejų dienų vis dar neturi įrašo, apie tai praneša ir priduria, kad siunta iš užsienio gali pasirodyti tik po kelių dienų.
 
 ### Ar YTO Express pristato už Kinijos ribų?
 

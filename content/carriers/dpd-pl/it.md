@@ -3,7 +3,7 @@ title: Tracking DPD Polonia (DPD Polska): stati e punti Pickup
 description: Segui un pacco DPD Polonia con il codice di 14 caratteri: significato degli stati in inglese, punti DPD Pickup, reclami e assistenza.
 slug: dpd-poland-tracking
 published: 2026-11-21
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 DPD Poland (DPD Polska), con sede a Varsavia, è il corriere polacco del gruppo Geopost, controllato dalla francese [La Poste](carrier:la-poste). Puoi rintracciare una spedizione sulla [pagina Track & Trace di DPD Polonia](https://tracktrace.dpd.com.pl/EN/findParcel) inserendo il numero di pacco a 14 caratteri, oppure incollarlo direttamente nel riquadro qui sopra. Di solito il negozio lo invia nell'e-mail di conferma spedizione o nella pagina dell'ordine.
@@ -73,7 +73,7 @@ DPD risponde entro **30 giorni di calendario** dal reclamo completo. Per i servi
 
 Peek legge il tracking inglese di DPD Polonia e mostra stato, cronologia e ora di consegna. Tutte le righe, anche la registrazione iniziale e le scansioni all'estero, sono lette sul fuso di Varsavia (`Europe/Warsaw`) e convertite nel tuo («Orari nel tuo fuso orario: …»). Il portale non fornisce città della scansione, data stimata, mittente né peso. Dopo `Sent outside Poland`, Peek continua a leggere il tracking di DPD Polonia, che mostra le scansioni della rete DPD del Paese d'arrivo fino alla consegna, senza interrogare il tracking di quella società; non acquisisce il nuovo numero generato con `Parcel return`.
 
-Mentre tieni il pacco aperto sullo schermo, o nel giorno di consegna con notifiche attive, Peek controlla il tracking diretto fino a ogni 10 minuti, e fino a ogni 2 minuti quando entra «In consegna» (quel giorno dalle 6:00 ora locale finché risponde direttamente il portale DPD Polonia); negli altri momenti, e dopo due giorni senza novità (12 ore se resta su «Etichetta creata» o «Preso in carico»), controlla ogni ora, e ogni 6 ore dopo sette giorni senza novità su «Etichetta creata». Tramite i servizi di tracciamento controlla fino a ogni 15 minuti in quel giorno «In consegna» alle stesse condizioni, altrimenti ogni ora, o ogni 3 ore dopo un giorno senza aggiornamenti. Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Puoi scegliere notifiche per «Ogni scansione», «Passaggi importanti» o «Solo la consegna».
+Mentre tieni il pacco aperto sullo schermo, o nel giorno di consegna con notifiche attive, Peek controlla il tracking diretto fino a ogni 10 minuti, e fino a ogni 2 minuti quando entra «In consegna» (quel giorno dalle 6:00 ora locale finché risponde direttamente il portale DPD Polonia); negli altri momenti, e dopo due giorni senza novità (12 ore se resta su «Etichetta creata» o «Preso in carico»), controlla ogni ora, e ogni 6 ore dopo sette giorni senza novità su «Etichetta creata». Tramite i servizi di tracciamento controlla fino a ogni 15 minuti in quel giorno «In consegna» alle stesse condizioni, altrimenti ogni ora, o ogni 3 ore dopo un giorno senza aggiornamenti. Nel giorno della consegna, dopo qualche ora senza novità, Peek controlla meno spesso. Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Puoi scegliere notifiche per «Ogni scansione», «Passaggi importanti» o «Solo la consegna».
 
 ## Domande frequenti sul tracking DPD Polonia
 

@@ -3,7 +3,7 @@ title: Seguimento Foxpost: estados, cacifos e contactos
 description: Segue uma encomenda da Foxpost na Hungria: número CLFOX, significado dos estados húngaros, levantamento em cacifo, prazos e contactos.
 slug: seguimento-foxpost
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 A Foxpost é um serviço de encomendas húngaro que entrega nos seus cacifos e ao domicílio em toda a Hungria; desde janeiro de 2026 integrou também a Packeta Hungary. Acompanha uma encomenda em [foxpost.hu](https://foxpost.hu/csomagkovetes/) ou cola o número na caixa acima. O número aparece no fim do e-mail que a Foxpost envia quando a encomenda é criada e começa normalmente por `CLFOX`.
@@ -74,7 +74,7 @@ Nas páginas de contacto da Foxpost:
 
 ## Seguir encomendas da Foxpost com o Peek
 
-O [Peek](/) identifica logo a Foxpost para números `CLFOX`. Para um número de entrega ao domicílio começado por `66639` (10 a 20 dígitos), o Peek consulta primeiro a Foxpost junto de outras transportadoras do mesmo comprimento e seleciona Foxpost assim que a reconhecer. Enquanto a Foxpost ainda não o conhecer, o Peek mostra «Provavelmente Foxpost» e continua a verificar. Também podes escolher Foxpost com «Alterar» ou colar uma ligação de foxpost.hu com `code=` (de /csomagkovetes/ ou /en/parcel-tracking), que identifica a Foxpost qualquer que seja o número. Números `Z` seguem para a Packeta.
+O [Peek](/) identifica logo a Foxpost para números `CLFOX`. Para um número de entrega ao domicílio começado por `66639` (10 a 20 dígitos), o Peek consulta primeiro a Foxpost junto de outras transportadoras do mesmo comprimento e seleciona Foxpost assim que a reconhecer. Enquanto nenhuma o conhecer, a página da encomenda pergunta «Sabes quem entrega a encomenda?», com a Foxpost em primeiro lugar, e o Peek continua a verificar. Também podes escolher Foxpost com «Alterar» ou colar uma ligação de foxpost.hu com `code=` (de /csomagkovetes/ ou /en/parcel-tracking), que identifica a Foxpost qualquer que seja o número. Números `Z` seguem para a Packeta.
 
 O Peek mostra o histórico próprio da Foxpost lendo as horas na hora de Budapeste. Algumas leituras ficam em húngaro. Mostra o remetente (em geral a loja) e o cacifo de destino ou espera, e pode notificar-te quando o estado muda. Não há data prevista nem peso, e número de pedido e dados de pagamento ficam de fora.
 

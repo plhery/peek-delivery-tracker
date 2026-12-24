@@ -3,7 +3,7 @@ title: Śledzenie Early Bird: statusy, poranne dostawy i automaty
 description: Śledź paczkę Early Bird w Szwecji: format numeru, znaczenie statusów, dostawa nocna i poranna, automaty iBoxen oraz kontakt.
 slug: sledzenie-early-bird
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Early Bird to szwedzka firma kurierska. Jej kurierzy dostarczają zamówienia internetowe razem z poranną gazetą, więc paczka trafia zazwyczaj w nocy lub wczesnym rankiem pod drzwi albo do skrzynki pocztowej. Śledzisz ją na [stronie Track & help Early Bird](https://earlybird.se/en/track-and-help) (po szwedzku na earlybird.se/spara-och-hjalp), przez link z SMS-a lub e-maila Early Bird albo wklejając numer w pole powyżej. Numer znajdziesz w wiadomości od Early Bird lub w szczegółach zamówienia ze sklepu.
@@ -84,7 +84,7 @@ Na [stronie Contact us Early Bird](https://earlybird.se/en/contact-us) nie podan
 
 ## Śledzenie paczki Early Bird w Peek
 
-- **20-cyfrowy numer Early Bird.** Wklej go w [Peek](/). Ponieważ numery PostNord wyglądają podobnie, Peek wyświetla „Sprawdzanie usług śledzenia…” i pyta najpierw Early Bird wraz z PostNord i innymi pasującymi przewoźnikami. Gdy Early Bird ją zna, pokazuje „Early Bird ma tę przesyłkę.”. Jeśli żaden przewoźnik jej jeszcze nie zna, wskazuje Early Bird jako prawdopodobnego: wyświetla „Prawdopodobnie Early Bird” oraz „Oczekiwanie na pierwszy skan przewoźnika Early Bird” i sprawdza dalej. Aby przypisać Early Bird od razu, naciśnij „Zmień” przed dodaniem i wybierz Early Bird pod „Pasują do numeru” albo użyj później „Zmień przewoźnika”.
+- **20-cyfrowy numer Early Bird.** Wklej go w [Peek](/). Ponieważ numery PostNord wyglądają podobnie, Peek wyświetla „Sprawdzanie usług śledzenia…” i pyta najpierw Early Bird wraz z PostNord i innymi pasującymi przewoźnikami. Gdy Early Bird ją zna, pokazuje „Early Bird ma tę przesyłkę.”. Jeśli żaden przewoźnik jej jeszcze nie zna, Peek pyta na jej stronie „Wiesz, kto dostarcza przesyłkę?”, z Early Bird na pierwszym miejscu, i sprawdza dalej. Aby przypisać Early Bird od razu, naciśnij „Zmień” przed dodaniem i wybierz Early Bird pod „Pasują do numeru” albo użyj później „Zmień przewoźnika”.
 - **Link śledzenia Early Bird.** Link z earlybird.se do `spara-och-hjalp`, `en/track-and-help` lub `tracking` z `id=`, albo track.earlybird.se z `a=`, od razu wskazuje Early Bird niezależnie od numeru.
 - **Inny numer referencyjny.** Wklej go mimo to: Peek śledzi ponad 5500 przewoźników. Aby śledzić go w Early Bird, naciśnij „Zmień” i wyszukaj Early Bird (lub użyj potem „Zmień przewoźnika”). Dla Early Bird Peek przyjmuje 8–30 liter i cyfr, a 20-cyfrowy numer zaczynający się od `00` wymaga poprawnej cyfry kontrolnej; w przeciwnym razie zgłasza, że Early Bird „nie wydaje takich numerów”.
 - **Brak na liście.** Paczka przypisana do Early Bird pokazuje „Oczekiwanie na przewoźnika Early Bird”, dopóki się nie pojawi, a Peek pyta dalej. Jeśli Early Bird odrzuci numer jako błędny, Peek pokaże „Sprawdź numer śledzenia”.

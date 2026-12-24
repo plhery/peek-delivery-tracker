@@ -3,7 +3,7 @@ title: Sledování Allegro One: One Box, One Punkt a One Kurier
 description: Sleduj zásilku Allegro One (One Box, One Punkt, One Kurier): čísla A0/AD0, významy stavů, 2denní lhůty vyzvednutí, zpoždění a reklamace.
 slug: allegro-one-sledovani-zasilek
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 Allegro One je doručovací síť Allegro v Polsku — výdejní boxy Allegro One Box, výdejní místa Allegro One Punkt a doručení domů Allegro One Kurier — provozovaná v rámci Allegro Delivery vedle DPD, DHL a ORLEN Paczka. Svou zásilku `A0`, `AD0` nebo `AD` můžeš sledovat v sekci „Moje przesyłki“ na allegro.pl, v aplikaci Allegro nebo vložením čísla do pole výše; níže najdeš významy anglických stavů, dvoudenní lhůty k vyzvednutí a pravidla reklamací.
@@ -86,7 +86,7 @@ Zákaznický servis pro zásilky Allegro Delivery, včetně Allegro One, zajiš�
 
 Čte sledování Allegro v angličtině, nebo v polštině, pokud Peek používáš v polštině, a zobrazuje formulace přesně tak, jak jsou zapsané, včetně historie a času doručení. Allegro neposkytuje místa, takže na mapě není co připnout, ani název výdejního místa, očekávané doručení, hmotnost či odesílatele.
 
-Zatímco máš zásilku otevřenou, nebo v den jejího doručení se zapnutými oznámeními, kontroluje ji až každých 10 minut, případně každé 2 minuty od 6:00 místního času v den, kdy Allegro One zásilku naskenuje k doručení, dokud vlastní sledovač Allegro One odpovídá (pouze přes sledovací služby každou hodinu, po dni klidu každé 3 hodiny a v ten den až každých 15 minut); jinak každou hodinu. Může tě upozorňovat na každý sken, jen na důležité kroky nebo pouze v den doručení. Po dvou dnech bez zpráv (12 hodinách, dokud zásilka stále zobrazuje „Label created“ nebo „Received by carrier“) kontroluje Peek každou hodinu a po sedmi dnech bez novinek ve stavu „Label created“ každých 6 hodin. Když má balík vypnutá oznámení a nikdo za poslední hodinu neotevřel Peek ani odkaz balíku, Peek ho kontroluje každých 6 hodin, i když je balík v rozvozu.
+Zatímco máš zásilku otevřenou, nebo v den jejího doručení se zapnutými oznámeními, kontroluje ji až každých 10 minut, případně každé 2 minuty od 6:00 místního času v den, kdy Allegro One zásilku naskenuje k doručení, dokud vlastní sledovač Allegro One odpovídá (pouze přes sledovací služby každou hodinu, po dni klidu každé 3 hodiny a v ten den až každých 15 minut); jinak každou hodinu. V den doručení Peek po několika hodinách bez zpráv kontroluje méně často. Může tě upozorňovat na každý sken, jen na důležité kroky nebo pouze v den doručení. Po dvou dnech bez zpráv (12 hodinách, dokud zásilka stále zobrazuje „Label created“ nebo „Received by carrier“) kontroluje Peek každou hodinu a po sedmi dnech bez novinek ve stavu „Label created“ každých 6 hodin. Když má balík vypnutá oznámení a nikdo za poslední hodinu neotevřel Peek ani odkaz balíku, Peek ho kontroluje každých 6 hodin, i když je balík v rozvozu.
 
 ## Otázky ke sledování Allegro One
 

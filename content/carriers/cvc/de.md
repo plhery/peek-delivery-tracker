@@ -3,7 +3,7 @@ title: CVC Sendungsverfolgung (Си Ви Си): Paket in Bulgarien
 description: CVC-Paket (Си Ви Си, e-CVC) in Bulgarien mit Peek verfolgen: Nummer hinzufügen, CVC wählen, bulgarische Status erklärt und Hilfe bei Stillstand.
 slug: cvc-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 CVC ist ein Paketdienst in Bulgarien. Im Katalog von Peek ist er auch als Си Ви Си, Си Ви Си ЕООД und e-CVC bekannt. Um ein CVC-Paket zu verfolgen, füge oben einen Link zum CVC-Tracking ein, oder füge die Nummer ein und wähle CVC als Paketdienst: An der Form allein erkennt Peek keine CVC-Nummer. Die Nummer kommt vom Shop oder von der Person, die das Paket verschickt hat. Das eigene Tracking von CVC liegt auf my.e-cvc.bg/track auf Bulgarisch: es fragt nach der Frachtbriefnummer und hat eine einzige Schaltfläche, „Провери“ (Prüfen).
@@ -45,7 +45,7 @@ Auf den Seiten von CVC stehen keine Lieferzeiten, Zustellversuche, Filialen, Nac
 
 ## CVC-Paket aktualisiert nicht, verloren oder zurückgesandt
 
-**Noch nichts zu sehen.** Möglicherweise kennt CVC die Nummer noch nicht. Peek zeigt dann „Warten auf CVC“ und fragt weiter nach. Kennt CVC die Nummer zwei Tage nach seiner ersten solchen Antwort noch immer nicht, bittet Peek dich, sie zu prüfen, einen anderen Paketdienst zu wählen oder das Paket zu löschen. Vergleiche die Nummer mit der E-Mail des Shops. Kommt nach einigen Tagen nichts, öffne das CVC-Tracking über „Website von CVC öffnen“ auf der Paketseite und frage beim Shop nach, ob wirklich verschickt wurde.
+**Noch nichts zu sehen.** Möglicherweise kennt CVC die Nummer noch nicht. Peek zeigt dann „Warten auf CVC“ und fragt weiter nach. Kennt CVC die Nummer zwei Tage nach seiner ersten solchen Antwort noch immer nicht, weist Peek darauf hin und ergänzt, dass es bei einem Paket aus dem Ausland Tage dauern kann, bis es auftaucht. Vergleiche die Nummer mit der E-Mail des Shops. Kommt nach einigen Tagen nichts, öffne das CVC-Tracking über „Website von CVC öffnen“ auf der Paketseite und frage beim Shop nach, ob wirklich verschickt wurde.
 
 **Tagelang keine Neuigkeiten.** Nach vier Tagen ohne neuen Eintrag erhält ein Paket im Status „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“ den Hinweis „Keine Aktualisierung seit …“ mit dem Tag dieser Zeile. Siehe [warum sich die Sendungsverfolgung nicht aktualisiert](guide:tracking-not-updating).
 

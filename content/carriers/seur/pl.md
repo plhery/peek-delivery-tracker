@@ -3,7 +3,7 @@ title: Śledzenie przesyłek SEUR: numer, statusy i punkty Pickup
 description: Śledź paczkę SEUR z Hiszpanii do Polski: formaty numerów, znaczenie hiszpańskich statusów, punkty Pickup, doręczenie w sieci Geopost i kontakt.
 slug: sledzenie-seur
 published: 2026-11-17
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 SEUR to hiszpańska firma kurierska z grupy Geopost — tej samej, do której należą [DPD Polska](carrier:dpd-pl), [DPD Szwajcaria](carrier:dpd-ch), [Chronopost](carrier:chronopost) i [BRT](carrier:brt). Paczkę sprawdzisz bez konta w miSEUR na seur.com, przez link SEUR albo wklejając numer powyżej.
@@ -83,7 +83,7 @@ Z SEUR skontaktujesz się w sekcji wsparcia miSEUR na seur.com. W Polsce dla sie
 
 Peek pokazuje status, historię i wagę, bez mapy z braku lokalizacji. Niektóre skany pozostają po hiszpańsku; opóźnienia nie zmieniają etapu. Peek czyta czas madrycki („Godziny w twojej strefie czasowej: …”), a wielopaki śledzi przez zewnętrzne serwisy.
 
-Peek sprawdza status do co 10 minut, gdy masz paczkę otwartą albo w dniu doręczenia masz włączone powiadomienia, a w pozostałych przypadkach co godzinę (także po dwóch dniach bez zmian lub 12 godzinach na „Zarejestrowana” bądź „Przyjęta przez przewoźnika”). Przy „W doręczeniu” od 6:00 czasu madryckiego sprawdza do co 2 minut, dopóki odpowiada sam SEUR; przez zewnętrzne serwisy co godzinę, po dobie bez skanu co 3 godziny, a w dniu doręczenia do co 15 minut, gdy masz paczkę otwartą albo włączone powiadomienia („Każdy skan”, „Ważne etapy”, „Tylko doręczenie”).
+Peek sprawdza status do co 10 minut, gdy masz paczkę otwartą albo w dniu doręczenia masz włączone powiadomienia, a w pozostałych przypadkach co godzinę (także po dwóch dniach bez zmian lub 12 godzinach na „Zarejestrowana” bądź „Przyjęta przez przewoźnika”). Przy „W doręczeniu” od 6:00 czasu madryckiego sprawdza do co 2 minut, dopóki odpowiada sam SEUR; przez zewnętrzne serwisy co godzinę, po dobie bez skanu co 3 godziny, a w dniu doręczenia do co 15 minut, gdy masz paczkę otwartą albo włączone powiadomienia („Każdy skan”, „Ważne etapy”, „Tylko doręczenie”). W dniu doręczenia po kilku godzinach bez nowości Peek sprawdza rzadziej.
 
 ## Najczęstsze pytania o śledzenie SEUR
 

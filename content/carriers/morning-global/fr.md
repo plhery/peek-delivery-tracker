@@ -3,7 +3,7 @@ title: Suivi Morning Global : numéros BR…MG, statuts et contacts
 description: Suis un colis Morning Global depuis Hong Kong ou la Chine continentale : format BR…MG, statuts, livraison locale, douane UE et contacts.
 slug: suivi-morning-global
 published: 2026-11-21
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Morning Global (MG), fondé en 1987, est la branche internationale de Morning Express Group, un groupe de messagerie basé à Hong Kong. Il expédie des colis à l'international pour des boutiques en ligne et des places de marché, dispose de bureaux à Hong Kong et à travers la Chine continentale, et confie généralement la remise finale à un partenaire dans ton pays. Suis le numéro communiqué par la boutique sur la [page Trace & Track de Morning Global](https://www.morninglobal.com/trace-track/), en anglais, ou colle-le dans le champ ci-dessus.
@@ -63,7 +63,7 @@ Quand la description d'une ligne précise le statut, Peek affiche le statut suiv
 
 Les clients contractuels de Morning Global étant les boutiques expéditrices, adresse-toi d'abord au vendeur ou à la plateforme d'achat.
 
-**Pas encore trouvé.** Si le transporteur n'est pas encore tranché mais que le code suit la forme `BR…MG` (sans clé postale valide), Peek affiche « Probablement Morning Global » et « En attente du premier scan de Morning Global » tout en poursuivant ses vérifications ; si le code passe aussi la clé de contrôle postale (`BR482910576MG`), Peek interroge Morning Global et [Chronopost](carrier:chronopost) et retient celui qui reconnaît l'envoi. Une fois classé sous Morning Global, il affiche « En attente de Morning Global ». Si rien n'apparaît au bout d'une semaine, vérifie le numéro auprès du marchand.
+**Pas encore trouvé.** Si le transporteur n'est pas encore tranché mais que le code suit la forme `BR…MG` (sans clé postale valide), la page du colis demande « Sais-tu qui le livre ? », avec Morning Global en premier, pendant que Peek poursuit ses vérifications ; si le code passe aussi la clé de contrôle postale (`BR482910576MG`), Peek interroge Morning Global et [Chronopost](carrier:chronopost) et retient celui qui reconnaît l'envoi. Une fois classé sous Morning Global, il affiche « En attente de Morning Global ». Si rien n'apparaît au bout d'une semaine, vérifie le numéro auprès du marchand.
 
 **Bloqué sur `Order Created` ou sans mise à jour.** `Order Created` signifie que le marchand n'a pas encore remis le colis. En cours de route, après quatre jours sans nouvelle ligne, Peek signale le jour de la dernière étape (« Aucune mise à jour depuis lun 12 oct ») ; après `Handed Over for Delivery`, demande le numéro du transporteur local ([pourquoi le suivi ne bouge plus](guide:tracking-not-updating)).
 

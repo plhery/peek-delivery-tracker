@@ -3,7 +3,7 @@ title: UPS pakket volgen: 1Z-nummers, statussen en Access Points
 description: Volg een UPS pakket: hoe een 1Z-nummer eruitziet, wat Exception en andere UPS-statussen betekenen, Access Points, invoerkosten en rechten bij verlies.
 slug: ups-pakket-volgen
 published: 2026-11-27
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Trackingnummers van UPS (United Parcel Service) beginnen meestal met `1Z`. Plak het nummer of een UPS-trackinglink in het zoekvak hierboven om je pakket te volgen; de eigen trackingpagina van UPS staat op ups.com.
@@ -68,9 +68,9 @@ Staat de status op `DELIVERED` maar ligt er niets? De pagina van UPS kan tonen w
 
 ## UPS-pakketten volgen met Peek
 
-[Peek](/) herkent UPS meteen bij een `1Z`-nummer met een kloppend controlecijfer; met een fout controlecijfer weigert UPS het als verkeerd ingetikt. Links met een `1Z`-nummer werken ook. Peek vraagt alleen `1Z`-nummers op bij UPS: andere formaten gaan via trackingdiensten.
+[Peek](/) herkent UPS meteen bij een `1Z`-nummer met een kloppend controlecijfer; met een fout controlecijfer weigert UPS het als verkeerd ingetikt. Links met een `1Z`-nummer werken ook. Bij UPS vraagt Peek `1Z`-nummers op, 18 cijfers die met `80` beginnen en 26 cijfers die met `9261` beginnen: andere formaten gaan via trackingdiensten.
 
-Peek opent de trackingpagina van ups.com in een browser op de eigen server en leest het antwoord uit: zolang je het pakket open hebt, of op de bezorgdag met meldingen aan, tot elke 10 minuten, en elke 5 minuten vanaf 6:00 uur lokale tijd op de dag dat UPS het pakket als uit voor bezorging scant, zolang UPS zelf antwoordt (alleen via trackingdiensten elk uur, elke 3 uur na een stille dag en op die dag tot elke 15 minuten); anders elk uur. Na twee dagen zonder nieuws (12 uur zolang het pakket nog "Label created" of "Received by carrier" toont) controleert Peek elk uur, en elke 6 uur na zeven dagen zonder nieuws op "Label created". Staan de meldingen voor het pakket uit en heeft niemand het afgelopen uur Peek of de link van het pakket geopend, dan controleert Peek het elke 6 uur, ook als het uit voor bezorging is. Weigert UPS of is alleen de status leesbaar, dan vullen trackingdiensten de geschiedenis aan. Peek toont de status, elke scan op een kaart met exact tijdstip, de geplande bezorgdag (nooit een tijdvak), het bezorgtijdstip en, zolang het pakket wacht, naam en adres van het Access Point. Meldingen kunnen bij elke scan, bij belangrijke stappen of alleen op de bezorgdag.
+Peek opent de trackingpagina van ups.com in een browser op de eigen server en leest het antwoord uit: zolang je het pakket open hebt, of op de bezorgdag met meldingen aan, tot elke 10 minuten, en elke 5 minuten vanaf 6:00 uur lokale tijd op de dag dat UPS het pakket als uit voor bezorging scant, zolang UPS zelf antwoordt (alleen via trackingdiensten elk uur, elke 3 uur na een stille dag en op die dag tot elke 15 minuten); anders elk uur. Op de bezorgdag controleert Peek na een paar uur zonder nieuws minder vaak, tenzij er een tijdvak is opgegeven. Na twee dagen zonder nieuws (12 uur zolang het pakket nog "Label created" of "Received by carrier" toont) controleert Peek elk uur, en elke 6 uur na zeven dagen zonder nieuws op "Label created". Staan de meldingen voor het pakket uit en heeft niemand het afgelopen uur Peek of de link van het pakket geopend, dan controleert Peek het elke 6 uur, ook als het uit voor bezorging is. Weigert UPS of is alleen de status leesbaar, dan vullen trackingdiensten de geschiedenis aan. Peek toont de status, elke scan op een kaart met exact tijdstip, de geplande bezorgdag (nooit een tijdvak), het bezorgtijdstip en, zolang het pakket wacht, naam en adres van het Access Point. Meldingen kunnen bij elke scan, bij belangrijke stappen of alleen op de bezorgdag.
 
 Peek laat het afleverbewijs en de achterlaatplek weg en toont geen bezorgfoto of gewicht. Wanneer UPS een Ground Saver-pakket overdraagt aan [US Postal Service](carrier:usps) en het nummer noemt, volgt Peek het pakket daar verder zodra USPS voortgang toont ("Delivery with USPS").
 

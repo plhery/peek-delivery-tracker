@@ -3,7 +3,7 @@ title: Śledzenie Andreani: numery i statusy w Argentynie
 description: Śledź paczkę Andreani w Argentynie: jak wyglądają 15-cyfrowe numery, co oznaczają hiszpańskie statusy i co zrobić, gdy przesyłka stoi.
 slug: sledzenie-andreani
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Andreani to firma kurierska w Argentynie. Katalog Peek wymienia ją w Argentynie i Brazylii, także jako Correo Andreani i Grupo Logístico Andreani. Jeśli kupiłeś coś w internecie, sklep może wysłać paczkę przez Andreani: numer śledzenia znajdziesz w e-mailu wysyłkowym sklepu lub na stronie zamówienia. Wklej numer albo link śledzenia z andreani.com w pole powyżej. Własna wyszukiwarka Andreani działa na andreani.com; Peek odczytuje ten serwis, a ta strona wyjaśnia każdy etap po polsku.
@@ -61,7 +61,7 @@ Peek nie mógł odczytać strony internetowej Andreani, więc ta strona nie poda
 
 **Tylko `Pendiente de ingreso`.** Nadawca utworzył przesyłkę, lecz nie przekazał jeszcze paczki do Andreani. Peek pokazuje „Zarejestrowana”. Zapytaj sklep, czy zamówienie zostało już wysłane.
 
-**Brak wyników.** Wyszukiwarka Andreani może jeszcze nie znać numeru. Zapisana pod Andreani paczka pokazuje „Oczekiwanie na przewoźnika Andreani”, a Peek pyta dalej. Jeśli po dwóch dniach Andreani nadal nie zna numeru, Peek prosi o sprawdzenie go, wybór innego przewoźnika albo usunięcie przesyłki: potwierdź numer w sklepie. Zobacz [dlaczego śledzenie się nie aktualizuje](guide:tracking-not-updating).
+**Brak wyników.** Wyszukiwarka Andreani może jeszcze nie znać numeru. Zapisana pod Andreani paczka pokazuje „Oczekiwanie na przewoźnika Andreani”, a Peek pyta dalej. Jeśli po dwóch dniach Andreani nadal nie zna numeru, Peek o tym informuje i dodaje, że przesyłka z zagranicy może pojawić się dopiero po kilku dniach: potwierdź numer w sklepie. Zobacz [dlaczego śledzenie się nie aktualizuje](guide:tracking-not-updating).
 
 **Cisza od kilku dni.** Gdy najnowszy wpis ma co najmniej cztery dni, a paczka nadal ma status „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie”, Peek oznacza ją dniem tego wpisu: „Brak aktualizacji od …”. Przez weekend często nie ma nowych skanów. Jeśli nic się nie zmienia, zapytaj sklep.
 
@@ -83,7 +83,7 @@ Przy zakupach online zapytaj najpierw sklep: to on zamówił dostawę i ma szcze
 
 Po samych 15 cyfrach [Peek](/) nie rozpoznaje jednoznacznie Andreani. Wklej numer mimo to: Peek obsługuje ponad 5 500 przewoźników.
 
-**Numer zaczynający się od `36000`, `31000` lub `30000`.** Peek pyta równocześnie Andreani i BRT (usługi śledzenia dopiero wtedy, gdy żaden z nich nie zna numeru), wyświetlając „Sprawdzanie usług śledzenia…”. Jeśli Andreani ma paczkę, wiersz pod numerem wskazuje Andreani z dopiskiem „ma tę przesyłkę” i Peek przypisuje ją do Andreani. Jeśli nie, pojawia się „jeszcze nie znaleziono · Peek sprawdza dalej”. Dodaj przesyłkę mimo to: wyświetli „Prawdopodobnie Andreani” i „Oczekiwanie na pierwszy skan przewoźnika Andreani”, a Peek pyta Andreani co 6 godzin po pierwszych kilku godzinach w aplikacji na iPhone’a lub Androida albo na koncie. Przy wyszukiwaniu bez konta Peek sprawdza przez pierwsze 6 godzin, potem przy otwarciu linku (najwyżej co 6 godzin, a po dwóch dniach najwyżej raz dziennie) oraz przy włączonych powiadomieniach raz dziennie do 30 dni od wyszukiwania. Po tygodniu bez wyniku sugeruje sprawdzenie numeru u nadawcy lub wybór innego przewoźnika.
+**Numer zaczynający się od `36000`, `31000` lub `30000`.** Peek pyta równocześnie Andreani i BRT (usługi śledzenia dopiero wtedy, gdy żaden z nich nie zna numeru), wyświetlając „Sprawdzanie usług śledzenia…”. Jeśli Andreani ma paczkę, wiersz pod numerem wskazuje Andreani z dopiskiem „ma tę przesyłkę” i Peek przypisuje ją do Andreani. Jeśli nie, pojawia się „jeszcze nie znaleziono · Peek sprawdza dalej”. Dodaj przesyłkę mimo to: jej strona zapyta „Wiesz, kto dostarcza przesyłkę?”, z Andreani na pierwszym miejscu, a Peek pyta Andreani co 6 godzin po pierwszych kilku godzinach w aplikacji na iPhone’a lub Androida albo na koncie. Przy wyszukiwaniu bez konta Peek sprawdza przez pierwsze 6 godzin, potem przy otwarciu linku (najwyżej co 6 godzin, a po dwóch dniach najwyżej raz dziennie) oraz przy włączonych powiadomieniach raz dziennie do 30 dni od wyszukiwania. Po tygodniu bez wyniku sugeruje sprawdzenie numeru u nadawcy.
 
 **Link andreani.com.** Wklej link śledzenia zawierający `/envio/`. Peek od razu wskazuje Andreani („Wykryty przewoźnik”) i śledzi numer z linku, także referencje z literami.
 

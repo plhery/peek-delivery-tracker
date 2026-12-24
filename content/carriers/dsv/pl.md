@@ -3,7 +3,7 @@ title: Śledzenie DSV: numery przesyłek, statusy i DB Schenker
 description: Śledź przesyłkę DSV lub dawną DB Schenker (drogową, lotniczą, morską): jaki numer wpisać, znaczenie statusów, dostawa, reklamacje i kontakt.
 slug: sledzenie-dsv
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 DSV to duńska grupa transportowo-logistyczna realizująca przewozy drogowe, lotnicze i morskie, która w 2025 roku przejęła Schenker (DB Schenker) od Deutsche Bahn. Na dsv.com pole „Track your shipment” ma dwie opcje: „Track DSV shipment” otwiera system DSV (myDSV), a „Track Schenker shipment” dawny system DB Schenker. Konto nie jest wymagane. Numer pochodzi od zlecającego transport – zwykle nadawcy lub sklepu – wklej go w pole powyżej.
@@ -92,7 +92,7 @@ Strony pomocy DSV nie podają numeru telefonu do śledzenia przesyłek.
 
 ## Śledzenie przesyłki DSV w Peek
 
-Wklej 14-znakowy numer jak `DEKLM482917365`, a Peek zapyta DSV podczas dodawania („Sprawdzanie usług śledzenia…”) i wyświetli „DSV ma tę przesyłkę.”, gdy DSV ją rozpozna. Jeśli DSV jeszcze jej nie ma, karta pokaże „Oczekiwanie na pierwszy skan przewoźnika DSV” z podpisem „Prawdopodobnie DSV”, a Peek będzie sprawdzał dalej; po tygodniu zasugeruje sprawdzenie numeru lub wybór innego przewoźnika.
+Wklej 14-znakowy numer jak `DEKLM482917365`, a Peek zapyta DSV podczas dodawania („Sprawdzanie usług śledzenia…”) i wyświetli „DSV ma tę przesyłkę.”, gdy DSV ją rozpozna. Jeśli DSV jeszcze jej nie ma, jej strona zapyta „Wiesz, kto dostarcza przesyłkę?”, z DSV na pierwszym miejscu, a Peek będzie sprawdzał dalej; po tygodniu zasugeruje sprawdzenie numeru u nadawcy.
 
 Innych formatów Peek nie rozpoznaje automatycznie jako DSV. Wklej je mimo to: Peek śledzi ponad 5500 przewoźników. Aby ustawić DSV ręcznie, naciśnij „Zmień” i wyszukaj DSV – słowo „Schenker” też go znajduje („Znany też jako DB Schenker”). Dla dodanej przesyłki użyj „Zmień przewoźnika”. Link z mydsv.com (`?query=`) przypisuje DSV od razu, podobnie jak link ze śledzenia Schenker na dsv.com z parametrem `refNumber=`.
 
@@ -102,7 +102,7 @@ Peek pokazuje status, każdy etap w brzmieniu DSV z miastem i krajem oraz przewi
 
 Jeśli szwedzka firma Early Bird przekaże twoją paczkę do DSV lub DB Schenker, Peek wskaże DSV jako doręczyciela i zacznie je śledzić, gdy pojawią się nowsze skany.
 
-Gdy przesyłka jest otwarta w Peek albo w dniu doręczenia przy włączonych powiadomieniach, Peek sprawdza ją nawet co 10 minut, a co 2 minuty od 6:00 czasu lokalnego w dniu, w którym DSV zeskanuje ją do doręczenia, dopóki odpowiada własne śledzenie DSV (przez same usługi śledzenia co godzinę, co 3 godziny po dniu bez nowości i do co 15 minut tego dnia); w pozostałym czasie co godzinę, i powiadamia o „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. Po dwóch dniach bez zmian (po 12 godzinach przy „Zarejestrowana” lub „Przyjęta przez przewoźnika”) sprawdza co godzinę, a po siedmiu dniach bez nowości przy „Zarejestrowana” co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Jeśli przesyłka przez cztery dni nie ma nowego wpisu przy „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie”, Peek pokazuje „Brak aktualizacji od …” z dniem tego wpisu i link „Poproś przewoźnika DSV o pomoc”. Nie może skontaktować się z DSV ani nadawcą, zarezerwować dostawy ani złożyć reklamacji.
+Gdy przesyłka jest otwarta w Peek albo w dniu doręczenia przy włączonych powiadomieniach, Peek sprawdza ją nawet co 10 minut, a co 2 minuty od 6:00 czasu lokalnego w dniu, w którym DSV zeskanuje ją do doręczenia, dopóki odpowiada własne śledzenie DSV (przez same usługi śledzenia co godzinę, co 3 godziny po dniu bez nowości i do co 15 minut tego dnia); w pozostałym czasie co godzinę, i powiadamia o „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. W dniu doręczenia po kilku godzinach bez nowości Peek sprawdza rzadziej. Po dwóch dniach bez zmian (po 12 godzinach przy „Zarejestrowana” lub „Przyjęta przez przewoźnika”) sprawdza co godzinę, a po siedmiu dniach bez nowości przy „Zarejestrowana” co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Jeśli przesyłka przez cztery dni nie ma nowego wpisu przy „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie”, Peek pokazuje „Brak aktualizacji od …” z dniem tego wpisu i link „Poproś przewoźnika DSV o pomoc”. Nie może skontaktować się z DSV ani nadawcą, zarezerwować dostawy ani złożyć reklamacji.
 
 ## Pytania o śledzenie DSV
 

@@ -3,7 +3,7 @@ title: Sledování NACEX: číslo, španělské stavy a kontakt
 description: Sledujte balík NACEX ve Španělsku, Portugalsku nebo Andoře: formát pobočka/dodací list, španělské stavy, body NACEX.shop, dodací lhůty a 900 100 000.
 slug: nacex-sledovani-zasilek
 published: 2026-12-03
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Sledujte balík NACEX ve Španělsku, Portugalsku, Andoře a Nizozemsku zadáním jeho čísla zásilky (4místný kód franšízové pobočky, lomítko a 8místné číslo dodacího listu) na [nacex.es](https://www.nacex.es/) nebo do pole výše. Společnost NACEX, založená v roce 1995 a patřící do skupiny Logista, provozuje přes 4 000 bodů NACEX.shop a boxů a neumí vyhledávat podle čísla objednávky ani PSČ; zákaznická podpora ve Španělsku je na čísle 900 100 000 nebo na atencion.cliente@nacex.com.
@@ -88,7 +88,7 @@ Stránky NACEX uvádějí tyto kanály bez otevírací doby pro telefon, e-mail 
 
 [Peek](/) pozná číslo NACEX podle tvaru: přesně čtyři číslice, lomítko a osm číslic. Funguje také sledovací odkaz z nacex.es (s `intcli=`) nebo celý expediční e-mail.
 
-Dokud máte balík otevřený nebo v den jeho doručení se zapnutými oznámeními, kontroluje Peek až každých 10 minut, nebo každé 2 minuty od 6:00 UTC v den, kdy NACEX naskenuje balík do rozvozu, dokud odpovídá vlastní sledování NACEX (pouze přes sledovací služby každou hodinu, po dni bez novinek každé 3 hodiny a v ten den až každých 15 minut); jinak každou hodinu. Může vás upozorňovat na každý sken, důležité kroky nebo jen v den doručení. Po dvou dnech bez zpráv (12 hodin, dokud balík stále zobrazuje „Label created“ nebo „Received by carrier“) kontroluje Peek každou hodinu a po sedmi dnech bez novinek ve stavu „Label created“ každých 6 hodin. Když má balík vypnutá oznámení a nikdo za poslední hodinu neotevřel Peek ani odkaz balíku, Peek ho kontroluje každých 6 hodin, i když je balík v rozvozu. Zobrazuje stav a historii a na mapě místa, kde byl balík naskenován. Sledování NACEX uvádí čas pouze u doručení; u ostatních kroků vidíte jen den. Nemůže balík urychlit ani za vás kontaktovat NACEX.
+Dokud máte balík otevřený nebo v den jeho doručení se zapnutými oznámeními, kontroluje Peek až každých 10 minut, nebo každé 2 minuty od 6:00 UTC v den, kdy NACEX naskenuje balík do rozvozu, dokud odpovídá vlastní sledování NACEX (pouze přes sledovací služby každou hodinu, po dni bez novinek každé 3 hodiny a v ten den až každých 15 minut); jinak každou hodinu. V den doručení Peek po několika hodinách bez zpráv kontroluje méně často. Může vás upozorňovat na každý sken, důležité kroky nebo jen v den doručení. Po dvou dnech bez zpráv (12 hodin, dokud balík stále zobrazuje „Label created“ nebo „Received by carrier“) kontroluje Peek každou hodinu a po sedmi dnech bez novinek ve stavu „Label created“ každých 6 hodin. Když má balík vypnutá oznámení a nikdo za poslední hodinu neotevřel Peek ani odkaz balíku, Peek ho kontroluje každých 6 hodin, i když je balík v rozvozu. Zobrazuje stav a historii a na mapě místa, kde byl balík naskenován. Sledování NACEX uvádí čas pouze u doručení; u ostatních kroků vidíte jen den. Nemůže balík urychlit ani za vás kontaktovat NACEX.
 
 ## Otázky ke sledování NACEX
 

@@ -3,7 +3,7 @@ title: Rastreamento Early Bird: status, entrega noturna e armários
 description: Rastreie uma encomenda Early Bird na Suécia: onde encontrar o código, significado de cada status, entrega de madrugada, armários iBoxen e contato.
 slug: rastreamento-early-bird
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-25
 ---
 
 A Early Bird é uma transportadora sueca de encomendas. Seus entregadores levam pedidos de lojas virtuais junto com o jornal da manhã, então seu pacote normalmente chega durante a noite ou de madrugada, na sua porta ou na caixa de correio. Rastreie na [página Track & help da Early Bird](https://earlybird.se/en/track-and-help) (em sueco em earlybird.se/spara-och-hjalp), pelo link no SMS ou e-mail da Early Bird, ou colando o código no campo acima. O código consta na mensagem da Early Bird ou nos dados do pedido na loja.
@@ -84,7 +84,7 @@ A [página Contact us](https://earlybird.se/en/contact-us) da Early Bird não in
 
 ## Acompanhe uma encomenda Early Bird com o Peek
 
-- **Código Early Bird de 20 dígitos.** Cole no [Peek](/). Como os códigos da PostNord são parecidos, o Peek mostra "Consultando serviços de rastreamento…" e consulta a Early Bird primeiro, junto com PostNord e outras transportadoras compatíveis. Quando a Early Bird reconhece o código, o Peek diz "Early Bird está com esta encomenda." Se nenhuma reconhecer ainda, o Peek sugere Early Bird como provável transportadora: a encomenda mostra "Provavelmente Early Bird" e "Aguardando a primeira movimentação de Early Bird", enquanto continua consultando. Para classificá-la diretamente em Early Bird, toque em "Trocar" antes de rastrear e escolha Early Bird em "Compatível com este código", ou use "Trocar transportadora" depois.
+- **Código Early Bird de 20 dígitos.** Cole no [Peek](/). Como os códigos da PostNord são parecidos, o Peek mostra "Consultando serviços de rastreamento…" e consulta a Early Bird primeiro, junto com PostNord e outras transportadoras compatíveis. Quando a Early Bird reconhece o código, o Peek diz "Early Bird está com esta encomenda." Se nenhuma reconhecer ainda, a página da encomenda pergunta "Você sabe quem entrega?", com a Early Bird em primeiro lugar, e o Peek continua consultando. Para classificá-la diretamente em Early Bird, toque em "Trocar" antes de rastrear e escolha Early Bird em "Compatível com este código", ou use "Trocar transportadora" depois.
 - **Link de rastreamento da Early Bird.** Um link de earlybird.se para `spara-och-hjalp`, `en/track-and-help` ou `tracking` com `id=`, ou de track.earlybird.se com `a=`, identifica Early Bird na hora, qualquer que seja o código.
 - **Outra referência.** Cole mesmo assim: o Peek acompanha mais de 5.500 transportadoras. Para consultar na Early Bird, toque em "Trocar" e busque por Early Bird, ou use "Trocar transportadora" depois. Para a Early Bird, o Peek aceita de 8 a 30 letras e dígitos, e códigos de 20 dígitos iniciados por `00` precisam de dígito verificador válido; senão, avisa que a Early Bird "não emite códigos como este".
 - **Ainda não registrada.** Uma encomenda classificada em Early Bird mostra "Aguardando Early Bird" até aparecer lá, e o Peek continua consultando. Se a Early Bird responder que o código está errado, o Peek exibe "Confira o código de rastreamento".

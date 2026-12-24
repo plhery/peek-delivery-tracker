@@ -3,7 +3,7 @@ title: Tracciamento Express One: stati, punti e contatti
 description: Traccia un pacco Express One in Ungheria: dove trovare il codice, significato degli stati, punti ritiro, locker, consegne mancate e contatti.
 slug: tracciamento-express-one
 published: 2026-11-22
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Express One Hungary è un corriere ungherese di proprietà di [Austrian Post](carrier:austrian-post), che consegna per negozi online con circa 700 corrieri e oltre 2.300 punti di ritiro e armadietti. Traccia un pacco con il suo ID pacco su [tracking.expressone.hu](https://tracking.expressone.hu/) oppure incollalo qui sopra. Il codice arriva nell'e-mail inviata da Express One quando il pacco è registrato ed è entrato nella sua rete.
@@ -84,7 +84,7 @@ Un codice a 13 cifre non viene chiesto automaticamente a Express One: [Peek](/) 
 
 Le scansioni di Express One riportano l'orario senza fuso orario: Peek le interpreta sull'orologio del luogo della scansione (ora ungherese per le scansioni in Ungheria) e le mostra nel tuo fuso orario («Orari nel tuo fuso orario:»). Legge lo stato e, nelle scansioni di hub, città e paese. `Successful delivery` vale come consegnato e una tratta di rientro come reso. Una scansione sconosciuta mostra la dicitura senza fase. Non sono presenti consegna prevista, peso, punto di ritiro, barra di avanzamento né firma.
 
-Peek interroga direttamente Express One fino a ogni 10 minuti, o ogni 2 minuti dalle 6:00 sull'orologio dell'ultima scansione (ora ungherese in Ungheria) del giorno in cui Express One scansiona il pacco in consegna, mentre il pacco è aperto in Peek o nel giorno di consegna con le notifiche attive; altrimenti ogni ora. Dopo due giorni senza novità (12 ore mentre il pacco mostra ancora «Etichetta creata» o «Preso in carico»), Peek controlla ogni ora. Per le notifiche puoi scegliere «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Dopo quattro giorni senza scansioni in transito, fuori da dogana o problemi segnalati, Peek mostra «Nessun aggiornamento da…», ricorda che «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.» e propone «Chiedi aiuto a Express One».
+Peek interroga direttamente Express One fino a ogni 10 minuti, o ogni 2 minuti dalle 6:00 sull'orologio dell'ultima scansione (ora ungherese in Ungheria) del giorno in cui Express One scansiona il pacco in consegna, mentre il pacco è aperto in Peek o nel giorno di consegna con le notifiche attive; altrimenti ogni ora. Nel giorno della consegna, dopo qualche ora senza novità, Peek controlla meno spesso. Dopo due giorni senza novità (12 ore mentre il pacco mostra ancora «Etichetta creata» o «Preso in carico»), Peek controlla ogni ora. Per le notifiche puoi scegliere «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Dopo quattro giorni senza scansioni in transito, fuori da dogana o problemi segnalati, Peek mostra «Nessun aggiornamento da…», ricorda che «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.» e propone «Chiedi aiuto a Express One».
 
 ## Domande frequenti su Express One
 

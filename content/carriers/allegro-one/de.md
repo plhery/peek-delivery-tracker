@@ -3,7 +3,7 @@ title: Allegro One Sendungsverfolgung: One Box, Punkt & Kurier
 description: Allegro-One-Paket verfolgen: wie die Sendungsnummer aussieht, was die Status bedeuten, Abholung an One Box und One Punkt, Fristen, Reklamation und Kontakt.
 slug: allegro-one-sendungsverfolgung
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-25
 ---
 
 Allegro One ist das eigene Zustellnetz des polnischen Marktplatzes Allegro (Allegro sp. z o.o. mit Sitz in Poznań): Paketautomaten Allegro One Box, Abholstellen Allegro One Punkt und Haustürzustellung Allegro One Kurier, gebündelt in Allegro Delivery innerhalb Polens. Du verfolgst dein Paket auf allegro.pl oder in der Allegro-App unter *Moje przesyłki* (Meine Sendungen), auf der Tracking-Seite von Allegro Delivery oder indem du die Nummer oben einfügst. Sie steht in den Kaufdetails, in der App und in der Versandmail von Allegro.
@@ -88,7 +88,7 @@ Den Kundenservice für Allegro Delivery führt Allegro:
 
 Peek liest auf Deutsch die englischen Meldungen von Allegro und rechnet jeden UTC-Zeitstempel in deine Zeitzone um; auf peektracker.com sowie in der iPhone- und Android-App endet der Verlauf mit „Uhrzeiten in deiner Zeitzone:“ und dem Zonennamen. Orte, Automatenname, Lieferprognose, Gewicht, Absender oder Partner liefert Allegro nicht, daher bleibt die Karte leer. Ohne Verlauf zeigt Peek „Warten auf Allegro One“ und weist nach zwei Tagen ohne Antwort darauf hin, dass die Nummer unbekannt ist und es bei einem Paket aus dem Ausland Tage dauern kann, bis es auftaucht. In einem Peek-Konto wird die Nummer danach nur noch 3 und 7 Tage nach dem Hinzufügen erneut geprüft und nach 14 Tagen gar nicht mehr, es sei denn, das Paket wird manuell aktualisiert oder sein Link geöffnet.
 
-Solange du das Paket geöffnet hast oder am Liefertag Mitteilungen aktiv sind, prüft Peek bis zu alle 10 Minuten und am Zustelltag ab 6:00 Uhr Warschauer Zeit bis zu alle 2 Minuten, solange Allegro direkt antwortet; sonst sowie nach zwei Tagen Ruhe (12 Std. bei „Etikett erstellt“ oder „Beim Paketdienst eingegangen“) stündlich, und bei „Etikett erstellt“ nach sieben Tagen ohne Neuigkeiten alle 6 Stunden. Über Tracking-Dienste prüft Peek stündlich (alle 3 Std. nach einem ruhigen Tag) und am Zustelltag bis zu alle 15 Minuten bei geöffnetem Paket oder aktiven Mitteilungen. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Mitteilungen gibt es für „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“.
+Solange du das Paket geöffnet hast oder am Liefertag Mitteilungen aktiv sind, prüft Peek bis zu alle 10 Minuten und am Zustelltag ab 6:00 Uhr Warschauer Zeit bis zu alle 2 Minuten, solange Allegro direkt antwortet; sonst sowie nach zwei Tagen Ruhe (12 Std. bei „Etikett erstellt“ oder „Beim Paketdienst eingegangen“) stündlich, und bei „Etikett erstellt“ nach sieben Tagen ohne Neuigkeiten alle 6 Stunden. Am Zustelltag prüft Peek nach einigen Stunden ohne Neuigkeiten wieder seltener. Über Tracking-Dienste prüft Peek stündlich (alle 3 Std. nach einem ruhigen Tag) und am Zustelltag bis zu alle 15 Minuten bei geöffnetem Paket oder aktiven Mitteilungen. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Mitteilungen gibt es für „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“.
 
 ## Fragen zur Allegro One Sendungsverfolgung
 

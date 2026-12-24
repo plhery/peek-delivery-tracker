@@ -3,7 +3,7 @@ title: Rastreamento NACEX: código com barra, status e contato
 description: Rastreie encomendas da NACEX na Espanha, Portugal e Andorra: código de 4 e 8 dígitos com barra, status em espanhol traduzidos, NACEX.shop e contatos.
 slug: rastreamento-nacex
 published: 2026-11-24
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 A NACEX é uma transportadora expressa do grupo Logista que realiza entregas na Espanha, Portugal, Andorra e Holanda. Para rastrear uma encomenda, digite o número (quatro dígitos, uma barra e oito dígitos) no campo do [site da NACEX](https://www.nacex.es/) ou cole-o na caixa acima. O número corresponde ao envio contratado pelo remetente (geralmente a loja); a NACEX não pesquisa por número de pedido nem por código postal.
@@ -88,7 +88,7 @@ Canais divulgados nos sites da NACEX (sem horários publicados para telefone, e-
 
 O [Peek](/) reconhece um código da NACEX pelo formato: exatamente quatro dígitos, uma barra e oito dígitos. Links de rastreamento de nacex.es com `intcli=` ou o texto completo do e-mail de envio também funcionam.
 
-Enquanto você mantém o pacote aberto, ou no dia da entrega com as notificações ativadas, o Peek verifica até a cada 10 minutos, ou a cada 2 minutos a partir das 6h UTC no dia em que a NACEX registra saída para entrega, enquanto o rastreador da própria NACEX responde (só por serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos nesse dia); caso contrário, de hora em hora. Você pode escolher notificações para "Cada movimentação", "Etapas importantes" ou "Só a entrega". Após dois dias sem novidades (ou 12 horas ainda em "Etiqueta criada" ou "Recebida pela transportadora"), verifica de hora em hora, e a cada 6 horas após sete dias sem novidades em "Etiqueta criada". Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega. O Peek exibe o status, o histórico e cada local lido no mapa. O rastreador da NACEX informa horário exato apenas para a entrega; nas demais etapas, mostra somente o dia. O Peek não pode agilizar a entrega nem falar com a NACEX por você.
+Enquanto você mantém o pacote aberto, ou no dia da entrega com as notificações ativadas, o Peek verifica até a cada 10 minutos, ou a cada 2 minutos a partir das 6h UTC no dia em que a NACEX registra saída para entrega, enquanto o rastreador da própria NACEX responde (só por serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos nesse dia); caso contrário, de hora em hora. No dia da entrega, após algumas horas sem novidades, o Peek verifica com menos frequência. Você pode escolher notificações para "Cada movimentação", "Etapas importantes" ou "Só a entrega". Após dois dias sem novidades (ou 12 horas ainda em "Etiqueta criada" ou "Recebida pela transportadora"), verifica de hora em hora, e a cada 6 horas após sete dias sem novidades em "Etiqueta criada". Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega. O Peek exibe o status, o histórico e cada local lido no mapa. O rastreador da NACEX informa horário exato apenas para a entrega; nas demais etapas, mostra somente o dia. O Peek não pode agilizar a entrega nem falar com a NACEX por você.
 
 ## Perguntas frequentes sobre rastreamento NACEX
 

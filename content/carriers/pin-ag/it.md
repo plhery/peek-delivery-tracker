@@ -3,7 +3,7 @@ title: Tracciamento PIN AG: raccomandate, pacchi e ritiro
 description: Traccia una lettera o un pacco PIN AG in Germania: quali invii sono tracciati, significato degli stati in tedesco, ritiro in deposito e contatti.
 slug: tracciamento-pin-ag
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 PIN AG è un operatore postale di Berlino, separato da Deutsche Post, con circa 1.300 dipendenti. Consegna lettere, raccomandate (Einschreiben), pacchi e ordini di Amazon, medimops e rebuy. Solo parte di questi invii è tracciabile. Controlla una spedizione sulla [pagina di tracciamento PIN AG](https://sendungsverfolgung.pin-ag.de/) (Sendungsverfolgung) oppure incolla il numero nella casella qui sopra. Il numero proviene dal mittente: un negozio lo mette nell’e-mail di spedizione e per una raccomandata va richiesto a chi l’ha spedita.
@@ -85,7 +85,7 @@ Peek non può contattare PIN AG né il mittente al posto tuo. Recapiti indicati 
 Incolla il numero in [Peek](/), con o senza parentesi: Peek unisce automaticamente un’ultima cifra tra parentesi alle altre.
 
 - **16 cifre che iniziano con 0100.** Poiché anche altri corrieri usano 16 cifre, Peek interroga i più probabili in base al tuo paese (regione del telefono o, sul web, fuso orario del browser). In Germania interroga prima PIN AG. Durante la ricerca mostra «Verifica dei servizi di tracciamento…». Se PIN ha l’invio, compare «PIN AG ha questo pacco.» e Peek lo registra lì. Fuori dalla Germania, Peek interroga PIN AG solo dopo che gli altri corrieri non hanno trovato il numero.
-- **Non ancora in elenco.** Aggiungilo lo stesso. In Germania, se Peek ha chiesto a PIN ma il codice non risulta ancora, compare «In attesa della prima scansione di PIN AG» e «Probabilmente PIN AG», e Peek continua a chiedere a PIN. Dopo una settimana Peek ti invita a verificare il numero con il mittente o scegliere un altro corriere.
+- **Non ancora in elenco.** Aggiungilo lo stesso. In Germania, se Peek ha chiesto a PIN ma il codice non risulta ancora, la pagina del pacco chiede «Sai chi lo consegna?», con PIN AG per primo, e Peek continua a chiedere a PIN. Dopo una settimana Peek ti invita a verificare il numero con il mittente.
 - **13 cifre.** Peek non riconosce PIN da questa sola forma. Incollalo ugualmente: Peek segue oltre 5.500 corrieri. Premi «Cambia» e scegli PIN AG (scrivi PIN). Su un pacco già aggiunto usa «Cambia corriere».
 - **Un link alla pagina di tracciamento PIN** con il tuo numero riconosce subito PIN AG («Corriere rilevato»).
 

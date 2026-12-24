@@ -3,7 +3,7 @@ title: Seguimiento Tianhui Hengyuan (THHY): números AT y escaneos
 description: Rastrea un paquete de Tianhui Hengyuan (天汇恒源, THHY) desde China: formato AT…TH, qué líneas son escaneos reales, entregas y a quién reclamar.
 slug: seguimiento-tianhui-hengyuan
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Tianhui Hengyuan (天汇恒源, también escrito THHY o TH) es un transitario chino. Si una tienda en China envió tu pedido con esta empresa, tu número está formado por `AT`, diez dígitos y `TH`, o por `TH`, once dígitos y `CN`: pégalo en la casilla de arriba. Peek no conoce ninguna web oficial de la empresa, y su rastreador funciona en una dirección de servidor sin dominio. Lee ese seguimiento con cautela: tras las primeras líneas propias de Tianhui Hengyuan, las siguientes siguen un guion predefinido y no muestran dónde está tu paquete.
@@ -66,7 +66,7 @@ Peek no encontró plazos de entrega de Tianhui Hengyuan ni normas sobre intentos
 
 **El rastreador muestra el paquete más avanzado que Peek.** Peek retiene esas líneas: son las líneas del guion (arriba) o líneas escritas por adelantado respecto a la hora que llevan (abajo). Guíate por el plazo estimado de la tienda y reclama al vendedor cuando haya pasado.
 
-**Sin resultados.** Ante un número desconocido, el rastreador de Tianhui Hengyuan devuelve un resultado con tu número en `参考号` (referencia) y todos los demás campos vacíos. Peek muestra entonces «Esperando a Tianhui Hengyuan», y, dos días después de que el rastreador diga que no conoce el número, si nada más responde por él, te pide revisarlo, elegir otro transportista o eliminar el paquete. Compara cada carácter con el mensaje del vendedor.
+**Sin resultados.** Ante un número desconocido, el rastreador de Tianhui Hengyuan devuelve un resultado con tu número en `参考号` (referencia) y todos los demás campos vacíos. Peek muestra entonces «Esperando a Tianhui Hengyuan», y, dos días después de que el rastreador diga que no conoce el número, si nada más responde por él, lo indica y añade que un paquete del extranjero puede tardar días en aparecer. Compara cada carácter con el mensaje del vendedor.
 
 **Entregado, pero no llegó nada.** Un escaneo de entrega procede de la empresa que reparte, no de las líneas propias de Tianhui Hengyuan: consulta primero a ese transportista y luego avisa al vendedor. Más en [entregado pero no recibido](guide:delivered-not-received).
 

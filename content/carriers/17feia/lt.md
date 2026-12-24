@@ -3,7 +3,7 @@ title: 17FEIA sekimas: FEI…YQ numeriai, būsenos ir pristatymas
 description: Sekite 17FEIA (一起飞) siuntą iš Kinijos: 17 simbolių FEI…YQ formatas, "Awaiting carrie scan" ir muitinės būsenos, perdavimas DPD/DHL/FedEx ir pagalba.
 slug: 17feia-siuntos-sekimas
 published: 2026-12-05
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Sekite 17FEIA (一起飞, Shanghai Hongshan International Logistics / 上海宏杉国际物流) siuntą iš Kinijos įklijuodami jos 17 simbolių numerį `FEI…YQ` (`FEI`, dvi raidės, pavyzdžiui `SZ`, dešimt skaitmenų ir `YQ`) į laukelį viršuje arba svetainėje www.17feia.com. 17FEIA išsiunčia siuntas iš savo sandėlių Šendžene arba Šanchajuje, atlieka importo muitinės procedūras ir perduoda pristatymą vietiniam partneriui — kai jos įraše nurodomas DPD Germany, DHL arba FedEx su partnerio numeriu, Peek perdavimą seka automatiškai.
@@ -91,7 +91,7 @@ Peek rodo būseną, kiekvieną eilutę 17FEIA anglų kalba su jos vieta, kai ji 
 
 Kai 17FEIA nurodo DPD Germany, DHL arba FedEx su to vežėjo formos numeriu, siuntos kortelė tai parodo (pavyzdžiui, "Delivery with DPD Germany") ir po 17FEIA numerio pateikia tą numerį. Kol tas vežėjas turi tik išankstinį pranešimą apie siuntą be savo nuskaitymo, kortelėje vietoj to rodoma "Announced to …, not received yet". Kai tik tas vežėjas parodo nuskaitymą, ne senesnį nei naujausias 17FEIA, Peek seka siuntą ten ir išsaugo 17FEIA istoriją. Kai 17FEIA sekimo sistema nepasiekiama, Peek vietoj jos klausia sekimo paslaugų ir rodo jų istoriją jų žodžiais.
 
-Kol laikote siuntą atidarytą arba jos pristatymo dieną su įjungtais pranešimais, Peek tikrina iki kas 10 minučių ir iki kas 2 minutes nuo 6:00 vietos laiku tą dieną, kai siunta išvežama pristatyti, kol atsako pačios 17FEIA sekimo sistema (vien per sekimo paslaugas — kas valandą, kas 3 valandas po ramios dienos ir iki kas 15 minučių tą dieną); kitu metu kas valandą. Po dviejų dienų be naujienų (12 valandų, kol siunta dar rodo "Label created" arba "Received by carrier") Peek tikrina kas valandą, o kas 6 valandas po septynių dienų be naujienų esant "Label created". Kai siuntos pranešimai išjungti ir per pastarąją valandą niekas neatidarė Peek ar siuntos nuorodos, Peek ją tikrina kas 6 valandas, net kai siunta išvežta pristatyti. Jis gali pranešti jums pasirinkus "Every scan", "Important steps" arba "Delivery only"; "Important steps" apima muitinę išmuitinimo uoste, bet ne eksporto deklaraciją Kinijoje. Peek negali susisiekti su 17FEIA, pardavėju ar jūsų tarpininku už jus.
+Kol laikote siuntą atidarytą arba jos pristatymo dieną su įjungtais pranešimais, Peek tikrina iki kas 10 minučių ir iki kas 2 minutes nuo 6:00 vietos laiku tą dieną, kai siunta išvežama pristatyti, kol atsako pačios 17FEIA sekimo sistema (vien per sekimo paslaugas — kas valandą, kas 3 valandas po ramios dienos ir iki kas 15 minučių tą dieną); kitu metu kas valandą. Pristatymo dieną po kelių valandų be naujienų Peek tikrina rečiau. Po dviejų dienų be naujienų (12 valandų, kol siunta dar rodo "Label created" arba "Received by carrier") Peek tikrina kas valandą, o kas 6 valandas po septynių dienų be naujienų esant "Label created". Kai siuntos pranešimai išjungti ir per pastarąją valandą niekas neatidarė Peek ar siuntos nuorodos, Peek ją tikrina kas 6 valandas, net kai siunta išvežta pristatyti. Jis gali pranešti jums pasirinkus "Every scan", "Important steps" arba "Delivery only"; "Important steps" apima muitinę išmuitinimo uoste, bet ne eksporto deklaraciją Kinijoje. Peek negali susisiekti su 17FEIA, pardavėju ar jūsų tarpininku už jus.
 
 ## Klausimai apie 17FEIA sekimą
 

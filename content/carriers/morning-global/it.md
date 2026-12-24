@@ -3,7 +3,7 @@ title: Tracciamento Morning Global: codici BR…MG, stati e contatti
 description: Traccia un pacco Morning Global da Hong Kong o dalla Cina continentale: formato BR…MG, stati in inglese, consegna locale, dogana UE e contatti.
 slug: tracciamento-morning-global
 published: 2026-11-21
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Morning Global (MG), fondata nel 1987, è la divisione internazionale di Morning Express Group, un gruppo di corrieri di Hong Kong. Spedisce pacchi all'estero per negozi online e marketplace, ha uffici a Hong Kong e in tutta la Cina continentale e di norma affida il recapito finale a un partner nel tuo Paese. Controlla il codice fornito dal negozio sulla [pagina Trace & Track di Morning Global](https://www.morninglobal.com/trace-track/), in inglese, oppure incollalo nel riquadro qui sopra.
@@ -63,7 +63,7 @@ Con `Handed Over for Delivery`, Morning Global passa il pacco al partner incaric
 
 I clienti di Morning Global sono i negozi che spediscono: per ritardi, smarrimenti, danni o resi contatta per primo il venditore o il marketplace.
 
-**Non ancora trovato.** Se il corriere non è ancora confermato ma il codice ha la forma `BR…MG` (senza cifra di controllo postale), Peek indica «Probabilmente Morning Global» e «In attesa della prima scansione di Morning Global»; se supera anche il controllo postale (`BR482910576MG`), Peek interroga Morning Global e [Chronopost](carrier:chronopost) assegnando chi riconosce il collo. Salvato sotto Morning Global, mostra «In attesa di Morning Global». Se dopo una settimana non compare nulla, verifica il codice col negozio.
+**Non ancora trovato.** Se il corriere non è ancora confermato ma il codice ha la forma `BR…MG` (senza cifra di controllo postale), la pagina del pacco chiede «Sai chi lo consegna?», con Morning Global per primo; se supera anche il controllo postale (`BR482910576MG`), Peek interroga Morning Global e [Chronopost](carrier:chronopost) assegnando chi riconosce il collo. Salvato sotto Morning Global, mostra «In attesa di Morning Global». Se dopo una settimana non compare nulla, verifica il codice col negozio.
 
 **Fermo su `Order Created` o senza aggiornamenti.** `Order Created` indica che il venditore non ha ancora affidato il collo. In viaggio, dopo quattro giorni senza nuove righe, Peek segnala il giorno dell'ultima riga («Nessun aggiornamento da lun 12 ott»); dopo `Handed Over for Delivery`, chiedi il codice del corriere locale ([perché il tracciamento non si aggiorna](guide:tracking-not-updating)).
 

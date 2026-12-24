@@ -3,7 +3,7 @@ title: Rastreio Yilong Logistics: códigos YIL…WL e estados
 description: Segue uma encomenda Yilong Logistics (一龙物流) da China: formato YIL…WL, significado das etapas do armazém à entrega e quem faz a entrega final.
 slug: rastreio-yilong-logistics
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 A Yilong Logistics (一龙物流) é um transitário de Putian, na província chinesa de Fujian, cujas guias de transporte começam por `YIL` e terminam em `WL`. Escreve o teu código na caixa 包裹追踪 (seguimento de encomendas) em yxhlexpress.com ou no campo acima. O histórico da Yilong vai do armazém até à companhia aérea e pode continuar após a alfândega do teu país com os registos da transportadora final.
@@ -53,7 +53,7 @@ O registo da Yilong não indica a transportadora local nem um segundo número de
 
 **Apenas a linha em chinês.** O vendedor criou o envio, mas a Yilong ainda não recebeu o volume. Se passarem dias sem registo de armazém, confirma com o vendedor se foi mesmo expedido.
 
-**Nada encontrado.** Quando o seguimento da Yilong não conhece um código, devolve apenas esse número em 参考号 (referência). O Peek mostra então «À espera de Yilong Logistics» e, se ao fim de dois dias a Yilong ainda não reconhecer o número, pede-te que o verifiques, escolhas outra transportadora ou elimines a encomenda. Confere-o tu mesmo caráter a caráter com a mensagem do vendedor.
+**Nada encontrado.** Quando o seguimento da Yilong não conhece um código, devolve apenas esse número em 参考号 (referência). O Peek mostra então «À espera de Yilong Logistics» e, se ao fim de dois dias a Yilong ainda não reconhecer o número, indica-o e acrescenta que uma encomenda do estrangeiro pode demorar dias a aparecer. Confere tu mesmo o número caráter a caráter com a mensagem do vendedor.
 
 **Perdida, danificada ou devolvida.** O site da Yilong não tem formulário de reclamação nem termos de serviço. Como o cliente da Yilong é o vendedor, cabe-lhe tratar do reembolso ou reenvio; se não responder, abre reclamação no marketplace. Vê [encomendas perdidas](guide:lost-parcel) e [devolvida ao remetente](guide:returned-to-sender).
 

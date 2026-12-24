@@ -3,7 +3,7 @@ title: STO Express Sendungsverfolgung: 申通快递 Nummern & Status
 description: STO Express (申通快递) Paket in China verfolgen: wie die Nummern aussehen, was 签收 und die STO-Scans bedeuten, Abholstationen und Kontakt zu STO.
 slug: sto-express-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 STO Express (申通快递, Shentong) ist ein 1993 gegründeter chinesischer Expressdienst und bezeichnet sich als Chinas erstes privates Expressunternehmen. Eine STO-Nummer gehört meist zu einem Paket innerhalb Chinas — oft einer Online-Bestellung auf dem Weg zu dir, zu Bekannten oder zum Lager eines Weiterleiters. Du verfolgst sie auf [der STO-Website](https://www.sto.cn/pc) im Feld `查快递` (nur auf Chinesisch) oder direkt im Feld oben.
@@ -58,7 +58,7 @@ Um Empfängerdaten zu ändern, bietet STOs Online-Kundenservice ein eigenes Them
 
 ## STO Paket aktualisiert sich nicht, verloren oder zurück
 
-**Noch nichts sichtbar.** STOs Tracking antwortet für eine noch unbekannte Nummer oder nach Ablauf der Einjahresfrist gar nicht. Bleibt es leer, prüfe die Nummer beim Verkäufer. Ein unter STO Express gespeichertes Paket zeigt bis dahin „Warten auf STO Express“; zwei Tage nach STOs erster leerer Antwort bittet Peek dich, die Nummer zu prüfen, einen anderen Paketdienst zu wählen oder das Paket zu löschen.
+**Noch nichts sichtbar.** STOs Tracking antwortet für eine noch unbekannte Nummer oder nach Ablauf der Einjahresfrist gar nicht. Bleibt es leer, prüfe die Nummer beim Verkäufer. Ein unter STO Express gespeichertes Paket zeigt bis dahin „Warten auf STO Express“; zwei Tage nach STOs erster leerer Antwort weist Peek darauf hin und ergänzt, dass es bei einem Paket aus dem Ausland Tage dauern kann, bis es auftaucht.
 
 **Kein Update.** Bleibt ein Paket auf „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“ 4 Tage ohne neuen Scan, zeigt Peek das Datum des letzten Scans („Keine Aktualisierung seit …“) und „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket.“ samt dem Link „Hol dir Hilfe bei STO Express“ zum Online-Kundenservice, in dem fehlende Updates (`快递单号没有记录更新`) ein eigenes Thema sind. Siehe [warum die Sendungsverfolgung stoppt](guide:tracking-not-updating) und [Pakete aus China verfolgen](guide:tracking-from-china).
 
@@ -81,7 +81,7 @@ Diese Seite nennt keine Telefonnummer: Peek führt nur Kontakte auf, die im Text
 
 Die Form allein verrät Peek nicht sicher, dass es sich um STO handelt. Füge die Nummer trotzdem ein: [Peek](/) verfolgt über 5500 Paketdienste.
 
-Bei einer 15-stelligen Nummer mit `77` am Anfang fragt Peek sofort bei STO Express und BRT nach („Tracking-Dienste werden geprüft…“). Kennt STO das Paket, erscheint „STO Express hat dieses Paket.“ und Peek speichert es dort. Andernfalls steht „noch nicht gefunden · Peek prüft weiter“. Füge es dennoch hinzu: Das Paket zeigt „Wahrscheinlich STO Express“ und „Warten auf den ersten Scan von STO Express“, und Peek fragt weiter bei STO nach. Nach einer Woche ohne Treffer bittet Peek dich, die Nummer beim Absender zu prüfen oder einen anderen Paketdienst zu wählen.
+Bei einer 15-stelligen Nummer mit `77` am Anfang fragt Peek sofort bei STO Express und BRT nach („Tracking-Dienste werden geprüft…“). Kennt STO das Paket, erscheint „STO Express hat dieses Paket.“ und Peek speichert es dort. Andernfalls steht „noch nicht gefunden · Peek prüft weiter“. Füge es dennoch hinzu: Die Paketseite fragt „Weißt du, wer es liefert?“, mit STO Express an erster Stelle, und Peek fragt weiter bei STO nach. Nach einer Woche ohne Treffer bittet Peek dich, die Nummer beim Absender zu prüfen.
 
 Automatisch fragt Peek nur bei `77`-Nummern bei STO nach. Bei einer 12-stelligen Nummer fragt es andere Dienste dieser Form (u. a. BRT) und Tracking-Dienste; nennen diese STO Express, ordnet Peek das Paket dort ein und fragt STO beim nächsten Lauf direkt ab.
 
@@ -89,7 +89,7 @@ Um von Anfang an STOs eigenes Tracking zu lesen, tippe auf „Ändern“ und wä
 
 Peek liest STOs eigenes Tracking hinter dem Online-Kundenservice aus. Zu jedem Scan zeigt es den Schritt (Tabelle oben), die Stadt der STO-Stelle (deren chinesischen Namen, wo Peek sie nicht verorten kann) sowie die Zeit, gelesen auf chinesischer Uhr und angezeigt in deiner Geräte-Zeitzone („Uhrzeiten in deiner Zeitzone:“). Wiederholte Scans erscheinen nur einmal, und das Gewicht wird angezeigt, wenn STOs Waagen es erfasst haben. Einen voraussichtlichen Liefertermin nennt STO nicht. Peek folgt nur der STO-Nummer — die Nummer eines Weiterleiters fügst du als eigenes Paket hinzu.
 
-Solange du das Paket in Peek geöffnet hast — oder am Zustelltag mit aktivierten Benachrichtigungen — prüft Peek direkt bei STO bis zu alle 10 Minuten, und ab 6:00 Uhr Pekinger Zeit am Tag, an dem STO es in Zustellung scannt, bis zu alle 2 Minuten, solange STOs eigener Tracker antwortet (über Tracking-Dienste allein stündlich, nach einem Tag ohne Neuigkeiten alle 3 Stunden und an diesem Tag bis zu alle 15 Minuten); sonst, sowie nach zwei Tagen ohne Neuigkeiten (12 Stunden bei „Etikett erstellt“ oder „Beim Paketdienst eingegangen“), prüft Peek stündlich; nach sieben Tagen ohne Neuigkeiten bei „Etikett erstellt“ alle 6 Stunden, außer es wird an diesem Tag erwartet. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Benachrichtigungen gibt es für „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“. STO, den Weiterleiter oder den Verkäufer kontaktieren kann Peek nicht für dich.
+Solange du das Paket in Peek geöffnet hast — oder am Zustelltag mit aktivierten Benachrichtigungen — prüft Peek direkt bei STO bis zu alle 10 Minuten, und ab 6:00 Uhr Pekinger Zeit am Tag, an dem STO es in Zustellung scannt, bis zu alle 2 Minuten, solange STOs eigener Tracker antwortet (über Tracking-Dienste allein stündlich, nach einem Tag ohne Neuigkeiten alle 3 Stunden und an diesem Tag bis zu alle 15 Minuten); sonst, sowie nach zwei Tagen ohne Neuigkeiten (12 Stunden bei „Etikett erstellt“ oder „Beim Paketdienst eingegangen“), prüft Peek stündlich; nach sieben Tagen ohne Neuigkeiten bei „Etikett erstellt“ alle 6 Stunden, außer es wird an diesem Tag erwartet. Am Zustelltag prüft Peek nach einigen Stunden ohne Neuigkeiten wieder seltener. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Benachrichtigungen gibt es für „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“. STO, den Weiterleiter oder den Verkäufer kontaktieren kann Peek nicht für dich.
 
 ## Fragen zur STO Express Sendungsverfolgung
 

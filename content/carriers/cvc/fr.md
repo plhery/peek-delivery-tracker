@@ -3,7 +3,7 @@ title: Suivi CVC (Си Ви Си) : suivre un colis en Bulgarie
 description: Suivre un colis CVC (Си Ви Си, e-CVC) en Bulgarie avec Peek : ajouter le numéro, choisir CVC, sens des statuts bulgares et que faire s’il bloque.
 slug: suivi-cvc
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 CVC est un transporteur en Bulgarie. Le catalogue de Peek le connaît également sous les noms Си Ви Си, Си Ви Си ЕООД et e-CVC. Pour suivre un colis CVC, colle un lien vers le suivi de CVC dans la case ci-dessus, ou colle son numéro et sélectionne CVC comme transporteur : Peek ne peut pas reconnaître un numéro CVC à sa seule forme. Le numéro provient de la boutique ou de la personne qui a expédié le colis. Le suivi propre de CVC se trouve sur my.e-cvc.bg/track, en bulgare : il demande le numéro de lettre de voiture et ne comporte qu’un bouton, « Провери » (Vérifier).
@@ -45,7 +45,7 @@ Les sites de CVC ne publient ni délais de livraison, ni nombre de tentatives, n
 
 ## Colis CVC bloqué, perdu ou renvoyé
 
-**Rien pour l’instant.** Il est possible que CVC n’ait pas encore enregistré le numéro. Peek affiche alors « En attente de CVC » et continue de vérifier. Si CVC ne connaît toujours pas le numéro deux jours après l’avoir signalé, Peek te demande de le vérifier, de choisir un autre transporteur ou de supprimer le colis. Vérifie le numéro dans l’e-mail de la boutique. Si rien n’apparaît après quelques jours, ouvre directement le suivi CVC via « Ouvrir le site CVC » sur la page du colis et demande à la boutique si le colis a bien été expédié.
+**Rien pour l’instant.** Il est possible que CVC n’ait pas encore enregistré le numéro. Peek affiche alors « En attente de CVC » et continue de vérifier. Si CVC ne connaît toujours pas le numéro deux jours après l’avoir signalé, Peek l’indique et précise qu’un colis venu de l’étranger peut mettre plusieurs jours à apparaître. Vérifie le numéro dans l’e-mail de la boutique. Si rien n’apparaît après quelques jours, ouvre directement le suivi CVC via « Ouvrir le site CVC » sur la page du colis et demande à la boutique si le colis a bien été expédié.
 
 **Aucune nouvelle depuis plusieurs jours.** Après quatre jours sans nouvelle étape, un colis resté sur « Étiquette créée », « Pris en charge » ou « En transit » affiche « Aucune mise à jour depuis … » avec le jour de cette ligne. Voir [pourquoi un suivi ne se met plus à jour](guide:tracking-not-updating).
 

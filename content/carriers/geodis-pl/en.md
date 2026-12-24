@@ -3,7 +3,7 @@ title: GEODIS Poland tracking: shipment number, statuses, delivery
 description: Track a GEODIS Poland (formerly PEKAES) shipment on Strefa Klienta: PL + 16-digit numbers, status meanings, pallet delivery hours, claims and +48 22 460 26 26.
 slug: geodis-poland-tracking
 published: 2026-10-30
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 GEODIS Poland (GEODIS Road Network, based in Błonie, formerly PEKAES until GEODIS bought it in 2021) is the Polish pallet and parcel network of SNCF-owned GEODIS, which quotes 24 to 48 hours within Poland as standard (pallets to private addresses arrive Monday to Friday, 8:00 to 16:00). What to do depends on what the sender gave you:
@@ -78,7 +78,7 @@ GEODIS's channels in Poland, as read on 13 December 2026:
 
 ## Tracking a GEODIS Poland parcel with Peek
 
-PL and 16 digits isn't a shape GEODIS owns (PL stands for Poland), so Peek can't tell GEODIS Poland by the number alone. Paste it all the same: Peek follows more than 5,500 carriers. It asks GEODIS Poland whether it knows the number and shows "GEODIS Poland has this parcel." when it does. If GEODIS doesn't list it yet, the parcel reads "Probably GEODIS Poland" and "Waiting for GEODIS Poland’s first scan" while Peek keeps asking; if GEODIS still doesn't list it after a week, Peek suggests checking the number with the sender or choosing another carrier. To set the carrier yourself, press "Change" on the carrier line and pick "GEODIS Poland" under "Fits this number", or search for it; typing Pekaes finds it too. "GEODIS" alone is GEODIS France. On a parcel you've already added, use "Change carrier". A link to Strefa Klienta that holds the number needs none of this: Peek takes it as GEODIS Poland's.
+PL and 16 digits isn't a shape GEODIS owns (PL stands for Poland), so Peek can't tell GEODIS Poland by the number alone. Paste it all the same: Peek follows more than 5,500 carriers. It asks GEODIS Poland whether it knows the number and shows "GEODIS Poland has this parcel." when it does. If GEODIS doesn't list it yet, the parcel's page asks "Do you know who delivers it?", with GEODIS Poland first, while Peek keeps asking; if GEODIS still doesn't list it after a week, Peek suggests checking the number with the sender. To set the carrier yourself, press "Change" on the carrier line and pick "GEODIS Poland" under "Fits this number", or search for it; typing Pekaes finds it too. "GEODIS" alone is GEODIS France. On a parcel you've already added, use "Change carrier". A link to Strefa Klienta that holds the number needs none of this: Peek takes it as GEODIS Poland's.
 
 Peek reads Strefa Klienta in English and shows the status, each scan with the terminal's place, the delivery time and the destination country. Scans at Polish terminals are read on Warsaw time; a terminal abroad keeps its own clock. Peek shows each in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. When a `Pseudoscan` row cancels earlier scans, Peek drops them too, and `Claim Received` leaves the status as it was. GEODIS's tracker gives no expected delivery date, weight, service name, recipient name or proof of delivery. Peek leaves out the item count and the terminals' codes. While the shipment is on its way, Peek can end your map's route at the delivery town; shared links don't show it.
 

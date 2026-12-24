@@ -3,7 +3,7 @@ title: MRW Sendungsverfolgung: 12-stellige Nummer, Status & Kontakt
 description: MRW Paket verfolgen (Spanien & Portugal): wo die 12-stellige Sendungsnummer steht, spanische Statusmeldungen auf Deutsch, MRW Point, Reklamation und Peek.
 slug: mrw-sendungsverfolgung
 published: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 MRW ist ein spanisches Express-Franchisenetzwerk mit mehr als 550 Niederlassungen in Spanien, Portugal, Andorra und Gibraltar. Um ein Paket zu verfolgen, gibst du die Sendungsnummer im Feld „No abonados“ auf der [Tracking-Seite von MRW](https://www.mrw.es/seguimiento/) ein (in Portugal im Feld „Não assinante“ auf [mrw.pt](https://www.mrw.pt/seguimiento/)) oder fügst sie direkt oben in das Suchfeld ein. Du findest die Nummer in der Versandmail des Onlineshops, in der SMS von MRW oder – falls du selbst versendet hast – auf dem Einlieferungsbeleg der MRW-Filiale.
@@ -79,7 +79,7 @@ Laut den spanischen und portugiesischen MRW-Websites:
 
 Peek fragt das spanische Tracking von MRW ab, das auch für Sendungen von MRW Portugal antwortet. Jede MRW-Niederlassung (Postleitzahl und Ort, bei Hubs mit `(Plataforma)`) wird auf einer Karte gezeigt, während Straßenadressen von `PointCorner`-Läden weggelassen werden; ein voraussichtliches Lieferdatum gibt MRW nicht an. Liefert `mrw.es` nur eine Kurzübersicht ohne Verlaufstabelle, ergänzt Peek den Verlauf über universelle Tracking-Dienste oder zeigt sonst den aktuellen Status von MRW an.
 
-Da MRW-Uhrzeiten keine Zeitzone mitführen, liest Peek sie in der Ortszeit der jeweiligen Niederlassung (umgerechnet in deine Gerätezeitzone: „Uhrzeiten in deiner Zeitzone: …“). Solange du die Sendung geöffnet hast oder am Zustelltag mit aktivierten Benachrichtigungen prüft Peek bis zu alle 10 Minuten und in der Zustellung ab 6:00 Uhr Ortszeit bis zu alle 2 Minuten, solange MRWs eigener Tracker antwortet (über Tracking-Dienste an diesem Tag bis zu alle 15 Minuten, sonst stündlich oder nach einem Tag ohne Neuigkeiten alle 3 Stunden); ansonsten sowie nach zwei Tagen ohne Neuigkeiten (12 Stunden auf „Etikett erstellt“ bzw. „Beim Paketdienst eingegangen“) prüft Peek stündlich, mit Benachrichtigungen für „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“.
+Da MRW-Uhrzeiten keine Zeitzone mitführen, liest Peek sie in der Ortszeit der jeweiligen Niederlassung (umgerechnet in deine Gerätezeitzone: „Uhrzeiten in deiner Zeitzone: …“). Solange du die Sendung geöffnet hast oder am Zustelltag mit aktivierten Benachrichtigungen prüft Peek bis zu alle 10 Minuten und in der Zustellung ab 6:00 Uhr Ortszeit bis zu alle 2 Minuten, solange MRWs eigener Tracker antwortet (über Tracking-Dienste an diesem Tag bis zu alle 15 Minuten, sonst stündlich oder nach einem Tag ohne Neuigkeiten alle 3 Stunden); ansonsten sowie nach zwei Tagen ohne Neuigkeiten (12 Stunden auf „Etikett erstellt“ bzw. „Beim Paketdienst eingegangen“) prüft Peek stündlich, mit Benachrichtigungen für „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“. Am Zustelltag prüft Peek nach einigen Stunden ohne Neuigkeiten wieder seltener.
 
 ## Häufige Fragen zur MRW Sendungsverfolgung
 

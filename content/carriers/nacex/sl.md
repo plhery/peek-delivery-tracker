@@ -3,7 +3,7 @@ title: Sledenje NACEX: številka, statusi in stik
 description: Sledite paketu NACEX v Španiji, na Portugalskem ali v Andori: oblika poslovalnice/dobavnice, španski statusi, točke NACEX.shop, roki in 900 100 000.
 slug: nacex-sledenje-posiljki
 published: 2026-12-04
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Sledite paketu NACEX po Španiji, Portugalskem, Andori in Nizozemskem tako, da vnesete njegovo številko pošiljke (4-mestna franšizna poslovalnica, poševnica in 8-mestna dobavnica) na [nacex.es](https://www.nacex.es/) ali v zgornje polje. NACEX, ustanovljen leta 1995 in del skupine Logista, upravlja več kot 4.000 točk NACEX.shop in paketomatov ter ne more iskati po številki naročila ali poštni številki; za podporo strankam v Španiji pokličite 900 100 000 ali pišite na atencion.cliente@nacex.com.
@@ -88,7 +88,7 @@ Spletne strani NACEX navajajo naslednje podatke, brez delovnega časa za telefon
 
 [Peek](/) prepozna številko NACEX po njeni obliki: natanko štiri števke, poševnica in osem števk. Deluje tudi povezava za sledenje nacex.es (z `intcli=`) ali celotno e-poštno sporočilo o odpremi.
 
-Dokler imate paket odprt ali na dan njegove dostave z vključenimi obvestili, Peek preverja do vsakih 10 minut, ali vsaki 2 minuti od 6:00 UTC na dan, ko NACEX skenira paket za dostavo, dokler odgovarja lastno sledenje NACEX (samo prek storitev sledenja vsako uro, vsake 3 ure po mirnem dnevu in na tisti dan do vsakih 15 minut); sicer vsako uro. Lahko vas obvešča ob vsakem skeniranju, pomembnih korakih ali samo na dan dostave. Po dveh dneh brez novic (12 urah, dokler paket še kaže »Label created« ali »Received by carrier«), Peek preverja vsako uro, po sedmih dneh brez novosti pri »Label created« pa vsakih 6 ur. Ko so obvestila za paket izklopljena in v zadnji uri nihče ni odprl Peeka ali povezave do paketa, ga Peek preverja vsakih 6 ur, tudi ko je paket že na dostavi. Prikazuje status in zgodovino ter na zemljevidu kraj, kjer je bil paket skeniran. Sledenje NACEX poda uro le za dostavo; za druge korake vidite samo dan. Ne more pospešiti paketa ali stopiti v stik z NACEX namesto vas.
+Dokler imate paket odprt ali na dan njegove dostave z vključenimi obvestili, Peek preverja do vsakih 10 minut, ali vsaki 2 minuti od 6:00 UTC na dan, ko NACEX skenira paket za dostavo, dokler odgovarja lastno sledenje NACEX (samo prek storitev sledenja vsako uro, vsake 3 ure po mirnem dnevu in na tisti dan do vsakih 15 minut); sicer vsako uro. Na dan dostave Peek po nekaj urah brez novosti preverja redkeje. Lahko vas obvešča ob vsakem skeniranju, pomembnih korakih ali samo na dan dostave. Po dveh dneh brez novic (12 urah, dokler paket še kaže »Label created« ali »Received by carrier«), Peek preverja vsako uro, po sedmih dneh brez novosti pri »Label created« pa vsakih 6 ur. Ko so obvestila za paket izklopljena in v zadnji uri nihče ni odprl Peeka ali povezave do paketa, ga Peek preverja vsakih 6 ur, tudi ko je paket že na dostavi. Prikazuje status in zgodovino ter na zemljevidu kraj, kjer je bil paket skeniran. Sledenje NACEX poda uro le za dostavo; za druge korake vidite samo dan. Ne more pospešiti paketa ali stopiti v stik z NACEX namesto vas.
 
 ## Vprašanja o sledenju NACEX
 

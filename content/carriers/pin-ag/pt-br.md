@@ -3,7 +3,7 @@ title: Rastreamento PIN AG: cartas registradas, pacotes e retirada
 description: Rastreie cartas e pacotes PIN AG na Alemanha: quais itens têm rastreio, status em alemão explicados, retirada no depósito, extravio e contato.
 slug: pin-ag-tracking
 published: 2026-11-26
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 A PIN AG é uma operadora postal sediada em Berlim, independente da Deutsche Post, com cerca de 1.300 funcionários. Ela entrega cartas, cartas registradas (*Einschreiben*), encomendas e pedidos da Amazon, medimops e rebuy. Apenas parte desses itens possui rastreamento. Acompanhe na [página de rastreamento da PIN AG](https://sendungsverfolgung.pin-ag.de/) (*Sendungsverfolgung*) ou cole o código na caixa acima. O número vem do remetente: em compras online, procure no e-mail de envio da loja; para carta registrada, peça a quem enviou.
@@ -86,7 +86,7 @@ O Peek não pode contatar a PIN AG nem o remetente por você. A PIN AG informa:
 Cole o número no [Peek](/), com ou sem parênteses: o Peek junta um dígito final entre parênteses aos demais.
 
 - **16 dígitos começando com `0100`.** Outras transportadoras também usam 16 dígitos, então o Peek consulta as prováveis conforme seu país (região do celular ou fuso do navegador na web). Na Alemanha, pergunta primeiro à PIN AG enquanto exibe "Consultando serviços de rastreamento…". Se a PIN tiver o envio, mostra "PIN AG está com esta encomenda." e vincula à PIN. Fora da Alemanha, consulta a PIN AG apenas depois que as outras transportadoras não reconhecem o número.
-- **Ainda sem registro.** Adicione mesmo assim. Na Alemanha, quando a PIN ainda não lista o código, o envio mostra "Aguardando a primeira movimentação de PIN AG" e "Provavelmente PIN AG", e o Peek segue consultando. Após uma semana, sugere conferir o número com o remetente ou escolher outra transportadora.
+- **Ainda sem registro.** Adicione mesmo assim. Na Alemanha, quando a PIN ainda não lista o código, a página do envio pergunta "Você sabe quem entrega?", com a PIN AG em primeiro lugar, e o Peek segue consultando. Após uma semana, sugere conferir o número com o remetente.
 - **13 dígitos.** O Peek não identifica a PIN apenas por esse formato. Cole mesmo assim (o Peek acompanha mais de 5.500 transportadoras), toque em "Trocar" e escolha PIN AG (digite PIN). Em um item já adicionado, use "Trocar transportadora".
 - **Link da página de rastreamento da PIN** com seu código identifica PIN AG imediatamente ("Transportadora detectada").
 

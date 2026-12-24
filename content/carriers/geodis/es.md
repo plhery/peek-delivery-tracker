@@ -3,7 +3,7 @@ title: Seguimiento GEODIS: número 1G, estados y contacto
 description: Sigue tu envío GEODIS: dónde está el número 1G, qué significan los estados en francés, cómo cambiar la fecha de entrega, recogida en agencia y contacto.
 slug: geodis-seguimiento
 published: 2026-11-17
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 GEODIS es un grupo francés de transporte y logística que desde 2008 pertenece al 100 % a los ferrocarriles públicos franceses SNCF. Su red de paquetería y paletería (*Distribution & Express*) reparte pedidos en Francia y por carretera en Europa. Como destinatario puedes consultar un envío sin cuenta en el espacio de destinatarios (*Espace destinataire*) en [espace-client.geodis.com/services/destinataires/](https://espace-client.geodis.com/services/destinataires/) con tu código `1G` de 12 caracteres, o pegarlo arriba en el buscador. El portal *Mon espace GEODIS*, en cambio, es para clientes remitentes con cuenta.
@@ -90,7 +90,7 @@ Pega tu código `1G` en [Peek](/) y reconocerá a GEODIS al instante. También a
 
 Peek lee el seguimiento francés de GEODIS, muestra sus textos en francés (`Livraison effectuée` aparece como «Entregado») y ubica en el mapa el centro de cada escaneo. Convierte la hora de París a la zona de tu dispositivo y muestra fecha prevista, remitente y peso. Un intento fallido, incidencia, devolución o recogida en el último escaneo prima sobre la etapa; si solo hay etapas sin fecha, Peek usa la hora del primer hallazgo. Tras 12 meses el envío consta como no encontrado.
 
-Mientras tienes el paquete abierto, o el día de entrega con las notificaciones activadas, Peek comprueba hasta cada 10 minutos, y hasta cada 2 minutos desde las 6:00 local cuando está en reparto y responde el sistema de GEODIS; si no, cada hora, igual que tras dos días sin escaneos o tras 12 horas en «Etiqueta creada» o «Admitido por el transportista», y cada 6 horas tras siete días sin novedades en «Etiqueta creada». Cuando solo responden servicios de seguimiento, consulta cada hora, cada 3 horas tras un día sin escaneos y hasta cada 15 minutos el día de reparto mientras tienes el paquete abierto o las notificaciones activadas. Cuando las notificaciones del paquete están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto. Elige avisos para «Cada escaneo», «Pasos importantes» o «Solo la entrega». Para cambiar la cita usa el *Espace destinataire*.
+Mientras tienes el paquete abierto, o el día de entrega con las notificaciones activadas, Peek comprueba hasta cada 10 minutos, y hasta cada 2 minutos desde las 6:00 local cuando está en reparto y responde el sistema de GEODIS; si no, cada hora, igual que tras dos días sin escaneos o tras 12 horas en «Etiqueta creada» o «Admitido por el transportista», y cada 6 horas tras siete días sin novedades en «Etiqueta creada». El día de entrega, tras unas horas sin novedades, Peek comprueba con menos frecuencia. Cuando solo responden servicios de seguimiento, consulta cada hora, cada 3 horas tras un día sin escaneos y hasta cada 15 minutos el día de reparto mientras tienes el paquete abierto o las notificaciones activadas. Cuando las notificaciones del paquete están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto. Elige avisos para «Cada escaneo», «Pasos importantes» o «Solo la entrega». Para cambiar la cita usa el *Espace destinataire*.
 
 ## Preguntas frecuentes sobre el seguimiento de GEODIS
 

@@ -3,7 +3,7 @@ title: Śledzenie Express One: statusy, punkty i kontakt
 description: Śledź paczkę Express One na Węgrzech: skąd wziąć numer, znaczenie statusów, punkty odbioru, automaty, nieudane doręczenia i kontakt.
 slug: sledzenie-express-one
 published: 2026-11-22
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Express One Hungary to węgierska firma kurierska należąca do [Austrian Post](carrier:austrian-post), doręczająca przesyłki ze sklepów internetowych z udziałem około 700 kurierów i ponad 2300 punktów odbioru oraz automatów paczkowych. Śledź paczkę po identyfikatorze przesyłki na [tracking.expressone.hu](https://tracking.expressone.hu/) albo wklej go powyżej. Numer przychodzi w e-mailu od Express One po zarejestrowaniu i fizycznym przyjęciu paczki.
@@ -84,7 +84,7 @@ Strona Parcel Tracking podaje również numer +36 1 8 777 444 oraz chatbota.
 
 Skany Express One podają godzinę bez strefy czasowej: Peek odczytuje je według zegara miejsca skanu (czasu węgierskiego na Węgrzech) i wyświetla w twojej strefie czasowej („Godziny w twojej strefie czasowej:”). Odczytuje status oraz przy skanach w hubach miasto i kraj. `Successful delivery` oznacza doręczenie, a trasa zwrotna zwrot do nadawcy. Nieznany skan pokazuje opis bez etapu. Brak przewidywanego terminu, wagi, punktu odbioru, paska postępu oraz podpisu.
 
-Peek odpytuje Express One bezpośrednio nawet co 10 minut, a w dniu, gdy Express One zeskanuje paczkę w doręczeniu — co 2 minuty od 6:00 według zegara ostatniego skanu (czasu węgierskiego na Węgrzech), gdy paczka jest otwarta w Peek lub w dniu dostawy z włączonymi powiadomieniami; w pozostałych przypadkach co godzinę. Po dwóch dniach bez zmian (po 12 godzinach, gdy przesyłka ma jeszcze status „Zarejestrowana” lub „Przyjęta przez przewoźnika”) Peek sprawdza co godzinę. Dla powiadomień możesz wybrać „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. Po czterech dniach bez skanu w transporcie, poza odprawą celną i zgłoszonym problemem, Peek wyświetla „Brak aktualizacji od…”, przypomina, że „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.” oraz podsuwa link „Poproś przewoźnika Express One o pomoc”.
+Peek odpytuje Express One bezpośrednio nawet co 10 minut, a w dniu, gdy Express One zeskanuje paczkę w doręczeniu — co 2 minuty od 6:00 według zegara ostatniego skanu (czasu węgierskiego na Węgrzech), gdy paczka jest otwarta w Peek lub w dniu dostawy z włączonymi powiadomieniami; w pozostałych przypadkach co godzinę. W dniu dostawy po kilku godzinach bez nowości Peek sprawdza rzadziej. Po dwóch dniach bez zmian (po 12 godzinach, gdy przesyłka ma jeszcze status „Zarejestrowana” lub „Przyjęta przez przewoźnika”) Peek sprawdza co godzinę. Dla powiadomień możesz wybrać „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. Po czterech dniach bez skanu w transporcie, poza odprawą celną i zgłoszonym problemem, Peek wyświetla „Brak aktualizacji od…”, przypomina, że „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.” oraz podsuwa link „Poproś przewoźnika Express One o pomoc”.
 
 ## Najczęstsze pytania o Express One
 

@@ -3,7 +3,7 @@ title: Correos spårning: Spaniens post, nummer och statusar
 description: Spåra ett Correos-paket i Spanien: hur spårningsnumret ser ut, vad de spanska statusarna betyder, missad leverans, Citypaq, tull och kontakt.
 slug: correos-spain-spara-paket
 published: 2026-12-03
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Correos är Spaniens nationella post. Spåra ett paket på deras engelska [leveransspårning](https://www.correos.es/es/en/tools/tracker/items) eller klistra in numret i rutan ovan. Numret kommer via mejl, sms eller på pappersavin. Den här sidan gäller Correos i Spanien, inte Chile eller Mexiko; [Correos Express](carrier:correos-express) är ett dotterbolag till Correos med egna nummer.
@@ -79,7 +79,7 @@ Correos kontaktvägar, enligt uppgift den 23 december 2026, är desamma för eng
 
 Peek visar de senaste 20 skanningarna (utan orter), vikt och mått, leveranstiden och, medan paketet väntar, postkontorets namn och adress. Ditt namn, när Correos lämnar det, visas under "Recipient" bara för den som lade till paketet, aldrig på en delad länk. Det visar inget förväntat leveransdatum och läser tider efter Madridtid, utom för ett utdelningskontor på Kanarieöarna (kanarisk tid) och avsändarlandets postskanningar på en utlandsförsändelse (det landets klocka).
 
-Ett postförsändelsenummer från utlandet på väg till Spanien kan följas vidare till Correos så snart Correos visar framsteg. Medan du har paketet öppet, eller på leveransdagen med aviseringar på, kontrollerar Peek upp till var 10:e minut (upp till varannan minut från 06:00 lokal tid den dag Correos skannar paketet som ute för leverans, så länge Correos egen spårning svarar; enbart via spårningstjänster varje timme, var 3:e timme efter en tyst dag och upp till var 15:e minut den dagen); annars varje timme. Det kan meddela dig vid varje skanning, vid viktiga steg eller enbart på leveransdagen. Efter två dagar utan nytt (12 timmar medan paketet fortfarande visar "Label created" eller "Received by carrier") kontrollerar Peek varje timme, och var 6:e timme efter sju dagar utan nyheter i "Label created". När paketets aviseringar är avstängda och ingen har öppnat Peek eller paketets länk den senaste timmen, kontrollerar Peek det var 6:e timme, även när det är ute för leverans. Det kan inte betala tull eller ändra en leverans.
+Ett postförsändelsenummer från utlandet på väg till Spanien kan följas vidare till Correos så snart Correos visar framsteg. Medan du har paketet öppet, eller på leveransdagen med aviseringar på, kontrollerar Peek upp till var 10:e minut (upp till varannan minut från 06:00 lokal tid den dag Correos skannar paketet som ute för leverans, så länge Correos egen spårning svarar; enbart via spårningstjänster varje timme, var 3:e timme efter en tyst dag och upp till var 15:e minut den dagen); annars varje timme. På leveransdagen kontrollerar Peek mer sällan efter några timmar utan nyheter. Det kan meddela dig vid varje skanning, vid viktiga steg eller enbart på leveransdagen. Efter två dagar utan nytt (12 timmar medan paketet fortfarande visar "Label created" eller "Received by carrier") kontrollerar Peek varje timme, och var 6:e timme efter sju dagar utan nyheter i "Label created". När paketets aviseringar är avstängda och ingen har öppnat Peek eller paketets länk den senaste timmen, kontrollerar Peek det var 6:e timme, även när det är ute för leverans. Det kan inte betala tull eller ändra en leverans.
 
 ## Frågor om Correos-spårning
 

@@ -3,7 +3,7 @@ title: CVC tracking (Си Ви Си): follow a parcel in Bulgaria
 description: Track a CVC (Си Ви Си, e-CVC) parcel in Bulgaria with Peek: how to add the number and pick CVC, what each status means and what to do when it stops.
 slug: cvc-tracking
 published: 2026-11-13
-updated: 2026-11-21
+updated: 2026-12-25
 ---
 
 CVC is a carrier in Bulgaria. Peek's catalog also knows it as Си Ви Си, Си Ви Си ЕООД and e-CVC. To track a CVC parcel, paste a link to CVC's tracker in the box above, or paste its number and pick CVC as the carrier: Peek can't tell a CVC number from its shape. The number comes from the shop or the person who sent the parcel. CVC's own tracker is at my.e-cvc.bg/track, in Bulgarian: it asks for the waybill number and has a single button, "Провери" (Check).
@@ -45,7 +45,7 @@ CVC's own sites give no delivery times, delivery attempts, offices, cash-on-deli
 
 ## CVC parcel not updating, lost or returned
 
-**Nothing yet.** CVC's tracker may not know the number yet. Peek then shows "Waiting for CVC" and keeps asking. If CVC still doesn't know the number two days after it first said so, Peek asks you to check it, choose another carrier or delete the parcel. Check the number against the shop's email. If nothing comes after a few days, open CVC's own tracker with "Open the CVC website" on the parcel's page, and ask the shop whether the parcel was really sent.
+**Nothing yet.** CVC's tracker may not know the number yet. Peek then shows "Waiting for CVC" and keeps asking. If CVC still doesn't know the number two days after it first said so, Peek says so and adds that a parcel from abroad can take days to show up. Check the number against the shop's email. If nothing comes after a few days, open CVC's own tracker with "Open the CVC website" on the parcel's page, and ask the shop whether the parcel was really sent.
 
 **No news for days.** After four days without a new line, a parcel still showing "Label created", "Received by carrier" or "In transit" gets a flag with the day of that line: "No tracking update since Mon 12 Oct". See [why tracking stops updating](guide:tracking-not-updating).
 

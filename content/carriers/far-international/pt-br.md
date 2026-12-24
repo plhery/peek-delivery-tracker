@@ -3,7 +3,7 @@ title: Rastreamento FAR International: códigos FAR…YQ e status
 description: Rastreie encomendas FAR International (泛远国际) da China: formato FAR…YQ, significado dos status, quem entrega no destino, alfândega e contato.
 slug: rastreamento-far-international
 published: 2026-11-25
-updated: 2026-11-25
+updated: 2026-12-25
 ---
 
 A FAR International (泛远国际, FAR International Logistics) é uma empresa de logística internacional sediada em Hangzhou, na China, fundada em 2004. Lojas online e marketplaces contratam a empresa para despachar pacotes ao exterior. A FAR coleta e inspeciona as encomendas na China, enquanto seus parceiros cuidam do transporte internacional, do desembaraço aduaneiro e da entrega final com uma transportadora no seu país. Rastreie o código na página em inglês [Track and Trace da FAR](https://www.far800.com/en/logistics) ou cole-o na caixa acima. O código vem da loja, nos detalhes de envio do pedido.
@@ -94,7 +94,7 @@ O Peek lê o rastreamento da própria FAR: o status, cada linha com local e hor�
 
 Quando a FAR divulga um código de última milha, o Peek consulta a transportadora correspondente: os correios do país de onde você acompanha para códigos postais (duas letras, nove dígitos e duas letras), como os [Correos](carrier:correos-spain) na Espanha, ou a transportadora exclusiva daquele formato. Assim que essa empresa apresentar um evento ao menos tão recente quanto o último da FAR, o Peek passa a acompanhá-la mantendo o histórico da FAR e exibe quem entrega ("Entrega por Correos", por exemplo). Sem essa correspondência, o Peek segue no rastreamento da FAR.
 
-Enquanto o pacote está aberto, ou no dia da entrega com alertas ligados, o Peek verifica até a cada 10 minutos — e até a cada 2 minutos a partir das 6h locais no dia em que sai para entrega — enquanto o rastreador da FAR responde (só por serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos nesse dia); nos demais horários, a cada hora. Após dois dias sem novidades (12 horas enquanto ainda mostrar "Etiqueta criada" ou "Recebida pela transportadora"), consulta a cada hora, e a cada 6 horas após sete dias sem novidades em "Etiqueta criada". Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega. Ele pode notificar "Cada movimentação", "Etapas importantes" ou "Só a entrega". Não consegue contatar a FAR nem o vendedor por você.
+Enquanto o pacote está aberto, ou no dia da entrega com alertas ligados, o Peek verifica até a cada 10 minutos — e até a cada 2 minutos a partir das 6h locais no dia em que sai para entrega — enquanto o rastreador da FAR responde (só por serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos nesse dia); nos demais horários, a cada hora. No dia da entrega, após algumas horas sem novidades, o Peek verifica com menos frequência. Após dois dias sem novidades (12 horas enquanto ainda mostrar "Etiqueta criada" ou "Recebida pela transportadora"), consulta a cada hora, e a cada 6 horas após sete dias sem novidades em "Etiqueta criada". Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega. Ele pode notificar "Cada movimentação", "Etapas importantes" ou "Só a entrega". Não consegue contatar a FAR nem o vendedor por você.
 
 ## Perguntas frequentes sobre o rastreamento FAR International
 

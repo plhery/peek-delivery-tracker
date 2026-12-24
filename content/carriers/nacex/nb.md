@@ -3,7 +3,7 @@ title: NACEX-sporing: nummer, spanske statuser og kontakt
 description: Spor en NACEX-pakke i Spania, Portugal eller Andorra: kontor/følgeseddel-format, spanske statuser, NACEX.shop-steder, leveringstider og 900 100 000.
 slug: nacex-sporing
 published: 2026-12-03
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Spor en NACEX-pakke i Spania, Portugal, Andorra og Nederland ved å skrive inn sendingsnummeret (4-sifret franchisekontor, skråstrek og 8-sifret følgeseddel) på [nacex.es](https://www.nacex.es/) eller i feltet over. NACEX ble grunnlagt i 1995, er en del av Logista-gruppen, driver over 4 000 NACEX.shop-steder og pakkeskap og kan ikke søke på ordrenummer eller postnummer; for kundeservice i Spania, ring 900 100 000 eller send e-post til atencion.cliente@nacex.com.
@@ -88,7 +88,7 @@ NACEX sine sider oppgir dette, uten åpningstider for telefon, e-post eller chat
 
 [Peek](/) kjenner igjen et NACEX-nummer på formen: nøyaktig fire sifre, skråstrek og åtte sifre. En sporingslenke fra nacex.es (med `intcli=`) eller hele sendings-e-posten fungerer også.
 
-Mens du har pakken åpen, eller på leveringsdagen med varsler på, sjekker Peek opptil hvert 10. minutt, eller hvert 2. minutt fra kl. 06:00 UTC den dagen NACEX skanner pakken ute til levering, så lenge NACEX sin egen sporing svarer (bare via sporingstjenester hver time, hver 3. time etter en dag uten nytt og opptil hvert 15. minutt den dagen); ellers hver time. Det kan varsle deg ved hver skanning, viktige steg eller bare på leveringsdagen. Etter to dager uten nytt (12 timer mens pakken fortsatt viser «Label created» eller «Received by carrier») sjekker Peek hver time, og hver 6. time etter sju dager uten nytt på «Label created». Når varslene for pakken er av og ingen har åpnet Peek eller pakkens lenke den siste timen, sjekker Peek den hver 6. time, også når den er ute til levering. Det viser status og historikk samt hvor pakken ble skannet på et kart. NACEX sin sporing oppgir bare klokkeslett for leveringen; for de andre trinnene ser du bare dagen. Det kan ikke få fart på en pakke eller kontakte NACEX for deg.
+Mens du har pakken åpen, eller på leveringsdagen med varsler på, sjekker Peek opptil hvert 10. minutt, eller hvert 2. minutt fra kl. 06:00 UTC den dagen NACEX skanner pakken ute til levering, så lenge NACEX sin egen sporing svarer (bare via sporingstjenester hver time, hver 3. time etter en dag uten nytt og opptil hvert 15. minutt den dagen); ellers hver time. På leveringsdagen sjekker Peek sjeldnere etter noen timer uten nytt. Det kan varsle deg ved hver skanning, viktige steg eller bare på leveringsdagen. Etter to dager uten nytt (12 timer mens pakken fortsatt viser «Label created» eller «Received by carrier») sjekker Peek hver time, og hver 6. time etter sju dager uten nytt på «Label created». Når varslene for pakken er av og ingen har åpnet Peek eller pakkens lenke den siste timen, sjekker Peek den hver 6. time, også når den er ute til levering. Det viser status og historikk samt hvor pakken ble skannet på et kart. NACEX sin sporing oppgir bare klokkeslett for leveringen; for de andre trinnene ser du bare dagen. Det kan ikke få fart på en pakke eller kontakte NACEX for deg.
 
 ## Spørsmål om NACEX-sporing
 

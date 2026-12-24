@@ -3,7 +3,7 @@ title: Rastreamento J&T Express Austrália: códigos JTAU e status
 description: Rastreie encomendas J&T Express na Austrália: formato JTAU de 16 caracteres, significado dos status, fotos de comprovação e telefone 13 18 18.
 slug: rastreamento-jt-express-australia
 published: 2026-11-24
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 A J&T Express Australia (*J&T Express Australia Pty Ltd*, Villawood NSW) é o braço australiano da J&T Express, o grupo de entregas responsável pela J&T no Sudeste Asiático e na China. Ela entrega encomendas na Austrália para marketplaces, marcas e varejistas — incluindo pedidos internacionais vindos do exterior após o desembaraço aduaneiro. Se uma loja despachou seu pedido pela J&T na Austrália, o código de rastreamento começa com `JTAU`: cole-o na caixa acima ou consulte diretamente no [rastreador oficial da J&T Austrália](https://www.jtexpress.au/tracking). A loja que enviou o pedido informa esse número no e-mail de confirmação de envio ou na página do seu pedido.
@@ -102,7 +102,7 @@ O Peek exibe a etapa, cada leitura no seu momento exato, mostrado no horário do
 
 Enquanto a J&T não registra movimentações, o Peek continua consultando e exibe "Aguardando J&T Express Australia" (ou pede conferência após dois dias sem resposta). Se o rastreador da J&T estiver fora do ar ou não localizar o número, o Peek consulta serviços de rastreamento e mostra o histórico informado por eles.
 
-Enquanto você mantém a encomenda aberta no Peek ou no dia da entrega com alertas ativados, o Peek verifica atualizações até a cada 10 minutos — e até a cada 2 minutos a partir das 6h no horário local no dia em que a J&T registra saída para entrega, enquanto o rastreador próprio da J&T responde (pelos serviços de rastreamento, consulta de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos no dia da entrega enquanto o pacote estiver aberto ou com alertas ligados); fora dessas condições, verifica de hora em hora. Após dois dias sem novidades (12 horas em "Recebida pela transportadora"), verifica de hora em hora, e a cada 6 horas após sete dias em "Etiqueta criada". Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega. Você pode escolher alertas para "Cada movimentação", "Etapas importantes" ou "Só a entrega". O Peek não pode contatar a J&T nem a loja, alterar o endereço nem agendar uma nova tentativa de entrega.
+Enquanto você mantém a encomenda aberta no Peek ou no dia da entrega com alertas ativados, o Peek verifica atualizações até a cada 10 minutos — e até a cada 2 minutos a partir das 6h no horário local no dia em que a J&T registra saída para entrega, enquanto o rastreador próprio da J&T responde (pelos serviços de rastreamento, consulta de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos no dia da entrega enquanto o pacote estiver aberto ou com alertas ligados); fora dessas condições, verifica de hora em hora. No dia da entrega, após algumas horas sem novidades, o Peek verifica com menos frequência. Após dois dias sem novidades (12 horas em "Recebida pela transportadora"), verifica de hora em hora, e a cada 6 horas após sete dias em "Etiqueta criada". Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega. Você pode escolher alertas para "Cada movimentação", "Etapas importantes" ou "Só a entrega". O Peek não pode contatar a J&T nem a loja, alterar o endereço nem agendar uma nova tentativa de entrega.
 
 ## Perguntas frequentes sobre a J&T Express Austrália
 
@@ -116,7 +116,7 @@ Significa que a alfândega já concluiu a liberação. A encomenda veio do exter
 
 ### Por que meu código J&T não foi encontrado?
 
-Verifique se ele começa com `JTAU` seguido de 12 dígitos: códigos de outras operações da J&T, como `JTUK` no Reino Unido, não pertencem à Austrália. Se o número estiver correto, a J&T pode ainda não ter coletado o pacote (`No tracking records yet` no site, "Aguardando J&T Express Australia" no Peek). Se após dois dias ainda não houver resposta de nenhum serviço, o Peek pede para conferir o código, trocar a transportadora ou excluir a encomenda; persistindo após vários dias, fale com a loja.
+Verifique se ele começa com `JTAU` seguido de 12 dígitos: códigos de outras operações da J&T, como `JTUK` no Reino Unido, não pertencem à Austrália. Se o número estiver correto, a J&T pode ainda não ter coletado o pacote (`No tracking records yet` no site, "Aguardando J&T Express Australia" no Peek). Se após dois dias ainda não houver resposta de nenhum serviço, o Peek avisa e acrescenta que uma encomenda do exterior pode levar dias para aparecer; persistindo após vários dias, fale com a loja.
 
 ### Como entrar em contato com a J&T Express Austrália?
 

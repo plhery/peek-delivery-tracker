@@ -3,7 +3,7 @@ title: Suivi GLS US (GSO) : numéros, statuts et livraison
 description: Suivre un colis GLS US (aussi appelé GSO) : format SH, signification des scans, jours de livraison, signatures, absences et contact.
 slug: suivi-gls-us
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 GLS US (General Logistics Systems US, Inc.) est la filiale américaine de GLS Group, qui livre des colis dans tout l'Ouest des États-Unis. Le catalogue de Peek la connaît aussi sous les noms GLS USA, GLS United States, General Logistics Systems US, GSO et Golden State Overnight, l'entreprise rachetée par GLS en 2016. Pour suivre un colis GLS US, colle son numéro dans le champ ci-dessus ou saisis-le sur [la page de suivi américaine de GLS](https://gls-group.com/US/en/send-and-receive/track-a-parcel/).
@@ -57,7 +57,7 @@ Si rien ne suit `LABEL CREATED` pendant au moins un jour, Peek indique « L’ex
 
 ## Colis GLS US introuvable, bloqué, perdu ou retourné
 
-**Introuvable.** Le suivi de GLS US indique lorsqu'il ne connaît pas un numéro. Peek affiche alors « En attente du premier scan de GLS US » pour un numéro SH laissé en détection, ou « En attente de GLS US » si tu as choisi GLS US toi-même, et continue de vérifier. Une nouvelle étiquette met souvent un moment à apparaître. S'il n'y a toujours rien deux jours après l'ajout d'un numéro SH laissé à Peek, celui-ci signale : « En attente de la première mise à jour du transporteur ». Si tu as choisi GLS US et qu'il ne le connaît toujours pas au bout de deux jours sans autre réponse, Peek l'indique et précise qu'un colis venu de l'étranger peut mettre plusieurs jours à apparaître. Dans un compte Peek, le numéro n'est ensuite revérifié que 3 et 7 jours après son ajout, et plus du tout après 14 jours, sauf si le colis est actualisé manuellement ou son lien ouvert. Vérifie les chiffres dans l'e-mail du magasin, puis demande si le colis a bien été remis.
+**Introuvable.** Le suivi de GLS US indique lorsqu'il ne connaît pas un numéro. Pour un numéro SH laissé à Peek, la fiche du colis demande alors « Sais-tu qui le livre ? », avec GLS US en premier ; si tu as choisi GLS US toi-même, Peek affiche « En attente de GLS US ». Dans les deux cas, il continue de vérifier. Une nouvelle étiquette met souvent un moment à apparaître. S'il n'y a toujours rien deux jours après l'ajout d'un numéro SH laissé à Peek, celui-ci signale : « En attente de la première mise à jour du transporteur ». Si tu as choisi GLS US et qu'il ne le connaît toujours pas au bout de deux jours sans autre réponse, Peek l'indique et précise qu'un colis venu de l'étranger peut mettre plusieurs jours à apparaître. Dans un compte Peek, le numéro n'est ensuite revérifié que 3 et 7 jours après son ajout, et plus du tout après 14 jours, sauf si le colis est actualisé manuellement ou son lien ouvert. Vérifie les chiffres dans l'e-mail du magasin, puis demande si le colis a bien été remis.
 
 **Aucune nouvelle depuis plusieurs jours.** Après quatre jours sans nouveau scan, un colis toujours sur « Étiquette créée », « Pris en charge » ou « En transit » reçoit l'alerte « Aucune mise à jour depuis … » avec le jour de ce scan. Peek rappelle que les colis restent souvent calmes le week-end, continue de consulter GLS US et propose un lien « Demande de l’aide à GLS US ». Voir [pourquoi un suivi ne bouge plus](guide:tracking-not-updating).
 
@@ -79,7 +79,7 @@ Sur la [page de support client de GLS US](https://gls-group.com/US/en/support/cu
 
 ## Suivre un colis GLS US avec Peek
 
-**Un numéro SH.** Colle-le dans le champ ci-dessus. Pendant la recherche, la ligne transporteur indique « Vérification des services de suivi… ». Quand GLS US connaît le numéro, elle affiche GLS US avec « a ce colis » et classe le colis sous GLS US. Si GLS US ne le connaît pas encore, elle indique « pas encore trouvé · Peek continue de vérifier ». Ajoute le colis quand même : il affiche « Probablement GLS US » jusqu'au premier scan.
+**Un numéro SH.** Colle-le dans le champ ci-dessus. Pendant la recherche, la ligne transporteur indique « Vérification des services de suivi… ». Quand GLS US connaît le numéro, elle affiche GLS US avec « a ce colis » et classe le colis sous GLS US. Si GLS US ne le connaît pas encore, elle indique « pas encore trouvé · Peek continue de vérifier ». Ajoute le colis quand même : tant que GLS US ne le connaît pas, sa fiche demande « Sais-tu qui le livre ? », avec GLS US en premier.
 
 **Un autre numéro.** Colle-le tout de même : Peek suit plus de 5 500 transporteurs. Choisis ensuite GLS US toi-même :
 
@@ -112,9 +112,9 @@ Le format reconnu par Peek est SH suivi de 18 chiffres, tel que `SH6051827049368
 
 `ARRIVAL SCAN - DELIVERY SCHED FOR 07/15/2026` signifie que GLS US a scanné le colis à l'arrivée et programmé la livraison à la date finale, mois en premier. Peek affiche « En transit ».
 
-### Pourquoi Peek affiche-t-il « En attente du premier scan de GLS US » ?
+### Pourquoi Peek me demande-t-il qui livre le colis ?
 
-Ton numéro correspond au format GLS US et Peek a interrogé GLS US, qui ne le liste pas encore. C'est habituel pour une étiquette récente, et Peek continue de vérifier. S'il reste absent au bout d'une semaine, Peek te le signale et suggère de vérifier le numéro auprès de l'expéditeur ou de choisir un autre transporteur.
+Ton numéro correspond au format GLS US et Peek a interrogé GLS US, qui ne le liste pas encore. C'est habituel pour une étiquette récente, et Peek continue de vérifier. Si tu sais que c'est GLS US, touche son nom. Si le numéro reste absent au bout d'une semaine, Peek te le signale et suggère de le vérifier auprès de l'expéditeur.
 
 ### GLS US est-il identique à GLS en Europe ?
 

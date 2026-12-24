@@ -3,7 +3,7 @@ title: Rastreamento Morning Global: código BR…MG, status e ajuda
 description: Rastreie encomendas Morning Global vindas de Hong Kong ou China: formato BR…MG, significado dos status, quem faz a entrega local e como contatar.
 slug: morning-global-tracking
 published: 2026-11-26
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 A Morning Global (MG), fundada em 1987, é a divisão internacional do Morning Express Group, um grupo de entregas de Hong Kong. Ela envia encomendas internacionais para lojas virtuais e marketplaces, mantém escritórios em Hong Kong e em várias cidades da China continental e geralmente repassa o pacote a um parceiro no seu país para a entrega final. Acompanhe o código fornecido pela loja na [página Trace & Track da Morning Global](https://www.morninglobal.com/trace-track/), em inglês, ou cole-o na caixa acima.
@@ -67,7 +67,7 @@ A partir de `Handed Over for Delivery`, a Morning Global repassa o volume ao par
 
 Os clientes da Morning Global são as lojas que contratam o frete. Para encomendas atrasadas, extraviadas, danificadas ou devolvidas, fale primeiro com a loja ou marketplace.
 
-**Ainda não encontrada.** Se o Peek ainda não confirma a transportadora mas o código segue o padrão `BR…MG` da Morning Global, exibe "Provavelmente Morning Global" e "Aguardando a primeira movimentação de Morning Global" enquanto continua consultando. Um código `BR…MG` que também passe no dígito verificador dos números postais não recebe essa suposição: o Peek consulta Morning Global e Chronopost e mostra qual delas reconhece o código. Em um pacote já salvo como Morning Global, aparece "Aguardando Morning Global". Se nada surgir após uma semana, confirme o código com a loja.
+**Ainda não encontrada.** Se o Peek ainda não confirma a transportadora mas o código segue o padrão `BR…MG` da Morning Global, a página da encomenda pergunta "Você sabe quem entrega?", com a Morning Global em primeiro lugar, enquanto o Peek continua consultando. Para um código `BR…MG` que também passe no dígito verificador dos números postais, o Peek consulta Morning Global e Chronopost e mostra qual delas reconhece o código. Em um pacote já salvo como Morning Global, aparece "Aguardando Morning Global". Se nada surgir após uma semana, confirme o código com a loja.
 
 **Parada em `Order Created`.** A loja registrou o frete, mas ainda não entregou o volume à transportadora. Pergunte à loja quando fará a postagem.
 

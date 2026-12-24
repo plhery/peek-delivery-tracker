@@ -3,7 +3,7 @@ title: Śledzenie BYHD: numery BYHD, statusy i doręczyciel
 description: Śledź paczkę BYHD (博益弘达) z Shenzhen: wygląd numeru BYHD, znane statusy, drugi numer lokalnego przewoźnika w trackerze i śledzenie w Peek.
 slug: sledzenie-byhd
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 BYHD (博益弘达, w pinyinie Bo Yi Hong Da) to skrócona nazwa firmy 深圳市博益弘达物流有限公司 z Shenzhen w Chinach, która wysyła przesyłki zagraniczne dla sprzedawców internetowych. Jej numery listów to `BYHD` i dziewięć cyfr: wklej swój w pole powyżej albo wpisz go w okienku 快递查询 (wyszukiwanie przesyłek) na stronie BYHD, byhd56.com, które otwiera jej system śledzenia. Spodziewaj się krótkiej historii ze strony BYHD oraz drugiego numeru — numeru przewoźnika dostarczającego paczkę do Ciebie.
@@ -50,7 +50,7 @@ Tracker BYHD podaje numer przewoźnika doręczającego w Twoim kraju, lecz bez j
 
 **Stoi na `Goods leaving the operation center`.** Dalej znane wpisy BYHD nie sięgają, więc cisza po tym etapie nie oznacza zatrzymania paczki. Śledź ją po numerze doręczyciela pokazanym w trackerze BYHD lub poproś o niego sprzedawcę. Więcej w [śledzenie paczki z Chin](guide:tracking-from-china) i [dlaczego śledzenie nie aktualizuje się](guide:tracking-not-updating).
 
-**Brak wyników.** Dla nieznanego numeru tracker BYHD pokazuje jeden wiersz z tym numerem pod 参考号 (referencja) i pustymi pozostałymi polami. Peek traktuje taką odpowiedź jako nieznany numer i pokazuje „Oczekiwanie na przewoźnika BYHD”, sprawdza dalej, a dwa dni po pierwszej takiej odpowiedzi prosi o sprawdzenie numeru, wybór innego przewoźnika lub usunięcie przesyłki. Porównaj też numer znak po znaku z wiadomością od sklepu.
+**Brak wyników.** Dla nieznanego numeru tracker BYHD pokazuje jeden wiersz z tym numerem pod 参考号 (referencja) i pustymi pozostałymi polami. Peek traktuje taką odpowiedź jako nieznany numer i pokazuje „Oczekiwanie na przewoźnika BYHD”, sprawdza dalej, a dwa dni po pierwszej takiej odpowiedzi informuje o tym i dodaje, że przesyłka z zagranicy może pojawić się dopiero po kilku dniach. Porównaj też numer znak po znaku z wiadomością od sklepu.
 
 **Zaginiona, uszkodzona lub zwrócona.** BYHD nie publikuje zasad reklamacji, a strona z notą prawną jest pusta. Ponieważ to sprzedawca zamówił wysyłkę w BYHD, poproś sprzedawcę lub platformę o zwrot pieniędzy lub ponowną wysyłkę. Zobacz [zagubiona paczka](guide:lost-parcel), [zwrot do nadawcy](guide:returned-to-sender) i [oznaczona jako doręczona, ale nie dotarła](guide:delivered-not-received).
 

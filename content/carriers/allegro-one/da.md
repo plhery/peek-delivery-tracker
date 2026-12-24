@@ -3,7 +3,7 @@ title: Spor Allegro One: One Box, One Punkt og One Kurier
 description: Spor en Allegro One-pakke (One Box, One Punkt, One Kurier): A0/AD0-numre, statusbetydninger, 2 dages afhentningsfrist, forsinkelser og klager.
 slug: allegro-one-spor-pakke
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 Allegro One er Allegros leveringsnetværk i Polen — pakkeboksene Allegro One Box, udleveringsstederne Allegro One Punkt og hjemmeleveringen Allegro One Kurier — drevet under Allegro Delivery sammen med DPD, DHL og ORLEN Paczka. Spor din `A0`-, `AD0`- eller `AD`-pakke under "Moje przesyłki" på allegro.pl, i Allegro-appen eller ved at indsætte nummeret i feltet ovenfor; nedenfor finder du betydningen af de engelske statusser, 2-dages afhentningsfrister og klageregler.
@@ -86,7 +86,7 @@ Allegro håndterer kundeservice for Allegro Delivery-pakker, herunder Allegro On
 
 Den læser Allegros sporing på engelsk, eller på polsk hvis du bruger Peek på polsk, og viser formuleringerne som skrevet, med historikken og leveringstiden. Allegro opgiver ingen steder, så der er intet at sætte på kortet, og heller ikke navn på afhentningssted, forventet levering, vægt eller afsender.
 
-Mens du har pakken åben, eller på dens leveringsdag med notifikationer slået til, tjekker den op til hvert 10. minut, eller hvert 2. minut fra kl. 6.00 lokal tid på den dag Allegro One scanner pakken ude til levering, så længe Allegro Ones egen sporer svarer (kun via sporingstjenester hver time, hver 3. time efter en stille dag og op til hvert 15. minut den dag); ellers hver time. Den kan give dig besked om hver scanning, kun vigtige trin eller kun på leveringsdagen. Efter to dage uden nyt (12 timer mens pakken stadig viser "Label created" eller "Received by carrier") tjekker Peek hver time, og hver 6. time efter syv dage uden nyt på "Label created". Når pakkens notifikationer er slået fra, og ingen har åbnet Peek eller pakkens link inden for den seneste time, tjekker Peek den hver 6. time, også når den er ude til levering.
+Mens du har pakken åben, eller på dens leveringsdag med notifikationer slået til, tjekker den op til hvert 10. minut, eller hvert 2. minut fra kl. 6.00 lokal tid på den dag Allegro One scanner pakken ude til levering, så længe Allegro Ones egen sporer svarer (kun via sporingstjenester hver time, hver 3. time efter en stille dag og op til hvert 15. minut den dag); ellers hver time. På leveringsdagen tjekker Peek sjældnere efter nogle timer uden nyt. Den kan give dig besked om hver scanning, kun vigtige trin eller kun på leveringsdagen. Efter to dage uden nyt (12 timer mens pakken stadig viser "Label created" eller "Received by carrier") tjekker Peek hver time, og hver 6. time efter syv dage uden nyt på "Label created". Når pakkens notifikationer er slået fra, og ingen har åbnet Peek eller pakkens link inden for den seneste time, tjekker Peek den hver 6. time, også når den er ude til levering.
 
 ## Spørgsmål om Allegro One-sporing
 

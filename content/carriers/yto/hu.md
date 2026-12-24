@@ -3,7 +3,7 @@ title: YTO Express csomagkövetés: YT számok, állapotok, kapcsolat
 description: Kövesd a YTO Express (圆通) csomagot: hogyan néznek ki a YT és YTG számok, mit jelentenek a kínai szkennek, hol várnak a csomagok Kínában és kapcsolat.
 slug: yto-express-csomagkovetes
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 A YTO Express (圆通速递, Yuantong) egy 2000-ben Sanghajban alapított kínai expresszfutár-vállalat, több mint 5000 kirendeltséggel Kína-szerte. Egy YTO-szám gyakran Kínán belüli csomaghoz tartozik: a Taobao, a Pinduoduo vagy a Douyin — a YTO által kiszolgált platformok — rendeléséhez, amely egy szállítmányozó raktára vagy egy ismerős címe felé tart. Kövesd a [YTO saját nyomkövetőjén](https://www.yto.net.cn/ytoExpress/waybill/search), amely csak kínai nyelven érhető el, vagy a fenti mezőben. A YTO külföldi szolgáltatását a YTO International végzi, amely saját nyomkövetőt működtet a [ytoglobal.com](https://www.ytoglobal.com/service) oldalon.
@@ -96,7 +96,7 @@ A Peek a YTO saját kínai nyomkövetését olvassa, nem a YTO Internationalét.
 
 A YTO nem ad várható kézbesítési dátumot. A Peek kihagyja az átvételi címeket: ezek a YTO saját nyomkövetőjén láthatók. A YTO minden érvényes formátumú számra válaszol, így a szkennek hiánya önmagában nem bizonyít hibát: a Peek tovább ellenőriz. Ha egy YTO alá sorolt csomagnak két nappal később sincs nyoma a YTO-nál és semmi más nem válaszolt rá, a Peek ezt jelzi, és hozzáteszi, hogy egy külföldről érkező csomagnál napokba telhet, mire megjelenik. Peek-fiókban a Peek a számot ezután már csak a hozzáadás után 3 és 7 nappal ellenőrzi újra, 14 nap után pedig egyáltalán nem, hacsak valaki nem frissíti kézzel a csomagot, vagy nem nyitja meg a linkjét.
 
-Amíg nyitva tartod a csomagot, illetve a kézbesítés napján bekapcsolt értesítésekkel, akár 10 percenként ellenőriz, illetve azon a napon, amikor a YTO kézbesítés alatt lévőnek szkenneli a csomagot, kínai idő szerint reggel 6 órától akár 2 percenként, amíg a YTO saját nyomkövetője válaszol (csak nyomkövető szolgáltatásokon keresztül óránként, egy csendes nap után 3 óránként, azon a napon pedig legfeljebb 15 percenként); egyébként óránként. Két nap új szkennelés nélkül (12 óra, amíg „Received by carrier” állapotot mutat) óránként ellenőriz, ha pedig a csomag hét napja újdonság nélkül áll „Label created” állapotban, 6 óránként. Ha a csomag értesítései ki vannak kapcsolva, és az elmúlt órában senki sem nyitotta meg a Peeket vagy a csomag linkjét, a Peek 6 óránként ellenőrzi, akkor is, ha a csomag már kézbesítés alatt van. Értesítést küldhet az „Every scan”, „Important steps” vagy „Delivery only” beállítással. Nem tud helyetted kapcsolatba lépni a YTO-val vagy az eladóval.
+Amíg nyitva tartod a csomagot, illetve a kézbesítés napján bekapcsolt értesítésekkel, akár 10 percenként ellenőriz, illetve azon a napon, amikor a YTO kézbesítés alatt lévőnek szkenneli a csomagot, kínai idő szerint reggel 6 órától akár 2 percenként, amíg a YTO saját nyomkövetője válaszol (csak nyomkövető szolgáltatásokon keresztül óránként, egy csendes nap után 3 óránként, azon a napon pedig legfeljebb 15 percenként); egyébként óránként. Ha a kézbesítés napján néhány óráig nincs új hír, a Peek ritkábban ellenőriz. Két nap új szkennelés nélkül (12 óra, amíg „Received by carrier” állapotot mutat) óránként ellenőriz, ha pedig a csomag hét napja újdonság nélkül áll „Label created” állapotban, 6 óránként. Ha a csomag értesítései ki vannak kapcsolva, és az elmúlt órában senki sem nyitotta meg a Peeket vagy a csomag linkjét, a Peek 6 óránként ellenőrzi, akkor is, ha a csomag már kézbesítés alatt van. Értesítést küldhet az „Every scan”, „Important steps” vagy „Delivery only” beállítással. Nem tud helyetted kapcsolatba lépni a YTO-val vagy az eladóval.
 
 ## Kérdések a YTO Express csomagkövetésről
 
@@ -110,7 +110,7 @@ Aláírva átvéve: a futár átadta a csomagot és rögzítette (`PDA正常签�
 
 ### Miért nem mutat nyomkövetést a YTO számom?
 
-A YTO még nem szkennelte be a csomagot, a szám hibás, vagy a fuvarlevél régebbi annál, ameddig a YTO kereshetőként megőrzi: az adatvédelmi szabályzat szerint három-hat hónap. Ellenőrizd a számot az eladónál, vagy illeszd be a Peekbe, amely tovább ellenőriz, és ha a YTO két nappal később sem ismeri, arra kér, hogy ellenőrizd a számot, válassz másik fuvarozót vagy töröld a csomagot.
+A YTO még nem szkennelte be a csomagot, a szám hibás, vagy a fuvarlevél régebbi annál, ameddig a YTO kereshetőként megőrzi: az adatvédelmi szabályzat szerint három-hat hónap. Ellenőrizd a számot az eladónál, vagy illeszd be a Peekbe, amely tovább ellenőriz, és ha a YTO két nappal később sem ismeri, ezt jelzi, és hozzáteszi, hogy egy külföldről érkező csomagnál napokba telhet, mire megjelenik.
 
 ### Kézbesít a YTO Express Kínán kívül?
 

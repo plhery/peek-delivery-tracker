@@ -3,7 +3,7 @@ title: Tracciamento Whistl: chi consegna il pacco e cosa fare
 description: Traccia un pacco Whistl (Parcelhub): dove trovare il riferimento, significato degli stati, quale corriere effettua la consegna finale e contatti.
 slug: tracciamento-whistl
 published: 2026-11-22
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Whistl, in passato TNT Post UK, è un operatore britannico di consegne che spedisce pacchi per i negozi online e li affida a corrieri come [Royal Mail](carrier:royal-mail), [Evri](carrier:evri) o [DPD UK](carrier:dpd-uk) per l’ultimo miglio. Traccialo sul tracker Parcelhub di Whistl con il riferimento dell’e-mail di spedizione del negozio oppure incolla il link nel campo sopra. Dopo il passaggio di mano, il codice e il tracciamento del corriere finale danno di solito più dettagli.
@@ -100,7 +100,7 @@ Peek legge il tracker Parcelhub di Whistl. I suoi orari non indicano il fuso: Pe
 
 Quando Whistl indica Royal Mail, Parcelforce Worldwide, DPD UK, DHL Parcel UK (DHL eCommerce UK), Amazon Shipping, [InPost](carrier:inpost) (anche Yodel, che Peek segue come InPost), [UPS](carrier:ups), [FedEx](carrier:fedex) o Evri, Peek può seguire il pacco presso quel corriere. Se compare solo DPD non prosegue automaticamente: inserisci il codice proprio del corriere. Un riferimento relativo a più colli non è tracciato: inserisci ogni singolo numero.
 
-Mentre hai il pacco aperto in Peek — o il giorno della consegna con le notifiche attive — Peek interroga direttamente Whistl fino a ogni 10 minuti, e fino a ogni 2 minuti (o ogni 5 minuti se deve aprire il tracker Whistl in un browser) dalle 6:00 nell’ora dell’ultima scansione (ora del Regno Unito nel Regno Unito) il giorno in cui Whistl segna «In consegna», finché il tracker risponde; altrimenti, e dopo due giorni senza novità (12 ore se resta su «Etichetta creata» o «Preso in carico»), controlla ogni ora; dopo sette giorni senza novità su «Etichetta creata», ogni 6 ore. Per le notifiche scegli «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Dopo quattro giorni senza scansioni su «Etichetta creata», «Preso in carico» o «In transito», Peek mostra la data dell’ultima scansione («Nessun aggiornamento da …») e «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.», con il link «Chiedi aiuto a Whistl» alla pagina contatti. Peek non può contattare Whistl né il negozio per te.
+Mentre hai il pacco aperto in Peek — o il giorno della consegna con le notifiche attive — Peek interroga direttamente Whistl fino a ogni 10 minuti, e fino a ogni 2 minuti (o ogni 5 minuti se deve aprire il tracker Whistl in un browser) dalle 6:00 nell’ora dell’ultima scansione (ora del Regno Unito nel Regno Unito) il giorno in cui Whistl segna «In consegna», finché il tracker risponde; altrimenti, e dopo due giorni senza novità (12 ore se resta su «Etichetta creata» o «Preso in carico»), controlla ogni ora; dopo sette giorni senza novità su «Etichetta creata», ogni 6 ore. Nel giorno della consegna, dopo qualche ora senza novità, Peek controlla meno spesso. Per le notifiche scegli «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Dopo quattro giorni senza scansioni su «Etichetta creata», «Preso in carico» o «In transito», Peek mostra la data dell’ultima scansione («Nessun aggiornamento da …») e «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.», con il link «Chiedi aiuto a Whistl» alla pagina contatti. Peek non può contattare Whistl né il negozio per te.
 
 ## Domande frequenti su Whistl
 

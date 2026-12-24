@@ -3,7 +3,7 @@ title: CNE Express sporing: 3A5V-nummer, statuser og kontakt
 description: Spor en pakke fra CNE Express (递一物流) fra Kina: 3A5V…-format, Arrived at destination og tollstatuser, lokale partnere, leveringstid og kontakt.
 slug: cne-express-sporing
 published: 2026-12-05
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Spor en pakke fra CNE Express (递一物流, CNE EXPRESS CO LTD, grunnlagt i Shanghai i 2003) fra Kina ved å lime inn nummeret på `3A5V` + 9 sifre i feltet over eller på [CNEs engelske sporingsside](https://www.cne.com/en/track). CNE sender grenseoverskridende bestillinger på vegne av selgere på eBay, Walmart, TikTok, Temu og SHEIN og overlater siste levering til lokale partnere som USPS, Royal Mail, DHL, La Poste, Evri, GLS eller DPD — sjekk `Last mile number` under `Shipment Information` hos CNE, eller la Peek følge gjenkjente overleveringer automatisk.
@@ -107,7 +107,7 @@ Peek leser CNEs egen sporing: statusen, hver linje med sted, destinasjonslandet 
 
 Når CNE oppgir den leverende transportøren og nummeret dens, spør Peek også den transportøren: en av de tre over, posten i landet ditt for et postsendingnummer (to bokstaver, ni sifre, to bokstaver), eller den ene transportøren formen på nummeret peker på. Så snart den transportøren viser en skanning som er minst like fersk som CNEs nyeste, følger Peek pakken der og beholder historikken fra CNE.
 
-Mens du har pakken åpen, eller på leveringsdagen med varsler på, sjekker Peek opptil hvert 10. minutt, og opptil hvert 2. minutt fra kl. 06.00 etter klokken til den nyeste skanningen (UTC når skanningen ikke oppgir tidssone) den dagen CNE skanner pakken som ute til levering, så lenge CNEs egen sporing svarer (kun via sporingstjenester hver time, hver 3. time etter en stille dag og opptil hvert 15. minutt den dagen); ellers hver time. Når en annen transportør overtar leveringen, følger Peek den transportørens takt. Etter to dager uten nytt (12 timer mens pakken fortsatt viser "Label created" eller "Received by carrier") sjekker Peek hver time, og hver 6. time etter sju dager uten nytt ved "Label created". Når varslene for pakken er av og ingen har åpnet Peek eller pakkens lenke den siste timen, sjekker Peek den hver 6. time, også når den er ute til levering. Den kan varsle deg om "Every scan", "Important steps" eller "Delivery only". Den kan ikke kontakte CNE eller selgeren for deg.
+Mens du har pakken åpen, eller på leveringsdagen med varsler på, sjekker Peek opptil hvert 10. minutt, og opptil hvert 2. minutt fra kl. 06.00 etter klokken til den nyeste skanningen (UTC når skanningen ikke oppgir tidssone) den dagen CNE skanner pakken som ute til levering, så lenge CNEs egen sporing svarer (kun via sporingstjenester hver time, hver 3. time etter en stille dag og opptil hvert 15. minutt den dagen); ellers hver time. På leveringsdagen sjekker Peek sjeldnere etter noen timer uten nytt. Når en annen transportør overtar leveringen, følger Peek den transportørens takt. Etter to dager uten nytt (12 timer mens pakken fortsatt viser "Label created" eller "Received by carrier") sjekker Peek hver time, og hver 6. time etter sju dager uten nytt ved "Label created". Når varslene for pakken er av og ingen har åpnet Peek eller pakkens lenke den siste timen, sjekker Peek den hver 6. time, også når den er ute til levering. Den kan varsle deg om "Every scan", "Important steps" eller "Delivery only". Den kan ikke kontakte CNE eller selgeren for deg.
 
 ## Spørsmål om sporing med CNE Express
 

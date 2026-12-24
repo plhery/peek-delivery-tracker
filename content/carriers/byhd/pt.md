@@ -3,7 +3,7 @@ title: Rastreio BYHD: números BYHD, estados e quem entrega
 description: Rastreia uma encomenda BYHD (博益弘达) de Shenzhen: formato do número BYHD, estados conhecidos, segundo número da transportadora final e Peek.
 slug: rastreio-byhd
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 BYHD (博益弘达, Bo Yi Hong Da em pinyin) é o nome curto de 深圳市博益弘达物流有限公司, uma empresa de logística de Shenzhen, na China, que envia encomendas para o estrangeiro para vendedores online. Os seus números de guia são `BYHD` seguidos de nove dígitos: cola o teu na caixa acima ou escreve-o no campo 快递查询 (pesquisa de encomendas) no site da BYHD, byhd56.com, que abre o rastreio. Conta com um histórico curto na BYHD e um segundo número: o usado pela transportadora que entrega a encomenda.
@@ -50,7 +50,7 @@ O rastreio da BYHD fornece o código da empresa que entrega no teu país, mas n�
 
 **Parada em `Goods leaving the operation center`.** As linhas conhecidas da BYHD terminam aqui, pelo que a ausência de novidades depois disto não significa que a encomenda parou. Segue-a com o código da transportadora final mostrado no rastreio da BYHD ou pede-o ao vendedor. Mais em [seguir uma encomenda da China](guide:tracking-from-china) e [porque o rastreio não atualiza](guide:tracking-not-updating).
 
-**Nada encontrado.** Para um código desconhecido, o rastreio da BYHD devolve um registo com esse número em 参考号 (referência) e todos os restantes campos vazios. O Peek lê-a como um código desconhecido e mostra «À espera de BYHD», continua a verificar e, dois dias depois da primeira resposta deste tipo, pede-te que verifiques o número, escolhas outra transportadora ou elimines a encomenda. Compara tu próprio o número caráter a caráter com a mensagem do vendedor.
+**Nada encontrado.** Para um código desconhecido, o rastreio da BYHD devolve um registo com esse número em 参考号 (referência) e todos os restantes campos vazios. O Peek lê-o como um código desconhecido e mostra «À espera de BYHD», continua a verificar e, dois dias depois da primeira resposta deste tipo, indica-o e acrescenta que uma encomenda do estrangeiro pode demorar dias a aparecer. Compara tu próprio o número caráter a caráter com a mensagem do vendedor.
 
 **Perdida, danificada ou devolvida.** A BYHD não publica processo de reclamação e a página de aviso legal está vazia. Como o vendedor reservou o transporte na BYHD, pede ao vendedor ou plataforma reembolso ou novo envio. Vê [encomenda perdida](guide:lost-parcel), [devolvida ao remetente](guide:returned-to-sender) e [entregue mas não recebida](guide:delivered-not-received).
 

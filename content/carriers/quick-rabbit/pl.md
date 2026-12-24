@@ -3,7 +3,7 @@ title: Śledzenie Quick Rabbit: kody PKG, statusy i Citibox
 description: Śledź paczkę Quick Rabbit w Hiszpanii: format kodu PKG, znaczenie hiszpańskich statusów, skrytki Citibox, zmiana doręczenia, reklamacje i kontakt.
 slug: sledzenie-quick-rabbit
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Quick Rabbit to hiszpańska firma kurierska obsługująca sklepy internetowe i sprzedawców detalicznych, z siedzibą w Madrycie. Dostarcza przesyłki w całej Hiszpanii pod drzwi, do punktów odbioru i do skrytek Citibox. Paczkę sprawdzisz za pomocą kodu `PKG` na [stronie śledzenia Quick Rabbit](https://web.quickrabbit.es/es/tracking) albo wklejając go w pole powyżej. Quick Rabbit podaje, że kod znajdziesz w mailu potwierdzającym lub na potwierdzeniu nadania.
@@ -82,7 +82,7 @@ Formularz na stronie kontaktowej służy firmom pytającym o wycenę.
 
 Peek odczytuje bezpośrednio system śledzenia Quick Rabbit: status, historię w powyższych angielskich wpisach i godzinę doręczenia, liczone według czasu madryckiego i wyświetlane w strefie czasowej Twojego urządzenia. Quick Rabbit nie podaje nazw miejscowości, więc nie ma mapy. Peek pomija szacowaną datę dostawy, miasto docelowe, numer referencyjny nadawcy i współrzędne kuriera, które mogą wskazywać Twój adres. Nie ma dowodu doręczenia, danych osoby podpisującej ani kodu skrytki, a Peek nie przekazuje przesyłki do Citibox: etapy skrytkowe pochodzą z własnych wpisów Quick Rabbit.
 
-Gdy masz przesyłkę otwartą w Peek albo w dniu doręczenia przy włączonych powiadomieniach, Peek sprawdza status do co 10 minut, a od 6:00 czasu madryckiego nawet co 2 minuty w dniu, w którym Quick Rabbit zeskanuje paczkę jako w doręczeniu, dopóki działa śledzenie Quick Rabbit (przez same usługi śledzenia co godzinę, co 3 godziny po dniu bez nowości i do co 15 minut tego dnia), a poza tym co godzinę. Po dwóch dniach bez nowych danych (po 12 godzinach, gdy przesyłka wciąż ma status „Zarejestrowana” lub „Przyjęta przez przewoźnika”) Peek sprawdza co godzinę, a po siedmiu dniach bez nowości przy statusie „Zarejestrowana” — co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu.
+Gdy masz przesyłkę otwartą w Peek albo w dniu doręczenia przy włączonych powiadomieniach, Peek sprawdza status do co 10 minut, a od 6:00 czasu madryckiego nawet co 2 minuty w dniu, w którym Quick Rabbit zeskanuje paczkę jako w doręczeniu, dopóki działa śledzenie Quick Rabbit (przez same usługi śledzenia co godzinę, co 3 godziny po dniu bez nowości i do co 15 minut tego dnia), a poza tym co godzinę. W dniu doręczenia po kilku godzinach bez nowości Peek sprawdza rzadziej. Po dwóch dniach bez nowych danych (po 12 godzinach, gdy przesyłka wciąż ma status „Zarejestrowana” lub „Przyjęta przez przewoźnika”) Peek sprawdza co godzinę, a po siedmiu dniach bez nowości przy statusie „Zarejestrowana” — co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu.
 
 Gdy przez cztery dni nie pojawi się żaden nowy skan, a przesyłka pozostaje na etapie „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie”, Peek wyświetla komunikat „Brak aktualizacji od czterech dni” (lub „Brak aktualizacji od …”), a po etapie „Zarejestrowana” także dopisek „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.” oraz link „Poproś przewoźnika Quick Rabbit o pomoc”.
 

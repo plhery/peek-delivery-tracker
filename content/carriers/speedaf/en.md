@@ -3,7 +3,7 @@ title: Speedaf Express tracking: numbers, statuses and contacts
 description: Track a Speedaf Express (速达非) parcel from China to Nigeria, Kenya, Ghana, Pakistan or the UAE: NG/KE/PK numbers, pending Tax status, 3 attempts and hotlines.
 slug: speedaf-tracking
 published: 2026-10-28
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Speedaf Express (速达非, founded in 2019 with ZTO among its original shareholders) flies e-commerce parcels from China to Africa, the Middle East, Pakistan and parts of Europe, delivering them through its own couriers (5–10 working days reference time on eParcel). Track your country-coded waybill (`NG…`, `KE…`, `PK…`, `AE…`) in capitals on [speedaf.com](https://www.speedaf.com/cn-en/send-parcel), in Speedaf's app or in the box above.
@@ -109,7 +109,7 @@ Speedaf's Help Center adds a hotline for the other countries on its list: Kazakh
 
 Peek reads Speedaf's own tracking: the status, the history, the destination country and the delivery time. Each scan carries its site's clock, China's in the warehouses, then your country's, and Peek shows it in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. Speedaf names its sites only inside the lines, so there's no map, and Peek usually shows no expected delivery day: when Speedaf moves a delivery to another day, the new day is in that scan's line.
 
-If Speedaf knows the number but shows no scans, as with some older parcels, Peek shows "Waiting for Speedaf" and keeps checking; a 12-digit number that isn't filed under Speedaf shows "Waiting for Speedaf’s first scan" while Speedaf doesn't know it yet. If Speedaf still doesn't know the number of a parcel filed under Speedaf two days later and nothing else has answered for it, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link.
+If Speedaf knows the number but shows no scans, as with some older parcels, Peek shows "Waiting for Speedaf" and keeps checking; for a 12-digit number that isn't filed under Speedaf, the parcel's page asks "Do you know who delivers it?" until a carrier knows it. If Speedaf still doesn't know the number of a parcel filed under Speedaf two days later and nothing else has answered for it, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link.
 
 The name of whoever signed for the parcel stays in the delivery scan for you; a shared link hides it and shows that scan as `Delivered`. Peek also leaves out the proof of delivery, the duty payment link and the box count, and follows only the number you added, not a waybill's other boxes. Speedaf delivers itself, so there's no second carrier.
 

@@ -3,7 +3,7 @@ title: Seguimiento GLS US (GSO): números, estados y entregas
 description: Sigue un paquete de GLS US (también GSO): formato SH, qué significa cada escaneo, días de entrega, firmas, ausencias y contacto.
 slug: seguimiento-gls-us
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 GLS US (General Logistics Systems US, Inc.) es la empresa de paquetería de GLS Group en Estados Unidos, con reparto en el oeste del país. El catálogo de Peek también la conoce como GLS USA, GLS United States, General Logistics Systems US, GSO y Golden State Overnight, la empresa adquirida por GLS en 2016. Para seguir un paquete de GLS US, pega su número en el recuadro superior o introdúcelo en [la página de seguimiento de GLS US](https://gls-group.com/US/en/send-and-receive/track-a-parcel/).
@@ -57,7 +57,7 @@ Si nada sigue a `LABEL CREATED` tras un día o más, Peek indica «El remitente 
 
 ## Paquete GLS US no encontrado, sin cambios, perdido o devuelto
 
-**No encontrado.** El rastreador avisa cuando no conoce un número. Peek muestra entonces «Esperando el primer escaneo de GLS US» si dejaste un número SH a su detección, o «Esperando a GLS US» si elegiste GLS US tú mismo, y sigue consultando. Una etiqueta nueva suele tardar en aparecer. Si tras dos días de añadir un número SH sigue sin datos, Peek avisa: «Esperando la primera actualización del transportista». Si elegiste GLS US y dos días después sigue sin reconocerlo (sin otras fuentes), Peek lo indica y añade que un paquete del extranjero puede tardar días en aparecer. En una cuenta de Peek, el número solo se vuelve a comprobar 3 y 7 días después de añadirlo, y deja de comprobarse a los 14 días, salvo que se actualice el paquete manualmente o se abra su enlace. Comprueba el número con el correo de la tienda y confirma si ya se envió.
+**No encontrado.** El rastreador avisa cuando no conoce un número. Si dejaste un número SH a la detección de Peek, la página del paquete pregunta entonces «¿Sabes quién lo entrega?», con GLS US en primer lugar; si elegiste GLS US tú mismo, Peek muestra «Esperando a GLS US». En ambos casos sigue consultando. Una etiqueta nueva suele tardar en aparecer. Si tras dos días de añadir un número SH sigue sin datos, Peek avisa: «Esperando la primera actualización del transportista». Si elegiste GLS US y dos días después sigue sin reconocerlo (sin otras fuentes), Peek lo indica y añade que un paquete del extranjero puede tardar días en aparecer. En una cuenta de Peek, el número solo se vuelve a comprobar 3 y 7 días después de añadirlo, y deja de comprobarse a los 14 días, salvo que se actualice el paquete manualmente o se abra su enlace. Comprueba el número con el correo de la tienda y confirma si ya se envió.
 
 **Días sin noticias.** Tras cuatro días sin nuevos escaneos, un paquete en «Etiqueta creada», «Admitido por el transportista» o «En tránsito» muestra el aviso «Sin novedades desde el …» con el día de ese escaneo. Peek recuerda que los paquetes suelen quedar sin actividad en fin de semana, sigue consultando a GLS US y ofrece un enlace «Pide ayuda a GLS US». Ver [por qué el seguimiento no se actualiza](guide:tracking-not-updating).
 
@@ -79,7 +79,7 @@ En la [página de soporte al cliente de GLS US](https://gls-group.com/US/en/supp
 
 ## Seguir un paquete de GLS US con Peek
 
-**Un número SH.** Pégalo en el recuadro superior. Mientras Peek consulta a GLS US, verás «Comprobando servicios de seguimiento…». Si GLS US conoce el número, aparece GLS US con «tiene este paquete» y queda guardado bajo él. Si aún no lo conoce, verás «aún no encontrado · Peek seguirá comprobando». Añádelo igual: mostrará «Probablemente GLS US» hasta el primer escaneo.
+**Un número SH.** Pégalo en el recuadro superior. Mientras Peek consulta a GLS US, verás «Comprobando servicios de seguimiento…». Si GLS US conoce el número, aparece GLS US con «tiene este paquete» y queda guardado bajo él. Si aún no lo conoce, verás «aún no encontrado · Peek seguirá comprobando». Añádelo igual: hasta que GLS US lo conozca, la página del paquete preguntará «¿Sabes quién lo entrega?», con GLS US en primer lugar.
 
 **Otro número.** Pégalo igualmente: Peek sigue más de 5500 transportistas. Luego elige GLS US tú mismo:
 
@@ -112,9 +112,9 @@ El formato que conoce Peek es SH seguido de 18 dígitos, como `SH605182704936815
 
 `ARRIVAL SCAN - DELIVERY SCHED FOR 07/15/2026` indica que GLS US escaneó el paquete al llegar y programó su entrega para la fecha final, mes primero. Peek muestra «En tránsito».
 
-### ¿Por qué Peek dice «Esperando el primer escaneo de GLS US»?
+### ¿Por qué me pregunta Peek quién entrega el paquete?
 
-Tu número coincide con el formato de GLS US y Peek preguntó a GLS US, que aún no lo lista. Es normal en etiquetas nuevas y Peek sigue consultando. Si sigue sin aparecer tras una semana, Peek te avisa y recomienda confirmar el número con el remitente o elegir otro transportista.
+Tu número coincide con el formato de GLS US y Peek preguntó a GLS US, que aún no lo lista. Es normal en etiquetas nuevas y Peek sigue consultando. Si sabes que es GLS US, elígelo. Si sigue sin aparecer tras una semana, Peek te avisa y recomienda confirmar el número con el remitente.
 
 ### ¿Es GLS US lo mismo que GLS en Europa?
 

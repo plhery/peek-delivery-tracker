@@ -3,7 +3,7 @@ title: Tracciamento SEUR: numero, stati spagnoli e punti Pickup
 description: Segui un pacco SEUR dalla Spagna verso l’Italia o la Svizzera: formato del codice, significato degli stati in spagnolo, punti Pickup, dogana e assistenza.
 slug: tracciamento-seur
 published: 2026-11-17
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 SEUR è un corriere espresso spagnolo del gruppo Geopost, lo stesso di [BRT](carrier:brt) in Italia e di [DPD Svizzera](carrier:dpd-ch). Puoi seguire la spedizione senza account nell’area miSEUR su seur.com, tramite link SEUR o incollando il codice qui sopra.
@@ -91,7 +91,7 @@ Per SEUR usa il supporto di miSEUR su seur.com. Per la rete Geopost locale:
 
 Peek mostra stato, cronologia e peso, senza mappa perché SEUR non indica località. Alcune scansioni restano in spagnolo; i ritardi non cambiano la fase. Peek legge gli orari sull’ora di Madrid («Orari nel tuo fuso orario: …») e segue i multicollo tramite altri servizi.
 
-Peek controlla gli aggiornamenti fino a ogni 10 minuti mentre hai il pacco aperto sullo schermo, o nel giorno della consegna con le notifiche attive, e ogni ora negli altri casi (anche dopo due giorni senza novità o 12 ore su «Etichetta creata» o «Preso in carico»). Quando il pacco è «In consegna», verifica fino a ogni 2 minuti dalle 6:00 (ora di Madrid) finché SEUR risponde direttamente; tramite soli servizi esterni ogni ora, ogni 3 ore dopo un giorno fermo e fino a ogni 15 minuti nel giorno della consegna mentre hai il pacco aperto o le notifiche attive («Ogni scansione», «Passaggi importanti», «Solo la consegna»).
+Peek controlla gli aggiornamenti fino a ogni 10 minuti mentre hai il pacco aperto sullo schermo, o nel giorno della consegna con le notifiche attive, e ogni ora negli altri casi (anche dopo due giorni senza novità o 12 ore su «Etichetta creata» o «Preso in carico»). Quando il pacco è «In consegna», verifica fino a ogni 2 minuti dalle 6:00 (ora di Madrid) finché SEUR risponde direttamente; tramite soli servizi esterni ogni ora, ogni 3 ore dopo un giorno fermo e fino a ogni 15 minuti nel giorno della consegna mentre hai il pacco aperto o le notifiche attive («Ogni scansione», «Passaggi importanti», «Solo la consegna»). Nel giorno della consegna, dopo qualche ora senza novità, Peek controlla meno spesso.
 
 ## Domande frequenti sul tracciamento SEUR
 

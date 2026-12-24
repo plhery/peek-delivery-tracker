@@ -3,7 +3,7 @@ title: Correos jälgimine: Hispaania post, numbrid ja staatused
 description: Jälgi Correos pakki Hispaanias: milline on jälgimisnumber, mida tähendavad hispaaniakeelsed staatused, luhtunud tarne, Citypaq, toll ja kontakt.
 slug: correos-spain-paki-jalgimine
 published: 2026-12-03
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Correos on Hispaania riiklik post. Jälgi pakki selle ingliskeelsel [tarnejälgimise lehel](https://www.correos.es/es/en/tools/tracker/items) või kleebi number ülalolevasse lahtrisse. Number tuleb e-kirjaga, SMS-iga või paberteatisel. See leht käsitleb Correost Hispaanias, mitte Tšiilis ega Mehhikos; [Correos Express](carrier:correos-express) on Correose tütarettevõte oma numbritega.
@@ -79,7 +79,7 @@ Correose kanalid, seisuga 23. detsember 2026, on samad ka inglise keele kõnelej
 
 Peek näitab viimast 20 skaneeringut (ilma asukohtadeta), kaalu ja mõõtmeid, kohaletoimetamise aega ning paki ootamise ajal postkontori nime ja aadressi. Sinu nimi, kui Correos selle annab, kuvatakse jaotises „Recipient“ ainult paki lisanud inimesele, mitte kunagi jagatud lingil. See ei näita eeldatavat tarnekuupäeva ning loeb kellaaegu Madridi kella järgi, välja arvatud Kanaari saarte jaotusüksused (Kanaari aeg) ja välismaalt tuleva saadetise lähteposti skaneeringud (selle riigi kell).
 
-Välismaalt Hispaaniasse suunduvat postinumbrit saab edasi jälgida Correoses niipea, kui Correos näitab edenemist. Kuni hoiad pakki lahti või selle tarnepäeval sisselülitatud teavitustega, kontrollib Peek kuni iga 10 minuti järel (kuni iga 2 minuti järel alates kella 6:00 kohaliku aja järgi päeval, mil Correos skaneerib paki kohaletoimetamisele, kuni Correose enda jälgimine vastab; ainult jälgimisteenuste kaudu kord tunnis, pärast vaikset päeva iga 3 tunni järel ja sel päeval kuni iga 15 minuti järel); muul ajal kord tunnis. See saab sind teavitada igast skaneeringust, olulistest sammudest või ainult tarnepäeval. Pärast kahte uudisteta päeva (12 tundi, kui pakk näitab endiselt „Label created“ või „Received by carrier“) kontrollib Peek kord tunnis ja pärast seitset uudisteta päeva staatuses „Label created“ iga 6 tunni järel. Kui paki teavitused on välja lülitatud ja keegi pole viimase tunni jooksul Peeki ega paki linki avanud, kontrollib Peek seda iga 6 tunni järel, ka siis, kui pakk on juba kulleri käes. See ei saa tasuda tollimakse ega muuta tarnet.
+Välismaalt Hispaaniasse suunduvat postinumbrit saab edasi jälgida Correoses niipea, kui Correos näitab edenemist. Kuni hoiad pakki lahti või selle tarnepäeval sisselülitatud teavitustega, kontrollib Peek kuni iga 10 minuti järel (kuni iga 2 minuti järel alates kella 6:00 kohaliku aja järgi päeval, mil Correos skaneerib paki kohaletoimetamisele, kuni Correose enda jälgimine vastab; ainult jälgimisteenuste kaudu kord tunnis, pärast vaikset päeva iga 3 tunni järel ja sel päeval kuni iga 15 minuti järel); muul ajal kord tunnis. Tarnepäeval kontrollib Peek pärast mõnda uudisteta tundi harvemini. See saab sind teavitada igast skaneeringust, olulistest sammudest või ainult tarnepäeval. Pärast kahte uudisteta päeva (12 tundi, kui pakk näitab endiselt „Label created“ või „Received by carrier“) kontrollib Peek kord tunnis ja pärast seitset uudisteta päeva staatuses „Label created“ iga 6 tunni järel. Kui paki teavitused on välja lülitatud ja keegi pole viimase tunni jooksul Peeki ega paki linki avanud, kontrollib Peek seda iga 6 tunni järel, ka siis, kui pakk on juba kulleri käes. See ei saa tasuda tollimakse ega muuta tarnet.
 
 ## Küsimused Correose jälgimise kohta
 

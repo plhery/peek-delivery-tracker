@@ -3,7 +3,7 @@ title: Foxpost Sendungsverfolgung: Status, Locker & Kontakt
 description: Foxpost-Paket in Ungarn verfolgen: CLFOX-Nummer, Bedeutung der ungarischen Status, Locker-Abholung, Fristen, Reklamation und Kontakt.
 slug: foxpost-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Foxpost ist ein ungarischer Paketdienst, der landesweit an Paketautomaten und an die Haustür liefert; seit Januar 2026 hat er zudem Packeta Hungary übernommen. Verfolge ein Paket auf [foxpost.hu](https://foxpost.hu/csomagkovetes/) oder füge die Nummer oben ein. Die Nummer steht am Ende der E-Mail, die Foxpost beim Anlegen des Pakets verschickt, und beginnt meist mit `CLFOX`.
@@ -74,7 +74,7 @@ Auf den Kontaktseiten von Foxpost:
 
 ## Foxpost-Pakete mit Peek verfolgen
 
-[Peek](/) erkennt Foxpost bei einer `CLFOX`-Nummer sofort. Bei einer Hauszustellungsnummer ab `66639` (10 bis 20 Ziffern) fragt Peek zuerst bei Foxpost nach (neben anderen Diensten gleicher Länge) und wählt Foxpost, sobald es die Nummer kennt. Solange Foxpost sie noch nicht kennt, zeigt Peek „Wahrscheinlich Foxpost“ und prüft weiter. Du kannst Foxpost auch über „Ändern“ wählen oder einen foxpost.hu-Link mit `code=` (von /csomagkovetes/ oder /en/parcel-tracking) einfügen, der Foxpost unabhängig von der Nummer erkennt. Eine `Z`-Nummer geht an Packeta.
+[Peek](/) erkennt Foxpost bei einer `CLFOX`-Nummer sofort. Bei einer Hauszustellungsnummer ab `66639` (10 bis 20 Ziffern) fragt Peek zuerst bei Foxpost nach (neben anderen Diensten gleicher Länge) und wählt Foxpost, sobald es die Nummer kennt. Solange Foxpost sie noch nicht kennt, fragt die Paketseite „Weißt du, wer es liefert?“, mit Foxpost an erster Stelle, und Peek prüft weiter. Du kannst Foxpost auch über „Ändern“ wählen oder einen foxpost.hu-Link mit `code=` (von /csomagkovetes/ oder /en/parcel-tracking) einfügen, der Foxpost unabhängig von der Nummer erkennt. Eine `Z`-Nummer geht an Packeta.
 
 Peek zeigt Foxposts eigenen Verlauf und liest die Uhrzeiten in Budapester Zeit. Manche Scans bleiben auf Ungarisch. Peek kann Absender (meist der Shop) und den Ziel- oder Abholautomaten anzeigen und dich bei Statusänderungen benachrichtigen. Ein erwartetes Lieferdatum oder Gewicht gibt es nicht, und Bestellnummer sowie Zahlungsdaten bleiben außen vor.
 

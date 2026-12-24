@@ -3,7 +3,7 @@ title: SPX Express Brazilija sekimas: Shopee užsakymai ir būsenos
 description: Sekite SPX Express (Shopee Xpress) siuntą Brazilijoje: BR numeriai, portugalų būsenos, 3 pristatymo bandymai, Agência Shopee ir pinigų grąžinimas.
 slug: spx-express-brazil-siuntos-sekimas
 published: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-25
 ---
 
 SPX Express (Shopee Xpress) yra pačios Shopee logistikos tinklas Brazilijoje, pristatantis Entrega Padrão užsakymus iki Jūsų durų (iki 3 bandymų) arba į Agência Shopee atsiėmimo punktą (saugoma 7 darbo dienas). Sekite savo `BR` sekimo numerį Shopee programėlėje („Eu“ > „Minhas Compras“ > „Status de Envio“), svetainėje spx.com.br arba įklijavę jį į laukelį viršuje.
@@ -103,7 +103,7 @@ Peek skaito tą patį sekimą kaip spx.com.br ir rodo būseną, paties SPX eilut
 
 Kol SPX numerio dar nežino, Peek rodo „Waiting for SPX Express Brazil“ ir toliau tikrina. Jei po dviejų dienų SPX vis dar jo nežino ir niekas kitas į jį neatsakė, Peek apie tai praneša ir priduria, kad siunta iš užsienio gali pasirodyti tik po kelių dienų. Peek paskyroje numeris paskui vėl tikrinamas tik praėjus 3 ir 7 dienoms nuo pridėjimo, o po 14 dienų nebetikrinamas, nebent siunta atnaujinama rankiniu būdu arba atidaroma jos nuoroda. Jei siunta vis dar kelyje ir 4 dienas neatsiranda naujo skenavimo, Peek rodo „Get help from SPX Express Brazil“, kuris atveria Shopee klientų aptarnavimo darbo valandų puslapį.
 
-Kol laikote siuntą atidarytą arba jos pristatymo dieną su įjungtais pranešimais, Peek tikrina iki kas 10 minučių arba kas 2 minutes nuo 6:00 vietos laiku tą dieną, kai SPX nuskenuoja siuntą pristatymui, kol atsako paties SPX sekimo sistema; kitu metu — kas valandą. Tik per sekimo tarnybas: kas valandą, kas 3 valandas po ramios dienos ir iki kas 15 minučių tą dieną, kol laikote ją atidarytą arba pranešimai įjungti. Po dviejų dienų be naujienų (12 valandų, kol siunta dar rodo „Label created“ arba „Received by carrier“) Peek tikrina kas valandą, o po septynių dienų be naujienų ties „Label created“ — kas 6 valandas. Kai siuntos pranešimai išjungti ir per pastarąją valandą niekas neatidarė Peek ar siuntos nuorodos, Peek ją tikrina kas 6 valandas, net kai siunta išvežta pristatyti. Jis gali pranešti per „Every scan“, „Important steps“ arba „Delivery only“. Jis negali susisiekti su SPX ar Shopee už Jus.
+Kol laikote siuntą atidarytą arba jos pristatymo dieną su įjungtais pranešimais, Peek tikrina iki kas 10 minučių arba kas 2 minutes nuo 6:00 vietos laiku tą dieną, kai SPX nuskenuoja siuntą pristatymui, kol atsako paties SPX sekimo sistema; kitu metu — kas valandą. Pristatymo dieną po kelių valandų be naujienų Peek tikrina rečiau. Tik per sekimo tarnybas: kas valandą, kas 3 valandas po ramios dienos ir iki kas 15 minučių tą dieną, kol laikote ją atidarytą arba pranešimai įjungti. Po dviejų dienų be naujienų (12 valandų, kol siunta dar rodo „Label created“ arba „Received by carrier“) Peek tikrina kas valandą, o po septynių dienų be naujienų ties „Label created“ — kas 6 valandas. Kai siuntos pranešimai išjungti ir per pastarąją valandą niekas neatidarė Peek ar siuntos nuorodos, Peek ją tikrina kas 6 valandas, net kai siunta išvežta pristatyti. Jis gali pranešti per „Every scan“, „Important steps“ arba „Delivery only“. Jis negali susisiekti su SPX ar Shopee už Jus.
 
 ## Klausimai apie SPX Express Brazil sekimą
 

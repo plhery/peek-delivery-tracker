@@ -3,7 +3,7 @@ title: SEUR Sendungsverfolgung: Nummer, Status und Pickup
 description: SEUR-Paket aus Spanien nach Deutschland, Österreich oder in die Schweiz verfolgen: Nummernformate, spanische Statusmeldungen, Pickup-Punkte und Hilfe.
 slug: seur-sendungsverfolgung
 published: 2026-11-17
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 SEUR ist ein spanischer Paket- und Expressdienst der Geopost-Gruppe, zu der auch [DPD Deutschland](carrier:dpd-de), DPD Österreich und [DPD Schweiz](carrier:dpd-ch) gehören. Du verfolgst deine Sendung ohne Konto unter miSEUR auf seur.com, per SEUR-Link oder oben im Suchfeld.
@@ -93,7 +93,7 @@ SEUR erreichst du im Supportbereich von miSEUR auf seur.com. Lokal im Geopost-Ne
 
 Peek zeigt Status, Verlauf und Gewicht, ohne Karte mangels Ortsangaben. Manche Scans bleiben auf Spanisch; Verspätungsmeldungen ändern die Phase nicht. Peek liest Zeiten als Madrider Zeit („Uhrzeiten in deiner Zeitzone: …“) und verfolgt Mehrpaketsendungen über andere Tracking-Dienste.
 
-Peek prüft bis zu alle 10 Minuten, solange du das Paket geöffnet hast oder am Zustelltag Benachrichtigungen eingeschaltet sind, sonst stündlich (auch nach zwei Tagen ohne Neuigkeiten oder nach 12 Stunden auf „Etikett erstellt“ oder „Beim Paketdienst eingegangen“). Bei „In Zustellung“ prüft Peek ab 6:00 Uhr Madrider Zeit bis zu alle 2 Minuten, solange SEUR direkt antwortet; über reine Tracking-Dienste stündlich, nach einem ruhigen Tag alle 3 Stunden und am Zustelltag bis zu alle 15 Minuten, solange du das Paket geöffnet hast oder Benachrichtigungen eingeschaltet sind („Jeden Scan“, „Wichtige Schritte“, „Nur die Zustellung“).
+Peek prüft bis zu alle 10 Minuten, solange du das Paket geöffnet hast oder am Zustelltag Benachrichtigungen eingeschaltet sind, sonst stündlich (auch nach zwei Tagen ohne Neuigkeiten oder nach 12 Stunden auf „Etikett erstellt“ oder „Beim Paketdienst eingegangen“). Bei „In Zustellung“ prüft Peek ab 6:00 Uhr Madrider Zeit bis zu alle 2 Minuten, solange SEUR direkt antwortet; über reine Tracking-Dienste stündlich, nach einem ruhigen Tag alle 3 Stunden und am Zustelltag bis zu alle 15 Minuten, solange du das Paket geöffnet hast oder Benachrichtigungen eingeschaltet sind („Jeden Scan“, „Wichtige Schritte“, „Nur die Zustellung“). Am Zustelltag prüft Peek nach einigen Stunden ohne Neuigkeiten wieder seltener.
 
 ## Häufige Fragen zur SEUR Sendungsverfolgung
 

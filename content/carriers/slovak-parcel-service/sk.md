@@ -3,7 +3,7 @@ title: Sledovanie zásielky SPS: číslo, stavy a Balíkovo
 description: Ako sledovať zásielku Slovak Parcel Service (SPS): kde nájdete číslo, čo znamenajú stavy, Balíkovo box, dobierka, reklamácie, clo a kontakty.
 slug: sps-sledovanie-zasielky
 published: 2026-10-26
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Slovak Parcel Service (SPS) je slovenská kuriérska spoločnosť, ktorú od roku 2002 vlastní [Rakúska pošta](carrier:austrian-post) (v angličtine). Balíky z e-shopov doručuje až k vašim dverám alebo do siete Balíkovo, teda na odberné miesta v obchodoch a do samoobslužných Balíkovo boxov. Zásielku môžete sledovať na sps-sro.sk v časti [Moja zásielka](https://www.sps-sro.sk/moja-zasielka/), v portáli mySPS na mysps.sk alebo tak, že jej číslo vložíte do poľa vyššie. Číslo zásielky vám dá odosielateľ, zvyčajne v potvrdzovacom e-maile alebo v SMS.
@@ -111,7 +111,7 @@ Kontakty podľa sps-sro.sk:
 
 Peek ukáže kroky po slovensky, ako ich píše SPS, pri krokoch stredisko SPS a hmotnosť balíka; `Doručenie` berie ako doručené. Predpokladaný dátum doručenia od SPS nedostáva. Mená, PSČ ani referenčné čísla si zo SPS neukladá.
 
-Kým máte zásielku otvorenú v Peeku alebo v deň doručenia so zapnutými upozorneniami, Peek ju kontroluje najviac každých 10 minút a v deň, keď je na doručovacom hárku (`Doručovací hárok`), od 6:00 slovenského času najviac každé 2 minúty, kým odpovedá vlastné sledovanie SPS (len cez sledovacie služby každú hodinu, po dni ticha každé 3 hodiny a v ten deň až každých 15 minút). Inak, a ak dva dni nepribudne nič nové (alebo 12 hodín, kým má zásielka stav „Label created“ alebo „Received by carrier“), kontroluje ju raz za hodinu a po siedmich dňoch v stave „Label created“ raz za 6 hodín. Keď má balík vypnuté oznámenia a nikto za poslednú hodinu neotvoril Peek ani odkaz balíka, Peek ho kontroluje každých 6 hodín, aj keď je balík v rozvoze.
+Kým máte zásielku otvorenú v Peeku alebo v deň doručenia so zapnutými upozorneniami, Peek ju kontroluje najviac každých 10 minút a v deň, keď je na doručovacom hárku (`Doručovací hárok`), od 6:00 slovenského času najviac každé 2 minúty, kým odpovedá vlastné sledovanie SPS (len cez sledovacie služby každú hodinu, po dni ticha každé 3 hodiny a v ten deň až každých 15 minút). Inak, a ak dva dni nepribudne nič nové (alebo 12 hodín, kým má zásielka stav „Label created“ alebo „Received by carrier“), kontroluje ju raz za hodinu a po siedmich dňoch v stave „Label created“ raz za 6 hodín. V deň doručenia Peek po niekoľkých hodinách bez správ kontroluje menej často. Keď má balík vypnuté oznámenia a nikto za poslednú hodinu neotvoril Peek ani odkaz balíka, Peek ho kontroluje každých 6 hodín, aj keď je balík v rozvoze.
 
 Aplikácia Peek nie je v slovenčine, takže jej texty uvidíte po anglicky. Keď je posledný sken štyri dni starý a zásielka má stále stav „Label created“ (štítok vytvorený), „Received by carrier“ (prevzatá prepravcom) alebo „In transit“ (na ceste), Peek ju označí dňom toho skenu, napríklad „No tracking update since Mon 12 Oct“. Stránka zásielky potom napíše „Parcels often go quiet on long flights, at customs or over a weekend.“ (balíky sa často odmlčia pri dlhom lete, na colnici alebo cez víkend) a ponúkne odkaz „Get help from Slovak Parcel Service“ na stránku zákazníckeho servisu SPS. Po troch týždňoch bez nového skenu napíše „Nothing new for over three weeks. If it still hasn’t arrived, ask the seller.“ (ak balík stále nedošiel, opýtajte sa predajcu).
 

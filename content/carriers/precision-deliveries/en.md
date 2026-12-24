@@ -3,7 +3,7 @@ title: Precision Deliveries tracking: ASL numbers, statuses, help
 description: Track a Precision Deliveries (Fastfrate Group) parcel in Canada: ASL numbers, status meanings, 7-day delivery, hubs and 1-877-827-5070.
 slug: precision-deliveries-tracking
 published: 2026-11-28
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Track a Precision Deliveries parcel across Canada by pasting its `ASL` tracking number (or `track.precisiondeliveries.com` link) into the box above. Operating as part of Consolidated Fastfrate Inc. (**Fastfrate Group**, headquartered in Woodbridge, Ontario), Precision Deliveries handles more than 110,000 packages daily across Canada with over 1,000 drivers delivering B2B and B2C e-commerce orders seven days a week. You can look up a shipment on [track.precisiondeliveries.com](https://track.precisiondeliveries.com/) or follow it in Peek with automatic updates.
@@ -69,7 +69,7 @@ For online orders (such as Amazon or Shopify purchases), contact the retailer fi
 ## Track a Precision Deliveries parcel with Peek
 
 - **An `ASL` tracking number:** Paste your 13-character code (for example `ASL4829173605`, invented) into [Peek](/). Peek shows "Detected carrier" for Precision Deliveries straight away and queries Precision directly.
-- **A `PRE` parcel ID:** For `PRE`, six digits and five letters or digits (`PRE482917A3605`, invented), Peek shows "Checking tracking services…" and asks Precision Deliveries alone, showing "Precision Deliveries has this parcel." when it confirms it; while Precision doesn't list it yet, Peek shows "Probably Precision Deliveries" and "Waiting for Precision Deliveries’s first scan", keeps its regular pace for 30 days on a parcel in a Peek account, and after a week the parcel's page says "Precision Deliveries still doesn’t list it after a week. Check the number with the sender, or choose another carrier."
+- **A `PRE` parcel ID:** For `PRE`, six digits and five letters or digits (`PRE482917A3605`, invented), Peek shows "Checking tracking services…" and asks Precision Deliveries alone, showing "Precision Deliveries has this parcel." when it confirms it; while Precision doesn't list it yet, the parcel's page asks "Do you know who delivers it?", with Precision Deliveries first. Peek keeps its regular pace for 30 days on a parcel in a Peek account, and after a week the page adds "Still not found after a week: check the number with the sender."
 - **A Precision tracking link:** Pasting a tracking link from track.precisiondeliveries.com that carries the parcel ID selects Precision Deliveries straight away ("Detected carrier").
 - **Another Precision parcel ID:** Typing another parcel ID made of three letters, a digit and nine to twenty letters or digits in the box on this page asks Precision Deliveries first when it doesn't belong to another carrier by its shape; on Peek's main page, tap "Change" (or "Change carrier" once added) and choose Precision Deliveries (searching `ASL Distribution` finds it too). Peek can track parcel IDs of three letters, a digit and nine to twenty letters or digits at Precision Deliveries; for any other number it says "Precision Deliveries doesn’t issue numbers like this one".
 

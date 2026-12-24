@@ -3,7 +3,7 @@ title: Śledzenie FAN Courier: numery AWB, statusy i FANbox
 description: Śledź paczkę FAN Courier w Rumunii: skąd wziąć numer AWB, znaczenie statusów, automaty FANbox, nieudane doręczenia, reklamacje i kontakt.
 slug: sledzenie-fan-courier
 published: 2026-11-22
-updated: 2026-12-22
+updated: 2026-12-25
 ---
 
 FAN Courier (prawnie FAN Courier Express S.R.L.) to rumuńska firma kurierska założona w 1998 roku, dysponująca ponad 3000 automatów FANbox w całym kraju; określa się jako lider kurierski Rumunii od 2006 roku. Paczkę sprawdzisz po numerze AWB na [stronie AWB Tracking w serwisie fancourier.ro](https://www.fancourier.ro/en/awb-track/), z linku w SMS-ie od FAN albo w aplikacji FAN Courier. Numer AWB pochodzi ze sklepu lub od nadawcy.
@@ -85,7 +85,7 @@ Kanały podane na stronie FAN Courier:
 
 Peek wyświetla każdy skan FAN z miejscowością i godziną. Godziny FAN nie mają strefy czasowej, więc Peek traktuje je jako czas podanego miejsca (czas rumuński dla miejscowości w Rumunii) i przelicza na strefę Twojego urządzenia; na peektracker.com oraz w aplikacjach na iPhone'a i Androida historia kończy się wierszem „Godziny w twojej strefie czasowej:” z jej nazwą. Gdy przesyłka utknie, w notce na jej ekranie pojawia się „Poproś przewoźnika FAN Courier o pomoc”, który otwiera stronę kontaktu FAN.
 
-Gdy masz paczkę otwartą na ekranie albo w dniu doręczenia przy włączonych powiadomieniach, Peek sprawdza status do co 10 minut, a w dniu zeskanowania w doręczeniu od 6:00 czasu rumuńskiego co 2 minuty, dopóki odpowiada własny tracker FAN (przez same usługi śledzenia co godzinę, co 3 godziny po dniu bez nowości i do co 15 minut tego dnia). Poza tym oraz po dwóch dniach bez nowych zdarzeń (po 12 godzinach, gdy przesyłka ma jeszcze status „Zarejestrowana” lub „Przyjęta przez przewoźnika”) sprawdza raz na godzinę, a po siedmiu dniach bez nowości na etapie „Zarejestrowana” — co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Powiadomienia ustawisz na „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”.
+Gdy masz paczkę otwartą na ekranie albo w dniu doręczenia przy włączonych powiadomieniach, Peek sprawdza status do co 10 minut, a w dniu zeskanowania w doręczeniu od 6:00 czasu rumuńskiego co 2 minuty, dopóki odpowiada własny tracker FAN (przez same usługi śledzenia co godzinę, co 3 godziny po dniu bez nowości i do co 15 minut tego dnia). Poza tym oraz po dwóch dniach bez nowych zdarzeń (po 12 godzinach, gdy przesyłka ma jeszcze status „Zarejestrowana” lub „Przyjęta przez przewoźnika”) sprawdza raz na godzinę, a po siedmiu dniach bez nowości na etapie „Zarejestrowana” — co 6 godzin. W dniu doręczenia po kilku godzinach bez nowości Peek sprawdza rzadziej. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Powiadomienia ustawisz na „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”.
 
 Peek nie wyświetla przewidywanej daty doręczenia ani nazwy FANboxu i pomija nazwisko odbiorcy, zawartość, wagę oraz szczegóły płatności. Zwrot jedzie pod nowym AWB, więc pierwotny numer nigdy nie pokazuje zwrotu.
 

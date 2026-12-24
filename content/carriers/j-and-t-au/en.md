@@ -3,7 +3,7 @@ title: J&T Express Australia tracking: JTAU numbers and statuses
 description: Track a J&T Express Australia parcel: what a JTAU number looks like, what each tracking line means, and what to do when your parcel is late, lost or not delivered.
 slug: jt-express-australia-tracking
 published: 2026-10-21
-updated: 2026-12-13
+updated: 2026-12-25
 ---
 
 J&T Express Australia (J&T Express Australia Pty Ltd, Villawood NSW) is the Australian arm of J&T Express, the parcel group behind J&T in South-East Asia and China. It delivers parcels in Australia for e-commerce platforms, brands and retailers, including orders from overseas once they've cleared customs. If a shop sent your order with J&T, the tracking number starts with `JTAU`: paste it in the box above, or look it up on [J&T's own tracker](https://www.jtexpress.au/tracking). The shop that sent your order has the number, in its shipping email or on your order page.
@@ -116,7 +116,7 @@ Customs is done. The parcel came from overseas, cleared customs, and J&T collect
 
 ### Why is my J&T tracking number not found?
 
-Check that it starts with `JTAU` and has 12 digits after it: numbers from J&T's other networks, such as `JTUK` in the UK, aren't Australian. If the number is right, J&T may not have the parcel yet: its tracker says `No tracking records yet`, and Peek shows "Waiting for J&T Express Australia". If J&T still doesn't know the number two days later and nothing else has answered for it, Peek asks you to check it, choose another carrier or delete the parcel. If J&T still has no record after several days, ask the shop.
+Check that it starts with `JTAU` and has 12 digits after it: numbers from J&T's other networks, such as `JTUK` in the UK, aren't Australian. If the number is right, J&T may not have the parcel yet: its tracker says `No tracking records yet`, and Peek shows "Waiting for J&T Express Australia". If J&T still doesn't know the number two days later and nothing else has answered for it, Peek says so and adds that a parcel from abroad can take days to show up. If J&T still has no record after several days, ask the shop.
 
 ### How do I contact J&T Express Australia?
 

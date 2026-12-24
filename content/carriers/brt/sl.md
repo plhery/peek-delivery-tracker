@@ -3,7 +3,7 @@ title: Sledenje BRT: številke, statusi in zgrešene dostave
 description: Sledite pošiljki BRT v Italiji ali iz Italije: kje najti BRTcode ali številko pošiljke, angleški statusi BRT, zgrešene dostave, paketomati in stiki.
 slug: brt-sledenje-posiljke
 published: 2026-10-10
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 BRT je italijanski hitri kurir, del skupine Geopost tako kot DPD. Pošiljki sledite s povezavo v SMS-u ali e-pošti BRT, prek »Where is my shipment?« na [brt.it](https://www.brt.it/en/) ali tako, da številko prilepite v zgornje polje. BRT to številko — BRTcode — pošlje, ko pošiljko prevzame, če mu je pošiljatelj dal vaše kontaktne podatke.
@@ -93,7 +93,7 @@ Kanali BRT za prejemnike po podatkih z dne 5. novembra 2026:
 
 Peek kraj vsakega skeniranja postavi na zemljevid, prikaže težo in vas lahko obvesti ob spremembi statusa. Izpusti pošiljatelja, prejemnika, referenco trgovca, število paketov in prostornino. Imena in naslova prevzemnega mesta ne prikazuje, le zadnji dan prevzema, če ga BRT navede. Peek prikaže pričakovani dan, ki ga BRT poda za nekatere pošiljke; če ga ni, lahko za 14-mestno številko prikaže oceno dostave iz sledenja DPD, ki bere tudi številke BRT, ali iz Chronoposta, če je Chronopost pripeljal pošiljko v Italijo. Ocena izgine, ko njen dan mine, ali prej, če BRT pošiljko dostavi ali vrne, pusti na prevzemnem mestu, opravi neuspešen poskus dostave ali prijavi težavo. Časi skeniranj BRT nimajo časovnega pasu: Peek jih bere po italijanskem času ali po lokalnem času skladišča v tujini in lastno zgodovino BRT izpisuje v vrstnem redu BRT.
 
-Dokler imate pošiljko odprto ali na dan njene dostave z vključenimi obvestili, Peek preverja do vsakih 10 minut in do vsaki 2 minuti na dan, ko gre pošiljka v dostavo, od 6. ure po lokalnem času ali, kadar ocena DPD ali Chronoposta poda časovno okno, od pol ure pred njegovim začetkom, dokler odgovarja lastno sledenje BRT ali DPD (vsakih 5 minut, kadar sledenje DPD potrebuje brskalnik; samo prek storitev za sledenje vsako uro, vsake 3 ure po mirnem dnevu in na tisti dan do vsakih 15 minut); sicer vsako uro. Po dveh dneh brez novic (12 urah, dokler pošiljka še kaže »Label created« ali »Received by carrier«) Peek preverja vsako uro, po sedmih dneh brez novosti pri »Label created« pa vsakih 6 ur. Ko so obvestila za paket izklopljena in v zadnji uri nihče ni odprl Peeka ali povezave do paketa, ga Peek preverja vsakih 6 ur, tudi ko je paket že na dostavi.
+Dokler imate pošiljko odprto ali na dan njene dostave z vključenimi obvestili, Peek preverja do vsakih 10 minut in do vsaki 2 minuti na dan, ko gre pošiljka v dostavo, od 6. ure po lokalnem času ali, kadar ocena DPD ali Chronoposta poda časovno okno, od pol ure pred njegovim začetkom, dokler odgovarja lastno sledenje BRT ali DPD (vsakih 5 minut, kadar sledenje DPD potrebuje brskalnik; samo prek storitev za sledenje vsako uro, vsake 3 ure po mirnem dnevu in na tisti dan do vsakih 15 minut); sicer vsako uro. Na dan dostave Peek po nekaj urah brez novosti preverja redkeje, razen če je navedeno časovno okno. Po dveh dneh brez novic (12 urah, dokler pošiljka še kaže »Label created« ali »Received by carrier«) Peek preverja vsako uro, po sedmih dneh brez novosti pri »Label created« pa vsakih 6 ur. Ko so obvestila za paket izklopljena in v zadnji uri nihče ni odprl Peeka ali povezave do paketa, ga Peek preverja vsakih 6 ur, tudi ko je paket že na dostavi.
 
 ## Vprašanja o sledenju BRT
 

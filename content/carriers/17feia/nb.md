@@ -3,7 +3,7 @@ title: 17FEIA-sporing: FEI…YQ-numre, statuser og levering
 description: Spor en 17FEIA-pakke (一起飞) fra Kina: 17-tegns FEI…YQ-format, "Awaiting carrie scan" og tollstatuser, overlevering til DPD/DHL/FedEx og kundestøtte.
 slug: 17feia-sporing
 published: 2026-12-05
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Spor en pakke fra 17FEIA (一起飞, Shanghai Hongshan International Logistics / 上海宏杉国际物流) fra Kina ved å lime inn det 17-tegns `FEI…YQ`-nummeret (`FEI`, to bokstaver som `SZ`, ti sifre og `YQ`) i feltet over eller på www.17feia.com. 17FEIA sender ut pakker fra lagrene sine i Shenzhen eller Shanghai, fortoller dem ved import og overleverer leveringen til en lokal partner — når registreringen nevner DPD Germany, DHL eller FedEx med et partnernummer, følger Peek overleveringen automatisk.
@@ -91,7 +91,7 @@ Peek viser statusen, hver linje på 17FEIAs engelsk med stedet sitt der det oppg
 
 Når 17FEIA navngir DPD Germany, DHL eller FedEx med et nummer i den transportørens form, sier pakkekortet det ("Delivery with DPD Germany", for eksempel) og viser det nummeret etter 17FEIAs. Mens den transportøren bare har forhåndsmeldingen om pakken, uten noen egen skanning, sier kortet i stedet "Announced to …, not received yet". Så snart den transportøren viser en skanning som er minst like fersk som 17FEIAs nyeste, følger Peek pakken der og beholder 17FEIAs historikk. Når 17FEIAs sporing ikke kan nås, spør Peek sporingstjenester i stedet og viser deres historikk, med deres ord.
 
-Mens du har pakken åpen, eller på leveringsdagen med varsler på, sjekker Peek opptil hvert 10. minutt, og opptil hvert 2. minutt fra kl. 06.00 lokal tid den dagen pakken går ut til levering, så lenge 17FEIAs egen sporing svarer (bare via sporingstjenester hver time, hver 3. time etter en stille dag og opptil hvert 15. minutt den dagen); ellers hver time. Etter to dager uten nytt (12 timer mens pakken fortsatt viser "Label created" eller "Received by carrier") sjekker Peek hver time, og hver 6. time etter sju dager uten nytt på "Label created". Når varslene for pakken er av og ingen har åpnet Peek eller pakkens lenke den siste timen, sjekker Peek den hver 6. time, også når den er ute til levering. Den kan varsle deg ved "Every scan", "Important steps" eller "Delivery only"; "Important steps" inkluderer toll i fortollingshavnen, ikke eksportdeklarasjonen i Kina. Peek kan ikke kontakte 17FEIA, selgeren eller videresenderen din for deg.
+Mens du har pakken åpen, eller på leveringsdagen med varsler på, sjekker Peek opptil hvert 10. minutt, og opptil hvert 2. minutt fra kl. 06.00 lokal tid den dagen pakken går ut til levering, så lenge 17FEIAs egen sporing svarer (bare via sporingstjenester hver time, hver 3. time etter en stille dag og opptil hvert 15. minutt den dagen); ellers hver time. På leveringsdagen sjekker Peek sjeldnere etter noen timer uten nytt. Etter to dager uten nytt (12 timer mens pakken fortsatt viser "Label created" eller "Received by carrier") sjekker Peek hver time, og hver 6. time etter sju dager uten nytt på "Label created". Når varslene for pakken er av og ingen har åpnet Peek eller pakkens lenke den siste timen, sjekker Peek den hver 6. time, også når den er ute til levering. Den kan varsle deg ved "Every scan", "Important steps" eller "Delivery only"; "Important steps" inkluderer toll i fortollingshavnen, ikke eksportdeklarasjonen i Kina. Peek kan ikke kontakte 17FEIA, selgeren eller videresenderen din for deg.
 
 ## Spørsmål om 17FEIA-sporing
 

@@ -3,7 +3,7 @@ title: Rastreio J&T Express UK: números JTUK e estados
 description: Segue uma encomenda J&T Express UK: formato do número JTUK, significado de cada estado, alfândega no Reino Unido e o que fazer em caso de atraso ou perda.
 slug: rastreio-jt-express-uk
 published: 2026-11-21
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 A J&T Express UK entrega encomendas no Reino Unido. Se uma loja enviou a tua compra pela J&T, o número de seguimento começa por `JTUK`: cola-o na caixa acima ou consulta-o no rastreio próprio da J&T em www.jtexpress.uk/tracking. O número vem da loja, no e-mail de envio ou na página da compra. Se houver um problema com a compra, começa pela loja; o apoio ao cliente da J&T Express UK atende pelo +44 (0)333 888 0016 e por support@jtexpress.uk.
@@ -101,7 +101,7 @@ O estafeta não conseguiu entregar porque faltava informação ou não correspon
 
 ### Porque não é encontrado o meu número J&T?
 
-Confirma que começa por `JTUK` seguido de 12 algarismos: números de outras redes J&T, como `JTDE` na Alemanha, não pertencem à rede britânica. Se o número estiver certo, a J&T pode ainda não ter a encomenda e o Peek mostra «À espera de J&T Express UK». Se dois dias depois continuar sem o reconhecer e nenhuma outra fonte responder, o Peek pede para o verificares, escolheres outra transportadora ou eliminares a encomenda. Sem novidades após vários dias, pergunta à loja.
+Confirma que começa por `JTUK` seguido de 12 algarismos: números de outras redes J&T, como `JTDE` na Alemanha, não pertencem à rede britânica. Se o número estiver certo, a J&T pode ainda não ter a encomenda e o Peek mostra «À espera de J&T Express UK». Se dois dias depois continuar sem o reconhecer e nenhuma outra fonte responder, o Peek indica-o e acrescenta que uma encomenda do estrangeiro pode demorar dias a aparecer. Sem novidades após vários dias, pergunta à loja.
 
 ### Como contacto a J&T Express UK?
 

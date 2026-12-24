@@ -3,7 +3,7 @@ title: Seguimiento BRT: paquete desde Italia, estados y contacto
 description: Sigue tu paquete de BRT desde Italia: dónde está el BRTcode, qué significan sus estados en inglés, relación con SEUR y DPD en España y cómo reclamar.
 slug: brt-seguimiento
 published: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 BRT es una empresa italiana de transporte urgente integrada en el grupo Geopost, igual que DPD, [SEUR](carrier:seur) y [Chronopost](carrier:chronopost). Puedes seguir un paquete desde el enlace del SMS o correo de BRT, en [brt.it](https://www.brt.it/en/) o pegando el número arriba. BRT envía ese código —el *BRTcode*— en cuanto recibe el envío y el remitente ha facilitado tus datos de contacto.
@@ -95,13 +95,13 @@ Pega el número en [Peek](/). Con `EOB` y la mayoría de los 15 dígitos, Peek c
 
 Peek lee BRT sin navegador, ubica cada lectura en el mapa y muestra el peso, omitiendo nombres, direcciones, referencia, bultos y volumen. Del punto de recogida solo muestra el último día para recoger, si BRT lo da. Muestra el día previsto que BRT da para algunos paquetes; si falta, con 14 cifras puede mostrar la fecha prevista de DPD o [Chronopost](carrier:chronopost) mientras siga vigente. Lee las horas en horario italiano y suma los escaneos previos cuando [Chronopost](carrier:chronopost) o DPD llevan el paquete a Italia.
 
-Mientras tienes el paquete abierto, o el día de entrega con las notificaciones activadas, Peek comprueba hasta cada 10 minutos; el día de reparto, hasta cada 2 minutos desde las 6:00 local (o 30 minutos antes de una franja de DPD o Chronopost) mientras BRT o DPD respondan directamente (cada 5 minutos si la consulta abre un navegador). Si no, cada hora, igual que tras dos días sin escaneos o 12 horas en «Etiqueta creada» o «Admitido por el transportista», y cada 6 horas tras siete días sin novedades en «Etiqueta creada». Cuando solo responden servicios de seguimiento, consulta cada hora, cada 3 horas tras un día sin escaneos y hasta cada 15 minutos el día de entrega mientras tienes el paquete abierto o las notificaciones activadas. Cuando las notificaciones del paquete están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto. Avisos: «Cada escaneo», «Pasos importantes» o «Solo la entrega».
+Mientras tienes el paquete abierto, o el día de entrega con las notificaciones activadas, Peek comprueba hasta cada 10 minutos; el día de reparto, hasta cada 2 minutos desde las 6:00 local (o 30 minutos antes de una franja de DPD o Chronopost) mientras BRT o DPD respondan directamente (cada 5 minutos si la consulta abre un navegador). Si no, cada hora, igual que tras dos días sin escaneos o 12 horas en «Etiqueta creada» o «Admitido por el transportista», y cada 6 horas tras siete días sin novedades en «Etiqueta creada». El día de entrega, tras unas horas sin novedades, Peek comprueba con menos frecuencia, salvo que haya una franja horaria. Cuando solo responden servicios de seguimiento, consulta cada hora, cada 3 horas tras un día sin escaneos y hasta cada 15 minutos el día de entrega mientras tienes el paquete abierto o las notificaciones activadas. Cuando las notificaciones del paquete están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto. Avisos: «Cada escaneo», «Pasos importantes» o «Solo la entrega».
 
 ## Preguntas frecuentes sobre el seguimiento de BRT
 
 ### ¿Dónde está mi paquete de BRT ahora mismo?
 
-Lo indica la última línea: `ARRIVED AT DEPOT` señala la delegación en *Filiale* y `FOR DELIVERY` que va en reparto. Sin lecturas aún, Peek muestra «Esperando a BRT» (o «Esperando el primer escaneo de BRT» en un código `EOB` sin transportista fijado).
+Lo indica la última línea: `ARRIVED AT DEPOT` señala la delegación en *Filiale* y `FOR DELIVERY` que va en reparto. Sin lecturas aún, Peek muestra «Esperando a BRT» (o, con un código `EOB` sin transportista fijado, pregunta «¿Sabes quién lo entrega?», con BRT en primer lugar).
 
 ### ¿Son lo mismo BRT, DPD y SEUR?
 

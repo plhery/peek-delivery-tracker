@@ -3,7 +3,7 @@ title: CDEK tracking (СДЭК): order numbers and statuses in English
 description: Track a CDEK (СДЭК / my.cdek.ru) parcel in English: 11-digit order numbers, Russian status translations, courier vs pickup point steps and carrier matching.
 slug: cdek-tracking
 published: 2026-11-02
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 CDEK (СДЭК, also spelled SDEK) is a courier and logistics network listed in Peek's catalog across Russia, Kazakhstan, Belarus and Serbia, delivering by courier to your door, to pickup points and to parcel lockers. Paste your CDEK order number (or a my.cdek.ru or www.cdek.ru tracking link) in the box above to see your parcel's status in English and CDEK's Russian scan lines, explained in the table below.
@@ -89,7 +89,7 @@ For an order from a shop, ask the shop first: it booked the delivery.
 - **Another shape.** Press "Change" and search for CDEK: typing СДЭК or SDEK finds it too.
 - **A link.** Paste a my.cdek.ru order link or a www.cdek.ru tracking link with `order_id=`, and Peek tracks the order in it with CDEK.
 
-On a parcel you've already added, use "Change carrier". A parcel added without a carrier, before anyone has it, shows "No tracking history yet". If you filed it under CDEK, it shows "Waiting for CDEK" until CDEK knows the number. If CDEK still doesn't know it two days later, Peek asks you to check it, choose another carrier or delete the parcel.
+On a parcel you've already added, use "Change carrier". A parcel added without a carrier, before anyone has it, shows "No tracking history yet". If you filed it under CDEK, it shows "Waiting for CDEK" until CDEK knows the number. If CDEK still doesn't know it two days later, Peek says so and adds that a parcel from abroad can take days to show up.
 
 **What Peek shows.** Peek reads the service behind CDEK's app with the number alone: no account and no phone confirmation. That service doesn't know `AK` orders, handled in Kazakhstan: for those, Peek opens CDEK's site tracker in a browser, which gives each step's day but not its time. You see the status, each step in CDEK's words and the city it happened in, at its exact time (shown in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name). CDEK's anonymous reply hides the pickup code meant for signed-in recipients. Peek shows the pickup point's address and the last day of storage while the parcel waits there, and CDEK's expected delivery day while it's on its way; it leaves out the sender's address, the pickup point's phone and hours, payments and the weight. CDEK's reply gives the recipient's initials and address: Peek shows the initials under "Recipient" on your own parcel page, never on a shared link, and uses the address's town for the distance to go on your map. It links CDEK's order page, or the www.cdek.ru link you pasted, as "Open the CDEK website"; while only tracking services have answered, that link opens the service's page instead.
 

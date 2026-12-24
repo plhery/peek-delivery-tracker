@@ -3,7 +3,7 @@ title: Rastreamento TSJY (通世集运): códigos de pedido e status
 description: Rastreie encomendas consolidadas da TSJY (通世集运) vindas da China: formato TSJY…CN, tradução dos status em chinês e quando a 17FEIA assume o envio.
 slug: tsjy-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-25
 ---
 
 A TSJY (通世集运) é um serviço de consolidação de compras na China operado pela 苏州通世供应链有限公司, empresa de cadeia de suprimentos sediada em Suzhou. Você compra em plataformas chinesas como Taobao, Tmall, Pinduoduo, JD ou Douyin, e as lojas enviam os produtos para o armazém da TSJY em Suzhou. A TSJY armazena os itens, junta tudo em um só volume e despacha ao exterior. Rastreie seu código TSJY no [site da TSJY](https://www.tsjy56.com/), em 订单查询 (consulta de pedidos), ou cole o código na caixa acima.
@@ -116,7 +116,7 @@ O Peek lê o próprio rastreador da TSJY: cada movimentação com local e horár
 
 Quando a TSJY informa um código da 17FEIA, ou o código de uma linha cujo formato aponte uma transportadora conhecida pelo Peek, o Peek passa a consultá-la. Enquanto essa transportadora não tiver uma movimentação ao menos tão recente quanto a última da TSJY, o Peek segue lendo a TSJY, já exibindo quem entrega ("Entrega por 17FEIA", ou "Anunciada a 17FEIA, ainda não recebida" enquanto a 17FEIA tiver apenas o aviso prévio, sem movimentação própria) e o respectivo código. Depois disso, passa a acompanhar por lá mantendo o histórico da TSJY.
 
-Com a encomenda aberta no Peek, ou no dia da entrega com notificações ligadas, o Peek verifica até a cada 10 minutos enquanto o próprio rastreador da TSJY responder (só por serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos no dia da entrega). Nos demais casos, e após dois dias sem novidades (ou 12 horas em "Etiqueta criada" ou "Recebida pela transportadora"), consulta de hora em hora, e a cada 6 horas depois de sete dias em "Etiqueta criada". Quando passa a seguir a 17FEIA ou a transportadora entregadora, acompanha na frequência dela — até a cada 2 minutos a partir das 6h no horário local no dia em que sair para entrega quando o Peek lê o rastreador próprio da empresa. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega.
+Com a encomenda aberta no Peek, ou no dia da entrega com notificações ligadas, o Peek verifica até a cada 10 minutos enquanto o próprio rastreador da TSJY responder (só por serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos no dia da entrega). Nos demais casos, e após dois dias sem novidades (ou 12 horas em "Etiqueta criada" ou "Recebida pela transportadora"), consulta de hora em hora, e a cada 6 horas depois de sete dias em "Etiqueta criada". Quando passa a seguir a 17FEIA ou a transportadora entregadora, acompanha na frequência dela — até a cada 2 minutos a partir das 6h no horário local no dia em que sair para entrega quando o Peek lê o rastreador próprio da empresa. No dia da entrega, após algumas horas sem novidades, o Peek verifica com menos frequência. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega.
 
 O Peek envia alertas de "Cada movimentação", "Etapas importantes" ou "Só a entrega". Ele não entra em contato com a TSJY, a 17FEIA nem as lojas por você.
 

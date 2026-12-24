@@ -3,7 +3,7 @@ title: Correos sledování: španělská pošta, čísla a stavy
 description: Sledujte zásilku Correos ve Španělsku: jak vypadá sledovací číslo, co znamenají španělské stavy, nezastižení, Citypaq, celnice a kontakty.
 slug: correos-spain-sledovani-zasilek
 published: 2026-12-03
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Correos je španělská národní pošta. Sledujte balík v jejím anglickém [sledování zásilek](https://www.correos.es/es/en/tools/tracker/items) nebo vložte číslo do pole výše. Číslo přijde e-mailem, SMS nebo na papírovém oznámení. Tato stránka se týká Correos ve Španělsku, nikoli v Chile nebo Mexiku; [Correos Express](carrier:correos-express) je dceřiná společnost Correos s vlastními čísly.
@@ -79,7 +79,7 @@ Kanály Correos, jak byly zaznamenány 23. prosince 2026, jsou stejné i pro ang
 
 Peek ukazuje posledních 20 skenů (bez míst), hmotnost a rozměry, čas doručení a po dobu uložení také název a adresu pošty. Vaše jméno, pokud ho Correos předá, se zobrazí pod „Recipient“ jen tomu, kdo balík přidal, nikdy na sdíleném odkazu. Nezobrazuje očekávané datum doručení a časy čte podle madridského času, kromě doručovacích pošt na Kanárských ostrovech (kanárský čas) a skenů podací pošty u zásilky ze zahraničí (čas dané země).
 
-Poštovní číslo ze zahraničí směřující do Španělska lze sledovat dál k Correos, jakmile Correos ukáže pokrok. Dokud máte balík otevřený nebo v den jeho doručení se zapnutými oznámeními, Peek kontroluje až každých 10 minut (až každé 2 minuty od 6:00 místního času v den, kdy Correos naskenuje balík do rozvozu, dokud odpovídá vlastní sledování Correos; pouze přes sledovací služby každou hodinu, po dni klidu každé 3 hodiny a v ten den až každých 15 minut); jinak každou hodinu. Může vás upozornit při každém skenu, při důležitých krocích nebo jen v den doručení. Po dvou dnech bez zpráv (12 hodin, dokud balík stále zobrazuje „Label created“ nebo „Received by carrier“) kontroluje Peek každou hodinu a po sedmi dnech bez novinek ve stavu „Label created“ každých 6 hodin. Když má balík vypnutá oznámení a nikdo za poslední hodinu neotevřel Peek ani odkaz balíku, Peek ho kontroluje každých 6 hodin, i když je balík v rozvozu. Nemůže zaplatit clo ani změnit doručení.
+Poštovní číslo ze zahraničí směřující do Španělska lze sledovat dál k Correos, jakmile Correos ukáže pokrok. Dokud máte balík otevřený nebo v den jeho doručení se zapnutými oznámeními, Peek kontroluje až každých 10 minut (až každé 2 minuty od 6:00 místního času v den, kdy Correos naskenuje balík do rozvozu, dokud odpovídá vlastní sledování Correos; pouze přes sledovací služby každou hodinu, po dni klidu každé 3 hodiny a v ten den až každých 15 minut); jinak každou hodinu. V den doručení Peek po několika hodinách bez zpráv kontroluje méně často. Může vás upozornit při každém skenu, při důležitých krocích nebo jen v den doručení. Po dvou dnech bez zpráv (12 hodin, dokud balík stále zobrazuje „Label created“ nebo „Received by carrier“) kontroluje Peek každou hodinu a po sedmi dnech bez novinek ve stavu „Label created“ každých 6 hodin. Když má balík vypnutá oznámení a nikdo za poslední hodinu neotevřel Peek ani odkaz balíku, Peek ho kontroluje každých 6 hodin, i když je balík v rozvozu. Nemůže zaplatit clo ani změnit doručení.
 
 ## Otázky ke sledování Correos
 

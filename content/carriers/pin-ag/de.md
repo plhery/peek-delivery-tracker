@@ -3,7 +3,7 @@ title: PIN AG Sendungsverfolgung: Einschreiben, Pakete & Abholung
 description: PIN-AG-Brief oder Paket verfolgen: welche Sendungen verfolgt werden, Bedeutung der Status, Abholung im Depot, fehlende Post und Kontakt zu PIN.
 slug: pin-ag-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Die PIN AG ist ein Postunternehmen in Berlin, unabhängig von der Deutschen Post, mit rund 1.300 Beschäftigten. Sie stellt Briefe, Einschreiben, Pakete sowie Bestellungen von Amazon, medimops und rebuy zu. Nur ein Teil dieser Sendungen lässt sich verfolgen. Prüfe eine Sendung auf der [PIN-AG-Sendungsverfolgung](https://sendungsverfolgung.pin-ag.de/) oder füge die Nummer oben in das Feld ein. Die Nummer kommt vom Absender: Ein Shop schickt sie in der Versandmail, bei einem Einschreiben fragst du den Absender.
@@ -85,7 +85,7 @@ Peek kann weder PIN AG noch den Absender für dich kontaktieren. Kontaktdaten vo
 Füge die Nummer in [Peek](/) ein – mit oder ohne Klammern: Peek hängt eine eingeklammerte letzte Ziffer direkt an die übrigen an.
 
 - **16 Ziffern ab 0100.** Da auch andere Dienste 16 Ziffern verwenden, fragt Peek je nach Land (Region deines Telefons oder im Web die Zeitzone deines Browsers) die wahrscheinlichsten ab. In Deutschland fragt es zuerst bei PIN AG nach. Währenddessen erscheint „Tracking-Dienste werden geprüft…“. Hat PIN die Sendung, zeigt Peek „PIN AG hat dieses Paket.“ und ordnet sie dort ein. Außerhalb Deutschlands fragt Peek erst bei PIN AG an, wenn die anderen Dienste die Nummer nicht kennen.
-- **Noch nicht gelistet.** Füge die Sendung trotzdem hinzu. Hat Peek in Deutschland bei PIN angefragt und die Nummer ist noch nicht bekannt, zeigt das Paket „Warten auf den ersten Scan von PIN AG“ und „Wahrscheinlich PIN AG“, und Peek fragt weiter nach. Nach einer Woche bittet Peek dich, die Nummer beim Absender zu prüfen oder einen anderen Paketdienst zu wählen.
+- **Noch nicht gelistet.** Füge die Sendung trotzdem hinzu. Hat Peek in Deutschland bei PIN angefragt und die Nummer ist noch nicht bekannt, fragt die Paketseite „Weißt du, wer es liefert?“, mit PIN AG an erster Stelle, und Peek fragt weiter nach. Nach einer Woche bittet Peek dich, die Nummer beim Absender zu prüfen.
 - **13 Ziffern.** Allein an dieser Form erkennt Peek PIN nicht. Füge die Nummer dennoch ein: Peek unterstützt über 5.500 Paketdienste. Tippe auf „Ändern“ und wähle PIN AG (einfach PIN eingeben). Bei einem bereits hinzugefügten Paket nutze „Paketdienst ändern“.
 - **Ein Link zur PIN-Sendungsverfolgung** mit deiner Nummer ordnet die Sendung sofort PIN AG zu („Erkannter Paketdienst“).
 

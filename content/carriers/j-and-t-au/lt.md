@@ -3,7 +3,7 @@ title: J&T Express Australia sekimas: JTAU numeriai ir būsenos
 description: Sek J&T Express Australia siuntą: kaip atrodo JTAU numeris, ką reiškia kiekviena būsena ir ką daryti, jei siunta vėluoja, dingo ar nepristatyta.
 slug: jt-express-australia-siuntos-sekimas
 published: 2026-12-04
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 J&T Express Australia (J&T Express Australia Pty Ltd, Villawood NSW) yra Australijos J&T Express padalinys, priklausantis siuntų grupei, veikiančiai Pietryčių Azijoje ir Kinijoje. Ji pristato siuntas Australijoje e. prekybos platformoms, prekių ženklams ir parduotuvėms, įskaitant užsakymus iš užsienio po muitinės įforminimo. Jei parduotuvė išsiuntė tavo užsakymą su J&T, sekimo numeris prasideda `JTAU`: įklijuok jį viršuje esančiame laukelyje arba patikrink [pačios J&T sekimo puslapyje](https://www.jtexpress.au/tracking). Numerį turi užsakymą išsiuntusi parduotuvė – išsiuntimo el. laiške arba tavo užsakymo puslapyje.
@@ -102,7 +102,7 @@ Peek rodo būseną, kiekvieną nuskaitymą tiksliu laiku ir pristatymo laiką. J
 
 Kol J&T nenuskaito siuntos, Peek toliau tikrina ir rodo "Waiting for J&T Express Australia" (arba prašymą patikrinti numerį, jei po dviejų dienų J&T jo vis dar nežino). Kai J&T sekimo sistema nepasiekiama arba nežino numerio, Peek klausia sekimo paslaugų ir rodo jų istoriją jų pačių žodžiais.
 
-Kol siunta atidaryta arba pristatymo dieną įjungus pranešimus, Peek tikrina iki kas 10 minučių ir kas 2 minutes nuo 6:00 vietos laiku tą dieną, kai J&T ją nuskaito kaip išvežtą pristatyti, kol J&T atsako (vien per sekimo paslaugas: kas valandą, kas 3 valandas po ramios dienos, iki kas 15 minučių tą dieną); kitu metu kas valandą. Po dviejų ramių dienų (po 12 valandų būsenoje "Received by carrier") kas valandą, o kas 6 valandas po septynių dienų būsenoje "Label created". Kai siuntos pranešimai išjungti ir per pastarąją valandą niekas neatidarė Peek ar siuntos nuorodos, Peek ją tikrina kas 6 valandas, net kai siunta išvežta pristatyti. Įspėjimai: "Every scan", "Important steps" arba "Delivery only". Peek negali susisiekti su J&T ar parduotuve, pakeisti adreso ar perplanuoti pristatymo.
+Kol siunta atidaryta arba pristatymo dieną įjungus pranešimus, Peek tikrina iki kas 10 minučių ir kas 2 minutes nuo 6:00 vietos laiku tą dieną, kai J&T ją nuskaito kaip išvežtą pristatyti, kol J&T atsako (vien per sekimo paslaugas: kas valandą, kas 3 valandas po ramios dienos, iki kas 15 minučių tą dieną); kitu metu kas valandą. Pristatymo dieną po kelių valandų be naujienų Peek tikrina rečiau. Po dviejų ramių dienų (po 12 valandų būsenoje "Received by carrier") kas valandą, o kas 6 valandas po septynių dienų būsenoje "Label created". Kai siuntos pranešimai išjungti ir per pastarąją valandą niekas neatidarė Peek ar siuntos nuorodos, Peek ją tikrina kas 6 valandas, net kai siunta išvežta pristatyti. Įspėjimai: "Every scan", "Important steps" arba "Delivery only". Peek negali susisiekti su J&T ar parduotuve, pakeisti adreso ar perplanuoti pristatymo.
 
 ## Klausimai apie J&T Express Australia sekimą
 
@@ -116,7 +116,7 @@ Muitinė baigta. Siunta atvyko iš užsienio, praėjo muitinę ir J&T ją paėm�
 
 ### Kodėl nerandamas mano J&T sekimo numeris?
 
-Patikrink, ar jis prasideda `JTAU` ir po to turi 12 skaitmenų: kitų J&T tinklų numeriai, pavyzdžiui, `JTUK` JK, nėra australiški. Jei numeris teisingas, J&T galbūt dar neturi siuntos: jos sekimo sistema rodo `No tracking records yet`, o Peek – "Waiting for J&T Express Australia". Jei po dviejų dienų J&T vis dar nežino numerio ir niekas kitas už jį neatsakė, Peek paprašo jį patikrinti, pasirinkti kitą vežėją arba ištrinti siuntą. Jei po kelių dienų J&T vis dar neturi įrašų, klausk parduotuvės.
+Patikrink, ar jis prasideda `JTAU` ir po to turi 12 skaitmenų: kitų J&T tinklų numeriai, pavyzdžiui, `JTUK` JK, nėra australiški. Jei numeris teisingas, J&T galbūt dar neturi siuntos: jos sekimo sistema rodo `No tracking records yet`, o Peek – "Waiting for J&T Express Australia". Jei po dviejų dienų J&T vis dar nežino numerio ir niekas kitas už jį neatsakė, Peek apie tai praneša ir priduria, kad siunta iš užsienio gali pasirodyti tik po kelių dienų. Jei J&T įrašų neturi ir tada, klausk parduotuvės.
 
 ### Kaip susisiekti su J&T Express Australia?
 

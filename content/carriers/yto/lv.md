@@ -3,7 +3,7 @@ title: YTO Express izsekošana: YT numuri, statusi un kontakti
 description: Sekojiet YTO Express (圆通) sūtījumam: kā izskatās YT un YTG numuri, ko nozīmē ķīniešu skenējumi, kur sūtījumi gaida Ķīnā un kā sazināties.
 slug: yto-express-sutijuma-izsekosana
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 YTO Express (圆通速递, Yuantong) ir Ķīnas eksprespiegādes uzņēmums, kas dibināts Šanhajā 2000. gadā, ar vairāk nekā 5 000 filiālēm visā Ķīnā. YTO numurs bieži pieder sūtījumam Ķīnas iekšienē: pasūtījumam no Taobao, Pinduoduo vai Douyin — platformām, kuras YTO apkalpo — ceļā uz starpnieka noliktavu vai paziņas adresi. Sekojiet tam [YTO izsekošanas lapā](https://www.yto.net.cn/ytoExpress/waybill/search), kas pieejama tikai ķīniešu valodā, vai laukā augstāk. YTO starptautisko pakalpojumu nodrošina YTO International, kam ir savs izsekotājs vietnē [ytoglobal.com](https://www.ytoglobal.com/service).
@@ -96,7 +96,7 @@ Peek nolasa paša YTO izsekošanu Ķīnā, nevis YTO International. Tas rāda st
 
 YTO nedod paredzamo piegādes datumu. Peek izlaiž saņemšanas adreses: tie ir paša YTO izsekotājā. YTO atbild uz jebkuru derīgas formas numuru, tāpēc skenējumu trūkums vēl nepierāda kļūdu: Peek turpina pārbaudīt. Ja zem YTO saglabātam sūtījumam divas dienas vēlāk YTO sistēmā joprojām nav neviena ieraksta un nekas cits par to nav atbildējis, Peek par to informē un piebilst, ka sūtījums no ārvalstīm var parādīties tikai pēc vairākām dienām. Peek kontā numurs pēc tam tiek atkārtoti pārbaudīts tikai 3 un 7 dienas pēc pievienošanas, bet pēc 14 dienām vairs ne, ja vien sūtījumu neatsvaidzina vai neatver tā saiti.
 
-Kamēr turat sūtījumu atvērtu vai tā piegādes dienā ar ieslēgtiem paziņojumiem, tas pārbauda līdz pat ik pēc 10 minūtēm vai ik pēc 2 minūtēm no plkst. 6.00 pēc Ķīnas laika tajā dienā, kad YTO noskenē sūtījumu kā nodotu piegādei, kamēr atbild paša YTO izsekotājs (tikai caur izsekošanas servisiem — reizi stundā, ik pēc 3 stundām pēc klusas dienas un līdz pat ik pēc 15 minūtēm tajā dienā); citādi — reizi stundā. Pēc divām dienām bez jauna skenējuma (12 stundām, kamēr rāda „Received by carrier“) tas pārbauda reizi stundā, un ik pēc 6 stundām pēc septiņām dienām bez jaunumiem pie „Label created“. Kad pakas paziņojumi ir izslēgti un pēdējās stundas laikā neviens nav atvēris Peek vai pakas saiti, Peek to pārbauda ik pēc 6 stundām, arī tad, kad paka jau ir nodota piegādei. Tas var paziņot par „Every scan“, „Important steps“ vai „Delivery only“. Sazināties ar YTO vai pārdevēju jūsu vietā tas nevar.
+Kamēr turat sūtījumu atvērtu vai tā piegādes dienā ar ieslēgtiem paziņojumiem, tas pārbauda līdz pat ik pēc 10 minūtēm vai ik pēc 2 minūtēm no plkst. 6.00 pēc Ķīnas laika tajā dienā, kad YTO noskenē sūtījumu kā nodotu piegādei, kamēr atbild paša YTO izsekotājs (tikai caur izsekošanas servisiem — reizi stundā, ik pēc 3 stundām pēc klusas dienas un līdz pat ik pēc 15 minūtēm tajā dienā); citādi — reizi stundā. Piegādes dienā Peek pēc dažām stundām bez jaunumiem pārbauda retāk. Pēc divām dienām bez jauna skenējuma (12 stundām, kamēr rāda „Received by carrier“) tas pārbauda reizi stundā, un ik pēc 6 stundām pēc septiņām dienām bez jaunumiem pie „Label created“. Kad pakas paziņojumi ir izslēgti un pēdējās stundas laikā neviens nav atvēris Peek vai pakas saiti, Peek to pārbauda ik pēc 6 stundām, arī tad, kad paka jau ir nodota piegādei. Tas var paziņot par „Every scan“, „Important steps“ vai „Delivery only“. Sazināties ar YTO vai pārdevēju jūsu vietā tas nevar.
 
 ## Jautājumi par YTO Express izsekošanu
 
@@ -110,7 +110,7 @@ Parakstīts par saņemšanu: kurjers nodeva sūtījumu un to reģistrēja (`PDA�
 
 ### Kāpēc mans YTO numurs nerāda izsekošanu?
 
-YTO vēl nav noskenējis sūtījumu, numurs ir nepareizs vai pavadzīme ir vecāka par laiku, kurā YTO to saglabā meklējamu: trīs līdz seši mēneši, norāda privātuma politika. Pārbaudiet numuru pie pārdevēja vai ielīmējiet to Peek, kas turpina pārbaudīt un, ja YTO divas dienas vēlāk joprojām nav ieraksta, lūdz to pārbaudīt, izvēlēties citu pārvadātāju vai dzēst sūtījumu.
+YTO vēl nav noskenējis sūtījumu, numurs ir nepareizs vai pavadzīme ir vecāka par laiku, kurā YTO to saglabā meklējamu: trīs līdz seši mēneši, norāda privātuma politika. Pārbaudiet numuru pie pārdevēja vai ielīmējiet to Peek, kas turpina pārbaudīt un, ja YTO divas dienas vēlāk joprojām nav ieraksta, par to informē un piebilst, ka sūtījums no ārvalstīm var parādīties tikai pēc vairākām dienām.
 
 ### Vai YTO Express piegādā ārpus Ķīnas?
 

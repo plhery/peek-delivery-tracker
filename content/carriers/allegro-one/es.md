@@ -3,7 +3,7 @@ title: Seguimiento Allegro One: One Box, One Punkt y One Kurier
 description: Sigue un paquete de Allegro One en Polonia: formatos del número, qué significa cada estado, recogida en One Box o One Punkt, plazos, reclamaciones y ayuda.
 slug: seguimiento-allegro-one
 published: 2026-11-21
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Allegro One es la red propia de reparto de Allegro, el mercado online polaco operado por Allegro sp. z o.o. (con sede en Poznań): taquillas Allegro One Box, puntos de recogida Allegro One Punkt y entrega a domicilio Allegro One Kurier, integrados en Allegro Delivery dentro de Polonia. Sigue tu envío en allegro.pl o en la app de Allegro bajo *Moje przesyłki* (Mis envíos), en la página de seguimiento de Allegro Delivery o pegando el número arriba. El número figura en los detalles de tu compra, en la app y en el correo que Allegro envía al añadirse.
@@ -88,7 +88,7 @@ Allegro atiende las consultas de todos los envíos Allegro Delivery:
 
 En español, Peek lee el seguimiento en inglés de Allegro y convierte cada hora UTC a tu zona horaria; en peektracker.com y en las apps de iPhone y Android cierra el historial con «Horas en tu zona horaria:» y el nombre de la zona. Allegro no facilita lugares, nombre de taquilla, fecha prevista, peso, remitente ni socio logístico, por lo que no se marcan puntos en el mapa. Sin historial, Peek muestra «Esperando a Allegro One» y, tras dos días sin respuesta, lo indica y añade que un paquete del extranjero puede tardar días en aparecer. En una cuenta de Peek, el número solo se vuelve a comprobar 3 y 7 días después de añadirlo, y deja de comprobarse a los 14 días, salvo que se actualice el paquete manualmente o se abra su enlace.
 
-Mientras tienes el paquete abierto o en el día de entrega con notificaciones activas, Peek comprueba hasta cada 10 minutos, y cada 2 minutos desde las 6:00 (hora de Varsovia) cuando está en reparto mientras responda Allegro; el resto del tiempo y tras dos días sin cambios (12 h en «Etiqueta creada» o «Admitido por el transportista»), cada hora, y cada 6 horas tras siete días sin novedades en «Etiqueta creada». Mediante servicios de seguimiento consulta cada hora (cada 3 h tras un día tranquilo) y hasta cada 15 minutos el día de reparto con el paquete abierto o notificaciones activas. Cuando las notificaciones del paquete están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto. Avisos configurables: «Cada escaneo», «Pasos importantes» o «Solo la entrega».
+Mientras tienes el paquete abierto o en el día de entrega con notificaciones activas, Peek comprueba hasta cada 10 minutos, y cada 2 minutos desde las 6:00 (hora de Varsovia) cuando está en reparto mientras responda Allegro; el resto del tiempo y tras dos días sin cambios (12 h en «Etiqueta creada» o «Admitido por el transportista»), cada hora, y cada 6 horas tras siete días sin novedades en «Etiqueta creada». El día de entrega, tras unas horas sin novedades, Peek comprueba con menos frecuencia. Mediante servicios de seguimiento consulta cada hora (cada 3 h tras un día tranquilo) y hasta cada 15 minutos el día de reparto con el paquete abierto o notificaciones activas. Cuando las notificaciones del paquete están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto. Avisos configurables: «Cada escaneo», «Pasos importantes» o «Solo la entrega».
 
 ## Preguntas sobre el seguimiento de Allegro One
 

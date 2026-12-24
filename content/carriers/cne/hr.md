@@ -3,7 +3,7 @@ title: CNE Express praćenje pošiljke: 3A5V broj, statusi i pomoć
 description: Pratite CNE Express (递一物流) paket iz Kine: 3A5V format broja, značenje statusa Arrived at destination i carine, lokalni dostavljači, rokovi i kontakt.
 slug: cne-express-pracenje-posiljke
 published: 2026-11-27
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Pratite paket CNE Expressa (递一物流, CNE EXPRESS CO LTD, osnovan 2003. u Šangaju) iz Kine tako da zalijepite broj formata `3A5V` + 9 znamenki u polje iznad ili na [englesku stranicu za praćenje CNE-a](https://www.cne.com/en/track). CNE prevozi međunarodne narudžbe za prodavače na eBayu, Walmartu, TikToku, Temuu i SHEIN-u te završnu dostavu predaje lokalnim partnerima poput USPS-a, Royal Maila, DHL-a, La Postea, Evrija, GLS-a ili DPD-a — provjerite `Last mile number` pod `Shipment Information` na CNE-ovoj stranici ili prepustite Peeku da automatski nastavi praćenje prepoznatih predaja.
@@ -107,7 +107,7 @@ Peek čita vlastito praćenje CNE-a: status, svaki redak s mjestom, zemlju odred
 
 Kad CNE navede lokalnog dostavljača i njegov broj, Peek pita i tog dostavljača: jednoga od triju gore navedenih, poštu vaše zemlje za međunarodni poštanski broj (dva slova, devet znamenki, dva slova), ili jedinog prijevoznika na kojeg taj oblik upućuje. Čim taj prijevoznik prikaže skeniranje barem jednako novo kao zadnje kod CNE-a, Peek nastavlja pratiti paket ondje uz zadržavanje CNE-ove povijesti.
 
-Dok je paket otvoren, ili na dan dostave s uključenim obavijestima, Peek provjerava do svakih 10 minuta, a od 6:00 po satu najnovijeg skeniranja (UTC kad skeniranje ne navodi vremensku zonu) na dan kad CNE skenira paket na dostavu do svake 2 minute, dok CNE-ov sustav odgovara (samo putem servisa za praćenje svakih sat vremena, svaka 3 sata nakon mirnog dana i do svakih 15 minuta na taj dan); inače svakih sat vremena. Kad drugi prijevoznik preuzme dostavu, Peek slijedi njegov ritam. Nakon dva dana bez novosti (12 sati u „Label created“ ili „Received by carrier“) provjerava svakih sat vremena, a svakih 6 sati nakon sedam dana bez novosti na „Label created“. Kada su obavijesti za paket isključene i nitko u posljednjih sat vremena nije otvorio Peek ni poveznicu paketa, Peek ga provjerava svakih 6 sati, čak i kada je paket na dostavi. Može vas obavještavati za „Every scan“, „Important steps“ ili „Delivery only“, ali ne može kontaktirati CNE ili prodavača umjesto vas.
+Dok je paket otvoren, ili na dan dostave s uključenim obavijestima, Peek provjerava do svakih 10 minuta, a od 6:00 po satu najnovijeg skeniranja (UTC kad skeniranje ne navodi vremensku zonu) na dan kad CNE skenira paket na dostavu do svake 2 minute, dok CNE-ov sustav odgovara (samo putem servisa za praćenje svakih sat vremena, svaka 3 sata nakon mirnog dana i do svakih 15 minuta na taj dan); inače svakih sat vremena. Na dan dostave Peek nakon nekoliko sati bez novosti provjerava rjeđe. Kad drugi prijevoznik preuzme dostavu, Peek slijedi njegov ritam. Nakon dva dana bez novosti (12 sati u „Label created“ ili „Received by carrier“) provjerava svakih sat vremena, a svakih 6 sati nakon sedam dana bez novosti na „Label created“. Kada su obavijesti za paket isključene i nitko u posljednjih sat vremena nije otvorio Peek ni poveznicu paketa, Peek ga provjerava svakih 6 sati, čak i kada je paket na dostavi. Može vas obavještavati za „Every scan“, „Important steps“ ili „Delivery only“, ali ne može kontaktirati CNE ili prodavača umjesto vas.
 
 ## Pitanja o CNE Express praćenju
 

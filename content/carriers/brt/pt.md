@@ -3,7 +3,7 @@ title: Rastreio BRT: encomenda de Itália, estados e contacto
 description: Segue a tua encomenda BRT vinda de Itália: onde encontrar o BRTcode, significado dos estados em inglês, entrega pela DPD Portugal e apoio ao cliente.
 slug: brt-rastreio
 published: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 A BRT é uma transportadora expresso italiana que pertence ao grupo Geopost, tal como a [DPD Portugal](carrier:dpd-pt), a [SEUR](carrier:seur), a [Chronopost](carrier:chronopost) e a Jadlog. Podes seguir uma encomenda pela ligação enviada por SMS ou e-mail pela BRT, em [brt.it](https://www.brt.it/en/) ou colando o número acima. A BRT envia esse código — o *BRTcode* — assim que recebe o volume e o remetente partilha os teus contactos.
@@ -95,13 +95,13 @@ Cola o número no [Peek](/). Nos códigos `EOB` e na maioria dos 15 dígitos, o 
 
 O Peek lê a BRT sem navegador, marca os locais no mapa e mostra o peso, omitindo nomes, moradas, referência, volumes e cubagem. Do ponto de recolha, mostra só o último dia de levantamento, quando a BRT o indica. Mostra o dia previsto que a BRT dá para algumas encomendas; sem ele, em 14 dígitos pode mostrar a previsão da DPD ou [Chronopost](carrier:chronopost) enquanto válida. Lê as horas em Itália no fuso italiano (convertidas para o teu fuso) e junta as leituras anteriores quando a [Chronopost](carrier:chronopost) ou DPD trazem a encomenda para Itália.
 
-Enquanto tens a encomenda aberta, ou no dia da entrega com as notificações ativas, o Peek verifica até a cada 10 minutos; no dia da distribuição, até a cada 2 minutos desde as 6:00 locais (ou 30 minutos antes de uma janela da DPD ou Chronopost) enquanto a BRT ou DPD responderem diretamente (a cada 5 minutos se a verificação abrir um navegador). Nos restantes casos verifica de hora a hora, bem como após dois dias sem leituras ou 12 horas em «Etiqueta criada» ou «Aceite pela transportadora», e de 6 em 6 horas após sete dias sem novidades em «Etiqueta criada». Quando só respondem serviços de seguimento, verifica de hora a hora, a cada 3 horas após um dia sem leituras e até a cada 15 minutos no dia de entrega, enquanto tens a encomenda aberta ou as notificações ativas. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-a de 6 em 6 horas, mesmo em distribuição. Alertas: «Todos os registos», «Passos importantes» ou «Só a entrega».
+Enquanto tens a encomenda aberta, ou no dia da entrega com as notificações ativas, o Peek verifica até a cada 10 minutos; no dia da distribuição, até a cada 2 minutos desde as 6:00 locais (ou 30 minutos antes de uma janela da DPD ou Chronopost) enquanto a BRT ou DPD responderem diretamente (a cada 5 minutos se a verificação abrir um navegador). Nos restantes casos verifica de hora a hora, bem como após dois dias sem leituras ou 12 horas em «Etiqueta criada» ou «Aceite pela transportadora», e de 6 em 6 horas após sete dias sem novidades em «Etiqueta criada». No dia da entrega, após algumas horas sem novidades, o Peek verifica com menos frequência, a não ser que haja uma janela horária. Quando só respondem serviços de seguimento, verifica de hora a hora, a cada 3 horas após um dia sem leituras e até a cada 15 minutos no dia de entrega, enquanto tens a encomenda aberta ou as notificações ativas. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-a de 6 em 6 horas, mesmo em distribuição. Alertas: «Todos os registos», «Passos importantes» ou «Só a entrega».
 
 ## Perguntas frequentes sobre o rastreio BRT
 
 ### Onde está a minha encomenda BRT neste momento?
 
-Vê a linha mais recente: `ARRIVED AT DEPOT` indica a filial em *Filiale* e `FOR DELIVERY` que segue com o estafeta. Sem leituras ainda, o Peek mostra «À espera de BRT» (ou «À espera do primeiro registo de BRT» num código `EOB` antes de fixar transportadora).
+Vê a linha mais recente: `ARRIVED AT DEPOT` indica a filial em *Filiale* e `FOR DELIVERY` que segue com o estafeta. Sem leituras ainda, o Peek mostra «À espera de BRT» (ou, num código `EOB` antes de fixar transportadora, pergunta «Sabes quem entrega a encomenda?», com a BRT em primeiro lugar).
 
 ### A BRT e a DPD são a mesma empresa?
 

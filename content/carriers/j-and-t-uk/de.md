@@ -3,7 +3,7 @@ title: J&T Express UK Sendungsverfolgung: JTUK-Nummern und Status
 description: J&T Express UK-Paket verfolgen: Aufbau der JTUK-Nummer, Bedeutung der Statuszeilen, Einfuhrregeln im Vereinigten Königreich und Hilfe bei Verzögerung.
 slug: jt-express-uk-sendungsverfolgung
 published: 2026-11-21
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 J&T Express UK stellt Pakete im Vereinigten Königreich zu. Hat ein Shop deine Bestellung mit J&T verschickt, beginnt die Sendungsnummer mit `JTUK`: Füge sie oben ein oder prüfe sie auf dem eigenen Tracker von J&T unter www.jtexpress.uk/tracking. Die Nummer findest du in der Versandmail oder auf deiner Bestellseite. Bei Problemen mit einer Bestellung ist der Shop dein erster Ansprechpartner; den Kundenservice von J&T Express UK erreichst du unter +44 (0)333 888 0016 oder support@jtexpress.uk.
@@ -81,7 +81,7 @@ Wende dich zuerst an den Shop, der den Versand gebucht hat, oder nutze bei Markt
 
 Peek zeigt Status, jeden Scan mit exakter Uhrzeit und die Zustellzeit. Da J&T jeden Scan als genauen Zeitpunkt übermittelt, zeigt Peek alle Zeiten sommers wie winters in der Zeitzone deines Geräts; auf peektracker.com und in den iPhone- und Android-Apps endet der Verlauf mit „Uhrzeiten in deiner Zeitzone:“ und deren Namen. Da J&T weder Ort noch Lieferdatum oder Gewicht angibt, gibt es keine Karte. Einen Zustellnachweis des J&T-Trackers lässt Peek weg. Über „Website von J&T Express UK öffnen“ auf der Paketseite gelangst du direkt zu deiner Nummer im J&T-Tracker.
 
-Bis J&T das Paket scannt, fragt Peek weiter nach und zeigt „Warten auf J&T Express UK“ (oder nach zwei Tagen die Bitte zur Prüfung). Ist J&Ts Tracker nicht erreichbar oder kennt die Nummer nicht, fragt Peek Tracking-Dienste und zeigt deren Verlauf in deren Worten.
+Bis J&T das Paket scannt, fragt Peek weiter nach und zeigt „Warten auf J&T Express UK“ (nach zwei Tagen mit dem Hinweis, dass die Nummer noch unbekannt ist). Ist J&Ts Tracker nicht erreichbar oder kennt die Nummer nicht, fragt Peek Tracking-Dienste und zeigt deren Verlauf in deren Worten.
 
 Solange du das Paket geöffnet hast oder am Zustelltag mit aktivierten Mitteilungen, und solange J&Ts eigener Tracker antwortet, prüft Peek bis zu alle 10 Minuten, und ab 6 Uhr Ortszeit am Tag, an dem J&T das Paket in Zustellung scannt, bis zu alle 2 Minuten; sonst stündlich. Über Tracking-Dienste prüft Peek stündlich (nach einem Tag ohne Neuigkeiten alle 3 Stunden), am Zustelltag bis zu alle 15 Minuten, solange du es geöffnet hast oder Mitteilungen aktiv sind. Nach zwei Tagen ohne neuen Scan (nach 12 Stunden auf „Beim Paketdienst eingegangen“) prüft Peek stündlich, und nach sieben Tagen ohne Neuigkeiten auf „Etikett erstellt“ alle 6 Stunden. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Mitteilungen gibt es für „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“. Peek kann weder J&T noch den Shop kontaktieren, die Adresse ändern oder eine neue Zustellung buchen.
 
@@ -101,7 +101,7 @@ Der Fahrer konnte nicht zustellen, weil Angaben fehlten oder nicht passten. Prü
 
 ### Warum wird meine J&T-Sendungsnummer nicht gefunden?
 
-Prüfe, ob sie mit `JTUK` und 12 Ziffern dahinter beginnt: Nummern anderer J&T-Netze wie `JTDE` in Deutschland gehören nicht zum britischen Netz. Stimmt die Nummer, hat J&T das Paket vielleicht noch nicht erhalten und Peek zeigt „Warten auf J&T Express UK“. Kennt J&T sie nach zwei Tagen noch nicht und hat auch keine andere Quelle geantwortet, bittet Peek um Prüfung, Wechsel des Dienstes oder Löschen. Bleibt es nach mehreren Tagen leer, frage den Shop.
+Prüfe, ob sie mit `JTUK` und 12 Ziffern dahinter beginnt: Nummern anderer J&T-Netze wie `JTDE` in Deutschland gehören nicht zum britischen Netz. Stimmt die Nummer, hat J&T das Paket vielleicht noch nicht erhalten und Peek zeigt „Warten auf J&T Express UK“. Kennt J&T sie nach zwei Tagen noch nicht und hat auch keine andere Quelle geantwortet, weist Peek darauf hin und ergänzt, dass es bei einem Paket aus dem Ausland Tage dauern kann, bis es auftaucht. Bleibt es nach mehreren Tagen leer, frage den Shop.
 
 ### Wie kontaktiere ich J&T Express UK?
 

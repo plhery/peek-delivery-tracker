@@ -3,7 +3,7 @@ title: Tianhui Hengyuan (THHY) spårning: AT…TH-nummer & status
 description: Spåra ett Tianhui Hengyuan-paket (天汇恒源, THHY) med AT…TH-nummer från Kina: 14 tecken, skriptade Hualei-rader mot riktiga skanningar och vem som levererar.
 slug: tianhui-hengyuan-spara-paket
 published: 2026-11-27
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Tianhui Hengyuan (天汇恒源, även skrivet THHY eller TH) är en kinesisk speditör vars fraktsedlar har `AT`, tio siffror och `TH`, eller `TH`, elva siffror och `CN`. Klistra in ditt nummer i fältet ovan för att se verkliga skanningar: Peek känner inte till någon webbplats för företaget, och efter företagets egna första skanningar lägger dess Hualei-spårning till skriptade rader som inte visar var ditt paket faktiskt befinner sig.
@@ -66,7 +66,7 @@ Peek hittade inga leveranstider från Tianhui Hengyuan och inga regler för leve
 
 **Spårningen visar paketet längre fram än Peek.** Peek håller tillbaka de raderna eftersom de är skriptade (ovan) eller skrivna i förväg (nedan). Gå efter butikens angivna leveransdatum och hör av dig till säljaren när det har passerat.
 
-**Inget hittades.** För ett okänt nummer visar Tianhui Hengyuans spårning en rad med ditt nummer under 参考号 (referens) och alla andra fält tomma. Peek visar "Waiting for Tianhui Hengyuan" och ber dig två dagar senare — om inget annat svarat — kontrollera numret, välja en annan transportör eller ta bort paketet. Jämför numret tecken för tecken med säljarens meddelande.
+**Inget hittades.** För ett okänt nummer visar Tianhui Hengyuans spårning en rad med ditt nummer under 参考号 (referens) och alla andra fält tomma. Peek visar "Waiting for Tianhui Hengyuan" och meddelar två dagar senare — om inget annat svarat — att numret fortfarande är okänt och att det kan dröja flera dagar innan ett paket från utlandet dyker upp. Jämför numret tecken för tecken med säljarens meddelande.
 
 **Levererat men inget kom fram.** En leveransskanning kommer från det levererande bolaget, inte från Tianhui Hengyuans egna rader: fråga det bolaget först och kontakta sedan säljaren. Se [levererat men inte mottaget](guide:delivered-not-received) (på engelska).
 

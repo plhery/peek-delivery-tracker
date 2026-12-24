@@ -3,7 +3,7 @@ title: SPX Express Brazīlija izsekošana: Shopee un statusi
 description: Izsekojiet SPX Express (Shopee Xpress) sūtījumu Brazīlijā: BR numuri, statusi portugāļu valodā, 3 piegādes mēģinājumi, Agência Shopee un atmaksas.
 slug: spx-express-brazil-sutijuma-sekosana
 published: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-25
 ---
 
 SPX Express (Shopee Xpress) ir pašas Shopee loģistikas tīkls Brazīlijā, kas piegādā Entrega Padrão pasūtījumus līdz Jūsu durvīm (līdz 3 mēģinājumiem) vai uz Agência Shopee saņemšanas punktu (glabā 7 darba dienas). Izsekojiet savu `BR` izsekošanas numuru Shopee lietotnē („Eu“ > „Minhas Compras“ > „Status de Envio“), vietnē spx.com.br vai ielīmējot to augstāk esošajā laukā.
@@ -103,7 +103,7 @@ Peek lasa to pašu izsekošanu ko spx.com.br un rāda statusu, pašas SPX rindas
 
 Kamēr SPX numuru vēl nepazīst, Peek rāda „Waiting for SPX Express Brazil“ un turpina pārbaudīt. Ja SPX to vēl arvien nepazīst divas dienas vēlāk un nekas cits uz to nav atbildējis, Peek par to informē un piebilst, ka sūtījums no ārvalstīm var parādīties tikai pēc vairākām dienām. Peek kontā numurs pēc tam tiek atkārtoti pārbaudīts tikai 3 un 7 dienas pēc pievienošanas, bet pēc 14 dienām vairs ne, ja vien sūtījumu neatsvaidzina vai neatver tā saiti. Ja paka vēl ir ceļā un paiet 4 dienas bez jaunas skenēšanas, Peek rāda „Get help from SPX Express Brazil“, kas atver Shopee klientu apkalpošanas darba laika lapu.
 
-Kamēr turat paku atvērtu vai tās piegādes dienā ar ieslēgtiem paziņojumiem, Peek pārbauda līdz ik pēc 10 minūtēm vai ik pēc 2 minūtēm no plkst. 6:00 pēc vietējā laika dienā, kad SPX noskenē paku kā nodotu piegādei, kamēr atbild pašas SPX izsekošana; citādi katru stundu. Tikai caur izsekošanas pakalpojumiem: katru stundu, ik pēc 3 stundām pēc klusas dienas un līdz ik pēc 15 minūtēm tajā dienā, kamēr turat to atvērtu vai paziņojumi ir ieslēgti. Pēc divām dienām bez ziņām (12 stundām, kamēr paka vēl rāda „Label created“ vai „Received by carrier“) Peek pārbauda katru stundu, un ik pēc 6 stundām pēc septiņām dienām bez jaunumiem pie „Label created“. Kad pakas paziņojumi ir izslēgti un pēdējās stundas laikā neviens nav atvēris Peek vai pakas saiti, Peek to pārbauda ik pēc 6 stundām, arī tad, kad paka jau ir nodota piegādei. Tas var paziņot ar „Every scan“, „Important steps“ vai „Delivery only“. Tas nevar sazināties ar SPX vai Shopee Jūsu vietā.
+Kamēr turat paku atvērtu vai tās piegādes dienā ar ieslēgtiem paziņojumiem, Peek pārbauda līdz ik pēc 10 minūtēm vai ik pēc 2 minūtēm no plkst. 6:00 pēc vietējā laika dienā, kad SPX noskenē paku kā nodotu piegādei, kamēr atbild pašas SPX izsekošana; citādi katru stundu. Piegādes dienā Peek pēc dažām stundām bez jaunumiem pārbauda retāk. Tikai caur izsekošanas pakalpojumiem: katru stundu, ik pēc 3 stundām pēc klusas dienas un līdz ik pēc 15 minūtēm tajā dienā, kamēr turat to atvērtu vai paziņojumi ir ieslēgti. Pēc divām dienām bez ziņām (12 stundām, kamēr paka vēl rāda „Label created“ vai „Received by carrier“) Peek pārbauda katru stundu, un ik pēc 6 stundām pēc septiņām dienām bez jaunumiem pie „Label created“. Kad pakas paziņojumi ir izslēgti un pēdējās stundas laikā neviens nav atvēris Peek vai pakas saiti, Peek to pārbauda ik pēc 6 stundām, arī tad, kad paka jau ir nodota piegādei. Tas var paziņot ar „Every scan“, „Important steps“ vai „Delivery only“. Tas nevar sazināties ar SPX vai Shopee Jūsu vietā.
 
 ## Jautājumi par SPX Express Brazil izsekošanu
 

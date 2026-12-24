@@ -3,7 +3,7 @@ title: Seguimiento Andreani: números y estados en Argentina
 description: Sigue un envío de Andreani en Argentina: cómo son sus números de 15 dígitos, qué significa cada estado del seguimiento y qué hacer si se detiene.
 slug: seguimiento-andreani
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Andreani es una empresa de envíos de paquetes en Argentina. El catálogo de Peek la incluye en Argentina y Brasil, también como Correo Andreani y Grupo Logístico Andreani. Si compraste por internet, la tienda puede enviarlo con Andreani: el número de seguimiento aparece en el correo de envío de la tienda o en la página de tu pedido. Pega el número, o un enlace de seguimiento de andreani.com, en la casilla de arriba. El rastreador propio de Andreani está en andreani.com; Peek consulta ese seguimiento y esta página explica cada paso.
@@ -61,7 +61,7 @@ Peek no pudo leer el sitio web de Andreani, por lo que esta página no incluye p
 
 **Solo `Pendiente de ingreso`.** El remitente creó el envío, pero aún no entregó el paquete a Andreani. Peek muestra «Etiqueta creada». Pregunta a la tienda si ya despachó tu compra.
 
-**Sin ningún resultado.** Puede que el rastreador de Andreani aún no registre el número. Guardado en Andreani, el envío muestra «Esperando a Andreani» y Peek sigue preguntando. Si tras dos días Andreani sigue sin conocer el número, Peek te pide que lo revises, elijas otro transportista o elimines el paquete: confírmalo con la tienda. Ver [por qué el seguimiento no se actualiza](guide:tracking-not-updating).
+**Sin ningún resultado.** Puede que el rastreador de Andreani aún no registre el número. Guardado en Andreani, el envío muestra «Esperando a Andreani» y Peek sigue preguntando. Si tras dos días Andreani sigue sin conocer el número, Peek lo indica y añade que un paquete del extranjero puede tardar días en aparecer: confirma el número con la tienda. Ver [por qué el seguimiento no se actualiza](guide:tracking-not-updating).
 
 **Sin novedades durante días.** Cuando la línea más reciente tiene cuatro días o más y el envío sigue en «Etiqueta creada», «Admitido por el transportista» o «En tránsito», Peek lo marca con el día de esa línea: «Sin novedades desde el …». Es habitual que no haya movimientos el fin de semana. Si sigue igual, consulta a la tienda.
 
@@ -83,7 +83,7 @@ Para una compra online, contacta primero a la tienda: contrató el envío y tien
 
 Un número de 15 dígitos no basta para que [Peek](/) sepa solo por su forma que es de Andreani. Pégalo igualmente: Peek sigue a más de 5.500 transportistas.
 
-**Un número que empieza por `36000`, `31000` o `30000`.** Peek pregunta a Andreani y a BRT al mismo tiempo (a servicios de seguimiento solo si ninguno de los dos conoce el número) y muestra «Comprobando servicios de seguimiento…» mientras tanto. Si Andreani tiene el paquete, la línea bajo el número nombra a Andreani y dice «tiene este paquete», y Peek lo guarda allí. Si no, dice «aún no encontrado · Peek seguirá comprobando». Añádelo igual: el envío mostrará «Probablemente Andreani» y «Esperando el primer escaneo de Andreani», y Peek seguirá preguntando a Andreani cada 6 horas tras las primeras horas en la app de iPhone o Android o en tu cuenta. Para una consulta sin cuenta, Peek pregunta durante las primeras 6 horas, luego cuando abres el enlace (como máximo cada 6 horas, y como máximo una vez al día pasados dos días) y, si tienes alertas activas, una vez al día hasta 30 días después de la consulta. Tras una semana sin novedades, te sugiere verificar el número con el remitente o elegir otro transportista.
+**Un número que empieza por `36000`, `31000` o `30000`.** Peek pregunta a Andreani y a BRT al mismo tiempo (a servicios de seguimiento solo si ninguno de los dos conoce el número) y muestra «Comprobando servicios de seguimiento…» mientras tanto. Si Andreani tiene el paquete, la línea bajo el número nombra a Andreani y dice «tiene este paquete», y Peek lo guarda allí. Si no, dice «aún no encontrado · Peek seguirá comprobando». Añádelo igual: la página del envío preguntará «¿Sabes quién lo entrega?», con Andreani en primer lugar, y Peek seguirá preguntando a Andreani cada 6 horas tras las primeras horas en la app de iPhone o Android o en tu cuenta. Para una consulta sin cuenta, Peek pregunta durante las primeras 6 horas, luego cuando abres el enlace (como máximo cada 6 horas, y como máximo una vez al día pasados dos días) y, si tienes alertas activas, una vez al día hasta 30 días después de la consulta. Tras una semana sin novedades, te sugiere verificar el número con el remitente.
 
 **Un enlace de andreani.com.** Pega el enlace de seguimiento con `/envio/`. Peek nombra a Andreani al instante («Transportista detectado») y sigue el número del enlace, incluidas referencias con letras.
 

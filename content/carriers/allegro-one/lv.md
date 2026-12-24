@@ -3,7 +3,7 @@ title: Allegro One izsekošana: One Box, One Punkt un One Kurier
 description: Izseko Allegro One paku (One Box, One Punkt, One Kurier): A0/AD0 numuri, statusu nozīmes, 2 dienu saņemšanas termiņi, kavējumi un sūdzības.
 slug: allegro-one-sutijuma-izsekosana
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 Allegro One ir Allegro piegādes tīkls Polijā — Allegro One Box pakomāti, Allegro One Punkt saņemšanas punkti un Allegro One Kurier piegāde uz mājām —, kas darbojas Allegro Delivery ietvaros līdzās DPD, DHL un ORLEN Paczka. Izseko savu `A0`, `AD0` vai `AD` sūtījumu sadaļā „Moje przesyłki“ vietnē allegro.pl, lietotnē Allegro vai ielīmējot numuru augšējā lodziņā; zemāk atrodami angļu statusu skaidrojumi, 2 dienu saņemšanas termiņi un sūdzību noteikumi.
@@ -86,7 +86,7 @@ Klientu servisu Allegro Delivery pakām, tostarp Allegro One, nodrošina Allegro
 
 Tā lasa Allegro izsekošanu angļu valodā vai poļu valodā, ja lieto Peek poļu valodā, un rāda formulējumus tā, kā tie uzrakstīti, ar vēsturi un piegādes laiku. Allegro nesniedz vietas, tāpēc kartē nav nekā atzīmējama, kā arī nedod saņemšanas punkta nosaukumu, paredzamo piegādi, svaru vai sūtītāju.
 
-Kamēr sūtījums tev ir atvērts vai tā piegādes dienā ar ieslēgtiem paziņojumiem, tā pārbauda līdz katrām 10 minūtēm vai ik pēc 2 minūtēm no 6:00 pēc vietējā laika tajā dienā, kad Allegro One noskenē sūtījumu piegādei, kamēr atbild paša Allegro One izsekotājs (tikai caur izsekošanas servisiem — reizi stundā, ik pēc 3 stundām pēc klusas dienas un līdz katrām 15 minūtēm tajā dienā); citādi reizi stundā. Tā var paziņot par katru skenējumu, tikai svarīgiem soļiem vai tikai piegādes dienā. Pēc divām dienām bez jaunumiem (12 stundām, kamēr sūtījums joprojām rāda „Label created“ vai „Received by carrier“) Peek pārbauda reizi stundā, un ik pēc 6 stundām pēc septiņām dienām bez jaunumiem pie „Label created“. Kad pakas paziņojumi ir izslēgti un pēdējās stundas laikā neviens nav atvēris Peek vai pakas saiti, Peek to pārbauda ik pēc 6 stundām, arī tad, kad paka jau ir nodota piegādei.
+Kamēr sūtījums tev ir atvērts vai tā piegādes dienā ar ieslēgtiem paziņojumiem, tā pārbauda līdz katrām 10 minūtēm vai ik pēc 2 minūtēm no 6:00 pēc vietējā laika tajā dienā, kad Allegro One noskenē sūtījumu piegādei, kamēr atbild paša Allegro One izsekotājs (tikai caur izsekošanas servisiem — reizi stundā, ik pēc 3 stundām pēc klusas dienas un līdz katrām 15 minūtēm tajā dienā); citādi reizi stundā. Piegādes dienā Peek pēc dažām stundām bez jaunumiem pārbauda retāk. Tā var paziņot par katru skenējumu, tikai svarīgiem soļiem vai tikai piegādes dienā. Pēc divām dienām bez jaunumiem (12 stundām, kamēr sūtījums joprojām rāda „Label created“ vai „Received by carrier“) Peek pārbauda reizi stundā, un ik pēc 6 stundām pēc septiņām dienām bez jaunumiem pie „Label created“. Kad pakas paziņojumi ir izslēgti un pēdējās stundas laikā neviens nav atvēris Peek vai pakas saiti, Peek to pārbauda ik pēc 6 stundām, arī tad, kad paka jau ir nodota piegādei.
 
 ## Jautājumi par Allegro One izsekošanu
 

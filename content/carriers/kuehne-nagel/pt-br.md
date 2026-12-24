@@ -3,7 +3,7 @@ title: Rastreamento Kuehne+Nagel: códigos, status e entrega
 description: Rastreie cargas rodoviárias, aéreas e marítimas da Kuehne+Nagel por referência ou link myKN: formatos de código, status, alfândega e contato.
 slug: kuehne-nagel-tracking
 published: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-25
 ---
 
 A Kuehne+Nagel é uma das maiores operadoras logísticas do mundo, com quase 92.000 funcionários em quase 1.300 unidades espalhadas por cerca de 100 países. Ela movimenta cargas marítimas, aéreas e rodoviárias, e seu [rastreador público myKN](https://mykn.kuehne-nagel.com/public-tracking/) consulta remessas de todos os modais.
@@ -12,14 +12,14 @@ O rastreamento público no myKN cobre remessas iniciadas nos últimos 90 dias. C
 
 ## Formatos de código de rastreamento da Kuehne+Nagel
 
-O Peek aceita referências Kuehne+Nagel de 6 a 35 letras e dígitos, com pelo menos um dígito, removendo espaços e hifens. O myKN consulta na mesma busca os códigos próprios da Kuehne+Nagel, conhecimentos de transporte, reservas e referências de clientes. O Peek reconhece três formatos específicos:
+O Peek aceita referências Kuehne+Nagel de 6 a 35 letras e dígitos, com pelo menos um dígito, removendo espaços e hifens. O myKN consulta na mesma busca os códigos próprios da Kuehne+Nagel, conhecimentos de transporte, reservas e referências de clientes. O Peek reconhece quatro formatos específicos:
 
 - **`RWM` seguido de 9 dígitos** (12 caracteres ao todo, como `RWM482917360`) — número de rastreamento de carga rodoviária da Kuehne+Nagel, reconhecido pelo Peek exclusivamente como Kuehne+Nagel.
 - **`RAPI` seguido de 8 dígitos** (12 caracteres ao todo, como `RAPI48291736`) — número de rastreamento da Kuehne+Nagel, também reconhecido exclusivamente como Kuehne+Nagel.
 - **`NTG` seguido de 9 dígitos** (12 caracteres ao todo, como `NTG482917360`) — número de rastreamento da Kuehne+Nagel; como 3 letras e 9 dígitos também correspondem a Purolator e [TNT Australia](carrier:tnt-au), o Peek consulta a Kuehne+Nagel primeiro junto com eles.
-- **2 dígitos, `A` e 9 dígitos** (12 caracteres ao todo, como `26A482917360`) — número de rastreamento rodoviário. O formato também é compatível com [Australia Post](carrier:australia-post) e [Colis Privé](carrier:colis-prive), então o Peek consulta Australia Post, Colis Privé e Kuehne+Nagel em sequência (colocando a Kuehne+Nagel em segundo lugar na Suíça e na Alemanha).
+- **2 dígitos, `A` e 9 dígitos** (12 caracteres ao todo, como `26A482917360`) — número de rastreamento rodoviário. O formato também é compatível com [Australia Post](carrier:australia-post): o Peek consulta a Kuehne+Nagel, depois serviços de rastreamento, e a Australia Post só se ninguém encontrar o número.
 
-Para carga aérea e marítima, remetentes também podem informar um conhecimento Kuehne+Nagel, *house bill of lading* ou referência de cliente fora desses três padrões. Ao colar um link de `mykn.kuehne-nagel.com/public-tracking/shipments?query=...`, o Peek extrai a referência e direciona diretamente para a Kuehne+Nagel. Para comparar códigos de outras redes de carga e encomendas, veja o [guia de formatos de código de rastreamento](guide:tracking-number-formats).
+Para carga aérea e marítima, remetentes também podem informar um conhecimento Kuehne+Nagel, *house bill of lading* ou referência de cliente fora desses quatro padrões. Ao colar um link de `mykn.kuehne-nagel.com/public-tracking/shipments?query=...`, o Peek extrai a referência e direciona diretamente para a Kuehne+Nagel. Para comparar códigos de outras redes de carga e encomendas, veja o [guia de formatos de código de rastreamento](guide:tracking-number-formats).
 
 ## Como funcionam os marcos da Kuehne+Nagel
 
@@ -61,7 +61,7 @@ O Peek lê diretamente a busca pública de remessas, os marcos da rota e os avis
 
 O Peek organiza os marcos da Kuehne+Nagel em etapas claras: **Etiqueta criada** para reservas e avisos de prontidão para coleta, **Recebida pela transportadora** para coleta, **Em trânsito** para movimentações em hubs, portos, ferrovias e repasses, **Na alfândega** para desembaraço e retenções regulatórias, **Saiu para entrega** para `In delivery` e chegada do caminhão ao destino, **Tentativa de entrega** para entregas não realizadas, **Precisa de atenção** para retenções, coletas não realizadas, cancelamentos e falta de documentos, e **Entregue** para entrega, retirada de carga ou comprovante concluído. Avisos administrativos ficam na linha do tempo sem retroceder a etapa atual, e um registro alfandegário pós-entrega não desfaz o status entregue.
 
-Enquanto você mantém o envio aberto no Peek, ou no dia da entrega com notificações ativadas, o Peek consulta até a cada 10 minutos; no dia em que a Kuehne+Nagel mostra `In delivery` ou chegada (`Arrival`) do caminhão no endereço de destino, a cada 2 minutos a partir das 6h no relógio da leitura mais recente, enquanto o rastreador próprio responder. Nos demais casos, consulta de hora em hora. Após 12 horas apenas em "Etiqueta criada" ou "Recebida pela transportadora", ou dois dias sem novidades, consulta de hora em hora, e a cada 6 horas após sete dias em "Etiqueta criada". Quando a Kuehne+Nagel não responde e o Peek acompanha apenas por serviços de rastreamento, consulta de hora em hora, a cada 3 horas após um dia sem movimento e até a cada 15 minutos no dia de saída para entrega. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega.
+Enquanto você mantém o envio aberto no Peek, ou no dia da entrega com notificações ativadas, o Peek consulta até a cada 10 minutos; no dia em que a Kuehne+Nagel mostra `In delivery` ou chegada (`Arrival`) do caminhão no endereço de destino, a cada 2 minutos a partir das 6h no relógio da leitura mais recente, enquanto o rastreador próprio responder. Nos demais casos, consulta de hora em hora. No dia da entrega, após algumas horas sem novidades, o Peek verifica com menos frequência. Após 12 horas apenas em "Etiqueta criada" ou "Recebida pela transportadora", ou dois dias sem novidades, consulta de hora em hora, e a cada 6 horas após sete dias em "Etiqueta criada". Quando a Kuehne+Nagel não responde e o Peek acompanha apenas por serviços de rastreamento, consulta de hora em hora, a cada 3 horas após um dia sem movimento e até a cada 15 minutos no dia de saída para entrega. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega.
 
 Quando a leitura mais recente tem quatro dias e o envio segue em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito", o Peek sinaliza a data dessa leitura, como "Sem atualizações desde seg 12 out". Depois de "Etiqueta criada", a página também informa "É comum uma encomenda ficar sem atualizações em voos longos, na alfândega ou no fim de semana." Após três semanas sem novas leituras, mostra "Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, fale com o vendedor."
 

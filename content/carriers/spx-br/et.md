@@ -3,7 +3,7 @@ title: SPX Express Brasiilia jälgimine: Shopee ja staatused
 description: Jälgi SPX Express (Shopee Xpress) pakki Brasiilias: BR-numbrid, portugalikeelsed staatused, 3 tarnekatset, Agência Shopee ja raha tagastamine.
 slug: spx-express-brazil-paki-jalgimine
 published: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-25
 ---
 
 SPX Express (Shopee Xpress) on Shopee enda logistikavõrgustik Brasiilias, mis toimetab Entrega Padrão tellimused sinu ukseni (kuni 3 katset) või Agência Shopee kättesaamispunkti (hoitakse 7 tööpäeva). Jälgi oma `BR`-jälgimisnumbrit Shopee rakenduses („Eu“ > „Minhas Compras“ > „Status de Envio“), aadressil spx.com.br või kleepides selle ülalolevasse kasti.
@@ -103,7 +103,7 @@ Peek loeb sama jälgimist mida spx.com.br ning näitab staatust, SPX-i enda ridu
 
 Kuni SPX numbrit veel ei tunne, näitab Peek „Waiting for SPX Express Brazil“ ja jätkab kontrollimist. Kui SPX ei tunne seda ka kaks päeva hiljem ja ükski teine teenus pole sellele vastanud, annab Peek sellest teada ja lisab, et välismaalt saadetud pakk võib ilmuda alles mõne päeva pärast. Peeki kontol kontrollitakse numbrit seejärel uuesti ainult 3 ja 7 päeva pärast lisamist ning pärast 14 päeva enam mitte, kui just pakki ei värskendata või selle linki ei avata. Kui pakk on endiselt teel ja möödub 4 päeva ilma uue skaneeringuta, näitab Peek „Get help from SPX Express Brazil“, mis avab Shopee klienditeeninduse lahtiolekuaegade lehe.
 
-Kuni hoiad pakki lahti või selle tarnepäeval sisselülitatud teavitustega, kontrollib Peek kuni iga 10 minuti järel või iga 2 minuti järel alates kella 6:00 kohaliku aja järgi päeval, mil SPX skaneerib paki kohaletoimetamisele, seni kuni SPX-i enda jälgimine vastab; muul ajal kord tunnis. Ainult jälgimisteenuste kaudu kord tunnis, pärast vaikset päeva iga 3 tunni järel ja sel päeval kuni iga 15 minuti järel, kuni hoiad seda lahti või teavitused on sisse lülitatud. Pärast kaht uudisteta päeva (12 tundi, kuni pakk näitab veel „Label created“ või „Received by carrier“) kontrollib Peek kord tunnis, ja iga 6 tunni järel pärast seitset uudisteta päeva staatuses „Label created“. Kui paki teavitused on välja lülitatud ja keegi pole viimase tunni jooksul Peeki ega paki linki avanud, kontrollib Peek seda iga 6 tunni järel, ka siis, kui pakk on juba kulleri käes. See saab sind teavitada valikutega „Every scan“, „Important steps“ või „Delivery only“. See ei saa sinu eest SPX-i ega Shopeega ühendust võtta.
+Kuni hoiad pakki lahti või selle tarnepäeval sisselülitatud teavitustega, kontrollib Peek kuni iga 10 minuti järel või iga 2 minuti järel alates kella 6:00 kohaliku aja järgi päeval, mil SPX skaneerib paki kohaletoimetamisele, seni kuni SPX-i enda jälgimine vastab; muul ajal kord tunnis. Tarnepäeval kontrollib Peek pärast mõnda uudisteta tundi harvemini. Ainult jälgimisteenuste kaudu kord tunnis, pärast vaikset päeva iga 3 tunni järel ja sel päeval kuni iga 15 minuti järel, kuni hoiad seda lahti või teavitused on sisse lülitatud. Pärast kaht uudisteta päeva (12 tundi, kuni pakk näitab veel „Label created“ või „Received by carrier“) kontrollib Peek kord tunnis, ja iga 6 tunni järel pärast seitset uudisteta päeva staatuses „Label created“. Kui paki teavitused on välja lülitatud ja keegi pole viimase tunni jooksul Peeki ega paki linki avanud, kontrollib Peek seda iga 6 tunni järel, ka siis, kui pakk on juba kulleri käes. See saab sind teavitada valikutega „Every scan“, „Important steps“ või „Delivery only“. See ei saa sinu eest SPX-i ega Shopeega ühendust võtta.
 
 ## Küsimused SPX Express Brazili jälgimise kohta
 

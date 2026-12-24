@@ -3,7 +3,7 @@ title: Andreani Sendungsverfolgung: Nummern & Status Argentinien
 description: Andreani-Paket in Argentinien verfolgen: 15-stellige Nummern, spanische Statuszeilen auf Deutsch erklärt und was du tun kannst, wenn nichts passiert.
 slug: andreani-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Andreani ist ein Paketdienst in Argentinien. Im Katalog von Peek steht er für Argentinien und Brasilien, auch unter den Namen Correo Andreani und Grupo Logístico Andreani. Wenn du online eingekauft hast, verschickt der Shop vielleicht mit Andreani: Die Sendungsnummer steht in der Versandmail oder auf deiner Bestellseite. Füge die Nummer oder einen andreani.com-Tracking-Link oben ein. Das eigene Tracking von Andreani liegt auf andreani.com; Peek liest es direkt aus, und diese Seite erklärt jeden Schritt auf Deutsch.
@@ -61,7 +61,7 @@ Peek konnte die Website von Andreani nicht auslesen; deshalb nennt diese Seite k
 
 **Nur `Pendiente de ingreso`.** Der Absender hat die Sendung angelegt, das Paket aber noch nicht an Andreani übergeben. Peek zeigt „Etikett erstellt“. Frag beim Shop, ob deine Bestellung schon verschickt wurde.
 
-**Gar kein Ergebnis.** Vielleicht kennt Andreanis Tracking die Nummer noch nicht. Unter Andreani abgelegt, zeigt das Paket „Warten auf Andreani“, und Peek fragt weiter nach. Kennt Andreani die Nummer nach zwei Tagen noch immer nicht, bittet Peek dich, sie zu prüfen, einen anderen Paketdienst zu wählen oder das Paket zu löschen: Prüfe sie beim Shop. Siehe [warum sich die Sendungsverfolgung nicht aktualisiert](guide:tracking-not-updating).
+**Gar kein Ergebnis.** Vielleicht kennt Andreanis Tracking die Nummer noch nicht. Unter Andreani abgelegt, zeigt das Paket „Warten auf Andreani“, und Peek fragt weiter nach. Kennt Andreani die Nummer nach zwei Tagen noch immer nicht, weist Peek darauf hin und ergänzt, dass es bei einem Paket aus dem Ausland Tage dauern kann, bis es auftaucht. Prüfe die Nummer beim Shop. Siehe [warum sich die Sendungsverfolgung nicht aktualisiert](guide:tracking-not-updating).
 
 **Tagelang still.** Ist die neueste Zeile vier Tage oder älter und das Paket steht noch auf „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“, markiert Peek es mit dem Tag dieser Zeile: „Keine Aktualisierung seit …“. Über ein Wochenende bleiben Pakete oft still. Ändert sich nichts, frag beim Shop nach.
 
@@ -83,7 +83,7 @@ Bei einer Online-Bestellung wende dich zuerst an den Shop: Er hat die Lieferung 
 
 An einer 15-stelligen Nummer allein erkennt [Peek](/) Andreani nicht. Füge sie trotzdem ein: Peek unterstützt mehr als 5.500 Paketdienste.
 
-**Eine Nummer beginnend mit `36000`, `31000` oder `30000`.** Peek fragt gleichzeitig bei Andreani und BRT nach (Tracking-Dienste nur, wenn keiner der beiden die Nummer kennt) und zeigt dabei „Tracking-Dienste werden geprüft…“. Hat Andreani das Paket, nennt die Zeile unter der Nummer Andreani mit „hat dieses Paket“, und Peek ordnet es dort ein. Falls noch nicht, steht dort „noch nicht gefunden · Peek prüft weiter“. Füge das Paket trotzdem hinzu: Es zeigt „Wahrscheinlich Andreani“ und „Warten auf den ersten Scan von Andreani“, und Peek fragt nach den ersten Stunden alle 6 Stunden weiter bei Andreani nach, wenn das Paket in der iPhone- oder Android-App oder in deinem Konto liegt. Bei einer Abfrage ohne Konto prüft Peek während der ersten 6 Stunden, danach beim Öffnen des Links (höchstens alle 6 Stunden, nach den ersten zwei Tagen höchstens täglich) und bei aktivierten Benachrichtigungen täglich bis 30 Tage nach der Abfrage. Nach einer Woche ohne Ergebnis bittet es dich, die Nummer beim Absender zu prüfen oder einen anderen Paketdienst zu wählen.
+**Eine Nummer beginnend mit `36000`, `31000` oder `30000`.** Peek fragt gleichzeitig bei Andreani und BRT nach (Tracking-Dienste nur, wenn keiner der beiden die Nummer kennt) und zeigt dabei „Tracking-Dienste werden geprüft…“. Hat Andreani das Paket, nennt die Zeile unter der Nummer Andreani mit „hat dieses Paket“, und Peek ordnet es dort ein. Falls noch nicht, steht dort „noch nicht gefunden · Peek prüft weiter“. Füge das Paket trotzdem hinzu: Die Paketseite fragt „Weißt du, wer es liefert?“, mit Andreani an erster Stelle, und Peek fragt nach den ersten Stunden alle 6 Stunden weiter bei Andreani nach, wenn das Paket in der iPhone- oder Android-App oder in deinem Konto liegt. Bei einer Abfrage ohne Konto prüft Peek während der ersten 6 Stunden, danach beim Öffnen des Links (höchstens alle 6 Stunden, nach den ersten zwei Tagen höchstens täglich) und bei aktivierten Benachrichtigungen täglich bis 30 Tage nach der Abfrage. Nach einer Woche ohne Ergebnis bittet es dich, die Nummer beim Absender zu prüfen.
 
 **Ein andreani.com-Link.** Füge den Tracking-Link mit `/envio/` ein. Peek nennt Andreani sofort („Erkannter Paketdienst“) und verfolgt die Nummer aus dem Link – auch Referenzen mit Buchstaben.
 

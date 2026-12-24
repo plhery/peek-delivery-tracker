@@ -3,7 +3,7 @@ title: NACEX izsekošana: numurs, statusi un kontakti
 description: Izsekojiet NACEX sūtījumu Spānijā, Portugālē vai Andorā: biroja/pavadzīmes formāts, spāņu statusi, NACEX.shop punkti, termiņi un 900 100 000.
 slug: nacex-sutijuma-sekosana
 published: 2026-12-04
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Izsekojiet NACEX sūtījumu Spānijā, Portugālē, Andorā un Nīderlandē, ievadot tā sūtījuma numuru (4 ciparu franšīzes birojs, slīpsvītra un 8 ciparu pavadzīme) vietnē [nacex.es](https://www.nacex.es/) vai augstāk esošajā laukā. 1995. gadā dibinātais un Logista grupā ietilpstošais NACEX pārvalda vairāk nekā 4 000 NACEX.shop punktu un pakomātu un nevar meklēt pēc pasūtījuma numura vai pasta indeksa; klientu atbalstam Spānijā zvaniet 900 100 000 vai rakstiet uz atencion.cliente@nacex.com.
@@ -88,7 +88,7 @@ NACEX vietnes norāda šādus kontaktus bez darba laika tālrunim, e-pastam vai 
 
 [Peek](/) atpazīst NACEX numuru pēc tā formas: tieši četri cipari, slīpsvītra un astoņi cipari. Darbojas arī nacex.es izsekošanas saite (ar `intcli=`) vai viss nosūtīšanas e-pasts.
 
-Kamēr turat sūtījumu atvērtu vai tā piegādes dienā ar ieslēgtiem paziņojumiem, Peek pārbauda līdz pat ik pēc 10 minūtēm vai ik pēc 2 minūtēm no plkst. 6:00 UTC dienā, kad NACEX noskenē sūtījumu kā nodotu piegādei, kamēr atbild paša NACEX izsekošanas sistēma (tikai caur izsekošanas servisiem — reizi stundā, ik pēc 3 stundām pēc klusas dienas un līdz pat ik pēc 15 minūtēm tajā dienā); citādi — reizi stundā. Tas var Jums paziņot par katru skenējumu, svarīgiem soļiem vai tikai piegādes dienā. Pēc divām dienām bez ziņām (12 stundām, kamēr sūtījums joprojām rāda „Label created“ vai „Received by carrier“) Peek pārbauda reizi stundā, un ik pēc 6 stundām pēc septiņām dienām bez jaunumiem pie „Label created“. Kad pakas paziņojumi ir izslēgti un pēdējās stundas laikā neviens nav atvēris Peek vai pakas saiti, Peek to pārbauda ik pēc 6 stundām, arī tad, kad paka jau ir nodota piegādei. Tas rāda statusu un vēsturi, kā arī kartē vietu, kur sūtījums tika noskenēts. NACEX izsekošana norāda laiku tikai piegādei; pārējiem soļiem redzat tikai datumu. Tas nevar paātrināt sūtījumu vai sazināties ar NACEX Jūsu vietā.
+Kamēr turat sūtījumu atvērtu vai tā piegādes dienā ar ieslēgtiem paziņojumiem, Peek pārbauda līdz pat ik pēc 10 minūtēm vai ik pēc 2 minūtēm no plkst. 6:00 UTC dienā, kad NACEX noskenē sūtījumu kā nodotu piegādei, kamēr atbild paša NACEX izsekošanas sistēma (tikai caur izsekošanas servisiem — reizi stundā, ik pēc 3 stundām pēc klusas dienas un līdz pat ik pēc 15 minūtēm tajā dienā); citādi — reizi stundā. Piegādes dienā Peek pēc dažām stundām bez jaunumiem pārbauda retāk. Tas var Jums paziņot par katru skenējumu, svarīgiem soļiem vai tikai piegādes dienā. Pēc divām dienām bez ziņām (12 stundām, kamēr sūtījums joprojām rāda „Label created“ vai „Received by carrier“) Peek pārbauda reizi stundā, un ik pēc 6 stundām pēc septiņām dienām bez jaunumiem pie „Label created“. Kad pakas paziņojumi ir izslēgti un pēdējās stundas laikā neviens nav atvēris Peek vai pakas saiti, Peek to pārbauda ik pēc 6 stundām, arī tad, kad paka jau ir nodota piegādei. Tas rāda statusu un vēsturi, kā arī kartē vietu, kur sūtījums tika noskenēts. NACEX izsekošana norāda laiku tikai piegādei; pārējiem soļiem redzat tikai datumu. Tas nevar paātrināt sūtījumu vai sazināties ar NACEX Jūsu vietā.
 
 ## Jautājumi par NACEX izsekošanu
 

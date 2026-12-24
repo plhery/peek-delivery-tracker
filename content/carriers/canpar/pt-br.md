@@ -3,7 +3,7 @@ title: Rastreamento Canpar Canadá: códigos, status e SMARTSpot
 description: Rastreie encomendas Canpar Express no Canadá: onde achar o código de 22 caracteres, status explicados, retirada SMARTSpot, entregas não realizadas e telefone.
 slug: canpar-tracking
 published: 2026-11-26
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 A Canpar Express é uma transportadora canadense de encomendas pertencente à TFI International que entrega em todo o Canadá. Acompanhe um pacote usando o código de barras em [canpar.com](https://www.canpar.com/en/tracking/track.htm) ou colando-o na caixa acima. A loja fornece esse número no e-mail de envio ou na página do pedido, e ele também vem impresso na etiqueta do pacote.
@@ -90,7 +90,7 @@ O Peek mostra o status nas palavras em inglês da Canpar e o dia estimado de ent
 
 Os horários da Canpar não trazem fuso horário: o Peek interpreta cada leitura no relógio do local da leitura e lista o histórico da própria Canpar, exibido em um mapa.
 
-Enquanto você mantém a encomenda aberta no Peek, ou no dia da entrega com notificações ativadas, o Peek verifica até a cada 10 minutos, e até a cada 2 minutos a partir das 6h (horário local) no dia em que a Canpar registra `Out for Delivery-Almost There!` enquanto o rastreador próprio responder (só via serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos nesse dia). Após dois dias sem novidades (12 horas em "Etiqueta criada" ou "Recebida pela transportadora"), consulta de hora em hora, e a cada 6 horas depois de sete dias em "Etiqueta criada". Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega.
+Enquanto você mantém a encomenda aberta no Peek, ou no dia da entrega com notificações ativadas, o Peek verifica até a cada 10 minutos, e até a cada 2 minutos a partir das 6h (horário local) no dia em que a Canpar registra `Out for Delivery-Almost There!` enquanto o rastreador próprio responder (só via serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos nesse dia). No dia da entrega, após algumas horas sem novidades, o Peek verifica com menos frequência. Após dois dias sem novidades (12 horas em "Etiqueta criada" ou "Recebida pela transportadora"), consulta de hora em hora, e a cada 6 horas depois de sete dias em "Etiqueta criada". Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega.
 
 Quando a leitura mais recente tem quatro dias e o pacote segue em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito", o Peek sinaliza a data dessa leitura, como "Sem atualizações desde seg 12 out". A página do pacote então exibe "É comum uma encomenda ficar sem atualizações em voos longos, na alfândega ou no fim de semana.", com o link "Pedir ajuda a Canpar" para a página Contact Us da Canpar. Após três semanas sem novas leituras, mostra "Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, fale com o vendedor."
 

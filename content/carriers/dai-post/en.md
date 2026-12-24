@@ -3,7 +3,7 @@ title: DAI Post tracking: numbers, statuses and delivery help
 description: Track a DAI Post (Parcel Right) parcel in Australia, New Zealand or Singapore: its numbers, what each status means, authority to leave, pickup and contacts.
 slug: dai-post-tracking
 published: 2026-11-03
-updated: 2026-12-22
+updated: 2026-12-25
 ---
 
 DAI Post is an Australian delivery company for online shops, started in Melbourne in 2000. It brings parcels from the US, the UK, Europe and Asia to buyers in Australia, New Zealand and Singapore. Its own final-mile delivery is called Parcel Right. Track a parcel on DAI Post's [tracking page](https://daipost.com/track), or paste the number in the box above. The number is in the shop's order confirmation. Can't find it? Ask the shop.
@@ -92,7 +92,7 @@ Neither page lists a phone number or opening hours: a notice on both asks you to
 [Peek](/) follows a DAI Post parcel with the number alone: no account or postcode.
 
 - **An `NZC` number (`NZC482910375`, invented).** If Peek names New Zealand Couriers instead, tap "Change" and pick DAI Post. Until DAI Post lists a first scan on a parcel filed under DAI Post, Peek shows "Waiting for DAI Post"; after two days with the number still unknown, it says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link.
-- **A 20-digit number starting `0039358094` with a valid check digit (`00393580944829103754`, invented).** Peek asks DAI Post together with [Swiss Post Cargo](carrier:swiss-post-cargo) and [DSV](carrier:dsv) (and [NZ Post](carrier:nz-post) when you look it up from New Zealand). If DAI Post has it, Peek names DAI Post (winning automatically if another carrier answers too). While none lists it yet, Peek shows "Probably DAI Post" and "Waiting for DAI Post’s first scan", keeps its regular pace for 30 days on a parcel in a Peek account, and after a week says "DAI Post still doesn’t list it after a week. Check the number with the sender, or choose another carrier."
+- **A 20-digit number starting `0039358094` with a valid check digit (`00393580944829103754`, invented).** Peek asks DAI Post together with [Swiss Post Cargo](carrier:swiss-post-cargo) and [DSV](carrier:dsv) (and [NZ Post](carrier:nz-post) when you look it up from New Zealand). If DAI Post has it, Peek names DAI Post (winning automatically if another carrier answers too). While none lists it yet, the parcel's page asks "Do you know who delivers it?", with DAI Post first. Peek keeps its regular pace for 30 days on a parcel in a Peek account, and after a week the page adds "Still not found after a week: check the number with the sender."
 - **Any other number (`KPR48291037561`, invented).** Typed in the box on this page, Peek asks DAI Post first, unless the number has another carrier's own format, which Peek names at once; anywhere else on Peek, Peek doesn't ask DAI Post automatically on a bare number unless a tracking service names it. To file it under DAI Post yourself, tap "Change" while adding or "Change carrier" on a parcel you've already added (searching `DAI Post` or `Parcel Right` finds it too).
 - **A link.** Paste a tracking link from `daipost.com`, `parcelright.com.au` or `parcelrig.ht` that carries the number: Peek takes the number and names DAI Post straight away.
 

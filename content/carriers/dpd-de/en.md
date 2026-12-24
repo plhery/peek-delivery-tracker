@@ -3,7 +3,7 @@ title: DPD tracking in Germany: what statuses mean and what to do
 description: Track a DPD parcel in Germany: where the 14-digit number is, what DPD's English statuses mean, delivery windows, Pickup parcelshops and who to contact.
 slug: dpd-tracking-germany
 published: 2026-10-11
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 DPD in Germany is DPD Deutschland GmbH, a parcel carrier in the Geopost network, with more than 12,000 Pickup points. Track a parcel on DPD's tracking page with its 14-digit parcel number, adding your postcode for the details, or paste the number in the box above. It's in the shop's shipping confirmation and in DPD's email or SMS.
@@ -79,9 +79,9 @@ As listed on DPD Germany's pages on 18 December 2026:
 
 ## Tracking a DPD Germany parcel with Peek
 
-[Peek](/) takes DPD's 14-digit number (with or without its check character) and asks the likely carriers. You see "DPD Germany has this parcel" only while DPD places the parcel in Germany. A 14-digit number starting `0101`–`0199` (with or without check character) is in DPD Germany's own range: Peek asks DPD Germany first, with the other likely carriers. While no carrier or tracking service lists it yet, Peek shows "Probably DPD Germany" and "Waiting for DPD Germany’s first scan", keeps its regular pace for 30 days on a parcel in a Peek account, and after a week the parcel's page says "DPD Germany still doesn’t list it after a week. Check the number with the sender, or choose another carrier."
+[Peek](/) takes DPD's 14-digit number (with or without its check character) and asks the likely carriers. You see "DPD Germany has this parcel" only while DPD places the parcel in Germany. A 14-digit number starting `0101`–`0199` (with or without check character) is in DPD Germany's own range: Peek asks DPD Germany first, with the other likely carriers. While no carrier or tracking service lists it yet, the parcel's page asks "Do you know who delivers it?", with DPD first. Peek keeps its regular pace for 30 days on a parcel in a Peek account, and after a week the page adds "Still not found after a week: check the number with the sender."
 
-A 25-character `MPS`, `EXP` or `B2C` shipment ID asks DPD Germany alone; while nothing lists it, Peek shows the same "Probably DPD Germany" notes. 14-digit numbers starting `10` (without the check character) go to [DPD France](carrier:dpd-fr), [BRT](carrier:brt) and, from Spain, Portugal or an unknown country, [SEUR](carrier:seur); Peek doesn't ask DPD Germany about them by the number alone, so pick DPD Germany via "Change" (or "Change carrier" once added) or type the number in the box on this page; for 14-digit numbers starting `1550` or `1597`, Peek asks [DPD UK](carrier:dpd-uk) first and DPD Germany too.
+A 25-character `MPS`, `EXP` or `B2C` shipment ID asks DPD Germany alone; while nothing lists it, the page asks the same question, with DPD first. 14-digit numbers starting `10` (without the check character) go to [DPD France](carrier:dpd-fr), [BRT](carrier:brt) and, from Spain, Portugal or an unknown country, [SEUR](carrier:seur); Peek doesn't ask DPD Germany about them by the number alone, so pick DPD Germany via "Change" (or "Change carrier" once added) or type the number in the box on this page; for 14-digit numbers starting `1550` or `1597`, Peek asks [DPD UK](carrier:dpd-uk) first and DPD Germany too.
 
 Peek can track 14 digits (with or without a valid check character) or a 25-character `MPS`, `EXP` or `B2C` shipment ID at DPD Germany; for any other number it says "DPD Germany doesn’t issue numbers like this one". Tracking links that carry the number from tracking.dpd.de, my.dpd.de and German dpd.com or dpdgroup.com pages work too. While DPD Germany's own tracker answers, "Open the DPD Germany website" opens the parcel on tracking.dpd.de, or on the DPD link you added it from.
 

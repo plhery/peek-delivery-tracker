@@ -3,7 +3,7 @@ title: Suivi OnTrac : numéros, statuts et livraisons manquées
 description: Suis un colis OnTrac ou LaserShip aux États-Unis : formats de numéros C, D, LX et 1LS, sens des statuts, absences, retards et assistance Wink.
 slug: suivi-ontrac
 published: 2026-11-21
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 OnTrac est un transporteur américain du dernier kilomètre qui livre les commandes e-commerce pour les grandes enseignes et marques dans `35` États américains et à Washington, D.C. (`70 %` de la population des États-Unis), et qui regroupe LaserShip depuis leur fusion en 2021. Tu peux suivre un colis sur [ontrac.com/tracking](https://www.ontrac.com/tracking/) avec ton numéro de suivi, ou le coller directement dans le champ ci-dessus.
@@ -78,7 +78,7 @@ Pour éviter les faux messages imitant une alerte de livraison, consulte [reconn
 
 Peek interroge directement le service JSON d'OnTrac et affiche l'état, chaque scan avec sa ville et son État sur la carte (jusqu'aux 100 plus récents), la date de livraison prévue, l'heure de livraison, le poids et les dimensions. Lorsqu'OnTrac fournit un décalage horaire, l'heure est convertie dans le fuseau de ton appareil (« Heures dans ton fuseau horaire : … ») ; sinon, Peek la lit sur l'heure de l'État de l'étape et la convertit de même. `Order has been transferred to another carrier` reste « En transit » dans Peek, sans suivi ultérieur puisque OnTrac ne nomme pas le transporteur relais.
 
-Tant que tu gardes le colis ouvert ou le jour de livraison avec notifications actives, Peek vérifie jusqu'à toutes les 10 minutes, et jusqu'à toutes les 2 minutes dès `06:00` heure locale le jour du scan `Out for Delivery` tant que le service d'OnTrac répond (via les services de suivi seuls, comme 17TRACK, toutes les heures, toutes les 3 heures après un jour calme et jusqu'à toutes les 15 minutes ce jour-là) ; sinon, et après 12 h sur « Étiquette créée » / « Pris en charge » ou deux jours sans nouveauté, toutes les heures, et toutes les 6 heures après sept jours sans nouvelle sur « Étiquette créée ». Alertes au choix : « Chaque scan », « Étapes importantes » ou « Livraison seulement ». Lorsque les notifications du colis sont désactivées et que personne n'a ouvert Peek ni son lien depuis une heure, Peek le vérifie toutes les 6 heures, même en cours de livraison. Peek ne peut contacter ni OnTrac ni le marchand pour toi.
+Tant que tu gardes le colis ouvert ou le jour de livraison avec notifications actives, Peek vérifie jusqu'à toutes les 10 minutes, et jusqu'à toutes les 2 minutes dès `06:00` heure locale le jour du scan `Out for Delivery` tant que le service d'OnTrac répond (via les services de suivi seuls, comme 17TRACK, toutes les heures, toutes les 3 heures après un jour calme et jusqu'à toutes les 15 minutes ce jour-là) ; sinon, et après 12 h sur « Étiquette créée » / « Pris en charge » ou deux jours sans nouveauté, toutes les heures, et toutes les 6 heures après sept jours sans nouvelle sur « Étiquette créée ». Le jour de la livraison, après quelques heures sans nouvelles, Peek vérifie moins souvent. Alertes au choix : « Chaque scan », « Étapes importantes » ou « Livraison seulement ». Lorsque les notifications du colis sont désactivées et que personne n'a ouvert Peek ni son lien depuis une heure, Peek le vérifie toutes les 6 heures, même en cours de livraison. Peek ne peut contacter ni OnTrac ni le marchand pour toi.
 
 ## Questions fréquentes sur le suivi OnTrac
 

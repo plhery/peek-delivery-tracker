@@ -3,7 +3,7 @@ title: 4PX sporing: numre, statuser og hvem du kontakter
 description: Spor en 4PX-pakke fra Kina: hvordan et 4PX-nummer ser ut, hva hver status betyr, hvem som leverer siste strekning og hvem du spør når sporing stopper.
 slug: 4px-sporing
 published: 2026-12-02
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 4PX (递四方速递, 4PX Express Co., Ltd.) er et grenseoverskridende logistikkselskap med base i Shenzhen, Kina, som sender pakker til utlandet for nettbutikker og overlater dem til en transportør i landet ditt for den siste strekningen. Spor nummeret på 4PX' egen side, [track.4px.com](https://track.4px.com/), eller i feltet ovenfor. Nummeret kommer fra butikken eller markedsplassen du handlet hos, i fraktopplysningene for bestillingen din.
@@ -76,7 +76,7 @@ Lest 11. oktober 2026 oppgir 4PX' sporingsside én kontakt for alle under Help, 
 
 Peek leser 4PX på engelsk og viser statusen, historikken med stedet for hver skanning på et kart, leveringstidspunkt, destinasjonsland og den lokale transportøren med nummeret sitt, når den transportøren står på Peeks liste (for eksempel USPS). Pakken kan da følges der så snart den viser nyere fremgang. 4PX oppgir ingen forventet leveringsdato eller vekt.
 
-Skanningstider leses i 4PX' tidssoner, og en skanning uten tidssone etter stedets lokale klokke, og vises i enhetens tidssone. Mens du har pakken åpen, eller på leveringsdagen med varsler på, sjekker Peek opptil hvert 10. minutt, og opptil annethvert minutt fra kl. 6:00 lokal tid den dagen pakken går ut til levering, så lenge 4PX' egen sporing svarer; ellers hver time. Via sporingstjenester er det hver time, hver 3. time etter en stille dag og opptil hvert 15. minutt på leveringsdagen under samme vilkår. Når en annen transportør tar over leveringen, følger Peek deretter den leverende transportørens takt. Den kan varsle om hver skanning, bare viktige trinn eller «Delivery only». Etter to dager uten nytt (12 timer mens pakken fortsatt viser «Label created» eller «Received by carrier») sjekker Peek hver time, og hver 6. time etter sju dager uten nytt på «Label created». Når varslene for pakken er av og ingen har åpnet Peek eller pakkens lenke den siste timen, sjekker Peek den hver 6. time, også når den er ute til levering. Den kan ikke kontakte 4PX eller butikken for deg.
+Skanningstider leses i 4PX' tidssoner, og en skanning uten tidssone etter stedets lokale klokke, og vises i enhetens tidssone. Mens du har pakken åpen, eller på leveringsdagen med varsler på, sjekker Peek opptil hvert 10. minutt, og opptil annethvert minutt fra kl. 6:00 lokal tid den dagen pakken går ut til levering, så lenge 4PX' egen sporing svarer; ellers hver time. Via sporingstjenester er det hver time, hver 3. time etter en stille dag og opptil hvert 15. minutt på leveringsdagen under samme vilkår. På leveringsdagen sjekker Peek sjeldnere etter noen timer uten nytt. Når en annen transportør tar over leveringen, følger Peek deretter den leverende transportørens takt. Den kan varsle om hver skanning, bare viktige trinn eller «Delivery only». Etter to dager uten nytt (12 timer mens pakken fortsatt viser «Label created» eller «Received by carrier») sjekker Peek hver time, og hver 6. time etter sju dager uten nytt på «Label created». Når varslene for pakken er av og ingen har åpnet Peek eller pakkens lenke den siste timen, sjekker Peek den hver 6. time, også når den er ute til levering. Den kan ikke kontakte 4PX eller butikken for deg.
 
 ## Spørsmål om 4PX sporing
 

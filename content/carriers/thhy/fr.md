@@ -3,7 +3,7 @@ title: Suivi Tianhui Hengyuan (THHY) : numéros AT et scans
 description: Suivi d’un colis Tianhui Hengyuan (天汇恒源, THHY) depuis la Chine : format AT…TH, lignes réelles ou scriptées, remise éventuelle et qui contacter.
 slug: suivi-tianhui-hengyuan
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Tianhui Hengyuan (天汇恒源, aussi écrit THHY ou TH) est un transitaire chinois. Si un vendeur en Chine a expédié ta commande par son intermédiaire, ton numéro se compose de `AT`, dix chiffres et `TH`, ou de `TH`, onze chiffres et `CN` : colle-le dans la case ci-dessus. Peek ne connaît aucun site web officiel pour cette société, et son outil de suivi tourne sur une adresse serveur nue. Lis ce suivi avec prudence : après les premières lignes propres à Tianhui Hengyuan, les suivantes sont générées selon un scénario et ne montrent pas où se trouve ton colis.
@@ -66,7 +66,7 @@ Peek n’a trouvé aucun délai de livraison publié par Tianhui Hengyuan, ni au
 
 **Le suivi du transitaire est plus avancé que Peek.** Peek retient ces lignes : ce sont les lignes scénarisées (ci-dessus) ou des lignes écrites à l’avance par rapport à l’heure qu’elles affichent (ci-dessous). Fie-toi au délai annoncé par la boutique et contacte le vendeur une fois ce délai dépassé.
 
-**Rien trouvé.** Pour un numéro qu’il ne connaît pas, le suivi de Tianhui Hengyuan renvoie un résultat portant ton numéro sous `参考号` (référence) avec tous les autres champs vides. Peek affiche alors « En attente de Tianhui Hengyuan », puis, deux jours après que le suivi a dit ne pas connaître le numéro et si rien d’autre ne répond pour lui, te demande de le vérifier, de choisir un autre transporteur ou de supprimer le colis. Compare donc chaque caractère avec le message du vendeur.
+**Rien trouvé.** Pour un numéro qu’il ne connaît pas, le suivi de Tianhui Hengyuan renvoie un résultat portant ton numéro sous `参考号` (référence) avec tous les autres champs vides. Peek affiche alors « En attente de Tianhui Hengyuan », puis, deux jours après que le suivi a dit ne pas connaître le numéro et si rien d’autre ne répond pour lui, l’indique et précise qu’un colis venu de l’étranger peut mettre plusieurs jours à apparaître. Compare chaque caractère du numéro avec le message du vendeur.
 
 **Livré, mais rien reçu.** Un vrai scan de livraison vient du transporteur final, pas des lignes propres à Tianhui Hengyuan : contacte d’abord ce transporteur, puis avertis le vendeur. Voir [colis indiqué livré mais non reçu](guide:delivered-not-received).
 

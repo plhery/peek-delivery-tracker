@@ -3,7 +3,7 @@ title: UPS tracking: numbers, statuses and missed deliveries
 description: Track a UPS parcel: 1Z, 18-digit and Mail Innovations numbers, Exception and other UPS scans, Access Points, customs charges and your rights if it's lost.
 slug: ups-tracking
 published: 2026-10-13
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 UPS (United Parcel Service) tracking numbers usually start with `1Z`. Paste the number, or a `ups.com` tracking link, in the box above to follow the parcel; UPS's own tracking page is on `ups.com`.
@@ -72,7 +72,7 @@ Marked delivered but not there? UPS's page can show where the parcel was left (`
 
 ## Tracking UPS parcels with Peek
 
-[Peek](/) names UPS straight away for a `1Z` number (18 characters: `1Z` and 16 letters or digits) with a valid check digit. With a failing check digit, Peek doesn't name UPS: it asks UPS about the number only when you type it in the box on this page or a tracking service names UPS, and if you pick UPS via "Change" while adding or "Change carrier" on an added parcel, UPS rejects it as mistyped. For 18 digits starting with `80`, Peek asks UPS alone (showing "Probably UPS" while UPS doesn't list it yet). For 26 digits starting with `9261` and a valid check digit, Peek asks UPS first, and asks [USPS](carrier:usps) only if UPS and tracking services miss it. Tracking links from `ups.com` that carry the number work too.
+[Peek](/) names UPS straight away for a `1Z` number (18 characters: `1Z` and 16 letters or digits) with a valid check digit. With a failing check digit, Peek doesn't name UPS: it asks UPS about the number only when you type it in the box on this page or a tracking service names UPS, and if you pick UPS via "Change" while adding or "Change carrier" on an added parcel, UPS rejects it as mistyped. For 18 digits starting with `80`, Peek asks UPS alone (while UPS doesn't list it yet, the parcel's page asks "Do you know who delivers it?", with UPS first). For 26 digits starting with `9261` and a valid check digit, Peek asks UPS first, and asks [USPS](carrier:usps) only if UPS and tracking services miss it. Tracking links from `ups.com` that carry the number work too.
 
 Peek can track only `1Z` and 16 letters or digits, 18-digit numbers, or `9261` and 22 digits with a valid check digit at UPS; for any other number it says "UPS doesn’t issue numbers like this one".
 
@@ -86,7 +86,7 @@ When UPS hands a Ground Saver parcel to [USPS](carrier:usps) and names its numbe
 
 After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days at "Label created". Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or notifications are on. When notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery.
 
-**Waiting, quiet parcels and alerts.** Until UPS lists a first scan on a parcel filed under UPS, Peek shows "Waiting for UPS"; after two days with the number still unknown, it says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. An `80` number Peek only guesses is UPS's shows "Waiting for UPS’s first scan" instead, and after a week "UPS still doesn’t list it after a week. Check the number with the sender, or choose another carrier."
+**Waiting, quiet parcels and alerts.** Until UPS lists a first scan on a parcel filed under UPS, Peek shows "Waiting for UPS"; after two days with the number still unknown, it says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. An `80` number keeps the regular pace for 30 days instead, and after a week the parcel's page adds "Still not found after a week: check the number with the sender."
 
 After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to UPS yet." When the newest scan is four days old at "Label created", "Received by carrier" or "In transit", Peek flags the date ("No tracking update since …"). Past "Label created", Peek also shows "Parcels often go quiet on long flights, at customs or over a weekend." and "Get help from UPS" (linking to UPS's UK contact page), and after three quiet weeks "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." Peek can notify you of "Every scan", "Important steps" or "Delivery only".
 

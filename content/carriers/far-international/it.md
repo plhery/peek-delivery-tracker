@@ -3,7 +3,7 @@ title: Tracciamento FAR International: numeri, stati e contatti
 description: Segui un pacco FAR International (泛远国际) dalla Cina: formato FAR…YQ, significato degli stati, chi consegna, dogana UE e contatti ufficiali.
 slug: tracciamento-far-international
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-25
 ---
 
 FAR International (泛远国际, FAR International Logistics) è una società di logistica transfrontaliera con sede a Hangzhou, in Cina, fondata nel 2004. Negozi online e marketplace la usano per spedire all’estero: FAR ritira e controlla i pacchi in Cina, mentre i suoi partner gestiscono il trasporto internazionale, lo sdoganamento e la consegna tramite un corriere locale nel tuo paese. Puoi seguire il codice sulla [pagina Track and Trace di FAR](https://www.far800.com/en/logistics), in inglese, oppure incollandolo nel riquadro qui sopra. Il numero arriva dal negozio nei dettagli di spedizione dell’ordine.
@@ -94,7 +94,7 @@ Peek legge direttamente il tracciamento FAR: stato, ogni riga con luogo e ora, o
 
 Quando FAR restituisce un codice di ultimo miglio, Peek interroga il corriere corrispondente: le poste del paese da cui cerchi se è un codice postale (due lettere, nove cifre, due lettere), come [Correos](carrier:correos-spain) in Spagna, oppure l’unico corriere indicato dal formato. Non appena quel corriere registra una scansione almeno recente quanto l’ultima di FAR, Peek prosegue lì mantenendo la cronologia precedente e mostra chi consegna (ad esempio «Consegna con Correos»). In assenza di tale corriere, resta sul tracciamento FAR.
 
-Mentre tieni aperta la spedizione in Peek — oppure il giorno della consegna con le notifiche attive — Peek interroga direttamente FAR fino a ogni 10 minuti, e fino a ogni 2 minuti dalle 6:00 ora locale nel giorno in cui va in consegna finché risponde il tracker di FAR (tramite i soli servizi di tracciamento, ogni ora, ogni 3 ore dopo un giorno senza novità e fino a ogni 15 minuti quel giorno); altrimenti, e dopo due giorni senza novità (12 ore se resta su «Etichetta creata» o «Preso in carico»), controlla ogni ora, e ogni 6 ore dopo sette giorni senza novità su «Etichetta creata». Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Puoi impostare gli avvisi su «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Peek non può contattare FAR o il venditore al posto tuo.
+Mentre tieni aperta la spedizione in Peek — oppure il giorno della consegna con le notifiche attive — Peek interroga direttamente FAR fino a ogni 10 minuti, e fino a ogni 2 minuti dalle 6:00 ora locale nel giorno in cui va in consegna finché risponde il tracker di FAR (tramite i soli servizi di tracciamento, ogni ora, ogni 3 ore dopo un giorno senza novità e fino a ogni 15 minuti quel giorno); altrimenti, e dopo due giorni senza novità (12 ore se resta su «Etichetta creata» o «Preso in carico»), controlla ogni ora, e ogni 6 ore dopo sette giorni senza novità su «Etichetta creata». Nel giorno della consegna, dopo qualche ora senza novità, Peek controlla meno spesso. Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Puoi impostare gli avvisi su «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Peek non può contattare FAR o il venditore al posto tuo.
 
 ## Domande sul tracciamento FAR International
 

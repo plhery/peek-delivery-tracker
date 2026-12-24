@@ -3,7 +3,7 @@ title: Suivi Foxpost : statuts, casiers et contacts
 description: Suivre un colis Foxpost en Hongrie : numéro CLFOX, signification des statuts hongrois, retrait en casier, délais et contacts.
 slug: suivi-foxpost
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Foxpost est un service hongrois de livraison de colis qui livre dans ses casiers automatiques et à domicile partout en Hongrie ; depuis janvier 2026, il a aussi absorbé Packeta Hungary. Suis un colis sur [foxpost.hu](https://foxpost.hu/csomagkovetes/) ou colle son numéro dans le champ ci-dessus. Le numéro se trouve à la fin de l'e-mail que Foxpost envoie lors de la création du colis et commence le plus souvent par `CLFOX`.
@@ -74,7 +74,7 @@ Sur les pages de contact de Foxpost :
 
 ## Suivre un colis Foxpost avec Peek
 
-[Peek](/) identifie Foxpost immédiatement pour un numéro `CLFOX`. Pour un numéro de livraison à domicile commençant par `66639` (10 à 20 chiffres), Peek interroge Foxpost en premier, aux côtés d'autres transporteurs partageant cette longueur, et affiche Foxpost dès qu'il le connaît. Tant que Foxpost ne le connaît pas encore, Peek affiche « Probablement Foxpost » et continue de vérifier. Tu peux aussi choisir Foxpost via « Changer » ou coller un lien foxpost.hu contenant `code=` (depuis /csomagkovetes/ ou /en/parcel-tracking), qui identifie Foxpost quel que soit le numéro. Un numéro commençant par `Z` passe chez Packeta.
+[Peek](/) identifie Foxpost immédiatement pour un numéro `CLFOX`. Pour un numéro de livraison à domicile commençant par `66639` (10 à 20 chiffres), Peek interroge Foxpost en premier, aux côtés d'autres transporteurs partageant cette longueur, et affiche Foxpost dès qu'il le connaît. Tant que Foxpost ne le connaît pas encore, la page du colis demande « Sais-tu qui le livre ? », avec Foxpost en premier, et Peek continue de vérifier. Tu peux aussi choisir Foxpost via « Changer » ou coller un lien foxpost.hu contenant `code=` (depuis /csomagkovetes/ ou /en/parcel-tracking), qui identifie Foxpost quel que soit le numéro. Un numéro commençant par `Z` passe chez Packeta.
 
 Peek affiche l'historique propre à Foxpost en lisant ses heures à l'heure de Budapest. Certains scans restent en hongrois. Peek peut afficher l'expéditeur (en général le magasin) et le casier vers lequel se dirige ou où attend le colis, et te notifier à chaque changement de statut. Il n'y a ni date prévue ni poids, et le numéro de commande ainsi que les données de paiement sont omis.
 

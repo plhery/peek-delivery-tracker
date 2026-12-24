@@ -3,7 +3,7 @@ title: Urmărire Allegro One: One Box, One Punkt și One Kurier
 description: Urmărește un colet Allegro One (One Box, One Punkt, One Kurier): numere A0/AD0, semnificații statusuri, termen ridicare 2 zile, întârzieri și reclamații.
 slug: allegro-one-urmarire-colet
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 Allegro One este rețeaua de livrare Allegro din Polonia — lockerele Allegro One Box, punctele de ridicare Allegro One Punkt și livrarea la domiciliu Allegro One Kurier — operată în cadrul Allegro Delivery alături de DPD, DHL și ORLEN Paczka. Urmărește coletul tău `A0`, `AD0` sau `AD` în secțiunea „Moje przesyłki” de pe allegro.pl, în aplicația Allegro sau lipind numărul în caseta de mai sus; mai jos găsești semnificațiile statusurilor în engleză, termenele de ridicare de 2 zile și regulile de reclamație.
@@ -86,7 +86,7 @@ Allegro gestionează relațiile cu clienții pentru coletele Allegro Delivery, i
 
 Citește urmărirea Allegro în engleză, sau în polonă dacă folosești Peek în polonă, și afișează formulările așa cum sunt scrise, cu istoricul și timpul livrării. Allegro nu oferă localități, deci nu există nimic de plasat pe hartă, și nici denumirea punctului de ridicare, data estimată de livrare, greutatea sau expeditorul.
 
-Cât timp ai coletul deschis sau în ziua livrării cu notificările activate, verifică până la fiecare 10 minute, sau la fiecare 2 minute de la ora 6:00 ora locală în ziua în care Allegro One scanează coletul pentru livrare, cât timp propriul tracker Allegro One răspunde (doar prin servicii de urmărire, din oră în oră, la fiecare 3 ore după o zi fără noutăți și până la fiecare 15 minute în acea zi); altfel din oră în oră. Te poate notifica la fiecare scanare, doar la pașii importanți sau doar în ziua livrării. După două zile fără noutăți (12 ore cât timp coletul încă arată „Label created” sau „Received by carrier”), Peek verifică din oră în oră, iar după șapte zile fără noutăți la „Label created”, la fiecare 6 ore. Când notificările coletului sunt oprite și nimeni nu a deschis Peek sau linkul coletului în ultima oră, Peek îl verifică la fiecare 6 ore, chiar și când coletul este ieșit la livrare.
+Cât timp ai coletul deschis sau în ziua livrării cu notificările activate, verifică până la fiecare 10 minute, sau la fiecare 2 minute de la ora 6:00 ora locală în ziua în care Allegro One scanează coletul pentru livrare, cât timp propriul tracker Allegro One răspunde (doar prin servicii de urmărire, din oră în oră, la fiecare 3 ore după o zi fără noutăți și până la fiecare 15 minute în acea zi); altfel din oră în oră. În ziua livrării, după câteva ore fără noutăți, Peek verifică mai rar. Te poate notifica la fiecare scanare, doar la pașii importanți sau doar în ziua livrării. După două zile fără noutăți (12 ore cât timp coletul încă arată „Label created” sau „Received by carrier”), Peek verifică din oră în oră, iar după șapte zile fără noutăți la „Label created”, la fiecare 6 ore. Când notificările coletului sunt oprite și nimeni nu a deschis Peek sau linkul coletului în ultima oră, Peek îl verifică la fiecare 6 ore, chiar și când coletul este ieșit la livrare.
 
 ## Întrebări despre urmărirea Allegro One
 

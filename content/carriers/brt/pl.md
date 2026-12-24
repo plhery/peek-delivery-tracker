@@ -3,7 +3,7 @@ title: Śledzenie przesyłek BRT: paczka z Włoch, statusy i kontakt
 description: Jak śledzić paczkę BRT z Włoch: gdzie znaleźć BRTcode, co oznaczają angielskie statusy, przekazanie do DPD Polska, odbiór w punkcie i reklamacja.
 slug: brt-sledzenie
 published: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 BRT to włoska firma kurierska należąca – podobnie jak [DPD Polska](carrier:dpd-pl) i [Chronopost](carrier:chronopost) – do grupy Geopost. Przesyłkę możesz śledzić z linku w SMS-ie lub e-mailu od BRT, w wyszukiwarce na stronie [brt.it](https://www.brt.it/en/) albo wklejając numer w pole powyżej. Numer ten – *BRTcode* – BRT wysyła od razu po przejęciu paczki, jeśli nadawca przekazał twoje dane kontaktowe.
@@ -101,13 +101,13 @@ Peek odpytuje BRT bezpośrednio bez przeglądarki: pokazuje status, lokalizację
 
 **Z zagranicy do Włoch.** Gdy [Chronopost](carrier:chronopost) lub DPD wiezie paczkę do Włoch i przekazuje ją BRT, Peek uzupełnia 14-cyfrowy numer o wcześniejsze skany partnera, a zanim BRT ją zarejestruje – pokazuje jej drogę do Włoch.
 
-Gdy masz przesyłkę otwartą na ekranie albo w dniu doręczenia przy włączonych powiadomieniach, Peek sprawdza status do każdych 10 minut, a w dniu doręczenia do każdych 2 minut od 6:00 czasu lokalnego (albo od pół godziny przed oknem czasowym DPD lub Chronopost), dopóki BRT lub DPD odpowiada bezpośrednio (co 5 minut, gdy sprawdzenie otwiera przeglądarkę). W pozostałym czasie sprawdza co godzinę – również po dwóch dniach bez nowego skanu lub po 12 godzinach ze statusem „Zarejestrowana” bądź „Przyjęta przez przewoźnika”, a po siedmiu dniach bez nowości ze statusem „Zarejestrowana” co 6 godzin. Gdy odpowiadają wyłącznie serwisy śledzące, sprawdza co godzinę, co 3 godziny po dobie bez skanu i do każdych 15 minut w dniu dostawy, o ile masz przesyłkę otwartą lub włączone powiadomienia. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Po przekazaniu do DPD Polska Peek przejmuje harmonogram tego przewoźnika. Powiadomienia ustawisz na „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”.
+Gdy masz przesyłkę otwartą na ekranie albo w dniu doręczenia przy włączonych powiadomieniach, Peek sprawdza status do każdych 10 minut, a w dniu doręczenia do każdych 2 minut od 6:00 czasu lokalnego (albo od pół godziny przed oknem czasowym DPD lub Chronopost), dopóki BRT lub DPD odpowiada bezpośrednio (co 5 minut, gdy sprawdzenie otwiera przeglądarkę). W pozostałym czasie sprawdza co godzinę – również po dwóch dniach bez nowego skanu lub po 12 godzinach ze statusem „Zarejestrowana” bądź „Przyjęta przez przewoźnika”, a po siedmiu dniach bez nowości ze statusem „Zarejestrowana” co 6 godzin. W dniu doręczenia po kilku godzinach bez nowości Peek sprawdza rzadziej, chyba że podano okno czasowe. Gdy odpowiadają wyłącznie serwisy śledzące, sprawdza co godzinę, co 3 godziny po dobie bez skanu i do każdych 15 minut w dniu dostawy, o ile masz przesyłkę otwartą lub włączone powiadomienia. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Po przekazaniu do DPD Polska Peek przejmuje harmonogram tego przewoźnika. Powiadomienia ustawisz na „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”.
 
 ## Najczęstsze pytania o śledzenie BRT
 
 ### Gdzie jest teraz moja paczka BRT?
 
-Wskazuje to najnowszy wiersz historii: `ARRIVED AT DEPOT` podaje oddział w kolumnie *Filiale*, a `FOR DELIVERY` oznacza, że paczka jest u kuriera. Brak wpisów? Prawdopodobnie BRT jeszcze jej nie odebrało i Peek pokaże „Oczekiwanie na przewoźnika BRT” (albo „Oczekiwanie na pierwszy skan przewoźnika BRT” przy kodzie `EOB` przed wyborem przewoźnika).
+Wskazuje to najnowszy wiersz historii: `ARRIVED AT DEPOT` podaje oddział w kolumnie *Filiale*, a `FOR DELIVERY` oznacza, że paczka jest u kuriera. Brak wpisów? Prawdopodobnie BRT jeszcze jej nie odebrało i Peek pokaże „Oczekiwanie na przewoźnika BRT” (albo zapyta „Wiesz, kto dostarcza przesyłkę?” przy kodzie `EOB` przed wyborem przewoźnika).
 
 ### Czy BRT to to samo co DPD?
 

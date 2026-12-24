@@ -3,7 +3,7 @@ title: Śledzenie Correos Express: numer, statusy i kontakt
 description: Śledź paczkę Correos Express z Hiszpanii lub Portugalii: 16- lub 23-cyfrowy numer, znaczenie hiszpańskich statusów po polsku, odbiór z PIN-em i kontakt.
 slug: correos-express-sledzenie
 published: 2026-11-17
-updated: 2026-11-17
+updated: 2026-12-25
 ---
 
 Correos Express (dawniej Chronoexprés, pełna nazwa spółki *Correos Express Paquetería Urgente, S.A., S.M.E.*) to ekspresowa spółka kurierska należąca do hiszpańskiej grupy Correos. Doręcza przesyłki w całej Hiszpanii i Portugalii oraz wysyła paczki do Polski, Europy i na cały świat w ramach usług międzynarodowych; nie należy jej mylić z Correos, czyli publiczną pocztą hiszpańską. Aby sprawdzić losy przesyłki, wpisz numer na [hiszpańskojęzycznej stronie śledzenia Correos Express](https://s.correosexpress.com/) albo wklej go w polu powyżej. Przesyłkę rejestruje nadawca (zazwyczaj sklep internetowy), więc w razie braku numeru zapytaj sprzedawcę.
@@ -21,7 +21,7 @@ Correos Express nie publikuje specyfikacji swoich numerów i prosi po prostu o *
 
 | Przykładowy numer | Do kogo należy i jak sprawdza go Peek |
 | --- | --- |
-| `3230 0000 0000 0000` | **16 cyfr** (z poprawną cyfrą kontrolną GS1, niezaczynający się od sześciu zer): Correos Express, ale także DHL eCommerce, Canada Post, [TNT](carrier:tnt) oraz [Evri](carrier:evri). Przy pierwszym sprawdzeniu Peek odpytuje równolegle wszystkich pięciu przewoźników. |
+| `3230 0000 0000 0000` | **16 cyfr** (z poprawną cyfrą kontrolną GS1, niezaczynający się od sześciu zer): Correos Express, ale także DHL eCommerce, Canada Post, [TNT](carrier:tnt) oraz [Evri](carrier:evri). Przy pierwszym sprawdzeniu Peek odpytuje równolegle wszystkich poza Evri. |
 | `32300000000000001000007` | **23 cyfry** (z poprawną cyfrą kontrolną GS1): wskazuje wyłącznie na Correos Express – z wyjątkiem numerów mających `000` na pozycjach 15–17 (przypisanych do Australia Post). |
 | `RR100000003ES` | **Litery i cyfry** w [międzynarodowym formacie pocztowym](guide:tracking-number-formats): Correos (poczta hiszpańska), a nie Correos Express. |
 | `0100/00000005` | **4 cyfry, ukośnik, 8 cyfr:** [NACEX](carrier:nacex), inna iberyjska firma kurierska. |
@@ -96,7 +96,7 @@ Correos Express prowadzi obsługę klienta i strony pomocy wyłącznie po hiszpa
 
 Ponieważ 16-cyfrowe numery są używane przez pięciu przewoźników, [Peek](/) odpytuje ich równocześnie, aby ustalić właściwego kuriera; poprawny numer 23-cyfrowy wskazuje bezpośrednio na Correos Express (poza zakresem `000` należącym do Australia Post).
 
-Przy otwartej paczce lub w dniu dostawy z włączonymi powiadomieniami Peek odświeża status nawet co 10 minut, a w dniu wydania paczki kurierowi („W doręczeniu”) od 06:00 czasu lokalnego nawet co 2 minuty, dopóki odpowiada bezpośrednio system Correos Express (przez same serwisy śledzące – co godzinę, co 3 godziny po dniu bez nowości i nawet co 15 minut tego dnia); w pozostałych przypadkach co godzinę. Po dwóch dniach bez nowych wpisów – albo po 12 godzinach na etapie „Zarejestrowana” lub „Przyjęta przez przewoźnika” – aplikacja sprawdza przesyłkę raz na godzinę, a po siedmiu dniach bez nowości na etapie „Zarejestrowana” — co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Powiadomienia możesz włączyć dla opcji „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. Peek pokazuje przetłumaczony status, przewidywaną dostawę w czasie podróży oraz każdy skan na mapie. Aplikacja pomija potwierdzenie odbioru, dane kontaktowe i komentarze do doręczenia oraz nie kontaktuje się w twoim imieniu z Correos Express.
+Przy otwartej paczce lub w dniu dostawy z włączonymi powiadomieniami Peek odświeża status nawet co 10 minut, a w dniu wydania paczki kurierowi („W doręczeniu”) od 06:00 czasu lokalnego nawet co 2 minuty, dopóki odpowiada bezpośrednio system Correos Express (przez same serwisy śledzące – co godzinę, co 3 godziny po dniu bez nowości i nawet co 15 minut tego dnia); w pozostałych przypadkach co godzinę. W dniu dostawy po kilku godzinach bez nowości Peek sprawdza rzadziej. Po dwóch dniach bez nowych wpisów – albo po 12 godzinach na etapie „Zarejestrowana” lub „Przyjęta przez przewoźnika” – aplikacja sprawdza przesyłkę raz na godzinę, a po siedmiu dniach bez nowości na etapie „Zarejestrowana” — co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Powiadomienia możesz włączyć dla opcji „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. Peek pokazuje przetłumaczony status, przewidywaną dostawę w czasie podróży oraz każdy skan na mapie. Aplikacja pomija potwierdzenie odbioru, dane kontaktowe i komentarze do doręczenia oraz nie kontaktuje się w twoim imieniu z Correos Express.
 
 ## Najczęstsze pytania o śledzenie Correos Express
 

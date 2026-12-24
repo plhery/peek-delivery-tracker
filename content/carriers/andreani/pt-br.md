@@ -3,7 +3,7 @@ title: Rastreamento Andreani: códigos e status na Argentina
 description: Rastreie uma encomenda Andreani na Argentina: formato dos códigos de 15 dígitos, significado das frases em espanhol e o que fazer se parar de atualizar.
 slug: rastreamento-andreani
 published: 2026-11-26
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 A Andreani é uma transportadora de encomendas da Argentina. O catálogo do Peek a lista na Argentina e no Brasil, também como Correo Andreani e Grupo Logístico Andreani. Se você comprou online, a loja pode enviar pela Andreani: o código de rastreamento fica no e-mail de envio da loja ou na página do pedido. Cole o código, ou um link de rastreamento de andreani.com, no campo acima. O próprio rastreador da Andreani fica em andreani.com. O Peek lê esse rastreador, e esta página explica cada etapa em português.
@@ -61,7 +61,7 @@ O Peek não conseguiu ler o site da Andreani, então esta página não informa p
 
 **Apenas `Pendiente de ingreso`.** O remetente criou o envio, mas ainda não entregou o pacote à Andreani. O Peek exibe "Etiqueta criada". Pergunte à loja se o pedido já foi despachado.
 
-**Nenhum resultado.** O rastreador da Andreani pode ainda não reconhecer o código. Classificada como Andreani, a encomenda mostra "Aguardando Andreani", e o Peek continua consultando. Se após dois dias a Andreani continuar sem reconhecer o código, o Peek pede para você conferi-lo, escolher outra transportadora ou excluir a encomenda: confira com a loja. Veja [por que o rastreamento para de atualizar](guide:tracking-not-updating).
+**Nenhum resultado.** O rastreador da Andreani pode ainda não reconhecer o código. Classificada como Andreani, a encomenda mostra "Aguardando Andreani", e o Peek continua consultando. Se após dois dias a Andreani continuar sem reconhecer o código, o Peek avisa e acrescenta que uma encomenda do exterior pode levar dias para aparecer: confira o código com a loja. Veja [por que o rastreamento para de atualizar](guide:tracking-not-updating).
 
 **Sem novidades por vários dias.** Quando a linha mais recente tem quatro dias ou mais e a encomenda ainda está em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito", o Peek marca o dia dessa linha: "Sem atualizações desde seg 12 out" e, depois de "Etiqueta criada", a nota "É comum uma encomenda ficar sem atualizações em voos longos, na alfândega ou no fim de semana." e o link "Pedir ajuda a Andreani". Se nada mudar, fale com a loja. Após três semanas sem nova linha, o Peek também avisa: "Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, fale com o vendedor."
 
@@ -83,7 +83,7 @@ Para pedidos de loja virtual, fale primeiro com a loja: ela contratou o envio e 
 
 Um código de 15 dígitos sozinho não basta para o [Peek](/) ter certeza de que é da Andreani. Cole-o mesmo assim: o Peek acompanha mais de 5.500 transportadoras.
 
-**Código iniciado por 36000, 31000 ou 30000.** O Peek consulta Andreani e BRT ao mesmo tempo (serviços de rastreamento somente se nenhuma das duas conhecer o código), mostrando "Consultando serviços de rastreamento…" enquanto verifica. Se a Andreani tiver a encomenda, a linha abaixo do código indica Andreani dizendo "está com esta encomenda" e o Peek a classifica lá. Se não, aparece "ainda não encontrada · o Peek continua verificando". Adicione mesmo assim: a encomenda exibe "Provavelmente Andreani" e "Aguardando a primeira movimentação de Andreani", e o Peek continua consultando a Andreani a cada 6 horas depois das primeiras horas em encomendas no app de iPhone ou Android ou na sua conta. Em uma consulta sem conta, o Peek consulta nas primeiras 6 horas, depois quando você abre o link (no máximo a cada 6 horas, e no máximo uma vez por dia após os dois primeiros dias) e, se as notificações estiverem ativadas, diariamente até 30 dias após a consulta. Depois de uma semana sem retorno, pede que você confira o código com o remetente ou escolha outra transportadora.
+**Código iniciado por 36000, 31000 ou 30000.** O Peek consulta Andreani e BRT ao mesmo tempo (serviços de rastreamento somente se nenhuma das duas conhecer o código), mostrando "Consultando serviços de rastreamento…" enquanto verifica. Se a Andreani tiver a encomenda, a linha abaixo do código indica Andreani dizendo "está com esta encomenda" e o Peek a classifica lá. Se não, aparece "ainda não encontrada · o Peek continua verificando". Adicione mesmo assim: a página da encomenda pergunta "Você sabe quem entrega?", com a Andreani em primeiro lugar, e o Peek continua consultando a Andreani a cada 6 horas depois das primeiras horas em encomendas no app de iPhone ou Android ou na sua conta. Em uma consulta sem conta, o Peek consulta nas primeiras 6 horas, depois quando você abre o link (no máximo a cada 6 horas, e no máximo uma vez por dia após os dois primeiros dias) e, se as notificações estiverem ativadas, diariamente até 30 dias após a consulta. Depois de uma semana sem retorno, pede que você confira o código com o remetente.
 
 **Link de andreani.com.** Cole o link de rastreamento com `/envio/`. O Peek identifica a Andreani imediatamente ("Transportadora detectada") e rastreia o código do link, inclusive referências com letras.
 

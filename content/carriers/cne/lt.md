@@ -3,7 +3,7 @@ title: CNE Express sekimas: 3A5V numeriai, būsenos ir kontaktai
 description: Sekite CNE Express (递一物流) siuntą iš Kinijos: 3A5V… formatas, Arrived at destination ir muitinės būsenos, vietiniai partneriai, terminai ir kontaktai.
 slug: cne-express-siuntos-sekimas
 published: 2026-12-05
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Sekite CNE Express (递一物流, CNE EXPRESS CO LTD, įkurta Šanchajuje 2003 m.) siuntą iš Kinijos įklijuodami jos `3A5V` + 9 skaitmenų numerį į laukelį viršuje arba [CNE sekimo puslapyje anglų kalba](https://www.cne.com/en/track). CNE gabena tarptautinius užsakymus eBay, Walmart, TikTok, Temu ir SHEIN pardavėjų užsakymu, o galutinį pristatymą perduoda vietiniams partneriams, tokiems kaip USPS, Royal Mail, DHL, La Poste, Evri, GLS ar DPD — patikrinkite `Last mile number` skiltyje `Shipment Information` CNE sekimo puslapyje arba leiskite Peek automatiškai sekti atpažintus perdavimus.
@@ -107,7 +107,7 @@ Peek skaito pačios CNE sekimą: būseną, kiekvieną eilutę su jos vieta, pask
 
 Kai CNE įvardija pristatantį vežėją ir pateikia jo numerį, Peek pasiklausia ir to vežėjo: vieno iš trijų aukščiau, jūsų šalies pašto turint pašto siuntos numerį (dvi raidės, devyni skaitmenys, dvi raidės) arba to vienintelio vežėjo, kurį rodo to numerio forma. Kai tas vežėjas parodo bent tiek pat naują nuskaitymą kaip naujausias CNE, Peek seka siuntą ten ir išsaugo CNE istoriją.
 
-Kol siuntą laikote atidarytą arba pristatymo dieną su įjungtais pranešimais, Peek tikrina iki kas 10 minučių ir iki kas 2 minutes nuo 6:00 pagal naujausio nuskaitymo laikrodį (UTC, kai nuskaitymas nenurodo laiko juostos) tą dieną, kai CNE nuskaito siuntą pristatymui, kol atsako pačios CNE sekimas (tik per sekimo paslaugas — kas valandą, kas 3 valandas po ramios dienos ir iki kas 15 minučių tą dieną); kitu metu kas valandą. Kai pristatymą perima kitas vežėjas, Peek prisitaiko prie jo tempo. Po dviejų dienų be naujienų (12 valandų, kol siunta vis dar rodo "Label created" arba "Received by carrier") Peek tikrina kas valandą, o po septynių dienų be naujienų būsenoje "Label created" — kas 6 valandas. Kai siuntos pranešimai išjungti ir per pastarąją valandą niekas neatidarė Peek ar siuntos nuorodos, Peek ją tikrina kas 6 valandas, net kai siunta išvežta pristatyti. Ji gali pranešti apie "Every scan", "Important steps" arba "Delivery only". Ji negali susisiekti su CNE ar pardavėju už jus.
+Kol siuntą laikote atidarytą arba pristatymo dieną su įjungtais pranešimais, Peek tikrina iki kas 10 minučių ir iki kas 2 minutes nuo 6:00 pagal naujausio nuskaitymo laikrodį (UTC, kai nuskaitymas nenurodo laiko juostos) tą dieną, kai CNE nuskaito siuntą pristatymui, kol atsako pačios CNE sekimas (tik per sekimo paslaugas — kas valandą, kas 3 valandas po ramios dienos ir iki kas 15 minučių tą dieną); kitu metu kas valandą. Pristatymo dieną po kelių valandų be naujienų Peek tikrina rečiau. Kai pristatymą perima kitas vežėjas, Peek prisitaiko prie jo tempo. Po dviejų dienų be naujienų (12 valandų, kol siunta vis dar rodo "Label created" arba "Received by carrier") Peek tikrina kas valandą, o po septynių dienų be naujienų būsenoje "Label created" — kas 6 valandas. Kai siuntos pranešimai išjungti ir per pastarąją valandą niekas neatidarė Peek ar siuntos nuorodos, Peek ją tikrina kas 6 valandas, net kai siunta išvežta pristatyti. Ji gali pranešti apie "Every scan", "Important steps" arba "Delivery only". Ji negali susisiekti su CNE ar pardavėju už jus.
 
 ## Klausimai apie CNE Express sekimą
 

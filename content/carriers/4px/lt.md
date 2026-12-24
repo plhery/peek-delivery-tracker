@@ -3,7 +3,7 @@ title: 4PX sekimas: numeriai, būsenos ir kontaktai
 description: Sekite 4PX siuntą iš Kinijos: kaip atrodo 4PX numeris, ką reiškia kiekviena būsena, kas pristato paskutinę mylią ir ko klausti, kai sekimas sustoja.
 slug: 4px-siuntos-sekimas
 published: 2026-12-03
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 4PX (递四方速递, 4PX Express Co., Ltd.) yra tarptautinė logistikos bendrovė, įsikūrusi Šendžene, Kinijoje, kuri siunčia internetinių pardavėjų siuntas į užsienį ir paskutinei myliai perduoda jas Jūsų šalies vežėjui. Numerį sekite pačios 4PX svetainėje [track.4px.com](https://track.4px.com/) arba laukelyje viršuje. Numerį pateikia parduotuvė arba prekyvietė, kurioje pirkote, Jūsų užsakymo pristatymo duomenyse.
@@ -76,7 +76,7 @@ Patikrinta 2026 m. spalio 11 d.: 4PX sekimo svetainė skiltyje Help, Contact Us 
 
 Peek skaito 4PX anglų kalba ir rodo būseną, istoriją su kiekvieno skenavimo vieta žemėlapyje, pristatymo laiką, paskirties šalį bei vietinį vežėją su jo numeriu, kai tas vežėjas yra Peek sąraše (pavyzdžiui, USPS). Tada siuntą galima sekti ten, kai tik atsiranda naujesnių žingsnių. 4PX nepateikia numatomos pristatymo datos ar svorio.
 
-Skenavimo laikai skaitomi 4PX laiko juostose (skenavimas be juostos — pagal tos vietos laiką) ir rodomi Jūsų įrenginio laiko juostoje. Kol siuntą laikote atidarytą arba pristatymo dieną su įjungtais pranešimais, Peek tikrina iki kas 10 minučių, o tą dieną, kai siunta išvyksta pristatymui, nuo 6:00 vietos laiku iki kas 2 minutes, kol atsako pati 4PX sekimo sistema; kitu metu kas valandą. Per sekimo paslaugas tikrinama kas valandą, po ramios dienos kas 3 valandas ir pristatymo dieną tomis pačiomis sąlygomis iki kas 15 minučių. Kai pristatymą perima kitas vežėjas, Peek toliau seka pristatančio vežėjo ritmu. Jis gali pranešti apie kiekvieną skenavimą, tik svarbius etapus arba pasirinkimu „Delivery only“. Po dviejų dienų be naujienų (po 12 valandų, kol siunta vis dar rodo „Label created“ arba „Received by carrier“) Peek tikrina kas valandą, o po septynių dienų be naujienų ties „Label created“ — kas 6 valandas. Kai siuntos pranešimai išjungti ir per pastarąją valandą niekas neatidarė Peek ar siuntos nuorodos, Peek ją tikrina kas 6 valandas, net kai siunta išvežta pristatyti. Jis negali susisiekti su 4PX ar parduotuve už Jus.
+Skenavimo laikai skaitomi 4PX laiko juostose (skenavimas be juostos — pagal tos vietos laiką) ir rodomi Jūsų įrenginio laiko juostoje. Kol siuntą laikote atidarytą arba pristatymo dieną su įjungtais pranešimais, Peek tikrina iki kas 10 minučių, o tą dieną, kai siunta išvyksta pristatymui, nuo 6:00 vietos laiku iki kas 2 minutes, kol atsako pati 4PX sekimo sistema; kitu metu kas valandą. Pristatymo dieną po kelių valandų be naujienų Peek tikrina rečiau. Per sekimo paslaugas tikrinama kas valandą, po ramios dienos kas 3 valandas ir pristatymo dieną tomis pačiomis sąlygomis iki kas 15 minučių. Kai pristatymą perima kitas vežėjas, Peek toliau seka pristatančio vežėjo ritmu. Jis gali pranešti apie kiekvieną skenavimą, tik svarbius etapus arba pasirinkimu „Delivery only“. Po dviejų dienų be naujienų (po 12 valandų, kol siunta vis dar rodo „Label created“ arba „Received by carrier“) Peek tikrina kas valandą, o po septynių dienų be naujienų ties „Label created“ — kas 6 valandas. Kai siuntos pranešimai išjungti ir per pastarąją valandą niekas neatidarė Peek ar siuntos nuorodos, Peek ją tikrina kas 6 valandas, net kai siunta išvežta pristatyti. Jis negali susisiekti su 4PX ar parduotuve už Jus.
 
 ## Klausimai apie 4PX sekimą
 

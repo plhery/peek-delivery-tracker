@@ -3,7 +3,7 @@ title: Seguimento DSV: números, estados e DB Schenker
 description: Segue um envio DSV ou ex-DB Schenker (rodoviário, aéreo ou marítimo): que número usar, significado dos estados, entrega, reclamações e contacto.
 slug: seguimento-dsv
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 A DSV é um grupo dinamarquês de transporte e logística que movimenta carga por estrada, ar e mar, tendo comprado a Schenker (DB Schenker) à Deutsche Bahn em 2025. Em dsv.com, a caixa «Track your shipment» tem dois campos: «Track DSV shipment» abre o seguimento da DSV, o myDSV, e «Track Schenker shipment» o antigo da DB Schenker. Não precisas de conta. O número vem de quem reservou o transporte, normalmente o remetente ou a loja: cola-o na caixa acima.
@@ -92,7 +92,7 @@ As páginas de ajuda da DSV não disponibilizam número de telefone para seguime
 
 ## Seguir um envio DSV com o Peek
 
-Cola um número de 14 carateres como `DEKLM482917365` e o Peek consulta a DSV ao adicionares («A verificar serviços de seguimento…»), mostrando «DSV tem esta encomenda.» quando a DSV a reconhece. Se ainda não constar, surge «À espera do primeiro registo de DSV» com «Provavelmente DSV» enquanto o Peek continua a perguntar; ao fim de uma semana, sugere verificar o número ou escolher outra transportadora.
+Cola um número de 14 carateres como `DEKLM482917365` e o Peek consulta a DSV ao adicionares («A verificar serviços de seguimento…»), mostrando «DSV tem esta encomenda.» quando a DSV a reconhece. Se ainda não constar, a página da encomenda pergunta «Sabes quem entrega a encomenda?», com a DSV em primeiro lugar, enquanto o Peek continua a verificar; ao fim de uma semana, sugere confirmar o número com o remetente.
 
 O Peek não identifica a DSV por outros formatos. Cola-os na mesma: o Peek segue mais de 5500 transportadoras. Para escolher a DSV manualmente, prime «Alterar» e pesquisa DSV («Schenker» também a encontra: «Também conhecida como DB Schenker»). Numa encomenda já adicionada, usa «Alterar transportadora». Uma ligação mydsv.com (`?query=`) associa logo o envio à DSV, tal como uma ligação do seguimento Schenker em dsv.com com `refNumber=`.
 
@@ -102,7 +102,7 @@ O Peek mostra o estado, cada etapa nas palavras da DSV com cidade e país, e o d
 
 Se a transportadora sueca Early Bird entregar a tua encomenda à DSV ou DB Schenker, o Peek indica a DSV como transportadora entregadora e passa a segui-la assim que apresentar registos mais recentes.
 
-Enquanto o envio estiver aberto no Peek, ou no dia da entrega com as notificações ativas, o Peek verifica-o até de 10 em 10 minutos, e de 2 em 2 minutos a partir das 6:00, hora local, no dia em que a DSV o regista em distribuição, enquanto o seguimento próprio da DSV responder (só através de serviços de seguimento, de hora a hora, de 3 em 3 horas após um dia sem novidades e até de 15 em 15 minutos nesse dia); fora disso, de hora a hora, podendo notificar-te para «Todos os registos», «Passos importantes» ou «Só a entrega». Após dois dias sem novidades (12 horas enquanto mostrar «Etiqueta criada» ou «Aceite pela transportadora»), verifica de hora a hora, e de 6 em 6 horas após sete dias sem novidades em «Etiqueta criada». Quando as notificações do envio estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-o de 6 em 6 horas, mesmo em distribuição. Se o envio ficar quatro dias sem uma linha nova em «Etiqueta criada», «Aceite pela transportadora» ou «Em trânsito», o Peek mostra «Sem atualizações desde …» com o dia dessa linha e uma ligação «Pede ajuda a DSV». Não pode contactar a DSV nem o remetente, agendar entregas nem abrir reclamações.
+Enquanto o envio estiver aberto no Peek, ou no dia da entrega com as notificações ativas, o Peek verifica-o até de 10 em 10 minutos, e de 2 em 2 minutos a partir das 6:00, hora local, no dia em que a DSV o regista em distribuição, enquanto o seguimento próprio da DSV responder (só através de serviços de seguimento, de hora a hora, de 3 em 3 horas após um dia sem novidades e até de 15 em 15 minutos nesse dia); fora disso, de hora a hora, podendo notificar-te para «Todos os registos», «Passos importantes» ou «Só a entrega». No dia da entrega, após algumas horas sem novidades, o Peek verifica com menos frequência. Após dois dias sem novidades (12 horas enquanto mostrar «Etiqueta criada» ou «Aceite pela transportadora»), verifica de hora a hora, e de 6 em 6 horas após sete dias sem novidades em «Etiqueta criada». Quando as notificações do envio estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-o de 6 em 6 horas, mesmo em distribuição. Se o envio ficar quatro dias sem uma linha nova em «Etiqueta criada», «Aceite pela transportadora» ou «Em trânsito», o Peek mostra «Sem atualizações desde …» com o dia dessa linha e uma ligação «Pede ajuda a DSV». Não pode contactar a DSV nem o remetente, agendar entregas nem abrir reclamações.
 
 ## Perguntas sobre o seguimento da DSV
 

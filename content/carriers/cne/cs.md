@@ -3,7 +3,7 @@ title: Sledování CNE Express: čísla 3A5V, stavy a kontakt
 description: Sledujte zásilku CNE Express (递一物流) z Číny: formát 3A5V…, stavy Arrived at destination a celnice, místní partneři, doba doručení a kontakt.
 slug: cne-express-sledovani-zasilky
 published: 2026-12-05
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Sledujte zásilku CNE Express (递一物流, CNE EXPRESS CO LTD, společnost založená v Šanghaji v roce 2003) z Číny vložením jejího čísla ve tvaru `3A5V` + 9 číslic do pole výše nebo do [anglického sledování CNE](https://www.cne.com/en/track). CNE posílá přeshraniční objednávky pro prodejce na eBay, Walmart, TikTok, Temu a SHEIN a závěrečné doručení předává místním partnerům, jako jsou USPS, Royal Mail, DHL, La Poste, Evri, GLS nebo DPD — podívejte se na `Last mile number` v části `Shipment Information` na webu CNE, nebo nechte Peek rozpoznaná předání sledovat automaticky.
@@ -107,7 +107,7 @@ Peek čte vlastní sledování CNE: stav, každý řádek s místem, cílovou ze
 
 Když CNE jmenuje doručujícího dopravce a uvede jeho číslo, Peek se zeptá i toho dopravce: jednoho ze tří výše, pošty vaší země v případě poštovního čísla zásilky (dvě písmena, devět číslic, dvě písmena), nebo jediného dopravce, na kterého tvar daného čísla ukazuje. Jakmile tento dopravce zobrazí sken alespoň tak čerstvý jako nejnovější od CNE, Peek sleduje zásilku u něj a historii CNE zachová.
 
-Dokud máte zásilku otevřenou, nebo v den doručení se zapnutými oznámeními, kontroluje ji Peek až každých 10 minut a od 6:00 podle hodin nejnovějšího skenu (UTC, pokud sken neuvádí časové pásmo) v den, kdy CNE zásilku naskenuje jako předanou k doručení, až každé 2 minuty, pokud vlastní sledování CNE odpovídá (přes samotné sledovací služby každou hodinu, každé 3 hodiny po dni beze změny a v ten den až každých 15 minut); jinak každou hodinu. Když doručení převezme jiný dopravce, Peek se řídí jeho tempem. Po dvou dnech bez zpráv (12 hodinách, dokud zásilka stále ukazuje "Label created" nebo "Received by carrier") kontroluje Peek každou hodinu a každých 6 hodin po sedmi dnech bez zpráv ve stavu "Label created". Když má balík vypnutá oznámení a nikdo za poslední hodinu neotevřel Peek ani odkaz balíku, Peek ho kontroluje každých 6 hodin, i když je balík v rozvozu. Může vás upozorňovat na "Every scan", "Important steps" nebo "Delivery only". Nemůže za vás kontaktovat CNE ani prodejce.
+Dokud máte zásilku otevřenou, nebo v den doručení se zapnutými oznámeními, kontroluje ji Peek až každých 10 minut a od 6:00 podle hodin nejnovějšího skenu (UTC, pokud sken neuvádí časové pásmo) v den, kdy CNE zásilku naskenuje jako předanou k doručení, až každé 2 minuty, pokud vlastní sledování CNE odpovídá (přes samotné sledovací služby každou hodinu, každé 3 hodiny po dni beze změny a v ten den až každých 15 minut); jinak každou hodinu. V den doručení Peek po několika hodinách bez zpráv kontroluje méně často. Když doručení převezme jiný dopravce, Peek se řídí jeho tempem. Po dvou dnech bez zpráv (12 hodinách, dokud zásilka stále ukazuje "Label created" nebo "Received by carrier") kontroluje Peek každou hodinu a každých 6 hodin po sedmi dnech bez zpráv ve stavu "Label created". Když má balík vypnutá oznámení a nikdo za poslední hodinu neotevřel Peek ani odkaz balíku, Peek ho kontroluje každých 6 hodin, i když je balík v rozvozu. Může vás upozorňovat na "Every scan", "Important steps" nebo "Delivery only". Nemůže za vás kontaktovat CNE ani prodejce.
 
 ## Otázky ke sledování CNE Express
 

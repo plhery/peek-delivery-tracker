@@ -3,7 +3,7 @@ title: GLS US tracking (GSO): numbers, statuses and delivery
 description: Track a GLS US parcel, also listed as GSO: what its SH number looks like, what each scan means, delivery days, signatures, missed deliveries and contacts.
 slug: gls-us-tracking
 published: 2026-11-13
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 GLS US (General Logistics Systems US, Inc.) is GLS Group's parcel company in the United States, delivering across the Western U.S. Peek's catalog also knows it as GLS USA, GLS United States, General Logistics Systems US, GSO and Golden State Overnight, the company GLS bought in 2016. To track a GLS US parcel, paste its number in the box above or enter it on [GLS's US tracking page](https://gls-group.com/US/en/send-and-receive/track-a-parcel/).
@@ -57,7 +57,7 @@ If nothing follows `LABEL CREATED` for a day or more, Peek says "The sender hasn
 
 ## GLS US parcel not found, not updating, lost or returned
 
-**Not found.** GLS US's tracker says when it doesn't know a number. Peek then shows "Waiting for GLS US’s first scan" for an SH number you left to it, or "Waiting for GLS US" when you picked GLS US yourself, and keeps asking. A new label often takes a while to show up. If there's still nothing two days after you added an SH number you left to Peek, Peek flags it: "Still waiting for the carrier’s first update". If you picked GLS US and it still doesn't know the number two days later, with nothing else answering for it, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. Check the number against the shop's email, then ask the shop whether the parcel has really been sent.
+**Not found.** GLS US's tracker says when it doesn't know a number. For an SH number you left to Peek, the parcel's page then asks "Do you know who delivers it?", with GLS US first; when you picked GLS US yourself, Peek shows "Waiting for GLS US". Either way, it keeps asking. A new label often takes a while to show up. If there's still nothing two days after you added an SH number you left to Peek, Peek flags it: "Still waiting for the carrier’s first update". If you picked GLS US and it still doesn't know the number two days later, with nothing else answering for it, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. Check the number against the shop's email, then ask the shop whether the parcel has really been sent.
 
 **No news for days.** After four days without a new scan, a parcel still showing "Label created", "Received by carrier" or "In transit" gets a flag with the day of that scan: "No tracking update since …". Peek adds that parcels often go quiet over a weekend, keeps asking GLS US and offers a "Get help from GLS US" link. After three weeks with no new scan, it says instead "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." See [why tracking stops updating](guide:tracking-not-updating).
 
@@ -79,7 +79,7 @@ On GLS US's [customer support page](https://gls-group.com/US/en/support/customer
 
 ## Track a GLS US parcel with Peek
 
-**An SH number.** Paste it in the box above. While Peek asks GLS US, the carrier line reads "Checking tracking services…". When GLS US knows the number, the line names GLS US and says "has this parcel", and Peek files the parcel under it. When GLS US doesn't know it yet, the line says "not found yet · Peek keeps checking". Add the parcel anyway: it shows "Probably GLS US" as its carrier until GLS US scans it.
+**An SH number.** Paste it in the box above. While Peek asks GLS US, the carrier line reads "Checking tracking services…". When GLS US knows the number, the line names GLS US and says "has this parcel", and Peek files the parcel under it. When GLS US doesn't know it yet, the line says "not found yet · Peek keeps checking". Add the parcel anyway: until GLS US knows it, the parcel's page asks "Do you know who delivers it?", with GLS US first.
 
 **Another number.** Paste it all the same: Peek follows more than 5,500 carriers. Then pick GLS US yourself:
 
@@ -112,9 +112,9 @@ The shape Peek knows is SH followed by 18 digits, such as `SH605182704936815247`
 
 `ARRIVAL SCAN - DELIVERY SCHED FOR 07/15/2026` means GLS US has scanned the parcel on arrival and scheduled its delivery for the date at the end, month first. Peek shows "In transit".
 
-### Why does Peek say "Waiting for GLS US’s first scan"?
+### Why does Peek ask me who delivers the parcel?
 
-Your number has GLS US's shape, and Peek has asked GLS US, but GLS US doesn't list it yet. That's normal for a new label, and Peek keeps asking. If GLS US still doesn't list it after a week, Peek says so and suggests checking the number with the sender or choosing another carrier.
+Your number has GLS US's shape, and Peek has asked GLS US, but GLS US doesn't list it yet. That's normal for a new label, and Peek keeps asking. If you know it's GLS US, tap it. If GLS US still doesn't list it after a week, Peek says so and suggests checking the number with the sender.
 
 ### Is GLS US the same as GLS in Europe?
 

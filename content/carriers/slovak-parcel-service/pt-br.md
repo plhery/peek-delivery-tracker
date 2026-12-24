@@ -3,7 +3,7 @@ title: Rastreamento Slovak Parcel Service (SPS): status e Balíkovo
 description: Rastreie encomendas SPS na Eslováquia: códigos 703, status em eslovaco, armários Balíkovo, entregas não realizadas, pedidos de indenização e telefone da SPS.
 slug: slovak-parcel-service-tracking
 published: 2026-11-26
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 A Slovak Parcel Service (SPS) é uma transportadora eslovaca pertencente à [Austrian Post](carrier:austrian-post) desde 2002, que entrega encomendas de lojas em toda a Eslováquia na sua porta, em um armário Balíkovo ou em lojas parceiras. Seu número de rastreamento está no e-mail de envio da loja ou no SMS/e-mail da SPS: digite-o em sps-sro.sk ou cole na caixa acima.
@@ -86,7 +86,7 @@ O [Peek](/) conhece o formato da SPS — 14 dígitos começando por `703` — ma
 
 Os horários da SPS não incluem fuso horário: o Peek interpreta no horário da Eslováquia e lista o histórico da própria SPS. Exibe status, depósito de cada leitura e peso, mantendo os textos em eslovaco originais; `Doručenie` conta como entregue. Não há data prevista de entrega; depósito em armário Balíkovo aparece como `Uložený v balíkomate` com o local informado pela SPS.
 
-Enquanto você mantém a encomenda aberta no Peek, ou no dia da entrega com notificações ativadas, o Peek consulta até a cada 10 minutos, e até a cada 2 minutos a partir das 6h (horário eslovaco) no dia em que o pacote entra em `Doručovací hárok` enquanto o rastreador próprio responder (só por serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos nesse dia). Nos demais casos, e após dois dias sem novidades (12 horas em "Etiqueta criada" ou "Recebida pela transportadora"), consulta de hora em hora, e a cada 6 horas depois de sete dias em "Etiqueta criada". Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega.
+Enquanto você mantém a encomenda aberta no Peek, ou no dia da entrega com notificações ativadas, o Peek consulta até a cada 10 minutos, e até a cada 2 minutos a partir das 6h (horário eslovaco) no dia em que o pacote entra em `Doručovací hárok` enquanto o rastreador próprio responder (só por serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos nesse dia). Nos demais casos, e após dois dias sem novidades (12 horas em "Etiqueta criada" ou "Recebida pela transportadora"), consulta de hora em hora, e a cada 6 horas depois de sete dias em "Etiqueta criada". No dia da entrega, após algumas horas sem novidades, o Peek verifica com menos frequência. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega.
 
 Quando a leitura mais recente tem quatro dias e o pacote segue em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito", o Peek sinaliza a data dessa leitura, como "Sem atualizações desde seg 12 out". A página do pacote então exibe "É comum uma encomenda ficar sem atualizações em voos longos, na alfândega ou no fim de semana.", com o link "Pedir ajuda a Slovak Parcel Service" para a página de atendimento da SPS. Após três semanas sem novas leituras, mostra "Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, fale com o vendedor."
 

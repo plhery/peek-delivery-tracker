@@ -3,7 +3,7 @@ title: Morning Global sporing: BR…MG-numre, statuser og kontakt
 description: Spor en Morning Global (MG)-pakke: BR…MG-numre, statuser som Handed Over for Delivery, lokale leveringspartnere og kontakt med kundeservice.
 slug: morning-global-tracking
 published: 2026-11-28
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Morning Global (MG), grunnlagt i 1987, er den internasjonale divisjonen til Morning Express Group, et budfirma i Hongkong som sender pakker for nettbutikker og markedsplasser til over 220 destinasjoner. Det overlater vanligvis pakken til en lokal partner i landet ditt for endelig levering. Lim inn sporingsnummeret du fikk fra butikken (for eksempel et `BR…MG`-nummer) i feltet over, eller skriv det inn på Morning Globals [Trace & Track-side](https://www.morninglobal.com/trace-track/).
@@ -67,7 +67,7 @@ Med `Handed Over for Delivery` overlater Morning Global pakken til partneren som
 
 Morning Globals kunder er butikkene som bestiller frakten. For en forsinket, tapt, skadet eller returnert pakke bør du kontakte butikken eller markedsplassen først.
 
-**Ikke funnet ennå.** Hvis Peek ikke kjenner transportøren ennå, men nummeret har Morning Globals BR…MG-form, sier Peek "Probably Morning Global" og viser "Waiting for Morning Global’s first scan" mens det fortsetter å spørre. Et BR…MG-nummer som også består kontrollsifferet internasjonale forsendelsesnumre har, får ingen av delene: Peek spør Morning Global og Chronopost og navngir den som kjenner nummeret. For en pakke som allerede er lagret under Morning Global, viser det "Waiting for Morning Global". Hvis det ikke kommer noe etter en uke, sjekk nummeret med butikken.
+**Ikke funnet ennå.** Hvis Peek ikke kjenner transportøren ennå, men nummeret har Morning Globals BR…MG-form, spør pakkesiden "Do you know who delivers it?" med Morning Global som første alternativ, mens Peek fortsetter å sjekke. For et BR…MG-nummer som også består kontrollsifferet internasjonale forsendelsesnumre har, spør Peek Morning Global og Chronopost og navngir den som kjenner nummeret. For en pakke som allerede er lagret under Morning Global, viser det "Waiting for Morning Global". Hvis det ikke kommer noe etter en uke, sjekk nummeret med butikken.
 
 **Står fast på `Order Created`.** Butikken har bestilt forsendelsen, men har ikke levert fra seg pakken ennå. Spør butikken når den blir sendt.
 

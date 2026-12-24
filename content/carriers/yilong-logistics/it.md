@@ -3,7 +3,7 @@ title: Tracciamento Yilong Logistics: codici YIL…WL e stati
 description: Segui un pacco Yilong Logistics (一龙物流) dalla Cina: formato YIL…WL, significato di ogni scansione dal magazzino alla consegna e chi consegna.
 slug: tracciamento-yilong-logistics
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Yilong Logistics (一龙物流) è uno spedizioniere di Putian, nella provincia cinese del Fujian, le cui lettere di vettura iniziano con `YIL` e terminano con `WL`. Inserisci la tua nella casella 包裹追踪 (tracciamento pacchi) su yxhlexpress.com oppure nel riquadro qui sopra. La cronologia di Yilong copre dal magazzino alla compagnia aerea e può proseguire attraverso la dogana del tuo paese fino alle scansioni del corriere finale.
@@ -53,7 +53,7 @@ Il tracciamento di Yilong non riporta né il nome del corriere locale né un sec
 
 **Solo la riga in cinese.** Il venditore ha creato l’ordine, ma Yilong non ha ancora ricevuto il pacco. Se dopo alcuni giorni non compare alcuna scansione in magazzino, verifica con il venditore che abbia davvero spedito.
 
-**Nessun risultato.** Quando il tracker di Yilong non conosce un codice, risponde solo con quel numero sotto 参考号 (riferimento). Peek mostra allora «In attesa di Yilong Logistics» e, se dopo due giorni Yilong non conosce ancora il codice, ti chiede di controllarlo, scegliere un altro corriere o eliminare il pacco. Confrontalo quindi tu stesso carattere per carattere con il messaggio del venditore.
+**Nessun risultato.** Quando il tracker di Yilong non conosce un codice, risponde solo con quel numero sotto 参考号 (riferimento). Peek mostra allora «In attesa di Yilong Logistics» e, se dopo due giorni Yilong non conosce ancora il codice, lo segnala e aggiunge che un pacco dall’estero può impiegare giorni a comparire. Confronta tu stesso il codice carattere per carattere con il messaggio del venditore.
 
 **Smarrito, danneggiato o restituito.** Il sito di Yilong non ha modulo reclami né condizioni di servizio. Essendo il venditore il cliente di Yilong, spetta a lui gestire rimborso o nuova spedizione; se non risponde, apri una contestazione sul marketplace. Vedi [pacchi smarriti](guide:lost-parcel) e [restituito al mittente](guide:returned-to-sender).
 

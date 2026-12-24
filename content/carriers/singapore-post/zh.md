@@ -3,7 +3,7 @@ title: 新加坡邮政（Singapore Post / SingPost）物流查询
 description: 查询新加坡邮政（SingPost）国际与本地包裹：SG 与 CNSGS 单号格式、各状态含义、欧盟与新加坡清关规则、取件与客服电话。
 slug: singapore-post-wuliu-chaxun
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-25
 ---
 
 新加坡邮政（Singapore Post，简称 SingPost）脱胎于新加坡国家邮政服务，历史可追溯至 1858 年，如今将信件和电商包裹运往超过 220 个目的地。你可以在 SingPost 的 [Track Your Item](https://www.singpost.com/track-items) 页面、SingPost Mobile 应用或上方输入框中查询邮件。单号印在寄件人交寄时取得的收据或托运单上，网购订单请向商家索取。
@@ -89,13 +89,13 @@ SingPost 官方渠道：
 
 对于两位字母、九位数字加 `SG` 且校验位正确的单号，[Peek](/) 会立刻识别为新加坡邮政并显示“识别出的快递公司”；点“更换”可改选其他公司。校验位不对时会提示“这个单号的校验位对不上。”：请对照发货信息，或选择“按输入的单号跟踪”。带 `tracknumber=` 或 `trackingid=` 的 SingPost 查询链接同样可用。
 
-`CNSGS` 单号仅凭形态不足以确定属于新加坡邮政，因此 Peek 会先查询：“正在查询物流服务…”，SingPost 查到时显示“Singapore Post 有这个包裹的记录。”尚未查到时，添加后仍会继续查询，并显示“等待 Singapore Post 的首次扫描”。
+`CNSGS` 单号仅凭形态不足以确定属于新加坡邮政，因此 Peek 会先查询：“正在查询物流服务…”，追踪服务在新加坡邮政查到时显示“Singapore Post 有这个包裹的记录。”尚未查到时，添加后仍会继续查询，包裹页会询问“你知道是哪家快递公司在运送吗？”，Singapore Post 排在第一位。
 
 Peek 会按 SingPost 英文原文显示每条扫描及地点，并将上表文案归入对应阶段（如“运输中”或“清关中”）。SingPost 附在扫描下方的原因说明会被略去，且不展示预计送达日、重量、POPStation 取件码或签收人姓名。Speedpost 扫描不带时区，Peek 按地点或前后扫描的时区读取（到达目的国后按目的国时区），无法判定时按新加坡时间读取。
 
 当 SingPost 标明目的国，或未标明目的国而你在新加坡境外查询时，Peek 也会用同一 `SG` 单号询问目的国邮政：德国 [DHL](carrier:dhl)、法国 [La Poste](carrier:la-poste)、意大利 [Poste Italiane](carrier:poste-italiane)、西班牙 [Correos](carrier:correos-spain)、[PostNL](carrier:postnl)、[bpost](carrier:bpost)、[Austrian Post](carrier:austrian-post)、[Swiss Post](carrier:swiss-post)、[Poczta Polska](carrier:poczta-polska)、葡萄牙 [CTT](carrier:ctt)、瑞典和丹麦 [PostNord](carrier:postnord)、[Royal Mail](carrier:royal-mail)、An Post、[USPS](carrier:usps)、[Canada Post](carrier:canada-post) 及 [Australia Post](carrier:australia-post)。对方出现新扫描后 Peek 就切换跟进，并保留 SingPost 的历史记录。反过来，仅凭目的地为新加坡，Peek 不会询问新加坡邮政：只有当运送包裹的承运商（如 Janio）指名由 SingPost 派送时才会询问。
 
-当你打开包裹页，或在派送当天开启通知时，Peek 最多每 10 分钟查询一次；在包裹进入派送的当天，只要 SingPost 或你所在国家邮政自己的查件系统正常响应，自当地时间早上 6 点起最多每 2 分钟查询一次（Royal Mail 为每小时一次，PostNL 和 USPS 最多每 30 分钟一次，Poste Italiane 最多每 30 分钟一次、派送中最多每 10 分钟一次；仅通过物流查询服务时，每小时查询一次，静默一天后每 3 小时一次，派送当天最多每 15 分钟一次）。连续两天无新动态（在“已生成面单”或“已揽收”状态下为 12 小时）后改为每小时查询一次，在“已生成面单”下满七天后改为每 6 小时一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。
+当你打开包裹页，或在派送当天开启通知时，Peek 最多每 10 分钟查询一次；在包裹进入派送的当天，只要 SingPost 或你所在国家邮政自己的查件系统正常响应，自当地时间早上 6 点起最多每 2 分钟查询一次（Royal Mail 为每小时一次，PostNL 和 USPS 最多每 30 分钟一次，Poste Italiane 最多每 30 分钟一次、派送中最多每 10 分钟一次；仅通过物流查询服务时，每小时查询一次，静默一天后每 3 小时一次，派送当天最多每 15 分钟一次）。派送当天如果连续几小时没有新动态，Peek 会降低检查频率。连续两天无新动态（在“已生成面单”或“已揽收”状态下为 12 小时）后改为每小时查询一次，在“已生成面单”下满七天后改为每 6 小时一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。
 
 当最新扫描满四天且包裹仍处于“已生成面单”、“已揽收”或“运输中”时，Peek 会标出该扫描日期（如“自10月12日周一起没有物流更新”）；离开“已生成面单”阶段后，页面还会提示“包裹在长途航班上、在海关或遇到周末时，常常暂时没有动静。”并附“向 Singapore Post 寻求帮助”链接指向 SingPost 支持页（切换至你所在国家邮政后，链接相应改为该邮政）。三周无新扫描时提示：“已超过三周没有新动态。如果还没收到，请联系卖家。”
 

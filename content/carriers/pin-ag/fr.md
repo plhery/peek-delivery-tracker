@@ -3,7 +3,7 @@ title: Suivi PIN AG : recommandés, colis et retrait en dépôt
 description: Suivre une lettre ou un colis PIN AG en Allemagne : quels envois sont suivis, signification des statuts allemands, retrait au dépôt et contact.
 slug: suivi-pin-ag
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 PIN AG est une entreprise postale basée à Berlin, distincte de Deutsche Post, comptant environ 1 300 salariés. Elle distribue des lettres, des courriers recommandés (Einschreiben), des colis et des commandes Amazon, medimops et rebuy. Seule une partie de ces envois dispose d’un suivi. Suis un envoi sur la [page de suivi de PIN AG](https://sendungsverfolgung.pin-ag.de/) (Sendungsverfolgung) ou colle le numéro dans le champ ci-dessus. Le numéro vient de l’expéditeur : une boutique l’indique dans son e-mail d’expédition, et pour un courrier recommandé il faut le demander à la personne qui l’a envoyé.
@@ -85,7 +85,7 @@ Peek ne peut pas contacter PIN AG ni l’expéditeur à ta place. Coordonnées p
 Colle le numéro dans [Peek](/), avec ou sans parenthèses : Peek rattache automatiquement un dernier chiffre entre parenthèses aux autres.
 
 - **16 chiffres commençant par 0100.** D’autres transporteurs utilisant aussi 16 chiffres, Peek interroge les plus probables selon ton pays (la région de ton téléphone, ou sur le web le fuseau horaire de ton navigateur). En Allemagne, il interroge PIN AG en premier. Pendant la recherche s’affiche « Vérification des services de suivi… ». Si PIN a l’envoi, tu vois « PIN AG a ce colis. » et Peek le classe sous PIN AG. Hors d’Allemagne, Peek n’interroge PIN AG qu’une fois que les autres transporteurs ont manqué le numéro.
-- **Pas encore enregistré.** Ajoute-le quand même. En Allemagne, une fois que Peek a interrogé PIN sans réponse pour l’instant, l’envoi affiche « En attente du premier scan de PIN AG » et « Probablement PIN AG », et Peek continue d’interroger PIN. Après une semaine, Peek t’invite à vérifier le numéro auprès de l’expéditeur ou à choisir un autre transporteur.
+- **Pas encore enregistré.** Ajoute-le quand même. En Allemagne, une fois que Peek a interrogé PIN sans réponse pour l’instant, la page du colis demande « Sais-tu qui le livre ? », avec PIN AG en premier, et Peek continue d’interroger PIN. Après une semaine, Peek t’invite à vérifier le numéro auprès de l’expéditeur.
 - **13 chiffres.** Peek ne peut pas identifier PIN à cette seule longueur. Colle-le tout de même : Peek suit plus de 5 500 transporteurs. Appuie sur « Changer » et choisis PIN AG (saisis PIN). Sur un colis déjà ajouté, utilise « Changer de transporteur ».
 - **Un lien vers la page de suivi de PIN** contenant ton numéro identifie immédiatement PIN AG (« Transporteur détecté »).
 

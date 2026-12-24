@@ -3,7 +3,7 @@ title: Seguimiento DPD Austria: estados, Pickup y contacto
 description: Sigue un paquete de DPD en Austria: número de 14 dígitos y PIN, estados de myDPD, plazos en Pickup, aduanas y contacto DPD Austria.
 slug: seguimiento-dpd-austria
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-25
 ---
 
 DPD Austria es una empresa privada de paquetería con sede en Leopoldsdorf. Dentro de Austria suele entregar en un día laborable desde que recibe el paquete de la tienda. Sigue un envío en [myDPD](https://www.mydpd.at/), la web y aplicación de seguimiento de DPD Austria, con el número de paquete de 14 dígitos del correo de envío de la tienda, o pégalo en el recuadro superior.
@@ -82,7 +82,7 @@ Peek no puede contactar con DPD ni con la tienda por ti. En las páginas de DPD 
 
 Pega el número de 14 dígitos en [Peek](/). No hace falta código postal.
 
-Si el número entra en los rangos de depósitos de DPD Austria, Peek consulta a DPD Austria entre los primeros transportistas, estés donde estés, y muestra «DPD Austria tiene este paquete.» cuando myDPD lo reconoce y su último escaneo está en Austria. Si DPD aún no lo registra, verás «aún no encontrado · Peek seguirá comprobando». Añádelo igual: la ficha muestra «Probablemente DPD Austria» y «Esperando el primer escaneo de DPD Austria» mientras Peek sigue preguntando.
+Si el número entra en los rangos de depósitos de DPD Austria, Peek consulta a DPD Austria entre los primeros transportistas, estés donde estés, y muestra «DPD Austria tiene este paquete.» cuando myDPD lo reconoce y su último escaneo está en Austria. Si DPD aún no lo registra, verás «aún no encontrado · Peek seguirá comprobando». Añádelo igual: la página del paquete pregunta «¿Sabes quién lo entrega?», con DPD en primer lugar, mientras Peek sigue comprobando.
 
 Otros números de 14 dígitos no apuntan directamente a DPD Austria, ya que sirven para varias filiales DPD y otros transportistas. Si DPD Austria lleva tu envío, pulsa «Cambiar» y elige DPD Austria (también aparece como «DPD Österreich» o «DPD AT»), o usa «Cambiar transportista» si ya lo añadiste. Un enlace de myDPD (`?p=` o `/meine-pakete?ipn=`) o de dpdgroup.com/at/ con `parcelNumber=` asigna DPD Austria de inmediato.
 
@@ -90,7 +90,7 @@ Otros números de 14 dígitos no apuntan directamente a DPD Austria, ya que sirv
 
 **Qué ves.** El estado, el historial con el texto de myDPD y la ciudad y país de cada depósito, y la hora de entrega en hora de Austria (un escaneo en otro huso horario conserva su hora local). Un paquete en punto Pickup figura como «Listo para recoger». Peek omite nombres, direcciones, franja horaria, punto Pickup, quién firmó y opciones de entrega, y no muestra fecha prevista; myDPD tampoco da el peso. Consulta el punto Pickup en myDPD o en el aviso, y el código en el correo o SMS de DPD.
 
-Mientras el paquete está abierto en Peek, o el día de la entrega con las notificaciones activadas, Peek lo comprueba hasta cada 10 minutos, y cada 2 minutos desde las 6:00, hora de Austria, el día que DPD lo escanea en reparto, mientras responda el propio rastreador de DPD Austria (solo a través de servicios de seguimiento, cada hora, cada 3 horas tras un día sin novedades y hasta cada 15 minutos ese día); si no, cada hora. Puedes elegir alertas de «Cada escaneo», «Pasos importantes» o «Solo la entrega». Tras dos días sin novedades (12 horas si sigue en «Etiqueta creada» o «Admitido por el transportista»), Peek revisa cada hora, y cada 6 horas tras siete días sin novedades en «Etiqueta creada». Cuando las notificaciones del paquete están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto. Si el paquete pasa cuatro días sin una línea nueva en «Etiqueta creada», «Admitido por el transportista» o «En tránsito», Peek muestra «Sin novedades desde el …» con el día de esa línea y un enlace «Pide ayuda a DPD Austria». Para cambiar la entrega, usa myDPD.
+Mientras el paquete está abierto en Peek, o el día de la entrega con las notificaciones activadas, Peek lo comprueba hasta cada 10 minutos, y cada 2 minutos desde las 6:00, hora de Austria, el día que DPD lo escanea en reparto, mientras responda el propio rastreador de DPD Austria (solo a través de servicios de seguimiento, cada hora, cada 3 horas tras un día sin novedades y hasta cada 15 minutos ese día); si no, cada hora. El día de entrega, tras unas horas sin novedades, Peek comprueba con menos frecuencia. Puedes elegir alertas de «Cada escaneo», «Pasos importantes» o «Solo la entrega». Tras dos días sin novedades (12 horas si sigue en «Etiqueta creada» o «Admitido por el transportista»), Peek revisa cada hora, y cada 6 horas tras siete días sin novedades en «Etiqueta creada». Cuando las notificaciones del paquete están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto. Si el paquete pasa cuatro días sin una línea nueva en «Etiqueta creada», «Admitido por el transportista» o «En tránsito», Peek muestra «Sin novedades desde el …» con el día de esa línea y un enlace «Pide ayuda a DPD Austria». Para cambiar la entrega, usa myDPD.
 
 ## Preguntas sobre el seguimiento de DPD en Austria
 

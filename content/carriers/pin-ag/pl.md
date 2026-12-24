@@ -3,7 +3,7 @@ title: Śledzenie PIN AG: listy polecone, paczki i odbiór w bazie
 description: Śledź list lub paczkę PIN AG w Niemczech: które przesyłki mają śledzenie, co oznaczają niemieckie statusy, odbiór z oddziału i kontakt z PIN.
 slug: sledzenie-pin-ag
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 PIN AG to firma pocztowa z Berlina, niezależna od Deutsche Post, zatrudniająca około 1300 osób. Doręcza listy, listy polecone (Einschreiben), paczki oraz zamówienia z Amazon, medimops i rebuy. Tylko część tych przesyłek ma śledzenie. Przesyłkę sprawdzisz na [stronie śledzenia PIN AG](https://sendungsverfolgung.pin-ag.de/) (Sendungsverfolgung) lub po wklejeniu numeru w pole powyżej. Numer pochodzi od nadawcy: sklep podaje go w e-mailu o wysyłce, a w przypadku listu poleconego zapytaj nadawcę.
@@ -85,7 +85,7 @@ Peek nie może skontaktować się w twoim imieniu z PIN AG ani z nadawcą. Dane 
 Wklej numer do [Peek](/), z nawiasami lub bez: Peek automatycznie łączy ostatnią cyfrę w nawiasie z resztą numeru.
 
 - **16 cyfr zaczynających się od 0100.** Ponieważ inni przewoźnicy też używają 16 cyfr, Peek odpytuje najbardziej prawdopodobnych według twojego kraju (regionu telefonu albo strefy czasowej przeglądarki). W Niemczech pyta najpierw PIN AG. W trakcie sprawdzania widać „Sprawdzanie usług śledzenia…”. Gdy PIN zna przesyłkę, pojawia się „PIN AG ma tę przesyłkę.” i Peek zapisuje ją pod PIN AG. Poza Niemcami Peek pyta PIN AG dopiero wtedy, gdy pozostali przewoźnicy nie znają numeru.
-- **Jeszcze niewidoczna.** Dodaj ją mimo to. W Niemczech, gdy Peek zapytał PIN, a numeru jeszcze nie ma, widać „Oczekiwanie na pierwszy skan przewoźnika PIN AG” i „Prawdopodobnie PIN AG”, a Peek dalej pyta PIN. Po tygodniu Peek poprosi o sprawdzenie numeru u nadawcy lub wybór innego przewoźnika.
+- **Jeszcze niewidoczna.** Dodaj ją mimo to. W Niemczech, gdy Peek zapytał PIN, a numeru jeszcze nie ma, strona przesyłki pyta „Wiesz, kto dostarcza przesyłkę?”, z PIN AG na pierwszym miejscu, a Peek dalej pyta PIN. Po tygodniu Peek poprosi o sprawdzenie numeru u nadawcy.
 - **13 cyfr.** Po samej długości Peek nie rozpozna PIN. Wklej numer mimo wszystko: Peek obsługuje ponad 5500 przewoźników. Kliknij „Zmień” i wybierz PIN AG (wpisz PIN). W już dodanej paczce użyj „Zmień przewoźnika”.
 - **Link do strony śledzenia PIN** z twoim numerem od razu wskazuje PIN AG („Wykryty przewoźnik”).
 

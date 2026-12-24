@@ -3,7 +3,7 @@ title: Rastreamento NZ Post: códigos, status e retirada
 description: Rastreie uma encomenda NZ Post ou CourierPost: onde achar o código, significado dos status, aviso deixado, Collect my parcel, atrasos e contatos.
 slug: nz-post-tracking
 published: 2026-11-27
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 A NZ Post é o serviço postal estatal da Nova Zelândia, e seus serviços de courier CourierPost são rastreados da mesma forma. Você pode acompanhar uma encomenda na ferramenta [Track a parcel](https://www.nzpost.co.nz/tools/tracking) em nzpost.co.nz, no [aplicativo NZ Post](https://www.nzpost.co.nz/personal/app) ou colando o código na caixa acima.
@@ -95,7 +95,7 @@ O [Peek](/) identifica NZ Post imediatamente para códigos postais terminados em
 
 O Peek lê o próprio rastreamento da NZ Post e exibe a etapa, cada leitura com seu depósito no mapa e o horário da entrega. Ele omite foto de entrega, data prevista e local de retirada, e não redireciona encomendas nem configura Leave my parcel.
 
-Com a encomenda aberta no Peek, ou no dia da entrega com notificações ligadas, o Peek consulta a cada 10 minutos no máximo, e a cada 2 minutos a partir das 6h (horário da Nova Zelândia) no dia em que aparece `With courier for delivery`, enquanto o rastreador da NZ Post responder (só via serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos nesse dia). Após dois dias sem novidade (12 horas em "Etiqueta criada" ou "Recebida pela transportadora"), verifica de hora em hora, e a cada 6 horas após sete dias em "Etiqueta criada". Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega.
+Com a encomenda aberta no Peek, ou no dia da entrega com notificações ligadas, o Peek consulta a cada 10 minutos no máximo, e a cada 2 minutos a partir das 6h (horário da Nova Zelândia) no dia em que aparece `With courier for delivery`, enquanto o rastreador da NZ Post responder (só via serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos nesse dia). No dia da entrega, após algumas horas sem novidades, o Peek verifica com menos frequência. Após dois dias sem novidade (12 horas em "Etiqueta criada" ou "Recebida pela transportadora"), verifica de hora em hora, e a cada 6 horas após sete dias em "Etiqueta criada". Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega.
 
 Quando a última leitura completa quatro dias em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito", o Peek exibe "Sem atualizações desde seg 12 out" e a nota "É comum uma encomenda ficar sem atualizações em voos longos, na alfândega ou no fim de semana.", com o link "Pedir ajuda a NZ Post". Após três semanas sem nova leitura, exibe "Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, fale com o vendedor."
 

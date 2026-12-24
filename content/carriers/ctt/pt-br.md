@@ -3,7 +3,7 @@ title: Rastreamento CTT Portugal: códigos, status e alfândega
 description: Rastreie encomendas dos CTT de Portugal: formatos de código, status do Seguir objeto, prazos de retirada e Locky, taxas alfandegárias e atendimento.
 slug: rastreamento-ctt-portugal
 published: 2026-11-24
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Os CTT (CTT – Correios de Portugal) são o serviço postal nacional de Portugal, com um braço expresso chamado CTT Expresso. Você pode rastrear um volume pelo "Seguir objeto" em [ctt.pt](https://www.ctt.pt/feapl_2/app/open/objectSearch/objectSearch.jspx?request_locale=pt) (que tem versão em inglês), pelo app dos CTT ou colando o código na caixa acima. O número chega por SMS ou e-mail dos CTT, em aviso impresso ou enviado pelo remetente.
@@ -95,7 +95,7 @@ O Peek mostra o status e as 20 movimentações mais recentes com local aproximad
 
 Os códigos de 22 e 25 dígitos da CTT Express (`00`, quatro dígitos, `00`, 14 dígitos e `001` no de 25) vão para a entrada separada da CTT Express no Peek, que mostra histórico sem locais, previsão de entrega, peso e horário da entrega.
 
-Enquanto você mantiver a encomenda aberta, ou no dia da entrega com as notificações ativadas, o Peek verifica até a cada 10 minutos, ou a cada 2 minutos a partir das 6h no horário local no dia em que os CTT registram saída para entrega, enquanto o próprio rastreador dos CTT responde (só por serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos nesse dia); caso contrário, de hora em hora. Ele pode avisar quando o status muda. Após dois dias sem novidades (ou 12 horas ainda em "Etiqueta criada" ou "Recebida pela transportadora"), verifica de hora em hora, e a cada 6 horas após sete dias sem novidades em "Etiqueta criada". Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega.
+Enquanto você mantiver a encomenda aberta, ou no dia da entrega com as notificações ativadas, o Peek verifica até a cada 10 minutos, ou a cada 2 minutos a partir das 6h no horário local no dia em que os CTT registram saída para entrega, enquanto o próprio rastreador dos CTT responde (só por serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos nesse dia); caso contrário, de hora em hora. No dia da entrega, após algumas horas sem novidades, o Peek verifica com menos frequência. Ele pode avisar quando o status muda. Após dois dias sem novidades (ou 12 horas ainda em "Etiqueta criada" ou "Recebida pela transportadora"), verifica de hora em hora, e a cada 6 horas após sete dias sem novidades em "Etiqueta criada". Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega.
 
 ## Perguntas frequentes sobre rastreamento CTT
 

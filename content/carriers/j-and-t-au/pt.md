@@ -3,7 +3,7 @@ title: Seguimento J&T Express Australia: códigos JTAU e estados
 description: Segue uma encomenda J&T Express Australia: formato JTAU de 12 algarismos, estados em inglês, foto de entrega, linha 13 18 18 e seguimento Peek.
 slug: seguimento-jt-express-australia
 published: 2026-11-21
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 A J&T Express Australia (*J&T Express Australia Pty Ltd*, com sede social em Villawood, Nova Gales do Sul) é o ramo australiano do grupo J&T Express, presente no Sudeste Asiático e na China continental. Entrega encomendas na Austrália para plataformas de comércio eletrónico, marcas e retalhistas, incluindo compras vindas do estrangeiro depois de desalfandegadas. Os seus números começam por `JTAU`: cola o teu na caixa acima ou pesquisa-o no [localizador oficial da J&T Australia](https://www.jtexpress.au/tracking). A loja envia-te o código no e-mail de expedição ou na página da encomenda.
@@ -84,7 +84,7 @@ O [Peek](/) identifica logo a J&T Express Australia a partir de um número `JTAU
 
 O Peek interroga o localizador oficial em `UTC` (`GMT+0000`) e converte o momento exato de cada leitura para o fuso do teu dispositivo («Horas no teu fuso horário: …»), guardando até às 100 mais recentes, sem mapa, data prevista, peso, contactos de agência nem foto de entrega (acessível pela ligação no SMS). Se o localizador da J&T falhar ou ainda não conhecer o número, o Peek recorre a serviços de seguimento.
 
-O Peek verifica até a cada 10 minutos com a encomenda aberta ou no dia da entrega com notificações ativas, e até a cada 2 minutos desde as `06:00` locais no dia em que a J&T regista «Em distribuição» enquanto o localizador da J&T responder (por serviços de seguimento: de hora a hora, a cada 3 h após um dia calmo e até a cada 15 minutos no dia da entrega com a encomenda aberta ou alertas ativos); nos restantes casos, e após 12 horas em «Aceite pela transportadora» ou dois dias sem leituras, de hora a hora, e de 6 em 6 horas após sete dias em «Etiqueta criada». Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-a de 6 em 6 horas, mesmo em distribuição. Notificações à escolha: «Todos os registos», «Passos importantes» ou «Só a entrega». O Peek não pode contactar a J&T ou a loja nem alterar a morada.
+O Peek verifica até a cada 10 minutos com a encomenda aberta ou no dia da entrega com notificações ativas, e até a cada 2 minutos desde as `06:00` locais no dia em que a J&T regista «Em distribuição» enquanto o localizador da J&T responder (por serviços de seguimento: de hora a hora, a cada 3 h após um dia calmo e até a cada 15 minutos no dia da entrega com a encomenda aberta ou alertas ativos); nos restantes casos, e após 12 horas em «Aceite pela transportadora» ou dois dias sem leituras, de hora a hora, e de 6 em 6 horas após sete dias em «Etiqueta criada». No dia da entrega, após algumas horas sem novidades, o Peek verifica com menos frequência. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-a de 6 em 6 horas, mesmo em distribuição. Notificações à escolha: «Todos os registos», «Passos importantes» ou «Só a entrega». O Peek não pode contactar a J&T ou a loja nem alterar a morada.
 
 ## Perguntas frequentes sobre o seguimento da J&T Express Australia
 

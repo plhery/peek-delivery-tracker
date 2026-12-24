@@ -3,7 +3,7 @@ title: Tracciamento Metropolitan Warehouse (MWD): mobili
 description: Traccia un ordine Metropolitan Warehouse & Delivery (MWD): codice a 12 cifre, stati, appuntamento di consegna, reclami danni entro 30 giorni e contatti.
 slug: tracciamento-metropolitan-warehouse
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Metropolitan Warehouse & Delivery (MWD) è un’azienda familiare statunitense di trasporto mobili e logistica 3PL fondata nel 1989 a Perth Amboy, New Jersey. Attraverso 47 hub e piattaforme di cross-docking consegna a domicilio per negozi online, marchi di arredamento e designer nei 48 Stati contigui degli Stati Uniti. Inserisci il codice di 12 cifre sulla [pagina di tracciamento MWD](https://www.gomwd.com/track-a-shipment) o incollalo nel campo qui sopra.
@@ -83,7 +83,7 @@ La sezione *Info About My Order* è destinata ai clienti aziendali (i rivenditor
 
 Peek legge il tracker di MWD: stato, cronologia nel testo inglese di MWD, città e Stato di ogni voce sulla mappa e il peso, in chilogrammi o in libbre secondo le tue impostazioni. Mostra ogni orario nel fuso orario del tuo dispositivo e lo indica sotto la cronologia. Esclude i riferimenti d’ordine e cliente, numero PRO di un corriere partner, numero di colli, volume e barra di avanzamento. Non mostra data stimata, prova di consegna o tracciamento live della squadra e non segue eventuali corrieri partner.
 
-Peek interroga direttamente MWD fino a ogni 10 minuti mentre tieni aperto l’ordine o nel giorno di consegna con avvisi attivi, e ogni 2 minuti dalle 6 ora locale nel giorno in cui compare `Arrived at Delivery Location`; altrimenti ogni ora. Dopo 12 ore in «Etichetta creata» o «Preso in carico», o dopo due giorni senza nuovi eventi, controlla ogni ora anche a schermata aperta, e ogni 6 ore dopo sette giorni ancora in «Etichetta creata». Tramite servizi di tracciamento di supporto controlla ogni ora, ogni 3 ore dopo un giorno senza novità e fino a ogni 15 minuti il giorno della consegna. Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna.
+Peek interroga direttamente MWD fino a ogni 10 minuti mentre tieni aperto l’ordine o nel giorno di consegna con avvisi attivi, e ogni 2 minuti dalle 6 ora locale nel giorno in cui compare `Arrived at Delivery Location`; altrimenti ogni ora. Nel giorno della consegna, dopo qualche ora senza novità, Peek controlla meno spesso. Dopo 12 ore in «Etichetta creata» o «Preso in carico», o dopo due giorni senza nuovi eventi, controlla ogni ora anche a schermata aperta, e ogni 6 ore dopo sette giorni ancora in «Etichetta creata». Tramite servizi di tracciamento di supporto controlla ogni ora, ogni 3 ore dopo un giorno senza novità e fino a ogni 15 minuti il giorno della consegna. Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna.
 
 Se un ordine in «Etichetta creata», «Preso in carico» o «In transito» resta quattro giorni senza nuove scansioni, Peek lo segnala con il giorno dell’ultima scansione (ad esempio «Nessun aggiornamento da lun 12 ott»), mostra «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.» e offre il link «Chiedi aiuto a Metropolitan Warehouse & Delivery» alla pagina contatti di MWD. Oltre tre settimane senza novità mostra: «Niente di nuovo da più di tre settimane. Se il pacco non è ancora arrivato, contatta il venditore.»
 

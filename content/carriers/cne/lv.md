@@ -3,7 +3,7 @@ title: CNE Express izsekošana: 3A5V numuri, statusi un kontakti
 description: Izsekojiet CNE Express (递一物流) paku no Ķīnas: 3A5V… formāts, Arrived at destination un muitas statusi, vietējie partneri, piegādes laiki un kontakti.
 slug: cne-express-sutijuma-sekosana
 published: 2026-12-05
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Izsekojiet CNE Express (递一物流, CNE EXPRESS CO LTD, dibināts Šanhajā 2003. gadā) paku no Ķīnas, ielīmējot tās `3A5V` + 9 ciparu numuru augstāk esošajā laukā vai [CNE izsekošanas lapā angļu valodā](https://www.cne.com/en/track). CNE piegādā pārrobežu pasūtījumus eBay, Walmart, TikTok, Temu un SHEIN pārdevēju uzdevumā un nodod galīgo piegādi vietējiem partneriem, piemēram, USPS, Royal Mail, DHL, La Poste, Evri, GLS vai DPD — pārbaudiet `Last mile number` sadaļā `Shipment Information` CNE izsekotājā vai ļaujiet Peek automātiski sekot atpazītajām nodošanām.
@@ -107,7 +107,7 @@ Peek lasa CNE paša izsekošanu: statusu, katru rindiņu ar tās vietu, galamēr
 
 Kad CNE nosauc piegādājošo pārvadātāju un dod tā numuru, Peek jautā arī tam pārvadātājam: vienam no trim iepriekš minētajiem, jūsu valsts pastam ar pasta sūtījuma numuru (divi burti, deviņi cipari, divi burti) vai tam vienīgajam pārvadātājam, uz kuru norāda šī numura forma. Tiklīdz šis pārvadātājs parāda skenējumu, kas ir vismaz tikpat svaigs kā jaunākais pie CNE, Peek turpina sekot pakai tur un saglabā CNE vēsturi.
 
-Kamēr paka ir atvērta vai tās piegādes dienā ar ieslēgtiem paziņojumiem, Peek pārbauda līdz ik pēc 10 minūtēm un līdz ik pēc 2 minūtēm no plkst. 6:00 pēc jaunākā skenējuma pulksteņa (UTC, ja skenējums nenorāda laika joslu) dienā, kad CNE noskenē paku piegādei, kamēr CNE paša izsekotājs atbild (tikai caur izsekošanas servisiem — reizi stundā, ik pēc 3 stundām pēc klusas dienas un līdz ik pēc 15 minūtēm tajā dienā); citādi reizi stundā. Kad piegādi pārņem cits pārvadātājs, Peek seko tā tempam. Pēc divām dienām bez jaunumiem (12 stundām, kamēr paka joprojām rāda "Label created" vai "Received by carrier") Peek pārbauda reizi stundā, un ik pēc 6 stundām pēc septiņām dienām bez jaunumiem pie "Label created". Kad pakas paziņojumi ir izslēgti un pēdējās stundas laikā neviens nav atvēris Peek vai pakas saiti, Peek to pārbauda ik pēc 6 stundām, arī tad, kad paka jau ir nodota piegādei. Tas var paziņot par "Every scan", "Important steps" vai "Delivery only". Tas nevar sazināties ar CNE vai pārdevēju jūsu vietā.
+Kamēr paka ir atvērta vai tās piegādes dienā ar ieslēgtiem paziņojumiem, Peek pārbauda līdz ik pēc 10 minūtēm un līdz ik pēc 2 minūtēm no plkst. 6:00 pēc jaunākā skenējuma pulksteņa (UTC, ja skenējums nenorāda laika joslu) dienā, kad CNE noskenē paku piegādei, kamēr CNE paša izsekotājs atbild (tikai caur izsekošanas servisiem — reizi stundā, ik pēc 3 stundām pēc klusas dienas un līdz ik pēc 15 minūtēm tajā dienā); citādi reizi stundā. Piegādes dienā Peek pēc dažām stundām bez jaunumiem pārbauda retāk. Kad piegādi pārņem cits pārvadātājs, Peek seko tā tempam. Pēc divām dienām bez jaunumiem (12 stundām, kamēr paka joprojām rāda "Label created" vai "Received by carrier") Peek pārbauda reizi stundā, un ik pēc 6 stundām pēc septiņām dienām bez jaunumiem pie "Label created". Kad pakas paziņojumi ir izslēgti un pēdējās stundas laikā neviens nav atvēris Peek vai pakas saiti, Peek to pārbauda ik pēc 6 stundām, arī tad, kad paka jau ir nodota piegādei. Tas var paziņot par "Every scan", "Important steps" vai "Delivery only". Tas nevar sazināties ar CNE vai pārdevēju jūsu vietā.
 
 ## Jautājumi par CNE Express izsekošanu
 

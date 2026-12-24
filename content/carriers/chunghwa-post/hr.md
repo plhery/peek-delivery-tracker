@@ -3,7 +3,7 @@ title: Chunghwa Post (Taiwan Post) praćenje: brojevi i statusi
 description: Pratite paket Chunghwa Post (Taiwan Post / 中華郵政): 13-znakovni TW brojevi, kineski statusi, predaja europskim poštama, carina i 0800-700-365.
 slug: chunghwa-post-pracenje-posiljke
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-25
 ---
 
 Pratite paket Chunghwa Posta (Taiwan Post / 中華郵政, nacionalna pošta Tajvana) lijepljenjem njegova 13-znakovnog međunarodnog broja (dva slova poput `EE`, `RR`, `LX` ili `CP`, devet znamenki i `TW`) u gornje polje ili u [Track & Trace Service](https://postserv.post.gov.tw/pstmail/main_mail.html?targetTxn=EB500201) Chunghwa Posta. Čim skeniranja pokažu `已出口－資料詳如右方` (izvezeno s Tajvana), nacionalna pošta vaše odredišne zemlje preuzima s istim brojem `TW` — Peek automatski provjerava i Chunghwa Post i vašu lokalnu poštu.
@@ -109,7 +109,7 @@ Peek čita međunarodno praćenje Chunghwa Posta i prikazuje svako skeniranje na
 
 Za broj koji završava na `TW` Peek istim brojem pita i nacionalnu poštu zemlje iz koje ga pratite: Poste Italiane iz Italije, DHL iz Njemačke, Correos iz Španjolske, Royal Mail iz Ujedinjenog Kraljevstva (Parcelforce za EMS). Prelazi na tu poštu čim pokaže svježa skeniranja i čuva povijest Chunghwa Posta. Obrnuto, kada praćenje vaše pošte navede Tajvan kao odredište, Peek pita Chunghwa Post brojem vaše pošte, osim ako počinje slovom U.
 
-Dok paket imate otvoren, ili na dan njegove dostave s uključenim obavijestima, Peek provjerava do svakih 10 minuta, i do svake 2 minute čim je paket na dostavi; inače, i nakon dva dana bez novosti (12 sati dok paket još prikazuje "Label created" ili "Received by carrier"), provjerava svakog sata, i svakih 6 sati nakon sedam dana bez novosti na "Label created". Provjere svake 2 minute traju od 6:00 po lokalnom vremenu na dan kada paket krene na dostavu, dok odgovara vlastiti alat za praćenje Chunghwa Posta ili vaše pošte (nakon predaje, ritmom vaše pošte); putem servisa za praćenje to je do svakih 15 minuta tog dana, a inače svakog sata, ili svaka 3 sata nakon dana bez novosti. Kada su obavijesti za paket isključene i nitko u posljednjih sat vremena nije otvorio Peek ni poveznicu paketa, Peek ga provjerava svakih 6 sati, čak i kada je paket na dostavi. Može vas obavještavati za "Every scan", "Important steps" ili "Delivery only". Ne može kontaktirati Chunghwa Post, vašu poštu ni trgovinu umjesto vas.
+Dok paket imate otvoren, ili na dan njegove dostave s uključenim obavijestima, Peek provjerava do svakih 10 minuta, i do svake 2 minute čim je paket na dostavi; inače, i nakon dva dana bez novosti (12 sati dok paket još prikazuje "Label created" ili "Received by carrier"), provjerava svakog sata, i svakih 6 sati nakon sedam dana bez novosti na "Label created". Provjere svake 2 minute traju od 6:00 po lokalnom vremenu na dan kada paket krene na dostavu, dok odgovara vlastiti alat za praćenje Chunghwa Posta ili vaše pošte (nakon predaje, ritmom vaše pošte); putem servisa za praćenje to je do svakih 15 minuta tog dana, a inače svakog sata, ili svaka 3 sata nakon dana bez novosti. Na dan dostave Peek nakon nekoliko sati bez novosti provjerava rjeđe. Kada su obavijesti za paket isključene i nitko u posljednjih sat vremena nije otvorio Peek ni poveznicu paketa, Peek ga provjerava svakih 6 sati, čak i kada je paket na dostavi. Može vas obavještavati za "Every scan", "Important steps" ili "Delivery only". Ne može kontaktirati Chunghwa Post, vašu poštu ni trgovinu umjesto vas.
 
 ## Pitanja o praćenju Chunghwa Posta
 

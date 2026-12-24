@@ -3,7 +3,7 @@ title: Tracciamento SHENGAO: numeri SA…GJ, stati e consegna
 description: Traccia un pacco SHENGAO (盛傲) da Shenzhen: com'è fatto il numero SA…GJ, cosa vogliono dire gli stati, chi consegna in Italia, dogana e uso di Peek.
 slug: tracciamento-shengao
 published: 2026-12-06
-updated: 2026-12-22
+updated: 2026-12-25
 ---
 
 SHENGAO (深圳市盛傲国际物流有限公司, Shenzhen Shengao International Logistics) è uno spedizioniere di Shenzhen, in Cina, che porta all'estero le merci per conto dei suoi clienti: esportazione via aerea e via mare, sdoganamento, transito e magazzino, più linee dedicate ai piccoli pacchi dei venditori online. Il suo numero di tracciamento ha 14 caratteri, `SA`, dieci cifre e `GJ`: incollalo nel riquadro qui sopra, oppure cercalo nella casella 快递查询 (ricerca spedizioni) del sito di SHENGAO, shengaoguojiwuliu.com. Peek legge direttamente il tracker di SHENGAO, mostra in inglese le righe cinesi che conosce e converte gli orari di Pechino nel tuo fuso orario.
@@ -86,7 +86,7 @@ Per la consegna in Italia, i contatti di iMile come li riporta la sua Carta dei 
 
 Peek segue oltre 5.500 corrieri, SHENGAO compreso: un numero `SA…GJ` o un link del tracker di SHENGAO viene riconosciuto subito. Peek legge lo stato, ogni riga con il suo luogo e il Paese di destinazione. Non c'è una data di consegna prevista, perché SHENGAO non la fornisce.
 
-Mentre tieni aperto il pacco, o quando è «In consegna» e hai le notifiche attive, Peek controlla SHENGAO fino a ogni 10 minuti (fino a ogni 2 minuti nel giorno in cui è in consegna, dalle 6:00 sull'orologio del corriere); altrimenti ogni ora, e ogni 6 ore dopo sette giorni senza novità su «Etichetta creata». Se risponde solo un servizio di tracciamento: ogni ora, ogni 3 ore dopo un giorno senza novità, fino a ogni 15 minuti quando è in consegna. Con le notifiche del pacco disattivate e nessuno che abbia aperto Peek o il link del pacco nell'ultima ora, ogni 6 ore, anche in consegna.
+Mentre tieni aperto il pacco, o quando è «In consegna» e hai le notifiche attive, Peek controlla SHENGAO fino a ogni 10 minuti (fino a ogni 2 minuti nel giorno in cui è in consegna, dalle 6:00 sull'orologio del corriere); altrimenti ogni ora, e ogni 6 ore dopo sette giorni senza novità su «Etichetta creata». Nel giorno della consegna, dopo qualche ora senza novità, Peek controlla meno spesso. Se risponde solo un servizio di tracciamento: ogni ora, ogni 3 ore dopo un giorno senza novità, fino a ogni 15 minuti quando è in consegna. Con le notifiche del pacco disattivate e nessuno che abbia aperto Peek o il link del pacco nell'ultima ora, ogni 6 ore, anche in consegna.
 
 Se un pacco su «Etichetta creata», «Preso in carico» o «In transito» resta quattro giorni senza nuove scansioni, Peek mostra il giorno dell'ultima («Nessun aggiornamento da lun 12 ott») e la nota «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.» Dopo più di tre settimane la nota diventa «Niente di nuovo da più di tre settimane. Se il pacco non è ancora arrivato, contatta il venditore.» Un pacco ancora su «Etichetta creata» non riceve queste note.
 

@@ -3,7 +3,7 @@ title: Rastreamento SPX Express Singapura: Shopee e status
 description: Rastreie encomendas SPX Express (Shopee Xpress) em Singapura: códigos SPXSG e SG, status explicados, GST de importação e o que fazer se parar.
 slug: spx-express-singapore-tracking
 published: 2026-11-26
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 A SPX Express Singapore, também chamada de Shopee Xpress ou Shopee Express, entrega encomendas em Singapura. Ela transporta pedidos da Shopee, incluindo pacotes de vendedores na China que passam pelo centro de triagem da Shopee em Hong Kong. O rastreador próprio da SPX fica em spx.sg. Para acompanhar um pacote aqui, cole o número na caixa acima. Em um pedido da Shopee, abra o pedido no app ou site da Shopee e copie o código de rastreamento nas informações de envio.
@@ -96,7 +96,7 @@ Adicionada sem transportadora, a encomenda mostra "Ainda sem histórico de rastr
 
 Se o rastreador da SPX ficar indisponível, o Peek mostra o que os serviços de rastreamento informam, nas palavras deles.
 
-**Consultas e alertas.** Enquanto você mantém a encomenda aberta no Peek, ou no dia da entrega com notificações ativadas, o Peek consulta a SPX diretamente até a cada 10 minutos, e até a cada 2 minutos a partir das 6h (horário de Singapura) no dia em que a SPX registrar saída para entrega, enquanto o próprio rastreador da SPX responder (só por serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos nesse dia). Nos demais casos, e após dois dias sem novidades (12 horas enquanto ainda estiver em "Etiqueta criada" ou "Recebida pela transportadora"), consulta de hora em hora; após sete dias sem novidades em "Etiqueta criada", a cada 6 horas. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega. Alertas: "Cada movimentação", "Etapas importantes" ou "Só a entrega". O Peek não pode entrar em contato com a SPX, a Shopee nem o vendedor em seu nome.
+**Consultas e alertas.** Enquanto você mantém a encomenda aberta no Peek, ou no dia da entrega com notificações ativadas, o Peek consulta a SPX diretamente até a cada 10 minutos, e até a cada 2 minutos a partir das 6h (horário de Singapura) no dia em que a SPX registrar saída para entrega, enquanto o próprio rastreador da SPX responder (só por serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos nesse dia). Nos demais casos, e após dois dias sem novidades (12 horas enquanto ainda estiver em "Etiqueta criada" ou "Recebida pela transportadora"), consulta de hora em hora; após sete dias sem novidades em "Etiqueta criada", a cada 6 horas. No dia da entrega, após algumas horas sem novidades, o Peek verifica com menos frequência. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega. Alertas: "Cada movimentação", "Etapas importantes" ou "Só a entrega". O Peek não pode entrar em contato com a SPX, a Shopee nem o vendedor em seu nome.
 
 ## Perguntas sobre o rastreamento da SPX Express Singapore
 

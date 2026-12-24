@@ -3,7 +3,7 @@ title: Rastreamento DayOne: códigos DOT, status e quem entrega
 description: Rastreie encomendas DayOne da China: formato de códigos DOT0/DOT1, status no DayOneTrack explicados, quem faz a entrega local e como resolver atrasos.
 slug: dayone-tracking
 published: 2026-11-26
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 A DayOne é o armazém que despacha pedidos online de lojas a partir da China. Ela não é uma transportadora: seu site afirma ser "o armazém de atendimento de pedidos, não uma prestadora de serviço de entrega". Outras empresas transportam o pacote, e o rastreador da DayOne, [DayOneTrack](https://www.dayonetrack.com/), em inglês e chinês, reúne as leituras delas. Consulte seu número `DOT` lá ou cole na caixa acima. A loja fornece esse número nos dados de envio do pedido.
@@ -104,7 +104,7 @@ Quando a DayOne fornece o fuso horário da leitura, o Peek usa esse fuso; sem el
 
 O site da DayOne não mostra o código da empresa local, mas sua consulta às vezes o retorna. O Peek então consulta também essa empresa — o correio do seu país em códigos postais de 13 caracteres (como Royal Mail, USPS, Canada Post, An Post ou Australia Post) ou a transportadora correspondente ao formato (como YunExpress para códigos `YT`). Assim que ela tiver leitura ao menos tão recente quanto a da DayOne, o Peek passa a acompanhá-la, lista o código dela ao lado do `DOT` e preserva o histórico da DayOne.
 
-Enquanto o pacote estiver aberto no Peek ou no dia da entrega com notificações ativadas, o Peek consulta até a cada 10 minutos, ou a cada 2 minutos a partir das 6h (horário local) no dia em que a DayOne registra saída para entrega enquanto o rastreador próprio responder. Após dois dias sem novidades (12 horas em "Etiqueta criada" ou "Recebida pela transportadora"), consulta de hora em hora, e a cada 6 horas após sete dias em "Etiqueta criada". Quando apenas serviços de rastreamento respondem, consulta de hora em hora, a cada 3 horas após um dia sem movimento e a cada 6 horas após sete dias em "Etiqueta criada"; no dia da entrega, até a cada 15 minutos com o pacote aberto ou notificações ativadas. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega.
+Enquanto o pacote estiver aberto no Peek ou no dia da entrega com notificações ativadas, o Peek consulta até a cada 10 minutos, ou a cada 2 minutos a partir das 6h (horário local) no dia em que a DayOne registra saída para entrega enquanto o rastreador próprio responder. No dia da entrega, após algumas horas sem novidades, o Peek verifica com menos frequência. Após dois dias sem novidades (12 horas em "Etiqueta criada" ou "Recebida pela transportadora"), consulta de hora em hora, e a cada 6 horas após sete dias em "Etiqueta criada". Quando apenas serviços de rastreamento respondem, consulta de hora em hora, a cada 3 horas após um dia sem movimento e a cada 6 horas após sete dias em "Etiqueta criada"; no dia da entrega, até a cada 15 minutos com o pacote aberto ou notificações ativadas. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega.
 
 O Peek pode notificar em "Cada movimentação", "Etapas importantes" ou "Só a entrega". Ele não pode contatar a DayOne nem a loja por você.
 

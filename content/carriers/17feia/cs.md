@@ -3,7 +3,7 @@ title: Sledování 17FEIA: čísla FEI…YQ, stavy a doručení
 description: Sledujte balík 17FEIA (一起飞) z Číny: 17znakový formát FEI…YQ, stavy "Awaiting carrie scan" a celnice, předání DPD/DHL/FedEx a kontakt na podporu.
 slug: 17feia-sledovani-zasilky
 published: 2026-12-05
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Sledujte balík 17FEIA (一起飞, Shanghai Hongshan International Logistics / 上海宏杉国际物流) z Číny vložením jeho 17znakového čísla `FEI…YQ` (`FEI`, dvě písmena jako `SZ`, deset číslic a `YQ`) do pole výše nebo na www.17feia.com. 17FEIA odesílá balíky ze svých skladů v Šen-čenu nebo Šanghaji, vyřizuje dovozní celní řízení a předává doručení místnímu partnerovi — když její záznam uvede DPD Germany, DHL nebo FedEx s číslem partnera, Peek předání sleduje automaticky.
@@ -91,7 +91,7 @@ Peek zobrazuje stav, každý řádek v angličtině 17FEIA s místem, kde je uve
 
 Když 17FEIA uvede DPD Germany, DHL nebo FedEx s číslem tvaru tohoto dopravce, karta balíku to oznámí (například "Delivery with DPD Germany") a vypíše toto číslo za číslem 17FEIA. Dokud má tento dopravce pouze oznámení o balíku bez vlastního skenu, karta místo toho zobrazuje "Announced to …, not received yet". Jakmile tento dopravce ukáže sken alespoň tak čerstvý jako nejnovější od 17FEIA, Peek balík sleduje tam a zachová historii 17FEIA. Když sledování 17FEIA není dostupné, Peek se místo toho ptá sledovacích služeb a zobrazuje jejich historii jejich slovy.
 
-Dokud máte balík otevřený nebo v den jeho doručení se zapnutými oznámeními, Peek kontroluje až každých 10 minut a až každé 2 minuty od 6:00 místního času v den, kdy balík jde do rozvozu, dokud odpovídá vlastní sledování 17FEIA (pouze přes sledovací služby každou hodinu, každé 3 hodiny po klidném dni a až každých 15 minut v ten den); jinak každou hodinu. Po dvou dnech bez novinek (12 hodin, dokud balík stále ukazuje "Label created" nebo "Received by carrier") Peek kontroluje každou hodinu a každých 6 hodin po sedmi dnech bez novinek u "Label created". Když má balík vypnutá oznámení a nikdo za poslední hodinu neotevřel Peek ani odkaz balíku, Peek ho kontroluje každých 6 hodin, i když je balík v rozvozu. Může vás upozorňovat pro "Every scan", "Important steps" nebo "Delivery only"; "Important steps" zahrnuje celnici v přístavu odbavení, nikoli vývozní celní prohlášení v Číně. Peek nemůže za vás kontaktovat 17FEIA, prodejce ani vaši přeposílací službu.
+Dokud máte balík otevřený nebo v den jeho doručení se zapnutými oznámeními, Peek kontroluje až každých 10 minut a až každé 2 minuty od 6:00 místního času v den, kdy balík jde do rozvozu, dokud odpovídá vlastní sledování 17FEIA (pouze přes sledovací služby každou hodinu, každé 3 hodiny po klidném dni a až každých 15 minut v ten den); jinak každou hodinu. V den doručení Peek po několika hodinách bez zpráv kontroluje méně často. Po dvou dnech bez novinek (12 hodin, dokud balík stále ukazuje "Label created" nebo "Received by carrier") Peek kontroluje každou hodinu a každých 6 hodin po sedmi dnech bez novinek u "Label created". Když má balík vypnutá oznámení a nikdo za poslední hodinu neotevřel Peek ani odkaz balíku, Peek ho kontroluje každých 6 hodin, i když je balík v rozvozu. Může vás upozorňovat pro "Every scan", "Important steps" nebo "Delivery only"; "Important steps" zahrnuje celnici v přístavu odbavení, nikoli vývozní celní prohlášení v Číně. Peek nemůže za vás kontaktovat 17FEIA, prodejce ani vaši přeposílací službu.
 
 ## Otázky ke sledování 17FEIA
 

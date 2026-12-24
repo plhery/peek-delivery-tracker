@@ -3,7 +3,7 @@ title: CityMail 物流查询：BCM 单号、瑞典语状态与派送指南
 description: 查询瑞典 CityMail 包裹：了解 BCM 单号格式、瑞典语状态含义、派送时段、DHL 自提点与 iBoxen 快递柜及客服联系方式。
 slug: citymail-tracking
 published: 2026-11-27
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 CityMail 是一家瑞典包裹和信件投递公司，创立于 1991 年，拥有 1,200 名员工、104 个当地网点以及 4 座分拨中心。网店用它寄送包裹，企业用它投递信件、广告邮件和杂志。你可以通过 [CityMail 追踪页面](https://www.citymail.se/spara-paket/)（Spåra paket）、CityMail 短信中的链接查询，或直接把单号粘贴到上方输入框。追踪单号位于 CityMail 发给你的包裹短信或邮件中。
@@ -77,7 +77,7 @@ Peek 无法代替你联系 CityMail 或商家。以下信息来自 citymail.se�
 - **`BCM` 单号。** 直接粘贴到 [Peek](/)，系统会立即识别为 CityMail（“识别出的快递公司”），空格、连字符和大小写均不影响。
 - **CityMail 追踪链接。** 带有 `?search=` 及参考号的 tracking.citymail.se 链接同样会立刻识别为 CityMail，无论参考号是什么格式。
 - **其他参考号。** Peek 无法仅凭格式判断它属于 CityMail，也不会主动向 CityMail 查询。你仍可照常粘贴：Peek 跟踪 5,500 多家快递公司。随后点“更换”并选择 CityMail，即便 Peek 正在为其他快递公司显示“正在查询物流服务…”或已识别为其他快递公司也一样。对已添加的包裹请使用“更换快递公司”。针对 CityMail，Peek 接受 8 至 35 位且至少包含 1 位数字的字母数字组合；否则会提示 CityMail“不使用这种格式的单号”。
-- **尚未收录。** 在 CityMail 录入该单号前，包裹会显示“等待 CityMail 更新”，Peek 会持续查询；两天后仍未查到时，Peek 会提示你核对单号、更换快递公司或删除包裹。
+- **尚未收录。** 在 CityMail 录入该单号前，包裹会显示“等待 CityMail 更新”，Peek 会持续查询；两天后仍未查到时，Peek 会说明这一点，并提示境外包裹可能要过几天才会显示。
 
 **Peek 展示的信息。** 包括 CityMail 的状态以及每条扫描的时间、地点与瑞典语原文。由于 CityMail 的追踪页不带时区，Peek 均按瑞典时间读取。预订与已预报节点显示为“已生成面单”；抵达分拨中心和发往自提点显示为“运输中”（Peek 代码中没有映射为“派送中”的 CityMail 措辞）；`Paketet har levererats till ombud` 显示为“待取件”并附带自提点名称；送达措辞显示为“已签收”；投递失败显示为“派送未成功”，并在“CityMail 的原文”下展示 CityMail 的措辞；退件显示为“已寄回”。
 

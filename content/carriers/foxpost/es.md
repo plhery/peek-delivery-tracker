@@ -3,7 +3,7 @@ title: Seguimiento Foxpost: estados, taquillas y contacto
 description: Sigue un paquete de Foxpost en Hungría: número CLFOX, qué significan los estados húngaros, recogida en taquilla, plazos y contacto.
 slug: seguimiento-foxpost
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Foxpost es un servicio húngaro de paquetería que entrega en sus taquillas y a domicilio en toda Hungría; desde enero de 2026 absorbió además a Packeta Hungary. Sigue un envío en [foxpost.hu](https://foxpost.hu/csomagkovetes/) o pega su número en el recuadro superior. El número aparece al final del correo que envía Foxpost cuando se crea el paquete y suele empezar por `CLFOX`.
@@ -74,7 +74,7 @@ En las páginas de contacto de Foxpost:
 
 ## Seguir paquetes de Foxpost con Peek
 
-[Peek](/) identifica Foxpost al instante con un número `CLFOX`. Con un número de entrega a domicilio empezado por `66639` (de 10 a 20 dígitos), Peek pregunta primero a Foxpost junto a otros transportistas de igual longitud y asigna Foxpost en cuanto lo reconoce. Mientras Foxpost aún no lo conozca, Peek muestra «Probablemente Foxpost» y sigue comprobando. También puedes elegir Foxpost con «Cambiar» o pegar un enlace de foxpost.hu con `code=` (de /csomagkovetes/ o /en/parcel-tracking), que identifica Foxpost sea cual sea el número. Un número `Z` pasa a Packeta.
+[Peek](/) identifica Foxpost al instante con un número `CLFOX`. Con un número de entrega a domicilio empezado por `66639` (de 10 a 20 dígitos), Peek pregunta primero a Foxpost junto a otros transportistas de igual longitud y asigna Foxpost en cuanto lo reconoce. Mientras ninguno lo conozca, la página del paquete pregunta «¿Sabes quién lo entrega?», con Foxpost en primer lugar, y Peek sigue comprobando. También puedes elegir Foxpost con «Cambiar» o pegar un enlace de foxpost.hu con `code=` (de /csomagkovetes/ o /en/parcel-tracking), que identifica Foxpost sea cual sea el número. Un número `Z` pasa a Packeta.
 
 Peek muestra el historial de Foxpost leyendo sus horarios en hora de Budapest. Algunos escaneos siguen en húngaro. Puede mostrar el remitente (normalmente la tienda) y la taquilla de destino o espera, y avisarte cuando cambia el estado. No incluye fecha prevista ni peso, y omite el número de pedido y los datos de pago.
 

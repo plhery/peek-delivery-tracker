@@ -3,7 +3,7 @@ title: Chunghwa Post (Taiwan Post) sporing: numre og statuser
 description: Spor pakker med Chunghwa Post (Taiwan Post / 中華郵政): 13-tegns TW-numre, kinesiske statuser, overlevering i Europa, toll og 0800-700-365 kontakt.
 slug: chunghwa-post-sporing
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-25
 ---
 
 Spor en pakke med Chunghwa Post (Taiwan Post / 中華郵政, Taiwans nasjonale post) ved å lime inn det 13 tegn lange internasjonale nummeret (to bokstaver som `EE`, `RR`, `LX` eller `CP`, ni sifre og `TW`) i feltet over eller i Chunghwa Posts [Track & Trace Service](https://postserv.post.gov.tw/pstmail/main_mail.html?targetTxn=EB500201). Så snart skanningene viser `已出口－資料詳如右方` (eksportert fra Taiwan), tar den nasjonale posten i mottakerlandet ditt over med samme `TW`-nummer — Peek sjekker automatisk både Chunghwa Post og den lokale posten din.
@@ -109,7 +109,7 @@ Peek leser Chunghwa Posts internasjonale sporing og viser hver skanning på kine
 
 For et nummer som slutter på `TW` spør Peek også den nasjonale posten i landet du sporer fra, med samme nummer: Poste Italiane fra Italia, DHL fra Tyskland, Correos fra Spania, Royal Mail fra Storbritannia (Parcelforce for EMS). Det bytter til den posten så snart den viser ferske skanninger, og beholder Chunghwa Posts historikk. Motsatt, når sporingen til posten din oppgir Taiwan som destinasjon, spør Peek Chunghwa Post med postens nummer, med mindre det starter med U.
 
-Mens du har pakken åpen, eller på leveringsdagen med varsler på, sjekker Peek opptil hvert 10. minutt, og opptil hvert 2. minutt når pakken er ute til levering; ellers, og etter to dager uten nytt (12 timer mens pakken fortsatt viser "Label created" eller "Received by carrier"), sjekker det hver time, og hver 6. time etter sju dager uten nytt på "Label created". Sjekkene hvert 2. minutt kjører fra kl. 06:00 lokal tid dagen pakken går ut til levering, mens Chunghwa Posts eller din egen posts sporing svarer (etter overleveringen i din posts eget tempo); via sporingstjenester er det opptil hvert 15. minutt den dagen, og ellers hver time, eller hver 3. time etter et døgn uten nytt. Når varslene for pakken er av og ingen har åpnet Peek eller pakkens lenke den siste timen, sjekker Peek den hver 6. time, også når den er ute til levering. Det kan varsle deg ved "Every scan", "Important steps" eller "Delivery only". Det kan ikke kontakte Chunghwa Post, posten din eller butikken for deg.
+Mens du har pakken åpen, eller på leveringsdagen med varsler på, sjekker Peek opptil hvert 10. minutt, og opptil hvert 2. minutt når pakken er ute til levering; ellers, og etter to dager uten nytt (12 timer mens pakken fortsatt viser "Label created" eller "Received by carrier"), sjekker det hver time, og hver 6. time etter sju dager uten nytt på "Label created". Sjekkene hvert 2. minutt kjører fra kl. 06:00 lokal tid dagen pakken går ut til levering, mens Chunghwa Posts eller din egen posts sporing svarer (etter overleveringen i din posts eget tempo); via sporingstjenester er det opptil hvert 15. minutt den dagen, og ellers hver time, eller hver 3. time etter et døgn uten nytt. På leveringsdagen sjekker Peek sjeldnere etter noen timer uten nytt. Når varslene for pakken er av og ingen har åpnet Peek eller pakkens lenke den siste timen, sjekker Peek den hver 6. time, også når den er ute til levering. Det kan varsle deg ved "Every scan", "Important steps" eller "Delivery only". Det kan ikke kontakte Chunghwa Post, posten din eller butikken for deg.
 
 ## Spørsmål om Chunghwa Post-sporing
 

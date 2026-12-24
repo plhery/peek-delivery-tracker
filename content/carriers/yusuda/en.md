@@ -3,7 +3,7 @@ title: Yusuda tracking: SYD numbers, transit times and handoff
 description: Track a Yusuda (YUSUDA Global Logistics) parcel from China: SYD...YQ numbers, US, Canada and Europe transit times, local handoffs, customs and support.
 slug: yusuda-tracking
 published: 2026-12-08
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Yusuda — formally Guangzhou Yusuda Freight Forwarding Co., Ltd. (`广州裕速达货运代理有限公司`, also branded YUSUDA Global Logistics and `裕速达`) — is a cross-border freight forwarder based in Guangzhou, China. It ships e-commerce parcels from South China to the United States, Canada, Europe and global postal destinations, handing them to a local carrier after import customs. Paste your `SYD` number or `XM` reference in the box above to track your parcel, or use the tracking box on Yusuda's home page (`www.ysdhy.cn`). No number yet? See [how to find a tracking number](guide:find-tracking-number).
@@ -80,7 +80,7 @@ Skip the enquiry form on Yusuda's contact page: the page explicitly labels it a 
 
 ## Tracking a Yusuda parcel with Peek
 
-[Peek](/) names Yusuda straight away for `SYD` + 10 digits + `YQ` (`SYD4829173605YQ`, invented). For a 13-character reference starting with `XM`, one digit, four letters or digits that are not all digits, and six digits (`XM4A9K2738194`, invented), Peek asks Yusuda alone and shows "Probably Yusuda" while Yusuda hasn't listed it yet — except when the sixth and seventh characters are both letters, where Peek asks Yusuda together with Fermopoint instead. Tracking links carrying a `SYD…YQ` number work too; for an `XM` reference, paste the number alone.
+[Peek](/) names Yusuda straight away for `SYD` + 10 digits + `YQ` (`SYD4829173605YQ`, invented). For a 13-character reference starting with `XM`, one digit, four letters or digits that are not all digits, and six digits (`XM4A9K2738194`, invented), Peek asks Yusuda alone — except when the sixth and seventh characters are both letters, where Peek asks Yusuda together with Fermopoint instead. Tracking links carrying a `SYD…YQ` number work too; for an `XM` reference, paste the number alone.
 
 You can also choose Yusuda via "Change" while adding or "Change carrier" on a parcel you've already added (searching `Yusuda`, `YUSUDA Global Logistics` or `裕速达`). Peek can track only 6- to 40-character numbers of letters and digits at Yusuda; for any other number it says "Yusuda doesn’t issue numbers like this one".
 
@@ -92,7 +92,7 @@ Peek reads Yusuda directly and shows the status, scan history and locations, des
 
 After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), checks drop to hourly, and every 6 hours after seven days at "Label created". Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day the parcel is out for delivery while you have it open or notifications are on. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery.
 
-**Waiting, quiet parcels and alerts.** Until Yusuda lists a first scan on a parcel filed under Yusuda, Peek shows "Waiting for Yusuda"; after two days with the number still unknown, it says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. For an `XM` reference Peek shows "Waiting for Yusuda’s first scan" instead, keeps its regular pace for 30 days on a parcel in a Peek account, and after a week the parcel's page says "Yusuda still doesn’t list it after a week. Check the number with the sender, or choose another carrier."
+**Waiting, quiet parcels and alerts.** Until Yusuda lists a first scan on a parcel filed under Yusuda, Peek shows "Waiting for Yusuda"; after two days with the number still unknown, it says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. For an `XM` reference, the parcel's page asks "Do you know who delivers it?", with Yusuda first. Peek keeps its regular pace for 30 days instead, and after a week the page adds "Still not found after a week: check the number with the sender."
 
 After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to Yusuda yet." (unless Yusuda's tracker wrote the route in advance). When the newest scan is four days old at "Label created", "Received by carrier" or "In transit", Peek flags the date ("No tracking update since …"). Past "Label created", Peek also shows "Parcels often go quiet on long flights, at customs or over a weekend." and "Get help from Yusuda" (linking to Yusuda's contact page), and after three quiet weeks "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 

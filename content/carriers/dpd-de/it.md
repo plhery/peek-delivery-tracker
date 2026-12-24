@@ -3,7 +3,7 @@ title: Tracciamento DPD Germania: numero, stati e consegna
 description: Segui un pacco DPD Germania verso l’Italia, la Svizzera o in Germania: numero a 14 cifre, significato degli stati inglesi, Predict, punti di ritiro e contatti.
 slug: tracciamento-dpd-germania
 published: 2026-11-17
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 DPD in Germania è gestita da DPD Deutschland GmbH (Aschaffenburg), società del gruppo Geopost con [oltre 12.000 punti di ritiro](https://www.dpd.com/de/de/) in territorio tedesco. Se attendi un ordine spedito dalla Germania verso l’Italia, la Svizzera italiana o un indirizzo in Germania, puoi tracciarlo con il numero a 14 cifre sul sito DPD o nel campo qui sopra.
@@ -87,7 +87,7 @@ Il contratto lega DPD al mittente: secondo DPD Deutschland toccano al venditore 
 
 Il campo «Codice postale di consegna» è facoltativo e accetta solo CAP tedeschi di 5 cifre (lascialo vuoto fuori dalla Germania). Senza CAP Peek legge l’app tedesca DPD: scansioni con luogo su mappa, peso, dimensioni, data o fascia stimata e, in giacenza Pickup, nome e indirizzo del punto. Con un CAP tedesco valido di 5 cifre legge il tracciamento verificato: scansioni verificate, nome del mittente e fascia oraria (senza dimensioni né indirizzo Pickup). Se DPD rifiuta il CAP, Peek mostra «DPD Germany non ha accettato il codice postale …, quindi mostra meno dettagli.». Prova di consegna scartata e orari tedeschi convertiti («Orari nel tuo fuso orario: …»).
 
-Peek aggiorna lo stato fino a ogni 10 minuti mentre hai il pacco aperto sullo schermo, o nel giorno della consegna con le notifiche attive, e ogni ora negli altri casi (anche dopo due giorni senza novità o dopo 12 ore su «Etichetta creata» o «Preso in carico», e ogni 6 ore dopo sette giorni senza novità su «Etichetta creata»). In «In consegna» controlla fino a ogni 2 minuti dalle 6:00 locali — o da 30 minuti prima della fascia DPD — finché DPD risponde direttamente. Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Tramite i soli servizi di tracciamento esterni controlla ogni ora, ogni 3 ore dopo un giorno senza scansioni e fino a ogni 15 minuti nel giorno della consegna mentre hai il pacco aperto o le notifiche attive («Ogni scansione», «Passaggi importanti» o «Solo la consegna»).
+Peek aggiorna lo stato fino a ogni 10 minuti mentre hai il pacco aperto sullo schermo, o nel giorno della consegna con le notifiche attive, e ogni ora negli altri casi (anche dopo due giorni senza novità o dopo 12 ore su «Etichetta creata» o «Preso in carico», e ogni 6 ore dopo sette giorni senza novità su «Etichetta creata»). In «In consegna» controlla fino a ogni 2 minuti dalle 6:00 locali — o da 30 minuti prima della fascia DPD — finché DPD risponde direttamente. Nel giorno della consegna, dopo qualche ora senza novità, Peek controlla meno spesso, a meno che non sia indicata una fascia oraria. Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Tramite i soli servizi di tracciamento esterni controlla ogni ora, ogni 3 ore dopo un giorno senza scansioni e fino a ogni 15 minuti nel giorno della consegna mentre hai il pacco aperto o le notifiche attive («Ogni scansione», «Passaggi importanti» o «Solo la consegna»).
 
 ## Domande frequenti sul tracciamento DPD Germania
 

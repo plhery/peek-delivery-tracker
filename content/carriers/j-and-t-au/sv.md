@@ -3,7 +3,7 @@ title: J&T Express Australia spårning: JTAU-nummer och statusar
 description: Spåra ett J&T Express Australia-paket: hur ett JTAU-nummer ser ut, vad varje rad betyder och vad du gör vid försening eller utebliven leverans.
 slug: jt-express-australia-spara-paket
 published: 2026-12-04
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 J&T Express Australia (J&T Express Australia Pty Ltd, Villawood NSW) är den australiska grenen av J&T Express, paketkoncernen bakom J&T i Sydostasien och Kina. Det levererar paket i Australien för e-handelsplattformar, varumärken och återförsäljare, inklusive beställningar från utlandet när de har passerat tullen. Om en butik skickade din beställning med J&T börjar spårningsnumret med `JTAU`: klistra in det i rutan ovan eller slå upp det på [J&T:s egen spårning](https://www.jtexpress.au/tracking). Butiken som skickade beställningen har numret, i sitt fraktmejl eller på din ordersida.
@@ -100,7 +100,7 @@ J&T kan sms:a dig en leveransbevislänk efter en leverans, så ett sms om ett J&
 
 Peek visar statusen, varje skanning vid exakt tidpunkt och leveranstiden. J&T ger varje skanning som ett exakt ögonblick, så Peek visar det i din enhets tidszon; på peektracker.com och i iPhone- och Android-apparna avslutas historiken med "Times are in your time zone:" och dess namn. Skanningar kommer på J&T:s engelska. J&T ger ingen plats, förväntad leveransdag eller vikt, så Peek visar ingen karta. Peek visar inte J&T:s leveransbevis heller: öppna länken i J&T:s sms för fotot. J&T:s spårning kan också visa kontorsuppgifter; Peek utelämnar dem. Vid en mycket lång historik behåller det de 100 senaste skanningarna. "Open the J&T Express Australia website", på paketets sida, öppnar ditt nummer i J&T:s spårning.
 
-Tills J&T skannar paketet fortsätter Peek att fråga och visar "Waiting for J&T Express Australia" (eller, om J&T fortfarande inte känner till numret två dagar senare, en uppmaning att kontrollera det). När J&T:s spårning inte kan nås eller inte känner till numret frågar Peek spårningstjänster och visar deras historik, med deras egna ord.
+Tills J&T skannar paketet fortsätter Peek att fråga och visar "Waiting for J&T Express Australia" (eller, om J&T fortfarande inte känner till numret två dagar senare, ett besked om att det fortfarande är okänt). När J&T:s spårning inte kan nås eller inte känner till numret frågar Peek spårningstjänster och visar deras historik, med deras egna ord.
 
 Medan paketet är öppet, eller på leveransdagen med aviseringar på, kontrollerar Peek upp till var 10:e minut och var 2:a från kl. 06.00 lokal tid den dag J&T skannar det som ute för leverans, medan J&T svarar (enbart via spårningstjänster: varje timme, var 3:e timme efter en tyst dag, upp till var 15:e minut den dagen); annars varje timme. Efter två tysta dagar (12 timmar vid "Received by carrier"), varje timme, och var 6:e timme efter sju dagar vid "Label created". När paketets aviseringar är avstängda och ingen har öppnat Peek eller paketets länk den senaste timmen, kontrollerar Peek det var 6:e timme, även när det är ute för leverans. Aviseringar: "Every scan", "Important steps" eller "Delivery only". Peek kan inte kontakta J&T eller butiken, ändra adressen eller boka om leveransen.
 
@@ -116,7 +116,7 @@ Tullen är klar. Paketet kom från utlandet, passerade tullen och J&T hämtade d
 
 ### Varför hittas inte mitt J&T-spårningsnummer?
 
-Kontrollera att det börjar med `JTAU` och har 12 siffror efteråt: nummer från J&T:s andra nätverk, som `JTUK` i Storbritannien, är inte australiska. Om numret stämmer har J&T kanske inte paketet än: spårningen säger `No tracking records yet` och Peek visar "Waiting for J&T Express Australia". Om J&T fortfarande inte känner till numret två dagar senare och inget annat har svarat för det ber Peek dig kontrollera det, välja en annan transportör eller radera paketet. Om J&T fortfarande saknar uppgifter efter flera dagar, fråga butiken.
+Kontrollera att det börjar med `JTAU` och har 12 siffror efteråt: nummer från J&T:s andra nätverk, som `JTUK` i Storbritannien, är inte australiska. Om numret stämmer har J&T kanske inte paketet än: spårningen säger `No tracking records yet` och Peek visar "Waiting for J&T Express Australia". Om J&T fortfarande inte känner till numret två dagar senare och inget annat har svarat för det meddelar Peek detta och tillägger att det kan dröja flera dagar innan ett paket från utlandet dyker upp. Om J&T fortfarande saknar uppgifter efter flera dagar, fråga butiken.
 
 ### Hur kontaktar jag J&T Express Australia?
 

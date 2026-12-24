@@ -3,7 +3,7 @@ title: Rastreio Landmark Global: estados, parceiros e alfândega
 description: Rastreio Landmark Global em Portugal: código LTN, estados em inglês, quem entrega em Portugal (CTT/parceiro), taxas aduaneiras (3 € e 2 € + IVA) e contacto.
 slug: landmark-global-rastreio
 published: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 A Landmark Global — operadora internacional de comércio eletrónico integrada desde 2016 no grupo belga Bnode (casa-mãe da [bpost](carrier:bpost)) — transporta encomendas para mais de 220 destinos e entrega o último troço em Portugal através de um operador postal ou transportadora local. Cola o código `LTN` da loja na caixa acima ou pesquisa-o no [portal de seguimento da Landmark Global](https://track.landmarkglobal.com/?lang=en) para ver o estado, o `Delivery Partner` em Portugal e eventuais encargos aduaneiros.
@@ -78,7 +78,7 @@ O [Peek](/) reconhece imediatamente qualquer código `LTN` (com ou sem `N1`) e t
 
 O Peek lê a página inglesa da Landmark: mostra o estado atual, os eventos em inglês no mapa, o país de destino e o parceiro de entrega com o respetivo código. Não existe data prevista de entrega, e o Peek descarta as referências de encomenda e de volume.
 
-Quando o parceiro final é seguido diretamente pelo Peek (como [bpost](carrier:bpost), [CTT](carrier:ctt), [Evri](carrier:evri) ou [UPS](carrier:ups)), a ficha passa a indicar «Entrega: …» com ligação direta assim que esse operador publica passos mais recentes (nem todos os envios mudam automaticamente). O Peek verifica **até a cada 10 minutos** — ou **até a cada 2 minutos** a partir das 6h no dia de distribuição (**até a cada 15 minutos** via serviços universais) — com alertas «Todos os registos», «Passos importantes» ou «Só a entrega», passando a consultas de hora a hora após dois dias sem novidades ou 12 horas em «Etiqueta criada» / «Aceite pela transportadora». O Peek não contacta a Landmark nem a loja por ti.
+Quando o parceiro final é seguido diretamente pelo Peek (como [bpost](carrier:bpost), [CTT](carrier:ctt), [Evri](carrier:evri) ou [UPS](carrier:ups)), a ficha passa a indicar «Entrega: …» com ligação direta assim que esse operador publica passos mais recentes (nem todos os envios mudam automaticamente). O Peek verifica **até a cada 10 minutos** — ou **até a cada 2 minutos** a partir das 6h no dia de distribuição (**até a cada 15 minutos** via serviços universais) — com alertas «Todos os registos», «Passos importantes» ou «Só a entrega», passando a consultas de hora a hora após dois dias sem novidades ou 12 horas em «Etiqueta criada» / «Aceite pela transportadora». No dia da entrega, após algumas horas sem novidades, o Peek verifica com menos frequência. O Peek não contacta a Landmark nem a loja por ti.
 
 ## Perguntas frequentes sobre o rastreio Landmark Global
 

@@ -3,7 +3,7 @@ title: DSV tracking: shipment numbers, statuses and DB Schenker
 description: Track a DSV road, air or sea shipment, or a former DB Schenker one: which number to use, what each status means, delivery, claims and who to contact.
 slug: dsv-tracking
 published: 2026-11-02
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 DSV is a Danish transport and logistics group that moves freight by road, air and sea, and in 2025 it bought Schenker (DB Schenker) from Deutsche Bahn. On dsv.com, the "Track your shipment" box has two fields: "Track DSV shipment" opens DSV's tracker, myDSV, and "Track Schenker shipment" the former DB Schenker one. You need no account. The number comes from whoever booked the transport, usually the sender or the shop; paste it in the box above.
@@ -93,7 +93,7 @@ DSV's help pages give no phone number for tracking.
 
 ## Track a DSV shipment with Peek
 
-Paste a 14-character number like `DEKLM482917365` and Peek asks DSV while you add it ("Checking tracking services…"), then shows "DSV has this parcel." when DSV knows it. If DSV doesn't list it yet, the parcel reads "Waiting for DSV’s first scan", marked "Probably DSV", while Peek keeps asking; after a week, Peek asks you to check the number or choose another carrier. Peek also asks DSV about 20-digit barcodes starting `00` with a valid check digit (except barcodes Peek names another carrier for at once, such as [DHL Paket](carrier:dhl)'s own `0034043…` ones), alongside [Swiss Post Cargo](carrier:swiss-post-cargo) and, on their ranges, carriers such as [Bring](carrier:bring), [PostNord](carrier:postnord), [Posti](carrier:posti), [DAO](carrier:dao) or [Matkahuolto](carrier:matkahuolto). If DSV alone knows it, Peek names DSV; if the carrier that owns the barcode's range knows it, such as Bring for `00370…`, that carrier wins; if others know it too, you choose yours.
+Paste a 14-character number like `DEKLM482917365` and Peek asks DSV while you add it ("Checking tracking services…"), then shows "DSV has this parcel." when DSV knows it. If DSV doesn't list it yet, the parcel's page asks "Do you know who delivers it?", with DSV first, while Peek keeps asking; after a week, it asks you to check the number with the sender. Peek also asks DSV about 20-digit barcodes starting `00` with a valid check digit (except barcodes Peek names another carrier for at once, such as [DHL Paket](carrier:dhl)'s own `0034043…` ones), alongside [Swiss Post Cargo](carrier:swiss-post-cargo) and, on their ranges, carriers such as [Bring](carrier:bring), [PostNord](carrier:postnord), [Posti](carrier:posti), [DAO](carrier:dao) or [Matkahuolto](carrier:matkahuolto). If DSV alone knows it, Peek names DSV; if the carrier that owns the barcode's range knows it, such as Bring for `00370…`, that carrier wins; if others know it too, you choose yours.
 
 Peek also asks DSV about myDSV numbers made of `DSV` and seven digits, like `DSV4829173`. For other numbers, such as `KLM4829173` or other myDSV booking numbers, Peek doesn't ask DSV by the shape alone: it asks DSV when a tracking service names it, or straight away when you type the number in the box on this page, unless the shape already names another carrier. To set DSV yourself, press "Change" and search for DSV; "Schenker" finds it too ("Also called DB Schenker"). On a parcel you've already added, use "Change carrier". A link to a shipment on myDSV's tracker (mydsv.com) or on the Schenker tracker (dsv.com or mydsv.dsv.com), as dsv.com's tracking box opens them, files the parcel under DSV straight away.
 

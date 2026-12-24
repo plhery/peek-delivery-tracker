@@ -3,7 +3,7 @@ title: YTO Express -paketin seuranta: YT-numerot, tilat ja tuki
 description: Seuraa YTO Express (圆通) -pakettia: miltä YT- ja YTG-numerot näyttävät, mitä kiinalaiset skannaukset tarkoittavat, noutopisteet Kiinassa ja yhteystiedot.
 slug: yto-paketin-seuranta
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 YTO Express (圆通速递, Yuantong) on vuonna 2000 Shanghaissa perustettu kiinalainen pikakuljetusyhtiö, jolla on yli 5 000 toimipistettä eri puolilla Kiinaa. YTO-numero kuuluu usein Kiinan sisäiseen pakettiin: Taobao-, Pinduoduo- tai Douyin-tilaukseen — YTO:n palvelemilta alustoilta — matkalla huolitsijan varastoon tai tuttavan osoitteeseen. Seuraa sitä [YTO:n seurantapalvelussa](https://www.yto.net.cn/ytoExpress/waybill/search), joka on vain kiinaksi, tai yllä olevassa kentässä. YTO:n ulkomaanpalvelusta vastaa YTO International, jolla on oma seurantapalvelunsa osoitteessa [ytoglobal.com](https://www.ytoglobal.com/service).
@@ -96,7 +96,7 @@ Peek lukee YTO:n omaa seurantaa Kiinassa, ei YTO Internationalin seurantaa. Se n
 
 YTO ei anna arvioitua toimituspäivää. Peek jättää pois nouto-osoitteet: ne näkyvät YTO:n omassa seurannassa. YTO vastaa mihin tahansa kelvollisen muotoiseen numeroon, joten skannausten puuttuminen ei vielä todista virhettä: Peek jatkaa tarkistamista. Jos YTO:lle merkityllä paketilla ei kahden päivän kuluttua ole vieläkään tietuetta YTO:lla eikä mikään muu palvelu ole vastannut siihen, Peek kertoo siitä ja lisää, että voi kestää päiviä, ennen kuin ulkomailta tuleva paketti näkyy seurannassa. Peek-tilillä numero tarkistetaan sen jälkeen uudelleen vain 3 ja 7 päivän kuluttua lisäämisestä eikä enää 14 päivän jälkeen, ellei pakettia päivitetä manuaalisesti tai sen linkkiä avata.
 
-Kun pidät paketin auki tai sen toimituspäivänä ilmoitusten ollessa päällä, Peek tarkistaa jopa 10 minuutin välein tai 2 minuutin välein klo 6.00 alkaen Kiinan aikaa sinä päivänä, jona YTO skannaa paketin jakeluun, kun YTO:n oma seurantapalvelu vastaa (pelkkien seurantapalveluiden kautta tunnin välein, hiljaisen vuorokauden jälkeen 3 tunnin välein ja sinä päivänä enintään 15 minuutin välein); muulloin tunnin välein. Kahden päivän jälkeen ilman uutta skannausta (12 tunnin jälkeen tilassa "Received by carrier") se tarkistaa tunnin välein, ja 6 tunnin välein seitsemän päivän jälkeen ilman uutisia tilassa "Label created". Kun paketin ilmoitukset ovat pois päältä eikä kukaan ole avannut Peekiä tai paketin linkkiä viimeisen tunnin aikana, Peek tarkistaa sen 6 tunnin välein, myös silloin kun paketti on jakelussa. Se voi ilmoittaa asetuksilla "Every scan", "Important steps" tai "Delivery only". Se ei voi ottaa yhteyttä YTO:hon tai myyjään puolestasi.
+Kun pidät paketin auki tai sen toimituspäivänä ilmoitusten ollessa päällä, Peek tarkistaa jopa 10 minuutin välein tai 2 minuutin välein klo 6.00 alkaen Kiinan aikaa sinä päivänä, jona YTO skannaa paketin jakeluun, kun YTO:n oma seurantapalvelu vastaa (pelkkien seurantapalveluiden kautta tunnin välein, hiljaisen vuorokauden jälkeen 3 tunnin välein ja sinä päivänä enintään 15 minuutin välein); muulloin tunnin välein. Kun toimituspäivänä on kulunut muutama tunti ilman uutisia, Peek tarkistaa harvemmin. Kahden päivän jälkeen ilman uutta skannausta (12 tunnin jälkeen tilassa "Received by carrier") se tarkistaa tunnin välein, ja 6 tunnin välein seitsemän päivän jälkeen ilman uutisia tilassa "Label created". Kun paketin ilmoitukset ovat pois päältä eikä kukaan ole avannut Peekiä tai paketin linkkiä viimeisen tunnin aikana, Peek tarkistaa sen 6 tunnin välein, myös silloin kun paketti on jakelussa. Se voi ilmoittaa asetuksilla "Every scan", "Important steps" tai "Delivery only". Se ei voi ottaa yhteyttä YTO:hon tai myyjään puolestasi.
 
 ## Usein kysyttyä YTO Express -seurannasta
 
@@ -110,7 +110,7 @@ Kuitattu vastaanotetuksi: kuriiri luovutti paketin ja kirjasi sen (`PDA正常签
 
 ### Miksi YTO-numeroni ei näytä seurantatietoja?
 
-YTO ei ole vielä skannannut pakettia, numero on väärä tai rahtikirja on vanhempi kuin YTO pitää sen haettavissa: tietosuojaselosteen mukaan kolme–kuusi kuukautta. Tarkista numero myyjältä tai liitä se Peekiin, joka jatkaa tarkistamista ja pyytää kahden päivän jälkeen ilman YTO:n tietuetta tarkistamaan numeron, valitsemaan toisen kuljetusyhtiön tai poistamaan paketin.
+YTO ei ole vielä skannannut pakettia, numero on väärä tai rahtikirja on vanhempi kuin YTO pitää sen haettavissa: tietosuojaselosteen mukaan kolme–kuusi kuukautta. Tarkista numero myyjältä tai liitä se Peekiin, joka jatkaa tarkistamista. Jos YTO:lla ei ole tietuetta vielä kahden päivän jälkeenkään, Peek kertoo siitä ja lisää, että voi kestää päiviä, ennen kuin ulkomailta tuleva paketti näkyy seurannassa.
 
 ### Toimittaako YTO Express Kiinan ulkopuolelle?
 

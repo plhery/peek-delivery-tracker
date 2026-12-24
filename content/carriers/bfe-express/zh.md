@@ -3,7 +3,7 @@ title: BFE Express 国际快递查询：CK 与 WYB 单号、状态与客服
 description: 查询 BFE Express 跨境包裹（发往阿根廷、秘鲁、乌拉圭和美国）：CK 与 WYB 单号规则、清关与西语末端状态、派送延迟及各区域客服邮箱。
 slug: bfe-express-kuajing-chaxun
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 BFE Express（*BFEexpress*，由成立于 2005 年的 Hongkong Bfe Info Tech Co Limited 运营）是一家跨境电商物流与末端派送网络，连接国际卖家（包括 Temu 阿根廷卖家）与阿根廷、秘鲁、乌拉圭和美国的收件人。公司提供国际货运、清关、海外本地仓储及高密度最后一公里派送服务，并可通过 [bfeexpress.com/tracking](https://www.bfeexpress.com/tracking) 查询物流轨迹。
@@ -62,7 +62,7 @@ Peek 通过开源的 [universal-parcel-scraper BFE Express 适配器](https://gi
 
 Peek 会把 BFE Express 的一般扫描显示为**运输中**，其中 `Reparto en curso` 与 `En reparto` 映射为**派送中**，`NO ENTREGADO`、`Local comercial cerrado` 与 `Fallo en la entrega` 映射为**派送未成功**，`Entregado` 映射为**已签收**；当 BFE 整体状态显示 `Delivered` 时也会标记为**已签收**。
 
-在打开包裹页面或预计派送当天开启提醒时，只要 BFE Express 追踪接口正常响应，Peek 最高每 10 分钟检查一次；在 BFE Express 扫出 `Reparto en curso` 或 `En reparto` 的当天，自最新扫描所在地早上 6 点起最高每 2 分钟检查一次；其余时间每小时检查一次。若停留在“已生成面单”或“已揽收”满 12 小时，或连续两天无新动态，会转为每小时检查一次；停留在“已生成面单”满七天后降为每 6 小时一次。当 BFE Express 无响应、Peek 仅通过第三方追踪服务跟进时，Peek 每小时检查一次，静默满一天后改为每 3 小时一次，在派送当天打开页面或开启提醒时最高每 15 分钟检查一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。
+在打开包裹页面或预计派送当天开启提醒时，只要 BFE Express 追踪接口正常响应，Peek 最高每 10 分钟检查一次；在 BFE Express 扫出 `Reparto en curso` 或 `En reparto` 的当天，自最新扫描所在地早上 6 点起最高每 2 分钟检查一次；其余时间每小时检查一次。派送当天如果连续几小时没有新动态，Peek 会降低检查频率。若停留在“已生成面单”或“已揽收”满 12 小时，或连续两天无新动态，会转为每小时检查一次；停留在“已生成面单”满七天后降为每 6 小时一次。当 BFE Express 无响应、Peek 仅通过第三方追踪服务跟进时，Peek 每小时检查一次，静默满一天后改为每 3 小时一次，在派送当天打开页面或开启提醒时最高每 15 分钟检查一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。
 
 当最新扫描满四天且包裹仍停留在“已生成面单”、“已揽收”或“运输中”时，Peek 会标出该扫描日期（如“自10月12日周一起没有物流更新”），并在页面提示“包裹在长途航班上、在海关或遇到周末时，常常暂时没有动静。”，同时提供跳转至 BFE Express 联系页面的“向 BFE Express 寻求帮助”链接。若超过三周没有新扫描，则显示“已超过三周没有新动态。如果还没收到，请联系卖家。”
 

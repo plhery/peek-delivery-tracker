@@ -3,7 +3,7 @@ title: Rastreamento Tianhui Hengyuan (THHY): códigos AT e leituras
 description: Rastreie uma encomenda Tianhui Hengyuan (天汇恒源, THHY) da China: formato AT…TH, quais linhas são leituras reais e quem procurar se travar.
 slug: rastreamento-tianhui-hengyuan
 published: 2026-11-26
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 A Tianhui Hengyuan (天汇恒源, também grafada THHY ou TH) é um agente de cargas chinês. Se uma loja na China enviou seu pedido por ela, o código tem AT, dez dígitos e TH, ou TH, onze dígitos e CN: cole-o no campo acima. O Peek não conhece site institucional da empresa, e o rastreador dela roda em um endereço numérico de servidor. Leia esse rastreador com cautela: depois das primeiras linhas da própria Tianhui Hengyuan, as seguintes são geradas por um roteiro automático e não mostram onde a encomenda realmente está.
@@ -66,7 +66,7 @@ O Peek não encontrou prazos de entrega da Tianhui Hengyuan nem regras de tentat
 
 **O rastreador mostra a encomenda mais avançada que o Peek.** O Peek segura essas linhas porque são geradas por roteiro (acima) ou gravadas antes da data que exibem (abaixo). Acompanhe o prazo estimado pela loja e fale com o vendedor se ele vencer.
 
-**Nada encontrado.** Para um código desconhecido, o rastreador da Tianhui Hengyuan devolve um resultado com seu código em 参考号 (referência) e todos os outros campos vazios. O Peek mostra "Aguardando Tianhui Hengyuan" e, dois dias após a primeira resposta negativa sem retorno de outra fonte, pede que você confira o código, escolha outra transportadora ou exclua a encomenda. Compare o código com a mensagem do vendedor caractere por caractere.
+**Nada encontrado.** Para um código desconhecido, o rastreador da Tianhui Hengyuan devolve um resultado com seu código em 参考号 (referência) e todos os outros campos vazios. O Peek mostra "Aguardando Tianhui Hengyuan" e, dois dias após a primeira resposta negativa sem retorno de outra fonte, avisa e acrescenta que uma encomenda do exterior pode levar dias para aparecer. Compare o código com a mensagem do vendedor caractere por caractere.
 
 **Marcada como entregue, mas não chegou.** Uma leitura real de entrega vem da empresa entregadora, não das linhas da própria Tianhui Hengyuan: procure primeiro essa transportadora e depois avise o vendedor. Veja mais em [encomenda marcada como entregue mas não recebida](guide:delivered-not-received).
 

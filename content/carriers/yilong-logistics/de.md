@@ -3,7 +3,7 @@ title: Yilong Logistics Sendungsverfolgung: YIL-Nummern & Status
 description: Verfolge ein Yilong-Logistics-Paket (一龙物流) aus China: YIL…WL-Format, Bedeutung aller Scans vom Lager bis zur Zustellung und wer am Ende ausliefert.
 slug: yilong-logistics-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Yilong Logistics (一龙物流) ist ein Spediteur in Putian in der chinesischen Provinz Fujian, dessen Frachtbriefnummern mit `YIL` beginnen und mit `WL` enden. Gib deine Nummer im Feld 包裹追踪 (Paketverfolgung) auf yxhlexpress.com oder oben im Eingabefeld ein. Der Verlauf von Yilong reicht vom Lager über die Fluggesellschaft und kann über den Zoll deines Landes bis zu den eigenen Scans des lokalen Zustellers weiterlaufen.
@@ -53,7 +53,7 @@ Yilongs Datensatz nennt weder den Zustelldienst noch eine zweite Sendungsnummer,
 
 **Nur die chinesische Zeile.** Der Verkäufer hat den Auftrag angelegt, aber Yilong hat das Paket noch nicht erhalten. Kommt nach ein paar Tagen kein Lagerscan, frag beim Händler nach, ob wirklich versendet wurde.
 
-**Nichts gefunden.** Kennt Yilongs Tracker eine Nummer nicht, enthält die Antwort nur diese Nummer unter 参考号 (Referenz). Peek zeigt dann „Warten auf Yilong Logistics“ und bittet dich, wenn Yilong die Nummer zwei Tage später noch immer nicht kennt, sie zu prüfen, einen anderen Paketdienst zu wählen oder das Paket zu löschen. Vergleiche sie deshalb selbst Zeichen für Zeichen mit der Nachricht des Verkäufers.
+**Nichts gefunden.** Kennt Yilongs Tracker eine Nummer nicht, enthält die Antwort nur diese Nummer unter 参考号 (Referenz). Peek zeigt dann „Warten auf Yilong Logistics“. Kennt Yilong die Nummer zwei Tage später noch immer nicht, weist Peek darauf hin und ergänzt, dass es bei einem Paket aus dem Ausland Tage dauern kann, bis es auftaucht. Vergleiche die Nummer deshalb selbst Zeichen für Zeichen mit der Nachricht des Verkäufers.
 
 **Verloren, beschädigt oder zurück.** Yilongs Website enthält weder ein Reklamationsformular noch Geschäftsbedingungen. Da der Verkäufer Vertragspartner von Yilong ist, muss er Ersatz oder Erstattung regeln; antwortet er nicht, eröffne einen Fall beim Marktplatz. Siehe [verlorene Pakete](guide:lost-parcel) und [zurück an Absender](guide:returned-to-sender).
 

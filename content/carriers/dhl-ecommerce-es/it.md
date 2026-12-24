@@ -3,7 +3,7 @@ title: Tracciamento DHL eCommerce Iberia: stati e ServicePoint
 description: Traccia un pacco DHL eCommerce in Spagna o Portogallo: significato degli stati, mancate consegne, ServicePoint, CTT Express e assistenza.
 slug: tracciamento-dhl-ecommerce-iberia
 published: 2026-11-22
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 DHL eCommerce Iberia è la rete pacchi di DHL in Spagna e Portogallo, in passato DHL Parcel Iberia — il nome DHL Parcel compare ancora qua e là. Incolla il numero nel campo sopra per tracciare il pacco; nella sua scheda, «Apri il sito DHL eCommerce Iberia» apre la stessa spedizione sul tracciamento DHL. Il numero viene fornito dal negozio che ha spedito l’ordine.
@@ -75,7 +75,7 @@ Si possono incollare anche i link della pagina di tracciamento DHL eCommerce Ibe
 
 Le scansioni DHL non includono il fuso orario: Peek le legge nell’ora locale del luogo di scansione (ora di Madrid in Spagna, ma ora delle Canarie alle isole Canarie; ora di Lisbona in Portogallo) e le mostra nel tuo fuso («Orari nel tuo fuso orario:» seguito dal nome). Mostra stato, peso, il punto di ritiro ServicePoint sia in attesa sia dopo il ritiro e, quando la risposta DHL riporta un codice CTT Express, interroga anche [CTT Express](carrier:ctt-express) e passa a seguirlo non appena presenta una scansione non più vecchia dell’ultima di DHL. Non vengono mostrati data prevista né orario separato di consegna per DHL eCommerce Iberia.
 
-Mentre hai il pacco aperto in Peek — o il giorno della consegna con le notifiche attive — Peek interroga direttamente DHL eCommerce Iberia fino a ogni 10 minuti, e fino a ogni 2 minuti dalle 6:00 nell’ora dell’ultima scansione nel giorno in cui DHL indica «In consegna», finché il tracker risponde; altrimenti, e dopo due giorni senza novità (12 ore se resta su «Etichetta creata» o «Preso in carico»), controlla ogni ora; dopo sette giorni senza novità su «Etichetta creata», ogni 6 ore. Per le notifiche scegli «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Dopo quattro giorni senza scansioni su «Etichetta creata», «Preso in carico» o «In transito», Peek mostra la data dell’ultima scansione («Nessun aggiornamento da …») e «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.», con il link «Chiedi aiuto a DHL eCommerce Iberia» alla pagina contatti. Peek non può contattare DHL né il negozio per te.
+Mentre hai il pacco aperto in Peek — o il giorno della consegna con le notifiche attive — Peek interroga direttamente DHL eCommerce Iberia fino a ogni 10 minuti, e fino a ogni 2 minuti dalle 6:00 nell’ora dell’ultima scansione nel giorno in cui DHL indica «In consegna», finché il tracker risponde; altrimenti, e dopo due giorni senza novità (12 ore se resta su «Etichetta creata» o «Preso in carico»), controlla ogni ora; dopo sette giorni senza novità su «Etichetta creata», ogni 6 ore. Nel giorno della consegna, dopo qualche ora senza novità, Peek controlla meno spesso. Per le notifiche scegli «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Dopo quattro giorni senza scansioni su «Etichetta creata», «Preso in carico» o «In transito», Peek mostra la data dell’ultima scansione («Nessun aggiornamento da …») e «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.», con il link «Chiedi aiuto a DHL eCommerce Iberia» alla pagina contatti. Peek non può contattare DHL né il negozio per te.
 
 ## Domande frequenti su DHL eCommerce Iberia
 

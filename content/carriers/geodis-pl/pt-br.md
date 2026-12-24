@@ -3,7 +3,7 @@ title: Rastreamento GEODIS Poland: código, status e entregas
 description: Rastreie uma remessa da GEODIS Poland (antiga Pekaes): formato do código PL, significado dos status, entregas, retirada em terminal, reclamações e contato.
 slug: rastreamento-geodis-polonia
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 A GEODIS Poland é a rede polonesa de paletes e encomendas da GEODIS, grupo francês de transportes controlado pela SNCF. A GEODIS comprou a PEKAES em 2021, e hoje a rede é operada pela GEODIS Road Network, sediada em Błonie. O caminho para rastrear depende do que o remetente forneceu:
@@ -78,7 +78,7 @@ Canais da GEODIS na Polônia:
 
 ## Como rastrear uma remessa da GEODIS Poland no Peek
 
-`PL` seguido de 16 dígitos não é exclusivo da GEODIS (`PL` indica Polônia), portanto o Peek não fixa a GEODIS Poland só pelo código. Cole mesmo assim: o Peek acompanha mais de 5.500 transportadoras. Ele consulta a GEODIS Poland e mostra "GEODIS Poland está com esta encomenda." quando ela reconhece o número. Se ainda não constar, aparece "Provavelmente GEODIS Poland" e "Aguardando a primeira movimentação de GEODIS Poland" enquanto o Peek segue consultando; se após uma semana continuar ausente, sugere conferir com o remetente ou escolher outra transportadora. Para definir manualmente, toque em "Trocar" na linha da transportadora e selecione "GEODIS Poland" em "Compatível com este código" ou pesquise (digitar Pekaes também encontra; "GEODIS" sozinho é a GEODIS France). Em remessas já adicionadas, use "Trocar transportadora". Um link da Strefa Klienta com o número dispensa tudo isso: o Peek o atribui à GEODIS Poland.
+`PL` seguido de 16 dígitos não é exclusivo da GEODIS (`PL` indica Polônia), portanto o Peek não fixa a GEODIS Poland só pelo código. Cole mesmo assim: o Peek acompanha mais de 5.500 transportadoras. Ele consulta a GEODIS Poland e mostra "GEODIS Poland está com esta encomenda." quando ela reconhece o número. Se ainda não constar, a página da encomenda pergunta "Você sabe quem entrega?", com a GEODIS Poland em primeiro lugar, enquanto o Peek segue consultando; se após uma semana continuar ausente, sugere conferir o código com o remetente. Para definir manualmente, toque em "Trocar" na linha da transportadora e selecione "GEODIS Poland" em "Compatível com este código" ou pesquise (digitar Pekaes também encontra; "GEODIS" sozinho é a GEODIS France). Em remessas já adicionadas, use "Trocar transportadora". Um link da Strefa Klienta com o número dispensa tudo isso: o Peek o atribui à GEODIS Poland.
 
 O Peek lê a Strefa Klienta em inglês e exibe o status, cada evento com o local do terminal, o horário da entrega e o país de destino. Leituras em terminais poloneses usam o horário de Varsóvia; terminais no exterior usam o relógio local. Todos aparecem no fuso do seu aparelho; em peektracker.com e nos aplicativos para iPhone e Android, o histórico termina com "Horários no seu fuso horário:" e o nome dele. Quando uma linha `Pseudoscan` cancela eventos anteriores, o Peek também os descarta, e `Claim Received` mantém o status anterior. O rastreador da GEODIS não fornece data prevista, peso, serviço, nome do destinatário nem comprovante; o Peek omite a quantidade de volumes e os códigos de terminal; enquanto a remessa está a caminho, a rota no seu mapa pode terminar na cidade de entrega, que os links compartilhados não mostram.
 

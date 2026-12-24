@@ -3,7 +3,7 @@ title: Allegro One jälgimine: One Box, One Punkt ja One Kurier
 description: Jälgi Allegro One pakki (One Box, One Punkt, One Kurier): A0/AD0 numbrid, staatuste tähendused, 2-päevased hoiuajad, hilinemised ja kaebused.
 slug: allegro-one-paki-jalgimine
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 Allegro One on Allegro tarnevõrk Poolas — Allegro One Box pakiautomaadid, Allegro One Punkt väljastuspunktid ja Allegro One Kurier kojutarne —, mida hallatakse Allegro Delivery raames koos DPD, DHL-i ja ORLEN Paczkaga. Jälgi oma `A0`, `AD0` või `AD` pakki jaotises „Moje przesyłki“ aadressil allegro.pl, Allegro rakenduses või kleepides numbri ülalolevasse kasti; allpool leiad ingliskeelsete staatuste tähendused, 2-päevased hoiutähtajad ja kaebuste reeglid.
@@ -86,7 +86,7 @@ Klienditeenindust Allegro Delivery pakkidele, sealhulgas Allegro One'ile, haldab
 
 See loeb Allegro jälgimist inglise keeles või poola keeles, kui kasutad Peeki poola keeles, ja näitab sõnastusi kirjutatud kujul koos ajaloo ja tarneajaga. Allegro ei anna kohti, nii et kaardile pole midagi märkida, ega ka väljastuspunkti nime, eeldatavat tarnet, kaalu ega saatjat.
 
-Kui hoiad pakki lahti või selle tarnepäeval sisselülitatud teavitustega, kontrollib see kuni iga 10 minuti järel või iga 2 minuti järel alates kell 6.00 kohaliku aja järgi päeval, mil Allegro One skannib paki kättetoimetamisele, niikaua kui Allegro One'i enda jälgija vastab (ainult jälgimisteenuste kaudu kord tunnis, pärast vaikset päeva iga 3 tunni järel ja sel päeval kuni iga 15 minuti järel); muidu kord tunnis. See saab sind teavitada igast skannimisest, ainult olulistest sammudest või ainult tarnepäeval. Pärast kahte uudisteta päeva (12 tundi, kui pakk näitab endiselt „Label created“ või „Received by carrier“) kontrollib Peek kord tunnis ja pärast seitset uudisteta päeva staatuses „Label created“ iga 6 tunni järel. Kui paki teavitused on välja lülitatud ja keegi pole viimase tunni jooksul Peeki ega paki linki avanud, kontrollib Peek seda iga 6 tunni järel, ka siis, kui pakk on juba kulleri käes.
+Kui hoiad pakki lahti või selle tarnepäeval sisselülitatud teavitustega, kontrollib see kuni iga 10 minuti järel või iga 2 minuti järel alates kell 6.00 kohaliku aja järgi päeval, mil Allegro One skannib paki kättetoimetamisele, niikaua kui Allegro One'i enda jälgija vastab (ainult jälgimisteenuste kaudu kord tunnis, pärast vaikset päeva iga 3 tunni järel ja sel päeval kuni iga 15 minuti järel); muidu kord tunnis. Tarnepäeval kontrollib Peek pärast mõnda uudisteta tundi harvemini. See saab sind teavitada igast skannimisest, ainult olulistest sammudest või ainult tarnepäeval. Pärast kahte uudisteta päeva (12 tundi, kui pakk näitab endiselt „Label created“ või „Received by carrier“) kontrollib Peek kord tunnis ja pärast seitset uudisteta päeva staatuses „Label created“ iga 6 tunni järel. Kui paki teavitused on välja lülitatud ja keegi pole viimase tunni jooksul Peeki ega paki linki avanud, kontrollib Peek seda iga 6 tunni järel, ka siis, kui pakk on juba kulleri käes.
 
 ## Küsimused Allegro One jälgimise kohta
 

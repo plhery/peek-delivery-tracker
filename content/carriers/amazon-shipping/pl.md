@@ -3,7 +3,7 @@ title: Amazon Shipping śledzenie: numer przesyłki, statusy i pomoc
 description: Śledź przesyłkę Amazon Shipping bez konta Amazon: jak wygląda numer PL lub TBA, która wyszukiwarka go zna oraz do kogo zgłosić opóźnienie lub zagubienie.
 slug: amazon-shipping-sledzenie
 published: 2026-11-18
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Paczkę nadaną przez Amazon Shipping sprawdzisz bez logowania na konto Amazon po numerze śledzenia w publicznej wyszukiwarce Amazon Shipping (na przykład `track.amazon.fr`) albo wklejając numer w pole powyżej. Amazon Shipping to usługa dostaw ostatniej mili, za pomocą której Amazon doręcza przesyłki wysyłane przez inne firmy do ich klientów — jak wyjaśnia publiczny tracker Amazon Shipping, zlecenie nadaje sprzedawca niezależnie od tego, czy kupiono towar na Amazonie, czy w innym sklepie internetowym. Zwykłe zamówienia realizowane bezpośrednio przez Amazon śledzi się na koncie w sekcji „Moje zamówienia”.
@@ -66,7 +66,7 @@ Wklej numer albo link z `track.amazon` zawierający `/tracking/` i numer w [Peek
 
 Peek pokazuje aktualny status, oś czasu z miejscowością, regionem i krajem każdego skanu na mapie, przewidywany dzień dostawy (z wyjątkiem numerów `TBR`) oraz godzinę doręczenia w strefie twojego urządzenia („Godziny w twojej strefie czasowej: …”). Zamiast długich komunikatów Amazona wyświetla zwięzłe polskie etapy — takie jak „W doręczeniu” czy „Dostarczona”. Ponieważ publiczny tracker Amazona przechowuje historię przez 45 dni i jest jedynym źródłem danych, po wygaśnięciu udostępniania Peek informuje o tym i kończy odpytywanie (nie przełącza też paczki na innego kuriera).
 
-Peek sprawdza aktualizacje nawet co 10 minut, gdy masz przesyłkę otwartą albo w dniu dostawy z włączonymi powiadomieniami, a w pozostałych przypadkach — oraz po dwóch dniach bez zmian lub po 12 godzinach na etapie „Zarejestrowana” bądź „Przyjęta przez przewoźnika” — co godzinę, a po siedmiu dniach bez nowości na etapie „Zarejestrowana” — co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Gdy masz przesyłkę otwartą albo w dniu dostawy z włączonymi powiadomieniami, na etapie „W doręczeniu” od 6:00 czasu lokalnego sprawdza nawet co 2 minuty. Może wysyłać powiadomienia dla opcji „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”.
+Peek sprawdza aktualizacje nawet co 10 minut, gdy masz przesyłkę otwartą albo w dniu dostawy z włączonymi powiadomieniami, a w pozostałych przypadkach — oraz po dwóch dniach bez zmian lub po 12 godzinach na etapie „Zarejestrowana” bądź „Przyjęta przez przewoźnika” — co godzinę, a po siedmiu dniach bez nowości na etapie „Zarejestrowana” — co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Gdy masz przesyłkę otwartą albo w dniu dostawy z włączonymi powiadomieniami, na etapie „W doręczeniu” od 6:00 czasu lokalnego sprawdza nawet co 2 minuty. W dniu dostawy po kilku godzinach bez nowości Peek sprawdza rzadziej. Może wysyłać powiadomienia dla opcji „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”.
 
 ## Pytania o śledzenie Amazon Shipping
 

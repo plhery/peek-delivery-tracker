@@ -3,7 +3,7 @@ title: Ecoscooting praćenje: statusi, mesta preuzimanja i kontakt
 description: Pratite Ecoscooting pošiljku u Španiji ili Portugalu: koji broj uneti, šta znače statusi, neuspele dostave, mesta preuzimanja i kontakt.
 slug: ecoscooting-pracenje-posiljke
 published: 2026-12-03
-updated: 2026-12-22
+updated: 2026-12-25
 ---
 
 Ecoscooting je kurirska kompanija za onlajn porudžbine sa prekograničnih platformi u Španiji i Portugalu. Obavlja samo poslednju deonicu: lokalnu dostavu do Vaših vrata ili do mesta preuzimanja. Pratite pošiljku na ecoscooting.com pomoću broja iz mejlova Ecoscooting ili ga nalepite u polje iznad.
@@ -89,7 +89,7 @@ Kada Cainiao ili CACESA da broj `CNESP` ili `CNPRT`, ili nalepnicu koju Peek pre
 
 Peek prikazuje status, istoriju sa tačnim vremenima Ecoscooting ali bez mesta, težinu, vreme dostave i, čim pošiljka stigne na mesto preuzimanja, njegov naziv i adresu, koji ostaju sačuvani i nakon preuzimanja. Nema očekivanog datuma dostave. Vremena se prikazuju u Vašoj vremenskoj zoni; na peektracker.com i u aplikacijama za iPhone i Android red na kraju istorije to navodi: „Times are in your time zone: …”. Kada kurir ostavi pošiljku na mestu preuzimanja (`Delivered to PUDO`), Peek i dalje prikazuje „Out for delivery”; na „Ready for pickup” prelazi tek kada je mesto primi. Svejedno sačekajte mejl ili SMS sa PIN kodom. Peek izostavlja PIN, telefon i radno vreme mesta preuzimanja, Vaš poštanski broj i reference porudžbina. Dok je pošiljka na putu, ruta na Vašoj mapi može da se završi u Vašem gradu; linkovi koje delite to ne prikazuju. Ecoscooting nikada ne kaže da broj ne postoji, tako da pogrešan broj jednostavno ostaje bez ažuriranja.
 
-Dok imate pošiljku otvorenu ili na dan njene dostave sa uključenim obaveštenjima, Peek proverava do svakih 10 minuta, ili svaka 2 minuta od 6:00 UTC na dan kada Ecoscooting skenira pošiljku kao na dostavi, dok odgovara sopstveni alat za praćenje Ecoscooting (preko servisa za praćenje na sat vremena, svaka 3 sata posle mirnog dana i do svakih 15 minuta tog dana); inače na sat vremena. Može Vas obaveštavati o svakom skeniranju, samo o važnim koracima ili samo na dan dostave. Posle dva dana bez novosti (12 sati dok pošiljka još prikazuje „Label created” ili „Received by carrier”) Peek proverava na sat vremena, a svakih 6 sati posle sedam dana bez novosti na „Label created”. Kada su obaveštenja za paket isključena i niko u poslednjih sat vremena nije otvorio Peek ni link paketa, Peek ga proverava na svakih 6 sati, čak i kada je paket na dostavi.
+Dok imate pošiljku otvorenu ili na dan njene dostave sa uključenim obaveštenjima, Peek proverava do svakih 10 minuta, ili svaka 2 minuta od 6:00 UTC na dan kada Ecoscooting skenira pošiljku kao na dostavi, dok odgovara sopstveni alat za praćenje Ecoscooting (preko servisa za praćenje na sat vremena, svaka 3 sata posle mirnog dana i do svakih 15 minuta tog dana); inače na sat vremena. Na dan dostave Peek posle nekoliko sati bez novosti proverava ređe. Može Vas obaveštavati o svakom skeniranju, samo o važnim koracima ili samo na dan dostave. Posle dva dana bez novosti (12 sati dok pošiljka još prikazuje „Label created” ili „Received by carrier”) Peek proverava na sat vremena, a svakih 6 sati posle sedam dana bez novosti na „Label created”. Kada su obaveštenja za paket isključena i niko u poslednjih sat vremena nije otvorio Peek ni link paketa, Peek ga proverava na svakih 6 sati, čak i kada je paket na dostavi.
 
 ## Pitanja o praćenju Ecoscooting
 

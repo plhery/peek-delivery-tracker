@@ -3,7 +3,7 @@ title: Spåra Allegro One: One Box, One Punkt och One Kurier
 description: Spåra ett Allegro One-paket (One Box, One Punkt, One Kurier): A0/AD0-nummer, statusbetydelser, 2 dagars hämttid, förseningar och reklamationer.
 slug: allegro-one-spara-paket
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 Allegro One är Allegros leveransnätverk i Polen — paketboxarna Allegro One Box, ombuden Allegro One Punkt och hemleveransen Allegro One Kurier — som drivs inom Allegro Delivery vid sidan av DPD, DHL och ORLEN Paczka. Spåra ditt `A0`-, `AD0`- eller `AD`-paket under "Moje przesyłki" på allegro.pl, i Allegro-appen eller genom att klistra in numret i rutan ovan; nedan finns betydelsen av de engelska statusarna, tvådagars hämtfrister och reklamationsregler.
@@ -86,7 +86,7 @@ Allegro sköter kundservice för Allegro Delivery-paket, inklusive Allegro Ones.
 
 Den läser Allegros spårning på engelska, eller på polska om du använder Peek på polska, och visar formuleringarna som de skrivits, med historiken och leveranstiden. Allegro ger inga platser, så det finns inget att sätta ut på kartan, och inte heller namn på ombud, beräknad leverans, vikt eller avsändare.
 
-Medan du har paketet öppet, eller på dess leveransdag med notiser på, kontrollerar den upp till var 10:e minut, eller varannan minut från kl. 6.00 lokal tid på den dag Allegro One skannar paketet ute för leverans, så länge Allegro Ones egen spårare svarar (enbart via spårningstjänster varje timme, var 3:e timme efter en tyst dag och upp till var 15:e minut den dagen); annars varje timme. Den kan avisera om varje skanning, bara viktiga steg eller enbart på leveransdagen. Efter två dagar utan nyheter (12 timmar medan paketet fortfarande visar "Label created" eller "Received by carrier") kontrollerar Peek varje timme, och var 6:e timme efter sju dagar utan nyheter i "Label created". När paketets aviseringar är avstängda och ingen har öppnat Peek eller paketets länk den senaste timmen, kontrollerar Peek det var 6:e timme, även när det är ute för leverans.
+Medan du har paketet öppet, eller på dess leveransdag med notiser på, kontrollerar den upp till var 10:e minut, eller varannan minut från kl. 6.00 lokal tid på den dag Allegro One skannar paketet ute för leverans, så länge Allegro Ones egen spårare svarar (enbart via spårningstjänster varje timme, var 3:e timme efter en tyst dag och upp till var 15:e minut den dagen); annars varje timme. På leveransdagen kontrollerar Peek mer sällan efter några timmar utan nyheter. Den kan avisera om varje skanning, bara viktiga steg eller enbart på leveransdagen. Efter två dagar utan nyheter (12 timmar medan paketet fortfarande visar "Label created" eller "Received by carrier") kontrollerar Peek varje timme, och var 6:e timme efter sju dagar utan nyheter i "Label created". När paketets aviseringar är avstängda och ingen har öppnat Peek eller paketets länk den senaste timmen, kontrollerar Peek det var 6:e timme, även när det är ute för leverans.
 
 ## Frågor om Allegro One-spårning
 

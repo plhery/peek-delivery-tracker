@@ -3,7 +3,7 @@ title: GLS US Sendungsverfolgung (GSO): Nummern, Status & Kontakt
 description: GLS-US-Paket (auch GSO) verfolgen: SH-Nummer, Bedeutung der Scans, Liefertage, Unterschriften, verpasste Zustellung und Kontakt.
 slug: gls-us-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 GLS US (General Logistics Systems US, Inc.) ist die US-Gesellschaft der GLS Group und liefert im Westen der USA. Peeks Katalog kennt sie auch als GLS USA, GLS United States, General Logistics Systems US, GSO und Golden State Overnight – das Unternehmen, das GLS 2016 übernommen hat. Um ein GLS-US-Paket zu verfolgen, füge die Nummer oben ein oder gib sie auf [der US-Tracking-Seite von GLS](https://gls-group.com/US/en/send-and-receive/track-a-parcel/) ein.
@@ -57,7 +57,7 @@ Folgt auf `LABEL CREATED` mindestens einen Tag lang nichts, zeigt Peek: „Der A
 
 ## GLS-US-Paket nicht gefunden, ohne Update, verloren oder zurück
 
-**Nicht gefunden.** Der GLS-US-Tracker meldet, wenn er eine Nummer nicht kennt. Peek zeigt dann „Warten auf den ersten Scan von GLS US“ bei einer SH-Nummer oder „Warten auf GLS US“, wenn du GLS US selbst gewählt hast, und fragt weiter. Neue Etiketten brauchen oft etwas Zeit. Kommt zwei Tage nach dem Hinzufügen einer SH-Nummer weiter nichts, setzt Peek den Hinweis „Warten auf das erste Update des Paketdienstes“. Hast du GLS US selbst gewählt und es kennt die Nummer nach zwei Tagen weiter nicht (ohne andere Quellen), weist Peek darauf hin und ergänzt, dass es bei einem Paket aus dem Ausland Tage dauern kann, bis es auftaucht. In einem Peek-Konto wird die Nummer danach nur noch 3 und 7 Tage nach dem Hinzufügen erneut geprüft und nach 14 Tagen gar nicht mehr, es sei denn, das Paket wird manuell aktualisiert oder sein Link geöffnet. Prüfe die Nummer in der Versandmail und frag den Shop, ob wirklich versendet wurde.
+**Nicht gefunden.** Der GLS-US-Tracker meldet, wenn er eine Nummer nicht kennt. Bei einer SH-Nummer fragt die Paketseite dann „Weißt du, wer es liefert?“, mit GLS US an erster Stelle; hast du GLS US selbst gewählt, zeigt Peek „Warten auf GLS US“. In beiden Fällen fragt Peek weiter. Neue Etiketten brauchen oft etwas Zeit. Kommt zwei Tage nach dem Hinzufügen einer SH-Nummer weiter nichts, setzt Peek den Hinweis „Warten auf das erste Update des Paketdienstes“. Hast du GLS US selbst gewählt und es kennt die Nummer nach zwei Tagen weiter nicht (ohne andere Quellen), weist Peek darauf hin und ergänzt, dass es bei einem Paket aus dem Ausland Tage dauern kann, bis es auftaucht. In einem Peek-Konto wird die Nummer danach nur noch 3 und 7 Tage nach dem Hinzufügen erneut geprüft und nach 14 Tagen gar nicht mehr, es sei denn, das Paket wird manuell aktualisiert oder sein Link geöffnet. Prüfe die Nummer in der Versandmail und frag den Shop, ob wirklich versendet wurde.
 
 **Tagelang nichts Neues.** Nach vier Tagen ohne neuen Scan erhält ein Paket mit „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“ den Hinweis „Keine Aktualisierung seit …“ mit dem Tag dieses Scans. Peek weist darauf hin, dass Pakete übers Wochenende oft ruhen, fragt weiter bei GLS US an und zeigt einen Link „Hol dir Hilfe bei GLS US“. Siehe [Tracking aktualisiert sich nicht](guide:tracking-not-updating).
 
@@ -79,7 +79,7 @@ Auf der [Kundenservice-Seite von GLS US](https://gls-group.com/US/en/support/cus
 
 ## Ein GLS-US-Paket mit Peek verfolgen
 
-**Eine SH-Nummer.** Füge sie oben ein. Während Peek GLS US fragt, steht in der Zeile „Tracking-Dienste werden geprüft…“. Kennt GLS US sie, nennt die Zeile GLS US mit „hat dieses Paket“ und legt es dort ab. Kennt GLS US sie noch nicht, erscheint „noch nicht gefunden · Peek prüft weiter“. Füge es trotzdem hinzu: Bis zum ersten Scan zeigt es „Wahrscheinlich GLS US“.
+**Eine SH-Nummer.** Füge sie oben ein. Während Peek GLS US fragt, steht in der Zeile „Tracking-Dienste werden geprüft…“. Kennt GLS US sie, nennt die Zeile GLS US mit „hat dieses Paket“ und legt es dort ab. Kennt GLS US sie noch nicht, erscheint „noch nicht gefunden · Peek prüft weiter“. Füge das Paket trotzdem hinzu: Bis GLS US die Nummer kennt, fragt die Paketseite „Weißt du, wer es liefert?“, mit GLS US an erster Stelle.
 
 **Eine andere Nummer.** Füge sie trotzdem ein: Peek verfolgt über 5500 Paketdienste. Wähle GLS US dann selbst:
 
@@ -112,9 +112,9 @@ Das bekannte Format ist SH gefolgt von 18 Ziffern, z. B. `SH605182704936815247` 
 
 `ARRIVAL SCAN - DELIVERY SCHED FOR 07/15/2026` heißt, GLS US hat das Paket bei Ankunft gescannt und die Zustellung für das Datum am Ende (Monat zuerst) angesetzt. Peek zeigt „Unterwegs“.
 
-### Warum zeigt Peek „Warten auf den ersten Scan von GLS US“?
+### Warum fragt Peek, wer das Paket liefert?
 
-Deine Nummer hat das GLS-US-Format und Peek hat bei GLS US angefragt, doch GLS US führt sie noch nicht. Bei neuen Etiketten ist das normal und Peek fragt weiter. Bleibt sie eine Woche lang unbekannt, weist Peek darauf hin und rät, die Nummer beim Absender zu prüfen oder einen anderen Dienst zu wählen.
+Deine Nummer hat das GLS-US-Format und Peek hat bei GLS US angefragt, doch GLS US führt sie noch nicht. Bei neuen Etiketten ist das normal und Peek fragt weiter. Weißt du, dass es GLS US ist, tippe darauf. Bleibt die Nummer eine Woche lang unbekannt, weist Peek darauf hin und rät, sie beim Absender zu prüfen.
 
 ### Ist GLS US dasselbe wie GLS in Europa?
 

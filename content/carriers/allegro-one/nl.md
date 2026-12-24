@@ -3,7 +3,7 @@ title: Allegro One pakket volgen: One Box, One Punkt en One Kurier
 description: Volg een Allegro One-pakket (One Box, One Punkt, One Kurier): A0/AD0-nummers, statusbetekenissen, 2-daagse afhaaltermijnen, vertragingen en klachten.
 slug: allegro-one-pakket-volgen
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 Allegro One is het bezorgnetwerk van Allegro in Polen — Allegro One Box-pakketkluizen, Allegro One Punkt-afhaalpunten en Allegro One Kurier-thuisbezorging — uitgevoerd onder Allegro Delivery naast DPD, DHL en ORLEN Paczka. Volg je `A0`-, `AD0`- of `AD`-pakket onder "Moje przesyłki" op allegro.pl, in de Allegro-app of door het nummer in het vak hierboven te plakken; hieronder vind je de betekenissen van de Engelse statussen, afhaaltermijnen van 2 dagen en klachtregels.
@@ -86,7 +86,7 @@ Allegro verzorgt de klantenservice voor Allegro Delivery-pakketten, waaronder di
 
 Het leest de tracking van Allegro in het Engels, of in het Pools als je Peek in het Pools gebruikt, en toont de formuleringen zoals geschreven, met de geschiedenis en de bezorgtijd. Allegro geeft geen plaatsen door, dus er valt niets op de kaart te pinnen, en ook geen naam van het afhaalpunt, verwachte bezorgdatum, gewicht of afzender.
 
-Terwijl je het pakket geopend hebt, of op de bezorgdag met meldingen aan, controleert het tot elke 10 minuten, of elke 2 minuten vanaf 6:00 uur lokale tijd op de dag waarop Allegro One het pakket scant voor bezorging, zolang de eigen tracker van Allegro One antwoordt (alleen via trackingdiensten elk uur, elke 3 uur na een stille dag en tot elke 15 minuten die dag); anders elk uur. Het kan je op de hoogte houden van elke scan, alleen belangrijke stappen of alleen op de bezorgdag. Na twee dagen zonder nieuws (12 uur zolang het pakket nog "Label created" of "Received by carrier" toont) controleert Peek elk uur, en elke 6 uur na zeven dagen zonder nieuws op "Label created". Staan de meldingen voor het pakket uit en heeft niemand het afgelopen uur Peek of de link van het pakket geopend, dan controleert Peek het elke 6 uur, ook als het uit voor bezorging is.
+Terwijl je het pakket geopend hebt, of op de bezorgdag met meldingen aan, controleert het tot elke 10 minuten, of elke 2 minuten vanaf 6:00 uur lokale tijd op de dag waarop Allegro One het pakket scant voor bezorging, zolang de eigen tracker van Allegro One antwoordt (alleen via trackingdiensten elk uur, elke 3 uur na een stille dag en tot elke 15 minuten die dag); anders elk uur. Op de bezorgdag controleert Peek na een paar uur zonder nieuws minder vaak. Het kan je op de hoogte houden van elke scan, alleen belangrijke stappen of alleen op de bezorgdag. Na twee dagen zonder nieuws (12 uur zolang het pakket nog "Label created" of "Received by carrier" toont) controleert Peek elk uur, en elke 6 uur na zeven dagen zonder nieuws op "Label created". Staan de meldingen voor het pakket uit en heeft niemand het afgelopen uur Peek of de link van het pakket geopend, dan controleert Peek het elke 6 uur, ook als het uit voor bezorging is.
 
 ## Vragen over het volgen van Allegro One
 

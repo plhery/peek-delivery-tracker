@@ -3,7 +3,7 @@ title: Tianhui Hengyuan (THHY) Sendungsverfolgung: AT…TH-Nummer
 description: Tianhui-Hengyuan-Paket (天汇恒源, THHY) aus China verfolgen: wie die AT…TH-Nummer aussieht, welche Zeilen echte Scans sind und wen du fragst.
 slug: tianhui-hengyuan-sendungsverfolgung
 published: 2026-10-31
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Tianhui Hengyuan (天汇恒源, auch THHY oder TH) ist ein chinesischer Spediteur. Hat ein Shop in China deine Bestellung mit Tianhui Hengyuan verschickt, besteht deine Sendungsnummer aus AT, zehn Ziffern und TH oder aus TH, elf Ziffern und CN: Füg sie oben ins Feld ein. Eine Website der Firma kennt Peek nicht, und ihre Tracking-Seite hat nicht einmal einen Domainnamen, nur eine Serveradresse aus Ziffern. Was sie anzeigt, ist mit Vorsicht zu genießen: Nach den ersten eigenen Zeilen von Tianhui Hengyuan folgen Zeilen, die nach einer Vorlage geschrieben sind und nicht zeigen, wo dein Paket ist.
@@ -66,7 +66,7 @@ Lieferzeiten von Tianhui Hengyuan hat Peek nicht gefunden, ebenso wenig Regeln z
 
 **Die Tracking-Seite ist weiter als Peek.** Die zusätzlichen Zeilen hält Peek zurück: Es sind Zeilen nach Vorlage (oben) oder Zeilen, die lange vor ihrer eigenen Uhrzeit geschrieben wurden (unten). Halte dich an die Lieferzeit, die der Shop genannt hat, und frag dort nach, wenn sie verstrichen ist.
 
-**Nichts gefunden.** Kennt die Tracking-Seite eine Nummer nicht, zeigt sie ein einziges Ergebnis mit deiner Nummer unter 参考号 (Referenz), alle anderen Felder leer. Peek zeigt dann „Warten auf Tianhui Hengyuan“ und bittet dich zwei Tage, nachdem die Tracking-Seite die Nummer zum ersten Mal nicht kannte, wenn nichts anderes für sie antwortet, die Nummer zu prüfen, einen anderen Paketdienst zu wählen oder das Paket zu löschen. Vergleiche die Nummer also Zeichen für Zeichen mit der Nachricht des Shops.
+**Nichts gefunden.** Kennt die Tracking-Seite eine Nummer nicht, zeigt sie ein einziges Ergebnis mit deiner Nummer unter 参考号 (Referenz), alle anderen Felder leer. Peek zeigt dann „Warten auf Tianhui Hengyuan“. Kennt die Tracking-Seite die Nummer nach zwei Tagen noch nicht und antwortet auch nichts anderes für sie, weist Peek darauf hin und ergänzt, dass es bei einem Paket aus dem Ausland Tage dauern kann, bis es auftaucht. Vergleiche die Nummer Zeichen für Zeichen mit der Nachricht des Shops.
 
 **Zugestellt, aber nicht da.** Einen Zustellscan schreibt der Paketdienst, der zustellt, nicht Tianhui Hengyuan in seinen eigenen Zeilen: Frag zuerst den Paketdienst und sag dann dem Shop Bescheid. Siehe [Paket zugestellt, aber nicht erhalten](guide:delivered-not-received).
 

@@ -3,7 +3,7 @@ title: BYHD tracking: BYHD numbers, scans and who delivers
 description: Track a BYHD (博益弘达) parcel from China: BYHD + 9-digit waybill format, English/Chinese scan meanings, finding the local carrier number and who to contact.
 slug: byhd-tracking
 published: 2026-10-28
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 BYHD (博益弘达, Bo Yi Hong Da in pinyin) is 深圳市博益弘达物流有限公司, a logistics company in Shenzhen, China, that ships cross-border parcels abroad for online sellers. Paste your `BYHD` + 9-digit waybill in the box above, or enter it in the 快递查询 (parcel lookup) box on byhd56.com. Expect only a few early scans from BYHD, and a second number on its tracker: the one the company that delivers your parcel uses.
@@ -50,7 +50,7 @@ BYHD's tracker gives the number of the company that delivers in your country, bu
 
 **Stuck on `Goods leaving the operation center`.** That's as far as BYHD's known lines go, so silence after it doesn't mean the parcel has stopped. Track it under the delivering company's number from BYHD's tracker, or ask the seller for it. More in [tracking a parcel from China](guide:tracking-from-china) and [why tracking stops updating](guide:tracking-not-updating).
 
-**Nothing found.** For a number it doesn't know, BYHD's tracker shows one result with the number under 参考号 (reference) and every other field empty. Peek takes that answer as an unknown number: it shows "Waiting for BYHD" and keeps checking, and two days after the first such answer asks you to check the number, choose another carrier or delete the parcel. Compare the number with the seller's message too, character by character.
+**Nothing found.** For a number it doesn't know, BYHD's tracker shows one result with the number under 参考号 (reference) and every other field empty. Peek takes that answer as an unknown number: it shows "Waiting for BYHD" and keeps checking, and two days after the first such answer says so and adds that a parcel from abroad can take days to show up. Compare the number with the seller's message too, character by character.
 
 **Lost, damaged or returned.** BYHD publishes no claim process, and its legal notice page is empty. The seller booked the parcel with BYHD, so ask the seller or the marketplace for a refund or a new parcel. See [lost parcels](guide:lost-parcel), [returned to sender](guide:returned-to-sender) and [delivered but not received](guide:delivered-not-received).
 

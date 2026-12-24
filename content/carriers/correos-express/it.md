@@ -3,7 +3,7 @@ title: Tracciamento Correos Express: numero, stati e contatti
 description: Traccia un pacco Correos Express da Spagna o Portogallo: codice a 16 o 23 cifre, significato degli stati in spagnolo, ritiro Punto Correos e contatti.
 slug: correos-express-tracciamento
 published: 2026-11-17
-updated: 2026-11-17
+updated: 2026-12-25
 ---
 
 Correos Express (in passato Chronoexprés, ragione sociale *Correos Express Paquetería Urgente, S.A., S.M.E.*) è il corriere espresso del gruppo spagnolo Correos. Consegna in tutta la Spagna e in Portogallo e spedisce in Italia, Europa e nel mondo con i suoi servizi internazionali; non va confusa con Correos, l'operatore postale pubblico spagnolo. Per seguire il pacco inserisci il codice nella [pagina di tracciamento spagnola di Correos Express](https://s.correosexpress.com/) oppure incollalo qui sopra. Se ti manca il codice, chiedilo al venditore che ha registrato la spedizione.
@@ -21,7 +21,7 @@ Correos Express non pubblica la struttura dei codici e chiede solo il *número d
 
 | Codice di esempio | A chi appartiene e come lo gestisce Peek |
 | --- | --- |
-| `3230 0000 0000 0000` | **16 cifre** (controllo GS1 valido, non iniziante con sei zeri): Correos Express, ma anche DHL eCommerce, Canada Post, TNT ed [Evri](carrier:evri). Peek interroga tutti e cinque i corrieri al primo controllo. |
+| `3230 0000 0000 0000` | **16 cifre** (controllo GS1 valido, non iniziante con sei zeri): Correos Express, ma anche DHL eCommerce, Canada Post, TNT ed [Evri](carrier:evri). Peek li interroga tutti al primo controllo, tranne Evri. |
 | `32300000000000001000007` | **23 cifre** (controllo GS1 valido): esclusivo di Correos Express, salvo `000` nelle posizioni 15–17 (Australia Post). |
 | `RR100000003ES` | **Lettere e cifre** nel [formato postale internazionale](guide:tracking-number-formats): Correos, non Correos Express. |
 | `0100/00000005` | **4 cifre, barra, 8 cifre:** [NACEX](carrier:nacex), altro corriere espresso iberico. |
@@ -97,7 +97,7 @@ Assistenza e siti esistono solo in spagnolo e portoghese:
 
 Con un codice a 16 cifre [Peek](/) interroga insieme i cinque corrieri compatibili; un 23 cifre valido punta invece subito a Correos Express (esclusa la serie `000` di Australia Post).
 
-A pacco aperto o nel giorno di consegna con notifiche attive, Peek controlla fino a ogni 10 minuti, e fino a ogni 2 minuti dalle 06:00 locali nel giorno «In consegna» finché risponde il tracciamento diretto di Correos Express (tramite i soli servizi di tracciamento, ogni ora, ogni 3 ore dopo un giorno senza novità e fino a ogni 15 minuti quel giorno); altrimenti ogni ora. Dopo due giorni senza novità — o dopo 12 ore su «Etichetta creata» o «Preso in carico» — controlla ogni ora, e ogni 6 ore dopo sette giorni senza novità su «Etichetta creata». Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Puoi attivare avvisi per «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Peek mostra stato in italiano, consegna stimata in transito e ogni scansione su mappa. Peek esclude prova di consegna, recapiti e commenti di consegna e non contatta Correos Express per te.
+A pacco aperto o nel giorno di consegna con notifiche attive, Peek controlla fino a ogni 10 minuti, e fino a ogni 2 minuti dalle 06:00 locali nel giorno «In consegna» finché risponde il tracciamento diretto di Correos Express (tramite i soli servizi di tracciamento, ogni ora, ogni 3 ore dopo un giorno senza novità e fino a ogni 15 minuti quel giorno); altrimenti ogni ora. Nel giorno della consegna, dopo qualche ora senza novità, Peek controlla meno spesso. Dopo due giorni senza novità — o dopo 12 ore su «Etichetta creata» o «Preso in carico» — controlla ogni ora, e ogni 6 ore dopo sette giorni senza novità su «Etichetta creata». Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Puoi attivare avvisi per «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Peek mostra stato in italiano, consegna stimata in transito e ogni scansione su mappa. Peek esclude prova di consegna, recapiti e commenti di consegna e non contatta Correos Express per te.
 
 ## Domande frequenti sul tracciamento Correos Express
 

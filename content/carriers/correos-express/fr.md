@@ -3,7 +3,7 @@ title: Suivi Correos Express : numéro, statuts et contact
 description: Suivre un colis Correos Express depuis l'Espagne ou le Portugal : numéro à 16 ou 23 chiffres, sens des statuts en espagnol, Punto Correos et contact.
 slug: correos-express-suivi
 published: 2026-11-17
-updated: 2026-11-17
+updated: 2026-12-25
 ---
 
 Correos Express (ex-Chronoexprés, société *Correos Express Paquetería Urgente, S.A., S.M.E.*) est la filiale de livraison express du groupe espagnol Correos. Elle dessert toute l'Espagne et le Portugal et expédie vers l'Europe et le monde via ses offres internationales ; ce n'est pas Correos, l'opérateur postal public espagnol. Saisis ton numéro sur la [page de suivi espagnole de Correos Express](https://s.correosexpress.com/) ou colle-le ci-dessus. Si tu n'as pas encore de numéro, demande-le au vendeur qui a enregistré l'envoi.
@@ -21,7 +21,7 @@ Correos Express ne détaille pas la structure de son *número de envío*. Peek r
 
 | Exemple de numéro | Transporteur et comportement de Peek |
 | --- | --- |
-| `3230 0000 0000 0000` | **16 chiffres** (clé GS1 valide, ne commençant pas par six zéros) : Correos Express, mais aussi DHL eCommerce, [Postes Canada](carrier:canada-post), [TNT](carrier:tnt) et [Evri](carrier:evri). Peek interroge les cinq transporteurs au premier contrôle. |
+| `3230 0000 0000 0000` | **16 chiffres** (clé GS1 valide, ne commençant pas par six zéros) : Correos Express, mais aussi DHL eCommerce, [Postes Canada](carrier:canada-post), [TNT](carrier:tnt) et [Evri](carrier:evri). Peek les interroge tous au premier contrôle, sauf Evri. |
 | `32300000000000001000007` | **23 chiffres** (clé GS1 valide) : propre à Correos Express, hors `000` aux positions 15–17 (Australia Post). |
 | `RR100000003ES` | **Lettres et chiffres** au [format postal international](guide:tracking-number-formats) : Correos, pas Correos Express. |
 | `0100/00000005` | **4 chiffres, barre oblique, 8 chiffres** : [NACEX](carrier:nacex), autre expressiste ibérique. |
@@ -97,7 +97,7 @@ L'assistance fonctionne uniquement en espagnol et en portugais :
 
 Sur 16 chiffres, [Peek](/) interroge les cinq transporteurs compatibles ; un 23 chiffres valide cible Correos Express seul (hors plage `000` d'Australia Post).
 
-Tant que tu gardes le colis ouvert, ou le jour de sa livraison avec les notifications activées, Peek vérifie jusqu'à toutes les 10 minutes, et jusqu'à toutes les 2 minutes dès 6 h 00 locales le jour « En livraison » tant que le suivi direct Correos Express répond (via des services de suivi seuls, toutes les heures, toutes les 3 heures après un jour sans nouvelle et jusqu'à toutes les 15 minutes ce jour-là) ; sinon toutes les heures. Après deux jours sans nouveauté — ou 12 heures sur « Étiquette créée » ou « Pris en charge » — le relevé devient horaire, et toutes les 6 heures après sept jours sans nouvelle sur « Étiquette créée ». Lorsque les notifications du colis sont désactivées et que personne n'a ouvert Peek ni son lien depuis une heure, Peek le vérifie toutes les 6 heures, même en cours de livraison. Choisis des alertes pour « Chaque scan », « Étapes importantes » ou « Livraison seulement ». Peek traduit le statut, affiche la livraison prévue en transit et place chaque scan sur une carte. Peek laisse de côté preuve de livraison, coordonnées et commentaires de livraison, et ne contacte pas Correos Express pour toi.
+Tant que tu gardes le colis ouvert, ou le jour de sa livraison avec les notifications activées, Peek vérifie jusqu'à toutes les 10 minutes, et jusqu'à toutes les 2 minutes dès 6 h 00 locales le jour « En livraison » tant que le suivi direct Correos Express répond (via des services de suivi seuls, toutes les heures, toutes les 3 heures après un jour sans nouvelle et jusqu'à toutes les 15 minutes ce jour-là) ; sinon toutes les heures. Le jour de la livraison, après quelques heures sans nouvelles, Peek vérifie moins souvent. Après deux jours sans nouveauté — ou 12 heures sur « Étiquette créée » ou « Pris en charge » — le relevé devient horaire, et toutes les 6 heures après sept jours sans nouvelle sur « Étiquette créée ». Lorsque les notifications du colis sont désactivées et que personne n'a ouvert Peek ni son lien depuis une heure, Peek le vérifie toutes les 6 heures, même en cours de livraison. Choisis des alertes pour « Chaque scan », « Étapes importantes » ou « Livraison seulement ». Peek traduit le statut, affiche la livraison prévue en transit et place chaque scan sur une carte. Peek laisse de côté preuve de livraison, coordonnées et commentaires de livraison, et ne contacte pas Correos Express pour toi.
 
 ## Questions fréquentes sur le suivi Correos Express
 

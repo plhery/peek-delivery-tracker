@@ -3,7 +3,7 @@ title: Tracciamento CVC (Си Ви Си): seguire un pacco in Bulgaria
 description: Traccia un pacco CVC (Си Ви Си, e-CVC) in Bulgaria con Peek: come aggiungere il numero e scegliere CVC, significato degli stati e cosa fare se si ferma.
 slug: tracciamento-cvc
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 CVC è un corriere in Bulgaria. Il catalogo di Peek lo conosce anche come Си Ви Си, Си Ви Си ЕООД ed e-CVC. Per tracciare un pacco CVC, incolla un link al tracciamento di CVC nella casella qui sopra, oppure incolla il numero e scegli CVC come corriere: Peek non riconosce un numero CVC dalla sola forma. Il numero arriva dal negozio o dalla persona che ha spedito il pacco. Il tracciamento di CVC è su my.e-cvc.bg/track, in bulgaro: chiede il numero di lettera di vettura e ha un unico pulsante, «Провери» (Controlla).
@@ -45,7 +45,7 @@ I siti di CVC non pubblicano tempi di consegna, tentativi di recapito, sedi, reg
 
 ## Pacco CVC che non si aggiorna, smarrito o restituito
 
-**Ancora nulla.** È possibile che CVC non conosca ancora il numero. Peek mostra allora «In attesa di CVC» e continua a controllare. Se due giorni dopo la sua prima risposta CVC non conosce ancora il numero, Peek ti chiede di controllarlo, scegliere un altro corriere o eliminare il pacco. Confronta il numero con l’e-mail del negozio. Se dopo qualche giorno non arriva nulla, apri il tracciamento CVC con «Apri il sito CVC» sulla pagina del pacco e chiedi al negozio se è stato davvero spedito.
+**Ancora nulla.** È possibile che CVC non conosca ancora il numero. Peek mostra allora «In attesa di CVC» e continua a controllare. Se due giorni dopo la sua prima risposta CVC non conosce ancora il numero, Peek lo segnala e aggiunge che un pacco dall’estero può impiegare giorni a comparire. Confronta il numero con l’e-mail del negozio. Se dopo qualche giorno non arriva nulla, apri il tracciamento CVC con «Apri il sito CVC» sulla pagina del pacco e chiedi al negozio se è stato davvero spedito.
 
 **Nessuna novità da giorni.** Dopo quattro giorni senza una nuova riga, un pacco ancora su «Etichetta creata», «Preso in carico» o «In transito» riceve l’avviso «Nessun aggiornamento da …» con il giorno di quella riga. Vedi [perché il tracciamento non si aggiorna](guide:tracking-not-updating).
 

@@ -3,7 +3,7 @@ title: FAR International Sendungsverfolgung: Status und Kontakt
 description: Verfolge ein FAR-International-Paket (泛远国际) aus China: FAR…YQ-Format, Bedeutung der Status, letzter Zusteller, EU-Zoll und Kontaktmöglichkeiten.
 slug: far-international-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-25
 ---
 
 FAR International (泛远国际, FAR International Logistics) ist ein 2004 gegründetes Logistikunternehmen für grenzüberschreitenden Versand in Hangzhou, China. Online-Shops und Marktplätze nutzen es für Auslandssendungen: FAR holt und prüft die Pakete in China, während Partner den Transport ins Ausland, die Verzollung und die Zustellung vor Ort übernehmen. Verfolge die Nummer auf [FARs englischer Track-and-Trace-Seite](https://www.far800.com/en/logistics) oder füge sie oben ein. Die Nummer erhältst du vom Shop in den Versandinfos deiner Bestellung.
@@ -94,7 +94,7 @@ Peek liest FARs eigenes Tracking direkt aus: Status, jede Zeile samt Ort und Zei
 
 Enthält FARs Tracking eine Last-Mile-Nummer, fragt Peek auch den zugehörigen Dienst ab: bei einer Postnummer (zwei Buchstaben, neun Ziffern, zwei Buchstaben) die Post deines Landes — etwa [Correos](carrier:correos-spain) in Spanien — oder den eindeutigen Dienst des Formats. Sobald dieser einen mindestens ebenso aktuellen Scan wie FAR zeigt, wechselt Peek unter Erhalt des Verlaufs dorthin und zeigt den Zusteller an (z. B. „Zustellung durch Correos“). Ohne solchen Dienst bleibt Peek bei FAR.
 
-Solange du die Sendung in Peek geöffnet hast — oder am Zustelltag mit aktivierten Benachrichtigungen — fragt Peek direkt bei FAR bis zu alle 10 Minuten nach, und ab 6:00 Uhr Ortszeit am Zustelltag bis zu alle 2 Minuten, solange FARs eigener Tracker antwortet (über Tracking-Dienste allein stündlich, nach einem Tag ohne Neuigkeiten alle 3 Stunden und an diesem Tag bis zu alle 15 Minuten); sonst sowie nach zwei Tagen ohne Neuigkeiten (oder 12 Stunden bei „Etikett erstellt“ bzw. „Beim Paketdienst eingegangen“) stündlich, und nach sieben Tagen ohne Neuigkeiten bei „Etikett erstellt“ alle 6 Stunden. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Benachrichtigungen stellst du auf „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“. Kontakt zu FAR oder dem Verkäufer übernimmt Peek nicht.
+Solange du die Sendung in Peek geöffnet hast — oder am Zustelltag mit aktivierten Benachrichtigungen — fragt Peek direkt bei FAR bis zu alle 10 Minuten nach, und ab 6:00 Uhr Ortszeit am Zustelltag bis zu alle 2 Minuten, solange FARs eigener Tracker antwortet (über Tracking-Dienste allein stündlich, nach einem Tag ohne Neuigkeiten alle 3 Stunden und an diesem Tag bis zu alle 15 Minuten); sonst sowie nach zwei Tagen ohne Neuigkeiten (oder 12 Stunden bei „Etikett erstellt“ bzw. „Beim Paketdienst eingegangen“) stündlich, und nach sieben Tagen ohne Neuigkeiten bei „Etikett erstellt“ alle 6 Stunden. Am Zustelltag prüft Peek nach einigen Stunden ohne Neuigkeiten wieder seltener. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Benachrichtigungen stellst du auf „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“. Kontakt zu FAR oder dem Verkäufer übernimmt Peek nicht.
 
 ## Häufige Fragen zu FAR International
 

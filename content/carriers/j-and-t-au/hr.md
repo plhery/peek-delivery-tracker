@@ -3,7 +3,7 @@ title: Praćenje J&T Express Australia: JTAU brojevi i statusi
 description: Prati paket J&T Express Australia: kako izgleda JTAU broj, što znači svaki status i što učiniti kad paket kasni, nestane ili nije dostavljen.
 slug: jt-express-australia-pracenje-posiljke
 published: 2026-12-04
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 J&T Express Australia (J&T Express Australia Pty Ltd, Villawood NSW) australski je ogranak J&T Expressa, paketne grupe koja stoji iza J&T-ja u jugoistočnoj Aziji i Kini. Dostavlja pakete u Australiji za platforme za e-trgovinu, brendove i trgovce, uključujući narudžbe iz inozemstva nakon što prođu carinu. Ako je trgovina poslala tvoju narudžbu putem J&T-ja, broj za praćenje počinje s `JTAU`: zalijepi ga u polje iznad ili ga provjeri na [J&T-jevoj vlastitoj stranici za praćenje](https://www.jtexpress.au/tracking). Trgovina koja je poslala narudžbu ima broj u e-pošti o slanju ili na stranici narudžbe.
@@ -102,7 +102,7 @@ Peek prikazuje status, svako skeniranje u točno vrijeme i vrijeme dostave. J&T 
 
 Dok J&T ne skenira paket, Peek nastavlja pitati i prikazuje "Waiting for J&T Express Australia" (ili, ako J&T ni dva dana kasnije ne poznaje broj, zahtjev da ga provjeriš). Kad je praćenje J&T-ja nedostupno ili ne poznaje broj, Peek pita servise za praćenje i prikazuje njihovu povijest njihovim riječima.
 
-Dok je paket otvoren ili na dan dostave s uključenim obavijestima, Peek provjerava do svakih 10 minuta i svake 2 od 6:00 po lokalnom vremenu na dan kad ga J&T skenira na dostavi, dok J&T odgovara (samo preko servisa za praćenje: svaki sat, svaka 3 sata nakon mirnog dana, do svakih 15 minuta tog dana); inače svaki sat. Nakon dva mirna dana (12 sati na "Received by carrier"), svaki sat, a svakih 6 sati nakon sedam dana na "Label created". Kada su obavijesti za paket isključene i nitko u posljednjih sat vremena nije otvorio Peek ni poveznicu paketa, Peek ga provjerava svakih 6 sati, čak i kada je paket na dostavi. Obavijesti: "Every scan", "Important steps" ili "Delivery only". Peek ne može kontaktirati J&T ni trgovinu, promijeniti adresu ni ponovno zakazati dostavu.
+Dok je paket otvoren ili na dan dostave s uključenim obavijestima, Peek provjerava do svakih 10 minuta i svake 2 od 6:00 po lokalnom vremenu na dan kad ga J&T skenira na dostavi, dok J&T odgovara (samo preko servisa za praćenje: svaki sat, svaka 3 sata nakon mirnog dana, do svakih 15 minuta tog dana); inače svaki sat. Na dan dostave Peek nakon nekoliko sati bez novosti provjerava rjeđe. Nakon dva mirna dana (12 sati na "Received by carrier"), svaki sat, a svakih 6 sati nakon sedam dana na "Label created". Kada su obavijesti za paket isključene i nitko u posljednjih sat vremena nije otvorio Peek ni poveznicu paketa, Peek ga provjerava svakih 6 sati, čak i kada je paket na dostavi. Obavijesti: "Every scan", "Important steps" ili "Delivery only". Peek ne može kontaktirati J&T ni trgovinu, promijeniti adresu ni ponovno zakazati dostavu.
 
 ## Pitanja o praćenju J&T Express Australia
 
@@ -116,7 +116,7 @@ Carina je završena. Paket je došao iz inozemstva, prošao carinu i J&T ga je p
 
 ### Zašto moj J&T broj za praćenje nije pronađen?
 
-Provjeri počinje li s `JTAU` i ima li 12 znamenki nakon toga: brojevi drugih mreža J&T-ja, poput `JTUK` u Ujedinjenom Kraljevstvu, nisu australski. Ako je broj točan, J&T možda još nema paket: njegovo praćenje kaže `No tracking records yet`, a Peek prikazuje "Waiting for J&T Express Australia". Ako J&T ni dva dana kasnije ne poznaje broj i ništa drugo nije odgovorilo za njega, Peek te moli da ga provjeriš, odabereš drugog prijevoznika ili izbrišeš paket. Ako J&T ni nakon nekoliko dana nema zapis, pitaj trgovinu.
+Provjeri počinje li s `JTAU` i ima li 12 znamenki nakon toga: brojevi drugih mreža J&T-ja, poput `JTUK` u Ujedinjenom Kraljevstvu, nisu australski. Ako je broj točan, J&T možda još nema paket: njegovo praćenje kaže `No tracking records yet`, a Peek prikazuje "Waiting for J&T Express Australia". Ako J&T ni dva dana kasnije ne poznaje broj i ništa drugo nije odgovorilo za njega, Peek to javlja i dodaje da se paket iz inozemstva može pojaviti tek za nekoliko dana. Ako J&T ni nakon nekoliko dana nema zapis, pitaj trgovinu.
 
 ### Kako kontaktirati J&T Express Australia?
 

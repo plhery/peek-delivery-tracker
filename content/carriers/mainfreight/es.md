@@ -3,7 +3,7 @@ title: Seguimiento Mainfreight: números de carga y estados
 description: Sigue un envío Mainfreight en Nueva Zelanda, Australia, Estados Unidos o Europa: números, estados en español, aduanas, reclamaciones y Peek.
 slug: seguimiento-mainfreight
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-25
 ---
 
 Mainfreight transporta carga por carretera, aire y mar. El catálogo de Peek lo lista para Nueva Zelanda (su país de origen), Australia y Estados Unidos; su rastreador cubre además carga terrestre en Europa y movimientos de contenedores. Para seguir un envío o artículo voluminoso con Mainfreight, pega el número de expedición facilitado por quien reservó el transporte en el campo de arriba. El rastreador oficial de Mainfreight está en www.mainfreight.com.
@@ -116,7 +116,7 @@ Peek muestra el estado, cada paso con el texto de Mainfreight y su ubicación, y
 
 Los pasos terrestres que indican zona horaria de Nueva Zelanda, Australia o EE. UU. (`NZDT`, `AEST`, `PST`, etc.) dan su hora exacta. Los demás no llevan zona: Peek los interpreta en la hora del lugar o de los pasos cercanos cuando la conoce, si no en la de Nueva Zelanda (así ocurre con el transporte europeo y los hitos aéreos y marítimos, cuya hora puede desviarse varias horas), y los muestra en tu zona horaria (el historial termina con «Horas en tu zona horaria:» seguido de su nombre).
 
-Mientras tengas el envío abierto en pantalla — o el día de entrega con notificaciones activadas — Peek consulta directamente a Mainfreight hasta cada 10 minutos, y desde las 6:00 en la hora del último escaneo de Mainfreight cada 2 minutos el día en que Mainfreight lo marca en reparto, mientras su propio rastreador responda (solo a través de servicios de seguimiento, cada hora, cada 3 horas tras un día sin novedades y hasta cada 15 minutos ese día). Fuera de esos momentos, y tras dos días sin novedades (12 horas en «Etiqueta creada» o «Admitido por el transportista»), comprueba cada hora, y cada 6 horas tras siete días sin novedades en «Etiqueta creada». Cuando las notificaciones del envío están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto. Para las notificaciones, elige «Cada escaneo», «Pasos importantes» o «Solo la entrega». Peek no puede contactar con Mainfreight, concertar entregas ni presentar reclamaciones por ti.
+Mientras tengas el envío abierto en pantalla — o el día de entrega con notificaciones activadas — Peek consulta directamente a Mainfreight hasta cada 10 minutos, y desde las 6:00 en la hora del último escaneo de Mainfreight cada 2 minutos el día en que Mainfreight lo marca en reparto, mientras su propio rastreador responda (solo a través de servicios de seguimiento, cada hora, cada 3 horas tras un día sin novedades y hasta cada 15 minutos ese día). Fuera de esos momentos, y tras dos días sin novedades (12 horas en «Etiqueta creada» o «Admitido por el transportista»), comprueba cada hora, y cada 6 horas tras siete días sin novedades en «Etiqueta creada». El día de entrega, tras unas horas sin novedades, Peek comprueba con menos frecuencia. Cuando las notificaciones del envío están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto. Para las notificaciones, elige «Cada escaneo», «Pasos importantes» o «Solo la entrega». Peek no puede contactar con Mainfreight, concertar entregas ni presentar reclamaciones por ti.
 
 ## Preguntas sobre el seguimiento de Mainfreight
 

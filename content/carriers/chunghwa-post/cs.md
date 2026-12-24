@@ -3,7 +3,7 @@ title: Sledování Chunghwa Post (Taiwan Post): čísla a stavy
 description: Sledujte balík Chunghwa Post (Taiwan Post / 中華郵政): 13znaková čísla TW, čínské stavy, předání poštám v Evropě, clo a kontakt 0800-700-365.
 slug: chunghwa-post-sledovani-zasilky
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-25
 ---
 
 Sledujte balík Chunghwa Post (Taiwan Post / 中華郵政, národní pošta Tchaj-wanu) vložením jeho 13znakového mezinárodního čísla (dvě písmena jako `EE`, `RR`, `LX` nebo `CP`, devět číslic a `TW`) do pole výše nebo na stránce [Track & Trace Service](https://postserv.post.gov.tw/pstmail/main_mail.html?targetTxn=EB500201) Chunghwa Post. Jakmile skeny ukážou `已出口－資料詳如右方` (vyvezeno z Tchaj-wanu), převezme doručení národní pošta vaší cílové země pod stejným číslem `TW` — Peek automaticky kontroluje jak Chunghwa Post, tak vaši místní poštu.
@@ -109,7 +109,7 @@ Peek čte mezinárodní sledování Chunghwa Post a zobrazuje každý sken v č�
 
 U čísla končícího na `TW` se Peek stejným číslem ptá také národní pošty země, ze které jej sledujete: Poste Italiane z Itálie, DHL z Německa, Correos ze Španělska, Royal Mail ze Spojeného království (Parcelforce pro EMS). Přepne na tuto poštu, jakmile zobrazí čerstvé skeny, a zachová historii Chunghwa Post. Naopak když sledování vaší pošty uvádí jako cíl Tchaj-wan, Peek se zeptá Chunghwa Post s číslem vaší pošty, pokud nezačíná na U.
 
-Dokud máte balík otevřený nebo v den jeho doručení se zapnutými oznámeními, Peek kontroluje až každých 10 minut a až každé 2 minuty, jakmile je balík v rozvozu; jinak, a po dvou dnech bez novinek (12 hodinách, dokud balík stále ukazuje "Label created" nebo "Received by carrier"), kontroluje každou hodinu a každých 6 hodin po sedmi dnech bez novinek ve stavu "Label created". Kontroly každé 2 minuty běží od 6:00 místního času v den, kdy balík vyrazí na doručení, dokud odpovídá vlastní sledování Chunghwa Post nebo vaší pošty (po předání tempem vaší pošty); přes sledovací služby je to až každých 15 minut v ten den a jinak každou hodinu, nebo každé 3 hodiny po dni bez novinek. Když má balík vypnutá oznámení a nikdo za poslední hodinu neotevřel Peek ani odkaz balíku, Peek ho kontroluje každých 6 hodin, i když je balík v rozvozu. Může vás upozorňovat na "Every scan", "Important steps" nebo "Delivery only". Nemůže za vás kontaktovat Chunghwa Post, vaši poštu ani obchod.
+Dokud máte balík otevřený nebo v den jeho doručení se zapnutými oznámeními, Peek kontroluje až každých 10 minut a až každé 2 minuty, jakmile je balík v rozvozu; jinak, a po dvou dnech bez novinek (12 hodinách, dokud balík stále ukazuje "Label created" nebo "Received by carrier"), kontroluje každou hodinu a každých 6 hodin po sedmi dnech bez novinek ve stavu "Label created". Kontroly každé 2 minuty běží od 6:00 místního času v den, kdy balík vyrazí na doručení, dokud odpovídá vlastní sledování Chunghwa Post nebo vaší pošty (po předání tempem vaší pošty); přes sledovací služby je to až každých 15 minut v ten den a jinak každou hodinu, nebo každé 3 hodiny po dni bez novinek. V den doručení Peek po několika hodinách bez zpráv kontroluje méně často. Když má balík vypnutá oznámení a nikdo za poslední hodinu neotevřel Peek ani odkaz balíku, Peek ho kontroluje každých 6 hodin, i když je balík v rozvozu. Může vás upozorňovat na "Every scan", "Important steps" nebo "Delivery only". Nemůže za vás kontaktovat Chunghwa Post, vaši poštu ani obchod.
 
 ## Otázky ke sledování Chunghwa Post
 

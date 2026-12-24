@@ -3,7 +3,7 @@ title: Andreani tracking: Argentina parcel numbers and statuses
 description: Track an Andreani parcel in Argentina: what its 15-digit numbers look like, what its Spanish tracking lines mean in English, and what to do when it stops moving.
 slug: andreani-tracking
 published: 2026-11-03
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Andreani is a parcel carrier in Argentina. Peek's catalog lists it in Argentina and Brazil, also as Correo Andreani and Grupo Logístico Andreani. If you bought something online, the shop may send it with Andreani: the tracking number is in the shop's shipping email or on your order page. Paste the number, or an andreani.com tracking link, in the box above. Andreani's own tracker is on andreani.com. Peek reads that tracker, and this page explains each step in English.
@@ -61,7 +61,7 @@ Peek couldn't read Andreani's website, so this page gives no delivery times, no 
 
 **Only `Pendiente de ingreso`.** The sender has created the shipment but hasn't handed the parcel to Andreani yet. Peek shows "Label created". Ask the shop if it has sent your order.
 
-**No result at all.** Andreani's tracker may not know the number yet. Filed under Andreani, the parcel shows "Waiting for Andreani", and Peek keeps asking. If Andreani still doesn't know the number after two days, Peek asks you to check it, choose another carrier or delete the parcel: check it with the shop. See [why tracking stops updating](guide:tracking-not-updating).
+**No result at all.** Andreani's tracker may not know the number yet. Filed under Andreani, the parcel shows "Waiting for Andreani", and Peek keeps asking. If Andreani still doesn't know the number after two days, Peek says so and adds that a parcel from abroad can take days to show up: check it with the shop. See [why tracking stops updating](guide:tracking-not-updating).
 
 **Quiet for days.** When the newest line is four days old or more and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that line's day: "No tracking update since Mon 12 Oct", and past "Label created" it also shows the note "Parcels often go quiet on long flights, at customs or over a weekend." with a "Get help from Andreani" link (changing after three weeks with no new line to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."). If nothing changes, ask the shop.
 
@@ -83,7 +83,7 @@ For an online order, ask the shop first: it booked the delivery and has the ship
 
 A 15-digit number doesn't tell [Peek](/) by its shape alone that it's Andreani's. Paste it all the same: Peek follows more than 5,500 carriers.
 
-**A number starting with 36000, 31000 or 30000.** Peek asks Andreani and BRT at once (tracking services only if neither knows the number), and shows "Checking tracking services…" meanwhile. If Andreani has the parcel, the line under the number names Andreani and says "has this parcel", and Peek files the parcel there. If not, it says "not found yet · Peek keeps checking". Add it all the same: the parcel shows "Probably Andreani" and "Waiting for Andreani’s first scan", and Peek keeps asking Andreani, every 6 hours after the first few hours, for a parcel in the iPhone or Android app, or in your account. For a lookup without an account, Peek asks during its first 6 hours, then when you open its link (at most every 6 hours, at most daily after the first two days) and, while notifications are on for it, daily until 30 days after the lookup. After a week with nothing, it asks you to check the number with the sender or choose another carrier.
+**A number starting with 36000, 31000 or 30000.** Peek asks Andreani and BRT at once (tracking services only if neither knows the number), and shows "Checking tracking services…" meanwhile. If Andreani has the parcel, the line under the number names Andreani and says "has this parcel", and Peek files the parcel there. If not, it says "not found yet · Peek keeps checking". Add it all the same: the parcel's page asks "Do you know who delivers it?", with Andreani first, and Peek keeps asking Andreani, every 6 hours after the first few hours, for a parcel in the iPhone or Android app, or in your account. For a lookup without an account, Peek asks during its first 6 hours, then when you open its link (at most every 6 hours, at most daily after the first two days) and, while notifications are on for it, daily until 30 days after the lookup. After a week with nothing, it asks you to check the number with the sender.
 
 **An andreani.com link.** Paste the tracking link with `/envio/` in it. Peek names Andreani at once ("Detected carrier") and tracks the number from the link, a reference with letters too.
 

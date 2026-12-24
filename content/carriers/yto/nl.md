@@ -3,7 +3,7 @@ title: YTO Express pakket volgen: YT-nummers, statussen en contact
 description: Volg een YTO Express (圆通)-pakket: hoe een YT- of YTG-nummer eruitziet, wat de Chinese scans betekenen, waar pakketten in China wachten en contact.
 slug: yto-pakket-volgen
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 YTO Express (圆通速递, Yuantong) is een Chinees expresbedrijf opgericht in Shanghai in 2000, met meer dan 5.000 vestigingen in heel China. Een YTO-nummer hoort vaak bij een pakket binnen China: een bestelling van Taobao, Pinduoduo of Douyin — platformen die YTO bedient — op weg naar het magazijn van een expediteur of het adres van een bekende. Volg het op [de tracker van YTO](https://www.yto.net.cn/ytoExpress/waybill/search), die alleen in het Chinees is, of in het vak hierboven. De buitenlandse dienst van YTO wordt uitgevoerd door YTO International, dat een eigen tracker heeft op [ytoglobal.com](https://www.ytoglobal.com/service).
@@ -96,7 +96,7 @@ Peek leest de eigen tracking van YTO in China, niet die van YTO International. H
 
 YTO geeft geen verwachte bezorgdatum. Peek laat afhaaladressen weg: de eigen tracker van YTO heeft die wel. YTO beantwoordt elk nummer in een geldige vorm, dus nog geen scans bewijst geen fout: Peek blijft controleren. Als een pakket onder YTO twee dagen later nog steeds geen record bij YTO heeft en niets anders ervoor heeft geantwoord, meldt Peek dat, met de toevoeging dat een pakket uit het buitenland er dagen over kan doen om te verschijnen. In een Peek-account wordt het nummer daarna alleen nog 3 en 7 dagen na het toevoegen opnieuw gecontroleerd, en na 14 dagen niet meer, tenzij het pakket wordt ververst of de link ervan wordt geopend.
 
-Zolang je het pakket open hebt, of op de bezorgdag met meldingen aan, controleert Peek tot elke 10 minuten, of elke 2 minuten vanaf 6.00 uur Chinese tijd op de dag waarop YTO het pakket als onderweg voor bezorging scant, zolang de eigen tracker van YTO antwoordt (alleen via trackingdiensten elk uur, elke 3 uur na een stille dag en op die dag tot elke 15 minuten); anders elk uur. Na twee dagen zonder nieuwe scan (12 uur terwijl het "Received by carrier" toont) controleert Peek elk uur, en elke 6 uur na zeven dagen zonder nieuws op "Label created". Staan de meldingen voor het pakket uit en heeft niemand het afgelopen uur Peek of de link van het pakket geopend, dan controleert Peek het elke 6 uur, ook als het uit voor bezorging is. Het kan je melden met "Every scan", "Important steps" of "Delivery only". Het kan niet namens jou contact opnemen met YTO of de verkoper.
+Zolang je het pakket open hebt, of op de bezorgdag met meldingen aan, controleert Peek tot elke 10 minuten, of elke 2 minuten vanaf 6.00 uur Chinese tijd op de dag waarop YTO het pakket als onderweg voor bezorging scant, zolang de eigen tracker van YTO antwoordt (alleen via trackingdiensten elk uur, elke 3 uur na een stille dag en op die dag tot elke 15 minuten); anders elk uur. Op de bezorgdag controleert Peek na een paar uur zonder nieuws minder vaak. Na twee dagen zonder nieuwe scan (12 uur terwijl het "Received by carrier" toont) controleert Peek elk uur, en elke 6 uur na zeven dagen zonder nieuws op "Label created". Staan de meldingen voor het pakket uit en heeft niemand het afgelopen uur Peek of de link van het pakket geopend, dan controleert Peek het elke 6 uur, ook als het uit voor bezorging is. Het kan je melden met "Every scan", "Important steps" of "Delivery only". Het kan niet namens jou contact opnemen met YTO of de verkoper.
 
 ## Vragen over YTO Express tracking
 
@@ -110,7 +110,7 @@ Getekend voor ontvangst: de koerier heeft het pakket overhandigd en geregistreer
 
 ### Waarom toont mijn YTO-nummer geen tracking?
 
-YTO heeft het pakket nog niet gescand, het nummer is verkeerd, of de vrachtbrief is ouder dan YTO hem doorzoekbaar houdt: drie tot zes maanden, zegt het privacybeleid. Controleer het nummer bij de verkoper of plak het in Peek, dat blijft controleren en je na twee dagen zonder record bij YTO vraagt het nummer te controleren, een andere vervoerder te kiezen of het pakket te verwijderen.
+YTO heeft het pakket nog niet gescand, het nummer is verkeerd, of de vrachtbrief is ouder dan YTO hem doorzoekbaar houdt: drie tot zes maanden, zegt het privacybeleid. Controleer het nummer bij de verkoper of plak het in Peek, dat blijft controleren en na twee dagen zonder record bij YTO meldt dat het nummer nog onbekend is en dat een pakket uit het buitenland er dagen over kan doen om te verschijnen.
 
 ### Bezorgt YTO Express buiten China?
 

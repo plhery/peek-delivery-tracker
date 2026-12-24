@@ -3,7 +3,7 @@ title: 4PX izsekošana: numuri, statusi un kontakti
 description: Izsekojiet 4PX paku no Ķīnas: kā izskatās 4PX numurs, ko nozīmē katrs statuss, kurš piegādā pēdējo posmu un kam jautāt, ja izsekošana apstājas.
 slug: 4px-sutijuma-sekosana
 published: 2026-12-03
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 4PX (递四方速递, 4PX Express Co., Ltd.) ir pārrobežu loģistikas uzņēmums Šeņdžeņā, Ķīnā, kas sūta tiešsaistes pārdevēju pakas uz ārzemēm un nodod tās Jūsu valsts pārvadātājam pēdējās jūdzes piegādei. Numuru izsekojiet paša 4PX vietnē [track.4px.com](https://track.4px.com/) vai augstāk esošajā laukā. Numuru sniedz veikals vai tirdzniecības platforma, kurā iepirkāties, Jūsu pasūtījuma piegādes informācijā.
@@ -76,7 +76,7 @@ Pārbaudīts 2026. gada 11. oktobrī: 4PX izsekošanas vietne sadaļā Help, Con
 
 Peek nolasa 4PX angļu valodā un rāda statusu, vēsturi ar katra skenējuma vietu kartē, piegādes laiku, galamērķa valsti un vietējo pārvadātāju ar tā numuru, kad šis pārvadātājs ir Peek sarakstā (piemēram, USPS). Tad paku var izsekot tur, tiklīdz parādās jaunāks progress. 4PX nesniedz paredzamo piegādes datumu vai svaru.
 
-Skenējumu laiki tiek lasīti 4PX laika joslās — skenējums bez joslas pēc attiecīgās vietas pulksteņa — un rādīti Jūsu ierīces laika joslā. Kamēr paka Jums ir atvērta vai piegādes dienā ar ieslēgtiem paziņojumiem, Peek pārbauda līdz ik pēc 10 minūtēm, bet dienā, kad paka dodas piegādē, no plkst. 6:00 pēc vietējā laika līdz ik pēc 2 minūtēm, kamēr atbild paša 4PX izsekošana; citādi reizi stundā. Caur izsekošanas servisiem tas ir reizi stundā, pēc klusas dienas ik pēc 3 stundām un piegādes dienā ar to pašu nosacījumu līdz ik pēc 15 minūtēm. Kad piegādi pārņem cits pārvadātājs, Peek tālāk seko piegādājošā pārvadātāja ritmam. Tas var paziņot par katru skenējumu, tikai svarīgiem posmiem vai izvēli „Delivery only“. Pēc divām dienām bez ziņām (pēc 12 stundām, kamēr paka joprojām rāda „Label created“ vai „Received by carrier“) Peek pārbauda reizi stundā, un ik pēc 6 stundām pēc septiņām dienām bez ziņām pie „Label created“. Kad pakas paziņojumi ir izslēgti un pēdējās stundas laikā neviens nav atvēris Peek vai pakas saiti, Peek to pārbauda ik pēc 6 stundām, arī tad, kad paka jau ir nodota piegādei. Tas nevar Jūsu vietā sazināties ar 4PX vai veikalu.
+Skenējumu laiki tiek lasīti 4PX laika joslās — skenējums bez joslas pēc attiecīgās vietas pulksteņa — un rādīti Jūsu ierīces laika joslā. Kamēr paka Jums ir atvērta vai piegādes dienā ar ieslēgtiem paziņojumiem, Peek pārbauda līdz ik pēc 10 minūtēm, bet dienā, kad paka dodas piegādē, no plkst. 6:00 pēc vietējā laika līdz ik pēc 2 minūtēm, kamēr atbild paša 4PX izsekošana; citādi reizi stundā. Piegādes dienā Peek pēc dažām stundām bez jaunumiem pārbauda retāk. Caur izsekošanas servisiem tas ir reizi stundā, pēc klusas dienas ik pēc 3 stundām un piegādes dienā ar to pašu nosacījumu līdz ik pēc 15 minūtēm. Kad piegādi pārņem cits pārvadātājs, Peek tālāk seko piegādājošā pārvadātāja ritmam. Tas var paziņot par katru skenējumu, tikai svarīgiem posmiem vai izvēli „Delivery only“. Pēc divām dienām bez ziņām (pēc 12 stundām, kamēr paka joprojām rāda „Label created“ vai „Received by carrier“) Peek pārbauda reizi stundā, un ik pēc 6 stundām pēc septiņām dienām bez ziņām pie „Label created“. Kad pakas paziņojumi ir izslēgti un pēdējās stundas laikā neviens nav atvēris Peek vai pakas saiti, Peek to pārbauda ik pēc 6 stundām, arī tad, kad paka jau ir nodota piegādei. Tas nevar Jūsu vietā sazināties ar 4PX vai veikalu.
 
 ## Jautājumi par 4PX izsekošanu
 

@@ -3,7 +3,7 @@ title: YTO Express sporing: YT-numre, statuser og kontakt
 description: Spor en YTO Express (圆通)-pakke: hvordan YT- og YTG-numre ser ut, hva kinesiske skanninger betyr, hvor pakker venter i Kina og kontakt.
 slug: yto-express-sporing
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 YTO Express (圆通速递, Yuantong) er et kinesisk ekspresselskap grunnlagt i Shanghai i 2000, med over 5 000 avdelinger over hele Kina. Et YTO-nummer tilhører ofte en pakke inne i Kina: en bestilling fra Taobao, Pinduoduo eller Douyin — plattformer YTO betjener — på vei til en speditørs lager eller en venns adresse. Spor den på [YTOs sporingsside](https://www.yto.net.cn/ytoExpress/waybill/search), som bare er på kinesisk, eller i feltet over. YTOs tjeneste til utlandet drives av YTO International, som har sin egen sporing på [ytoglobal.com](https://www.ytoglobal.com/service).
@@ -96,7 +96,7 @@ Peek leser YTOs egen sporing i Kina, ikke YTO Internationals. Den viser statusen
 
 YTO gir ingen forventet leveringsdato. Peek utelater henteadresser: YTOs egen sporing har dem. YTO svarer på ethvert nummer i gyldig form, så at det ennå ikke finnes skanninger, betyr ikke at nummeret er feil: Peek fortsetter å sjekke. Hvis en pakke lagt under YTO fortsatt ikke har noen registrering hos YTO to dager senere og ingen andre har svart for den, sier Peek fra og legger til at en pakke fra utlandet kan bruke flere dager på å dukke opp. På en Peek-konto sjekkes nummeret deretter på nytt bare 3 og 7 dager etter at det ble lagt til, og etter 14 dager sjekkes det ikke lenger, med mindre pakken oppdateres manuelt eller lenken til den åpnes.
 
-Mens du har pakken åpen, eller på leveringsdagen med varsler på, sjekker Peek opptil hvert 10. minutt, eller hvert 2. minutt fra kl. 06.00 kinesisk tid den dagen YTO skanner pakken ute til levering, mens YTOs egen sporing svarer (bare via sporingstjenester hver time, hver 3. time etter en stille dag og opptil hvert 15. minutt den dagen); ellers hver time. Etter to dager uten ny skanning (12 timer mens den viser «Received by carrier») sjekker den hver time, og hver 6. time etter sju dager uten nytt på «Label created». Når varslene for pakken er av og ingen har åpnet Peek eller pakkens lenke den siste timen, sjekker Peek den hver 6. time, også når den er ute til levering. Den kan varsle deg med «Every scan», «Important steps» eller «Delivery only». Den kan ikke kontakte YTO eller selgeren for deg.
+Mens du har pakken åpen, eller på leveringsdagen med varsler på, sjekker Peek opptil hvert 10. minutt, eller hvert 2. minutt fra kl. 06.00 kinesisk tid den dagen YTO skanner pakken ute til levering, mens YTOs egen sporing svarer (bare via sporingstjenester hver time, hver 3. time etter en stille dag og opptil hvert 15. minutt den dagen); ellers hver time. På leveringsdagen sjekker Peek sjeldnere etter noen timer uten nytt. Etter to dager uten ny skanning (12 timer mens den viser «Received by carrier») sjekker den hver time, og hver 6. time etter sju dager uten nytt på «Label created». Når varslene for pakken er av og ingen har åpnet Peek eller pakkens lenke den siste timen, sjekker Peek den hver 6. time, også når den er ute til levering. Den kan varsle deg med «Every scan», «Important steps» eller «Delivery only». Den kan ikke kontakte YTO eller selgeren for deg.
 
 ## Spørsmål om sporing med YTO Express
 
@@ -110,7 +110,7 @@ Kvittert for: budet overleverte pakken og registrerte det (`PDA正常签收扫�
 
 ### Hvorfor viser YTO-nummeret mitt ingen sporing?
 
-YTO har ikke skannet pakken ennå, nummeret er feil, eller fraktbrevet er eldre enn YTO holder det søkbart: tre til seks måneder, sier personvernerklæringen. Sjekk nummeret med selgeren, eller lim det inn i Peek, som fortsetter å sjekke og — hvis YTO fortsatt ikke har noen registrering av det to dager senere — ber deg sjekke det, velge en annen transportør eller slette pakken.
+YTO har ikke skannet pakken ennå, nummeret er feil, eller fraktbrevet er eldre enn YTO holder det søkbart: tre til seks måneder, sier personvernerklæringen. Sjekk nummeret med selgeren, eller lim det inn i Peek, som fortsetter å sjekke og — hvis YTO fortsatt ikke har noen registrering av det to dager senere — sier fra og legger til at en pakke fra utlandet kan bruke flere dager på å dukke opp.
 
 ### Leverer YTO Express utenfor Kina?
 

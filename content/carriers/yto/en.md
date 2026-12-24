@@ -3,7 +3,7 @@ title: YTO Express tracking: YT numbers, statuses and contact
 description: Track a YTO Express (圆通) parcel: what a YT number looks like, what YTO's Chinese scans mean, where parcels wait in China and how to reach YTO.
 slug: yto-express-tracking
 published: 2026-10-24
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 YTO Express (圆通速递, Yuantong) is a Chinese express company founded in Shanghai in 2000, with more than 5,000 branches across China. A YTO number often belongs to a parcel inside China: an order from Taobao, Pinduoduo or Douyin, platforms YTO serves, on its way to a forwarder's warehouse or a friend's address. Track it on [YTO's tracker](https://www.yto.net.cn/ytoExpress/waybill/search), which is in Chinese only, or in the box above. YTO's service abroad is run by YTO International, which has its own tracker on [ytoglobal.com](https://www.ytoglobal.com/service).
@@ -112,7 +112,7 @@ Signed for: the courier handed the parcel over and recorded it (`PDA正常签收
 
 ### Why does my YTO number show no tracking?
 
-YTO hasn't scanned the parcel yet, the number is wrong, or the waybill is older than YTO keeps it searchable: three to six months, its privacy policy says. Check the number with the seller, or paste it into Peek, which keeps checking and, if YTO still has no record of it two days later, asks you to check it, choose another carrier or delete the parcel.
+YTO hasn't scanned the parcel yet, the number is wrong, or the waybill is older than YTO keeps it searchable: three to six months, its privacy policy says. Check the number with the seller, or paste it into Peek, which keeps checking and, if YTO still has no record of it two days later, says so and adds that a parcel from abroad can take days to show up.
 
 ### Does YTO Express deliver outside China?
 

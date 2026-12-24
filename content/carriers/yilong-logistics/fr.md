@@ -3,7 +3,7 @@ title: Suivi Yilong Logistics : numéros YIL…WL et statuts
 description: Suis un colis Yilong Logistics (一龙物流) depuis la Chine : format YIL…WL, signification des statuts de l’entrepôt à la livraison et transporteur final.
 slug: suivi-yilong-logistics
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Yilong Logistics (一龙物流) est un transitaire basé à Putian, dans la province chinoise du Fujian, dont les numéros de lettre de transport commencent par `YIL` et se terminent par `WL`. Saisis le tien dans la case 包裹追踪 (suivi de colis) sur yxhlexpress.com ou dans le champ ci-dessus. L’historique de Yilong va de son entrepôt jusqu’à la compagnie aérienne, et peut se poursuivre à travers la douane de ton pays jusqu’aux propres scans du transporteur final.
@@ -53,7 +53,7 @@ Le dossier de suivi de Yilong n’indique ni le nom du transporteur final ni un 
 
 **Uniquement la ligne en chinois.** Le vendeur a enregistré la commande, mais Yilong n’a pas encore reçu le colis. Sans scan d’entrepôt au bout de quelques jours, vérifie auprès du vendeur que le colis a bien été remis.
 
-**Rien de trouvé.** Lorsque le suivi de Yilong ne connaît pas un numéro, sa réponse n’affiche que ce numéro sous 参考号 (référence). Peek affiche alors « En attente de Yilong Logistics » et, si Yilong ne connaît toujours pas le numéro deux jours après, te demande de le vérifier, de choisir un autre transporteur ou de supprimer le colis. Compare donc le code caractère par caractère avec le message du vendeur.
+**Rien de trouvé.** Lorsque le suivi de Yilong ne connaît pas un numéro, sa réponse n’affiche que ce numéro sous 参考号 (référence). Peek affiche alors « En attente de Yilong Logistics » et, si Yilong ne connaît toujours pas le numéro deux jours après, l’indique et précise qu’un colis venu de l’étranger peut mettre plusieurs jours à apparaître. Compare toi-même le code caractère par caractère avec le message du vendeur.
 
 **Perdu, endommagé ou retourné.** Le site de Yilong ne comporte ni formulaire de réclamation ni conditions générales. Comme le vendeur est le client de Yilong, c’est à lui d’organiser un renvoi ou un remboursement ; s’il ne répond pas, ouvre un litige sur la marketplace. Voir [colis perdu](guide:lost-parcel) et [retourné à l’expéditeur](guide:returned-to-sender).
 

@@ -3,7 +3,7 @@ title: DPD Portugal tracking: statuses, Pickup points and contact
 description: Track a DPD Portugal parcel with your 14-digit number: Portuguese statuses in English, Predict time window, 2,300 Pickup points & 72h lockers, and 21 854 6001.
 slug: dpd-portugal-tracking
 published: 2026-10-22
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Track a DPD Portugal parcel across mainland Portugal, Madeira and the Azores by pasting your 14-digit parcel number (often starting `0955` to `0988`) in the box above or on [tracking.dpd.pt/en](https://tracking.dpd.pt/en). Part of Geopost, DPD Portugal offers Predict one-hour delivery windows, about 2,300 Pickup shops and lockers (a locker, open around the clock, holds a parcel 72 hours), and customer support on 21 854 6001 or via its 24/7 chatbot Maria.
@@ -91,7 +91,7 @@ The contact page, in Portuguese or English, doesn't say which languages the line
 
 ## Tracking a DPD Portugal parcel with Peek
 
-For 14 digits starting `0955` to `0988`, with or without its valid check character, [Peek](/) asks DPD Portugal together with other likely DPD networks (such as [DPD Belgium](carrier:dpd-be), [DPD Switzerland](carrier:dpd-ch) and [DPD Netherlands](carrier:dpd-nl) or, with the check character, DPD Switzerland, [DPD Germany](carrier:dpd-de) and [Chronopost](carrier:chronopost)). If DPD Portugal and another asked network both know the number, DPD Portugal wins automatically, and you see "DPD Portugal has this parcel." If none of them knows the number yet, Peek shows "Probably DPD Portugal" and "Waiting for DPD Portugal’s first scan", keeps its regular pace for 30 days on a parcel in a Peek account, and after a week without a scan the parcel's page says "DPD Portugal still doesn’t list it after a week. Check the number with the sender, or choose another carrier."
+For 14 digits starting `0955` to `0988`, with or without its valid check character, [Peek](/) asks DPD Portugal together with other likely DPD networks (such as [DPD Belgium](carrier:dpd-be), [DPD Switzerland](carrier:dpd-ch) and [DPD Netherlands](carrier:dpd-nl) or, with the check character, DPD Switzerland, [DPD Germany](carrier:dpd-de) and [Chronopost](carrier:chronopost)). If DPD Portugal and another asked network both know the number, DPD Portugal wins automatically, and you see "DPD Portugal has this parcel." If none of them knows the number yet, the parcel's page asks "Do you know who delivers it?", with DPD first. Peek keeps its regular pace for 30 days on a parcel in a Peek account, and after a week the page adds "Still not found after a week: check the number with the sender."
 
 For another 14-digit DPD number (with or without its valid check character), Peek asks DPD Portugal together with other DPD networks when you look it up from Portugal or from the box on this page; from elsewhere on Peek's main page, pick DPD Portugal with "Change" while adding or "Change carrier" on a parcel already added. Peek can track only a 14-digit DPD parcel number (with or without its valid check character) at DPD Portugal; for any other number it says "DPD Portugal doesn’t issue numbers like this one" (or on a saved parcel, "This carrier doesn’t issue tracking numbers like this one. Check the number, or choose another carrier."). Track & Trace links from `tracking.dpd.pt`, `dpd.pt`, `dpd.com` or `dpdgroup.com` for Portugal that carry the number work too.
 

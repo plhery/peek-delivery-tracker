@@ -3,7 +3,7 @@ title: Śledzenie Foxpost: statusy, automaty i kontakt
 description: Śledź paczkę Foxpost na Węgrzech: numer CLFOX, znaczenie węgierskich statusów, odbiór z automatu, terminy i kontakt z obsługą.
 slug: sledzenie-foxpost
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Foxpost to węgierska firma kurierska doręczająca do automatów paczkowych i pod drzwi na całych Węgrzech; od stycznia 2026 roku wchłonęła również Packeta Hungary. Paczkę sprawdzisz na [foxpost.hu](https://foxpost.hu/csomagkovetes/) lub wklejając numer w pole powyżej. Numer widnieje na końcu e-maila wysyłanego przez Foxpost przy utworzeniu przesyłki i zazwyczaj zaczyna się od `CLFOX`.
@@ -74,7 +74,7 @@ Na stronach kontaktowych Foxpost:
 
 ## Śledzenie paczek Foxpost w Peek
 
-[Peek](/) od razu rozpoznaje Foxpost po numerze `CLFOX`. Dla numeru doręczenia pod drzwi zaczynającego się od `66639` (10–20 cyfr) Peek pyta najpierw Foxpost obok innych przewoźników tej długości i wybiera Foxpost, gdy ten zna przesyłkę. Dopóki Foxpost jej jeszcze nie zna, Peek pokazuje „Prawdopodobnie Foxpost” i sprawdza dalej. Możesz też wybrać Foxpost przez „Zmień” albo wkleić link z foxpost.hu z parametrem `code=` (z /csomagkovetes/ lub /en/parcel-tracking), który od razu wskazuje Foxpost. Numer `Z` trafia do Packeta.
+[Peek](/) od razu rozpoznaje Foxpost po numerze `CLFOX`. Dla numeru doręczenia pod drzwi zaczynającego się od `66639` (10–20 cyfr) Peek pyta najpierw Foxpost obok innych przewoźników tej długości i wybiera Foxpost, gdy ten zna przesyłkę. Dopóki żaden z nich jej nie zna, jej strona pyta „Wiesz, kto dostarcza przesyłkę?”, z Foxpost na pierwszym miejscu, a Peek sprawdza dalej. Możesz też wybrać Foxpost przez „Zmień” albo wkleić link z foxpost.hu z parametrem `code=` (z /csomagkovetes/ lub /en/parcel-tracking), który od razu wskazuje Foxpost. Numer `Z` trafia do Packeta.
 
 Peek wyświetla własną historię Foxpost, odczytując godziny w czasie budapeszteńskim. Niektóre skany pozostają po węgiersku. Pokazuje nadawcę (zwykle sklep) i automat, do którego zmierza lub w którym czeka paczka, oraz wysyła powiadomienia o zmianach statusu. Brak przewidywanej daty doręczenia i wagi, a numer zamówienia i dane płatności są pomijane.
 

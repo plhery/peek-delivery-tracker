@@ -3,7 +3,7 @@ title: J&T Express Australia -seuranta: JTAU-numerot ja tilat
 description: Seuraa J&T Express Australia -pakettia: miltä JTAU-numero näyttää, mitä seurantatilat tarkoittavat ja mitä tehdä, jos paketti myöhästyy tai katoaa.
 slug: jt-express-australia-paketin-seuranta
 published: 2026-12-04
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 J&T Express Australia (J&T Express Australia Pty Ltd, Villawood NSW) on Kaakkois-Aasiassa ja Kiinassa toimivan J&T Express -pakettikonsernin australialainen tytäryhtiö. Se toimittaa paketteja Australiassa verkkokauppa-alustoille, brändeille ja jälleenmyyjille, mukaan lukien ulkomailta tulevat tilaukset niiden läpäistyä tullin. Jos kauppa lähetti tilauksesi J&T:llä, seurantanumero alkaa kirjaimilla `JTAU`: liitä se yllä olevaan kenttään tai tarkista se [J&T:n omassa seurannassa](https://www.jtexpress.au/tracking). Numero on tilauksen lähettäneellä kaupalla, sen toimitusvahvistussähköpostissa tai tilaussivullasi.
@@ -102,7 +102,7 @@ Peek näyttää tilan, jokaisen skannauksen tarkan ajan sekä toimitusajan. J&T 
 
 Kunnes J&T skannaa paketin, Peek jatkaa kyselyä ja näyttää "Waiting for J&T Express Australia" (tai kahden päivän jälkeen pyynnön tarkistaa numero, jos J&T ei edelleenkään tunne sitä). Kun J&T:n seuranta ei ole tavoitettavissa tai ei tunne numeroa, Peek kysyy seurantapalveluilta ja näyttää niiden historian niiden omilla sanoilla.
 
-Kun paketti on auki tai toimituspäivänä ilmoitusten ollessa päällä, Peek tarkistaa tiedot jopa 10 minuutin välein ja 2 minuutin välein klo 6:00 paikallista aikaa alkaen päivänä, jona J&T skannaa sen jakeluun, kun J&T vastaa (pelkkien seurantapalvelujen kautta tunnin välein, hiljaisen päivän jälkeen 3 tunnin välein ja samana päivänä jopa 15 minuutin välein); muulloin tunnin välein. Kahden hiljaisen päivän jälkeen (12 tunnin jälkeen tilassa "Received by carrier") tunnin välein, ja 6 tunnin välein seitsemän päivän jälkeen tilassa "Label created". Kun paketin ilmoitukset ovat pois päältä eikä kukaan ole avannut Peekiä tai paketin linkkiä viimeisen tunnin aikana, Peek tarkistaa sen 6 tunnin välein, myös silloin kun paketti on jakelussa. Ilmoitukset: "Every scan", "Important steps" tai "Delivery only". Peek ei voi ottaa yhteyttä J&T:hen tai kauppaan, muuttaa osoitetta tai varata uutta toimitusta.
+Kun paketti on auki tai toimituspäivänä ilmoitusten ollessa päällä, Peek tarkistaa tiedot jopa 10 minuutin välein ja 2 minuutin välein klo 6:00 paikallista aikaa alkaen päivänä, jona J&T skannaa sen jakeluun, kun J&T vastaa (pelkkien seurantapalvelujen kautta tunnin välein, hiljaisen päivän jälkeen 3 tunnin välein ja samana päivänä jopa 15 minuutin välein); muulloin tunnin välein. Kun toimituspäivänä on kulunut muutama tunti ilman uutisia, Peek tarkistaa harvemmin. Kahden hiljaisen päivän jälkeen (12 tunnin jälkeen tilassa "Received by carrier") tunnin välein, ja 6 tunnin välein seitsemän päivän jälkeen tilassa "Label created". Kun paketin ilmoitukset ovat pois päältä eikä kukaan ole avannut Peekiä tai paketin linkkiä viimeisen tunnin aikana, Peek tarkistaa sen 6 tunnin välein, myös silloin kun paketti on jakelussa. Ilmoitukset: "Every scan", "Important steps" tai "Delivery only". Peek ei voi ottaa yhteyttä J&T:hen tai kauppaan, muuttaa osoitetta tai varata uutta toimitusta.
 
 ## Kysymyksiä J&T Express Australian seurannasta
 
@@ -116,7 +116,7 @@ Tullaus on valmis. Paketti tuli ulkomailta, läpäisi tullin, ja J&T nouti sen t
 
 ### Miksi J&T-seurantanumeroani ei löydy?
 
-Tarkista, että se alkaa kirjaimilla `JTAU` ja sen perässä on 12 numeroa: J&T:n muiden verkostojen numerot, kuten `JTUK` Isossa-Britanniassa, eivät ole australialaisia. Jos numero on oikein, paketti ei ehkä ole vielä J&T:llä: sen seuranta ilmoittaa `No tracking records yet`, ja Peek näyttää "Waiting for J&T Express Australia". Jos J&T ei kahden päivän kuluttua vieläkään tunne numeroa eikä mikään muu palvelu ole vastannut sille, Peek pyytää tarkistamaan sen, valitsemaan toisen kuljetusyhtiön tai poistamaan paketin. Jos J&T:llä ei ole merkintöjä useankaan päivän jälkeen, kysy kaupalta.
+Tarkista, että se alkaa kirjaimilla `JTAU` ja sen perässä on 12 numeroa: J&T:n muiden verkostojen numerot, kuten `JTUK` Isossa-Britanniassa, eivät ole australialaisia. Jos numero on oikein, paketti ei ehkä ole vielä J&T:llä: sen seuranta ilmoittaa `No tracking records yet`, ja Peek näyttää "Waiting for J&T Express Australia". Jos J&T ei kahden päivän kuluttua vieläkään tunne numeroa eikä mikään muu palvelu ole vastannut sille, Peek kertoo siitä ja lisää, että voi kestää päiviä, ennen kuin ulkomailta tuleva paketti näkyy seurannassa. Jos J&T:llä ei ole merkintöjä useankaan päivän jälkeen, kysy kaupalta.
 
 ### Miten otan yhteyttä J&T Express Australiaan?
 

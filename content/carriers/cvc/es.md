@@ -3,7 +3,7 @@ title: Seguimiento CVC (Си Ви Си): seguir un paquete en Bulgaria
 description: Sigue un paquete de CVC (Си Ви Си, e-CVC) en Bulgaria con Peek: cómo añadir el número, elegir CVC, qué significan los estados y qué hacer si se detiene.
 slug: seguimiento-cvc
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 CVC es un transportista de Bulgaria. El catálogo de Peek también lo conoce como Си Ви Си, Си Ви Си ЕООД y e-CVC. Para seguir un paquete de CVC, pega un enlace al rastreador de CVC en la casilla de arriba, o pega su número y elige CVC como transportista: Peek no puede reconocer un número de CVC solo por su forma. El número lo facilita la tienda o la persona que envió el paquete. El rastreador propio de CVC está en my.e-cvc.bg/track, en búlgaro: pide el número de carta de porte y tiene un único botón, «Провери» (Comprobar).
@@ -45,7 +45,7 @@ Las páginas de CVC no publican plazos de entrega, intentos de reparto, oficinas
 
 ## Paquete de CVC sin actualizar, perdido o devuelto
 
-**Nada todavía.** Puede que CVC aún no registre el número. Peek muestra entonces «Esperando a CVC» y sigue comprobando. Si dos días después de su primera respuesta CVC sigue sin conocer el número, Peek te pide que lo revises, elijas otro transportista o borres el paquete. Comprueba el número con el correo de la tienda. Si tras varios días no aparece nada, abre el rastreador de CVC con «Abrir la web de CVC» en la página del paquete y pregunta a la tienda si realmente se envió.
+**Nada todavía.** Puede que CVC aún no registre el número. Peek muestra entonces «Esperando a CVC» y sigue comprobando. Si dos días después de su primera respuesta CVC sigue sin conocer el número, Peek lo indica y añade que un paquete del extranjero puede tardar días en aparecer. Comprueba el número con el correo de la tienda. Si tras varios días no aparece nada, abre el rastreador de CVC con «Abrir la web de CVC» en la página del paquete y pregunta a la tienda si realmente se envió.
 
 **Sin novedades durante días.** Tras cuatro días sin una línea nueva, un paquete que siga en «Etiqueta creada», «Admitido por el transportista» o «En tránsito» muestra el aviso «Sin novedades desde el …» con el día de esa línea. Ver [por qué el seguimiento no se actualiza](guide:tracking-not-updating).
 

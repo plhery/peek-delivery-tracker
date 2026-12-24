@@ -3,7 +3,7 @@ title: Suivi SEUR : numéro, statuts espagnols et points Pickup
 description: Suis un colis SEUR depuis l’Espagne vers la France, la Belgique ou la Suisse : format du numéro, sens des statuts espagnols, points Pickup et contact.
 slug: suivi-seur
 published: 2026-11-17
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 SEUR est un transporteur espagnol de colis et d’express du groupe Geopost, comme DPD et [Chronopost](carrier:chronopost). Tu peux suivre ton envoi sans compte dans miSEUR sur seur.com, avec un lien SEUR ou en collant le numéro ci-dessus.
@@ -93,7 +93,7 @@ Pour SEUR, passe par l’espace d’aide de miSEUR sur seur.com. Côté Geopost 
 
 Peek affiche le statut, l’historique et le poids, sans carte car SEUR ne fournit aucun lieu. Certains scans restent en espagnol ; les avis de retard gardent l’étape précédente. Peek lit les heures à l’heure de Madrid (« Heures dans ton fuseau horaire : … ») et suit les envois multi-colis via d’autres services.
 
-Peek vérifie le suivi jusqu’à toutes les 10 minutes tant que tu as le colis ouvert ou, le jour de la livraison, avec les notifications activées, et toutes les heures sinon (ainsi qu’après deux jours sans nouveauté, ou 12 heures sur « Étiquette créée » ou « Pris en charge »). En statut « En livraison », il vérifie jusqu’à toutes les 2 minutes dès 6 h 00 (heure de Madrid) tant que SEUR répond directement ; via les seuls services de suivi, toutes les heures, toutes les 3 heures après un jour calme et jusqu’à toutes les 15 minutes le jour de la livraison tant que tu as le colis ouvert ou les notifications activées (« Chaque scan », « Étapes importantes » ou « Livraison seulement »).
+Peek vérifie le suivi jusqu’à toutes les 10 minutes tant que tu as le colis ouvert ou, le jour de la livraison, avec les notifications activées, et toutes les heures sinon (ainsi qu’après deux jours sans nouveauté, ou 12 heures sur « Étiquette créée » ou « Pris en charge »). En statut « En livraison », il vérifie jusqu’à toutes les 2 minutes dès 6 h 00 (heure de Madrid) tant que SEUR répond directement ; via les seuls services de suivi, toutes les heures, toutes les 3 heures après un jour calme et jusqu’à toutes les 15 minutes le jour de la livraison tant que tu as le colis ouvert ou les notifications activées (« Chaque scan », « Étapes importantes » ou « Livraison seulement »). Le jour de la livraison, après quelques heures sans nouvelles, Peek vérifie moins souvent.
 
 ## Questions sur le suivi SEUR
 

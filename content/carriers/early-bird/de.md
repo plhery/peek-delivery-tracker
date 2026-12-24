@@ -3,7 +3,7 @@ title: Early Bird Sendungsverfolgung: Status, Nacht & Locker
 description: Early-Bird-Paket in Schweden verfolgen: Nummernformat, Bedeutung der Status, Nacht- und Frühzustellung, iBoxen-Locker und Kontakt.
 slug: early-bird-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Early Bird ist ein schwedischer Paketdienst. Seine Zusteller bringen Online-Bestellungen zusammen mit der Morgenzeitung – dein Paket kommt also meist nachts oder frühmorgens an die Haustür oder in den Briefkasten. Verfolge es auf [Early Birds Seite „Track & help“](https://earlybird.se/en/track-and-help) (auf Schwedisch unter earlybird.se/spara-och-hjalp), über den Link in Early Birds SMS oder E-Mail oder oben im Feld. Die Nummer steht in der Nachricht von Early Bird oder in der Bestellbestätigung des Shops.
@@ -84,7 +84,7 @@ Auf der [Kontaktseite von Early Bird](https://earlybird.se/en/contact-us) stehen
 
 ## Early-Bird-Paket mit Peek verfolgen
 
-- **Eine 20-stellige Early-Bird-Nummer.** Füge sie in [Peek](/) ein. Da PostNord-Nummern ähnlich aussehen, zeigt Peek „Tracking-Dienste werden geprüft…“ und fragt zuerst bei Early Bird an, zusammen mit PostNord und anderen passenden Diensten. Kennt Early Bird sie, meldet Peek „Early Bird hat dieses Paket.“. Kennt noch kein Dienst sie, nennt Peek Early Bird als wahrscheinlich: Das Paket zeigt „Wahrscheinlich Early Bird“ und „Warten auf den ersten Scan von Early Bird“, während Peek weiter fragt. Um es fest unter Early Bird abzulegen, tippe vor dem Hinzufügen auf „Ändern“ und wähle Early Bird unter „Passt zu dieser Nummer“, oder nutze später „Paketdienst ändern“.
+- **Eine 20-stellige Early-Bird-Nummer.** Füge sie in [Peek](/) ein. Da PostNord-Nummern ähnlich aussehen, zeigt Peek „Tracking-Dienste werden geprüft…“ und fragt zuerst bei Early Bird an, zusammen mit PostNord und anderen passenden Diensten. Kennt Early Bird sie, meldet Peek „Early Bird hat dieses Paket.“. Kennt noch kein Dienst sie, fragt die Paketseite „Weißt du, wer es liefert?“, mit Early Bird an erster Stelle, während Peek weiter prüft. Um es fest unter Early Bird abzulegen, tippe vor dem Hinzufügen auf „Ändern“ und wähle Early Bird unter „Passt zu dieser Nummer“, oder nutze später „Paketdienst ändern“.
 - **Ein Early-Bird-Tracking-Link.** Ein earlybird.se-Link auf `spara-och-hjalp`, `en/track-and-help` oder `tracking` mit `id=`, oder ein track.earlybird.se-Link mit `a=`, erkennt Early Bird sofort, unabhängig von der Nummer.
 - **Eine andere Referenz.** Füge sie trotzdem ein: Peek verfolgt über 5500 Paketdienste. Um sie bei Early Bird zu verfolgen, tippe auf „Ändern“ und suche nach Early Bird (oder später „Paketdienst ändern“). Für Early Bird akzeptiert Peek 8 bis 30 Buchstaben und Ziffern, und eine 20-stellige Nummer mit `00` braucht eine gültige Prüfziffer; sonst meldet Peek, Early Bird „vergibt keine Nummern wie diese“.
 - **Noch nicht gelistet.** Ein unter Early Bird gespeichertes Paket zeigt „Warten auf Early Bird“, bis es gelistet ist, während Peek weiter fragt. Meldet Early Bird eine falsche Nummer, zeigt Peek „Sendungsnummer prüfen“.

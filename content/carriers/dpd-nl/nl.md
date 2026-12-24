@@ -3,7 +3,7 @@ title: DPD Nederland volgen — pakketnummer, tijdvak en contact
 description: Volg je DPD Nederland pakket: 14-cijferig pakketnummer, 1-uurs tijdvak, myDPD wijzigen, 1.500 Parcel Points, 5 dagen kluis, invoer en 085-0022222.
 slug: dpd-nederland-volgen
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 **DPD Nederland** (*DPD (Nederland) B.V.*) is de Nederlandse pakketvervoerder binnen het internationale DPD-netwerk voor zakelijke en particuliere pakketten in Nederland ([dpd.com/nl/nl/ontvangen](https://www.dpd.com/nl/nl/ontvangen/)). Je volgt je pakket met het **14-cijferige pakketnummer** uit de e-mail van DPD via Track & Trace op `dpd.nl`, in de myDPD-app of door het nummer hierboven in te plakken.
@@ -68,7 +68,7 @@ Peek zet de stappen om naar heldere fasen: **Label created** (`Order created`), 
 
 Is de nieuwste scan vier dagen oud en staat het pakket nog op "Label created", "Received by carrier" of "In transit", dan markeert Peek het met de dag van die scan, zoals "No tracking update since Mon 12 Oct". De pakketpagina zegt dan "Parcels often go quiet on long flights, at customs or over a weekend.", met een link "Get help from DPD Netherlands" naar de Engelse contactpagina van DPD. Na drie weken zonder nieuwe scan staat er "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 
-Heb je het pakket open in Peek, of is het de bezorgdag en staan meldingen aan, dan vraagt Peek DPD tot elke 10 minuten, en tot elke 2 minuten op de dag dat DPD het pakket scant voor bezorging, vanaf 6 uur Nederlandse tijd of, wanneer DPD een tijdvak geeft, vanaf een half uur voor dat opent, afhankelijk van wat later is, zolang DPD's eigen tracker antwoordt (alleen via trackingdiensten elk uur, elke 3 uur na een stille dag en tot elke 15 minuten op die dag). Anders, en na twee dagen zonder nieuws (12 uur zolang het pakket nog op "Label created" of "Received by carrier" staat), vraagt Peek elk uur, en elke 6 uur na zeven dagen zonder nieuws op "Label created". Staan de meldingen voor het pakket uit en heeft niemand het afgelopen uur Peek of de link van het pakket geopend, dan controleert Peek het elke 6 uur, ook als het uit voor bezorging is. Kies in Peeks meldingsinstellingen tussen "Every scan", "Important steps" of "Delivery only". Om de bezorging te wijzigen gebruik je myDPD.
+Heb je het pakket open in Peek, of is het de bezorgdag en staan meldingen aan, dan vraagt Peek DPD tot elke 10 minuten, en tot elke 2 minuten op de dag dat DPD het pakket scant voor bezorging, vanaf 6 uur Nederlandse tijd of, wanneer DPD een tijdvak geeft, vanaf een half uur voor dat opent, afhankelijk van wat later is, zolang DPD's eigen tracker antwoordt (alleen via trackingdiensten elk uur, elke 3 uur na een stille dag en tot elke 15 minuten op die dag). Anders, en na twee dagen zonder nieuws (12 uur zolang het pakket nog op "Label created" of "Received by carrier" staat), vraagt Peek elk uur, en elke 6 uur na zeven dagen zonder nieuws op "Label created". Op de bezorgdag controleert Peek na een paar uur zonder nieuws minder vaak, tenzij er een tijdvak is opgegeven. Staan de meldingen voor het pakket uit en heeft niemand het afgelopen uur Peek of de link van het pakket geopend, dan controleert Peek het elke 6 uur, ook als het uit voor bezorging is. Kies in Peeks meldingsinstellingen tussen "Every scan", "Important steps" of "Delivery only". Om de bezorging te wijzigen gebruik je myDPD.
 
 ## Contact met DPD Nederland
 

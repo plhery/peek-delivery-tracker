@@ -3,7 +3,7 @@ title: DPD Polen (DPD Polska) Sendungsverfolgung: Status & Pickup
 description: DPD-Polen-Paket mit 14-stelliger Nummer verfolgen: englische Statusmeldungen, DPD-Pickup-Punkte und Automaten, Reklamation und Kontakt.
 slug: dpd-poland-tracking
 published: 2026-11-21
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 DPD Poland (DPD Polska) mit Sitz in Warschau ist die polnische Paketgesellschaft der Geopost-Gruppe, die zur französischen [La Poste](carrier:la-poste) gehört. Eine Sendung lässt sich auf der [Track-&-Trace-Seite von DPD Polen](https://tracktrace.dpd.com.pl/EN/findParcel) über die 14-stellige Paketnummer abfragen – oder direkt oben im Eingabefeld einfügen. Online-Händler senden die Nummer üblicherweise in der Versandbestätigung oder zeigen sie im Kundenkonto an.
@@ -73,7 +73,7 @@ DPD entscheidet binnen **30 Kalendertagen** nach Eingang der vollständigen Unte
 
 Peek ruft das englische Tracking von DPD Polen ab und zeigt Status, Verlauf und Zustellzeitpunkt. Alle Zeilen, auch die Auftragsregistrierung und Auslandsscans, werden in Warschauer Zeit (`Europe/Warsaw`) gelesen und in deine Zeitzone umgerechnet („Uhrzeiten in deiner Zeitzone: …“). Nach `Sent outside Poland` liest Peek weiter die Sendungsverfolgung von DPD Polen, die die Scans des DPD-Netzes im Zielland bis zur Zustellung zeigt, ohne dessen eigenen Tracker abzufragen; eine neue Rücksendenummer bei `Parcel return` übernimmt Peek nicht.
 
-Solange du das Paket geöffnet hast oder am Liefertag mit eingeschalteten Mitteilungen, prüft Peek den direkten Tracker bis zu alle 10 Minuten und bis zu alle 2 Minuten, sobald es „In Zustellung“ ist (an diesem Tag ab 6 Uhr Ortszeit, solange DPD Polens eigener Tracker antwortet); sonst sowie nach zwei Tagen ohne Neuigkeiten (12 Stunden bei „Etikett erstellt“ oder „Beim Paketdienst eingegangen“) stündlich, und bei „Etikett erstellt“ nach sieben Tagen ohne Neuigkeiten alle 6 Stunden. Über Tracking-Dienste liegt das Intervall an diesem Zustelltag unter denselben Bedingungen bei bis zu 15 Minuten, sonst bei einer Stunde bzw. 3 Stunden nach einem Tag Funkstille. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Benachrichtigungen gibt es für „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“.
+Solange du das Paket geöffnet hast oder am Liefertag mit eingeschalteten Mitteilungen, prüft Peek den direkten Tracker bis zu alle 10 Minuten und bis zu alle 2 Minuten, sobald es „In Zustellung“ ist (an diesem Tag ab 6 Uhr Ortszeit, solange DPD Polens eigener Tracker antwortet); sonst sowie nach zwei Tagen ohne Neuigkeiten (12 Stunden bei „Etikett erstellt“ oder „Beim Paketdienst eingegangen“) stündlich, und bei „Etikett erstellt“ nach sieben Tagen ohne Neuigkeiten alle 6 Stunden. Über Tracking-Dienste liegt das Intervall an diesem Zustelltag unter denselben Bedingungen bei bis zu 15 Minuten, sonst bei einer Stunde bzw. 3 Stunden nach einem Tag Funkstille. Am Zustelltag prüft Peek nach einigen Stunden ohne Neuigkeiten wieder seltener. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Benachrichtigungen gibt es für „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“.
 
 ## Häufige Fragen zur DPD Polen Sendungsverfolgung
 

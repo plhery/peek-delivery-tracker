@@ -3,7 +3,7 @@ title: Tracciamento OnTrac: codici, stati e mancate consegne
 description: Traccia un pacco OnTrac o LaserShip negli USA: formati C, D, LX e 1LS, significato degli stati, tentativi falliti, ritardi e assistenza via chat Wink.
 slug: tracciamento-ontrac
 published: 2026-11-21
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 OnTrac è un corriere statunitense dell'ultimo miglio che consegna ordini e-commerce per rivenditori e marchi in `35` Stati USA e a Washington, D.C. (`70 %` della popolazione statunitense), e dalla fusione del 2021 include LaserShip. Puoi seguire una spedizione su [ontrac.com/tracking](https://www.ontrac.com/tracking/) inserendo il numero di tracciamento oppure incollandolo direttamente nel campo qui sopra.
@@ -78,7 +78,7 @@ Per riconoscere eventuali messaggi contraffatti, consulta [SMS truffa sulle cons
 
 Peek legge il servizio JSON di OnTrac e mostra stato, scansioni con città e Stato USA sulla mappa (fino alle 100 più recenti), consegna stimata, ora di consegna, peso e dimensioni. Quando l'evento include il fuso orario, l'istante viene convertito nel fuso del tuo dispositivo («Orari nel tuo fuso orario: …»); senza fuso, Peek la legge sull'ora dello Stato USA della scansione e la converte allo stesso modo. `Order has been transferred to another carrier` resta «In transito» su Peek senza passaggi successivi, poiché OnTrac non indica il corriere subentrante.
 
-A pacco aperto o nel giorno di consegna con notifiche attive, Peek controlla fino a ogni 10 minuti, e fino a ogni 2 minuti dalle `06:00` ora locale nel giorno della scansione `Out for Delivery` finché il servizio OnTrac risponde (tramite i soli servizi di tracciamento, come 17TRACK, ogni ora, ogni 3 ore dopo un giorno senza novità e fino a ogni 15 minuti quel giorno); altrimenti, e dopo 12 ore su «Etichetta creata» / «Preso in carico» o due giorni senza novità, ogni ora, e ogni 6 ore dopo sette giorni senza novità su «Etichetta creata». Notifiche a scelta: «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Peek non può contattare OnTrac o il negozio per te.
+A pacco aperto o nel giorno di consegna con notifiche attive, Peek controlla fino a ogni 10 minuti, e fino a ogni 2 minuti dalle `06:00` ora locale nel giorno della scansione `Out for Delivery` finché il servizio OnTrac risponde (tramite i soli servizi di tracciamento, come 17TRACK, ogni ora, ogni 3 ore dopo un giorno senza novità e fino a ogni 15 minuti quel giorno); altrimenti, e dopo 12 ore su «Etichetta creata» / «Preso in carico» o due giorni senza novità, ogni ora, e ogni 6 ore dopo sette giorni senza novità su «Etichetta creata». Nel giorno della consegna, dopo qualche ora senza novità, Peek controlla meno spesso. Notifiche a scelta: «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Peek non può contattare OnTrac o il negozio per te.
 
 ## Domande frequenti sul tracciamento OnTrac
 

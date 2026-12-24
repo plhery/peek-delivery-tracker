@@ -3,7 +3,7 @@ title: Tracciamento ELTA Hellenic Post: stati, ritiro e contatti
 description: Traccia un pacco ELTA Hellenic Post o ELTA Courier in Grecia: codice GR, stati in inglese, armadietti PostBox, dogana, tempi di giacenza e contatti.
 slug: tracciamento-elta-hellenic-post
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-25
 ---
 
 ELTA Hellenic Post (`ΕΛΤΑ`) è il servizio postale nazionale greco, di cui oggi fa parte anche ELTA Courier. Controlla una spedizione sulla [pagina di tracciamento in inglese di ELTA](https://www.elta.gr/en/track), che accetta fino a cinque codici alla volta (uno per riga), oppure incolla il numero nel riquadro qui sopra. Un collo ELTA Courier si può cercare anche nella [ricerca di elta-courier.gr](https://www.elta-courier.gr/search), inserendo più numeri di voucher uno per riga. Il codice ti viene fornito dal mittente sulla ricevuta di spedizione, sul voucher del corriere o nel messaggio del negozio: la tabella qui sotto spiega ogni dicitura in inglese; un pacco non consegnato ti aspetta nell'ufficio postale o nell'agenzia indicati dal tracking (per il tempo riportato sull'avviso o SMS nei pacchi nazionali, 20 giorni dall'avviso per gli invii sdoganati); e il call center ELTA risponde all'`800-11-82000` da fisso greco, `212-0000-800` da cellulare e `+30 212-0000-800` dall'estero.
@@ -88,7 +88,7 @@ Per un codice che termina in `GR` con cifra di controllo valida, [Peek](/) inter
 
 Un invio dall'estero viene seguito anzitutto presso le poste d'origine; quando queste indicano la Grecia come destinazione (o non indicano destinazione e ti trovi in Grecia), Peek interroga anche ELTA con lo stesso numero e passa lì appena compare una scansione recente, mantenendo la cronologia precedente (o scegli subito ELTA con «Cambia»).
 
-ELTA fornisce data e ora senza fuso: Peek le legge sull'orologio di un luogo nominato nella cronologia (ora greca `Europe/Athens` per una cronologia in Grecia), le converte nel fuso del tuo dispositivo («Orari nel tuo fuso orario: …»), mostra le diciture inglesi di ELTA e l'ufficio o agenzia di ritiro, senza data di consegna prevista né peso (ELTA non li comunica). Dopo quattro giorni in viaggio senza novità, Peek segnala il giorno dell'ultima riga («Nessun aggiornamento da lun 12 ott»). Controlla fino a ogni 10 minuti a pacco aperto o nel giorno di consegna con notifiche attive e fino a ogni 2 minuti dalle 6:00 (ora greca) nel giorno «In consegna»; altrimenti, e dopo 12 ore su «Etichetta creata» / «Preso in carico» o due giorni fermi, ogni ora («Ogni scansione», «Passaggi importanti» o «Solo la consegna»).
+ELTA fornisce data e ora senza fuso: Peek le legge sull'orologio di un luogo nominato nella cronologia (ora greca `Europe/Athens` per una cronologia in Grecia), le converte nel fuso del tuo dispositivo («Orari nel tuo fuso orario: …»), mostra le diciture inglesi di ELTA e l'ufficio o agenzia di ritiro, senza data di consegna prevista né peso (ELTA non li comunica). Dopo quattro giorni in viaggio senza novità, Peek segnala il giorno dell'ultima riga («Nessun aggiornamento da lun 12 ott»). Controlla fino a ogni 10 minuti a pacco aperto o nel giorno di consegna con notifiche attive e fino a ogni 2 minuti dalle 6:00 (ora greca) nel giorno «In consegna»; altrimenti, e dopo 12 ore su «Etichetta creata» / «Preso in carico» o due giorni fermi, ogni ora («Ogni scansione», «Passaggi importanti» o «Solo la consegna»). Nel giorno della consegna, dopo qualche ora senza novità, Peek controlla meno spesso.
 
 ## Domande frequenti sul tracciamento ELTA
 

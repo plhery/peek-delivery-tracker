@@ -3,7 +3,7 @@ title: J&T Express Australia nyomkövetés: JTAU számok és állapotok
 description: Kövesd J&T Express Australia csomagodat: milyen egy JTAU szám, mit jelent minden állapot, és mit tegyél késés, eltűnés vagy elmaradt kézbesítés esetén.
 slug: jt-express-australia-csomagkovetes
 published: 2026-12-04
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 A J&T Express Australia (J&T Express Australia Pty Ltd, Villawood NSW) a Délkelet-Ázsiában és Kínában működő J&T Express csomagküldő csoport ausztrál ága. Ausztráliában kézbesít csomagokat e-kereskedelmi platformok, márkák és kereskedők számára, beleértve a külföldről érkező rendeléseket a vámkezelés után. Ha az üzlet a J&T-vel küldte a rendelésedet, a nyomkövetési szám `JTAU` előtaggal kezdődik: illeszd be a fenti mezőbe, vagy keresd le a [J&T saját nyomkövetőjén](https://www.jtexpress.au/tracking). A szám a rendelést feladó üzletnél található, a szállítási e-mailben vagy a rendelési oldaladon.
@@ -102,7 +102,7 @@ A Peek mutatja az állapotot, minden beolvasást pontos idővel és a kézbesít
 
 Amíg a J&T be nem olvassa a csomagot, a Peek tovább kérdez, és a "Waiting for J&T Express Australia" állapotot mutatja (vagy két nap után ellenőrzésre kér, ha a J&T még mindig nem ismeri a számot). Ha a J&T nyomkövetője nem érhető el vagy nem ismeri a számot, a Peek nyomkövető szolgáltatásokat kérdez le, és az ő szövegükkel jeleníti meg a történetet.
 
-Amíg a csomag meg van nyitva, vagy kézbesítési napon bekapcsolt értesítésekkel a Peek akár 10 percenként ellenőriz, és 2 percenként helyi idő szerint reggel 6:00-tól azon a napon, amikor a J&T kézbesítésre beolvassa, amíg a J&T válaszol (csupán nyomkövető szolgáltatásokon keresztül óránként, egy csendes nap után 3 óránként, azon a napon pedig akár 15 percenként); egyébként óránként. Két csendes nap után ("Received by carrier" állapotban 12 óra után) óránként, hét nap "Label created" állapot után pedig 6 óránként. Ha a csomag értesítései ki vannak kapcsolva, és az elmúlt órában senki sem nyitotta meg a Peeket vagy a csomag linkjét, a Peek 6 óránként ellenőrzi, akkor is, ha a csomag már kézbesítés alatt van. Értesítések: "Every scan", "Important steps" vagy "Delivery only". A Peek nem tudja felvenni a kapcsolatot a J&T-vel vagy az üzlettel, nem módosíthat címet, és nem kérhet új kézbesítést.
+Amíg a csomag meg van nyitva, vagy kézbesítési napon bekapcsolt értesítésekkel a Peek akár 10 percenként ellenőriz, és 2 percenként helyi idő szerint reggel 6:00-tól azon a napon, amikor a J&T kézbesítésre beolvassa, amíg a J&T válaszol (csupán nyomkövető szolgáltatásokon keresztül óránként, egy csendes nap után 3 óránként, azon a napon pedig akár 15 percenként); egyébként óránként. Ha a kézbesítés napján néhány óráig nincs új hír, a Peek ritkábban ellenőriz. Két csendes nap után ("Received by carrier" állapotban 12 óra után) óránként, hét nap "Label created" állapot után pedig 6 óránként. Ha a csomag értesítései ki vannak kapcsolva, és az elmúlt órában senki sem nyitotta meg a Peeket vagy a csomag linkjét, a Peek 6 óránként ellenőrzi, akkor is, ha a csomag már kézbesítés alatt van. Értesítések: "Every scan", "Important steps" vagy "Delivery only". A Peek nem tudja felvenni a kapcsolatot a J&T-vel vagy az üzlettel, nem módosíthat címet, és nem kérhet új kézbesítést.
 
 ## Kérdések a J&T Express Australia nyomkövetéséről
 
@@ -116,7 +116,7 @@ A vámkezelés befejeződött. A csomag külföldről érkezett, átment a vámo
 
 ### Miért nem található a J&T nyomkövetési számom?
 
-Ellenőrizd, hogy `JTAU` előtaggal kezdődik-e és 12 számjegy követi-e: a J&T más hálózatainak számai, például az egyesült királyságbeli `JTUK`, nem ausztrálok. Ha a szám helyes, lehet, hogy a csomag még nincs a J&T-nél: a nyomkövetője `No tracking records yet` szöveget ír ki, a Peek pedig a "Waiting for J&T Express Australia" állapotot mutatja. Ha a J&T két nap múlva sem ismeri a számot és más sem válaszolt rá, a Peek megkér, hogy ellenőrizd, válassz másik futárszolgálatot vagy töröld a csomagot. Ha a J&T-nél több nap után sincs bejegyzés, kérdezd meg az üzletet.
+Ellenőrizd, hogy `JTAU` előtaggal kezdődik-e és 12 számjegy követi-e: a J&T más hálózatainak számai, például az egyesült királyságbeli `JTUK`, nem ausztrálok. Ha a szám helyes, lehet, hogy a csomag még nincs a J&T-nél: a nyomkövetője `No tracking records yet` szöveget ír ki, a Peek pedig a "Waiting for J&T Express Australia" állapotot mutatja. Ha a J&T két nap múlva sem ismeri a számot és más sem válaszolt rá, a Peek ezt jelzi, és hozzáteszi, hogy egy külföldről érkező csomagnál napokba telhet, mire megjelenik. Ha a J&T-nél több nap után sincs bejegyzés, kérdezd meg az üzletet.
 
 ### Hogyan érem el a J&T Express Australiát?
 

@@ -3,7 +3,7 @@ title: Suivi STO Express : numéros 申通快递, statuts et contact
 description: Suivi d’un colis STO Express (申通快递) en Chine : formats de numéros, signification de 签收 et des scans STO, points relais, consignes et contacts.
 slug: suivi-sto-express
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 STO Express (申通快递, Shentong) est un transporteur express chinois fondé en 1993 qui se présente comme la première société privée de livraison express de Chine. Un numéro STO appartient généralement à un colis circulant en Chine, souvent une commande en ligne acheminée vers toi, un proche ou l’entrepôt d’un transitaire. Suis-le sur [le site de STO](https://www.sto.cn/pc), dans la case `查快递` (suivre un colis), uniquement en chinois, ou dans la case ci-dessus.
@@ -58,7 +58,7 @@ Pour modifier les coordonnées du destinataire, le service client en ligne de ST
 
 ## Colis STO sans mise à jour, perdu ou retourné
 
-**Rien pour l’instant.** Le suivi STO ne renvoie rien pour un numéro qu’il ne connaît pas encore, ni au-delà de sa limite d’un an. S’il reste vide, vérifie le numéro auprès du vendeur. En attendant, un colis enregistré sous STO Express affiche « En attente de STO Express » ; deux jours après la première réponse vide de STO, Peek te demande de vérifier le numéro, de choisir un autre transporteur ou de supprimer le colis.
+**Rien pour l’instant.** Le suivi STO ne renvoie rien pour un numéro qu’il ne connaît pas encore, ni au-delà de sa limite d’un an. S’il reste vide, vérifie le numéro auprès du vendeur. En attendant, un colis enregistré sous STO Express affiche « En attente de STO Express » ; deux jours après la première réponse vide de STO, Peek l’indique et précise qu’un colis venu de l’étranger peut mettre plusieurs jours à apparaître.
 
 **Aucune mise à jour.** Lorsqu’un colis en « Étiquette créée », « Pris en charge » ou « En transit » n’a pas eu de nouveau scan depuis 4 jours, Peek affiche la date du dernier scan (« Aucune mise à jour depuis … ») et « Un colis reste souvent silencieux pendant un long vol, à la douane ou le week-end. », avec le lien « Demande de l’aide à STO Express » vers le service client en ligne de STO, où l’absence de mise à jour (`快递单号没有记录更新`) figure parmi les sujets proposés. Voir [pourquoi un suivi ne se met plus à jour](guide:tracking-not-updating) et [suivre des colis venant de Chine](guide:tracking-from-china).
 
@@ -81,7 +81,7 @@ Cette page n’indique aucun numéro de téléphone : Peek ne cite que les conta
 
 La forme seule d’un numéro STO ne suffit pas à prouver qu’il s’agit de STO. Colle-le tout de même : [Peek](/) suit plus de 5 500 transporteurs.
 
-Pour un numéro en `77` de 15 chiffres, Peek interroge aussitôt STO Express et BRT tout en affichant « Vérification des services de suivi… ». Si STO a le colis, la ligne sous le numéro affiche « STO Express a ce colis. » et Peek l’enregistre sous STO. Sinon, il indique « pas encore trouvé · Peek continue de vérifier ». Ajoute-le quand même : le colis affiche « Probablement STO Express » et « En attente du premier scan de STO Express », et Peek continue d’interroger STO. Après une semaine sans rien, il te demande de vérifier le numéro auprès de l’expéditeur ou de choisir un autre transporteur.
+Pour un numéro en `77` de 15 chiffres, Peek interroge aussitôt STO Express et BRT tout en affichant « Vérification des services de suivi… ». Si STO a le colis, la ligne sous le numéro affiche « STO Express a ce colis. » et Peek l’enregistre sous STO. Sinon, il indique « pas encore trouvé · Peek continue de vérifier ». Ajoute-le quand même : la page du colis demande « Sais-tu qui le livre ? », avec STO Express en premier, et Peek continue d’interroger STO. Après une semaine sans rien, il te demande de vérifier le numéro auprès de l’expéditeur.
 
 Peek n’interroge automatiquement STO que pour les numéros en `77`. Pour un numéro de 12 chiffres, il interroge certains autres transporteurs utilisant cette forme (BRT parmi eux) et des services de suivi ; si l’un d’eux trouve le colis et nomme STO Express, Peek le classe sous STO Express et l’interroge ensuite directement.
 
@@ -89,7 +89,7 @@ Pour que Peek lise directement le suivi STO dès le départ, appuie sur « Chang
 
 Peek lit le suivi propre de STO, celui qui alimente son service client en ligne. Pour chaque scan, il affiche l’étape (tableau ci-dessus), la ville du site STO (son nom chinois si Peek ne peut pas la situer) et l’heure, lue sur l’heure de Chine et affichée dans ton fuseau horaire (« Heures dans ton fuseau horaire : » suivi de son nom). Un scan répété n’apparaît qu’une fois, et le poids s’affiche lorsque les balances de STO l’ont relevé. STO ne fournissant pas de date estimée de livraison, Peek n’en affiche pas. Peek ne suit que le numéro STO : le numéro d’un transitaire s’ajoute comme un autre colis.
 
-Tant que tu as le colis ouvert dans Peek — ou le jour de la livraison si les notifications sont activées — Peek interroge directement STO jusqu’à toutes les 10 minutes, et jusqu’à toutes les 2 minutes dès 6 h, heure de Pékin, le jour où STO scanne le colis « En livraison », tant que le suivi de STO répond (via les services de suivi seuls, toutes les heures, toutes les 3 heures après un jour sans nouvelle et jusqu’à toutes les 15 minutes ce jour-là) ; sinon, et après deux jours sans nouveauté (12 heures tant qu’il reste sur « Étiquette créée » ou « Pris en charge »), il vérifie toutes les heures, et toutes les 6 heures après sept jours sans nouveauté sur « Étiquette créée », sauf s’il est attendu ce jour-là. Lorsque les notifications du colis sont désactivées et que personne n'a ouvert Peek ni son lien depuis une heure, Peek le vérifie toutes les 6 heures, même en cours de livraison. Il peut t’alerter pour « Chaque scan », « Étapes importantes » ou « Livraison seulement ». Il ne peut pas contacter STO, le transitaire ou le vendeur pour toi.
+Tant que tu as le colis ouvert dans Peek — ou le jour de la livraison si les notifications sont activées — Peek interroge directement STO jusqu’à toutes les 10 minutes, et jusqu’à toutes les 2 minutes dès 6 h, heure de Pékin, le jour où STO scanne le colis « En livraison », tant que le suivi de STO répond (via les services de suivi seuls, toutes les heures, toutes les 3 heures après un jour sans nouvelle et jusqu’à toutes les 15 minutes ce jour-là) ; sinon, et après deux jours sans nouveauté (12 heures tant qu’il reste sur « Étiquette créée » ou « Pris en charge »), il vérifie toutes les heures, et toutes les 6 heures après sept jours sans nouveauté sur « Étiquette créée », sauf s’il est attendu ce jour-là. Le jour de la livraison, après quelques heures sans nouvelles, Peek vérifie moins souvent. Lorsque les notifications du colis sont désactivées et que personne n'a ouvert Peek ni son lien depuis une heure, Peek le vérifie toutes les 6 heures, même en cours de livraison. Il peut t’alerter pour « Chaque scan », « Étapes importantes » ou « Livraison seulement ». Il ne peut pas contacter STO, le transitaire ou le vendeur pour toi.
 
 ## Questions sur le suivi STO Express
 

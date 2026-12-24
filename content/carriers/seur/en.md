@@ -3,7 +3,7 @@ title: SEUR tracking: numbers, statuses and pickup points
 description: Track a SEUR parcel in Spain: what the number looks like, what SEUR's Spanish statuses mean, Pickup points, missed deliveries and how to reach SEUR.
 slug: seur-tracking
 published: 2026-10-11
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 SEUR is a Spanish parcel and express carrier, part of the Geopost group that also runs DPD. Track it without an account on SEUR's miSEUR tracking page on seur.com, with a SEUR tracking link or by pasting the number in the box above.
@@ -75,7 +75,7 @@ For SEUR's customer service, go to the support area of miSEUR, on seur.com.
 
 ## Tracking SEUR parcels with Peek
 
-[Peek](/) asks SEUR alone about 21-digit numbers (`739204815620374815264`, invented) — except one with `000` in places 13 to 15 passing [Australia Post](carrier:australia-post)'s check digit, which goes to Australia Post unless you pick SEUR via "Change". For `REC` + 12 digits (`REC482917360514`, invented), Peek also asks SEUR alone; while SEUR doesn't list it yet, Peek shows "Probably SEUR" and "Waiting for SEUR’s first scan", keeps its regular pace for 30 days on a parcel in a Peek account, and after a week the parcel's page says "SEUR still doesn’t list it after a week. Check the number with the sender, or choose another carrier."
+[Peek](/) asks SEUR alone about 21-digit numbers (`739204815620374815264`, invented) — except one with `000` in places 13 to 15 passing [Australia Post](carrier:australia-post)'s check digit, which goes to Australia Post unless you pick SEUR via "Change". For `REC` + 12 digits (`REC482917360514`, invented), Peek also asks SEUR alone; while SEUR doesn't list it yet, the parcel's page asks "Do you know who delivers it?", with SEUR first. Peek keeps its regular pace for 30 days on a parcel in a Peek account, and after a week the page adds "Still not found after a week: check the number with the sender."
 
 For 14 digits (`48291736051924`, invented), Peek asks SEUR together with DPD networks such as [DPD Belgium](carrier:dpd-be), DPD Switzerland and [DPD Netherlands](carrier:dpd-nl) ([DPD Germany](carrier:dpd-de) from Spain, [DPD Portugal](carrier:dpd-pt) from Portugal) when you look it up from Spain or Portugal; from any other country SEUR is asked only as a last resort, unless typed in this page's box (which asks SEUR first). You see "Checking tracking services…" and "SEUR has this parcel." when only SEUR knows it; otherwise choose SEUR yourself (or with "Change carrier" once the parcel is added). SEUR reuses 7-digit codes, so Peek never asks SEUR about one by itself: choose SEUR yourself.
 

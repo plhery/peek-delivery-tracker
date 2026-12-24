@@ -3,7 +3,7 @@ title: Seguimiento J&T Express Australia: códigos JTAU y estados
 description: Rastrea un paquete de J&T Express Australia: formato JTAU de 12 dígitos, estados en inglés, foto de entrega, teléfono 13 18 18 y Peek.
 slug: seguimiento-jt-express-australia
 published: 2026-11-21
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 J&T Express Australia (*J&T Express Australia Pty Ltd*, con domicilio social en Villawood, Nueva Gales del Sur) es la filial australiana del grupo J&T Express, presente en el Sudeste Asiático y China continental. Reparte paquetes en Australia para plataformas de comercio electrónico, marcas y tiendas, incluidos pedidos internacionales una vez despachados de aduana. Sus códigos empiezan por `JTAU`: pega el tuyo arriba o consúltalo en el [rastreador oficial de J&T Australia](https://www.jtexpress.au/tracking). La tienda te lo facilita en el correo de envío o en la página del pedido.
@@ -84,7 +84,7 @@ Un SMS de J&T con enlace a la foto de entrega puede ser legítimo, pero si te pi
 
 Peek consulta el rastreador oficial en `UTC` (`GMT+0000`) y muestra cada escaneo en la zona horaria de tu dispositivo («Horas en tu zona horaria: …»), conservando hasta los 100 más recientes, sin mapa, fecha prevista, peso, datos de oficina ni foto de entrega (visible desde el enlace del SMS). Cuando el rastreador de J&T falla o aún no conoce el código, Peek recurre a servicios de seguimiento.
 
-Peek comprueba hasta cada 10 minutos con el paquete abierto o el día de entrega con notificaciones activas, y hasta cada 2 minutos desde las `06:00` hora local el día en que J&T escanea el envío «En reparto» mientras responda su rastreador (mediante servicios de seguimiento: cada hora, cada 3 h tras un día sin cambios y hasta cada 15 minutos el día de entrega con el paquete abierto o alertas activas); el resto del tiempo, y tras 12 h en «Admitido por el transportista» o dos días sin novedades, cada hora, y cada 6 horas tras siete días en «Etiqueta creada». Cuando las notificaciones del paquete están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto. Notificaciones a elegir: «Cada escaneo», «Pasos importantes» o «Solo la entrega». Peek no puede contactar con J&T o la tienda ni cambiar la dirección.
+Peek comprueba hasta cada 10 minutos con el paquete abierto o el día de entrega con notificaciones activas, y hasta cada 2 minutos desde las `06:00` hora local el día en que J&T escanea el envío «En reparto» mientras responda su rastreador (mediante servicios de seguimiento: cada hora, cada 3 h tras un día sin cambios y hasta cada 15 minutos el día de entrega con el paquete abierto o alertas activas); el resto del tiempo, y tras 12 h en «Admitido por el transportista» o dos días sin novedades, cada hora, y cada 6 horas tras siete días en «Etiqueta creada». El día de entrega, tras unas horas sin novedades, Peek comprueba con menos frecuencia. Cuando las notificaciones del paquete están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto. Notificaciones a elegir: «Cada escaneo», «Pasos importantes» o «Solo la entrega». Peek no puede contactar con J&T o la tienda ni cambiar la dirección.
 
 ## Preguntas frecuentes sobre el seguimiento de J&T Express Australia
 

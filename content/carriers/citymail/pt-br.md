@@ -3,7 +3,7 @@ title: Rastreio CityMail: códigos, status e entregas na Suécia
 description: Rastreie encomendas CityMail na Suécia: formato do código BCM, significado dos status em sueco, prazos de entrega, pontos de retirada e contato.
 slug: citymail-tracking
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 A CityMail é uma empresa sueca que entrega encomendas e correspondências. Fundada em 1991, conta com 1.200 funcionários, 104 escritórios locais e quatro terminais. Lojas virtuais usam a CityMail para encomendas, enquanto empresas enviam cartas, material publicitário e revistas. Rastreie sua encomenda na [página de rastreio da CityMail](https://www.citymail.se/spara-paket/) (Spåra paket), pelo link no SMS da CityMail ou colando o código na caixa acima. O código de rastreio está no SMS ou e-mail que a CityMail enviou sobre o pacote.
@@ -77,7 +77,7 @@ O Peek não pode contatar a CityMail ou a loja por você. Em citymail.se:
 - **Código `BCM`.** Cole no [Peek](/): o Peek identifica a CityMail na hora em "Transportadora detectada". Espaços, hifens e letras minúsculas não importam.
 - **Link do rastreador CityMail.** Um link de tracking.citymail.se com `?search=` e sua referência também identifica a CityMail imediatamente, qualquer que seja a referência.
 - **Outra referência.** O Peek não consegue identificar a CityMail apenas por esse formato nem consulta a CityMail sozinho. Mesmo assim, cole o código: o Peek acompanha mais de 5.500 transportadoras. Depois toque em "Trocar" e escolha CityMail, mesmo se o Peek estiver mostrando "Consultando serviços de rastreamento…" para outras empresas ou tiver escolhido outra. Para uma encomenda já adicionada, use "Trocar transportadora". Para a CityMail, o Peek aceita de 8 a 35 letras e dígitos com pelo menos um dígito; fora disso, avisa que a CityMail "não emite códigos como este".
-- **Ainda não encontrado.** Enquanto a CityMail não listar o código, o pacote exibe "Aguardando CityMail" e o Peek continua consultando. Após dois dias, o Peek pede para conferir o código, trocar de transportadora ou excluir a encomenda.
+- **Ainda não encontrado.** Enquanto a CityMail não listar o código, o pacote exibe "Aguardando CityMail" e o Peek continua consultando. Se após dois dias continuar assim, o Peek avisa e acrescenta que uma encomenda do exterior pode levar dias para aparecer.
 
 **O que o Peek mostra.** O status da CityMail e cada registro com horário e local nos textos originais em sueco. Como o rastreador não informa fuso horário, o Peek lê os horários no fuso da Suécia. Registro e aviso prévio aparecem como "Etiqueta criada". Chegada ao terminal e trajeto ao ponto aparecem como "Em trânsito": nenhuma mensagem da CityMail no código do Peek corresponde a "Saiu para entrega". `Paketet har levererats till ombud` aparece como "Pronta para retirada", com o nome do ponto. As mensagens de entrega mostram "Entregue". A falha de entrega aparece como "Tentativa de entrega", com o texto da CityMail em "O que CityMail diz". A devolução aparece como "Enviada de volta".
 

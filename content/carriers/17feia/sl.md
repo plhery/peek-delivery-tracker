@@ -3,7 +3,7 @@ title: 17FEIA sledenje: številke FEI…YQ, statusi in dostava
 description: Sledite paketu 17FEIA (一起飞) iz Kitajske: 17-znakovna oblika FEI…YQ, "Awaiting carrie scan" in carinski statusi, predaja DPD/DHL/FedExu in podpora.
 slug: 17feia-sledenje-posiljki
 published: 2026-12-05
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Sledite paketu 17FEIA (一起飞, Shanghai Hongshan International Logistics / 上海宏杉国际物流) iz Kitajske tako, da prilepite njegovo 17-znakovno številko `FEI…YQ` (`FEI`, dve črki kot `SZ`, deset števk in `YQ`) v zgornje polje ali na www.17feia.com. 17FEIA odpremlja pakete iz svojih skladišč v Šenženu ali Šanghaju, opravi uvozno carinjenje in preda dostavo lokalnemu partnerju — kadar njegov zapis navede DPD Germany, DHL ali FedEx s številko partnerja, Peek predaji sledi samodejno.
@@ -91,7 +91,7 @@ Peek prikaže status, vsako vrstico v angleščini 17FEIA z njenim krajem, kadar
 
 Kadar 17FEIA navede DPD Germany, DHL ali FedEx s številko oblike tega prevoznika, kartica paketa to sporoči (na primer "Delivery with DPD Germany") in navede to številko za številko 17FEIA. Dokler ima ta prevoznik samo najavo paketa brez lastnega skeniranja, kartica namesto tega prikaže "Announced to …, not received yet". Ko ta prevoznik prikaže skeniranje vsaj tako sveže kot najnovejše od 17FEIA, Peek tam sledi paketu in ohrani zgodovino 17FEIA. Kadar sledilnik 17FEIA ni dosegljiv, Peek namesto tega vpraša sledilne storitve in prikaže njihovo zgodovino z njihovimi besedami.
 
-Dokler imate paket odprt ali na dan njegove dostave z vklopljenimi obvestili, Peek preverja do vsakih 10 minut in do vsaki 2 minuti od 6.00 po lokalnem času na dan, ko gre paket na dostavo, dokler odgovarja lastni sledilnik 17FEIA (samo prek sledilnih storitev vsako uro, vsake 3 ure po mirnem dnevu in do vsakih 15 minut tisti dan); sicer vsako uro. Po dveh dneh brez novic (12 ur, dokler paket še prikazuje "Label created" ali "Received by carrier") Peek preverja vsako uro, po sedmih dneh brez novic na "Label created" pa vsakih 6 ur. Ko so obvestila za paket izklopljena in v zadnji uri nihče ni odprl Peeka ali povezave do paketa, ga Peek preverja vsakih 6 ur, tudi ko je paket že na dostavi. Obvešča vas lahko za "Every scan", "Important steps" ali "Delivery only"; "Important steps" vključuje carino v carinskem pristanišču, ne pa izvozne deklaracije na Kitajskem. Peek namesto vas ne more stopiti v stik s 17FEIA, prodajalcem ali vašim posrednikom.
+Dokler imate paket odprt ali na dan njegove dostave z vklopljenimi obvestili, Peek preverja do vsakih 10 minut in do vsaki 2 minuti od 6.00 po lokalnem času na dan, ko gre paket na dostavo, dokler odgovarja lastni sledilnik 17FEIA (samo prek sledilnih storitev vsako uro, vsake 3 ure po mirnem dnevu in do vsakih 15 minut tisti dan); sicer vsako uro. Na dan dostave Peek po nekaj urah brez novosti preverja redkeje. Po dveh dneh brez novic (12 ur, dokler paket še prikazuje "Label created" ali "Received by carrier") Peek preverja vsako uro, po sedmih dneh brez novic na "Label created" pa vsakih 6 ur. Ko so obvestila za paket izklopljena in v zadnji uri nihče ni odprl Peeka ali povezave do paketa, ga Peek preverja vsakih 6 ur, tudi ko je paket že na dostavi. Obvešča vas lahko za "Every scan", "Important steps" ali "Delivery only"; "Important steps" vključuje carino v carinskem pristanišču, ne pa izvozne deklaracije na Kitajskem. Peek namesto vas ne more stopiti v stik s 17FEIA, prodajalcem ali vašim posrednikom.
 
 ## Vprašanja o sledenju 17FEIA
 

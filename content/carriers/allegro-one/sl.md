@@ -3,7 +3,7 @@ title: Allegro One sledenje: One Box, One Punkt in One Kurier
 description: Sledi paketu Allegro One (One Box, One Punkt, One Kurier): številke A0/AD0, pomeni statusov, 2-dnevni roki prevzema, zamude in reklamacije.
 slug: allegro-one-sledenje-posiljki
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 Allegro One je dostavna mreža Allegra na Poljskem — paketomati Allegro One Box, prevzemna mesta Allegro One Punkt in dostava na dom Allegro One Kurier — ki deluje pod okriljem Allegro Delivery ob DPD, DHL in ORLEN Paczka. Svojemu paketu `A0`, `AD0` ali `AD` slediš pod »Moje przesyłki« na allegro.pl, v aplikaciji Allegro ali tako, da številko prilepiš v zgornje polje; spodaj so pomeni angleških statusov, dvodnevni roki prevzema in pravila reklamacij.
@@ -86,7 +86,7 @@ Podporo strankam za pakete Allegro Delivery, vključno z Allegro One, opravlja A
 
 Bere sledenje Allegro v angleščini, ali v poljščini, če Peek uporabljaš v poljščini, in prikaže besedila tako, kot so zapisana, z zgodovino in časom dostave. Allegro ne posreduje krajev, zato ni česa označiti na zemljevidu, niti imena prevzemnega mesta, pričakovane dostave, teže ali pošiljatelja.
 
-Medtem ko imaš paket odprt ali na dan njegove dostave z vklopljenimi obvestili, preverja do vsakih 10 minut ali vsaki 2 minuti od 6.00 po lokalnem času na dan, ko Allegro One paket skenira v dostavo, dokler se odziva lastno sledenje Allegro One (samo prek storitev sledenja vsako uro, vsake 3 ure po mirnem dnevu in tisti dan do vsakih 15 minut); sicer vsako uro. Obvešča te lahko o vsakem skeniranju, samo o pomembnih korakih ali samo na dan dostave. Po dveh dneh brez novosti (12 urah, dokler paket še prikazuje »Label created« ali »Received by carrier«) Peek preverja vsako uro, po sedmih dneh brez novosti pri »Label created« pa vsakih 6 ur. Ko so obvestila za paket izklopljena in v zadnji uri nihče ni odprl Peeka ali povezave do paketa, ga Peek preverja vsakih 6 ur, tudi ko je paket že na dostavi.
+Medtem ko imaš paket odprt ali na dan njegove dostave z vklopljenimi obvestili, preverja do vsakih 10 minut ali vsaki 2 minuti od 6.00 po lokalnem času na dan, ko Allegro One paket skenira v dostavo, dokler se odziva lastno sledenje Allegro One (samo prek storitev sledenja vsako uro, vsake 3 ure po mirnem dnevu in tisti dan do vsakih 15 minut); sicer vsako uro. Na dan dostave Peek po nekaj urah brez novosti preverja redkeje. Obvešča te lahko o vsakem skeniranju, samo o pomembnih korakih ali samo na dan dostave. Po dveh dneh brez novosti (12 urah, dokler paket še prikazuje »Label created« ali »Received by carrier«) Peek preverja vsako uro, po sedmih dneh brez novosti pri »Label created« pa vsakih 6 ur. Ko so obvestila za paket izklopljena in v zadnji uri nihče ni odprl Peeka ali povezave do paketa, ga Peek preverja vsakih 6 ur, tudi ko je paket že na dostavi.
 
 ## Vprašanja o sledenju Allegro One
 

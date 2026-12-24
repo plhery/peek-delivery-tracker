@@ -3,7 +3,7 @@ title: Rastreio Yilong Logistics: códigos YIL e status da China
 description: Rastreie encomendas Yilong Logistics (一龙物流) da China: formato do código YIL…WL, significado dos status do armazém à entrega final e quem entrega.
 slug: yilong-logistics-tracking
 published: 2026-11-27
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 A Yilong Logistics (一龙物流) é uma agente de cargas em Putian, na província chinesa de Fujian, cujos códigos começam com `YIL` e terminam com `WL`. Digite o seu na caixa 包裹追踪 (rastreamento de pacotes) em yxhlexpress.com ou na caixa acima. O histórico da Yilong vai do armazém até a companhia aérea e pode continuar pela alfândega do seu país até os registros da transportadora local de entrega.
@@ -53,7 +53,7 @@ O registro da Yilong não informa o nome da transportadora final nem um segundo 
 
 **Apenas a linha em chinês.** O vendedor criou o pedido, mas a Yilong não recebeu o pacote. Se não surgir leitura no armazém após alguns dias, confirme com o vendedor se houve postagem.
 
-**Nada encontrado.** Quando o rastreador não conhece o código, exibe apenas esse número sob 参考号 (referência). O Peek mostra "Aguardando Yilong Logistics" e, após dois dias sem reconhecimento, pede para conferir o código, trocar de transportadora ou excluir a encomenda. Compare caractere por caractere com a mensagem do vendedor.
+**Nada encontrado.** Quando o rastreador não conhece o código, exibe apenas esse número sob 参考号 (referência). O Peek mostra "Aguardando Yilong Logistics" e, após dois dias sem reconhecimento, avisa e acrescenta que uma encomenda do exterior pode levar dias para aparecer. Compare o código caractere por caractere com a mensagem do vendedor.
 
 **Perdida, danificada ou devolvida.** O site da Yilong não tem formulário de pedido de indenização nem termos. Como o cliente da Yilong é o vendedor, cabe a ele reembolsar ou reenviar; se ele sumir, abra disputa no marketplace. Veja [encomendas perdidas](guide:lost-parcel) e [devolvida ao remetente](guide:returned-to-sender).
 

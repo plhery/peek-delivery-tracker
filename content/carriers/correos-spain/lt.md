@@ -3,7 +3,7 @@ title: Correos sekimas: Ispanijos paštas, numeriai ir būsenos
 description: Sekite Correos siuntą Ispanijoje: kaip atrodo sekimo numeris, ką reiškia ispaniškos būsenos, praleisti pristatymai, Citypaq, muitinė ir kontaktai.
 slug: correos-spain-siuntos-sekimas
 published: 2026-12-03
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Correos yra nacionalinis Ispanijos paštas. Sekite siuntą jo angliškoje [pristatymo sekimo sistemoje](https://www.correos.es/es/en/tools/tracker/items) arba įklijuokite numerį viršuje esančiame laukelyje. Numeris atsiunčiamas el. paštu, SMS žinute arba nurodomas popieriniame pranešime. Šis puslapis skirtas Correos Ispanijoje, o ne Čilėje ar Meksikoje; [Correos Express](carrier:correos-express) yra dukterinė Correos įmonė, turinti savus numerius.
@@ -79,7 +79,7 @@ Correos kanalai, kaip nurodyta 2026 m. gruodžio 23 d., yra tokie patys ir kalba
 
 Peek rodo paskutinius 20 skenavimų (be vietovių), svorį ir matmenis, pristatymo laiką ir, kol siunta laukia, pašto skyriaus pavadinimą bei adresą. Jūsų vardas, kai Correos jį pateikia, skiltyje „Recipient“ rodomas tik tam, kas pridėjo siuntą, niekada bendrinamoje nuorodoje. Numatomos pristatymo datos nerodo, o laikus skaito Madrido laiku, išskyrus Kanarų salų pristatymo skyrius (Kanarų laikas) ir užsienio siuntos kilmės pašto skenavimus (tos šalies laikas).
 
-Iš užsienio į Ispaniją siunčiamą pašto numerį galima sekti toliau per Correos, kai tik Correos parodo pažangą. Kol laikote siuntą atidarytą arba jos pristatymo dieną su įjungtais pranešimais, Peek tikrina iki kas 10 minučių (iki kas 2 minutes nuo 6:00 vietos laiku tą dieną, kai Correos nuskenuoja siuntą pristatymui, kol atsako paties Correos sekimo sistema; tik per sekimo tarnybas – kas valandą, kas 3 valandas po ramios dienos ir iki kas 15 minučių tą dieną); kitu metu – kas valandą. Jis gali pranešti Jums apie kiekvieną skenavimą, svarbius žingsnius arba tik pristatymo dieną. Po dviejų dienų be naujienų (12 valandų, kol siunta dar rodo „Label created“ arba „Received by carrier“) Peek tikrina kas valandą, o po septynių dienų be naujienų ties „Label created“ – kas 6 valandas. Kai siuntos pranešimai išjungti ir per pastarąją valandą niekas neatidarė Peek ar siuntos nuorodos, Peek ją tikrina kas 6 valandas, net kai siunta išvežta pristatyti. Jis negali sumokėti muitų ar pakeisti pristatymo.
+Iš užsienio į Ispaniją siunčiamą pašto numerį galima sekti toliau per Correos, kai tik Correos parodo pažangą. Kol laikote siuntą atidarytą arba jos pristatymo dieną su įjungtais pranešimais, Peek tikrina iki kas 10 minučių (iki kas 2 minutes nuo 6:00 vietos laiku tą dieną, kai Correos nuskenuoja siuntą pristatymui, kol atsako paties Correos sekimo sistema; tik per sekimo tarnybas – kas valandą, kas 3 valandas po ramios dienos ir iki kas 15 minučių tą dieną); kitu metu – kas valandą. Pristatymo dieną po kelių valandų be naujienų Peek tikrina rečiau. Jis gali pranešti Jums apie kiekvieną skenavimą, svarbius žingsnius arba tik pristatymo dieną. Po dviejų dienų be naujienų (12 valandų, kol siunta dar rodo „Label created“ arba „Received by carrier“) Peek tikrina kas valandą, o po septynių dienų be naujienų ties „Label created“ – kas 6 valandas. Kai siuntos pranešimai išjungti ir per pastarąją valandą niekas neatidarė Peek ar siuntos nuorodos, Peek ją tikrina kas 6 valandas, net kai siunta išvežta pristatyti. Jis negali sumokėti muitų ar pakeisti pristatymo.
 
 ## Klausimai apie Correos sekimą
 

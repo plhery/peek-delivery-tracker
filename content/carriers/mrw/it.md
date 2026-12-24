@@ -3,7 +3,7 @@ title: Tracciamento MRW: numero a 12 cifre, stati, Point e contatti
 description: Segui un pacco MRW da Spagna e Portogallo: dove trovare il numero a 12 cifre, stati spagnoli tradotti in italiano, punti MRW Point, reclami e contatti.
 slug: tracciamento-mrw
 published: 2026-11-18
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 MRW è una rete espressa in franchising iberica con oltre 550 agenzie distribuite tra Spagna, Portogallo, Andorra e Gibilterra. Per seguire una spedizione inserisci il numero nel campo «No abonados» della [pagina di tracciamento di MRW](https://www.mrw.es/seguimiento/) (in Portogallo nel campo «Não assinante» su [mrw.pt](https://www.mrw.pt/seguimiento/)), oppure incollalo direttamente nel riquadro qui sopra. Trovi il codice nell'e-mail di conferma spedizione del negozio online, nell'SMS inviato da MRW o, se hai spedito di persona, sulla ricevuta rilasciata dall'agenzia MRW.
@@ -79,7 +79,7 @@ Secondo i siti ufficiali spagnolo e portoghese di MRW:
 
 Peek interroga il tracciamento spagnolo di MRW, che risponde anche per le spedizioni di MRW Portogallo. Ogni agenzia MRW (CAP e località, con `(Plataforma)` per gli hub) è posizionata su mappa mentre gli indirizzi stradali dei negozi `PointCorner` vengono omessi; MRW non comunica una data di consegna stimata. Quando `mrw.es` restituisce solo il riepilogo senza tabella cronologica, Peek integra la cronologia tramite servizi universali di tracciamento o mostra lo stato corrente di MRW.
 
-Poiché gli orari di MRW sono privi di fuso orario, Peek li interpreta nell'ora locale della filiale e li converte nel fuso del tuo dispositivo («Orari nel tuo fuso orario: …»). Mentre hai la spedizione aperta o nel giorno di consegna con notifiche attive, Peek controlla fino a ogni 10 minuti e in fase «In consegna» dalle 6:00 locali fino a ogni 2 minuti finché risponde direttamente il tracker di MRW (tramite servizi esterni in quel giorno fino a ogni 15 minuti, altrimenti ogni ora o ogni 3 ore dopo un giorno senza scansioni); negli altri casi e dopo due giorni senza novità — o 12 ore su «Etichetta creata» o «Preso in carico» — controlla ogni ora, con avvisi per «Ogni scansione», «Passaggi importanti» o «Solo la consegna».
+Poiché gli orari di MRW sono privi di fuso orario, Peek li interpreta nell'ora locale della filiale e li converte nel fuso del tuo dispositivo («Orari nel tuo fuso orario: …»). Mentre hai la spedizione aperta o nel giorno di consegna con notifiche attive, Peek controlla fino a ogni 10 minuti e in fase «In consegna» dalle 6:00 locali fino a ogni 2 minuti finché risponde direttamente il tracker di MRW (tramite servizi esterni in quel giorno fino a ogni 15 minuti, altrimenti ogni ora o ogni 3 ore dopo un giorno senza scansioni); negli altri casi e dopo due giorni senza novità — o 12 ore su «Etichetta creata» o «Preso in carico» — controlla ogni ora, con avvisi per «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Nel giorno della consegna, dopo qualche ora senza novità, Peek controlla meno spesso.
 
 ## Domande frequenti sul tracciamento MRW
 

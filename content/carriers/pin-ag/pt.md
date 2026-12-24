@@ -3,7 +3,7 @@ title: Seguimento PIN AG: correio registado, encomendas e depósito
 description: Acompanha uma carta ou encomenda PIN AG na Alemanha: que envios têm seguimento, significado dos estados em alemão, levantamento em depósito e contacto.
 slug: seguimento-pin-ag
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 A PIN AG é uma empresa postal sediada em Berlim, distinta da Deutsche Post, com cerca de 1300 colaboradores. Entrega cartas, cartas registadas (Einschreiben), encomendas e pedidos da Amazon, medimops e rebuy. Apenas alguns destes envios podem ser acompanhados. Segue um envio na [página de seguimento da PIN AG](https://sendungsverfolgung.pin-ag.de/) (Sendungsverfolgung) ou cola o número na caixa acima. O número vem do remetente: uma loja coloca-o no e-mail de envio e, numa carta registada, deves pedi-lo a quem enviou.
@@ -85,7 +85,7 @@ O Peek não pode contactar a PIN AG nem o remetente por ti. Contactos publicados
 Cola o número no [Peek](/), com ou sem parênteses: o Peek junta um último dígito entre parênteses aos restantes.
 
 - **16 dígitos começados por 0100.** Como outras transportadoras também usam 16 dígitos, o Peek pergunta às mais prováveis conforme o teu país (a região do telemóvel ou, na web, o fuso horário do navegador). Na Alemanha pergunta primeiro à PIN AG. Enquanto consulta, surge «A verificar serviços de seguimento…». Se a PIN tiver o envio, aparece «PIN AG tem esta encomenda.» e o Peek associa-o à PIN AG. Fora da Alemanha, o Peek só consulta a PIN AG depois de as outras transportadoras não reconhecerem o número.
-- **Ainda não registado.** Adiciona-o na mesma. Na Alemanha, depois de o Peek perguntar à PIN sem que o número apareça ainda, surge «À espera do primeiro registo de PIN AG» e «Provavelmente PIN AG», e o Peek continua a perguntar à PIN. Após uma semana, o Peek pede que confirmes o número com o remetente ou escolhas outra transportadora.
+- **Ainda não registado.** Adiciona-o na mesma. Na Alemanha, depois de o Peek perguntar à PIN sem que o número apareça ainda, a página da encomenda pergunta «Sabes quem entrega a encomenda?», com a PIN AG em primeiro lugar, e o Peek continua a perguntar à PIN. Após uma semana, o Peek pede que confirmes o número com o remetente.
 - **13 dígitos.** O Peek não consegue identificar a PIN só por este comprimento. Cola-o na mesma: o Peek acompanha mais de 5500 transportadoras. Carrega em «Alterar» e escolhe PIN AG (escreve PIN). Numa encomenda já adicionada, usa «Alterar transportadora».
 - **Uma ligação para a página de seguimento da PIN** com o teu número identifica de imediato a PIN AG («Transportadora detetada»).
 

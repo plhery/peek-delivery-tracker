@@ -3,7 +3,7 @@ title: Early Bird 物流查询：瑞典夜间派送、状态与快递柜
 description: 查询瑞典 Early Bird 包裹：20 位单号查找方法、英文与瑞典语状态含义、夜间与清晨投递、iBoxen 快递柜取件规则及客服联系。
 slug: early-bird-wuliu-chaxun
 published: 2026-11-26
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Early Bird 是一家瑞典包裹公司。其派送员随晨报一同送达网购订单，因此包裹通常在夜间或清晨送至你家门口或信箱。你可以在 [Early Bird 查件与帮助页](https://earlybird.se/en/track-and-help)（瑞典语版为 earlybird.se/spara-och-hjalp）、点击 Early Bird 短信或邮件中的链接，或把单号粘贴到上方输入框查件。单号位于 Early Bird 通知或商家的订单信息中。
@@ -84,7 +84,7 @@ Early Bird 的[联系我们页面](https://earlybird.se/en/contact-us)未公布�
 
 ## 用 Peek 跟踪 Early Bird 包裹
 
-- **20 位 Early Bird 单号。** 粘贴到 [Peek](/)。由于与 PostNord 单号外形相似，Peek 会显示“正在查询物流服务…”，优先询问 Early Bird 并同时询问 PostNord 等符合格式的承运商。Early Bird 查到这个单号时，Peek 会显示“Early Bird 有这个包裹的记录。”如果暂时都查不到，Peek 会把 Early Bird 标为最可能的承运商：包裹显示“可能是 Early Bird”和“等待 Early Bird 的首次扫描”，并持续查询。如需直接归入 Early Bird，添加前点“更换”在“符合这个单号”下选择 Early Bird，或稍后点“更换快递公司”。
+- **20 位 Early Bird 单号。** 粘贴到 [Peek](/)。由于与 PostNord 单号外形相似，Peek 会显示“正在查询物流服务…”，优先询问 Early Bird 并同时询问 PostNord 等符合格式的承运商。Early Bird 查到这个单号时，Peek 会显示“Early Bird 有这个包裹的记录。”如果暂时都查不到，包裹页会询问“你知道是哪家快递公司在运送吗？”，Early Bird 排在第一位，Peek 会持续查询。如需直接归入 Early Bird，添加前点“更换”在“符合这个单号”下选择 Early Bird，或稍后点“更换快递公司”。
 - **Early Bird 查询链接。** 带 `id=` 的 earlybird.se 链接（`spara-och-hjalp`、`en/track-and-help` 或 `tracking`）或带 `a=` 的 track.earlybird.se 链接，无论单号形态都会立刻识别为 Early Bird。
 - **其他参考号。** 照样可以粘贴：Peek 跟踪 5,500 多家快递公司。要在 Early Bird 查件，点“更换”搜索 Early Bird，或稍后使用“更换快递公司”。Peek 的 Early Bird 查询接受 8 至 30 位字母和数字，且以 `00` 开头的 20 位数字须具备有效校验位，否则提示 Early Bird “不使用这种格式的单号”。
 - **尚未收录。** 归入 Early Bird 后在收录前显示“等待 Early Bird 更新”，Peek 会继续查询。如果 Early Bird 返回单号错误，Peek 会显示“请检查运单号”。

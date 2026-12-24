@@ -3,7 +3,7 @@ title: Suivi DSV : numéros, statuts et DB Schenker
 description: Suivre un envoi DSV ou ex-DB Schenker (route, air, mer) : quel numéro utiliser, signification des statuts, livraison, réclamations et contact.
 slug: suivi-dsv
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 DSV est un groupe danois de transport et de logistique qui achemine du fret par route, air et mer, et qui a racheté Schenker (DB Schenker) à la Deutsche Bahn en 2025. Sur dsv.com, le bloc « Track your shipment » comporte deux champs : « Track DSV shipment » ouvre le suivi de DSV, myDSV, et « Track Schenker shipment » celui de l'ancien DB Schenker. Aucun compte n'est nécessaire. Le numéro vient de celui qui a réservé le transport, en général l'expéditeur ou le magasin : colle-le dans le champ ci-dessus.
@@ -92,7 +92,7 @@ Les pages d'aide de DSV ne publient aucun numéro de téléphone dédié au suiv
 
 ## Suivre un envoi DSV avec Peek
 
-Colle un numéro à 14 caractères tel que `DEKLM482917365` : Peek interroge DSV pendant l'ajout (« Vérification des services de suivi… »), puis affiche « DSV a ce colis. » lorsque DSV le connaît. Si DSV ne le liste pas encore, l'envoi affiche « En attente du premier scan de DSV », avec la mention « Probablement DSV », pendant que Peek continue de vérifier ; au bout d'une semaine, Peek propose de vérifier le numéro ou de choisir un autre transporteur.
+Colle un numéro à 14 caractères tel que `DEKLM482917365` : Peek interroge DSV pendant l'ajout (« Vérification des services de suivi… »), puis affiche « DSV a ce colis. » lorsque DSV le connaît. Si DSV ne le liste pas encore, la page du colis demande « Sais-tu qui le livre ? », avec DSV en premier, pendant que Peek continue de vérifier ; au bout d'une semaine, Peek propose de vérifier le numéro auprès de l'expéditeur.
 
 Peek ne reconnaît pas DSV à partir d'un autre format de numéro. Colle-le tout de même : Peek suit plus de 5 500 transporteurs. Pour choisir DSV toi-même, appuie sur « Changer » et recherche DSV ; « Schenker » le trouve aussi (« Aussi appelé DB Schenker »). Sur un colis déjà ajouté, utilise « Changer de transporteur ». Un lien de suivi mydsv.com (`?query=`) classe aussitôt l'envoi sous DSV, tout comme un lien du suivi Schenker sur dsv.com avec `refNumber=`.
 
@@ -102,7 +102,7 @@ Peek affiche le statut, chaque étape dans la formulation de DSV avec sa ville e
 
 Si Early Bird, un transporteur suédois, confie ton colis à DSV ou DB Schenker, Peek indique DSV comme transporteur livreur et le suit dès que DSV publie des scans plus récents.
 
-Tant que l'envoi est ouvert dans Peek, ou le jour de sa livraison avec les notifications activées, Peek le vérifie jusqu'à toutes les 10 minutes, et toutes les 2 minutes dès 6 h, heure locale, le jour où DSV le scanne en livraison, tant que le suivi propre de DSV répond (via les services de suivi seuls, toutes les heures, toutes les 3 heures après un jour sans nouvelle et jusqu'à toutes les 15 minutes ce jour-là) ; sinon, toutes les heures. Il peut te notifier pour « Chaque scan », « Étapes importantes » ou « Livraison seulement ». Après deux jours sans nouvelles (12 heures tant que l'envoi affiche « Étiquette créée » ou « Pris en charge »), Peek vérifie toutes les heures, et toutes les 6 heures après sept jours sans nouvelles à « Étiquette créée ». Lorsque les notifications de l'envoi sont désactivées et que personne n'a ouvert Peek ni son lien depuis une heure, Peek le vérifie toutes les 6 heures, même en cours de livraison. Si l'envoi reste quatre jours sans nouvelle ligne à « Étiquette créée », « Pris en charge » ou « En transit », Peek affiche « Aucune mise à jour depuis … » avec le jour de cette ligne et un lien « Demande de l’aide à DSV ». Il ne peut ni contacter DSV ou l'expéditeur, ni réserver une livraison, ni ouvrir une réclamation.
+Tant que l'envoi est ouvert dans Peek, ou le jour de sa livraison avec les notifications activées, Peek le vérifie jusqu'à toutes les 10 minutes, et toutes les 2 minutes dès 6 h, heure locale, le jour où DSV le scanne en livraison, tant que le suivi propre de DSV répond (via les services de suivi seuls, toutes les heures, toutes les 3 heures après un jour sans nouvelle et jusqu'à toutes les 15 minutes ce jour-là) ; sinon, toutes les heures. Le jour de la livraison, après quelques heures sans nouvelles, Peek vérifie moins souvent. Il peut te notifier pour « Chaque scan », « Étapes importantes » ou « Livraison seulement ». Après deux jours sans nouvelles (12 heures tant que l'envoi affiche « Étiquette créée » ou « Pris en charge »), Peek vérifie toutes les heures, et toutes les 6 heures après sept jours sans nouvelles à « Étiquette créée ». Lorsque les notifications de l'envoi sont désactivées et que personne n'a ouvert Peek ni son lien depuis une heure, Peek le vérifie toutes les 6 heures, même en cours de livraison. Si l'envoi reste quatre jours sans nouvelle ligne à « Étiquette créée », « Pris en charge » ou « En transit », Peek affiche « Aucune mise à jour depuis … » avec le jour de cette ligne et un lien « Demande de l’aide à DSV ». Il ne peut ni contacter DSV ou l'expéditeur, ni réserver une livraison, ni ouvrir une réclamation.
 
 ## Questions sur le suivi DSV
 

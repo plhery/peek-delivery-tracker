@@ -3,7 +3,7 @@ title: Śledzenie CDEK (СДЭК): numery zamówień i statusy
 description: Śledź paczkę CDEK (СДЭК): format numeru zamówienia, rosyjskie statusy wyjaśnione po polsku, doręczenie kurierem lub odbiór w punkcie oraz Peek.
 slug: sledzenie-cdek
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 CDEK (СДЭК, zapisywany też jako SDEK) to firma kurierska ujęta w katalogu Peek dla Rosji, Kazachstanu, Białorusi i Serbii. Dostarcza paczki kurierem pod drzwi albo do punktu odbioru lub automatu paczkowego. Numer przekazuje sklep lub nadawca — wklej go w pole powyżej. Własna wyszukiwarka CDEK działa pod adresem my.cdek.ru. CDEK zapisuje etapy po rosyjsku, a poniższa tabela wyjaśnia je po polsku.
@@ -87,7 +87,7 @@ Przy zakupie ze sklepu zacznij od kontaktu ze sprzedawcą.
 - **Inny format (w tym 10 cyfr).** Kliknij „Zmień” i wyszukaj CDEK (wpisanie СДЭК lub SDEK również działa).
 - **Link.** Wklej link zamówienia z my.cdek.ru (`/lkfl/order/...`), aby od razu śledzić je w CDEK.
 
-W już dodanej paczce użyj „Zmień przewoźnika”. Paczka bez przewoźnika pokazuje „Brak historii śledzenia”, a przypisana do CDEK — „Oczekiwanie na przewoźnika CDEK”, dopóki CDEK nie zna numeru; jeśli po dwóch dniach nadal go nie zna, Peek prosi o sprawdzenie numeru, wybór innego przewoźnika lub usunięcie przesyłki.
+W już dodanej paczce użyj „Zmień przewoźnika”. Paczka bez przewoźnika pokazuje „Brak historii śledzenia”, a przypisana do CDEK — „Oczekiwanie na przewoźnika CDEK”, dopóki CDEK nie zna numeru; jeśli po dwóch dniach nadal go nie zna, Peek o tym informuje i dodaje, że przesyłka z zagranicy może pojawić się dopiero po kilku dniach.
 
 **Co pokazuje Peek.** Peek odczytuje publiczne śledzenie CDEK po samym numerze, bez konta i potwierdzenia telefonicznego: status, rosyjskie wpisy, miasto i dokładne godziny (UTC przeliczone na twoją strefę czasową, z podpisem „Godziny w twojej strefie czasowej:” pod historią). Anonimowa odpowiedź ukrywa kod odbioru dostępny po zalogowaniu. Peek pokazuje adres punktu odbioru i ostatni dzień przechowywania, gdy paczka tam czeka, a w drodze przewidywany przez CDEK dzień doręczenia; pomija adres nadawcy, telefon i godziny punktu, płatności, wagę i wymiary. Link „Otwórz stronę przewoźnika CDEK” otwiera zamówienie na my.cdek.ru.
 
@@ -99,7 +99,7 @@ W już dodanej paczce użyj „Zmień przewoźnika”. Paczka bez przewoźnika p
 
 **Paczki przekazane CDEK.** Qwintry przekazuje część przesyłek do CDEK: gdy wskaże CDEK i jego numer, pojawia się „Doręcza: CDEK” (lub „Zgłoszona przewoźnikowi CDEK, jeszcze nieprzyjęta” przed pierwszym skanem CDEK), a Peek przechodzi na CDEK, gdy ten pokaże co najmniej równie świeży wpis. DobroPost pokazuje skany CDEK we własnym śledzeniu (`DBRPST`). Dla zagranicznego numeru pocztowego pod CDEK Peek może też zapytać pocztę kraju, z którego sprawdzasz, np. Belpost z Białorusi lub Pocztę Polską z Polski (nie z Rosji ani Kazachstanu).
 
-**Częstotliwość i powiadomienia.** Gdy masz paczkę otwartą na ekranie — albo w dniu doręczenia z włączonymi powiadomieniami — Peek odpytuje CDEK bezpośrednio nawet co 10 minut, a od 6:00 czasu moskiewskiego w dniu wydania kurierowi nawet co 2 minuty, dopóki odpowiada śledzenie CDEK (przez same usługi śledzenia co godzinę, co 3 godziny po dniu bez nowości i do co 15 minut tego dnia); poza tym i po dwóch dniach bez zmian (12 godzin przy „Zarejestrowana” lub „Przyjęta przez przewoźnika”) sprawdza co godzinę, a po siedmiu dniach bez zmian przy „Zarejestrowana” — co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Wybierz „Każdy skan”, „Ważne etapy” (zalecane przy odbiorze w punkcie, bo „Tylko doręczenie” nie powiadamia o gotowości do odbioru) albo „Tylko doręczenie”. Peek nie kontaktuje się z CDEK ani ze sklepem za ciebie.
+**Częstotliwość i powiadomienia.** Gdy masz paczkę otwartą na ekranie — albo w dniu doręczenia z włączonymi powiadomieniami — Peek odpytuje CDEK bezpośrednio nawet co 10 minut, a od 6:00 czasu moskiewskiego w dniu wydania kurierowi nawet co 2 minuty, dopóki odpowiada śledzenie CDEK (przez same usługi śledzenia co godzinę, co 3 godziny po dniu bez nowości i do co 15 minut tego dnia); poza tym i po dwóch dniach bez zmian (12 godzin przy „Zarejestrowana” lub „Przyjęta przez przewoźnika”) sprawdza co godzinę, a po siedmiu dniach bez zmian przy „Zarejestrowana” — co 6 godzin. W dniu doręczenia po kilku godzinach bez nowości Peek sprawdza rzadziej. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Wybierz „Każdy skan”, „Ważne etapy” (zalecane przy odbiorze w punkcie, bo „Tylko doręczenie” nie powiadamia o gotowości do odbioru) albo „Tylko doręczenie”. Peek nie kontaktuje się z CDEK ani ze sklepem za ciebie.
 
 ## Pytania o śledzenie CDEK
 

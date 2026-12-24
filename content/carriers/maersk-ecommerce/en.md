@@ -3,7 +3,7 @@ title: Maersk eCommerce tracking: 1M parcel codes & scan status
 description: Track a Maersk eCommerce (B2C Europe / InterPost) parcel: 19-character 1M code structure, 70000–77200 scan codes, last-mile handoffs and Maersk support.
 slug: maersk-ecommerce-tracking
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 **Maersk eCommerce** (*Maersk Logistics & Services USA Inc.*, incorporating the former *B2C Europe* and *InterPost* parcel platforms) is A.P. Moller–Maersk's domestic and cross-border B2C parcel delivery network ([maersk.com/supply-chain-logistics/e-commerce-logistics](https://www.maersk.com/supply-chain-logistics/e-commerce-logistics)). Moving more than 80 million parcels a year with more than 75 carriers integrated in North America and Europe, Maersk eCommerce sorts online sellers' parcels in its own facilities, clears B2C parcels through customs on international routes and hands final delivery to local carriers and postal providers, such as [Amazon Logistics](carrier:amazon-logistics), [OnTrac](carrier:ontrac) and [DPD Austria](carrier:dpd-at). You can paste your 19-character `1M` parcel number into the box above to track both Maersk's facility scans and the relayed local carrier milestones.
@@ -64,7 +64,7 @@ Maersk's support page offers a live chat and case management, mostly for its bus
 
 ## Track a Maersk eCommerce parcel with Peek
 
-[Peek](/) asks Maersk eCommerce alone when you enter a 19-character `1M` parcel number (`1MAB4829C7360514928` or `1MKX7391E4829173605`, invented): while checking, Peek shows "Checking tracking services…", and once Maersk's tracker confirms it, "Maersk eCommerce has this parcel." While Maersk doesn't list it yet, Peek shows "Probably Maersk eCommerce" and "Waiting for Maersk eCommerce’s first scan", keeps its regular pace for 30 days on a parcel in a Peek account, and after a week the parcel's page says "Maersk eCommerce still doesn’t list it after a week. Check the number with the sender, or choose another carrier." A 26-character `1MSPX` number (`1MSPXABC482917360514829173`, invented), a `TYP` number or a tracking link from maersk.com or trackyourparcel.eu names Maersk eCommerce straight away ("Detected carrier").
+[Peek](/) asks Maersk eCommerce alone when you enter a 19-character `1M` parcel number (`1MAB4829C7360514928` or `1MKX7391E4829173605`, invented): while checking, Peek shows "Checking tracking services…", and once Maersk's tracker confirms it, "Maersk eCommerce has this parcel." While Maersk doesn't list it yet, the parcel's page asks "Do you know who delivers it?", with Maersk eCommerce first. Peek keeps its regular pace for 30 days on a parcel in a Peek account, and after a week the page adds "Still not found after a week: check the number with the sender." A 26-character `1MSPX` number (`1MSPXABC482917360514829173`, invented), a `TYP` number or a tracking link from maersk.com or trackyourparcel.eu names Maersk eCommerce straight away ("Detected carrier").
 
 If you ever need to select Maersk eCommerce manually, tap "Change" while adding or "Change carrier" on the parcel screen (searching `B2C Europe`, `InterPost`, `Maersk Parcel`, `Maersk E-Delivery` or `TrackYourParcel` finds it too). At Maersk eCommerce Peek can track a 19-character `1M` parcel number, a 26-character `1MSPX` SpeedX number, a `TYP` number with the delivery postcode, or a shop's trackyourparcel.eu link; for any other number it says "Maersk eCommerce doesn’t issue numbers like this one".
 

@@ -3,7 +3,7 @@ title: Morning Global tracking: BR…MG numbers, statuses, contact
 description: Track a Morning Global (MG) parcel: BR…MG numbers, status meanings like Handed Over for Delivery, local delivery partners and customer service contact.
 slug: morning-global-tracking
 published: 2026-11-02
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Morning Global (MG), founded in 1987, is the international division of Morning Express Group, a Hong Kong courier group shipping parcels for online shops and marketplaces across more than 220 destinations. It usually hands your parcel to a local partner in your country for final delivery. Paste the tracking number the shop gave you (such as a `BR…MG` number) in the box above, or enter it on Morning Global's [Trace & Track page](https://www.morninglobal.com/trace-track/).
@@ -68,7 +68,7 @@ With `Handed Over for Delivery`, Morning Global hands the parcel to the partner 
 
 Morning Global's customers are the shops that book it. For a late, lost, damaged or returned parcel, contact the shop or the marketplace first.
 
-**Not found yet.** If Peek doesn't know the carrier yet but the number is in Morning Global's BR…MG shape, Peek says "Probably Morning Global" and shows "Waiting for Morning Global’s first scan" while it keeps asking. A BR…MG number that also passes the check digit postal numbers carry gets neither: Peek asks Chronopost and Morning Global, and names the one that knows the number. For a parcel already filed under Morning Global, it shows "Waiting for Morning Global". If nothing comes after a week, check the number with the shop.
+**Not found yet.** If Peek doesn't know the carrier yet but the number is in Morning Global's BR…MG shape, the parcel's page asks "Do you know who delivers it?", with Morning Global first, while Peek keeps asking. For a BR…MG number that also passes the check digit postal numbers carry, Peek asks Chronopost and Morning Global, and names the one that knows the number. For a parcel already filed under Morning Global, it shows "Waiting for Morning Global". If nothing comes after a week, check the number with the shop.
 
 **Stuck at `Order Created`.** The shop has booked the shipment but hasn't handed the parcel over yet. Ask the shop when it will.
 

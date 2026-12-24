@@ -3,7 +3,7 @@ title: Kuehne+Nagel tracking — numbers, statuses, and delivery
 description: Track Kuehne+Nagel road, air, and sea shipments by reference or myKN link. Check number formats, milestone meanings, customs steps, and contact options.
 slug: kuehne-nagel-tracking
 published: 2026-11-23
-updated: 2026-12-18
+updated: 2026-12-25
 ---
 
 Kuehne+Nagel is one of the world's leading logistics providers, with close to 92,000 employees at almost 1,300 sites in close to 100 countries. It moves sea, air and road freight, and its [myKN public tracker](https://mykn.kuehne-nagel.com/public-tracking/) looks up shipments of every mode.
@@ -55,7 +55,7 @@ Planned milestone dates shown on myKN are forecasts rather than achieved scans. 
 
 ## Tracking Kuehne+Nagel with Peek
 
-When you paste `RWM` and 9 digits, `RAPI` and 8 digits, or a tracking link from `mykn.kuehne-nagel.com` that carries the reference into [Peek](/), Peek recognises Kuehne+Nagel straight away. For an `NTG` number followed by 9 digits, Peek asks Kuehne+Nagel together with [TNT Australia](carrier:tnt-au) and [Purolator](carrier:purolator), and shows "Kuehne+Nagel has this parcel." when Kuehne+Nagel knows it, even if another knows it too. If neither they nor a tracking service knows it yet, Peek shows "Probably Kuehne+Nagel" and "Waiting for Kuehne+Nagel’s first scan", keeps its regular pace for 30 days on a parcel in a Peek account, and after a week without a scan the parcel's page says "Kuehne+Nagel still doesn’t list it after a week. Check the number with the sender, or choose another carrier." For a number of 2 digits, `A` and 9 digits, Peek checks Kuehne+Nagel, then tracking services, and checks [Australia Post](carrier:australia-post) if neither finds it.
+When you paste `RWM` and 9 digits, `RAPI` and 8 digits, or a tracking link from `mykn.kuehne-nagel.com` that carries the reference into [Peek](/), Peek recognises Kuehne+Nagel straight away. For an `NTG` number followed by 9 digits, Peek asks Kuehne+Nagel together with [TNT Australia](carrier:tnt-au) and [Purolator](carrier:purolator), and shows "Kuehne+Nagel has this parcel." when Kuehne+Nagel knows it, even if another knows it too. If neither they nor a tracking service knows it yet, the parcel's page asks "Do you know who delivers it?", with Kuehne+Nagel first. Peek keeps its regular pace for 30 days on a parcel in a Peek account, and after a week the page adds "Still not found after a week: check the number with the sender." For a number of 2 digits, `A` and 9 digits, Peek checks Kuehne+Nagel, then tracking services, and checks [Australia Post](carrier:australia-post) if neither finds it.
 
 For a waybill or customer reference without these shapes, pick Kuehne+Nagel using "Change" while adding or "Change carrier" on a parcel already added. Peek can track only references of 6 to 35 letters and digits with at least one digit at Kuehne+Nagel; for any other number it says "Kuehne+Nagel doesn’t issue numbers like this one" (or on a saved parcel, "This carrier doesn’t issue tracking numbers like this one. Check the number, or choose another carrier.").
 

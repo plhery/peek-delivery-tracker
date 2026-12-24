@@ -3,7 +3,7 @@ title: Tracciamento Tianhui Hengyuan (THHY): codici AT e scansioni
 description: Traccia un pacco Tianhui Hengyuan (天汇恒源, THHY) dalla Cina: com’è fatto il codice AT…TH, quali righe sono scansioni reali e chi contattare.
 slug: tracciamento-tianhui-hengyuan
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Tianhui Hengyuan (天汇恒源, scritto anche THHY o TH) è uno spedizioniere cinese. Se un negozio in Cina ha spedito il tuo ordine con questo operatore, il codice è composto da `AT`, dieci cifre e `TH`, oppure da `TH`, undici cifre e `CN`: incollalo nella casella qui sopra. Peek non conosce alcun sito web ufficiale dell’azienda, e il suo tracker gira su un semplice indirizzo server numerico. Leggi quel tracciamento con attenzione: dopo le prime righe proprie di Tianhui Hengyuan, quelle successive sono generate da uno script e non indicano dove si trovi il tuo pacco.
@@ -66,7 +66,7 @@ Peek non ha trovato tempi di consegna di Tianhui Hengyuan né regole su tentativ
 
 **Il tracker mostra il pacco più avanti rispetto a Peek.** Peek trattiene quelle righe perché generate da script (sopra) o scritte in anticipo rispetto all’orario riportato (sotto). Affidati alla data stimata dal negozio e contatta il venditore una volta superata.
 
-**Nessun risultato.** Per un codice sconosciuto, il tracker di Tianhui Hengyuan mostra un risultato con il tuo numero sotto `参考号` (riferimento) e tutti gli altri campi vuoti. Peek mostra allora «In attesa di Tianhui Hengyuan», poi, due giorni dopo che il tracker ha detto di non conoscere il codice, se nient’altro risponde per esso, ti chiede di verificarlo, scegliere un altro corriere o eliminare il pacco. Controlla quindi carattere per carattere con il messaggio del venditore.
+**Nessun risultato.** Per un codice sconosciuto, il tracker di Tianhui Hengyuan mostra un risultato con il tuo numero sotto `参考号` (riferimento) e tutti gli altri campi vuoti. Peek mostra allora «In attesa di Tianhui Hengyuan», poi, due giorni dopo che il tracker ha detto di non conoscere il codice, se nient’altro risponde per esso, lo segnala e aggiunge che un pacco dall’estero può impiegare giorni a comparire. Confronta il codice carattere per carattere con il messaggio del venditore.
 
 **Consegnato, ma non è arrivato nulla.** Una scansione di consegna arriva dal corriere finale, non dalle righe di Tianhui Hengyuan: chiedi prima a quel corriere, poi avvisa il venditore. Vedi [consegnato ma non ricevuto](guide:delivered-not-received).
 

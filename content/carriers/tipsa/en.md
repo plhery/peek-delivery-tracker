@@ -3,7 +3,7 @@ title: TIPSA tracking: numbers, statuses and missed deliveries
 description: Track a TIPSA parcel in Spain or Portugal: 22-digit number vs 10-digit waybill, Spanish statuses like Ausente, 15-day agency hold, SEUR Pickup and phone 900.
 slug: tipsa-tracking
 published: 2026-10-11
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 TIPSA is a Spanish express parcel carrier in the Geopost group, with over 300 agencies across Spain, Portugal and Andorra. Track a parcel using its full 22-digit shipment number on TIPSA's [Delivery locator](https://www.tip-sa.com/en/delivery-locator) (with your destination postcode) or paste it in the box above. If you lack the number or need to rearrange delivery after an `Ausente`, contact the shop or your local TIPSA agency through TIPSA's [agency finder](https://www.tip-sa.com/es/agencias-de-transporte).
@@ -87,7 +87,7 @@ To arrange a delivery, call the destination agency named on the shipment page. P
 
 [Peek](/) takes the 22-digit number with or without spaces. Other carriers share that shape, so Peek asks TIPSA together with [Austrian Post](carrier:austrian-post) (and [CTT Express](carrier:ctt-express) too when both 6-digit agency codes start `00` and the second isn't on CTT Express's listed agency list; numbers with a listed CTT Express agency code go straight to CTT Express). If TIPSA and another asked carrier both know the number, TIPSA wins automatically, and you see "TIPSA has this parcel." when TIPSA knows it.
 
-Because Peek takes its 22-digit shape for TIPSA's (two 6-digit agency codes starting `0` plus a 10-digit waybill), if none of the asked carriers knows it yet, Peek shows "Probably TIPSA" and "Waiting for TIPSA’s first scan", keeps its regular pace for 30 days on a parcel in a Peek account, and after a week without a scan the parcel's page says "TIPSA still doesn’t list it after a week. Check the number with the sender, or choose another carrier." No postcode is needed.
+Because Peek takes its 22-digit shape for TIPSA's (two 6-digit agency codes starting `0` plus a 10-digit waybill), if none of the asked carriers knows it yet, the parcel's page asks "Do you know who delivers it?", with TIPSA first. Peek keeps its regular pace for 30 days on a parcel in a Peek account, and after a week the page adds "Still not found after a week: check the number with the sender." No postcode is needed.
 
 A 10-digit waybill can't be tracked through TIPSA, even after "Change" or from a link. Peek doesn't suggest TIPSA for ten digits or ask it about them. Peek can track only a full 22-digit number at TIPSA; for any other number it says "TIPSA doesn’t issue numbers like this one". Look for the full 22-digit number, or the tracking link, in the shop's shipping email or SMS, or ask the shop. Tracking links from a shop's TIPSA email on `tip-sa.com` that carry the 22-digit number work too; links to TIPSA's locator or its shipment pages on `tipsa-dinapaq.com` are not read. While TIPSA's own tracker answers, "Open the TIPSA website" opens the shipment on `tip-sa.com`.
 

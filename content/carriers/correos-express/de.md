@@ -3,7 +3,7 @@ title: Correos Express Sendungsverfolgung: Status und Kontakt
 description: Correos-Express-Paket aus Spanien oder Portugal verfolgen: 16- oder 23-stellige Nummer, spanische Statusmeldungen auf Deutsch, Abholung und Kontakt.
 slug: correos-express-sendungsverfolgung
 published: 2026-11-17
-updated: 2026-11-17
+updated: 2026-12-25
 ---
 
 Correos Express (früher Chronoexprés, rechtlich *Correos Express Paquetería Urgente, S.A., S.M.E.*) ist die Express-Pakettochter der spanischen Correos-Gruppe. Das Unternehmen stellt in ganz Spanien und Portugal zu und verschickt über seine internationalen Tarife auch nach Deutschland, Österreich, in die Schweiz und weltweit; es ist nicht identisch mit Correos, der staatlichen spanischen Post. Zur Verfolgung gibst du deine Nummer auf der [spanischsprachigen Tracking-Seite von Correos Express](https://s.correosexpress.com/) oder direkt oben ins Suchfeld ein. Da der Absender (meist der Onlineshop) das Paket anmeldet, frag bei fehlender Nummer zuerst beim Händler nach.
@@ -21,7 +21,7 @@ Correos Express veröffentlicht selbst keine Formatbeschreibung, sondern fragt i
 
 | Beispielnummer | Zu welchem Dienst sie gehört und wie Peek prüft |
 | --- | --- |
-| `3230 0000 0000 0000` | **16 Ziffern** (mit gültiger GS1-Prüfziffer, nicht mit sechs Nullen beginnend): Correos Express, aber ebenso [DHL eCommerce](carrier:dhl-ecommerce), [Canada Post](carrier:canada-post), [TNT](carrier:tnt) und [Evri](carrier:evri). Peek fragt beim ersten Check alle fünf Dienste parallel ab. |
+| `3230 0000 0000 0000` | **16 Ziffern** (mit gültiger GS1-Prüfziffer, nicht mit sechs Nullen beginnend): Correos Express, aber ebenso [DHL eCommerce](carrier:dhl-ecommerce), [Canada Post](carrier:canada-post), [TNT](carrier:tnt) und [Evri](carrier:evri). Peek fragt beim ersten Check alle außer Evri parallel ab. |
 | `32300000000000001000007` | **23 Ziffern** (mit gültiger GS1-Prüfziffer): verweist eindeutig auf Correos Express – außer wenn die Stellen 15 bis 17 auf `000` lauten (diese ordnet Peek Australia Post zu). |
 | `RR100000003ES` | **Buchstaben und Ziffern** im [internationalen Postformat](guide:tracking-number-formats): Correos (die spanische Post), nicht Correos Express. |
 | `0100/00000005` | **4 Ziffern, Schrägstrich, 8 Ziffern:** [NACEX](carrier:nacex), ein anderer iberischer Expressdienst. |
@@ -97,7 +97,7 @@ Kundenservice, Hilfe und Sendungsverfolgung stehen ausschließlich auf Spanisch 
 
 Da 16-stellige Nummern von fünf Paketdiensten genutzt werden, fragt [Peek](/) diese Kandidaten gemeinsam ab (in Deutschland startet [DHL eCommerce](carrier:dhl-ecommerce) als Erster in derselben Abfrage); eine gültige 23-stellige Nummer zeigt direkt auf Correos Express (abgesehen vom `000`-Bereich von Australia Post).
 
-Bei geöffnetem Paket oder am Liefertag mit aktiven Mitteilungen prüft Peek bis zu alle 10 Minuten und am Zustelltag ab 06:00 Uhr Ortszeit bis zu alle 2 Minuten, sobald das Paket als „In Zustellung“ gescannt ist und solange der eigene Tracker von Correos Express antwortet (über Tracking-Dienste allein stündlich, nach einem Tag ohne Neuigkeiten alle 3 Stunden und an diesem Tag bis zu alle 15 Minuten); sonst stündlich. Nach zwei Tagen ohne Neuigkeiten – oder nach 12 Stunden auf „Etikett erstellt“ bzw. „Beim Paketdienst eingegangen“ – fragt Peek stündlich ab, und nach sieben Tagen ohne Neuigkeiten auf „Etikett erstellt“ alle 6 Stunden. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Du kannst Mitteilungen für „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“ wählen. Peek zeigt den deutschen Status, das voraussichtliche Lieferdatum unterwegs und jeden Scan auf einer Karte. Zustellnachweis, Kontaktdaten und Zustellkommentare lässt Peek weg und kann Correos Express nicht für dich kontaktieren.
+Bei geöffnetem Paket oder am Liefertag mit aktiven Mitteilungen prüft Peek bis zu alle 10 Minuten und am Zustelltag ab 06:00 Uhr Ortszeit bis zu alle 2 Minuten, sobald das Paket als „In Zustellung“ gescannt ist und solange der eigene Tracker von Correos Express antwortet (über Tracking-Dienste allein stündlich, nach einem Tag ohne Neuigkeiten alle 3 Stunden und an diesem Tag bis zu alle 15 Minuten); sonst stündlich. Am Zustelltag prüft Peek nach einigen Stunden ohne Neuigkeiten wieder seltener. Nach zwei Tagen ohne Neuigkeiten – oder nach 12 Stunden auf „Etikett erstellt“ bzw. „Beim Paketdienst eingegangen“ – fragt Peek stündlich ab, und nach sieben Tagen ohne Neuigkeiten auf „Etikett erstellt“ alle 6 Stunden. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Du kannst Mitteilungen für „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“ wählen. Peek zeigt den deutschen Status, das voraussichtliche Lieferdatum unterwegs und jeden Scan auf einer Karte. Zustellnachweis, Kontaktdaten und Zustellkommentare lässt Peek weg und kann Correos Express nicht für dich kontaktieren.
 
 ## Häufige Fragen zur Correos-Express-Sendungsverfolgung
 

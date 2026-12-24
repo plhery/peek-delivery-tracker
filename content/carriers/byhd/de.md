@@ -3,7 +3,7 @@ title: BYHD Sendungsverfolgung: Nummern, Status und Zusteller
 description: BYHD (博益弘达) Paket aus Shenzhen verfolgen: Aufbau der BYHD-Nummer, bekannte Status, zweite Zustellnummer im Tracker und Tracking in Peek.
 slug: byhd-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 BYHD (博益弘达, Pinyin Bo Yi Hong Da) ist die Kurzform von 深圳市博益弘达物流有限公司, einem Logistikunternehmen aus Shenzhen in China, das internationale Pakete für Onlinehändler versendet. Seine Frachtbriefnummern bestehen aus `BYHD` und neun Ziffern: Füge deine oben ein oder gib sie im Feld 快递查询 (Paketabfrage) auf BYHDs Website byhd56.com ein, das den Tracker öffnet. Rechne bei BYHD mit einem kurzen Verlauf und einer zweiten Nummer — der Nummer des Unternehmens, das dein Paket schließlich zustellt.
@@ -50,7 +50,7 @@ BYHDs Tracker liefert die Nummer des zustellenden Unternehmens in deinem Land, a
 
 **Steckt bei `Goods leaving the operation center`.** Weiter reichen die bekannten BYHD-Zeilen nicht; Stille danach heißt also nicht, dass das Paket festhängt. Verfolge es mit der Nummer des Zustellers aus dem BYHD-Tracker oder frage den Verkäufer danach. Mehr unter [Paket aus China verfolgen](guide:tracking-from-china) und [Sendungsverfolgung aktualisiert sich nicht](guide:tracking-not-updating).
 
-**Nichts gefunden.** Bei einer unbekannten Nummer zeigt BYHDs Tracker einen Eintrag mit der Nummer unter 参考号 (Referenz) und lauter leeren Feldern. Peek liest das als unbekannte Nummer und zeigt „Warten auf BYHD“, prüft weiter und bittet dich zwei Tage nach der ersten solchen Antwort, die Nummer zu prüfen, einen anderen Paketdienst zu wählen oder das Paket zu löschen. Vergleiche den Code auch selbst Zeichen für Zeichen mit der Nachricht des Verkäufers.
+**Nichts gefunden.** Bei einer unbekannten Nummer zeigt BYHDs Tracker einen Eintrag mit der Nummer unter 参考号 (Referenz) und lauter leeren Feldern. Peek liest das als unbekannte Nummer und zeigt „Warten auf BYHD“, prüft weiter und weist zwei Tage nach der ersten solchen Antwort darauf hin, dass die Nummer noch unbekannt ist und es bei einem Paket aus dem Ausland Tage dauern kann, bis es auftaucht. Vergleiche den Code auch selbst Zeichen für Zeichen mit der Nachricht des Verkäufers.
 
 **Verloren, beschädigt oder zurückgeschickt.** BYHD veröffentlicht kein Reklamationsverfahren und die Seite mit rechtlichen Hinweisen ist leer. Da der Verkäufer den Versand bei BYHD gebucht hat, wende dich für Erstattung oder Ersatz an den Verkäufer oder Marktplatz. Siehe [Verlorenes Paket](guide:lost-parcel), [An Absender zurückgesendet](guide:returned-to-sender) und [Zugestellt, aber nicht erhalten](guide:delivered-not-received).
 

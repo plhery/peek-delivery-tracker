@@ -3,7 +3,7 @@ title: Śledzenie J&T Express Australia: numery JTAU i statusy
 description: Śledź paczkę J&T Express Australia: układ JTAU z 12 cyframi, angielskie statusy, zdjęcie doręczenia, infolinia 13 18 18 oraz śledzenie w Peek.
 slug: sledzenie-jt-express-australia
 published: 2026-11-21
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 J&T Express Australia (*J&T Express Australia Pty Ltd* z siedzibą w Villawood w Nowej Południowej Walii) to australijski oddział grupy kurierskiej J&T Express działającej w Azji Południowo-Wschodniej i Chinach kontynentalnych. Doręcza przesyłki w całej Australii dla platform e-commerce, marek i sklepów, w tym zamówienia z zagranicy po odprawie celnej. Numery zaczynają się od `JTAU`: wklej swój powyżej albo sprawdź go w [wyszukiwarce J&T Australia](https://www.jtexpress.au/tracking). Numer znajdziesz w wiadomości o wysyłce lub na stronie zamówienia w sklepie.
@@ -84,7 +84,7 @@ SMS od J&T z linkiem do zdjęcia doręczenia bywa prawdziwy; jeśli jednak wiado
 
 Peek pobiera dane z oficjalnej wyszukiwarki w strefie `UTC` (`GMT+0000`) i przelicza dokładny moment każdego skanu na strefę Twojego urządzenia („Godziny w twojej strefie czasowej: …”), zachowując do 100 najnowszych wpisów, bez mapy, prognozy dostawy, wagi, danych oddziałów ani zdjęcia doręczenia (dostępnego pod linkiem z SMS-a). Gdy wyszukiwarka J&T nie odpowiada lub nie zna jeszcze numeru, Peek odpytuje serwisy śledzące.
 
-Peek sprawdza status nawet co 10 minut przy otwartej paczce lub w dniu dostawy z włączonymi powiadomieniami, a w dniu skanu „W doręczeniu” od `06:00` czasu lokalnego nawet co 2 minuty, dopóki odpowiada wyszukiwarka J&T (przez serwisy śledzące: co godzinę, co 3 godz. po spokojnej dobie i do co 15 minut w dniu dostawy przy otwartej paczce lub włączonych alertach); poza tym i po 12 godzinach na etapie „Przyjęta przez przewoźnika” lub dwóch dniach bez skanu — co godzinę, a po siedmiu dniach na etapie „Zarejestrowana” — co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Powiadomienia do wyboru: „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. Peek nie skontaktuje się z J&T ani sklepem i nie zmieni adresu.
+Peek sprawdza status nawet co 10 minut przy otwartej paczce lub w dniu dostawy z włączonymi powiadomieniami, a w dniu skanu „W doręczeniu” od `06:00` czasu lokalnego nawet co 2 minuty, dopóki odpowiada wyszukiwarka J&T (przez serwisy śledzące: co godzinę, co 3 godz. po spokojnej dobie i do co 15 minut w dniu dostawy przy otwartej paczce lub włączonych alertach); poza tym i po 12 godzinach na etapie „Przyjęta przez przewoźnika” lub dwóch dniach bez skanu — co godzinę, a po siedmiu dniach na etapie „Zarejestrowana” — co 6 godzin. W dniu dostawy po kilku godzinach bez nowości Peek sprawdza rzadziej. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Powiadomienia do wyboru: „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. Peek nie skontaktuje się z J&T ani sklepem i nie zmieni adresu.
 
 ## Najczęstsze pytania o śledzenie J&T Express Australia
 

@@ -3,7 +3,7 @@ title: Seguimiento CDEK (СДЭК): números y estados en español
 description: Sigue un paquete de CDEK (СДЭК): cómo es su número de pedido, significado en español de sus estados en ruso, entrega por mensajero o punto de recogida.
 slug: seguimiento-cdek
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 CDEK (СДЭК, escrito a veces SDEK) es una empresa de mensajería incluida en el catálogo de Peek para Rusia, Kazajistán, Bielorrusia y Serbia. Entrega paquetes a domicilio mediante mensajero, o en puntos de recogida y taquillas. El vendedor o remitente te facilita el número: pégalo en el recuadro de arriba. El rastreador propio de CDEK está en my.cdek.ru. CDEK escribe sus pasos en ruso y la tabla siguiente los traduce al español.
@@ -87,7 +87,7 @@ En una compra online, contacta primero con la tienda.
 - **Otra forma (incluidos 10 dígitos).** Pulsa «Cambiar» y busca CDEK (escribir СДЭК o SDEK también sirve).
 - **Un enlace.** Pega un enlace de pedido my.cdek.ru (`/lkfl/order/...`) para seguirlo directamente con CDEK.
 
-En un paquete ya guardado usa «Cambiar transportista». Sin transportista asignado muestra «Todavía no hay historial de seguimiento»; bajo CDEK muestra «Esperando a CDEK» hasta que CDEK conozca el número y, si CDEK sigue sin conocerlo dos días después, te pide que lo revises, elijas otro transportista o elimines el paquete.
+En un paquete ya guardado usa «Cambiar transportista». Sin transportista asignado muestra «Todavía no hay historial de seguimiento»; bajo CDEK muestra «Esperando a CDEK» hasta que CDEK conozca el número y, si CDEK sigue sin conocerlo dos días después, Peek lo indica y añade que un paquete del extranjero puede tardar días en aparecer.
 
 **Qué muestra Peek.** Peek lee el seguimiento público de CDEK solo con el número, sin cuenta ni confirmación telefónica: verás el estado, cada paso en ruso, la ciudad y las horas exactas (en UTC convertidas a tu zona horaria, con «Horas en tu zona horaria:» al final del historial). Las respuestas anónimas ocultan el código de recogida reservado a cuentas iniciadas. Peek muestra la dirección del punto de recogida y el último día de almacenamiento mientras el paquete espera allí, y el día de entrega que prevé CDEK mientras está en camino; omite la dirección del remitente, el teléfono y los horarios del punto, los pagos, el peso y las dimensiones. El enlace «Abrir la web de CDEK» abre el pedido en my.cdek.ru.
 
@@ -99,7 +99,7 @@ En un paquete ya guardado usa «Cambiar transportista». Sin transportista asign
 
 **Paquetes entregados a CDEK.** Qwintry traspasa algunos envíos a CDEK: cuando nombra a CDEK con su número, aparece «Entrega con CDEK» (o «Anunciado a CDEK, aún no recibido» antes del primer escaneo de CDEK) y pasa a seguirlo allí en cuanto CDEK publique un paso igual o más reciente. DobroPost muestra los pasos de CDEK en su propio seguimiento (`DBRPST`). Para un código postal extranjero bajo CDEK, Peek también puede preguntar al correo del país desde el que consultas, como Belpost desde Bielorrusia o Correos desde España (no desde Rusia ni Kazajistán).
 
-**Comprobaciones y avisos.** Mientras tengas el envío abierto en pantalla — o el día de entrega con notificaciones activadas — Peek consulta directamente a CDEK hasta cada 10 minutos, o hasta cada 2 minutos desde las 6:00, hora de Moscú, el día en que CDEK lo escanea en reparto, mientras el seguimiento de CDEK responda (solo a través de servicios de seguimiento, cada hora, cada 3 horas tras un día sin novedades y hasta cada 15 minutos ese día); fuera de esos casos, y tras dos días sin novedades (12 horas si sigue en «Etiqueta creada» o «Admitido por el transportista»), comprueba cada hora, y cada 6 horas tras siete días sin novedades en «Etiqueta creada». Cuando las notificaciones del paquete están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto. Elige «Cada escaneo», «Pasos importantes» (recomendado para puntos de recogida, pues «Solo la entrega» no avisa cuando está listo para recoger) o «Solo la entrega». Peek no puede contactar con CDEK ni con la tienda por ti.
+**Comprobaciones y avisos.** Mientras tengas el envío abierto en pantalla — o el día de entrega con notificaciones activadas — Peek consulta directamente a CDEK hasta cada 10 minutos, o hasta cada 2 minutos desde las 6:00, hora de Moscú, el día en que CDEK lo escanea en reparto, mientras el seguimiento de CDEK responda (solo a través de servicios de seguimiento, cada hora, cada 3 horas tras un día sin novedades y hasta cada 15 minutos ese día); fuera de esos casos, y tras dos días sin novedades (12 horas si sigue en «Etiqueta creada» o «Admitido por el transportista»), comprueba cada hora, y cada 6 horas tras siete días sin novedades en «Etiqueta creada». El día de entrega, tras unas horas sin novedades, Peek comprueba con menos frecuencia. Cuando las notificaciones del paquete están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto. Elige «Cada escaneo», «Pasos importantes» (recomendado para puntos de recogida, pues «Solo la entrega» no avisa cuando está listo para recoger) o «Solo la entrega». Peek no puede contactar con CDEK ni con la tienda por ti.
 
 ## Preguntas sobre CDEK
 

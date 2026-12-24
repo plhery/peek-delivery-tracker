@@ -3,7 +3,7 @@ title: Seguimiento Yilong Logistics: códigos YIL…WL y estados
 description: Sigue un paquete de Yilong Logistics (一龙物流) desde China: formato YIL…WL, significado de cada escaneo desde el almacén hasta la entrega y quién reparte.
 slug: seguimiento-yilong-logistics
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Yilong Logistics (一龙物流) es un transitario ubicado en Putian, en la provincia china de Fujian, cuyas cartas de porte empiezan por `YIL` y acaban en `WL`. Escribe la tuya en la casilla 包裹追踪 (seguimiento de paquetes) de yxhlexpress.com o en el recuadro de arriba. El historial de Yilong abarca desde su almacén hasta la aerolínea y puede continuar tras la aduana de tu país con los propios pasos de la empresa que entrega.
@@ -53,7 +53,7 @@ El registro de Yilong no incluye nombre de empresa repartidora ni segundo códig
 
 **Solo la línea en chino.** El vendedor creó el envío, pero Yilong aún no ha recibido el paquete. Si pasan varios días sin escaneo en almacén, confirma con el vendedor que realmente lo entregó.
 
-**Sin resultados.** Cuando el rastreador de Yilong no conoce un número, devuelve solo ese número bajo 参考号 (referencia). Peek muestra entonces «Esperando a Yilong Logistics» y, si Yilong sigue sin conocer el número dos días después, te pide que lo revises, elijas otro transportista o elimines el paquete. Compáralo por tu cuenta carácter por carácter con el mensaje del vendedor.
+**Sin resultados.** Cuando el rastreador de Yilong no conoce un número, devuelve solo ese número bajo 参考号 (referencia). Peek muestra entonces «Esperando a Yilong Logistics» y, si Yilong sigue sin conocer el número dos días después, lo indica y añade que un paquete del extranjero puede tardar días en aparecer. Compara el número por tu cuenta carácter por carácter con el mensaje del vendedor.
 
 **Perdido, dañado o devuelto.** La web de Yilong no tiene formulario de reclamación ni condiciones. Como el cliente de Yilong es el vendedor, es él quien debe gestionar reenvío o reembolso; si no responde, abre una disputa en el marketplace. Consulta [paquetes perdidos](guide:lost-parcel) y [devuelto al remitente](guide:returned-to-sender).
 

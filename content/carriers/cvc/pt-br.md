@@ -3,7 +3,7 @@ title: Rastreio CVC (Си Ви Си): acompanhe encomendas na Bulgária
 description: Rastreie encomendas CVC (Си Ви Си, e-CVC) na Bulgária no Peek: como informar o código, escolher a CVC, entender os status em búlgaro e agir se parar.
 slug: cvc-tracking
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 A CVC é uma transportadora da Bulgária. O catálogo do Peek também a conhece como Си Ви Си, Си Ви Си ЕООД e e-CVC. Para rastrear uma encomenda da CVC, cole um link do rastreador da CVC na caixa acima, ou cole o código e escolha CVC como transportadora: o Peek não consegue identificar um código da CVC apenas pelo formato. O código vem da loja ou de quem enviou o pacote. O rastreador próprio da CVC fica em my.e-cvc.bg/track, em búlgaro: pede o número da guia (*waybill*) e traz apenas um botão, "Провери" (Consultar).
@@ -45,7 +45,7 @@ Os sites próprios da CVC não publicam prazos, número de tentativas, agências
 
 ## Encomenda CVC sem atualização, perdida ou devolvida
 
-**Nada ainda.** O rastreador da CVC pode ainda não conhecer o número. O Peek mostra "Aguardando CVC" e continua tentando. Se após dois dias da primeira resposta negativa a CVC ainda não reconhecer o código, o Peek pede para conferir o número, trocar de transportadora ou excluir a encomenda. Confira os dígitos no e-mail da loja. Se nada aparecer depois de alguns dias, abra o rastreador da própria CVC com "Abrir o site de CVC" na página do pacote e pergunte à loja se o envio foi realmente feito.
+**Nada ainda.** O rastreador da CVC pode ainda não conhecer o número. O Peek mostra "Aguardando CVC" e continua tentando. Se após dois dias da primeira resposta negativa a CVC ainda não reconhecer o código, o Peek avisa e acrescenta que uma encomenda do exterior pode levar dias para aparecer. Confira os dígitos no e-mail da loja. Se nada aparecer depois de alguns dias, abra o rastreador da própria CVC com "Abrir o site de CVC" na página do pacote e pergunte à loja se o envio foi realmente feito.
 
 **Sem novidades há dias.** Após quatro dias sem nova atualização, uma encomenda ainda em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito" recebe o aviso com a data do último registro: "Sem atualizações desde seg 12 out". Veja [por que o rastreio para de atualizar](guide:tracking-not-updating).
 

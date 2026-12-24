@@ -3,7 +3,7 @@ title: Suivi J&T Express UK : numéros JTUK et statuts
 description: Suivre un colis J&T Express UK : format du numéro JTUK, signification des statuts de suivi, droits au Royaume-Uni et que faire en cas de retard ou de perte.
 slug: suivi-jt-express-uk
 published: 2026-11-21
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 J&T Express UK livre des colis au Royaume-Uni. Si une boutique a expédié ta commande avec J&T, le numéro de suivi commence par `JTUK` : colle-le dans le champ ci-dessus ou consulte-le sur le suivi de J&T à l'adresse www.jtexpress.uk/tracking. Le numéro figure dans l'e-mail d'expédition ou sur la page de commande de la boutique. En cas de problème avec une commande, commence par la boutique ; le service client de J&T Express UK répond au +44 (0)333 888 0016 ou à support@jtexpress.uk.
@@ -101,7 +101,7 @@ Le livreur n'a pas pu livrer parce qu'une information manquait ou ne corresponda
 
 ### Pourquoi mon numéro de suivi J&T est-il introuvable ?
 
-Vérifie qu'il commence par `JTUK` suivi de 12 chiffres : les numéros des autres réseaux J&T, comme `JTDE` en Allemagne, ne relèvent pas du réseau britannique. Si le numéro est correct, J&T n'a peut-être pas encore le colis et Peek affiche « En attente de J&T Express UK ». Si J&T ne le connaît toujours pas au bout de deux jours et qu'aucune autre source n'a répondu, Peek te propose de le vérifier, de choisir un autre transporteur ou de supprimer le colis. Après plusieurs jours sans trace, demande à la boutique.
+Vérifie qu'il commence par `JTUK` suivi de 12 chiffres : les numéros des autres réseaux J&T, comme `JTDE` en Allemagne, ne relèvent pas du réseau britannique. Si le numéro est correct, J&T n'a peut-être pas encore le colis et Peek affiche « En attente de J&T Express UK ». Si J&T ne le connaît toujours pas au bout de deux jours et qu'aucune autre source n'a répondu, Peek te demande de le vérifier. Après plusieurs jours sans trace, demande à la boutique.
 
 ### Comment contacter J&T Express UK ?
 

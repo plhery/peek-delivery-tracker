@@ -3,7 +3,7 @@ title: 匈牙利 Foxpost 物流查询：单号、状态、快递柜与客服
 description: 查询匈牙利 Foxpost 包裹：CLFOX 与 66639 单号来源、匈语状态中文对照、快递柜 5 天保管期、Z-Pont 取件及客服联系。
 slug: foxpost-tracking
 published: 2026-11-26
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Foxpost 是匈牙利的包裹快递服务商，负责在匈牙利全境将包裹派送至其智能快递柜和收件人地址；自 2026 年 1 月起已合并整合 Packeta Hungary。你可以在 [foxpost.hu](https://foxpost.hu/csomagkovetes/) 查件，或直接将单号粘贴到上方输入框。包裹单号位于包裹创建时 Foxpost 发给你的邮件末尾，通常以 `CLFOX` 开头。
@@ -74,7 +74,7 @@ Foxpost 联系页面公布如下：
 
 ## 使用 Peek 跟踪 Foxpost 包裹
 
-对于 `CLFOX` 单号，[Peek](/) 会直接识别为 Foxpost。对于以 `66639` 开头的上门派送单号（10 至 20 位数字），Peek 会优先查询 Foxpost，同时询问相同长度的其他承运商，一旦 Foxpost 查到该单号便归属 Foxpost；若暂未查到，Peek 会显示“可能是 Foxpost”并继续查询。你也可以点击“更换”手动选择“Foxpost”，或粘贴带 `code=` 的 foxpost.hu 查询链接（`/csomagkovetes/` 或 `/en/parcel-tracking`），无论单号格式如何都会直接按 Foxpost 跟踪。以 `Z` 开头的单号会交给 Packeta。
+对于 `CLFOX` 单号，[Peek](/) 会直接识别为 Foxpost。对于以 `66639` 开头的上门派送单号（10 至 20 位数字），Peek 会优先查询 Foxpost，同时询问相同长度的其他承运商，一旦 Foxpost 查到该单号便归属 Foxpost；若暂未查到，包裹页会询问“你知道是哪家快递公司在运送吗？”，Foxpost 排在第一位，Peek 会继续查询。你也可以点击“更换”手动选择“Foxpost”，或粘贴带 `code=` 的 foxpost.hu 查询链接（`/csomagkovetes/` 或 `/en/parcel-tracking`），无论单号格式如何都会直接按 Foxpost 跟踪。以 `Z` 开头的单号会交给 Packeta。
 
 Peek 展示 Foxpost 自身轨迹，时间按布达佩斯时间解析。部分扫描记录保留匈牙利语。Peek 还能显示寄件人（通常为网店）及包裹前往或存放的快递柜，也可以在状态变化时通知你。Peek 不显示预计送达日期或重量，订单号与付款信息也会被过滤。
 

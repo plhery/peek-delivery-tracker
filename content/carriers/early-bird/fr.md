@@ -3,7 +3,7 @@ title: Suivi Early Bird : statuts, livraison matinale et casiers
 description: Suivre un colis Early Bird en Suède : où trouver le numéro, signification des statuts, livraison de nuit, casiers iBoxen et contact.
 slug: suivi-early-bird
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Early Bird est un transporteur suédois. Ses livreurs apportent les commandes en ligne avec le journal du matin : ton colis arrive donc en général de nuit ou très tôt le matin, devant ta porte ou dans ta boîte aux lettres. Suis-le sur [la page Track & help d'Early Bird](https://earlybird.se/en/track-and-help) (en suédois sur earlybird.se/spara-och-hjalp), via le lien dans le SMS ou l'e-mail d'Early Bird, ou en collant le numéro dans le champ ci-dessus. Le numéro figure dans le message d'Early Bird ou dans les informations de commande du magasin.
@@ -84,7 +84,7 @@ La [page Contact us d'Early Bird](https://earlybird.se/en/contact-us) ne mention
 
 ## Suivre un colis Early Bird avec Peek
 
-- **Un numéro Early Bird à 20 chiffres.** Colle-le dans [Peek](/). Comme les numéros PostNord lui ressemblent, Peek affiche « Vérification des services de suivi… » et interroge Early Bird en premier, avec PostNord et les autres transporteurs compatibles. Si Early Bird le connaît, Peek affiche « Early Bird a ce colis. ». Si aucun transporteur ne le connaît encore, Peek propose Early Bird comme transporteur probable : le colis affiche « Probablement Early Bird » et « En attente du premier scan de Early Bird » pendant que Peek continue de vérifier. Pour l'enregistrer sous Early Bird, appuie sur « Changer » avant le suivi et choisis Early Bird sous « Correspond à ce numéro », ou utilise « Changer de transporteur » plus tard.
+- **Un numéro Early Bird à 20 chiffres.** Colle-le dans [Peek](/). Comme les numéros PostNord lui ressemblent, Peek affiche « Vérification des services de suivi… » et interroge Early Bird en premier, avec PostNord et les autres transporteurs compatibles. Si Early Bird le connaît, Peek affiche « Early Bird a ce colis. ». Si aucun transporteur ne le connaît encore, la page du colis demande « Sais-tu qui le livre ? », avec Early Bird en premier, pendant que Peek continue de vérifier. Pour l'enregistrer sous Early Bird, appuie sur « Changer » avant le suivi et choisis Early Bird sous « Correspond à ce numéro », ou utilise « Changer de transporteur » plus tard.
 - **Un lien de suivi Early Bird.** Un lien earlybird.se vers `spara-och-hjalp`, `en/track-and-help` ou `tracking` avec `id=`, ou un lien track.earlybird.se avec `a=`, identifie Early Bird aussitôt quel que soit le numéro.
 - **Une autre référence.** Colle-la tout de même : Peek suit plus de 5 500 transporteurs. Pour la suivre chez Early Bird, appuie sur « Changer » et recherche Early Bird (ou utilise « Changer de transporteur » ensuite). Pour Early Bird, Peek accepte de 8 à 30 lettres et chiffres, et un numéro de 20 chiffres commençant par `00` exige un chiffre de contrôle valide ; sinon il indique qu'Early Bird « n’émet pas de numéros comme celui-ci ».
 - **Pas encore référencé.** Un colis enregistré sous Early Bird affiche « En attente de Early Bird » jusqu'à ce qu'Early Bird le publie, et Peek continue de vérifier. Si Early Bird signale un numéro erroné, Peek affiche « Numéro de suivi à vérifier ».

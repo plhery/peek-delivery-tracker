@@ -3,7 +3,7 @@ title: Praćenje pošiljki M-ONE (Milšped ONE) — statusi i kontakt
 description: Prati M-ONE (Milšped ONE) pakete u Srbiji: RS brojevi pošiljki, srpski statusi, paketomati, 5 radnih dana čuvanja, reklamacije i kontakt 011 222 8 222.
 slug: pracenje-posiljki-m-one
 published: 2026-11-23
-updated: 2026-11-29
+updated: 2026-12-25
 ---
 
 **M-ONE** (*Milšped ONE*, deo Milšped grupe, osnovan 2020. godine; pravna lica MILŠPED ONE doo i M-ONE e-comm doo u Beogradu) je kurirska služba u Srbiji koja isporučuje pakete za internet prodavnice i firme na svaku adresu u zemlji, preko sopstvene mreže distributivnih centara, paketomata i paket šopova. Pošiljku možeš pratiti u sekciji *TRACK* na `m-one.rs` ili tako što ćeš broj pošiljke nalepiti u polje iznad.
@@ -64,7 +64,7 @@ Peek svrstava statuse u pregledne etape: **Label created** (`Kreiran nalog za pr
 
 Kada je najnoviji sken star četiri dana, a paket je još na „Label created“, „Received by carrier“ ili „In transit“, Peek ga označava danom tog skena, na primer „No tracking update since Mon 12 Oct“. Posle statusa „Label created“ stranica paketa prikazuje i napomenu „Parcels often go quiet on long flights, at customs or over a weekend.“, sa linkom „Get help from M-ONE“ ka M-ONE-ovoj stranici za kontakt. Posle tri nedelje bez novog skena ta napomena glasi „Nothing new for over three weeks. If it still hasn’t arrived, ask the seller.“
 
-Dok je paket otvoren u Peek-u, ili na dan isporuke sa uključenim obaveštenjima, Peek proverava do svakih 10 minuta, a do svaka 2 minuta od 6 ujutru po srpskom vremenu na dan kada paket krene na isporuku, dok M-ONE-ovo praćenje odgovara (samo preko servisa za praćenje na sat vremena, svaka 3 sata posle mirnog dana i do svakih 15 minuta na taj dan). Inače, kao i posle dva dana bez novosti (12 sati dok paket još pokazuje „Label created“ ili „Received by carrier“) Peek proverava svakog sata, a na svakih 6 sati kada paket sedam dana pokazuje „Label created“. Kada su obaveštenja za paket isključena i niko u poslednjih sat vremena nije otvorio Peek ni link paketa, Peek ga proverava na svakih 6 sati, čak i kada je paket na dostavi. Obaveštenja: „Every scan“, „Important steps“ ili „Delivery only“. Peek ne može da preusmeri paket, otvori reklamaciju niti da kontaktira M-ONE ili prodavnicu umesto tebe.
+Dok je paket otvoren u Peek-u, ili na dan isporuke sa uključenim obaveštenjima, Peek proverava do svakih 10 minuta, a do svaka 2 minuta od 6 ujutru po srpskom vremenu na dan kada paket krene na isporuku, dok M-ONE-ovo praćenje odgovara (samo preko servisa za praćenje na sat vremena, svaka 3 sata posle mirnog dana i do svakih 15 minuta na taj dan). Inače, kao i posle dva dana bez novosti (12 sati dok paket još pokazuje „Label created“ ili „Received by carrier“) Peek proverava svakog sata, a na svakih 6 sati kada paket sedam dana pokazuje „Label created“. Na dan dostave Peek posle nekoliko sati bez novosti proverava ređe. Kada su obaveštenja za paket isključena i niko u poslednjih sat vremena nije otvorio Peek ni link paketa, Peek ga proverava na svakih 6 sati, čak i kada je paket na dostavi. Obaveštenja: „Every scan“, „Important steps“ ili „Delivery only“. Peek ne može da preusmeri paket, otvori reklamaciju niti da kontaktira M-ONE ili prodavnicu umesto tebe.
 
 ## Kontakt i korisnička podrška M-ONE
 

@@ -3,7 +3,7 @@ title: J&T Express Australia izsekošana: JTAU numuri un statusi
 description: Seko J&T Express Australia pakai: kā izskatās JTAU numurs, ko nozīmē katrs statuss un ko darīt, ja paka kavējas, pazudusi vai nav piegādāta.
 slug: jt-express-australia-sutijuma-sekosana
 published: 2026-12-04
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 J&T Express Australia (J&T Express Australia Pty Ltd, Villawood NSW) ir J&T Express Austrālijas atzars — sūtījumu grupas, kas pārvalda J&T Dienvidaustrumāzijā un Ķīnā. Tā piegādā pakas Austrālijā e-komercijas platformām, zīmoliem un mazumtirgotājiem, tostarp pasūtījumus no ārvalstīm pēc muitošanas. Ja veikals nosūtīja tavu pasūtījumu ar J&T, izsekošanas numurs sākas ar `JTAU`: ielīmē to augstāk esošajā laukā vai pārbaudi [pašas J&T izsekošanā](https://www.jtexpress.au/tracking). Numurs ir veikalam, kas nosūtīja pasūtījumu — tā nosūtīšanas e-pastā vai tavā pasūtījuma lapā.
@@ -102,7 +102,7 @@ Peek rāda statusu, katru skenējumu precīzā laikā un piegādes laiku. J&T ka
 
 Kamēr J&T nenoskenē paku, Peek turpina vaicāt un rāda "Waiting for J&T Express Australia" (vai lūgumu pārbaudīt numuru, ja pēc divām dienām J&T to joprojām nepazīst). Kad J&T izsekošana nav sasniedzama vai nepazīst numuru, Peek vaicā izsekošanas servisiem un parāda viņu vēsturi viņu vārdiem.
 
-Kamēr paka ir atvērta vai piegādes dienā ar ieslēgtiem paziņojumiem, Peek pārbauda līdz ik pēc 10 minūtēm un ik pēc 2 minūtēm no plkst. 6:00 pēc vietējā laika dienā, kad J&T to noskenē kā nodotu piegādei, kamēr J&T atbild (tikai caur izsekošanas servisiem: reizi stundā, ik pēc 3 stundām pēc klusas dienas, līdz ik pēc 15 minūtēm tajā dienā); citādi reizi stundā. Pēc divām klusām dienām (pēc 12 stundām statusā "Received by carrier") reizi stundā, un ik pēc 6 stundām pēc septiņām dienām statusā "Label created". Kad pakas paziņojumi ir izslēgti un pēdējās stundas laikā neviens nav atvēris Peek vai pakas saiti, Peek to pārbauda ik pēc 6 stundām, arī tad, kad paka jau ir nodota piegādei. Brīdinājumi: "Every scan", "Important steps" vai "Delivery only". Peek nevar sazināties ar J&T vai veikalu, mainīt adresi vai pārplānot piegādi.
+Kamēr paka ir atvērta vai piegādes dienā ar ieslēgtiem paziņojumiem, Peek pārbauda līdz ik pēc 10 minūtēm un ik pēc 2 minūtēm no plkst. 6:00 pēc vietējā laika dienā, kad J&T to noskenē kā nodotu piegādei, kamēr J&T atbild (tikai caur izsekošanas servisiem: reizi stundā, ik pēc 3 stundām pēc klusas dienas, līdz ik pēc 15 minūtēm tajā dienā); citādi reizi stundā. Piegādes dienā Peek pēc dažām stundām bez jaunumiem pārbauda retāk. Pēc divām klusām dienām (pēc 12 stundām statusā "Received by carrier") reizi stundā, un ik pēc 6 stundām pēc septiņām dienām statusā "Label created". Kad pakas paziņojumi ir izslēgti un pēdējās stundas laikā neviens nav atvēris Peek vai pakas saiti, Peek to pārbauda ik pēc 6 stundām, arī tad, kad paka jau ir nodota piegādei. Brīdinājumi: "Every scan", "Important steps" vai "Delivery only". Peek nevar sazināties ar J&T vai veikalu, mainīt adresi vai pārplānot piegādi.
 
 ## Jautājumi par J&T Express Australia izsekošanu
 
@@ -116,7 +116,7 @@ Muitošana ir pabeigta. Paka ieradās no ārvalstīm, izgāja muitu, un J&T to p
 
 ### Kāpēc mans J&T izsekošanas numurs netiek atrasts?
 
-Pārbaudi, vai tas sākas ar `JTAU` un tam seko 12 cipari: citu J&T tīklu numuri, piemēram, `JTUK` Apvienotajā Karalistē, nav Austrālijas. Ja numurs ir pareizs, J&T, iespējams, vēl nav saņēmis paku: tā izsekošana rāda `No tracking records yet`, un Peek rāda "Waiting for J&T Express Australia". Ja pēc divām dienām J&T joprojām nepazīst numuru un nekas cits par to nav atbildējis, Peek lūdz to pārbaudīt, izvēlēties citu pārvadātāju vai izdzēst paku. Ja J&T nav ierakstu arī pēc vairākām dienām, jautā veikalam.
+Pārbaudi, vai tas sākas ar `JTAU` un tam seko 12 cipari: citu J&T tīklu numuri, piemēram, `JTUK` Apvienotajā Karalistē, nav Austrālijas. Ja numurs ir pareizs, J&T, iespējams, vēl nav saņēmis paku: tā izsekošana rāda `No tracking records yet`, un Peek rāda "Waiting for J&T Express Australia". Ja pēc divām dienām J&T joprojām nepazīst numuru un nekas cits par to nav atbildējis, Peek par to informē un piebilst, ka paka no ārvalstīm var parādīties tikai pēc vairākām dienām. Ja J&T ierakstu nav arī tad, jautā veikalam.
 
 ### Kā sazināties ar J&T Express Australia?
 

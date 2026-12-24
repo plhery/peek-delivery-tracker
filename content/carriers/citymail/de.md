@@ -3,7 +3,7 @@ title: CityMail Sendungsverfolgung: Nummern & Status Schweden
 description: CityMail-Paket in Schweden verfolgen: BCM-Nummer, schwedische Status erklärt, Lieferzeiten, Paketshops, Paketstationen und Kontakt.
 slug: citymail-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 CityMail ist ein schwedisches Unternehmen, das Pakete und Briefe zustellt. Es startete 1991 und zählt 1.200 Beschäftigte, 104 örtliche Büros und vier Terminals. Online-Shops verschicken Pakete über CityMail, und Unternehmen versenden Briefe, Werbung und Zeitschriften. Du verfolgst ein Paket auf der [Tracking-Seite von CityMail](https://www.citymail.se/spara-paket/) (*Spåra paket*), über den Link in der SMS von CityMail oder indem du die Nummer oben einfügst. Die Nummer steht in der SMS oder E-Mail, die CityMail dir geschickt hat.
@@ -77,7 +77,7 @@ Peek kann weder CityMail noch den Shop für dich kontaktieren. Laut citymail.se:
 - **Eine `BCM`-Nummer.** Füge sie in [Peek](/) ein: Peek nennt CityMail sofort unter „Erkannter Paketdienst“. Leerzeichen, Bindestriche und Kleinschreibung stören nicht.
 - **Ein Link zum CityMail-Tracking.** Ein Link auf `tracking.citymail.se` mit `?search=` und deiner Referenz erkennt CityMail ebenfalls sofort, unabhängig von der Referenz.
 - **Eine andere Referenz.** An diesem Muster erkennt Peek CityMail nicht und fragt CityMail nicht von selbst. Füge sie trotzdem ein: Peek folgt mehr als 5.500 Paketdiensten. Tippe dann auf „Ändern“ und wähle CityMail – auch wenn Peek gerade „Tracking-Dienste werden geprüft…“ anzeigt oder einen anderen Dienst genannt hat. Bei einem bereits hinzugefügten Paket nutze „Paketdienst ändern“. Für CityMail nimmt Peek 8 bis 35 Buchstaben und Ziffern mit mindestens einer Ziffer an; bei allem anderen zeigt es: CityMail „vergibt keine Nummern wie diese“.
-- **Noch nicht gelistet.** Bis CityMail die Referenz kennt, zeigt das Paket „Warten auf CityMail“, und Peek fragt weiter nach. Nach zwei Tagen bittet Peek dich, die Nummer zu prüfen, einen anderen Paketdienst zu wählen oder das Paket zu löschen.
+- **Noch nicht gelistet.** Bis CityMail die Referenz kennt, zeigt das Paket „Warten auf CityMail“, und Peek fragt weiter nach. Kennt CityMail sie nach zwei Tagen noch nicht, weist Peek darauf hin und ergänzt, dass es bei einem Paket aus dem Ausland Tage dauern kann, bis es auftaucht.
 
 **Was Peek zeigt.** Den Status und jeden Scan mit Zeit und Ort im schwedischen Wortlaut von CityMail. Da CityMail keine Zeitzone nennt, liest Peek die Zeiten als schwedische Zeit. Buchung und Ankündigung erscheinen als „Etikett erstellt“. Terminal und Weg zum Paketshop erscheinen als „Unterwegs“: kein CityMail-Text in Peek bedeutet „In Zustellung“. `Paketet har levererats till ombud` erscheint als „Abholbereit“ mit dem Namen des Paketshops, Zustellungen als „Zugestellt“, die gescheiterte Zustellung als „Zustellversuch“ mit dem CityMail-Text unter „Das sagt CityMail“, und die Rücksendung als „Zurückgeschickt“.
 

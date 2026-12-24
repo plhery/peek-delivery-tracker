@@ -3,7 +3,7 @@ title: Śledzenie Morning Global: numery BR…MG, statusy i kontakt
 description: Śledź przesyłkę Morning Global z Hongkongu lub Chin kontynentalnych: format BR…MG, znaczenie angielskich statusów, odprawa celna UE i kontakt.
 slug: sledzenie-morning-global
 published: 2026-11-21
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Morning Global (MG), założone w 1987 roku, to międzynarodowe ramię hongkońskiej grupy kurierskiej Morning Express Group. Wysyła paczki za granicę dla sklepów internetowych i platform zakupowych, ma biura w Hongkongu oraz w całych Chinach kontynentalnych, a doręczenie końcowe powierza zazwyczaj partnerowi w twoim kraju. Sprawdź numer przekazany przez sklep na angielskiej [stronie Trace & Track Morning Global](https://www.morninglobal.com/trace-track/) albo wklej go w polu powyżej.
@@ -63,7 +63,7 @@ Wraz ze statusem `Handed Over for Delivery` Morning Global przekazuje przesyłk�
 
 Klientami Morning Global są sklepy zlecające wysyłkę — w razie opóźnienia, zaginięcia, uszkodzenia lub zwrotu pisz najpierw do sprzedawcy albo na platformę zakupową.
 
-**Jeszcze nie znaleziono.** Gdy przewoźnik nie jest jeszcze ustalony, ale numer ma postać `BR…MG` (bez pocztowej cyfry kontrolnej), Peek pokazuje „Prawdopodobnie Morning Global” i „Oczekiwanie na pierwszy skan przewoźnika Morning Global”; jeśli numer przechodzi także pocztową cyfrę kontrolną (`BR482910576MG`), Peek odpytuje Morning Global i [Chronopost](carrier:chronopost), wskazując tego, który zna przesyłkę. Dla paczki przypisanej do Morning Global widać „Oczekiwanie na przewoźnika Morning Global”. Gdy po tygodniu nadal brak wpisów, sprawdź numer ze sklepem.
+**Jeszcze nie znaleziono.** Gdy przewoźnik nie jest jeszcze ustalony, ale numer ma postać `BR…MG` (bez pocztowej cyfry kontrolnej), strona paczki pyta „Wiesz, kto dostarcza przesyłkę?”, z Morning Global na pierwszym miejscu; jeśli numer przechodzi także pocztową cyfrę kontrolną (`BR482910576MG`), Peek odpytuje Morning Global i [Chronopost](carrier:chronopost), wskazując tego, który zna przesyłkę. Dla paczki przypisanej do Morning Global widać „Oczekiwanie na przewoźnika Morning Global”. Gdy po tygodniu nadal brak wpisów, sprawdź numer ze sklepem.
 
 **Zatrzymana na `Order Created` lub brak skanów.** `Order Created` oznacza, że sprzedawca nie przekazał jeszcze paczki. W drodze po czterech dniach bez nowego wpisu Peek pokazuje dzień ostatniego wpisu („Brak aktualizacji od pon 12 paź”); po `Handed Over for Delivery` poproś o numer lokalnego doręczyciela ([dlaczego śledzenie się nie aktualizuje](guide:tracking-not-updating)).
 

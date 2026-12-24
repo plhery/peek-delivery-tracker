@@ -3,7 +3,7 @@ title: Rastreamento GLS US (GSO): códigos, status e entrega
 description: Rastreie uma encomenda GLS US (também listada como GSO): código SH, significado dos status, dias e horários de entrega, assinatura, tentativas e contatos.
 slug: gls-us-tracking
 published: 2026-11-27
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 A GLS US (General Logistics Systems US, Inc.) é a empresa de encomendas do Grupo GLS nos Estados Unidos, com entregas por todo o oeste americano. O catálogo do Peek também a conhece como GLS USA, GLS United States, General Logistics Systems US, GSO e Golden State Overnight — empresa comprada pela GLS em 2016. Para rastrear uma encomenda da GLS US, cole o código na caixa acima ou consulte na [página de rastreamento da GLS nos EUA](https://gls-group.com/US/en/send-and-receive/track-a-parcel/).
@@ -57,7 +57,7 @@ Se nada aparecer depois de `LABEL CREATED` por um dia ou mais, o Peek mostra "O 
 
 ## Encomenda GLS US não encontrada, parada, extraviada ou devolvida
 
-**Não encontrada.** O rastreador da GLS US indica quando desconhece um código. O Peek então mostra "Aguardando a primeira movimentação de GLS US" para um código SH detectado por ele, ou "Aguardando GLS US" se você mesmo escolheu GLS US, e segue tentando. Etiquetas recém-criadas costumam levar um tempo para aparecer. Se após dois dias um código SH deixado ao Peek continuar sem resposta, o Peek avisa: "Aguardando a primeira atualização da transportadora". Se você mesmo escolheu GLS US e, dois dias depois, ela ainda não reconhece o código e nenhum outro serviço o encontra, o Peek avisa e acrescenta que uma encomenda do exterior pode levar dias para aparecer. Em uma conta Peek, o código só volta a ser verificado 3 e 7 dias depois de adicionado, e deixa de ser verificado após 14 dias, a menos que a encomenda seja atualizada manualmente ou o link dela seja aberto. Confira o número no e-mail da loja e confirme se já foi despachado.
+**Não encontrada.** O rastreador da GLS US indica quando desconhece um código. Para um código SH detectado pelo Peek, a página da encomenda então pergunta "Você sabe quem entrega?", com a GLS US em primeiro lugar; se você mesmo escolheu GLS US, o Peek mostra "Aguardando GLS US". Nos dois casos, segue tentando. Etiquetas recém-criadas costumam levar um tempo para aparecer. Se após dois dias um código SH deixado ao Peek continuar sem resposta, o Peek avisa: "Aguardando a primeira atualização da transportadora". Se você mesmo escolheu GLS US e, dois dias depois, ela ainda não reconhece o código e nenhum outro serviço o encontra, o Peek avisa e acrescenta que uma encomenda do exterior pode levar dias para aparecer. Em uma conta Peek, o código só volta a ser verificado 3 e 7 dias depois de adicionado, e deixa de ser verificado após 14 dias, a menos que a encomenda seja atualizada manualmente ou o link dela seja aberto. Confira o número no e-mail da loja e confirme se já foi despachado.
 
 **Sem novidades por dias.** Após quatro dias sem nova leitura em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito", o Peek destaca o dia da última leitura ("Sem atualizações desde …"), observa que encomendas costumam ficar quietas no fim de semana, continua consultando a GLS US e exibe o link "Pedir ajuda a GLS US". Após três semanas sem novidade, mostra em vez disso "Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, fale com o vendedor." Veja [por que o rastreamento para de atualizar](guide:tracking-not-updating), em inglês.
 
@@ -79,7 +79,7 @@ Conforme a [página de suporte ao cliente da GLS US](https://gls-group.com/US/en
 
 ## Como rastrear GLS US no Peek
 
-**Código SH.** Cole-o na caixa acima. Enquanto o Peek consulta a GLS US, a linha da transportadora exibe "Consultando serviços de rastreamento…". Quando a GLS US reconhece o código, a linha exibe GLS US com "está com esta encomenda", e o Peek registra a encomenda nela. Quando ainda não aparece, mostra "ainda não encontrada · o Peek continua verificando": adicione assim mesmo, e ele aparecerá como "Provavelmente GLS US" até a primeira leitura.
+**Código SH.** Cole-o na caixa acima. Enquanto o Peek consulta a GLS US, a linha da transportadora exibe "Consultando serviços de rastreamento…". Quando a GLS US reconhece o código, a linha exibe GLS US com "está com esta encomenda", e o Peek registra a encomenda nela. Quando ainda não aparece, mostra "ainda não encontrada · o Peek continua verificando": adicione assim mesmo. Até a GLS US reconhecer o código, a página da encomenda pergunta "Você sabe quem entrega?", com a GLS US em primeiro lugar.
 
 **Outro formato.** Cole mesmo assim: o Peek acompanha mais de 5.500 transportadoras. Em seguida, escolha GLS US você mesmo:
 
@@ -112,9 +112,9 @@ O formato reconhecido pelo Peek é `SH` seguido de 18 dígitos, como `SH60518270
 
 `ARRIVAL SCAN - DELIVERY SCHED FOR 07/15/2026` significa que a GLS US registrou a chegada da encomenda e agendou a entrega para a data no final (no formato mês/dia/ano). No Peek, isso aparece como "Em trânsito".
 
-### Por que o Peek diz "Aguardando a primeira movimentação de GLS US"?
+### Por que o Peek me pergunta quem entrega a encomenda?
 
-Seu código tem o formato da GLS US e o Peek já consultou o sistema dela, mas o envio ainda não consta lá. Isso é comum em etiquetas novas e o Peek segue verificando. Se continuar ausente após uma semana, o Peek avisa e sugere confirmar o número com o remetente ou escolher outra transportadora.
+Seu código tem o formato da GLS US e o Peek já consultou o sistema dela, mas o envio ainda não consta lá. Isso é comum em etiquetas novas e o Peek segue verificando. Se você sabe que é a GLS US, escolha-a. Se continuar ausente após uma semana, o Peek avisa e sugere confirmar o número com o remetente.
 
 ### A GLS US é a mesma GLS da Europa?
 

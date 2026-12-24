@@ -3,7 +3,7 @@ title: Seguimiento Early Bird: estados, entregas y taquillas
 description: Sigue un paquete de Early Bird en Suecia: dónde está el número, qué significa cada estado, reparto nocturno, taquillas iBoxen y contacto.
 slug: seguimiento-early-bird
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Early Bird es una empresa sueca de paquetería. Sus repartidores llevan los pedidos online junto con el periódico de la mañana, de modo que el paquete suele llegar de noche o a primera hora, a tu puerta o a tu buzón. Síguelo en [la página Track & help de Early Bird](https://earlybird.se/en/track-and-help) (en sueco en earlybird.se/spara-och-hjalp), con el enlace del SMS o correo de Early Bird, o pegando el número en el recuadro superior. El número aparece en el mensaje de Early Bird o en los datos del pedido de la tienda.
@@ -84,7 +84,7 @@ La [página Contact us de Early Bird](https://earlybird.se/en/contact-us) no pub
 
 ## Seguir un paquete de Early Bird con Peek
 
-- **Un número de Early Bird de 20 dígitos.** Pégalo en [Peek](/). Como los números de PostNord se parecen, Peek muestra «Comprobando servicios de seguimiento…» y pregunta primero a Early Bird, junto con PostNord y otros transportistas compatibles. Si Early Bird lo conoce, muestra «Early Bird tiene este paquete.». Si aún no lo conoce ninguno, señala a Early Bird como probable: aparece «Probablemente Early Bird» y «Esperando el primer escaneo de Early Bird» mientras sigue preguntando. Para fijarlo bajo Early Bird, pulsa «Cambiar» antes de seguirlo y elige Early Bird en «Encaja con este número», o usa «Cambiar transportista» después.
+- **Un número de Early Bird de 20 dígitos.** Pégalo en [Peek](/). Como los números de PostNord se parecen, Peek muestra «Comprobando servicios de seguimiento…» y pregunta primero a Early Bird, junto con PostNord y otros transportistas compatibles. Si Early Bird lo conoce, muestra «Early Bird tiene este paquete.». Si aún no lo conoce ninguno, la página del paquete pregunta «¿Sabes quién lo entrega?», con Early Bird en primer lugar, y Peek sigue comprobando. Para fijarlo bajo Early Bird, pulsa «Cambiar» antes de seguirlo y elige Early Bird en «Encaja con este número», o usa «Cambiar transportista» después.
 - **Un enlace de seguimiento de Early Bird.** Un enlace de earlybird.se a `spara-och-hjalp`, `en/track-and-help` o `tracking` con `id=`, o de track.earlybird.se con `a=`, identifica Early Bird al instante sea cual sea el número.
 - **Otra referencia.** Pégala igualmente: Peek sigue más de 5500 transportistas. Para seguirla en Early Bird, pulsa «Cambiar» y busca Early Bird (o usa «Cambiar transportista» luego). Para Early Bird, Peek acepta de 8 a 30 letras y dígitos, y un número de 20 dígitos empezado por `00` necesita dígito de control válido; de lo contrario avisa que Early Bird «no emite números como este».
 - **Aún sin registrar.** Un envío bajo Early Bird muestra «Esperando a Early Bird» hasta que aparezca, y Peek sigue consultando. Si Early Bird indica que el número es erróneo, Peek muestra «Revisa el número de seguimiento».

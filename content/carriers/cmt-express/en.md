@@ -3,7 +3,7 @@ title: CMT Express tracking: CMT codes, Shenzhen hub & contacts
 description: Track a CMT Express (诚贸通) cross-border parcel from China: 15-character CMT codes, Shenzhen hub scans, local carrier handoffs and contacts.
 slug: cmt-express-tracking
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 CMT Express (*Shenzhen Chengmaotong Supply Chain Co., Ltd.*, Chinese *深圳诚贸通供应链有限公司*) is a Shenzhen-based international logistics and supply-chain forwarder handling air, ocean and land freight forwarding, international express, Guangzhou small-parcel lines, customs brokerage and fulfilment to destinations worldwide, with express products through DHL, UPS, FedEx, TNT and USPS. You can look up a shipment on [CMT Express's English tracking portal](https://tms.cmtexpress.com.cn/en/trackIndex.htm) or [cmtexpress.com.cn/en/](https://www.cmtexpress.com.cn/en/), or paste your code into the box above.
@@ -56,7 +56,7 @@ As read on 18 December 2026, CMT Express publishes these details on [cmtexpress.
 
 ## Track a CMT Express parcel with Peek
 
-[Peek](/) checks CMT Express automatically as the sole candidate when you enter a 15-character `CMT` + 12-digit waybill (`CMT482917364058`, digits invented): while checking, Peek shows "Checking tracking services…", and when CMT's tracker confirms it, Peek shows "CMT Express has this parcel." While CMT Express doesn't list the number yet, Peek shows "Probably CMT Express" and "Waiting for CMT Express’s first scan", keeps its regular pace for 30 days on a parcel in a Peek account, and after a week the parcel's page says "CMT Express still doesn’t list it after a week. Check the number with the sender, or choose another carrier." Typing another 6- to 40-character number in the box on this page also asks CMT Express first when the number doesn't belong to another carrier by its shape. Tracking links from tms.cmtexpress.com.cn that carry the number go straight to CMT Express ("Detected carrier").
+[Peek](/) checks CMT Express automatically as the sole candidate when you enter a 15-character `CMT` + 12-digit waybill (`CMT482917364058`, digits invented): while checking, Peek shows "Checking tracking services…", and when CMT's tracker confirms it, Peek shows "CMT Express has this parcel." While CMT Express doesn't list the number yet, the parcel's page asks "Do you know who delivers it?", with CMT Express first. Peek keeps its regular pace for 30 days on a parcel in a Peek account, and after a week the page adds "Still not found after a week: check the number with the sender." Typing another 6- to 40-character number in the box on this page also asks CMT Express first when the number doesn't belong to another carrier by its shape. Tracking links from tms.cmtexpress.com.cn that carry the number go straight to CMT Express ("Detected carrier").
 
 If you ever need to choose CMT Express manually, tap "Change" while adding or "Change carrier" on the parcel screen (searching `诚贸通` or `CMT` finds it too). Peek can track 6 to 40 letters and digits at CMT Express; for any other number it says "CMT Express doesn’t issue numbers like this one". Filed under CMT Express before its first scan, a parcel shows "Waiting for CMT Express"; if CMT Express still doesn't know the number two days later and nothing else answers for it, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link.
 

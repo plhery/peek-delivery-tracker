@@ -3,7 +3,7 @@ title: Śledzenie Yilong Logistics: numery YIL…WL i statusy
 description: Śledź paczkę Yilong Logistics (一龙物流) z Chin: format numeru YIL…WL, znaczenie skanów od magazynu po doręczenie i kto doręcza przesyłkę.
 slug: sledzenie-yilong-logistics
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Yilong Logistics (一龙物流) to spedytor z Putian w chińskiej prowincji Fujian, którego listy przewozowe zaczynają się od `YIL` i kończą na `WL`. Wpisz swój numer w polu 包裹追踪 (śledzenie przesyłek) na yxhlexpress.com albo w polu powyżej. Historia Yilong biegnie od magazynu po linię lotniczą i może ciągnąć się dalej przez odprawę celną w twoim kraju aż do komunikatów firmy doręczającej.
@@ -53,7 +53,7 @@ Zapis śledzenia Yilong nie podaje nazwy firmy doręczającej ani drugiego numer
 
 **Tylko chińska linia.** Sprzedawca utworzył zlecenie, lecz Yilong nie dostała jeszcze paczki. Jeśli przez kilka dni nie pojawi się skan w magazynie, upewnij się u sprzedawcy, że przesyłka została nadana.
 
-**Nic nie znaleziono.** Gdy wyszukiwarka Yilong nie zna numeru, wyświetla wyłącznie ten numer pod 参考号 (referencja). Peek pokazuje wtedy „Oczekiwanie na przewoźnika Yilong Logistics”, a jeśli po dwóch dniach Yilong nadal nie zna numeru, prosi, by go sprawdzić, wybrać innego przewoźnika lub usunąć przesyłkę. Porównaj więc numer znak po znaku z wiadomością od sprzedawcy.
+**Nic nie znaleziono.** Gdy wyszukiwarka Yilong nie zna numeru, wyświetla wyłącznie ten numer pod 参考号 (referencja). Peek pokazuje wtedy „Oczekiwanie na przewoźnika Yilong Logistics”, a jeśli po dwóch dniach Yilong nadal nie zna numeru, informuje o tym i dodaje, że przesyłka z zagranicy może pojawić się dopiero po kilku dniach. Porównaj więc numer znak po znaku z wiadomością od sprzedawcy.
 
 **Zaginiona, uszkodzona lub zwrócona.** Strona Yilong nie ma formularza reklamacyjnego ani regulaminu. Klientem Yilong jest sprzedawca, więc to on odpowiada za zwrot pieniędzy lub ponowną wysyłkę; jeśli nie odpowiada, otwórz spór na platformie zakupowej. Zobacz [zaginione paczki](guide:lost-parcel) i [zwrot do nadawcy](guide:returned-to-sender).
 

@@ -3,7 +3,7 @@ title: Tracciamento Posti: codice JJFI, stati, locker e contatti
 description: Traccia un pacco Posti in Finlandia: formato del codice JJFI, significato degli stati in inglese, giacenza nei locker, dogana e contatti.
 slug: tracciamento-posti
 published: 2026-11-22
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Posti è l'azienda postale e di spedizioni della Finlandia. Traccia un pacco sulla [pagina di tracciamento di Posti](https://www.posti.fi/en/tracking) o nell'app OmaPosti con il suo codice (*item ID*), oppure incolla il numero nel riquadro qui sopra. Il codice arriva dal mittente e compare anche sull'avviso di arrivo Posti in OmaPosti, via SMS o via e-mail.
@@ -92,7 +92,7 @@ In Estonia, Lettonia e Lituania, Posti opera come SmartPosti: la ricerca corrier
 
 Peek legge Posti in inglese e mostra ogni stato con la spiegazione di Posti, la città di ogni scansione sulla mappa, peso, dimensioni e nome e indirizzo del punto di ritiro. Gli orari appaiono nel fuso del tuo dispositivo; su peektracker.com e nelle app per iPhone e Android la cronologia termina con «Orari nel tuo fuso orario:» e il suo nome. Dopo quattro giorni senza una nuova scansione, la nota di Peek sul pacco propone «Chiedi aiuto a Posti», che rimanda all'assistenza Posti. Peek mostra il giorno di consegna stimato da Posti o la fascia scelta, ma non il codice di ritiro né il mittente. Un numero riferito a più pacchi non viene tracciato e i pacchi vecchi risultano non trovati.
 
-Finché tieni il pacco aperto sullo schermo, o nel giorno di consegna con le notifiche attive, Peek controlla fino a ogni 10 minuti, o ogni 2 minuti dalle 6:00 ora locale nel giorno in cui Posti scansiona il pacco in consegna finché il tracking di Posti risponde (tramite i soli servizi di tracciamento, ogni ora, ogni 3 ore dopo un giorno senza novità e fino a ogni 15 minuti quel giorno). Altrimenti, e dopo due giorni senza novità (12 ore finché mostra ancora «Etichetta creata» o «Preso in carico»), controlla ogni ora, e ogni 6 ore dopo sette giorni senza novità su «Etichetta creata». Quando subentra un altro corriere, Peek segue il suo ritmo. Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Puoi impostare le notifiche per «Ogni scansione», «Passaggi importanti» o «Solo la consegna».
+Finché tieni il pacco aperto sullo schermo, o nel giorno di consegna con le notifiche attive, Peek controlla fino a ogni 10 minuti, o ogni 2 minuti dalle 6:00 ora locale nel giorno in cui Posti scansiona il pacco in consegna finché il tracking di Posti risponde (tramite i soli servizi di tracciamento, ogni ora, ogni 3 ore dopo un giorno senza novità e fino a ogni 15 minuti quel giorno). Altrimenti, e dopo due giorni senza novità (12 ore finché mostra ancora «Etichetta creata» o «Preso in carico»), controlla ogni ora, e ogni 6 ore dopo sette giorni senza novità su «Etichetta creata». Nel giorno della consegna, dopo qualche ora senza novità, Peek controlla meno spesso. Quando subentra un altro corriere, Peek segue il suo ritmo. Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Puoi impostare le notifiche per «Ogni scansione», «Passaggi importanti» o «Solo la consegna».
 
 ## Domande sul tracciamento Posti
 

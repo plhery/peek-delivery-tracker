@@ -3,7 +3,7 @@ title: Quick Rabbit tracking: PKG codes, statuses and Citibox
 description: Track a Quick Rabbit parcel in Spain: what its PKG code looks like, what each Spanish status means, Citibox lockers, changing a delivery and claims.
 slug: quick-rabbit-tracking
 published: 2026-10-28
-updated: 2026-12-18
+updated: 2026-12-25
 ---
 
 Quick Rabbit is a Spanish delivery company for online shops and retailers, based in Madrid. It delivers across Spain to your door, to pick-up points and to Citibox lockers. Track a parcel with its `PKG` code on [Quick Rabbit's tracking page](https://web.quickrabbit.es/es/tracking) or paste it in the box above. Quick Rabbit says you'll find the code in your confirmation email or shipping receipt.
@@ -78,7 +78,7 @@ As read on 18 December 2026 on Quick Rabbit's contact and customer-service pages
 
 ## Track a Quick Rabbit parcel with Peek
 
-[Peek](/) names Quick Rabbit straight away ("Detected carrier") for its `PKG` formats (`PKG`, three digits, an eight-digit date and nine digits, or `PKG`, five digits, a month and day as four digits, `ES`, 13 digits and a letter), in capitals or not, spaces allowed. For a `WT` reference of 16 digits (`WT4829173640582917`, invented), Peek shows "Checking tracking services…" and asks Quick Rabbit alone, showing "Quick Rabbit has this parcel." when Quick Rabbit knows it; while Quick Rabbit doesn't list it yet, Peek shows "Probably Quick Rabbit" and "Waiting for Quick Rabbit’s first scan", keeps its regular pace for 30 days on a parcel in a Peek account, and after a week the parcel's page says "Quick Rabbit still doesn’t list it after a week. Check the number with the sender, or choose another carrier."
+[Peek](/) names Quick Rabbit straight away ("Detected carrier") for its `PKG` formats (`PKG`, three digits, an eight-digit date and nine digits, or `PKG`, five digits, a month and day as four digits, `ES`, 13 digits and a letter), in capitals or not, spaces allowed. For a `WT` reference of 16 digits (`WT4829173640582917`, invented), Peek shows "Checking tracking services…" and asks Quick Rabbit alone, showing "Quick Rabbit has this parcel." when Quick Rabbit knows it; while Quick Rabbit doesn't list it yet, the parcel's page asks "Do you know who delivers it?", with Quick Rabbit first. Peek keeps its regular pace for 30 days on a parcel in a Peek account, and after a week the page adds "Still not found after a week: check the number with the sender."
 
 For a reference of another shape, typing it in the box on this page asks Quick Rabbit first when it doesn't belong to another carrier by its shape; on Peek's main page, paste it all the same (Peek follows more than 5,500 carriers), tap "Change" (or "Change carrier" once added) and pick Quick Rabbit. Peek can track 6 to 40 letters and digits at Quick Rabbit; for any other number it says "Quick Rabbit doesn’t issue numbers like this one". For a reference, Peek shows the `PKG` code under "Quick Rabbit tracks this as". Tracking links from web.quickrabbit.es or quickrabbit.es that carry the number name Quick Rabbit straight away ("Detected carrier").
 

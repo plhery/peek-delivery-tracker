@@ -149,29 +149,29 @@ describe('useParcelLink', () => {
     expect(mocks.read).toHaveBeenCalledTimes(4);
   });
 
-  it('keeps the quick reads for a check on its way to a minute, and starts them over for the next one', async () => {
+  it('keeps the quick reads for a check on its way to three minutes, and starts them over for the next one', async () => {
     const queued = { ...testView(), checkQueued: true as const };
     mocks.read.mockResolvedValue(queued);
     renderHook(() => useParcelLink(LINK_ID));
     await pass(0);
-    // 1, 2.5, 4.75, 8.1, 13.2, 20.8, 30.8, 40.8, 50.8 and 60.8 s; then 30 s, as nothing it says counts as quiet.
-    await pass(60_780);
-    expect(mocks.read).toHaveBeenCalledTimes(11);
+    // 1, 2.5, 4.75, 8.1, 13.2 and 20.8 s, then every 10 s up to 180.8 s; then 30 s, as nothing it says counts as quiet.
+    await pass(180_780);
+    expect(mocks.read).toHaveBeenCalledTimes(23);
     await pass(29_999);
-    expect(mocks.read).toHaveBeenCalledTimes(11);
+    expect(mocks.read).toHaveBeenCalledTimes(23);
     await pass(1);
-    expect(mocks.read).toHaveBeenCalledTimes(12);
+    expect(mocks.read).toHaveBeenCalledTimes(24);
     // The check lands with nothing new; the parcel's next check is queued 30 s later and read after 1 s.
     mocks.read.mockResolvedValueOnce(testView()).mockResolvedValueOnce(queued).mockResolvedValue(testView());
     await pass(30_000);
-    expect(mocks.read).toHaveBeenCalledTimes(13);
+    expect(mocks.read).toHaveBeenCalledTimes(25);
     await pass(30_000);
-    expect(mocks.read).toHaveBeenCalledTimes(14);
+    expect(mocks.read).toHaveBeenCalledTimes(26);
     await pass(1_000);
-    expect(mocks.read).toHaveBeenCalledTimes(15);
+    expect(mocks.read).toHaveBeenCalledTimes(27);
   });
 
-  it('is catching up until its first answer, and for two minutes at most while an answer says a check is on its way', async () => {
+  it('is catching up until its first answer, and for three minutes at most while an answer says a check is on its way', async () => {
     const queued = { ...testView(), checkQueued: true as const };
     rememberParcel({ id: LINK_ID, view: testView() });
     answers(queued, queued, testView());
@@ -184,11 +184,11 @@ describe('useParcelLink', () => {
     expect(hook.result.current.catchingUp).toBe(true);
     await pass(1_500);
     expect(hook.result.current.catchingUp).toBe(false);
-    // The next check is queued at the 30 s read; one that has not landed after two minutes holds nothing back.
+    // The next check is queued at the 30 s read; one that has not landed after three minutes holds nothing back.
     mocks.read.mockResolvedValue(queued);
     await pass(30_000);
     expect(hook.result.current.catchingUp).toBe(true);
-    await pass(100_000);
+    await pass(170_000);
     expect(hook.result.current.catchingUp).toBe(true);
     await pass(30_000);
     expect(hook.result.current.catchingUp).toBe(false);

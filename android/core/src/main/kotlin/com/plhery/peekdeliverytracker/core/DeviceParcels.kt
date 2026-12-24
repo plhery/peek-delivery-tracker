@@ -783,8 +783,8 @@ class DeviceParcels(
     private class QueuedCheck(val since: Instant, val synced: String?)
 
     /**
-     * When the check under way as each link was last read started (`checking_since`), and why it ran
-     * (`checking_reason`), which its parcel shows while it runs ([ParcelChecks]), as an account's list does. Not kept on
+     * When the check under way as each link was last read started (`checking_since`), why it ran (`checking_reason`) and
+     * whether it still waits its turn (`checking_queued`), which its parcel shows while it runs ([ParcelChecks]), as an account's list does. Not kept on
      * file: the copy marks no check.
      */
     private var checkingSince: Map<String, CheckUnderWay> = emptyMap()
@@ -792,7 +792,7 @@ class DeviceParcels(
     /** How often each link was filed again here, by its id ([refiled]): a read sent before is older than its answer. */
     private var refilings: Map<String, Int> = emptyMap()
 
-    private class CheckUnderWay(val since: String, val reason: CheckingReason?)
+    private class CheckUnderWay(val since: String, val reason: CheckingReason?, val queued: Boolean?)
 
     /**
      * The token and language of the last round, which a parcel's notifications turned on again are asked for on. None
@@ -832,6 +832,7 @@ class DeviceParcels(
         // The check under way as it was last read, which the saved copy never marks.
         checkingSince = if (entry.isFrozen) null else checkingSince.keyOf(entry.linkId)?.since,
         checkingReason = if (entry.isFrozen) null else checkingSince.keyOf(entry.linkId)?.reason,
+        checkingQueued = if (entry.isFrozen) null else checkingSince.keyOf(entry.linkId)?.queued,
     )
 
     /** When the service last answered about one of the parcels: how old what the list shows is at most. */
@@ -861,7 +862,7 @@ class DeviceParcels(
      * last one landed or ran out of time is followed from then. When the one under way started is kept for the list.
      */
     private fun noteCheck(linkId: String, response: PublicParcelResponse) {
-        checkingSince = checkingSince.setting(linkId, response.parcel.checkingSince?.let { CheckUnderWay(it, response.parcel.checkingReason) })
+        checkingSince = checkingSince.setting(linkId, response.parcel.checkingSince?.let { CheckUnderWay(it, response.parcel.checkingReason, response.parcel.checkingQueued) })
         val check = queued.keyOf(linkId)
         val synced = response.parcel.lastSyncedAt
         queued = when {

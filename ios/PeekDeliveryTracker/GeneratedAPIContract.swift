@@ -11432,6 +11432,7 @@ struct Parcel: Codable, Equatable, Hashable, Sendable, Identifiable {
     var checkedAt: String? = nil
     var checkingSince: String? = nil
     var checkingReason: CheckingReason? = nil
+    var checkingQueued: Bool? = nil
     var syncStatus: SyncStatus
     var syncError: String? = nil
     var trackingURL: String? = nil
@@ -11482,6 +11483,7 @@ struct Parcel: Codable, Equatable, Hashable, Sendable, Identifiable {
         case checkedAt
         case checkingSince
         case checkingReason
+        case checkingQueued
         case syncStatus
         case syncError
         case trackingURL = "trackingUrl"
@@ -12236,6 +12238,7 @@ struct PublicPackage: Codable, Equatable, Hashable, Sendable, Identifiable {
     var checkedAt: String? = nil
     var checkingSince: String? = nil
     var checkingReason: CheckingReason? = nil
+    var checkingQueued: Bool? = nil
     var syncStatus: SyncStatus
     var syncError: String? = nil
     var trackingURL: String? = nil
@@ -12274,6 +12277,7 @@ struct PublicPackage: Codable, Equatable, Hashable, Sendable, Identifiable {
         case checkedAt
         case checkingSince
         case checkingReason
+        case checkingQueued
         case syncStatus
         case syncError
         case trackingURL = "trackingUrl"
@@ -13579,6 +13583,7 @@ extension Parcel {
         checkedAt = try values.decodeIfPresent(String.self, forKey: .checkedAt)
         checkingSince = try values.decodeIfPresent(String.self, forKey: .checkingSince)
         checkingReason = try values.decodeIfPresent(CheckingReason.self, forKey: .checkingReason)
+        checkingQueued = try values.decodeIfPresent(Bool.self, forKey: .checkingQueued)
         syncStatus = try values.decode(SyncStatus.self, forKey: .syncStatus)
         syncError = try values.decodeIfPresent(String.self, forKey: .syncError)
         trackingURL = try values.decodeIfPresent(String.self, forKey: .trackingURL)
@@ -13678,6 +13683,7 @@ extension PublicPackage {
         checkedAt = try values.decodeIfPresent(String.self, forKey: .checkedAt)
         checkingSince = try values.decodeIfPresent(String.self, forKey: .checkingSince)
         checkingReason = try values.decodeIfPresent(CheckingReason.self, forKey: .checkingReason)
+        checkingQueued = try values.decodeIfPresent(Bool.self, forKey: .checkingQueued)
         syncStatus = try values.decode(SyncStatus.self, forKey: .syncStatus)
         syncError = try values.decodeIfPresent(String.self, forKey: .syncError)
         trackingURL = try values.decodeIfPresent(String.self, forKey: .trackingURL)

@@ -133,7 +133,8 @@ calls for the moment they show, as the web's does.
 A parcel the server checks with its carrier as the app opens ([ROUTING.md](../docs/ROUTING.md)) shows it
 as the web does (`ParcelChecks.swift`, `CheckSweep.swift`): its status and expected day shimmer on the
 card and the page, the history holds a row for the news, the page says from 10 seconds that it is still
-checking, and a carrier that didn't answer leaves the card saying how long ago the parcel was checked.
+checking, and a carrier that didn't answer leaves the card saying how long ago the parcel was checked. A check
+still waiting its turn on the server blames no carrier.
 Pip's question waits until the check ends. The saved list never keeps a check. With Reduce Motion the
 words hold still, dimmed.
 

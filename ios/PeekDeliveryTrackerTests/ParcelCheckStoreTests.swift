@@ -139,6 +139,35 @@ final class ParcelCheckStoreTests: XCTestCase {
         XCTAssertEqual(signed.store.parcelChecks, [signed.parcel: .failed])
     }
 
+    func testACheckInTheQueueIsFollowedPast45SecondsAndTheListReadAgainAsItStarts() async throws {
+        let signed = try await signedIn()
+        defer { signed.close() }
+        signed.server.queued = true
+        await signed.store.load()
+        await eventually("asks after the job in 2 seconds") { signed.clock.waits(at: at(2)) }
+        for ask in 1...30 {
+            signed.clock.advance(to: at(2 * ask))
+            // As above: at 10 s the mark waits too.
+            let next = 2 * ask + 2
+            let waiting = TimeInterval(next) == ParcelChecks.slowAfter ? 2 : 1
+            await eventually("ask \(ask)") { signed.server.jobAsks.count == ask && signed.clock.waiting(at: at(next)) == waiting }
+        }
+        XCTAssertEqual(signed.store.parcelChecks, [signed.parcel: .slow])
+        XCTAssertEqual(signed.server.listReads, 1)
+
+        signed.server.queued = false
+        signed.clock.advance(to: at(62))
+        await eventually("reads the list again as the check starts") { signed.server.listReads == 2 && signed.clock.waits(at: at(64)) }
+        XCTAssertEqual(signed.store.parcelChecks, [signed.parcel: .slow])
+        XCTAssertEqual(signed.counted.events, ["parcel-checking-shown"])
+
+        signed.server.answered = true
+        signed.clock.advance(to: at(64))
+        await eventually("settles as it ends") {
+            signed.store.parcelChecks.isEmpty && signed.counted.events == ["parcel-checking-shown", "parcel-checking-news"]
+        }
+    }
+
     func testAnErrorStopsFollowingTheCheck() async throws {
         let signed = try await signedIn()
         defer { signed.close() }
@@ -336,6 +365,7 @@ private final class CheckServer: @unchecked Sendable {
     private let lock = NSLock()
     private var _opening = true
     private var _answered = false
+    private var _queued = false
     private var _failing = false
     private var _refresh: SyncJobStatus?
     private var _refreshQueues = true
@@ -357,6 +387,11 @@ private final class CheckServer: @unchecked Sendable {
     var answered: Bool {
         get { lock.withLock { _answered } }
         set { lock.withLock { _answered = newValue } }
+    }
+    /// That check still waits its turn.
+    var queued: Bool {
+        get { lock.withLock { _queued } }
+        set { lock.withLock { _queued = newValue } }
     }
     var failing: Bool {
         get { lock.withLock { _failing } }
@@ -391,6 +426,7 @@ private final class CheckServer: @unchecked Sendable {
                       checkedAt: answered ? answeredAt : "2026-12-12T07:00:00Z",
                       checkingSince: opened ? "2026-12-12T09:00:00Z" : refreshing ? "2026-12-12T09:00:03Z" : nil,
                       checkingReason: opened ? .opened : refreshing ? .refresh : nil,
+                      checkingQueued: opened && _queued ? true : nil,
                       syncStatus: .ok, notificationsMuted: false,
                       newsAt: answered ? answeredAt : "2026-12-11T18:00:00Z")
     }
@@ -421,7 +457,7 @@ private final class CheckServer: @unchecked Sendable {
                 if _failing { return (500, Data(#"{"error":"unavailable"}"#.utf8)) }
                 let jobs = ids.split(separator: ",").compactMap { UUID(uuidString: String($0)) }.compactMap { id -> SyncJobResponse? in
                     if id == job {
-                        return SyncJobResponse(id: job, status: _answered ? .succeeded : .running, packageID: parcel,
+                        return SyncJobResponse(id: job, status: _answered ? .succeeded : _queued ? .queued : .running, packageID: parcel,
                                                requestedAt: "2026-12-12T09:00:00Z")
                     }
                     guard id == refreshJob, let status = _refresh else { return nil }

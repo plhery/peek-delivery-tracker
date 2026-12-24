@@ -459,10 +459,12 @@ describe('what a link shows', () => {
       package: { id: 'parcel', tracking_number: 'TESTPARCEL983456', carrier: 'swiss-post', sync_status: 'ok', current_stage: 'in_transit',
         created_at: '2026-10-01T08:00:00Z', expected_delivery: null, carrier_data: {}, tracking_events: [scan], ...parcel },
     }, alerts).package;
-    const checking = { checking_since: '2026-10-02T10:34:58+00:00' };
+    const checking = { checking_since: '2026-10-02T10:34:58+00:00', checking_reason: 'opened', checking_queued: true };
     expect(shown({}, checking).checking_since).toBe('2026-10-02T10:34:58+00:00');
     expect(shown({ gift: true, owner: true }, checking).checking_since).toBe('2026-10-02T10:34:58+00:00');
+    expect(shown({}, checking).checking_queued).toBe(true);
     expect(shown({ gift: true }, checking)).not.toHaveProperty('checking_since');
+    expect(shown({ gift: true }, checking)).not.toHaveProperty('checking_queued');
     expect(shown({})).not.toHaveProperty('checking_since');
   });
 

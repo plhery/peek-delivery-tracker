@@ -1048,7 +1048,11 @@ final class ParcelStore: ObservableObject {
         do {
             let read = try await list(hidden: hidden)
             try session.checkGeneration(generation)
-            if let checking = read.checking, !checking.isEmpty { followChecks(checking.map(\.jobID)) }
+            if let checking = read.checking, !checking.isEmpty {
+                let queued = Set(read.packages.filter { $0.checkingQueued == true }.map(\.id))
+                followChecks(checking.filter { queued.contains($0.packageID) }.map(\.jobID), for: ParcelChecks.queuedFor, fromStart: true)
+                followChecks(checking.filter { !queued.contains($0.packageID) }.map(\.jobID))
+            }
             guard revision == mutationRevision, sequence == loadSequence, pendingMutations.isEmpty else { return .skipped }
             holdingDeliverySurfaces = false
             showingSavedParcels = false
@@ -2075,7 +2079,7 @@ final class ParcelStore: ObservableObject {
         let checking = { [device] in id.map { device.isChecking($0) } ?? device.isChecking }
         var wait = Duration.seconds(2)
         var waited = Duration.zero
-        while checking(), waited < ParcelLinkStore.checkReadFor {
+        while checking(), waited < .seconds(60) {
             try await Task.sleep(for: wait)
             try session.checkGeneration(generation)
             waited += wait
@@ -2617,12 +2621,12 @@ final class ParcelStore: ObservableObject {
         }
     }
 
-    /// A check the store follows (`followChecks`): until when, and whether a refresh by hand queued it and was seen
-    /// starting.
+    /// A check the store follows (`followChecks`): until when, and whether its start is read too, as a refresh's or that
+    /// of one still in the queue, and was seen.
     private struct FollowedCheck {
         let job: UUID
         var until: Date
-        var refresh = false
+        var fromStart = false
         var started = false
     }
 
@@ -2651,20 +2655,21 @@ final class ParcelStore: ObservableObject {
     }
 
     /// Follows the checks an opening of the apps brought forward (the list's `checking`), or a refresh by hand queued,
-    /// every two seconds: an opening's for at most 45 s, a refresh's for `ParcelChecks.followRefresh`, as they take
-    /// turns. It reads the list again as soon as some have ended, so their parcels settle within about two seconds rather
-    /// than at the next poll, and as soon as a refresh's is first seen running, so its parcel shows it is being checked.
-    /// One read a poll at most. An error stops it: the next poll settles them. That read is no look at the parcels
+    /// every two seconds: an opening's for as long as its mark shows (`ParcelChecks.queuedFor` until it starts, then
+    /// `giveUp`), a refresh's for `ParcelChecks.followRefresh`, as they take turns. It reads the list again as soon as some
+    /// have ended, so their parcels settle within about two seconds rather than at the next poll, and as soon as one that
+    /// waited its turn (`fromStart`) is first seen running, so its parcel shows it is being checked, or gives its carrier
+    /// the time to answer. One read a poll at most. An error stops it: the next poll settles them. That read is no look at the parcels
     /// (`hidden`): the read that named the checks, or the refresh, was one already, or, from the Mac's menu bar, was none.
-    private func followChecks(_ jobIDs: [UUID], for span: TimeInterval = ParcelChecks.giveUp, refresh: Bool = false) {
+    private func followChecks(_ jobIDs: [UUID], for span: TimeInterval = ParcelChecks.giveUp, fromStart: Bool = false, refresh: Bool = false) {
         let until = checkClock.now().addingTimeInterval(span)
         for job in jobIDs {
             if let index = followedChecks.firstIndex(where: { $0.job == job }) {
                 guard refresh else { continue }
-                followedChecks[index].refresh = true
+                followedChecks[index].fromStart = true
                 followedChecks[index].until = max(followedChecks[index].until, until)
             } else {
-                followedChecks.append(FollowedCheck(job: job, until: until, refresh: refresh))
+                followedChecks.append(FollowedCheck(job: job, until: until, fromStart: fromStart || refresh))
             }
         }
         guard checkFollowTask == nil, !followedChecks.isEmpty else { return }
@@ -2705,7 +2710,7 @@ final class ParcelStore: ObservableObject {
     }
 
     /// Takes in what the server says of the jobs asked after: one it no longer knows has ended. Reads the list again once
-    /// one ended or a refresh's started, then tells the refreshes whose checks have all ended, or one failed, how.
+    /// one ended or one that waited its turn started, then tells the refreshes whose checks have all ended, or one failed, how.
     private func noteJobs(_ asked: [UUID], _ jobs: [SyncJobResponse]) async {
         let answers = Dictionary(jobs.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         var read = false
@@ -2713,8 +2718,9 @@ final class ParcelStore: ObservableObject {
             let job = answers[id]
             if let status = job?.status, status == .queued || status == .running {
                 if status == .running, let index = followedChecks.firstIndex(where: { $0.job == id }),
-                   followedChecks[index].refresh, !followedChecks[index].started {
+                   followedChecks[index].fromStart, !followedChecks[index].started {
                     followedChecks[index].started = true
+                    followedChecks[index].until = max(followedChecks[index].until, checkClock.now().addingTimeInterval(ParcelChecks.giveUp))
                     read = true
                 }
                 continue
@@ -3349,6 +3355,7 @@ struct DeviceExport: Encodable {
             // A file is no live view: the check under way stays out, and the note's files are named, not their bytes.
             shown.checkingSince = nil
             shown.checkingReason = nil
+            shown.checkingQueued = nil
             shown.files = nil
             try shown.encode(to: encoder)
             var container = encoder.container(keyedBy: Keys.self)

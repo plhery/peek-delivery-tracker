@@ -28,10 +28,11 @@ class ParcelChecksTests {
         lastSyncedAt: String? = "2026-12-12T07:00:00Z",
         newsAt: String? = "2026-12-11T18:00:00Z",
         reason: CheckingReason? = null,
+        queued: Boolean? = null,
     ) = Parcel(
         id = id, trackingNumber = "TESTPARCEL678", label = "Synthetic parcel", carrier = CarrierId.Dhl,
         createdAt = "2026-12-01T08:00:00Z", syncStatus = SyncStatus.Ok, notificationsMuted = false,
-        checkingSince = checkingSince, checkingReason = reason, checkedAt = checkedAt, lastSyncedAt = lastSyncedAt, newsAt = newsAt,
+        checkingSince = checkingSince, checkingReason = reason, checkingQueued = queued, checkedAt = checkedAt, lastSyncedAt = lastSyncedAt, newsAt = newsAt,
     )
 
     private fun at(milliseconds: Long): Instant = start.plusMillis(milliseconds)
@@ -51,6 +52,34 @@ class ParcelChecksTests {
         assertNull(checks.tick(at(45_000)))
         assertEquals(mapOf(id to ParcelCheck.Failed), checks.states.value)
         assertEquals(listOf("parcel-checking-shown", "parcel-checking-no-answer"), counted)
+    }
+
+    @Test
+    fun aCheckWaitingItsTurnIsStillAtItAndItsCarrierHasItsTimeFromWhenItIsAsked() {
+        checks.observe(listOf(parcel(since, queued = true)), at(0))
+        checks.tick(at(100_000))
+        assertEquals(ParcelCheck.Slow, state(100_000))
+        assertEquals(at(145_000), checks.observe(listOf(parcel(since)), at(100_000)))
+        // A later read of the same check gives it no more time.
+        checks.observe(listOf(parcel(since)), at(110_000))
+        assertEquals(ParcelCheck.Slow, state(144_999))
+        assertEquals(ParcelCheck.Failed, state(145_000))
+        checks.tick(at(145_000))
+        assertEquals(listOf("parcel-checking-shown", "parcel-checking-no-answer"), counted)
+    }
+
+    @Test
+    fun aCheckThatNeverLeftTheQueueBlamesNoCarrierAndShowsNoMore() {
+        checks.observe(listOf(parcel(since, queued = true)), at(0))
+        assertEquals(ParcelCheck.Slow, state(179_999))
+        assertEquals(ParcelCheck.None, state(180_000))
+        assertNull(checks.tick(at(180_000)))
+        assertEquals(emptyMap<UUID, ParcelCheck>(), checks.states.value)
+        // Its turn comes after all: the parcel changes as it answers, with no mark before.
+        checks.observe(listOf(parcel(since)), at(200_000))
+        checks.observe(listOf(parcel(checkedAt = "2026-12-12T09:04:00Z", lastSyncedAt = "2026-12-12T09:04:00Z")), at(240_000))
+        assertEquals(ParcelCheck.None, state(240_000))
+        assertEquals(listOf("parcel-checking-shown", "parcel-checking-no-news"), counted)
     }
 
     @Test

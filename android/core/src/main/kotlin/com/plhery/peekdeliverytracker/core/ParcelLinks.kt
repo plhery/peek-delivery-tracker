@@ -77,6 +77,7 @@ fun Parcel(shared: PublicPackage): Parcel {
         checkedAt = shared.checkedAt,
         checkingSince = shared.checkingSince,
         checkingReason = shared.checkingReason,
+        checkingQueued = shared.checkingQueued,
         syncStatus = shared.syncStatus,
         syncError = shared.syncError,
         trackingUrl = shared.trackingUrl,
@@ -138,7 +139,7 @@ fun Parcel(shared: PublicPackage): Parcel {
  */
 fun Parcel(shared: PublicPackage, link: ParcelLink): Parcel {
     // The copy this phone keeps marks no check: one under way as it was read is long over when it is next shown.
-    var parcel = Parcel(shared = shared).copy(checkingSince = null, checkingReason = null)
+    var parcel = Parcel(shared = shared).copy(checkingSince = null, checkingReason = null, checkingQueued = null)
     if (link.role != ParcelLinkRole.Owner) return parcel
     var data = parcel.carrierData ?: CarrierData()
     var routing = (data.routing ?: CarrierDataRouting()).copy(carrierQuestion = link.carrierQuestion)
@@ -569,7 +570,7 @@ class ParcelLinkStore(
     /**
      * Reads the link again while its parcel waits for a check: until the first one lands, and while an answer says one
      * is queued or under way (`checkQueued`, as opening the link queues one when the parcel is due). After 1 s, then
-     * ever more slowly up to 10 s, for about a minute, as the web page does: the check's result shows as it lands
+     * ever more slowly up to 10 s, for about three minutes, as the web page does: the check's result shows as it lands
      * rather than at the next pull. With the app away from the screen ([setOnScreen]) nothing is read until it is back,
      * then at once. A link opened again or gone, or the service asking for a pause, ends it, and with it [catchingUp].
      */
@@ -735,7 +736,7 @@ class ParcelLinkStore(
 
         val checkReadFirst = 1.seconds
         val checkReadMax = 10.seconds
-        val checkReadFor = 60.seconds
+        val checkReadFor = ParcelChecks.QUEUED_FOR.toMillis().milliseconds
 
         /** The parcel's first check has not landed yet, or the service says a check is on its way. */
         fun awaitsCheck(response: PublicParcelResponse): Boolean =

@@ -184,6 +184,8 @@ export type CheckReason = 'opened' | 'refresh';
 export interface UnderWay {
   since: string;
   reason: CheckReason;
+  /** The check still waits its turn in the queue: no source has been asked yet. */
+  queued?: true;
 }
 
 /** A check a reader waits for, of one of the account's parcels, with its sync job. */
@@ -208,6 +210,11 @@ export interface WaitingReleaseCheck {
 /** The sync jobs readerCheck may read as a check a reader waits for. */
 const UNDER_WAY = { state: 'in.(queued,running)', or: '(reason.eq.opened,and(reason.eq.refresh,state.eq.running))' };
 
+/** What a parcel's row says of the check a reader waits for (contracts/openapi.json). */
+export function checkingFields({ since, reason, queued }: UnderWay): JsonObject {
+  return { checking_since: since, checking_reason: reason, ...queued ? { checking_queued: true } : {} };
+}
+
 /**
  * The check a reader waits for that a sync job is, or null: one an opening queued while it is queued or running, since
  * it was queued, and one a refresh queued while it runs, since it started. A refresh queues each parcel of the list,
@@ -215,7 +222,7 @@ const UNDER_WAY = { state: 'in.(queued,running)', or: '(reason.eq.opened,and(rea
  */
 export function readerCheck(row: JsonObject): UnderWay | null {
   if (row.reason === 'opened' && (row.state === 'queued' || row.state === 'running') && typeof row.requested_at === 'string') {
-    return { since: row.requested_at, reason: 'opened' };
+    return { since: row.requested_at, reason: 'opened', ...row.state === 'queued' ? { queued: true as const } : {} };
   }
   if (row.reason === 'refresh' && row.state === 'running' && typeof row.started_at === 'string') {
     return { since: row.started_at, reason: 'refresh' };

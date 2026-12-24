@@ -131,10 +131,13 @@ describe('opened after a while away', () => {
     const before = vi.spyOn(SupabaseServiceClient.prototype, 'accountOpenedAt').mockClear();
     const queued = vi.spyOn(SupabaseServiceClient.prototype, 'enqueueSyncJob').mockClear();
     const answer = await (await list('?hidden=true')).json();
-    expect(underWay).toHaveBeenCalledExactlyOnceWith(userId, expect.any(Date));
+    expect(underWay).toHaveBeenCalledWith(userId, expect.any(Date));
     expect(Date.now() - underWay.mock.calls[0]![1].getTime()).toBeGreaterThanOrEqual(600_000);
     expect(answer.checking).toEqual([{ packageId: parcel.id, jobId }]);
-    expect(answer.packages[0].checking_since).toBe(requestedAt);
+    expect(answer.packages[0]).toMatchObject({ checking_since: requestedAt, checking_reason: 'opened' });
+    expect(answer.packages[0]).not.toHaveProperty('checking_queued');
+    underWay.mockResolvedValue([{ packageId: parcel.id, jobId, since: requestedAt, reason: 'opened', queued: true }]);
+    expect((await (await list('?hidden=true')).json()).packages[0].checking_queued).toBe(true);
     expect(before).not.toHaveBeenCalled();
     expect(queued).not.toHaveBeenCalled();
   });

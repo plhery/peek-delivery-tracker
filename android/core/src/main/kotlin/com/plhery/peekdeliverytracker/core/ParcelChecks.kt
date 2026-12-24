@@ -11,8 +11,9 @@ import kotlinx.coroutines.flow.asStateFlow
 /**
  * What a parcel shows while the check an opening of the apps brought forward, or a refresh by hand, runs (the list's
  * `checking_since`, docs/ROUTING.md): its words shimmer ([Checking]), the page says it is still at it from 10 s
- * ([Slow]), and a carrier that didn't answer leaves the check's age said ([Failed]). A parcel with no check under way
- * shows [None], as it always has.
+ * ([Slow]), and a carrier that didn't answer leaves the check's age said ([Failed]). It has 45 s to, from when it is
+ * asked: a check waiting its turn in Peek's queue (`checking_queued`) asked nobody, and one still there after 3 minutes
+ * shows [None] again, as a parcel with no check under way always has.
  */
 enum class ParcelCheck {
     None, Checking, Slow, Failed;
@@ -25,17 +26,22 @@ enum class ParcelCheck {
  * The checks the account's list reads name, or the reads of the parcels followed without an account, as the web follows
  * them (`parcelCheck.ts`): each shows at once on the first read that has it, or [SHOW_AFTER] later when the parcel was
  * already on screen without it, stays at least [MIN_SHOWN], turns [ParcelCheck.Slow] after [SLOW_AFTER], and gives up as
- * unanswered after [GIVE_UP]. When the list's read no
- * longer marks it, the parcel's `checked_at` says whether a source answered: news when its `news_at` moved. A carrier
+ * unanswered [GIVE_UP] after its carrier was asked, or, with nobody blamed, once it waited in the queue for [QUEUED_FOR].
+ * When the list's read no longer marks it, the parcel's `checked_at` says whether a source answered: news when its `news_at` moved. A carrier
  * that didn't answer stays said until a later read has another `checked_at`.
  *
  * [count] hears each check once as it shows (`parcel-checking-shown`) and once as it ends: `parcel-checking-news`,
- * `-no-news` or `-no-answer`, each with why the check ran as the read that started it said (`checking_reason`:
+ * `-no-news` (one that never left the queue included) or `-no-answer`, each with why the check ran as the read that started it said (`checking_reason`:
  * `opened` or `refresh`), or none when it said nothing. A check that ends before it shows counts nothing. Called on
  * the store's thread.
  */
 class ParcelChecks(private val count: (event: String, reason: String?) -> Unit = { _, _ -> }) {
-    private enum class Outcome(val event: String) { News("parcel-checking-news"), NoNews("parcel-checking-no-news"), NoAnswer("parcel-checking-no-answer") }
+    private enum class Outcome(val event: String) {
+        News("parcel-checking-news"), NoNews("parcel-checking-no-news"), NoAnswer("parcel-checking-no-answer"),
+
+        /** The check still waited its turn when the app stopped waiting for it. */
+        NotAsked("parcel-checking-no-news"),
+    }
 
     private class Watch(
         /** The server's `checking_since`. */
@@ -45,6 +51,8 @@ class ParcelChecks(private val count: (event: String, reason: String?) -> Unit =
         val start: Instant,
         /** When the mark shows. */
         val show: Instant,
+        /** From when its carrier has had time to answer: once a read says the check left the queue, null before. */
+        var asked: Instant?,
         /** What the parcel said when the check started, to tell news from none once it ends. */
         val checkedAt: String?,
         val newsAt: String?,
@@ -53,6 +61,10 @@ class ParcelChecks(private val count: (event: String, reason: String?) -> Unit =
         var outcome: Outcome? = null
         var shownCounted = false
         var endCounted = false
+
+        /** When the app stops waiting for it, and what it then takes it for. */
+        val givenUp: Pair<Instant, Outcome>
+            get() = asked?.let { it.plus(GIVE_UP) to Outcome.NoAnswer } ?: (show.plus(QUEUED_FOR) to Outcome.NotAsked)
     }
 
     private val watches = HashMap<UUID, Watch>()
@@ -81,10 +93,14 @@ class ParcelChecks(private val count: (event: String, reason: String?) -> Unit =
         }
         val watch = watches[parcel.id]
         if (since != null && watch?.since != since) {
+            val show = if (parcel.id in known) now.plus(SHOW_AFTER) else now
             watches[parcel.id] = Watch(
-                since, parcel.checkingReason?.rawValue, DateParser.date(since)!!, if (parcel.id in known) now.plus(SHOW_AFTER) else now,
+                since, parcel.checkingReason?.rawValue, DateParser.date(since)!!, show, show.takeIf { parcel.checkingQueued != true },
                 parcel.checkedAt, parcel.newsAt,
             )
+        } else if (since != null && watch != null && watch.asked == null && watch.ended == null && parcel.checkingQueued != true) {
+            // Its turn came: the carrier is being asked now.
+            watch.asked = maxOf(now, watch.show)
         } else if (since == null && watch != null && watch.ended == null) {
             // Cleared: a source answered once checked_at reaches the check, none did when only last_synced_at does. A
             // check the server dropped, the parcel being fresh by then, moved neither.
@@ -94,8 +110,11 @@ class ParcelChecks(private val count: (event: String, reason: String?) -> Unit =
                 reaches(parcel.lastSyncedAt, watch.start) -> Outcome.NoAnswer
                 else -> Outcome.NoNews
             }
-        } else if (since == null && watch?.outcome == Outcome.NoAnswer && parcel.checkedAt != watch.checkedAt) {
-            // A later check heard from the carrier: the parcel reads as before.
+        } else if (since == null && watch != null &&
+            (watch.outcome == Outcome.NotAsked || (watch.outcome == Outcome.NoAnswer && parcel.checkedAt != watch.checkedAt))
+        ) {
+            // The check the app no longer waited for ended, or a later one heard from the carrier: the parcel reads as
+            // before.
             watches.remove(parcel.id)
         }
         if (since == null) known += parcel.id
@@ -107,8 +126,9 @@ class ParcelChecks(private val count: (event: String, reason: String?) -> Unit =
     fun state(id: UUID, now: Instant): ParcelCheck {
         val watch = watches[id] ?: return ParcelCheck.None
         if (now < watch.show) return ParcelCheck.None
-        val ended = watch.ended ?: watch.show.plus(GIVE_UP).takeIf { now >= it }
-        val outcome = watch.outcome ?: if (ended != null) Outcome.NoAnswer else null
+        val (end, left) = watch.givenUp
+        val ended = watch.ended ?: end.takeIf { now >= it }
+        val outcome = watch.outcome ?: if (ended != null) left else null
         val failed = if (outcome == Outcome.NoAnswer) ParcelCheck.Failed else ParcelCheck.None
         // Ended before it showed: nothing showed, unless nobody answered.
         if (ended != null && ended < watch.show) return failed
@@ -118,7 +138,7 @@ class ParcelChecks(private val count: (event: String, reason: String?) -> Unit =
     }
 
     /**
-     * Gives up on the checks [GIVE_UP] has passed, counts what showed and ended, forgets the checks that have nothing
+     * Gives up on the checks that had their time ([Watch.givenUp]), counts what showed and ended, forgets the checks that have nothing
      * left to show, and sets [states]. Returns the next moment a mark changes, for the next tick, or null.
      */
     fun tick(now: Instant): Instant? {
@@ -126,9 +146,10 @@ class ParcelChecks(private val count: (event: String, reason: String?) -> Unit =
         val iterator = watches.entries.iterator()
         while (iterator.hasNext()) {
             val watch = iterator.next().value
-            if (watch.ended == null && now >= watch.show.plus(GIVE_UP)) {
-                watch.ended = watch.show.plus(GIVE_UP)
-                watch.outcome = Outcome.NoAnswer
+            val (end, left) = watch.givenUp
+            if (watch.ended == null && now >= end) {
+                watch.ended = end
+                watch.outcome = left
             }
             val showed = now >= watch.show && watch.ended.let { it == null || it >= watch.show }
             if (showed && !watch.shownCounted) {
@@ -141,11 +162,12 @@ class ParcelChecks(private val count: (event: String, reason: String?) -> Unit =
                 count(outcome.event, watch.reason)
             }
             // A check that ended with an answer, or never showed, leaves nothing behind once its last moment has passed.
-            if (watch.ended != null && outcome != Outcome.NoAnswer && now >= watch.show.plus(MIN_SHOWN)) {
+            // One the app gave up on is remembered, so that the reads that still mark it show nothing new.
+            if (watch.ended != null && outcome != Outcome.NoAnswer && outcome != Outcome.NotAsked && now >= watch.show.plus(MIN_SHOWN)) {
                 iterator.remove()
                 continue
             }
-            for (moment in listOf(watch.show, watch.show.plus(MIN_SHOWN), watch.show.plus(SLOW_AFTER), watch.show.plus(GIVE_UP))) {
+            for (moment in listOf(watch.show, watch.show.plus(MIN_SHOWN), watch.show.plus(SLOW_AFTER), end)) {
                 if (moment > now && (next == null || moment < next)) next = moment
             }
         }
@@ -170,8 +192,14 @@ class ParcelChecks(private val count: (event: String, reason: String?) -> Unit =
         /** From then the page says it is still checking. */
         val SLOW_AFTER: Duration = Duration.ofSeconds(10)
 
-        /** Then the app stops waiting, and says the carrier didn't answer. */
+        /** The app gives the carrier this long to answer, from when it is asked, then says it didn't. */
         val GIVE_UP: Duration = Duration.ofSeconds(45)
+
+        /**
+         * A check still waiting its turn in Peek's queue by then leaves the parcel as it was: nobody was asked, so nobody
+         * is blamed.
+         */
+        val QUEUED_FOR: Duration = Duration.ofMinutes(3)
 
         /** How often the store asks after the checks it follows. */
         val POLL: Duration = Duration.ofSeconds(2)

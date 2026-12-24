@@ -6,6 +6,7 @@ import { clientInputs, withSuggestedInputs } from '../../../src/server/suggested
 import { loadAppNotices, peekApp, servedAppNotice } from '../../../src/server/appNotices';
 import { loadCarrierOutages } from '../../../src/server/carrierOutages';
 import { openingChecksFor } from '../../../src/server/openingChecks';
+import { checkingFields } from '../../../src/server/supabase';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -14,8 +15,8 @@ export const runtime = 'nodejs';
  * Lists the account's parcels and records that its apps read them, unless the read comes from an app or page out of
  * sight (`hidden=true`): their parcels are checked at the pace of ones on screen only while someone looks. Opened after
  * a while away, the apps get the parcels out for delivery or expected today checked first: each such check queued or
- * under way, and a refresh's while it runs, is in `checking` and marks its parcel's `checking_since` and
- * `checking_reason` (openingChecks.ts), on hidden reads too.
+ * under way, and a refresh's while it runs, is in `checking` and marks its parcel's `checking_since`,
+ * `checking_reason` and, until it starts, `checking_queued` (openingChecks.ts), on hidden reads too.
  */
 export const GET = apiRoute(async (context) => {
   const search = new URL(context.request.url).searchParams;
@@ -35,7 +36,7 @@ export const GET = apiRoute(async (context) => {
   const served = packages.map((row) => {
     const check = underWay.get(String(row.id));
     return withEventPlaces(withSuggestedInputs(
-      check ? { ...row, checking_since: check.since, checking_reason: check.reason } : row, inputs), { destination: true });
+      check ? { ...row, ...checkingFields(check) } : row, inputs), { destination: true });
   });
   // With its archived parcels, the list holds every delivery the usual town is worked out from.
   const notice = servedAppNotice(app, context.request);

@@ -276,7 +276,7 @@ export function rememberParcel({ id, view, key, name, shop, suggestedName, sugge
     updatedAt: current?.occurredAt ?? null,
     lastSeenAt: new Date(now).toISOString(),
     // A check under way as the parcel is saved is long over when the copy is next shown (parcelCheck.ts).
-    snapshot: view.parcel.checkingSince ? { ...view, parcel: { ...view.parcel, checkingSince: undefined, checkingReason: undefined } } : view,
+    snapshot: view.parcel.checkingSince ? { ...view, parcel: { ...view.parcel, checkingSince: undefined, checkingReason: undefined, checkingQueued: undefined } } : view,
     openedNews: kept ?? view.parcel.newsAt ?? SEEN_BEFORE_ANY_NEWS,
     ...(existing?.archivedAt ? { archivedAt: existing.archivedAt } : {}),
     ...(note ? { note } : {}),

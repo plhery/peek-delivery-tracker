@@ -19,7 +19,7 @@ import {
 } from '../../../../../src/server/publicParcels';
 import { loadAppNotices, peekApp, servedAppNotice } from '../../../../../src/server/appNotices';
 import { loadCarrierOutages } from '../../../../../src/server/carrierOutages';
-import { readerCheck, SupabaseError, type SupabaseServiceClient, type UnderWay } from '../../../../../src/server/supabase';
+import { checkingFields, readerCheck, SupabaseError, type SupabaseServiceClient, type UnderWay } from '../../../../../src/server/supabase';
 import { isOpenedParcelSyncDue, refreshHold } from '../../../../../src/server/trackingSync';
 import { UNDER_WAY_MS } from '../../../../../src/server/openingChecks';
 import type { JsonObject } from '../../../../../src/server/types';
@@ -65,9 +65,10 @@ async function refreshable(service: SupabaseServiceClient, parcel: JsonObject, n
  * every 2 minutes, whatever the carrier's interval between scheduled checks, and
  * hourly once refreshes made the parcel's day's checks.
  * While the check an opening queued is queued or running, or the owner's refresh
- * runs, for up to 10 minutes, the parcel carries `checking_since` and
- * `checking_reason`, on reads out of sight too, and the page shows it being
- * checked. Not before the parcel's first check, which the page shows its own way.
+ * runs, for up to 10 minutes, the parcel carries `checking_since`,
+ * `checking_reason` and, until the check starts, `checking_queued`, on reads
+ * out of sight too, and the page shows it being checked. Not before the
+ * parcel's first check, which the page shows its own way.
  */
 export const GET = apiRoute<LinkParameters>(async (context) => {
   const { linkId } = await context.route.params;
@@ -122,7 +123,7 @@ export const GET = apiRoute<LinkParameters>(async (context) => {
   const notice = servedAppNotice(app, context.request);
   return json({
     ...publicParcelResponse(checking
-      ? { ...found, package: { ...found.package, checking_since: checking.since, checking_reason: checking.reason } } : found,
+      ? { ...found, package: { ...found.package, ...checkingFields(checking) } } : found,
       parcelAlerts(service), { inputs: clientInputs(context.request) }),
     ...(checkQueued ? { checkQueued } : {}),
     ...(notice ? { notice } : {}),

@@ -552,18 +552,18 @@ class ParcelLinkTests {
         assertEquals(emptyList<Duration>(), waits)
         assertEquals(3, reads)
 
-        // A first check that never lands is read for about a minute, ten seconds apart at most.
-        answers = MutableList(20) { first }
+        // A first check that never lands is read for about three minutes, ten seconds apart at most.
+        answers = MutableList(30) { first }
         store.open(ParcelLinkRoute(linkId))
         store.load()
         store.followCheck { waits.add(it) }
-        assertEquals(10, waits.size)
+        assertEquals(22, waits.size)
         assertEquals(10.seconds, waits.last())
-        assertTrue(waits.dropLast(1).fold(Duration.ZERO, Duration::plus) < 60.seconds)
-        assertTrue(waits.fold(Duration.ZERO, Duration::plus) >= 60.seconds)
+        assertTrue(waits.dropLast(1).fold(Duration.ZERO, Duration::plus) < 180.seconds)
+        assertTrue(waits.fold(Duration.ZERO, Duration::plus) >= 180.seconds)
 
         // The link opened again, or the service asking for a pause, ends the reads.
-        answers = MutableList(20) { queued }
+        answers = MutableList(30) { queued }
         store.open(ParcelLinkRoute(linkId))
         store.load()
         reads = 0
@@ -640,7 +640,7 @@ class ParcelLinkTests {
         assertFalse(store.catchingUp)
 
         // A check that has not landed once the quick reads end holds nothing back, nor does a later answer about it.
-        answers = MutableList(20) { queued }
+        answers = MutableList(30) { queued }
         store.open(ParcelLinkRoute(linkId))
         store.load()
         assertTrue(store.catchingUp)

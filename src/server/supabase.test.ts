@@ -1923,7 +1923,7 @@ describe('checks a reader waits for', () => {
   const startedAt = '2026-10-02T10:34:30+00:00';
 
   it('reads an opening\'s check from when it was queued, and a refresh\'s only while it runs, from when it started', () => {
-    expect(readerCheck({ reason: 'opened', state: 'queued', requested_at: queuedAt })).toEqual({ since: queuedAt, reason: 'opened' });
+    expect(readerCheck({ reason: 'opened', state: 'queued', requested_at: queuedAt })).toEqual({ since: queuedAt, reason: 'opened', queued: true });
     expect(readerCheck({ reason: 'opened', state: 'running', requested_at: queuedAt, started_at: startedAt }))
       .toEqual({ since: queuedAt, reason: 'opened' });
     expect(readerCheck({ reason: 'refresh', state: 'running', requested_at: queuedAt, started_at: startedAt }))
@@ -1941,7 +1941,7 @@ describe('checks a reader waits for', () => {
       { id: 'refresh', package_id: 'b', user_id: 'owner', reason: 'refresh', state: 'running', requested_at: queuedAt, started_at: startedAt },
     ] }));
     await expect(client.readerChecksUnderWay('owner', new Date('2026-10-02T10:25:00Z'))).resolves.toEqual([
-      { packageId: 'a', jobId: 'opened', since: queuedAt, reason: 'opened' },
+      { packageId: 'a', jobId: 'opened', since: queuedAt, reason: 'opened', queued: true },
       { packageId: 'b', jobId: 'refresh', since: startedAt, reason: 'refresh' },
     ]);
     const read = params(String(request.mock.calls[0]![0]));

@@ -1,6 +1,6 @@
 import { act, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { CHECK_GIVE_UP_MS, CHECK_MIN_SHOWN_MS, CHECK_SLOW_AFTER_MS, resetParcelChecks } from '../lib/parcelCheck';
+import { CHECK_GIVE_UP_MS, CHECK_MIN_SHOWN_MS, CHECK_QUEUED_MS, CHECK_SLOW_AFTER_MS, resetParcelChecks } from '../lib/parcelCheck';
 import { LINK_ID, testView } from '../test/parcelLinks';
 import { servingGuides } from '../test/guidePages';
 import { renderOnPeek } from '../test/site';
@@ -87,6 +87,37 @@ describe('a link’s parcel checked with its carrier as the link opens', () => {
     expect(document.querySelector('.check-sweep, .tracking-journal__checking')).toBeNull();
     expect(screen.getByText('DHL didn’t answer just now.', { selector: '.peekp-card__check--failed' })).toBeVisible();
     expect(counted()).toEqual(['parcel-checking-shown', 'parcel-checking-no-answer']);
+  });
+
+  it('is still at it while the check waits its turn in the queue, and gives the carrier its time once it is asked', async () => {
+    mocks.read.mockResolvedValue(checking({ checkingQueued: true }));
+    open();
+    await pass(CHECK_GIVE_UP_MS + 30_000);
+    expect(screen.getByText('Still checking with DHL…', { selector: '.peekp-card__check' })).toBeVisible();
+    // Its turn comes: the page hears of it within ten seconds, and waits as long as for any carrier.
+    mocks.read.mockResolvedValue(checking());
+    await pass(10_000);
+    await pass(CHECK_GIVE_UP_MS - 1_000 - 10_000);
+    expect(screen.getByText('Still checking with DHL…', { selector: '.peekp-card__check' })).toBeVisible();
+    await pass(11_000);
+    expect(screen.getByText('DHL didn’t answer just now.', { selector: '.peekp-card__check--failed' })).toBeVisible();
+    expect(counted()).toEqual(['parcel-checking-shown', 'parcel-checking-no-answer']);
+  });
+
+  it('blames no carrier for a check that never left the queue, and shows it no more', async () => {
+    mocks.read.mockResolvedValue(checking({ checkingQueued: true }));
+    open();
+    await pass(CHECK_QUEUED_MS);
+    expect(document.querySelector('.check-sweep, .tracking-journal__checking, .peekp-card__check')).toBeNull();
+    expect(counted()).toEqual(['parcel-checking-shown', 'parcel-checking-no-news']);
+    // Its turn comes after all: the parcel changes as it answers, with no mark before.
+    mocks.read.mockResolvedValue(checking());
+    await pass(60_000);
+    expect(document.querySelector('.check-sweep, .tracking-journal__checking, .peekp-card__check')).toBeNull();
+    mocks.read.mockResolvedValue(answered(true));
+    await pass(120_000);
+    expect(document.querySelector('.check-sweep, .tracking-journal__checking, .peekp-card__check')).toBeNull();
+    expect(counted()).toEqual(['parcel-checking-shown', 'parcel-checking-no-news']);
   });
 
   it('looks as before when no check is under way', async () => {

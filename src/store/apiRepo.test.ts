@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import contractFixture from '../../contracts/fixtures/delivery-api.json';
 import { ApiAuthenticationError } from '../lib/apiClient';
+import { CHECK_QUEUED_MS } from '../lib/parcelCheckTimes';
 import { RateLimiter } from '../server/rateLimit';
 import { ParcelAlreadyExistsError, RefreshTimeoutError } from '../types';
 import { API_CACHE_KEY, browserStorage, clearApiCache, createApiRepo, SERVER_UPDATE_MESSAGE, toEvent } from './apiRepo';
@@ -980,6 +981,34 @@ describe('createApiRepo', () => {
     expect(onChange).toHaveBeenCalledTimes(1);
     await vi.advanceTimersByTimeAsync(60_000);
     expect(jobReads).toBe(2);
+    unsubscribe();
+  });
+
+  it('follows a check that waits its turn for three minutes, and reads the list again as it starts', async () => {
+    const jobId = contractFixture.job.id;
+    let status = 'queued';
+    const fetch = vi.fn(async (path: string) => path.startsWith('/api/sync/jobs?')
+      ? response({ jobs: [{ ...contractFixture.job, status }] })
+      : response({ packages: [{ ...packageRow, checking_since: '2026-12-11T09:30:00.000Z', checking_reason: 'opened',
+        ...status === 'queued' ? { checking_queued: true } : {} }], checking: [{ packageId: packageRow.id, jobId }] }));
+    vi.stubGlobal('fetch', fetch);
+    const repo = createApiRepo();
+    const onChange = vi.fn(() => void repo.list());
+    const unsubscribe = repo.subscribe!(onChange);
+    expect((await repo.list())[0].checkingQueued).toBe(true);
+    // The list is read every 30 s besides: the next time in 14 s.
+    await vi.advanceTimersByTimeAsync(CHECK_QUEUED_MS - 14_000);
+    onChange.mockClear();
+    status = 'running';
+    await vi.advanceTimersByTimeAsync(2_000);
+    expect(onChange).toHaveBeenCalledTimes(1);
+    expect((await repo.list())[0].checkingQueued).toBeUndefined();
+    // Then the carrier has its 45 s, though 12 were left of the three minutes.
+    await vi.advanceTimersByTimeAsync(30_000);
+    onChange.mockClear();
+    status = 'succeeded';
+    await vi.advanceTimersByTimeAsync(2_000);
+    expect(onChange).toHaveBeenCalledTimes(1);
     unsubscribe();
   });
 

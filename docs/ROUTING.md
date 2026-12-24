@@ -807,9 +807,12 @@ the parcels due before them ([openingChecks.ts](../src/server/openingChecks.ts))
 would, is dropped when the schedule would not check the parcel now, and counts for the run as made 2 minutes later, at
 the run's own next check, so no carrier is asked more often. Until each ends, for up to 10 minutes, every read of the
 list names it in `checking` for the apps to follow and marks its parcel's `checking_since`; a read out of sight
-(`hidden=true`) reports these and starts none. The web, Android and the iPhone app follow them on `/api/sync/jobs` every 2 seconds for
-up to 45 seconds and reload the list as one ends; meanwhile the parcel's status words shimmer, and if its last check
-didn't move, the card says how long ago it was checked and the page that the carrier didn't answer
+(`hidden=true`) reports these and starts none. One still waiting its turn, whose carrier nobody has asked yet, is marked
+`checking_queued` too. The web, Android and the iPhone app follow them on `/api/sync/jobs` every 2 seconds and reload the
+list as one starts and as one ends; meanwhile the parcel's status words shimmer. A carrier has 45 seconds from when it is
+asked: if the parcel's last check didn't move by then, the card says how long ago it was checked and the page that the
+carrier didn't answer. A check still waiting its turn after 3 minutes is no longer followed, and the parcel shows its
+ordinary line again
 ([parcelCheck.ts](../src/lib/parcelCheck.ts), [ParcelChecks.kt](../android/core/src/main/kotlin/com/plhery/peekdeliverytracker/core/ParcelChecks.kt), [ParcelChecks.swift](../ios/PeekDeliveryTracker/ParcelChecks.swift)). A parcel at any other stage changes over hours, and the next run takes it.
 A refresh of the list queues its parcels in the order its checks take turns, as checks of one account do: out for
 delivery first, then the others on their way, delivered or returned ones last, each the longest unchecked first

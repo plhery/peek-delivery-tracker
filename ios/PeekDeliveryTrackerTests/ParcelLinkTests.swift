@@ -405,18 +405,18 @@ final class ParcelLinkTests: XCTestCase {
         XCTAssertEqual(waits, [])
         XCTAssertEqual(reads, 3)
 
-        // A first check that never lands is read for about a minute, ten seconds apart at most.
-        answers = Array(repeating: first, count: 20)
+        // A first check that never lands is read for about three minutes, ten seconds apart at most.
+        answers = Array(repeating: first, count: 30)
         store.open(ParcelLinkRoute(id: linkID))
         await store.load()
         await store.followCheck(sleep: { waits.append($0) })
-        XCTAssertEqual(waits.count, 10)
+        XCTAssertEqual(waits.count, 22)
         XCTAssertEqual(waits.last, .seconds(10))
-        XCTAssertLessThan(waits.dropLast().reduce(Duration.zero, +), .seconds(60))
-        XCTAssertGreaterThanOrEqual(waits.reduce(Duration.zero, +), .seconds(60))
+        XCTAssertLessThan(waits.dropLast().reduce(Duration.zero, +), .seconds(180))
+        XCTAssertGreaterThanOrEqual(waits.reduce(Duration.zero, +), .seconds(180))
 
         // The link opened again, or the service asking for a pause, ends the reads.
-        answers = Array(repeating: queued, count: 20)
+        answers = Array(repeating: queued, count: 30)
         store.open(ParcelLinkRoute(id: linkID))
         await store.load()
         reads = 0
@@ -587,7 +587,7 @@ final class ParcelLinkTests: XCTestCase {
         XCTAssertFalse(store.catchingUp)
 
         // A check that has not landed once the quick reads end holds nothing back, nor does a later answer about it.
-        answers = Array(repeating: queued, count: 20)
+        answers = Array(repeating: queued, count: 30)
         store.open(ParcelLinkRoute(id: linkID))
         await store.load()
         XCTAssertTrue(store.catchingUp)

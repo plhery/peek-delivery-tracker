@@ -169689,6 +169689,11 @@
             "$ref": "#/components/schemas/CheckingReason",
             "description": "Why the reader waits for the check checking_since marks, present with it: the apps or the link opened (opened), or someone refreshed (refresh). The apps count the checks they show by it."
           },
+          "checking_queued": {
+            "type": "boolean",
+            "const": true,
+            "description": "Set while the check checking_since marks still waits its turn in Peek's queue: no carrier has been asked yet. The apps keep saying they are still checking, for 3 minutes at most, and say a carrier didn't answer only 45 seconds after this clears. Absent once the check runs, and from older servers."
+          },
           "sync_status": {
             "$ref": "#/components/schemas/SyncStatus"
           },
@@ -172488,6 +172493,11 @@
           "checking_reason": {
             "$ref": "#/components/schemas/CheckingReason",
             "description": "Why the reader waits for the check checking_since marks, present with it: the apps or the link opened (opened), or someone refreshed (refresh). The apps count the checks they show by it."
+          },
+          "checking_queued": {
+            "type": "boolean",
+            "const": true,
+            "description": "Set while the check checking_since marks still waits its turn in Peek's queue: no carrier has been asked yet. The apps keep saying they are still checking, for 3 minutes at most, and say a carrier didn't answer only 45 seconds after this clears. Absent once the check runs, and from older servers."
           },
           "sync_status": {
             "$ref": "#/components/schemas/SyncStatus"

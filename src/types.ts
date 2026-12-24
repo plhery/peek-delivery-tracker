@@ -189,6 +189,8 @@ export interface Parcel {
   checkingSince?: string;
   /** Why the reader waits for that check (served `checking_reason`): the apps or a link opened, or someone refreshed. */
   checkingReason?: 'opened' | 'refresh';
+  /** That check still waits its turn in Peek's queue: no carrier has been asked yet (served `checking_queued`). */
+  checkingQueued?: true;
   syncStatus: SyncStatus;
   syncError?: string;
   trackingUrl?: string;

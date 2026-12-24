@@ -24,6 +24,7 @@ extension Parcel {
             checkedAt: package.checkedAt,
             checkingSince: package.checkingSince,
             checkingReason: package.checkingReason,
+            checkingQueued: package.checkingQueued,
             syncStatus: package.syncStatus,
             syncError: package.syncError,
             trackingURL: package.trackingURL,
@@ -84,6 +85,7 @@ extension Parcel {
         // The copy this iPhone keeps marks no check: one under way as it was read is long over when it is next shown.
         checkingSince = nil
         checkingReason = nil
+        checkingQueued = nil
         guard link.role == .owner else { return }
         if let given = link.postcode, let postcode = given.postcode.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty {
             dpdPostcode = postcode
@@ -417,7 +419,7 @@ final class ParcelLinkStore: ObservableObject {
 
     /// Reads the link again while its parcel waits for a check: until the first one lands, and while an answer says one
     /// is queued or under way (`checkQueued`, as opening the link queues one when the parcel is due). After 1 s, then
-    /// ever more slowly up to 10 s, for about a minute, as the web page does: the check's result shows as it lands
+    /// ever more slowly up to 10 s, for about three minutes, as the web page does: the check's result shows as it lands
     /// rather than at the next pull. With the app away from the screen (`setOnScreen`) nothing is read until it is back,
     /// then at once. A link opened again or gone, or the service asking for a pause, ends it, and with it `catchingUp`.
     func followCheck(sleep: @MainActor (Duration) async throws -> Void = { try await Task.sleep(for: $0) }) async {
@@ -476,7 +478,7 @@ final class ParcelLinkStore: ObservableObject {
 
     static let checkReadFirst = Duration.seconds(1)
     static let checkReadMax = Duration.seconds(10)
-    static let checkReadFor = Duration.seconds(60)
+    static let checkReadFor = Duration.seconds(ParcelChecks.queuedFor)
 
     /// The parcel's first check has not landed yet, or the service says a check is on its way.
     static func awaitsCheck(_ response: PublicParcelResponse) -> Bool {

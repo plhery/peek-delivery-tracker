@@ -285,8 +285,8 @@ Key server modules:
     parcel's page says "No delivery recorded yet" in place of when the parcel was expected; the apps still say "Out
     for delivery".
   - Opening a lookup's link queues a check once its cadence has come round, and the answer
-    says so (`checkQueued`): the page reads again after 1 s, then more slowly up to 10 s, for a
-    minute at most, so the check's result shows as it lands rather than 30 s later. The iPhone
+    says so (`checkQueued`): the page reads again after 1 s, then more slowly up to 10 s, for
+    3 minutes at most, so the check's result shows as it lands rather than 30 s later. The iPhone
     and Android apps' link sheets do the same, also until the parcel's first check lands, and so
     do the lists of the parcels they follow without an account; an app away from the screen reads
     nothing until it is back.

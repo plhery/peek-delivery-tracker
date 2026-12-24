@@ -891,6 +891,8 @@ describe('reading a parcel link', () => {
     expect(due.checkQueued).toBe(true);
     expect(due.package.checking_since).toBe('2026-10-02T10:34:58+00:00');
     expect(due.package.checking_reason).toBe('opened');
+    // It still waits its turn: no carrier has been asked.
+    expect(due.package.checking_queued).toBe(true);
 
     // Out of sight the read starts nothing, and finds the check under way.
     const underWay = vi.spyOn(SupabaseServiceClient.prototype, 'readerCheckUnderWay')
@@ -901,6 +903,7 @@ describe('reading a parcel link', () => {
     expect(underWay).toHaveBeenCalledExactlyOnceWith(packageId, new Date('2026-10-02T10:25:00Z'));
     expect(hidden).not.toHaveProperty('checkQueued');
     expect(hidden.package.checking_since).toBe('2026-10-02T10:34:58+00:00');
+    expect(hidden.package).not.toHaveProperty('checking_queued');
 
     // The owner's refresh shows once it runs, from when it started.
     find({}, { last_synced_at: '2026-10-02T10:35:00+00:00' });

@@ -7,8 +7,10 @@ export const CHECK_SHOW_AFTER_MS = 300;
 export const CHECK_MIN_SHOWN_MS = 800;
 /** From then the page says it is still checking. */
 export const CHECK_SLOW_AFTER_MS = 10_000;
-/** The page stops waiting then, and says the carrier didn't answer. */
+/** The page gives the carrier this long to answer, from when it is asked, then says it didn't. */
 export const CHECK_GIVE_UP_MS = 45_000;
+/** A check still waiting its turn in Peek's queue by then leaves the parcel as it was: nobody was asked, so nobody is blamed. */
+export const CHECK_QUEUED_MS = 3 * 60_000;
 /**
  * A refresh waits this long for its checks, then leaves the rest to the parcels' marks: a refresh's parcels take turns,
  * so a long list's last check can start a minute later.

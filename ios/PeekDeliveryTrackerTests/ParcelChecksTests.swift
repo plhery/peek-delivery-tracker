@@ -23,10 +23,11 @@ final class ParcelChecksTests: XCTestCase {
         reason: CheckingReason? = nil,
         checkedAt: String? = "2026-12-12T07:00:00Z",
         lastSyncedAt: String? = "2026-12-12T07:00:00Z",
-        newsAt: String? = "2026-12-11T18:00:00Z"
+        newsAt: String? = "2026-12-11T18:00:00Z",
+        queued: Bool? = nil
     ) -> Parcel {
         Parcel(id: id, trackingNumber: "TESTPARCEL678", label: "Synthetic parcel", carrier: .dhl, createdAt: "2026-12-01T08:00:00Z",
-               lastSyncedAt: lastSyncedAt, checkedAt: checkedAt, checkingSince: checkingSince, checkingReason: reason, syncStatus: .ok,
+               lastSyncedAt: lastSyncedAt, checkedAt: checkedAt, checkingSince: checkingSince, checkingReason: reason, checkingQueued: queued, syncStatus: .ok,
                notificationsMuted: false, newsAt: newsAt)
     }
 
@@ -51,6 +52,32 @@ final class ParcelChecksTests: XCTestCase {
         XCTAssertNil(checks.tick(now: at(45_000)))
         XCTAssertEqual(checks.states, [id: .failed])
         XCTAssertEqual(counted.events, ["parcel-checking-shown", "parcel-checking-no-answer"])
+    }
+
+    func testACheckWaitingItsTurnIsStillAtItAndItsCarrierHasItsTimeFromWhenItIsAsked() {
+        _ = checks.observe([parcel(since, queued: true)], now: at(0))
+        _ = checks.tick(now: at(100_000))
+        XCTAssertEqual(state(100_000), .slow)
+        assertMoment(checks.observe([parcel(since)], now: at(100_000)), 145_000)
+        // A later read of the same check gives it no more time.
+        _ = checks.observe([parcel(since)], now: at(110_000))
+        XCTAssertEqual(state(144_999), .slow)
+        XCTAssertEqual(state(145_000), .failed)
+        _ = checks.tick(now: at(145_000))
+        XCTAssertEqual(counted.events, ["parcel-checking-shown", "parcel-checking-no-answer"])
+    }
+
+    func testACheckThatNeverLeftTheQueueBlamesNoCarrierAndShowsNoMore() {
+        _ = checks.observe([parcel(since, queued: true)], now: at(0))
+        XCTAssertEqual(state(179_999), .slow)
+        XCTAssertNil(state(180_000))
+        XCTAssertNil(checks.tick(now: at(180_000)))
+        XCTAssertEqual(checks.states, [:])
+        // Its turn comes after all: the parcel changes as it answers, with no mark before.
+        _ = checks.observe([parcel(since)], now: at(200_000))
+        _ = checks.observe([parcel(checkedAt: "2026-12-12T09:04:00Z", lastSyncedAt: "2026-12-12T09:04:00Z")], now: at(240_000))
+        XCTAssertNil(state(240_000))
+        XCTAssertEqual(counted.events, ["parcel-checking-shown", "parcel-checking-no-news"])
     }
 
     func testACheckThatStartsWhileTheParcelIsOnScreenShowsAMomentLater() {

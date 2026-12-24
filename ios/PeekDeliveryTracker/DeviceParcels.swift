@@ -554,10 +554,11 @@ final class DeviceParcels {
     /// every parcel again anyway.
     private var checking: Set<String> = []
     /// When the check under way as each link was last read started (`checking_since`), which its parcel shows while it
-    /// runs (`ParcelChecks`), as an account's list does, and what started it (`checking_reason`). Not kept on file
-    /// either: the copy marks no check.
+    /// runs (`ParcelChecks`), as an account's list does, what started it (`checking_reason`), and the links whose check
+    /// still waits its turn (`checking_queued`). Not kept on file either: the copy marks no check.
     private var checkingSince: [String: String] = [:]
     private var checkingReason: [String: CheckingReason] = [:]
+    private var checkingQueued: Set<String> = []
     /// How often each link was filed again here, by its id (`refiled`): a read sent before is older than its answer.
     private var refilings: [String: Int] = [:]
     private var savedForgetting: [String: String]
@@ -642,6 +643,7 @@ final class DeviceParcels {
         if response?.checkQueued == true { checking.insert(linkID) } else { checking.remove(linkID) }
         checkingSince[linkID] = response?.package.checkingSince
         checkingReason[linkID] = response?.package.checkingReason
+        if response?.package.checkingQueued == true { checkingQueued.insert(linkID) } else { checkingQueued.remove(linkID) }
     }
 
     /// `lookupCountry`: a country picked for this number, in place of the device's.
@@ -1675,6 +1677,7 @@ final class DeviceParcels {
         // The check under way as it was last read, which the saved copy never marks.
         parcel.checkingSince = entry.isFrozen ? nil : checkingSince[entry.linkID]
         parcel.checkingReason = entry.isFrozen ? nil : checkingReason[entry.linkID]
+        parcel.checkingQueued = !entry.isFrozen && checkingQueued.contains(entry.linkID) ? true : nil
         // Without an account, the device keeps what was seen: the news it had when the parcel was last opened here.
         parcel.seenAt = entry.openedNews ?? parcel.newsAt
         // Its bell shows whether it was turned off here.

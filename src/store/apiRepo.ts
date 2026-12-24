@@ -1,6 +1,6 @@
 import { storedPostcodeCountry } from '../lib/postcodeStored';
 import { withDeliveryMark } from '../lib/markedDelivery';
-import { CHECK_GIVE_UP_MS, REFRESH_FOLLOW_MS, REFRESH_HOLD_MS } from '../lib/parcelCheckTimes';
+import { CHECK_GIVE_UP_MS, CHECK_QUEUED_MS, REFRESH_FOLLOW_MS, REFRESH_HOLD_MS } from '../lib/parcelCheckTimes';
 import { ApiAuthenticationError, authenticatedFetch, CLIENT_INPUTS, type ApiAuth } from '../lib/apiClient';
 import { NoteFileError, uploadProblem, withoutFile } from '../lib/parcelNote';
 import { announceOrders } from '../lib/parcelOrdersApi';
@@ -105,6 +105,7 @@ function parseCachedParcels(serialized: string | null): ParcelWithEvents[] | nul
     for (const parcel of value as ParcelWithEvents[]) {
       delete parcel.checkingSince;
       delete parcel.checkingReason;
+      delete parcel.checkingQueued;
     }
     return value as ParcelWithEvents[];
   } catch {
@@ -240,6 +241,7 @@ function packageParcel(row: ApiPackageRow): ParcelWithEvents {
     checkedAt: row.checked_at ?? undefined,
     checkingSince: row.checking_since ?? undefined,
     checkingReason: row.checking_since ? row.checking_reason ?? undefined : undefined,
+    checkingQueued: row.checking_since && row.checking_queued ? true : undefined,
     syncStatus: row.sync_status,
     syncError: row.sync_error ?? undefined,
     trackingUrl: row.tracking_url ?? undefined,
@@ -570,17 +572,18 @@ export function createApiRepo(
   }
 
   /**
-   * Follows the checks an opening of the apps brought forward (the list's `checking`) every two seconds, for at most
-   * 45 s, and reads the list again as soon as some have ended, so their parcels settle within about two seconds rather
-   * than at the next poll. A refresh's checks (`refresh`) are followed for 2 minutes, as its parcels take turns, and the
-   * list is read again as each starts too, so its parcel shows it being checked. Several that start or end together
-   * come in one read.
+   * Follows the checks an opening of the apps brought forward (the list's `checking`) every two seconds, for as long as
+   * their marks show (`running`, or `queued` until each starts), and reads the list again as soon as some have ended, so
+   * their parcels settle within about two seconds rather than at the next poll. A refresh's checks are followed for
+   * 2 minutes, as its parcels take turns. The list is read again as one that waited its turn starts too, so its parcel
+   * shows it being checked, or gives its carrier the time to answer. Several that start or end together come in one read.
    */
-  function followChecks(jobIds: string[], refresh = false) {
-    const until = Date.now() + (refresh ? REFRESH_FOLLOW_MS : CHECK_GIVE_UP_MS);
+  function followChecks(jobIds: string[], kind: 'running' | 'queued' | 'refresh') {
+    const until = Date.now() + (kind === 'refresh' ? REFRESH_FOLLOW_MS : kind === 'queued' ? CHECK_QUEUED_MS : CHECK_GIVE_UP_MS);
     for (const jobId of jobIds) {
-      if (!followedChecks.has(jobId) || refresh) followedChecks.set(jobId, Math.max(until, followedChecks.get(jobId) ?? 0));
-      if (refresh) awaitingStart.add(jobId);
+      if (followedChecks.has(jobId) && kind !== 'refresh') continue;
+      followedChecks.set(jobId, Math.max(until, followedChecks.get(jobId) ?? 0));
+      if (kind !== 'running') awaitingStart.add(jobId);
     }
     if (followTask || followedChecks.size === 0) return;
     const signal = lifecycle.signal;
@@ -603,7 +606,10 @@ export function createApiRepo(
           const started = listed.filter((job) => job.status === 'running' && awaitingStart.has(job.id)).map((job) => job.id);
           const ended = ids.filter((jobId) => !running.has(jobId));
           ended.forEach((jobId) => { followedChecks.delete(jobId); awaitingStart.delete(jobId); });
-          started.forEach((jobId) => awaitingStart.delete(jobId));
+          started.forEach((jobId) => {
+            awaitingStart.delete(jobId);
+            followedChecks.set(jobId, Math.max(Date.now() + CHECK_GIVE_UP_MS, followedChecks.get(jobId) ?? 0));
+          });
           if (ended.length > 0 || started.length > 0) notifySubscriber?.();
         }
       } catch {
@@ -648,7 +654,11 @@ export function createApiRepo(
       throw new OvertakenReadError();
     }
     const parcels = payload.packages.map(toParcel);
-    if (payload.checking?.length) followChecks(payload.checking.map((check) => check.jobId));
+    if (payload.checking?.length) {
+      const queued = new Set(payload.packages.filter((row) => row.checking_queued).map((row) => row.id));
+      followChecks(payload.checking.filter(({ packageId }) => queued.has(packageId)).map(({ jobId }) => jobId), 'queued');
+      followChecks(payload.checking.filter(({ packageId }) => !queued.has(packageId)).map(({ jobId }) => jobId), 'running');
+    }
     const serialized = JSON.stringify(parcels);
     saveReadAt(storage, cacheKey);
     if (latest?.serialized === serialized) return latest.parcels;
@@ -876,7 +886,7 @@ export function createApiRepo(
     // marks: the list is read again as each starts and ends (followChecks).
     async refresh(): Promise<ParcelWithEvents[]> {
       const queued = await request<ApiQueueResponse>('/api/sync', auth, { method: 'POST' });
-      followChecks(queued.jobIds, true);
+      followChecks(queued.jobIds, 'refresh');
       await waitForJobs(queued.jobIds, REFRESH_HOLD_MS);
       return listAfterChecks();
     },
@@ -887,7 +897,7 @@ export function createApiRepo(
         auth,
         { method: 'POST' },
       );
-      followChecks(queued.jobIds, true);
+      followChecks(queued.jobIds, 'refresh');
       await waitForJobs(queued.jobIds, REFRESH_HOLD_MS);
       const parcels = await listAfterChecks();
       const parcel = parcels.find((candidate) => candidate.id === id || candidate.originalParcelId === id

@@ -730,6 +730,7 @@ export function publicParcelResponse(
       ...(!wrapped && typeof row.checking_since === 'string' ? { checking_since: row.checking_since } : {}),
       ...(!wrapped && typeof row.checking_since === 'string' && (row.checking_reason === 'opened' || row.checking_reason === 'refresh')
         ? { checking_reason: row.checking_reason } : {}),
+      ...(!wrapped && typeof row.checking_since === 'string' && row.checking_queued === true ? { checking_queued: true } : {}),
       sync_status: String(row.sync_status) as ApiSyncStatus,
       sync_error: typeof row.sync_error === 'string' && SYNC_ERROR_CODE.test(row.sync_error) ? row.sync_error : null,
       // A stored link is always a private credential (Planzer, Dachser, a Freightways sender's account), and a postcode is the recipient's.

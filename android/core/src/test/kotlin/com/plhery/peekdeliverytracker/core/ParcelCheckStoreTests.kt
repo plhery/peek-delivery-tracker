@@ -37,6 +37,7 @@ class ParcelCheckStoreTests {
     /** The account's side: its parcel, the check under way until `answered`, and the job asked after. */
     private inner class Server(private val clock: () -> Instant) {
         var answered = false
+        var queued = false
         var failing = false
         val jobAsks = mutableListOf<String>()
         var listReads = 0
@@ -45,6 +46,7 @@ class ParcelCheckStoreTests {
             id = parcelId, trackingNumber = "TESTPARCEL678", label = "Synthetic parcel", carrier = CarrierId.Dhl,
             createdAt = "2026-12-01T08:00:00Z", syncStatus = SyncStatus.Ok, notificationsMuted = false,
             checkingSince = if (answered) null else "2026-12-12T09:00:00Z",
+            checkingQueued = if (queued) true else null,
             checkedAt = if (answered) "2026-12-12T09:00:03Z" else "2026-12-12T07:00:00Z",
             lastSyncedAt = if (answered) "2026-12-12T09:00:03Z" else "2026-12-12T07:00:00Z",
             newsAt = if (answered) "2026-12-12T09:00:03Z" else "2026-12-11T18:00:00Z",
@@ -62,7 +64,8 @@ class ParcelCheckStoreTests {
                     jsonResponse(500, """{"error":"unavailable"}""")
                 } else {
                     val job = SyncJobResponse(
-                        jobId, if (answered) SyncJobStatus.Succeeded else SyncJobStatus.Running, parcelId, requestedAt = DateParser.isoString(clock()),
+                        jobId, if (answered) SyncJobStatus.Succeeded else if (queued) SyncJobStatus.Queued else SyncJobStatus.Running,
+                        parcelId, requestedAt = DateParser.isoString(clock()),
                     )
                     jsonResponse(200, JsonEncoder.deliveryTracker.encode(SyncJobListResponse.serializer(), SyncJobListResponse(listOf(job))).decodeToString())
                 }
@@ -131,6 +134,28 @@ class ParcelCheckStoreTests {
         assertTrue(asked in 20..23)
         advanceTimeBy(10_000)
         assertEquals(asked, signed.server.jobAsks.size)
+    }
+
+    @Test
+    fun aCheckInTheQueueIsFollowedForThreeMinutesAndReadAgainAsItStarts() = runTest {
+        val signed = signedIn()
+        signed.server.queued = true
+        signed.store.load()
+        advanceTimeBy(100_001)
+        assertEquals(mapOf(parcelId to ParcelCheck.Slow), signed.store.parcelChecksFlow.value)
+        val reads = signed.server.listReads
+
+        signed.server.queued = false
+        advanceTimeBy(2_000)
+        runCurrent()
+        assertEquals(reads + 1, signed.server.listReads)
+        advanceTimeBy(40_000)
+        assertEquals(mapOf(parcelId to ParcelCheck.Slow), signed.store.parcelChecksFlow.value)
+        signed.server.answered = true
+        advanceTimeBy(2_000)
+        runCurrent()
+        assertEquals(emptyMap<UUID, ParcelCheck>(), signed.store.parcelChecksFlow.value)
+        assertEquals(listOf("parcel-checking-shown", "parcel-checking-news"), signed.counted)
     }
 
     @Test

@@ -163761,6 +163761,7 @@ export interface ApiPackageRow {
   "checked_at"?: string;
   "checking_since"?: string;
   "checking_reason"?: ApiCheckingReason;
+  "checking_queued"?: boolean;
   "sync_status": ApiSyncStatus;
   "sync_error": string | null;
   "tracking_url": string | null;
@@ -164349,6 +164350,7 @@ export interface ApiPublicPackage {
   "checked_at"?: string;
   "checking_since"?: string;
   "checking_reason"?: ApiCheckingReason;
+  "checking_queued"?: boolean;
   "sync_status": ApiSyncStatus;
   "sync_error": string | null;
   "tracking_url": string | null;

@@ -3,6 +3,7 @@ import { useI18n } from '../i18n';
 import { trackAction } from '../lib/analytics';
 import { markOvertaken, withDeliveryMark } from '../lib/markedDelivery';
 import { quietRetryDelay } from '../lib/maintenance';
+import { CHECK_QUEUED_MS } from '../lib/parcelCheckTimes';
 import { useSeenWhileOpen } from '../lib/newUpdate';
 import { parcelHasCarrierUpdate } from '../lib/parcelStatus';
 import { fromShop } from '../lib/shops';
@@ -17,13 +18,11 @@ import { onServerUpdate } from './serverUpdates';
 /**
  * Until the first check lands the page asks again after 1 s, then ever more slowly up to 10 s. So it does while
  * an answer says a check is queued or under way (`checkQueued`), as opening the link queues one when the parcel
- * is due: its result shows as it lands rather than at the next 30 s. That lasts a minute at most.
+ * is due: its result shows as it lands rather than at the next 30 s. That lasts as long as the page waits for a
+ * check in the queue.
  */
 const FIRST_CHECK_MS = 1_000;
 const FIRST_CHECK_MAX_MS = 10_000;
-const QUEUED_CHECK_MS = 60_000;
-/** The page is catching up with a check on its way for two minutes at most: nearly every one opening a link queues lands within it. */
-const CATCH_UP_MS = 2 * 60_000;
 /**
  * Afterwards the page asks 30 s after an answer that brought something new, and twice as
  * long after each that did not, up to the pace the server checks the parcel at: every
@@ -85,7 +84,7 @@ export interface ParcelLinkState {
   checking: boolean;
   /**
    * What the page shows may be about to change: no answer came since it opened, so it shows the device's last one, or
-   * the newest answer says a check is queued or under way, for two minutes at most. Opening a link nobody read for a
+   * the newest answer says a check is queued or under way, for three minutes at most. Opening a link nobody read for a
    * while queues one, and the page shows the parcel as it last stood until it lands.
    */
   catchingUp: boolean;
@@ -187,7 +186,7 @@ export function useParcelLink(linkId: string, initial?: ParcelLinkView): ParcelL
     let reading = false;
     let waiting = false;
 
-    const quick = () => !landed || (queuedSince !== null && Date.now() - queuedSince < QUEUED_CHECK_MS);
+    const quick = () => !landed || (queuedSince !== null && Date.now() - queuedSince < CHECK_QUEUED_MS);
     const cadence = () => quick() ? Math.min(FIRST_CHECK_MAX_MS, FIRST_CHECK_MS * 1.5 ** waits++)
       : Math.min(shown && currentStage(shown.parcel.events, shown.parcel.returnHeld) === 'out_for_delivery' ? DELIVERING_MAX_MS : LIVE_MAX_MS, LIVE_MS * 2 ** quiet);
     const stop = () => { clearTimeout(timer); waiting = false; };
@@ -229,7 +228,7 @@ export function useParcelLink(linkId: string, initial?: ParcelLinkView): ParcelL
         // An answer while a check was on its way, and the one it lands in, say nothing of how quiet the parcel is.
         const waited = queuedSince !== null || result.checkQueued === true;
         queuedSince = result.checkQueued ? queuedSince ?? Date.now() : null;
-        setCatchingUp(queuedSince !== null && Date.now() - queuedSince < CATCH_UP_MS);
+        setCatchingUp(queuedSince !== null && Date.now() - queuedSince < CHECK_QUEUED_MS);
         const told = story(result);
         quiet = told === heard ? quiet + (waited ? 0 : 1) : 0;
         heard = told;

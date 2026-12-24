@@ -536,10 +536,10 @@ class ParcelStore(
     private val checks = ParcelChecks { event, reason -> countCheck(event, reason) }
 
     /**
-     * A followed check: until when, and whether a refresh by hand asked for it, whose start is read too (`started` once
-     * it was seen running).
+     * A followed check: until when, and whether its start is read too, as a refresh's or that of one still in the queue
+     * (`started` once it was seen running).
      */
-    private class FollowedCheck(val until: Instant, val refresh: Boolean) {
+    private class FollowedCheck(var until: Instant, val fromStart: Boolean) {
         var started = false
     }
 
@@ -1881,7 +1881,7 @@ class ParcelStore(
     fun deviceExport(): JsonObject {
         val packages = parcels.map { parcel ->
             // A file is no live view: the check under way stays out, and the note's files are named, not their bytes.
-            val shown = exportEncoder.element(Parcel.serializer(), parcel.copy(checkingSince = null, checkingReason = null, files = null)).jsonObject
+            val shown = exportEncoder.element(Parcel.serializer(), parcel.copy(checkingSince = null, checkingReason = null, checkingQueued = null, files = null)).jsonObject
             val files = parcel.files.orEmpty().map { file ->
                 JsonObject(
                     mapOf(
@@ -2527,7 +2527,10 @@ class ParcelStore(
     private suspend fun list(): List<Parcel> {
         if (isDemo) return demo.list()
         val read = api.readPackageList()
-        read.checking?.takeIf { it.isNotEmpty() }?.let { checking -> followChecks(checking.map { it.jobId }) }
+        val queued = read.packages.filter { it.checkingQueued == true }.map { it.id }.toSet()
+        val (waiting, running) = read.checking.orEmpty().partition { it.packageId in queued }
+        if (waiting.isNotEmpty()) followChecks(waiting.map { it.jobId }, ParcelChecks.QUEUED_FOR, fromStart = true)
+        if (running.isNotEmpty()) followChecks(running.map { it.jobId })
         return read.packages
     }
 
@@ -2554,22 +2557,26 @@ class ParcelStore(
     }
 
     /**
-     * Follows checks every two seconds: those an opening of the apps brought forward (the list's `checking`) for at most
-     * 45 s, those a refresh by hand queued for [within] ([ParcelChecks.REFRESH_FOLLOW]). The list is read again as soon
-     * as some have ended, so their parcels settle within about two seconds rather than at the next poll, and as soon as
-     * a refresh's is first seen running, so its parcel's mark shows: a refresh's checks take turns, and one waits its
-     * turn unmarked. One read a poll at most. An error stops it: the next poll settles them.
+     * Follows checks every two seconds: those an opening of the apps brought forward (the list's `checking`) for as long
+     * as their marks show ([ParcelChecks.QUEUED_FOR] until each starts, then [ParcelChecks.GIVE_UP]), those a refresh by
+     * hand queued for [within] ([ParcelChecks.REFRESH_FOLLOW]). The list is read again as soon as some have ended, so
+     * their parcels settle within about two seconds rather than at the next poll, and as soon as one that waited its turn
+     * ([fromStart]) is first seen running: a refresh's parcel then shows its mark, and an opening's gives its carrier the
+     * time to answer. One read a poll at most. An error stops it: the next poll settles them.
      */
-    private fun followChecks(jobIds: List<UUID>, within: Duration = ParcelChecks.GIVE_UP, refresh: Boolean = false) {
+    private fun followChecks(jobIds: List<UUID>, within: Duration = ParcelChecks.GIVE_UP, fromStart: Boolean = false, refresh: Boolean = false) {
         val until = now().plus(within)
         for (jobId in jobIds) {
             val followed = followedChecks[jobId]
             when {
                 // A refresh that names a check already followed follows it as its own.
-                followed == null || (refresh && !followed.refresh) -> followedChecks[jobId] =
-                    FollowedCheck(maxOf(until, followed?.until ?: until), refresh).also { it.started = followed?.started == true }
+                followed == null || (refresh && !followed.fromStart) -> followedChecks[jobId] =
+                    FollowedCheck(maxOf(until, followed?.until ?: until), fromStart || refresh).also { it.started = followed?.started == true }
                 // The list names a refresh's check once it runs, and that read marks its parcel.
-                !refresh -> followed.started = true
+                !refresh && !fromStart -> {
+                    followed.started = true
+                    followed.until = maxOf(followed.until, until)
+                }
             }
         }
         if (checkFollowTask != null || followedChecks.isEmpty()) return
@@ -2587,9 +2594,12 @@ class ParcelStore(
                     val ended = ids.filter { statuses[it] != SyncJobStatus.Queued && statuses[it] != SyncJobStatus.Running }
                     val started = ids.filter { id ->
                         val followed = followedChecks[id]
-                        statuses[id] == SyncJobStatus.Running && followed != null && followed.refresh && !followed.started
+                        statuses[id] == SyncJobStatus.Running && followed != null && followed.fromStart && !followed.started
                     }
-                    for (id in started) followedChecks[id]?.started = true
+                    for (id in started) followedChecks[id]?.let {
+                        it.started = true
+                        it.until = maxOf(it.until, now().plus(ParcelChecks.GIVE_UP))
+                    }
                     followedChecks.keys.removeAll(ended.toSet())
                     if (ended.isNotEmpty() || started.isNotEmpty()) checkReads.withLock { loadAccountParcels(showSpinner = false) }
                 }

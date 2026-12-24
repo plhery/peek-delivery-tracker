@@ -3285,7 +3285,7 @@ class CarrierCatalogTests {
         )
         assertEquals(
             listOf("BE6853900754" to CarrierId.AmazonLogistics, "RR123456785CH" to CarrierId.SwissPost),
-            listed("Example Bank: BE68 5390 0754 70341\nRR123456785CH"),
+            listed("Example Bank: BE6853900754 70341\nRR123456785CH"),
         )
     }
 

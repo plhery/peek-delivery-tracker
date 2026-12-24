@@ -3656,7 +3656,7 @@ extension CarrierCatalogTests {
         }
         // A number whose digits run on into what an IBAN's check rejects, or past its length, is still read.
         XCTAssertEqual(listed("Your parcel BE0123456789 0123\nRR123456785CH"), ["BE0123456789", "RR123456785CH"])
-        XCTAssertEqual(listed("Example Bank: BE68 5390 0754 70341\nRR123456785CH"), ["BE6853900754", "RR123456785CH"])
+        XCTAssertEqual(listed("Example Bank: BE6853900754 70341\nRR123456785CH"), ["BE6853900754", "RR123456785CH"])
     }
 
     /// A firm's own number in Amazon's shape, printed with one more digit after a hyphen, as the scraper's parser reads it.

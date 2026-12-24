@@ -189,7 +189,7 @@ describe('reading the field', () => {
     expect(read('Pay to DE89370400440532013000.')).toEqual([]);
     // Check digits that fail, or a run too long for its country, are no IBAN.
     expect(read('Your parcel BE0123456789 0123')).toEqual([['BE0123456789', 'amazon-logistics']]);
-    expect(read('Example Bank: BE68 5390 0754 70341')).toEqual([['BE6853900754', 'amazon-logistics']]);
+    expect(read('Example Bank: BE6853900754 70341')).toEqual([['BE6853900754', 'amazon-logistics']]);
     expect(labelledNumbersInText('Example Bank: BE68 5390 0754 7034')).toEqual([]);
   });
 

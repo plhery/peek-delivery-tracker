@@ -539,9 +539,10 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
             {/* The carrier's line has its place from the start, so neither a sample nor an answer moves what is below. */}
             <div className="door-says">
               {firstVisit && !written && !app && <SampleLine beat={beat} />}
-              {/* An empty field's feedback is this empty box, which the server draws too. */}
+              {/* An empty field's feedback is this box with nothing said, which the server draws too. */}
               {works ? <works.LookupFeedback lookup={found === surveyed ? lookup : { ...lookup, found }} pointer={pointer} onUnlock={unlockFor}
-                onPickCarrier={() => setPicking(true)} onSuggestion={put} onKeepOrder={keepOrder} /> : <div className="door-feedback" />}
+                onPickCarrier={() => setPicking(true)} onSuggestion={put} onKeepOrder={keepOrder} />
+                : <div className="door-feedback"><div className="door-said" aria-live="polite" aria-busy={false} /></div>}
               {shopLink.applies && <DoorShopLink reading={shopLink.reading} signedIn={Boolean(mine)} onWait={waitForShop} />}
               <LookupVerification active={touched} />
             </div>

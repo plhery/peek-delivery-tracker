@@ -211,12 +211,16 @@ describe('FrontDoor', () => {
     let answer: (value: unknown) => void = () => undefined;
     mocks.detect.mockReturnValueOnce(new Promise((resolve) => { answer = resolve; }));
     const { user, field } = door();
+    // Where the answers are read out from is there before them.
+    const said = document.querySelector('.door-said')!;
+    expect(said).toHaveAttribute('aria-live', 'polite');
+    expect(said).toBeEmptyDOMElement();
     await user.click(field);
     await user.paste(`Good news, your order has shipped!\nTracking number: ${SHARED}`);
     expect(mocks.detect).toHaveBeenCalledWith(SHARED, expect.any(AbortSignal), false, undefined);
     const line = document.querySelector('.door-line')!;
-    expect(line).toHaveAttribute('aria-live', 'polite');
-    expect(line).toHaveAttribute('aria-busy', 'true');
+    expect(said).toContainElement(line as HTMLElement);
+    expect(said).toHaveAttribute('aria-busy', 'true');
     expect(line).toHaveTextContent('Checking tracking services…');
     expect(screen.getByText(SHARED, { selector: 'strong' })).toBeVisible();
     expect(mocks.lookup).not.toHaveBeenCalled();
@@ -282,6 +286,8 @@ describe('FrontDoor', () => {
     await user.click(field);
     await user.paste(`Your order ships in 3 parcels:\nUPS ${UPS}\nUPS 1ZDEMO202600000029\nSwiss Post 99.34.123456.78901234`);
     const list = screen.getByRole('group', { name: '3 tracking numbers in this text' });
+    // How many there are is read out as they are found, ahead of the list.
+    expect(document.querySelector('.door-said')).toHaveTextContent('3 tracking numbers in this text');
     const numbers = within(list).getAllByRole('radio');
     expect(numbers.map((number) => number.closest('label')!.textContent)).toEqual([`UPS${UPS}`, 'UPS1ZDEMO202600000029', 'Swiss Post99.34.123456.78901234']);
     expect(numbers[0]).toBeChecked();
@@ -303,7 +309,7 @@ describe('FrontDoor', () => {
     expect(screen.queryByText(/check digit/)).not.toBeInTheDocument();
     act(() => { vi.advanceTimersByTime(800); });
     // After a pause the question waits its turn to be read out; after Track it is said at once.
-    expect(screen.getByText('This number’s check digit doesn’t add up. A letter may have been read as a digit.')).toHaveAttribute('role', 'status');
+    expect(screen.getByText('This number’s check digit doesn’t add up. A letter may have been read as a digit.').closest('.door-said')).toBeInTheDocument();
     expect(field).toHaveAttribute('aria-invalid', 'true');
     const suggestion = screen.getByRole('button', { name: 'Did you mean LX123436785DE?' });
     expect([...suggestion.querySelectorAll('mark')].map((mark) => mark.textContent)).toEqual(['8']);
@@ -379,7 +385,7 @@ describe('FrontDoor', () => {
     type(field, 'LP');
     expect(screen.queryByText(notFound)).not.toBeInTheDocument();
     act(() => { vi.advanceTimersByTime(800); });
-    expect(screen.getByText(notFound)).toHaveAttribute('role', 'status');
+    expect(screen.getByText(notFound).closest('.door-said')).toBeInTheDocument();
     type(field, '');
     fireEvent.paste(field);
     type(field, 'Thanks for your order! We’ll let you know as soon as it ships.');

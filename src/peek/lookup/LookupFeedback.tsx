@@ -64,7 +64,6 @@ export function LookupFeedback({ lookup, pointer, onUnlock, onPickCarrier, onSug
   const { match, check, typo, several } = found;
   const opening = state.job?.type === 'lookup';
   const carrier = carrierInfo(found.carrier, locale);
-  const announce = state.raised ? 'alert' : 'status';
   const validation = state.trouble?.kind === 'validation' ? state.trouble.message : null;
   // What a carrier asked for is corrected beside its own field.
   const inputTrouble = validation && found.fields.length > 0 && ['error.postcode', 'error.trackingLink', 'error.houseNumber'].includes(validation);
@@ -90,7 +89,7 @@ export function LookupFeedback({ lookup, pointer, onUnlock, onPickCarrier, onSug
     // The way to the picker stays put while the carriers are asked: leaving the field starts the asking, and a
     // button that left with it would take the click along.
     const changeable = !state.job && found.source !== 'device' && !found.amazon && check.status !== 'several' && Boolean(said);
-    line = <div className="door-line" aria-live="polite" aria-busy={check.status === 'asking' || found.account === 'checking'}>
+    line = <div className="door-line">
       {said && <>
         {said.mark}
         <span className="door-line__text">
@@ -109,16 +108,25 @@ export function LookupFeedback({ lookup, pointer, onUnlock, onPickCarrier, onSug
   const trouble = state.trouble && state.trouble.kind !== 'validation' ? state.trouble.kind : null;
   const failedCheck = state.trouble?.kind === 'verification' ? state.trouble.reason : undefined;
 
+  const typoMessage = typo && `${t('door.typo.check')} ${t(typo.suggestion ? 'door.typo.letter' : 'door.typo.compare')}`;
+  // What sending raised is said at once.
+  const say = (words: string) => <p id="door-message" className="door-message" role={state.raised ? 'alert' : undefined}>{words}</p>;
+
   return <div className="door-feedback">
-    {message && <p id="door-message" className="door-message" role={announce}>{message}</p>}
-    {match && several.length === 0 && match.source !== 'number'
-      && <FoundNumber className="door-found" number={formatTrackingNumber(match.trackingNumber, found.carrier)} source={match.source === 'link' ? 'link' : 'text'} />}
-    {line}
+    {state.raised && message && say(message)}
+    {/* What typing brings is read out as it settles: this part is on the page before it, as a screen reader may say
+        nothing of one that arrives together with its words. */}
+    <div className="door-said" aria-live="polite" aria-busy={check.status === 'asking' || found.account === 'checking'}>
+      {!state.raised && message && say(message)}
+      {match && several.length === 0 && match.source !== 'number'
+        && <FoundNumber className="door-found" number={formatTrackingNumber(match.trackingNumber, found.carrier)} source={match.source === 'link' ? 'link' : 'text'} />}
+      {line}
+      {!state.raised && typoMessage && say(typoMessage)}
+      {several.length > 0 && <p className="sr-only">{t('door.several.title.many', { count: several.length })}</p>}
+    </div>
 
     {typo && <div className="door-typo">
-      <p id="door-message" className="door-message" role={announce}>
-        {t('door.typo.check')} {t(typo.suggestion ? 'door.typo.letter' : 'door.typo.compare')}
-      </p>
+      {state.raised && typoMessage && say(typoMessage)}
       {typo.suggestion && <button type="button" className="door-suggestion" onClick={() => onSuggestion(typo.suggestion!)}>
         {beforeSuggestion}
         <span className="door-suggestion__number">{[...typo.suggestion].map((character, index) =>

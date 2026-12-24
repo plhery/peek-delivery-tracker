@@ -119,7 +119,10 @@ a.door-pill::after { content: ''; position: absolute; inset: -6px 0; }
 .door[data-view=first] .door-line, .door-sample-line .door-line__text { justify-content: center; }
 .door[data-view=first] .door-line__text, .door-sample-line .door-line__text { flex: 0 1 auto; }
 .door[data-view=first] .door-found { text-align: center; }
-.door-feedback:empty { display: none; }
+/* With nothing said the part takes no room, yet stays drawn: one hidden with "display" would not be read out as it fills. */
+.door-said { display: grid; gap: 4px; min-width: 0; }
+.door-said:empty, .door-said:has(> .sr-only:only-child) { position: absolute; }
+.door-feedback:has(> .door-said:empty:only-child) { margin-top: 0; }
 .door-message { margin: 4px 0 0; padding: 0 2px; color: var(--orange-text); font-size: 12px; line-height: 1.45; }
 .door-found { margin: 6px 0 0; color: var(--ink-soft); font-size: 12px; overflow-wrap: anywhere; }
 .door-found strong { padding: 1px 5px; border-radius: 5px; background: var(--yellow-soft); color: var(--ink); font: 400 12px ui-monospace, SFMono-Regular, Menlo, monospace; }
@@ -143,6 +146,7 @@ a.door-pill::after { content: ''; position: absolute; inset: -6px 0; }
 
 /* A check digit that does not add up is a question, with the likely answer one tap away. */
 .door-typo { display: grid; justify-items: start; gap: 10px; }
+.door-said:not(:empty) + .door-typo { margin-top: 6px; }
 .door-suggestion { min-height: 40px; padding: 9px 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); font-size: 12.5px; text-align: start; }
 .door-suggestion__number { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 .door-suggestion mark { padding: 0 2px; border-radius: 3px; background: var(--yellow-soft); color: inherit; }

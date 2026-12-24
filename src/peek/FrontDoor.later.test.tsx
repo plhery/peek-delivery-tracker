@@ -59,8 +59,9 @@ describe('FrontDoor before what reads its field is here', () => {
     render(door(), { wrapper: servingGuides });
     const field = screen.getByRole<HTMLTextAreaElement>('textbox', { name: 'Tracking number or link' });
     const feedback = document.querySelector('.door-feedback')!;
-    expect(drawn).toContain('<div class="door-feedback"></div>');
-    expect(feedback.outerHTML).toBe('<div class="door-feedback"></div>');
+    const nothing = '<div class="door-feedback"><div class="door-said" aria-live="polite" aria-busy="false"></div></div>';
+    expect(drawn).toContain(nothing);
+    expect(feedback.outerHTML).toBe(nothing);
     // It is asked for as soon as the page is live.
     expect(fetching.asked).toBe(1);
     expect(screen.getByRole('button', { name: 'Paste' })).toBeDisabled();
@@ -71,7 +72,7 @@ describe('FrontDoor before what reads its field is here', () => {
     fireEvent.input(field, { target: { value: UPS } });
     fireEvent.keyDown(field, { key: 'Enter' });
     expect(field).toHaveValue(UPS);
-    expect(feedback.outerHTML).toBe('<div class="door-feedback"></div>');
+    expect(feedback.outerHTML).toBe(nothing);
     expect(mocks.lookup).not.toHaveBeenCalled();
 
     await act(async () => { fetching.arrive(); await fetching.arrived; });

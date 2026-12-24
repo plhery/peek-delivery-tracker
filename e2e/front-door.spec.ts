@@ -249,7 +249,7 @@ test('fits a 320 px phone in German and in the dark, in every state of the field
   ]) {
     // Typed text is answered once it has rested.
     await input.fill(text);
-    await expect(page.locator('.door-feedback > *').first()).toBeVisible();
+    await expect(page.locator('.door-feedback > *:visible').first()).toBeVisible();
     expect(await fits(page)).toBe(true);
   }
   await expect(page).toHaveURL(/\/$/);

@@ -8,8 +8,9 @@ import type { JsonObject } from './types';
  * A parcel an email added from a doubtful code is marked to verify for a week (`packages.verify_until`, migration
  * 20261210010000). The carrier's first answer with scans confirms it, which clears the mark, or contradicts the email
  * (firstAnswer.ts), which deletes the parcel before any of it is stored. Its owner's rename, note, file, share, mute,
- * carrier pick, archive or restore keeps it and clears the mark (`keptByOwner`), so the line its page shows never
- * promises an archive that will not come; the database keeps one with a note, a file or a share from both too.
+ * carrier pick, archive or restore keeps it and clears the mark (`keptByOwner`), as does its number given again, by its
+ * owner or for certain by an email, so the line its page shows never promises an archive that will not come; the
+ * database keeps one with a note, a file or a share from both too.
  * Once the week has passed, the scheduled run's upkeep archives one with no scan its owner never kept.
  */
 export const VERIFY_DAYS = 7;

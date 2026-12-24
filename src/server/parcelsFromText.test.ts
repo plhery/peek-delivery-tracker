@@ -650,6 +650,16 @@ describe('a parcel an email adds from a doubtful code', () => {
     expect(mark).not.toHaveBeenCalled();
   });
 
+  it('is kept, its mark cleared, by its number given again for certain, never by another doubtful code', async () => {
+    const { service } = database(new Map([[UPS, 'followed']]));
+    const cleared = vi.spyOn(service, 'clearToVerify').mockResolvedValue(true);
+    await addParcelsFromText(service, 'user', `UPS tracking number: ${UPS}`, '', [], { addedBy: { by: 'email' }, verify });
+    expect(cleared).not.toHaveBeenCalled();
+    const [known] = await addParcelsFromText(service, 'user', `UPS tracking number: ${UPS}`, '', [], { addedBy: { by: 'email' } });
+    expect(known).toMatchObject({ outcome: 'known', packageId: 'followed' });
+    expect(cleared).toHaveBeenCalledExactlyOnceWith('user', 'followed');
+  });
+
   it('stays added, unmarked, when the mark fails, which is reported', async () => {
     const { service, mark } = database();
     mark.mockRejectedValue(new SupabaseError('Supabase PATCH request failed (500)', 500));

@@ -19,6 +19,7 @@ import { shopFollow } from './shopImport/served';
 import { siteShop } from './shopImport/rules';
 import { clientInputs } from './suggestedInputs';
 import { SupabaseError } from './supabase';
+import { keptByOwner } from './toVerify';
 import { servedOwnParcel } from './usualPlace';
 import { DELIVERIES_FULL_MESSAGE, newPackageValues } from './validation';
 
@@ -69,6 +70,8 @@ export async function addAccountParcel(context: ApiContext, orderId?: string): P
     }
     if (error instanceof SupabaseError && error.status === 409) {
       const existing = await client.getPackageByTrackingNumber(values.trackingNumber);
+      // One an email added in doubt: its owner gives the same number, so it is a parcel of theirs.
+      if (existing) await keptByOwner(service, userId, existing);
       return json({
         error: 'This tracking number is already in your delivery box',
         ...(typeof existing?.id === 'string' ? { packageId: existing.id } : {}),

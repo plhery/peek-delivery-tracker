@@ -253,6 +253,18 @@ it('answers 409 in the words the clients know when the account holds all the ope
   expect(await response.json()).toEqual({ error: 'Your delivery box has reached its parcel limit' });
 });
 
+it('keeps a parcel an email added in doubt once its owner adds the same number', async () => {
+  vi.spyOn(SupabaseServiceClient.prototype, 'claimAccountTracking').mockResolvedValue({ allowed: true, scope: null, overallUsed: 1 });
+  vi.spyOn(SupabaseServiceClient.prototype, 'createAccountPackage').mockRejectedValue(new SupabaseError('Supabase POST request failed (409)', 409, '23505'));
+  const existing = vi.spyOn(SupabaseUserClient.prototype, 'getPackageByTrackingNumber').mockResolvedValue(parcel);
+  const cleared = vi.spyOn(SupabaseServiceClient.prototype, 'clearToVerify').mockResolvedValue(true);
+  expect((await add()).status).toBe(409);
+  expect(cleared).not.toHaveBeenCalled();
+  existing.mockResolvedValue({ ...parcel, to_verify: true });
+  expect((await add()).status).toBe(409);
+  expect(cleared).toHaveBeenCalledExactlyOnceWith(userId, parcel.id);
+});
+
 it('answers 409 with the parcel when a second add of it races the first', async () => {
   // The routes' database client may come from another bundle, with its own copy of the error class.
   vi.resetModules();

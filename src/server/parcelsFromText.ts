@@ -23,7 +23,7 @@ import { settleTypedSupportCases } from './reviewQueues';
 import { resolveForEmail, shopLinkNumbers, withShopLinkNumbers, type ShopLinkReading } from './shopLinks';
 import { followShopLinksSafely, keepShopWaits, waitableLinks } from './shopWaits';
 import { SupabaseError, type SupabaseServiceClient } from './supabase';
-import { markToVerify, type ToVerify } from './toVerify';
+import { keptByOwner, markToVerify, type ToVerify } from './toVerify';
 import { requiredRequirements } from './carriers';
 import type { DeliveryPostcode } from './inboundEmail/deliveryPostcode';
 import { routingState } from './trackingRouting';
@@ -651,6 +651,8 @@ export async function addNumbersToAccount(
   // A carrier's email's number whose pair's other value the account follows: that parcel, which keeps the pair.
   const paired = twins && !demos && pairs.length ? await pairedNumbers(service, userId, numbers, pairs, known) : [];
   for (const { number, packageId } of paired) known.set(number, packageId);
+  // A parcel an email added in doubt: a text that gives its number for certain keeps it.
+  if (!verify) await Promise.all([...new Set(known.values())].map((packageId) => keptByOwner(service, userId, packageId)));
   // The parcel that follows the pair's package: the account's under either number, else the one the marketplace's
   // number adds, tried first.
   let twin = pair ? known.get(pair.earlier.normalized) ?? known.get(pair.later.normalized) ?? null : null;

@@ -744,9 +744,10 @@ Key server modules:
     nothing stored or announced, and the check ends as superseded (`delete_contradicted_parcel`). For 90 days no email
     adds that code in doubt again to the account (`account_contradicted_numbers`): an email that did nothing else is
     logged `none`. One that gives the code for certain adds it, and so does its reader by hand. A rename, a note, a
-    file, a share link, a mute, a carrier picked, an archive or a restore keeps the parcel and clears its mark, and the
-    database keeps one with a note, a file or a share link from both whatever wrote it. The scheduled upkeep archives a parcel whose week is over with no scan or carrier confirmed and nothing
-    its reader did, and clears any other mark that is over (`put_away_unconfirmed_parcels`). The account's own routes
+    file, a share link, a mute, a carrier picked, an archive or a restore keeps the parcel and clears its mark, as does
+    its number added again by hand or given for certain by another email, and the database keeps one with a note, a
+    file or a share link from both whatever wrote it. The scheduled upkeep archives a parcel whose week is over with no
+    scan or carrier confirmed and nothing its reader did, and clears any other mark that is over (`put_away_unconfirmed_parcels`). The account's own routes
     serve `to_verify: true` while the mark lasts, and the parcel's page then says, at the top of its note, that Peek
     isn't sure the code is a tracking number and archives the parcel if no carrier knows it within a week.
   - `shared/email-senders.json` is what Peek knows of a sender's emails, by domain, or by name under any ending

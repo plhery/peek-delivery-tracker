@@ -530,6 +530,7 @@ function account(options: { known?: string[]; deleted?: string[]; allowance?: nu
     }),
     create: vi.spyOn(service, 'createAccountPackage').mockImplementation(async (_, number) => `new-${number}`),
     addedBy: vi.spyOn(service, 'markAddedBy').mockResolvedValue(undefined),
+    cleared: vi.spyOn(service, 'clearToVerify').mockResolvedValue(false),
     reload: vi.spyOn(service, 'getPackage').mockImplementation(async (id) => ({ id, carrier_data: {}, dpd_postcode: '' })),
     update: vi.spyOn(service, 'updatePackage').mockResolvedValue(undefined),
     settle: vi.spyOn(service, 'ignoreTypedTrackingSupportCases').mockResolvedValue(0),

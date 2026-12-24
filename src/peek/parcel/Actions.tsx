@@ -112,11 +112,11 @@ export function Actions({ name, ping, onHave, onCalendar, onShare, onRename, onN
   }
 
   if (editing && onRename) {
-    return <form className="peekp-name" onSubmit={save}>
+    // Escape cancels the rename from its buttons too: the page around it stays open.
+    return <form className="peekp-name" data-escape="own" onSubmit={save} onKeyDown={(event) => { if (event.key === 'Escape') setEditing(false); }}>
       <input type="text" value={draft} maxLength={MAX_NAME_LENGTH} autoFocus autoComplete="off" enterKeyHint="done"
-        aria-label={t('detail.titleAria')} placeholder={t('common.parcel')} data-escape="own"
-        onChange={(event) => setDraft(event.target.value)}
-        onKeyDown={(event) => { if (event.key === 'Escape') setEditing(false); }} />
+        aria-label={t('detail.titleAria')} placeholder={t('common.parcel')}
+        onChange={(event) => setDraft(event.target.value)} />
       <button type="button" className="button button--secondary" onClick={() => setEditing(false)}>{t('common.cancel')}</button>
       <button type="submit" className="button button--primary">{t('detail.saveTitle')}</button>
     </form>;

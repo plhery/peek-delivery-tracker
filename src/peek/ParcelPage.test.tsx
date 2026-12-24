@@ -1295,6 +1295,13 @@ describe('ParcelPage actions', () => {
     expect(screen.getByRole('textbox', { name: 'Parcel name' })).toHaveValue('New sneakers');
     await user.keyboard('{Escape}');
     await user.click(screen.getByRole('button', { name: 'Edit parcel name' }));
+    // Escape cancels from the form's buttons as from its field.
+    await user.tab();
+    expect(screen.getByRole('button', { name: 'Cancel' })).toHaveFocus();
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('textbox', { name: 'Parcel name' })).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'In transit' })).toBeVisible();
+    await user.click(screen.getByRole('button', { name: 'Edit parcel name' }));
     await user.click(screen.getByRole('button', { name: 'Cancel' }));
     expect(recentFor(LINK_ID)!.name).toBe('New sneakers');
     await user.click(screen.getByRole('button', { name: 'Edit parcel name' }));

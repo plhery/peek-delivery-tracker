@@ -98,7 +98,7 @@ import { pickupPoint } from '../lib/pickupPoint';
 import { importChargesLine } from '../lib/importCharges';
 import type { CardOrigin } from '../lib/cardTransition';
 import { useRefreshAnimation } from '../lib/useRefreshAnimation';
-import { useParcelCheck, useSweepInStep } from '../lib/parcelCheck';
+import { useFirstResult, useParcelCheck, useSweepInStep } from '../lib/parcelCheck';
 import type { ApiAuth } from '../lib/apiClient';
 import type { GivenPostcode } from '../lib/postcodeMemory';
 import { createAccountFeedback, createAccountShare, demoAccountShare } from '../peek/links';
@@ -300,6 +300,7 @@ export function ParcelDetail({
   const awaited = awaitedCarrier(parcel);
   const status = parcelDisplayStatus(parcel);
   const statusLabel = parcelStatusLabel(parcel, t, locale, languageTag);
+  const firstResult = useFirstResult(status.syncing, statusLabel);
   const roundOver = parcelRoundOver(parcel);
   useRoundOverShown(parcel.id, roundOver);
   const completionDate = localizedParcelCompletionDate(parcel, languageTag, t);
@@ -930,8 +931,8 @@ export function ParcelDetail({
           {shop ? t('shopStage.says', { shop: shop.name, stage: t(`shopStage.${shopSays}`) }) : t('shopStage.saysPlain', { stage: t(`shopStage.${shopSays}`) })}
         </p>}
         {rechecking === 'slow' && <p className="detail__check-line" aria-hidden="true">{t('check.still', { carrier: displayedCarrier.name })}</p>}
-        {rechecking !== 'none' && <p className="sr-only" role="status">{t(rechecking === 'failed' ? 'check.noAnswer' : rechecking === 'slow' ? 'check.still' : 'check.with',
-          { carrier: displayedCarrier.name })}</p>}
+        <p className="sr-only" role="status">{rechecking === 'none' ? firstResult
+          : t(rechecking === 'failed' ? 'check.noAnswer' : rechecking === 'slow' ? 'check.still' : 'check.with', { carrier: displayedCarrier.name })}</p>
         {roundOver && <p className="detail__arrival detail__arrival--passed">{t('attention.noDeliveryYet')}</p>}
         {writtenStep ? <p className="detail__arrival detail__arrival--passed">{writtenAheadPlanLine(parcel, writtenStep, t, languageTag)}</p>
           : writtenOnly && <p className="detail__arrival detail__arrival--passed">{writtenAheadLine(parcel, t)}</p>}

@@ -2332,7 +2332,7 @@ describe('App', () => {
     // No update was missed: nothing has come yet.
     expect(within(card).queryByText('Couldn’t get the latest update')).not.toBeInTheDocument();
     await user.click(card);
-    expect(screen.getByRole('status')).toHaveTextContent('Swiss Post couldn’t be reached yet. Peek keeps trying.');
+    expect(screen.getByText('Swiss Post couldn’t be reached yet. Peek keeps trying.').closest('[role="status"]')).toBeVisible();
     expect(screen.queryByText(/Carrier maintenance/)).not.toBeInTheDocument();
     expect(
       screen.getByText(/No tracking updates yet/i),

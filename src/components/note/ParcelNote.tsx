@@ -13,6 +13,7 @@ import {
 } from '../../lib/parcelNote';
 import { Glyph } from '../../peek/parcel/glyphs';
 import { Toast } from '../../peek/parcel/Toast';
+import { ToastRegion } from '../ToastRegion';
 import type { EmailNote, ParcelFile } from '../../types';
 import { fileTitle, useNoteController, type NoteController, type NoteFile, type NoteStore, type NoteUpload } from './noteController';
 
@@ -419,7 +420,7 @@ function NoteSheet({ note, name, lock, textOnly, existing, onDismissed, onSaved,
         {existing && <button type="button" className="text-button note-sheet__delete" disabled={saving}
           onClick={() => { note.deleteNote(); onDeleted(); }}>{t('note.delete')}</button>}
         {dropping && <div className="note-sheet__drop" aria-hidden="true"><Paperclip /><span>{t('note.files.drop')}</span></div>}
-        {fileToast && <div className="note-sheet__toast">
+        {fileToast && <div className="note-sheet__toast" role="status">
           {/* An Undo that goes while it holds the keyboard hands it to the button that adds files. */}
           <UndoToast note={note} undo={undo} onGone={() => addButton.current?.focus({ preventScroll: true })} />
         </div>}
@@ -565,6 +566,6 @@ export function ParcelNote({ text, files, emailNote, toVerify = false, store, na
       note.removeFile(file);
     }} />}
     {/* Once Undo has gone with the keyboard on it, the keyboard goes to the page's menu. */}
-    {!editing && toast && <UndoToast note={note} undo={undo} onGone={() => (fallbackFocus?.current ?? pen.current)?.focus({ preventScroll: true })} />}
+    <ToastRegion>{!editing && toast && <UndoToast note={note} undo={undo} onGone={() => (fallbackFocus?.current ?? pen.current)?.focus({ preventScroll: true })} />}</ToastRegion>
   </>;
 }

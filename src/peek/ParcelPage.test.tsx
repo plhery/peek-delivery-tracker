@@ -89,7 +89,7 @@ describe('ParcelPage', () => {
       events: [scan('registered', 24, 'Scan 1'), scan('in_transit', 6, 'Scan 2')],
     } }));
     open();
-    expect(screen.getByRole('status')).toHaveTextContent('Checking for updates');
+    expect(screen.getByText('Checking for updates', { selector: '[role="status"]' })).toBeVisible();
     expect(document.title).toBe('Checking for updates · Peek');
     expect(await screen.findByRole('heading', { level: 1, name: 'In transit' })).toBeVisible();
     const page = document.querySelector('main')!;

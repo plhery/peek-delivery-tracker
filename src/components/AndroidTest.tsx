@@ -7,6 +7,7 @@ import {
   type AndroidTestShows,
 } from '../lib/androidTest';
 import { Toast } from '../peek/parcel/Toast';
+import { ToastRegion } from './ToastRegion';
 import { useSite } from '../SiteContext';
 import { AppOffer } from './AppOffer';
 import { Icon } from './Icon';
@@ -122,7 +123,7 @@ export function AndroidTestRow() {
       <CloseButton label={t('androidTest.invite.later')} onClick={snooze} />
     </div>}
     {shows === 'thanks' && <Thanks onClose={closeThanks} onRetry={retry} />}
-    {toast}
+    {(shows || toast) && <ToastRegion>{toast}</ToastRegion>}
   </>;
 }
 
@@ -150,6 +151,6 @@ export function AndroidTestBanner() {
       <CloseButton label={t('androidTest.invite.later')} onClick={snooze} />
     </div>}
     {shows === 'thanks' && <Thanks banner onClose={closeThanks} onRetry={retry} />}
-    {toast}
+    {(shows || toast) && <ToastRegion>{toast}</ToastRegion>}
   </>;
 }

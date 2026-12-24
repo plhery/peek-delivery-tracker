@@ -7,17 +7,21 @@ afterEach(() => { vi.useRealTimers(); });
 
 it('shows a notice for a few seconds, and not later on a screen that opens after its moment', () => {
   render(<NoticeToast />);
+  // The region is there, empty, before the notice: a screen reader reads out what changes in it.
+  const region = screen.getByRole('status');
+  expect(region).toBeEmptyDOMElement();
   act(() => announceNotice('move.missed'));
-  expect(screen.getByRole('status')).toHaveTextContent('Peek has forgotten these parcels.');
+  expect(region).toBeInTheDocument();
+  expect(region).toHaveTextContent('Peek has forgotten these parcels.');
   act(() => { vi.advanceTimersByTime(4_000); });
-  expect(screen.queryByRole('status')).toBeNull();
+  expect(region).toBeEmptyDOMElement();
   cleanup();
 
   // Said where no screen shows notices, such as a signed-in account before this one was there to.
   announceNotice('move.missed');
   vi.advanceTimersByTime(5_000);
   render(<NoticeToast place="top" />);
-  expect(screen.queryByRole('status')).toBeNull();
+  expect(screen.getByRole('status')).toBeEmptyDOMElement();
   act(() => announceNotice('move.failed'));
-  expect(screen.getByRole('status')).toHaveClass('peekp-toast--top');
+  expect(screen.getByRole('status').firstElementChild).toHaveClass('peekp-toast--top');
 });

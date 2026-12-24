@@ -67,7 +67,7 @@ describe('a carrier whose site is down', () => {
 
   it('says so on the parcel\'s page with a link to the carrier\'s own page, promising no time', () => {
     detail();
-    expect(screen.getByRole('status')).toHaveTextContent(
+    expect(screen.getAllByRole('status').find((line) => line.textContent)).toHaveTextContent(
       'Colis Privé’s tracking is having problems right now. Your tracking will update as soon as it’s back.');
     const link = screen.getByRole('link', { name: 'Check on Colis Privé’s site' });
     expect(link).toHaveAttribute('href', PAGE);
@@ -110,7 +110,7 @@ describe('a carrier that refuses every check', () => {
   it('says so on the parcel’s page with a link to the carrier’s own, which counts as this one', () => {
     vi.mocked(trackAction).mockClear();
     detail({ ...refusal, id: 'page' });
-    expect(screen.getByRole('status')).toHaveTextContent('Speedy isn’t answering Peek right now.');
+    expect(screen.getAllByRole('status').find((line) => line.textContent)).toHaveTextContent('Speedy isn’t answering Peek right now.');
     fireEvent.click(screen.getByRole('link', { name: 'Check on Speedy’s site' }));
     expect(vi.mocked(trackAction).mock.calls.filter(([name]) => name === 'carrier-refusal-shown' || name === 'parcel-carrier-link'))
       .toEqual([['carrier-refusal-shown'], ['parcel-carrier-link', undefined, undefined, 'refusal']]);

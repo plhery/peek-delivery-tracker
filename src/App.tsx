@@ -20,6 +20,7 @@ import { PeekLockup, PeekMark } from './components/PeekMark';
 import { ParcelViewControls } from './components/ParcelViewControls';
 import { PullToRefresh } from './components/PullToRefresh';
 import { ToastMark } from './components/ToastMark';
+import { ToastRegion } from './components/ToastRegion';
 import { useRefreshAnimation } from './lib/useRefreshAnimation';
 import {
   type MessageKey,
@@ -1087,8 +1088,8 @@ export default function App({
         />
       )}
 
-      {undoItem && (
-        <div className="undo-toast" role="status">
+      <ToastRegion>{undoItem ? (
+        <div className="undo-toast">
           <ToastMark kind="archive" />
           <span className="undo-toast__message">
             <span>{t('app.archivedToast', { name: undoItem.kind === 'parcel' ? undoItem.parcel.label || t('common.parcel') : undoItem.order.label })}</span>
@@ -1098,14 +1099,12 @@ export default function App({
             {undoing ? t('common.restoring') : undoError ? t('common.retry') : t('app.undo')}
           </button>
         </div>
-      )}
-
-      {refreshNotice && !undoItem && (
-        <div className="action-toast" role="status">
+      ) : refreshNotice && (
+        <div className="action-toast">
           <ToastMark kind={refreshNotice.mark} />
           <span>{refreshNotice.text}</span>
         </div>
-      )}
+      )}</ToastRegion>
     </div>
   );
 }

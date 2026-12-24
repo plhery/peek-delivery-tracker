@@ -5,6 +5,7 @@ import { Icon } from '../../components/Icon';
 import { MaintenanceStrip } from '../../components/MaintenanceStrip';
 import { PullToRefresh } from '../../components/PullToRefresh';
 import { ToastMark } from '../../components/ToastMark';
+import { ToastRegion } from '../../components/ToastRegion';
 import { listedOrders, OrderCard, type OrderAction } from '../../components/orders/OrderCards';
 import { OrderPage } from '../../components/orders/OrderPage';
 import { attentionNotice, cardFlag } from '../../lib/cardFlag';
@@ -710,14 +711,13 @@ export function DeviceParcels({ onSignIn, onForgotten, onAddNumber, covered = fa
         onAddNumber(openOrder, text);
       }}
     />}
-    {undo && !covered && <div className="undo-toast" role="status">
+    <ToastRegion>{covered ? null : undo ? <div className="undo-toast">
       <ToastMark kind="archive" />
       <span className="undo-toast__message"><span>{t('app.archivedToast', { name: undo.title })}</span></span>
       <button type="button" onClick={restore}>{t('app.undo')}</button>
-    </div>}
-    {refreshNotice && !undo && !covered && <div className="action-toast" role="status">
+    </div> : refreshNotice && <div className="action-toast">
       <ToastMark kind={refreshNotice.mark} />
       <span>{refreshNotice.text}</span>
-    </div>}
+    </div>}</ToastRegion>
   </section>;
 }

@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useSyncExternalStore, type RefObject } from 'react';
+import { useEffect, useLayoutEffect, useState, useSyncExternalStore, type RefObject } from 'react';
 import { trackAction } from './analytics';
 import type { ParcelWithEvents } from '../types';
 import { CHECK_GIVE_UP_MS, CHECK_MIN_SHOWN_MS, CHECK_QUEUED_MS, CHECK_SHOW_AFTER_MS, CHECK_SLOW_AFTER_MS } from './parcelCheckTimes';
@@ -155,6 +155,18 @@ export function useParcelCheck(parcel: ParcelWithEvents): ParcelCheck {
   useSyncExternalStore(subscribe, () => version, () => 0);
   useEffect(() => { observeParcelCheck(parcel); }, [parcel]);
   return parcelCheck(parcel.id);
+}
+
+/**
+ * What a parcel's first check ends with (`words`), for a status line that a reader who cannot see the page change hears:
+ * nothing while it runs, nor on a page opened after it.
+ */
+export function useFirstResult(checking: boolean, words: string): string {
+  const [last, setLast] = useState({ checking, result: '' });
+  if (last.checking === checking) return last.result;
+  const result = checking ? '' : words;
+  setLast({ checking, result });
+  return result;
 }
 
 /**

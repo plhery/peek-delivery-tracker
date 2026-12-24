@@ -109,7 +109,7 @@ test('keeps a long undated parcel readable and a customs notice archivable', asy
   await page.mouse.move(bounds.x + 15, bounds.y + bounds.height / 2, { steps: 12 });
   await page.mouse.up();
   await expect(notice).toHaveCount(0);
-  await expect(page.getByRole('status')).toContainText('customs archived');
+  await expect(page.getByRole('status').filter({ hasText: 'customs archived' })).toHaveCount(1);
   await page.getByRole('button', { name: 'Undo' }).click();
   await expect(notice).toBeVisible();
 });

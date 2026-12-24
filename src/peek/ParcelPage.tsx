@@ -5,6 +5,7 @@ import { EstimatesNote } from '../components/EstimatesNote';
 import { AndroidTestRow } from '../components/AndroidTest';
 import { ShopStoppedNotice } from '../components/ShopStoppedNotice';
 import { Icon, ParcelIllustration } from '../components/Icon';
+import { ToastRegion } from '../components/ToastRegion';
 import { GuestSettings } from '../components/GuestSettings';
 import { ParcelMapSheet, useParcelRoute } from '../components/ParcelMap';
 import type { Rect } from '../components/map/WorldMap';
@@ -17,7 +18,7 @@ import { stampOrigin } from '../components/ParcelStamp';
 import { TrackingJournal } from '../components/TrackingJournal';
 import { localizedDeliveryWindow, localizedScanWording, stageLabel, trackingFailureMessage, useI18n, type MessageKey } from '../i18n';
 import { trackAction, trackScreen } from '../lib/analytics';
-import { useParcelCheck, useSweepInStep } from '../lib/parcelCheck';
+import { useFirstResult, useParcelCheck, useSweepInStep } from '../lib/parcelCheck';
 import { useCollectByShown } from '../lib/collectByShown';
 import { useRefusalShown, useReturningShown } from '../lib/returningShown';
 import { useRoundOverShown } from '../lib/roundOverShown';
@@ -632,6 +633,7 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
   const automatic = tracksAutomatically(activeCarrier.id);
   const brand = carrierBrand(displayed).style;
   const summary = [headline, detail].filter(Boolean).join(' · ');
+  const firstResult = useFirstResult(checking, summary);
 
   // The reader is asked whether the page is right. Not the one a gift is for, who is shown little of it; not about the
   // sample; not before a carrier is found and a first answer is on the page; and not while the check opening the link
@@ -731,8 +733,8 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
         <PeekAiCard parcel={parcel} />
         {/* A check still to come says so until it lands: its scan has a line of its own. */}
         <p className="sr-only" role="status">{checked && (checked !== 'app.refreshTimeout' || catchingUp) ? t(checked) : ''}</p>
-        {rechecking !== 'none' && <p className="sr-only" role="status">{t(rechecking === 'failed' ? 'check.noAnswer' : rechecking === 'slow' ? 'check.still' : 'check.with',
-          { carrier: displayed.name })}</p>}
+        <p className="sr-only" role="status">{rechecking === 'none' ? firstResult
+          : t(rechecking === 'failed' ? 'check.noAnswer' : rechecking === 'slow' ? 'check.still' : 'check.with', { carrier: displayed.name })}</p>
         {wrapped && state.words.early && <GiftNote note={state.words.note} from={state.words.from} inside={null} />}
         {wrapped && <GiftSurprise early={!!state.words.early} />}
         {opened && <GiftNote note={state.words.note} from={state.words.from} inside={state.words.name ?? state.name} />}
@@ -802,17 +804,19 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
       onArchive={archivable && !state.archived && !archiveInRow ? archive : undefined}
       onRestore={archivable && state.archived && afterwards ? restore : undefined} />
 
-    {news && <Toast place="top" tone mark={<Icon name="truck" />}>
-      <strong>{t('link.updateToast')}</strong> · {localizedScanWording(news, t, locale) || (news.stage === 'returned' && wasSentBack(parcel) ? t('stage.sent_back') : stageLabel(t, news.stage))}
-    </Toast>}
-    {word?.kind === 'own-link' && <Toast tone mark={<Glyph name="link" />} action={<button type="button" onClick={() => void copyLink()}>{t('detail.copy')}</button>}>
-      {t('link.own')}<small>{address.replace(/^https?:\/\//, '')}</small>
-    </Toast>}
-    {word?.kind === 'copied' && <Toast>{t('link.copied')}</Toast>}
-    {word?.kind === 'copy-failed' && <Toast mark={<Glyph name="info" />}>{t('link.shareFailed')}</Toast>}
-    {word?.kind === 'remove-failed' && <Toast mark={<Glyph name="info" />}>{t('link.remove.failed')}</Toast>}
-    {word?.kind === 'calendar' && <Toast>{t('alerts.calendar.done')}</Toast>}
-    {word?.kind === 'calendar-failed' && <Toast mark={<Glyph name="info" />}>{t('alerts.calendar.failed')}</Toast>}
+    <ToastRegion>
+      {news && <Toast place="top" tone mark={<Icon name="truck" />}>
+        <strong>{t('link.updateToast')}</strong> · {localizedScanWording(news, t, locale) || (news.stage === 'returned' && wasSentBack(parcel) ? t('stage.sent_back') : stageLabel(t, news.stage))}
+      </Toast>}
+      {word?.kind === 'own-link' && <Toast tone mark={<Glyph name="link" />} action={<button type="button" onClick={() => void copyLink()}>{t('detail.copy')}</button>}>
+        {t('link.own')}<small>{address.replace(/^https?:\/\//, '')}</small>
+      </Toast>}
+      {word?.kind === 'copied' && <Toast>{t('link.copied')}</Toast>}
+      {word?.kind === 'copy-failed' && <Toast mark={<Glyph name="info" />}>{t('link.shareFailed')}</Toast>}
+      {word?.kind === 'remove-failed' && <Toast mark={<Glyph name="info" />}>{t('link.remove.failed')}</Toast>}
+      {word?.kind === 'calendar' && <Toast>{t('alerts.calendar.done')}</Toast>}
+      {word?.kind === 'calendar-failed' && <Toast mark={<Glyph name="info" />}>{t('alerts.calendar.failed')}</Toast>}
+    </ToastRegion>
     {keepSheet && session.signInWith && <KeepSheet linkId={linkId} carrier={displayed} title={name ?? number ?? t('common.parcel')} summary={summary}
       email={keepSheet === 'email'} methods={session.signInWith} onClose={() => setKeepSheet(null)} />}
     {sharing && key && <LinkShareSheet linkId={linkId} ownerKey={key} view={view} name={name} shop={state.shop} onChanged={adopt}

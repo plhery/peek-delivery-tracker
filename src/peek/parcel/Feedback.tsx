@@ -1,6 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import { useCarrierClaim } from '../../carriers/useCarrierClaim';
 import { Icon, SmallPip } from '../../components/Icon';
+import { ToastRegion } from '../../components/ToastRegion';
 import { useGuidePages } from '../../guides/GuidePagesContext';
 import type { ApiParcelFeedbackReason } from '../../generated/apiContract';
 import { useI18n, type MessageKey } from '../../i18n';
@@ -568,16 +569,18 @@ export function FeedbackOverlays({ feedback }: { feedback: ParcelFeedbackState }
   const { t } = useI18n();
   const { open, word } = feedback;
   return <>
-    {/* Pip asks this one too. */}
-    {word?.say === 'back' && !open && <Toast mark={<SmallPip />} action={<span className="peekfb-toastanswers">
-      <button type="button" onClick={() => feedback.right('back')}>{t('feedback.yes')}</button>
-      <button type="button" onClick={feedback.wrongOnReturn}>{t('feedback.no')}</button>
-    </span>}>
-      <strong>{t('feedback.back.question', { site: word.site })}</strong>
-    </Toast>}
-    {word?.say === 'back-right' && <Toast>{t('feedback.back.right')}</Toast>}
-    {word?.say === 'back-sent' && <Toast>{t('feedback.back.sent')}</Toast>}
-    {word?.say === 'failed' && <Toast mark={<Glyph name="info" />}>{t('feedback.failed')}</Toast>}
+    <ToastRegion>
+      {/* Pip asks this one too. */}
+      {word?.say === 'back' && !open && <Toast mark={<SmallPip />} action={<span className="peekfb-toastanswers">
+        <button type="button" onClick={() => feedback.right('back')}>{t('feedback.yes')}</button>
+        <button type="button" onClick={feedback.wrongOnReturn}>{t('feedback.no')}</button>
+      </span>}>
+        <strong>{t('feedback.back.question', { site: word.site })}</strong>
+      </Toast>}
+      {word?.say === 'back-right' && <Toast>{t('feedback.back.right')}</Toast>}
+      {word?.say === 'back-sent' && <Toast>{t('feedback.back.sent')}</Toast>}
+      {word?.say === 'failed' && <Toast mark={<Glyph name="info" />}>{t('feedback.failed')}</Toast>}
+    </ToastRegion>
     {open?.sheet === 'wrong' && <Sheet title={t('feedback.whatsOff')} className="peekfb-sheet" onClose={feedback.close}>
       {(dismiss) => <WrongSheet feedback={feedback} initial={open.reasons} dismiss={dismiss} />}
     </Sheet>}

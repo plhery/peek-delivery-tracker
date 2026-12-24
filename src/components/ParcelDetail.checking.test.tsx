@@ -82,6 +82,17 @@ describe('a parcel checked with its carrier as the app opens', () => {
     expect(screen.getByText('Still checking with DHL…', { selector: '.detail__check-line' })).toBeVisible();
   });
 
+  it('says what a parcel’s first check found in a line that stood there, empty, since the page opened', () => {
+    const fresh = { events: [], lastSyncedAt: undefined, checkedAt: undefined, newsAt: undefined, createdAt: iso(-2_000), checkingSince: undefined, syncStatus: 'syncing' as const };
+    const { rerender } = renderOnPeek(pageOf(fresh));
+    const line = document.querySelector('.detail p[role="status"].sr-only');
+    expect(line).toBeInTheDocument();
+    expect(line).toBeEmptyDOMElement();
+    rerender(pageOf({ ...answered(true), syncStatus: 'ok' }));
+    expect(line).toBeInTheDocument();
+    expect(line).toHaveTextContent('Out for delivery');
+  });
+
   it('gives the placeholder a day of its own when no scan came today', () => {
     renderOnPeek(pageOf({ events: parcel.events.slice(0, 1) }));
     const day = document.querySelector('.tracking-journal__checking')!.closest('.tracking-journal__days > li')!;

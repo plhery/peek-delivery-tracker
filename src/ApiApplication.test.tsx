@@ -389,7 +389,7 @@ describe('ApiApplication', () => {
     mocks.auth.status = 'loading';
     const result = render(<ApiApplication parcelLinkId={LINK_ID} />);
     expect(screen.getByText(`Parcel page ${LINK_ID} for checking`)).toBeVisible();
-    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    expect(screen.queryByText('Opening your parcels…')).not.toBeInTheDocument();
     mocks.auth.status = 'anonymous';
     result.rerender(<ApiApplication parcelLinkId={LINK_ID} />);
     expect(screen.getByText(`Parcel page ${LINK_ID} for visitor`)).toBeVisible();

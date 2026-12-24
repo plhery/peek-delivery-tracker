@@ -226,7 +226,7 @@ describe('the email offer on a delivered parcel', () => {
     expect(saveNotificationPreferences).toHaveBeenCalledExactlyOnceWith({
       emailOnDelivery: true, timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
     }, auth);
-    expect(await screen.findByRole('status')).toHaveTextContent('Email is on. You can change it in Settings › Notifications.');
+    expect(await screen.findByText('Email is on. You can change it in Settings › Notifications.', { selector: '[role="status"]' })).toBeVisible();
     expect(offer()).toBeNull();
     expect(mocks.track).toHaveBeenCalledWith('email-offer-accept', 'success');
     // The focus stays in the parcel's page rather than nowhere.
@@ -238,7 +238,7 @@ describe('the email offer on a delivered parcel', () => {
     await user.click(within(offer()!).getByRole('button', { name: 'Not now' }));
     expect(saveNotificationPreferences).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ emailOnDelivery: false }), auth);
     await waitFor(() => expect(offer()).toBeNull());
-    expect(screen.queryByRole('status')).toBeNull();
+    expect(screen.queryByText(/^Email is on/)).toBeNull();
     expect(mocks.track).toHaveBeenCalledWith('email-offer-decline', 'success');
     expect(localStorage.length).toBe(0);
     // Another delivered parcel of the same sign-in does not ask again.
@@ -257,6 +257,6 @@ describe('the email offer on a delivered parcel', () => {
     // The other answer still works.
     await user.click(within(offer()!).getByRole('button', { name: 'Not now' }));
     await waitFor(() => expect(offer()).toBeNull());
-    expect(screen.queryByRole('status')).toBeNull();
+    expect(screen.queryByText(/^Email is on/)).toBeNull();
   });
 });

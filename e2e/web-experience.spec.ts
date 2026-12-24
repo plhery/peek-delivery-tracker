@@ -452,7 +452,7 @@ test('scrolls from a card, reveals archive smoothly, and supports reversing the 
   await expect(card).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)');
   await expect(archive).toBeHidden();
   await swipe(x, y, -220, 1);
-  await expect(page.getByRole('status')).toContainText('Birthday gift 🎁 archived');
+  await expect(page.getByRole('status').filter({ hasText: 'Birthday gift 🎁 archived' })).toHaveCount(1);
   await page.getByRole('button', { name: 'Undo', exact: true }).click();
   await expect(page.getByText('Birthday gift 🎁', { exact: true })).toBeVisible();
   await expect(page.getByRole('dialog')).toHaveCount(0);

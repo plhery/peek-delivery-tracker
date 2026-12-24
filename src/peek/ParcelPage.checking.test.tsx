@@ -80,6 +80,19 @@ describe('a link’s parcel checked with its carrier as the link opens', () => {
     expect(counted()).toEqual(['parcel-checking-shown', 'parcel-checking-news']);
   });
 
+  it('says what a first check found in a line that stood there, empty, since the page opened', async () => {
+    const first = checking({ lastSyncedAt: undefined, checkedAt: undefined, newsAt: undefined, createdAt: iso(-2_000), checkingSince: undefined, syncStatus: 'syncing' });
+    mocks.read.mockResolvedValueOnce({ ...first, parcel: { ...first.parcel, events: [] } }).mockResolvedValue(answered(true));
+    open();
+    await pass(0);
+    // The line before it says how a check asked for with the button ended.
+    const line = document.querySelectorAll('p.sr-only[role="status"]')[1];
+    expect(line).toBeEmptyDOMElement();
+    await pass(2_000 + CHECK_MIN_SHOWN_MS);
+    expect(line).toBeInTheDocument();
+    expect(line).toHaveTextContent(/In transit/);
+  });
+
   it('says the carrier didn’t answer once the page gives up', async () => {
     mocks.read.mockResolvedValue(checking());
     open();

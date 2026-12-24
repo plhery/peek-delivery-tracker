@@ -360,7 +360,7 @@ describe('Pip’s question about a parcel a carrier answers for', () => {
     expect(bubble()).toBeNull();
     await leaveAndReturn(user);
     expect(screen.queryByText('Does UPS say the same?')).toBeNull();
-    expect(screen.queryByRole('status')).toBeNull();
+    expect(document.querySelector('.peekp-toast')).toBeNull();
     expect(send).not.toHaveBeenCalled();
     expect(notes.memory).toBe(before);
   });

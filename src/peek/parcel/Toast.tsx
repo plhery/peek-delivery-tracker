@@ -1,8 +1,9 @@
 import { useSyncExternalStore, type ReactNode } from 'react';
 import { ToastMark } from '../../components/ToastMark';
+import { ToastRegion } from '../../components/ToastRegion';
 import { useI18n, type MessageKey } from '../../i18n';
 
-/** A short word at the edge of the screen. It is a status: read out, never focused. */
+/** A short word at the edge of the screen, in a `ToastRegion`: read out, never focused. */
 export function Toast({ mark, kind = 'success', children, action, place = 'bottom', tone = false }: {
   mark?: ReactNode;
   /** The standard mark, when the toast has no mark of its own. */
@@ -13,7 +14,7 @@ export function Toast({ mark, kind = 'success', children, action, place = 'botto
   /** The mark takes the parcel's own colours. */
   tone?: boolean;
 }) {
-  return <div className={`peekp-toast peekp-toast--${place}`} role="status">
+  return <div className={`peekp-toast peekp-toast--${place}`}>
     {mark !== undefined ? <span className={`peekp-toast__mark${tone ? ' peekp-toast__mark--tone' : ''}`} aria-hidden="true">{mark}</span> : <ToastMark kind={kind} />}
     <span className="peekp-toast__text">{children}</span>
     {action}
@@ -50,5 +51,5 @@ function subscribe(listener: () => void) {
 export function NoticeToast({ place }: { place?: 'top' | 'bottom' }) {
   const { t } = useI18n();
   const current = useSyncExternalStore(subscribe, () => notice, () => null);
-  return current ? <Toast key={current.id} kind={current.kind} place={place}>{t(current.text, current.values)}</Toast> : null;
+  return <ToastRegion>{current && <Toast key={current.id} kind={current.kind} place={place}>{t(current.text, current.values)}</Toast>}</ToastRegion>;
 }

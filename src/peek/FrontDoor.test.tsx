@@ -1410,7 +1410,7 @@ describe('FrontDoor: on this device', () => {
     await waitFor(() => expect(recentFor(LINK_ID)?.archivedAt).toBeTruthy());
     expect(counted).toHaveBeenCalledWith('parcel-archive', 'success');
     const toast = document.querySelector<HTMLElement>('.undo-toast')!;
-    expect(toast).toHaveAttribute('role', 'status');
+    expect(toast.parentElement).toHaveAttribute('role', 'status');
     expect(toast).toHaveTextContent('New sneakers archived');
     // It waits in the fold at the end.
     const listed = () => [...document.querySelectorAll('.door-device__cards [data-parcel-link]')].map((link) => link.getAttribute('href'));
@@ -2432,7 +2432,7 @@ describe('FrontDoor: orders without a tracking number', () => {
     expect(counted).toHaveBeenCalledWith('card-swipe-archive');
     expect(counted).toHaveBeenCalledWith('order-archive', 'success');
     const toast = document.querySelector<HTMLElement>('.undo-toast')!;
-    expect(toast).toHaveAttribute('role', 'status');
+    expect(toast.parentElement).toHaveAttribute('role', 'status');
     expect(toast).toHaveTextContent('Running shoes archived');
     const list = screen.getByRole('region', { name: 'On this device' });
     expect(within(list).getByRole('group')).toHaveTextContent('Archived');

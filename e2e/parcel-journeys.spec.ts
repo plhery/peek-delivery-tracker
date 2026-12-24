@@ -78,7 +78,7 @@ test('carefully deletes an active parcel from its detail screen', async ({ page 
   confirmation = page.getByRole('dialog', { name: /permanently delete new trainers/i });
   await confirmation.getByRole('button', { name: 'Delete permanently' }).click();
 
-  await expect(page.getByRole('status')).toContainText('New trainers 👟 permanently deleted');
+  await expect(page.getByRole('status').filter({ hasText: 'New trainers 👟 permanently deleted' })).toHaveCount(1);
   await expect(detail).toBeHidden();
 });
 

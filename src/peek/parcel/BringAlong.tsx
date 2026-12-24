@@ -4,6 +4,7 @@ import { CarrierTruck } from '../../components/CarrierMark';
 import { Icon } from '../../components/Icon';
 import { orderStatus } from '../../components/orders/OrderCards';
 import { ToastMark } from '../../components/ToastMark';
+import { ToastRegion } from '../../components/ToastRegion';
 import { useI18n } from '../../i18n';
 import type { ApiAuth } from '../../lib/apiClient';
 import { carrierBrand } from '../../lib/carrierBrand';
@@ -181,13 +182,13 @@ function BringAlong({ bring, ordersToo = false }: {
       if (brought || full.size) setSaid({ brought, full: full.size });
       if (brought) void retryLoad();
     }} />}
-    {said && <div className="action-toast" role="status">
+    <ToastRegion>{said && <div className="action-toast">
       <ToastMark kind={said.brought ? 'success' : 'archive'} />
       <span className="undo-toast__message">
         {said.brought > 0 && <span>{t('link.bring.done.many', { count: said.brought })}</span>}
         {said.full > 0 && <small role="alert">{t('link.bring.full.many', { count: said.full })}</small>}
       </span>
-    </div>}
+    </div>}</ToastRegion>
   </>;
 }
 

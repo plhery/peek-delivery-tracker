@@ -143,6 +143,7 @@ final class SessionStore: ObservableObject {
     private let transport: URLSession
     private let appleSignIn: any AppleSignInAuthorizing
     private let experienceKey = "sdt.native.experience.v1"
+    private let awaitedCodeKey = "sdt.native.awaited-code.v1"
     private let emailLanguageKey = "sdt.native.email-language.v1"
     private let defaults: UserDefaults
     private var session: AuthSession?
@@ -184,6 +185,10 @@ final class SessionStore: ObservableObject {
         return false
     }
 
+    /// The server refused the session saved here, and nobody has gone on from the sign-in screen since: it says why it
+    /// shows, also once the app opens again.
+    var signInExpired: Bool { defaults.string(forKey: experienceKey) == "expired" }
+
     /// Nobody is signed in, and the app shows the parcels this iPhone follows without an account.
     var isGuest: Bool {
         if case .welcome = state { return true }
@@ -195,6 +200,7 @@ final class SessionStore: ObservableObject {
            let stored: AuthSession = keychain.load() {
             guard stored.user.isAnonymous != true else { clearLocalSession(); return }
             session = stored
+            forgetAwaitedCode()
             rememberExperience("account")
             reopeningSavedAccount = true
             state = .signedIn(stored.user)
@@ -209,7 +215,7 @@ final class SessionStore: ObservableObject {
 
         switch defaults.string(forKey: experienceKey) {
         case "demo": state = .demo
-        case "account": state = configuration.authenticationConfigured ? .signedOut : .unconfigured
+        case "account", "expired": state = configuration.authenticationConfigured ? .signedOut : .unconfigured
         default: state = .welcome
         }
     }
@@ -243,6 +249,38 @@ final class SessionStore: ObservableObject {
             response: EmptyAuthResponse.self
         )
         analyticsSucceeded = true
+    }
+
+    /// The step the sign-in form waits at while someone reads the emailed code: the address it went to, and what the
+    /// sheet a guest signs in from unlocks (`UnlockReason`), nil on the sign-in screen.
+    struct AwaitedCode: Codable, Equatable {
+        /// As long as a code lasts.
+        static let lasts: TimeInterval = 1_800
+
+        let email: String
+        let unlock: String?
+        let sentAt: Date
+    }
+
+    /// The code the form waited for when the system closed the app meanwhile, as long as it lasts: the form opens on it.
+    var awaitedCode: AwaitedCode? {
+        guard let data = defaults.data(forKey: awaitedCodeKey) else { return nil }
+        guard let awaited = try? JSONDecoder().decode(AwaitedCode.self, from: data),
+              (0..<AwaitedCode.lasts).contains(Date().timeIntervalSince(awaited.sentAt)) else {
+            forgetAwaitedCode()
+            return nil
+        }
+        return awaited
+    }
+
+    func awaitCode(sentTo email: String, unlock: String?, now: Date = Date()) {
+        guard let data = try? JSONEncoder().encode(AwaitedCode(email: email, unlock: unlock, sentAt: now)) else { return }
+        defaults.set(data, forKey: awaitedCodeKey)
+    }
+
+    /// The form left the code's step: signed in, closed, or back to another address.
+    func forgetAwaitedCode() {
+        defaults.removeObject(forKey: awaitedCodeKey)
     }
 
     func verifyCode(email: String, code: String) async throws {
@@ -420,6 +458,13 @@ final class SessionStore: ObservableObject {
         clearLocalSession()
     }
 
+    /// The server refused the session: the sign-in screen that follows says so (`signInExpired`). Being offline, or the
+    /// server down, never ends it.
+    func endRefusedSession() {
+        rememberExperience("expired")
+        clearLocalSession()
+    }
+
     private func refreshSession() async throws {
         let generation = generation
         // A refresh begun before the account changed is not this account's to wait for.
@@ -446,7 +491,7 @@ final class SessionStore: ObservableObject {
             try await task.value
         } catch {
             if self.generation == generation, case AuthenticationError.missingSession = error {
-                clearLocalSession()
+                endRefusedSession()
             }
             throw error
         }
@@ -462,6 +507,7 @@ final class SessionStore: ObservableObject {
                                 refreshToken: next.refreshToken, user: next.user)
         try keychain.save(saved)
         session = saved
+        forgetAwaitedCode()
         rememberExperience("account")
         state = .signedIn(next.user)
     }

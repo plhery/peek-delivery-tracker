@@ -425,6 +425,7 @@ struct SignInView: View {
     @EnvironmentObject private var localizer: Localizer
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.scenePhase) private var scenePhase
     @State private var step: Step = .methods
     @State private var email = ""
     @State private var code = ""
@@ -519,6 +520,9 @@ struct SignInView: View {
             }
             .scrollDismissesKeyboard(.interactively)
         }
+        .onAppear(perform: goOn)
+        // Left on screen, the form keeps the code it waits for, though the system closes the app behind the email.
+        .onDisappear { if scenePhase != .background { session.forgetAwaitedCode() } }
         // What went wrong is read out where it appears, and the code's field takes over from the email's.
         .onChange(of: errorMessage) { _, message in
             if let message { AccessibilityNotification.Announcement(message).post() }
@@ -527,6 +531,18 @@ struct SignInView: View {
             guard step == .code else { return }
             do { try await Task.sleep(for: .milliseconds(300)) } catch { return }
             codeFocused = true
+        }
+    }
+
+    /// The form opens on the code it waited for when the system closed the app, and says why someone the server signed
+    /// out is asked to sign in again.
+    private func goOn() {
+        if let awaited = session.awaitedCode, awaited.unlock == unlock?.rawValue {
+            email = awaited.email
+            emailExpanded = true
+            step = .code
+        } else if session.signInExpired {
+            errorMessage = localizer.text("native.error.authenticationExpired")
         }
     }
 
@@ -778,6 +794,7 @@ struct SignInView: View {
             Button {
                 run {
                     try await session.sendCode(to: email.cleanedEmail, language: localizer.language)
+                    session.awaitCode(sentTo: email.cleanedEmail, unlock: unlock?.rawValue)
                     step = .code
                 }
             } label: {
@@ -817,6 +834,7 @@ struct SignInView: View {
             .disabled(working || code.count != 6)
 
             Button(localizer.text("auth.differentEmail")) {
+                session.forgetAwaitedCode()
                 step = .methods
                 code = ""
                 errorMessage = nil

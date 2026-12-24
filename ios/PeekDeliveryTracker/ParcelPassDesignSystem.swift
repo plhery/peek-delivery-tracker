@@ -756,14 +756,35 @@ struct CarrierFleetMark: View {
     var body: some View {
         HStack(spacing: 7) {
             CarrierTruckMark(identity: identity)
-            Text(identity.name + (identity.family == "gls" ? "." : ""))
-                .font(.caption.weight(.bold))
-                .italic(identity.family == "dhl")
+            Self.styled(Text(Self.written(identity)), identity)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .foregroundStyle(identity.brand)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(identity.fullName)
+    }
+
+    private static func written(_ identity: CarrierVisualIdentity) -> String {
+        identity.name + (identity.family == "gls" ? "." : "")
+    }
+
+    private static func styled(_ text: Text, _ identity: CarrierVisualIdentity) -> Text {
+        text.font(.caption.weight(.bold)).italic(identity.family == "dhl")
+    }
+
+    /// Takes the least width the mark stands in without breaking a word of its name, unseen: something to measure.
+    struct Narrowest: View {
+        let identity: CarrierVisualIdentity
+
+        var body: some View {
+            HStack(spacing: 7) {
+                CarrierTruckMark(identity: identity)
+                LongestWord(CarrierFleetMark.written(identity)) { CarrierFleetMark.styled($0, identity) }
+            }
+            .fixedSize()
+            .hidden()
+            .accessibilityHidden(true)
+        }
     }
 }
 

@@ -351,7 +351,7 @@ struct FirstOpenView: View {
     // MARK: - An iPhone Duo standing half open
 
     /// The fold parts the screen in two: the journey takes the first part, as it leads a phone's screen, and the
-    /// question the second, so nothing lies across the fold.
+    /// question the second, so nothing lies across the fold. The question scrolls where that part is too short for it.
     private func spread(fold: CGRect, screen: CGFloat, top: CGFloat, bottom: CGFloat) -> some View {
         let beside = fold.height > fold.width
         let layout = beside ? AnyLayout(HStackLayout(spacing: 0)) : AnyLayout(VStackLayout(spacing: 0))
@@ -361,12 +361,18 @@ struct FirstOpenView: View {
                 .offset(x: beside && !appeared ? -18 : 0, y: !beside && !appeared ? -18 : 0)
                 .opacity(appeared ? 1 : 0)
             Color.clear.frame(width: beside ? fold.width : nil, height: beside ? nil : fold.height)
-            ask(roomy: true, centred: true)
-                .padding(.top, beside ? top : 0)
-                .padding(.bottom, bottom)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .offset(y: appeared ? 0 : 14)
-                .opacity(appeared ? 1 : 0)
+            GeometryReader { part in
+                ScrollView {
+                    ask(roomy: true, centred: true)
+                        .padding(.top, beside ? top : 0)
+                        .padding(.bottom, bottom)
+                        .frame(maxWidth: .infinity, minHeight: part.size.height)
+                }
+                .scrollIndicators(.hidden)
+                .scrollBounceBehavior(.basedOnSize)
+            }
+            .offset(y: appeared ? 0 : 14)
+            .opacity(appeared ? 1 : 0)
         }
         .accessibilityElement(children: .contain)
         .ignoresSafeArea(edges: .bottom)

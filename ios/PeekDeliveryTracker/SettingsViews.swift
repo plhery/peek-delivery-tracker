@@ -49,6 +49,7 @@ struct NotificationPromptView: View {
         .background(Brand.paper, in: RoundedRectangle(cornerRadius: 22))
         .overlay { RoundedRectangle(cornerRadius: 22).stroke(Brand.ink.opacity(0.1), lineWidth: 1) }
         .shadow(color: .black.opacity(0.1), radius: 16, y: 4)
+        .saysAloud(errorMessage)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("notifications.prompt")
     }
@@ -238,6 +239,8 @@ struct NotificationSettingsView: View {
         .sheetGround()
         // One save at a time: a preset saved while the email switch waits could undo its answer.
         .disabled(working || emailChoice != nil)
+        .saysAloud(notice)
+        .saysAloud(errorMessage ?? store.notificationError)
         .navigationTitle(localizer.text("settings.deliveryUpdates"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -797,6 +800,7 @@ struct AccountView: View {
                 .frame(width: 37, height: 37)
                 .foregroundStyle(Brand.color(light: "#695824", dark: "#E2D08D"))
                 .background(Brand.color(light: "#F7EFC9", dark: "#49452A"), in: RoundedRectangle(cornerRadius: 12))
+                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 4) {
                 Text(session.user?.email ?? localizer.text("app.demo")).font(.subheadline.weight(.medium)).textSelection(.enabled)
                 if !store.isDemo { Text(localizer.text("account.signedIn")).font(.caption).foregroundStyle(Brand.secondaryText) }
@@ -821,6 +825,7 @@ struct AccountView: View {
         .sheetGround()
         .disabled(working)
         .interactiveDismissDisabled(working)
+        .saysAloud(errorMessage)
         .navigationTitle(accountTitle)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { if working { ToolbarItem(placement: .topBarTrailing) { ProgressView() } } }
@@ -982,6 +987,7 @@ struct PushRelayToggle: View {
             .tint(settingsGreen)
             if let relayError { Text(relayError).font(.subheadline).foregroundStyle(.red) }
         }
+        .saysAloud(relayError)
     }
 
     private func use(_ on: Bool) {
@@ -1308,17 +1314,11 @@ private struct SettingsDeliveryPostcodeRow: View {
             .frame(minHeight: 44)
             .background(Brand.raised, in: RoundedRectangle(cornerRadius: 12))
             .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Brand.sheetLine(0.3), lineWidth: 0.7))
-            switch message {
-            case .saved:
-                Text(localizer.text("settings.deliveryPostcodeSaved")).font(.caption).foregroundStyle(settingsGreen)
-            case .invalid(let example):
-                Text(localizer.text("settings.deliveryPostcodeInvalid", ["example": example])).font(.caption).foregroundStyle(.red)
-            case .failed:
-                Text(localizer.text("notifications.error.save")).font(.caption).foregroundStyle(.red)
-            case nil:
-                EmptyView()
+            if let message {
+                Text(words(message)).font(.caption).foregroundStyle(message == .saved ? settingsGreen : .red)
             }
         }
+        .saysAloud(message.map(words))
         .padding(15)
         .accessibilityIdentifier("settings.deliveryPostcode")
         // Counted each time Settings shows the row.
@@ -1328,6 +1328,14 @@ private struct SettingsDeliveryPostcodeRow: View {
             guard message == .saved else { return }
             try? await Task.sleep(for: .seconds(3))
             if !Task.isCancelled, message == .saved { message = nil }
+        }
+    }
+
+    private func words(_ message: Message) -> String {
+        switch message {
+        case .saved: localizer.text("settings.deliveryPostcodeSaved")
+        case .invalid(let example): localizer.text("settings.deliveryPostcodeInvalid", ["example": example])
+        case .failed: localizer.text("notifications.error.save")
         }
     }
 
@@ -1440,9 +1448,10 @@ private struct SettingsDeliveryPostcodeRow: View {
     }
 }
 
-/// The picker sits under its label at the largest text sizes. Closed, it shows the choice in a word or two (`shown`) in
-/// the rows' small grey, on one line, as other rows show their value; its menu names each choice in full, and VoiceOver
-/// reads the full name (`spoken`). A Mac's pop-up button shows the full name.
+/// The whole row opens its menu; on a Mac, the pop-up button at its end does. The choice sits under the row's name at the
+/// largest text sizes. Closed, it shows in a word or two (`shown`) in the rows' small grey, on one line, as other rows
+/// show their value; the menu names each choice in full, and VoiceOver reads the full name (`spoken`). A Mac's pop-up
+/// button shows the full name.
 struct SettingsPickerRow<Value: Hashable, Options: View>: View {
     let title: String
     let shown: String
@@ -1452,10 +1461,37 @@ struct SettingsPickerRow<Value: Hashable, Options: View>: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
+        #if os(macOS)
+        row {
+            Picker(title, selection: $selection, content: options)
+                .labelsHidden().pickerStyle(.menu).tint(Brand.secondaryText)
+        }
+        #else
+        Menu {
+            Picker(title, selection: $selection, content: options)
+        } label: {
+            row {
+                HStack(spacing: 4) {
+                    Text(shown).font(.caption).lineLimit(1)
+                    Image(systemName: "chevron.up.chevron.down").font(.caption2)
+                }
+                .foregroundStyle(Brand.secondaryText)
+                .frame(minHeight: 44)
+            }
+            .multilineTextAlignment(.leading)
+            .foregroundStyle(Color.primary)
+            .contentShape(Rectangle())
+        }
+        .accessibilityLabel(title)
+        .accessibilityValue(spoken)
+        #endif
+    }
+
+    @ViewBuilder private func row(@ViewBuilder _ choice: () -> some View) -> some View {
         if dynamicTypeSize.isAccessibilitySize {
             VStack(alignment: .leading, spacing: 4) {
                 Text(title).font(.subheadline)
-                picker
+                choice()
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(15)
@@ -1463,32 +1499,11 @@ struct SettingsPickerRow<Value: Hashable, Options: View>: View {
             HStack {
                 Text(title).font(.subheadline)
                 Spacer()
-                picker
+                choice()
             }
             .frame(minHeight: 54)
             .padding(.horizontal, 15)
         }
-    }
-
-    @ViewBuilder private var picker: some View {
-        #if os(macOS)
-        Picker(title, selection: $selection, content: options)
-            .labelsHidden().pickerStyle(.menu).tint(Brand.secondaryText)
-        #else
-        Menu {
-            Picker(title, selection: $selection, content: options)
-        } label: {
-            HStack(spacing: 4) {
-                Text(shown).font(.caption).lineLimit(1)
-                Image(systemName: "chevron.up.chevron.down").font(.caption2)
-            }
-            .foregroundStyle(Brand.secondaryText)
-            .frame(minHeight: 44)
-            .contentShape(Rectangle())
-        }
-        .accessibilityLabel(title)
-        .accessibilityValue(spoken)
-        #endif
     }
 }
 
@@ -1795,6 +1810,7 @@ private struct GeneralSettings: View {
         .frame(maxWidth: 520)
         .frame(maxWidth: .infinity)
         .sheetGround()
+        .saysAloud(loginError)
         // The person may change it in System Settings meanwhile.
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             login = SMAppService.mainApp.status
@@ -1972,6 +1988,7 @@ struct ServerSettingsView: View {
         .sheetGround()
         .disabled(switching)
         .interactiveDismissDisabled(switching)
+        .saysAloud(switchError)
         .navigationTitle(localizer.text("server.title"))
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)

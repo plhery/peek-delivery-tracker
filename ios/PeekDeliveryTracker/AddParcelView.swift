@@ -2698,6 +2698,15 @@ extension AccessibilityNotification.Announcement {
     }
 }
 
+extension View {
+    /// VoiceOver says `message` as it shows, such as how a save ended, once it has finished what it is saying.
+    func saysAloud(_ message: String?) -> some View {
+        onChange(of: message) { _, message in
+            if let message { AccessibilityNotification.Announcement.queued(message).post() }
+        }
+    }
+}
+
 /// One of Add's other ways under its button (`add.ways.*`): a page of Settings that adds parcels by itself. Its raw value
 /// is the `reason` its press is counted with (`add-ways-open`).
 enum AddWay: String, CaseIterable, Identifiable {

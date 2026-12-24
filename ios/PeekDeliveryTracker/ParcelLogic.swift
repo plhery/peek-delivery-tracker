@@ -1564,6 +1564,30 @@ enum PassportSpread {
     }
 }
 
+/// What a parcel's page says while the deliveries don't have its parcel. An account's can be newer than the list this
+/// device read last, one added by email or on the web and opened from its notification: the list is read again before
+/// the page says it is gone, and a later read shows it. The demo's parcels and a guest's are all on this device.
+enum ParcelAbsence: Equatable {
+    /// It is asked for: the account's list hasn't been read since the page came.
+    case asked
+    /// The list couldn't be read, and why.
+    case unread(String)
+    /// The list was read without it, or had it and no longer does.
+    case gone
+
+    /// `had`: the page showed the parcel before. `account`: someone is signed in. `asking`: the read the page asked for
+    /// goes on. `read`: the whole list was read since the page came. `trouble`: why the list couldn't be read.
+    init(had: Bool, account: Bool, asking: Bool, read: Bool, trouble: String?) {
+        if had || !account || (read && !asking) {
+            self = .gone
+        } else if !asking, let trouble {
+            self = .unread(trouble)
+        } else {
+            self = .asked
+        }
+    }
+}
+
 /// The parcel the deliveries show, over the list or beside it, and whether someone chose it. Every way a
 /// parcel opens comes through here: its card, a notification, a link, the widget, Add finding it followed already.
 struct DeliveriesNavigation: Equatable {

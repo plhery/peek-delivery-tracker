@@ -1090,6 +1090,8 @@ final class ParcelStore: ObservableObject {
             if let down = error as? ServerDown {
                 noteDown(down)
             } else {
+                // The iPhone is offline, or Peek answered: the list never says it is down for maintenance beside that.
+                noteUp()
                 if errorMessage != message { errorMessage = message }
                 var expired = false
                 if let apiError = error as? DeliveryAPIError, case .authenticationExpired = apiError { expired = true }
@@ -3165,7 +3167,7 @@ final class ParcelStore: ObservableObject {
         }
     }
 
-    /// The server answered, or the account changed: the notice goes, and with it the retries.
+    /// The server answered, the iPhone went offline or the account changed: the notice goes, and with it the retries.
     private func noteUp() {
         downRetryTask?.cancel()
         downRetryTask = nil

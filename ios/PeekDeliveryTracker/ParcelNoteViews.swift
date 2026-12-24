@@ -18,7 +18,26 @@ final class ParcelNoteRequests: ObservableObject {
 @MainActor
 final class ParcelNoteModel: ObservableObject {
     enum ToastKind: Equatable {
-        case file(String), note, failed
+        /// A file removed or the note deleted, with Undo.
+        case file(String), note
+        /// Either couldn't be, and is back.
+        case fileFailed(String), failed
+
+        /// About one file, which the open sheet says itself.
+        var ofFile: Bool {
+            switch self {
+            case .file, .fileFailed: true
+            case .note, .failed: false
+            }
+        }
+
+        /// What was removed is back, with nothing to undo.
+        var failure: Bool {
+            switch self {
+            case .fileFailed, .failed: true
+            case .file, .note: false
+            }
+        }
     }
 
     struct Toast: Equatable, Identifiable {
@@ -153,7 +172,8 @@ final class ParcelNoteModel: ObservableObject {
         toast = Toast(id: id, kind: kind)
     }
 
-    /// Once sent, what was hidden is gone from the parcel; if it failed, it comes back, and a note says so.
+    /// Once sent, what was hidden is gone from the parcel; if it failed, it comes back, and a toast says so, unless
+    /// something removed since waits with its own Undo.
     private func run(_ entry: Waiting) {
         Task { [weak self] in
             do {
@@ -161,8 +181,8 @@ final class ParcelNoteModel: ObservableObject {
                 entry.finish()
             } catch {
                 entry.finish()
-                guard let self, entry.kind == .note else { return }
-                self.say(.failed)
+                guard let self, self.waiting == nil else { return }
+                if case .file(let name) = entry.kind { self.say(.fileFailed(name)) } else { self.say(.failed) }
             }
         }
     }
@@ -317,6 +337,22 @@ final class ParcelNoteModel: ObservableObject {
     }
 }
 
+/// The note's toast: a file removed or the note deleted, with Undo, or that either failed and is back, with no button.
+struct ParcelNoteToast: View {
+    let kind: ParcelNoteModel.ToastKind
+    let undo: () -> Void
+    @EnvironmentObject private var localizer: Localizer
+
+    var body: some View {
+        InlineToast(text: localizer.noteToast(kind), button: kind.failure ? nil : localizer.text("app.undo"),
+                    symbol: kind.failure ? "exclamationmark.triangle.fill" : "trash.fill",
+                    tint: kind.failure ? Brand.warning : ExperimentalPalette.ochre,
+                    lines: kind.failure ? nil : 2,
+                    action: kind.failure ? nil : undo)
+            .onAppear { AccessibilityNotification.Announcement(localizer.noteToast(kind)).post() }
+    }
+}
+
 /// The name people know a file by: without its extension.
 enum NoteFileName {
     static func title(_ name: String) -> String {
@@ -354,10 +390,11 @@ extension Localizer {
             : text("note.files.photo")
     }
 
-    /// The Undo toast's words.
+    /// The note's toast's words.
     func noteToast(_ kind: ParcelNoteModel.ToastKind) -> String {
         switch kind {
         case .file(let name): text("note.files.removed", ["name": name])
+        case .fileFailed(let name): text("note.files.removeFailed", ["name": name])
         case .note: text("note.deleted")
         case .failed: text("note.deleteFailed")
         }
@@ -1200,13 +1237,12 @@ struct ParcelNoteSheet: View {
     }
 
     @ViewBuilder private var fileToast: some View {
-        if let toast = model.toast, case .file = toast.kind {
-            InlineToast(text: localizer.noteToast(toast.kind), button: localizer.text("app.undo"), symbol: "trash.fill",
-                        tint: ExperimentalPalette.ochre) { model.undo() }
+        if let toast = model.toast, toast.kind.ofFile {
+            ParcelNoteToast(kind: toast.kind) { model.undo() }
                 .padding(.horizontal, 16)
                 .padding(.bottom, 10)
                 .transition(.move(edge: .bottom).combined(with: .opacity))
-                .onAppear { AccessibilityNotification.Announcement(localizer.noteToast(toast.kind)).post() }
+                .id(toast.id)
         }
     }
 

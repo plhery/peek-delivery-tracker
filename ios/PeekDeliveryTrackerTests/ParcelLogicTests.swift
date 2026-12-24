@@ -5348,6 +5348,164 @@ final class SessionIsolationTests: XCTestCase {
         XCTAssertNil(relaunched.user)
         XCTAssertNil(persistence.data)
     }
+
+    /// A session the server refuses, as its refresh is or with a new token refused too, ends at the sign-in screen,
+    /// which says why, also in an app opened again. Offline, or signed out by hand, it never does.
+    @MainActor func testOnlyARefusedSessionSaysItExpiredOnTheSignInScreen() async throws {
+        let transport = transport()
+        defer { transport.invalidateAndCancel() }
+        let suite = "ExpiredTests.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let persistence = MemorySessionPersistence()
+        func opened() -> SessionStore {
+            SessionStore(configuration: configuration, defaults: defaults, persistence: persistence, transport: transport)
+        }
+        func signedOut(_ session: SessionStore) -> Bool { if case .signedOut = session.state { true } else { false } }
+
+        // Offline, the session stays, and nothing says it expired.
+        try await authorize(opened(), expired: true)
+        offline()
+        var session = opened()
+        await session.bootstrap()
+        XCTAssertNotNil(session.user)
+        XCTAssertFalse(session.signInExpired)
+
+        // The refresh is refused.
+        respond(Data(#"{"code":"refresh_token_not_found","message":"Invalid refresh token"}"#.utf8), status: 400)
+        session = opened()
+        await session.bootstrap()
+        XCTAssertTrue(signedOut(session))
+        XCTAssertTrue(session.signInExpired)
+        session = opened()
+        await session.bootstrap()
+        XCTAssertTrue(signedOut(session))
+        XCTAssertTrue(session.signInExpired)
+
+        // Signed in again, and out by hand.
+        try await authorize(session)
+        XCTAssertFalse(session.signInExpired)
+        try await session.signOut()
+        XCTAssertTrue(signedOut(session))
+        XCTAssertFalse(session.signInExpired)
+
+        // The refresh goes through, and the API refuses its token too.
+        try await authorize(session)
+        let renewed = try JSONEncoder.deliveryTracker.encode(AuthSession(
+            accessToken: "renewed", tokenType: "bearer", expiresIn: 3600, expiresAt: Int(Date().timeIntervalSince1970) + 3600,
+            refreshToken: "refresh", user: AuthUser(id: try XCTUnwrap(session.user?.id), email: "test@example.com", isAnonymous: false)))
+        SessionTestURLProtocol.handler = { request, complete in
+            if request.url?.path == "/api/packages" { complete(.success((401, Data(#"{"error":"Unauthorized"}"#.utf8)))) }
+            else { complete(.success((200, renewed))) }
+        }
+        await store(session, transport).load()
+        XCTAssertTrue(signedOut(session))
+        XCTAssertTrue(session.signInExpired)
+
+        // The demo or the first screen goes on from there.
+        session.enterDemo()
+        XCTAssertFalse(session.signInExpired)
+    }
+
+    /// iOS may close the app while its reader looks for the emailed code: the form goes back to that step as long as the
+    /// code lasts, and forgets it once it is used.
+    @MainActor func testTheEmailedCodesStepSurvivesARelaunchWhileTheCodeLasts() async throws {
+        let transport = transport()
+        defer { transport.invalidateAndCancel() }
+        let suite = "CodeTests.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        func opened() -> SessionStore {
+            SessionStore(configuration: configuration, defaults: defaults, persistence: MemorySessionPersistence(), transport: transport)
+        }
+        XCTAssertNil(opened().awaitedCode)
+        opened().awaitCode(sentTo: "test@example.com", unlock: UnlockReason.email.rawValue)
+        var session = opened()
+        await session.bootstrap()
+        XCTAssertEqual(session.awaitedCode?.email, "test@example.com")
+        XCTAssertEqual(session.awaitedCode?.unlock.flatMap(UnlockReason.init(rawValue:)), .email)
+
+        try await authorize(session)
+        XCTAssertNil(session.awaitedCode)
+
+        session = opened()
+        session.awaitCode(sentTo: "test@example.com", unlock: nil, now: Date().addingTimeInterval(-29 * 60))
+        XCTAssertNotNil(opened().awaitedCode)
+        session.awaitCode(sentTo: "test@example.com", unlock: nil, now: Date().addingTimeInterval(-31 * 60))
+        XCTAssertNil(opened().awaitedCode)
+        // Nor one of a clock set back since.
+        session.awaitCode(sentTo: "test@example.com", unlock: nil, now: Date().addingTimeInterval(60 * 60))
+        XCTAssertNil(opened().awaitedCode)
+        session.forceSignOut()
+    }
+
+    /// The server down, then the iPhone offline: the list says the one that holds now, never both.
+    @MainActor func testGoingOfflineTakesTheServerDownNoticeAway() async throws {
+        let transport = transport()
+        defer { transport.invalidateAndCancel() }
+        let session = SessionStore(configuration: configuration, persistence: MemorySessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        try await authorize(session)
+        let store = store(session, transport)
+        nonisolated(unsafe) var asked: [String] = []
+        SessionTestURLProtocol.handler = { request, complete in
+            asked.append(request.url?.path ?? "")
+            complete(.success((530, Data("error code: 1033".utf8))))
+        }
+        await store.load()
+        XCTAssertEqual(store.serverDown, .unannounced)
+        XCTAssertNil(store.errorMessage)
+        await waitUntil { asked.contains("/maintenance.json") }
+
+        offline()
+        await store.load()
+        XCTAssertNil(store.serverDown)
+        XCTAssertNotNil(store.errorMessage)
+    }
+
+    /// A file that couldn't be removed is back on the note, and a toast says which; not over the Undo of something
+    /// removed since.
+    @MainActor func testAFileThatCouldNotBeRemovedSaysSo() async throws {
+        let transport = transport()
+        defer { transport.invalidateAndCancel() }
+        let session = SessionStore(configuration: configuration, persistence: MemorySessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        try await authorize(session)
+        let store = store(session, transport)
+        func file(_ name: String) -> PackageFile {
+            PackageFile(id: UUID(), name: name, contentType: .applicationPdf, size: 10, createdAt: "2026-12-01T08:00:00Z",
+                        url: "https://example.com/\(name)", expiresAt: "2026-12-01T09:00:00Z")
+        }
+        var noted = parcel()
+        let first = file("Invoice.pdf"), second = file("Receipt.pdf")
+        noted.files = [first, second]
+        offline()
+        let model = ParcelNoteModel()
+
+        model.removeFile(first, of: noted, in: store)
+        XCTAssertEqual(model.toast?.kind, .file(NoteFileName.title("Invoice.pdf")))
+        XCTAssertEqual(model.files(of: noted).map(\.id), [second.id])
+        model.commitNow()
+        await waitUntil { model.toast != nil }
+        XCTAssertEqual(model.toast?.kind, .fileFailed(NoteFileName.title("Invoice.pdf")))
+        XCTAssertEqual(model.files(of: noted).map(\.id), [first.id, second.id])
+
+        // The second removal sends the first, which fails while the second still waits.
+        model.removeFile(first, of: noted, in: store)
+        model.removeFile(second, of: noted, in: store)
+        await waitUntil { model.files(of: noted).count == 1 }
+        XCTAssertEqual(model.files(of: noted).map(\.id), [first.id])
+        XCTAssertEqual(model.toast?.kind, .file(NoteFileName.title("Receipt.pdf")))
+        model.undo()
+        XCTAssertNil(model.toast)
+
+        // A whole note says it in its own words.
+        model.deleteNote(noted, in: store)
+        model.commitNow()
+        await waitUntil { model.toast != nil }
+        XCTAssertEqual(model.toast?.kind, .failed)
+    }
+
     @MainActor func testLateUnauthorizedResponseCannotSignOutNextAccount() async throws {
         let transport = transport()
         defer { transport.invalidateAndCancel() }
@@ -5559,6 +5717,50 @@ extension SessionIsolationTests {
         // would stop the whole run.
         await waitUntil { asked.contains("/maintenance.json") }
         XCTAssertTrue(asked.contains("/maintenance.json"))
+    }
+
+    /// A parcel added by email or on the web may be newer than the list this device read: its page says it is gone only
+    /// once the list has been read without it.
+    func testAMissingParcelIsGoneOnlyOnceTheListWasReadWithoutIt() {
+        func absence(had: Bool = false, account: Bool = true, asking: Bool = false, read: Bool = false, trouble: String? = nil) -> ParcelAbsence {
+            ParcelAbsence(had: had, account: account, asking: asking, read: read, trouble: trouble)
+        }
+        XCTAssertEqual(absence(asking: true), .asked)
+        XCTAssertEqual(absence(asking: true, trouble: "Offline"), .asked)
+        XCTAssertEqual(absence(trouble: "Offline"), .unread("Offline"))
+        XCTAssertEqual(absence(read: true), .gone)
+        XCTAssertEqual(absence(), .asked)
+        // It was on this page, or every parcel is on this device: nothing to ask for.
+        XCTAssertEqual(absence(had: true, asking: true), .gone)
+        XCTAssertEqual(absence(account: false, asking: true), .gone)
+    }
+
+    func testAToastsWordsAreMeasuredWhole() {
+        XCTAssertEqual(LongestWord.words("Did it go back to its sender? It did").sorted(), ["Did", "It", "back", "did", "go", "it", "its", "sender?", "to"])
+        XCTAssertEqual(LongestWord.words("Baden-Württemberg").sorted(), ["Baden-", "Württemberg"])
+        // Chinese breaks between any two characters.
+        XCTAssertEqual(LongestWord.words("包裹 Peek 已送达"), ["Peek"])
+        XCTAssertEqual(LongestWord.words(""), [])
+
+        XCTAssertFalse(ToastLayout.goesUnder(word: 80, room: 80, height: 60, line: 20, lines: 3))
+        XCTAssertTrue(ToastLayout.goesUnder(word: 90, room: 80, height: 60, line: 20, lines: 3))
+        XCTAssertTrue(ToastLayout.goesUnder(word: 80, room: 80, height: 80, line: 20, lines: 3))
+        XCTAssertFalse(ToastLayout.goesUnder(word: 80, room: 80, height: 80, line: 20, lines: nil))
+    }
+
+    /// A question's answers go under it on a narrow phone with larger text, and stay beside it where there is room.
+    @MainActor func testAQuestionsAnswersGoUnderItWhereItWouldBeCut() {
+        func height(_ width: CGFloat, _ size: DynamicTypeSize) -> CGFloat {
+            let toast = InlineToast(text: "Did this parcel really go back to its sender?", answers: [
+                InlineToast.Answer(title: "Yes") {}, InlineToast.Answer(title: "No") {}
+            ]) { Color.clear.frame(width: 34, height: 34) }
+            return UIHostingController(rootView: toast.environment(\.dynamicTypeSize, size))
+                .sizeThatFits(in: CGSize(width: width, height: 2_000)).height
+        }
+        XCTAssertLessThan(height(560, .large), 70)
+        XCTAssertLessThan(height(361, .large), 80)
+        XCTAssertGreaterThan(height(288, .xxxLarge), 120)
+        XCTAssertGreaterThan(height(288, .accessibility2), height(288, .xxxLarge))
     }
 
     func testEqualTimeEventsPreferDeliveryProgressRegardlessOfUUIDOrTimeZone() {

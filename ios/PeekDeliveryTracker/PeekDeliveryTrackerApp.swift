@@ -132,6 +132,7 @@ final class AppStores: ObservableObject {
     /// changes when leaving fails, such as a sign-out that couldn't finish.
     func switchServer(to choice: ServerChoice?) async throws {
         try await parcels.leaveServer()
+        session.forgetAwaitedCode()
         ServerSetting.use(choice)
         CrashReports.follow()
         DeliveryAnalytics.shared.leaveServer()
@@ -152,6 +153,8 @@ struct RootView: View {
     /// Kept with the window, so the tab is still there after the system closes the app and opens it again.
     @SceneStorage("tab") private var selectedTab = 0
     @State private var deliveries = LinkDeliveries()
+    /// The sheet a guest was signing in from when the system closed the app, its emailed code still to type.
+    @State private var unlock: UnlockReason?
     /// The chosen server answered at launch with a version this app can't use.
     @State private var serverTooOld = false
     private let carrierCatalog = CarrierCatalog.shared
@@ -173,7 +176,12 @@ struct RootView: View {
             }
         }
         // Once a launch: a window opened again finds the session as it was left.
-        .task { if case .loading = session.state { await session.bootstrap() } }
+        .task {
+            guard case .loading = session.state else { return }
+            await session.bootstrap()
+            if session.isGuest, !invitation.isPresenting { unlock = session.awaitedCode?.unlock.flatMap(UnlockReason.init(rawValue:)) }
+        }
+        .unlockSheet($unlock)
         .onChange(of: sessionIdentity) { _, _ in friendsActivity.clear() }
         .task(id: sessionIdentity + (scenePhase == .active ? "-active" : "-hidden")) {
             guard session.user != nil else { friendsActivity.clear(); return }

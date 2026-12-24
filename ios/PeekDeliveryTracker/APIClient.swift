@@ -969,7 +969,7 @@ final class DeliveryAPIClient {
         }
         try session.checkGeneration(generation)
         if result.1.statusCode == 401 {
-            session.forceSignOut()
+            session.endRefusedSession()
             throw DeliveryAPIError.authenticationExpired
         }
         // A 304 answers a request that sent its last answer's tag: what it asked for hasn't changed.

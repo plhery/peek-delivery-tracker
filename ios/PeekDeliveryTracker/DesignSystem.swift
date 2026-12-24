@@ -835,6 +835,114 @@ struct NoticeBanner: View {
     }
 }
 
+/// The longest word of a text, unseen: a layout measures it to tell where the text would break inside a word. A script
+/// written without spaces breaks anywhere.
+struct LongestWord: View {
+    private let words: [String]
+    private let style: (Text) -> Text
+
+    init(_ text: String, style: @escaping (Text) -> Text) {
+        words = Self.words(text)
+        self.style = style
+    }
+
+    var body: some View {
+        ZStack {
+            ForEach(words, id: \.self) { style(Text($0)).fixedSize() }
+        }
+        .hidden()
+        .accessibilityHidden(true)
+    }
+
+    /// What a line can't break: the text between spaces, a hyphen ending the part before it, once each.
+    static func words(_ text: String) -> [String] {
+        var words: [String] = []
+        for part in text.split(whereSeparator: \.isWhitespace) {
+            if part.unicodeScalars.contains(where: \.properties.isIdeographic) { continue }
+            var word = ""
+            for character in part {
+                word.append(character)
+                if character == "-" { words.append(word); word = "" }
+            }
+            if !word.isEmpty { words.append(word) }
+        }
+        return Array(Set(words))
+    }
+}
+
+/// A toast's symbol, its words, their `LongestWord` and what stands at its end, if anything: in a row, each in its
+/// middle. The end goes under the words, which then have the rest of the symbol's line, where the toast `stacks`, as at
+/// the largest text sizes, or where the row would break one of the words or take more than `lines` lines for them: a
+/// small phone with larger text. The symbol stands there on the words' first line (`byBaseline`) or at their top.
+struct ToastLayout: Layout {
+    let stacks: Bool
+    let spacing: CGFloat
+    let byBaseline: Bool
+    /// The most lines the words take in a row; nil, as many as they do.
+    let lines: Int?
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        arrange(proposal.width, subviews).size
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let frames = arrange(bounds.width, subviews).frames
+        for (index, subview) in subviews.enumerated() {
+            guard let frame = frames[index] else {
+                subview.place(at: bounds.origin, proposal: .unspecified)
+                continue
+            }
+            subview.place(at: CGPoint(x: bounds.minX + frame.minX, y: bounds.minY + frame.minY), proposal: ProposedViewSize(frame.size))
+        }
+    }
+
+    /// Whether what stands at the end goes under the words, which have `room` beside it: `word` is how wide the longest
+    /// one is, `line` how tall one line, `height` how tall they all stand in that room.
+    static func goesUnder(word: CGFloat, room: CGFloat, height: CGFloat, line: CGFloat, lines: Int?) -> Bool {
+        if word > room + 0.5 { return true }
+        guard let lines else { return false }
+        return height > (CGFloat(lines) + 0.5) * line
+    }
+
+    private func arrange(_ proposed: CGFloat?, _ subviews: Subviews) -> (size: CGSize, frames: [Int: CGRect]) {
+        guard subviews.count > 2 else { return (.zero, [:]) }
+        let words = subviews[1]
+        let end = subviews.count > 3 ? subviews[3] : nil
+        let lead = subviews[0].sizeThatFits(.unspecified)
+        let whole = words.sizeThatFits(.unspecified)
+        let ending = end?.sizeThatFits(.unspecified) ?? .zero
+        let start = lead.width + spacing
+        let kept = spacing + 4 + (end == nil ? 0 : spacing + ending.width)
+        let width = proposed.flatMap { $0.isFinite ? $0 : nil } ?? start + whole.width + kept
+        let room = max(0, width - start - kept)
+        let beside = words.sizeThatFits(ProposedViewSize(width: room, height: nil))
+        let under = stacks || (end != nil && Self.goesUnder(
+            word: subviews[2].sizeThatFits(.unspecified).width, room: room, height: beside.height, line: whole.height, lines: lines))
+        guard under else {
+            let height = max(lead.height, beside.height, ending.height)
+            func middle(_ size: CGSize) -> CGFloat { (height - size.height) / 2 }
+            var frames = [0: CGRect(origin: CGPoint(x: 0, y: middle(lead)), size: lead),
+                          1: CGRect(origin: CGPoint(x: start, y: middle(beside)), size: beside)]
+            if end != nil { frames[3] = CGRect(origin: CGPoint(x: width - ending.width, y: middle(ending)), size: ending) }
+            return (CGSize(width: width, height: height), frames)
+        }
+        let across = ProposedViewSize(width: max(0, width - start), height: nil)
+        let text = words.sizeThatFits(across)
+        let leadLine = byBaseline ? subviews[0].dimensions(in: .unspecified)[.firstTextBaseline] : 0
+        let textLine = byBaseline ? words.dimensions(in: across)[.firstTextBaseline] : 0
+        let edge: CGFloat = 12
+        let leadTop = edge + max(leadLine, textLine) - leadLine, textTop = edge + max(leadLine, textLine) - textLine
+        var bottom = max(leadTop + lead.height, textTop + text.height)
+        var frames = [0: CGRect(origin: CGPoint(x: 0, y: leadTop), size: lead), 1: CGRect(origin: CGPoint(x: start, y: textTop), size: text)]
+        if let end {
+            let size = end.sizeThatFits(ProposedViewSize(width: width, height: nil))
+            frames[3] = CGRect(origin: CGPoint(x: 0, y: bottom + 10), size: size)
+            bottom += 10 + size.height
+        }
+        return (CGSize(width: width, height: bottom + edge), frames)
+    }
+}
+
 struct InlineToast: View {
     /// One of the answers a toast that asks offers.
     struct Answer {
@@ -898,45 +1006,23 @@ struct InlineToast: View {
             .accessibilityElement(children: answers.isEmpty ? .combine : .contain)
     }
 
-    /// At the largest text sizes the words take every line they need, and the buttons go under them.
-    @ViewBuilder private var content: some View {
-        if dynamicTypeSize.isAccessibilitySize {
-            VStack(alignment: .leading, spacing: 10) {
-                HStack(alignment: asker == nil ? .firstTextBaseline : .top, spacing: asker == nil ? 14 : 10) {
-                    lead
-                    Text(text).font(.subheadline.weight(.medium))
-                        .fixedSize(horizontal: false, vertical: true)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                }
-                actionButton
-                if !answers.isEmpty {
-                    HStack(spacing: 6) { answerButtons }
-                }
+    /// At the largest text sizes the words take every line they need. A question is never cut: its answers go under it
+    /// where `lines` lines beside them aren't enough.
+    private var content: some View {
+        let large = dynamicTypeSize.isAccessibilitySize
+        let font = Font.subheadline.weight(.medium)
+        return ToastLayout(stacks: large, spacing: asker == nil ? 14 : 10, byBaseline: asker == nil, lines: asker == nil ? nil : lines) {
+            ZStack { if let asker { asker } else { Image(systemName: symbol).foregroundStyle(tint).accessibilityHidden(true) } }
+            Text(text).font(font).lineLimit(large || asker != nil ? nil : lines)
+            LongestWord(text) { $0.font(font) }
+            if let button, let action {
+                Button(button, action: action)
+                    .font(.subheadline.weight(.bold))
+                    .foregroundStyle(tint)
             }
-            .padding(.vertical, 12)
-        } else {
-            HStack(spacing: asker == nil ? 14 : 10) {
-                lead
-                Text(text).font(.subheadline.weight(.medium)).lineLimit(lines)
-                Spacer(minLength: 4)
-                actionButton
-                if !answers.isEmpty {
-                    HStack(spacing: 6) { answerButtons }
-                        .fixedSize()
-                }
+            if !answers.isEmpty {
+                HStack(spacing: 6) { answerButtons }
             }
-        }
-    }
-
-    @ViewBuilder private var lead: some View {
-        if let asker { asker } else { Image(systemName: symbol).foregroundStyle(tint).accessibilityHidden(true) }
-    }
-
-    @ViewBuilder private var actionButton: some View {
-        if let button, let action {
-            Button(button, action: action)
-                .font(.subheadline.weight(.bold))
-                .foregroundStyle(tint)
         }
     }
 

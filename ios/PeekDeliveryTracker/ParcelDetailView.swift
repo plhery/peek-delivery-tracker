@@ -65,6 +65,9 @@ struct ParcelDetailView: View {
     @State private var buttonRow: CGRect?
     /// How tall the card's top row stands, which at the largest text sizes holds the buttons on a line of their own.
     @State private var headerHeight: CGFloat = 0
+    /// How wide the card's top row stands, and the least the carriers' marks in it take without breaking a word of a name.
+    @State private var headerWidth: CGFloat = 0
+    @State private var marksLeast: CGFloat = 0
     /// How wide the page stands, which decides whether the history goes beside the card.
     @State private var pageWidth: CGFloat = 0
 
@@ -82,6 +85,8 @@ struct ParcelDetailView: View {
     @State private var toVerifyCounted: UUID?
     /// The menu opened the question held back again (`ParcelFeedbackModel.reopen`): the page brings it into view.
     @State private var reportAsked = 0
+    /// The page showed its parcel, so one missing since has left the list (`ParcelAbsence`).
+    @State private var had = false
     /// The parcel whose "Already have it?" line under the quiet note was last counted as shown, once per opening.
     @State private var quietLineCounted: UUID?
 
@@ -149,13 +154,10 @@ struct ParcelDetailView: View {
                 .defaultScrollAnchor(ParcelFeedbackPreview.variant == nil ? nil : .bottom)
                 #endif
             } else {
-                ContentUnavailableView(
-                    localizer.text("common.parcel"),
-                    systemImage: "shippingbox",
-                    description: Text(localizer.text("native.parcelMissing"))
-                )
+                AbsentParcelView(had: had)
             }
         }
+        .onChange(of: parcel != nil, initial: true) { _, here in if here { had = true } }
         .background { if keyboard { keys } }
         .focusedSceneValue(\.parcelMenu, MenuBar.shown && keyboard ? parcelMenu : nil)
         .onChange(of: covered, initial: true) { _, covered in covering?.wrappedValue = covered }
@@ -384,11 +386,14 @@ struct ParcelDetailView: View {
         let placed = parcel.hasMappedPlace
         // Over its map, a second mark or the shop's pill under the first takes no room of its own: the card is taller by
         // theirs, all of it map. A pill beside the first mark adds nothing. At the largest text sizes they stand above the
-        // buttons' line, which `lower` makes room for.
-        let over = placed && !typeSize.isAccessibilitySize
+        // buttons' line, which `lower` makes room for, and so they do in a card too narrow for the buttons beside a name
+        // whole: a small phone with larger text.
+        let stacks = typeSize.isAccessibilitySize
+            || (marksLeast > 0 && headerWidth > 0 && headerWidth - (buttonRow?.width ?? 0) - 8 < marksLeast)
+        let over = placed && !stacks
         let room = over ? ParcelPageMarks.room(delivery: delivery != nil, pillUnder: shop != nil && !shopBeside) : 0
-        // At the largest text sizes the buttons' line under the marks pushes the map down by as much as it adds.
-        let lower = typeSize.isAccessibilitySize ? max(0, headerHeight - 44) : 0
+        // The buttons' line under the marks pushes the map down by as much as it adds.
+        let lower = stacks ? max(0, headerHeight - 44) : 0
         let deliveryLine = delivering.map {
             localizer.text(parcel.deliveryLineKey, ["carrier": catalog.info(for: $0, language: localizer.language).displayName])
         }
@@ -421,8 +426,9 @@ struct ParcelDetailView: View {
         return VStack(alignment: .leading, spacing: 12) {
             AnyView(VStack(alignment: .leading, spacing: 16) {
                 // The buttons sit a tap apart, as on the web, which leaves a long carrier name its line. At the
-                // largest text sizes the name takes the whole line, and the buttons go under it.
-                let header = typeSize.isAccessibilitySize
+                // largest text sizes, and where it would break inside a word, the name takes the whole line, and the
+                // buttons go under it.
+                let header = stacks
                     ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4)) : AnyLayout(HStackLayout(alignment: .firstMark, spacing: 0))
                 AnyView(header {
                     // The delivering carrier's mark under the first mark, which stays where every card has it, and the
@@ -447,7 +453,7 @@ struct ParcelDetailView: View {
                     } else {
                         marks.layoutPriority(1)
                     }
-                    if !typeSize.isAccessibilitySize { Spacer(minLength: 8) }
+                    if !stacks { Spacer(minLength: 8) }
                     HStack(spacing: 0) {
                         if placed {
                             Button(action: openMap) {
@@ -513,6 +519,15 @@ struct ParcelDetailView: View {
                     .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(Self.cardSpace)) } action: { buttonRow = $0 }
                 }
                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { headerHeight = $0 }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { headerWidth = $0 }
+                .background(alignment: .topLeading) {
+                    ZStack {
+                        CarrierFleetMark.Narrowest(identity: branding)
+                        if let delivery { CarrierFleetMark.Narrowest(identity: delivery) }
+                    }
+                    .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { marksLeast = $0 }
+                }
                 .countsShopBadge(parcel, shop: sample == nil ? shop : nil, action: "shop-badge-page-shown"))
                 AnyView(Group {
                     if placed {
@@ -754,7 +769,7 @@ struct ParcelDetailView: View {
                 // once it does.
                 let marked = delivery != nil || shop != nil
                 if let atlas, let route, !marked || lowerMarks != nil, buttonRow != nil,
-                   !typeSize.isAccessibilitySize || headerHeight > 0 {
+                   !stacks || headerHeight > 0 {
                     // The title is written over the bottom of the map, so Pip stays above it.
                     RouteEngraving(atlas: atlas, route: route, stage: parcel.currentStage, returning: parcel.returnInProgress,
                                    identity: branding, floor: 160 + room + lower,
@@ -1487,15 +1502,11 @@ struct ParcelDetailView: View {
     /// The Undo of a deleted note, or of a file removed from the card, while the sheet is closed.
     @ViewBuilder private var noteToast: some View {
         if !editingNote, let toast = note.toast {
-            InlineToast(text: localizer.noteToast(toast.kind), button: toast.kind == .failed ? nil : localizer.text("app.undo"),
-                        symbol: toast.kind == .failed ? "exclamationmark.triangle.fill" : "trash.fill",
-                        tint: toast.kind == .failed ? Brand.warning : ExperimentalPalette.ochre,
-                        action: toast.kind == .failed ? nil : { note.undo() })
+            ParcelNoteToast(kind: toast.kind) { note.undo() }
                 .padding(.horizontal, 16)
                 .padding(.bottom, 12)
                 .frame(maxWidth: 560)
                 .transition(.move(edge: .bottom).combined(with: .opacity))
-                .onAppear { AccessibilityNotification.Announcement(localizer.noteToast(toast.kind)).post() }
                 .id(toast.id)
         }
     }
@@ -1815,8 +1826,11 @@ struct ChangeCarrierView: View {
     @State private var errorMessage: String?
     @State private var detent: PresentationDetent = .medium
     @State private var refusedQuestion: NumberRefusalRequest?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     @ObservedObject private var catalog = CarrierCatalog.shared
+
+    private static let errorPlace = "change-carrier-error"
 
     /// `initialCarrier` preselects a carrier, such as one that recognized the number and needs a postcode, or one the
     /// number points to that shows it only with a phone's last 4 digits: its field shows.
@@ -1833,6 +1847,7 @@ struct ChangeCarrierView: View {
 
     var body: some View {
         NavigationStack {
+            ScrollViewReader { scroller in
             Form {
                 Section {
                     Text(CarrierCatalog.format(parcel.trackingNumber, carrier: parcel.carrier))
@@ -1919,8 +1934,16 @@ struct ChangeCarrierView: View {
                     Section {
                         Label(errorMessage, systemImage: "exclamationmark.triangle.fill")
                             .foregroundStyle(.red)
+                            .id(Self.errorPlace)
                     }
                 }
+            }
+            // Why the change failed stands under what a small phone shows: it comes into view, and VoiceOver says it.
+            .saysAloud(errorMessage)
+            .onChange(of: errorMessage) { _, message in
+                guard message != nil else { return }
+                Task { withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.25)) { scroller.scrollTo(Self.errorPlace, anchor: .bottom) } }
+            }
             }
             .navigationTitle(localizer.text("detail.changeCarrier"))
             .navigationBarTitleDisplayMode(.inline)
@@ -1935,13 +1958,14 @@ struct ChangeCarrierView: View {
                         .disabled(saving)
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(saving
-                        ? localizer.text("detail.changingCarrier")
-                        : localizer.text("detail.saveCarrier")) {
-                        save()
-                    }
-                    .fontWeight(.semibold)
-                    .disabled(!canSave || saving)
+                    // "Save" alone leaves the title beside it whole on a narrow phone; VoiceOver says what it saves.
+                    let saves = localizer.text(saving ? "detail.changingCarrier" : "detail.saveCarrier")
+                    let short = saving ? saves : localizer.text("friends.save")
+                    Button(short) { save() }
+                        .fontWeight(.semibold)
+                        .disabled(!canSave || saving)
+                        .accessibilityLabel(saves)
+                        .accessibilityInputLabels([short, saves])
                 }
             }
         }
@@ -2516,6 +2540,44 @@ struct ParcelJournal: View {
             let (first, second) = (a.element.start ?? .distantPast, b.element.start ?? .distantPast)
             return first != second ? first > second : a.offset < b.offset
         }.map(\.element)
+    }
+}
+
+/// What the page says in place of a parcel the deliveries don't have (`ParcelAbsence`): the list's spinner while the
+/// account's list is read again, then why it couldn't be read, or that the parcel is gone.
+private struct AbsentParcelView: View {
+    let had: Bool
+
+    @EnvironmentObject private var store: ParcelStore
+    @EnvironmentObject private var session: SessionStore
+    @EnvironmentObject private var localizer: Localizer
+    @State private var asking = true
+    @State private var readBefore: Date?
+
+    private var absence: ParcelAbsence {
+        ParcelAbsence(had: had, account: session.user != nil, asking: asking,
+                      read: store.listIsWhole && store.listReadAt != readBefore,
+                      trouble: store.serverDown.map { localizer.maintenanceText($0, readAt: nil) } ?? store.errorMessage)
+    }
+
+    var body: some View {
+        Group {
+            switch absence {
+            case .asked: ProgressView().controlSize(.large)
+            case .unread(let why): unavailable(why)
+            case .gone: unavailable(localizer.text("native.parcelMissing"))
+            }
+        }
+        .task {
+            guard absence == .asked else { return }
+            readBefore = store.listReadAt
+            await store.load()
+            if !Task.isCancelled { asking = false }
+        }
+    }
+
+    private func unavailable(_ why: String) -> some View {
+        ContentUnavailableView(localizer.text("common.parcel"), systemImage: "shippingbox", description: Text(why))
     }
 }
 

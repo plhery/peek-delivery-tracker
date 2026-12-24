@@ -77,9 +77,10 @@ extension Parcel {
     /// (`link.inputNeeded`, never a viewer's): another carrier holds the parcel, or its own can't find it without one.
     /// Otherwise with the carrier its number points to that may have it and can't be asked without the postcode, or
     /// shows it only with the last 4 digits of a phone (`link.inputSuggested`, the owner's too). The owner's also carries
-    /// the postcode the parcel was given, whether its carrier refused it or could not check it (`link.postcode`), and a
-    /// tracking service's ask for one (`link.providerInputNeeded`), and the carriers its owner may say deliver a parcel none
-    /// was found for (`link.carrierQuestion`). The parcel's page asks for them as an account's does, and
+    /// the postcode the parcel was given, whether its carrier refused it or could not check it (`link.postcode`), the
+    /// phone digits its carrier refused (`link.refusedPhoneDigits`), a tracking service's ask for a postcode
+    /// (`link.providerInputNeeded`), and the carriers its owner may say deliver a parcel none was found for
+    /// (`link.carrierQuestion`). The parcel's page asks for them as an account's does, and
     /// `DeviceParcels.changeCarrier` gives them.
     init(shared package: PublicPackage, link: ParcelLink) {
         self.init(shared: package)
@@ -100,6 +101,11 @@ extension Parcel {
         var asks = link.carrierQuestion != nil
         if link.postcode?.refused == true, dpdPostcode != nil {
             routing.postcodeRefused = CarrierPostcodeRefused(carrier: carrier)
+            asks = true
+        }
+        if let digits = link.refusedPhoneDigits?.nonEmpty {
+            phoneDigits = digits
+            routing.phoneDigitsRefused = CarrierPhoneDigitsRefused(carrier: carrier)
             asks = true
         }
         if let asked = link.providerInputNeeded {

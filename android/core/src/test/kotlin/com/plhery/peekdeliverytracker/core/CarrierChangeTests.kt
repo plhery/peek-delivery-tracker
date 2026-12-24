@@ -4,6 +4,7 @@ import com.plhery.peekdeliverytracker.core.ParcelLogicTestFixtures.makeParcel
 import com.plhery.peekdeliverytracker.core.api.CarrierData
 import com.plhery.peekdeliverytracker.core.api.CarrierDataRouting
 import com.plhery.peekdeliverytracker.core.api.CarrierId
+import com.plhery.peekdeliverytracker.core.api.CarrierPhoneDigitsRefused
 import com.plhery.peekdeliverytracker.core.api.DeliveryAddress
 import com.plhery.peekdeliverytracker.core.api.NumberRefusalRequest
 import com.plhery.peekdeliverytracker.core.api.Parcel
@@ -431,6 +432,23 @@ class CarrierChangeTests {
         assertNull(typed.choosing(CarrierId.Dhl).sentDeliveryAddress)
         assertEquals("", typed.choosing(CarrierId.Dhl).choosing(CarrierId.TransOFlex).houseNumber)
         assertTrue(start(parcel(CarrierId.Dhl, number, trackingUrl = null)).choosing(CarrierId.TransOFlex).lacksHouseNumber)
+    }
+
+    /** Other digits for those the parcel's carrier refused, not the same ones, none, or another carrier's. */
+    @Test
+    fun otherDigitsForTheRefusedOnesAreACorrection() {
+        val refused = CarrierData(routing = CarrierDataRouting(phoneDigitsRefused = CarrierPhoneDigitsRefused(CarrierId.JAndTMx)))
+        val held = parcel(CarrierId.JAndTMx, "JMX000000000001", data = refused).copy(phoneDigits = "0472", lastSyncedAt = "2026-12-02T10:00:00Z")
+        val change = start(held)
+        assertEquals("0472", change.phoneDigits)
+        assertFalse(change.correctsPhoneDigits)
+        val corrected = change.copy(phoneDigits = "0473")
+        assertTrue(corrected.canSave)
+        assertTrue(corrected.correctsPhoneDigits)
+        assertEquals("0473", corrected.sentPhoneDigits)
+        assertFalse(change.copy(phoneDigits = "").correctsPhoneDigits)
+        assertFalse(corrected.choosing(CarrierId.JAndTCn).copy(phoneDigits = "0473").correctsPhoneDigits)
+        assertFalse(start(held.copy(carrierData = null)).copy(phoneDigits = "0473").correctsPhoneDigits)
     }
 
     /**

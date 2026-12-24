@@ -48,6 +48,8 @@ import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.asksHouseNumber
 import com.plhery.peekdeliverytracker.core.awaitedCarrier
+import com.plhery.peekdeliverytracker.core.isActive
+import com.plhery.peekdeliverytracker.core.refusedPhoneDigits
 import com.plhery.peekdeliverytracker.core.servedElsewhere
 import com.plhery.peekdeliverytracker.core.shownCarrierTrouble
 import com.plhery.peekdeliverytracker.core.troubleNote
@@ -333,7 +335,7 @@ internal fun ShipmentFacts(facts: List<ShipmentFact>, modifier: Modifier = Modif
  *   one, Delete too where the page offers it (`onDelete`), waiting while a change is saved.
  *
  * Nothing for a check that lacked the house number the page asks for above ([asksHouseNumber], [guest] a parcel followed
- * without an account).
+ * without an account), nor for one whose phone digits the page says the carrier refused ([refusedPhoneDigits]).
  *
  * The carrier's changes open the editor (`onEditCarrier`), the switch moves the parcel or opens it, and Delete asks
  * first, as the ••• menu's does, TalkBack coming back to the button that did.
@@ -408,7 +410,9 @@ internal fun TrackingNotes(
         return
     }
     val error = parcel.syncError ?: return
-    if (error == "carrier:input_required" && editable && parcel.asksHouseNumber(catalog, linked = guest)) return
+    if (error == "carrier:input_required" && editable &&
+        (parcel.asksHouseNumber(catalog, linked = guest) || (parcel.isActive && parcel.refusedPhoneDigits != null))
+    ) return
     // A number the parcel's carrier refuses, whose shape and check digit name one other carrier: the warning names it.
     val claiming = if (error == "carrier:refused_number") catalog.claimingCarrier(parcel.trackingNumber, besides = parcel.carrier) else null
     // A carrier that could not be reached yet for a parcel with no scans: Peek keeps trying.
@@ -513,6 +517,10 @@ private const val COPIED_DURATION = 2_000L
 internal const val HOUSE_NUMBER_SHOWN = "house-number-shown"
 internal const val HOUSE_NUMBER_GIVEN = "house-number-given"
 
+/** The phone digits a parcel's carrier refused, as its page says so, and others given for them: counted, never the digits. */
+internal const val DIGITS_REFUSED_SHOWN = "phone-digits-refused-shown"
+internal const val DIGITS_REFUSED_GIVEN = "phone-digits-refused-given"
+
 /**
  * Runs [count] as [what] shows for the parcel with [parcelId]: once for each, the window made again included, and for
  * another it shows after it.
@@ -532,6 +540,7 @@ internal fun ShownOnce(parcelId: UUID, what: String?, count: (String) -> Unit) {
 const val PAGE_POSTCODE = "parcelPage.postcode"
 const val PAGE_POSTCODE_MORE = "parcelPage.postcodeMore"
 const val PAGE_PHONE_DIGITS_MORE = "parcelPage.phoneDigitsMore"
+const val PAGE_PHONE_DIGITS_REFUSED = "parcelPage.phoneDigitsRefused"
 const val PAGE_HOUSE_NUMBER = "parcelPage.houseNumber"
 const val PAGE_PICKUP = "parcelPage.pickup"
 const val PAGE_PICKUP_POINT = "parcelPage.pickupPoint"

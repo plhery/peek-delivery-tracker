@@ -2411,12 +2411,18 @@ internal class DeliveriesState(
         if (!change.canSave || carrierEditor?.id != request.id) return
         val parcel = change.parcel
         source.pageWork.run(request.id, source.scope, source::errorMessage, cards = emptyList()) {
-            change.saves(guest = source.isGuest).forEachIndexed { index, provider ->
-                source.changeCarrier(
-                    parcel, change.selectedCarrier, change.sentTrackingUrl, change.sentPostcode, change.sentPostcodeCountry,
-                    provider, change.sentPhoneDigits, change.sentDeliveryAddress,
-                )
-                if (index == 0 && change.givesHouseNumber) source.action(HOUSE_NUMBER_GIVEN, spot = "change")
+            try {
+                change.saves(guest = source.isGuest).forEachIndexed { index, provider ->
+                    source.changeCarrier(
+                        parcel, change.selectedCarrier, change.sentTrackingUrl, change.sentPostcode, change.sentPostcodeCountry,
+                        provider, change.sentPhoneDigits, change.sentDeliveryAddress,
+                    )
+                    if (index == 0 && change.givesHouseNumber) source.action(HOUSE_NUMBER_GIVEN, spot = "change")
+                }
+                if (change.correctsPhoneDigits) source.action(DIGITS_REFUSED_GIVEN, DeliveryAnalytics.Outcome.Success)
+            } catch (error: Exception) {
+                if (error !is CancellationException && change.correctsPhoneDigits) source.action(DIGITS_REFUSED_GIVEN, DeliveryAnalytics.Outcome.Error)
+                throw error
             }
         }
     }

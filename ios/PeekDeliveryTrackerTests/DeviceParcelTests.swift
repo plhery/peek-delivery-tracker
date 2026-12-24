@@ -500,6 +500,33 @@ final class DeviceParcelTests: XCTestCase {
                        localizer.text("link.postcode.unreachable", ["carrier": "Mondial Relay"]))
     }
 
+    /// The phone digits its carrier refused show on the owner's parcel, and others move the link with them. A viewer's
+    /// link shows none.
+    func testRefusedPhoneDigitsShowOnTheOwnersParcelAndOthersReplaceThem() async throws {
+        let id = UUID()
+        let calls = Calls()
+        var refusing = link("22222222222A")
+        refusing.refusedPhoneDigits = "0472"
+        var found = package(id, carrier: .jAndTCn)
+        found.lastSyncedAt = "2026-12-02T10:00:00Z"
+        let checked = found
+        let device = DeviceParcels(client: client(
+            calls, lookup: PublicLookupResponse(link: refusing, key: key, package: checked),
+            move: { _ in checked }
+        ), storage: Memory())
+        _ = try await device.add(CreatePackageRequest(trackingNumber: "TESTPARCEL123789", label: "", carrier: .jAndTCn, phoneDigits: "0472"))
+        let shown = try XCTUnwrap(device.list().first)
+        XCTAssertEqual(shown.refusedPhoneDigits, "0472")
+
+        let parcel = try await device.changeCarrier(id: id, carrier: .jAndTCn, trackingURL: nil, dpdPostcode: nil, phoneDigits: "0473")
+
+        XCTAssertNil(parcel.refusedPhoneDigits)
+        XCTAssertNil(parcel.phoneDigits)
+        var viewer = reader("22222222222B")
+        viewer.refusedPhoneDigits = "0472"
+        XCTAssertNil(Parcel(shared: checked, link: viewer).phoneDigits)
+    }
+
     /// The postcode the owner's parcel was given shows on its page with its carrier's refusal, and another for that
     /// carrier goes to the link (`POST …/postcode`), not as a move. A viewer's link shows none.
     func testARefusedPostcodeShowsOnTheOwnersParcelAndAnotherGoesToTheLink() async throws {

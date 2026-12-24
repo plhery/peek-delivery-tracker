@@ -418,6 +418,8 @@ struct ParcelDetailView: View {
         let postcodeGiven = store.postcodeGiven(for: parcel)
         // Its page asks its owner for the house number its carrier needs, in place of the error that says so.
         let asksHouseNumber = editable && parcel.asksHouseNumber(catalog, linked: store.isGuest)
+        // Or for the phone digits its carrier refused.
+        let refusedDigits = editable && parcel.isActive ? parcel.refusedPhoneDigits : nil
 
         // While the parcel waits, its pickup point gets a card; afterwards it is a plain fact.
         let waitingAt = parcel.currentStage == .readyForPickup ? PickupPoint(parcel.carrierData?.pickupPoint) : nil
@@ -634,6 +636,12 @@ struct ParcelDetailView: View {
                             Button(localizer.text("detail.phoneDigitsAction")) { carrierEditor = CarrierEditorRequest() }
                                 .font(.caption.weight(.semibold))
                                 .multilineTextAlignment(.leading)
+                        }
+                    }
+                    if let refusedDigits {
+                        RefusedDigitsNote(carrier: catalog.info(for: parcel.carrier, language: localizer.language).displayName,
+                                          digits: refusedDigits) {
+                            carrierEditor = CarrierEditorRequest()
                         }
                     }
                     if asksHouseNumber {
@@ -926,7 +934,7 @@ struct ParcelDetailView: View {
                             feedback.visited(name)
                         })
                     }
-                } else if let error = parcel.syncError, !(asksHouseNumber && error == "carrier:input_required") {
+                } else if let error = parcel.syncError, !((asksHouseNumber || refusedDigits != nil) && error == "carrier:input_required") {
                     // A number the parcel's carrier refuses, whose shape and check digit name one other carrier: the warning names it.
                     let claiming = error == "carrier:refused_number"
                         ? catalog.claimingCarrier(for: parcel.trackingNumber, besides: parcel.carrier) : nil
@@ -1800,6 +1808,27 @@ private struct HouseNumberAsk: View {
     }
 }
 
+/// A parcel's carrier refused the phone digits its owner gave: which ones, and the way to give others. Counted once as it
+/// shows, never the digits.
+private struct RefusedDigitsNote: View {
+    @EnvironmentObject private var localizer: Localizer
+    let carrier: String
+    let digits: String
+    let edit: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(localizer.text("detail.phoneDigitsRefused", ["carrier": carrier, "digits": digits]))
+                .font(.caption).foregroundStyle(Brand.secondaryText)
+                .fixedSize(horizontal: false, vertical: true)
+            Button(localizer.text("detail.editPhoneDigits"), action: edit)
+                .font(.caption.weight(.semibold))
+                .multilineTextAlignment(.leading)
+        }
+        .task { DeliveryAnalytics.shared.action("phone-digits-refused-shown") }
+    }
+}
+
 struct ChangeCarrierView: View {
     let parcel: Parcel
 
@@ -2369,6 +2398,9 @@ struct ChangeCarrierView: View {
         let provider = normalizedProviderPostcode
         let addressChanged = address != nil && detailsChanged
         let givesHouseNumber = lacksHouseNumber && typedAddress.houseNumber?.nonEmpty != nil
+        // Other digits for those the parcel's carrier refused.
+        let correctsDigits = parcel.refusedPhoneDigits != nil && selectedCarrier == parcel.carrier
+            && normalizedPhoneDigits.nonEmpty != nil && normalizedPhoneDigits != parcel.phoneDigits
         Task {
             do {
                 // The service takes a tracking service's postcode only for a parcel saved with the address its carrier
@@ -2378,8 +2410,10 @@ struct ChangeCarrierView: View {
                     if givesHouseNumber { DeliveryAnalytics.shared.action("house-number-given", spot: "change") }
                 }
                 if !addressChanged || (provider != nil && !store.isGuest) { try await change(provider) }
+                if correctsDigits { DeliveryAnalytics.shared.action("phone-digits-refused-given", .success) }
                 dismiss()
             } catch {
+                if correctsDigits { DeliveryAnalytics.shared.action("phone-digits-refused-given", .error) }
                 errorMessage = localizer.errorMessage(error)
                 saving = false
             }

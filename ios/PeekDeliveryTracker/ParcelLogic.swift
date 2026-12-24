@@ -118,6 +118,13 @@ extension Parcel {
         return dpdPostcode?.nonEmpty
     }
 
+    /// The phone digits the parcel's own carrier refused on its last answer (J&T Express Mexico and China), which its owner
+    /// is asked to check. Digits changed since are asked with at the next check: the refusal was of the old ones.
+    var refusedPhoneDigits: String? {
+        guard carrierData?.routing?.phoneDigitsRefused?.carrier == carrier, lastSyncedAt != nil else { return nil }
+        return phoneDigits?.nonEmpty
+    }
+
     /// The postcode a link to the parcel's carrier fills in, where its page reads one: none once the carrier refused it.
     var linkPostcode: String? {
         guard carrierData?.dpdPostcodeVerified != false, refusedPostcode == nil else { return nil }
@@ -516,6 +523,10 @@ extension Parcel {
         // Its own carrier refused the postcode its owner gave: the owner should check that one, not wait for the carrier.
         if !hasCarrierUpdate && refusedPostcode != nil {
             return ParcelDisplayStatus(key: "status.postcodeRefused", tone: .normal, syncing: false)
+        }
+        // Or the phone digits.
+        if !hasCarrierUpdate && refusedPhoneDigits != nil {
+            return ParcelDisplayStatus(key: "status.phoneDigitsRefused", tone: .normal, syncing: false)
         }
         // Its carrier has not listed the number yet, or could not be reached: Peek keeps asking.
         if awaitedCarrier != nil {

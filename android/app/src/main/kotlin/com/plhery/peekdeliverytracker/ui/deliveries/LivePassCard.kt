@@ -86,6 +86,7 @@ import com.plhery.peekdeliverytracker.core.hasMappedPlace
 import com.plhery.peekdeliverytracker.core.heldReturn
 import com.plhery.peekdeliverytracker.core.inputNeededPrompt
 import com.plhery.peekdeliverytracker.core.inputSuggestedPrompt
+import com.plhery.peekdeliverytracker.core.isActive
 import com.plhery.peekdeliverytracker.core.isArchived
 import com.plhery.peekdeliverytracker.core.isEmailMuted
 import com.plhery.peekdeliverytracker.core.nonTrackingShape
@@ -94,6 +95,7 @@ import com.plhery.peekdeliverytracker.core.postcodeAsk
 import com.plhery.peekdeliverytracker.core.providerRefusedPostcode
 import com.plhery.peekdeliverytracker.core.providerRequest
 import com.plhery.peekdeliverytracker.core.reason
+import com.plhery.peekdeliverytracker.core.refusedPhoneDigits
 import com.plhery.peekdeliverytracker.core.refusedPostcode
 import com.plhery.peekdeliverytracker.core.returnInProgress
 import com.plhery.peekdeliverytracker.core.returnShop
@@ -468,6 +470,16 @@ internal fun LivePassCard(
                     localizer.text("detail.phoneDigitsShowsMore", mapOf("carrier" to identities.displayName(parcel.carrier, language))),
                     localizer.text("detail.phoneDigitsAction"),
                     Modifier.testTag(PAGE_PHONE_DIGITS_MORE),
+                ) { onEditCarrier(null, it) }
+            }
+            // The phone digits its carrier refused, for its owner to check.
+            val digits = if (editable && parcel.isActive) parcel.refusedPhoneDigits else null
+            if (digits != null) {
+                ShownOnce(parcel.id, DIGITS_REFUSED_SHOWN) { onPromptShown?.invoke(it) }
+                PostcodeNote(
+                    localizer.text("detail.phoneDigitsRefused", mapOf("carrier" to identities.displayName(parcel.carrier, language), "digits" to digits)),
+                    localizer.text("detail.editPhoneDigits"),
+                    Modifier.testTag(PAGE_PHONE_DIGITS_REFUSED),
                 ) { onEditCarrier(null, it) }
             }
             // Its carrier shows it only with the house number of the delivery address, which its owner can add.

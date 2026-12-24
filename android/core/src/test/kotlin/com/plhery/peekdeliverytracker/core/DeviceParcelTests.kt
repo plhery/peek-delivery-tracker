@@ -809,6 +809,30 @@ class DeviceParcelTests {
         assertNull(Parcel(shared = pkg(id), link = viewer).inputNeeded)
     }
 
+    /** The phone digits its carrier refused show on the owner's parcel, and others move the link with them. A viewer's shows none. */
+    @Test
+    fun refusedPhoneDigitsShowOnTheOwnersParcelAndOthersReplaceThem() = runTest {
+        val id = UUID.randomUUID()
+        val calls = Calls()
+        val checked = pkg(id, carrier = CarrierId.JAndTCn).copy(lastSyncedAt = "2026-12-02T10:00:00Z")
+        val refusing = link("22222222222A").copy(refusedPhoneDigits = "0472")
+        val device = device(
+            client(
+                calls, lookup = PublicLookupResponse(link = refusing, key = key, parcel = checked),
+                move = { linkId, _ -> PublicParcelResponse(link = link(linkId), parcel = checked) },
+            ),
+            Memory(), this,
+        )
+        device.add(CreatePackageRequest(trackingNumber = "TESTPARCEL123789", label = "", carrier = CarrierId.JAndTCn, phoneDigits = "0472"))
+        assertEquals("0472", device.list().single().refusedPhoneDigits)
+
+        val parcel = device.changeCarrier(id = id, carrier = CarrierId.JAndTCn, trackingUrl = null, dpdPostcode = null, phoneDigits = "0473")
+
+        assertNull(parcel.refusedPhoneDigits)
+        assertNull(parcel.phoneDigits)
+        assertNull(Parcel(shared = checked, link = reader("22222222222B").copy(refusedPhoneDigits = "0472")).phoneDigits)
+    }
+
     /**
      * The owner's link carries the postcode its carrier refused, which shows on the parcel as an account's does, and
      * another for that carrier goes to the link (`POST …/postcode`), not as a move. A viewer's link shows none.

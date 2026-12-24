@@ -77,6 +77,7 @@ import com.plhery.peekdeliverytracker.core.api.CarrierDataRouting
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.CarrierInputNeeded
 import com.plhery.peekdeliverytracker.core.api.CarrierInputNeededField
+import com.plhery.peekdeliverytracker.core.api.CarrierPhoneDigitsRefused
 import com.plhery.peekdeliverytracker.core.api.FromShop
 import com.plhery.peekdeliverytracker.core.api.NotificationPreferences
 import com.plhery.peekdeliverytracker.core.api.Parcel
@@ -644,6 +645,16 @@ class LivePassTest {
         assertEquals(listOf("house number"), counted)
         again()
         assertEquals(listOf("house number"), counted)
+
+        counted.clear()
+        parcel = parcel.copy(
+            carrier = CarrierId.JAndTMx, trackingNumber = "JMX000000000001", trackingUrl = null, phoneDigits = "0472",
+            carrierData = CarrierData(routing = CarrierDataRouting(phoneDigitsRefused = CarrierPhoneDigitsRefused(CarrierId.JAndTMx))),
+        )
+        settle()
+        assertEquals(listOf("phone-digits-refused-shown"), counted)
+        again()
+        assertEquals(listOf("phone-digits-refused-shown"), counted)
     }
 
     @Test

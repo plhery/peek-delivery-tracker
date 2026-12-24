@@ -8,6 +8,7 @@ import com.plhery.peekdeliverytracker.core.api.CarrierInputNeeded
 import com.plhery.peekdeliverytracker.core.api.CarrierInputNeededField
 import com.plhery.peekdeliverytracker.core.api.CarrierInputSuggested
 import com.plhery.peekdeliverytracker.core.api.CarrierInputSuggestedField
+import com.plhery.peekdeliverytracker.core.api.CarrierPhoneDigitsRefused
 import com.plhery.peekdeliverytracker.core.api.CarrierPostcodeRefused
 import com.plhery.peekdeliverytracker.core.api.CheckingReason
 import com.plhery.peekdeliverytracker.core.api.ClaimParcelResultOutcome
@@ -133,10 +134,10 @@ fun Parcel(shared: PublicPackage): Parcel {
  * for (`link.inputNeeded`, never a viewer's): another carrier holds the parcel, or its own can't find it without one.
  * Otherwise with the carrier its number points to that may have it and can't be asked without the postcode, or shows
  * it only with the last 4 digits of a phone (`link.inputSuggested`, the owner's too). The owner's also carries the
- * postcode the parcel was given, whether its carrier refused it or could not check it (`link.postcode`), a tracking
- * service's ask for one (`link.providerInputNeeded`), and the carriers its owner may say deliver a parcel none was found
- * for (`link.carrierQuestion`). The parcel's page asks for them as an account's does, and [DeviceParcels.changeCarrier]
- * gives them.
+ * postcode the parcel was given, whether its carrier refused it or could not check it (`link.postcode`), the phone digits
+ * its carrier refused (`link.refusedPhoneDigits`), a tracking service's ask for a postcode (`link.providerInputNeeded`),
+ * and the carriers its owner may say deliver a parcel none was found for (`link.carrierQuestion`). The parcel's page asks
+ * for them as an account's does, and [DeviceParcels.changeCarrier] gives them.
  */
 fun Parcel(shared: PublicPackage, link: ParcelLink): Parcel {
     // The copy this phone keeps marks no check: one under way as it was read is long over when it is next shown.
@@ -155,6 +156,11 @@ fun Parcel(shared: PublicPackage, link: ParcelLink): Parcel {
             routing = routing.copy(postcodeRefused = CarrierPostcodeRefused(carrier = parcel.carrier))
             asks = true
         }
+    }
+    link.refusedPhoneDigits?.ifBlank { null }?.let { digits ->
+        parcel = parcel.copy(phoneDigits = digits)
+        routing = routing.copy(phoneDigitsRefused = CarrierPhoneDigitsRefused(carrier = parcel.carrier))
+        asks = true
     }
     link.providerInputNeeded?.let { asked ->
         val field = when (asked.field) {

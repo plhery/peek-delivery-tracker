@@ -703,6 +703,32 @@ class ParcelLogicTests {
         assertFalse(parcel.showsMoreWithPhoneDigits(catalog, knowsInputs = false))
     }
 
+    /** The phone digits its own carrier refused are the owner's to check, until the next check asks with others. */
+    @Test
+    fun saysWhichPhoneDigitsTheParcelsCarrierRefused() {
+        val given = makeParcel(UUID.randomUUID(), events = emptyList()).copy(
+            trackingNumber = "JT0000000000001", carrier = CarrierId.JAndTCn, phoneDigits = "0472", lastSyncedAt = "2026-12-02T10:00:00Z",
+            syncStatus = SyncStatus.Error, syncError = "carrier:input_required",
+        )
+        assertNull(given.refusedPhoneDigits)
+        assertEquals("status.failed", given.displayStatus.key)
+
+        val refused = given.copy(
+            carrierData = ApiJson.decodeFromString(CarrierData.serializer(), """{"routing":{"phone_digits_refused":{"carrier":"j-and-t-cn"}}}"""),
+        )
+        assertEquals("0472", refused.refusedPhoneDigits)
+        assertEquals("status.phoneDigitsRefused", refused.displayStatus.key)
+        assertEquals("status.phoneDigitsRefused", refused.copy(syncStatus = SyncStatus.Waiting, syncError = null).displayStatus.key)
+        // Another source's scans say where it is.
+        val moving = refused.copy(trackingEvents = listOf(event(refused.id, TrackingStage.InTransit, "2026-12-02T10:00:00Z")))
+        assertEquals("0472", moving.refusedPhoneDigits)
+        assertEquals("stage.in_transit", moving.displayStatus.key)
+        // Changed since, taken away, or given to another carrier.
+        assertNull(refused.copy(lastSyncedAt = null).refusedPhoneDigits)
+        assertNull(refused.copy(phoneDigits = null).refusedPhoneDigits)
+        assertNull(refused.copy(carrier = CarrierId.JAndTMx).refusedPhoneDigits)
+    }
+
     @Test
     fun theDemoKeepsTheDigitsWithItsCarrierAndForgetsThemWithout() {
         val repo = DemoRepository(MemoryDefaults(), language = { AppLanguage.En })

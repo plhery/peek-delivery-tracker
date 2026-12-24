@@ -56,6 +56,7 @@ import com.plhery.peekdeliverytracker.core.api.CarrierInputNeededField
 import com.plhery.peekdeliverytracker.core.api.CarrierInputSuggested
 import com.plhery.peekdeliverytracker.core.api.CarrierInputSuggestedField
 import com.plhery.peekdeliverytracker.core.api.CarrierOutage
+import com.plhery.peekdeliverytracker.core.api.CarrierPhoneDigitsRefused
 import com.plhery.peekdeliverytracker.core.api.CarrierPostcodeRefused
 import com.plhery.peekdeliverytracker.core.api.CarrierRefusal
 import com.plhery.peekdeliverytracker.core.api.CarrierServedElsewhere
@@ -365,6 +366,32 @@ class PassNotesTest {
         passParcel = kit.copy(trackingUrl = "https://www.trans-o-flex.com/sendungsverfolgung/tracking?ref=9000000001&type=ref&zip=10115&streetno=12a")
         compose.waitForIdle()
         assertFalse(exists(PAGE_HOUSE_NUMBER))
+    }
+
+    @Test
+    fun refusedPhoneDigitsAreSaidWithTheirCarrierInPlaceOfTheErrorAndTheirEditOpensTheEditor() {
+        val kit = DemoCards.parcel("Trail weekend kit")
+        val refused = kit.copy(
+            carrier = CarrierId.JAndTMx, trackingNumber = "JMX000000000001", dpdPostcode = null, phoneDigits = "0472",
+            lastSyncedAt = kit.createdAt, syncStatus = SyncStatus.Error, syncError = "carrier:input_required",
+            carrierData = CarrierData(routing = CarrierDataRouting(phoneDigitsRefused = CarrierPhoneDigitsRefused(CarrierId.JAndTMx))),
+        )
+        pass(refused)
+        val name = identities.displayName(CarrierId.JAndTMx, AppLanguage.En)
+        assertTrue(textExists("$name didn’t find this parcel with the phone digits 0472."))
+        assertFalse(exists(PAGE_SYNC_ERROR))
+        compose.onNode(hasText("Edit the digits") and hasClickAction() and hasAnyAncestor(hasTestTag(PAGE_PHONE_DIGITS_REFUSED))).performClick()
+        compose.waitForIdle()
+        assertEquals(listOf<CarrierId?>(null), edits)
+
+        // Only its owner's to correct, while the parcel is on its way.
+        passParcel = refused.copy(archivedAt = archivedTime)
+        compose.waitForIdle()
+        assertFalse(exists(PAGE_PHONE_DIGITS_REFUSED))
+        passParcel = refused
+        readerLink = true
+        compose.waitForIdle()
+        assertFalse(exists(PAGE_PHONE_DIGITS_REFUSED))
     }
 
     @Test

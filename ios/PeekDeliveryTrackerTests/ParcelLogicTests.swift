@@ -807,6 +807,44 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertFalse(parcel.showsMoreWithPhoneDigits(catalog, knowsInputs: false))
     }
 
+    /// The phone digits its own carrier refused are the owner's to check, until the next check asks with others.
+    func testSaysWhichPhoneDigitsTheParcelsCarrierRefused() throws {
+        let id = UUID()
+        var parcel = makeParcel(id: id, events: [])
+        parcel.trackingNumber = "JT0000000000001"
+        parcel.carrier = .jAndTCn
+        parcel.phoneDigits = "0472"
+        parcel.lastSyncedAt = "2026-12-02T10:00:00Z"
+        parcel.syncStatus = .error
+        parcel.syncError = "carrier:input_required"
+        XCTAssertNil(parcel.refusedPhoneDigits)
+        XCTAssertEqual(parcel.displayStatus.key, "status.failed")
+
+        parcel.carrierData = try JSONDecoder.deliveryTracker.decode(
+            CarrierData.self, from: Data(#"{"routing":{"phone_digits_refused":{"carrier":"j-and-t-cn"}}}"#.utf8))
+        XCTAssertEqual(parcel.refusedPhoneDigits, "0472")
+        XCTAssertEqual(parcel.displayStatus.key, "status.phoneDigitsRefused")
+        var waiting = parcel
+        waiting.syncStatus = .waiting
+        waiting.syncError = nil
+        XCTAssertEqual(waiting.displayStatus.key, "status.phoneDigitsRefused")
+        // Another source's scans say where it is.
+        var moving = parcel
+        moving.trackingEvents = [event(id, .inTransit, "2026-12-02T10:00:00Z")]
+        XCTAssertEqual(moving.refusedPhoneDigits, "0472")
+        XCTAssertEqual(moving.displayStatus.key, "stage.in_transit")
+        // Changed since, taken away, or given to another carrier.
+        var changed = parcel
+        changed.lastSyncedAt = nil
+        XCTAssertNil(changed.refusedPhoneDigits)
+        var cleared = parcel
+        cleared.phoneDigits = nil
+        XCTAssertNil(cleared.refusedPhoneDigits)
+        var moved = parcel
+        moved.carrier = .jAndTMx
+        XCTAssertNil(moved.refusedPhoneDigits)
+    }
+
     func testTheDemoKeepsTheDigitsWithItsCarrierAndForgetsThemWithout() throws {
         let suite = "demo-digits-tests-\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: suite)!

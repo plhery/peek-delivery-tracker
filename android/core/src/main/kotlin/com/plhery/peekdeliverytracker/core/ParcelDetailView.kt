@@ -627,6 +627,11 @@ data class CarrierChange(
     /** The save gives a parcel the house number its link lacked, which is counted. */
     val givesHouseNumber: Boolean get() = lacksHouseNumber && detailsChanged && !typedAddress.houseNumber.isNullOrEmpty()
 
+    /** The save gives other digits for those the parcel's carrier refused, which is counted. */
+    val correctsPhoneDigits: Boolean
+        get() = parcel.refusedPhoneDigits != null && selectedCarrier == parcel.carrier &&
+            normalizedPhoneDigits.isNotEmpty() && normalizedPhoneDigits != parcel.phoneDigits
+
     /** The country sent with the postcode: none without one, nor for the carrier's home country. */
     val sentPostcodeCountry: String? get() = catalog.sentPostcodeCountry(postcodeCountry, normalizedPostcode, selectedCarrier)
 

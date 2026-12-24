@@ -29,7 +29,9 @@ export function useCardDialog<T extends HTMLElement>(
   const latest = useRef({ onClose, link });
   useEffect(() => { latest.current = { onClose, link }; });
   const bound = useRef<CardDialog | null>(null);
-  const dialog = useModalDialog<T>(true, dismiss, initialFocus);
+  // The card may have been drawn anew while its page was open, a check having moved it to another section: the focus goes
+  // to the card that stands there now.
+  const dialog = useModalDialog<T>(true, dismiss, initialFocus, () => latest.current.link.findCard());
   useLayoutEffect(() => {
     const page = dialog.current;
     if (!page) return;
@@ -48,8 +50,7 @@ export function useCardDialog<T extends HTMLElement>(
       bound.current = null;
     };
   }, [dialog]);
-  // The card may have been drawn anew while its page was open, and the focus then has nowhere to return to:
-  // it goes to the card that stands there now.
+  // Nor does the focus stay nowhere when the page opened without a card, from an address or a notification.
   useEffect(() => {
     const card = () => latest.current.link.findCard();
     return () => {

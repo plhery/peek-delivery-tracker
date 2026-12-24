@@ -93,13 +93,17 @@ export function useModalDialog<T extends HTMLElement>(
   open: boolean,
   onClose: () => void,
   initialFocus?: RefObject<HTMLElement | null>,
+  /** What takes the focus back when the control that opened the dialog is gone by the time it closes: that control's place in the page as it is then. */
+  openerNow?: () => HTMLElement | null,
 ): RefObject<T | null> {
   const dialog = useRef<T>(null);
   const closeRef = useRef(onClose);
+  const openerNowRef = useRef(openerNow);
 
   useEffect(() => {
     closeRef.current = onClose;
-  }, [onClose]);
+    openerNowRef.current = openerNow;
+  }, [onClose, openerNow]);
 
   useEffect(() => {
     if (!open || !dialog.current) return;
@@ -189,7 +193,8 @@ export function useModalDialog<T extends HTMLElement>(
         unlockBackground = null;
       }
       if (wasTopmost) {
-        if (returnFocus?.isConnected && !returnFocus.closest('[inert]')) returnFocus.focus({ preventScroll: true });
+        const opener = returnFocus?.isConnected ? returnFocus : openerNowRef.current?.() ?? null;
+        if (opener && !opener.closest('[inert]')) opener.focus({ preventScroll: true });
         else {
           for (const place of returnPlaces) {
             if (!place.isConnected || place.closest('[inert]')) continue;

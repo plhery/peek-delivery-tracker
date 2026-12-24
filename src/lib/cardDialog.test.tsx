@@ -45,4 +45,15 @@ describe('useCardDialog', () => {
     view.rerender(<div className="door"><button type="button" key="new">Card</button></div>);
     expect(find()).toHaveFocus();
   });
+
+  it('gives it to that card, not to the first button of the list around it', () => {
+    const find = () => document.querySelector<HTMLElement>('.card');
+    const list = (key: string) => <div className="door"><button type="button">Sort</button><button type="button" className="card" key={key}>Card</button></div>;
+    const view = render(<>{list('old')}</>);
+    screen.getByRole('button', { name: 'Card' }).focus();
+    view.rerender(<>{list('old')}<Page onClose={() => undefined} card={find} /></>);
+    view.rerender(<>{list('new')}<Page onClose={() => undefined} card={find} /></>);
+    view.rerender(<>{list('new')}</>);
+    expect(find()).toHaveFocus();
+  });
 });

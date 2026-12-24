@@ -998,6 +998,15 @@ internal class DeliveriesState(
     }
 
     /**
+     * The demo or an account was left for this device's own parcels: a page open on one that isn't among them would say
+     * that it is gone (`navigation = DeliveriesNavigation()`). One a link just opened among them stays.
+     */
+    fun leftByReader() {
+        val shown = navigator.navigation.shown ?: return
+        if (source.parcels.value.none { it.id == shown }) navigator.reset()
+    }
+
+    /**
      * The window has left the front (`scenePhase != .active`): `addedParcelID = nil` too, so that the card Add added
      * isn't brought to the middle once Add has gone, even where the window is back in front by then.
      */

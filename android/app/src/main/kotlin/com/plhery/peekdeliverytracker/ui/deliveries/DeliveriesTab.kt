@@ -177,6 +177,15 @@ fun DeliveriesTab(
             if (user != null) state.signedIn()
         }
     }
+    // The demo or an account left, from here or from another tab: a page open on one of its parcels goes with it.
+    val reader = rememberForLaunch(source.launch, source.session.value.identity)
+    LaunchedEffect(state) {
+        source.session.collect { now ->
+            if (now.identity == reader.value) return@collect
+            reader.value = now.identity
+            if (now == AuthenticationState.Welcome) state.leftByReader()
+        }
+    }
     // The sign-in one of Add's other ways asked for, closed by a guest who didn't sign in ([DeliveriesState.openWay]).
     LaunchedEffect(state) {
         snapshotFlow { source.unlock.reason }.collect { if (it == null) state.unlockClosed() }

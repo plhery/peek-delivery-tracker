@@ -44,6 +44,8 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Outline
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
@@ -712,25 +714,26 @@ internal fun FormRowFrame(modifier: Modifier, content: @Composable RowScope.() -
 
 /**
  * A cell's highlight under the finger: the system's grey over the row, (209, 209, 214) on white, gone as it lifts. On
- * the bar's capsule, a lighter one. With the keyboard's focus, the ring round it ([ControlHighlight]).
+ * a capsule, a lighter one. With the keyboard's focus, the ring round it ([ControlHighlight]). Both take the row's own
+ * shape where it has one ([within]): clipping the row to it before its click would cut the ring off.
  */
-internal class RowHighlight private constructor(private val amount: Float) : IndicationNodeFactory {
-    override fun create(interactionSource: InteractionSource): DelegatableNode = HighlightNode(interactionSource, amount)
+@ConsistentCopyVisibility
+internal data class RowHighlight private constructor(private val amount: Float, private val shape: Shape? = null) : IndicationNodeFactory {
+    override fun create(interactionSource: InteractionSource): DelegatableNode = HighlightNode(interactionSource, amount, shape)
 
-    override fun equals(other: Any?): Boolean = other is RowHighlight && other.amount == amount
-
-    override fun hashCode(): Int = amount.hashCode()
+    /** This highlight on a row drawn as [shape]. */
+    fun within(shape: Shape): RowHighlight = RowHighlight(amount, shape)
 
     companion object {
         val Row = RowHighlight(0.18f)
-        val Capsule = RowHighlight(0.08f)
+        val Capsule = RowHighlight(0.08f, CapsuleShape)
     }
 }
 
-private class HighlightNode(private val interactionSource: InteractionSource, private val amount: Float) :
+private class HighlightNode(private val interactionSource: InteractionSource, private val amount: Float, private val shape: Shape?) :
     Modifier.Node(), DrawModifierNode, CompositionLocalConsumerModifierNode {
     private var pressed by mutableStateOf(false)
-    private val marks = ControlMarks(shape = null, ring = true, hover = false)
+    private val marks = ControlMarks(shape, ring = true, hover = false)
 
     override fun onAttach() {
         coroutineScope.launch {
@@ -751,7 +754,7 @@ private class HighlightNode(private val interactionSource: InteractionSource, pr
 
     override fun ContentDrawScope.draw() {
         drawContent()
-        if (pressed) drawRect(Color.Black.copy(alpha = amount))
+        if (pressed) drawOutline((shape ?: RectangleShape).createOutline(size, layoutDirection, this), Color.Black.copy(alpha = amount))
         drawMarks(marks, this@HighlightNode)
     }
 }

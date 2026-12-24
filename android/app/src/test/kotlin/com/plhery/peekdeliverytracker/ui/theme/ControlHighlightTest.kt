@@ -8,6 +8,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -34,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.ui.PHONE
 import com.plhery.peekdeliverytracker.ui.awaitFrame
+import com.plhery.peekdeliverytracker.ui.deliveries.AlertButton
 import com.plhery.peekdeliverytracker.ui.draw.ContinuousRoundedShape
 import com.plhery.peekdeliverytracker.ui.sheet.RowHighlight
 import kotlin.math.abs
@@ -66,7 +69,12 @@ class ControlHighlightTest {
      * [touched], the controls read the window's input mode as touch, as after a finger on the screen: a test can't put
      * the window back in touch mode, which only a real touch does.
      */
-    private fun show(indication: Indication?, themes: Boolean = false) {
+    private fun show(indication: Indication?, themes: Boolean = false) = show {
+        val control = Modifier.size(40.dp).background(Color.White).testTag(CONTROL)
+        Box(if (themes) control.clickable { } else control.clickable(interactions, indication) { })
+    }
+
+    private fun show(control: @Composable () -> Unit) {
         compose.setContent {
             PeekTheme(dark = false, highContrast = false, reduceMotion = false, carrierIdentities = null) {
                 view = LocalView.current
@@ -78,10 +86,7 @@ class ControlHighlightTest {
                     }
                 }
                 CompositionLocalProvider(LocalInputModeManager provides modes) {
-                    Box(Modifier.size(100.dp).background(Color.White).testTag(AREA), contentAlignment = Alignment.Center) {
-                        val control = Modifier.size(40.dp).background(Color.White).testTag(CONTROL)
-                        Box(if (themes) control.clickable { } else control.clickable(interactions, indication) { })
-                    }
+                    Box(Modifier.size(100.dp).background(Color.White).testTag(AREA), contentAlignment = Alignment.Center) { control() }
                 }
             }
         }
@@ -154,6 +159,31 @@ class ControlHighlightTest {
         show(RowHighlight.Row)
         tabToTheControl()
         assertNear(accent, ring())
+    }
+
+    /** A button that says its shape is ringed in it: a square tile's ring reaches its corners, where a circle's doesn't. */
+    @Test
+    fun aButtonsRingFollowsTheShapeItSays() {
+        show {
+            Box(Modifier.size(40.dp).testTag(CONTROL).button(interactions, PressStyle.Tactile, shape = ContinuousRoundedShape(8.dp)) { })
+        }
+        tabToTheControl()
+        assertNear(accent, ring())
+        val corner = 12 + 9.5f / sqrt(2f)
+        assertNear(accent, pixel(-corner, -corner))
+        assertNear(Color.White, pixel(-15f, -15f))
+    }
+
+    /** An alert's button, a capsule 48 points tall, isn't clipped to it: the ring shows round it. */
+    @Test
+    fun anAlertsButtonRings() {
+        show { AlertButton("OK", CONTROL, Modifier.width(72.dp), action = {}) }
+        tabToTheControl()
+        assertNear(accent, pixel(0f, -25.5f))
+        assertNear(accent, pixel(0f, 25.5f))
+        assertNear(accent, pixel(-37.5f, 0f))
+        // A capsule's, not its bounds'.
+        assertNear(Color.White, pixel(-33f, -21f))
     }
 
     /**

@@ -1196,8 +1196,7 @@ internal fun AlertButton(
     Box(
         modifier
             .heightIn(min = ALERT_CAPSULE_HEIGHT)
-            .clip(CapsuleShape)
-            .background(alertFill(colors.dark))
+            .background(alertFill(colors.dark), CapsuleShape)
             .testTag(tag)
             // Not `Modifier.button`'s held press: on the iPhone a finger slides from one action to the next.
             .clickable(interactionSource = null, indication = RowHighlight.Capsule, enabled = enabled, role = Role.Button, onClick = action)

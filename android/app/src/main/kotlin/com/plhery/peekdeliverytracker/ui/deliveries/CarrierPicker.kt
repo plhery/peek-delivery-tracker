@@ -62,7 +62,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusRequester
@@ -70,10 +69,10 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.geometry.toRect
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Outline
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.findRootCoordinates
@@ -105,6 +104,7 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.offset
+import androidx.compose.ui.zIndex
 import com.plhery.peekdeliverytracker.core.CarrierCatalog
 import com.plhery.peekdeliverytracker.core.CarrierPickerSearch
 import com.plhery.peekdeliverytracker.core.ExperimentalPalette
@@ -556,7 +556,8 @@ private fun SearchClose(shown: Boolean, label: String, onClose: () -> Unit) {
  * A row of an inset grouped section: inset `start` and `end` from the list's sides, its section's rounded corners on
  * the first's top and the last's bottom, and a hairline under it but the last, from `separatorStart`, where its words
  * begin, to the margin. Its ground and hairline are a form's, on the sheet's glass or its opaque ground (FormSection's),
- * unless it has a `fill` of its own, as the chosen row has (`.listRowBackground`).
+ * unless it has a `fill` of its own, as the chosen row has (`.listRowBackground`). With the keyboard's focus it stands
+ * over the row after it, whose ground would hide the lower edge of its ring.
  */
 @Composable
 private fun PickerCell(
@@ -572,15 +573,17 @@ private fun PickerCell(
     val colors = PeekTheme.colors
     val attachment = LocalSheetAttachment.current
     val side = LocalSheetInsets.current.formSide
-    val top = if (first) SECTION_RADIUS else 0.dp
-    val bottom = if (last) SECTION_RADIUS else 0.dp
+    val shape = pickerCellShape(first, last)
+    var focused by remember { mutableStateOf(false) }
     Row(
         Modifier
+            .zIndex(if (focused) 1f else 0f)
+            .onFocusChanged { focused = it.isFocused }
             .padding(start = start, end = end, bottom = if (last) SECTION_BOTTOM else 0.dp)
-            .clip(UnevenContinuousRoundedShape(top, bottom, bottom, top))
             .drawBehind {
                 val attached = attachment()
-                if (fill != null) drawRect(fill) else drawFormRows(Outline.Rectangle(size.toRect()), attached, colors)
+                val outline = shape.createOutline(size, layoutDirection, this)
+                if (fill != null) drawOutline(outline, fill) else drawFormRows(outline, attached, colors)
                 if (last) return@drawBehind
                 val line = SEPARATOR.toPx()
                 val from = (side + separatorStart).toPx()
@@ -596,6 +599,13 @@ private fun PickerCell(
     )
 }
 
+/** A [PickerCell]'s shape: its section's rounded corners on the first's top and the last's bottom. */
+private fun pickerCellShape(first: Boolean, last: Boolean): Shape {
+    val top = if (first) SECTION_RADIUS else 0.dp
+    val bottom = if (last) SECTION_RADIUS else 0.dp
+    return UnevenContinuousRoundedShape(top, bottom, bottom, top)
+}
+
 /**
  * `automaticRow`: the wand in ochre, or a small spinner while the number is being looked up, then "add.detect" in the
  * ink over the "picker.recommended" tag, when it is, beside the description; checked on the ochre surface while chosen.
@@ -607,12 +617,13 @@ private fun AutomaticRow(automatic: CarrierPickerAutomatic, selected: Boolean, s
     val colors = PeekTheme.colors
     val type = PeekTheme.type
     val ochre = colors.resolve(ExperimentalPalette.ochre)
+    val shape = pickerCellShape(first = true, last = true)
     PickerCell(
         first = true, last = true, if (selected) colors.resolve(ExperimentalPalette.ochreSurface) else null,
         start, end, separatorStart = 0.dp,
         Modifier
             .testTag(CARRIER_PICKER_AUTOMATIC)
-            .button(interactionSource = null, indication = RowHighlight.Row, role = Role.Button, onClick = onChoose)
+            .button(interactionSource = null, indication = RowHighlight.Row.within(shape), role = Role.Button, shape = shape, onClick = onChoose)
             .semantics { if (selected) this.selected = true },
     ) {
         if (!stacked) {
@@ -675,12 +686,13 @@ private fun CarrierRow(
     val value = CarrierPickerSearch.accessibilityValue(subtitle, tag?.label)
     val mark = colors.accent.copy(alpha = HIGHLIGHT_OPACITY)
     val name = remember(definition, entry.highlight, mark) { highlighted(definition.displayName, entry.highlight, mark) }
+    val shape = pickerCellShape(entry.first, entry.last)
     PickerCell(
         entry.first, entry.last, if (selected) colors.resolve(ExperimentalPalette.ochreSurface) else null,
         start, end, separatorStart = MARK_WIDTH + ROW_SPACING,
         Modifier
             .testTag(carrierPickerRowTag(entry.carrier))
-            .button(interactionSource = null, indication = RowHighlight.Row, role = Role.Button, onClick = onChoose)
+            .button(interactionSource = null, indication = RowHighlight.Row.within(shape), role = Role.Button, shape = shape, onClick = onChoose)
             .clearAndSetSemantics {
                 contentDescription = listOf(definition.displayName, value).filter(String::isNotEmpty).joinToString(", ")
                 if (selected) this.selected = true

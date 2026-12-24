@@ -39,8 +39,9 @@ import kotlin.math.floor
  * that takes the finger lets go of it, as before. TalkBack, the keyboard and a pointer's hover are `clickable`'s.
  *
  * Where `shape` is given (`.contentShape(_:)`), a finger that lands in the bounds but outside it, in a rounded corner,
- * starts nothing; the room Android adds round a small button to reach the touch size still takes one. A button disabled
- * under a held finger lets go of it, as `clickable` does.
+ * starts nothing; the room Android adds round a small button to reach the touch size still takes one. The keyboard's
+ * ring and the pointer's highlight follow it too, unless the [PressStyle] names its own. A button disabled under a held
+ * finger lets go of it, as `clickable` does.
  */
 fun Modifier.button(
     interactionSource: MutableInteractionSource?,
@@ -59,10 +60,11 @@ fun Modifier.button(
     },
 ) {
     val source = interactionSource ?: remember { MutableInteractionSource() }
+    val press = if (shape != null && indication is PressStyle && indication.shape == null) indication.copy(shape = shape) else indication
     // Inside `clickable`: a child's press comes first in the main pass, so a down a child took is told from one
     // `clickable` takes.
     Modifier
-        .clickable(source, indication, enabled, onClickLabel, role, onClick)
+        .clickable(source, press, enabled, onClickLabel, role, onClick)
         .then(HeldPressElement(source, enabled, shape, onClick))
 }
 

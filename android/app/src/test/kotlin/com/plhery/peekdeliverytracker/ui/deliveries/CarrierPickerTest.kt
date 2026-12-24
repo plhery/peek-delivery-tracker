@@ -300,6 +300,36 @@ class CarrierPickerTest {
 
     private fun height(carrier: CarrierId): Int = row(carrier).fetchSemanticsNode().size.height
 
+    /**
+     * With the keyboard's focus a row is ringed all round, a section's first in the middle of the list too: nothing clips
+     * the ring, and the row after it, with its own ground, stands under it.
+     */
+    @Test
+    fun theFocusedRowIsRingedAllRound() {
+        show()
+        // Out of touch mode, as after a key: a row takes the focus only then.
+        val window = (compose.onRoot().fetchSemanticsNode().root as ViewRootForTest).view
+        compose.runOnUiThread { window.requestFocusFromTouch() }
+        for (carrier in listOf(CarrierId.SwissPost, CarrierId.Planzer)) {
+            row(carrier).performSemanticsAction(SemanticsActions.RequestFocus) { it() }
+            compose.waitForIdle()
+            row(carrier).assertIsFocused()
+            compose.awaitFrame()
+            val bounds = row(carrier).fetchSemanticsNode().boundsInRoot
+            val map = compose.onNodeWithTag(SHOT).captureToImage().toPixelMap()
+            val out = 1.5f * compose.density.density
+            val accent = PeekColors(dark = false, highContrast = false).accent
+            val points = listOf(
+                Offset(bounds.center.x, bounds.top - out), Offset(bounds.center.x, bounds.bottom + out),
+                Offset(bounds.left - out, bounds.center.y), Offset(bounds.right + out, bounds.center.y),
+            )
+            for (point in points) {
+                val drawn = map[point.x.roundToInt(), point.y.roundToInt()]
+                assertTrue("${carrier.rawValue} at $point: $drawn", abs(drawn.red - accent.red) < 0.04f && abs(drawn.blue - accent.blue) < 0.04f)
+            }
+        }
+    }
+
     @Test
     fun opensOnTheAutomaticRowItsSectionsAndTheLettersAndAChoiceLeaves() {
         show()

@@ -776,7 +776,7 @@ internal fun ParcelNoteCard(state: DeliveriesState, parcel: Parcel, pageId: UUID
                                 .graphicsLayer { alpha = if (lifted) 0f else 1f }
                                 // A long press opens its menu (`.contextMenu`), TalkBack's Remove taking it off at once.
                                 .combinedClickable(
-                                    interactionSource = null, indication = PlainPress, role = Role.Button,
+                                    interactionSource = null, indication = TilePress, role = Role.Button,
                                     onLongClick = {
                                         if (!state.modal) state.noteFileMenu = NoteFileMenuRequest(pageId, file.id, bounds)
                                     },
@@ -1621,8 +1621,6 @@ private fun UploadTile(upload: NoteUpload, retry: () -> Unit) {
         Modifier
             .size(SHEET_TILE)
             .testTag(if (stopped) PARCEL_NOTE_RETRY else PARCEL_NOTE_UPLOAD)
-            .clip(shape)
-            .background(colors.ink.copy(alpha = colors.ink.alpha * 0.06f), shape)
             .then(
                 if (stopped) {
                     Modifier.button(interactionSource = null, indication = PlainPress, role = Role.Button, shape = shape, onClick = retry)
@@ -1630,6 +1628,8 @@ private fun UploadTile(upload: NoteUpload, retry: () -> Unit) {
                     Modifier
                 },
             )
+            .clip(shape)
+            .background(colors.ink.copy(alpha = colors.ink.alpha * 0.06f), shape)
             .clearAndSetSemantics {
                 contentDescription = label
                 if (stopped) {
@@ -2259,6 +2259,9 @@ private val CARD_TILE = 56.dp
 
 /** A file's tile's corners. */
 private val TILE_RADIUS = 10.dp
+
+/** A tile on the page, pressed: ringed in its own shape by the keyboard's focus. */
+private val TilePress = PlainPress.copy(shape = ContinuousRoundedShape(TILE_RADIUS))
 private val SHEET_TILE = 72.dp
 private val NOTE_SHEET_WIDTH = 560.dp
 private val NOTE_SHEET_SIDE = 22.dp

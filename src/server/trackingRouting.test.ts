@@ -5989,6 +5989,25 @@ describe('universal preflight and recipient input', () => {
     await value.router.fetch(parcel({ carrier: 'dpd', tracking_number: '1234567891', carrier_data: from }), false).catch(() => undefined);
     expect(preflightInputNeeded).toHaveBeenLastCalledWith('1234567891', null);
   });
+  it('asks for no postcode for a provider the parcel is no longer looked up with', async () => {
+    // No provider tracks J&T Brazil: the carrier alone is asked, and its refusal is what the parcel shows.
+    const value = setup();
+    value.direct.mockRejectedValue(new ChallengeError('J&T Brazil'));
+    const saved = { provider_input_needed: { provider: 'ParcelsApp', field: 'dpdPostcode' as const },
+      failures: { ParcelsApp: { count: 1, kind: 'input_required', retry_at: '2026-09-10T11:00:00.000Z' } } };
+    const { routing } = await value.router.fetch(parcel({ carrier: 'j-and-t-br', tracking_number: '888030123456789', current_stage: 'in_transit',
+      carrier_data: { routing: state({ configured_carrier: 'j-and-t-br', ...saved }) } }), true).catch((error) => error);
+    expect(value.universal).not.toHaveBeenCalled();
+    expect(routing).not.toHaveProperty('provider_input_needed');
+    expect(routing.failures['j-and-t-br']).toMatchObject({ kind: 'verification' });
+    // One still asked about the parcel keeps its request.
+    const filed = setup();
+    filed.direct.mockRejectedValue(new NotFoundError('dpd'));
+    filed.universal.mockImplementation(async (source) => { throw new NotFoundError(source); });
+    const asked = await filed.router.fetch(parcel({ carrier: 'dpd', carrier_data: { routing: state({ configured_carrier: 'dpd', ...saved }) } }), true)
+      .catch((error) => error);
+    expect(asked.routing.provider_input_needed).toMatchObject({ provider: 'ParcelsApp' });
+  });
   it('asks the owner to check the parcel\'s own postcode a provider asks for all the same', async () => {
     // PostNL's postcode for a 3S parcel goes to every provider. One that asks for a postcode all the same may have
     // been sent a wrong one: the request comes back, naming the postcode refused, for the carrier's field.

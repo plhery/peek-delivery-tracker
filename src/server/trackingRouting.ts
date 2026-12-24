@@ -1343,6 +1343,9 @@ export class TrackingRouter {
     // CPF, is asked.
     const sources = personalIdNumber(universalNumber, countryHint, [universalCarrier, declared, state.confirmed_carrier,
       state.discovered_carrier]) ? [] : plan.sources.filter((source) => providerAllowed(source, this.options.providers));
+    // A provider this parcel is no longer looked up with, as none is for a carrier no provider tracks, asks its owner for
+    // no postcode: nothing would be sent it.
+    if (state.provider_input_needed && !sources.some((source) => source === state.provider_input_needed?.provider)) delete state.provider_input_needed;
     // A provider that asked for a postcode the parcel still lacks would only ask
     // again: scheduled checks leave it until a postcode is given. One that asked with the
     // parcel's own is asked again after its wait: it may find the parcel once the carrier lists it.

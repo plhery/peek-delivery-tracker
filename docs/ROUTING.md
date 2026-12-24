@@ -82,6 +82,8 @@ the number was looked up from (`servedInputRequest`: its catalog countries, Ital
 Mondial Relay, whose parcels InPost delivers there, and every country for Spring GDS); so is
 a reader who adds the number. Without a carrier's name, or a country for either, they are
 asked. The provider waits for a postcode all the same, so nothing asks it more often.
+A request ends once its provider is no longer asked about the parcel, as none is about a carrier
+no provider tracks.
 Clients show the earliest next-check eligibility; polling windows can delay the actual run.
 
 An ID of 6 to 40 letters alone that no carrier's rule claims, typed alone, is added as it is

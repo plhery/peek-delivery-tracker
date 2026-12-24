@@ -91,6 +91,7 @@ import com.plhery.peekdeliverytracker.ui.tabs.TabCovers
 import com.plhery.peekdeliverytracker.ui.tabs.TabOverlay
 import com.plhery.peekdeliverytracker.ui.tabs.TabShell
 import com.plhery.peekdeliverytracker.ui.tabs.WindowLayers
+import com.plhery.peekdeliverytracker.ui.tabs.underLayers
 import com.plhery.peekdeliverytracker.ui.theme.KeepMotion
 import com.plhery.peekdeliverytracker.ui.theme.Motion
 import com.plhery.peekdeliverytracker.ui.theme.PeekTheme
@@ -283,7 +284,7 @@ internal fun PeekRoot(
         Box(Modifier.semantics { testTagsAsResourceId = true }, propagateMinConstraints = true) {
             ProvideLinks {
                 CompositionLocalProvider(LocalWindowLayers provides window, LocalAnnouncementHost provides announcements) {
-                    Box(if (front.covered) Modifier.clearAndSetSemantics {} else Modifier, propagateMinConstraints = true) {
+                    Box((if (front.covered) Modifier.clearAndSetSemantics {} else Modifier).underLayers(window), propagateMinConstraints = true) {
                         if (source != null && presenting && state != AuthenticationState.Loading) {
                             key(presentation) { InvitationArrival(source, state, session, work) }
                         } else RootSwitch(state, transaction) { screen, shownState ->

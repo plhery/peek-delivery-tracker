@@ -73,6 +73,7 @@ import com.plhery.peekdeliverytracker.ui.settings.ServerSheet
 import com.plhery.peekdeliverytracker.ui.sheet.REGULAR_HEIGHT
 import com.plhery.peekdeliverytracker.ui.sheet.REGULAR_WIDTH
 import com.plhery.peekdeliverytracker.ui.sheet.SheetMenus
+import com.plhery.peekdeliverytracker.ui.sheet.underMenu
 import com.plhery.peekdeliverytracker.ui.tabs.LocalTabOverlay
 import com.plhery.peekdeliverytracker.ui.tabs.LocalWindowHinge
 import com.plhery.peekdeliverytracker.ui.tabs.LocalWindowLayers
@@ -155,7 +156,7 @@ internal fun ArrivalView(state: AuthenticationState, session: SessionStore, tran
         val welcome = rememberWelcomeAnchor(constraints.maxWidth, constraints.maxHeight)
         Box(Modifier.fillMaxSize().materialBackdrop(backdrop), propagateMinConstraints = true) {
             val covered = menus.content != null || (chooser != null && choosingServer && screen == ArrivalScreen.SignIn)
-            Box(if (covered) Modifier.clearAndSetSemantics {} else Modifier, propagateMinConstraints = true) {
+            Box((if (covered) Modifier.clearAndSetSemantics {} else Modifier).underMenu(menus), propagateMinConstraints = true) {
                 if (screen == ArrivalScreen.SignIn) {
                     val appearance = remember { Animatable(if (firstScreen == ArrivalScreen.SignIn) 1f else 0f) }
                     LaunchedEffect(Unit) {
@@ -173,7 +174,7 @@ internal fun ArrivalView(state: AuthenticationState, session: SessionStore, tran
             }
             ArrivalParcel(screen, frames, { if (it == ArrivalScreen.Welcome) welcome else frames.anchor(it) }, tilt = tilt)
         }
-        CompositionLocalProvider(LocalMaterialBackdrop provides backdrop) { menus.content?.invoke() }
+        CompositionLocalProvider(LocalMaterialBackdrop provides backdrop) { menus.Menu() }
         if (chooser != null) ServerSheet(chooser, choosingServer && screen == ArrivalScreen.SignIn, onClose = { choosingServer = false })
     }
 }
@@ -371,7 +372,7 @@ internal fun InvitationArrival(source: DeliveriesSource, state: AuthenticationSt
         }
         val covered = menus.content != null || overlay.covered
         Box(Modifier.fillMaxSize().materialBackdrop(backdrop), propagateMinConstraints = true) {
-            Box(if (covered) Modifier.clearAndSetSemantics {} else Modifier, propagateMinConstraints = true) {
+            Box((if (covered) Modifier.clearAndSetSemantics {} else Modifier).underMenu(menus), propagateMinConstraints = true) {
                 for (drawn in listOfNotNull(under, page)) {
                     key(drawn) {
                         val leaving = drawn == under
@@ -424,7 +425,7 @@ internal fun InvitationArrival(source: DeliveriesSource, state: AuthenticationSt
                 stamp = if (receipt == null) null else { { ReceiptStampLanding({ landing.value }, reduceMotion) } },
             )
         }
-        CompositionLocalProvider(LocalMaterialBackdrop provides backdrop) { menus.content?.invoke() }
+        CompositionLocalProvider(LocalMaterialBackdrop provides backdrop) { menus.Menu() }
         Box(if (menus.content != null) Modifier.clearAndSetSemantics {} else Modifier) {
             CompositionLocalProvider(LocalWindowOverlay provides overlay) { overlay.Content() }
         }

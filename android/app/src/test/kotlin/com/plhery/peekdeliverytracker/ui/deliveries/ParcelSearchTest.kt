@@ -498,7 +498,7 @@ class ParcelSearchTest {
     }
 
     @Test
-    fun controlFOpensTheSearchAndEscapeClosesItButNotUnderTheFilters() {
+    fun controlFOpensTheSearchAndEscapeClosesItOnceTheFiltersOverItHaveGone() {
         show()
         press(KeyEvent.KEYCODE_F, ctrl)
         assertTrue(exists(SEARCH_ROW))
@@ -506,16 +506,17 @@ class ParcelSearchTest {
         press(KeyEvent.KEYCODE_ESCAPE)
         assertFalse(exists(SEARCH_ROW))
 
-        // Under the filters, Escape leaves the search and the filters as they are; a phone turns the key nothing took
-        // into back, which closes the filters alone.
+        // Under the filters, Escape closes the filters alone, as the back does.
         press(KeyEvent.KEYCODE_F, ctrl)
-        tap(FILTERS_BUTTON)
+        for (close in listOf({ press(KeyEvent.KEYCODE_ESCAPE) }, { back() })) {
+            tap(FILTERS_BUTTON)
+            assertTrue(exists(SHEET_PANEL))
+            close()
+            assertFalse(exists(SHEET_PANEL))
+            assertTrue(exists(SEARCH_ROW))
+        }
         press(KeyEvent.KEYCODE_ESCAPE)
-        assertTrue(exists(SHEET_PANEL))
-        assertTrue(exists(SEARCH_ROW))
-        back()
-        assertFalse(exists(SHEET_PANEL))
-        assertTrue(exists(SEARCH_ROW))
+        assertFalse(exists(SEARCH_ROW))
     }
 
     /**

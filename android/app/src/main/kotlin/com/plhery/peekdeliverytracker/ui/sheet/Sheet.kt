@@ -97,8 +97,12 @@ import com.plhery.peekdeliverytracker.ui.draw.Lamplight
 import com.plhery.peekdeliverytracker.ui.draw.SHEET_EDGE_OPACITY
 import com.plhery.peekdeliverytracker.ui.draw.UnevenContinuousRoundedShape
 import com.plhery.peekdeliverytracker.ui.draw.sheetEdgePath
+import com.plhery.peekdeliverytracker.ui.tabs.EscapeGoesBack
+import com.plhery.peekdeliverytracker.ui.tabs.FocusFloor
+import com.plhery.peekdeliverytracker.ui.tabs.KeepsEscape
 import com.plhery.peekdeliverytracker.ui.tabs.LocalLayersAbove
 import com.plhery.peekdeliverytracker.ui.tabs.LocalTabOverlay
+import com.plhery.peekdeliverytracker.ui.tabs.focusFloor
 import com.plhery.peekdeliverytracker.ui.theme.MaterialBackdrop
 import com.plhery.peekdeliverytracker.ui.theme.GlassFace
 import com.plhery.peekdeliverytracker.ui.theme.LargeGlassSurface
@@ -157,7 +161,24 @@ internal val LocalSheetMenus = staticCompositionLocalOf<SheetMenus?> { null }
 @Stable
 internal class SheetMenus {
     var content: (@Composable () -> Unit)? by mutableStateOf(null)
+
+    /** What the menu stands over ([underMenu]), and the menu, each to a hardware keyboard. */
+    internal val under = FocusFloor()
+    internal val floor = FocusFloor()
+
+    /** The menu while one is open: a hardware keyboard reaches only it, and Escape closes it. */
+    @Composable
+    fun Menu() {
+        val menu = content ?: return
+        EscapeGoesBack { floor }
+        KeepsEscape(floor)
+        Box(Modifier.focusFloor(floor) { null }, propagateMinConstraints = true) { menu() }
+    }
 }
+
+/** What a menu of [menus] stands over: a hardware keyboard doesn't reach it under the menu ([focusFloor]). */
+@Composable
+internal fun Modifier.underMenu(menus: SheetMenus): Modifier = focusFloor(menus.under) { menus.floor.takeIf { menus.content != null } }
 
 /**
  * `.sheet(isPresented:)` as iOS 26 draws it, over the whole window, its tab bar and the system's bars too ([LocalTabOverlay]).
@@ -711,6 +732,7 @@ private fun SheetLayer(
                 }
             }
             .then(hidden)
+            .underMenu(menus)
 
         // The dim and the sheet: a layer over the tab, which the glass of an alert over the sheet blurs with the tab.
         val layer = if (backdrop != null) Modifier.materialBackdropLayer(backdrop) else Modifier
@@ -821,7 +843,7 @@ private fun SheetLayer(
             }
         }
         val above = remember(backdrop) { backdrop?.layered() }
-        CompositionLocalProvider(LocalMaterialBackdrop provides above) { menus.content?.invoke() }
+        CompositionLocalProvider(LocalMaterialBackdrop provides above) { menus.Menu() }
     }
 }
 

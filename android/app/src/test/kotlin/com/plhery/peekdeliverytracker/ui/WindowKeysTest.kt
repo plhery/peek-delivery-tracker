@@ -6,12 +6,15 @@ import android.view.accessibility.AccessibilityManager
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performMouseInput
+import androidx.compose.ui.test.requestFocus
 import androidx.compose.ui.test.rightClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.core.AppLanguage
@@ -29,6 +32,8 @@ import com.plhery.peekdeliverytracker.ui.deliveries.FakeParcelLinks
 import com.plhery.peekdeliverytracker.ui.deliveries.LinkFixtures
 import com.plhery.peekdeliverytracker.ui.deliveries.LocalDeliveriesState
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_SHEET
+import com.plhery.peekdeliverytracker.ui.deliveries.PAGE_MENU
+import com.plhery.peekdeliverytracker.ui.deliveries.PAGE_MENU_BUTTON
 import com.plhery.peekdeliverytracker.ui.deliveries.PARCEL_LIST
 import com.plhery.peekdeliverytracker.ui.deliveries.SEARCH_BUTTON
 import com.plhery.peekdeliverytracker.ui.deliveries.cardNamed
@@ -310,6 +315,37 @@ class WindowKeysTest {
 
         openCardMenu()
         assertEquals(emptyList<WindowKey>(), shortcuts.available())
+    }
+
+    /**
+     * With a menu open, a card's or the parcel's page's, Tab and the arrows walk its rows and never what is under it,
+     * and Escape closes it, as the iPad's menus do.
+     */
+    @Test
+    fun theKeyboardKeepsToAMenuAndEscapeClosesIt() {
+        show()
+        openCardMenu()
+        assertKeysStayIn(CARD_MENU)
+        press(KeyEvent.KEYCODE_ESCAPE)
+        assertFalse(exists(CARD_MENU))
+
+        // Opened from its button with Return, which has the focus again once the menu has gone.
+        compose.onNodeWithTag(PAGE_MENU_BUTTON).requestFocus()
+        press(KeyEvent.KEYCODE_ENTER)
+        assertKeysStayIn(PAGE_MENU)
+        press(KeyEvent.KEYCODE_ESCAPE)
+        assertFalse(exists(PAGE_MENU))
+        compose.onNodeWithTag(PAGE_MENU_BUTTON).assertIsFocused()
+    }
+
+    private fun assertKeysStayIn(menu: String) {
+        for (key in listOf(KeyEvent.KEYCODE_TAB, KeyEvent.KEYCODE_DPAD_DOWN, KeyEvent.KEYCODE_DPAD_UP)) {
+            repeat(12) {
+                press(key)
+                val inside = compose.onAllNodes(isFocused() and hasAnyAncestor(hasTestTag(menu)), useUnmergedTree = true)
+                assertEquals("Key $key, press ${it + 1} in $menu", 1, inside.fetchSemanticsNodes().size)
+            }
+        }
     }
 
     /** While the search shows, Escape closes it, listed under Deliveries as Hide search, as the iPad's key button is. */

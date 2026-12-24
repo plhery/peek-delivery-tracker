@@ -215,6 +215,7 @@ import com.plhery.peekdeliverytracker.ui.sheet.SheetDetent
 import com.plhery.peekdeliverytracker.ui.sheet.SheetMenu
 import com.plhery.peekdeliverytracker.ui.sheet.sheetBottomInset
 import com.plhery.peekdeliverytracker.ui.symbols.PeekSymbol
+import com.plhery.peekdeliverytracker.ui.tabs.LocalLayersAbove
 import com.plhery.peekdeliverytracker.ui.theme.FontDesign
 import com.plhery.peekdeliverytracker.ui.theme.IosTextStyle
 import com.plhery.peekdeliverytracker.ui.theme.LocalCarrierIdentities
@@ -656,14 +657,16 @@ private fun AddParcelView(state: DeliveriesState, request: AddRequest, form: Add
         form.refusedQuestion = if (refuses) asked else null
     }
     // Escape closes Add, or the picker or the scanner over it (their Cancel, `.cancellationAction`), or a menu open on it
-    // (as the back closes it), which then leaves Add up.
+    // or a sheet over it (as the back closes them), which then leaves Add up.
     val menus = LocalSheetMenus.current
     val back = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
+    val above = LocalLayersAbove.current
     val escape = rememberAddEscape(enabled = !saving, composing = { focus.focused != null && focus.focused == focus.composing }) {
         when {
             menus?.content != null && back != null -> back.onBackPressed()
             form.showingScanner -> form.showingScanner = false
             form.showingPicker -> form.showingPicker = false
+            above().isNotEmpty() && back != null -> back.onBackPressed()
             else -> state.closeAdd()
         }
     }
@@ -2662,7 +2665,10 @@ private fun rememberAddEscape(enabled: Boolean, composing: () -> Boolean, close:
     }
     val view = LocalView.current
     DisposableEffect(view) {
-        val listener = ViewCompat.OnUnhandledKeyEventListenerCompat { _, event -> answer(event) }
+        // While a field composes, the key is its keyboard's, and closes nothing.
+        val listener = ViewCompat.OnUnhandledKeyEventListenerCompat { _, event ->
+            answer(event) || event.keyCode == KeyEvent.KEYCODE_ESCAPE && inComposition()
+        }
         ViewCompat.addOnUnhandledKeyEventListener(view, listener)
         onDispose { ViewCompat.removeOnUnhandledKeyEventListener(view, listener) }
     }

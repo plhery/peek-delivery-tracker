@@ -199,7 +199,8 @@ private fun PopoverLayer(
                 .pointerInput(Unit) { detectTapGestures { } }
                 .semantics { this.paneTitle = paneTitle }
                 // While a menu is open over it, TalkBack reaches only the menu.
-                .then(if (menus.content != null) Modifier.clearAndSetSemantics {} else Modifier),
+                .then(if (menus.content != null) Modifier.clearAndSetSemantics {} else Modifier)
+                .underMenu(menus),
         ) {
             val paper = look.ground
             if (paper != null) Box(Modifier.matchParentSize().background(paper)) else SheetGlass(shape, backdrop, Modifier.matchParentSize())
@@ -215,7 +216,7 @@ private fun PopoverLayer(
             }
         }
         val above = remember(backdrop) { backdrop?.layered() }
-        CompositionLocalProvider(LocalMaterialBackdrop provides above) { menus.content?.invoke() }
+        CompositionLocalProvider(LocalMaterialBackdrop provides above) { menus.Menu() }
     }
 }
 

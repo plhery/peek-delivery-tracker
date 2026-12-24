@@ -1403,7 +1403,7 @@ class AddParcelTest {
         assertEquals(1, source.actions.count { it == "add-several-shown" })
     }
 
-    /** The unlock sheet comes over Add, which keeps the numbers for after; "Not now" goes back to them. */
+    /** The unlock sheet comes over Add, which keeps the numbers for after; "Not now" and Escape go back to them. */
     @Test
     fun aGuestWithSeveralNumbersIsOfferedToSignInOverAdd() {
         show(session = AuthenticationState.Welcome) { isGuest = true }
@@ -1421,6 +1421,14 @@ class AddParcelTest {
         assertFalse(exists(UNLOCK_SHEET))
         assertTrue(exists(numberRowTag("1Z999AA10123456793")))
         assertEquals("UPS 1Z999AA10123456784\nUPS 1Z999AA10123456793", fieldText(ADD_TRACKING))
+        // Escape closes the sheet over Add, and then Add.
+        node(ADD_SIGN_IN).performClick()
+        settle()
+        press(KeyEvent.KEYCODE_ESCAPE)
+        assertFalse(exists(UNLOCK_SHEET))
+        assertNotNull(deliveries.addition)
+        press(KeyEvent.KEYCODE_ESCAPE)
+        assertClosed()
     }
 
     /** A guest's lookups spent for today: the error offers the unlock sheet, which says why; Add keeps the number. */

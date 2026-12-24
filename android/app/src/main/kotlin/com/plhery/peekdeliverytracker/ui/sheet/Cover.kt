@@ -128,11 +128,12 @@ private fun CoverLayer(
                 // What lies under the cover takes no touches while it is up, nor anything in it on its way down.
                 .pointerInput(Unit) { detectTapGestures { } }
                 .then(if (leaving) Untouchable else Modifier)
-                .then(hidden),
+                .then(hidden)
+                .underMenu(menus),
         ) {
             CompositionLocalProvider(LocalSheetMenus provides menus, LocalSheetInsets provides insets, LocalSheetFoot provides null) { content() }
         }
-        menus.content?.invoke()
+        menus.Menu()
     }
 }
 

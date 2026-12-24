@@ -210,12 +210,13 @@ class TabOverlay(val backdrop: MaterialBackdrop? = null, private val window: Win
  * alerts, the browser check's sheet, in the order they all came, the last on top, as the iPhone presents each over the
  * one presented before it. The layer on top is the one composed last, whose back handler takes the back. Each is
  * composed with what its overlay's [TabOverlay.Content] stands under, as it would be there. TalkBack reaches only the
- * layers of the overlay that showed the one on top: each overlay's layers are modal over what is under them.
+ * layers of the overlay that showed the one on top: each overlay's layers are modal over what is under them. A hardware
+ * keyboard reaches only the layer on top ([focusFloor], [underLayers]), and Escape closes it ([EscapeGoesBack]).
  */
 @Stable
 class WindowLayers private constructor(restored: List<String>) {
     /** A layer, and where it stood in the window before it was made again, if it was there; `Int.MAX_VALUE` if not. */
-    private class Layer(val host: TabOverlay, val key: Any, val content: @Composable () -> Unit, val rank: Int)
+    private class Layer(val host: TabOverlay, val key: Any, val content: @Composable () -> Unit, val rank: Int, val floor: FocusFloor = FocusFloor())
 
     private val layers = mutableStateListOf<Layer>()
     private val places = mutableStateMapOf<TabOverlay, CompositionLocalContext>()
@@ -245,11 +246,17 @@ class WindowLayers private constructor(restored: List<String>) {
     /** Whether anything stands over the window: a sheet, a popover or a menu, which TalkBack keeps to. */
     val covered: Boolean get() = layers.isNotEmpty()
 
+    /** What the layers stand over ([underLayers]). */
+    internal val screen = FocusFloor()
+
+    /** The layer on top; null with none. */
+    internal val top: FocusFloor? get() = layers.lastOrNull()?.floor
+
     internal fun show(host: TabOverlay, key: Any, content: (@Composable () -> Unit)?) {
         val index = layers.indexOfFirst { it.host === host && it.key == key }
         when {
             content == null -> if (index >= 0) layers.removeAt(index)
-            index >= 0 -> layers[index] = Layer(host, key, content, layers[index].rank)
+            index >= 0 -> layers[index] = Layer(host, key, content, layers[index].rank, layers[index].floor)
             else -> {
                 val rank = restored.indexOf(id(host, key)).takeIf { it >= 0 }?.also { restored[it] = "" } ?: Int.MAX_VALUE
                 val at = layers.indexOfFirst { it.rank > rank }.takeIf { it >= 0 } ?: layers.size
@@ -287,6 +294,7 @@ class WindowLayers private constructor(restored: List<String>) {
             while (now - start < RESTORING_NANOS) now = withFrameNanos { it }
             restoring = false
         }
+        EscapeGoesBack { top }
         layers.forEachIndexed { index, layer ->
             val place = places[layer.host] ?: return@forEachIndexed
             val under = (index + 1 until layers.size).any { layers[it].host !== layer.host }
@@ -301,7 +309,11 @@ class WindowLayers private constructor(restored: List<String>) {
                 val above = remember(this, layer.host, layer.key) { layersAbove(layer.host, layer.key) }
                 CompositionLocalProvider(place) {
                     CompositionLocalProvider(LocalLayersAbove provides above) {
-                        Box(if (under) Modifier.clearAndSetSemantics {} else Modifier) { layer.content() }
+                        KeepsEscape(layer.floor)
+                        Box(
+                            (if (under) Modifier.clearAndSetSemantics {} else Modifier)
+                                .focusFloor(layer.floor) { top?.takeIf { it !== layer.floor } },
+                        ) { layer.content() }
                     }
                 }
             }
@@ -341,6 +353,10 @@ class WindowLayers private constructor(restored: List<String>) {
         )
     }
 }
+
+/** What [window]'s layers stand over: a hardware keyboard doesn't reach it under them ([focusFloor]). */
+@Composable
+internal fun Modifier.underLayers(window: WindowLayers): Modifier = focusFloor(window.screen) { window.top }
 
 /** The window's front, where the root draws every overlay's layers in the order they came; null without one. */
 val LocalWindowLayers = staticCompositionLocalOf<WindowLayers?> { null }

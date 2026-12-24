@@ -5,6 +5,7 @@ import en from '../../shared/locales/en.json';
 import { fakeModelContext } from '../test/modelContext';
 import type { ParcelWithEvents, Stage } from '../types';
 import { carrierInfo } from './carriers';
+import { withDeliveryMark } from './markedDelivery';
 import { listedSource, pageTools, registerPageTools, usePageTools, type PageToolSource } from './pageTools';
 
 const tracked = vi.hoisted(() => vi.fn());
@@ -200,6 +201,20 @@ describe('the page\'s assistant functions', () => {
     expect(got.scans[1]).toMatchObject({ description: 'Scan 59', location: null });
     expect(got.scans.at(-1)).toMatchObject({ description: 'Scan 11' });
     expect(tracked).toHaveBeenCalledWith('app-function', 'success', 'get-parcel');
+  });
+
+  it('says who marked a parcel as delivered, and the stage of a step without words, never the carrier\'s older line', async () => {
+    const marked = withDeliveryMark(parcel(SOON, { lastStatusText: 'Scan 1' }, [['in_transit', '2026-12-10T08:00:00.000Z']]), '2026-12-11T09:00:00.000Z');
+    const base = parcel(TODAY, { lastStatusText: 'Scan 1' }, [['accepted', '2026-12-10T08:00:00.000Z'], ['out_for_delivery', '2026-12-11T07:00:00.000Z']]);
+    const unworded = { ...base, events: base.events.map((event) => event.stage === 'out_for_delivery' ? { ...event, description: '' } : event) };
+    const { call } = await registered(source({ parcels: () => [marked, unworded] }));
+    const words = 'Marked as delivered by the user';
+    expect(await call('list_parcels', { status: 'all' })).toMatchObject({ parcels: expect.arrayContaining([
+      expect.objectContaining({ id: SOON, status: 'delivered', statusText: words }),
+      expect.objectContaining({ id: TODAY, status: 'out_for_delivery', statusText: 'Out for delivery' }),
+    ]) });
+    expect(await call('get_parcel', { parcelId: SOON })).toMatchObject({ scans: [{ description: words }, { description: 'Scan 1' }] });
+    expect(await call('get_parcel', { parcelId: TODAY })).toMatchObject({ scans: [{ description: 'Out for delivery' }, { description: 'Scan 1' }] });
   });
 
   it.each([

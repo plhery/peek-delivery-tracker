@@ -9,7 +9,8 @@ import { parcelAttention } from './parcelPriority';
 import { viewParcels, type ParcelStatusFilter } from './parcelView';
 import { pickupPoint } from './pickupPoint';
 import { currentEvent, sortEventsDesc, wasSentBack } from './stages';
-import type { ParcelWithEvents } from '../types';
+import { parcelHasCarrierUpdate } from './parcelStatus';
+import type { ParcelWithEvents, TrackingEvent } from '../types';
 
 /**
  * The page's assistant functions, as WebMCP tools: an agent built into the browser, such as Gemini in Chrome, lists the
@@ -101,8 +102,16 @@ function text(value: unknown, message: string): string {
   return value.trim();
 }
 
+/**
+ * What a step says, as Peek's server MCP gives it: its carrier's words, or, for one without any, who marked the delivery
+ * or the step's stage.
+ */
+function stepWords(event: TrackingEvent, t: Translate): string {
+  return event.description || (event.marked ? 'Marked as delivered by the user' : t(`stage.${event.stage}`));
+}
+
 /** `parcel` as the functions give it, without its note, its sender or what the reader gave its carrier. */
-export function pageParcel(parcel: ParcelWithEvents, locale?: Locale, now = Date.now()): PageParcel {
+function pageParcel(parcel: ParcelWithEvents, { t, locale }: PageToolWords, now = Date.now()): PageParcel {
   const latest = currentEvent(parcel.events, parcel.returnHeld);
   const at = latest ? latest.day ?? latest.occurredAt : null;
   return {
@@ -111,7 +120,7 @@ export function pageParcel(parcel: ParcelWithEvents, locale?: Locale, now = Date
     carrier: carrierInfo(displayedCarrierId(parcel), locale).name,
     trackingNumber: parcel.trackingNumber,
     status: latest?.stage ?? 'pending',
-    statusText: latest?.description || parcel.lastStatusText || null,
+    statusText: (latest && parcelHasCarrierUpdate(parcel) ? stepWords(latest, t) : latest?.description || parcel.lastStatusText) || null,
     needsAttention: parcelAttention(parcel, now),
     sentBack: wasSentBack(parcel),
     expectedDelivery: parcel.expectedDelivery || null,
@@ -124,11 +133,11 @@ export function pageParcel(parcel: ParcelWithEvents, locale?: Locale, now = Date
 }
 
 /** Its scans, newest first, at most 50. */
-export function pageScans(parcel: ParcelWithEvents): PageScan[] {
+function pageScans(parcel: ParcelWithEvents, t: Translate): PageScan[] {
   return sortEventsDesc(parcel.events).slice(0, MOST_SCANS).map((event) => ({
     time: event.day ?? event.occurredAt,
     status: event.stage,
-    description: event.description,
+    description: stepWords(event, t),
     location: event.location || null,
   }));
 }
@@ -200,7 +209,7 @@ async function counted<T>(name: AppFunction, signal: AbortSignal | undefined, bo
   }
 }
 
-/** The tools' titles, in the reader's language, and the language carriers are named in. */
+/** The tools' titles and a wordless step's stage, in the reader's language, and the language carriers are named in. */
 export interface PageToolWords {
   t: Translate;
   locale: Locale;
@@ -213,7 +222,8 @@ const PARCEL_ID = {
 };
 
 /** The four tools, reading the parcels from `source` at each call. */
-export function pageTools(source: () => PageToolSource, { t, locale }: PageToolWords): ModelContextTool[] {
+export function pageTools(source: () => PageToolSource, words: PageToolWords): ModelContextTool[] {
+  const { t } = words;
   const signalOf = (options?: { signal?: AbortSignal }) => options?.signal;
   return [
     {
@@ -225,7 +235,7 @@ export function pageTools(source: () => PageToolSource, { t, locale }: PageToolW
         + 'with a status and searchText it finds a parcel without listing them all. Each parcel gives its id, name (the '
         + 'user\'s, or null), carrier, trackingNumber (a number Peek shows only in part is masked with •••), status '
         + '(pending, registered, accepted, in_transit, out_for_delivery, delivered, customs, failed_attempt, '
-        + 'ready_for_pickup, returned or exception), statusText (its latest scan as the carrier words it), needsAttention '
+        + 'ready_for_pickup, returned or exception), statusText (its latest scan as the carrier words it, or that the user marked it as delivered), needsAttention '
         + '(why it needs the user, if it does: returning, on its way back to its sender, sync_error, failed_attempt, customs_tax_id, customs_duties, '
         + 'customs_documents, ready_for_pickup, customs, exception, generated, stalled or not_announced), sentBack (true when '
         + 'its carrier sent it back and is not known to say when its sender has it: say "sent back", not "returned"), '
@@ -267,7 +277,7 @@ export function pageTools(source: () => PageToolSource, { t, locale }: PageToolW
         // The list's own order; and its search, but for the reader's notes, which `parcelsOf` leaves out.
         const sort = ON_THE_WAY.includes(filter) ? 'eta' : 'updated';
         const matching = viewParcels(await parcelsOf(source(), signalOf(options)), { query, status: filter, sort, now });
-        return { parcels: matching.slice(0, limit).map((parcel) => pageParcel(parcel, locale, now)), total: matching.length };
+        return { parcels: matching.slice(0, limit).map((parcel) => pageParcel(parcel, words, now)), total: matching.length };
       }),
     },
     {
@@ -280,7 +290,7 @@ export function pageTools(source: () => PageToolSource, { t, locale }: PageToolW
       annotations: { readOnlyHint: true, untrustedContentHint: true },
       execute: (input, options) => counted('get-parcel', signalOf(options), async () => {
         const parcel = await parcelOf(source(), input, signalOf(options));
-        return { parcel: pageParcel(parcel, locale), scans: pageScans(parcel) };
+        return { parcel: pageParcel(parcel, words), scans: pageScans(parcel, t) };
       }),
     },
     {

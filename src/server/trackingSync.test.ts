@@ -2291,7 +2291,7 @@ describe('TrackingSyncService', () => {
         saved = { ...saved, ...client.applyTrackingSync.mock.calls.at(-1)![1] };
         // What the check's audit found when it began, and what its steps recorded.
         return { ...saved, started: client.startSyncAttempt.mock.calls.at(-1)![1],
-          steps: client.completeSyncAttempt.mock.calls.at(-1)?.[2] } as JsonObject;
+          completed: client.completeSyncAttempt.mock.calls.at(-1)?.[1], steps: client.completeSyncAttempt.mock.calls.at(-1)?.[2] } as JsonObject;
       };
     };
     const dated = { expected_delivery: '2026-10-29', expected_delivery_from: '2026-10-28' };
@@ -2379,6 +2379,23 @@ describe('TrackingSyncService', () => {
         { time: '2026-11-03T14:00:00Z', description: 'Delivered', stage: 'delivered' }, onVehicle, hub));
       expect(delivered.current_stage).toBe('delivered');
       expect(delivered.carrier_data).not.toHaveProperty('last_expected_delivery');
+    });
+
+    it('read into the next year is the one that has just passed, and its check says so', async () => {
+      const check = parcel({ created_at: '2026-12-28T09:00:00Z' });
+      const late = { time: '2026-12-30T18:00:00Z', description: 'Arrived at facility', stage: 'in_transit' };
+      const before = await check('2026-12-31T12:00:00Z', answer('in_transit', { expected_delivery: '2026-12-31' }, late));
+      expect(before.expected_delivery).toBe('2026-12-31');
+      const anomalies = (checked: JsonObject) => (checked.completed as JsonObject).anomaly_codes;
+      expect(anomalies(before)).toEqual([]);
+      // The carrier still writes "31 Dec", which its adapter reads from the new year: not a day a year ahead.
+      const after = await check('2027-01-01T08:00:00Z', answer('in_transit', { expected_delivery: '2027-12-31' }, late));
+      expect(after.expected_delivery).toBe('2026-12-31');
+      expect(anomalies(after)).toEqual(['expected_day_wrong_year']);
+      // Once it names a day ahead again, that one is the estimate.
+      const moved = await check('2027-01-01T12:00:00Z', answer('in_transit', { expected_delivery: '2027-01-04' }, late));
+      expect(moved.expected_delivery).toBe('2027-01-04');
+      expect(anomalies(moved)).toEqual([]);
     });
 
     it('is not kept when a failed attempt takes back a day still ahead', async () => {

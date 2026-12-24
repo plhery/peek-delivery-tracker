@@ -81,6 +81,7 @@ import { ALERTED_UNSEEN_MS, NUMBER_UNKNOWN_AFTER_MS, sparseLookupRecheck, unansw
 import { COLLECT_BY, lastDayKept } from './collectBy';
 import { collectedPickupPoint } from './collectedPickupPoint';
 import { afterSameDayScans } from './dayScans';
+import { withExpectedYear } from './expectedYear';
 import { aheadOfCheck, datedAfterCheck, insteadOfAheadLine, scanKey, storedAheadOfCheck, withoutAheadWatermark, withoutFutureSummary } from './futureScans';
 import { directHistoryNumber, directLocalHistory, directLocalSnapshotIsOlder, hasUnresolvedDirectCurrent, localClockCarrier } from './directLocalHistory';
 import { carrierMovedAt, DELIVERY_FOLLOWED_MS, eventStage, keptNotices, RETURN_FOLLOWED_MS, scanStages, showsDelivery, UNCONFIRMED_DELIVERY_MS } from './disputedDelivery';
@@ -3933,6 +3934,10 @@ export class TrackingSyncService {
       }
       // A scan dated hours after the check is stored and flagged, but sets neither status line nor stage.
       result = withoutFutureSummary(result!, sourceCarrierId!, now, storedEventIdentities(parcel));
+      // A day the adapter read into the next year is stored, compared and shown in the right one.
+      const yearAsGiven = result;
+      result = withExpectedYear(result, now);
+      const expectedYearCorrected = result !== yearAsGiven;
       const { swissPostReady, handoffFallbackErrorType } = fetched;
       audit.record('fetch', 'succeeded', performance.now() - fetchStartedAt, {
         source_carrier: sourceCarrierId,
@@ -4065,6 +4070,7 @@ export class TrackingSyncService {
         selectedStage,
         now,
       );
+      if (expectedYearCorrected) anomalies = [...anomalies, 'expected_day_wrong_year'];
       const universalProgressMissing = anomalies.includes('progress_disappeared')
         && typeof result.tracking_provider === 'string' && !directCarrier(String(parcel.carrier));
       const missedChecks = isRecord(result.routing) ? Number(result.routing.consecutive_failures) : previousRouting.consecutive_failures + 1;

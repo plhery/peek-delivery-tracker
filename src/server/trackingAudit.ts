@@ -62,6 +62,7 @@ type RecordedOutcome = SyncAuditOutcome | 'refused';
 export type SyncAnomalyCode =
   | 'delivered_status_conflict'
   | 'early_stage_regression'
+  | 'expected_day_wrong_year'
   | 'fallback_without_progress'
   | 'future_event_timestamp'
   | 'invalid_event_timestamp'

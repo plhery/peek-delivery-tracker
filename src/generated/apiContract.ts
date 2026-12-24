@@ -4457,8 +4457,13 @@ export const CARRIER_CAPABILITIES = {
         "servedCountryLookupsOnly": true
       },
       {
-        "pattern": "^(?:\\d{22}|\\d{15}[A-Z0-9]{7})$",
+        "pattern": "^\\d{15}(?!\\d{7}$)[A-Z0-9]{7}$",
         "confidence": "low"
+      },
+      {
+        "pattern": "^\\d{22}$",
+        "confidence": "low",
+        "servedCountryLookupsOnly": true
       },
       {
         "pattern": "^\\d{12}(?!\\d{2})[A-Z0-9]{2}\\d{8}$",
@@ -5034,8 +5039,13 @@ export const CARRIER_CAPABILITIES = {
         "preferred": true
       },
       {
-        "pattern": "^\\d{13}(?:\\d{2})?$",
+        "pattern": "^[34]\\d{14}$",
         "confidence": "low"
+      },
+      {
+        "pattern": "^\\d{13}(?:\\d{2})?$",
+        "confidence": "low",
+        "servedCountryLookupsOnly": true
       }
     ],
     "trackingUrlTemplate": "https://web.yundaex.com/infoInquiry?nav_id=262&cid=0&homeWaybill={trackingNumber}",
@@ -5677,6 +5687,11 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^XA\\d{11}$",
+        "confidence": "low",
+        "checksum": "s10-serial"
+      },
+      {
+        "pattern": "^NE\\d{11}$",
         "confidence": "low",
         "checksum": "s10-serial"
       },

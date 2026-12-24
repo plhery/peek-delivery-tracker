@@ -103445,6 +103445,17 @@
     ]
   },
   {
+    "input": "999999999999980A000001",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "estafeta"
+    ],
+    "asked": [
+      "estafeta"
+    ]
+  },
+  {
     "input": "9999999999999980F0001",
     "carrier": "unknown",
     "confidence": "low",
@@ -132958,6 +132969,19 @@
     "confidence": "low",
     "candidates": [
       "loggi"
+    ]
+  },
+  {
+    "input": "NE19999999980",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "la-poste",
+      "china-post"
+    ],
+    "asked": [
+      "china-post",
+      "la-poste"
     ]
   },
   {

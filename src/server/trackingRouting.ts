@@ -1,7 +1,7 @@
 import 'server-only';
 import { createHash } from 'node:crypto';
 import { setTimeout as sleep } from 'node:timers/promises';
-import { ABSTAINED_REASONS, carrierErrorReason, PHONE_REASON, refusedNumberCode, selfPacedRefusal, SUMMARY_ONLY, trackingFailureCode, UNKNOWN_ITEM_REASONS, WITHHELD_REASON } from './trackingFailure';
+import { ABSTAINED_REASONS, carrierErrorReason, PHONE_REASON, refusedNumberCode, selfPacedRefusal, sharedQuotaRefusal, SUMMARY_ONLY, trackingFailureCode, UNKNOWN_ITEM_REASONS, WITHHELD_REASON } from './trackingFailure';
 
 import { DateTime } from 'luxon';
 import { appAsksInput, appInputField, detectCarrierMatch, needsUnaskedInput, unrecognizedTrackingNumber } from '../lib/carriers';
@@ -22,6 +22,7 @@ import { BLOCK_PAUSE_MS, type ProviderRefusals } from './providerRefusals';
 import type { ProviderMisses } from './providerMisses';
 import { providerAllowed, providerRefused } from './providerPolicy';
 import { StoppedLookup } from './stoppedLookup';
+import { proxyTunnelStatus } from './trackingProxy';
 import { personalIdNumber } from './cpfNumbers';
 import { captureDirectLocalHistory, directHistoryNumber, directLocalHistory, hasUnresolvedDirectCurrent, hasUnresolvedDirectHistory } from './directLocalHistory';
 import { withoutDisputedDelivery } from './disputedDelivery';
@@ -123,6 +124,10 @@ interface Failure {
   listed?: true; withheld?: true; phone_asked?: true;
   /** A carrier's own "not found" right after it answered for the number: a passing miss, not an answer (`fail`). */
   passing?: true;
+  /** When a refresh by hand may ask again, sooner than `retry_at`: the wait without the catalog's pause (`refusalPause`). */
+  refresh_at?: string;
+  /** Since when the carrier has refused this parcel's reads, with no other answer between (`refusedSince`). */
+  refused_since?: string;
 }
 /**
  * Older than the parcel's newest scan; no movement; dated only by a local clock; not dated at
@@ -341,6 +346,27 @@ export function catalogRules(): string {
 export function minimumInterval(carrier: string, outForDelivery = false): number {
   const refresh = CARRIER_DEFINITIONS[carrier as keyof typeof CARRIER_DEFINITIONS]?.tracking.refresh;
   return ((outForDelivery ? refresh?.outForDeliveryMinutes : undefined) ?? refresh?.minMinutes ?? 0) * 60_000;
+}
+
+/**
+ * How long a check nobody asked for leaves a carrier alone after its check refused the right answer
+ * (`verification_refused`), in milliseconds: the catalog's `tracking.refresh.afterFailureMinutes`, zero when it sets
+ * none. ZTO refuses the more, the more it is asked.
+ */
+function refusalPause(carrier: string, error: unknown): number {
+  if (carrierErrorReason(error) !== 'verification_refused') return 0;
+  return (CARRIER_DEFINITIONS[carrier as keyof typeof CARRIER_DEFINITIONS]?.tracking.refresh?.afterFailureMinutes ?? 0) * 60_000;
+}
+
+/**
+ * Since when a carrier has refused a parcel's reads, after this failure: a bot check, a refusal or a rate limit of its
+ * own. A lost connection between two refusals neither starts nor ends it; any answer does end it, a "not found" too.
+ * What stopped before the carrier is none: the proxy, a quota every caller shares, a check the adapter left unanswered.
+ */
+function refusedSince(carrier: string, kind: RoutingFailureKind, error: unknown, previous: Failure | undefined, at: string): string | undefined {
+  const own = proxyTunnelStatus(error) === null && !sharedQuotaRefusal(carrier, error) && !ABSTAINED_REASONS.has(carrierErrorReason(error) ?? '');
+  if (own && (kind === 'verification' || kind === 'rate_limited')) return previous?.refused_since ?? at;
+  return own && kind !== 'transport' ? undefined : previous?.refused_since;
 }
 
 /** Carriers whose lookup can open a browser (the catalog's `tracking.browser`). */
@@ -1220,6 +1246,15 @@ export class TrackingRouter {
         if (releaseLapses(carrier, failure)) failure.retry_at = now().toISOString();
       }
     }
+    // Whoever refreshes doesn't wait for the pause a refusal set for the checks nobody asked for (`refusalPause`).
+    if (this.options.refreshed) {
+      for (const failure of Object.values(state.failures)) {
+        if (!failure?.refresh_at || millis(failure.refresh_at) > now().getTime()) continue;
+        if (state.direct_retry_at === failure.retry_at) state.direct_retry_at = failure.refresh_at;
+        failure.retry_at = failure.refresh_at;
+        delete failure.refresh_at;
+      }
+    }
     delete state.carrier_named_at;
     delete state.quiet_until;
     delete state.paced_turn;
@@ -1458,6 +1493,8 @@ export class TrackingRouter {
         : refused ? DAY : refusedOnce || carrierLimited ? 15 * 60_000
         : Math.min(daily || unanswerable || withheld ? DAY : 6 * HOUR, base * 2 ** (count - 1));
       const retryAt = now().getTime() + Math.max(retryAfterMs, wait);
+      const refused_since = universalSource || this.options.failedAtPartner?.(error) ? undefined
+        : refusedSince(provider, kind, error, previous, now().toISOString());
       const unseen = kind === 'no_history' || (kind === 'not_found' && !daily);
       // An ID of letters alone that no carrier's rule claims, filed under no carrier (`unrecognizedTrackingNumber`), is
       // most often an order's id that no provider knows. A provider that finds nothing for it on the parcel's first
@@ -1478,12 +1515,18 @@ export class TrackingRouter {
         ...(wrongNumber ? { wrong_number: true as const } : {}), ...(holder && holder !== provider ? { holder } : {}),
         ...(listed ? { listed: true as const } : {}), ...(withheld ? { withheld: true as const } : {}),
         ...(phoneAsked ? { phone_asked: true as const } : {}), ...(passing ? { passing: true as const } : {}),
+        ...(refused_since ? { refused_since } : {}),
         retry_at: iso(unrecognizedFirstDay ? Math.max(retryAt, addedAt + FIRST_ROUND_MS)
           : unseen ? Math.max(now().getTime() + retryAfterMs, beforeHourlyEnd(retryAt)) : retryAt) };
       if (provider === askedEarly && previous && kind !== 'input_required' && kind !== 'invalid_input') {
         nothingEarly = true;
         failure.count = previous.count;
         failure.retry_at = iso(Math.max(now().getTime() + retryAfterMs, millis(previous.retry_at)));
+      }
+      const paused = now().getTime() + (universalSource ? 0 : refusalPause(provider, error));
+      if (paused > millis(failure.retry_at)) {
+        failure.refresh_at = failure.retry_at;
+        failure.retry_at = iso(paused);
       }
       // The earlier answer also stands as the carrier's last word on the number, so the next refresh asks it again. One
       // that refuses, or that names a wait, is left alone until its wait is over.

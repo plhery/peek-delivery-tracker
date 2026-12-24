@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { forgetCarrierOutages, loadCarrierOutages } from './carrierOutages';
 import { withEventPlaces } from './eventPlaces';
 import { publicParcelResponse } from './publicParcels';
@@ -172,5 +172,50 @@ describe('carriers that refuse every check', () => {
     expect(shown({ owner: true }).carrier_refusal?.tracking_url).toContain('00000000001');
     expect(shown({ owner: false }).carrier_refusal).toEqual({ carrier: 'speedy', since: SINCE });
     expect(shown({ owner: false, gift: true, show_number: true })).not.toHaveProperty('carrier_refusal');
+  });
+});
+
+describe('a carrier that refuses one parcel\'s checks', () => {
+  // Refused since the check after its last answer, while the carrier answers for others.
+  const failure = (overrides: JsonObject = {}) => ({ kind: 'verification', count: 2, user_error: 'carrier:challenge', retry_at: '2026-11-19T17:00:00.000Z',
+    refused_since: SINCE, ...overrides });
+  const alone = (overrides: JsonObject = {}, routing: JsonObject = {}) => parcel({
+    carrier: 'speedy', tracking_number: '00000000001', sync_error: 'carrier:challenge', last_synced_at: '2026-11-19T17:00:00Z',
+    carrier_data: { routing: { last_success_at: '2026-11-19T11:20:00.000Z', consecutive_failures: 2, failures: { speedy: failure() }, ...routing } }, ...overrides,
+  });
+  beforeEach(() => { vi.useFakeTimers({ now: NOW, toFake: ['Date'] }); });
+  afterEach(() => { vi.useRealTimers(); });
+
+  it('says so as one that refuses every parcel\'s, whether or not the lists were read', async () => {
+    const refusal = { carrier: 'speedy', since: SINCE, tracking_url: expect.stringContaining('00000000001') };
+    expect(withEventPlaces(alone()).carrier_refusal).toEqual(refusal);
+    await loadCarrierOutages(client({}), NOW);
+    expect(withEventPlaces(alone()).carrier_refusal).toEqual(refusal);
+    // Never answered for at all.
+    expect(withEventPlaces(alone({}, { last_success_at: undefined })).carrier_refusal).toEqual(refusal);
+    // One it refuses with every other parcel is waiting since the refusals of all began.
+    forgetCarrierOutages();
+    await loadCarrierOutages(client({}, { speedy: '2026-11-19T12:00:00.000Z' }), NOW);
+    expect(withEventPlaces(alone()).carrier_refusal).toMatchObject({ since: '2026-11-19T12:00:00.000Z' });
+  });
+
+  it('counts from the last answer another source gave', () => {
+    expect(withEventPlaces(alone({}, { last_success_at: '2026-11-19T13:30:00.000Z' })).carrier_refusal).toMatchObject({ since: '2026-11-19T13:30:00.000Z' });
+    expect(withEventPlaces(alone({}, { last_success_at: '2026-11-19T14:30:00.000Z' }))).not.toHaveProperty('carrier_refusal');
+  });
+
+  it.each([
+    ['one refused for less than three hours', { last_synced_at: '2026-11-19T15:00:00Z' }, {}],
+    ['one whose last check found an answer', {}, { consecutive_failures: 0 }],
+    ['one that missed a single check', {}, { consecutive_failures: 1 }],
+    ['one whose carrier did not answer rather than refuse', {}, { failures: { speedy: failure({ kind: 'transport', refused_since: undefined }) } }],
+    ['one another carrier refuses', {}, { failures: { econt: failure() } }],
+    ['one no longer checked', { last_synced_at: '2026-11-17T17:00:00Z' }, { last_success_at: '2026-11-16T11:20:00.000Z',
+      failures: { speedy: failure({ refused_since: '2026-11-16T12:20:00.000Z' }) } }],
+    ['one never checked', { last_synced_at: null }, {}],
+    ['one whose number its carrier doesn\'t know', { sync_error: 'carrier:number_unknown' }, {}],
+    ['one marked as delivered', { marked_delivered_at: '2026-11-19T16:00:00Z' }, {}],
+  ])('says nothing on %s', (_, overrides, routing) => {
+    expect(withEventPlaces(alone(overrides, routing))).not.toHaveProperty('carrier_refusal');
   });
 });

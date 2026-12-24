@@ -14,6 +14,11 @@ const KEPT_MS = 10 * 60_000;
 /** The first read of a server waits this long at most before serving parcels without it. */
 const FIRST_READ_MS = 2_000;
 
+/** A parcel whose own carrier keeps refusing its checks says so once this long has passed since the last answer it got. */
+const REFUSED_MS = 3 * 60 * 60 * 1_000;
+/** One not checked for this long no longer does: nobody follows it. */
+const UNCHECKED_MS = 48 * 60 * 60 * 1_000;
+
 /** A list's carriers, each with the time it began. */
 type Carriers = ReadonlyMap<string, string>;
 
@@ -60,14 +65,32 @@ export function servedCarrierOutage(row: JsonObject, events: readonly JsonObject
 
 /**
  * What a served parcel says of a carrier that refuses every check (`carrier_refusal`), as `servedCarrierOutage` does of
- * one whose site is down: here the reader's own visit to the carrier's page works. Only for a parcel checked since the
- * refusals began, and not one whose number its carrier doesn't know, which the reader can check.
+ * one whose site is down: here the reader's own visit to the carrier's page works. The carrier refuses every parcel's
+ * (`loadCarrierOutages`), or this one's alone (`refusedAlone`). Only for a parcel checked since the refusals began, and
+ * not one whose number its carrier doesn't know, which the reader can check.
  */
 export function servedCarrierRefusal(row: JsonObject, events: readonly JsonObject[], options: Served = {}): JsonObject | null {
-  if (!known?.refusals.size || numberToCheck(typeof row.sync_error === 'string' ? row.sync_error : null)) return null;
-  const refusal = waitingFor(known.refusals, row, events, options);
+  if (numberToCheck(typeof row.sync_error === 'string' ? row.sync_error : null)) return null;
+  const refusal = waitingFor(known?.refusals, row, events, options);
   const { consecutive_failures: failures } = routingOf(row);
-  return refusal && Number(failures) > 0 && Date.parse(String(row.last_synced_at ?? '')) > Date.parse(String(refusal.since)) ? refusal : null;
+  if (refusal && Number(failures) > 0 && Date.parse(String(row.last_synced_at ?? '')) > Date.parse(String(refusal.since))) return refusal;
+  return waitingFor(refusedAlone(row), row, events, options);
+}
+
+/**
+ * The carriers that refused this parcel's reads (`refused_since`, trackingRouting.ts) while they answer for others, once
+ * two checks in a row found nothing anywhere, the last of them three hours or more after the refusals began and after
+ * the parcel's last answer: each with the later of the two.
+ */
+function refusedAlone(row: JsonObject): Carriers {
+  const { consecutive_failures: failures, failures: sources, last_success_at: answered } = routingOf(row);
+  const checked = Date.parse(String(row.last_synced_at ?? ''));
+  if (!(Number(failures) >= 2) || !isRecord(sources) || !(Date.now() - checked < UNCHECKED_MS)) return new Map();
+  return new Map(Object.entries(sources).flatMap(([carrier, failure]): [string, string][] => {
+    const refused = isRecord(failure) ? Date.parse(String(failure.refused_since ?? '')) : NaN;
+    const since = Math.max(refused, Date.parse(String(answered ?? '')) || 0);
+    return checked - since >= REFUSED_MS ? [[carrier, new Date(since).toISOString()]] : [];
+  }));
 }
 
 const routingOf = (row: JsonObject): JsonObject => isRecord(row.carrier_data) && isRecord(row.carrier_data.routing) ? row.carrier_data.routing : {};

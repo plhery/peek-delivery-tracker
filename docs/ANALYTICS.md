@@ -116,9 +116,10 @@ are virtual names, never real URLs.
   carrier sent back without ever saying when it gets there ("Sent back") `parcel-sent-back-shown`. The dashboard's "Return
   in progress and Sent back" table counts, for each, the sessions and parcels it showed for, and the sessions that then
   opened the carrier's link or help page.
-  A parcel whose carrier refuses every check ("Can't check Speedy right now") counts `carrier-refusal-shown` the same
-  way, and the link to the carrier's page counts `parcel-carrier-link` with `refusal` as `reason`. The dashboard's "Can't
-  check the carrier right now" table counts the sessions and parcels it showed for, and the sessions that followed it.
+  A parcel whose carrier refuses every check, or that parcel's ("Can't check Speedy right now"), counts
+  `carrier-refusal-shown` the same way, and the link to the carrier's page counts `parcel-carrier-link` with `refusal` as
+  `reason`. The dashboard's "Can't check the carrier right now" table counts the sessions and parcels it showed for, and
+  the sessions that followed it.
   A parcel whose carrier writes its timeline in advance counts `parcel-written-ahead-step-shown` the same way when
   a card or its page names how far that route goes ("Carrier’s plan: Delivered 1 Dec (not a scan)"), on the web
   and in both apps, and `parcel-written-ahead-shown` when, with nothing confirmed past the

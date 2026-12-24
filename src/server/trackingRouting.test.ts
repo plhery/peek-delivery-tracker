@@ -1267,7 +1267,7 @@ describe('persistent tracking routing', () => {
     const deferred = await first.router.fetch(parcel({ carrier: 'fedex' }), false).catch((error: unknown) => error);
     const routing = (deferred as RoutingDeferred).routing;
     expect(routing.failures).toEqual({
-      fedex: { kind: 'verification', count: 1, user_error: 'carrier:challenge', retry_at: '2026-09-10T12:15:00.000Z' },
+      fedex: { kind: 'verification', count: 1, user_error: 'carrier:challenge', refused_since: '2026-09-10T12:00:00.000Z', retry_at: '2026-09-10T12:15:00.000Z' },
       Ship24: { kind: 'verification', count: 1, user_error: 'carrier:challenge', retry_at: '2026-09-10T13:00:00.000Z' },
     });
     // While every read meets one, the wait doubles.
@@ -1275,7 +1275,91 @@ describe('persistent tracking routing', () => {
     const again = await next.router.fetch(parcel({ carrier: 'fedex', carrier_data: { routing } }), false).catch((error: unknown) => error);
     expect(next.direct).toHaveBeenCalledOnce();
     expect((again as RoutingDeferred).routing.failures.fedex).toEqual({ kind: 'verification', count: 2,
-      user_error: 'carrier:challenge', retry_at: '2026-09-10T12:45:00.000Z' });
+      user_error: 'carrier:challenge', refused_since: '2026-09-10T12:00:00.000Z', retry_at: '2026-09-10T12:45:00.000Z' });
+  });
+  describe('a carrier whose check refuses right answers (ZTO)', () => {
+    const refused = (at?: string, { reason = 'verification_refused', refreshed = false } = {}) => {
+      fixedPlan('Ship24');
+      const checked = setup(at ? new Date(at) : undefined, { refreshed });
+      checked.direct.mockRejectedValue(new ChallengeError('ZTO', undefined, { reason }));
+      checked.universal.mockRejectedValue(new NoHistoryError('Ship24'));
+      return checked;
+    };
+    const routed = async (checked: ReturnType<typeof refused>, routing?: unknown) => {
+      const deferred = await checked.router.fetch(parcel({ carrier: 'zto', ...(routing ? { carrier_data: { routing } } : {}) }), false)
+        .catch((error: unknown) => error);
+      return (deferred as RoutingDeferred).routing;
+    };
+
+    it('is left alone for its catalog\'s wait after a failure', async () => {
+      const first = await routed(refused());
+      expect(first.failures.zto).toMatchObject({ kind: 'verification', count: 1, retry_at: '2026-09-10T14:00:00.000Z' });
+      // A check in between asks the providers alone.
+      const between = refused('2026-09-10T13:00:00Z');
+      await routed(between, first);
+      expect(between.direct).not.toHaveBeenCalled();
+      const after = refused('2026-09-10T14:00:00Z');
+      await routed(after, first);
+      expect(after.direct).toHaveBeenCalledOnce();
+      // A puzzle nobody solved is no refusal: it waits as a passing bot check.
+      const unsolved = await routed(refused(undefined, { reason: 'puzzle_unsolved' }));
+      expect(unsolved.failures.zto).toMatchObject({ retry_at: '2026-09-10T12:15:00.000Z' });
+      expect(unsolved.failures.zto).not.toHaveProperty('refresh_at');
+    });
+
+    it('is asked again on a refresh by hand after the usual 15 minutes, then 30', async () => {
+      const first = await routed(refused());
+      expect(first.failures.zto).toMatchObject({ refresh_at: '2026-09-10T12:15:00.000Z' });
+      const early = refused('2026-09-10T12:05:00Z', { refreshed: true });
+      const kept = await routed(early, first);
+      expect(early.direct).not.toHaveBeenCalled();
+      expect(kept.failures.zto).toEqual(first.failures.zto);
+      const refresh = refused('2026-09-10T12:15:00Z', { refreshed: true });
+      const second = await routed(refresh, first);
+      expect(refresh.direct).toHaveBeenCalledOnce();
+      expect(second.failures.zto).toMatchObject({ count: 2, refresh_at: '2026-09-10T12:45:00.000Z', retry_at: '2026-09-10T14:15:00.000Z' });
+      // Its answer ends the wait.
+      const answered = setup(new Date('2026-09-10T12:45:00Z'), { refreshed: true });
+      const result = await answered.router.fetch(parcel({ carrier: 'zto', carrier_data: { routing: second } }), false);
+      expect(answered.direct).toHaveBeenCalledOnce();
+      expect((result.result.routing as JsonObject).failures).not.toHaveProperty('zto');
+    });
+
+    it('is asked again on a refresh by hand while a provider serves the parcel', async () => {
+      const served = refused();
+      served.universal.mockResolvedValue(history());
+      const { result: { routing } } = await served.router.fetch(parcel({ carrier: 'zto' }), false);
+      expect(routing).toMatchObject({ preferred_provider: 'Ship24', direct_retry_at: '2026-09-10T14:00:00.000Z' });
+      for (const [refreshed, asked] of [[false, 0], [true, 1]] as const) {
+        const next = refused('2026-09-10T12:20:00Z', { refreshed });
+        next.universal.mockResolvedValue(history());
+        await next.router.fetch(parcel({ carrier: 'zto', carrier_data: { routing } }), false);
+        expect(next.direct).toHaveBeenCalledTimes(asked);
+      }
+    });
+  });
+  it('keeps since when a carrier refuses a parcel, over a lost connection, until it answers anything', async () => {
+    fixedPlan('Ship24');
+    let routing: JsonObject | undefined;
+    const check = async (at: string, error: Error) => {
+      const { router, direct, universal } = setup(new Date(at));
+      direct.mockRejectedValue(error);
+      universal.mockRejectedValue(new NotFoundError('Ship24'));
+      const deferred = await router.fetch(parcel({ carrier: 'fedex', ...(routing ? { carrier_data: { routing } } : {}) }), false).catch((thrown: unknown) => thrown);
+      expect(direct).toHaveBeenCalledOnce();
+      routing = (deferred as RoutingDeferred).routing;
+      return (routing.failures as Record<string, JsonObject>).fedex.refused_since;
+    };
+    expect(await check('2026-09-10T00:00:00Z', new TransportError('FedEx', 'Connection reset'))).toBeUndefined();
+    expect(await check('2026-09-10T06:00:00Z', new ChallengeError('FedEx'))).toBe('2026-09-10T06:00:00.000Z');
+    expect(await check('2026-09-10T12:00:00Z', new TransportError('FedEx', 'Connection reset'))).toBe('2026-09-10T06:00:00.000Z');
+    expect(await check('2026-09-10T18:00:00Z', new RateLimitedError('FedEx'))).toBe('2026-09-10T06:00:00.000Z');
+    expect(await check('2026-09-11T00:00:00Z', new NotFoundError('FedEx'))).toBeUndefined();
+    // Nothing the carrier said: the proxy's own refusal, or a check the adapter left unanswered.
+    routing = undefined;
+    const tunnel = Object.assign(new TypeError('fetch failed'), { cause: new Error('Proxy response (403) !== 200 when HTTP Tunneling') });
+    expect(await check('2026-09-12T00:00:00Z', new ChallengeError('FedEx', undefined, { cause: tunnel }))).toBeUndefined();
+    expect(await check('2026-09-12T06:00:00Z', new ChallengeError('FedEx', undefined, { reason: 'verification_unreadable' }))).toBeUndefined();
   });
   it('marks a verification the carrier\'s adapter declined on purpose, which the next bot check clears', async () => {
     fixedPlan('Ship24');

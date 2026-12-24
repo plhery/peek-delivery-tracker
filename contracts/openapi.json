@@ -170265,7 +170265,7 @@
           "carrier",
           "since"
         ],
-        "description": "The carrier tracking the parcel now, which has refused every check of Peek's for three hours or more, on several parcels or checks. Its site works for a reader: the apps say on the card and the parcel page that Peek can't check it right now, promise no time, and link to tracking_url. It goes away by itself on the first answer from that carrier.",
+        "description": "The carrier tracking the parcel now, which has refused every check of Peek's, or every check of this parcel, for three hours or more. Its site works for a reader: the apps say on the card and the parcel page that Peek can't check it right now, promise no time, and link to tracking_url. It goes away by itself on the first answer from that carrier.",
         "properties": {
           "carrier": {
             "description": "The carrier that refuses the checks.",
@@ -170274,7 +170274,7 @@
           "since": {
             "type": "string",
             "format": "date-time",
-            "description": "The first check refused after the carrier's last answer."
+            "description": "The first check refused after the carrier's last answer, or the parcel's last answer from another source when that is later."
           },
           "tracking_url": {
             "type": "string",
@@ -171187,7 +171187,7 @@
             "$ref": "#/components/schemas/CarrierOutage"
           },
           "carrier_refusal": {
-            "description": "Set while the carrier tracking the parcel refuses every check of Peek's and nobody else answers for the parcel: not once it is delivered or returned, not when a source answered for it since, not beside carrier_outage, and not on a wrapped gift.",
+            "description": "Set while the carrier tracking the parcel refuses every check of Peek's, or this parcel's, and nobody else answers for the parcel: not once it is delivered or returned, not when a source answered for it since, not beside carrier_outage, and not on a wrapped gift.",
             "$ref": "#/components/schemas/CarrierRefusal"
           },
           "destination_place": {
@@ -173655,7 +173655,7 @@
             "$ref": "#/components/schemas/CarrierOutage"
           },
           "carrier_refusal": {
-            "description": "Set while the carrier tracking the parcel refuses every check of Peek's and nobody else answers for the parcel: not once it is delivered or returned, not when a source answered for it since, not beside carrier_outage, and not on a wrapped gift.",
+            "description": "Set while the carrier tracking the parcel refuses every check of Peek's, or this parcel's, and nobody else answers for the parcel: not once it is delivered or returned, not when a source answered for it since, not beside carrier_outage, and not on a wrapped gift.",
             "$ref": "#/components/schemas/CarrierRefusal"
           },
           "destination_place": {

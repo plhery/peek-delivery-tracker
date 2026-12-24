@@ -10663,7 +10663,7 @@
       "type": "table",
       "id": 174,
       "title": "Can't check the carrier right now: shown and its site opened, per week",
-      "description": "A parcel whose carrier has refused every check of Peek's for three hours, and that nobody else could tell of, says \"Can't check Speedy right now\" on its card and \"Speedy isn't answering Peek right now.\" on its page, with a link to the carrier's page for the number. Per week (from Monday, UTC) on the web, in the iPhone, iPad and Mac app and in the Android app: sessions it showed in (each session once a week), the parcels shown (each parcel at most once a day per page load or app launch), and the share of those sessions that followed that link. The apps count it from their release that shows it. From Umami's carrier-refusal-shown events, and parcel-carrier-link's with refusal as reason.",
+      "description": "A parcel whose carrier has refused every check of Peek's, or every check of that parcel, for three hours, and that nobody else could tell of, says \"Can't check Speedy right now\" on its card and \"Speedy isn't answering Peek right now.\" on its page, with a link to the carrier's page for the number. Per week (from Monday, UTC) on the web, in the iPhone, iPad and Mac app and in the Android app: sessions it showed in (each session once a week), the parcels shown (each parcel at most once a day per page load or app launch), and the share of those sessions that followed that link. The apps count it from their release that shows it. From Umami's carrier-refusal-shown events, and parcel-carrier-link's with refusal as reason.",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "${umami}"

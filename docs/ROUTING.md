@@ -282,8 +282,10 @@ A failed source waits before it is retried for that parcel:
 | `no_history` from a universal provider for a number nothing has answered for yet | 45 min, then 4 h, then 12 h | 24 h |
 
 A carrier's bot check comes and goes, so the next read often passes; a provider's
-refusal does not. A longer `Retry-After` is honoured, up to 7 days. A source that answers ends
-its wait. So does a carrier answering as the delivery leg of a handoff in the same lookup, for a
+refusal does not. A check that refuses right answers (`verification_refused`, ZTO's) refuses the
+more, the more it is asked: that carrier waits at least the catalog's `refresh.afterFailureMinutes`,
+and a refresh by hand only the wait in the table. A longer `Retry-After` is honoured, up to 7 days.
+A source that answers ends its wait. So does a carrier answering as the delivery leg of a handoff in the same lookup, for a
 transport, rate-limit, verification or schema failure; a failure of the number stands, since the
 leg may answer under its own number. The owner changing the postcode or link
 of the parcel's own carrier ends that carrier's wait, whatever the failure, since it answered
@@ -339,7 +341,10 @@ the parcel's page links it there alone, and not under the number too.
 `carrier_refusals` lists it three hours after the first refusal since it last answered, for two numbers or three checks,
 while nothing but refusals came back. `carrier_refusal` is served as `carrier_outage` is, which comes first, and only on a
 parcel checked since the refusals began that nobody else answered for; one whose number its carrier doesn't know keeps
-saying that. Nobody is notified, and the carrier's first answer ends it.
+saying that. A parcel says so too when the carrier answers for others but refuses its own checks (`refused_since` on the
+router's failure, which a lost connection keeps and any answer ends): from the second check in a row nobody answered,
+three hours after the refusals began and after the parcel's last answer, while it is still checked. Nobody is notified,
+and the carrier's first answer ends it.
 
 The carrier that answers for a parcel failing in passing (transport, a bot check) leaves a
 scheduled check without a provider: the check comes back at the carrier's retry time, an hour

@@ -3895,7 +3895,7 @@
     {
       "type": "row",
       "id": 41,
-      "title": "Browser check",
+      "title": "Browser check and front door notices",
       "collapsed": false,
       "gridPos": {
         "x": 0,
@@ -3931,6 +3931,80 @@
           "rawQuery": true,
           "format": "table",
           "rawSql": "with failed as (\n  select date_trunc('week', e.created_at)::date as week, e.session_id, min(e.created_at) as at,\n    case when d.string_value = 'script' then '1 Blocked (script)'\n      when d.string_value like 'widget-600%' then '2 Browser not recognized (600)'\n      when d.string_value = 'timeout' then '3 Timed out' else '4 Other' end as reason\n  from website_event e\n  join event_data d on d.website_event_id = e.event_id and d.data_key = 'reason'\n  where e.website_id = '1802c52e-466b-47e6-ac7f-f5a497655b1b' and e.event_name = 'door-verification'\n    and $__timeFilter(e.created_at)\n  group by 1, 2, 4\n), through as (\n  select f.week, f.reason, exists (\n    select 1 from website_event l\n    where l.website_id = '1802c52e-466b-47e6-ac7f-f5a497655b1b' and l.session_id = f.session_id and l.created_at > f.at\n      and l.event_name in ('parcel-lookup', 'carrier-page-lookup')\n      and coalesce((select o.string_value from event_data o where o.website_event_id = l.event_id and o.data_key = 'outcome' limit 1), 'success') = 'success'\n  ) as passed\n  from failed f\n)\nselect week as \"Week\", substr(reason, 3) as \"Reason\", count(*) as \"Sessions\", count(*) filter (where passed) as \"Looked a parcel up after\",\n  round(100.0 * count(*) filter (where passed) / count(*), 1) as \"Share\"\nfrom through group by week, reason order by week desc, reason"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Share"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      }
+    },
+    {
+      "type": "table",
+      "id": 176,
+      "title": "Front door notices: shown and a parcel looked up after, per week",
+      "description": "Web sessions the front door told or asked something instead of opening a parcel, each week (from Monday, UTC), by notice: no tracking number in the text, a shop's order number, a pickup code, a sample number, a check digit that doesn't add up, several numbers or carriers to choose from, a postcode or tracking link asked, an Amazon number only the Amazon account follows, the server's refusal or error, too many lookups in a minute or a day, and offline; then the browser check, shown on the page after a first try that failed, and its link to the app, followed. A session counts once per notice and week; it looked a parcel up after when a lookup later in the same session didn't fail. A browser check that keeps failing is often a script's, so its share is low; the failed checks and their reasons are in the table beside. From Umami's door-… events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 14,
+        "y": 145,
+        "w": 10,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with notices(event_name, notice) as (values\n  ('door-no-number', 'No tracking number in the text'), ('door-order-number', 'A shop''s order number'),\n  ('door-pickup-code', 'A pickup code'), ('door-placeholder-number', 'A sample number'),\n  ('door-check-digit', 'Check digit doesn''t add up'), ('door-several-numbers', 'Several numbers, one to choose'),\n  ('door-several-carriers', 'Several carriers, one to choose'), ('door-carrier-input', 'Postcode or link asked'),\n  ('door-amazon-account', 'Amazon number, account only'), ('door-refused', 'Refused by the server'),\n  ('door-limit-minute', 'Too many in a minute'), ('door-limit-day', 'Day''s limit reached'),\n  ('door-offline', 'Offline'), ('door-server-error', 'Server error'),\n  ('door-verification-shown', 'Browser check shown'), ('door-verification-app', 'Browser check: app link followed')\n), shown as (\n  select date_trunc('week', e.created_at)::date as week, n.notice, e.session_id, min(e.created_at) as at\n  from website_event e\n  join notices n on n.event_name = e.event_name\n  where e.website_id = '1802c52e-466b-47e6-ac7f-f5a497655b1b' and $__timeFilter(e.created_at) and e.event_type = 2\n  group by 1, 2, 3\n), through as (\n  select s.week, s.notice, exists (\n    select 1 from website_event l\n    where l.website_id = '1802c52e-466b-47e6-ac7f-f5a497655b1b' and l.session_id = s.session_id and l.created_at > s.at\n      and l.event_name in ('parcel-lookup', 'carrier-page-lookup', 'parcel-lookup-existing')\n      and coalesce((select o.string_value from event_data o where o.website_event_id = l.event_id and o.data_key = 'outcome' limit 1), 'success') <> 'error'\n  ) as passed\n  from shown s\n)\nselect week as \"Week\", notice as \"Notice\", count(*) as \"Sessions\", count(*) filter (where passed) as \"Looked a parcel up after\",\n  round(100.0 * count(*) filter (where passed) / count(*), 1) as \"Share\"\nfrom through group by week, notice order by week desc, count(*) desc, notice"
         }
       ],
       "fieldConfig": {
@@ -11212,6 +11286,183 @@
             "matcher": {
               "id": "byName",
               "options": "Another parcel %"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      }
+    },
+    {
+      "type": "row",
+      "id": 179,
+      "title": "Adds and everyday buttons",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 719,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "type": "table",
+      "id": 177,
+      "title": "Adding a parcel to an account: failures, per week",
+      "description": "Sessions of signed-in readers who pressed Add, each week (from Monday, UTC), on the web, in the iPhone, iPad and Mac app and in the Android app: how many saw at least one add fail, their share, how many of them added a parcel after a failure, how many sessions added none, and all the failures. A number refused, a parcel already in the list and a server error all count as a failure: the event doesn't say which. Guests' adds in the apps aren't counted. The sample parcels are left out. From Umami's parcel-add events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 720,
+        "w": 24,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with sites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n), adds as (\n  select date_trunc('week', e.created_at)::date as week, s.platform, e.session_id, e.created_at,\n    o.string_value = 'error' as failed\n  from website_event e\n  join sites s on s.website_id = e.website_id\n  join event_data o on o.website_event_id = e.event_id and o.data_key = 'outcome'\n  where $__timeFilter(e.created_at) and e.event_type = 2 and e.event_name = 'parcel-add'\n    and not exists (select 1 from event_data m where m.website_event_id = e.event_id and m.data_key = 'mode' and m.string_value = 'demo')\n), sessions as (\n  select week, platform, session_id, count(*) filter (where failed) as failures, bool_or(not failed) as added,\n    max(created_at) filter (where not failed) > min(created_at) filter (where failed) as added_after\n  from adds group by 1, 2, 3\n)\nselect week as \"Week\", substr(platform, 3) as \"Platform\", count(*) as \"Sessions that added\",\n  count(*) filter (where failures > 0) as \"Saw a failure\",\n  round(100.0 * count(*) filter (where failures > 0) / count(*), 1) as \"Share\",\n  count(*) filter (where added_after) as \"Added one after it\",\n  count(*) filter (where not added) as \"Added none\", sum(failures) as \"Failures\"\nfrom sessions group by week, platform order by week desc, platform"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Share"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      }
+    },
+    {
+      "type": "table",
+      "id": 178,
+      "title": "A parcel's page and the list: buttons used, per week",
+      "description": "Sessions, each counted once per week (from Monday, UTC) and button, on the web, in the iPhone, iPad and Mac app and in the Android app. On a parcel's page: the sessions that opened one, then those that opened its map and copied its number, with their share of the sessions that opened a parcel, those that turned on alerts from a shared or looked-up parcel's page or failed to (mostly the browser's question dismissed), and those that shared its link. Elsewhere: a number pasted with the button, a paste that failed (the web says so: the browser kept the clipboard, or it was empty), the list's filters opened, and the notification choices changed in Settings. Some of the website's sessions are scripts, which open a parcel and press nothing, so its shares read low: compare each platform with itself. The sample parcels are left out. From Umami's page views and events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 728,
+        "w": 24,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with sites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n), events as (\n  select date_trunc('week', e.created_at)::date as week, s.platform, e.session_id,\n    case when e.event_type = 1 then 'page' when e.event_name in ('parcel-link-alerts', 'parcel-paste', 'parcel-link-share') and o.string_value = 'error' then e.event_name || ' failed' else e.event_name end as what\n  from website_event e\n  join sites s on s.website_id = e.website_id\n  left join event_data o on o.website_event_id = e.event_id and o.data_key = 'outcome' and e.event_type = 2\n  where $__timeFilter(e.created_at)\n    and ((e.event_type = 1 and e.url_path in ('/parcel', '/parcel-link'))\n      or (e.event_type = 2 and e.event_name in ('parcel-map-open', 'parcel-copy-tracking', 'parcel-link-alerts', 'parcel-link-share', 'parcel-paste', 'filters-open', 'notifications-preferences')))\n    and not exists (select 1 from event_data m where m.website_event_id = e.event_id and m.data_key = 'mode' and m.string_value = 'demo')\n  group by 1, 2, 3, 4\n)\nselect week as \"Week\", substr(platform, 3) as \"Platform\",\n  count(*) filter (where what = 'page') as \"Opened a parcel\",\n  count(*) filter (where what = 'parcel-map-open') as \"Map\",\n  round(100.0 * count(*) filter (where what = 'parcel-map-open') / nullif(count(*) filter (where what = 'page'), 0), 1) as \"Map, share\",\n  count(*) filter (where what = 'parcel-copy-tracking') as \"Number copied\",\n  round(100.0 * count(*) filter (where what = 'parcel-copy-tracking') / nullif(count(*) filter (where what = 'page'), 0), 1) as \"Copied, share\",\n  count(*) filter (where what = 'parcel-link-alerts') as \"Alerts turned on\",\n  count(*) filter (where what = 'parcel-link-alerts failed') as \"Alerts failed\",\n  count(*) filter (where what = 'parcel-link-share') as \"Link shared\",\n  count(*) filter (where what = 'parcel-paste') as \"Pasted a number\",\n  count(*) filter (where what = 'parcel-paste failed') as \"Paste failed\",\n  count(*) filter (where what = 'filters-open') as \"Filters opened\",\n  count(*) filter (where what = 'notifications-preferences') as \"Notification choices changed\"\nfrom events group by week, platform order by week desc, platform"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Map, share"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Copied, share"
             },
             "properties": [
               {

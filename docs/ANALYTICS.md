@@ -387,8 +387,10 @@ path, such as `/front-door`, or an action:
    carrier page can come first. `welcome` is no step: the web never shows it, and on the
    iPhone it stands for the launch.
 2. **Lookup**: on the web `parcel-lookup`, and a `door-*` action for each notice that stops
-   it; on the iPhone `add-parcel`. A number this browser already follows opens its parcel
-   without a lookup and counts `parcel-lookup-existing` instead. Someone signed in who adds a parcel counts `parcel-add`.
+   it, which the usage dashboard's "Front door notices" table shows with the lookups that
+   followed; on the iPhone `add-parcel`. A number this browser already follows opens its parcel
+   without a lookup and counts `parcel-lookup-existing` instead. Someone signed in who adds a parcel counts `parcel-add`,
+   with outcome `error` when it fails ("Adding a parcel to an account" on the usage dashboard).
    A carrier page's own field counts `carrier-page-lookup`, and a guide's number checker
    `guide-lookup`, as it hands the number to the landing, which then counts one of the two.
 3. **Parcel**: `parcel-link` for a parcel's page, `parcel` for one opened from the deliveries.

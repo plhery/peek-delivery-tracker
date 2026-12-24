@@ -6,7 +6,9 @@ import { describe, expect, it } from 'vitest';
 import { HttpError } from '../api';
 import { SettingError } from '../settingError';
 import { withEventPlaces } from '../eventPlaces';
-import { keptShopUpdates, MOST_SHOP_UPDATES, nextShopReturn, readShopReading, readShopReturn, shopEventRows, type ShopReturn } from './readings';
+import {
+  keptShopUpdates, MOST_SHOP_UPDATES, nextShopReturn, onNamedClock, readShopReading, readShopReturn, shopEventRows, storedShopUpdates, type ShopReturn,
+} from './readings';
 import { checkShopRules, offeredShops, SHOP_RULES, servedShopRules, shopRulesTag, shopSiteEnabled, siteShop } from './rules';
 import { shopFollow, withShopReading } from './served';
 import { shopImportConfigured, shopImportSettings } from './settings';
@@ -317,6 +319,78 @@ describe('a reading', () => {
     const second = readShopReading({ site: 'amazon.fr', rulesVersion: amazon.version, readAt: '2026-12-12T09:00:00Z',
       updates: [update('2026-12-10T08:00:00Z', 'Shipped'), update('2026-12-12T07:00:00Z', 'Arriving today')] }, amazon, 'amazon.fr', now);
     expect(keptShopUpdates(second, kept).map((entry) => entry.seen_at)).toEqual(['2026-12-11T09:00:00.000Z', '2026-12-12T09:00:00.000Z']);
+  });
+
+  describe('of a page that names the zone of its hours on some reads alone', () => {
+    // A parcel of amazon.es that goes to Portugal: its page writes Lisbon's hours, and without their zone they read as Madrid's.
+    const site = amazon.sites.find((entry) => entry.site === 'amazon.es')!;
+    const read = (offset: string, ...updates: Array<[string, string]>) => readShopReading({ site: 'amazon.es', rulesVersion: amazon.version,
+      readAt: now.toISOString(), updates: updates.map(([at, words]) => update(`${at}:00${offset}`, words)) }, amazon, 'amazon.es', now);
+    const onClock = (reading: ReturnType<typeof read>, parcel: Record<string, unknown>) =>
+      onNamedClock(reading, storedShopUpdates(parcel), 'amazon', site.timeZone);
+    /** The parcel's scans, as the server reads them back. */
+    const scans = (reading: ReturnType<typeof read>) => ({ tracking_events: shopEventRows(reading).map((row) => ({
+      ...row, time: (row.raw_data as { time: string }).time })) });
+    const left: [string, string] = ['2026-12-10T11:31', 'Left the facility'];
+    const again: [string, string] = ['2026-12-10T12:31', 'Left the facility'];
+    const out: [string, string] = ['2026-12-11T09:38', 'Out for delivery'];
+    const waits: [string, string] = ['2026-12-11T13:39', 'Ready for pickup'];
+
+    it('keeps the zone the page last named, and each update its row', () => {
+      const first = read('+00:00', left, out);
+      const later = onClock(read('+01:00', left, out, waits), scans(first));
+      expect(later.updates.map((entry) => entry.id).slice(0, 2)).toEqual(first.updates.map((entry) => entry.id));
+      expect(later.updates.map((entry) => [entry.at, entry.occurred_at])).toEqual([
+        ['2026-12-10T11:31:00+00:00', '2026-12-10T11:31:00.000Z'],
+        ['2026-12-11T09:38:00+00:00', '2026-12-11T09:38:00.000Z'],
+        ['2026-12-11T13:39:00+00:00', '2026-12-11T13:39:00.000Z'],
+      ]);
+      const next = onClock(read('+01:00', left, out, waits), scans(later));
+      expect(next.updates).toEqual(later.updates);
+    });
+
+    it('moves the rows read without a zone to the right hour once the page names it, and they stay the same rows', () => {
+      const first = read('+01:00', left, out);
+      const later = onClock(read('+00:00', left, out, waits), scans(first));
+      expect(later.updates.map((entry) => entry.id).slice(0, 2)).toEqual(first.updates.map((entry) => entry.id));
+      expect(later.updates[0]!.occurred_at).toBe('2026-12-10T11:31:00.000Z');
+      for (const offset of ['+00:00', '+01:00']) {
+        expect(onClock(read(offset, left, out, waits), scans(later)).updates).toEqual(later.updates);
+      }
+    });
+
+    it('keeps when Peek first had the updates beside a parcel the server follows', () => {
+      const kept = keptShopUpdates(read('+00:00', left, out), null).map((entry) => ({ ...entry, seen_at: '2026-12-11T10:00:00.000Z' }));
+      const later = keptShopUpdates(onClock(read('+01:00', left, out, waits), { shop_updates: kept }), kept);
+      expect(later.map((entry) => entry.seen_at)).toEqual(['2026-12-11T10:00:00.000Z', '2026-12-11T10:00:00.000Z', now.toISOString()]);
+    });
+
+    it('leaves two updates in the same words an hour apart two', () => {
+      const first = read('+00:00', left, again);
+      expect(new Set(first.updates.map((entry) => entry.id)).size).toBe(2);
+      expect(onClock(read('+01:00', left, again), scans(first)).updates).toEqual(first.updates);
+      const unnamed = read('+01:00', left, again);
+      const named = onClock(read('+00:00', left, again), scans(unnamed));
+      expect(named.updates.map((entry) => entry.id)).toEqual(unnamed.updates.map((entry) => entry.id));
+      expect(named.updates.map((entry) => entry.occurred_at)).toEqual(['2026-12-10T11:31:00.000Z', '2026-12-10T12:31:00.000Z']);
+      const partly = onClock(read('+00:00', left, again), scans(read('+01:00', again)));
+      expect(new Set(partly.updates.map((entry) => entry.id)).size).toBe(2);
+    });
+
+    it('takes a page that writes its hours in the zone it names now at its word', () => {
+      const first = read('+00:00', left, again);
+      const madrid = read('+01:00', ['2026-12-10T12:31', 'Left the facility'], ['2026-12-10T13:31', 'Left the facility']);
+      expect(onClock(madrid, scans(first)).updates).toEqual(madrid.updates);
+      expect(madrid.updates.map((entry) => entry.id)).toEqual(first.updates.map((entry) => entry.id));
+    });
+
+    it('leaves a parcel read in one zone alone, and one read for the first time', () => {
+      const reading = read('+01:00', left, out);
+      expect(onClock(reading, scans(read('+01:00', left)))).toEqual(reading);
+      expect(onClock(reading, {})).toBe(reading);
+      const other = read('+01:00', ['2026-12-10T11:32', 'Left the facility']);
+      expect(onClock(other, scans(read('+00:00', left)))).toEqual(other);
+    });
   });
 });
 

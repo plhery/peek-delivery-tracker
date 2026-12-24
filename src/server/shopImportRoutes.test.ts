@@ -246,6 +246,15 @@ describe('Import from shops', () => {
       expect(written.updates).toBeNull();
     });
 
+    it('writes an update again on its own row when the page no longer names the zone of its hours', async () => {
+      const scan = { provider_event_id: 'shop:amazon:first', description: 'Out for delivery', stage: 'out_for_delivery',
+        occurred_at: '2026-12-11T18:00:00Z', time: '2026-12-11T18:00:00+00:00' };
+      stored({ tracking_number: LOGISTICS, carrier: 'amazon-logistics', shop_site: 'amazon.fr', tracking_events: [scan] });
+      const apply = vi.spyOn(SupabaseServiceClient.prototype, 'applyShopReading').mockResolvedValue(true);
+      expect((await post(reading)).status).toBe(200);
+      expect(apply.mock.calls[0]![3].events).toEqual([expect.objectContaining({ provider_event_id: 'shop:amazon:first', occurred_at: '2026-12-11T18:00:00.000Z' })]);
+    });
+
     it('adds the places of the updates to a parcel Peek follows from Amazon\'s link, and leaves its summary to the link', async () => {
       stored({ tracking_number: 'AMZORDERTEST1', carrier: 'amazon-order', shop_site: 'amazon.fr',
         shop_updates: [{ id: 'kept', seen_at: '2026-12-11T09:00:00.000Z' }] });

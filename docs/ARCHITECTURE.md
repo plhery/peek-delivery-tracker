@@ -1182,7 +1182,10 @@ Key server modules:
     at a pickup point as a delivery ("Delivered to Amazon Locker"): it reads as ready for
     pickup where the page says the parcel waits, where the words name a pickup network or
     point, and where a check had it waiting afterwards. A page that says it was collected
-    ends it, whatever its newest update names.
+    ends it, whatever its newest update names. A Track page names the time zone of its hours
+    on some reads alone, and the reader takes the site's where it names none: the parcel keeps
+    the zone its page last named, so an update read again is the same row at the same hour
+    (`onNamedClock`, [readings.ts](../src/server/shopImport/readings.ts)).
   - A parcel's return is kept apart from its scans too (`packages.shop_return`: when each step
     was first read, in the shop's words), whoever follows the parcel, so it notifies nothing.
     It is served as `shop.returned` and as rows after the others: the parcel says "Return in

@@ -35,6 +35,8 @@ export interface ShopRules {
 export interface ShopSite {
   site: string;
   hosts: string[];
+  /** The zone the reader takes a page's hours in where the page names none. */
+  timeZone?: string;
   enabled: boolean;
   reason?: string;
 }

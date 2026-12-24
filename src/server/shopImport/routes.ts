@@ -8,7 +8,7 @@ import { appBuild, appPlatform, type NativePlatform } from '../nativeVerificatio
 import { logOperationalEvent } from '../observability';
 import { isRecord, type JsonObject } from '../types';
 import type { ShopImportWho } from './access';
-import { keptShopUpdates, nextShopReturn, readShopReading, readShopReturn, shopEventRows } from './readings';
+import { keptShopUpdates, nextShopReturn, onNamedClock, readShopReading, readShopReturn, shopEventRows, storedShopUpdates } from './readings';
 import { SHOP_RULES_SCHEMA, servedShopRules, shopRulesTag, shopSiteEnabled, siteShop, type ShopRules } from './rules';
 import { shopFollow, type ShopFollow } from './served';
 import type { ShopImportSettings } from './settings';
@@ -162,7 +162,8 @@ export function checkedShopReading(request: Request, parcel: JsonObject | null, 
         if (outcome === 'stored' && step) recordShopImportReturn(rules.shop, site, step.change, who);
       } };
   }
-  const reading = wellFormed(() => readShopReading(body, rules, site));
+  const reading = onNamedClock(wellFormed(() => readShopReading(body, rules, site)), storedShopUpdates(parcel), rules.shop,
+    rules.sites.find((entry) => entry.site === site)?.timeZone);
   // Only a parcel the server follows from a share link takes a number, checked at once where it is new to the parcel.
   const number = follow === 'server' ? reading.number : null;
   const listed = isRecord(parcel.carrier_data) ? parcel.carrier_data.delivery_tracking_number : null;

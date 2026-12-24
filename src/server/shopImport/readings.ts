@@ -233,6 +233,82 @@ export function readShopReading(body: JsonObject, rules: ShopRules, site: string
   };
 }
 
+/** An update as the parcel holds it from an earlier reading. */
+interface StoredShopUpdate {
+  id: string;
+  text: string;
+  at: string;
+}
+
+/** The updates earlier readings gave the parcel: its scans where only the phone follows it, those beside its rows else. */
+export function storedShopUpdates(parcel: JsonObject): StoredShopUpdate[] {
+  const list = (value: unknown) => Array.isArray(value) ? value.filter(isRecord) : [];
+  return [
+    ...list(parcel.tracking_events).map((row) => ({ id: row.provider_event_id, text: row.description, at: row.time })),
+    ...list(parcel.shop_updates).map((row) => ({ id: row.id, text: row.text, at: row.at })),
+  ].filter((row): row is StoredShopUpdate => typeof row.id === 'string' && row.id.startsWith('shop:') && typeof row.text === 'string'
+    && typeof row.at === 'string' && DATE_TIME.test(row.at) && Number.isFinite(Date.parse(row.at)));
+}
+
+const MINUTE_MS = 60_000;
+
+/** The minutes a date and time is written ahead of UTC. */
+function writtenOffset(at: string): number {
+  const offset = /([+-])(\d{2}):(\d{2})$/.exec(at);
+  return offset ? (offset[1] === '-' ? -1 : 1) * (Number(offset[2]) * 60 + Number(offset[3])) : 0;
+}
+
+/** The minutes `zone` was ahead of UTC at that instant. */
+function zoneOffset(zone: string, at: number): number {
+  const name = new Intl.DateTimeFormat('en-US', { timeZone: zone, timeZoneName: 'longOffset' }).formatToParts(at)
+    .find((part) => part.type === 'timeZoneName')?.value ?? '';
+  return writtenOffset(name);
+}
+
+/** The same wall clock `minutes` further ahead of UTC. */
+function aheadBy(at: string, minutes: number): string {
+  const offset = writtenOffset(at) + minutes;
+  const two = (value: number) => String(value).padStart(2, '0');
+  return `${at.replace(/(?:Z|[+-]\d{2}:\d{2})$/, '')}${offset < 0 ? '-' : '+'}${two(Math.floor(Math.abs(offset) / 60))}:${two(Math.abs(offset) % 60)}`;
+}
+
+/**
+ * The reading with its updates on the clock the parcel's page last named, under the ids they are stored with. A Track
+ * page names the zone of its hours on some reads and not on others (one of amazon.es for a parcel that goes to
+ * Portugal), and the reader takes the site's own (`siteZone`) where it names none: the whole history then stands an
+ * hour off, as if each update were new. An offset the site's zone doesn't have is one the page named. Where more of the
+ * reading's updates have a stored one's words and wall clock than its words and instant, one of them named and the
+ * other not, they are the same updates: those read without a zone take the other's, whichever was read first. Two
+ * updates of one reading are never taken for one.
+ */
+export function onNamedClock(reading: ShopReading, stored: readonly StoredShopUpdate[], shop: string, siteZone: string | undefined): ShopReading {
+  if (!siteZone || !stored.length || !reading.updates.length) return reading;
+  const named = (at: string) => writtenOffset(at) !== zoneOffset(siteZone, Date.parse(at));
+  const step = (update: { text: string }, when: string | number) => `${when} ${update.text.toLocaleLowerCase('en-US')}`;
+  const instant = (update: { text: string; at: string }) => step(update, Math.floor(Date.parse(update.at) / MINUTE_MS));
+  const wall = (update: { text: string; at: string }) => step(update, update.at.slice(0, 16));
+  const namedNow = reading.updates.some((update) => named(update.at));
+  const otherwise = stored.filter((update) => named(update.at) !== namedNow);
+  const byWall = new Map(otherwise.map((update) => [wall(update), update]));
+  const instants = new Set(otherwise.map(instant));
+  const same = reading.updates.filter((update) => byWall.has(wall(update)));
+  const shifts = new Set(same.map((update) => writtenOffset(byWall.get(wall(update))!.at) - writtenOffset(update.at)));
+  const moved = shifts.size === 1 && same.length > reading.updates.filter((update) => instants.has(instant(update))).length;
+  const [shift] = shifts;
+  const updates = moved && !namedNow ? reading.updates.map((update) => {
+    const at = aheadBy(update.at, shift!);
+    const occurredAt = new Date(Date.parse(at)).toISOString();
+    return { ...update, at, occurred_at: occurredAt, id: updateId(shop, reading.site, occurredAt, update.text) };
+  }) : reading.updates;
+  // The stored update each one is, by its instant on the same clock; where the page names its zone only now, by its wall
+  // clock, and that row moves to the right hour.
+  const alike = new Map(stored.filter((update) => named(update.at) === (namedNow || moved)).map((update) => [instant(update), update.id]));
+  const any = new Map(stored.map((update) => [instant(update), update.id]));
+  const kept = updates.map((update) => ({ ...update, id: alike.get(instant(update))
+    ?? (moved && namedNow ? byWall.get(wall(update))?.id : undefined) ?? any.get(instant(update)) ?? update.id }));
+  return { ...reading, updates: new Set(kept.map((update) => update.id)).size === kept.length ? kept : updates };
+}
+
 /** The rows a reading writes on a parcel only the phone follows, as tracking_events stores them. */
 export function shopEventRows(reading: ShopReading): JsonObject[] {
   return reading.updates.map((update) => ({

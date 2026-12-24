@@ -251,6 +251,20 @@ describe('an order confirmation or an offer', () => {
     for (const [name, text] of Object.entries(ORDER_EMAILS)) expect(read(text), name).toEqual([]);
   });
 
+  it('reads no part of an order number as a parcel\'s, in words or in a link, though a carrier\'s shape claims it', () => {
+    // La Poste's shape claims 870 and eleven digits for certain; Amazon's digital orders start D01-, its others with three digits.
+    for (const order of ['D01-8701234-1234567', '402-8701234-1234567']) for (const text of [
+      `Commande n° ${order}`, `Votre commande ${order} est prête`, order, `Numéro de suivi : ${order}`,
+      `https://www.amazon.fr/gp/css/order?orderID=${order}`,
+      `https://www.amazon.fr/gp/r.html?U=https%3A%2F%2Fwww.amazon.fr%2Forder%3ForderID%3D${order}&H=A`,
+      `https://www.amazon.fr/gp/r.html?U=https%253A%252F%252Fwww.amazon.fr%252Forder%253ForderID%253D${order}&H=A`,
+    ]) {
+      expect(read(text), text).toEqual([]);
+      expect(read(`${text}\nColis ${UPS}`), text).toEqual([`${UPS} ups`]);
+    }
+    expect(read('Votre colis 8701234-1234567 est en route')).toEqual(['87012341234567 la-poste']);
+  });
+
   it('still adds the tracking number an order email names', () => {
     expect(read(`${ORDER_EMAILS.commande}\nNuméro de suivi : ${UPS}`)).toEqual([`${UPS} ups`]);
   });

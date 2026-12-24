@@ -436,6 +436,25 @@ const EVERY_ORDER_NUMBER = ORDER_NUMBERS.map(({ pattern }) => new RegExp(pattern
 /** A line without its order numbers, so that no part of one is read as a tracking number. */
 const withoutOrders = (line: string) => EVERY_ORDER_NUMBER.reduce((rest, order) => rest.replace(order, ' '), line);
 
+/** A percent escape however often its link was encoded again inside another one: "%3D", "%253D". */
+const NESTED_ESCAPE = /%(?:25)*[0-9A-F]{2}/gi;
+/**
+ * Whether a number read out of a text or a link is only a part of a shop's order number there: a carrier's shape claims
+ * the 14 digits of some of Amazon's "402-0000000-0000000" and "D01-0000000-0000000" for certain.
+ */
+function partOfOrder(text: string, number: string): boolean {
+  const part = normalizeTrackingNumber(number), plain = text.replace(NESTED_ESCAPE, ' ');
+  return EVERY_ORDER_NUMBER.some((order) => (plain.match(order) ?? []).some((written) => {
+    const whole = normalizeTrackingNumber(written);
+    return whole.length > part.length && whole.includes(part);
+  }));
+}
+/** What the parser reads in a text or a link, a part of a shop's order number set aside for what else it names. */
+function parseBesideOrders(text: string): TrackingInputMatch {
+  const parsed = parseTrackingInput(text), number = parsed.trackingNumber;
+  return number && text.includes(number) && partOfOrder(text, number) ? parseBesideOrders(text.split(number).join('')) : parsed;
+}
+
 /**
  * The most distinct links and candidates one text is read for, the first ones in the order written. An email names a
  * few dozen links, and 16 KB of dense prose about seven hundred words; a paste of thousands would hold the server's
@@ -484,7 +503,7 @@ export function numbersInText(text: string): NumberInText[] {
     for (const link of line.match(LINK) ?? []) {
       if (links.has(link) || links.size >= MOST_LINKS_READ) continue;
       links.add(link);
-      const match = parseTrackingInput(link);
+      const match = parseBesideOrders(link);
       if (!match.trackingNumber) continue;
       if (match.source === 'link' || (standsInLink(link, match.trackingNumber) && !HOST_NAME.test(match.trackingNumber))) keep(match);
     }
@@ -497,7 +516,7 @@ export function numbersInText(text: string): NumberInText[] {
         const ordered = followsOrderLabel(prose, hit.index);
         if (!ordered && followsOtherLabel(prose, hit.index)) continue;
         const detected = detection(candidate);
-        if (detected?.confidence !== 'high' || (ordered && !checkDigitProves(candidate, detected))) continue;
+        if (detected?.confidence !== 'high' || (ordered && !checkDigitProves(candidate, detected)) || partOfOrder(prose, candidate)) continue;
         const index = hit.index, end = index + hit[0].length;
         // A shape inside another certain one is the same number read twice.
         if (!candidates.some((other) => index < other.end && end > other.index)) candidates.push({ index, end, text: candidate, detection: detected });
@@ -897,7 +916,8 @@ const NOTHING = parseTrackingInput('');
  * the whole text stays its last resort.
  */
 function parse(text: string): TrackingInputMatch {
-  const parsed = parseTrackingInput(text);
+  const first = parseTrackingInput(text);
+  const parsed = first.source === 'link' ? parseBesideOrders(text) : first;
   if (parsed.source !== 'text' || !orderShop(text)) return parsed;
   const prose = withoutOrders(text);
   const recognized = recognizedNumberInText(prose);

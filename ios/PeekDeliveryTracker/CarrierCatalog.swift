@@ -1447,11 +1447,20 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         )
     }
 
+    /// What the parser reads in a text or a link, a part of a shop's order number set aside for what else it names
+    /// (`parseBesideOrders` in src/peek/lookup/reading.ts).
+    private func parseBesideOrderParts(_ text: String) -> TrackingInputMatch {
+        let parsed = parse(text), number = parsed.trackingNumber
+        guard !number.isEmpty, text.contains(number), Self.isPartOfOrder(number, in: text) else { return parsed }
+        return parseBesideOrderParts(text.replacingOccurrences(of: number, with: ""))
+    }
+
     /// The number the parser reads out of a text, as the front door has it (`parse` in src/peek/lookup/reading.ts). The
     /// parser knows no shop's order number, and its labels would take "PO-000" from "Parcel PO-000 12345678901234567", so
     /// its rules for prose run again on the text without its order numbers, and the whole text stays its last resort.
     private func parsedBesideOrders(_ raw: String) -> TrackingInputMatch {
-        let parsed = parse(raw)
+        let first = parse(raw)
+        let parsed = first.source == .link ? parseBesideOrderParts(raw) : first
         guard parsed.source == .text, Self.orderShop(in: raw) != nil else { return parsed }
         let prose = Self.withoutOrders(raw)
         var setAside = Set<String>()
@@ -1490,7 +1499,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         }
         for line in raw.components(separatedBy: "\n") {
             for link in Self.matches(in: line, pattern: Self.linkPattern, caseInsensitive: true) {
-                let match = parse(link)
+                let match = parseBesideOrderParts(link)
                 guard !match.trackingNumber.isEmpty else { continue }
                 if match.source == .link || (Self.standsInLink(link, match.trackingNumber) && !Self.isHostName(match.trackingNumber)) {
                     keep(match)
@@ -1505,7 +1514,8 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
                     guard Self.matches(number, pattern: "[0-9]") else { continue }
                     let ordered = Self.followsOrderLabel(prose, at: hit.range.location)
                     guard ordered || !Self.followsOtherLabel(prose, at: hit.range.location),
-                          detect(number).confidence == .high, !ordered || checkDigitProves(number) else { continue }
+                          detect(number).confidence == .high, !ordered || checkDigitProves(number),
+                          !Self.isPartOfOrder(number, in: prose) else { continue }
                     // A shape inside another certain one is the same number read twice.
                     let overlaps = candidates.contains {
                         hit.range.location < NSMaxRange($0.range) && NSMaxRange(hit.range) > $0.range.location
@@ -3883,6 +3893,22 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// The text without its order numbers, so that no part of one is read as a tracking number.
     private static func withoutOrders(_ text: String) -> String {
         orderNumbers.reduce(text) { rest, order in blanking(order.pattern, in: rest, caseInsensitive: true) }
+    }
+
+    /// A percent escape however often its link was encoded again inside another one: "%3D", "%253D".
+    private static let nestedEscapePattern = "%(?:25)*[0-9A-F]{2}"
+
+    /// Whether a number read out of a text or a link is only a part of a shop's order number there (`partOfOrder` in
+    /// src/peek/lookup/reading.ts): a carrier's shape claims the 14 digits of some of Amazon's "402-0000000-0000000" and
+    /// "D01-0000000-0000000" for certain.
+    private static func isPartOfOrder(_ number: String, in text: String) -> Bool {
+        let part = normalize(number), plain = blanking(nestedEscapePattern, in: text, caseInsensitive: true)
+        return orderNumbers.contains { order in
+            matches(in: plain, pattern: order.pattern, caseInsensitive: true).contains { written in
+                let whole = normalize(written)
+                return whole.count > part.count && whole.contains(part)
+            }
+        }
     }
 
     /// The text with a space for each match of the pattern.

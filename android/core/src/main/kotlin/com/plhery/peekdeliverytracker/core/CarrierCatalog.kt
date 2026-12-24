@@ -786,12 +786,24 @@ class CarrierCatalog private constructor(
     }
 
     /**
+     * What the parser reads in a text or a link, a part of a shop's order number set aside for what else it names
+     * (`parseBesideOrders` in src/peek/lookup/reading.ts).
+     */
+    private fun parseBesideOrderParts(text: String): TrackingInputMatch {
+        val parsed = parse(text)
+        val number = parsed.trackingNumber
+        if (number.isEmpty() || number !in text || !isPartOfOrder(number, text)) return parsed
+        return parseBesideOrderParts(text.replace(number, ""))
+    }
+
+    /**
      * The number the parser reads out of a text, as the front door has it (`parse` in src/peek/lookup/reading.ts). The
      * parser knows no shop's order number, and its labels would take "PO-000" from "Parcel PO-000 12345678901234567", so
      * its rules for prose run again on the text without its order numbers, and the whole text stays its last resort.
      */
     private fun parsedBesideOrders(raw: String): TrackingInputMatch {
-        val parsed = parse(raw)
+        val first = parse(raw)
+        val parsed = if (first.source == TrackingInputMatch.Source.Link) parseBesideOrderParts(raw) else first
         if (parsed.source != TrackingInputMatch.Source.Text || orderShop(raw) == null) return parsed
         val prose = withoutOrders(raw)
         recognizedNumber(prose, setAside = mutableSetOf())?.let { return makeMatch(it, TrackingInputMatch.Source.Text) }
@@ -831,7 +843,7 @@ class CarrierCatalog private constructor(
         }
         for (line in raw.split("\n")) {
             for (link in matchesIn(line, linkPattern, caseInsensitive = true)) {
-                val match = parse(link)
+                val match = parseBesideOrderParts(link)
                 val stands = match.source == TrackingInputMatch.Source.Link ||
                     (standsInLink(link, match.trackingNumber) && !hostName.matches(match.trackingNumber))
                 if (match.trackingNumber.isNotEmpty() && stands) keep(match)
@@ -846,6 +858,7 @@ class CarrierCatalog private constructor(
                     val ordered = followsOrderLabel(prose, hit.start)
                     if (!ordered && followsOtherLabel(prose, hit.start)) continue
                     if (detect(number).confidence != CarrierMatch.Confidence.High || (ordered && !checkDigitProves(number))) continue
+                    if (isPartOfOrder(number, prose)) continue
                     // A shape inside another certain one is the same number read twice.
                     val overlaps = candidates.any { hit.start < it.end && hit.end > it.start }
                     if (!overlaps) candidates += Candidate(hit.start, hit.end, number)
@@ -3258,6 +3271,25 @@ class CarrierCatalog private constructor(
         /** The text without its order numbers, so that no part of one is read as a tracking number. */
         private fun withoutOrders(text: String): String =
             orderNumbers.fold(text) { rest, order -> blanking(order.pattern, rest, caseInsensitive = true) }
+
+        /** A percent escape however often its link was encoded again inside another one: "%3D", "%253D". */
+        private const val nestedEscape = "%(?:25)*[0-9A-F]{2}"
+
+        /**
+         * Whether a number read out of a text or a link is only a part of a shop's order number there (`partOfOrder` in
+         * src/peek/lookup/reading.ts): a carrier's shape claims the 14 digits of some of Amazon's "402-0000000-0000000"
+         * and "D01-0000000-0000000" for certain.
+         */
+        private fun isPartOfOrder(number: String, text: String): Boolean {
+            val part = normalize(number)
+            val plain = blanking(nestedEscape, text, caseInsensitive = true)
+            return orderNumbers.any { order ->
+                matchesIn(plain, order.pattern, caseInsensitive = true).any { written ->
+                    val whole = normalize(written)
+                    whole.length > part.length && part in whole
+                }
+            }
+        }
 
         /** The text with a space for each match of the pattern. */
         private fun blanking(pattern: String, text: String, caseInsensitive: Boolean = false): String =

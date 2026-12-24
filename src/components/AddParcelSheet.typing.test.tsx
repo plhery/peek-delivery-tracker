@@ -30,6 +30,17 @@ describe('Add parcel feedback while typing', () => {
     expect(screen.queryByText(notFound)).not.toBeInTheDocument();
   });
 
+  it('says so in a line that stood there, empty, since the sheet opened', () => {
+    const tracking = renderSheet();
+    const notices = document.querySelector('.add-parcel-notices')!;
+    expect(notices).toHaveAttribute('role', 'status');
+    expect(notices).toBeEmptyDOMElement();
+    fireEvent.paste(tracking);
+    fireEvent.change(tracking, { target: { value: 'Thanks for your order!' } });
+    expect(notices).toBeInTheDocument();
+    expect(notices).toHaveTextContent(notFound);
+  });
+
   it('keeps phone digits with the parcel they were entered for', () => {
     const tracking = renderSheet();
     fireEvent.change(tracking, { target: { value: 'JMX674829503162' } });

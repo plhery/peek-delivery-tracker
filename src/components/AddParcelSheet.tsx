@@ -780,12 +780,13 @@ export function AddParcelSheet({
                   required={!keepingOrder}
                 />
               </div>
-              {pasteError && <p className="sheet__error" id="add-parcel-paste-error" role="status">{pasteError}</p>}
-              {trackingNotFound && (
-                <div className="add-parcel-notice">
-                  <p role="status">{t('add.notFound')}</p>
-                </div>
-              )}
+              {/* Here from the start, empty: a screen reader reads out what changes in it, and may not one that arrives with its words. */}
+              <div className="add-parcel-notices" role="status">
+                {pasteError && <p className="sheet__error" id="add-parcel-paste-error">{pasteError}</p>}
+                {trackingNotFound && <div className="add-parcel-notice"><p>{t('add.notFound')}</p></div>}
+                {pickupNotice && <div className="add-parcel-notice"><p><strong>{t('add.pickupCode.title')}</strong><br />{t('add.pickupCode.body')}</p></div>}
+                {placeholderNotice && <div className="add-parcel-notice"><p>{t('tracking.failure.placeholderNumber')}</p></div>}
+              </div>
               {several.length > 0 && <SeveralNumbers numbers={several} standing={standing} leftOut={leftOut} disabled={saving}
                 carrierGiven={(number) => givenAlone.get(number)?.carrier}
                 onChange={(number, checked) => {
@@ -798,16 +799,6 @@ export function AddParcelSheet({
                 }} />}
               {several.length > 0 && <p className="sr-only" role="status">{heldText === trackingInputValue && !pickedNumbers.length ? t('add.several.held') : ''}</p>}
               {!trackingNumber && !together && <ShopLinkNotice reading={shopLink.reading} signedIn={Boolean(apiAuth)} />}
-              {pickupNotice && (
-                <div className="add-parcel-notice">
-                  <p role="status"><strong>{t('add.pickupCode.title')}</strong><br />{t('add.pickupCode.body')}</p>
-                </div>
-              )}
-              {placeholderNotice && (
-                <div className="add-parcel-notice">
-                  <p role="status">{t('tracking.failure.placeholderNumber')}</p>
-                </div>
-              )}
               {parsedTracking.source !== 'number' && trackingNumber && !alone && (
                 <FoundNumber className="sheet__carrier-hint" number={formatTrackingNumber(trackingNumber, resolvedCarrier)}
                   source={parsedTracking.source === 'link' ? 'link' : 'text'} />

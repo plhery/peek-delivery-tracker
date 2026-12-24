@@ -27,6 +27,13 @@ const holdMotion = (page: Page, selector: string) => page.addInitScript((held) =
   };
 }, selector);
 
+// The same for a movement the stylesheet starts, which only its own event tells of.
+const holdTransitions = (page: Page, selector: string) => page.addInitScript((held) => {
+  document.addEventListener('transitionrun', ({ target }) => {
+    if (target instanceof Element && target.matches(held)) target.getAnimations().forEach((animation) => animation.pause());
+  });
+}, selector);
+
 async function rises(page: Page, sheet: Locator) {
   const height = page.viewportSize()!.height;
   await expect(sheet).toBeAttached();
@@ -72,6 +79,7 @@ test('sheets rise from the bottom edge on phones and leave the same way', async 
 
 test('a stamp’s bubble grows out of it, and a friend’s page out of their card', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('sdt.web.experience.v1', 'demo'));
+  await holdTransitions(page, '.passport-bubble:popover-open');
   await page.goto('/');
   const navigation = page.locator('.app__navigation');
 
@@ -95,7 +103,7 @@ test('a stamp’s bubble grows out of it, and a friend’s page out of their car
   expect(from.growing).toBe(true);
   expect(Math.abs(from.x - (seal.x + seal.width / 2))).toBeLessThan(2);
   expect(Math.abs(from.y - (seal.y + seal.height / 2))).toBeLessThan(2);
-  await bubble.evaluate((element) => Promise.all(element.getAnimations().map((animation) => animation.finished)));
+  await settle(bubble);
   const rest = (await bubble.boundingBox())!;
   expect(rest.x).toBeGreaterThanOrEqual(11);
   expect(rest.x + rest.width).toBeLessThanOrEqual(page.viewportSize()!.width - 11);

@@ -78,6 +78,9 @@ struct ParcelListView: View {
             // first parcel is in, once the sheet that added it has closed: the list is then seen receiving it.
             let shows = now.guest && (now.empty || (now.adding && showsFirstOpen))
             guard shows != showsFirstOpen else { return }
+            // Add, which its field opens, is the deliveries': they stand under it whichever tab the reader left, or the
+            // window came back on. A tab that isn't in front can't open it.
+            if shows { selection = 0 }
             if before == now { showsFirstOpen = shows } else { withAnimation(reduceMotion ? nil : .smooth(duration: 0.55)) { showsFirstOpen = shows } }
         }
         // Text shared into Peek, or a link to a number, opens Add on the deliveries, and a notification or the widget
@@ -481,7 +484,7 @@ private struct DeliveryListView: View {
         let layout = arrangement(of: delivered.arranged(store.parcels))
         // The cards that are others once the held parcels are let go: those leave without a trace, and are flown.
         let leaving = delivered.isEmpty ? [] : Set(layout.changing(into: arrangement(of: store.parcels)).keys)
-        return reviewing(holdingDelivered(prompting(tellingLeftOnDevice(screen(layout, leaving: leaving)))))
+        return reviewing(holdingDelivered(prompting(tellingLeftOnDevice(followingReader(screen(layout, leaving: leaving))))))
     }
 
     /// The account had no room for some of the parcels this iPhone followed before signing in: the list says how many
@@ -494,6 +497,23 @@ private struct DeliveryListView: View {
             toast = ListToast(text: text, leftOnDevice: true)
             AccessibilityNotification.Announcement(text).post()
         }
+    }
+
+    /// Whose deliveries they are has changed: a page open on a parcel that isn't among them goes. Kept apart from the
+    /// screen's own modifiers as `holdingDelivered` is.
+    private func followingReader(_ screen: some View) -> some View {
+        screen
+            // Signed in over the deliveries (`UnlockSheet`): a page open on this device's parcel would have none to show
+            // once the account takes it along. What Add or Settings show stays open, as signed in.
+            .onChange(of: session.user?.id) { _, user in
+                if user != nil { navigation = DeliveriesNavigation(); addedParcelID = nil; revealParcelID = nil; parcelBurstID = nil }
+            }
+            // The demo or an account left: its parcel's page would say that the parcel is gone. One a link just opened
+            // among this device's own stays.
+            .onChange(of: session.isGuest) { _, guest in
+                guard guest, let shown = navigation.shown, !store.parcels.contains(where: { $0.id == shown }) else { return }
+                navigation = DeliveriesNavigation()
+            }
     }
 
     /// What a card's menu opens over the list, kept apart from the screen's own modifiers as `holdingDelivered` is.
@@ -689,11 +709,6 @@ private struct DeliveryListView: View {
             #endif
         }
         .onDisappear { addedParcelID = nil; revealParcelID = nil; parcelBurstID = nil; flights = [] }
-        // Signed in over the deliveries (`UnlockSheet`): a page open on this device's parcel would have none to show
-        // once the account takes it along. What Add or Settings show stays open, as signed in.
-        .onChange(of: session.user?.id) { _, user in
-            if user != nil { navigation = DeliveriesNavigation(); addedParcelID = nil; revealParcelID = nil; parcelBurstID = nil }
-        }
         .onChange(of: scenePhase) { _, phase in
             if phase != .active { addedParcelID = nil; revealParcelID = nil; parcelBurstID = nil }
             if phase == .active { accountInvitation.resume() }

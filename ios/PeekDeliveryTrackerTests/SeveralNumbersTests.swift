@@ -3,8 +3,8 @@ import SwiftUI
 import XCTest
 @testable import PeekDeliveryTracker
 
-/// Add given a text with several tracking numbers, and a number that arrives while Add is open for an order. Every
-/// number here is fictional.
+/// Add given a text with several tracking numbers, a number that arrives while Add is open for an order, and Add opened
+/// from the first screen. Every number here is fictional.
 @MainActor final class SeveralNumbersTests: XCTestCase {
     private static let ups = "1ZDEMO202600000001"
     private static let post = "LF123436785DE"
@@ -380,6 +380,67 @@ import XCTest
             sharing.draft = SharedParcelDraft(trackingInput: text)
             NotificationCenter.default.post(name: .didSaveSharedParcelDraft, object: nil)
         }
+    }
+
+    // MARK: - From the first screen
+
+    /// Its field opens Add, whichever tab the demo was left from, or the window came back on for a guest.
+    func testTheFirstScreensFieldOpensAddFromAnyTab() async throws {
+        for tab in 0...2 {
+            for demo in [true, false] {
+                let opened = account()
+                try serve(opened)
+                if demo { opened.session.enterDemo() } else { opened.session.showWelcome() }
+                try await showTabs(opened, on: tab)
+                if demo { opened.session.showWelcome() }
+                let field = localizer.text("add.tracking")
+                try await press { self.onScreen { $0 == field } }
+                try await wait("Add didn't open on tab \(tab), \(demo ? "after the demo" : "on a launch")") { self.element("Close") != nil }
+                window.rootViewController?.dismiss(animated: false)
+                window.rootViewController = nil
+            }
+        }
+    }
+
+    /// The first parcel added shows on the list, not under a page of the demo's that has no parcel left.
+    func testTheDemosOpenParcelClosesWithTheDemo() async throws {
+        let opened = account()
+        try serve(opened)
+        opened.session.enterDemo()
+        try await showTabs(opened, on: 0)
+        let names = opened.store.parcels.compactMap(\.label.nonEmpty)
+        try await press { self.onScreen { card in names.contains { card.contains($0) } } }
+        try await wait("The parcel's page didn't open") { self.pagesDeep == 2 }
+        opened.session.showWelcome()
+        try await wait("The demo's parcel is still open") { self.pagesDeep == 1 }
+    }
+
+    private struct Tabs: View {
+        @State var tab: Int
+
+        var body: some View { ParcelListView(selection: $tab) }
+    }
+
+    private func showTabs(_ opened: Opened, on tab: Int) async throws {
+        window.rootViewController = UIHostingController(rootView: Tabs(tab: tab)
+            .environmentObject(opened.session).environmentObject(opened.store).environmentObject(localizer)
+            .environmentObject(FriendInvitationStore(defaults: defaults)).environmentObject(FriendsActivityStore())
+            .environmentObject(ParcelLinkStore(defaults: defaults, configuration: ParcelOrderTestURLProtocol.configuration)))
+        try await Task.sleep(for: .milliseconds(400))
+    }
+
+    /// Under any sheet, as `element` looks only in the one open.
+    private func onScreen(where matches: (String) -> Bool) -> NSObject? {
+        guard let view = window.rootViewController?.view else { return nil }
+        return accessibilityElements(view).first { $0.accessibilityLabel.map(matches) == true }
+    }
+
+    /// How many pages the deepest stack on screen holds, its first included.
+    private var pagesDeep: Int {
+        func deepest(_ controller: UIViewController) -> Int {
+            max((controller as? UINavigationController)?.viewControllers.count ?? 0, controller.children.map(deepest).max() ?? 0)
+        }
+        return window.rootViewController.map(deepest) ?? 0
     }
 
     // MARK: - Add over a stubbed service

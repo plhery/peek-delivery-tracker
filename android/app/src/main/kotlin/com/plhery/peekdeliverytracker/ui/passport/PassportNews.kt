@@ -63,6 +63,7 @@ import com.plhery.peekdeliverytracker.ui.theme.IosTextStyle
 import com.plhery.peekdeliverytracker.ui.theme.PeekTheme
 import com.plhery.peekdeliverytracker.ui.theme.PressStyle
 import com.plhery.peekdeliverytracker.ui.theme.button
+import com.plhery.peekdeliverytracker.ui.theme.oneLine
 import com.plhery.peekdeliverytracker.ui.theme.sfLines
 import java.time.Instant
 import java.time.ZoneId
@@ -280,7 +281,7 @@ internal fun NewStampLine(parcelId: UUID, ground: Color, modifier: Modifier = Mo
             ) {
                 Text(heading, color = colors.ink, style = type.style(IosTextStyle.Footnote, FontWeight.SemiBold).sfLines())
                 Text(
-                    names.joinToString(" · "), color = colors.secondaryText, style = type.caption.sfLines(), maxLines = 1,
+                    names.joinToString(" · "), color = colors.secondaryText, style = type.caption.sfLines().oneLine(), maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
             }

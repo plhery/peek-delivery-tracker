@@ -141,6 +141,7 @@ import com.plhery.peekdeliverytracker.ui.theme.PressStyle
 import com.plhery.peekdeliverytracker.ui.theme.Radii
 import com.plhery.peekdeliverytracker.ui.theme.button
 import com.plhery.peekdeliverytracker.ui.theme.carrierIdentity
+import com.plhery.peekdeliverytracker.ui.theme.oneLine
 import com.plhery.peekdeliverytracker.ui.theme.rememberMapInk
 import com.plhery.peekdeliverytracker.ui.zoom.ZoomStack
 import com.plhery.peekdeliverytracker.ui.zoom.ZoomTransition
@@ -827,7 +828,7 @@ internal fun FirstOpenPing(detail: String, identity: CarrierVisualIdentity, modi
         val style = type.style(IosTextStyle.Caption, FontWeight.Medium)
         val probe = LocalFirstOpenPing.current
         Text(
-            detail, Modifier.weight(1f, fill = false), color = ink, style = style, maxLines = 1, softWrap = false,
+            detail, Modifier.weight(1f, fill = false), color = ink, style = style.oneLine(), maxLines = 1, softWrap = false,
             overflow = TextOverflow.Ellipsis, autoSize = MinimumScale(style.fontSize, PING_MINIMUM_SCALE),
             onTextLayout = { probe?.invoke(it) },
         )

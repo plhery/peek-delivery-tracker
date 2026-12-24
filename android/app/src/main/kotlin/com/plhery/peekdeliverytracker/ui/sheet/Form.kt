@@ -103,6 +103,7 @@ import com.plhery.peekdeliverytracker.ui.theme.ProvideDynamicTypeSize
 import com.plhery.peekdeliverytracker.ui.theme.button
 import com.plhery.peekdeliverytracker.ui.theme.drawMarks
 import com.plhery.peekdeliverytracker.ui.theme.materialBackdrop
+import com.plhery.peekdeliverytracker.ui.theme.oneLine
 import com.plhery.peekdeliverytracker.ui.theme.rememberMaterialBackdrop
 import com.plhery.peekdeliverytracker.ui.theme.sfLines
 import com.plhery.peekdeliverytracker.ui.theme.swiftUiShadow
@@ -189,7 +190,7 @@ internal fun FormBar(
                 title,
                 Modifier.semantics { heading() },
                 color = PeekTheme.colors.label,
-                style = PeekTheme.type.headline,
+                style = PeekTheme.type.headline.oneLine(),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -267,7 +268,7 @@ internal fun BarButton(
         ) {
             Text(
                 title, color = if (enabled) colors.label else colors.tertiaryLabel,
-                style = PeekTheme.type.style(IosTextStyle.Body, weight), maxLines = 1, overflow = TextOverflow.Ellipsis,
+                style = PeekTheme.type.style(IosTextStyle.Body, weight).oneLine(), maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
         }
     }
@@ -296,7 +297,7 @@ internal fun InlineBar(title: String, leading: (@Composable () -> Unit)?, modifi
                         Modifier.graphicsLayer { alpha = titleAlpha() }.clearAndSetSemantics {}
                     },
                     color = PeekTheme.colors.label,
-                    style = PeekTheme.type.headline,
+                    style = PeekTheme.type.headline.oneLine(),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -573,9 +574,9 @@ fun FormMenuRow(
                 onClick { open(); true }
             },
     ) {
-        Text(title, Modifier.weight(1f).padding(end = 8.dp), color = colors.label, style = type.body.sfLines(), maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(title, Modifier.weight(1f).padding(end = 8.dp), color = colors.label, style = type.body.sfLines().oneLine(), maxLines = 1, overflow = TextOverflow.Ellipsis)
         Row(Modifier.onGloballyPositioned { value = it.boundsInWindow() }, verticalAlignment = Alignment.CenterVertically) {
-            Text(current, color = colors.secondaryText, style = type.body.sfLines(), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(current, color = colors.secondaryText, style = type.body.sfLines().oneLine(), maxLines = 1, overflow = TextOverflow.Ellipsis)
             PeekSymbol(
                 "chevron.up.chevron.down",
                 Modifier.padding(start = 5.dp),

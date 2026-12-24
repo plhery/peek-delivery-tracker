@@ -144,6 +144,7 @@ import com.plhery.peekdeliverytracker.ui.theme.PeekTheme
 import com.plhery.peekdeliverytracker.ui.theme.PressStyle
 import com.plhery.peekdeliverytracker.ui.theme.TextLines
 import com.plhery.peekdeliverytracker.ui.theme.button
+import com.plhery.peekdeliverytracker.ui.theme.oneLine
 import com.plhery.peekdeliverytracker.ui.theme.sfLines
 import com.plhery.peekdeliverytracker.ui.theme.widestLine
 import kotlin.coroutines.cancellation.CancellationException
@@ -703,7 +704,7 @@ private fun Methods(
                 Image(painterResource(R.drawable.google_g), contentDescription = null, Modifier.size(20.dp))
                 val style = type.fixed(18f, FontWeight.Medium).sfLines()
                 Text(
-                    localized(if (active) "auth.googleOpening" else "auth.google"), color = colors.ink, style = style, maxLines = 1, softWrap = false,
+                    localized(if (active) "auth.googleOpening" else "auth.google"), color = colors.ink, style = style.oneLine(), maxLines = 1, softWrap = false,
                     overflow = TextOverflow.Ellipsis, autoSize = MinimumScale(style.fontSize, 0.7f),
                 )
                 if (active) ActivityIndicator(Modifier.clearAndSetSemantics {}, size = SMALL_SPINNER)
@@ -922,7 +923,7 @@ internal fun SignInTextField(
                 if (state.text.isEmpty() && placeholder.isNotEmpty()) {
                     val probe = LocalSignInPlaceholder.current
                     Text(
-                        placeholder, Modifier.clearAndSetSemantics {}, color = colors.secondaryText, style = style, maxLines = 1, softWrap = false,
+                        placeholder, Modifier.clearAndSetSemantics {}, color = colors.secondaryText, style = style.oneLine(), maxLines = 1, softWrap = false,
                         overflow = TextOverflow.Ellipsis, autoSize = MinimumScale(style.fontSize, PLACEHOLDER_SHRINK),
                         onTextLayout = { probe?.invoke(it) },
                     )
@@ -1012,7 +1013,7 @@ private fun AppleButton(active: Boolean, enabled: Boolean, onClick: () -> Unit) 
                     colorFilter = ColorFilter.tint(ink),
                 )
                 Text(
-                    localized(if (active) "auth.appleOpening" else "auth.apple"), color = ink, style = style, maxLines = 1, softWrap = false,
+                    localized(if (active) "auth.appleOpening" else "auth.apple"), color = ink, style = style.oneLine(), maxLines = 1, softWrap = false,
                     overflow = TextOverflow.Ellipsis, autoSize = MinimumScale(style.fontSize, 0.7f),
                 )
                 if (active) ActivityIndicator(Modifier.clearAndSetSemantics {}, size = SMALL_SPINNER, tint = ink)

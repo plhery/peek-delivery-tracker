@@ -78,6 +78,7 @@ import com.plhery.peekdeliverytracker.ui.theme.PeekTheme
 import com.plhery.peekdeliverytracker.ui.theme.Radii
 import com.plhery.peekdeliverytracker.ui.theme.cardGrounds
 import com.plhery.peekdeliverytracker.ui.theme.keyframeAnimator
+import com.plhery.peekdeliverytracker.ui.theme.oneLine
 import com.plhery.peekdeliverytracker.ui.theme.readableInk
 import com.plhery.peekdeliverytracker.ui.theme.sfLines
 import com.plhery.peekdeliverytracker.ui.theme.shownCarrierIdentity
@@ -399,7 +400,7 @@ private fun NextUpWords(text: String, identity: CarrierVisualIdentity, locale: j
             text.uppercase(locale),
             // CoreText tracks after each letter, Android half before it: the words end where the iPhone's end.
             modifier.offset(x = (-0.6).dp),
-            style = style,
+            style = style.oneLine(),
             overflow = TextOverflow.Ellipsis,
             maxLines = 1,
             autoSize = MinimumScale(style.fontSize, 0.7f, 0.1.sp),

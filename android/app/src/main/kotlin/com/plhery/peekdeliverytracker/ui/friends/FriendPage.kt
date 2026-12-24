@@ -96,6 +96,7 @@ import com.plhery.peekdeliverytracker.ui.theme.ProvideDynamicTypeSize
 import com.plhery.peekdeliverytracker.ui.theme.SensoryFeedback
 import com.plhery.peekdeliverytracker.ui.theme.SensoryFeedbackEffect
 import com.plhery.peekdeliverytracker.ui.theme.button
+import com.plhery.peekdeliverytracker.ui.theme.oneLine
 import com.plhery.peekdeliverytracker.ui.theme.sfLines
 import com.plhery.peekdeliverytracker.ui.zoom.pageBarItem
 import java.text.Collator
@@ -183,7 +184,7 @@ internal fun FriendPageBar(state: FriendsState, roomy: Boolean) {
                     .graphicsLayer { alpha = min(zoom.bar.trailing, 1f - zoom.bar.title) }
                     .semantics { heading() },
                 color = PeekTheme.colors.label,
-                style = PeekTheme.type.headline,
+                style = PeekTheme.type.headline.oneLine(),
                 textAlign = TextAlign.Center,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

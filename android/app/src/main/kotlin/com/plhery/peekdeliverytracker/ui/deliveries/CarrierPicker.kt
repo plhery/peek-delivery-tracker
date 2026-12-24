@@ -147,6 +147,7 @@ import com.plhery.peekdeliverytracker.ui.theme.SensoryFeedback
 import com.plhery.peekdeliverytracker.ui.theme.SensoryFeedbackEffect
 import com.plhery.peekdeliverytracker.ui.theme.button
 import com.plhery.peekdeliverytracker.ui.theme.carrierIdentity
+import com.plhery.peekdeliverytracker.ui.theme.oneLine
 import com.plhery.peekdeliverytracker.ui.theme.sfLines
 import kotlin.math.floor
 import kotlin.math.max
@@ -489,7 +490,7 @@ private fun SearchField(query: TextFieldState, prompt: String, clear: String, on
                         Box(contentAlignment = Alignment.CenterStart) {
                             if (query.text.isEmpty()) {
                                 Text(
-                                    prompt, Modifier.clearAndSetSemantics {}, color = colors.secondaryText, style = font,
+                                    prompt, Modifier.clearAndSetSemantics {}, color = colors.secondaryText, style = font.oneLine(),
                                     maxLines = 1, overflow = TextOverflow.Ellipsis,
                                 )
                             }

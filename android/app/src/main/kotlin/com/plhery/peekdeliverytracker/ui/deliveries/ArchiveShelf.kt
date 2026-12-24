@@ -69,6 +69,7 @@ import com.plhery.peekdeliverytracker.ui.theme.SensoryFeedback
 import com.plhery.peekdeliverytracker.ui.theme.SensoryFeedbackEffect
 import com.plhery.peekdeliverytracker.ui.theme.button
 import com.plhery.peekdeliverytracker.ui.theme.monospacedDigit
+import com.plhery.peekdeliverytracker.ui.theme.oneLine
 import com.plhery.peekdeliverytracker.ui.theme.sfLines
 import java.time.Instant
 import java.util.UUID
@@ -377,7 +378,7 @@ private fun ArchivedDate(date: String) {
     val type = PeekTheme.type
     Text(
         date, color = PeekTheme.colors.secondaryText,
-        style = type.style(IosTextStyle.Caption, FontWeight.SemiBold).monospacedDigit().sfLines(), maxLines = 1,
+        style = type.style(IosTextStyle.Caption, FontWeight.SemiBold).monospacedDigit().sfLines().oneLine(), maxLines = 1,
         overflow = TextOverflow.Ellipsis,
     )
 }

@@ -114,6 +114,7 @@ import com.plhery.peekdeliverytracker.ui.theme.PeekTheme
 import com.plhery.peekdeliverytracker.ui.theme.PressStyle
 import com.plhery.peekdeliverytracker.ui.theme.button
 import com.plhery.peekdeliverytracker.ui.theme.carrierIdentity
+import com.plhery.peekdeliverytracker.ui.theme.oneLine
 import com.plhery.peekdeliverytracker.ui.theme.sfLines
 import java.util.UUID
 import kotlinx.coroutines.CoroutineScope
@@ -636,7 +637,7 @@ private fun ShareSwitch(
                         value,
                         Modifier.padding(start = 10.dp),
                         color = colors.secondaryText,
-                        style = type.caption.sfLines(),
+                        style = type.caption.sfLines().oneLine(),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )

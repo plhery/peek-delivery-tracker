@@ -129,6 +129,7 @@ import com.plhery.peekdeliverytracker.ui.theme.LocalCarrierIdentities
 import com.plhery.peekdeliverytracker.ui.theme.MinimumScale
 import com.plhery.peekdeliverytracker.ui.theme.PeekTheme
 import com.plhery.peekdeliverytracker.ui.theme.button
+import com.plhery.peekdeliverytracker.ui.theme.oneLine
 import com.plhery.peekdeliverytracker.ui.theme.sfLines
 import com.plhery.peekdeliverytracker.ui.theme.shownCarrierIdentity
 import java.time.Duration
@@ -794,7 +795,7 @@ private fun CellWords(text: String, style: TextStyle) {
     val oneLine = @Composable {
         BasicText(
             text,
-            style = style,
+            style = style.oneLine(),
             overflow = TextOverflow.Ellipsis,
             maxLines = 1,
             autoSize = MinimumScale(style.fontSize, CELL_SHRINK, 0.1.sp),

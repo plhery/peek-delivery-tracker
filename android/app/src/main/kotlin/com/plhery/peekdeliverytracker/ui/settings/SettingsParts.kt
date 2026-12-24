@@ -523,7 +523,7 @@ internal fun SettingsPickerRow(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                shown, color = colors.secondaryText, style = type.caption.sfLines(),
+                shown, color = colors.secondaryText, style = type.caption.sfLines().oneLine(),
                 maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis,
             )
             PeekSymbol("chevron.up.chevron.down", font = type.caption2, tint = colors.secondaryText)

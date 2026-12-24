@@ -678,7 +678,7 @@ private fun ActionButton(swipe: ArchiveSwipe, title: String, symbol: String) {
             val style = PeekTheme.type.style(IosTextStyle.Caption2, FontWeight.SemiBold).sfLines().oneLine()
             val probe = LocalArchiveWord.current
             Text(
-                title, color = ink, style = style, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                title, color = ink, style = style.oneLine(), maxLines = 1, overflow = TextOverflow.Ellipsis,
                 autoSize = MinimumScale(style.fontSize, ACTION_MINIMUM_SCALE),
                 onTextLayout = { probe?.invoke(it) },
             )

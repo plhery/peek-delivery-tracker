@@ -79,6 +79,7 @@ import com.plhery.peekdeliverytracker.ui.theme.RubberBandOverscroll
 import com.plhery.peekdeliverytracker.ui.theme.SensoryFeedback
 import com.plhery.peekdeliverytracker.ui.theme.SensoryFeedbackEffect
 import com.plhery.peekdeliverytracker.ui.theme.keyframeAnimator
+import com.plhery.peekdeliverytracker.ui.theme.oneLine
 import com.plhery.peekdeliverytracker.ui.theme.sfLines
 import com.plhery.peekdeliverytracker.ui.theme.swiftUiShadow
 import kotlin.math.max
@@ -395,7 +396,7 @@ private fun PullLabel(text: String, color: Color, density: Density, grows: Boole
                 }
             },
     ) {
-        Text(text, color = color, style = style, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis)
+        Text(text, color = color, style = style.oneLine(), maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis)
     }
 }
 

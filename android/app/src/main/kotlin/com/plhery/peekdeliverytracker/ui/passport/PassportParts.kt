@@ -72,6 +72,7 @@ import com.plhery.peekdeliverytracker.ui.theme.LocalCarrierIdentities
 import com.plhery.peekdeliverytracker.ui.theme.PressStyle
 import com.plhery.peekdeliverytracker.ui.theme.button
 import com.plhery.peekdeliverytracker.ui.theme.monospacedDigit
+import com.plhery.peekdeliverytracker.ui.theme.oneLine
 import com.plhery.peekdeliverytracker.ui.theme.sfLines
 import java.text.NumberFormat
 import java.time.LocalDate
@@ -570,7 +571,7 @@ private fun TimeCard(
                     Text(text, modifier, color = colors.ink, style = style)
                 } else {
                     Text(
-                        text, modifier, color = colors.ink, style = style, maxLines = 1, softWrap = false,
+                        text, modifier, color = colors.ink, style = style.oneLine(), maxLines = 1, softWrap = false,
                         overflow = TextOverflow.Ellipsis,
                         autoSize = MinimumScale(style.fontSize, MINIMUM_SCALE),
                     )

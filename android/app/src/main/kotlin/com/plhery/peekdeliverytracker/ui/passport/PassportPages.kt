@@ -139,7 +139,7 @@ internal fun PassportPageLabels(name: String, labels: List<String>, dots: List<B
                         label,
                         Modifier.clearAndSetSemantics {},
                         color = if (selected) colors.ink else colors.secondaryText,
-                        style = style,
+                        style = style.oneLine(),
                         textAlign = TextAlign.Center,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,

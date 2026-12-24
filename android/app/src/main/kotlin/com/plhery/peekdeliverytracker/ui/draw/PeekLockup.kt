@@ -17,6 +17,7 @@ import com.plhery.peekdeliverytracker.ui.theme.CappedDynamicTypeSize
 import com.plhery.peekdeliverytracker.ui.theme.DynamicTypeSize
 import com.plhery.peekdeliverytracker.ui.theme.IosTextStyle
 import com.plhery.peekdeliverytracker.ui.theme.MinimumScale
+import com.plhery.peekdeliverytracker.ui.theme.oneLine
 import com.plhery.peekdeliverytracker.ui.theme.PeekTheme
 
 /**
@@ -53,7 +54,7 @@ fun PeekLockup(modifier: Modifier = Modifier) {
 @Composable
 private fun LockupLine(text: String, style: TextStyle) {
     Text(
-        text, style = style, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis,
+        text, style = style.oneLine(), maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis,
         autoSize = MinimumScale(style.fontSize, LOCKUP_MINIMUM_SCALE),
     )
 }

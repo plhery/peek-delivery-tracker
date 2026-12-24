@@ -132,6 +132,7 @@ import com.plhery.peekdeliverytracker.ui.passport.phase
 import com.plhery.peekdeliverytracker.ui.symbols.PeekSymbol
 import com.plhery.peekdeliverytracker.ui.theme.KeepMotion
 import com.plhery.peekdeliverytracker.ui.theme.Motion
+import com.plhery.peekdeliverytracker.ui.theme.oneLine
 import com.plhery.peekdeliverytracker.ui.theme.PeekTheme
 import com.plhery.peekdeliverytracker.ui.theme.SensoryFeedback
 import com.plhery.peekdeliverytracker.ui.theme.SensoryFeedbackEffect
@@ -764,7 +765,7 @@ internal fun FriendsInvitationView(
                         .background(colors.ink.copy(alpha = 0.04f), ContinuousRoundedShape(9.dp))
                         .padding(10.dp)
                         .semantics { contentDescription = linkLabel },
-                    color = colors.label, style = type.caption2.sfLines(), maxLines = 1, overflow = TextOverflow.MiddleEllipsis,
+                    color = colors.label, style = type.caption2.sfLines().oneLine(), maxLines = 1, overflow = TextOverflow.MiddleEllipsis,
                 )
             }
             ProminentButton(localized("friends.shareLink"), symbol = "square.and.arrow.up", minHeight = 44.dp, tag = FRIENDS_SHARE, enabled = !busy) {

@@ -69,6 +69,7 @@ import com.plhery.peekdeliverytracker.core.StrokeStyle
 import com.plhery.peekdeliverytracker.ui.draw.KraftPipFace
 import com.plhery.peekdeliverytracker.ui.draw.PipCanvas
 import com.plhery.peekdeliverytracker.ui.symbols.PeekSymbol
+import com.plhery.peekdeliverytracker.ui.theme.oneLine
 import com.plhery.peekdeliverytracker.ui.theme.PeekTheme
 import com.plhery.peekdeliverytracker.ui.theme.swiftUiShadow
 import kotlin.math.PI
@@ -409,7 +410,7 @@ private fun ShrinkingLine(text: String, style: TextStyle, minimum: Float) {
         val room = constraints.maxWidth
         val width = remember(text, style, room) { measurer.measure(text, style, maxLines = 1, softWrap = false).size.width }
         val scale = if (width <= room || width == 0) 1f else max(minimum, room.toFloat() / width)
-        Text(text, style = style.copy(fontSize = style.fontSize * scale), maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis)
+        Text(text, style = style.copy(fontSize = style.fontSize * scale).oneLine(), maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis)
     }
 }
 

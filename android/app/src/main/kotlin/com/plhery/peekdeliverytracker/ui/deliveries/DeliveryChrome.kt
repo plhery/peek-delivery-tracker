@@ -225,7 +225,7 @@ internal fun ListToolbar(
                 title,
                 Modifier.align(Alignment.Center).padding(start = start, end = end).then(place).fadingUnderZoom(state.zoom).semantics { heading() },
                 color = PeekTheme.colors.label,
-                style = PeekTheme.type.headline,
+                style = PeekTheme.type.headline.oneLine(),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -342,7 +342,7 @@ internal fun AccountBar(
                 title,
                 place.then(if (zoom != null) Modifier.fadingUnderZoom(zoom) else Modifier).semantics { heading() },
                 color = PeekTheme.colors.label,
-                style = PeekTheme.type.headline,
+                style = PeekTheme.type.headline.oneLine(),
                 textAlign = TextAlign.Center,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -796,7 +796,7 @@ internal fun SearchControls(state: DeliveriesState) {
                     Box(contentAlignment = Alignment.CenterStart) {
                         if (query.isEmpty()) {
                             Text(
-                                localized("view.searchPlaceholder"), Modifier.clearAndSetSemantics {}, color = colors.secondaryText, style = font,
+                                localized("view.searchPlaceholder"), Modifier.clearAndSetSemantics {}, color = colors.secondaryText, style = font.oneLine(),
                                 maxLines = 1, overflow = TextOverflow.Ellipsis,
                             )
                         }

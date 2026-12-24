@@ -176,6 +176,7 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.toSize
 import com.plhery.peekdeliverytracker.ui.tabs.LocalTabOverlay
 import com.plhery.peekdeliverytracker.ui.theme.GlassSurface
+import com.plhery.peekdeliverytracker.ui.theme.oneLine
 import kotlin.math.roundToInt
 import java.io.File
 import java.util.UUID
@@ -2189,7 +2190,7 @@ private fun NoteViewer(state: DeliveriesState, parcel: Parcel, file: PackageFile
                 PeekSymbol("xmark", font = type.fixed(17f, FontWeight.SemiBold), tint = white)
             }
             Column(Modifier.weight(1f).padding(start = 6.dp)) {
-                Text(fileTitle(file.name), color = white, style = type.headline.sfLines(), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(fileTitle(file.name), color = white, style = type.headline.sfLines().oneLine(), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(
                     "${localizer.text("note.files.photo")} · ${localizer.megabytes(file.size.toLong())}",
                     color = white.copy(alpha = 0.7f), style = type.footnote.sfLines(),
@@ -2249,7 +2250,7 @@ private fun ViewerAction(title: String, symbol: String, modifier: Modifier, acti
         PeekSymbol(symbol, font = type.fixed(20f), tint = Color.White)
         val style = type.caption.sfLines()
         Text(
-            title, color = Color.White, style = style, maxLines = 1, overflow = TextOverflow.Ellipsis,
+            title, color = Color.White, style = style.oneLine(), maxLines = 1, overflow = TextOverflow.Ellipsis,
             autoSize = MinimumScale(style.fontSize, 0.5f),
         )
     }

@@ -981,7 +981,8 @@ Key server modules:
     tracking number, carrier and stage (Temu's, Shein's), the package carries them and the
     apps open no Track page for it. Temu's, eBay's and Shein's rules are served on before
     anyone checked them on a shipped order: readers' reads and the pages they send show what
-    is left to fix ([SHOPS.md](SHOPS.md)). Shein's sites
+    is left to fix ([SHOPS.md](SHOPS.md)). eBay sends some Android phones its computer's
+    orders page, so its rules read both. Shein's sites
     share one phone host, `m.shein.com/<site>/`: a site's first host is its computer's
     (`fr.shein.com`), which sends a phone there, and a site named that way is its first
     label's country.

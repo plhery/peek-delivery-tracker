@@ -953,10 +953,11 @@ describe('the shop reader on AliExpress', () => {
 describe('the shop reader on eBay', () => {
   const ebayPage = (name: string) => readFileSync(join(shared, 'fixtures', 'ebay', name), 'utf8');
   const ebayTrack = 'https://order.ebay.fr/ord/show?orderId=12-00000-00001&purchaseOrderId=0000000001&transactionId=0';
+  const purchases = 'https://www.ebay.fr/mye/myebay/purchase';
   const readEbay = (html: string, url: string) => reader(page(html), url, ebay, 'ebay.fr', now);
 
   it('reads each bought item\'s card as an order whose package is its order details page', () => {
-    const answer = readEbay(ebayPage('orders-mobile.html'), 'https://www.ebay.fr/mye/myebay/purchase');
+    const answer = readEbay(ebayPage('orders-mobile.html'), purchases);
 
     expect(answer).toMatchObject({ page: 'orders', understood: true, next: null });
     expect(answer.orders).toEqual([
@@ -976,6 +977,41 @@ describe('the shop reader on eBay', () => {
         }],
       },
     ]);
+  });
+
+  it('reads the page a computer gets, which eBay also sends some phones: a card per order, with every item in its one package', () => {
+    const answer = readEbay(ebayPage('orders-computer.html'), purchases);
+    const order = (number: string, track: string, items: string[], status: string) => ({
+      order: number, nothing: false, items,
+      packages: [{ order: number, shipment: null, item: null, index: null, track, items, status }],
+    });
+
+    expect(answer).toMatchObject({ page: 'orders', understood: true, next: null });
+    // The invoice under the details' address isn't a package.
+    expect(answer.orders).toEqual([
+      {
+        ...order('12-00000-00003', 'https://order.ebay.fr/ord/show?orderId=12-00000-00003&purchaseOrderId=0000000003',
+          ['Lampe de bureau, laiton', 'Ampoule E27, lot de 2'], 'Suivi disponible'),
+        placed: '2026-12-20',
+      },
+      {
+        ...order('12-00000-00004', 'https://order.ebay.fr/ord/show?orderId=12-00000-00004&purchaseOrderId=0000000004', ['Atlas routier'], 'Livré'),
+        placed: '2026-12-03',
+      },
+    ]);
+  });
+
+  it('reads a computer\'s page without an order as an empty list, once what stands under the list is there', () => {
+    const empty = ebayPage('orders-computer-empty.html');
+    const answers = (html: string) => readEbay(html, purchases);
+
+    expect(answers(empty)).toMatchObject({ page: 'orders', understood: true, orders: [], next: null });
+    // Still loading: nothing under the list yet.
+    expect(answers(empty.replace(/<div class="recommended">[\s\S]*<\/div>/, ''))).toMatchObject({ understood: false });
+    // A link that names an order the rules don't find a card for, or a phone's page without its cards: not an empty list.
+    expect(answers(empty.replace('</nav>', '<a href="https://order.ebay.fr/ord/show?orderId=12-00000-00005">Détails</a></nav>')))
+      .toMatchObject({ understood: false });
+    expect(answers(empty.replace('</nav>', '</nav><div class="m-mweb-purchase-history"></div>'))).toMatchObject({ understood: false });
   });
 
   it('reads the order details out of the object a script assigns, without running it: the number and the delivery\'s last step', () => {

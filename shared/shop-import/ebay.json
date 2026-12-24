@@ -2,7 +2,7 @@
   "shop": "ebay",
   "name": "eBay",
   "schema": 1,
-  "version": "2026-12-23.1",
+  "version": "2026-12-24.1",
   "enabled": true,
   "paths": {
     "signIn": [
@@ -211,7 +211,8 @@
   "read": {
     "orders": {
       "links": [
-        "a.m-mweb-item-link[href*='/ord/show']"
+        "a.m-mweb-item-link[href*='/ord/show']",
+        ".m-order-card a[href*='/ord/show?']"
       ],
       "params": {
         "order": [
@@ -219,20 +220,28 @@
         ]
       },
       "card": [
-        ".m-mweb-item-container"
+        ".m-mweb-item-container",
+        ".m-order-card"
       ],
       "orderPattern": "\\b\\d{2}-\\d{5}-\\d{5}\\b",
       "placed": [
-        ".info-orderdate"
+        ".info-orderdate",
+        ".secondaryMessage .primary__item--item-text:not(.primary__item--item-text-label)"
       ],
       "box": [
-        ".m-mweb-item-container"
+        ".m-mweb-item-container",
+        ".m-order-card"
       ],
       "items": [
-        "h2.item-title"
+        "h2.item-title",
+        ".m-item-card h3.title-heading"
       ],
       "status": [
-        ".item-banner-text"
+        ".item-banner-text",
+        ".primaryMessage"
+      ],
+      "list": [
+        "body:has(a[href*='moduleId=']):has(a[href*='/itm/'][href*='_trksid=']):not(:has([class*='m-mweb']))"
       ]
     },
     "track": {

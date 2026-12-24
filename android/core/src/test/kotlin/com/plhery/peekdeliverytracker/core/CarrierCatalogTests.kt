@@ -3241,6 +3241,25 @@ class CarrierCatalogTests {
         )) assertEquals(link, "", catalog.parse(link).trackingNumber)
     }
 
+    /** An Amazon SES click link is read through the page its path carries, on SES' host or the sender's own (`pathCarriedAddress`). */
+    @Test
+    fun aClickLinkIsReadThroughThePageItsPathCarries() {
+        val intelcom = "https:%2F%2Fintelcom.ca%2Ffr%2Fsuivre-un-colis%2F%3Ftracking-id=TESTA000000001%26utm_medium=email"
+        val evri = "https%3A%2F%2Fwww.evri.com%2Ftrack%2Fparcel%2FTESTA00000000001%2Fdetails%3Futm_medium=email"
+        for ((link, number, carrier) in listOf(
+            Triple("https://notifications.shop.example/CL0/$intelcom/1/0102018c-0a1b-000000/0a1b2c=345", "TESTA000000001", CarrierId.Intelcom),
+            Triple("https://0a1b2c.r.eu-west-1.awstrack.me/L0/$evri/1/0102018c-0a1b-000000/0a1b2c=345", "TESTA00000000001", CarrierId.EvriUk),
+        )) for (text in listOf(link, "Your parcel is on its way.\n$link\nThank you.")) {
+            val read = catalog.parse(text)
+            assertEquals(text, number to carrier, read.trackingNumber to read.carrier)
+            assertEquals(text, TrackingInputMatch.Source.Link, read.source)
+        }
+        val shop = "https://notifications.shop.example/CL0/https:%2F%2Fshop.example%2Forders/1/0102018c-0a1b-000000/0a1b2c=345"
+        assertEquals("", catalog.parse(shop).trackingNumber)
+        // A page whose escapes don't decode names nothing.
+        assertEquals("", catalog.parse("https://notifications.shop.example/CL0/https:%2F%2Fshop.example%2F%FF/1/x/y").trackingNumber)
+    }
+
     /** A label's brackets can say what else its number is called, or whose it is (`BRACKETED`). */
     @Test
     fun aNumberIsReadPastWhatItsLabelAddsInBrackets() {

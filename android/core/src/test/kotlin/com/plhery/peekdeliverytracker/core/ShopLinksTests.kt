@@ -195,6 +195,24 @@ class ShopLinksTests {
     }
 
     @Test
+    fun bpostsEmailedLinkIsAShopLinkOnItsOwnAndInsideItsClickLink() {
+        // bpost's emails open its tracker with the barcode encrypted: a made-up code.
+        val code = "0123456789abcdef".repeat(3)
+        val carried = "https:%2F%2Ftrack.bpost.cloud%2Fbtr%2Fweb%2F%23%2Fsearch%3Flang=fr%26itemCode2=$code%26utm_medium=email"
+        for (link in listOf(
+            "https://track.bpost.cloud/btr/web/#/search?lang=fr&itemCode2=$code&utm_medium=email",
+            "https://track.bpost.be/btr/web#/search?itemCode2=${code.uppercase()}",
+            "https://communication.bpost.be/CL0/$carried/1/0102018c-0a1b-000000/0a1b2c=345",
+        )) assertEquals(link, listOf(link), ShopTrackingLinks.links(link))
+        for (other in listOf(
+            "https://track.bpost.cloud/btr/web/#/home?itemCode2=$code",
+            "https://track.bpost.cloud/btr/web/#/search?itemCode2=${code}0",
+            "https://track.bpost.cloud/btr/web/?itemCode2=$code",
+            "https://track.bpost.cloud.example.test/btr/web/#/search?itemCode2=$code",
+        )) assertEquals(other, emptyList<String>(), ShopTrackingLinks.links(other))
+    }
+
+    @Test
     fun linksAreFoundInProseAndInAnEmailsHtml() {
         assertEquals(
             listOf("https://hm.delivery-status.com/x"),

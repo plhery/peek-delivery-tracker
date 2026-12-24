@@ -3577,6 +3577,28 @@ extension CarrierCatalogTests {
         }
     }
 
+    /// An Amazon SES click link is read through the page its path carries, on SES' host or the sender's own, as on the web
+    /// (`pathCarriedAddress`).
+    func testAClickLinkIsReadThroughThePageItsPathCarries() {
+        let intelcom = "https:%2F%2Fintelcom.ca%2Ffr%2Fsuivre-un-colis%2F%3Ftracking-id=TESTA000000001%26utm_medium=email"
+        let evri = "https%3A%2F%2Fwww.evri.com%2Ftrack%2Fparcel%2FTESTA00000000001%2Fdetails%3Futm_medium=email"
+        for (link, number, carrier) in [
+            ("https://notifications.shop.example/CL0/\(intelcom)/1/0102018c-0a1b-000000/0a1b2c=345", "TESTA000000001", CarrierID.intelcom),
+            ("https://0a1b2c.r.eu-west-1.awstrack.me/L0/\(evri)/1/0102018c-0a1b-000000/0a1b2c=345", "TESTA00000000001", .evriUk),
+        ] {
+            for text in [link, "Your parcel is on its way.\n\(link)\nThank you."] {
+                let read = catalog.parse(text)
+                XCTAssertEqual(read.trackingNumber, number, text)
+                XCTAssertEqual(read.carrier, carrier, text)
+                XCTAssertEqual(read.source, .link, text)
+            }
+        }
+        let shop = "https://notifications.shop.example/CL0/https:%2F%2Fshop.example%2Forders/1/0102018c-0a1b-000000/0a1b2c=345"
+        XCTAssertEqual(catalog.parse(shop).trackingNumber, "")
+        // A page whose escapes don't decode names nothing.
+        XCTAssertEqual(catalog.parse("https://notifications.shop.example/CL0/https:%2F%2Fshop.example%2F%FF/1/x/y").trackingNumber, "")
+    }
+
     /// A label's brackets can say what else its number is called, or whose it is (`BRACKETED`).
     func testANumberIsReadPastWhatItsLabelAddsInBrackets() {
         for label in ["Tracking Number (AWB)", "Tracking Number [AWB]", "Tracking No (Waybill No)", "AWB (Tracking number)"] {

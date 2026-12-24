@@ -5,7 +5,8 @@ import Foundation
 /// a Shopify order's page, on the shop's own domain as an order email's "View your order" opens it
 /// (`<shop>/<shop id>/orders/<order token>/authenticate?key=…`), or in the customer account on `shopify.com`; and
 /// Amazon's short link, as the Amazon app's Share tracking button hands it out (`a.co/d/…`, `amzn.eu/d/…`), which
-/// Peek follows to the parcel's Share tracking link. The link may open a page with the reader's name and address: Add
+/// Peek follows to the parcel's Share tracking link; and bpost's emailed link to its tracker, which holds the barcode
+/// encrypted, for Peek to ask bpost. The link may open a page with the reader's name and address: Add
 /// sends it to Peek only, to read or wait for it, and keeps it nowhere.
 enum ShopLink {
     /// The most links one text is looked through for, as the scraper's: an email prints a few dozen.
@@ -25,6 +26,10 @@ enum ShopLink {
     /// Amazon's short link hosts, one for each region's stores, and their path: `/d/` and a short code.
     private static let amazonShortHosts: Set<String> = ["a.co", "amzn.eu", "amzn.asia", "amzn.in"]
     private static let amazonShortPath = try! NSRegularExpression(pattern: #"^/d/[A-Za-z0-9]{5,16}/?$"#)
+    /// bpost's tracker as its emails open it, `track.bpost.cloud/btr/web/#/search?…&itemCode2=<48 hex digits>&…`.
+    private static let bpostHosts: Set<String> = ["track.bpost.cloud", "track.bpost.be"]
+    private static let bpostMailedCode = try! NSRegularExpression(
+        pattern: #"^/search\?(?:.*&)?itemCode2=[0-9a-f]{48}(?:&|$)"#, options: [.caseInsensitive])
 
     /// The link `raw` is, without the punctuation a sentence puts after it, when it is a shop's tracking page.
     static func link(_ raw: String) -> String? {
@@ -37,7 +42,18 @@ enum ShopLink {
         let path = url.path(percentEncoded: true)
         let shopPage = host == "delivery-status.com" || host.hasSuffix(".delivery-status.com")
         let portal = host == "prtl.parcellab.com" && path.lowercased().hasPrefix("/trackings/")
-        return shopPage || portal || (scheme == "https" && shopifyOrder(host: host, path: path)) || amazonShort(host: host, path: path) ? value : nil
+        return shopPage || portal || (scheme == "https" && shopifyOrder(host: host, path: path)) || amazonShort(host: host, path: path)
+            || bpostMailed(url) ? value : nil
+    }
+
+    /// Whether the link is bpost's tracker with the barcode encrypted, on its own or inside the click link that carries it.
+    private static func bpostMailed(_ link: URL) -> Bool {
+        let carried = CarrierCatalog.pathCarriedAddress(link.path(percentEncoded: true))?.removingPercentEncoding
+        guard let page = carried.map({ URL(string: $0) }) ?? link,
+              let host = page.host(percentEncoded: false)?.lowercased(), bpostHosts.contains(host),
+              ["/btr/web", "/btr/web/"].contains(page.path(percentEncoded: true)),
+              let fragment = page.fragment(percentEncoded: true) else { return false }
+        return bpostMailedCode.firstMatch(in: fragment, range: NSRange(fragment.startIndex..., in: fragment)) != nil
     }
 
     /// Whether the link is Amazon's short link, which may open a parcel's Share tracking page.

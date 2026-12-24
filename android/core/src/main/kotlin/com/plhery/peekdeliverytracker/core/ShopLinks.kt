@@ -28,7 +28,8 @@ internal const val SHOP_LINKS = "/api/shop-links"
  * emails link it (`/<shop id>/orders/<order token>`) or in the customer account on `shopify.com`
  * (`/<shop id>/account/orders/<order token>`), `/authenticate` after either or not. On Amazon, the short link the Amazon
  * app's Share tracking button hands out (`a.co/d/…`, `amzn.eu/d/…`, `amzn.asia/d/…`, `amzn.in/d/…`), which Peek follows
- * to the parcel's Share tracking link. A link's host and path are read as
+ * to the parcel's Share tracking link. On bpost, its emailed link to its tracker, which holds the barcode encrypted, for
+ * Peek to ask bpost. A link's host and path are read as
  * a browser's URL parser reads them, so a lookalike (`delivery-status.com.example.test`, a host after a backslash or an
  * `@`) is no link; a host that isn't ASCII once percent-decoded is none either, where the scraper would map it first.
  */
@@ -73,8 +74,22 @@ object ShopTrackingLinks {
     internal fun link(raw: String): String? {
         val text = raw.dropLastWhile { it in TRAILING }
         val address = address(text) ?: return null
-        return if (parcelLab(address) || shopify(address) || amazonShort(address)) text else null
+        return if (parcelLab(address) || shopify(address) || amazonShort(address) || bpostMailed(text, address)) text else null
     }
+
+    /**
+     * bpost's tracker as its emails open it, `track.bpost.cloud/btr/web/#/search?…&itemCode2=<48 hex digits>&…` (the
+     * scraper's `bpostMailedLink`), on its own or inside the click link that carries it.
+     */
+    private fun bpostMailed(text: String, address: Address): Boolean {
+        val carried = CarrierCatalog.pathCarriedAddress(address.path)?.removingPercentEncoding()
+        val page = if (carried == null) address else address(carried) ?: return false
+        return page.host in BPOST_HOSTS && (page.path == "/btr/web" || page.path == "/btr/web/") &&
+            bpostMailedCode.containsMatchIn((carried ?: text).substringAfter('#', ""))
+    }
+
+    private val BPOST_HOSTS = setOf("track.bpost.cloud", "track.bpost.be")
+    private val bpostMailedCode = Regex("^/search\\?(?:.*&)?itemCode2=[0-9a-f]{48}(?:&|$)", RegexOption.IGNORE_CASE)
 
     /** Amazon's short link (the scraper's `amazonShortLink`): one region's host, `/d/` and a short code. */
     private fun amazonShort(address: Address): Boolean =

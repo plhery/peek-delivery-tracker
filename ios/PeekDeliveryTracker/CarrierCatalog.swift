@@ -1782,6 +1782,13 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// (the scraper's `NUMBER_PARAM`).
     private static let numberParamPattern = "^(?:tno|track(?:ing)?[_-]?(?:no|nr|num|numbers?|codes?))$"
 
+    /// The address Amazon SES writes, escaped, into a click link's own path, `…awstrack.me/L0/<address>/1/…` or `/CL0/…`
+    /// on the sender's own host, as Intelcom's, bpost's and Evri's emails link: still escaped, as the path prints it (the
+    /// scraper's `pathCarriedAddress`).
+    static func pathCarriedAddress(_ path: String) -> String? {
+        capture(path, pattern: "^/C?L0/(https?(?::|%3A)%2F%2F[^/]+)/", caseInsensitive: true)
+    }
+
     /// The most distinct links one paste reads, in the order written, those with a scheme first (`MOST_PASTED_URLS`). An
     /// email prints a few dozen; the rest of a longer list is still read as text.
     private static let mostPastedLinks = 200
@@ -1793,7 +1800,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
 
     /// The number one link names, by its host's link rules or else by the candidates it holds, as the shared engine reads
     /// it (`linkMatch`). A link that carries the address it leads to in a query value, as a click redirect does
-    /// (`/gp/r.html?…&U=<address>&H=<hash>`), is read through that address: its other values are the redirect's own
+    /// (`/gp/r.html?…&U=<address>&H=<hash>`), or in its path is read through that address: its other values are the redirect's own
     /// hashes and ids, which no carrier issued, and the text read after the links skips them too. A link whose query or
     /// fragment doesn't decode names nothing once a rule reads that part, as the shared engine's `decodeURIComponent` throws.
     private func linkMatch(_ cleaned: String, setAside: inout Set<String>, hops: Int = 0) -> TrackingInputMatch? {
@@ -1866,7 +1873,11 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         }
         let values = (components.queryItems ?? []).compactMap(\.value)
         let isAddress = { (value: String) in Self.matches(value, pattern: "^https?://\\S+$", caseInsensitive: true) }
-        let carried = values.filter(isAddress)
+        // Amazon SES writes the page its click link opens into the link's own path. One that doesn't decode names nothing.
+        let inPath = Self.pathCarriedAddress(path)
+        let page = inPath?.removingPercentEncoding
+        if inPath != nil, page == nil { return nil }
+        let carried = (values + [page].compactMap { $0 }).filter(isAddress)
         guard !carried.isEmpty else {
             // A link whose escapes don't decode names nothing, and the text read after the links reads it.
             guard let decoded = cleaned.removingPercentEncoding else { return nil }

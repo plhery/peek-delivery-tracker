@@ -224,6 +224,26 @@ final class ShopLinkTests: XCTestCase {
         XCTAssertEqual(field.reading(for: ShopLinkField.question(in: "00340000000000000001", number: "00340000000000000001")), .none)
     }
 
+    func testBpostsEmailedLinkIsReadThroughPeek() {
+        // bpost's emails open its tracker with the barcode encrypted (a made-up code): Add asks Peek what it names.
+        let code = String(repeating: "0123456789abcdef", count: 3)
+        let page = "https://track.bpost.cloud/btr/web/#/search?lang=fr&itemCode2=\(code)&utm_medium=email"
+        let carried = "https:%2F%2Ftrack.bpost.cloud%2Fbtr%2Fweb%2F%23%2Fsearch%3Flang=fr%26itemCode2=\(code)%26utm_medium=email"
+        for link in [page, "https://communication.bpost.be/CL0/\(carried)/1/0102018c-0a1b-000000/0a1b2c=345"] {
+            XCTAssertEqual(ShopLink.link(link), link, link)
+            XCTAssertEqual(AddParcelView.trackingNumber(in: link), "", link)
+            XCTAssertEqual(ShopLinkField.question(in: link, number: ""), link, link)
+        }
+        for other in [
+            "https://track.bpost.cloud/btr/web/#/home?itemCode2=\(code)",
+            "https://track.bpost.cloud/btr/web/#/search?itemCode2=\(code)0",
+            "https://track.bpost.cloud/btr/web/?itemCode2=\(code)",
+            "https://track.bpost.cloud.example.test/btr/web/#/search?itemCode2=\(code)",
+        ] {
+            XCTAssertNil(ShopLink.link(other), other)
+        }
+    }
+
     func testAnAmazonShortLinkFillsInTheShareTrackingLinkItOpens() throws {
         // Amazon's short link opens a parcel's Share tracking link, whose share token is the number: the field takes the link.
         let short = "https://a.co/d/0aB1cD2e"

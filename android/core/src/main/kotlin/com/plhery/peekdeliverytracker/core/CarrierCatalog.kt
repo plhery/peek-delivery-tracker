@@ -1080,7 +1080,7 @@ class CarrierCatalog private constructor(
     /**
      * The number one link names, by its host's link rules or else by the candidates it holds, as the shared engine reads
      * it (`linkMatch`). A link that carries the address it leads to in a query value, as a click redirect does
-     * (`/gp/r.html?…&U=<address>&H=<hash>`), is read through that address, a redirect's own and one that address carries
+     * (`/gp/r.html?…&U=<address>&H=<hash>`), or in its path is read through that address, a redirect's own and one that address carries
      * in turn: its other values are the redirect's own hashes and ids, which no carrier issued, and the text read after
      * the links skips them too. A link whose query or fragment doesn't decode names nothing once a rule reads that part,
      * as the shared engine's `decodeURIComponent` throws.
@@ -1152,7 +1152,9 @@ class CarrierCatalog private constructor(
         }
         val values = components.queryItems.orEmpty().mapNotNull { it.value }
         fun isAddress(value: String) = matches(value, "^https?://\\S+$", caseInsensitive = true)
-        val carried = values.filter(::isAddress)
+        // Amazon SES writes the page its click link opens into the link's own path. One that doesn't decode names nothing.
+        val page = pathCarriedAddress(path)?.let { it.removingPercentEncoding() ?: return null }
+        val carried = (values + listOfNotNull(page)).filter(::isAddress)
         if (carried.isEmpty()) {
             // A link whose escapes don't decode names nothing, and the text read after the links reads it.
             val decoded = cleaned.removingPercentEncoding() ?: return null
@@ -2093,6 +2095,14 @@ class CarrierCatalog private constructor(
 
         /** How deep carried addresses are read: a redirect's own, and one that address carries in turn. */
         private const val MOST_CARRIED_HOPS = 2
+
+        /**
+         * The address Amazon SES writes, escaped, into a click link's own path, `…awstrack.me/L0/<address>/1/…` or
+         * `/CL0/…` on the sender's own host, as Intelcom's, bpost's and Evri's emails link: still escaped, as the path
+         * prints it (the scraper's `pathCarriedAddress`).
+         */
+        internal fun pathCarriedAddress(path: String): String? =
+            capture(path, "^/C?L0/(https?(?::|%3A)%2F%2F[^/]+)/", caseInsensitive = true)
 
         /**
          * Query names that hold a parcel's number whatever else the link carries, as on parcelLab's

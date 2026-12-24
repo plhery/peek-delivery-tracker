@@ -3,7 +3,7 @@ import 'server-only';
 import { CARRIER_TRUCK, carrierBrandFamily, carrierDecal, litEdge, mix, type CarrierPalette, type TruckDecalShape } from '../brand';
 import { PARCEL, flapPoints } from '../components/Icon';
 import { PIP_FRAME } from '../components/map/pipGeometry';
-import type { CarrierInfo } from '../lib/carriers';
+import type { CardCarrier } from '../lib/carrierAnswers';
 import { CARRIER_LIVERIES } from './liveries';
 import { PICTURE_FACES, writable } from './pictureFont';
 
@@ -22,7 +22,7 @@ const WORDMARKS: Record<string, string> = { dhl: 'DHL', gls: 'GLS', ups: 'UPS' }
  * The carrier's truck in its own livery. On a dark surface, as the app paints it there, the windshield is lit, the
  * tyres darker with a faint rim, and an outline that would vanish into the surface lights up (`litEdge`).
  */
-export function truckSvg(carrier: CarrierInfo, palette: CarrierPalette, dark = false): string {
+export function truckSvg(carrier: CardCarrier, palette: CarrierPalette, dark = false): string {
   const { viewBox, strokeWidth, body, cab, windshield, wheels } = CARRIER_TRUCK;
   const paints: CarrierPalette = dark ? { ...palette, edge: litEdge(palette.truck, palette['surface-dark'], palette.edge) } : palette;
   const paint = (value: string) => value.startsWith('#') ? value : paints[value as keyof CarrierPalette];
@@ -43,7 +43,7 @@ export function truckSvg(carrier: CarrierInfo, palette: CarrierPalette, dark = f
 }
 
 /** The carrier's name as its mark writes it, when the picture's face can. */
-export function wordmark(carrier: CarrierInfo): { family: string; name: string | null } {
+export function wordmark(carrier: CardCarrier): { family: string; name: string | null } {
   const family = carrierBrandFamily(carrier.id);
   return { family, name: writable(WORDMARKS[family] ?? carrier.name, ...PICTURE_FACES) };
 }

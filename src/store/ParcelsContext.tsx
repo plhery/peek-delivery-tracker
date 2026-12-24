@@ -17,10 +17,22 @@ import {
   type SameParcelAnswer,
 } from '../types';
 import { ApiAuthenticationError } from '../lib/apiClient';
+import { fetchCatalogWith } from '../lib/carrierAnswers';
+import { catalogCode } from '../lib/catalogCode';
+import { listNeedsCatalog } from '../lib/listCarriers';
 import { withoutFile } from '../lib/parcelNote';
 import { namesDayOrReturn } from '../lib/stages';
 import { quietRetryDelay, readMaintenance, ServerDownError, type MaintenanceNotice } from '../lib/maintenance';
 import { useI18n } from '../i18n';
+
+// What these screens can't draw without the carrier catalog fetches it.
+fetchCatalogWith(catalogCode.insist);
+
+/** What the service answered, once its carriers can be named: a parcel with one only the catalog knows waits for it, while the list on screen stands. */
+async function named<Answer extends ParcelWithEvents | ParcelWithEvents[] | null>(answer: Answer): Promise<Answer> {
+  if (answer && listNeedsCatalog([answer].flat())) await catalogCode.insist();
+  return answer;
+}
 
 /** What a refresh can change for the reader, beside a last day to collect or a return (`namesDayOrReturn`): the timeline, the status line and the delivery date. */
 function trackingState(parcel: ParcelWithEvents): string {
@@ -201,7 +213,7 @@ export function ParcelsProvider({
     const startedRevision = revision.current;
     const isCurrent = () => mounted.current && sequence === loadSequence.current && startedRevision === revision.current;
     try {
-      const list = await repo.list();
+      const list = await named(await repo.list());
       if (isCurrent()) {
         const read = seenAsHere(list, seenHere.current);
         // What waited for the read, such as an assistant's call (pageTools.ts), reads it before the page shows it.
@@ -215,7 +227,7 @@ export function ParcelsProvider({
     } catch (e) {
       if (e instanceof DOMException && e.name === 'AbortError') return;
       if (!isCurrent()) return;
-      const cached = repo.cachedList?.() ?? null;
+      const cached = await named(repo.cachedList?.() ?? null);
       if (isCurrent()) {
         if (parcelsRef.current.length === 0 && cached?.length) setParcels(cached);
         setUsingCachedData(parcelsRef.current.length > 0 || Boolean(cached?.length));
@@ -234,7 +246,7 @@ export function ParcelsProvider({
 
   const resetDemoData = useCallback(async () => {
     if (repo.mode !== 'demo' || !repo.resetDemo) throw new Error('Demo reset is unavailable');
-    const list = await repo.resetDemo();
+    const list = await named(await repo.resetDemo());
     revision.current += 1;
     if (mounted.current) {
       setParcels(list);
@@ -257,7 +269,7 @@ export function ParcelsProvider({
   const addParcel = useCallback(
     async (input: NewParcelInput) => {
       try {
-        const parcel = await repo.add(input);
+        const parcel = await named(await repo.add(input));
         revision.current += 1;
         if (mounted.current) {
           setParcels((current) => [...current.filter((candidate) => candidate.id !== parcel.id), parcel]);
@@ -299,7 +311,7 @@ export function ParcelsProvider({
   const renameParcel = useCallback(
     async (id: string, label: string) => {
       try {
-        const renamed = await repo.rename(id, label);
+        const renamed = await named(await repo.rename(id, label));
         revision.current += 1;
         if (mounted.current) {
           setParcels((current) =>
@@ -331,7 +343,7 @@ export function ParcelsProvider({
   const saveParcelNote = useCallback(async (id: string, note: string | null, options?: { keepalive?: boolean }) => {
     try {
       if (!repo.setNote) throw new Error('Notes are unavailable');
-      return replaceParcel(await repo.setNote(id, note, options));
+      return replaceParcel(await named(await repo.setNote(id, note, options)));
     } catch (error) {
       rememberNoteError(error);
       throw error;
@@ -341,7 +353,7 @@ export function ParcelsProvider({
   const removeEmailNote = useCallback(async (id: string, note?: string) => {
     try {
       if (!repo.removeEmailNote) throw new Error('Notes from emails are unavailable');
-      return replaceParcel(await repo.removeEmailNote(id, note));
+      return replaceParcel(await named(await repo.removeEmailNote(id, note)));
     } catch (error) {
       rememberNoteError(error);
       throw error;
@@ -352,7 +364,7 @@ export function ParcelsProvider({
     try {
       if (!repo.answerSameParcel) throw new Error('Merging parcels is unavailable');
       const returning = answer === 'undo' ? parcelsRef.current.find((candidate) => candidate.id === id)?.mergedParcel?.id : undefined;
-      const parcel = await repo.answerSameParcel(id, answer);
+      const parcel = await named(await repo.answerSameParcel(id, answer));
       revision.current += 1;
       // A page open under the merged parcel's id shows the kept one until Undo brings it back: the list is read first,
       // so that page never closes. Where the list could not be read, the kept parcel is one again at once, as below.
@@ -376,7 +388,7 @@ export function ParcelsProvider({
   const addParcelFile = useCallback(async (id: string, file: Blob, name: string, onProgress?: (sent: number) => void, signal?: AbortSignal) => {
     try {
       if (!repo.addFile) throw new Error('Files are unavailable');
-      return replaceParcel(await repo.addFile(id, file, name, onProgress, signal));
+      return replaceParcel(await named(await repo.addFile(id, file, name, onProgress, signal)));
     } catch (error) {
       rememberNoteError(error);
       throw error;
@@ -399,7 +411,7 @@ export function ParcelsProvider({
     async (id: string, input: ParcelCarrierInput) => {
       try {
         if (!repo.changeCarrier) throw new Error('Changing parcel carriers is unavailable');
-        const updated = await repo.changeCarrier(id, input);
+        const updated = await named(await repo.changeCarrier(id, input));
         revision.current += 1;
         if (mounted.current) {
           setParcels((current) =>
@@ -420,7 +432,7 @@ export function ParcelsProvider({
   const restoreParcel = useCallback(async (id: string) => {
     try {
       if (!repo.restore) throw new Error('Restoring archived parcels is unavailable');
-      const restored = await repo.restore(id);
+      const restored = await named(await repo.restore(id));
       revision.current += 1;
       if (mounted.current) {
         setParcels((current) =>
@@ -438,7 +450,7 @@ export function ParcelsProvider({
   const markParcelDelivered = useCallback(async (id: string, delivered: boolean) => {
     try {
       if (!repo.markDelivered) throw new Error('Marking parcels as delivered is unavailable');
-      const marked = await repo.markDelivered(id, delivered);
+      const marked = await named(await repo.markDelivered(id, delivered));
       revision.current += 1;
       if (mounted.current) {
         setParcels((current) => current.map((parcel) => parcel.id === marked.id ? marked : parcel));
@@ -475,7 +487,7 @@ export function ParcelsProvider({
       if (!repo.setNotificationsMuted) {
         throw new Error('Parcel notification settings are unavailable');
       }
-      const updated = await repo.setNotificationsMuted(id, muted);
+      const updated = await named(await repo.setNotificationsMuted(id, muted));
       revision.current += 1;
       if (mounted.current) {
         setParcels((current) =>
@@ -495,7 +507,7 @@ export function ParcelsProvider({
       if (!repo.setEmailMuted) {
         throw new Error('Parcel email settings are unavailable');
       }
-      const updated = await repo.setEmailMuted(id, muted);
+      const updated = await named(await repo.setEmailMuted(id, muted));
       revision.current += 1;
       if (mounted.current) {
         setParcels((current) =>
@@ -538,7 +550,7 @@ export function ParcelsProvider({
     // Compared with the list as the refresh began: polling may show its results first.
     const before = parcelsRef.current;
     try {
-      const list = await repo.refresh();
+      const list = await named(await repo.refresh());
       const changed = trackingChanged(before, list);
       if (startedRevision !== revision.current) return changed;
       revision.current += 1;
@@ -564,6 +576,7 @@ export function ParcelsProvider({
         ? await repo.refreshParcel(id)
         : (await repo.refresh()).find((candidate) => candidate.id === id);
       if (!parcel) throw new Error('Parcel not found after refreshing');
+      await named(parcel);
       revision.current += 1;
       if (mounted.current) {
         setParcels((current) =>

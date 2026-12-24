@@ -31,6 +31,7 @@ import { PeekRoot } from './peek/PeekRoot';
 import { useSite } from './SiteContext';
 import { useLandingRoute, useParcelLinkRoute } from './peek/route';
 import { useVisitorSession } from './peek/visitor';
+import { demoCode } from './store/demoCode';
 import type { ParcelRepo } from './types';
 
 export { shouldUseDemoRepository } from './lib/buildMode';
@@ -64,9 +65,10 @@ export function ClientApplication({ movedTo, ...props }: ApplicationProps & {
 
 function Application({ invitationRoute = false, parcelLinkId = null, demoRoute = false, landingRoute = false, deliveryEmails = false, initialLocale, initialGuides }: ApplicationProps) {
   // A browser that will open on the account's screens, or on its own parcels, comes alive with their code in hand:
-  // the list of the parcels, the door that reads their numbers, the carrier catalog they are read with and, in a build
+  // the demo's deliveries, the list of the parcels, the door that reads their numbers, the carrier catalog they are read with and, in a build
   // without an API, the demo's links that answer for them.
   accountCode.useEarly();
+  demoCode.useEarly();
   deviceCode.useEarly();
   doorCode.useEarly();
   catalogCode.useEarly();
@@ -141,6 +143,7 @@ export function DemoApplication({ repo, invitationRoute = false, parcelLinkId = 
   const peek = Boolean(linkId || landingAddress || (!invitation.pending && experience.screen === 'welcome'));
   // The rest is the account's: an invitation, the demo deliveries, the sign-in step. Its code is fetched when one is about to show.
   const code = accountCode.useCode(!peek);
+  demoCode.useCode(!repo && !peek && experience.screen === 'demo');
 
   if (peek) return <PeekRoot session={session} serverLinkId={parcelLinkId} />;
   if (!code) return <div className="auth-loading" role="status"><ParcelIllustration /><span>{t('auth.loading')}</span></div>;

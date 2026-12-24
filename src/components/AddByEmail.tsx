@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import type { ApiAddByEmail, ApiAddByEmailEntry, ApiAddByEmailResponse } from '../generated/apiContract';
-import { GUIDE_LINKS } from '../generated/guides';
+import { useGuideLinks } from '../guides/GuideLinks';
 import { useGuidePages } from '../guides/GuidePagesContext';
 import { guidePath } from '../guides/paths';
 import { useI18n } from '../i18n';
@@ -11,7 +11,7 @@ import {
   FILTER_LANGUAGES, GMAIL_SETTINGS_LINK, ICLOUD_MAIL_LINK, MAIL_SERVICES, OUTLOOK_RULES_LINK, filterLanguagesFor, gmailFilter,
   mailServiceOf, subjectWords, type FilterLanguage, type MailService,
 } from '../lib/emailFilter';
-import { documentLanguage, guideLanguage, type Locale } from '../lib/locale';
+import { documentLanguage, type Locale } from '../lib/locale';
 import { localizedRelativeTime, type Translate } from '../lib/messages';
 import { userErrorMessage } from '../lib/userMessages';
 import { Icon } from './Icon';
@@ -96,8 +96,8 @@ const SERVICE_NAMES: Record<Exclude<MailService, 'other'>, string> = { gmail: 'G
 /** A guide, adding parcels by email unless another is named, in the reader's language or the nearest one it is written in. */
 function GuideLink({ locale, id: named = 'add-parcels-by-email', children }: { locale: Locale; id?: string; children: string }) {
   const guides = useGuidePages();
-  const language = guideLanguage(locale);
-  const guide = guides && GUIDE_LINKS[language].find(({ id }) => id === named);
+  const { language, links } = useGuideLinks();
+  const guide = guides && links.find(({ id }) => id === named);
   if (!guide) return null;
   return <p className="add-by-email__note"><a className="add-by-email__link" href={guidePath(language, guide.slug)} target="_blank" rel="noopener"
     hrefLang={language === locale ? undefined : documentLanguage(language)}>{children}<span aria-hidden="true"> ›</span></a></p>;

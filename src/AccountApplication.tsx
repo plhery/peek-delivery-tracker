@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useMemo, type ComponentProps } from 'react';
+import { Suspense, useCallback, useEffect, useMemo, type ComponentProps, type ReactNode } from 'react';
 import App from './App';
 import type { useAuth } from './auth/AuthContext';
 import { ArrivalScreen } from './components/ArrivalScreen';
 import { endSignInStep, type EntryScreen, type useEntryExperience } from './lib/experience';
-import { createDemoRepo } from './store/demoRepo';
+import { ParcelIllustration } from './components/Icon';
+import { demoCode } from './store/demoCode';
 import { deleteAccount, downloadAccountExport, exportAccount } from './lib/account';
 import {
   disablePushNotifications,
@@ -12,7 +13,7 @@ import {
   renewPushSubscription,
 } from './lib/pushNotifications';
 import { useFollowLanguage } from './lib/followLanguage';
-import { browserStorage, clearApiCache, createApiRepo } from './store/apiRepo';
+import { browserStorage, clearApiCache, createApiRepo, savedParcels } from './store/apiRepo';
 import { ParcelsProvider } from './store/ParcelsContext';
 import { useI18n, type Locale } from './i18n';
 import type { PendingInvitationState } from './lib/friendInvites';
@@ -31,6 +32,7 @@ import { clearPendingKeep, keepParcelLink } from './peek/pending';
 import { leaveParcelLink, openLanding } from './peek/route';
 import { clearPendingAdd, rememberPendingAdd, stepWish } from './peek/pendingAdd';
 import { signInsFor } from './lib/signInWish';
+import { listNeedsCatalog } from './lib/listCarriers';
 import { listedSource, usePageTools } from './lib/pageTools';
 import type { PeekSession, SignInMethods } from './peek/session';
 import type { ParcelRepo } from './types';
@@ -39,6 +41,20 @@ import type { ParcelRepo } from './types';
 function forgetWishes() {
   clearPendingKeep();
   clearPendingAdd();
+}
+
+/** Whether the list this browser saved for the account waits for the carrier catalog to be drawn. */
+export const savedListNeedsCatalog = (userId: string) => listNeedsCatalog(savedParcels(userId) ?? []);
+
+/** What stands in while screens are on their way, as while a sign-in is being restored. */
+function Opening() {
+  const { t } = useI18n();
+  return <div className="auth-loading" role="status"><ParcelIllustration /><span>{t('auth.loading')}</span></div>;
+}
+
+/** The demo's deliveries, in `repo` once their code is here. */
+function DemoDeliveries({ repo, children }: { repo: ParcelRepo | undefined; children: ReactNode }) {
+  return repo ? <ParcelsProvider repo={repo}>{children}</ParcelsProvider> : <Opening />;
 }
 
 /**
@@ -63,7 +79,9 @@ export function ApiAccount({ auth, experience, invitation, demoAddress, linkId, 
   leaveSignIn: (next: EntryScreen) => void;
 }) {
   const { t } = useI18n();
-  const demoRepo = useMemo(() => createDemoRepo(), []);
+  const demoScreen = demoAddress || (auth.status !== 'authenticated' && !invitation.pending && experience.screen === 'demo');
+  const samples = demoCode.useCode(demoScreen);
+  const demoRepo = useMemo(() => samples?.createDemoRepo(), [samples]);
   const signOut = auth.signOut;
   const navigate = experience.navigate;
   const storage = browserStorage();
@@ -153,9 +171,9 @@ export function ApiAccount({ auth, experience, invitation, demoAddress, linkId, 
     invitation, onDismiss: () => { invitation.clear(); if (!auth.user) experience.navigate('welcome'); }, ...signInWith,
   };
   // Someone signed in has the landing at its own address; a visitor's is `/`, where leaving the demo leads.
-  const demo = <ParcelsProvider key="demo" repo={demoRepo}>
+  const demo = <DemoDeliveries key="demo" repo={demoRepo}>
     <App onExitDemo={() => experience.navigate('welcome')} onOpenLanding={auth.user ? openLanding : () => experience.navigate('welcome')} />
-  </ParcelsProvider>;
+  </DemoDeliveries>;
   // The demo's address shows the demo to anyone at once, signed in or not. Leaving the demo returns to `/`.
   if (demoAddress) return demo;
   if (auth.status === 'unconfigured' || auth.status === 'anonymous') {
@@ -173,6 +191,9 @@ export function ApiAccount({ auth, experience, invitation, demoAddress, linkId, 
   return (
     <FriendsActivityProvider key={auth.user?.id} auth={apiAuth!} paused={!!invitation.pending}>
     <ParcelsProvider key={auth.user?.id} repo={repo}>
+      {/* The list waits for the carrier catalog before it holds a parcel it needs it for (ParcelsContext): should a
+          card ask it one more thing, it shows once it is here. */}
+      <Suspense fallback={<Opening />}>
       <KeepPendingParcel auth={apiAuth!} />
       {linkId || landingAddress ? <SignedInPeek auth={apiAuth!} email={auth.user?.email} serverLinkId={parcelLinkId} />
         : invitation.pending ? <AuthenticatedInvitation key={invitation.pending.code ?? 'invalid'} {...invitationProps} client={friendsClient} /> : <><App
@@ -186,6 +207,7 @@ export function ApiAccount({ auth, experience, invitation, demoAddress, linkId, 
       /><BringAlongParcels auth={apiAuth!} />
       {/* What a page left to say, such as how a move from another device went. At the top, clear of the tab bar. */}
       <NoticeToast place="top" /></>}
+      </Suspense>
     </ParcelsProvider>
     </FriendsActivityProvider>
   );
@@ -236,14 +258,14 @@ const NO_SIGN_IN = { configured: false, googleEnabled: false, emailOtpEnabled: f
 
 let demoDeliveries: ParcelRepo | undefined;
 /** The demo's deliveries, made once for the page's life. */
-const sharedDemoDeliveries = () => demoDeliveries ??= createDemoRepo();
+const sharedDemoDeliveries = (code: NonNullable<ReturnType<typeof demoCode.read>>) => demoDeliveries ??= code.createDemoRepo();
 
 /**
  * The same in a build without an API, where the demo stands in for an
  * account: an invitation, the demo deliveries, and the sign-in step that
  * leads to them. `DemoApplication` says which.
  */
-export function DemoAccount({ repo = sharedDemoDeliveries(), experience, invitation, demoAddress, leaveSignIn }: {
+export function DemoAccount({ repo: given, experience, invitation, demoAddress, leaveSignIn }: {
   repo?: ParcelRepo;
   experience: ReturnType<typeof useEntryExperience>;
   invitation: PendingInvitationState;
@@ -252,12 +274,15 @@ export function DemoAccount({ repo = sharedDemoDeliveries(), experience, invitat
   /** The sign-in step's own navigation. */
   leaveSignIn: (next: EntryScreen) => void;
 }) {
+  const code = demoCode.useCode(!given && experience.screen === 'demo');
+  const repo = given ?? (code && sharedDemoDeliveries(code));
   // The demo's address shows the demo; an invitation waiting in this tab comes back after it.
   if (invitation.pending && !demoAddress) {
     return <FriendInvitation key={invitation.pending.code ?? 'invalid'} invitation={invitation}
       onDismiss={() => { invitation.clear(); experience.navigate('welcome'); }} {...NO_SIGN_IN} />;
   }
   if (experience.screen === 'demo') {
+    if (!repo) return <Opening />;
     return <ParcelsProvider repo={repo}>
       <KeepPendingInDemo repo={repo} />
       {/* Without accounts the landing is at `/`: its link leaves the demo for it. */}

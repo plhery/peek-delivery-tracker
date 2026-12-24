@@ -1609,7 +1609,11 @@ The deliveries come without what opens over them or beside them (a parcel's page
 sheet, an order's page, the passport and friends): it is fetched once they are drawn, or
 at once when one is asked for first, or the address opens on one or a sign-in brings back
 the parcel its address asked for
-([`AccountScreens.ts`](../src/AccountScreens.ts)).
+([`AccountScreens.tsx`](../src/AccountScreens.tsx)). That code brings the carrier catalog: the cards read their
+carriers from the list of those with a page on Peek ([`carrierAnswers.ts`](../src/lib/carrierAnswers.ts)), and
+deliveries with any other one wait for the catalog ([`listCarriers.ts`](../src/lib/listCarriers.ts)), as does an answer
+that brings one, while the deliveries on screen stand. So does the demo,
+whose samples are fetched apart from the account's screens ([`demoCode.ts`](../src/store/demoCode.ts)).
 Nor does the landing come with the carrier catalog. Its sections name their carriers from a
 short list of their own ([`generate-landing-carriers.mjs`](../scripts/generate-landing-carriers.mjs)).
 What reads the field is fetched as soon as the page's own code runs, without holding the

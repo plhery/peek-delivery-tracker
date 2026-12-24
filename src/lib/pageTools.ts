@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useI18n } from '../i18n';
 import { trackAction, type AppFunction, type AppFunctionFailure } from './analytics';
-import { carrierInfo, displayedCarrierId } from './carriers';
+import { carrierInfo, displayedCarrierId } from './carrierAnswers';
 import type { Locale } from './locale';
 import type { Translate } from './messages';
 import { modelContext, type ModelContextTool } from './modelContext';

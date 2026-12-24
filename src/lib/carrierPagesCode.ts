@@ -5,7 +5,7 @@ import { laterCode } from './laterCode';
 /**
  * Every carrier's search and help pages, as the scraper lists them: 80 KB of addresses. A parcel's page fetches them
  * only for a carrier the short list doesn't have (`useCarrierPages`), and the carrier picker as it opens. The screens
- * of an account bring them along (AccountScreens.ts).
+ * of an account bring them along (AccountScreens.tsx).
  */
 export const everyCarrierPages = laterCode(() => import('universal-parcel-scraper/pages'), () => false);
 

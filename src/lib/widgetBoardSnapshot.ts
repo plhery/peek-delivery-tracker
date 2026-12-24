@@ -1,4 +1,4 @@
-import { carrierInfo, displayedCarrierId, type CarrierInfo } from './carriers';
+import { type CardCarrier, carrierInfo, displayedCarrierId } from './carrierAnswers';
 import type { Locale } from './locale';
 import { localizedDeliveryEstimate, type MessageKey, type Translate } from './messages';
 import { isActiveParcel, nextPriorityParcel, prioritizeActiveParcels } from './parcelPriority';
@@ -93,7 +93,7 @@ interface Shown {
   id: string;
   /** What a tap on it asks the worker: its parcel in the app, or its link's page. */
   verb: string;
-  carrier: CarrierInfo;
+  carrier: CardCarrier;
   name: string;
   /** Its stage, and where to pick it up. */
   status: string;
@@ -191,10 +191,10 @@ function widgetPictures({ origin, locale }: WidgetWording) {
   });
   return {
     /** A carrier not known yet has its truck alone. */
-    mark: (carrier: CarrierInfo) => both((theme) => carrier.id === 'unknown' ? { kind: 'truck', carrier, theme } : { kind: 'mark', carrier, theme, locale }),
-    truck: (carrier: CarrierInfo) => both((theme) => ({ kind: 'truck', carrier, theme })),
-    pip: (carrier: CarrierInfo, open: boolean) => both((theme) => ({ kind: 'pip', carrier, theme, open })),
-    surface: (carrier: CarrierInfo, width: number, height: number, radius: number): WidgetSurface => {
+    mark: (carrier: CardCarrier) => both((theme) => carrier.id === 'unknown' ? { kind: 'truck', carrier, theme } : { kind: 'mark', carrier, theme, locale }),
+    truck: (carrier: CardCarrier) => both((theme) => ({ kind: 'truck', carrier, theme })),
+    pip: (carrier: CardCarrier, open: boolean) => both((theme) => ({ kind: 'pip', carrier, theme, open })),
+    surface: (carrier: CardCarrier, width: number, height: number, radius: number): WidgetSurface => {
       const url = (theme: WidgetSurfaceTheme) => widgetPictureUrl(origin, { kind: 'surface', carrier, theme, width, height, radius });
       return { light: url('light'), dark: url('dark'), any: url('any') };
     },

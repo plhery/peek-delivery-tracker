@@ -37,6 +37,7 @@ vi.mock('./store/apiRepo', () => ({
   browserStorage: mocks.browserStorage,
   createApiRepo: mocks.createApiRepo,
   clearApiCache: mocks.clearApiCache,
+  savedParcels: () => null,
 }));
 vi.mock('./store/ParcelsContext', () => ({
   ParcelsProvider: ({ children }: { children: ReactNode }) => children,

@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 // The account's screens stand in as plain words, and arrive when the test lets them.
-const mocks = vi.hoisted(() => ({ auth: {} as Record<string, unknown>, arrive: () => undefined as void, fetched: 0 }));
+const mocks = vi.hoisted(() => ({ auth: {} as Record<string, unknown>, arrive: () => undefined as void, fetched: 0, savedNeedsCatalog: false }));
 vi.mock('./auth/AuthContext', () => ({ useAuth: () => mocks.auth }));
 /**
  * The code as the next page will fetch it: it counts the fetch, and arrives when the test says, whether the page
@@ -18,6 +18,7 @@ function accountScreens() {
     return {
       ApiAccount: ({ auth, demoAddress }: { auth: { status: string }; demoAddress: boolean }) => <p>{demoAddress ? 'The demo' : auth.status === 'authenticated' ? 'The deliveries' : 'The sign-in step'}</p>,
       DemoAccount: () => <p>The demo deliveries</p>,
+      savedListNeedsCatalog: () => mocks.savedNeedsCatalog,
     };
   });
 }
@@ -39,6 +40,7 @@ async function page() {
 }
 
 beforeEach(() => {
+  mocks.savedNeedsCatalog = false;
   mocks.auth = {
     status: 'anonymous', user: null, googleEnabled: false, appleEnabled: false, emailOtpEnabled: true,
     getAccessToken: vi.fn(), signInWithGoogle: vi.fn(), signInWithApple: vi.fn(), sendCode: vi.fn(), verifyCode: vi.fn(), signOut: vi.fn(),
@@ -87,6 +89,27 @@ describe('the account’s code', () => {
     await act(async () => { mocks.arrive(); });
     expect(await screen.findByText('The deliveries', {}, WAIT)).toBeVisible();
     expect(root.dataset.entry).toBeUndefined();
+  });
+
+  it.each([[false, 'at once'], [true, 'with the carrier catalog']])('opens the deliveries this browser saved %#: %s', async (needed, when) => {
+    root.dataset.entry = 'app';
+    mocks.auth.status = 'authenticated'; mocks.auth.user = USER;
+    mocks.savedNeedsCatalog = needed;
+    const { ApiApplication } = await page();
+    const { catalogCode } = await import('./lib/catalogCode');
+    const asked = vi.fn();
+    vi.doMock('./lib/catalogReaders', () => { asked(); return new Promise(() => undefined); });
+    render(<ApiApplication />);
+    await act(async () => { mocks.arrive(); });
+    if (when === 'with the carrier catalog') {
+      await waitFor(() => expect(asked).toHaveBeenCalled(), WAIT);
+      expect(screen.getByRole('status')).toHaveTextContent('Opening your parcels…');
+      expect(root.dataset.entry).toBe('app');
+      await act(async () => { catalogCode.provide({} as never); });
+    }
+    expect(await screen.findByText('The deliveries', {}, WAIT)).toBeVisible();
+    expect(asked).toHaveBeenCalledTimes(needed ? 1 : 0);
+    vi.doUnmock('./lib/catalogReaders');
   });
 
   it('is asked for at once by a browser that holds a sign-in, at any address, unless it signed out', async () => {

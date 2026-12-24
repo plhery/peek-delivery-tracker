@@ -1,6 +1,7 @@
 import { AutoCarrierNotice } from './AutoCarrierNotice';
 import { useLayoutEffect, useRef, type ReactNode } from 'react';
-import { deliveringCarrierId, deliveryLineKey, displayedCarrierId, carrierInfo } from '../lib/carriers';
+import { displayedCarrierId, carrierInfo } from '../lib/carrierAnswers';
+import { deliveringCarrierId, deliveryLineKey } from '../lib/deliveringCarrier';
 import { localizedDatePhrase, localizedDeliveryEstimate, useI18n } from '../i18n';
 import { estimateDay, estimateDays, localizedRelativeTime, namelessParcel } from '../lib/messages';
 import { capitalized } from '../peek/parcel/summary';

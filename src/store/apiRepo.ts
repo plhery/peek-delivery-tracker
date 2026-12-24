@@ -77,6 +77,11 @@ function cachedParcels(storage: Storage | null, cacheKey: string): ParcelWithEve
   return parseCachedParcels(readCache(storage, cacheKey));
 }
 
+/** The list this browser saved for an account. */
+export function savedParcels(userId: string): ParcelWithEvents[] | null {
+  return cachedParcels(browserStorage(), `${API_CACHE_KEY}.${userId}`);
+}
+
 function readCache(storage: Storage | null, cacheKey: string): string | null {
   try {
     return storage?.getItem(cacheKey) ?? null;

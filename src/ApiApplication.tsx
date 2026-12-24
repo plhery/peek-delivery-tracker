@@ -6,11 +6,13 @@ import { useEntryFrame, useEntryHint } from './lib/entryHint';
 import { EntryFrame } from './peek/EntryFrame';
 import { useDemoAddress, useEntryExperience } from './lib/experience';
 import { useI18n } from './i18n';
+import { catalogCode } from './lib/catalogCode';
 import { usePendingInvitation } from './lib/friendInvites';
 import { PeekRoot } from './peek/PeekRoot';
 import { useLandingRoute, useParcelLinkRoute } from './peek/route';
 import { useMoveArrival } from './peek/transfer';
 import type { PeekSession } from './peek/session';
+import { demoCode } from './store/demoCode';
 import { useVisitorSession } from './peek/visitor';
 
 export function ApiApplication({ invitationRoute = false, parcelLinkId = null, demoRoute = false, landingRoute = false, deliveryEmails = false }: {
@@ -36,8 +38,14 @@ export function ApiApplication({ invitationRoute = false, parcelLinkId = null, d
   // landing is a visitor's first screen. Everything else is the account's: its code is fetched when it is about to show.
   const landingFor = (restoring: boolean) => landingAddress || (!linkId && !invitation.pending && experience.screen === 'welcome' && !restoring);
   const code = accountCode.useCode(demoAddress || auth.status === 'authenticated' || !(linkId || landingFor(false)));
+  // The demo's deliveries come with its screens: neither waits for the other.
+  demoCode.useCode(demoAddress || (auth.status !== 'loading' && auth.status !== 'authenticated' && !linkId && !landingAddress && experience.screen === 'demo'));
+  // The deliveries this browser saved are drawn at once, or with the carrier catalog when one of their carriers needs it.
+  const userId = auth.status === 'authenticated' ? auth.user?.id : undefined;
+  const withCatalog = useMemo(() => Boolean(code && userId && code.savedListNeedsCatalog(userId)), [code, userId]);
+  const catalog = catalogCode.useCode(withCatalog);
   // Someone signed in whose screens are still on their way waits as while the sign-in was being restored.
-  const status = auth.status === 'authenticated' && !code ? 'loading' : auth.status;
+  const status = auth.status === 'authenticated' && (!code || (withCatalog && !catalog)) ? 'loading' : auth.status;
   const visitor = useVisitorSession(status === 'loading' ? 'checking' : 'visitor');
   // A browser that holds a sign-in says so before the first paint: it waits for its deliveries, not at the landing.
   const restoring = useEntryHint(status !== 'loading') === 'app';

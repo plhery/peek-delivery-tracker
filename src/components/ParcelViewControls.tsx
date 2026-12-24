@@ -1,5 +1,5 @@
 import { type MessageKey, useI18n } from '../i18n';
-import { carrierInfo } from '../lib/carriers';
+import { carrierInfo } from '../lib/carrierAnswers';
 import { DEFAULT_PARCEL_SORT, PARCEL_SORTS, type ParcelSort, type ParcelStatusFilter } from '../lib/parcelView';
 import type { CarrierId } from '../types';
 

@@ -1,3 +1,5 @@
+// The catalog, which names any carrier of the device's parcels (carrierAnswers.ts).
+import '../lib/carriers';
 import { registerPageTools, type PageToolSource, type PageToolWords } from '../lib/pageTools';
 import type { ParcelWithEvents } from '../types';
 import { askAdd } from './askedAdd';

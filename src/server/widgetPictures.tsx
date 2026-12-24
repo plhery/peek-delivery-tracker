@@ -4,6 +4,8 @@ import { ImageResponse } from 'next/og';
 import type { ReactElement } from 'react';
 import { CARRIER_TRUCK, type CarrierPalette } from '../brand';
 import { PIP_FRAME } from '../components/map/pipGeometry';
+// The catalog, which names any carrier a picture's file asks for (carrierAnswers.ts).
+import '../lib/carriers';
 import { widgetPalette, type WidgetPictureRequest } from '../lib/widgetPictures';
 import { pipSvg, truckSvg, wordmark } from './carrierDrawings';
 import { GEIST, PICTURE_FACES, PICTURE_FONTS, textWidth } from './pictureFont';

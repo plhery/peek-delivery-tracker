@@ -28,10 +28,6 @@ import {
 } from './i18n';
 import type { ApiAuth } from './lib/apiClient';
 import type { SignInMethods } from './peek/session';
-import { carrierInfo, parcelNumbers } from './lib/carriers';
-import { usePostcodeMemory } from './lib/postcodeMemory';
-import { givenPostcodeCountry } from './lib/postcodeCountry';
-import { usedCarrierIds } from './lib/carrierPicker';
 import {
   isActiveParcel,
   nextPriorityParcel,
@@ -75,9 +71,7 @@ import { ShopWaitCards, shopWaitName } from './components/shopLink/ShopWaitCards
 import { ShopWaitPage } from './components/shopLink/ShopWaitPage';
 import { useShopWaits } from './components/shopLink/useShopWaits';
 import { OrderCards } from './components/orders/OrderCards';
-import { numberAsItStands } from './lib/numberAsItStands';
 import { usePageStep } from './lib/pageStep';
-import { deviceRegion } from './lib/postcodeExample';
 import { useParcelOrders } from './components/orders/useParcelOrders';
 import { keepOrder } from './lib/parcelOrdersApi';
 import type { ApiParcelOrder, ApiShopWait } from './generated/apiContract';
@@ -522,29 +516,7 @@ export default function App({
     ),
     [visibleParcels],
   );
-  const usedCarriers = useMemo(
-    () => usedCarrierIds(parcels, (carrier) => carrierInfo(carrier).capabilities.selectable),
-    [parcels],
-  );
-  const heldNumbers = useMemo(() => parcelNumbers(parcels), [parcels]);
-  const devicePostcodes = usePostcodeMemory();
   const settingsPostcode = mode === 'api' ? preferences?.deliveryPostcode ?? null : null;
-  // The delivery postcode saved in Settings first, then the account's parcels', then the ones this device gave without
-  // it. A postcode stored without its country is from the carrier's home where its lookup reads the country, and where
-  // its field takes only its own countries'.
-  const givenPostcodes = useMemo(
-    () => [
-      ...settingsPostcode ? [{ carrier: null, postcode: settingsPostcode.postcode, country: settingsPostcode.country }] : [],
-      ...[...parcels]
-        .filter((parcel) => parcel.dpdPostcode)
-        .sort((first, second) => second.createdAt.localeCompare(first.createdAt))
-        .map(({ carrier, dpdPostcode, dpdPostcodeCountry }) => ({
-          carrier, postcode: dpdPostcode, country: givenPostcodeCountry(carrier, dpdPostcodeCountry),
-        })),
-      ...devicePostcodes,
-    ],
-    [settingsPostcode, parcels, devicePostcodes],
-  );
 
   // The other cards glide into place when a parcel leaves or returns.
   async function changeList(change: () => Promise<void>) {
@@ -672,7 +644,7 @@ export default function App({
    * parcel; for anything else Add's sheet opens over the page, with the text. A refusal is thrown for the page to say.
    */
   async function addOrderNumber(order: ApiParcelOrder, text: string) {
-    const number = numberAsItStands(text, deviceRegion());
+    const number = screens?.numberToAdd(text) ?? null;
     if (!number) {
       setNumberFor({ order, text });
       setAdding(true);
@@ -991,9 +963,8 @@ export default function App({
             showAdded(id);
           }}
           onOpenParcel={(parcelId) => openParcelDetail(parcelId)}
-          postcodes={givenPostcodes}
-          usedCarriers={usedCarriers}
-          heldNumbers={heldNumbers}
+          parcels={parcels}
+          settingsPostcode={settingsPostcode}
           initialLabel={shared && 'input' in shared ? shared.input.label : undefined}
           initialTrackingInput={numberFor ? numberFor.text : shared && 'input' in shared ? shared.input.trackingInput : undefined}
           pasteOnOpen={pasteOnOpen}
@@ -1041,8 +1012,8 @@ export default function App({
             setAdding(true);
           }}
           onChangeCarrier={(p, input) => changeParcelCarrier(p.id, input)}
-          usedCarriers={usedCarriers}
-          postcodes={givenPostcodes}
+          parcels={parcels}
+          settingsPostcode={settingsPostcode}
           apiAuth={apiAuth}
           accountEmail={mode === 'api' ? accountEmail : undefined}
           onSetNotificationsMuted={(p, muted) =>

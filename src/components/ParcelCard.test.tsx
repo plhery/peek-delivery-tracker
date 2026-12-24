@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import de from '../../shared/locales/de.json';
 import { I18nProvider } from '../i18n';
 import { trackAction } from '../lib/analytics';
+import '../lib/carriers';
 import { SWIPE_ACTION_STORAGE_KEY } from '../lib/swipeAction';
 import { resetShopShown } from '../lib/shopShown';
 import { resetShopStoppedShown } from '../lib/shopStopped';

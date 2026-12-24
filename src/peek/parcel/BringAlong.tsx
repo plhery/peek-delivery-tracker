@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { CarrierTruck } from '../../components/CarrierMark';
 import { Icon } from '../../components/Icon';
@@ -8,7 +8,7 @@ import { ToastRegion } from '../../components/ToastRegion';
 import { useI18n } from '../../i18n';
 import type { ApiAuth } from '../../lib/apiClient';
 import { carrierBrand } from '../../lib/carrierBrand';
-import { carrierInfo, displayedCarrierId, formatTrackingNumber } from '../../lib/carriers';
+import { carrierInfo, displayedCarrierId, formatTrackingNumber } from '../../lib/carrierAnswers';
 import { useSheetDialog } from '../../lib/modal';
 import { useParcels } from '../../store/ParcelsContext';
 import type { ParcelRepo } from '../../types';
@@ -162,7 +162,8 @@ function BringAlong({ bring, ordersToo = false }: {
   }
 
   return <>
-    {offer && offered(offer) > 0 && <Sheet offer={offer} onClose={() => close(offer)} onBring={async (chosen) => {
+    {/* It names the carriers of parcels the account's list doesn't hold: it opens once they can be named. */}
+    <Suspense fallback={null}>{offer && offered(offer) > 0 && <Sheet offer={offer} onClose={() => close(offer)} onBring={async (chosen) => {
       setAsked(offer);
       let outcome: BroughtAlong;
       try {
@@ -181,7 +182,7 @@ function BringAlong({ bring, ordersToo = false }: {
       close(offer, full);
       if (brought || full.size) setSaid({ brought, full: full.size });
       if (brought) void retryLoad();
-    }} />}
+    }} />}</Suspense>
     <ToastRegion>{said && <div className="action-toast">
       <ToastMark kind={said.brought ? 'success' : 'archive'} />
       <span className="undo-toast__message">

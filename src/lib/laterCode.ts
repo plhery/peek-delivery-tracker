@@ -36,8 +36,8 @@ export interface LaterCode<Code> {
   read(): Code | undefined;
   /** The code, for a page that can't be drawn without it: until it is here the page is held back, and it is asked for. */
   need(): Code;
-  /** Fetches the code, and tries again as `useCode` does; when it keeps failing, reloads the page. */
-  insist(): void;
+  /** Fetches the code, and tries again as `useCode` does; when it keeps failing, reloads the page. Settles once the code is here. */
+  insist(): Promise<void>;
   /** Settles once a fetch asked for so far is over, whether it brought the code or not; at once when none was asked for. */
   settled(): Promise<void>;
   /**
@@ -110,10 +110,12 @@ export function laterCode<Code>(fetchCode: () => Promise<Code>, expected: () => 
   }
 
   let insisting = false;
-  function insist(): void {
-    if (code || insisting || typeof window === 'undefined') return;
-    insisting = true;
-    pursue(reloadForScreens);
+  function insist(): Promise<void> {
+    if (!code && !insisting && typeof window !== 'undefined') {
+      insisting = true;
+      pursue(reloadForScreens);
+    }
+    return arrival;
   }
 
   // It never fails: a page whose code could not be fetched comes alive without it, and asks again when a screen needs it.

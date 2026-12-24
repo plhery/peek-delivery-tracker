@@ -1,4 +1,4 @@
-import { carrierInfo } from './carriers';
+import { carrierInfo } from './carrierAnswers';
 import { noteSearchText } from './parcelNote';
 import {
   compareParcelPriority,

@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import type { ParcelWithEvents, ShopPause } from '../types';
 import { trackAction } from './analytics';
-import { requiresAmazonAccount } from './parcelAnswers';
+import { onlyAmazonShows } from './carrierAnswers';
 import { isDelivered } from './stages';
 
 /**
@@ -12,7 +12,7 @@ import { isDelivered } from './stages';
 export function shopStopped(parcel: Pick<ParcelWithEvents, 'shop' | 'carrier' | 'trackingNumber' | 'archivedAt' | 'events'>): ShopPause | null {
   const paused = parcel.shop?.paused;
   if (!paused || parcel.archivedAt || isDelivered(parcel.events)) return null;
-  if (parcel.carrier === 'amazon-order' || !requiresAmazonAccount(parcel.carrier, parcel.trackingNumber)) return null;
+  if (parcel.carrier === 'amazon-order' || !onlyAmazonShows(parcel.carrier, parcel.trackingNumber)) return null;
   return paused;
 }
 

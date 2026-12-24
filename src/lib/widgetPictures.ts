@@ -1,5 +1,5 @@
 import { CARRIER_PALETTES, LIVERY_VERSION, carrierBrand, type CarrierPalette } from '../brand';
-import { carrierInfo, type CarrierInfo } from './carriers';
+import { type CardCarrier, carrierInfo } from './carrierAnswers';
 import { isLocale, type Locale } from './locale';
 import type { WidgetSize } from './widgetBoard';
 
@@ -58,20 +58,20 @@ function key(text: string): string {
   return (hash >>> 0).toString(36);
 }
 
-export function widgetPalette(carrier: CarrierInfo): CarrierPalette {
+export function widgetPalette(carrier: CardCarrier): CarrierPalette {
   return carrierBrand(carrier.color, CARRIER_PALETTES[carrier.id]);
 }
 
 /** What a carrier's pictures draw: the drawing, the livery and the colours, and for its mark its name too. */
-function drawingKey(carrier: CarrierInfo, name?: string): string {
+function drawingKey(carrier: CardCarrier, name?: string): string {
   return key(JSON.stringify([DRAWING, LIVERY_VERSION, widgetPalette(carrier), name ?? null]));
 }
 
 export type WidgetPictureRequest =
-  | { kind: 'truck'; carrier: CarrierInfo; theme: WidgetTheme }
-  | { kind: 'mark'; carrier: CarrierInfo; theme: WidgetTheme; locale: Locale }
-  | { kind: 'pip'; carrier: CarrierInfo; theme: WidgetTheme; open: boolean }
-  | { kind: 'surface'; carrier: CarrierInfo; theme: WidgetSurfaceTheme; width: number; height: number; radius: number };
+  | { kind: 'truck'; carrier: CardCarrier; theme: WidgetTheme }
+  | { kind: 'mark'; carrier: CardCarrier; theme: WidgetTheme; locale: Locale }
+  | { kind: 'pip'; carrier: CardCarrier; theme: WidgetTheme; open: boolean }
+  | { kind: 'surface'; carrier: CardCarrier; theme: WidgetSurfaceTheme; width: number; height: number; radius: number };
 
 /** The picture's file name, under its current key. */
 export function widgetPictureFile(picture: WidgetPictureRequest): string {
@@ -99,7 +99,7 @@ const theme = (value: string | undefined): WidgetTheme | null => value === 'ligh
 export function readWidgetPictureFile(file: string): { picture: WidgetPictureRequest; file: string } | null {
   const [, kind, id, , rest] = FILE.exec(file) ?? [];
   if (!kind || !id || !rest) return null;
-  const carrier = carrierInfo(id as CarrierInfo['id']);
+  const carrier = carrierInfo(id as CardCarrier['id']);
   if (carrier.id !== id) return null;
   const parts = rest.split('.');
   let picture: WidgetPictureRequest | null = null;

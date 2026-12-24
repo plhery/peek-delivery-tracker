@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import { useI18n, type MessageKey } from '../i18n';
 import type { ApiFriendProfile, ApiFriendsActionResponse, ApiFriendsSnapshot } from '../generated/apiContract';
 import { FriendsError, ownFriendCard, type FriendsClient } from '../lib/friends';
@@ -9,7 +9,7 @@ import { FriendProfileForm, FriendsSheet, FriendPostcard, FriendSharingPreview }
 import type { SignInScreen } from './SignInScreen';
 import { useFriendsActivity } from './FriendsActivity';
 import App from '../App';
-import { createDemoRepo } from '../store/demoRepo';
+import { demoCode } from '../store/demoCode';
 import { ParcelsProvider } from '../store/ParcelsContext';
 import { useEntryExperience } from '../lib/experience';
 import { useAppStore } from '../SiteContext';
@@ -27,7 +27,9 @@ export function FriendInvitation({ invitation, onDismiss, client, parcels = empt
   const appStore = useAppStore();
   const activity = useFriendsActivity();
   const experience = useEntryExperience();
-  const [demoRepo, setDemoRepo] = useState<ReturnType<typeof createDemoRepo> | null>(null);
+  const [demo, setDemo] = useState(false);
+  const demoDeliveries = demoCode.useCode(demo);
+  const demoRepo = useMemo(() => demo ? demoDeliveries?.createDemoRepo() : undefined, [demo, demoDeliveries]);
   const [receipt, setReceipt] = useState<ApiFriendsActionResponse | null>(null);
   const alive = useRef(true);
   const receiptCallbacks = useRef({ invitation, activity });
@@ -88,12 +90,12 @@ export function FriendInvitation({ invitation, onDismiss, client, parcels = empt
   const notice = failure ? <div className="invitation-notice" role="alert"><p>{t(failure)}</p>{failure !== 'friends.inviteUnavailable' && <button className="text-button" onClick={() => setRetry((value) => value + 1)}>{t('common.retry')}</button>}</div> : !nickname ? <p className="invitation-notice" role="status">{t('auth.loading')}</p> : undefined;
   const ios = typeof navigator !== 'undefined' && (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
   if (demoRepo && !client) return <ParcelsProvider repo={demoRepo}>
-    <App onExitDemo={() => { experience.navigate('welcome'); setDemoRepo(null); }} />
+    <App onExitDemo={() => { experience.navigate('welcome'); setDemo(false); }} />
   </ParcelsProvider>;
   return <ArrivalScreen {...signIn} title={title} subtitle={t('friends.signInToAccept')} showConfigurationHelp={false}
     screen={invitation.pending?.opened ? 'sign-in' : 'welcome'}
     onNavigate={(screen) => {
-      if (screen === 'demo') { experience.navigate('demo'); setDemoRepo(createDemoRepo()); }
+      if (screen === 'demo') { experience.navigate('demo'); setDemo(true); }
       else invitation.setOpened(screen === 'sign-in');
     }}
     invitation={{ title, nickname: nickname ?? undefined, canOpen: !!nickname, received: !!receipt,

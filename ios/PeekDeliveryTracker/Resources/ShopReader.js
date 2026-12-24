@@ -948,6 +948,15 @@
           if (part.type === 'dayPeriod') add(half[1], fold(part.value));
         });
       });
+      // The longer words too, which Amazon's Portuguese pages write (1:39 da tarde), less those of both halves (Polish w nocy).
+      var halves = [[], []];
+      for (var hour = 0; hour < 24; hour++) {
+        parts(locale, { hour: 'numeric', hour12: true, dayPeriod: 'long' }, Date.UTC(2021, 11, 13, hour, 30)).forEach(function (part) {
+          if (part.type === 'dayPeriod') add(halves[hour < 12 ? 0 : 1], fold(part.value));
+        });
+      }
+      halves[0].forEach(function (word) { if (halves[1].indexOf(word) < 0) add(made.am, word); });
+      halves[1].forEach(function (word) { if (halves[0].indexOf(word) < 0) add(made.pm, word); });
       var time = parts(locale, { hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }, Date.UTC(2021, 11, 13, 15, 30));
       time.forEach(function (part, index) {
         var value = part.value.trim();

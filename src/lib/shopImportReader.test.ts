@@ -469,6 +469,18 @@ describe('the shop reader on Amazon', () => {
       .toEqual([{ at: '2026-12-08T14:30:00+01:00', text: 'En reparto', place: null, stage: 'out_for_delivery' }]);
   });
 
+  it('reads an afternoon in the words a page tells it in, which are longer in Portuguese than in the engine\'s short ones', () => {
+    const day = (lang: string, date: string, hours: string[]) => times(updatesPage(lang, 'Europe/Madrid',
+      [[date, hours.map((hour, index) => [hour, `Update ${index}`])]]), 'amazon.es').map((at) => at.slice(11, 16));
+    expect(day('pt-PT', '11 de dezembro', ['8:39 da tarde', '1:39 da tarde', '12:10 da tarde', '9:38 da manhã', '12:05 da manhã']))
+      .toEqual(['20:39', '13:39', '12:10', '09:38', '00:05']);
+    expect(day('pt-PT', '11 de dezembro', ['1:39 PM', '1:38 p.m.', '9:38 AM'])).toEqual(['13:39', '13:38', '09:38']);
+    expect(day('es-ES', '11 de diciembre', ['8:39 p. m.', '1:39 de la tarde', '9:38 a. m.'])).toEqual(['20:39', '13:39', '09:38']);
+    expect(day('nl-NL', '11 december', ['1:39 p.m.', '9:38 a.m.', '13:20'])).toEqual(['13:39', '09:38', '13:20']);
+    // A word of both halves of the day tells neither: Polish says "w nocy" at 23:00 and at 01:00.
+    expect(day('pl-PL', '11 grudnia', ['1:39 w nocy', '3:10 po południu'])).toEqual(['01:39', '15:10']);
+  });
+
   it('dates updates in any language from the engine\'s calendar data: month names beside a day, marks, digits, numbers', () => {
     // Japanese: numbers each followed by their mark, the day's mark run into the weekday, before noon in its words.
     const japanese = updatesPage('ja-JP', 'Asia/Tokyo', [

@@ -27,12 +27,19 @@ import { KeepPendingInDemo, KeepPendingParcel } from './peek/KeepPending';
 import { BringAlongInDemo, BringAlongParcels } from './peek/parcel/BringAlong';
 import { NoticeToast } from './peek/parcel/Toast';
 import { PeekRoot } from './peek/PeekRoot';
-import { keepParcelLink } from './peek/pending';
+import { clearPendingKeep, keepParcelLink } from './peek/pending';
 import { leaveParcelLink, openLanding } from './peek/route';
-import { rememberPendingAdd } from './peek/pendingAdd';
+import { clearPendingAdd, rememberPendingAdd, stepWish } from './peek/pendingAdd';
+import { signInsFor } from './lib/signInWish';
 import { listedSource, usePageTools } from './lib/pageTools';
 import type { PeekSession, SignInMethods } from './peek/session';
 import type { ParcelRepo } from './types';
+
+/** What was asked for before signing in ends with the account's stay: the next one here is not given it. */
+function forgetWishes() {
+  clearPendingKeep();
+  clearPendingAdd();
+}
 
 /**
  * Everything behind the front door in a build with accounts: the deliveries
@@ -74,6 +81,7 @@ export function ApiAccount({ auth, experience, invitation, demoAddress, linkId, 
       void disablePushNotifications(sessionAuth).catch(() => undefined);
       clearApiCache(storage, sessionAuth.userId);
     }
+    forgetWishes();
     const completion = signOut();
     navigate('welcome');
     await completion;
@@ -109,6 +117,7 @@ export function ApiAccount({ auth, experience, invitation, demoAddress, linkId, 
     // The account's push rows went with it; alerts on parcel links keep the browser's subscription.
     void releasePushSubscription().catch(() => undefined);
     clearApiCache(storage, apiAuth.userId);
+    forgetWishes();
     await signOut();
     navigate('welcome');
   }, [apiAuth, signOut, storage, navigate]);
@@ -155,16 +164,7 @@ export function ApiAccount({ auth, experience, invitation, demoAddress, linkId, 
       <ArrivalScreen
         screen="sign-in"
         onNavigate={leaveSignIn}
-        configured={auth.status !== 'unconfigured'}
-        googleEnabled={auth.googleEnabled}
-        appleEnabled={auth.appleEnabled}
-        oidcName={auth.oidcName}
-        signInWithOidc={auth.signInWithOidc}
-        emailOtpEnabled={auth.emailOtpEnabled}
-        signInWithGoogle={auth.signInWithGoogle}
-        signInWithApple={auth.signInWithApple}
-        sendCode={auth.sendCode}
-        verifyCode={auth.verifyCode}
+        {...signInsFor(signInWith, stepWish)}
       />
     );
   }

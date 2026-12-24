@@ -15,6 +15,7 @@ import { useI18n } from '../i18n';
 import { abortable } from '../lib/apiClient';
 import { whenIdle } from '../lib/idle';
 import { rememberRequestedParcel } from '../lib/requestedParcel';
+import { signedInAs, signInBegins, signInCompletes } from '../lib/signInWish';
 import { browserStorage, clearApiCache } from '../store/apiRepo';
 import { clearWidgetBoard } from '../lib/widgetBoardCache';
 import { holdsSignIn } from './savedSignIn';
@@ -168,6 +169,9 @@ export function AuthProvider({
   // The SDK also says SIGNED_IN when it restores a saved session. A sign-in is
   // complete only after a code entered here or a sign-in redirect.
   const signingIn = useRef(signInRedirect());
+  // What a visitor asked for goes to the account of the sign-in begun for it: one under way here, or the one this page
+  // returned from (`return`), which is over once the page has a session or knows it has none.
+  const completing = useRef<'here' | 'return' | null>(signInRedirect() ? 'return' : null);
   const [state, setState] = useState<Pick<AuthState, 'status' | 'user' | 'accessToken' | 'signal'>>(
     () => ({ ...(configured ? { status: 'loading' as const, user: null, accessToken: null }
       : sessionState(false, null)), signal: initialController.signal }),
@@ -176,6 +180,9 @@ export function AuthProvider({
     if (storage?.blocked) session = null;
     const next = sessionState(configured, session);
     const userId = next.user?.id ?? null;
+    if (userId && completing.current) signInCompletes(userId);
+    if (userId || completing.current === 'return') completing.current = null;
+    signedInAs(userId);
     if (identity.current.userId !== userId || identity.current.controller.signal.aborted) {
       identity.current.controller.abort();
       if (identity.current.userId) {
@@ -270,6 +277,7 @@ export function AuthProvider({
   const signInWithProvider = useCallback(async (provider: 'google' | 'apple' | OidcConfig['provider']) => {
     const event = provider === 'apple' ? 'sign-in-apple' : provider === 'google' ? 'sign-in-google' : 'sign-in-oidc';
     trackAction(event, 'started');
+    signInBegins();
     const { auth } = client ?? await requestClient();
     await logout.current;
     storage?.allowSignIn();
@@ -293,22 +301,25 @@ export function AuthProvider({
 
   const verifyCode = useCallback(async (email: string, code: string) => {
     trackAction('sign-in-code-verify', 'started');
+    signInBegins();
     const { auth } = client ?? await requestClient();
     await logout.current;
     storage?.allowSignIn();
     signingIn.current = true;
+    completing.current = 'here';
     const { data, error } = await auth.verifyOtp({
       email,
       token: code,
       type: 'email',
     });
-    if (error) { signingIn.current = false; trackAction('sign-in-code-verify', 'error'); throw error; }
+    if (error) { signingIn.current = false; completing.current = null; trackAction('sign-in-code-verify', 'error'); throw error; }
     trackAction('sign-in-code-verify', 'success');
     if (!data.session) throw new Error('The sign-in code did not create a session');
     acceptSession(data.session);
   }, [client, requestClient, acceptSession, storage]);
 
   const signInWithPassword = useCallback(async (email: string, password: string) => {
+    signInBegins();
     const { auth } = client ?? await requestClient();
     await logout.current;
     storage?.allowSignIn();

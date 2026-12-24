@@ -284,6 +284,7 @@ export default function App({
   // A share opens the add sheet: filled in with what came, or saying why nothing did. So does what a visitor typed at
   // the door before signing in to follow it, and a link to a number (`/track#<number>`), which waits there to be added.
   // The app icon's menu opens it too, to type a number or with the clipboard's.
+  const userId = apiAuth?.userId;
   useEffect(() => {
     let active = true;
     // Kept for a second run of this effect, as in development: the address no longer names them then.
@@ -294,7 +295,7 @@ export default function App({
     void readSharedParcel().then((received) => {
       if (!active) return;
       if (received && 'input' in received) trackAction('parcel-share-received');
-      const waiting = received ? null : takePendingAdd();
+      const waiting = received ? null : takePendingAdd(userId);
       const link = received || (waiting && linked && linkNames(linked, waiting)) ? null : linked;
       // Another number in each: the field takes both, the link's first, and Add offers the two.
       const given = [link?.text, waiting].filter(Boolean).join('\n');
@@ -314,7 +315,7 @@ export default function App({
     return () => {
       active = false;
     };
-  }, []);
+  }, [userId]);
 
   useEffect(() => {
     if (!undoItem || undoing || undoError) return;

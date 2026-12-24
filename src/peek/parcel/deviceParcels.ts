@@ -42,6 +42,17 @@ export function markOffered(ids: readonly string[]): void {
   }
 }
 
+/** Asks about a parcel at the next sign-in whatever was answered before: someone wanted it kept since. */
+export function offerAgain(id: string): void {
+  const offered = [...offeredParcels()].filter((other) => other !== id);
+  try {
+    window.localStorage.setItem(BRING_ALONG_STORAGE_KEY, JSON.stringify(offered));
+    memory = null;
+  } catch {
+    memory = offered;
+  }
+}
+
 /**
  * Whether an account can take the parcel: one looked up here, whose key the device holds, or one shared with
  * it whose link, as last read, lets its viewers keep it (the number shown, a gift once it has arrived). One the

@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import { ApiAuthenticationError, type ApiAuth } from '../lib/apiClient';
 import { withDeliveryMark } from '../lib/markedDelivery';
+import { isWishOf, newWish } from '../lib/signInWish';
 import { ParcelAlreadyExistsError, type ParcelRepo } from '../types';
 import { claimParcelLinks, forgetParcelLink, markKeptDelivered, readParcelLink } from './links';
 import { isParcelLinkId, type ParcelClaimResult } from './linkModel';
@@ -11,8 +12,9 @@ import { forgetRecent, recentFor } from './recents';
 /**
  * "Keep it after signing in": a note of the parcel link to keep, held for
  * this tab so it survives the round trip to a sign-in provider and back to
- * `/`. Only the link id is noted, and whether signing in was for the delivery
- * email; the key and the name stay with the device's copy of the parcel.
+ * `/`. Only the link id is noted, its wish (signInWish.ts), and whether signing
+ * in was for the delivery email; the key and the name stay with the device's
+ * copy of the parcel. The account of another sign-in is asked instead.
  */
 export const PENDING_KEEP_STORAGE_KEY = 'sdt.peek.pendingKeep.v1'; // gitleaks:allow -- sessionStorage name, not a credential
 const MAX_AGE_MS = 24 * 60 * 60_000;
@@ -27,10 +29,14 @@ function stored(): string | null {
   try { return window.sessionStorage.getItem(PENDING_KEEP_STORAGE_KEY); } catch { return memory; }
 }
 
-/** Notes the parcel to keep once someone is signed in; with `email`, they signed in to be emailed when it arrives. */
-export function rememberPendingKeep(id: string, { email = false, now = Date.now() }: { email?: boolean; now?: number } = {}): void {
-  if (!isParcelLinkId(id)) return;
-  memory = JSON.stringify({ id, at: now, ...(email ? { email: true } : {}) });
+/**
+ * Notes the parcel to keep once someone is signed in; with `email`, they signed in to be emailed when it arrives.
+ * Returns the wish the sign-in is to be started for.
+ */
+export function rememberPendingKeep(id: string, { email = false, now = Date.now() }: { email?: boolean; now?: number } = {}): string | null {
+  if (!isParcelLinkId(id)) return null;
+  const wish = newWish();
+  memory = JSON.stringify({ id, at: now, wish, ...(email ? { email: true } : {}) });
   try {
     window.sessionStorage.setItem(PENDING_KEEP_STORAGE_KEY, memory);
     inMemory = false;
@@ -38,13 +44,14 @@ export function rememberPendingKeep(id: string, { email = false, now = Date.now(
     inMemory = true;
   }
   changed();
+  return wish;
 }
 
-function freshNote(now: number): { id: string; email: boolean } | null {
+function freshNote(now: number): { id: string; email: boolean; wish: unknown } | null {
   try {
-    const note = JSON.parse(stored() ?? 'null') as { id?: unknown; at?: unknown; email?: unknown } | null;
+    const note = JSON.parse(stored() ?? 'null') as { id?: unknown; at?: unknown; email?: unknown; wish?: unknown } | null;
     const age = now - Number(note?.at);
-    return note && isParcelLinkId(note.id) && age >= 0 && age < MAX_AGE_MS ? { id: note.id, email: note.email === true } : null;
+    return note && isParcelLinkId(note.id) && age >= 0 && age < MAX_AGE_MS ? { id: note.id, email: note.email === true, wish: note.wish } : null;
   } catch {
     return null;
   }
@@ -55,12 +62,24 @@ export function pendingKeep(now = Date.now()): string | null {
   return freshNote(now)?.id ?? null;
 }
 
-/** Drops the note; with an id, only when the note is about that link. */
+/** Drops the note, and an outcome nobody heard; with an id, only the note, and only when it is about that link. */
 export function clearPendingKeep(id?: string): void {
   if (id !== undefined && pendingKeep() !== id) return;
+  if (id === undefined) unheard = null;
   memory = null;
   try { window.sessionStorage.removeItem(PENDING_KEEP_STORAGE_KEY); } catch { /* Nothing was stored. */ }
   changed();
+}
+
+/**
+ * A parcel noted for another sign-in than the one this account came from: whoever asked may be another person. The note
+ * is dropped and its link returned, for the account to be asked about it.
+ */
+export function takeDoubtfulKeep(userId: string): string | null {
+  const note = freshNote(Date.now());
+  if (!note || isWishOf(note.wish, userId)) return null;
+  clearPendingKeep(note.id);
+  return note.id;
 }
 
 function subscribe(notify: () => void) {
@@ -140,15 +159,15 @@ export async function keepParcelLink(id: string, auth: ApiAuth, signal?: AbortSi
 const keeping = new Set<string>();
 
 /**
- * After sign-in: keeps the parcel the visitor asked to keep, once, and
- * announces how it ended. For someone who signed in to be emailed, `emailOn`
+ * After sign-in: keeps the parcel the visitor asked to keep, once, in the
+ * account of the sign-in begun for it, and announces how it ended. For someone who signed in to be emailed, `emailOn`
  * switches the delivery email on once the parcel is in the account, and the
  * outcome says whether it is. Without an answer the note stays for the next
  * visit of this tab.
  */
 export async function keepPendingParcel(auth: ApiAuth, emailOn?: () => Promise<boolean>): Promise<KeepOutcome | null> {
   const note = freshNote(Date.now());
-  if (!note || keeping.has(note.id)) return null;
+  if (!note || !isWishOf(note.wish, auth.userId) || keeping.has(note.id)) return null;
   const { id } = note;
   keeping.add(id);
   try {

@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { useEntryExperience, type EntryScreen } from '../lib/experience';
 import { clearPendingKeep, rememberPendingKeep } from './pending';
+import { clearPendingAdd } from './pendingAdd';
 import { leaveParcelLink, parcelLinkIdFromPath } from './route';
 import type { PeekSession } from './session';
 
@@ -21,7 +22,7 @@ function signInFrom(): string | null {
  * back from the sign-in step returns to that parcel page, not the front door.
  */
 export function useVisitorSession(account: 'checking' | 'visitor'): PeekSession & {
-  /** The sign-in step's own navigation: going back abandons the parcel that was to be kept. */
+  /** The sign-in step's own navigation: going back abandons the parcel that was to be kept, and the text to add. */
   leaveSignIn(next: EntryScreen): void;
 } {
   const { navigate } = useEntryExperience();
@@ -34,7 +35,10 @@ export function useVisitorSession(account: 'checking' | 'visitor'): PeekSession 
       navigate('sign-in');
     },
     leaveSignIn(next: EntryScreen) {
-      if (next === 'welcome') clearPendingKeep();
+      if (next === 'welcome') {
+        clearPendingKeep();
+        clearPendingAdd();
+      }
       if (next === 'welcome' && signInFrom()) {
         // The parcel's own step is the one before: the sign-in step ends once the page is back.
         window.addEventListener('popstate', () => navigate(next), { once: true });

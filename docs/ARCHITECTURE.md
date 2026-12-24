@@ -234,6 +234,10 @@ Key server modules:
   - The device that made the lookup also gets an owner key, once; the database keeps its
     SHA-256. With the key (`X-Parcel-Key`) the caller sees the full tracking number, may
     change its carrier on the same link, forget the parcel, and keep it after signing in.
+  - A parcel to keep, or a text to add, that a visitor asked for before signing in goes only to the
+    account of the sign-in begun for it in that tab ([`signInWish.ts`](../src/lib/signInWish.ts)),
+    and signing out drops it. Any other account is asked "Bring these parcels too?" about the parcel,
+    and does not see the text.
   - A lookup a guest's app imported from a shop (Import from shops) is a parcel of its own,
     filed under the shop's site, which no other lookup of the number joins and which moves to
     no other lookup's parcel when its carrier changes. Only the owner key posts the phone's

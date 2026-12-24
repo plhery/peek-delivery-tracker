@@ -157,7 +157,7 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
   const [unlock, setUnlock] = useState<UnlockReason | null>(null);
   const unlockFor = useCallback((reason: UnlockReason) => {
     if (signInWith) return setUnlock(reason);
-    rememberPendingAdd(state.text);
+    rememberPendingAdd(state.text, { step: true });
     onSignIn();
   }, [signInWith, onSignIn, state.text]);
   const form = useRef<HTMLFormElement>(null);
@@ -192,7 +192,7 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
   const found = shopLink.applies && surveyed.nothing ? { ...surveyed, nothing: false } : surveyed;
   // Waiting for the shop is the account's: the link goes to the deliveries' Add, after signing in for a visitor.
   const waitForShop = () => {
-    rememberPendingAdd(state.text);
+    rememberPendingAdd(state.text, { step: true });
     if (mine) mine();
     else onSignIn();
   };

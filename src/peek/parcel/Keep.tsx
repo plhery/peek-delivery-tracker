@@ -10,6 +10,7 @@ import { carrierBrand } from '../../lib/carrierBrand';
 import { carrierInfo, type CarrierInfo } from '../../lib/carriers';
 import { closeSentCodeSheet } from '../../lib/codeFirst';
 import { useSheetDialog } from '../../lib/modal';
+import { signInsFor } from '../../lib/signInWish';
 import { countryName } from 'universal-parcel-scraper/app';
 import type { ParcelWithEvents } from '../../types';
 import { closeAccountInvitation, showAccountInvitation } from '../accountInvitation';
@@ -80,10 +81,6 @@ export function KeepSheet({ linkId, carrier, title, summary, email = false, meth
   }, first);
   // Open again for a code sent before the page loaded, the sheet starts in the code's field.
   useLayoutEffect(() => { first.current = dialog.current?.querySelector<HTMLElement>('#sign-in-code') ?? close.current; }, [dialog]);
-  const noted = <Arguments extends unknown[]>(signIn: ((...values: Arguments) => Promise<void>) | undefined) => signIn && ((...values: Arguments) => {
-    rememberPendingKeep(linkId, { email });
-    return signIn(...values);
-  });
 
   return createPortal(<div className="sheet-backdrop" onClick={dismiss}>
     <div ref={dialog} className="sheet peekp-keepsheet" role="dialog" aria-modal="true" aria-labelledby="peekp-keepsheet-title" tabIndex={-1} onClick={(event) => event.stopPropagation()}>
@@ -97,8 +94,8 @@ export function KeepSheet({ linkId, carrier, title, summary, email = false, meth
         <span><strong>{title}</strong><small>{summary}</small></span>
       </div>
       <p className="peekp-keepsheet__what">{what}</p>
-      <SignInScreen {...methods} card title={t('link.keep.action')} subtitle={what} codeSheet={email ? 'email' : 'keep'}
-        signInWithGoogle={noted(methods.signInWithGoogle)} signInWithApple={noted(methods.signInWithApple)} signInWithOidc={noted(methods.signInWithOidc)} verifyCode={noted(methods.verifyCode)!} />
+      <SignInScreen {...signInsFor(methods, () => rememberPendingKeep(linkId, { email }))} card title={t('link.keep.action')} subtitle={what}
+        codeSheet={email ? 'email' : 'keep'} />
     </div>
   </div>, document.body);
 }

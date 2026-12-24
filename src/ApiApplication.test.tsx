@@ -3,15 +3,17 @@ import userEvent from '@testing-library/user-event';
 import type { ReactNode } from 'react';
 import { hydrateRoot } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { ApiApplication } from './ApiApplication';
 import { CARRIER_HANDOFF_STORAGE_KEY, writeCarrierHandoff } from './lib/carrierHandoff';
 import './test/accountCode';
 import './test/parcelCode';
 import { onKeepOutcome, pendingKeep, rememberPendingKeep, type KeepOutcome } from './peek/pending';
+import { rememberPendingAdd, takePendingAdd } from './peek/pendingAdd';
 import { forgetAllRecents, recentFor, rememberParcel, renameParcel } from './peek/recents';
 import { openParcelLink } from './peek/route';
 import { LINK_ID, OWNER_KEY, testView } from './test/parcelLinks';
+import { askToKeep } from './test/pendingKeep';
 
 const mocks = vi.hoisted(() => ({
   auth: {} as Record<string, unknown>,
@@ -465,6 +467,8 @@ describe('ApiApplication', () => {
     expect(pendingKeep()).toBe(LINK_ID);
     expect(claims(fetch)).toHaveLength(0);
 
+    // The parcel's own sheet notes it again as the sign-in starts.
+    askToKeep(USER.id);
     mocks.auth.status = 'authenticated';
     mocks.auth.user = USER;
     result.rerender(<ApiApplication parcelLinkId={LINK_ID} />);
@@ -497,6 +501,24 @@ describe('ApiApplication', () => {
     expect(mocks.auth.signOut).toHaveBeenCalledOnce();
     expect(mocks.clearApiCache).toHaveBeenCalledWith(window.localStorage, USER.id);
     expect(window.localStorage.getItem('sdt.web.experience.v1')).toBe('welcome');
+  });
+
+  it.each(['Sign out', 'Delete'])('leaves nothing asked for before signing in to the next account: %s', async (action) => {
+    mocks.auth.status = 'authenticated';
+    mocks.auth.user = USER;
+    mocks.deleteAccount.mockResolvedValue(undefined);
+    mocks.releasePushSubscription.mockResolvedValue(undefined);
+    vi.stubGlobal('fetch', vi.fn(async () => { throw new TypeError('offline'); }));
+    onTestFinished(() => { vi.unstubAllGlobals(); });
+    askToKeep(USER.id);
+    render(<ApiApplication />);
+    rememberPendingAdd('1ZDEMO202600000001');
+    await act(async () => { await Promise.resolve(); });
+    expect(pendingKeep()).toBe(LINK_ID);
+    await userEvent.setup().click(screen.getByRole('button', { name: action }));
+    await waitFor(() => expect(mocks.auth.signOut).toHaveBeenCalledOnce());
+    expect(pendingKeep()).toBeNull();
+    expect(takePendingAdd()).toBeNull();
   });
 
   it('renders loading and both sign-in configuration states', () => {

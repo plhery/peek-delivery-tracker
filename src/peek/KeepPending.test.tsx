@@ -2,8 +2,9 @@ import { render, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getNotificationPreferences, saveNotificationPreferences, type NotificationPreferences } from '../lib/pushNotifications';
 import { LINK_ID } from '../test/parcelLinks';
+import { askToKeep } from '../test/pendingKeep';
 import { KeepPendingParcel } from './KeepPending';
-import { clearPendingKeep, onKeepOutcome, rememberPendingKeep, type KeepOutcome } from './pending';
+import { clearPendingKeep, onKeepOutcome, type KeepOutcome } from './pending';
 
 const mocks = vi.hoisted(() => ({ claim: vi.fn(), retryLoad: vi.fn(), send: vi.fn() }));
 vi.mock('./links', async (original) => ({ ...await original<typeof import('./links')>(), claimParcelLinks: mocks.claim }));
@@ -36,7 +37,7 @@ afterEach(() => { stop(); clearPendingKeep(); sessionStorage.clear(); });
 
 describe('the deliveries of someone who just signed in', () => {
   it('take the parcel they asked to keep, and reload with it', async () => {
-    rememberPendingKeep(LINK_ID);
+    askToKeep('user-1');
     render(<KeepPendingParcel auth={session()} />);
     await waitFor(() => expect(mocks.retryLoad).toHaveBeenCalledOnce());
     expect(heard).toEqual([{ id: LINK_ID, outcome: 'kept', packageId: 'p1', name: null }]);
@@ -46,7 +47,7 @@ describe('the deliveries of someone who just signed in', () => {
   });
 
   it('switch the delivery email on for someone who signed in to get it, and say so with the parcel', async () => {
-    rememberPendingKeep(LINK_ID, { email: true });
+    askToKeep('user-1', { email: true });
     const auth = session();
     render(<KeepPendingParcel auth={auth} />);
     await waitFor(() => expect(mocks.retryLoad).toHaveBeenCalledOnce());
@@ -55,7 +56,7 @@ describe('the deliveries of someone who just signed in', () => {
   });
 
   it('leave the email alone when the account could not take the parcel', async () => {
-    rememberPendingKeep(LINK_ID, { email: true });
+    askToKeep('user-1', { email: true });
     mocks.claim.mockResolvedValue([{ id: LINK_ID, outcome: 'quota' }]);
     render(<KeepPendingParcel auth={session()} />);
     await waitFor(() => expect(heard).toEqual([{ id: LINK_ID, outcome: 'quota', name: null }]));

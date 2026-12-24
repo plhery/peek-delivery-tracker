@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 
 import { ApiAuthenticationError } from '../lib/apiClient';
 import { createDemoRepo } from '../store/demoRepo';
 import { LINK_ID, OTHER_LINK_ID, OWNER_KEY, testView } from '../test/parcelLinks';
+import { askToKeep } from '../test/pendingKeep';
 import { createDemoLinks } from './demoLinks';
 import { ParcelLinkError, type ParcelLinksClient } from './links';
 import {
@@ -14,6 +15,7 @@ import {
   PENDING_KEEP_STORAGE_KEY,
   pendingKeep,
   rememberPendingKeep,
+  takeDoubtfulKeep,
   type KeepOutcome,
 } from './pending';
 import * as keptNotes from './keptNotes';
@@ -43,12 +45,12 @@ beforeEach(() => {
 afterEach(() => { stop(); clearPendingKeep(); forgetAllRecents(); sessionStorage.clear(); vi.restoreAllMocks(); });
 
 describe('the note of a parcel to keep', () => {
-  it('lasts for this tab, for a day, and holds only the link id', () => {
+  it('lasts for this tab, for a day, and holds only the link id and its wish', () => {
     const now = Date.parse('2026-10-02T08:00:00Z');
     expect(pendingKeep(now)).toBeNull();
     rememberPendingKeep(LINK_ID, { now });
     expect(pendingKeep(now)).toBe(LINK_ID);
-    expect(JSON.parse(sessionStorage.getItem(PENDING_KEEP_STORAGE_KEY)!)).toEqual({ id: LINK_ID, at: now });
+    expect(JSON.parse(sessionStorage.getItem(PENDING_KEEP_STORAGE_KEY)!)).toEqual({ id: LINK_ID, at: now, wish: expect.any(String) });
     expect(localStorage.getItem(PENDING_KEEP_STORAGE_KEY)).toBeNull();
     expect(pendingKeep(now + 24 * 3_600_000 - 1)).toBe(LINK_ID);
     expect(pendingKeep(now + 24 * 3_600_000)).toBeNull();
@@ -60,11 +62,11 @@ describe('the note of a parcel to keep', () => {
   it('says that signing in was for the email only when it was', () => {
     const now = Date.parse('2026-10-02T08:00:00Z');
     rememberPendingKeep(LINK_ID, { email: true, now });
-    expect(JSON.parse(sessionStorage.getItem(PENDING_KEEP_STORAGE_KEY)!)).toEqual({ id: LINK_ID, at: now, email: true });
+    expect(JSON.parse(sessionStorage.getItem(PENDING_KEEP_STORAGE_KEY)!)).toEqual({ id: LINK_ID, at: now, wish: expect.any(String), email: true });
     expect(pendingKeep(now)).toBe(LINK_ID);
     // A later wish to keep it replaces the note, email and all.
     rememberPendingKeep(LINK_ID, { now });
-    expect(JSON.parse(sessionStorage.getItem(PENDING_KEEP_STORAGE_KEY)!)).toEqual({ id: LINK_ID, at: now });
+    expect(JSON.parse(sessionStorage.getItem(PENDING_KEEP_STORAGE_KEY)!)).toEqual({ id: LINK_ID, at: now, wish: expect.any(String) });
   });
 
   it('is dropped on request, for a given link only when it is the noted one', () => {
@@ -110,7 +112,7 @@ describe('keeping after sign-in', () => {
   it('claims the noted parcel once with the device’s key and name, then drops the device’s copy', async () => {
     rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView() });
     renameParcel(LINK_ID, 'New sneakers');
-    rememberPendingKeep(LINK_ID);
+    askToKeep('user-1');
     let answer: (results: unknown) => void = () => undefined;
     mocks.claim.mockReturnValueOnce(new Promise((resolve) => { answer = resolve; }));
     const first = keepPendingParcel(auth);
@@ -131,7 +133,7 @@ describe('keeping after sign-in', () => {
   it('sends the device’s note with the claim, and marks its files for the account’s parcel before the copy goes', async () => {
     rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView() });
     noteParcel(LINK_ID, 'Door code 4812');
-    rememberPendingKeep(LINK_ID);
+    askToKeep('user-1');
     const handed = vi.spyOn(keptNotes, 'handOverNoteFiles').mockImplementation(async () => {
       // The link is still on the device while its files are handed over.
       expect(recentFor(LINK_ID)).not.toBeNull();
@@ -146,7 +148,7 @@ describe('keeping after sign-in', () => {
   it('sends the shop the device knows with the claim', async () => {
     rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView() });
     shopParcel(LINK_ID, 'Lamp Shop');
-    rememberPendingKeep(LINK_ID);
+    askToKeep('user-1');
     mocks.claim.mockResolvedValueOnce([{ id: LINK_ID, outcome: 'kept', packageId: 'p1' }]);
     await keepPendingParcel(auth);
     expect(mocks.claim).toHaveBeenCalledWith([{ id: LINK_ID, key: OWNER_KEY, label: null, shop: 'Lamp Shop' }], auth, undefined);
@@ -156,7 +158,7 @@ describe('keeping after sign-in', () => {
     rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView() });
     archiveRecent(LINK_ID, true);
     noteLink(LINK_ID, { muted: true });
-    rememberPendingKeep(LINK_ID);
+    askToKeep('user-1');
     mocks.claim.mockResolvedValueOnce([{ id: LINK_ID, outcome: 'kept', packageId: 'p1' }]);
     await keepPendingParcel(auth);
     expect(mocks.claim.mock.calls[0][0]).toMatchObject([{ id: LINK_ID, muted: true, archived: true }]);
@@ -166,7 +168,7 @@ describe('keeping after sign-in', () => {
   it('drops the device’s copy for a parcel the account already follows, and keeps it when the account cannot take it', async () => {
     for (const [result, kept] of [['already', false], ['quota', true], ['unavailable', true]] as const) {
       rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView() });
-      rememberPendingKeep(LINK_ID);
+      askToKeep('user-1');
       mocks.claim.mockResolvedValueOnce([{ id: LINK_ID, outcome: result }]);
       expect(await keepPendingParcel(auth)).toMatchObject({ outcome: result });
       expect(recentFor(LINK_ID) !== null).toBe(kept);
@@ -180,13 +182,13 @@ describe('keeping after sign-in', () => {
     const emailOn = vi.fn(async () => true);
     const kept = [{ id: LINK_ID, outcome: 'kept', packageId: 'p1' }];
     // Signing in to keep a parcel asks for no email.
-    rememberPendingKeep(LINK_ID);
+    askToKeep('user-1');
     mocks.claim.mockResolvedValue(kept);
     expect(await keepPendingParcel(auth, emailOn)).toEqual({ id: LINK_ID, outcome: 'kept', packageId: 'p1', name: null });
     expect(emailOn).not.toHaveBeenCalled();
 
     for (const outcome of ['kept', 'already'] as const) {
-      rememberPendingKeep(LINK_ID, { email: true });
+      askToKeep('user-1', { email: true });
       mocks.claim.mockResolvedValue([{ id: LINK_ID, outcome, packageId: 'p1' }]);
       // The parcel is in the account before the email is switched, and the deliveries hear of both at once.
       emailOn.mockImplementationOnce(async () => {
@@ -201,7 +203,7 @@ describe('keeping after sign-in', () => {
     expect(emailOn).toHaveBeenCalledTimes(2);
 
     // A parcel the account cannot take leaves the email as it was.
-    rememberPendingKeep(LINK_ID, { email: true });
+    askToKeep('user-1', { email: true });
     mocks.claim.mockResolvedValue([{ id: LINK_ID, outcome: 'quota' }]);
     expect(await keepPendingParcel(auth, emailOn)).toEqual({ id: LINK_ID, outcome: 'quota', name: null });
     expect(emailOn).toHaveBeenCalledTimes(2);
@@ -209,13 +211,13 @@ describe('keeping after sign-in', () => {
     // An email that stayed off, or could not be switched, is not announced as on; the parcel is kept all the same.
     mocks.claim.mockResolvedValue(kept);
     for (const answer of [async () => false, async () => { throw new Error('offline'); }]) {
-      rememberPendingKeep(LINK_ID, { email: true });
+      askToKeep('user-1', { email: true });
       emailOn.mockImplementationOnce(answer);
       expect(await keepPendingParcel(auth, emailOn)).toEqual({ id: LINK_ID, outcome: 'kept', packageId: 'p1', name: null });
       expect(pendingKeep()).toBeNull();
     }
     // Nothing to switch it on with: the parcel is kept as before.
-    rememberPendingKeep(LINK_ID, { email: true });
+    askToKeep('user-1', { email: true });
     expect(await keepPendingParcel(auth)).toEqual({ id: LINK_ID, outcome: 'kept', packageId: 'p1', name: null });
   });
 
@@ -248,7 +250,7 @@ describe('keeping after sign-in', () => {
 
   it('leaves the note for the next visit when no answer comes, and says nothing when the sign-in ended', async () => {
     rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView() });
-    rememberPendingKeep(LINK_ID);
+    askToKeep('user-1');
     mocks.claim.mockRejectedValueOnce(new ParcelLinkError('offline'));
     expect(await keepPendingParcel(auth)).toEqual({ id: LINK_ID, outcome: 'failed', name: null });
     expect(pendingKeep()).toBe(LINK_ID);
@@ -261,6 +263,35 @@ describe('keeping after sign-in', () => {
     expect(await keepPendingParcel({ ...auth, signal: ended.signal })).toBeNull();
     expect(heard.map(({ outcome }) => outcome)).toEqual(['failed']);
     expect(pendingKeep()).toBe(LINK_ID);
+  });
+
+  it('claims nothing for an account the sign-in begun for it did not end in, and says which parcel to ask about', async () => {
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView() });
+    // Asked for, but this account came another way.
+    rememberPendingKeep(LINK_ID, { email: true });
+    const emailOn = vi.fn(async () => true);
+    expect(await keepPendingParcel(auth, emailOn)).toBeNull();
+    expect(takeDoubtfulKeep('user-1')).toBe(LINK_ID);
+    expect(pendingKeep()).toBeNull();
+    // Asked for and signed in, then someone else.
+    askToKeep('user-2', { email: true });
+    expect(await keepPendingParcel(auth, emailOn)).toBeNull();
+    expect(takeDoubtfulKeep('user-1')).toBe(LINK_ID);
+    expect(mocks.claim).not.toHaveBeenCalled();
+    expect(emailOn).not.toHaveBeenCalled();
+    expect(recentFor(LINK_ID)).not.toBeNull();
+    // Their own is no matter for a question.
+    askToKeep('user-1');
+    expect(takeDoubtfulKeep('user-1')).toBeNull();
+    expect(pendingKeep()).toBe(LINK_ID);
+  });
+
+  it('forgets an outcome nobody heard with the note', () => {
+    stop();
+    announceKeepOutcome({ id: LINK_ID, outcome: 'kept', packageId: 'p1', name: 'New sneakers' });
+    clearPendingKeep();
+    stop = onKeepOutcome((outcome) => heard.push(outcome));
+    expect(heard).toEqual([]);
   });
 });
 

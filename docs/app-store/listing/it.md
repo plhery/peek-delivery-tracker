@@ -74,11 +74,12 @@ pacco,spedizione,spedizioni,tracking,traccia,tracciare,consegna,segui,ordine,pos
 ## What's new
 
 ```text
-• Incolla o condividi un testo con più numeri di tracciamento e Peek li elenca tutti: deseleziona quelli che non vuoi e aggiungi gli altri con un tocco.
-• I resi sono più chiari: «Restituzione in corso» mentre il pacco torna indietro, o «Rispedito al mittente» se il corriere non dice se è arrivato.
-• Quando Peek non può consultare un corriere, ora il pacco lo segnala, con un link alla pagina del corriere.
-• Se non si trova nessun corriere per un numero, Peek ti chiede chi consegna il pacco e ti propone fino a tre corrieri tra cui scegliere con un tocco.
-• Un pacco in un punto di ritiro ora mostra l’ultimo giorno per ritirarlo, se il corriere lo indica.
-• «Importa dai negozi»: ora una pagina che non si carica viene segnalata e un pacco eliminato si può aggiungere di nuovo.
-• Un pacco condiviso con te ora mostra il messaggio esatto del corriere dopo una mancata consegna o in caso di problemi.
+• Incolla più di dieci numeri di tracciamento in una volta sola senza perderne nessuno: Peek elenca i primi dieci e lascia gli altri nel campo.
+• I numeri di tracciamento che condividi con Peek uno dopo l’altro ora vengono conservati tutti: li aggiungi uno alla volta. E se uno dei numeri che aggiungi insieme viene rifiutato, Peek ti dice quale.
+• Quando aggiungi un pacco, il primo risultato del tracciamento ora arriva un po’ prima. Finché il primo controllo aspetta il suo turno, Peek indica che è ancora in corso, invece di dire che il corriere non ha risposto.
+• Quando un pacco cambia corriere più di una volta, ora la sua scheda indica quello che lo consegna davvero.
+• Meno falsi allarmi: un pacco che hai segnato come consegnato non mostra più «Ultimo aggiornamento non disponibile», e il codice postale a nove cifre di un indirizzo statunitense in un testo incollato non viene più scambiato per il numero di tracciamento di un altro pacco.
+• Peek riconosce meglio i numeri di tracciamento nei testi incollati.
+• Quando un numero sembra quello di un ordine IKEA, ora Peek te lo dice e ti indica dove trovare il numero di tracciamento: nell’e-mail di spedizione o nella pagina dell’ordine.
+• I testi dell’app sono stati revisionati in tutte e undici le lingue.
 ```

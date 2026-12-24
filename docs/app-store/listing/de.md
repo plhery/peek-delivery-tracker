@@ -74,11 +74,12 @@ pakete,paketverfolgung,tracker,tracking,verfolgen,sendung,lieferung,post,versand
 ## What's new
 
 ```text
-• Füge einen Text mit mehreren Sendungsnummern ein oder teile ihn mit Peek: Peek listet alle auf, du wählst ab, was du nicht brauchst, und fügst den Rest mit einem Tipp hinzu.
-• Rücksendungen sind klarer: „Rücksendung läuft“, solange ein Paket zurückgeht, oder „Zurückgeschickt“, wenn der Paketdienst nicht mitteilt, ob es angekommen ist.
-• Wenn Peek einen Paketdienst gerade nicht abfragen kann, steht das jetzt beim Paket, mit einem Link zur Seite des Paketdienstes.
-• Wenn zu einer Nummer kein Paketdienst gefunden wird, fragt Peek, wer das Paket liefert, und schlägt bis zu drei Paketdienste zum Antippen vor.
-• Bei einem Paket in einer Abholstelle steht jetzt, bis wann du es abholen kannst, sofern der Paketdienst das angibt.
-• „Aus Shops importieren“: Lädt eine Seite nicht, sagt Peek das jetzt. Ein gelöschtes Paket lässt sich wieder hinzufügen.
-• Ein Paket, das jemand mit dir teilt, zeigt jetzt nach einem erfolglosen Zustellversuch oder bei einem Problem die Meldung des Paketdienstes im Wortlaut.
+• Wenn du mehr als zehn Sendungsnummern auf einmal einfügst, geht keine mehr verloren: Peek listet die ersten zehn auf und lässt den Rest im Feld stehen.
+• Sendungsnummern, die du nacheinander mit Peek teilst, bleiben jetzt alle erhalten, und du fügst sie der Reihe nach hinzu. Wird beim Hinzufügen mehrerer Nummern eine abgelehnt, sagt Peek dir, welche.
+• Wenn du ein Paket hinzufügst, siehst du das erste Ergebnis der Sendungsverfolgung jetzt etwas früher. Solange die erste Prüfung noch in der Warteschlange ist, meldet Peek, dass noch geprüft wird, und nicht mehr, dass der Paketdienst nicht geantwortet hat.
+• Wird ein Paket mehr als einmal an einen anderen Paketdienst übergeben, nennt Peek jetzt den, der es tatsächlich zustellt.
+• Weniger Fehlalarme: Ein Paket, das du als zugestellt markiert hast, zeigt nicht mehr „Aktualisierung fehlgeschlagen“, und die neunstellige Postleitzahl einer US-Adresse in einem eingefügten Text wird nicht mehr für die Sendungsnummer eines weiteren Pakets gehalten.
+• Peek erkennt Sendungsnummern in eingefügten Texten zuverlässiger.
+• Sieht eine Nummer nach einer IKEA-Bestellnummer aus, weist Peek dich jetzt darauf hin und sagt dir, wo du die Sendungsnummer findest: in der Versandmail oder bei der Bestellung.
+• Die Texte der App wurden in allen elf Sprachen Korrektur gelesen.
 ```

@@ -74,11 +74,12 @@ rastrear,rastreo,rastreador,localizar,seguir,paquete,envíos,pedido,pedidos,entr
 ## What's new
 
 ```text
-• Pega o comparte un texto con varios números de seguimiento y Peek los muestra todos en una lista: desmarca los que no quieras y añade el resto con un toque.
-• Las devoluciones se entienden mejor: «Devolución en curso» mientras el paquete vuelve, o «Enviado de vuelta» si el transportista no dice si ha llegado.
-• Cuando Peek no puede consultar a un transportista, ahora el paquete lo indica, con un enlace a la página del transportista.
-• Si no se encuentra ningún transportista para un número, Peek te pregunta quién entrega el paquete y te propone hasta tres transportistas para elegir con un toque.
-• Un paquete en un punto de recogida ahora muestra el último día para recogerlo, si el transportista lo indica.
-• «Importar desde tiendas»: si una página no se carga, Peek ahora te lo dice. También puedes volver a añadir un paquete que habías eliminado.
-• Un paquete que comparten contigo ahora muestra el mensaje exacto del transportista tras un intento de entrega fallido o una incidencia.
+• Pega más de diez números de seguimiento a la vez sin perder ninguno: Peek muestra los diez primeros y deja el resto en el campo.
+• Los números de seguimiento que compartes con Peek uno tras otro ahora se conservan todos, y los vas añadiendo uno a uno. Si se rechaza alguno de los que añades a la vez, Peek te dice cuál.
+• Cuando añades un paquete, el primer resultado del seguimiento ahora aparece un poco antes. Mientras la primera consulta espera su turno, Peek indica que sigue consultando, en vez de decir que el transportista no ha respondido.
+• Cuando un paquete cambia de transportista más de una vez, su tarjeta ahora indica cuál lo entrega realmente.
+• Menos falsas alarmas: un paquete que has marcado como entregado ya no muestra «No se ha podido obtener la última actualización», y el código postal de nueve cifras de una dirección de EE. UU. en un texto pegado ya no se confunde con el número de seguimiento de otro paquete.
+• Peek reconoce mejor los números de seguimiento en los textos pegados.
+• Cuando un número parece ser de un pedido de IKEA, Peek ahora te avisa y te indica dónde encontrar el número de seguimiento: en el correo de envío o en la página del pedido.
+• Los textos de la app se han revisado en sus once idiomas.
 ```

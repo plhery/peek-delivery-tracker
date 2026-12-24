@@ -74,11 +74,12 @@ rastrear,rastreamento,entrega,entregas,objeto,pedido,frete,envio,código,correio
 ## What's new
 
 ```text
-• Cole ou compartilhe um texto com vários códigos de rastreamento e o Peek lista todos: desmarque os que não quiser e adicione o resto com um toque.
-• As devoluções estão mais claras: “Devolução em andamento” enquanto a encomenda volta, ou “Enviada de volta” quando a transportadora não informa se ela chegou.
-• Quando o Peek não consegue consultar uma transportadora, a encomenda agora mostra isso, com um link para a página da transportadora.
-• Quando nenhuma transportadora é encontrada para um código, o Peek pergunta quem entrega a encomenda e sugere até três transportadoras para você escolher com um toque.
-• Uma encomenda em um ponto de retirada agora mostra o último dia para retirá-la, se a transportadora informar.
-• “Importar de lojas”: agora o Peek avisa quando uma página não carrega, e uma encomenda excluída pode ser adicionada de novo.
-• Uma encomenda compartilhada com você agora mostra a mensagem exata da transportadora após uma tentativa de entrega sem sucesso ou um problema.
+• Cole mais de dez códigos de rastreamento de uma vez sem perder nenhum: o Peek lista os dez primeiros e deixa o resto no campo.
+• Os códigos de rastreamento que você compartilha com o Peek um após o outro agora são todos mantidos, e você adiciona um de cada vez. Se um dos códigos adicionados juntos for recusado, o Peek diz qual.
+• Quando você adiciona uma encomenda, o primeiro resultado do rastreamento agora aparece um pouco mais rápido. Enquanto a primeira consulta espera a vez, o Peek avisa que ainda está consultando, em vez de dizer que a transportadora não respondeu.
+• Quando uma encomenda troca de transportadora mais de uma vez, o cartão agora mostra qual delas realmente faz a entrega.
+• Menos alarmes falsos: uma encomenda que você marcou como entregue não mostra mais “Não foi possível obter a última atualização”, e o código postal de nove dígitos de um endereço dos EUA em um texto colado não é mais confundido com o código de rastreamento de outra encomenda.
+• O Peek reconhece melhor os códigos de rastreamento em textos colados.
+• Quando um número parece ser de um pedido da IKEA, o Peek agora avisa e diz onde encontrar o código de rastreamento: no e-mail de envio ou na página do pedido.
+• Os textos do app foram revisados em seus onze idiomas.
 ```

@@ -121,7 +121,7 @@ internal fun UnlockSheetHost(requests: UnlockRequests, state: AuthenticationStat
     // Kept with the window too: a guest reading the code's email comes back to the sheet, the code's field in it, though
     // Android ended the app meanwhile.
     var kept by rememberSaveable { mutableStateOf<UnlockReason?>(null) }
-    remember(requests) { if (requests.reason == null) kept?.let(requests::ask) }
+    remember(requests) { requests.also { if (it.reason == null) kept?.let(it::ask) } }
     val reason = requests.reason
     SideEffect { kept = reason }
     LaunchedEffect(requests, reason != null, state) {

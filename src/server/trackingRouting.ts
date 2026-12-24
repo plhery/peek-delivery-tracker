@@ -6,7 +6,7 @@ import { ABSTAINED_REASONS, carrierErrorReason, PHONE_REASON, refusedNumberCode,
 import { DateTime } from 'luxon';
 import { appAsksInput, appInputField, detectCarrierMatch, needsUnaskedInput, unrecognizedTrackingNumber } from '../lib/carriers';
 import { EVENT_STAGE_ORDER } from '../lib/stages';
-import { activeRequirements, AUTOMATIC_CARRIER_IDS, carrierAdapter, carrierTimezone, requiredRequirements } from './carriers';
+import { activeRequirements, AUTOMATIC_CARRIER_IDS, carrierAdapter, carrierTimezone, parcelPhoneDigits, requiredRequirements } from './carriers';
 import { checksumRejections, fillPartialAnswer, inferStage, isPartialAnswer, normalizeCarrierResult, resultStage, STAGES, type CarrierResult } from 'universal-parcel-scraper';
 import { isRecord, type JsonObject } from './types';
 import { STORED_EVENT_IDENTITIES } from './supabase';
@@ -214,6 +214,8 @@ export interface RoutingState extends JsonObject {
   input_needed?: { carrier: string; field: string };
   /** The filed carrier refused the delivery postcode stored for it, until it answers. */
   postcode_refused?: { carrier: string };
+  /** The filed carrier refused the phone digits stored for it, until it answers. */
+  phone_digits_refused?: { carrier: string };
   /** A carrier the number of a parcel filed under no carrier points to, which needs the user's input before it can be asked (suggestedInput). */
   input_suggested?: { carrier: string; field: 'dpdPostcode' };
   /**
@@ -1270,6 +1272,10 @@ export class TrackingRouter {
     const postcode = String(parcel.dpd_postcode ?? '').trim();
     // The owner changing the postcode clears the parcel's last check: the refusal was of the old one.
     if (state.postcode_refused?.carrier !== declared || !postcode || parcel.last_synced_at == null) delete state.postcode_refused;
+    // And so for the phone digits.
+    if (state.phone_digits_refused?.carrier !== declared || !parcelPhoneDigits(parcel, declared) || parcel.last_synced_at == null) {
+      delete state.phone_digits_refused;
+    }
     const young = !pastRecognition(parcel, now().getTime());
     if (declared === 'unknown' || declared === 'intl-post') {
       if (young) state.recognizers = recognizers(number);
@@ -1564,6 +1570,10 @@ export class TrackingRouter {
             && !['pending', 'registered'].includes(String(parcel.current_stage ?? 'pending'))))) {
         state.postcode_refused = { carrier: provider };
       }
+      // Or it says that the phone digits stored for it are not the parcel's (J&T China and Mexico), or finds nothing
+      // with them (JD): its owner is told in the same way. One that only asks for digits refused none.
+      if (filedAnswered && kind === 'input_required' && carrierErrorReason(error) === 'phone_digits_mismatch'
+        && parcelPhoneDigits(parcel, provider)) state.phone_digits_refused = { carrier: provider };
       // Called before another provider is attempted, including recovered failures.
       report(kind === 'input_required' ? 'carrier_input_required' : 'provider_failed', provider, kind, error);
       return failure;
@@ -1630,7 +1640,10 @@ export class TrackingRouter {
       }
       // A carrier tracks the parcel directly: nothing is left to ask the user.
       if (directCarrier(provider)) delete state.input_needed;
-      if (provider === declared) delete state.postcode_refused;
+      if (provider === declared) {
+        delete state.postcode_refused;
+        delete state.phone_digits_refused;
+      }
       if (!withoutProgress) delete state.provider_input_needed;
       if (!withoutProgress) state.last_success_at = now().toISOString();
       delete state.unknown_since;

@@ -8,7 +8,7 @@ import {
   type ApiParcelFeedbackReason,
 } from '../generated/apiContract';
 import { addableTrackingNumber, carrierInfo, carrierTrackingNumber, normalizeTrackingNumber, notTrackingNumber } from '../lib/carriers';
-import { anyCountryPostcode, COUNTRIES, printedPostcode, readsPostcodeCountry, sentPostcodeCountry, takesAnyPostcode } from '../lib/postcodeCountry';
+import { anyCountryPostcode, countryOfPostcode, COUNTRIES, postcodeFormCountry, printedPostcode, readsPostcodeCountry, sentPostcodeCountry, takesAnyPostcode } from '../lib/postcodeCountry';
 import type { CarrierId } from '../types';
 import { amazonAccountMessage } from './amazonGuide';
 import { ALERT_PRESET_STAGES, ALL_NOTIFICATION_STAGES } from '../lib/notificationPresets';
@@ -68,17 +68,20 @@ export type PackageCarrierValues = Pick<
 
 /**
  * The country a supplied postcode is from: any country for a carrier that
- * takes any country's postcode, else one of its own. Its home country, no
- * postcode, or a carrier whose lookup reads the postcode alone keeps none.
+ * takes any country's postcode, else one of its own. A postcode only one
+ * country writes so (1234-567) is from that one, whichever was named beside it.
+ * Its home country, no postcode, or a carrier whose lookup reads the postcode
+ * alone keeps none.
  */
 function postcodeCountry(carrier: CarrierId, trackingNumber: string, postcode: string | null, raw: string): string | null {
   const code = raw.trim().toUpperCase();
-  if (!code || !postcode) return null;
-  if (normalizedLookupCountry(code) !== code
-    || (!takesAnyPostcode(carrier, trackingNumber) && !carrierInfo(carrier).countries.includes(code))) {
+  if (!postcode) return null;
+  if (code && (normalizedLookupCountry(code) !== code
+    || (!takesAnyPostcode(carrier, trackingNumber) && !carrierInfo(carrier).countries.includes(code)))) {
     throw new HttpError(400, `${carrierInfo(carrier).name} takes no delivery postcode from that country`);
   }
-  return readsPostcodeCountry(carrier, trackingNumber) ? sentPostcodeCountry(carrier, code) ?? null : null;
+  return readsPostcodeCountry(carrier, trackingNumber)
+    ? sentPostcodeCountry(carrier, countryOfPostcode(carrier, trackingNumber, postcode, code || null)) ?? null : null;
 }
 
 /**
@@ -685,7 +688,8 @@ export interface DeliveryPostcodeValue { postcode: string; country: string }
 
 /**
  * The delivery postcode a save sends (`deliveryPostcode`): `{ postcode, country }`, written as carriers print it, in
- * capitals with single spaces, or null to clear it. Undefined when the save leaves it out.
+ * capitals with single spaces, or null to clear it. One only one country writes so is from that country. Undefined when
+ * the save leaves it out.
  */
 export function deliveryPostcodeValue(value: unknown): DeliveryPostcodeValue | null | undefined {
   if (value === undefined || value === null) return value;
@@ -696,7 +700,7 @@ export function deliveryPostcodeValue(value: unknown): DeliveryPostcodeValue | n
   const country = value.country.trim().toUpperCase();
   if (!COUNTRIES.includes(country)) throw new HttpError(400, 'Choose the country the postcode is from');
   if (!anyCountryPostcode(postcode)) throw new HttpError(400, 'Use a valid postcode');
-  return { postcode, country };
+  return { postcode, country: postcodeFormCountry(postcode) ?? country };
 }
 
 /** `switches`: the advanced switches this server offers (shared/advanced-switches.json). */

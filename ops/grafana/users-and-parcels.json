@@ -11314,13 +11314,71 @@
       }
     },
     {
+      "type": "table",
+      "id": 180,
+      "title": "Phone digits a carrier refused: shown and given, per week",
+      "description": "The parcel's own carrier (J&T China, J&T Mexico, JD) refused the phone digits given for it, and the parcel's page says so to its owner, each week (from Monday, UTC), with or without an account. Shown: the sentence shown, once per opening, and the sessions it was shown in. Given: other digits saved; failed: they could not be sent. From Umami's phone-digits-refused-shown and phone-digits-refused-given events, which never carry the digits.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 719,
+        "w": 24,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with sites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n)\nselect date_trunc('week', e.created_at)::date as \"Week\", substr(s.platform, 3) as \"Platform\",\n  coalesce(m.string_value, 'not sent') as \"Mode\",\n  count(*) filter (where e.event_name = 'phone-digits-refused-shown') as \"Shown\",\n  count(distinct e.session_id) filter (where e.event_name = 'phone-digits-refused-shown') as \"Sessions shown\",\n  count(*) filter (where e.event_name = 'phone-digits-refused-given' and o.string_value = 'success') as \"Given\",\n  count(*) filter (where e.event_name = 'phone-digits-refused-given' and o.string_value = 'error') as \"Failed\"\nfrom website_event e\njoin sites s on s.website_id = e.website_id\nleft join event_data m on m.website_event_id = e.event_id and m.data_key = 'mode'\nleft join event_data o on o.website_event_id = e.event_id and o.data_key = 'outcome'\nwhere $__timeFilter(e.created_at) and e.event_type = 2\n  and e.event_name in ('phone-digits-refused-shown', 'phone-digits-refused-given')\ngroup by 1, 2, 3\norder by 1 desc, 2, 4 desc"
+        }
+      ]
+    },
+    {
       "type": "row",
       "id": 179,
       "title": "Adds and everyday buttons",
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 719,
+        "y": 727,
         "w": 24,
         "h": 1
       },
@@ -11337,7 +11395,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 720,
+        "y": 728,
         "w": 24,
         "h": 8
       },
@@ -11411,7 +11469,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 728,
+        "y": 736,
         "w": 24,
         "h": 9
       },

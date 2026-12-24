@@ -17,13 +17,14 @@ import {
 import { inReaderCountryFirst } from '../lib/carrierPicker';
 import { countHouseNumberGiven, useHouseNumberShown } from '../lib/houseNumberAsk';
 import { useHouseNumberCheck } from '../lib/houseNumberCheck';
+import { countDigitsGiven } from '../lib/phoneDigitsAsk';
 import { deviceCountry, deviceRegion, lettersPostcode, postcodeExample } from '../lib/postcodeExample';
-import { initialPostcodeCountry, postcodeCountries, postcodeFieldFor, sentPostcodeCountry } from '../lib/postcodeCountry';
+import { countryOfPostcode, initialPostcodeCountry, postcodeCountries, postcodeFieldFor, sentPostcodeCountry } from '../lib/postcodeCountry';
 import { rememberedPostcodeField, type GivenPostcode } from '../lib/postcodeMemory';
 import { useI18n } from '../i18n';
 import { useSheetDialog } from '../lib/modal';
 import { useNumberRefusal } from '../lib/numberRefusal';
-import { providerRequestText } from '../lib/parcelStatus';
+import { ownCarrierRefusedDigits, providerRequestText } from '../lib/parcelStatus';
 import type {
   CarrierId,
   ParcelCarrierInput,
@@ -78,7 +79,7 @@ export function ChangeCarrierSheet({
   const startingCountry = (id: CarrierId) => id === parcel.carrier && parcel.dpdPostcode
     ? initialPostcodeCountry(id, parcel.trackingNumber, [parcel.dpdPostcodeCountry])
     : initialPostcodeCountry(id, parcel.trackingNumber, [parcel.destinationCountry, deviceCountry()]);
-  // The country the reader names; until then the postcode's own.
+  // The country the reader names; until then the postcode's own, as is that of a postcode only one country writes so.
   const [chosenCountry, setChosenCountry] = useState<string>();
   const [providerPostcode, setProviderPostcode] = useState('');
   const [saving, setSaving] = useState(false);
@@ -118,7 +119,8 @@ export function ChangeCarrierSheet({
   // A required postcode starts from one given before, with its country; an optional one is only offered.
   const postcodeField = rememberedPostcodeField(chosenCarrier, parcel.trackingNumber,
     ownField && providerAsks ? { ...ownField, optional: false } : ownField, address ? address.postcode : dpdPostcode, postcodes, chosenCountry);
-  const postcodeCountry = chosenCountry ?? postcodeField.country ?? startingCountry(chosenCarrier);
+  const postcodeCountry = countryOfPostcode(chosenCarrier, parcel.trackingNumber, postcodeField.value,
+    chosenCountry ?? postcodeField.country ?? startingCountry(chosenCarrier));
   const requirements = carrierFields
     .map((requirement) => postcodeFieldFor(requirement, chosenCarrier, parcel.trackingNumber, postcodeCountry))
     .map((requirement) => !providerAsks || !ownPostcode ? requirement : requirement.field === 'dpdPostcode' ? { ...requirement, optional: false }
@@ -177,6 +179,9 @@ export function ChangeCarrierSheet({
     setSaving(true);
     setError(null);
     let provider = false;
+    // Other digits for those the parcel's carrier refused.
+    const correctsDigits = ownCarrierRefusedDigits(parcel) && chosenCarrier === parcel.carrier && Boolean(nextPhoneDigits)
+      && nextPhoneDigits !== parcel.phoneDigits;
     try {
       const change = {
         carrier: chosenCarrier,
@@ -191,11 +196,13 @@ export function ChangeCarrierSheet({
       if (detailsChanged) {
         await onChange(change);
         if (lacksHouseNumber && houseNumber?.trim()) countHouseNumberGiven('change');
+        if (correctsDigits) countDigitsGiven('success');
       }
       provider = true;
       if (normalizedProviderPostcode) await onChange({ ...change, providerPostcode: normalizedProviderPostcode });
       onClose();
     } catch (reason) {
+      if (correctsDigits && !provider) countDigitsGiven('error');
       setError({ message: userErrorMessage(reason, t, 'detail.changeCarrierFailed'), provider });
       setSaving(false);
     }

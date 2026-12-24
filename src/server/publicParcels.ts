@@ -589,6 +589,17 @@ function ownerPostcodes(row: JsonObject): Pick<ApiParcelLink, 'postcode' | 'prov
   };
 }
 
+/**
+ * The phone digits the owner of a lookup gave and its carrier refused, while the parcel is on its way: they read them on
+ * their page and give others. Nobody else reads them: they are the recipient's or the sender's.
+ */
+function ownerRefusedDigits(row: JsonObject): Pick<ApiParcelLink, 'refusedPhoneDigits'> {
+  if (row.one_off !== true || row.current_stage === 'delivered' || row.current_stage === 'returned') return {};
+  const routing = isRecord(row.carrier_data) && isRecord(row.carrier_data.routing) ? row.carrier_data.routing : {};
+  const refused = isRecord(routing.phone_digits_refused) && routing.phone_digits_refused.carrier === row.carrier;
+  return refused && typeof row.phone_digits === 'string' && row.phone_digits ? { refusedPhoneDigits: row.phone_digits } : {};
+}
+
 /** Whether the link is a gift still on its way for this caller: everyone but the owner, until the parcel is delivered. */
 export function isWrappedGift({ link, package: row }: StoredParcelLink): boolean {
   return link.gift === true && link.owner !== true && row.current_stage !== 'delivered';
@@ -694,7 +705,7 @@ export function publicParcelResponse(
     shared: link.stopped !== true,
     alerts,
     ...(owner ? inputAsked(row, found.package, inputs) : {}),
-    ...(owner ? ownerPostcodes(found.package) : {}),
+    ...(owner ? { ...ownerPostcodes(found.package), ...ownerRefusedDigits(found.package) } : {}),
   };
   return {
     link: shownLink,

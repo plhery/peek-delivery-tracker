@@ -2,9 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { carrierRequirements } from './carriers';
 import {
   COUNTRIES,
+  countryOfPostcode,
   initialPostcodeCountry,
   postcodeCountries,
   postcodeFieldFor,
+  postcodeFormCountry,
   readsPostcodeCountry,
   sentPostcodeCountry,
   storedPostcodeCountry,
@@ -35,6 +37,19 @@ describe('postcode countries', () => {
     expect(initialPostcodeCountry('gls-ch', '12345678901', ['LI'])).toBe('CH');
   });
 
+  it('takes the country whose form the postcode has, and otherwise the one named', () => {
+    const forms = { '1234-567': 'PT', '1012 AB': 'NL', '1012ab': 'NL', 'LV-1010': 'LV', '00-001': 'PL', 'SW1A 1AA': 'GB', 'K1A 0B1': 'CA', '100-0001': 'JP', '01310-100': 'BR' };
+    for (const [postcode, country] of Object.entries(forms)) expect([postcode, postcodeFormCountry(postcode)]).toEqual([postcode, country]);
+    // Several countries write these, or none.
+    for (const postcode of ['1000', '75001', '110001', 'GY1 1AA', '', null]) expect(postcodeFormCountry(postcode)).toBeNull();
+    expect(countryOfPostcode('spring-gds', POSTNL, '1234-567', 'GB')).toBe('PT');
+    expect(countryOfPostcode('spring-gds', POSTNL, '1012 AB', 'BE')).toBe('NL');
+    expect(countryOfPostcode('spring-gds', POSTNL, '1000', 'BE')).toBe('BE');
+    // A carrier whose lookup reads the postcode alone, or offers no such country, keeps the one named.
+    expect(countryOfPostcode('dpd', DPD, '1234-567', 'CH')).toBe('CH');
+    expect(countryOfPostcode('gls-ch', '12345678901', '1012 AB', 'LI')).toBe('LI');
+  });
+
   it('sends a country only when it is not the carrier’s home', () => {
     expect(sentPostcodeCountry('spring-gds', 'BE')).toBe('BE');
     expect(sentPostcodeCountry('spring-gds', 'NL')).toBeUndefined();
@@ -43,7 +58,10 @@ describe('postcode countries', () => {
 
   it('shapes the field for a postcode from abroad with that country’s example', () => {
     const [own] = carrierRequirements('spring-gds', POSTNL);
-    expect(postcodeFieldFor(own, 'spring-gds', POSTNL, 'NL')).toBe(own);
+    // At home its own shape, with room for a postcode from abroad.
+    const home = postcodeFieldFor(own, 'spring-gds', POSTNL, 'NL');
+    expect(home).toEqual({ ...own, maxLength: 12 });
+    expect(postcodeFieldFor(own, 'spring-gds', POSTNL, null)).toBe(home);
     const belgian = postcodeFieldFor(own, 'spring-gds', POSTNL, 'BE');
     expect(belgian).toMatchObject({ field: 'dpdPostcode', maxLength: 12, inputMode: 'text', placeholder: '1000' });
     // The same field each time, so it compares as a requirement does.

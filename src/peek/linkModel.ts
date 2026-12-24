@@ -244,9 +244,11 @@ export function parcelLinkView(response: ApiPublicParcelResponse): ParcelLinkVie
   }
   const hint = row.number_hint;
   const vapidPublicKey = typeof link.alerts?.vapidPublicKey === 'string' && link.alerts.vapidPublicKey ? link.alerts.vapidPublicKey : null;
-  // The postcode its carrier was given and what it made of it, and a tracking service's ask: its owner's alone.
+  // The postcode its carrier was given and what it made of it, the phone digits it refused, and a tracking service's
+  // ask: its owner's alone.
   const owner = link.role === 'owner';
   const postcode = owner && typeof link.postcode?.postcode === 'string' && link.postcode.postcode.trim() ? link.postcode : null;
+  const refusedDigits = owner && typeof link.refusedPhoneDigits === 'string' && link.refusedPhoneDigits ? link.refusedPhoneDigits : null;
   const asked = owner && link.providerInputNeeded?.field === 'dpdPostcode' && typeof link.providerInputNeeded.provider === 'string'
     ? link.providerInputNeeded : null;
   return {
@@ -291,6 +293,7 @@ export function parcelLinkView(response: ApiPublicParcelResponse): ParcelLinkVie
         ...postcode.refused === true ? { postcodeRefused: true } : {},
         ...postcode.verified === false ? { dpdPostcodeVerified: false } : {},
       } : {},
+      ...refusedDigits ? { phoneDigits: refusedDigits, phoneDigitsRefused: true } : {},
       ...asked ? { providerInputNeeded: {
         provider: asked.provider, field: 'dpdPostcode' as const,
         ...typeof asked.refusedPostcode === 'string' && asked.refusedPostcode ? { refusedPostcode: asked.refusedPostcode } : {},

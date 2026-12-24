@@ -9,6 +9,7 @@ import { trackAction } from '../lib/analytics';
 import { useCollectByShown } from '../lib/collectByShown';
 import { useDeliveryFactsShown } from '../lib/deliveryFactsShown';
 import { useHouseNumberShown } from '../lib/houseNumberAsk';
+import { useDigitsRefusedShown } from '../lib/phoneDigitsAsk';
 import { useRefusalShown, useReturningShown } from '../lib/returningShown';
 import { useRoundOverShown } from '../lib/roundOverShown';
 import { useWrittenAheadShown } from '../lib/writtenAheadShown';
@@ -54,6 +55,7 @@ import { useShowPeekAi } from '../lib/peekAi';
 import {
   awaitedCarrier,
   localizedParcelCompletionDate,
+  ownCarrierRefusedDigits,
   parcelCompletionScan,
   parcelCollectBy,
   parcelDeliveryEstimate,
@@ -282,6 +284,9 @@ export function ParcelDetail({
   const houseNumberAsked = !parcel.archivedAt && Boolean(parcel.lastSyncedAt) && !['delivered', 'returned'].includes(current?.stage ?? '')
     && addressForm(parcel.carrier, parcel.trackingNumber, parcel.trackingUrl ?? undefined, {})?.given === false;
   useHouseNumberShown(houseNumberAsked, 'page');
+  // Or its carrier refused the phone digits it was given.
+  const digitsRefused = ownCarrierRefusedDigits(parcel) && !parcel.archivedAt && !['delivered', 'returned'].includes(current?.stage ?? '');
+  useDigitsRefusedShown(parcel.id, digitsRefused);
   // Or a number no carrier answered for that looks like a shop's order number or a shipping container's, or is shorter
   // than tracking numbers are: its owner is told where the tracking number is, and may choose the carrier. Only the
   // "Tracking added" event every saved parcel starts with is no answer.
@@ -913,6 +918,12 @@ export function ParcelDetail({
             )}
           </p>
         )}
+        {digitsRefused && (
+          <p className="detail__postcode-note">
+            {t('detail.phoneDigitsRefused', { carrier: carrierInfo(parcel.carrier, locale).name, digits: parcel.phoneDigits! })}{' '}
+            <button type="button" className="detail__postcode-edit" onClick={() => setEditingCarrier(true)}>{t('detail.editPhoneDigits')}</button>
+          </p>
+        )}
         {(postcodeShowsMore || phoneDigitsShowsMore) && (
           <p className="detail__postcode-note">
             {t(postcodeShowsMore ? 'detail.postcodeShowsMore' : 'detail.phoneDigitsShowsMore', { carrier: carrierInfo(parcel.carrier, locale).name })}{' '}
@@ -1050,7 +1061,7 @@ export function ParcelDetail({
               </a>
             )}
           </div>
-        ) : automaticTracking && parcel.syncError && !(houseNumberAsked && parcel.syncError === 'carrier:input_required') && (
+        ) : automaticTracking && parcel.syncError && !((houseNumberAsked || digitsRefused) && parcel.syncError === 'carrier:input_required') && (
           <div className="detail__sync-error" role="status">
             <p>{claimingCarrier ? t('detail.refusedNumberLooksLike', { carrier: carrierInfo(claimingCarrier, locale).name })
               : awaited ? t('detail.waitingForCarrier', { carrier: carrierInfo(awaited, locale).name })

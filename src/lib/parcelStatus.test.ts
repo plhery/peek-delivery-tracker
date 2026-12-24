@@ -89,6 +89,18 @@ describe('parcelDisplayStatus', () => {
     expect(parcelDisplayStatusKey({ ...waiting, dpdPostcode: undefined, postcodeRefused: true })).toBe('status.waitingFor');
   });
 
+  it('says its own carrier did not find the parcel with the phone digits its owner gave', () => {
+    const waiting = { ...parcel('error'), syncError: 'carrier:input_required', carrier: 'j-and-t-cn' as const, trackingNumber: 'JT0805136742918', phoneDigits: '0123' };
+    expect(parcelDisplayStatusKey(waiting)).toBe('status.failed');
+    const refused = { ...waiting, phoneDigitsRefused: true };
+    expect(parcelDisplayStatusKey(refused)).toBe('status.phoneDigitsRefused');
+    expect(parcelDisplayStatus(refused)).toEqual({ label: en['status.phoneDigitsRefused'], tone: 'warn', syncing: false });
+    // Its first scan says more; a check under way says so; without digits stored there are none to check.
+    expect(parcelDisplayStatusKey({ ...refused, events: parcel('waiting', 'in_transit').events })).toBe('stage.in_transit');
+    expect(parcelDisplayStatusKey({ ...refused, syncStatus: 'syncing' })).toBe('status.syncing');
+    expect(parcelDisplayStatusKey({ ...refused, phoneDigits: undefined })).toBe('status.failed');
+  });
+
   it.each(['carrier:refused_number', 'carrier:placeholder_number', 'carrier:number_unknown', 'carrier:tracking_withheld'])('asks to check a number no carrier will answer for (%s)', (syncError) => {
     for (const carrier of ['swiss-post', 'unknown'] as const) {
       const refused = { ...parcel('error'), carrier, syncError };

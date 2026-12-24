@@ -12113,6 +12113,7 @@ data class ParcelLink(
     val carrierQuestion: CarrierQuestion? = null,
     val postcode: ParcelLinkPostcode? = null,
     @Serializable(with = LenientParcelLinkProviderInputNeededSerializer::class) val providerInputNeeded: ParcelLinkProviderInputNeeded? = null,
+    val refusedPhoneDigits: String? = null,
 )
 
 @Serializable
@@ -13476,6 +13477,7 @@ enum class CarrierDetectionInputSuggestedField(val rawValue: String) {
 @Serializable
 data class CarrierDataRouting(
     @SerialName("input_needed") val inputNeeded: CarrierInputNeeded? = null,
+    @SerialName("phone_digits_refused") val phoneDigitsRefused: CarrierPhoneDigitsRefused? = null,
     @SerialName("postcode_refused") val postcodeRefused: CarrierPostcodeRefused? = null,
     @SerialName("served_elsewhere") val servedElsewhere: CarrierServedElsewhere? = null,
     @SerialName("input_suggested") @Serializable(with = LenientCarrierInputSuggestedSerializer::class) val inputSuggested: CarrierInputSuggested? = null,
@@ -13520,6 +13522,11 @@ enum class ParcelLinkProviderInputNeededField(val rawValue: String) {
 data class CarrierInputNeeded(
     val carrier: CarrierId,
     val field: CarrierInputNeededField,
+)
+
+@Serializable
+data class CarrierPhoneDigitsRefused(
+    val carrier: CarrierId,
 )
 
 @Serializable

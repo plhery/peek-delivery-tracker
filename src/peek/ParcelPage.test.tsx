@@ -1592,6 +1592,45 @@ describe('ParcelPage actions', () => {
     expect(counted).toHaveBeenCalledWith('parcel-link-postcode', 'success', undefined, 'refused');
   });
 
+  it('asks the owner for other phone digits once the parcel’s own carrier refused those given, and looks it up again with them', async () => {
+    const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
+    onTestFinished(() => counted.mockRestore());
+    const refused = testView({ parcel: { carrier: 'j-and-t-cn', trackingNumber: 'JT0805136742918', phoneDigits: '0123', phoneDigitsRefused: true,
+      syncStatus: 'error', syncError: 'carrier:input_required' } });
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: refused });
+    mocks.read.mockResolvedValue(refused);
+    mocks.changeCarrier.mockRejectedValueOnce(new ParcelLinkError('server')).mockResolvedValueOnce({ id: LINK_ID, key: OWNER_KEY, view: view(journey) });
+    const user = userEvent.setup();
+    open();
+    const words = 'J&T Express China didn’t find this parcel with the phone digits 0123.';
+    const prompt = await screen.findByText(words);
+    // The prompt is the only ask.
+    expect(screen.queryByText(/More information is needed/)).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Update tracking details' })).toBeNull();
+    await user.click(within(prompt.parentElement!).getByRole('button', { name: 'Edit the digits' }));
+    const sheet = screen.getByRole('dialog', { name: 'Edit the digits' });
+    expect(sheet).toHaveTextContent(words);
+    const field = within(sheet).getByRole('textbox', { name: 'Last 4 digits of the phone number' });
+    const send = within(sheet).getByRole('button', { name: 'Edit the digits' });
+    expect(field).toHaveValue('');
+    // Fewer than 4, or those refused already, are not sent.
+    await user.type(field, '45');
+    expect(send).toBeDisabled();
+    await user.clear(field);
+    await user.type(field, '0123');
+    expect(send).toBeDisabled();
+    await user.clear(field);
+    await user.type(field, '4567');
+    await user.click(send);
+    expect(await within(sheet).findByRole('alert')).toBeInTheDocument();
+    await user.click(send);
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    expect(mocks.changeCarrier).toHaveBeenLastCalledWith(LINK_ID, OWNER_KEY, { trackingNumber: 'JT0805136742918', carrier: 'j-and-t-cn', phoneDigits: '4567' });
+    expect(screen.queryByText(words)).toBeNull();
+    const calls = counted.mock.calls.filter(([action]) => action.startsWith('phone-digits'));
+    expect(calls).toEqual([['phone-digits-refused-shown'], ['phone-digits-refused-given', 'error'], ['phone-digits-refused-given', 'success']]);
+  });
+
   it('never offers again the postcode its carrier could not check', async () => {
     onTestFinished(() => window.localStorage.clear());
     saveDevicePostcode({ postcode: '8000', country: 'CH' });

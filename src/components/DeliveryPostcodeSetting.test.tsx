@@ -58,6 +58,16 @@ describe('the delivery postcode in Settings', () => {
     expect(screen.queryByRole('button', { name: 'Forget this postcode' })).toBeNull();
   });
 
+  it('takes the country only one of which writes such a postcode, over the one chosen', async () => {
+    const auth = await shown();
+    fireEvent.change(country(), { target: { value: 'GB' } });
+    fireEvent.change(postcode(), { target: { value: '1234-567' } });
+    expect(country().value).toBe('PT');
+    await act(async () => { fireEvent.click(save()); });
+    expect(saveNotificationPreferences).toHaveBeenCalledWith(
+      expect.objectContaining({ deliveryPostcode: { postcode: '1234-567', country: 'PT' } }), auth);
+  });
+
   it('starts from the saved postcode and forgets it', async () => {
     const auth = await shown({ ...SAVED, deliveryPostcode: { postcode: '8001', country: 'CH' } });
     await waitFor(() => expect(postcode().value).toBe('8001'));

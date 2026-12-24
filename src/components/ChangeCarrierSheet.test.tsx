@@ -1,6 +1,6 @@
-import { cleanup, render, screen, within } from '@testing-library/react';
+import { cleanup, render, screen, within, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { ChangeCarrierSheet } from './ChangeCarrierSheet';
 import * as analytics from '../lib/analytics';
 import { pickCarrier } from '../test/carrierPicker';
@@ -320,6 +320,27 @@ describe('ChangeCarrierSheet', () => {
     await user.type(field, '1234 AC');
     await user.click(within(sheet).getByRole('button', { name: 'Save carrier' }));
     expect(onChange).toHaveBeenCalledWith(expect.objectContaining({ carrier: 'spring-gds', dpdPostcode: '1234 AC', providerPostcode: undefined }));
+  });
+
+  it('counts other phone digits saved for those the parcel’s carrier refused, never the digits', async () => {
+    const counted = vi.spyOn(analytics, 'trackAction');
+    onTestFinished(() => counted.mockRestore());
+    const onChange = vi.fn().mockRejectedValueOnce(new Error('offline')).mockResolvedValue(undefined);
+    const user = userEvent.setup();
+    render(<ChangeCarrierSheet parcel={{ ...parcel, carrier: 'j-and-t-cn', trackingNumber: 'JT0805136742918', phoneDigits: '0123', phoneDigitsRefused: true }}
+      onChange={onChange} onClose={vi.fn()} />);
+    const sheet = screen.getByRole('dialog', { name: 'Change carrier' });
+    const field = within(sheet).getByRole('textbox', { name: /^Last 4 digits/ });
+    const save = within(sheet).getByRole('button', { name: 'Save carrier' });
+    expect(save).toBeDisabled();
+    await user.clear(field);
+    await user.type(field, '4567');
+    await user.click(save);
+    await waitFor(() => expect(counted).toHaveBeenCalledWith('phone-digits-refused-given', 'error'));
+    await user.click(save);
+    await waitFor(() => expect(counted).toHaveBeenCalledWith('phone-digits-refused-given', 'success'));
+    expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({ carrier: 'j-and-t-cn', phoneDigits: '4567' }));
+    expect(JSON.stringify(counted.mock.calls)).not.toMatch(/0123|4567/);
   });
 
   describe('postcodes given before', () => {

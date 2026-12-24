@@ -34,7 +34,7 @@ import { captureCardOrigin } from '../lib/cardTransition';
 import { useCardDialog } from '../lib/cardDialog';
 import { settleCarrierPick } from '../lib/carrierAsk';
 import { sentCodeSheet } from '../lib/codeFirst';
-import { parcelCollectBy, parcelDeliveryEstimate, unfoundForAWeek } from '../lib/parcelStatus';
+import { ownCarrierRefusedDigits, parcelCollectBy, parcelDeliveryEstimate, unfoundForAWeek } from '../lib/parcelStatus';
 import { pickupPoint } from '../lib/pickupPoint';
 import { awaitingHandover, linkAlertsOver, sortEventsDesc, wasSentBack } from '../lib/stages';
 import { deviceAlert } from './alerts';
@@ -59,6 +59,7 @@ import { Leave, Shell } from './parcel/Frame';
 import { AccountRow, AddToDeliveries, KeepSheet, PassportTeaser } from './parcel/Keep';
 import { OtherParcels } from './parcel/OtherParcels';
 import { cardCheck, cardNotes, parcelCard } from './parcel/parcelCard';
+import { phoneDigitsField, PhoneDigitsRefused, PhoneDigitsSheet } from './parcel/PhoneDigits';
 import { PhoneDigitsSuggested, PostcodeAsked, PostcodeSheet, postcodeRequest } from './parcel/Postcode';
 import { RouteMap } from './parcel/RouteMap';
 import { SampleInvitation, SampleNote } from './parcel/Sample';
@@ -393,12 +394,15 @@ export function ParcelPage({ linkId, entrance, state, view, onHome }: {
   const requested = key ? postcodeRequest(parcel, asked && {
     carrier: asked.carrier, ask: !link.inputNeeded ? 'suggested' : asked.carrier === parcel.carrier ? 'own' : 'other',
   }) : null;
-  // Or its own carrier asks for a detail it takes, or refuses the one given (J&T's phone digits): the front door opens
-  // on its field, as an account's page opens the carrier change. A postcode asked for has its own prompt.
-  const detailAsked = !!key && !frozen && !houseNumberAsked && !requested && !!parcel.trackingNumber
+  // Or its own carrier refused the phone digits it was given (J&T China's): the owner gives others, on this page.
+  const digitsField = key && !frozen && parcel.trackingNumber && ownCarrierRefusedDigits(parcel) ? phoneDigitsField(parcel) : null;
+  // Or it asks for another detail it takes, or refuses the one given: the front door opens on its field, as an account's
+  // page opens the carrier change. A postcode asked for has its own prompt.
+  const detailAsked = !!key && !frozen && !houseNumberAsked && !digitsField && !requested && !!parcel.trackingNumber
     && (parcel.syncError === 'carrier:input_required' || parcel.syncError === 'carrier:invalid_input')
     && displayed.id === parcel.carrier && carrierRequirements(parcel.carrier, parcel.trackingNumber).length > 0;
   const [addingPostcode, setAddingPostcode] = useState(false);
+  const [editingDigits, setEditingDigits] = useState(false);
 
   // Archive is among the page's actions once the journey is over; before then, and once they are gone, at its foot.
   const archiveInRow = !afterwards && (final || frozen);
@@ -473,7 +477,7 @@ export function ParcelPage({ linkId, entrance, state, view, onHome }: {
     // A parcel its reader marked as delivered is in their hands.
     missing: marked ? undefined : missingStep(parcel, stage, displayed, locale),
     carrier: displayed.name,
-    busy: !!word || sharing || alerting || !!keepSheet || !!forgetting || mapOpen || addingPostcode,
+    busy: !!word || sharing || alerting || !!keepSheet || !!forgetting || mapOpen || addingPostcode || editingDigits,
     // Where to ask the carrier, as the quiet note on a stalled parcel links it (`Notes`), and not twice.
     contact: contactHelp && { carrier: contactHelp.name, href: contactHelp.href },
     helpShown: carrierKnown && flag === 'stalled' && !awaitingHandover(parcel.events),
@@ -559,6 +563,7 @@ export function ParcelPage({ linkId, entrance, state, view, onHome }: {
         {wrapped && <GiftSurprise early={!!state.words.early} />}
         {opened && <GiftNote note={state.words.note} from={state.words.from} inside={state.words.name ?? state.name} />}
         {requested && !question && <PostcodeAsked request={requested} provider={parcel.providerInputNeeded} onAdd={() => setAddingPostcode(true)} />}
+        {digitsField && <PhoneDigitsRefused parcel={parcel} onEdit={() => setEditingDigits(true)} />}
         {digitsSuggested && <PhoneDigitsSuggested carrier={digitsSuggested} onAdd={() => chooseCarrier(digitsSuggested)} />}
         {owner && link.shared === false && <p className="peekp-shared"><Glyph name="info" />{t('share.stopped.owner')}</p>}
         {question && <CarrierQuestion question={question} parcelId={linkId} trackingNumber={parcel.trackingNumber}
@@ -592,6 +597,7 @@ export function ParcelPage({ linkId, entrance, state, view, onHome }: {
           : <Actions name={name} onChangeCarrier={canChooseCarrier ? () => chooseCarrier() : undefined} help={supportHelp} mark={mark} />}
         <AndroidTestRow />
         {carrierKnown && <Notes view={view} stage={stage} flag={flag} trouble={failing} carrier={displayed} outage={outage}
+          prompted={!!digitsField}
           onAddHouseNumber={houseNumberAsked ? () => chooseCarrier(parcel.carrier) : undefined}
           onUpdateDetails={detailAsked ? () => chooseCarrier(parcel.carrier) : undefined}
           onMarkDelivered={canMark && !marked ? () => markFrom('parcel-mark-delivered-quiet', true) : undefined} />}
@@ -648,6 +654,8 @@ export function ParcelPage({ linkId, entrance, state, view, onHome }: {
     {addingPostcode && requested && key && <PostcodeSheet linkId={linkId} ownerKey={key} request={requested}
       provider={parcel.providerInputNeeded} trackingNumber={parcel.trackingNumber} destination={parcel.destinationCountry}
       onAdded={adopt} onClose={() => { setAddingPostcode(false); setSaidCarrier(null); }} />}
+    {editingDigits && digitsField && key && <PhoneDigitsSheet linkId={linkId} ownerKey={key} parcel={parcel} requirement={digitsField}
+      onChanged={adopt} onClose={() => setEditingDigits(false)} />}
     {forgetting && <ForgetDialog arrived={forgetting === 'arrived' ? { forgetLine } : undefined} onForget={forget} onCancel={() => setForgetting(false)} />}
     {mapOpen && route && <ParcelMapSheet route={route} stage={stage ?? undefined} brand={brand} onClose={() => setMapOpen(false)} />}
     <FeedbackOverlays feedback={feedback} />

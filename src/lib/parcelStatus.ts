@@ -241,6 +241,11 @@ function ownCarrierRefusedPostcode(parcel: ParcelWithEvents): boolean {
   return parcel.postcodeRefused === true && Boolean(parcel.dpdPostcode?.trim());
 }
 
+/** The parcel's own carrier refused the phone digits stored for it (J&T China's refusal), as its page says. */
+export function ownCarrierRefusedDigits(parcel: ParcelWithEvents): boolean {
+  return parcel.phoneDigitsRefused === true && Boolean(parcel.phoneDigits);
+}
+
 /** Keep the app's sync lifecycle separate from the carrier's delivery stage. */
 export function parcelDisplayStatus(parcel: ParcelWithEvents): ParcelDisplayStatus {
   const current = currentEvent(parcel.events, parcel.returnHeld);
@@ -257,6 +262,7 @@ export function parcelDisplayStatus(parcel: ParcelWithEvents): ParcelDisplayStat
     return { label: 'Checking for updates', tone: 'ok', syncing: true };
   }
   if (!hasCarrierUpdate && ownCarrierRefusedPostcode(parcel)) return { label: 'Not found with your postcode', tone: 'warn', syncing: false };
+  if (!hasCarrierUpdate && ownCarrierRefusedDigits(parcel)) return { label: 'Not found with these phone digits', tone: 'warn', syncing: false };
   if (awaitedCarrier(parcel)) return { label: 'Waiting for the carrier', tone: 'ok', syncing: false };
   if (!hasCarrierUpdate && parcel.syncStatus === 'error') {
     return { label: 'Update unavailable', tone: 'warn', syncing: false };
@@ -299,8 +305,10 @@ export function parcelDisplayStatusKey(parcel: ParcelWithEvents): MessageKey {
   if (!hasCarrierUpdate && (parcel.syncStatus === 'pending' || parcel.syncStatus === 'syncing')) {
     return 'status.syncing';
   }
-  // Its own carrier refused the postcode its owner gave: the owner should check that one, not wait for the carrier.
+  // Its own carrier refused the postcode or the phone digits its owner gave: the owner should check those, not wait for
+  // the carrier.
   if (!hasCarrierUpdate && ownCarrierRefusedPostcode(parcel)) return 'status.postcodeRefused';
+  if (!hasCarrierUpdate && ownCarrierRefusedDigits(parcel)) return 'status.phoneDigitsRefused';
   // Its carrier has not listed the number yet, or could not be reached: Peek keeps asking.
   if (awaitedCarrier(parcel)) return 'status.waitingFor';
   if (!hasCarrierUpdate && parcel.syncStatus === 'error') return 'status.failed';

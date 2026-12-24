@@ -1244,6 +1244,22 @@ describe('the postcode another carrier asks for', () => {
     expect((await (await open(linkId, ownerKey)).json()).link).not.toHaveProperty('postcode');
   });
 
+  it('tells the owner of a lookup, and no one else, the phone digits its carrier refused', async () => {
+    const given = { carrier: 'j-and-t-cn', phone_digits: '0472', carrier_data: { routing: { phone_digits_refused: { carrier: 'j-and-t-cn' } } } };
+    find({ owner: true }, given);
+    expect((await (await open(linkId, ownerKey)).json()).link.refusedPhoneDigits).toBe('0472');
+    find({}, given);
+    const viewer = await (await open()).text();
+    expect(viewer).not.toContain('0472');
+    expect(viewer).not.toContain('efusedPhoneDigits');
+    // Digits nobody refused, those another carrier did, and a parcel that is over say nothing.
+    for (const row of [{ ...given, carrier_data: {} }, { ...given, carrier_data: { routing: { phone_digits_refused: { carrier: 'jd-logistics' } } } },
+      { ...given, current_stage: 'delivered' }]) {
+      find({ owner: true }, row);
+      expect(await (await open(linkId, ownerKey)).text()).not.toContain('0472');
+    }
+  });
+
   it('tells the owner of a lookup, and no one else, that a tracking service asks for the postcode', async () => {
     const service = { provider_input_needed: { provider: 'Ship24', field: 'dpdPostcode', refused_postcode: heldPostcode } };
     find({ owner: true }, { carrier: 'unknown', dpd_postcode: null, carrier_data: { routing: service } });

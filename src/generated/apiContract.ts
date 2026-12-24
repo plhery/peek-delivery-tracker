@@ -164788,6 +164788,9 @@ export interface ApiPackageRow {
   "carrier": ApiCarrierId;
   "field": "dpdPostcode" | "trackingUrl";
 };
+  "phone_digits_refused"?: {
+  "carrier": ApiCarrierId;
+};
   "postcode_refused"?: {
   "carrier": ApiCarrierId;
 };
@@ -165300,6 +165303,7 @@ export interface ApiParcelLink {
   "field": "dpdPostcode";
   "refusedPostcode"?: string;
 };
+  "refusedPhoneDigits"?: string;
 }
 
 export interface ApiParcelNumberHint {

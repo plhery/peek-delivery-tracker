@@ -169,6 +169,16 @@ describe('createApiRepo', () => {
     ]);
   });
 
+  it('says that the parcel’s own carrier refused its phone digits, until others are saved', async () => {
+    const row = (carrier: string, more: object = {}) => ({ ...packageRow, carrier, phone_digits: '0123', carrier_data: { ...packageRow.carrier_data,
+      routing: { phone_digits_refused: { carrier: 'j-and-t-cn' } } }, ...more });
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(response({ packages: [row('j-and-t-cn', { last_synced_at: '2026-07-14T07:00:00Z' }),
+      // Changed since: the next check answers.
+      row('j-and-t-cn', { last_synced_at: null, phone_digits: '4567' }), row('j-and-t-mx', { last_synced_at: '2026-07-14T07:00:00Z' })] })));
+    const parcels = await createApiRepo().list();
+    expect(parcels.map((parcel) => parcel.phoneDigitsRefused)).toEqual([true, undefined, undefined]);
+  });
+
   it('returns the merged parcel after refreshing its former id', async () => {
     const originalId = '10000000-0000-0000-0000-000000000099';
     vi.stubGlobal('fetch', vi.fn()

@@ -2,7 +2,7 @@ import { certainNumbers, linkedNumbersOnce, numberAlone, SHORTEST_BETWEEN_SPACES
 import type { CarrierFrom, CarrierId, NewParcelInput } from '../types';
 import { isAmazonTrackingNumber, requiresAmazonAccount } from './amazon';
 import { carrierRequirements, isPickupCode, normalizeTrackingNumber, notTrackingNumber, readTrackingInput, requirementSatisfied, standInLink } from './carriers';
-import { initialPostcodeCountry, postcodeFieldFor, sentPostcodeCountry } from './postcodeCountry';
+import { countryOfPostcode, initialPostcodeCountry, postcodeFieldFor, sentPostcodeCountry } from './postcodeCountry';
 import { linkedPostcode, rememberedPostcodeField, type GivenPostcode } from './postcodeMemory';
 
 /** The most numbers Add offers at once, as many as an email adds. */
@@ -81,7 +81,7 @@ Pick<NewParcelInput, 'trackingNumber' | 'trackingUrl' | 'dpdPostcode' | 'dpdPost
   const postcodeField = fields.find(({ field }) => field === 'dpdPostcode');
   const { value, country } = rememberedPostcodeField(carrier, normalized, postcodeField,
     linkedPostcode(match, carrier, postcodeField), postcodes);
-  const from = initialPostcodeCountry(carrier, normalized, [country, region]);
+  const from = countryOfPostcode(carrier, normalized, value, initialPostcodeCountry(carrier, normalized, [country, region]));
   const given = { dpdPostcode: value.trim().toUpperCase(), trackingUrl: match.trackingUrl ?? '', phoneDigits: '' };
   if (!fields.every((field) => requirementSatisfied(postcodeFieldFor(field, carrier, normalized, from), given[field.field]))) return unnamed;
   const trackingUrl = fields.some(({ field }) => field === 'trackingUrl') ? given.trackingUrl : standInLink(carrier, normalized, match.trackingUrl);

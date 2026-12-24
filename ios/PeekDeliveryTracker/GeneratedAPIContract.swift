@@ -12195,6 +12195,7 @@ struct ParcelLink: Codable, Equatable, Hashable, Sendable, Identifiable {
     var carrierQuestion: CarrierQuestion? = nil
     var postcode: ParcelLinkPostcode? = nil
     var providerInputNeeded: ParcelLinkProviderInputNeeded? = nil
+    var refusedPhoneDigits: String? = nil
 
     private enum CodingKeys: String, CodingKey {
         case id
@@ -12214,6 +12215,7 @@ struct ParcelLink: Codable, Equatable, Hashable, Sendable, Identifiable {
         case carrierQuestion
         case postcode
         case providerInputNeeded
+        case refusedPhoneDigits
     }
 }
 
@@ -13480,6 +13482,7 @@ enum CarrierDetectionInputSuggestedField: String, Codable, CaseIterable, Hashabl
 
 struct CarrierDataRouting: Codable, Equatable, Hashable, Sendable {
     var inputNeeded: CarrierInputNeeded? = nil
+    var phoneDigitsRefused: CarrierPhoneDigitsRefused? = nil
     var postcodeRefused: CarrierPostcodeRefused? = nil
     var servedElsewhere: CarrierServedElsewhere? = nil
     var inputSuggested: CarrierInputSuggested? = nil
@@ -13490,6 +13493,7 @@ struct CarrierDataRouting: Codable, Equatable, Hashable, Sendable {
 
     private enum CodingKeys: String, CodingKey {
         case inputNeeded
+        case phoneDigitsRefused
         case postcodeRefused
         case servedElsewhere
         case inputSuggested
@@ -13522,6 +13526,10 @@ enum ParcelLinkProviderInputNeededField: String, Codable, CaseIterable, Hashable
 struct CarrierInputNeeded: Codable, Equatable, Hashable, Sendable {
     var carrier: CarrierID
     var field: CarrierInputNeededField
+}
+
+struct CarrierPhoneDigitsRefused: Codable, Equatable, Hashable, Sendable {
+    var carrier: CarrierID
 }
 
 struct CarrierPostcodeRefused: Codable, Equatable, Hashable, Sendable {
@@ -13665,6 +13673,7 @@ extension ParcelLink {
         carrierQuestion = try values.decodeIfPresent(CarrierQuestion.self, forKey: .carrierQuestion)
         postcode = try values.decodeIfPresent(ParcelLinkPostcode.self, forKey: .postcode)
         providerInputNeeded = try? values.decodeIfPresent(ParcelLinkProviderInputNeeded.self, forKey: .providerInputNeeded)
+        refusedPhoneDigits = try values.decodeIfPresent(String.self, forKey: .refusedPhoneDigits)
     }
 }
 
@@ -13726,6 +13735,7 @@ extension CarrierDataRouting {
     init(from decoder: Decoder) throws {
         let values = try decoder.container(keyedBy: CodingKeys.self)
         inputNeeded = try values.decodeIfPresent(CarrierInputNeeded.self, forKey: .inputNeeded)
+        phoneDigitsRefused = try values.decodeIfPresent(CarrierPhoneDigitsRefused.self, forKey: .phoneDigitsRefused)
         postcodeRefused = try values.decodeIfPresent(CarrierPostcodeRefused.self, forKey: .postcodeRefused)
         servedElsewhere = try values.decodeIfPresent(CarrierServedElsewhere.self, forKey: .servedElsewhere)
         inputSuggested = try? values.decodeIfPresent(CarrierInputSuggested.self, forKey: .inputSuggested)

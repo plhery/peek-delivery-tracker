@@ -88,6 +88,15 @@ describe('parcel link model', () => {
       .parcel).toMatchObject({ dpdPostcode: '8000', postcodeRefused: undefined, dpdPostcodeVerified: undefined, providerInputNeeded: undefined });
   });
 
+  it('gives its owner alone the phone digits the carrier refused', () => {
+    const read = (answer: ApiPublicParcelResponse) =>
+      parcelLinkView({ ...answer, link: { ...answer.link, refusedPhoneDigits: '0123' } } as ApiPublicParcelResponse).parcel;
+    expect(read(owner as ApiPublicParcelResponse)).toMatchObject({ phoneDigits: '0123', phoneDigitsRefused: true });
+    expect(read(viewer).phoneDigits).toBeUndefined();
+    expect(read(viewer).phoneDigitsRefused).toBeUndefined();
+    expect(parcelLinkView(owner as ApiPublicParcelResponse).parcel.phoneDigitsRefused).toBeUndefined();
+  });
+
   it('carries whether the link is a gift, whether it is still shared, and how a browser subscribes to its alerts', () => {
     const answer = (link: object) => parcelLinkView({ ...viewer, link: { ...viewer.link, ...link } } as ApiPublicParcelResponse).link;
     expect(answer({ gift: true, shared: false, alerts: { available: true, vapidPublicKey: 'BPublicKey' } }))

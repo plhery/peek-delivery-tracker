@@ -252,6 +252,8 @@ function packageParcel(row: ApiPackageRow): ParcelWithEvents {
     phoneDigits: row.phone_digits ?? undefined,
     dpdPostcodeVerified: row.carrier_data?.dpd_postcode_verified ?? undefined,
     postcodeRefused: row.carrier_data?.routing?.postcode_refused?.carrier === row.carrier || undefined,
+    // Digits changed since are asked with at the next check: the refusal was of the old ones.
+    phoneDigitsRefused: (Boolean(row.last_synced_at) && row.carrier_data?.routing?.phone_digits_refused?.carrier === row.carrier) || undefined,
     servedElsewhere,
     trackingProvider: row.carrier_data?.tracking_provider ?? undefined,
     carrierAnswered: row.carrier_data?.carrier_answered ?? undefined,

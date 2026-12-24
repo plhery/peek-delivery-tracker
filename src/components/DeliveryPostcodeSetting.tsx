@@ -4,7 +4,7 @@ import { useI18n } from '../i18n';
 import { trackAction } from '../lib/analytics';
 import type { ApiAuth } from '../lib/apiClient';
 import { saveDevicePostcode, useDevicePostcode } from '../lib/devicePostcode';
-import { anyCountryPostcode, COUNTRIES, printedPostcode } from '../lib/postcodeCountry';
+import { anyCountryPostcode, COUNTRIES, postcodeFormCountry, printedPostcode } from '../lib/postcodeCountry';
 import { countryPostcodeExample, deviceCountry } from '../lib/postcodeExample';
 import { loadNotificationPreferences, saveDeliveryPostcode, useNotificationPreferences } from '../store/notificationPreferences';
 import { Icon } from './Icon';
@@ -41,8 +41,9 @@ function PostcodeForm({ saved, save }: { saved: SavedPostcode | null; save: (val
   const [home] = useState(() => deviceCountry());
   useEffect(() => { trackAction('delivery-postcode-shown'); }, []);
 
-  const country = chosen ?? saved?.country ?? home;
   const postcode = printedPostcode(typed ?? saved?.postcode ?? '');
+  // A postcode only one country writes so (1234-567) is from that one.
+  const country = postcodeFormCountry(postcode) ?? chosen ?? saved?.country ?? home;
   const changed = Boolean(postcode && country) && (postcode !== saved?.postcode || country !== saved?.country);
   const example = countryPostcodeExample(country) ?? countryPostcodeExample(home) ?? countryPostcodeExample('DE')!;
   const busy = status === 'saving';

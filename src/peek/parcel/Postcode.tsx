@@ -7,7 +7,7 @@ import { carrierInfo, carrierRequirements, type CarrierInputRequirement } from '
 import { useDevicePostcode, type DevicePostcode } from '../../lib/devicePostcode';
 import type { Translate } from '../../lib/messages';
 import { providerRequestText } from '../../lib/parcelStatus';
-import { ANY_POSTCODE, initialPostcodeCountry, postcodeCountries, printedPostcode, sentPostcodeCountry } from '../../lib/postcodeCountry';
+import { ANY_POSTCODE, countryOfPostcode, initialPostcodeCountry, postcodeCountries, printedPostcode, sentPostcodeCountry } from '../../lib/postcodeCountry';
 import { deviceCountry } from '../../lib/postcodeExample';
 import { rememberedPostcode, rememberPostcode, usePostcodeMemory, type GivenPostcode, type RememberedPostcode } from '../../lib/postcodeMemory';
 import type { CarrierId, ParcelWithEvents } from '../../types';
@@ -140,8 +140,9 @@ export function PostcodeSheet({ linkId, ownerKey, request, provider, trackingNum
   const given = usePostcodeMemory();
   const [start] = useState(() => startingPostcode(carrier, trackingNumber, kept, given, request.given));
   const [postcode, setPostcode] = useState(start?.postcode ?? '');
-  const [country, setCountry] = useState(() => start?.country
+  const [chosenCountry, setCountry] = useState(() => start?.country
     ?? initialPostcodeCountry(carrier, trackingNumber, [destination, deviceCountry()]));
+  const country = countryOfPostcode(carrier, trackingNumber, postcode, chosenCountry);
   const [working, setWorking] = useState(false);
   const [error, setError] = useState<string | null>(null);
 

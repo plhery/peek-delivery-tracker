@@ -20,7 +20,7 @@ import {
   type FormRequirement,
   type TrackingInputMatch,
 } from '../../lib/carriers';
-import { initialPostcodeCountry, postcodeCountries, postcodeFieldFor, sentPostcodeCountry } from '../../lib/postcodeCountry';
+import { countryOfPostcode, initialPostcodeCountry, postcodeCountries, postcodeFieldFor, sentPostcodeCountry } from '../../lib/postcodeCountry';
 import { linkedPostcode, rememberedPostcode, type GivenPostcode, type RememberedPostcode } from '../../lib/postcodeMemory';
 import type { CarrierFrom, CarrierId } from '../../types';
 import type { CarrierAnswer, ParcelLookupInput } from '../linkModel';
@@ -297,8 +297,8 @@ export function survey(state: LookupState, device: readonly DeviceParcel[] = [],
   const linked = match && !address ? linkedPostcode(match, inputCarrier, postcodeField) : undefined;
   const givenPostcode = address ? address.postcode : typed?.dpdPostcode ?? linked;
   const filled = givenPostcode === undefined && !postcodeField?.optional ? remembered : null;
-  const postcodeCountry = match
-    ? chosenCountry ?? initialPostcodeCountry(inputCarrier, match.trackingNumber, [filled?.country, state.region]) : null;
+  const postcodeCountry = match ? countryOfPostcode(inputCarrier, match.trackingNumber, givenPostcode ?? filled?.postcode,
+    chosenCountry ?? initialPostcodeCountry(inputCarrier, match.trackingNumber, [filled?.country, state.region])) : null;
   const requirements = carrierFields.map((requirement) => postcodeFieldFor(requirement, inputCarrier, match!.trackingNumber, postcodeCountry));
   const input = (field: FormField) => field === 'trackingUrl' && pastedUrl ? pastedUrl
     : field === 'dpdPostcode' ? givenPostcode ?? filled?.postcode ?? ''

@@ -202,12 +202,14 @@ export interface Parcel {
   dpdPostcode?: string;
   /** The country of `dpdPostcode`, when the owner named one other than the carrier's home country. */
   dpdPostcodeCountry?: string;
-  /** The last 4 digits of a phone the owner gave J&T Express Mexico or China. */
+  /** The last 4 digits of a phone the owner gave a carrier that shows a parcel only with them, such as J&T Express China. */
   phoneDigits?: string;
   /** False when DPD rejected the stored postcode and tracked without it. */
   dpdPostcodeVerified?: boolean;
   /** The parcel's own carrier refused the stored postcode on its last answer (PostNL finding no parcel with it). */
   postcodeRefused?: boolean;
+  /** The parcel's own carrier refused `phoneDigits` on its last answer (J&T China, J&T Mexico, JD Logistics). */
+  phoneDigitsRefused?: boolean;
   /** The carrier picked by hand for the parcel does not issue its number: this carrier, which tracked it before, still has news of it. */
   servedElsewhere?: CarrierId;
   /** Carrier currently supplying automatic updates for a multi-carrier journey. */

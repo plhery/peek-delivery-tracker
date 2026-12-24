@@ -518,6 +518,26 @@ describe('shipment details', () => {
     expect(screen.queryByText(/didn’t find this parcel/)).not.toBeInTheDocument();
   });
 
+  it('says when the parcel’s own carrier refused its phone digits, in place of the plain ask, and opens the editor to change them', async () => {
+    const tracked = vi.spyOn(analytics, 'trackAction');
+    onTestFinished(() => tracked.mockRestore());
+    const refused = { carrier: 'j-and-t-cn', trackingNumber: 'JT0805136742918', phoneDigits: '0123', syncStatus: 'error', syncError: 'carrier:input_required',
+      lastSyncedAt: '2026-09-12T10:00:00Z' } as const;
+    const words = 'J&T Express China didn’t find this parcel with the phone digits 0123.';
+    const view = show({ ...refused, phoneDigitsRefused: true });
+    expect(screen.getByText(words, { exact: false })).toBeInTheDocument();
+    expect(screen.queryByText(/More information is needed/)).not.toBeInTheDocument();
+    expect(tracked.mock.calls.filter(([action]) => action === 'phone-digits-refused-shown')).toEqual([['phone-digits-refused-shown']]);
+    await userEvent.click(screen.getByRole('button', { name: 'Edit the digits' }));
+    const sheet = screen.getByRole('dialog', { name: 'Change carrier' });
+    expect(within(sheet).getByRole('textbox', { name: /^Last 4 digits/ })).toHaveValue('0123');
+    view.unmount();
+    // Digits it only asks for, or a parcel archived, say nothing of the kind.
+    show(refused);
+    expect(screen.queryByText(words, { exact: false })).not.toBeInTheDocument();
+    expect(screen.getByText(/More information is needed/)).toBeInTheDocument();
+  });
+
   it('asks again to check the postcode a provider was sent and asked for one all the same, in the carrier’s field', async () => {
     const view = show({ carrier: 'spring-gds', trackingNumber: '3SABCD826405193', dpdPostcode: '1234 AB',
       providerInputNeeded: { provider: 'ParcelsApp', field: 'dpdPostcode', refusedPostcode: '1234 AB' } });

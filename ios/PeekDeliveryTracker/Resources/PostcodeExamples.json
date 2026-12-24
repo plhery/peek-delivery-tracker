@@ -35,6 +35,17 @@
     "SK": "811 01",
     "US": "10001"
   },
+  "forms": {
+    "BR": "^\\d{5}-\\d{3}$",
+    "CA": "^[ABCEGHJ-NPRSTVXY]\\d[A-Z] ?\\d[A-Z]\\d$",
+    "GB": "^(?!GY|JE|IM|GX)[A-Z]{1,2}\\d[A-Z\\d]? ?\\d[A-Z]{2}$",
+    "IE": "^(?:[AC-FHKNPRTV-Y]\\d{2}|D6W) ?[0-9AC-FHKNPRTV-Y]{4}$",
+    "JP": "^\\d{3}-\\d{4}$",
+    "LV": "^LV-\\d{4}$",
+    "NL": "^[1-9]\\d{3} ?[A-Z]{2}$",
+    "PL": "^\\d{2}-\\d{3}$",
+    "PT": "^\\d{4}-\\d{3}$"
+  },
   "timeZones": {
     "Europe/Vienna": "AT",
     "Europe/Brussels": "BE",

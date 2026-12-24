@@ -171065,6 +171065,19 @@
                       }
                     }
                   },
+                  "phone_digits_refused": {
+                    "description": "The parcel's own carrier refused the last digits of a phone stored for it (phone_digits) on its last answer: they are not this parcel's, or it found nothing with them. Gone once that carrier answers.",
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "carrier"
+                    ],
+                    "properties": {
+                      "carrier": {
+                        "$ref": "#/components/schemas/CarrierId"
+                      }
+                    }
+                  },
                   "postcode_refused": {
                     "description": "The parcel's own carrier refused the delivery postcode stored for it on its last answer: it asked for it again, or found no parcel with it while the parcel was moving. Gone once that carrier answers.",
                     "type": "object",
@@ -173373,6 +173386,10 @@
                 "type": "string"
               }
             }
+          },
+          "refusedPhoneDigits": {
+            "description": "The last digits of a phone the lookup was given, once its carrier refused them and while the parcel is on its way: they are not this parcel's, or the carrier found nothing with them. The owner gives others with changePublicParcelCarrier, under the same carrier. Sent to the owner of a lookup only.",
+            "type": "string"
           }
         }
       },

@@ -22,7 +22,10 @@ export const COUNTRIES: readonly string[] = (
 ).split(' ');
 
 const EXAMPLES: Readonly<Record<string, string>> = postcodes.examples;
+/** The forms one country alone writes its postcodes in, such as Portugal's 1234-567 and the Netherlands' 1234 AB. */
+const FORMS = Object.entries(postcodes.forms).map(([country, form]) => ({ country, form: new RegExp(form) }));
 
+const MAX_POSTCODE_LENGTH = 12;
 /** The shape any country's postcode takes, as the server's check reads it. */
 export const ANY_POSTCODE = '^(?=.{3,12}$)(?=.*[0-9])[A-Za-z0-9]+(?:[ \\-][A-Za-z0-9]+)*$';
 
@@ -95,6 +98,21 @@ export function namedPostcodeGoesTo(carrierId: CarrierId, trackingNumber: string
   return own.length === 0 || own.includes(country) || takesAnyPostcode(carrierId, trackingNumber);
 }
 
+/** The one country whose postcodes are written as this one is (1234-567, 1234 AB); none for a form several share. */
+export function postcodeFormCountry(postcode: string | null | undefined): string | null {
+  const printed = printedPostcode(postcode ?? '');
+  return FORMS.find(({ form }) => form.test(printed))?.country ?? null;
+}
+
+/**
+ * The country of a postcode given for this number: the one whose form it has, where the field can name it, as no other
+ * country's lookup finds it; otherwise `named`, the reader's choice or the one the field started on.
+ */
+export function countryOfPostcode(carrierId: CarrierId, trackingNumber: string, postcode: string | null | undefined, named: string | null): string | null {
+  const own = postcodeFormCountry(postcode);
+  return own && readsPostcodeCountry(carrierId, trackingNumber) && postcodeCountries(carrierId, trackingNumber).includes(own) ? own : named;
+}
+
 /**
  * The country a postcode field starts on: the first of `known` the carrier
  * takes a postcode from (the one given before, the parcel's destination, the
@@ -119,9 +137,10 @@ const foreignFields = new WeakMap<FormRequirement, Map<string, FormRequirement>>
 
 /**
  * The postcode field for a postcode from `country`. The carrier's own field
- * for its home country, or when it takes only its own countries' shapes or
- * reads the postcode alone; any country's shape otherwise, with that
- * country's example or none.
+ * when it takes only its own countries' shapes or reads the postcode alone.
+ * Otherwise its own for its home country, with room for a longer postcode from
+ * abroad, whose form names its country (`countryOfPostcode`), and any
+ * country's shape for another, with that country's example or none.
  */
 export function postcodeFieldFor(
   requirement: FormRequirement,
@@ -129,15 +148,18 @@ export function postcodeFieldFor(
   trackingNumber: string,
   country: string | null | undefined,
 ): FormRequirement {
-  if (requirement.field !== 'dpdPostcode' || !sentPostcodeCountry(carrierId, country)
+  if (requirement.field !== 'dpdPostcode'
     || !takesAnyPostcode(carrierId, trackingNumber) || !readsPostcodeCountry(carrierId, trackingNumber)) return requirement;
+  const foreign = sentPostcodeCountry(carrierId, country);
+  if (!foreign && requirement.maxLength === MAX_POSTCODE_LENGTH) return requirement;
   let fields = foreignFields.get(requirement);
   if (!fields) foreignFields.set(requirement, fields = new Map());
-  let field = fields.get(country!);
+  let field = fields.get(foreign ?? '');
   if (!field) {
-    field = { ...requirement, pattern: ANY_POSTCODE, maxLength: 12, inputMode: 'text',
-      placeholder: Object.hasOwn(EXAMPLES, country!) ? EXAMPLES[country!] : '' };
-    fields.set(country!, field);
+    field = !foreign ? { ...requirement, maxLength: MAX_POSTCODE_LENGTH }
+      : { ...requirement, pattern: ANY_POSTCODE, maxLength: MAX_POSTCODE_LENGTH, inputMode: 'text',
+        placeholder: Object.hasOwn(EXAMPLES, foreign) ? EXAMPLES[foreign] : '' };
+    fields.set(foreign ?? '', field);
   }
   return field;
 }

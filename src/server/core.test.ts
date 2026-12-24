@@ -893,6 +893,12 @@ describe('input validation', () => {
     for (const country of ['NL', undefined, '', ' ']) {
       expect(postnl('1012 ab', country)).toMatchObject({ dpdPostcode: '1012 AB', dpdPostcodeCountry: null });
     }
+    // A postcode only one country writes so is from there, whichever was named; one several write is from the one named.
+    for (const country of ['GB', 'NL', undefined]) {
+      expect(postnl('1234-567', country)).toMatchObject({ dpdPostcode: '1234-567', dpdPostcodeCountry: 'PT' });
+    }
+    expect(postnl('1012 AB', 'BE')).toMatchObject({ dpdPostcode: '1012 AB', dpdPostcodeCountry: null });
+    expect(postnl('75001', 'FR')).toMatchObject({ dpdPostcode: '75001', dpdPostcodeCountry: 'FR' });
     expect(packageCarrierValues({ carrier: 'spring-gds', dpdPostcodeCountry: 'BE' }, '3SABCD826405193'))
       .toMatchObject({ dpdPostcode: null, dpdPostcodeCountry: null });
     for (const country of ['ZZ', 'Belgium', 'be1']) {

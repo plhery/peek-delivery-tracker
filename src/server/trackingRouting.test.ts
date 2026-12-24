@@ -2348,6 +2348,36 @@ describe('persistent tracking routing', () => {
         else expect(routing).not.toHaveProperty('postcode_refused');
       }
     });
+    it('tells the owner when the filed carrier refuses the phone digits stored for it, until it answers', async () => {
+      const filed = parcel({ carrier: 'j-and-t-cn', tracking_number: 'JT0000000000001', phone_digits: '1234', last_synced_at: '2026-09-10T13:10:00Z' });
+      const mismatch = () => new InputRequiredError('J&T Express China', 'phoneDigits', 'J&T Express China shows this waybill for other digits',
+        { reason: 'phone_digits_mismatch' });
+      const refused = setup();
+      refused.direct.mockRejectedValue(mismatch());
+      const flagged = await refused.router.fetch(filed, false);
+      expect(flagged.result.routing).toMatchObject({ phone_digits_refused: { carrier: 'j-and-t-cn' } });
+      expect(flagged.result.routing).not.toHaveProperty('postcode_refused');
+      // Without digits the carrier only asks for some, and another failure says nothing of them.
+      for (const [given, error] of [[{ ...filed, phone_digits: null }, mismatch()],
+        [filed, new InputRequiredError('J&T Express China', 'phoneDigits', 'Phone digits', { reason: 'parcel_found' })], [filed, new Error('socket hang up')]] as const) {
+        const other = setup();
+        other.direct.mockRejectedValue(error);
+        expect((await other.router.fetch(given, false)).result.routing).not.toHaveProperty('phone_digits_refused');
+      }
+      // A check the carrier fails to answer keeps it, unless the owner changed the digits since, which clears the
+      // parcel's last check; the carrier answering ends it.
+      const checked = { ...filed, carrier_data: flagged.result };
+      for (const [given, answer, kept] of [[checked, () => Promise.reject(new Error('socket hang up')), true],
+        [{ ...checked, phone_digits: '5678', last_synced_at: null }, () => Promise.reject(new Error('socket hang up')), false],
+        [{ ...checked, phone_digits: null }, () => Promise.reject(new Error('socket hang up')), false],
+        [checked, () => Promise.resolve(directValue('j-and-t-cn')), false]] as const) {
+        const next = setup(new Date('2026-09-10T15:10:00Z'));
+        next.direct.mockImplementation(answer);
+        const routing = (await next.router.fetch(given, false)).result.routing;
+        if (kept) expect(routing).toMatchObject({ phone_digits_refused: { carrier: 'j-and-t-cn' } });
+        else expect(routing).not.toHaveProperty('phone_digits_refused');
+      }
+    });
     it('tells the owner when the filed carrier gives its status alone because it refused the postcode', async () => {
       const filed = parcel({ carrier: 'gls-de', tracking_number: '990000000006', dpd_postcode: '10115' });
       const summary = { ...directValue('gls-de'), result: { status: 'in_transit', current_stage: 'in_transit', last_update: null,

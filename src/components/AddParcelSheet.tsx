@@ -27,7 +27,7 @@ import {
 } from '../lib/carriers';
 import { countryName } from 'universal-parcel-scraper/app';
 import { deviceCountry, deviceRegion, lettersPostcode, postcodeExample, timeZoneRegion } from '../lib/postcodeExample';
-import { initialPostcodeCountry, postcodeCountries, postcodeFieldFor, sentPostcodeCountry } from '../lib/postcodeCountry';
+import { countryOfPostcode, initialPostcodeCountry, postcodeCountries, postcodeFieldFor, sentPostcodeCountry } from '../lib/postcodeCountry';
 import { linkedPostcode, rememberedPostcodeField, type GivenPostcode } from '../lib/postcodeMemory';
 import { canAskCarrier, carrierCheck, carrierChoiceSections, carrierChoiceTags, carrierNameList, shapeCarrier } from '../lib/carrierPicker';
 import {
@@ -426,9 +426,10 @@ export function AddParcelSheet({
   const { value: postcodeValue, offered: offeredPostcode, country: rememberedCountry } = rememberedPostcodeField(inputCarrier,
     trackingNumber, postcodeField, address ? address.postcode
       : carrierPostcodes[inputsKey] ?? linkedPostcode(parsedTracking, inputCarrier, postcodeField), postcodes, chosenCountry);
-  // A postcode is from the country the reader names, the remembered one's, or the device's when the carrier takes it.
-  const postcodeCountry = carrier
-    ? chosenCountry ?? initialPostcodeCountry(inputCarrier, trackingNumber, [rememberedCountry, region]) : null;
+  // A postcode is from the only country that writes one so, else the one the reader names, the remembered one's, or the
+  // device's when the carrier takes it.
+  const postcodeCountry = carrier ? countryOfPostcode(inputCarrier, trackingNumber, postcodeValue,
+    chosenCountry ?? initialPostcodeCountry(inputCarrier, trackingNumber, [rememberedCountry, region])) : null;
   const requirements = carrierFields
     .map((requirement) => postcodeFieldFor(requirement, inputCarrier, trackingNumber, postcodeCountry));
   const asksHouseNumber = requirements.some(({ field }) => field === 'houseNumber');

@@ -678,6 +678,30 @@ class SessionIsolationTests {
         assertEquals(ids, relaunched.parcels.map { it.id })
     }
 
+    /** Peek down, then the phone offline too: the list says that alone, and Peek being down again takes its place. */
+    @Test
+    fun thePhoneOfflineTakesThePlaceOfTheMaintenanceNotice() = runTest {
+        val transport = RecordingTransport()
+        val session = sessionStore(transport)
+        authorize(session, transport)
+        val store = store(session, transport)
+        transport.respond("error code: 1033", status = 530)
+        store.load()
+        assertEquals(MaintenanceNotice.Unannounced, store.serverDown)
+        assertNull(store.errorMessage)
+
+        transport.offline()
+        store.load()
+        assertNull(store.serverDown)
+        assertNotNull(store.errorMessage)
+
+        Maintenance.deviceOnline = { true }
+        transport.respond("error code: 1033", status = 530)
+        store.load()
+        assertEquals(MaintenanceNotice.Unannounced, store.serverDown)
+        assertNull(store.errorMessage)
+    }
+
     /**
      * The app back from the background: its first read goes out on a connection closed while it was away and gets no
      * answer. It is asked again a second later, and the list never says Peek is down.

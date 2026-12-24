@@ -947,6 +947,8 @@ class ParcelStore(
             if (error is ServerDown) {
                 noteDown(error)
             } else {
+                // The phone is offline, or Peek answered: the list never says it is down for maintenance beside that.
+                noteUp()
                 if (errorMessage != message) errorMessage = message
                 val expired = error is DeliveryApiError.AuthenticationExpired
                 if (authenticationRequired != expired) authenticationRequired = expired
@@ -2800,7 +2802,7 @@ class ParcelStore(
         send()
     }
 
-    /** The server answered, or the account changed: the notice goes, and with it the retries. */
+    /** The server answered, the phone went offline or the account changed: the notice goes, and with it the retries. */
     private fun noteUp() {
         downRetryTask?.cancel()
         downRetryTask = null

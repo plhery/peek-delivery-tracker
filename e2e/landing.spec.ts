@@ -186,10 +186,12 @@ test('under the field, the ways Peek adds parcels by itself: Shops shows the app
   const ways = page.locator('.door-ways');
   await expect(ways.getByText('or let Peek add them')).toBeVisible();
   await expect(ways.getByRole('button')).toHaveText([/^Shops/, 'Emails', 'ChatGPT']);
-  // Between the field and Pip.
-  const [field, row, box] = await Promise.all([page.locator('.door-field').boundingBox(), ways.boundingBox(), pip(page).boundingBox()]);
-  expect(row!.y).toBeGreaterThan(field!.y + field!.height);
-  expect(box!.y).toBeGreaterThan(row!.y);
+  // Between the field and Pip, once the page's entrance, which moves all three, has ended.
+  await expect(async () => {
+    const [field, row, box] = await Promise.all([page.locator('.door-field').boundingBox(), ways.boundingBox(), pip(page).boundingBox()]);
+    expect(row!.y).toBeGreaterThan(field!.y + field!.height);
+    expect(box!.y).toBeGreaterThan(row!.y);
+  }).toPass({ timeout: 5_000 });
   await ways.getByRole('button', { name: /Shops/ }).click();
   await expect(ways.getByRole('link', { name: 'iPhone app' })).toHaveAttribute('href', /[?&]ct=web-landing-ways&mt=8$/);
   await ways.getByRole('button', { name: 'ChatGPT' }).click();

@@ -1,8 +1,9 @@
 'use client';
 
-import { useRef, type FormEvent, type KeyboardEvent } from 'react';
+import { useEffect, useRef, type FormEvent, type KeyboardEvent } from 'react';
 import { trackAction } from '../lib/analytics';
 import { carrierHandoffLanding, writeCarrierHandoff } from '../lib/carrierHandoff';
+import { fetchLandingAhead } from '../lib/landingAhead';
 import type { Locale } from '../lib/locale';
 import { CarrierSwatch } from './CarrierIndex';
 
@@ -29,6 +30,9 @@ export function CarrierTracker({ locale, carrier, color, label, placeholder, act
 }) {
   const field = useRef<HTMLTextAreaElement>(null);
   const landing = carrierHandoffLanding(locale);
+
+  // Someone who was in the field before the page came alive is about to track something too.
+  useEffect(() => { if (document.activeElement === field.current) fetchLandingAhead(landing); }, [landing]);
 
   function track(event: FormEvent) {
     event.preventDefault();
@@ -57,7 +61,7 @@ export function CarrierTracker({ locale, carrier, color, label, placeholder, act
       {/* A message pasted whole keeps its lines, as in the landing's own field. */}
       <textarea ref={field} id="carrier-tracking" className="field__input" rows={1} placeholder={placeholder}
         autoComplete="off" autoCapitalize="characters" autoCorrect="off" spellCheck={false} enterKeyHint="go"
-        aria-describedby="carrier-tracking-note" onKeyDown={onKeyDown} />
+        aria-describedby="carrier-tracking-note" onFocus={() => fetchLandingAhead(landing)} onKeyDown={onKeyDown} />
       <button className="button button--primary" type="submit">{action}</button>
     </div>
     <p className="carrier-tracker__note" id="carrier-tracking-note">{note}</p>

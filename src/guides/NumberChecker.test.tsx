@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import de from '../../shared/locales/de.json';
@@ -15,6 +15,8 @@ import { pickCandidate, pressEnter } from '../test/inputMethod';
 
 const analytics = vi.hoisted(() => ({ trackScreen: vi.fn(), trackAction: vi.fn(), startAnalytics: vi.fn(async () => undefined) }));
 vi.mock('../lib/analytics', () => analytics);
+const ahead = vi.hoisted(() => vi.fn());
+vi.mock('../lib/landingAhead', () => ({ fetchLandingAhead: ahead }));
 
 const t = (locale: Locale, messages: Messages): Translate => (key, variables) => translateMessage(locale, key, variables, messages);
 const guideSource = [
@@ -34,6 +36,7 @@ const assign = vi.fn();
 beforeEach(() => {
   assign.mockClear();
   analytics.trackAction.mockClear();
+  ahead.mockClear();
   vi.stubGlobal('location', { ...window.location, assign });
 });
 afterEach(() => {
@@ -50,6 +53,14 @@ describe('the number checker in a guide', () => {
     // Below the lead, above the first section.
     expect(document.querySelector('.guide-lead')!.compareDocumentPosition(field) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(field.compareDocumentPosition(screen.getByRole('heading', { level: 2, name: 'Formats' })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it('fetches the landing ahead once someone is in the field, not before', async () => {
+    const user = userEvent.setup();
+    page('en', en);
+    expect(ahead).not.toHaveBeenCalled();
+    await user.click(screen.getByRole('textbox', { name: 'Which carrier is this number?' }));
+    await waitFor(() => expect(ahead).toHaveBeenCalledExactlyOnceWith('/home'));
   });
 
   it('names the one carrier a number’s shape proves, leading to its page where the guide’s language has one', async () => {

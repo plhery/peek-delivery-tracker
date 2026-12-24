@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { renderToStaticMarkup } from 'react-dom/server';
+import { renderToStaticMarkup, renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import de from '../../shared/locales/de.json';
 import en from '../../shared/locales/en.json';
@@ -14,7 +14,8 @@ import { CarrierPage } from './CarrierPage';
 import { CarrierTracker } from './CarrierTracker';
 import { pickCandidate, pressEnter } from '../test/inputMethod';
 
-const mocks = vi.hoisted(() => ({ track: vi.fn() }));
+const mocks = vi.hoisted(() => ({ track: vi.fn(), ahead: vi.fn() }));
+vi.mock('../lib/landingAhead', () => ({ fetchLandingAhead: mocks.ahead }));
 vi.mock('../lib/analytics', async (original) => ({ ...await original<typeof import('../lib/analytics')>(), trackAction: mocks.track }));
 
 const t = (locale: Locale, messages: Messages): Translate => (key, variables) => translateMessage(locale, key, variables, messages);
@@ -35,6 +36,7 @@ const assign = vi.fn();
 beforeEach(() => {
   assign.mockClear();
   mocks.track.mockClear();
+  mocks.ahead.mockClear();
   vi.stubGlobal('location', { ...window.location, assign });
 });
 afterEach(() => {
@@ -179,6 +181,23 @@ describe('the tracker on a carrier’s page', () => {
     expect(JSON.parse(sessionStorage.getItem(CARRIER_HANDOFF_STORAGE_KEY)!)).toMatchObject({ text: '0123456789012', at: expect.any(Number), carrier: 'brt' });
     // Counted as the carrier page's own lookup, with nothing typed in it.
     expect(mocks.track).toHaveBeenCalledExactlyOnceWith('carrier-page-lookup');
+  });
+
+  it('fetches the landing ahead once someone is in the field, not before', async () => {
+    const user = userEvent.setup();
+    tracker('it');
+    expect(mocks.ahead).not.toHaveBeenCalled();
+    await user.click(screen.getByRole('textbox'));
+    expect(mocks.ahead).toHaveBeenCalledExactlyOnceWith('/it');
+  });
+
+  it('fetches it for someone who was in the field before the page came alive', () => {
+    const container = document.body.appendChild(document.createElement('div'));
+    const page = <CarrierTracker locale="en" carrier="brt" color="#dc0032" label="Track" placeholder="" action="Track" note="" />;
+    container.innerHTML = renderToString(page);
+    container.querySelector('textarea')!.focus();
+    render(page, { container, hydrate: true });
+    expect(mocks.ahead).toHaveBeenCalledExactlyOnceWith('/home');
   });
 
   it('tracks on Enter, and keeps Shift+Enter for a new line in a pasted message', async () => {

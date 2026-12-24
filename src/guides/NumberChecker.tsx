@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 
 import { CarrierSwatch } from '../carriers/CarrierIndex';
 import { trackAction } from '../lib/analytics';
 import { carrierHandoffLanding, writeCarrierHandoff } from '../lib/carrierHandoff';
+import { fetchLandingAhead } from '../lib/landingAhead';
 import type { Locale } from '../lib/locale';
 import type { OrderShop } from '../peek/lookup/reading';
 import type { CheckedNumber, NumberCheck, ShapeCarrier } from './numberReading';
@@ -92,7 +93,7 @@ export function NumberChecker({ locale, words, carrier }: { locale: Locale; word
     <div className="carrier-tracker__row">
       <textarea ref={field} id="number-checker" className="field__input" rows={1} placeholder={words.placeholder} value={text}
         autoComplete="off" autoCapitalize="characters" autoCorrect="off" spellCheck={false} enterKeyHint="go"
-        aria-describedby="number-checker-result" onChange={(event) => setText(event.target.value)} onFocus={() => void loadReader().catch(() => undefined)}
+        aria-describedby="number-checker-result" onChange={(event) => setText(event.target.value)} onFocus={() => void loadReader().catch(() => undefined).then(() => fetchLandingAhead(landing))}
         onKeyDown={onKeyDown} />
       <button className="button button--primary" type="submit">{words.action}</button>
     </div>

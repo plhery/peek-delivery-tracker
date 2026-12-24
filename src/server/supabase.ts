@@ -75,7 +75,12 @@ const PACKAGE_COLUMNS = [
  * (`return_state`) tells where one started (returnInProgress.ts): the response leaves them out too.
  */
 const PACKAGE_EVENTS = 'tracking_events(id,package_id,stage,description,location,occurred_at,stored_at:created_at,provider_event_id,point:raw_data->point,time:raw_data->>time,local_time:raw_data->>local_time,observed:raw_data->observed_without_provider_timestamp,universal_provider:raw_data->>universal_provider,recipient_action:raw_data->>recipient_action,return_state:raw_data->>return_state,tie_order:raw_data->tie_order,timed_position:raw_data->timed_position,stage_source:raw_data->>stage_source,kept_stage:raw_data->kept_stage,retimed_from:raw_data->>retimed_from,provider_time_iso:raw_data->>provider_time_iso,provider_code:raw_data->>provider_code,written_at:raw_data->>written_at)';
-const PACKAGE_SELECT = `${PACKAGE_COLUMNS},${PACKAGE_EVENTS}`;
+/**
+ * The stage the server keeps the parcel in, under a name of its own: it only tells the scans dated after the parcel's end
+ * from its story (`withoutLateStages` in eventPlaces.ts), and the response leaves it out, as the apps read the stage from the scans.
+ */
+const SAVED_STAGE = 'saved_stage:current_stage';
+const PACKAGE_SELECT = `${PACKAGE_COLUMNS},${SAVED_STAGE},${PACKAGE_EVENTS}`;
 /**
  * What a shared Passport is worked out from (`withSharedPassports` in friends.ts): the parcel's account, its scans
  * as `PACKAGE_SELECT` reads them and the columns serving them reads (eventPlaces.ts: the number, carrier and carrier
@@ -83,7 +88,7 @@ const PACKAGE_SELECT = `${PACKAGE_COLUMNS},${PACKAGE_EVENTS}`;
  * which their own Passport counts. Its name, status, postcode, archive date and the rest of what only the owner's apps
  * show are left out: a shared Passport counts none of them.
  */
-const PASSPORT_PACKAGE_SELECT = `id,user_id,tracking_number,carrier,carrier_data,marked_delivered_at,${PACKAGE_EVENTS}`;
+const PASSPORT_PACKAGE_SELECT = `id,user_id,tracking_number,carrier,carrier_data,marked_delivered_at,${SAVED_STAGE},${PACKAGE_EVENTS}`;
 /**
  * The columns the schedule reads, `one_off` among them: a lookup without an account leaves the
  * schedule once nobody has answered for its number (unseenLookup.ts).
@@ -507,9 +512,9 @@ export interface WebPushKeys {
 export type DeliveryEmailOutcome = 'sent' | 'failed' | 'skipped';
 
 /** One of a package's newest scans, with its words and its source (`scanSource`). */
-/** A stored scan as push reads it; `held`: a universal row its carrier's answer took over (`heldRows`), that carrier's scan; `parcelCarrier`: the parcel's own. */
+/** A stored scan as push reads it; `held`: a universal row its carrier's answer took over (`heldRows`), that carrier's scan; `parcelCarrier`: the parcel's own; `end`: the end the server keeps the parcel at, but a return held on the schedule. */
 export type RecentScan = Pick<TrackingEvent, 'id' | 'stage' | 'location' | 'occurredAt' | 'description' | 'tieOrder' | 'timedPosition'>
-  & { source: string; stageSource?: string; kept?: boolean; storedAt?: string; held?: boolean; returnState?: ReturnState; parcelCarrier?: string; template?: string };
+  & { source: string; stageSource?: string; kept?: boolean; storedAt?: string; held?: boolean; returnState?: ReturnState; parcelCarrier?: string; end?: 'delivered' | 'returned'; template?: string };
 
 /** A connected assistant or personal token of an account, as its owner sees it in Settings. */
 export interface AssistantGrant {
@@ -1055,7 +1060,7 @@ export class SupabaseClient {
     const [held, found] = await Promise.all([this.heldScans(ids), Promise.all(ids.map(async (packageId) => [packageId, rows(await this.request(
       `/rest/v1/tracking_events?${query([
         ['package_id', `eq.${packageId}`],
-        ['select', 'id,stage,location,occurred_at,created_at,description,provider_event_id,universal_provider:raw_data->>universal_provider,stage_source:raw_data->>stage_source,kept_stage:raw_data->kept_stage,return_state:raw_data->>return_state,tie_order:raw_data->tie_order,timed_position:raw_data->timed_position,provider_code:raw_data->>provider_code,parcel:packages(carrier)'],
+        ['select', 'id,stage,location,occurred_at,created_at,description,provider_event_id,universal_provider:raw_data->>universal_provider,stage_source:raw_data->>stage_source,kept_stage:raw_data->kept_stage,return_state:raw_data->>return_state,tie_order:raw_data->tie_order,timed_position:raw_data->timed_position,provider_code:raw_data->>provider_code,parcel:packages(carrier,current_stage,return_held:carrier_data->return_held)'],
         ['order', 'occurred_at.desc'],
         ['limit', '60'],
       ])}`))] as const))]);
@@ -1070,6 +1075,8 @@ export class SupabaseClient {
         ...(isReturnState(return_state) ? { returnState: return_state } : {}), ...(typeof tie_order === 'number' ? { tieOrder: tie_order } : {}),
         ...(timed_position === true ? { timedPosition: true } : {}),
         ...(isRecord(parcel) && typeof parcel.carrier === 'string' ? { parcelCarrier: parcel.carrier } : {}),
+        ...(isRecord(parcel) && parcel.return_held !== true && (parcel.current_stage === 'delivered' || parcel.current_stage === 'returned')
+          ? { end: parcel.current_stage } : {}),
         ...(typeof provider_event_id === 'string' && held.get(packageId)?.has(provider_event_id) ? { held: true } : {}),
         ...(template ? { template: template.id } : {}),
       }] : [];

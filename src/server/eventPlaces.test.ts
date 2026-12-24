@@ -1939,6 +1939,32 @@ it('leaves out a sighting a scan of its source tells in another stage, once the 
   expect(exported.tracking_events).toHaveLength(3);
 });
 
+it('lists a scan dated after the end the server keeps the parcel at without its stage, so the page stays delivered', () => {
+  const at = (id: string, stage: string, occurredAt: string, description = `Fixture ${id}`) => ({
+    ...event(id, null, occurredAt), provider_event_id: `fedex:${id}`, stage, description, stored_at: '2026-12-15T14:31:07+00:00',
+  });
+  const round = at('round', 'out_for_delivery', '2026-12-14T07:00:00Z');
+  const delivered = at('door', 'delivered', '2026-12-14T09:00:00Z');
+  const late = at('hub', 'in_transit', '2026-12-14T19:18:00Z');
+  const page = (row: Record<string, unknown>, ...tracking_events: object[]) => {
+    const served = withEventPlaces({ id: 'parcel', carrier: 'fedex', tracking_events, ...row }) as { tracking_events: Array<Record<string, unknown>> };
+    expect(served).not.toHaveProperty('saved_stage');
+    return Object.fromEntries(served.tracking_events.map((shown) => [shown.id, shown.stage]));
+  };
+  // An account's read names the server's stage `saved_stage`, a link's has it as `current_stage`.
+  for (const saved of [{ saved_stage: 'delivered' }, { current_stage: 'delivered' }]) {
+    expect(page(saved, round, delivered, late)).toEqual({ round: 'out_for_delivery', door: 'delivered', hub: 'pending' });
+    expect(shownStage({ id: 'parcel', carrier: 'fedex', tracking_events: [round, delivered, late], ...saved })).toBe('delivered');
+    // Without words of its own nothing is left of it.
+    expect(page(saved, round, delivered, { ...late, description: 'Tracking update' })).toEqual({ round: 'out_for_delivery', door: 'delivered' });
+  }
+  // The server took the parcel back from its delivery, or what follows is a problem.
+  expect(page({ saved_stage: 'in_transit' }, round, delivered, late)).toMatchObject({ hub: 'in_transit' });
+  expect(page({ saved_stage: 'delivered' }, round, delivered, { ...late, stage: 'exception' })).toMatchObject({ hub: 'exception' });
+  expect(withoutEventSources({ id: 'parcel', saved_stage: 'delivered', tracking_events: [delivered, late] })).toMatchObject({ tracking_events: [{ stage: 'delivered' }, { stage: 'in_transit' }] });
+  expect(withoutEventSources({ id: 'parcel', saved_stage: 'delivered', tracking_events: [] })).not.toHaveProperty('saved_stage');
+});
+
 it('shows a scan and the stage its check\'s summary gave in its words as one step, at the scan\'s time', () => {
   const at = (id: string, stage: string, occurredAt: string, extra: Record<string, unknown> = {}) => ({
     ...event(id, null, occurredAt), provider_event_id: `shouwu:${id}`, stage, description: 'Nobody home, new round tomorrow',

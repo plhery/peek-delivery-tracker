@@ -8,6 +8,7 @@ import {
   currentStage,
   isDelivered,
   isFinal,
+  keptEnd,
   latestEvent,
   lookStage,
   progressIndex,
@@ -336,6 +337,52 @@ describe('awaitingHandover', () => {
     expect(awaitingHandover([at('registered', '2026-05-30T10:00:00.000Z'), at('exception', '2026-06-01T10:00:00.000Z')], now)).toBe(false);
     expect(awaitingHandover([at('pending', '2026-05-30T10:00:00.000Z')], now)).toBe(false);
     expect(awaitingHandover([], now)).toBe(false);
+  });
+});
+
+describe('keptEnd', () => {
+  const scan = (stage: TrackingEvent['stage'], day: number, hour = 10) => ({ stage, occurredAt: new Date(Date.UTC(2026, 5, day, hour)).toISOString() });
+  const round = scan('out_for_delivery', 9);
+  const delivered = scan('delivered', 10);
+  const returned = scan('returned', 10);
+
+  it('keeps a delivery over late paperwork while the server keeps the parcel delivered', () => {
+    for (const late of [scan('in_transit', 11), scan('registered', 21), scan('accepted', 11), scan('failed_attempt', 10, 20)]) {
+      expect(keptEnd([late, delivered, round], 'delivered')).toBe(delivered);
+    }
+    expect(keptEnd([scan('in_transit', 12), scan('out_for_delivery', 10, 22), delivered, round], 'delivered')).toBe(delivered);
+    // The shelf it was collected from, told again the next day.
+    expect(keptEnd([scan('ready_for_pickup', 11), delivered, scan('ready_for_pickup', 8)], 'delivered')).toBe(delivered);
+  });
+
+  it('leaves what may be the parcel\'s own story to its scans', () => {
+    // The server took it back from its delivery.
+    expect(keptEnd([scan('in_transit', 11), delivered, round], 'in_transit')).toBeUndefined();
+    for (const news of [scan('exception', 11), scan('returned', 11), scan('ready_for_pickup', 11)]) {
+      expect(keptEnd([news, delivered, round], 'delivered')).toBeUndefined();
+    }
+    expect(keptEnd([scan('in_transit', 11), scan('exception', 11), delivered], 'delivered')).toBeUndefined();
+    // The next day's round: the parcel goes on, whatever the delivery said.
+    for (const again of [scan('out_for_delivery', 11, 7), scan('failed_attempt', 11, 12)]) {
+      expect(keptEnd([again, delivered, round], 'delivered')).toBeUndefined();
+      expect(keptEnd([again, scan('in_transit', 10, 21), delivered, round], 'delivered')).toBeUndefined();
+    }
+    // Another parcel under its number, weeks later, and a trip that goes on.
+    expect(keptEnd([scan('registered', 41), delivered, round], 'delivered')).toBeUndefined();
+    expect(keptEnd([scan('in_transit', 13), scan('in_transit', 12), scan('in_transit', 11), delivered], 'delivered')).toBeUndefined();
+    expect(keptEnd([scan('out_for_delivery', 11), returned], 'returned')).toBeUndefined();
+  });
+
+  it('keeps a return over the trip back and a problem told of it', () => {
+    expect(keptEnd([scan('exception', 11), returned, round], 'returned')).toBe(returned);
+    expect(keptEnd([scan('in_transit', 13), scan('exception', 11), returned], 'returned')).toBe(returned);
+  });
+
+  it('has nothing to keep when the scans already show the end, or none does', () => {
+    expect(keptEnd([delivered, round], 'delivered')).toBeUndefined();
+    expect(keptEnd([scan('in_transit', 11), returned], 'returned')).toBeUndefined();
+    expect(keptEnd([scan('in_transit', 11), round], 'delivered')).toBeUndefined();
+    expect(keptEnd([], 'delivered')).toBeUndefined();
   });
 });
 

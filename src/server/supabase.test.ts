@@ -216,10 +216,11 @@ describe('guarded tracking writes', () => {
     // tell a notice, and the stored times only to name a scan's day, which eventPlaces.ts serves without them, and never when
     // the parcel joined its account. When a scan was stored only dates the parcel's news, and with the time a carrier
     // re-dated it from, tells a delivery stored ahead of its time. The carrier's status code and the time its system wrote
-    // a scan are read only for Peek AI, which eventPlaces.ts serves without them.
+    // a scan are read only for Peek AI, which eventPlaces.ts serves without them, as it does the stage the server keeps the
+    // parcel in, which tells the scans dated after its end from its story.
     const apiShape = 'id,tracking_number,label,carrier,created_at,expected_delivery,last_status_text,'
       + 'last_synced_at,sync_status,sync_error,tracking_url,dpd_postcode,phone_digits,carrier_data,archived_at,marked_delivered_at,'
-      + 'notifications_muted,email_muted,seen_at,shop_name,shop_site,shop_read_at,shop_paused,shop_updates,shop_return,shop_wait_id,shop_stage,shop_stage_at,tracking_events(id,package_id,stage,description,location,occurred_at,stored_at:created_at,provider_event_id,point:raw_data->point,'
+      + 'notifications_muted,email_muted,seen_at,shop_name,shop_site,shop_read_at,shop_paused,shop_updates,shop_return,shop_wait_id,shop_stage,shop_stage_at,saved_stage:current_stage,tracking_events(id,package_id,stage,description,location,occurred_at,stored_at:created_at,provider_event_id,point:raw_data->point,'
       + 'time:raw_data->>time,local_time:raw_data->>local_time,observed:raw_data->observed_without_provider_timestamp,universal_provider:raw_data->>universal_provider,'
       + 'recipient_action:raw_data->>recipient_action,return_state:raw_data->>return_state,tie_order:raw_data->tie_order,timed_position:raw_data->timed_position,stage_source:raw_data->>stage_source,kept_stage:raw_data->kept_stage,'
       + 'retimed_from:raw_data->>retimed_from,provider_time_iso:raw_data->>provider_time_iso,provider_code:raw_data->>provider_code,written_at:raw_data->>written_at)';
@@ -1604,6 +1605,22 @@ describe('notification reads', () => {
     expect(packages[0]!.searchParams.get('carrier_data->direct_history->>held')).toBe('not.is.null');
   });
 
+  it('reads recent scans with the end the server keeps their parcel at, but a return still held on the schedule', async () => {
+    const client = new SupabaseServiceClient('https://database.example', 'service-key');
+    const scan = { id: 'scan', stage: 'in_transit', occurred_at: '2026-09-09T14:16:00Z', provider_event_id: 'dhl:a' };
+    const request = vi.spyOn(client, 'request');
+    const end = async (parcel: object) => {
+      request.mockReset().mockResolvedValueOnce([]).mockResolvedValueOnce([{ ...scan, parcel: { carrier: 'dhl', return_held: null, ...parcel } }]);
+      return (await client.recentScans(['package-1'])).get('package-1')?.[0]?.end;
+    };
+    await expect(end({ current_stage: 'delivered' })).resolves.toBe('delivered');
+    await expect(end({ current_stage: 'returned' })).resolves.toBe('returned');
+    await expect(end({ current_stage: 'returned', return_held: true })).resolves.toBeUndefined();
+    await expect(end({ current_stage: 'in_transit' })).resolves.toBeUndefined();
+    expect(new URL(`https://database.example${String(request.mock.calls[1]![0])}`).searchParams.get('select'))
+      .toContain('parcel:packages(carrier,current_stage,return_held:carrier_data->return_held)');
+  });
+
   it('reads the scans of the parcels, with their carriers, for relay copies', async () => {
     const client = new SupabaseServiceClient('https://database.example', 'service-key');
     const scan = { id: 'scan', stage: 'in_transit', occurred_at: '2026-09-09T14:16:00Z', created_at: '2026-09-09T15:30:01Z', provider_event_id: 'dhl:a' };
@@ -1801,7 +1818,7 @@ describe('Friends passports', () => {
     expect([...parcels].map(([account, list]) => [account, list.map(({ id }) => id)]))
       .toEqual([[owner, [packages[0]!.id, packages[3]!.id]], [friend, [packages[1]!.id]], [former, []]]);
     // The parcel's account, what serving its scans reads and its owner's mark, not its name, status, postcode or archive date.
-    expect(Object.keys(parcels.get(owner)![0]!).sort()).toEqual(['carrier', 'carrier_data', 'id', 'marked_delivered_at', 'tracking_events', 'tracking_number', 'user_id']);
+    expect(Object.keys(parcels.get(owner)![0]!).sort()).toEqual(['carrier', 'carrier_data', 'id', 'marked_delivered_at', 'saved_stage', 'tracking_events', 'tracking_number', 'user_id']);
     expect(parcels.get(owner)![0]!.marked_delivered_at).toBe('2026-08-31T00:00:00Z');
     // The scans as the owner's apps read them, a review demo parcel's included.
     const owned = user();

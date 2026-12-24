@@ -1,6 +1,6 @@
 import { generatedScans } from '../lib/generatedTrack';
 import {
-  carriesBack, collectedFromPickupPoint, currentScan, EARLY_STAGES, isFinal, laterAtOneInstant, MOVED_AFTER_DELIVERY_MS, returnUnderWay,
+  carriesBack, collectedFromPickupPoint, currentScan, EARLY_STAGES, isFinal, keptEnd, laterAtOneInstant, MOVED_AFTER_DELIVERY_MS, returnUnderWay,
   sortEventsDesc, stepRank,
 } from '../lib/stages';
 import 'server-only';
@@ -1262,15 +1262,19 @@ async function scanNews(client: SupabaseServiceClient, batches: readonly JsonObj
     ...notices.keys(),
     ...[...recent].flatMap(([packageId, scans]) => moving.has(packageId) ? generatedScans(scans).map((scan) => scan.id) : [])]);
   const toldFirst = [...copiedScans(copied), ...relayed.flatMap(deliveriesToldByDay)];
+  const stepsOf = pageSteps(scansOf, now);
   const known: KnownScans = (batch) => {
     const waiting = new Set(batch.map((event) => stringField(event, 'event_id')).filter(Boolean));
     const told = toldFirst.flatMap(([scan, copy]) => waiting.has(scan) && !waiting.has(copy) ? [scan] : []);
     const scans = batch.length ? recent.get(stringField(batch[0]!, 'package_id')) : undefined;
     if (!scans) return told.length ? new Set([...always, ...told]) : always;
-    return new Set([...always, ...told, ...twinRepeats(scans, waiting), ...storedLate(scans, notices),
+    // The end of a parcel, told after the paperwork dated past it, is what its reader waits for.
+    const { steps } = stepsOf(batch[0]!);
+    const end = keptEnd(steps, steps[0]?.end);
+    return new Set([...always, ...told, ...twinRepeats(scans, waiting), ...storedLate(scans, notices).filter((id) => id !== end?.id),
       ...repeatedScans(scans.map((scan) => ({ ...scan, at: Date.parse(scan.occurredAt), location: scan.location?.trim() ?? '' })), waiting)]);
   };
-  return { known, recent, aside: new Set([...notices.keys(), ...copies.keys()]), stepsOf: pageSteps(scansOf, now), returnStep: scanReturns(recent, scansOf), wayBackOf: wayBackWords(recent, scansOf) };
+  return { known, recent, aside: new Set([...notices.keys(), ...copies.keys()]), stepsOf, returnStep: scanReturns(recent, scansOf), wayBackOf: wayBackWords(recent, scansOf) };
 }
 
 /**
@@ -1321,7 +1325,8 @@ async function parcelTimes(
  * out. None when that is all the batch holds. A scan on the way within the
  * hour after the parcel's delivery is no news either, as its page keeps it
  * delivered (`currentScan`): the batch then announces the delivery it holds,
- * or nothing once that was told. Nor is a step behind the one the page is at (`behindPage`), or a delivery with
+ * or nothing once that was told. Of a parcel the server keeps at its end over
+ * late paperwork (`keptEnd`), only that end is news, as `ended`. Nor is a step behind the one the page is at (`behindPage`), or a delivery with
  * nothing between it and another an earlier check stored. A batch that is the first to tell its reader
  * of the return its parcel is on (`returnStep`) announces it, as `returning`,
  * whatever else it holds, but to a viewer of a gift still wrapped; a later
@@ -1354,12 +1359,15 @@ function announcedScan(
   if (!newest) return undefined;
   const page = stepsOf(newest);
   const until = page.index < 0 ? [] : page.steps.slice(page.index);
-  if (behindPage(newest, page)) return undefined;
-  if (newest.stage === 'delivered') {
-    const had = (scan: RecentScan | undefined) => scan?.stage === 'delivered' && !waiting.has(scan.id)
-      && Date.parse(scan.storedAt ?? '') < Date.parse(stringField(newest, 'event_created_at'));
-    return had(page.steps[page.index - 1]) || had(until[1]) ? undefined : newest;
+  const had = (told: JsonObject, scan: RecentScan | undefined) => scan?.stage === 'delivered' && !waiting.has(scan.id)
+    && Date.parse(scan.storedAt ?? '') < Date.parse(stringField(told, 'event_created_at'));
+  const end = keptEnd(page.steps, page.steps[0]?.end);
+  if (end) {
+    const told = news.find((event) => { const { steps, index } = stepsOf(event); return steps[index]?.id === end.id; });
+    return told && !had(told, page.steps[page.steps.indexOf(end) + 1]) ? { ...told, ended: true } : undefined;
   }
+  if (behindPage(newest, page)) return undefined;
+  if (newest.stage === 'delivered') return had(newest, page.steps[page.index - 1]) || had(newest, until[1]) ? undefined : newest;
   if (!CLOSING_STAGES.has(newest.stage) || currentScan(until)?.stage !== 'delivered') return newest;
   const at = Date.parse(stringField(newest, 'occurred_at'));
   return news.find((event) => event.stage === 'delivered' && closesDelivery(newest.stage, at - Date.parse(stringField(event, 'occurred_at'))));
@@ -1438,7 +1446,8 @@ const DAY_MS = 24 * 60 * 60 * 1_000;
  * - Backfilled: older than the parcel's newest scan, give or take an hour of
  *   clock skew (partner scans can run ahead). A carrier change backfills
  *   history, a provider reports a scan late. The start of the return a parcel
- *   is still on (`returning`) stays news over the scans that carry it back.
+ *   is still on (`returning`) stays news over the scans that carry it back, and
+ *   the parcel's end (`ended`) over late paperwork.
  * - Known when added: from before the parcel joined its account, and either
  *   stored by the check that runs as it is added (the carrier had it then; a
  *   scan with a clock must also be from before) or more than a day older than
@@ -1457,7 +1466,7 @@ function isOldNews(newest: JsonObject, { latest, joined }: ParcelTimes, now: num
   if (scanned < now - (clockless ? 7 * DAY_MS : DAY_MS)) return true;
   const parcel = Date.parse(latest.get(packageId) ?? '');
   if (Number.isFinite(scanned) && Number.isFinite(parcel) && scanned < parcel - BACKFILL_TOLERANCE_MS
-    && !(newest.returning === true && scanned + (clockless ? DAY_MS : 0) >= now - DAY_MS)) return true;
+    && !((newest.returning === true || newest.ended === true) && scanned + (clockless ? DAY_MS : 0) >= now - DAY_MS)) return true;
   const since = Date.parse(joined.get(packageId) ?? '');
   if (!Number.isFinite(since)) return false;
   const stored = Date.parse(stringField(newest, 'event_created_at'));

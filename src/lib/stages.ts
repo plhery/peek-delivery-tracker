@@ -231,6 +231,35 @@ export function withoutScansPastDelivery<T extends CurrentScanInput>(newestFirst
   return current?.stage === 'delivered' ? newestFirst.slice(newestFirst.indexOf(current)) : newestFirst;
 }
 
+/** How many scans dated after a parcel's end, and how long after it, are its paperwork: more, or later, is another trip. */
+const LATE_SCANS = 2;
+const LATE_SCANS_MS = 30 * 86_400_000;
+/** How long after a delivery a round or a missed one can be the same day's, told late: a later one is another round. */
+const LATE_ROUND_MS = 12 * 3_600_000;
+
+/**
+ * The scan that ended a parcel the server keeps `delivered` or `returned` (`saved`), when the scans dated after it,
+ * newest first, are only late paperwork: a hub's scan published after the door's, a label's notice, a copy on another
+ * clock. The server weighs what the carrier's own answer says before it takes a parcel back from its end
+ * (`movedAfterDelivery`, trackingSync.ts), so while it keeps one there, such a scan heads no page and is no news.
+ * Undefined when the scans already show that end, and when what follows may be the parcel's own story: a problem or a
+ * return after a delivery, a round past the day's own, a pickup point it had not waited at before, a delivery round after
+ * a return, or more and later scans than paperwork has, as under a number its carrier gave to another parcel.
+ */
+export function keptEnd<T extends CurrentScanInput>(newestFirst: readonly T[], saved: unknown): T | undefined {
+  if ((saved !== 'delivered' && saved !== 'returned') || currentScan(newestFirst)?.stage === saved) return undefined;
+  const index = newestFirst.findIndex((scan) => scan.stage === saved);
+  if (index < 1) return undefined;
+  const end = newestFirst[index]!;
+  const after = newestFirst.slice(0, index);
+  if (saved === 'returned') return after.every((scan) => RETURN_HOLDING.has(scan.stage as Stage)) ? end : undefined;
+  const at = (scan: T) => Date.parse(String(scan.occurredAt ?? scan.occurred_at ?? ''));
+  const waited = newestFirst.slice(index).some((scan) => scan.stage === 'ready_for_pickup');
+  const paperwork = (scan: T) => scan.stage === 'out_for_delivery' || scan.stage === 'failed_attempt' ? at(scan) - at(end) <= LATE_ROUND_MS
+    : scan.stage === 'ready_for_pickup' ? waited : scan.stage !== 'exception' && scan.stage !== 'returned';
+  return after.length <= LATE_SCANS && at(after[0]!) - at(end) <= LATE_SCANS_MS && after.every(paperwork) ? end : undefined;
+}
+
 /** Stages of the scans that carry a parcel back to its sender once its return started. */
 const RETURN_TRIP: ReadonlySet<unknown> = new Set<Stage>(['in_transit', 'customs']);
 

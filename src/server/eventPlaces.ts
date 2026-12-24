@@ -1,7 +1,7 @@
 import 'server-only';
 
 import { SCHEDULED_DELIVERIES } from '../lib/carriers';
-import { currentScan, EVENT_STAGE_ORDER, laterAtOneInstant, tieOrder } from '../lib/stages';
+import { currentScan, EVENT_STAGE_ORDER, keptEnd, laterAtOneInstant, tieOrder } from '../lib/stages';
 import { recordPeekAiServed, recordPlaceCountryImplausible } from './metrics';
 import { captureOperationalError } from './observability';
 import { CARRIER_DEFINITIONS, classifyWording, RECIPIENT_ACTIONS, recipientAction, type CarrierId } from 'universal-parcel-scraper';
@@ -297,13 +297,31 @@ function withStoredStage(row: JsonObject, shown: JsonObject[]): JsonObject[] {
   return shown.map((event) => event === newest ? { ...event, stage: stored } : event);
 }
 
+/** The stage the server keeps a stored row in: an account's read names it `saved_stage`, which the response leaves out. */
+function savedStage(row: JsonObject): unknown {
+  return row.saved_stage ?? row.current_stage;
+}
+
+/**
+ * The scans dated after the end the server keeps the parcel at (`keptEnd`) without their stage, in their own words: the
+ * journal lists them, and no app takes one for the parcel's current step. One without words has nothing left to say.
+ */
+function withoutLateStages(row: JsonObject, shown: JsonObject[]): JsonObject[] {
+  const scans = shown.filter((event) => !isOwnRow(event) && event.stage !== 'pending').sort(newestFirst);
+  const end = keptEnd(scans, savedStage(row));
+  if (!end) return shown;
+  const late = new Set(scans.slice(0, scans.indexOf(end)));
+  return shown.flatMap((event) => !late.has(event) ? [event] : worded(event) ? [{ ...event, stage: 'pending' }] : []);
+}
+
 /**
  * The scans of a stored package row its timeline shows: without a provider's copies of its carrier's scans, a
  * forwarder's timetable once another carrier has the parcel (`outdatedTimetable`), a sighting a scan already tells
  * (`restatedSightings`, `withSightedStage`) or a twin of a scan in La Poste's other wording (`wordingTwins`),
  * then as `timeline` keeps them; a row stored ahead of its time without its stage (`withoutStageAhead`), and the
- * newest scan in the parcel's stored stage when it has none (`withStoredStage`). A placeholder number's scans are other
- * people's shipments merged under it: only Peek's own rows are shown.
+ * newest scan in the parcel's stored stage when it has none (`withStoredStage`), and one dated after the parcel's end
+ * without its stage (`withoutLateStages`). A placeholder number's scans are other people's shipments merged under it:
+ * only Peek's own rows are shown.
  */
 export function shownEvents(row: JsonObject): JsonObject[] {
   const copied = providerCopies(row);
@@ -312,7 +330,7 @@ export function shownEvents(row: JsonObject): JsonObject[] {
   const left = new Set([...copied, ...restatedSightings(events), ...outdatedTimetable({ ...row, tracking_events: events })]);
   const kept = withSightedStage(events.filter((event) => !left.has(String(event.id))));
   const twins = wordingTwins(kept);
-  return withStoredStage(row, timeline(kept.filter((event) => !twins.has(String(event.id)) && (!placeholder || isOwnRow(event)))));
+  return withoutLateStages(row, withStoredStage(row, timeline(kept.filter((event) => !twins.has(String(event.id)) && (!placeholder || isOwnRow(event))))));
 }
 
 /**
@@ -338,7 +356,8 @@ export function withoutPlaceholderAnswers(row: JsonObject): JsonObject {
 
 /** A stored package row with its events' sources left out, every row kept: the account's export. */
 export function withoutEventSources(row: JsonObject): JsonObject {
-  row = withoutServiceData(withShopReading(row));
+  row = { ...withoutServiceData(withShopReading(row)) };
+  delete row.saved_stage;
   if (!Array.isArray(row.tracking_events)) return row;
   return {
     ...row,
@@ -703,7 +722,8 @@ export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, de
   const news = newsAt(shown, storedAsCopies(row), shownUnder(placed));
   const checked = checkedAt(row);
   const marked = servedMark(row, shown);
-  const told: JsonObject = marked || !('marked_delivered_at' in placed) ? placed : { ...placed };
+  const told: JsonObject = 'marked_delivered_at' in placed || 'saved_stage' in placed ? { ...placed } : placed;
+  delete told.saved_stage;
   if (!marked) delete told.marked_delivered_at;
   const served = news || checked ? { ...told, ...news ? { news_at: news } : {}, ...checked ? { checked_at: checked } : {} } : told;
   const answered = withoutPlaceholderAnswers(row);

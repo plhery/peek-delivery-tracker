@@ -17,8 +17,8 @@ const round: Scan = { id: 'round', stage: 'out_for_delivery', at: '2026-11-05T07
 const delivery: Scan = { id: 'delivery', stage: 'delivered', at: '2026-11-05T10:40:00Z', stored: '2026-11-05T10:45:00Z' };
 const closing: Scan = { id: 'closing', stage: 'in_transit', at: '2026-11-05T10:52:00Z', stored: '2026-11-05T10:55:00Z' };
 
-/** The scans told when those named are pending, the parcel holding all of `scans`; and those recorded as handled. */
-async function told(scans: readonly Scan[], pending: readonly string[], said: 'title' | 'body' = 'title') {
+/** The scans told when those named are pending, the parcel holding all of `scans` and saved in `stage`; and those recorded as handled. */
+async function told(scans: readonly Scan[], pending: readonly string[], said: 'title' | 'body' = 'title', saved = 'delivered') {
   const client = new SupabaseServiceClient('https://example.test', 'test');
   const service = new WebPushNotificationService(client, '', '', '', () => Date.parse('2026-11-05T13:00:00Z'));
   const sent: string[] = [];
@@ -29,11 +29,12 @@ async function told(scans: readonly Scan[], pending: readonly string[], said: 't
   const newestFirst = [...scans].sort((a, b) => b.at.localeCompare(a.at));
   vi.spyOn(client, 'recentScans').mockResolvedValue(new Map([['pkg', newestFirst.map(({ id, stage, at, stored }) => ({
     id, stage: stage as 'delivered', occurredAt: at, storedAt: stored, stageSource: 'carrier_map', description: id, location: '', source: 'royal-mail',
+    ...(saved === 'delivered' || saved === 'returned' ? { end: saved } : {}),
   }))]]));
   vi.spyOn(client, 'latestScanTimes').mockResolvedValue(new Map([['pkg', newestFirst[0]!.at]]));
   vi.spyOn(client, 'listPendingPushNotifications').mockResolvedValue(scans.filter(({ id }) => pending.includes(id)).map(({ id, stage, at, stored }) => ({
     subscription_id: 'sub', package_id: 'pkg', event_id: id, stage, occurred_at: at, event_created_at: stored, event_has_time: true, locale: 'en',
-    label: 'Shoes', package_stage: 'delivered',
+    label: 'Shoes', package_stage: saved,
   })));
   await service.dispatch();
   return { sent, handled: recorded.mock.calls.flatMap(([, ids]) => ids).sort() };
@@ -55,7 +56,7 @@ describe('a scan on the way within the hour after the delivery', () => {
 
   it('is news an hour after it, when the carrier has the parcel on its way again', async () => {
     const again: Scan = { ...closing, id: 'again', at: '2026-11-05T11:40:00Z', stored: '2026-11-05T11:45:00Z' };
-    expect((await told([round, delivery, again], ['again'])).sent).toEqual(['again: On its way']);
+    expect((await told([round, delivery, again], ['again'], 'title', 'in_transit')).sent).toEqual(['again: On its way']);
   });
 
   it('is news when it makes the parcel ready for pickup: its reader has to fetch it', async () => {
@@ -73,5 +74,43 @@ describe('a scan on the way within the hour after the delivery', () => {
       expect((await told([round, delivery], ['delivery'])).sent).toEqual(['delivery: It’s arrived']);
       expect(asked).not.toHaveBeenCalled();
     } finally { asked.mockRestore(); }
+  });
+});
+
+describe('a scan dated after the end the server keeps the parcel at', () => {
+  const late: Scan = { ...closing, id: 'late', at: '2026-11-05T12:05:00Z', stored: '2026-11-05T12:10:00Z' };
+
+  it('is no news, and leaves the delivery the news when one check brings both', async () => {
+    expect(await told([round, delivery, late], ['late'])).toEqual({ sent: [], handled: ['late'] });
+    expect(await told([round, { ...delivery, stored: late.stored }, late], ['delivery', 'late']))
+      .toEqual({ sent: ['delivery: It’s arrived'], handled: ['delivery', 'late'] });
+  });
+
+  it('does not make the delivery old news when that is stored last, once', async () => {
+    const door: Scan = { ...delivery, stored: '2026-11-05T12:40:00Z' };
+    expect(await told([round, door, late], ['delivery'])).toEqual({ sent: ['delivery: It’s arrived'], handled: ['delivery'] });
+    // Another source's delivery was told before.
+    const copy: Scan = { ...delivery, id: 'copy', at: '2026-11-05T10:20:00Z' };
+    expect((await told([round, copy, door, late], ['delivery'])).sent).toEqual([]);
+    // An older scan stored last is no news either.
+    expect((await told([{ ...round, stored: door.stored }, delivery, late], ['round'])).sent).toEqual([]);
+  });
+
+  it('is news when it tells a problem or a place to collect the parcel', async () => {
+    for (const stage of ['exception', 'ready_for_pickup']) {
+      expect((await told([round, delivery, { ...late, stage }], ['late'])).sent).toHaveLength(1);
+    }
+  });
+
+  it('is news when it is the next day\'s round, over a hub\'s scan too', async () => {
+    const before: Scan = { ...delivery, at: '2026-11-04T10:40:00Z', stored: '2026-11-04T10:45:00Z' };
+    const hub: Scan = { ...closing, id: 'hub', at: '2026-11-04T19:05:00Z', stored: '2026-11-04T19:10:00Z' };
+    expect((await told([before, round], ['round'])).sent).toEqual(['round: Out for delivery']);
+    expect((await told([before, hub, round], ['round'])).sent).toEqual(['round: Out for delivery']);
+  });
+
+  it('is no news either when a problem is only the return told again', async () => {
+    const returned: Scan = { ...delivery, id: 'returned', stage: 'returned' };
+    expect((await told([round, returned, { ...late, stage: 'exception' }], ['late'], 'title', 'returned')).sent).toEqual([]);
   });
 });

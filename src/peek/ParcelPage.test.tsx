@@ -357,6 +357,22 @@ describe('ParcelPage', () => {
     expect(screen.queryByText('New update')).toBeNull();
   });
 
+  it('says it is still checking while the check it queued has yet to land, never “No new updates”', async () => {
+    const before = view(journey);
+    const landed = view([...journey, scan('out_for_delivery', 0, 'On the van')]);
+    let next: ParcelLinkView = { ...before, checkQueued: true };
+    mocks.read.mockResolvedValueOnce(before).mockImplementation(async () => next);
+    const user = userEvent.setup();
+    open();
+    await user.click(await screen.findByRole('button', { name: /Check now/ }));
+    expect(await screen.findByText('Still checking. Updates will appear here.')).toHaveAttribute('role', 'status');
+    expect(screen.queryByText('No new updates')).toBeNull();
+    next = landed;
+    await waitFor(() => expect(screen.getByText('New update').closest('[role=status]')).toHaveTextContent('New update · On the van'), { timeout: 4_000 });
+    expect(screen.queryByText('Still checking. Updates will appear here.')).toBeNull();
+    expect(screen.queryByText('No new updates')).toBeNull();
+  });
+
   it.each([['the last day to collect', { pickupDeadline: '2026-12-28' }], ['a return', { returnScan: 'scan' }], ['another delivery date', { expectedDelivery: '2026-12-29' }]])('says “Tracking updated” when a check brings %s with no new scan', async (_, brought) => {
     const before = view(journey, { expectedDelivery: '2026-12-28' });
     mocks.read.mockResolvedValueOnce(before).mockResolvedValue({ ...before, parcel: { ...before.parcel, ...brought } });
@@ -902,6 +918,12 @@ describe('ParcelPage stages and troubles', () => {
     expect(within(card()).getByText('DHL is still scanning it on its way back, so Peek keeps following it.')).toBeVisible();
     expect(screen.getByRole('note')).toHaveTextContent('DHL is taking it back to the sender. Contact the sender about a refund or a new delivery.');
     expect(screen.getByRole('button', { name: /^Notify me/ })).toBeVisible();
+  });
+
+  it('marks the held return its headline names in the journal, not a problem scanned after it', async () => {
+    await shown(view([...journey, scan('returned', 3), scan('exception', 1)], { returnHeld: true }));
+    expect(screen.getByRole('heading', { level: 1, name: 'Returned to sender' })).toBeVisible();
+    expect(document.querySelector('.tracking-journal [aria-current="step"]')).toHaveTextContent('Scan at returned');
   });
 
   it('keeps alerts on offer while a return is followed, and not after', async () => {

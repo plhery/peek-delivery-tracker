@@ -103,14 +103,18 @@ export interface ParcelLinkState {
   previousEstimate: string | null;
   /**
    * Checks now, and says whether that brought news (a scan, another delivery date, the last day to collect, a return),
-   * or why it failed. In the device demo this also moves the parcel's story one step on.
+   * that the check is still to come (`pending`), or why it failed. In the device demo this also moves the parcel's story
+   * one step on.
    */
-  refresh(): Promise<boolean | ParcelLinkError>;
+  refresh(): Promise<Checked>;
   /** The news has been told. */
   dismissNews(): void;
   /** Takes an answer the page got itself, as after changing what the link shows. */
   adopt(view: ParcelLinkView): void;
 }
+
+/** What a read brought: news or none, `pending` where its check, or the read that took its place, has yet to answer, or why it failed. */
+type Checked = boolean | 'pending' | ParcelLinkError;
 
 const NO_WORDS: LinkWords = { name: null, note: null, from: null };
 
@@ -150,8 +154,7 @@ export function useParcelLink(linkId: string, initial?: ParcelLinkView): ParcelL
   const language = useRef(locale);
   const [refreshing, setRefreshing] = useState(false);
   const [catchingUp, setCatchingUp] = useState(!initial);
-  // Whether the read brought a new scan, or why it failed.
-  const reader = useRef<(advance: boolean) => Promise<boolean | ParcelLinkError>>(async () => false);
+  const reader = useRef<(advance: boolean) => Promise<Checked>>(async () => false);
   // Tells the reads of an answer the page got itself.
   const follow = useRef<(next: ParcelLinkView) => void>(() => undefined);
   const first = useRef(initial);
@@ -201,7 +204,7 @@ export function useParcelLink(linkId: string, initial?: ParcelLinkView): ParcelL
       else if (!waiting) schedule(cadence());
     };
 
-    async function read(advance: boolean): Promise<boolean | ParcelLinkError> {
+    async function read(advance: boolean): Promise<Checked> {
       stop();
       askedAt = Date.now();
       reading = true;
@@ -213,7 +216,7 @@ export function useParcelLink(linkId: string, initial?: ParcelLinkView): ParcelL
         const result = await readParcelLink(linkId, {
           key: ownerKeyFor(linkId), signal: current.signal, advance, tellStopped: true, hidden: document.hidden || marked, locale: language.current,
         });
-        if (disposed || current.signal.aborted) return false;
+        if (disposed || current.signal.aborted) return 'pending';
         if (result === 'unavailable') {
           // Nothing is left to follow on the server. The device's own lookup stays as it was last shown; another copy goes.
           gone = ended.current = true;
@@ -249,9 +252,9 @@ export function useParcelLink(linkId: string, initial?: ParcelLinkView): ParcelL
           }));
         }
         schedule(cadence());
-        return found;
+        return found || (result.checkQueued ? 'pending' : false);
       } catch (error) {
-        if (disposed || current.signal.aborted) return false;
+        if (disposed || current.signal.aborted) return 'pending';
         if (error instanceof ParcelLinkError && error.kind === 'stopped') {
           // Its owner stopped sharing: what this device kept of it goes too.
           gone = ended.current = true;

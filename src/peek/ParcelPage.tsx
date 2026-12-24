@@ -419,11 +419,12 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
   }
 
   // What a manual check found, for a reader who cannot see the card change.
-  const [checked, setChecked] = useState('');
+  const [checked, setChecked] = useState<MessageKey | null>(null);
   async function check() {
-    setChecked(t('app.refreshing'));
+    setChecked('app.refreshing');
     const found = await refresh();
-    setChecked(t(found instanceof ParcelLinkError ? parcelLinkErrorKey(found) : found ? 'app.refreshComplete' : 'app.refreshUnchanged'));
+    setChecked(found instanceof ParcelLinkError ? parcelLinkErrorKey(found)
+      : found === 'pending' ? 'app.refreshTimeout' : found ? 'app.refreshComplete' : 'app.refreshUnchanged');
   }
 
   // Keeping: a visitor signs in first; someone signed in adds the parcel with one tap.
@@ -723,7 +724,8 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
           bell={bell} />
         {owner && !sample && <ShopStoppedNotice parcel={parcel} />}
         <PeekAiCard parcel={parcel} />
-        <p className="sr-only" role="status">{checked}</p>
+        {/* A check still to come says so until it lands: its scan has a line of its own. */}
+        <p className="sr-only" role="status">{checked && (checked !== 'app.refreshTimeout' || catchingUp) ? t(checked) : ''}</p>
         {rechecking !== 'none' && <p className="sr-only" role="status">{t(rechecking === 'failed' ? 'check.noAnswer' : rechecking === 'slow' ? 'check.still' : 'check.with',
           { carrier: displayed.name })}</p>}
         {wrapped && state.words.early && <GiftNote note={state.words.note} from={state.words.from} inside={null} />}
@@ -776,7 +778,7 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
         {carrierKnown && (automatic || moving) && <section className="peekp-journal">
           <TrackingJournal events={wrapped ? collapseGiftRows(parcel.events) : parcel.events} planned={wrapped ? undefined : parcel.plannedEvents}
             written={wrapped ? undefined : parcel.writtenAheadEvents} writtenAheadBy={wrapped || !parcel.writtenAheadBy ? undefined : carrierInfo(parcel.writtenAheadBy, locale).name} planOpen={writtenOnly || !!writtenStep} syncing={checking} fold
-            sentBack={wasSentBack(parcel)} checkingWith={sweeping ? displayed.name : undefined} />
+            returnHeld={parcel.returnHeld} sentBack={wasSentBack(parcel)} checkingWith={sweeping ? displayed.name : undefined} />
         </section>}
         {!final && !frozen && freshness.kind !== 'live' && <FreshnessLine freshness={freshness} busy={refreshing} onCheck={() => void check()} />}
         <FeedbackQuestion feedback={feedback} />

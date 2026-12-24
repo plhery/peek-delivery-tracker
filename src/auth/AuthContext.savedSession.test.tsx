@@ -10,6 +10,8 @@ const client = vi.hoisted(() => ({
     onAuthStateChange: vi.fn(),
     signInWithOtp: vi.fn(),
     updateUser: vi.fn(),
+    signOut: vi.fn(),
+    admin: { signOut: vi.fn() },
   },
 }));
 vi.mock('@supabase/auth-js', () => ({
@@ -171,3 +173,28 @@ it("keeps a returning account's token and sign-out the same while the client arr
   expect(result.current.signal).toBe(first.signal);
   await expect(result.current.getAccessToken()).resolves.toBe('fresh-access-token');
 });
+
+it.each([['once the last request has used it', 0], ['after 3 seconds without its answer', 3_000]])(
+  'revokes the token %s, without holding up the sign-out', async (_when, wait) => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(SAVED));
+    client.auth.getSession.mockResolvedValue({ data: { session: SAVED }, error: null });
+    client.auth.signOut.mockResolvedValue({ error: null });
+    client.auth.admin.signOut.mockResolvedValue({ error: null });
+    const { result } = renderHook(() => useAuth(), { wrapper: ({ children }) => <AuthProvider config={CONFIG}>{children}</AuthProvider> });
+    await waitFor(() => expect(client.auth.getSession).toHaveBeenCalled());
+    let finish!: () => void;
+    const last = vi.fn(() => new Promise<void>((resolve) => { finish = resolve; }));
+    vi.useFakeTimers();
+    try {
+      await act(() => result.current.signOut(last));
+      expect(last).toHaveBeenCalledExactlyOnceWith('expired-access-token');
+      expect(result.current.status).toBe('anonymous');
+      expect(client.auth.admin.signOut).not.toHaveBeenCalled();
+      if (!wait) finish();
+      await vi.advanceTimersByTimeAsync(wait);
+      expect(client.auth.admin.signOut).toHaveBeenCalledExactlyOnceWith('expired-access-token', 'local');
+    } finally {
+      vi.useRealTimers();
+    }
+  },
+);

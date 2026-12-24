@@ -287,6 +287,8 @@ export async function disablePushNotifications(auth?: ApiAuth): Promise<void> {
     await request<ApiOkResponse>('/api/push/subscriptions', auth, {
       method: 'DELETE',
       body: JSON.stringify({ endpoint: subscription.endpoint }),
+      // Sent though the page is closed right after signing out.
+      keepalive: true,
     });
   } catch (error) {
     await replaceSubscription(registration, subscription).catch(() => undefined);

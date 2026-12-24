@@ -50,7 +50,11 @@ interface AuthState {
   /** Signs in with the account's password. Only a directory's review account has one, and only the consent page asks. */
   signInWithPassword: (email: string, password: string) => Promise<void>;
   getAccessToken: (refresh?: boolean) => Promise<string | null>;
-  signOut: () => Promise<void>;
+  /**
+   * Ends the session in this browser at once, with or without the network. `last` is what the server is still to be told
+   * with the session's token, whose own requests end here: the token is revoked once it has been, or a few seconds later.
+   */
+  signOut: (last?: (accessToken: string) => Promise<unknown>) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthState | null>(null);
@@ -86,6 +90,9 @@ async function configuredClient(config: AuthConfig, storage: SessionStorage | nu
     }),
   };
 }
+
+/** How long a session's token outlives signing out, for the request that says so to the server. */
+const LAST_REQUEST_MS = 3_000;
 
 /** A page opened by a sign-in link or an OAuth return, which the SDK exchanges for a session. */
 function signInRedirect(): boolean {
@@ -336,10 +343,11 @@ export function AuthProvider({
   // token refreshes, or every screen would start again and ask the server twice.
   const accessToken = useRef(state.accessToken);
   useLayoutEffect(() => { accessToken.current = state.accessToken; }, [state.accessToken]);
-  const signOut = useCallback(async () => {
+  const signOut = useCallback(async (last?: (accessToken: string) => Promise<unknown>) => {
     if (!configured) return;
     if (logout.current) return logout.current;
     const token = accessToken.current;
+    const told = token && last ? last(token).catch(() => undefined) : undefined;
     trackAction('sign-out');
     storage?.signOut();
     acceptSession(null);
@@ -348,7 +356,11 @@ export function AuthProvider({
       // Revoke the captured session separately; local logout also works without a network.
       const { auth } = arrived.current ?? await requestClient();
       await auth.signOut({ scope: 'local' });
-      if (storage && token) await auth.admin.signOut(token, 'local');
+      if (!storage || !token) return;
+      if (!told) { await auth.admin.signOut(token, 'local'); return; }
+      // Nobody waits for the last request, not even a sign-in begun right after.
+      void Promise.race([told, new Promise((resolve) => { setTimeout(resolve, LAST_REQUEST_MS); })])
+        .then(() => auth.admin.signOut(token, 'local')).catch(() => undefined);
     })().catch(() => undefined);
     logout.current = operation;
     try { await operation; } finally { logout.current = null; }

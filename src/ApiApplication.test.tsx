@@ -123,7 +123,7 @@ beforeEach(() => {
     signInWithApple: vi.fn(),
     sendCode: vi.fn(),
     verifyCode: vi.fn(),
-    signOut: vi.fn().mockResolvedValue(undefined),
+    signOut: vi.fn(async (last?: (token: string) => Promise<unknown>) => { void last?.('token'); }),
   };
   mocks.browserStorage.mockReturnValue(window.localStorage);
   mocks.createApiRepo.mockReturnValue({ mode: 'api' });

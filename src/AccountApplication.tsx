@@ -77,12 +77,13 @@ export function ApiAccount({ auth, experience, invitation, demoAddress, linkId, 
     [userId, auth.getAccessToken, auth.signal],
   );
   const handleSignOut = useCallback(async () => {
-    if (sessionAuth) {
-      void disablePushNotifications(sessionAuth).catch(() => undefined);
-      clearApiCache(storage, sessionAuth.userId);
-    }
+    if (sessionAuth) clearApiCache(storage, sessionAuth.userId);
     forgetWishes();
-    const completion = signOut();
+    // The session's requests end as it does: the one that takes this browser's push registration off the account has
+    // its token, which can't be refreshed any more.
+    const completion = signOut(sessionAuth && ((token) => disablePushNotifications({
+      userId: sessionAuth.userId, getAccessToken: async (refresh) => refresh ? null : token,
+    })));
     navigate('welcome');
     await completion;
   }, [sessionAuth, signOut, storage, navigate]);

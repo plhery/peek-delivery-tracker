@@ -295,7 +295,10 @@ design, as the carrier may no longer list the movement before it and the next ch
 stored in transit stays so where a map reads its wording as a label. A universal provider's row to the
 minute that the release leaves out as a copy of its row to the second (`withoutMinuteCopies`: an
 answer that listed one scan twice in a minute) is deleted, and the row to the second takes its
-place when it has none, with the identity the sync gives it with that place.
+place when it has none, with the identity the sync gives it with that place. A row at a clock the
+parcel's checks hold back as written ahead (`routing.written_ahead`), the carrier's own or a universal provider's
+copy, is deleted too: it was stored before a release held it, or before the carrier was asked. An archived parcel
+that ended keeps its rows.
 
 ```bash
 node scripts/replay-stored-scans.mjs --query > export.sql   # run read-only on the database, one parcel a line
@@ -305,6 +308,8 @@ node scripts/replay-stored-scans.mjs --from <previous version> --sql replay.sql 
 `--from` replays the rows with the release the app had before too and keeps the rows it reads as
 they are stored or otherwise than this release: the ones this release changes. Copies to the
 minute go whatever the earlier release reads: once a release leaves them out, no check stores them.
+So do rows written ahead, which a parcel's checks find and not the replay: after a release that starts to hold a
+carrier's rows, they go as its parcels are checked, with the replays that follow.
 `--sql` needs it:
 the replay reads each row alone, so a row a check wrote from the parcel's other rows, such as a
 USPS return leg or a scan its adapter holds at pending where it moves nothing (AliExpress's import
@@ -329,7 +334,8 @@ them: to the label when a row shows one, else to pending, guarded on its saved s
 the carrier's answers, read by the new release, show no progress, and each check keeps the saved
 stage with a `stages_reread` signal ([ROUTING.md](ROUTING.md)). A delivered or returned parcel that is not
 archived, whose every row that showed the delivery or return the changes read in another stage, takes the
-stage the newest of those rows reads then: the sync keeps a delivery or return no row shows. A parcel neither delivered
+stage the newest of those rows reads then: the sync keeps a delivery or return no row shows. When a row written
+ahead showed it, the parcel takes the stage of its newest scan left. A parcel neither delivered
 nor returned whose saved stage is its current scan's, as the apps read it, takes the stage its current scan reads
 once the changes apply (a row they re-date at its new time), as the carrier's next answer would (a return an earlier release read as a problem), except an
 acceptance while another row still shows the parcel moving: a parcel no longer checked would otherwise keep the old stage over its newest scan.
@@ -345,8 +351,8 @@ the counts checked.
 parcel moved, or an open parcel's row restaged, to out for delivery, delivered, a failed attempt, ready for
 pickup, returned or a problem, an open parcel's scan re-dated, or more than 250 rows changed. A replay
 with no holds can be applied by a timer with no one looking. The replay reads each stored row again
-but does not run the adapter's whole answer, so rows a new release holds back, such as a carrier's
-scans entered in one batch, stay stored until a hand fix removes them. Nor does it read again a clock the adapter chose
+but does not run the adapter's whole answer, so rows a new release leaves out without naming their clocks as
+written ahead stay stored until a hand fix removes them. Nor does it read again a clock the adapter chose
 itself, which is stored with its offset alone (CTT's, by site): a release that moves one shows no clock change.
 A parcel still checked moves at its next check, where the scan takes over its row (`rezonedScans` in
 [eventIdentity.ts](../src/server/eventIdentity.ts)) unless its new time is past when the row was stored; a

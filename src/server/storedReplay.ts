@@ -25,11 +25,11 @@
  * map, as the provider's reading does (`scopedStage`). A scan whose stage changes takes what the release says of a return
  * on it, from its wording and code (`return_state`). A universal provider's copy of a scan to
  * the minute, stored beside its copy to the second when its answer listed the scan twice, goes where the release leaves
- * it out (`withoutMinuteCopies`), and the copy to the second takes its place. Peek's own rows and the stage changes it saw without
- * a scan time are left out. It is a dry run: it lists the rows that would change, the parcels
- * that would step back with them, and the SQL that would change both, guarded on their stored
- * values; applying it is the operator's
- * ([docs/SCRAPER.md](../../docs/SCRAPER.md)).
+ * it out (`withoutMinuteCopies`), and the copy to the second takes its place. A row at a clock the parcel's last check
+ * left held back as written ahead (`routing.written_ahead`) goes too, stored before a release held it (`replayedWritten`).
+ * Peek's own rows and the stage changes it saw without a scan time are left out. It is a dry run: it lists the rows
+ * that would change, the parcels that would step back with them, and the SQL that would change both, guarded on their
+ * stored values; applying it is the operator's ([docs/SCRAPER.md](../../docs/SCRAPER.md)).
  */
 import { classifyStage, resolveResult, type CarrierResult } from 'universal-parcel-scraper';
 import * as scraperApp from 'universal-parcel-scraper/app';
@@ -41,6 +41,7 @@ import type { Stage } from '../types';
 import { KEEPS_STAGE, RETURN_FOLLOWED_MS, scanStages, UNCONFIRMED_DELIVERY_MS } from './disputedDelivery';
 import { providerEventId, scanDay, UNIVERSAL_PROVIDER, unnamedRowCarrier } from './eventIdentity';
 import { datedAfterCheck } from './futureScans';
+import { atWrittenClock } from './plannedSteps';
 import { RETURN_STATE, type ReturnState } from './returnState';
 import { keptStage } from './stageNotices';
 import { isRecord, type JsonObject } from './types';
@@ -70,6 +71,8 @@ export interface StoredParcel {
   carriers?: string[];
   /** When each source last answered one of its checks, by source; null when none did. Exports before the field have none. */
   answered?: Record<string, string> | null;
+  /** The clocks each carrier holds back for its number as written ahead (`routing.written_ahead`). Exports before the field have none. */
+  written?: Record<string, string[]> | null;
   events: StoredScan[];
 }
 
@@ -119,7 +122,19 @@ export interface CopyChange extends Change {
   /** Another stored row already holds that identity: the row that stays keeps its place and identity. */
   clash: boolean;
 }
-export type ReplayedChange = ClockChange | StageChange | CopyChange;
+/** A row at a clock its carrier holds back as written ahead (`row`, at the time `from`), which is deleted: `to` says so. */
+export interface WrittenChange extends Change {
+  kind: 'written';
+  to: 'deleted';
+  previousProviderEventId: string;
+  description: string;
+  /** The carrier that holds it, and the clock it holds it at. */
+  held: { carrier: string; clock: string };
+}
+export type ReplayedChange = ClockChange | StageChange | CopyChange | WrittenChange;
+/** The rows the changes delete. */
+const deletedRows = (changes: readonly ReplayedChange[]) =>
+  new Set(changes.flatMap((change) => change.kind === 'copy' || change.kind === 'written' ? [change.row] : []));
 /**
  * A parcel whose saved stage the changes move: back, as no row shows it then (`steppedBack`), or with its current scan
  * (`followedScans`). `hold` keeps what the sync keeps with that stage: a return the scans after it only carry back stays
@@ -147,6 +162,7 @@ select json_build_object('id', p.id, 'destination', p.carrier_data->>'destinatio
     where c is not null and c <> 'unknown'),
   'answered', (select json_object_agg(a.source_carrier, a.at) from (select source_carrier, max(completed_at) at from tracking_sync_attempts
     where package_id = p.id and outcome in ('updated', 'unchanged') and source_carrier is not null group by source_carrier) a),
+  'written', case when p.carrier_data#>>'{routing,written_ahead,number}' = p.tracking_number then p.carrier_data#>'{routing,written_ahead,carriers}' end,
   'events', (select json_agg(json_build_object('id', e.id, 'providerEventId', e.provider_event_id, 'stage', e.stage,
     'occurredAt', e.occurred_at, 'description', e.description, 'location', e.location, 'raw', e.raw_data, 'createdAt', e.created_at))
     from tracking_events e where e.package_id = p.id))
@@ -251,7 +267,11 @@ export function replayParcel(parcel: StoredParcel, earlierHome?: HomeZone): Repl
   // The rows of one answer replay together, as the sync read them: a carrier's own, or one universal provider's,
   // which share the source `unknown` with each other and with an adapter's that named no carrier.
   const groups = new Map<string, { source: string; scans: StoredScan[] }>();
-  for (const scan of parcel.events) {
+  // A row written ahead goes first: the others are read without it, as the sync's answers come without it.
+  const written = replayedWritten(parcel);
+  const gone = deletedRows(written);
+  const left = gone.size ? { ...parcel, events: parcel.events.filter((scan) => !gone.has(scan.id)) } : parcel;
+  for (const scan of left.events) {
     const source = writerOf(parcel, scan);
     if (!source || source === 'app' || scan.raw.observed_without_provider_timestamp === true) continue;
     const key = JSON.stringify([source, text(scan.raw[UNIVERSAL_PROVIDER])]);
@@ -265,12 +285,33 @@ export function replayParcel(parcel: StoredParcel, earlierHome?: HomeZone): Repl
     // listed them (`tie_order`).
     const ordered = [...scans].sort((a, b) => Date.parse(a.occurredAt) - Date.parse(b.occurredAt)
       || tieOrder(a.raw.tie_order) - tieOrder(b.raw.tie_order) || a.id.localeCompare(b.id));
-    changes.push(...replayedClocks(parcel, source, ordered, earlierHome), ...replayedStages(parcel, source, ordered));
+    changes.push(...replayedClocks(left, source, ordered, earlierHome), ...replayedStages(left, source, ordered));
   }
   // A row the release leaves out as a copy goes; nothing else is written to it.
-  const copies = replayedCopies(parcel);
-  const gone = new Set(copies.map((copy) => copy.row));
-  return [...changes.filter((change) => !gone.has(change.row)), ...copies];
+  const copies = replayedCopies(left);
+  const copied = deletedRows(copies);
+  return [...changes.filter((change) => !copied.has(change.row)), ...copies, ...written];
+}
+
+/**
+ * The rows at a clock a carrier of the parcel holds back as written ahead of it (`routing.written_ahead`): its own and the
+ * universal providers' copies, stored before a release held them or before the carrier was asked. The sync refuses such
+ * a row (`withoutWrittenAhead`) and frees the clock of one the carrier shows as a scan, so what stays held is no scan;
+ * the timeline tells those steps apart (`servedWrittenSteps`). Another carrier's row at that minute stays. An archived
+ * parcel saved delivered or returned keeps its rows, as it keeps its stage.
+ */
+function replayedWritten(parcel: StoredParcel): WrittenChange[] {
+  const clocks = Object.entries(parcel.written ?? {}).flatMap(([carrier, held]) => Array.isArray(held)
+    ? held.filter((clock) => typeof clock === 'string').map((clock) => ({ carrier, clock })) : []);
+  if (!clocks.length || (parcel.archived !== false && ['delivered', 'returned'].includes(parcel.stage ?? ''))) return [];
+  return parcel.events.flatMap((scan): WrittenChange[] => {
+    if (scan.raw.observed_without_provider_timestamp === true) return [];
+    const source = sourceOf(scan);
+    const step = { time: text(scan.raw.time) ?? undefined, local_time: text(scan.raw.local_time) ?? undefined };
+    const held = clocks.find(({ carrier, clock }) => (source === carrier || source === UNIVERSAL) && atWrittenClock(step, [clock]));
+    return !held ? [] : [{ kind: 'written', parcel: parcel.id, row: scan.id, source, open: parcel.open, from: new Date(Date.parse(scan.occurredAt)).toISOString(),
+      to: 'deleted', previousProviderEventId: scan.providerEventId, description: scan.description, held }];
+  });
 }
 
 /**
@@ -458,22 +499,28 @@ function readSinceLateRegistrations(parcel: StoredParcel, source: string, scan: 
  * delivery or return in another stage, one of them past pending: the sync keeps a delivery or return no row shows, so a
  * parcel still checked takes the stage the newest of those rows reads then (an undelivered attempt an earlier release
  * read as delivered, a return only announced that one read as the return), and its next check takes the carrier's
- * answer from there.
+ * answer from there. A row the changes delete shows nothing: a parcel whose delivery only such rows showed (a "Delivered"
+ * its carrier wrote ahead) takes the stage of its newest scan left, or waits again without one.
  */
 export function steppedBack(parcels: readonly StoredParcel[], changes: readonly ReplayedChange[]): StepBack[] {
   const restaged = new Map(changes.flatMap((change) => change.kind === 'stage' ? [[change.row, change.to] as const] : []));
+  const deleted = deletedRows(changes);
+  const read = (scan: StoredScan) => restaged.get(scan.id) ?? scan.stage;
   return parcels.flatMap((parcel): StepBack[] => {
     const from = parcel.stage ?? '';
-    if (!parcel.events.some((scan) => restaged.has(scan.id))) return [];
+    if (!parcel.events.some((scan) => restaged.has(scan.id) || deleted.has(scan.id))) return [];
     const before = parcel.events.map((scan) => scan.stage);
-    const after = parcel.events.map((scan) => restaged.get(scan.id) ?? scan.stage);
+    const left = parcel.events.filter((scan) => !deleted.has(scan.id));
+    const after = left.map(read);
     if (from === 'delivered' || from === 'returned') {
-      if (parcel.archived !== false || after.includes(from)) return [];
-      // The rows that showed the delivery or return, newest first, as the changes read them.
-      const [to] = parcel.events.filter((scan) => scan.stage === from)
-        .sort((a, b) => Date.parse(b.occurredAt) - Date.parse(a.occurredAt))
-        .map((scan) => restaged.get(scan.id)!).filter((stage) => stage !== 'pending');
-      return to ? [{ parcel: parcel.id, from, to }] : [];
+      if (parcel.archived !== false || !before.includes(from) || after.includes(from)) return [];
+      // As the changes read them, newest first.
+      const stages = (scans: readonly StoredScan[]) => [...scans].sort((a, b) => Date.parse(b.occurredAt) - Date.parse(a.occurredAt))
+        .map(read).filter((stage) => stage !== 'pending');
+      // The rows that showed the delivery or return.
+      const [to] = stages(left.filter((scan) => scan.stage === from));
+      if (to) return [{ parcel: parcel.id, from, to }];
+      return parcel.events.some((scan) => scan.stage === from && deleted.has(scan.id)) ? [{ parcel: parcel.id, from, to: stages(left)[0] ?? 'pending' }] : [];
     }
     if (!parcel.open || !PROGRESS_STAGES.has(from) || HELD_STAGES.has(from)) return [];
     if (!before.some((stage) => PROGRESS_STAGES.has(stage)) || after.some((stage) => PROGRESS_STAGES.has(stage))) return [];
@@ -492,7 +539,7 @@ export function steppedBack(parcels: readonly StoredParcel[], changes: readonly 
  */
 export function followedScans(parcels: readonly StoredParcel[], changes: readonly ReplayedChange[], stepBacks: readonly StepBack[] = []): StepBack[] {
   const restaged = new Map(changes.flatMap((change) => change.kind === 'stage' ? [[change.row, change.to] as const] : []));
-  const deleted = new Set(changes.flatMap((change) => change.kind === 'copy' ? [change.row] : []));
+  const deleted = deletedRows(changes);
   const redated = new Map(changes.flatMap((change) => change.kind === 'clock' ? [[change.row, change.to] as const] : []));
   const stepped = new Set(stepBacks.map((step) => step.parcel));
   // Before the changes, each scan at its stored time; after them, a re-dated one at its new time.
@@ -503,7 +550,7 @@ export function followedScans(parcels: readonly StoredParcel[], changes: readonl
   const current = (scans: readonly StoredScan[], stage: (scan: StoredScan) => string, changed = false) => currentScan(ordered(scans, stage, changed));
   return parcels.flatMap((parcel): StepBack[] => {
     const from = parcel.stage ?? '';
-    if (stepped.has(parcel.id) || ['delivered', 'returned'].includes(from) || !parcel.events.some((scan) => restaged.has(scan.id) || redated.has(scan.id))) return [];
+    if (stepped.has(parcel.id) || ['delivered', 'returned'].includes(from) || !parcel.events.some((scan) => restaged.has(scan.id) || redated.has(scan.id) || deleted.has(scan.id))) return [];
     const before = current(parcel.events, (scan) => scan.stage);
     const kept = parcel.events.filter((scan) => !deleted.has(scan.id));
     const read = (scan: StoredScan) => restaged.get(scan.id) ?? scan.stage;
@@ -549,11 +596,12 @@ const idList = (ids: readonly string[]) => `array[${[...new Set(ids)].sort().map
 /**
  * The rows the transaction changes, as they stand inside it before any change, one JSON line each
  * (`{"table": ..., "row": ...}`): every row it re-dates, re-stages or deletes, every row that takes a
- * deleted copy's place, and each parcel it moves (its id and saved stage). psql, quiet and
- * printing tuples only, prints them alone, so its output is the backup.
+ * deleted copy's place, each parcel it moves (its id and saved stage) and each whose status line a deleted row wrote
+ * ahead may be. psql, quiet and printing tuples only, prints them alone, so its output is the backup.
  */
 function backupSql(changes: readonly ReplayedChange[], placed: readonly CopyChange[], stepBacks: readonly StepBack[]): string {
   const rows = [...changes.map((change) => change.row), ...placed.map((copy) => copy.to)];
+  const written = changes.filter((change) => change.kind === 'written').map((change) => change.parcel);
   return [
     ...rows.length ? [`select json_build_object('table', 'tracking_events', 'row', to_jsonb(e)) from public.tracking_events e
  where e.id = any(${idList(rows)}) order by e.id;`] : [],
@@ -564,6 +612,8 @@ function backupSql(changes: readonly ReplayedChange[], placed: readonly CopyChan
     'return_held', p.carrier_data->'return_held', 'unconfirmed_delivery_until', p.carrier_data->'unconfirmed_delivery_until',
     'return_followed_until', p.carrier_data->'return_followed_until'))
   from public.packages p where p.id = any(${idList(stepBacks.filter(holds).map((step) => step.parcel))}) order by p.id;`] : [],
+    ...written.length ? [`select json_build_object('table', 'packages', 'row', jsonb_build_object('id', p.id, 'last_status_text', p.last_status_text))
+  from public.packages p where p.id = any(${idList(written)}) order by p.id;`] : [],
   ].join('\n');
 }
 
@@ -582,7 +632,8 @@ const withoutClockFields = (raw: JsonObject): JsonObject =>
 /**
  * One transaction that writes the changes as the release would, each guarded on the row's stored
  * values, and moves the parcels, each guarded on its saved stage, failing unless every one
- * applies. A copy is deleted after the other changes, and the row that stays then takes its place.
+ * applies. A copy is deleted after the other changes, and the row that stays then takes its place. So is a row written
+ * ahead, while its carrier still holds its clock, and a status line in its words takes those of the newest scan left.
  * Before any change it prints the rows it changes (`backupSql`), so its run keeps its own backup.
  * It ends open: the operator rolls it back for a dry run or commits it.
  */
@@ -603,7 +654,8 @@ end $$;`;
   });
   const copies = changes.filter((change): change is CopyChange => change.kind === 'copy');
   const placed = copies.filter((copy) => copy.location !== null);
-  const statements = changes.filter((change) => change.kind !== 'copy').map((change) => change.kind === 'clock'
+  const written = changes.filter((change): change is WrittenChange => change.kind === 'written');
+  const statements = changes.filter((change) => change.kind === 'clock' || change.kind === 'stage').map((change) => change.kind === 'clock'
     ? `  update public.tracking_events set occurred_at = ${literal(change.to)}, provider_event_id = ${literal(change.providerEventId)},
     raw_data = raw_data || ${literal(JSON.stringify({ time: change.time, time_zone: change.timeZone, time_zone_basis: change.basis }))}::jsonb
    where id = ${literal(change.row)} and occurred_at = ${literal(change.from)} and provider_event_id = ${literal(change.previousProviderEventId)};
@@ -626,10 +678,17 @@ end $$;`;
      and location is not distinct from ${scan.location === null ? 'null' : literal(scan.location)}
      and raw_data = ${literal(JSON.stringify(scan.raw))}::jsonb for update;
   if not found then raise exception 'replay: duplicate pair changed'; end if;`));
-  const deletions = copies.map((copy) => `  delete from public.tracking_events
-   where id = ${literal(copy.row)} and package_id = ${literal(copy.parcel)} and occurred_at = ${literal(copy.from)}
-     and provider_event_id = ${literal(copy.previousProviderEventId)};
+  const deletions = [...copies, ...written].map((change) => `  delete from public.tracking_events
+   where id = ${literal(change.row)} and package_id = ${literal(change.parcel)} and occurred_at = ${literal(change.from)}
+     and provider_event_id = ${literal(change.previousProviderEventId)}${change.kind === 'copy' ? '' : `
+     and exists (select 1 from public.packages p where p.id = ${literal(change.parcel)}
+       and p.carrier_data->'routing'->'written_ahead'->'carriers'->${literal(change.held.carrier)} ? ${literal(change.held.clock)})`};
   get diagnostics n = row_count; total := total + n;`);
+  // The database moves the freshness mark itself when its row goes; the status line is the sync's to write.
+  const lines = [...new Set(written.map((change) => change.parcel))].map((id) => `  update public.packages p set last_status_text = (select e.description from public.tracking_events e
+      where e.package_id = p.id and e.provider_event_id not like 'app:%' order by e.occurred_at desc, e.created_at desc, e.id desc limit 1)
+   where p.id = ${literal(id)} and p.last_status_text = any(array[${[...new Set(written.filter((change) => change.parcel === id)
+    .map((change) => change.description))].map(literal).join(', ')}]);`);
   const places = placed.map((copy) => `  update public.tracking_events set location = ${literal(copy.location!)},
     provider_event_id = ${literal(copy.providerEventId)}, raw_data = raw_data || ${literal(JSON.stringify({ location: copy.location }))}::jsonb
    where id = ${literal(copy.to)} and coalesce(location, '') = '' and provider_event_id = ${literal(copy.keptProviderEventId)};
@@ -646,7 +705,7 @@ end $$;`;
   const parcels = stepBacks.map((step) => `  update public.packages set current_stage = ${literal(step.to)}${held(step)}
    where id = ${literal(step.parcel)} and current_stage = ${literal(step.from)};
   get diagnostics n = row_count; stepped := stepped + n;`);
-  const writes = [...pairChecks, ...statements, ...deletions, ...places, ...parcels].join('\n');
+  const writes = [...pairChecks, ...statements, ...deletions, ...places, ...parcels, ...lines].join('\n');
   let delimiter = '$replay$';
   while (writes.includes(delimiter)) delimiter = delimiter.replace('replay', 'replay_');
   return `\\set ON_ERROR_STOP on

@@ -3,7 +3,8 @@
 // parcel a line, goes to stdin. `--from <version>` replays the rows with that earlier release too
 // and keeps the rows it reads as they are stored or otherwise than this one: the ones this release
 // changes, except the copies to the minute it deletes: once a release leaves those out, no check
-// stores them, so a copy the earlier release leaves out too still goes. It takes 0.621.0-main.2946
+// stores them, so a copy the earlier release leaves out too still goes, and the rows a carrier's tracker wrote ahead of
+// their time, which the parcel's own checks found (`routing.written_ahead`), not a release. It takes 0.621.0-main.2946
 // or later, the first release to export `carrierHomeZone`, which the replay imports; an older one
 // fails on that import. The report names rows by their ids'
 // first eight characters and shows no number, place or wording. `--sql <file>` writes the guarded
@@ -89,7 +90,7 @@ if (fromApp && !from) {
 const before = from ? await earlierRelease(from, fromApp) : null;
 const earlier = new Set(before ? parcels.flatMap((parcel) => before.replayParcel(parcel)).map(key) : []);
 const replayed = parcels.flatMap((parcel) => replayParcel(parcel, before?.carrierHomeZone)).filter((change) => !sources || sources.includes(change.source));
-const changes = replayed.filter((change) => change.kind === 'copy' || !earlier.has(key(change)));
+const changes = replayed.filter((change) => change.kind === 'copy' || change.kind === 'written' || !earlier.has(key(change)));
 const stepBacks = steppedBack(parcels, changes);
 const followed = followedScans(parcels, changes, stepBacks);
 const moved = [...stepBacks, ...followed];
@@ -99,8 +100,8 @@ const minute = (iso) => iso.slice(0, 16).replace('T', ' ') + 'Z';
 
 console.log(`Replayed ${parcels.reduce((sum, parcel) => sum + parcel.events.length, 0)} stored rows of ${parcels.length} parcels with universal-parcel-scraper ${version}.`);
 if (from) console.log(`Left out ${replayed.length - changes.length} rows ${from}${fromApp ? ` with the app at ${fromApp}` : ''} already reads as this release does, otherwise than they are stored.`);
-const titles = { clock: 'Clocks', stage: 'Stages', copy: 'Copies to the minute' };
-for (const kind of ['clock', 'stage', 'copy']) {
+const titles = { clock: 'Clocks', stage: 'Stages', copy: 'Copies to the minute', written: 'Written ahead' };
+for (const kind of ['clock', 'stage', 'copy', 'written']) {
   const found = changes.filter((change) => change.kind === kind);
   console.log(`\n${titles[kind]}: ${found.length} rows on ${new Set(found.map((change) => change.parcel)).size} parcels, ${found.filter((change) => change.open).length} of them on open parcels.`);
   // A clock the adapter chose itself is stored with its offset alone: nothing here reads it again.
@@ -110,7 +111,7 @@ for (const kind of ['clock', 'stage', 'copy']) {
     const key = kind === 'clock'
       ? `${change.source} ${change.basis ?? '?'} ${Math.round((Date.parse(change.to) - Date.parse(change.from)) / 60_000)} min`
       : kind === 'stage' ? `${change.source} ${change.code ?? '-'} ${change.from} -> ${change.to} (${change.reason})`
-        : `${change.provider ?? 'unnamed provider'}`;
+        : kind === 'copy' ? `${change.provider ?? 'unnamed provider'}` : `${change.held.carrier} holds back ${change.source}`;
     const group = groups.get(key);
     if (group) group.push(change);
     else groups.set(key, [change]);
@@ -121,7 +122,7 @@ for (const kind of ['clock', 'stage', 'copy']) {
       console.log(`        ${short(change.parcel)} ${short(change.row)} ${change.open ? 'open  ' : 'closed'} ${kind === 'clock'
         ? `${minute(change.from)} -> ${minute(change.to)} ${change.timeZone ?? ''}${change.clash ? ' CLASH' : ''}`
         : kind === 'stage' ? `${change.from} -> ${change.to}`
-          : `deleted, kept ${short(change.to)}${change.location !== null ? ' (takes its place)' : ''}${change.clash ? ' CLASH' : ''}`}`);
+          : kind === 'written' ? `${minute(change.from)} deleted` : `deleted, kept ${short(change.to)}${change.location !== null ? ' (takes its place)' : ''}${change.clash ? ' CLASH' : ''}`}`);
     }
     if (group.length > 5 && !args.includes('--all')) console.log(`        … ${group.length - 5} more (--all)`);
   }
@@ -142,7 +143,7 @@ if (jsonFile) {
   const step = ({ parcel, from, to }) => ({ parcel: short(parcel), from, to });
   writeFileSync(jsonFile, `${JSON.stringify({
     version, from, rows: parcels.reduce((sum, parcel) => sum + parcel.events.length, 0), parcels: parcels.length, leftOut: replayed.length - changes.length,
-    changes: { rows: changes.length, parcels: new Set(changes.map((change) => change.parcel)).size, clock: count('clock'), stage: count('stage'), copy: count('copy') },
+    changes: { rows: changes.length, parcels: new Set(changes.map((change) => change.parcel)).size, clock: count('clock'), stage: count('stage'), copy: count('copy'), written: count('written') },
     stageTo: Object.fromEntries([...new Set(changes.filter((change) => change.kind === 'stage').map((change) => change.to))].sort()
       .map((to) => [to, changes.filter((change) => change.kind === 'stage' && change.to === to).length])),
     steppedBack: stepBacks.map(step), followed: followed.map(step), holds: replayHolds(changes, stepBacks, followed),

@@ -394,6 +394,90 @@ describe('stored scan replay', () => {
     expect(copies(at('second', '2026-10-28T09:14:37Z'), { ...minute, providerEventId: 'dhl:minute' })).toEqual([]);
   });
 
+  // Meiteshun's tracker lists a parcel's whole journey when its order is made; the checks since hold its clocks.
+  const ahead = (id: string, source: string, clock: string, stage: string, raw: JsonObject = {}) =>
+    scan(id, source, `${clock.replace(' ', 'T')}+08:00`, stage, `Fixture ${id}`, { local_time: clock, time_zone_basis: 'stated', stage, ...raw });
+  const label = ahead('label', 'mtscn', '2026-12-10 09:00:00', 'registered');
+  const flight = ahead('flight', 'mtscn', '2026-12-14 09:00:00', 'in_transit');
+  const landed = ahead('landed', 'unknown', '2026-12-15 09:00:00', 'customs', { universal_provider: '17TRACK' });
+  const written = { mtscn: ['2026-12-14 09:00:00', '2026-12-15 09:00:00'] };
+  const deleted = (parcels: StoredParcel) => replayParcel(parcels).filter((change) => change.kind === 'written').map((change) => change.row);
+
+  it("deletes a carrier's rows, and a provider's copies of them, at the clocks it holds back as written ahead", () => {
+    expect(replayParcel({ ...parcel(label, flight, landed), written })).toEqual([
+      { kind: 'written', parcel: 'parcel-1', row: 'flight', source: 'mtscn', open: true, from: '2026-12-14T01:00:00.000Z', to: 'deleted',
+        previousProviderEventId: 'mtscn:flight', description: 'Fixture flight', held: { carrier: 'mtscn', clock: '2026-12-14 09:00:00' } },
+      expect.objectContaining({ row: 'landed', source: 'unknown', held: { carrier: 'mtscn', clock: '2026-12-15 09:00:00' } }),
+    ]);
+    // Another carrier's scan at that minute, Peek's own row, one stamped when it was seen, and one at a clock nobody holds stay.
+    expect(deleted({ ...parcel(label, { ...flight, providerEventId: 'usps:flight' }, { ...flight, id: 'app', providerEventId: 'app:added' },
+      ahead('seen', 'mtscn', '2026-12-14 09:00:00', 'in_transit', { observed_without_provider_timestamp: true }),
+      ahead('later', 'mtscn', '2026-12-14 09:01:00', 'in_transit')), written })).toEqual([]);
+    // An export without the field, or a parcel whose checks hold nothing.
+    const holdNothing: StoredParcel['written'][] = [undefined, null, {}, { mtscn: [] }];
+    for (const none of holdNothing) expect(deleted({ ...parcel(label, flight), written: none })).toEqual([]);
+    // An archived parcel that ended keeps its rows, as it keeps its stage.
+    const ended = { ...parcel(label, flight), stage: 'delivered', open: false, written };
+    expect(deleted({ ...ended, archived: false })).toEqual(['flight']);
+    expect(deleted({ ...ended, archived: true })).toEqual([]);
+    expect(deleted(ended)).toEqual([]);
+  });
+
+  it('reads the rows left without the one written ahead before them', () => {
+    const rows = [
+      scan('data', 'dpd-de', '2026-10-18T10:00:00Z', 'registered', 'Order data received', { provider_code: 'DATA', stage: 'registered' }),
+      scan('hub', 'dpd-de', '2026-10-18T11:00:00Z', 'in_transit', 'At the hub', { provider_code: 'ZZZ', stage: 'in_transit', time: '2026-10-18T11:00:00Z' }),
+      scan('notice', 'dpd-de', '2026-10-18T12:00:00Z', 'in_transit', 'Data exchanged', { provider_code: 'ENA', stage_source: 'wording:language' }),
+    ];
+    // The notice takes the stage of the scan before it: the hub's, or the label's once the hub was only planned.
+    expect(replayParcel(parcel(...rows))).toEqual([expect.objectContaining({ kind: 'stage', row: 'notice', to: 'in_transit' })]);
+    expect(replayParcel({ ...parcel(...rows), written: { 'dpd-de': ['2026-10-18T11:00:00Z'] } })).toEqual([
+      expect.objectContaining({ kind: 'stage', row: 'notice', from: 'in_transit', to: 'registered' }),
+      expect.objectContaining({ kind: 'written', row: 'hub' }),
+    ]);
+  });
+
+  it('moves a parcel only rows written ahead had moved, to what its scans left show', () => {
+    const moves = (stored: StoredParcel) => {
+      const changes = replayParcel(stored);
+      const stepBacks = steppedBack([stored], changes);
+      return [stepBacks, followedScans([stored], changes, stepBacks)];
+    };
+    const step = (from: string, to: string) => [{ parcel: 'parcel-1', from, to }];
+    const accepted = ahead('accepted', 'mtscn', '2026-12-11 09:00:00', 'accepted');
+    const moving = { ...parcel(label, flight), stage: 'in_transit', archived: false, written };
+    expect(moves(moving)).toEqual([step('in_transit', 'registered'), []]);
+    expect(moves({ ...moving, events: [flight] })).toEqual([step('in_transit', 'pending'), []]);
+    expect(moves({ ...moving, events: [label, accepted, flight] })).toEqual([[], step('in_transit', 'accepted')]);
+    // A delivery only such a row showed: the newest scan left, or none.
+    const delivery = ahead('delivery', 'mtscn', '2026-12-15 09:00:00', 'delivered');
+    const delivered = { ...moving, open: false, stage: 'delivered', events: [label, accepted, delivery] };
+    expect(moves(delivered)).toEqual([step('delivered', 'accepted'), []]);
+    expect(moves({ ...delivered, events: [delivery] })).toEqual([step('delivered', 'pending'), []]);
+    // Another row still shows it, or none ever did.
+    expect(moves({ ...delivered, events: [label, delivery, ahead('real', 'mtscn', '2026-12-16 09:00:00', 'delivered')] })).toEqual([[], []]);
+    expect(moves({ ...delivered, events: [label, accepted, flight] })).toEqual([[], []]);
+    expect(replayHolds(replayParcel(moving), steppedBack([moving], replayParcel(moving)), [])).toEqual(['step_back']);
+  });
+
+  it('deletes a row written ahead only while its clock is held, and takes its words off the status line', () => {
+    const stored = { ...parcel(label, flight), stage: 'in_transit', archived: false, written };
+    const changes = replayParcel(stored);
+    const sql = replaySql(changes, steppedBack([stored], changes), [snapshot]);
+    expect(sql).toContain(`  delete from public.tracking_events
+   where id = 'flight' and package_id = 'parcel-1' and occurred_at = '2026-12-14T01:00:00.000Z'
+     and provider_event_id = 'mtscn:flight'
+     and exists (select 1 from public.packages p where p.id = 'parcel-1'
+       and p.carrier_data->'routing'->'written_ahead'->'carriers'->'mtscn' ? '2026-12-14 09:00:00');`);
+    expect(sql).toContain('if total <> 1 then raise exception');
+    expect(sql).toContain("where p.id = 'parcel-1' and p.last_status_text = any(array['Fixture flight']);");
+    // The backup holds the row and the line, before the first change.
+    const backup = sql.slice(0, sql.indexOf('do $replay$'));
+    expect(backup).toContain("where e.id = any(array['flight']::uuid[])");
+    expect(backup).toContain("'last_status_text', p.last_status_text");
+    expect(replaySql(replayParcel({ ...stored, written: null }))).not.toContain('last_status_text');
+  });
+
   it('writes one transaction, left open, that fails unless every guarded row changes', () => {
     const changes = replayParcel(parcel(
       scan('origin', 'gofo', '2026-10-19T10:00:00Z', 'in_transit', 'Arrived at GOFO Regional Origin Hub', { provider_code: '202', stage: 'in_transit' }),

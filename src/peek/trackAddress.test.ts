@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { holdTrackLink, takeTrackLink, trackLinkOf, trackPathNumber } from './trackAddress';
+import { holdTrackLink, takeTrackLink, trackLinkOf, trackPathMeant, trackPathNumber } from './trackAddress';
 
 // Every number here is fictional.
 const at = (address: string) => window.history.replaceState({ kept: true }, '', address);
@@ -51,12 +51,22 @@ describe('a number named in the address', () => {
       ['/track/0123%204567%208901', '0123 4567 8901'],
       ['/track/12.34.5678-9', '12.34.5678-9'],
       ['/track/%20TEST0001%20', 'TEST0001'],
+      ['/tracking/LX123456785DE', 'LX123456785DE'],
+      ['/zh/track/LX123456785DE', 'LX123456785DE'],
+      ['/pt-br/tracking/0123%204567%208901/', '0123 4567 8901'],
     ] as const) expect(trackPathNumber(path), path).toBe(number);
     for (const path of [
       '/track', '/track/', '/track/hello', '/track/your-number', '/track/%3Cnumber%3E', '/track/%7Bnumber%7D1234', '/track/12345', '/track/ABCDEF123',
       '/track/LX123456785DE/history', '/track/%E0%A4%A', '/track/%3Cb%3E12345678%3C%2Fb%3E', '/track/1234%0A5678', '/track/javascript:12345678',
-      '/track/https%3A%2F%2Fexample.com%2F12345678', `/track/${'1'.repeat(61)}`, '/tracking/LX123456785DE',
+      '/track/https%3A%2F%2Fexample.com%2F12345678', `/track/${'1'.repeat(61)}`, '/tracking/hello', '/zh/track', '/zh/track/hello',
+      '/de/carriers/track/LX123456785DE', '/guides/LX123456785DE', '/tracks/LX123456785DE',
     ]) expect(trackPathNumber(path), path).toBeNull();
+  });
+
+  it('is answered at `/track/<number>` wherever it was guessed', () => {
+    expect(trackPathMeant('/zh/track/0123%204567%208901')).toBe('/track/0123%204567%208901');
+    expect(trackPathMeant('/tracking/TEST0001')).toBe('/track/TEST0001');
+    for (const path of ['/track/TEST0001', '/track/hello', '/tracking/hello', '/zh/track', '/zh/carriers/dhl']) expect(trackPathMeant(path), path).toBeNull();
   });
 
   it('is told apart from a number after the `#`', () => {

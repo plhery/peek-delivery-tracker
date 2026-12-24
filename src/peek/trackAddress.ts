@@ -19,15 +19,23 @@ let held: TrackLink | null = null;
 
 /**
  * The number in `/track/<number>`, when it looks like one: letters and digits, at least four of them digits, with the
- * spaces, dots and dashes a label prints. Anything else is no address of the site's.
+ * spaces, dots and dashes a label prints. Anything else is no address of the site's. Assistants also write
+ * `/tracking/<number>`, and either below a language (`/zh/track/<number>`), as the landing's addresses are.
  */
 export function trackPathNumber(pathname: string): string | null {
-  const [, segment] = /^\/track\/([^/]+)\/?$/.exec(pathname) ?? [];
+  const [, segment] = /^(?:\/[a-z]{2}(?:-[a-z]{2})?)?\/track(?:ing)?\/([^/]+)\/?$/i.exec(pathname) ?? [];
   if (!segment) return null;
   let text: string;
   try { text = decodeURIComponent(segment).trim(); } catch { return null; }
   if (!/^[a-z\d][a-z\d .-]{4,58}[a-z\d]$/i.test(text)) return null;
   return text.replace(/\D/g, '').length >= 4 && text.replace(/[ .-]/g, '').length >= 6 ? text : null;
+}
+
+/** Where the site answers a number named in another of those addresses, or null: for `/track/<number>` itself too. */
+export function trackPathMeant(pathname: string): string | null {
+  if (pathname.startsWith(`${TRACK_PATH}/`)) return null;
+  const number = trackPathNumber(pathname);
+  return number && `${TRACK_PATH}/${encodeURIComponent(number)}`;
 }
 
 /** The link a number named in the path leads to, with the campaign it was opened from. */

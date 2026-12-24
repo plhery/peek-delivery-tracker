@@ -12,7 +12,7 @@ import { isPageOnlyLanguage, LOCALE_COOKIE, PAGE_LANGUAGE_HEADER, pathLanguage }
 import { MAIL_LINK_BOOTSTRAP } from './src/lib/mailLinkConfig';
 import { PHONE_APP_PATH, phoneAppDestination, phoneAppSource } from './src/lib/phoneApp';
 import { LEGAL_PAGE_PATHS } from './src/lib/site';
-import { TRACK_PATH, trackPathNumber } from './src/peek/trackAddress';
+import { TRACK_PATH, trackPathMeant, trackPathNumber } from './src/peek/trackAddress';
 import { assistantsConfigured } from './src/server/assistants/settings';
 import { guidePagesOn } from './src/server/guideSettings';
 import { pageSupabaseOrigins } from './src/server/runtime';
@@ -61,6 +61,11 @@ export function proxy(request: NextRequest) {
       return NextResponse.redirect(new URL(destination, request.url), { status: 302, headers: { 'Cache-Control': 'private, no-store', Vary: 'User-Agent' } });
     }
   }
+
+  // A number named in an address people and assistants guess, such as `/zh/track/<number>` or `/tracking/<number>`, is
+  // answered as `/track/<number>` is.
+  const track = trackPathMeant(request.nextUrl.pathname);
+  if (track) return NextResponse.rewrite(new URL(`${track}${request.nextUrl.search}`, request.url));
 
   const nonce = Buffer.from(crypto.randomUUID()).toString('base64');
   const isDevelopment = process.env.NODE_ENV === 'development';

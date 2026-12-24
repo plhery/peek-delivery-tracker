@@ -199,6 +199,17 @@ describe('the page proxy', () => {
     expect(unstable_doesMiddlewareMatch({ config, url: '/track/hello' })).toBe(true);
   });
 
+  it('answers a number in a guessed address as `/track/<number>`, its campaign kept', () => {
+    const rewrite = (path: string) => page(`https://peek.example.test${path}`, { headers: { host: 'peek.example.test' } }).headers.get('x-middleware-rewrite');
+    for (const [path, answered] of [
+      ['/zh/track/TEST0001', '/track/TEST0001'],
+      ['/pt-br/tracking/0123%204567%208901?utm_source=chatgpt.com', '/track/0123%204567%208901?utm_source=chatgpt.com'],
+      ['/tracking/TEST0001', '/track/TEST0001'],
+    ] as const) expect(rewrite(path), path).toBe(`https://peek.example.test${answered}`);
+    for (const path of ['/zh/track/hello', '/zh/track', '/tracking']) expect(rewrite(path), path).toBeNull();
+    expect(unstable_doesMiddlewareMatch({ config, url: '/zh/track/TEST0001' })).toBe(true);
+  });
+
   it('sends an iPhone from `/app` to the App Store where the site holds no version back, and leaves it to the page where it does', () => {
     const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/19.0 Mobile/15E148 Safari/604.1';
     const ANDROID = 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Mobile Safari/537.36';

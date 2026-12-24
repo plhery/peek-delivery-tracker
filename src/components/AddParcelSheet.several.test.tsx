@@ -3,8 +3,9 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { trackAction } from '../lib/analytics';
 import { lookupCarrier } from '../lib/carrierDetection';
-import { formatTrackingNumber } from '../lib/carriers';
+import { carrierInfo, formatTrackingNumber } from '../lib/carriers';
 import { severalNumbers, oneOfSeveral } from '../lib/severalNumbers';
+import { pickCarrier } from '../test/carrierPicker';
 import { ParcelAlreadyExistsError } from '../types';
 import { AddParcelSheet } from './AddParcelSheet';
 
@@ -270,5 +271,82 @@ describe('Add given several numbers', () => {
     await user.paste(`${UPS}\n${PLAIN}`);
     await screen.findByRole('group', { name: '2 tracking numbers in this text' });
     expect(counted()).toEqual([['add-several-shown']]);
+  });
+
+  describe('after a number stood alone', () => {
+    const ALONE = '48291736542';
+    const given = { trackingNumber: ALONE, carrier: 'gls-de', carrierFrom: 'reader', dpdPostcode: '10115' };
+    const field = () => screen.getByRole('textbox', { name: /tracking number or link/i });
+    const forGls = async () => {
+      const rendered = sheet({ initialTrackingInput: ALONE });
+      await pickCarrier(rendered.user, screen.getByRole('button', { name: /(Change|Choose)$/ }), carrierInfo('gls-de').name);
+      await rendered.user.type(screen.getByRole('textbox', { name: /^Delivery postcode/ }), '10115');
+      return rendered;
+    };
+
+    it.each(['pasted', 'typed'])('adds it with the carrier and postcode given for it once another is %s beside it', async (how) => {
+      const { onAdd, user } = await forGls();
+      await user.click(field());
+      if (how === 'pasted') await user.paste(`\n${UPS}`); else await user.keyboard(`{Enter}${UPS}`);
+      expect(within(await screen.findByRole('group', { name: '2 tracking numbers in this text' })).getByRole('checkbox', { name: /GLS/ })).toBeChecked();
+      await user.click(screen.getByRole('button', { name: 'Add 2 parcels' }));
+      await waitFor(() => expect(onAdd).toHaveBeenCalledTimes(2));
+      expect(onAdd.mock.calls.map(([input]) => input)).toEqual([
+        expect.objectContaining(given), { trackingNumber: UPS, carrier: 'ups', carrierFrom: 'format', label: '' },
+      ]);
+    });
+
+    it('never gives the carrier picked for it to the other', async () => {
+      const { onAdd, user } = await forGls();
+      await user.click(field());
+      await user.paste(`\n${UPS}`);
+      const first = await screen.findByRole('checkbox', { name: /GLS/ });
+      // The other left alone, then both again.
+      await user.click(first);
+      expect(screen.getByRole('button', { name: /^UPS .*Change$/ })).toBeInTheDocument();
+      await user.click(first);
+      await user.click(screen.getByRole('button', { name: 'Add 2 parcels' }));
+      await waitFor(() => expect(onAdd).toHaveBeenCalledTimes(2));
+      expect(onAdd.mock.calls.map(([input]) => input)).toEqual([
+        expect.objectContaining(given), expect.objectContaining({ trackingNumber: UPS, carrier: 'ups', carrierFrom: 'format' }),
+      ]);
+    });
+
+    it('gives its carrier to no number that takes its place after it was added', async () => {
+      const { onAdd, user } = await forGls();
+      onAdd.mockImplementation(async ({ trackingNumber }) => {
+        if (trackingNumber === UPS) throw new Error('offline');
+        return { id: trackingNumber };
+      });
+      await user.click(field());
+      await user.paste(`\n${UPS}`);
+      await user.click(await screen.findByRole('button', { name: 'Add 2 parcels' }));
+      expect(await screen.findByRole('alert')).toBeInTheDocument();
+      await user.clear(field());
+      await user.paste(PLAIN);
+      await user.click(await screen.findByRole('button', { name: 'Add parcel' }));
+      await waitFor(() => expect(onAdd).toHaveBeenCalledTimes(3));
+      expect(onAdd.mock.calls.map(([{ trackingNumber, carrier }]) => [trackingNumber, carrier]))
+        .toEqual([[ALONE, 'gls-de'], [UPS, 'ups'], [PLAIN, 'unknown']]);
+    });
+  });
+
+  it('takes no other text while it saves, and takes it again after a failure', async () => {
+    let fail!: (reason: Error) => void;
+    const onAdd = vi.fn(() => new Promise<{ id: string }>((_, reject) => { fail = reject; }));
+    const { user } = sheet({ onAdd, initialTrackingInput: UPS });
+    const field = screen.getByRole('textbox', { name: /tracking number or link/i });
+    await user.click(screen.getByRole('button', { name: 'Add parcel' }));
+    await waitFor(() => expect(onAdd).toHaveBeenCalledOnce());
+    await user.click(field);
+    await user.paste(`\n${PLAIN}`);
+    expect(field).toHaveValue(UPS);
+    expect(screen.getByRole('button', { name: 'Paste' })).toBeDisabled();
+    fail(new Error('offline'));
+    expect(await screen.findByRole('alert')).toBeInTheDocument();
+    await user.click(field);
+    await user.paste(`\n${PLAIN}`);
+    expect(field).toHaveValue(`${UPS}\n${PLAIN}`);
+    expect(screen.getByRole('button', { name: 'Paste' })).toBeEnabled();
   });
 });

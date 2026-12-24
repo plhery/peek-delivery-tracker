@@ -294,12 +294,14 @@ export default function App({
     void readSharedParcel().then((received) => {
       if (!active) return;
       if (received && 'input' in received) trackAction('parcel-share-received');
-      const typed = received ? null : takePendingAdd();
-      const given = typed ?? (received ? null : linked?.text ?? null);
+      const waiting = received ? null : takePendingAdd();
+      const link = received || (waiting && linked && linkNames(linked, waiting)) ? null : linked;
+      // Another number in each: the field takes both, the link's first, and Add offers the two.
+      const given = [link?.text, waiting].filter(Boolean).join('\n');
       const opened = received ?? (given ? { input: { label: '', trackingInput: given } } : null);
-      if (!received && !typed && linked) {
-        trackAction('track-link-shown', undefined, 'add', ...linked.address ? ['address'] as const : []);
-        fromLink.current = linked;
+      if (link) {
+        trackAction('track-link-shown', undefined, 'add', ...link.address ? ['address'] as const : []);
+        fromLink.current = link;
       }
       if (opened) {
         setShared(opened);

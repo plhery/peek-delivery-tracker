@@ -1,6 +1,7 @@
 import { useI18n } from '../i18n';
 import { carrierInfo, formatTrackingNumber } from '../lib/carriers';
 import type { NumberInText } from '../peek/lookup/reading';
+import type { CarrierId } from '../types';
 import { CarrierTruck } from './CarrierMark';
 import { Icon } from './Icon';
 
@@ -11,9 +12,11 @@ export type SeveralStanding = 'held' | 'added';
  * The numbers of a text that names several parcels, all to be added unless the reader leaves one out, as an email adds
  * them all. One the reader follows already, or just added, says so and can't be picked.
  */
-export function SeveralNumbers({ numbers, standing, leftOut, disabled, onChange }: {
+export function SeveralNumbers({ numbers, standing, carrierGiven, leftOut, disabled, onChange }: {
   numbers: readonly NumberInText[];
   standing: (number: string) => SeveralStanding | undefined;
+  /** The carrier it goes to by what the reader gave for it alone, ahead of its format's. */
+  carrierGiven: (number: string) => CarrierId | undefined;
   leftOut: ReadonlySet<string>;
   disabled: boolean;
   onChange: (number: string, checked: boolean) => void;
@@ -22,15 +25,17 @@ export function SeveralNumbers({ numbers, standing, leftOut, disabled, onChange 
   return <fieldset className="add-several" disabled={disabled}>
     <legend>{t('door.several.title.many', { count: numbers.length })}</legend>
     {numbers.map(({ normalized, match }) => {
-      const known = match.carrier !== 'unknown' && match.confidence !== 'low';
-      const info = carrierInfo(match.carrier, locale);
+      const given = carrierGiven(normalized);
+      const carrier = given ?? match.carrier;
+      const known = carrier !== 'unknown' && (given !== undefined || match.confidence !== 'low');
+      const info = carrierInfo(carrier, locale);
       const settled = standing(normalized);
       return <label key={normalized} className="add-several__row">
         <input type="checkbox" checked={!settled && !leftOut.has(normalized)} disabled={Boolean(settled)}
           onChange={(event) => onChange(normalized, event.target.checked)} />
         {known ? <CarrierTruck carrier={info} /> : <span className="add-parcel-carrier__detect"><Icon name="detect" /></span>}
         <span className="add-several__text">
-          <strong>{formatTrackingNumber(match.trackingNumber, match.carrier)}</strong>
+          <strong>{formatTrackingNumber(match.trackingNumber, carrier)}</strong>
           <small>{settled ? t(settled === 'added' ? 'add.several.added' : 'add.alreadyExists') : known ? info.name : t('add.detect')}</small>
         </span>
       </label>;

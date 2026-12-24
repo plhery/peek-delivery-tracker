@@ -73,6 +73,9 @@ function isTextField(element: unknown): element is HTMLInputElement | HTMLTextAr
   return element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement;
 }
 
+/** One number with all the reader gave for it: a parcel to add, but for its name and its order. */
+type NumberGivenAlone = Omit<NewParcelInput, 'label' | 'orderId'>;
+
 export function AddParcelSheet({
   onAdd,
   onClose: onDismissed,
@@ -135,9 +138,11 @@ export function AddParcelSheet({
   const [postcodeCountryChoices, setPostcodeCountryChoices] = useState<Partial<Record<CarrierId, string>>>({});
   const [region] = useState(deviceCountry);
   const [dialling] = useState(deviceRegion);
-  /** The carrier picked by hand, or the one a shop's link named, which goes for that link's number alone. */
-  const [chosenCarrier, setChosenCarrier] = useState<{ carrier: CarrierId | 'auto'; number?: string }>({ carrier: 'auto' });
-  const setSelectedCarrier = (carrier: CarrierId | 'auto') => setChosenCarrier({ carrier });
+  /**
+   * The carrier picked by hand, for the number that stood there (`at`) and for what it becomes as it is corrected, never
+   * for another of several; or the one a shop's link named, which goes for that link's number alone (`number`).
+   */
+  const [chosenCarrier, setChosenCarrier] = useState<{ carrier: CarrierId | 'auto'; number?: string; at?: string }>({ carrier: 'auto' });
   const [verifiedCarrier, setVerifiedCarrier] = useState<ApiCarrierDetectionResponse>();
   // Carrier recognition: a shape several carriers share is checked with them
   // once the number is settled (the field loses focus, a paste, a shared
@@ -230,6 +235,8 @@ export function AddParcelSheet({
   const [refusedNumbers, setRefusedNumbers] = useState<ReadonlySet<string>>(new Set());
   /** The text whose picked numbers were all followed already. */
   const [heldText, setHeldText] = useState<string | null>(null);
+  /** What the reader gave for one of them while it stood alone, as Add would have sent it. */
+  const [givenAlone, setGivenAlone] = useState<ReadonlyMap<string, NumberGivenAlone>>(new Map());
   /** The order became one of them: what is added after it is a parcel of its own. */
   const orderTaken = useRef(false);
   // One added a moment ago is in the reader's parcels too by now.
@@ -265,7 +272,9 @@ export function AddParcelSheet({
   const trackingNotFound = Boolean(trackingInputValue.trim() && !together && !trackingNumber
     && settledTrackingInput.trim() && !settledTrackingNumber) && !shopLink.applies;
   const normalizedNumber = normalizeTrackingNumber(trackingNumber);
-  const selectedCarrier = chosenCarrier.number && chosenCarrier.number !== normalizedNumber ? 'auto' : chosenCarrier.carrier;
+  const setSelectedCarrier = (carrier: CarrierId | 'auto') => setChosenCarrier({ carrier, at: normalizedNumber });
+  const chosenFor = chosenCarrier.number ?? (alone ? chosenCarrier.at : undefined);
+  const selectedCarrier = chosenFor && chosenFor !== normalizedNumber ? 'auto' : chosenCarrier.carrier;
   const amazonNumber = isAmazonTrackingNumber(normalizedNumber);
   // Amazon numbers must be verified before they can be added; a placeholder is asked about nowhere.
   const shouldLookup = Boolean(apiAuth) && amazonNumber && !notTrackingNumber(normalizedNumber, dialling);
@@ -415,6 +424,9 @@ export function AddParcelSheet({
         : field === 'houseNumber' ? address?.houseNumber ?? '' : postcodeValue;
   const requirementsSatisfied = requirements.every((requirement) =>
     requirementSatisfied(requirement, carrierInputValue(requirement.field)));
+  /** Add waits for more before it takes the number that stands alone. */
+  const numberHeldBack = !trackingNumber.trim() || accountRequired || pickupCode || placeholder || lookingUp
+    || requiresCarrierConfirmation || !requirementsSatisfied;
   const houseNumberCheck = useHouseNumberCheck(requirements, address?.houseNumber ?? '');
   const carrierHint = carrier
     ? shippingConfirmed ? t(currentVerification?.amazonShippingStatus === 'expired' ? 'add.amazonHistoryExpired' : 'add.amazonShippingConfirmed') : requiresCarrierConfirmation
@@ -499,6 +511,55 @@ export function AddParcelSheet({
     setError(null);
   }
 
+  /** The number that stands alone and all given for it, as Add sends them. */
+  function numberAsGiven(): NumberGivenAlone {
+    const postcode = !address && requirements.some(({ field }) => field === 'dpdPostcode')
+      ? carrierInputValue('dpdPostcode').trim().toUpperCase()
+      : undefined;
+    const addressDetails = address?.details(carrierInputValue('dpdPostcode'));
+    const phoneDigits = requirements.some(({ field }) => field === 'phoneDigits')
+      ? carrierInputValue('phoneDigits').trim() || undefined
+      : undefined;
+    // A suggested carrier goes only with its postcode, the phone's digits or the address.
+    const savedCarrier = suggested && postcode ? suggested : phoneSuggested && phoneDigits ? phoneSuggested
+      : houseSuggested && addressDetails?.deliveryAddress ? houseSuggested : resolvedCarrier;
+    // Who named it, kept to count how often Peek does: the check of the carriers (a carrier it named and the reader
+    // took counts as its), the number's format, or the reader.
+    const carrierFrom: CarrierFrom = savedCarrier === 'unknown' ? 'none'
+      : amazonNumber ? shippingConfirmed ? 'recognized' : 'format'
+      : savedCarrier === suggested ? 'recognized'
+      : savedCarrier === phoneSuggested ? currentRecognition?.inputSuggested?.carrier === phoneSuggested ? 'recognized' : 'format'
+      : selectedCarrier === 'auto' ? recognizedCarrier ? 'recognized' : 'format'
+      : check.status === 'found' && check.carrier === selectedCarrier ? 'recognized' : 'reader';
+    return {
+      trackingNumber: trackingNumber.trim(),
+      carrier: savedCarrier,
+      deliveryAddress: addressDetails?.deliveryAddress,
+      trackingUrl: addressDetails ? addressDetails.trackingUrl : requirements.some(({ field }) => field === 'trackingUrl')
+        ? carrierInputValue('trackingUrl').trim()
+        : undefined,
+      dpdPostcode: suggested && !postcode ? undefined : postcode,
+      dpdPostcodeCountry: postcode ? sentPostcodeCountry(savedCarrier, postcodeCountry) : undefined,
+      phoneDigits,
+      lookupCountry: picked,
+      carrierFrom,
+    };
+  }
+
+  /** Before another number joins the one that stood alone: what was given for it stays its own. */
+  function keepWhatWasGiven() {
+    if (together || !normalizedNumber || (!alone && severalNumbers(trackingInputValue, dialling).length)) return;
+    const gave = selectedCarrier !== 'auto' || picked !== undefined || carrierPostcodes[inputsKey] !== undefined
+      || Boolean(address?.houseNumber || carrierInputValue('phoneDigits') || typedUrl);
+    const input = gave && !numberHeldBack ? numberAsGiven() : undefined;
+    setGivenAlone((current) => {
+      if (!input && !current.has(normalizedNumber)) return current;
+      const next = new Map(current);
+      if (input) next.set(normalizedNumber, input); else next.delete(normalizedNumber);
+      return next;
+    });
+  }
+
   async function pasteTrackingInput() {
     setPasteError(null);
     const pasted = await pasteClipboard();
@@ -536,7 +597,7 @@ export function AddParcelSheet({
         let outcome: SeveralStanding = 'added';
         try {
           const parcel = await onAdd({
-            ...oneOfSeveral(number, postcodes, region),
+            ...givenAlone.get(number.normalized) ?? oneOfSeveral(number, postcodes, region),
             label: label.trim(),
             // The order becomes the first; the others are its other parcels.
             ...(order && !orderTaken.current ? { orderId: order.id } : {}),
@@ -548,7 +609,11 @@ export function AddParcelSheet({
           if (!(err instanceof ParcelAlreadyExistsError)) throw err;
           outcome = 'held';
         }
-        if (mounted.current) setTried((current) => new Map(current).set(number.normalized, outcome));
+        if (mounted.current) {
+          setTried((current) => new Map(current).set(number.normalized, outcome));
+          // The carrier picked for it is done with too: it goes to no number that takes its place in the field.
+          setChosenCarrier((current) => current.at === number.normalized ? { carrier: 'auto' } : current);
+        }
       }
       trackAction('add-several-add', 'success', undefined, reason);
       if (!mounted.current) return;
@@ -609,42 +674,14 @@ export function AddParcelSheet({
       await addTogether();
       return;
     }
-    if (accountRequired || pickupCode || placeholder || !trackingNumber.trim() || lookingUp || requiresCarrierConfirmation || !requirementsSatisfied || saving) return;
+    if (numberHeldBack || saving) return;
     setSaving(true);
     setError(null);
     setExistingParcelId(null);
-    const postcode = !address && requirements.some(({ field }) => field === 'dpdPostcode')
-      ? carrierInputValue('dpdPostcode').trim().toUpperCase()
-      : undefined;
-    const addressDetails = address?.details(carrierInputValue('dpdPostcode'));
-    const phoneDigits = requirements.some(({ field }) => field === 'phoneDigits')
-      ? carrierInputValue('phoneDigits').trim() || undefined
-      : undefined;
-    // A suggested carrier goes only with its postcode, the phone's digits or the address.
-    const savedCarrier = suggested && postcode ? suggested : phoneSuggested && phoneDigits ? phoneSuggested
-      : houseSuggested && addressDetails?.deliveryAddress ? houseSuggested : resolvedCarrier;
-    // Who named it, kept to count how often Peek does: the check of the carriers (a carrier it named and the reader
-    // took counts as its), the number's format, or the reader.
-    const carrierFrom: CarrierFrom = savedCarrier === 'unknown' ? 'none'
-      : amazonNumber ? shippingConfirmed ? 'recognized' : 'format'
-      : savedCarrier === suggested ? 'recognized'
-      : savedCarrier === phoneSuggested ? currentRecognition?.inputSuggested?.carrier === phoneSuggested ? 'recognized' : 'format'
-      : selectedCarrier === 'auto' ? recognizedCarrier ? 'recognized' : 'format'
-      : check.status === 'found' && check.carrier === selectedCarrier ? 'recognized' : 'reader';
     try {
       const parcel = await onAdd({
-        trackingNumber: trackingNumber.trim(),
+        ...numberAsGiven(),
         label: label.trim(),
-        carrier: savedCarrier,
-        deliveryAddress: addressDetails?.deliveryAddress,
-        trackingUrl: addressDetails ? addressDetails.trackingUrl : requirements.some(({ field }) => field === 'trackingUrl')
-          ? carrierInputValue('trackingUrl').trim()
-          : undefined,
-        dpdPostcode: suggested && !postcode ? undefined : postcode,
-        dpdPostcodeCountry: postcode ? sentPostcodeCountry(savedCarrier, postcodeCountry) : undefined,
-        phoneDigits,
-        lookupCountry: picked,
-        carrierFrom,
         ...(order && !orderTaken.current ? { orderId: order.id } : {}),
       });
       if (parsedTracking.unrecognized) trackAction('parcel-add-unrecognized');
@@ -701,7 +738,11 @@ export function AddParcelSheet({
                   <button
                     type="button"
                     className="field__inline-action"
-                    onClick={() => void pasteTrackingInput()}
+                    disabled={saving}
+                    onClick={() => {
+                      keepWhatWasGiven();
+                      void pasteTrackingInput();
+                    }}
                   >
                     <Icon name="copy" />{t('add.paste')}
                   </button>
@@ -720,6 +761,7 @@ export function AddParcelSheet({
                     setRecognitionNumber(normalizedNumber);
                   }}
                   onChange={(e) => {
+                    keepWhatWasGiven();
                     setTrackingInputValue(e.target.value);
                     setPasteError(null);
                     if (keepingOrder) setError(null);
@@ -734,6 +776,7 @@ export function AddParcelSheet({
                   autoCorrect="off"
                   spellCheck={false}
                   rows={1}
+                  readOnly={saving}
                   required={!keepingOrder}
                 />
               </div>
@@ -744,11 +787,15 @@ export function AddParcelSheet({
                 </div>
               )}
               {several.length > 0 && <SeveralNumbers numbers={several} standing={standing} leftOut={leftOut} disabled={saving}
-                onChange={(number, checked) => setLeftOut((current) => {
-                  const next = new Set(current);
-                  if (checked) next.delete(number); else next.add(number);
-                  return next;
-                })} />}
+                carrierGiven={(number) => givenAlone.get(number)?.carrier}
+                onChange={(number, checked) => {
+                  keepWhatWasGiven();
+                  setLeftOut((current) => {
+                    const next = new Set(current);
+                    if (checked) next.delete(number); else next.add(number);
+                    return next;
+                  });
+                }} />}
               {several.length > 0 && <p className="sr-only" role="status">{heldText === trackingInputValue && !pickedNumbers.length ? t('add.several.held') : ''}</p>}
               {!trackingNumber && !together && <ShopLinkNotice reading={shopLink.reading} signedIn={Boolean(apiAuth)} />}
               {pickupNotice && (
@@ -975,10 +1022,7 @@ export function AddParcelSheet({
               type="submit"
               className="button button--primary"
               disabled={keepingOrder ? saving || !label.trim() : waitForShop ? saving : together ? saving || !pickedNumbers.length : (
-                !trackingNumber
-                || accountRequired || pickupCode || placeholder || lookingUp || requiresCarrierConfirmation
-                || !requirementsSatisfied
-                || saving
+                numberHeldBack || saving
               )}
             >
               {waitForShop

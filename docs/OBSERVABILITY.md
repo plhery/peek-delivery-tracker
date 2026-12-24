@@ -564,7 +564,9 @@ weekly. A carrier's wording that no check has shown for 8 days is on no followed
 typically because a scraper release composes that carrier's wording otherwise. The replay
 closes its row as `expired`, and a later sighting reopens it. As its words can name a person, the sync audit's
 clean-up deletes it 14 days later, and a sighting after that records it as new. Wording a universal
-provider relays (carrier `unknown`) expires the same way, though a provider is asked less often.
+provider relays (carrier `unknown`) expires the same way, though a provider is asked less often. A row
+that closed as `mapped` or `ignored` with a version is deleted 90 days after its last sighting, as the scraper answers
+for its wording. One closed by hand has no version and stays.
 
 The review lists the open wording seen in its window. Until a row expires, the review leaves out
 a carrier's wording last seen on a server version that another replaced more than 2 days ago

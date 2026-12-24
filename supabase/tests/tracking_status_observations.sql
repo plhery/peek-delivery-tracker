@@ -260,7 +260,8 @@ begin
     raise exception 'an expired wording seen again stayed closed';
   end if;
 
-  -- The audit's clean-up deletes an expired wording 14 days later, and no other one, however long ago it closed.
+  -- The audit's clean-up deletes an expired wording 14 days after it closed. A mapped one seen lately stays, however
+  -- long ago it closed.
   update public.tracking_status_observations as observation
   set reviewed_at = now() - interval '13 days', resolution = 'expired'
   where observation.observation_key = inpost_key;
@@ -278,6 +279,31 @@ begin
   if exists (select 1 from public.tracking_status_observations as observation where observation.observation_key = inpost_key)
     or not exists (select 1 from public.tracking_status_observations as observation where observation.observation_key = ctt_key) then
     raise exception 'the clean-up did not delete the expired wording alone';
+  end if;
+
+  -- One the scraper closed, as mapped or left unmapped on purpose, goes 90 days after its last sighting. One closed by
+  -- hand has no version and stays: nothing else holds that decision. Nor does an open one go, which expires first.
+  update public.tracking_status_observations as observation
+  set resolution = 'mapped', reviewed_version = null, last_seen = now() - interval '1 year'
+  where observation.observation_key = ctt_key;
+  insert into public.tracking_status_observations
+    (observation_key, carrier, description_normalized, stage_source, chosen_stage, reviewed_at, resolution, reviewed_version, last_seen)
+  select encode(sha256(convert_to(scenario.key, 'UTF8')), 'hex'), 'ctt', scenario.key, 'none', 'in_transit', now() - interval '1 year', scenario.resolution,
+    scenario.version, now() - scenario.unseen
+  from (values
+    ('mapped-89', 'mapped', 'scraper@2', interval '89 days'), ('mapped-91', 'mapped', 'scraper@2', interval '91 days'),
+    ('ignored-89', 'ignored', 'scraper@2', interval '89 days'), ('ignored-91', 'ignored', 'scraper@2', interval '91 days'),
+    ('ignored-by-hand', 'ignored', null, interval '1 year')
+  ) as scenario(key, resolution, version, unseen);
+  insert into public.tracking_status_observations
+    (observation_key, carrier, description_normalized, stage_source, chosen_stage, last_seen)
+  values (encode(sha256('open-91'), 'hex'), 'ctt', 'open-91', 'none', 'in_transit', now() - interval '91 days');
+  perform public.maintain_tracking_sync_audit();
+  if (select array_agg(observation.description_normalized order by observation.description_normalized)
+      from public.tracking_status_observations as observation where observation.observation_key <> ctt_key)
+      is distinct from array['ignored-89', 'ignored-by-hand', 'mapped-89', 'open-91']
+    or not exists (select 1 from public.tracking_status_observations as observation where observation.observation_key = ctt_key) then
+    raise exception 'the clean-up did not delete the closed wordings unseen for 90 days alone';
   end if;
 end;
 $$;

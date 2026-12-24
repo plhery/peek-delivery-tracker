@@ -828,9 +828,9 @@ class SessionIsolationTests {
     }
 
     /**
-     * C-ST29: a sign-in the server refuses even with a fresh token ends the session (`forceSignOut`), and the answer,
-     * the old session's, leaves the store as it is: no error and no "sign in again" over the welcome that follows, as
-     * the iPhone's `load()` drops an answer once `session.generation` has moved on.
+     * C-ST29: a sign-in the server refuses even with a fresh token ends the session (`endRefusedSession`), and the
+     * answer, the old session's, leaves the store as it is: no error and no "sign in again", as the iPhone's `load()`
+     * drops an answer once `session.generation` has moved on. The sign-in screen that follows says why.
      */
     @Test
     fun aSignInTheServerRefusesEndsTheSessionWithNoErrorLeftBehind() = runTest {
@@ -845,6 +845,7 @@ class SessionIsolationTests {
         }
         store.load()
         assertNull(session.user)
+        assertTrue(session.signInExpired)
         assertTrue(transport.requests.any { it.path.orEmpty().endsWith("/token") })
         assertFalse(store.authenticationRequired)
         assertNull(store.errorMessage)

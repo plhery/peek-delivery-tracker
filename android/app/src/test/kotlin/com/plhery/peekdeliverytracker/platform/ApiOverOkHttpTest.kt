@@ -252,7 +252,7 @@ class ApiOverOkHttpTest {
 
         override suspend fun accessToken(forceRefresh: Boolean): String = "synthetic-access"
 
-        override suspend fun forceSignOut() = fail("Unexpected sign-out")
+        override suspend fun endRefusedSession() = fail("Unexpected sign-out")
     }
 
     private fun accountClient() =

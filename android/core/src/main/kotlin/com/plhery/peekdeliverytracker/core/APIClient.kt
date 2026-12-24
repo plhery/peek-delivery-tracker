@@ -415,8 +415,8 @@ class DeliveryApiClient(
         /** Nil without a session; refreshed when it is close to expiring, or always with `forceRefresh`. */
         suspend fun accessToken(forceRefresh: Boolean = false): String?
 
-        /** Forgets the session on this device, without asking the server: done before it returns. */
-        suspend fun forceSignOut()
+        /** Forgets the session the server refused, so the sign-in that follows says why it shows: done before it returns. */
+        suspend fun endRefusedSession()
     }
 
     suspend fun friendsSnapshot(): FriendsSnapshot = request("/api/friends", FriendsSnapshot.serializer())
@@ -1037,7 +1037,7 @@ class DeliveryApiClient(
         }
         session.checkGeneration(generation)
         if (result.statusCode == 401) {
-            session.forceSignOut()
+            session.endRefusedSession()
             throw DeliveryApiError.AuthenticationExpired()
         }
         // A 304 answers a request that sent its last answer's tag: what it asked for hasn't changed.

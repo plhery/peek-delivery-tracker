@@ -77,6 +77,8 @@ import com.plhery.peekdeliverytracker.ui.deliveries.ZurichTime
 import com.plhery.peekdeliverytracker.ui.deliveries.waitsForMaps
 import com.plhery.peekdeliverytracker.ui.tabs.TAB_BAR
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -116,21 +118,26 @@ class SignInTest {
     private lateinit var view: View
     private val en = Localizer(AppLanguage.En, variant = "android")
     private lateinit var session: SessionStore
+    private lateinit var scope: CoroutineScope
 
-    /** The sign-in, as a guest with nothing followed reaches it from the first open, its text at [fontScale]. */
+    /**
+     * The sign-in, as a guest with nothing followed reaches it from the first open, its text at [fontScale]; or, once the
+     * server [refused] the account's session, as it takes that account's place.
+     */
     private fun show(
         configuration: AppConfiguration = signInConfiguration(),
         reduceMotion: Boolean = true,
         web: WebAuthenticating = NoWebAuthentication,
         fontScale: Float = 1f,
+        refused: Boolean = false,
     ) {
         compose.waitsForMaps()
         val guest = FakeDeliveries(emptyList(), AuthenticationState.Welcome)
         compose.setContent {
-            val scope = rememberCoroutineScope()
+            scope = rememberCoroutineScope()
             session = remember {
                 signInSession(scope, configuration, service, { event, outcome -> events += event to outcome }, web, defaults)
-                    .also { it.showSignIn() }
+                    .also { if (refused) scope.launch { it.endRefusedSession() } else it.showSignIn() }
             }
             val links = remember {
                 object : UriHandler {
@@ -601,6 +608,31 @@ class SignInTest {
         compose.onNodeWithTag(LANGUAGE_MENU).assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Français"))
         sendCode()
         assertEquals("""{"email":"reader@example.com","create_user":true,"data":{"locale":"fr"}}""", service.body("otp"))
+    }
+
+    /** The server refused the session: the sign-in says why it shows, until a way in is tried or the reader goes back. */
+    @Test
+    fun aRefusedSessionSaysWhyTheSignInShows() {
+        show(refused = true)
+        assertEquals(AuthenticationState.SignedOut, session.state)
+        assertEquals(text("native.error.authenticationExpired"), errorShown())
+        sendCode()
+        assertTrue(exists(CODE_FIELD))
+        assertNull(errorShown())
+    }
+
+    @Test
+    fun aSignInTheReaderAskedForSaysNothingExpired() {
+        show()
+        assertNull(errorShown())
+        scope.launch { session.endRefusedSession() }
+        compose.waitForIdle()
+        assertTrue(session.signInExpired)
+        compose.runOnIdle { session.showWelcome() }
+        compose.waitForIdle()
+        compose.runOnIdle { session.showSignIn() }
+        compose.waitForIdle()
+        assertNull("After going back", errorShown())
     }
 
     /** C-AX02, C-AX04, C-AX05: what TalkBack reads, and what it doesn't. */

@@ -53,7 +53,7 @@ internal class TestSession(
         return refreshed
     }
 
-    override suspend fun forceSignOut() {
+    override suspend fun endRefusedSession() {
         log += "signOut"
         user = null
         generation = UUID.randomUUID()

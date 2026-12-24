@@ -146,7 +146,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
-import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 
 /** `SignInView.Step`: the ways in, then the code sent. */
@@ -415,7 +414,7 @@ internal class SignInFlow(val session: SessionStore, val form: SignInForm, val c
  * goes (`.task(id: step)`). A run goes on in [work] once the screen has gone, as the iPhone's `Task` outlives its view;
  * a closed sheet or a cancelled email run says nothing, a failed Apple or Google one, a dropped one included,
  * `Localizer.providerSignInErrorMessage`'s words, any other failure `Localizer.errorMessage`'s, an OIDC one with only
- * the generic message its own.
+ * the generic message its own. Someone the server signed out reads why at once ([SessionStore.signInExpired]).
  */
 @Composable
 internal fun rememberSignInFlow(session: SessionStore, work: CoroutineScope): SignInFlow {
@@ -423,7 +422,8 @@ internal fun rememberSignInFlow(session: SessionStore, work: CoroutineScope): Si
     val configuration = session.configuration
     val underWay = retain { SignInRun() }
     val form = rememberSaveable(saver = remember(underWay) { SignInForm.saver(underWay) }) {
-        SignInForm(underWay, SignInStep.Methods, "", "", "", false, null)
+        val expired = if (session.signInExpired) localizer.text("native.error.authenticationExpired") else null
+        SignInForm(underWay, SignInStep.Methods, "", "", "", false, expired)
     }
     DisposableEffect(underWay, form) {
         underWay.show(form)

@@ -283,7 +283,7 @@ fun interface AppleSignInAuthorizing {
  * main actor.
  *
  * The API client may run on any thread (a push token's renewal, a background job), where Swift's compiler holds every
- * caller to the main actor: what it asks of the store (`accessToken`, `forceSignOut`) moves to the dispatcher of
+ * caller to the main actor: what it asks of the store (`accessToken`, `endRefusedSession`) moves to the dispatcher of
  * `scope` first, so the store's state only ever changes on that one thread. `state` and `generation` read from any.
  *
  * The app makes one, as the iPhone's app makes its `SessionStore`, and gives it to every client: the session is
@@ -376,6 +376,13 @@ class SessionStore(
     override val signedIn: Boolean
         get() = user != null
 
+    /**
+     * The server refused the session saved here, and nobody has gone on from the sign-in screen since: it says why it
+     * shows, also once the app opens again.
+     */
+    val signInExpired: Boolean
+        get() = quietly { defaults.string(forKey = experienceKey) } == "expired"
+
     suspend fun bootstrap() {
         val stored = if (configuration.authenticationConfigured) loadSession() else null
         if (stored != null) {
@@ -401,7 +408,7 @@ class SessionStore(
 
         state = when (quietly { defaults.string(forKey = experienceKey) }) {
             "demo" -> AuthenticationState.Demo
-            "account" -> if (configuration.authenticationConfigured) AuthenticationState.SignedOut else AuthenticationState.Unconfigured
+            "account", "expired" -> if (configuration.authenticationConfigured) AuthenticationState.SignedOut else AuthenticationState.Unconfigured
             else -> AuthenticationState.Welcome
         }
     }
@@ -683,12 +690,17 @@ class SessionStore(
         }
     }
 
-    /**
-     * On the store's thread, whichever thread asks, and done before it returns, as Swift's synchronous call is: even
-     * for a caller cancelled meanwhile.
-     */
-    override suspend fun forceSignOut() {
+    /** On the store's thread, whichever thread asks, and done before it returns: even for a caller cancelled meanwhile. */
+    suspend fun forceSignOut() {
         withContext(storeContext + NonCancellable) { clearLocalSession() }
+    }
+
+    /**
+     * The server refused the session: the sign-in screen that follows says so ([signInExpired]). Being offline, or the
+     * server down, never ends it. On the store's thread and done before it returns, as [forceSignOut].
+     */
+    override suspend fun endRefusedSession() {
+        withContext(storeContext + NonCancellable) { clearRefusedSession() }
     }
 
     private suspend fun refreshSession() {
@@ -724,7 +736,7 @@ class SessionStore(
             withContext(NonCancellable) { task.await() }?.let { throw it }
         } catch (error: Exception) {
             if (this.generation == generation && error is AuthenticationError.MissingSession) {
-                clearLocalSession()
+                clearRefusedSession()
             }
             throw error
         } finally {
@@ -749,6 +761,11 @@ class SessionStore(
         session = saved
         rememberExperience("account")
         state = AuthenticationState.SignedIn(next.user)
+    }
+
+    private fun clearRefusedSession() {
+        rememberExperience("expired")
+        clearLocalSession()
     }
 
     private fun clearLocalSession() {

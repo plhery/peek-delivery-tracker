@@ -673,7 +673,56 @@ class AuthenticationTests {
             val signedOut = expected == "missingSession"
             assertEquals("$status $body", !signedOut, session.signedIn)
             assertEquals("$status $body", signedOut, persistence.data == null)
+            assertEquals("$status $body", signedOut, session.signInExpired)
         }
+    }
+
+    /** The sign-in screen says why it shows until someone goes on from it, also in a later launch. */
+    @Test
+    fun onlyASessionTheServerRefusedSaysItExpiredUntilTheReaderGoesOn() = runTest {
+        val defaults = MemoryDefaults()
+        val refusing = RecordingTransport { jsonResponse(401, "{}") }
+        suspend fun refused(): SessionStore {
+            val session = store(refusing, saved(savedSession), defaults)
+            session.bootstrap()
+            assertFalse("An account opened again is asked nothing", session.signInExpired)
+            try {
+                session.accessToken(forceRefresh = true)
+                fail("Expected the refusal")
+            } catch (_: AuthenticationError.MissingSession) {
+            }
+            assertTrue(session.signInExpired)
+            return session
+        }
+
+        refused()
+        val relaunched = store(refusing, defaults = defaults)
+        relaunched.bootstrap()
+        assertEquals(AuthenticationState.SignedOut, relaunched.state)
+        assertTrue(relaunched.signInExpired)
+        relaunched.showWelcome()
+        assertFalse("Back, to the parcels without an account", relaunched.signInExpired)
+
+        val again = refused()
+        val signingIn = store(RecordingTransport { jsonResponse(200, sessionAnswer) }, defaults = defaults)
+        signingIn.bootstrap()
+        assertTrue(signingIn.signInExpired)
+        signingIn.verifyCode(email = "person@example.test", code = "123456")
+        assertFalse("Signed in again", signingIn.signInExpired)
+
+        // Neither the reader's own Sign out, a deleted account nor a server out of reach says so.
+        signingIn.forceSignOut()
+        assertFalse(signingIn.signInExpired)
+        val offline = store(RecordingTransport { throw IOException("offline") }, saved(savedSession), defaults)
+        offline.bootstrap()
+        try {
+            offline.accessToken(forceRefresh = true)
+            fail("Expected no answer")
+        } catch (_: ServerDown) {
+        }
+        assertTrue(offline.signedIn)
+        assertFalse(offline.signInExpired)
+        assertFalse(again.signedIn)
     }
 
     @Test
@@ -815,7 +864,7 @@ class AuthenticationTests {
         withContext(Dispatchers.Default) {
             assertEquals("tok-a", client.accessToken())
             assertEquals("tok-b", client.accessToken(forceRefresh = true))
-            client.forceSignOut()
+            client.endRefusedSession()
             // Done before the call returned, as Swift's synchronous call is.
             assertFalse(client.signedIn)
             assertNull(persistence.data)

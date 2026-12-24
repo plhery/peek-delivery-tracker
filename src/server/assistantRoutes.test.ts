@@ -623,6 +623,25 @@ describe('the MCP endpoint', () => {
     expect(parcels.find((parcel) => parcel.id === unscanned.id)).toMatchObject({ statusText: 'Label created', lastUpdate: null });
   });
 
+  it('says who marked a parcel as delivered, and the stage of a step without words, never an empty line', async () => {
+    const marked = { ...stored(63, 'in_transit'), last_status_text: 'Latest scan', marked_delivered_at: ago(1) };
+    const base = stored(64, 'out_for_delivery');
+    const unworded = { ...base, last_status_text: 'Parcel received',
+      tracking_events: [base.tracking_events[0]!, { ...base.tracking_events[1]!, description: 'Tracking update' }] };
+    vi.spyOn(service, 'listAccountPackages').mockResolvedValue([marked, unworded]);
+    vi.spyOn(service, 'getOwnedPackage').mockResolvedValue(marked);
+    const secret = connect(['parcels:read']);
+    const list = await call(secret, 'list_parcels', { status: 'all' });
+    const parcels = list.result!.structuredContent!.parcels as Array<{ id: string }>;
+    const words = 'Marked as delivered by the user';
+    expect(parcels.find((parcel) => parcel.id === marked.id)).toMatchObject({ status: 'delivered', statusText: words, lastUpdate: { description: words } });
+    expect(parcels.find((parcel) => parcel.id === unworded.id))
+      .toMatchObject({ status: 'out_for_delivery', statusText: 'Out for delivery', lastUpdate: { description: 'Out for delivery' } });
+    const read = await call(secret, 'get_parcel', { parcel: marked.id });
+    expect((read.result!.structuredContent!.history as Array<{ description: string }>).map(({ description }) => description))
+      .toEqual([words, 'Latest scan', 'Parcel received']);
+  });
+
   it('says of a parcel no carrier scanned yet where its lookup stands, as the app does, not that its tracking was added', async () => {
     const added = (index: number, more: Record<string, unknown>) => ({
       ...stored(index, 'pending'), ...more,

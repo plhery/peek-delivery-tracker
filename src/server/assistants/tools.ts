@@ -109,7 +109,7 @@ function parcelSummary(parcel: ParcelWithEvents, showPeekAi: boolean, now = Date
     // The newest scan, as the apps head the parcel and as `status` and `lastUpdate` read it: the saved summary is the
     // delivery carrier's after a handoff, while the earlier carrier may have scanned the parcel since. Without a scan
     // or a summary, the app's own line says where the lookup stands ("Waiting for DHL").
-    statusText: (parcelHasCarrierUpdate(parcel) ? latest?.description : null) ?? parcel.lastStatusText ?? parcelStatusLabel(parcel, inEnglish),
+    statusText: (latest && parcelHasCarrierUpdate(parcel) ? stepWords(latest) : parcel.lastStatusText) || parcelStatusLabel(parcel, inEnglish),
     needsAttention: tokenAttention(parcel, now, ask),
     ...(wasSentBack(parcel) ? { sentBack: true } : {}),
     ...(ask ? { postcodeAsk: ask } : {}),
@@ -119,7 +119,7 @@ function parcelSummary(parcel: ParcelWithEvents, showPeekAi: boolean, now = Date
     ...(parcel.expectedDelivery && parcel.expectedDeliveryFrom ? { expectedDeliveryFrom: parcel.expectedDeliveryFrom } : {}),
     ...(parcel.peekAi && showPeekAi ? { peekAi: tokenPeekAi(parcel.peekAi) } : {}),
     deliveredAt: delivered ? delivered.day ?? delivered.occurredAt : null,
-    lastUpdate: latest ? { time: latest.day ?? latest.occurredAt, description: latest.description, location: locationWords(latest) } : null,
+    lastUpdate: latest ? { time: latest.day ?? latest.occurredAt, description: stepWords(latest), location: locationWords(latest) } : null,
     pickupPoint: parcel.pickupPoint ?? null,
     ...(parcel.pickupDeadline ? { lastDayToCollect: parcel.pickupDeadline } : {}),
     sender: parcel.senderName ?? null,
@@ -295,6 +295,11 @@ const inEnglish: Translate = (key, variables) => translateMessage('en', key, var
 /** A stage as the English app names it, such as "Ready for pickup". */
 function stageWords(stage: string): string {
   return ENGLISH[`stage.${stage}`] ?? stage;
+}
+
+/** What a step says: its carrier's words, or, for one without any, who marked the delivery or the step's stage. */
+function stepWords(event: TrackingEvent): string {
+  return event.description || (event.marked ? 'Marked as delivered by the user' : stageWords(event.stage));
 }
 
 /** Where a scan was made, in its carrier's words: a country's code alone reads as the app shows it, by the country's name. */
@@ -2028,7 +2033,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
       return {
         time: event.day ?? event.occurredAt,
         status: event.stage,
-        description: event.description,
+        description: stepWords(event),
         location: locationWords(event),
         ...also.length ? { also } : {},
       };

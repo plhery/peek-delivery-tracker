@@ -338,6 +338,39 @@ begin
 end;
 $$;
 
+-- A phone the next account registers without the last one's sign-out keeps none of that account's notices, while its own
+-- links' stay; registering it again for the same account keeps them all.
+do $$
+declare
+  owner_id constant uuid := 'd7000000-0000-4000-8000-000000000001';
+  friend_id constant uuid := 'd7000000-0000-4000-8000-000000000002';
+  phone constant text := repeat('Ib4_-', 8) || 'nxt';
+  device uuid;
+begin
+  insert into public.native_push_devices (user_id, token, environment, transport)
+  values (owner_id, phone, 'production', 'inbox') returning id into device;
+  perform public.put_push_inbox(phone, 'parcel-a', '{"title":"The owner''s"}', device);
+  perform public.put_push_inbox(phone, 'link-a', '{"title":"The phone''s link"}');
+
+  insert into public.native_push_devices (user_id, token, environment, transport, locale)
+  values (owner_id, phone, 'production', 'inbox', 'fr')
+  on conflict (environment, token) do update set user_id = excluded.user_id, locale = excluded.locale;
+  if (select count(*) from public.push_inbox where token = phone) <> 2 then
+    raise exception 'Registering a phone again for its account lost its notices';
+  end if;
+
+  insert into public.native_push_devices (user_id, token, environment, transport)
+  values (friend_id, phone, 'production', 'inbox')
+  on conflict (environment, token) do update set user_id = excluded.user_id;
+  if (select user_id from public.native_push_devices where id = device) is distinct from friend_id then
+    raise exception 'The phone did not pass to the next account';
+  end if;
+  if public.take_push_inbox(phone) is distinct from '[{"title":"The phone''s link"}]'::jsonb then
+    raise exception 'The phone handed the next account the last one''s notices, or lost its link''s';
+  end if;
+end;
+$$;
+
 reset role;
 
 -- A friendship's notice reaches a UnifiedPush or inbox phone only through a server that claims them,

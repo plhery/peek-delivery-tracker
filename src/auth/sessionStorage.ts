@@ -22,7 +22,23 @@ export function sessionStorageKey(supabaseUrl: string, storage: Storage | null =
   return hostKey;
 }
 
-/** A local logout must survive an offline/expired-token SDK refresh and reloads. */
+/** How many signed-out sessions a browser remembers: more than the tabs left open on one of them could need. */
+const ENDED_KEPT = 20;
+
+/** The session a saved sign-in belongs to, which its refreshes keep; null where it can't be told. */
+function sessionOf(saved: string | null): string | null {
+  try {
+    const payload = (JSON.parse(saved ?? '') as { access_token: string }).access_token.split('.')[1];
+    const { session_id: id } = JSON.parse(atob(payload.replace(/-/g, '+').replace(/_/g, '/'))) as { session_id?: unknown };
+    return typeof id === 'string' && id ? id : null;
+  } catch { return null; }
+}
+
+/**
+ * A local logout must survive an offline/expired-token SDK refresh and reloads. It must also survive the browser's
+ * other tabs: one of them may still hold the session, or be refreshing it, when the next sign-in begins. So the
+ * sessions signed out here are named in `.ended`, and none of them is read or saved again.
+ */
 export class SessionStorage {
   private readonly memory = new Map<string, string>();
   private signedOut = false;
@@ -34,16 +50,30 @@ export class SessionStorage {
     catch { return this.memory.get(key) ?? null; }
   }
 
+  private save(key: string, value: string): void {
+    this.memory.set(key, value);
+    try { this.storage?.setItem(key, value); } catch { /* Use memory when storage is unavailable. */ }
+  }
+
+  private get endedSessions(): string[] { return this.read(`${this.key}.ended`)?.split(' ') ?? []; }
+
+  private hasEnded(key: string, value: string | null): boolean {
+    const ended = key === this.key && value ? this.endedSessions : [];
+    return ended.length > 0 && ended.includes(sessionOf(value) ?? '');
+  }
+
   get blocked(): boolean {
     return this.signedOut || this.read(`${this.key}.signed-out`) === 'true';
   }
 
-  getItem(key: string): string | null { return this.blocked ? null : this.read(key); }
+  getItem(key: string): string | null {
+    if (this.blocked) return null;
+    const value = this.read(key);
+    return this.hasEnded(key, value) ? null : value;
+  }
 
   setItem(key: string, value: string): void {
-    if (this.blocked) return;
-    this.memory.set(key, value);
-    try { this.storage?.setItem(key, value); } catch { /* Use memory when storage is unavailable. */ }
+    if (!this.blocked && !this.hasEnded(key, value)) this.save(key, value);
   }
 
   removeItem(key: string): void {
@@ -53,9 +83,11 @@ export class SessionStorage {
 
   signOut(): void {
     this.signedOut = true;
-    this.memory.set(`${this.key}.signed-out`, 'true');
-    try { this.storage?.setItem(`${this.key}.signed-out`, 'true'); } catch { /* Retain the in-memory guard. */ }
+    const session = sessionOf(this.read(this.key));
+    // The sign-in goes first: a browser with no room left can then still note that it ended.
     for (const suffix of ['', '-user', '-code-verifier']) this.removeItem(`${this.key}${suffix}`);
+    this.save(`${this.key}.signed-out`, 'true');
+    if (session) this.save(`${this.key}.ended`, [session, ...this.endedSessions.filter((id) => id !== session)].slice(0, ENDED_KEPT).join(' '));
   }
 
   allowSignIn(): void {

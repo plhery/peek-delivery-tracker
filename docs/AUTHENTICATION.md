@@ -283,6 +283,9 @@ was typed, and the page opens there again on the way back. When another account 
 instead, nothing is done for it: Settings say so, and the consent page shows the request to
 that account. The iPhone and Android apps answer any `401` alike: one refresh, then sign-out.
 
+Signing out ends the session in every tab of the browser: its id is noted beside the saved session,
+and no tab reads or saves that session again, a refresh under way included.
+
 The browser saves the session under `sb-<first label of the Supabase host>-auth-token`, or under
 the key a saved sign-in already uses. So Supabase can move to another host without signing
 anyone out:

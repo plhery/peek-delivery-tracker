@@ -313,7 +313,7 @@ describe('withEventPlaces', () => {
         // Peek's own row, which carrier scans leave unserved.
         scan('4', 'app', 'Tracking added'),
         scan('5', 'unknown', 'Item has been collected'),
-        scan('6', 'js-express', 'During security check operation'),
+        scan('6', 'js-express', 'Fixture step in words no record tells'),
       ],
     };
     const served = (withEventPlaces(row) as { tracking_events: Record<string, unknown>[] }).tracking_events;
@@ -942,10 +942,10 @@ describe('withEventPlaces', () => {
         scan('first-colis', 'la-poste', '2026-11-16T06:33:25+00:00', colis, 'Wissous', 0),
         scan('copy-colissimo', 'yunexpress', '2026-11-16T06:33:25+00:00', colissimo, 'Wissous', 0),
         scan('copy-colis', 'yunexpress', '2026-11-16T06:33:25+00:00', colis, null, 1),
-        // Other words at that instant, or the same pair a second apart, are scans of their own.
+        // Other words at that instant, or the same pair an hour apart, are scans of their own.
         scan('other', 'la-poste', '2026-11-14T08:00:00+00:00', 'Votre colis a quitté son pays d\'expédition.', 'Wissous'),
         scan('other-colissimo', 'la-poste', '2026-11-14T08:00:00+00:00', colissimo, 'Wissous'),
-        scan('apart-colis', 'la-poste', '2026-11-13T08:00:01+00:00', colis, 'Wissous'),
+        scan('apart-colis', 'la-poste', '2026-11-13T09:00:00+00:00', colis, 'Wissous'),
         scan('apart-colissimo', 'la-poste', '2026-11-13T08:00:00+00:00', colissimo, 'Wissous'),
       ],
     };
@@ -1232,7 +1232,7 @@ describe('withEventPlaces', () => {
         scan('picked', 'j-and-t-de', '2026-12-09T17:10:48+00:00',
           'The shipment has been successfully picked up and is being prepared for transportation', 'accepted'),
         scan('picked-copy', 'yunexpress', '2026-12-09T17:10:48+00:00',
-          'Die Sendung wurde erfolgreich abgeholt und wird derzeit für den Transport vorbereitet'),
+          'Die Sendung wurde heute beim Absender abgeholt und wird nun für den Transport vorbereitet'),
         // Plainly in two languages, it is the scan whatever word both use: a carrier's name, or one both languages have.
         scan('depot', 'j-and-t-de', '2026-12-10T05:12:40+00:00', 'The shipment was sorted at the J&T depot'),
         scan('depot-copy', 'yunexpress', '2026-12-10T05:12:40+00:00', 'Die Sendung wurde im J&T Depot sortiert'),

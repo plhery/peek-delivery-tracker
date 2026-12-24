@@ -281,7 +281,8 @@ class ChangeCarrierTest {
         assertEquals("Detect automatically", carrierRowValue())
         node(CHANGE_CARRIER_HINT).assertTextEquals("Peek finds the carrier for you.")
         // Nothing changed: Save is off, Cancel closes.
-        node(CHANGE_CARRIER_SAVE).assertTextEquals("Save carrier").assertIsNotEnabled()
+        // Short beside the title, and read out in full.
+        node(CHANGE_CARRIER_SAVE).assertTextEquals("Save").assertContentDescriptionEquals("Save carrier").assertIsNotEnabled()
         assertTrue(!exists(CHANGE_CARRIER_POSTCODE) && !exists(CHANGE_CARRIER_URL) && !exists(CHANGE_CARRIER_ERROR))
         node(CHANGE_CARRIER_CANCEL).assertTextEquals("Cancel").performClick()
         settle()
@@ -806,7 +807,7 @@ class ChangeCarrierTest {
         settle()
         node(CHANGE_CARRIER_ERROR).assertExists()
         compose.onNode(hasText("No connection") and hasAnyAncestor(hasTestTag(CHANGE_CARRIER_ERROR))).assertExists()
-        node(CHANGE_CARRIER_SAVE).assertTextEquals("Save carrier").assertIsEnabled()
+        node(CHANGE_CARRIER_SAVE).assertTextEquals("Save").assertIsEnabled()
         node(CHANGE_CARRIER_CANCEL).assertIsEnabled()
         // Another carrier clears it.
         pushPicker()

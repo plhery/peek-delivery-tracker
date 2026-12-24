@@ -385,7 +385,9 @@ private fun ChangeCarrierForm(
     val refused = question != null && refusedQuestion == question
     SheetPage(
         title = localized("detail.changeCarrier"),
-        confirmation = localized(if (saving) "detail.changingCarrier" else "detail.saveCarrier"),
+        // "Save" alone leaves the title beside it whole on a narrow phone; TalkBack says what it saves.
+        confirmation = localized(if (saving) "detail.changingCarrier" else "friends.save"),
+        spokenConfirmation = if (saving) null else localized("detail.saveCarrier"),
         onConfirm = { state.saveCarrier(request, change) },
         confirmTag = CHANGE_CARRIER_SAVE,
         confirmEnabled = change.canSave && !saving,

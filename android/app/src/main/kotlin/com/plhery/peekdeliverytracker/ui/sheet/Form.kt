@@ -115,7 +115,7 @@ import kotlinx.coroutines.launch
  * (`ToolbarItem(placement: .confirmationAction)`, semibold) and, where there is one, the [cancellation] on another at
  * its leading end (`.cancellationAction`), over the form, which scrolls under the bar and fades out under it once it
  * has. A button that is off ([confirmEnabled], [cancelEnabled]) is greyed and takes no tap. TalkBack reads the title as
- * a heading.
+ * a heading, and the confirmation as [spokenConfirmation] where its word is short for the title's sake.
  */
 @Composable
 internal fun SheetPage(
@@ -125,6 +125,7 @@ internal fun SheetPage(
     modifier: Modifier = Modifier,
     confirmTag: String? = null,
     confirmEnabled: Boolean = true,
+    spokenConfirmation: String? = null,
     cancellation: String? = null,
     onCancel: () -> Unit = {},
     cancelEnabled: Boolean = true,
@@ -161,7 +162,7 @@ internal fun SheetPage(
         ProvideDynamicTypeSize(DynamicTypeSize.Large) {
             FormBar(
                 title, Modifier.fillMaxWidth().padding(top = barTop).height(BAR_ROW),
-                confirmation = { BarButton(confirmation, onConfirm, backdrop, FontWeight.SemiBold, confirmEnabled, confirmTag) },
+                confirmation = { BarButton(confirmation, onConfirm, backdrop, FontWeight.SemiBold, confirmEnabled, confirmTag, spokenConfirmation) },
                 cancellation = cancellation?.let { { BarButton(it, onCancel, backdrop, FontWeight.Normal, cancelEnabled, cancelTag) } },
             )
         }
@@ -240,10 +241,18 @@ internal fun barButtonRooms(room: Int, confirmation: Int, cancellation: Int): Pa
 
 /**
  * A button of the bar on its glass capsule: the confirmation `.fontWeight(.semibold)`, greyed while it is off, its
- * words cut short where the bar is too narrow for them.
+ * words cut short where the bar is too narrow for them. TalkBack reads [spoken] where the words say less.
  */
 @Composable
-internal fun BarButton(title: String, onClick: () -> Unit, backdrop: MaterialBackdrop, weight: FontWeight, enabled: Boolean, tag: String?) {
+internal fun BarButton(
+    title: String,
+    onClick: () -> Unit,
+    backdrop: MaterialBackdrop,
+    weight: FontWeight,
+    enabled: Boolean,
+    tag: String?,
+    spoken: String? = null,
+) {
     val colors = PeekTheme.colors
     GlassSurface(CapsuleShape, Modifier.heightIn(min = BAR_ROW), backdrop) {
         Box(
@@ -251,6 +260,7 @@ internal fun BarButton(title: String, onClick: () -> Unit, backdrop: MaterialBac
                 .heightIn(min = BAR_ROW)
                 .then(if (tag != null) Modifier.testTag(tag) else Modifier)
                 .button(interactionSource = null, indication = RowHighlight.Capsule, enabled = enabled, role = Role.Button, onClick = onClick)
+                .then(if (spoken != null) Modifier.semantics { contentDescription = spoken } else Modifier)
                 .padding(horizontal = CONFIRM_PADDING),
             contentAlignment = Alignment.Center,
         ) {

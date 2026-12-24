@@ -7,7 +7,6 @@ import android.content.Intent
 import androidx.activity.compose.PredictiveBackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.ScrollState
-import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -86,6 +85,7 @@ import com.plhery.peekdeliverytracker.ui.deliveries.rememberForLaunch
 import com.plhery.peekdeliverytracker.ui.deliveries.rememberTextFieldStateForLaunch
 import com.plhery.peekdeliverytracker.ui.draw.ActivityIndicator
 import com.plhery.peekdeliverytracker.ui.draw.CapsuleShape
+import com.plhery.peekdeliverytracker.ui.ground
 import com.plhery.peekdeliverytracker.ui.sheet.BAR_ROW
 import com.plhery.peekdeliverytracker.ui.sheet.BarButton
 import com.plhery.peekdeliverytracker.ui.sheet.FormScrollEdge
@@ -547,7 +547,7 @@ private fun SettingsRootPage(
         else -> preferences?.let { localized(NotificationPreset.matching(it.enabledStages).titleKey) } ?: ""
     }
     Box(Modifier.fillMaxSize()) {
-        Box(Modifier.fillMaxSize().materialBackdrop(backdrop).background(colors.sheet)) {
+        Box(Modifier.fillMaxSize().materialBackdrop(backdrop).ground(colors.sheet)) {
             Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(top = barHeight + NAV_BAR_FOOT, bottom = sheetBottomInset())) {
                 Box(Modifier.fillMaxWidth().heightIn(min = LARGE_TITLE).padding(horizontal = insets.formSide), contentAlignment = Alignment.BottomStart) {
                     Text(
@@ -857,7 +857,7 @@ internal fun PushedPage(
     val barHeight = barTop + BAR_ROW
     val backdrop = rememberMaterialBackdrop()
     Box(Modifier.fillMaxSize()) {
-        Box(Modifier.fillMaxSize().then(if (closes) Modifier.materialBackdrop(backdrop) else Modifier).background(colors.sheet)) {
+        Box(Modifier.fillMaxSize().then(if (closes) Modifier.materialBackdrop(backdrop) else Modifier).ground(colors.sheet)) {
             Column(
                 Modifier
                     .fillMaxSize()

@@ -164,6 +164,7 @@ import com.plhery.peekdeliverytracker.ui.draw.ContinuousRoundedShape
 import com.plhery.peekdeliverytracker.ui.draw.SmallPip
 import com.plhery.peekdeliverytracker.ui.draw.UnevenContinuousRoundedShape
 import com.plhery.peekdeliverytracker.ui.draw.litEdge
+import com.plhery.peekdeliverytracker.ui.ground
 import com.plhery.peekdeliverytracker.ui.map.RouteEngraving
 import com.plhery.peekdeliverytracker.ui.map.rememberParcelRoute
 import com.plhery.peekdeliverytracker.ui.map.rememberWorldAtlas
@@ -532,7 +533,7 @@ private fun LinkSheetPage(
     val bottom = sheetBottomInset()
     Box(Modifier.fillMaxSize().testTag(LINK_SHEET)) {
         Box(Modifier.fillMaxSize().then(if (covered) Modifier.clearAndSetSemantics {} else Modifier)) {
-            Box(Modifier.fillMaxSize().materialBackdrop(backdrop).background(PeekTheme.colors.sheet)) {
+            Box(Modifier.fillMaxSize().materialBackdrop(backdrop).ground(PeekTheme.colors.sheet)) {
                 content(barHeight, bottom)
             }
             FormScrollEdge(barHeight, scrolled)

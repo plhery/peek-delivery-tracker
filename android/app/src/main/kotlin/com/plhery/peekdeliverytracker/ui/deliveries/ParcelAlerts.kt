@@ -53,6 +53,7 @@ import com.plhery.peekdeliverytracker.ui.LocalLocalizer
 import com.plhery.peekdeliverytracker.ui.draw.ActivityIndicator
 import com.plhery.peekdeliverytracker.ui.draw.ContinuousRoundedShape
 import com.plhery.peekdeliverytracker.ui.draw.Toggle
+import com.plhery.peekdeliverytracker.ui.ground
 import com.plhery.peekdeliverytracker.ui.sheet.LocalSheetMenus
 import com.plhery.peekdeliverytracker.ui.sheet.Sheet
 import com.plhery.peekdeliverytracker.ui.sheet.SheetDetent
@@ -195,7 +196,7 @@ internal fun ParcelAlertSwitches(
     val colors = PeekTheme.colors
     val type = PeekTheme.type
     val bottom = sheetBottomInset()
-    Box(Modifier.fillMaxSize().background(colors.sheet).verticalScroll(rememberScrollState())) {
+    Box(Modifier.fillMaxSize().ground(colors.sheet).verticalScroll(rememberScrollState())) {
         Column(
             Modifier
                 .testTag(PARCEL_ALERTS)

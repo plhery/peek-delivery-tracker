@@ -90,6 +90,7 @@ import com.plhery.peekdeliverytracker.ui.LocalLanguage
 import com.plhery.peekdeliverytracker.ui.LocalLocalizer
 import com.plhery.peekdeliverytracker.ui.arrival.UnlockReason
 import com.plhery.peekdeliverytracker.ui.arrival.unlockable
+import com.plhery.peekdeliverytracker.ui.ground
 import com.plhery.peekdeliverytracker.ui.readFirst
 import com.plhery.peekdeliverytracker.ui.deliveries.AccountBar
 import com.plhery.peekdeliverytracker.ui.deliveries.Announcement
@@ -1014,7 +1015,7 @@ internal fun PanelPage(
     val bottom = sheetBottomInset()
     val scroll = rememberScrollState()
     Box(Modifier.fillMaxSize().testTag(FRIENDS_PANEL)) {
-        Box(Modifier.fillMaxSize().materialBackdrop(backdrop).background(PeekTheme.colors.sheet)) {
+        Box(Modifier.fillMaxSize().materialBackdrop(backdrop).ground(PeekTheme.colors.sheet)) {
             KeyboardScrollColumn(
                 Modifier.fillMaxSize(), scroll, top = barHeight, bottom = bottom, dismissesKeyboard = dismissesKeyboard,
                 contentModifier = Modifier.padding(top = barHeight + NAV_BAR_FOOT, bottom = bottom).padding(24.dp),

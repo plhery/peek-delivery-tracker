@@ -145,6 +145,7 @@ import com.plhery.peekdeliverytracker.ui.draw.ActivityIndicator
 import com.plhery.peekdeliverytracker.ui.draw.ContinuousRoundedShape
 import com.plhery.peekdeliverytracker.ui.draw.SmallPip
 import com.plhery.peekdeliverytracker.ui.draw.UnevenContinuousRoundedShape
+import com.plhery.peekdeliverytracker.ui.ground
 import com.plhery.peekdeliverytracker.ui.keptFocus
 import com.plhery.peekdeliverytracker.ui.sheet.KeyboardScrollColumn
 import com.plhery.peekdeliverytracker.ui.sheet.LocalInSheet
@@ -1450,7 +1451,7 @@ private fun FeedbackSheet(title: String, tag: String, busy: Boolean, close: () -
     val type = PeekTheme.type
     val bottom = sheetBottomInset()
     val closeLabel = LocalLocalizer.current.text("common.close")
-    KeyboardScrollColumn(Modifier.fillMaxSize().background(colors.sheet), bottom = bottom, dismissesKeyboard = true) {
+    KeyboardScrollColumn(Modifier.fillMaxSize().ground(colors.sheet), bottom = bottom, dismissesKeyboard = true) {
         Column(
             Modifier
                 .testTag(tag)

@@ -933,6 +933,30 @@ class SignInTest {
     }
 
     /**
+     * On a small phone with navigation buttons, the whole page fits above them: its parcel gives way for the demo, which
+     * ended behind them. Nothing moves as the email's form opens under the finger.
+     */
+    @Test
+    @Config(qualifiers = "w360dp-h640dp-xhdpi")
+    fun aboveNavigationButtonsTheParcelGivesWayForTheDemo() {
+        show(signInConfiguration(google = true))
+        bars(top = 24, bottom = 48)
+        val window = compose.onRoot().fetchSemanticsNode().boundsInRoot
+        fun top(tag: String) = compose.onNodeWithTag(tag).fetchSemanticsNode().boundsInRoot.top
+        val demo = compose.onNodeWithTag(AUTH_DEMO).fetchSemanticsNode().boundsInRoot
+        assertEquals("The page's own 20 over the buttons", window.bottom - dp(48f + 20f), demo.bottom, 1.5f)
+        val parcel = placed.last()
+        assertTrue("Smaller, and no less than 96 high: ${parcel.width}", parcel.width < dp(159f) && parcel.width >= dp(93f))
+        assertEquals(window.center.x, parcel.center.x, 1f)
+        val card = top(AUTH_CARD)
+        compose.onNodeWithTag(EMAIL_OPTION).performClick()
+        compose.waitForIdle()
+        assertTrue(exists(EMAIL_FIELD))
+        assertEquals("The parcel as it was", parcel.width, placed.last().width, 0.5f)
+        assertEquals("The card where it was", placed.last().top - parcel.top, top(AUTH_CARD) - card, 1f)
+    }
+
+    /**
      * The window's pixel at [x], [y], as it draws the last frame: laid out once the composition is idle, and drawn once
      * the window has committed frames ([awaitFrame]), as Robolectric's renderer can put a frame off on a busy machine.
      */

@@ -15,8 +15,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.displayCutout
@@ -44,6 +44,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.retain.retain
@@ -67,8 +68,10 @@ import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalUriHandler
@@ -98,7 +101,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withLink
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import com.plhery.peekdeliverytracker.R
 import com.plhery.peekdeliverytracker.core.AppLanguage
@@ -142,6 +147,9 @@ import com.plhery.peekdeliverytracker.ui.theme.button
 import com.plhery.peekdeliverytracker.ui.theme.sfLines
 import com.plhery.peekdeliverytracker.ui.theme.widestLine
 import kotlin.coroutines.cancellation.CancellationException
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.math.roundToInt
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
@@ -262,7 +270,8 @@ internal class SignInInvitation(val nickname: String?, val errorKey: String?, va
  * parcel's anchor (160 × 165), which [onAnchor] is told of; the card (paper, corners of 24, a hairline of the separator
  * at 35 %, 22 in, 365 wide at most) with the title and subtitle, then the configuration notice where sign-in isn't set
  * up, or the code step, or the ways in; the short privacy line; and Explore the demo under it. All of it scrolls in a
- * column 520 wide at most, 24 in from the sides and 20 from the safe area's top and bottom, centred; the keyboard
+ * column 520 wide at most, 24 in from the sides and 20 from the safe area's top and bottom, centred, and the anchor
+ * gives way in a window too short for it all ([SignInColumn]); the keyboard
  * leaves room under it, keeping the field with the focus in view, and a drag of the page takes it down with the finger
  * (`.scrollDismissesKeyboard(.interactively)`). The language menu opens in [menus].
  *
@@ -305,28 +314,30 @@ internal fun SignInView(
 
     BackHandler(onBack = onBack)
     val safe = WindowInsets.systemBars.union(WindowInsets.displayCutout)
+    val room = remember { SignInRoom() }
     KeyboardScrollColumn(
-        modifier = Modifier.fillMaxSize().testTag(SIGN_IN),
+        modifier = Modifier.fillMaxSize().then(room.window).testTag(SIGN_IN),
         scroll = scroll,
         top = with(density) { safe.getTop(this).toDp() },
         bottom = with(density) { safe.getBottom(this).toDp() },
         dismissesKeyboard = true,
         contentModifier = Modifier.windowInsetsPadding(safe),
     ) {
-        Column(
+        SignInColumn(
             Modifier
                 .fillMaxWidth()
                 .wrapContentWidth()
                 .widthIn(max = SIGN_IN_COLUMN)
-                .padding(horizontal = 24.dp, vertical = 20.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
+                .padding(horizontal = 24.dp, vertical = SIGN_IN_EDGE),
+            back = { SignInBack(onBack) },
+            language = { LanguageMenu(menus) },
+            anchor = { Box(Modifier.onGloballyPositioned(onAnchor)) },
+            anchorSize = if (invitation == null) DpSize(160.dp, 165.dp) else DpSize(180.dp, 186.dp),
+            // An invitation's page ends in a text, not in a way on, and scrolls as it does on the iPhone.
+            room = room.takeIf { invitation == null },
+            safe = safe,
+            opened = form.emailExpanded || form.step == SignInStep.Code,
         ) {
-            Row(Modifier.fillMaxWidth().padding(bottom = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                SignInBack(onBack)
-                Spacer(Modifier.weight(1f))
-                LanguageMenu(menus)
-            }
-            Box(Modifier.size(if (invitation == null) 160.dp else 180.dp, if (invitation == null) 165.dp else 186.dp).onGloballyPositioned(onAnchor))
             if (invitation == null) {
                 SignInCard(flow, localized("arrival.signInTitle"), localized("arrival.signInSubtitle"), Modifier.testTag(AUTH_CARD))
                 DemoLink(enabled = !form.working, Modifier.padding(top = 12.dp)) { session.enterDemo() }
@@ -348,6 +359,77 @@ internal fun SignInView(
                 }
                 PrivacyNotice(configuration.privacyUrl, Modifier.padding(top = 12.dp))
             }
+        }
+    }
+}
+
+/** The window's height, which the sign-in screen fits its page in, and by how much that page was too tall as it opened. */
+@Stable
+private class SignInRoom {
+    var height by mutableIntStateOf(0)
+        private set
+    var short = 0
+
+    /** The scroll's viewport, the whole window, told as it is measured, before what scrolls in it. */
+    val window = Modifier.layout { measurable, constraints ->
+        height = if (constraints.hasBoundedHeight) constraints.maxHeight else 0
+        val viewport = measurable.measure(constraints)
+        layout(viewport.width, viewport.height) { viewport.place(0, 0) }
+    }
+}
+
+/**
+ * The sign-in's column: the [back] and the [language] menu at its sides, 12 over the parcel's [anchor], [anchorSize]
+ * large, and the [content] under that. In a window too short for it all (a small phone with navigation buttons, which
+ * the iPhone has none of), with [room], the parcel gives way so that the demo stands above the buttons: it
+ * shrinks, to [ANCHOR_LEAST] high at the least, then goes up between the back and the menu, where they leave it the
+ * width. What still doesn't fit scrolls. It stays as it was while a form is [opened] under it, so that nothing moves
+ * under the finger.
+ */
+@Composable
+private fun SignInColumn(
+    modifier: Modifier,
+    back: @Composable () -> Unit,
+    language: @Composable () -> Unit,
+    anchor: @Composable () -> Unit,
+    anchorSize: DpSize,
+    room: SignInRoom?,
+    safe: WindowInsets,
+    opened: Boolean,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    Layout(
+        content = {
+            Box { back() }
+            Box { language() }
+            anchor()
+            Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, content = content)
+        },
+        modifier,
+    ) { (backs, languages, anchors, contents), constraints ->
+        val loose = constraints.copy(minWidth = 0, minHeight = 0)
+        val width = constraints.maxWidth
+        val leading = backs.measure(loose)
+        val trailing = languages.measure(loose)
+        val page = contents.measure(loose)
+        val bar = max(leading.height, trailing.height)
+        val under = bar + 12.dp.roundToPx()
+        val wide = anchorSize.width.roundToPx()
+        val tall = anchorSize.height.roundToPx()
+        if (room != null && !opened) {
+            val free = room.height - safe.getTop(this) - safe.getBottom(this) - 2 * SIGN_IN_EDGE.roundToPx()
+            room.short = if (room.height == 0) 0 else (under + tall + page.height - free).coerceAtLeast(0)
+        }
+        val short = room?.short ?: 0
+        val height = max(tall - short, min(tall, ANCHOR_LEAST.roundToPx()))
+        val parcel = anchors.measure(Constraints.fixed((wide * height / tall.toFloat()).roundToInt(), height))
+        val fits = parcel.width <= width - 2 * max(leading.width, trailing.width)
+        val top = if (fits) max(under - (short - (tall - height)), 0) else under
+        layout(width, top + height + page.height) {
+            leading.placeRelative(0, (bar - leading.height) / 2)
+            trailing.placeRelative(width - trailing.width, (bar - trailing.height) / 2)
+            parcel.placeRelative((width - parcel.width) / 2, top)
+            page.placeRelative((width - page.width) / 2, top + height)
         }
     }
 }
@@ -430,9 +512,11 @@ internal fun rememberSignInFlow(session: SessionStore, work: CoroutineScope): Si
         onDispose { underWay.hide(form) }
     }
     var announcement by remember { mutableStateOf<Announcement?>(null) }
+    var said by rememberSaveable { mutableStateOf<String?>(null) }
     LaunchedEffect(form) {
-        snapshotFlow { form.errorMessage }.drop(1).collect { message ->
-            if (message != null) announcement = Announcement(message, (announcement?.count ?: 0) + 1)
+        snapshotFlow { form.errorMessage }.collect { message ->
+            if (message != null && message != said) announcement = Announcement(message, (announcement?.count ?: 0) + 1)
+            said = message
         }
     }
     Announcements(announcement, SIGN_IN_ANNOUNCEMENT) { if (announcement == it) announcement = it.copy(text = "") }
@@ -1160,6 +1244,12 @@ private val CARD_WIDTH: Dp = 365.dp
 /** How long after the code is sent TalkBack goes to its field, in milliseconds. */
 private const val CODE_FOCUS_DELAY = 300L
 private val BACK_SIZE: Dp = 42.dp
+
+/** The sign-in page over and under what it says, in the safe area. */
+private val SIGN_IN_EDGE: Dp = 20.dp
+
+/** How high the parcel over the sign-in is at the least, where the window is too short for the page. */
+private val ANCHOR_LEAST: Dp = 96.dp
 private val SMALL_SPINNER: Dp = 16.dp
 
 /** A `Label`'s symbol to its title. */

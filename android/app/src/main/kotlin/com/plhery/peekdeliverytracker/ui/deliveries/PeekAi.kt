@@ -117,6 +117,7 @@ import com.plhery.peekdeliverytracker.ui.LocalUse24HourTime
 import com.plhery.peekdeliverytracker.ui.draw.CarrierFleetMark
 import com.plhery.peekdeliverytracker.ui.draw.ContinuousRoundedShape
 import com.plhery.peekdeliverytracker.ui.draw.SmallPip
+import com.plhery.peekdeliverytracker.ui.ground
 import com.plhery.peekdeliverytracker.ui.sheet.Sheet
 import com.plhery.peekdeliverytracker.ui.sheet.SheetDetent
 import com.plhery.peekdeliverytracker.ui.sheet.sheetBottomInset
@@ -565,7 +566,7 @@ internal fun PeekAiSheet(
     val bottom = sheetBottomInset()
     val identity = shownCarrierIdentity(parcel, localizer, language)
     val estimate = localizer.parcelDeliveryEstimate(parcel, now)
-    Box(Modifier.fillMaxSize().background(colors.sheet).verticalScroll(rememberScrollState())) {
+    Box(Modifier.fillMaxSize().ground(colors.sheet).verticalScroll(rememberScrollState())) {
         Column(
             Modifier
                 .testTag(PEEK_AI_SHEET)

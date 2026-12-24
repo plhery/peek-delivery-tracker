@@ -124,6 +124,7 @@ import com.plhery.peekdeliverytracker.ui.draw.ContinuousRoundedShape
 import com.plhery.peekdeliverytracker.ui.draw.DeliveryPostageStamp
 import com.plhery.peekdeliverytracker.ui.draw.PeekLockup
 import com.plhery.peekdeliverytracker.ui.draw.UnevenContinuousRoundedShape
+import com.plhery.peekdeliverytracker.ui.ground
 import com.plhery.peekdeliverytracker.ui.map.RouteEngraving
 import com.plhery.peekdeliverytracker.ui.map.rememberParcelRoute
 import com.plhery.peekdeliverytracker.ui.map.rememberWorldAtlas
@@ -356,7 +357,7 @@ private fun FirstOpenView(firstOpen: FirstOpen, source: DeliveriesSource) {
     val language = LocalLanguage.current
     val identity = carrierIdentity(CarrierId.Dhl, language)
     val stack = remember(state) { PageStack(firstOpen.zoom, state::closeFirstSample) }
-    Box(Modifier.fillMaxSize().background(PeekTheme.colors.background).semantics { journeyStep = step }) {
+    Box(Modifier.fillMaxSize().ground(PeekTheme.colors.background).semantics { journeyStep = step }) {
         if (identity == null) return@Box
         val scene = rememberScene(state, firstOpen, identity, step, atlas, appeared, appearance, running, language, ways)
         ZoomStack(

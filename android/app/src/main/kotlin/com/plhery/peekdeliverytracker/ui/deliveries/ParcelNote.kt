@@ -135,6 +135,7 @@ import com.plhery.peekdeliverytracker.ui.LocalLocalizer
 import com.plhery.peekdeliverytracker.ui.accessibilityFocus
 import com.plhery.peekdeliverytracker.ui.draw.ActivityIndicator
 import com.plhery.peekdeliverytracker.ui.draw.ContinuousRoundedShape
+import com.plhery.peekdeliverytracker.ui.ground
 import com.plhery.peekdeliverytracker.ui.keptFocus
 import com.plhery.peekdeliverytracker.ui.sheet.FullScreenCover
 import com.plhery.peekdeliverytracker.ui.sheet.KeyboardScrollColumn
@@ -1393,7 +1394,7 @@ private fun ParcelNoteSheet(state: DeliveriesState, sheet: NoteSheetWork, parcel
         state.announce(left)
     }
     val toast = notes.toast?.takeIf { it.kind.ofFile && it.parcelId == parcel.id }
-    Box(Modifier.fillMaxSize().background(colors.sheet).noteDrop(state, sheet, parcel)) {
+    Box(Modifier.fillMaxSize().ground(colors.sheet).noteDrop(state, sheet, parcel)) {
         KeyboardScrollColumn(Modifier.fillMaxSize(), bottom = bottom, dismissesKeyboard = true) {
             Column(
                 Modifier

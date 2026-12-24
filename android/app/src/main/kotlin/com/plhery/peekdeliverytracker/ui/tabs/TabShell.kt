@@ -6,7 +6,6 @@ import android.content.ContextWrapper
 import android.view.KeyEvent
 import android.view.ViewTreeObserver
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -69,6 +68,7 @@ import androidx.window.layout.FoldingFeature
 import androidx.window.layout.WindowInfoTracker
 import com.plhery.peekdeliverytracker.ui.WindowKey
 import com.plhery.peekdeliverytracker.ui.WindowShortcutsEffect
+import com.plhery.peekdeliverytracker.ui.ground
 import com.plhery.peekdeliverytracker.ui.readBeforeTheBars
 import com.plhery.peekdeliverytracker.ui.theme.MaterialBackdrop
 import com.plhery.peekdeliverytracker.ui.theme.PeekTheme
@@ -555,7 +555,7 @@ fun TabShell(
             Modifier
                 .fillMaxSize()
                 .materialBackdrop(backdrop)
-                .background(PeekTheme.colors.background)
+                .ground(PeekTheme.colors.background)
                 .then(hidden)
                 .onFocusChanged { focus.tab = it.hasFocus }
                 .then(shut),

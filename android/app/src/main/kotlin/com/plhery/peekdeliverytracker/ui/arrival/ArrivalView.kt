@@ -5,7 +5,6 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.ScrollState
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -68,6 +67,7 @@ import com.plhery.peekdeliverytracker.ui.deliveries.DeliveriesSource
 import com.plhery.peekdeliverytracker.ui.deliveries.LocalWindowArrangement
 import com.plhery.peekdeliverytracker.ui.deliveries.UnwrappingParcel
 import com.plhery.peekdeliverytracker.ui.deliveries.localized
+import com.plhery.peekdeliverytracker.ui.ground
 import com.plhery.peekdeliverytracker.ui.settings.LocalServerChooser
 import com.plhery.peekdeliverytracker.ui.settings.ServerSheet
 import com.plhery.peekdeliverytracker.ui.sheet.REGULAR_HEIGHT
@@ -149,7 +149,7 @@ internal fun ArrivalView(state: AuthenticationState, session: SessionStore, tran
     BoxWithConstraints(
         Modifier
             .fillMaxSize()
-            .background(PeekTheme.colors.background)
+            .ground(PeekTheme.colors.background)
             .testTag(ARRIVAL)
             .onPlaced { frames.arrival = it },
     ) {
@@ -356,7 +356,7 @@ internal fun InvitationArrival(source: DeliveriesSource, state: AuthenticationSt
     BoxWithConstraints(
         Modifier
             .fillMaxSize()
-            .background(PeekTheme.colors.background)
+            .ground(PeekTheme.colors.background)
             .testTag(ARRIVAL)
             .onPlaced { frames.arrival = it },
     ) {

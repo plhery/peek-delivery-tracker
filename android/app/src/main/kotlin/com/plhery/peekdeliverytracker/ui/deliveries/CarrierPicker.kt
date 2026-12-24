@@ -112,6 +112,7 @@ import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.ui.LocalLanguage
 import com.plhery.peekdeliverytracker.ui.LocalLocalizer
 import com.plhery.peekdeliverytracker.ui.NoSuggestions
+import com.plhery.peekdeliverytracker.ui.fadesUnderTheButtons
 import com.plhery.peekdeliverytracker.ui.keptFocus
 import com.plhery.peekdeliverytracker.ui.draw.ActivityIndicator
 import com.plhery.peekdeliverytracker.ui.draw.CapsuleShape
@@ -273,7 +274,7 @@ internal fun CarrierPicker(
             },
     ) {
         LazyColumn(
-            Modifier.fillMaxSize().testTag(CARRIER_PICKER_LIST),
+            Modifier.fillMaxSize().fadesUnderTheButtons().testTag(CARRIER_PICKER_LIST),
             state = list,
             contentPadding = PaddingValues(top = barHeight, bottom = FORM_BOTTOM + bottom),
         ) {

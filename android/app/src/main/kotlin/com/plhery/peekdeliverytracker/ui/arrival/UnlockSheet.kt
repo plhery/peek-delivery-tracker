@@ -1,6 +1,5 @@
 package com.plhery.peekdeliverytracker.ui.arrival
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -32,6 +31,7 @@ import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.SessionStore
 import com.plhery.peekdeliverytracker.ui.deliveries.localized
 import com.plhery.peekdeliverytracker.ui.deliveries.plainDisabled
+import com.plhery.peekdeliverytracker.ui.ground
 import com.plhery.peekdeliverytracker.ui.sheet.KeyboardScrollColumn
 import com.plhery.peekdeliverytracker.ui.sheet.LocalSheetMenus
 import com.plhery.peekdeliverytracker.ui.sheet.Sheet
@@ -159,7 +159,7 @@ private fun UnlockSheet(reason: UnlockReason, session: SessionStore, work: Corou
     SideEffect { requests.working = working }
     val line = listOfNotNull(reason.key?.let { localized(it) }, localized("unlock.comes")).joinToString(" ")
     val bottom = sheetBottomInset()
-    KeyboardScrollColumn(Modifier.fillMaxSize().background(colors.background), bottom = bottom, dismissesKeyboard = true) {
+    KeyboardScrollColumn(Modifier.fillMaxSize().ground(colors.background), bottom = bottom, dismissesKeyboard = true) {
         Column(
             Modifier
                 .testTag(UNLOCK_SHEET)

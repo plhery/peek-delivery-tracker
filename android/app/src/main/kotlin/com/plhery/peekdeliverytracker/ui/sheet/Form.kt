@@ -83,6 +83,7 @@ import androidx.compose.ui.unit.dp
 import com.plhery.peekdeliverytracker.core.ExperimentalPalette
 import com.plhery.peekdeliverytracker.ui.AccessibilityFocus
 import com.plhery.peekdeliverytracker.ui.accessibilityFocus
+import com.plhery.peekdeliverytracker.ui.fadesUnderTheButtons
 import com.plhery.peekdeliverytracker.ui.readFirst
 import com.plhery.peekdeliverytracker.ui.deliveries.localized
 import com.plhery.peekdeliverytracker.ui.draw.CapsuleShape
@@ -147,7 +148,7 @@ internal fun SheetPage(
             // The field with the focus, in view above the keyboard and clear of the bar, as a Form scrolls its field
             // above the iPhone's.
             KeyboardScrollColumn(
-                Modifier.fillMaxSize(),
+                Modifier.fillMaxSize().fadesUnderTheButtons(),
                 scroll,
                 top = barHeight,
                 bottom = bottom,

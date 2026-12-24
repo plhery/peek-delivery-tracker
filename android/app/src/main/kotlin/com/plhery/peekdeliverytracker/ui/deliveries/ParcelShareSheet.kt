@@ -95,6 +95,7 @@ import com.plhery.peekdeliverytracker.ui.LocalLanguage
 import com.plhery.peekdeliverytracker.ui.LocalLocalizer
 import com.plhery.peekdeliverytracker.ui.LocalNow
 import com.plhery.peekdeliverytracker.ui.LocalUse24HourTime
+import com.plhery.peekdeliverytracker.ui.ground
 import com.plhery.peekdeliverytracker.ui.keptFocus
 import com.plhery.peekdeliverytracker.ui.draw.ActivityIndicator
 import com.plhery.peekdeliverytracker.ui.draw.CarrierFleetMark
@@ -441,7 +442,7 @@ private fun ParcelShareSheet(work: ParcelShareSheetWork, parcel: Parcel, close: 
     val saving by model.savingFlow.collectAsState()
     val bottom = sheetBottomInset()
     // Clear of the keyboard, the field with the focus in view above it, and a drag down takes it down.
-    KeyboardScrollColumn(Modifier.fillMaxSize().background(colors.sheet), bottom = bottom, dismissesKeyboard = true) {
+    KeyboardScrollColumn(Modifier.fillMaxSize().ground(colors.sheet), bottom = bottom, dismissesKeyboard = true) {
         Column(
             Modifier
                 .testTag(PARCEL_SHARE)

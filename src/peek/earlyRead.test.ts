@@ -59,10 +59,23 @@ describe('the parcel request that starts before the page’s code', () => {
     await links.readParcelLink(ID, { key: 'A'.repeat(43) });
     await links.readParcelLink(ID, { hidden: true });
     expect(own).toHaveBeenCalledTimes(4);
+    // Left once, it is not taken up later, over a newer answer.
+    open();
+    await links.readParcelLink(ID, { hidden: true });
+    await links.readParcelLink(ID);
+    expect(own).toHaveBeenCalledTimes(6);
     vi.useFakeTimers({ toFake: ['Date'] });
     open();
     vi.setSystemTime(Date.now() + 21_000);
     await expect(takeEarlyRead(ID)).resolves.toBeNull();
+  });
+
+  it('fails once it has waited its whole time, as the page’s own request would, instead of waiting as long again', async () => {
+    early.mockRejectedValueOnce(new DOMException('The operation timed out.', 'TimeoutError'));
+    open();
+    const own = vi.fn<typeof fetch>();
+    await expect(createApiLinks(own).readParcelLink(ID)).rejects.toMatchObject({ name: 'ParcelLinkError' });
+    expect(own).not.toHaveBeenCalled();
   });
 
   it('asks only at a parcel’s address', () => {

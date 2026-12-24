@@ -541,7 +541,7 @@ export function ParcelPage({ linkId, entrance, state, view, onHome }: {
   >
     <div ref={columns} className="peekp-columns" data-beside={beside || undefined}>
       <div className="peekp-column">
-        {followed && <AlreadyFollowed name={followed.label || t('common.parcel')} onOpen={() => { trackAction('parcel-link-open-existing'); openDeliveries?.(followed.id); }} />}
+        {followed && <AlreadyFollowed name={followed.label || t('common.parcel')} onOpen={() => openDeliveries?.(followed.id)} />}
         {sample ? <SampleNote landingPath={landingPath} onLanding={toLanding} /> : !owner && !present && <SharedWithYou visitor={!signedIn} until={worksUntil} />}
         <LinkCard parcel={parcel} stage={stage} written={writtenStep?.stage} carrier={carrierKnown ? displayed : null} delivery={delivering}
           headline={headline} name={name} shop={shop} detail={detail} detailMark={doubt.mark} detailMuted={!!passedDay} notes={notes} flag={outageFlag ? null : flag} outage={outageFlag} figure={figure} number={number} settled={entrance === 'reveal' && !checking}

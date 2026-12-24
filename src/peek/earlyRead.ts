@@ -27,11 +27,22 @@ export const EARLY_READ_BOOTSTRAP = isDemoBuild ? '' : `try{const m=/^\\/p\\/([2
 /** The app's script that runs before the first paint, as a fixed text the page's security policy names by its hash (proxy.ts). */
 export const PREPAINT_BOOTSTRAP = `${ENTRY_HINT_BOOTSTRAP}${EARLY_READ_BOOTSTRAP}`;
 
-/** The answer to the read started for this link, once; null when there was none, or it got no answer: the page asks itself. */
+/**
+ * The answer to the read started for this link, once; null when there was none, or the connection failed: the page asks
+ * itself. One that waited its whole time without an answer fails, as the page's own would.
+ */
 export async function takeEarlyRead(id: string): Promise<Response | null> {
   const early = typeof window === 'undefined' ? undefined : window.peekEarlyRead;
   if (!early) return null;
   delete window.peekEarlyRead;
   if (early.id !== id || Date.now() - early.startedAt > EARLY_READ_FRESH_MS) return null;
-  return early.response.catch(() => null);
+  return early.response.catch((reason: unknown) => {
+    if (reason instanceof DOMException && reason.name === 'TimeoutError') throw reason;
+    return null;
+  });
+}
+
+/** The page's first read is another one: what was started is for no later read, which would show it over a newer answer. */
+export function dropEarlyRead(): void {
+  delete window.peekEarlyRead;
 }

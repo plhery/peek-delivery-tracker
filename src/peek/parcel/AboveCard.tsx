@@ -1,5 +1,6 @@
 import { Icon } from '../../components/Icon';
 import { useI18n } from '../../i18n';
+import { trackAction } from '../../lib/analytics';
 import { Glyph } from './glyphs';
 
 /** The parcel is in the reader's deliveries already. */
@@ -10,7 +11,7 @@ export function AlreadyFollowed({ name, onOpen }: { name: string; onOpen: () => 
     <div>
       <strong>{t('link.already.title')}</strong>
       <p>{t('link.already.body', { name })}</p>
-      <button type="button" className="peekp-textlink" onClick={onOpen}>{t('link.open')}<Icon name="chevron" /></button>
+      <button type="button" className="peekp-textlink" onClick={() => { trackAction('parcel-link-open-existing'); onOpen(); }}>{t('link.open')}<Icon name="chevron" /></button>
     </div>
   </div>;
 }

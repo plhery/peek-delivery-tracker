@@ -57,6 +57,7 @@ function Page({ linkId, entrance = 'direct', initial }: {
   const state = useParcelLink(linkId, initial);
   const whole = parcelCode.useCode(false);
   const [linkless, setLinkless] = useState(false);
+  const [entered, setEntered] = useState(false);
   const linked = useCarrierPages(state.view ? linkedCarriers(state.view.parcel) : [], useCallback(() => setLinkless(true), []));
   const signedIn = session.account === 'signed-in';
   const sample = linkId === SAMPLE_LINK_ID;
@@ -82,6 +83,10 @@ function Page({ linkId, entrance = 'direct', initial }: {
     </div>
   </Shell>;
   if (!state.view) return waiting;
-  return whole && (linked || linkless) ? <whole.ParcelPage linkId={linkId} entrance={entrance} state={state} view={state.view} onHome={home} />
+  // Once the whole page is here it stays, with what the reader has open on it. A carrier that only comes later may have
+  // its links a moment after its name.
+  const enter = whole && (linked || linkless || entered);
+  if (enter && !entered) setEntered(true);
+  return enter ? <whole.ParcelPage linkId={linkId} entrance={entrance} state={state} view={state.view} onHome={home} />
     : <EarlyParcel linkId={linkId} state={state} view={state.view} onHome={home} waiting={waiting} />;
 }

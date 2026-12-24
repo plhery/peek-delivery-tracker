@@ -47,7 +47,7 @@ import {
   type ParcelShare,
   type ParcelShareClient,
 } from './linkModel';
-import { takeEarlyRead } from './earlyRead';
+import { dropEarlyRead, takeEarlyRead } from './earlyRead';
 import { SAMPLE_LINK_ID } from './sample';
 import { canVerifyLookup, forgetLookupProof, getLookupProof, lookupProof, LookupVerificationError } from './lookup/verification';
 
@@ -239,7 +239,11 @@ export function createApiLinks(request: typeof fetch = (input, init) => fetch(in
       // The owner's refresh asks for a check before one is due; the server decides whether it may.
       const query = hidden ? '?hidden=true' : advance && keyHeader(key) ? '?refresh=true' : '';
       // The page may have asked before its code was here; its owner's own requests say more.
-      const early = query || keyHeader(key) ? null : await takeEarlyRead(id);
+      let early: Response | null = null;
+      if (query || keyHeader(key)) dropEarlyRead();
+      else {
+        try { early = await takeEarlyRead(id); } catch (error) { throw noAnswer(error); }
+      }
       signal?.throwIfAborted();
       const response = early ?? await send(`/api/public/parcels/${id}${query}`, { headers: keyHeader(key) }, signal);
       if (response.status === 410 && !tellStopped) return 'unavailable';

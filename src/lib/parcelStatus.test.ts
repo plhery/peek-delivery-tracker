@@ -2,6 +2,8 @@ import en from '../../shared/locales/en.json';
 import frMessages from '../../shared/locales/fr.json';
 import { describe, expect, it } from 'vitest';
 import type { ParcelWithEvents, SyncStatus } from '../types';
+// The catalog names every carrier, as on any screen (carrierAnswers.ts).
+import './carriers';
 import { attentionLabel, parcelDeliveryEstimate, localizedParcelCompletionDate, parcelDisplayStatus, parcelDisplayStatusKey, parcelPassedEstimate, parcelRoundOver, parcelStatusLabel, roundOverDay, unfoundForAWeek, writtenAheadOnly } from './parcelStatus';
 import { parcelAttention } from './parcelPriority';
 import { translateMessage } from './messages';

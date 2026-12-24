@@ -6,6 +6,7 @@ import { useI18n } from '../../i18n';
 import { formatJourneyDuration } from '../../lib/passport';
 import { isFinal, lookStage } from '../../lib/stages';
 import type { ParcelWithEvents, Stage } from '../../types';
+import { MapFrame } from './MapFrame';
 
 const INSETS = {
   card: { top: 48, right: 18, bottom: 56, left: 18 },
@@ -45,16 +46,13 @@ export function RouteMap({ route, parcel, stage, shape, pip, covered, room = 0, 
   const mood = pip ? pipMood(lookStage(parcel) ?? undefined) : null;
   const duration = finished ? journeyDuration(parcel, languageTag) : null;
   const insets = { ...INSETS[shape], top: INSETS[shape].top + room };
-  return <div className={`peekp-map peekp-map--${shape}`} data-card-picture={shape === 'card' ? '' : undefined}>
-    <div className="peekp-map__drawing" aria-hidden="true">
-      {route && <WorldMap route={route} mode={defaultMode(route, current)} time={time} look="tint" labels="ends" context={false}
-        live={!finished} peek pip={mood && { mood, ceiling: INSETS[shape].top }} languageTag={languageTag} insets={insets} covered={covered} className="peekp-map__canvas" />}
-    </div>
-    <button type="button" className="peekp-map__open" disabled={!route} onClick={onOpen} aria-label={t('map.open')} />
+  return <MapFrame shape={shape} onOpen={route ? onOpen : undefined} drawing={route
+      && <WorldMap route={route} mode={defaultMode(route, current)} time={time} look="tint" labels="ends" context={false}
+        live={!finished} peek pip={mood && { mood, ceiling: INSETS[shape].top }} languageTag={languageTag} insets={insets} covered={covered} className="peekp-map__canvas" />}>
     {shape === 'tile' && route && route.stops.length > 0 && <p className="peekp-map__facts">
       {route.km >= 1 && <span>{finished ? formatKm(route.km, languageTag, distanceUnit) : t('map.soFar', { distance: formatKm(route.km, languageTag, distanceUnit) })}</span>}
       {route.countries.length > 1 && <span>{t('map.countries.many', { count: route.countries.length })}</span>}
       {duration && <span>{duration}</span>}
     </p>}
-  </div>;
+  </MapFrame>;
 }

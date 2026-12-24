@@ -1,5 +1,6 @@
 import { act, cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import { carrierPages } from 'universal-parcel-scraper/pages';
+import '../test/parcelCode';
 import { renderOnPeek } from '../test/site';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
@@ -14,7 +15,7 @@ import { CHATGPT_VISIT_STORAGE_KEY, forgetSentCode, noteSentCode } from '../lib/
 import { localizedCalendarDate } from '../lib/format';
 import { ACCOUNT_INVITATION_STORAGE_KEY } from './accountInvitation';
 import { ParcelLinkError, type ParcelLinkView } from './links';
-import { ParcelPage } from './ParcelPage';
+import { ParcelEntry as ParcelPage } from './ParcelEntry';
 import { NoticeToast } from './parcel/Toast';
 import { clearPendingKeep, onKeepOutcome, PENDING_KEEP_STORAGE_KEY, pendingKeep, rememberPendingKeep, announceKeepOutcome, type KeepOutcome } from './pending';
 import { resetShopShown } from '../lib/shopShown';

@@ -2,7 +2,7 @@ import { isoDay, localizedCalendarDate, scanDate } from './format';
 import { estimateDay, localizedDatePhrase, localizedDeliveryDate, numberToCheck, stageLabel, type MessageKey, type Translate } from './messages';
 import type { CarrierId, ParcelWithEvents, PlannedEvent } from '../types';
 import { currentEvent, latestUpdate, returnInProgress, stageMeta, wasSentBack } from './stages';
-import { activeTrackingCarrierId, carrierInfo, tracksAutomatically } from './carriers';
+import { activeTrackingCarrierId, carrierInfo, tracksAutomatically } from './carrierAnswers';
 import type { ParcelAttention } from './parcelPriority';
 
 export interface ParcelDisplayStatus {

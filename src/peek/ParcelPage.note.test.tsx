@@ -1,12 +1,13 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import '../test/parcelCode';
 import { MemoryIndexedDB } from '../test/memoryIndexedDB';
 import { LINK_ID, OWNER_KEY, testView } from '../test/parcelLinks';
 import { forgetAllLinkNotes } from './deviceNotes';
 import type { ParcelLinkView } from './links';
 import { deviceNoteFiles, resetDeviceNoteFilesForTests } from './noteFiles';
-import { ParcelPage } from './ParcelPage';
+import { ParcelEntry as ParcelPage } from './ParcelEntry';
 import { forgetAllRecents, recentFor, rememberParcel } from './recents';
 
 const mocks = vi.hoisted(() => ({ read: vi.fn() }));

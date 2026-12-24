@@ -42,10 +42,10 @@ vi.mock('./store/ParcelsContext', () => ({
   useParcels: () => ({ parcels: [], loading: false, retryLoad: mocks.retryLoad }),
 }));
 // The page itself has its own tests; here it shows what the app hands it.
-vi.mock('./peek/ParcelPage', async () => {
+vi.mock('./peek/ParcelEntry', async () => {
   const { usePeekSession } = await import('./peek/session');
   return {
-    ParcelPage: ({ linkId }: { linkId: string }) => {
+    ParcelEntry: ({ linkId }: { linkId: string }) => {
       const session = usePeekSession();
       return <div>
         <p>Parcel page {linkId} for {session.account}{session.deliveries ? ` with ${session.deliveries.length} deliveries` : ''}</p>

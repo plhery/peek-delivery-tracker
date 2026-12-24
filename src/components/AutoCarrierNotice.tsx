@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useI18n } from '../i18n';
-import { carrierInfo } from '../lib/carriers';
+import { carrierInfo } from '../lib/carrierAnswers';
 import type { Parcel } from '../types';
 
 export function AutoCarrierNotice({ parcel, className }: { parcel: Parcel; className?: string }) {

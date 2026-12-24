@@ -1,6 +1,6 @@
 import type { SVGProps } from 'react';
 import { carrierBrand } from '../lib/carrierBrand';
-import type { CarrierInfo } from '../lib/carriers';
+import type { CardCarrier } from '../lib/carrierAnswers';
 import { TruckArt } from './CarrierMark';
 import { PARCEL, ParcelArt } from './Pip';
 
@@ -68,7 +68,7 @@ const LABEL = { width: 74, height: 48, margin: 6, nameStart: 23, nameSize: 7, nu
  * colour, a barcode and the tracking number. The label's paper is light in
  * either appearance, so the name takes the brand's light-mode colour.
  */
-function ParcelLabel({ carrier, number }: { carrier: CarrierInfo; number?: string | null }) {
+function ParcelLabel({ carrier, number }: { carrier: CardCarrier; number?: string | null }) {
   const { family, name, decal, style } = carrierBrand(carrier);
   const nameRoom = LABEL.width - LABEL.nameStart - 4;
   const numberRoom = LABEL.width - 2 * LABEL.margin;
@@ -93,7 +93,7 @@ function ParcelLabel({ carrier, number }: { carrier: CarrierInfo; number?: strin
  */
 export function ParcelIllustration({ label, ...props }: {
   className?: string;
-  label?: { carrier: CarrierInfo; number?: string | null };
+  label?: { carrier: CardCarrier; number?: string | null };
   ribbon?: boolean;
 }) {
   return <ParcelArt {...props} label={label && <ParcelLabel {...label} />} />;

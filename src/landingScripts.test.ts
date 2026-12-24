@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { expect, it } from 'vitest';
 
@@ -6,6 +6,8 @@ const ROOT = join(__dirname, '..');
 const LANDING = ['app/layout.tsx', 'src/server/LandingPage.tsx'];
 /** The guides' and the carriers' own pages, which the server draws. */
 const READING_PAGES = ['app/layout.tsx', 'src/server/guidePages.tsx', 'src/server/carrierPages.tsx'];
+/** A parcel's own address. */
+const PARCEL_PAGE = ['app/layout.tsx', 'app/p/[id]/page.tsx'];
 const STATIC_IMPORT = /^\s*(?:import|export)\s+(?!type\b)(?:[^'";]*?\s+from\s+)?['"]([^'"]+)['"]/gm;
 const USE_CLIENT = /^\s*(?:\/\*[\s\S]*?\*\/\s*|\/\/[^\n]*\n\s*)*['"]use client['"]/;
 /** The one file of the scraper that is not its catalog: the scans' wording. */
@@ -24,15 +26,16 @@ function resolve(from: string, specifier: string): string | null {
 /**
  * Every way a page's first scripts reach what `reaches` picks out: the modules the browser runs at the start, from
  * the first one marked for the client, followed through their static imports. A fetched one (`import()`) comes later.
+ * With `inBrowser` false, those the server runs too.
  */
-function startupPaths(entries: readonly string[], reaches: (specifier: string, file: string | null) => boolean): string[] {
+function startupPaths(entries: readonly string[], reaches: (specifier: string, file: string | null) => boolean, inBrowser = true): string[] {
   const reached: string[] = [];
   const seen = new Set<string>();
   const queue = entries.map((entry) => ({ file: join(ROOT, entry), client: false, path: [entry] }));
   for (let next = queue.shift(); next; next = queue.shift()) {
     const { file, path } = next;
     const text = readFileSync(file, 'utf8');
-    const client = next.client || USE_CLIENT.test(text);
+    const client = next.client || !inBrowser || USE_CLIENT.test(text);
     if (seen.has(`${client}:${file}`)) continue;
     seen.add(`${client}:${file}`);
     for (const [, specifier] of text.matchAll(STATIC_IMPORT)) {
@@ -56,3 +59,27 @@ it('starts a guide and a carrier\'s page without the catalog and the list of eve
   expect(startupPaths(READING_PAGES, (specifier, file) => file === join(ROOT, 'src/generated/carriers.ts') || file === join(ROOT, 'src/generated/guides.ts')
     || (specifier.startsWith('universal-parcel-scraper') && specifier !== NOT_THE_CATALOG))).toEqual([]);
 });
+
+it('starts a parcel\'s page with its card alone: the catalog, and all that stands around the card, come after it', () => {
+  const later = ['src/lib/carriers.ts', 'src/peek/ParcelScreens.ts', 'src/peek/ParcelPage.tsx', 'src/components/ParcelMap.tsx'].map((file) => join(ROOT, file));
+  expect(startupPaths(PARCEL_PAGE, (specifier, file) => (!!file && later.includes(file))
+    || (specifier.startsWith('universal-parcel-scraper') && specifier !== NOT_THE_CATALOG))).toEqual([]);
+});
+
+/** The source files a folder holds, its tests aside. */
+function sources(folder: string): string[] {
+  return readdirSync(join(ROOT, folder), { recursive: true, encoding: 'utf8' })
+    .filter((file) => /\.tsx?$/.test(file) && !/\.test\.|^test\//.test(file)).map((file) => join(folder, file));
+}
+
+it('has the catalog answer every question about a carrier (carrierAnswers.ts) but those a parcel\'s page starts with', () => {
+  const app = [...sources('app'), 'instrumentation.ts'];
+  // Code fetched on its own may run where its importer is, so it brings the catalog too.
+  const fetched = [...app, ...sources('src')].flatMap((file) => [...readFileSync(join(ROOT, file), 'utf8').matchAll(/(?<!typeof )\bimport\(\s*['"]([^'"]+)['"]\s*\)/g)]
+    .map(([, specifier]) => resolve(join(ROOT, file), specifier!)).filter((module) => module && /\.tsx?$/.test(module)).map((module) => relative(ROOT, module!)));
+  const loads = (entry: string, module: string, inBrowser: boolean) => entry === module || startupPaths([entry], (_, file) => file === join(ROOT, module), inBrowser).length > 0;
+  const without = (inBrowser: boolean) => [...new Set([...app, ...fetched])]
+    .filter((entry) => loads(entry, 'src/lib/carrierAnswers.ts', inBrowser) && !loads(entry, 'src/lib/carriers.ts', inBrowser)).sort();
+  expect(without(false)).toEqual([]);
+  expect(without(true)).toEqual(['app/p/[id]/page.tsx', 'app/sample/page.tsx']);
+}, 60_000);

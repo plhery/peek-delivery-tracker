@@ -52,3 +52,8 @@ export function withoutGeneratedScans<T extends Scan>(events: readonly T[]): rea
   const generated = new Set(generatedScans(events));
   return generated.size ? events.filter((event) => !generated.has(event)) : events;
 }
+
+/** Whether a scan the carrier made names a place: the parcel's card then has a map. */
+export function hasPlace<T extends Scan & { place?: unknown }>(events: readonly T[]): boolean {
+  return withoutGeneratedScans(events).some((event) => event.place);
+}

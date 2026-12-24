@@ -149,7 +149,7 @@ while it still answers 404. Before installing it, it checks npm's build provenan
 release not built by the scraper's `release.yml` on its `main` branch, such as one published
 by hand with a stolen npm token, stops the adoption. It then pins the release, checks the database gate and optional
 peers, regenerates the contract, the iPhone resources, the carrier pages' links (which carry
-each carrier's brand colour) and the landing's own few carriers (`npm run guides`), and runs the app's typecheck and unit
+each carrier's brand colour), the landing's own few carriers and those a parcel's page starts with (`npm run guides`), and runs the app's typecheck and unit
 tests and the Android core's tests with them: the Android core builds with the same catalog,
 and a carrier it cannot read would leave the Android app. A second job, which runs nothing
 of the release, pushes the result to `main` as one commit. CI validates that final commit

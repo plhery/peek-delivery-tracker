@@ -1,12 +1,13 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import '../test/parcelCode';
 import { restoreAlertBrowser, stubAlertBrowser } from '../test/alertBrowser';
 import { LINK_ID, OWNER_KEY, testView } from '../test/parcelLinks';
 import type { ParcelWithEvents, Stage, TrackingEvent } from '../types';
 import { forgetAllLinkNotes, linkNote, noteLink } from './deviceNotes';
 import { ParcelLinkError, type ParcelLinkView } from './links';
-import { ParcelPage } from './ParcelPage';
+import { ParcelEntry as ParcelPage } from './ParcelEntry';
 import { NoticeToast } from './parcel/Toast';
 import { forgetAllRecents, recentFor, rememberParcel } from './recents';
 import { PeekSessionProvider, type PeekSession } from './session';

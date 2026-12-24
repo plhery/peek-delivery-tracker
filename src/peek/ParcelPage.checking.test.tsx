@@ -1,12 +1,13 @@
 import { act, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import '../test/parcelCode';
 import { CHECK_GIVE_UP_MS, CHECK_MIN_SHOWN_MS, CHECK_QUEUED_MS, CHECK_SLOW_AFTER_MS, resetParcelChecks } from '../lib/parcelCheck';
 import { LINK_ID, testView } from '../test/parcelLinks';
 import { servingGuides } from '../test/guidePages';
 import { renderOnPeek } from '../test/site';
 import type { ParcelWithEvents } from '../types';
 import type { ParcelLinkView } from './links';
-import { ParcelPage } from './ParcelPage';
+import { ParcelEntry as ParcelPage } from './ParcelEntry';
 import { forgetAllRecents, recentFor } from './recents';
 
 const tracked = vi.hoisted(() => vi.fn());

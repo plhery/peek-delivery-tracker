@@ -1,49 +1,46 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactElement, type ReactNode } from 'react';
+import { useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { CarrierQuestion } from '../components/CarrierQuestion';
 import { EstimatesNote } from '../components/EstimatesNote';
 import { AndroidTestRow } from '../components/AndroidTest';
 import { ShopStoppedNotice } from '../components/ShopStoppedNotice';
-import { Icon, ParcelIllustration } from '../components/Icon';
+import { Icon } from '../components/Icon';
 import { ToastRegion } from '../components/ToastRegion';
 import { GuestSettings } from '../components/GuestSettings';
 import { ParcelMapSheet, useParcelRoute } from '../components/ParcelMap';
 import type { Rect } from '../components/map/WorldMap';
 import type { CarrierId } from '../types';
 // The journal and the pickup card keep their styles with the deliveries' detail.
-import { PeekLockup } from '../components/PeekMark';
 import { PeekAiCard, useParcelPeekAi, usePeekAiDoubt } from '../components/PeekAi';
 import { PickupPointCard } from '../components/PickupPointCard';
 import { stampOrigin } from '../components/ParcelStamp';
 import { TrackingJournal } from '../components/TrackingJournal';
-import { localizedDeliveryWindow, localizedScanWording, stageLabel, trackingFailureMessage, useI18n, type MessageKey } from '../i18n';
-import { trackAction, trackScreen } from '../lib/analytics';
+import { localizedDeliveryWindow, localizedScanWording, stageLabel, useI18n, type MessageKey } from '../i18n';
+import { trackAction } from '../lib/analytics';
 import { useFirstResult, useParcelCheck, useSweepInStep } from '../lib/parcelCheck';
 import { useCollectByShown } from '../lib/collectByShown';
 import { useRefusalShown, useReturningShown } from '../lib/returningShown';
 import { useRoundOverShown } from '../lib/roundOverShown';
 import { useWrittenAheadShown } from '../lib/writtenAheadShown';
 import { carrierBrand } from '../lib/carrierBrand';
-import { carrierTrouble, carrierTroubleWords, linksBesideTrouble } from '../lib/carrierTrouble';
-import { activeTrackingCarrierId, addressForm, carrierInfo, carrierRequirements, deliveringCarrierId, deliveryLineKey, displayedCarrierId, formatTrackingNumber, normalizeTrackingNumber, scheduledDelivery, tracksAutomatically, writtenDelivery } from '../lib/carriers';
+import { linksBesideTrouble } from '../lib/carrierTrouble';
+import { activeTrackingCarrierId, addressForm, carrierInfo, carrierRequirements, normalizeTrackingNumber, tracksAutomatically } from '../lib/carriers';
 import { writeCarrierHandoff } from '../lib/carrierHandoff';
 import { LANDING_PATH } from '../lib/experience';
-import { numberToCheck, REFUSED_NUMBER, stoppedWaiting } from '../lib/messages';
+import { REFUSED_NUMBER, stoppedWaiting } from '../lib/messages';
 import { useShowPeekAi } from '../lib/peekAi';
-import { localizedCalendarDate } from '../lib/format';
 import { markableStage } from '../lib/markedDelivery';
 import { captureCardOrigin } from '../lib/cardTransition';
 import { useCardDialog } from '../lib/cardDialog';
 import { settleCarrierPick } from '../lib/carrierAsk';
 import { sentCodeSheet } from '../lib/codeFirst';
-import { focusClickedButton } from '../lib/modal';
-import { parcelCollectBy, parcelDeliveryEstimate, parcelHasCarrierUpdate, parcelIsUnannounced, parcelPassedEstimate, parcelRoundOver, unfoundForAWeek, writtenAheadLine, writtenAheadOnly, writtenAheadPlanLine, writtenAheadStep } from '../lib/parcelStatus';
+import { parcelCollectBy, parcelDeliveryEstimate, unfoundForAWeek } from '../lib/parcelStatus';
 import { pickupPoint } from '../lib/pickupPoint';
-import { awaitingHandover, currentEvent, heldReturn, isFinal, linkAlertsOver, returnInProgress, sortEventsDesc, wasSentBack } from '../lib/stages';
-import { useTabTitle } from '../lib/tabTitle';
+import { awaitingHandover, linkAlertsOver, sortEventsDesc, wasSentBack } from '../lib/stages';
 import { deviceAlert } from './alerts';
 import { linkNote, noteLink, useLinkNote } from './deviceNotes';
-import { changeParcelCarrier, collapseGiftRows, isWrappedGift, maskedNumber, ParcelLinkError, parcelLinkErrorKey, sendLinkFeedback, type ParcelLinkView } from './links';
+import { changeParcelCarrier, collapseGiftRows, ParcelLinkError, parcelLinkErrorKey, sendLinkFeedback, type ParcelLinkView } from './links';
+import { AlreadyFollowed, SharedWithYou } from './parcel/AboveCard';
 import { Actions, type PingAction } from './parcel/Actions';
 import { AlertsSheet } from './parcel/AlertsSheet';
 import { deliveryCalendar, deliverySlot, downloadCalendar } from './parcel/calendar';
@@ -56,10 +53,12 @@ import { linkFeedbackNotes } from './parcel/feedbackNotes';
 import { ForgetDialog, ForgetFooter, forgetParcel, removeFrozenParcel, removeSharedParcel } from './parcel/Forget';
 import { GiftNote, GiftSurprise } from './parcel/Gift';
 import { Glyph } from './parcel/glyphs';
-import { MaintenanceStrip, maintenanceText } from '../components/MaintenanceStrip';
+import { MaintenanceStrip } from '../components/MaintenanceStrip';
 import { useNow, useOffline, useWideLayout } from './parcel/hooks';
-import { AccountRow, AddToDeliveries, AlreadyFollowed, KeepSheet, PassportTeaser, SharedWithYou } from './parcel/Keep';
+import { Leave, Shell } from './parcel/Frame';
+import { AccountRow, AddToDeliveries, KeepSheet, PassportTeaser } from './parcel/Keep';
 import { OtherParcels } from './parcel/OtherParcels';
+import { cardCheck, cardNotes, parcelCard } from './parcel/parcelCard';
 import { PhoneDigitsSuggested, PostcodeAsked, PostcodeSheet, postcodeRequest } from './parcel/Postcode';
 import { RouteMap } from './parcel/RouteMap';
 import { SampleInvitation, SampleNote } from './parcel/Sample';
@@ -67,18 +66,9 @@ import { copyText, shareParcelLink } from './parcel/share';
 import { LinkShareSheet } from './parcel/ShareSheet';
 import {
   capitalized,
-  forgetDate,
-  giftArrival,
-  giftDelivered,
-  journeyEndedBefore,
   momentLabel,
-  parcelDetail,
-  parcelFlag,
   parcelFreshness,
-  parcelHeadline,
-  parcelStage,
   parcelTabTitle,
-  previousEstimateLine,
 } from './parcel/summary';
 import { announceNotice, Toast } from './parcel/Toast';
 import { announceKeepOutcome, onKeepOutcome, usePendingKeep, type KeepOutcome } from './pending';
@@ -86,11 +76,11 @@ import { archiveRecent, markRecentDelivered, recentFor, renameParcel } from './r
 import { deviceNoteFilesOf, useAllDeviceNoteFiles } from './noteFiles';
 import { GuestNote } from './parcel/GuestNote';
 import { nonTrackingNote, unansweredShape } from './lookup/reading';
-import { closeParcelLink, forgetParcelLinkOpener, leaveParcelLink, openLanding, parcelLinkOpener, parcelLinkURL, PIP_TRANSITION_NAME } from './route';
+import { closeParcelLink, forgetParcelLinkOpener, openLanding, parcelLinkOpener, parcelLinkURL } from './route';
 import { SAMPLE_LINK_ID } from './sample';
 import { usePeekSession } from './session';
 import { useSite } from '../SiteContext';
-import { useParcelLink, type ParcelLinkState } from './useParcelLink';
+import { type ParcelLinkState } from './useParcelLink';
 
 /** How long a word at the edge of the screen stays. */
 const TOAST_MS = 4_000;
@@ -98,15 +88,12 @@ const OWN_LINK_AFTER_MS = 1_400;
 const OWN_LINK_MS = 10_000;
 const NEWS_MS = 7_000;
 
-/** The way back to the front door: closing, for a page that lies over it. */
-const Leave = createContext<() => void>(leaveParcelLink);
-
 /**
  * A page opened from the front door lies over it, as a parcel's page lies over
  * the deliveries: it grows out of the card it was opened with, or of Pip for
  * his sample, closes back into it, and can be pulled down from its top.
  */
-function OverDoor({ linkId, children }: { linkId: string; children: ReactNode }) {
+export function OverDoor({ linkId, children }: { linkId: string; children: ReactNode }) {
   const { t } = useI18n();
   // Measured once, where the card stands as the page opens.
   const [origin] = useState(() => captureCardOrigin(parcelLinkOpener(linkId) ?? undefined));
@@ -126,103 +113,6 @@ function OverDoor({ linkId, children }: { linkId: string; children: ReactNode })
   </div>, document.body);
 }
 
-/**
- * One parcel at its own address, for anyone with the link. `entrance="reveal"`
- * is the hand-over from the front door, with the lookup's answer as `initial`;
- * a link opened directly loads on its own. The sample parcel is shown the same
- * way, as its owner would see it: it says that it is a sample, and leads to a
- * parcel of one's own instead of being kept or forgotten. `over` says the
- * front door is still there underneath.
- */
-export function ParcelPage({ over = false, ...page }: {
-  linkId: string;
-  entrance?: 'reveal' | 'direct';
-  initial?: ParcelLinkView;
-  over?: boolean;
-}) {
-  return over ? <OverDoor linkId={page.linkId}><Page {...page} /></OverDoor> : <Page {...page} />;
-}
-
-function Page({ linkId, entrance = 'direct', initial }: {
-  linkId: string;
-  entrance?: 'reveal' | 'direct';
-  initial?: ParcelLinkView;
-}) {
-  const { t, languageTag, use24HourTime } = useI18n();
-  const session = usePeekSession();
-  const state = useParcelLink(linkId, initial);
-  const signedIn = session.account === 'signed-in';
-  const sample = linkId === SAMPLE_LINK_ID;
-  useEffect(() => { trackScreen('parcel-link', sample ? 'demo' : signedIn ? 'account' : 'anonymous'); }, [sample, signedIn]);
-
-  // Someone signed in goes back to their deliveries; a visitor to the front door.
-  const openDeliveries = session.openDeliveries;
-  const leave = useContext(Leave);
-  const home = useCallback(() => { if (openDeliveries) openDeliveries(); else leave(); }, [openDeliveries, leave]);
-
-  if (state.status === 'unavailable') return <Gone onHome={home} />;
-  if (state.status === 'stopped') return <Gone stopped onHome={home} />;
-  if (!state.view) {
-    return <Shell onHome={home} title={`${t('status.syncing')} · ${t('app.title')}`} entrance={entrance}>
-      <div className="peekp-waiting">
-        <div className="peekp-pip peekp-pip--hero" style={{ viewTransitionName: PIP_TRANSITION_NAME }}><ParcelIllustration /></div>
-        {/* The server down for maintenance: the page asks again by itself. */}
-        {state.trouble?.down ? <p role="status">{maintenanceText(state.trouble.down, null, 'parcel', { t, languageTag, use24HourTime })}</p>
-          : state.trouble ? <>
-            <p role="alert">{t(parcelLinkErrorKey(state.trouble))}</p>
-            <button type="button" className="button button--secondary" disabled={state.refreshing} onClick={() => void state.refresh()}>{t('app.tryAgain')}</button>
-          </> : <p role="status">{t('status.syncing')}</p>}
-      </div>
-    </Shell>;
-  }
-  return <Parcel linkId={linkId} entrance={entrance} state={state} view={state.view} onHome={home} />;
-}
-
-/** The page's frame: the name that leads home, the page's own controls, and the tab's title. */
-function Shell({ title, onHome, controls, banner, brand, entrance, live, news, children }: {
-  title: string;
-  onHome: () => void;
-  controls?: ReactNode;
-  banner?: ReactNode;
-  brand?: CSSProperties;
-  entrance: 'reveal' | 'direct';
-  live?: boolean;
-  news?: boolean;
-  children: ReactNode;
-}) {
-  const { t } = useI18n();
-  // When the page closes the tab is the app's: the title the page was loaded with was the parcel's.
-  useTabTitle(title, `${t('app.title')} — ${t('app.tagline')}`);
-  // A sheet hands the focus back to the button that opened it, in Safari too.
-  return <div className="peekp" style={brand} onClickCapture={focusClickedButton}>
-    {banner}
-    <header className="peekp-header">
-      <button type="button" className="peekp-home" aria-label={t('app.title')} onClick={onHome}><PeekLockup /></button>
-      {controls && <div className="peekp-header__controls">{controls}</div>}
-    </header>
-    <main className="peekp-main" data-entrance={entrance} data-live={live || undefined} data-news={news || undefined}>{children}</main>
-  </div>;
-}
-
-/**
- * A link that leads nowhere. Forgotten, expired and never made all look the
- * same; a link whose owner `stopped` sharing it says so, and that the parcel
- * can be followed again by its number.
- */
-function Gone({ stopped = false, onHome }: { stopped?: boolean; onHome: () => void }) {
-  const { t } = useI18n();
-  const title = t(stopped ? 'share.stopped.title' : 'link.gone.title');
-  return <Shell onHome={onHome} title={`${title} · ${t('app.title')}`} entrance="direct">
-    <div className="peekp-gone" data-reason={stopped ? 'stopped' : 'gone'}>
-      <div className="peekp-gone__pip" aria-hidden="true"><ParcelIllustration /></div>
-      <h1>{title}</h1>
-      <p>{t(stopped ? 'share.stopped.body' : 'link.gone.body')}</p>
-      <button type="button" className="button button--primary" onClick={onHome}>{t('peek.title')}</button>
-      {!stopped && <p className="peekp-gone__same">{t('link.gone.same')}</p>}
-    </div>
-  </Shell>;
-}
-
 type Word = { kind: 'own-link' | 'copied' | 'copy-failed' | 'calendar' | 'calendar-failed' | 'remove-failed' };
 
 /** Hands the front door the number a parcel's note suggests, to look it up asking its carrier first. */
@@ -231,7 +121,11 @@ function handSuggestion(number: string, carrier: CarrierId): void {
   writeCarrierHandoff(number, Date.now(), { carrier });
 }
 
-function Parcel({ linkId, entrance, state, view, onHome }: {
+/**
+ * The whole page of a parcel, for `ParcelEntry`, which reads the link and draws the card until this code is here. What
+ * the card shows is worked out in parcelCard.ts, for both.
+ */
+export function ParcelPage({ linkId, entrance, state, view, onHome }: {
   linkId: string;
   entrance: 'reveal' | 'direct';
   state: ParcelLinkState;
@@ -243,7 +137,7 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
   const site = useSite();
   const leave = useContext(Leave);
   const { trouble, checking, catchingUp, live, refreshing, seenAt, news, unseen, previousEstimate, refresh, dismissNews, adopt, frozen } = state;
-  const { parcel, numberHint, link } = view;
+  const { parcel, link } = view;
   // Checked with its carrier as the link opened: the headline and date shimmer, the history holds a place for the news,
   // and the card says so from 10 s and when the carrier didn't answer, as an account's parcel page does (parcelCheck.ts).
   const rechecking = useParcelCheck(parcel);
@@ -256,85 +150,36 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
   const wide = useWideLayout();
   const wording = { t, languageTag, locale, now, use24HourTime };
 
-  const stage = parcelStage(parcel);
-  const delivered = stage === 'delivered';
-  const owner = link.role === 'owner';
   const sample = linkId === SAMPLE_LINK_ID;
   // The sample comes with a name; another one lasts as long as the page.
   const [renamed, setRenamed] = useState<{ name: string | null } | null>(null);
-  // A gift, as its recipient sees it: wrapped while it is on its way, opened once it is delivered.
-  const wrapped = isWrappedGift(view);
-  const opened = link.gift === true && !owner && delivered;
-  const present = wrapped || opened;
-  // The recipient of a gift reads its name as what is inside, and only once it is there.
-  const name = present ? null : sample ? (renamed ? renamed.name : parcel.label || null) : state.name;
-  // The shop it came from, in a badge under the carrier: a gift's once it is delivered.
-  const shop = wrapped ? null : state.shop;
+  const card = parcelCard({
+    view, trouble, shop: state.shop, offline: useOffline(), wide,
+    name: sample ? (renamed ? renamed.name : parcel.label || null) : state.name,
+  }, wording);
+  const {
+    stage, final, delivered, owner, wrapped, opened, present, name, shop, moving, carrierKnown, placeholder, number, headline, roundOver, passedDay, detail,
+    offline, down, failing, flag, scan, outage, outageFlag, writtenOnly, writtenStep, afterwards, beside, figure, delivering, forgetOn, worksUntil,
+  } = card;
+  const displayed = carrierInfo(card.displayed.id, locale);
   useShopShown('shop-badge-page-shown', linkId, shop);
-  const displayed = carrierInfo(displayedCarrierId(parcel), locale);
-  const moving = parcelHasCarrierUpdate(parcel);
-  // No carrier has been found for the number yet: the card stays neutral.
-  const carrierKnown = parcel.carrier !== 'unknown' || moving;
-  // A placeholder number, such as 123456789, or one the chosen carrier does not issue: no carrier will answer for it, so
-  // the page asks for the right number or carrier instead.
-  const placeholder = numberToCheck(parcel.syncError);
-  const number = parcel.trackingNumber ? formatTrackingNumber(parcel.trackingNumber, parcel.carrier)
-    : numberHint ? maskedNumber(numberHint) : null;
-  const headline = wrapped ? t('share.gift.headline') : opened ? t('share.gift.here') : parcelHeadline(parcel, t, languageTag, now);
-  // The page gives a window of days whole, where cards and previews give the day it ends. An estimate whose day passed in
-  // the last week still says when the parcel was due, muted, on the page alone.
-  // A delivery round that is over names its day in the headline, and the flag says no delivery was recorded: that is
-  // enough without the estimate it passed.
-  const roundOver = !present && parcelRoundOver(parcel, now);
   useRoundOverShown(parcel.id, roundOver);
   // Until when it can be collected is the line under the headline while it waits at a pickup point (`parcelDetail`).
   useCollectByShown(parcel.id, !present && parcelCollectBy(parcel, t, languageTag, now) !== null);
   useReturningShown(parcel);
-  const passedDay = present || roundOver ? null : parcelPassedEstimate(parcel, now);
-  const detail = wrapped ? giftArrival(parcel, wording) : (opened ? giftDelivered(parcel, wording) : null)
-    ?? (passedDay ? t('parcel.wasExpected', { date: localizedCalendarDate(passedDay, languageTag) }) : parcelDetail(parcel, wording, true, true));
   // Peek AI's doubt on the carrier's date: a "?" after it on the card, and its own card under this one says how often.
   const doubt = usePeekAiDoubt(parcel.id, useParcelPeekAi(parcel), !present && !!parcelDeliveryEstimate(parcel, now));
-  const offline = useOffline() || trouble?.kind === 'offline';
-  // The server down for maintenance is not the parcel's trouble: the page keeps it as it was, and says so.
-  const down = !offline ? trouble?.down ?? null : null;
-  const failing = trouble && !offline && !down ? trouble : null;
-  // A number no carrier knows yet says so in its headline already.
-  const flag = (carrierKnown && !placeholder ? parcelFlag(parcel, now) : null) ?? (failing ? 'sync_error' : null);
   const freshness = parcelFreshness({ parcel, checking, offline, trouble: !!failing, seenAt }, wording);
-  const scan = currentEvent(parcel.events, parcel.returnHeld);
-  // The carrier's own site down for every parcel it tracks, or its refusing every check: the page says so in place of a
-  // failed check, unless the carrier waits on the reader, and links the carrier's page for the number.
-  const outage = carrierKnown && !placeholder && !present && stage !== 'delivered' && stage !== 'returned' ? carrierTrouble(parcel) : undefined;
   // The carrier's own page would tell a gift's recipient where it comes from.
   const links = wrapped ? [] : linksBesideTrouble(carrierLinks(view, locale), outage);
-  const outageFlag = outage && (returnInProgress(parcel) || (!scan?.recipientAction && stage !== 'failed_attempt' && stage !== 'exception'))
-    ? carrierTroubleWords(outage, t, locale).chip : null;
   useRefusalShown(parcel.id, outage?.refused === true);
-  // A carrier that wrote its route ahead past the scans: the card's flag names how far it goes, as no real scan, when the
-  // parcel is flagged and the carrier's site is up, a note on the card otherwise, its progress runs on dashed, and the
-  // history shows the pre-written steps open. With no such step and nothing confirmed past the order's registration,
-  // the line says the timeline is pre-written.
-  const writtenShown = carrierKnown && !placeholder && !present && !wrapped;
-  const writtenOnly = writtenShown && writtenAheadOnly(parcel);
-  const writtenStep = writtenShown ? writtenAheadStep(parcel) : null;
-  const flagSaysWritten = (writtenOnly || !!writtenStep) && !outageFlag && (flag === 'stalled' || flag === 'not_announced');
   useWrittenAheadShown(parcel.id, writtenStep ? 'step' : writtenOnly ? 'timeline' : null);
 
-  const afterwards = journeyEndedBefore(parcel, now);
-  // Later, a phone's card has no map: the page winds down.
-  const { placed, route } = useParcelRoute(parcel, languageTag, !present && (wide || !afterwards));
-  const beside = wide && placed && !present;
-  const figure = present ? 'hero' : !wide && placed ? 'map' : delivered && !afterwards ? 'hero' : beside && !afterwards ? 'none' : 'kraft';
+  const { route } = useParcelRoute(parcel, languageTag, card.mapped);
   const [mapOpen, setMapOpen] = useState(false);
   const openMap = () => { if (route) { trackAction('parcel-map-open'); setMapOpen(true); } };
 
   const activeCarrier = carrierInfo(activeTrackingCarrierId(parcel), locale);
-  // Handed from one carrier to another, or about to be, the card carries both marks and says who delivers, as a parcel's
-  // own card does. So does a gift's: its journey tells the country it comes from anyway, and the one who rings is news.
-  const deliveringId = deliveringCarrierId(parcel);
-  const delivering = carrierKnown && deliveringId ? carrierInfo(deliveringId, locale) : null;
-  const deliveryNote = delivering ? t(deliveryLineKey(parcel, stage), { carrier: delivering.name }) : null;
   // Forgetting and changing what the link shows are the owner's alone: they need the key this device holds.
   const key = owner ? recentFor(linkId)?.key ?? null : null;
   // The owner may take the number to another carrier: from the ••• menu at any time, and with a button of its own when
@@ -349,31 +194,11 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
   const chooseAnother = canChooseCarrier && (parcel.syncError === REFUSED_NUMBER || stoppedWaiting(parcel.syncError));
   const choosing = (!!shape && canChooseCarrier) || chooseAnother;
   const waitedAWeek = !carrierKnown && unfoundForAWeek(parcel, now);
-  const unknownNote = shape ? nonTrackingNote(shape, t, locale) : question?.kind === 'none' ? t('link.unknown.noFit')
-    : waitedAWeek ? t('link.unknown.week') : number ? t('link.unknown.body', { number }) : t('link.unknown.bodyNoNumber');
-  const notes = present ? (deliveryNote ? [deliveryNote] : []) : placeholder ? [trackingFailureMessage(parcel.syncError, t)] : !carrierKnown ? [unknownNote] : [
-    previousEstimateLine(previousEstimate, parcel, wording),
-    deliveryNote,
-    // A label a day old or more: the sender still has the parcel, and the carrier can tell nothing until they hand it over;
-    // unless the carrier wrote the rest of its timeline ahead, whose line in the history says the rest are predictions.
-    // A delivery its carrier writes on a schedule, or wrote in advance and its site now shows: those are estimates, and
-    // the seller or the carrier is who to ask. A return the carrier still scans on its way back stays returned, and Peek
-    // keeps following it.
-    flagSaysWritten ? null : writtenStep ? writtenAheadPlanLine(parcel, writtenStep, t, languageTag) : writtenOnly ? writtenAheadLine(parcel, t) : null,
-    // Once Peek stopped checking it on its own, the card's flag says so too.
-    !flagSaysWritten && writtenStep && parcel.checksStoppedAt ? t('detail.checksStopped') : null,
-    // On its way back, none of what a parcel on its way to its reader waits for.
-    returnInProgress(parcel) ? null
-      : writtenOnly || writtenStep ? (writtenDelivery(parcel, stage) ? <EstimatesNote key="estimates" carrier={parcel.writtenAheadBy!} askOnly /> : null)
-      : checking ? null : !wrapped && writtenDelivery(parcel, stage)
-      ? <EstimatesNote key="estimates" carrier={parcel.writtenAheadBy!} />
-      : awaitingHandover(parcel.events, now) ? (parcel.writtenAheadBy ? null : t('parcel.awaitingHandover', { carrier: displayed.name }))
-      // A carrier that gave no answer yet said nothing about the parcel: Peek only says it asks again.
-      : parcelIsUnannounced(parcel) && parcel.carrierUnanswered ? t('link.notAnswered', { carrier: displayed.name })
-      : parcelIsUnannounced(parcel) || stage === 'registered' ? t('link.notScanned', { carrier: displayed.name })
-        : scheduledDelivery(parcel, stage) ? <EstimatesNote key="estimates" carrier={displayed.id} />
-          : heldReturn(parcel, stage) ? t('parcel.returnUnderWay', { carrier: displayed.name }) : null,
-  ].filter((note): note is string | ReactElement => !!note);
+  const notes = cardNotes(view, card, {
+    checking, previousEstimate,
+    unknownNote: () => shape ? nonTrackingNote(shape, t, locale) : question?.kind === 'none' ? t('link.unknown.noFit')
+      : waitedAWeek ? t('link.unknown.week') : number ? t('link.unknown.body', { number }) : t('link.unknown.bodyNoNumber'),
+  }, wording).map((note) => typeof note === 'string' ? note : <EstimatesNote key="estimates" carrier={note.estimates} askOnly={note.askOnly} />);
 
   // The reveal's last beat: the parcel's own link, offered once the card has settled.
   const [word, setWord] = useState<Word | null>(null);
@@ -575,7 +400,6 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
     && displayed.id === parcel.carrier && carrierRequirements(parcel.carrier, parcel.trackingNumber).length > 0;
   const [addingPostcode, setAddingPostcode] = useState(false);
 
-  const final = !!stage && isFinal(stage);
   // Archive is among the page's actions once the journey is over; before then, and once they are gone, at its foot.
   const archiveInRow = !afterwards && (final || frozen);
 
@@ -615,10 +439,7 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
     onOpen: openAlerts,
   } : undefined;
   const bell = canPing && wrapped && <CardBell label={t(alert ? 'alerts.action.on' : 'alerts.action.ping')} on={!!alert} onOpen={openAlerts} />;
-  const forgetOn = forgetDate(link.forgetAt, languageTag);
   const forgetLine = forgetOn ? t('link.forget.on', { date: forgetOn }) : null;
-  // Someone the link was shared with reads above the card how long it works; the owner reads the date at the foot.
-  const worksUntil = !owner && !present && final ? forgetOn : null;
   // Nothing of the sample is stored, so there is nothing to promise to forget.
   const promise = sample || worksUntil ? null : final ? forgetLine : link.kind === 'lookup' ? t('link.forget.promise') : null;
 
@@ -724,8 +545,7 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
         {sample ? <SampleNote landingPath={landingPath} onLanding={toLanding} /> : !owner && !present && <SharedWithYou visitor={!signedIn} until={worksUntil} />}
         <LinkCard parcel={parcel} stage={stage} written={writtenStep?.stage} carrier={carrierKnown ? displayed : null} delivery={delivering}
           headline={headline} name={name} shop={shop} detail={detail} detailMark={doubt.mark} detailMuted={!!passedDay} notes={notes} flag={outageFlag ? null : flag} outage={outageFlag} figure={figure} number={number} settled={entrance === 'reveal' && !checking}
-          sweep={sweeping} check={rechecking === 'slow' ? { words: t('check.still', { carrier: displayed.name }) }
-            : rechecking === 'failed' ? { words: t('check.noAnswer', { carrier: displayed.name }), failed: true } : null}
+          sweep={sweeping} check={cardCheck(rechecking, displayed.name, t)}
           gift={wrapped ? 'wrapped' : opened ? 'opened' : link.gift ? 'own' : undefined}
           map={figure === 'map' ? (covered, room) => map('card', covered, room) : undefined}
           bell={bell} />

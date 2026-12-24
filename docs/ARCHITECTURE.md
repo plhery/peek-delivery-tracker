@@ -1605,7 +1605,15 @@ and to anyone else once the page is idle or a sign-in starts
 ([`AuthContext.tsx`](../src/auth/AuthContext.tsx)). A browser the script marked asks for
 what it will open on as its page loads, and comes alive with it: for the device's own parcels, their
 screens, what reads their numbers, the catalog and, in a build without an API, the demo's answers. An address that opens on
-such a screen (`/demo`, `/invite`, `/p/<id>`, `/sample`) brings the code along. Every page
+such a screen (`/demo`, `/invite`) brings the code along.
+A parcel's address (`/p/<id>`) starts with the first part of its page
+([`ParcelEntry.tsx`](../src/peek/ParcelEntry.tsx)): it reads the link, draws the parcel's card, and fetches
+the rest at once, which takes the card over at the same place and in the same words
+([`parcelCard.ts`](../src/peek/parcel/parcelCard.ts) works them out for both). The catalog comes with the
+rest: until then the card's carriers come from a short list of those with a page on Peek
+([`carrierAnswers.ts`](../src/lib/carrierAnswers.ts), written by `npm run guides`), and a card that needs
+more than the start holds waits for the whole page
+([`EarlyParcel.tsx`](../src/peek/parcel/EarlyParcel.tsx)). Every page
 of the app loads all the stylesheets, in one order, from [`cascade.ts`](../src/cascade.ts)
 alone: a screen that imported one as well would split them into more files on every page. A
 guide is drawn by the server alone, with the site's base styles and its own

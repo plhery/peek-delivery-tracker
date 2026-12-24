@@ -1,5 +1,6 @@
 import type { CarrierId, ParcelWithEvents } from '../types';
-import { carrierInfo, type ParcelTrackingLink } from './carriers';
+import { carrierInfo } from './carrierAnswers';
+import type { ParcelTrackingLink } from './carriers';
 import type { Translate } from './messages';
 
 /** What keeps a parcel's carrier from telling Peek anything: its own site down, or (`refused`) its refusing every check. */

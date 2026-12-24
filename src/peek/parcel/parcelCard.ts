@@ -1,0 +1,157 @@
+import { carrierInfo, displayedCarrierId, formatTrackingNumber } from '../../lib/carrierAnswers';
+import { carrierTrouble, carrierTroubleWords } from '../../lib/carrierTrouble';
+import { deliveringCarrierId, deliveryLineKey, scheduledDelivery, writtenDelivery } from '../../lib/deliveringCarrier';
+import { localizedCalendarDate } from '../../lib/format';
+import { hasPlace } from '../../lib/generatedTrack';
+import { numberToCheck, trackingFailureMessage, type Translate } from '../../lib/messages';
+import type { ParcelCheck } from '../../lib/parcelCheck';
+import {
+  parcelHasCarrierUpdate, parcelIsUnannounced, parcelPassedEstimate, parcelRoundOver, writtenAheadLine, writtenAheadOnly, writtenAheadPlanLine, writtenAheadStep,
+} from '../../lib/parcelStatus';
+import { awaitingHandover, currentEvent, heldReturn, isFinal, returnInProgress } from '../../lib/stages';
+import type { CarrierId } from '../../types';
+import { isWrappedGift, maskedNumber, type ParcelLinkView } from '../links';
+import type { ParcelLinkState } from '../useParcelLink';
+import { forgetDate, giftArrival, giftDelivered, journeyEndedBefore, parcelDetail, parcelFlag, parcelHeadline, parcelStage, previousEstimateLine, type Wording } from './summary';
+
+/** The words of a page open in a browser, which knows the reader's language, clock and time. */
+export type PageWording = Wording & { locale: string; now: number };
+
+/**
+ * What the parcel's card shows, worked out alike for the whole page (`ParcelPage`) and for the card drawn while the
+ * page's code is on its way (`EarlyParcel`).
+ */
+export function parcelCard({ view, trouble, name: named, shop: from, offline: disconnected, wide }: {
+  view: ParcelLinkView;
+  trouble: ParcelLinkState['trouble'];
+  /** What the reader calls the parcel, and the shop it came from: a gift keeps them to itself. */
+  name: string | null;
+  shop: ParcelLinkState['shop'];
+  /** The browser says it has no connection. */
+  offline: boolean;
+  /** The page has room for two columns. */
+  wide: boolean;
+}, wording: PageWording) {
+  const { t, locale, languageTag, now } = wording;
+  const { parcel, numberHint, link } = view;
+  const stage = parcelStage(parcel);
+  const delivered = stage === 'delivered';
+  const owner = link.role === 'owner';
+  // A gift, as its recipient sees it: wrapped while it is on its way, opened once it is delivered.
+  const wrapped = isWrappedGift(view);
+  const opened = link.gift === true && !owner && delivered;
+  const present = wrapped || opened;
+  // The recipient of a gift reads its name as what is inside, and only once it is there.
+  const name = present ? null : named;
+  // The shop it came from, in a badge under the carrier: a gift's once it is delivered.
+  const shop = wrapped ? null : from;
+  const displayed = carrierInfo(displayedCarrierId(parcel), locale);
+  const moving = parcelHasCarrierUpdate(parcel);
+  // No carrier has been found for the number yet: the card stays neutral.
+  const carrierKnown = parcel.carrier !== 'unknown' || moving;
+  // A placeholder number, such as 123456789, or one the chosen carrier does not issue: no carrier will answer for it, so
+  // the page asks for the right number or carrier instead.
+  const placeholder = numberToCheck(parcel.syncError);
+  const number = parcel.trackingNumber ? formatTrackingNumber(parcel.trackingNumber, parcel.carrier)
+    : numberHint ? maskedNumber(numberHint) : null;
+  const headline = wrapped ? t('share.gift.headline') : opened ? t('share.gift.here') : parcelHeadline(parcel, t, languageTag, now);
+  // The page gives a window of days whole, where cards and previews give the day it ends. An estimate whose day passed in
+  // the last week still says when the parcel was due, muted, on the page alone.
+  // A delivery round that is over names its day in the headline, and the flag says no delivery was recorded: that is
+  // enough without the estimate it passed.
+  const roundOver = !present && parcelRoundOver(parcel, now);
+  const passedDay = present || roundOver ? null : parcelPassedEstimate(parcel, now);
+  const detail = wrapped ? giftArrival(parcel, wording) : (opened ? giftDelivered(parcel, wording) : null)
+    ?? (passedDay ? t('parcel.wasExpected', { date: localizedCalendarDate(passedDay, languageTag) }) : parcelDetail(parcel, wording, true, true));
+  const offline = disconnected || trouble?.kind === 'offline';
+  // The server down for maintenance is not the parcel's trouble: the page keeps it as it was, and says so.
+  const down = !offline ? trouble?.down ?? null : null;
+  const failing = trouble && !offline && !down ? trouble : null;
+  // A number no carrier knows yet says so in its headline already.
+  const flag = (carrierKnown && !placeholder ? parcelFlag(parcel, now) : null) ?? (failing ? 'sync_error' as const : null);
+  const scan = currentEvent(parcel.events, parcel.returnHeld);
+  // The carrier's own site down for every parcel it tracks, or its refusing every check: the page says so in place of a
+  // failed check, unless the carrier waits on the reader, and links the carrier's page for the number.
+  const outage = carrierKnown && !placeholder && !present && stage !== 'delivered' && stage !== 'returned' ? carrierTrouble(parcel) : undefined;
+  const outageFlag = outage && (returnInProgress(parcel) || (!scan?.recipientAction && stage !== 'failed_attempt' && stage !== 'exception'))
+    ? carrierTroubleWords(outage, t, locale).chip : null;
+  // A carrier that wrote its route ahead past the scans: the card's flag names how far it goes, as no real scan, when the
+  // parcel is flagged and the carrier's site is up, a note on the card otherwise, its progress runs on dashed, and the
+  // history shows the pre-written steps open. With no such step and nothing confirmed past the order's registration,
+  // the line says the timeline is pre-written.
+  const writtenShown = carrierKnown && !placeholder && !present && !wrapped;
+  const writtenOnly = writtenShown && writtenAheadOnly(parcel);
+  const writtenStep = writtenShown ? writtenAheadStep(parcel) : null;
+  const flagSaysWritten = (writtenOnly || !!writtenStep) && !outageFlag && (flag === 'stalled' || flag === 'not_announced');
+
+  const final = !!stage && isFinal(stage);
+  const afterwards = journeyEndedBefore(parcel, now);
+  // Later, a phone's card has no map: the page winds down.
+  const mapped = !present && (wide || !afterwards);
+  const placed = mapped && hasPlace(parcel.events);
+  const beside = wide && placed && !present;
+  const figure: 'map' | 'kraft' | 'hero' | 'none' = present ? 'hero' : !wide && placed ? 'map' : delivered && !afterwards ? 'hero' : beside && !afterwards ? 'none' : 'kraft';
+
+  // Handed from one carrier to another, or about to be, the card carries both marks and says who delivers, as a parcel's
+  // own card does. So does a gift's: its journey tells the country it comes from anyway, and the one who rings is news.
+  const deliveringId = deliveringCarrierId(parcel);
+  const delivering = carrierKnown && deliveringId ? carrierInfo(deliveringId, locale) : null;
+  const deliveryNote = delivering ? t(deliveryLineKey(parcel, stage), { carrier: delivering.name }) : null;
+  // Someone the link was shared with reads above the card how long it works; the owner reads the date at the foot.
+  const forgetOn = forgetDate(link.forgetAt, languageTag);
+  const worksUntil = !owner && !present && final ? forgetOn : null;
+  return {
+    stage, final, delivered, owner, wrapped, opened, present, name, shop, displayed, moving, carrierKnown, placeholder, number, headline, roundOver, passedDay, detail,
+    offline, down, failing, flag, scan, outage, outageFlag, writtenOnly, writtenStep, flagSaysWritten, afterwards, mapped, beside, figure, delivering, deliveryNote, forgetOn, worksUntil,
+  };
+}
+
+export type ParcelCard = ReturnType<typeof parcelCard>;
+
+/** A line that names a carrier with a link to its help page (`EstimatesNote`). */
+export interface EstimatesLine {
+  estimates: CarrierId;
+  askOnly?: boolean;
+}
+
+/** The lines under the card's status. `unknownNote` is the one for a number no carrier was found for yet. */
+export function cardNotes(view: ParcelLinkView, card: ParcelCard, { checking, previousEstimate, unknownNote }: {
+  checking: boolean;
+  previousEstimate: string | null;
+  unknownNote: () => string;
+}, wording: PageWording): (string | EstimatesLine)[] {
+  const { parcel } = view;
+  const { t, languageTag, now } = wording;
+  const { stage, wrapped, present, displayed, carrierKnown, placeholder, writtenOnly, writtenStep, flagSaysWritten, deliveryNote } = card;
+  if (present) return deliveryNote ? [deliveryNote] : [];
+  if (placeholder) return [trackingFailureMessage(parcel.syncError, t)];
+  if (!carrierKnown) return [unknownNote()];
+  return [
+    previousEstimateLine(previousEstimate, parcel, wording),
+    deliveryNote,
+    // A label a day old or more: the sender still has the parcel, and the carrier can tell nothing until they hand it over;
+    // unless the carrier wrote the rest of its timeline ahead, whose line in the history says the rest are predictions.
+    // A delivery its carrier writes on a schedule, or wrote in advance and its site now shows: those are estimates, and
+    // the seller or the carrier is who to ask. A return the carrier still scans on its way back stays returned, and Peek
+    // keeps following it.
+    flagSaysWritten ? null : writtenStep ? writtenAheadPlanLine(parcel, writtenStep, t, languageTag) : writtenOnly ? writtenAheadLine(parcel, t) : null,
+    // Once Peek stopped checking it on its own, the card's flag says so too.
+    !flagSaysWritten && writtenStep && parcel.checksStoppedAt ? t('detail.checksStopped') : null,
+    // On its way back, none of what a parcel on its way to its reader waits for.
+    returnInProgress(parcel) ? null
+      : writtenOnly || writtenStep ? (writtenDelivery(parcel, stage) ? { estimates: parcel.writtenAheadBy!, askOnly: true } : null)
+      : checking ? null : !wrapped && writtenDelivery(parcel, stage)
+      ? { estimates: parcel.writtenAheadBy! }
+      : awaitingHandover(parcel.events, now) ? (parcel.writtenAheadBy ? null : t('parcel.awaitingHandover', { carrier: displayed.name }))
+      // A carrier that gave no answer yet said nothing about the parcel: Peek only says it asks again.
+      : parcelIsUnannounced(parcel) && parcel.carrierUnanswered ? t('link.notAnswered', { carrier: displayed.name })
+      : parcelIsUnannounced(parcel) || stage === 'registered' ? t('link.notScanned', { carrier: displayed.name })
+        : scheduledDelivery(parcel, stage) ? { estimates: displayed.id }
+          : heldReturn(parcel, stage) ? t('parcel.returnUnderWay', { carrier: displayed.name }) : null,
+  ].filter((note) => !!note) as (string | EstimatesLine)[];
+}
+
+/** What the card says of a check with the carrier: still at it from 10 s, or that the carrier didn't answer. */
+export function cardCheck(check: ParcelCheck, carrier: string, t: Translate): { words: string; failed?: boolean } | null {
+  return check === 'slow' ? { words: t('check.still', { carrier }) } : check === 'failed' ? { words: t('check.noAnswer', { carrier }), failed: true } : null;
+}

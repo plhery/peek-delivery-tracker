@@ -1,0 +1,73 @@
+import { useCallback, useContext, useEffect } from 'react';
+import { ParcelIllustration } from '../components/Icon';
+import { maintenanceText } from '../components/MaintenanceStrip';
+import { useI18n } from '../i18n';
+import { trackScreen } from '../lib/analytics';
+import { parcelLinkErrorKey, type ParcelLinkView } from './links';
+import { EarlyParcel } from './parcel/EarlyParcel';
+import { Gone, Leave, Shell } from './parcel/Frame';
+import { parcelCode } from './parcelCode';
+import { PIP_TRANSITION_NAME } from './route';
+import { SAMPLE_LINK_ID } from './sample';
+import { usePeekSession } from './session';
+import { useParcelLink } from './useParcelLink';
+
+/**
+ * One parcel at its own address, for anyone with the link. `entrance="reveal"`
+ * is the hand-over from the front door, with the lookup's answer as `initial`;
+ * a link opened directly loads on its own. The sample parcel is shown the same
+ * way, as its owner would see it: it says that it is a sample, and leads to a
+ * parcel of one's own instead of being kept or forgotten. `over` says the
+ * front door is still there underneath.
+ *
+ * It is all a parcel's address starts with: it reads the link, and draws the
+ * card while the rest of the page (`parcelCode`) is on its way.
+ */
+export function ParcelEntry({ over = false, ...page }: {
+  linkId: string;
+  entrance?: 'reveal' | 'direct';
+  initial?: ParcelLinkView;
+  over?: boolean;
+}) {
+  // `PeekRoot` fetches it, and puts a page over the front door once it is here.
+  const whole = parcelCode.useCode(false);
+  if (!over) return <Page {...page} />;
+  return whole ? <whole.OverDoor linkId={page.linkId}><Page {...page} /></whole.OverDoor> : null;
+}
+
+function Page({ linkId, entrance = 'direct', initial }: {
+  linkId: string;
+  entrance?: 'reveal' | 'direct';
+  initial?: ParcelLinkView;
+}) {
+  const { t, languageTag, use24HourTime } = useI18n();
+  const session = usePeekSession();
+  const state = useParcelLink(linkId, initial);
+  const whole = parcelCode.useCode(false);
+  const signedIn = session.account === 'signed-in';
+  const sample = linkId === SAMPLE_LINK_ID;
+  useEffect(() => { trackScreen('parcel-link', sample ? 'demo' : signedIn ? 'account' : 'anonymous'); }, [sample, signedIn]);
+
+  // Someone signed in goes back to their deliveries; a visitor to the front door.
+  const openDeliveries = session.openDeliveries;
+  const leave = useContext(Leave);
+  const home = useCallback(() => { if (openDeliveries) openDeliveries(); else leave(); }, [openDeliveries, leave]);
+
+  if (state.status === 'unavailable') return <Gone onHome={home} />;
+  if (state.status === 'stopped') return <Gone stopped onHome={home} />;
+  const waiting = <Shell onHome={home} title={`${t('status.syncing')} · ${t('app.title')}`} entrance={entrance}>
+    <div className="peekp-waiting">
+      <div className="peekp-pip peekp-pip--hero" style={{ viewTransitionName: PIP_TRANSITION_NAME }}><ParcelIllustration /></div>
+      {/* The server down for maintenance: the page asks again by itself. */}
+      {state.view ? <p role="status">{t('status.syncing')}</p>
+        : state.trouble?.down ? <p role="status">{maintenanceText(state.trouble.down, null, 'parcel', { t, languageTag, use24HourTime })}</p>
+        : state.trouble ? <>
+          <p role="alert">{t(parcelLinkErrorKey(state.trouble))}</p>
+          <button type="button" className="button button--secondary" disabled={state.refreshing} onClick={() => void state.refresh()}>{t('app.tryAgain')}</button>
+        </> : <p role="status">{t('status.syncing')}</p>}
+    </div>
+  </Shell>;
+  if (!state.view) return waiting;
+  return whole ? <whole.ParcelPage linkId={linkId} entrance={entrance} state={state} view={state.view} onHome={home} />
+    : <EarlyParcel linkId={linkId} state={state} view={state.view} onHome={home} waiting={waiting} />;
+}

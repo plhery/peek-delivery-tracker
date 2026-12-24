@@ -2,13 +2,13 @@ import { useEffect, useRef, useState, type ReactElement, type ReactNode } from '
 import { AutoCarrierNotice } from '../../components/AutoCarrierNotice';
 import { CarrierMark } from '../../components/CarrierMark';
 import { Icon, PARCEL, ParcelIllustration } from '../../components/Icon';
-import type { Rect } from '../../components/map/WorldMap';
-import { coveredBoth, useCoveredBox } from '../../components/ParcelMap';
+import { coveredBoth, useCoveredBox } from '../../components/coveredBox';
+import type { Rect } from '../../components/map/layout';
 import { ShopBadge, useShopUnder } from '../../components/ShopBadge';
 import { ProgressTrack } from '../../components/ProgressTrack';
 import { useI18n } from '../../i18n';
 import { carrierBrand } from '../../lib/carrierBrand';
-import type { CarrierInfo } from '../../lib/carriers';
+import type { CardCarrier } from '../../lib/carrierAnswers';
 import { attentionLabel } from '../../lib/parcelStatus';
 import { returnInProgress, wasSentBack } from '../../lib/stages';
 import type { FromShop, ParcelWithEvents, Stage } from '../../types';
@@ -42,7 +42,7 @@ const SPARKS = [
  * its side. When a parcel is revealed, golden sparks twinkle once around the box.
  */
 function KraftPip({ carrier, number, open, hero, sparks, ribbon = false }: {
-  carrier: CarrierInfo | null;
+  carrier: CardCarrier | null;
   number: string | null;
   open: boolean;
   hero: boolean;
@@ -94,15 +94,15 @@ const FLAG_ICONS: Record<ParcelAttention, ReactNode> = {
  * the open box in the middle (`hero`), or not at all when the map beside the
  * card has him.
  */
-export function LinkCard({ parcel, stage, written, carrier, delivery, headline, name, shop = null, detail, detailMark, detailMuted, notes, flag, outage, figure, number, map, bell, settled, gift, sweep, check }: {
+export function LinkCard({ parcel, stage, written, carrier, delivery, headline, name, shop = null, detail, detailMark, detailMuted, notes, flag, outage, figure, number, map, bell, settled, gift, sweep, check, early = false }: {
   parcel: ParcelWithEvents;
   stage: Stage | null;
   /** The stage the carrier's route written in advance reaches past the scans (`writtenAheadStep`), dashed on the track. */
   written?: Stage | null;
   /** Null while no carrier is known. */
-  carrier: CarrierInfo | null;
+  carrier: CardCarrier | null;
   /** The carrier that delivers a parcel handed over by the first: its mark stands under the first one. */
-  delivery: CarrierInfo | null;
+  delivery: CardCarrier | null;
   headline: string;
   name: string | null;
   /** The shop it came from: its pill stands beside the carrier's mark where it has room, else under the marks. */
@@ -136,9 +136,11 @@ export function LinkCard({ parcel, stage, written, carrier, delivery, headline, 
    * keeps the usual card, marked as a gift.
    */
   gift?: 'wrapped' | 'opened' | 'own';
+  /** The page's code is still on its way: the box of a parcel that arrived waits, closed, for the whole page to open it. */
+  early?: boolean;
 }) {
   const { languageTag, t } = useI18n();
-  const delivered = stage === 'delivered';
+  const open = stage === 'delivered' && !early;
   const present = gift === 'wrapped' || gift === 'opened';
   const card = useRef<HTMLElement>(null);
   const handedOver = carrier && delivery;
@@ -164,7 +166,7 @@ export function LinkCard({ parcel, stage, written, carrier, delivery, headline, 
         : <span className="peekp-card__nocarrier"><Icon name="detect" />{t('link.unknown.carrier')}</span>}
       {bell}
     </div>
-    {figure === 'hero' && <KraftPip carrier={carrier} number={number} open={delivered} hero sparks={false} ribbon={present} />}
+    {figure === 'hero' && <KraftPip carrier={carrier} number={number} open={open} hero sparks={false} ribbon={present} />}
     <div className="peekp-card__body">
       <div className="peekp-card__text">
         {gift === 'own' && <p className="peekp-card__gift"><Icon name="gift" />{t('share.gift.marker')}</p>}
@@ -175,7 +177,7 @@ export function LinkCard({ parcel, stage, written, carrier, delivery, headline, 
         {notes.map((note) => <p key={typeof note === 'string' ? note : note.key} className="peekp-card__note">{note}</p>)}
         <AutoCarrierNotice parcel={parcel} className="peekp-card__note" />
       </div>
-      {figure === 'kraft' && <KraftPip carrier={carrier} number={number} open={delivered} hero={false} sparks={settled && !delivered} />}
+      {figure === 'kraft' && <KraftPip carrier={carrier} number={number} open={open} hero={false} sparks={settled && stage !== 'delivered'} />}
     </div>
     {outage ? <p className="peekp-card__flag peekp-card__flag--calm"><Icon name="refresh" /><span>{outage}</span></p>
       : flag && <p className="peekp-card__flag">{FLAG_ICONS[flag]}<span>{attentionLabel(flag, parcel, t, languageTag)}</span></p>}

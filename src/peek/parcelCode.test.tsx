@@ -14,7 +14,7 @@ function parcelScreens() {
     mocks.fetched += 1;
     await new Promise<void>((resolve) => { mocks.arrive = resolve; });
     return {
-      ParcelPage: ({ linkId, entrance }: { linkId: string; entrance: string }) => <p>Parcel page {linkId}, {entrance}</p>,
+      ParcelEntry: ({ linkId, entrance }: { linkId: string; entrance: string }) => <p>Parcel page {linkId}, {entrance}</p>,
       DeviceParcels: () => <p>On this device</p>,
     };
   });
@@ -76,6 +76,24 @@ describe('the parcel screens’ code', () => {
     await act(async () => { history.pushState(null, '', `/p/${LINK_ID}`); window.dispatchEvent(new PopStateEvent('popstate')); });
     expect(screen.getByRole('heading', { level: 1, name: 'Where’s my parcel?' })).toBeInTheDocument();
     expect(mocks.fetched).toBe(1);
+    await act(async () => { mocks.arrive(); });
+    expect(await screen.findByText(`Parcel page ${LINK_ID}, direct`, {}, WAIT)).toBeVisible();
+  });
+
+  it('leaves a parcel’s address the first part of its page, without the door, until it is here', async () => {
+    history.replaceState(null, '', `/p/${LINK_ID}`);
+    const { PeekRoot } = await page();
+    const { parcelStart } = await import('./parcelCode');
+    parcelStart.ParcelEntry = function FirstPart({ linkId }) { return <p>First part of {linkId}</p>; };
+    render(<PeekRoot session={visitor} serverLinkId={LINK_ID} />);
+    expect(screen.getByText(`First part of ${LINK_ID}`)).toBeVisible();
+    expect(screen.queryByRole('heading', { level: 1, name: 'Where’s my parcel?' })).not.toBeInTheDocument();
+    await waitFor(() => expect(mocks.fetched).toBe(1), WAIT);
+    // Over the door, a page needs the rest of its code to open.
+    await act(async () => { history.pushState(null, '', '/'); window.dispatchEvent(new PopStateEvent('popstate')); });
+    await act(async () => { history.pushState(null, '', `/p/${LINK_ID}`); window.dispatchEvent(new PopStateEvent('popstate')); });
+    expect(screen.queryByText(`First part of ${LINK_ID}`)).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Where’s my parcel?' })).toBeInTheDocument();
     await act(async () => { mocks.arrive(); });
     expect(await screen.findByText(`Parcel page ${LINK_ID}, direct`, {}, WAIT)).toBeVisible();
   });

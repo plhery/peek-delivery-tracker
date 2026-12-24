@@ -10,7 +10,7 @@ import { deviceOrderFor, forgetDeviceOrder } from './deviceOrders';
 import { FrontDoor, type TrackedParcel } from './FrontDoor';
 import { forgetParcelLink, type ParcelLinkView } from './links';
 import { afterDoor } from './lookup/doorCode';
-import { parcelCode } from './parcelCode';
+import { parcelCode, parcelStart } from './parcelCode';
 import { NoticeToast } from './parcel/Toast';
 import { forgetRecent, halfTypedLookups, noteParcel, recentFor, rememberParcel } from './recents';
 import { openParcelLink, parcelLinkPath, useParcelLinkRoute } from './route';
@@ -33,8 +33,8 @@ export function PeekRoot({ session, serverLinkId = null }: {
   serverLinkId?: string | null;
 }) {
   const linkId = useParcelLinkRoute(serverLinkId);
-  // The parcel page's code comes with a parcel's address. The door comes without it, and fetches it once it is live,
-  // after its own code: by the time a lookup answers, its page is ready.
+  // A parcel's address fetches the parcel page's code at once, and starts with the page's first part. The door fetches it
+  // once it is live, after its own code: by the time a lookup answers, its page is ready.
   const screens = parcelCode.useCode(linkId !== null);
   useEffect(() => whenIdle(() => { void afterDoor(parcelCode.load).catch(() => undefined); }), []);
   const [revealed, setRevealed] = useState<{ id: string; view: ParcelLinkView } | null>(null);
@@ -108,7 +108,8 @@ export function PeekRoot({ session, serverLinkId = null }: {
   }, [visitor, t, locale]);
   const answer = revealed?.id === linkId ? revealed.view : undefined;
 
-  const Page = linkId && screens ? screens.ParcelPage : null;
+  // Over the door, the page opens whole.
+  const Page = linkId ? (screens ?? (door ? undefined : parcelStart))?.ParcelEntry : null;
   return <PeekSessionProvider value={session}>
     {/* An address that became a parcel's before its page's code arrived keeps the door until it does. */}
     {(door || !Page) && <FrontDoor key={visit} onTracked={onTracked} onSample={onSample} onSignIn={onSignIn} covered={Boolean(Page)} />}

@@ -472,6 +472,27 @@ class LivePassTest {
         assertEquals(176f + markHeight + 4f + 60f - 44f, (route.bottom - route.top).value, 1f)
     }
 
+    /** On a small screen, text a little larger already leaves "DHL Express" no room for its longest word beside the buttons. */
+    @Test
+    @Config(qualifiers = "w360dp-h640dp-xhdpi")
+    fun whereTheButtonsWouldBreakTheCarriersNameTheyGoUnderIt() {
+        show()
+        open("Birthday gift")
+        assertTrue("Bell ${bounds(PAGE_BELL)} beside the marks ${bounds(PAGE_MARKS)}", bounds(PAGE_BELL).left > bounds(PAGE_MARKS).right)
+
+        fontScale = 1.3f
+        settle()
+        val marks = bounds(PAGE_MARKS)
+        val markHeight = (marks.bottom - marks.top).value
+        assertTrue("The marks $marks on one line", markHeight < 30)
+        val bell = bounds(PAGE_BELL)
+        assertTrue("Bell $bell under the marks $marks", bell.top >= marks.bottom)
+        // The map as much lower as the marks, the 4 under them and the buttons' line, 4 less than is tapped, add to the
+        // top row's 44.
+        val route = bounds(PAGE_ROUTE)
+        assertEquals(176f + markHeight + 4f + side(PAGE_BELL) - 4f - 44f, (route.bottom - route.top).value, 1f)
+    }
+
     /** Each button is tapped 2 round the square it draws, 44 at the default size, 4 from the next: 48 apart. */
     @Test
     fun theGlobeTheShareAndTheBellGrowWithTheTextAndTheirButtonsWithThem() {

@@ -205,6 +205,21 @@ class RenameTest {
         }
     }
 
+    /** In 320 the alert, 320 wide elsewhere, keeps 16 from the window's sides, its buttons as wide as it leaves them. */
+    @Test
+    @Config(qualifiers = "w320dp-h640dp-xhdpi")
+    fun inANarrowWindowTheAlertKeepsClearOfItsSides() {
+        show()
+        open("Birthday gift")
+        renameFromPageMenu()
+        val card = alert("Edit parcel name")
+        assertEquals(px(16f), card.left, 1f)
+        assertEquals(px(304f), card.right, 1f)
+        val save = bounds(RENAME_SAVE)
+        assertEquals(card.right - px(16f), save.right, 1f)
+        assertEquals(card.left + px(16f), bounds(RENAME_CANCEL).left, 1f)
+    }
+
     @Test
     fun aTitleTooLongForItsHalfStandsTheButtonsOneOverTheOther() {
         // "Enregistrer le nom" is wider than half the alert at the default text size.

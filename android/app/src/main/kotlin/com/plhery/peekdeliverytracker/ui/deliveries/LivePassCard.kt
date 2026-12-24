@@ -115,6 +115,7 @@ import com.plhery.peekdeliverytracker.ui.LocalNow
 import com.plhery.peekdeliverytracker.ui.LocalUse24HourTime
 import com.plhery.peekdeliverytracker.ui.accessibilityFocus
 import com.plhery.peekdeliverytracker.ui.draw.CarrierFleetMark
+import com.plhery.peekdeliverytracker.ui.draw.carrierFleetMarkLeast
 import com.plhery.peekdeliverytracker.ui.draw.ContinuousRoundedShape
 import com.plhery.peekdeliverytracker.ui.draw.DeliveryPostageStamp
 import com.plhery.peekdeliverytracker.ui.draw.UnevenContinuousRoundedShape
@@ -158,9 +159,9 @@ internal class PassBell(
  *   44 square each at the default text size and 4 apart, so each has Android's 48 to tap ([HeaderButton]), the globe
  *   that opens the map (B-G02, where scans have places, once the route is drawn), the share button and the bell
  *   (B-S03), their symbols growing with the text and their buttons with them ([CardButtons]). At the accessibility
- *   sizes the marks take the line, and the buttons go under them.
+ *   sizes, and in a card too narrow for both, the marks take the line, and the buttons go under them ([PassHeader]).
  * - The route engraved behind the card's top, 176 tall, and 40 more under a second mark and 30 under a pill under the marks, once what it keeps clear of
- *   is laid out; at the accessibility sizes it goes as much lower as the buttons' line adds. It fades in over 0.5 s
+ *   is laid out; under buttons on a line of their own it goes as much lower as that line adds. It fades in over 0.5 s
  *   once drawn (B-AN03, B-AN04), at once under Reduce Motion, and a tap on it opens the map. Decorative: the globe is
  *   TalkBack's way in.
  * - The carrier the app swapped from, one parcel under two numbers ([SameParcelNotice]) where `sameParcel` asks, and what
@@ -226,7 +227,11 @@ internal fun LivePassCard(
     val now = LocalNow.current()
     val colors = PeekTheme.colors
     val type = PeekTheme.type
-    val large = PeekTheme.dynamicTypeSize.isAccessibilitySize
+    val largeText = PeekTheme.dynamicTypeSize.isAccessibilitySize
+    // Whether the top row is too narrow for the buttons beside the carrier's name, which it would break inside a word.
+    var tight by remember { mutableStateOf(false) }
+    val large = largeText || tight
+    val markLeast = carrierFleetMarkLeast(branding)
     val reduceMotion = PeekTheme.reduceMotion
     val density = LocalDensity.current
     val ink = colors.resolve(branding.ink)
@@ -250,7 +255,7 @@ internal fun LivePassCard(
     val metrics = PassRouteMetrics.of(
         handover = delivery != null, largeText = large, headerHeight = headerHeight.toDouble(), shop = shop != null && !frames.badgeBeside,
     )
-    // At the accessibility sizes the buttons go under the marks, so the pill and the second mark above it take their room.
+    // Where the buttons go under the marks, the pill and the second mark above it take their room.
     val hangs = !(large && shop != null)
     val hang = remember { PassHang() }
     val shopReason = shop?.reason
@@ -361,31 +366,18 @@ internal fun LivePassCard(
                     if (bell != null) BellButton(parcel, bell, working, tint, localizer, sizes)
                 }
             }
-            // The buttons sit a tap apart, which leaves a long carrier name its line. At the largest text sizes the
-            // name takes the whole line, and the buttons go under it.
             val measured = Modifier.fillMaxWidth().onSizeChanged {
                 headerHeight = it.height / density.density
                 headerWidth = it.width
             }
-            if (large) {
-                Column(measured, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    marks()
-                    buttonRow()
-                }
-            } else {
-                // Without the map under them, what hangs under the marks keeps 7 clear of what follows.
-                val clear = if (placed) Modifier else Modifier.layout { measurable, constraints ->
-                    val row = measurable.measure(constraints)
-                    val reach = (row.height + hang.first) / 2 + hang.reach - row.height
-                    val extra = (reach + MARKS_SPACING.roundToPx() - 16.dp.roundToPx()).coerceAtLeast(0)
-                    layout(row.width, row.height + extra) { row.place(0, 0) }
-                }
-                Row(clear.then(measured), verticalAlignment = Alignment.CenterVertically) {
-                    Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) { marks() }
-                    Spacer(Modifier.width(8.dp))
-                    buttonRow()
-                }
+            // Without the map under them, what hangs under the marks keeps 7 clear of what follows.
+            val clear = if (placed || large) Modifier else Modifier.layout { measurable, constraints ->
+                val row = measurable.measure(constraints)
+                val reach = (row.height + hang.first) / 2 + hang.reach - row.height
+                val extra = (reach + MARKS_SPACING.roundToPx() - 16.dp.roundToPx()).coerceAtLeast(0)
+                layout(row.width, row.height + extra) { row.place(0, 0) }
             }
+            PassHeader(largeText, markLeast, { if (tight != it) tight = it }, clear.then(measured), marks, buttonRow)
             // Room for the route engraved behind this part of the card.
             if (placed) Spacer(Modifier.height(metrics.spacer.dp))
             AutomaticCarrierNotice(parcel)
@@ -602,6 +594,45 @@ internal fun LivePassCard(
                 parcel.currentStage, ink.copy(alpha = ink.alpha * 0.45f), compact = true, written = writtenStep?.stage,
                 returning = parcel.returnInProgress, sentBack = parcel.wasSentBack,
             )
+        }
+    }
+}
+
+/**
+ * The card's top row: the [buttons] sit a tap apart at its trailing end, which leaves a long carrier name its line in
+ * the [marks], 8 before them. At the largest text sizes ([largeText]) the marks take the whole line and the buttons go
+ * under it, and so they do where the row leaves the marks less than [least], which breaks no word of the name: [tight]
+ * is told so as the row is measured.
+ */
+@Composable
+private fun PassHeader(
+    largeText: Boolean,
+    least: Int,
+    tight: (Boolean) -> Unit,
+    modifier: Modifier,
+    marks: @Composable () -> Unit,
+    buttons: @Composable () -> Unit,
+) {
+    Layout(contents = listOf({ Box { marks() } }, { Box { buttons() } }), modifier) { (names, rows), constraints ->
+        val loose = constraints.copy(minWidth = 0, minHeight = 0)
+        val row = rows[0].measure(loose)
+        val room = (constraints.maxWidth - row.width - 8.dp.roundToPx()).coerceAtLeast(0)
+        val short = room < least
+        tight(short)
+        if (largeText || short) {
+            val name = names[0].measure(loose)
+            val top = name.height + 4.dp.roundToPx()
+            layout(constraints.maxWidth, top + row.height) {
+                name.placeRelative(0, 0)
+                row.placeRelative(0, top)
+            }
+        } else {
+            val name = names[0].measure(loose.copy(maxWidth = room))
+            val height = maxOf(name.height, row.height)
+            layout(constraints.maxWidth, height) {
+                name.placeRelative(0, (height - name.height) / 2)
+                row.placeRelative(constraints.maxWidth - row.width, (height - row.height) / 2)
+            }
         }
     }
 }

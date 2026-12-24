@@ -54,9 +54,9 @@ import com.plhery.peekdeliverytracker.ui.deliveries.ALERT_CAPSULE_HEIGHT
 import com.plhery.peekdeliverytracker.ui.deliveries.ALERT_CAPSULE_PADDING
 import com.plhery.peekdeliverytracker.ui.deliveries.ALERT_FIELD_GAP
 import com.plhery.peekdeliverytracker.ui.deliveries.ALERT_SIDE
-import com.plhery.peekdeliverytracker.ui.deliveries.ALERT_WIDTH
 import com.plhery.peekdeliverytracker.ui.deliveries.AlertButton
 import com.plhery.peekdeliverytracker.ui.deliveries.AlertCard
+import com.plhery.peekdeliverytracker.ui.deliveries.alertWidth
 import com.plhery.peekdeliverytracker.ui.deliveries.AlertWords
 import com.plhery.peekdeliverytracker.ui.deliveries.ALERT_WORDS_GAP
 import com.plhery.peekdeliverytracker.ui.deliveries.DIM
@@ -178,7 +178,8 @@ private fun AlertActions(
     onAction: () -> Unit,
 ) {
     val measurer = rememberTextMeasurer()
-    val half = with(LocalDensity.current) { ((ALERT_WIDTH - ALERT_BUTTON_SIDE * 2 - ALERT_BUTTON_GAP) / 2 - ALERT_BUTTON_PADDING * 2).roundToPx() }
+    val width = alertWidth()
+    val half = with(LocalDensity.current) { ((width - ALERT_BUTTON_SIDE * 2 - ALERT_BUTTON_GAP) / 2 - ALERT_BUTTON_PADDING * 2).roundToPx() }
     val font = alertButtonFont()
     val stacked = PeekTheme.dynamicTypeSize.isAccessibilitySize ||
         listOf(cancel, action).any { measurer.measure(it, font, maxLines = 1, softWrap = false).size.width > half }

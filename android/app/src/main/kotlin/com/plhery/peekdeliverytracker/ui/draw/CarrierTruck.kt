@@ -21,10 +21,12 @@ import com.plhery.peekdeliverytracker.ui.theme.LocalPeekColors
 fun CarrierTruck(identity: CarrierVisualIdentity, modifier: Modifier = Modifier) {
     val colors = LocalPeekColors.current
     val steps = remember(identity, colors.dark) { CarrierTruckGeometry.draw(identity, colors.dark) }
-    Canvas(modifier.size(27.dp, 18.dp).clearAndSetSemantics {}) {
+    Canvas(modifier.size(TRUCK_WIDTH, 18.dp).clearAndSetSemantics {}) {
         val viewBox = CarrierTruckGeometry.viewBox
         scale((size.width / viewBox.width).toFloat(), (size.height / viewBox.height).toFloat(), pivot = Offset.Zero) {
             drawMapDrawings(steps, colors.dark, colors.highContrast)
         }
     }
 }
+
+internal val TRUCK_WIDTH = 27.dp

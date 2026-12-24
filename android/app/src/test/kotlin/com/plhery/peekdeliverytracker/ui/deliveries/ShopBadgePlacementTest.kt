@@ -206,11 +206,23 @@ class ShopBadgePlacementTest {
         assertEquals(nameOffset(1), nameOffset(0), 1f)
     }
 
+    /** Where a narrow phone's buttons go under a long carrier's name, the line they leave takes the pill. */
+    @Test
+    @Config(qualifiers = "w320dp-h700dp-xhdpi")
+    fun onANarrowPageALongNameStandsBesideACarrierWithTheButtonsUnderIt() {
+        passes(DemoCards.parcel("Birthday gift"), FromShop(null, long))
+        val badge = bounds(PAGE_SHOP_BADGE)
+        assertBeside(bounds(PAGE_MARKS), badge)
+        assertTrue(badge.width >= part - 1f)
+        assertTrue(badge.bottom <= bounds(PAGE_GLOBE).top)
+        assertEquals(nameOffset(1), nameOffset(0), 1f)
+    }
+
     /** On a narrow phone a long name has no good part's room before the buttons: under the carrier, the map 30 lower. */
     @Test
     @Config(qualifiers = "w320dp-h700dp-xhdpi")
     fun onANarrowPageALongNameGoesUnderAndTheMapMakesRoomForIt() {
-        passes(DemoCards.parcel("Birthday gift"), FromShop(null, long))
+        passes(DemoCards.parcel("Moon lamp"), FromShop(null, long))
         assertUnder(bounds(PAGE_MARKS), bounds(PAGE_SHOP_BADGE), apart = 7f)
         assertEquals(nameOffset(1) + 30f, nameOffset(0), 1f)
     }

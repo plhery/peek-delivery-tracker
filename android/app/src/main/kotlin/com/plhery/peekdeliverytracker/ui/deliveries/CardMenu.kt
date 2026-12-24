@@ -1094,7 +1094,8 @@ private fun RenameAlert(state: DeliveriesState, request: RenameRequest) {
 private fun RenameButtons(cancel: String, save: String, onCancel: () -> Unit, onSave: () -> Unit) {
     val measurer = rememberTextMeasurer()
     val accessibilitySize = PeekTheme.dynamicTypeSize.isAccessibilitySize
-    val half = with(LocalDensity.current) { ((ALERT_WIDTH - ALERT_BUTTON_SIDE * 2 - ALERT_BUTTON_GAP) / 2 - ALERT_BUTTON_PADDING * 2).roundToPx() }
+    val width = alertWidth()
+    val half = with(LocalDensity.current) { ((width - ALERT_BUTTON_SIDE * 2 - ALERT_BUTTON_GAP) / 2 - ALERT_BUTTON_PADDING * 2).roundToPx() }
     val font = alertButtonFont()
     val stacked = accessibilitySize || listOf(cancel, save).any { measurer.measure(it, font, maxLines = 1, softWrap = false).size.width > half }
     val side = Modifier.padding(horizontal = ALERT_BUTTON_SIDE - ALERT_SIDE)
@@ -1147,8 +1148,15 @@ internal fun NoticeAlert(title: String, message: String?, tag: String, closeTag:
     }
 }
 
+/** An [AlertCard]'s width: 320, the same on a tablet, or what a narrower window leaves between 16 at either side. */
+@Composable
+internal fun alertWidth(): Dp {
+    val window = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.width.toDp() }
+    return minOf(320.dp, window - 32.dp)
+}
+
 /**
- * An alert as iOS 26 draws it: a glass card 320 wide, the same on a tablet, with continuous corners, the window dimmed
+ * An alert as iOS 26 draws it: a glass card as wide as [alertWidth], with continuous corners, the window dimmed
  * under it showing through, named [title] for TalkBack, what it holds in a column 15 in from its sides, under its
  * title's room at the top and 16 over its foot, scrolling where the room [modifier] gives it is shorter.
  */
@@ -1156,7 +1164,7 @@ internal fun NoticeAlert(title: String, message: String?, tag: String, closeTag:
 internal fun AlertCard(title: String, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     GlassSurface(
         ContinuousRoundedShape(ALERT_RADIUS),
-        Modifier.width(ALERT_WIDTH).then(modifier).semantics { paneTitle = title },
+        Modifier.width(alertWidth()).then(modifier).semantics { paneTitle = title },
         dim = DIM.alpha,
     ) {
         Column(
@@ -1249,7 +1257,6 @@ private val SEPARATOR_INSET = 24.dp
 
 /** An alert as the iPhone draws it in iOS 26 ([AlertCard]), measured on its rename alert. */
 private val ALERT_RADIUS = 34.dp
-internal val ALERT_WIDTH = 320.dp
 internal val ALERT_SIDE = 15.dp
 internal val ALERT_TOP = 22.dp
 internal val ALERT_FIELD_GAP = 14.dp

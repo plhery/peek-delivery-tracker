@@ -8,19 +8,29 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.layout.findRootCoordinates
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.getBoundsInRoot
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.DpRect
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.AuthenticationState
+import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import com.plhery.peekdeliverytracker.core.currentStage
@@ -28,6 +38,8 @@ import com.plhery.peekdeliverytracker.core.isActive
 import com.plhery.peekdeliverytracker.ui.RootHost
 import com.plhery.peekdeliverytracker.ui.passport.PASSPORT_COVER
 import com.plhery.peekdeliverytracker.ui.passport.PASSPORT_PAGE
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -201,6 +213,44 @@ class DeliveriesWidthsTest {
     @Test
     @Config(qualifiers = "w1376dp-h1032dp-land-xhdpi")
     fun theFirstOpenIn1376x1032() = draw("first-open", FIRST_OPEN, session = AuthenticationState.Welcome, parcels = emptyList())
+
+    /** The list's title off the bar's middle where the plus leaves it no room there, whole in each language. */
+    @Test
+    @Config(qualifiers = "w320dp-h700dp-xhdpi")
+    fun theListsTitleIsWholeBetweenItsBarsButtonsIn320() {
+        compose.waitsForMaps()
+        source = FakeDeliveries(DemoCards.parcels(), AuthenticationState.Demo)
+        var language by mutableStateOf(AppLanguage.En)
+        compose.setContent { RootHost(state = AuthenticationState.Demo, language = language, source = source) }
+        for (each in AppLanguage.entries) {
+            compose.runOnIdle { language = each }
+            settle()
+            val title = barTitle(Localizer(each).text("native.deliveries"))
+            assertTrue("$each: $title", title.left >= bounds(ADD_BUTTON).right && title.right <= bounds(ACCOUNT_BUTTON).left)
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "w390dp-h844dp-xhdpi")
+    fun theListsTitleIsInTheBarsMiddleIn390() {
+        compose.waitsForMaps()
+        source = FakeDeliveries(DemoCards.parcels(), AuthenticationState.Demo)
+        compose.setContent { RootHost(state = AuthenticationState.Demo, source = source) }
+        settle()
+        val title = barTitle("Deliveries")
+        assertEquals(195f, (title.left + title.right).value / 2, 0.5f)
+    }
+
+    /** Where the bar's title [words] stands, once it is known to be drawn whole. */
+    private fun barTitle(words: String): DpRect {
+        val title = compose.onNode(isHeading() and hasText(words) and !hasAnyAncestor(hasTestTag(PARCEL_LIST)))
+        val layouts = mutableListOf<TextLayoutResult>()
+        title.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
+        assertFalse("$words is cut", layouts.single().isLineEllipsized(0))
+        return title.getBoundsInRoot()
+    }
+
+    private fun bounds(tag: String): DpRect = compose.onNodeWithTag(tag, useUnmergedTree = true).getBoundsInRoot()
 
     private companion object {
         val OFF_THE_EDGE = setOf(ARCHIVE_ACTION, FIRST_OPEN_RIBBON)

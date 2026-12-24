@@ -37,6 +37,7 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import com.plhery.peekdeliverytracker.ui.theme.ControlHighlight
 import com.plhery.peekdeliverytracker.ui.theme.button
+import kotlin.math.roundToInt
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.withContext
@@ -217,13 +218,12 @@ internal fun ListToolbar(
             30.dp,
             Modifier.align(Alignment.CenterStart).offset(x = start + if (sideBySide) 17.dp else 27.dp).givingWayToPageBar(state.zoom).clearAndSetSemantics {},
         )
-        // Centred on the bar, clear of its items on either side, at the default text size whatever the reader's, as
-        // UIKit's inline title stands.
-        val clear = if (sideBySide) 56.dp else 128.dp
+        // At the default text size whatever the reader's, as UIKit's inline title stands.
+        val place = if (sideBySide) Modifier.barTitle(leading = 56.dp, trailing = TITLE_MARGIN) else Modifier.barTitle(TITLE_LEADING, TITLE_TRAILING)
         ProvideDynamicTypeSize(DynamicTypeSize.Large) {
             Text(
                 title,
-                Modifier.align(Alignment.Center).padding(start = start + clear, end = end + clear).fadingUnderZoom(state.zoom).semantics { heading() },
+                Modifier.align(Alignment.Center).padding(start = start, end = end).then(place).fadingUnderZoom(state.zoom).semantics { heading() },
                 color = PeekTheme.colors.label,
                 style = PeekTheme.type.headline,
                 maxLines = 1,
@@ -333,9 +333,9 @@ internal fun AccountBar(
 ) {
     Box(modifier.readFirst().fillMaxWidth().padding(top = rowTop).height(ROW_HEIGHT)) {
         val place = if (titleWidth != null) {
-            Modifier.align(Alignment.CenterStart).width(titleWidth).padding(start = start + FOLD_TITLE_MARGIN, end = FOLD_TITLE_MARGIN)
+            Modifier.align(Alignment.CenterStart).width(titleWidth).padding(start = start + TITLE_MARGIN, end = TITLE_MARGIN)
         } else {
-            Modifier.align(Alignment.Center).padding(start = start + 128.dp, end = end + 128.dp)
+            Modifier.align(Alignment.Center).padding(start = start, end = end).barTitle(TITLE_MARGIN, TITLE_TRAILING)
         }
         ProvideDynamicTypeSize(DynamicTypeSize.Large) {
             Text(
@@ -362,8 +362,23 @@ internal fun AccountBar(
     }
 }
 
-/** How far an [AccountBar]'s title keeps from the edges of the half before a fold. */
-private val FOLD_TITLE_MARGIN = 16.dp
+/**
+ * An inline title's place on its bar, as UIKit gives it: the bar's middle where that clears what stands at either side
+ * ([leading] and [trailing] in from the bar's edges), else as near it as they allow. Only a title longer than the room
+ * between them is cut.
+ */
+private fun Modifier.barTitle(leading: Dp, trailing: Dp): Modifier = layout { measurable, constraints ->
+    val width = constraints.maxWidth
+    val from = leading.roundToPx()
+    val to = maxOf(from, width - trailing.roundToPx())
+    val title = measurable.measure(constraints.copy(minWidth = 0, maxWidth = to - from))
+    layout(width, title.height) {
+        title.placeRelative(((width - title.width) / 2f).roundToInt().coerceIn(from, to - title.width), 0)
+    }
+}
+
+/** How far an inline title keeps from an edge of its bar with nothing at it. */
+private val TITLE_MARGIN = 16.dp
 
 /**
  * Where the tab bar stands at the top, a tab's `AccountToolbarItem` as the iPad places it with no title: the account's
@@ -1383,6 +1398,10 @@ private val ADD_X = 75.5.dp
 private val ADD_GLASS_WIDTH = 47.dp
 private val ACCOUNT_GLASS_WIDTH = 53.dp
 private val ACCOUNT_MARGIN = 19.5.dp
+
+/** From the bar's edges to its inline title, past the adding's glass and the account's. */
+private val TITLE_LEADING = ADD_X + ADD_GLASS_WIDTH + 5.5.dp
+private val TITLE_TRAILING = ACCOUNT_MARGIN + ACCOUNT_GLASS_WIDTH + 5.5.dp
 private val PAGE_TOOLBAR_WIDTH = 118.dp
 private val PAGE_TOOLBAR_MENU_WIDTH = 170.dp
 private val PAGE_MENU_CENTRE = 147.dp

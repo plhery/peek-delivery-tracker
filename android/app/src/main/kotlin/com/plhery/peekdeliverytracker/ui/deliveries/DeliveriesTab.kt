@@ -178,7 +178,7 @@ fun DeliveriesTab(
         }
     }
     // The demo or an account left, from here or from another tab: a page open on one of its parcels goes with it.
-    val reader = rememberForLaunch(source.launch, source.session.value.identity)
+    val reader = rememberForLaunch(source.launch, remember { source.session.value.identity })
     LaunchedEffect(state) {
         source.session.collect { now ->
             if (now.identity == reader.value) return@collect

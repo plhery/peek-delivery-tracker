@@ -2821,6 +2821,15 @@ describe('TrackingSyncService', () => {
       expect(await first(closing('ready_for_pickup'))).toMatchObject({ current_stage: 'ready_for_pickup' });
     });
 
+    it('takes the delivery of a parcel collected after the pickup its summary still tells', async () => {
+      const ready = { time: '2026-10-01T10:00:00+02:00', description: 'Disponibile per il ritiro', stage: 'ready_for_pickup' };
+      const told = (summary: string): CarrierResult => ({ status: 'in_transit', current_stage: 'ready_for_pickup', last_status_text: ready.description,
+        last_update: summary, events: [delivery[0]!, ready, ...delivery.slice(1)] });
+      expect(await parcel()('2026-10-01T18:00:00Z', told(ready.time))).toMatchObject({ current_stage: 'delivered', last_status_text: 'Consegnata al punto di ritiro' });
+      // A summary as new as that scan tells what it was: a parcel handed to the pickup point.
+      expect(await parcel()('2026-10-01T18:00:00Z', told(delivery[0]!.time))).toMatchObject({ current_stage: 'ready_for_pickup' });
+    });
+
     it('keeps the pickup point of a parcel collected before the carrier logged one more scan', async () => {
       const check = parcel();
       const ready = { time: '2026-10-01T10:00:00+02:00', description: 'Disponibile per il ritiro', stage: 'ready_for_pickup' };

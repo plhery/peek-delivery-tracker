@@ -4011,9 +4011,8 @@ export class TrackingSyncService {
             ...storedTwins(earlierBuilt, storedEventIdentities(parcel), currentCarrier(parcel))]) : new Set<string>();
         const earlierEvents = earlierBuilt.filter((event) => !copies.has(String(event.provider_event_id)));
         // Unless the earlier carrier, asked again, has followed the parcel far past everything the partner shows.
-        const partnerAt = Math.max(...[newestEvents[0]?.occurred_at,
-          eventTimestamp(result!.last_update, resultTimezone(sourceCarrierId!, result!))]
-          .map((time) => Date.parse(String(time ?? ''))).filter(Number.isFinite));
+        const summaryAt = Date.parse(eventTimestamp(result!.last_update, resultTimezone(sourceCarrierId!, result!)) ?? '');
+        const partnerAt = Math.max(...[Date.parse(String(newestEvents[0]?.occurred_at ?? '')), summaryAt].filter(Number.isFinite));
         // Between its follow-ups, the earlier carrier's stored scans past the watermark lead too: those a follow-up made
         // while the partner's lookup failed gave, which that failed check stored without moving the stage (`besideFailure`).
         const watermark = Date.parse(String(routingState(parcel).last_event_at ?? ''));
@@ -4032,10 +4031,11 @@ export class TrackingSyncService {
         const returned = current?.stage === 'returned' && RETURN_HOLDING_SUMMARIES.has(String(normalizedSelectedStage)) ? current : undefined;
         // So does a delivery the carrier's own answer brings with the scan on the way it logs within the hour after it,
         // as a parcel already saved delivered stays (`movedAfterDelivery`). A provider's answer could never take the
-        // delivery back, and a parcel ready for pickup within the hour still waits for its reader.
-        const closed = current?.stage === 'delivered' && normalizedSelectedStage !== 'ready_for_pickup'
-          && typeof result!.tracking_provider !== 'string'
-          && partnerAt - Date.parse(String(current.occurred_at)) < MOVED_AFTER_DELIVERY_MS ? current : undefined;
+        // delivery back, and a parcel ready for pickup within the hour still waits for its reader, unless the summary
+        // is older than the delivery, the newest scan: the reader has collected it.
+        const deliveredAt = current?.stage === 'delivered' ? Date.parse(String(current.occurred_at)) : NaN;
+        const closed = typeof result!.tracking_provider !== 'string' && partnerAt - deliveredAt < MOVED_AFTER_DELIVERY_MS
+          && (normalizedSelectedStage !== 'ready_for_pickup' || (partnerAt === deliveredAt && summaryAt < deliveredAt)) ? current : undefined;
         // An answer's delivery that another source's later scan on the way tells was a hand-over (`siblingLead`).
         const sibling = lead || (normalizedSelectedStage !== 'delivered' && !closed) ? null
           : siblingLead(normalizedEvents, storedEventIdentities(parcel), earlierId, now, storedAhead);

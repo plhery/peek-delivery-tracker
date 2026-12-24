@@ -144,6 +144,7 @@ import com.plhery.peekdeliverytracker.ui.sheet.sheetBottomInset
 import com.plhery.peekdeliverytracker.ui.symbols.PeekSymbol
 import com.plhery.peekdeliverytracker.ui.theme.IosTextStyle
 import com.plhery.peekdeliverytracker.ui.theme.MaterialBackdrop
+import com.plhery.peekdeliverytracker.ui.theme.MinimumScale
 import com.plhery.peekdeliverytracker.ui.theme.PeekTheme
 import com.plhery.peekdeliverytracker.ui.theme.PressStyle
 import com.plhery.peekdeliverytracker.ui.theme.button
@@ -274,9 +275,21 @@ internal data class NoteUpload(
 @Immutable
 internal data class NoteLine(val key: Int, val parcelId: UUID, val problem: NoteFileProblem, val name: String, val size: Long?)
 
-internal enum class NoteToastKind { File, Note, Failed }
+internal enum class NoteToastKind {
+    File,
+    Note,
+    FileFailed,
+    Failed,
+    ;
 
-/** The note's toast: a file removed or the note deleted, with Undo, or that the deletion failed. */
+    /** About one file, which the open sheet says itself. */
+    val ofFile: Boolean get() = this == File || this == FileFailed
+
+    /** Whether it says that what was removed is back, with nothing to undo. */
+    val failure: Boolean get() = this == FileFailed || this == Failed
+}
+
+/** The note's toast: a file removed or the note deleted, with Undo, or that either failed. */
 @Immutable
 internal data class NoteToast(val key: Int, val kind: NoteToastKind, val parcelId: UUID, val pageId: UUID?, val name: String? = null)
 
@@ -350,6 +363,7 @@ class ParcelNoteWork(
         val kind: NoteToastKind,
         val parcelId: UUID,
         val pageId: UUID?,
+        val name: String?,
         val clock: Job,
         val commit: suspend () -> Unit,
         val undo: () -> Unit,
@@ -612,11 +626,11 @@ class ParcelNoteWork(
                 if (waiting?.key == key) commitNow(source)
             }
         }
-        waiting = Waiting(key, kind, parcelId, pageId, clock, commit, undo)
+        waiting = Waiting(key, kind, parcelId, pageId, name, clock, commit, undo)
         toast = NoteToast(key, kind, parcelId, pageId, name)
     }
 
-    /** Sends what waits for its toast to end, now; one that fails comes back, and a deletion says so. */
+    /** Sends what waits for its toast to end, now; one that fails comes back, and says so. */
     internal fun commitNow(source: DeliveriesSource) {
         val entry = waiting ?: return
         waiting = null
@@ -631,17 +645,20 @@ class ParcelNoteWork(
                 entry.undo()
                 if (entry.kind == NoteToastKind.Note) {
                     source.action("parcel-note-delete", DeliveryAnalytics.Outcome.Error)
-                    failed(source, entry.parcelId, entry.pageId)
+                    failed(source, NoteToastKind.Failed, entry)
                 } else {
                     source.action("parcel-file-remove", DeliveryAnalytics.Outcome.Error)
+                    failed(source, NoteToastKind.FileFailed, entry)
                 }
             }
         }
     }
 
-    private fun failed(source: DeliveriesSource, parcelId: UUID, pageId: UUID?) {
+    /** Says that what [entry] removed is back, unless something removed since waits with its own Undo. */
+    private fun failed(source: DeliveriesSource, kind: NoteToastKind, entry: Waiting) {
+        if (waiting != null) return
         val key = ++serial
-        toast = NoteToast(key, NoteToastKind.Failed, parcelId, pageId)
+        toast = NoteToast(key, kind, entry.parcelId, entry.pageId, entry.name)
         source.scope.launch {
             delay(undoMillis)
             if (toast?.key == key) toast = null
@@ -1375,7 +1392,7 @@ private fun ParcelNoteSheet(state: DeliveriesState, sheet: NoteSheetWork, parcel
         delay(COUNT_PAUSE)
         state.announce(left)
     }
-    val toast = notes.toast?.takeIf { it.kind == NoteToastKind.File && it.parcelId == parcel.id }
+    val toast = notes.toast?.takeIf { it.kind.ofFile && it.parcelId == parcel.id }
     Box(Modifier.fillMaxSize().background(colors.sheet).noteDrop(state, sheet, parcel)) {
         KeyboardScrollColumn(Modifier.fillMaxSize(), bottom = bottom, dismissesKeyboard = true) {
             Column(
@@ -2064,7 +2081,7 @@ private fun SaveButton(saving: Boolean, save: () -> Unit) {
 
 /**
  * The note's toast ([ParcelNoteWork.toast]): "{{name}} removed" or "Note deleted." with Undo, in the label's
- * ink; or that the deletion failed, with no button. Drawn where its removal was asked: the sheet, the page, the list.
+ * ink; or that either failed, with no button. Drawn where its removal was asked: the sheet, the page, the list.
  */
 @Composable
 internal fun NoteUndoToast(state: DeliveriesState, toast: NoteToast, backdrop: MaterialBackdrop?, modifier: Modifier = Modifier) {
@@ -2074,16 +2091,17 @@ internal fun NoteUndoToast(state: DeliveriesState, toast: NoteToast, backdrop: M
     val text = when (toast.kind) {
         NoteToastKind.File -> localizer.text("note.files.removed", mapOf("name" to toast.name.orEmpty()))
         NoteToastKind.Note -> localizer.text("note.deleted")
+        NoteToastKind.FileFailed -> localizer.text("note.files.removeFailed", mapOf("name" to toast.name.orEmpty()))
         NoteToastKind.Failed -> localizer.text("note.deleteFailed")
     }
     LaunchedEffect(toast.key) { state.announce(text) }
     Box(modifier.testTag(PARCEL_NOTE_TOAST)) {
         InlineToast(
             text = text,
-            button = if (toast.kind == NoteToastKind.Failed) null else localizer.text("app.undo"),
-            symbol = if (toast.kind == NoteToastKind.Failed) "exclamationmark.triangle.fill" else "trash",
-            tint = if (toast.kind == NoteToastKind.Failed) colors.warning else colors.label,
-            action = if (toast.kind == NoteToastKind.Failed) null else notes::undo,
+            button = if (toast.kind.failure) null else localizer.text("app.undo"),
+            symbol = if (toast.kind.failure) "exclamationmark.triangle.fill" else "trash",
+            tint = if (toast.kind.failure) colors.warning else colors.label,
+            action = if (toast.kind.failure) null else notes::undo,
             backdrop = backdrop,
         )
     }
@@ -2093,8 +2111,10 @@ internal fun NoteUndoToast(state: DeliveriesState, toast: NoteToast, backdrop: M
 
 /**
  * A photo of the note full screen, on black (the web's `NoteFileViewer`): ✕ and its name over "Photo · 1.2 MB" at the
- * top; the photo fitted in the middle; Share, Save (to Downloads) and Remove at the foot. Remove takes it from the
- * note, with its Undo on the page, and closes the viewer.
+ * top; the photo fitted in the middle; Share, Save (to Downloads) and Remove at the foot, each a third of the width.
+ * Save says "Saved" once it has, as TalkBack does, and saves no second copy. Share or Save that fails closes the viewer
+ * and says why, as a photo that can't be read does. Remove takes it from the note, with its Undo on the page, and
+ * closes the viewer.
  */
 @Composable
 private fun NoteViewerHost(state: DeliveriesState) {
@@ -2136,53 +2156,77 @@ private fun NoteViewer(state: DeliveriesState, parcel: Parcel, file: PackageFile
         notes.viewing = null
         failed.error?.let { state.actionError = state.source.errorMessage(it) }
     }
+    // What stops Share or Save, which closes the viewer to say it, as above.
+    fun stop(why: String?) {
+        notes.viewing = null
+        why?.let { state.actionError = it }
+    }
+    suspend fun bytes(): ByteArray? = try {
+        state.source.noteFileBytes(parcel, file, thumbnail = false).also { if (it == null) stop(null) }
+    } catch (error: CancellationException) {
+        throw error
+    } catch (error: Exception) {
+        stop(state.source.errorMessage(error))
+        null
+    }
+    var saving by remember(file.id) { mutableStateOf(false) }
+    var saved by remember(file.id) { mutableStateOf(false) }
     val white = Color.White
-    Box(Modifier.fillMaxSize().background(Color.Black).testTag(PARCEL_NOTE_VIEWER)) {
-        Box(Modifier.fillMaxSize().safeDrawingPadding().padding(top = 64.dp, bottom = 84.dp), contentAlignment = Alignment.Center) {
+    Column(Modifier.fillMaxSize().background(Color.Black).testTag(PARCEL_NOTE_VIEWER).safeDrawingPadding()) {
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(start = 8.dp, top = 6.dp, end = 8.dp, bottom = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            val close = localizer.text("common.close")
+            Box(
+                Modifier
+                    .size(44.dp)
+                    .button(interactionSource = null, indication = PlainPress, role = Role.Button, shape = CircleShape) { notes.viewing = null }
+                    .semantics { contentDescription = close },
+                contentAlignment = Alignment.Center,
+            ) {
+                PeekSymbol("xmark", font = type.fixed(17f, FontWeight.SemiBold), tint = white)
+            }
+            Column(Modifier.weight(1f).padding(start = 6.dp)) {
+                Text(fileTitle(file.name), color = white, style = type.headline.sfLines(), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(
+                    "${localizer.text("note.files.photo")} · ${localizer.megabytes(file.size.toLong())}",
+                    color = white.copy(alpha = 0.7f), style = type.footnote.sfLines(),
+                )
+            }
+        }
+        Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
             when {
                 picture is NotePicture.Read -> Image(picture.image, fileTitle(file.name), Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
                 demo -> Box(Modifier.fillMaxWidth().padding(24.dp).heightIn(min = 240.dp)) { DemoBox(240.dp) }
                 picture == NotePicture.Loading -> ActivityIndicator(tint = white)
             }
         }
-        Column(Modifier.fillMaxWidth().safeDrawingPadding()) {
-            Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                val close = localizer.text("common.close")
-                Box(
-                    Modifier
-                        .size(44.dp)
-                        .button(interactionSource = null, indication = PlainPress, role = Role.Button, shape = CircleShape) { notes.viewing = null }
-                        .semantics { contentDescription = close },
-                    contentAlignment = Alignment.Center,
-                ) {
-                    PeekSymbol("xmark", font = type.fixed(17f, FontWeight.SemiBold), tint = white)
-                }
-                Column(Modifier.weight(1f).padding(start = 6.dp)) {
-                    Text(fileTitle(file.name), color = white, style = type.headline.sfLines(), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text(
-                        "${localizer.text("note.files.photo")} · ${localizer.megabytes(file.size.toLong())}",
-                        color = white.copy(alpha = 0.7f), style = type.footnote.sfLines(),
-                    )
-                }
-            }
-        }
-        Row(
-            Modifier.align(Alignment.BottomCenter).fillMaxWidth().safeDrawingPadding().padding(bottom = 8.dp),
-            horizontalArrangement = Arrangement.SpaceEvenly,
-        ) {
-            ViewerAction(localizer.text("note.files.share"), "square.and.arrow.up") {
+        Row(Modifier.fillMaxWidth().padding(top = 20.dp, bottom = 8.dp)) {
+            ViewerAction(localizer.text("note.files.share"), "square.and.arrow.up", Modifier.weight(1f)) {
                 scope.launch {
-                    val bytes = fileBytes(state, parcel, file) ?: return@launch
+                    val bytes = bytes() ?: return@launch
                     NoteFileHandOut.share(context, NoteFileHandOut.write(context, file.name, bytes), file.contentType.rawValue, file.name)
                 }
             }
-            ViewerAction(localizer.text("note.files.save"), "square.and.arrow.down") {
+            ViewerAction(
+                localizer.text(if (saved) "note.files.saved" else "note.files.save"), if (saved) "checkmark" else "square.and.arrow.down",
+                Modifier.weight(1f).testTag(PARCEL_NOTE_VIEWER_SAVE)
+                    .semantics { if (saving || saved) liveRegion = LiveRegionMode.Polite },
+            ) {
+                if (saving || saved) return@ViewerAction
+                saving = true
                 scope.launch {
-                    val bytes = fileBytes(state, parcel, file) ?: return@launch
-                    NoteFileHandOut.saveToDownloads(context, file.name, file.contentType.rawValue, bytes)
+                    val bytes = bytes() ?: return@launch
+                    if (NoteFileHandOut.saveToDownloads(context, file.name, file.contentType.rawValue, bytes)) {
+                        saved = true
+                    } else {
+                        stop(localizer.text("parcel.markFailed"))
+                    }
+                    saving = false
                 }
             }
-            ViewerAction(localizer.text("note.files.removeShort"), "trash") {
+            ViewerAction(localizer.text("note.files.removeShort"), "trash", Modifier.weight(1f)) {
                 notes.viewing = null
                 notes.removeFile(state.source, parcel, file, pageId)
             }
@@ -2190,28 +2234,23 @@ private fun NoteViewer(state: DeliveriesState, parcel: Parcel, file: PackageFile
     }
 }
 
-private suspend fun fileBytes(state: DeliveriesState, parcel: Parcel, file: PackageFile): ByteArray? = try {
-    state.source.noteFileBytes(parcel, file, thumbnail = false)
-} catch (error: CancellationException) {
-    throw error
-} catch (_: Exception) {
-    null
-}
-
 @Composable
-private fun ViewerAction(title: String, symbol: String, action: () -> Unit) {
+private fun ViewerAction(title: String, symbol: String, modifier: Modifier, action: () -> Unit) {
     val type = PeekTheme.type
     Column(
-        Modifier
+        modifier
             .heightIn(min = 56.dp)
-            .widthIn(min = 72.dp)
             .button(interactionSource = null, indication = PlainPress, role = Role.Button, onClick = action)
             .padding(6.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         PeekSymbol(symbol, font = type.fixed(20f), tint = Color.White)
-        Text(title, color = Color.White, style = type.caption.sfLines())
+        val style = type.caption.sfLines()
+        Text(
+            title, color = Color.White, style = style, maxLines = 1, overflow = TextOverflow.Ellipsis,
+            autoSize = MinimumScale(style.fontSize, 0.5f),
+        )
     }
 }
 
@@ -2263,6 +2302,7 @@ internal const val PARCEL_NOTE_SAVE = "parcelNote.save"
 internal const val PARCEL_NOTE_DELETE = "parcelNote.delete"
 internal const val PARCEL_NOTE_TOAST = "parcelNote.toast"
 internal const val PARCEL_NOTE_VIEWER = "parcelNote.viewer"
+internal const val PARCEL_NOTE_VIEWER_SAVE = "parcelNote.viewer.save"
 internal const val LIST_NOTE_MARK = "list.noteMark"
 
 private const val PDF_TYPE = "application/pdf"

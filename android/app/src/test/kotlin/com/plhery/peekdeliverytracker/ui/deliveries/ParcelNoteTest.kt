@@ -3,9 +3,12 @@ package com.plhery.peekdeliverytracker.ui.deliveries
 import android.Manifest
 import android.app.Activity
 import android.content.ClipData
+import android.content.ContentProvider
+import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.database.Cursor
 import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Bundle
@@ -22,6 +25,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -75,13 +79,14 @@ import org.junit.runner.RunWith
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowContentResolver
 
 /**
  * A parcel's private note: its card on the page, its words made links and folded after four lines, the mark on its
  * card in the list; its sheet from the card's menu over the parcel's page and from the page's pen, saved, left as it
  * was, failed, deleted with its Undo; what is left to type, where a guest's note is kept; files going up, failing with
  * their reason or kept for another try, removed from the sheet or from their tile's menu with their Undo, no more than
- * five, and no more photos chosen than there is room for; what the shop's email said, kept in the note or removed; the
+ * five, and no more photos chosen than there is room for; a photo full screen, saved with a word for it or not; what the shop's email said, kept in the note or removed; the
  * line on a code from an email no carrier has confirmed yet, and its counts.
  */
 @RunWith(AndroidJUnit4::class)
@@ -924,6 +929,84 @@ class ParcelNoteTest {
         assertEquals(listOf(gift to receipt.id), source.filesRemoved)
         assertEquals(listOf<DeliveryAnalytics.Outcome?>(DeliveryAnalytics.Outcome.Success), outcomes("parcel-file-remove"))
         assertTrue(exists(PARCEL_NOTE_SHEET))
+    }
+
+    @Test
+    fun aFileThatCantBeRemovedComesBackAndSaysSo() {
+        show(note = "Door code 1234", files = listOf(receipt)) { failure = IOException("offline") }
+        openSheetOnPage()
+        tap(PARCEL_NOTE_REMOVE)
+        settle(6_500)
+        assertEquals(1, count(PARCEL_NOTE_REMOVE))
+        assertTrue(toastSays("Couldn’t remove receipt. Try again."))
+        assertEquals(1, count(PARCEL_NOTE_TOAST))
+        assertEquals(listOf<DeliveryAnalytics.Outcome?>(DeliveryAnalytics.Outcome.Error), outcomes("parcel-file-remove"))
+        settle(6_500)
+        assertFalse(exists(PARCEL_NOTE_TOAST))
+    }
+
+    // The photo's viewer.
+
+    private fun jpeg(): ByteArray = ByteArrayOutputStream().also {
+        Bitmap.createBitmap(120, 90, Bitmap.Config.ARGB_8888).compress(Bitmap.CompressFormat.JPEG, 80, it)
+    }.toByteArray()
+
+    /** The gift's page, its note's photo open full screen, its picture read. */
+    private fun openPhoto() {
+        show(note = "Door code 1234", files = listOf(photo(1))) { noteBytes[photo(1).id] = jpeg() }
+        openPage()
+        node(PARCEL_NOTE_CARD).performScrollTo()
+        node(PARCEL_NOTE_FILE).performClick()
+        compose.waitUntil(10_000) { hasPicture() }
+        settle()
+    }
+
+    private fun hasPicture(): Boolean =
+        compose.onAllNodes(hasContentDescription("box-1") and hasAnyAncestor(hasTestTag(PARCEL_NOTE_VIEWER))).fetchSemanticsNodes().isNotEmpty()
+
+    @Test
+    fun aPhotoSavedSaysSoOnItsButtonAndToTalkBackAndIsSavedOnce() {
+        openPhoto()
+        assertTrue(shows(PARCEL_NOTE_VIEWER_SAVE, "Save"))
+        tap(PARCEL_NOTE_VIEWER_SAVE)
+        compose.waitUntil(10_000) { shows(PARCEL_NOTE_VIEWER_SAVE, "Saved") }
+        assertEquals(LiveRegionMode.Polite, node(PARCEL_NOTE_VIEWER_SAVE).fetchSemanticsNode().config[SemanticsProperties.LiveRegion])
+        tap(PARCEL_NOTE_VIEWER_SAVE)
+        settle()
+        assertEquals(1, shadowOf(compose.activity.contentResolver).insertStatements.size)
+        assertTrue(exists(PARCEL_NOTE_VIEWER))
+    }
+
+    @Test
+    fun aPhotoThatCantBeSavedClosesTheViewerAndSaysSo() {
+        ShadowContentResolver.registerProviderInternal(MediaStore.AUTHORITY, NoRoom())
+        openPhoto()
+        tap(PARCEL_NOTE_VIEWER_SAVE)
+        compose.waitUntil(10_000) { deliveries.actionError != null }
+        settle()
+        assertEquals("Couldn’t save that. Try again.", deliveries.actionError)
+        assertFalse(exists(PARCEL_NOTE_VIEWER))
+    }
+
+    /** A photo whose bytes can't be read again: Save says why, as opening it does. */
+    @Test
+    fun aPhotoThatCantBeReadToBeSavedSaysWhy() {
+        openPhoto()
+        source.noteReading = IOException("offline")
+        tap(PARCEL_NOTE_VIEWER_SAVE)
+        settle()
+        assertEquals("offline", deliveries.actionError)
+        assertFalse(exists(PARCEL_NOTE_VIEWER))
+    }
+
+    /** The phone's Downloads taking nothing in. */
+    private class NoRoom : ContentProvider() {
+        override fun onCreate(): Boolean = true
+        override fun insert(uri: Uri, values: ContentValues?): Uri? = null
+        override fun query(uri: Uri, projection: Array<out String>?, selection: String?, arguments: Array<out String>?, order: String?): Cursor? = null
+        override fun getType(uri: Uri): String? = null
+        override fun delete(uri: Uri, selection: String?, arguments: Array<out String>?): Int = 0
+        override fun update(uri: Uri, values: ContentValues?, selection: String?, arguments: Array<out String>?): Int = 0
     }
 
     // A file's menu on the page, and TalkBack's Remove.

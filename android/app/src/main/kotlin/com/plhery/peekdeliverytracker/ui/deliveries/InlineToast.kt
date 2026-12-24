@@ -3,19 +3,19 @@ package com.plhery.peekdeliverytracker.ui.deliveries
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.AlignmentLine
+import androidx.compose.ui.layout.FirstBaseline
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.Placeable
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -26,6 +26,8 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.plhery.peekdeliverytracker.ui.draw.ContinuousRoundedShape
 import com.plhery.peekdeliverytracker.ui.symbols.PeekSymbol
@@ -41,8 +43,8 @@ import com.plhery.peekdeliverytracker.ui.theme.swiftUiShadow
 /**
  * DesignSystem.swift's `InlineToast` (A-S68), with one button or none: `symbol` in `tint`, the text on up to [maxLines]
  * lines (two unless told) in subheadline medium, and `button` in subheadline bold and the tint at its end, on glass cut
- * to 16 with a shadow. At the accessibility sizes the button goes under the text. The asking form, with answers, is the
- * next one.
+ * to 16 with a shadow. At the accessibility sizes, and where the row would break a word of the text, the button goes
+ * under the text. The asking form, with answers, is the next one.
  *
  * It is read as one, its button the toast's own action. The list tells TalkBack its news as it appears
  * ([DeliveriesState.announce]), as the iPhone list posts it.
@@ -81,37 +83,31 @@ internal fun InlineToast(
             },
         backdrop,
     ) {
-        val lead = @Composable { lead: Modifier -> PeekSymbol(symbol, lead, font = type.body, tint = tint) }
-        val press = @Composable {
-            if (button != null && action != null) {
+        ToastLayout(
+            stacks = large,
+            spacing = 14.dp,
+            lead = { PeekSymbol(symbol, font = type.body, tint = tint) },
+            words = {
                 Text(
-                    button,
-                    Modifier.button(interactionSource = null, indication = PlainPress, onClick = action),
-                    color = tint,
-                    style = type.style(IosTextStyle.Subheadline, FontWeight.Bold).sfLines(),
+                    text, color = colors.label, style = textStyle,
+                    maxLines = if (large) Int.MAX_VALUE else maxLines, overflow = TextOverflow.Ellipsis,
                 )
-            }
-        }
-        val padding = Modifier
-            .heightIn(min = TOAST_HEIGHT)
-            .padding(start = 17.dp, end = 17.dp)
-        if (large) {
-            Column(padding.padding(vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                    lead(Modifier.alignByBaseline())
-                    Text(text, Modifier.alignByBaseline().fillMaxWidth(), color = colors.label, style = textStyle)
+            },
+            end = if (button == null || action == null) {
+                null
+            } else {
+                {
+                    Text(
+                        button,
+                        Modifier.button(interactionSource = null, indication = PlainPress, onClick = action),
+                        color = tint,
+                        style = type.style(IosTextStyle.Subheadline, FontWeight.Bold).sfLines(),
+                    )
                 }
-                press()
-            }
-        } else {
-            Row(padding, horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
-                lead(Modifier)
-                Text(text, Modifier.weight(1f), color = colors.label, style = textStyle, maxLines = maxLines, overflow = TextOverflow.Ellipsis)
-                // `Spacer(minLength: 4)`, with the row's spacing on both its sides.
-                if (button != null) Spacer(Modifier.width(4.dp))
-                press()
-            }
-        }
+            },
+            byBaseline = true,
+            modifier = Modifier.padding(start = 17.dp, end = 17.dp),
+        )
     }
 }
 
@@ -122,9 +118,9 @@ internal class ToastAnswer(val title: String, val tag: String? = null, val actio
  * `InlineToast(text:answers:asker:)`: a toast that asks. `asker` stands where the symbol would, 10 before the text in
  * subheadline medium on up to three lines, then the answers 6 apart at its end, each in subheadline semibold 14 in on
  * the ink at 8 % with 12-point continuous corners, 36 tall in a touch 44 tall, giving under the finger at 0.96. 11 in
- * at the leading side with an asker and 9 at the trailing side with answers, on glass cut to 16 with a shadow. At the
- * accessibility sizes the text takes every line it needs beside the asker, its top at his, and the answers go under
- * them. TalkBack reaches the text and each answer one by one (`.contain`).
+ * at the leading side and 9 at the trailing one, on glass cut to 16 with a shadow. At the accessibility sizes, and
+ * where three lines aren't enough, the text takes every line it needs beside the asker, its top at his, and the answers
+ * go under them. TalkBack reaches the text and each answer one by one (`.contain`).
  */
 @Composable
 internal fun InlineToast(
@@ -147,29 +143,81 @@ internal fun InlineToast(
             .semantics { isTraversalGroup = true },
         backdrop,
     ) {
-        val buttons = @Composable {
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                for (answer in answers) ToastAnswerButton(answer)
-            }
-        }
-        val padding = Modifier
-            .heightIn(min = TOAST_HEIGHT)
-            .padding(start = 11.dp, end = if (answers.isEmpty()) 17.dp else 9.dp)
-        if (large) {
-            Column(padding.padding(vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.Top) {
-                    asker()
-                    Text(text, Modifier.fillMaxWidth(), color = colors.label, style = textStyle)
+        ToastLayout(
+            stacks = large,
+            spacing = 10.dp,
+            lead = asker,
+            words = { Text(text, color = colors.label, style = textStyle) },
+            end = {
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                    for (answer in answers) ToastAnswerButton(answer)
                 }
-                if (answers.isNotEmpty()) buttons()
+            },
+            maxLines = 3,
+            modifier = Modifier.padding(start = 11.dp, end = 9.dp),
+        )
+    }
+}
+
+/**
+ * A toast's [lead], its [words] and what stands at its [end], [spacing] apart: in a row at least [TOAST_HEIGHT] tall,
+ * each in its middle, `Spacer(minLength: 4)` before the end. The end goes under the words, which then have the rest of
+ * the lead's row, where the toast [stacks], as at the accessibility sizes, or where the row would break one of the
+ * words or take more than [maxLines] lines for them: a small phone with larger text. The lead stands there on the
+ * words' first line ([byBaseline]) or at their top.
+ */
+@Composable
+private fun ToastLayout(
+    stacks: Boolean,
+    spacing: Dp,
+    lead: @Composable () -> Unit,
+    words: @Composable () -> Unit,
+    end: (@Composable () -> Unit)?,
+    modifier: Modifier,
+    maxLines: Int = Int.MAX_VALUE,
+    byBaseline: Boolean = false,
+) {
+    Layout(
+        content = {
+            Box { lead() }
+            Box(propagateMinConstraints = true) { words() }
+            if (end != null) Box { end() }
+        },
+        modifier = modifier,
+    ) { measurables, constraints ->
+        val width = constraints.maxWidth
+        val gap = spacing.roundToPx()
+        val leading = measurables[0].measure(Constraints(maxWidth = width))
+        val ending = measurables.getOrNull(2)?.measure(Constraints(maxWidth = width))
+        val said = measurables[1]
+        val across = (width - leading.width - gap).coerceAtLeast(0)
+        val beside = (across - (ending?.let { it.width + gap * 2 + 4.dp.roundToPx() } ?: 0)).coerceAtLeast(0)
+        val under = stacks || ending != null && (
+            said.minIntrinsicWidth(Constraints.Infinity) > beside ||
+                maxLines != Int.MAX_VALUE && said.maxIntrinsicHeight(beside) > (maxLines + 0.5f) * said.maxIntrinsicHeight(Constraints.Infinity)
+            )
+        val text = said.measure(Constraints.fixedWidth(if (under) across else beside))
+        val least = TOAST_HEIGHT.roundToPx()
+        if (under) {
+            val edge = 12.dp.roundToPx()
+            fun line(placeable: Placeable): Int = placeable[FirstBaseline].takeIf { byBaseline && it != AlignmentLine.Unspecified } ?: 0
+            val drop = maxOf(line(leading), line(text))
+            val leadingTop = edge + drop - line(leading)
+            val textTop = edge + drop - line(text)
+            val foot = maxOf(leadingTop + leading.height, textTop + text.height)
+            val endingTop = foot + 10.dp.roundToPx()
+            layout(width, maxOf(least, (if (ending == null) foot else endingTop + ending.height) + edge)) {
+                leading.placeRelative(0, leadingTop)
+                text.placeRelative(leading.width + gap, textTop)
+                ending?.placeRelative(0, endingTop)
             }
         } else {
-            Row(padding, horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                asker()
-                Text(text, Modifier.weight(1f), color = colors.label, style = textStyle, maxLines = 3, overflow = TextOverflow.Ellipsis)
-                // `Spacer(minLength: 4)`, with the row's spacing on both its sides.
-                Spacer(Modifier.width(4.dp))
-                buttons()
+            val height = maxOf(least, leading.height, text.height, ending?.height ?: 0)
+            fun middle(placeable: Placeable): Int = Alignment.CenterVertically.align(placeable.height, height)
+            layout(width, height) {
+                leading.placeRelative(0, middle(leading))
+                text.placeRelative(leading.width + gap, middle(text))
+                ending?.placeRelative(width - ending.width, middle(ending))
             }
         }
     }

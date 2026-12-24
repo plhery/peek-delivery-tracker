@@ -153,8 +153,12 @@ class FakeDeliveries(
     var reloads = 0
         private set
 
+    /** While set, a [reload] waits for it. */
+    var reloading: CompletableDeferred<Unit>? = null
+
     override suspend fun reload() {
         reloads++
+        reloading?.await()
     }
 
     override val session = MutableStateFlow(session)
@@ -433,7 +437,13 @@ class FakeDeliveries(
         parcels.value = parcels.value.map { if (it.id == parcel.id) it.withoutFile(fileId) else it }
     }
 
-    override suspend fun noteFileBytes(parcel: Parcel, file: PackageFile, thumbnail: Boolean): ByteArray? = noteBytes[file.id]
+    /** While set, a file's bytes can't be read, for this. */
+    var noteReading: Exception? = null
+
+    override suspend fun noteFileBytes(parcel: Parcel, file: PackageFile, thumbnail: Boolean): ByteArray? {
+        noteReading?.let { throw it }
+        return noteBytes[file.id]
+    }
 
     override val notes = ParcelNoteWork()
 

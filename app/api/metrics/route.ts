@@ -7,8 +7,8 @@ export const runtime = 'nodejs';
 
 function authorized(header: string | null, token: string): boolean {
   const presented = header?.startsWith('Bearer ') ? header.slice('Bearer '.length).trim() : '';
-  if (!presented || presented.length !== token.length) return false;
-  return timingSafeEqual(Buffer.from(presented), Buffer.from(token));
+  const [given, expected] = [Buffer.from(presented), Buffer.from(token)];
+  return given.length === expected.length && timingSafeEqual(given, expected);
 }
 
 /**

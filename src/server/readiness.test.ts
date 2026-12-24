@@ -89,6 +89,16 @@ it('logs a health check or a metrics scrape only when it fails', async () => {
     expect.objectContaining({ route: '/health', status: 503 }), expect.objectContaining({ route: '/api/metrics', status: 401 }),
   ]));
 });
+it('refuses a metrics token of the right length in other bytes', async () => {
+  vi.spyOn(console, 'log').mockImplementation(() => undefined);
+  configure();
+  vi.stubEnv('METRICS_TOKEN', 'synthetic-metrics-token');
+  const status = async (authorization: string) =>
+    (await scrape(new NextRequest('https://delivery.test/api/metrics', { headers: { authorization } }), { params: Promise.resolve({}) })).status;
+  expect(await status('Bearer synthetic-metrics-toké')).toBe(401);
+  expect(await status('Bearer synthetic-metrics-tokén')).toBe(401);
+  expect(await status('Bearer synthetic-metrics-token')).toBe(200);
+});
 it('logs a health check that fails while the server shuts down at info, and any other failure at error', async () => {
   const output = vi.spyOn(console, 'log').mockImplementation(() => undefined);
   const errors = vi.spyOn(console, 'error').mockImplementation(() => undefined);

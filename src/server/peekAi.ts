@@ -601,6 +601,8 @@ const HOLIDAYS: Record<string, Holidays> = {
     .map((country) => [country, CHRISTMAS_AND_BOXING_DAY])),
   NZ: { days: () => [], moves: { to: 'next', days: (y) => [y.date(1, 1), y.date(1, 2), y.date(12, 25), y.date(12, 26)] } },
   ...NATIONAL_HOLIDAYS,
+  // Réunion keeps France's, and 20 December, the day slavery ended there.
+  RE: { days: (y) => [...NATIONAL_HOLIDAYS.FR!.days(y), y.date(12, 20)] },
 };
 
 // England's other bank holidays, which Royal Mail, Parcelforce and DPD close on too, with the weekday after a
@@ -611,7 +613,8 @@ const BANK_HOLIDAYS: Holidays = { days: (y) => [y.easter(-2), y.easter(1), y.nth
 const amazonHolidays = (country: string): Holidays => ({ days: (y) => country === 'US' ? [y.date(1, 1), y.nth(11, 3, 4), y.date(12, 25)] : [y.date(12, 25)] });
 
 // BRT (https://www.brt.it/it/news/2026/12/14/operativit-del-servizio-il-24-e-31-dicembre/) and Poste Italiane (its
-// "Calendario operativo", linked from https://www.poste.it/aggiornamenti-operativi.html) deliver on neither eve.
+// "Calendario operativo", linked from https://www.poste.it/aggiornamenti-operativi.html) deliver on neither eve, nor
+// Poste Italiane on a 2 January that is a Saturday.
 const ITALIAN_EVES: Holidays = { days: (y) => [y.date(12, 24), y.date(12, 31)] };
 
 /** Carriers whose holidays differ from their country's other carriers': more in one country, or their own in each. */
@@ -625,7 +628,7 @@ const CARRIER_HOLIDAYS: Record<string, { country: string; also: Holidays } | { i
   // The national holidays it closes on besides the couriers'.
   'canada-post': { country: 'CA', also: { days: (y) => [y.easter(1), y.date(9, 30), y.date(11, 11)] } },
   brt: { country: 'IT', also: ITALIAN_EVES },
-  'poste-italiane': { country: 'IT', also: ITALIAN_EVES },
+  'poste-italiane': { country: 'IT', also: { days: (y) => [...ITALIAN_EVES.days(y), ...mod(y.date(1, 2) + 3, 7) === 5 ? [y.date(1, 2)] : []] } },
   'amazon-logistics': { instead: amazonHolidays },
   'amazon-order': { instead: amazonHolidays },
   'amazon-shipping': { instead: amazonHolidays },

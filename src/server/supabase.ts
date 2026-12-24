@@ -3972,6 +3972,15 @@ export class SupabaseServiceClient extends SupabaseClient {
     await this.request('/rest/v1/rpc/record_usage_metrics', { method: 'POST', body: {}, timeoutMs: 60_000 });
   }
 
+  /**
+   * Counts yesterday's measures of every carrier once it is over (`metrics.carrier_quality_days`); later calls find it
+   * counted. Rejects when a day of the last week could not be, once the others are.
+   */
+  async recordCarrierQuality(): Promise<void> {
+    const missed = await this.request('/rest/v1/rpc/record_carrier_quality', { method: 'POST', body: {}, timeoutMs: 60_000 });
+    if (typeof missed === 'string' && missed) throw new Error(`Carrier measures not counted: ${missed}`);
+  }
+
   /** Counts an install as seen today, by the keyed hash of its counting id. */
   /** Counts the parts of a carrier's page read once each, today (`metrics.carrier_page_reads`). */
   async recordCarrierPageReads(page: string, language: string, sections: readonly number[]): Promise<void> {

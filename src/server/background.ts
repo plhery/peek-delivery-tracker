@@ -613,6 +613,19 @@ export class SyncJobWorker {
         trigger: kind,
       });
     }
+    try {
+      await this.service.client.recordCarrierQuality();
+    } catch (maintenanceError) {
+      logOperationalEvent('carrier_quality_failed', {
+        error_type: errorType(maintenanceError),
+      }, 'error');
+      captureOperationalError(maintenanceError, {
+        component: 'usage-metrics',
+        operation: 'record_carrier_quality',
+        jobId,
+        trigger: kind,
+      });
+    }
     return archived;
   }
 

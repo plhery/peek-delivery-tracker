@@ -165,6 +165,7 @@ it('closes the check-in of a scheduled run lost with its worker as an error, bef
   vi.spyOn(client, 'forgetOldInboundMail').mockResolvedValue(0);
   vi.spyOn(client, 'putAwayUnconfirmedParcels').mockResolvedValue(0);
   vi.spyOn(client, 'recordUsageMetrics').mockResolvedValue();
+  vi.spyOn(client, 'recordCarrierQuality').mockResolvedValue();
   vi.spyOn(client, 'publicLookupUsageSummary').mockResolvedValue({ buckets: 0, p50: 0, p90: 0, max: 0, detection: { buckets: 0, p50: 0, p90: 0, max: 0 } });
   worker.start();
   await vi.advanceTimersByTimeAsync(1);
@@ -196,6 +197,7 @@ it('runs on when lost runs cannot be read, and leaves them alone when resuming a
   vi.spyOn(client, 'forgetOldInboundMail').mockResolvedValue(0);
   vi.spyOn(client, 'putAwayUnconfirmedParcels').mockResolvedValue(0);
   vi.spyOn(client, 'recordUsageMetrics').mockResolvedValue();
+  vi.spyOn(client, 'recordCarrierQuality').mockResolvedValue();
   vi.spyOn(client, 'publicLookupUsageSummary').mockResolvedValue({ buckets: 0, p50: 0, p90: 0, max: 0, detection: { buckets: 0, p50: 0, p90: 0, max: 0 } });
   worker.start();
   await vi.advanceTimersByTimeAsync(1);
@@ -234,6 +236,7 @@ it('finishes the persisted Sentry check-in when a replacement resumes the job', 
   vi.spyOn(client, 'forgetOldInboundMail').mockResolvedValue(0);
   vi.spyOn(client, 'putAwayUnconfirmedParcels').mockResolvedValue(0);
   vi.spyOn(client, 'recordUsageMetrics').mockResolvedValue();
+  vi.spyOn(client, 'recordCarrierQuality').mockResolvedValue();
   vi.spyOn(client, 'publicLookupUsageSummary').mockResolvedValue({ buckets: 0, p50: 0, p90: 0, max: 0, detection: { buckets: 0, p50: 0, p90: 0, max: 0 } });
   worker.start();
   await vi.advanceTimersByTimeAsync(1);

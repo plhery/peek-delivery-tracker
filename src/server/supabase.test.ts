@@ -817,6 +817,15 @@ describe('one-off parcels and their links', () => {
     expect(request).toHaveBeenCalledExactlyOnceWith('/rest/v1/rpc/record_usage_metrics', { method: 'POST', body: {}, timeoutMs: 60_000 });
   });
 
+  it('counts the measures of every carrier through a function', async () => {
+    const client = service();
+    const request = vi.spyOn(client, 'request').mockResolvedValueOnce(null);
+    await client.recordCarrierQuality();
+    expect(request).toHaveBeenCalledExactlyOnceWith('/rest/v1/rpc/record_carrier_quality', { method: 'POST', body: {}, timeoutMs: 60_000 });
+    request.mockResolvedValueOnce('2025-10-29 (23514)');
+    await expect(client.recordCarrierQuality()).rejects.toThrow('Carrier measures not counted: 2025-10-29 (23514)');
+  });
+
   it('changes a link and its alerts through functions, with ids, key hashes and endpoints in request bodies', async () => {
     const client = service();
     const hash = 'a'.repeat(64);

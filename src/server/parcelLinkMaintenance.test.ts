@@ -24,12 +24,13 @@ function scheduledRun() {
   const mail = vi.spyOn(client, 'forgetOldInboundMail').mockResolvedValue(0);
   const putAway = vi.spyOn(client, 'putAwayUnconfirmedParcels').mockResolvedValue(0);
   const usage = vi.spyOn(client, 'recordUsageMetrics').mockResolvedValue();
+  const quality = vi.spyOn(client, 'recordCarrierQuality').mockResolvedValue();
   const service = new TrackingSyncService(client);
   const sync = vi.spyOn(service, 'sync').mockResolvedValue(emptySyncSummary());
   const redetections = vi.spyOn(service, 'queueRedetections').mockResolvedValue(0);
   const state: BackgroundState = { workerHeartbeat: null, lastScheduledSync: null, nextScheduledSync: null,
     lastSummary: null, lastError: null, lastAutoArchived: 0 };
-  return { client, feedback, finish, inbox, mail, putAway, redetections, review, shopPages, state, sync, usage, worker: new SyncJobWorker(service, state) };
+  return { client, feedback, finish, inbox, mail, putAway, quality, redetections, review, shopPages, state, sync, usage, worker: new SyncJobWorker(service, state) };
 }
 
 it('forgets expired lookups, stopped links and finished alerts, and refreshes the usage gauges, after each scheduled sync', async () => {
@@ -166,20 +167,25 @@ it('finishes the scheduled sync when putting parcels to verify away fails, and r
   expect(state.lastError).toBeNull();
 });
 
-it('rewrites the usage counts after each scheduled sync, and finishes the sync when that fails', async () => {
-  const { client, finish, state, usage, worker } = scheduledRun();
+it.each([
+  ['usage', 'usage_metrics_failed', 'record'],
+  ['quality', 'carrier_quality_failed', 'record_carrier_quality'],
+] as const)('rewrites the usage counts and counts the carriers\' measures after each scheduled sync, and finishes it when %s fails', async (failing, event, operation) => {
+  const run = scheduledRun();
+  const { client, finish, quality, state, usage, worker } = run;
   vi.spyOn(client, 'forgetExpiredParcelLinks').mockResolvedValue({ links: 0, packages: 0, stopped: 0, alerts: 0 });
   vi.spyOn(client, 'publicLookupUsageSummary').mockResolvedValue({ buckets: 0, p50: 0, p90: 0, max: 0, detection: { buckets: 0, p50: 0, p90: 0, max: 0 } });
   const failure = new SupabaseError('database down', 503);
-  usage.mockRejectedValue(failure);
+  run[failing].mockRejectedValue(failure);
   const report = vi.spyOn(monitoring, 'captureOperationalError').mockReturnValue(null);
   const logged = vi.spyOn(monitoring, 'logOperationalEvent');
   worker.start();
   await vi.advanceTimersByTimeAsync(1);
   worker.stop();
   expect(usage).toHaveBeenCalledOnce();
-  expect(report).toHaveBeenCalledExactlyOnceWith(failure, expect.objectContaining({ component: 'usage-metrics', operation: 'record' }));
-  expect(logged).toHaveBeenCalledWith('usage_metrics_failed', { error_type: 'SupabaseError' }, 'error');
+  expect(quality).toHaveBeenCalledOnce();
+  expect(report).toHaveBeenCalledExactlyOnceWith(failure, expect.objectContaining({ component: 'usage-metrics', operation }));
+  expect(logged).toHaveBeenCalledWith(event, { error_type: 'SupabaseError' }, 'error');
   expect(finish).toHaveBeenCalledExactlyOnceWith('job', worker.workerId, { result: expect.anything() });
   expect(state.lastError).toBeNull();
 });

@@ -677,7 +677,10 @@ window or open and failing in it, lookups and refreshes only (an open one nothin
 whose checks answered, waits unlisted until it fails, recovers or closes), carriers whose direct step failed ten times
 or more while the check still answered (no alert reads these; the weekly review runs the file with `hours=168`, as
 samples are kept a week), the hours with ten FedEx checks or more and none that FedEx itself answered (its browser
-step refused or not asked, so providers served them or nothing did), the unfinished parcels a provider tracks, grouped by type, carrier and
+step refused or not asked, so providers served them or nothing did), the carriers that got worse the day before
+(`metrics.carrier_worse`, by measure, with up to three parcels by short id) and, in the window that holds Friday 17:00 UTC, the three
+carriers with the most parcels touched by one measure in the week, as one line: a carrier as bad as ever never got worse
+(what a lane judged fine goes into `judged` there, with its day and the reason), the unfinished parcels a provider tracks, grouped by type, carrier and
 provider, with `why` they stay with it, followed parcels not checked for 24 h (a scheduler fault: an
 account's parcel with a scan, or a lookup with an alert or a link opened in 24 h, listed at 26 h since one checked once a
 day falls due at 24 h and a busy run takes it up to an hour late; one whose check was queued in the last
@@ -708,7 +711,7 @@ Each row names the lane that acts on it:
   `not_found`), an adapter that refuses a number its carrier issues or answers it only in part with no provider filling in
   the rest, without movement, on
   local clocks only, without dates or behind a provider's delivered or returned stage, a scan dated in the future, wording no map reads, a reader's answer that a carrier's status, steps,
-  times or places are off;
+  times or places are off, a carrier that got worse;
 - **captcha**: an adapter stopped by a verification or captcha page;
 - **delivery-tracker**: the app's routing, such as parcels left with a provider although
   their carrier's adapter answers other parcels and was not asked for them at the latest check (for a parcel
@@ -716,7 +719,7 @@ Each row names the lane that acts on it:
   set aside as older than the parcel's newest scan without the parcel showing that answer's
   newest scan, a check whose worker died, a generated track (`looping_track`), a stage that went
   back, an expected day dropped, a planned step past its time that its carrier did not write
-  ahead, or a reader's answer that gives no reason.
+  ahead, saved stages that are more often not the newest scan's, or a reader's answer that gives no reason.
 
 A parcel a provider tracks can also be **dormant**, not checked for 24 h because nobody
 follows it any more, whatever its last check stored, a failure included, or need **none**: its carrier answers and the provider's fuller history
@@ -807,6 +810,21 @@ own rate limit, is up: the minutes it refused every lookup, through any step, fo
 hour, until it answered again, count apart as minutes challenged. A state timeline shows each day's minutes down for
 the 20 carriers down longest in the range, beside the carriers ranked by hours down and refusing. Universal providers
 are not carriers there.
+
+`metrics.carrier_quality_days` keeps the same twelve measures of every carrier for each UTC day, universal providers
+included under their own names: whether it answered for the parcels it should know, whether its scans came late, dated
+ahead, without a stage or a place, or twice, whether the saved status is the newest scan's, and whether the promised
+day was there and kept. Each is a number of parcels out of the parcels it could touch, so a small carrier reads as a
+big one does; the table's comments define them, and `metrics.carrier_measures` gives a row per measure. The scheduled
+sync calls `record_carrier_quality` after its counts (`carrier_quality_failed` when that fails), which counts the day
+that ended, once: a stored day is final, whatever happens to its rows later. A day missed is made up for within a week;
+`select metrics.record_carrier_quality('<day>')` fills an older one, as far back as the checks are kept (90 days). The
+"Tracking quality" row shows the carriers by the measure chosen at the top of the dashboard.
+
+`metrics.carrier_worse(day)` names the carriers that got clearly worse than their own past by a measure, for the review
+below: the day and the one before against the 28 days before them, by the thresholds in its comment, once an episode.
+What slows every carrier at once is taken off lateness, first scans and kept days, and from 24 December to 3 January
+those and the missing expected days are neither told nor compared with. A move without a place is never told.
 
 The week's goals and the ten carriers that hold most of the gap:
 

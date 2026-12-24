@@ -298,6 +298,9 @@ psql "$database_url" -X -v ON_ERROR_STOP=1 \
   -f "$repo_root/supabase/tests/carrier_health_days.sql"
 
 psql "$database_url" -X -v ON_ERROR_STOP=1 \
+  -f "$repo_root/supabase/tests/carrier_quality_days.sql"
+
+psql "$database_url" -X -v ON_ERROR_STOP=1 \
   -f "$repo_root/supabase/tests/app_notices.sql"
 
 psql "$database_url" -X -v ON_ERROR_STOP=1 \
@@ -615,6 +618,22 @@ if [[ "$direct_rescued" != "review-direct|adapters|15|14|12|challenge" ]]; then
   echo "direct steps behind a fallback: carrier|lane|direct_checks|failed|rescued|usual = '$direct_rescued'" >&2
   exit 1
 fi
+
+# A carrier that got worse is told the day after; one as bad as ever, once a week on Friday, what a lane judged fine aside.
+psql "$database_url" -X -q -f "$repo_root/supabase/tests/review_carriers_worse.sql"
+for told in 'T16:30Z|' 'T17:30Z|review-bad failed 63 of 70 (59000003); review-worse failed 5 of 70 (59000001 59000002)|adapters'; do
+  measures=$(psql "$database_url" -X -A -F '|' -v hours=1 -v until="2026-01-02${told%%|*}" -f "$repo_root/ops/review/signals.sql" \
+    | awk '/^== Carriers (that got worse|always worst)/ { section = 1; next } /^== / { section = 0 } section' \
+    | grep '^review-' || true)
+  expected="review-worse|failed|adapters|5 of 20|0 of 280|59000001 59000002"
+  [[ -z "${told#*|}" ]] || expected+=$'\n'"${told#*|}"
+  if [[ "$measures" != "$expected" ]]; then
+    echo "carriers that got worse, and the week's worst, at ${told%%|*}: '$measures' instead of '$expected'" >&2
+    exit 1
+  fi
+done
+psql "$database_url" -X -q -v ON_ERROR_STOP=1 -c "delete from metrics.carrier_quality_days where day < '2026-01-02'" \
+  -c "delete from private.carrier_quality_parcels where day < '2026-01-02'"
 
 # A check the fence refused saved nothing: the stale stage it loaded is no step back.
 psql "$database_url" -X -q -f "$repo_root/supabase/tests/review_step_backs.sql"

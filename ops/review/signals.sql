@@ -505,6 +505,57 @@ group by back
 having count(*) >= 10 and count(*) filter (where own ~ ':ok\M') = 0
 order by back;
 
+\echo '== Carriers that got worse: by one of the measures of yesterday (UTC) against the carrier''s own 28 days before,'
+\echo '   told once an episode (metrics.carrier_worse), listed for the day after. parcels: up to three of them by short id'
+\echo '   touched: parcels of those counted over yesterday and the day before; past: the same over the 28 days before those'
+\echo '   failed: never answered for a known parcel, with an error; unanswered: nobody else did either; lost: had given'
+\echo '   scans and gives none now; no_first_scan: three days after it was added; late: a scan missing from an answer'
+\echo '   over 6 h after its time; ahead: a scan dated after it was stored; no_stage: words no rule reads; twice: one step'
+\echo '   stored twice; not_newest: the saved stage is not the newest scan''s, a late label aside; day_missed: delivered on a'
+\echo '   later day than promised; no_day: on its way without an expected day. A parcel counts once on each day'
+select worse.carrier, worse.measure, worse.lane, worse.touched || ' of ' || worse.counted as touched,
+       worse.past_touched || ' of ' || worse.past_counted as past, named.parcels
+from metrics.carrier_worse((:upto at time zone 'UTC')::date - 1) as worse
+cross join lateral (
+  select array_to_string((array_agg(distinct one.id))[1:3], ' ') as parcels
+  from private.carrier_quality_parcels as kept cross join lateral unnest(kept.parcels) as one (id)
+  where kept.carrier = worse.carrier and kept.measure = worse.measure
+    and kept.day between (:upto at time zone 'UTC')::date - 2 and (:upto at time zone 'UTC')::date - 1
+) as named
+order by worse.touched desc, worse.carrier, worse.measure;
+
+\echo '== Carriers always worst: the three with the most parcels touched by one measure in the week before Friday 17:00 UTC,'
+\echo '   each parcel counted once a day, listed when the window holds that hour. A carrier as bad as ever is never in the section above. Those known to be'
+\echo '   down are left out, and so is what a lane judged fine: add it to `judged` below with its day and the reason'
+with judged (carrier, measure, judged_on, because) as (values
+  ('brt', 'ahead', date '2026-12-24', 'It lists a delivery round before the round starts')
+),
+friday as (
+  select date_trunc('week', (:upto at time zone 'UTC') - interval '4 days 17 hours') + interval '4 days 17 hours' as told_at
+),
+week as (
+  select one.carrier, one.measure, sum(one.touched) as touched, sum(one.counted) as counted,
+         max(one.day) filter (where one.touched > 0) as last_day
+  from friday
+  join metrics.carrier_measures as one on one.day between friday.told_at::date - 7 and friday.told_at::date - 1
+  where friday.told_at >= :since at time zone 'UTC'
+    and one.measure in ('failed', 'lost', 'ahead', 'no_stage', 'twice', 'not_newest')
+    and not exists (select from judged where judged.carrier = one.carrier and judged.measure = one.measure)
+    and not exists (select from metrics.known_down as known where known.source = one.carrier and known.until >= friday.told_at::date)
+  group by one.carrier, one.measure
+),
+worst as (
+  select * from (select distinct on (carrier) * from week where touched > 0 order by carrier, touched desc, measure) as one
+  order by touched desc, carrier
+  limit 3
+)
+select string_agg(format('%s %s %s of %s (%s)', worst.carrier, worst.measure, worst.touched, worst.counted,
+         array_to_string(named.parcels, ' ')), '; ' order by worst.touched desc, worst.carrier) as worst, 'adapters' as lane
+from worst
+left join private.carrier_quality_parcels as named
+  on named.carrier = worst.carrier and named.measure = worst.measure and named.day = worst.last_day
+having count(*) > 0;
+
 \echo '== Unfinished parcels a provider tracks, by the carrier that could take them (new: added in the window)'
 \echo '   carriers: no carrier known; adapters: the adapter refuses, fails or half-answers the number, answered it without'
 \echo '   movement, on local clocks only, without dates or behind a provider''s delivered or returned stage, or gave no'

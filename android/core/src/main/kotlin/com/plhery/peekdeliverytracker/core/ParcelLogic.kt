@@ -600,10 +600,12 @@ fun Parcel.notice(now: Instant = AppClock.now()): ParcelAttention? {
 }
 
 /**
- * Whether a card says the latest update failed: not for a number only the owner can correct, nor for a parcel with no
- * scans whose carrier could not be reached yet, whose status says it waits for that carrier.
+ * Whether a card says the latest update failed: not for a delivered parcel, one its owner marked as delivered among them,
+ * nor for a number only the owner can correct, nor for a parcel with no scans whose carrier could not be reached yet,
+ * whose status says it waits for that carrier.
  */
-val Parcel.updateFailed: Boolean get() = syncStatus == SyncStatus.Error && !numberToCheck && awaitedCarrier == null
+val Parcel.updateFailed: Boolean
+    get() = syncStatus == SyncStatus.Error && currentStage != TrackingStage.Delivered && !numberToCheck && awaitedCarrier == null
 
 fun Parcel.attention(now: Instant = AppClock.now()): ParcelAttention? {
     // On its way back to its sender, whatever its newest scan says.

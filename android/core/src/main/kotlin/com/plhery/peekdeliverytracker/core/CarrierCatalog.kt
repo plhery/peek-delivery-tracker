@@ -824,7 +824,7 @@ class CarrierCatalog private constructor(
                 if (match.trackingNumber.isNotEmpty() && stands) keep(match)
             }
             val prose = withoutLabelsOrder(
-                blanking(percentEscape, blanking(linkPattern, withoutBankAccounts(line), caseInsensitive = true), caseInsensitive = true),
+                blanking(percentEscape, blanking(linkPattern, withoutAccounts(line), caseInsensitive = true), caseInsensitive = true),
             )
             val candidates = mutableListOf<Candidate>()
             for (shape in candidatePatterns) {
@@ -936,7 +936,7 @@ class CarrierCatalog private constructor(
      * next number is read as the first one is, with its label put right before it.
      */
     private fun listedNumbers(line: String): List<TrackingInputMatch> {
-        var prose = withoutOrders(blanking(linkPattern, withoutBankAccounts(line), caseInsensitive = true))
+        var prose = withoutOrders(blanking(linkPattern, withoutAccounts(line), caseInsensitive = true))
         val listed = mutableListOf<TrackingInputMatch>()
         repeat(MOST_LABELS_PER_LINE) {
             var labelled = labelledTrackingNumber(prose) ?: return listed
@@ -1568,7 +1568,7 @@ class CarrierCatalog private constructor(
     private fun uncertainNumber(text: String): TrackingInputMatch? {
         val candidates = LinkedHashMap<String, Pair<String, Boolean>>()
         for (line in text.split("\n")) {
-            val prose = withoutLabelsOrder(withoutOrders(blanking(linkPattern, withoutBankAccounts(line), caseInsensitive = true)))
+            val prose = withoutLabelsOrder(withoutOrders(blanking(linkPattern, withoutAccounts(line), caseInsensitive = true)))
             val introduced = numberWords?.let { matches(prose, it, caseInsensitive = true) } ?: false
             for (shape in candidatePatterns) {
                 for (hit in hits(prose, shape.pattern, shape.caseInsensitive)) {
@@ -2916,6 +2916,20 @@ class CarrierCatalog private constructor(
             }
             return out
         }
+
+        /** The two-letter codes a US address writes before its ZIP code: the states, DC, the territories and military mail. */
+        private const val US_STATES = "AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY" +
+            "|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|DC|PR|VI|GU|AS|MP|AA|AE|AP"
+
+        /**
+         * A US address's state and ZIP+4 ("Springfield, IL 62704-1234 US"): with the country after it, its letters and
+         * nine digits read as a UPU number whenever the ninth digit happens to be the check digit (`US_STATE_ZIP` in
+         * src/peek/lookup/reading.ts).
+         */
+        private const val US_STATE_ZIP = "(?<![\\p{L}\\p{N}])(?:$US_STATES)[ \\t]+[0-9]{5}-[0-9]{4}(?![\\p{L}\\p{N}-])"
+
+        /** A line without its bank accounts ([withoutBankAccounts]) and US states with their ZIP+4, no part of a parcel's number. */
+        private fun withoutAccounts(line: String): String = blanking(US_STATE_ZIP, withoutBankAccounts(line))
 
         /** Letters a scanner or a tired eye reads where a label prints a digit, and the other way around. */
         private val digitForLetter: Map<String, String> by lazy { characters(readingRules?.lookalikes?.digitForLetter) }

@@ -1916,6 +1916,11 @@ final class ParcelLogicTests: XCTestCase {
             XCTAssertNil(refused.notice(now: now))
             XCTAssertFalse(refused.updateFailed)
         }
+        // Marked as delivered by hand, the parcel needs no further update.
+        var marked = failed
+        marked.markedDeliveredAt = "2026-08-08T10:00:00Z"
+        XCTAssertEqual(marked.currentStage, .delivered)
+        XCTAssertFalse(marked.updateFailed)
 
         // A generated track, however old and whatever the latest check (parcelPriority.test.ts).
         let trackID = UUID()

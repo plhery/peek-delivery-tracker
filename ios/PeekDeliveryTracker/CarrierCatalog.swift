@@ -1479,7 +1479,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             }
             let prose = Self.withoutLabelsOrder(Self.blanking(
                 Self.percentEscapePattern,
-                in: Self.blanking(Self.linkPattern, in: Self.withoutBankAccounts(line), caseInsensitive: true),
+                in: Self.blanking(Self.linkPattern, in: Self.withoutAccounts(line), caseInsensitive: true),
                 caseInsensitive: true
             ))
             var candidates: [(range: NSRange, number: String)] = []
@@ -1621,7 +1621,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// prove no carrier, or `numbers(in:)` has them; the label says they are all parcels' as it does of one alone. A
     /// list's next number is read as the first one is, with its label put right before it.
     private func listedNumbers(_ line: String) -> [TrackingInputMatch] {
-        var prose = Self.withoutOrders(Self.blanking(Self.linkPattern, in: Self.withoutBankAccounts(line), caseInsensitive: true)) as NSString
+        var prose = Self.withoutOrders(Self.blanking(Self.linkPattern, in: Self.withoutAccounts(line), caseInsensitive: true)) as NSString
         var listed: [TrackingInputMatch] = []
         for _ in 0..<Self.mostLabelsPerLine {
             guard var labelled = labelledTrackingNumber(prose as String),
@@ -2354,7 +2354,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         var candidates: [String: (number: String, introduced: Bool)] = [:]
         for line in text.components(separatedBy: "\n") {
             let prose = Self.withoutLabelsOrder(
-                Self.withoutOrders(Self.blanking(Self.linkPattern, in: Self.withoutBankAccounts(line), caseInsensitive: true))
+                Self.withoutOrders(Self.blanking(Self.linkPattern, in: Self.withoutAccounts(line), caseInsensitive: true))
             )
             let introduced = Self.numberWords.map { Self.matches(prose, pattern: $0, caseInsensitive: true) } ?? false
             for shape in Self.candidatePatterns {
@@ -3442,6 +3442,20 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             }
         }
         return String(decoding: out, as: UTF16.self)
+    }
+
+    /// The two-letter codes a US address writes before its ZIP code: the states, DC, the territories and military mail.
+    private static let usStates = "AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK"
+        + "|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|DC|PR|VI|GU|AS|MP|AA|AE|AP"
+
+    /// A US address's state and ZIP+4 ("Springfield, IL 62704-1234 US"): with the country after it, its letters and nine
+    /// digits read as a UPU number whenever the ninth digit happens to be the check digit (`US_STATE_ZIP` in
+    /// src/peek/lookup/reading.ts).
+    private static let usStateZipPattern = "(?<![\\p{L}\\p{N}])(?:\(usStates))[ \\t]+[0-9]{5}-[0-9]{4}(?![\\p{L}\\p{N}-])"
+
+    /// A line without its bank accounts (`withoutBankAccounts`) and US states with their ZIP+4, no part of a parcel's number.
+    private static func withoutAccounts(_ line: String) -> String {
+        blanking(usStateZipPattern, in: withoutBankAccounts(line))
     }
 
     /// A host name, which a link's words may put after a tracking word ("clicktracking-ab1.email-example.com", a mailing

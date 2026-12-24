@@ -445,6 +445,11 @@
       "numbers": []
     },
     {
+      "text": "Jane Example\nSpringfield, IL 62704-1124 US\nTrack your shipment: 1ZDEMO202600000001",
+      "numbers": [],
+      "why": "A US address's state and ZIP+4 with the country after them are no international parcel number."
+    },
+    {
       "text": "0034 0434 1610\n9400 0007",
       "numbers": [],
       "why": "One number broken over its lines names its carrier whole, and no line of it does."

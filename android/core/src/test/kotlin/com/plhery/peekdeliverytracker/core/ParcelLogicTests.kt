@@ -2096,6 +2096,10 @@ class ParcelLogicTests {
             assertNull(refused.notice(now))
             assertFalse(refused.updateFailed)
         }
+        // Marked as delivered by hand, the parcel needs no further update.
+        val marked = failed.copy(markedDeliveredAt = "2026-08-08T10:00:00Z")
+        assertEquals(TrackingStage.Delivered, marked.currentStage)
+        assertFalse(marked.updateFailed)
 
         // A generated track, however old and whatever the latest check (parcelPriority.test.ts).
         val trackId = UUID.randomUUID()

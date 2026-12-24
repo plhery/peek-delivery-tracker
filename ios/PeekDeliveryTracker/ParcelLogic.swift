@@ -542,9 +542,10 @@ extension Parcel {
         return reason == .syncError && numberToCheck ? nil : reason
     }
 
-    /// Whether a card says the latest update failed: not for a number only the owner can correct, nor for a parcel with no
-    /// scans whose carrier could not be reached, whose status says it waits for that carrier.
-    var updateFailed: Bool { syncStatus == .error && !numberToCheck && awaitedCarrier == nil }
+    /// Whether a card says the latest update failed: not for a delivered parcel, one its owner marked as delivered among
+    /// them, nor for a number only the owner can correct, nor for a parcel with no scans whose carrier could not be
+    /// reached, whose status says it waits for that carrier.
+    var updateFailed: Bool { syncStatus == .error && currentStage != .delivered && !numberToCheck && awaitedCarrier == nil }
 
     func attention(now: Date = Date()) -> ParcelAttention? {
         // On its way back to its sender, whatever its newest scan says.

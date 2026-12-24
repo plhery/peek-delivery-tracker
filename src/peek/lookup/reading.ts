@@ -582,17 +582,37 @@ const MOST_NUMBERS_PER_LABEL = 20;
 /** What parts the numbers of a list: a comma, a semicolon, a stroke, an ampersand or a word for "and". */
 const LIST_SEPARATOR = String.raw`\s*(?:[,;/&+](?:\s*(?:and|und|et|y|e|en|i|и|та)(?=\s))?|(?<=\s)(?:and|und|et|y|e|en|i|и|та)(?=\s))\s*`;
 
+/** The shortest number read out of a list its writer parted with spaces alone: a number's own groups are shorter. */
+export const SHORTEST_BETWEEN_SPACES = 10;
+
+/**
+ * Whether a space alone parts a number from the next: each is longer than the groups a number is printed in and fits a
+ * carrier, and no carrier claims the first and the groups after it, in the order written, as one with certainty.
+ */
+function partedBySpace(groups: string[]): boolean {
+  return groups.slice(0, 2).every((each) => each.length >= SHORTEST_BETWEEN_SPACES && detectCarrierMatch(each, IN_TEXT).confidence !== 'none')
+    && groups.every((_, last) => !last || detectCarrierMatch(groups.slice(0, last + 1).join(' ')).confidence !== 'high');
+}
+
 /**
  * How much of a text parts a label's number from the next one it gives ("1234567899, 9987654321"), or 0 when none
  * follows. The next is printed exactly as the first is, its digits, letters and groups in the same places, so a count,
- * a price or a phone number after it is none; nor is a number that opens with a 0 where the first does not.
+ * a price or a phone number after it is none; nor is a number that opens with a 0 where the first does not. With
+ * `spaced`, a space alone parts two that can only be two (`partedBySpace`).
  */
-function separatorBeforeNext(printed: string, rest: string): number {
+function separatorBeforeNext(printed: string, rest: string, spaced: boolean): number {
   const alike = [...printed].map((char, index) => {
     if (/\d/.test(char)) return index ? String.raw`\d` : char === '0' ? '0' : '[1-9]';
     return /\p{L}/u.test(char) ? String.raw`\p{L}` : /\s/.test(char) ? String.raw`\s` : `[${literal(char)}]`;
   }).join('');
-  return new RegExp(String.raw`^(${LIST_SEPARATOR})${alike}(?![\p{L}\d]|[.\-]\d)`, 'iu').exec(rest)?.[1]!.length ?? 0;
+  const parted = (by: string) => new RegExp(String.raw`^(${by})${alike}(?![\p{L}\d]|[.\-]\d)`, 'iu').exec(rest)?.[1]!.length ?? 0;
+  const separator = parted(LIST_SEPARATOR);
+  if (separator || !spaced || /\s/.test(printed)) return separator;
+  const space = parted(String.raw`\s+`);
+  if (!space) return 0;
+  // Three such groups can be one number of thirty digits or more, whatever the last ones open with.
+  const [after] = new RegExp(String.raw`^(?:\s+[\p{L}\d]{1,${printed.length}}(?![\p{L}\d])){1,3}`, 'iu').exec(rest) ?? [''];
+  return partedBySpace([printed, ...after.trim().split(/\s+/)]) ? space : 0;
 }
 
 /** A number a label stands right before, and the line's words up to it. */
@@ -607,9 +627,10 @@ interface LabelRead {
 /**
  * The numbers labels stand right before, as the parser reads one (`keywordNumberMatchInText`), at most
  * MOST_LABELS_PER_LINE on each line, in the order written, and after each those its label lists ("Tracking number(s):
- * 1234567899, 9987654321"). Order numbers, bank accounts, shipping dates and links are no part of a line's words.
+ * 1234567899, 9987654321"). Order numbers, bank accounts, shipping dates and links are no part of a line's words. With
+ * `spaced`, a space alone can part a list's numbers.
  */
-function* labelReads(text: string): Generator<LabelRead> {
+function* labelReads(text: string, spaced = false): Generator<LabelRead> {
   for (const line of text.split(/\r?\n/)) {
     let prose = withoutOrders(withoutAccounts(lineWords(line)).replace(SHIPPING_DATE, ' '));
     for (let label = 0; label < MOST_LABELS_PER_LINE; label += 1) {
@@ -619,15 +640,16 @@ function* labelReads(text: string): Generator<LabelRead> {
       const before = prose.slice(0, start);
       yield { match, before, listed: false };
       // A list's next number is read as the first one is, with its label put right before it.
-      const printed = prose.slice(start, end);
+      let printed = prose.slice(start, end);
       prose = prose.slice(end);
       for (let listed = 1; listed < MOST_NUMBERS_PER_LABEL && printed; listed += 1) {
-        const parted = separatorBeforeNext(printed, prose);
+        const parted = separatorBeforeNext(printed, prose, spaced);
         const number = prose.slice(parted, parted + printed.length);
         const next = parted ? keywordNumberMatchInText(before + prose.slice(parted)) : undefined;
         if (!next || normalizeTrackingNumber(next.trackingNumber) !== normalizeTrackingNumber(number)) break;
         yield { match: next, before, listed: true };
         prose = prose.slice(parted + printed.length);
+        printed = number;
       }
     }
   }
@@ -662,10 +684,11 @@ export function labelledNumbersInText(text: string, trust?: TextTrust): NumberIn
 /**
  * The numbers one tracking label lists, when it lists several: "Tracking number(s): 1234567899, 9987654321". Their
  * shapes prove no carrier, or `numbersInText` has them; the label says they are all parcels' as it does of one alone.
+ * A space alone parts them too: whoever pasted the text sees the list, as no one does for an email's.
  */
 export function listedNumbersInText(text: string): NumberInText[] {
   const lists: Map<string, NumberInText>[] = [];
-  for (const { match, listed } of labelReads(text)) {
+  for (const { match, listed } of labelReads(text, true)) {
     if (!listed) lists.push(new Map());
     const normalized = normalizeTrackingNumber(match.trackingNumber);
     if (match.confidence !== 'none' && !nonTrackingShape(normalized)) lists.at(-1)!.set(normalized, { normalized, match });

@@ -1643,7 +1643,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// The numbers one tracking label lists on a line, when it lists several, as the front door reads them
     /// (`listedNumbersInText` in src/peek/lookup/reading.ts): "Tracking number(s): 1234567899, 9987654321". Their shapes
     /// prove no carrier, or `numbers(in:)` has them; the label says they are all parcels' as it does of one alone. A
-    /// list's next number is read as the first one is, with its label put right before it.
+    /// list's next number is read as the first one is, with its label put right before it. A space alone parts them too.
     private func listedNumbers(_ line: String) -> [TrackingInputMatch] {
         var prose = Self.withoutOrders(Self.lineWords(line)) as NSString
         var listed: [TrackingInputMatch] = []
@@ -1651,7 +1651,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             guard var labelled = labelledTrackingNumber(prose as String),
                   let span = Self.numberSpan(in: prose, labelled.number) else { return listed }
             let before = prose.substring(to: span.location)
-            let printed = prose.substring(with: span)
+            var printed = prose.substring(with: span)
             prose = prose.substring(from: NSMaxRange(span)) as NSString
             var list: [(normalized: String, match: TrackingInputMatch)] = []
             for _ in 0..<Self.mostNumbersPerLabel {
@@ -1659,11 +1659,12 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
                 let match = namedDetection(labelled.number, carriers: labelled.carriers)
                 if match.confidence != .none, Self.nonTrackingShape(normalized, catalog: self) == nil,
                    !list.contains(where: { $0.normalized == normalized }) { list.append((normalized, match)) }
-                guard let parted = Self.separatorBeforeNext(printed, in: prose as String),
+                guard let parted = separatorBeforeNext(printed, in: prose as String),
                       let next = labelledTrackingNumber(before + prose.substring(from: parted)) else { break }
                 let alike = NSRange(location: parted, length: span.length)
                 guard Self.normalize(next.number) == Self.normalize(prose.substring(with: alike)) else { break }
                 labelled = next
+                printed = prose.substring(with: alike)
                 prose = prose.substring(from: NSMaxRange(alike)) as NSString
             }
             if list.count > 1 { listed += list.map(\.match) }
@@ -1687,16 +1688,33 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         return nil
     }
 
+    /// Whether a space alone parts a number from the next: each is longer than the groups a number is printed in and fits
+    /// a carrier, and no carrier claims the first and the groups after it, in the order written, as one with certainty.
+    private func partedBySpace(_ groups: [String]) -> Bool {
+        groups.prefix(2).allSatisfy { each in
+            each.utf16.count >= Self.shortestBetweenSpaces && detect(each, inText: true).confidence != .none
+        } && groups.indices.dropFirst().allSatisfy { detect(groups[...$0].joined(separator: " ")).confidence != .high }
+    }
+
     /// How much of a text parts a label's number from the next one it gives ("1234567899, 9987654321"), in UTF-16 units,
     /// or nil when none follows. The next is printed exactly as the first is, its digits, letters and groups in the same
     /// places, so a count, a price or a phone number after it is none; nor is a number that opens with a 0 where the
-    /// first does not.
-    private static func separatorBeforeNext(_ printed: String, in rest: String) -> Int? {
+    /// first does not. A space alone parts two that can only be two (`partedBySpace`).
+    private func separatorBeforeNext(_ printed: String, in rest: String) -> Int? {
         let alike = printed.enumerated().map { index, character in
             if character.isASCII, character.isNumber { return index > 0 ? "[0-9]" : character == "0" ? "0" : "[1-9]" }
             return character.isLetter ? "\\p{L}" : character.isWhitespace ? "\\s" : "[\\\(character)]"
         }.joined()
-        return capture(rest, pattern: "^(\(listSeparatorPattern))\(alike)(?![\\p{L}0-9]|[.\\-][0-9])", caseInsensitive: true)?.utf16.count
+        let parted = { (by: String) in
+            Self.capture(rest, pattern: "^(\(by))\(alike)(?![\\p{L}0-9]|[.\\-][0-9])", caseInsensitive: true)?.utf16.count
+        }
+        if let separator = parted(Self.listSeparatorPattern) { return separator }
+        // Three such groups can be one number of thirty digits or more, whatever the last ones open with.
+        let groups = "^((?:\\s+[\\p{L}0-9]{1,\(printed.utf16.count)}(?![\\p{L}0-9])){1,3})"
+        guard !Self.matches(printed, pattern: "\\s"), let space = parted("\\s+"),
+              let after = Self.capture(rest, pattern: groups, caseInsensitive: true),
+              partedBySpace([printed] + Self.words(after)) else { return nil }
+        return space
     }
 
     /// The most labels read on one line: a row of a shipping email names a parcel or two.

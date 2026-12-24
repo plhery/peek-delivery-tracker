@@ -959,7 +959,7 @@ class CarrierCatalog private constructor(
      * The numbers one tracking label lists on a line, when it lists several, as the front door reads them
      * (`listedNumbersInText` in src/peek/lookup/reading.ts): "Tracking number(s): 1234567899, 9987654321". Their shapes
      * prove no carrier, or [numbers] has them; the label says they are all parcels' as it does of one alone. A list's
-     * next number is read as the first one is, with its label put right before it.
+     * next number is read as the first one is, with its label put right before it. A space alone parts them too.
      */
     private fun listedNumbers(line: String): List<TrackingInputMatch> {
         var prose = withoutOrders(lineWords(line))
@@ -968,7 +968,7 @@ class CarrierCatalog private constructor(
             var labelled = labelledTrackingNumber(prose) ?: return listed
             val (start, end) = numberSpan(prose, labelled.number) ?: return listed
             val before = prose.substring(0, start)
-            val printed = prose.substring(start, end)
+            var printed = prose.substring(start, end)
             prose = prose.substring(end)
             val list = LinkedHashMap<String, TrackingInputMatch>()
             for (place in 1..MOST_NUMBERS_PER_LABEL) {
@@ -977,8 +977,10 @@ class CarrierCatalog private constructor(
                 if (match.confidence != CarrierMatch.Confidence.None && nonTrackingShape(normalized, this) == null) list[normalized] = match
                 val parted = separatorBeforeNext(printed, prose) ?: break
                 labelled = labelledTrackingNumber(before + prose.substring(parted)) ?: break
-                if (normalize(labelled.number) != normalize(prose.substring(parted, parted + printed.length))) break
+                val next = prose.substring(parted, parted + printed.length)
+                if (normalize(labelled.number) != normalize(next)) break
                 prose = prose.substring(parted + printed.length)
+                printed = next
             }
             if (list.size > 1) listed += list.values
         }
@@ -1002,6 +1004,7 @@ class CarrierCatalog private constructor(
      * How much of a text parts a label's number from the next one it gives ("1234567899, 9987654321"), or null when none
      * follows. The next is printed exactly as the first is, its digits, letters and groups in the same places, so a
      * count, a price or a phone number after it is none; nor is a number that opens with a 0 where the first does not.
+     * A space alone parts two that can only be two ([partedBySpace]).
      */
     private fun separatorBeforeNext(printed: String, rest: String): Int? {
         val alike = printed.withIndex().joinToString("") { (index, char) ->
@@ -1012,8 +1015,22 @@ class CarrierCatalog private constructor(
                 else -> "[\\$char]"
             }
         }
-        return capture(rest, "^($LIST_SEPARATOR)$alike(?![\\p{L}0-9]|[.\\-][0-9])", caseInsensitive = true)?.length
+        fun parted(by: String) = capture(rest, "^($by)$alike(?![\\p{L}0-9]|[.\\-][0-9])", caseInsensitive = true)?.length
+        parted(LIST_SEPARATOR)?.let { return it }
+        if (matches(printed, "\\s")) return null
+        val space = parted("\\s+") ?: return null
+        // Three such groups can be one number of thirty digits or more, whatever the last ones open with.
+        val after = capture(rest, "^((?:\\s+[\\p{L}0-9]{1,${printed.length}}(?![\\p{L}0-9])){1,3})", caseInsensitive = true)
+        return space.takeIf { partedBySpace(listOf(printed) + after.orEmpty().splitOnWhitespace()) }
     }
+
+    /**
+     * Whether a space alone parts a number from the next: each is longer than the groups a number is printed in and fits a
+     * carrier, and no carrier claims the first and the groups after it, in the order written, as one with certainty.
+     */
+    private fun partedBySpace(groups: List<String>): Boolean = groups.take(2).all { each ->
+        each.length >= SHORTEST_BETWEEN_SPACES && detect(each, inText = true).confidence != CarrierMatch.Confidence.None
+    } && (2..groups.size).all { detect(groups.take(it).joinToString(" ")).confidence != CarrierMatch.Confidence.High }
 
     private fun parseTrimmed(input: String): TrackingInputMatch {
         // Runs a link held in mixed letter cases, and a redirect's own values, which the text read after the links skips too.

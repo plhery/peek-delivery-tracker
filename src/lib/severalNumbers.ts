@@ -1,4 +1,4 @@
-import { certainNumbers, linkedNumbersOnce, numberAlone, withListedNumbers, type NumberInText } from '../peek/lookup/reading';
+import { certainNumbers, linkedNumbersOnce, numberAlone, SHORTEST_BETWEEN_SPACES, withListedNumbers, type NumberInText } from '../peek/lookup/reading';
 import type { CarrierFrom, CarrierId, NewParcelInput } from '../types';
 import { isAmazonTrackingNumber, requiresAmazonAccount } from './amazon';
 import { carrierRequirements, isPickupCode, normalizeTrackingNumber, notTrackingNumber, readTrackingInput, requirementSatisfied } from './carriers';
@@ -7,8 +7,6 @@ import { linkedPostcode, rememberedPostcodeField, type GivenPostcode } from './p
 
 /** The most numbers Add offers at once, as many as an email adds. */
 const MOST_NUMBERS = 10;
-/** The shortest number read out of a list its writer parted with spaces alone: a number's own groups are shorter. */
-const SHORTEST_BETWEEN_SPACES = 10;
 
 /** One number an email or a narrow label broke over its lines: whole, it names its carrier, and no line of it does. */
 function brokenOverLines(text: string, lines: readonly (NumberInText | null)[]): boolean {

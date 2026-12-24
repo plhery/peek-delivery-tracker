@@ -82,7 +82,7 @@ Strony kontaktowe DPD Ireland nie publikują ogólnego numeru telefonu ani adres
 
 Skany z zagranicznych sieci DPD nie mają strefy czasowej: Peek odczytuje je według zegara miejsca skanu i łączy z resztą historii DPD Ireland.
 
-Numer 9- lub 10-cyfrowy pasuje do DPD Ireland, ale też do innych przewoźników. Z Irlandii Peek pyta najpierw DPD Ireland, przy części numerów 9-cyfrowych razem z TNT, a przy 10 cyfrach z kilkoma innymi przewoźnikami, potem usługi śledzenia; z innego kraju najpierw usługi śledzenia, potem DPD Ireland. Jeśli numer zna tylko DPD Ireland, Peek go wskaże. W przeciwnym razie naciśnij „Zmień” i wybierz DPD Ireland w „Pasują do numeru” (znajdzie go też wyszukiwanie Interlink Ireland) albo wklej link śledzenia z dpd.ie zawierający `consignmentNumber=` (z www.dpd.ie/tracking/, track-my-parcel lub tracking.dpd.ie), który od razu wskazuje DPD Ireland. O 14-cyfrowy numer DPD Peek nie pyta DPD Ireland.
+Numer 9- lub 10-cyfrowy pasuje do DPD Ireland, ale też do innych przewoźników. Z Irlandii Peek sam pyta DPD Ireland, razem z innymi, np. TNT lub Packetą; z innego kraju tylko wtedy, gdy wpiszesz numer w polu na tej stronie. Jeśli numer zna tylko DPD Ireland, Peek go wskaże. W przeciwnym razie naciśnij „Zmień” i wybierz DPD Ireland w „Pasują do numeru” (znajdzie go też wyszukiwanie Interlink Ireland) albo wklej link śledzenia z dpd.ie zawierający `consignmentNumber=` (z www.dpd.ie/tracking/, track-my-parcel lub tracking.dpd.ie), który od razu wskazuje DPD Ireland. O 14-cyfrowy numer DPD Peek nie pyta DPD Ireland.
 
 ## Pytania o śledzenie DPD Ireland
 

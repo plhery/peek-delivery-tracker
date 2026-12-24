@@ -3,7 +3,7 @@ title: iMile spårning: nummer, statusar och vem som levererar
 description: Spåra ett iMile-paket: hur iMile-nummer ser ut, vad de engelska skanningarna betyder, vem som levererar i ditt land och hur du når iMile vid stopp.
 slug: imile-spara-paket
 published: 2026-11-29
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 iMile är ett leveransföretag för e-handel som grundades i Dubai 2017. Det fraktar paket över gränser, bland annat från Kina, tullklarerar dem och levererar den sista sträckan med egna bud i vissa länder. Spåra numret på iMiles egen sida, [imile.com/track](https://www.imile.com/en/track), eller i rutan ovan. Numret kommer från butiken, i leveransuppgifterna för din beställning.
@@ -17,7 +17,7 @@ iMile publicerar inget exempelnummer. Formaten som iMiles paket bär, med påhit
 | `IM06010000000000` | IM, 0601 och tio siffror: iMile. |
 | `IM00000000000000` | IM och 14 siffror: också iMile. |
 | `6010125000000` | 13 siffror som börjar med 6, där de nästa sex bildar ett datum (månad, dag, år): iMiles eget fraktsedelsnummer. |
-| `49000000000000` | 14 siffror som börjar med 49: sett på iMile-paket i Italien. DPD, BRT och Chronopost använder också 14 siffror, så formen ensam räcker inte, men Peek frågar iMile bland de första. |
+| `49000000000000` | 14 siffror som börjar med 49: sett på iMile-paket i Italien. DPD, BRT och Chronopost använder också 14 siffror, så formen ensam räcker inte, men Peek frågar även iMile. |
 | `3000000000000` | 13 siffror som börjar med 3: ofta iMiles, men FAN Courier och andra transportörer börjar också 13-siffriga nummer med 3. Formen ensam räcker inte: Peek frågar iMile tillsammans med dem. |
 | `2000000000000` | Andra 13-siffriga nummer: inte ett av iMiles format. Delhivery, Yunda och Korea Post använder 13 siffror. |
 | `LP00000000000000` | Inte iMile utan [Cainiao](carrier:cainiao), AliExpress logistikreferens. |
@@ -98,7 +98,7 @@ För själva beställningen är butiken snabbare. Den bokade iMile och kan öppn
 
 ## Spåra ett iMile-paket med Peek
 
-[Peek](/) känner igen `IM0601…`-nummer som iMile direkt. För andra IM-nummer med 14 siffror, för 14-siffriga nummer som börjar med 49 och för 13-siffriga nummer som börjar med 6 eller 3, som även andra transportörer använder, räcker formen ensam inte: klistra in numret ändå, Peek följer mer än 5 500 transportörer. När du lägger till ett frågar Peek de transportörer vars nummer ser ut så, med iMile bland de första för nummer som börjar med 49 och datumformade nummer som börjar med 6, och visar "iMile has this parcel." när iMile känner till det. Om ingen svarar ännu eller fel transportör kommer upp, välj iMile med "Change". Länkar från imile.coms spårningssida (`/track?waybillNo=`) läses som iMile.
+[Peek](/) känner igen `IM0601…`-nummer som iMile direkt. För andra IM-nummer med 14 siffror, för 14-siffriga nummer som börjar med 49 och för 13-siffriga nummer som börjar med 6 eller 3, som även andra transportörer använder, räcker formen ensam inte: klistra in numret ändå, Peek följer mer än 5 500 transportörer. När du lägger till ett frågar Peek de transportörer vars nummer ser ut så, däribland iMile för nummer som börjar med 49 och datumformade nummer som börjar med 6, och visar "iMile has this parcel." när iMile känner till det. Om ingen svarar ännu eller fel transportör kommer upp, välj iMile med "Change". Länkar från imile.coms spårningssida (`/track?waybillNo=`) läses som iMile.
 
 Peek läser iMiles spårning på engelska. Det visar status, historiken med centralen eller orten för varje skanning på en karta samt mottagarlandet, där skanningstiderna läses efter det landets klocka och visas i din enhets tidszon. För ett paket som Cainiao fraktar ut ur Kina för iMile lägger Peek till Cainiaos tidigare skanningar (upphämtning, sortering, export, flyg, import) före iMiles historik.
 

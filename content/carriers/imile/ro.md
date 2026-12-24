@@ -3,7 +3,7 @@ title: Urmărire iMile: numere, statusuri și cine livrează
 description: Urmărește un colet iMile: cum arată numerele iMile, ce înseamnă scanările în engleză, cine livrează în țara ta și cum contactezi iMile la întârzieri.
 slug: imile-urmarire-colet
 published: 2026-11-29
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 iMile este o companie de livrări pentru comerț electronic fondată în Dubai în 2017. Transportă colete peste granițe, inclusiv din China, face vămuirea și livrează ultimul kilometru cu propriii curieri în unele țări. Urmărește numărul pe pagina proprie a iMile, [imile.com/track](https://www.imile.com/en/track), sau în caseta de mai sus. Numărul vine de la magazin, în detaliile de expediere ale comenzii tale.
@@ -17,7 +17,7 @@ iMile nu publică niciun număr de exemplu. Formatele pe care le poartă coletel
 | `IM06010000000000` | IM, 0601 și zece cifre: iMile. |
 | `IM00000000000000` | IM și 14 cifre: tot iMile. |
 | `6010125000000` | 13 cifre care încep cu 6, următoarele șase având forma unei date (lună, zi, an): propriul număr de AWB al iMile. |
-| `49000000000000` | 14 cifre care încep cu 49: întâlnit pe coletele iMile din Italia. DPD, BRT și Chronopost folosesc și ele 14 cifre, deci forma singură nu este suficientă, dar Peek întreabă iMile printre primii. |
+| `49000000000000` | 14 cifre care încep cu 49: întâlnit pe coletele iMile din Italia. DPD, BRT și Chronopost folosesc și ele 14 cifre, deci forma singură nu este suficientă, dar Peek întreabă și iMile. |
 | `3000000000000` | 13 cifre care încep cu 3: adesea al iMile, dar FAN Courier și alți curieri încep și ei numere de 13 cifre cu 3. Forma singură nu este suficientă: Peek întreabă iMile împreună cu ei. |
 | `2000000000000` | Alte numere de 13 cifre: nu corespund niciunui format iMile. Delhivery, Yunda și Korea Post folosesc 13 cifre. |
 | `LP00000000000000` | Nu este iMile, ci [Cainiao](carrier:cainiao), referința logistică a AliExpress. |
@@ -98,7 +98,7 @@ Pentru comanda propriu-zisă, magazinul este mai rapid. El a rezervat iMile și 
 
 ## Urmărirea unui colet iMile cu Peek
 
-[Peek](/) recunoaște imediat numerele `IM0601…` ca fiind iMile. Pentru alte numere IM de 14 cifre, pentru numerele de 14 cifre care încep cu 49 și pentru numerele de 13 cifre care încep cu 6 sau 3, pe care le folosesc și alți curieri, forma singură nu este suficientă: lipește-l oricum, Peek urmărește peste 5.500 de curieri. Când adaugi unul, Peek întreabă curierii ale căror numere arată astfel — iMile printre primii pentru numerele care încep cu 49 și pentru cele cu formă de dată care încep cu 6 — și afișează „iMile has this parcel.” atunci când iMile îl cunoaște. Dacă niciunul nu răspunde încă sau apare curierul greșit, alege iMile cu „Change”. Linkurile de pe pagina de urmărire imile.com (`/track?waybillNo=`) sunt citite ca iMile.
+[Peek](/) recunoaște imediat numerele `IM0601…` ca fiind iMile. Pentru alte numere IM de 14 cifre, pentru numerele de 14 cifre care încep cu 49 și pentru numerele de 13 cifre care încep cu 6 sau 3, pe care le folosesc și alți curieri, forma singură nu este suficientă: lipește-l oricum, Peek urmărește peste 5.500 de curieri. Când adaugi unul, Peek întreabă curierii ale căror numere arată astfel — inclusiv iMile pentru numerele care încep cu 49 și pentru cele cu formă de dată care încep cu 6 — și afișează „iMile has this parcel.” atunci când iMile îl cunoaște. Dacă niciunul nu răspunde încă sau apare curierul greșit, alege iMile cu „Change”. Linkurile de pe pagina de urmărire imile.com (`/track?waybillNo=`) sunt citite ca iMile.
 
 Peek citește urmărirea iMile în engleză. Afișează statusul, istoricul cu centrul sau localitatea fiecărei scanări pe o hartă și țara de destinație, cu orele scanărilor citite după ceasul acelei țări și afișate în fusul orar al dispozitivului tău. Pentru un colet pe care Cainiao îl transportă din China pentru iMile, Peek adaugă scanările anterioare ale Cainiao (ridicare, sortare, export, zbor, import) înaintea istoricului iMile.
 

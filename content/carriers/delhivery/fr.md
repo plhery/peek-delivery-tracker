@@ -3,7 +3,7 @@ title: Suivi Delhivery : numéros AWB, statuts et assistance
 description: Suis un colis Delhivery en Inde ou vers l'étranger : format du numéro AWB, sens des statuts comme RTO, livraison manquée, douane, réclamations et support.
 slug: suivi-delhivery
 published: 2026-11-21
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Fondée en 2011, Delhivery (*Delhivery Limited*) se présente comme le premier prestataire logistique entièrement intégré d'Inde : elle livre les commandes des places de marché et boutiques en ligne dans plus de `18 850` codes PIN et expédie depuis l'Inde vers plus de `220` pays et territoires. Tu peux suivre un envoi sur la [page de suivi Delhivery](https://www.delhivery.com/tracking) avec son numéro AWB, un numéro de commande (`Order Id`), un `LRN` ou ton numéro de mobile, ou coller directement l'AWB dans le champ ci-dessus.
@@ -70,7 +70,7 @@ Pour une commande en ligne, ton interlocuteur principal reste le vendeur qui a m
 
 ## Suivre un colis Delhivery avec Peek
 
-Colle l'AWB à 13 ou 14 chiffres dans [Peek](/) : comme ce format est partagé, Peek affiche « Vérification des services de suivi… » et interroge automatiquement Delhivery lorsque tu ajoutes le colis depuis l'Inde pour les numéros commençant par `1`–`9` et finissant par `0`–`6` (« Delhivery a ce colis. » dès qu'une trace existe). Depuis ailleurs, Peek interroge Delhivery en dernier, une fois que les autres transporteurs et les services de suivi n'ont pas trouvé le numéro. Pour un AWB commençant par `0` ou se terminant par `7`, `8` ou `9`, appuie sur « Changer » et choisis Delhivery. Pour toute autre longueur, une sélection manuelle indique qu'il « n’émet pas de numéros comme celui-ci ».
+Colle l'AWB à 13 ou 14 chiffres dans [Peek](/) : comme ce format est partagé, Peek affiche « Vérification des services de suivi… » et interroge automatiquement Delhivery lorsque tu ajoutes le colis depuis l'Inde pour les numéros commençant par `1`–`9` et finissant par `0`–`6` (« Delhivery a ce colis. » dès qu'une trace existe). Depuis ailleurs, Peek n'interroge Delhivery que si tu saisis le numéro dans le champ de cette page. Pour un AWB commençant par `0` ou se terminant par `7`, `8` ou `9`, appuie sur « Changer » et choisis Delhivery. Pour toute autre longueur, une sélection manuelle indique qu'il « n’émet pas de numéros comme celui-ci ».
 
 Enregistré sous Delhivery, un envoi sans scan affiche « En attente de Delhivery ». Peek lit le flux public de Delhivery sans compte : il affiche les scans réalisés avec leur ville (en ignorant les étapes futures de la barre de progression), reconstitue l'année des jalons fret à partir du jour de la semaine, lit les heures sur le fuseau indien (`Asia/Kolkata`, `UTC+5:30`) et les convertit dans celui de ton appareil (« Heures dans ton fuseau horaire : … »), et affiche la date de livraison estimée quand Delhivery en donne une. Un colis livré en retour chez le marchand s'affiche « Retourné à l’expéditeur » et non « Livré ».
 

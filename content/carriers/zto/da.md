@@ -3,7 +3,7 @@ title: ZTO Express sporing: 中通快递-numre, statusser og kontakt
 description: Spor en ZTO Express (中通快递)-pakke i Kina: 12- og 14-cifrede fragtbreve, hvad 已签收 og 已代收 betyder, ZTO International 771, leveringstider og 95311.
 slug: zto-express-sporing
 published: 2026-12-04
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Spor en ZTO Express-pakke (中通快递, Zhongtong) på det kinesiske fastland ved at indsætte dens 12-cifrede eller 14-cifrede (starter med `7`) fragtbrevsnummer (`运单号`) i feltet ovenfor eller på [ZTO's kinesiske sporing](https://www.zto.com/check). Grundlagt i Shanghai den 8. maj 2002 (38,52 mia. pakker i 2025) transporterer ZTO pakker inden for Kina, såsom online ordrer på vej til en adresse i Kina eller til et speditørlager, hvor `已签收` ("Signed for") betyder, at speditøren modtog den. Internationale forsendelser går gennem [ZTO International](carrier:zto-international) med `771`-numre på ztoglobal.com, og ZTO's fastlandshotline er `95311`.
@@ -16,7 +16,7 @@ ZTO kalder det fragtbrevsnummer (`运单号`). Peek kender to former. Med opdigt
 | --- | --- |
 | `784920573280` | 12 cifre: et ZTO Express-fragtbrev, men [FedEx](carrier:fedex), [SF Express](carrier:sf-express) og andre bruger også 12 cifre. |
 | `73184920573649` | 14 cifre begyndende med 7: også ZTO Express, en form DPD, SEUR, BRT og andre deler. |
-| `77100000000000` | 771 og 11 cifre mere: ZTO Internationals form. Peek spørger ZTO International først. |
+| `77100000000000` | 771 og 11 cifre mere: ZTO Internationals form. Peek spørger også ZTO International. |
 
 Mellemrum betyder intet i Peek. ZTO's egen sporing tager op til 10 numre ad gangen, adskilt med komma eller mellemrum.
 
@@ -80,7 +80,7 @@ For ZTO Internationals telefonnumre, se dens side. For selve ordren, spørg sæl
 
 ## Spor en ZTO Express-pakke med Peek
 
-Indsæt nummeret i [Peek](/): det følger mere end 5.500 transportører. Et ZTO-nummer indsat alene er ikke nok til, at Peek spørger ZTO Express først. Det spørger nogle af de andre transportører med samme form (FedEx, DHL, BRT og Colis Privé for 12 cifre, aldrig ZTO; DPD, SEUR og BRT for 14 cifre; ZTO International først for et 771-nummer), derefter sporingstjenester, og viser imens "Checking tracking services…". Hvis de finder pakken og nævner ZTO Express, registrerer Peek den der og spørger ZTO ved næste tjek. Efter sporingstjenesterne tjekker Peek for 14 cifre, der begynder med 73 eller 79, ZTO's egen sporing i en browser og registrerer pakken under ZTO Express, hvis ZTO har den. Dukker intet op, siger linjen under nummeret "not found yet · Peek keeps checking". For at få Peek til at læse ZTO's egen sporing fra starten, tryk på "Change" og vælg ZTO Express under "Fits this number", eller søg efter ZTO eller 中通快递 (中通 alene viser også ZTO International). På en pakke, du allerede har tilføjet, brug "Change carrier". Peeks ZTO-opslag tager kun de to former ovenfor: for alle andre oplyser det, at ZTO Express "doesn’t issue numbers like this one".
+Indsæt nummeret i [Peek](/): det følger mere end 5.500 transportører. Et ZTO-nummer indsat alene er ikke nok til, at Peek spørger ZTO Express først. Det spørger nogle af de andre transportører med samme form (f.eks. DHL og GLS for 12 cifre, aldrig ZTO; DPD og BRT for 14 cifre og også ZTO International for et 771-nummer), derefter sporingstjenester, og viser imens "Checking tracking services…". Hvis de finder pakken og nævner ZTO Express, registrerer Peek den der og spørger ZTO ved næste tjek. Efter sporingstjenesterne tjekker Peek for 14 cifre, der begynder med 73 eller 79, ZTO's egen sporing i en browser og registrerer pakken under ZTO Express, hvis ZTO har den. Dukker intet op, siger linjen under nummeret "not found yet · Peek keeps checking". For at få Peek til at læse ZTO's egen sporing fra starten, tryk på "Change" og vælg ZTO Express under "Fits this number", eller søg efter ZTO eller 中通快递 (中通 alene viser også ZTO International). På en pakke, du allerede har tilføjet, brug "Change carrier". Peeks ZTO-opslag tager kun de to former ovenfor: for alle andre oplyser det, at ZTO Express "doesn’t issue numbers like this one".
 
 Peek læser ZTO's egen sporing og åbner en browser, når ZTO beder om kontrol. For hver scanning viser det trinnet (tabellen ovenfor), byen for ZTO-stedet, der lavede den (stedets kinesiske navn, når Peek ikke kan placere det), og det nøjagtige tidspunkt i din enheds tidszone (på peektracker.com og i iPhone- og Android-appsene navngiver en linje under historikken den zone). Det viser ingen forventet leveringsdato. ZTO's offentlige sporing kan udelade en pakkes tidligste scanninger, og det kan Peek også. Peek følger kun ZTO-nummeret: en speditørs nummer skal tilføjes som en ny pakke.
 

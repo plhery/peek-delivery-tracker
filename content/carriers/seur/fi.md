@@ -3,7 +3,7 @@ title: SEUR seuranta: numerot, tilat ja Pickup-pisteet
 description: Seuraa SEUR-pakettia Espanjassa: miltä numero näyttää, mitä SEUR:n espanjankieliset tilat tarkoittavat, Pickup-pisteet, epäonnistuneet toimitukset ja tuki.
 slug: seur-paketin-seuranta
 published: 2026-11-29
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 SEUR on espanjalainen paketti- ja pikakuljetusyhtiö, joka kuuluu myös DPD:tä hallinnoivaan Geopost-konserniin. Seuraa lähetystä ilman tiliä SEUR:n miSEUR-seurantasivulla osoitteessa seur.com, SEUR:n seurantalinkillä tai liittämällä numero yllä olevaan kenttään.
@@ -74,7 +74,7 @@ SEUR:n asiakaspalveluun pääset miSEUR:n tukiosion kautta osoitteessa seur.com.
 
 ## SEUR-pakettien seuranta Peekillä
 
-[Peek](/) kysyy 21-numeroisista numeroista suoraan SEUR:lta. 14-numeroisista numeroista se kysyy todennäköisimmiltä kuljetusyhtiöiltä samanaikaisesti, SEUR ensimmäisenä Espanjassa oleville lukijoille. Näet "Checking tracking services…" ja sitten "SEUR has this parcel.", kun vain SEUR tuntee sen; muussa tapauksessa paina "Change" ja valitse SEUR. Tee samoin 7-numeroiselle numerolle: SEUR käyttää niitä uudelleen, joten Peek ei kysy sellaisesta SEUR:lta automaattisesti. Myös miSEUR- tai reaaliaikainen seurantalinkki, jossa on `tracking=`, toimii, eikä postinumeroa tarvita. 21-numeroinen tunnus, jonka 13.–15. numerot ovat `000` ja jonka viimeinen numero käy myös Australia Postin tarkistusnumeroksi, tulkitaan [Australia Postin](carrier:australia-post) numeroksi: valitse SEUR painikkeella "Change".
+[Peek](/) kysyy 21-numeroisista numeroista suoraan SEUR:lta. 14-numeroisista numeroista se kysyy todennäköisimmiltä kuljetusyhtiöiltä samanaikaisesti, Espanjassa ja Portugalissa oleville lukijoille myös SEUR:lta. Näet "Checking tracking services…" ja sitten "SEUR has this parcel.", kun vain SEUR tuntee sen; muussa tapauksessa paina "Change" ja valitse SEUR. Tee samoin 7-numeroiselle numerolle: SEUR käyttää niitä uudelleen, joten Peek ei kysy sellaisesta SEUR:lta automaattisesti. Myös miSEUR- tai reaaliaikainen seurantalinkki, jossa on `tracking=`, toimii, eikä postinumeroa tarvita. 21-numeroinen tunnus, jonka 13.–15. numerot ovat `000` ja jonka viimeinen numero käy myös Australia Postin tarkistusnumeroksi, tulkitaan [Australia Postin](carrier:australia-post) numeroksi: valitse SEUR painikkeella "Change".
 
 Peek näyttää tilan, historian ja painon. SEUR ei anna skannauksilleen sijaintia, joten kartalla ei näy mitään. SEUR:n skannausajoissa ei ole luotettavaa aikavyöhykettä, joten Peek lukee ne Madridin ajassa ja näyttää SEUR:n oman historian. Monipakettilähetyksiä seurataan vain muiden seurantapalveluiden kautta. Voit saada ilmoituksen, kun tila muuttuu.
 

@@ -3,7 +3,7 @@ title: Seguimento ZTO Express: números 中通快递, estados e apoio
 description: Segue uma encomenda ZTO Express (中通快递) na China: formato dos números, significado de 已签收 e restantes estados, estações e cacifos, prazos e linha 95311.
 slug: seguimento-zto-express
 published: 2026-11-21
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 A ZTO Express (`中通快递`, Zhongtong) é uma transportadora expresso chinesa fundada em **Xangai** a 8 de maio de 2002; em 2025 processou 38,52 mil milhões de encomendas. Um número da ZTO Express pertence normalmente a um envio dentro da **China continental**, muitas vezes uma encomenda online (a ZTO transporta pedidos da Taobao desde 2008) a caminho de uma morada na China ou do armazém de um transitário internacional. Podes segui-lo no [localizador em chinês da ZTO](https://www.zto.com/check) ou colar o código na caixa acima. As remessas enviadas para o estrangeiro pelo grupo seguem pela ZTO International (`中通国际`), com números próprios iniciados por `771` em `ztoglobal.com`.
@@ -16,7 +16,7 @@ A ZTO chama-lhe número de carta de porte (`运单号`). O Peek reconhece dois f
 | --- | --- |
 | `784920573280` | 12 algarismos: carta de porte da ZTO Express, formato também usado pela [FedEx](carrier:fedex), [SF Express](carrier:sf-express), [DHL](carrier:dhl), [BRT](carrier:brt) e outras. |
 | `73184920573649` | 14 algarismos começados por `7`: também ZTO Express, partilhado com a [DPD Portugal](carrier:dpd-pt), [SEUR](carrier:seur), [BRT](carrier:brt), [Chronopost](carrier:chronopost) e outras redes. |
-| `77148291057364` | `771` e mais 11 algarismos: formato da ZTO International (`中通国际`). O Peek consulta primeiro a ZTO International. |
+| `77148291057364` | `771` e mais 11 algarismos: formato da ZTO International (`中通国际`). O Peek consulta também a ZTO International. |
 
 Os espaços não contam no Peek. O localizador da ZTO aceita até 10 números de uma só vez, separados por vírgulas ou espaços (`最多可查询10条，以逗号、空格隔开`).
 
@@ -82,7 +82,7 @@ Sobre a compra em si, fala primeiro com o vendedor a quem encomendaste.
 
 ## Seguir uma encomenda da ZTO Express com o Peek
 
-Cola o número no [Peek](/): acompanha mais de 5 500 transportadoras. Colar um número da ZTO isolado não faz o Peek perguntar logo à ZTO Express: primeiro consulta outras transportadoras que usam o mesmo formato (como a [FedEx](carrier:fedex), a [DHL](carrier:dhl), a [BRT](carrier:brt) e a [Colis Privé](carrier:colis-prive) em 12 algarismos, nunca a ZTO; DPD, [Chronopost](carrier:chronopost), [SEUR](carrier:seur) e [BRT](carrier:brt) em 14 algarismos; ZTO International primeiro em números `771`) e depois serviços de seguimento, mostrando «A verificar serviços de seguimento…». Se esses serviços tiverem a encomenda e indicarem a ZTO Express, o Peek guarda-a sob a ZTO Express e consulta a ZTO na verificação seguinte. Depois dos serviços de seguimento, com 14 algarismos começados por `73` ou `79`, o Peek consulta o localizador oficial da ZTO num navegador e guarda a encomenda sob a ZTO Express se a ZTO a tiver. Se nada aparecer, surge «ainda não encontrada · o Peek continua a verificar». Para ler desde o início o localizador da ZTO Express, toca em «Alterar» e escolhe **ZTO Express** em «Corresponde a este número», ou pesquisa `ZTO` ou `中通快递` (`中通` mostra também a ZTO International); numa encomenda já adicionada, usa «Alterar transportadora». A consulta da ZTO Express só aceita 12 algarismos ou 14 algarismos começados por `7`; noutros formatos indica «não emite números como este».
+Cola o número no [Peek](/): acompanha mais de 5 500 transportadoras. Colar um número da ZTO isolado não faz o Peek perguntar logo à ZTO Express: primeiro consulta outras transportadoras que usam o mesmo formato (como a [DHL](carrier:dhl) e a GLS em 12 algarismos, nunca a ZTO; a DPD e a [BRT](carrier:brt) em 14 algarismos, e também a ZTO International em números `771`) e depois serviços de seguimento, mostrando «A verificar serviços de seguimento…». Se esses serviços tiverem a encomenda e indicarem a ZTO Express, o Peek guarda-a sob a ZTO Express e consulta a ZTO na verificação seguinte. Depois dos serviços de seguimento, com 14 algarismos começados por `73` ou `79`, o Peek consulta o localizador oficial da ZTO num navegador e guarda a encomenda sob a ZTO Express se a ZTO a tiver. Se nada aparecer, surge «ainda não encontrada · o Peek continua a verificar». Para ler desde o início o localizador da ZTO Express, toca em «Alterar» e escolhe **ZTO Express** em «Corresponde a este número», ou pesquisa `ZTO` ou `中通快递` (`中通` mostra também a ZTO International); numa encomenda já adicionada, usa «Alterar transportadora». A consulta da ZTO Express só aceita 12 algarismos ou 14 algarismos começados por `7`; noutros formatos indica «não emite números como este».
 
 O Peek lê o localizador oficial da ZTO e abre um navegador quando a ZTO pede verificação. Em cada registo mostra a etapa (tabela acima), a cidade ou o nome chinês da estação ZTO e a hora no fuso horário do teu dispositivo (em peektracker.com e nas aplicações iPhone e Android, aparece por baixo do histórico «Horas no teu fuso horário: …»). Não apresenta data prevista. Como o localizador público da ZTO em computador pode omitir os primeiros registos, o mesmo pode acontecer no Peek. Adiciona o eventual número internacional do transitário como encomenda separada.
 

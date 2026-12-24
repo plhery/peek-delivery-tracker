@@ -81,7 +81,7 @@ Po podatkih z dne 24. decembra 2026:
 
 ## Sledenje paketu InPost s Peek
 
-[Peek](/) takoj prepozna številke `8YDR`. Za 24-mestne številke, `JJD`, `JD` in številke nalepk Yodel povpraša InPost, ali jih pozna (za 24 števk tudi Austrian Post, ter najprej bpost, ko se začnejo s 3232 ali 3299; Ciblex šele, ko številke ne pozna nobeden od njih). Druge oblike, vključno z 8 števkami, se ne berejo kot InPost niti če InPost izbereš ročno; takrat se povprašajo samo univerzalne storitve za sledenje. Povezave s strani za sledenje inpost.pl je mogoče prilepiti, povezavo z inpost.co.uk pa le, če vsebuje številko `8YDR`; povezav z inpost.it in inpost.pt ne bere, zadošča pa sama številka.
+[Peek](/) takoj prepozna številke `8YDR`. Za 24-mestne številke, `JJD`, `JD` in številke nalepk Yodel povpraša InPost, ali jih pozna (za 24 števk tudi Austrian Post, in bpost, ko se začnejo s 3232 ali 3299). Druge oblike, vključno z 8 števkami, se ne berejo kot InPost niti če InPost izbereš ročno; takrat se povprašajo samo univerzalne storitve za sledenje. Povezave s strani za sledenje inpost.pl je mogoče prilepiti, povezavo z inpost.co.uk pa le, če vsebuje številko `8YDR`; povezav z inpost.it in inpost.pt ne bere, zadošča pa sama številka.
 
 V Španiji Peek sledi InPostu pod vnosom [Mondial Relay](carrier:mondial-relay) (išči »InPost Spain«) in bere številke `FV` (FV in 8 števk) na inpost.es. Za 8-, 10- ali 12-mestno špansko številko pritisni »Change« in izberi Mondial Relay; Peek nato išče na francoski strani Mondial Relay, za katero ni potrjeno, da najde pakete InPost Spain.
 

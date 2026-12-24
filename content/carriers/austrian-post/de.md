@@ -3,7 +3,7 @@ title: Austrian Post Sendungsverfolgung: Status, Abholung, Hilfe
 description: Österreichische Post Sendungsverfolgung: 22-stellige und AT-Nummern, Statusbedeutung, Abholfrist in Filiale und Poststation, Zollhindernis und Hotline.
 slug: austrian-post-sendungsverfolgung
 published: 2026-10-11
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Ein Paket der Österreichischen Post (Österreichische Post AG, Sitz in Wien, international Austrian Post) verfolgst du ohne Konto direkt oben im Feld, auf post.at unter „Sendungsverfolgung“ oder in der Post App. Die Sendungsnummer (22 Ziffern oder eine internationale Nummer wie `RR…AT`) findest du in der Versandmail des Shops, in der e-Benachrichtigung oder auf dem gelben Zettel. Abholbereite Pakete warten in Filiale oder Poststation meist mindestens 14 Kalendertage (bei manchen Versandhändlern 5 Werktage); die Hotline erreichst du unter +43 800 010 100.
@@ -93,7 +93,7 @@ So nennt die Post ihre Kanäle für Privatkunden:
 
 ## Österreichische Post mit Peek verfolgen
 
-[Peek](/) erkennt eine internationale Nummer auf AT mit gültiger Prüfziffer sofort als Austrian Post. Bei 22 Ziffern fragt Peek zuerst bei Austrian Post nach und meldet „Austrian Post hat dieses Paket.“, wenn die Post die Nummer kennt; sonst prüft Peek Tracking-Dienste und dann USPS. Hat die Nummer auch die Form von TIPSA oder CTT Express, fragt Peek diese gleichzeitig. Bei 24 Ziffern fragt Peek Austrian Post, InPost und Ciblex und nennt Austrian Post, wenn nur die Post die Nummer kennt. Nennt Peek keinen Paketdienst, wählst du ihn mit „Ändern“. Ein Link von post.at wird nur mit einer internationalen Postnummer darin erkannt (zwei Buchstaben, neun Ziffern, zwei Buchstaben); bei 22 oder 24 Ziffern füge die Nummer allein ein.
+[Peek](/) erkennt eine internationale Nummer auf AT mit gültiger Prüfziffer sofort als Austrian Post. Bei 22 Ziffern fragt Peek zuerst bei Austrian Post nach und meldet „Austrian Post hat dieses Paket.“, wenn die Post die Nummer kennt; sonst prüft Peek Tracking-Dienste und dann USPS. Hat die Nummer auch die Form von TIPSA oder CTT Express, fragt Peek diese gleichzeitig. Bei 24 Ziffern fragt Peek Austrian Post sowie InPost und nennt Austrian Post, wenn nur die Post die Nummer kennt. Nennt Peek keinen Paketdienst, wählst du ihn mit „Ändern“. Ein Link von post.at wird nur mit einer internationalen Postnummer darin erkannt (zwei Buchstaben, neun Ziffern, zwei Buchstaben); bei 22 oder 24 Ziffern füge die Nummer allein ein.
 
 Peek zeigt den Status, den Verlauf mit jedem Logistikzentrum auf einer Karte, Gewicht, Maße, die Zustellzeit und eine voraussichtliche Zustellung (ein Tag, ein paar Tage oder ein Zeitfenster), solange das Paket übernommen oder in Verteilung ist; sobald es in Zustellung ist, nur noch ein Zeitfenster für diesen Tag. Die Uhrzeiten siehst du in der Zeitzone deines Geräts; auf peektracker.com und in den Apps für iPhone und Android nennt eine Zeile unter dem Verlauf diese Zeitzone („Uhrzeiten in deiner Zeitzone: …“). Ein abholbereites Paket zeigt Peek als abholbereit, aber nicht, wo es liegt. Der Versender fehlt ebenfalls. Die Texte der Post erscheinen auf Deutsch, so wie die Post sie liefert: Ein zugestelltes Paket zeigt `Sendung wurde zugestellt`. Die Zollscans der Post, etwa `Lagereingang - Zollanmeldungshindernis`, zeigt Peek als „Beim Zoll“.
 

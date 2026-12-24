@@ -3,7 +3,7 @@ title: ZTO Express izsekošana: 中通快递 numuri, statusi, kontakti
 description: Izsekojiet ZTO Express (中通快递) paku Ķīnā: 12 un 14 ciparu pavadzīmes, ko nozīmē 已签收 un 已代收, ZTO International 771 numuri, termiņi un 95311.
 slug: zto-express-sutijuma-sekosana
 published: 2026-12-04
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Izsekojiet ZTO Express (中通快递, Zhongtong) paku kontinentālajā Ķīnā, ielīmējot tās 12 ciparu vai 14 ciparu (kas sākas ar `7`) pavadzīmes numuru (`运单号`) lodziņā augstāk vai [ZTO ķīniešu izsekotājā](https://www.zto.com/check). Dibināts Šanhajā 2002. gada 8. maijā (38,52 miljardi paku 2025. gadā), ZTO pārvadā pakas Ķīnas iekšienē, piemēram, tiešsaistes pasūtījumus uz adresi Ķīnā vai uz pārsūtītāja noliktavu, kur `已签收` („Signed for“) nozīmē, ka pārsūtītājs to saņēmis. Starptautiskie sūtījumi iet caur [ZTO International](carrier:zto-international) ar `771` numuriem vietnē ztoglobal.com, un ZTO kontinentālās Ķīnas tālruņa līnija ir `95311`.
@@ -16,7 +16,7 @@ ZTO to sauc par pavadzīmes numuru (`运单号`). Peek atpazīst divus formātus
 | --- | --- |
 | `784920573280` | 12 cipari: ZTO Express pavadzīme, taču 12 ciparus izmanto arī [FedEx](carrier:fedex), [SF Express](carrier:sf-express) un citi. |
 | `73184920573649` | 14 cipari, kas sākas ar 7: arī ZTO Express — formāts, ko lieto arī DPD, SEUR, BRT un citi. |
-| `77100000000000` | 771 un vēl 11 cipari: ZTO International formāts. Peek vispirms vaicā ZTO International. |
+| `77100000000000` | 771 un vēl 11 cipari: ZTO International formāts. Peek vaicā arī ZTO International. |
 
 Atstarpes Peek nav svarīgas. Paša ZTO izsekotājs pieņem līdz 10 numuriem vienlaikus, atdalītus ar komatiem vai atstarpēm.
 
@@ -80,7 +80,7 @@ ZTO International tālruņus skatiet tās lapā. Par pašu pasūtījumu jautāji
 
 ## Izsekojiet ZTO Express paku ar Peek
 
-Ielīmējiet numuru [Peek](/): tas seko vairāk nekā 5500 pārvadātājiem. Ar vienu pašu ielīmētu ZTO numuru nepietiek, lai Peek vispirms vaicātu ZTO Express. Tas vaicā dažiem citiem pārvadātājiem, kas izmanto šo formātu (FedEx, DHL, BRT un Colis Privé 12 cipariem, nekad ZTO; DPD, SEUR un BRT 14 cipariem; vispirms ZTO International 771 numuram), pēc tam izsekošanas servisiem un tikmēr rāda "Checking tracking services…". Ja tiem paka ir un tie nosauc ZTO Express, Peek to reģistrē tur un nākamajā pārbaudē vaicā ZTO. Pēc izsekošanas servisiem 14 cipariem, kas sākas ar 73 vai 79, Peek pārbauda paša ZTO izsekotāju pārlūkprogrammā un reģistrē paku zem ZTO Express, ja ZTO tā ir. Ja nekas neatrodas, rinda zem numura saka "not found yet · Peek keeps checking". Lai Peek jau no sākuma lasītu paša ZTO izsekotāju, pieskarieties "Change" un izvēlieties ZTO Express sadaļā "Fits this number", vai meklējiet ZTO vai 中通快递 (tikai 中通 parāda arī ZTO International). Jau pievienotai pakai izmantojiet "Change carrier". Peek ZTO pārbaude pieņem tikai divus augstāk minētos formātus: jebkuram citam tā atzīmē, ka ZTO Express "doesn’t issue numbers like this one".
+Ielīmējiet numuru [Peek](/): tas seko vairāk nekā 5500 pārvadātājiem. Ar vienu pašu ielīmētu ZTO numuru nepietiek, lai Peek vispirms vaicātu ZTO Express. Tas vaicā dažiem citiem pārvadātājiem, kas izmanto šo formātu (piemēram, DHL un GLS 12 cipariem, nekad ZTO; DPD un BRT 14 cipariem, bet 771 numuram arī ZTO International), pēc tam izsekošanas servisiem un tikmēr rāda "Checking tracking services…". Ja tiem paka ir un tie nosauc ZTO Express, Peek to reģistrē tur un nākamajā pārbaudē vaicā ZTO. Pēc izsekošanas servisiem 14 cipariem, kas sākas ar 73 vai 79, Peek pārbauda paša ZTO izsekotāju pārlūkprogrammā un reģistrē paku zem ZTO Express, ja ZTO tā ir. Ja nekas neatrodas, rinda zem numura saka "not found yet · Peek keeps checking". Lai Peek jau no sākuma lasītu paša ZTO izsekotāju, pieskarieties "Change" un izvēlieties ZTO Express sadaļā "Fits this number", vai meklējiet ZTO vai 中通快递 (tikai 中通 parāda arī ZTO International). Jau pievienotai pakai izmantojiet "Change carrier". Peek ZTO pārbaude pieņem tikai divus augstāk minētos formātus: jebkuram citam tā atzīmē, ka ZTO Express "doesn’t issue numbers like this one".
 
 Peek lasa paša ZTO izsekotāju un atver pārlūkprogrammu, kad ZTO prasa pārbaudi. Katram skenējumam tas rāda soli (tabulā augstāk), pilsētu, kurā atrodas ZTO punkts, kas to veica (punkta ķīniešu nosaukumu, ja Peek to nevar noteikt), un precīzu laiku jūsu ierīces laika joslā (vietnē peektracker.com un iPhone un Android lietotnēs rinda zem vēstures nosauc šo joslu). Tas nerāda paredzamo piegādes datumu. ZTO publiskais izsekotājs var izlaist pakas agrākos skenējumus, un līdz ar to arī Peek. Peek seko tikai ZTO numuram: pārsūtītāja numurs jāpievieno kā cita paka.
 

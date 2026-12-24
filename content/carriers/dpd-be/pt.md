@@ -3,7 +3,7 @@ title: Seguimento DPD Belgium: estados, entrega e contacto
 description: Segue uma encomenda da DPD na Bélgica: número de 14 dígitos, estados DPD, dias de entrega, lojas Pickup, alfândega e telefone.
 slug: seguimento-dpd-belgium
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 A DPD Belgium é a DPD (Belgium) N.V., a empresa da DPD que entrega encomendas na Bélgica. Segue uma encomenda com o número de 14 dígitos no Track & Trace em dpd.com/be, na app myDPD ou na caixa acima.
@@ -91,7 +91,7 @@ O site da DPD está em inglês, francês e neerlandês. A DPD não indica que l�
 
 ## Seguir uma encomenda da DPD Belgium com o Peek
 
-Cola o número de 14 dígitos no [Peek](/). Outras transportadoras usam este formato, pelo que o Peek pergunta às mais prováveis consoante o teu país (região do telemóvel ou de onde te ligas na web) e mostra «A verificar serviços de seguimento…». Na Bélgica pergunta primeiro à DPD Belgium.
+Cola o número de 14 dígitos no [Peek](/). Outras transportadoras usam este formato, pelo que o Peek pergunta às mais prováveis consoante o teu país (região do telemóvel ou de onde te ligas na web) e mostra «A verificar serviços de seguimento…». A DPD Belgium é uma delas, exceto se o número começar por 10.
 
 Vês «DPD Belgium tem esta encomenda.» quando a DPD regista a encomenda sob a DPD Belgium, como acontece em envios de clientes DPD na Bélgica. Uma encomenda enviada pela DPD noutro país não é assumida como da DPD Belgium mesmo depois de chegar à Bélgica: por exemplo, uma encomenda de uma loja alemã pode aparecer sob DPD Germany enquanto ainda está na Alemanha, e o Peek acompanha-a a partir daí até à Bélgica.
 

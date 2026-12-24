@@ -3,7 +3,7 @@ title: Rastreo Estafeta: guías, 2 intentos, reclamos y ayuda
 description: Rastrea un envío de Estafeta en México: código de 10 dígitos y guía de 22 caracteres, 2 intentos de entrega, 10 días en sucursal, reclamos en 24 h y teléfono.
 slug: rastreo-estafeta
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Estafeta (*La Fuerza Roja*) es uno de los principales integradores logísticos de México, fundado el 8 de agosto de 1979 como la primera empresa de mensajería y paquetería puerta a puerta del país. Con cobertura nacional en todo México y envíos internacionales a más de 220 países y territorios, opera servicios *Terrestre*, *Día Siguiente*, *Garantía 12:30*, carga LTL/FTL, logística inversa y red de sucursales y puntos de venta. Puedes consultar tu paquete en la [página de rastreo de Estafeta](https://www.estafeta.com/rastrear-envio?rastreo=true) o en [cs.estafeta.com](https://cs.estafeta.com/), o pegar tu código en el campo superior.
@@ -63,7 +63,7 @@ Canales oficiales publicados en [Contacto Estafeta](https://www.estafeta.com/con
 
 ## Rastrear un envío de Estafeta en Peek
 
-[Peek](/) reconoce automáticamente las guías de 22 caracteres con letra (`482917364058E704829173` y `4829173640580D48291736`, inventadas) como Estafeta con alta confianza, además de enlaces pegados de `cs.estafeta.com` con el parámetro `wayBill=`. Con un código corto de 10 dígitos (`4829173640`) o una guía numérica de 22 dígitos (`4829173640582917364058`), Peek pregunta primero a Estafeta si rastreas desde México, y en otros países solo cuando los demás transportistas posibles no conocen el número; muestra «Estafeta tiene este paquete.» cuando Estafeta lo confirma. También puedes pulsar «Cambiar» al añadir o «Cambiar transportista» en la pantalla del paquete.
+[Peek](/) reconoce automáticamente las guías de 22 caracteres con letra (`482917364058E704829173` y `4829173640580D48291736`, inventadas) como Estafeta con alta confianza, además de enlaces pegados de `cs.estafeta.com` con el parámetro `wayBill=`. Con un código corto de 10 dígitos (`4829173640`) o una guía numérica de 22 dígitos (`4829173640582917364058`), Peek pregunta a Estafeta si rastreas desde México, y en otros países solo con los 22 dígitos, cuando los demás transportistas posibles no conocen el número; muestra «Estafeta tiene este paquete.» cuando Estafeta lo confirma. También puedes pulsar «Cambiar» al añadir o «Cambiar transportista» en la pantalla del paquete.
 
 Peek consulta el rastreador de Estafeta directamente y muestra la etapa («Etiqueta creada», «Admitido por el transportista», «En tránsito», «En reparto», «Requiere atención», «Entregado») y los escaneos en español con su ciudad o centro operativo. Estafeta da la hora de cada escaneo sin zona: Peek la fecha en la zona horaria de su ciudad y la muestra en la hora de tu dispositivo. El nombre del servicio no aparece en ninguna app de Peek. Si buscaste con el código de 10 dígitos, Peek muestra la guía completa bajo «Estafeta lo sigue con el número»; si solo se generó la guía, muestra el aviso de registro de Estafeta hasta el primer escaneo. Peek omite firmas, fotos de entrega, reportes descargables y fechas programadas de entrega.
 

@@ -77,7 +77,7 @@ Dostałeś SMS o próbie doręczenia z linkiem? Nie klikaj — wpisz PIN samodzi
 
 ## Śledzenie paczek Purolator w Peek
 
-[Peek](/) sprawdza 3 litery i 9 cyfr (poza kilkoma prefiksami innych firm) jednocześnie w Colis Privé, TNT Australia i Purolator, nie przesądzając przewoźnika po samym wzorze; gdy Purolator potwierdzi paczkę, zobaczysz „Purolator ma tę przesyłkę.”. Dwanaście cyfr także się powtarza: przy poprawnej cyfrze kontrolnej Peek pyta sześciu przewoźników — Purolator, BRT, Colis Privé, Sending, Paquetexpress i Metropolitan Warehouse — pięciu jednocześnie, a szóstego, jeśli żaden z tych pięciu jej nie zna (Purolator na czele dla odbiorców z Kanady), i wybiera tego, który zna przesyłkę. Jeśli odpowie kilka różnych marek lub żadna, wybierz Purolator przez „Zmień”. Działają też linki z purolator.com z parametrem `pin=`, `pins=` lub `searchValue=`.
+[Peek](/) sprawdza 3 litery i 9 cyfr (poza kilkoma prefiksami innych firm) jednocześnie w TNT Australia i Purolator, nie przesądzając przewoźnika po samym wzorze; gdy Purolator potwierdzi paczkę, zobaczysz „Purolator ma tę przesyłkę.”. Dwanaście cyfr także się powtarza: gdy numer zaczyna się cyfrą od 0 do 6 i ma poprawną cyfrę kontrolną, Peek pyta Purolator razem z innymi możliwymi przewoźnikami, np. DHL lub GLS, i wybiera tego, który zna przesyłkę. Jeśli odpowie kilka różnych marek lub żadna, wybierz Purolator przez „Zmień”. Działają też linki z purolator.com z parametrem `pin=`, `pins=` lub `searchValue=`.
 
 Peek pokazuje status, każdy skan z miastem, prowincją i krajem na mapie, przewidywany dzień doręczenia, kraj docelowy oraz wagę przy przesyłkach jednopaczkowych. Pomijana jest nazwa konkretnego punktu (widać tylko komunikat `Available for pickup…`), a zmiany doręczenia w Peek nie są możliwe.
 

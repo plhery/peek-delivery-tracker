@@ -76,7 +76,7 @@ Eine Empfänger-Hotline veröffentlicht PPL nicht. Als allgemeine Firmenadresse 
 
 ## PPL Pakete mit Peek verfolgen
 
-[Peek](/) kann ein PPL-Paket nicht allein an elf Ziffern erkennen: Es fragt die Paketdienste mit demselben Format ab – darunter PPL, GLS, PostLogistics, Coordinadora, Mainfreight und Paquetexpress – und zeigt denjenigen an, der die Sendung kennt. Du kannst PPL auch direkt über „Ändern“ (bei einer schon hinzugefügten Sendung „Paketdienst ändern“) wählen oder einen ppl.cz-Link mit `shipmentId=` einfügen, den Peek sofort als PPL erkennt. Ein dhl.com-Link mit PPL-Nummer funktioniert nicht.
+[Peek](/) kann ein PPL-Paket nicht allein an elf Ziffern erkennen: Es fragt die Paketdienste mit demselben Format ab – etwa GLS und PostLogistics, aus Tschechien oder auf dieser Seite auch PPL – und zeigt denjenigen an, der die Sendung kennt. Du kannst PPL auch direkt über „Ändern“ (bei einer schon hinzugefügten Sendung „Paketdienst ändern“) wählen oder einen ppl.cz-Link mit `shipmentId=` einfügen, den Peek sofort als PPL erkennt. Ein dhl.com-Link mit PPL-Nummer funktioniert nicht.
 
 Peek übernimmt die englischen Statusmeldungen von PPL, liest Zeitstempel in Prager Zeit und zeigt sie in deiner Gerätezeitzone an. Angezeigt werden der voraussichtliche Liefertag (falls PPL ihn nennt), Gewicht, Zustellzeit sowie Name und Adresse des PPL Shops oder der PPL Box, solange das Paket dort liegt. Ortsnamen liefert PPL für Scans nicht. Lieferzeitfenster, Absender, Kundenreferenz, Nachnahmedaten und Zustellnachweis lässt Peek weg. Verlinkt PPL einen Auslandspartner samt dessen Nummer, zeigt Peek diesen als ausliefernden Partner an. SmartPIN-Codes werden nicht akzeptiert.
 

@@ -3,7 +3,7 @@ title: DPD België volgen — pakketnummer, Pickup en bezorging
 description: Volg je DPD Belgium pakket: 14-cijferig pakketnummer, bezorgdagen ma–za, myDPD live tracking, 5 dagen bij Pickup parcelshop, invoer en 070/222 222.
 slug: dpd-belgie-volgen
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 **DPD België** (*DPD (Belgium) N.V.*) is de Belgische pakketvervoerder binnen het DPD-netwerk voor binnenlandse en internationale pakketten in België ([dpd.com/be/nl/ontvangen](https://www.dpd.com/be/nl/ontvangen/)). Je volgt een zending met het **14-cijferige pakketnummer** via Track & Trace op `dpd.com/be`, in de myDPD-app of door het nummer hierboven in te plakken.
@@ -56,7 +56,7 @@ Omdat de afzender de contractpartner van DPD is, verwijst DPD België je voor on
 
 ## DPD België volgen met Peek
 
-Plak het 14-cijferige nummer in [Peek](/). Andere vervoerders gebruiken dezelfde vorm, dus Peek vraagt de waarschijnlijke, volgens je land (de regio van je telefoon, of op het web waar je verbinding vandaan komt), en toont "Checking tracking services…" zolang het vraagt. In België vraagt het DPD Belgium eerst. Je ziet "DPD Belgium has this parcel." als DPD het pakket onder DPD Belgium boekt, zoals bij een pakket van een DPD-klant in België. Een pakket dat via DPD in een ander land is verstuurd, geldt niet als dat van DPD Belgium, ook niet als het al in België is: een pakket van een Duitse webshop kan als dat van [DPD Duitsland](carrier:dpd-de) verschijnen zolang het in Duitsland is, en Peek volgt het dan vandaar naar België.
+Plak het 14-cijferige nummer in [Peek](/). Andere vervoerders gebruiken dezelfde vorm, dus Peek vraagt de waarschijnlijke, volgens je land (de regio van je telefoon, of op het web waar je verbinding vandaan komt), en toont "Checking tracking services…" zolang het vraagt. DPD Belgium hoort daarbij, tenzij het nummer met 10 begint. Je ziet "DPD Belgium has this parcel." als DPD het pakket onder DPD Belgium boekt, zoals bij een pakket van een DPD-klant in België. Een pakket dat via DPD in een ander land is verstuurd, geldt niet als dat van DPD Belgium, ook niet als het al in België is: een pakket van een Duitse webshop kan als dat van [DPD Duitsland](carrier:dpd-de) verschijnen zolang het in Duitsland is, en Peek volgt het dan vandaar naar België.
 
 Zie je "not found yet · Peek keeps checking", druk dan op "Change" en kies DPD Belgium, of gebruik "Change carrier" bij een pakket dat je al hebt toegevoegd. Met de hand gekozen volgt DPD Belgium het pakket, welk DPD-bedrijf het ook verstuurde. Plak alleen de 14 cijfers: met een teken erachter laat Peeks vervoerderscontrole DPD Belgium weg. Een myDPD-link van www.dpdgroup.com/be/ met `parcelNumber=` werkt ook en noemt DPD Belgium meteen. De interface van Peek is in het Engels.
 

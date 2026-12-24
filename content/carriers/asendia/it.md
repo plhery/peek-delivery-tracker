@@ -19,7 +19,7 @@ Asendia non pubblica formati né esempi. Queste sono le forme che Peek collega a
 | `ASE00000000` | ASE e poi da 8 a 37 lettere e cifre: Asendia. |
 | `AS000000000US` | AS, 9 cifre e US: Asendia. |
 | `AHOY00000000` | AHOY e 8 lettere o cifre: Asendia. |
-| `ESUS000000000` | ESUS e 9 cifre: può essere Asendia, ma anche DHL eCommerce. |
+| `ESUS000000000` | ESUS e 9 cifre: Easyship, non Asendia. |
 | `AS000000005CH` | Comincia allo stesso modo ma finisce con CH: è un numero della [Posta Svizzera](carrier:swiss-post). |
 | `LA000000005FR` | Numero postale internazionale francese: è di La Poste / Colissimo. |
 | `EEUS000000000US0` | Riferimento di eBay International Shipping: può essere Asendia, ma anche DHL eCommerce. |
@@ -95,7 +95,7 @@ Al 27 ottobre 2026 Asendia non pubblica un numero di telefono o un'e-mail per ch
 
 ## Seguire un pacco Asendia con Peek
 
-[Peek](/) riconosce subito i numeri `ASE`, `AS…US` e `AHOY`; un numero `ESUS` lo chiede sia ad Asendia sia a DHL eCommerce. Puoi incollare anche un link di track.asendia.com o di A1 Tracking. Un numero postale internazionale va alla posta che l'ha emesso, e se il pacco è diretto in Italia Peek può chiedere anche a Poste Italiane. Se il negozio ti dà un riferimento che non indica nessun corriere, incollalo lo stesso: Peek segue più di 5.500 corrieri. Poi scegli Asendia con «Cambia»: A1 risponde anche ad alcuni riferimenti del negozio o del partner.
+[Peek](/) riconosce subito i numeri `ASE` con 8 cifre, `AS…US` e `AHOY`; un numero `EEUS` lo chiede sia ad Asendia sia a DHL eCommerce. Puoi incollare anche un link di track.asendia.com o di A1 Tracking. Un numero postale internazionale va alla posta che l'ha emesso, e se il pacco è diretto in Italia Peek può chiedere anche a Poste Italiane. Se il negozio ti dà un riferimento che non indica nessun corriere, incollalo lo stesso: Peek segue più di 5.500 corrieri. Poi scegli Asendia con «Cambia»: A1 risponde anche ad alcuni riferimenti del negozio o del partner.
 
 Peek chiede prima ad A1 e, se A1 non trova il pacco o non risponde, apre in un browser track.asendia.com. Quel sito mostra le scansioni solo con il «Codice postale di consegna», un campo facoltativo quando aggiungi il pacco: senza, Peek ci legge lo stato attuale e prende la cronologia dai servizi di tracking universali, quando ce l'hanno.
 

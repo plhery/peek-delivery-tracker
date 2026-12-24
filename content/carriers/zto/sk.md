@@ -3,7 +3,7 @@ title: Sledovanie ZTO Express: čísla 中通快递, stavy a kontakt
 description: Sledujte balík ZTO Express (中通快递) v Číne: 12- a 14-miestne čísla, význam 已签收 a 已代收, ZTO International 771, dodacie lehoty a 95311.
 slug: zto-express-sledovanie-zasielky
 published: 2026-12-04
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Sledujte balík ZTO Express (中通快递, Zhongtong) v pevninskej Číne vložením jeho 12-miestneho alebo 14-miestneho (začínajúceho sa na `7`) čísla nákladného listu (`运单号`) do poľa vyššie alebo v [čínskom sledovaní ZTO](https://www.zto.com/check). Spoločnosť ZTO, založená v Šanghaji 8. mája 2002 (38,52 miliardy balíkov v roku 2025), prepravuje balíky v rámci Číny, napríklad online objednávky na adresu v Číne alebo do skladu špeditéra, kde `已签收` ("Signed for") znamená, že balík prevzal špeditér. Medzinárodné zásielky idú cez [ZTO International](carrier:zto-international) s číslami na `771` na ztoglobal.com a pevninská infolinka ZTO je `95311`.
@@ -16,7 +16,7 @@ ZTO ho nazýva číslom nákladného listu (`运单号`). Peek pozná dva tvary.
 | --- | --- |
 | `784920573280` | 12 číslic: nákladný list ZTO Express, ale 12 číslic používajú aj [FedEx](carrier:fedex), [SF Express](carrier:sf-express) a ďalší. |
 | `73184920573649` | 14 číslic začínajúcich sa na 7: tiež ZTO Express, tvar zdieľaný s DPD, SEUR, BRT a ďalšími. |
-| `77100000000000` | 771 a ďalších 11 číslic: tvar ZTO International. Peek sa najprv pýta ZTO International. |
+| `77100000000000` | 771 a ďalších 11 číslic: tvar ZTO International. Peek sa pýta aj ZTO International. |
 
 Na medzerách v Peeku nezáleží. Vlastné sledovanie ZTO prijíma až 10 čísel naraz oddelených čiarkou alebo medzerou.
 
@@ -80,7 +80,7 @@ Linky ZTO International nájdete na jej stránke. V súvislosti so samotnou obje
 
 ## Sledovanie balíka ZTO Express v Peeku
 
-Vložte číslo do [Peeku](/): sleduje viac ako 5 500 dopravcov. Samotné vložené číslo ZTO nestačí na to, aby sa Peek najprv pýtal ZTO Express. Opýta sa niektorých ďalších dopravcov s rovnakým tvarom (FedEx, DHL, BRT a Colis Privé pre 12 číslic, nikdy ZTO; DPD, SEUR a BRT pre 14 číslic; ZTO International najprv pre číslo 771), potom sledovacích služieb a medzitým zobrazuje "Checking tracking services…". Ak balík nájdu a označia ZTO Express, Peek ho tam zaradí a pri ďalšej kontrole sa opýta ZTO. Po sledovacích službách Peek pri 14 čísliciach začínajúcich sa na 73 alebo 79 skontroluje vlastné sledovanie ZTO v prehliadači a zaradí balík pod ZTO Express, ak ho ZTO má. Ak sa nič nenájde, riadok pod číslom hlási "not found yet · Peek keeps checking". Aby Peek čítal vlastné sledovanie ZTO od začiatku, ťuknite na "Change" a vyberte ZTO Express pod "Fits this number", alebo hľadajte ZTO či 中通快递 (samotné 中通 nájde aj ZTO International). Pri už pridanom balíku použite "Change carrier". Vyhľadávanie ZTO v Peeku prijíma len dva vyššie uvedené tvary: pri každom inom uvedie, že ZTO Express "doesn’t issue numbers like this one".
+Vložte číslo do [Peeku](/): sleduje viac ako 5 500 dopravcov. Samotné vložené číslo ZTO nestačí na to, aby sa Peek najprv pýtal ZTO Express. Opýta sa niektorých ďalších dopravcov s rovnakým tvarom (napr. DHL a GLS pre 12 číslic, nikdy ZTO; DPD a BRT pre 14 číslic a pre číslo 771 aj ZTO International), potom sledovacích služieb a medzitým zobrazuje "Checking tracking services…". Ak balík nájdu a označia ZTO Express, Peek ho tam zaradí a pri ďalšej kontrole sa opýta ZTO. Po sledovacích službách Peek pri 14 čísliciach začínajúcich sa na 73 alebo 79 skontroluje vlastné sledovanie ZTO v prehliadači a zaradí balík pod ZTO Express, ak ho ZTO má. Ak sa nič nenájde, riadok pod číslom hlási "not found yet · Peek keeps checking". Aby Peek čítal vlastné sledovanie ZTO od začiatku, ťuknite na "Change" a vyberte ZTO Express pod "Fits this number", alebo hľadajte ZTO či 中通快递 (samotné 中通 nájde aj ZTO International). Pri už pridanom balíku použite "Change carrier". Vyhľadávanie ZTO v Peeku prijíma len dva vyššie uvedené tvary: pri každom inom uvedie, že ZTO Express "doesn’t issue numbers like this one".
 
 Peek číta vlastné sledovanie ZTO a otvorí prehliadač, keď ZTO žiada kontrolu. Pri každom skene ukáže krok (tabuľka vyššie), mesto pobočky ZTO, ktorá ho urobila (čínsky názov pobočky, ak ho Peek nevie umiestniť), a presný čas v časovom pásme vášho zariadenia (na peektracker.com a v aplikáciách pre iPhone a Android toto pásmo pomenuje riadok pod históriou). Neukazuje očakávaný dátum doručenia. Verejné sledovanie ZTO môže vynechať najskoršie skeny balíka a Peek tiež. Peek sleduje iba číslo ZTO: číslo špeditéra treba pridať ako ďalší balík.
 

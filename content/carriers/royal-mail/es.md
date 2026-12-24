@@ -3,7 +3,7 @@ title: Seguimiento Royal Mail: número, estados, aduanas y Correos
 description: Sigue tu paquete de Royal Mail en España: formatos GB, estados en inglés, entrega con Correos y qué aranceles, tasas de la UE e IVA pagarás al recibirlo.
 slug: seguimiento-royal-mail
 published: 2026-11-17
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Royal Mail es el operador postal nacional del Reino Unido, y su buscador *Track your item* (en `royalmail.com`) también muestra los paquetes de Parcelforce Worldwide. Para seguir un envío, introduce tu código en `royalmail.com` o pégalo en el cuadro de arriba. El número te lo facilita siempre el remitente: búscalo en la confirmación de pedido, en el correo de envío o en el recibo de la tienda británica.
@@ -22,7 +22,7 @@ Formatos parecidos que conviene distinguir:
 
 - Un prefijo que empiece por `E` (`EA`, `EB`…), `CP` o `GI` seguido de 9 cifras y `GB` corresponde a un envío de Parcelforce Worldwide (el seguimiento de Royal Mail también acepta referencias Parcelforce de 14 caracteres que empiezan por `PB` más dos letras y diez cifras).
 - El mismo formato S10 terminado en el código de otro país (`RR482910576ES`, por ejemplo) procede del operador postal de origen. Según la norma S10 de la UPU, el envío conserva ese identificador único de principio a fin, y Royal Mail lo escanea al llegar al Reino Unido (salvo los envíos urgentes EMS que empiezan por `E`, entregados allí por Parcelforce).
-- Una cadena de 16 cifras sin ninguna letra no pertenece a Royal Mail: ante ese formato, Peek consulta al mismo tiempo a varios transportistas, entre ellos DHL eCommerce y [TNT](carrier:tnt). Si una referencia de 21 caracteres empieza por `32` y contiene solo números, Peek pregunta primero a [SEUR](carrier:seur) antes de consultar los servicios de seguimiento y el navegador de Royal Mail.
+- Una cadena de 16 cifras sin ninguna letra no pertenece a Royal Mail: ante ese formato, Peek consulta al mismo tiempo a varios transportistas, entre ellos DHL eCommerce y [TNT](carrier:tnt). Si una referencia de 21 caracteres empieza por `32` y contiene solo números, Peek pregunta también a [SEUR](carrier:seur).
 
 ## Qué significan los estados de Royal Mail en español
 

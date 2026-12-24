@@ -3,7 +3,7 @@ title: Seguimento BOX NOW: cacifos, códigos PIN e estados
 description: Acompanha uma encomenda BOX NOW na Grécia, Chipre, Bulgária, Croácia ou Eslovénia: ID de 10 dígitos, estados, PIN do cacifo, prazos de recolha e contactos.
 slug: seguimento-box-now
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 A BOX NOW é um serviço de encomendas que entrega nos seus próprios cacifos automáticos, abertos 24 horas por dia e 7 dias por semana, na Grécia, Chipre, Bulgária, Croácia e Eslovénia. Na Croácia e na Eslovénia, a loja também pode enviar a encomenda para a tua morada, com entrega mediante assinatura. Segue a encomenda com o ID de 10 dígitos na página «Track your parcel» do site da BOX NOW do teu país, na app BOX NOW ou na caixa acima. O número vem no e-mail e no SMS ou mensagem Viber que recebes quando a loja regista o envio.
@@ -88,7 +88,7 @@ Segundo o acordo de utilizador de Chipre, a chamada para o número de lá é gra
 
 ## Seguir uma encomenda BOX NOW com o Peek
 
-O [Peek](/) não consegue identificar a BOX NOW apenas pelos 10 dígitos, pelo que pergunta às transportadoras compatíveis se conhecem o número: BOX NOW e DHL eCommerce Iberia e, conforme os dígitos e a forma como são escritos, [DHL Express](carrier:dhl-express), ACS Courier, Geniki Taxydromiki ou Packeta e, conforme o teu país, DHL Freight. Se nenhuma o conhecer, o Peek pergunta depois a serviços de seguimento e, a seguir, à DPD Ireland e à Estafeta, à GLS Hungary se o número começar por 33 ou 34, e à DHL Freight, se ainda não o tiver feito. Se só a BOX NOW o conhecer, o Peek escolhe BOX NOW; se outras também o conhecerem, escolhes tu, exceto que a DHL Express prevalece quando conhece o número e nem a ACS nem a Geniki Taxydromiki o conhecem. Caso contrário, escolhe «BOX NOW» com «Alterar». Uma ligação para a página de seguimento da BOX NOW (`/track?track=…`, com ou sem idioma no caminho, como `/en/track`) em boxnow.gr, boxnow.cy, boxnow.bg, boxnow.hr ou boxnow.si identifica logo a BOX NOW.
+O [Peek](/) não consegue identificar a BOX NOW apenas pelos 10 dígitos. A partir da Grécia, Bulgária, Croácia, Chipre ou Eslovénia, pergunta à BOX NOW juntamente com outras transportadoras compatíveis com o número e o país, como a Packeta, a [DHL Express](carrier:dhl-express) ou a ACS Courier; a partir de outro país, escolhe-a tu. Se só a BOX NOW o conhecer, o Peek escolhe BOX NOW; se outras também o conhecerem, escolhes tu, exceto que a DHL Express prevalece quando conhece o número e nem a ACS nem a Geniki Taxydromiki o conhecem. Caso contrário, escolhe «BOX NOW» com «Alterar». Uma ligação para a página de seguimento da BOX NOW (`/track?track=…`, com ou sem idioma no caminho, como `/en/track`) em boxnow.gr, boxnow.cy, boxnow.bg, boxnow.hr ou boxnow.si identifica logo a BOX NOW.
 
 O Peek mostra então o estado, o histórico com o local de cada registo, o dia previsto de entrega enquanto segue viagem, o país de destino, a hora da entrega e o nome e a morada do cacifo quando a encomenda lá espera ou foi levantada, com o último dia de levantamento enquanto espera. Deixa de fora a posição do cacifo no mapa, o tamanho do compartimento, o pagamento e o remetente.
 

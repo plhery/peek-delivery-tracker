@@ -3,7 +3,7 @@ title: Suivi USPS : numéro, statuts et colis depuis les États-Unis
 description: Suivre un colis USPS depuis les États-Unis : où trouver le numéro, sens des statuts en anglais, relais postal, douane, colis perdus et contact USPS.
 slug: suivi-usps
 published: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 USPS, l’United States Postal Service, est l’opérateur postal public des États-Unis : il dessert toutes les adresses du pays et inclut le suivi (USPS Tracking) sans supplément sur la plupart de ses services de colis nationaux ainsi que sur de nombreux envois internationaux, mais pas tous. Saisis ton numéro dans USPS Tracking sur usps.com ou colle-le dans le champ ci-dessus ; aux États-Unis, tu peux aussi l’envoyer par SMS au `28777`. C’est l’expéditeur qui te communique ce numéro, le plus souvent dans l’e-mail d’expédition de la boutique.
@@ -82,7 +82,7 @@ Pages d’USPS citées ici, lues le 17 novembre 2026 : sur about.usps.com « Who
 
 ## Suivre un colis USPS avec Peek
 
-[Peek](/) reconnaît aussitôt USPS sur la plupart des étiquettes à 22 chiffres à clé valide, la plupart des numéros à 26 chiffres en `92`, les codes `420` scannés (dont il retire le ZIP) et les codes `US` commençant par `C` (hors `CE` et `CV`), `E`, `L` ou `R` à clé valide. Sur les formes partagées (numéros en `9261` ou `9361` et numéros à 20 chiffres), Peek affiche « Vérification des services de suivi… », interroge d’abord les autres candidats (DHL eCommerce, Austrian Post ou NZ Post) et les services de suivi, puis ouvre la page d’USPS en dernier, ce qui peut prendre un instant. Sinon, touche « Changer » et choisis USPS sous « Correspond à ce numéro », ou plus tard « Changer de transporteur ». Un lien de suivi usps.com contenant le numéro fonctionne aussi.
+[Peek](/) reconnaît aussitôt USPS sur la plupart des étiquettes à 22 chiffres à clé valide, la plupart des numéros à 26 chiffres en `92`, les codes `420` scannés (dont il retire le ZIP) et les codes `US` commençant par `C` (hors `CE` et `CV`), `E`, `L` ou `R` à clé valide. Sur les formes partagées (numéros en `9261` ou `9361` et, aux États-Unis, à 20 chiffres), Peek affiche « Vérification des services de suivi… », interroge d’abord les autres candidats (comme DHL eCommerce ou Austrian Post) et les services de suivi, puis ouvre la page d’USPS en dernier, ce qui peut prendre un instant. Sinon, touche « Changer » et choisis USPS sous « Correspond à ce numéro », ou plus tard « Changer de transporteur ». Un lien de suivi usps.com contenant le numéro fonctionne aussi.
 
 Peek ouvre le suivi d’USPS dans un navigateur serveur ; si USPS détourne ou refuse la requête, les services de suivi complètent, sans toujours avoir tout l’historique. Il affiche le statut, les étapes avec lieu et heure lue dans l’État américain concerné puis convertie sur ton appareil (« Heures dans ton fuseau horaire : … »), ainsi que le jour prévu et l’éventuel créneau de 2 heures, sans les consignes de livraison.
 

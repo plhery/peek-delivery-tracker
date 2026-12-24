@@ -3,7 +3,7 @@ title: Rastreio Austrian Post: números, estados e levantamento
 description: Segue uma encomenda da Austrian Post (Correios da Áustria): formatos de número, estados em inglês e alemão, avisos amarelos, cacifos Poststation e contactos.
 slug: rastreio-austrian-post
 published: 2026-11-22
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 A Austrian Post (Österreichische Post AG, sediada em Viena) é o operador postal da Áustria. Segue uma encomenda em post.at, que tem versão inglesa, na Post App, ou cola o número na caixa acima. O número vem da loja que enviou a encomenda, da notificação eletrónica da Austrian Post ou do aviso amarelo deixado após uma tentativa falhada.
@@ -87,7 +87,7 @@ Canais indicados nas páginas da Austrian Post:
 
 ## Seguir encomendas da Austrian Post com o Peek
 
-O [Peek](/) reconhece de imediato como Austrian Post um número internacional terminado em AT com dígito de controlo válido. Para um número de 22 algarismos, o Peek pergunta primeiro à Austrian Post e escolhe-a se ela conhecer o número; caso contrário, consulta serviços de seguimento e depois o [USPS](carrier:usps). Se o número tiver também a forma de um número da TIPSA ou da [CTT Express](carrier:ctt-express), o Peek pergunta-lhes ao mesmo tempo. Com 24 algarismos, pergunta à Austrian Post, à [InPost](carrier:inpost) e à [Ciblex](carrier:ciblex), e escolhe a Austrian Post se só ela conhecer o número. Se o Peek não escolher nenhuma transportadora, escolhe tu em «Alterar». Um link de post.at só é reconhecido se tiver um número postal internacional (duas letras, nove algarismos, duas letras); com 22 ou 24 algarismos, cola só o número.
+O [Peek](/) reconhece de imediato como Austrian Post um número internacional terminado em AT com dígito de controlo válido. Para um número de 22 algarismos, o Peek pergunta primeiro à Austrian Post e escolhe-a se ela conhecer o número; caso contrário, consulta serviços de seguimento e depois o [USPS](carrier:usps). Se o número tiver também a forma de um número da TIPSA ou da [CTT Express](carrier:ctt-express), o Peek pergunta-lhes ao mesmo tempo. Com 24 algarismos, pergunta à Austrian Post e à [InPost](carrier:inpost), e escolhe a Austrian Post se só ela conhecer o número. Se o Peek não escolher nenhuma transportadora, escolhe tu em «Alterar». Um link de post.at só é reconhecido se tiver um número postal internacional (duas letras, nove algarismos, duas letras); com 22 ou 24 algarismos, cola só o número.
 
 O Peek mostra estado, histórico com cada centro no mapa, peso, dimensões, hora de entrega e entrega prevista (um dia, intervalo de dias ou janela horária) enquanto estiver aceite ou em distribuição; já em distribuição final, apenas a janela horária desse dia. As horas aparecem no fuso do teu dispositivo; em peektracker.com e nas apps para iPhone e Android, o histórico termina com «Horas no teu fuso horário:» e o respetivo nome. Mostra quando está pronta para levantamento sem indicar o local, e omite o remetente.
 

@@ -16,7 +16,7 @@ Peek reconnaît un seul format propre à ePost Global : les lettres `EPG` suivie
 | --- | --- |
 | `EPG482910573649182` | `EPG` et 15 chiffres : un numéro ePost Global actuel. |
 | `EPG4829105736` | `EPG` et 10 chiffres : également un numéro ePost Global, la longueur minimale acceptée par Peek. |
-| `EPG482910573` | Seulement 9 chiffres : ce n'est pas le format d'ePost Global. Trois lettres et neuf chiffres correspondent à [Colis Privé](carrier:colis-prive), [Purolator](carrier:purolator) et TNT Australia, que Peek interroge alors. Si tu choisis ePost Global manuellement, Peek indique qu'il « n’émet pas de numéros comme celui-ci ». Vérifie s'il manque un chiffre. |
+| `EPG482910573` | Seulement 9 chiffres : ce n'est pas le format d'ePost Global. Trois lettres et neuf chiffres correspondent à [Purolator](carrier:purolator) et TNT Australia, que Peek interroge alors. Si tu choisis ePost Global manuellement, Peek indique qu'il « n’émet pas de numéros comme celui-ci ». Vérifie s'il manque un chiffre. |
 | `EPG4829105736491827` | 16 chiffres, soit un de trop : Peek ne reconnaît aucun transporteur. Vérifie s'il y a un chiffre en trop. |
 | `LZ482910576US` | Deux lettres, neuf chiffres et `US` : un numéro postal américain. Peek désigne [USPS](carrier:usps) pour la plupart de ceux qui commencent par `C`, `E`, `L` ou `R` (selon la FAQ d'ePost Global, le suivi se fait sur le portail PPX ou sur celui d'USPS selon le produit). Pour voir aussi les étapes propres à ePost Global dans Peek, ajoute le numéro `EPG`. |
 

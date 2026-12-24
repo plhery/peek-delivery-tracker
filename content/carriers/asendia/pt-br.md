@@ -19,10 +19,10 @@ Os formatos reconhecidos como da Asendia, com dígitos inventados:
 | `ASE48291736` | `ASE` seguido de 8 a 37 letras e dígitos: Asendia. |
 | `AS482917367US` | `AS`, 9 dígitos e `US`: Asendia. |
 | `AHOY48291736` | `AHOY` seguido de 8 letras e dígitos: Asendia. |
-| `ESUS482917364` | `ESUS` e 9 dígitos: Asendia ou [DHL eCommerce](carrier:dhl-ecommerce). |
+| `ESUS482917364` | `ESUS` e 9 dígitos: Easyship, não Asendia. |
 | `RR482917367CH` | Número postal internacional: pertence ao correio emissor, aqui o [Swiss Post](carrier:swiss-post). |
 | `LA482917367FR` | O mesmo padrão para a França: [La Poste / Colissimo](carrier:la-poste). |
-| `EEUS482917364US0` | Referência do eBay International Shipping: Asendia ou DHL eCommerce. |
+| `EEUS482917364US0` | Referência do eBay International Shipping: Asendia ou [DHL eCommerce](carrier:dhl-ecommerce). |
 
 Muitas encomendas da Asendia viajam com o código internacional do correio entregador: duas letras, nove dígitos e duas letras, sendo as duas últimas o código do correio emissor (`CH` Swiss Post, `FR` La Poste, `GB` [Royal Mail](carrier:royal-mail)). Atenção: `AS…US` é da Asendia, mas `AS…CH` pertence ao Swiss Post. Se o código não funcionar, a Asendia pede que você verifique se está acessando o próprio site de rastreamento dela. Mais detalhes em [formatos de código de rastreamento](guide:tracking-number-formats).
 
@@ -78,7 +78,7 @@ A Asendia atende as lojas, não os destinatários, então normalmente só a loja
 
 ## Acompanhe uma encomenda Asendia com o Peek
 
-O [Peek](/) identifica a Asendia de imediato em códigos `ASE`, `AS…US` e `AHOY`, e consulta tanto a Asendia quanto a DHL eCommerce em códigos `ESUS`. Você também pode colar um link de track.asendia.com ou do A1 tracking. Um número postal internacional vai para o correio emissor; se a loja disser que o envio é Asendia, ou fornecer uma referência sem padrão de transportadora, escolha Asendia em "Trocar".
+O [Peek](/) identifica a Asendia de imediato em códigos `ASE` com 8 dígitos, `AS…US` e `AHOY`, e consulta tanto a Asendia quanto a DHL eCommerce em códigos `EEUS`. Você também pode colar um link de track.asendia.com ou do A1 tracking. Um número postal internacional vai para o correio emissor; se a loja disser que o envio é Asendia, ou fornecer uma referência sem padrão de transportadora, escolha Asendia em "Trocar".
 
 O Peek consulta primeiro o rastreador A1 da Asendia USA e, quando o A1 não responde, abre o track.asendia.com (site das empresas europeias da Asendia) em navegador. Esse site só mostra o histórico completo com o código postal de entrega, campo opcional ao adicionar a encomenda; sem ele, o Peek lê o status atual lá e busca o histórico em serviços universais de rastreamento quando disponível.
 

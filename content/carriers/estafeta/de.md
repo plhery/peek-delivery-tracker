@@ -3,7 +3,7 @@ title: Estafeta Sendungsverfolgung: 10 & 22 Zeichen & Hilfe
 description: Estafeta-Paket in Mexiko verfolgen: 10-stelliger Code und 22-stellige Guía, 2 Versuche, 10 Tage Lagerung, 24-Stunden-Reklamation & Kontakt.
 slug: estafeta-sendungsverfolgung
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Estafeta (*La Fuerza Roja*) ist einer der größten mexikanischen Logistikanbieter für In- und Auslandsversand, gegründet am 8. August 1979 als erstes Unternehmen mit Tür-zu-Tür-Kurierdienst in Mexiko. Landesweit tätig und international in über 220 Länder und Gebiete liefernd, bietet Estafeta *Terrestre* (Straßentransport), *Día Siguiente* (nächster Tag), *Garantía 12:30*, LTL-/FTL-Fracht, Retourenlogistik und Filialpunkte im ganzen Land. Verfolge eine Sendung auf der [Tracking-Seite von Estafeta](https://www.estafeta.com/rastrear-envio?rastreo=true) oder [cs.estafeta.com](https://cs.estafeta.com/), oder füge deinen Code oben ein.
@@ -63,7 +63,7 @@ Offizielle Kanäle auf [Estafeta Kontakt](https://www.estafeta.com/contacto), [E
 
 ## Estafeta-Paket mit Peek verfolgen
 
-[Peek](/) erkennt 22-stellige Estafeta-Guías mit Buchstabe (`482917364058E704829173` und `4829173640580D48291736`, erfunden) automatisch mit hoher Sicherheit sowie eingefügte `cs.estafeta.com`-Links mit `wayBill=`. Bei einem 10-stelligen Tracking-Code (`4829173640`) oder einer rein numerischen 22-stelligen Guía (`4829173640582917364058`) fragt Peek zuerst Estafeta, wenn du aus Mexiko abfragst, und anderswo erst, wenn die übrigen wahrscheinlichen Dienste die Nummer nicht kennen; bestätigt Estafeta die Sendung, erscheint „Estafeta hat dieses Paket.“. Alternativ tippe beim Hinzufügen auf „Ändern“ oder in der Paketansicht auf „Paketdienst ändern“ und wähle Estafeta.
+[Peek](/) erkennt 22-stellige Estafeta-Guías mit Buchstabe (`482917364058E704829173` und `4829173640580D48291736`, erfunden) automatisch mit hoher Sicherheit sowie eingefügte `cs.estafeta.com`-Links mit `wayBill=`. Bei einem 10-stelligen Tracking-Code (`4829173640`) oder einer rein numerischen 22-stelligen Guía (`4829173640582917364058`) fragt Peek Estafeta, wenn du aus Mexiko abfragst, und anderswo nur bei den 22 Ziffern, wenn die übrigen wahrscheinlichen Dienste die Nummer nicht kennen; bestätigt Estafeta die Sendung, erscheint „Estafeta hat dieses Paket.“. Alternativ tippe beim Hinzufügen auf „Ändern“ oder in der Paketansicht auf „Paketdienst ändern“ und wähle Estafeta.
 
 Peek liest den Estafeta-Tracker direkt aus und zeigt die Phase („Etikett erstellt“, „Beim Paketdienst eingegangen“, „Unterwegs“, „In Zustellung“, „Handlungsbedarf“, „Zugestellt“) sowie die spanischen Scan-Meldungen samt Stadt oder Zentrum. Estafeta liefert Zeiten ohne Zeitzone: Peek ordnet sie der Zeitzone der jeweiligen Stadt zu und zeigt sie in deiner Gerätezeit. Der Dienstname erscheint in keiner Peek-App. Hast du einen 10-stelligen Code eingegeben, zeigt Peek die volle 22-stellige Guía unter „Estafeta führt die Sendung unter“; bei einer reinen Etikett-Guía erscheint bis zum ersten Scan der Registrierungshinweis von Estafeta. Unterschriften, Zustellfotos, Berichte zum Herunterladen und geplante Lieferdaten lässt Peek weg.
 

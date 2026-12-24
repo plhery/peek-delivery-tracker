@@ -77,7 +77,7 @@ Hai ricevuto un SMS di mancata consegna con link? Non toccarlo: digita tu stesso
 
 ## Tracciare i pacchi Purolator con Peek
 
-[Peek](/) verifica 3 lettere e 9 cifre (salvo alcuni prefissi di altri corrieri) su Colis Privé, TNT Australia e Purolator insieme, senza nominare Purolator dalla sola forma; quando Purolator riconosce il codice, Peek mostra «Purolator ha questo pacco.». Anche i codici da 12 cifre sono condivisi: se la cifra di controllo è valida, Peek interroga sei corrieri — Purolator, BRT, Colis Privé, Sending, Paquetexpress e Metropolitan Warehouse —, cinque insieme e il sesto se nessuno dei cinque lo conosce (Purolator per primo per gli utenti in Canada), e sceglie chi conferma il pacco. Se rispondono più marchi diversi o nessuno, scegli Purolator con «Cambia». Funzionano anche i link purolator.com con `pin=`, `pins=` o `searchValue=`.
+[Peek](/) verifica 3 lettere e 9 cifre (salvo alcuni prefissi di altri corrieri) su TNT Australia e Purolator insieme, senza nominare Purolator dalla sola forma; quando Purolator riconosce il codice, Peek mostra «Purolator ha questo pacco.». Anche i codici da 12 cifre sono condivisi: se iniziano con una cifra da 0 a 6 e la cifra di controllo è valida, Peek interroga Purolator insieme ad altri corrieri possibili, come DHL o GLS, e sceglie chi conferma il pacco. Se rispondono più marchi diversi o nessuno, scegli Purolator con «Cambia». Funzionano anche i link purolator.com con `pin=`, `pins=` o `searchValue=`.
 
 Peek mostra stato, ogni scansione con città, provincia e paese sulla mappa, giorno previsto di consegna, paese di destinazione e, per colli singoli, il peso. L’indirizzo esatto dello sportello è omesso (compare solo `Available for pickup…`), e Peek non consente di modificare la consegna.
 

@@ -3,7 +3,7 @@ title: SEUR encomenda: rastreio, estados e contactos em Portugal
 description: Rastreio SEUR em Portugal: códigos de 7, 14 ou 21 dígitos, estados em espanhol explicados, relação com a DPD Portugal, entregas falhadas e contactos.
 slug: seur-encomenda
 published: 2026-10-11
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Para rastrear uma encomenda SEUR em Portugal (transportadora espanhola do grupo Geopost; em Portugal, juntou-se à Chronopost em 2019 para formar a DPD Portugal), cola o código de 7, 14 ou 21 algarismos na caixa acima ou usa o miSEUR em seur.com sem criar conta. Os estados aparecem em espanhol e em maiúsculas (como `EL ENVÍO ESTÁ EN REPARTO.` ou `EL ENVÍO NO SE HA ENTREGADO POR AUSENCIA O CIERRE. SE PUEDE REPROGRAMAR UNA NUEVA ENTREGA.`); para encomendas já na DPD Portugal, o apoio é `21 854 6001` e `suporte.cliente@dpd.pt`.
@@ -77,7 +77,7 @@ Para o apoio ao cliente da SEUR, vai à área de suporte do miSEUR, em seur.com.
 
 ## Rastrear encomenda SEUR com o Peek
 
-Com 21 dígitos, o [Peek](/) pergunta diretamente à SEUR. Com 14, pergunta ao mesmo tempo às transportadoras prováveis: a SEUR primeiro para quem está em Espanha e, para quem está em Portugal, logo a seguir à DPD Portugal. Vês «A verificar serviços de seguimento…» e depois «SEUR tem esta encomenda.» quando só a SEUR a conhece; caso contrário, carrega em «Alterar» e escolhe a SEUR. Faz o mesmo com um número de 7 dígitos: a SEUR reutiliza-os, por isso o Peek não lhe pergunta por um destes por iniciativa própria. Também podes colar uma ligação do miSEUR ou do livetracking com `tracking=`. Não é preciso código postal. Um número de 21 dígitos com 000 entre o 13.º e o 15.º algarismo, cujo último algarismo também serve de dígito de controlo da Australia Post, é lido como da [Australia Post](carrier:australia-post): escolhe a SEUR com «Alterar».
+Com 21 dígitos, o [Peek](/) pergunta diretamente à SEUR. Com 14, pergunta ao mesmo tempo às transportadoras prováveis, incluindo a SEUR para quem está em Espanha ou em Portugal. Vês «A verificar serviços de seguimento…» e depois «SEUR tem esta encomenda.» quando só a SEUR a conhece; caso contrário, carrega em «Alterar» e escolhe a SEUR. Faz o mesmo com um número de 7 dígitos: a SEUR reutiliza-os, por isso o Peek não lhe pergunta por um destes por iniciativa própria. Também podes colar uma ligação do miSEUR ou do livetracking com `tracking=`. Não é preciso código postal. Um número de 21 dígitos com 000 entre o 13.º e o 15.º algarismo, cujo último algarismo também serve de dígito de controlo da Australia Post, é lido como da [Australia Post](carrier:australia-post): escolhe a SEUR com «Alterar».
 
 O Peek mostra o estado, o histórico e o peso. A SEUR não dá o local das leituras, por isso o histórico aparece sem locais. As horas da SEUR não trazem um fuso fiável, por isso o Peek lê-as na hora de Madrid e mostra o histórico da própria SEUR. Envios com vários volumes só se seguem por outros serviços de seguimento, e o Peek não segue a encomenda para outra transportadora, como a DPD Portugal. Podes receber notificações quando o estado muda.
 

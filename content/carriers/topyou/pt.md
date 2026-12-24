@@ -3,7 +3,7 @@ title: TopYou rastreio: número TYZR…YQ, estados e entrega
 description: Segue uma encomenda TopYou (通邮) vinda da China: como é o número TYZR…YQ, o que significam as leituras em inglês, quem entrega em Portugal e a alfândega.
 slug: topyou-rastreio
 published: 2026-11-17
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 A TopYou (通邮, Tongyou, também 通邮集团 ou SZTY56) é a 深圳市通邮物流科技（集团）股份有限公司, um transitário internacional sediado em Shenzhen, na China, que transporta compras online nas suas próprias linhas internacionais e postais. Se uma loja chinesa expediu a tua encomenda pela TopYou, o número começa por TYZ e acaba em YQ: cola-o na caixa acima. O seguimento da TopYou acompanha o pacote desde o armazém na China até ao voo e à alfândega, passando depois a entrega a uma transportadora local.
@@ -16,7 +16,7 @@ Os códigos da TopYou juntam TYZR, uma letra, dez algarismos e YQ: 17 caracteres
 | --- | --- |
 | `TYZRA0000000017YQ` | TYZR, uma letra, dez algarismos e YQ: um número de envio da TopYou. |
 | `TYZRA000000017YQ` | Só nove algarismos: não tem o formato da TopYou. Confirma se falta um algarismo. |
-| `JXCAB0000000017YQ` | Também termina em YQ, como noutros transitários chineses, mas começa por JXC: é um código da Juxi Express (que o Peek verifica primeiro na [DHLink](carrier:dhlink) quando a JXC se seguem YI, ZO, US ou ZI), não da TopYou. |
+| `JXCAB0000000017YQ` | Também termina em YQ, como noutros transitários chineses, mas começa por JXC: é um código da Juxi Express (que o Peek verifica também na [DHLink](carrier:dhlink) quando a JXC se seguem YI, ZO, US ou ZI), não da TopYou. |
 
 No Peek não faz diferença se colares espaços ou letras minúsculas. Já o site de pesquisa da TopYou, [track.szty56.com](https://track.szty56.com/), distingue maiúsculas de minúsculas (aceita até 20 códigos por pesquisa, um por linha): escreve-o lá sempre em maiúsculas. O Peek não lê ligações copiadas desse site, por isso cola apenas o número. Se não o encontrares na encomenda, vê [como encontrar o número de seguimento](guide:find-tracking-number).
 

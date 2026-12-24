@@ -3,7 +3,7 @@ title: Meest tracking: śledzenie przesyłki, statusy i kontakt
 description: Śledzenie przesyłki Meest i Meest Post (Polska–Ukraina i z Chin): numery CV…G i ANS…UA, angielskie i polskie statusy, czas dostawy oraz infolinia 22 113 40 54.
 slug: meest-sledzenie-przesylki
 published: 2026-10-12
-updated: 2026-11-29
+updated: 2026-12-25
 ---
 
 Meest to grupa kurierska z ukraińskimi korzeniami — w Polsce działają Meest Post z Dębicy (paczki między Polską, Ukrainą i ponad 30 krajami na meestpost.com i pl.meest.com) oraz Meest International z Warszawy (przesyłki ze sklepów zagranicznych). Paczkę wyśledzisz na t.meest-group.com (również 17-znakowe numery zbiorcze kończące się na `G`), w polskim trackerze Meest albo w polu powyżej. Poniżej wyjaśniamy mylące statusy, czasy dostawy z Ukrainy, kontakt i reklamacje.
@@ -73,7 +73,7 @@ Strona meest.pl nie należy do przewoźnika: to inna firma.
 
 ## Śledzenie paczki Meest w Peek
 
-[Peek](/) rozpoznaje numer zbiorczy Meest (`CV4829173CA64058G`) i kształt `ANS…UA` (`ANS4829173640582UA`) i pyta tylko Meest, a jego odpowiedź to rozstrzyga. Przy numerze z IHB i 10 cyframi pyta i Meest, i HR Parcel, czy go znają, i wybiera tego, który go zna. Numery pocztowe i numery referencyjne nadawców trafiają do Meest dopiero, gdy wybierzesz „Meest” przyciskiem „Zmień” albo wkleisz link Meest: wpisany numer pocztowy idzie do poczty, która go nadała, albo do poczty kraju docelowego (dla Ukrainy to Ukrposzta). Peek czyta linki z t.meest-group.com, ze stron krajowych meest.com (z `parcel_number=`) i z tracking-iframe.meest.com, ale nie z trackera Meest Post na meestpost.com, do którego prowadzi śledzenie na pl.meest.com.
+[Peek](/) rozpoznaje numer zbiorczy Meest (`CV4829173CA64058G`) i kształt `ANS…UA` (`ANS4829173640582UA`) i pyta tylko Meest, a jego odpowiedź to rozstrzyga. Przy numerze z IHB i 10 cyframi pyta i Meest, i HR Parcel, czy go znają, i wybiera tego, który go zna. O numer `CV…US` też pyta Meest. Inne numery pocztowe i numery referencyjne nadawców trafiają do Meest dopiero, gdy wybierzesz „Meest” przyciskiem „Zmień” albo wkleisz link Meest: wpisany numer pocztowy idzie do poczty, która go nadała, albo do poczty kraju docelowego (dla Ukrainy to Ukrposzta). Peek czyta linki z t.meest-group.com, ze stron krajowych meest.com (z `parcel_number=`) i z tracking-iframe.meest.com, ale nie z trackera Meest Post na meestpost.com, do którego prowadzi śledzenie na pl.meest.com.
 
 Meest nie podaje strefy czasowej przy skanach, więc Peek odczytuje je według czasu miejsca skanu i pokazuje własną historię Meest. Peek zachowuje status, kraj docelowy, a gdy doręcza partner za granicą, także tego przewoźnika i jego numer: strona paczki pokazuje wtedy na przykład „Doręcza: BOX NOW” (albo „Zgłoszona przewoźnikowi BOX NOW, jeszcze nieprzyjęta”, dopóki paczka jest u niego tylko zgłoszona, bez jego własnego skanu), a paczka jest śledzona dalej u niego, jeśli da się go sprawdzić bezpośrednio.
 

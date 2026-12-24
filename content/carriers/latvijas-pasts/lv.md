@@ -78,7 +78,7 @@ Saņemot ierakstītu vai apdrošinātu sūtījumu no kurjera, pārbaudi saturu k
 
 ## Latvijas Pasts izsekošana lietotnē Peek
 
-Ievieto `...LV` pasta numuru ar derīgu kontrolciparu (sākas ar `C`, `E`, `L` vai `R`) vai saiti `mans.pasts.lv/track` lietotnē Peek, un Peek nekavējoties atpazīs **Latvijas Pasts**. Citiem derīgiem `...LV` numuriem (piemēram, `VV...LV`) Peek vienlaikus pārbauda Latvijas Pastu un [Chronopost](carrier:chronopost). Ja kontrolcipars ir kļūdains, Latvijas Pasts netiek vaicāts — salīdzini numuru ar sūtītāja ziņu. Lai izvēlētos pārvadātāju manuāli (arī meklējot pēc „Latvian Post“), izmanto **Change** pie pievienošanas vai **Change carrier** sūtījuma kartītē (Peek lietotnes saskarne ir angļu valodā).
+Ievieto `...LV` pasta numuru ar derīgu kontrolciparu (sākas ar `C`, `E`, `L` vai `R`) vai saiti `mans.pasts.lv/track` lietotnē Peek, un Peek nekavējoties atpazīs **Latvijas Pasts**. Citiem derīgiem `...LV` numuriem (piemēram, `VV...LV`) Peek vaicā Latvijas Pastam. Ja kontrolcipars ir kļūdains, Latvijas Pasts netiek vaicāts — salīdzini numuru ar sūtītāja ziņu. Lai izvēlētos pārvadātāju manuāli (arī meklējot pēc „Latvian Post“), izmanto **Change** pie pievienošanas vai **Change carrier** sūtījuma kartītē (Peek lietotnes saskarne ir angļu valodā).
 
 Ienākošiem ārzemju sūtījumiem Peek vispirms seko sūtītājvalsts pastā. Kad tas norāda galamērķi Latvijā (vai, ja tas galamērķi nenorāda, tu atrodies Latvijā), Peek ar to pašu numuru vaicā arī Latvijas Pastam un automātiski pārslēdzas, tiklīdz parādās jaunāks Latvijas Pasta skens, saglabājot visu iepriekšējo vēsturi.
 

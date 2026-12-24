@@ -3,7 +3,7 @@ title: Shipter tracking — H3 Korean export numbers & statuses
 description: Track Shipter (H3 Networks) international air parcels from South Korea. Check H3...KR tracking numbers, destination handoffs, statuses, and tracking links.
 slug: shipter-tracking
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-25
 ---
 
 Shipter, run by **H3 NETWORKS Co., Ltd.** in South Korea, ships B2B and B2C parcels from Korea to more than **100 countries** through 40+ logistics channels, on an air network that links more than 25 airports every week ([shipter.kr](https://www.shipter.kr/)). Its B2B service covers transport, customs and warehousing; its B2C service covers overseas delivery, customs and the last mile. Amazon Korea chose it as an official logistics partner in its SPN (Service Provider Network), it is registered as a carrier with eBay, Kogan and Allegro, its tracking is linked to AfterShip and 17TRACK, and it works as an influencer seeding partner.
@@ -16,7 +16,7 @@ Shipter's tracking numbers start with `H3` and end with `KR`, with two letters a
 
 | Format (invented) | What it is |
 | --- | --- |
-| `H3AU482917KR` | 12 characters: `H3`, two letters, six digits and `KR`. Peek asks [Colis Privé](carrier:colis-prive) and Shipter, Shipter first in South Korea. |
+| `H3AU482917KR` | 12 characters: `H3`, two letters, six digits and `KR`. Peek asks Shipter alone. |
 | `H3FR48291KR` | 11 characters: `H3`, two letters, five digits and `KR`. Peek asks Shipter alone. |
 
 A tracking link from `shipter.kr/tracking/<number>` or `shiptertracking.com/trackingResult/<number>` files the parcel under Shipter straight away. For parcels Korea Post carries out of South Korea, see [Korea Post](carrier:korea-post); for other shapes, the [tracking number formats guide](guide:tracking-number-formats).
@@ -50,7 +50,7 @@ Shipter flies parcels out of South Korea and hands them to a local courier in th
 
 ## Tracking Shipter with Peek
 
-Paste your `H3...KR` number, or a `shipter.kr/tracking/...` or `shiptertracking.com/trackingResult/...` link, into Peek. For a 12-character number Peek asks [Colis Privé](carrier:colis-prive) and Shipter, Shipter first in South Korea; for an 11-character one, Shipter alone. It says "Shipter has this parcel." once Shipter answers. If Peek names another carrier, tap "Change" while adding the parcel, or "Change carrier" on its page, and pick Shipter.
+Paste your `H3...KR` number, or a `shipter.kr/tracking/...` or `shiptertracking.com/trackingResult/...` link, into Peek. Peek asks Shipter alone, and says "Shipter has this parcel." once Shipter answers. If Peek names another carrier, tap "Change" while adding the parcel, or "Change carrier" on its page, and pick Shipter.
 
 Peek reads Shipter's tracking through the open-source [universal-parcel-scraper Shipter adapter](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/shipter), and tries again after a network error. It shows each scan's English wording with the depot or place it names, and the delivery time. Shipter gives its times with a GMT offset, and Peek shows them on your device's clock; a time without an offset is shown as Shipter gives it.
 

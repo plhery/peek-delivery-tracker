@@ -3,7 +3,7 @@ title: BRT tracking: numbers, statuses and missed deliveries
 description: Track a BRT parcel in or from Italy: where to find the BRTcode or shipment number, what BRT's English statuses mean, missed deliveries, lockers and contacts.
 slug: brt-tracking
 published: 2026-10-10
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 BRT is an Italian express courier, part of the Geopost group like DPD. Track a parcel with the link in BRT's SMS or email, with "Where is my shipment?" on [brt.it](https://www.brt.it/en/) or by pasting the number in the box above. BRT sends that number, the BRTcode, when it takes charge of the parcel, if the sender gave it your contact details.
@@ -89,7 +89,7 @@ The Bologna number on BRT's documents is its office, not customer service.
 
 ## Tracking BRT parcels with Peek
 
-[Peek](/) recognises BRT's 12-, 14- and 15-digit numbers, its 12-digit shipment number prefixed with `BRT`, and its customer parcel IDs starting `EOB` (`EOB` and 17 digits). For an `EOB` ID or a `BRT`-prefixed 12-digit number, BRT is the only carrier Peek asks. For most 15-digit numbers, Peek asks BRT straight away (with [Yunda Express](carrier:yunda) as a last resort outside China, or alongside in China; numbers starting `089` favour BRT). For 12 digits, Peek asks BRT straight away when you look it up from Italy or when Peek knows no country, and as a last resort outside Italy. For 14 digits, Peek asks BRT straight away alongside DPD's networks from Italy and most other countries; from countries whose own carriers use 14 digits too, such as France, Spain or the UK, or when Peek knows no country, it asks DPD's networks and other carriers first, and asks BRT if none of them knows the number (or if a tracking service names it).
+[Peek](/) recognises BRT's 12-, 14- and 15-digit numbers, its 12-digit shipment number prefixed with `BRT`, and its customer parcel IDs starting `EOB` (`EOB` and 17 digits). For an `EOB` ID or a `BRT`-prefixed 12-digit number, BRT is the only carrier Peek asks. For most 15-digit numbers, Peek asks BRT straight away (with [Yunda Express](carrier:yunda) as a last resort outside China, or alongside in China; numbers starting `089` favour BRT). For 12 digits, Peek asks BRT straight away when you look it up from Italy or when Peek knows no country, and as a last resort outside Italy. For 14 digits, Peek asks BRT from any country, together with DPD's networks and other carriers that use 14 digits.
 
 Typed in the box on this page, 12- and 14-digit numbers are asked of BRT first too, from any country. If BRT alone knows it, Peek names BRT; if another carrier knows it too, you choose yours (for a 15-digit number starting `089`, BRT wins). Tracking links from vas.brt.it carrying the BRTcode work too; 19-digit BRTcodes and mybrt.it links don't.
 

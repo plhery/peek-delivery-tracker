@@ -3,7 +3,7 @@ title: SEUR tracking: nummers, statussen en Pickup-punten
 description: Volg een SEUR-pakket in Spanje: hoe het nummer eruitziet, wat de Spaanse statussen betekenen, Pickup-punten, gemiste bezorgingen en contact met SEUR.
 slug: seur-pakket-volgen
 published: 2026-11-29
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 SEUR is een Spaanse pakket- en expresvervoerder, onderdeel van de Geopost-groep die ook DPD exploiteert. Je volgt een pakket zonder account op SEUR's miSEUR-trackingpagina op seur.com, via een SEUR-trackinglink of door het nummer in het vak hierboven te plakken.
@@ -74,7 +74,7 @@ Ga voor de klantenservice van SEUR naar het ondersteuningsgedeelte van miSEUR, o
 
 ## SEUR-pakketten volgen met Peek
 
-[Peek](/) vraagt 21-cijferige nummers rechtstreeks op bij SEUR. Bij 14 cijfers vraagt het de meest waarschijnlijke vervoerders tegelijk op, met SEUR als eerste voor lezers in Spanje. Je ziet "Checking tracking services…" en daarna "SEUR has this parcel." als alleen SEUR het pakket kent; druk anders op "Change" en kies SEUR. Doe hetzelfde voor een 7-cijferig nummer: SEUR hergebruikt deze nummers, dus Peek vraagt SEUR er niet uit zichzelf naar. Een miSEUR- of live-trackinglink met `tracking=` werkt ook, en er is geen postcode nodig. Een 21-cijferig nummer met `000` als 13e tot en met 15e cijfer waarvan het laatste cijfer ook als controlecijfer van Australia Post klopt, wordt aangezien voor een nummer van [Australia Post](carrier:australia-post): kies SEUR met "Change".
+[Peek](/) vraagt 21-cijferige nummers rechtstreeks op bij SEUR. Bij 14 cijfers vraagt het de meest waarschijnlijke vervoerders tegelijk op, voor lezers in Spanje en Portugal ook SEUR. Je ziet "Checking tracking services…" en daarna "SEUR has this parcel." als alleen SEUR het pakket kent; druk anders op "Change" en kies SEUR. Doe hetzelfde voor een 7-cijferig nummer: SEUR hergebruikt deze nummers, dus Peek vraagt SEUR er niet uit zichzelf naar. Een miSEUR- of live-trackinglink met `tracking=` werkt ook, en er is geen postcode nodig. Een 21-cijferig nummer met `000` als 13e tot en met 15e cijfer waarvan het laatste cijfer ook als controlecijfer van Australia Post klopt, wordt aangezien voor een nummer van [Australia Post](carrier:australia-post): kies SEUR met "Change".
 
 Peek toont de status, de geschiedenis en het gewicht. SEUR geeft geen locatie mee bij zijn scans, dus verschijnt er niets op de kaart. De scantijden van SEUR bevatten geen betrouwbare tijdzone, dus Peek leest ze in Madrileense tijd en toont SEUR's eigen geschiedenis. Zendingen met meerdere pakketten worden alleen gevolgd via andere trackingdiensten. Je kunt een melding krijgen wanneer de status verandert.
 

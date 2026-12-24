@@ -18,7 +18,7 @@ Il codice si trova nella pagina dell'ordine o nell'e-mail di spedizione del nego
 | `D10482910573645` | `D10` e 12 cifre con cifra di controllo (15 caratteri): riconosciuto subito come OnTrac (`C24829105736495` e gli altri `C`/`D` validi a 14 cifre vengono verificati presso OnTrac). |
 | `LX48291057` | Formato LaserShip: `L`, poi `A`, `E`, `H`, `I`, `N` o `X` e 8 cifre (10 caratteri). |
 | `1LS482910573649` | Formato LaserShip: `1LS` e da 12 a 14 lettere o cifre. |
-| `AD482910573` | Riferimento del mittente (`AD` + 9 cifre, che Peek propone anche a [GLS Italy](carrier:gls-it)): scegliendo OnTrac, viene convertito nel codice OnTrac effettivo. |
+| `AD482910573` | Riferimento del mittente (`AD` + 9 cifre, che Peek chiede solo a [GLS Italy](carrier:gls-it)): scegliendo OnTrac, viene convertito nel codice OnTrac effettivo. |
 
 Il vecchio dominio `lasership.com` reindirizza ora a `ontrac.com`, dove si tracciano anche i colli LaserShip. Per i prefissi `LS` o `BN` (o formati diversi), usa direttamente `ontrac.com/tracking/`, perché selezionando manualmente OnTrac in Peek comparirà «non emette numeri come questo». Un numero appena emesso può restare vuoto all'inizio: OnTrac invita ad attendere **1–3 giorni** dall'e-mail di spedizione, poiché alcuni venditori impiegano fino a 24 ore per trasmettere i dati.
 

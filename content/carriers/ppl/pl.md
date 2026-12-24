@@ -76,7 +76,7 @@ PPL nie publikuje infolinii telefonicznej dla odbiorców. Na stronie [About us](
 
 ## Śledzenie paczek PPL w Peek
 
-[Peek](/) nie rozpoznaje PPL po samych 11 cyfrach, dlatego pyta przewoźników korzystających z tego formatu — w tym PPL, GLS, PostLogistics, Coordinadora, Mainfreight i Paquetexpress — i wskazuje tego, który zna przesyłkę. Możesz też wybrać PPL przez „Zmień” (albo „Zmień przewoźnika” przy już dodanej przesyłce) albo wkleić link z ppl.cz zawierający `shipmentId=`, który Peek rozpoznaje od razu jako PPL. Link z dhl.com z numerem PPL nie zadziała.
+[Peek](/) nie rozpoznaje PPL po samych 11 cyfrach, dlatego pyta przewoźników korzystających z tego formatu — na przykład GLS i PostLogistics, a w Czechach lub na tej stronie także PPL — i wskazuje tego, który zna przesyłkę. Możesz też wybrać PPL przez „Zmień” (albo „Zmień przewoźnika” przy już dodanej przesyłce) albo wkleić link z ppl.cz zawierający `shipmentId=`, który Peek rozpoznaje od razu jako PPL. Link z dhl.com z numerem PPL nie zadziała.
 
 Peek czyta angielskie statusy PPL bez zmian, przelicza godziny z czasu praskiego na strefę czasową twojego urządzenia i pokazuje przewidywany dzień doręczenia (gdy PPL go podaje), wagę, godzinę doręczenia oraz nazwę i adres PPL shopu lub PPL boxa, w którym paczka czeka. PPL nie podaje lokalizacji dla skanów. Peek pomija przedział godzinowy, nadawcę, referencję klienta, dane pobrania i potwierdzenie doręczenia. Gdy PPL podaje link do śledzenia zagranicznego partnera wraz z jego numerem, Peek wskazuje tego partnera jako doręczającego. Kodów SmartPIN Peek nie obsługuje.
 

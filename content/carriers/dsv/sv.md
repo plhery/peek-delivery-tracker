@@ -19,7 +19,7 @@ Under tiden som DSV slår samman Schenkers system finns två spårningar kvar: e
 | `DEKLM482917365` | 14 tecken: en europeisk landskod som `DE`, `SE`, `DK` eller `PL`, tre bokstäver och nio siffror. Ett tidigare DB Schenker-vägsändningsnummer och formatet Peek kopplar till DSV. |
 | `KLM4829173` | Tre bokstäver och sju eller åtta siffror: ett äldre DB Schenker-sändningsnummer för vägfrakt. Peek namnger inte DSV utifrån enbart formatet. |
 | `094827361549283711` | 18 siffror (20 med `00` framför): kollinumret på streckkoden för ett paket i en tidigare DB Schenker-vägsändning. |
-| Bokstäver och siffror | Ett sändnings-, boknings- eller house-bill-nummer i myDSV. Peek frågar myDSV för alla nummer på 5–40 bokstäver och siffror som innehåller minst en siffra. |
+| Bokstäver och siffror | Ett sändnings-, boknings- eller house-bill-nummer i myDSV. Väljer du DSV frågar Peek myDSV om 5–40 bokstäver och siffror, minst en siffra. |
 | `mydsv.com/track-shipment?query=DEKLM482917365` | En direktlänk till spårningen i myDSV. |
 
 Kund- eller orderreferenser samt flygbolagets master air waybill kan fungera i myDSV:s sökfält, men Peek spårar inte referenser utan kräver DSV:s sändnings-, boknings- eller house-bill-nummer. Peek kan inte heller välja en enskild sändning om samma nummer träffar flera sändningar.
@@ -93,7 +93,7 @@ På DSV:s webbplats:
 
 Klistra in ett 14-teckensnummer som `DEKLM482917365` i [Peek](/) så frågar Peek DSV direkt när du lägger till paketet och visar "DSV has this parcel." när DSV känner igen det. Känner DSV inte till det ännu frågar paketets sida "Do you know who delivers it?" med DSV som första alternativ, medan Peek fortsätter kontrollera; efter en vecka ber Peek dig kontrollera numret med avsändaren.
 
-För övriga nummerformat kan Peek inte peka ut DSV på formen ensam, men klistra in numret ändå — Peek följer fler än 5 500 transportörer. För att välja DSV själv trycker du på "Change" vid tillägg (eller "Change carrier" på ett tillagt paket) och söker på DSV eller Schenker. Direktlänkar från `mydsv.com` samt länkar från Schenker-spårningen på `dsv.com` med `refNumber=` läggs automatiskt under DSV.
+För de flesta andra nummerformat frågar Peek inte DSV av sig själv, men klistra in numret ändå — Peek följer fler än 5 500 transportörer. För att välja DSV själv trycker du på "Change" vid tillägg (eller "Change carrier" på ett tillagt paket) och söker på DSV eller Schenker. Direktlänkar från `mydsv.com` samt länkar från Schenker-spårningen på `dsv.com` med `refNumber=` läggs automatiskt under DSV.
 
 Peek frågar myDSV först. Om myDSV inte känner igen ett tidigare DB Schenker-vägnummer eller kollinummer provar Peek Schenker-spårningen (som Peek läser för vägfrakt; för flyg- eller sjöfrakt som bara finns där använder du Schenker-fältet på dsv.com).
 

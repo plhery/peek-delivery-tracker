@@ -91,7 +91,7 @@ Laut nzpost.co.nz, Montag bis Freitag von 8:00 bis 17:30 Uhr (neuseeländische Z
 
 ## NZ Post Pakete mit Peek verfolgen
 
-[Peek](/) erkennt NZ Post sofort bei Postnummern mit Endung `NZ` und bei 24-stelligen Courier-Etiketten. Da 20-stellige Nummern auch bei anderen Paketdiensten vorkommen können, fragt Peek zuerst NZ Post und benennt es, sobald NZ Post das Paket kennt; falls es unklar bleibt, wähle NZ Post über „Ändern“. Auch Links von nzpost.co.nz mit `trackid=` funktionieren.
+[Peek](/) erkennt NZ Post sofort bei Postnummern mit Endung `NZ` und bei 24-stelligen Courier-Etiketten. Bei einer 20-stelligen Nummer fragt Peek NZ Post an, wenn du aus Neuseeland suchst oder sie auf dieser Seite eingibst; sonst wähle NZ Post über „Ändern“. Auch Links von nzpost.co.nz mit `trackid=` funktionieren.
 
 Peek liest das direkte Tracking von NZ Post und zeigt den Status, jeden Scan mit Depot auf einer Karte sowie die Uhrzeit der Zustellung. Peek lässt das Zustellfoto weg, zeigt weder voraussichtliches Lieferdatum noch Abholort und kann weder umleiten noch Leave my parcel aktivieren.
 

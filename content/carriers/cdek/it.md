@@ -83,7 +83,7 @@ Per un acquisto online rivolgiti prima al negozio.
 
 [Peek](/) traccia oltre 5.500 corrieri, ma non può riconoscere con certezza CDEK dalla sola forma del numero. Incollalo comunque:
 
-- **11 cifre che iniziano con `10`.** Peek interroga cinque corrieri compatibili alla volta mostrando «Verifica dei servizi di tracciamento…». Da Russia, Kazakistan, Bielorussia o Serbia, CDEK viene interrogato per primo; altrove, fra i primi cinque o i cinque successivi. Se CDEK conosce il numero, Peek mostra «CDEK ha questo pacco.». Se lo conoscono più corrieri scegli tu; se nessuno ancora, vedi «non ancora trovato · Peek continua a controllare». Puoi anche toccare «Cambia» e scegliere CDEK in «Compatibili con questo numero».
+- **11 cifre che iniziano con `10`.** Peek interroga CDEK e gli altri corrieri compatibili mostrando «Verifica dei servizi di tracciamento…». Se CDEK conosce il numero, Peek mostra «CDEK ha questo pacco.». Se lo conoscono più corrieri scegli tu; se nessuno ancora, vedi «non ancora trovato · Peek continua a controllare». Puoi anche toccare «Cambia» e scegliere CDEK in «Compatibili con questo numero».
 - **Altro formato (anche 10 cifre).** Tocca «Cambia» e cerca CDEK (anche СДЭК o SDEK).
 - **Un link.** Incolla un link d’ordine my.cdek.ru (`/lkfl/order/...`) per tracciarlo subito con CDEK.
 

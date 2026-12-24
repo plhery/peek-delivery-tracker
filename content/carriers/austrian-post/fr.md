@@ -3,7 +3,7 @@ title: Suivi Austrian Post : numéros, statuts et retrait
 description: Suivre un colis Austrian Post (poste autrichienne) : formats de numéro, statuts en anglais et allemand, avis jaunes, consignes Poststation et contact.
 slug: suivi-austrian-post
 published: 2026-11-22
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Austrian Post (Österreichische Post AG, basée à Vienne) est la société postale autrichienne. Suis ton colis sur post.at, qui propose une version anglaise, dans la Post App, ou colle le numéro dans la case ci-dessus. Le numéro provient de la boutique qui a expédié le colis, de l'avis électronique d'Austrian Post ou de l'avis jaune laissé après une livraison manquée.
@@ -87,7 +87,7 @@ Canaux indiqués sur les pages d'Austrian Post :
 
 ## Suivre les colis Austrian Post avec Peek
 
-[Peek](/) reconnaît immédiatement comme Austrian Post un numéro international finissant par AT dont le chiffre de contrôle est valide. Pour un numéro à 22 chiffres, Peek interroge d'abord Austrian Post et la retient si elle connaît le numéro ; sinon, il consulte des services de suivi puis [USPS](carrier:usps). Quand le numéro a aussi la forme d'un numéro TIPSA ou [CTT Express](carrier:ctt-express), Peek les interroge en même temps. Pour 24 chiffres, il interroge Austrian Post, [InPost](carrier:inpost) et [Ciblex](carrier:ciblex), et retient Austrian Post si elle seule connaît le numéro. Si Peek ne retient aucun transporteur, choisis avec « Changer ». Un lien post.at n'est reconnu que s'il contient un numéro postal international (deux lettres, neuf chiffres, deux lettres) ; pour 22 ou 24 chiffres, colle le numéro seul.
+[Peek](/) reconnaît immédiatement comme Austrian Post un numéro international finissant par AT dont le chiffre de contrôle est valide. Pour un numéro à 22 chiffres, Peek interroge d'abord Austrian Post et la retient si elle connaît le numéro ; sinon, il consulte des services de suivi puis [USPS](carrier:usps). Quand le numéro a aussi la forme d'un numéro TIPSA ou [CTT Express](carrier:ctt-express), Peek les interroge en même temps. Pour 24 chiffres, il interroge Austrian Post et [InPost](carrier:inpost), et retient Austrian Post si elle seule connaît le numéro. Si Peek ne retient aucun transporteur, choisis avec « Changer ». Un lien post.at n'est reconnu que s'il contient un numéro postal international (deux lettres, neuf chiffres, deux lettres) ; pour 22 ou 24 chiffres, colle le numéro seul.
 
 Peek affiche le statut, l'historique avec chaque centre sur une carte, le poids, les dimensions, l'heure de livraison ainsi qu'une livraison estimée (un jour, une plage de jours ou un créneau horaire) tant que le colis est pris en charge ou en distribution ; une fois en livraison, uniquement le créneau du jour. Les horaires apparaissent dans le fuseau de ton appareil ; sur peektracker.com et dans les applis iPhone et Android, l'historique se termine par « Heures dans ton fuseau horaire : » suivi de son nom. Il indique qu'un colis est prêt au retrait sans préciser où, et n'affiche pas l'expéditeur.
 

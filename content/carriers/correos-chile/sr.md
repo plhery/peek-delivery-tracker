@@ -3,7 +3,7 @@ title: Correos de Chile praćenje pošiljke: CL broj i statusi
 description: Pratite Correos de Chile pošiljku: CL i 13-cifreni brojevi, prevod španskih statusa, čileanski PDV (IVA 19%), predaja stranim poštama i pomoć.
 slug: correos-chile-pracenje-posiljke
 published: 2026-11-27
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Correos de Chile je nacionalna poštanska služba Čilea koja obrađuje domaće pakete i poštanske internet narudžbine koje ulaze u Čile iz inostranstva. Nalepite u polje iznad broj koji vam je dala prodavnica: poštanski broj za praćenje sa završetkom `CL` ili 13-cifreni kod za praćenje za pošiljku koju je numerisao Correos de Chile, koji možete proveriti i na www.correos.cl/seguimiento-en-linea, ili broj pošte pošiljaoca za pošiljku poslatu u Čile, koju Peek prati kod te pošte. Peek svrstava španske redove koje poznaje pod engleske faze i može pratiti `CL` pošiljku dalje do pošte u inostranstvu.
@@ -71,7 +71,7 @@ Za internet porudžbinu prvo kontaktirajte prodavnicu koja je ugovorila dostavu.
 
 [Peek](/) prepoznaje dva slova, devet cifara i `CL` kao Correos de Chile kad je kontrolna cifra ispravna i prikazuje „Detected carrier“; „Change“ bira drugog prevoznika. S pogrešnom kontrolnom cifrom prikazuje „This number’s check digit doesn’t add up.“: proverite imejl o slanju ili izaberite „Track it as typed“.
 
-13-cifreni broj sam po sebi ne pripada isključivo Correos de Chile. Ipak ga nalepite: Peek prati preko 5.500 prevoznika. Ako ga dodate bez prevoznika, Peek prvo pita FAN Courier (uz Paquetexpress iz Meksika), zatim servise za praćenje („Checking tracking services…“) i, samo ako ga niko ne zna, druge 13-cifrene prevoznike poput Delhivery, Econt ili Ozon — ali nikad Correos de Chile. Pod Correos de Chile ga svrstava samo ako ga servis za praćenje navede kao jedinog prevoznika sa datiranim koracima. Zato, ako prodavnica kaže Correos de Chile, kliknite „Change“ i izaberite ga pod „Fits this number“ ili upotrebite „Change carrier“ za već dodati paket. Broj druge pošte, kao onaj sa `CN`, ne pripada Correos de Chile: ako ga ručno izaberete, Peek kaže da „doesn’t issue numbers like this one“.
+13-cifreni broj sam po sebi ne pripada isključivo Correos de Chile. Ipak ga nalepite: Peek prati preko 5.500 prevoznika. Ako ga dodate bez prevoznika, Peek pita servise za praćenje („Checking tracking services…“) i druge 13-cifrene prevoznike poput Econt ili Ozon — ali nikad Correos de Chile. Pod Correos de Chile ga svrstava samo ako ga servis za praćenje navede kao jedinog prevoznika sa datiranim koracima. Zato, ako prodavnica kaže Correos de Chile, kliknite „Change“ i izaberite ga pod „Fits this number“ ili upotrebite „Change carrier“ za već dodati paket. Broj druge pošte, kao onaj sa `CN`, ne pripada Correos de Chile: ako ga ručno izaberete, Peek kaže da „doesn’t issue numbers like this one“.
 
 Zaveden pod Correos de Chile, paket prikazuje „Waiting for Correos de Chile“ do prvog koraka. Peek potom čita sistem Correos de Chile i prikazuje poznate redove na španskom sa nazivom pošte pod svojim fazama („Received by carrier“, „At customs“). Ne daje očekivani datum dostave. Vremena Correos de Chile nemaju vremensku zonu: Peek ih čita po lokalnom satu navedene pošte ili okolnih koraka. Kad sistem Correos de Chile ne odgovori, Peek pita servise za praćenje (prvo 17TRACK) i prikazuje njihovu verziju.
 

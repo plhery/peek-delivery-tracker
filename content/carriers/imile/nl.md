@@ -3,7 +3,7 @@ title: iMile pakket volgen: nummers, statussen en bezorgers
 description: Volg een iMile-pakket: hoe iMile-nummers eruitzien, wat de Engelse scans betekenen, wie bezorgt in jouw land en hoe je iMile bereikt bij vertraging.
 slug: imile-pakket-volgen
 published: 2026-11-29
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 iMile is een bezorgbedrijf voor e-commerce dat in 2017 in Dubai is opgericht. Het vervoert pakketten over grenzen heen, onder meer vanuit China, klaart ze in bij de douane en bezorgt in sommige landen de laatste kilometer met eigen koeriers. Volg het nummer op de eigen pagina van iMile, [imile.com/track](https://www.imile.com/en/track), of in het vak hierboven. Het nummer komt van de winkel, bij de verzendgegevens van je bestelling.
@@ -17,7 +17,7 @@ iMile publiceert geen voorbeeldnummer. De vormen die pakketten van iMile dragen,
 | `IM06010000000000` | IM, 0601 en tien cijfers: iMile. |
 | `IM00000000000000` | IM en 14 cijfers: ook iMile. |
 | `6010125000000` | 13 cijfers beginnend met 6, waarvan de volgende zes een datum vormen (maand, dag, jaar): iMile's eigen vrachtbriefnummer. |
-| `49000000000000` | 14 cijfers beginnend met 49: gezien op pakketten van iMile in Italië. DPD, BRT en Chronopost gebruiken ook 14 cijfers, dus de vorm alleen is niet genoeg, maar Peek vraagt iMile als een van de eersten. |
+| `49000000000000` | 14 cijfers beginnend met 49: gezien op pakketten van iMile in Italië. DPD, BRT en Chronopost gebruiken ook 14 cijfers, dus de vorm alleen is niet genoeg, maar Peek vraagt het ook aan iMile. |
 | `3000000000000` | 13 cijfers beginnend met 3: vaak van iMile, maar FAN Courier en andere vervoerders beginnen 13-cijferige nummers ook met 3. De vorm alleen is niet genoeg: Peek vraagt iMile samen met hen. |
 | `2000000000000` | Andere 13-cijferige nummers: niet een van de vormen van iMile. Delhivery, Yunda en Korea Post gebruiken 13 cijfers. |
 | `LP00000000000000` | Niet iMile maar [Cainiao](carrier:cainiao), de logistieke referentie van AliExpress. |
@@ -98,7 +98,7 @@ Voor de bestelling zelf is de winkel sneller. Die heeft iMile geboekt en kan een
 
 ## Een iMile-pakket volgen met Peek
 
-[Peek](/) herkent `IM0601…`-nummers direct als iMile. Voor andere IM-nummers van 14 cijfers, voor 14-cijferige nummers beginnend met 49 en voor 13-cijferige nummers beginnend met 6 of 3, die ook andere vervoerders gebruiken, is de vorm alleen niet genoeg: plak het nummer toch, Peek volgt meer dan 5.500 vervoerders. Wanneer je er een toevoegt, vraagt Peek de vervoerders waarvan de nummers er zo uitzien — iMile als een van de eersten voor nummers beginnend met 49 en voor datumvormige nummers beginnend met 6 — en toont "iMile has this parcel." wanneer iMile het kent. Als er nog niemand antwoordt of de verkeerde vervoerder naar voren komt, kies dan iMile met "Change". Links van de trackingpagina van imile.com (`/track?waybillNo=`) worden gelezen als iMile.
+[Peek](/) herkent `IM0601…`-nummers direct als iMile. Voor andere IM-nummers van 14 cijfers, voor 14-cijferige nummers beginnend met 49 en voor 13-cijferige nummers beginnend met 6 of 3, die ook andere vervoerders gebruiken, is de vorm alleen niet genoeg: plak het nummer toch, Peek volgt meer dan 5.500 vervoerders. Wanneer je er een toevoegt, vraagt Peek de vervoerders waarvan de nummers er zo uitzien — ook iMile voor nummers beginnend met 49 en voor datumvormige nummers beginnend met 6 — en toont "iMile has this parcel." wanneer iMile het kent. Als er nog niemand antwoordt of de verkeerde vervoerder naar voren komt, kies dan iMile met "Change". Links van de trackingpagina van imile.com (`/track?waybillNo=`) worden gelezen als iMile.
 
 Peek leest de tracker van iMile in het Engels. Het toont de status, de geschiedenis met het centrum of de plaats van elke scan op een kaart en het land van bestemming, waarbij scantijden op de klok van dat land worden gelezen en in de tijdzone van je apparaat worden getoond. Voor een pakket dat Cainiao namens iMile uit China vervoert, voegt Peek de eerdere scans van Cainiao (ophalen, sorteren, uitvoer, vlucht, invoer) vóór de geschiedenis van iMile toe.
 

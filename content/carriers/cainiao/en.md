@@ -3,7 +3,7 @@ title: Cainiao tracking: LP, CNG & DOFR numbers, statuses, help
 description: Track a Cainiao or AliExpress parcel: LP, CNG and DOFR tracking numbers, status meanings, local delivery handover, holding times, and who to contact.
 slug: cainiao-tracking
 published: 2026-10-11
-updated: 2026-12-13
+updated: 2026-12-25
 ---
 
 Cainiao is Alibaba's logistics group: it ships parcels abroad for sellers on platforms such as AliExpress, and its tracking site, [global.cainiao.com](https://global.cainiao.com/), follows Cainiao and AliExpress parcels only. Type the number there (up to 100 at a time) or in the box above. On AliExpress, find your number under My Orders: open the order and click Tracking.
@@ -83,7 +83,7 @@ In Spain, Cainiao España's site and Ecoscooting's customer service page both li
 
 AliExpress sometimes gives you the delivery carrier's own number while Cainiao still carries the first leg. For numbers such as `GFUS` ([GOFO Express](carrier:gofo)), `UUSC` (UniUni) and `JMX` (J&T Mexico), Peek checks Cainiao as the origin leg while the delivering carrier has no scans yet, and follows the delivering carrier once it reports the parcel. For shared shapes such as Poste Italiane `9C` numbers, Peek asks Cainiao alongside the local carrier, and adds the local carrier's scans once it answers.
 
-While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 30 minutes, even once the parcel is out for delivery (an hour after a failed check); otherwise hourly. A refresh by hand waits the same. When another carrier takes over the delivery, Peek follows the pace of the carrier delivering the parcel. After 12 hours while the parcel still shows "Label created" or "Received by carrier", or two days without news, Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 30 minutes, even once the parcel is out for delivery (an hour after a failed check); otherwise hourly. When another carrier takes over the delivery, Peek follows the pace of the carrier delivering the parcel. After 12 hours while the parcel still shows "Label created" or "Received by carrier", or two days without news, Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 
 A parcel still at "Label created" a day after its label was created shows "The sender hasn’t handed it to AliExpress / Cainiao yet." Once Cainiao has the parcel ("Received by carrier" or "In transit"), four days without a new scan triggers "No tracking update since Mon 12 Oct", "Parcels often go quiet on long flights, at customs or over a weekend.", and a "Get help from AliExpress / Cainiao" link to Cainiao's contact page; three weeks without news triggers "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 

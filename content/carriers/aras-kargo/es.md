@@ -3,7 +3,7 @@ title: Seguimiento Aras Kargo: números y estados en español
 description: Sigue un paquete de Aras Kargo: cómo es su número de 13 dígitos, qué significan estados turcos como TESLİMAT ŞUBESİNDE y cómo lo sigue Peek.
 slug: seguimiento-aras-kargo
 published: 2026-11-22
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Aras Kargo (también escrito Aras Cargo) es una empresa de mensajería de Turquía. Su rastreador, tal como lo lee Peek, muestra cada paso en turco. La tienda o el remitente te facilita el número de seguimiento: pégalo en el campo de arriba. El rastreador propio de Aras Kargo está en kargotakip.araskargo.com.tr. Las tablas de abajo explican sus estados en turco en español.
@@ -16,7 +16,7 @@ El código de Peek reconoce los números de Aras Kargo como códigos de 13 dígi
 | --- | --- |
 | `6048291736542` | 13 dígitos que empiezan por 60: el formato que Peek asocia a Aras Kargo. Otros transportistas como [Delhivery](carrier:delhivery), Econt, Ozon Logistics, Paquetexpress, Correos Chile, Yunda y Korea Post también usan 13 dígitos. |
 | `6548291736542` | 13 dígitos que empiezan por 65: lo mismo. |
-| `1482917365482` | 13 dígitos con otro inicio: Peek no los vincula automáticamente a Aras, aunque Peek consulta el rastreador de Aras con cualquier número de 13 dígitos. Si la tienda indica Aras Kargo, elige Aras Kargo manualmente (ver abajo). |
+| `1482917365482` | 13 dígitos con otro inicio: Peek no los vincula automáticamente a Aras. Si la tienda indica Aras Kargo, elige Aras Kargo manualmente (ver abajo). |
 | `604829173654` | Solo 12 dígitos. Si eliges Aras Kargo para ese código, Peek indica que «no emite números como este». Comprueba si falta algún dígito. |
 
 Los espacios no importan al pegar un número en Peek. También funciona un enlace al rastreador de Aras con el número incluido (kargotakip.araskargo.com.tr/mainpage.aspx con `code=` y el código).

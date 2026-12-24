@@ -3,7 +3,7 @@ title: Sledování Cainiao: čísla, stavy a kontakty
 description: Sledujte balík Cainiao z AliExpressu: která čísla patří Cainiao, co znamená každý stav, kde čeká nevyzvednutý balík a koho kontaktovat při potížích.
 slug: cainiao-sledovani-zasilek
 published: 2026-10-11
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Cainiao je logistická skupina Alibaby: posílá balíky do zahraničí pro prodejce na platformách jako AliExpress a její sledovací web [global.cainiao.com](https://global.cainiao.com/) sleduje pouze balíky Cainiao a AliExpress. Zadejte číslo tam nebo do pole výše. Na AliExpressu je číslo pod My Orders: najděte objednávku a klikněte na Tracking.
@@ -81,7 +81,7 @@ Ve Španělsku uvádí FAQ Ecoscooting číslo +34 912 15 93 69, bezplatnou link
 
 AliExpress vám někdy dá vlastní číslo doručujícího dopravce, například číslo SDA pro balík do Itálie, zatímco balík má stále Cainiao. U části těchto tvarů se Peek ptá Cainiao vedle daného dopravce. Pokud jej znají oba, balík zůstane pod AliExpress / Cainiao a skeny doručujícího dopravce se připojí k historii, jakmile balík nahlásí.
 
-Dokud máte balík otevřený nebo v den jeho doručení se zapnutými oznámeními, kontroluje až každých 30 minut, i když je balík na výjezdu na doručení (hodinu po neúspěšné kontrole); jinak každou hodinu. Ruční obnovení čeká stejně dlouho. Umisťuje každý sken na mapu a může vás upozornit na každý sken, jen na důležité kroky nebo jen na „Delivery only“. Když doručení převezme jiný dopravce, řídí se Peek tempem dopravce, který balík doručuje. Po dvou dnech bez zpráv (12 hodinách, dokud balík stále ukazuje „Label created“ nebo „Received by carrier“) kontroluje Peek každou hodinu a po sedmi dnech bez zpráv ve stavu „Label created“ každých 6 hodin. Když má balík vypnutá oznámení a nikdo za poslední hodinu neotevřel Peek ani odkaz balíku, Peek ho kontroluje každých 6 hodin, i když je balík v rozvozu. Zobrazuje stav, historii, místo skenu, když jej Cainiao uvede, očekávané doručení jako rozmezí dnů, když je dáno, čas doručení a číslo místního dopravce, když jej Cainiao zveřejní. Nemůže za vás kontaktovat Cainiao ani podat reklamaci.
+Dokud máte balík otevřený nebo v den jeho doručení se zapnutými oznámeními, kontroluje až každých 30 minut, i když je balík na výjezdu na doručení (hodinu po neúspěšné kontrole); jinak každou hodinu. Umisťuje každý sken na mapu a může vás upozornit na každý sken, jen na důležité kroky nebo jen na „Delivery only“. Když doručení převezme jiný dopravce, řídí se Peek tempem dopravce, který balík doručuje. Po dvou dnech bez zpráv (12 hodinách, dokud balík stále ukazuje „Label created“ nebo „Received by carrier“) kontroluje Peek každou hodinu a po sedmi dnech bez zpráv ve stavu „Label created“ každých 6 hodin. Když má balík vypnutá oznámení a nikdo za poslední hodinu neotevřel Peek ani odkaz balíku, Peek ho kontroluje každých 6 hodin, i když je balík v rozvozu. Zobrazuje stav, historii, místo skenu, když jej Cainiao uvede, očekávané doručení jako rozmezí dnů, když je dáno, čas doručení a číslo místního dopravce, když jej Cainiao zveřejní. Nemůže za vás kontaktovat Cainiao ani podat reklamaci.
 
 ## Otázky ke sledování Cainiao
 

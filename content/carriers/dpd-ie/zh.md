@@ -82,7 +82,7 @@ DPD Ireland 联系页面未公布统一的客服电话或客服邮箱。
 
 来自境外 DPD 网络的扫描不附带时区，Peek 会按扫描所在地的当地时间解析，并与 DPD Ireland 的其余记录合并呈现。
 
-9 位或 10 位数字既符合 DPD Ireland，也符合其他承运商。在爱尔兰地区使用时，Peek 会优先询问 DPD Ireland（部分 9 位数字也会同时询问 TNT，10 位数字还会询问其他几家承运商），再查询追踪服务；在其他国家则先查询追踪服务再询问 DPD Ireland。如果只有 DPD Ireland 认得这个单号，Peek 会直接标出 DPD Ireland。否则点击“更换”，在“符合这个单号”下选择“DPD Ireland”（搜索“Interlink Ireland”也能找到），或直接粘贴来自 www.dpd.ie/tracking/、track-my-parcel 页面或 tracking.dpd.ie 且带有 `consignmentNumber=` 的追踪链接，Peek 会立刻识别为 DPD Ireland。Peek 不会将 14 位 DPD 单号发送给 DPD Ireland 查询。
+9 位或 10 位数字既符合 DPD Ireland，也符合其他承运商。在爱尔兰使用时，Peek 会自动询问 DPD Ireland，以及 TNT、Packeta 等其他承运商；在其他国家，只有在本页输入框中输入单号时才会询问。如果只有 DPD Ireland 认得这个单号，Peek 会直接标出 DPD Ireland。否则点击“更换”，在“符合这个单号”下选择“DPD Ireland”（搜索“Interlink Ireland”也能找到），或直接粘贴来自 www.dpd.ie/tracking/、track-my-parcel 页面或 tracking.dpd.ie 且带有 `consignmentNumber=` 的追踪链接，Peek 会立刻识别为 DPD Ireland。Peek 不会将 14 位 DPD 单号发送给 DPD Ireland 查询。
 
 ## 关于 DPD Ireland 物流查询的问题
 

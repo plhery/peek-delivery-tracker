@@ -3,7 +3,7 @@ title: Seguimiento de ZTO Express: números 中通快递 y estados
 description: Rastrea un paquete de ZTO Express (中通快递) en China: formato de sus números, qué significan 已签收 y sus estados, estaciones y taquillas, plazos y teléfono 95311.
 slug: seguimiento-zto-express
 published: 2026-11-21
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 ZTO Express (`中通快递`, Zhongtong) es una empresa china de mensajería urgente fundada en **Shanghái** el 8 de mayo de 2002; en 2025 gestionó 38.520 millones de paquetes. Un número de ZTO Express suele corresponder a un envío dentro de **China continental**, a menudo una compra online (ZTO transporta pedidos de Taobao desde 2008) rumbo a una dirección en China o al almacén de un transitario internacional. Puedes consultarlo en el [buscador en chino de ZTO](https://www.zto.com/check) o pegarlo en el cuadro de arriba. Los paquetes que el grupo envía al extranjero viajan con ZTO International (`中通国际`), que usa números propios empezados por `771` en `ztoglobal.com`.
@@ -16,7 +16,7 @@ ZTO lo llama número de albarán o guía (`运单号`). Peek reconoce dos format
 | --- | --- |
 | `784920573280` | 12 dígitos: guía de ZTO Express, un formato que también emplean [FedEx](carrier:fedex), [SF Express](carrier:sf-express), [DHL](carrier:dhl), [BRT](carrier:brt) y otros operadores. |
 | `73184920573649` | 14 dígitos empezados por `7`: también ZTO Express, compartido con [SEUR](carrier:seur), [BRT](carrier:brt), [Chronopost](carrier:chronopost), [DPD UK](carrier:dpd-uk) y otras redes DPD. |
-| `77148291057364` | `771` y 11 dígitos más: formato de ZTO International (`中通国际`). Peek pregunta primero a ZTO International. |
+| `77148291057364` | `771` y 11 dígitos más: formato de ZTO International (`中通国际`). Peek pregunta también a ZTO International. |
 
 Los espacios no importan al pegarlo en Peek. El buscador propio de ZTO admite hasta 10 números a la vez separados por comas o espacios (`最多可查询10条，以逗号、空格隔开`).
 
@@ -82,7 +82,7 @@ Sobre el pedido en sí, pregunta primero al vendedor donde hiciste la compra.
 
 ## Seguir un paquete de ZTO Express con Peek
 
-Pega el código en [Peek](/): sigue a más de 5.500 transportistas. Pegar un número de ZTO por sí solo no hace que Peek consulte de inmediato a ZTO Express: primero pregunta a otros operadores que usan ese formato (como [FedEx](carrier:fedex), [DHL](carrier:dhl), [BRT](carrier:brt) y [Colis Privé](carrier:colis-prive) en 12 cifras, nunca ZTO; DPD, [Chronopost](carrier:chronopost), [SEUR](carrier:seur) y [BRT](carrier:brt) en 14 cifras; ZTO International primero en números `771`) y después a servicios de seguimiento, mostrando mientras tanto «Comprobando servicios de seguimiento…». Si esos servicios localizan el envío y nombran a ZTO Express, Peek lo archiva bajo ZTO Express y consulta a ZTO en la siguiente comprobación. Después de los servicios de seguimiento, con 14 cifras que empiezan por `73` o `79`, Peek consulta el buscador oficial de ZTO en un navegador y archiva el paquete bajo ZTO Express si ZTO lo tiene. Si no aparece nada, la línea indica «aún no encontrado · Peek seguirá comprobando». Para leer el buscador propio de ZTO Express desde el principio, toca «Cambiar» y elige **ZTO Express** dentro de «Encaja con este número», o busca `ZTO` o `中通快递` (`中通` muestra también ZTO International); en un paquete ya añadido, usa «Cambiar transportista». La consulta directa de ZTO Express solo admite 12 dígitos o 14 dígitos empezados por `7`; con cualquier otro formato indica «no emite números como este».
+Pega el código en [Peek](/): sigue a más de 5.500 transportistas. Pegar un número de ZTO por sí solo no hace que Peek consulte de inmediato a ZTO Express: primero pregunta a otros operadores que usan ese formato (como [DHL](carrier:dhl) y GLS en 12 cifras, nunca ZTO; DPD y [BRT](carrier:brt) en 14 cifras, y también ZTO International en números `771`) y después a servicios de seguimiento, mostrando mientras tanto «Comprobando servicios de seguimiento…». Si esos servicios localizan el envío y nombran a ZTO Express, Peek lo archiva bajo ZTO Express y consulta a ZTO en la siguiente comprobación. Después de los servicios de seguimiento, con 14 cifras que empiezan por `73` o `79`, Peek consulta el buscador oficial de ZTO en un navegador y archiva el paquete bajo ZTO Express si ZTO lo tiene. Si no aparece nada, la línea indica «aún no encontrado · Peek seguirá comprobando». Para leer el buscador propio de ZTO Express desde el principio, toca «Cambiar» y elige **ZTO Express** dentro de «Encaja con este número», o busca `ZTO` o `中通快递` (`中通` muestra también ZTO International); en un paquete ya añadido, usa «Cambiar transportista». La consulta directa de ZTO Express solo admite 12 dígitos o 14 dígitos empezados por `7`; con cualquier otro formato indica «no emite números como este».
 
 Peek lee el buscador oficial de ZTO y abre un navegador cuando ZTO pide verificación. De cada evento muestra la etapa (tabla superior), la ciudad o el nombre en chino del centro ZTO y la hora en la zona horaria de tu dispositivo (en peektracker.com y en las apps de iPhone y Android, debajo del historial consta «Horas en tu zona horaria: …»). No muestra fecha estimada. Como el buscador web público de ZTO puede omitir los primeros registros del pedido, también pueden faltar en Peek. El código internacional de un transitario debe añadirse como otro paquete aparte.
 

@@ -83,7 +83,7 @@ En una compra online, contacta primero con la tienda.
 
 [Peek](/) sigue más de 5500 transportistas, pero no puede asegurar que un código sea de CDEK solo por su forma. Pégalo igualmente:
 
-- **11 dígitos empezando por `10`.** Peek pregunta a los transportistas compatibles de cinco en cinco y muestra «Comprobando servicios de seguimiento…». Si consultas desde Rusia, Kazajistán, Bielorrusia o Serbia, CDEK va primero; desde otros países, entre los cinco primeros o los cinco siguientes. Si CDEK conoce el envío, Peek dice «CDEK tiene este paquete.». Si lo conocen varios, eliges tú; si ninguno aún, verás «aún no encontrado · Peek seguirá comprobando». También puedes pulsar «Cambiar» y elegir CDEK en «Encaja con este número».
+- **11 dígitos empezando por `10`.** Peek pregunta a CDEK y a los demás transportistas compatibles y muestra «Comprobando servicios de seguimiento…». Si CDEK conoce el envío, Peek dice «CDEK tiene este paquete.». Si lo conocen varios, eliges tú; si ninguno aún, verás «aún no encontrado · Peek seguirá comprobando». También puedes pulsar «Cambiar» y elegir CDEK en «Encaja con este número».
 - **Otra forma (incluidos 10 dígitos).** Pulsa «Cambiar» y busca CDEK (escribir СДЭК o SDEK también sirve).
 - **Un enlace.** Pega un enlace de pedido my.cdek.ru (`/lkfl/order/...`) para seguirlo directamente con CDEK.
 

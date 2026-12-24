@@ -83,7 +83,7 @@ Em compras de loja virtual, fale primeiro com a loja: foi ela quem contratou o e
 
 O [Peek](/) não pode ter certeza de que um código é da CDEK só pelo formato. Cole-o mesmo assim: o Peek acompanha mais de 5.500 transportadoras.
 
-- **11 dígitos começando com 10.** O Peek pergunta às transportadoras compatíveis com esse formato se alguma tem a encomenda, de cinco em cinco, exibindo "Consultando serviços de rastreamento…" enquanto verifica. Se você consultar da Rússia, Cazaquistão, Belarus ou Sérvia (pela região do celular ou local de conexão na web), a CDEK é consultada primeiro. De outros países, ela entra entre as cinco primeiras ou as cinco seguintes. Se a CDEK reconhecer o número, o Peek indica CDEK dizendo "está com esta encomenda". Se várias transportadoras o reconhecerem, o Peek pede que você escolha. Se nenhuma reconhecer ainda, aparece "ainda não encontrada · o Peek continua verificando". Você também pode tocar em "Trocar" e selecionar CDEK em "Compatível com este código".
+- **11 dígitos começando com 10.** O Peek pergunta à CDEK e às outras transportadoras compatíveis com esse formato se alguma tem a encomenda, exibindo "Consultando serviços de rastreamento…" enquanto verifica. Se a CDEK reconhecer o número, o Peek indica CDEK dizendo "está com esta encomenda". Se várias transportadoras o reconhecerem, o Peek pede que você escolha. Se nenhuma reconhecer ainda, aparece "ainda não encontrada · o Peek continua verificando". Você também pode tocar em "Trocar" e selecionar CDEK em "Compatível com este código".
 - **Outro formato.** Toque em "Trocar" e busque por CDEK: digitar СДЭК ou SDEK também encontra.
 - **Um link.** Cole um link de pedido de my.cdek.ru e o Peek rastreia o pedido pela CDEK.
 

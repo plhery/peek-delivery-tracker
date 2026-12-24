@@ -76,7 +76,7 @@ A PPL não publica linha telefónica para destinatários. A página [About us](h
 
 ## Seguir uma encomenda PPL com o Peek
 
-O [Peek](/) não consegue identificar a PPL apenas por 11 dígitos, pelo que pergunta às transportadoras com o mesmo formato — entre elas PPL, GLS, PostLogistics, Coordinadora, Mainfreight e Paquetexpress — e mostra a que reconhece o envio. Podes também escolher PPL em «Alterar» (ou «Alterar transportadora» numa encomenda já adicionada) ou colar uma ligação ppl.cz com `shipmentId=`, reconhecida de imediato como PPL. Uma ligação dhl.com com número PPL não funciona.
+O [Peek](/) não consegue identificar a PPL apenas por 11 dígitos, pelo que pergunta às transportadoras com o mesmo formato — como a GLS e a PostLogistics, e também a PPL a partir da Chéquia ou nesta página — e mostra a que reconhece o envio. Podes também escolher PPL em «Alterar» (ou «Alterar transportadora» numa encomenda já adicionada) ou colar uma ligação ppl.cz com `shipmentId=`, reconhecida de imediato como PPL. Uma ligação dhl.com com número PPL não funciona.
 
 O Peek lê os estados em inglês da PPL tal como escritos, interpreta as horas pela hora de Praga e mostra-as no fuso horário do teu dispositivo. Mostra o dia previsto de entrega quando a PPL o indica, peso, hora de entrega e o nome e a morada do PPL shop ou PPL box onde aguarda. A PPL não publica localidades nos registos. O Peek omite a faixa horária, remetente, referência do cliente, detalhes de cobrança e comprovativo de entrega. Quando a PPL associa o seguimento de um parceiro estrangeiro com o respetivo número, o Peek indica esse parceiro como responsável pela entrega. Não aceita códigos SmartPIN.
 

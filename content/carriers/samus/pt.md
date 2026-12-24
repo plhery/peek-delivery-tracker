@@ -3,7 +3,7 @@ title: Seguimento SAMUS: números, estados e recolha em Vilnius
 description: Acompanhe uma carta ou encomenda SAMUS na Lituânia: onde está o número, o que significam os estados lituanos, recolha em Vilnius e contactos da SAMUS.
 slug: seguimento-samus
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-25
 ---
 
 A SAMUS (UAB „SAMUS“) é um serviço lituano de estafeta para cartas e encomendas, em atividade desde 2011. Entrega para empresas com contrato: cartas registadas e expresso, cartas entregues em mão mediante assinatura e encomendas expresso na Lituânia e no estrangeiro. Pode seguir um envio em [samus.lt, em «Parcel tracking»](https://www.samus.lt/en/parcel-tracking/), ou colar o número na caixa acima.
@@ -93,7 +93,7 @@ Indique o número da encomenda quando escrever. Para o pedido em si, devolução
 
 ## Seguir uma encomenda SAMUS com o Peek
 
-O [Peek](/) não reconhece um envio SAMUS apenas pelo número. Um número no formato SAMUS — duas letras, nove dígitos e LT — é um número postal para o Peek. Ao adicioná-lo («A verificar serviços de seguimento…»), o Peek pergunta à Lietuvos paštas e à Chronopost, que conhecem esse formato, e depois aos serviços de seguimento. Se algum tiver o envio, a lista de transportadoras indica-o; se um serviço nomear SAMUS com registos de movimento, o Peek escolhe SAMUS. Se nenhum o encontrar ainda, a lista diz «Ainda não encontrada nos serviços de seguimento. O Peek continua a verificar depois de a adicionares.».
+O [Peek](/) não reconhece um envio SAMUS apenas pelo número. Um número no formato SAMUS — duas letras, nove dígitos e LT — é um número postal para o Peek. Ao adicioná-lo («A verificar serviços de seguimento…»), o Peek pergunta à Lietuvos paštas, que conhece esse formato, e depois aos serviços de seguimento. Se algum tiver o envio, a lista de transportadoras indica-o; se um serviço nomear SAMUS com registos de movimento, o Peek escolhe SAMUS. Se nenhum o encontrar ainda, a lista diz «Ainda não encontrada nos serviços de seguimento. O Peek continua a verificar depois de a adicionares.».
 
 Para acompanhar o envio como SAMUS, carregue em «Alterar» e escreva «SAMUS» em «Pesquisar transportadoras». «UAB SAMUS» também o encontra. Não aparece em «Corresponde a este número». Num envio já adicionado, carregue em «Alterar transportadora».
 

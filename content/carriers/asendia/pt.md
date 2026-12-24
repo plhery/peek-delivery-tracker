@@ -19,12 +19,12 @@ Exemplos inventados das formas associadas à Asendia — e de códigos postais p
 | `ASE4829105738` | `ASE` seguido de 8 a 37 letras e algarismos: código próprio da Asendia. |
 | `AS482910573US` | `AS`, 9 algarismos e `US`: envio da Asendia USA. |
 | `AHOY48291057` | `AHOY` seguido de 8 letras ou algarismos: Asendia. |
-| `ESUS482910573` | `ESUS` e 9 algarismos: usado pela Asendia ou pela DHL eCommerce. |
+| `ESUS482910573` | `ESUS` e 9 algarismos: Easyship, não Asendia. |
 | `EEUS482910573US0` | Referência do eBay International Shipping: pode viajar pela Asendia ou pela DHL eCommerce. |
 | `AS482910576CH` | Parece-se com `AS…US`, mas termina em `CH`: número postal internacional da [Swiss Post](carrier:swiss-post). |
 | `RR482910576PT` | Duas letras, 9 algarismos e duas letras do operador emissor: aqui [CTT](carrier:ctt) (`FR` para [La Poste / Colissimo](carrier:la-poste), `GB` para [Royal Mail](carrier:royal-mail)). |
 
-Muitas encomendas da Asendia circulam desde a origem com o número internacional do operador postal que fará a entrega final. Repara sempre nas duas últimas letras: `AS…US` é Asendia, mas `AS…CH` pertence ao correio suíço. Já uma referência de 12 caracteres iniciada por `ASD` (`ASD482910573`) coincide com o formato da Colis Privé. Mais detalhes em [formatos de números de seguimento](guide:tracking-number-formats).
+Muitas encomendas da Asendia circulam desde a origem com o número internacional do operador postal que fará a entrega final. Repara sempre nas duas últimas letras: `AS…US` é Asendia, mas `AS…CH` pertence ao correio suíço. Já uma referência de 12 caracteres iniciada por `ASD` (`ASD482910573`) não chega para identificar a Asendia. Mais detalhes em [formatos de números de seguimento](guide:tracking-number-formats).
 
 ## Estados do rastreio Asendia: o que significa cada etapa
 
@@ -69,7 +69,7 @@ Verificado em novembro de 2026, a Asendia não disponibiliza telefone, morada em
 
 ## Seguir uma encomenda Asendia com o Peek
 
-O [Peek](/) identifica de imediato códigos `ASE`, `AS…US` e `AHOY`, e consulta simultaneamente a Asendia e a DHL eCommerce em códigos `ESUS` e `EEUS`. Também aceita links diretos de `track.asendia.com` ou do A1 Tracking. Um número postal internacional (`RR…PT`, `AS…CH`, `LA…FR`) é atribuído ao correio emissor; se a loja disser que viaja pela Asendia — ou se te der uma referência `ASD` ou de encomenda — carrega em «Alterar» e escolhe Asendia.
+O [Peek](/) identifica de imediato códigos `ASE` com 8 algarismos, `AS…US` e `AHOY`, e consulta simultaneamente a Asendia e a DHL eCommerce em códigos `EEUS`. Também aceita links diretos de `track.asendia.com` ou do A1 Tracking. Um número postal internacional (`RR…PT`, `AS…CH`, `LA…FR`) é atribuído ao correio emissor; se a loja disser que viaja pela Asendia — ou se te der uma referência `ASD` ou de encomenda — carrega em «Alterar» e escolhe Asendia.
 
 O Peek consulta primeiro o A1 Tracking da Asendia USA e, se este não responder, abre `track.asendia.com` num navegador. Esse portal europeu só mostra o histórico de eventos quando preenches o «Código postal de entrega» opcional ao adicionar a encomenda (o nome do «Destinatário», quando devolvido, só aparece a quem adicionou o pacote e nunca em links partilhados); sem código postal, o Peek lê ali o estado atual e obtém o histórico através de serviços universais de rastreio quando disponível.
 
@@ -91,9 +91,9 @@ A Asendia faz apenas o transporte internacional até Portugal e entrega a últim
 
 A Asendia não promete prazos fixos aos compradores e remete para a estimativa dada pela loja no e-mail de envio. Durante o trânsito internacional podem passar vários dias sem novos registos até à entrada em Portugal.
 
-### Porque é que o meu código ASD aparece associado a outra transportadora?
+### Porque é que o Peek não reconhece o meu código ASD?
 
-Um código de 12 caracteres começado por `ASD` coincide com a numeração da Colis Privé. Se a tua loja confirmou o envio pela Asendia, toca em «Alterar» no Peek e seleciona manualmente a Asendia.
+Um código `ASD` com 9 algarismos não chega para identificar a Asendia. Se a tua loja confirmou o envio pela Asendia, toca em «Alterar» no Peek e seleciona manualmente a Asendia.
 
 :::sources
 - [Asendia: Shopper Support](https://www.asendia.com/shopper-support) – função da Asendia, envios sem rastreio, tentativas, reclamações pela loja, assistente Ask Asendia e alfândega

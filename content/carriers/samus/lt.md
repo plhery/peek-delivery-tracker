@@ -3,7 +3,7 @@ title: SAMUS siuntų sekimas: numeris, būsenos ir atsiėmimas
 description: Sekite SAMUS laišką ar siuntą: kur rasti siuntos numerį, ką reiškia būsenos, kur atsiimti siuntą Vilniuje ir kaip susisiekti su SAMUS.
 slug: samus-siuntu-sekimas
 published: 2026-11-14
-updated: 2026-11-17
+updated: 2026-12-25
 ---
 
 „SAMUS“ – nuo 2011 m. Lietuvoje veikianti kurjerių tarnyba, pristatanti korespondenciją ir siuntas. Ji dirba su sutartį sudariusiomis įmonėmis: pristato registruotus ir skubius laiškus, įteikia juos gavėjams asmeniškai pasirašytinai, veža skubias siuntas Lietuvoje ir į užsienį. Siuntą sekite [samus.lt skiltyje „Siuntų sekimas“](https://www.samus.lt/siuntu-sekimas/) arba įklijuokite numerį į laukelį viršuje.
@@ -93,7 +93,7 @@ Rašydami nurodykite siuntos numerį. Dėl paties užsakymo, grąžinimo ar pini
 
 ## „SAMUS“ siuntos sekimas su Peek
 
-[Peek](/) pagal numerį „SAMUS“ siuntos atpažinti negali. „SAMUS“ formos numerį – dvi raides, devynis skaitmenis ir LT – Peek laiko pašto numeriu. Kol siuntą pridedate („Checking tracking services…“), Peek klausia Lietuvos pašto ir „Chronopost“, kurie tokios formos numerius pažįsta, o paskui – sekimo paslaugų. Jei kuris nors jų siuntą turi, tai matysite vežėjų sąraše; jei paslauga nurodo „SAMUS“ ir rodo siuntos judėjimą, Peek pasirenka „SAMUS“. Jei siuntos dar niekas neturi, sąraše bus parašyta „Not found by tracking services yet. Peek will keep checking after you add it.“
+[Peek](/) pagal numerį „SAMUS“ siuntos atpažinti negali. „SAMUS“ formos numerį – dvi raides, devynis skaitmenis ir LT – Peek laiko pašto numeriu. Kol siuntą pridedate („Checking tracking services…“), Peek klausia Lietuvos pašto, kuris tokios formos numerius pažįsta, o paskui – sekimo paslaugų. Jei kuris nors jų siuntą turi, tai matysite vežėjų sąraše; jei paslauga nurodo „SAMUS“ ir rodo siuntos judėjimą, Peek pasirenka „SAMUS“. Jei siuntos dar niekas neturi, sąraše bus parašyta „Not found by tracking services yet. Peek will keep checking after you add it.“
 
 Kad siunta būtų sekama kaip „SAMUS“, paspauskite „Change“ ir lauke „Search carriers“ įrašykite „SAMUS“; tinka ir „UAB SAMUS“. Skiltyje „Fits this number“ „SAMUS“ nerasite. Jau pridėtai siuntai spauskite „Change carrier“.
 

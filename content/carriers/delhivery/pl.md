@@ -3,7 +3,7 @@ title: Śledzenie przesyłek Delhivery: numery AWB, statusy i pomoc
 description: Śledź paczkę Delhivery w Indiach lub za granicę: jak wygląda numer AWB, co oznaczają statusy takie jak RTO, nieudane próby, odprawa celna w UE i wsparcie.
 slug: sledzenie-delhivery
 published: 2026-11-21
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Założona w 2011 r. firma Delhivery (*Delhivery Limited*) określa się jako największy w pełni zintegrowany operator logistyczny w Indiach: doręcza zamówienia ze sklepów i platform handlowych do ponad `18 850` kodów PIN oraz wysyła paczki z Indii do przeszło `220` krajów i terytoriów. Przesyłkę sprawdzisz na [stronie śledzenia Delhivery](https://www.delhivery.com/tracking) po numerze AWB, numerze zamówienia (`Order Id`), numerze `LRN` lub numerze telefonu komórkowego — albo wklejając sam numer AWB w polu u góry strony.
@@ -70,7 +70,7 @@ W sprawie zwrotu pieniędzy lub ponownej wysyłki zamówienia ze sklepu internet
 
 ## Śledzenie przesyłek Delhivery w Peek
 
-Wklej 13- lub 14-cyfrowy numer AWB w [Peek](/): ponieważ układ ten dzieli wielu przewoźników, Peek wyświetla „Sprawdzanie usług śledzenia…” i automatycznie odpytuje Delhivery, gdy łączysz się z Indii, a numer zaczyna się od `1`–`9` i kończy na `0`–`6` („Delhivery ma tę przesyłkę.”). Z każdego innego kraju Peek pyta Delhivery na końcu, gdy pozostali przewoźnicy i serwisy śledzenia nie znaleźli numeru. Przy numerze zaczynającym się od `0` bądź kończącym na `7`, `8` lub `9` stuknij „Zmień” i wskaż Delhivery. Przy innej liczbie cyfr ręczny wybór pokaże, że przewoźnik „nie wydaje takich numerów”.
+Wklej 13- lub 14-cyfrowy numer AWB w [Peek](/): ponieważ układ ten dzieli wielu przewoźników, Peek wyświetla „Sprawdzanie usług śledzenia…” i automatycznie odpytuje Delhivery, gdy łączysz się z Indii, a numer zaczyna się od `1`–`9` i kończy na `0`–`6` („Delhivery ma tę przesyłkę.”). Z każdego innego kraju Peek pyta Delhivery tylko o numer wpisany w pole na tej stronie. Przy numerze zaczynającym się od `0` bądź kończącym na `7`, `8` lub `9` stuknij „Zmień” i wskaż Delhivery. Przy innej liczbie cyfr ręczny wybór pokaże, że przewoźnik „nie wydaje takich numerów”.
 
 Przed pierwszym skanem widnieje „Oczekiwanie na przewoźnika Delhivery”. Peek odczytuje publiczny kanał śledzenia bez logowania: pokazuje wykonane skany z miastem (pomijając przyszłe kroki na pasku postępu), ustala rok etapów frachtowych na podstawie dnia tygodnia, odczytuje czas indyjski (`Asia/Kolkata`, `UTC+5:30`) i przelicza go na strefę twojego urządzenia („Godziny w twojej strefie czasowej: …”), a szacowaną datę dostawy pokazuje, gdy Delhivery ją podaje. Paczka wydana z powrotem sprzedawcy ma status „Zwrócona nadawcy”, a nie „Dostarczona”.
 

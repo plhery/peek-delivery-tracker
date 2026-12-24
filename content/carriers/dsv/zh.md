@@ -19,7 +19,7 @@ DSV 是一家丹麦运输与物流集团，提供陆运、空运和海运服务�
 | `DEKLM482917365` | 14 位字符：欧洲国家代码（如 DE、SE、DK 或 PL）加 3 位字母和 9 位数字。这是原 DB Schenker 陆运单号，也是 Peek 目录为 DSV 收录的格式。 |
 | `KLM4829173` | 3 位字母加 7 或 8 位数字：另一种原 DB Schenker 陆运单号。Peek 不会仅凭该格式识别为 DSV。 |
 | `094827361549283711` | 18 位数字（前面带 `00` 时为 20 位）：原 DB Schenker 陆运单件货物的条码号。 |
-| 字母与数字组合 | myDSV 货运号、订舱号或分运单号。只要是 5 到 40 位、且至少包含一位数字的字母数字组合，Peek 都会向 myDSV 查询。 |
+| 字母与数字组合 | myDSV 货运号、订舱号或分运单号。选择 DSV 后，Peek 会用 5 到 40 位、且至少包含一位数字的字母数字组合向 myDSV 查询。 |
 | `mydsv.com/track-shipment?query=DEKLM482917365` | myDSV 查询链接，也就是 dsv.com 上“Track DSV shipment”打开的地址。 |
 
 客户参考号、订单参考号或航空主运单号（master air waybill）在 myDSV 的搜索框里能查到货物，但 Peek 不跟进这类号码：请使用 DSV 的货运号、订舱号或分运单号。如果一个单号对应多票货物，Peek 也无法替你挑选其中一票。
@@ -94,7 +94,7 @@ DSV 的帮助页面未提供用于查件的客服电话。
 
 粘贴类似 `DEKLM482917365` 的 14 位单号，Peek 会在添加时向 DSV 查询（显示“正在查询物流服务…”），DSV 查到记录后会显示“DSV 有这个包裹的记录。”如果 DSV 尚未录入，包裹页会询问“你知道是哪家快递公司在运送吗？”，DSV 排在第一位，同时 Peek 会持续查询；一周后仍无记录时，Peek 会提示你向寄件人核对单号。
 
-其他格式的单号，Peek 无法仅凭形态识别为 DSV。仍然可以粘贴：Peek 跟踪 5,500 多家快递公司。如需手动指定 DSV，点击“更换”并搜索 DSV；搜“Schenker”也能找到（显示“又名 DB Schenker”）。已添加的包裹则使用“更换快递公司”。粘贴 mydsv.com 查询链接，或 dsv.com 上带 `refNumber=` 的 Schenker 查询链接，都会直接归入 DSV。
+对于大多数其他格式的单号，Peek 不会主动向 DSV 查询。仍然可以粘贴：Peek 跟踪 5,500 多家快递公司。如需手动指定 DSV，点击“更换”并搜索 DSV；搜“Schenker”也能找到（显示“又名 DB Schenker”）。已添加的包裹则使用“更换快递公司”。粘贴 mydsv.com 查询链接，或 dsv.com 上带 `refNumber=` 的 Schenker 查询链接，都会直接归入 DSV。
 
 Peek 会先查询 myDSV。如果 myDSV 里查不到某个原 DB Schenker 陆运单号或包装条码，Peek 再转查 Schenker 查询系统；该入口在 Peek 中仅读取陆运货物——只出现在那里的空运或海运货物，请直接在 dsv.com 上使用“Track Schenker shipment”。
 

@@ -3,7 +3,7 @@ title: Express One 匈牙利快递追踪：单号、状态、自提点与客服
 description: 追踪匈牙利 Express One 包裹：了解单号从哪里来、各状态的含义、自提点与自提柜的保管期限、派送未成功时怎么办以及客服联系方式。
 slug: express-one-tracking
 published: 2026-11-26
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Express One Hungary 是一家隶属于 [Austrian Post](carrier:austrian-post) 的匈牙利快递公司，拥有约 700 名派送员以及超过 2,300 个自提点与快递自提柜，为网店提供派送服务。你可以凭包裹编号（package ID）在 [tracking.expressone.hu](https://tracking.expressone.hu/) 查询物流，或直接粘贴到上方输入框中。该编号会在包裹完成登记并抵达 Express One 后随其发送的邮件一并告知你。
@@ -80,7 +80,7 @@ Express One 的包裹追踪页面另列出了 `+36 1 8 777 444` 电话以及在�
 
 ## 使用 Peek 追踪 Express One 包裹
 
-[Peek](/) 不会自行拿 13 位数字去问 Express One，而是交给其他快递公司查询。输入 24 位数字时，若你在匈牙利查询，Peek 会最先询问 Express One，排在 Austrian Post、InPost 和 Ciblex 之前；在其他国家则会先询问那三家，再询问 Express One。若都查不到，页面会显示“暂未找到 · Peek 会继续查询”：此时用“更换”选择“Express One”。你也可以粘贴带 `?plc_number=` 参数的 tracking.expressone.hu 链接，无论单号是什么，都会指向 Express One。
+[Peek](/) 不会自行拿 13 位数字去问 Express One，而是交给其他快递公司查询。输入 24 位数字时，若你在匈牙利查询，Peek 会同时询问 Express One 以及 Austrian Post、InPost 等其他快递公司；在其他国家，只有其他快递都查不到时才会询问 Express One。若都查不到，页面会显示“暂未找到 · Peek 会继续查询”：此时用“更换”选择“Express One”。你也可以粘贴带 `?plc_number=` 参数的 tracking.expressone.hu 链接，无论单号是什么，都会指向 Express One。
 
 Express One 的扫描时间不含时区：Peek 会按扫描地点时钟解析（匈牙利境内按匈牙利时间），并列出 Express One 自身的历史记录。Peek 从中读取状态，以及枢纽扫描中的城市与国家。`Successful delivery` 计为已签收，退件行程计为已退回寄件人。Peek 无法识别的状态会直接展示 Express One 原文而不归类阶段。你可以开启状态变更通知。系统不展示预计送达日、重量或自提点信息，也不包含进度条与签收签名。
 

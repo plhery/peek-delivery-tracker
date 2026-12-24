@@ -3,7 +3,7 @@ title: Rastreamento Austrian Post: códigos, status e retirada
 description: Rastreie encomendas da Austrian Post (Correios da Áustria): formatos de 22 dígitos e AT, status em alemão e inglês, aviso amarelo, Poststation e contatos.
 slug: rastreamento-austrian-post
 published: 2026-11-25
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 A Austrian Post (Österreichische Post AG, com sede em Viena) é a empresa postal da Áustria. Rastreie uma encomenda em post.at, que tem versão em inglês, no Post App, ou colando o código na caixa acima. O código vem da loja que enviou o pacote, da notificação eletrônica da Austrian Post ou do aviso amarelo deixado após uma entrega não realizada.
@@ -87,7 +87,7 @@ Canais informados nas páginas da Austrian Post:
 
 ## Rastrear encomendas Austrian Post com o Peek
 
-O [Peek](/) reconhece na hora como Austrian Post um código internacional terminado em AT com dígito verificador válido. Para 22 dígitos, consulta primeiro a Austrian Post e a seleciona se ela reconhecer o código; caso contrário, verifica serviços de rastreamento e depois a [USPS](carrier:usps). Quando o número também corresponde ao formato da TIPSA ou da CTT Express, o Peek consulta essas empresas em paralelo. Para 24 dígitos, consulta Austrian Post, InPost e Ciblex, identificando Austrian Post se só ela reconhecer o código. Se o Peek não indicar transportadora, selecione em "Trocar". Um link de post.at só é lido quando contém um número postal internacional (duas letras, nove dígitos e duas letras); para 22 ou 24 dígitos, cole apenas o número.
+O [Peek](/) reconhece na hora como Austrian Post um código internacional terminado em AT com dígito verificador válido. Para 22 dígitos, consulta primeiro a Austrian Post e a seleciona se ela reconhecer o código; caso contrário, verifica serviços de rastreamento e depois a [USPS](carrier:usps). Quando o número também corresponde ao formato da TIPSA ou da CTT Express, o Peek consulta essas empresas em paralelo. Para 24 dígitos, consulta Austrian Post e InPost, identificando Austrian Post se só ela reconhecer o código. Se o Peek não indicar transportadora, selecione em "Trocar". Um link de post.at só é lido quando contém um número postal internacional (duas letras, nove dígitos e duas letras); para 22 ou 24 dígitos, cole apenas o número.
 
 O Peek mostra o status, o histórico com cada unidade no mapa, peso, dimensões, horário de entrega e previsão de entrega (dia, intervalo de dias ou janela de horário) enquanto o envio está aceito ou em distribuição; ao sair para entrega, exibe apenas a janela horária do dia. Os horários aparecem no fuso horário do seu aparelho; em peektracker.com e nos aplicativos iPhone e Android, o histórico termina com "Horários no seu fuso horário:" e o nome dele. Ele indica quando está pronto para retirada, mas sem mostrar o local nem o remetente. Os textos aparecem em alemão, como enviados pela Austrian Post, então um pacote entregue mostra `Sendung wurde zugestellt`.
 

@@ -3,7 +3,7 @@ title: ZTO Express tracking: 中通快递 numbers, statuses, contact
 description: Track a ZTO Express (中通快递) parcel in China: 12- and 14-digit waybills, what 已签收 and 已代收 mean, ZTO International 771 numbers, transit times and 95311 contact.
 slug: zto-express-tracking
 published: 2026-11-03
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Track a ZTO Express (中通快递, Zhongtong) mainland China parcel by pasting its 12-digit or 14-digit (starting with `7`) waybill (`运单号`) in the box above or on [ZTO's Chinese tracker](https://www.zto.com/check). Founded in Shanghai on 8 May 2002 (38.52 billion parcels in 2025), ZTO carries parcels within China, such as online orders on their way to an address in China or to a forwarder's warehouse, where `已签收` ("Signed for") means the forwarder received it. International shipments go through [ZTO International](carrier:zto-international) with `771` numbers on ztoglobal.com, and ZTO's mainland hotline is `95311`.
@@ -16,7 +16,7 @@ ZTO calls it the waybill number (`运单号`). Peek knows two shapes. With inven
 | --- | --- |
 | `784920573280` | 12 digits: a ZTO Express waybill, but [FedEx](carrier:fedex), [SF Express](carrier:sf-express) and others use 12 digits too. |
 | `73184920573649` | 14 digits starting with 7: ZTO Express too, a shape DPD, SEUR, BRT and others share. |
-| `77100000000000` | 771 and 11 more digits: ZTO International's shape. Peek asks ZTO International first. |
+| `77100000000000` | 771 and 11 more digits: ZTO International's shape. Peek asks ZTO International too. |
 
 Spaces don't matter in Peek. ZTO's own tracker takes up to 10 numbers at once, separated by commas or spaces.
 
@@ -81,7 +81,7 @@ For ZTO International's lines, see its page. For the order itself, ask the selle
 
 ## Track a ZTO Express parcel with Peek
 
-Paste the number in [Peek](/): it follows more than 5,500 carriers. A ZTO number pasted alone isn't enough for Peek to ask ZTO Express first. It asks some of the other carriers that use the shape (FedEx, DHL, BRT and Colis Privé for 12 digits, never ZTO; DPD, SEUR and BRT for 14 digits; ZTO International first for a 771 number), then tracking services, and shows "Checking tracking services…" meanwhile. If they have the parcel and name ZTO Express, Peek files it there and asks ZTO at its next check. After the tracking services, for 14 digits starting 73 or 79, Peek checks ZTO's own tracker in a browser and files the parcel under ZTO Express if ZTO has it. If nothing turns up, the line under the number says "not found yet · Peek keeps checking". To have Peek read ZTO's own tracker from the start, tap "Change" and pick ZTO Express under "Fits this number", or search for ZTO or 中通快递 (中通 alone also brings up ZTO International). On a parcel you've already added, use "Change carrier". Peek's ZTO lookup takes only the two shapes above: for any other, it notes that ZTO Express "doesn’t issue numbers like this one".
+Paste the number in [Peek](/): it follows more than 5,500 carriers. A ZTO number pasted alone isn't enough for Peek to ask ZTO Express first. It asks some of the other carriers that use the shape (such as DHL and GLS for 12 digits, never ZTO; DPD and BRT for 14 digits, and ZTO International for a 771 number), then tracking services, and shows "Checking tracking services…" meanwhile. If they have the parcel and name ZTO Express, Peek files it there and asks ZTO at its next check. After the tracking services, for 14 digits starting 73 or 79, Peek checks ZTO's own tracker in a browser and files the parcel under ZTO Express if ZTO has it. If nothing turns up, the line under the number says "not found yet · Peek keeps checking". To have Peek read ZTO's own tracker from the start, tap "Change" and pick ZTO Express under "Fits this number", or search for ZTO or 中通快递 (中通 alone also brings up ZTO International). On a parcel you've already added, use "Change carrier". Peek's ZTO lookup takes only the two shapes above: for any other, it notes that ZTO Express "doesn’t issue numbers like this one".
 
 Peek reads ZTO's own tracker, and opens a browser when ZTO asks for a check. For each scan it shows the step (table above), the town of the ZTO site that made it (the site's Chinese name where Peek can't place it) and the exact time, in your device's time zone (on peektracker.com and in the iPhone and Android apps, a line under the history names that zone). It shows no expected delivery date. ZTO's public tracker can leave out a parcel's earliest scans, and so can Peek. "Open the ZTO Express website" opens ZTO's home page, zto.com; its tracker is on zto.com/check. Peek follows the ZTO number only: a forwarder's number is another parcel to add.
 

@@ -3,7 +3,7 @@ title: Suivi DHL eCommerce Pologne : statuts, retrait et aide
 description: Suivez un colis DHL en Pologne : numéro de bordereau à 11 chiffres, signification des statuts DHL eCommerce, points DHL POP, consignes et réclamations.
 slug: suivi-dhl-ecommerce-pologne
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 DHL eCommerce Poland (anciennement DHL Parcel Polska) est le réseau national de colis de DHL en Pologne, qui livre les commandes des boutiques en ligne. Suivez un colis sur le site Mój DHL ou dans l’application Mój DHL avec son numéro de bordereau à 11 chiffres, ou collez-le dans le champ ci-dessus. DHL vous envoie un e-mail ou un SMS dès l’expédition du colis, avec le jour de livraison, le lieu et la tranche horaire prévue.
@@ -69,7 +69,7 @@ Pour un colis retiré par l’expéditeur, détruit ou perdu, il n’y a plus ri
 
 ## Suivre un colis DHL eCommerce Poland avec Peek
 
-Pour un numéro à 11 chiffres, [Peek](/) interroge simultanément les transporteurs probables (GLS France, GLS Allemagne, GLS Suisse, PostLogistics de La Poste Suisse et DHL eCommerce Poland, ainsi que PPL si le numéro commence par un chiffre de 2 à 9 et, pour les utilisateurs en Pologne, GLS Pologne en plus) et affiche « DHL eCommerce Poland a ce colis. » lorsque seul DHL reconnaît le numéro. Si un réseau GLS le reconnaît aussi, sélectionnez DHL eCommerce Poland via « Changer » ; choisi ainsi, d’autres numéros de 11 à 34 lettres et chiffres fonctionnent également. Les numéros Allegro Delivery commençant par `AD` sont refusés, car Allegro les suit lui-même, et les codes `JJD` vont vers DHL Allemagne (`JJD000090` suivi de 14 à 16 chiffres vers DHL eCommerce Pays-Bas) sauf si vous choisissez DHL eCommerce Poland. Les liens de mojdhl.pl (`paczki=`) et sprawdz.dhl.com.pl (`sn=`) fonctionnent ; un lien dhl.com avec `tracking-id=` est lu comme DHL Allemagne, saisissez donc plutôt le numéro.
+Pour un numéro à 11 chiffres, [Peek](/) interroge simultanément les transporteurs probables (GLS France, GLS Allemagne, GLS Suisse, PostLogistics de La Poste Suisse et DHL eCommerce Poland, ainsi que GLS Pologne pour les utilisateurs en Pologne) et affiche « DHL eCommerce Poland a ce colis. » lorsque seul DHL reconnaît le numéro. Si un réseau GLS le reconnaît aussi, sélectionnez DHL eCommerce Poland via « Changer » ; choisi ainsi, d’autres numéros de 11 à 34 lettres et chiffres fonctionnent également. Les numéros Allegro Delivery commençant par `AD` sont refusés, car Allegro les suit lui-même, et les codes `JJD` vont vers DHL Allemagne (`JJD000090` suivi de 14 à 16 chiffres vers DHL eCommerce Pays-Bas) sauf si vous choisissez DHL eCommerce Poland. Les liens de mojdhl.pl (`paczki=`) et sprawdz.dhl.com.pl (`sn=`) fonctionnent ; un lien dhl.com avec `tracking-id=` est lu comme DHL Allemagne, saisissez donc plutôt le numéro.
 
 Peek lit le statut actuel depuis Mój DHL et l’historique des scans depuis sprawdz.dhl.com.pl. Chaque scan comporte le lieu indiqué par DHL et l’heure locale sur place. Lorsque l’historique ne peut pas être lu, Peek n’affiche que le statut actuel, daté du moment où Peek l’a constaté, sauf pour les colis livrés et retournés qui conservent l’horodatage de DHL. Dans les deux cas, il ajoute le jour de livraison prévu (avec le créneau horaire lorsque DHL le fournit), l’expéditeur (en général la boutique) et l’heure de livraison. Un numéro couvrant plusieurs colis ne peut pas être suivi ainsi. Peek n’affiche pas le code PIN de retrait (à récupérer dans Mój DHL).
 

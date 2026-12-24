@@ -3,7 +3,7 @@ title: SEUR csomagkövetés: számok, státuszok és Pickup pontok
 description: Kövess SEUR-csomagot Spanyolországban: a szám formátuma, a spanyol SEUR-státuszok jelentése, Pickup pontok, sikertelen kézbesítések és ügyfélszolgálat.
 slug: seur-csomagkovetes
 published: 2026-11-29
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 A SEUR spanyol csomag- és expresszfutár-szolgáltató, a DPD-t is működtető Geopost-csoport része. Fiók nélkül is követhető a SEUR miSEUR követőoldalán a seur.com címen, egy SEUR-követési hivatkozással vagy a szám fenti mezőbe illesztésével.
@@ -74,7 +74,7 @@ A SEUR ügyfélszolgálatához keresd fel a miSEUR támogatási részét a seur.
 
 ## SEUR-csomagok követése Peekkel
 
-A [Peek](/) a 21 számjegyű számokról közvetlenül a SEUR-t kérdezi meg. 14 számjegy esetén egyszerre kérdezi meg a valószínű futárokat, spanyolországi olvasóknál a SEUR-ral az élen. A „Checking tracking services…”, majd a „SEUR has this parcel.” feliratot látod, ha csak a SEUR ismeri; különben kattints a „Change” gombra, és válaszd a SEUR-t. Tégy ugyanígy a 7 számjegyű számnál is: a SEUR újrahasznosítja ezeket, így a Peek magától nem kérdezi meg róluk a SEUR-t. Egy `tracking=` paraméteres miSEUR vagy élő követési hivatkozás is működik, és irányítószámra sincs szükség. Egy olyan 21 számjegyű számot, amelynek a 13–15. számjegye `000`, az utolsó számjegye pedig az Australia Post ellenőrző számjegyeként is érvényes, a rendszer az [Australia Post](carrier:australia-post) számának tekinti: válaszd a SEUR-t a „Change” gombbal.
+A [Peek](/) a 21 számjegyű számokról közvetlenül a SEUR-t kérdezi meg. 14 számjegy esetén egyszerre kérdezi meg a valószínű futárokat, spanyolországi és portugáliai olvasóknál a SEUR-t is. A „Checking tracking services…”, majd a „SEUR has this parcel.” feliratot látod, ha csak a SEUR ismeri; különben kattints a „Change” gombra, és válaszd a SEUR-t. Tégy ugyanígy a 7 számjegyű számnál is: a SEUR újrahasznosítja ezeket, így a Peek magától nem kérdezi meg róluk a SEUR-t. Egy `tracking=` paraméteres miSEUR vagy élő követési hivatkozás is működik, és irányítószámra sincs szükség. Egy olyan 21 számjegyű számot, amelynek a 13–15. számjegye `000`, az utolsó számjegye pedig az Australia Post ellenőrző számjegyeként is érvényes, a rendszer az [Australia Post](carrier:australia-post) számának tekinti: válaszd a SEUR-t a „Change” gombbal.
 
 A Peek megjeleníti a státuszt, az előzményeket és a súlyt. A SEUR nem ad meg helyszínt a szkennelésekhez, így a térképen semmi nem jelenik meg. A SEUR szkennelési időpontjai nem tartalmaznak megbízható időzónát, ezért a Peek madridi idő szerint olvassa be őket, és a SEUR saját előzményeit sorolja fel. A többcsomagos küldeményeket csak más követési szolgáltatásokon keresztül követi. Értesítést kérhetsz, ha változik a státusz.
 

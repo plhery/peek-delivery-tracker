@@ -21,7 +21,7 @@ Dragonfly 自己的规则很简单：单号以字母开头、以数字结尾。�
 | `CRIN48291736405829` | `CRIN` 加 14 位数字，见于部分包裹。 |
 | `BKMZ482917364058` | 字母加数字：商家自己的参考号，同样可以使用。 |
 
-单号在查件页面无效？Dragonfly 给出了三个原因：商家尚未向它提交包裹信息、单号不是字母加数字的组合，或者已超过三个月。如果仍然查不到，请询问商家。Peek 会把 13 位而非 14 位数字的 `CRIN` 单号识别为 Colis Privé，而不是 Intelcom。其他单号格式请参见[单号归属哪家快递](guide:tracking-number-formats)（英文）。
+单号在查件页面无效？Dragonfly 给出了三个原因：商家尚未向它提交包裹信息、单号不是字母加数字的组合，或者已超过三个月。如果仍然查不到，请询问商家。如果 `CRIN` 后只有 13 位而非 14 位数字，Peek 识别不出任何快递公司，请核对位数。其他单号格式请参见[单号归属哪家快递](guide:tracking-number-formats)（英文）。
 
 退货件会获得一个单独的 Dragonfly 退货运单号。请妥善留存：司机上门取件时可能会索要。
 
@@ -81,7 +81,7 @@ Intelcom 和 Dragonfly 网站公布的渠道：
 
 ## 用 Peek 追踪 Intelcom 包裹
 
-对于上述 `INTLCM` 单号，以及包含 `tracking-id=` 的任何 intelcom.ca 或 dragonflyshipping.ca 链接（无论里面是什么单号），[Peek](/) 都会立刻识别为 Intelcom。`CRIN` 单号只有在第三方追踪服务指明为 Intelcom 时才会被自动归属；否则请在添加时点击“更换”选择“Intelcom / Dragonfly”，或在已添加的包裹上点击“更换快递公司”。商家参考号无法单凭编号识别，但只要你选择了 Intelcom / Dragonfly，Peek 就会按原样提交查询。
+对于上述 `INTLCM` 单号，以及包含 `tracking-id=` 的任何 intelcom.ca 或 dragonflyshipping.ca 链接（无论里面是什么单号），[Peek](/) 都会立刻识别为 Intelcom。对于 `CRIN` 加 14 位数字的单号，Peek 会直接询问 Intelcom。商家参考号无法单凭编号识别：请在添加时点击“更换”选择“Intelcom / Dragonfly”，或在已添加的包裹上点击“更换快递公司”，Peek 就会按原样提交查询。
 
 Peek 直接读取 Dragonfly 的追踪数据，并按原样显示英文状态文案，即便是魁北克省的包裹也是如此。每一步都有精确时间；Dragonfly 不提供地点信息。Peek 会显示预计送达时间——交付司机后显示时间段，在此之前显示日期——对 Amazon、Walmart 或 Canadian Tire 等大型商家还会显示发件人名称。当 Dragonfly 提供收件人姓名时，Peek 只在“收件人”下向你本人展示；你分享包裹的对象看不到该姓名。Peek 会略去司机姓名、你的电话以及投递凭证，也不显示自提点或重量。它无法修改派送或展示照片。
 

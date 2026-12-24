@@ -3,7 +3,7 @@ title: Shipter 物流查询：韩国 H3 出口单号与追踪状态说明
 description: 查询韩国 Shipter（H3 Networks）国际空运包裹：了解 H3…KR 单号格式、各国末端交接、物流状态含义以及追踪链接用法。
 slug: shipter-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-25
 ---
 
 Shipter 由韩国 **H3 NETWORKS Co., Ltd.** 运营，依托 40 余条物流渠道及每周连接 25 座以上机场的航空网络，将 B2B 与 B2C 包裹从韩国寄往超过 **100 个国家**（[shipter.kr](https://www.shipter.kr/)）。其 B2B 服务涵盖运输、清关与仓储，B2C 服务涵盖海外运输、清关与末端派送。它是亚马逊韩国官方 SPN（服务商网络）物流伙伴，同时在 eBay、Kogan 和 Allegro 注册为承运商，追踪数据已接入 AfterShip 与 17TRACK，并承接网红寄样（influencer seeding）物流。
@@ -16,7 +16,7 @@ Shipter 追踪单号均以 `H3` 开头、以 `KR` 结尾，中间为 2 位字母
 
 | 格式（虚构示例） | 说明 |
 | --- | --- |
-| `H3AU482917KR` | 12 位字符：`H3`、2 位字母、6 位数字加 `KR`。Peek 会查询 [Colis Privé](carrier:colis-prive) 与 Shipter（在韩国优先查询 Shipter）。 |
+| `H3AU482917KR` | 12 位字符：`H3`、2 位字母、6 位数字加 `KR`。Peek 会直接单独查询 Shipter。 |
 | `H3FR48291KR` | 11 位字符：`H3`、2 位字母、5 位数字加 `KR`。Peek 会直接单独查询 Shipter。 |
 
 直接粘贴 `shipter.kr/tracking/<单号>` 或 `shiptertracking.com/trackingResult/<单号>` 链接会立即归入 Shipter。如果包裹由韩国邮政寄出，请参阅 [韩国邮政（Korea Post）](carrier:korea-post)；其他单号格式见 [追踪单号格式指南](guide:tracking-number-formats)（英文）。
@@ -50,7 +50,7 @@ Shipter 负责将包裹从韩国空运出境，并在目的国移交当地快递
 
 ## 使用 Peek 追踪 Shipter
 
-将 `H3...KR` 单号，或 `shipter.kr/tracking/...`、`shiptertracking.com/trackingResult/...` 链接直接粘贴到 Peek 中。对于 12 位单号，Peek 会询问 [Colis Privé](carrier:colis-prive) 和 Shipter（韩国优先 Shipter）；对于 11 位单号则仅问 Shipter。Shipter 一旦返回结果，Peek 即显示“Shipter 有这个包裹的记录。”若 Peek 识别为其他承运商，可在添加时点“更换”或在详情页点“更换快递公司”改选 Shipter。
+将 `H3...KR` 单号，或 `shipter.kr/tracking/...`、`shiptertracking.com/trackingResult/...` 链接直接粘贴到 Peek 中。Peek 只询问 Shipter。Shipter 一旦返回结果，Peek 即显示“Shipter 有这个包裹的记录。”若 Peek 识别为其他承运商，可在添加时点“更换”或在详情页点“更换快递公司”改选 Shipter。
 
 Peek 通过开源的 [universal-parcel-scraper Shipter 适配器](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/shipter) 读取 Shipter 轨迹，遇到网络错误会重试。界面会显示每条英文扫描原文、站点或地点名称以及送达时间；Shipter 附带 GMT 时区偏移的记录会换算为你设备的本地时间，无偏移的则按原时间展示。
 

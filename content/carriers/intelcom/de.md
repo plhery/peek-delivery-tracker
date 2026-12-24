@@ -21,7 +21,7 @@ Die Grundregel von Dragonfly ist einfach: Eine Nummer beginnt mit Buchstaben und
 | `CRIN48291736405829` | `CRIN` und 14 Ziffern, bei manchen Sendungen verwendet. |
 | `BKMZ482917364058` | Buchstaben gefolgt von Ziffern: eine eigene Händlerreferenz, ebenfalls zulässig. |
 
-Funktioniert die Nummer auf der Tracking-Seite nicht? Dragonfly nennt drei Gründe: Der Händler hat das Paket noch nicht gemeldet, die Nummer besteht nicht aus Buchstaben gefolgt von Ziffern oder sie ist älter als drei Monate. Klappt es weiterhin nicht, frag beim Shop nach. Eine `CRIN`-Nummer mit 13 statt 14 Ziffern ordnet Peek [Colis Privé](carrier:colis-prive) zu, nicht Intelcom. Weitere Formate findest du unter [Welcher Paketdienst zu welcher Nummer gehört](guide:tracking-number-formats).
+Funktioniert die Nummer auf der Tracking-Seite nicht? Dragonfly nennt drei Gründe: Der Händler hat das Paket noch nicht gemeldet, die Nummer besteht nicht aus Buchstaben gefolgt von Ziffern oder sie ist älter als drei Monate. Klappt es weiterhin nicht, frag beim Shop nach. Bei einer `CRIN`-Nummer mit 13 statt 14 Ziffern erkennt Peek keinen Paketdienst: Zähl die Ziffern nach. Weitere Formate findest du unter [Welcher Paketdienst zu welcher Nummer gehört](guide:tracking-number-formats).
 
 Für Rücksendungen gibt es eine eigene Dragonfly-Retourennummer. Halte sie griffbereit, da der Fahrer danach fragen kann.
 
@@ -80,7 +80,7 @@ Die Mitarbeitenden sehen denselben Sendungsstatus wie du; halte die Sendungsnumm
 
 ## Intelcom / Dragonfly mit Peek verfolgen
 
-[Peek](/) erkennt `INTLCM`-Nummern wie oben sofort als Intelcom / Dragonfly, ebenso jeden Link von intelcom.ca oder dragonflyshipping.ca mit `tracking-id=`, unabhängig vom Format der Nummer. Eine 14-stellige `CRIN`-Nummer wird nur erkannt, wenn ein Tracking-Dienst Intelcom meldet; ansonsten wählst du beim Hinzufügen über „Ändern“ (oder später über „Paketdienst ändern“) direkt „Intelcom / Dragonfly“ aus. Eigene Händlerreferenzen werden nicht automatisch anhand der Nummer erkannt, aber sobald du Intelcom / Dragonfly auswählst, fragt Peek sie unverändert ab.
+[Peek](/) erkennt `INTLCM`-Nummern wie oben sofort als Intelcom / Dragonfly, ebenso jeden Link von intelcom.ca oder dragonflyshipping.ca mit `tracking-id=`, unabhängig vom Format der Nummer. Bei einer 14-stelligen `CRIN`-Nummer fragt Peek direkt bei Intelcom nach. Eigene Händlerreferenzen werden nicht automatisch anhand der Nummer erkannt: Wählst du beim Hinzufügen über „Ändern“ (oder später über „Paketdienst ändern“) „Intelcom / Dragonfly“ aus, fragt Peek sie unverändert ab.
 
 Peek liest das Tracking von Dragonfly direkt und zeigt die Statusmeldungen im englischen Originaltext an – auch bei Paketen in Québec. Jeder Schritt hat eine genaue Uhrzeit; einen Ort liefert Dragonfly nicht. Peek zeigt das voraussichtliche Lieferfenster (ein Zeitfenster, sobald der Fahrer das Paket hat, davor den Kalendertag), bei großen Händlern wie Amazon, Walmart oder Canadian Tire den Absendernamen. Nennt Dragonfly den Empfänger, zeigt Peek dir auch dessen Namen unter „Empfänger“; wer das Paket über deinen geteilten Link ansieht, sieht ihn nicht. Fahrername, Telefondaten sowie das Zustellfoto werden verworfen; Abholpunkt und Gewicht stehen nicht zur Verfügung. Zustellungen ändern oder das Foto anzeigen kann Peek nicht.
 

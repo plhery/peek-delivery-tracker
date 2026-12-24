@@ -3,7 +3,7 @@ title: Проследяване на пратка BOX NOW: номер, стат�
 description: Как да проследиш пратка BOX NOW в България: 10-цифреният номер, статусите, ПИН кодът, срокът в автомата, наложеният платеж, рекламациите и контактите.
 slug: box-now-prosledyavane-na-pratka
 published: 2026-10-26
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 BOX NOW (в България „БОКС НАУ“ ООД) е куриерска фирма, която доставя само до собствените си автомати, достъпни 24/7. Пратката си проследяваш с 10-цифрения ѝ номер на страницата [Проследяване](https://boxnow.bg/track) на boxnow.bg или в полето по-горе. Номера ще намериш в имейла и в SMS-а или Viber съобщението за пратката.
@@ -79,7 +79,7 @@ BOX NOW (в България „БОКС НАУ“ ООД) е куриерска
 
 ## Проследяване на пратка BOX NOW в Peek
 
-По десетте цифри не личи, че номерът е на BOX NOW, затова [Peek](/) пита наведнъж до пет куриерски фирми дали го познават. Когато търсиш от България, сред тях винаги е BOX NOW, а според цифрите и начина на изписване – и [DHL eCommerce Iberia](carrier:dhl-ecommerce-es), [Packeta](carrier:packeta), [DHL Express](carrier:dhl-express), [ACS Courier](carrier:acs-courier) и [Geniki Taxydromiki](carrier:geniki-taxydromiki). Ако го познава само BOX NOW, виждаш „BOX NOW has this parcel“. Ако го познават и други, избираш ти („… know this number. Choose one…“), освен когато сред тях е DHL Express без ACS Courier и Geniki Taxydromiki: тогава Peek избира DHL Express. В такъв случай, или ако още никой не го познава („Not found at … yet“), избери „BOX NOW“ с „Change“, а за вече добавена пратка – с „Change carrier“.
+По десетте цифри не личи, че номерът е на BOX NOW, затова [Peek](/) пита наведнъж до пет куриерски фирми дали го познават. Когато търсиш от България, сред тях винаги е BOX NOW, а според цифрите и начина на изписване – и [Packeta](carrier:packeta), [DHL Express](carrier:dhl-express) и [Geniki Taxydromiki](carrier:geniki-taxydromiki). Ако го познава само BOX NOW, виждаш „BOX NOW has this parcel“. Ако го познават и други, избираш ти („… know this number. Choose one…“), освен когато сред тях е DHL Express без Geniki Taxydromiki: тогава Peek избира DHL Express. В такъв случай, или ако още никой не го познава („Not found at … yet“), избери „BOX NOW“ с „Change“, а за вече добавена пратка – с „Change carrier“.
 
 Статусите са на английски, както в таблицата, с мястото на всяко сканиране. Докато пратката пътува, виждаш очакваната дата на доставка („Expected: …“), а когато те чака в автомата или вече си я взел – и името и адреса на автомата като „Pickup point“, а докато чака, и последния ден за взимане. Peek не показва местоположението на автомата на картата, размера на шкафчето, плащането и подателя. `Expired`, `Delivery has expired`, `Lost`, търсенето на пратката и отменената пратка излизат като „Needs attention“.
 

@@ -19,7 +19,7 @@ Le suivi public Hermes Germany demande un numéro de 14 à 20 lettres ou chiffre
 | Format (inventé) | Signification | Reconnaissance dans Peek |
 | --- | --- | --- |
 | `H1048291057364928` | `H` et 16 à 19 chiffres : code propre à Hermes Germany. | Reconnu aussitôt comme Hermes Germany. |
-| `74829105736493` | 14 chiffres avec clé Hermes : partagé avec [DPD](carrier:dpd-de), [BRT](carrier:brt), [Chronopost](carrier:chronopost) et d'autres. Avec le préfixe `022` (`02248291057367`), Hermes est testé en premier. | Hermes est interrogé parmi les transporteurs probables ; un code de 15 chiffres avec zéro en tête (`002248291057367`) est vérifié pareillement. |
+| `74829105736493` | 14 chiffres avec clé Hermes : partagé avec [DPD](carrier:dpd-de), [BRT](carrier:brt), [Chronopost](carrier:chronopost) et d'autres. Avec le préfixe `022` (`02248291057367`), Hermes l'emporte si plusieurs transporteurs connaissent le numéro. | Hermes est interrogé parmi les transporteurs probables ; un code de 15 chiffres avec zéro en tête (`002248291057367`) est vérifié pareillement. |
 | `H482910573649283` | `H` et 15 chiffres : Hermes Germany ou [Evri](carrier:evri) (Royaume-Uni). | Peek interroge Hermes Germany (et Evri si la clé Evri correspond). |
 
 Les bagages *Hermes Gepäckversand* (Deutsche Bahn) et les références à 14 chiffres hors clé de code-barres se suivent par numéro de commande : clique sur « Changer » (ou « Changer de transporteur ») et choisis **Hermes Germany**.

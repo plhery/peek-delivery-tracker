@@ -91,7 +91,7 @@ Selon nzpost.co.nz, du lundi au vendredi de 8 h à 17 h 30 (heure néo-zélandai
 
 ## Suivre les colis NZ Post avec Peek
 
-[Peek](/) identifie immédiatement NZ Post pour les numéros postaux terminés par `NZ` et pour les étiquettes Courier de 24 caractères. Les numéros de 20 chiffres pouvant se recouper avec d’autres transporteurs, Peek interroge NZ Post en premier et l’affiche dès qu’il connaît le colis ; s’il ne tranche pas, choisis NZ Post avec « Changer ». Les liens de nzpost.co.nz contenant `trackid=` fonctionnent également.
+[Peek](/) identifie immédiatement NZ Post pour les numéros postaux terminés par `NZ` et pour les étiquettes Courier de 24 caractères. Pour un numéro de 20 chiffres, Peek interroge NZ Post si tu cherches depuis la Nouvelle-Zélande ou si tu le saisis sur cette page ; sinon, choisis NZ Post avec « Changer ». Les liens de nzpost.co.nz contenant `trackid=` fonctionnent également.
 
 Peek lit le suivi direct de NZ Post et affiche le statut, chaque scan avec son dépôt sur une carte et l’heure de livraison. Il retire la photo de livraison, n’affiche ni date de livraison prévue ni lieu de retrait, et ne peut ni rediriger le colis ni activer Leave my parcel.
 

@@ -3,7 +3,7 @@ title: Cainiao izsekošana: numuri, statusi un kontakti
 description: Izsekojiet Cainiao sūtījumu no AliExpress: kuri numuri pieder Cainiao, ko nozīmē katrs statuss, kur gaida neizņemts sūtījums un kam jautāt.
 slug: cainiao-sutijuma-izsekosana
 published: 2026-10-11
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Cainiao ir Alibaba loģistikas grupa: tā nosūta uz ārzemēm tādu platformu kā AliExpress pārdevēju sūtījumus, un tās izsekošanas vietne [global.cainiao.com](https://global.cainiao.com/) seko tikai Cainiao un AliExpress sūtījumiem. Ievadiet numuru tur vai augšējā lodziņā. Vietnē AliExpress numurs atrodams sadaļā My Orders: atrodiet pasūtījumu un noklikšķiniet uz Tracking.
@@ -81,7 +81,7 @@ Spānijā Ecoscooting BUJ norāda +34 912 15 93 69, bezmaksas līniju +34 800 00
 
 AliExpress reizēm dod jums paša piegādājošā pārvadātāja numuru, piemēram, SDA numuru sūtījumam uz Itāliju, kamēr sūtījums joprojām ir pie Cainiao. Daļai šo formu Peek jautā Cainiao līdzās šim pārvadātājam. Ja abi to pazīst, sūtījums paliek zem AliExpress / Cainiao, un piegādājošā pārvadātāja skenējumi pievienojas vēsturei, tiklīdz tas ziņo par sūtījumu.
 
-Kamēr turat sūtījumu atvērtu vai tā piegādes dienā ar ieslēgtiem paziņojumiem, tas pārbauda līdz pat ik pēc 30 minūtēm, pat tad, kad sūtījums ir izbraucis piegādē (stundu pēc neveiksmīgas pārbaudes); citādi — reizi stundā. Manuāla atsvaidzināšana gaida tikpat ilgi. Tas atzīmē katru skenējumu kartē un var paziņot par katru skenējumu, tikai svarīgiem soļiem vai „Delivery only“. Kad piegādi pārņem cits pārvadātājs, Peek seko sūtījumu piegādājošā pārvadātāja tempam. Pēc divām dienām bez ziņām (12 stundām, kamēr sūtījums joprojām rāda „Label created“ vai „Received by carrier“) Peek pārbauda reizi stundā, un ik pēc 6 stundām pēc septiņām dienām bez ziņām pie „Label created“. Kad pakas paziņojumi ir izslēgti un pēdējās stundas laikā neviens nav atvēris Peek vai pakas saiti, Peek to pārbauda ik pēc 6 stundām, arī tad, kad paka jau ir nodota piegādei. Tas rāda statusu, vēsturi, skenējuma vietu kad Cainiao tādu norāda, paredzamo piegādi kā dienu diapazonu kad tas dots, piegādes laiku un vietējā pārvadātāja numuru kad Cainiao to publicē. Tas nevar sazināties ar Cainiao vai iesniegt prasību jūsu vietā.
+Kamēr turat sūtījumu atvērtu vai tā piegādes dienā ar ieslēgtiem paziņojumiem, tas pārbauda līdz pat ik pēc 30 minūtēm, pat tad, kad sūtījums ir izbraucis piegādē (stundu pēc neveiksmīgas pārbaudes); citādi — reizi stundā. Tas atzīmē katru skenējumu kartē un var paziņot par katru skenējumu, tikai svarīgiem soļiem vai „Delivery only“. Kad piegādi pārņem cits pārvadātājs, Peek seko sūtījumu piegādājošā pārvadātāja tempam. Pēc divām dienām bez ziņām (12 stundām, kamēr sūtījums joprojām rāda „Label created“ vai „Received by carrier“) Peek pārbauda reizi stundā, un ik pēc 6 stundām pēc septiņām dienām bez ziņām pie „Label created“. Kad pakas paziņojumi ir izslēgti un pēdējās stundas laikā neviens nav atvēris Peek vai pakas saiti, Peek to pārbauda ik pēc 6 stundām, arī tad, kad paka jau ir nodota piegādei. Tas rāda statusu, vēsturi, skenējuma vietu kad Cainiao tādu norāda, paredzamo piegādi kā dienu diapazonu kad tas dots, piegādes laiku un vietējā pārvadātāja numuru kad Cainiao to publicē. Tas nevar sazināties ar Cainiao vai iesniegt prasību jūsu vietā.
 
 ## Jautājumi par Cainiao izsekošanu
 

@@ -3,7 +3,7 @@ title: Aras Kargo Sendungsverfolgung: Nummern und Status
 description: Aras Kargo Paket verfolgen: Aufbau der 13-stelligen Nummer, türkische Status wie TESLİMAT ŞUBESİNDE auf Deutsch erklärt und Tracking in Peek.
 slug: aras-kargo-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Aras Kargo (auch Aras Cargo geschrieben) ist ein Paketdienst in der Türkei. Das Tracking von Aras, wie Peek es ausliest, schreibt jeden Schritt auf Türkisch. Den Sendungscode bekommst du vom Shop oder Absender: Füge ihn oben ein. Die eigene Sendungsverfolgung von Aras Kargo liegt unter kargotakip.araskargo.com.tr. Die Tabellen unten erklären die türkischen Statusmeldungen auf Deutsch.
@@ -16,7 +16,7 @@ Peeks Code kennt Sendungsnummern von Aras Kargo als 13 Ziffern. Nummern, die Pee
 | --- | --- |
 | `6048291736542` | 13 Ziffern mit 60 am Anfang: das Format, das Peek mit Aras Kargo verknüpft. Auch andere Paketdienste wie [Delhivery](carrier:delhivery), Econt, Ozon Logistics, Paquetexpress, Correos Chile, Yunda und Korea Post nutzen 13-stellige Nummern. |
 | `6548291736542` | 13 Ziffern mit 65 am Anfang: dasselbe. |
-| `1482917365482` | 13 Ziffern mit anderem Anfang: Peek ordnet sie Aras nicht automatisch zu, doch Peek fragt das Aras-Tracking für beliebige 13 Ziffern ab. Wenn der Shop Aras Kargo nennt, wähle Aras Kargo selbst aus (siehe unten). |
+| `1482917365482` | 13 Ziffern mit anderem Anfang: Peek ordnet sie Aras nicht automatisch zu. Wenn der Shop Aras Kargo nennt, wähle Aras Kargo selbst aus (siehe unten). |
 | `604829173654` | Nur 12 Ziffern. Wählst du dafür Aras Kargo, meldet Peek, Aras Kargo „vergibt keine Nummern wie diese“. Prüfe, ob eine Ziffer fehlt. |
 
 Leerzeichen stören beim Einfügen in Peek nicht. Auch ein Link zum Aras-Tracking mit der Nummer (kargotakip.araskargo.com.tr/mainpage.aspx mit `code=` und der Nummer) funktioniert.

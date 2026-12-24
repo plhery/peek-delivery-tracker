@@ -3,7 +3,7 @@ title: Cainiao sekimas: numeriai, būsenos ir kontaktai
 description: Sekite Cainiao siuntą iš AliExpress: kurie numeriai priklauso Cainiao, ką reiškia kiekviena būsena, kur laukia neatsiimta siunta ir kam rašyti.
 slug: cainiao-siuntos-sekimas
 published: 2026-10-11
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Cainiao yra Alibaba logistikos grupė: ji siunčia į užsienį tokių platformų kaip AliExpress pardavėjų siuntas, o jos sekimo svetainė [global.cainiao.com](https://global.cainiao.com/) seka tik Cainiao ir AliExpress siuntas. Įveskite numerį ten arba aukščiau esančiame laukelyje. AliExpress svetainėje numeris yra skiltyje My Orders: raskite užsakymą ir spustelėkite Tracking.
@@ -81,7 +81,7 @@ Ispanijoje Ecoscooting DUK nurodo +34 912 15 93 69, nemokamą liniją +34 800 00
 
 AliExpress kartais pateikia jums paties pristatančio vežėjo numerį, pavyzdžiui, SDA numerį siuntai į Italiją, kol siuntą vis dar turi Cainiao. Kai kurioms iš šių formų Peek klausia Cainiao šalia to vežėjo. Jei jį žino abu, siunta lieka po AliExpress / Cainiao, o pristatančio vežėjo skenavimai prisijungia prie istorijos, kai tik jis praneša apie siuntą.
 
-Kol laikote siuntą atidarytą arba jos pristatymo dieną su įjungtais pranešimais, jis tikrina iki kas 30 minučių, net kai siunta išvykusi pristatymui (praėjus valandai po nepavykusio patikrinimo); kitu metu – kas valandą. Rankinis atnaujinimas laukia tiek pat. Jis pažymi kiekvieną skenavimą žemėlapyje ir gali pranešti apie kiekvieną skenavimą, tik svarbius etapus arba „Delivery only“. Kai pristatymą perima kitas vežėjas, Peek laikosi siuntą pristatančio vežėjo tempo. Po dviejų dienų be naujienų (12 valandų, kol siunta dar rodo „Label created“ arba „Received by carrier“) Peek tikrina kas valandą, o po septynių dienų be naujienų ties „Label created“ – kas 6 valandas. Kai siuntos pranešimai išjungti ir per pastarąją valandą niekas neatidarė Peek ar siuntos nuorodos, Peek ją tikrina kas 6 valandas, net kai siunta išvežta pristatyti. Jis rodo būseną, istoriją, skenavimo vietą kai Cainiao ją nurodo, numatomą pristatymą kaip dienų intervalą kai jis pateikiamas, pristatymo laiką ir vietinio vežėjo numerį kai Cainiao jį paskelbia. Jis negali susisiekti su Cainiao ar pateikti pretenzijos už jus.
+Kol laikote siuntą atidarytą arba jos pristatymo dieną su įjungtais pranešimais, jis tikrina iki kas 30 minučių, net kai siunta išvykusi pristatymui (praėjus valandai po nepavykusio patikrinimo); kitu metu – kas valandą. Jis pažymi kiekvieną skenavimą žemėlapyje ir gali pranešti apie kiekvieną skenavimą, tik svarbius etapus arba „Delivery only“. Kai pristatymą perima kitas vežėjas, Peek laikosi siuntą pristatančio vežėjo tempo. Po dviejų dienų be naujienų (12 valandų, kol siunta dar rodo „Label created“ arba „Received by carrier“) Peek tikrina kas valandą, o po septynių dienų be naujienų ties „Label created“ – kas 6 valandas. Kai siuntos pranešimai išjungti ir per pastarąją valandą niekas neatidarė Peek ar siuntos nuorodos, Peek ją tikrina kas 6 valandas, net kai siunta išvežta pristatyti. Jis rodo būseną, istoriją, skenavimo vietą kai Cainiao ją nurodo, numatomą pristatymą kaip dienų intervalą kai jis pateikiamas, pristatymo laiką ir vietinio vežėjo numerį kai Cainiao jį paskelbia. Jis negali susisiekti su Cainiao ar pateikti pretenzijos už jus.
 
 ## Klausimai apie Cainiao sekimą
 

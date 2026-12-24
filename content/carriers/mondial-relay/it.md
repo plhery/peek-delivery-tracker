@@ -3,7 +3,7 @@ title: Tracciamento Mondial Relay: stati, Vinted, InPost e ritiro
 description: Tracciamento Mondial Relay in Italia (Gruppo InPost): codice a 8 cifre e CAP, traduzione stati francesi, tempi Vinted (7–25 giorni), ritiro e +39 0238582894.
 slug: tracciamento-mondial-relay
 published: 2026-11-17
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Mondial Relay è il corriere francese del **Gruppo InPost** (punti *Points Relais*, *Locker* e consegna a domicilio) che incontri spesso in Italia sugli ordini [Vinted](guide:vinted-orders) provenienti da Francia, Belgio o Paesi Bassi. Per seguire il pacco inserisci il numero di spedizione a 8 cifre con il codice postale di destinazione su `mondialrelay.fr` (o `.be`/`.nl`) oppure incollalo qui sopra — sotto trovi la traduzione degli stati francesi, i tempi Vinted e i contatti InPost Italia.
@@ -67,7 +67,7 @@ Prima di recarti al punto di ritiro, aspetta sempre `Disponible…` o l'avviso d
 
 ## Tracciare un pacco Mondial Relay con Peek
 
-[Peek](/) riconosce all'istante il codice a barre a 26 cifre e mostra «Corriere rilevato». Con i numeri di 8, 10, 12 o 14 cifre non indica Mondial Relay da solo in Italia: altri corrieri usano le stesse lunghezze e Peek interroga Mondial Relay in fase di riconoscimento solo per i codici spagnoli `FV` (`FV` più 8 cifre), per i quali controlla contemporaneamente Mondial Relay (su `inpost.es`) e [TNT Italy](carrier:tnt-it). L'offerta automatica di Mondial Relay sui numeri sconosciuti a 8 cifre compare solo se ti trovi in Francia, Belgio, Lussemburgo, Spagna, Portogallo o Paesi Bassi: dall'Italia premi quindi «Cambia» e scegli Mondial Relay, oppure incolla un link di tracciamento da `mondialrelay.fr`, `.be`, `.nl` o `.com` (i link di `mondialrelay.it`, `.es`, `.pt` o `inpost.es` non vengono letti).
+[Peek](/) riconosce all'istante il codice a barre a 26 cifre e mostra «Corriere rilevato». Con i numeri di 8, 10, 12 o 14 cifre non indica Mondial Relay da solo in Italia: altri corrieri usano le stesse lunghezze e Peek interroga Mondial Relay in fase di riconoscimento solo per i codici spagnoli `FV` (`FV` più 8 cifre), per i quali controlla contemporaneamente Mondial Relay (su `inpost.es`) e altri corrieri, come [TNT Italy](carrier:tnt-it). L'offerta automatica di Mondial Relay sui numeri sconosciuti a 8 cifre compare solo se ti trovi in Francia, Belgio, Lussemburgo, Spagna, Portogallo o Paesi Bassi: dall'Italia premi quindi «Cambia» e scegli Mondial Relay, oppure incolla un link di tracciamento da `mondialrelay.fr`, `.be`, `.nl` o `.com` (i link di `mondialrelay.it`, `.es`, `.pt` o `inpost.es` non vengono letti).
 
 Un numero a 8 cifre richiede anche il «Codice postale di consegna»: inserisci prima il numero da solo e poi il CAP della destinazione (o del punto di ritiro); un CAP portoghese richiede tutte e sette le cifre (`1234-567`), mentre i codici francesi a 13, 15 o 17 cifre che terminano con un CAP francese a 5 cifre vengono separati automaticamente da Peek una volta scelto Mondial Relay. Con un CAP errato il pacco risulta non trovato. Il codice postale viene inviato a Mondial Relay e, quando serve, ai servizi di tracciamento, ma non appare mai nei link condivisi.
 

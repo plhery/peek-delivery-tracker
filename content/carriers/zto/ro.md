@@ -3,7 +3,7 @@ title: Urmărire ZTO Express: numere 中通快递, statusuri, 95311
 description: Urmărește un colet ZTO Express (中通快递) în China: awb-uri de 12 și 14 cifre, ce înseamnă 已签收 și 已代收, ZTO International 771, timpi și 95311.
 slug: zto-express-urmarire-colet
 published: 2026-12-04
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Urmărește un colet ZTO Express (中通快递, Zhongtong) din China continentală lipind numărul său de 12 cifre sau de 14 cifre (începând cu `7`) de scrisoare de transport (`运单号`) în câmpul de mai sus sau în [trackerul chinezesc ZTO](https://www.zto.com/check). Fondată la Shanghai pe 8 mai 2002 (38,52 miliarde de colete în 2025), ZTO transportă colete în interiorul Chinei, precum comenzi online spre o adresă din China sau spre depozitul unui expeditor intermediar, unde `已签收` ("Signed for") înseamnă că expeditorul intermediar l-a primit. Expedierile internaționale merg prin [ZTO International](carrier:zto-international) cu numere `771` pe ztoglobal.com, iar linia telefonică ZTO din China continentală este `95311`.
@@ -16,7 +16,7 @@ ZTO îl numește număr de scrisoare de transport (`运单号`). Peek cunoaște 
 | --- | --- |
 | `784920573280` | 12 cifre: o scrisoare de transport ZTO Express, dar [FedEx](carrier:fedex), [SF Express](carrier:sf-express) și alții folosesc tot 12 cifre. |
 | `73184920573649` | 14 cifre care încep cu 7: tot ZTO Express, format împărțit cu DPD, SEUR, BRT și alții. |
-| `77100000000000` | 771 și încă 11 cifre: formatul ZTO International. Peek întreabă mai întâi ZTO International. |
+| `77100000000000` | 771 și încă 11 cifre: formatul ZTO International. Peek întreabă și ZTO International. |
 
 Spațiile nu contează în Peek. Trackerul propriu ZTO acceptă până la 10 numere odată, separate prin virgulă sau spațiu.
 
@@ -80,7 +80,7 @@ Pentru liniile ZTO International, vezi pagina acesteia. Pentru comanda în sine,
 
 ## Urmărește un colet ZTO Express cu Peek
 
-Lipește numărul în [Peek](/): urmărește peste 5 500 de curieri. Un număr ZTO lipit singur nu este suficient ca Peek să întrebe mai întâi ZTO Express. Întreabă câțiva dintre ceilalți curieri care folosesc formatul (FedEx, DHL, BRT și Colis Privé pentru 12 cifre, niciodată ZTO; DPD, SEUR și BRT pentru 14 cifre; ZTO International mai întâi pentru un număr 771), apoi servicii de urmărire, afișând între timp "Checking tracking services…". Dacă acestea au coletul și numesc ZTO Express, Peek îl înregistrează acolo și întreabă ZTO la verificarea următoare. După serviciile de urmărire, pentru 14 cifre care încep cu 73 sau 79, Peek verifică trackerul propriu ZTO într-un browser și înregistrează coletul la ZTO Express dacă ZTO îl are. Dacă nu apare nimic, linia de sub număr spune "not found yet · Peek keeps checking". Pentru ca Peek să citească trackerul propriu ZTO de la început, atinge "Change" și alege ZTO Express sub "Fits this number", sau caută ZTO ori 中通快递 (中通 singur afișează și ZTO International). Pe un colet deja adăugat, folosește "Change carrier". Căutarea ZTO din Peek acceptă doar cele două formate de mai sus: pentru orice altul, indică faptul că ZTO Express "doesn’t issue numbers like this one".
+Lipește numărul în [Peek](/): urmărește peste 5 500 de curieri. Un număr ZTO lipit singur nu este suficient ca Peek să întrebe mai întâi ZTO Express. Întreabă câțiva dintre ceilalți curieri care folosesc formatul (de exemplu, DHL și GLS pentru 12 cifre, niciodată ZTO; DPD și BRT pentru 14 cifre, iar pentru un număr 771 și ZTO International), apoi servicii de urmărire, afișând între timp "Checking tracking services…". Dacă acestea au coletul și numesc ZTO Express, Peek îl înregistrează acolo și întreabă ZTO la verificarea următoare. După serviciile de urmărire, pentru 14 cifre care încep cu 73 sau 79, Peek verifică trackerul propriu ZTO într-un browser și înregistrează coletul la ZTO Express dacă ZTO îl are. Dacă nu apare nimic, linia de sub număr spune "not found yet · Peek keeps checking". Pentru ca Peek să citească trackerul propriu ZTO de la început, atinge "Change" și alege ZTO Express sub "Fits this number", sau caută ZTO ori 中通快递 (中通 singur afișează și ZTO International). Pe un colet deja adăugat, folosește "Change carrier". Căutarea ZTO din Peek acceptă doar cele două formate de mai sus: pentru orice altul, indică faptul că ZTO Express "doesn’t issue numbers like this one".
 
 Peek citește trackerul propriu ZTO și deschide un browser când ZTO cere o verificare. Pentru fiecare scanare arată etapa (tabelul de mai sus), orașul sediului ZTO care a făcut-o (numele chinezesc al sediului când Peek nu îl poate plasa) și ora exactă în fusul orar al dispozitivului tău (pe peektracker.com și în aplicațiile pentru iPhone și Android, o linie sub istoric numește acel fus). Nu afișează o dată estimată de livrare. Trackerul public ZTO poate omite cele mai timpurii scanări ale coletului, și la fel poate face Peek. Peek urmărește doar numărul ZTO: numărul unui expeditor intermediar este un alt colet de adăugat.
 

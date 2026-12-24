@@ -3,7 +3,7 @@ title: 波兰 DHL eCommerce 快递查询：11 位单号、状态与自提
 description: 查询波兰 DHL eCommerce（原 DHL Parcel Polska）包裹：11 位运单号格式、物流状态中文解读、DHL POP 自提点与快递柜。
 slug: dhl-ecommerce-bolan-kuaidi-chaxun
 published: 2026-11-24
-updated: 2026-12-22
+updated: 2026-12-25
 ---
 
 波兰 DHL eCommerce（前身为 DHL Parcel Polska）是 DHL 在波兰的国内电商包裹网络。你可以凭 11 位运单号在 Mój DHL 网站、Mój DHL 手机应用中查件，或直接粘贴到上方输入框。包裹寄出后，DHL 会通过邮件或短信通知你派送日期、地点及预计送达时段。
@@ -69,7 +69,7 @@ DHL 将运单号称为 *numer listu przewozowego*（运单编号）。波兰国�
 
 ## 用 Peek 查询和跟踪 DHL eCommerce 波兰包裹
 
-面对 11 位纯数字，[Peek](/) 会同时询问可能的快递公司（GLS France、GLS Germany、GLS Switzerland、瑞士邮政 PostLogistics 及 DHL eCommerce Poland；单号首位是 2 至 9 时还有 PPL；你在波兰时还有 GLS Poland），当只有 DHL 有记录时显示“DHL eCommerce Poland 有这个包裹的记录。”如果 GLS 网络也同时查到，请点击“更换”手动选择 DHL eCommerce Poland；手动选择后，11 至 34 位的其他字母数字单号同样可查。Allegro Delivery 的 `AD` 单号因由 Allegro 自行跟踪而不予受理；`JJD` 编号默认识别为德国 DHL（`JJD000090` 加 14 至 16 位数字识别为 DHL eCommerce 荷兰），除非手动指定波兰 DHL。可以粘贴 mojdhl.pl（`paczki=`）和 sprawdz.dhl.com.pl（`sn=`）查件链接；带 `tracking-id=` 的 dhl.com 链接会识别为德国 DHL，请直接输入纯单号。
+面对 11 位纯数字，[Peek](/) 会同时询问可能的快递公司（GLS France、GLS Germany、GLS Switzerland、瑞士邮政 PostLogistics 及 DHL eCommerce Poland；你在波兰时还有 GLS Poland），当只有 DHL 有记录时显示“DHL eCommerce Poland 有这个包裹的记录。”如果 GLS 网络也同时查到，请点击“更换”手动选择 DHL eCommerce Poland；手动选择后，11 至 34 位的其他字母数字单号同样可查。Allegro Delivery 的 `AD` 单号因由 Allegro 自行跟踪而不予受理；`JJD` 编号默认识别为德国 DHL（`JJD000090` 加 14 至 16 位数字识别为 DHL eCommerce 荷兰），除非手动指定波兰 DHL。可以粘贴 mojdhl.pl（`paczki=`）和 sprawdz.dhl.com.pl（`sn=`）查件链接；带 `tracking-id=` 的 dhl.com 链接会识别为德国 DHL，请直接输入纯单号。
 
 Peek 从 Mój DHL 读取当前状态，并从 sprawdz.dhl.com.pl 读取完整扫描历史（附地点及当地时间）。若历史暂不可读，Peek 仅展示当前状态，除已签收和已退回采用 DHL 时间外，其余记录标记为 Peek 获取时刻。无论哪种情况，Peek 均会补充预计送达日期（含 DHL 给出的时段）、寄件人（通常为网店）和签收时间。一个单号对应多件包裹时，无法这样跟踪。Peek 最多每小时检查一次（派送当天亦同），查询失败后等待 2 小时，手动刷新间隔相同（仅通过物流查询服务时，每小时一次，静默一天后每 3 小时一次）；“已生成面单”满七天无新动态则每 6 小时检查一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。
 

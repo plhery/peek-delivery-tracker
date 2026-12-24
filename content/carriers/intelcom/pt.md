@@ -21,7 +21,7 @@ A regra da Dragonfly é simples: o número começa por letras e termina em algar
 | `CRIN48291736405829` | `CRIN` e 14 dígitos, usado em algumas encomendas. |
 | `BKMZ482917364058` | Letras seguidas de dígitos: referência própria de uma loja, também aceite. |
 
-O número não funciona na página de seguimento? A Dragonfly aponta três causas: a loja ainda não comunicou a encomenda, o código não segue o padrão de letras seguidas de algarismos ou tem mais de três meses. Se continuar a falhar, fala com a loja. O Peek associa números `CRIN` com 13 dígitos em vez de 14 à [Colis Privé](carrier:colis-prive), não à Intelcom. Para outros formatos, consulta [a que transportadora pertence um código](guide:tracking-number-formats).
+O número não funciona na página de seguimento? A Dragonfly aponta três causas: a loja ainda não comunicou a encomenda, o código não segue o padrão de letras seguidas de algarismos ou tem mais de três meses. Se continuar a falhar, fala com a loja. Num `CRIN` com 13 dígitos em vez de 14, o Peek não reconhece nenhuma transportadora: conta bem os dígitos. Para outros formatos, consulta [a que transportadora pertence um código](guide:tracking-number-formats).
 
 As devoluções recebem um número de seguimento de devolução separado da Dragonfly. Mantém-no à mão, pois o motorista pode pedi-lo.
 
@@ -80,7 +80,7 @@ Os agentes acedem exatamente à mesma informação de seguimento que tu, por iss
 
 ## Seguir encomendas Intelcom / Dragonfly com o Peek
 
-O [Peek](/) identifica imediatamente números `INTLCM` como os acima e qualquer link de intelcom.ca ou dragonflyshipping.ca com `tracking-id=`, seja qual for o formato do número. Um código `CRIN` de 14 dígitos só é reconhecido se um serviço de seguimento apontar a Intelcom; caso contrário escolhe «Intelcom / Dragonfly» em «Alterar» ao adicionar ou «Alterar transportadora» numa encomenda já guardada. As referências próprias de lojas não são detetadas pelo número, mas ao escolheres Intelcom / Dragonfly o Peek envia-as tal como estão.
+O [Peek](/) identifica imediatamente números `INTLCM` como os acima e qualquer link de intelcom.ca ou dragonflyshipping.ca com `tracking-id=`, seja qual for o formato do número. Para um código `CRIN` de 14 dígitos, pergunta diretamente à Intelcom. As referências próprias de lojas não são detetadas pelo número: escolhe «Intelcom / Dragonfly» em «Alterar» ao adicionar ou «Alterar transportadora» numa encomenda já guardada, e o Peek envia-as tal como estão.
 
 O Peek lê diretamente o seguimento da Dragonfly e mostra os estados no texto inglês original, mesmo em encomendas do Quebeque. Cada etapa tem a hora exata; a Dragonfly não indica localização. O Peek mostra a entrega prevista (janela horária quando já está com o motorista e dia antes disso) e o nome do remetente em grandes lojas como Amazon, Walmart ou Canadian Tire. Quando a Dragonfly indica o destinatário, o Peek mostra-te também o nome, em «Destinatário»; quem recebe de ti a encomenda partilhada não o vê. Descarta nome do motorista, telefone e foto de entrega, e não mostra ponto de levantamento nem peso. Não pode alterar a entrega nem exibir a foto.
 

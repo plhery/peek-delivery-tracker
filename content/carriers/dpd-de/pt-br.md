@@ -76,7 +76,7 @@ O número 06021 8430 pertence à sede administrativa.
 
 ## Como rastrear uma encomenda DPD Alemanha com o Peek
 
-O [Peek](/) aceita o número DPD de 14 dígitos, com ou sem caractere verificador, e consulta as transportadoras prováveis. Você só vê "DPD Germany está com esta encomenda" quando a DPD localiza o pacote na Alemanha. Caso contrário, clique em "Trocar" e escolha DPD Germany — o mesmo vale para códigos de 14 dígitos iniciados por `10` ou `1550`, que o Peek associa por padrão à DPD França ou à DPD Reino Unido. Links de tracking.dpd.de e my.dpd.de também funcionam.
+O [Peek](/) aceita o número DPD de 14 dígitos, com ou sem caractere verificador, e consulta as transportadoras prováveis. Você só vê "DPD Germany está com esta encomenda" quando a DPD localiza o pacote na Alemanha. Caso contrário, clique em "Trocar" e escolha DPD Germany — o mesmo vale para códigos de 14 dígitos iniciados por `10`, sobre os quais o Peek não consulta a DPD Germany por conta própria. Links de tracking.dpd.de e my.dpd.de também funcionam.
 
 Um "Código postal de entrega" opcional (5 dígitos) é enviado à DPD e, quando necessário, a serviços de rastreamento. Sem ele, o Peek lê o aplicativo alemão da DPD: eventos com cidade, peso, dimensões, dia ou janela prevista e, enquanto aguarda retirada, nome e endereço do Pickup parcelshop ou estação. Com o código postal, o Peek lê o rastreamento verificado da DPD, mostrando o nome do remetente, mas sem dimensões nem endereço do ponto Pickup. Se a DPD recusar o código postal, resta apenas um resumo curto e o Peek avisa: "DPD Germany não aceitou o código postal …, então mostra menos detalhes."
 

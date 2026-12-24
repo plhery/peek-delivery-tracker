@@ -3,7 +3,7 @@ title: Tracciamento Royal Mail: numero, stati, dogana e Poste
 description: Traccia un pacco Royal Mail in Italia o Svizzera: formati GB, stati in inglese, consegna con Poste Italiane o Posta Svizzera, IVA e dazi doganali.
 slug: tracciamento-royal-mail
 published: 2026-11-17
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Royal Mail è l'operatore postale nazionale del Regno Unito e il suo servizio *Track your item* (su `royalmail.com`) mostra anche le spedizioni di Parcelforce Worldwide. Per seguire un pacco, inserisci il codice su `royalmail.com` oppure incollalo nel riquadro qui sopra. Il numero ti viene fornito dal mittente: cercalo nell'e-mail di conferma d'ordine, nella notifica di spedizione o nella ricevuta del negozio britannico.
@@ -103,7 +103,7 @@ In caso di assenza a un indirizzo britannico, il portalettere può lasciare un p
 
 Peek consulta il tracciamento di Royal Mail in un browser sul proprio server. Poiché Royal Mail limita fortemente le richieste automatiche, Peek controlla un pacco Royal Mail in autonomia circa una volta all'ora, sia nei giorni normali sia il giorno della consegna, anche quando è indicata una fascia oraria, e aggiornare manualmente non anticipa il controllo; dopo sette giorni senza novità su «Etichetta creata», controlla ogni 6 ore. Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Vedi lo stato attuale, ogni scansione sulla mappa con la relativa città (senza codici postali), il giorno previsto di consegna (con l'eventuale fascia oraria), l'ora di consegna e il Paese di destinazione. Gli orari britannici vengono convertiti con la nota «Orari nel tuo fuso orario: …». Le righe di consegna mostrano «Consegnato» senza l'indirizzo né la foto. Puoi impostare le notifiche su «Ogni scansione», «Passaggi importanti» o «Solo la consegna».
 
-Per le spedizioni in `…GB` dirette fuori dal Regno Unito, non appena Royal Mail indica il Paese di destinazione (o in base al Paese scelto su Peek), Peek interroga anche le poste nazionali di oltre 60 Paesi — tra cui [Poste Italiane](carrier:poste-italiane) e [Posta Svizzera](carrier:swiss-post) — e passa a «Consegna con …» appena pubblicano nuove scansioni. Anche Poste Italiane viene controllata da Peek circa una volta all'ora, mentre con Posta Svizzera Peek passa alla cadenza più ravvicinata (fino a ogni 10 minuti, o fino a ogni 2 minuti durante il recapito). Il pagamento degli oneri doganali, le deleghe e i reclami si gestiscono direttamente sui canali ufficiali di Royal Mail, Poste Italiane o Posta Svizzera.
+Per le spedizioni in `…GB` dirette fuori dal Regno Unito, non appena Royal Mail indica il Paese di destinazione (o in base al Paese scelto su Peek), Peek interroga anche le poste nazionali di oltre 60 Paesi — tra cui [Poste Italiane](carrier:poste-italiane) e [Posta Svizzera](carrier:swiss-post) — e passa a «Consegna con …» appena pubblicano nuove scansioni. Peek passa allora alla loro cadenza: fino a ogni 30 minuti con Poste Italiane (10 durante il recapito) e fino a ogni 10 minuti con Posta Svizzera (2 durante il recapito). Il pagamento degli oneri doganali, le deleghe e i reclami si gestiscono direttamente sui canali ufficiali di Royal Mail, Poste Italiane o Posta Svizzera.
 
 ## Domande frequenti sul tracciamento Royal Mail
 

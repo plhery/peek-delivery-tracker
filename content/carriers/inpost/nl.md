@@ -81,7 +81,7 @@ Zoals vermeld op 24 december 2026:
 
 ## Een InPost-pakket volgen met Peek
 
-[Peek](/) herkent `8YDR`-nummers direct. Bij 24-cijferige nummers, `JJD`-, `JD`- en Yodel-labelnummers vraagt het InPost of het ze kent (bij 24 cijfers ook Austrian Post, met eerst bpost wanneer ze beginnen met 3232 of 3299, en Ciblex pas als geen van hen het nummer kent). Andere vormen, inclusief 8 cijfers, worden niet als InPost gelezen, zelfs niet als je InPost handmatig kiest; dan worden alleen universele trackingdiensten geraadpleegd. Links van de trackingpagina van inpost.pl kunnen worden geplakt, en een link van inpost.co.uk alleen wanneer deze een `8YDR`-nummer bevat; links van inpost.it en inpost.pt worden niet gelezen, en het nummer alleen volstaat.
+[Peek](/) herkent `8YDR`-nummers direct. Bij 24-cijferige nummers, `JJD`-, `JD`- en Yodel-labelnummers vraagt het InPost of het ze kent (bij 24 cijfers ook Austrian Post, en bpost wanneer ze beginnen met 3232 of 3299). Andere vormen, inclusief 8 cijfers, worden niet als InPost gelezen, zelfs niet als je InPost handmatig kiest; dan worden alleen universele trackingdiensten geraadpleegd. Links van de trackingpagina van inpost.pl kunnen worden geplakt, en een link van inpost.co.uk alleen wanneer deze een `8YDR`-nummer bevat; links van inpost.it en inpost.pt worden niet gelezen, en het nummer alleen volstaat.
 
 In Spanje volgt Peek InPost onder het item [Mondial Relay](carrier:mondial-relay) (zoek "InPost Spain") en leest het `FV`-nummers (FV en 8 cijfers) op inpost.es. Druk voor een Spaans nummer van 8, 10 of 12 cijfers op "Change" en kies Mondial Relay; Peek zoekt dan op de Franse site van Mondial Relay, waarvan niet bevestigd is dat die pakketten van InPost Spain vindt.
 

@@ -21,7 +21,7 @@ La règle du transporteur est simple : des lettres d'abord, des chiffres ensuite
 | `CRIN48291736405829` | `CRIN` suivi de 14 chiffres, vu sur certains colis. |
 | `BKMZ482917364058` | Lettres puis chiffres : une référence du marchand, acceptée elle aussi. |
 
-Attention au `CRIN` suivi de 13 chiffres au lieu de 14 : Peek le cherche chez [Colis Privé](carrier:colis-prive), un livreur français, et jamais chez Intelcom. Compte bien les chiffres.
+Attention au `CRIN` suivi de 13 chiffres au lieu de 14 : Peek n'y reconnaît aucun transporteur. Compte bien les chiffres.
 
 Le numéro ne marche pas sur la page de suivi ? Dragonfly donne trois raisons : le marchand ne lui a pas encore signalé l'envoi, le numéro n'est pas fait de lettres suivies de chiffres, ou il date de plus de trois mois. Dans ce cas, écris au marchand. Pour reconnaître d'autres formats, vois [à quel transporteur appartient un numéro de suivi](guide:tracking-number-formats).
 
@@ -83,7 +83,7 @@ Les agents ont accès aux mêmes informations que toi : garde ton numéro de sui
 
 ## Suivre un colis Intelcom avec Peek
 
-[Peek](/) reconnaît Intelcom tout de suite pour un numéro `INTLCM` comme ceux du tableau, et pour tout lien intelcom.ca ou dragonflyshipping.ca qui contient `tracking-id=`, quel que soit le numéro dedans. Un numéro `CRIN` n'est rattaché à Intelcom que si un service de suivi le nomme ; sinon, choisis « Intelcom / Dragonfly » avec « Changer » en l'ajoutant, ou « Changer de transporteur » sur un colis déjà ajouté. Une référence de marchand n'est pas reconnue à partir du numéro, mais une fois Intelcom choisi, Peek l'envoie telle quelle.
+[Peek](/) reconnaît Intelcom tout de suite pour un numéro `INTLCM` comme ceux du tableau, et pour tout lien intelcom.ca ou dragonflyshipping.ca qui contient `tracking-id=`, quel que soit le numéro dedans. Pour un numéro `CRIN` à 14 chiffres, il interroge directement Intelcom. Une référence de marchand n'est pas reconnue à partir du numéro : choisis « Intelcom / Dragonfly » avec « Changer » en l'ajoutant, ou « Changer de transporteur » sur un colis déjà ajouté, et Peek l'envoie telle quelle.
 
 Peek lit directement le suivi de Dragonfly et affiche les statuts dans leur version anglaise, tels qu'écrits, même pour un colis du Québec : `Nous approchons!` y devient `On our way to you!`, et `Hourra! Votre colis a été livré!` devient `Hooray! Your package is here`. Chaque étape a son heure exacte, mais Dragonfly ne donne pas de lieu. Peek montre la livraison prévue (une plage horaire une fois le colis chez le livreur, un jour avant cela) et, pour les gros marchands comme Amazon, Walmart ou Canadian Tire, le nom de l'expéditeur. Quand Dragonfly donne le nom du destinataire, Peek te le montre, sous « Destinataire » ; une personne avec qui tu partages le colis ne le voit pas. Peek laisse de côté le nom du livreur, ton numéro de téléphone et la preuve de livraison, et n'affiche ni point de retrait ni poids. Il ne peut pas modifier la livraison ni montrer la photo.
 

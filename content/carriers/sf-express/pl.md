@@ -3,7 +3,7 @@ title: Śledzenie SF Express: numer listu, statusy, cło i dostawa
 description: Śledź paczkę SF Express z Chin do Polski: numer 12-cyfrowy lub z prefiksem SF, znaczenie angielskich statusów, odprawa celna w UE, czasy dostawy i kontakt.
 slug: sledzenie-sf-express
 published: 2026-11-18
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 SF Express (顺丰, w skrócie SF) to chińska grupa logistyczna założona w 1993 roku z siedzibą w Shenzhen, a jej oddział transgraniczny SF International obsługuje przesyłki międzynarodowe dla firm, sklepów internetowych i osób prywatnych. Każdy serwis regionalny SF ma własną wyszukiwarkę: `www.sf-express.com` dla Chin kontynentalnych, `htm.sf-express.com` dla Tajwanu oraz `www.sf-international.com` dla sieci międzynarodowej. Numer swojej paczki możesz też wkleić bezpośrednio w pole powyżej.
@@ -82,7 +82,7 @@ Strony SF przywołane w tym poradniku: na `www.sf-express.com` zakładki „Abou
 
 ## Śledzenie przesyłki SF Express w Peek
 
-[Peek](/) od razu rozpoznaje SF Express po numerze z prefiksem `SF` i poprawną cyfrą kontrolną, a także po linkach `sf-express.com` z `waybill-detail/`, linkach tajwańskich z `#search/bill-number/` oraz linkach SF International z numerem po `No=`. Zwykły 12-cyfrowy numer pasuje do wielu firm kurierskich — w Polsce Peek sprawdza przy nim automatycznie m.in. [BRT](carrier:brt) czy Colis Privé, ale nie może odpytać SF w tle podczas samego rozpoznawania. Jeśli masz 12-cyfrowy list SF, stuknij „Zmień” (albo później „Zmień przewoźnika” na karcie paczki) i wybierz SF Express na liście dopasowań.
+[Peek](/) od razu rozpoznaje SF Express po numerze z prefiksem `SF` i poprawną cyfrą kontrolną, a także po linkach `sf-express.com` z `waybill-detail/`, linkach tajwańskich z `#search/bill-number/` oraz linkach SF International z numerem po `No=`. Zwykły 12-cyfrowy numer pasuje do wielu firm kurierskich — w Polsce Peek pyta o niego np. [DHL](carrier:dhl), gdy zgadza się cyfra kontrolna, ale nie może odpytać SF w tle podczas samego rozpoznawania. Jeśli masz 12-cyfrowy list SF, stuknij „Zmień” (albo później „Zmień przewoźnika” na karcie paczki) i wybierz SF Express na liście dopasowań.
 
 Peek pobiera angielską historię z tajwańskiego serwisu SF: zachowuje oryginalne komunikaty skanów, tłumaczy wpisy o wydaniu paczki na etap „Dostarczona” i przekłada globalne znaczniki SF na statusy anulowania, przekierowania, „Zwrócona nadawcy”, zatrzymania lub zagubienia. Wszystkie chińskie godziny (`UTC+8`) przelicza na strefę czasową twojego telefonu lub komputera („Godziny w twojej strefie czasowej: …”). Peek pokazuje przewidywaną datę doręczenia, gdy SF ją podaje, ale nie dowód dostawy, i śledzi numer SF do końca bez przełączania na numer lokalnego partnera.
 

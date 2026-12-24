@@ -19,7 +19,7 @@ Enquanto a DSV integra a Schenker nos seus sistemas, mantém dois rastreadores: 
 | `DEKLM482917365` | 14 carateres: código de país europeu como DE, SE, DK ou PL, três letras e nove dígitos. Antigo número rodoviário da DB Schenker e o formato que o catálogo do Peek atribui à DSV. |
 | `KLM4829173` | Três letras e sete ou oito dígitos: outro antigo número rodoviário da DB Schenker. O Peek não identifica a DSV por esta forma. |
 | `094827361549283711` | 18 dígitos (20 com `00` à frente): o código de barras de um volume de um antigo envio rodoviário DB Schenker. |
-| Letras e dígitos | Número de envio, reserva ou *house bill* do myDSV. O Peek consulta o myDSV com quaisquer 5 a 40 letras e dígitos que incluam pelo menos um dígito. |
+| Letras e dígitos | Número de envio, reserva ou *house bill* do myDSV. Se escolheres a DSV, o Peek consulta o myDSV com 5 a 40 letras e dígitos, incluindo pelo menos um dígito. |
 | `mydsv.com/track-shipment?query=DEKLM482917365` | Ligação para o seguimento myDSV, tal como abre «Track DSV shipment» em dsv.com. |
 
 Uma referência de cliente ou encomenda, ou o conhecimento aéreo principal (*master air waybill*), encontra envios na pesquisa do myDSV, mas o Peek não os acompanha: usa o número de envio, reserva ou *house bill* da DSV. O Peek também não escolhe entre vários envios quando um número corresponde a mais do que um.
@@ -94,7 +94,7 @@ As páginas de ajuda da DSV não disponibilizam número de telefone para seguime
 
 Cola um número de 14 carateres como `DEKLM482917365` e o Peek consulta a DSV ao adicionares («A verificar serviços de seguimento…»), mostrando «DSV tem esta encomenda.» quando a DSV a reconhece. Se ainda não constar, a página da encomenda pergunta «Sabes quem entrega a encomenda?», com a DSV em primeiro lugar, enquanto o Peek continua a verificar; ao fim de uma semana, sugere confirmar o número com o remetente.
 
-O Peek não identifica a DSV por outros formatos. Cola-os na mesma: o Peek segue mais de 5500 transportadoras. Para escolher a DSV manualmente, prime «Alterar» e pesquisa DSV («Schenker» também a encontra: «Também conhecida como DB Schenker»). Numa encomenda já adicionada, usa «Alterar transportadora». Uma ligação mydsv.com (`?query=`) associa logo o envio à DSV, tal como uma ligação do seguimento Schenker em dsv.com com `refNumber=`.
+Com a maioria dos outros formatos, o Peek não consulta a DSV por si só. Cola-os na mesma: o Peek segue mais de 5500 transportadoras. Para escolher a DSV manualmente, prime «Alterar» e pesquisa DSV («Schenker» também a encontra: «Também conhecida como DB Schenker»). Numa encomenda já adicionada, usa «Alterar transportadora». Uma ligação mydsv.com (`?query=`) associa logo o envio à DSV, tal como uma ligação do seguimento Schenker em dsv.com com `refNumber=`.
 
 O Peek consulta primeiro o myDSV. Um antigo número rodoviário ou código de barras DB Schenker desconhecido do myDSV passa ao seguimento Schenker, que o Peek lê apenas para envios rodoviários: para envios aéreos ou marítimos presentes só lá, usa «Track Schenker shipment» em dsv.com.
 

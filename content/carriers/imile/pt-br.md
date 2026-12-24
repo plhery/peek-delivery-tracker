@@ -3,7 +3,7 @@ title: Rastreamento iMile: códigos, status, alfândega e contato
 description: Rastreie encomendas da iMile no Brasil: formatos de código IM e numéricos, significado dos status em inglês, Remessa Conforme e canais de atendimento.
 slug: rastreamento-imile
 published: 2026-11-24
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 A iMile é uma empresa de entregas para comércio eletrônico fundada em Dubai em 2017. Ela transporta encomendas internacionais, inclusive saídas da China, realiza o desembaraço aduaneiro e faz a entrega de última milha com equipe própria em diversos países. Você pode acompanhar seu pacote na página de rastreamento da iMile, em [imile.com/BR-pt/track](https://www.imile.com/BR-pt/track), ou colando o código na caixa acima. O número é informado pela loja nos detalhes de envio do pedido.
@@ -17,7 +17,7 @@ A iMile não publica um formato padrão único em seu site, mas os códigos usad
 | `IM06014829173640` | `IM`, `0601` e 10 dígitos: formato exclusivo da iMile. |
 | `IM48291736405812` | `IM` e 14 dígitos: também pertence à iMile. |
 | `6041526482917` | 13 dígitos começando com `6`, seguidos de seis dígitos em formato de data (mês, dia, ano): conhecimento de transporte próprio da iMile. |
-| `49482917364058` | 14 dígitos começando com `49`: visto em encomendas da iMile na Itália. Como [Jadlog](carrier:jadlog), DPD, BRT e Chronopost também usam 14 dígitos, só o formato não basta, mas o Peek consulta a iMile entre as primeiras. |
+| `49482917364058` | 14 dígitos começando com `49`: visto em encomendas da iMile na Itália. Como [Jadlog](carrier:jadlog), DPD, BRT e Chronopost também usam 14 dígitos, só o formato não basta, mas o Peek também consulta a iMile. |
 | `3482917364058` | 13 dígitos começando com `3`: frequente na iMile, mas a FAN Courier e outras transportadoras também começam números de 13 dígitos com `3`. Só o formato não basta: o Peek consulta a iMile junto com elas. |
 | `2482917364058` | Outros códigos de 13 dígitos: não seguem os padrões da iMile (podem pertencer a Yunda, Korea Post ou outras transportadoras). |
 | `LP61840295738142` | Código `LP` seguido de 14 dígitos: pertence à logística Cainiao (AliExpress), não diretamente à iMile. |
@@ -90,7 +90,7 @@ Para o pedido em si, o contato mais rápido continua sendo a loja ou o marketpla
 
 ## Rastrear uma encomenda iMile com o Peek
 
-O [Peek](/) identifica automaticamente códigos iniciados por `IM0601` como iMile ("Transportadora detectada"). Para outros códigos `IM` de 14 dígitos, números de 14 dígitos iniciados por `49` e códigos de 13 dígitos começando por `6` ou `3`, o formato é compartilhado com outras transportadoras — cole o número mesmo assim, pois o Peek acompanha mais de 5.500 transportadoras. Ao adicionar o código, o Peek consulta primeiro as transportadoras compatíveis (incluindo a iMile entre as primeiras para `49` e códigos de data iniciados por `6`) e exibe "iMile está com esta encomenda." assim que a iMile confirma o pacote. Se nenhuma responder ainda, toque em "Trocar" ao adicionar ou em "Trocar transportadora" na tela do pacote e escolha iMile. Links de `imile.com` contendo `/track?waybillNo=` também são reconhecidos na hora.
+O [Peek](/) identifica automaticamente códigos iniciados por `IM0601` como iMile ("Transportadora detectada"). Para outros códigos `IM` de 14 dígitos, números de 14 dígitos iniciados por `49` e códigos de 13 dígitos começando por `6` ou `3`, o formato é compartilhado com outras transportadoras — cole o número mesmo assim, pois o Peek acompanha mais de 5.500 transportadoras. Ao adicionar o código, o Peek consulta as transportadoras compatíveis (incluindo a iMile para `49` e códigos de data iniciados por `6`) e exibe "iMile está com esta encomenda." assim que a iMile confirma o pacote. Se nenhuma responder ainda, toque em "Trocar" ao adicionar ou em "Trocar transportadora" na tela do pacote e escolha iMile. Links de `imile.com` contendo `/track?waybillNo=` também são reconhecidos na hora.
 
 O Peek consulta o rastreamento da iMile em inglês e exibe o status traduzido ("Etiqueta criada", "Recebida pela transportadora", "Em trânsito", "Na alfândega", "Saiu para entrega", "Tentativa de entrega", "Pronta para retirada", "Entregue", "Devolvida ao remetente", "Precisa de atenção"), o histórico com a cidade ou centro de triagem no mapa e o país de destino, convertendo os horários locais para o fuso do seu dispositivo. Quando a Cainiao transporta o pacote da China até a iMile, o Peek reúne as etapas iniciais da Cainiao antes do histórico da iMile.
 

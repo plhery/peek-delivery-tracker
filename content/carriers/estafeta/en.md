@@ -3,7 +3,7 @@ title: Estafeta tracking: 10- & 22-char codes, 2 attempts & help
 description: Track an Estafeta parcel in Mexico: 10-digit tracking codes and 22-character guides, 2 delivery attempts, 10-day branch storage, 24-hour claims & support.
 slug: estafeta-tracking
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Estafeta (*La Fuerza Roja*) is one of Mexico's largest domestic and international logistics operators, founded on 8 August 1979 as the first company to offer door-to-door courier and parcel delivery in Mexico. Serving all of Mexico alongside international shipping to more than 220 countries and territories, Estafeta handles *Terrestre* (ground), *Día Siguiente* (next-day), *Garantía 12:30*, LTL/FTL freight, reverse logistics and retail service points across the country. You can track a shipment on [Estafeta's tracking page](https://www.estafeta.com/rastrear-envio?rastreo=true) or [cs.estafeta.com](https://cs.estafeta.com/), or paste your code into the box above.
@@ -63,7 +63,7 @@ Official channels published on [Estafeta Contact](https://www.estafeta.com/conta
 
 ## Track an Estafeta parcel with Peek
 
-[Peek](/) automatically recognises 22-character lettered Estafeta guides (`482917364058E704829173` and `4829173640580D48291736`, invented) with high confidence, and also recognises pasted `cs.estafeta.com` links carrying `wayBill=`. For a 10-digit tracking code (`4829173640`) or a 22-digit all-numeric guide (`4829173640582917364058`), Peek asks Estafeta first when you track from Mexico, and elsewhere only once the other likely carriers don't know the number; it shows "Estafeta has this parcel." when Estafeta confirms it. You can also tap "Change" while adding or "Change carrier" on the parcel screen to pick Estafeta yourself.
+[Peek](/) automatically recognises 22-character lettered Estafeta guides (`482917364058E704829173` and `4829173640580D48291736`, invented) with high confidence, and also recognises pasted `cs.estafeta.com` links carrying `wayBill=`. For a 10-digit tracking code (`4829173640`) or a 22-digit all-numeric guide (`4829173640582917364058`), Peek asks Estafeta when you track from Mexico, and elsewhere only about the 22 digits, once the other likely carriers don't know the number; it shows "Estafeta has this parcel." when Estafeta confirms it. You can also tap "Change" while adding or "Change carrier" on the parcel screen to pick Estafeta yourself.
 
 Peek reads Estafeta's tracker directly and shows the stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Needs attention", "Delivered") and the Spanish scan descriptions with their city or hub. Estafeta gives each scan's time without a zone: Peek dates it on its city's time zone and shows it on your device's clock. The service name stays out of every Peek app. When you entered a 10-digit code, Peek shows the full 22-character guide under "Estafeta tracks this as"; a guide with only its label shows Estafeta's registration notice until the first scan. Peek leaves out signatures, proof-of-delivery images, downloadable shipment reports and scheduled delivery dates.
 

@@ -76,7 +76,7 @@ PPL ne publie aucune ligne téléphonique dédiée aux destinataires. Sa page [A
 
 ## Suivre un colis PPL avec Peek
 
-[Peek](/) ne peut pas identifier un colis PPL à partir de 11 chiffres seuls : il interroge les transporteurs partageant ce format — dont PPL, GLS, PostLogistics, Coordinadora, Mainfreight et Paquetexpress — et affiche celui qui connaît l’envoi. Tu peux aussi choisir PPL via « Changer » (ou « Changer de transporteur » sur un colis déjà ajouté), ou coller un lien ppl.cz contenant `shipmentId=`, reconnu directement comme PPL. Un lien dhl.com avec un numéro PPL ne fonctionne pas.
+[Peek](/) ne peut pas identifier un colis PPL à partir de 11 chiffres seuls : il interroge les transporteurs partageant ce format — comme GLS et PostLogistics, et aussi PPL depuis la Tchéquie ou sur cette page — et affiche celui qui connaît l’envoi. Tu peux aussi choisir PPL via « Changer » (ou « Changer de transporteur » sur un colis déjà ajouté), ou coller un lien ppl.cz contenant `shipmentId=`, reconnu directement comme PPL. Un lien dhl.com avec un numéro PPL ne fonctionne pas.
 
 Peek conserve les statuts anglais de PPL, lit les horaires à l’heure de Prague et les affiche dans le fuseau horaire de ton appareil. Il indique la date de livraison prévue lorsqu’elle est publiée, le poids, l’heure de livraison et le nom et l’adresse du PPL shop ou de la PPL box où attend le colis. PPL ne fournit aucun lieu pour ses scans. Peek écarte le créneau horaire, l’expéditeur, la référence client, les détails de contre-remboursement et la preuve de livraison. Lorsque la réponse de PPL renvoie vers le suivi d’un partenaire étranger avec son numéro, Peek affiche ce partenaire comme livreur final. Les codes SmartPIN ne sont pas acceptés.
 

@@ -92,7 +92,7 @@ Asendia arbeitet für Shops, nicht für Käufer, deshalb kann meist der Shop etw
 
 ## Asendia mit Peek verfolgen
 
-[Peek](/) erkennt Nummern mit `ASE`, `AS…US` und `AHOY` sofort als Asendia. Du kannst auch einen Link von track.asendia.com oder von A1 Tracking einfügen. Eine internationale Postnummer geht an die Post, die sie vergeben hat. Hast du eine Partner- oder Händlerreferenz, die keinem Paketdienst zugeordnet wird, wähl Asendia mit „Ändern“: A1 kennt manche davon.
+[Peek](/) erkennt `ASE` mit 8 Ziffern, `AS…US` und `AHOY` sofort als Asendia. Du kannst auch einen Link von track.asendia.com oder von A1 Tracking einfügen. Eine internationale Postnummer geht an die Post, die sie vergeben hat. Hast du eine Partner- oder Händlerreferenz, die keinem Paketdienst zugeordnet wird, wähl Asendia mit „Ändern“: A1 kennt manche davon.
 
 Peek fragt zuerst den A1-Tracker von Asendia USA. Antwortet A1 nicht, öffnet es in einem Browser track.asendia.com, die Seite von Asendias europäischen Gesellschaften. Die Scans zeigt sie nur mit der Postleitzahl der Lieferadresse, die du beim Hinzufügen des Pakets angeben kannst. Ohne sie liest Peek dort den aktuellen Status, und der Verlauf kommt, wenn überhaupt, von universellen Tracking-Diensten.
 

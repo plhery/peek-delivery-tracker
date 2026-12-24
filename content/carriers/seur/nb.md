@@ -3,7 +3,7 @@ title: SEUR sporing: numre, statuser og Pickup-steder
 description: Spor en SEUR-pakke i Spania: hvordan nummeret ser ut, hva SEURs spanske statuser betyr, Pickup-steder, mislykkede leveringer og kontakt med SEUR.
 slug: seur-sporing
 published: 2026-11-29
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 SEUR er en spansk pakke- og ekspresstransportør som er en del av Geopost-gruppen, som også driver DPD. Spor uten konto på SEURs sporingsside miSEUR på seur.com, med en SEUR-sporingslenke eller ved å lime inn nummeret i feltet ovenfor.
@@ -74,7 +74,7 @@ For SEURs kundeservice går du til støtteområdet i miSEUR på seur.com.
 
 ## Spore SEUR-pakker med Peek
 
-[Peek](/) spør SEUR direkte om 21-sifrede numre. For 14 sifre spør den de sannsynlige transportørene samtidig, med SEUR først for lesere i Spania. Du ser «Checking tracking services…» og deretter «SEUR has this parcel.» når bare SEUR kjenner den; ellers trykker du «Change» og velger SEUR. Gjør det samme for et 7-sifret nummer: SEUR gjenbruker dem, så Peek spør ikke SEUR om et slikt på egen hånd. En miSEUR- eller live-sporingslenke med `tracking=` fungerer også, og det trengs ikke postnummer. Et 21-sifret nummer med `000` som 13. til 15. siffer og et siste siffer som også fungerer som Australia Posts kontrollsiffer, tas for [Australia Post](carrier:australia-post) sitt: velg SEUR med «Change».
+[Peek](/) spør SEUR direkte om 21-sifrede numre. For 14 sifre spør den de sannsynlige transportørene samtidig, også SEUR for lesere i Spania og Portugal. Du ser «Checking tracking services…» og deretter «SEUR has this parcel.» når bare SEUR kjenner den; ellers trykker du «Change» og velger SEUR. Gjør det samme for et 7-sifret nummer: SEUR gjenbruker dem, så Peek spør ikke SEUR om et slikt på egen hånd. En miSEUR- eller live-sporingslenke med `tracking=` fungerer også, og det trengs ikke postnummer. Et 21-sifret nummer med `000` som 13. til 15. siffer og et siste siffer som også fungerer som Australia Posts kontrollsiffer, tas for [Australia Post](carrier:australia-post) sitt: velg SEUR med «Change».
 
 Peek viser status, historikk og vekt. SEUR oppgir ikke sted for skanningene sine, så ingenting vises på kartet. SEURs skanningstidspunkter har ingen pålitelig tidssone, så Peek leser dem på Madrid-tid og lister opp SEURs egen historikk. Sendinger med flere pakker følges bare gjennom andre sporingstjenester. Du kan få varsel når statusen endrer seg.
 

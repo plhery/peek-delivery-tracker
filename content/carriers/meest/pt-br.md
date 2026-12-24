@@ -3,7 +3,7 @@ title: Rastreamento Meest: códigos, status e contatos
 description: Rastreie uma encomenda Meest para a Ucrânia, dos EUA ou Canadá, ou da China para a Europa: formato do código, significado dos status e contatos.
 slug: rastreamento-meest
 published: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-25
 ---
 
 A Meest é um grupo de transportadoras de encomendas com raízes ucranianas, com escritórios nos EUA, no Canadá, no Reino Unido e na Polônia, além da Meest International, que transporta pedidos de lojas virtuais entre países. Rastreie no rastreador do grupo, t.meest-group.com, na página de rastreamento do site meest.com do seu país ou no campo acima. O código está na confirmação do envio, na etiqueta ou no e-mail de envio da loja.
@@ -73,7 +73,7 @@ A caixa de rastreamento redige algumas etapas de modo diferente desta tabela: on
 
 ## Acompanhe uma encomenda Meest com o Peek
 
-O [Peek](/) reconhece o código de consolidação da Meest (`CV4829173CA64058G`) e o formato `ANS…UA` (`ANS4829173640582UA`) e consulta apenas a Meest, o que resolve a questão. Para IHB e 10 dígitos, consulta Meest e HR Parcel e escolhe a que reconhecer o código. Números postais, incluindo códigos CV, e referências do remetente só vão para a Meest se você escolher "Meest" em "Trocar" ou colar um link da Meest. Digitado sozinho, um número postal vai para o correio emissor, muitas vezes junto com a Chronopost (CV…PL para Poczta Polska, CV…CA para Canada Post), ou para o correio de destino (Ukrposhta na Ucrânia); um código CV…US vai apenas para Chronopost e serviços de rastreamento. O Peek lê links de t.meest-group.com, dos sites nacionais meest.com (`parcel_number=`) e de tracking-iframe.meest.com, mas não do rastreador da Meest Post em meestpost.com, para onde a busca de pl.meest.com direciona.
+O [Peek](/) reconhece o código de consolidação da Meest (`CV4829173CA64058G`) e o formato `ANS…UA` (`ANS4829173640582UA`) e consulta apenas a Meest, o que resolve a questão. Para IHB e 10 dígitos, consulta Meest e HR Parcel e escolhe a que reconhecer o código. Para um código CV…US, consulta também a Meest. Outros números postais e referências do remetente só vão para a Meest se você escolher "Meest" em "Trocar" ou colar um link da Meest. Digitado sozinho, um número postal vai para o correio emissor (CV…PL para Poczta Polska, CV…CA para Canada Post), ou para o correio de destino (Ukrposhta na Ucrânia). O Peek lê links de t.meest-group.com, dos sites nacionais meest.com (`parcel_number=`) e de tracking-iframe.meest.com, mas não do rastreador da Meest Post em meestpost.com, para onde a busca de pl.meest.com direciona.
 
 A Meest não informa fuso horário nas leituras: o Peek as lê no fuso do local de cada leitura e mostra o histórico próprio da Meest. O Peek preserva o status, o país de destino e, quando um parceiro entrega no exterior, essa transportadora e o código dela: a página exibe "Entrega por BOX NOW", por exemplo (ou "Anunciada a BOX NOW, ainda não recebida" enquanto essa transportadora tiver apenas o aviso da encomenda, sem leitura própria), passando a acompanhar essa transportadora quando o Peek a rastreia diretamente.
 

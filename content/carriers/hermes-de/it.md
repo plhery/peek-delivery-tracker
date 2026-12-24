@@ -19,7 +19,7 @@ Il servizio pubblico Hermes Germany chiede un numero di 14-20 lettere o cifre:
 | Formato (inventato) | Che cos'è | Riconoscimento in Peek |
 | --- | --- | --- |
 | `H1048291057364928` | `H` seguita da 16–19 cifre: esclusivo di Hermes Germany. | Riconosciuto subito come Hermes Germany. |
-| `74829105736493` | 14 cifre con controllo Hermes: condiviso con [DPD](carrier:dpd-de), [BRT](carrier:brt), [Chronopost](carrier:chronopost) e altri. Con prefisso `022` (`02248291057367`), Hermes viene interrogato per primo. | Hermes viene interrogato tra i corrieri probabili; un codice a 15 cifre con zero iniziale extra (`002248291057367`) viene verificato allo stesso modo. |
+| `74829105736493` | 14 cifre con controllo Hermes: condiviso con [DPD](carrier:dpd-de), [BRT](carrier:brt), [Chronopost](carrier:chronopost) e altri. Con prefisso `022` (`02248291057367`), Hermes prevale se lo conoscono più corrieri. | Hermes viene interrogato tra i corrieri probabili; un codice a 15 cifre con zero iniziale extra (`002248291057367`) viene verificato allo stesso modo. |
 | `H482910573649283` | `H` seguita da 15 cifre: Hermes Germany oppure [Evri](carrier:evri) dal Regno Unito. | Peek interroga Hermes Germany (ed Evri se la cifra finale supera il controllo Evri). |
 
 Il servizio bagagli *Hermes Gepäckversand* (Deutsche Bahn) e i riferimenti a 14 cifre fuori controllo codice a barre si cercano tramite numero d'ordine: premi "Cambia" (o "Cambia corriere" nella scheda) e scegli **Hermes Germany**.

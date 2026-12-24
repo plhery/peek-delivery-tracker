@@ -3,7 +3,7 @@ title: Śledzenie Planzer: znaczenie statusów i kontakt
 description: Śledź paczkę Planzer w Szwajcarii i Liechtensteinie: gdzie znaleźć numer, dlaczego Shipped oznacza doręczoną paczkę, punkty Parcel shop i kontakt.
 slug: sledzenie-planzer
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Planzer Paket (na angielskich stronach Planzer Parcel) to usługa paczkowa szwajcarskiej grupy Planzer, doręczająca przesyłki do 30 kg w Szwajcarii i Liechtensteinie. Numer śledzenia znajdziesz w e-mailu lub SMS-ie zatytułowanym „A delivery is on its way to you” od sklepu albo Planzer. Zawarty w nim link otwiera portal odbiorcy Planzer; możesz też wkleić numer w pole powyżej.
@@ -23,7 +23,7 @@ Planzer nie publikuje oficjalnego schematu numeracji. Peek rozpoznaje takie wzor
 | `448291736405829173` | [Quickpac](carrier:quickpac), część Planzer Paket: 18 cyfr zaczynających się od `44`. |
 | `99.60.482917.36405829` | [Swiss Post](carrier:swiss-post): 18 cyfr, dłuższy niż kropkowany zapis Planzer. |
 
-Skopiuj numer zamiast wpisywać go ręcznie: jedna cyfra za dużo sprawia, że Peek pyta innego przewoźnika, np. [SEUR](carrier:seur), zamiast Planzer ([dlaczego długości się nakładają](guide:tracking-number-formats)).
+Skopiuj numer zamiast wpisywać go ręcznie: jedna cyfra za dużo sprawia, że Peek pyta innych przewoźników, np. [DPD Polska](carrier:dpd-pl), zamiast Planzer ([dlaczego długości się nakładają](guide:tracking-number-formats)).
 
 ## Statusy śledzenia Planzer wyjaśnione
 

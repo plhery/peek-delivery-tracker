@@ -3,7 +3,7 @@ title: iMile seuranta: numerot, tilat ja kuka toimittaa
 description: Seuraa iMile-pakettia: miltä iMile-numerot näyttävät, mitä englanninkieliset skannaukset tarkoittavat, kuka toimittaa maassasi ja miten tavoitat iMilen.
 slug: imile-paketin-seuranta
 published: 2026-11-29
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 iMile on Dubaissa vuonna 2017 perustettu verkkokaupan kuljetusyhtiö. Se kuljettaa paketteja rajojen yli, myös Kiinasta, hoitaa tullauksen ja toimittaa viimeisen osuuden omilla kuriireillaan joissakin maissa. Seuraa numeroa iMilen omalla sivulla [imile.com/track](https://www.imile.com/en/track) tai yllä olevassa kentässä. Numero tulee kaupalta tilauksesi lähetystiedoista.
@@ -17,7 +17,7 @@ iMile ei julkaise esimerkkikoodia. iMilen paketeissa esiintyvät muodot keksityi
 | `IM06010000000000` | IM, 0601 ja kymmenen numeroa: iMile. |
 | `IM00000000000000` | IM ja 14 numeroa: myös iMile. |
 | `6010125000000` | 13 numeroa, jotka alkavat numerolla 6, seuraavat kuusi päivämäärän muodossa (kuukausi, päivä, vuosi): iMilen oma rahtikirjanumero. |
-| `49000000000000` | 14 numeroa alkaen 49: nähty iMilen paketeissa Italiassa. Myös DPD, BRT ja Chronopost käyttävät 14 numeroa, joten pelkkä muoto ei riitä, mutta Peek kysyy iMileltä ensimmäisten joukossa. |
+| `49000000000000` | 14 numeroa alkaen 49: nähty iMilen paketeissa Italiassa. Myös DPD, BRT ja Chronopost käyttävät 14 numeroa, joten pelkkä muoto ei riitä, mutta Peek kysyy myös iMileltä. |
 | `3000000000000` | 13 numeroa alkaen 3: usein iMilen, mutta myös FAN Courier ja muut kuljetusyhtiöt aloittavat 13-numeroisia koodeja numerolla 3. Pelkkä muoto ei riitä: Peek kysyy iMileltä niiden ohella. |
 | `2000000000000` | Muut 13-numeroiset numerot: eivät ole iMilen muotoja. Delhivery, Yunda ja Korea Post käyttävät 13 numeroa. |
 | `LP00000000000000` | Ei iMile vaan [Cainiao](carrier:cainiao), AliExpressin logistiikkaviite. |
@@ -98,7 +98,7 @@ Itse tilauksessa kauppa on nopeampi. Se varasi iMilen ja voi avata tapauksen sen
 
 ## iMile-paketin seuranta Peekillä
 
-[Peek](/) tunnistaa `IM0601…`-numerot heti iMileksi. Muille 14-numeroisille IM-numeroille, 49:llä alkaville 14-numeroisille numeroille ja 6:lla tai 3:lla alkaville 13-numeroisille numeroille, joita myös muut kuljetusyhtiöt käyttävät, pelkkä muoto ei riitä: liitä se silti, Peek seuraa yli 5 500 kuljetusyhtiötä. Kun lisäät sellaisen, Peek kysyy niiltä kuljetusyhtiöiltä, joiden numerot näyttävät tältä — iMileltä ensimmäisten joukossa 49:llä alkaville numeroille ja 6:lla alkaville päivämäärämuotoisille numeroille — ja näyttää "iMile has this parcel.", kun iMile tuntee sen. Jos mikään ei vielä vastaa tai väärä yhtiö ilmestyy, valitse iMile painikkeella "Change". Linkit imile.comin seurantasivulta (`/track?waybillNo=`) luetaan iMileksi.
+[Peek](/) tunnistaa `IM0601…`-numerot heti iMileksi. Muille 14-numeroisille IM-numeroille, 49:llä alkaville 14-numeroisille numeroille ja 6:lla tai 3:lla alkaville 13-numeroisille numeroille, joita myös muut kuljetusyhtiöt käyttävät, pelkkä muoto ei riitä: liitä se silti, Peek seuraa yli 5 500 kuljetusyhtiötä. Kun lisäät sellaisen, Peek kysyy niiltä kuljetusyhtiöiltä, joiden numerot näyttävät tältä — myös iMileltä 49:llä alkavista ja 6:lla alkavista päivämäärämuotoisista numeroista — ja näyttää "iMile has this parcel.", kun iMile tuntee sen. Jos mikään ei vielä vastaa tai väärä yhtiö ilmestyy, valitse iMile painikkeella "Change". Linkit imile.comin seurantasivulta (`/track?waybillNo=`) luetaan iMileksi.
 
 Peek lukee iMilen seurantaa englanniksi. Se näyttää tilan, historian jokaisen skannauksen keskuksineen tai paikkakuntineen kartalla sekä kohdemaan, jossa skannausajat luetaan kyseisen maan kellon mukaan ja näytetään laitteesi aikavyöhykkeessä. Paketille, jonka Cainiao kuljettaa ulos Kiinasta iMilen puolesta, Peek lisää Cainiaon aiemmat skannaukset (nouto, lajittelu, vienti, lento, tuonti) iMilen historian alkuun.
 

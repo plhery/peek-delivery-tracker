@@ -81,7 +81,7 @@ Tilanne 24. joulukuuta 2026:
 
 ## InPost-paketin seuranta Peekillä
 
-[Peek](/) tunnistaa `8YDR`-numerot heti. 24-numeroisille, `JJD`-, `JD`- ja Yodel-tarranumeroille se kysyy InPostilta, tunteeko se ne (24 numerolle myös Austrian Postilta, ja bpostilta ensin, kun ne alkavat numeroilla 3232 tai 3299; Ciblexiltä vasta, kun mikään niistä ei tunne numeroa). Muita muotoja, 8 numeroa mukaan lukien, ei lueta InPostiksi vaikka valitsisit InPostin käsin; silloin kysytään vain yleisiltä seurantapalveluilta. Linkkejä inpost.pl:n seurantasivulta voi liittää, ja inpost.co.uk-linkin vain silloin kun se sisältää `8YDR`-numeron; linkkejä sivuilta inpost.it ja inpost.pt ei lueta, ja pelkkä numero riittää.
+[Peek](/) tunnistaa `8YDR`-numerot heti. 24-numeroisille, `JJD`-, `JD`- ja Yodel-tarranumeroille se kysyy InPostilta, tunteeko se ne (24 numerolle myös Austrian Postilta, ja bpostilta, kun ne alkavat numeroilla 3232 tai 3299). Muita muotoja, 8 numeroa mukaan lukien, ei lueta InPostiksi vaikka valitsisit InPostin käsin; silloin kysytään vain yleisiltä seurantapalveluilta. Linkkejä inpost.pl:n seurantasivulta voi liittää, ja inpost.co.uk-linkin vain silloin kun se sisältää `8YDR`-numeron; linkkejä sivuilta inpost.it ja inpost.pt ei lueta, ja pelkkä numero riittää.
 
 Espanjassa Peek seuraa InPostia merkinnän [Mondial Relay](carrier:mondial-relay) alla (hae "InPost Spain") ja lukee `FV`-numerot (FV ja 8 numeroa) sivulta inpost.es. 8-, 10- tai 12-numeroiselle espanjalaiselle numerolle paina "Change" ja valitse Mondial Relay; Peek hakee silloin Mondial Relayn ranskalaiselta sivulta, jonka ei ole vahvistettu löytävän InPost Spainin paketteja.
 

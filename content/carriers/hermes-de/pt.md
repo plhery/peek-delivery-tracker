@@ -19,7 +19,7 @@ O seguimento público da Hermes Germany pede um código de 14 a 20 letras ou alg
 | Formato (inventado) | O que identifica | Reconhecimento no Peek |
 | --- | --- | --- |
 | `H1048291057364928` | `H` seguido de 16 a 19 algarismos: exclusivo da Hermes Germany. | Reconhecido de imediato como Hermes Germany. |
-| `74829105736493` | 14 algarismos com controlo Hermes: partilhado com [DPD](carrier:dpd-de), [BRT](carrier:brt), [Chronopost](carrier:chronopost) e outras redes. Começando por `022` (`02248291057367`), a Hermes é testada primeiro. | A Hermes é consultada entre as transportadoras prováveis; um código de 15 algarismos com zero extra à esquerda (`002248291057367`) é validado da mesma forma. |
+| `74829105736493` | 14 algarismos com controlo Hermes: partilhado com [DPD](carrier:dpd-de), [BRT](carrier:brt), [Chronopost](carrier:chronopost) e outras redes. Começando por `022` (`02248291057367`), a Hermes prevalece se várias transportadoras conhecerem o número. | A Hermes é consultada entre as transportadoras prováveis; um código de 15 algarismos com zero extra à esquerda (`002248291057367`) é validado da mesma forma. |
 | `H482910573649283` | `H` seguido de 15 algarismos: Hermes Germany ou [Evri](carrier:evri) (Reino Unido). | O Peek consulta a Hermes Germany (e a Evri se o último algarismo validar o controlo Evri). |
 
 O serviço de bagagem *Hermes Gepäckversand* (Deutsche Bahn) e referências de 14 algarismos fora do controlo do código de barras pesquisam-se pelo número de encomenda: carrega em "Alterar" (ou "Alterar transportadora") e escolhe **Hermes Germany**.

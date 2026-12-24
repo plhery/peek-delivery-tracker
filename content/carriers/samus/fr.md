@@ -3,7 +3,7 @@ title: Suivi SAMUS : numéros, statuts et retrait à Vilnius
 description: Suivez une lettre ou un colis SAMUS en Lituanie : où trouver le numéro, signification des statuts lituaniens, point de retrait à Vilnius et contact.
 slug: suivi-samus
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-25
 ---
 
 SAMUS (UAB „SAMUS“) est un service lituanien de messagerie pour lettres et colis, actif depuis 2011. Il livre pour les entreprises sous contrat : lettres recommandées et express, courriers remis en main propre contre signature, et colis express en Lituanie et à l’étranger. Vous pouvez suivre un envoi sur [samus.lt, sous « Parcel tracking »](https://www.samus.lt/en/parcel-tracking/), ou coller le numéro dans le champ ci-dessus.
@@ -93,7 +93,7 @@ Indiquez le numéro du colis lorsque vous écrivez. Pour la commande elle-même,
 
 ## Suivre un colis SAMUS avec Peek
 
-[Peek](/) ne peut pas reconnaître un envoi SAMUS à son seul numéro. Un numéro au format SAMUS — deux lettres, neuf chiffres et LT — est un numéro postal pour Peek. Pendant l’ajout (« Vérification des services de suivi… »), Peek interroge Lietuvos paštas et Chronopost, qui connaissent ce format, puis des services de suivi. Si l’un d’eux trouve l’envoi, la liste des transporteurs l’indique ; si un service nomme SAMUS avec des scans montrant l’envoi en mouvement, Peek sélectionne SAMUS. Si aucun ne le trouve encore, la liste affiche « Pas encore trouvé par les services de suivi. Peek continuera de vérifier après l’ajout. ».
+[Peek](/) ne peut pas reconnaître un envoi SAMUS à son seul numéro. Un numéro au format SAMUS — deux lettres, neuf chiffres et LT — est un numéro postal pour Peek. Pendant l’ajout (« Vérification des services de suivi… »), Peek interroge Lietuvos paštas, qui connaît ce format, puis des services de suivi. Si l’un d’eux trouve l’envoi, la liste des transporteurs l’indique ; si un service nomme SAMUS avec des scans montrant l’envoi en mouvement, Peek sélectionne SAMUS. Si aucun ne le trouve encore, la liste affiche « Pas encore trouvé par les services de suivi. Peek continuera de vérifier après l’ajout. ».
 
 Pour suivre l’envoi sous SAMUS, appuyez sur « Changer » et saisissez « SAMUS » dans « Rechercher un transporteur ». « UAB SAMUS » le trouve également. Il n’apparaît pas sous « Correspond à ce numéro ». Sur un envoi déjà ajouté, utilisez « Changer de transporteur ».
 

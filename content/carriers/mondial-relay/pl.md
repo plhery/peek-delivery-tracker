@@ -3,7 +3,7 @@ title: Śledzenie Mondial Relay: statusy, InPost, Vinted i odbiór
 description: Śledź paczkę Mondial Relay w Polsce: 8-cyfrowy numer nadania, znaczenie francuskich statusów po polsku, powiązanie z Grupą InPost, odbiór w punkcie i kontakt.
 slug: sledzenie-mondial-relay
 published: 2026-11-17
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Mondial Relay to francuski przewoźnik paczkowy należący od 2021 roku do wywodzącej się z Polski **Grupy InPost**, specjalizujący się w dostawach do punktów odbioru (*Points Relais* w lokalnych sklepach), automatów paczkowych (*Lockers*) oraz pod adres domowy. Aby sprawdzić status przesyłki, wpisz 8-cyfrowy numer nadania wraz z kodem pocztowym odbiorcy na stronie `mondialrelay.fr` (lub `.be` / `.nl`) bądź w aplikacji Mondial Relay — albo wklej sam numer w polu powyżej.
@@ -67,7 +67,7 @@ Przy dostawie do punktu lub automatu poczekaj na status `Disponible…` (albo po
 
 ## Śledzenie przesyłki Mondial Relay w Peek
 
-[Peek](/) natychmiast rozpoznaje 26-cyfrowy kod kreskowy z etykiety i wyświetla „Wykryty przewoźnik”. Przy numerach o długości 8, 10, 12 lub 14 cyfr nie wskaże w Polsce Mondial Relay samoczynnie: te długości dzielą również inni przewoźnicy, a podczas automatycznego rozpoznawania Peek odpytuje Mondial Relay wyłącznie dla hiszpańskich numerów `FV` (`FV` plus 8 cyfr), sprawdzając wtedy jednocześnie Mondial Relay (na stronie `inpost.es`) oraz TNT Italy. Automatyczną podpowiedź Mondial Relay dla nieznanego 8-cyfrowego numeru Peek wyświetla tylko użytkownikom we Francji, Belgii, Luksemburgu, Hiszpanii, Portugalii i Holandii — w Polsce kliknij więc „Zmień” i wybierz Mondial Relay z listy albo wklej link śledzenia z domeny `mondialrelay.fr`, `.be`, `.nl` lub `.com` (linki z `.es`, `.pt` oraz `inpost.es` nie są odczytywane).
+[Peek](/) natychmiast rozpoznaje 26-cyfrowy kod kreskowy z etykiety i wyświetla „Wykryty przewoźnik”. Przy numerach o długości 8, 10, 12 lub 14 cyfr nie wskaże w Polsce Mondial Relay samoczynnie: te długości dzielą również inni przewoźnicy, a podczas automatycznego rozpoznawania Peek odpytuje Mondial Relay wyłącznie dla hiszpańskich numerów `FV` (`FV` plus 8 cyfr), sprawdzając wtedy jednocześnie Mondial Relay (na stronie `inpost.es`) oraz innych przewoźników, np. TNT Italy. Automatyczną podpowiedź Mondial Relay dla nieznanego 8-cyfrowego numeru Peek wyświetla tylko użytkownikom we Francji, Belgii, Luksemburgu, Hiszpanii, Portugalii i Holandii — w Polsce kliknij więc „Zmień” i wybierz Mondial Relay z listy albo wklej link śledzenia z domeny `mondialrelay.fr`, `.be`, `.nl` lub `.com` (linki z `.es`, `.pt` oraz `inpost.es` nie są odczytywane).
 
 Standardowy 8-cyfrowy numer wymaga też pola „Kod pocztowy odbiorcy”: wpisz najpierw sam numer, a następnie kod pocztowy miejsca doręczenia lub wybranego punktu odbioru; portugalski kod pocztowy wymaga wszystkich siedmiu cyfr (`1234-567`), natomiast 13-, 15- i 17-cyfrowe numery z francuskich etykiet zakończone 5-cyfrowym kodem pocztowym Francji Peek rozdziela sam po wybraniu Mondial Relay. Z błędnym kodem pocztowym przesyłka nie zostanie odnaleziona. Kod trafia do Mondial Relay (i w razie potrzeby do serwisów śledzenia), ale nigdy nie pojawia się w udostępnianych linkach.
 

@@ -16,7 +16,7 @@ O Peek reconhece um único formato próprio da ePost Global: `EPG` seguido de 10
 | --- | --- |
 | `EPG482910573649182` | `EPG` e 15 algarismos: um número atual da ePost Global. |
 | `EPG4829105736` | `EPG` e 10 algarismos: também da ePost Global, o comprimento mínimo aceite pelo Peek. |
-| `EPG482910573` | Apenas 9 algarismos: não é o formato da ePost Global. Três letras e nove algarismos coincidem com a Colis Privé, a Purolator e a TNT Australia, que o Peek consulta nesse caso. Se escolheres a ePost Global manualmente, o Peek indica que «não emite números como este». Confirma se falta um algarismo. |
+| `EPG482910573` | Apenas 9 algarismos: não é o formato da ePost Global. Três letras e nove algarismos coincidem com a Purolator e a TNT Australia, que o Peek consulta nesse caso. Se escolheres a ePost Global manualmente, o Peek indica que «não emite números como este». Confirma se falta um algarismo. |
 | `EPG4829105736491827` | 16 algarismos, um a mais: o Peek não reconhece nenhuma transportadora. Verifica se há um dígito extra. |
 | `LZ482910576US` | Duas letras, nove algarismos e `US`: um código postal norte-americano. O Peek indica a [USPS](carrier:usps) para a maioria dos começados por `C`, `E`, `L` ou `R` (segundo as FAQ da ePost Global, o seguimento faz-se no portal PPX ou no da USPS, consoante o produto). Para veres também as leituras internas da ePost Global no Peek, adiciona o número `EPG`. |
 

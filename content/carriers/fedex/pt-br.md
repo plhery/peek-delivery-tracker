@@ -3,7 +3,7 @@ title: Rastreamento FedEx: códigos, Delivery exception e alfândega
 description: Rastreie encomendas FedEx no Brasil e no exterior: formato de 12, 15 e 20 dígitos, significado de Delivery exception, alfândega e suporte.
 slug: rastreamento-fedex
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Cole um código de rastreamento da FedEx — ou um link de rastreamento de `fedex.com` — na caixa acima para acompanhar a encomenda. A página oficial da transportadora fica em `fedex.com`.
@@ -15,7 +15,7 @@ Procure o código no e-mail de envio da loja ou na página do pedido. Links de `
 | Formato (inventado) | O que é |
 | --- | --- |
 | `482917360586` | 12 dígitos: código padrão da FedEx. O último algarismo é um dígito verificador calculado a partir dos 11 anteriores. |
-| `482917360582919` | 15 dígitos: formato que o Peek também associa à FedEx, exceto quando começa por `8880` ([J&T Express Brasil](carrier:j-and-t-br)) ou por `30000`, `31000` ou `36000` (Andreani). |
+| `482917360582919` | 15 dígitos: formato que o Peek também associa à FedEx, exceto quando começa por `8880` ou `8881` ([J&T Express Brasil](carrier:j-and-t-br)) ou por `30000`, `31000` ou `36000` (Andreani). |
 | `61294829173605829146` | 20 dígitos começando por `6129` ou `7489`: FedEx Ground Economy (antigo SmartPost) nos Estados Unidos. |
 
 Códigos de 12 dígitos também são usados por DPD France, Mondial Relay, BRT e diversas transportadoras asiáticas, e códigos de 15 dígitos também pertencem a DPD France, BRT e Yunda Express. Se `fedex.com` não reconhecer o código, confirme qual transportadora consta no e-mail da loja.
@@ -62,7 +62,7 @@ Consta `Delivered`, mas o pacote não chegou? A leitura de entrega da FedEx incl
 
 ## Rastrear encomendas FedEx com o Peek
 
-O [Peek](/) identifica códigos FedEx de 12 e 15 dígitos quando o dígito verificador é válido. Como outras transportadoras compartilham esses comprimentos, o reconhecimento pode vir de um serviço de rastreamento após breve consulta. Números que falham na verificação — ou de 15 dígitos começando por `8880`, `30000`, `31000` ou `36000` — não são enviados automaticamente à FedEx: escolha a transportadora em "Trocar". Códigos Ground Economy de 20 dígitos são reconhecidos imediatamente, códigos de barras escaneados têm o número extraído e links de `fedex.com` com `trknbr=` ou `tracknumbers=` também funcionam. Números domésticos de 13 dígitos da Polônia seguem pela [FedEx Poland](carrier:fedex-pl).
+O [Peek](/) identifica códigos FedEx de 12 e 15 dígitos quando o dígito verificador é válido. Como outras transportadoras compartilham esses comprimentos, o reconhecimento pode vir de um serviço de rastreamento após breve consulta. Números que falham na verificação — ou de 15 dígitos começando por `8880`, `8881`, `30000`, `31000` ou `36000` — não são enviados automaticamente à FedEx: escolha a transportadora em "Trocar". Códigos Ground Economy de 20 dígitos são reconhecidos imediatamente, códigos de barras escaneados têm o número extraído e links de `fedex.com` com `trknbr=` ou `tracknumbers=` também funcionam. Números domésticos de 13 dígitos da Polônia seguem pela [FedEx Poland](carrier:fedex-pl).
 
 O Peek abre o rastreamento de `fedex.com` em navegador no próprio servidor; quando a FedEx recusa ou solicita verificação do destinatário, serviços de rastreamento assumem a leitura.
 

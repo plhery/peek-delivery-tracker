@@ -87,7 +87,7 @@ Pe cargus.ro (ora României):
 
 ## Urmărirea coletelor Cargus cu Peek
 
-[Peek](/) nu poate recunoaște un AWB Cargus doar după cifre. Când cauți din România, întreabă și Cargus despre un număr de 10 cifre care începe cu `1` sau de 9 cifre care începe cu `85` sau `86`, alături de alți curieri cu numere de aceeași formă, de exemplu DHL eCommerce Iberia, BOX NOW sau TNT. Din altă țară, Peek întreabă Cargus abia după ce serviciile de urmărire nu cunosc numărul, împreună cu DPD Ireland și alți curieri încercați la urmă. Dacă doar Cargus îl are, vezi „Cargus has this parcel.”; dacă îl are și alt curier, alegi tu. Dacă are altă formă, apasă „Change” și alege „Cargus”. Sau lipește în Peek adresa paginii de tracking de pe cargus.ro, în română sau în engleză: din link, Peek știe că AWB-ul e de la Cargus.
+[Peek](/) nu poate recunoaște un AWB Cargus doar după cifre. Când cauți din România, întreabă și Cargus despre un număr de 10 cifre care începe cu `1` sau de 9 cifre care începe cu `85` sau `86`, alături de alți curieri cu numere de aceeași formă, de exemplu [Packeta](carrier:packeta) sau [TNT](carrier:tnt). Din altă țară, Peek întreabă Cargus abia după ce serviciile de urmărire nu cunosc numărul. Dacă doar Cargus îl are, vezi „Cargus has this parcel.”; dacă îl are și alt curier, alegi tu. Dacă are altă formă, apasă „Change” și alege „Cargus”. Sau lipește în Peek adresa paginii de tracking de pe cargus.ro, în română sau în engleză: din link, Peek știe că AWB-ul e de la Cargus.
 
 Peek citește serviciul de urmărire din spatele aplicației Cargus Mobile și îți arată fiecare scanare cu data, ora, localitatea și, când are alt nume, județul. Formulările rămân ale Cargus, mai ales în engleză:
 

@@ -82,7 +82,7 @@ Le pagine di contatto di DPD Ireland non indicano né un numero di telefono né 
 
 Le scansioni delle reti DPD estere non hanno fuso orario: Peek le interpreta nell'ora del luogo di scansione e le unisce al resto della cronologia DPD Ireland.
 
-Un numero di 9 o 10 cifre è compatibile con DPD Ireland, ma anche con altri corrieri. Dall'Irlanda, Peek chiede prima a DPD Ireland, insieme a TNT per alcuni numeri di 9 cifre e ad altri corrieri per quelli di 10, poi ai servizi di tracciamento; da un altro Paese, prima ai servizi di tracciamento, poi a DPD Ireland. Se solo DPD Ireland conosce il numero, Peek lo indica. Altrimenti premi «Cambia» e seleziona DPD Ireland in «Compatibili con questo numero» (lo trova anche la ricerca Interlink Ireland), oppure incolla un link di tracciamento dpd.ie con `consignmentNumber=` (da www.dpd.ie/tracking/, dalla pagina track-my-parcel o da tracking.dpd.ie), che identifica subito DPD Ireland. Peek non chiede a DPD Ireland di un numero DPD di 14 cifre.
+Un numero di 9 o 10 cifre è compatibile con DPD Ireland, ma anche con altri corrieri. Dall'Irlanda, Peek chiede da solo a DPD Ireland, insieme ad altri come TNT o Packeta; da un altro Paese, solo se scrivi il numero nel riquadro di questa pagina. Se solo DPD Ireland conosce il numero, Peek lo indica. Altrimenti premi «Cambia» e seleziona DPD Ireland in «Compatibili con questo numero» (lo trova anche la ricerca Interlink Ireland), oppure incolla un link di tracciamento dpd.ie con `consignmentNumber=` (da www.dpd.ie/tracking/, dalla pagina track-my-parcel o da tracking.dpd.ie), che identifica subito DPD Ireland. Peek non chiede a DPD Ireland di un numero DPD di 14 cifre.
 
 ## Domande sul tracking DPD Ireland
 

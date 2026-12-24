@@ -3,7 +3,7 @@ title: Śledzenie Austrian Post: numery, statusy i odbiór
 description: Śledź paczkę Austrian Post (Poczta Austriacka): formaty numerów, statusy po angielsku i niemiecku, żółte awiza, automaty Poststation i kontakt.
 slug: sledzenie-austrian-post
 published: 2026-11-22
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Austrian Post (Österreichische Post AG z siedzibą w Wiedniu) to austriacki operator pocztowy. Paczkę sprawdzisz na post.at (dostępnym także po angielsku), w aplikacji Post App albo wklejając numer w pole powyżej. Numer pochodzi ze sklepu, który wysłał przesyłkę, z elektronicznego powiadomienia Austrian Post albo z żółtego awiza zostawionego po nieudanej próbie doręczenia.
@@ -87,7 +87,7 @@ Kanały podane na stronach Austrian Post:
 
 ## Śledzenie paczek Austrian Post w Peek
 
-[Peek](/) od razu rozpoznaje jako Austrian Post międzynarodowy numer kończący się na AT z poprawną cyfrą kontrolną. Przy numerze 22-cyfrowym Peek pyta najpierw Austrian Post i wybiera ją, jeśli zna numer; w przeciwnym razie sprawdza serwisy śledzenia, a potem [USPS](carrier:usps). Gdy numer ma też format TIPSA lub [CTT Express](carrier:ctt-express), Peek pyta je równocześnie. Przy 24 cyfrach pyta Austrian Post, [InPost](carrier:inpost) i [Ciblex](carrier:ciblex) i wybiera Austrian Post, gdy tylko ona zna numer. Jeśli Peek nie wybierze żadnego przewoźnika, wybierz go sam przez „Zmień”. Link z post.at jest rozpoznawany tylko z międzynarodowym numerem pocztowym (dwie litery, dziewięć cyfr, dwie litery); przy 22 lub 24 cyfrach wklej sam numer.
+[Peek](/) od razu rozpoznaje jako Austrian Post międzynarodowy numer kończący się na AT z poprawną cyfrą kontrolną. Przy numerze 22-cyfrowym Peek pyta najpierw Austrian Post i wybiera ją, jeśli zna numer; w przeciwnym razie sprawdza serwisy śledzenia, a potem [USPS](carrier:usps). Gdy numer ma też format TIPSA lub [CTT Express](carrier:ctt-express), Peek pyta je równocześnie. Przy 24 cyfrach pyta Austrian Post oraz [InPost](carrier:inpost) i wybiera Austrian Post, gdy tylko ona zna numer. Jeśli Peek nie wybierze żadnego przewoźnika, wybierz go sam przez „Zmień”. Link z post.at jest rozpoznawany tylko z międzynarodowym numerem pocztowym (dwie litery, dziewięć cyfr, dwie litery); przy 22 lub 24 cyfrach wklej sam numer.
 
 Peek wyświetla status, historię z każdą placówką na mapie, wagę, wymiary, godzinę doręczenia i przewidywane doręczenie (dzień, zakres dni lub okno czasowe), dopóki przesyłka jest przyjęta lub w dystrybucji; po wyjściu do doręczenia tylko okno czasowe na dany dzień. Godziny wyświetlają się w strefie Twojego urządzenia; na peektracker.com oraz w aplikacjach na iPhone'a i Androida historia kończy się wierszem „Godziny w twojej strefie czasowej:” z jej nazwą. Pokazuje gotowość do odbioru bez nazwy miejsca i pomija nadawcę. Komunikaty Austrian Post pojawiają się po niemiecku, tak jak zwraca je śledzenie, np. `Sendung wurde zugestellt` po doręczeniu.
 

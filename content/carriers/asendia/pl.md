@@ -19,12 +19,12 @@ Przykładowe (zmyślone) numery własne Asendii oraz międzynarodowe numery pocz
 | `ASE4829105738` | `ASE` oraz od 8 do 37 liter i cyfr: własny numer Asendia. |
 | `AS482910573US` | `AS`, 9 cyfr i `US`: przesyłka Asendia USA. |
 | `AHOY48291057` | `AHOY` oraz 8 liter lub cyfr: Asendia. |
-| `ESUS482910573` | `ESUS` i 9 cyfr: nadawany przez Asendię lub DHL eCommerce. |
+| `ESUS482910573` | `ESUS` i 9 cyfr: Easyship, nie Asendia. |
 | `EEUS482910573US0` | Numer programu eBay International Shipping: Asendia lub DHL eCommerce. |
 | `AS482910576CH` | Zaczyna się od `AS`, ale kończy na `CH`: międzynarodowy numer poczty szwajcarskiej (Swiss Post), a nie Asendii. |
 | `RR482910576PL` | Dwie litery, 9 cyfr i dwuliterowy kod operatora pocztowego: tutaj [Poczta Polska](carrier:poczta-polska) (`GB` to [Royal Mail](carrier:royal-mail), `FR` to La Poste). |
 
-Wiele paczek obsługiwanych przez Asendię od początku podróżuje pod numerem poczty, która doręczy przesyłkę w kraju docelowym. Zwróć uwagę na końcówkę: `AS…US` oznacza Asendię, natomiast `AS…CH` pocztę szwajcarską. Dwunastoznakowy kod zaczynający się od `ASD` (`ASD482910573`) pokrywa się z formatem Colis Privé. Więcej wskazówek znajdziesz w poradniku [formaty numerów śledzenia](guide:tracking-number-formats).
+Wiele paczek obsługiwanych przez Asendię od początku podróżuje pod numerem poczty, która doręczy przesyłkę w kraju docelowym. Zwróć uwagę na końcówkę: `AS…US` oznacza Asendię, natomiast `AS…CH` pocztę szwajcarską. Dwunastoznakowy kod zaczynający się od `ASD` (`ASD482910573`) nie wystarczy, by rozpoznać Asendię. Więcej wskazówek znajdziesz w poradniku [formaty numerów śledzenia](guide:tracking-number-formats).
 
 ## Statusy śledzenia Asendia: co oznaczają komunikaty
 
@@ -70,7 +70,7 @@ Według stanu na listopad 2026 r. polska witryna [asendia.pl](https://www.asendi
 
 ## Śledzenie przesyłek Asendia w Peek
 
-[Peek](/) od razu rozpoznaje numery `ASE`, `AS…US` i `AHOY`, a przy kodach `ESUS` oraz `EEUS` odpytuje jednocześnie Asendię i DHL eCommerce. Możesz też wkleić link z `track.asendia.com` albo A1 Tracking. Międzynarodowy numer pocztowy (`RR…PL`, `AS…CH`, `LA…FR`) trafia do operatora pocztowego z końcówki; jeśli sklep podał, że wysyłkę realizuje Asendia — albo dał numer `ASD` czy referencję zamówienia — kliknij „Zmień” i wybierz Asendia.
+[Peek](/) od razu rozpoznaje numery `ASE` z 8 cyframi, `AS…US` i `AHOY`, a przy kodach `EEUS` odpytuje jednocześnie Asendię i DHL eCommerce. Możesz też wkleić link z `track.asendia.com` albo A1 Tracking. Międzynarodowy numer pocztowy (`RR…PL`, `AS…CH`, `LA…FR`) trafia do operatora pocztowego z końcówki; jeśli sklep podał, że wysyłkę realizuje Asendia — albo dał numer `ASD` czy referencję zamówienia — kliknij „Zmień” i wybierz Asendia.
 
 Peek najpierw pyta amerykański system A1, a gdy ten nie odpowie, otwiera w przeglądarce `track.asendia.com`. Ten europejski portal ujawnia historię zdarzeń tylko wtedy, gdy przy dodawaniu paczki wpiszesz opcjonalny „Kod pocztowy odbiorcy” (zwrócona nazwa „Odbiorca” jest widoczna wyłącznie dla osoby, która dodała przesyłkę, i znika w udostępnianych linkach); bez kodu pocztowego Peek odczytuje tam bieżący status, a historię pobiera z uniwersalnych serwisów śledzenia, o ile ją posiadają.
 

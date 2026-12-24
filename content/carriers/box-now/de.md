@@ -3,7 +3,7 @@ title: BOX NOW Sendungsverfolgung: Paketstationen, PIN & Status
 description: BOX-NOW-Paket in Griechenland, Zypern, Bulgarien, Kroatien und Slowenien verfolgen: 10-stellige ID, Status erklärt, PIN, Abholfristen und Kontakte.
 slug: box-now-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 BOX NOW ist ein Paketdienst, der in Griechenland, Zypern, Bulgarien, Kroatien und Slowenien an eigene, rund um die Uhr zugängliche Paketstationen liefert. In Kroatien und Slowenien kann der Shop das Paket auch gegen Unterschrift an deine Adresse liefern lassen. Verfolge dein Paket mit der 10-stelligen Paket-ID auf der Seite „Track your parcel“ der jeweiligen Länderseite von BOX NOW, in der BOX-NOW-App oder im Feld oben. Die Nummer steht in der E-Mail sowie in der SMS oder Viber-Nachricht, die du erhältst, sobald der Shop den Versand bucht.
@@ -88,7 +88,7 @@ Laut dem zyprischen Nutzungsvertrag ist der Anruf dort kostenlos; die anderen Se
 
 ## Ein BOX-NOW-Paket mit Peek verfolgen
 
-[Peek](/) erkennt ein BOX-NOW-Paket nicht allein an seinen 10 Ziffern, sondern fragt die passenden Paketdienste an: BOX NOW und DHL eCommerce Iberia sowie – je nach Ziffern und Eingabe – [DHL Express](carrier:dhl-express), ACS Courier, Geniki Taxydromiki oder Packeta, je nach deinem Land auch DHL Freight. Kennt keiner von ihnen die Nummer, fragt Peek danach Tracking-Dienste, dann DPD Ireland und Estafeta, GLS Hungary, wenn die Nummer mit 33 oder 34 beginnt, sowie DHL Freight, falls noch nicht gefragt. Kennt nur BOX NOW die Nummer, wählt Peek BOX NOW; kennen sie mehrere, entscheidest du, außer dass DHL Express Vorrang hat, wenn es die Nummer kennt und weder ACS noch Geniki Taxydromiki sie kennen. Sonst wähle „BOX NOW“ über „Ändern“. An einem Link auf die BOX-NOW-Tracking-Seite (`/track?track=…`, mit oder ohne Sprache im Pfad, etwa `/en/track`) auf boxnow.gr, boxnow.cy, boxnow.bg, boxnow.hr oder boxnow.si erkennt Peek BOX NOW sofort.
+[Peek](/) erkennt ein BOX-NOW-Paket nicht allein an seinen 10 Ziffern. Aus Griechenland, Bulgarien, Kroatien, Zypern oder Slowenien fragt es BOX NOW zusammen mit anderen Paketdiensten, die zu Nummer und Land passen, etwa Packeta, [DHL Express](carrier:dhl-express) oder ACS Courier; aus anderen Ländern wählst du BOX NOW selbst. Kennt nur BOX NOW die Nummer, wählt Peek BOX NOW; kennen sie mehrere, entscheidest du, außer dass DHL Express Vorrang hat, wenn es die Nummer kennt und weder ACS noch Geniki Taxydromiki sie kennen. Sonst wähle „BOX NOW“ über „Ändern“. An einem Link auf die BOX-NOW-Tracking-Seite (`/track?track=…`, mit oder ohne Sprache im Pfad, etwa `/en/track`) auf boxnow.gr, boxnow.cy, boxnow.bg, boxnow.hr oder boxnow.si erkennt Peek BOX NOW sofort.
 
 Peek zeigt dann Status, Verlauf mit dem genannten Scan-Ort, voraussichtlichen Liefertag unterwegs, Zielland, Zustellzeit sowie Namen und Adresse der Station, sobald das Paket dort wartet oder abgeholt wurde, und den letzten Abholtag, solange es wartet. Position der Station auf der Karte, Fachgröße, Zahlung und Absender lässt Peek weg.
 

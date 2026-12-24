@@ -3,7 +3,7 @@ title: iMile sledování: čísla, stavy a kdo doručuje
 description: Sledujte balík iMile: jak vypadají čísla iMile, co znamenají anglické skeny, kdo doručuje ve vaší zemi a jak kontaktovat iMile při zdržení.
 slug: imile-sledovani-zasilek
 published: 2026-11-29
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 iMile je doručovací společnost pro e-commerce založená v Dubaji v roce 2017. Přepravuje balíky přes hranice, mimo jiné z Číny, odbavuje je na celnici a v některých zemích doručuje poslední míli vlastními kurýry. Sledujte číslo na vlastní stránce iMile, [imile.com/track](https://www.imile.com/en/track), nebo v poli výše. Číslo pochází z obchodu, z údajů o odeslání vaší objednávky.
@@ -17,7 +17,7 @@ iMile neuvádí žádné vzorové číslo. Tvary, které balíky iMile nesou, se
 | `IM06010000000000` | IM, 0601 a deset číslic: iMile. |
 | `IM00000000000000` | IM a 14 číslic: také iMile. |
 | `6010125000000` | 13 číslic začínajících číslicí 6, přičemž dalších šest tvoří datum (měsíc, den, rok): vlastní číslo nákladního listu iMile. |
-| `49000000000000` | 14 číslic začínajících na 49: vídané u balíků iMile v Itálii. 14 číslic používají také DPD, BRT a Chronopost, takže samotný tvar nestačí, ale Peek se iMile ptá mezi prvními. |
+| `49000000000000` | 14 číslic začínajících na 49: vídané u balíků iMile v Itálii. 14 číslic používají také DPD, BRT a Chronopost, takže samotný tvar nestačí, ale Peek se ptá i iMile. |
 | `3000000000000` | 13 číslic začínajících číslicí 3: často iMile, ale číslicí 3 začínají 13místná čísla i FAN Courier a další dopravci. Samotný tvar nestačí: Peek se ptá iMile spolu s nimi. |
 | `2000000000000` | Jiná 13místná čísla: nejde o tvar iMile. 13 číslic používají Delhivery, Yunda a Korea Post. |
 | `LP00000000000000` | Nejde o iMile, ale o [Cainiao](carrier:cainiao), logistické referenční číslo AliExpressu. |
@@ -98,7 +98,7 @@ Pro samotnou objednávku je rychlejší obchod. Objednal iMile a může u něj o
 
 ## Sledování balíku iMile v Peeku
 
-[Peek](/) rozpozná čísla `IM0601…` jako iMile okamžitě. U jiných 14místných čísel IM, 14místných čísel začínajících na 49 a 13místných čísel začínajících na 6 nebo 3, která používají i jiní dopravci, samotný tvar nestačí: přesto číslo vložte, Peek sleduje více než 5 500 dopravců. Když takové přidáte, Peek osloví dopravce, jejichž čísla takto vypadají — u čísel začínajících na 49 a u datumových čísel začínajících na 6 je iMile mezi prvními — a zobrazí „iMile has this parcel.“, jakmile ho iMile zná. Pokud ještě nikdo neodpověděl nebo se vybral jiný dopravce, zvolte iMile tlačítkem „Change“. Odkazy ze sledovací stránky imile.com (`/track?waybillNo=`) se čtou jako iMile.
+[Peek](/) rozpozná čísla `IM0601…` jako iMile okamžitě. U jiných 14místných čísel IM, 14místných čísel začínajících na 49 a 13místných čísel začínajících na 6 nebo 3, která používají i jiní dopravci, samotný tvar nestačí: přesto číslo vložte, Peek sleduje více než 5 500 dopravců. Když takové přidáte, Peek osloví dopravce, jejichž čísla takto vypadají — u čísel začínajících na 49 a u datumových čísel začínajících na 6 je mezi nimi i iMile — a zobrazí „iMile has this parcel.“, jakmile ho iMile zná. Pokud ještě nikdo neodpověděl nebo se vybral jiný dopravce, zvolte iMile tlačítkem „Change“. Odkazy ze sledovací stránky imile.com (`/track?waybillNo=`) se čtou jako iMile.
 
 Peek čte sledování iMile v angličtině. Zobrazuje stav, historii s centrem nebo městem každého skenu na mapě a cílovou zemi, přičemž časy skenů se čtou podle času té země a zobrazují v časovém pásmu vašeho zařízení. U balíku, který pro iMile přepravuje z Číny Cainiao, Peek přidá dřívější skeny Cainiao (vyzvednutí, třídění, vývoz, let, dovoz) před historii iMile.
 

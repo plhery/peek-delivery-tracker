@@ -3,7 +3,7 @@ title: Sledenje pošiljke BOX NOW: paketomat, PIN-koda in statusi
 description: Sledite pošiljki BOX NOW v Sloveniji: 10-mestna številka, pomen statusov, PIN-koda, rok 48 ur, plačilo ob prevzemu, pritožbe, carina in kontakt.
 slug: box-now-sledenje-posiljke
 published: 2026-10-27
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 BOX NOW pakete iz spletnih trgovin dostavlja v svoje paketomate, ki so dostopni 24 ur na dan, vse dni v tednu. Pošiljki sledite s številko za sledenje na strani [Sledite svoji pošiljki](https://boxnow.si/track), v aplikaciji BOX NOW ali v polju zgoraj. Številko najdete v e-pošti in v sporočilu, ki ste ga ob začetku postopka prejeli po SMS-u ali Vibru.
@@ -87,7 +87,7 @@ Kot je navajala stran boxnow.si 27. oktobra 2026:
 
 ## Sledenje pošiljk BOX NOW s Peekom
 
-Iz desetih števk ni razvidno, da je številka od BOX NOW. Zato [Peek](/) vpraša prevoznike, katerim številka ustreza, ali jo poznajo, največ pet hkrati. Vedno sta med njimi BOX NOW in [DHL eCommerce Iberia](carrier:dhl-ecommerce-es), glede na števke in zapis pa še Packeta, DHL Express, [ACS Courier](carrier:acs-courier) in [Geniki Taxydromiki](carrier:geniki-taxydromiki). Če številko pozna samo BOX NOW, jo Peek pripiše BOX NOW in izpiše »BOX NOW has this parcel.« Če jo pozna še kdo, izberete sami (»… know this number. Choose one…«). Izjema je DHL Express: če številko pozna on, ACS Courier in Geniki Taxydromiki pa ne, Peek izbere DHL Express. V tem primeru ali če številke še nihče ne najde (»Not found at … yet«), pod »Change« izberite »BOX NOW«, pri že dodani pošiljki pa pod »Change carrier«. Povezave z boxnow.si Peek ne prebere: prilepite samo številko. Če vpišete šest števk, Peek nikogar ne vpraša, ampak opozori »That looks like a pickup code«.
+Iz desetih števk ni razvidno, da je številka od BOX NOW. Zato [Peek](/) vpraša prevoznike, katerim številka ustreza, ali jo poznajo, največ pet hkrati. Vedno je med njimi BOX NOW, glede na števke in zapis pa še Packeta in DHL Express. Če številko pozna samo BOX NOW, jo Peek pripiše BOX NOW in izpiše »BOX NOW has this parcel.« Če jo pozna še kdo, izberete sami (»… know this number. Choose one…«). Izjema je DHL Express: če številko pozna on, Peek izbere DHL Express. V tem primeru ali če številke še nihče ne najde (»Not found at … yet«), pod »Change« izberite »BOX NOW«, pri že dodani pošiljki pa pod »Change carrier«. Povezave z boxnow.si Peek ne prebere: prilepite samo številko. Če vpišete šest števk, Peek nikogar ne vpraša, ampak opozori »That looks like a pickup code«.
 
 Peek statuse izpiše v angleščini, kot v tabeli, z lokacijo vsakega koraka. Dokler je paket na poti, vidite pričakovani dan dostave (»Expected: …«). Ko vas paket čaka ali ste ga že prevzeli, vidite ime in naslov paketomata kot »Pickup point«, dokler čaka, pa tudi zadnji dan prevzema. Prikaže tudi namembno državo in čas prevzema. Ne prikaže pa lokacije paketomata na zemljevidu, velikosti omarice, podatkov o plačilu in pošiljatelja. `Expired`, `Delivery has expired`, `Lost`, iskanje paketa in preklic se prikažejo kot »Needs attention«.
 

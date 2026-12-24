@@ -3,7 +3,7 @@ title: ZTO Express pakket volgen (中通快递): nummers, statussen
 description: Volg een ZTO Express-pakket (中通快递) in China: 12- en 14-cijferige nummers, betekenis van 已签收 en 已代收, ZTO International 771 en klantenservice 95311.
 slug: zto-express-pakket-volgen
 published: 2026-11-27
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Volg een ZTO Express-pakket (`中通快递`, Zhongtong) op het Chinese vasteland door het 12-cijferige of 14-cijferige (beginnend met `7`) vrachtbriefnummer (`运单号`) in het vak hierboven of op [de Chinese tracker van ZTO](https://www.zto.com/check) in te voeren. ZTO werd op 8 mei 2002 opgericht in Shanghai (38,52 miljard pakketten in 2025) en vervoert pakketten binnen China, zoals onlinebestellingen op weg naar een adres in China of naar het magazijn van een expediteur, waar `已签收` ("Signed for") betekent dat de expediteur het pakket heeft ontvangen. Internationale zendingen lopen via [ZTO International](carrier:zto-international) met `771`-nummers op `ztoglobal.com`, en de Chinese hotline van ZTO is `95311`.
@@ -16,7 +16,7 @@ ZTO noemt het nummer de vrachtbrief (`运单号`). Peek kent twee vormen voor ZT
 | --- | --- |
 | `784920573280` | 12 cijfers: een vrachtbrief van ZTO Express, maar ook [FedEx](carrier:fedex), [SF Express](carrier:sf-express) en anderen gebruiken 12 cijfers. |
 | `73184920573649` | 14 cijfers beginnend met `7`: eveneens ZTO Express, een vorm die DPD, SEUR, BRT en anderen delen. |
-| `77148291057364` | `771` en nog 11 cijfers: de vorm van ZTO International. Peek vraagt eerst ZTO International. |
+| `77148291057364` | `771` en nog 11 cijfers: de vorm van ZTO International. Peek vraagt ook ZTO International. |
 
 Spaties maken in Peek niets uit. De eigen tracker van ZTO accepteert tot 10 nummers tegelijk, gescheiden door komma's of spaties.
 
@@ -80,7 +80,7 @@ Voor je bestelling zelf neem je eerst contact op met de verkoper, want de verkop
 
 ## Een ZTO Express-pakket volgen met Peek
 
-Plak het nummer in [Peek](/): het volgt meer dan 5.500 vervoerders. Aan het nummer alleen ziet Peek niet meteen dat het ZTO Express is. Het vraagt eerst andere vervoerders met dezelfde vorm (FedEx, DHL, BRT en Colis Privé bij 12 cijfers, nooit ZTO; DPD, SEUR en BRT bij 14 cijfers; ZTO International eerst bij `771`), daarna trackingdiensten ("Checking tracking services…"). Als die het pakket vinden en ZTO Express noemen, zet Peek het onder ZTO Express en raadpleegt het ZTO bij de volgende controle. Voor 14 cijfers beginnend met `73` of `79` opent Peek daarna ook zelf de ZTO-tracker in een browser. Om ZTO meteen vanaf het begin te gebruiken tik je op "Change" en kies je ZTO Express (of zoek je op `ZTO` of `中通快递`; alleen `中通` toont ook ZTO International), of gebruik je "Change carrier" bij een bestaand pakket. Peek accepteert voor ZTO alleen 12 cijfers of 14 cijfers beginnend met `7`.
+Plak het nummer in [Peek](/): het volgt meer dan 5.500 vervoerders. Aan het nummer alleen ziet Peek niet meteen dat het ZTO Express is. Het vraagt eerst andere vervoerders met dezelfde vorm (zoals DHL en GLS bij 12 cijfers, nooit ZTO; DPD en BRT bij 14 cijfers, en bij `771` ook ZTO International), daarna trackingdiensten ("Checking tracking services…"). Als die het pakket vinden en ZTO Express noemen, zet Peek het onder ZTO Express en raadpleegt het ZTO bij de volgende controle. Voor 14 cijfers beginnend met `73` of `79` opent Peek daarna ook zelf de ZTO-tracker in een browser. Om ZTO meteen vanaf het begin te gebruiken tik je op "Change" en kies je ZTO Express (of zoek je op `ZTO` of `中通快递`; alleen `中通` toont ook ZTO International), of gebruik je "Change carrier" bij een bestaand pakket. Peek accepteert voor ZTO alleen 12 cijfers of 14 cijfers beginnend met `7`.
 
 Peek leest de eigen tracker van ZTO en opent een browser als ZTO om een puzzelcontrole vraagt. Voor elke scan zie je de stap (tabel hierboven), de plaats van de ZTO-vestiging (of de Chinese naam als die niet te plaatsen is) en het tijdstip in de tijdzone van jouw apparaat. Peek toont geen verwachte bezorgdatum. De openbare tracker van ZTO kan de vroegste scans weglaten, waardoor die ook in Peek ontbreken. Peek volgt alleen het ZTO-nummer: een nummer van een internationale expediteur voeg je apart toe.
 

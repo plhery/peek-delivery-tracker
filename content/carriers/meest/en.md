@@ -3,7 +3,7 @@ title: Meest tracking: numbers, statuses and contacts
 description: Track a Meest parcel from the US, Canada, UK, Poland or China to Ukraine and Europe: number formats, statuses, local partners, branch hold and phone numbers.
 slug: meest-tracking
 published: 2026-10-12
-updated: 2026-11-29
+updated: 2026-12-25
 ---
 
 Meest is an international parcel group with Ukrainian roots, operating Meest America (US), Meest Corporation (Canada), Meest UK, Meest Post (Poland) and Meest International for cross-border online orders. Track your parcel on t.meest-group.com, on your country's meest.com tracking page, or by pasting the tracking number in the box above. You'll find the number in your shipment confirmation email, on the shipping label or in the shop's dispatch notice.
@@ -73,7 +73,7 @@ The tracking box words some steps differently from this table: where one says `S
 
 ## Tracking a Meest parcel with Peek
 
-[Peek](/) knows Meest's consolidation number (`CV4829173CA64058G`) and the `ANS…UA` shape (`ANS4829173640582UA`), and asks Meest alone, which settles it. For IHB and 10 digits, it asks both Meest and HR Parcel whether they know the number and picks the one that does. Postal numbers, CV ones included, and senders' references reach Meest only after you pick "Meest" with "Change", or from a Meest link. Typed alone, a postal number goes to the post that issued it, often with Chronopost (CV…PL to Poczta Polska, CV…CA to Canada Post), or to the destination's post ([Ukrposhta](carrier:ukrposhta) for Ukraine); a CV…US number goes only to Chronopost and tracking services. Peek reads links from t.meest-group.com, meest.com country sites (`parcel_number=`) and tracking-iframe.meest.com, but not from Meest Post's tracker on meestpost.com, where pl.meest.com's tracking box leads.
+[Peek](/) knows Meest's consolidation number (`CV4829173CA64058G`) and the `ANS…UA` shape (`ANS4829173640582UA`), and asks Meest alone, which settles it. For IHB and 10 digits, it asks both Meest and HR Parcel whether they know the number and picks the one that does. For a CV…US number, Peek asks Meest too. Other postal numbers and senders' references reach Meest only after you pick "Meest" with "Change", or from a Meest link. Typed alone, a postal number goes to the post that issued it (CV…PL to Poczta Polska, CV…CA to Canada Post), or to the destination's post ([Ukrposhta](carrier:ukrposhta) for Ukraine). Peek reads links from t.meest-group.com, meest.com country sites (`parcel_number=`) and tracking-iframe.meest.com, but not from Meest Post's tracker on meestpost.com, where pl.meest.com's tracking box leads.
 
 Meest gives no time zone on its scans: Peek reads them on the clock of the scan's place and lists Meest's own history. Peek keeps the status, the destination country and, when a partner abroad delivers, that carrier and its number: the parcel's page says "Delivery with BOX NOW", for example (or "Announced to BOX NOW, not received yet" while that carrier has only the announcement of the parcel, with no scan of its own), and Peek follows that carrier when it can track it directly.
 

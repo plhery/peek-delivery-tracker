@@ -3,7 +3,7 @@ title: Seguimento Meest: números, estados e contactos
 description: Segue uma encomenda Meest dos EUA, Canadá, Reino Unido ou Polónia: formatos de número, estados de seguimento, entregas, reclamações e contactos.
 slug: seguimento-meest
 published: 2026-11-23
-updated: 2026-11-29
+updated: 2026-12-25
 ---
 
 A Meest é um grupo de encomendas de origem ucraniana com empresas nos Estados Unidos, Canadá, Reino Unido e Polónia, além de uma rede europeia (Meest International) que entrega compras online com parceiros locais. Podes seguir uma encomenda no seguimento do grupo, t.meest-group.com, na página de seguimento do site meest.com do teu país ou na caixa acima. O número aparece na confirmação de envio, na etiqueta da encomenda ou no e-mail de envio da loja.
@@ -75,7 +75,7 @@ Canais indicados nos sites da Meest:
 
 ## Seguir uma encomenda Meest com o Peek
 
-O [Peek](/) reconhece a forma do número de consolidação (`CV4829173CA64058G`) e do formato `ANS…UA` (`ANS4829173640582UA`) e consulta apenas a Meest («Meest tem esta encomenda.»). Com `IHB` seguido de 10 dígitos, consulta tanto a HR Parcel como a Meest e escolhe a que conhece o número. Os números postais (`CV…` incluídos) e as referências do remetente só seguem para a Meest se carregares em «Alterar» para escolher Meest ou se colares uma ligação Meest. Introduzido sozinho, um número postal vai para o correio emissor, frequentemente com a [Chronopost](carrier:chronopost) (`CV…PL` para a [Poczta Polska](carrier:poczta-polska), `CV…CA` para a [Canada Post](carrier:canada-post)), ou para o correio de destino (Ukrposhta para a Ucrânia); um número `CV…US` vai apenas para a Chronopost e serviços de seguimento. O Peek lê ligações de t.meest-group.com, dos sites nacionais meest.com (`parcel_number=`) e de tracking-iframe.meest.com, mas não o seguimento próprio de pl.meest.com.
+O [Peek](/) reconhece a forma do número de consolidação (`CV4829173CA64058G`) e do formato `ANS…UA` (`ANS4829173640582UA`) e consulta apenas a Meest («Meest tem esta encomenda.»). Com `IHB` seguido de 10 dígitos, consulta tanto a HR Parcel como a Meest e escolhe a que conhece o número. Para um número `CV…US`, consulta também a Meest. Os outros números postais e as referências do remetente só seguem para a Meest se carregares em «Alterar» para escolher Meest ou se colares uma ligação Meest. Introduzido sozinho, um número postal vai para o correio emissor (`CV…PL` para a [Poczta Polska](carrier:poczta-polska), `CV…CA` para a [Canada Post](carrier:canada-post)), ou para o correio de destino (Ukrposhta para a Ucrânia). O Peek lê ligações de t.meest-group.com, dos sites nacionais meest.com (`parcel_number=`) e de tracking-iframe.meest.com, mas não o seguimento próprio de pl.meest.com.
 
 A Meest não indica fuso horário nos registos: o Peek lê-os na hora do local do registo e apresenta o histórico direto da Meest. Mantém o estado, o país de destino e, quando um parceiro no estrangeiro assegura a entrega, essa transportadora e o seu número: a página mostra por exemplo «Entrega: BOX NOW» (ou «Anunciada a BOX NOW, ainda não recebida» enquanto esse parceiro não tiver registo próprio), e o Peek acompanha diretamente essa transportadora quando a suporta. Não mostra data prevista, peso nem ponto de levantamento (confirma agência, horários e prazo junto da Meest). Números que a Meest conhece apenas como referência de parceiro não são seguidos e históricos antigos deixam de aparecer.
 

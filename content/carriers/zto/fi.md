@@ -3,7 +3,7 @@ title: ZTO Express -seuranta: 中通快递-numerot, tilat ja tuki
 description: Seuraa ZTO Express (中通快递) -pakettia Kiinassa: 12- ja 14-numeroiset koodit, 已签收 ja 已代收, ZTO International 771 -numerot, toimitusajat ja 95311.
 slug: zto-express-paketin-seuranta
 published: 2026-12-04
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Seuraa Manner-Kiinassa kulkevaa ZTO Express (中通快递, Zhongtong) -pakettia liittämällä sen 12- tai 14-numeroinen (`7`-alkuinen) rahtikirjanumero (`运单号`) yllä olevaan kenttään tai [ZTO:n kiinalaiseen seurantaan](https://www.zto.com/check). Shanghaissa 8. toukokuuta 2002 perustettu ZTO (38,52 miljardia pakettia vuonna 2025) kuljettaa paketteja Kiinan sisällä, kuten verkkotilauksia kiinalaiseen osoitteeseen tai huolitsijan varastoon, jossa `已签收` ("Signed for") tarkoittaa huolitsijan vastaanottaneen paketin. Kansainväliset lähetykset kulkevat [ZTO Internationalin](carrier:zto-international) kautta `771`-numeroilla osoitteessa ztoglobal.com, ja ZTO:n Manner-Kiinan tukilinja on `95311`.
@@ -16,7 +16,7 @@ ZTO kutsuu sitä rahtikirjanumeroksi (`运单号`). Peek tuntee kaksi muotoa. Ke
 | --- | --- |
 | `784920573280` | 12 numeroa: ZTO Express -rahtikirja, mutta myös [FedEx](carrier:fedex), [SF Express](carrier:sf-express) ja muut käyttävät 12 numeroa. |
 | `73184920573649` | 14 numeroa alkaen numerolla 7: myös ZTO Express, muoto jonka DPD, SEUR, BRT ja muut jakavat. |
-| `77100000000000` | 771 ja 11 numeroa lisää: ZTO Internationalin muoto. Peek kysyy ensin ZTO Internationalilta. |
+| `77100000000000` | 771 ja 11 numeroa lisää: ZTO Internationalin muoto. Peek kysyy myös ZTO Internationalilta. |
 
 Välilyönneillä ei ole merkitystä Peekissä. ZTO:n oma seuranta ottaa enintään 10 numeroa kerrallaan pilkulla tai välilyönnillä erotettuna.
 
@@ -80,7 +80,7 @@ ZTO Internationalin numerot löydät sen sivulta. Itse tilausta koskevissa asioi
 
 ## ZTO Express -paketin seuranta Peekillä
 
-Liitä numero [Peekiin](/): se seuraa yli 5 500 kuljetusyhtiötä. Pelkkä liitetty ZTO-numero ei riitä siihen, että Peek kysyisi ensin ZTO Expressiltä. Se kysyy osalta muista samaa muotoa käyttävistä kuljetusyhtiöistä (FedEx, DHL, BRT ja Colis Privé 12 numerolle, ei koskaan ZTO; DPD, SEUR ja BRT 14 numerolle; ZTO International ensin 771-numerolle), sitten seurantapalveluilta, ja näyttää sillä välin "Checking tracking services…". Jos ne löytävät paketin ja nimeävät ZTO Expressin, Peek kirjaa sen sinne ja kysyy ZTO:lta seuraavalla tarkistuksella. Seurantapalvelujen jälkeen 73- tai 79-alkuisille 14-numeroisille numeroille Peek tarkistaa ZTO:n oman seurannan selaimessa ja kirjaa paketin ZTO Expressille, jos se on ZTO:lla. Jos mitään ei löydy, numeron alla lukee "not found yet · Peek keeps checking". Jotta Peek lukisi ZTO:n oman seurannan heti alusta, napauta "Change" ja valitse ZTO Express kohdasta "Fits this number", tai hae ZTO tai 中通快递 (pelkkä 中通 tuo esiin myös ZTO Internationalin). Jo lisätyssä paketissa käytä toimintoa "Change carrier". Peekin ZTO-haku hyväksyy vain kaksi yllä mainittua muotoa: kaikille muille se ilmoittaa, että ZTO Express "doesn’t issue numbers like this one".
+Liitä numero [Peekiin](/): se seuraa yli 5 500 kuljetusyhtiötä. Pelkkä liitetty ZTO-numero ei riitä siihen, että Peek kysyisi ensin ZTO Expressiltä. Se kysyy osalta muista samaa muotoa käyttävistä kuljetusyhtiöistä (esim. DHL ja GLS 12 numerolle, ei koskaan ZTO; DPD ja BRT 14 numerolle, ja 771-numerolle myös ZTO International), sitten seurantapalveluilta, ja näyttää sillä välin "Checking tracking services…". Jos ne löytävät paketin ja nimeävät ZTO Expressin, Peek kirjaa sen sinne ja kysyy ZTO:lta seuraavalla tarkistuksella. Seurantapalvelujen jälkeen 73- tai 79-alkuisille 14-numeroisille numeroille Peek tarkistaa ZTO:n oman seurannan selaimessa ja kirjaa paketin ZTO Expressille, jos se on ZTO:lla. Jos mitään ei löydy, numeron alla lukee "not found yet · Peek keeps checking". Jotta Peek lukisi ZTO:n oman seurannan heti alusta, napauta "Change" ja valitse ZTO Express kohdasta "Fits this number", tai hae ZTO tai 中通快递 (pelkkä 中通 tuo esiin myös ZTO Internationalin). Jo lisätyssä paketissa käytä toimintoa "Change carrier". Peekin ZTO-haku hyväksyy vain kaksi yllä mainittua muotoa: kaikille muille se ilmoittaa, että ZTO Express "doesn’t issue numbers like this one".
 
 Peek lukee ZTO:n oman seurannan ja avaa selaimen, kun ZTO pyytää tarkistusta. Jokaisesta skannauksesta se näyttää vaiheen (taulukko yllä), sen tehneen ZTO-toimipisteen paikkakunnan (toimipisteen kiinankielisen nimen, jos Peek ei pysty paikantamaan sitä) ja tarkan ajan laitteesi aikavyöhykkeessä (peektracker.com-sivustolla sekä iPhone- ja Android-sovelluksissa historian alla oleva rivi nimeää sen). Se ei näytä arvioitua toimituspäivää. ZTO:n julkinen seuranta voi jättää pois paketin varhaisimmat skannaukset, ja samoin voi Peek. Peek seuraa vain ZTO-numeroa: huolitsijan numero lisätään erillisenä pakettina.
 

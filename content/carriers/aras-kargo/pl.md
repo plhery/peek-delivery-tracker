@@ -3,7 +3,7 @@ title: Śledzenie Aras Kargo: numery i statusy po polsku
 description: Śledź paczkę Aras Kargo: jak wygląda 13-cyfrowy numer, co znaczą tureckie statusy jak TESLİMAT ŞUBESİNDE po polsku i jak śledzi ją Peek.
 slug: sledzenie-aras-kargo
 published: 2026-11-22
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Aras Kargo (zapisywane też jako Aras Cargo) to firma kurierska w Turcji. Jej system śledzenia, w postaci odczytywanej przez Peek, zapisuje każdy etap po turecku. Numer przesyłki otrzymujesz od sklepu lub nadawcy — wklej go w pole powyżej. Własna wyszukiwarka Aras Kargo działa pod adresem kargotakip.araskargo.com.tr. Tabele poniżej tłumaczą tureckie statusy na język polski.
@@ -16,7 +16,7 @@ Kod Peek rozpoznaje numery Aras Kargo jako 13 cyfr. Te, które automatycznie ł�
 | --- | --- |
 | `6048291736542` | 13 cyfr zaczynających się od 60: format, który Peek łączy z Aras Kargo. 13-cyfrowych numerów używają też inni przewoźnicy, m.in. [Delhivery](carrier:delhivery), Econt, Ozon Logistics, Paquetexpress, Correos Chile, Yunda i Korea Post. |
 | `6548291736542` | 13 cyfr zaczynających się od 65: tak samo. |
-| `1482917365482` | 13 cyfr z innym początkiem: Peek nie przypisuje ich automatycznie do Aras, choć Peek odpytuje system Aras o dowolny numer z 13 cyfr. Jeśli sklep wskazuje Aras Kargo, wybierz Aras Kargo ręcznie (zobacz niżej). |
+| `1482917365482` | 13 cyfr z innym początkiem: Peek nie przypisuje ich automatycznie do Aras. Jeśli sklep wskazuje Aras Kargo, wybierz Aras Kargo ręcznie (zobacz niżej). |
 | `604829173654` | Tylko 12 cyfr. Gdy wybierzesz dla niego Aras Kargo, Peek wyświetli, że „nie wydaje takich numerów”. Sprawdź, czy nie brakuje cyfry. |
 
 Spacje nie przeszkadzają przy wklejaniu numeru do Peek. Działa również link do śledzenia Aras zawierający numer (kargotakip.araskargo.com.tr/mainpage.aspx z parametrem `code=` i numerem).

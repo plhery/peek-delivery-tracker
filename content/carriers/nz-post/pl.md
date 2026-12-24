@@ -91,7 +91,7 @@ Według nzpost.co.nz, od poniedziałku do piątku w godz. 8:00–17:30 (czasu no
 
 ## Śledzenie paczek NZ Post w Peek
 
-[Peek](/) od razu przypisuje NZ Post do numerów pocztowych zakończonych na `NZ` oraz 24-znakowych etykiet Courier. Ponieważ numery 20-cyfrowe mogą pokrywać się z innymi przewoźnikami, Peek pyta najpierw NZ Post i wskazuje go, gdy ma paczkę; jeśli nie rozstrzygnie, wybierz NZ Post przez „Zmień”. Działają też linki z nzpost.co.nz zawierające `trackid=`.
+[Peek](/) od razu przypisuje NZ Post do numerów pocztowych zakończonych na `NZ` oraz 24-znakowych etykiet Courier. O numer 20-cyfrowy Peek pyta NZ Post, gdy szukasz z Nowej Zelandii albo wpiszesz go na tej stronie; w innym wypadku wybierz NZ Post przez „Zmień”. Działają też linki z nzpost.co.nz zawierające `trackid=`.
 
 Peek pobiera własne śledzenie NZ Post i pokazuje status, każdy skan z sortownią na mapie oraz godzinę doręczenia. Pomija zdjęcie z doręczenia, nie wyświetla przewidywanej daty doręczenia ani punktu odbioru i nie potrafi przekierować paczki ani włączyć Leave my parcel.
 

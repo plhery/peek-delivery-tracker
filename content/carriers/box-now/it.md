@@ -3,7 +3,7 @@ title: Tracciamento BOX NOW: locker, codici PIN e stati
 description: Traccia un pacco BOX NOW in Grecia, Cipro, Bulgaria, Croazia o Slovenia: ID a 10 cifre, significato degli stati, PIN del locker, tempi di ritiro e contatti.
 slug: tracciamento-box-now
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 BOX NOW è un servizio pacchi che consegna nei propri locker automatici, aperti 24 ore su 24 e 7 giorni su 7, in Grecia, Cipro, Bulgaria, Croazia e Slovenia. In Croazia e Slovenia il negozio può anche far consegnare il pacco al tuo indirizzo contro firma. Traccia il pacco con il suo ID a 10 cifre sulla pagina «Track your parcel» del sito BOX NOW del tuo Paese, nell’app BOX NOW oppure nella casella qui sopra. Il numero arriva nell’e-mail e nell’SMS o messaggio Viber che ricevi quando il negozio prenota la spedizione.
@@ -88,7 +88,7 @@ Secondo l’accordo utenti di Cipro la chiamata al suo numero è gratuita; gli a
 
 ## Tracciare un pacco BOX NOW con Peek
 
-[Peek](/) non riconosce un pacco BOX NOW dalle sole 10 cifre, quindi chiede ai corrieri compatibili se conoscono il numero: BOX NOW e DHL eCommerce Iberia e, a seconda delle cifre e di come sono scritte, [DHL Express](carrier:dhl-express), ACS Courier, Geniki Taxydromiki o Packeta e, a seconda del tuo paese, DHL Freight. Se nessuno lo conosce, Peek chiede poi a servizi di tracciamento e quindi a DPD Ireland ed Estafeta, a GLS Hungary se il numero inizia con 33 o 34, e a DHL Freight, se non l’ha già fatto. Se solo BOX NOW lo conosce, Peek imposta BOX NOW; se lo conoscono altri, scegli tu, salvo che DHL Express prevale quando lo conosce e né ACS né Geniki Taxydromiki lo conoscono. Altrimenti scegli «BOX NOW» con «Cambia». Un link alla pagina di tracciamento BOX NOW (`/track?track=…`, con o senza lingua nel percorso, come `/en/track`) su boxnow.gr, boxnow.cy, boxnow.bg, boxnow.hr o boxnow.si individua subito BOX NOW.
+[Peek](/) non riconosce un pacco BOX NOW dalle sole 10 cifre. Da Grecia, Bulgaria, Croazia, Cipro o Slovenia chiede a BOX NOW insieme ad altri corrieri compatibili con il numero e il paese, come Packeta, [DHL Express](carrier:dhl-express) o ACS Courier; da un altro paese, sceglilo tu. Se solo BOX NOW lo conosce, Peek imposta BOX NOW; se lo conoscono altri, scegli tu, salvo che DHL Express prevale quando lo conosce e né ACS né Geniki Taxydromiki lo conoscono. Altrimenti scegli «BOX NOW» con «Cambia». Un link alla pagina di tracciamento BOX NOW (`/track?track=…`, con o senza lingua nel percorso, come `/en/track`) su boxnow.gr, boxnow.cy, boxnow.bg, boxnow.hr o boxnow.si individua subito BOX NOW.
 
 Peek mostra quindi lo stato, la cronologia con la località di ogni scansione, il giorno di consegna previsto durante il tragitto, il Paese di destinazione, l’orario di consegna e il nome e l’indirizzo del locker quando il pacco è in attesa o ritirato, con l’ultimo giorno per il ritiro finché attende. Esclude la posizione del locker sulla mappa, la dimensione dello scomparto, il pagamento e il mittente.
 

@@ -3,7 +3,7 @@ title: NZ Post tracking: numbers, statuses and missed parcels
 description: Track an NZ Post or CourierPost parcel: where the tracking number is, what each status means, card left, Collect my parcel, delays and how to contact NZ Post.
 slug: nz-post-tracking
 published: 2026-10-15
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 NZ Post is New Zealand's state-owned postal service, and its CourierPost courier services are tracked the same way. You can follow a parcel with NZ Post's [Track a parcel](https://www.nzpost.co.nz/tools/tracking) tool on nzpost.co.nz, in the [NZ Post app](https://www.nzpost.co.nz/personal/app) or by pasting the number in the box above.
@@ -91,7 +91,7 @@ As read on nzpost.co.nz on 15 December 2026, NZ Post's phone lines are open Mond
 
 ## Tracking NZ Post parcels with Peek
 
-[Peek](/) names NZ Post by shape alone (without waiting on tracking services) for 24-character courier labels (16 digits, 3 letters, 3 digits and 2 letters) and for almost all 13-character postal numbers ending `NZ` with a valid check digit — except seven two-letter prefixes: `PS` (which Peek checks with NZ Post and then [Bulgarian Posts](carrier:bulgarian-posts)), and `PZ`, `XR`, `XT`, `XU`, `XW` or `XY` (which Peek checks with NZ Post and [Chronopost](carrier:chronopost), asking NZ Post first from New Zealand or from the box on this page, and Chronopost first otherwise). Peek asks NZ Post about a 20-digit courier parcel number when you track from New Zealand or type it in the box on this page, or once a tracking service names NZ Post (a `00` number with a valid SSCC check digit also goes to Swiss Post Cargo and DSV, wherever you are); otherwise, or if it can't settle, pick NZ Post with "Change". Links from www.nzpost.co.nz with the number after `trackid=` work too. If you pick NZ Post by hand, Peek accepts only a 20-digit number, a 24-character courier label or a valid 13-character postal number.
+[Peek](/) names NZ Post by shape alone (without waiting on tracking services) for 24-character courier labels (16 digits, 3 letters, 3 digits and 2 letters) and for almost all 13-character postal numbers ending `NZ` with a valid check digit — except six two-letter prefixes: `PZ`, `XR`, `XT`, `XU`, `XW` and `XY`, which Peek checks with NZ Post and [Chronopost](carrier:chronopost) together. Peek asks NZ Post about a 20-digit courier parcel number when you track from New Zealand or type it in the box on this page, or once a tracking service names NZ Post (a `00` number with a valid SSCC check digit also goes to Swiss Post Cargo and DSV, wherever you are); otherwise, or if it can't settle, pick NZ Post with "Change". Links from www.nzpost.co.nz with the number after `trackid=` work too. If you pick NZ Post by hand, Peek accepts only a 20-digit number, a 24-character courier label or a valid 13-character postal number.
 
 Peek reads NZ Post's own tracking and shows the status, each scan with its depot on a map and the time of delivery. NZ Post reports overseas scans on Auckland's clock, so Peek re-dates scans abroad to that country's clock where the depot or origin names one; under the timeline it shows "Times are in your time zone:" and the zone's name. It drops the delivery photo, shows no expected delivery date or collection location, and can't redirect a parcel or set Leave my parcel. The parcel's page has an "Open the NZ Post website" link (NZ Post's tracking page for that number, or the link you pasted; when only a tracking service answered, a link to that service's site instead).
 

@@ -19,10 +19,10 @@ Asendia 由法国邮政（La Poste）与瑞士邮政（Swiss Post）共同持有
 | `ASE48291736` | `ASE` 后接 8 至 37 位字母或数字：Asendia。 |
 | `AS482917367US` | `AS` + 9 位数字 + `US`：Asendia。 |
 | `AHOY48291736` | `AHOY` 后接 8 位字母或数字：Asendia。 |
-| `ESUS482917364` | `ESUS` 后接 9 位数字：Asendia 或 [DHL eCommerce](carrier:dhl-ecommerce)。 |
+| `ESUS482917364` | `ESUS` 后接 9 位数字：Easyship，不是 Asendia。 |
 | `RR482917367CH` | 国际邮件单号：属于签发该单号的邮政机构，此处为[瑞士邮政（Swiss Post）](carrier:swiss-post)。 |
 | `LA482917367FR` | 法国的国际邮件单号：[法国邮政（La Poste / Colissimo）](carrier:la-poste)。 |
-| `EEUS482917364US0` | eBay 国际运输（eBay International Shipping）单号：Asendia 或 DHL eCommerce。 |
+| `EEUS482917364US0` | eBay 国际运输（eBay International Shipping）单号：Asendia 或 [DHL eCommerce](carrier:dhl-ecommerce)。 |
 
 许多 Asendia 包裹直接使用末端派送邮政的国际单号：两位字母 + 九位数字 + 两位字母，其中最后两位代表签发邮政（`CH` 为瑞士邮政、`FR` 为法国邮政、`GB` 为[英国皇家邮政（Royal Mail）](carrier:royal-mail)）。请注意区分：`AS…US` 属于 Asendia，而 `AS…CH` 属于瑞士邮政。若单号查不到结果，Asendia 建议确认自己正在访问其官方查询页面。更多说明请见[运单号格式指南](guide:tracking-number-formats)（英文）。
 
@@ -78,7 +78,7 @@ Asendia 未向购物者公布客服电话、电子邮箱或服务时间。收件
 
 ## 使用 Peek 跟踪 Asendia 包裹
 
-对于 `ASE`、`AS…US` 和 `AHOY` 单号，[Peek](/) 会直接识别为 Asendia；对于 `ESUS` 单号，Peek 会同时向 Asendia 和 DHL eCommerce 查询。你也可以直接粘贴 track.asendia.com 或 A1 tracking 的链接。国际邮政单号会默认归属签发邮政；如果卖家称其由 Asendia 承运，或提供的是不含快递特征的编号，可在添加时点击“更换”手动选择 Asendia。
+对于 `ASE` 加 8 位数字、`AS…US` 和 `AHOY` 单号，[Peek](/) 会直接识别为 Asendia；对于 `EEUS` 单号，Peek 会同时向 Asendia 和 DHL eCommerce 查询。你也可以直接粘贴 track.asendia.com 或 A1 tracking 的链接。国际邮政单号会默认归属签发邮政；如果卖家称其由 Asendia 承运，或提供的是不含快递特征的编号，可在添加时点击“更换”手动选择 Asendia。
 
 Peek 会优先查询 Asendia USA 的 A1 系统；若 A1 无响应，则通过浏览器打开 Asendia 欧洲公司使用的 track.asendia.com。该网站需要填写收件邮编才会显示详细扫描（在 Peek 添加包裹时“收件邮编”为可选字段）；若未填邮编，Peek 会读取该页面显示的当前状态，并在通用物流查询服务有记录时补充历史轨迹。
 

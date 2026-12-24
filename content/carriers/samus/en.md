@@ -3,7 +3,7 @@ title: SAMUS tracking: numbers, statuses and Vilnius pickup
 description: Track a SAMUS letter or parcel in Lithuania: where the number is, what the Lithuanian statuses mean, where to collect it and how to reach SAMUS.
 slug: samus-tracking
 published: 2026-11-14
-updated: 2026-11-20
+updated: 2026-12-25
 ---
 
 SAMUS (UAB „SAMUS“) is a Lithuanian courier service for letters and parcels, working since 2011. It delivers for companies that have a contract with it: registered and express letters, letters handed to the recipient in person against a signature, and express parcels in Lithuania and abroad. You can track an item on [samus.lt, under "Parcel tracking"](https://www.samus.lt/en/parcel-tracking/), or paste the number into the box above.
@@ -93,7 +93,7 @@ Give the parcel number when you write. For the order itself, a return or a refun
 
 ## Track a SAMUS parcel with Peek
 
-[Peek](/) can't tell a SAMUS item by its number alone. A number in SAMUS's form, two letters, nine digits and LT, is a postal number to Peek. While you add it ("Checking tracking services…"), Peek asks Lietuvos paštas and Chronopost, which know numbers of that shape, then tracking services. If one of them has the item, the carrier list says so; if a service names SAMUS with scans that show the item moving, Peek picks SAMUS. If none has it yet, the list says "Not found by tracking services yet. Peek will keep checking after you add it."
+[Peek](/) can't tell a SAMUS item by its number alone. A number in SAMUS's form, two letters, nine digits and LT, is a postal number to Peek. While you add it ("Checking tracking services…"), Peek asks Lietuvos paštas, which knows numbers of that shape, then tracking services. If one of them has the item, the carrier list says so; if a service names SAMUS with scans that show the item moving, Peek picks SAMUS. If none has it yet, the list says "Not found by tracking services yet. Peek will keep checking after you add it."
 
 To follow the item as SAMUS's, press "Change" and type "SAMUS" in "Search carriers". "UAB SAMUS" finds it too. It isn't listed under "Fits this number". On an item you've already added, press "Change carrier".
 

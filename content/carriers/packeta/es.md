@@ -77,7 +77,7 @@ Packeta ofrece líneas telefónicas propias en sus mercados centroeuropeos y en 
 
 ## Seguir un paquete de Packeta con Peek
 
-[Peek](/) reconoce al instante una `Z` seguida de diez cifras como envío de Packeta. Si pegas diez cifras sin la `Z`, el formato coincide con varios transportistas: Peek consulta a Packeta (junto a DHL eCommerce España y BOX NOW) siempre que la primera cifra no sea `0` y escribas los números seguidos o agrupados `3-4-3`, y se queda con el que conoce el envío; también puedes pulsar «Cambiar» y elegir Packeta manualmente. Funcionan los enlaces de `tracking.packeta.com` (y los de `packeta.com` con `id=`), así como los de `zasilkovna.cz` que incluyan el código `Z`. No hace falta código postal.
+[Peek](/) reconoce al instante una `Z` seguida de diez cifras como envío de Packeta. Si pegas diez cifras sin la `Z`, el formato coincide con varios transportistas: Peek consulta a Packeta (junto a otros) siempre que la primera cifra no sea `0` y escribas los números seguidos o agrupados `3-4-3`, y se queda con el que conoce el envío; también puedes pulsar «Cambiar» y elegir Packeta manualmente. Funcionan los enlaces de `tracking.packeta.com` (y los de `packeta.com` con `id=`), así como los de `zasilkovna.cz` que incluyan el código `Z`. No hace falta código postal.
 
 Peek lee el seguimiento de Packeta en inglés y muestra las frases tal como las escribe Packeta (con etapas generales traducidas como «Devuelto al remitente»): el estado global, los 20 escaneos más recientes, la tienda remitente, la hora de entrega y la dirección del punto de recogida o Z-BOX cuando el envío va allí (no aparece en entregas a domicilio ni en devoluciones).
 

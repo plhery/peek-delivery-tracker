@@ -21,7 +21,7 @@ La regola indicata da Dragonfly è semplice: il codice inizia con lettere e term
 | `CRIN48291736405829` | `CRIN` e 14 cifre, presente su alcuni pacchi. |
 | `BKMZ482917364058` | Lettere seguite da cifre: riferimento interno di un negozio, anch’esso accettato. |
 
-Il numero non funziona sulla pagina di tracciamento? Dragonfly indica tre motivi: il venditore non ha ancora trasmesso i dati del pacco, il codice non è composto da lettere seguite da cifre oppure ha più di tre mesi. Se il problema continua, contatta il negozio. Peek assegna i codici `CRIN` con 13 cifre invece di 14 a [Colis Privé](carrier:colis-prive), non a Intelcom. Per altri formati consulta [a quale corriere appartiene un codice](guide:tracking-number-formats).
+Il numero non funziona sulla pagina di tracciamento? Dragonfly indica tre motivi: il venditore non ha ancora trasmesso i dati del pacco, il codice non è composto da lettere seguite da cifre oppure ha più di tre mesi. Se il problema continua, contatta il negozio. Da un `CRIN` con 13 cifre invece di 14 Peek non riconosce nessun corriere: ricontrolla le cifre. Per altri formati consulta [a quale corriere appartiene un codice](guide:tracking-number-formats).
 
 I resi ricevono un numero di tracciamento Dragonfly dedicato: tienilo a portata di mano perché l’autista può chiedertelo.
 
@@ -80,7 +80,7 @@ Gli operatori vedono le stesse informazioni della pagina di tracciamento: tieni 
 
 ## Tracciare Intelcom / Dragonfly con Peek
 
-[Peek](/) riconosce subito i codici `INTLCM` come quelli sopra e qualsiasi link intelcom.ca o dragonflyshipping.ca con `tracking-id=`, qualunque sia la forma del numero. Un codice `CRIN` a 14 cifre viene assegnato solo se un servizio di tracciamento indica Intelcom; altrimenti seleziona «Intelcom / Dragonfly» con «Cambia» quando lo aggiungi, o con «Cambia corriere» su un pacco già salvato. I riferimenti propri dei negozi non vengono riconosciuti dal solo numero, ma scegliendo Intelcom / Dragonfly Peek li invia così come sono.
+[Peek](/) riconosce subito i codici `INTLCM` come quelli sopra e qualsiasi link intelcom.ca o dragonflyshipping.ca con `tracking-id=`, qualunque sia la forma del numero. Per un codice `CRIN` a 14 cifre interroga direttamente Intelcom. I riferimenti propri dei negozi non vengono riconosciuti dal solo numero: seleziona «Intelcom / Dragonfly» con «Cambia» quando li aggiungi, o con «Cambia corriere» su un pacco già salvato, e Peek li invia così come sono.
 
 Peek legge direttamente il tracciamento di Dragonfly e mantiene i testi di stato in inglese, anche per i pacchi in Québec. Ogni evento riporta l’orario esatto, mentre Dragonfly non indica il luogo. Peek mostra la consegna prevista (una fascia oraria quando il pacco è con l’autista e un giorno prima di allora) e il nome del mittente per grandi negozi come Amazon, Walmart o Canadian Tire. Quando Dragonfly indica il destinatario, Peek ti mostra anche il suo nome, sotto «Destinatario»; chi riceve da te il pacco condiviso non lo vede. Scarta nome dell’autista, telefono e foto di consegna, e non mostra punti di ritiro né peso. Non può modificare la consegna né mostrare la foto.
 

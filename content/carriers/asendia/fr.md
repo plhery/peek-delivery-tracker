@@ -81,7 +81,7 @@ Côté arnaques, Asendia indique qu'elle n'envoie d'e-mails que depuis des adres
 
 ## Suivre un colis Asendia avec Peek
 
-[Peek](/) reconnaît tout de suite les numéros `ASE`, `AS…US` et `AHOY`. Tu peux aussi coller un lien de track.asendia.com ou d'A1 Tracking. Un numéro postal international est attribué à la poste qui l'a émis, jamais à Asendia, sauf si tu choisis Asendia toi-même. Si la boutique te donne une référence qui ne désigne aucun transporteur, choisis Asendia avec « Changer de transporteur » : A1 répond à certaines références de partenaires ou de boutiques.
+[Peek](/) reconnaît tout de suite les numéros `ASE` à 8 chiffres, `AS…US` et `AHOY`. Tu peux aussi coller un lien de track.asendia.com ou d'A1 Tracking. Un numéro postal international est attribué à la poste qui l'a émis, jamais à Asendia, sauf si tu choisis Asendia toi-même. Si la boutique te donne une référence qui ne désigne aucun transporteur, choisis Asendia avec « Changer de transporteur » : A1 répond à certaines références de partenaires ou de boutiques.
 
 Peek interroge d'abord le suivi A1 d'Asendia USA. Si A1 ne répond pas, il ouvre dans un navigateur track.asendia.com, le site des sociétés européennes d'Asendia. Ce site ne montre les scans qu'avec le code postal de livraison, un champ facultatif quand tu ajoutes le colis ; sans lui, Peek y lit le statut actuel, et l'historique vient des services de suivi universels quand ils en ont un.
 
@@ -103,9 +103,9 @@ Asendia ne donne pas de délai aux destinataires et renvoie à l'e-mail d'expéd
 
 La filiale britannique d'Asendia, dont le siège est à Hounslow, près de l'aéroport d'Heathrow. Son centre de tri d'Heathrow remet les colis aux transporteurs qui livrent ensuite.
 
-### Pourquoi mon numéro Asendia est-il reconnu comme Colis Privé ?
+### Pourquoi Peek ne reconnaît-il pas ma référence en ASD ?
 
-Une référence de 12 caractères commençant par ASD ressemble à un numéro [Colis Privé](carrier:colis-prive), et elle est donc proposée comme tel. Si la boutique dit que c'est Asendia, choisis Asendia avec « Changer de transporteur ».
+Une référence `ASD` suivie de 9 chiffres ne désigne pas Asendia à elle seule. Si la boutique dit que c'est Asendia, choisis Asendia avec « Changer de transporteur ».
 
 :::sources
 - [Asendia Benelux : FAQ](https://www.asendiabenelux.com/fr/contact/faq/) – partenaires de livraison, reprogrammation, numéro de suivi, écarts entre les scans, demandes réservées aux entreprises, colis non reçu

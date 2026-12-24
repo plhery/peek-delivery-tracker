@@ -3,7 +3,7 @@ title: Rastreamento DHL eCommerce Ibéria: status e ServicePoints
 description: Rastreie encomendas DHL eCommerce na Espanha ou Portugal: significado dos status, entregas não realizadas, ServicePoints, CTT Express e danos ou extravios.
 slug: dhl-ecommerce-iberia-tracking
 published: 2026-11-26
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 A DHL eCommerce Ibéria (DHL eCommerce Iberia, anteriormente DHL Parcel Iberia — nome que ainda aparece em alguns locais) é a rede de encomendas da DHL na Espanha e em Portugal. Cole o código na caixa acima para rastrear; na página da encomenda, "Abrir o site de DHL eCommerce Iberia" leva ao mesmo envio no próprio rastreador da DHL. O código vem da loja remetente.
@@ -69,7 +69,7 @@ Procure os canais da DHL eCommerce no site da DHL do país de entrega (Espanha o
 
 ## Acompanhe encomendas DHL eCommerce Ibéria com o Peek
 
-Para duas letras, 7 dígitos e `0` (exceto códigos `AD…` e `QR…`, que o Peek atribui de imediato à [Allegro One](carrier:allegro-one) e à Qwintry), o [Peek](/) consulta DHL eCommerce Iberia, [GLS Italy](carrier:gls-it) e [TNT Itália](carrier:tnt-it), além de outras transportadoras para algumas combinações de letras; se só a DHL eCommerce Iberia conhecer o código, o Peek o identifica, e se outra transportadora também o conhecer, você escolhe a sua, mas a [DHL eCommerce](carrier:dhl-ecommerce) prevalece num código `GM` que conheça. Para 10 dígitos, consulta DHL eCommerce Iberia, Packeta e BOX NOW — além de DHL Freight (de Portugal ou sem país identificado, apenas se as demais não encontrarem) e DHL Express primeiro quando o dígito verificador bate (junto com ACS Courier e Geniki Taxydromiki, que passam no mesmo teste); se a DHL Express também reconhecer o código, ela prevalece. Se marcas diferentes reconhecerem ou nenhuma reconhecer, escolha em "Trocar transportadora". Códigos `JJD` no formato da tabela acima são atribuídos à DHL eCommerce Iberia na hora. Demais códigos da DHL (12 ou 22 dígitos, outros `JJD`, números postais) só funcionam depois de escolher "DHL eCommerce Iberia" ali, sem exigir código postal.
+Para duas letras, 7 dígitos e `0` (exceto códigos `AD…` e `QR…`, que o Peek atribui de imediato à [Allegro One](carrier:allegro-one) e à Qwintry), o [Peek](/) consulta DHL eCommerce Iberia, [GLS Italy](carrier:gls-it) e [TNT Itália](carrier:tnt-it), além de outras transportadoras para algumas combinações de letras; se só a DHL eCommerce Iberia conhecer o código, o Peek o identifica, e se outra transportadora também o conhecer, você escolhe a sua, mas a [DHL eCommerce](carrier:dhl-ecommerce) prevalece num código `GM` que conheça. Para 10 dígitos, consulta outras transportadoras, como Packeta ou, quando o dígito verificador bate, DHL Express, que prevalece se reconhecer o código; a DHL eCommerce Iberia só é consultada da Espanha ou de Portugal, em último caso. De outro país, selecione-a você mesmo. Se marcas diferentes reconhecerem ou nenhuma reconhecer, escolha em "Trocar transportadora". Códigos `JJD` no formato da tabela acima são atribuídos à DHL eCommerce Iberia na hora. Demais códigos da DHL (12 ou 22 dígitos, outros `JJD`, números postais) só funcionam depois de escolher "DHL eCommerce Iberia" ali, sem exigir código postal.
 
 Links de envio da página da DHL eCommerce Iberia em espanhol, português ou inglês (`/LiveTracking/ModificarEnvio/`, `ModificarMeuEnvio` ou `ModifyMyShipment`) também podem ser colados e apontam direto para DHL eCommerce Iberia independentemente do formato (qualquer código postal no link é descartado, pois não é necessário).
 

@@ -3,7 +3,7 @@ title: iMile sūtījumu izsekošana: numuri, statusi un piegāde
 description: Sekojiet iMile sūtījumam: kā izskatās iMile numuri, ko nozīmē angļu skenējumi, kas piegādā jūsu valstī un kā sazināties ar iMile.
 slug: imile-sutijuma-izsekosana
 published: 2026-11-29
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 iMile ir e-komercijas piegādes uzņēmums, kas dibināts Dubaijā 2017. gadā. Tas pārvadā sūtījumus pāri robežām, tostarp no Ķīnas, kārto muitošanu un dažās valstīs pēdējo jūdzi piegādā ar saviem kurjeriem. Sekojiet numuram pašas iMile lapā, [imile.com/track](https://www.imile.com/en/track), vai laukā augstāk. Numuru atsūta veikals jūsu pasūtījuma nosūtīšanas detaļās.
@@ -17,7 +17,7 @@ iMile nepublicē numura paraugu. Formāti, kādi mēdz būt iMile sūtījumiem, 
 | `IM06010000000000` | IM, 0601 un desmit cipari: iMile. |
 | `IM00000000000000` | IM un 14 cipari: arī iMile. |
 | `6010125000000` | 13 cipari, kas sākas ar 6, un nākamie seši ir datuma formā (mēnesis, diena, gads): pašas iMile pavadzīmes numurs. |
-| `49000000000000` | 14 cipari, kas sākas ar 49: redzēti uz iMile sūtījumiem Itālijā. Arī DPD, BRT un Chronopost izmanto 14 ciparus, tāpēc ar pašu formu nepietiek, bet Peek jautā iMile starp pirmajiem. |
+| `49000000000000` | 14 cipari, kas sākas ar 49: redzēti uz iMile sūtījumiem Itālijā. Arī DPD, BRT un Chronopost izmanto 14 ciparus, tāpēc ar pašu formu nepietiek, bet Peek jautā arī iMile. |
 | `3000000000000` | 13 cipari, kas sākas ar 3: bieži pieder iMile, taču arī FAN Courier un citi pārvadātāji 13 ciparu numurus sāk ar 3. Ar pašu formu nepietiek: Peek jautā iMile kopā ar tiem. |
 | `2000000000000` | Citi 13 ciparu numuri: nav kāds no iMile formātiem. Delhivery, Yunda un Korea Post izmanto 13 ciparus. |
 | `LP00000000000000` | Nav iMile, bet gan [Cainiao](carrier:cainiao) — AliExpress loģistikas atsauce. |
@@ -98,7 +98,7 @@ Par pašu pasūtījumu veikals būs ātrāks. Tas pasūtīja iMile un var atvēr
 
 ## Sekojiet iMile sūtījumam ar Peek
 
-[Peek](/) uzreiz atpazīst `IM0601…` numurus kā iMile. Citiem 14 ciparu IM numuriem, 14 ciparu numuriem, kas sākas ar 49, un 13 ciparu numuriem, kas sākas ar 6 vai 3, ko izmanto arī citi pārvadātāji, ar pašu formu nepietiek: ielīmējiet to tik un tā, Peek seko vairāk nekā 5 500 pārvadātājiem. Kad pievienojat numuru, Peek jautā pārvadātājiem, kuru numuri izskatās līdzīgi — iMile starp pirmajiem numuriem, kas sākas ar 49, un datuma formas numuriem, kas sākas ar 6 — un parāda „iMile has this parcel.“, tiklīdz iMile to pazīst. Ja neviens vēl neatbild vai parādās nepareizs pārvadātājs, izvēlieties iMile ar „Change“. Saites no imile.com izsekošanas lapas (`/track?waybillNo=`) tiek nolasītas kā iMile.
+[Peek](/) uzreiz atpazīst `IM0601…` numurus kā iMile. Citiem 14 ciparu IM numuriem, 14 ciparu numuriem, kas sākas ar 49, un 13 ciparu numuriem, kas sākas ar 6 vai 3, ko izmanto arī citi pārvadātāji, ar pašu formu nepietiek: ielīmējiet to tik un tā, Peek seko vairāk nekā 5 500 pārvadātājiem. Kad pievienojat numuru, Peek jautā pārvadātājiem, kuru numuri izskatās līdzīgi — arī iMile par numuriem, kas sākas ar 49, un datuma formas numuriem, kas sākas ar 6 — un parāda „iMile has this parcel.“, tiklīdz iMile to pazīst. Ja neviens vēl neatbild vai parādās nepareizs pārvadātājs, izvēlieties iMile ar „Change“. Saites no imile.com izsekošanas lapas (`/track?waybillNo=`) tiek nolasītas kā iMile.
 
 Peek nolasa iMile izsekotāju angļu valodā. Tas rāda statusu, vēsturi ar katra skenējuma centru vai pilsētu kartē un galamērķa valsti, skenējumu laikus nolasot pēc šīs valsts pulksteņa un rādot jūsu ierīces laika joslā. Sūtījumam, ko Cainiao iMile uzdevumā izved no Ķīnas, Peek pirms iMile vēstures pievieno agrākos Cainiao skenējumus (paņemšana, šķirošana, eksports, lidojums, imports).
 

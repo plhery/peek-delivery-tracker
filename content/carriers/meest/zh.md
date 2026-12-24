@@ -3,7 +3,7 @@ title: Meest 物流查询：运单号、状态含义与联系方式
 description: 查询发往乌克兰、美国、加拿大或中国至欧洲的 Meest 包裹：集运与邮政单号格式、英文状态中文含义、末端合作商、理赔与客服电话。
 slug: meest-wuliu-chaxun
 published: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-25
 ---
 
 Meest 是一家起源于乌克兰的国际包裹集团，在美国、加拿大、英国和波兰均设有机构，旗下的 Meest International 负责跨境运送网店订单。你可以在集团总查询页 t.meest-group.com、所在国家的 meest.com 包裹查询页，或上方输入框查询包裹。单号在发货确认函、面单或商家的发货邮件中。
@@ -73,7 +73,7 @@ t.meest-group.com 仅显示乌克兰语步骤；Meest 美国、加拿大和英�
 
 ## 用 Peek 跟踪 Meest 包裹
 
-[Peek](/) 能直接识别 Meest 集运单号（`CV4829173CA64058G`）及 `ANS…UA` 格式（`ANS4829173640582UA`），只向 Meest 查询即可确定。对于 IHB 加 10 位数字，Peek 会同时问 Meest 和 HR Parcel 并选择查到的那一家。邮政单号（含 CV 开头）和寄件人参考号只有在你点“更换”选“Meest”或粘贴 Meest 链接时才会查 Meest。直接输入邮政单号时，会发往签发它的邮政（常同时问 Chronopost：如 CV…PL 问 Poczta Polska、CV…CA 问 Canada Post）或目的国邮政（乌克兰为 Ukrposhta）；CV…US 则只问 Chronopost 和物流查询服务。Peek 能读取来自 t.meest-group.com、各国 meest.com（含 `parcel_number=`）及 tracking-iframe.meest.com 的链接，但读不了 Meest Post 在 meestpost.com 上的查询链接（pl.meest.com 的查询框会跳转到那里）。
+[Peek](/) 能直接识别 Meest 集运单号（`CV4829173CA64058G`）及 `ANS…UA` 格式（`ANS4829173640582UA`），只向 Meest 查询即可确定。对于 IHB 加 10 位数字，Peek 会同时问 Meest 和 HR Parcel 并选择查到的那一家。CV…US 单号也会询问 Meest；其他邮政单号和寄件人参考号只有在你点“更换”选“Meest”或粘贴 Meest 链接时才会查 Meest。直接输入邮政单号时，会发往签发它的邮政（如 CV…PL 问 Poczta Polska、CV…CA 问 Canada Post）或目的国邮政（乌克兰为 Ukrposhta）。Peek 能读取来自 t.meest-group.com、各国 meest.com（含 `parcel_number=`）及 tracking-iframe.meest.com 的链接，但读不了 Meest Post 在 meestpost.com 上的查询链接（pl.meest.com 的查询框会跳转到那里）。
 
 Meest 扫描不带时区：Peek 按扫描发生地的当地时间读取并列出 Meest 自有历史。Peek 会保留状态、目的国以及海外合作商接手时的承运商和单号——例如包裹页会显示“由 BOX NOW 派送”（在对方仅收到预报、尚无自身扫描时显示“BOX NOW 已收到预报，尚未收到包裹”），若 Peek 能直接跟踪该承运商，就会继续在对方处跟进。
 

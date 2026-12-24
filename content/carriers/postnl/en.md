@@ -3,7 +3,7 @@ title: PostNL tracking: numbers, statuses and delivery abroad
 description: PostNL tracking outside the Netherlands: what NL and 3S numbers mean, what postnl.post's statuses say, who delivers in your country and who to ask when it stalls.
 slug: postnl-tracking
 published: 2026-10-22
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 PostNL is the Dutch post. It sends parcels and letters from Dutch shops abroad, and through Spring GDS, its international arm, it carries parcels for online sellers around the world. Both are tracked on PostNL's international site, [postnl.post](https://postnl.post/), or in the box above. In your country, a local carrier, often the national post, delivers the parcel. The number is in the shop's shipping email or on your order page.
@@ -86,7 +86,7 @@ For anything else, the shop or marketplace you bought from is the quickest route
 
 ## Track a PostNL parcel with Peek
 
-[Peek](/) names PostNL by its shape alone for almost all 13-character postal numbers ending `NL` with a valid check digit, and for `3S` barcodes with a four-letter customer code followed by 7, 8 or 9 digits (13 to 15 characters). Seven `…NL` prefixes work differently: `PZ`, `XR`, `XT`, `XU`, `XW` and `XY` are taken for [Chronopost](carrier:chronopost) by shape alone, and for `PS`, Peek asks Bulgarian Posts instead. If Peek names another carrier, pick PostNL with "Change".
+[Peek](/) names PostNL by its shape alone for almost all 13-character postal numbers ending `NL` with a valid check digit, and for `3S` barcodes with a four-letter customer code followed by 7, 8 or 9 digits (13 to 15 characters). Six `…NL` prefixes work differently: `PZ`, `XR`, `XT`, `XU`, `XW` and `XY` are taken for [Chronopost](carrier:chronopost) by shape alone. If Peek names another carrier, pick PostNL with "Change".
 
 A `3S` barcode with three letters and 8 to 10 digits goes to [DHL eCommerce Netherlands](carrier:dhl-ecommerce-nl) by shape alone, though PostNL's own guidelines show three-letter codes too; a `3S` barcode with two letters is asked of DHL eCommerce Netherlands (not PostNL, because a domestic PostNL parcel needs the postcode first). Peek also asks PostNL directly for an 18-digit number starting `181`, and together with [Austrian Post](carrier:austrian-post) for a 22-digit number starting `78` (and from Mexico, Estafeta too). For any other shape, paste it all the same: Peek follows more than 5,500 carriers and lets you pick PostNL with "Change".
 

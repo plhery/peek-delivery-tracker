@@ -91,7 +91,7 @@ Volgens nzpost.co.nz, maandag tot en met vrijdag van 8:00 tot 17:30 Nieuw-Zeelan
 
 ## NZ Post-pakketten volgen met Peek
 
-[Peek](/) herkent NZ Post meteen bij internationale postale nummers die eindigen op `NZ` en bij koeriersetiketten van 24 tekens. Een 20-cijferig nummer wordt gedeeld met USPS en anderen, dus vraagt Peek eerst NZ Post en noemt het zodra het pakket daar bekend is; als het niet zeker kan kiezen, kies dan NZ Post via "Change". Links van nzpost.co.nz met `trackid=` werken ook.
+[Peek](/) herkent NZ Post meteen bij internationale postale nummers die eindigen op `NZ` en bij koeriersetiketten van 24 tekens. Bij een 20-cijferig nummer vraagt Peek het aan NZ Post als je vanuit Nieuw-Zeeland zoekt of het op deze pagina invult; kies anders NZ Post via "Change". Links van nzpost.co.nz met `trackid=` werken ook.
 
 Peek leest de eigen tracking van NZ Post en toont de status, elke scan met zijn depot op een kaart en het tijdstip van bezorging. Het laat de bezorgfoto weg, toont geen verwachte bezorgdatum of afhaallocatie, en kan een pakket niet omleiden of Leave my parcel instellen.
 

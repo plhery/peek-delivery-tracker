@@ -3,7 +3,7 @@ title: Meest Sendungsverfolgung: Nummern, Status und Kontakt
 description: Verfolge ein Meest-Paket aus den USA, Kanada, dem Vereinigten Königreich oder Polen: Nummernformate, Statusmeldungen, Abholung, Reklamation und Kontakte.
 slug: meest-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-11-29
+updated: 2026-12-25
 ---
 
 Meest ist eine aus der Ukraine stammende Paketgruppe mit Gesellschaften in den USA, Kanada, dem Vereinigten Königreich, Polen sowie einem europäischen Netz (Meest International) mit lokalen Zustellpartnern. Verfolge dein Paket im Gruppen-Tracking auf t.meest-group.com, auf der Parcel-Track-Seite deiner nationalen meest.com-Website oder direkt im Suchfeld oben. Die Sendungsnummer steht in deiner Versandbestätigung, auf dem Paketlabel oder in der Versandmail des Shops.
@@ -75,7 +75,7 @@ Die Kontaktwege laut den Meest-Websites:
 
 ## Meest-Pakete mit Peek verfolgen
 
-[Peek](/) erkennt die Konsolidierungsnummer (`CV4829173CA64058G`) und das Muster `ANS…UA` (`ANS4829173640582UA`) und fragt direkt Meest an („Meest hat dieses Paket.“). Bei `IHB` plus 10 Ziffern fragt Peek sowohl HR Parcel als auch Meest und wählt den Dienst, der das Paket kennt. Postnummern (einschließlich `CV…`) und Absenderreferenzen landen erst bei Meest, wenn du über „Ändern“ Meest auswählst oder einen Meest-Link einfügst. Allein eingegeben geht eine Postnummer an die ausstellende Post, oft zusammen mit [Chronopost](carrier:chronopost) (`CV…PL` an [Poczta Polska](carrier:poczta-polska), `CV…CA` an [Canada Post](carrier:canada-post)), oder an die Zielpost (Ukrposhta für die Ukraine); eine `CV…US`-Nummer geht nur an Chronopost und Tracking-Dienste. Peek liest Links von t.meest-group.com, Länderseiten auf meest.com (`parcel_number=`) und tracking-iframe.meest.com, nicht jedoch das eigene Tracking auf pl.meest.com.
+[Peek](/) erkennt die Konsolidierungsnummer (`CV4829173CA64058G`) und das Muster `ANS…UA` (`ANS4829173640582UA`) und fragt direkt Meest an („Meest hat dieses Paket.“). Bei `IHB` plus 10 Ziffern fragt Peek sowohl HR Parcel als auch Meest und wählt den Dienst, der das Paket kennt. Bei einer `CV…US`-Nummer fragt Peek auch Meest. Andere Postnummern und Absenderreferenzen landen erst bei Meest, wenn du über „Ändern“ Meest auswählst oder einen Meest-Link einfügst. Allein eingegeben geht eine Postnummer an die ausstellende Post (`CV…PL` an [Poczta Polska](carrier:poczta-polska), `CV…CA` an [Canada Post](carrier:canada-post)), oder an die Zielpost (Ukrposhta für die Ukraine). Peek liest Links von t.meest-group.com, Länderseiten auf meest.com (`parcel_number=`) und tracking-iframe.meest.com, nicht jedoch das eigene Tracking auf pl.meest.com.
 
 Meest sendet keine Zeitzone zu seinen Scans: Peek interpretiert sie in der Ortszeit des Scan-Orts und zeigt Meests eigenen Verlauf an. Peek übernimmt Status, Zielland und – sobald ein Partner im Ausland übernimmt – diesen Zusteller samt Nummer: Die Paketseite zeigt etwa „Zustellung durch BOX NOW“ (oder „Bei BOX NOW angekündigt, noch nicht eingetroffen“, solange dort noch kein eigener Scan vorliegt) und verfolgt diesen Partner direkt, sofern Peek ihn unterstützt. Voraussichtliches Lieferdatum, Gewicht und Abholstelle werden nicht angezeigt (Filiale, Öffnungszeiten und Abholfrist prüfst du direkt bei Meest). Nummern, die Meest nur als Partnerreferenz kennt, werden nicht verfolgt, und alte Verläufe fallen weg und erscheinen als nicht gefunden.
 

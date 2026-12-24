@@ -86,7 +86,7 @@ Posti 不对外提供客服邮箱。
 
 [Peek](/) 会立刻把 `JJFI` 单号识别为 Posti。包含 `/tracking/`、`/seuranta/` 或 `/uppfoljning/` 后接单号的 posti.fi 查件链接（即使前面带有 `/en/` 等语言路径）也会对任意单号直接指定 Posti，全程无需邮编。
 
-对于以 `FI` 结尾的邮政单号，Peek 会先询问 Posti 及 Chronopost，Posti 有记录即认定为 Posti；暂未查到时显示“…… 暂未找到。添加后 Peek 会继续查询。”登录 Peek 账号添加后，前 6 小时每小时查询一次，随后逐步拉长间隔；未登录账号则在 6 小时后停止查询，除非你开启“找到后通知我”，之后会每天查询一次直至添加满 30 天。对于上述 20 位 SSCC 条码，Peek 会同时查询 Posti、Matkahuolto、Swiss Post Cargo、PostNord 和 NZ Post。校验位有误时可点“更换”手动选择 Posti。境外单号可在“更换”或粘贴 posti.fi 链接后交由 Posti 追踪；否则 Peek 会先在原寄国邮政追踪，待原寄国邮政标明发往芬兰（或未标明目的地而你在芬兰追踪）时，Peek 用同一单号同步询问 Posti，只要 Posti 出现不早于原寄国最新节点的扫描便转到 Posti 跟踪，并保留先前轨迹。
+对于以 `FI` 结尾的邮政单号，Peek 会询问 Posti 及 Chronopost，Posti 有记录即认定为 Posti；暂未查到时显示“…… 暂未找到。添加后 Peek 会继续查询。”登录 Peek 账号添加后，前 6 小时每小时查询一次，随后逐步拉长间隔；未登录账号则在 6 小时后停止查询，除非你开启“找到后通知我”，之后会每天查询一次直至添加满 30 天。对于上述 20 位 SSCC 条码，Peek 会同时查询 Posti 和 Matkahuolto、PostNord 等其他公司。校验位有误时可点“更换”手动选择 Posti。境外单号可在“更换”或粘贴 posti.fi 链接后交由 Posti 追踪；否则 Peek 会先在原寄国邮政追踪，待原寄国邮政标明发往芬兰（或未标明目的地而你在芬兰追踪）时，Peek 用同一单号同步询问 Posti，只要 Posti 出现不早于原寄国最新节点的扫描便转到 Posti 跟踪，并保留先前轨迹。
 
 在爱沙尼亚、拉脱维亚和立陶宛，Posti 以 SmartPosti 品牌运营：在 Peek 快递列表中搜索该名称也能找到 Posti（标注“又名 SmartPosti”），粘贴 smartposti.ee 或 itella.ee（及其 .lv、.lt 域名）查件链接同样直接识别为 Posti。Peek 仅在 Posti 精确返回一票与你输入单号完全匹配的快件时才采纳结果，因此某些 SmartPosti 单号可能查不到，此时请直接前往 smartposti.ee 查询。
 

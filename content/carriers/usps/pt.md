@@ -3,7 +3,7 @@ title: Seguimento USPS: número, estados e encomendas dos EUA
 description: Segue uma encomenda USPS vinda dos Estados Unidos: onde está o código, o que significam os estados em inglês, alfândega, extravios e contactos USPS.
 slug: seguimento-usps
 published: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 A USPS, o United States Postal Service, é o serviço postal público dos Estados Unidos: chega a todas as moradas do país e inclui seguimento gratuito (USPS Tracking) na maioria dos seus serviços domésticos de encomendas e em muitos produtos internacionais, embora não em todos. Introduz o código no USPS Tracking em usps.com ou cola-o na caixa acima; nos Estados Unidos também podes enviá-lo por SMS para `28777`. Quem te dá o número é o remetente, normalmente no e-mail de envio da loja.
@@ -82,7 +82,7 @@ Páginas da USPS aqui citadas, lidas em 17 de novembro de 2026: em about.usps.co
 
 ## Seguir uma encomenda USPS com o Peek
 
-O [Peek](/) reconhece logo a USPS na maioria das etiquetas de 22 dígitos com validação certa, na maioria dos números de 26 dígitos em `92`, nos códigos `420` lidos por scanner (retirando o ZIP) e nos códigos `US` iniciados por `C` (exceto `CE` e `CV`), `E`, `L` ou `R` válidos. Nos formatos partilhados (números em `9261` ou `9361` e números de 20 dígitos), mostra «A verificar serviços de seguimento…», pergunta antes às restantes candidatas (DHL eCommerce, Austrian Post ou NZ Post) e aos serviços de seguimento, abrindo a página da USPS no fim. Se não aparecer, toca em «Alterar» em «Corresponde a este número» ou usa depois «Alterar transportadora». Uma ligação de seguimento usps.com com o código também funciona.
+O [Peek](/) reconhece logo a USPS na maioria das etiquetas de 22 dígitos com validação certa, na maioria dos números de 26 dígitos em `92`, nos códigos `420` lidos por scanner (retirando o ZIP) e nos códigos `US` iniciados por `C` (exceto `CE` e `CV`), `E`, `L` ou `R` válidos. Nos formatos partilhados (números em `9261` ou `9361` e, nos Estados Unidos, de 20 dígitos), mostra «A verificar serviços de seguimento…», pergunta antes às restantes candidatas (como a DHL eCommerce ou a Austrian Post) e aos serviços de seguimento, abrindo a página da USPS no fim. Se não aparecer, toca em «Alterar» em «Corresponde a este número» ou usa depois «Alterar transportadora». Uma ligação de seguimento usps.com com o código também funciona.
 
 O Peek abre o seguimento da USPS num navegador no seu servidor; se a USPS desviar ou recusar o pedido, completam os serviços de seguimento, nem sempre com todo o histórico. Mostra estado, leituras com local e hora lida no estado dos EUA e convertida para o teu dispositivo («Horas no teu fuso horário: …»), além do dia previsto e eventual janela de 2 horas, sem as instruções de entrega.
 

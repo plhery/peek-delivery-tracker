@@ -3,7 +3,7 @@ title: Vinted Go -paketin seuranta: koodit, automaatit ja apu
 description: Seuraa Vinted Go -pakettia Suomessa ja Euroopassa: seurantakoodit, tilojen merkitykset, 7 päivän noutoaika, noutokoodi ja miten toimit ongelmatilanteissa.
 slug: vinted-go-seuranta
 published: 2026-11-24
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Vinted Go on Vintedin oma toimituspalvelu, joka kuljettaa Vintedissä myytyjä paketteja pakettiautomaateista, pakettipisteistä ja naapuripisteistä toisiin noutopaikkoihin sekä tietyillä alueilla kotiovelle. Voit seurata pakettia suoraan Vintedin tilauskeskustelusta tai syöttämällä seurantakoodin [Vinted Gon seurantasivulle](https://vintedgo.com/en/tracking) tai yllä olevaan hakukenttään.
@@ -16,7 +16,7 @@ Vinted Go ei julkaise erillistä numeromuotoluetteloa, mutta Peek tunnistaa seur
 
 | Seurantakoodi (keksitty) | Mikä se on |
 | --- | --- |
-| `1748291736405812` | 16 numeroa, jotka alkavat `17` tai `18` ja läpäisevät tarkistusnumeron: Vinted Go -muoto. Myös DHL eCommerce, TNT ja Evri käyttävät 16-numeroisia koodeja, joten Peek tarkistaa koodin Vinted Golta ensisijaisena. |
+| `1748291736405812` | 16 numeroa, jotka alkavat `17` tai `18` ja läpäisevät tarkistusnumeron: Vinted Go -muoto. Myös DHL eCommerce, TNT ja Evri käyttävät 16-numeroisia koodeja, joten Peek tarkistaa koodin Vinted Golta. |
 | `1748291736405813` | 16 numeroa, joiden viimeinen tarkistusnumero ei täsmää: ei sovi Vinted Go -muotoon. |
 | `VGS48291736405812` | `VGS` sekä 13 tai 14 numeroa: vain Vinted Gon käyttämä koodi. |
 | `ABC4UW8917364058` | 16 merkkiä: 3 kirjainta, numero, `UW`, numero ja 9 kirjainta tai numeroa. Vinted Gon seuranta tunnistaa myös nämä koodit. |
@@ -81,7 +81,7 @@ Vinted Go ei tarjoa ostajille sähköpostiosoitetta tai yhteydenottolomaketta yl
 
 ## Vinted Go -paketin seuraaminen Peekissä
 
-[Peek](/) tunnistaa `VGS`-alkuiset koodit suoraan Vinted Go -lähetyksiksi ("Detected carrier"), samoin `vintedgo.com`-seurantalinkit. Pelkän 16-numeroisen `17`- tai `18`-alkuisen koodin (kun tarkistusnumero täsmää) kohdalla Peek kysyy ensin Vinted Golta ja DHL eCommercelta (sekä tietyissä numeroissa muilta yhtiöiltä) ja nimeää Vinted Gon, kun se tunnistaa paketin; `UW`-koodin se tarkistaa Vinted Golta. Jos oikea kuljettaja ei löydy heti, napauta "Change" tai pakettinäkymässä "Change carrier" ja valitse Vinted Go — Peek seuraa yli 5 500 kuljetusyhtiötä.
+[Peek](/) tunnistaa `VGS`-alkuiset koodit suoraan Vinted Go -lähetyksiksi ("Detected carrier"), samoin `vintedgo.com`-seurantalinkit. Pelkän 16-numeroisen `17`- tai `18`-alkuisen koodin (kun tarkistusnumero täsmää) kohdalla Peek kysyy Vinted Golta ja DHL eCommercelta (sekä tietyissä numeroissa muilta yhtiöiltä) ja nimeää Vinted Gon, kun se tunnistaa paketin; `UW`-koodin se tarkistaa Vinted Golta. Jos oikea kuljettaja ei löydy heti, napauta "Change" tai pakettinäkymässä "Change carrier" ja valitse Vinted Go — Peek seuraa yli 5 500 kuljetusyhtiötä.
 
 Peek hakee tapahtumat suoraan Vinted Gon seurannasta ilman tiliä tai postinumeroa ja näyttää tilan ("Label created", "Received by carrier", "In transit", "Ready for pickup", "Delivered", "Returned to sender"), lajittelukeskusten paikkakunnat sekä noutoautomaatin tai -pisteen nimen (ei kuitenkaan naapuripisteitä). Noutopaikan katuosoite, aukioloajat ja noutoajan päättymispäivä jäävät Vinted Gon omalle sivulle, eikä Vinted Go anna arvioitua toimituspäivää tai painoa. Jos Vinted Go luovuttaa paketin toiselle verkolle uudella koodilla (tai jos 16-merkkisen `UW`-koodin viimeiset 13 merkkiä vastaavat Poste Italianen koodia), Peek voi seurata pakettia myös siellä, jos se lukee kyseisen verkon seurantaa suoraan; Poste Italianen koodin se seuraa siellä heti, kun Postella on tuorein tapahtuma.
 

@@ -3,7 +3,7 @@ title: Cainiao jälgimine: numbrid, staatused ja kontaktid
 description: Jälgi AliExpressi Cainiao pakki: millised numbrid on Cainiao omad, mida iga staatus tähendab, kus ootab välja võtmata pakk ja kelle poole pöörduda.
 slug: cainiao-paki-jalgimine
 published: 2026-10-11
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Cainiao on Alibaba logistikakontsern: see saadab välismaale selliste platvormide nagu AliExpress müüjate pakke ning selle jälgimissait [global.cainiao.com](https://global.cainiao.com/) jälgib ainult Cainiao ja AliExpressi pakke. Sisesta number sinna või ülalolevasse kasti. AliExpressis asub number jaotises My Orders: leia tellimus ja klõpsa Tracking.
@@ -81,7 +81,7 @@ Hispaanias loetleb Ecoscootingu KKK numbrid +34 912 15 93 69, tasuta liini +34 8
 
 AliExpress annab sulle vahel kohaletoimetava vedaja enda numbri, näiteks SDA numbri Itaaliasse mineva paki puhul, samal ajal kui pakk on veel Cainiao käes. Mõne sellise kuju puhul küsib Peek selle vedaja kõrval ka Cainiaolt. Kui mõlemad seda tunnevad, jääb pakk nime AliExpress / Cainiao alla ja tarniva vedaja skaneeringud lisanduvad ajalukku kohe, kui too pakist teatab.
 
-Kuni hoiad pakki lahti või selle tarnepäeval sisselülitatud teavitustega, kontrollib see kuni iga 30 minuti järel, isegi kui pakk on kohaletoimetamisel (tund pärast nurjunud kontrolli); muul ajal kord tunnis. Käsitsi värskendamine ootab sama kaua. See märgib iga skaneeringu kaardile ja saab sind teavitada igast skaneeringust, ainult olulistest sammudest või „Delivery only“. Kui tarne võtab üle teine vedaja, järgib Peek pakki tarniva vedaja tempot. Pärast kahte uudisteta päeva (12 tundi, kuni pakk näitab veel „Label created“ või „Received by carrier“) kontrollib Peek kord tunnis ja pärast seitset uudisteta päeva staatuses „Label created“ iga 6 tunni järel. Kui paki teavitused on välja lülitatud ja keegi pole viimase tunni jooksul Peeki ega paki linki avanud, kontrollib Peek seda iga 6 tunni järel, ka siis, kui pakk on juba kulleri käes. See näitab staatust, ajalugu, skaneeringu kohta kui Cainiao selle annab, oodatavat tarnet päevade vahemikuna kui see on antud, tarneaega ja kohaliku vedaja numbrit kui Cainiao selle avaldab. See ei saa sinu eest Cainiaoga ühendust võtta ega nõuet esitada.
+Kuni hoiad pakki lahti või selle tarnepäeval sisselülitatud teavitustega, kontrollib see kuni iga 30 minuti järel, isegi kui pakk on kohaletoimetamisel (tund pärast nurjunud kontrolli); muul ajal kord tunnis. See märgib iga skaneeringu kaardile ja saab sind teavitada igast skaneeringust, ainult olulistest sammudest või „Delivery only“. Kui tarne võtab üle teine vedaja, järgib Peek pakki tarniva vedaja tempot. Pärast kahte uudisteta päeva (12 tundi, kuni pakk näitab veel „Label created“ või „Received by carrier“) kontrollib Peek kord tunnis ja pärast seitset uudisteta päeva staatuses „Label created“ iga 6 tunni järel. Kui paki teavitused on välja lülitatud ja keegi pole viimase tunni jooksul Peeki ega paki linki avanud, kontrollib Peek seda iga 6 tunni järel, ka siis, kui pakk on juba kulleri käes. See näitab staatust, ajalugu, skaneeringu kohta kui Cainiao selle annab, oodatavat tarnet päevade vahemikuna kui see on antud, tarneaega ja kohaliku vedaja numbrit kui Cainiao selle avaldab. See ei saa sinu eest Cainiaoga ühendust võtta ega nõuet esitada.
 
 ## Küsimused Cainiao jälgimise kohta
 

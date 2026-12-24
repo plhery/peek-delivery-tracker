@@ -3,7 +3,7 @@ title: Sledenje iMile: številke, statusi in kdo dostavlja
 description: Sledite pošiljki iMile: kako so videti številke iMile, kaj pomenijo angleški skeni, kdo dostavlja v vaši državi in kako stopiti v stik z iMile.
 slug: imile-sledenje-posiljki
 published: 2026-11-29
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 iMile je podjetje za dostavo iz spletne trgovine, ustanovljeno v Dubaju leta 2017. Pošiljke prevaža čez meje, tudi iz Kitajske, opravlja carinjenje in v nekaterih državah zadnji kilometer dostavlja z lastnimi kurirji. Številko lahko spremljate na strani podjetja iMile, [imile.com/track](https://www.imile.com/en/track), ali v zgornjem polju. Številko dobite od trgovine v podatkih o odpremi naročila.
@@ -17,7 +17,7 @@ iMile ne objavlja vzorčne številke. Oblike, ki jih nosijo pošiljke iMile, z i
 | `IM06010000000000` | IM, 0601 in deset števk: iMile. |
 | `IM00000000000000` | IM in 14 števk: prav tako iMile. |
 | `6010125000000` | 13 števk, ki se začnejo s 6, naslednjih šest pa ima obliko datuma (mesec, dan, leto): lastna številka tovornega lista iMile. |
-| `49000000000000` | 14 števk, ki se začnejo z 49: opaženo na pošiljkah iMile v Italiji. Tudi DPD, BRT in Chronopost uporabljajo 14 števk, zato oblika sama po sebi ni dovolj, a Peek vpraša iMile med prvimi. |
+| `49000000000000` | 14 števk, ki se začnejo z 49: opaženo na pošiljkah iMile v Italiji. Tudi DPD, BRT in Chronopost uporabljajo 14 števk, zato oblika sama po sebi ni dovolj, a Peek vpraša tudi iMile. |
 | `3000000000000` | 13 števk, ki se začnejo s 3: pogosto iMile, vendar s 3 začnejo 13-mestne številke tudi FAN Courier in drugi prevozniki. Oblika sama po sebi ni dovolj: Peek vpraša iMile skupaj z njimi. |
 | `2000000000000` | Druge 13-mestne številke: ne ustrezajo nobeni obliki iMile. Delhivery, Yunda in Korea Post uporabljajo 13 števk. |
 | `LP00000000000000` | Ni iMile, ampak [Cainiao](carrier:cainiao), logistična referenca za AliExpress. |
@@ -98,7 +98,7 @@ Za samo naročilo je trgovina hitrejša. Ona je najela iMile in lahko pri njem o
 
 ## Sledite pošiljki iMile s Peekom
 
-[Peek](/) številke `IM0601…` takoj prepozna kot iMile. Za druge številke IM s 14 števkami, za 14-mestne številke, ki se začnejo z 49, ter za 13-mestne številke, ki se začnejo s 6 ali 3, ki jih uporabljajo tudi drugi prevozniki, oblika sama po sebi ni dovolj: vseeno jo prilepite, Peek spremlja več kot 5.500 prevoznikov. Ko jo dodate, Peek vpraša prevoznike, katerih številke so videti tako — iMile med prvimi za številke, ki se začnejo z 49, in za številke z obliko datuma, ki se začnejo s 6 — ter prikaže »iMile has this parcel.«, ko jo iMile pozna. Če še noben ne odgovori ali se prikaže napačen prevoznik, izberite iMile z gumbom »Change«. Povezave s strani za sledenje imile.com (`/track?waybillNo=`) se berejo kot iMile.
+[Peek](/) številke `IM0601…` takoj prepozna kot iMile. Za druge številke IM s 14 števkami, za 14-mestne številke, ki se začnejo z 49, ter za 13-mestne številke, ki se začnejo s 6 ali 3, ki jih uporabljajo tudi drugi prevozniki, oblika sama po sebi ni dovolj: vseeno jo prilepite, Peek spremlja več kot 5.500 prevoznikov. Ko jo dodate, Peek vpraša prevoznike, katerih številke so videti tako — tudi iMile za številke, ki se začnejo z 49, in za številke z obliko datuma, ki se začnejo s 6 — ter prikaže »iMile has this parcel.«, ko jo iMile pozna. Če še noben ne odgovori ali se prikaže napačen prevoznik, izberite iMile z gumbom »Change«. Povezave s strani za sledenje imile.com (`/track?waybillNo=`) se berejo kot iMile.
 
 Peek bere sledilnik iMile v angleščini. Prikaže status, zgodovino s centrom ali mestom vsakega skena na zemljevidu ter namembno državo, pri čemer so časi skenov prebrani po uri te države in prikazani v časovnem pasu vaše naprave. Za pošiljko, ki jo Cainiao za iMile prepelje iz Kitajske, Peek pred zgodovino iMile doda zgodnejše skene Cainiao (prevzem, sortiranje, izvoz, let, uvoz).
 

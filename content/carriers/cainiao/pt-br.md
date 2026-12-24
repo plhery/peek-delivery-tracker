@@ -3,7 +3,7 @@ title: Rastreamento Cainiao (AliExpress): códigos, status e ajuda
 description: Rastreie encomendas Cainiao do AliExpress no Brasil: códigos LP, CNG e CNBR, significado dos status, prazos, alfândega e suporte.
 slug: rastreamento-cainiao
 published: 2026-11-24
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 A Cainiao é o braço de logística do grupo Alibaba: ela envia pacotes internacionais para vendedores de plataformas como o AliExpress, e seu site de rastreamento, [global.cainiao.com](https://global.cainiao.com/), acompanha exclusivamente encomendas da Cainiao e do AliExpress. Digite o código lá ou na caixa acima. No AliExpress, o número fica em Meus Pedidos: abra o pedido e clique em Rastrear.
@@ -79,7 +79,7 @@ O [Peek](/) exibe essas remessas como "AliExpress / Cainiao". Ele reconhece imed
 
 Em alguns envios, o AliExpress informa já o número da transportadora de destino (como um código SDA para a Itália) enquanto o pacote ainda está com a Cainiao. Para alguns desses formatos, o Peek consulta a Cainiao junto com essa transportadora; se as duas conhecem o código, o pacote fica em AliExpress / Cainiao, e as leituras da transportadora de destino entram no histórico assim que ela registra o pacote.
 
-Enquanto você mantiver a encomenda aberta, ou no dia da entrega com as notificações ativadas, o Peek verifica a Cainiao até a cada 30 minutos, inclusive quando sai para entrega (ou a cada hora após uma consulta sem resposta); caso contrário, de hora em hora. A atualização manual espera o mesmo. Marca cada movimentação no mapa e oferece alertas para "Cada movimentação", "Etapas importantes" ou "Só a entrega". Quando outra transportadora assume a entrega, o Peek passa a seguir o ritmo dela. Após dois dias sem novidades (ou 12 horas em "Etiqueta criada" ou "Recebida pela transportadora"), checa de hora em hora, e a cada 6 horas após sete dias sem novidades em "Etiqueta criada". Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega. O Peek exibe etapa, histórico, local da leitura quando informado, janela prevista de entrega, hora da entrega e código local quando divulgado pela Cainiao, mas não pode contatar a Cainiao nem abrir disputa em seu nome.
+Enquanto você mantiver a encomenda aberta, ou no dia da entrega com as notificações ativadas, o Peek verifica a Cainiao até a cada 30 minutos, inclusive quando sai para entrega (ou a cada hora após uma consulta sem resposta); caso contrário, de hora em hora. Marca cada movimentação no mapa e oferece alertas para "Cada movimentação", "Etapas importantes" ou "Só a entrega". Quando outra transportadora assume a entrega, o Peek passa a seguir o ritmo dela. Após dois dias sem novidades (ou 12 horas em "Etiqueta criada" ou "Recebida pela transportadora"), checa de hora em hora, e a cada 6 horas após sete dias sem novidades em "Etiqueta criada". Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega. O Peek exibe etapa, histórico, local da leitura quando informado, janela prevista de entrega, hora da entrega e código local quando divulgado pela Cainiao, mas não pode contatar a Cainiao nem abrir disputa em seu nome.
 
 ## Perguntas frequentes sobre o rastreamento Cainiao
 

@@ -3,7 +3,7 @@ title: iMile csomagkövetés: számok, státuszok és kézbesítés
 description: Kövesd iMile csomagodat: hogyan néznek ki az iMile számok, mit jelentenek az angol szkennelések, ki kézbesít nálad és hogyan éred el az iMile-t.
 slug: imile-csomagkovetes
 published: 2026-11-29
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Az iMile egy 2017-ben Dubaiban alapított e-kereskedelmi kézbesítő vállalat. Határokon át szállít csomagokat, többek között Kínából, vámkezeli őket, és egyes országokban saját futárokkal végzi az utolsó mérföldes kézbesítést. Kövesd a számot az iMile saját oldalán, az [imile.com/track](https://www.imile.com/en/track) címen, vagy a fenti mezőben. A szám az üzlettől érkezik, a rendelésed szállítási adatai között.
@@ -17,7 +17,7 @@ Az iMile nem közöl példaszámot. Az iMile csomagokon szereplő formátumok, k
 | `IM06010000000000` | IM, 0601 és tíz számjegy: iMile. |
 | `IM00000000000000` | IM és 14 számjegy: szintén iMile. |
 | `6010125000000` | 6-ossal kezdődő 13 számjegy, ahol a következő hat dátumformátumú (hónap, nap, év): az iMile saját fuvarlevélszáma. |
-| `49000000000000` | 49-cel kezdődő 14 számjegy: Olaszországban látható iMile csomagokon. A DPD, a BRT és a Chronopost is 14 számjegyet használ, így a forma önmagában nem elég, de a Peek az elsők között kérdezi meg az iMile-t. |
+| `49000000000000` | 49-cel kezdődő 14 számjegy: Olaszországban látható iMile csomagokon. A DPD, a BRT és a Chronopost is 14 számjegyet használ, így a forma önmagában nem elég, de a Peek az iMile-t is megkérdezi. |
 | `3000000000000` | 3-assal kezdődő 13 számjegy: gyakran iMile, de a FAN Courier és más futárok is 3-assal kezdik a 13 számjegyű számaikat. A forma önmagában nem elég: a Peek velük együtt kérdezi az iMile-t. |
 | `2000000000000` | Más 13 számjegyű számok: nem az iMile formátumai. A Delhivery, a Yunda és a Korea Post használ 13 számjegyet. |
 | `LP00000000000000` | Nem iMile, hanem [Cainiao](carrier:cainiao), az AliExpress logisztikai azonosítója. |
@@ -98,7 +98,7 @@ Maga a rendelés ügyében az üzlet gyorsabb. Ő foglalta az iMile-t, és ügye
 
 ## iMile csomag követése a Peekkel
 
-A [Peek](/) azonnal iMile-ként ismeri fel az `IM0601…` számokat. Más 14 számjegyű IM számoknál, 49-cel kezdődő 14 számjegyű számoknál és 6-ossal vagy 3-assal kezdődő 13 számjegyű számoknál, amelyeket más futárok is használnak, a forma önmagában nem elég: illeszd be nyugodtan, a Peek több mint 5500 futárt követ. Amikor hozzáadsz egyet, a Peek megkérdezi azokat a futárokat, amelyek számai így néznek ki — a 49-cel kezdődő és a 6-ossal kezdődő dátumformátumú számoknál az elsők között az iMile-t —, és „iMile has this parcel.” üzenetet mutat, ha az iMile ismeri. Ha még egyik sem válaszol vagy rossz futár jelenik meg, válaszd ki az iMile-t a „Change” gombbal. Az imile.com követési oldaláról származó linkek (`/track?waybillNo=`) iMile-ként olvasódnak be.
+A [Peek](/) azonnal iMile-ként ismeri fel az `IM0601…` számokat. Más 14 számjegyű IM számoknál, 49-cel kezdődő 14 számjegyű számoknál és 6-ossal vagy 3-assal kezdődő 13 számjegyű számoknál, amelyeket más futárok is használnak, a forma önmagában nem elég: illeszd be nyugodtan, a Peek több mint 5500 futárt követ. Amikor hozzáadsz egyet, a Peek megkérdezi azokat a futárokat, amelyek számai így néznek ki — a 49-cel kezdődő és a 6-ossal kezdődő dátumformátumú számoknál az iMile-t is —, és „iMile has this parcel.” üzenetet mutat, ha az iMile ismeri. Ha még egyik sem válaszol vagy rossz futár jelenik meg, válaszd ki az iMile-t a „Change” gombbal. Az imile.com követési oldaláról származó linkek (`/track?waybillNo=`) iMile-ként olvasódnak be.
 
 A Peek angolul olvassa az iMile követőjét. Megjeleníti a státuszt, az előzményeket minden szkennelés központjával vagy városával a térképen, valamint a célországot, a szkennelési időket az adott ország órája szerint olvasva és az eszközöd időzónájában mutatva. Olyan csomagnál, amelyet a Cainiao visz ki Kínából az iMile számára, a Peek a Cainiao korábbi szkenneléseit (felvétel, válogatás, export, repülés, import) az iMile előzményei elé teszi.
 

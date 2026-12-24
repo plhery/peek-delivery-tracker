@@ -3,7 +3,7 @@ title: ZTO Express paki jälgimine: 中通快递 numbrid, staatused
 description: Jälgi ZTO Expressi (中通快递) pakki Hiinas: 12- ja 14-kohalised saatelehed, mida tähendavad 已签收 ja 已代收, ZTO Internationali 771 numbrid, ajad ja 95311.
 slug: zto-express-paki-jalgimine
 published: 2026-12-04
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Jälgi ZTO Expressi (中通快递, Zhongtong) pakki Mandri-Hiinas, kleepides selle 12- või 14-kohalise (`7`-ga algava) saatelehe numbri (`运单号`) ülalolevasse lahtrisse või [ZTO hiinakeelsesse jälgijasse](https://www.zto.com/check). 8. mail 2002 Shanghais asutatud ZTO (38,52 miljardit pakki 2025. aastal) veab pakke Hiina piires, näiteks veebitellimusi Hiina aadressile või edasisaatja lattu, kus `已签收` („Signed for“) tähendab, et edasisaatja võttis selle vastu. Rahvusvahelised saadetised liiguvad [ZTO Internationali](carrier:zto-international) kaudu `771` numbritega aadressil ztoglobal.com ning ZTO Mandri-Hiina infotelefon on `95311`.
@@ -16,7 +16,7 @@ ZTO nimetab seda saatelehe numbriks (`运单号`). Peek tunneb kaht kuju. Välja
 | --- | --- |
 | `784920573280` | 12 numbrit: ZTO Expressi saateleht, kuid 12 numbrit kasutavad ka [FedEx](carrier:fedex), [SF Express](carrier:sf-express) ja teised. |
 | `73184920573649` | 14 numbrit algusega 7: samuti ZTO Express, kuju, mida jagavad DPD, SEUR, BRT ja teised. |
-| `77100000000000` | 771 ja veel 11 numbrit: ZTO Internationali kuju. Peek küsib esmalt ZTO Internationalilt. |
+| `77100000000000` | 771 ja veel 11 numbrit: ZTO Internationali kuju. Peek küsib ka ZTO Internationalilt. |
 
 Tühikud ei loe Peekis. ZTO enda jälgija võtab vastu kuni 10 numbrit korraga, eraldatuna komade või tühikutega.
 
@@ -80,7 +80,7 @@ ZTO Internationali kontaktid leiad tema lehelt. Tellimuse enda kohta küsi müü
 
 ## Jälgi ZTO Expressi pakki Peekiga
 
-Kleebi number [Peeki](/): see jälgib üle 5500 vedaja. Ainuüksi kleebitud ZTO numbrist ei piisa, et Peek küsiks esmalt ZTO Expressilt. See küsib mõnelt teiselt sama kuju kasutavalt vedajalt (FedEx, DHL, BRT ja Colis Privé 12 numbri puhul, mitte kunagi ZTO; DPD, SEUR ja BRT 14 numbri puhul; 771 numbri puhul esmalt ZTO International), seejärel jälgimisteenustelt ja näitab samal ajal "Checking tracking services…". Kui neil on pakk olemas ja nad nimetavad ZTO Expressi, paneb Peek selle sinna kirja ja küsib järgmisel kontrollil ZTO-lt. Pärast jälgimisteenuseid kontrollib Peek 73 või 79-ga algavate 14-kohaliste numbrite puhul brauseris ZTO enda jälgijat ja kannab paki ZTO Expressi alla, kui ZTO-l see olemas on. Kui midagi ei leita, ütleb rida numbri all "not found yet · Peek keeps checking". Et Peek loeks algusest peale ZTO enda jälgijat, puuduta "Change" ja vali ZTO Express jaotisest "Fits this number" või otsi ZTO või 中通快递 (ainult 中通 toob välja ka ZTO Internationali). Juba lisatud paki puhul kasuta "Change carrier". Peeki ZTO päring võtab vastu ainult ülalolevat kaht kuju: iga teise puhul märgib see, et ZTO Express "doesn’t issue numbers like this one".
+Kleebi number [Peeki](/): see jälgib üle 5500 vedaja. Ainuüksi kleebitud ZTO numbrist ei piisa, et Peek küsiks esmalt ZTO Expressilt. See küsib mõnelt teiselt sama kuju kasutavalt vedajalt (nt DHL ja GLS 12 numbri puhul, mitte kunagi ZTO; DPD ja BRT 14 numbri puhul ning 771 numbri puhul ka ZTO International), seejärel jälgimisteenustelt ja näitab samal ajal "Checking tracking services…". Kui neil on pakk olemas ja nad nimetavad ZTO Expressi, paneb Peek selle sinna kirja ja küsib järgmisel kontrollil ZTO-lt. Pärast jälgimisteenuseid kontrollib Peek 73 või 79-ga algavate 14-kohaliste numbrite puhul brauseris ZTO enda jälgijat ja kannab paki ZTO Expressi alla, kui ZTO-l see olemas on. Kui midagi ei leita, ütleb rida numbri all "not found yet · Peek keeps checking". Et Peek loeks algusest peale ZTO enda jälgijat, puuduta "Change" ja vali ZTO Express jaotisest "Fits this number" või otsi ZTO või 中通快递 (ainult 中通 toob välja ka ZTO Internationali). Juba lisatud paki puhul kasuta "Change carrier". Peeki ZTO päring võtab vastu ainult ülalolevat kaht kuju: iga teise puhul märgib see, et ZTO Express "doesn’t issue numbers like this one".
 
 Peek loeb ZTO enda jälgijat ja avab brauseri, kui ZTO küsib kontrolli. Iga skannimise kohta näitab see etappi (tabel ülal), skannimise teinud ZTO esinduse linna (esinduse hiinakeelset nime, kui Peek ei suuda seda paigutada) ja täpset aega sinu seadme ajavööndis (aadressil peektracker.com ning iPhone'i ja Androidi äppides nimetab ajaloo all olev rida seda vööndit). See ei näita eeldatavat tarnekuupäeva. ZTO avalik jälgija võib jätta välja paki varaseimad skannimised ja nii võib ka Peek. Peek jälgib ainult ZTO numbrit: edasisaatja number tuleb lisada eraldi pakina.
 

@@ -3,7 +3,7 @@ title: Praćenje Cainiao pošiljke: brojevi, statusi i kontakt
 description: Pratite Cainiao pošiljku s AliExpressa: koji su brojevi Cainiaovi, što znači svaki status, gdje čeka nepreuzeta pošiljka i kome se javiti kada zapne.
 slug: cainiao-pracenje-posiljke
 published: 2026-10-11
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Cainiao je logistička grupa Alibabe: šalje pošiljke u inozemstvo za prodavače na platformama kao što je AliExpress, a njezina stranica za praćenje [global.cainiao.com](https://global.cainiao.com/) prati samo pošiljke Cainiaa i AliExpressa. Upišite broj ondje ili u polje iznad. Na AliExpressu se broj nalazi pod My Orders: pronađite narudžbu i kliknite Tracking.
@@ -81,7 +81,7 @@ U Španjolskoj FAQ Ecoscootinga navodi +34 912 15 93 69, besplatnu liniju +34 80
 
 AliExpress vam ponekad daje vlastiti broj dostavljača koji dostavlja, primjerice SDA broj za pošiljku u Italiju, dok Cainiao još ima pošiljku. Za neke od tih oblika Peek pita Cainiao uz tog dostavljača. Ako ga poznaju oba, pošiljka ostaje pod AliExpress / Cainiao, a skeniranja dostavljača koji dostavlja dodaju se u povijest čim prijavi pošiljku.
 
-Dok imate pošiljku otvorenu ili na dan njezine dostave s uključenim obavijestima, provjerava do svakih 30 minuta, čak i kada je pošiljka na dostavi (sat vremena nakon neuspjele provjere); inače svakih sat vremena. Ručno osvježavanje čeka jednako dugo. Stavlja svako skeniranje na kartu i može vas obavijestiti o svakom skeniranju, samo o važnim koracima ili „Delivery only“. Kada drugi dostavljač preuzme dostavu, Peek prati tempo dostavljača koji dostavlja pošiljku. Nakon dva dana bez novosti (12 sati dok pošiljka još pokazuje „Label created“ ili „Received by carrier“) Peek provjerava svakih sat vremena, a svakih 6 sati nakon sedam dana bez novosti na „Label created“. Kada su obavijesti za paket isključene i nitko u posljednjih sat vremena nije otvorio Peek ni poveznicu paketa, Peek ga provjerava svakih 6 sati, čak i kada je paket na dostavi. Prikazuje status, povijest, mjesto skeniranja kada ga Cainiao navodi, očekivanu dostavu kao raspon dana kada je dana, vrijeme dostave i broj lokalnog dostavljača kada ga Cainiao objavi. Ne može umjesto vas kontaktirati Cainiao ni podnijeti reklamaciju.
+Dok imate pošiljku otvorenu ili na dan njezine dostave s uključenim obavijestima, provjerava do svakih 30 minuta, čak i kada je pošiljka na dostavi (sat vremena nakon neuspjele provjere); inače svakih sat vremena. Stavlja svako skeniranje na kartu i može vas obavijestiti o svakom skeniranju, samo o važnim koracima ili „Delivery only“. Kada drugi dostavljač preuzme dostavu, Peek prati tempo dostavljača koji dostavlja pošiljku. Nakon dva dana bez novosti (12 sati dok pošiljka još pokazuje „Label created“ ili „Received by carrier“) Peek provjerava svakih sat vremena, a svakih 6 sati nakon sedam dana bez novosti na „Label created“. Kada su obavijesti za paket isključene i nitko u posljednjih sat vremena nije otvorio Peek ni poveznicu paketa, Peek ga provjerava svakih 6 sati, čak i kada je paket na dostavi. Prikazuje status, povijest, mjesto skeniranja kada ga Cainiao navodi, očekivanu dostavu kao raspon dana kada je dana, vrijeme dostave i broj lokalnog dostavljača kada ga Cainiao objavi. Ne može umjesto vas kontaktirati Cainiao ni podnijeti reklamaciju.
 
 ## Pitanja o Cainiao praćenju
 

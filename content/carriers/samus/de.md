@@ -3,7 +3,7 @@ title: SAMUS Sendungsverfolgung: Nummern, Status & Abholung
 description: Verfolge einen Brief oder ein Paket von SAMUS in Litauen: wo die Nummer steht, litauische Statusmeldungen, Abholpunkt in Vilnius und Kontakt.
 slug: samus-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-25
 ---
 
 SAMUS (UAB „SAMUS“) ist ein litauischer Kurierdienst für Briefe und Pakete, tätig seit 2011. Er liefert für Geschäftskunden mit Vertrag: Einschreiben und Expressbriefe, persönlich gegen Unterschrift übergebene Briefe sowie Expresspakete in Litauen und ins Ausland. Du kannst eine Sendung auf [samus.lt unter „Parcel tracking“](https://www.samus.lt/en/parcel-tracking/) verfolgen oder die Nummer oben in das Feld einfügen.
@@ -93,7 +93,7 @@ Gib beim Schreiben die Sendungsnummer an. Für die Bestellung selbst, eine Rück
 
 ## Ein SAMUS-Paket mit Peek verfolgen
 
-[Peek](/) erkennt eine SAMUS-Sendung nicht allein anhand ihrer Nummer. Eine Nummer im SAMUS-Format — zwei Buchstaben, neun Ziffern und LT — gilt für Peek als Postnummer. Beim Hinzufügen („Tracking-Dienste werden geprüft…“) fragt Peek zuerst Lietuvos paštas und Chronopost an, die dieses Format kennen, und danach Tracking-Dienste. Kennt einer davon die Sendung, zeigt die Liste das an; nennt ein Dienst SAMUS mit echten Bewegungs-Scans, wählt Peek SAMUS. Findet keiner etwas, meldet die Liste „Bei den Tracking-Diensten noch nicht gefunden. Peek prüft nach dem Hinzufügen weiter.“.
+[Peek](/) erkennt eine SAMUS-Sendung nicht allein anhand ihrer Nummer. Eine Nummer im SAMUS-Format — zwei Buchstaben, neun Ziffern und LT — gilt für Peek als Postnummer. Beim Hinzufügen („Tracking-Dienste werden geprüft…“) fragt Peek Lietuvos paštas an, die dieses Format kennt, und danach Tracking-Dienste. Kennt einer davon die Sendung, zeigt die Liste das an; nennt ein Dienst SAMUS mit echten Bewegungs-Scans, wählt Peek SAMUS. Findet keiner etwas, meldet die Liste „Bei den Tracking-Diensten noch nicht gefunden. Peek prüft nach dem Hinzufügen weiter.“.
 
 Um die Sendung unter SAMUS zu verfolgen, tippe auf „Ändern“ und gib „SAMUS“ in „Paketdienste durchsuchen“ ein. Auch „UAB SAMUS“ findet den Dienst. Unter „Passt zu dieser Nummer“ erscheint er nicht. Bei einer bereits hinzugefügten Sendung tippe auf „Paketdienst ändern“.
 

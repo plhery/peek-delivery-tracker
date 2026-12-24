@@ -3,7 +3,7 @@ title: Rastreamento SAMUS: códigos, status e retirada em Vilnius
 description: Rastreie uma carta ou encomenda SAMUS na Lituânia: onde achar o código LT, significado dos status em lituano, ponto de retirada em Vilnius e contatos.
 slug: samus-tracking
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 A SAMUS (UAB „SAMUS“) é uma transportadora lituana de cartas e encomendas em atividade desde 2011. Ela realiza entregas para empresas contratantes: cartas registradas e expressas, correspondências entregues em mãos mediante assinatura e encomendas expressas na Lituânia e no exterior. Você pode rastrear um objeto em [samus.lt, na seção "Parcel tracking"](https://www.samus.lt/en/parcel-tracking/), ou colar o código na caixa acima.
@@ -93,7 +93,7 @@ Informe o código do volume ao escrever. Para questões sobre o pedido, devoluç
 
 ## Como rastrear SAMUS no Peek
 
-O [Peek](/) não reconhece um objeto da SAMUS só pelo código: duas letras, nove dígitos e `LT` seguem o padrão postal lituano. Ao adicioná-lo ("Consultando serviços de rastreamento…"), o Peek consulta Lietuvos paštas e Chronopost e depois serviços de rastreamento. Se algum já tiver o objeto, o resultado indica qual; se um serviço identificar SAMUS com leituras reais de trânsito, o Peek seleciona SAMUS; se nenhum encontrar ainda, mostra "Ainda não encontrada pelos serviços de rastreamento. O Peek continua verificando depois que você adicionar."
+O [Peek](/) não reconhece um objeto da SAMUS só pelo código: duas letras, nove dígitos e `LT` seguem o padrão postal lituano. Ao adicioná-lo ("Consultando serviços de rastreamento…"), o Peek consulta Lietuvos paštas e depois serviços de rastreamento. Se algum já tiver o objeto, o resultado indica qual; se um serviço identificar SAMUS com leituras reais de trânsito, o Peek seleciona SAMUS; se nenhum encontrar ainda, mostra "Ainda não encontrada pelos serviços de rastreamento. O Peek continua verificando depois que você adicionar."
 
 Para acompanhar especificamente como SAMUS, toque em "Trocar" e digite "SAMUS" em "Buscar transportadoras" ("UAB SAMUS" também encontra; ela não aparece em "Compatível com este código"). Em itens já adicionados, use "Trocar transportadora".
 

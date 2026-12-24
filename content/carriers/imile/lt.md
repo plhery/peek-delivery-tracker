@@ -3,7 +3,7 @@ title: „iMile“ siuntų sekimas: numeriai, būsenos ir kas pristato
 description: Sekite „iMile“ siuntą: kaip atrodo „iMile“ numeriai, ką reiškia angliški nuskaitymai, kas pristato jūsų šalyje ir kaip susisiekti su „iMile“.
 slug: imile-siuntu-sekimas
 published: 2026-11-29
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 „iMile“ yra el. prekybos pristatymo bendrovė, įkurta Dubajuje 2017 m. Ji gabena siuntas per sienas, įskaitant iš Kinijos, atlieka muitinį įforminimą ir kai kuriose šalyse paskutinę mylią pristato per savo kurjerius. Numerį sekite pačios „iMile“ svetainėje, [imile.com/track](https://www.imile.com/en/track), arba laukelyje aukščiau. Numerį suteikia parduotuvė jūsų užsakymo siuntimo informacijoje.
@@ -17,7 +17,7 @@ updated: 2026-12-24
 | `IM06010000000000` | IM, 0601 ir dešimt skaitmenų: „iMile“. |
 | `IM00000000000000` | IM ir 14 skaitmenų: taip pat „iMile“. |
 | `6010125000000` | 13 skaitmenų, prasidedančių 6, o tolesni šeši sudaro datos pavidalą (mėnuo, diena, metai): paties „iMile“ važtaraščio numeris. |
-| `49000000000000` | 14 skaitmenų, prasidedančių 49: matoma ant „iMile“ siuntų Italijoje. DPD, BRT ir Chronopost taip pat naudoja 14 skaitmenų, todėl vien formato nepakanka, tačiau Peek pasiteirauja „iMile“ tarp pirmųjų. |
+| `49000000000000` | 14 skaitmenų, prasidedančių 49: matoma ant „iMile“ siuntų Italijoje. DPD, BRT ir Chronopost taip pat naudoja 14 skaitmenų, todėl vien formato nepakanka, tačiau Peek pasiteirauja ir „iMile“. |
 | `3000000000000` | 13 skaitmenų, prasidedančių 3: dažnai „iMile“, tačiau FAN Courier ir kiti vežėjai taip pat pradeda 13 skaitmenų numerius skaitmeniu 3. Vien formato nepakanka: Peek pasiteirauja „iMile“ kartu su jais. |
 | `2000000000000` | Kiti 13 skaitmenų numeriai: nėra vienas iš „iMile“ formatų. Delhivery, Yunda ir Korea Post naudoja 13 skaitmenų. |
 | `LP00000000000000` | Ne „iMile“, o [Cainiao](carrier:cainiao) – „AliExpress“ logistikos numeris. |
@@ -98,7 +98,7 @@ Dėl paties užsakymo parduotuvė reaguoja greičiau. Ji užsakė „iMile“ ir
 
 ## Sekite „iMile“ siuntą su Peek
 
-[Peek](/) iš karto atpažįsta `IM0601…` numerius kaip „iMile“. Kitiems 14 skaitmenų IM numeriams, 14 skaitmenų numeriams, prasidedantiems 49, ir 13 skaitmenų numeriams, prasidedantiems 6 arba 3, kuriuos naudoja ir kiti vežėjai, vien formato nepakanka: vis tiek įklijuokite jį, nes Peek seka daugiau nei 5 500 vežėjų. Kai pridedate numerį, Peek pasiteirauja vežėjų, kurių numeriai atrodo panašiai – „iMile“ tarp pirmųjų numeriams, prasidedantiems 49, ir datos pavidalo numeriams, prasidedantiems 6 – ir parodo „iMile has this parcel.“, kai „iMile“ ją žino. Jei nė vienas dar neatsako arba parodomas neteisingas vežėjas, pasirinkite „iMile“ per „Change“. Nuorodos iš imile.com sekimo puslapio (`/track?waybillNo=`) skaitomos kaip „iMile“.
+[Peek](/) iš karto atpažįsta `IM0601…` numerius kaip „iMile“. Kitiems 14 skaitmenų IM numeriams, 14 skaitmenų numeriams, prasidedantiems 49, ir 13 skaitmenų numeriams, prasidedantiems 6 arba 3, kuriuos naudoja ir kiti vežėjai, vien formato nepakanka: vis tiek įklijuokite jį, nes Peek seka daugiau nei 5 500 vežėjų. Kai pridedate numerį, Peek pasiteirauja vežėjų, kurių numeriai atrodo panašiai – įskaitant „iMile“ numeriams, prasidedantiems 49, ir datos pavidalo numeriams, prasidedantiems 6 – ir parodo „iMile has this parcel.“, kai „iMile“ ją žino. Jei nė vienas dar neatsako arba parodomas neteisingas vežėjas, pasirinkite „iMile“ per „Change“. Nuorodos iš imile.com sekimo puslapio (`/track?waybillNo=`) skaitomos kaip „iMile“.
 
 Peek skaito „iMile“ sekiklį anglų kalba. Jis rodo būseną, istoriją su kiekvieno nuskaitymo centru ar miestu žemėlapyje ir paskirties šalį, o nuskaitymų laikai nuskaitomi pagal tos šalies laikrodį ir rodomi jūsų įrenginio laiko juostoje. Siuntai, kurią „Cainiao“ iš Kinijos gabena bendrovei „iMile“, Peek prieš „iMile“ istoriją prideda ankstesnius „Cainiao“ nuskaitymus (paėmimas, rūšiavimas, eksportas, skrydis, importas).
 

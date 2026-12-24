@@ -3,7 +3,7 @@ title: Rastreamento ZTO Express: códigos, status e contato
 description: Rastreie encomendas da ZTO Express (中通快递) na China: formatos de código, status como 已签收 explicados, entrega em lockers ou postos e atendimento.
 slug: rastreamento-zto-express
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 A ZTO Express (中通快递, Zhongtong) é uma transportadora chinesa fundada em Xangai em 8 de maio de 2002; em 2025, movimentou 38,52 bilhões de encomendas. Um código ZTO normalmente pertence a um envio dentro da China, muitas vezes um pedido online (a ZTO transporta compras do Taobao desde 2008) rumo ao galpão de um redirecionador ou a um endereço chinês. Consulte o pacote no [rastreador da ZTO](https://www.zto.com/check), em chinês, ou na caixa acima. Encomendas enviadas pelo grupo ao exterior seguem pela [ZTO International](carrier:zto-international), que usa códigos próprios iniciados em 771 e outro rastreador.
@@ -16,7 +16,7 @@ A ZTO chama o código de número de conhecimento (`运单号`). O Peek reconhece
 | --- | --- |
 | `784920573280` | 12 dígitos: conhecimento da ZTO Express, mas [FedEx](carrier:fedex), [SF Express](carrier:sf-express) e outras empresas também usam 12 dígitos. |
 | `73184920573649` | 14 dígitos começando com 7: também da ZTO Express, formato compartilhado com DPD, SEUR, BRT e outras. |
-| `77148291057364` | `771` e mais 11 dígitos: formato da ZTO International. O Peek consulta a ZTO International primeiro. |
+| `77148291057364` | `771` e mais 11 dígitos: formato da ZTO International. O Peek também consulta a ZTO International. |
 
 Espaços não interferem no Peek. O rastreador oficial da ZTO aceita até 10 códigos de uma vez, separados por vírgulas ou espaços.
 
@@ -80,7 +80,7 @@ Para os canais da ZTO International, consulte o atendimento próprio dela. Para 
 
 ## Como rastrear uma encomenda da ZTO Express no Peek
 
-Cole o código no [Peek](/): ele acompanha mais de 5.500 transportadoras. Um código da ZTO colado sozinho não basta para o Peek consultar a ZTO Express de primeira. Ele pergunta antes a outras transportadoras que usam o mesmo formato (FedEx, DHL, BRT e Colis Privé em 12 dígitos, nunca ZTO; DPD, SEUR e BRT em 14 dígitos; ZTO International primeiro num código 771) e depois aos serviços de rastreamento, exibindo "Consultando serviços de rastreamento…" nesse meio tempo. Se eles encontrarem o pacote e indicarem ZTO Express, o Peek passa a acompanhá-lo ali e consulta a ZTO na checagem seguinte. Depois dos serviços de rastreamento, em códigos de 14 dígitos iniciados em 73 ou 79, o Peek verifica o próprio rastreador da ZTO num navegador e associa o pacote à ZTO Express se ela o localizar. Se nada aparecer, a linha abaixo do código mostra "ainda não encontrada · o Peek continua verificando". Para fazer o Peek ler o próprio rastreador da ZTO desde o início, toque em "Trocar" e escolha ZTO Express em "Compatível com este código", ou busque por ZTO ou 中通快递 (中通 sozinho traz também a ZTO International). Num pacote já adicionado, use "Trocar transportadora". A consulta direta da ZTO no Peek aceita apenas os dois formatos acima: para qualquer outro, avisa que a ZTO Express "não emite códigos como este".
+Cole o código no [Peek](/): ele acompanha mais de 5.500 transportadoras. Um código da ZTO colado sozinho não basta para o Peek consultar a ZTO Express de primeira. Ele pergunta antes a outras transportadoras que usam o mesmo formato (como DHL e GLS em 12 dígitos, nunca ZTO; DPD e BRT em 14 dígitos, e também ZTO International num código 771) e depois aos serviços de rastreamento, exibindo "Consultando serviços de rastreamento…" nesse meio tempo. Se eles encontrarem o pacote e indicarem ZTO Express, o Peek passa a acompanhá-lo ali e consulta a ZTO na checagem seguinte. Depois dos serviços de rastreamento, em códigos de 14 dígitos iniciados em 73 ou 79, o Peek verifica o próprio rastreador da ZTO num navegador e associa o pacote à ZTO Express se ela o localizar. Se nada aparecer, a linha abaixo do código mostra "ainda não encontrada · o Peek continua verificando". Para fazer o Peek ler o próprio rastreador da ZTO desde o início, toque em "Trocar" e escolha ZTO Express em "Compatível com este código", ou busque por ZTO ou 中通快递 (中通 sozinho traz também a ZTO International). Num pacote já adicionado, use "Trocar transportadora". A consulta direta da ZTO no Peek aceita apenas os dois formatos acima: para qualquer outro, avisa que a ZTO Express "não emite códigos como este".
 
 O Peek lê o próprio rastreador da ZTO e abre um navegador quando a ZTO pede uma verificação. Para cada movimentação, mostra a etapa (tabela acima), a cidade da unidade ZTO responsável (ou o nome chinês da unidade quando não há correspondência no mapa) e o horário exato no fuso do seu dispositivo (em peektracker.com e nos apps de iPhone e Android, uma linha ao final do histórico informa o fuso). O Peek não exibe previsão de entrega. O rastreador público da ZTO pode omitir as primeiras leituras de um pacote, e o Peek também. O Peek acompanha apenas o código da ZTO: o número de um redirecionador deve ser adicionado como outra encomenda.
 

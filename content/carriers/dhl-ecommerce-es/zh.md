@@ -3,7 +3,7 @@ title: DHL eCommerce Iberia 物流查询：西班牙与葡萄牙状态和自提�
 description: 查询西班牙与葡萄牙 DHL eCommerce 包裹：单号格式、状态含义、ServicePoint 自提点、CTT Express 及售后。
 slug: dhl-ecommerce-iberia-tracking
 published: 2026-11-26
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 DHL eCommerce Iberia（原名 DHL Parcel Iberia，旧名称仍偶有出现）是 DHL 在西班牙和葡萄牙的包裹配送网络。直接将运单号粘贴到上方输入框即可跟踪；在包裹页面点击“打开 DHL eCommerce Iberia 官网”可直达 DHL 网站同一单号的查询页。运单号由发货网店提供。
@@ -69,7 +69,7 @@ Peek 会向 DHL 请求英文状态文案，不过少数扫描仍以西班牙语�
 
 ## 使用 Peek 跟踪 DHL eCommerce Iberia 包裹
 
-对于“两位字母 + 7 位数字 + `0`”的单号（`AD…` 和 `QR…` 单号除外，Peek 会直接识别为 [Allegro One](carrier:allegro-one) 和 Qwintry 的单号），[Peek](/) 会询问 DHL eCommerce Iberia、[GLS Italy](carrier:gls-it) 和 [TNT Italy](carrier:tnt-it)，部分字母组合还会询问其他承运商；若只有 DHL eCommerce Iberia 查有记录，Peek 即识别为它，若其他承运商也有记录，则由你选择，但对于 DHL eCommerce 查有记录的 `GM` 单号，以 [DHL eCommerce](carrier:dhl-ecommerce) 为准。对于 10 位数字，Peek 会询问 DHL eCommerce Iberia、Packeta 和 BOX NOW，并在葡萄牙或无地区信息且其余均未查到时询问 DHL Freight；若通过 DHL Express 校验位，则会先询问 DHL Express（以及同样通过校验的 ACS Courier 与 Geniki Taxydromiki），且若 DHL Express 查有记录则以 DHL Express 为准。如果不同品牌的多家承运商均有记录或暂均无记录，可在“更换快递公司”中手动挑选。上表所列前缀的 `JJD` 条码会直接识别为 DHL eCommerce Iberia。DHL 的其他编号（12 或 22 位数字、其他 `JJD` 条码、邮政单号）只有在那里手动选择“DHL eCommerce Iberia”后才能查询，且无需邮编。
+对于“两位字母 + 7 位数字 + `0`”的单号（`AD…` 和 `QR…` 单号除外，Peek 会直接识别为 [Allegro One](carrier:allegro-one) 和 Qwintry 的单号），[Peek](/) 会询问 DHL eCommerce Iberia、[GLS Italy](carrier:gls-it) 和 [TNT Italy](carrier:tnt-it)，部分字母组合还会询问其他承运商；若只有 DHL eCommerce Iberia 查有记录，Peek 即识别为它，若其他承运商也有记录，则由你选择，但对于 DHL eCommerce 查有记录的 `GM` 单号，以 [DHL eCommerce](carrier:dhl-ecommerce) 为准。对于 10 位数字，Peek 会询问 Packeta 等其他承运商，若通过 DHL Express 校验位还会询问 DHL Express，它查有记录时以它为准；只有在西班牙或葡萄牙查件时，才会在最后询问 DHL eCommerce Iberia，在其他国家请手动选择。如果不同品牌的多家承运商均有记录或暂均无记录，可在“更换快递公司”中手动挑选。上表所列前缀的 `JJD` 条码会直接识别为 DHL eCommerce Iberia。DHL 的其他编号（12 或 22 位数字、其他 `JJD` 条码、邮政单号）只有在那里手动选择“DHL eCommerce Iberia”后才能查询，且无需邮编。
 
 你也可以直接粘贴西班牙语、葡萄牙语或英语的 DHL eCommerce Iberia 追踪链接（含 `/LiveTracking/ModificarEnvio/`、`ModificarMeuEnvio` 或 `ModifyMyShipment`），无论单号形态如何均直接归属 DHL eCommerce Iberia（链接末尾的邮编会被忽略，因为查询无需邮编）。
 

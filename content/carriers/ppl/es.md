@@ -76,7 +76,7 @@ PPL no publica un teléfono de atención para destinatarios. Su página [About u
 
 ## Seguir un paquete PPL con Peek
 
-[Peek](/) no puede identificar PPL solo con 11 dígitos, así que pregunta a los transportistas que comparten ese formato —entre ellos PPL, GLS, PostLogistics, Coordinadora, Mainfreight y Paquetexpress— y muestra el que reconoce el paquete. También puedes elegir PPL con «Cambiar» (o «Cambiar transportista» en un envío ya añadido) o pegar un enlace de ppl.cz con `shipmentId=`, que Peek reconoce como PPL al instante. Un enlace de dhl.com con número PPL no funciona.
+[Peek](/) no puede identificar PPL solo con 11 dígitos, así que pregunta a los transportistas que comparten ese formato —como GLS y PostLogistics, y también PPL desde Chequia o en esta página— y muestra el que reconoce el paquete. También puedes elegir PPL con «Cambiar» (o «Cambiar transportista» en un envío ya añadido) o pegar un enlace de ppl.cz con `shipmentId=`, que Peek reconoce como PPL al instante. Un enlace de dhl.com con número PPL no funciona.
 
 Peek lee los estados ingleses de PPL tal cual, interpreta las horas en hora de Praga y las convierte a la zona horaria de tu dispositivo. Muestra la fecha prevista de entrega cuando PPL la da, el peso, la hora de entrega y el nombre y la dirección del PPL shop o PPL box donde espera el paquete. PPL no proporciona lugares para sus escaneos. Peek omite la franja horaria, el remitente, la referencia del cliente, el contra reembolso y la prueba de entrega. Si PPL enlaza el seguimiento de un socio extranjero con su número, Peek muestra a ese socio como repartidor final. No admite códigos SmartPIN.
 

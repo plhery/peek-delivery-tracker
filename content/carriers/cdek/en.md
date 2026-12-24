@@ -84,7 +84,7 @@ For an order from a shop, ask the shop first: it booked the delivery.
 
 [Peek](/) can't be sure of a CDEK number by its shape alone. Paste it all the same: Peek follows more than 5,500 carriers.
 
-- **11 digits starting with 10.** Peek asks carriers whose numbers have this shape whether they have the parcel, five at a time, and shows "Checking tracking services…" meanwhile. If you look it up from Russia, Kazakhstan, Belarus or Serbia (your phone's region, or on the web where you connect from), CDEK is asked first. From elsewhere, it is among the first five asked or the five after them. If CDEK knows the number, Peek names CDEK and says it "has this parcel". If several carriers know it, Peek asks you to choose. If none knows it yet, you see "not found yet · Peek keeps checking". You can also press "Change" and pick CDEK under "Fits this number".
+- **11 digits starting with 10.** Peek asks CDEK and the other carriers whose numbers have this shape whether they have the parcel, and shows "Checking tracking services…" meanwhile. If CDEK knows the number, Peek names CDEK and says it "has this parcel". If several carriers know it, Peek asks you to choose. If none knows it yet, you see "not found yet · Peek keeps checking". You can also press "Change" and pick CDEK under "Fits this number".
 - **`AK` and 9 digits.** Shared with GLS Italy. Peek asks GLS Italy and the tracking services first; if none of them has it, Peek opens CDEK's site tracker in a browser to ask CDEK. You can also press "Change" and pick CDEK under "Fits this number".
 - **Another shape.** Press "Change" and search for CDEK: typing СДЭК or SDEK finds it too.
 - **A link.** Paste a my.cdek.ru order link or a www.cdek.ru tracking link with `order_id=`, and Peek tracks the order in it with CDEK.
@@ -129,5 +129,5 @@ GLS, PostLogistics and other carriers also use 11 digits. If more than one of th
 - [Universal Parcel Scraper: CDEK](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/cdek) – names, countries, 11-digit `10…` and `AK…` shapes, the numbers CDEK's tracker takes, my.cdek.ru and www.cdek.ru tracking links, codes, Russian wordings and their stages, what the order page shows and what Peek keeps, exact times, the site tracker's days, browser fallback, the bot check, the order's own number
 - [Universal Parcel Scraper: Qwintry](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/qwintry) – Qwintry's tracker naming CDEK and its number
 - [Universal Parcel Scraper: DobroPost](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/dobropost) – CDEK's steps for the last part of the trip on DobroPost's tracker
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – the carriers sharing the 11-digit and `AK` shapes and the order they are asked in, the order of tracking services, hand-offs, Belpost for postal numbers in Belarus
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – the carriers sharing the 11-digit and `AK` shapes, the order of tracking services, hand-offs, Belpost for postal numbers in Belarus
 :::

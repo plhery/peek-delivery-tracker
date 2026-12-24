@@ -3,7 +3,7 @@ title: Metropolitan Warehouse tracking (MWD): furniture delivery
 description: Track a Metropolitan Warehouse & Delivery (MWD) order: the 12-digit number, what each status means, delivery appointments, damage deadlines and contacts.
 slug: metropolitan-warehouse-tracking
 published: 2026-10-28
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Metropolitan Warehouse & Delivery (MWD) is a family-owned furniture carrier founded in 1989 in Perth Amboy, New Jersey. It delivers furniture into homes for online shops, furniture retailers and designers across the 48 contiguous states. Track an order with its 12-digit tracking number on [MWD's tracking page](https://www.gomwd.com/track-a-shipment), or paste the number in the box above.
@@ -84,7 +84,7 @@ The contact page's "Info About My Order" route is for clients, the businesses th
 
 ## Track an MWD order with Peek
 
-[Peek](/) doesn't name MWD from the number alone: a 12-digit number starting with `00` only suggests MWD alongside other carriers ([why lengths overlap](guide:tracking-number-formats)). Paste it all the same: Peek follows more than 5,500 carriers. For a 12-digit number starting with `00`, Peek asks matching carriers whether they know it — asking MWD first for lookups from the US, and only as a last resort elsewhere — and shows "Metropolitan Warehouse & Delivery has this parcel." when MWD does. For a 12-digit number that doesn't start with `00`, Peek doesn't ask MWD by itself. Type it in the box on this page, which asks MWD first for any 12-digit number wherever you are, or pick Metropolitan Warehouse & Delivery with "Change" as you add the parcel, or "Change carrier" on a parcel already added (searching "MWD" finds it too). Spaces are fine. Paste the number itself: Peek has no rule for MWD's links.
+[Peek](/) doesn't name MWD from the number alone: a 12-digit number starting with `00` only suggests MWD alongside other carriers ([why lengths overlap](guide:tracking-number-formats)). Paste it all the same: Peek follows more than 5,500 carriers. For a 12-digit number starting with `00`, Peek asks matching carriers whether they know it — MWD among them for lookups from the US, and only as a last resort elsewhere — and shows "Metropolitan Warehouse & Delivery has this parcel." when MWD does. For a 12-digit number that doesn't start with `00`, Peek doesn't ask MWD by itself. Type it in the box on this page, which asks MWD first for any 12-digit number wherever you are, or pick Metropolitan Warehouse & Delivery with "Change" as you add the parcel, or "Change carrier" on a parcel already added (searching "MWD" finds it too). Spaces are fine. Paste the number itself: Peek has no rule for MWD's links.
 
 Peek reads MWD's own tracker: the status, the history in MWD's words, each line's town and state on a map, and the weight. It shows each time in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and the zone's name. Peek leaves out the order and client references, the partner carrier's PRO number, the item count and volume, and the progress steps MWD draws above the history. It shows no expected delivery date, no proof-of-delivery details beyond the `POD …` line and no live crew tracking, and it doesn't follow a partner carrier. Peek has no link that opens your order on MWD's site, so there is no "Open the Metropolitan Warehouse & Delivery website" button; while only a tracking service has answered, Peek shows that service's button instead, such as "Open the 17TRACK website".
 

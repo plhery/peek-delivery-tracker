@@ -3,7 +3,7 @@ title: Praćenje BOX NOW pošiljke: paketomat, PIN i statusi
 description: Pratite BOX NOW pošiljku u Hrvatskoj: broj od 10 znamenki, što znače statusi, PIN za paketomat, rok od 96 sati, pouzeće, prigovori i kontakt.
 slug: box-now-pracenje-posiljke
 published: 2026-10-26
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 BOX NOW dostavlja pakete iz e-trgovina u svoje paketomate, dostupne od 0 do 24 sata svaki dan. Pošiljku pratite brojem za praćenje na stranici [Pratite svoju pošiljku](https://boxnow.hr/track), u BOX NOW aplikaciji ili u polju iznad. Broj ćete naći u e-mailu i u SMS ili Viber poruci koju ste dobili kad je slanje pokrenuto.
@@ -85,7 +85,7 @@ Podaci s boxnow.hr na dan 26. listopada 2026.:
 
 ## Praćenje BOX NOW pošiljaka s Peekom
 
-Iz deset znamenki ne vidi se da je broj BOX NOW-ov. Zato [Peek](/) pita prijevoznike kojima broj odgovara poznaju li ga, najviše pet odjednom: BOX NOW i [DHL eCommerce Iberiju](carrier:dhl-ecommerce-es) te, ovisno o znamenkama i načinu upisa, Packetu, DHL Express, [ACS](carrier:acs-courier) i [Geniki Taxydromiki](carrier:geniki-taxydromiki). Ako broj poznaje samo BOX NOW, Peek ga odabire i javlja "BOX NOW has this parcel." Ako ga poznaje i netko drugi, birate vi ("… know this number. Choose one…"). Iznimka je DHL Express: kad ga on poznaje, a ni ACS ni Geniki Taxydromiki ne, Peek odabire DHL Express. U tom slučaju, ili ako broj još nitko ne nađe ("Not found at … yet"), pod "Change" odaberite "BOX NOW". Poveznicu s boxnow.hr Peek ne čita: zalijepite samo broj. Upišete li šest znamenki, Peek nikoga ne pita, nego upozorava "That looks like a pickup code".
+Iz deset znamenki ne vidi se da je broj BOX NOW-ov. Zato [Peek](/) pita prijevoznike kojima broj odgovara poznaju li ga, najviše pet odjednom: BOX NOW te, ovisno o znamenkama i načinu upisa, Packetu i DHL Express. Ako broj poznaje samo BOX NOW, Peek ga odabire i javlja "BOX NOW has this parcel." Ako ga poznaje i netko drugi, birate vi ("… know this number. Choose one…"). Iznimka je DHL Express: kad ga on poznaje, Peek odabire DHL Express. U tom slučaju, ili ako broj još nitko ne nađe ("Not found at … yet"), pod "Change" odaberite "BOX NOW". Poveznicu s boxnow.hr Peek ne čita: zalijepite samo broj. Upišete li šest znamenki, Peek nikoga ne pita, nego upozorava "That looks like a pickup code".
 
 Peek prikazuje statuse na engleskom, kao u tablici, s lokacijom svakog koraka. Dok paket putuje, vidite očekivani dan dostave ("Expected: …"). Kad vas paket čeka ili ste ga preuzeli, vidite naziv i adresu paketomata kao "Pickup point", a dok čeka i zadnji dan preuzimanja. Prikazuje i zemlju odredišta i vrijeme preuzimanja. Ne prikazuje položaj paketomata na karti, veličinu pretinca, plaćanje ni pošiljatelja. `Expired`, `Delivery has expired`, `Lost`, potraga za paketom i otkazivanje prikazuju se kao "Needs attention".
 

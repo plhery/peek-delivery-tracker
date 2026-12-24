@@ -3,7 +3,7 @@ title: Tracking DPD Belgium: stati, consegna e contatti
 description: Traccia un pacco DPD in Belgio: numero a 14 cifre, stati DPD, giorni di consegna, Pickup Parcelshop, dogana e numero telefonico.
 slug: tracking-dpd-belgium
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 DPD Belgium è DPD (Belgium) N.V., la società DPD che consegna i pacchi in Belgio. Traccia una spedizione con il numero pacco a 14 cifre su Track & Trace di dpd.com/be, nell'app myDPD oppure nel box qui sopra.
@@ -91,7 +91,7 @@ Il sito DPD è in inglese, francese e olandese. DPD non indica quali lingue parl
 
 ## Tracciare un pacco DPD Belgium con Peek
 
-Incolla il numero a 14 cifre in [Peek](/). Altri corrieri usano quel formato, quindi Peek interroga i più probabili in base al tuo Paese (la regione del telefono o da dove ti colleghi sul web) e mostra «Verifica dei servizi di tracciamento…». In Belgio interroga prima DPD Belgium.
+Incolla il numero a 14 cifre in [Peek](/). Altri corrieri usano quel formato, quindi Peek interroga i più probabili in base al tuo Paese (la regione del telefono o da dove ti colleghi sul web) e mostra «Verifica dei servizi di tracciamento…». DPD Belgium è tra questi, a meno che il numero inizi con 10.
 
 Compare «DPD Belgium ha questo pacco.» quando DPD registra il pacco sotto DPD Belgium, come per le spedizioni di clienti DPD in Belgio. Un pacco spedito tramite DPD in un altro Paese non passa a DPD Belgium neppure dopo l'arrivo in Belgio: un pacco da un negozio tedesco, ad esempio, può risultare sotto DPD Germany finché è ancora in Germania, e Peek lo segue da lì fino in Belgio.
 

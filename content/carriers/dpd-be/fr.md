@@ -3,7 +3,7 @@ title: Suivi DPD Belgium : statuts, livraison et contact
 description: Suivre un colis DPD en Belgique : numéro à 14 chiffres, statuts DPD, jours de livraison, points Pickup, colis manquant et contact.
 slug: suivi-dpd-belgium
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 DPD Belgium est DPD (Belgium) N.V., la filiale DPD qui livre les colis en Belgique. Suis un colis avec le numéro de colis à 14 chiffres : sur le Track & Trace de DPD sur dpd.com/be, dans l'application myDPD ou dans le champ ci-dessus.
@@ -91,7 +91,7 @@ Le site de DPD est disponible en français, néerlandais et anglais. DPD ne pré
 
 ## Suivre un colis DPD Belgium avec Peek
 
-Colle le numéro à 14 chiffres dans [Peek](/). D'autres transporteurs utilisent ce format, donc Peek interroge les plus probables selon ton pays (la région de ton téléphone ou ton pays de connexion sur le web) et affiche « Vérification des services de suivi… » pendant la recherche. En Belgique, il demande d'abord à DPD Belgium.
+Colle le numéro à 14 chiffres dans [Peek](/). D'autres transporteurs utilisent ce format, donc Peek interroge les plus probables selon ton pays (la région de ton téléphone ou ton pays de connexion sur le web) et affiche « Vérification des services de suivi… » pendant la recherche. DPD Belgium en fait partie, sauf si le numéro commence par 10.
 
 Tu vois « DPD Belgium a ce colis. » lorsque DPD enregistre le colis sous DPD Belgium, comme pour un colis expédié par un client DPD en Belgique. Un colis expédié via DPD dans un autre pays n'est pas attribué à DPD Belgium même une fois arrivé en Belgique : un colis d'une boutique allemande peut par exemple apparaître sous DPD Germany tant qu'il est en Allemagne, puis Peek continue de le suivre jusqu'en Belgique.
 

@@ -3,7 +3,7 @@ title: Correos de Chile tracking: numbers and statuses explained
 description: Track a Correos de Chile parcel in English: CL and 13-digit numbers, Spanish status meanings, Chile's 19% IVA import rules, international hand-offs and help.
 slug: correos-chile-tracking
 published: 2026-11-02
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Correos de Chile is Chile's national postal service, handling domestic parcels and postal online orders entering Chile from abroad. Paste the number the shop gave you in the box above: a `CL` postal number or a 13-digit tracking code for a parcel Correos de Chile numbered, which you can also look up on www.correos.cl/seguimiento-en-linea, or the sending post's own number for a parcel sent to Chile, which Peek follows with that post. Peek files the Spanish lines it knows under English stages and can follow a `CL` parcel on to the post abroad.
@@ -71,7 +71,7 @@ For an online order, ask the shop first: it booked the delivery.
 
 [Peek](/) recognises two letters, nine digits and `CL` as Correos de Chile when the check digit is right, and shows "Detected carrier"; "Change" picks another. With a wrong check digit, it says "This number’s check digit doesn’t add up.": check your shipping email, or choose "Track it as typed".
 
-A 13-digit number isn't Correos de Chile's by shape alone. Paste it all the same: Peek follows more than 5,500 carriers. If you add it without a carrier, Peek asks FAN Courier first (with Paquetexpress from Mexico), then tracking services ("Checking tracking services…") and, only if none knows the number, other carriers that use 13 digits, such as Delhivery, Econt or Ozon, but never Correos de Chile. It files the parcel under Correos de Chile only if a tracking service names it, and no other carrier, with dated steps. So if the shop says Correos de Chile, press "Change" and pick it under "Fits this number", or use "Change carrier" on a parcel you've already added. A number another post issued, such as one ending in `CN`, isn't Correos de Chile's: if you pick Correos de Chile for it, Peek says it "doesn’t issue numbers like this one".
+A 13-digit number isn't Correos de Chile's by shape alone. Paste it all the same: Peek follows more than 5,500 carriers. If you add it without a carrier, Peek asks tracking services ("Checking tracking services…") and other carriers that use 13 digits, such as Econt or Ozon, but never Correos de Chile. It files the parcel under Correos de Chile only if a tracking service names it, and no other carrier, with dated steps. So if the shop says Correos de Chile, press "Change" and pick it under "Fits this number", or use "Change carrier" on a parcel you've already added. A number another post issued, such as one ending in `CN`, isn't Correos de Chile's: if you pick Correos de Chile for it, Peek says it "doesn’t issue numbers like this one".
 
 Filed under Correos de Chile, a parcel shows "Waiting for Correos de Chile" until its first step. Peek then reads Correos de Chile's own tracker and shows the lines it knows in their Spanish wording, with the office, under its own stages, such as "Received by carrier" or "At customs". It shows no expected delivery date. Correos de Chile's times carry no time zone: Peek reads each one on the local clock of the office it names, or of the steps around it. When Correos de Chile's tracker doesn't answer, Peek asks tracking services instead, 17TRACK first, and shows their copy in their own words.
 

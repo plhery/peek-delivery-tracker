@@ -80,7 +80,7 @@ Strona Parcel Tracking podaje również numer +36 1 8 777 444 oraz chatbota.
 
 ## Śledzenie paczek Express One w Peek
 
-13-cyfrowy numer nie jest odpytywany w Express One automatycznie: [Peek](/) sprawdza najpierw innych przewoźników. Gdy żaden go nie zna, zobaczysz „jeszcze nie znaleziono · Peek sprawdza dalej” — kliknij „Zmień” i wybierz „Express One”. Przy numerze 24-cyfrowym Peek pyta Express One jako pierwszego, jeśli wyszukujesz z Węgier — przed [Austrian Post](carrier:austrian-post), [InPost](carrier:inpost) i [Ciblex](carrier:ciblex); poza Węgrami pyta najpierw pozostałych trzech przewoźników, a potem Express One. Możesz też wkleić link tracking.expressone.hu z `?plc_number=`, który od razu wskazuje Express One niezależnie od formatu.
+13-cyfrowy numer nie jest odpytywany w Express One automatycznie: [Peek](/) sprawdza innych przewoźników. Gdy żaden go nie zna, zobaczysz „jeszcze nie znaleziono · Peek sprawdza dalej” — kliknij „Zmień” i wybierz „Express One”. Przy numerze 24-cyfrowym Peek pyta Express One razem z innymi, np. [Austrian Post](carrier:austrian-post) czy [InPost](carrier:inpost), jeśli wyszukujesz z Węgier; z innych krajów tylko w ostateczności. Możesz też wkleić link tracking.expressone.hu z `?plc_number=`, który od razu wskazuje Express One niezależnie od formatu.
 
 Skany Express One podają godzinę bez strefy czasowej: Peek odczytuje je według zegara miejsca skanu (czasu węgierskiego na Węgrzech) i wyświetla w twojej strefie czasowej („Godziny w twojej strefie czasowej:”). Odczytuje status oraz przy skanach w hubach miasto i kraj. `Successful delivery` oznacza doręczenie, a trasa zwrotna zwrot do nadawcy. Nieznany skan pokazuje opis bez etapu. Brak przewidywanego terminu, wagi, punktu odbioru, paska postępu oraz podpisu.
 

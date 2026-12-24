@@ -3,7 +3,7 @@ title: Seguimiento de Delhivery: números AWB, estados y soporte
 description: Rastrea un paquete de Delhivery en la India o al extranjero: formato del AWB, qué significan estados como RTO, entregas fallidas, aduanas y soporte oficial.
 slug: seguimiento-delhivery
 published: 2026-11-21
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Fundada en 2011, Delhivery (*Delhivery Limited*) se define como el mayor operador logístico totalmente integrado de la India: reparte pedidos online de marketplaces y comercios en más de `18.850` códigos PIN y envía desde la India a más de `220` países y territorios. Puedes localizar tu envío en la [página de seguimiento de Delhivery](https://www.delhivery.com/tracking) con el número AWB, el identificador de pedido (`Order Id`), un `LRN` o tu móvil, o pegando el AWB en el recuadro superior.
@@ -70,7 +70,7 @@ Para reembolsos o reenvíos de un pedido online, contacta primero con la tienda 
 
 ## Seguir un paquete de Delhivery con Peek
 
-Pega el AWB de 13 o 14 dígitos en [Peek](/): al compartir formato con otros operadores, Peek muestra «Comprobando servicios de seguimiento…» y pregunta automáticamente a Delhivery cuando conectas desde la India con un código que empieza por `1`–`9` y termina en `0`–`6` («Delhivery tiene este paquete.»). Desde cualquier otro país, Peek pregunta a Delhivery al final, cuando los demás transportistas y los servicios de seguimiento no conocen el número. Si el AWB empieza por `0` o acaba en `7`, `8` o `9`, pulsa «Cambiar» y elige Delhivery. Para otra longitud, la selección manual avisa de que «no emite números como este».
+Pega el AWB de 13 o 14 dígitos en [Peek](/): al compartir formato con otros operadores, Peek muestra «Comprobando servicios de seguimiento…» y pregunta automáticamente a Delhivery cuando conectas desde la India con un código que empieza por `1`–`9` y termina en `0`–`6` («Delhivery tiene este paquete.»). Desde cualquier otro país, Peek solo pregunta a Delhivery si escribes el número en el recuadro de esta página. Si el AWB empieza por `0` o acaba en `7`, `8` o `9`, pulsa «Cambiar» y elige Delhivery. Para otra longitud, la selección manual avisa de que «no emite números como este».
 
 Bajo Delhivery, un envío sin escaneos muestra «Esperando a Delhivery». Peek lee su seguimiento público sin cuenta: muestra los escaneos completados con su ciudad (descartando pasos futuros de la barra), calcula el año de los hitos de carga por el día de la semana, interpreta la hora de la India (`Asia/Kolkata`, `UTC+5:30`) y la convierte a tu zona («Horas en tu zona horaria: …»), y muestra la fecha estimada cuando Delhivery la da. Un envío entregado de vuelta al vendedor figura como «Devuelto al remitente», no como «Entregado».
 

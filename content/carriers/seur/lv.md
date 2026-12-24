@@ -3,7 +3,7 @@ title: SEUR sūtījuma izsekošana: numuri, statusi un Pickup punkti
 description: Izsekojiet SEUR paku Spānijā: kā izskatās numurs, ko nozīmē SEUR spāņu statusi, Pickup punkti, neizdevušās piegādes un saziņa ar SEUR.
 slug: seur-sutijuma-izsekosana
 published: 2026-11-29
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 SEUR ir Spānijas paku un eksprespārvadājumu pārvadātājs, kas ietilpst Geopost grupā, kura pārvalda arī DPD. Izsekojiet bez konta SEUR miSEUR izsekošanas lapā vietnē seur.com, ar SEUR izsekošanas saiti vai ielīmējot numuru augšējā lodziņā.
@@ -74,7 +74,7 @@ Lai sazinātos ar SEUR klientu apkalpošanu, dodieties uz miSEUR atbalsta sadaļ
 
 ## SEUR paku izsekošana ar Peek
 
-[Peek](/) par 21 cipara numuriem tieši vaicā SEUR. Par 14 cipariem tas vienlaikus vaicā ticamākajiem pārvadātājiem, lasītājiem Spānijā kā pirmo pārbaudot SEUR. Jūs redzat „Checking tracking services…“ un pēc tam „SEUR has this parcel.“, ja to zina tikai SEUR; pretējā gadījumā nospiediet „Change“ un izvēlieties SEUR. Dariet tāpat ar 7 ciparu numuru: SEUR tos izmanto atkārtoti, tāpēc Peek pats no sevis SEUR par tiem nevaicā. Darbojas arī miSEUR vai tiešsaistes izsekošanas saite ar `tracking=`, un pasta indekss nav nepieciešams. 21 cipara numurs ar `000` kā 13. līdz 15. ciparu, kura pēdējais cipars der arī kā Australia Post kontrolcipars, tiek uztverts kā [Australia Post](carrier:australia-post) numurs: izvēlieties SEUR ar „Change“.
+[Peek](/) par 21 cipara numuriem tieši vaicā SEUR. Par 14 cipariem tas vienlaikus vaicā ticamākajiem pārvadātājiem, lasītājiem Spānijā un Portugālē arī SEUR. Jūs redzat „Checking tracking services…“ un pēc tam „SEUR has this parcel.“, ja to zina tikai SEUR; pretējā gadījumā nospiediet „Change“ un izvēlieties SEUR. Dariet tāpat ar 7 ciparu numuru: SEUR tos izmanto atkārtoti, tāpēc Peek pats no sevis SEUR par tiem nevaicā. Darbojas arī miSEUR vai tiešsaistes izsekošanas saite ar `tracking=`, un pasta indekss nav nepieciešams. 21 cipara numurs ar `000` kā 13. līdz 15. ciparu, kura pēdējais cipars der arī kā Australia Post kontrolcipars, tiek uztverts kā [Australia Post](carrier:australia-post) numurs: izvēlieties SEUR ar „Change“.
 
 Peek rāda statusu, vēsturi un svaru. SEUR saviem skenējumiem nenorāda vietu, tāpēc kartē nekas neparādās. SEUR skenēšanas laikiem nav uzticamas laika joslas, tāpēc Peek tos nolasa pēc Madrides laika un parāda paša SEUR vēsturi. Vairāku paku sūtījumi tiek izsekoti tikai ar citiem izsekošanas pakalpojumiem. Varat saņemt paziņojumu, kad statuss mainās.
 

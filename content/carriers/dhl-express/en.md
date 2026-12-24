@@ -3,7 +3,7 @@ title: DHL Express tracking: waybill numbers and statuses
 description: Track a DHL Express parcel: where to find the 10-digit waybill number, what DHL Express scans mean, customs charges, missed deliveries and lost parcels.
 slug: dhl-express-tracking
 published: 2026-10-13
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Paste a DHL Express waybill number, or a MyDHL+ tracking link, in the box above to follow the parcel. DHL's own tracking is on its website (MyDHL+) and in the DHL Express mobile app.
@@ -71,7 +71,7 @@ Marked `Delivered` but not there? DHL's tracking page can show the signature, wh
 
 ## Tracking DHL Express parcels with Peek
 
-[Peek](/) recognises a 10-digit waybill that passes DHL Express's check digit, puts DHL Express first and asks it at once along with other carriers whose numbers fit, such as [ACS Courier](carrier:acs-courier), Geniki Taxydromiki (these two only for digits typed without spaces or dashes) and DHL eCommerce Iberia, naming whoever has the parcel. ACS and Geniki share the check digit, so if one of them knows the number too, you choose. A 10-digit number that fails the check isn't offered to DHL Express: pick it with "Change". `JD01` piece numbers and `JJD0146` labels (`JJD014612345678901234`) are named DHL Express at once and traced to their waybill. Links from mydhl.express.dhl work too. For a dhl.com link, paste the waybill itself instead; if a parcel ends up under "DHL", switch it to "DHL Express" with "Change".
+[Peek](/) recognises a 10-digit waybill that passes DHL Express's check digit and asks DHL Express at once along with other carriers whose numbers fit, such as [Packeta](carrier:packeta) or Aramex, naming whoever has the parcel. From Greece or Cyprus, it also asks [ACS Courier](carrier:acs-courier) and Geniki Taxydromiki, which share the check digit: if one of them knows the number too, you choose. A 10-digit number that fails the check isn't offered to DHL Express: pick it with "Change". `JD01` piece numbers and `JJD0146` labels (`JJD014612345678901234`) are named DHL Express at once and traced to their waybill. Links from mydhl.express.dhl work too. For a dhl.com link, paste the waybill itself instead; if a parcel ends up under "DHL", switch it to "DHL Express" with "Change".
 
 Peek reads DHL Express through the service behind its mobile app, or else opens dhl.com's tracking page in a browser on its server, which is slower and can be refused; then tracking services fill in. While you have the parcel open, or on its delivery day with notifications on, it checks up to every 10 minutes, or every 2 to 5 minutes (5 when it has to open dhl.com's tracking page in a browser) from 6 a.m. local time on the day DHL scans the parcel out for delivery, while DHL's own tracking answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. It can notify you at every scan, at important steps or on delivery day only. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 

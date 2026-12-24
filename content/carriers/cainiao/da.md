@@ -3,7 +3,7 @@ title: Cainiao sporing: numre, statusser og kundeservice
 description: Spor en Cainiao-pakke fra AliExpress: hvilke numre der er Cainiaos, hvad hver status betyder, hvor en uafhentet pakke venter, og hvem du spørger.
 slug: cainiao-spor-pakke
 published: 2026-10-11
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Cainiao er Alibabas logistikkoncern: den sender pakker til udlandet for sælgere på platforme som AliExpress, og dens sporingsside, [global.cainiao.com](https://global.cainiao.com/), følger kun Cainiao- og AliExpress-pakker. Skriv nummeret der eller i feltet ovenfor. På AliExpress finder du nummeret under My Orders: find ordren og klik på Tracking.
@@ -81,7 +81,7 @@ I Spanien oplyser Ecoscootings FAQ +34 912 15 93 69, gratisnummeret +34 800 00 0
 
 AliExpress giver dig nogle gange den leverende transportørs eget nummer, såsom et SDA-nummer for en pakke til Italien, mens Cainiao stadig har pakken. For nogle af disse former spørger Peek Cainiao ved siden af den transportør. Hvis begge kender det, bliver pakken under AliExpress / Cainiao, og den leverende transportørs scanninger tilføjes historikken, så snart den rapporterer pakken.
 
-Mens du har pakken åben, eller på dens leveringsdag med notifikationer slået til, tjekker den op til hvert 30. minut, selv når pakken er ude til levering (en time efter et mislykket tjek); ellers hver time. En manuel opdatering venter lige så længe. Den sætter hver scanning på et kort og kan give dig besked om hver scanning, kun vigtige trin eller "Delivery only". Når en anden transportør overtager leveringen, følger Peek rytmen hos den transportør, der leverer pakken. Efter to dage uden nyt (12 timer mens pakken stadig viser "Label created" eller "Received by carrier") tjekker Peek hver time, og hver 6. time efter syv dage uden nyt på "Label created". Når pakkens notifikationer er slået fra, og ingen har åbnet Peek eller pakkens link inden for den seneste time, tjekker Peek den hver 6. time, også når den er ude til levering. Den viser status, historik, stedet for en scanning når Cainiao oplyser et, forventet levering som et interval af dage når det gives, leveringstidspunktet og den lokale transportørs nummer når Cainiao offentliggør det. Den kan ikke kontakte Cainiao eller oprette en reklamation for dig.
+Mens du har pakken åben, eller på dens leveringsdag med notifikationer slået til, tjekker den op til hvert 30. minut, selv når pakken er ude til levering (en time efter et mislykket tjek); ellers hver time. Den sætter hver scanning på et kort og kan give dig besked om hver scanning, kun vigtige trin eller "Delivery only". Når en anden transportør overtager leveringen, følger Peek rytmen hos den transportør, der leverer pakken. Efter to dage uden nyt (12 timer mens pakken stadig viser "Label created" eller "Received by carrier") tjekker Peek hver time, og hver 6. time efter syv dage uden nyt på "Label created". Når pakkens notifikationer er slået fra, og ingen har åbnet Peek eller pakkens link inden for den seneste time, tjekker Peek den hver 6. time, også når den er ude til levering. Den viser status, historik, stedet for en scanning når Cainiao oplyser et, forventet levering som et interval af dage når det gives, leveringstidspunktet og den lokale transportørs nummer når Cainiao offentliggør det. Den kan ikke kontakte Cainiao eller oprette en reklamation for dig.
 
 ## Spørgsmål om Cainiao-sporing
 

@@ -3,7 +3,7 @@ title: Mondial Relay Sendungsverfolgung: Status, Vinted & Abholung
 description: Mondial Relay Sendungsverfolgung für Deutschland, Österreich & die Schweiz: 8-stellige Nummer mit PLZ, französische Status übersetzt, Vinted-Versand & InPost.
 slug: mondial-relay-sendungsverfolgung
 published: 2026-11-17
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Mondial Relay ist der französische Paketdienst der **InPost Group** für *Points Relais* (Paketshops), *Lockers* und Haustürzustellungen — im deutschsprachigen Raum begegnet er dir vor allem bei Bestellungen aus Frankreich, Belgien oder den Niederlanden, besonders auf Vinted. Gib deine 8-stellige Sendungsnummer zusammen mit der Postleitzahl der Lieferadresse oben im Suchfeld oder auf `mondialrelay.fr` ein (in Peek funktioniert der 26-stellige Etikett-Barcode auch ohne Postleitzahl).
@@ -66,7 +66,7 @@ Warte bei Shop- oder Locker-Lieferungen immer auf `Disponible…` (oder die Abho
 
 ## Mondial Relay mit Peek verfolgen
 
-[Peek](/) erkennt den 26-stelligen Etikett-Barcode sofort und zeigt „Erkannter Paketdienst“. Bei 8-, 10-, 12- oder 14-stelligen Nummern nennt Peek Mondial Relay in Deutschland, Österreich und der Schweiz nicht von selbst: Diese Ziffernlängen teilen sich mehrere Paketdienste, und Peek fragt Mondial Relay bei der automatischen Suche nur für spanische `FV`-Nummern (`FV` plus 8 Ziffern) ab — dort prüft Peek gleichzeitig Mondial Relay (über `inpost.es`) und TNT Italy. Den automatischen Vorschlag für unbekannte 8-stellige Nummern bietet Peek nur in Frankreich, Belgien, Luxemburg, Spanien, Portugal und den Niederlanden an (in der Schweiz schlägt Peek stattdessen [Heppner](carrier:heppner) vor). Tippe deshalb in Deutschland, Österreich oder der Schweiz auf „Ändern“ und wähle Mondial Relay aus, oder füge einen Tracking-Link von `mondialrelay.fr`, `.be`, `.nl` oder `.com` ein (Links von `.es`, `.pt` oder `inpost.es` liest Peek nicht).
+[Peek](/) erkennt den 26-stelligen Etikett-Barcode sofort und zeigt „Erkannter Paketdienst“. Bei 8-, 10-, 12- oder 14-stelligen Nummern nennt Peek Mondial Relay in Deutschland, Österreich und der Schweiz nicht von selbst: Diese Ziffernlängen teilen sich mehrere Paketdienste, und Peek fragt Mondial Relay bei der automatischen Suche nur für spanische `FV`-Nummern (`FV` plus 8 Ziffern) ab — dort prüft Peek gleichzeitig Mondial Relay (über `inpost.es`) und andere Dienste wie TNT Italy. Den automatischen Vorschlag für unbekannte 8-stellige Nummern bietet Peek nur in Frankreich, Belgien, Luxemburg, Spanien, Portugal und den Niederlanden an (in der Schweiz schlägt Peek stattdessen [Heppner](carrier:heppner) vor). Tippe deshalb in Deutschland, Österreich oder der Schweiz auf „Ändern“ und wähle Mondial Relay aus, oder füge einen Tracking-Link von `mondialrelay.fr`, `.be`, `.nl` oder `.com` ein (Links von `.es`, `.pt` oder `inpost.es` liest Peek nicht).
 
 Für eine 8-stellige Nummer benötigt Peek außerdem die „Postleitzahl der Lieferadresse“: Gib erst die 8 Ziffern ein und trage dann die Postleitzahl des Zielorts (bzw. des Ziel-Paketshops) ein; portugiesische Postleitzahlen brauchen alle sieben Ziffern (`1234-567`, mit oder ohne Bindestrich), und 13-, 15- oder 17-stellige französische Etikettnummern mit 5-stelliger französischer Postleitzahl am Ende zerlegt Peek nach Auswahl von Mondial Relay selbst. Mit einer falschen Postleitzahl meldet der Dienst kein Paket. Die Postleitzahl wird an Mondial Relay und bei Bedarf an Tracking-Dienste übermittelt, erscheint aber nie in geteilten Links.
 

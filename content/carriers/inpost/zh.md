@@ -81,7 +81,7 @@ InPost 英国 2024 年 7 月的官方博客按顺序列出了其网站显示的�
 
 ## 使用 Peek 查询 InPost 包裹
 
-[Peek](/) 会直接识别 `8YDR` 开头的单号。对于 24 位纯数字、`JJD`、`JD` 以及 Yodel 面单号，Peek 会向 InPost 查询其是否收录该单号（24 位数字还会同时查询奥地利邮政，以 `3232` 或 `3299` 开头时则优先查询 bpost；只有它们都查不到该单号时，才会查询 Ciblex）。其他格式（包括 8 位数字）即使你手动选择 InPost，也不会通过 InPost 直连接口查询，而是仅通过通用物流查询服务获取信息。你可以直接粘贴 inpost.pl 查询页面的链接；inpost.co.uk 链接仅在包含 `8YDR` 单号时可识别；inpost.it 和 inpost.pt 的链接不会被读取，直接粘贴单号即可。
+[Peek](/) 会直接识别 `8YDR` 开头的单号。对于 24 位纯数字、`JJD`、`JD` 以及 Yodel 面单号，Peek 会向 InPost 查询其是否收录该单号（24 位数字还会同时查询奥地利邮政，以 `3232` 或 `3299` 开头时还会查询 bpost）。其他格式（包括 8 位数字）即使你手动选择 InPost，也不会通过 InPost 直连接口查询，而是仅通过通用物流查询服务获取信息。你可以直接粘贴 inpost.pl 查询页面的链接；inpost.co.uk 链接仅在包含 `8YDR` 单号时可识别；inpost.it 和 inpost.pt 的链接不会被读取，直接粘贴单号即可。
 
 在西班牙，Peek 将 InPost 归在 Mondial Relay 条目下追踪（搜索“InPost Spain”），并在 inpost.es 上读取 `FV` 单号（`FV` 加 8 位数字）。对于 8 位、10 位或 12 位西班牙单号，点击“更换”并选择 Mondial Relay 即可；但此时 Peek 会查询 Mondial Relay 的法国站，未必能查到 InPost 西班牙的包裹。
 

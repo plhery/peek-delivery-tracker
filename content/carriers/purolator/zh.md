@@ -77,7 +77,7 @@ Purolator 用于暂存包裹的柜台包括 Purolator Shipping Centres、授权�
 
 ## 用 Peek 追踪 Purolator 包裹
 
-对于 3 位字母加 9 位数字的单号（少数属于其他快递公司的字母前缀除外），[Peek](/) 会向 Purolator 查询，但不会仅凭格式就判定归属：TNT Australia 的国内托运单号以及部分 Colis Privé 单号外观相同，因此 Peek 也会同时询问 TNT Australia 和 Colis Privé，并以查到记录的那一家为准。当 Purolator 查到该单号时，Peek 会显示“Purolator 有这个包裹的记录。”12 位数字同样被多家共用：如果首位为 0 至 6 且校验位通过，Peek 会询问 Purolator、BRT、Colis Privé、Sending、Paquetexpress 和 Metropolitan Warehouse（先同时问 5 家，若均无记录再问第 6 家；位于加拿大的读者会优先询问 Purolator），并指明查到记录的快递公司。如果不同品牌的快递公司都查到记录，或者都没有查到，请在添加时点“更换”选择 Purolator，或在已添加的包裹上点“更换快递公司”。purolator.com 上带 `pin=`、`pins=` 或 `searchValue=` 参数的查询链接也可直接粘贴。
+对于 3 位字母加 9 位数字的单号（少数属于其他快递公司的字母前缀除外），[Peek](/) 会向 Purolator 查询，但不会仅凭格式就判定归属：TNT Australia 的国内托运单号外观相同，因此 Peek 也会同时询问 TNT Australia，并以查到记录的那一家为准。当 Purolator 查到该单号时，Peek 会显示“Purolator 有这个包裹的记录。”12 位数字同样被多家共用：如果首位为 0 至 6 且校验位通过，Peek 会同时询问 Purolator 以及 DHL、GLS 等其他可能的快递公司，并指明查到记录的快递公司。如果不同品牌的快递公司都查到记录，或者都没有查到，请在添加时点“更换”选择 Purolator，或在已添加的包裹上点“更换快递公司”。purolator.com 上带 `pin=`、`pins=` 或 `searchValue=` 参数的查询链接也可直接粘贴。
 
 Peek 会显示包裹状态、每条扫描的城镇、省份和国家并在地图上标出，同时显示预计送达日期、目的地国家，以及单件货件的重量。Peek 不会显示暂存柜台的具体名称（仅保留 `Available for pickup…` 原文），也无法代为修改派送安排。
 

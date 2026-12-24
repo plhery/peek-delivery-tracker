@@ -64,7 +64,7 @@ Liccardi 的追踪系统会同时发布数字结果码（*codici esito*）和意
 
 ## 使用 Peek 追踪 Liccardi Express Courier 包裹
 
-输入 13 位 `660` 条码（例如虚构单号 `6604829173605`）时，除俄罗斯地区（会先询问 Ozon）外，[Peek](/) 会优先向 Liccardi Express Courier 查询，并在对方系统确认后显示“Liccardi Express Courier 有这个包裹的记录。”Peek 也会识别粘贴的 `my.liccarditrasporti.com/segui?ldv=` 链接。7 位或 8 位 LDV 运单号（例如虚构单号 `48291736`）本身无法指向特定承运商：请直接粘贴追踪链接，或在添加包裹时点击“更换”（或在包裹详情页点击“更换快递公司”）并选择 **Liccardi Express Courier**（搜索“Liccardi Trasporti”、“Liccardi Express”或“F.lli Liccardi”也能找到）。
+输入 13 位 `660` 条码（例如虚构单号 `6604829173605`）时，[Peek](/) 会向 Liccardi Express Courier 查询，并在对方系统确认后显示“Liccardi Express Courier 有这个包裹的记录。”Peek 也会识别粘贴的 `my.liccarditrasporti.com/segui?ldv=` 链接。7 位或 8 位 LDV 运单号（例如虚构单号 `48291736`）本身无法指向特定承运商：请直接粘贴追踪链接，或在添加包裹时点击“更换”（或在包裹详情页点击“更换快递公司”）并选择 **Liccardi Express Courier**（搜索“Liccardi Trasporti”、“Liccardi Express”或“F.lli Liccardi”也能找到）。
 
 Peek 会读取 Liccardi 的追踪系统，并展示当前阶段（“已生成面单”、“已揽收”、“运输中”、“派送中”、“待取件”、“派送未成功”、“需要留意”、“已退回寄件人”、“已签收”）、Liccardi 的意大利语状态文案以及对应网点。具体阶段由 `codEsito` 结果码决定，所有 Peek 客户端均不直接显示这些内部数字代码。Peek 按意大利时间解析扫描时刻，并以你的设备本地时区展示；同时在 Liccardi 返回数据时显示预计送达日期（不含具体时段）、签收时间，以及首次包裹扫描前的汇总状态。当 Liccardi 给出另一家快递的运单号且 Peek 识别该快递时，Peek 会核验其承运状态，随后在页面中显示“由……派送”及该快递名称，并同时列出两个单号。对于一票多件货件，Peek 会合并一分钟内重复的网点扫描，并保持货件处于追踪状态直至每件包裹均已送达。
 

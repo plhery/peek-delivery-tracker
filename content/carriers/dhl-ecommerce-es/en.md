@@ -3,7 +3,7 @@ title: DHL eCommerce Iberia tracking: statuses and ServicePoints
 description: Track a DHL eCommerce Iberia parcel in Spain or Portugal: 10-digit and JJD numbers, status meanings, ServicePoints, CTT Express handover and claim contacts.
 slug: dhl-ecommerce-iberia-tracking
 published: 2026-10-11
-updated: 2026-12-22
+updated: 2026-12-25
 ---
 
 DHL eCommerce Iberia (formerly DHL Parcel Iberia) is DHL's parcel network in Spain and Portugal, and under a joint venture signed in May 2026, CTT Express takes its deliveries to consumers in Spain and CTT Expresso its business in Portugal. Paste the number from the shop in the box above (and open DHL's tracker directly from the parcel page). Below: English and Spanish status meanings, ServicePoint pickups and what to do if a parcel is delayed or damaged.
@@ -71,7 +71,7 @@ Look for DHL eCommerce's contact details on DHL's website for the country the pa
 
 [Peek](/) names DHL eCommerce Iberia straight away for a `JJD` plate starting `JJD000061`, `JJD000064`, `JJD000268`, `JJD000269` or `JJD000368` plus 14 digits. For two letters, 7 digits and `0` (except `AD…` and `QR…` numbers, which Peek names as [Allegro One](carrier:allegro-one)'s and Qwintry's straight away), Peek asks DHL eCommerce Iberia, [GLS Italy](carrier:gls-it) and [TNT Italy](carrier:tnt-it), plus other carriers for some letter pairs; if DHL eCommerce Iberia alone knows it, Peek names it, and if another carrier knows it too, you choose yours, though [DHL eCommerce](carrier:dhl-ecommerce) wins a `GM` number it knows.
 
-For 10 digits, Peek asks [DHL Express](carrier:dhl-express) first when its check digit passes (DHL Express wins over DHL eCommerce Iberia if it knows the number), [Packeta](carrier:packeta) when the number doesn't start with `0`, and local carriers with 10-digit numbers when you look it up from their countries, such as Greece or the UK. When you look it up from Spain or Portugal, Peek asks DHL eCommerce Iberia as a last resort if those carriers and tracking services miss it (alongside DHL Freight from Spain). Outside Spain and Portugal, or when no country is known, Peek does not ask DHL eCommerce Iberia on a bare 10-digit number unless a tracking service names it or you type it in the box on this page.
+For 10 digits, Peek asks [DHL Express](carrier:dhl-express) when its check digit passes (DHL Express wins over DHL eCommerce Iberia if it knows the number), [Packeta](carrier:packeta) when the number doesn't start with `0`, and local carriers with 10-digit numbers when you look it up from their countries, such as Greece or the UK. When you look it up from Spain or Portugal, Peek asks DHL eCommerce Iberia as a last resort if those carriers and tracking services miss it (alongside DHL Freight from Spain). Outside Spain and Portugal, or when no country is known, Peek does not ask DHL eCommerce Iberia on a bare 10-digit number unless a tracking service names it or you type it in the box on this page.
 
 Choosing "DHL eCommerce Iberia" with "Change" or "Change carrier" lets Peek track DHL eCommerce Iberia's other formats too (12 or 22 digits, other `JJD` plates, 13-character postal numbers). Shipment links from clientesparcel.dhl.es (in Spanish, Portuguese or English) name DHL eCommerce Iberia straight away, whatever the number's shape; any postcode at the end is left out, as none is needed.
 

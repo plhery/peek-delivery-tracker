@@ -3,7 +3,7 @@ title: FedEx śledzenie: numer przesyłki, statusy i cło
 description: Śledzenie przesyłki FedEx: jak wygląda 12-cyfrowy numer, co znaczą „Delivery exception” i inne skany, cło za paczki spoza UE i twoje prawa, gdy paczka zaginie.
 slug: fedex-sledzenie
 published: 2026-10-13
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Żeby śledzić paczkę, wklej numer przesyłki FedEx albo link do śledzenia FedEx w pole powyżej. Własne śledzenie FedEx działa na fedex.com.
@@ -16,7 +16,7 @@ Szukaj w e-mailu sklepu o wysyłce albo na stronie zamówienia. Numer zawiera te
 | --- | --- |
 | `123456789012` | 12 cyfr: numer przesyłki FedEx. Ostatnia cyfra to cyfra kontrolna wyliczana z 11 poprzednich. |
 | `6123456789016` | 13 cyfr, pierwsza to `6`: krajowe przesyłki [FedEx w Polsce](carrier:fedex-pl). |
-| `123456789012343` | 15 cyfr: kształt, który Peek też przypisuje FedEx, chyba że numer zaczyna się od 8880 (Peek rozpoznaje wtedy J&T Express Brazil) albo od 30000, 31000 lub 36000 (Andreani). |
+| `123456789012343` | 15 cyfr: kształt, który Peek też przypisuje FedEx, chyba że numer zaczyna się od 8880 lub 8881 (Peek rozpoznaje wtedy J&T Express Brazil) albo od 30000, 31000 lub 36000 (Andreani). |
 | `61290000000000000014` | 20 cyfr zaczynających się od `6129` lub `7489`: FedEx Ground Economy (dawniej SmartPost) w USA. |
 
 Dwanaście cyfr mają też numery DPD France, Mondial Relay, BRT i kilku azjatyckich firm, a piętnaście DPD France, BRT i Yunda. Numer zaczynający się od `1Z` należy do [UPS](carrier:ups), a 10 cyfr to zwykle list przewozowy [DHL Express](carrier:dhl-express). Jeśli fedex.com nie zna numeru, sprawdź w e-mailu od sklepu, jakiego przewoźnika podaje.
@@ -63,7 +63,7 @@ Przy zakupach w sklepie to sprzedawca odpowiada za to, żeby paczka do ciebie do
 
 ## Śledzenie przesyłki FedEx w Peek
 
-[Peek](/) stawia FedEx na pierwszym miejscu przy 12- i 15-cyfrowych numerach, których cyfra kontrolna się zgadza (przy 15-cyfrowych zaczynających się od 8880, 30000, 31000 lub 36000 w ogóle nie bierze FedEx pod uwagę), ale nie ma pewności: te same kształty mają inni przewoźnicy. Stronę FedEx otwiera w przeglądarce dopiero na końcu, więc przewoźnika często wskazuje serwis śledzenia przesyłek albo Peek podaje go po krótkiej chwili. Numeru, który nie przechodzi kontroli, Peek nie proponuje FedEx: wybierz wtedy przewoźnika przez „Zmień przewoźnika”. Ważne w Polsce: krajowe 13-cyfrowe numery FedEx Peek śledzi osobno, jako FedEx Poland. Możesz wkleić link z fedex.com z `trknbr=` albo `tracknumbers=`, także z polskiej strony śledzenia. Zeskanowany kod z etykiety jest odczytywany jako numer, który w sobie ma.
+[Peek](/) pyta FedEx przy 12- i 15-cyfrowych numerach, których cyfra kontrolna się zgadza (oprócz 15-cyfrowych zaczynających się od 8880, 8881, 30000, 31000 lub 36000), ale nie ma pewności: te same kształty mają inni przewoźnicy. Stronę FedEx otwiera w przeglądarce, więc przewoźnika często wskazuje serwis śledzenia przesyłek albo Peek podaje go po krótkiej chwili. Numeru, który nie przechodzi kontroli, Peek nie proponuje FedEx: wybierz wtedy przewoźnika przez „Zmień przewoźnika”. Ważne w Polsce: krajowe 13-cyfrowe numery FedEx Peek śledzi osobno, jako FedEx Poland. Możesz wkleić link z fedex.com z `trknbr=` albo `tracknumbers=`, także z polskiej strony śledzenia. Zeskanowany kod z etykiety jest odczytywany jako numer, który w sobie ma.
 
 Przy otwartej paczce lub w dniu dostawy z włączonymi powiadomieniami serwer Peek otwiera stronę śledzenia fedex.com w przeglądarce nawet co 10 minut, a gdy paczka jest w doręczeniu, nawet co 5 minut (tylko w dniu wydania do doręczenia, od 6:00 czasu lokalnego, i dopóki odpowiada własne śledzenie FedEx); w pozostałych przypadkach co godzinę. Przez same serwisy śledzenia przesyłek Peek sprawdza co godzinę, co 3 godziny po dniu bez nowości, a w dniu doręczenia nawet co 15 minut. Jeśli przez dwa dni nie ma nowych informacji (albo przez 12 godzin, gdy paczka wciąż ma status „Zarejestrowana” lub „Przyjęta przez przewoźnika”), Peek sprawdza ją już tylko co godzinę, a po siedmiu dniach bez nowości na etapie „Zarejestrowana” — co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. FedEx często odmawia takich wizyt. Gdy odmówi albo zażąda weryfikacji odbiorcy, historię uzupełniają serwisy śledzenia przesyłek.
 

@@ -3,7 +3,7 @@ title: Urmărire Cainiao: numere, statusuri și contact
 description: Urmărește un colet Cainiao de pe AliExpress: ce numere sunt ale Cainiao, ce înseamnă fiecare status, unde așteaptă un colet neridicat și pe cine întrebi.
 slug: cainiao-urmarire-colet
 published: 2026-10-11
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Cainiao este grupul logistic al Alibaba: expediază colete în străinătate pentru vânzători de pe platforme precum AliExpress, iar site-ul său de urmărire, [global.cainiao.com](https://global.cainiao.com/), urmărește numai colete Cainiao și AliExpress. Introdu numărul acolo sau în caseta de mai sus. Pe AliExpress, numărul se află la My Orders: găsește comanda și apasă Tracking.
@@ -81,7 +81,7 @@ Numerele de pe site-ul său chinez deservesc China și comercianții. Începe cu
 
 AliExpress îți oferă uneori propriul număr al curierului care livrează, cum ar fi un număr SDA pentru un colet către Italia, cât timp coletul este încă la Cainiao. Pentru unele dintre aceste forme Peek întreabă Cainiao alături de acel curier. Dacă ambii îl cunosc, coletul rămâne sub AliExpress / Cainiao, iar scanările curierului care livrează se alătură istoricului odată ce acesta raportează coletul.
 
-Cât timp ai coletul deschis sau în ziua livrării cu notificările pornite, verifică până la fiecare 30 de minute, chiar și după ce coletul iese la livrare (o oră după o verificare eșuată); altfel din oră în oră. Reîmprospătarea manuală așteaptă la fel. Pune fiecare scanare pe o hartă și te poate notifica la fiecare scanare, doar la pașii importanți sau „Delivery only”. Când un alt curier preia livrarea, Peek urmează ritmul curierului care livrează coletul. După două zile fără noutăți (12 ore cât timp coletul încă arată „Label created” sau „Received by carrier”), Peek verifică din oră în oră, iar după șapte zile fără noutăți la „Label created”, la fiecare 6 ore. Când notificările coletului sunt oprite și nimeni nu a deschis Peek sau linkul coletului în ultima oră, Peek îl verifică la fiecare 6 ore, chiar și când coletul este ieșit la livrare. Afișează statusul, istoricul, locul unei scanări când Cainiao oferă unul, livrarea estimată ca un interval de zile când este oferită, ora livrării și numărul curierului local când Cainiao îl publică. Nu poate contacta Cainiao și nici nu poate depune o reclamație în locul tău.
+Cât timp ai coletul deschis sau în ziua livrării cu notificările pornite, verifică până la fiecare 30 de minute, chiar și după ce coletul iese la livrare (o oră după o verificare eșuată); altfel din oră în oră. Pune fiecare scanare pe o hartă și te poate notifica la fiecare scanare, doar la pașii importanți sau „Delivery only”. Când un alt curier preia livrarea, Peek urmează ritmul curierului care livrează coletul. După două zile fără noutăți (12 ore cât timp coletul încă arată „Label created” sau „Received by carrier”), Peek verifică din oră în oră, iar după șapte zile fără noutăți la „Label created”, la fiecare 6 ore. Când notificările coletului sunt oprite și nimeni nu a deschis Peek sau linkul coletului în ultima oră, Peek îl verifică la fiecare 6 ore, chiar și când coletul este ieșit la livrare. Afișează statusul, istoricul, locul unei scanări când Cainiao oferă unul, livrarea estimată ca un interval de zile când este oferită, ora livrării și numărul curierului local când Cainiao îl publică. Nu poate contacta Cainiao și nici nu poate depune o reclamație în locul tău.
 
 ## Întrebări despre urmărirea Cainiao
 

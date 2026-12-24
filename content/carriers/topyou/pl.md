@@ -3,7 +3,7 @@ title: TopYou śledzenie przesyłki: numer TYZR, statusy
 description: Śledź przesyłkę TopYou (通邮) z Chin: jak wygląda numer TYZR…YQ, co oznaczają angielskie statusy, kto doręcza paczkę w Polsce oraz jak wyglądają opłaty celne.
 slug: topyou-sledzenie
 published: 2026-11-17
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 TopYou (通邮, Tongyou, także 通邮集团 lub SZTY56) to spółka 深圳市通邮物流科技（集团）股份有限公司 – międzynarodowy operator logistyczny z Shenzhen w Chinach, wysyłający zamówienia internetowe na własnych liniach międzynarodowych i pocztowych. Jeśli chiński sklep nadał twoje zamówienie przez TopYou, numer zaczyna się od TYZ i kończy na YQ: wklej go w pole powyżej. Historia TopYou prowadzi od magazynu w Chinach przez lot i odprawę celną, po czym doręczenie przejmuje lokalny przewoźnik.
@@ -16,7 +16,7 @@ Numery przesyłek TopYou składają się z liter TYZR, jednej litery, dziesięci
 | --- | --- |
 | `TYZRA0000000017YQ` | TYZR, jedna litera, dziesięć cyfr i YQ: numer przesyłki TopYou. |
 | `TYZRA000000017YQ` | Tylko dziewięć cyfr: to nie jest układ TopYou. Sprawdź, czy nie brakuje jednej cyfry. |
-| `JXCAB0000000017YQ` | Też kończy się na YQ, jak u innych chińskich spedytorów, ale zaczyna od JXC: to numer Juxi Express (który Peek sprawdza najpierw w [DHLink](carrier:dhlink), gdy po JXC stoją litery YI, ZO, US lub ZI), a nie TopYou. |
+| `JXCAB0000000017YQ` | Też kończy się na YQ, jak u innych chińskich spedytorów, ale zaczyna od JXC: to numer Juxi Express (który Peek sprawdza też w [DHLink](carrier:dhlink), gdy po JXC stoją litery YI, ZO, US lub ZI), a nie TopYou. |
 
 W Peek nie przeszkadzają spacje ani małe litery. Natomiast wyszukiwarka TopYou pod adresem [track.szty56.com](https://track.szty56.com/) rozróżnia wielkość liter (przyjmuje do 20 numerów naraz, po jednym w wierszu) – tam wpisuj numer wielkimi literami. Peek nie odczytuje linków skopiowanych z tamtej strony, więc wklej sam numer. Jeśli nie widzisz go przy zamówieniu, sprawdź poradnik [jak znaleźć numer śledzenia przesyłki](guide:find-tracking-number).
 

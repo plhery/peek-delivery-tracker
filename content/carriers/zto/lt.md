@@ -3,7 +3,7 @@ title: ZTO Express sekimas: 中通快递 numeriai, būsenos, kontaktai
 description: Sekite ZTO Express (中通快递) siuntą Kinijoje: 12 ir 14 skaitmenų važtaraščiai, ką reiškia 已签收 ir 已代收, ZTO International 771 numeriai, terminai ir 95311.
 slug: zto-express-siuntos-sekimas
 published: 2026-12-04
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Sekite ZTO Express (中通快递, Zhongtong) siuntą žemyninėje Kinijoje įklijuodami jos 12 arba 14 skaitmenų (prasidedantį `7`) važtaraščio numerį (`运单号`) aukščiau esančiame laukelyje arba [kiniškame ZTO sekiklyje](https://www.zto.com/check). 2002 m. gegužės 8 d. Šanchajuje įkurta ZTO (38,52 mlrd. siuntų 2025 m.) pristato siuntas Kinijos viduje, pavyzdžiui, internetinius užsakymus į adresą Kinijoje arba į tarpininko sandėlį, kur `已签收` („Signed for“) reiškia, kad siuntą gavo tarpininkas. Tarptautinės siuntos keliauja per [ZTO International](carrier:zto-international) su `771` numeriais svetainėje ztoglobal.com, o ZTO žemyninės Kinijos karštoji linija yra `95311`.
@@ -16,7 +16,7 @@ ZTO jį vadina važtaraščio numeriu (`运单号`). Peek atpažįsta du formatu
 | --- | --- |
 | `784920573280` | 12 skaitmenų: ZTO Express važtaraštis, bet 12 skaitmenų naudoja ir [FedEx](carrier:fedex), [SF Express](carrier:sf-express) bei kiti. |
 | `73184920573649` | 14 skaitmenų, prasidedančių 7: taip pat ZTO Express, formatas, kurį naudoja ir DPD, SEUR, BRT bei kiti. |
-| `77100000000000` | 771 ir dar 11 skaitmenų: ZTO International formatas. Peek pirmiausia klausia ZTO International. |
+| `77100000000000` | 771 ir dar 11 skaitmenų: ZTO International formatas. Peek klausia ir ZTO International. |
 
 Tarpai Peek neveikia rezultato. Pačios ZTO sekiklis vienu metu priima iki 10 numerių, atskirtų kableliais arba tarpais.
 
@@ -80,7 +80,7 @@ ZTO International kontaktus rasite jos puslapyje. Dėl paties užsakymo klauskit
 
 ## Sekite ZTO Express siuntą su Peek
 
-Įklijuokite numerį į [Peek](/): jis seka daugiau nei 5500 vežėjų. Vien įklijuoto ZTO numerio nepakanka, kad Peek pirmiausia paklaustų ZTO Express. Jis klausia kai kurių kitų šį formatą naudojančių vežėjų (FedEx, DHL, BRT ir Colis Privé – 12 skaitmenų, niekada ZTO; DPD, SEUR ir BRT – 14 skaitmenų; pirmiausia ZTO International – 771 numeriui), tada sekimo paslaugų, o tuo metu rodo "Checking tracking services…". Jei jos turi siuntą ir nurodo ZTO Express, Peek priskiria ją ten ir kitą kartą tikrina ZTO. Po sekimo paslaugų, 14 skaitmenų numeriams, prasidedantiems 73 arba 79, Peek patikrina pačios ZTO sekiklį naršyklėje ir priskiria siuntą ZTO Express, jei ZTO ją turi. Jei nieko nerandama, eilutėje po numeriu rašoma "not found yet · Peek keeps checking". Kad Peek nuo pradžių skaitytų pačios ZTO sekiklį, bakstelėkite "Change" ir pasirinkite ZTO Express skiltyje "Fits this number" arba ieškokite ZTO ar 中通快递 (vien 中通 taip pat parodo ZTO International). Jau pridėtai siuntai naudokite "Change carrier". Peek ZTO patikra priima tik du aukščiau nurodytus formatus: bet kuriam kitam pažymima, kad ZTO Express "doesn’t issue numbers like this one".
+Įklijuokite numerį į [Peek](/): jis seka daugiau nei 5500 vežėjų. Vien įklijuoto ZTO numerio nepakanka, kad Peek pirmiausia paklaustų ZTO Express. Jis klausia kai kurių kitų šį formatą naudojančių vežėjų (pvz., DHL ir GLS – 12 skaitmenų, niekada ZTO; DPD ir BRT – 14 skaitmenų, o 771 numeriui – ir ZTO International), tada sekimo paslaugų, o tuo metu rodo "Checking tracking services…". Jei jos turi siuntą ir nurodo ZTO Express, Peek priskiria ją ten ir kitą kartą tikrina ZTO. Po sekimo paslaugų, 14 skaitmenų numeriams, prasidedantiems 73 arba 79, Peek patikrina pačios ZTO sekiklį naršyklėje ir priskiria siuntą ZTO Express, jei ZTO ją turi. Jei nieko nerandama, eilutėje po numeriu rašoma "not found yet · Peek keeps checking". Kad Peek nuo pradžių skaitytų pačios ZTO sekiklį, bakstelėkite "Change" ir pasirinkite ZTO Express skiltyje "Fits this number" arba ieškokite ZTO ar 中通快递 (vien 中通 taip pat parodo ZTO International). Jau pridėtai siuntai naudokite "Change carrier". Peek ZTO patikra priima tik du aukščiau nurodytus formatus: bet kuriam kitam pažymima, kad ZTO Express "doesn’t issue numbers like this one".
 
 Peek skaito pačios ZTO sekiklį ir atidaro naršyklę, kai ZTO prašo patikros. Kiekvienam nuskaitymui jis rodo žingsnį (lentelė aukščiau), nuskaitymą atlikusio ZTO padalinio miestą (kinišką padalinio pavadinimą, kai Peek negali jo nustatyti) ir tikslų laiką jūsų įrenginio laiko juostoje (svetainėje peektracker.com ir iPhone bei Android programėlėse eilutė po istorija nurodo tą juostą). Jis nerodo numatomos pristatymo datos. Viešas ZTO sekiklis gali praleisti ankstyviausius siuntos nuskaitymus, todėl juos gali praleisti ir Peek. Peek seka tik ZTO numerį: tarpininko numerį reikia pridėti kaip atskirą siuntą.
 

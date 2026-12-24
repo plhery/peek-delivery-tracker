@@ -3,7 +3,7 @@ title: Tracciamento Estafeta: codici 10 e 22 car. e contatti
 description: Traccia un pacco Estafeta in Messico: codice a 10 cifre e guía a 22 caratteri, 2 tentativi, giacenza 10 giorni, reclami in 24 ore e supporto.
 slug: tracciamento-estafeta
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Estafeta (*La Fuerza Roja*) è uno dei maggiori operatori logistici nazionali e internazionali del Messico, fondato l’8 agosto 1979 come prima azienda a offrire consegne espresso porta a porta nel paese. Attiva in tutto il Messico e in oltre 220 paesi e territori, Estafeta gestisce spedizioni *Terrestre* (via terra), *Día Siguiente* (giorno successivo), *Garantía 12:30*, carico LTL/FTL, logistica inversa e punti vendita in tutta la nazione. Puoi tracciare una spedizione sulla [pagina di tracciamento Estafeta](https://www.estafeta.com/rastrear-envio?rastreo=true) o su [cs.estafeta.com](https://cs.estafeta.com/), oppure incollare il codice qui sopra.
@@ -63,7 +63,7 @@ Canali ufficiali pubblicati su [Estafeta Contatti](https://www.estafeta.com/cont
 
 ## Traccia un pacco Estafeta con Peek
 
-[Peek](/) riconosce automaticamente le *guías* Estafeta da 22 caratteri con lettera (`482917364058E704829173` e `4829173640580D48291736`, inventati) con alta affidabilità, oltre ai link incollati `cs.estafeta.com` con `wayBill=`. Per un codice a 10 cifre (`4829173640`) o una guía interamente numerica da 22 cifre (`4829173640582917364058`), Peek interroga prima Estafeta se tracci dal Messico, e altrove solo quando gli altri corrieri probabili non riconoscono il codice; mostra «Estafeta ha questo pacco.» quando Estafeta conferma. Puoi anche toccare «Cambia» mentre aggiungi il pacco oppure «Cambia corriere» nella scheda per scegliere Estafeta manualmente.
+[Peek](/) riconosce automaticamente le *guías* Estafeta da 22 caratteri con lettera (`482917364058E704829173` e `4829173640580D48291736`, inventati) con alta affidabilità, oltre ai link incollati `cs.estafeta.com` con `wayBill=`. Per un codice a 10 cifre (`4829173640`) o una guía interamente numerica da 22 cifre (`4829173640582917364058`), Peek interroga Estafeta se tracci dal Messico, e altrove solo per le 22 cifre, quando gli altri corrieri probabili non riconoscono il codice; mostra «Estafeta ha questo pacco.» quando Estafeta conferma. Puoi anche toccare «Cambia» mentre aggiungi il pacco oppure «Cambia corriere» nella scheda per scegliere Estafeta manualmente.
 
 Peek legge direttamente il tracker Estafeta e mostra la fase («Etichetta creata», «Preso in carico», «In transito», «In consegna», «Da controllare», «Consegnato») e le descrizioni in spagnolo con la città o l’hub. Estafeta fornisce ogni orario senza fuso: Peek lo associa al fuso orario di quella città e lo mostra nell’ora del tuo dispositivo. Il nome del servizio non compare in nessuna app Peek. Se hai inserito un codice a 10 cifre, Peek mostra la guía completa a 22 caratteri sotto «Estafeta lo traccia con il numero»; una guía con la sola etichetta mostra l’avviso di registrazione Estafeta fino alla prima scansione. Peek omette firme, foto di prova di consegna, report scaricabili e date programmate.
 

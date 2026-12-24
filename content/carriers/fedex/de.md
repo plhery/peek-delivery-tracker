@@ -3,7 +3,7 @@ title: FedEx Tracking und Sendungsverfolgung: Status und Hilfe
 description: FedEx Sendungsverfolgung in Deutschland & Österreich: 12- und 15-stellige Nummern, „Delivery exception“ und Zollscans erklärt, Einfuhrabgaben und Verlustrechte.
 slug: fedex-sendungsverfolgung
 published: 2026-10-13
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Gib deine FedEx-Sendungsnummer oder einen fedex.com-Tracking-Link oben ins Feld ein, um dein Paket live zu verfolgen. Die offizielle FedEx-Sendungsverfolgung findest du ebenfalls auf fedex.com; deine Nummer steht in der Versandbestätigung des Shops.
@@ -15,7 +15,7 @@ Schau in die Versandbestätigung des Shops oder auf die Bestellseite. Ein Tracki
 | Form (Ziffern erfunden) | Was es ist |
 | --- | --- |
 | `123456789012` | 12 Ziffern: eine FedEx-Sendungsnummer. Die letzte Ziffer ist eine Prüfziffer, berechnet aus den 11 davor. |
-| `123456789012343` | 15 Ziffern: eine Form, die Peek unter anderem FedEx zuordnet, außer wenn die Nummer mit 8880 beginnt (dann erkennt Peek sie als Nummer von J&T Express Brazil) oder mit 30000, 31000 oder 36000 (Andreani). |
+| `123456789012343` | 15 Ziffern: eine Form, die Peek unter anderem FedEx zuordnet, außer wenn die Nummer mit 8880 oder 8881 beginnt (dann erkennt Peek sie als Nummer von J&T Express Brazil) oder mit 30000, 31000 oder 36000 (Andreani). |
 | `61290000000000000014` | 20 Ziffern, beginnt mit 6129 oder 7489: FedEx Ground Economy (früher SmartPost) in den USA. |
 
 Zwölf Ziffern sind keine Besonderheit von FedEx: Je nach Prüfziffer passt dieselbe Form zu [GLS](carrier:gls-de), [GLS Schweiz](carrier:gls-ch) oder [DHL](carrier:dhl), dazu zu DPD France, Mondial Relay, BRT und mehreren asiatischen Paketdiensten. Auch eine 15-stellige Nummer kann von DPD France, BRT oder Yunda Express stammen. Eine Nummer, die mit `1Z` beginnt, ist von [UPS](carrier:ups), eine 10-stellige Frachtbriefnummer kann von [DHL Express](carrier:dhl-express) sein. Kennt fedex.com deine Nummer nicht, schau, welchen Paketdienst die Mail des Shops nennt.
@@ -64,7 +64,7 @@ In Deutschland gilt laut Verbraucherzentrale außerdem: Du musst nichts bezahlen
 
 ## FedEx-Paket mit Peek verfolgen
 
-Bei 12- und 15-stelligen Nummern mit gültiger Prüfziffer denkt [Peek](/) zuerst an FedEx (bei 15-stelligen, die mit 8880, 30000, 31000 oder 36000 beginnen, gar nicht), ist sich aber nicht sicher: Andere Paketdienste teilen diese Formen, und bei FedEx fragt Peek erst zuletzt nach, im Browser. Oft nennt deshalb ein Tracking-Dienst den Paketdienst, oder es dauert einen Moment. Fällt eine Nummer durch FedEx' Prüfung, wird FedEx nicht angeboten: Dann wählst du den Paketdienst mit „Paketdienst ändern“. Ground-Economy-Nummern mit 20 Ziffern erkennt Peek sofort als FedEx, bei gescannten Etikett-Barcodes liest es die Nummer darin. Links von fedex.com mit `trknbr=` oder `tracknumbers=` kannst du ebenfalls einfügen. 13-stellige FedEx-Nummern für Inlandspakete in Polen verfolgt Peek als FedEx Poland.
+Bei 12- und 15-stelligen Nummern mit gültiger Prüfziffer denkt [Peek](/) an FedEx (bei 15-stelligen, die mit 8880, 8881, 30000, 31000 oder 36000 beginnen, gar nicht), ist sich aber nicht sicher: Andere Paketdienste teilen diese Formen, und bei FedEx fragt Peek in einem Browser nach. Oft nennt deshalb ein Tracking-Dienst den Paketdienst, oder es dauert einen Moment. Fällt eine Nummer durch FedEx' Prüfung, wird FedEx nicht angeboten: Dann wählst du den Paketdienst mit „Paketdienst ändern“. Ground-Economy-Nummern mit 20 Ziffern erkennt Peek sofort als FedEx, bei gescannten Etikett-Barcodes liest es die Nummer darin. Links von fedex.com mit `trknbr=` oder `tracknumbers=` kannst du ebenfalls einfügen. 13-stellige FedEx-Nummern für Inlandspakete in Polen verfolgt Peek als FedEx Poland.
 
 Peeks Server öffnet dafür die Tracking-Seite von fedex.com in einem Browser. Das klappt nicht immer: Blockt FedEx den Abruf oder verlangt FedEx eine Bestätigung durch den Empfänger, springen Tracking-Dienste ein.
 

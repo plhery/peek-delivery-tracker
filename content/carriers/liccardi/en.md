@@ -3,7 +3,7 @@ title: Liccardi Express Courier tracking: LDV codes & support
 description: Track a Liccardi Express Courier parcel in Italy: 13-digit 660 barcode or LDV lookup, Italian status codes, IN GIACENZA holds, 24–48 h transit and contacts.
 slug: liccardi-tracking
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 **Liccardi Express Courier** (*F.lli Liccardi S.r.l.*) is an Italian national express courier headquartered in Casandrino, near Naples ([liccarditrasporti.com](https://www.liccarditrasporti.com/)). Active in its current form since 1992 from a 1960s family business, it handles over 5.9 million B2C and e-commerce shipments a year across more than 20 Italian branches and hubs. Track a parcel on Liccardi's website or paste your 13-digit `660` label code or 7- to 8-digit *lettera di vettura* (LDV) into the box above to see Italian branch codes, locker drop-offs and *giacenza* holds.
@@ -64,7 +64,7 @@ As read on 18 December 2026, Liccardi publishes these contact details on [liccar
 
 ## Track a Liccardi Express Courier parcel with Peek
 
-When you enter a 13-digit `660` barcode (`6604829173605`, invented), [Peek](/) shows "Checking tracking services…" and asks Liccardi Express Courier, together with [FedEx Poland](carrier:fedex-pl) or [Ukrposhta](carrier:ukrposhta) when the number passes their check digit; from India, South Korea, Bulgaria, Mexico or Russia, a carrier there whose numbers look the same may be asked first. Peek shows "Liccardi Express Courier has this parcel." once Liccardi's tracker confirms it. Tracking links from my.liccarditrasporti.com that carry the number name Liccardi Express Courier straight away ("Detected carrier").
+When you enter a 13-digit `660` barcode (`6604829173605`, invented), [Peek](/) shows "Checking tracking services…" and asks Liccardi Express Courier, together with [FedEx Poland](carrier:fedex-pl) or [Ukrposhta](carrier:ukrposhta) when the number passes their check digit; from India, South Korea, Bulgaria, Mexico or Russia, a carrier there whose numbers look the same may be asked too. Peek shows "Liccardi Express Courier has this parcel." once Liccardi's tracker confirms it. Tracking links from my.liccarditrasporti.com that carry the number name Liccardi Express Courier straight away ("Detected carrier").
 
 A 7- or 8-digit LDV (`48291736`, invented) points to no carrier on Peek's main page. Type it in the box on this page, which asks Liccardi Express Courier first, paste the tracking link, or tap "Change" while adding the parcel or "Change carrier" on its page and pick **Liccardi Express Courier** (searching `Liccardi Trasporti`, `Liccardi Express` or `F.lli Liccardi` finds it too). Peek can track only 7 or 8 digits, or 13 digits starting with `66`, at Liccardi Express Courier; for any other number it says "Liccardi Express Courier doesn’t issue numbers like this one".
 

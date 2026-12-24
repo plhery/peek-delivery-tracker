@@ -3,7 +3,7 @@ title: iMile paki jälgimine: numbrid, staatused ja kohaletoimetaja
 description: Jälgi iMile pakki: millised on iMile numbrid, mida tähendavad ingliskeelsed skannid, kes toimetab kohale sinu riigis ja kuidas iMile'iga ühendust võtta.
 slug: imile-paki-jalgimine
 published: 2026-11-29
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 iMile on 2017. aastal Dubais asutatud e-kaubanduse tarneettevõte. See veab pakke üle piiride, sealhulgas Hiinast, korraldab tollivormistuse ning toimetab mõnes riigis viimase miili kohale oma kulleritega. Jälgi numbrit iMile'i enda lehel, [imile.com/track](https://www.imile.com/en/track), või ülalolevas kastis. Numbri annab pood sinu tellimuse tarneandmetes.
@@ -17,7 +17,7 @@ iMile ei avalda näidisnumbrit. Kujud, mida iMile'i pakid kannavad, väljamõeld
 | `IM06010000000000` | IM, 0601 ja kümme numbrit: iMile. |
 | `IM00000000000000` | IM ja 14 numbrit: samuti iMile. |
 | `6010125000000` | 13 numbrit, mis algavad 6-ga, järgmised kuus kuupäeva kujul (kuu, päev, aasta): iMile'i enda saatelehe number. |
-| `49000000000000` | 14 numbrit, mis algavad 49-ga: nähtud iMile'i pakkidel Itaalias. Ka DPD, BRT ja Chronopost kasutavad 14 numbrit, nii et kujust üksi ei piisa, kuid Peek küsib iMile'ilt esimeste seas. |
+| `49000000000000` | 14 numbrit, mis algavad 49-ga: nähtud iMile'i pakkidel Itaalias. Ka DPD, BRT ja Chronopost kasutavad 14 numbrit, nii et kujust üksi ei piisa, kuid Peek küsib ka iMile'ilt. |
 | `3000000000000` | 13 numbrit, mis algavad 3-ga: sageli iMile'i oma, aga ka FAN Courier ja teised vedajad alustavad 13-kohalisi numbreid 3-ga. Kujust üksi ei piisa: Peek küsib iMile'ilt koos nendega. |
 | `2000000000000` | Muud 13-kohalised numbrid: mitte üks iMile'i kujudest. Delhivery, Yunda ja Korea Post kasutavad 13 numbrit. |
 | `LP00000000000000` | Mitte iMile, vaid [Cainiao](carrier:cainiao), AliExpressi logistikaviide. |
@@ -98,7 +98,7 @@ Tellimuse enda puhul on pood kiirem. Tema tellis iMile'i ja saab seal juhtumi av
 
 ## Jälgi iMile pakki Peekiga
 
-[Peek](/) tunneb `IM0601…` numbrid kohe iMile'ina ära. Teiste 14-kohaliste IM-numbrite, 49-ga algavate 14-kohaliste numbrite ning 6- või 3-ga algavate 13-kohaliste numbrite puhul, mida kasutavad ka teised vedajad, ei piisa kujust üksi: kleebi number sellegipoolest, Peek jälgib üle 5 500 vedaja. Kui lisad numbri, küsib Peek vedajatelt, kelle numbrid sellised välja näevad — iMile'ilt esimeste seas 49-ga algavate ja 6-ga algavate kuupäevakujuliste numbrite puhul — ning näitab „iMile has this parcel.“, kui iMile seda tunneb. Kui keegi veel ei vasta või tuleb ette vale vedaja, vali iMile nupuga „Change“. Lingid imile.com jälgimislehelt (`/track?waybillNo=`) loetakse iMile'ina.
+[Peek](/) tunneb `IM0601…` numbrid kohe iMile'ina ära. Teiste 14-kohaliste IM-numbrite, 49-ga algavate 14-kohaliste numbrite ning 6- või 3-ga algavate 13-kohaliste numbrite puhul, mida kasutavad ka teised vedajad, ei piisa kujust üksi: kleebi number sellegipoolest, Peek jälgib üle 5 500 vedaja. Kui lisad numbri, küsib Peek vedajatelt, kelle numbrid sellised välja näevad — ka iMile'ilt 49-ga algavate ja 6-ga algavate kuupäevakujuliste numbrite puhul — ning näitab „iMile has this parcel.“, kui iMile seda tunneb. Kui keegi veel ei vasta või tuleb ette vale vedaja, vali iMile nupuga „Change“. Lingid imile.com jälgimislehelt (`/track?waybillNo=`) loetakse iMile'ina.
 
 Peek loeb iMile'i jälgijat inglise keeles. See näitab staatust, ajalugu koos iga skanni keskuse või linnaga kaardil ning sihtriiki, kusjuures skannide ajad loetakse selle riigi kella järgi ja kuvatakse sinu seadme ajavööndis. Paki puhul, mille Cainiao toob Hiinast välja iMile'i jaoks, lisab Peek Cainiao varasemad skannid (pealekorje, sorteerimine, eksport, lend, import) iMile'i ajaloo ette.
 

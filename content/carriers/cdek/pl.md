@@ -83,7 +83,7 @@ Przy zakupie ze sklepu zacznij od kontaktu ze sprzedawcą.
 
 [Peek](/) śledzi ponad 5500 przewoźników, lecz po samym układzie cyfr nie ma pewności, że to CDEK. Mimo to wklej numer:
 
-- **11 cyfr zaczynających się od `10`.** Peek pyta pasujących przewoźników po pięciu naraz, wyświetlając „Sprawdzanie usług śledzenia…”. Przy sprawdzaniu z Rosji, Kazachstanu, Białorusi lub Serbii CDEK jest pytany jako pierwszy; z innych krajów jest pytany w pierwszej lub drugiej piątce (z Polski — w drugiej). Jeśli CDEK zna numer, Peek wyświetla „CDEK ma tę przesyłkę.”. Gdy zna go kilku przewoźników, wybierasz właściwego; jeśli jeszcze żaden, widzisz „jeszcze nie znaleziono · Peek sprawdza dalej”. Możesz też kliknąć „Zmień” i wybrać CDEK w sekcji „Pasują do numeru”.
+- **11 cyfr zaczynających się od `10`.** Peek pyta CDEK i innych pasujących przewoźników, wyświetlając „Sprawdzanie usług śledzenia…”. Jeśli CDEK zna numer, Peek wyświetla „CDEK ma tę przesyłkę.”. Gdy zna go kilku przewoźników, wybierasz właściwego; jeśli jeszcze żaden, widzisz „jeszcze nie znaleziono · Peek sprawdza dalej”. Możesz też kliknąć „Zmień” i wybrać CDEK w sekcji „Pasują do numeru”.
 - **Inny format (w tym 10 cyfr).** Kliknij „Zmień” i wyszukaj CDEK (wpisanie СДЭК lub SDEK również działa).
 - **Link.** Wklej link zamówienia z my.cdek.ru (`/lkfl/order/...`), aby od razu śledzić je w CDEK.
 

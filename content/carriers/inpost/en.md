@@ -3,7 +3,7 @@ title: InPost tracking: numbers, statuses and locker pickup
 description: Track an InPost parcel in the UK, Poland, Italy or Portugal: JD/JJD/8YDR and 24-digit numbers, Yodel by InPost, 3–5 day locker limits and support phone numbers.
 slug: inpost-tracking
 published: 2026-10-11
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Track an InPost (or Yodel by InPost) parcel in the UK, Poland, Italy or Portugal by pasting your tracking number (`JD`/`JJD` + 16 digits, `8YDR` + 9 digits, 24 digits or 8 digits) in the box above or on your local InPost site such as [inpost.co.uk/tracking](https://inpost.co.uk/tracking). Get the tracking number from the shop or seller — your locker collection code (9 digits in the UK, 6-digit PIN in Portugal) only opens the locker once the parcel arrives (you have 3 days to collect in the UK and about 3 in Italy).
@@ -81,7 +81,7 @@ As read on InPost's regional sites on 24 December 2026:
 
 ## Tracking an InPost parcel with Peek
 
-[Peek](/) recognises `8YDR` numbers at once ("Detected carrier"). For 24-digit, `JJD`, `JD` and Yodel label numbers it asks InPost whether it knows them. On 24-digit numbers it also asks Austrian Post. InPost goes first when the number starts with `20`, `52`, `62`–`66`, `80` or `82`, or when you look it up from Poland, the UK, Italy or Portugal. bpost goes first for numbers starting `3232` or `3299`. Express One is asked only once these have missed the number (alongside them from Hungary), and Ciblex only for a lookup from France, last of all. Other shapes, 8 digits included, aren't read as InPost's even if you pick InPost by hand; only universal tracking services are then asked. Links from inpost.pl's tracking page can be pasted, and an inpost.co.uk link only when it holds an `8YDR` number; links from inpost.it and inpost.pt aren't read, and the number alone is enough.
+[Peek](/) recognises `8YDR` numbers at once ("Detected carrier"). For 24-digit, `JJD`, `JD` and Yodel label numbers it asks InPost whether it knows them. On 24-digit numbers it also asks Austrian Post, and bpost when they start with `3232` or `3299`. Other shapes, 8 digits included, aren't read as InPost's even if you pick InPost by hand; only universal tracking services are then asked. Links from inpost.pl's tracking page can be pasted, and an inpost.co.uk link only when it holds an `8YDR` number; links from inpost.it and inpost.pt aren't read, and the number alone is enough.
 
 In Spain, Peek follows InPost under its [Mondial Relay](carrier:mondial-relay) entry (search "InPost Spain") and reads `FV` numbers (FV and 8 digits) on inpost.es. For an 8-, 10- or 12-digit Spanish number, press "Change" and pick Mondial Relay; Peek then searches Mondial Relay's French site, not confirmed to find InPost Spain's parcels.
 

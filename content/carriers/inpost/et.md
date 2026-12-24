@@ -81,7 +81,7 @@ Seisuga 24. detsember 2026:
 
 ## InPost paki jälgimine Peekiga
 
-[Peek](/) tunneb kohe ära `8YDR`-numbrid. 24-kohaliste, `JJD`-, `JD`- ja Yodeli sildinumbrite puhul küsib ta InPostilt, kas see neid teab (24 numbri puhul ka Austrian Postilt ning kõigepealt bpostilt, kui need algavad numbritega 3232 või 3299; Ciblexilt alles siis, kui ükski neist numbrit ei tea). Teisi kujusid, sealhulgas 8 numbrit, ei loeta InPostiks isegi siis, kui valid InPosti käsitsi; siis küsitakse ainult universaalsetelt jälgimisteenustelt. Linke lehelt inpost.pl saab kleepida ja inpost.co.uk linki ainult siis, kui see sisaldab `8YDR`-numbrit; linke lehtedelt inpost.it ja inpost.pt ei loeta ja piisab ainult numbrist.
+[Peek](/) tunneb kohe ära `8YDR`-numbrid. 24-kohaliste, `JJD`-, `JD`- ja Yodeli sildinumbrite puhul küsib ta InPostilt, kas see neid teab (24 numbri puhul ka Austrian Postilt ning ka bpostilt, kui need algavad numbritega 3232 või 3299). Teisi kujusid, sealhulgas 8 numbrit, ei loeta InPostiks isegi siis, kui valid InPosti käsitsi; siis küsitakse ainult universaalsetelt jälgimisteenustelt. Linke lehelt inpost.pl saab kleepida ja inpost.co.uk linki ainult siis, kui see sisaldab `8YDR`-numbrit; linke lehtedelt inpost.it ja inpost.pt ei loeta ja piisab ainult numbrist.
 
 Hispaanias jälgib Peek InPosti kirje [Mondial Relay](carrier:mondial-relay) all (otsi „InPost Spain“) ja loeb `FV`-numbreid (FV ja 8 numbrit) lehel inpost.es. 8-, 10- või 12-kohalise Hispaania numbri jaoks vajuta „Change“ ja vali Mondial Relay; Peek otsib siis Mondial Relay Prantsuse lehelt, mille kohta pole kinnitatud, et see InPost Spaini pakke leiab.
 

@@ -3,7 +3,7 @@ title: Śledzenie SAMUS: numery, statusy i odbiór w Wilnie
 description: Śledź list lub paczkę SAMUS na Litwie: gdzie znaleźć numer, co oznaczają litewskie statusy, punkt odbioru w Wilnie i kontakt z firmą SAMUS.
 slug: sledzenie-samus
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-25
 ---
 
 SAMUS (UAB „SAMUS”) to litewska firma kurierska dostarczająca listy i paczki, działająca od 2011 roku. Obsługuje firmy mające z nią umowę: listy polecone i ekspresowe, przesyłki wręczane adresatowi osobiście za podpisem oraz paczki ekspresowe na Litwie i za granicą. Przesyłkę sprawdzisz na [samus.lt w zakładce „Parcel tracking”](https://www.samus.lt/en/parcel-tracking/) albo wklejając numer w pole powyżej.
@@ -93,7 +93,7 @@ Pisząc, podaj numer przesyłki. W sprawie samego zamówienia, zwrotu lub pieni�
 
 ## Śledzenie paczki SAMUS w Peek
 
-[Peek](/) nie rozpoznaje przesyłki SAMUS po samym numerze. Numer w formacie SAMUS — dwie litery, dziewięć cyfr i LT — jest dla Peek numerem pocztowym. Podczas dodawania („Sprawdzanie usług śledzenia…”) Peek pyta Lietuvos paštas i Chronopost, które znają taki format, a potem usługi śledzenia. Jeśli któryś ma przesyłkę, lista przewoźników to wyświetla; jeśli usługa wskaże SAMUS ze skanami pokazującymi ruch, Peek wybiera SAMUS. Jeśli żaden jej jeszcze nie ma, lista pokazuje „Jeszcze nie znaleziono w usługach śledzenia. Peek będzie sprawdzać dalej po dodaniu.”.
+[Peek](/) nie rozpoznaje przesyłki SAMUS po samym numerze. Numer w formacie SAMUS — dwie litery, dziewięć cyfr i LT — jest dla Peek numerem pocztowym. Podczas dodawania („Sprawdzanie usług śledzenia…”) Peek pyta Lietuvos paštas, która zna taki format, a potem usługi śledzenia. Jeśli któryś ma przesyłkę, lista przewoźników to wyświetla; jeśli usługa wskaże SAMUS ze skanami pokazującymi ruch, Peek wybiera SAMUS. Jeśli żaden jej jeszcze nie ma, lista pokazuje „Jeszcze nie znaleziono w usługach śledzenia. Peek będzie sprawdzać dalej po dodaniu.”.
 
 Aby śledzić przesyłkę jako SAMUS, kliknij „Zmień” i wpisz „SAMUS” w polu „Szukaj przewoźnika”. „UAB SAMUS” też go znajduje. Przewoźnik nie pojawia się w sekcji „Pasują do numeru”. W już dodanej przesyłce użyj „Zmień przewoźnika”.
 

@@ -20,7 +20,7 @@ While DSV merges Schenker into its systems, it keeps two trackers: a shipment bo
 | `KLM4829173` | Three letters and seven or eight digits: another former DB Schenker road shipment number. Peek doesn't name DSV from this shape. |
 | `094827361549283711` | 18 digits (20 with `00` in front): the barcode number on a package of a former DB Schenker road shipment. |
 | `DSV4829173` | `DSV` and seven digits: a myDSV number. Peek asks DSV about it while you add it. |
-| Letters and digits | A myDSV shipment, booking or house bill number. Peek asks myDSV with any 5 to 40 letters and digits that hold at least one digit. |
+| Letters and digits | A myDSV shipment, booking or house bill number. Once you pick DSV, Peek asks myDSV with any 5 to 40 letters and digits, at least one digit. |
 | myDSV tracking link | A link to myDSV's tracker carrying the number, as dsv.com's "Track DSV shipment" opens it. |
 
 A customer or order reference, or the airline's master air waybill, can find a shipment in myDSV's search, but Peek doesn't follow those: use DSV's shipment, booking or house bill number. Nor can Peek pick one of several shipments a number matches.

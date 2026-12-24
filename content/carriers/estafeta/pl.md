@@ -3,7 +3,7 @@ title: Śledzenie Estafeta: kody 10 i 22 znaki, 2 próby
 description: Śledź paczkę Estafeta w Meksyku: 10-cyfrowy kod i 22-znakowa guía, 2 próby doręczenia, 10 dni przechowywania, reklamacja 24 h i kontakt.
 slug: sledzenie-estafeta
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Estafeta (*La Fuerza Roja*) to jeden z największych krajowych i międzynarodowych operatorów logistycznych w Meksyku, założony 8 sierpnia 1979 roku jako pierwsza firma oferująca w kraju doręczenia kurierskie od drzwi do drzwi. Obsługując cały Meksyk oraz ponad 220 krajów i terytoriów, Estafeta realizuje przesyłki *Terrestre* (drogowe), *Día Siguiente* (następnego dnia), *Garantía 12:30*, fracht LTL/FTL, logistykę zwrotów i punkty obsługi w całym kraju. Przesyłkę sprawdzisz na [stronie śledzenia Estafeta](https://www.estafeta.com/rastrear-envio?rastreo=true) lub [cs.estafeta.com](https://cs.estafeta.com/), albo wklejając kod powyżej.
@@ -63,7 +63,7 @@ Oficjalne kanały z [Estafeta Kontakt](https://www.estafeta.com/contacto), [Esta
 
 ## Śledzenie paczki Estafeta w Peek
 
-[Peek](/) automatycznie rozpoznaje 22-znakowe *guías* Estafeta z literą (`482917364058E704829173` i `4829173640580D48291736`, zmyślone) z wysoką pewnością oraz wklejone linki `cs.estafeta.com` z parametrem `wayBill=`. Dla 10-cyfrowego kodu śledzenia (`4829173640`) lub 22-cyfrowej numerycznej guíi (`4829173640582917364058`) Peek pyta Estafeta w pierwszej kolejności, gdy śledzisz z Meksyku, a poza nim dopiero gdy inni prawdopodobni przewoźnicy nie znają numeru; po potwierdzeniu wyświetla „Estafeta ma tę przesyłkę.”. Możesz też stuknąć „Zmień” podczas dodawania lub „Zmień przewoźnika” na ekranie paczki, aby wybrać Estafeta ręcznie.
+[Peek](/) automatycznie rozpoznaje 22-znakowe *guías* Estafeta z literą (`482917364058E704829173` i `4829173640580D48291736`, zmyślone) z wysoką pewnością oraz wklejone linki `cs.estafeta.com` z parametrem `wayBill=`. Dla 10-cyfrowego kodu śledzenia (`4829173640`) lub 22-cyfrowej numerycznej guíi (`4829173640582917364058`) Peek pyta Estafeta, gdy śledzisz z Meksyku, a poza nim tylko przy 22 cyfrach, jeśli inni prawdopodobni przewoźnicy nie znają numeru; po potwierdzeniu wyświetla „Estafeta ma tę przesyłkę.”. Możesz też stuknąć „Zmień” podczas dodawania lub „Zmień przewoźnika” na ekranie paczki, aby wybrać Estafeta ręcznie.
 
 Peek odczytuje bezpośrednio tracker Estafeta i wyświetla etap („Zarejestrowana”, „Przyjęta przez przewoźnika”, „W transporcie”, „W doręczeniu”, „Wymaga uwagi”, „Dostarczona”) oraz hiszpańskie opisy skanów wraz z miastem lub hubem. Estafeta podaje godziny bez strefy czasowej: Peek przypisuje im strefę czasową danego miasta i wyświetla na zegarze twojego urządzenia. Nazwa usługi nie pojawia się w żadnej aplikacji Peek. Gdy wpiszesz 10-cyfrowy kod, Peek pokazuje pełną 22-znakową guíę w polu „Estafeta śledzi przesyłkę pod numerem”; guía z samą etykietą pokazuje komunikat rejestracji Estafeta do pierwszego skanu. Peek pomija podpisy, zdjęcia potwierdzeń doręczenia, raporty do pobrania i planowane daty dostawy.
 

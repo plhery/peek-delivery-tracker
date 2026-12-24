@@ -81,7 +81,7 @@ Kaip nurodyta 2026 m. gruodžio 24 d.:
 
 ## InPost siuntos sekimas su Peek
 
-[Peek](/) iš karto atpažįsta `8YDR` numerius. Dėl 24 skaitmenų, `JJD`, `JD` ir Yodel etiketės numerių ji paklausia InPost, ar ji juos žino (24 skaitmenims taip pat Austrian Post, o pirmiausia bpost, kai jie prasideda 3232 arba 3299; Ciblex — tik kai nė vienas iš jų numerio nežino). Kiti formatai, įskaitant 8 skaitmenis, neskaitomi kaip InPost net jei rankiniu būdu pasirenki InPost; tada klausiama tik universalių sekimo paslaugų. Nuorodas iš inpost.pl sekimo puslapio galima įklijuoti, o inpost.co.uk nuorodą — tik kai joje yra `8YDR` numeris; nuorodos iš inpost.it ir inpost.pt neskaitomos, ir pakanka vien numerio.
+[Peek](/) iš karto atpažįsta `8YDR` numerius. Dėl 24 skaitmenų, `JJD`, `JD` ir Yodel etiketės numerių ji paklausia InPost, ar ji juos žino (24 skaitmenims taip pat Austrian Post, o kai jie prasideda 3232 arba 3299 – ir bpost). Kiti formatai, įskaitant 8 skaitmenis, neskaitomi kaip InPost net jei rankiniu būdu pasirenki InPost; tada klausiama tik universalių sekimo paslaugų. Nuorodas iš inpost.pl sekimo puslapio galima įklijuoti, o inpost.co.uk nuorodą — tik kai joje yra `8YDR` numeris; nuorodos iš inpost.it ir inpost.pt neskaitomos, ir pakanka vien numerio.
 
 Ispanijoje Peek seka InPost per įrašą [Mondial Relay](carrier:mondial-relay) (ieškok „InPost Spain“) ir skaito `FV` numerius (FV ir 8 skaitmenys) svetainėje inpost.es. 8, 10 ar 12 skaitmenų ispaniškam numeriui spausk „Change“ ir pasirink Mondial Relay; tada Peek ieško prancūziškoje Mondial Relay svetainėje, dėl kurios nepatvirtinta, kad randa InPost Spain siuntas.
 

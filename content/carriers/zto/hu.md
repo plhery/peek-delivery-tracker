@@ -3,7 +3,7 @@ title: ZTO Express nyomkövetés: 中通快递 számok, állapotok, 95311
 description: Kövesd ZTO Express (中通快递) csomagodat Kínában: 12 és 14 jegyű fuvarlevelek, 已签收 és 已代收 jelentése, ZTO International 771, idő és 95311.
 slug: zto-express-csomagkovetes
 published: 2026-12-04
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Kövesd a kínai szárazföldi ZTO Express (中通快递, Zhongtong) csomagot a 12 számjegyű vagy `7`-essel kezdődő 14 számjegyű fuvarlevélszám (`运单号`) beillesztésével a fenti mezőbe vagy a [ZTO kínai nyomkövetőjébe](https://www.zto.com/check). A 2002. május 8-án Sanghajban alapított ZTO (38,52 milliárd csomag 2025-ben) Kínán belül szállít csomagokat, például kínai címre vagy szállítmányozó raktárába tartó online rendeléseket, ahol a `已签收` ("Signed for") azt jelenti, hogy a szállítmányozó átvette. A nemzetközi küldemények a [ZTO International](carrier:zto-international) rendszerén mennek `771` számokkal a ztoglobal.com oldalon, a ZTO szárazföldi forródrótja pedig a `95311`.
@@ -16,7 +16,7 @@ A ZTO fuvarlevélszámnak (`运单号`) nevezi. A Peek két formát ismer. Kital
 | --- | --- |
 | `784920573280` | 12 számjegy: ZTO Express fuvarlevél, de a [FedEx](carrier:fedex), az [SF Express](carrier:sf-express) és mások is 12 számjegyet használnak. |
 | `73184920573649` | 7-essel kezdődő 14 számjegy: szintén ZTO Express, ezt a formát a DPD, a SEUR, a BRT és mások is használják. |
-| `77100000000000` | 771 és még 11 számjegy: a ZTO International formátuma. A Peek először a ZTO Internationalt kérdezi. |
+| `77100000000000` | 771 és még 11 számjegy: a ZTO International formátuma. A Peek a ZTO Internationalt is megkérdezi. |
 
 A szóközök a Peekben nem számítanak. A ZTO saját nyomkövetője egyszerre legfeljebb 10 számot fogad, vesszővel vagy szóközzel elválasztva.
 
@@ -80,7 +80,7 @@ A ZTO International vonalaihoz nézd meg annak oldalát. Magával a rendeléssel
 
 ## ZTO Express csomag követése a Peekkel
 
-Illeszd be a számot a [Peekbe](/): több mint 5 500 futárszolgálatot követ. Egy magában beillesztett ZTO szám nem elég ahhoz, hogy a Peek először a ZTO Expresst kérdezze meg. Megkérdez néhány más, azonos formát használó szolgáltatót (12 számjegynél a FedEx, a DHL, a BRT és a Colis Privé jön szóba, a ZTO soha; 14 számjegynél a DPD, a SEUR és a BRT; 771-es számnál először a ZTO International), majd nyomkövető szolgáltatásokat, miközben a "Checking tracking services…" feliratot mutatja. Ha náluk megvan a csomag és a ZTO Expresst nevezik meg, a Peek oda sorolja, és a következő ellenőrzésnél már a ZTO-t kérdezi. A nyomkövető szolgáltatások után a 73-mal vagy 79-cel kezdődő 14 számjegyű számoknál a Peek böngészőben ellenőrzi a ZTO saját nyomkövetőjét, és a ZTO Express alá sorolja a csomagot, ha a ZTO-nál van. Ha semmi nem kerül elő, a szám alatti sor a "not found yet · Peek keeps checking" üzenetet írja. Ha azt szeretnéd, hogy a Peek eleve a ZTO saját nyomkövetőjét olvassa, koppints a "Change" opcióra és válaszd a ZTO Expresst a "Fits this number" alatt, vagy keress rá a ZTO vagy 中通快递 névre (a 中通 önmagában a ZTO Internationalt is felhozza). Már hozzáadott csomagnál használd a "Change carrier" lehetőséget. A Peek ZTO-lekérdezése csak a fenti két formát fogadja el: minden másnál jelzi, hogy a ZTO Express "doesn’t issue numbers like this one".
+Illeszd be a számot a [Peekbe](/): több mint 5 500 futárszolgálatot követ. Egy magában beillesztett ZTO szám nem elég ahhoz, hogy a Peek először a ZTO Expresst kérdezze meg. Megkérdez néhány más, azonos formát használó szolgáltatót (12 számjegynél például a DHL és a GLS, a ZTO soha; 14 számjegynél a DPD és a BRT, 771-es számnál a ZTO International is), majd nyomkövető szolgáltatásokat, miközben a "Checking tracking services…" feliratot mutatja. Ha náluk megvan a csomag és a ZTO Expresst nevezik meg, a Peek oda sorolja, és a következő ellenőrzésnél már a ZTO-t kérdezi. A nyomkövető szolgáltatások után a 73-mal vagy 79-cel kezdődő 14 számjegyű számoknál a Peek böngészőben ellenőrzi a ZTO saját nyomkövetőjét, és a ZTO Express alá sorolja a csomagot, ha a ZTO-nál van. Ha semmi nem kerül elő, a szám alatti sor a "not found yet · Peek keeps checking" üzenetet írja. Ha azt szeretnéd, hogy a Peek eleve a ZTO saját nyomkövetőjét olvassa, koppints a "Change" opcióra és válaszd a ZTO Expresst a "Fits this number" alatt, vagy keress rá a ZTO vagy 中通快递 névre (a 中通 önmagában a ZTO Internationalt is felhozza). Már hozzáadott csomagnál használd a "Change carrier" lehetőséget. A Peek ZTO-lekérdezése csak a fenti két formát fogadja el: minden másnál jelzi, hogy a ZTO Express "doesn’t issue numbers like this one".
 
 A Peek a ZTO saját nyomkövetőjét olvassa, és böngészőt nyit meg, ha a ZTO ellenőrzést kér. Minden beolvasásnál mutatja a lépést (fenti táblázat), a beolvasást végző ZTO telephely városát (vagy a telephely kínai nevét, ha a Peek nem tudja elhelyezni) és a pontos időpontot a készüléked időzónájában (a peektracker.com oldalon, valamint az iPhone és Android alkalmazásokban a történet alatti sor megnevezi ezt az időzónát). Nem mutat várható kézbesítési dátumot. A ZTO nyilvános nyomkövetője kihagyhatja egy csomag legkorábbi beolvasásait, és így a Peek is. A Peek csak a ZTO számot követi: a szállítmányozó számát külön csomagként kell hozzáadni.
 

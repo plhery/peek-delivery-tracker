@@ -3,7 +3,7 @@ title: DPD Belgium 比利时物流查询：状态、派送与联系
 description: 查询比利时 DPD Belgium 包裹：14 位运单号格式、各项英文状态含义、派送时间、Pickup 自提网点、清关、丢件处理与客服电话。
 slug: dpd-belgium-wuliu-chaxun
 published: 2026-11-26
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 DPD Belgium 即 DPD (Belgium) N.V.，是负责比利时境内包裹派送的 DPD 分公司。使用 14 位包裹单号即可在 dpd.com/be 的 Track & Trace 页面、myDPD 应用或上方输入框中查询包裹。
@@ -91,7 +91,7 @@ DPD 网站提供英语、法语和荷兰语版本，但没有说明电话客服�
 
 ## 用 Peek 跟踪 DPD Belgium 包裹
 
-把 14 位单号粘贴到 [Peek](/)。由于多家承运商共用此格式，Peek 会按你所在国家（手机地区或网页访问位置）依次询问可能性最高的几家，期间显示“正在查询物流服务…”。在比利时，Peek 会优先查询 DPD Belgium。
+把 14 位单号粘贴到 [Peek](/)。由于多家承运商共用此格式，Peek 会按你所在国家（手机地区或网页访问位置）询问可能性最高的几家，期间显示“正在查询物流服务…”。除非单号以 10 开头，否则其中都包括 DPD Belgium。
 
 当 DPD 把包裹归档在 DPD Belgium 名下（例如由比利时 DPD 客户寄出的包裹）时，页面会显示“DPD Belgium 有这个包裹的记录。”由其他国家 DPD 寄出的包裹，即使已经进入比利时，也不会被当作 DPD Belgium 的包裹：比如德国商家寄出的包裹在德国境内可能显示为 DPD Germany，随后 Peek 会从那里一路跟进到比利时。
 

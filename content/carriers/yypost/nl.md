@@ -58,7 +58,7 @@ YYpost geeft op zijn productpagina's referentietijden, geen garanties: **6 tot 1
 
 **Wie bezorgt.** YYpost neemt het pakket in Shenzhen in, regelt de export en de vlucht, en geeft het in het land van bestemming door aan een post of koerier. Voor geregistreerde pakketjes werkt het met postnetwerken, onder meer PostNL. Voor de Europese lijn noemt YYpost de bezorgers op zijn site niet.
 
-- **Nederland.** Geeft YYpost een nummer van PostNL door dat Peek herkent, dan vraagt Peek PostNL met dat nummer. Zonder zo'n nummer volgt Peek het pakket bij YYpost. Volgens de Douane maakt het transportbedrijf naast het internationale nummer een eigen Nederlands track & trace-nummer aan en geeft je bezorger dat aan je door: voeg het dan als apart pakket toe in Peek, of vraag de verkoper welke vervoerder bezorgt.
+- **Nederland.** Geeft YYpost een nummer van PostNL door dat Peek herkent, dan vraagt Peek PostNL met dat nummer. Zonder zo'n nummer vraagt Peek PostNL met het `YY…CN`-nummer zelf, als je je postcode aan Peek hebt gegeven. Volgens de Douane maakt het transportbedrijf naast het internationale nummer een eigen Nederlands track & trace-nummer aan en geeft je bezorger dat aan je door: voeg het dan als apart pakket toe in Peek, of vraag de verkoper welke vervoerder bezorgt.
 - **België.** Toont YYpost België als land van bestemming, dan vraagt Peek [bpost](carrier:bpost): met een nummer in internationaal postformaat dat YYpost doorgeeft, of zonder doorgegeven nummer met het `YY…CN`-nummer zelf. Met een PostNL-nummer van `3S` en vier letters volgt Peek het pakket bij PostNL; met elk ander nummer blijft het bij YYpost.
 
 Peek neemt het pakket pas over bij PostNL of bpost als die een eigen scan tonen die minstens zo recent is als de laatste van YYpost. De stappen van YYpost blijven in de geschiedenis staan. Bezorgpogingen, berichten bij niet-thuis en hoe lang een pakket bij een afhaalpunt blijft, bepaalt de bezorger: zie de pagina's van [PostNL](carrier:postnl) en [bpost](carrier:bpost).
@@ -113,7 +113,7 @@ YYpost (Shenzhen Yuanyou International Logistics) is een Chinees logistiek bedri
 
 ### Wie bezorgt een YYpost-pakket in Nederland of België?
 
-Een post of koerier waaraan YYpost het pakket na de vlucht doorgeeft, voor geregistreerde pakketjes onder meer PostNL. Met een PostNL-nummer van YYpost volgt Peek het pakket daar verder; in België vraagt Peek bpost. Anders weet de verkoper wie bezorgt.
+Een post of koerier waaraan YYpost het pakket na de vlucht doorgeeft, voor geregistreerde pakketjes onder meer PostNL. Met een PostNL-nummer van YYpost of je postcode kan Peek het pakket daar verder volgen; in België vraagt Peek bpost. Anders weet de verkoper wie bezorgt.
 
 ### Hoe lang duurt een YYpost-pakket naar Nederland?
 

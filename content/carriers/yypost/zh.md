@@ -50,7 +50,7 @@ updated: 2026-12-25
 
 ## 尾程派送、海关清关与联系说明
 
-- **目的国由谁派送：** 远邮国际负责中国段收件、出口清关及国际航空干线，抵达目的国后交由当地快递或邮政网络完成派送（例如美国的 [GOFO](carrier:gofo)、[EcoScooting](carrier:ecoscooting)、[iMile](carrier:imile)，或 [PostNL](carrier:postnl)、[中国邮政](carrier:china-post) 等邮路）。当远邮接口返回合作单号（`channel_hawbcode`）且属于 Peek 能识别的承运商时，Peek 会向该承运商查询。若远邮未传回单号，或传回的是国际邮政格式的单号，Peek 会用该单号或 `YY…CN` 单号本身，向远邮显示的目的国邮政查询：例如寄往比利时的包裹会查询 [bpost](carrier:bpost)（荷兰的 PostNL 除外：Peek 只用 PostNL 自己的单号向它查询）。无论哪种情况，只有当该承运商出现不早于远邮最新记录的扫描时，Peek 才会转由它跟踪，远邮的记录仍保留在历史中。如果都不适用，请向卖家确认目的国派送商。
+- **目的国由谁派送：** 远邮国际负责中国段收件、出口清关及国际航空干线，抵达目的国后交由当地快递或邮政网络完成派送（例如美国的 [GOFO](carrier:gofo)、[EcoScooting](carrier:ecoscooting)、[iMile](carrier:imile)，或 [PostNL](carrier:postnl)、[中国邮政](carrier:china-post) 等邮路）。当远邮接口返回合作单号（`channel_hawbcode`）且属于 Peek 能识别的承运商时，Peek 会向该承运商查询。若远邮未传回单号，或传回的是国际邮政格式的单号，Peek 会用该单号或 `YY…CN` 单号本身，向远邮显示的目的国邮政查询：例如寄往比利时的包裹会查询 [bpost](carrier:bpost)，寄往荷兰的包裹会查询 PostNL（需要收件邮编）。无论哪种情况，只有当该承运商出现不早于远邮最新记录的扫描时，Peek 才会转由它跟踪，远邮的记录仍保留在历史中。如果都不适用，请向卖家确认目的国派送商。
 - **海关与税费：** 中国发出的跨境包裹需在目的国办理进口清关（`Import clearance start` 至 `Import customs clearance completed`），是否需要收件人缴税取决于目的地规定及卖家所选渠道。详见 [包裹海关扣留与清关指南](guide:customs)。
 - **联系客服：** 远邮国际公开网站（`http://www.yypostal.com/`）未公布经核实的收件人客服电话或邮箱。遇到延误、丢件、破损或未收到等情况，请直接联系下单网店或平台处理——卖家作为远邮的签约寄件方负责发起查件、补发或退款。
 

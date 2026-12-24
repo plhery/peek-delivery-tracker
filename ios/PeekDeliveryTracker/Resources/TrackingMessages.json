@@ -406,6 +406,19 @@
       "zh": "快递公司已收件",
       "uk": "Прийнята службою доставки"
     },
+    "being_processed": {
+      "en": "Being processed by the carrier",
+      "de": "Wird vom Paketdienst bearbeitet",
+      "fr": "En cours de traitement par le transporteur",
+      "it": "In lavorazione presso il corriere",
+      "es": "En proceso con el transportista",
+      "pt": "Em processamento pela transportadora",
+      "pt-br": "Em processamento pela transportadora",
+      "pl": "W trakcie obsługi przez przewoźnika",
+      "ru": "Обрабатывается службой доставки",
+      "zh": "快递公司正在处理",
+      "uk": "Обробляється службою доставки"
+    },
     "dropped_off_locker": {
       "en": "Dropped off at a parcel locker",
       "de": "An einem Paketautomaten eingeliefert",
@@ -679,6 +692,19 @@
       "zh": "清关中",
       "uk": "На митниці"
     },
+    "customs_status_updated": {
+      "en": "Customs clearance status updated",
+      "de": "Zollstatus aktualisiert",
+      "fr": "Statut de dédouanement mis à jour",
+      "it": "Stato dello sdoganamento aggiornato",
+      "es": "Estado del despacho de aduana actualizado",
+      "pt": "Estado do desalfandegamento atualizado",
+      "pt-br": "Status do desembaraço aduaneiro atualizado",
+      "pl": "Zaktualizowano status odprawy celnej",
+      "ru": "Статус таможенного оформления обновлён",
+      "zh": "清关状态已更新",
+      "uk": "Статус митного оформлення оновлено"
+    },
     "arrived_origin_airport": {
       "en": "Arrived at the departure airport",
       "de": "Am Abflughafen angekommen",
@@ -848,6 +874,19 @@
       "zh": "已移交承运商继续运输",
       "uk": "Передана для подальшого перевезення"
     },
+    "local_carrier_notified": {
+      "en": "The local delivery company has been notified",
+      "de": "Der örtliche Zustelldienst wurde benachrichtigt",
+      "fr": "Le transporteur local a été prévenu",
+      "it": "Il corriere locale è stato avvisato",
+      "es": "Se ha avisado a la empresa de reparto local",
+      "pt": "A transportadora local foi avisada",
+      "pt-br": "A transportadora local foi avisada",
+      "pl": "Lokalny przewoźnik został powiadomiony",
+      "ru": "Местная служба доставки уведомлена",
+      "zh": "已通知当地派送公司",
+      "uk": "Місцеву службу доставки повідомлено"
+    },
     "handed_to_local_carrier": {
       "en": "Handed over to the local delivery company",
       "de": "An den Zusteller vor Ort übergeben",
@@ -977,6 +1016,19 @@
       "ru": "Передана курьеру, доставка ожидается сегодня",
       "zh": "派送中，预计今天送达",
       "uk": "Передана кур’єру, доставка очікується сьогодні"
+    },
+    "round_ended": {
+      "en": "Not reached on this delivery round",
+      "de": "Auf dieser Zustelltour nicht mehr erreicht",
+      "fr": "Non livré lors de cette tournée",
+      "it": "Non raggiunto in questo giro di consegna",
+      "es": "No se llegó a entregar en esta ruta",
+      "pt": "Não foi entregue nesta ronda",
+      "pt-br": "Não foi entregue nesta rota",
+      "pl": "Kurier nie dotarł w ramach tej trasy",
+      "ru": "Курьер не успел доставить в этом рейсе",
+      "zh": "本次派送未能送达",
+      "uk": "Кур’єр не встиг доставити в цьому рейсі"
     },
     "delivery_failed": {
       "en": "Delivery attempt failed",
@@ -1238,6 +1290,19 @@
       "zh": "已通知收件人",
       "uk": "Отримувачу надіслано сповіщення"
     },
+    "delivery_address_changed": {
+      "en": "Delivery address changed",
+      "de": "Lieferadresse geändert",
+      "fr": "Adresse de livraison modifiée",
+      "it": "Indirizzo di consegna modificato",
+      "es": "Dirección de entrega modificada",
+      "pt": "Morada de entrega alterada",
+      "pt-br": "Endereço de entrega alterado",
+      "pl": "Zmieniono adres doręczenia",
+      "ru": "Адрес доставки изменён",
+      "zh": "派送地址已更改",
+      "uk": "Адресу доставки змінено"
+    },
     "on_hold": {
       "en": "Shipment on hold",
       "de": "Sendung angehalten",
@@ -1250,6 +1315,19 @@
       "ru": "Отправление задержано",
       "zh": "快件已暂停运送",
       "uk": "Відправлення затримано"
+    },
+    "problem_on_the_way": {
+      "en": "Problem on the way",
+      "de": "Problem unterwegs",
+      "fr": "Problème en cours d’acheminement",
+      "it": "Problema durante il trasporto",
+      "es": "Incidencia durante el transporte",
+      "pt": "Problema durante o transporte",
+      "pt-br": "Problema durante o transporte",
+      "pl": "Problem w transporcie",
+      "ru": "Проблема при перевозке",
+      "zh": "运输途中出现问题",
+      "uk": "Проблема під час перевезення"
     },
     "returned_to_sender": {
       "en": "Returned to the sender",

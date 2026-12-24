@@ -36108,9 +36108,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Amsterdam",
     "tracking": {
       "mode": "automatic",
-      "adapter": "timely-titan"
+      "adapter": "universal"
     },
-    "trackingUrlTemplate": "https://timelytitan.com/tracking.html?number={trackingNumber}",
     "linkRules": [
       {
         "domains": [
@@ -36129,8 +36128,7 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       }
     ],
-    "trackingSearchUrl": "https://timelytitan.com/tracking.html",
-    "helpUrl": "https://timelytitan.com/contact.html"
+    "noOfficialPage": "down"
   },
   "boxtal": {
     "displayName": "Boxtal",
@@ -48257,8 +48255,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "trackingSearchUrl": "https://xt.jiehang.net/WebTrack",
-    "helpUrl": "https://www.jiehang.net/index.php/about/11"
+    "trackingSearchUrl": "https://xt.jiehang.net/WebTrack"
   },
   "junfeng-international": {
     "displayName": "JunFeng International",
@@ -84917,7 +84914,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "ybdexpress"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "noOfficialPage": "down"
   },
   "zhenna": {
     "displayName": "Zhenna Supply Chain",
@@ -131783,7 +131781,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "trackingSearchUrl": "https://jupitercourier.co.in/track"
+    "noOfficialPage": "down"
   },
   "jwtnl": {
     "displayName": "JWTNL",
@@ -142843,8 +142841,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "trackingSearchUrl": "https://tracking.nextsls.com/trace?app=681891c381cc222490786c3a",
-    "helpUrl": "http://www.welight-exp.com/?pages_5/"
+    "trackingSearchUrl": "https://tracking.nextsls.com/trace?app=681891c381cc222490786c3a"
   },
   "west-air": {
     "displayName": "West Air",
@@ -158864,6 +158861,35 @@ export const CARRIER_CAPABILITIES = {
     ],
     "trackingSearchUrl": "https://track.amazon.in/",
     "helpUrl": "https://track.amazon.in/contact-us"
+  },
+  "go21": {
+    "displayName": "GO21",
+    "aliases": [
+      "GO21 Logistics",
+      "GO21, Inc.",
+      "GO21 Incorporated",
+      "GO21 Courier"
+    ],
+    "countries": [
+      "PH"
+    ],
+    "color": "#008837",
+    "selectable": true,
+    "timezone": "Asia/Manila",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "go21",
+      "recognitionRank": 183
+    },
+    "linkRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^292\\d{9}$",
+        "confidence": "low"
+      }
+    ],
+    "trackingSearchUrl": "https://www.go21.com.ph/tracking",
+    "helpUrl": "https://www.go21.com.ph/contact"
   }
 } as const;
 
@@ -164467,7 +164493,8 @@ export const CARRIER_IDS = [
   "kimigo",
   "j-and-t-pe",
   "junhe",
-  "amazon-in"
+  "amazon-in",
+  "go21"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

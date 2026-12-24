@@ -49306,6 +49306,33 @@
     ]
   },
   {
+    "input": "292600000017",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "mondial-relay",
+      "colis-prive",
+      "mrw",
+      "brt",
+      "sf-express",
+      "sto",
+      "zto",
+      "j-and-t",
+      "chilexpress",
+      "go21",
+      "interrapidisimo",
+      "lbc-express",
+      "paquetexpress",
+      "sending",
+      "smsa-express"
+    ],
+    "asked": [
+      "brt",
+      "colis-prive",
+      "go21"
+    ]
+  },
+  {
     "input": "292803085481",
     "carrier": "unknown",
     "confidence": "low",
@@ -49321,6 +49348,7 @@
       "yamato",
       "j-and-t",
       "chilexpress",
+      "go21",
       "interrapidisimo",
       "lbc-express",
       "paquetexpress",
@@ -49331,7 +49359,8 @@
     "asked": [
       "japan-post",
       "brt",
-      "colis-prive"
+      "colis-prive",
+      "go21"
     ]
   },
   {

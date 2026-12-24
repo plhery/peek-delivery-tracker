@@ -1381,12 +1381,17 @@ describe('the MCP endpoint', () => {
     expect(two.result).toMatchObject({ isError: true, content: [{ text: 'An order takes one tracking number: give one number a call.' }] });
     const none = await call(writer, 'add_order_number', { order: SHOES.label, trackingNumber: 'next week' });
     expect(none.result).toMatchObject({ isError: true, content: [{ text: expect.stringContaining('No tracking number found') }] });
-    const other = await call(writer, 'add_order_number', { order: 'Boots', trackingNumber: UPS });
+    const other = await call(connect(['parcels:read', 'parcels:write']), 'add_order_number', { order: 'Boots', trackingNumber: UPS });
     expect(other.result).toMatchObject({
       isError: true,
       content: [{ text: `No one order is "Boots". The user's orders without a tracking number: "${SHOES.label}" (${SHOES.id}).` }],
       structuredContent: { orders: [{ id: SHOES.id, title: SHOES.label, note: 'Size 42' }] },
     });
+    // A token that may add parcels and not read them is told of no order it didn't name.
+    const unread = await call(writer, 'add_order_number', { order: 'Boots', trackingNumber: UPS });
+    expect(unread.result).toMatchObject({ isError: true, content: [{ text: expect.stringContaining('No one order is "Boots". Give the id') }] });
+    expect(JSON.stringify(unread.result)).not.toContain(SHOES.label);
+    expect(JSON.stringify(unread.result)).not.toContain(SHOES.id);
     expect(addParcelsFromText).not.toHaveBeenCalled();
   });
 

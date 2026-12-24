@@ -858,8 +858,14 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
         + AMAZON_SUMMARY,
     },
   );
-  /** A refusal for an order Peek can't find by `named`, listing the user's orders, or saying `none` when they have none. */
+  /**
+   * A refusal for an order Peek can't find by `named`, listing the user's orders to a token that may read them, or saying
+   * `none` when they have none.
+   */
   const noSuchOrder = async (named: string, none = 'The user keeps no order without a tracking number. To follow a parcel by its number, use add_parcels.') => {
+    if (!caller.scopes.includes('parcels:read')) {
+      return refusal(`No one order is "${named.trim()}". Give the id keep_order answered, or the order's whole title.`);
+    }
     const orders = (await accountOrders(service, caller.userId, { archived: true })).map(orderSummary);
     return {
       ...refusal(orders.length

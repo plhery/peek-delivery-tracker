@@ -306,6 +306,11 @@ class CarrierCatalogTests {
         }
         assertEquals("$brt&ChiSono=000000000000001&RicercaChiSono=Ricerca&lang=en", link(CarrierId.Brt, "000000000000001"))
         assertTrue(link(CarrierId.Brt, "99000000000002").contains("brtCode=99000000000002"))
+        assertEquals("https://www.correoargentino.com.ar/formularios/ondnc", link(CarrierId.CorreoArgentino, "CP000000005AR"))
+        assertEquals(
+            "https://www.correoargentino.com.ar/formularios/oidn?id=RR000000005CN",
+            link(CarrierId.CorreoArgentino, "RR000000005CN"),
+        )
         assertEquals(
             "https://track.yw56.com.cn/en/querydel?nums=UK000000005YP&cyp=7cbe10bb0451c723ffac72e72cb79aa2",
             link(CarrierId.Yanwen, "UK000000005YP"),

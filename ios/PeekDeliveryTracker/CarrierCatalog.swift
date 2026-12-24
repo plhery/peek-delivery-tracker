@@ -4722,6 +4722,12 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
                 return "\(page)&ChiSono=\(normalized)&RicercaChiSono=Ricerca&lang=en"
             }
         }
+        // Correo Argentino's form for shops' references knows no item code, which has a form of its own. The national one
+        // takes the service letters from a list, so it opens empty.
+        if carrier == .correoArgentino, normalized.range(of: "^[A-Z]{2}[0-9]{9}[A-Z]{2}$", options: .regularExpression) != nil {
+            let forms = "https://www.correoargentino.com.ar/formularios"
+            return normalized.hasSuffix("AR") ? "\(forms)/ondnc" : "\(forms)/oidn?id=\(normalized)"
+        }
         // Yanwen's page shows a parcel only under the signature its form makes; without it, it is the form with the number
         // in it. The constant is in the page's public script.
         if carrier == .yanwen {

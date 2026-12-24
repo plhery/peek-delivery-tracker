@@ -210,6 +210,9 @@ final class CarrierCatalogTests: XCTestCase {
         }
         XCTAssertEqual(try link(.brt, "000000000000001"), "\(brt)&ChiSono=000000000000001&RicercaChiSono=Ricerca&lang=en")
         XCTAssertTrue(try link(.brt, "99000000000002").contains("brtCode=99000000000002"))
+        XCTAssertEqual(try link(.correoArgentino, "CP000000005AR"), "https://www.correoargentino.com.ar/formularios/ondnc")
+        XCTAssertEqual(try link(.correoArgentino, "RR000000005CN"),
+                       "https://www.correoargentino.com.ar/formularios/oidn?id=RR000000005CN")
         XCTAssertEqual(try link(.yanwen, "UK000000005YP"),
                        "https://track.yw56.com.cn/en/querydel?nums=UK000000005YP&cyp=7cbe10bb0451c723ffac72e72cb79aa2")
     }

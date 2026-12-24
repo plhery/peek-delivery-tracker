@@ -3479,6 +3479,12 @@ class CarrierCatalog private constructor(
                     return "$shipmentPage&ChiSono=$normalized&RicercaChiSono=Ricerca&lang=en"
                 }
             }
+            // Correo Argentino's form for shops' references knows no item code, which has a form of its own. The national
+            // one takes the service letters from a list, so it opens empty.
+            if (carrier == CarrierId.CorreoArgentino && foundationMatches(normalized, "^[A-Z]{2}[0-9]{9}[A-Z]{2}$")) {
+                val forms = "https://www.correoargentino.com.ar/formularios"
+                return if (normalized.endsWith("AR")) "$forms/ondnc" else "$forms/oidn?id=$normalized"
+            }
             // Yanwen's page shows a parcel only under the signature its form makes; without it, it is the form with the
             // number in it. The constant is in the page's public script.
             if (carrier == CarrierId.Yanwen) {

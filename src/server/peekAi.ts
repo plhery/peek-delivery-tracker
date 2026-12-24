@@ -617,6 +617,8 @@ const amazonHolidays = (country: string): Holidays => ({ days: (y) => country ==
 // Poste Italiane on a 2 January that is a Saturday.
 const ITALIAN_EVES: Holidays = { days: (y) => [y.date(12, 24), y.date(12, 31)] };
 
+const BERCHTOLD_DAY: Holidays = { days: (y) => [y.date(1, 2)] };
+
 /** Carriers whose holidays differ from their country's other carriers': more in one country, or their own in each. */
 const CARRIER_HOLIDAYS: Record<string, { country: string; also: Holidays } | { instead: (country: string) => Holidays }> = {
   // The federal holidays it closes on besides the six.
@@ -629,8 +631,11 @@ const CARRIER_HOLIDAYS: Record<string, { country: string; also: Holidays } | { i
   'canada-post': { country: 'CA', also: { days: (y) => [y.easter(1), y.date(9, 30), y.date(11, 11)] } },
   brt: { country: 'IT', also: ITALIAN_EVES },
   'poste-italiane': { country: 'IT', also: { days: (y) => [...ITALIAN_EVES.days(y), ...mod(y.date(1, 2) + 3, 7) === 5 ? [y.date(1, 2)] : []] } },
-  // Its depots stay closed on 2 January too, a holiday in some cantons only (https://www.dpd.com/ch/en/).
-  'dpd-ch': { country: 'CH', also: { days: (y) => [y.date(1, 2)] } },
+  // They stay closed on 2 January too, a holiday in some cantons only: DPD's depots (https://www.dpd.com/ch/en/), Swiss Post
+  // (https://www.post.ch/en/sending-parcels/sending-mail/christmas-mailing-deadlines), which also delivers GLS's parcels
+  // there (https://gls-group.com/AT/de/versand-in-die-schweiz/), and Quickpac's depots
+  // (https://myquickpac.ch/Res/DE/Document_PDF/Feiertagsliste_2022).
+  ...Object.fromEntries(['dpd-ch', 'swiss-post', 'gls-ch', 'quickpac'].map((id) => [id, { country: 'CH', also: BERCHTOLD_DAY }])),
   'amazon-logistics': { instead: amazonHolidays },
   'amazon-order': { instead: amazonHolidays },
   'amazon-shipping': { instead: amazonHolidays },

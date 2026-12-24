@@ -38,6 +38,7 @@ import { refusesNumber } from './numberRefusal';
 import { recognizeBrowser, takeBrowserHistory } from './browserRecognition';
 import { requireRoyalBrowser, royalBrowserAllowed, usesRoyalBrowser, withRoyalBrowserAdmission } from './royalBrowserAdmission';
 import { carrierLimits } from './carrierLimits';
+import { parcelLink } from './carrierLink';
 import { carrierRests } from './carrierRests';
 import { pacedTurns } from './pacedTurns';
 import { hostStepRecorder, watchingSteps, withHeldLookups } from './stepRecorder';
@@ -5098,7 +5099,7 @@ export class TrackingSyncService {
       const followUp = metadata.original_carrier === carrierId && carrierId !== activeCarrier && directCarrier(carrierId)
         && metadata.original_tracking_number === trackingNumber ? earlierFollowUp(metadata, this.now()) : null;
       const askEarlier = () => this.fetchCarrier(checks, carrierId, trackingNumber,
-        typeof parcel.tracking_url === 'string' ? parcel.tracking_url : null,
+        parcelLink(parcel, carrierId),
         typeof parcel.dpd_postcode === 'string' ? parcel.dpd_postcode : null, language, metadata, parcelPhoneDigits(parcel, carrierId),
       ).then(normalizeCarrierResult).catch((error: unknown) => {
         // The delivery carrier answers for the parcel: a miss here, or our own pacing's refusal, only waits for the
@@ -5160,7 +5161,7 @@ export class TrackingSyncService {
       try {
         origin = providerOrigin ?? normalizeCarrierResult(await this.fetchCarrier(checks,
           carrierId, trackingNumber,
-          typeof parcel.tracking_url === 'string' ? parcel.tracking_url : null,
+          parcelLink(parcel, carrierId),
           typeof parcel.dpd_postcode === 'string' ? parcel.dpd_postcode : null, language, metadata, parcelPhoneDigits(parcel, carrierId),
         ));
       } catch (error) {

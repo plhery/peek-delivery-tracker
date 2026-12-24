@@ -377,6 +377,8 @@ export const INPUT_FIXTURES = [
   { carrier: 'dachser', number: '9019999999986', link: 'https://customeriberia.dachser.com/customerarea/utilidades/seguimiento-publico/detalle?cliente=generico&numeroUnico=9019999999986&fecha=20260513&clave=TESTKEY9' },
   { carrier: 'dachser', number: '9010000005678', link: 'https://customeriberia.dachser.com/customerarea/utilidades/seguimiento-publico/detalle?numeroUnico=9010000005678&hash=AbCdEf12' },
   { carrier: 'planzer', number: '9999012345678', link: 'https://trackandtrace.planzergroup.com/shared/sendungen/9999012345678?accessKey=abcdefghijklmnopqrstuvwxyzABCDEF' },
+  { carrier: 'planzer', number: '9100000000000000000001', link: 'https://tracking.app.planzer.ch/delivery/info?deliveryNumber=61000001&system=1&t=a000synthetic-token-0' },
+  { carrier: 'planzer', number: '123450061000002', link: 'https://tracking.app.planzer.ch/delivery/info?deliveryNumber=61000002&t=synthetic%2Ftoken%2B%3D.' },
   { carrier: 'max-pakket', number: 'MXTT88F27D091ABA1889', link: 'https://emens.mendrix.cloud/TrackAndTrace/tnt?Tracecode=MXTT88F27D091ABA1889&OrderId=39118&utm_source=email' },
   { carrier: 'instabox', number: 'IB9990000001', link: 'https://track.instabox.com/sv/IB9990000001/locker-to-locker-recipient?authCode=synthetic-notification-code' },
   { carrier: 'instabox', number: 'IB9990000002', link: 'https://track.instabox.com/sv-SE/IB9990000002?c=synthetic-notification-code' },

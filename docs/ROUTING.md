@@ -1738,7 +1738,8 @@ A parcel often changes carrier at the border. The origin history is always kept.
   shipment: the catalog reads Quickpac through Planzer's adapter; the server passes these
   families). The same check merges them into the parcel added first, or the one already
   merged with another leg (`merge_same_parcels`). A shipment of several boxes never merges. Emails
-  naming the merged number find the kept parcel. The kept parcel's page says "Merged with …" with Undo for a week, until closed; it takes the other's shop, order link and mark as the merge of two legs does.
+  naming the merged number find the kept parcel. A check asks the carrier with the merged parcel's private link when
+  the kept one has none and the carrier takes it for its number (`parcelLink`). The kept parcel's page says "Merged with …" with Undo for a week, until closed; it takes the other's shop, order link and mark as the merge of two legs does.
   Undo brings the other parcel back with its history, notes, alerts, shop and mark, and keeps the two apart; a leg linked
   since keeps its own email note. When every scan of one open parcel is also another's (same wording, same minute,
   at least three), both pages ask whether to merge or keep both; merging keeps the parcel

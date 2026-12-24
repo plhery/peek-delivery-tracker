@@ -16,15 +16,17 @@ import { verifyAmazonShippingAddition } from './amazonShippingEligibility';
 import { HttpError } from './api';
 import { wakeSyncWorker } from './background';
 import { noteAddedBy, type AddedBy } from './addedBy';
+import { queueCarrierCheck } from './carrierCheck';
+import { linkForNumber, withTheirLinks } from './carrierLink';
 import { accountLookupCountry, rememberLookupCountry } from './lookupCountry';
-import { captureOperationalError } from './observability';
+import { captureOperationalError, logOperationalEvent } from './observability';
 import { reviewDemoCarrier, reviewDemoNumbersInText } from './reviewDemo';
 import { settleTypedSupportCases } from './reviewQueues';
 import { resolveForEmail, shopLinkNumbers, withShopLinkNumbers, type ShopLinkReading } from './shopLinks';
 import { followShopLinksSafely, keepShopWaits, waitableLinks } from './shopWaits';
 import { SupabaseError, type SupabaseServiceClient } from './supabase';
 import { keptByOwner, markToVerify, type ToVerify } from './toVerify';
-import { requiredRequirements } from './carriers';
+import { activeRequirements, requiredRequirements } from './carriers';
 import type { DeliveryPostcode } from './inboundEmail/deliveryPostcode';
 import { routingState } from './trackingRouting';
 import { isRecord, type JsonObject } from './types';
@@ -105,7 +107,8 @@ function underLastColumn(header: string, row: string): string {
  * with (`certainNumbers`), and after them those the text's own label calls a tracking number though their shape proves no
  * carrier (`labelledNumbersInText`). Each once, at most MOST_NUMBERS_PER_TEXT, from the first MOST_TEXT_LENGTH of the
  * text. A label alone on its line names the number on the next, and a number glued to the next cell's words stands on
- * its own (GLUED_CELL). A link that names a printed number's parcel by another value adds nothing (`linkedNumbersOnce`).
+ * its own (GLUED_CELL). A link that names a printed number's parcel by another value adds no number (`linkedNumbersOnce`),
+ * and the number takes it when the carrier is asked with it (`withTheirLinks`).
  *
  * `carriers` are those the text's writer is, when it is a carrier's own email: a number whose shape proved no
  * carrier is then theirs (`fromCarrier`), and when no number was read, the one that stands without a label in
@@ -137,8 +140,9 @@ export function trackingNumbersInText(text: string, carriers: readonly CarrierId
   }
   const lines = carriers.length ? [] : carriersOfLines(read);
   if (!numbers.length) numbers.push(...numbersOfNamedCarrier(joined, carriers.length ? carriers : lines));
-  return linkedNumbersOnce(numbers.map((number) => fromCarrier(number, carriers)))
-    .map((number) => fromCarrierLine(number, lines)).slice(0, MOST_NUMBERS_PER_TEXT);
+  const ofCarriers = numbers.map((number) => fromCarrier(number, carriers));
+  return withTheirLinks(linkedNumbersOnce(ofCarriers).map((number) => fromCarrierLine(number, lines)), ofCarriers)
+    .slice(0, MOST_NUMBERS_PER_TEXT);
 }
 
 /**
@@ -464,6 +468,36 @@ export async function queueFirstCheck(service: SupabaseServiceClient, userId: st
   }
 }
 
+/**
+ * Keeps the private link a text gives for a parcel the account follows already, and checks the parcel with it. Only a
+ * parcel still on its way, with the carrier the link is of. A link the parcel has is replaced only where the carrier is
+ * asked without one too, since the newest message's token is the one that still opens. A failure is reported, and the
+ * parcel stays as it was.
+ */
+async function keepCarrierLink(
+  service: SupabaseServiceClient, userId: string, packageId: string, carrier: string, trackingUrl: string,
+): Promise<void> {
+  const text = (value: unknown): string => (typeof value === 'string' ? value : '');
+  try {
+    const parcel = await service.getPackage(packageId);
+    if (!parcel || parcel.carrier !== carrier || parcel.archived_at != null
+      || parcel.current_stage === 'delivered' || parcel.current_stage === 'returned') return;
+    // Handed over to another carrier: that one is asked now, and the link is not its own.
+    const active = isRecord(parcel.carrier_data) ? parcel.carrier_data.active_tracking_carrier : null;
+    if (active && active !== carrier) return;
+    const number = text(parcel.tracking_number);
+    const url = linkForNumber(carrier, number, trackingUrl, text(parcel.dpd_postcode), text(parcel.phone_digits));
+    if (!url || url === parcel.tracking_url) return;
+    if (parcel.tracking_url && !activeRequirements(carrier, number).some(({ field, optional }) => field === 'trackingUrl' && optional)) return;
+    if (!await service.changeAccountPackageCarrier(userId, packageId, carrier, url, text(parcel.dpd_postcode) || null, text(parcel.phone_digits) || null)) return;
+    logOperationalEvent('package_link_kept', { package_id: packageId, carrier, replaced: Boolean(parcel.tracking_url) });
+    await queueCarrierCheck(service, userId, packageId);
+  } catch (error) {
+    if (!(error instanceof SupabaseError)) throw error;
+    captureOperationalError(error, { component: 'packages', operation: 'keep_carrier_link' });
+  }
+}
+
 function retryAfter(error: HttpError): number | null {
   const value = Number(new Headers(error.headers).get('Retry-After'));
   return Number.isFinite(value) && value > 0 ? value : null;
@@ -629,7 +663,8 @@ export async function followedNumbers(
 
 /**
  * Adds the numbers to an account, each as the Add sheet would, with the same daily allowance, parcel limit and
- * first check. A number the account already follows (followedNumbers) is left as it is and costs nothing. Once the
+ * first check. A number the account already follows (followedNumbers) is left as it is and costs nothing, but for its
+ * carrier's private link the text gives, which the parcel keeps (`keepCarrierLink`). Once the
  * allowance or the parcel limit stops one, the numbers after it are not tried. No request of the reader's comes with a
  * text, so the numbers are added as from the country the account's latest parcel was looked up from
  * (`accountLookupCountry`).
@@ -803,6 +838,10 @@ export async function addNumbersToAccount(
       ...values.dpdPostcode ? { postcode: true as const } : {}, ...asks ? { asks } : {}, ...filled ? { order: filled } : {} });
   }
   if (pair && twin) await keepTwins(service, userId, twin, pair.earlier.normalized, pair.later.normalized);
+  for (const { normalized, match } of numbers) {
+    const followed = match.trackingUrl && additions.find(({ trackingNumber, outcome }) => trackingNumber === normalized && outcome === 'known');
+    if (followed && 'packageId' in followed && followed.packageId) await keepCarrierLink(service, userId, followed.packageId, match.carrier, match.trackingUrl!);
+  }
   for (const { number, packageId, held } of paired) await keepTwins(service, userId, packageId, held, number);
   if (shop) await markShop(service, userId, additions, shop);
   return additions;

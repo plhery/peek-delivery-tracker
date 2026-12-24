@@ -1313,12 +1313,13 @@ describe('App', () => {
     ).toBeInTheDocument();
     await user.click(within(sheet).getByRole('button', { name: /add parcel/i }));
 
-    expect(add).toHaveBeenCalledWith({
+    // Planzer's link is an optional field on this sheet once the scraper takes it, so its empty value may be sent along.
+    expect(add).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({
       carrierFrom: 'format',
       trackingNumber: '91346097999999999980',
       label: '',
       carrier: 'planzer',
-    });
+    }));
   });
 
   it('extracts the carrier and tracking number from a pasted tracking link', async () => {

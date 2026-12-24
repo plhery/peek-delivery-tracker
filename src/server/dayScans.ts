@@ -1,6 +1,7 @@
 import { DateTime } from 'luxon';
-import { EVENT_STAGE_ORDER } from '../lib/stages';
+import { EVENT_STAGE_ORDER, isFinal } from '../lib/stages';
 import { clockDay, scanDay } from './eventIdentity';
+import type { Stage } from '../types';
 import type { JsonObject } from './types';
 
 const SECOND_MS = 1_000;
@@ -27,9 +28,10 @@ function clockedAfter(instants: readonly (string | null)[], days: readonly (stri
  * the check (`now`) leads none. The answer's own order stands: such a scan stays at its date when the
  * move would take it past the next scan the answer lists after it, a scan of that day in a later
  * stage, or a stage change Peek saw that day without a time, in its stage or a later one. Then the
- * scans of that day all stay as given; those of other days move. A row that the scan its carrier lists
- * before it already stands past holds it back no more. A wall clock in no zone (YunExpress's) keeps its
- * date and leads none.
+ * scans of that day all stay as given, except a delivery or a return, which still follows its day where
+ * its own move fits: 17TRACK timed a depot scan after the round, and Česká pošta's delivery comes before
+ * neither. Those of other days move. A row that the scan its carrier lists before it already stands past
+ * holds it back no more. A wall clock in no zone (YunExpress's) keeps its date and leads none.
  */
 export function afterSameDayScans(
   scans: readonly JsonObject[],
@@ -60,7 +62,8 @@ export function afterSameDayScans(
     const given = at(instants[index]);
     if (!Number.isFinite(given)) continue;
     const day = days[index];
-    if (!day || kept.has(day) || scanDay(scans[index]) === null) {
+    const stays = day !== null && day !== undefined && kept.has(day);
+    if (!day || stays && !isFinal(stages[index] as Stage) || scanDay(scans[index]) === null) {
       older = given;
       continue;
     }
@@ -78,6 +81,10 @@ export function afterSameDayScans(
     const bound = Math.min(nextClocked[index]!, ...clocked.filter((row) => ofDay(row) && row.rank > own && !passed(row)).map((row) => row.at),
       ...seen.filter((row) => ofDay(row) && row.rank >= own && !passed(row)).map((row) => row.at));
     if (to > given && to >= bound) {
+      if (stays) {
+        older = given;
+        continue;
+      }
       // Read again with that day's scans at their dates.
       kept.add(day);
       moved = [...instants];

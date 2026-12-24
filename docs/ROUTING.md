@@ -416,8 +416,8 @@ morning is not the step after the one DHL timed that evening. A delivery follows
 another source timed that day, whatever was scanned after it. The answer's order stands: the scans of a day
 keep their dates when the move would take one past the next scan the answer lists, a scan
 of that day in a later stage, or a stage change seen that day without a time in its stage
-or a later one (the scans of its other days still move), unless the scan the answer lists before it already
-stands past that row. All keep their dates when the move would change a stage the scans read. A scan dated after the check leads
+or a later one, unless the scan the answer lists before it already stands past that row. The scans of its
+other days still move, as does a delivery or a return of that day where its own move fits. All keep their dates when the move would change a stage the scans read. A scan dated after the check leads
 none. The day stays the scan's identity, so a row moves in place. A row of the same source and day stored under another
 identity, in the scan's stage, words and place, is taken over too, the first stored of several, and a row with a clock
 of its own keeps it: the DPD group's answer gives to the second the delivery round BRT's page dates by its day. The scan

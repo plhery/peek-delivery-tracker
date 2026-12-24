@@ -489,6 +489,29 @@ describe('tracking event normalization', () => {
     ])).toEqual(['2026-11-18T09:00:02Z', '2026-11-18T09:00:01Z', '2026-11-16T23:00:00Z']);
   });
 
+  it('still dates the delivery after its day where the other scans of that day stay as given', () => {
+    // 17TRACK timed a depot scan after the round; Česká pošta lists its depot, its round and its delivery by the day (synthetic scans).
+    const stored = (id: string, at: string, stage: string): JsonObject =>
+      ({ provider_event_id: `unknown:${id}`, occurred_at: at, stage, description: id, universal_provider: '17TRACK' });
+    const round = stored('Round', '2026-12-15T07:00:12+00:00', 'out_for_delivery');
+    const left = stored('Left', '2026-12-15T07:10:31+00:00', 'in_transit');
+    const dated = (rows: JsonObject[], last = 'delivered', first: JsonObject[] = []) => buildEvents(
+      { id: 'package-1', carrier: 'ceska-posta', current_stage: 'in_transit', [STORED_EVENT_IDENTITIES]: rows },
+      { status: last, current_stage: last, last_status_text: 'Step', last_update: null, events: [...first,
+        { local_time: '2026-12-15', description: 'Last step', stage: last },
+        { local_time: '2026-12-15', description: 'Out for delivery', stage: 'out_for_delivery' },
+        { local_time: '2026-12-15', description: 'At the depot', stage: 'in_transit' },
+      ] } as CarrierResult, 'ceska-posta', new Date('2026-12-15T15:00:00Z')).map((row) => row.occurred_at);
+    // A day starts at 23:00 UTC in Prague. The depot scan of the day would pass the round 17TRACK timed before its own.
+    expect(dated([round, left])).toEqual(['2026-12-15T07:10:32Z', '2026-12-14T23:00:01Z', '2026-12-14T23:00:00Z']);
+    expect(dated([round, left], 'returned')[0]).toBe('2026-12-15T07:10:32Z');
+    expect(dated([round])).toEqual(['2026-12-15T07:00:14Z', '2026-12-15T07:00:13Z', '2026-12-14T23:00:00Z']);
+    // Any other step stays with its day, as does a delivery the answer lists before a scan it timed earlier.
+    expect(dated([round, left], 'failed_attempt')[0]).toBe('2026-12-14T23:00:02Z');
+    expect(dated([round, left], 'delivered', [{ time: '2026-12-15T07:05:00Z', description: 'Closed', stage: 'delivered' }]).slice(0, 2))
+      .toEqual(['2026-12-15T07:05:00Z', '2026-12-14T23:00:02Z']);
+  });
+
   it('dates a delivery given by its day alone a second after the one another source timed, whatever was scanned after it', () => {
     const stored = (id: string, at: string, stage: string): JsonObject =>
       ({ provider_event_id: `dhl:${id}`, occurred_at: at, stage, description: id });

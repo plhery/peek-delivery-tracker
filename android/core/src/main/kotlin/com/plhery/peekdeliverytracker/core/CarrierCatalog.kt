@@ -1042,21 +1042,23 @@ class CarrierCatalog private constructor(
             linkMatch(trimmedLink(pasted), setAside)?.let { return it }
         }
 
+        // The mail app's marks, and a day its label says is a date, are no part of the text.
+        val text = trimmed(withoutLabelledDates(blanking(EDGE_MARKS, input)))
         // No part of a shop's order number is read as a tracking number, nor a link's percent escape: a link whose
         // decoded text named nothing is read here as it was pasted, where "%3D" before nine digits fits WeDo's shape.
-        val prose = withoutOrders(blanking(percentEscape, input, caseInsensitive = true))
+        val prose = withoutOrders(blanking(percentEscape, text, caseInsensitive = true))
         recognizedNumber(prose, setAside = setAside)?.let { recognized ->
-            return makeMatch(recognized, if (input == recognized) TrackingInputMatch.Source.Number else TrackingInputMatch.Source.Text)
+            return makeMatch(recognized, if (text == recognized) TrackingInputMatch.Source.Number else TrackingInputMatch.Source.Text)
         }
 
         // A carrier's name typed beside a number no carrier claims names its carrier: "01234567890128DPD".
-        numberBesideName(input)?.let { return it }
+        numberBesideName(text)?.let { return it }
 
         // An entry that holds its number whole comes before a label in prose, as in the scraper: "AWB1234567890"
         // stays whole.
-        numberEnteredWhole(input)?.let { return it }
+        numberEnteredWhole(text)?.let { return it }
         // The labels are read in the text as pasted: "tracking%3D201234567" holds no label.
-        labelledTrackingNumber(input)?.let { return namedDetection(it.number, it.carriers) }
+        labelledTrackingNumber(text)?.let { return namedDetection(it.number, it.carriers) }
         return emptyMatch
     }
 
@@ -1265,10 +1267,33 @@ class CarrierCatalog private constructor(
      * line that starts with the name and ends with the number: "FedEx Fulfilled by Example Shop - Standard Shipping:
      * 123456789012".
      */
-    private fun labelledTrackingNumber(raw: String): LabelledNumber? {
+    private fun labelledTrackingNumber(text: String): LabelledNumber? {
+        val raw = withoutDaysBeforeNumbers(withoutLabelledDates(text))
         val labelled = labelledNumberInText(raw) ?: return namedNumberInText(raw) ?: namedLineNumberInText(raw)
         return labelled.takeIf { it.number.isNotEmpty() }
     }
+
+    /**
+     * Whether a day printed with no separator is a date beside the number after it, as the shared engine tells it
+     * (`isDayBeforeNumber`): some carrier's shape fits that number, and none asks for the day as the first digits of one
+     * longer number, as APC Overnight's waybill does.
+     */
+    private fun isDayBeforeNumber(day: String, number: String): Boolean {
+        if (!isCompactDate(day) || detect(number, inText = true).confidence == CarrierMatch.Confidence.None) return false
+        val undated = detect("${day.take(4)}9999$number").candidates
+        return detect(day + number).candidates.all { it in undated }
+    }
+
+    /**
+     * A text without the days printed with no separator that stand before a number ([isDayBeforeNumber]), as the shared
+     * engine reads it (`DAY_BEFORE_NUMBER`): "Tracking 20261112 1234567899".
+     */
+    private fun withoutDaysBeforeNumbers(text: String): String =
+        hits(text, DAY_BEFORE_NUMBER, caseInsensitive = true).asReversed().fold(text) { plain, hit ->
+            val number = capture(plain.substring(hit.end), "^([A-Z0-9]+)", caseInsensitive = true)
+            val dated = number != null && isDayBeforeNumber(hit.text.take(8), number)
+            if (dated) plain.removeRange(hit.start, hit.end) else plain
+        }
 
     /**
      * Detection narrowed to the carriers a label names, as the shared engine does (`namedDetection`): the candidates
@@ -1585,20 +1610,28 @@ class CarrierCatalog private constructor(
      * The numbers of an entry that white space parts, when it holds several or a date or a phone's number beside one, or
      * null when it can be one number in groups, as the shared engine parts them (`numbersApart`). Those are short: two of
      * ten characters or more are two numbers. Two of eight, or one of ten beside other digits, are parted only where no
-     * carrier's shape fits them together.
+     * carrier's shape fits them together. A day printed with no separator is a date before one of ten characters or more
+     * ("20261112 1234567899"), and after it by the same rule: SEUR's twenty-one digits end with one.
      */
     private fun numbersApart(entry: String): List<String>? {
         val groups = entry.splitOnWhitespace().filter { matches(it, "[0-9]") }
         if (groups.size < 2) return null
         val confidence = detect(entry).confidence
         if (confidence == CarrierMatch.Confidence.High) return null
-        val undated = groups.filterNot(::isDateToken)
+        fun isLong(group: String) = matches(group, "^[A-Za-z0-9]{10,}$")
+        fun isDay(index: Int): Boolean = isCompactDate(groups[index]) &&
+            if (confidence == CarrierMatch.Confidence.None) {
+                groups.any { isLong(it) && detect(it).confidence != CarrierMatch.Confidence.None }
+            } else {
+                groups.getOrNull(index + 1)?.let { isLong(it) && isDayBeforeNumber(groups[index], it) } == true
+            }
+        val undated = groups.filterIndexed { index, group -> !isDateToken(group) && !isDay(index) }
         if (undated.isNotEmpty() && undated.size < groups.size) {
             val rest = undated.joinToString(" ")
             return numbersApart(rest) ?: listOf(rest)
         }
         val whole = groups.filter { normalize(it).length >= 8 && valid(it) }
-        val long = whole.filter { matches(it, "^[A-Za-z0-9]{10,}$") }
+        val long = whole.filter(::isLong)
         val fitsNone = confidence == CarrierMatch.Confidence.None
         if (long.size > 1 || (whole.size > 1 && fitsNone)) return whole
         return long.takeIf { it.isNotEmpty() && fitsNone && detect(it.first()).confidence != CarrierMatch.Confidence.None }
@@ -1608,11 +1641,11 @@ class CarrierCatalog private constructor(
      * The number a short entry holds whole, groups a label prints apart included, as in
      * "1Z 999 AA1 01 2345 6784", as the shared engine reads it (`numberEnteredWhole`). A word offering a
      * second number leaves it unread, and a label word before the digits is no part of it, unless a carrier
-     * confidently claims the two together. Nor is any other word: a sentence holds no number whole, and short words
-     * after the number are left out, "384756102938 from DHL" naming DHL where the number's shape fits.
+     * confidently claims the two together. Nor is any other word: a sentence holds no number whole, nor does a bank
+     * account, and short words after the number are left out, "384756102938 from DHL" naming DHL where the number's shape fits.
      */
     private fun numberEnteredWhole(input: String): TrackingInputMatch? {
-        if (input.contains("://") || readsAsHostName(input)) return null
+        if (input.contains("://") || readsAsHostName(input) || matches(input, LABELLED_ACCOUNT, caseInsensitive = true)) return null
         val alternatives = mutableListOf("")
         for (word in input.splitOnWhitespace()) {
             if (word.lowercase() in alternativeWords) {
@@ -2286,6 +2319,43 @@ class CarrierCatalog private constructor(
             val day = (if (yearFirst) parts[2] else parts[0]).toInt()
             return isCalendarDay(year, month, day) || (!yearFirst && isCalendarDay(year, day, month))
         }
+
+        /**
+         * Whether a group is a calendar day printed with no separator (`isCompactDate`): "20261112". A short number can
+         * spell one as well, so it is a date only for what stands beside it: a date's label, or a longer number.
+         */
+        private fun isCompactDate(group: String): Boolean =
+            matches(group, "^20[23][0-9]{5}$") &&
+                isCalendarDay(group.take(4).toInt(), group.substring(4, 6).toInt(), group.takeLast(2).toInt())
+
+        /**
+         * A date's label and the day after it, printed with no separator, as the shared engine reads it
+         * (`LABELLED_DATE`): "Date d'envoi : 20261112". The words a parcel is named by, "envoi" or "colis", would
+         * introduce it as a number.
+         */
+        private const val LABELLED_DATE =
+            "(?<!\\p{L})(?:(?:date|data|fecha|datum)\\s+(?:d['’]|(?:de|du|di|da|do|del|of)\\s+(?:la\\s+|l['’])?)?\\p{L}{3,20}" +
+                "|(?:ship(?:ping|ment)?|dispatch|delivery)\\s+date)\\s*[:：-]?\\s*[0-9]{8}(?![0-9])"
+
+        /** A text without the days its labels say are dates ([LABELLED_DATE]). */
+        private fun withoutLabelledDates(text: String): String =
+            hits(text, LABELLED_DATE, caseInsensitive = true).asReversed().fold(text) { plain, hit ->
+                if (isCompactDate(hit.text.takeLast(8))) plain.replaceRange(hit.start, hit.end, " ") else plain
+            }
+
+        /** A day printed with no separator, before a longer number: "Tracking 20261112 1234567899". */
+        private const val DAY_BEFORE_NUMBER =
+            "(?<![\\p{L}0-9./-])[0-9]{8}[ \\t]+(?=[A-Z]*[0-9][A-Z0-9]{9,39}(?![\\p{L}0-9]|[./-][0-9]))"
+
+        /**
+         * Underscores at a word's edge, a mail app's mark of a link's words, as the shared engine sets them apart
+         * (`EDGE_MARKS`): "_1ZDEMO202600000001[https://…]". Inside a word, one is the number's own.
+         */
+        private const val EDGE_MARKS =
+            "(?<![^\\s(\\[{\"'*:])_+(?=[\\p{L}0-9])|(?<=[\\p{L}0-9])_+(?![^\\s()\\[\\]{}\"'*,;:])"
+
+        /** A bank account behind its label: "IBAN BE68 5390 0754 7034". */
+        private const val LABELLED_ACCOUNT = "^iban[\\s:.]*[A-Z]{2}[0-9]{2}(?=[A-Z0-9\\s])"
 
         /** Whether a year, month and day make a day of the Gregorian calendar. */
         private fun isCalendarDay(year: Int, month: Int, day: Int): Boolean {

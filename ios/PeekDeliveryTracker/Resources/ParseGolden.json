@@ -215,7 +215,7 @@
 {"input":"Hello Ana,\n快递号 12345678901\nThank you.","trackingNumber":"12345678901","carrier":"unknown","confidence":"low","candidates":["postlogistics","gls-de","gls-ch","gls-fr","coordinadora","gls-at","gls-pl","mainfreight","nationex"],"source":"text"},
 {"input":"Hello Ana,\n快递号 1234567899\nThank you.","trackingNumber":"1234567899","carrier":"unknown","confidence":"low","candidates":["dhl","mondial-relay","relais-colis","estafeta","packeta","bosta","box-now","cargus","dhl-ecommerce-es","dhl-freight","dpd-ie","dpd-uk","gls-es"],"source":"text"},
 {"input":"Hello,\nyour order has left our warehouse.\nTracking number: 384756102938 from DHL\nThank you","trackingNumber":"384756102938","carrier":"dhl","confidence":"high","candidates":["dhl"],"source":"text"},
-{"input":"IBAN BE68 5390 0754 7034","trackingNumber":"IBAN BE68 5390 0754 7034","carrier":"unknown","confidence":"none","candidates":[],"source":"number"},
+{"input":"IBAN BE68 5390 0754 7034","trackingNumber":"IBAN BE68 5390 0754 7034","carrier":"unknown","confidence":"none","candidates":[],"source":"number","gap":"a bank account behind its label, until the installed scraper reads none"},
 {"input":"IBAN: DE89 3704 0044 0532 0130 00\nSendungsnummer: 00340434161094042557","trackingNumber":"00340434161094042557","carrier":"dhl","confidence":"high","candidates":["dhl"],"source":"text"},
 {"input":"ID DE 01234 56789-1","trackingNumber":"ID DE 01234 56789-1","carrier":"unknown","confidence":"none","candidates":[],"source":"number"},
 {"input":"Ihre Bestellung 12345678","trackingNumber":"","carrier":"unknown","confidence":"none","candidates":[],"source":"none"},

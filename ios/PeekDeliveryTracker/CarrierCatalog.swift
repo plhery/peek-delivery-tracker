@@ -1740,19 +1740,21 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             if let match = linkMatch(Self.trimmedLink(pasted), setAside: &setAside) { return match }
         }
 
+        // The mail app's marks, and a day its label says is a date, are no part of the text.
+        let text = Self.trimmed(Self.withoutLabelledDates(Self.blanking(Self.edgeMarksPattern, in: input)))
         // No part of a shop's order number is read as a tracking number, nor a link's percent escape: a link whose
         // decoded text named nothing is read here as it was pasted, where "%3D" before nine digits fits WeDo's shape.
-        let prose = Self.withoutOrders(Self.blanking(Self.percentEscapePattern, in: input, caseInsensitive: true))
+        let prose = Self.withoutOrders(Self.blanking(Self.percentEscapePattern, in: text, caseInsensitive: true))
         if let recognized = recognizedNumber(in: prose, setAside: &setAside) {
-            return makeMatch(recognized, source: input == recognized ? .number : .text)
+            return makeMatch(recognized, source: text == recognized ? .number : .text)
         }
 
         // A carrier's name typed beside a number no carrier claims names its carrier: "01234567890128DPD".
-        if let named = numberBesideName(input) { return named }
+        if let named = numberBesideName(text) { return named }
         // An entry that holds its number whole comes before a label in prose, as in the scraper: "AWB1234567890" stays whole.
-        if let whole = numberEnteredWhole(input) { return whole }
+        if let whole = numberEnteredWhole(text) { return whole }
         // The labels are read in the text as pasted: "tracking%3D201234567" holds no label.
-        if let labelled = labelledTrackingNumber(input) { return namedDetection(labelled.number, carriers: labelled.carriers) }
+        if let labelled = labelledTrackingNumber(text) { return namedDetection(labelled.number, carriers: labelled.carriers) }
         return Self.emptyMatch
     }
 
@@ -1988,7 +1990,8 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// label can still use a carrier's name as one, for a number in that carrier's shape: "DPD: 01234567890128", or a
     /// line that starts with the name and ends with the number: "FedEx Fulfilled by Example Shop - Standard Shipping:
     /// 123456789012".
-    private func labelledTrackingNumber(_ raw: String) -> LabelledNumber? {
+    private func labelledTrackingNumber(_ text: String) -> LabelledNumber? {
+        let raw = withoutDaysBeforeNumbers(Self.withoutLabelledDates(text))
         guard let labelled = labelledNumberInText(raw) else { return namedNumberInText(raw) ?? namedLineNumberInText(raw) }
         return labelled.number.isEmpty ? nil : labelled
     }
@@ -2321,19 +2324,26 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// The numbers of an entry that white space parts, when it holds several or a date or a phone's number beside one, or
     /// nil when it can be one number in groups, as the shared engine parts them (`numbersApart`). Those are short: two of
     /// ten characters or more are two numbers. Two of eight, or one of ten beside other digits, are parted only where no
-    /// carrier's shape fits them together.
+    /// carrier's shape fits them together. A day printed with no separator is a date before one of ten characters or more
+    /// ("20261112 1234567899"), and after it by the same rule: SEUR's twenty-one digits end with one.
     private func numbersApart(_ entry: String) -> [String]? {
         let groups = Self.words(entry).filter { Self.matches($0, pattern: "[0-9]") }
         guard groups.count > 1 else { return nil }
         let confidence = detect(entry).confidence
         guard confidence != .high else { return nil }
-        let undated = groups.filter { !Self.isDateToken($0) }
+        let isLong = { (group: String) in Self.matches(group, pattern: "^[A-Za-z0-9]{10,}$") }
+        let isDay = { (index: Int) in
+            guard Self.isCompactDate(groups[index]) else { return false }
+            if confidence == .none { return groups.contains { isLong($0) && self.detect($0).confidence != .none } }
+            return index + 1 < groups.count && isLong(groups[index + 1]) && self.isDayBeforeNumber(groups[index], groups[index + 1])
+        }
+        let undated = groups.indices.filter { !Self.isDateToken(groups[$0]) && !isDay($0) }.map { groups[$0] }
         if !undated.isEmpty, undated.count < groups.count {
             let rest = undated.joined(separator: " ")
             return numbersApart(rest) ?? [rest]
         }
         let whole = groups.filter { Self.normalize($0).count >= 8 && valid($0) }
-        let long = whole.filter { Self.matches($0, pattern: "^[A-Za-z0-9]{10,}$") }
+        let long = whole.filter(isLong)
         if long.count > 1 || (whole.count > 1 && confidence == .none) { return whole }
         guard let first = long.first, confidence == .none, detect(first).confidence != .none else { return nil }
         return long
@@ -2342,10 +2352,11 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// The number a short entry holds whole, groups a label prints apart included, as in
     /// "1Z 999 AA1 01 2345 6784", as the shared engine reads it (`numberEnteredWhole`). A word offering
     /// a second number leaves it unread, and a label word before the digits is no part of it, unless a
-    /// carrier confidently claims the two together. Nor is any other word: a sentence holds no number whole, and
-    /// short words after the number are left out, "384756102938 from DHL" naming DHL where the number's shape fits.
+    /// carrier confidently claims the two together. Nor is any other word: a sentence holds no number whole, nor does a
+    /// bank account, and short words after the number are left out, "384756102938 from DHL" naming DHL where the number's shape fits.
     private func numberEnteredWhole(_ input: String) -> TrackingInputMatch? {
-        guard !input.contains("://"), !Self.readsAsHostName(input) else { return nil }
+        guard !input.contains("://"), !Self.readsAsHostName(input),
+              !Self.matches(input, pattern: Self.labelledAccountPattern, caseInsensitive: true) else { return nil }
         var alternatives = [""]
         for word in input.split(whereSeparator: \.isWhitespace) {
             if Self.alternativeWords.contains(word.lowercased()) {
@@ -2403,6 +2414,54 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
               let day = Int(yearFirst ? parts[2] : parts[0]) else { return false }
         return isCalendarDay(year: year, month: month, day: day) || (!yearFirst && isCalendarDay(year: year, month: day, day: month))
     }
+
+    /// Whether a group is a calendar day printed with no separator (`isCompactDate`): "20261112". A short number can spell
+    /// one as well, so it is a date only for what stands beside it: a date's label, or a longer number.
+    private static func isCompactDate(_ group: String) -> Bool {
+        guard matches(group, pattern: "^20[23][0-9]{5}$"), let day = Int(group) else { return false }
+        return isCalendarDay(year: day / 10_000, month: day / 100 % 100, day: day % 100)
+    }
+
+    /// A date's label and the day after it, printed with no separator, as the shared engine reads it (`LABELLED_DATE`):
+    /// "Date d'envoi : 20261112". The words a parcel is named by, "envoi" or "colis", would introduce it as a number.
+    private static let labelledDatePattern =
+        "(?<!\\p{L})(?:(?:date|data|fecha|datum)\\s+(?:d['’]|(?:de|du|di|da|do|del|of)\\s+(?:la\\s+|l['’])?)?\\p{L}{3,20}"
+        + "|(?:ship(?:ping|ment)?|dispatch|delivery)\\s+date)\\s*[:：-]?\\s*[0-9]{8}(?![0-9])"
+
+    /// A text without the days its labels say are dates (`labelledDatePattern`).
+    private static func withoutLabelledDates(_ text: String) -> String {
+        hits(in: text, pattern: labelledDatePattern, caseInsensitive: true).reversed().reduce(text) { plain, hit in
+            isCompactDate(String(hit.text.suffix(8))) ? (plain as NSString).replacingCharacters(in: hit.range, with: " ") : plain
+        }
+    }
+
+    /// Whether a day printed with no separator is a date beside the number after it, as the shared engine tells it
+    /// (`isDayBeforeNumber`): some carrier's shape fits that number, and none asks for the day as the first digits of one
+    /// longer number, as APC Overnight's waybill does.
+    private func isDayBeforeNumber(_ day: String, _ number: String) -> Bool {
+        guard Self.isCompactDate(day), detect(number, inText: true).confidence != .none else { return false }
+        let undated = detect("\(day.prefix(4))9999\(number)").candidates
+        return detect(day + number).candidates.allSatisfy { undated.contains($0) }
+    }
+
+    /// A text without the days printed with no separator that stand before a number (`isDayBeforeNumber`), as the shared
+    /// engine reads it (`DAY_BEFORE_NUMBER`): "Tracking 20261112 1234567899".
+    private func withoutDaysBeforeNumbers(_ text: String) -> String {
+        let day = "(?<![\\p{L}0-9./-])[0-9]{8}[ \\t]+(?=[A-Z]*[0-9][A-Z0-9]{9,39}(?![\\p{L}0-9]|[./-][0-9]))"
+        return Self.hits(in: text, pattern: day, caseInsensitive: true).reversed().reduce(text) { plain, hit in
+            let units = plain as NSString
+            guard let number = Self.capture(units.substring(from: NSMaxRange(hit.range)), pattern: "^([A-Z0-9]+)", caseInsensitive: true),
+                  isDayBeforeNumber(String(hit.text.prefix(8)), number) else { return plain }
+            return units.replacingCharacters(in: hit.range, with: "")
+        }
+    }
+
+    /// Underscores at a word's edge, a mail app's mark of a link's words, as the shared engine sets them apart
+    /// (`EDGE_MARKS`): "_1ZDEMO202600000001[https://…]". Inside a word, one is the number's own.
+    private static let edgeMarksPattern = "(?<![^\\s(\\[{\"'*:])_+(?=[\\p{L}0-9])|(?<=[\\p{L}0-9])_+(?![^\\s()\\[\\]{}\"'*,;:])"
+
+    /// A bank account behind its label: "IBAN BE68 5390 0754 7034".
+    private static let labelledAccountPattern = "^iban[\\s:.]*[A-Z]{2}[0-9]{2}(?=[A-Z0-9\\s])"
 
     /// Whether a year, month and day make a day of the Gregorian calendar.
     private static func isCalendarDay(year: Int, month: Int, day: Int) -> Bool {

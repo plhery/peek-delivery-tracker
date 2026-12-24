@@ -16,6 +16,7 @@ import { abortable } from '../lib/apiClient';
 import { whenIdle } from '../lib/idle';
 import { rememberRequestedParcel } from '../lib/requestedParcel';
 import { signedInAs, signInBegins, signInCompletes } from '../lib/signInWish';
+import { doorCode } from '../peek/lookup/doorCode';
 import { browserStorage, clearApiCache } from '../store/apiRepo';
 import { clearWidgetBoard } from '../lib/widgetBoardCache';
 import { holdsSignIn } from './savedSignIn';
@@ -210,8 +211,9 @@ export function AuthProvider({
     acceptSession(savedSession(storage));
   }, [storage, acceptSession]);
 
-  // A saved sign-in or a sign-in redirect needs the client at once. A visitor's page fetches it once idle, so that a
-  // sign-in started here, or in another tab, finds it ready. Without it the page stays with what it saved.
+  // A saved sign-in or a sign-in redirect needs the client at once. A visitor's page fetches it once idle, after what
+  // the landing's Track waits for, so that a sign-in started here, or in another tab, finds it ready. Without it the
+  // page stays with what it saved.
   useEffect(() => {
     if (client || !configured) return;
     const fetchClient = () => {
@@ -221,7 +223,7 @@ export function AuthProvider({
       fetchClient();
       return;
     }
-    return whenIdle(fetchClient);
+    return whenIdle(() => { void doorCode.settled().then(fetchClient); });
   }, [client, configured, requestClient, acceptSession, storage]);
 
   useEffect(() => {

@@ -4290,9 +4290,13 @@ export class TrackingSyncService {
       const earlierEnd = earlierId !== null && ['delivered', 'returned'].includes(selectedStage ?? '')
         && !EARLY_STAGES.includes(previousStage) && stored.some((row) => row.stage === selectedStage
           && String(row.provider_event_id).startsWith(`${earlierId}:`) && Date.parse(String(row.occurred_at)) > previousEventTime);
+      // A provider whose newest scan is on a wall clock in no zone gives its summary no time (ParcelsApp's delivery, listed
+      // on JS Express's clock and again on CTT Express's): its newest dated scan proves the summary, as it sets the watermark.
+      const provenAt = Number.isFinite(returnedEventTime) ? returnedEventTime : withoutCopyDrift(
+        latestResultTime(result, sourceCarrierId), events, stored, matches, { misdated });
       const unprovenProviderSummary = typeof result.tracking_provider === 'string' && !fetched.correction
         && directCarrier(String(parcel.carrier)) && answeredByCarrier(parcel) && previousStage !== 'pending'
-        && Number.isFinite(previousEventTime) && !(returnedEventTime > Math.max(previousEventTime, carriersNewest)) && !earlierEnd
+        && Number.isFinite(previousEventTime) && !(provenAt > Math.max(previousEventTime, carriersNewest)) && !earlierEnd
         && !dayAloneEnd;
       // A delivered or returned parcel keeps its summary, unless the answer disputes a provider's
       // delivery, reads the delivery's or return's own scans again, brings the return that came after the delivery,

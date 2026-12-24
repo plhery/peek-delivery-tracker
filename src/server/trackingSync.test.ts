@@ -4557,6 +4557,34 @@ describe('TrackingSyncService', () => {
     expect(held.current_stage).toBeUndefined();
     expect(held.carrier_data).toMatchObject({ last_status_text: 'In transit to the next facility', routing: { last_event_at: '2026-11-17T10:35:00Z' } });
   });
+  it('takes a provider\'s delivery whose newest copy is on a clock in no zone by the newest scan it dates', async () => {
+    // The handed-over parcel's delivery carrier fails. ParcelsApp lists the delivery twice (synthetic scans): on the
+    // first carrier's clock, in no zone, which leaves its summary without a time, and dated, on the delivery carrier's.
+    vi.spyOn(observability, 'reportRoutingEvent').mockImplementation(() => undefined);
+    const local = { local_time: '2026-12-15T13:22:40', description: 'Entregado', stage: 'delivered', reporting_carrier: 'JS Express' };
+    const sync = async (dated: string) => {
+      const client = { ...fakeClient(),
+        acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: '2026-12-15T13:10:00Z' }),
+        finishTrackingProvider: vi.fn().mockResolvedValue(undefined),
+      };
+      const adapter = { fetch: vi.fn().mockRejectedValue(new Error('tracking endpoint is unavailable')),
+        fetchUniversal: vi.fn().mockResolvedValue({ tracking_provider: 'ParcelsApp', status: 'delivered', current_stage: 'delivered', last_status_text: 'Entregado', last_update: null,
+          events: [local, { time: dated, description: 'DELIVERED', stage: 'delivered', reporting_carrier: 'CTT Express' }] }) };
+      const again = '2026-12-14T15:14:53Z';
+      await new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => new Date('2026-12-15T13:08:00Z')).syncPackage({
+        id: 'local-delivery', carrier: 'js-express', tracking_number: 'TEST1234', current_stage: 'in_transit',
+        carrier_data: { last_status_text: 'Nuevo reparto', routing: { version: 1, configured_carrier: 'js-express', last_event_at: again } },
+        [STORED_EVENT_IDENTITIES]: [{ stage: 'in_transit', description: 'Nuevo reparto', occurred_at: again,
+          provider_event_id: providerEventId('ctt-express', again, '', 'Nuevo reparto') }] });
+      return client.updatePackage.mock.calls.at(-1)![1];
+    };
+    expect(await sync('2026-12-15T11:22:00Z')).toMatchObject({ current_stage: 'delivered', last_status_text: 'Entregado',
+      carrier_data: { routing: { last_event_at: '2026-12-15T11:22:00.000Z' } } });
+    // One dated before the carrier's own newest scan proves nothing: the carrier's summary stays.
+    const held = await sync('2026-12-14T11:22:00Z');
+    expect(held.current_stage).toBeUndefined();
+    expect(held.carrier_data).toMatchObject({ last_status_text: 'Nuevo reparto', routing: { last_event_at: '2026-12-14T15:14:53Z' } });
+  });
   it('moves an announced parcel on to the scans a set-aside answer stores before the carrier\'s notices', async () => {
     // Spring GDS pre-advised the parcel to its delivery partner and readied it for shipment after a provider's export and
     // departure scans (synthetic wording). The provider's answer is older than those notices, so its summary is set

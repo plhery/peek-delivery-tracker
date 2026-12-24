@@ -198,7 +198,8 @@ extension CarrierCatalog {
         let unnamed = OneOfSeveral(trackingNumber: trackingNumber)
         guard carrier != .unknown, match.confidence != .low else { return unnamed }
         var one = OneOfSeveral(trackingNumber: trackingNumber, carrier: carrier, carrierFrom: .format)
-        for field in requirements(for: carrier, trackingNumber: number.normalized) {
+        one.trackingURL = standInLink(for: carrier, trackingNumber: number.normalized, link: match.trackingURL)
+        for field in requirements(for: carrier, trackingNumber: number.normalized, link: match.trackingURL) {
             switch field.field {
             case .trackingURL:
                 guard field.isSatisfied(byLink: match.trackingURL ?? "") else { return unnamed }

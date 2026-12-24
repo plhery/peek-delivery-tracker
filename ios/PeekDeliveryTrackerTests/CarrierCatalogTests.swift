@@ -1373,6 +1373,13 @@ final class CarrierCatalogTests: XCTestCase {
         XCTAssertFalse(mondialRelay.isOptional)
         XCTAssertFalse(mondialRelay.isSatisfied(by: ""))
         XCTAssertTrue(catalog.requirements(for: .mondialRelay, trackingNumber: "1234567890").isEmpty)
+        // Its own link with the shop's brand stands for the postcode (synthetic brand and number).
+        let branded = catalog.parse("https://www.mondialrelay.com/en-gb/parcel-tracking/?ens=ZZSHOP01&exp=12345678")
+        XCTAssertEqual(branded.carrier, .mondialRelay)
+        XCTAssertNotNil(branded.trackingURL)
+        XCTAssertTrue(catalog.requirements(for: .mondialRelay, trackingNumber: "12345678", link: branded.trackingURL).isEmpty)
+        XCTAssertEqual(catalog.standInLink(for: .mondialRelay, trackingNumber: "12345678", link: branded.trackingURL), branded.trackingURL)
+        XCTAssertNil(catalog.parse("https://www.mondialrelay.fr/suivi-de-colis/?numeroExpedition=12345678").trackingURL)
 
         let gls = try XCTUnwrap(
             catalog.requirements(for: .glsCh, trackingNumber: "999999999916")

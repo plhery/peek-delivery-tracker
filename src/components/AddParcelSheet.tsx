@@ -20,6 +20,7 @@ import {
   phoneDigitsCandidate,
   readTrackingInput,
   requirementSatisfied,
+  standInLink,
   tracksAutomatically,
   typedInputsKey,
   typedRequirementValue,
@@ -418,7 +419,7 @@ export function AddParcelSheet({
   const carrierFields = !carrier ? [] : suggested
     ? carrierRequirements(suggested, trackingNumber).filter(({ field }) => field === 'dpdPostcode')
       .map((requirement) => ({ ...requirement, optional: true }))
-    : address ? address.given ? [] : address.requirements : carrierRequirements(inputCarrier, trackingNumber);
+    : address ? address.given ? [] : address.requirements : carrierRequirements(inputCarrier, trackingNumber, parsedCarrierTrackingUrl);
   const postcodeField = carrierFields.find(({ field }) => field === 'dpdPostcode');
   // The postcode the pasted link holds fills the field until one is typed in it. Otherwise a required postcode starts
   // from one given before, with its country; an optional one is only offered.
@@ -554,7 +555,7 @@ export function AddParcelSheet({
       deliveryAddress: addressDetails?.deliveryAddress,
       trackingUrl: addressDetails ? addressDetails.trackingUrl : requirements.some(({ field }) => field === 'trackingUrl')
         ? carrierInputValue('trackingUrl').trim()
-        : undefined,
+        : standInLink(inputCarrier, trackingNumber, parsedCarrierTrackingUrl),
       dpdPostcode: suggested && !postcode ? undefined : postcode,
       dpdPostcodeCountry: postcode ? sentPostcodeCountry(savedCarrier, postcodeCountry) : undefined,
       phoneDigits,

@@ -16,6 +16,11 @@ data class CarrierRequirement(
     val showsMore: Boolean? = null,
     /** The carrier's lookup reads the country the postcode is from, so the field names it; others read the postcode alone. */
     val readsCountry: Boolean? = null,
+    /**
+     * The carrier's own link that stands for this input, kept by its link rule's `capabilityParams`: Mondial Relay's with
+     * the shop's brand, for the postcode.
+     */
+    val replacedByUrl: String? = null,
     val label: String,
     val type: String,
     val placeholder: String? = null,
@@ -229,6 +234,8 @@ data class CarrierDefinition(
         /** Names the carrier only for a number its own rules offer; another number is detected on its own. */
         val ownNumbersOnly: Boolean? = null,
         val keepsCapabilityUrl: Boolean? = null,
+        /** Query parameters that make a link worth keeping, as one of them stands for an input (`replacedByUrl`). */
+        val capabilityParams: List<String>? = null,
         /** Query parameters that hold the delivery postcode beside the number, as the carrier's own page writes them. */
         val postcodeParams: List<String>? = null,
         /** Captures the delivery postcode from the path. */

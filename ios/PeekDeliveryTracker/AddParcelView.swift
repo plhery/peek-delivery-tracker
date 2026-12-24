@@ -1569,7 +1569,7 @@ struct AddParcelView: View {
     /// The carrier the fields are for: the suggested one, otherwise the parcel's.
     private var inputCarrier: CarrierID { suggestion?.carrier ?? resolvedCarrier }
 
-    /// The link pasted for the carrier the fields are for, which may bring the delivery address.
+    /// The link pasted for the carrier the fields are for, which may bring the delivery address or stand for the postcode.
     private var addressLink: String? { parsed.carrier == inputCarrier ? parsed.trackingURL : nil }
 
     /// The postcode and house number a carrier needs together, which go with the parcel in the carrier's own link; a
@@ -1585,7 +1585,7 @@ struct AddParcelView: View {
     private var carrierRequirements: [CarrierRequirement] {
         if let suggestion { return [suggestion.requirement] }
         if let address { return address.given ? [] : address.requirements }
-        return catalog.requirements(for: resolvedCarrier, trackingNumber: parsed.trackingNumber)
+        return catalog.requirements(for: resolvedCarrier, trackingNumber: parsed.trackingNumber, link: addressLink)
     }
 
     /// The carrier's fields, the postcode's shaped for the country beside it.
@@ -1965,7 +1965,8 @@ struct AddParcelView: View {
                     label: label,
                     carrier: added.carrier,
                     trackingURL: address != nil ? address?.trackingURL : trackingURLRequirement != nil
-                        ? (parsed.trackingURL ?? trackingURL) : nil,
+                        ? (parsed.trackingURL ?? trackingURL)
+                        : catalog.standInLink(for: resolvedCarrier, trackingNumber: parsed.trackingNumber, link: addressLink),
                     deliveryAddress: added.deliveryAddress,
                     dpdPostcode: added.postcode,
                     dpdPostcodeCountry: added.country,

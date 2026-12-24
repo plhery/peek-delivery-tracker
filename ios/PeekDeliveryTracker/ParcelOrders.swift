@@ -694,13 +694,13 @@ enum OrderNumberEntry: Equatable {
               !CarrierCatalog.isPickupCode(number),
               demo || !CarrierCatalog.isPlaceholderNumber(number),
               catalog.checkDigitTrouble(number) == nil else { return .sheet }
-        var trackingURL: String?
+        var trackingURL = catalog.standInLink(for: parsed.carrier, trackingNumber: parsed.trackingNumber, link: parsed.trackingURL)
         if let address = catalog.addressForm(for: parsed.carrier, trackingNumber: parsed.trackingNumber, link: parsed.trackingURL) {
             // The delivery address its carrier needs comes with a pasted link, or is given in Add.
             guard address.given else { return .sheet }
             trackingURL = address.trackingURL
         }
-        for requirement in catalog.requirements(for: parsed.carrier, trackingNumber: parsed.trackingNumber) {
+        for requirement in catalog.requirements(for: parsed.carrier, trackingNumber: parsed.trackingNumber, link: parsed.trackingURL) {
             switch requirement.field {
             case .trackingURL:
                 // The carrier reads its own page: the link pasted is it.

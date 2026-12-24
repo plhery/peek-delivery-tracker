@@ -115,6 +115,13 @@ class CarrierCatalogTests {
         assertEquals(CarrierMatch.Confidence.High, catalog.detect(barcode).confidence)
         assertEquals(barcode, catalog.parse("Mon colis: $barcode").trackingNumber)
         assertTrue(catalog.requirements(CarrierId.MondialRelay, trackingNumber = barcode).isEmpty())
+        // Its own link with the shop's brand stands for the postcode of an 8-digit number (synthetic brand and number).
+        val branded = catalog.parse("https://www.mondialrelay.com/en-gb/parcel-tracking/?ens=ZZSHOP01&exp=12345678")
+        assertEquals(CarrierId.MondialRelay, branded.carrier)
+        assertFalse(catalog.requirements(CarrierId.MondialRelay, "12345678").isEmpty())
+        assertTrue(catalog.requirements(CarrierId.MondialRelay, "12345678", branded.trackingUrl).isEmpty())
+        assertEquals(branded.trackingUrl, catalog.standInLink(CarrierId.MondialRelay, "12345678", branded.trackingUrl))
+        assertNull(catalog.parse("https://www.mondialrelay.fr/suivi-de-colis/?numeroExpedition=12345678").trackingUrl)
         for (invalid in listOf("00000000000000000000000000", "12123456780101106623123454", "12123456780101006623123455")) {
             assertNotEquals(CarrierId.MondialRelay, catalog.detect(invalid).carrier)
         }

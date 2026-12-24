@@ -144,9 +144,12 @@ export function needsUnaskedInput(carrierId: string, trackingNumber: string): bo
 // One object per catalog requirement, as the scraper returns: callers may compare them.
 const appRequirements = new WeakMap<ScraperInputRequirement, CarrierInputRequirement>();
 
-/** What the forms ask for with this carrier and number, under the app's field names. */
-export function carrierRequirements(carrierId: CarrierId, trackingNumber: string): CarrierInputRequirement[] {
-  return askableRequirements(scraperRequirements(carrierId, trackingNumber)).map((requirement) => {
+/**
+ * What the forms ask for with this carrier and number, under the app's field names. `link` is the carrier's own, pasted
+ * with the number: an input it stands for is not asked, as the postcode beside a Mondial Relay link that names the shop.
+ */
+export function carrierRequirements(carrierId: CarrierId, trackingNumber: string, link?: string): CarrierInputRequirement[] {
+  return askableRequirements(scraperRequirements(carrierId, trackingNumber, link)).map((requirement) => {
     let named = appRequirements.get(requirement);
     if (!named) {
       named = { ...requirement, field: appInputField(requirement.field) };
@@ -154,6 +157,12 @@ export function carrierRequirements(carrierId: CarrierId, trackingNumber: string
     }
     return named;
   });
+}
+
+/** The pasted link when it stands for an input the carrier would ask for (`carrierRequirements`): it then goes with the parcel. */
+export function standInLink(carrierId: CarrierId, trackingNumber: string, link: string | undefined): string | undefined {
+  return link && carrierRequirements(carrierId, trackingNumber, link).length < carrierRequirements(carrierId, trackingNumber).length
+    ? link : undefined;
 }
 
 /** What the web's forms ask for: the app's own inputs, and a house number, which the server writes into the carrier's own link (`addressForm`). */

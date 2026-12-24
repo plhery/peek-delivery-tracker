@@ -1,7 +1,7 @@
 import { certainNumbers, linkedNumbersOnce, numberAlone, SHORTEST_BETWEEN_SPACES, withListedNumbers, type NumberInText } from '../peek/lookup/reading';
 import type { CarrierFrom, CarrierId, NewParcelInput } from '../types';
 import { isAmazonTrackingNumber, requiresAmazonAccount } from './amazon';
-import { carrierRequirements, isPickupCode, normalizeTrackingNumber, notTrackingNumber, readTrackingInput, requirementSatisfied } from './carriers';
+import { carrierRequirements, isPickupCode, normalizeTrackingNumber, notTrackingNumber, readTrackingInput, requirementSatisfied, standInLink } from './carriers';
 import { initialPostcodeCountry, postcodeFieldFor, sentPostcodeCountry } from './postcodeCountry';
 import { linkedPostcode, rememberedPostcodeField, type GivenPostcode } from './postcodeMemory';
 
@@ -77,16 +77,17 @@ Pick<NewParcelInput, 'trackingNumber' | 'trackingUrl' | 'dpdPostcode' | 'dpdPost
   const { carrier } = match;
   const unnamed = { trackingNumber, carrier: 'unknown', carrierFrom: 'none' } as const;
   if (carrier === 'unknown' || match.confidence === 'low') return unnamed;
-  const fields = carrierRequirements(carrier, normalized);
+  const fields = carrierRequirements(carrier, normalized, match.trackingUrl);
   const postcodeField = fields.find(({ field }) => field === 'dpdPostcode');
   const { value, country } = rememberedPostcodeField(carrier, normalized, postcodeField,
     linkedPostcode(match, carrier, postcodeField), postcodes);
   const from = initialPostcodeCountry(carrier, normalized, [country, region]);
   const given = { dpdPostcode: value.trim().toUpperCase(), trackingUrl: match.trackingUrl ?? '', phoneDigits: '' };
   if (!fields.every((field) => requirementSatisfied(postcodeFieldFor(field, carrier, normalized, from), given[field.field]))) return unnamed;
+  const trackingUrl = fields.some(({ field }) => field === 'trackingUrl') ? given.trackingUrl : standInLink(carrier, normalized, match.trackingUrl);
   return {
     trackingNumber, carrier, carrierFrom: 'format',
-    ...fields.some(({ field }) => field === 'trackingUrl') && given.trackingUrl ? { trackingUrl: given.trackingUrl } : {},
+    ...trackingUrl ? { trackingUrl } : {},
     ...given.dpdPostcode ? { dpdPostcode: given.dpdPostcode, dpdPostcodeCountry: sentPostcodeCountry(carrier, from) } : {},
   };
 }

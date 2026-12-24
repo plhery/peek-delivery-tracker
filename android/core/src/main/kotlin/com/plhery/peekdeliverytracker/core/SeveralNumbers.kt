@@ -73,8 +73,11 @@ fun CarrierCatalog.oneOfSeveral(number: NumberInText, given: List<GivenPostcode>
     val trackingNumber = match.trackingNumber.trimmingWhitespacesAndNewlines()
     val unnamed = OneOfSeveral(trackingNumber)
     if (carrier == CarrierId.Unknown || match.confidence == CarrierMatch.Confidence.Low) return unnamed
-    var one = OneOfSeveral(trackingNumber, carrier, carrierFrom = CreatePackageRequestCarrierFrom.Format)
-    for (field in requirements(carrier, number.normalized)) {
+    var one = OneOfSeveral(
+        trackingNumber, carrier, trackingUrl = standInLink(carrier, number.normalized, match.trackingUrl),
+        carrierFrom = CreatePackageRequestCarrierFrom.Format,
+    )
+    for (field in requirements(carrier, number.normalized, match.trackingUrl)) {
         when (field.field) {
             CarrierRequirement.Field.TrackingUrl -> {
                 if (!field.isSatisfiedByLink(match.trackingUrl.orEmpty())) return unnamed

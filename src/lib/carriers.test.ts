@@ -27,6 +27,7 @@ import {
   requirementHelpKey,
   requirementSatisfied,
   scheduledDelivery,
+  standInLink,
   deliveryLineKey,
   supportsSwissPostHandoff,
   trackingLinkNote,
@@ -851,6 +852,13 @@ describe('carrier detection', () => {
     expect(detectCarrierMatch(barcode)).toMatchObject({ carrier: 'mondial-relay', confidence: 'high' });
     expect(parseTrackingInput(`Parcel tracking: ${barcode}`)).toMatchObject({ carrier: 'mondial-relay', trackingNumber: barcode });
     expect(carrierRequirements('mondial-relay', barcode)).toEqual([]);
+    // Its own link with the shop's brand stands for the postcode of an 8-digit number (synthetic brand and number).
+    const branded = parseTrackingInput('https://www.mondialrelay.com/en-gb/parcel-tracking/?ens=ZZSHOP01&exp=12345678');
+    expect(branded).toMatchObject({ carrier: 'mondial-relay', trackingNumber: '12345678', trackingUrl: expect.stringContaining('ens=ZZSHOP01') });
+    expect(carrierRequirements('mondial-relay', '12345678').map(({ field }) => field)).toEqual(['dpdPostcode']);
+    expect(carrierRequirements('mondial-relay', '12345678', branded.trackingUrl)).toEqual([]);
+    expect(standInLink('mondial-relay', '12345678', branded.trackingUrl)).toBe(branded.trackingUrl);
+    expect(standInLink('mondial-relay', '12345678', 'https://www.mondialrelay.fr/suivi-de-colis/?numeroExpedition=12345678')).toBeUndefined();
     expect(parcelTrackingLinks({ carrier: 'mondial-relay', trackingNumber: barcode })[0].url)
       .toBe('https://www.mondialrelay.fr/suivi-de-colis/?numeroExpedition=121239999999');
     // Its page fills in the parcel's delivery postcode, unless Mondial Relay refused it (synthetic number and postcode).

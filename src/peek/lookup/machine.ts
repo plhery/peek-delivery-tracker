@@ -288,7 +288,7 @@ export function survey(state: LookupState, device: readonly DeviceParcel[] = [],
     : postcodeSuggested ? carrierRequirements(postcodeSuggested, match.trackingNumber)
       .filter((requirement) => requirement.field === 'dpdPostcode').map((requirement) => ({ ...requirement, optional: true }))
       : suggested ? carrierRequirements(suggested, match.trackingNumber)
-        : carrier !== 'unknown' ? carrierRequirements(carrier, match.trackingNumber) : [];
+        : carrier !== 'unknown' ? carrierRequirements(carrier, match.trackingNumber, pastedUrl) : [];
   const chosenCountry = state.countries[inputCarrier];
   // The postcode the pasted link holds fills the field until one is typed in it. Otherwise a required postcode starts
   // from one given before, with its country; an optional one is only offered.
@@ -347,9 +347,10 @@ function lookupInput(found: Survey): ParcelLookupInput {
     : found.source === 'device' ? undefined
       : found.source === 'chosen' && found.check.status === 'found' && found.check.carrier === carrier ? 'recognized'
         : NAMED_BY[found.source];
+  const pastedUrl = found.match?.carrier === carrier ? found.match.trackingUrl : undefined;
   const wanted = (field: CarrierInputField) =>
-    carrierRequirements(carrier, found.match!.trackingNumber).some((requirement) => requirement.field === field);
-  const trackingUrl = found.address ? found.address.trackingUrl : wanted('trackingUrl') ? found.input('trackingUrl').trim() : found.match!.carrier === carrier ? found.match!.trackingUrl : undefined;
+    carrierRequirements(carrier, found.match!.trackingNumber, pastedUrl).some((requirement) => requirement.field === field);
+  const trackingUrl = found.address ? found.address.trackingUrl : wanted('trackingUrl') ? found.input('trackingUrl').trim() : pastedUrl;
   const dpdPostcode = wanted('dpdPostcode') ? found.input('dpdPostcode').trim() : undefined;
   const dpdPostcodeCountry = dpdPostcode ? sentPostcodeCountry(carrier, found.postcodeCountry) : undefined;
   const phoneDigits = wanted('phoneDigits') ? found.input('phoneDigits').trim() : undefined;

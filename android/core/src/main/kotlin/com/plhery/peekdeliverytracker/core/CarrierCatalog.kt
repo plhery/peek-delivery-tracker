@@ -511,13 +511,25 @@ class CarrierCatalog private constructor(
         return country
     }
 
-    fun requirements(carrier: CarrierId, trackingNumber: String): List<CarrierRequirement> {
+    /**
+     * What the carrier asks for with this number. `link` is the one pasted for this carrier ([TrackingInputMatch.trackingUrl]):
+     * an input it stands for is not asked, as the postcode beside a Mondial Relay link that names the shop.
+     */
+    fun requirements(carrier: CarrierId, trackingNumber: String, link: String? = null): List<CarrierRequirement> {
         val normalized = normalize(trackingNumber)
         return (info(carrier).tracking.requirements ?: emptyList()).filter { requirement ->
+            if (link != null && requirement.replacedByUrl != null) return@filter false
             val pattern = requirement.whenTrackingNumber ?: return@filter true
             matches(normalized, pattern)
         }
     }
+
+    /**
+     * The pasted link when it stands for an input the carrier would ask for: it then goes with the parcel. Mirrors
+     * `standInLink` in `src/lib/carriers.ts`.
+     */
+    fun standInLink(carrier: CarrierId, trackingNumber: String, link: String?): String? =
+        link?.takeIf { requirements(carrier, trackingNumber, it).size < requirements(carrier, trackingNumber).size }
 
     /**
      * The delivery address's fields for a carrier that shows this number only with them, null for any other
@@ -1133,7 +1145,7 @@ class CarrierCatalog private constructor(
                 carrier = carrier,
                 confidence = CarrierMatch.Confidence.High,
                 candidates = listOf(carrier),
-                trackingUrl = if (selected.second.keepsCapabilityUrl == true) cleaned else null,
+                trackingUrl = if (selected.second.keepsCapabilityUrl == true || holdsCapability(components, selected.second)) cleaned else null,
                 source = TrackingInputMatch.Source.Link,
                 postcode = if (carrier == selected.first) postcodeFromRule(components, selected.second) else null,
             )
@@ -1222,6 +1234,15 @@ class CarrierCatalog private constructor(
         val fromFragment = rule.fragment?.let { capture(printed.fragment ?: throw BrokenEscape(), it, caseInsensitive = true) }
         val candidate = cleanLinkTrackingNumber(fromQuery ?: fromBareQuery ?: fromPath ?: fromFragment ?: "", carrier)
         return candidate.takeIf { valid(it) }
+    }
+
+    /** Whether a link holds what its rule keeps it for: the shop's brand, two letters or digits, on Mondial Relay's. */
+    private fun holdsCapability(url: UrlComponents, rule: CarrierDefinition.LinkRule): Boolean {
+        val names = rule.capabilityParams ?: return false
+        val value = url.queryItems?.firstOrNull { item ->
+            names.any { it.equalsFoldingCase(item.name) } && !item.value?.trimmingWhitespacesAndNewlines().isNullOrEmpty()
+        }?.value?.trimmingWhitespacesAndNewlines() ?: return false
+        return matches(value, "^[A-Za-z0-9]{2}")
     }
 
     /**

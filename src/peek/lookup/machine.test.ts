@@ -483,6 +483,25 @@ describe('a carrier that shows the number with the phone’s digits', () => {
   });
 });
 
+describe('a Mondial Relay link that names the shop', () => {
+  // Made-up brand and number.
+  const branded = 'https://www.mondialrelay.fr/suivi-de-colis?codeMarque=ZZ&numeroExpedition=40283715';
+
+  it('stands for the postcode of an 8-digit number, even one typed before', () => {
+    const job = { type: 'lookup', carrier: 'mondial-relay',
+      input: { trackingNumber: '40283715', carrier: 'mondial-relay', trackingUrl: branded, carrierFrom: 'format' } };
+    expect(run([pasted(branded)]).job).toEqual(job);
+    const before = run([typed('40283715'), { type: 'choose', carrier: 'mondial-relay' }, { type: 'fill', carrier: 'mondial-relay', field: 'dpdPostcode', value: '75001' }]);
+    expect(run([{ type: 'choose', carrier: 'auto' }, pasted(branded)], [], before).job).toEqual(job);
+  });
+
+  it('still asks for the postcode without the shop', () => {
+    const plain = run([pasted('https://www.mondialrelay.fr/suivi-de-colis?numeroExpedition=40283715')]);
+    expect(plain.job).toBeNull();
+    expect(survey(plain).fields.map(({ field }) => field)).toEqual(['dpdPostcode']);
+  });
+});
+
 describe('a carrier that shows the parcel only with its delivery postcode and house number', () => {
   // Made-up numbers: a barcode that ends in 49 and the postcode it is for, and a reference in a shipper's link.
   const BARCODE = '123456789012345674910115';

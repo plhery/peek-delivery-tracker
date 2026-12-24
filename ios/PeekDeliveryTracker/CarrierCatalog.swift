@@ -19,6 +19,9 @@ struct CarrierRequirement: Codable, Hashable, Sendable {
     let showsMore: Bool?
     /// The carrier's lookup reads the country the postcode is from, so the field names it; others read the postcode alone.
     let readsCountry: Bool?
+    /// The carrier's own link that stands for this input, kept by its link rule's `capabilityParams`: Mondial Relay's
+    /// with the shop's brand, for the postcode.
+    var replacedByUrl: String? = nil
     let label: String
     let type: String
     var placeholder: String?
@@ -279,6 +282,8 @@ struct CarrierDefinition: Codable, Sendable {
         /// Names the carrier only for a number its own rules offer; another number is detected on its own.
         var ownNumbersOnly: Bool? = nil
         let keepsCapabilityURL: Bool?
+        /// Query parameters that make a link worth keeping, as one of them stands for an input (`replacedByUrl`).
+        var capabilityParams: [String]? = nil
         /// Query parameters that hold the delivery postcode beside the number, as the carrier's own page writes them.
         var postcodeParams: [String]? = nil
         /// Captures the delivery postcode from the path.
@@ -286,7 +291,7 @@ struct CarrierDefinition: Codable, Sendable {
 
         enum CodingKeys: String, CodingKey {
             case domains, params, query, path, pathPattern, fragment, detectFromNumber, ownNumbersOnly
-            case postcodeParams, postcodePath
+            case postcodeParams, postcodePath, capabilityParams
             case keepsCapabilityURL = "keepsCapabilityUrl"
         }
     }
@@ -1263,12 +1268,23 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         return country
     }
 
-    func requirements(for carrier: CarrierID, trackingNumber: String) -> [CarrierRequirement] {
+    /// What the carrier asks for with this number. `link` is the one pasted for this carrier (`TrackingInputMatch.trackingURL`):
+    /// an input it stands for is not asked, as the postcode beside a Mondial Relay link that names the shop.
+    func requirements(for carrier: CarrierID, trackingNumber: String, link: String? = nil) -> [CarrierRequirement] {
         let normalized = Self.normalize(trackingNumber)
         return (info(for: carrier).tracking.requirements ?? []).filter { requirement in
+            if link != nil, requirement.replacedByUrl != nil { return false }
             guard let pattern = requirement.whenTrackingNumber else { return true }
             return Self.matches(normalized, pattern: pattern)
         }
+    }
+
+    /// The pasted link when it stands for an input the carrier would ask for: it then goes with the parcel. Mirrors
+    /// `standInLink` in `src/lib/carriers.ts`.
+    func standInLink(for carrier: CarrierID, trackingNumber: String, link: String?) -> String? {
+        guard let link, requirements(for: carrier, trackingNumber: trackingNumber, link: link).count
+            < requirements(for: carrier, trackingNumber: trackingNumber).count else { return nil }
+        return link
     }
 
     /// The delivery address's fields for a carrier that shows this number only with them, nil for any other
@@ -1843,7 +1859,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
                 carrier: carrier,
                 confidence: .high,
                 candidates: [carrier],
-                trackingURL: selected.rule.keepsCapabilityURL == true ? cleaned : nil,
+                trackingURL: selected.rule.keepsCapabilityURL == true || holdsCapability(components, rule: selected.rule) ? cleaned : nil,
                 source: .link,
                 postcode: carrier == selected.carrier ? postcodeFromRule(components, rule: selected.rule) : nil
             )
@@ -1945,6 +1961,16 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         }
         let candidate = cleanLinkTrackingNumber(fromQuery ?? fromBareQuery ?? fromPath ?? fromFragment ?? "", carrier: carrier)
         return valid(candidate) ? candidate : nil
+    }
+
+    /// Whether a link holds what its rule keeps it for: the shop's brand, two letters or digits, on Mondial Relay's.
+    private func holdsCapability(_ url: URLComponents, rule: CarrierDefinition.LinkRule) -> Bool {
+        guard let names = rule.capabilityParams else { return false }
+        let value = url.queryItems?.first { item in
+            names.contains { $0.caseInsensitiveCompare(item.name) == .orderedSame }
+                && item.value?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
+        }?.value?.trimmingCharacters(in: .whitespacesAndNewlines)
+        return value.map { Self.matches($0, pattern: "^[A-Za-z0-9]{2}") } ?? false
     }
 
     /// The delivery postcode a link holds where its rule says, in capitals (`postcodeFromRule`), a `+` in the query read as

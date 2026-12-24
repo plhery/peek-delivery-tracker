@@ -634,7 +634,7 @@ data class ParcelAddition(
     /** The carrier the fields are for: the one suggested ([suggestedCarrier]), otherwise the one in play. */
     val inputCarrier: CarrierId get() = suggestedCarrier ?: resolvedCarrier
 
-    /** The link pasted for the carrier the fields are for, which may bring the delivery address. */
+    /** The link pasted for the carrier the fields are for, which may bring the delivery address or stand for the postcode. */
     private val addressLink: String? get() = parsed.trackingUrl?.takeIf { parsed.carrier == inputCarrier }
 
     /** What was typed of the delivery address for the carrier the fields are for. */
@@ -667,7 +667,7 @@ data class ParcelAddition(
         get() {
             suggestion?.let { return it.second }
             address?.let { return if (it.given) emptyList() else it.requirements }
-            return catalog.requirements(resolvedCarrier, parsed.trackingNumber)
+            return catalog.requirements(resolvedCarrier, parsed.trackingNumber, addressLink)
         }
 
     /** The carrier's fields, the postcode's shaped for the country beside it. */
@@ -780,7 +780,8 @@ data class ParcelAddition(
     val sentTrackingUrl: String?
         get() {
             address?.let { return it.trackingUrl }
-            return if (trackingUrlRequirement != null) parsed.trackingUrl ?: trackingUrl else null
+            return if (trackingUrlRequirement != null) parsed.trackingUrl ?: trackingUrl
+            else catalog.standInLink(resolvedCarrier, parsed.trackingNumber, addressLink)
         }
 
     /** The delivery address `save()` sends, once it is complete; a suggested carrier's once its field takes the number. */

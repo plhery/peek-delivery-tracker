@@ -17,7 +17,7 @@ Krajowe numery przesyłek Yunda Express w Chinach składają się wyłącznie z 
 | `3148291736054` | 13-cyfrowy krajowy list przewozowy Yunda Express. |
 | `437391846205819` | 15-cyfrowy krajowy list przewozowy Yunda Express (powszechny w nowszych zamówieniach e-commerce). |
 
-Czyste 13- i 15-cyfrowe numery pokrywają się z numerami innych przewoźników, więc Peek odpytuje Yunda tylko wtedy, gdy wkleisz link `web.yundaex.com/infoInquiry?...&homeWaybill=` albo samodzielnie wybierzesz Yunda Express. Zobacz poradnik o [formatach numerów śledzenia](guide:tracking-number-formats).
+Czyste 13- i 15-cyfrowe numery pokrywają się z numerami innych przewoźników, więc sprawdź, którego podał sprzedawca, wklej link `web.yundaex.com/infoInquiry?...&homeWaybill=` albo samodzielnie wybierz Yunda Express. Zobacz poradnik o [formatach numerów śledzenia](guide:tracking-number-formats).
 
 ## Co oznaczają statusy śledzenia Yunda Express
 

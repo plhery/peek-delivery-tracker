@@ -17,7 +17,7 @@ Inländische Frachtbriefnummern von Yunda Express in China bestehen ausschließl
 | `3148291736054` | 13-stellige nationale Paketnummer von Yunda Express. |
 | `437391846205819` | 15-stellige nationale Paketnummer von Yunda Express (üblich bei aktuellen E-Commerce-Bestellungen). |
 
-Reine 13- und 15-stellige Zahlen überschneiden sich mit den Nummern anderer Dienste; Peek fragt Yunda daher nur ab, wenn du einen Link `web.yundaex.com/infoInquiry?...&homeWaybill=` einfügst oder Yunda Express selbst auswählst. Siehe den Leitfaden zu [Sendungsnummern-Formaten](guide:tracking-number-formats).
+Reine 13- und 15-stellige Zahlen überschneiden sich mit den Nummern anderer Dienste: Sieh nach, welchen der Shop genannt hat, füge einen Link `web.yundaex.com/infoInquiry?...&homeWaybill=` ein oder wähle Yunda Express selbst aus. Siehe den Leitfaden zu [Sendungsnummern-Formaten](guide:tracking-number-formats).
 
 ## Bedeutung der Yunda Express Statusmeldungen
 

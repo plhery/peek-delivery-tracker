@@ -17,7 +17,7 @@ Les numéros de suivi nationaux Yunda Express en Chine sont composés uniquement
 | `3148291736054` | Numéro de bordereau national Yunda Express à 13 chiffres. |
 | `437391846205819` | Numéro de bordereau national Yunda Express à 15 chiffres (courant sur les commandes e-commerce récentes). |
 
-Les nombres purs de 13 et 15 chiffres chevauchent ceux d’autres transporteurs ; Peek n’interroge donc Yunda que lorsque tu colles un lien `web.yundaex.com/infoInquiry?...&homeWaybill=` ou que tu sélectionnes toi-même Yunda Express. Voir le guide des [formats de numéros de suivi](guide:tracking-number-formats).
+Les nombres purs de 13 et 15 chiffres chevauchent ceux d’autres transporteurs ; regarde lequel le vendeur a indiqué, colle un lien `web.yundaex.com/infoInquiry?...&homeWaybill=` ou sélectionne toi-même Yunda Express. Voir le guide des [formats de numéros de suivi](guide:tracking-number-formats).
 
 ## Signification des statuts de suivi Yunda Express
 

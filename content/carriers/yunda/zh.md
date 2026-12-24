@@ -17,7 +17,7 @@ updated: 2026-12-25
 | `3148291736054` | 13 位韵达快递国内包裹运单号。 |
 | `437391846205819` | 15 位韵达快递国内包裹运单号（常见于当前电商订单）。 |
 
-由于 13 位和 15 位纯数字单号与其他国内外承运商存在重叠，Peek 仅在你粘贴 `web.yundaex.com/infoInquiry?...&homeWaybill=` 链接或手动选择韵达快递时才会向韵达发起查询。详见[运单号格式说明](guide:tracking-number-formats)（英文）。
+由于 13 位和 15 位纯数字单号与其他国内外承运商存在重叠，请先确认卖家所用的快递公司，也可粘贴 `web.yundaex.com/infoInquiry?...&homeWaybill=` 链接或手动选择韵达快递。详见[运单号格式说明](guide:tracking-number-formats)（英文）。
 
 ## 韵达快递物流状态含义解析
 

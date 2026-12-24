@@ -17,7 +17,7 @@ As guias domésticas da Yunda Express na China são sequências exclusivamente n
 | `3148291736054` | Guia doméstica de encomenda Yunda Express de 13 dígitos. |
 | `437391846205819` | Guia doméstica de encomenda Yunda Express de 15 dígitos (comum em encomendas recentes de comércio eletrónico). |
 
-Números puros de 13 e 15 dígitos coincidem com outras transportadoras, pelo que o Peek só consulta a Yunda quando colas uma ligação `web.yundaex.com/infoInquiry?...&homeWaybill=` ou selecionas Yunda Express manualmente. Vê o guia de [formatos de números de seguimento](guide:tracking-number-formats).
+Números puros de 13 e 15 dígitos coincidem com outras transportadoras, por isso vê qual foi indicada pelo vendedor, cola uma ligação `web.yundaex.com/infoInquiry?...&homeWaybill=` ou seleciona Yunda Express manualmente. Vê o guia de [formatos de números de seguimento](guide:tracking-number-formats).
 
 ## O que significam os estados de rastreio da Yunda Express
 

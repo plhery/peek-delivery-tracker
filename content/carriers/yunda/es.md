@@ -17,7 +17,7 @@ Las guías nacionales de Yunda Express en China son secuencias numéricas puras 
 | `3148291736054` | Guía nacional de paquetería Yunda Express de 13 dígitos. |
 | `437391846205819` | Guía nacional de paquetería Yunda Express de 15 dígitos (habitual en pedidos recientes de comercio electrónico). |
 
-Los números puros de 13 y 15 dígitos coinciden con los de otros transportistas, por lo que Peek solo consulta a Yunda cuando pegas un enlace `web.yundaex.com/infoInquiry?...&homeWaybill=` o seleccionas Yunda Express manualmente. Consulta la guía de [formatos de números de seguimiento](guide:tracking-number-formats).
+Los números puros de 13 y 15 dígitos coinciden con los de otros transportistas, así que mira cuál indicó la tienda, pega un enlace `web.yundaex.com/infoInquiry?...&homeWaybill=` o selecciona Yunda Express manualmente. Consulta la guía de [formatos de números de seguimiento](guide:tracking-number-formats).
 
 ## Qué significan los estados de seguimiento de Yunda Express
 

@@ -17,7 +17,7 @@ Le lettere di vettura nazionali cinesi di Yunda Express sono sequenze puramente 
 | `3148291736054` | Lettera di vettura nazionale Yunda Express da 13 cifre. |
 | `437391846205819` | Lettera di vettura nazionale Yunda Express da 15 cifre (comune sugli ordini e-commerce recenti). |
 
-I numeri puri da 13 e 15 cifre coincidono con quelli di altri corrieri, per cui Peek interroga Yunda solo quando incolli un link `web.yundaex.com/infoInquiry?...&homeWaybill=` oppure selezioni tu stesso Yunda Express. Vedi la guida ai [formati dei codici di tracciamento](guide:tracking-number-formats).
+I numeri puri da 13 e 15 cifre coincidono con quelli di altri corrieri, quindi guarda quale ha indicato il venditore, incolla un link `web.yundaex.com/infoInquiry?...&homeWaybill=` oppure seleziona tu stesso Yunda Express. Vedi la guida ai [formati dei codici di tracciamento](guide:tracking-number-formats).
 
 ## Significato degli stati di tracciamento Yunda Express
 

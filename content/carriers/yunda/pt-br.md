@@ -17,7 +17,7 @@ Os códigos domésticos da Yunda Express na China são sequências puramente num
 | `3148291736054` | Código doméstico Yunda Express de 13 dígitos. |
 | `437391846205819` | Código doméstico Yunda Express de 15 dígitos (comum em pedidos recentes de e-commerce). |
 
-Números puros de 13 e 15 dígitos coincidem com códigos de outras transportadoras, por isso o Peek só consulta a Yunda quando você cola um link `web.yundaex.com/infoInquiry?...&homeWaybill=` ou seleciona Yunda Express manualmente. Veja [formatos de código de rastreio](guide:tracking-number-formats).
+Números puros de 13 e 15 dígitos coincidem com códigos de outras transportadoras, por isso veja qual o vendedor indicou, cole um link `web.yundaex.com/infoInquiry?...&homeWaybill=` ou selecione Yunda Express manualmente. Veja [formatos de código de rastreio](guide:tracking-number-formats).
 
 ## Significado dos status de rastreio Yunda Express
 

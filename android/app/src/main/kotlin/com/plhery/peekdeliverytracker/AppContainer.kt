@@ -182,6 +182,9 @@ class AppContainer(
      */
     pushTokens: PushTokens? = Store.pushTokens(context),
 ) {
+    /** The launch: the same for every window of the process, another once the system made the process again. */
+    val launch: UUID = UUID.randomUUID()
+
     /** `UserDefaults.standard`. */
     val defaults: UserDefaults = PreferencesDefaults.standard(context)
 

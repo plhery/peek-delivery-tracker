@@ -118,8 +118,10 @@ class MainActivity : ComponentActivity() {
                 if (shows) {
                     // Landscape on a phone gives the screens the status bar's room, as on an iPhone.
                     StatusBarAsOnIPhone(window, isInMultiWindowMode) {
-                        // A switch of servers makes the stores again: the screens start afresh with them.
-                        key(container) {
+                        // A switch of servers makes the stores again: the screens start afresh with them. By the
+                        // server, never by the container, which is another in each process: what the screens save
+                        // stands under this key, and is there again after Android ended Peek in the background.
+                        key(container.configuration.storageSuffix) {
                             CompositionLocalProvider(LocalWindowShortcuts provides shortcuts) { PeekRoot(container, inbox) }
                         }
                     }

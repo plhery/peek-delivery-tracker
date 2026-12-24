@@ -691,7 +691,7 @@ class LaunchPreviews(
 
 /** The deliveries from the app's container. */
 class ContainerDeliveries(private val container: AppContainer) : DeliveriesSource {
-    override val launch: UUID get() = LAUNCH
+    override val launch: UUID get() = container.launch
     override val scope: CoroutineScope get() = container.scope
     override val pageWork: PageWork get() = PAGE_WORK
     override val parcels get() = container.parcels.parcelsFlow
@@ -1033,10 +1033,7 @@ class ContainerDeliveries(private val container: AppContainer) : DeliveriesSourc
     override suspend fun signOut() = container.parcels.signOut()
 
     private companion object {
-        /** This process's launch: the same for every window it makes, another once the system made the process again. */
-        val LAUNCH: UUID = UUID.randomUUID()
-
-        /** What this process's pages wait for, for every window it makes, as its launch is. */
+        /** What this process's pages wait for, for every window it makes. */
         val PAGE_WORK = PageWork()
 
         /** This process's share sheets, for every window it makes, as its pages' work is. */

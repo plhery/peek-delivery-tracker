@@ -239,7 +239,13 @@ open class PeekApplication : Application(), Configuration.Provider {
         }
         BuildSettings.use(choice, PreferencesDefaults.standard(this))
         Store.followCrashReports(this)
-        old.close()
+        makeStoresAgain()
+    }
+
+    /** The stores made afresh in place of those the windows show; also as the tests end the process and start the next. */
+    @VisibleForTesting
+    internal fun makeStoresAgain() {
+        container.value?.close()
         containerState.value = null
         making = false
         makeContainer()

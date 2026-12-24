@@ -2776,7 +2776,14 @@ export const CARRIER_CAPABILITIES = {
       "upstreamName": "Evri International",
       "recognitionRank": 605
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "globaleco.app"
+        ],
+        "path": "^/track/([^/?#]+)/?$"
+      }
+    ],
     "detectionRules": [
       {
         "pattern": "^[HT][0-9A-Z]{4}C\\d{10}$",
@@ -2790,7 +2797,7 @@ export const CARRIER_CAPABILITIES = {
         "checksum": "evri"
       }
     ],
-    "trackingUrlTemplate": "https://globaleco.app/track",
+    "trackingUrlTemplate": "https://globaleco.app/track/{trackingNumber}",
     "aliases": [
       "Global Eco",
       "GlobalEco"
@@ -3901,6 +3908,11 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^420\\d{5}(?:(?!9[2-4])\\d{4})?(?!9[23]61)(?:91\\d{2}9\\d{17}|92\\d{3}9\\d{16}|93\\d{3}[0-8]\\d{16}|9[45]\\d{20})$",
+        "confidence": "high",
+        "checksum": "usps"
+      },
+      {
+        "pattern": "^420\\d{5}(?:\\d{4})?(?!9261|92419\\d{9}5)92\\d{3}9\\d{20}$",
         "confidence": "high",
         "checksum": "usps"
       },
@@ -5428,7 +5440,7 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       }
     ],
-    "trackingUrlTemplate": "https://web.mydtdc.in/",
+    "trackingUrlTemplate": "https://www.dtdc.com/track-your-shipment/?awb={trackingNumber}",
     "countries": [
       "IN"
     ],
@@ -12969,7 +12981,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://www.correoargentino.com.ar/formularios/e-commerce",
-    "helpUrl": "https://www.correoargentino.com.ar/preguntas-frecuentes"
+    "helpUrl": "https://www.correoargentino.com.ar/preguntas-frecuentes",
+    "trackingUrlTemplate": "https://www.correoargentino.com.ar/formularios/e-commerce?id={trackingNumber}"
   },
   "courier-center": {
     "displayName": "Courier Center",
@@ -27819,6 +27832,13 @@ export const CARRIER_CAPABILITIES = {
         "params": [
           "trackCollo-input-of"
         ]
+      },
+      {
+        "domains": [
+          "eurodis.com"
+        ],
+        "pathPattern": "^/(?:[a-z]{2}/)?track-trace/?$",
+        "query": "^((?=[A-Z]*\\d)[A-Z\\d]{24})$"
       }
     ],
     "detectionRules": [
@@ -27829,7 +27849,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://eurodis.com/track-trace",
-    "helpUrl": "https://eurodis.com/"
+    "helpUrl": "https://eurodis.com/",
+    "trackingUrlTemplate": "https://eurodis.com/track-trace?{trackingNumber}"
   },
   "fedex-pl": {
     "displayName": "FedEx Poland",
@@ -40287,7 +40308,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Top Logistics Australia",
     "aliases": [
       "Top Logistics Australia Pty Ltd",
-      "Top Logistics Australia (TLA)"
+      "Top Logistics Australia (TLA)",
+      "Top Logistics"
     ],
     "countries": [
       "AU"

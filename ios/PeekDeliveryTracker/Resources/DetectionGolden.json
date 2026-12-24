@@ -61565,12 +61565,9 @@
   },
   {
     "input": "4209408592748927005645000005530306",
-    "carrier": "unknown",
-    "confidence": "low",
+    "carrier": "usps",
+    "confidence": "high",
     "candidates": [
-      "usps"
-    ],
-    "preferred": [
       "usps"
     ]
   },
@@ -61584,12 +61581,9 @@
   },
   {
     "input": "4209811592748927005645000004650272",
-    "carrier": "unknown",
-    "confidence": "low",
+    "carrier": "usps",
+    "confidence": "high",
     "candidates": [
-      "usps"
-    ],
-    "preferred": [
       "usps"
     ]
   },

@@ -109,3 +109,53 @@ describe('a delivery told before', () => {
     expect(await told([leg, { ...home, stored: again.stored }, again], 'again')).toEqual(['again: It’s arrived']);
   });
 });
+
+describe('a step another row of its scan came before', () => {
+  /** The parcel's rows as `relayScans` and `providerCopyScans` read them. */
+  const row = ({ id, stage, at, stored, source }: Scan, extra = {}) => ({ id, stage, occurred_at: at, created_at: stored, provider_event_id: `${source}:${id}`, ...extra });
+  // JS Express, a forwarder, handed the parcel over to SpeedX and tells its scans too.
+  const handedOver = (...rows: object[]) => vi.mocked(SupabaseServiceClient.prototype.relayScans).mockResolvedValue([{
+    id: 'pkg', carrier: 'js-express', carrier_data: { original_carrier: 'js-express', active_tracking_carrier: 'speedx' }, tracking_events: rows,
+  }]);
+
+  it.each([
+    ['out_for_delivery', 'Out for delivery'], ['ready_for_pickup', 'Ready for pickup'], ['delivered', 'It’s arrived'],
+  ])('is news when that row told less than %s', async (stage, title) => {
+    const copy = scan('copy', 'in_transit', '5T10:00', '5T10:05', 'js-express');
+    const step = scan('step', stage, '5T10:00', '5T10:35', 'speedx');
+    handedOver(row(copy), row(step));
+    expect(await told([leg, copy], 'copy')).toEqual(['copy: On its way']);
+    expect(await told([leg, copy, step], 'step')).toEqual([`step: ${title}`]);
+    // Told in its own stage before, it is a repeat.
+    handedOver(row({ ...copy, stage }), row(step));
+    expect(await told([leg, { ...copy, stage }, step], 'step')).toEqual([]);
+  });
+
+  it('is news beside a forwarder\'s notice that only keeps the stage of the problem before it', async () => {
+    const missed = scan('missed', 'failed_attempt', '4T18:00', '4T18:30', 'speedx');
+    const step = scan('step', 'out_for_delivery', '5T10:00', '5T10:05', 'speedx');
+    const notice = scan('notice', 'failed_attempt', '5T10:00', '5T10:05', 'js-express');
+    handedOver(row(missed), row(step), row(notice, { stage_source: 'none' }));
+    expect(await told([missed, step, notice], 'step', 'notice')).toEqual(['step: Out for delivery']);
+    // A failed attempt the forwarder alone tells heads the page, and is the news.
+    handedOver(row(missed), row(step), row(notice, { stage_source: 'code' }));
+    expect(await told([missed, step, notice], 'step', 'notice')).toEqual(['notice: Delivery missed']);
+  });
+
+  it('is news though a provider\'s copy the page leaves out is stamped hours after it', async () => {
+    // USPS answers with its round and 17TRACK with a copy of it stamped over two hours later, in one check.
+    const words = { description: 'Out for Delivery', location: 'DALLAS, TX' };
+    const left = { ...leg, source: 'usps' };
+    const round = { ...scan('round', 'out_for_delivery', '5T08:00', '5T12:30', 'usps'), at: '2026-11-05T08:00:12Z' };
+    const copy = { ...scan('copy', 'out_for_delivery', '5T10:17', '5T12:30', 'unknown'), at: '2026-11-05T10:17:40Z' };
+    const usps = (...rows: object[]) => vi.mocked(SupabaseServiceClient.prototype.providerCopyScans).mockResolvedValue([{
+      id: 'pkg', carrier_data: { routing: { confirmed_carrier: 'usps' }, direct_history: { from: left.at, to: round.at, held: [] } }, tracking_events: rows,
+    }]);
+    usps(row(left), row(round, words), row(copy, { ...words, universal_provider: '17track' }));
+    expect(await told([left, round, copy], 'round', 'copy')).toEqual(['round: Out for delivery']);
+    // The carrier's next scan of that hour, which the page lists, makes the round older news.
+    const next = { ...copy, id: 'next', source: 'usps' };
+    usps(row(left), row(round, words), row(next, words));
+    expect(await told([left, round, next], 'round')).toEqual([]);
+  });
+});

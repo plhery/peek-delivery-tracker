@@ -1674,7 +1674,9 @@ A parcel often changes carrier at the border. The origin history is always kept.
   A parcel's card
   reads the other row as its status, whichever is newer. Of a pair, the row
   stored second announces no push or link alert, nor the copy of a pair stored together, unless
-  the copy alone tells a problem: then the other row is the one left out. A scan with several rows
+  the copy alone tells a problem: then the other row is the one left out. The row on top that is
+  stored second announces all the same when it is a step further on than the other told (SpeedX's
+  delivery round after JS Express told that second as in transit). A scan with several rows
   under it announces once, by the row stored first, or, of rows stored together, by one that is no
   provider's copy left out as above, unless an earlier check stored the carrier's scan that copy
   repeats, and so announced it. The delivered email quotes the row

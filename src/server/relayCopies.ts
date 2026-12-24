@@ -86,6 +86,7 @@
 import { DateTime } from 'luxon';
 import { CARRIER_DEFINITIONS, type CarrierId } from 'universal-parcel-scraper';
 import { trackingPlace } from 'universal-parcel-scraper/app';
+import { stepRank } from '../lib/stages';
 import { clockDay, clockedThatDay, placesApart, placesConflict, placeWithin, placeWords, sameMinuteScan, scanDay } from './eventIdentity';
 import { scanLanguage } from './scanLanguage';
 import { scanSource } from './scanRepeats';
@@ -543,6 +544,9 @@ export function languageTwins(events: readonly JsonObject[], paired: ReadonlySet
  * The rows of relay pairs that reached the parcel after another row of their
  * scan: their news was the parcel's already. Of a scan and the copies under it,
  * the row stored first is the news, the scan when a check stored it with a copy.
+ * The scan is news again when it is a step further on than that row told
+ * (`stepRank`): the earlier carrier's "in transit" at the second of the new
+ * carrier's "out for delivery", which reaches the parcel a check later.
  * A copy that alone tells a problem is news whenever it came: its scan and the
  * scan's other copies are the repeats. Of rows one check stored, one in `hidden`, a universal
  * provider's copy its timeline leaves out, with the ids of the carrier's scans it repeats
@@ -562,7 +566,8 @@ export function relayRepeats(row: JsonObject, hidden: ReadonlyMap<string, Readon
     const problems = copies.filter((copy) => copyTellsProblem(events.get(copy)!, events.get(scan)!));
     const first = copies.reduce((news, copy) => stored(copy) < stored(news)
       || stored(copy) === stored(news) && silent(news) && !hidden.has(copy) ? copy : news, scan);
-    const news = new Set(problems.length ? problems : [first]);
+    const further = stepRank(events.get(scan)!.stage) > stepRank(events.get(first)!.stage);
+    const news = new Set(problems.length ? problems : further ? [first, scan] : [first]);
     for (const id of [scan, ...copies]) if (!news.has(id)) repeats.add(id);
   }
   return repeats;

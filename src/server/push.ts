@@ -1270,12 +1270,13 @@ async function scanNews(client: SupabaseServiceClient, batches: readonly JsonObj
     return new Set([...always, ...told, ...twinRepeats(scans, waiting), ...storedLate(scans, notices),
       ...repeatedScans(scans.map((scan) => ({ ...scan, at: Date.parse(scan.occurredAt), location: scan.location?.trim() ?? '' })), waiting)]);
   };
-  return { known, recent, aside: new Set([...notices.keys(), ...outdated]), stepsOf: pageSteps(scansOf, now), returnStep: scanReturns(recent, scansOf), wayBackOf: wayBackWords(recent, scansOf) };
+  return { known, recent, aside: new Set([...notices.keys(), ...copies.keys()]), stepsOf: pageSteps(scansOf, now), returnStep: scanReturns(recent, scansOf), wayBackOf: wayBackWords(recent, scansOf) };
 }
 
 /**
- * Each parcel's newest scan, notices (`noticesIn`, `earlyNotices`) and a forwarder's outdated timetable
- * (`outdatedTimetable`) aside: the news of the scan before such a row is not older than it. Read from the parcel's
+ * Each parcel's newest scan, notices (`noticesIn`, `earlyNotices`) and the rows its page leaves out aside, a provider's
+ * copy of a carrier's scan (`providerCopyScans`), which may be stamped hours after it, or a forwarder's outdated
+ * timetable (`outdatedTimetable`): the news of the scan before such a row is not older than it. Read from the parcel's
  * recent scans when it has one, as `latestScanTimes` reads the stored ones otherwise.
  */
 function newestNews(latest: ReadonlyMap<string, string>, recent: RecentScans, aside: ReadonlySet<string>, now: number): Map<string, string> {

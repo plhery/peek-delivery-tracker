@@ -22,7 +22,7 @@ Nie możesz znaleźć numeru? Zobacz [gdzie znaleźć numer śledzenia](guide:fi
 
 ## Statusy śledzenia CDEK po polsku
 
-Każdy krok CDEK ma kod (według którego działa Peek) oraz rosyjski opis wyświetlany w oryginale. CDEK grupuje skany pod szerszymi etapami takimi jak `В пути`: Peek pokazuje szeroki etap tylko wtedy, gdy brakuje pod nim szczegółowych skanów. W przybliżonej kolejności:
+Każdy krok CDEK ma kod (według którego działa Peek) oraz rosyjski opis. CDEK grupuje skany pod szerszymi etapami takimi jak `В пути`: Peek pokazuje szeroki etap tylko wtedy, gdy brakuje pod nim szczegółowych skanów. W przybliżonej kolejności:
 
 | Komunikat CDEK | Co to oznacza dla ciebie | Status w Peek |
 | --- | --- | --- |
@@ -89,7 +89,7 @@ Przy zakupie ze sklepu zacznij od kontaktu ze sprzedawcą.
 
 W już dodanej paczce użyj „Zmień przewoźnika”. Paczka bez przewoźnika pokazuje „Brak historii śledzenia”, a przypisana do CDEK — „Oczekiwanie na przewoźnika CDEK”, dopóki CDEK nie zna numeru; jeśli po dwóch dniach nadal go nie zna, Peek o tym informuje i dodaje, że przesyłka z zagranicy może pojawić się dopiero po kilku dniach.
 
-**Co pokazuje Peek.** Peek odczytuje publiczne śledzenie CDEK po samym numerze, bez konta i potwierdzenia telefonicznego: status, rosyjskie wpisy, miasto i dokładne godziny (UTC przeliczone na twoją strefę czasową, z podpisem „Godziny w twojej strefie czasowej:” pod historią). Anonimowa odpowiedź ukrywa kod odbioru dostępny po zalogowaniu. Peek pokazuje adres punktu odbioru i ostatni dzień przechowywania, gdy paczka tam czeka, a w drodze przewidywany przez CDEK dzień doręczenia; pomija adres nadawcy, telefon i godziny punktu, płatności, wagę i wymiary. Link „Otwórz stronę przewoźnika CDEK” otwiera zamówienie na my.cdek.ru.
+**Co pokazuje Peek.** Peek odczytuje publiczne śledzenie CDEK po samym numerze, bez konta i potwierdzenia telefonicznego: status, każdy etap, miasto i dokładne godziny (UTC przeliczone na twoją strefę czasową, z podpisem „Godziny w twojej strefie czasowej:” pod historią). Anonimowa odpowiedź ukrywa kod odbioru dostępny po zalogowaniu. Peek pokazuje adres punktu odbioru i ostatni dzień przechowywania, gdy paczka tam czeka, a w drodze przewidywany przez CDEK dzień doręczenia; pomija adres nadawcy, telefon i godziny punktu, płatności, wagę i wymiary. Link „Otwórz stronę przewoźnika CDEK” otwiera zamówienie na my.cdek.ru.
 
 **Drugi numer tego samego zamówienia.** Jeśli śledzisz numer powiązany w CDEK (np. zagraniczny kod pocztowy), CDEK zwraca własny numer zamówienia, pokazany jako „CDEK śledzi przesyłkę pod numerem”.
 
@@ -117,7 +117,7 @@ Paczka dotarła do punktu odbioru lub automatu i czeka na odbiór — Peek wyśw
 
 ### Czy mogę śledzić paczkę CDEK po polsku?
 
-Tak. Peek pokazuje główny status po polsku (np. „W transporcie”), a poszczególne etapy w oryginalnym rosyjskim brzmieniu CDEK, przetłumaczonym w powyższej tabeli.
+Tak. Peek pokazuje główny status po polsku (np. „W transporcie”); rosyjskie opisy etapów tłumaczy powyższa tabela.
 
 ### Dlaczego Peek prosi mnie o wybór przewoźnika dla numeru CDEK?
 

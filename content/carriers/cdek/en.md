@@ -23,7 +23,7 @@ Can't find yours? See [how to find your tracking number](guide:find-tracking-num
 
 ## CDEK tracking statuses in English
 
-Each CDEK step has a code, which Peek goes by, and Russian words, which Peek shows as CDEK wrote them. CDEK groups its scans under a few big steps, such as `В пути`: Peek shows a big step only when it has no scans. Roughly in order:
+Each CDEK step has a code, which Peek goes by, and Russian words. CDEK groups its scans under a few big steps, such as `В пути`: Peek shows a big step only when it has no scans. Roughly in order:
 
 | CDEK says | What it means for you | Peek shows |
 | --- | --- | --- |
@@ -119,7 +119,7 @@ Peek links 11 digits starting with `10` (such as `10482917365`, invented) and `A
 
 ### Can I track a CDEK parcel in English without logging in?
 
-Yes. Paste your order number in Peek above: Peek checks CDEK without an account or phone confirmation, shows the stage in English ("In transit", "Out for delivery", "Ready for pickup") and displays CDEK's Russian scan lines, translated in the table above.
+Yes. Paste your order number in Peek above: Peek checks CDEK without an account or phone confirmation, shows the stage in English ("In transit", "Out for delivery", "Ready for pickup") and lists each step; the table above translates CDEK's Russian ones.
 
 ### Why does Peek ask me to choose a carrier for an 11-digit CDEK number?
 

@@ -22,7 +22,7 @@ Não encontra o seu? Veja [como encontrar seu código de rastreamento](guide:fin
 
 ## Status de rastreamento da CDEK em português
 
-Cada etapa da CDEK tem um código interno, pelo qual o Peek se orienta, e um texto em russo, que o Peek exibe como a CDEK escreveu. A CDEK agrupa suas leituras sob algumas grandes etapas, como `В пути`: o Peek só exibe uma grande etapa quando ela não tem leituras detalhadas. Aproximadamente em ordem:
+Cada etapa da CDEK tem um código interno, pelo qual o Peek se orienta, e um texto em russo. A CDEK agrupa suas leituras sob algumas grandes etapas, como `В пути`: o Peek só exibe uma grande etapa quando ela não tem leituras detalhadas. Aproximadamente em ordem:
 
 | A CDEK diz | O que significa para você | O Peek mostra |
 | --- | --- | --- |
@@ -117,7 +117,7 @@ Sua encomenda chegou ao ponto de retirada ou ao armário inteligente e já pode 
 
 ### Posso acompanhar uma encomenda CDEK em português?
 
-Sim. O Peek exibe o status da encomenda em português, como "Em trânsito", e o histórico nas palavras em russo da CDEK, explicadas na tabela acima.
+Sim. O Peek exibe o status da encomenda em português, como "Em trânsito"; a tabela acima explica as etapas em russo.
 
 ### Por que o Peek pede para escolher a transportadora no meu código CDEK?
 

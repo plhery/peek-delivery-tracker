@@ -22,7 +22,7 @@ Não encontras o teu? Vê [onde encontrar um número de seguimento](guide:find-t
 
 ## Estados de seguimento CDEK em português
 
-Cada passo da CDEK tem um código (pelo qual o Peek define o estado) e texto em russo, que o Peek mostra exatamente como foi escrito. A CDEK agrupa registos sob etapas gerais como `В пути`: o Peek mostra a etapa geral apenas quando não há registos detalhados. Por ordem aproximada:
+Cada passo da CDEK tem um código (pelo qual o Peek define o estado) e texto em russo. A CDEK agrupa registos sob etapas gerais como `В пути`: o Peek mostra a etapa geral apenas quando não há registos detalhados. Por ordem aproximada:
 
 | Texto CDEK | O que significa para ti | O que o Peek mostra |
 | --- | --- | --- |
@@ -89,7 +89,7 @@ O [Peek](/) segue mais de 5500 transportadoras, mas não consegue confirmar a CD
 
 Numa encomenda já adicionada usa «Alterar transportadora». Sem transportadora mostra «Ainda sem histórico de seguimento»; sob CDEK mostra «À espera de CDEK» até a CDEK conhecer o número e, se ao fim de dois dias a CDEK ainda não o conhecer, o Peek indica-o e acrescenta que uma encomenda do estrangeiro pode demorar dias a aparecer.
 
-**O que o Peek mostra.** O Peek lê o seguimento público da CDEK só com o número, sem conta nem confirmação por telefone: estado, cada passo em russo, cidade e horas exatas (em UTC convertidas para o teu fuso horário, com «Horas no teu fuso horário:» no fim do histórico). As respostas anónimas ocultam o código de levantamento reservado a contas autenticadas. O Peek mostra a morada do ponto de recolha e o último dia de armazenamento enquanto a encomenda lá espera, e o dia de entrega previsto pela CDEK enquanto segue viagem; omite a morada do remetente, o telefone e o horário do ponto, pagamentos, peso e dimensões. «Abrir o site de CDEK» abre o pedido em my.cdek.ru.
+**O que o Peek mostra.** O Peek lê o seguimento público da CDEK só com o número, sem conta nem confirmação por telefone: estado, cada passo, cidade e horas exatas (em UTC convertidas para o teu fuso horário, com «Horas no teu fuso horário:» no fim do histórico). As respostas anónimas ocultam o código de levantamento reservado a contas autenticadas. O Peek mostra a morada do ponto de recolha e o último dia de armazenamento enquanto a encomenda lá espera, e o dia de entrega previsto pela CDEK enquanto segue viagem; omite a morada do remetente, o telefone e o horário do ponto, pagamentos, peso e dimensões. «Abrir o site de CDEK» abre o pedido em my.cdek.ru.
 
 **Outro número para o mesmo pedido.** Se seguires um código associado pela CDEK (como um número postal estrangeiro), a CDEK devolve o seu próprio número de pedido, mostrado como «CDEK segue a encomenda com o número».
 
@@ -117,7 +117,7 @@ A encomenda chegou ao ponto de recolha ou cacifo e já pode ser levantada: o Pee
 
 ### Posso seguir uma encomenda CDEK em português?
 
-Sim. O Peek mostra o estado geral em português (por exemplo «Em trânsito») e mantém cada etapa no texto russo original da CDEK, explicado na tabela acima.
+Sim. O Peek mostra o estado geral em português (por exemplo «Em trânsito»); a tabela acima explica as etapas em russo.
 
 ### Porque é que o Peek pede para escolher transportadora para o meu número CDEK?
 

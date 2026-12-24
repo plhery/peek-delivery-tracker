@@ -22,7 +22,7 @@ Nummer nicht gefunden? Siehe [Sendungsnummer finden](guide:find-tracking-number)
 
 ## CDEK Tracking-Status auf Deutsch erklärt
 
-Jeder CDEK-Schritt trägt einen Code (nach dem Peek die Stufe setzt) und russischen Text, den Peek unverändert anzeigt. CDEK fasst Scans unter großen Schritten wie `В пути` zusammen; Peek zeigt einen großen Schritt nur, wenn er keine Einzelscans enthält. Ungefähr in Reihenfolge:
+Jeder CDEK-Schritt trägt einen Code (nach dem Peek die Stufe setzt) und russischen Text. CDEK fasst Scans unter großen Schritten wie `В пути` zusammen; Peek zeigt einen großen Schritt nur, wenn er keine Einzelscans enthält. Ungefähr in Reihenfolge:
 
 | CDEK-Meldung | Was sie für dich bedeutet | Anzeige in Peek |
 | --- | --- | --- |
@@ -89,7 +89,7 @@ Bei einer Online-Bestellung wende dich zuerst an den Händler.
 
 Bei einem bereits angelegten Paket nutze „Paketdienst ändern“. Ein Paket ohne Paketdienst zeigt „Noch kein Sendungsverlauf“; unter CDEK zeigt es „Warten auf CDEK“, bis CDEK die Nummer kennt. Kennt CDEK sie nach zwei Tagen noch immer nicht, weist Peek darauf hin und ergänzt, dass es bei einem Paket aus dem Ausland Tage dauern kann, bis es auftaucht.
 
-**Was Peek zeigt.** Peek liest CDEKs öffentliches Tracking allein über die Nummer — ohne Konto und Telefonbestätigung. Du siehst Status, jeden Schritt im russischen Wortlaut, die Stadt und genaue Zeiten (UTC in deine Zeitzone umgerechnet, mit „Uhrzeiten in deiner Zeitzone:“ am Ende des Verlaufs). Anonyme Antworten enthalten keinen Abholcode für eingeloggte Empfänger. Peek zeigt die Adresse der Abholstelle und den letzten Abholtag, solange das Paket dort wartet, und unterwegs den voraussichtlichen Liefertag von CDEK; Absenderadresse, Telefon und Öffnungszeiten der Abholstelle, Zahlungen, Gewicht und Maße lässt es weg. Über „Website von CDEK öffnen“ gelangst du zur Bestellseite auf my.cdek.ru.
+**Was Peek zeigt.** Peek liest CDEKs öffentliches Tracking allein über die Nummer — ohne Konto und Telefonbestätigung. Du siehst Status, jeden Schritt, die Stadt und genaue Zeiten (UTC in deine Zeitzone umgerechnet, mit „Uhrzeiten in deiner Zeitzone:“ am Ende des Verlaufs). Anonyme Antworten enthalten keinen Abholcode für eingeloggte Empfänger. Peek zeigt die Adresse der Abholstelle und den letzten Abholtag, solange das Paket dort wartet, und unterwegs den voraussichtlichen Liefertag von CDEK; Absenderadresse, Telefon und Öffnungszeiten der Abholstelle, Zahlungen, Gewicht und Maße lässt es weg. Über „Website von CDEK öffnen“ gelangst du zur Bestellseite auf my.cdek.ru.
 
 **Zweite Nummer für denselben Auftrag.** Verfolgst du eine mit dem Auftrag verknüpfte Nummer (etwa eine Auslandspostnummer), liefert CDEK seine eigene Bestellnummer zurück, die Peek unter „CDEK führt die Sendung unter“ anzeigt.
 
@@ -117,7 +117,7 @@ Dein Paket ist am Abholpunkt oder in der Paketstation eingetroffen und abholbere
 
 ### Kann ich ein CDEK-Paket auf Deutsch verfolgen?
 
-Ja. Peek zeigt die Statusstufe auf Deutsch (z. B. „Unterwegs“) und die einzelnen Schritte im russischen Original, die oben in der Tabelle übersetzt sind.
+Ja. Peek zeigt die Statusstufe auf Deutsch (z. B. „Unterwegs“); die russischen Schritte sind oben in der Tabelle übersetzt.
 
 ### Warum soll ich bei meiner CDEK-Nummer einen Paketdienst auswählen?
 

@@ -3,7 +3,7 @@ title: SPX Express Brazil tracking: Shopee orders and statuses
 description: Track an SPX Express (Shopee Xpress) parcel in Brazil: BR numbers, Portuguese status meanings, 3 delivery attempts, Agência Shopee pickup and Shopee refunds.
 slug: spx-express-brazil-tracking
 published: 2026-10-26
-updated: 2026-12-17
+updated: 2026-12-25
 ---
 
 *Leia em português:* [rastreio da SPX Express, status, prazos e reembolso](https://peektracker.com/pt-br/carriers/rastreio-spx-express). SPX Express (Shopee Xpress) is Shopee's own logistics network in Brazil, delivering Entrega Padrão orders to your door (up to 3 attempts) or to an Agência Shopee pickup point (held for 7 working days). Track your `BR` tracking number in the Shopee app ("Eu" > "Minhas Compras" > "Status de Envio"), on spx.com.br, or by pasting it in the box above.
@@ -99,7 +99,7 @@ As read on help.shopee.com.br on 17 December 2026, Shopee says you can't contact
 
 [Peek](/) names SPX Express Brazil straight away for a `BR` number with 12 digits and a final digit or letter (with or without its `SPXLM` and 8-digit label tail). If you paste only the `SPXLM` and 8-digit tail, Peek names SPX but can't look it up there: use the `BR` number printed before it. A tracking link from spx.com.br carrying the number names SPX too, even when a text message prints it without `https://`. Peek's SPX lookup takes only `BR` numbers, not Shopee order IDs.
 
-Peek reads the same tracking spx.com.br does and shows the status, SPX's own lines (in Portuguese, a few in English), the place SPX gives for scans at its centres, hubs and ports, and the delivery time. It also shows some lines SPX's page hides, such as `Seu pedido chegou ao último centro logístico` (it reached the last logistics centre) or a failed pickup at the seller's ("Label created"). When a failed pickup comes after `Pedido postado …`, it was at the drop-off point and the parcel stays "Received by carrier".
+Peek reads the same tracking spx.com.br does and shows the status, SPX's lines, the place SPX gives for scans at its centres, hubs and ports, and the delivery time. It also shows some lines SPX's page hides, such as `Seu pedido chegou ao último centro logístico` (it reached the last logistics centre) or a failed pickup at the seller's ("Label created"). When a failed pickup comes after `Pedido postado …`, it was at the drop-off point and the parcel stays "Received by carrier".
 
 SPX gives no expected delivery date, weight, pickup point or delivering partner. If you're signed in to a Peek account, Peek can show the recipient's name under "Recipient" when SPX provides it; on a shared link, neither the recipient's name nor the name of whoever took the parcel is shown. The order, its keyword, the Agência PIN and refunds stay in the Shopee app.
 

@@ -54,6 +54,25 @@ it('points a delivered parcel filed under no carrier to the carrier a provider n
   expect(rerouteCarrier(finished('delivered', {}, { carrier: 'dhl' }))).toBeNull();
 });
 
+it('points no parcel to a carrier its provider\'s names read as at the last check too, when that check asks another', () => {
+  // The names read as UPS. The provider's scans settled its answer on TransMission, which wants a postcode, and a check
+  // asks that one: queued for UPS, it would leave UPS unasked and the next release would queue it again.
+  for (const current_stage of ['delivered', 'in_transit']) {
+    const settled = (values: JsonObject) => rerouteCarrier(parcel({ tracking_number: UNCLAIMED, current_stage },
+      { reported_carriers: ['UPS'], routing: { discovered_carrier: 'transmission', ...values } }));
+    expect(settled({ named: 'ups' }), current_stage).not.toBe('ups');
+    // A release that reads the names otherwise, and a parcel whose last check noted nothing, get their check.
+    expect(settled({ named: null }), current_stage).toBe('ups');
+    expect(settled({}), current_stage).toBe('ups');
+  }
+  // The carrier the answer settled on is asked once it has an adapter that needs nothing more, whatever the names read as.
+  expect(rerouteCarrier(parcel({ tracking_number: UNCLAIMED, current_stage: 'delivered' },
+    { reported_carriers: ['TransMission'], routing: { discovered_carrier: 'ups', named: 'transmission' } }))).toBe('ups');
+  // One that refused the number, which the parcel no longer holds as its hint, is still looked at (rerouteAskable).
+  expect(rerouteCarrier(parcel({ tracking_number: UNCLAIMED }, { reported_carriers: ['UPS'], routing: { named: 'ups',
+    failures: { ups: { kind: 'invalid_input', user_error: 'carrier:invalid_input' } } } }))).toBe('ups');
+});
+
 it('asks a delivered parcel\'s carrier again after its service failed only within a week of the newest scan', () => {
   const now = Date.parse('2026-09-10T12:00:00Z');
   const finished = (lastEventAt: string, failures: JsonObject = {}) => parcel({ tracking_number: UNCLAIMED, current_stage: 'delivered' },

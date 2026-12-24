@@ -4731,6 +4731,14 @@ describe('persistent tracking routing', () => {
     expect(filed.result.routing).not.toHaveProperty('detected');
   });
 
+  it('notes the carrier a provider\'s saved names read as, for a release that reads them otherwise', async () => {
+    const named = async (reported_carriers?: string[]) => (await setup().router.fetch(parcel({ tracking_number: '1234567891',
+      carrier_data: { ...(reported_carriers ? { reported_carriers } : {}), routing: state({ named: 'yamato' }) } }), true)).result.routing;
+    expect(await named(['DHL Express'])).toMatchObject({ named: 'dhl-express' });
+    expect(await named(['Example Transport'])).toMatchObject({ named: null });
+    expect(await named()).not.toHaveProperty('named');
+  });
+
   it('confirms the filed carrier from its local-clock answer, so a provider naming it does not ask it again', async () => {
     fixedPlan('Ship24', '17TRACK');
     const { router, direct, universal } = setup();

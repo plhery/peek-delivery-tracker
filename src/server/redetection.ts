@@ -119,10 +119,13 @@ function rerouteLead(parcel: JsonObject, rules: string, now: number, refused: Re
       : !lacksInput(carrier) && (unfiled ? carrier !== routing.confirmed_carrier && !waiting(carrier) : !asked(carrier) && !failureWaits(carrier)));
   const lead = (carrier: string, rank: 0 | 1 | 2 = asked(carrier) ? 2 : 1): RerouteLead =>
     ({ carrier, rank: refusedBefore(carrier) ? 0 : rank });
-  // The names a provider gave, read with today's aliases and number rules.
+  // The names a provider gave, read with today's aliases and number rules. Names that read as they did at the last
+  // check (`routing.named`) bring nothing new: that check asked the carrier the provider's answer settled on, which its
+  // scans can make another one, and so would the next. A name the check never asks would queue one at every release.
   const names = Array.isArray(data.reported_carriers)
     ? data.reported_carriers.filter((name): name is string => typeof name === 'string') : [];
-  const named = names.length ? universalCarrierHints(names, number).discovered_carrier : undefined;
+  const read = names.length ? universalCarrierHints(names, number).discovered_carrier : undefined;
+  const named = names.length && routing.named === (read ?? null) ? routing.discovered_carrier ?? read : read;
   // A delivered or returned parcel has no next check to ask the carrier its provider names.
   // A release checks it for such a carrier with an adapter of its own that it never asked,
   // such as one the release added, whose answer files the parcel there. One whose service

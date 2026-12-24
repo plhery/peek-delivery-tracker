@@ -1347,7 +1347,9 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   carrier the new catalog's detection names with high confidence when the one that last routed it
   named none or another (`routing.detected`), asked before or not. A carrier only universal
   providers track counts as asked once the detection its last check noted named it: that check
-  asked the providers about it. Asking again a
+  asked the providers about it. A provider's names that read as they did at the last check
+  (`routing.named`) queue nothing for the carrier they read as: a check asks the carrier the
+  provider's answer settled on, which its scans can make another one. Asking again a
   carrier it already asked is otherwise left to its schedule, and for a lookup that left the schedule,
   to opening its link: after a release it rarely finds more. A delivered or returned parcel
   filed under no carrier has no next check, so it is read again too, and queued only for a

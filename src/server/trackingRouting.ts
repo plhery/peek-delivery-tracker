@@ -287,6 +287,12 @@ export interface RoutingState extends JsonObject {
    */
   detected?: string | null;
   /**
+   * The carrier the provider's names saved with the parcel (`reported_carriers`) read as under those rules, null for
+   * none; unset without names. A check asks the carrier its provider's answer settled on (`discovered_carrier`), which
+   * the scans can make another one: only a release whose rules read the names otherwise asks that carrier (redetection.ts).
+   */
+  named?: string | null;
+  /**
    * The carriers a release asked about the number of a parcel filed under no carrier, past the month recognition asks
    * in, once each (`lateCarriers` in redetection.ts).
    */
@@ -1239,6 +1245,10 @@ export class TrackingRouter {
       delete state.detected;
     }
     const metadata = isRecord(parcel.carrier_data) ? parcel.carrier_data : {};
+    const savedNames = Array.isArray(metadata.reported_carriers)
+      ? metadata.reported_carriers.filter((name): name is string => typeof name === 'string') : [];
+    if (savedNames.length) state.named = universalCarrierHints(savedNames, number).discovered_carrier ?? null;
+    else delete state.named;
     // The parcel filed by hand under a carrier whose adapter refuses its number, while another carrier answered for this
     // very number: that carrier is asked at every check its interval allows, and the parcel stays where the reader filed it.
     const servedBy = declared !== 'unknown' && !metadata.original_carrier && typeof state.confirmed_carrier === 'string'

@@ -1163,6 +1163,15 @@ export const CARRIER_CAPABILITIES = {
           "tracknumbers",
           "trackingnumber"
         ]
+      },
+      {
+        "domains": [
+          "fedex.com"
+        ],
+        "pathPattern": "^/(?:apps/)?fedextrack/?$",
+        "params": [
+          "t"
+        ]
       }
     ],
     "detectionRules": [
@@ -1364,6 +1373,12 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "domains": [
+          "my.dpd.fr"
+        ],
+        "path": "^/(\\d{14})/?$"
+      },
+      {
+        "domains": [
           "dpdgroup.com",
           "dpd.com"
         ],
@@ -1423,6 +1438,7 @@ export const CARRIER_CAPABILITIES = {
           "whenTrackingNumber": "^[0-9]{8}$",
           "validator": "internationalPostcode",
           "readsCountry": true,
+          "replacedByUrl": "mondialRelayShopUrl",
           "label": "Delivery postcode",
           "type": "text",
           "help": "8-digit Mondial Relay shipment numbers require the recipient postcode; longer numbers and label barcodes do not.",
@@ -1449,7 +1465,14 @@ export const CARRIER_CAPABILITIES = {
           "numeroExpedition",
           "numero",
           "trackingNumber",
-          "exp"
+          "exp",
+          "nexp"
+        ],
+        "capabilityParams": [
+          "codeMarque",
+          "m",
+          "ens",
+          "cmrq"
         ],
         "postcodeParams": [
           "codePostal"
@@ -1641,7 +1664,8 @@ export const CARRIER_CAPABILITIES = {
         "params": [
           "listeNumerosLT",
           "listeNumeros",
-          "numeroLT"
+          "numeroLT",
+          "numLt"
         ]
       }
     ],
@@ -2318,7 +2342,7 @@ export const CARRIER_CAPABILITIES = {
           "trackingNumber",
           "sendungsId"
         ],
-        "fragment": "^([A-Z0-9]{8,20})(?:$|[?&])"
+        "fragment": "^([A-Z0-9]{8,20})(?:$|[?&/])"
       }
     ],
     "detectionRules": [
@@ -2779,9 +2803,10 @@ export const CARRIER_CAPABILITIES = {
         "domains": [
           "inpost.pl"
         ],
-        "pathPattern": "^/(?:en/find-parcel|sledzenie-przesylek)/?$",
+        "pathPattern": "^/(?:en/find-parcel|sledzenie-przesylek|kontakt)/?$",
         "params": [
-          "number"
+          "number",
+          "parcelNumber"
         ]
       },
       {
@@ -2791,9 +2816,10 @@ export const CARRIER_CAPABILITIES = {
         ],
         "params": [
           "parcel_code",
-          "parcel_id"
+          "parcel_id",
+          "trackingNumber"
         ],
-        "path": "^/track(?:ing)?/([A-Za-z0-9]{10,30})/?$"
+        "path": "^/(?:track(?:ing)?|inpost-pm-web)/([A-Za-z0-9]{10,30})/?$"
       }
     ],
     "detectionRules": [
@@ -3920,7 +3946,7 @@ export const CARRIER_CAPABILITIES = {
           "searchFor"
         ],
         "path": "^/track-reperage/(?:en|fr)/details/([A-Za-z0-9]{11,16})/?$",
-        "fragment": "^/details/([A-Za-z0-9]{11,16})/?$"
+        "fragment": "^/(?:details/|[a-z]+\\?(?:.*&)?(?:searchFor|rechercher)=)([A-Za-z0-9]{11,16})(?=/?$|&)"
       }
     ],
     "detectionRules": [
@@ -5327,7 +5353,7 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "dtdc",
       "browserRecognitionRank": 600,
-      "browserRecognitionPattern": "^(?:[BCDHMPRTUV]\\d{10}|[B-DFHIKMPVXZ]\\d{8})$"
+      "browserRecognitionPattern": "^(?:[ABCDHMPRTUV]\\d{10}|[B-DFHIKMPVXZ]\\d{8})$"
     },
     "linkRules": [
       {
@@ -5350,7 +5376,7 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       },
       {
-        "pattern": "^[BCDHMPRTUV]\\d{10}$",
+        "pattern": "^[ABCDHMPRTUV]\\d{10}$",
         "confidence": "low"
       },
       {
@@ -6503,9 +6529,10 @@ export const CARRIER_CAPABILITIES = {
           "dpd.co.uk",
           "dpdlocal.co.uk"
         ],
-        "pathPattern": "^/(?:service/tracking|v1/track)/?$",
+        "pathPattern": "^/(?:service/tracking|v1/track|apps/tracking)/?$",
         "params": [
-          "parcel"
+          "parcel",
+          "reference"
         ]
       }
     ],
@@ -6605,7 +6632,10 @@ export const CARRIER_CAPABILITIES = {
           "evri.com",
           "www.evri.com"
         ],
-        "path": "^/track/parcel/([A-Za-z0-9]{16})/details/?$"
+        "params": [
+          "barcode"
+        ],
+        "path": "^/track/parcel/([A-Za-z0-9]{16})(?:/|$)"
       }
     ],
     "detectionRules": [
@@ -6657,7 +6687,8 @@ export const CARRIER_CAPABILITIES = {
       {
         "domains": [
           "intelcom.ca",
-          "dragonflyshipping.ca"
+          "dragonflyshipping.ca",
+          "dragonflyinternational.com"
         ],
         "params": [
           "tracking-id"
@@ -7593,6 +7624,13 @@ export const CARRIER_CAPABILITIES = {
         "domains": [
           "allegro.pl"
         ],
+        "pathPattern": "^/(?:allegrodelivery|kampania/one/kurier)/sledzenie-paczki/?$",
+        "query": "(?:^|&)numer=(AD[A-Z0-9]{15}|ALE\\d{12})(?=&|$)"
+      },
+      {
+        "domains": [
+          "allegro.pl"
+        ],
         "pathPattern": "^/allegrodelivery/sledzenie-paczki/?$",
         "params": [
           "numer"
@@ -8143,7 +8181,17 @@ export const CARRIER_CAPABILITIES = {
       "recognitionRank": 120
     },
     "trackingUrlTemplate": "https://track.mydynalogic.eu/track/login?ordernumber={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "track.mydynalogic.eu"
+        ],
+        "pathPattern": "^/track/login/?$",
+        "params": [
+          "ordernumber"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://track.mydynalogic.eu/track/login",
     "helpUrl": "https://www.dynalogic.eu/consumenten-contact/"
@@ -9628,7 +9676,17 @@ export const CARRIER_CAPABILITIES = {
       "recognitionRank": 33,
       "browserRecognitionRank": 33
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "tracking.wanbexpress.com"
+        ],
+        "pathPattern": "^/$",
+        "params": [
+          "trackingNumbers"
+        ]
+      }
+    ],
     "detectionRules": [
       {
         "pattern": "^WNB[A-Z]{2}\\d{10}[A-Z]{2}$",
@@ -14579,7 +14637,15 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "maritime-ontario"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "m-o.com"
+        ],
+        "pathPattern": "^/track/?$",
+        "query": "(?:^|&)t=(F\\d{7})(?=&|$)"
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://www.m-o.com/track/",
     "trackingUrlTemplate": "https://www.m-o.com/track/?t={trackingNumber}",
@@ -14969,7 +15035,15 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "palletways",
       "recognitionRank": 559
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "track2.palletways.com"
+        ],
+        "pathPattern": "^/(?:index\\.php)?$",
+        "query": "(?:^|&)dc_syscon=(\\d{11})(?=&|$)"
+      }
+    ],
     "detectionRules": [
       {
         "pattern": "^600[4-9]\\d{7}$",
@@ -15955,7 +16029,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "sfc",
       "recognitionRank": 955
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "sendfromchina.com"
+        ],
+        "pathPattern": "^/track/?$",
+        "params": [
+          "tracknumbers"
+        ]
+      }
+    ],
     "detectionRules": [
       {
         "pattern": "^SFC\\d[A-Z]{2}\\d{13,14}$",
@@ -18012,6 +18096,12 @@ export const CARRIER_CAPABILITIES = {
           "skroutz.gr"
         ],
         "path": "^/track/([A-Z0-9]{13})/?$"
+      },
+      {
+        "domains": [
+          "skroutzlastmile.gr"
+        ],
+        "fragment": "^([A-Z0-9]{13})$"
       }
     ],
     "detectionRules": [],
@@ -18927,7 +19017,7 @@ export const CARRIER_CAPABILITIES = {
           "nrg-tk.pro"
         ],
         "pathPattern": "^/client/tracking/?$",
-        "fragment": "^(\\d{3,4}-\\d{7}|\\d{7})$"
+        "fragment": "^(\\d{3,4}-?\\d{7}|\\d{7})$"
       }
     ],
     "detectionRules": [],
@@ -19554,9 +19644,7 @@ export const CARRIER_CAPABILITIES = {
           "tk-kit.com"
         ],
         "pathPattern": "^/tracking/?$",
-        "params": [
-          "track_code"
-        ]
+        "query": "(?:^|&)track_code=(?:[А-ЯЁ]{2,10})?([A-Z0-9]+)(?=&|$)"
       },
       {
         "domains": [
@@ -19564,9 +19652,7 @@ export const CARRIER_CAPABILITIES = {
           "tk-kit.com"
         ],
         "pathPattern": "^/?$",
-        "params": [
-          "tracking"
-        ]
+        "query": "(?:^|&)tracking=(?:[А-ЯЁ]{2,10})?([A-Z0-9]+)(?=&|$)"
       }
     ],
     "detectionRules": [],
@@ -21859,7 +21945,15 @@ export const CARRIER_CAPABILITIES = {
       "recognitionRank": 898
     },
     "trackingUrlTemplate": "https://www.haypost.am/am/track-trace#{trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "haypost.am"
+        ],
+        "pathPattern": "^/(?:[a-z]{2}/)?track-trace/?$",
+        "fragment": "^([A-Za-z0-9]+)$"
+      }
+    ],
     "detectionRules": [
       {
         "pattern": "^[CELR][A-Z]\\d{9}AM$",
@@ -25203,9 +25297,7 @@ export const CARRIER_CAPABILITIES = {
           "www.nordw.ru"
         ],
         "pathPattern": "^/tracking/?$",
-        "params": [
-          "n"
-        ]
+        "query": "(?:^|&)n=(?:НФ)?([A-Z0-9]+)(?=&|$)"
       }
     ],
     "detectionRules": [],
@@ -28817,7 +28909,14 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "kwick-box"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "kwick-box.com"
+        ],
+        "path": "^/(\\d{6,30})/?$"
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://www.kwick-box.com/",
     "helpUrl": "https://www.kwick-box.com/en/contactUs/",
@@ -37747,7 +37846,7 @@ export const CARRIER_CAPABILITIES = {
         "domains": [
           "trackandtrace.cepra.de"
         ],
-        "path": "^/Track/(\\d{20})(?:/\\d{5})?/?$"
+        "path": "^/Track/(\\d{20}|\\d{8})(?:/\\d{5})?/?$"
       }
     ],
     "detectionRules": [],
@@ -47686,7 +47785,14 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "swftbox"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "t2.swftbox.com"
+        ],
+        "path": "^/([A-Za-z0-9]{8}|[A-Za-z0-9]{10})/?$"
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://t2.swftbox.com/",
     "helpUrl": "https://www.swftbox.com/contactus",
@@ -52499,7 +52605,14 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "crane-worldwide"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "cview.craneww.com"
+        ],
+        "path": "^/track/([^/?#]+)/?$"
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://cview.craneww.com/track"
   },
@@ -54554,8 +54667,7 @@ export const CARRIER_CAPABILITIES = {
           "boxc.com",
           "www.boxc.com"
         ],
-        "path": "^/track/([^/?#]+)/?$",
-        "ownNumbersOnly": true
+        "path": "^/track/([^/?#]+)/?$"
       }
     ],
     "detectionRules": [],
@@ -55224,7 +55336,7 @@ export const CARRIER_CAPABILITIES = {
           "www.jlog.co.za"
         ],
         "path": "^/tracking/([^/?#]+)/?$",
-        "ownNumbersOnly": true
+        "lettersOnlyIds": true
       }
     ],
     "detectionRules": [],
@@ -56071,7 +56183,14 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "trackingUrlTemplate": "https://trackawb.izzygo.ro/#/track/{trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "trackawb.izzygo.ro"
+        ],
+        "fragment": "^/track/([^/?&]+)"
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://trackawb.izzygo.ro/"
   },
@@ -57750,7 +57869,17 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "adex-al"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "adex.al"
+        ],
+        "pathPattern": "^/gjurmo/?$",
+        "params": [
+          "track_id"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://adex.al/gjurmo/",
     "helpUrl": "https://adex.al/kontakto/"
@@ -59028,7 +59157,18 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "yusuda",
       "recognitionRank": 664
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "134.175.243.207"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ],
+        "ownNumbersOnly": true
+      }
+    ],
     "detectionRules": [
       {
         "pattern": "^SYD\\d{10}YQ$",
@@ -59542,7 +59682,14 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "esbjerg-gods"
     },
     "trackingUrlTemplate": "https://t.alicetms.dk/#/Esbjerg-gods/TrackAndTrace/{trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "t.alicetms.dk"
+        ],
+        "fragment": "^/Esbjerg-gods/TrackAndTrace/([^/?&]+)"
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://esbjerg-gods.dk/",
     "helpUrl": "https://esbjerg-gods.dk/kontakt/"
@@ -59568,7 +59715,15 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "freja"
     },
     "trackingUrlTemplate": "https://en.freja.com/online-services/track-and-trace-road/?{trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "freja.com"
+        ],
+        "pathPattern": "^/online-services/track-and-trace-road/?$",
+        "query": "^([A-Za-z0-9-]+)$"
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://en.freja.com/online-services/track-and-trace-road/",
     "helpUrl": "https://en.freja.com/contact-us/"
@@ -60065,7 +60220,15 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "ocolchonespack"
     },
     "trackingUrlTemplate": "https://ocolchonespack.com/guia.php?{trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "ocolchonespack.com"
+        ],
+        "pathPattern": "^/guia\\.php$",
+        "query": "^([A-Za-z0-9-]+)$"
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://ocolchonespack.com/home.php"
   },
@@ -60371,7 +60534,14 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "tjw-fragt"
     },
     "trackingUrlTemplate": "https://t.alicetms.dk/#/romming/TrackAndTrace/{trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "t.alicetms.dk"
+        ],
+        "fragment": "^/romming/TrackAndTrace/([^/?&]+)"
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://tjwfragt.dk/track-trace/",
     "helpUrl": "https://tjwfragt.dk/kontakt/"
@@ -60534,7 +60704,15 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "veoy"
     },
     "trackingUrlTemplate": "https://login.smartsys.no/smartTrackAndTrace/PublicTrackAndTrace?TenantGUID=ad936210-03b6-4ca7-9776-a491c03d4ba6&SearchFor={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "login.smartsys.no"
+        ],
+        "pathPattern": "^/smartTrackAndTrace/PublicTrackAndTrace/?$",
+        "query": "^(?=(?:.*&)?TenantGUID=ad936210-03b6-4ca7-9776-a491c03d4ba6(?:&|$))(?:.*&)?SearchFor=([^&]+)"
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://login.smartsys.no/smartTrackAndTrace/PublicTrackAndTrace?TenantGUID=ad936210-03b6-4ca7-9776-a491c03d4ba6",
     "helpUrl": "https://www.veoy.no/kontakt"
@@ -60589,7 +60767,15 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "ziegler"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "tzg-infocenter.com"
+        ],
+        "pathPattern": "^/easytrack/?$",
+        "query": "(?:^|&)nttd=([^&]+)"
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://www.tzg-infocenter.com/easytrack/",
     "helpUrl": "https://www.zieglergroup.com/contact/"
@@ -65376,7 +65562,14 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "jidi-11000miles"
     },
     "trackingUrlTemplate": "https://mms.intelink.net.cn/oms/#/logisticsTracking?companyId=10355&nos={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "mms.intelink.net.cn"
+        ],
+        "fragment": "^/logisticsTracking\\?(?=(?:.*&)?companyId=10355(?:&|$))(?:.*&)?nos=([^&]+)"
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://www.11000miles.com/",
     "helpUrl": "https://www.11000miles.com/detail.html?&backend_env=narongliebiao&backend_section=guanyuwomen&content_id=14"
@@ -67607,7 +67800,14 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "alfa-mensajes"
     },
     "trackingUrlTemplate": "https://alfamensajes.com/consulta/{trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "alfamensajes.com"
+        ],
+        "path": "^/consulta/([^/?#]+)/?$"
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://alfamensajes.com/",
     "helpUrl": "https://alfamensajes.com/pqrs"
@@ -67839,7 +68039,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "certipostal"
     },
     "trackingUrlTemplate": "https://certipostal.fivesoftcolombia.com/tag_detail_v1.html?d={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "certipostal.fivesoftcolombia.com"
+        ],
+        "pathPattern": "^/tag_detail_v1\\.html$",
+        "params": [
+          "d"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://certipostal.com/seguimientos/fivepostal/",
     "helpUrl": "https://certipostal.com/contacto/"
@@ -67914,7 +68124,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "conexiones-empresariales"
     },
     "trackingUrlTemplate": "https://app.conexionesempresariales.com/rastreo/?txtguia={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "app.conexionesempresariales.com"
+        ],
+        "pathPattern": "^/rastreo/?$",
+        "params": [
+          "txtguia"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://app.conexionesempresariales.com/rastreo/",
     "helpUrl": "https://conexionesempresariales.com/Contactenos"
@@ -68190,7 +68410,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "enviamos-comunicaciones"
     },
     "trackingUrlTemplate": "https://www.enviamoscym.com/rastreo-envios-mensajeria.php?codigo={trackingNumber}&tipo-codigo=cod-principal",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "enviamoscym.com"
+        ],
+        "pathPattern": "^/rastreo-envios-mensajeria\\.php$",
+        "params": [
+          "codigo"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://www.enviamoscym.com/rastreo-envios-mensajeria.php",
     "helpUrl": "https://www.enviamoscym.com/pqr-crear.php"
@@ -68213,7 +68443,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "epex-colombia"
     },
     "trackingUrlTemplate": "https://epex.com.co/rastrea/?id={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "epex.com.co"
+        ],
+        "pathPattern": "^/rastrea/?$",
+        "params": [
+          "id"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://epex.com.co/rastrea/",
     "helpUrl": "https://epex.com.co/epex-soporte-al-cliente/"
@@ -68236,7 +68476,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "esm-logistica"
     },
     "trackingUrlTemplate": "https://clientes.esmlogistica.com/seguimiento?guia={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "clientes.esmlogistica.com"
+        ],
+        "pathPattern": "^/seguimiento/?$",
+        "params": [
+          "guia"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://clientes.esmlogistica.com/seguimiento",
     "helpUrl": "https://esmlogistica.com/pqrs"
@@ -68662,7 +68912,17 @@ export const CARRIER_CAPABILITIES = {
     },
     "trackingUrlTemplate": "https://tracking.cargolane.net/tracking/ShipmentInfo?paramType=ctn_no&paramNo={trackingNumber}",
     "trackingSiteName": "HLS Online Service",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "tracking.cargolane.net"
+        ],
+        "pathPattern": "^/tracking/ShipmentInfo/?$",
+        "params": [
+          "paramNo"
+        ]
+      }
+    ],
     "detectionRules": [],
     "helpUrl": "https://www.hlsholding.com/contactus"
   },
@@ -68797,7 +69057,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "k-line-roro"
     },
     "trackingUrlTemplate": "https://apps.klineglobalroro.com/tracking/search?q={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "apps.klineglobalroro.com"
+        ],
+        "pathPattern": "^/tracking/search/?$",
+        "params": [
+          "q"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://apps.klineglobalroro.com/tracking/search",
     "helpUrl": "https://www.kline.co.jp/en/contact.html"
@@ -68887,7 +69157,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "leschaco"
     },
     "trackingUrlTemplate": "https://visible.leschaco.com/?forwarderRef={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "visible.leschaco.com"
+        ],
+        "pathPattern": "^/$",
+        "params": [
+          "forwarderRef"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://visible.leschaco.com/",
     "helpUrl": "https://www.leschaco.com/en/service/contact.html"
@@ -69052,7 +69332,17 @@ export const CARRIER_CAPABILITIES = {
     },
     "trackingUrlTemplate": "https://www.pilship.com/digital-solutions/?tab=customer&id=track-trace&label=containerTandT&module=TrackContStatus&refNo={trackingNumber}",
     "trackingSiteName": "PIL Container T&T",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "pilship.com"
+        ],
+        "pathPattern": "^/digital-solutions/?$",
+        "params": [
+          "refNo"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://www.pilship.com/digital-solutions/?tab=customer&id=track-trace",
     "helpUrl": "https://www.pilship.com/contact-us/"
@@ -69075,7 +69365,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "paqmex"
     },
     "trackingUrlTemplate": "https://paqmex.com/rastreo?guias={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "paqmex.com"
+        ],
+        "pathPattern": "^/rastreo/?$",
+        "params": [
+          "guias"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://paqmex.com/rastreo"
   },
@@ -69147,7 +69447,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "parcelninja"
     },
     "trackingUrlTemplate": "https://store.parcelninja.com/tracking.aspx?WaybillNo={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "store.parcelninja.com"
+        ],
+        "pathPattern": "^/tracking\\.aspx$",
+        "params": [
+          "WaybillNo"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://store.parcelninja.com/tracking.aspx"
   },
@@ -69192,7 +69502,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "pronto-envios"
     },
     "trackingUrlTemplate": "https://prontoenvios.fivesoftcolombia.com/tag_detail_v1.html?d={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "prontoenvios.fivesoftcolombia.com"
+        ],
+        "pathPattern": "^/tag_detail_v1\\.html$",
+        "params": [
+          "d"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://www.prontoenvios.com.co/consulta_fivepostal.php"
   },
@@ -69243,7 +69563,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "redecarga"
     },
     "trackingUrlTemplate": "https://redecarga.gelotra.com/rastrearguia?guia={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "redecarga.gelotra.com"
+        ],
+        "pathPattern": "^/rastrearguia/?$",
+        "params": [
+          "guia"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://redecarga.gelotra.com/rastrearguia"
   },
@@ -69678,7 +70008,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "transportes-chevalier"
     },
     "trackingUrlTemplate": "https://chevalier.fivesoft.com.co/tag_detail_v1.html?d={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "chevalier.fivesoft.com.co"
+        ],
+        "pathPattern": "^/tag_detail_v1\\.html$",
+        "params": [
+          "d"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://www.transporteschevalier.com/consulttag.html",
     "helpUrl": "https://www.transporteschevalier.com/contact.html"
@@ -69766,7 +70106,17 @@ export const CARRIER_CAPABILITIES = {
     },
     "trackingUrlTemplate": "https://www.uaflshipping.com/Tracking?BookingNo={trackingNumber}",
     "trackingSiteName": "UAFL Container Tracking",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "uaflshipping.com"
+        ],
+        "pathPattern": "^/Tracking/?$",
+        "params": [
+          "BookingNo"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://www.uaflshipping.com/Tracking"
   },
@@ -70230,7 +70580,7 @@ export const CARRIER_CAPABILITIES = {
         "domains": [
           "www.maersk.com"
         ],
-        "path": "^/tracking/([A-Za-z0-9]{9}|[A-Za-z]{3}[UJZujz]\\d{7})/?$"
+        "path": "^/tracking/((?:MAEU)?[A-Za-z0-9]{9}|[A-Za-z]{3}[UJZujz]\\d{7})/?$"
       }
     ],
     "detectionRules": [],
@@ -70819,7 +71169,15 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "hapag-lloyd"
     },
     "trackingUrlTemplate": "https://www.hapag-lloyd.com/solutions/tracking/#/{trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "hapag-lloyd.com"
+        ],
+        "pathPattern": "^/solutions/tracking/?$",
+        "fragment": "^/([A-Za-z0-9]{8,20})/?$"
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://www.hapag-lloyd.com/solutions/tracking/",
     "helpUrl": "https://www.hapag-lloyd.com/en/services-information/offices-localinfo/europe/germany/local-info/customer-service.html"
@@ -77852,7 +78210,15 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "trackingUrlTemplate": "https://tracking.hailify.liota.ai/track?{trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "tracking.hailify.liota.ai"
+        ],
+        "pathPattern": "^/track/?$",
+        "query": "^([A-Za-z0-9-]+)$"
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://tracking.hailify.liota.ai/"
   },
@@ -78882,7 +79248,14 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "swiss-worldcargo",
       "recognitionRank": 143
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "offerandorder.swissworldcargo.com"
+        ],
+        "fragment": "^/shipments/list\\?(?:.*&)?values=(\\d{3}-?\\d{8})(?=&|$)"
+      }
+    ],
     "detectionRules": [
       {
         "pattern": "^724\\d{8}$",
@@ -80279,7 +80652,15 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "xmlxswl"
     },
     "trackingUrlTemplate": "https://www.1008656.com/index.aspx?id=73320&keyword={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "1008656.com"
+        ],
+        "pathPattern": "^/index\\.aspx$",
+        "query": "^(?=(?:.*&)?id=73320(?:&|$))(?:.*&)?keyword=([^&]+)"
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://www.1008656.com/index.aspx?id=73320"
   },
@@ -80373,7 +80754,14 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "flyingparcel"
     },
     "trackingUrlTemplate": "https://flyingparcel.ca/#/queryOrder?orderList={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "flyingparcel.ca"
+        ],
+        "fragment": "^/queryOrder\\?(?:.*&)?orderList=([^&]+)"
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://flyingparcel.ca/#/queryOrder"
   },
@@ -80686,7 +81074,15 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "suyoukd"
     },
     "trackingUrlTemplate": "https://suyoukd.com/index.php?m=content&c=index&a=lists&catid=19?key={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "suyoukd.com"
+        ],
+        "pathPattern": "^/index\\.php$",
+        "query": "[?&]key=([^&?]+)"
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://suyoukd.com/"
   },
@@ -80750,7 +81146,15 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "gdjida56"
     },
     "trackingUrlTemplate": "https://www.1008656.com/index.aspx?id=85253&keyword={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "1008656.com"
+        ],
+        "pathPattern": "^/index\\.aspx$",
+        "query": "^(?=(?:.*&)?id=85253(?:&|$))(?:.*&)?keyword=([^&]+)"
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://www.1008656.com/index.aspx?id=85253"
   },
@@ -80792,7 +81196,15 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "rensu56"
     },
     "trackingUrlTemplate": "https://www.1008656.com/index.aspx?id=90875&keyword={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "1008656.com"
+        ],
+        "pathPattern": "^/index\\.aspx$",
+        "query": "^(?=(?:.*&)?id=90875(?:&|$))(?:.*&)?keyword=([^&]+)"
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://www.1008656.com/index.aspx?id=90875"
   },
@@ -81493,7 +81905,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "unieuro"
     },
     "trackingUrlTemplate": "https://tracking.unieuro.it/?t={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "tracking.unieuro.it"
+        ],
+        "pathPattern": "^/$",
+        "params": [
+          "t"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://tracking.unieuro.it/"
   },
@@ -112744,7 +113166,14 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "europai"
     },
     "trackingUrlTemplate": "http://tghcms.yutengsoft.cc/#/tracking?order={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "tghcms.yutengsoft.cc"
+        ],
+        "fragment": "^/tracking\\?(?:.*&)?order=([^&]+)"
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "http://tghcms.yutengsoft.cc/#/tracking",
     "helpUrl": "https://europai.com/"
@@ -112831,7 +113260,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "jet-pass"
     },
     "trackingUrlTemplate": "https://www.jet-pass-logistics.com/cservices/tracking?num={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "jet-pass-logistics.com"
+        ],
+        "pathPattern": "^/cservices/tracking/?$",
+        "params": [
+          "num"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://www.jet-pass-logistics.com/cservices/tracking",
     "helpUrl": "https://www.jet-pass-logistics.com/"
@@ -112997,7 +113436,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "tian-yun"
     },
     "trackingUrlTemplate": "https://tianyun.com.my/index.php?route=information/order_tracking/search&order_tracking_search={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "tianyun.com.my"
+        ],
+        "pathPattern": "^/index\\.php$",
+        "params": [
+          "order_tracking_search"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://tianyun.com.my/index.php?route=information/order_tracking",
     "helpUrl": "https://tianyun.com.my/"
@@ -114888,7 +115337,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "tclogx"
     },
     "trackingUrlTemplate": "https://track.tclogx.com/tracking.html?track={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "track.tclogx.com"
+        ],
+        "pathPattern": "^/tracking\\.html$",
+        "params": [
+          "track"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://track.tclogx.com/",
     "helpUrl": "https://www.tclogx.com/"
@@ -114989,7 +115448,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "wf-express"
     },
     "trackingUrlTemplate": "https://www.wf-express.com.cn/cn/tracking/?no={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "wf-express.com.cn"
+        ],
+        "pathPattern": "^/cn/tracking/?$",
+        "params": [
+          "no"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://www.wf-express.com.cn/cn/tracking/",
     "helpUrl": "https://www.wf-express.com.cn/"
@@ -115047,7 +115516,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "youyiex"
     },
     "trackingUrlTemplate": "http://track.youyiex.com/information.html?waybills={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "track.youyiex.com"
+        ],
+        "pathPattern": "^/information\\.html$",
+        "params": [
+          "waybills"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "http://track.youyiex.com/"
   },
@@ -115070,7 +115549,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "ysf"
     },
     "trackingUrlTemplate": "https://www.ysf56.com/track/?tracking={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "ysf56.com"
+        ],
+        "pathPattern": "^/track/?$",
+        "params": [
+          "tracking"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://www.ysf56.com/track/",
     "helpUrl": "https://www.ysf56.com/"
@@ -116441,7 +116930,14 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "devtrans"
     },
     "trackingUrlTemplate": "http://47.96.13.186:5001/#/tracking?order={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "47.96.13.186"
+        ],
+        "fragment": "^/tracking\\?(?:.*&)?order=([^&]+)"
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "http://47.96.13.186:5001/#/tracking"
   },
@@ -116464,7 +116960,14 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "feilixun-supply-chain"
     },
     "trackingUrlTemplate": "http://112.74.110.252:5003/#/tracking?order={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "112.74.110.252"
+        ],
+        "fragment": "^/tracking\\?(?:.*&)?order=([^&]+)"
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "http://112.74.110.252:5003/#/tracking"
   },
@@ -116580,7 +117083,14 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "nanpeng-international"
     },
     "trackingUrlTemplate": "http://47.107.103.136:5001/#/tracking?order={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "47.107.103.136"
+        ],
+        "fragment": "^/tracking\\?(?:.*&)?order=([^&]+)"
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "http://47.107.103.136:5001/#/tracking"
   },
@@ -116602,7 +117112,14 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "ouhua-supply-chain"
     },
     "trackingUrlTemplate": "http://47.98.120.44:5001/#/tracking?order={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "47.98.120.44"
+        ],
+        "fragment": "^/tracking\\?(?:.*&)?order=([^&]+)"
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "http://47.98.120.44:5001/#/tracking"
   },
@@ -116738,7 +117255,14 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "yitong-anda"
     },
     "trackingUrlTemplate": "http://47.106.217.202:5010/#/tracking?order={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "47.106.217.202"
+        ],
+        "fragment": "^/tracking\\?(?:.*&)?order=([^&]+)"
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "http://47.106.217.202:5010/#/tracking"
   },
@@ -122460,7 +122984,14 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "chenhang-international"
     },
     "trackingUrlTemplate": "https://www.i-oms.cn/#/ImplantOrdertracking?to=one&serialNumber={trackingNumber}&options=0&companyNo=CHYT",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "i-oms.cn"
+        ],
+        "fragment": "^/ImplantOrdertracking\\?(?=(?:.*&)?companyNo=CHYT(?:&|$))(?:.*&)?serialNumber=([^&]+)"
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://www.chenhangyt.com/"
   },
@@ -123043,7 +123574,14 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "huanqiutong"
     },
     "trackingUrlTemplate": "http://47.112.98.253:5007/#/tracking?order={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "47.112.98.253"
+        ],
+        "fragment": "^/tracking\\?(?:.*&)?order=([^&]+)"
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "http://47.112.98.253:5007/#/tracking"
   },
@@ -123830,7 +124368,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "aero-puerta"
     },
     "trackingUrlTemplate": "https://aeropuerta.helgasys.com/consulta-estado/consulta-estado?tracking_number={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "aeropuerta.helgasys.com"
+        ],
+        "pathPattern": "^/consulta-estado/consulta-estado/?$",
+        "params": [
+          "tracking_number"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://aeropuerta.helgasys.com/consulta-estado/consulta-estado"
   },
@@ -123850,7 +124398,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "cam-logistics"
     },
     "trackingUrlTemplate": "https://camlogistics.helgasys.com/consulta-estado/consulta-estado?tracking_number={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "camlogistics.helgasys.com"
+        ],
+        "pathPattern": "^/consulta-estado/consulta-estado/?$",
+        "params": [
+          "tracking_number"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://camlogistics.helgasys.com/consulta-estado/consulta-estado"
   },
@@ -124018,7 +124576,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "encargo-360"
     },
     "trackingUrlTemplate": "https://encargo360.gelotra.com/rastrearguia?guia={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "encargo360.gelotra.com"
+        ],
+        "pathPattern": "^/rastrearguia/?$",
+        "params": [
+          "guia"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://encargo360.gelotra.com/rastrearguia"
   },
@@ -124039,7 +124607,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "encoenvios"
     },
     "trackingUrlTemplate": "https://encoenvios.gelotra.com/rastrearguia?guia={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "encoenvios.gelotra.com"
+        ],
+        "pathPattern": "^/rastrearguia/?$",
+        "params": [
+          "guia"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://encoenvios.gelotra.com/rastrearguia"
   },
@@ -124060,7 +124638,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "encolombia"
     },
     "trackingUrlTemplate": "https://encolombia.gelotra.com/rastrearguia?guia={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "encolombia.gelotra.com"
+        ],
+        "pathPattern": "^/rastrearguia/?$",
+        "params": [
+          "guia"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://encolombia.gelotra.com/rastrearguia"
   },
@@ -124163,7 +124751,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "envios-sin-fronteras"
     },
     "trackingUrlTemplate": "https://enviossinfronteras.helgasys.com/consulta-estado/consulta-estado?tracking_number={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "enviossinfronteras.helgasys.com"
+        ],
+        "pathPattern": "^/consulta-estado/consulta-estado/?$",
+        "params": [
+          "tracking_number"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://enviossinfronteras.helgasys.com/consulta-estado/consulta-estado"
   },
@@ -124183,7 +124781,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "estelar-express"
     },
     "trackingUrlTemplate": "https://estelarexpress.gelotra.com/rastrearguia?guia={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "estelarexpress.gelotra.com"
+        ],
+        "pathPattern": "^/rastrearguia/?$",
+        "params": [
+          "guia"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://estelarexpress.gelotra.com/rastrearguia"
   },
@@ -124252,7 +124860,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "go-up-express"
     },
     "trackingUrlTemplate": "https://goupexpress.helgasys.com/consulta-estado/consulta-estado?tracking_number={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "goupexpress.helgasys.com"
+        ],
+        "pathPattern": "^/consulta-estado/consulta-estado/?$",
+        "params": [
+          "tracking_number"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://goupexpress.helgasys.com/consulta-estado/consulta-estado"
   },
@@ -124336,7 +124954,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "janak-logistics"
     },
     "trackingUrlTemplate": "https://janaklogistics.helgasys.com/consulta-estado/consulta-estado?tracking_number={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "janaklogistics.helgasys.com"
+        ],
+        "pathPattern": "^/consulta-estado/consulta-estado/?$",
+        "params": [
+          "tracking_number"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://janaklogistics.helgasys.com/consulta-estado/consulta-estado"
   },
@@ -124430,7 +125058,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "la-maga-de-los-envios"
     },
     "trackingUrlTemplate": "https://lamagadelosenvios.helgasys.com/consulta-estado/consulta-estado?tracking_number={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "lamagadelosenvios.helgasys.com"
+        ],
+        "pathPattern": "^/consulta-estado/consulta-estado/?$",
+        "params": [
+          "tracking_number"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://lamagadelosenvios.helgasys.com/consulta-estado/consulta-estado"
   },
@@ -124450,7 +125088,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "latino-pack"
     },
     "trackingUrlTemplate": "https://latinoamericapack.helgasys.com/consulta-estado/consulta-estado?tracking_number={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "latinoamericapack.helgasys.com"
+        ],
+        "pathPattern": "^/consulta-estado/consulta-estado/?$",
+        "params": [
+          "tracking_number"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://latinoamericapack.helgasys.com/consulta-estado/consulta-estado"
   },
@@ -124487,7 +125135,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "mascargo"
     },
     "trackingUrlTemplate": "https://mascargo.helgasys.com/consulta-estado/consulta-estado?tracking_number={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "mascargo.helgasys.com"
+        ],
+        "pathPattern": "^/consulta-estado/consulta-estado/?$",
+        "params": [
+          "tracking_number"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://mascargo.helgasys.com/consulta-estado/consulta-estado"
   },
@@ -124606,7 +125264,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "pidobox"
     },
     "trackingUrlTemplate": "https://pidobox.helgasys.com/consulta-estado/consulta-estado?tracking_number={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "pidobox.helgasys.com"
+        ],
+        "pathPattern": "^/consulta-estado/consulta-estado/?$",
+        "params": [
+          "tracking_number"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://pidobox.helgasys.com/consulta-estado/consulta-estado"
   },
@@ -124646,7 +125314,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "rapimex"
     },
     "trackingUrlTemplate": "https://rapimex.helgasys.com/consulta-estado/consulta-estado?tracking_number={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "rapimex.helgasys.com"
+        ],
+        "pathPattern": "^/consulta-estado/consulta-estado/?$",
+        "params": [
+          "tracking_number"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://rapimex.helgasys.com/consulta-estado/consulta-estado"
   },
@@ -124690,7 +125368,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "servicargo-express"
     },
     "trackingUrlTemplate": "https://servicargoexpress.helgasys.com/consulta-estado/consulta-estado?tracking_number={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "servicargoexpress.helgasys.com"
+        ],
+        "pathPattern": "^/consulta-estado/consulta-estado/?$",
+        "params": [
+          "tracking_number"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://servicargoexpress.helgasys.com/consulta-estado/consulta-estado"
   },
@@ -124711,7 +125399,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "smart-cargo-express"
     },
     "trackingUrlTemplate": "https://smartcargo.helgasys.com/consulta-estado/consulta-estado?tracking_number={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "smartcargo.helgasys.com"
+        ],
+        "pathPattern": "^/consulta-estado/consulta-estado/?$",
+        "params": [
+          "tracking_number"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://smartcargo.helgasys.com/consulta-estado/consulta-estado"
   },
@@ -124732,7 +125430,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "sumicolcarga"
     },
     "trackingUrlTemplate": "https://sumicarga.gelotra.com/rastrearguia?guia={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "sumicarga.gelotra.com"
+        ],
+        "pathPattern": "^/rastrearguia/?$",
+        "params": [
+          "guia"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://sumicarga.gelotra.com/rastrearguia"
   },
@@ -124752,7 +125460,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "susencargos"
     },
     "trackingUrlTemplate": "https://susencargos.gelotra.com/rastrearguia?guia={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "susencargos.gelotra.com"
+        ],
+        "pathPattern": "^/rastrearguia/?$",
+        "params": [
+          "guia"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://susencargos.gelotra.com/rastrearguia"
   },
@@ -124773,7 +125491,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "tax-belalcazar"
     },
     "trackingUrlTemplate": "https://belalcazar.fivesoft.com.co/tag_detail_v1.html?d={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "belalcazar.fivesoft.com.co"
+        ],
+        "pathPattern": "^/tag_detail_v1\\.html$",
+        "params": [
+          "d"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://taxbelalcazar.com.co/envios/",
     "helpUrl": "https://taxbelalcazar.com.co/contacto/"
@@ -124791,7 +125519,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "the-courier-expert"
     },
     "trackingUrlTemplate": "https://thecourierexpert.helgasys.com/consulta-estado/consulta-estado?tracking_number={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "thecourierexpert.helgasys.com"
+        ],
+        "pathPattern": "^/consulta-estado/consulta-estado/?$",
+        "params": [
+          "tracking_number"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://thecourierexpert.helgasys.com/consulta-estado/consulta-estado"
   },
@@ -124830,7 +125568,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "transcarga-berlinas"
     },
     "trackingUrlTemplate": "https://transcargaberlinas.gelotra.com/rastrearguia?guia={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "transcargaberlinas.gelotra.com"
+        ],
+        "pathPattern": "^/rastrearguia/?$",
+        "params": [
+          "guia"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://transcargaberlinas.gelotra.com/rastrearguia"
   },
@@ -124850,7 +125598,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "trasladarc"
     },
     "trackingUrlTemplate": "https://trasladarc.gelotra.com/rastrearguia?guia={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "trasladarc.gelotra.com"
+        ],
+        "pathPattern": "^/rastrearguia/?$",
+        "params": [
+          "guia"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://trasladarc.gelotra.com/rastrearguia"
   },
@@ -125013,7 +125771,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "xoom-cargo"
     },
     "trackingUrlTemplate": "https://enviosxoomcargo.helgasys.com/consulta-estado/consulta-estado?tracking_number={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "enviosxoomcargo.helgasys.com"
+        ],
+        "pathPattern": "^/consulta-estado/consulta-estado/?$",
+        "params": [
+          "tracking_number"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://enviosxoomcargo.helgasys.com/consulta-estado/consulta-estado"
   },
@@ -125031,7 +125799,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "yegati"
     },
     "trackingUrlTemplate": "https://yegati.helgasys.com/consulta-estado/consulta-estado?tracking_number={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "yegati.helgasys.com"
+        ],
+        "pathPattern": "^/consulta-estado/consulta-estado/?$",
+        "params": [
+          "tracking_number"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://yegati.helgasys.com/consulta-estado/consulta-estado"
   },
@@ -125053,7 +125831,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "zexpress"
     },
     "trackingUrlTemplate": "https://zexpress.fivesoft.com.co/tag_detail_v1.html?d={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "zexpress.fivesoft.com.co"
+        ],
+        "pathPattern": "^/tag_detail_v1\\.html$",
+        "params": [
+          "d"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://zexpress.com.co/track.html"
   },
@@ -125165,7 +125953,14 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "chiao-international"
     },
     "trackingUrlTemplate": "https://mms.intelink.net.cn/oms/#/logisticsTracking?companyId=10487&nos={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "mms.intelink.net.cn"
+        ],
+        "fragment": "^/logisticsTracking\\?(?=(?:.*&)?companyId=10487(?:&|$))(?:.*&)?nos=([^&]+)"
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://mms.intelink.net.cn/oms/#/logisticsTracking?companyId=10487"
   },
@@ -125213,7 +126008,14 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "dingfeng-shiji"
     },
     "trackingUrlTemplate": "https://mms.intelink.net.cn/oms/#/logisticsTracking?companyId=10185&nos={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "mms.intelink.net.cn"
+        ],
+        "fragment": "^/logisticsTracking\\?(?=(?:.*&)?companyId=10185(?:&|$))(?:.*&)?nos=([^&]+)"
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://mms.intelink.net.cn/oms/#/logisticsTracking?companyId=10185"
   },
@@ -125237,7 +126039,14 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "bincheng-international"
     },
     "trackingUrlTemplate": "https://mms.intelink.net.cn/oms/#/logisticsTracking?companyId=10537&nos={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "mms.intelink.net.cn"
+        ],
+        "fragment": "^/logisticsTracking\\?(?=(?:.*&)?companyId=10537(?:&|$))(?:.*&)?nos=([^&]+)"
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://mms.intelink.net.cn/oms/#/logisticsTracking?companyId=10537"
   },
@@ -125260,7 +126069,14 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "mygo-international"
     },
     "trackingUrlTemplate": "https://mms.intelink.net.cn/oms/#/logisticsTracking?companyId=10652&nos={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "mms.intelink.net.cn"
+        ],
+        "fragment": "^/logisticsTracking\\?(?=(?:.*&)?companyId=10652(?:&|$))(?:.*&)?nos=([^&]+)"
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://mms.intelink.net.cn/oms/#/logisticsTracking?companyId=10652"
   },
@@ -125286,7 +126102,14 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "rsd-express"
     },
     "trackingUrlTemplate": "https://rsdexp.intelink.net.cn/oms/#/logisticsTracking?companyId=10226&nos={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "rsdexp.intelink.net.cn"
+        ],
+        "fragment": "^/logisticsTracking\\?(?=(?:.*&)?companyId=10226(?:&|$))(?:.*&)?nos=([^&]+)"
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://rsdexp.com/index/wuliu.html"
   },
@@ -127086,7 +127909,14 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "avianca-cargo",
       "recognitionRank": 126
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "cargoapps.aviancacargo.com"
+        ],
+        "fragment": "^/e-tracking/details/(\\d{3}-?\\d{8})/?$"
+      }
+    ],
     "detectionRules": [
       {
         "pattern": "^729\\d{8}$",
@@ -131887,7 +132717,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "manga-freight"
     },
     "trackingUrlTemplate": "https://manga.tsbcentral.co.nz/tracking-embed?order={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "manga.tsbcentral.co.nz"
+        ],
+        "pathPattern": "^/tracking-embed/?$",
+        "params": [
+          "order"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://mangafreight.co.nz/tracking/",
     "helpUrl": "https://mangafreight.co.nz/"
@@ -133871,7 +134711,17 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "skynet-pk"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "snwwe.com"
+        ],
+        "pathPattern": "^/pk-en/track-shipment/?$",
+        "params": [
+          "AWB"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://snwwe.com/pk-en/track-shipment",
     "helpUrl": "https://snwwe.com/pk-en/contact-us",
@@ -134109,7 +134959,15 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "st-cargo"
     },
     "trackingUrlTemplate": "http://www.stockcargo.cn/index.php?m=content&c=index&a=cargo_tracking&catid=20&search_num={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "stockcargo.cn"
+        ],
+        "pathPattern": "^/index\\.php$",
+        "query": "^(?=(?:.*&)?a=cargo_tracking(?:&|$))(?:.*&)?search_num=([^&]+)"
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "http://www.stockcargo.cn/index.php?m=content&c=index&a=cargo_tracking&catid=20"
   },
@@ -136707,7 +137565,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "ywycgj"
     },
     "trackingUrlTemplate": "http://www.ywycgj.cn:8080/track.html?track_number={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "ywycgj.cn"
+        ],
+        "pathPattern": "^/track\\.html$",
+        "params": [
+          "track_number"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "http://www.ywycgj.cn:8080/track.html"
   },
@@ -137028,7 +137896,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "zjhcexp"
     },
     "trackingUrlTemplate": "http://www.zjhcexp.com:8080/track.html?track_number={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "zjhcexp.com"
+        ],
+        "pathPattern": "^/track\\.html$",
+        "params": [
+          "track_number"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "http://www.zjhcexp.com:8080/track.html"
   },
@@ -139085,7 +139963,17 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "yibai-supply-chain"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "183.134.79.152"
+        ],
+        "pathPattern": "^/track\\.html$",
+        "params": [
+          "track_number"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingUrlTemplate": "http://183.134.79.152:8282/track.html?track_number={trackingNumber}",
     "trackingSearchUrl": "http://183.134.79.152:8282/track.html",
@@ -155562,8 +156450,7 @@ export const CARRIER_CAPABILITIES = {
           "qtrack.io",
           "www.qtrack.io"
         ],
-        "path": "^/home/([^/?#]+)/?$",
-        "ownNumbersOnly": true
+        "path": "^/home/([^/?#]+)/?$"
       }
     ],
     "detectionRules": [],

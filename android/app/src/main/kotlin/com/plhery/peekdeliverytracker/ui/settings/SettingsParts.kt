@@ -472,11 +472,10 @@ internal fun SettingsWeightRow() {
 /**
  * `SettingsPickerRow`: `label` in subheadline, and the choice in a word or two ([shown]) on one line in caption, with the
  * menu's chevrons in caption 2, 4 after it, both in the secondary grey, as other rows show their value, beside it, 54
- * tall at least and 15 in, or under it at the accessibility sizes. A tap on the choice and its chevrons, the `Menu`'s
- * label, opens iOS's menu of `options` over the sheet ([SheetMenu]), each named in full, the one selected checked, and
- * fades them alone while pressed; the rest of the row takes no finger. A choice goes to `onSelect`. TalkBack still
- * stops on the row as one, read as its label with the option's full name as its state ([spoken] where it says less),
- * and opens the menu from there: the row keeps the semantics, which clear the picker's own.
+ * tall at least and 15 in, or under it at the accessibility sizes. A tap anywhere on the row, which fades while
+ * pressed as its neighbours do, opens iOS's menu of `options` over the sheet ([SheetMenu]), each named in full, the one
+ * selected checked. A choice goes to `onSelect`. TalkBack stops on the row as one, read as its label with the option's
+ * full name as its state ([spoken] where it says less).
  */
 @Composable
 internal fun SettingsPickerRow(
@@ -519,8 +518,7 @@ internal fun SettingsPickerRow(
         Row(
             Modifier
                 .onGloballyPositioned { value = it.boundsInWindow() }
-                .testTag(pickerTag)
-                .button(interactionSource = null, indication = PlainPress, role = Role.DropdownList, onClick = open),
+                .testTag(pickerTag),
             horizontalArrangement = Arrangement.spacedBy(PICKER_GAP),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -536,6 +534,7 @@ internal fun SettingsPickerRow(
         .testTag(rowTag)
         .onGloballyPositioned { row = it.boundsInWindow() }
         .accessibilityFocus(returnFocus)
+        .button(interactionSource = null, indication = PlainPress, role = Role.DropdownList, onClick = open)
         .clearAndSetSemantics {
             contentDescription = label
             stateDescription = selectedName

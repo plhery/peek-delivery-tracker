@@ -2878,6 +2878,23 @@ describe('TrackingSyncService', () => {
       expect(logged.anomalies).not.toContain('terminal_stage_regression');
     });
 
+    it('has a parcel wait at the pickup point its carrier scans it at within the hour after the delivery, which was the drop-off there', async () => {
+      const shelf = { time: '2026-10-01T12:15:00+02:00', description: 'Disponibile per il ritiro', stage: 'ready_for_pickup' };
+      const check = parcel();
+      await check('2026-10-01T09:45:00Z', delivered);
+      const waiting = await check('2026-10-01T18:00:00Z', answer('in_transit', 'ready_for_pickup', shelf));
+      expect(waiting).toMatchObject({ current_stage: 'ready_for_pickup', last_status_text: 'Disponibile per il ritiro' });
+      expect(waiting.anomalies).not.toContain('terminal_stage_regression');
+      // One that waited there before was collected: the point's later scan is its shelf's.
+      const ready = { time: '2026-10-01T10:00:00+02:00', description: 'Arrivata al punto di ritiro', stage: 'ready_for_pickup' };
+      const result = (stage: string, ...events: typeof delivery): CarrierResult => ({ status: stage === 'delivered' ? 'delivered' : 'in_transit',
+        current_stage: stage, last_status_text: events[0]!.description, last_update: events[0]!.time, events });
+      const waited = parcel();
+      await waited('2026-10-01T09:45:00Z', result('delivered', delivery[0]!, ready, ...delivery.slice(1)));
+      expect(await waited('2026-10-01T18:00:00Z', result('ready_for_pickup', shelf, delivery[0]!, ready, ...delivery.slice(1))))
+        .toMatchObject({ current_stage: 'delivered', last_status_text: 'Consegnata al punto di ritiro' });
+    });
+
     it('takes the delivery when one check brings it with a scan the carrier logged within the hour after it', async () => {
       const closing = (stage: string, time = '2026-10-01T12:20:00+02:00') => answer('in_transit', stage, { time, description: 'In giacenza', stage });
       const first = async (carrier: CarrierResult) => (await parcel()('2026-10-01T18:00:00Z', carrier));
@@ -2921,6 +2938,14 @@ describe('TrackingSyncService', () => {
       // A provider's copy of the delivery within the hour before the scan holds it too.
       expect(movedAfterDelivery('delivered', 'in_transit', [...rows,
         { provider_event_id: 'unknown:3', stage: 'delivered', occurred_at: '2026-10-01T21:00:00Z' }], later, own)).toBe(false);
+      // Within the hour, only the first scan that has the parcel wait at a pickup point: the delivery was its drop-off.
+      const minutes = Date.parse('2026-10-01T09:47:00Z');
+      expect(movedAfterDelivery('delivered', 'in_transit', rows, minutes, own)).toBe(false);
+      expect(movedAfterDelivery('delivered', 'ready_for_pickup', rows, minutes, own)).toBe(true);
+      expect(movedAfterDelivery('delivered', 'ready_for_pickup', rows, Date.parse('2026-10-01T09:45:00Z'), own)).toBe(false);
+      expect(movedAfterDelivery('delivered', 'ready_for_pickup', rows, minutes, null)).toBe(false);
+      expect(movedAfterDelivery('delivered', 'ready_for_pickup', [...rows,
+        { provider_event_id: 'poste-italiane:0', stage: 'ready_for_pickup', occurred_at: '2026-09-30T16:00:00Z' }], minutes, own)).toBe(false);
       // An early stage is a notice, and a return or a problem has its own rule.
       for (const stage of ['registered', 'accepted', 'returned', 'exception', null]) {
         expect(movedAfterDelivery('delivered', stage, rows, later, own)).toBe(false);

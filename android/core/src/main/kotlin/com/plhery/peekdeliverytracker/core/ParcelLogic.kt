@@ -1083,17 +1083,21 @@ private object LatestEventCache {
 
     /**
      * How long after its delivery a scan of the parcel on its way is the round's own bookkeeping rather than news: the
-     * carrier's next stop, or the shelf of the point it was dropped at (`MOVED_AFTER_DELIVERY_MS`, `src/lib/stages.ts`).
+     * carrier's next stop, or the shelf it was collected from (`MOVED_AFTER_DELIVERY_MS`, `src/lib/stages.ts`).
      */
     private val movedAfterDelivery: Duration = Duration.ofHours(1)
 
     /**
      * The delivery that the scans on the way after it, newest first, leave current: the newest of them came within
-     * [movedAfterDelivery] of it, and the server keeps such a parcel delivered (`src/lib/stages.ts`).
+     * [movedAfterDelivery] of it, and the server keeps such a parcel delivered (`src/lib/stages.ts`). None when that
+     * newest scan has the parcel ready for pickup and nothing had it wait there before the delivery: the carrier told
+     * the drop-off at the point as a delivery, and the parcel waits for its reader.
      */
     private fun deliveryKept(newestFirst: List<TrackingEvent>): TrackingEvent? {
         val newest = newestFirst.firstOrNull()?.takeIf { it.stage in moving } ?: return null
-        val before = newestFirst.firstOrNull { it.stage !in moving }?.takeIf { it.stage == TrackingStage.Delivered } ?: return null
+        val fromDelivery = newestFirst.dropWhile { it.stage in moving }
+        val before = fromDelivery.firstOrNull()?.takeIf { it.stage == TrackingStage.Delivered } ?: return null
+        if (newest.stage == TrackingStage.ReadyForPickup && fromDelivery.none { it.stage == TrackingStage.ReadyForPickup }) return null
         val newestAt = DateParser.date(newest.occurredAt) ?: return null
         val deliveredAt = DateParser.date(before.occurredAt) ?: return null
         return before.takeIf { Duration.between(deliveredAt, newestAt) < movedAfterDelivery }

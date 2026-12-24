@@ -189,7 +189,7 @@ export function currentScan<T extends CurrentScanInput>(newestFirst: readonly T[
 
 /**
  * How long after its delivery a scan of the parcel on its way is the round's own bookkeeping rather than news: the
- * carrier's next stop, or the shelf of the point it was dropped at. The server keeps such a parcel delivered
+ * carrier's next stop, or the shelf it was collected from. The server keeps such a parcel delivered
  * (`movedAfterDelivery`, trackingSync.ts), and the apps read its scans the same way.
  */
 export const MOVED_AFTER_DELIVERY_MS = 3_600_000;
@@ -198,19 +198,23 @@ export const MOVED_AFTER_DELIVERY_MS = 3_600_000;
  * The delivery that the scans on the way after it, newest first, leave current: the newest of them came within
  * `MOVED_AFTER_DELIVERY_MS` of it. Undefined when the newest scan is not on the way, when no delivery comes straight
  * before the scans on the way, or when the newest came an hour or more after it, when the carrier has the parcel on its
- * way again.
+ * way again. Undefined too when that newest scan has the parcel ready for pickup and nothing had it wait there before
+ * the delivery: the carrier told the drop-off at the point as a delivery, and the parcel waits for its reader.
  */
 function deliveryKept<T extends CurrentScanInput>(newestFirst: readonly T[]): T | undefined {
   const newest = newestFirst[0];
   if (!newest || !MOVING_STAGES.has(newest.stage as Stage)) return undefined;
-  const before = newestFirst.find((scan) => !MOVING_STAGES.has(scan.stage as Stage));
+  const index = newestFirst.findIndex((scan) => !MOVING_STAGES.has(scan.stage as Stage));
+  const before = newestFirst[index];
+  if (before?.stage !== 'delivered') return undefined;
+  if (newest.stage === 'ready_for_pickup' && !newestFirst.slice(index).some((scan) => scan.stage === 'ready_for_pickup')) return undefined;
   const at = (scan: T) => Date.parse(String(scan.occurredAt ?? scan.occurred_at ?? ''));
-  return before?.stage === 'delivered' && at(newest) - at(before) < MOVED_AFTER_DELIVERY_MS ? before : undefined;
+  return at(newest) - at(before) < MOVED_AFTER_DELIVERY_MS ? before : undefined;
 }
 
 /**
  * The scans, newest first, without those logged after the delivery they leave current (`deliveryKept`): they are the
- * round's next stop or a shelf, nowhere the parcel went on to.
+ * round's next stop or the shelf it was collected from, nowhere the parcel went on to.
  */
 export function withoutScansPastDelivery<T extends CurrentScanInput>(newestFirst: readonly T[]): readonly T[] {
   const current = currentScan(newestFirst.filter((scan) => scan.stage !== 'pending'));

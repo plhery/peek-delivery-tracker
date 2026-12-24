@@ -17,8 +17,18 @@
       "current": ["delivered", "2026-03-03T10:00:00Z"]
     },
     {
-      "name": "the pickup point's shelf scan within the hour after the delivery",
-      "scans": [["delivered", "2026-03-03T09:00:00Z"], ["ready_for_pickup", "2026-03-03T09:59:00Z"]],
+      "name": "the parcel at its pickup point within the hour after the delivery, which was the drop-off there",
+      "scans": [["out_for_delivery", "2026-03-03T07:00:00Z"], ["delivered", "2026-03-03T09:00:00Z"], ["ready_for_pickup", "2026-03-03T09:02:00Z"]],
+      "current": ["ready_for_pickup", "2026-03-03T09:02:00Z"]
+    },
+    {
+      "name": "a scan on the way between that drop-off and the pickup point's",
+      "scans": [["delivered", "2026-03-03T09:00:00Z"], ["in_transit", "2026-03-03T09:20:00Z"], ["ready_for_pickup", "2026-03-03T09:59:00Z"]],
+      "current": ["ready_for_pickup", "2026-03-03T09:59:00Z"]
+    },
+    {
+      "name": "the pickup point's shelf scan within the hour after the parcel that waited there was collected",
+      "scans": [["ready_for_pickup", "2026-03-02T16:00:00Z"], ["delivered", "2026-03-03T09:00:00Z"], ["ready_for_pickup", "2026-03-03T09:10:00Z"]],
       "current": ["delivered", "2026-03-03T09:00:00Z"]
     },
     {

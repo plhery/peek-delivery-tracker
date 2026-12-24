@@ -2403,14 +2403,18 @@ export function returnAfterDelivery(previousStage: string, selectedStage: string
  * the answer show, one of them the carrier's (`carrierRow`; null for a provider's answer), as a transit scan the evening
  * after the delivery. The parcel takes the answer's stage, and the checks of a parcel on its way, as the
  * apps already show its newest scan. A scan within the hour is the round's bookkeeping, and a provider's answer or
- * another carrier's leaves the delivery as it is.
+ * another carrier's leaves the delivery as it is. A parcel first ready for pickup after that delivery waits there from
+ * then, within the hour too: the delivery was its drop-off (`deliveryKept`, src/lib/stages.ts).
  */
 export function movedAfterDelivery(previousStage: string, selectedStage: string | null, rows: readonly JsonObject[],
   answeredAt: number, carrierRow: ((row: JsonObject) => boolean) | null): boolean {
   if (previousStage !== 'delivered' || carrierRow === null || !MOVING_STAGES.has(String(selectedStage))) return false;
+  const at = (row: JsonObject) => Date.parse(String(row.occurred_at ?? ''));
   const deliveries = rows.filter((row) => row.stage === 'delivered');
-  return deliveries.some(carrierRow)
-    && deliveries.every((row) => Date.parse(String(row.occurred_at ?? '')) + MOVED_AFTER_DELIVERY_MS <= answeredAt);
+  const delivered = Math.max(...deliveries.map(at));
+  const droppedOff = selectedStage === 'ready_for_pickup' && answeredAt > delivered
+    && !rows.some((row) => row.stage === 'ready_for_pickup' && at(row) <= delivered);
+  return deliveries.some(carrierRow) && (droppedOff || delivered + MOVED_AFTER_DELIVERY_MS <= answeredAt);
 }
 
 /**

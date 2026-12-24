@@ -866,17 +866,20 @@ private final class LatestEventCache: @unchecked Sendable {
     }
 
     /// How long after its delivery a scan of the parcel on its way is the round's own bookkeeping rather than news: the
-    /// carrier's next stop, or the shelf of the point it was dropped at (`MOVED_AFTER_DELIVERY_MS`, `src/lib/stages.ts`).
+    /// carrier's next stop, or the shelf it was collected from (`MOVED_AFTER_DELIVERY_MS`, `src/lib/stages.ts`).
     private static let movedAfterDelivery: TimeInterval = 3_600
 
     /// The delivery that the scans on the way after it, newest first, leave current: the newest of them came within
-    /// `movedAfterDelivery` of it, and the server keeps such a parcel delivered (`src/lib/stages.ts`).
+    /// `movedAfterDelivery` of it, and the server keeps such a parcel delivered (`src/lib/stages.ts`). None when that
+    /// newest scan has the parcel ready for pickup and nothing had it wait there before the delivery: the carrier told
+    /// the drop-off at the point as a delivery, and the parcel waits for its reader.
     private static func deliveryKept(_ newestFirst: ArraySlice<TrackingEvent>) -> TrackingEvent? {
         guard let newest = newestFirst.first, moving.contains(newest.stage),
-              let before = newestFirst.first(where: { !moving.contains($0.stage) }), before.stage == .delivered,
-              let newestAt = DateParser.date(newest.occurredAt), let deliveredAt = DateParser.date(before.occurredAt)
+              let index = newestFirst.firstIndex(where: { !moving.contains($0.stage) }), newestFirst[index].stage == .delivered,
+              newest.stage != .readyForPickup || newestFirst[index...].contains(where: { $0.stage == .readyForPickup }),
+              let newestAt = DateParser.date(newest.occurredAt), let deliveredAt = DateParser.date(newestFirst[index].occurredAt)
         else { return nil }
-        return newestAt.timeIntervalSince(deliveredAt) < movedAfterDelivery ? before : nil
+        return newestAt.timeIntervalSince(deliveredAt) < movedAfterDelivery ? newestFirst[index] : nil
     }
 
     /// The scan that returned the parcel to its sender, while the scans after it only carry the

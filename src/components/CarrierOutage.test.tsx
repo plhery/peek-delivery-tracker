@@ -47,6 +47,24 @@ describe('a carrier whose site is down', () => {
     expect(screen.queryByText(/tracking is having problems/)).not.toBeInTheDocument();
   });
 
+  it('says neither that nor that a check failed on the card of a parcel its reader has, by the carrier or the reader\'s mark', () => {
+    const row = { id: 'parcel', tracking_number: 'TESTCP00001', carrier: 'colis-prive', created_at: '2026-11-17T12:00:00Z', sync_status: 'error',
+      sync_error: 'carrier:transport', tracking_events: [{ id: 'way', package_id: 'parcel', stage: 'in_transit', description: 'Scan', occurred_at: '2026-11-18T08:00:00Z' }] };
+    const card = (over: object) => {
+      const { container, unmount } = render(<ParcelCard parcel={toParcel({ ...row, ...over } as unknown as ApiPackageRow)} onOpen={vi.fn()} />);
+      const notice = container.querySelector('.parcel-card__notice')?.textContent ?? null;
+      unmount();
+      return notice;
+    };
+    const mark = { marked_delivered_at: '2026-11-20T08:00:00Z' };
+    const outage = { carrier_outage: { carrier: 'colis-prive', since: '2026-11-19T12:20:41Z', tracking_url: PAGE } };
+    expect(card({})).toBe('Couldn’t get the latest update');
+    expect(card(mark)).toBeNull();
+    expect(card(outage)).toBe('Colis Privé’s tracking is having problems');
+    expect(card({ ...outage, ...mark })).toBeNull();
+    expect(card({ tracking_events: [...row.tracking_events, { ...row.tracking_events[0], id: 'end', stage: 'delivered', occurred_at: '2026-11-19T08:00:00Z' }] })).toBeNull();
+  });
+
   it('says so on the parcel\'s page with a link to the carrier\'s own page, promising no time', () => {
     detail();
     expect(screen.getByRole('status')).toHaveTextContent(

@@ -27,7 +27,8 @@ export function attentionNotice(parcel: ParcelWithEvents, reason: ParcelAttentio
  * The chip a parcel's card shows, on the account's list and on a visitor's: `notice` (attentionNotice) unless the status
  * line already says it all, as for customs, a pickup or a return in progress; else the carrier's site being down or its
  * refusing every check, which tells why no update comes, unless the carrier waits on the reader; else a check that failed. A number to check, or a
- * carrier not reached yet, says so in the status line instead.
+ * carrier not reached yet, says so in the status line instead. A parcel delivered, by its carrier's word or its owner's
+ * mark, waits for no update.
  */
 export function cardFlag(parcel: ParcelWithEvents, notice: string | undefined, t: Translate, locale?: string): CardFlag | null {
   const current = currentEvent(parcel.events, parcel.returnHeld);
@@ -36,10 +37,11 @@ export function cardFlag(parcel: ParcelWithEvents, notice: string | undefined, t
   // but not while it takes the parcel back.
   const actionNeeded = !returning && (Boolean(current?.recipientAction) || ['failed_attempt', 'exception'].includes(current?.stage ?? ''));
   const carrierIssue = returning || (!actionNeeded && ['customs', 'ready_for_pickup'].includes(current?.stage ?? ''));
-  const trouble = actionNeeded ? undefined : carrierTrouble(parcel);
+  const delivered = current?.stage === 'delivered';
+  const trouble = actionNeeded || delivered ? undefined : carrierTrouble(parcel);
   const outage = trouble ? carrierTroubleWords(trouble, t, locale).chip : null;
   const text = (notice && !carrierIssue && !outage ? notice : null) ?? outage
-    ?? (parcel.syncStatus === 'error' && !numberToCheck(parcel.syncError) && !awaitedCarrier(parcel) ? t('attention.sync_error') : null);
+    ?? (parcel.syncStatus === 'error' && !delivered && !numberToCheck(parcel.syncError) && !awaitedCarrier(parcel) ? t('attention.sync_error') : null);
   if (!text) return null;
   return { text, calm: text === outage, refusal: text === outage && trouble?.refused === true, icon: notice && actionNeeded ? 'warning' : parcel.syncStatus === 'error' || outage ? 'refresh' : 'clock' };
 }

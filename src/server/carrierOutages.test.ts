@@ -62,6 +62,19 @@ describe('carrier outages', () => {
     }
   });
 
+  it('says nothing, nor of a refusal, once its owner marked the parcel as delivered, until a scan overtakes the mark', async () => {
+    for (const carriers of [client({ 'colis-prive': SINCE }), client({}, { 'colis-prive': SINCE })]) {
+      forgetCarrierOutages();
+      await loadCarrierOutages(carriers, NOW);
+      const waiting = (mark?: string) => withEventPlaces(parcel({ last_synced_at: '2026-11-19T15:00:00Z', ...mark ? { marked_delivered_at: mark } : {},
+        carrier_data: { routing: { last_success_at: '2026-11-19T11:20:00Z', consecutive_failures: 2 } } }));
+      const said = (row: JsonObject) => ['carrier_outage', 'carrier_refusal'].filter((key) => key in row);
+      expect(said(waiting())).toHaveLength(1);
+      expect(said(waiting('2026-11-19T16:00:00Z'))).toEqual([]);
+      expect(said(waiting('2026-11-19T06:00:00Z'))).toHaveLength(1);
+    }
+  });
+
   it('serves parcels without it when the list cannot be read, and keeps a list read lately', async () => {
     const failing = { ...client({}), carrierOutages: vi.fn(async () => { throw new Error('down'); }) };
     await loadCarrierOutages(failing, NOW);

@@ -694,7 +694,7 @@ function placeLenders(row: JsonObject): Map<string, JsonObject[]> {
  * Who took the parcel is named where the carrier's words name someone (`withReceivedBy`). A parcel an app added from a
  * shop says so (`shop`) and shows the updates the phone read beside the server's (shopImport/served.ts). One its owner
  * marked as delivered is served with the mark while nothing its carrier said overtook it (`marked_delivered_at`,
- * `servedMark`), and with no passed day, delivery round or Peek AI estimate.
+ * `servedMark`), and with no passed day, delivery round, Peek AI estimate or trouble at its carrier.
  */
 export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, destination: withDestination = false, storedLink = true }:
   { peekAi?: boolean; destination?: boolean; storedLink?: boolean } = {}): JsonObject {
@@ -711,8 +711,8 @@ export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, de
   const ahead = servedWrittenAhead(answered);
   const written = ahead ? placedSteps(row, servedWrittenSteps(answered, shown)) : [];
   const stopped = ahead ? writtenDeliveryChecksStop(answered, shown) : null;
-  const outage = servedCarrierOutage(row, shown, { storedLink });
-  const refusal = outage ? null : servedCarrierRefusal(row, shown, { storedLink });
+  const outage = marked ? null : servedCarrierOutage(row, shown, { storedLink });
+  const refusal = marked || outage ? null : servedCarrierRefusal(row, shown, { storedLink });
   const back = marked ? null : returnScan(served, shown);
   const sentBack = !marked && servedSentBack(served, shown, back !== null);
   // A parcel its owner has in hand is expected no more, nor is one on its way back, whose steps to its reader and pickup

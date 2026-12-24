@@ -919,7 +919,8 @@ struct ToastLayout: Layout {
         let under = stacks || (end != nil && Self.goesUnder(
             word: subviews[2].sizeThatFits(.unspecified).width, room: room, height: beside.height, line: whole.height, lines: lines))
         guard under else {
-            let height = max(lead.height, beside.height, ending.height)
+            // Two lines at the usual text size stand in the toast's least height; more, or larger ones, keep its edges.
+            let height = max(lead.height, beside.height + 18, ending.height)
             func middle(_ size: CGSize) -> CGFloat { (height - size.height) / 2 }
             var frames = [0: CGRect(origin: CGPoint(x: 0, y: middle(lead)), size: lead),
                           1: CGRect(origin: CGPoint(x: start, y: middle(beside)), size: beside)]

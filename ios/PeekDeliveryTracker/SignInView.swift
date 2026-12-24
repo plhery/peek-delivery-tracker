@@ -383,20 +383,31 @@ struct PeekLockup: View {
     var body: some View {
         HStack(spacing: 9) {
             PeekMark(size: 28)
-            VStack(alignment: .leading, spacing: 0) {
-                Text(localizer.text("app.title"))
-                    .font(.system(size: nameSize, weight: .bold))
-                    .tracking(-0.4)
-                    .foregroundStyle(Brand.ink)
-                Text(localizer.text("native.tagline"))
-                    .font(.system(size: taglineSize))
-                    .foregroundStyle(Brand.inkSoft)
+            // The tagline is written smaller, then left out, rather than cut off beside a narrow phone's buttons.
+            ViewThatFits(in: .horizontal) {
+                words(tagline: taglineSize)
+                words(tagline: taglineSize * 0.8)
+                words(tagline: nil)
             }
-            .lineLimit(1)
-            .minimumScaleFactor(0.7)
         }
         .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .accessibilityElement(children: .combine)
+    }
+
+    private func words(tagline: CGFloat?) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text(localizer.text("app.title"))
+                .font(.system(size: nameSize, weight: .bold))
+                .tracking(-0.4)
+                .foregroundStyle(Brand.ink)
+            if let tagline {
+                Text(localizer.text("native.tagline"))
+                    .font(.system(size: tagline))
+                    .foregroundStyle(Brand.inkSoft)
+            }
+        }
+        .lineLimit(1)
+        .minimumScaleFactor(0.7)
     }
 }
 

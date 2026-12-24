@@ -5386,7 +5386,7 @@ final class SessionIsolationTests: XCTestCase {
         try await authorize(session)
         XCTAssertFalse(session.signInExpired)
         try await session.signOut()
-        XCTAssertTrue(signedOut(session))
+        XCTAssertTrue(session.isGuest)
         XCTAssertFalse(session.signInExpired)
 
         // The refresh goes through, and the API refuses its token too.

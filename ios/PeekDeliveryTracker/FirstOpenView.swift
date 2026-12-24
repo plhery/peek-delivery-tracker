@@ -584,13 +584,17 @@ private struct FirstOpenMasthead: View {
 
     var body: some View {
         HStack {
-            PeekLockup().clearOfWindowControls()
+            PeekLockup().clearOfWindowControls().layoutPriority(1)
             Spacer()
             HStack(spacing: 8) {
                 settingsButton
+                // On one line, as large as a navigation bar's button gets: more would leave a narrow phone no room for
+                // the app's name.
                 Button(localizer.text("arrival.signInTitle")) { session.showSignIn() }
                     .drawnButton()
                     .font(.subheadline.weight(.medium))
+                    .fixedSize()
+                    .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                     .foregroundStyle(Brand.ink)
                     .padding(.horizontal, 14)
                     .frame(minHeight: 44)

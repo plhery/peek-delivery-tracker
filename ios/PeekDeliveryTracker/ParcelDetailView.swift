@@ -1947,6 +1947,20 @@ struct ChangeCarrierView: View {
             }
             .navigationTitle(localizer.text("detail.changeCarrier"))
             .navigationBarTitleDisplayMode(.inline)
+            #if os(iOS)
+            // Between two long buttons the title takes two lines rather than being cut off.
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    ViewThatFits(in: .horizontal) {
+                        Text(localizer.text("detail.changeCarrier")).font(.headline).lineLimit(1)
+                        Text(localizer.text("detail.changeCarrier")).font(.subheadline.weight(.semibold)).lineLimit(1)
+                        Text(localizer.text("detail.changeCarrier")).font(.footnote.weight(.semibold))
+                            .multilineTextAlignment(.center).lineLimit(2).fixedSize(horizontal: false, vertical: true)
+                    }
+                    .accessibilityAddTraits(.isHeader)
+                }
+            }
+            #endif
             #if os(macOS)
             // Sections as iOS draws them, rather than labels in a column beside their fields.
             .formStyle(.grouped)

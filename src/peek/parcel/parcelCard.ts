@@ -10,7 +10,7 @@ import {
 } from '../../lib/parcelStatus';
 import { awaitingHandover, currentEvent, heldReturn, isFinal, returnInProgress } from '../../lib/stages';
 import type { CarrierId } from '../../types';
-import { isWrappedGift, maskedNumber, type ParcelLinkView } from '../links';
+import { isWrappedGift, maskedNumber, type ParcelLinkView } from '../linkModel';
 import type { ParcelLinkState } from '../useParcelLink';
 import { forgetDate, giftArrival, giftDelivered, journeyEndedBefore, parcelDetail, parcelFlag, parcelHeadline, parcelStage, previousEstimateLine, type Wording } from './summary';
 
@@ -86,11 +86,14 @@ export function parcelCard({ view, trouble, name: named, shop: from, offline: di
 
   const final = !!stage && isFinal(stage);
   const afterwards = journeyEndedBefore(parcel, now);
-  // Later, a phone's card has no map: the page winds down.
-  const mapped = !present && (wide || !afterwards);
-  const placed = mapped && hasPlace(parcel.events);
-  const beside = wide && placed && !present;
-  const figure: 'map' | 'kraft' | 'hero' | 'none' = present ? 'hero' : !wide && placed ? 'map' : delivered && !afterwards ? 'hero' : beside && !afterwards ? 'none' : 'kraft';
+  const layoutOn = (wide: boolean) => {
+    // Later, a phone's card has no map: the page winds down.
+    const mapped = !present && (wide || !afterwards);
+    const placed = mapped && hasPlace(parcel.events);
+    const beside = wide && placed && !present;
+    const figure: 'map' | 'kraft' | 'hero' | 'none' = present ? 'hero' : !wide && placed ? 'map' : delivered && !afterwards ? 'hero' : beside && !afterwards ? 'none' : 'kraft';
+    return { mapped, beside, figure };
+  };
 
   // Handed from one carrier to another, or about to be, the card carries both marks and says who delivers, as a parcel's
   // own card does. So does a gift's: its journey tells the country it comes from anyway, and the one who rings is news.
@@ -98,11 +101,10 @@ export function parcelCard({ view, trouble, name: named, shop: from, offline: di
   const delivering = carrierKnown && deliveringId ? carrierInfo(deliveringId, locale) : null;
   const deliveryNote = delivering ? t(deliveryLineKey(parcel, stage), { carrier: delivering.name }) : null;
   // Someone the link was shared with reads above the card how long it works; the owner reads the date at the foot.
-  const forgetOn = forgetDate(link.forgetAt, languageTag);
-  const worksUntil = !owner && !present && final ? forgetOn : null;
+  const worksUntil = !owner && !present && final ? forgetDate(link.forgetAt, languageTag) : null;
   return {
     stage, final, delivered, owner, wrapped, opened, present, name, shop, displayed, moving, carrierKnown, placeholder, number, headline, roundOver, passedDay, detail,
-    offline, down, failing, flag, scan, outage, outageFlag, writtenOnly, writtenStep, flagSaysWritten, afterwards, mapped, beside, figure, delivering, deliveryNote, forgetOn, worksUntil,
+    offline, down, failing, flag, scan, outage, outageFlag, writtenOnly, writtenStep, flagSaysWritten, afterwards, ...layoutOn(wide), layoutOn, delivering, deliveryNote, worksUntil,
   };
 }
 
@@ -149,6 +151,19 @@ export function cardNotes(view: ParcelLinkView, card: ParcelCard, { checking, pr
         : scheduledDelivery(parcel, stage) ? { estimates: displayed.id }
           : heldReturn(parcel, stage) ? t('parcel.returnUnderWay', { carrier: displayed.name }) : null,
   ].filter((note) => !!note) as (string | EstimatesLine)[];
+}
+
+/**
+ * The card where all its lines are text, for whoever draws it with less than the whole page: the page's first part
+ * (`EarlyParcel`), and the server (`sentCard`). Null for one that needs more: a gift, a number without a carrier, and a
+ * line with a carrier's help page in it.
+ */
+export function plainCard(page: Parameters<typeof parcelCard>[0], { checking, previousEstimate }: Pick<ParcelLinkState, 'checking' | 'previousEstimate'>, wording: PageWording) {
+  const card = parcelCard(page, wording);
+  if (card.present || !card.carrierKnown) return null;
+  const notes = cardNotes(page.view, card, { checking, previousEstimate, unknownNote: () => '' }, wording);
+  const lines = notes.filter((note) => typeof note === 'string');
+  return lines.length === notes.length ? { ...card, notes: lines } : null;
 }
 
 /** What the card says of a check with the carrier: still at it from 10 s, or that the carrier didn't answer. */

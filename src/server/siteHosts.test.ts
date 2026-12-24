@@ -192,6 +192,14 @@ describe('the page proxy', () => {
     for (const path of ['/', '/privacy', '/apps']) expect(rewrite(path), path).toBeNull();
   });
 
+  it('never lets a parcel’s page, which is sent with its status, be stored, and answers no fetch ahead of a visit', () => {
+    const path = '/p/k7Qm2xHd9RtW';
+    expect(page(`https://peek.example.test${path}`, { headers: { host: 'peek.example.test' } }).headers.get('cache-control')).toBe('private, no-store');
+    expect(unstable_doesMiddlewareMatch({ config, url: path })).toBe(true);
+    // Without the proxy's headers such a page is sent without the card (openedParcel.ts).
+    for (const ahead of [{ 'next-router-prefetch': '1' }, { purpose: 'prefetch' }]) expect(unstable_doesMiddlewareMatch({ config, url: path, headers: ahead })).toBe(false);
+  });
+
   it('answers `/track/<text>` with the 404 page where the text is no number’s', () => {
     const rewrite = (path: string) => page(`https://peek.example.test${path}`, { headers: { host: 'peek.example.test' } }).headers.get('x-middleware-rewrite');
     for (const path of ['/track', '/track/TEST0001', '/track/0123%204567%208901']) expect(rewrite(path), path).toBeNull();

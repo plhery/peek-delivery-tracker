@@ -67,6 +67,7 @@ import { copyText, shareParcelLink } from './parcel/share';
 import { LinkShareSheet } from './parcel/ShareSheet';
 import {
   capitalized,
+  forgetDate,
   momentLabel,
   parcelFreshness,
   parcelTabTitle,
@@ -160,7 +161,7 @@ export function ParcelPage({ linkId, entrance, state, view, onHome }: {
   }, wording);
   const {
     stage, final, delivered, owner, wrapped, opened, present, name, shop, moving, carrierKnown, placeholder, number, headline, roundOver, passedDay, detail,
-    offline, down, failing, flag, scan, outage, outageFlag, writtenOnly, writtenStep, afterwards, beside, figure, delivering, forgetOn, worksUntil,
+    offline, down, failing, flag, scan, outage, outageFlag, writtenOnly, writtenStep, afterwards, beside, figure, delivering, worksUntil,
   } = card;
   const displayed = carrierInfo(card.displayed.id, locale);
   useShopShown('shop-badge-page-shown', linkId, shop);
@@ -443,6 +444,7 @@ export function ParcelPage({ linkId, entrance, state, view, onHome }: {
     onOpen: openAlerts,
   } : undefined;
   const bell = canPing && wrapped && <CardBell label={t(alert ? 'alerts.action.on' : 'alerts.action.ping')} on={!!alert} onOpen={openAlerts} />;
+  const forgetOn = forgetDate(link.forgetAt, languageTag);
   const forgetLine = forgetOn ? t('link.forget.on', { date: forgetOn }) : null;
   // Nothing of the sample is stored, so there is nothing to promise to forget.
   const promise = sample || worksUntil ? null : final ? forgetLine : link.kind === 'lookup' ? t('link.forget.promise') : null;

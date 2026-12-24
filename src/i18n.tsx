@@ -14,7 +14,7 @@ import {
 import { detectLocale, documentLanguage, isLocale, languagePath, LOCALE_COOKIE, manifestPath, pathLanguage, SUPPORTED_LOCALES, type Locale } from './lib/locale';
 import { languageTags, translateMessage, type MessageKey, type Messages, type Translate } from './lib/messages';
 import {
-  browserDistanceUnit, browserWeightUnit, clockPreference, distancePreference, localeUses24HourTime, weightFromDistance, weightPreference,
+  browserDistanceUnit, browserWeightUnit, CLOCK_STORAGE_KEY, clockPreference, distancePreference, localeUses24HourTime, weightFromDistance, weightPreference,
   type ClockPreference, type DistancePreference, type WeightPreference, type WeightUnit,
 } from './lib/units';
 import type { DistanceUnit } from './components/map/route';
@@ -38,7 +38,6 @@ export {
 export type { MessageKey, Messages, Translate };
 
 const STORAGE_KEY = 'deliveryTrackerLocale';
-const CLOCK_STORAGE_KEY = 'deliveryTrackerClock';
 const DISTANCE_STORAGE_KEY = 'deliveryTrackerDistanceUnit';
 const WEIGHT_STORAGE_KEY = 'deliveryTrackerWeightUnit';
 

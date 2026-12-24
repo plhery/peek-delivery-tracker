@@ -630,13 +630,13 @@ export function isWrappedGift({ link, package: row }: StoredParcelLink): boolean
  */
 export function publicParcelResponse(
   found: StoredParcelLink, alerts: ApiParcelAlerts,
-  { peekAi = true, inputs = { phoneDigits: false } }: { peekAi?: boolean; inputs?: ClientInputs } = {},
+  { peekAi = true, inputs = { phoneDigits: false } }: { peekAi?: boolean | 'uncounted'; inputs?: ClientInputs } = {},
 ): ApiPublicParcelResponse {
   const { link } = found;
   const owner = link.owner === true;
   const wrapped = isWrappedGift(found);
   // As every client is served it: a placeholder number's parcel without what was stored from it, for one.
-  const row = withEventPlaces(found.package, { peekAi: peekAi && !wrapped, destination: owner, storedLink: false });
+  const row = withEventPlaces(found.package, { peekAi: !wrapped && peekAi, destination: owner, storedLink: false });
   const numberShown = owner || (link.show_number === true && !wrapped);
   const trackingNumber = String(row.tracking_number ?? '');
   const storedEvents = Array.isArray(row.tracking_events) ? row.tracking_events.filter(isRecord) : [];
@@ -778,15 +778,20 @@ export function publicParcelResponse(
 
 /** What someone holding only the link gets: the parcel as a viewer sees it, or why not. */
 export type ViewerParcel =
-  | { status: 'shown'; parcel: ApiPublicParcelResponse; wrappedGift: boolean }
+  | {
+    status: 'shown'; parcel: ApiPublicParcelResponse; wrappedGift: boolean;
+    /** Whether Peek AI doubts the carrier's date, which the page writes beside it. Asking is not showing its estimate. */
+    doubted: () => boolean;
+  }
   | { status: 'stopped' }
   | { status: 'unavailable' };
 
 /**
- * A link as a viewer sees it, for the page's metadata and preview image: they
- * are built from this answer, never from the stored row, so a gift on its way
- * says no more there than on the page. `wrappedGift` tells them to speak of a
- * gift. Reading it is not an opening of the link.
+ * A link as a viewer sees it, for the page's metadata and preview image, and
+ * the card sent with the page: they are built from this answer, never from the
+ * stored row, so a gift on its way says no more there than on the page.
+ * `wrappedGift` tells them to speak of a gift. Reading it is not an opening of
+ * the link.
  */
 export async function viewerParcel(service: SupabaseServiceClient, linkId: string): Promise<ViewerParcel> {
   const [found] = await Promise.all([isParcelLinkId(linkId) ? service.publicParcel(linkId, null, false) : null, loadCarrierOutages(service)]);
@@ -794,5 +799,8 @@ export async function viewerParcel(service: SupabaseServiceClient, linkId: strin
   if (found === 'stopped') return { status: 'stopped' };
   // The page's metadata and preview image say nothing of Peek AI.
   const parcel = publicParcelResponse(found, parcelAlerts(service), { peekAi: false });
-  return { status: 'shown', parcel, wrappedGift: isWrappedGift(found) };
+  return {
+    status: 'shown', parcel, wrappedGift: isWrappedGift(found),
+    doubted: () => publicParcelResponse(found, parcelAlerts(service), { peekAi: 'uncounted' }).package.peek_ai?.says === 'later',
+  };
 }

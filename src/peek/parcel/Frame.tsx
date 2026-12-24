@@ -14,7 +14,8 @@ let homeHeld = false;
 
 /** The page's frame: the name that leads home, the page's own controls, and the tab's title. */
 export function Shell({ title, onHome, controls, banner, brand, entrance, live, news, children }: {
-  title: string;
+  /** Null while the tab keeps the title the page was sent with. */
+  title: string | null;
   onHome: () => void;
   controls?: ReactNode;
   banner?: ReactNode;

@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import fixtures from '../../contracts/fixtures/delivery-api.json';
 import { ENTRY_HINT_BOOTSTRAP } from '../lib/entryHintConfig';
-import { EARLY_READ_BOOTSTRAP, PREPAINT_BOOTSTRAP, takeEarlyRead } from './earlyRead';
+import { CLOCK_STORAGE_KEY, localeUses24HourTime } from '../lib/units';
+import { EARLY_READ_BOOTSTRAP, PREPAINT_BOOTSTRAP, SENT_CARD_MARK, takeEarlyRead } from './earlyRead';
 import { PARCEL_LINK_ID_ALPHABET } from './linkModel';
 import { createApiLinks } from './links';
 import { RECENTS_STORAGE_KEY } from './recents';
@@ -16,7 +17,7 @@ const open = (path = `/p/${ID}`) => { history.replaceState(null, '', path); new 
 beforeEach(() => { early.mockReset().mockImplementation(async () => answer()); vi.stubGlobal('fetch', early); });
 afterEach(() => {
   vi.unstubAllGlobals(); vi.useRealTimers(); vi.restoreAllMocks();
-  localStorage.clear(); history.replaceState(null, '', '/'); delete window.peekEarlyRead;
+  localStorage.clear(); history.replaceState(null, '', '/'); delete window.peekEarlyRead; delete document.documentElement.dataset[SENT_CARD_MARK]; process.env.TZ = 'UTC';
 });
 
 describe('the parcel request that starts before the page’s code', () => {
@@ -102,5 +103,59 @@ describe('the parcel request that starts before the page’s code', () => {
     history.replaceState(null, '', `/p/${ID}`);
     expect(() => new Function(PREPAINT_BOOTSTRAP)()).not.toThrow();
     expect(early).not.toHaveBeenCalled();
+  });
+});
+
+describe('the mark of who reads a parcel’s page, for the card sent with it', () => {
+  const mark = () => {
+    const found = document.documentElement.dataset[SENT_CARD_MARK];
+    delete document.documentElement.dataset[SENT_CARD_MARK];
+    return found;
+  };
+
+  it('tells the reader’s day beside UTC’s, and their clock', () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    localStorage.setItem(CLOCK_STORAGE_KEY, '24');
+    const read = (place: string, now: string) => { process.env.TZ = place; vi.setSystemTime(now); open(); return mark(); };
+    expect(read('Europe/Zurich', '2026-12-31T22:30:00Z')).toBe('0h24');
+    expect(read('Europe/Zurich', '2026-12-31T23:30:00Z')).toBe('1h24');
+    expect(read('America/Los_Angeles', '2027-01-01T07:30:00Z')).toBe('-1h24');
+    expect(read('Pacific/Auckland', '2026-12-31T10:30:00Z')).toBe('0h24');
+    expect(read('Pacific/Auckland', '2026-12-31T11:30:00Z')).toBe('1h24');
+    localStorage.setItem(CLOCK_STORAGE_KEY, '12');
+    expect(read('UTC', '2026-12-31T11:30:00Z')).toBe('0h12');
+    // Without a choice in Settings, the browser's own clock, as the page reads it.
+    for (const saved of [null, 'auto']) {
+      if (saved) localStorage.setItem(CLOCK_STORAGE_KEY, saved); else localStorage.removeItem(CLOCK_STORAGE_KEY);
+      expect(read('UTC', '2026-12-31T11:30:00Z')).toBe(localeUses24HourTime() ? '0h24' : '0h12');
+      const other = vi.spyOn(Intl.DateTimeFormat.prototype, 'resolvedOptions').mockReturnValue({ hourCycle: localeUses24HourTime() ? 'h12' : 'h23' } as Intl.ResolvedDateTimeFormatOptions);
+      expect(read('UTC', '2026-12-31T11:30:00Z')).toBe(localeUses24HourTime() ? '0h24' : '0h12');
+      other.mockRestore();
+    }
+  });
+
+  it('withholds a stranger’s card from a browser that has more to show', () => {
+    open(`/p/${ID}#n=Shoes`);
+    expect(mark()).toBe('withheld');
+    localStorage.setItem(RECENTS_STORAGE_KEY, JSON.stringify([{ id: ID }]));
+    open();
+    expect(mark()).toBe('withheld');
+    localStorage.setItem(RECENTS_STORAGE_KEY, JSON.stringify([{ id: 'n4Tz8wKc3YpB' }]));
+    open();
+    expect(mark()).toMatch(/^-?[01]h(24|12)$/);
+    // A saved sign-in, until it is signed out.
+    localStorage.setItem('sb-example-auth-token', '{}');
+    open();
+    expect(mark()).toBe('withheld');
+    localStorage.setItem('sb-example-auth-token.signed-out', 'true');
+    open();
+    expect(mark()).toMatch(/^-?[01]h(24|12)$/);
+  });
+
+  it('marks nothing elsewhere, nor where storage is out of reach', () => {
+    for (const path of ['/', '/p/sample', `/i/${ID}`]) { open(path); expect(mark()).toBeUndefined(); }
+    vi.stubGlobal('localStorage', { getItem: () => { throw new DOMException('denied', 'SecurityError'); } });
+    open();
+    expect(mark()).toBeUndefined();
   });
 });

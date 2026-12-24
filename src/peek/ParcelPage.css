@@ -1,10 +1,22 @@
 /* The parcel page. The card and everything that speaks for the parcel take the carrier's colours. */
-.peekp {
+.peekp, .peekp-sent {
   --tone: light-dark(var(--carrier-ink-light, #5f6a5a), var(--carrier-ink-dark, #c2baaa));
   --tone-surface: light-dark(var(--carrier-surface-light, #eceee7), var(--carrier-surface-dark, #322f28));
   --carrier-brand: light-dark(var(--carrier-brand-light, #20251e), var(--carrier-brand-dark, #faf6eb));
-  min-height: 100dvh; padding-bottom: max(28px, env(safe-area-inset-bottom));
 }
+.peekp { min-height: 100dvh; padding-bottom: max(28px, env(safe-area-inset-bottom)); }
+/* The card sent with the page (SentPage.tsx) stands once for each kind of reader it reads otherwise for, and for each width
+   of the screen: the page's first script marks which one this is, and any other sees that the page is on its way. */
+.peekp-sent, .peekp-sent__wide, .peekp-sent__instead { display: none; }
+:root:not([data-sent-card]) .peekp-sent__instead, :root[data-sent-card="withheld"] [data-readers~="withheld"],
+:root[data-sent-card="-1h24"] [data-readers~="-1h24"], :root[data-sent-card="-1h12"] [data-readers~="-1h12"],
+:root[data-sent-card="0h24"] [data-readers~="0h24"], :root[data-sent-card="0h12"] [data-readers~="0h12"],
+:root[data-sent-card="1h24"] [data-readers~="1h24"], :root[data-sent-card="1h12"] [data-readers~="1h12"] { display: block; }
+@media (min-width: 1100px) {
+  .peekp-sent__phone { display: none; }
+  .peekp-sent__wide { display: block; }
+}
+.peekp-shape { visibility: hidden; }
 /* A page opened from the front door lies over it and scrolls on its own; it moves and scales from its top left corner
    when it leaves or returns to its card. */
 .sheet-backdrop.peekp-backdrop { display: block; padding: 0; z-index: 40; }

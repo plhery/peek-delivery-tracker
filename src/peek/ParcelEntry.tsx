@@ -9,9 +9,11 @@ import type { CarrierId, ParcelWithEvents } from '../types';
 import { parcelLinkErrorKey, type ParcelLinkView } from './links';
 import { EarlyParcel } from './parcel/EarlyParcel';
 import { Gone, Leave, Shell } from './parcel/Frame';
+import { SentPage } from './parcel/SentPage';
 import { parcelCode } from './parcelCode';
 import { PIP_TRANSITION_NAME } from './route';
 import { SAMPLE_LINK_ID } from './sample';
+import { useSentCard } from './SentCardProvider';
 import { usePeekSession } from './session';
 import { useParcelLink } from './useParcelLink';
 
@@ -58,6 +60,8 @@ function Page({ linkId, entrance = 'direct', initial }: {
   const whole = parcelCode.useCode(false);
   const [linkless, setLinkless] = useState(false);
   const [entered, setEntered] = useState(false);
+  // What the server sent with the page stands until the whole page does, wherever the page's first part can't tell more.
+  const sent = useSentCard(linkId, entered || (state.status !== 'loading' && !state.view));
   const linked = useCarrierPages(state.view ? linkedCarriers(state.view.parcel) : [], useCallback(() => setLinkless(true), []));
   const signedIn = session.account === 'signed-in';
   const sample = linkId === SAMPLE_LINK_ID;
@@ -70,16 +74,19 @@ function Page({ linkId, entrance = 'direct', initial }: {
 
   if (state.status === 'unavailable') return <Gone onHome={home} />;
   if (state.status === 'stopped') return <Gone stopped onHome={home} />;
-  const waiting = <Shell onHome={home} title={`${t('status.syncing')} · ${t('app.title')}`} entrance={entrance}>
+  const pip = <div className="peekp-pip peekp-pip--hero" style={{ viewTransitionName: PIP_TRANSITION_NAME }}><ParcelIllustration /></div>;
+  const syncing = <p role="status">{t('status.syncing')}</p>;
+  const waiting = sent && !state.trouble ? <SentPage {...sent} onHome={home} instead={<div className="peekp-waiting">{pip}{syncing}</div>} />
+    : <Shell onHome={home} title={`${t('status.syncing')} · ${t('app.title')}`} entrance={entrance}>
     <div className="peekp-waiting">
-      <div className="peekp-pip peekp-pip--hero" style={{ viewTransitionName: PIP_TRANSITION_NAME }}><ParcelIllustration /></div>
+      {pip}
       {/* The server down for maintenance: the page asks again by itself. */}
-      {state.view ? <p role="status">{t('status.syncing')}</p>
+      {state.view ? syncing
         : state.trouble?.down ? <p role="status">{maintenanceText(state.trouble.down, null, 'parcel', { t, languageTag, use24HourTime })}</p>
         : state.trouble ? <>
           <p role="alert">{t(parcelLinkErrorKey(state.trouble))}</p>
           <button type="button" className="button button--secondary" disabled={state.refreshing} onClick={() => void state.refresh()}>{t('app.tryAgain')}</button>
-        </> : <p role="status">{t('status.syncing')}</p>}
+        </> : syncing}
     </div>
   </Shell>;
   if (!state.view) return waiting;

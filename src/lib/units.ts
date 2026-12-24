@@ -6,6 +6,9 @@ export type DistancePreference = 'auto' | DistanceUnit;
 export type WeightUnit = 'kg' | 'lb';
 export type WeightPreference = 'auto' | WeightUnit;
 
+/** Where the clock choice is saved. */
+export const CLOCK_STORAGE_KEY = 'deliveryTrackerClock';
+
 /** A saved clock choice; anything else, or nothing, follows the browser. */
 export function clockPreference(saved: string | null): ClockPreference {
   return saved === '24' || saved === '12' ? saved : 'auto';

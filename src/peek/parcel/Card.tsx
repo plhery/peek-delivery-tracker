@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactElement, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ComponentProps, type ReactElement, type ReactNode } from 'react';
 import { AutoCarrierNotice } from '../../components/AutoCarrierNotice';
 import { CarrierMark } from '../../components/CarrierMark';
 import { Icon, PARCEL, ParcelIllustration } from '../../components/Icon';
@@ -94,11 +94,13 @@ const FLAG_ICONS: Record<ParcelAttention, ReactNode> = {
  * the open box in the middle (`hero`), or not at all when the map beside the
  * card has him.
  */
-export function LinkCard({ parcel, stage, written, carrier, delivery, headline, name, shop = null, detail, detailMark, detailMuted, notes, flag, outage, figure, number, map, bell, settled, gift, sweep, check, early = false }: {
-  parcel: ParcelWithEvents;
+export function CardFace({ stage, written, returning, sentBack, carrier, delivery, headline, name, shop = null, detail, detailMark, detailMuted, notes, flag, outage, changed, figure, number, map, bell, settled, gift, sweep, check, early = false }: {
   stage: Stage | null;
   /** The stage the carrier's route written in advance reaches past the scans (`writtenAheadStep`), dashed on the track. */
   written?: Stage | null;
+  /** On its way back to its sender, and back with them. */
+  returning: boolean;
+  sentBack: boolean;
   /** Null while no carrier is known. */
   carrier: CardCarrier | null;
   /** The carrier that delivers a parcel handed over by the first: its mark stands under the first one. */
@@ -107,16 +109,18 @@ export function LinkCard({ parcel, stage, written, carrier, delivery, headline, 
   name: string | null;
   /** The shop it came from: its pill stands beside the carrier's mark where it has room, else under the marks. */
   shop?: FromShop | null;
-  detail: string | null;
+  detail: ReactNode;
   /** The detail is a day that passed ("Was expected Tue 17 Nov"), said quietly. */
   /** What follows the detail on its line: Peek AI's "?" after a date of the carrier's that it doubts. */
   detailMark?: ReactNode;
   detailMuted?: boolean;
   /** Each a line of text, or an element with its own key. */
   notes: readonly (string | ReactElement)[];
-  flag: ParcelAttention | null;
+  flag: { reason: ParcelAttention; words: ReactNode } | null;
   /** The carrier's site down, said calmly in place of the flag. */
   outage?: string | null;
+  /** The line on a carrier Peek corrected a moment ago. */
+  changed: ReactNode;
   figure: 'map' | 'kraft' | 'hero' | 'none';
   /** What the label on Pip's side says: the number, masked for a viewer. */
   number: string | null;
@@ -139,7 +143,7 @@ export function LinkCard({ parcel, stage, written, carrier, delivery, headline, 
   /** The page's code is still on its way: the box of a parcel that arrived waits, closed, for the whole page to open it. */
   early?: boolean;
 }) {
-  const { languageTag, t } = useI18n();
+  const { t } = useI18n();
   const open = stage === 'delivered' && !early;
   const present = gift === 'wrapped' || gift === 'opened';
   const card = useRef<HTMLElement>(null);
@@ -175,12 +179,23 @@ export function LinkCard({ parcel, stage, written, carrier, delivery, headline, 
         {detail && <p className={`peekp-card__detail${detailMuted ? ' peekp-card__detail--muted' : ''}${sweep ? ' check-sweep' : ''}`}>{detail}{detailMark}</p>}
         {check && <p className={`peekp-card__check${check.failed ? ' peekp-card__check--failed' : ''}`} aria-hidden="true">{check.words}</p>}
         {notes.map((note) => <p key={typeof note === 'string' ? note : note.key} className="peekp-card__note">{note}</p>)}
-        <AutoCarrierNotice parcel={parcel} className="peekp-card__note" />
+        {changed}
       </div>
       {figure === 'kraft' && <KraftPip carrier={carrier} number={number} open={open} hero={false} sparks={settled && stage !== 'delivered'} />}
     </div>
     {outage ? <p className="peekp-card__flag peekp-card__flag--calm"><Icon name="refresh" /><span>{outage}</span></p>
-      : flag && <p className="peekp-card__flag">{FLAG_ICONS[flag]}<span>{attentionLabel(flag, parcel, t, languageTag)}</span></p>}
-    {gift !== 'opened' && <div className="peekp-card__progress"><ProgressTrack stage={stage} written={written} returning={returnInProgress(parcel)} sentBack={wasSentBack(parcel)} /></div>}
+      : flag && <p className="peekp-card__flag">{FLAG_ICONS[flag.reason]}<span>{flag.words}</span></p>}
+    {gift !== 'opened' && <div className="peekp-card__progress"><ProgressTrack stage={stage} written={written} returning={returning} sentBack={sentBack} /></div>}
   </section>;
+}
+
+/** The card of a parcel the page has read. */
+export function LinkCard({ parcel, flag, ...face }: Omit<ComponentProps<typeof CardFace>, 'flag' | 'returning' | 'sentBack' | 'changed'> & {
+  parcel: ParcelWithEvents;
+  flag: ParcelAttention | null;
+}) {
+  const { languageTag, t } = useI18n();
+  return <CardFace {...face} returning={returnInProgress(parcel)} sentBack={wasSentBack(parcel)}
+    flag={flag && { reason: flag, words: attentionLabel(flag, parcel, t, languageTag) }}
+    changed={<AutoCarrierNotice parcel={parcel} className="peekp-card__note" />} />;
 }

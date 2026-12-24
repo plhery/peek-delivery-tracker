@@ -707,7 +707,8 @@ function placeLenders(row: JsonObject): Map<string, JsonObject[]> {
  * (`sent_back`, sentBack.ts),
  * and one Peek has a strong hint for says when Peek thinks it will
  * come (`peek_ai`, peekAi.ts), unless its carrier has planned the delivery among its steps or writes the timeline
- * ahead, or the caller shows no estimate (`peekAi: false`: emails, friends' passports, a link's preview). The owner's own routes also name the town
+ * ahead, or the caller shows no estimate (`peekAi: false`: emails, friends' passports, a link's preview); a caller that only
+ * asks whether there is one doesn't count it as shown (`peekAi: 'uncounted'`). The owner's own routes also name the town
  * the parcel is addressed to (`destination: true`, `destination_place`, destinationPlace.ts), which no one else reads.
  * Who took the parcel is named where the carrier's words name someone (`withReceivedBy`). A parcel an app added from a
  * shop says so (`shop`) and shows the updates the phone read beside the server's (shopImport/served.ts). One its owner
@@ -715,7 +716,7 @@ function placeLenders(row: JsonObject): Map<string, JsonObject[]> {
  * `servedMark`), and with no passed day, delivery round, Peek AI estimate or trouble at its carrier.
  */
 export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, destination: withDestination = false, storedLink = true }:
-  { peekAi?: boolean; destination?: boolean; storedLink?: boolean } = {}): JsonObject {
+  { peekAi?: boolean | 'uncounted'; destination?: boolean; storedLink?: boolean } = {}): JsonObject {
   row = withReceivedBy(withShopReading(row));
   const shown = shownEvents(row);
   const placed = placedEvents(row);
@@ -742,7 +743,7 @@ export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, de
   const lastDay = marked || back ? null : shownLastDay(row, served, deliveryToday(row, new Date()));
   // A carrier that has planned the delivery has given its word: Peek AI's calls are made against the carrier's date. One
   // that writes the timeline ahead gives no scans to read: the apps tell the reader its steps are estimates.
-  const ai = marked || back || !withPeekAi || ahead || planned.some((step) => DELIVERY_STEPS.has(String(step.stage))) ? null : peekAi(row, served);
+  const ai = marked || back || !withPeekAi || ahead || planned.some((step) => DELIVERY_STEPS.has(String(step.stage))) ? null : peekAi(row, served, withPeekAi !== 'uncounted');
   const town = withDestination && !back ? destinationPlace(row, served) : null;
   if (!planned.length && !ahead && !outage && !refusal && !passed && !round && !lastDay && !back && !sentBack && !ai && !town) return served;
   return { ...served, ...planned.length ? { planned_events: planned } : {}, ...ahead ? { written_ahead_by: ahead } : {},
@@ -807,10 +808,10 @@ function countPeekAi(row: JsonObject, made: PeekAiCall): void {
 }
 
 /** Peek AI's estimate for the served row, or null; a failure leaves the parcel served without it, reported once. */
-function peekAi(row: JsonObject, served: JsonObject): PeekAiCall['ai'] | null {
+function peekAi(row: JsonObject, served: JsonObject, counted: boolean): PeekAiCall['ai'] | null {
   try {
     const made = peekAiCall(row, served);
-    if (made) countPeekAi(row, made);
+    if (made && counted) countPeekAi(row, made);
     return made?.ai ?? null;
   } catch (error) {
     if (!peekAiReported) captureOperationalError(error, { component: 'api', operation: 'peek_ai' });

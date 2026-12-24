@@ -1620,7 +1620,17 @@ such a screen (`/demo`, `/invite`) brings the code along.
 A parcel's address (`/p/<id>`) starts with the first part of its page
 ([`ParcelEntry.tsx`](../src/peek/ParcelEntry.tsx)): it reads the link, draws the parcel's card, and fetches
 the rest at once, which takes the card over at the same place and in the same words
-([`parcelCard.ts`](../src/peek/parcel/parcelCard.ts) works them out for both). The catalog comes with the
+([`parcelCard.ts`](../src/peek/parcel/parcelCard.ts) works them out for both). The server sends the page
+with that card already in it, as someone holding only the link sees it, to a browser that opens it
+([`openedParcel.ts`](../src/server/openedParcel.ts)): the read counts as no opening, starts no check, is
+given up after a quarter of a second, and is never stored, on the way or in the browser. The page then holds what
+the card shows and nothing else of the parcel, neither its number nor a scan, a place or a name. The server knows
+neither the reader's time zone nor their clock, so it writes the card once for each day and clock that read
+otherwise, and a line that depends on the hour, or that Safari would write in other letters, is left to the page
+([`sentCard.ts`](../src/peek/parcel/sentCard.ts)); the page's first script marks which of them this is
+([`earlyRead.ts`](../src/peek/earlyRead.ts)). A gift, a link that leads nowhere, whatever the reason, a card that needs more
+than words, a preview program and a crawler get the page without a card. A browser that has more to show (it keeps the
+parcel, holds a sign-in or was given words in the link's `#`) hides the card and waits for the page. The catalog comes with the
 rest: until then the card's carriers come from a short list of those with a page on Peek
 ([`carrierAnswers.ts`](../src/lib/carrierAnswers.ts), written by `npm run guides`), and a card that needs
 more than the start holds waits for the whole page

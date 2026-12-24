@@ -9,7 +9,7 @@ import { parcelHasCarrierUpdate } from '../lib/parcelStatus';
 import { fromShop } from '../lib/shops';
 import { currentEvent, currentStage, namesDayOrReturn } from '../lib/stages';
 import type { FromShop, TrackingEvent } from '../types';
-import { isWrappedGift, ParcelLinkError, readParcelLink, type ParcelLinkView } from './links';
+import { firstCheckLanded, isWrappedGift, ParcelLinkError, readParcelLink, type ParcelLinkView } from './links';
 import { forgetRecent, freezeRecent, markRecentSeen, ownerKeyFor, recentFor, rememberParcel, useRecents } from './recents';
 import { hashWithoutOwnerKey, linkWordsFromHash, type LinkWords } from './route';
 import { SAMPLE_LINK_ID } from './sample';
@@ -42,11 +42,6 @@ const LIVE_MAX_MS = 10 * 60_000;
 function story({ parcel }: ParcelLinkView): string {
   return JSON.stringify([parcel.carrier, parcel.syncStatus, parcel.syncError, parcel.lastStatusText, parcel.expectedDelivery,
     parcel.expectedDeliveryFrom, parcel.events.map((event) => event.id)]);
-}
-
-/** A lookup answers before the carrier was asked: its first check has landed once the parcel is no longer waiting for one. */
-export function firstCheckLanded(view: ParcelLinkView): boolean {
-  return view.parcel.syncStatus !== 'pending' && view.parcel.syncStatus !== 'syncing';
 }
 
 /** The scan an answer brings that the answer before it did not have. A first check landing is not news. */

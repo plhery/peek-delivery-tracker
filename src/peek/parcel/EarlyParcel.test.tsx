@@ -1,8 +1,9 @@
 import { act, cleanup, render } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import { ago, day, JOURNEYS, journey, PARCELS, stateOf } from '../../test/parcelCards';
 import { LINK_ID, testView } from '../../test/parcelLinks';
-import type { CarrierId, EventPlace, ParcelWithEvents, Stage, TrackingEvent } from '../../types';
+import type { CarrierId, ParcelWithEvents, Stage } from '../../types';
 import type { ParcelLinkView } from '../links';
 import type { ParcelLinkState } from '../useParcelLink';
 
@@ -22,46 +23,6 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-const HOUR = 3_600_000;
-const ago = (hours: number) => new Date(Date.now() - hours * HOUR).toISOString();
-const day = (days: number) => ago(-24 * days).slice(0, 10);
-const LYON: EventPlace = { name: 'Lyon', country: 'FR', precision: 'city', latitude: 45.76, longitude: 4.84 };
-const BERN: EventPlace = { name: 'Bern', country: 'CH', precision: 'city', latitude: 46.95, longitude: 7.45 };
-
-const JOURNEYS: Record<string, Stage[]> = {
-  waiting: ['pending'],
-  announced: ['registered'],
-  accepted: ['registered', 'accepted'],
-  moving: ['registered', 'accepted', 'in_transit'],
-  customs: ['registered', 'in_transit', 'customs'],
-  out: ['registered', 'in_transit', 'out_for_delivery'],
-  pickup: ['registered', 'in_transit', 'ready_for_pickup'],
-  missed: ['registered', 'in_transit', 'failed_attempt'],
-  trouble: ['registered', 'in_transit', 'exception'],
-  delivered: ['registered', 'in_transit', 'delivered'],
-  returned: ['registered', 'in_transit', 'returned'],
-};
-const PARCELS: Record<string, Partial<ParcelWithEvents>> = {
-  plain: {},
-  'with a day': { expectedDelivery: day(1) },
-  'with days': { expectedDeliveryFrom: day(1), expectedDelivery: day(3) },
-  'past its day': { expectedDeliveryPassed: day(-1) },
-  'handed over': { carrier: 'swiss-post', originalCarrier: 'dhl', trackingSource: 'swiss-post' },
-  'about to be handed over': { deliveryCarrier: 'gls-de', deliveryAnnounced: true },
-  'sent from China': { carrier: 'aliexpress', deliveryCarrier: 'dhl', destinationCountry: 'DE' },
-  'with another carrier than said': { autoChangedFrom: 'ups', autoChangedTo: 'dhl', autoChangedAt: ago(2) },
-  'on its way back': { returnScan: 'event-1' },
-  'sent back': { returnScan: 'event-1', sentBack: true },
-  'held on its way back': { returnHeld: true },
-  'at its last day': { pickupDeadline: day(2), pickupPoint: 'Kiosk' },
-  'without an answer': { syncStatus: 'error', syncError: 'carrier:not_found', carrierUnanswered: true },
-  'with its carrier down': { carrierOutage: { carrier: 'dhl', since: ago(5) } },
-  'refused by its carrier': { carrierRefusal: { carrier: 'dhl', since: ago(50) } },
-  'being checked': { checkingSince: ago(.001), checkingReason: 'opened' },
-  'waiting for its first check': { syncStatus: 'pending' },
-  'marked by its owner': { markedDeliveredAt: ago(1) },
-  'from a shop': { fromShop: { id: 'amazon', name: 'Amazon' } },
-};
 /** Whose card the start leaves to the whole page, each for the one thing it can't tell. */
 const LEFT: Record<string, { parcel?: Partial<ParcelWithEvents>; stages?: Stage[]; view?: Partial<ParcelLinkView['link']>; state?: Partial<ParcelLinkState>; link?: string }> = {
   'a carrier without a page on Peek': { parcel: { carrier: 'no-page' as CarrierId } },
@@ -72,20 +33,6 @@ const LEFT: Record<string, { parcel?: Partial<ParcelWithEvents>; stages?: Stage[
   'a copy no longer updated': { state: { frozen: true } },
   'the sample': { link: 'sample' },
 };
-
-function journey(stages: Stage[], placed: boolean, stale: boolean): TrackingEvent[] {
-  return stages.map((stage, index) => ({
-    id: `event-${index}`, parcelId: 'parcel-1', stage, description: stage === 'pending' ? 'Tracking added' : `Scan ${index + 1}`,
-    occurredAt: ago((stages.length - index) * (stale ? 24 * 9 : 5)), ...placed ? { place: index ? BERN : LYON } : {},
-  }));
-}
-function stateOf(view: ParcelLinkView, more: Partial<ParcelLinkState> = {}): ParcelLinkState {
-  return {
-    status: 'ready', view, name: null, shop: view.parcel.fromShop ?? null, onDevice: true, archived: false, words: { name: null, note: null, from: null }, trouble: null, frozen: false,
-    checking: view.parcel.syncStatus === 'pending', catchingUp: false, live: true, refreshing: false, seenAt: ago(.05), news: null, unseen: 0, previousEstimate: null,
-    refresh: async () => false, dismissNews: () => undefined, adopt: () => undefined, ...more,
-  };
-}
 
 interface Case { title: string; view: ParcelLinkView; state: ParcelLinkState; wide: boolean }
 const CASES: Case[] = Object.entries(JOURNEYS).flatMap(([journeyName, stages], row) => Object.entries(PARCELS).map(([parcelName, parcel], column) => {

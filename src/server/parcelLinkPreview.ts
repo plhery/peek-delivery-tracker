@@ -4,7 +4,7 @@ import type { Locale } from '../lib/locale';
 import { languageTags, translateMessage, type Translate } from '../lib/messages';
 import { parcelHasCarrierUpdate } from '../lib/parcelStatus';
 import { stageMeta } from '../lib/stages';
-import { parcelLinkView } from '../peek/linkModel';
+import { parcelLinkView, type ParcelLinkView } from '../peek/linkModel';
 import { giftPreviewText, parcelPreviewText, parcelStage, type Wording } from '../peek/parcel/summary';
 import { SAMPLE_LINK_ID } from '../peek/sample';
 import { sampleParcel } from '../peek/sampleLink';
@@ -39,8 +39,8 @@ export interface ParcelLinkPreview {
   note?: string;
 }
 
-/** The words a preview is written in. */
-function wordingIn(locale: Locale, now: number): Wording & { now: number } {
+/** The words a preview, and the card sent with a parcel's page, are written in. */
+export function wordingIn<Language extends Locale>(locale: Language, now: number): Wording & { locale: Language; now: number } {
   const messages = messagesFor(locale);
   const t: Translate = (key, variables) => translateMessage(locale, key, variables, messages);
   return { t, languageTag: languageTags[locale], locale, now };
@@ -65,34 +65,59 @@ function samplePreview(locale: Locale, now: number): ParcelLinkPreview {
   };
 }
 
+/** A parcel as someone holding only its link sees it. */
+export interface ViewedParcel {
+  view: ParcelLinkView;
+  wrappedGift: boolean;
+  doubted: () => boolean;
+}
+
+/** Nothing to preview, and why: a page and a picture go without rather than fail. */
+function failed(error: unknown): null {
+  captureOperationalError(error, { component: 'parcel-links', operation: 'link-preview' });
+  return null;
+}
+
 /**
- * Reads a parcel for its link preview, as a viewer would see it and without
- * recording that the link was opened. An unknown, forgotten, stopped or
- * malformed link, a refused client and a failing database all answer null:
- * the preview is then Peek's own. The sample's preview is told here, with
- * no database.
+ * Reads a parcel as a viewer would see it, without recording that the link
+ * was opened. An unknown, forgotten, stopped or malformed link, a refused
+ * client and a failing database all answer null.
  */
-export async function parcelLinkPreview(linkId: unknown, headers: Headers, locale: Locale, now = Date.now()): Promise<ParcelLinkPreview | null> {
-  if (linkId !== SAMPLE_LINK_ID && !isParcelLinkId(linkId)) return null;
+export async function viewParcel(linkId: string, headers: Headers): Promise<ViewedParcel | null> {
+  if (!isParcelLinkId(linkId)) return null;
   // The page and its image share one allowance per client.
-  if (limiter.retryAfter(`parcel-link-preview:${clientNetwork(clientIp({ headers }))}`, { limit: 60, window: 60 })) return null;
-  if (linkId === SAMPLE_LINK_ID) return samplePreview(locale, now);
+  if (refused(headers)) return null;
   try {
     const client = serviceClient();
     const found = client ? await viewerParcel(client, linkId) : null;
-    if (found?.status !== 'shown') return null;
-    const { parcel } = parcelLinkView(found.parcel);
-    const wording = wordingIn(locale, now);
-    const { t } = wording;
+    return found?.status === 'shown' ? { view: parcelLinkView(found.parcel), wrappedGift: found.wrappedGift, doubted: found.doubted } : null;
+  } catch (error) { return failed(error); }
+}
+
+const refused = (headers: Headers) => !!limiter.retryAfter(`parcel-link-preview:${clientNetwork(clientIp({ headers }))}`, { limit: 60, window: 60 });
+
+/**
+ * What a parcel link's preview says, from the parcel as a viewer sees it. A
+ * link that leads nowhere has none, nor has a stored parcel nothing can be
+ * read from: the preview is then Peek's own.
+ */
+export function previewOf({ view: { parcel }, wrappedGift }: ViewedParcel, locale: Locale, now = Date.now()): ParcelLinkPreview | null {
+  const wording = wordingIn(locale, now);
+  const { t } = wording;
+  try {
     const stage = parcelStage(parcel);
     const steps = stage ? stageMeta(stage).progress + 1 : 0;
     // A gift on its way names no carrier in its preview, which only tells that something is coming, and when.
-    if (found.wrappedGift) return { ...giftPreviewText(parcel, wording), carrier: null, steps, gift: true };
+    if (wrappedGift) return { ...giftPreviewText(parcel, wording), carrier: null, steps, gift: true };
     const known = parcel.carrier !== 'unknown' || parcelHasCarrierUpdate(parcel);
     const carrier = known ? carrierInfo(displayedCarrierId(parcel), locale) : null;
     return { ...parcelPreviewText(parcel, carrier?.name ?? t('app.title'), wording), carrier, steps };
-  } catch (error) {
-    captureOperationalError(error, { component: 'parcel-links', operation: 'link-preview' });
-    return null;
-  }
+  } catch (error) { return failed(error); }
+}
+
+/** A parcel link's preview for its picture, and the sample's, told here with no database. */
+export async function parcelLinkPreview(linkId: unknown, headers: Headers, locale: Locale, now = Date.now()): Promise<ParcelLinkPreview | null> {
+  if (linkId === SAMPLE_LINK_ID) return refused(headers) ? null : samplePreview(locale, now);
+  const viewed = isParcelLinkId(linkId) ? await viewParcel(linkId, headers) : null;
+  return viewed && previewOf(viewed, locale, now);
 }

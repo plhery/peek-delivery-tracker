@@ -1,6 +1,6 @@
 import { isoDay, localizedCalendarDate, scanDate } from './format';
 import { estimateDay, localizedDatePhrase, localizedDeliveryDate, numberToCheck, stageLabel, type MessageKey, type Translate } from './messages';
-import type { CarrierId, ParcelWithEvents, PlannedEvent } from '../types';
+import type { CarrierId, Parcel, ParcelWithEvents, PlannedEvent } from '../types';
 import { currentEvent, latestUpdate, returnInProgress, stageMeta, wasSentBack } from './stages';
 import { activeTrackingCarrierId, carrierInfo, tracksAutomatically } from './carrierAnswers';
 import type { ParcelAttention } from './parcelPriority';
@@ -221,6 +221,19 @@ export function attentionLabel(flag: ParcelAttention, parcel: ParcelWithEvents, 
   const latest = update && scanDate(update);
   if (!latest) return t(ATTENTION_LABELS[flag]);
   return t('attention.stalledSince', { date: localizedCalendarDate(latest.date, languageTag, now) });
+}
+
+/** How long a parcel says that its carrier was corrected. */
+export const AUTO_CHANGE_SHOWN_MS = 12 * 60 * 60_000;
+
+/** The line on a carrier Peek corrected by itself a moment ago, naming the one before it. */
+export function autoChangeLine(parcel: Parcel, t: Translate, locale?: string, now = Date.now()): string | null {
+  const changedAt = Date.parse(parcel.autoChangedAt ?? '');
+  const from = parcel.autoChangedFrom;
+  // A parcel filed without a carrier found one: nothing was swapped.
+  if (!from || from === parcel.carrier || from === 'unknown' || from === 'intl-post' || parcel.autoChangedTo !== parcel.carrier
+    || !Number.isFinite(changedAt) || now < changedAt || now >= changedAt + AUTO_CHANGE_SHOWN_MS) return null;
+  return t('parcel.autoChangedCarrier', { carrier: carrierInfo(from, locale).name });
 }
 
 /**

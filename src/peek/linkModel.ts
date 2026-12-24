@@ -342,3 +342,8 @@ export function cleanLinkText(value: string | null | undefined, limit: number): 
   const text = [...(value ?? '').replace(/[\p{Cc}\p{Cf}]/gu, ' ').replace(/\s+/g, ' ').trim()].slice(0, limit).join('').trim();
   return text || null;
 }
+
+/** A lookup answers before the carrier was asked: its first check has landed once the parcel is no longer waiting for one. */
+export function firstCheckLanded(view: ParcelLinkView): boolean {
+  return view.parcel.syncStatus !== 'pending' && view.parcel.syncStatus !== 'syncing';
+}

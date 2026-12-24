@@ -2,12 +2,12 @@ import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { LINK_ID, OTHER_LINK_ID, OWNER_KEY, pendingView, testView } from '../test/parcelLinks';
 import { linkNote, noteLink } from './deviceNotes';
-import { ParcelLinkError, type ParcelLinkRead, type ParcelLinkView } from './links';
+import { firstCheckLanded, ParcelLinkError, type ParcelLinkRead, type ParcelLinkView } from './links';
 import { forgetAllRecents, hasUnopenedNews, recentFor, rememberParcel, renameParcel } from './recents';
 import type { Stage } from '../types';
 import { I18nProvider, loadMessages, useI18n, type Locale } from '../i18n';
 import { SAMPLE_LINK_ID } from './sample';
-import { firstCheckLanded, newScan, useParcelLink } from './useParcelLink';
+import { newScan, useParcelLink } from './useParcelLink';
 
 const mocks = vi.hoisted(() => ({ read: vi.fn() }));
 vi.mock('./links', async (original) => ({

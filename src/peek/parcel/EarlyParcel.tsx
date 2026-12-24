@@ -12,7 +12,7 @@ import { LinkCard } from './Card';
 import { Shell } from './Frame';
 import { useNow, useOffline, useWideLayout } from './hooks';
 import { MapFrame } from './MapFrame';
-import { cardCheck, cardNotes, parcelCard, type PageWording } from './parcelCard';
+import { cardCheck, plainCard, type PageWording } from './parcelCard';
 import { parcelTabTitle } from './summary';
 
 interface EarlyPage {
@@ -31,13 +31,9 @@ function earlyCard({ linkId, state, view }: Pick<EarlyPage, 'linkId' | 'state' |
   const { parcel } = view;
   if (linkId === SAMPLE_LINK_ID || state.frozen || state.trouble || screen.offline || parcel.peekAi?.says === 'later') return null;
   try {
-    const card = parcelCard({ view, trouble: state.trouble, name: state.name, shop: state.shop, ...screen }, wording);
-    if (card.present || !card.carrierKnown) return null;
     // The card's own line on a carrier that changed names the one before it.
     if (parcel.autoChangedFrom) carrierInfo(parcel.autoChangedFrom, wording.locale);
-    const notes = cardNotes(view, card, { checking: state.checking, previousEstimate: state.previousEstimate, unknownNote: () => '' }, wording);
-    const lines = notes.filter((note) => typeof note === 'string');
-    return lines.length === notes.length ? { ...card, notes: lines } : null;
+    return plainCard({ view, trouble: state.trouble, name: state.name, shop: state.shop, ...screen }, state, wording);
   } catch (reason) {
     if (reason instanceof CatalogNeeded) return null;
     throw reason;

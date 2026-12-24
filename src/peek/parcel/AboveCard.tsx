@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Icon } from '../../components/Icon';
 import { useI18n } from '../../i18n';
 import { trackAction } from '../../lib/analytics';
@@ -23,5 +24,9 @@ export function AlreadyFollowed({ name, onOpen }: { name: string; onOpen: () => 
  */
 export function SharedWithYou({ visitor = false, until = null }: { visitor?: boolean; until?: string | null }) {
   const { t } = useI18n();
-  return <p className="peekp-shared"><Glyph name="link" />{until ? t('share.withYouUntil', { date: until }) : t(visitor ? 'share.withYou' : 'link.shared')}</p>;
+  return <SharedLine>{until ? t('share.withYouUntil', { date: until }) : t(visitor ? 'share.withYou' : 'link.shared')}</SharedLine>;
+}
+
+export function SharedLine({ children }: { children: ReactNode }) {
+  return <p className="peekp-shared"><Glyph name="link" />{children}</p>;
 }

@@ -4,7 +4,8 @@ import { headers } from 'next/headers';
 import { smartAppBanner } from '../lib/appStore';
 import { SAMPLE_LINK_ID, SAMPLE_PATH } from '../peek/sample';
 import { bannerApp } from './appStoreRelease';
-import { parcelLinkPreview } from './parcelLinkPreview';
+import { openedParcel } from './openedParcel';
+import { parcelLinkPreview, previewOf } from './parcelLinkPreview';
 import { isParcelLinkId } from './publicParcels';
 import { requestLocale } from './requestLocale';
 import { requestOrigin } from './requestOrigin';
@@ -37,7 +38,8 @@ function shared(url: URL, image: URL, title: string, description: string): Pick<
 export async function parcelLinkMetadata(linkId: unknown): Promise<Metadata> {
   const locale = await requestLocale();
   // Only a link's own id is asked about: the sample has its own page.
-  const preview = isParcelLinkId(linkId) ? await parcelLinkPreview(linkId, await headers(), locale) : null;
+  const viewed = isParcelLinkId(linkId) ? await openedParcel(linkId) : null;
+  const preview = viewed && previewOf(viewed, locale);
   const origin = await requestOrigin();
   const url = new URL(isParcelLinkId(linkId) ? `/p/${linkId}` : '/', origin);
   const image = new URL(parcelLinkImagePath(linkId), origin);

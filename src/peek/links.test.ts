@@ -55,8 +55,11 @@ describe('parcel link model', () => {
     expect(view.link).toEqual({ ...viewer.link, gift: false, shared: true, alerts: { available: false, vapidPublicKey: null } });
     expect(view.parcel).toMatchObject({
       trackingNumber: '', label: '', carrier: 'dpd', syncStatus: 'ok', expectedDelivery: '2026-10-03',
-      senderName: 'Example Shop', weightKg: 1.2, destinationCountry: 'CH',
+      weightKg: 1.2, destinationCountry: 'CH',
     });
+    expect(view.parcel.senderName).toBeUndefined();
+    const named = { ...viewer, package: { ...viewer.package, carrier_data: { ...viewer.package.carrier_data, sender_name: 'Example Shop' } } };
+    expect(parcelLinkView(named).parcel.senderName).toBe('Example Shop');
     expect(view.parcel.events).toEqual([expect.objectContaining({ stage: 'in_transit', description: 'In transit' })]);
     expect(view.numberHint).toEqual({ head: '', tail: '3456' });
     expect(maskedNumber(view.numberHint!)).toBe('••• 3456');

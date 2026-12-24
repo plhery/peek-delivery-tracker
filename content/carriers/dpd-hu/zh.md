@@ -3,7 +3,7 @@ title: DPD 匈牙利追踪：14 位单号、FOXPOST 自提柜与客服
 description: 追踪 DPD 匈牙利包裹：14 位单号（1638/1640）、myDPD 状态含义、FOXPOST 自提柜交接、欧盟跨境派送及客服热线。
 slug: dpd-hu-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-25
 ---
 
 **DPD 匈牙利**（*DPD Hungary Kft.*，隶属于 Geopost 旗下 DPD 网络）在匈牙利境内派送包裹并承运国际发件（[dpd.com/hu/en/](https://www.dpd.com/hu/en/)）。其业务涵盖国内及国际寄递、货到付款、Pickup 自提点、用于寄件的 DPD PickApp，以及与 **FOXPOST** 合作提供的 FOXPOST 快递自提柜派送服务；企业寄件表单列明单件包裹最高限重 31.50 千克。你可以在 [dpd.com/hu/hu/](https://www.dpd.com/hu/hu/) 查询物流，或将 14 位 DPD 包裹单号粘贴到上方输入框中。
@@ -57,7 +57,7 @@ DPD 匈牙利采用统一的 myDPD 状态体系，涵盖交寄揽收、分拨转
 
 ## 使用 Peek 追踪 DPD 匈牙利包裹
 
-14 位数字单号（例如虚构单号 `16384829173605` 或 `16407391846205`）同时匹配多家 DPD 公司与其他快递。在匈牙利境内使用时，[Peek](/) 会优先向 DPD 匈牙利查询；在其他地区则会先询问其他 DPD 公司、Chronopost、SEUR 和 BRT。一旦 DPD 匈牙利确认，页面会显示“DPD Hungary 有这个包裹的记录。”Peek 也会将粘贴的 `dpdgroup.com/hu/...?parcelNumber=` 和 `dpd.com/hu/...?parcelNumber=` 链接直接识别为 DPD 匈牙利。如需自己选择 DPD 匈牙利，请在添加时点击“更换”，或在包裹页面点击“更换快递公司”。
+14 位数字单号（例如虚构单号 `16384829173605` 或 `16407391846205`）同时匹配多家 DPD 公司与其他快递。无论你在哪个国家，[Peek](/) 都会同时询问 DPD 匈牙利、其他 DPD 公司和 BRT。一旦 DPD 匈牙利确认，页面会显示“DPD Hungary 有这个包裹的记录。”Peek 也会将粘贴的 `dpdgroup.com/hu/...?parcelNumber=` 和 `dpd.com/hu/...?parcelNumber=` 链接直接识别为 DPD 匈牙利。如需自己选择 DPD 匈牙利，请在添加时点击“更换”，或在包裹页面点击“更换快递公司”。
 
 Peek 读取无需邮编的 DPD 匈牙利访客追踪接口，并展示当前阶段（“运输中”、“派送中”、“待取件”、“派送未成功”、“已签收”，或 DPD 报告的其他阶段）、DPD 给出的预计送达日期、签收时间，以及包裹在自提点等待期间的自提点名称。不提供邮编时，DPD 每个步骤仅返回最新日期且不附带地点，因此步骤之间的中间扫描不会显示。DPD 的时间若带偏移量或时区则按原值读取，否则 Peek 按布达佩斯时间解析，并统一换算为你的设备本地时区。当 DPD 将包裹交至另一家 Peek 跟踪的 DPD 区域公司所在国分拨站或进入当地派送时（例如 [DPD Germany](carrier:dpd-de)、[DPD Austria](carrier:dpd-at)、[DPD Poland](carrier:dpd-pl)、西班牙 SEUR 或意大利 BRT），Peek 会核实对方是否已收到包裹：确认后包裹页面会显示“由 <快递公司> 派送”，并同时列出两个单号。Peek 不显示 DPD 内部状态代码。
 

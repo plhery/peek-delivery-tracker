@@ -3,7 +3,7 @@ title: DHL Freight 物流查询：ActiveTracing 单号、状态与预约
 description: 通过 ActiveTracing 查询 DHL Freight 欧洲公路与铁路货运：JND 编码、订单号、托运号、SSCC、派送预约与客服。
 slug: dhl-freight-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-25
 ---
 
 DHL Freight（*DHL Freight GmbH*，隶属 DHL 集团）是 DHL 的欧洲公路与铁路货运事业部，在超过 40 个国家设有子公司，年货运量超过 4,500 万吨，覆盖零担（LTL）、拼箱（PTL）、整车（FTL）、温控、高安保及欧洲铁路货运网络。除了企业托盘货（如 *EuroConnect*），DHL Freight 还负责大件住宅订单（*DHL Home Delivery*）以及瑞典境内 *DHL Service Point* 托运件。你可以在 [DHL ActiveTracing](https://activetracing.dhl.com/DatPublic/datSelection.do) 查询货件，或直接将参考号粘贴到上方输入框。
@@ -66,7 +66,7 @@ ActiveTracing 为每条记录提供英文或德文状态句、货运站名称（
 
 ## 使用 Peek 跟踪 DHL Freight 货件
 
-对于 `JND` 标签号（`JND48291736405829173`，虚构），[Peek](/) 会向 DHL Freight 查询，也只向它查询；ActiveTracing 有这票货件的记录后，Peek 显示“DHL Freight 有这个包裹的记录。”对于 10 位托运号（`4829173640`），若你在德国、瑞典、奥地利、波兰、荷兰、比利时、法国、意大利、西班牙或英国查件，Peek 会在使用 10 位数字的快递公司中询问 DHL Freight，在其他地区只作为最后的选择。Peek 也能识别粘贴的 `activetracing.dhl.com/DatPublic/datSelection.do` 链接（含 `a=`、`valuePackageField=` 或 `valueShipmentOrderField=`）。如为订单号（`FRA-EC-4829173`）、9 位或 11 位托运号或 SSCC（`00348291736405829177`），请在添加时点击“更换”或在包裹页点击“更换快递公司”手动选择 DHL Freight（搜索“DHL ActiveTracing”、“DHL Frachtverfolgung”或“DHL Freight GmbH”同样可找到）。
+对于 `JND` 标签号（`JND48291736405829173`，虚构），[Peek](/) 会向 DHL Freight 查询，也只向它查询；ActiveTracing 有这票货件的记录后，Peek 显示“DHL Freight 有这个包裹的记录。”对于 10 位托运号（`4829173640`），若你在德国、瑞典、奥地利、波兰、荷兰、比利时、法国、意大利、西班牙或英国查件，Peek 只会在最后才询问 DHL Freight；在其他地区请自行选择。Peek 也能识别粘贴的 `activetracing.dhl.com/DatPublic/datSelection.do` 链接（含 `a=`、`valuePackageField=` 或 `valueShipmentOrderField=`）。如为订单号（`FRA-EC-4829173`）、9 位或 11 位托运号或 SSCC（`00348291736405829177`），请在添加时点击“更换”或在包裹页点击“更换快递公司”手动选择 DHL Freight（搜索“DHL ActiveTracing”、“DHL Frachtverfolgung”或“DHL Freight GmbH”同样可找到）。
 
 Peek 直接读取 ActiveTracing 英文页面，展示对应阶段（“已生成面单”、“已揽收”、“运输中”、“清关中”、“派送中”、“待取件”、“派送未成功”、“需要留意”、“已退回寄件人”、“已签收”）、带货运站代码（如 `KOBLENZ, DE`）的状态句、毛重及目的地国家。Peek 按每个货运站所在时区解析时间并换算为你设备的本地时间。服务名称不会显示在任何 Peek 应用中。收货人所在城镇是 ActiveTracing 显示的唯一地址信息，货件在途时可以作为你自己地图上路线的终点；分享链接不会显示它。Peek 不显示发货地、件数、体积、出发日期、单独的送达时间、其他参考号、签收证明与签名；ActiveTracing 本身不提供预计送达日期、状态码及收发货人姓名。
 

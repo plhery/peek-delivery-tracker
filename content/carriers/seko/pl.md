@@ -3,7 +3,7 @@ title: Śledzenie SEKO Logistics: numery, OmniParcel i doręczenie
 description: Śledź przesyłki SEKO Logistics i SEKO OmniParcel: formaty numerów, kody GX, znaczenie statusów, infolinie USA i UK oraz szacowane terminy.
 slug: sledzenie-seko-logistics
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 SEKO Logistics powstało w 1976 roku z jednym biurem w Chicago, a dziś ma ponad 150 oddziałów w przeszło 60 krajach oraz 15 głównych hubów. Firma oferuje fracht lotniczy, morski i drogowy, obsługę e-commerce, *White Glove & Specialty Delivery* oraz *Home Delivery & Last Mile*. Przesyłki można śledzić na [sekologistics.com/en/track](https://www.sekologistics.com/en/track/), a transgraniczne paczki e-commerce w [trackerze OmniParcel](https://track.omniparcel.com/) należącym do SEKO.
@@ -14,7 +14,7 @@ Ponieważ standardowy portal SEKO i OmniParcel działają jako dwa osobne system
 
 Przesyłki SEKO Logistics nie mają jednego wyłącznego prefiksu — dzielą się na dwie grupy obsługiwane przez różne portale:
 
-- **Numery przesyłek SEKO Logistics:** Peek przyjmuje od 8 do 20 liter i cyfr z ciągiem co najmniej 7 cyfr. Spotykane układy to m.in. 3 litery i 7 cyfr (np. `WFY4829173`), 5 liter i 7 cyfr albo same 9 cyfr (np. `482917360`). Peek nigdy nie rozpoznaje SEKO po samym numerze: dla 3 liter + 7 cyfr pyta [Australia Post](carrier:australia-post), dla 5 liter + 7 cyfr żadnego, a dla 9 cyfr [DPD Ireland](carrier:dpd-ie) (poza Irlandią wyłącznie w ostateczności). Wybierz SEKO Logistics ręcznie lub wklej link śledzenia.
+- **Numery przesyłek SEKO Logistics:** Peek przyjmuje od 8 do 20 liter i cyfr z ciągiem co najmniej 7 cyfr. Spotykane układy to m.in. 3 litery i 7 cyfr (np. `WFY4829173`), 5 liter i 7 cyfr albo same 9 cyfr (np. `482917360`). Peek nigdy nie rozpoznaje SEKO po samym numerze: dla 3 liter + 7 cyfr pyta [Australia Post](carrier:australia-post), dla 5 liter + 7 cyfr żadnego, a dla 9 cyfr [TNT](carrier:tnt) i innych, gdy zgadza się ich cyfra kontrolna. Wybierz SEKO Logistics ręcznie lub wklej link śledzenia.
 - **Numery SEKO OmniParcel (`GX` + 17 lub 18 cyfr):** transgraniczne przesyłki e-commerce na `track.omniparcel.com` mają prefiks `GX` i 17 lub 18 cyfr (np. `GX482917360514829173`). Główna strona śledzenia SEKO nie rozpoznaje numerów `GX` — odpowiada za nie wyłącznie tracker OmniParcel.
 
 Jeśli wkleisz link `sekologistics.com/en/track/?trackingNumbers=...` albo `track.omniparcel.com/...`, Peek odczyta numer i automatycznie skieruje go do SEKO Logistics. Więcej o różnicach między kodami frachtowymi i kurierskimi znajdziesz w poradniku o [formatach numerów śledzenia](guide:tracking-number-formats).

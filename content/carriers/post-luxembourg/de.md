@@ -3,7 +3,7 @@ title: POST Luxembourg Sendungsverfolgung: PackUp, Abholung, Zoll
 description: Paket von POST Luxembourg verfolgen: wie die Nummer aussieht, was die Status heißen, PackUp, Abholung, Zoll für Nicht-EU-Pakete und wie du POST erreichst.
 slug: post-luxembourg-sendungsverfolgung
 published: 2026-10-26
-updated: 2026-11-17
+updated: 2026-12-25
 ---
 
 POST Luxembourg ist die nationale Post Luxemburgs. Ein Paket oder Einschreiben verfolgst du mit der Sendungsnummer auf der [Track-and-Trace-Seite von POST](https://www.post.lu/de/particuliers/colis-courrier/track-and-trace) oder unter www.trackandtrace.lu, in der App POST Pakete & Briefe oder oben im Feld. Die Nummer steht auf dem Versandbeleg. Als Empfänger bekommst du sie vom Absender.
@@ -107,7 +107,7 @@ So nennen die deutschen Seiten von POST ihre Kanäle:
 
 ## POST Luxembourg Sendungen mit Peek verfolgen
 
-Bei einer Nummer auf `LU` mit gültiger Prüfziffer fragt [Peek](/) gleichzeitig bei POST Luxembourg und bei Chronopost nach. Kennt POST die Nummer, siehst du „POST Luxembourg hat dieses Paket.“ Stimmt die Prüfziffer nicht, fragt Peek POST gar nicht, und auch über „Ändern“ nimmt POST die Nummer nicht an: Prüf sie dann. Ein Track-and-Trace-Link von post.lu oder trackandtrace.lu mit der Nummer darin gehört immer zu POST Luxembourg.
+Bei einer Nummer auf `LU` mit gültiger Prüfziffer fragt [Peek](/) bei POST Luxembourg nach. Kennt POST die Nummer, siehst du „POST Luxembourg hat dieses Paket.“ Stimmt die Prüfziffer nicht, fragt Peek POST gar nicht, und auch über „Ändern“ nimmt POST die Nummer nicht an: Prüf sie dann. Ein Track-and-Trace-Link von post.lu oder trackandtrace.lu mit der Nummer darin gehört immer zu POST Luxembourg.
 
 Ein Paket aus dem Ausland verfolgt Peek zuerst bei der Post des Absenderlands. Mit „Ändern“ wählst du POST Luxembourg, oder du fügst einen Link von post.lu ein. Von selbst fragt Peek bei POST nach, wenn die ausländische Postnummer eine gültige Prüfziffer hat und die Post im Ausland POST nennt oder Luxemburg als Ziel meldet. Meldet sie kein Ziel oder antwortet sie nicht, fragt Peek POST, wenn es dich in Luxemburg verortet. Zeigt POST einen datierten Schritt, der mindestens so neu ist wie der letzte aus dem Ausland, wechselt Peek zu POST. Der Verlauf aus dem Ausland bleibt erhalten.
 

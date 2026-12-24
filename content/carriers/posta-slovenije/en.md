@@ -3,7 +3,7 @@ title: Pošta Slovenije tracking: statuses, pickup and contacts
 description: Track a Pošta Slovenije (Post of Slovenia) parcel on MojaPošta: 13-character SI and foreign barcodes, English statuses, PS Paketomat (60h) and 080 14 00.
 slug: posta-slovenije-tracking
 published: 2026-10-13
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Track a Pošta Slovenije (Post of Slovenia) parcel or registered item on [moja.posta.si/tracking](https://moja.posta.si/tracking) (English switch available), in the MojaPošta app or by pasting your 13-character `SI` or foreign postal acceptance number (*sprejemna številka*) in the box above. A PS Paketomat locker holds an item for 60 hours, then a post office for 5 days, and customer care answers on 080 14 00 (+386 2 449 20 00 from abroad) or info@posta.si.
@@ -78,7 +78,7 @@ As read on posta.si on 15 December 2026:
 
 ## Tracking Pošta Slovenije with Peek
 
-A valid 13-character international postal number ending `SI` that starts with `C`, `E`, `L` or `R` names Pošta Slovenije at once in [Peek](/). One starting with `PZ`, `XR`, `XT`, `XU`, `XW` or `XY` and ending `SI` names [Chronopost](carrier:chronopost) at once, and `PS` ending `SI` asks Bulgarian Posts (unless typed in the box on this page, which asks Pošta Slovenije first). For any other valid two-letter prefix ending `SI`, Peek asks Pošta Slovenije first (from France, Chronopost is asked beside it; from elsewhere, only if tracking services don't find the number either) and shows "Pošta Slovenije has this parcel." when it knows the number. If neither Pošta Slovenije nor tracking services find it yet, Peek shows "Not found by tracking services yet. Peek will keep checking after you add it." With a wrong check digit Pošta Slovenije isn't asked, and picked by hand Peek accepts at Pošta Slovenije only a valid 13-character international postal number: check it for a typo. A moja.posta.si tracking link can be pasted too, and always names Pošta Slovenije.
+A valid 13-character international postal number ending `SI` that starts with `C`, `E`, `L` or `R` names Pošta Slovenije at once in [Peek](/). One starting with `PZ`, `XR`, `XT`, `XU`, `XW` or `XY` and ending `SI` names [Chronopost](carrier:chronopost) at once. For any other valid two-letter prefix ending `SI`, Peek asks Pošta Slovenije first (from France, Chronopost is asked beside it; from elsewhere, only if tracking services don't find the number either) and shows "Pošta Slovenije has this parcel." when it knows the number. If neither Pošta Slovenije nor tracking services find it yet, Peek shows "Not found by tracking services yet. Peek will keep checking after you add it." With a wrong check digit Pošta Slovenije isn't asked, and picked by hand Peek accepts at Pošta Slovenije only a valid 13-character international postal number: check it for a typo. A moja.posta.si tracking link can be pasted too, and always names Pošta Slovenije.
 
 An item from abroad keeps its foreign post's number. When the foreign post says it's coming to Slovenia, or names no destination and you track it from Slovenia, Peek asks Pošta Slovenije too and follows the parcel there once Pošta Slovenije shows a scan no older than the foreign post's newest; the foreign post's steps stay. Picked by hand, Peek accepts any valid 13-character international postal number for Pošta Slovenije, so you can also pick "Pošta Slovenije" with "Change", or paste a moja.posta.si tracking link for it.
 

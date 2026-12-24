@@ -3,7 +3,7 @@ title: SEKO Logistics 物流查询：单号格式、OmniParcel 与派送
 description: 查询 SEKO Logistics 与 SEKO OmniParcel 货运与跨境包裹：了解常规单号与 GX 格式、状态含义、美英客服热线及预计送达。
 slug: seko-logistics-tracking
 published: 2026-11-26
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 SEKO Logistics 始创于 1976 年芝加哥的一间办公室，如今在 60 多个国家设有 150 余个网点及 15 座主要枢纽。其业务涵盖空运、海运和陆运货运、跨境电商、白手套及特种派送（White Glove & Specialty Delivery）以及送货上门与末端派送（Home Delivery & Last Mile）。常规货运可在 [sekologistics.com/en/track](https://www.sekologistics.com/en/track/) 查询，跨境电商包裹则在 SEKO 的 [OmniParcel 追踪页](https://track.omniparcel.com/) 查询。
@@ -14,7 +14,7 @@ SEKO Logistics 始创于 1976 年芝加哥的一间办公室，如今在 60 多�
 
 SEKO Logistics 运单没有单一专属前缀，而是按所属门户分为两大类：
 
-- **SEKO Logistics 货运单号：** Peek 接受 8 至 20 位字母和数字且包含连续至少 7 位数字的编号。已见的样式包括 3 位字母加 7 位数字（例如 `WFY4829173`）、5 位字母加 7 位数字，或纯 9 位数字（例如 `482917360`）。Peek 不会仅凭裸单号识别为 SEKO：遇到 3 位字母加 7 位数字会问 [澳大利亚邮政（Australia Post）](carrier:australia-post)，5 位字母加 7 位数字会问 [Colis Privé](carrier:colis-prive)，纯 9 位数字会问 [DPD Ireland](carrier:dpd-ie)（爱尔兰以外仅作兜底）。请手动选择 SEKO Logistics 或直接粘贴追踪链接。
+- **SEKO Logistics 货运单号：** Peek 接受 8 至 20 位字母和数字且包含连续至少 7 位数字的编号。已见的样式包括 3 位字母加 7 位数字（例如 `WFY4829173`）、5 位字母加 7 位数字，或纯 9 位数字（例如 `482917360`）。Peek 不会仅凭裸单号识别为 SEKO：遇到 3 位字母加 7 位数字会问 [澳大利亚邮政（Australia Post）](carrier:australia-post)，5 位字母加 7 位数字不会问任何承运商，纯 9 位数字则在校验位相符时问 [TNT](carrier:tnt) 等承运商。请手动选择 SEKO Logistics 或直接粘贴追踪链接。
 - **SEKO OmniParcel 单号（`GX` 加 17 或 18 位数字）：** `track.omniparcel.com` 上的跨境电商包裹使用 `GX` 加 17 或 18 位数字（例如 `GX482917360514829173`）。SEKO 主追踪页不识别 `GX` 单号，仅 OmniParcel 追踪器返回数据。
 
 如果粘贴 `sekologistics.com/en/track/?trackingNumbers=...` 或 `track.omniparcel.com/...` 的链接，Peek 会自动提取单号并直接归入 SEKO Logistics。欲了解货运单号与包裹单号的差异，请参阅 [追踪单号格式指南](guide:tracking-number-formats)（英文）。

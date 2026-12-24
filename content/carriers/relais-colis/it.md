@@ -3,7 +3,7 @@ title: Tracciamento Relais Colis: stati, ritiro e contatti
 description: Traccia un pacco Relais Colis in Francia: dove trovare il numero CC, significato degli stati in francese, giacenza al punto ritiro e contatti.
 slug: tracciamento-relais-colis
 published: 2026-11-23
-updated: 2026-12-22
+updated: 2026-12-25
 ---
 
 Relais Colis è una rete francese che consegna pacchi presso negozi locali usati come punti di ritiro e oggi fa parte di [GLS France](carrier:gls-fr). Puoi seguire un pacco con il suo numero sulla [pagina di tracciamento di Relais Colis](https://relaiscolis.com/colis/suivre) o incollandolo nella casella qui sopra. Il numero te lo dà chi spedisce il pacco.
@@ -78,7 +78,7 @@ Tutta l’assistenza su relaiscolis.com è solo in francese:
 
 ## Tracciare un pacco Relais Colis con Peek
 
-[Peek](/) riconosce subito i numeri che iniziano per `CC` come Relais Colis. Gli altri formati sono condivisi con altri corrieri, quindi Peek interroga prima i candidati compatibili: con 10 cifre chiede, tra gli altri, a DHL eCommerce Iberia, Packeta e BOX NOW, non a Relais Colis (e prima a [DHL Express](carrier:dhl-express), ACS Courier e Geniki Taxydromiki se torna la cifra di controllo di DHL Express); con i numeri `VD` chiede a Colis Privé, Relais Colis e altri corrieri compatibili. Con 14 cifre interroga Chronopost, DPD e altri, non Relais Colis, anche dalla Francia. Se più corrieri conoscono il numero, o nessuno, tocca «Cambia» e scegli «Relais Colis». Funziona anche un link di tracciamento di relaiscolis.com; non serve il codice postale.
+[Peek](/) riconosce subito i numeri che iniziano per `CC` come Relais Colis. Gli altri formati sono condivisi con altri corrieri, quindi Peek interroga prima i candidati compatibili: con 10 cifre chiede, tra gli altri, a [Packeta](carrier:packeta) e, in Francia, a Mondial Relay, non a Relais Colis (e a [DHL Express](carrier:dhl-express) se torna la sua cifra di controllo); con i numeri `VD` chiede a Colis Privé, Relais Colis e altri corrieri compatibili. Con 14 cifre interroga Chronopost, DPD e altri, non Relais Colis, anche dalla Francia. Se più corrieri conoscono il numero, o nessuno, tocca «Cambia» e scegli «Relais Colis». Funziona anche un link di tracciamento di relaiscolis.com; non serve il codice postale.
 
 Peek mostra solo stato e cronologia: niente luogo sulla mappa, nessuna data stimata e nessun dettaglio del punto ritiro; elimina quei campi insieme a nome e indirizzo. Alcune scansioni restano in francese, con le parole di Relais Colis. Gli orari sono letti sull’ora di Parigi. Se una scansione di Relais Colis non ha l’orario, Peek cerca una cronologia datata presso i servizi di tracciamento. Peek controlla fino a ogni 10 minuti, e ogni 2 minuti dalle 6:00 ora di Parigi nel giorno in cui Relais Colis registra il pacco in consegna, mentre il pacco è aperto in Peek o nel giorno di consegna con le notifiche attive, quando la pagina di Relais Colis risponde (tramite i soli servizi di tracciamento, ogni ora, ogni 3 ore dopo un giorno senza novità e fino a ogni 15 minuti quel giorno); altrimenti ogni ora, e può inviarti notifiche. Dopo due giorni senza novità (12 ore se resta su «Etichetta creata» o «Preso in carico»), controlla ogni ora, e dopo sette giorni senza novità su «Etichetta creata», ogni 6 ore. Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna.
 

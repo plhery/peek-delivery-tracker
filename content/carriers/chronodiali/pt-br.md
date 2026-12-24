@@ -15,7 +15,7 @@ Os formatos que o Peek conhece, com dígitos inventados:
 | Código | O que é |
 | --- | --- |
 | `CHPU4829103756182947305` | `CHPU` seguido de 19 dígitos: código da Chronodiali. O Peek reconhece na hora. |
-| `CD4829103756` | `CD` seguido de 10 dígitos. O Peek também pode rastrear na Chronodiali, mas o mesmo formato serve para [Colis Privé](carrier:colis-prive), [Aramex Australia](carrier:aramex-au) e [Aramex New Zealand](carrier:aramex-nz), então o Peek consulta as quatro para saber qual tem o pacote (veja abaixo). |
+| `CD4829103756` | `CD` seguido de 10 dígitos. O Peek também pode rastrear na Chronodiali, mas o mesmo formato serve para [Colis Privé](carrier:colis-prive), [Aramex Australia](carrier:aramex-au) e [Aramex New Zealand](carrier:aramex-nz), então o Peek consulta antes de indicar uma delas (veja abaixo). |
 | `chronodiali.ma/suivi_colis.html?id=…` | Link da página de rastreio da Chronodiali. O Peek identifica como Chronodiali seja qual for o código contido nele. |
 
 A Chronodiali não é a [Chronopost](carrier:chronopost), transportadora expressa francesa: seus códigos e rastreadores são independentes. Não recebeu nenhum código? Fale com a loja ou veja [onde encontrar o código de rastreio](guide:find-tracking-number).

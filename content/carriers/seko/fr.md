@@ -3,7 +3,7 @@ title: Suivi SEKO Logistics : numéros, OmniParcel et livraison
 description: Suis un envoi SEKO Logistics ou SEKO OmniParcel : formats de numéros, codes GX, statuts de suivi, lignes US et UK et délais estimés.
 slug: suivi-seko-logistics
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 SEKO Logistics a débuté en 1976 avec un seul bureau à Chicago et compte aujourd’hui plus de 150 bureaux dans plus de 60 pays ainsi que 15 hubs principaux. Ses services couvrent le fret aérien, maritime et routier, le e-commerce, la livraison *White Glove & Specialty Delivery* et la livraison à domicile et du dernier kilomètre (*Home Delivery & Last Mile*). Les envois se suivent sur [sekologistics.com/en/track](https://www.sekologistics.com/en/track/), et les colis e-commerce transfrontaliers sur le [suivi OmniParcel](https://track.omniparcel.com/) de SEKO.
@@ -14,7 +14,7 @@ Comme le portail principal de SEKO et OmniParcel fonctionnent sur deux systèmes
 
 Les envois SEKO Logistics ne suivent pas un préfixe exclusif unique ; ils se répartissent en deux familles traitées par deux portails différents :
 
-- **Numéros d’expédition SEKO Logistics :** Peek accepte de 8 à 20 lettres et chiffres comprenant une suite d’au moins 7 chiffres. Parmi les formes observées figurent 3 lettres suivies de 7 chiffres (comme `WFY4829173`), 5 lettres suivies de 7 chiffres, ou 9 chiffres seuls (comme `482917360`). Peek ne reconnaît jamais SEKO à partir d’un numéro nu : pour 3 lettres + 7 chiffres il interroge [Australia Post](carrier:australia-post), pour 5 lettres + 7 chiffres aucun, et pour 9 chiffres [DPD Ireland](carrier:dpd-ie) (hors Irlande uniquement en dernier recours). Sélectionne SEKO Logistics manuellement ou colle ton lien de suivi.
+- **Numéros d’expédition SEKO Logistics :** Peek accepte de 8 à 20 lettres et chiffres comprenant une suite d’au moins 7 chiffres. Parmi les formes observées figurent 3 lettres suivies de 7 chiffres (comme `WFY4829173`), 5 lettres suivies de 7 chiffres, ou 9 chiffres seuls (comme `482917360`). Peek ne reconnaît jamais SEKO à partir d’un numéro nu : pour 3 lettres + 7 chiffres il interroge [Australia Post](carrier:australia-post), pour 5 lettres + 7 chiffres aucun, et pour 9 chiffres [TNT](carrier:tnt) et d’autres si leur clé de contrôle est bonne. Sélectionne SEKO Logistics manuellement ou colle ton lien de suivi.
 - **Numéros SEKO OmniParcel (`GX` + 17 ou 18 chiffres) :** les envois e-commerce transfrontaliers suivis sur `track.omniparcel.com` utilisent `GX` suivi de 17 ou 18 chiffres (comme `GX482917360514829173`). La page de suivi principale de SEKO ne reconnaît pas les numéros `GX` ; seul le suivi OmniParcel y répond.
 
 Si tu colles un lien `sekologistics.com/en/track/?trackingNumbers=...` ou `track.omniparcel.com/...`, Peek extrait automatiquement le numéro et l’oriente directement vers SEKO Logistics. Pour en savoir plus sur les différents formats de codes, consulte le guide des [formats de numéros de suivi](guide:tracking-number-formats).

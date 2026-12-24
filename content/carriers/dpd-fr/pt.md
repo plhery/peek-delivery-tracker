@@ -3,7 +3,7 @@ title: Seguimento DPD France: números, estados e pontos Pickup
 description: Segue uma encomenda DPD France: formatos de número, estados franceses traduzidos, Predict, pontos e cacifos Pickup, entregas falhadas e contactos.
 slug: seguimento-dpd-fr
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 A DPD France (chamada Exapaq até 2015) é a rede francesa de encomendas da Geopost, pertencente ao grupo [La Poste](carrier:la-poste). Segue a tua encomenda em trace.dpd.fr, através da ligação no SMS ou e-mail da DPD ou colando o número na caixa acima. O número consta na confirmação de envio da loja ou no e-mail ou SMS da própria DPD France.
@@ -79,7 +79,7 @@ Cobrem a rede DPD France; não há número separado para Bélgica ou Suíça.
 
 ## Seguir encomendas DPD France com o Peek
 
-O [Peek](/) reconhece imediatamente o número de 15 dígitos iniciado por `250`. Outros formatos são partilhados: para 14 dígitos iniciados por `11`–`19` (`14829173640582`), o Peek consulta a DPD France juntamente com outras transportadoras compatíveis. Para 14 dígitos iniciados por `10` (`10482917364058`) e para o formato de etiqueta de 16 dígitos (`2504829173640586`), o Peek pergunta primeiro a transportadoras rápidas (SEUR, BRT e Ciblex em `10…`) e depois a serviços de seguimento; se nenhum encontrar o número, abre o seguimento da DPD France num navegador (o que pode levar até 20 segundos a mais) e escolhe DPD France se houver registos datados recentes. Fora do Brasil, o Peek só pergunta à Jadlog, que lá usa o formato de 14 dígitos, no fim, se a DPD France também não conhecer o número. Para outros formatos (como 12 dígitos iniciados por `0`), carrega em «Alterar» e escolhe DPD France. As ligações de trace.dpd.fr (`/fr/trace/` e `/trace-particuliers/`) funcionam; outras ligações só funcionam se contiverem o número `250` de 15 dígitos, e ligações de dpd.com ou dpdgroup.com com `parcelNumber=` contam como DPD France em `/fr/` e como [DPD Suíça](carrier:dpd-ch) em `/ch/`.
+O [Peek](/) reconhece imediatamente o número de 15 dígitos iniciado por `250`. Outros formatos são partilhados: para 14 dígitos iniciados por `0` ou `1` (`14829173640582`), o Peek consulta a DPD France juntamente com outras transportadoras compatíveis. Para o formato de etiqueta de 16 dígitos (`2504829173640586`), o Peek pergunta primeiro a transportadoras rápidas e depois a serviços de seguimento; se nenhum encontrar o número, abre o seguimento da DPD France num navegador (o que pode levar até 20 segundos a mais) e escolhe DPD France se houver registos datados recentes. Fora do Brasil, o Peek só pergunta à Jadlog, que lá usa o formato de 14 dígitos, no fim, se a DPD France também não conhecer o número. Para outros formatos (como 12 dígitos iniciados por `0`), carrega em «Alterar» e escolhe DPD France. As ligações de trace.dpd.fr (`/fr/trace/` e `/trace-particuliers/`) funcionam; outras ligações só funcionam se contiverem o número `250` de 15 dígitos, e ligações de dpd.com ou dpdgroup.com com `parcelNumber=` contam como DPD France em `/fr/` e como [DPD Suíça](carrier:dpd-ch) em `/ch/`.
 
 O Peek mostra estado, histórico com a agência de cada registo, dia previsto, peso e hora de entrega, marcando a agência de entrega no mapa. Nome, morada, assinatura e referência de cliente ficam omitidos. Se a DPD mostrar ida e regresso, o Peek mantém o trajeto do teu número e não segue outra transportadora.
 

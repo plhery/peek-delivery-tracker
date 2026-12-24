@@ -3,7 +3,7 @@ title: J&T Express China tracking: 极兔速递 numbers, statuses, contact
 description: Track a J&T Express China (极兔速递) parcel: what a JT number looks like, what 已签收 and J&T's other statuses mean, where parcels wait and how to reach J&T.
 slug: jt-express-china-tracking
 published: 2026-11-03
-updated: 2026-12-13
+updated: 2026-12-25
 ---
 
 J&T Express China (极兔速递) is J&T Express's network in China, operating since March 2020. A J&T China number usually belongs to a parcel inside China, often an online order on its way to you, a friend or a forwarder's warehouse. Track it on [J&T's tracker](https://www.jtexpress.com.cn/service.html), which is in Chinese, or in the box above. J&T China's own international service flies only to seven countries in Southeast Asia. Elsewhere, such as in the US or the UK, a J&T China number may cover only the parcel's trip inside China, for example to a forwarder.
@@ -86,7 +86,7 @@ For the order itself, ask the seller.
 
 Its shape alone doesn't tell Peek that a JT number is J&T China's rather than J&T Express's in Southeast Asia. Paste it all the same: [Peek](/) follows more than 5,500 carriers.
 
-- **Pasted alone.** Peek asks tracking services about it and shows "Checking tracking services…" meanwhile. If the tracking services have the parcel and name J&T Express China, with dated steps, Peek files it there by itself. If one has the parcel but the carrier isn't settled yet, you see "Tracking history found. Peek will confirm the carrier after saving." If none has it yet, the line under the number says "not found yet · Peek keeps checking". Add it all the same.
+- **Pasted alone.** Peek asks J&T China and tracking services, showing "Checking tracking services…". If the tracking services have the parcel and name J&T Express China, with dated steps, Peek files it there by itself. If one has the parcel but the carrier isn't settled yet, you see "Tracking history found. Peek will confirm the carrier after saving." If none has it yet, the line under the number says "not found yet · Peek keeps checking". Add it all the same.
 - **Picked by you.** Tap "Change" and pick J&T Express China under "Fits this number", or search for J&T or 极兔 under "All carriers". On a parcel you've already added, use "Change carrier". Do the same if Peek ever files a J&T China parcel under J&T Express.
 - **A link.** Paste a J&T China tracking link (jtexpress.com.cn with `indexIpt=` and the number), and Peek files the parcel under J&T Express China at once ("Detected carrier").
 

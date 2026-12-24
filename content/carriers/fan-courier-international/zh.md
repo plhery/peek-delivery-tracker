@@ -3,7 +3,7 @@ title: FAN Courier International 追踪：AWB 单号、状态与欧洲派送
 description: 追踪 FAN Courier International 跨境包裹：AWB 单号的样子、fancourier.eu 各状态的含义、自提柜、派送未成功、投诉以及联系方式。
 slug: fan-courier-international-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-25
 ---
 
 FAN Courier International 是罗马尼亚快递公司 FAN Courier 推出的跨境业务，专为面向欧洲各地销售的网店打造。该服务通过自有合作网络开展陆路跨境派送，并拥有独立的追踪网站：在 [fancourier.eu 追踪页面](https://fancourier.eu/track-order)输入 AWB 单号即可查询，或直接粘贴到上方输入框中。AWB 单号由发货商家提供，通常位于发货邮件里。
@@ -84,7 +84,7 @@ fancourier.eu 仅提供邮箱与在线表单，未公布客服电话。如果包
 
 将 AWB 粘贴到上方输入框中。16 位数字加 `F` 再加 4 位数字的格式仅匹配 FAN Courier International，因此 [Peek](/) 会在添加时直接向其查询：承运商一行先显示“正在询问 FAN Courier International…”，FAN 查到这个单号后变为“FAN Courier International 有这个包裹的记录。”刚生成的 AWB 可能会显示“暂未找到 · Peek 会继续查询”，添加后 Peek 仍会继续查询。如需自行选择快递公司，点击“更换”即可在“符合这个单号”下看到 FAN Courier International，搜索“FAN Courier (EU)”也能找到。
 
-13 位 AWB 属于常规 FAN Courier 单号：Peek 会向 [FAN Courier](carrier:fan-courier) 以及其他格式相近的快递查询，绝不会发给 FAN Courier International。如果你仍为这类单号选择 FAN Courier International，承运商一行会显示其“不使用这种格式的单号”，且 Peek 不会向它发起请求。从 fancourier.eu 复制的链接不含 Peek 可读取的单号，请直接粘贴 AWB 编号。
+13 位 AWB 属于 FAN Courier：Peek 在罗马尼亚（`7000…` 不限国家）向 [FAN Courier](carrier:fan-courier) 查询，绝不会发给 FAN Courier International。如果你仍为这类单号选择 FAN Courier International，承运商一行会显示其“不使用这种格式的单号”，且 Peek 不会向它发起请求。从 fancourier.eu 复制的链接不含 Peek 可读取的单号，请直接粘贴 AWB 编号。
 
 Peek 会展示每条扫描的 FAN 英文原文、所标枢纽名称及时间（换算为你的设备时区）；在 peektracker.com 以及 iPhone 和 Android 应用中，轨迹末尾会注明“时间按你所在的时区显示：”及具体时区名称。当你在 Peek 中打开包裹页面，或在派送当天开启通知时，只要 FAN 的追踪器有响应，Peek 最多每 10 分钟检查一次。其余时间每小时检查一次。FAN Courier International 的追踪系统不提供派送中节点，因此 Peek 不会切换到派送当天的每 2 分钟检查。若停留在“已生成面单”或“已揽收”满 12 小时，或连续两天无新动态，则改为每小时检查一次；停留在“已生成面单”满七天后改为每 6 小时一次。若 FAN 追踪器无响应而 Peek 改由追踪服务跟进，则每小时检查一次，静默一天后每 3 小时一次，派送中当天在打开页面或开启通知时最高每 15 分钟检查一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。
 

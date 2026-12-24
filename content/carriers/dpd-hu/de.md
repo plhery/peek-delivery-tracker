@@ -3,7 +3,7 @@ title: DPD Hungary Sendungsverfolgung: 14-stellige Codes & Hilfe
 description: Verfolge ein Paket von DPD Hungary: 14-stellige Nummern (1638/1640), myDPD-Status, FOXPOST-Automaten, EU-Versand und Support +36 1 501 6200.
 slug: dpd-hu-sendungsverfolgung
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-25
 ---
 
 **DPD Hungary** (*DPD Hungary Kft.*, Teil des DPD-Netzes von Geopost) stellt Pakete in Ungarn zu und versendet sie ins Ausland ([dpd.com/hu/en/](https://www.dpd.com/hu/en/)). Das Angebot umfasst Inlands- und Auslandsversand, Nachnahme, Pickup-Paketshops, die DPD PickApp für den Versand sowie — gemeinsam mit **FOXPOST** — die Zustellung an FOXPOST-Paketautomaten; das Geschäftskundenformular nennt Pakete bis 31,50 kg. Du kannst eine Sendung auf [dpd.com/hu/hu/](https://www.dpd.com/hu/hu/) verfolgen oder deine 14-stellige DPD-Paketnummer oben einfügen.
@@ -57,7 +57,7 @@ Offizielle Kontakte auf [DPD Hungary Contact (Englisch)](https://www.dpd.com/hu/
 
 ## Ein Paket von DPD Hungary mit Peek verfolgen
 
-Eine 14-stellige Nummer (`16384829173605` oder `16407391846205`, erfunden) passt zu mehreren DPD-Gesellschaften und weiteren Paketdiensten. In Ungarn fragt [Peek](/) zuerst DPD Hungary an; anderswo fragt es zuerst andere DPD-Gesellschaften, Chronopost, SEUR und BRT. Sobald DPD Hungary das Paket bestätigt, zeigt Peek „DPD Hungary hat dieses Paket.“. Peek erkennt außerdem eingefügte Links von `dpdgroup.com/hu/...?parcelNumber=` und `dpd.com/hu/...?parcelNumber=` als DPD Hungary. Um DPD Hungary selbst auszuwählen, tippe beim Hinzufügen auf „Ändern“ oder in der Sendungsansicht auf „Paketdienst ändern“.
+Eine 14-stellige Nummer (`16384829173605` oder `16407391846205`, erfunden) passt zu mehreren DPD-Gesellschaften und weiteren Paketdiensten. [Peek](/) fragt DPD Hungary überall zusammen mit anderen DPD-Gesellschaften und BRT an. Sobald DPD Hungary das Paket bestätigt, zeigt Peek „DPD Hungary hat dieses Paket.“. Peek erkennt außerdem eingefügte Links von `dpdgroup.com/hu/...?parcelNumber=` und `dpd.com/hu/...?parcelNumber=` als DPD Hungary. Um DPD Hungary selbst auszuwählen, tippe beim Hinzufügen auf „Ändern“ oder in der Sendungsansicht auf „Paketdienst ändern“.
 
 Peek liest das Gast-Tracking von DPD Hungary, das keine Postleitzahl verlangt, und zeigt die Phase („Unterwegs“, „In Zustellung“, „Abholbereit“, „Zustellversuch“, „Zugestellt“ oder eine andere von DPD gemeldete Phase), den voraussichtlichen Zustelltag, wenn DPD einen nennt, die Zustelluhrzeit sowie den Namen des Paketshops, solange das Paket dort wartet. Ohne Postleitzahl meldet DPD jeden Schritt einmal mit dem neuesten Datum und ohne Ortsangabe, sodass Zwischenscans fehlen. DPD-Zeitangaben tragen einen Zeitversatz oder eine Zeitzone, andernfalls datiert Peek sie nach Budapester Zeit und zeigt sie in der Uhrzeit deines Geräts. Meldet DPD das Paket in einem Zustelldepot oder in Zustellung in einem Land, dessen DPD-Gesellschaft Peek verfolgt (wie [DPD Deutschland](carrier:dpd-de), [DPD Österreich](carrier:dpd-at), [DPD Polen](carrier:dpd-pl), SEUR in Spanien oder BRT in Italien), prüft Peek, ob diese das Paket führt: Die Sendung zeigt dann „Zustellung durch“ mit dem Namen des Paketdienstes und listet beide Nummern. DPD-Statuscodes zeigt Peek nicht an.
 

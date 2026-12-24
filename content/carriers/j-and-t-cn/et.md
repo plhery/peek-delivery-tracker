@@ -85,7 +85,7 @@ Tellimuse enda kohta küsi müüjalt.
 
 Ainuüksi kuju ei ütle Peekile, kas JT number kuulub J&T Chinale või Kagu-Aasia J&T Expressile. Kleebi see sellegipoolest: [Peek](/) jälgib üle 5 500 vedaja.
 
-- **Üksi kleebitud.** Peek küsib selle kohta jälgimisteenustelt ja näitab samal ajal „Checking tracking services…“. Kui jälgimisteenustel on pakk ja nad nimetavad J&T Express Chinat koos kuupäevastatud sammudega, paneb Peek selle sinna ise. Kui ühel on pakk, aga vedaja pole veel kindel, näed teadet „Tracking history found. Peek will confirm the carrier after saving.“ Kui ühelgi seda veel pole, ütleb rida numbri all „not found yet · Peek keeps checking“. Lisa see sellegipoolest.
+- **Üksi kleebitud.** Peek küsib J&T Chinalt ja jälgimisteenustelt ning näitab „Checking tracking services…“. Kui jälgimisteenustel on pakk ja nad nimetavad J&T Express Chinat koos kuupäevastatud sammudega, paneb Peek selle sinna ise. Kui ühel on pakk, aga vedaja pole veel kindel, näed teadet „Tracking history found. Peek will confirm the carrier after saving.“ Kui ühelgi seda veel pole, ütleb rida numbri all „not found yet · Peek keeps checking“. Lisa see sellegipoolest.
 - **Sinu valitud.** Puuduta „Change“ ja vali J&T Express China jaotisest „Fits this number“, või otsi J&T või 极兔 jaotisest „All carriers“. Juba lisatud pakil kasuta valikut „Change carrier“. Tee sama, kui Peek peaks J&T China paki kunagi J&T Expressi alla panema.
 - **Link.** Kleebi J&T China jälgimislink (jtexpress.com.cn parameetriga `indexIpt=` ja numbriga) ning Peek paneb paki kohe J&T Express China alla („Detected carrier“).
 

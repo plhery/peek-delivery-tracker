@@ -3,7 +3,7 @@ title: TNT Australia tracking — domestic numbers, statuses & help
 description: Track TNT Australia domestic express consignments. Check 3-letter + 9-digit numbers, depot scan wordings, Monday–Friday redelivery, and 13 11 50 support.
 slug: tnt-australia-tracking
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 TNT Australia (*TNT Express Australia*, integrating with FedEx Express) carries packages, documents and pallets across Australia through its depots ([tnt.com/express/en_au](https://www.tnt.com/express/en_au/site/home.html)). International shipments have a separate tracker (see [TNT](carrier:tnt)); Australian domestic consignments have a dedicated lookup on [tntexpress.com.au](https://www.tntexpress.com.au/interaction/Trackntrace.aspx).
@@ -18,7 +18,7 @@ Peek tracks TNT Australia's domestic consignments by a 12-character number:
 | --- | --- |
 | `SYD482917360` | **3 uppercase letters + 9 digits** (12 characters total) — standard TNT Australia domestic consignment number tracked on `tntexpress.com.au`. |
 
-Because 3 letters followed by 9 digits also matches numbers used by [Colis Privé](carrier:colis-prive) and [Purolator](carrier:purolator), Peek asks these three carriers in turn: TNT Australia first in Australia, Purolator first in Canada, Colis Privé first elsewhere. It shows "TNT Australia has this parcel." once TNT Australia answers. Some prefixes, such as `RWM` for Kuehne+Nagel, are left out of TNT Australia's shape. A direct link from `tntexpress.com.au/interaction/ASPs/trackref_detail.asp?con=...` or `trackref.aspx?con=...` goes to TNT Australia at once.
+Because 3 letters followed by 9 digits also matches numbers used by [Purolator](carrier:purolator), Peek asks these two carriers together. It shows "TNT Australia has this parcel." once TNT Australia answers. Some prefixes, such as `RWM` for Kuehne+Nagel, are left out of TNT Australia's shape. A direct link from `tntexpress.com.au/interaction/ASPs/trackref_detail.asp?con=...` or `trackref.aspx?con=...` goes to TNT Australia at once.
 
 TNT Australia's [Help Center](https://www.tnt.com/express/en_au/site/support.html) calls the **9-digit** number on the left side of the invoice, about 3 cm below the customer number, the shipment (consignment) number. Peek's TNT Australia tracker takes only 3 letters and 9 digits. For other Australian parcel formats, see the [tracking number formats guide](guide:tracking-number-formats).
 

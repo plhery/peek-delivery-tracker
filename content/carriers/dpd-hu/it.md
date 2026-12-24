@@ -3,7 +3,7 @@ title: Tracciamento DPD Hungary: codici 14 cifre, FOXPOST e aiuto
 description: Traccia un pacco DPD Hungary: codici a 14 cifre (1638/1640), stati myDPD, locker FOXPOST, consegne UE e assistenza al numero +36 1 501 6200.
 slug: tracciamento-dpd-hu
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-25
 ---
 
 **DPD Hungary** (*DPD Hungary Kft.*, parte della rete DPD di Geopost) consegna pacchi in Ungheria e li spedisce all’estero ([dpd.com/hu/en/](https://www.dpd.com/hu/en/)). Offre spedizioni nazionali e internazionali, contrassegno, negozi Pickup, l’app DPD PickApp per spedire pacchi e, in collaborazione con **FOXPOST**, la consegna nei locker FOXPOST; il modulo aziende elenca pacchi fino a 31,50 kg. Puoi tracciare una spedizione su [dpd.com/hu/hu/](https://www.dpd.com/hu/hu/) oppure incollare il codice DPD a 14 cifre nel campo qui sopra.
@@ -57,7 +57,7 @@ Recapiti ufficiali pubblicati su [DPD Hungary Contact (inglese)](https://www.dpd
 
 ## Tracciare un pacco DPD Hungary con Peek
 
-Un codice a 14 cifre (`16384829173605` o `16407391846205`, inventati) corrisponde a più società DPD e altri corrieri. In Ungheria, [Peek](/) interroga prima DPD Hungary; altrove interroga prima altre società DPD, Chronopost, SEUR e BRT. Mostra «DPD Hungary ha questo pacco.» non appena DPD Hungary lo conferma. Peek riconosce come DPD Hungary anche i link incollati `dpdgroup.com/hu/...?parcelNumber=` e `dpd.com/hu/...?parcelNumber=`. Per scegliere DPD Hungary manualmente, tocca «Cambia» mentre aggiungi o «Cambia corriere» nella schermata del pacco.
+Un codice a 14 cifre (`16384829173605` o `16407391846205`, inventati) corrisponde a più società DPD e altri corrieri. Ovunque tu sia, [Peek](/) interroga DPD Hungary insieme ad altre società DPD e a BRT. Mostra «DPD Hungary ha questo pacco.» non appena DPD Hungary lo conferma. Peek riconosce come DPD Hungary anche i link incollati `dpdgroup.com/hu/...?parcelNumber=` e `dpd.com/hu/...?parcelNumber=`. Per scegliere DPD Hungary manualmente, tocca «Cambia» mentre aggiungi o «Cambia corriere» nella schermata del pacco.
 
 Peek legge il tracciamento ospite di DPD Hungary, che non richiede CAP, e mostra la fase («In transito», «In consegna», «Pronto per il ritiro», «Tentativo di consegna», «Consegnato» o un’altra fase quando DPD la indica), il giorno stimato di consegna se fornito da DPD, l’orario di consegna e il nome del ParcelShop finché il pacco vi resta in giacenza. Senza CAP, DPD restituisce ciascun passaggio una sola volta, con la data più recente e senza luogo, perciò mancano le scansioni intermedie. Gli orari DPD includono un offset o fuso orario, altrimenti Peek li data sull’ora di Budapest e li mostra con l’ora del tuo dispositivo. Quando DPD registra il pacco in un deposito di consegna o in consegna in un paese la cui filiale DPD è seguita da Peek (come [DPD Germania](carrier:dpd-de), [DPD Austria](carrier:dpd-at), [DPD Polonia](carrier:dpd-pl), SEUR in Spagna o BRT in Italia), Peek verifica che quella filiale abbia il pacco: la scheda mostra quindi «Consegna con» seguito dal nome del corriere ed elenca entrambi i codici. Peek non mostra i codici stato di DPD.
 

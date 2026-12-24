@@ -3,7 +3,7 @@ title: GO! Express tracking: 12-digit waybills, statuses & help
 description: Track a GO! Express & Logistics (General Overnight) shipment in Germany and Europe: 12-digit waybill numbers, hub-line scans, station finder and 0800 859 99 99.
 slug: go-express-tracking
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-25
 ---
 
 **GO! Express** (*GO! Express & Logistics*, also known as *General Overnight*) is a European express and courier network with country sites for Germany, Austria, the Czech Republic, Denmark, Luxembourg, the Netherlands, Poland and Slovakia, plus GO! Switzerland and GO! Liechtenstein ([general-overnight.com/deu_en](https://www.general-overnight.com/deu_en)). Its products include the national **GO! Overnight** and international **GO! Worldwide** express services, couriers (**GO! City**, **GO! Direct**, **GO! Same Day**, **GO! On-Board-Courier**, **GO! Air Charter**) and B2B solutions for pharmaceutical logistics, medical technology and hazardous goods; its shipping request form has a note on shipments over 50 kg or longer than 2.70 m. GO! stations are linked by overnight hub lines. You can track a shipment on [general-overnight.com/deu_de/versenden/sendungsverfolgung.html](https://www.general-overnight.com/deu_de/versenden/sendungsverfolgung.html) or paste your 12-digit waybill number into the box above.
@@ -59,7 +59,7 @@ Official contact channels published on [GO! Express Contact (English)](https://w
 
 ## Track a GO! Express parcel with Peek
 
-Paste a `general-overnight.com/...?reference=` tracking link into [Peek](/) and Peek recognises GO! Express. Peek never asks GO! Express from a bare 12-digit number (`348291736054` or `068473918462`, invented), as 12 digits fit other carriers: it asks [BRT](carrier:brt) and [Colis Privé](carrier:colis-prive), among others, instead. Enter your waybill number and tap "Change" while adding or "Change carrier" on the parcel screen to pick **GO! Express** (searching "GO! Express & Logistics", "GO Express" or "General Overnight" finds it too); Peek then checks the number with GO! and shows "GO! Express has this parcel." once confirmed.
+Paste a `general-overnight.com/...?reference=` tracking link into [Peek](/) and Peek recognises GO! Express. Peek never asks GO! Express from a bare 12-digit number (`348291736054` or `068473918462`, invented), as 12 digits fit other carriers: it asks those instead. Enter your waybill number and tap "Change" while adding or "Change carrier" on the parcel screen to pick **GO! Express** (searching "GO! Express & Logistics", "GO Express" or "General Overnight" finds it too); Peek then checks the number with GO! and shows "GO! Express has this parcel." once confirmed.
 
 Peek reads GO!'s tracker in English, as Germany's English page shows it (every GO! country's page reads the same shipments), and shows the stage ("Received by carrier", "In transit", "Out for delivery", "Needs attention", "Delivered"), the English scan wording and the station or hub of each scan. GO! gives each scan a clock without an offset: Peek dates it on its place's time zone (Berlin's for a scan in Frankfurt, Vienna's for one in Wien), a scan without a place on the zone of the scan beside it, or else on Berlin's, and shows them all on your device's clock. A scan listed twice with the same time, wording and place is kept once. Peek leaves out the progress rail and the station's contact details; GO!'s tracker gives no estimated delivery date, weight, service name or sender or recipient names.
 

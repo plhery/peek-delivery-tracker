@@ -3,7 +3,7 @@ title: Seguimento DPD Romania: estados, Smart Control e contacto
 description: Segue uma encomenda da DPD Romania: número AWB de 11 dígitos, estados em inglês e romeno, Smart Control, cacifos, balcões e contacto.
 slug: seguimento-dpd-romania
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 A DPD Romania (Dynamic Parcel Distribution S.A.) é a transportadora do grupo Geopost na Roménia, ativa desde 2008 e com sede em Mogoșoaia, Ilfov. Cada encomenda recebe o seu número de guia (*waybill* ou AWB): acompanha-a em tracking.dpd.ro (que tem versão em inglês), através da ligação Smart Control no SMS de entrega da DPD ou na caixa acima.
@@ -88,7 +88,7 @@ A DPD não indica se o atendimento telefónico fala inglês ou português.
 
 ## Seguir uma encomenda da DPD Romania com o Peek
 
-Cola o AWB de 11 dígitos no [Peek](/). Outras transportadoras partilham este formato, pelo que o Peek consulta as mais prováveis consoante o teu país (região do telemóvel ou país de ligação na web). Na Roménia pergunta primeiro à DPD Romania e mostra «DPD Romania tem esta encomenda.» quando a DPD a conhece. Noutros países consulta primeiro as outras transportadoras e serviços de seguimento, depois a DPD Romania, e indica-a quando a DPD conhece o número. Se vires «ainda não encontrada · o Peek continua a verificar», prime «Alterar» e escolhe DPD Romania (também listada como «DPD România», «DPD RO» ou «Dynamic Parcel Distribution»), ou usa «Alterar transportadora» numa encomenda já adicionada. Cola-o na mesma: o Peek segue mais de 5500 transportadoras. Funcionam também ligações de tracking.dpd.ro ou services.dpd.ro/tracking com `shipmentNumber=`, e de dpdgroup.com/ro/ ou dpd.com/ro/ com `parcelNumber=`.
+Cola o AWB de 11 dígitos no [Peek](/). Outras transportadoras partilham este formato, pelo que o Peek consulta as mais prováveis consoante o teu país (região do telemóvel ou país de ligação na web). Consulta primeiro as outras transportadoras e serviços de seguimento, depois a DPD Romania, e mostra «DPD Romania tem esta encomenda.» quando a DPD conhece o número. Se vires «ainda não encontrada · o Peek continua a verificar», prime «Alterar» e escolhe DPD Romania (também listada como «DPD România», «DPD RO» ou «Dynamic Parcel Distribution»), ou usa «Alterar transportadora» numa encomenda já adicionada. Cola-o na mesma: o Peek segue mais de 5500 transportadoras. Funcionam também ligações de tracking.dpd.ro ou services.dpd.ro/tracking com `shipmentNumber=`, e de dpdgroup.com/ro/ ou dpd.com/ro/ com `parcelNumber=`.
 
 O Peek pede à DPD o seguimento em inglês e mostra o estado, o histórico nas palavras da DPD com a localidade (e país) de cada registo, a data prevista em trânsito, com o intervalo horário quando a mensagem Predict da DPD o indica, e a hora de entrega. Deixa de fora a assinatura e o AWB de devolução; a DPD não fornece peso nem remetente.
 

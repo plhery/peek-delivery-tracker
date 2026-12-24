@@ -3,7 +3,7 @@ title: Śledzenie DPD Hungary: kody 14-cyfrowe, FOXPOST i pomoc
 description: Śledź przesyłkę DPD Hungary: 14-cyfrowe numery (1638/1640), statusy myDPD, automaty FOXPOST, przesyłki w UE i infolinia +36 1 501 6200.
 slug: sledzenie-dpd-hu
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-25
 ---
 
 **DPD Hungary** (*DPD Hungary Kft.*, część sieci DPD grupy Geopost) doręcza paczki na Węgrzech i wysyła je za granicę ([dpd.com/hu/en/](https://www.dpd.com/hu/en/)). Oferuje przesyłki krajowe i międzynarodowe, pobranie, punkty Pickup ParcelShop, aplikację DPD PickApp do nadawania paczek oraz — wspólnie z **FOXPOST** — dostawy do automatów paczkowych FOXPOST; formularz biznesowy obejmuje paczki do 31,50 kg. Przesyłkę sprawdzisz na [dpd.com/hu/hu/](https://www.dpd.com/hu/hu/) albo wklejając swój 14-cyfrowy numer DPD w pole powyżej.
@@ -57,7 +57,7 @@ Oficjalne dane kontaktowe ze stron [DPD Hungary Contact (angielski)](https://www
 
 ## Śledzenie przesyłki DPD Hungary w Peek
 
-14-cyfrowy numer (`16384829173605` lub `16407391846205`, wymyślone) pasuje do kilku spółek DPD i innych przewoźników. Na Węgrzech [Peek](/) pyta najpierw DPD Hungary; poza Węgrami pyta najpierw inne spółki DPD, Chronopost, SEUR i BRT. Gdy DPD Hungary to potwierdzi, Peek wyświetla „DPD Hungary ma tę przesyłkę.”. Peek rozpoznaje też jako DPD Hungary wklejone linki `dpdgroup.com/hu/...?parcelNumber=` oraz `dpd.com/hu/...?parcelNumber=`. Aby wybrać DPD Hungary samodzielnie, stuknij „Zmień” podczas dodawania lub „Zmień przewoźnika” na ekranie przesyłki.
+14-cyfrowy numer (`16384829173605` lub `16407391846205`, wymyślone) pasuje do kilku spółek DPD i innych przewoźników. Niezależnie od kraju [Peek](/) pyta DPD Hungary razem z innymi spółkami DPD i BRT. Gdy DPD Hungary to potwierdzi, Peek wyświetla „DPD Hungary ma tę przesyłkę.”. Peek rozpoznaje też jako DPD Hungary wklejone linki `dpdgroup.com/hu/...?parcelNumber=` oraz `dpd.com/hu/...?parcelNumber=`. Aby wybrać DPD Hungary samodzielnie, stuknij „Zmień” podczas dodawania lub „Zmień przewoźnika” na ekranie przesyłki.
 
 Peek odczytuje publiczne śledzenie DPD Hungary, które nie wymaga kodu pocztowego, i pokazuje etap („W transporcie”, „W doręczeniu”, „Do odbioru”, „Próba doręczenia”, „Dostarczona” lub inny zgłoszony przez DPD), przewidywany dzień doręczenia (gdy DPD go podaje), godzinę doręczenia oraz nazwę punktu Pickup ParcelShop, dopóki paczka tam czeka. Bez kodu pocztowego DPD podaje każdy etap raz, z najnowszą datą i bez miejscowości, więc skany pośrednie nie są widoczne. Czasy DPD zawierają przesunięcie lub strefę czasową, a bez nich Peek datuje je według czasu budapeszteńskiego i pokazuje je według zegara Twojego urządzenia. Gdy DPD umieszcza paczkę w magazynie doręczającym lub wydaje ją do doręczenia w kraju, którego spółkę DPD obsługuje Peek (np. [DPD Niemcy](carrier:dpd-de), [DPD Austria](carrier:dpd-at), [DPD Polska](carrier:dpd-pl), SEUR w Hiszpanii czy BRT we Włoszech), Peek sprawdza, czy ta spółka ma przesyłkę: wtedy pokazuje „Doręcza:” z nazwą przewoźnika i wymienia oba numery. Peek nie wyświetla kodów statusów DPD.
 

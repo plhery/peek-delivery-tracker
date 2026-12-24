@@ -3,7 +3,7 @@ title: Rastreamento POST Luxembourg: códigos LU, status e PackUp
 description: Rastreie uma encomenda ou carta registrada da POST Luxembourg: formato LU, significado dos status, PackUp, avisos, taxas alfandegárias e telefone.
 slug: post-luxembourg-tracking
 published: 2026-11-27
-updated: 2026-11-29
+updated: 2026-12-25
 ---
 
 A POST Luxembourg é o serviço postal nacional de Luxemburgo, que também opera uma rede de telecomunicações e um banco. Rastreie uma encomenda ou envio registrado na página [Track and Trace](https://www.post.lu/en/particuliers/colis-courrier/track-and-trace) (trackandtrace.lu também redireciona para lá), no aplicativo POST Parcel & Mail ou colando o código na caixa acima. O número é fornecido pelo remetente e vem impresso no comprovante de postagem.
@@ -88,7 +88,7 @@ Canais de correio e encomendas divulgados na página de contato da POST:
 
 ## Como rastrear encomendas POST Luxembourg no Peek
 
-Para um código terminado em `LU` com dígito verificador válido, o [Peek](/) consulta POST Luxembourg e [Chronopost](carrier:chronopost) ao mesmo tempo e mostra "POST Luxembourg está com esta encomenda." quando a POST reconhece o código, ou "Ainda não encontrada em …. O Peek continua verificando depois que você adicionar." Se o dígito verificador estiver incorreto, a POST não é consultada, e a consulta dela recusa o número mesmo se você escolher a POST em "Trocar": confira os dígitos. Um link do Track and Trace de post.lu ou trackandtrace.lu com o código sempre seleciona POST Luxembourg.
+Para um código terminado em `LU` com dígito verificador válido, o [Peek](/) consulta a POST Luxembourg e mostra "POST Luxembourg está com esta encomenda." quando a POST reconhece o código, ou "Ainda não encontrada em …. O Peek continua verificando depois que você adicionar." Se o dígito verificador estiver incorreto, a POST não é consultada, e a consulta dela recusa o número mesmo se você escolher a POST em "Trocar": confira os dígitos. Um link do Track and Trace de post.lu ou trackandtrace.lu com o código sempre seleciona POST Luxembourg.
 
 Encomendas vindas do exterior ficam com o correio estrangeiro, mas a consulta da POST aceita o código: escolha "POST Luxembourg" em "Trocar" ou cole um link post.lu. O Peek também consulta a POST sozinho quando o correio estrangeiro a menciona ou quando um código postal válido indica Luxemburgo como destino (ou não informa país e o Peek detecta você em Luxemburgo), migrando para a POST — e preservando o histórico anterior — assim que houver leitura datada pelo menos tão recente quanto a última do correio de origem.
 

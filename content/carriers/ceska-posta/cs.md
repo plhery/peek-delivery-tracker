@@ -3,7 +3,7 @@ title: Česká pošta sledování zásilek: podací číslo a stavy
 description: Sledování a hledání zásilky České pošty a Balíkovny: podací číslo, stavy, úložní doba, vyzvednutí na kód a kontakt (+420 210 123 456 / Balíkovna 218 218 218).
 slug: ceska-posta-sledovani-zasilek
 published: 2026-10-22
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Česká pošta je národní poštovní operátor a Balíkovna je její balíková služba s vlastními výdejními místy a boxy. Hledání a sledování zásilky najdeš ve [Sledování zásilek](https://www.postaonline.cz/trackandtrace) na postaonline.cz (až 20 čísel najednou), v aplikaci Pošta Online nebo po vložení podacího čísla do pole nahoře. Podací číslo je na podacím lístku, v SMS či e-mailu od pošty a na výzvě ve schránce; zákaznická linka České pošty je +420 210 123 456 (po–pá 8:00–18:00, info@cpost.cz) a linka Balíkovny 218 218 218.
@@ -92,7 +92,7 @@ Kontakty, jak je Česká pošta uvádí na svých webech:
 
 [Peek](/) pozná vnitrostátní čísla České pošty, která začínají `B`, `D`, `NB`, `NP` nebo `NR` (dvě písmena, 10 číslic, písmeno), hned podle tvaru. Číslo stejného tvaru s jinými písmeny na začátku žádnému dopravci nepřiřadí. I tak ho vlož (Peek sleduje přes 5 500 dopravců) a Českou poštu vyber přes „Change“.
 
-U mezinárodních čísel končících `CZ` se správnou kontrolní číslicí se Peek zeptá České pošty (a [Chronopostu](carrier:chronopost)). Když pošta číslo zná, uvidíš „Česká pošta has this parcel.“, jinak „Not found at … yet. Peek will keep checking after you add it.“ S chybnou kontrolní číslicí se České pošty neptá, ani když ji vybereš přes „Change“: zkontroluj číslo. Číslo zahraniční pošty, třeba končící `CN`, Peek přiřadí poště země původu, i když zásilka míří do Česka. České poště zásilku předá, když zahraniční pošta uvede Česko jako cíl (nebo cíl neuvede a ty jsi v Česku) a Česká pošta ukáže datovaný sken ne starší než poslední sken zahraniční pošty, a to se nestane u každé zásilky; jakmile je zásilka v Česku, můžeš Českou poštu vybrat přes „Change“. Vložit můžeš i odkaz z postaonline.cz, který obsahuje `/trackandtrace/-/zasilka/` a číslo.
+U mezinárodních čísel končících `CZ` se správnou kontrolní číslicí Peek určí Českou poštu hned, když začínají na C, E, L nebo R; u většiny ostatních se jí zeptá, a když číslo zná, uvidíš „Česká pošta has this parcel.“ S chybnou kontrolní číslicí se České pošty neptá, ani když ji vybereš přes „Change“: zkontroluj číslo. Číslo zahraniční pošty, třeba končící `CN`, Peek přiřadí poště země původu, i když zásilka míří do Česka. České poště zásilku předá, když zahraniční pošta uvede Česko jako cíl (nebo cíl neuvede a ty jsi v Česku) a Česká pošta ukáže datovaný sken ne starší než poslední sken zahraniční pošty, a to se nestane u každé zásilky; jakmile je zásilka v Česku, můžeš Českou poštu vybrat přes „Change“. Vložit můžeš i odkaz z postaonline.cz, který obsahuje `/trackandtrace/-/zasilka/` a číslo.
 
 Česká pošta dává každému kroku jen datum, bez času. Peek ukazuje její kroky stejně, každý jen s datem. Univerzálních sledovacích služeb se ptá jen tehdy, když Česká pošta neodpoví nebo má i po dvou dnech jen údaje od odesílatele. Kroky jsou anglicky, jak je píše Česká pošta. Peek ukáže poštu nebo místo Balíkovny, kde zásilka čeká (název, ne adresu), poslední den k vyzvednutí a hmotnost. Odhad doručení od České pošty nemá a údaje o dobírce ani počet kusů neukazuje. Když se stav změní, může ti poslat upozornění.
 

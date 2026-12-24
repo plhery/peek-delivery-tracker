@@ -3,7 +3,7 @@ title: Rastreio SEKO Logistics: códigos, OmniParcel e entrega
 description: Rastreie envios SEKO Logistics e SEKO OmniParcel: formatos de código e números GX, significado dos status, telefones nos EUA e Reino Unido e entregas.
 slug: seko-logistics-tracking
 published: 2026-11-26
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 A SEKO Logistics nasceu em 1976 com um único escritório em Chicago e hoje opera mais de 150 escritórios em mais de 60 países e 15 centros principais. Seus serviços abrangem frete aéreo, marítimo e rodoviário, e-commerce, entrega especial (*White Glove & Specialty Delivery*) e entrega domiciliar de última milha (*Home Delivery & Last Mile*). Envios padrão são acompanhados em [sekologistics.com/en/track](https://www.sekologistics.com/en/track/), e encomendas internacionais de e-commerce no [rastreador OmniParcel](https://track.omniparcel.com/) da SEKO.
@@ -14,7 +14,7 @@ Como o portal principal da SEKO e o OmniParcel funcionam como sistemas separados
 
 Os envios da SEKO Logistics não seguem um prefixo único; eles se dividem em duas famílias atendidas por portais diferentes:
 
-- **Códigos SEKO Logistics:** o Peek aceita de 8 a 20 letras e dígitos contendo uma sequência de pelo menos 7 dígitos. Formatos já vistos incluem 3 letras seguidas de 7 dígitos (como `WFY4829173`), 5 letras seguidas de 7 dígitos ou 9 dígitos puros (como `482917360`). O Peek nunca reconhece a SEKO por um número isolado: para 3 letras + 7 dígitos consulta [Australia Post](carrier:australia-post), para 5 letras + 7 dígitos consulta [Colis Privé](carrier:colis-prive) e para 9 dígitos consulta [DPD Ireland](carrier:dpd-ie) (fora da Irlanda, apenas como último recurso). Selecione SEKO Logistics manualmente ou cole o link de rastreio.
+- **Códigos SEKO Logistics:** o Peek aceita de 8 a 20 letras e dígitos contendo uma sequência de pelo menos 7 dígitos. Formatos já vistos incluem 3 letras seguidas de 7 dígitos (como `WFY4829173`), 5 letras seguidas de 7 dígitos ou 9 dígitos puros (como `482917360`). O Peek nunca reconhece a SEKO por um número isolado: para 3 letras + 7 dígitos consulta [Australia Post](carrier:australia-post), para 5 letras + 7 dígitos não consulta nenhuma e para 9 dígitos consulta [TNT](carrier:tnt) e outras, se o dígito verificador bater. Selecione SEKO Logistics manualmente ou cole o link de rastreio.
 - **Códigos SEKO OmniParcel (`GX` + 17 ou 18 dígitos):** remessas internacionais de e-commerce em `track.omniparcel.com` usam `GX` seguido de 17 ou 18 dígitos (como `GX482917360514829173`). A página principal da SEKO não reconhece códigos `GX`; apenas o rastreador OmniParcel responde por eles.
 
 Se você colar um link de `sekologistics.com/en/track/?trackingNumbers=...` ou `track.omniparcel.com/...`, o Peek extrai o código e o direciona automaticamente para a SEKO Logistics. Para entender como códigos logísticos e postais diferem, consulte o [guia de formatos de código de rastreio](guide:tracking-number-formats).

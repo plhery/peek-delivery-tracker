@@ -3,7 +3,7 @@ title: Tracciamento TNT Australia: codici, stati e assistenza
 description: Traccia spedizioni nazionali TNT Australia: codici da 3 lettere + 9 cifre, stati di deposito, riconsegna lunedì–venerdì e supporto 13 11 50.
 slug: tracciamento-tnt-australia
 published: 2026-11-24
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 TNT Australia (*TNT Express Australia*, in integrazione con FedEx Express) trasporta pacchi, documenti e pallet in tutta l’Australia attraverso i propri depositi ([tnt.com/express/en_au](https://www.tnt.com/express/en_au/site/home.html)). Le spedizioni internazionali hanno un tracciamento separato (vedi [TNT](carrier:tnt)); quelle nazionali australiane dispongono di una ricerca dedicata su [tntexpress.com.au](https://www.tntexpress.com.au/interaction/Trackntrace.aspx).
@@ -18,7 +18,7 @@ Peek traccia le spedizioni nazionali di TNT Australia tramite un codice di 12 ca
 | --- | --- |
 | `SYD482917360` | **3 lettere maiuscole + 9 cifre** (12 caratteri in totale) — codice standard di spedizione nazionale TNT Australia tracciato su `tntexpress.com.au`. |
 
-Poiché 3 lettere seguite da 9 cifre corrispondono anche ai codici di [Purolator](carrier:purolator), Peek interroga i due corrieri uno dopo l’altro: prima Purolator in Canada, prima TNT Australia altrove. Mostra «TNT Australia ha questo pacco.» non appena TNT Australia risponde. Alcuni prefissi, come `RWM` di Kuehne+Nagel, sono esclusi dal formato di TNT Australia. Un link diretto `tntexpress.com.au/interaction/ASPs/trackref_detail.asp?con=...` o `trackref.aspx?con=...` seleziona subito TNT Australia.
+Poiché 3 lettere seguite da 9 cifre corrispondono anche ai codici di [Purolator](carrier:purolator), Peek interroga i due corrieri insieme. Mostra «TNT Australia ha questo pacco.» non appena TNT Australia risponde. Alcuni prefissi, come `RWM` di Kuehne+Nagel, sono esclusi dal formato di TNT Australia. Un link diretto `tntexpress.com.au/interaction/ASPs/trackref_detail.asp?con=...` o `trackref.aspx?con=...` seleziona subito TNT Australia.
 
 L’[Help Center di TNT Australia](https://www.tnt.com/express/en_au/site/support.html) chiama numero di spedizione (*shipment / consignment number*) il numero di **9 cifre** sul lato sinistro della fattura, circa 3 cm sotto il codice cliente. Il tracker di TNT Australia su Peek accetta però soltanto il formato 3 lettere + 9 cifre. Per altri formati, consulta la guida ai [formati dei codici di tracciamento](guide:tracking-number-formats).
 

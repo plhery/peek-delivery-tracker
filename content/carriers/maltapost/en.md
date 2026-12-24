@@ -3,7 +3,7 @@ title: MaltaPost tracking: numbers, statuses and collection
 description: Track a MaltaPost item in Malta or Gozo: MT and foreign barcodes, tracking statuses, post office and Easipik locker pickup, Saturday hours and contact numbers.
 slug: maltapost-tracking
 published: 2026-10-13
-updated: 2026-12-15
+updated: 2026-12-25
 ---
 
 Track a MaltaPost parcel or registered item across Malta and Gozo on [maltapost.com/tracking](https://www.maltapost.com/tracking) (type the number in capital letters) or by pasting your 13-character `MT` number, foreign postal barcode or SendOn barcode into the box above. The number is on the sender's receipt, under the barcode on the label or on your delivery notice; for tracking help, MaltaPost's customer care answers on (+356) 2122 4421 or freephone 800 722 44.
@@ -77,7 +77,7 @@ As read on maltapost.com on 15 December 2026:
 
 ## Tracking MaltaPost items with Peek
 
-For almost all 13-character postal numbers ending `MT` with a valid check digit, [Peek](/) asks MaltaPost (on `GM` together with DHL eCommerce, on `TH` with Flash Express), then [Chronopost](carrier:chronopost) as a last resort, and shows "MaltaPost has this parcel." when MaltaPost knows it, or, once MaltaPost and the tracking services have missed it, "Not found by tracking services yet. Peek will keep checking after you add it." Seven prefixes work differently: `PZ`, `XR`, `XT`, `XU`, `XW` and `XY` are taken for Chronopost by shape alone, and `PS` is asked of Bulgarian Posts instead (typed in the box on this page, of MaltaPost too). If Peek names another carrier, pick "MaltaPost" with "Change". For five letters, 8 or 9 digits and `MT`, Peek asks MaltaPost alone. With a wrong check digit on an `MT` S10 number, MaltaPost isn't asked and picking it by hand doesn't help (Peek says it "doesn’t issue numbers like this one"): check the number with the sender. A maltapost.com tracking link holding the barcode always names MaltaPost, whatever number it holds.
+For almost all 13-character postal numbers ending `MT` with a valid check digit, [Peek](/) asks MaltaPost (on `GM` together with DHL eCommerce, on `TH` with Flash Express), then [Chronopost](carrier:chronopost) as a last resort, and shows "MaltaPost has this parcel." when MaltaPost knows it, or, once MaltaPost and the tracking services have missed it, "Not found by tracking services yet. Peek will keep checking after you add it." Six prefixes work differently: `PZ`, `XR`, `XT`, `XU`, `XW` and `XY` are taken for Chronopost by shape alone. If Peek names another carrier, pick "MaltaPost" with "Change". For five letters, 8 or 9 digits and `MT`, Peek asks MaltaPost alone. With a wrong check digit on an `MT` S10 number, MaltaPost isn't asked and picking it by hand doesn't help (Peek says it "doesn’t issue numbers like this one"): check the number with the sender. A maltapost.com tracking link holding the barcode always names MaltaPost, whatever number it holds.
 
 Peek follows a number from abroad at its own post first. When that post says the item is going to Malta (or names no destination and you're in Malta), Peek also asks MaltaPost with the same number, and moves to it once it has a fresh scan; the earlier history stays. MaltaPost's lookup takes such numbers, SendOn barcodes included: to follow one at MaltaPost straight away, pick "MaltaPost" with "Change", or paste a maltapost.com link.
 

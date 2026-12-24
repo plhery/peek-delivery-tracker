@@ -3,7 +3,7 @@ title: Suivi DPD Hungary : codes 14 chiffres, FOXPOST et contact
 description: Suis un colis DPD Hungary : numéros à 14 chiffres (1638/1640), statuts myDPD, consignes FOXPOST, livraison UE et téléphone +36 1 501 6200.
 slug: suivi-dpd-hu
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-25
 ---
 
 **DPD Hungary** (*DPD Hungary Kft.*, membre du réseau DPD de Geopost) livre des colis en Hongrie et les expédie à l’étranger ([dpd.com/hu/en/](https://www.dpd.com/hu/en/)). L’opérateur propose l’envoi national et international, le contre-remboursement, les relais Pickup, l’application DPD PickApp pour expédier des colis et, avec **FOXPOST**, la livraison en consignes automatiques FOXPOST ; son formulaire professionnel mentionne des colis jusqu’à 31,50 kg. Tu peux suivre un colis sur [dpd.com/hu/hu/](https://www.dpd.com/hu/hu/) ou coller ton numéro DPD à 14 chiffres dans le champ ci-dessus.
@@ -57,7 +57,7 @@ Coordonnées officielles publiées sur [DPD Hungary Contact (anglais)](https://w
 
 ## Suivre un colis DPD Hungary avec Peek
 
-Un numéro à 14 chiffres (`16384829173605` ou `16407391846205`, inventés) correspond à plusieurs sociétés DPD et à d’autres transporteurs. En Hongrie, [Peek](/) interroge d’abord DPD Hungary ; ailleurs, il interroge d’abord d’autres sociétés DPD, Chronopost, SEUR et BRT. Il affiche « DPD Hungary a ce colis. » dès que DPD Hungary le confirme. Peek reconnaît aussi comme DPD Hungary les liens collés `dpdgroup.com/hu/...?parcelNumber=` et `dpd.com/hu/...?parcelNumber=`. Pour choisir DPD Hungary toi-même, appuie sur « Changer » lors de l’ajout ou sur « Changer de transporteur » sur l’écran du colis.
+Un numéro à 14 chiffres (`16384829173605` ou `16407391846205`, inventés) correspond à plusieurs sociétés DPD et à d’autres transporteurs. Où que tu sois, [Peek](/) interroge DPD Hungary en même temps que d’autres sociétés DPD et BRT. Il affiche « DPD Hungary a ce colis. » dès que DPD Hungary le confirme. Peek reconnaît aussi comme DPD Hungary les liens collés `dpdgroup.com/hu/...?parcelNumber=` et `dpd.com/hu/...?parcelNumber=`. Pour choisir DPD Hungary toi-même, appuie sur « Changer » lors de l’ajout ou sur « Changer de transporteur » sur l’écran du colis.
 
 Peek lit le suivi invité de DPD Hungary, qui ne demande pas de code postal, et affiche l’étape (« En transit », « En livraison », « Prêt à être retiré », « Tentative de livraison », « Livré », ou une autre étape lorsque DPD la signale), le jour de livraison estimé quand DPD en donne un, l’heure de livraison ainsi que le nom du relais tant que le colis y attend. Sans code postal, DPD donne chaque étape une seule fois, avec sa date la plus récente et sans lieu, de sorte que les scans intermédiaires ne figurent pas. Les heures de DPD incluent un décalage ou un fuseau horaire, sinon Peek les date à l’heure de Budapest, et les affiche à l’heure de ton appareil. Lorsque DPD place le colis dans un dépôt de livraison ou en livraison dans un pays dont Peek suit la société DPD (comme [DPD Allemagne](carrier:dpd-de), [DPD Autriche](carrier:dpd-at), [DPD Pologne](carrier:dpd-pl), SEUR en Espagne ou BRT en Italie), Peek vérifie que cette société a le colis : le colis affiche alors « Livraison par » suivi du nom du transporteur et liste les deux numéros. Peek n’affiche pas les codes statut de DPD.
 

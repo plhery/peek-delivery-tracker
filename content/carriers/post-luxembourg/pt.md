@@ -3,7 +3,7 @@ title: Seguimento POST Luxembourg: números, estados e contacto
 description: Segue uma encomenda ou correio registado POST Luxembourg: formato LU, estados, PackUp, avisos, alfândega e contactos.
 slug: seguimento-post-luxembourg
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 A POST Luxembourg é o serviço postal nacional do Luxemburgo, que também gere uma rede de telecomunicações e um banco. Segue uma encomenda ou envio registado na sua [página Track and Trace](https://www.post.lu/en/particuliers/colis-courrier/track-and-trace) (trackandtrace.lu leva lá também), na app POST Parcel & Mail ou colando o número na caixa acima. O número vem de quem enviou o objeto e está impresso no talão de expedição.
@@ -87,7 +87,7 @@ Canais da POST para correio e encomendas segundo a sua página de contacto:
 
 ## Seguir encomendas POST Luxembourg com o Peek
 
-Para um número terminado em `LU` com dígito de controlo válido, o [Peek](/) pergunta simultaneamente à POST Luxembourg e à [Chronopost](carrier:chronopost), mostrando «POST Luxembourg tem esta encomenda.» quando a POST conhece o número, ou «Ainda não encontrada em … O Peek continua a verificar depois de a adicionares.» Com dígito de controlo errado a POST não é consultada e a pesquisa recusa o número mesmo escolhendo POST em «Alterar»: confirma o número. Uma ligação Track and Trace de post.lu ou uma ligação trackandtrace.lu com o número identifica sempre a POST Luxembourg.
+Para um número terminado em `LU` com dígito de controlo válido, o [Peek](/) pergunta à POST Luxembourg, mostrando «POST Luxembourg tem esta encomenda.» quando a POST conhece o número, ou «Ainda não encontrada em … O Peek continua a verificar depois de a adicionares.» Com dígito de controlo errado a POST não é consultada e a pesquisa recusa o número mesmo escolhendo POST em «Alterar»: confirma o número. Uma ligação Track and Trace de post.lu ou uma ligação trackandtrace.lu com o número identifica sempre a POST Luxembourg.
 
 Uma encomenda vinda do estrangeiro mantém-se nos correios de origem, mas a pesquisa da POST aceita-a: escolhe «POST Luxembourg» em «Alterar» ou cola uma ligação post.lu. O Peek consulta também a POST por iniciativa própria quando os correios estrangeiros indicam a POST ou, num número postal com dígito de controlo válido, reportam o Luxemburgo como destino, ou não indicam país ou não respondem enquanto o Peek te situa no Luxemburgo. Muda para a POST, mantendo o histórico do estrangeiro, assim que a POST mostra um registo datado pelo menos tão recente quanto o último dos correios estrangeiros.
 

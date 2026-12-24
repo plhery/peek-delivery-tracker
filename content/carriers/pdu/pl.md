@@ -3,7 +3,7 @@ title: Śledzenie PDU: kody Parcel Delivery Union, statusy i pomoc
 description: Śledź przesyłkę zagraniczną PDU (Parcel Delivery Union / 友递联): formaty numerów, statusy tranzytu i ostatniej mili, odprawa celna i kontakty.
 slug: sledzenie-pdu
 published: 2026-11-24
-updated: 2026-12-22
+updated: 2026-12-25
 ---
 
 **PDU** (*Parcel Delivery Union*, prowadzona przez *Shanghai Youdilian Technology Co., Ltd.*, po chińsku *友递联科技*) to założony w 2022 roku operator inteligentnej logistyki transgranicznej z siedzibą w Szanghaju ([pduni.com](https://www.pduni.com/)). Prowadząc własne oddziały i lokalne huby operacyjne w ponad 10 krajach Ameryki Północnej, Europy, Afryki i Azji, PDU zapewnia sklepom e-commerce i producentom kompleksową odprawę celną, odbiór, zagraniczne doręczenie ostatniej mili oraz obsługę pobrań (COD). Przesyłkę sprawdzisz na angielskim portalu PDU pod adresem [pduni.com/MV/en/customer-services/waybill-inquiry](https://www.pduni.com/MV/en/customer-services/waybill-inquiry) lub wklejając numer śledzenia w pole powyżej.
@@ -17,7 +17,7 @@ Wiele transgranicznych paczek PDU nosi 12-znakowy kod złożony z dwóch liter, 
 | `MX48291736PD` | 12-znakowy transgraniczny list przewozowy PDU (`MX` + 8 cyfr + `PD`). |
 | `CO73918462PD` | Inny 12-znakowy format listu `..PD` używany na trasach międzynarodowych. |
 
-Publiczna wyszukiwarka PDU przyjmuje również inne alfanumeryczne numery listów przewozowych od 6 do 40 znaków po ręcznym wyborze PDU. Taki sam schemat pasuje do numerów [Colis Privé](carrier:colis-prive): Peek pyta najpierw Colis Privé, a następnie PDU — lub PDU jako pierwszego w Chinach. Zobacz [formaty numerów przesyłek](guide:tracking-number-formats).
+Publiczna wyszukiwarka PDU przyjmuje również inne alfanumeryczne numery listów przewozowych od 6 do 40 znaków po ręcznym wyborze PDU. Zobacz [formaty numerów przesyłek](guide:tracking-number-formats).
 
 ## Co oznaczają statusy śledzenia PDU
 
@@ -66,7 +66,7 @@ Oficjalne dane kontaktowe opublikowane na [PDU Waybill Inquiry](https://www.pdun
 
 ## Śledzenie przesyłki PDU w Peek
 
-Gdy wpiszesz 12-znakowy kod `..PD` (`MX48291736PD` lub `CO73918462PD`, wymyślone), [Peek](/) pyta kolejno Colis Privé i PDU (w Chinach najpierw PDU) i wyświetla „PDU ma tę przesyłkę.”, gdy tracker PDU ją rozpozna. Jeśli Twój numer PDU ma inny format od 6 do 40 znaków, stuknij „Zmień” podczas dodawania lub „Zmień przewoźnika” na ekranie przesyłki i wybierz **PDU** (wyszukanie „Parcel Delivery Union” lub „友递联” też go znajduje).
+Gdy wpiszesz 12-znakowy kod `..PD` (`MX48291736PD` lub `CO73918462PD`, wymyślone), [Peek](/) pyta PDU i wyświetla „PDU ma tę przesyłkę.”, gdy tracker PDU ją rozpozna. Jeśli Twój numer PDU ma inny format od 6 do 40 znaków, stuknij „Zmień” podczas dodawania lub „Zmień przewoźnika” na ekranie przesyłki i wybierz **PDU** (wyszukanie „Parcel Delivery Union” lub „友递联” też go znajduje).
 
 Peek czyta tracker PDU i wyświetla etap („Zarejestrowana”, „W transporcie”, „W doręczeniu”, „Wymaga uwagi”, „Zwrócona nadawcy”, „Dostarczona”), każdy skan z miejscowością oraz godzinę doręczenia. Kody stanu PDU wyznaczają etap i nie pojawiają się w żadnej aplikacji Peek. PDU podaje czas każdego skanu z przesunięciem UTC albo w czasie pekińskim, a Peek wyświetla je w czasie Twojego urządzenia. Tracker PDU nie podaje szacowanej daty doręczenia.
 

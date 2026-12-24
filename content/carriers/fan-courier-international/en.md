@@ -3,7 +3,7 @@ title: FAN Courier International tracking: AWB and statuses
 description: Track a FAN Courier International parcel: what its AWB looks like, what the fancourier.eu statuses mean, lockers, missed deliveries, complaints and contacts.
 slug: fan-courier-international-tracking
 published: 2026-11-14
-updated: 2026-11-20
+updated: 2026-12-25
 ---
 
 FAN Courier International is the cross-border service of the Romanian courier FAN Courier, built for online shops that sell across Europe. It carries parcels by road through its own partner network, and has its own tracker: enter the AWB number on [fancourier.eu's Track Delivery page](https://fancourier.eu/track-order). The AWB comes from the shop that sent the parcel, usually in its shipping email.
@@ -84,7 +84,7 @@ fancourier.eu gives an email address and a form, not a phone number. For a parce
 
 Paste the AWB in the box above. A number of 16 digits, `F` and 4 digits fits only FAN Courier International, so [Peek](/) asks it while you add the parcel: the carrier line reads "asking FAN Courier International…", then "FAN Courier International has this parcel." once FAN knows the number. A brand-new AWB may show "not found yet · Peek keeps checking", and Peek goes on asking after you add it. To pick the carrier yourself, press "Change": FAN Courier International is listed under "Fits this number", and the search also finds it as "FAN Courier (EU)".
 
-A 13-digit AWB is a FAN Courier number: Peek asks [FAN Courier](carrier:fan-courier) about it, along with other carriers whose numbers can look the same, never FAN Courier International. If you choose FAN Courier International for one anyway, the carrier line says it "doesn’t issue numbers like this one", and Peek doesn't ask it. A link copied from fancourier.eu holds no number Peek can read, so paste the AWB itself.
+A 13-digit AWB is a FAN Courier number: Peek asks [FAN Courier](carrier:fan-courier) about it when you're in Romania (anywhere for one starting `7000`), never FAN Courier International. If you choose FAN Courier International for one anyway, the carrier line says it "doesn’t issue numbers like this one", and Peek doesn't ask it. A link copied from fancourier.eu holds no number Peek can read, so paste the AWB itself.
 
 Peek shows each step with FAN's English wording, the hub it names and its time, in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes while FAN's tracker answers. Otherwise it checks hourly. FAN Courier International's tracker shows no out-for-delivery step, so Peek never switches to its 2-minute delivery-day checks. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". If FAN's tracker doesn't answer and Peek has to go through tracking services, it checks hourly, every 3 hours once a day passes without a new scan, and, on the out-for-delivery day, up to every 15 minutes while the parcel is open in Peek or has notifications on. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 

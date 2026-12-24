@@ -3,7 +3,7 @@ title: PDU tracking: Parcel Delivery Union codes, statuses & help
 description: Track a PDU (Parcel Delivery Union / 友递联) cross-border parcel: waybill formats, transit and last-mile statuses, customs clearance and Shanghai contacts.
 slug: pdu-tracking
 published: 2026-11-23
-updated: 2026-12-22
+updated: 2026-12-25
 ---
 
 **PDU** (*Parcel Delivery Union*, operated by *Shanghai Youdilian Technology Co., Ltd.*, Chinese *友递联科技*) is a Shanghai-headquartered cross-border smart-logistics provider founded in 2022 ([pduni.com](https://www.pduni.com/)). Operating self-run branches and local operations hubs in more than 10 countries across North America, Europe, Africa and Asia, PDU provides e-commerce merchants and manufacturers with end-to-end customs clearance, pickup, overseas last-mile delivery and cash-on-delivery (COD) collection. You can check a shipment on PDU's English waybill portal at [pduni.com/MV/en/customer-services/waybill-inquiry](https://www.pduni.com/MV/en/customer-services/waybill-inquiry) or paste your tracking number into the box above.
@@ -17,7 +17,7 @@ Many PDU cross-border parcels carry a 12-character code made of two letters, 8 d
 | `MX48291736PD` | 12-character PDU cross-border waybill (`MX` + 8 digits + `PD`). |
 | `CO73918462PD` | Alternative 12-character `..PD` waybill format used on international routes. |
 
-PDU's public inquiry page also accepts other alphanumeric service waybills of 6 to 40 characters when you select PDU manually. The same shape fits [Colis Privé](carrier:colis-prive)'s numbers: Peek asks Colis Privé first and then PDU, or PDU first in China. See [tracking number formats](guide:tracking-number-formats).
+PDU's public inquiry page also accepts other alphanumeric service waybills of 6 to 40 characters when you select PDU manually. See [tracking number formats](guide:tracking-number-formats).
 
 ## What PDU tracking statuses mean
 
@@ -66,7 +66,7 @@ Official contact details published on [PDU Waybill Inquiry](https://www.pduni.co
 
 ## Track a PDU parcel with Peek
 
-When you enter a 12-character `..PD` code (`MX48291736PD` or `CO73918462PD`, invented), [Peek](/) asks Colis Privé and PDU in turn (PDU first in China) and shows "PDU has this parcel." once PDU's tracker knows it. If your PDU tracking number uses a different 6- to 40-character format, tap "Change" while adding or "Change carrier" on the parcel screen and select **PDU** (searching "Parcel Delivery Union" or "友递联" finds it too).
+When you enter a 12-character `..PD` code (`MX48291736PD` or `CO73918462PD`, invented), [Peek](/) asks PDU and shows "PDU has this parcel." once PDU's tracker knows it. If your PDU tracking number uses a different 6- to 40-character format, tap "Change" while adding or "Change carrier" on the parcel screen and select **PDU** (searching "Parcel Delivery Union" or "友递联" finds it too).
 
 Peek reads PDU's tracker and shows the stage ("Label created", "In transit", "Out for delivery", "Needs attention", "Returned to sender", "Delivered"), each scan with its place and the delivery time. PDU's state codes set the stage and stay out of every Peek app. PDU gives each scan's time with its UTC offset, or else on Beijing time, and Peek shows them on your device's clock. PDU's tracker gives no estimated delivery date.
 

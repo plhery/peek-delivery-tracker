@@ -3,7 +3,7 @@ title: TNT 澳大利亚（TNT Australia）物流查询：国内单号、状态�
 description: 查询澳大利亚 TNT 国内快递运单：了解 3 字母加 9 数字单号、网点扫描含义、周一至周五再派送规则及 13 11 50 热线。
 slug: tnt-australia-tracking
 published: 2026-11-27
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 TNT 澳大利亚（*TNT Express Australia*，正与 FedEx Express 整合）通过遍布全澳的分拨站承运包裹、文件和托盘（[tnt.com/express/en_au](https://www.tnt.com/express/en_au/site/home.html)）。国际件使用单独的追踪系统（参见 [TNT](carrier:tnt)）；澳大利亚国内运单则在 [tntexpress.com.au](https://www.tntexpress.com.au/interaction/Trackntrace.aspx) 提供专用查询。
@@ -18,7 +18,7 @@ Peek 通过 12 位单号追踪 TNT Australia 的澳大利亚国内运单：
 | --- | --- |
 | `SYD482917360` | **3 位大写字母 + 9 位数字**（共 12 位）——在 `tntexpress.com.au` 查询的标准 TNT Australia 国内运单号。 |
 
-由于 3 位字母加 9 位数字同样符合 [Colis Privé](carrier:colis-prive) 与 Purolator 的单号格式，Peek 会按地区顺序轮询这三家承运商：澳大利亚优先查 TNT Australia，加拿大优先查 Purolator，其余地区优先查 Colis Privé；一旦 TNT Australia 返回记录，Peek 即显示“TNT Australia 有这个包裹的记录。”部分前缀（如德迅 Kuehne+Nagel 的 `RWM`）已排除在 TNT Australia 规则之外。粘贴来自 `tntexpress.com.au/interaction/ASPs/trackref_detail.asp?con=...` 或 `trackref.aspx?con=...` 的直达链接会立即指向 TNT Australia。
+由于 3 位字母加 9 位数字同样符合 [Purolator](carrier:purolator) 的单号格式，Peek 会同时询问这两家承运商；一旦 TNT Australia 返回记录，Peek 即显示“TNT Australia 有这个包裹的记录。”部分前缀（如德迅 Kuehne+Nagel 的 `RWM`）已排除在 TNT Australia 规则之外。粘贴来自 `tntexpress.com.au/interaction/ASPs/trackref_detail.asp?con=...` 或 `trackref.aspx?con=...` 的直达链接会立即指向 TNT Australia。
 
 TNT Australia 的 [帮助中心](https://www.tnt.com/express/en_au/site/support.html) 将发票左侧、客户编号下方约 3 厘米处的 **9 位数字**称为货运（运单）号；但 Peek 的 TNT Australia 追踪接口仅接受 3 位字母加 9 位数字。其他澳大利亚包裹格式见 [追踪单号格式指南](guide:tracking-number-formats)（英文）。
 

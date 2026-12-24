@@ -3,7 +3,7 @@ title: POST Luxembourg : suivi de colis, PackUp et douane
 description: Suivre un colis POST Luxembourg : le numéro, les étapes du Track and Trace, l'avis de passage, PackUp, les frais de douane hors UE et qui contacter.
 slug: post-luxembourg-suivi-colis
 published: 2026-10-26
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 POST Luxembourg est la poste nationale du Grand-Duché. Pour suivre un colis ou un recommandé, saisis son numéro dans le [Track and Trace de POST](https://www.post.lu/fr/particuliers/colis-courrier/track-and-trace) (ou sur www.trackandtrace.lu), dans l'application POST Colis & Courrier ou dans le champ ci-dessus. C'est l'expéditeur qui te donne le numéro : il figure sur le bordereau d'expédition.
@@ -100,7 +100,7 @@ Les canaux de POST pour le courrier et les colis, selon ses pages françaises :
 
 ## Suivre un colis POST Luxembourg avec Peek
 
-Pour un numéro en `LU` dont la clé de contrôle est valide, [Peek](/) demande à POST Luxembourg et à [Chronopost](carrier:chronopost) s'ils le connaissent, et affiche « POST Luxembourg a ce colis. » quand POST le trouve ; sinon, « Pas encore trouvé chez … Peek continuera de vérifier après l'ajout. » Avec une clé fausse, POST n'est pas interrogé : vérifie le numéro. Un lien Track and Trace de post.lu ou de trackandtrace.lu qui contient le numéro est attribué à POST Luxembourg.
+Pour un numéro en `LU` dont la clé de contrôle est valide, [Peek](/) interroge POST Luxembourg (et [Chronopost](carrier:chronopost) en France) et affiche « POST Luxembourg a ce colis. » quand POST le trouve ; sinon, « Pas encore trouvé chez … Peek continuera de vérifier après l'ajout. » Avec une clé fausse, POST n'est pas interrogé : vérifie le numéro. Un lien Track and Trace de post.lu ou de trackandtrace.lu qui contient le numéro est attribué à POST Luxembourg.
 
 Un envoi venu de l'étranger est d'abord suivi chez la poste d'origine. Peek interroge POST quand celle-ci indique le Luxembourg comme destination, ou n'en indique aucune (voire ne répond pas) et que Peek te situe au Luxembourg, puis passe à POST dès que POST montre une étape au moins aussi récente. Tu peux aussi choisir « POST Luxembourg » avec « Changer ».
 

@@ -79,7 +79,7 @@ Sur `jtexpress.com.cn` (en Chine continentale) :
 
 Le format `JT` à 13 chiffres étant partagé avec J&T Express en Asie du Sud-Est, colle-le quand même dans [Peek](/) (qui suit plus de 5 500 transporteurs) :
 
-- **Collé seul.** Peek affiche « Vérification des services de suivi… » : si les services s'accordent sur J&T Express China avec des étapes datées, Peek y classe le colis ; si un historique apparaît sans transporteur tranché, tu vois « Historique trouvé. Peek confirmera le transporteur après l’ajout. » ; sinon, « pas encore trouvé · Peek continue de vérifier ».
+- **Collé seul.** Peek interroge J&T China et des services de suivi : si ces services s'accordent sur J&T Express China avec des étapes datées, Peek y classe le colis ; si un historique apparaît sans transporteur tranché, tu vois « Historique trouvé. Peek confirmera le transporteur après l’ajout. » ; sinon, « pas encore trouvé · Peek continue de vérifier ».
 - **Choisi manuellement.** Touche « Changer » et sélectionne J&T Express China sous « Correspond à ce numéro » ou en cherchant `J&T` ou `极兔` sous « Tous les transporteurs » (ou « Changer de transporteur » sur un colis déjà enregistré, notamment s'il a été classé sous J&T Express).
 - **Via un lien.** Un lien `jtexpress.com.cn/service.html?indexIpt=…` classe d'emblée l'envoi sous J&T Express China (« Transporteur détecté »).
 

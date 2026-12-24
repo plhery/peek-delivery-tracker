@@ -3,7 +3,7 @@ title: Śledzenie TNT Australia: numery, statusy i pomoc
 description: Śledź krajowe przesyłki TNT Australia: format 3 litery + 9 cyfr, statusy z oddziałów, ponowne doręczenie pn–pt oraz infolinia 13 11 50.
 slug: sledzenie-tnt-australia
 published: 2026-11-24
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 TNT Australia (*TNT Express Australia*, w trakcie integracji z FedEx Express) przewozi paczki, dokumenty i palety na terenie całej Australii przez sieć swoich oddziałów ([tnt.com/express/en_au](https://www.tnt.com/express/en_au/site/home.html)). Przesyłki międzynarodowe mają osobny tracker (zobacz [TNT](carrier:tnt)), natomiast krajowe przesyłki australijskie obsługuje dedykowana wyszukiwarka pod adresem [tntexpress.com.au](https://www.tntexpress.com.au/interaction/Trackntrace.aspx).
@@ -18,7 +18,7 @@ Peek śledzi krajowe przesyłki TNT Australia na podstawie numeru o długości 1
 | --- | --- |
 | `SYD482917360` | **3 wielkie litery + 9 cyfr** (łącznie 12 znaków) — standardowy krajowy numer przesyłki TNT Australia śledzony w `tntexpress.com.au`. |
 
-Ponieważ 3 litery i 9 cyfr pasują także do numerów [Purolator](carrier:purolator), Peek pyta obu przewoźników po kolei: w Kanadzie najpierw Purolator, a w pozostałych krajach najpierw TNT Australia. Gdy TNT Australia odpowie, wyświetla się komunikat „TNT Australia ma tę przesyłkę.” Część prefiksów, np. `RWM` używany przez Kuehne+Nagel, jest wyłączona ze wzorca TNT Australia. Bezpośredni link `tntexpress.com.au/interaction/ASPs/trackref_detail.asp?con=...` lub `trackref.aspx?con=...` od razu kieruje do TNT Australia.
+Ponieważ 3 litery i 9 cyfr pasują także do numerów [Purolator](carrier:purolator), Peek pyta obu przewoźników jednocześnie. Gdy TNT Australia odpowie, wyświetla się komunikat „TNT Australia ma tę przesyłkę.” Część prefiksów, np. `RWM` używany przez Kuehne+Nagel, jest wyłączona ze wzorca TNT Australia. Bezpośredni link `tntexpress.com.au/interaction/ASPs/trackref_detail.asp?con=...` lub `trackref.aspx?con=...` od razu kieruje do TNT Australia.
 
 [Centrum pomocy TNT Australia](https://www.tnt.com/express/en_au/site/support.html) nazywa numerem przesyłki (*shipment / consignment number*) **9-cyfrowy** numer umieszczony po lewej stronie faktury, około 3 cm poniżej numeru klienta. Tracker TNT Australia w Peek przyjmuje jednak wyłącznie 3 litery i 9 cyfr. Więcej wzorców znajdziesz w poradniku o [formatach numerów śledzenia](guide:tracking-number-formats).
 

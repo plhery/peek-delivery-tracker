@@ -79,7 +79,7 @@ Auf `jtexpress.com.cn` (für Festlandchina):
 
 Da sich `JT` mit 13 Ziffern mit J&T Express in Südostasien überschneidet, kannst du die Nummer dennoch direkt in [Peek](/) einfügen (über 5.500 unterstützte Paketdienste):
 
-- **Allein eingefügt.** Peek zeigt „Tracking-Dienste werden geprüft…“: Nennen die Dienste übereinstimmend J&T Express China samt datierten Schritten, ordnet Peek das Paket dort ein; liegt ein Verlauf ohne eindeutigen Dienst vor, erscheint „Sendungsverlauf gefunden. Peek bestätigt den Paketdienst nach dem Speichern.“; sonst „noch nicht gefunden · Peek prüft weiter“.
+- **Allein eingefügt.** Peek fragt J&T China und Tracking-Dienste: Nennen die Dienste übereinstimmend J&T Express China samt datierten Schritten, ordnet Peek das Paket dort ein; liegt ein Verlauf ohne eindeutigen Dienst vor, erscheint „Sendungsverlauf gefunden. Peek bestätigt den Paketdienst nach dem Speichern.“; sonst „noch nicht gefunden · Peek prüft weiter“.
 - **Manuell gewählt.** Tippe auf „Ändern“ und wähle J&T Express China unter „Passt zu dieser Nummer“ oder per Suche nach `J&T` bzw. `极兔` unter „Alle Paketdienste“ (oder später über „Paketdienst ändern“, falls ein Paket unter J&T Express gelandet ist).
 - **Per Link.** Ein Link `jtexpress.com.cn/service.html?indexIpt=…` ordnet die Sendung sofort J&T Express China zu („Erkannter Paketdienst“).
 

@@ -3,7 +3,7 @@ title: TForce Freight Sendungsverfolgung: PRO-Nummer & Status
 description: TForce Freight Sendung in den USA oder Kanada verfolgen: PRO-Nummer, Bedeutung der Statusmeldungen, Hauszustellung und Reklamationen.
 slug: tforce-freight-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-12-22
+updated: 2026-12-25
 ---
 
 TForce Freight ist eine Stückgutspedition (Less-Than-Truckload, LTL): sie transportiert Paletten und schwere Fracht zwischen ihren Service-Centern in den Vereinigten Staaten und ganz Kanada sowie zu mehr als 600 Orten in Mexiko. Wenn eine große Bestellung oder Frachtsendung mit TForce zu dir unterwegs ist, verfolge sie mit der PRO-Nummer des Shops oder Auftraggebers, indem du sie oben einfügst. Der eigene Tracker von TForce liegt auf der Tracking-Seite von www.tforcefreight.com.
@@ -95,7 +95,7 @@ Der Shop oder Absender hilft oft schneller, da er die Buchung bei TForce hält.
 
 ## TForce-Freight-Sendung mit Peek verfolgen
 
-Das Format einer PRO verrät Peek nicht eindeutig TForce: neun Ziffern passen auch zu [TNT](carrier:tnt), XPO und anderen Diensten. Füge sie trotzdem ein: Peek unterstützt über 5.500 Paketdienste. Während „Tracking-Dienste werden geprüft…“ steht, fragt Peek die passenden Dienste ab; kennt allein TForce die Fracht, erscheint der Name mit „hat dieses Paket“. Bei einer PARS-Nummer (`2205` plus PRO) fragt Peek TForce zusammen mit FAN Courier; bei einer achtstelligen PRO ohne führende Null wählst du TForce Freight über „Ändern“ unter „Passt zu dieser Nummer“ (oder später über „Paketdienst ändern“). Ein Link zu TForces Tracker (`proNumbers=`) oder zum alten UPS-Freight-Tracker (`TrackProNumber=`) erkennt TForce sofort („Erkannter Paketdienst“).
+Das Format einer PRO verrät Peek nicht eindeutig TForce: neun Ziffern passen auch zu [TNT](carrier:tnt), XPO und anderen Diensten. Füge sie trotzdem ein: Peek unterstützt über 5.500 Paketdienste. Während „Tracking-Dienste werden geprüft…“ steht, fragt Peek die passenden Dienste ab; kennt allein TForce die Fracht, erscheint der Name mit „hat dieses Paket“. Bei einer PARS-Nummer (`2205` plus PRO) fragt Peek TForce; bei einer achtstelligen PRO ohne führende Null wählst du TForce Freight über „Ändern“ unter „Passt zu dieser Nummer“ (oder später über „Paketdienst ändern“). Ein Link zu TForces Tracker (`proNumbers=`) oder zum alten UPS-Freight-Tracker (`TrackProNumber=`) erkennt TForce sofort („Erkannter Paketdienst“).
 
 Peek fragt TForces Tracker allein mit der PRO ab. Angezeigt werden Status, jede Zeile mit Ort und Bundesstaat, erwarteter Liefertag, Zielland auf der Karte, Gewicht in deinen Einheiten und, nur für dich, der Ort des Empfängers auf der Karte und sein Name unter „Empfänger“; weggelassen werden Absender, Liefertermin, BOL- und PO-Nummern, Packstückzahl, Auflieger, Depotcodes und der Abliefernachweis als Dokument. „Website von TForce Freight öffnen“ öffnet deine Nummer (oder bei PARS die enthaltene PRO) im TForce-Tracker. Ist der Tracker nicht erreichbar oder verlangt ein CAPTCHA, kann Peek auf [Tracking-Dienste](guide:universal-tracker) ausweichen.
 

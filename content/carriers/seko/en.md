@@ -3,7 +3,7 @@ title: SEKO Logistics tracking — numbers, OmniParcel, and delivery
 description: Track SEKO Logistics and SEKO OmniParcel shipments. Check tracking formats, GX numbers, milestone meanings, US and UK hotlines, and delivery estimates.
 slug: seko-logistics-tracking
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 SEKO Logistics began in 1976 with a single office in Chicago and now has more than 150 offices in over 60 countries and 15 primary hubs. Its services include air, ocean and ground freight, e-commerce, White Glove & Specialty Delivery, and Home Delivery & Last Mile. Shipments are tracked on [sekologistics.com/en/track](https://www.sekologistics.com/en/track/), and cross-border e-commerce parcels on SEKO's [OmniParcel tracker](https://track.omniparcel.com/).
@@ -14,7 +14,7 @@ Because SEKO's standard tracking portal and OmniParcel operate as two separate s
 
 SEKO Logistics shipments do not follow one exclusive prefix; instead, they fall into two families handled by different portals:
 
-- **SEKO Logistics shipment numbers:** Peek takes 8 to 20 letters and digits with a run of at least 7 digits. Shapes seen include 3 letters followed by 7 digits (such as `WFY4829173`), 5 letters followed by 7 digits, or 9 digits alone (such as `482917360`). Peek never recognises SEKO from a bare number: for 3 letters + 7 digits it asks [Australia Post](carrier:australia-post), for 5 letters + 7 digits [Colis Privé](carrier:colis-prive), and for 9 digits [DPD Ireland](carrier:dpd-ie), outside Ireland only as a last resort. Select SEKO Logistics manually or paste your tracking link.
+- **SEKO Logistics shipment numbers:** Peek takes 8 to 20 letters and digits with a run of at least 7 digits. Shapes seen include 3 letters followed by 7 digits (such as `WFY4829173`), 5 letters followed by 7 digits, or 9 digits alone (such as `482917360`). Peek never recognises SEKO from a bare number: for 3 letters + 7 digits it asks [Australia Post](carrier:australia-post), for 5 letters + 7 digits none, and for 9 digits [TNT](carrier:tnt) and others when their check digit fits. Select SEKO Logistics manually or paste your tracking link.
 - **SEKO OmniParcel numbers (`GX` + 17 or 18 digits):** Cross-border e-commerce consignments on `track.omniparcel.com` use `GX` followed by 17 or 18 digits (such as `GX482917360514829173`). SEKO's main tracking page does not recognize `GX` numbers; only OmniParcel's tracker answers them.
 
 If you paste a link from `sekologistics.com/en/track/?trackingNumbers=...` or `track.omniparcel.com/...`, Peek extracts the number and routes it straight to SEKO Logistics automatically. For more on how logistics and parcel codes differ, see the [tracking number formats guide](guide:tracking-number-formats).

@@ -3,7 +3,7 @@ title: 5Post Sendungsverfolgung: Nummern, Abholung & Status
 description: Verfolge 5Post-Pakete (FivePost / X5) in Russland: Avito-P-Nummern, Shop-Bestellcodes, russische Status, Abholung bei Pyaterochka und Hilfe.
 slug: 5post-sendungsverfolgung
 published: 2026-11-24
-updated: 2026-12-22
+updated: 2026-12-25
 ---
 
 5Post (*5Пост* / *FivePost*, betrieben von der X5 Group) ist ein russisches E-Commerce-Paket-, Privatversand- und Fulfillment-Netzwerk, das Online-Bestellungen und Avito-Delivery-Pakete an mehr als **25.700** Paketstationen (*постаматы*) und Kassen-Abholpunkte in **Pyaterochka**- («Пятёрочка») und **Perekrestok**-Supermärkten («Перекрёсток») in **4.950** Städten und Orten Russlands liefert, unterstützt von **51** Sortierzentren ([fivepost.ru](https://fivepost.ru/)). 5Post arbeitet mit über 1.000 Online-Händlern und Marktplätzen zusammen — darunter Avito Delivery und internationale AliExpress-Bestellungen — und bietet außerdem Haustür-Kurierzustellung sowie LTL-/FTL-Fracht an.
@@ -16,7 +16,7 @@ Du kannst ein Paket auf [fivepost.ru](https://fivepost.ru/) (unter *Где мо�
 
 | Format (erfunden) | Worum es sich handelt |
 | --- | --- |
-| `P48291736051` | `P` + 11 Ziffern (12 Zeichen), das Format der Avito-Delivery-Nummern. Peek fragt [Colis Privé](carrier:colis-prive) und 5Post an, in Russland 5Post zuerst. |
+| `P48291736051` | `P` + 11 Ziffern (12 Zeichen), das Format der Avito-Delivery-Nummern. Peek fragt 5Post an, in Frankreich auch [Colis Privé](carrier:colis-prive). |
 | `99994829173605` | 14 Ziffern, eine Bestellnummer eines Onlineshops. Peek schlägt dafür nie 5Post vor und fragt DPD-Gesellschaften, Chronopost, SEUR, BRT und andere an: Wähle 5Post selbst aus oder füge den 5Post-Link ein. |
 
 Da Shops ihre Bestellnummern frei vergeben, können zwei Bestellungen dieselbe Nummer tragen. Die Website von 5Post fragt dann nach Ziffern der Telefonnummer des Empfängers, und Peek kann die Bestellungen nicht unterscheiden. Ein Link `fivepost.ru/tracking?id=...` ordnet das Paket sofort 5Post zu. Weitere Formate findest du im [Leitfaden zu Sendungsnummern-Formaten](guide:tracking-number-formats).
@@ -54,7 +54,7 @@ Für Pakete, die innerhalb Russlands mit der Staatspost oder einem anderen Kurie
 
 ## 5Post mit Peek verfolgen
 
-Füge deine `P`-Nummer, Shop-Bestellnummer oder einen `fivepost.ru/tracking?id=...`-Link in [Peek](/) ein. Bei einer `P`-Nummer fragt Peek Colis Privé und 5Post an (in Russland 5Post zuerst) und meldet „5Post hat dieses Paket.“, sobald 5Post antwortet. Bei einer 14-stelligen Bestellnummer schlägt Peek 5Post nie vor: Tippe beim Hinzufügen auf „Ändern“ oder auf der Paketseite auf „Paketdienst ändern“ und wähle 5Post. Ein 5Post-Link ordnet das Paket sofort 5Post zu.
+Füge deine `P`-Nummer, Shop-Bestellnummer oder einen `fivepost.ru/tracking?id=...`-Link in [Peek](/) ein. Bei einer `P`-Nummer fragt Peek 5Post an und meldet „5Post hat dieses Paket.“, sobald 5Post antwortet. Bei einer 14-stelligen Bestellnummer schlägt Peek 5Post nie vor: Tippe beim Hinzufügen auf „Ändern“ oder auf der Paketseite auf „Paketdienst ändern“ und wähle 5Post. Ein 5Post-Link ordnet das Paket sofort 5Post zu.
 
 Peek liest das Gast-Tracking von 5Post über den quelloffenen [universal-parcel-scraper 5Post-Adapter](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/5post) und versucht es nach einem Netzwerkfehler erneut. Angezeigt werden jeder Scan, das bei Lager-Scans genannte Sortierzentrum (`РЦ ...`, `ХАБ ...`), Name und Adresse des Abholpunkts, sobald das Paket dort oder in einer Station wartet, sowie der Zeitpunkt der Abholung. Einige Scans bleiben auf Russisch, im Wortlaut von 5Post. 5Post versieht jeden Scan mit seinem UTC-Versatz, und Peek zeigt ihn in der Uhrzeit deines Geräts. Lagerfrist, Zahlungsangaben, Öffnungszeiten des Abholpunkts, Absendername und Paketanzahl bleiben auf der Website und in der App von 5Post.
 

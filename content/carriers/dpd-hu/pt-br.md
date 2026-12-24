@@ -3,7 +3,7 @@ title: Rastreamento DPD Hungria: 14 dígitos, FOXPOST e suporte
 description: Rastreie uma encomenda da DPD Hungria: códigos de 14 dígitos (1638/1640), status myDPD, armários FOXPOST, entregas na UE e telefone +36 1 501 6200.
 slug: dpd-hu-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-25
 ---
 
 A **DPD Hungria** (*DPD Hungary Kft.*, parte da rede DPD do grupo Geopost) entrega encomendas na Hungria e envia remessas para o exterior ([dpd.com/hu/en/](https://www.dpd.com/hu/en/)). Ela oferece envio doméstico e internacional, pagamento na entrega, pontos Pickup ParcelShop, o aplicativo DPD PickApp para postagem e, em parceria com a **FOXPOST**, entrega nos armários de encomendas FOXPOST; seu formulário comercial lista volumes de até 31,50 kg. Você pode rastrear um pacote em [dpd.com/hu/hu/](https://www.dpd.com/hu/hu/) ou colar seu código DPD de 14 dígitos na caixa acima.
@@ -57,7 +57,7 @@ Contatos oficiais publicados em [DPD Hungary Contact (inglês)](https://www.dpd.
 
 ## Acompanhe uma encomenda da DPD Hungria com o Peek
 
-Um código de 14 dígitos (`16384829173605` ou `16407391846205`, inventados) serve para várias empresas DPD e outras transportadoras. Na Hungria, o [Peek](/) consulta primeiro a DPD Hungria; em outros países, consulta antes outras unidades da DPD, Chronopost, SEUR e BRT. Assim que a DPD Hungria confirma, o app exibe "DPD Hungary está com esta encomenda." O Peek também reconhece links colados de `dpdgroup.com/hu/...?parcelNumber=` e `dpd.com/hu/...?parcelNumber=` como da DPD Hungria. Para escolher a DPD Hungria por conta própria, toque em "Trocar" ao adicionar ou em "Trocar transportadora" na tela da encomenda.
+Um código de 14 dígitos (`16384829173605` ou `16407391846205`, inventados) serve para várias empresas DPD e outras transportadoras. Em qualquer país, o [Peek](/) consulta a DPD Hungria junto com outras unidades da DPD e a BRT. Assim que a DPD Hungria confirma, o app exibe "DPD Hungary está com esta encomenda." O Peek também reconhece links colados de `dpdgroup.com/hu/...?parcelNumber=` e `dpd.com/hu/...?parcelNumber=` como da DPD Hungria. Para escolher a DPD Hungria por conta própria, toque em "Trocar" ao adicionar ou em "Trocar transportadora" na tela da encomenda.
 
 O Peek consulta o rastreamento de visitante da DPD Hungria, que não exige código postal, e mostra a etapa ("Em trânsito", "Saiu para entrega", "Pronta para retirada", "Tentativa de entrega", "Entregue" ou outra etapa informada pela DPD), o dia estimado de entrega quando disponibilizado, o horário de entrega e o nome do ParcelShop enquanto a encomenda aguarda retirada. Sem o código postal, a DPD retorna cada etapa apenas uma vez, com sua data mais recente e sem localidade, omitindo movimentações intermediárias. Os horários da DPD trazem fuso ou deslocamento — caso contrário, o Peek usa o horário de Budapeste — e são mostrados no relógio do seu aparelho. Quando a DPD encaminha a encomenda a um depósito ou saída para entrega em um país cuja unidade DPD o Peek acompanha (como [DPD Alemanha](carrier:dpd-de), [DPD Áustria](carrier:dpd-at), [DPD Polônia](carrier:dpd-pl), SEUR na Espanha ou BRT na Itália), o Peek verifica se ela está com a encomenda: a encomenda passa a mostrar "Entrega por" seguido do nome da transportadora e lista os dois números. O Peek não exibe códigos internos de status da DPD.
 

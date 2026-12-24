@@ -3,7 +3,7 @@ title: Rastreio Česká pošta (Correios Checos) e Balíkovna
 description: Rastreia uma encomenda Česká pošta ou Balíkovna: formato do número, estados em português, entrega falhada, prazos de levantamento e contactos.
 slug: rastreio-ceska-posta
 published: 2026-11-22
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 A Česká pošta é o serviço postal nacional da Chéquia e a Balíkovna é a sua marca de encomendas. Podes seguir uma encomenda na página em inglês [Track & Trace](https://www.postaonline.cz/en/trackandtrace) da Česká pošta, na app Pošta Online ou colando o código na caixa acima. O número está na etiqueta de envio, no SMS ou email da Česká pošta, ou no aviso deixado na caixa do correio.
@@ -72,7 +72,7 @@ Canais oficiais nos sites da Česká pošta e Balíkovna:
 
 ## Seguir encomendas Česká pošta com o Peek
 
-O [Peek](/) reconhece imediatamente os números nacionais da Česká pošta começados por `B` ou `D`, bem como `NB`, `NP` e `NR` seguidos de 10 dígitos e uma letra. Outros prefixos nesse formato não escolhem transportadora automaticamente: seleciona «Česká pošta» manualmente. Para códigos internacionais terminados em `CZ` com dígito de controlo válido, o formato mantém-se no correio genérico, mas o Peek pergunta à Česká pošta (e à [Chronopost](carrier:chronopost), que também aceita códigos S10) e mostra «Česká pošta tem esta encomenda.» assim que a confirma. Um código de outro correio fica nesse correio e passa para a Česká pošta quando o correio estrangeiro indica a Chéquia como destino e a Česká pošta mostra um registo datado não anterior ao último desse correio, um serviço de seguimento a aponta ou escolhes Česká pošta manualmente. Ligações de postaonline.cz com `/trackandtrace/-/zasilka/` ou `parcelNumbers=` (com ou sem `/en`) também funcionam.
+O [Peek](/) reconhece imediatamente os números nacionais da Česká pošta começados por `B` ou `D`, bem como `NB`, `NP` e `NR` seguidos de 10 dígitos e uma letra. Outros prefixos nesse formato não escolhem transportadora automaticamente: seleciona «Česká pošta» manualmente. Para códigos internacionais terminados em `CZ` com dígito de controlo válido, o Peek indica logo a Česká pošta se começarem por C, E, L ou R; para a maioria dos outros, pergunta à Česká pošta e mostra «Česká pošta tem esta encomenda.» assim que a confirma. Um código de outro correio fica nesse correio e passa para a Česká pošta quando o correio estrangeiro indica a Chéquia como destino e a Česká pošta mostra um registo datado não anterior ao último desse correio, um serviço de seguimento a aponta ou escolhes Česká pošta manualmente. Ligações de postaonline.cz com `/trackandtrace/-/zasilka/` ou `parcelNumbers=` (com ou sem `/en`) também funcionam.
 
 A Česká pošta data cada passo apenas pelo dia, sem hora, e é assim que o Peek o mostra. Só consulta [serviços de seguimento universais](guide:universal-tracker) quando a Česká pošta não responde ou, ao fim de dois dias, ainda tem apenas os dados do remetente. Os estados mantêm o texto em inglês da Česká pošta. O Peek mostra o nome da estação ou ponto Balíkovna (sem morada), o último dia para levantar a encomenda e o peso, sem data prevista de entrega. Deixa de fora coordenadas do carteiro, telefone de contacto, cobrança na entrega, número de volumes e nome do serviço.
 

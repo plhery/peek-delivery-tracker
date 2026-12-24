@@ -3,7 +3,7 @@ title: Paquetexpress tracking: guías, statuses, Ocurre and claims
 description: Track a Paquetexpress Mexico parcel: guía and 11–13 digit codes, Spanish statuses, 2 attempts, 5-day Ocurre pickup, 15-day claims and 800 821 0208 support.
 slug: paquetexpress-tracking
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Paquetexpress (*Operadora de Servicios Paquetexpress, S.A.P.I. de C.V.*, headquartered in Los Mochis, Sinaloa) is one of Mexico's largest domestic parcel, courier and freight carriers, with 40 years in operation, more than 12,200 staff, nationwide Mexican branch coverage and international shipping to over 240 countries. Track a shipment on [Paquetexpress's tracking page](https://www.paquetexpress.com.mx/rastreo) without needing an account, or paste your tracking code or *guía* into the box above.
@@ -68,7 +68,7 @@ Contacts published on [Paquetexpress Contact](https://www.paquetexpress.com.mx/e
 
 ## Track a Paquetexpress parcel with Peek
 
-Because 11- to 13-digit tracking codes are shared across many international carriers, [Peek](/) uses your region to decide when to query Paquetexpress. In Mexico, Peek asks Paquetexpress in the first round for matching *guías* (`MEX48WW2917364`, invented) and 11- to 13-digit codes (`482917364058`) and displays "Paquetexpress has this parcel." when Paquetexpress confirms it. Outside Mexico, a *guía* still goes to Paquetexpress alone; type an 11- to 13-digit code in the box above, where Peek asks Paquetexpress first. Paste a `paquetexpress.com.mx/rastreo/...` (or `/en/rastreo/...`) link to pick Paquetexpress directly anywhere, or tap "Change" while adding / "Change carrier" on the parcel screen (searching "Paquete Express" also finds it).
+Because 11- to 13-digit tracking codes are shared across many international carriers, [Peek](/) uses your region to decide when to query Paquetexpress. In Mexico, Peek asks Paquetexpress in the first round for matching *guías* (`MEX48WW2917364`, invented) and 12- or 13-digit codes (`482917364058`) and displays "Paquetexpress has this parcel." when Paquetexpress confirms it. Outside Mexico, a *guía* still goes to Paquetexpress alone; type an 11- to 13-digit code in the box above, where Peek asks Paquetexpress first. Paste a `paquetexpress.com.mx/rastreo/...` (or `/en/rastreo/...`) link to pick Paquetexpress directly anywhere, or tap "Change" while adding / "Change carrier" on the parcel screen (searching "Paquete Express" also finds it).
 
 Peek queries Paquetexpress's history service directly (for tracking codes and *guías*, not shipper references) and shows the mapped stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Ready for pickup", "Delivered"), Spanish status lines, branch/city locations, estimated delivery date when active, delivery timestamp and local Mexican branch time-zone offsets (accounting for Pacific, Mountain, Central and Quintana Roo shifts, displayed in your device's time zone). For multi-parcel *guías*, Peek keeps the shipment open while any parcel on the *guía* is still moving even if another has already been delivered, and automatically marks `Recibida En Sucursal destino` as "Ready for pickup" on *Ocurre* shipments (`ENT_OCU`). While a parcel waits at its branch, Peek shows the branch's name and address. It drops the site's progress rail, service type, origin/destination headers, customer references, sender names and signature/POD images; parcel weight and dimensions are not exposed.
 

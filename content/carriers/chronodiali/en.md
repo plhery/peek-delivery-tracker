@@ -15,7 +15,7 @@ The shapes Peek knows, with made-up digits:
 | Number | What it is |
 | --- | --- |
 | `CHPU4829103756182947305` | `CHPU` and 19 digits: a Chronodiali number. Peek recognises it at once. |
-| `CD4829103756` | `CD` and 10 digits. Peek can track it with Chronodiali too, but the same shape fits [Colis Privé](carrier:colis-prive), [Aramex Australia](carrier:aramex-au) and [Aramex New Zealand](carrier:aramex-nz) numbers, so Peek asks all four which one has it (see below). |
+| `CD4829103756` | `CD` and 10 digits. Peek can track it with Chronodiali too, but the same shape fits [Colis Privé](carrier:colis-prive), [Aramex Australia](carrier:aramex-au) and [Aramex New Zealand](carrier:aramex-nz) numbers, so Peek asks before it names one (see below). |
 | `chronodiali.ma/suivi_colis.html?id=…` | A link to Chronodiali's tracking page. Peek reads it as Chronodiali, whatever number it holds. |
 
 Chronodiali isn't [Chronopost](carrier:chronopost), the French express carrier: their numbers and trackers are different. No number at all? Ask the shop, or see [where to find a tracking number](guide:find-tracking-number).

@@ -3,7 +3,7 @@ title: Česká pošta (Czech Post) tracking: numbers and statuses
 description: Czech Post (Česká pošta) and Balíkovna tracking on postaonline.cz: tracking number formats, English statuses, pickup deadlines (15 or 7 days) and contacts.
 slug: ceska-posta-czech-post-tracking
 published: 2026-10-13
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 For Czech Post tracking (Česká pošta, the Czech national post, and its parcel brand Balíkovna), enter your tracking number on Czech Post's English [Track & Trace](https://www.postaonline.cz/en/trackandtrace) on postaonline.cz, in the Pošta Online app, or in the box above. The number is on the shipping label, in Czech Post's SMS or email, or on the notice in your mailbox.
@@ -72,7 +72,7 @@ Czech Post's channels, as listed on its sites:
 
 ## Tracking Česká pošta parcels with Peek
 
-[Peek](/) recognises Czech Post's domestic numbers starting with `B` or `D`, or with `NB`, `NP` or `NR`, straight away. Other letters in that shape name no carrier: pick "Česká pošta" with "Change". For international numbers ending `CZ` with a valid check digit, Peek asks Czech Post (and [Chronopost](carrier:chronopost)) and shows "Česká pošta has this parcel." when it knows the number, or "Not found at … yet" until it does. A number from another country's post stays with that post and is handed to Czech Post once the post abroad gives Czechia as the destination (or gives none and you're in Czechia) and Czech Post shows a dated scan no older than that post's newest; otherwise use "Change". Links from postaonline.cz with `/trackandtrace/-/zasilka/` and the number can be pasted too.
+[Peek](/) recognises Czech Post's domestic numbers starting with `B` or `D`, or with `NB`, `NP` or `NR`, straight away. Other letters in that shape name no carrier: pick "Česká pošta" with "Change". Peek names Czech Post at once for valid international numbers ending `CZ` that start with C, E, L or R; for most others it asks Czech Post and shows "Česká pošta has this parcel." when it knows the number. A number from another country's post stays with that post and is handed to Czech Post once the post abroad gives Czechia as the destination (or gives none and you're in Czechia) and Czech Post shows a dated scan no older than that post's newest; otherwise use "Change". Links from postaonline.cz with `/trackandtrace/-/zasilka/` and the number can be pasted too.
 
 Czech Post dates each step by its day, with no time. Peek lists Czech Post's own steps the same way, each under its day, and asks [universal tracking services](guide:universal-tracker) only when Czech Post can't answer, or still has just the sender's data after two days. Peek can show the post office or Balíkovna point where the parcel waits (by name, not address), the last day to collect it and the weight. Czech Post gives no expected delivery day. Peek leaves out cash-on-delivery details and the parcel count, and can notify you when the status changes.
 

@@ -64,7 +64,7 @@ GLS Hungary [常见问题](https://gls-group.com/HU/en/faq/)建议收货时当�
 
 ## 使用 Peek 跟踪 GLS Hungary 包裹
 
-[Peek](/) 会直接将粘贴的 `gls-group.com/HU/...` 或 `gls-group.eu/HU/...` 查询链接（带有 `match=`、`parcelNumber=` 或 `matchParcelNumber=` 参数）识别为 GLS Hungary。以 `33` 或 `34` 开头的 10 位数字（如 `3482917364`，虚构）也符合其他快递公司，Peek 会先询问其他承运商，均无结果时再询问 GLS Hungary；只要包裹时间未超过两个月，查到后会显示“GLS Hungary 有这个包裹的记录。”其他编号（如 `03482917364` 或 `94829173640`，均为虚构）从不会被匹配到 GLS Hungary。如果 Peek 未列出 GLS Hungary，可在添加时点击“更换”或在包裹页点击“更换快递公司”手动选择（搜索“GLS Magyarország”同样可找到）。
+[Peek](/) 会直接将粘贴的 `gls-group.com/HU/...` 或 `gls-group.eu/HU/...` 查询链接（带有 `match=`、`parcelNumber=` 或 `matchParcelNumber=` 参数）识别为 GLS Hungary。以 `30`、`33` 或 `34` 开头的 10 位数字（如 `3482917364`，虚构）也符合其他快递公司：Peek 在匈牙利同时询问 GLS Hungary，别处最后才问；只要包裹时间未超过两个月，查到后会显示“GLS Hungary 有这个包裹的记录。”其他编号（如 `03482917364` 或 `94829173640`，均为虚构）从不会被匹配到 GLS Hungary。如果 Peek 未列出 GLS Hungary，可在添加时点击“更换”或在包裹页点击“更换快递公司”手动选择（搜索“GLS Magyarország”同样可找到）。
 
 Peek 向 GLS Hungary 获取其查件页面在不填邮编时显示的概览，展示对应阶段（“已生成面单”、“已揽收”、“运输中”、“已退回寄件人”、“已签收”）以及 GLS 原文。该概览不包含逐条扫描、地点、预计送达日或 Parcel Shop/快递柜详情：GLS 仅在输入收件邮编后才显示这些内容，因此如需查看详细轨迹、取件地址或进行 FlexDeliveryService 改派，请前往 [gls-group.com/HU/en/parcel-tracking/](https://gls-group.com/HU/en/parcel-tracking/) 输入邮编查看。
 

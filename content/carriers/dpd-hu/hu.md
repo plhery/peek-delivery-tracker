@@ -3,7 +3,7 @@ title: DPD Hungary csomagkövetés: 14 jegyű kódok, FOXPOST és súgó
 description: DPD Hungary csomag követése: 14 jegyű csomagszámok (1638/1640), myDPD állapotok, FOXPOST automata átvétel, EU kiszállítás és +36 1 501 6200 ügyfélszolgálat.
 slug: dpd-hu-csomagkovetes
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-25
 ---
 
 A **DPD Hungary** (*DPD Hungary Kft.*, a Geopost DPD-hálózatának tagja) Magyarországon kézbesít csomagokat, és külföldre is szállít ([dpd.com/hu/hu/](https://www.dpd.com/hu/hu/)). Belföldi és nemzetközi csomagküldést, utánvétet, Pickup csomagpontokat, csomagfeladáshoz a DPD PickApp alkalmazást, a **FOXPOST**-tal együttműködve pedig FOXPOST csomagautomatába kézbesítést kínál; üzleti űrlapja 31,50 kg-ig sorolja a csomagokat. A csomagodat ellenőrizheted a [dpd.com/hu/hu/](https://www.dpd.com/hu/hu/) oldalon, vagy beillesztheted a 14 számjegyű csomagszámot a fenti mezőbe.
@@ -57,7 +57,7 @@ A [DPD Hungary Kapcsolat](https://www.dpd.com/hu/hu/kapcsolat/) és a [DPD Hunga
 
 ## DPD Hungary csomag követése a Peek alkalmazásban
 
-Egy 14 jegyű szám (`16384829173605` vagy `16407391846205`, kitalált számok) több DPD-társasághoz és más futárszolgálathoz is illik. Magyarországon a [Peek](/) először a DPD Hungary-t kérdezi meg, máshol előbb más DPD-társaságokat, a Chronopostot, a SEUR-t és a BRT-t. Amint a DPD Hungary megerősíti, a Peek ezt írja ki: „DPD Hungary has this parcel.” A beillesztett `dpdgroup.com/hu/...?parcelNumber=` és `dpd.com/hu/...?parcelNumber=` linkeket a Peek a DPD Hungary-hez rendeli. Ha magad választanád ki a DPD Hungary-t, koppints hozzáadáskor a „Change” gombra, vagy a csomag képernyőjén a „Change carrier” lehetőségre.
+Egy 14 jegyű szám (`16384829173605` vagy `16407391846205`, kitalált számok) több DPD-társasághoz és más futárszolgálathoz is illik. A [Peek](/) minden országból megkérdezi a DPD Hungary-t, más DPD-társaságokkal és a BRT-vel együtt. Amint a DPD Hungary megerősíti, a Peek ezt írja ki: „DPD Hungary has this parcel.” A beillesztett `dpdgroup.com/hu/...?parcelNumber=` és `dpd.com/hu/...?parcelNumber=` linkeket a Peek a DPD Hungary-hez rendeli. Ha magad választanád ki a DPD Hungary-t, koppints hozzáadáskor a „Change” gombra, vagy a csomag képernyőjén a „Change carrier” lehetőségre.
 
 A Peek a DPD Hungary vendégként elérhető nyomkövetését olvassa, irányítószám nélkül, és megmutatja az állapotot („In transit”, „Out for delivery”, „Ready for pickup”, „Delivery attempted”, „Delivered”, vagy más állapotot, ha a DPD ilyet jelez), a várható kézbesítési napot, ha a DPD megadja, a kézbesítés idejét, és a csomagpont nevét, amíg a csomag ott vár. Irányítószám nélkül a DPD minden lépést csak egyszer ad meg, a legutóbbi dátumával és hely nélkül, így a lépések közötti szkennelések hiányoznak. A DPD időpontjai időeltolódással vagy időzónával érkeznek, ezek hiányában a Peek budapesti idő szerint értelmezi őket, és mindet a készüléked órája szerint mutatja. Amikor a DPD a csomagot olyan ország kézbesítő depójában vagy kiszállításon jelzi, amelynek DPD-társaságát a Peek követi (például a DPD Germany, a DPD Austria, a DPD Poland, Spanyolországban a SEUR, Olaszországban a BRT), a Peek ellenőrzi, hogy az a társaság nyilvántartja-e a csomagot: ekkor a csomagnál a „Delivery with” felirat és a futárszolgálat neve jelenik meg, és mindkét szám látszik. A DPD állapotkódjait a Peek nem mutatja.
 

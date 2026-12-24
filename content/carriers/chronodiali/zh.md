@@ -15,7 +15,7 @@ Chronodiali（也写作 Chrono Diali）是摩洛哥面向网店的快递公司�
 | 单号 | 说明 |
 | --- | --- |
 | `CHPU4829103756182947305` | `CHPU` 加 19 位数字：Chronodiali 专用单号，Peek 会立即识别。 |
-| `CD4829103756` | `CD` 加 10 位数字。Peek 也能用 Chronodiali 追踪，但该格式也符合 [Colis Privé](carrier:colis-prive)、[Aramex Australia](carrier:aramex-au) 和 [Aramex New Zealand](carrier:aramex-nz)，因此 Peek 会同时向这四家查询归属（详见下文）。 |
+| `CD4829103756` | `CD` 加 10 位数字。Peek 也能用 Chronodiali 追踪，但该格式也符合 [Colis Privé](carrier:colis-prive)、[Aramex Australia](carrier:aramex-au) 和 [Aramex New Zealand](carrier:aramex-nz)，因此 Peek 会先查询归属（详见下文）。 |
 | `chronodiali.ma/suivi_colis.html?id=…` | Chronodiali 追踪页链接。无论其中是什么单号，Peek 都会直接按 Chronodiali 读取。 |
 
 Chronodiali 并非法国快递 [Chronopost](carrier:chronopost)，两者的单号和追踪系统互不相同。完全没有单号？请联系商家，或参阅 [如何查找追踪单号](guide:find-tracking-number)（英文）。

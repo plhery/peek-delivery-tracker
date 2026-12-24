@@ -85,7 +85,7 @@ Pentru comanda în sine, întreabă vânzătorul.
 
 Forma singură nu îi spune lui Peek că un număr JT aparține J&T China și nu J&T Express din Asia de Sud-Est. Lipește-l oricum: [Peek](/) urmărește peste 5.500 de transportatori.
 
-- **Lipit simplu.** Peek întreabă serviciile de urmărire despre el și afișează între timp „Checking tracking services…”. Dacă serviciile de urmărire au coletul și indică J&T Express China, cu pași datați, Peek îl încadrează singur acolo. Dacă unul are coletul dar transportatorul nu este încă stabilit, vezi „Tracking history found. Peek will confirm the carrier after saving.” Dacă niciunul nu îl are încă, rândul de sub număr spune „not found yet · Peek keeps checking”. Adaugă-l oricum.
+- **Lipit simplu.** Peek întreabă J&T China și serviciile de urmărire și afișează „Checking tracking services…”. Dacă serviciile de urmărire au coletul și indică J&T Express China, cu pași datați, Peek îl încadrează singur acolo. Dacă unul are coletul dar transportatorul nu este încă stabilit, vezi „Tracking history found. Peek will confirm the carrier after saving.” Dacă niciunul nu îl are încă, rândul de sub număr spune „not found yet · Peek keeps checking”. Adaugă-l oricum.
 - **Ales de tine.** Atinge „Change” și alege J&T Express China sub „Fits this number”, sau caută J&T ori 极兔 sub „All carriers”. La un colet pe care l-ai adăugat deja, folosește „Change carrier”. Fă la fel dacă Peek pune vreodată un colet J&T China sub J&T Express.
 - **Un link.** Lipește un link de urmărire J&T China (jtexpress.com.cn cu `indexIpt=` și numărul), iar Peek încadrează imediat coletul la J&T Express China („Detected carrier”).
 

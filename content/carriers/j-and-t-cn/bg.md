@@ -85,7 +85,7 @@ J&T Express China посочва:
 
 Само по формата Peek не може да знае дали JT номерът е на J&T China или на J&T Express в Югоизточна Азия. Поставете го въпреки това: [Peek](/) следи над 5500 превозвача.
 
-- **Поставен сам.** Peek пита услуги за проследяване за него и междувременно показва „Checking tracking services…“. Ако услугите за проследяване имат пратката и посочат J&T Express China с датирани стъпки, Peek сам я записва там. Ако някоя има пратката, но превозвачът още не е уточнен, виждате „Tracking history found. Peek will confirm the carrier after saving.“ Ако никоя още я няма, редът под номера казва „not found yet · Peek keeps checking“. Добавете я въпреки това.
+- **Поставен сам.** Peek пита J&T China и услуги за проследяване и показва „Checking tracking services…“. Ако услугите за проследяване имат пратката и посочат J&T Express China с датирани стъпки, Peek сам я записва там. Ако някоя има пратката, но превозвачът още не е уточнен, виждате „Tracking history found. Peek will confirm the carrier after saving.“ Ако никоя още я няма, редът под номера казва „not found yet · Peek keeps checking“. Добавете я въпреки това.
 - **Избран от вас.** Докоснете „Change“ и изберете J&T Express China под „Fits this number“, или потърсете J&T или 极兔 под „All carriers“. На вече добавена пратка използвайте „Change carrier“. Направете същото, ако Peek някога запише пратка на J&T China под J&T Express.
 - **Връзка.** Поставете връзка за проследяване на J&T China (jtexpress.com.cn с `indexIpt=` и номера) и Peek веднага записва пратката под J&T Express China („Detected carrier“).
 

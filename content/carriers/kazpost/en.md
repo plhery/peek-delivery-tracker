@@ -3,7 +3,7 @@ title: Kazpost (QazPost) tracking: KZ S10 numbers and statuses
 description: Track a Kazpost (QazPost) parcel by 13-character S10 number or post.kz link: scan meanings, parcel lockers, redirection rules and 1499 support.
 slug: kazpost-tracking
 published: 2026-11-29
-updated: 2026-12-14
+updated: 2026-12-25
 ---
 
 Track a **Kazpost** (also branded **QazPost**, JSC "Kazpost" / АО «Казпочта») parcel by pasting its 13-character international S10 tracking number — or a post.kz tracking link — in the box above. Kazpost is the national postal operator of the Republic of Kazakhstan, handling domestic and international mail, EMS express deliveries, parcel supermarkets and automated parcel lockers (postamats). You can track on [qazpost.kz/en](https://qazpost.kz/en) or the QazPost.kz mobile app, or let [Peek](/) check Kazpost's tracker automatically.
@@ -14,7 +14,7 @@ Kazpost tracks standard 13-character UPU S10 postal codes: two Latin letters (su
 
 | Example (invented) | What it is |
 | --- | --- |
-| `RR482917367KZ` | Registered letter or small packet from Kazakhstan (`KZ`). Valid S10 numbers starting A, C, E, G, L, P, R or U and ending `KZ` are named as **Kazpost** at once, except `PS` and `PZ` numbers, which Peek checks with Kazpost and Bulgarian Posts or Chronopost. |
+| `RR482917367KZ` | Registered letter or small packet from Kazakhstan (`KZ`). Valid S10 numbers starting A, C, E, G, L, P, R or U and ending `KZ` are named as **Kazpost** at once, except `PZ` numbers, which Peek checks with Kazpost and Chronopost. |
 | `EE482917367KZ` | EMS express item from Kazakhstan (`KZ`): named as **Kazpost** at once. |
 | `CP482917367KZ` | Standard parcel from Kazakhstan (`KZ`): named as **Kazpost** at once. |
 | `BX482917367KZ` | Valid `KZ` S10 number starting with another letter: Peek asks **Kazpost** ahead of [Chronopost](carrier:chronopost). `XR`, `XT`, `XU`, `XW` and `XY` numbers are named as Chronopost. |
@@ -73,7 +73,7 @@ As read on qazpost.kz and post.kz on 14 December 2026:
 
 ## Tracking Kazpost parcels with Peek
 
-- **Standard `KZ` S10 number (`RR482917367KZ`):** Paste it into [Peek](/). Valid S10 numbers starting with A, C, E, G, L, P, R or U and ending `KZ` are named as **Kazpost** at once ("Detected carrier"), except `PS` and `PZ` numbers, which Peek also checks with Bulgarian Posts or Chronopost.
+- **Standard `KZ` S10 number (`RR482917367KZ`):** Paste it into [Peek](/). Valid S10 numbers starting with A, C, E, G, L, P, R or U and ending `KZ` are named as **Kazpost** at once ("Detected carrier"), except `PZ` numbers, which Peek also checks with Chronopost.
 - **Other `KZ` S10 number (`BX482917367KZ`):** For valid `KZ` S10 numbers starting with another letter (but not `XR`, `XT`, `XU`, `XW` or `XY`, which are Chronopost's), Peek asks **Kazpost** ahead of [Chronopost](carrier:chronopost) and shows "Kazpost has this parcel." once Kazpost answers.
 - **post.kz link:** Pasting a post.kz/services/postal/... or post.kz/mail/search/track/... link selects **Kazpost** immediately.
 - **Inbound non-`KZ` S10 number:** Paste the S10 code, click "Change" (or "Change carrier" on the parcel page) and pick **Kazpost** to read Kazpost's domestic scan history directly.

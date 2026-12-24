@@ -3,7 +3,7 @@ title: 360Lion tracking: WSH and AR codes, statuses and contacts
 description: Track a 360Lion Express parcel from China to Latin America or the US: WSH and AR numbers, scan codes, last-mile handoff, quiet transit gaps and support.
 slug: 360lion-tracking
 published: 2026-11-23
-updated: 2026-12-17
+updated: 2026-12-25
 ---
 
 360Lion (*360Lion Express*, Chinese *纬狮物流 / 纬狮物联网*) is a Chinese cross-border e-commerce logistics provider founded in 2015 and headquartered in Shenzhen, with branches and operating centres in Shanghai, Guangzhou, Dongguan, Yiwu and Hong Kong. It specialises in dedicated small-parcel air lines, FBA/FBM freight forwarding and overseas warehousing from China to Latin America and the United States (covering Mexico, Chile, Peru, Brazil, Colombia, Ecuador, Argentina, Uruguay, Bolivia, Paraguay, El Salvador, Costa Rica, Guatemala, Venezuela, Panama and the US) for merchants on platforms such as Mercado Libre, Amazon, AliExpress, Shopee, SHEIN, Temu, TikTok Shop, Walmart and Falabella. You can look up shipments on [360Lion's tracking portal](https://toms.360lion.com/track) or [360lion.com/en/](https://www.360lion.com/en/) (up to 50 numbers at once), or paste your tracking number into the box above.
@@ -66,7 +66,7 @@ As read on 360lion.com on 17 December 2026, contacts published on [360Lion's Con
 
 ## Track a 360Lion parcel with Peek
 
-[Peek](/) asks 360Lion straight away when you enter a `WSH...YQ` code (such as `WSHMX4829173640YQ`, digits invented) or a `JTC` + 12-digit code (`JTC482917364058`), where 360Lion is the only carrier Peek asks. For an `AR` + 10-digit code (such as `AR4829173640`), Peek asks 360Lion straight away — paired with [Colis Privé](carrier:colis-prive) in France, Belgium or Luxembourg, [Aramex Australia](carrier:aramex-au) in Australia, [Aramex New Zealand](carrier:aramex-nz) in New Zealand, or all three when Peek knows no country, and with those carriers as last resorts elsewhere. If 360Lion knows the number, Peek names 360Lion, even when another carrier knows it too. A `JMX` + 12-digit code names [J&T Express Mexico](carrier:j-and-t-mx) straight away unless you pick 360Lion by hand.
+[Peek](/) asks 360Lion straight away when you enter a `WSH...YQ` code (such as `WSHMX4829173640YQ`, digits invented), where 360Lion is the only carrier Peek asks. For an `AR` + 10-digit code (such as `AR4829173640`), Peek asks 360Lion straight away — paired with [Colis Privé](carrier:colis-prive) in France, Belgium or Luxembourg, [Aramex Australia](carrier:aramex-au) in Australia, [Aramex New Zealand](carrier:aramex-nz) in New Zealand, or all three when Peek knows no country, and with those carriers as last resorts elsewhere. If 360Lion knows the number, Peek names 360Lion, even when another carrier knows it too. A `JMX` + 12-digit code names [J&T Express Mexico](carrier:j-and-t-mx) straight away, and a `JTC` one J&T Express Colombia, unless you pick 360Lion by hand.
 
 Pasting a toms.360lion.com tracking link carrying the number names 360Lion directly; otherwise tap "Change" while adding or "Change carrier" on the parcel screen and select 360Lion (searching "360Lion Express", "WSH" or "纬狮物流" finds it too).
 

@@ -3,7 +3,7 @@ title: 5Post tracking — numbers, Pyaterochka pickup & statuses
 description: Track 5Post (FivePost / X5) parcels in Russia. Check Avito P-numbers and shop order codes, Russian status meanings, Pyaterochka and Perekrestok pickup, and help.
 slug: 5post-tracking
 published: 2026-11-23
-updated: 2026-12-22
+updated: 2026-12-25
 ---
 
 5Post (*5Пост* / *FivePost*, operated by X5 Group) is a Russian e-commerce parcel, peer-to-peer shipping, and fulfillment network delivering online orders and Avito Delivery parcels to more than **25,700** parcel lockers (*постаматы*) and checkout pickup points inside **Pyaterochka** («Пятёрочка») and **Perekrestok** («Перекрёсток») grocery stores across **4,950** cities and towns in Russia, backed by **51** sorting centres ([fivepost.ru](https://fivepost.ru/)). 5Post works with over 1,000 online retailers and marketplaces — including Avito Delivery and international AliExpress orders — and also operates door-to-door courier delivery and LTL/FTL freight.
@@ -16,7 +16,7 @@ You can check a parcel on [fivepost.ru](https://fivepost.ru/) (under *Где м�
 
 | Format (invented) | What it is |
 | --- | --- |
-| `P48291736051` | `P` + 11 digits (12 characters), the shape of Avito Delivery numbers. Peek asks [Colis Privé](carrier:colis-prive) and 5Post, 5Post first in Russia. |
+| `P48291736051` | `P` + 11 digits (12 characters), the shape of Avito Delivery numbers. Peek asks 5Post, and in France [Colis Privé](carrier:colis-prive) too. |
 | `99994829173605` | 14 digits, an online shop's order number. Peek never names 5Post for it and asks DPD's companies, Chronopost, SEUR, BRT and others: choose 5Post yourself or paste the 5Post link. |
 
 Shops choose their own order numbers, so two orders can share one. 5Post's website then asks for digits of the recipient's phone number, and Peek can't tell the orders apart. A `fivepost.ru/tracking?id=...` link files the parcel under 5Post straight away. For other shapes, see the [tracking number formats guide](guide:tracking-number-formats).
@@ -54,7 +54,7 @@ For parcels carried inside Russia by the national post or another courier, compa
 
 ## Tracking 5Post with Peek
 
-Paste your `P` number, shop order number or `fivepost.ru/tracking?id=...` link into Peek. For a `P` number Peek asks Colis Privé and 5Post, 5Post first in Russia, and says "5Post has this parcel." once 5Post answers. For a 14-digit order number it never names 5Post: tap "Change" while adding the parcel, or "Change carrier" on its page, and pick 5Post. A 5Post link files the parcel under 5Post straight away.
+Paste your `P` number, shop order number or `fivepost.ru/tracking?id=...` link into Peek. For a `P` number Peek asks 5Post and says "5Post has this parcel." once 5Post answers. For a 14-digit order number it never names 5Post: tap "Change" while adding the parcel, or "Change carrier" on its page, and pick 5Post. A 5Post link files the parcel under 5Post straight away.
 
 Peek reads 5Post's guest tracking through the open-source [universal-parcel-scraper 5Post adapter](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/5post), and tries again after a network error. It shows each scan, the sorting centre or hub a warehouse scan names (`РЦ ...`, `ХАБ ...`), the pickup point's name and address once the order waits at a pickup point or locker, and the time you collected it. Some scans stay in Russian, in 5Post's own words. 5Post dates every scan with its UTC offset, and Peek shows it on your device's clock. The storage deadline, payment details, the point's opening hours, the sender's name and the number of parcels stay on 5Post's site and app.
 

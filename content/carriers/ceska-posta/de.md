@@ -3,7 +3,7 @@ title: Česká pošta (Tschechische Post): Sendungsverfolgung
 description: Česká pošta und Balíkovna Paket verfolgen: Sendungsnummer, Status auf Deutsch, verpasste Zustellung, Abholfristen, Zoll und Kontakt im Überblick.
 slug: ceska-posta-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Česká pošta (Tschechische Post) ist die nationale Post Tschechiens, und Balíkovna ist ihre Paketmarke. Du verfolgst ein Paket im englischen [Track & Trace](https://www.postaonline.cz/en/trackandtrace) von Česká pošta, in der App Pošta Online oder indem du die Nummer oben einfügst. Die Nummer steht auf dem Versandetikett, in der SMS oder E-Mail von Česká pošta oder auf der Benachrichtigung im Briefkasten.
@@ -72,7 +72,7 @@ Die offiziellen Kanäle laut Websites von Česká pošta und Balíkovna:
 
 ## Česká pošta Pakete mit Peek verfolgen
 
-[Peek](/) erkennt inländische Nummern von Česká pošta mit `B` oder `D` am Anfang sowie `NB`, `NP` und `NR` gefolgt von 10 Ziffern und einem Buchstaben sofort. Andere Buchstabenpaare in diesem Muster ordnet Peek nicht automatisch zu: Wähle „Česká pošta“ manuell aus. Internationale Codes mit `CZ` und gültiger Prüfziffer bleiben nach ihrer Form zunächst beim allgemeinen Postdienst, doch Peek fragt bei Česká pošta (und [Chronopost](carrier:chronopost), die ebenfalls S10-Codes annimmt) nach und zeigt „Česká pošta hat dieses Paket.“, sobald sie es kennt. Eine Nummer einer ausländischen Post bleibt bei dieser Post und geht an Česká pošta über, sobald die fremde Post Tschechien als Ziel nennt und Česká pošta einen datierten Scan zeigt, der nicht älter ist als deren neuester, ein Tracking-Dienst sie nennt oder du Česká pošta selbst auswählst. Auch Links von postaonline.cz mit `/trackandtrace/-/zasilka/` oder `parcelNumbers=` (mit oder ohne `/en`) lassen sich direkt einfügen.
+[Peek](/) erkennt inländische Nummern von Česká pošta mit `B` oder `D` am Anfang sowie `NB`, `NP` und `NR` gefolgt von 10 Ziffern und einem Buchstaben sofort. Andere Buchstabenpaare in diesem Muster ordnet Peek nicht automatisch zu: Wähle „Česká pošta“ manuell aus. Internationale Codes auf `CZ` mit gültiger Prüfziffer ordnet Peek sofort Česká pošta zu, wenn sie mit C, E, L oder R beginnen; bei den meisten anderen fragt es Česká pošta und zeigt „Česká pošta hat dieses Paket.“, sobald sie es kennt. Eine Nummer einer ausländischen Post bleibt bei dieser Post und geht an Česká pošta über, sobald die fremde Post Tschechien als Ziel nennt und Česká pošta einen datierten Scan zeigt, der nicht älter ist als deren neuester, ein Tracking-Dienst sie nennt oder du Česká pošta selbst auswählst. Auch Links von postaonline.cz mit `/trackandtrace/-/zasilka/` oder `parcelNumbers=` (mit oder ohne `/en`) lassen sich direkt einfügen.
 
 Česká pošta datiert jeden Schritt nur auf den Tag, ohne Uhrzeit, und so zeigt ihn auch Peek. [Universelle Tracking-Dienste](guide:universal-tracker) fragt Peek nur, wenn Česká pošta nicht antwortet oder nach zwei Tagen erst die Daten des Versenders hat. Peek kann den Namen der Postfiliale oder Balíkovna-Stelle (ohne Adresse), den letzten Abholtag und das Gewicht zeigen, aber kein Lieferdatum. Zusteller-Koordinaten, Kontakttelefon, Nachnahmedaten, Paketanzahl und Servicename lässt Peek weg.
 

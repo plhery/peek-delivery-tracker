@@ -3,7 +3,7 @@ title: Śledzenie POST Luxembourg: numery, statusy i kontakt
 description: Śledź paczkę lub przesyłkę poleconą POST Luxembourg: format LU, statusy, PackUp, awiza, opłaty celne i numery kontaktowe.
 slug: sledzenie-post-luxembourg
 published: 2026-11-23
-updated: 2026-11-29
+updated: 2026-12-25
 ---
 
 POST Luxembourg to narodowa poczta Luksemburga, prowadząca także sieć telekomunikacyjną oraz bank. Paczkę lub przesyłkę poleconą wyśledzisz na jej [stronie Track and Trace](https://www.post.lu/en/particuliers/colis-courrier/track-and-trace) (prowadzi tam również adres trackandtrace.lu), w aplikacji POST Parcel & Mail albo wklejając numer w pole powyżej. Numer podaje nadawca — widnieje na potwierdzeniu nadania.
@@ -87,7 +87,7 @@ Kanały POST dla poczty i paczek ze strony kontaktowej:
 
 ## Śledzenie paczek POST Luxembourg w Peek
 
-Dla numeru zakończonego na `LU` z poprawną cyfrą kontrolną [Peek](/) pyta jednocześnie POST Luxembourg oraz [Chronopost](carrier:chronopost) i pokazuje „POST Luxembourg ma tę przesyłkę.”, gdy POST ją zna, albo „Jeszcze nie znaleziono u: … Peek będzie sprawdzać dalej po dodaniu.” Przy błędnej cyfrze kontrolnej POST nie jest pytany i odrzuca numer nawet po ręcznym wyborze przez „Zmień” — sprawdź numer. Link Track and Trace z post.lu albo link z trackandtrace.lu zawierający numer zawsze wskazuje POST Luxembourg.
+Dla numeru zakończonego na `LU` z poprawną cyfrą kontrolną [Peek](/) pyta POST Luxembourg i pokazuje „POST Luxembourg ma tę przesyłkę.”, gdy POST ją zna, albo „Jeszcze nie znaleziono u: … Peek będzie sprawdzać dalej po dodaniu.” Przy błędnej cyfrze kontrolnej POST nie jest pytany i odrzuca numer nawet po ręcznym wyborze przez „Zmień” — sprawdź numer. Link Track and Trace z post.lu albo link z trackandtrace.lu zawierający numer zawsze wskazuje POST Luxembourg.
 
 Paczka z zagranicy pozostaje przypisana do poczty nadawczej, ale zapytanie POST ją przyjmuje: wybierz „POST Luxembourg” przez „Zmień” lub wklej link z post.lu. Peek sam pyta też POST, gdy poczta zagraniczna wskazuje POST albo gdy przy numerze pocztowym z poprawną cyfrą kontrolną podaje Luksemburg jako cel, nie podaje kraju lub nie odpowiada, podczas gdy Peek lokalizuje cię w Luksemburgu. Przełącza się na POST, zachowując wcześniejszą historię z zagranicy, gdy tylko POST pokaże datowany skan co najmniej tak świeży jak najnowszy skan poczty nadawczej.
 

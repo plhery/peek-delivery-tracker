@@ -3,7 +3,7 @@ title: SEKO Logistics Sendungsverfolgung: Nummern & OmniParcel
 description: Verfolge SEKO Logistics und SEKO OmniParcel Sendungen: Nummernformate, GX-Codes, Statusmeldungen, US- und UK-Hotlines sowie Liefertermine.
 slug: seko-logistics-sendungsverfolgung
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 SEKO Logistics startete 1976 mit einem einzigen Büro in Chicago und betreibt heute mehr als 150 Büros in über 60 Ländern sowie 15 Haupt-Hubs. Zum Angebot gehören Luft-, See- und Landfracht, E-Commerce, *White Glove & Specialty Delivery* sowie *Home Delivery & Last Mile*. Sendungen lassen sich auf [sekologistics.com/en/track](https://www.sekologistics.com/en/track/) verfolgen, grenzüberschreitende E-Commerce-Pakete über SEKOs [OmniParcel-Tracker](https://track.omniparcel.com/).
@@ -14,7 +14,7 @@ Da das reguläre SEKO-Portal und OmniParcel als zwei getrennte Systeme mit unter
 
 SEKO-Logistics-Sendungen folgen keinem einheitlichen Präfix, sondern teilen sich auf zwei Nummernkreise und zwei Portale auf:
 
-- **SEKO-Logistics-Sendungsnummern:** Peek akzeptiert 8 bis 20 Buchstaben und Ziffern mit mindestens 7 aufeinanderfolgenden Ziffern. Bekannte Formen sind 3 Buchstaben gefolgt von 7 Ziffern (z. B. `WFY4829173`), 5 Buchstaben gefolgt von 7 Ziffern oder 9 reine Ziffern (z. B. `482917360`). Peek erkennt SEKO nie allein an einer bloßen Nummer: Bei 3 Buchstaben + 7 Ziffern fragt es [Australia Post](carrier:australia-post), bei 5 Buchstaben + 7 Ziffern keinen und bei 9 Ziffern [DPD Ireland](carrier:dpd-ie) (außerhalb Irlands erst als letzte Option). Wähle SEKO Logistics manuell oder füge deinen Tracking-Link ein.
+- **SEKO-Logistics-Sendungsnummern:** Peek akzeptiert 8 bis 20 Buchstaben und Ziffern mit mindestens 7 aufeinanderfolgenden Ziffern. Bekannte Formen sind 3 Buchstaben gefolgt von 7 Ziffern (z. B. `WFY4829173`), 5 Buchstaben gefolgt von 7 Ziffern oder 9 reine Ziffern (z. B. `482917360`). Peek erkennt SEKO nie allein an einer bloßen Nummer: Bei 3 Buchstaben + 7 Ziffern fragt es [Australia Post](carrier:australia-post), bei 5 Buchstaben + 7 Ziffern keinen und bei 9 Ziffern [TNT](carrier:tnt) und andere, wenn deren Prüfziffer passt. Wähle SEKO Logistics manuell oder füge deinen Tracking-Link ein.
 - **SEKO-OmniParcel-Nummern (`GX` + 17 oder 18 Ziffern):** Grenzüberschreitende E-Commerce-Sendungen auf `track.omniparcel.com` bestehen aus `GX` gefolgt von 17 oder 18 Ziffern (z. B. `GX482917360514829173`). Die normale SEKO-Trackingseite kennt keine `GX`-Nummern; nur der OmniParcel-Tracker liefert Daten dazu.
 
 Fügst du einen Link wie `sekologistics.com/en/track/?trackingNumbers=...` oder `track.omniparcel.com/...` ein, übernimmt Peek die Nummer und ordnet sie direkt SEKO Logistics zu. Wie sich Fracht- und Paketnummern unterscheiden, erklärt der Leitfaden zu [Sendungsnummern-Formaten](guide:tracking-number-formats).

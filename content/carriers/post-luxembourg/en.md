@@ -3,7 +3,7 @@ title: POST Luxembourg tracking: numbers, statuses and contacts
 description: Track a POST Luxembourg parcel or registered letter: LU tracking numbers, English status meanings, PackUp 24/24 lockers, customs fees, claims and 8002 8004.
 slug: post-luxembourg-tracking
 published: 2026-10-13
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 POST Luxembourg is Luxembourg's national post, which also runs a telecom network and a bank. Track a registered item (`RR…LU`), parcel (`CP…LU`), FollowMe item (`LX…LU`) or incoming foreign postal parcel on its [Track and Trace page](https://www.post.lu/en/particuliers/colis-courrier/track-and-trace) (`trackandtrace.lu`), in the POST Parcel & Mail app, or by pasting the number in the box above. The number comes from the sender's dispatch slip.
@@ -88,7 +88,7 @@ POST's channels for post and parcels, from its contact page:
 
 ## Tracking POST Luxembourg parcels with Peek
 
-For a number ending `LU` with a valid check digit, [Peek](/) asks POST Luxembourg and [Chronopost](carrier:chronopost) at once and shows "POST Luxembourg has this parcel." when POST knows the number, or "Not found at … yet. Peek will keep checking after you add it." With a wrong check digit POST isn't asked, and its lookup refuses the number even if you pick POST with "Change": check the number. A post.lu Track and Trace link or a trackandtrace.lu link with the number always names POST Luxembourg.
+For a number ending `LU` with a valid check digit, [Peek](/) asks POST Luxembourg and shows "POST Luxembourg has this parcel." when POST knows the number, or "Not found at … yet. Peek will keep checking after you add it." With a wrong check digit POST isn't asked, and its lookup refuses the number even if you pick POST with "Change": check the number. A post.lu Track and Trace link or a trackandtrace.lu link with the number always names POST Luxembourg.
 
 A parcel from abroad stays with its foreign post, but POST's lookup takes it: pick "POST Luxembourg" with "Change", or paste a post.lu link. Peek also asks POST by itself when the post abroad names POST or, for a postal number with a valid check digit, reports Luxembourg as the destination, or reports none or doesn't answer while Peek places you in Luxembourg. It switches to POST, keeping the history from abroad, once POST shows a dated scan at least as recent as the foreign post's latest.
 

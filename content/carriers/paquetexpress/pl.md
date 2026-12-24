@@ -3,7 +3,7 @@ title: Śledzenie Paquetexpress: guías, Ocurre i reklamacje
 description: Śledź paczkę Paquetexpress w Meksyku: guía i 11–13 cyfr, statusy po hiszpańsku, 2 próby, odbiór Ocurre 5 dni, reklamacje i 800 821 0208.
 slug: sledzenie-paquetexpress
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Paquetexpress (*Operadora de Servicios Paquetexpress, S.A.P.I. de C.V.* z siedzibą w Los Mochis w stanie Sinaloa) to jeden z największych meksykańskich przewoźników paczkowych, kurierskich i towarowych — działa od 40 lat, zatrudnia ponad 12 200 osób, ma sieć oddziałów w całym Meksyku oraz wysyła przesyłki do ponad 240 krajów. Przesyłkę sprawdzisz bez zakładania konta na [stronie śledzenia Paquetexpress](https://www.paquetexpress.com.mx/rastreo) albo wklejając kod lub numer *guía* powyżej.
@@ -68,7 +68,7 @@ Dane kontaktowe z [Paquetexpress Contact](https://www.paquetexpress.com.mx/en/co
 
 ## Śledzenie paczki Paquetexpress w Peek
 
-Ponieważ 11–13-cyfrowe kody są współdzielone przez wielu międzynarodowych przewoźników, [Peek](/) kieruje się twoim regionem przy wyborze kolejności zapytań. W Meksyku Peek pyta Paquetexpress w pierwszej rundzie dla pasujących *guías* (`MEX48WW2917364`, zmyślony) i kodów 11–13-cyfrowych (`482917364058`), wyświetlając „Paquetexpress ma tę przesyłkę.” po potwierdzeniu. Poza Meksykiem *guía* nadal trafia wyłącznie do Paquetexpress; kod 11–13-cyfrowy wpisz w polu powyżej, gdzie Peek najpierw pyta Paquetexpress. Wklej link `paquetexpress.com.mx/rastreo/...` (lub `/en/rastreo/...`), aby wszędzie wybrać Paquetexpress od razu, albo stuknij „Zmień” podczas dodawania / „Zmień przewoźnika” na ekranie paczki (wyszukanie „Paquete Express” też go znajdzie).
+Ponieważ 11–13-cyfrowe kody są współdzielone przez wielu międzynarodowych przewoźników, [Peek](/) kieruje się twoim regionem przy wyborze kolejności zapytań. W Meksyku Peek pyta Paquetexpress w pierwszej rundzie dla pasujących *guías* (`MEX48WW2917364`, zmyślony) i kodów 12–13-cyfrowych (`482917364058`), wyświetlając „Paquetexpress ma tę przesyłkę.” po potwierdzeniu. Poza Meksykiem *guía* nadal trafia wyłącznie do Paquetexpress; kod 11–13-cyfrowy wpisz w polu powyżej, gdzie Peek najpierw pyta Paquetexpress. Wklej link `paquetexpress.com.mx/rastreo/...` (lub `/en/rastreo/...`), aby wszędzie wybrać Paquetexpress od razu, albo stuknij „Zmień” podczas dodawania / „Zmień przewoźnika” na ekranie paczki (wyszukanie „Paquete Express” też go znajdzie).
 
 Peek odpytuje bezpośrednio usługę historii Paquetexpress (dla kodów śledzenia i *guías*, bez referencji nadawcy) i pokazuje etap („Zarejestrowana”, „Przyjęta przez przewoźnika”, „W transporcie”, „W doręczeniu”, „Do odbioru”, „Dostarczona”), hiszpańskie opisy, oddziały/miasta, przewidywaną datę dostawy gdy jest aktywna, godzinę doręczenia oraz strefy czasowe meksykańskich oddziałów (pacyficzna, górska, centralna i Quintana Roo, przeliczane na czas twojego urządzenia). Dla wielopaczkowych *guías* Peek utrzymuje przesyłkę otwartą, dopóki choć jedna paczka nadal jest w drodze, nawet jeśli inna została już doręczona, a `Recibida En Sucursal destino` w przesyłkach *Ocurre* (`ENT_OCU`) automatycznie oznacza jako „Do odbioru”. Gdy paczka czeka w oddziale, Peek pokazuje jego nazwę i adres. Pomija pasek postępu ze strony, typ usługi, nagłówki nadania/przeznaczenia, referencje klienta, imię nadawcy oraz obrazy podpisu/POD; waga i wymiary nie są udostępniane.
 

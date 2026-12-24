@@ -79,7 +79,7 @@ Em `jtexpress.com.cn` (na China continental):
 
 Mesmo sendo o formato `JT` de 13 algarismos partilhado com a J&T Express no Sudeste Asiático, cola-o na mesma no [Peek](/) (mais de 5 500 transportadoras acompanhadas):
 
-- **Colado isoladamente.** O Peek mostra «A verificar serviços de seguimento…»: se os serviços apontarem para a J&T Express China com etapas datadas, o Peek regista-a aí automaticamente; se houver histórico sem transportadora definida, vês «Histórico encontrado. O Peek confirma a transportadora depois de guardares.»; caso contrário, «ainda não encontrada · o Peek continua a verificar».
+- **Colado isoladamente.** O Peek consulta a J&T China e serviços de seguimento: se estes apontarem para a J&T Express China com etapas datadas, o Peek regista-a aí automaticamente; se houver histórico sem transportadora definida, vês «Histórico encontrado. O Peek confirma a transportadora depois de guardares.»; caso contrário, «ainda não encontrada · o Peek continua a verificar».
 - **Escolhida por ti.** Toca em «Alterar» e seleciona a J&T Express China em «Corresponde a este número» ou pesquisando `J&T` ou `极兔` em «Todas as transportadoras» (ou usa «Alterar transportadora» numa encomenda já adicionada, incluindo se tiver ficado na J&T Express).
 - **Por ligação.** Uma ligação `jtexpress.com.cn/service.html?indexIpt=…` regista de imediato o volume na J&T Express China («Transportadora detetada»).
 

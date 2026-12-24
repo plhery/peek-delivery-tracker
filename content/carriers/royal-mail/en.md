@@ -21,7 +21,7 @@ Royal Mail numbers come in three shapes. If yours isn't in the shop's emails, as
 Lookalikes:
 
 - `E` and any letter (`EA`, `EB`…), `CP` or `GI`, then 9 digits and `GB`: that's [Parcelforce](carrier:parcelforce), tracked on the same page.
-- `PZ`, `XR`, `XT`, `XU`, `XW` or `XY`, then 9 digits and `GB`: [Chronopost](carrier:chronopost) uses these prefixes too, so Peek checks both carriers rather than naming either straight away; it treats `PS` plus 9 digits and `GB` as a shared code too.
+- `PZ`, `XR`, `XT`, `XU`, `XW` or `XY`, then 9 digits and `GB`: [Chronopost](carrier:chronopost) uses these prefixes too, so Peek checks both carriers rather than naming either straight away.
 - The same shape ending in another country's code (`RR000000005FR`) is the sending post's number. The item keeps it all the way to your door: the UPU allows one such number per item.
 - Sixteen digits with no letter aren't a Royal Mail shape. Peek looks for them among other carriers, such as [DHL eCommerce](carrier:dhl-ecommerce) and [TNT](carrier:tnt).
 
@@ -91,7 +91,7 @@ As read on help.royalmail.com, internationaldistributionservices.com and the POS
 
 ## Tracking Royal Mail parcels with Peek
 
-[Peek](/) names Royal Mail at once for a valid `AB000000005GB`-style number (other than Parcelforce's `E…`, `CP` and `GI` prefixes, and the shared `PZ`, `XR`, `XT`, `XU`, `XW`, `XY` and `PS` codes) and shows "Detected carrier". With a wrong check digit, it says "This number’s check digit doesn’t add up.": compare it with your shipping message, or choose "Track it as typed" and pick Royal Mail with "Change". When a letter may have been read as a digit, such as `O` for `0`, it suggests the number that adds up. For 21- and 16-character references it asks tracking services first and Royal Mail's site last, so this can take a little while; if nothing answers, or a rare reference is named [Australia Post](carrier:australia-post), pick Royal Mail with "Change". A Royal Mail tracking link with `trackNumber=` or `#/tracking-results/` names Royal Mail at once with any of these numbers.
+[Peek](/) names Royal Mail at once for a valid `AB000000005GB`-style number (other than Parcelforce's `E…`, `CP` and `GI` prefixes, and the shared `PZ`, `XR`, `XT`, `XU`, `XW` and `XY` codes) and shows "Detected carrier". With a wrong check digit, it says "This number’s check digit doesn’t add up.": compare it with your shipping message, or choose "Track it as typed" and pick Royal Mail with "Change". When a letter may have been read as a digit, such as `O` for `0`, it suggests the number that adds up. For 21- and 16-character references it asks tracking services first and Royal Mail's site last, so this can take a little while; if nothing answers, or a rare reference is named [Australia Post](carrier:australia-post), pick Royal Mail with "Change". A Royal Mail tracking link with `trackNumber=` or `#/tracking-results/` names Royal Mail at once with any of these numbers.
 
 Peek opens Royal Mail's site in a browser on its own server. Royal Mail often refuses automated visits, so Peek checks a Royal Mail parcel on its own about once an hour, on an ordinary day and on delivery day alike, even when Royal Mail gives a delivery window; after seven days without news at "Label created", it checks every 6 hours. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. Tracking services hold little of its history, so it can stay on its last status for hours.
 

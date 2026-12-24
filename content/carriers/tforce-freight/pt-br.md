@@ -3,7 +3,7 @@ title: Rastreamento TForce Freight: códigos PRO e status
 description: Rastreie cargas da TForce Freight nos EUA ou Canadá: formato do código PRO, significado das etapas de rastreamento, entregas residenciais e pedidos de indenização.
 slug: tforce-freight-tracking
 published: 2026-11-26
-updated: 2026-12-22
+updated: 2026-12-25
 ---
 
 A TForce Freight é uma transportadora de carga fracionada (LTL, less-than-truckload): transporta paletes e cargas pesadas entre seus centros de serviço nos Estados Unidos e em todo o Canadá, além de mais de 600 localidades no México. Se um pedido grande ou outra carga está vindo pela TForce, acompanhe pelo código PRO informado pela loja ou empresa contratante: cole-o na caixa acima ou acesse a página Tracking em www.tforcefreight.com.
@@ -97,7 +97,7 @@ Todas as páginas da TForce citadas aqui estão em www.tforcefreight.com: Tracki
 
 ## Acompanhe uma carga TForce Freight com o Peek
 
-O formato de nove dígitos não identifica a TForce sozinho, pois também cabe em TNT e XPO. Cole o código assim mesmo: o Peek acompanha mais de 5.500 transportadoras. Enquanto exibe "Consultando serviços de rastreamento…", consulta as três ao mesmo tempo — e depois DPD Ireland e serviços de rastreamento se nenhuma responder; se apenas a TForce tiver o envio, aparece "TForce Freight está com esta encomenda.", e se várias o reconhecerem você escolhe. Para códigos PARS, consulta TForce junto com FAN Courier; para PRO de oito dígitos, consulta apenas serviços de rastreamento. Você também pode clicar em "Trocar" e escolher TForce Freight em "Compatível com este código", ou usar "Trocar transportadora" depois. Links do rastreador da TForce (`proNumbers=`) ou da UPS Freight (`TrackProNumber=`) apontam direto para a TForce ("Transportadora detectada").
+O formato de nove dígitos não identifica a TForce sozinho, pois também cabe em TNT e XPO. Cole o código assim mesmo: o Peek acompanha mais de 5.500 transportadoras. Enquanto exibe "Consultando serviços de rastreamento…", consulta as três ao mesmo tempo — e depois serviços de rastreamento se nenhuma responder; se apenas a TForce tiver o envio, aparece "TForce Freight está com esta encomenda.", e se várias o reconhecerem você escolhe. Para códigos PARS, consulta a TForce; para PRO de oito dígitos, consulta apenas serviços de rastreamento. Você também pode clicar em "Trocar" e escolher TForce Freight em "Compatível com este código", ou usar "Trocar transportadora" depois. Links do rastreador da TForce (`proNumbers=`) ou da UPS Freight (`TrackProNumber=`) apontam direto para a TForce ("Transportadora detectada").
 
 O Peek consulta o rastreador da TForce somente com o PRO, exibindo status, cada linha com cidade e estado, data prevista, país de destino no mapa, peso na sua unidade preferida e, visíveis apenas para você, a cidade do destinatário no mapa e o nome em "Destinatário". Embarcador, agendamento, números BOL e PO e contagem de volumes são omitidos, e não há comprovante de entrega. "Abrir o site de TForce Freight" abre o código direto no rastreador da TForce (ou o PRO embutido em um PARS). Se o site ficar fora do ar ou exigir CAPTCHA, o Peek recorre a [serviços de rastreamento](guide:universal-tracker).
 

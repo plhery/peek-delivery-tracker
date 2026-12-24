@@ -3,7 +3,7 @@ title: 卢森堡邮政（POST Luxembourg）查询：LU 单号与状态
 description: 查询卢森堡邮政 POST Luxembourg 包裹与挂号信：13 位 LU 单号格式、万国邮联状态含义、PackUp 自提、海关税费及客服电话。
 slug: post-luxembourg-tracking
 published: 2026-11-27
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 POST Luxembourg 是卢森堡国家邮政机构，同时运营电信网络和银行业务。你可以在其 [Track and Trace 查询页面](https://www.post.lu/en/particuliers/colis-courrier/track-and-trace)（trackandtrace.lu 也会跳转至该页）、POST Parcel & Mail 手机应用，或将单号粘贴到上方输入框中追踪包裹或挂号邮件。单号由寄件人提供，印在寄件凭单（dispatch slip）上。
@@ -88,7 +88,7 @@ PackUp 是 POST 在卢森堡提供的免费收件服务，可在 MyPost（mypost
 
 ## 使用 Peek 追踪卢森堡邮政包裹
 
-对于校验位有效的 `LU` 结尾单号，[Peek](/) 会同时向 POST Luxembourg 和 [Chronopost](carrier:chronopost) 查询，若 POST 有记录便显示“POST Luxembourg 有这个包裹的记录。”，否则显示“……暂未找到。添加后 Peek 会继续查询。”如果校验位有误，Peek 不会查询 POST，即便你用“更换”选择 POST，其查询也会拒绝该单号，请核对单号。粘贴带单号的 post.lu Track and Trace 或 trackandtrace.lu 链接总会直接识别为 POST Luxembourg。
+对于校验位有效的 `LU` 结尾单号，[Peek](/) 会向 POST Luxembourg 查询，若 POST 有记录便显示“POST Luxembourg 有这个包裹的记录。”，否则显示“……暂未找到。添加后 Peek 会继续查询。”如果校验位有误，Peek 不会查询 POST，即便你用“更换”选择 POST，其查询也会拒绝该单号，请核对单号。粘贴带单号的 post.lu Track and Trace 或 trackandtrace.lu 链接总会直接识别为 POST Luxembourg。
 
 来自海外的包裹默认归属发件国邮政，但 POST 系统也可查到：点“更换”选择“POST Luxembourg”或直接粘贴 post.lu 链接即可。此外，若发件国邮政点名转交 POST，或者对于校验位有效的国际邮政单号报告目的地为卢森堡（或未报告目的地/无响应而 Peek 判定你身处卢森堡），Peek 也会自行向 POST 查询；一旦 POST 出现带日期且不早于发件国最新扫描的记录，Peek 即切换至 POST 并保留原有海外轨迹。
 

@@ -3,7 +3,7 @@ title: Neighbour Express tracking: Canada delivery, returns & help
 description: Track a Neighbour Express parcel or NR return in Canada: N...D and NR references, status meanings, 48h delivery, 1-3 week refunds and 1-800-683-5708.
 slug: neighbour-express-tracking
 published: 2026-11-28
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Track a **Neighbour Express** last-mile delivery or e-commerce return in Canada by pasting your `neighbourexpress.com` tracking link — or your shipment or `NR` return reference — into the box above. Founded in 2021 and based in Richmond, British Columbia, Neighbour Express operates more than 100 Neighbour Express Point community pickup and drop-off stations across Canada (expanding to 15 major cities including Montreal, Calgary, Edmonton, Ottawa, Winnipeg and Victoria), handling e-commerce last-mile delivery and integrated parcel returns. You can check a shipment at [neighbourexpress.com/track](https://neighbourexpress.com/track) or follow it in Peek with automatic updates.
@@ -66,7 +66,7 @@ Neighbour Express's support FAQ mentions email support and live chat on its webs
 
 - **A Neighbour Express tracking link:** Paste a tracking link from `neighbourexpress.com` or `neighbourexpress.ca` that carries the number into [Peek](/). Peek selects Neighbour Express straight away and extracts the reference automatically.
 - **A 16-character `N…D…` delivery reference:** For `N`, two digits, `E` or `T`, one digit, `D`, and ten digits (`N48E2D7391048265`, invented), Peek asks Neighbour Express together with [UniUni](carrier:uniuni).
-- **An `NR` return label or another reference:** On a bare number, Peek doesn't ask Neighbour Express automatically unless a tracking service names it (on `NR` followed by ten digits, Peek asks carriers such as [Aramex Australia](carrier:aramex-au) and [Aramex New Zealand](carrier:aramex-nz)). Tap "Change" while adding or "Change carrier" on a parcel you've already added and choose **Neighbour Express**.
+- **An `NR` return label or another reference:** On a bare number, Peek doesn't ask Neighbour Express automatically unless a tracking service names it (`NR` followed by ten digits also fits carriers such as [Aramex Australia](carrier:aramex-au) and [Aramex New Zealand](carrier:aramex-nz)). Tap "Change" while adding or "Change carrier" on a parcel you've already added and choose **Neighbour Express**.
 
 Peek can track only 6- to 40-character numbers of letters and digits at Neighbour Express (not six-character codes starting with `N` and ending with `R`); for any other number it says "Neighbour Express doesn’t issue numbers like this one".
 

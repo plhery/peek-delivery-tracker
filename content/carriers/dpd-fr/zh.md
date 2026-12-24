@@ -3,7 +3,7 @@ title: DPD France 快递查询：单号、法语状态与 Pickup 自提点
 description: 查询法国 DPD France 包裹：运单号格式与查找位置、法语物流状态中文解读、Predict 预约派送、Pickup 自提点与快递柜、索赔及客服电话。
 slug: dpd-france-kuaidi-chaxun
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 DPD France（2015 年前名为 Exapaq）是 Geopost 在法国的包裹派送网络，隶属于[法国邮政（La Poste）](carrier:la-poste)集团。你可以通过 trace.dpd.fr、DPD 发送的短信或邮件里的链接查询，或直接把运单号粘贴到上方输入框。运单号在商家的发货确认中，也会出现在 DPD France 自己发送的邮件或短信里。
@@ -79,7 +79,7 @@ DPD France 的官方联系渠道均汇总在[客户服务页面](https://www.dpd
 
 ## 用 Peek 查询和跟踪 DPD France 包裹
 
-[Peek](/) 会立刻识别 250 开头的 15 位单号，其他格式则与其他快递公司共用。对于以 0 或 11 至 19 开头的 14 位单号（例如 `14829173640582`），Peek 会向 DPD France 查询是否有记录，从本页输入框查询时会优先询问 DPD France。对于以 10 开头的 14 位单号以及 16 位面单格式，Peek 会先询问能快速查询、使用同一格式的快递公司（14 位会先问 SEUR、BRT 和 Ciblex），再询问物流查询服务；若都没查到，Peek 会在浏览器中打开 DPD France 官方查件页核实（可能多耗时最多 20 秒），一旦看到近期带日期的扫描记录即归入 DPD France。在巴西以外地区，在巴西使用 14 位格式的 Jadlog 会排在最后，仅在 DPD France 也查不到时才尝试。Peek 无法向 DPD France 查询 12 位格式的单号，请点击“更换”并手动选择 DPD France，或在已添加包裹页点击“更换快递公司”。trace.dpd.fr 链接可以直接使用（`/fr/trace/` 与 `/trace-particuliers/`）；`/en/trace/` 或 www.dpd.fr 等其他链接仅在包含 15 位 `250` 单号时可解析；带有 `parcelNumber=` 的 dpd.com 或 dpdgroup.com 链接若路径以 `/fr/` 开头会识别为 DPD France，以 `/ch/` 开头则识别为 DPD Switzerland。
+[Peek](/) 会立刻识别 250 开头的 15 位单号，其他格式则与其他快递公司共用。对于以 0 或 1 开头的 14 位单号（例如 `14829173640582`），Peek 会向 DPD France 查询是否有记录，从本页输入框查询时会优先询问 DPD France。对于 16 位面单格式，Peek 会先询问能快速查询、使用同一格式的快递公司，再询问物流查询服务；若都没查到，Peek 会在浏览器中打开 DPD France 官方查件页核实（可能多耗时最多 20 秒），一旦看到近期带日期的扫描记录即归入 DPD France。在巴西以外地区，在巴西使用 14 位格式的 Jadlog 会排在最后，仅在 DPD France 也查不到时才尝试。Peek 无法向 DPD France 查询 12 位格式的单号，请点击“更换”并手动选择 DPD France，或在已添加包裹页点击“更换快递公司”。trace.dpd.fr 链接可以直接使用（`/fr/trace/` 与 `/trace-particuliers/`）；`/en/trace/` 或 www.dpd.fr 等其他链接仅在包含 15 位 `250` 单号时可解析；带有 `parcelNumber=` 的 dpd.com 或 dpdgroup.com 链接若路径以 `/fr/` 开头会识别为 DPD France，以 `/ch/` 开头则识别为 DPD Switzerland。
 
 Peek 会显示包裹状态、附带网点信息的扫描历史、预计送达日期、重量和签收时间，并在地图上标出派送网点。时间戳按巴黎时间解析后换算为你设备的本地时区。Peek 会隐去收件人姓名与地址、签名和客户参考号。如果 DPD 同时返回发件与退件两段行程，Peek 只保留对应你单号的那一段，且不会跨接跟踪其他快递公司。
 

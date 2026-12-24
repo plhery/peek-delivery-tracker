@@ -85,7 +85,7 @@ Za samu porudžbinu pitajte prodavca.
 
 Sam oblik ne govori Peeku pripada li JT broj J&T China ili J&T Expressu u jugoistočnoj Aziji. Svejedno ga nalepite: [Peek](/) prati više od 5.500 prevoznika.
 
-- **Nalepljeno samostalno.** Peek pita servise za praćenje o njemu i u međuvremenu prikazuje „Checking tracking services…”. Ako servisi za praćenje imaju paket i navode J&T Express China sa datiranim koracima, Peek ga sam tamo svrstava. Ako jedan ima paket, ali prevoznik još nije utvrđen, vidite „Tracking history found. Peek will confirm the carrier after saving.” Ako ga još nijedan nema, red ispod broja kaže „not found yet · Peek keeps checking”. Svejedno ga dodajte.
+- **Nalepljeno samostalno.** Peek pita J&T China i servise za praćenje i prikazuje „Checking tracking services…”. Ako servisi za praćenje imaju paket i navode J&T Express China sa datiranim koracima, Peek ga sam tamo svrstava. Ako jedan ima paket, ali prevoznik još nije utvrđen, vidite „Tracking history found. Peek will confirm the carrier after saving.” Ako ga još nijedan nema, red ispod broja kaže „not found yet · Peek keeps checking”. Svejedno ga dodajte.
 - **Izabrano od vas.** Dodirnite „Change” i izaberite J&T Express China pod „Fits this number”, ili potražite J&T ili 极兔 pod „All carriers”. Na paketu koji ste već dodali upotrebite „Change carrier”. Učinite isto ako Peek ikad svrsta paket J&T China pod J&T Express.
 - **Link.** Nalepite link za praćenje J&T China (jtexpress.com.cn sa `indexIpt=` i brojem) i Peek odmah svrstava paket pod J&T Express China („Detected carrier”).
 

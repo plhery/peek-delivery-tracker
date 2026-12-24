@@ -3,7 +3,7 @@ title: Relais Colis 快递查询：单号、法语状态与自提指南
 description: 查询法国 Relais Colis 代收点包裹：CC 开头单号格式、法语物流状态翻译、代收点保管 7 个工作日、延误破损处理与客服电话。
 slug: relais-colis-tracking
 published: 2026-11-27
-updated: 2026-12-22
+updated: 2026-12-25
 ---
 
 Relais Colis 是法国的商户代收点包裹网络，现隶属于 [GLS France](carrier:gls-fr)。你可以凭包裹单号前往 [Relais Colis 查询页](https://relaiscolis.com/colis/suivre)查询，或直接将单号粘贴到上方输入框。单号由寄件人或商家提供。
@@ -78,7 +78,7 @@ Relais Colis 网站与追踪页仅提供法语界面，每条轨迹均为法语�
 
 ## 使用 Peek 追踪 Relais Colis 包裹
 
-[Peek](/) 会直接将 `CC` 开头单号识别为 Relais Colis。其他格式存在共用，因此 Peek 会先询问可能的快递公司并显示“正在询问…”：10 位数字会询问 [DHL eCommerce Iberia](carrier:dhl-ecommerce-es)、Packeta、BOX NOW 等，但不询问 Relais Colis（如果满足 DHL Express 校验位则先询问 [DHL Express](carrier:dhl-express)、ACS Courier 和 Geniki Taxydromiki）；`VD` 开头会询问 Colis Privé、Relais Colis 等；14 位数字即使在法国访问也会询问 Chronopost、DPD 等而不询问 Relais Colis。如果多家快递公司均有记录或都未查到，请点击“更换”选择 Relais Colis。粘贴 relaiscolis.com 查询链接同样有效，且无需输入邮编。
+[Peek](/) 会直接将 `CC` 开头单号识别为 Relais Colis。其他格式存在共用，因此 Peek 会先询问可能的快递公司并显示“正在询问…”：10 位数字会询问 [Packeta](carrier:packeta)、Mondial Relay（在法国时）等，但不询问 Relais Colis（如果满足 DHL Express 校验位，也会询问 [DHL Express](carrier:dhl-express)）；`VD` 开头会询问 Colis Privé、Relais Colis 等；14 位数字即使在法国访问也会询问 Chronopost、DPD 等而不询问 Relais Colis。如果多家快递公司均有记录或都未查到，请点击“更换”选择 Relais Colis。粘贴 relaiscolis.com 查询链接同样有效，且无需输入邮编。
 
 Peek 仅展示当前阶段与轨迹历史，不显示地图位置、预计送达日期或存放代收点详情，也会略去你的姓名与收件地址。部分扫描记录会保留 Relais Colis 的法语原文。时间按巴黎时间解读；当某条 Relais Colis 记录只有日期没有时间时，Peek 会尝试从追踪服务获取带时间戳的历史。当你打开包裹页面或在派送日开启通知时，只要 Relais Colis 自己的查询页正常响应，Peek 最高每 10 分钟检查一次，在 Relais Colis 扫描出库派送当天自巴黎时间早上 6 点起每 2 分钟检查一次（仅通过物流查询服务时，每小时一次，静默一天后每 3 小时一次，派送当天最高每 15 分钟一次）；其余时间每小时一次，通知可选“每次扫描”、“重要环节”或“仅派送当天”。若连续两天无新动态（处于“已生成面单”或“已揽收”状态时为 12 小时），改为每小时一次；在“已生成面单”满七天无新动态后，改为每 6 小时一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。若包裹在“已生成面单”、“已揽收”或“运输中”状态连续四天无新扫描，Peek 会显示“自……起没有物流更新”；离开“已生成面单”阶段后，还会提示“包裹在长途航班上、在海关或遇到周末时，常常暂时没有动静。”并提供“向 Relais Colis 寻求帮助”链接。
 

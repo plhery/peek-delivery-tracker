@@ -3,7 +3,7 @@ title: DPD Hungary tracking: 14-digit codes, FOXPOST & support
 description: Track a DPD Hungary parcel: 14-digit parcel numbers (1638/1640), myDPD scan statuses, FOXPOST locker handoffs, cross-border EU delivery and +36 1 501 6200.
 slug: dpd-hu-tracking
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-25
 ---
 
 **DPD Hungary** (*DPD Hungary Kft.*, part of Geopost's DPD network) delivers parcels in Hungary and sends them abroad ([dpd.com/hu/en/](https://www.dpd.com/hu/en/)). It offers domestic and international shipping, cash on delivery, Pickup parcelshops, the DPD PickApp for sending parcels and, with **FOXPOST**, delivery to FOXPOST parcel lockers; its business form lists parcels up to 31.50 kg. You can track a parcel on [dpd.com/hu/hu/](https://www.dpd.com/hu/hu/) or paste your 14-digit DPD parcel number into the box above.
@@ -57,7 +57,7 @@ Official contact details published on [DPD Hungary Contact (English)](https://ww
 
 ## Track a DPD Hungary parcel with Peek
 
-A 14-digit number (`16384829173605` or `16407391846205`, invented) fits several DPD companies and other carriers. In Hungary, [Peek](/) asks DPD Hungary first; elsewhere it asks other DPD companies, Chronopost, SEUR and BRT first. It shows "DPD Hungary has this parcel." once DPD Hungary confirms it. Peek also recognises pasted `dpdgroup.com/hu/...?parcelNumber=` and `dpd.com/hu/...?parcelNumber=` links as DPD Hungary's. To choose DPD Hungary yourself, tap "Change" while adding or "Change carrier" on the parcel screen.
+A 14-digit number (`16384829173605` or `16407391846205`, invented) fits several DPD companies and other carriers. [Peek](/) asks DPD Hungary together with other DPD companies and BRT, wherever you are. It shows "DPD Hungary has this parcel." once DPD Hungary confirms it. Peek also recognises pasted `dpdgroup.com/hu/...?parcelNumber=` and `dpd.com/hu/...?parcelNumber=` links as DPD Hungary's. To choose DPD Hungary yourself, tap "Change" while adding or "Change carrier" on the parcel screen.
 
 Peek reads DPD Hungary's guest tracking, which needs no postcode, and shows the stage ("In transit", "Out for delivery", "Ready for pickup", "Delivery attempted", "Delivered", or another stage when DPD reports one), the estimated delivery day when DPD gives one, the delivery time, and the parcelshop's name while the parcel waits there. Without a postcode, DPD gives each step once, with its newest date and no place, so the scans between steps are missing. DPD's times carry an offset or a time zone, else Peek dates them on Budapest time, and Peek shows them on your device's clock. When DPD places the parcel at a delivery depot, or out for delivery, in a country whose DPD company Peek follows (such as [DPD Germany](carrier:dpd-de), [DPD Austria](carrier:dpd-at), [DPD Poland](carrier:dpd-pl), SEUR in Spain or BRT in Italy), Peek checks that it has the parcel: the parcel then shows "Delivery with" and the carrier's name, and lists both numbers. Peek doesn't show DPD's status codes.
 

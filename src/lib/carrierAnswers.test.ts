@@ -1,7 +1,8 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { AMAZON_NUMBER_PATTERN, CARRIER_IDS, normalizeTrackingNumber } from 'universal-parcel-scraper';
 import { describe, expect, it } from 'vitest';
 import carrierPages from '../../content/carriers/index.json';
-import detectionGolden from '../../ios/PeekDeliveryTracker/Resources/DetectionGolden.json';
 import parseInputs from '../../shared/parse-inputs.json';
 import { AMAZON_NUMBER, CARD_CARRIERS } from '../generated/cardCarriers';
 import type { CarrierId } from '../types';
@@ -10,6 +11,8 @@ import * as answers from './carrierAnswers';
 import { activeTrackingCarrierId, carrierInfo, formatTrackingNumber, tracksAutomatically } from './carriers';
 import { SUPPORTED_LOCALES } from './locale';
 
+// Read rather than imported: the web image's build checks this file's types without the apps' folders.
+const detectionGolden = JSON.parse(readFileSync(join(__dirname, '../../ios/PeekDeliveryTracker/Resources/DetectionGolden.json'), 'utf8')) as { input: string }[];
 const LISTED = Object.keys(CARD_CARRIERS) as CarrierId[];
 /** Every number the apps' tests share, as a parcel keeps it. */
 const NUMBERS = [...new Set([...detectionGolden.map(({ input }) => input), ...parseInputs].map((input) => normalizeTrackingNumber(input)))]

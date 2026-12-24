@@ -80,6 +80,15 @@ jobs:
           -test-timeouts-enabled YES
           -default-test-execution-time-allowance 120
           CODE_SIGNING_ALLOWED=NO test
+      # The log only says that the app went away: its crash report says where.
+      - name: Keep the crash reports
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ios-crash-reports
+          path: ~/Library/Logs/DiagnosticReports/PeekDeliveryTracker*.ips
+          if-no-files-found: ignore
+          retention-days: 7
 
   macos:
     name: Native Mac app

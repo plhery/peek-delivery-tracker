@@ -225,7 +225,9 @@ are virtual names, never real URLs.
   just given refused (`proof`), or `other`. After the widget fails or times out, the page's next check is
   shown, and how it ends is counted once (`door-verification-shown`, outcome `success`, or `error` with
   the reason). The notice asks the reader to allow the check's script after `script`, to turn off a VPN or
-  privacy extension after a `widget-600…` code, and to complete the check otherwise. A paste that fails is a paste with outcome `error`.
+  privacy extension after a `widget-600…` code, and to complete the check otherwise. A paste that fails, here, in Add
+  or on an order's page, is a paste with outcome `error` and why as `reason`: `blocked` (the browser kept the
+  clipboard) or `empty`.
   Never the text.
 - **Landing** (web): each part of the landing as it is shown (`landing-view`), once per page
   load, after half of it has stayed on screen for a second, and each of its links as it is

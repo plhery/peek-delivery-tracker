@@ -137,10 +137,10 @@ describe('an order’s page', () => {
     const { user, page, field } = open();
     const read = vi.spyOn(navigator.clipboard, 'readText').mockRejectedValueOnce(new DOMException('denied', 'NotAllowedError'));
     await user.click(within(page).getByRole('button', { name: 'Paste' }));
-    expect(await within(page).findByRole('alert')).toHaveTextContent('Couldn’t paste. Copy the tracking number and try again.');
+    expect(await within(page).findByRole('alert')).toHaveTextContent('This browser didn’t let Peek read the clipboard. Click the field and paste there.');
     read.mockResolvedValueOnce('  ');
     await user.click(within(page).getByRole('button', { name: 'Paste' }));
-    expect(await within(page).findByRole('alert')).toHaveTextContent('Couldn’t paste.');
+    expect(await within(page).findByRole('alert')).toHaveTextContent('The clipboard is empty. Copy the tracking number or the shipping message first.');
     expect(field).toHaveValue('');
   });
 

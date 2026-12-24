@@ -898,7 +898,7 @@ describe('FrontDoor', () => {
     await user.click(screen.getByRole('button', { name: 'Paste' }));
     expect(await screen.findByRole('alert')).toHaveTextContent('Couldn’t pasteThis browser didn’t let Peek read the clipboard. Click the field and paste there.');
     expect(field).toHaveFocus();
-    expect(counted).toHaveBeenCalledWith('parcel-paste', 'error');
+    expect(counted).toHaveBeenCalledWith('parcel-paste', 'error', undefined, 'blocked');
     expect(document.querySelector('.door-pip')).toBeNull();
     read.mockResolvedValueOnce('  ');
     await user.click(screen.getByRole('button', { name: 'Paste' }));
@@ -906,7 +906,7 @@ describe('FrontDoor', () => {
     // The note goes once the field has something.
     await user.type(field, '1');
     expect(screen.queryByText('Couldn’t paste')).not.toBeInTheDocument();
-    expect(counted.mock.calls.filter(([name]) => name === 'parcel-paste')).toEqual([['parcel-paste', 'error'], ['parcel-paste', 'error']]);
+    expect(counted.mock.calls.filter(([name]) => name === 'parcel-paste')).toEqual([['parcel-paste', 'error', undefined, 'blocked'], ['parcel-paste', 'error', undefined, 'empty']]);
     counted.mockRestore();
   });
 

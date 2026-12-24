@@ -3,6 +3,7 @@ import type { ApiParcelOrder, ApiStage } from '../../generated/apiContract';
 import { useI18n, type MessageKey } from '../../i18n';
 import { trackAction } from '../../lib/analytics';
 import type { CardOrigin } from '../../lib/cardTransition';
+import { pasteAdvice, pasteClipboard } from '../../lib/clipboard';
 import { useFocusBack } from '../../lib/focusBack';
 import { localizedCalendarDate } from '../../lib/format';
 import { openShopPage, shopPageReason } from '../../lib/shopPage';
@@ -118,16 +119,15 @@ export function OrderPage({ order, origin, forNumber = false, lock, busy = false
   async function paste() {
     setNumberError(null);
     setExistingParcelId(null);
-    try {
-      const text = (await navigator.clipboard.readText()).trim();
-      if (!text) throw new Error('Clipboard is empty');
-      trackAction('parcel-paste', 'success');
-      // The field is one line: a pasted message keeps its words.
-      setNumber(text.replace(/\s*[\r\n]+\s*/g, ' '));
-      field.current?.focus({ preventScroll: true });
-    } catch {
-      if (mounted.current) setNumberError(t('add.pasteFailed'));
+    const pasted = await pasteClipboard();
+    if (!mounted.current) return;
+    if ('failure' in pasted) {
+      setNumberError(t(pasteAdvice(pasted.failure)));
+      return;
     }
+    // The field is one line: a pasted message keeps its words.
+    setNumber(pasted.text.trim().replace(/\s*[\r\n]+\s*/g, ' '));
+    field.current?.focus({ preventScroll: true });
   }
 
   async function addNumber(event: FormEvent) {

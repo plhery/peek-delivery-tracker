@@ -141,4 +141,16 @@ describe('Add parcel opened from the app icon’s “Paste tracking number”', 
     expect(readText).toHaveBeenCalledOnce();
     Reflect.deleteProperty(navigator, 'clipboard');
   });
+
+  it('says how to paste by hand where the browser keeps the clipboard, and that an empty one has nothing', async () => {
+    const readText = vi.fn(async () => ' ').mockRejectedValueOnce(new DOMException('denied', 'NotAllowedError'));
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { readText } });
+    render(<AddParcelSheet onAdd={vi.fn()} onClose={vi.fn()} pasteOnOpen />);
+    await act(async () => {});
+    expect(screen.getByText('This browser didn’t let Peek read the clipboard. Click the field and paste there.')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Paste' }));
+    await act(async () => {});
+    expect(screen.getByText('The clipboard is empty. Copy the tracking number or the shipping message first.')).toBeInTheDocument();
+    Reflect.deleteProperty(navigator, 'clipboard');
+  });
 });

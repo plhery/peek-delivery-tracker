@@ -12,6 +12,7 @@ import { takeAppShortcut } from '../lib/appShortcutLaunch';
 import { clearSharedParcelInput, readSharedParcel } from '../lib/shareTarget';
 import { carrierBrand } from '../lib/carrierBrand';
 import { catalogCode } from '../lib/catalogCode';
+import { pasteClipboard } from '../lib/clipboard';
 import { whenIdle } from '../lib/idle';
 import { focusClickedButton } from '../lib/modal';
 import { useTabTitle } from '../lib/tabTitle';
@@ -400,23 +401,13 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
 
   async function paste() {
     touch();
-    let text = '';
-    try {
-      text = await navigator.clipboard.readText();
-    } catch {
-      trackAction('parcel-paste', 'error');
-      send({ type: 'pasteFailed', reason: 'blocked' });
-      field.current?.focus();
+    const pasted = await pasteClipboard();
+    if ('text' in pasted) {
+      put(pasted.text);
       return;
     }
-    if (!text.trim()) {
-      trackAction('parcel-paste', 'error');
-      send({ type: 'pasteFailed', reason: 'empty' });
-      field.current?.focus();
-      return;
-    }
-    trackAction('parcel-paste', 'success');
-    put(text);
+    send({ type: 'pasteFailed', reason: pasted.failure });
+    field.current?.focus();
   }
 
   function track(event: FormEvent) {

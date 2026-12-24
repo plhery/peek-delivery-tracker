@@ -2,6 +2,7 @@ import { amazonOrdersUrl, isAmazonTrackingNumber, requiresAmazonAccount } from '
 import type { AddWay } from '../lib/addWays';
 import { trackAction } from '../lib/analytics';
 import { isDemoBuild } from '../lib/buildMode';
+import { pasteAdvice, pasteClipboard } from '../lib/clipboard';
 import { refusesNumber, userErrorMessage } from '../lib/userMessages';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FocusEvent, type FormEvent } from 'react';
 import { createPortal } from 'react-dom';
@@ -499,18 +500,17 @@ export function AddParcelSheet({
 
   async function pasteTrackingInput() {
     setPasteError(null);
-    try {
-      const text = await navigator.clipboard.readText();
-      if (!text.trim()) throw new Error('Clipboard is empty');
-      trackAction('parcel-paste', 'success');
-      setTrackingInputValue(text);
-      setSettledTrackingInput(text);
-      setRecognitionNumber(normalizeTrackingNumber(readTrackingInput(text).trackingNumber));
-      if (keepingOrder) setError(null);
-      forgetExistingParcel();
-    } catch {
-      setPasteError(t('add.pasteFailed'));
+    const pasted = await pasteClipboard();
+    if ('failure' in pasted) {
+      setPasteError(t(pasteAdvice(pasted.failure)));
+      return;
     }
+    const { text } = pasted;
+    setTrackingInputValue(text);
+    setSettledTrackingInput(text);
+    setRecognitionNumber(normalizeTrackingNumber(readTrackingInput(text).trackingNumber));
+    if (keepingOrder) setError(null);
+    forgetExistingParcel();
   }
 
   /**

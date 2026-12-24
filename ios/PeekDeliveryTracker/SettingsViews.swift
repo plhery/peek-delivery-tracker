@@ -1467,23 +1467,25 @@ struct SettingsPickerRow<Value: Hashable, Options: View>: View {
                 .labelsHidden().pickerStyle(.menu).tint(Brand.secondaryText)
         }
         #else
-        Menu {
-            Picker(title, selection: $selection, content: options)
-        } label: {
-            row {
-                HStack(spacing: 4) {
-                    Text(shown).font(.caption).lineLimit(1)
-                    Image(systemName: "chevron.up.chevron.down").font(.caption2)
-                }
-                .foregroundStyle(Brand.secondaryText)
-                .frame(minHeight: 44)
+        row {
+            HStack(spacing: 4) {
+                Text(shown).font(.caption).lineLimit(1)
+                Image(systemName: "chevron.up.chevron.down").font(.caption2)
             }
-            .multilineTextAlignment(.leading)
-            .foregroundStyle(Color.primary)
-            .contentShape(Rectangle())
+            .foregroundStyle(Brand.secondaryText)
+            .frame(minHeight: 44)
         }
-        .accessibilityLabel(title)
-        .accessibilityValue(spoken)
+        .accessibilityHidden(true)
+        // Over the row rather than around it: iOS lifts a menu's label into the menu, and the row's name would go.
+        .overlay {
+            Menu {
+                Picker(title, selection: $selection, content: options)
+            } label: {
+                Color.clear.contentShape(Rectangle())
+            }
+            .accessibilityLabel(title)
+            .accessibilityValue(spoken)
+        }
         #endif
     }
 

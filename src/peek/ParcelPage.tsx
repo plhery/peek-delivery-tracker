@@ -15,7 +15,7 @@ import { PeekAiCard, useParcelPeekAi, usePeekAiDoubt } from '../components/PeekA
 import { PickupPointCard } from '../components/PickupPointCard';
 import { stampOrigin } from '../components/ParcelStamp';
 import { TrackingJournal } from '../components/TrackingJournal';
-import { localizedDeliveryWindow, localizedScanWording, stageLabel, useI18n, type MessageKey } from '../i18n';
+import { localizedDeliveryWindow, stageLabel, useI18n, type MessageKey } from '../i18n';
 import { trackAction } from '../lib/analytics';
 import { useFirstResult, useParcelCheck, useSweepInStep } from '../lib/parcelCheck';
 import { useCollectByShown } from '../lib/collectByShown';
@@ -36,6 +36,7 @@ import { settleCarrierPick } from '../lib/carrierAsk';
 import { sentCodeSheet } from '../lib/codeFirst';
 import { ownCarrierRefusedDigits, parcelCollectBy, parcelDeliveryEstimate, unfoundForAWeek } from '../lib/parcelStatus';
 import { pickupPoint } from '../lib/pickupPoint';
+import { localizedScanWording } from '../lib/scanWording';
 import { awaitingHandover, linkAlertsOver, sortEventsDesc, wasSentBack } from '../lib/stages';
 import { deviceAlert } from './alerts';
 import { linkNote, noteLink, useLinkNote } from './deviceNotes';

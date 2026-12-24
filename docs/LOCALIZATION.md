@@ -19,7 +19,7 @@ translating the rest.
   the template's text in their language, else English; a reader of the wording's language
   keeps the carrier's words. The apps bundle the texts (web imports the JSON; iOS and Android
   read them from `TrackingMessages.json`), so this needs no request per language
-  (`localizedScanWording` in [`messages.ts`](../src/lib/messages.ts), `eventDescription` in
+  (`localizedScanWording` in [`scanWording.ts`](../src/lib/scanWording.ts), `eventDescription` in
   `Core.swift` and `Core.kt`).
 - Any other carrier description is shown as the carrier wrote it, in the plain words the scraper's newest version gives
   it (`scanWords`): the place named twice, status codes and the Chinese half of a Chinese and English line are left out.

@@ -2,8 +2,9 @@ import { useState, useSyncExternalStore, type ReactNode } from 'react';
 import { useDateTitle } from '../lib/dateTitle';
 import { dayAndTime, localizedCalendarDate, localizedClockTime, scanDate, timeZoneName } from '../lib/format';
 import { countryFlag, countryName } from 'universal-parcel-scraper/app';
-import { localizedEventDescription, localizedScanWording, stageLabel, useI18n } from '../i18n';
+import { localizedEventDescription, stageLabel, useI18n } from '../i18n';
 import { scanPlace } from '../lib/scanPlace';
+import { localizedScanWording } from '../lib/scanWording';
 import { currentEvent, sortEventsDesc, withRelays } from '../lib/stages';
 import type { EventPlace as EventPlaceData, PlannedEvent, TrackingEvent, WrittenPlace } from '../types';
 

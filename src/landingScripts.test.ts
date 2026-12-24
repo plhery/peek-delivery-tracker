@@ -10,8 +10,6 @@ const READING_PAGES = ['app/layout.tsx', 'src/server/guidePages.tsx', 'src/serve
 const PARCEL_PAGE = ['app/layout.tsx', 'app/p/[id]/page.tsx'];
 const STATIC_IMPORT = /^\s*(?:import|export)\s+(?!type\b)(?:[^'";]*?\s+from\s+)?['"]([^'"]+)['"]/gm;
 const USE_CLIENT = /^\s*(?:\/\*[\s\S]*?\*\/\s*|\/\/[^\n]*\n\s*)*['"]use client['"]/;
-/** The one file of the scraper that is not its catalog: the scans' wording. */
-const NOT_THE_CATALOG = 'universal-parcel-scraper/data/scan-templates.json';
 
 function resolve(from: string, specifier: string): string | null {
   const base = specifier.startsWith('@/') ? join(ROOT, specifier.slice(2)) : specifier.startsWith('.') ? join(dirname(from), specifier) : null;
@@ -47,8 +45,8 @@ function startupPaths(entries: readonly string[], reaches: (specifier: string, f
   return reached;
 }
 
-it('starts the landing without the carrier catalog, which its field and screens fetch once the page is live', () => {
-  expect(startupPaths(LANDING, (specifier) => specifier.startsWith('universal-parcel-scraper') && specifier !== NOT_THE_CATALOG)).toEqual([]);
+it('starts the landing without the carrier catalog and the common scans\' texts, which its field and screens fetch once the page is live', () => {
+  expect(startupPaths(LANDING, (specifier) => specifier.startsWith('universal-parcel-scraper'))).toEqual([]);
 });
 
 it('starts the landing without every language\'s guide links: its page hands it those of its language', () => {
@@ -57,13 +55,13 @@ it('starts the landing without every language\'s guide links: its page hands it 
 
 it('starts a guide and a carrier\'s page without the catalog and the list of every carrier\'s page: the number checker fetches them', () => {
   expect(startupPaths(READING_PAGES, (specifier, file) => file === join(ROOT, 'src/generated/carriers.ts') || file === join(ROOT, 'src/generated/guides.ts')
-    || (specifier.startsWith('universal-parcel-scraper') && specifier !== NOT_THE_CATALOG))).toEqual([]);
+    || specifier.startsWith('universal-parcel-scraper'))).toEqual([]);
 });
 
 it('starts a parcel\'s page with its card alone: the catalog, the front door, and all that stands around the card, come after it', () => {
   const later = ['src/lib/carriers.ts', 'src/peek/ParcelScreens.ts', 'src/peek/ParcelPage.tsx', 'src/components/ParcelMap.tsx', 'src/lib/carrierPages.ts', 'src/peek/FrontDoor.tsx', 'src/peek/landing/Landing.tsx'].map((file) => join(ROOT, file));
   expect(startupPaths(PARCEL_PAGE, (specifier, file) => (!!file && later.includes(file))
-    || (specifier.startsWith('universal-parcel-scraper') && specifier !== NOT_THE_CATALOG))).toEqual([]);
+    || specifier.startsWith('universal-parcel-scraper'))).toEqual([]);
 });
 
 it('brings a parcel\'s page without every carrier\'s search and help pages, which it fetches for the few that need them (carrierPagesCode.ts)', () => {

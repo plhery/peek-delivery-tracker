@@ -4,7 +4,8 @@ import contract from '../../contracts/openapi.json';
 import de from '../../shared/locales/de.json';
 import trackingMessages from '../../shared/tracking-messages.json';
 import type { ApiTrackingEventRow } from '../generated/apiContract';
-import { localizedScanWording, translateMessage, type Messages, type Translate } from '../lib/messages';
+import { translateMessage, type Messages, type Translate } from '../lib/messages';
+import { localizedScanWording } from '../lib/scanWording';
 import * as observability from './observability';
 import {
   GIFT_ORIGIN_DESCRIPTION,

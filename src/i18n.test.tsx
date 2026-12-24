@@ -23,7 +23,6 @@ import {
   useI18n,
   translate,
   localizedEventDescription,
-  localizedScanWording,
   localizedDeliveryWindow,
   localizedDeliveryEstimate,
   trackingFailureMessage,
@@ -33,6 +32,7 @@ import {
 } from './i18n';
 import { documentLanguage } from './lib/locale';
 import { deliveryWindowOpen, languageTags, translateMessage } from './lib/messages';
+import { localizedScanWording } from './lib/scanWording';
 
 function TranslationProbe() {
   const { t } = useI18n();

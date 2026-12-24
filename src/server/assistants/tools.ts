@@ -168,8 +168,11 @@ export function postcodeAsk(parcel: ParcelWithEvents): ApiTokenPostcodeAsk | nul
  * sender first, then a postcode its lookup asks for (`postcodeAsk`), then the app's other reasons (`parcelAttention`).
  */
 function tokenAttention(parcel: ParcelWithEvents, now: number, ask = postcodeAsk(parcel)): string | null {
-  const attention = parcelAttention(parcel, now);
-  const carrierWaits = attention !== null && (attention.startsWith('customs') || ['failed_attempt', 'ready_for_pickup', 'exception', 'returning'].includes(attention));
+  const reason = parcelAttention(parcel, now);
+  // Said whole, as no description comes with it: Peek itself asks for no address.
+  const attention = reason === 'address' ? 'carrier_has_wrong_address' : reason;
+  const carrierWaits = attention !== null && (attention.startsWith('customs')
+    || ['carrier_has_wrong_address', 'failed_attempt', 'ready_for_pickup', 'exception', 'returning'].includes(attention));
   if (!ask || carrierWaits) return attention;
   return ask.refused ? 'postcode_refused' : 'postcode_needed';
 }

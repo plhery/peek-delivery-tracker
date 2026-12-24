@@ -1,10 +1,12 @@
 import { act, fireEvent, screen, waitFor } from '@testing-library/react';
 import { CARRIER_IDS } from 'universal-parcel-scraper';
+import { carrierPages } from 'universal-parcel-scraper/pages';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { CARD_CARRIERS } from '../generated/cardCarriers';
+import { COMMON_CARRIER_PAGES } from '../generated/commonCarrierPages';
 import { loadMessages } from '../i18n';
 // The server has the catalog the card it sends is written with; each page opened below comes without.
-import '../lib/carriers';
+import { carrierInfo } from '../lib/carriers';
 import { translateMessage } from '../lib/messages';
 import { LINK_ID, OWNER_KEY, testView } from '../test/parcelLinks';
 import { settleImports } from '../test/settleImports';
@@ -102,6 +104,22 @@ describe('a parcel\'s page before the carrier catalog', () => {
     await act(async () => { mocks.bring(); });
     await waitFor(() => expect(share()).toBeInTheDocument(), WAIT);
     expect(screen.queryByText('Checking for updates')).toBeNull();
+  });
+
+  it('waits for what tells the carrier to give an address to and its help page, the card shown meanwhile', async () => {
+    const carrier = CARRIER_IDS.find((id) => !Object.hasOwn(CARD_CARRIERS, id) && !Object.hasOwn(COMMON_CARRIER_PAGES, id) && carrierPages(id).helpUrl)!;
+    const view = testView({ parcel: { carrier: 'dhl', deliveryRequest: { kind: 'address', scan: 'event-1', who: 'contact', carrier } } });
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view });
+    await open(view);
+    await waitFor(() => expect(mocks.asked).toBe(1), WAIT);
+    await act(async () => undefined);
+    expect(share()).toBeNull();
+    expect(screen.getByText('The address is wrong or incomplete')).toBeVisible();
+    await act(async () => { mocks.bring(); });
+    await waitFor(() => expect(share()).toBeInTheDocument(), WAIT);
+    const { name } = carrierInfo(carrier);
+    expect(screen.getByText(`Contact ${name} or the shop. Peek can’t pass an address on.`)).toBeVisible();
+    expect(screen.getByRole('link', { name: `Get help from ${name}` })).toHaveAttribute('href', carrierPages(carrier).helpUrl);
   });
 
   it('keeps the card the server sent until the whole page stands', async () => {

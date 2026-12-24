@@ -66,10 +66,15 @@ export type AddSeveralReason = 'all' | 'some' | 'one' | 'more';
 export type TrackLinkReason = 'address';
 /** Sent with `parcel-carrier-link` where the parcel's page says that its carrier refuses every check. */
 export type CarrierLinkReason = 'refusal';
+/**
+ * Who a parcel's page said can give its carrier the right address, sent with the `parcel-delivery-request-*` events
+ * ([ANALYTICS.md](../../docs/ANALYTICS.md)).
+ */
+export type DeliveryRequestReason = 'recipient' | 'sender' | 'contact';
 /** Why a Paste button pasted nothing: the browser kept the clipboard, or it held no text. */
 export type PasteReason = 'blocked' | 'empty';
 export type AnalyticsReason = AddSeveralReason | PasteReason | CarrierLinkReason | TrackLinkReason | CarrierAskReason | AlertsReason | VerificationReason | FileReason | CodeReloadCause | ShopReason | ShopPause | PostcodeAskReason | StoreApp | AddWay
-  | AppFunctionFailure | CheckReason;
+  | AppFunctionFailure | CheckReason | DeliveryRequestReason;
 type Event = { screen: string; name?: string; outcome?: AnalyticsOutcome; spot?: AnalyticsSpot; reason?: AnalyticsReason; mode: 'demo' | 'account' | 'anonymous' };
 let config: Configuration | null = null;
 let startup: Promise<void> | undefined;

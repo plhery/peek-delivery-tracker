@@ -527,7 +527,7 @@ function swiftBaseType(schema, parentSchemaName, propertyName) {
  * for it (`X-Peek-Inputs`), and the next one added stays unread by the apps before it. A notice the server sets
  * (`AppNotice`) never stops the list it comes with.
  */
-const lenientSchemas = new Set(['PeekAi', 'AppNotice']);
+const lenientSchemas = new Set(['PeekAi', 'AppNotice', 'DeliveryRequest']);
 const lenientProperties = new Set([
   'CarrierDetectionResponse.inputSuggested',
   'ParcelLink.inputSuggested',

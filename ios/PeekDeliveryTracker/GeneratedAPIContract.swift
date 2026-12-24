@@ -11245,6 +11245,17 @@ struct ImportCharges: Codable, Equatable, Hashable, Sendable {
     var carrierFeeOnline: Double? = nil
     var paid: Bool? = nil
     var statusCode: String? = nil
+    var paymentURL: String? = nil
+
+    private enum CodingKeys: String, CodingKey {
+        case currency
+        case customs
+        case carrierFee
+        case carrierFeeOnline
+        case paid
+        case statusCode
+        case paymentURL = "paymentUrl"
+    }
 }
 
 struct LikelyCarrier: Codable, Equatable, Hashable, Sendable {
@@ -11321,6 +11332,15 @@ struct CarrierOutage: Codable, Equatable, Hashable, Sendable {
         case since
         case trackingURL = "trackingUrl"
     }
+}
+
+struct DeliveryRequest: Codable, Equatable, Hashable, Sendable {
+    var kind: DeliveryRequestKind
+    var scan: UUID
+    var who: DeliveryRequestWho
+    var carrier: CarrierID? = nil
+    var url: String? = nil
+    var until: String? = nil
 }
 
 struct CarrierRefusal: Codable, Equatable, Hashable, Sendable {
@@ -11428,6 +11448,7 @@ struct Parcel: Codable, Equatable, Hashable, Sendable, Identifiable {
     var expectedDelivery: String? = nil
     var expectedDeliveryPassed: String? = nil
     var pickupDeadline: String? = nil
+    var deliveryRequest: DeliveryRequest? = nil
     var returnScan: UUID? = nil
     var latestNotice: UUID? = nil
     var sentBack: Bool? = nil
@@ -11480,6 +11501,7 @@ struct Parcel: Codable, Equatable, Hashable, Sendable, Identifiable {
         case expectedDelivery
         case expectedDeliveryPassed
         case pickupDeadline
+        case deliveryRequest
         case returnScan
         case latestNotice
         case sentBack
@@ -12240,6 +12262,7 @@ struct PublicPackage: Codable, Equatable, Hashable, Sendable, Identifiable {
     var expectedDelivery: String? = nil
     var expectedDeliveryPassed: String? = nil
     var pickupDeadline: String? = nil
+    var deliveryRequest: DeliveryRequest? = nil
     var returnScan: UUID? = nil
     var latestNotice: UUID? = nil
     var sentBack: Bool? = nil
@@ -12280,6 +12303,7 @@ struct PublicPackage: Codable, Equatable, Hashable, Sendable, Identifiable {
         case expectedDelivery
         case expectedDeliveryPassed
         case pickupDeadline
+        case deliveryRequest
         case returnScan
         case latestNotice
         case sentBack
@@ -13067,6 +13091,20 @@ struct CarrierQuestionChoicesItem: Codable, Equatable, Hashable, Sendable {
     var carriers: [CarrierID]
 }
 
+enum DeliveryRequestKind: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {
+    case address
+
+    var id: String { rawValue }
+}
+
+enum DeliveryRequestWho: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {
+    case recipient
+    case sender
+    case contact
+
+    var id: String { rawValue }
+}
+
 enum PeekAiStepKind: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {
     case depot
     case customs
@@ -13593,6 +13631,7 @@ extension Parcel {
         expectedDelivery = try values.decodeIfPresent(String.self, forKey: .expectedDelivery)
         expectedDeliveryPassed = try values.decodeIfPresent(String.self, forKey: .expectedDeliveryPassed)
         pickupDeadline = try values.decodeIfPresent(String.self, forKey: .pickupDeadline)
+        deliveryRequest = try? values.decodeIfPresent(DeliveryRequest.self, forKey: .deliveryRequest)
         returnScan = try values.decodeIfPresent(UUID.self, forKey: .returnScan)
         latestNotice = try values.decodeIfPresent(UUID.self, forKey: .latestNotice)
         sentBack = try values.decodeIfPresent(Bool.self, forKey: .sentBack)
@@ -13696,6 +13735,7 @@ extension PublicPackage {
         expectedDelivery = try values.decodeIfPresent(String.self, forKey: .expectedDelivery)
         expectedDeliveryPassed = try values.decodeIfPresent(String.self, forKey: .expectedDeliveryPassed)
         pickupDeadline = try values.decodeIfPresent(String.self, forKey: .pickupDeadline)
+        deliveryRequest = try? values.decodeIfPresent(DeliveryRequest.self, forKey: .deliveryRequest)
         returnScan = try values.decodeIfPresent(UUID.self, forKey: .returnScan)
         latestNotice = try values.decodeIfPresent(UUID.self, forKey: .latestNotice)
         sentBack = try values.decodeIfPresent(Bool.self, forKey: .sentBack)

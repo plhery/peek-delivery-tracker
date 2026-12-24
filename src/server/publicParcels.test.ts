@@ -761,6 +761,34 @@ describe('what a link shows', () => {
     expect(shown({ currency: 'EUR', paid: true })).toEqual({ currency: 'EUR', paid: true });
     expect(shown('€34.41')).toBeUndefined();
   });
+
+  it('links the page to pay import charges only where the number shows, on the carrier\'s own site and while they are owed', () => {
+    const payment_url = 'https://www.laposte.fr/frais-douane/TESTPARCEL983456';
+    const shown = (link: JsonObject, charges: JsonObject = {}) => publicParcelResponse({
+      link: { id: 'k7Qm2xHd9RtW', owner: false, created_at: '2026-10-02T08:00:00Z', ...link },
+      package: { id: 'parcel', tracking_number: 'TESTPARCEL983456', carrier: 'la-poste', sync_status: 'ok', created_at: '2026-10-02T08:00:00Z',
+        tracking_events: null, carrier_data: { import_charges: { currency: 'EUR', customs: 12, payment_url, ...charges } } },
+    }, alerts).package.carrier_data.import_charges;
+    expect(shown({ owner: true })).toEqual({ currency: 'EUR', customs: 12, payment_url });
+    expect(shown({ show_number: true })).toEqual({ currency: 'EUR', customs: 12, payment_url });
+    expect(shown({ show_number: false })).toEqual({ currency: 'EUR', customs: 12 });
+    expect(shown({ owner: true }, { paid: true })).toEqual({ currency: 'EUR', customs: 12, paid: true });
+    expect(shown({ owner: true }, { payment_url: 'https://example.com/pay' })).toEqual({ currency: 'EUR', customs: 12 });
+  });
+
+  it('says what the carrier waits for, with its page for the owner alone', () => {
+    const url = 'https://www.uniuni.com/faqs/';
+    const request = { kind: 'address', scan: 'scan', who: 'recipient', carrier: 'uniuni', url };
+    const shown = (link: JsonObject) => publicParcelResponse({
+      link: { id: 'k7Qm2xHd9RtW', owner: false, created_at: '2026-10-02T08:00:00Z', ...link },
+      package: { id: 'parcel', tracking_number: 'TESTPARCEL983456', carrier: 'uniuni', sync_status: 'ok', created_at: '2026-10-02T08:00:00Z',
+        tracking_events: null, delivery_request: request },
+    }, alerts).package.delivery_request;
+    expect(shown({ owner: true })).toEqual(request);
+    expect(shown({ show_number: true })).toEqual({ kind: 'address', scan: 'scan', who: 'recipient', carrier: 'uniuni' });
+    // A wrapped gift is on its way, whatever keeps it.
+    expect(shown({ gift: true })).toBeUndefined();
+  });
 });
 
 describe('a gift on its way', () => {

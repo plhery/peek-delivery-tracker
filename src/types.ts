@@ -3,6 +3,7 @@ import type {
   ApiCarrierId,
   ApiCarrierQuestion,
   ApiDeliveryAddress,
+  ApiDeliveryRequest,
   ApiEventPlace,
   ApiFromShop,
   ApiImportCharges,
@@ -113,6 +114,8 @@ export interface Parcel {
   expectedDeliveryPassed?: string;
   /** The last day to collect the parcel (YYYY-MM-DD), while it waits at its pickup point (`pickup_deadline`, collectBy.ts). */
   pickupDeadline?: string;
+  /** What the carrier delivering the parcel waits for before it can deliver it, and who can give it (`delivery_request`, deliveryRequest.ts). */
+  deliveryRequest?: ApiDeliveryRequest;
   /**
    * The scan that started the parcel's return, while it is on its way back to its sender (`return_scan`,
    * returnInProgress.ts): the apps say "Return in progress" (`returnInProgress`, stages.ts).

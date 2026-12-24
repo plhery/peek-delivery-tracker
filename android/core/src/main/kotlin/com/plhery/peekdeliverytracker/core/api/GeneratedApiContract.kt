@@ -11279,6 +11279,7 @@ data class ImportCharges(
     @SerialName("carrier_fee_online") val carrierFeeOnline: Double? = null,
     val paid: Boolean? = null,
     @SerialName("status_code") val statusCode: String? = null,
+    @SerialName("payment_url") val paymentUrl: String? = null,
 )
 
 @Serializable
@@ -11336,6 +11337,16 @@ data class CarrierOutage(
     val carrier: CarrierId,
     val since: String,
     @SerialName("tracking_url") val trackingUrl: String? = null,
+)
+
+@Serializable
+data class DeliveryRequest(
+    val kind: DeliveryRequestKind,
+    val scan: UUID,
+    val who: DeliveryRequestWho,
+    val carrier: CarrierId? = null,
+    val url: String? = null,
+    val until: String? = null,
 )
 
 @Serializable
@@ -11456,6 +11467,7 @@ data class Parcel(
     @SerialName("expected_delivery") val expectedDelivery: String? = null,
     @SerialName("expected_delivery_passed") val expectedDeliveryPassed: String? = null,
     @SerialName("pickup_deadline") val pickupDeadline: String? = null,
+    @SerialName("delivery_request") @Serializable(with = LenientDeliveryRequestSerializer::class) val deliveryRequest: DeliveryRequest? = null,
     @SerialName("return_scan") val returnScan: UUID? = null,
     @SerialName("latest_notice") val latestNotice: UUID? = null,
     @SerialName("sent_back") val sentBack: Boolean? = null,
@@ -12138,6 +12150,7 @@ data class PublicPackage(
     @SerialName("expected_delivery") val expectedDelivery: String? = null,
     @SerialName("expected_delivery_passed") val expectedDeliveryPassed: String? = null,
     @SerialName("pickup_deadline") val pickupDeadline: String? = null,
+    @SerialName("delivery_request") @Serializable(with = LenientDeliveryRequestSerializer::class) val deliveryRequest: DeliveryRequest? = null,
     @SerialName("return_scan") val returnScan: UUID? = null,
     @SerialName("latest_notice") val latestNotice: UUID? = null,
     @SerialName("sent_back") val sentBack: Boolean? = null,
@@ -12990,6 +13003,28 @@ data class CarrierQuestionChoicesItem(
 )
 
 @Serializable
+enum class DeliveryRequestKind(val rawValue: String) {
+    @SerialName("address") Address("address"),
+    ;
+
+    companion object {
+        fun fromRawValue(rawValue: String): DeliveryRequestKind? = entries.firstOrNull { it.rawValue == rawValue }
+    }
+}
+
+@Serializable
+enum class DeliveryRequestWho(val rawValue: String) {
+    @SerialName("recipient") Recipient("recipient"),
+    @SerialName("sender") Sender("sender"),
+    @SerialName("contact") Contact("contact"),
+    ;
+
+    companion object {
+        fun fromRawValue(rawValue: String): DeliveryRequestWho? = entries.firstOrNull { it.rawValue == rawValue }
+    }
+}
+
+@Serializable
 enum class PeekAiStepKind(val rawValue: String) {
     @SerialName("depot") Depot("depot"),
     @SerialName("customs") Customs("customs"),
@@ -13595,6 +13630,8 @@ object LenientAppNoticeSerializer : KSerializer<AppNotice?> by LenientSerializer
 object LenientCarrierDetectionInputSuggestedSerializer : KSerializer<CarrierDetectionInputSuggested?> by LenientSerializer(CarrierDetectionInputSuggested.serializer())
 
 object LenientCarrierInputSuggestedSerializer : KSerializer<CarrierInputSuggested?> by LenientSerializer(CarrierInputSuggested.serializer())
+
+object LenientDeliveryRequestSerializer : KSerializer<DeliveryRequest?> by LenientSerializer(DeliveryRequest.serializer())
 
 object LenientParcelLinkInputSuggestedSerializer : KSerializer<ParcelLinkInputSuggested?> by LenientSerializer(ParcelLinkInputSuggested.serializer())
 

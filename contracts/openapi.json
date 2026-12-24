@@ -170646,6 +170646,11 @@
             "minLength": 1,
             "maxLength": 60,
             "description": "The carrier's own code for where the payment stands."
+          },
+          "payment_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "The carrier's own page for paying the charges online, while they are owed and it takes the payment there. It names the parcel's number: a link's viewer who is not shown the number gets none."
           }
         }
       },
@@ -170896,6 +170901,53 @@
             "type": "string",
             "format": "uri",
             "description": "The carrier's own page for the parcel's number, where the reader can see the outage. Absent when the carrier has none, and for a link's viewer who is not shown the number."
+          }
+        }
+      },
+      "DeliveryRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "scan",
+          "who"
+        ],
+        "description": "What the carrier delivering the parcel waits for before it can deliver it, and who can give it. The apps say it on the card and the parcel page in one line, and say that Peek passes nothing on. It goes away by itself once the carrier has its answer or the parcel moves on.",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "address"
+            ],
+            "description": "`address`: the address is wrong or incomplete. An app leaves out a request of a kind it doesn't know."
+          },
+          "scan": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The id of the scan that asks for it. A later scan can head the parcel meanwhile, such as its return to the depot."
+          },
+          "who": {
+            "type": "string",
+            "enum": [
+              "recipient",
+              "sender",
+              "contact"
+            ],
+            "description": "Who can answer: `recipient`, who gives it to the carrier; `sender`, the only one the carrier takes it from; `contact`, not known: the recipient asks the carrier or the shop."
+          },
+          "carrier": {
+            "description": "The carrier that delivers, to name in the line; absent when it isn't known.",
+            "$ref": "#/components/schemas/CarrierId"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "The carrier's own page about it, which names no parcel. Absent when Peek knows none, and for a link's viewer, who gets no button."
+          },
+          "until": {
+            "type": "string",
+            "format": "date-time",
+            "description": "The midnight until which the carrier takes the recipient's answer, where it does so on that day alone. After it, the apps read `who` as `contact` and leave `url` out. Of a longer limit the server says nothing and answers `contact` once it is past."
           }
         }
       },
@@ -171249,6 +171301,10 @@
             "type": "string",
             "format": "date",
             "description": "The last day the parcel can be collected (YYYY-MM-DD), as its carrier states it, while it waits at a pickup point and that day has not passed on the clock of the carrier delivering it; absent otherwise, and where the carrier names none. Its page and its card write it (\"Collect by Mon 28 Dec\", \"Collect by tomorrow\", \"Last day to collect\")."
+          },
+          "delivery_request": {
+            "description": "Set while the carrier delivering the parcel waits for the right address before it can deliver it, over the scans since that leave it waiting; not once it is archived, marked as delivered, delivered or on its way back.",
+            "$ref": "#/components/schemas/DeliveryRequest"
           },
           "return_scan": {
             "type": "string",
@@ -174082,6 +174138,10 @@
             "format": "date",
             "description": "The last day the parcel can be collected (YYYY-MM-DD), as its carrier states it, while it waits at a pickup point and that day has not passed on the clock of the carrier delivering it; absent otherwise, and where the carrier names none. Its page and its card write it (\"Collect by Mon 28 Dec\", \"Collect by tomorrow\", \"Last day to collect\"). Not on a wrapped gift."
           },
+          "delivery_request": {
+            "description": "Set while the carrier delivering the parcel waits for the right address before it can deliver it, over the scans since that leave it waiting; not once it is archived, marked as delivered, delivered or on its way back. Without its url for a link's viewer, and not on a wrapped gift.",
+            "$ref": "#/components/schemas/DeliveryRequest"
+          },
           "return_scan": {
             "type": "string",
             "format": "uuid",
@@ -175547,7 +175607,7 @@
               "string",
               "null"
             ],
-            "description": "Why the parcel needs the user, such as failed_attempt or ready_for_pickup, or postcode_needed and postcode_refused when its lookup asks for the delivery postcode (see postcodeAsk); returning while it is on its way back to its sender, whatever its status; null when it doesn't."
+            "description": "Why the parcel needs the user, such as failed_attempt or ready_for_pickup, carrier_has_wrong_address, or postcode_needed and postcode_refused when its lookup asks for the delivery postcode (see postcodeAsk); returning while it is on its way back to its sender, whatever its status; null when it doesn't."
           },
           "sentBack": {
             "type": "boolean",

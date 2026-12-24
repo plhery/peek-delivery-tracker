@@ -82,6 +82,7 @@ const FLAG_ICONS: Record<ParcelAttention, ReactNode> = {
   customs_tax_id: <Glyph name="warning" />,
   customs_duties: <Glyph name="warning" />,
   customs_documents: <Glyph name="warning" />,
+  address: <Glyph name="warning" />,
   customs: <Glyph name="warning" />,
   ready_for_pickup: <Icon name="location" />,
   returning: <Icon name="back" />,

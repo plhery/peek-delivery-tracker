@@ -1,4 +1,4 @@
-import type { ImportCharges } from '../types';
+import type { CarrierId, ImportCharges } from '../types';
 import type { Translate } from './messages';
 import { formatNumber } from './units';
 
@@ -6,6 +6,20 @@ import { formatNumber } from './units';
 export interface ImportChargesLine {
   text: string;
   payableOnline: boolean;
+}
+
+/** The sites a carrier's charges are paid on: an address anywhere else is never shown as one to pay at. */
+const PAYMENT_SITES: Readonly<Record<string, CarrierId>> = { 'www.laposte.fr': 'la-poste' };
+
+/**
+ * The carrier's own page for paying the charges online, while they are owed (`payment_url`). It names the parcel's
+ * number, so it shows only where the number does.
+ */
+export function paymentPage(charges: { paid?: unknown; payment_url?: unknown } | undefined): { url: string; carrier: CarrierId } | null {
+  if (!charges || charges.paid === true || typeof charges.payment_url !== 'string' || !URL.canParse(charges.payment_url)) return null;
+  const { protocol, host, username, password, href } = new URL(charges.payment_url);
+  const carrier = Object.hasOwn(PAYMENT_SITES, host) ? PAYMENT_SITES[host] : undefined;
+  return protocol === 'https:' && !username && !password && carrier ? { url: href, carrier } : null;
 }
 
 /**

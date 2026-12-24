@@ -1,4 +1,5 @@
 import { carrierTrouble, carrierTroubleWords } from './carrierTrouble';
+import { openDeliveryRequest } from './deliveryRequest';
 import { numberToCheck, type Translate } from './messages';
 import type { ParcelAttention } from './parcelPriority';
 import { attentionLabel, awaitedCarrier } from './parcelStatus';
@@ -33,9 +34,9 @@ export function attentionNotice(parcel: ParcelWithEvents, reason: ParcelAttentio
 export function cardFlag(parcel: ParcelWithEvents, notice: string | undefined, t: Translate, locale?: string): CardFlag | null {
   const current = currentEvent(parcel.events, parcel.returnHeld);
   const returning = returnInProgress(parcel);
-  // After a missed delivery or a problem, or while customs asks the reader for something, the carrier waits on the reader,
-  // but not while it takes the parcel back.
-  const actionNeeded = !returning && (Boolean(current?.recipientAction) || ['failed_attempt', 'exception'].includes(current?.stage ?? ''));
+  // After a missed delivery or a problem, or while it or customs asks the reader for something, the carrier waits on the
+  // reader, but not while it takes the parcel back.
+  const actionNeeded = !returning && (Boolean(current?.recipientAction) || Boolean(openDeliveryRequest(parcel)) || ['failed_attempt', 'exception'].includes(current?.stage ?? ''));
   const carrierIssue = returning || (!actionNeeded && ['customs', 'ready_for_pickup'].includes(current?.stage ?? ''));
   const delivered = current?.stage === 'delivered';
   const trouble = actionNeeded || delivered ? undefined : carrierTrouble(parcel);

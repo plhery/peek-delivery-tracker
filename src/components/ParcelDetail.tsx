@@ -72,7 +72,7 @@ import {
   writtenAheadStep,
 } from '../lib/parcelStatus';
 import { returnShop } from '../lib/shopReturn';
-import { awaitingHandover, currentEvent, heldReturn, lookStage, returnInProgress, returnStart, wasSentBack } from '../lib/stages';
+import { awaitingHandover, currentEvent, heldReturn, isFinal, lookStage, returnInProgress, returnStart, wasSentBack } from '../lib/stages';
 import { parcelAttention } from '../lib/parcelPriority';
 import { isBackSwipe, type TouchPoint } from '../lib/swipe';
 import { useCardDialog } from '../lib/cardDialog';
@@ -98,7 +98,9 @@ import { ProgressTrack } from './ProgressTrack';
 import { PickupPointCard } from './PickupPointCard';
 import { PeekAiCard, useParcelPeekAi, usePeekAiDoubt } from './PeekAi';
 import { pickupPoint } from '../lib/pickupPoint';
-import { importChargesLine } from '../lib/importCharges';
+import { askingScan, openDeliveryRequest } from '../lib/deliveryRequest';
+import { useDeliveryRequestShown, usePaymentPageShown } from '../lib/deliveryRequestShown';
+import { importChargesLine, paymentPage } from '../lib/importCharges';
 import type { CardOrigin } from '../lib/cardTransition';
 import { useRefreshAnimation } from '../lib/useRefreshAnimation';
 import { useFirstResult, useParcelCheck, useSweepInStep } from '../lib/parcelCheck';
@@ -107,7 +109,7 @@ import type { GivenPostcode } from '../lib/postcodeMemory';
 import { createAccountFeedback, createAccountShare, demoAccountShare } from '../peek/links';
 import { nonTrackingNote, unansweredShape } from '../peek/lookup/reading';
 import { FeedbackOverlays, FeedbackQuestion, useParcelFeedback } from '../peek/parcel/Feedback';
-import { carrierHelp, NoteCard, quietNote } from '../peek/parcel/Details';
+import { carrierHelp, NoteCard, quietNote, requestNote } from '../peek/parcel/Details';
 import { markable } from '../lib/markedDelivery';
 import { missingStep, updateIdentity } from '../peek/parcel/feedbackModel';
 import { parcelFeedbackNotes } from '../peek/parcel/feedbackNotes';
@@ -214,11 +216,13 @@ export function ParcelDetail({
   const waitingAt = current?.stage === 'ready_for_pickup' ? pickupPoint(parcel.pickupPoint) : null;
   // A return in progress names the day it started and quotes the words that started it, which say why.
   const returning = returnInProgress(parcel);
-  // After a missed delivery or a problem, or while customs asks the reader for something, the carrier waits on the reader:
-  // the page says so and quotes it.
+  // After a missed delivery or a problem, or while it or customs asks the reader for something, the carrier waits on the
+  // reader: the page says so and quotes it.
+  const request = openDeliveryRequest(parcel);
+  useDeliveryRequestShown(parcel.id, request);
   const carrierWaits = !parcel.archivedAt && !returning
-    && (current?.recipientAction || current?.stage === 'failed_attempt' || current?.stage === 'exception') ? current : null;
-  const carrierSays = (parcel.archivedAt ? null : returning ? returnStart(parcel) : carrierWaits)?.description.trim();
+    && (current?.recipientAction || request || current?.stage === 'failed_attempt' || current?.stage === 'exception') ? current : null;
+  const carrierSays = (parcel.archivedAt ? null : returning ? returnStart(parcel) : (request && askingScan(parcel, request)) ?? carrierWaits)?.description.trim();
   // A carrier known: without one, Peek is still finding who has the parcel, as its status says. A label waiting for its
   // handover has not gone quiet on the way: its stage note says the sender still has it.
   const stalled = !parcel.archivedAt && displayedCarrier.id !== 'unknown' && parcelAttention(parcel) === 'stalled'
@@ -374,6 +378,8 @@ export function ParcelDetail({
   const deliveryAddress = delivered ? parcel.receiverAddress : undefined;
   useDeliveryFactsShown(parcel.id, { receivedBy: Boolean(receivedBy), deliveryAddress: Boolean(deliveryAddress) });
   const importCharges = importChargesLine(parcel.importCharges, delivered, t, languageTag);
+  const payment = importCharges && !parcel.archivedAt && !(current && isFinal(current.stage)) ? paymentPage(parcel.importCharges) : null;
+  usePaymentPageShown(parcel.id, !!payment);
   // While the account's delivery email is on, a parcel still on its way has two alerts: the bell opens them. A held
   // return is still on its way back, and keeps both, as the server keeps sending them.
   const preferences = useNotificationPreferences(apiAuth);
@@ -952,7 +958,7 @@ export function ParcelDetail({
         {writtenStep && parcel.checksStoppedAt && <p className="detail__arrival detail__arrival--passed">{t('detail.checksStopped')}</p>}
         {backSince && <p className="detail__arrival">{backSince}</p>}
         {stageNote && <p className="detail__handover">{stageNote}</p>}
-        {carrierWaits && <p className="parcel-card__notice detail__flag"><Glyph name="warning" />{t(carrierWaits.recipientAction ? `attention.customs_${carrierWaits.recipientAction}`
+        {carrierWaits && <p className="parcel-card__notice detail__flag"><Glyph name="warning" />{t(carrierWaits.recipientAction ? `attention.customs_${carrierWaits.recipientAction}` : request ? `attention.${request.kind}`
           : carrierWaits.stage === 'failed_attempt' ? 'attention.failed_attempt' : 'attention.exception')}</p>}
         {(completionDate || estimate) && (
           <p className={`detail__arrival${sweep}`} title={arrivalTitle}>
@@ -972,6 +978,7 @@ export function ParcelDetail({
       <ShopStoppedNotice parcel={parcel} className="detail__quiet" />
       <PeekAiCard parcel={parcel} auth={apiAuth} className="detail__quiet" />
       {waitingAt && <PickupPointCard point={waitingAt} />}
+      {request && <div className="detail__quiet"><NoteCard note={requestNote(request, true, t, locale)} /></div>}
       {carrierSays && <div className="peekp-note peekp-note--paper detail__carrier-says" role="note">
         <span className="peekp-note__icon" aria-hidden="true"><Glyph name="info" /></span>
         <div><strong>{t('link.carrierSays', { carrier: (returning && returnShop(parcel)) || carrier.name })}</strong><blockquote>{carrierSays}</blockquote></div>
@@ -993,7 +1000,11 @@ export function ParcelDetail({
       <section className="detail__information">
         {(importCharges || pickupFact || receivedBy || parcel.receiverName || deliveryAddress || parcel.dimensionsText || (Number.isFinite(parcel.weightKg) && parcel.weightKg! > 0)) && (
           <dl className="detail__shipment-facts">
-            {importCharges && <div><dt>{t('detail.importCharges')}</dt><dd>{importCharges.text}</dd></div>}
+            {importCharges && <div><dt>{t('detail.importCharges')}</dt><dd>{importCharges.text}{payment && <> <a className="detail__outage-link" href={payment.url}
+              target="_blank" rel="noopener noreferrer" onClick={() => trackAction('parcel-import-charges-open')}>
+              <span>{t('detail.importChargesPay', { carrier: carrierInfo(payment.carrier, locale).name })}</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12" /></svg>
+            </a></>}</dd></div>}
             {pickupFact && <div><dt>{t(current?.stage === 'delivered' ? 'detail.collectedAt' : 'detail.pickupPoint')}</dt><dd>{pickupFact}</dd></div>}
             {receivedBy && <div><dt>{t('detail.receivedBy')}</dt><dd>{receivedBy}</dd></div>}
             {parcel.receiverName && <div><dt>{t('detail.recipient')}</dt><dd>{parcel.receiverName}</dd></div>}

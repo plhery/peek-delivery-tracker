@@ -11547,6 +11547,64 @@
           "fields": ""
         }
       }
+    },
+    {
+      "type": "table",
+      "id": 181,
+      "title": "A wrong address or import charges to pay on a parcel's page: shown and opened, per week",
+      "description": "What a parcel's page says while its carrier waits for the right address, each week (from Monday, UTC), by line: the reader corrects it on the carrier's page, only the sender can, or the carrier or the shop is who to ask; and the link to pay import charges on the carrier's site. Shown: once a day for each parcel and line on a page load, and the sessions it was shown in. Opened: the carrier's page opened from it; the sender's line has none. From Umami's parcel-delivery-request-shown, parcel-delivery-request-open, parcel-import-charges-shown and parcel-import-charges-open events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 745,
+        "w": 24,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with sites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n)\nselect date_trunc('week', e.created_at)::date as \"Week\", substr(s.platform, 3) as \"Platform\",\n  case when e.event_name like 'parcel-import-charges-%' then 'Import charges to pay online'\n    when p.string_value = 'recipient' then 'Address: the reader corrects it'\n    when p.string_value = 'sender' then 'Address: only the sender corrects it'\n    when p.string_value = 'contact' then 'Address: ask the carrier or the shop'\n    else coalesce(p.string_value, 'not sent') end as \"Line\",\n  count(*) filter (where e.event_name like '%-shown') as \"Shown\",\n  count(distinct e.session_id) filter (where e.event_name like '%-shown') as \"Sessions shown\",\n  count(*) filter (where e.event_name like '%-open') as \"Opened\",\n  count(distinct e.session_id) filter (where e.event_name like '%-open') as \"Sessions opened\"\nfrom website_event e\njoin sites s on s.website_id = e.website_id\nleft join event_data p on p.website_event_id = e.event_id and p.data_key = 'reason'\nwhere $__timeFilter(e.created_at) and e.event_type = 2\n  and e.event_name in ('parcel-delivery-request-shown', 'parcel-delivery-request-open', 'parcel-import-charges-shown', 'parcel-import-charges-open')\ngroup by 1, 2, 3\norder by 1 desc, 2, 4 desc"
+        }
+      ]
     }
   ]
 }

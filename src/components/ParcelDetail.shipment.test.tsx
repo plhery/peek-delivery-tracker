@@ -8,6 +8,7 @@ import { carrierPages } from '../lib/carrierPages';
 import { everyCarrierPages } from '../lib/carrierPagesCode';
 import { carrierInfo, parcelTrackingLinks } from '../lib/carriers';
 import { resetDeliveryFactsShown } from '../lib/deliveryFactsShown';
+import { resetDeliveryRequestShown } from '../lib/deliveryRequestShown';
 import { withoutPages } from '../test/carrierHelp';
 import type { ParcelWithEvents } from '../types';
 
@@ -292,6 +293,48 @@ describe('shipment details', () => {
       occurredAt: '2026-09-11T12:00:00Z', recipientAction: 'tax_id' }] });
     expect(screen.getByText('Customs needs your tax number')).toHaveClass('detail__flag');
     expect(screen.getByRole('note').querySelector('blockquote')).toHaveTextContent(/^Need to inform recipient's CPF\/CNPJ$/);
+  });
+
+  it('says who can give the carrier the right address, and quotes the scan that asks', async () => {
+    resetDeliveryRequestShown();
+    const counted = vi.spyOn(analytics, 'trackAction');
+    onTestFinished(() => counted.mockRestore());
+    const counts = (name: string) => counted.mock.calls.filter(([action]) => action === name);
+    const at = (id: string, stage: 'failed_attempt' | 'in_transit', description: string, hour: number) =>
+      ({ id, parcelId: 'parcel', stage, description, occurredAt: `2026-09-11T${hour}:00:00Z` });
+    const events = [at('held', 'in_transit', 'Held at the depot', 14), at('asks', 'failed_attempt', 'Wrong address', 12)];
+    const page = 'https://www.uniuni.com/faqs/';
+    const view = show({ carrier: 'uniuni', events, deliveryRequest: { kind: 'address', scan: 'asks', who: 'recipient', carrier: 'uniuni', url: page } });
+    expect(screen.getByText('The address is wrong or incomplete')).toHaveClass('detail__flag');
+    const [line, says] = screen.getAllByRole('note');
+    expect(line).toHaveTextContent('You can correct it at UniUni. Peek can’t pass an address on.');
+    expect(says!.querySelector('blockquote')).toHaveTextContent(/^Wrong address$/);
+    const link = within(line!).getByRole('link', { name: 'Get help from UniUni' });
+    expect(link).toHaveAttribute('href', page);
+    // jsdom opens no page.
+    link.addEventListener('click', (event) => event.preventDefault());
+    await userEvent.click(link);
+    expect(counts('parcel-delivery-request-shown')).toEqual([['parcel-delivery-request-shown', undefined, undefined, 'recipient']]);
+    expect(counts('parcel-delivery-request-open')).toEqual([['parcel-delivery-request-open', undefined, undefined, 'recipient']]);
+    view.unmount();
+
+    show({ carrier: 'uniuni', events, archivedAt: '2026-09-12T12:00:00Z', deliveryRequest: { kind: 'address', scan: 'asks', who: 'recipient', carrier: 'uniuni' } });
+    expect(document.querySelector('.detail__flag')).toBeNull();
+    expect(screen.queryByText(/^You can correct it/)).not.toBeInTheDocument();
+  });
+
+  it('links La Poste\'s page to pay the import charges while they are owed', () => {
+    const importCharges = { currency: 'EUR', customs: 12, payment_url: 'https://www.laposte.fr/frais-douane/TEST00000001' };
+    const pay = () => screen.queryByRole('link', { name: 'Pay online at La Poste / Colissimo' });
+    const moving = [{ id: 'moving', parcelId: 'parcel', stage: 'in_transit' as const, description: 'Sorted', occurredAt: '2026-09-11T12:00:00Z' }];
+    let view = show({ carrier: 'la-poste', importCharges, events: moving });
+    expect(pay()).toHaveAttribute('href', importCharges.payment_url);
+    view.unmount();
+    view = show({ carrier: 'la-poste', importCharges: { ...importCharges, paid: true }, events: moving });
+    expect(pay()).toBeNull();
+    view.unmount();
+    show({ carrier: 'la-poste', importCharges, events: moving, archivedAt: '2026-09-12T12:00:00Z' });
+    expect(pay()).toBeNull();
   });
 
   it('keeps the flag and the carrier\'s words off a parcel on its way', () => {

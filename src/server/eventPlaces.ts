@@ -2,6 +2,7 @@ import 'server-only';
 
 import { hash } from 'node:crypto';
 import { SCHEDULED_DELIVERIES } from '../lib/carriers';
+import { paymentPage } from '../lib/importCharges';
 import { currentScan, EVENT_STAGE_ORDER, keptEnd, laterAtOneInstant, tieOrder } from '../lib/stages';
 import { recordPeekAiServed, recordPlaceCountryImplausible } from './metrics';
 import { captureOperationalError } from './observability';
@@ -20,6 +21,7 @@ import { servedCarrierOutage, servedCarrierRefusal } from './carrierOutages';
 import { COLLECT_BY, shownLastDay } from './collectBy';
 import { passedEstimateDay } from './passedEstimate';
 import { deliveryToday } from './trackingSync';
+import { deliveryRequest } from './deliveryRequest';
 import { deliveryRound } from './deliveryRound';
 import { returnScan } from './returnInProgress';
 import { servedSentBack } from './sentBack';
@@ -361,7 +363,7 @@ export function withoutPlaceholderAnswers(row: JsonObject): JsonObject {
 
 /** A stored package row with its events' sources left out, every row kept: the account's export. */
 export function withoutEventSources(row: JsonObject): JsonObject {
-  row = { ...withoutServiceData(withShopReading(row)) };
+  row = { ...withPaymentPage(withoutServiceData(withShopReading(row))) };
   delete row.saved_stage;
   if (!Array.isArray(row.tracking_events)) return row;
   return {
@@ -711,7 +713,9 @@ function placeLenders(row: JsonObject, copyScans: ReadonlyMap<string, ReadonlySe
  * day to collect it where its carrier states one (`pickup_deadline`, collectBy.ts), one on its way back to its sender the scan that started
  * the return (`return_scan`, returnInProgress.ts), which leaves it without an expected day, steps ahead, a pickup point or
  * a town it is addressed to, one sent back by a carrier that is not known to say when its sender has it says so
- * (`sent_back`, sentBack.ts),
+ * (`sent_back`, sentBack.ts), one whose carrier waits for the right address says so, with who can give
+ * it (`delivery_request`, deliveryRequest.ts), its import charges link the page to pay them only on the carrier's own
+ * site while they are owed (`withPaymentPage`),
  * and one Peek has a strong hint for says when Peek thinks it will
  * come (`peek_ai`, peekAi.ts), unless its carrier has planned the delivery among its steps or writes the timeline
  * ahead, or the caller shows no estimate (`peekAi: false`: emails, friends' passports, a link's preview); a caller that only
@@ -746,18 +750,30 @@ export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, de
   const passed = marked || back ? null : passedEstimateDay(row, served);
   const round = marked || back ? null : deliveryRound(row, served);
   const lastDay = marked || back ? null : shownLastDay(row, served, deliveryToday(row, new Date()));
+  const request = marked || back || sentBack ? null : deliveryRequest(row, served, shown);
   // A carrier that has planned the delivery has given its word: Peek AI's calls are made against the carrier's date. One
   // that writes the timeline ahead gives no scans to read: the apps tell the reader its steps are estimates.
   const ai = marked || back || !withPeekAi || ahead || planned.some((step) => DELIVERY_STEPS.has(String(step.stage))) ? null : peekAi(row, served, withPeekAi !== 'uncounted');
   const town = withDestination && !back ? destinationPlace(row, served) : null;
-  if (!planned.length && !ahead && !outage && !refusal && !passed && !round && !lastDay && !back && !sentBack && !ai && !town) return served;
+  if (!planned.length && !ahead && !outage && !refusal && !passed && !round && !lastDay && !request && !back && !sentBack && !ai && !town) return served;
   return { ...served, ...planned.length ? { planned_events: planned } : {}, ...ahead ? { written_ahead_by: ahead } : {},
     ...town ? { destination_place: town } : {},
     ...written.length ? { written_ahead_events: written } : {}, ...stopped ? { checks_stopped_at: stopped } : {}, ...outage ? { carrier_outage: outage } : {},
     ...refusal ? { carrier_refusal: refusal } : {},
     ...passed ? { expected_delivery_passed: passed } : {}, ...round ? { delivery_round_ends_at: round.ends, delivery_round_over_at: round.over } : {},
-    ...lastDay ? { pickup_deadline: lastDay } : {}, ...back ? { return_scan: back, expected_delivery: null, ...withoutPickupPoint(served) } : {}, ...sentBack ? { sent_back: true } : {},
+    ...lastDay ? { pickup_deadline: lastDay } : {}, ...request ? { delivery_request: request as unknown as JsonObject } : {}, ...back ? { return_scan: back, expected_delivery: null, ...withoutPickupPoint(served) } : {}, ...sentBack ? { sent_back: true } : {},
     ...ai ? { peek_ai: ai as unknown as JsonObject } : {} };
+}
+
+/** The row with its import charges' page to pay them only while they are owed, on the carrier's own site (`paymentPage`). */
+function withPaymentPage(row: JsonObject): JsonObject {
+  const { carrier_data: data } = row;
+  if (!isRecord(data) || !isRecord(data.import_charges) || !('payment_url' in data.import_charges)) return row;
+  const charges = { ...data.import_charges };
+  const page = paymentPage(charges);
+  if (page) charges.payment_url = page.url;
+  else delete charges.payment_url;
+  return { ...row, carrier_data: { ...data, import_charges: charges } };
 }
 
 /** The served row's carrier data without the pickup point the parcel went to before its return. */
@@ -1039,7 +1055,7 @@ function readTimeline(row: JsonObject): Timeline {
 /** The row with the scans its timeline shows (`events`) placed and worded as they are served. `copyScans` are its provider copies. */
 function placedEvents(row: JsonObject, events: readonly JsonObject[], copyScans: ReadonlyMap<string, ReadonlySet<string>>): JsonObject {
   const stored = row;
-  row = withoutPlaceholderAnswers(withoutServiceData(row, events));
+  row = withoutPlaceholderAnswers(withPaymentPage(withoutServiceData(row, events)));
   if (!Array.isArray(row.tracking_events) || !row.tracking_events.length) return row;
   const relayed = relayCopies({ ...row, tracking_events: events });
   const twins = new Map([...relayed, ...providerTwins(events, new Set([...relayed.keys(), ...relayed.values()]))]);

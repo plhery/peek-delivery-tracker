@@ -1858,6 +1858,19 @@ number, which no carrier tracks.
   words say. While it is the parcel's newest scan, the web and the iPhone app show the parcel
   as needing action, as after a missed delivery, and quote the carrier's words; a later scan
   clears it.
+- **A wrong address**: while the newest scans leave a carrier waiting for the right one, the parcel is
+  served with `delivery_request` (`src/server/deliveryRequest.ts`), read from the scans' words as the
+  scraper tells them (`isAddressProblem`). It names the scan that asks and who can correct the address
+  at the carrier that delivers, as that carrier's own pages say: the recipient, with the page about it,
+  only the sender, or, where no page says, the carrier or the shop. That is the answer too once the
+  carrier's own time for a correction is up (La Poste's ends at midnight, which the apps say), after
+  three weeks without a scan, and for a post's parcel that is bound abroad. Another word on the round that failed, within a day of it, or a scan where the parcel
+  already was leaves the request standing; any other scan, one that says the parcel left or has a new round, or one that says the recipient answered
+  (`isRequestAnswered`, or a common scan that does), clears it, as do a delivery, a return and archiving. A shared link says the
+  same without the page. Peek passes no address on, and its line says so.
+- **Import charges** link the page to pay them (`payment_url`) while they are owed, on the carrier's
+  own site alone (`src/lib/importCharges.ts`). The page names the parcel's number: a link that hides
+  the number leaves it out.
 - **A pickup point** is named by most carriers only while the parcel waits there. A
   delivered parcel keeps the point it was collected from once the carrier stops naming it,
   so the apps and its links still say where: its last movement before the delivery made

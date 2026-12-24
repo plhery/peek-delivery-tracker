@@ -1,6 +1,7 @@
 import { carrierInfo, displayedCarrierId, formatTrackingNumber } from '../../lib/carrierAnswers';
 import { carrierTrouble, carrierTroubleWords } from '../../lib/carrierTrouble';
 import { deliveringCarrierId, deliveryLineKey, scheduledDelivery, writtenDelivery } from '../../lib/deliveringCarrier';
+import { openDeliveryRequest } from '../../lib/deliveryRequest';
 import { localizedCalendarDate } from '../../lib/format';
 import { hasPlace } from '../../lib/generatedTrack';
 import { numberToCheck, trackingFailureMessage, type Translate } from '../../lib/messages';
@@ -73,7 +74,7 @@ export function parcelCard({ view, trouble, name: named, shop: from, offline: di
   // The carrier's own site down for every parcel it tracks, or its refusing every check: the page says so in place of a
   // failed check, unless the carrier waits on the reader, and links the carrier's page for the number.
   const outage = carrierKnown && !placeholder && !present && stage !== 'delivered' && stage !== 'returned' ? carrierTrouble(parcel) : undefined;
-  const outageFlag = outage && (returnInProgress(parcel) || (!scan?.recipientAction && stage !== 'failed_attempt' && stage !== 'exception'))
+  const outageFlag = outage && (returnInProgress(parcel) || (!scan?.recipientAction && !openDeliveryRequest(parcel, now) && stage !== 'failed_attempt' && stage !== 'exception'))
     ? carrierTroubleWords(outage, t, locale).chip : null;
   // A carrier that wrote its route ahead past the scans: the card's flag names how far it goes, as no real scan, when the
   // parcel is flagged and the carrier's site is up, a note on the card otherwise, its progress runs on dashed, and the

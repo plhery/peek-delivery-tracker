@@ -37,6 +37,7 @@ export const PARCELS: Record<string, Partial<ParcelWithEvents>> = {
   'sent back': { returnScan: 'event-1', sentBack: true },
   'held on its way back': { returnHeld: true },
   'at its last day': { pickupDeadline: day(2), pickupPoint: 'Kiosk' },
+  'with a wrong address': { deliveryRequest: { kind: 'address', scan: 'event-1', who: 'recipient', carrier: 'dhl' } },
   'without an answer': { syncStatus: 'error', syncError: 'carrier:not_found', carrierUnanswered: true },
   'with its carrier down': { carrierOutage: { carrier: 'dhl', since: ago(5) } },
   'refused by its carrier': { carrierRefusal: { carrier: 'dhl', since: ago(50) } },

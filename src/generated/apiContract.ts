@@ -165194,6 +165194,7 @@ export interface ApiImportCharges {
   "carrier_fee_online"?: number;
   "paid"?: boolean;
   "status_code"?: string;
+  "payment_url"?: string;
 }
 
 export interface ApiLikelyCarrier {
@@ -165248,6 +165249,15 @@ export interface ApiCarrierOutage {
   "carrier": ApiCarrierId;
   "since": string;
   "tracking_url"?: string;
+}
+
+export interface ApiDeliveryRequest {
+  "kind": "address";
+  "scan": string;
+  "who": "recipient" | "sender" | "contact";
+  "carrier"?: ApiCarrierId;
+  "url"?: string;
+  "until"?: string;
 }
 
 export interface ApiCarrierRefusal {
@@ -165321,6 +165331,7 @@ export interface ApiPackageRow {
   "expected_delivery": string | null;
   "expected_delivery_passed"?: string;
   "pickup_deadline"?: string;
+  "delivery_request"?: ApiDeliveryRequest;
   "return_scan"?: string;
   "latest_notice"?: string;
   "sent_back"?: boolean;
@@ -165916,6 +165927,7 @@ export interface ApiPublicPackage {
   "expected_delivery": string | null;
   "expected_delivery_passed"?: string;
   "pickup_deadline"?: string;
+  "delivery_request"?: ApiDeliveryRequest;
   "return_scan"?: string;
   "latest_notice"?: string;
   "sent_back"?: boolean;

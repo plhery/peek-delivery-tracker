@@ -542,6 +542,16 @@ describe('the MCP endpoint', () => {
     expect(parcels.find((parcel) => parcel.id === moved.id)).not.toHaveProperty('carrierWarning');
   });
 
+  it('says the carrier has a wrong address, and never that Peek asks for one', async () => {
+    const wrong = stored(1, 'failed_attempt');
+    const scans = wrong.tracking_events as Array<Record<string, unknown>>;
+    vi.spyOn(service, 'listAccountPackages').mockResolvedValue([
+      { ...wrong, tracking_events: scans.map((scan) => scan.stage === 'failed_attempt' ? { ...scan, description: 'Wrong address' } : scan) },
+    ]);
+    const attention = await call(connect(['parcels:read']), 'list_parcels', { status: 'attention' });
+    expect(attention.result!.structuredContent).toMatchObject({ total: 1, parcels: [{ id: wrong.id, needsAttention: 'carrier_has_wrong_address' }] });
+  });
+
   it('says a parcel is on its way back to its sender from the scan that says so, and lists it among those that need the user', async () => {
     const back = stored(1, 'in_transit');
     const scans = back.tracking_events as Array<Record<string, unknown>>;

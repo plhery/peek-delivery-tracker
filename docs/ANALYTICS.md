@@ -267,6 +267,11 @@ are virtual names, never real URLs.
 - **Safari from an app's browser**: where notifications need the Home Screen but an app's
   own browser has no way to it, a tap on "Open in Safari" (`started`, then `error` if the
   page is still in sight a moment later) and copying the link for Safari.
+- **A wrong address**: a parcel's page that says who can correct it counts `parcel-delivery-request-shown`, once a day
+  for each parcel and line, with `reason` the line: the reader (`recipient`), only the sender (`sender`), or the carrier
+  or the shop (`contact`). The carrier's page opened from it counts `parcel-delivery-request-open`, with the same
+  reason. The link to pay import charges counts `parcel-import-charges-shown`, as often, and
+  `parcel-import-charges-open`. The usage dashboard shows them per week and platform.
 - **Parcel feedback**: an answer that a parcel's page is right or wrong, or naming the
   carrier of a parcel none was found for. Never the reasons, the words or the parcel. A page
   that opens with the question held back by an earlier answer counts `parcel-feedback-held`,

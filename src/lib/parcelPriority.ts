@@ -1,3 +1,5 @@
+import type { ApiDeliveryRequest } from '../generated/apiContract';
+import { openDeliveryRequest } from './deliveryRequest';
 import { generatedScans } from './generatedTrack';
 import { currentEvent, currentStage, latestUpdate, returnInProgress } from './stages';
 import { awaitedCarrier, parcelIsUnannounced } from './parcelStatus';
@@ -10,6 +12,7 @@ export type ParcelAttention =
   | 'sync_error'
   | 'failed_attempt'
   | `customs_${RecipientAction}`
+  | ApiDeliveryRequest['kind']
   | 'ready_for_pickup'
   | 'exception'
   | 'customs'
@@ -44,6 +47,9 @@ export function parcelAttention(
   if (returnInProgress(parcel)) return 'returning';
   // The carrier waits on the recipient until a later scan says it moved on.
   if (current?.recipientAction) return `customs_${current.recipientAction}`;
+  // Or for the right address, over the scans that leave it waiting.
+  const request = openDeliveryRequest(parcel, now);
+  if (request) return request.kind;
   switch (current?.stage) {
     case 'failed_attempt': return 'failed_attempt';
     case 'ready_for_pickup': return 'ready_for_pickup';

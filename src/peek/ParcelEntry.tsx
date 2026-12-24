@@ -51,7 +51,7 @@ export function ParcelEntry({ over = false, ...page }: {
  */
 function linkedCarriers(parcel: ParcelWithEvents): CarrierId[] | null {
   try {
-    return [displayedCarrierId(parcel), activeTrackingCarrierId(parcel), parcel.writtenAheadBy].filter((id) => id !== undefined);
+    return [displayedCarrierId(parcel), activeTrackingCarrierId(parcel), parcel.writtenAheadBy, parcel.deliveryRequest?.carrier].filter((id) => id !== undefined);
   } catch (reason) {
     if (reason instanceof CatalogNeeded) return null;
     throw reason;

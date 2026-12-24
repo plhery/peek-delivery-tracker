@@ -3,6 +3,7 @@ import { estimateDay, localizedDatePhrase, localizedDeliveryDate, numberToCheck,
 import type { CarrierId, Parcel, ParcelWithEvents, PlannedEvent } from '../types';
 import { currentEvent, latestUpdate, returnInProgress, stageMeta, wasSentBack } from './stages';
 import { activeTrackingCarrierId, carrierInfo, tracksAutomatically } from './carrierAnswers';
+import { openDeliveryRequest } from './deliveryRequest';
 import type { ParcelAttention } from './parcelPriority';
 
 export interface ParcelDisplayStatus {
@@ -15,7 +16,7 @@ export interface ParcelDisplayStatus {
 function liveEstimate(parcel: ParcelWithEvents, now: number): { value: string; day: Date; today: Date } | null {
   const value = parcel.expectedDelivery;
   const stage = currentEvent(parcel.events, parcel.returnHeld)?.stage;
-  if (!value || returnInProgress(parcel) || (stage && ['delivered', 'returned', 'ready_for_pickup', 'failed_attempt', 'exception'].includes(stage))) return null;
+  if (!value || returnInProgress(parcel) || openDeliveryRequest(parcel, now) || (stage && ['delivered', 'returned', 'ready_for_pickup', 'failed_attempt', 'exception'].includes(stage))) return null;
   const day = estimateDay(value);
   const today = new Date(now);
   today.setHours(0, 0, 0, 0);
@@ -128,6 +129,7 @@ const ATTENTION_LABELS: Record<ParcelAttention, MessageKey> = {
   customs_tax_id: 'attention.customs_tax_id',
   customs_duties: 'attention.customs_duties',
   customs_documents: 'attention.customs_documents',
+  address: 'attention.address',
   ready_for_pickup: 'attention.ready_for_pickup',
   exception: 'attention.exception',
   customs: 'attention.customs',

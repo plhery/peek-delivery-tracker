@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import en from '../../shared/locales/en.json';
 import it_ from '../../shared/locales/it.json';
-import { importChargesLine } from './importCharges';
+import { importChargesLine, paymentPage } from './importCharges';
 import { translateMessage, type MessageKey, type Messages } from './messages';
 import type { ImportCharges } from '../types';
 
@@ -33,5 +33,23 @@ describe('the import charges line', () => {
   it('writes the amounts as the reader\'s language does', () => {
     expect(importChargesLine(listed, false, italian, 'it-CH')?.text).toBe('34,41\u00a0€ (31,50\u00a0€ pagando online)');
     expect(importChargesLine({ ...listed, paid: true }, false, italian, 'it-CH')?.text).toBe('Pagati (34,41\u00a0€ alla consegna, 31,50\u00a0€ online)');
+  });
+});
+
+describe('the page to pay import charges on', () => {
+  const page = 'https://www.laposte.fr/frais-douane/TEST00000001';
+
+  it('is the carrier\'s own while they are owed', () => {
+    expect(paymentPage({ ...listed, payment_url: page })).toEqual({ url: page, carrier: 'la-poste' });
+    expect(paymentPage({ ...listed, paid: true, payment_url: page })).toBeNull();
+    expect(paymentPage(listed)).toBeNull();
+    expect(paymentPage(undefined)).toBeNull();
+  });
+
+  it('is none anywhere else', () => {
+    for (const url of ['http://www.laposte.fr/pay', 'https://laposte.fr.example.com/pay', 'https://example.com/www.laposte.fr', 'https://www.laposte.fr:8443/pay',
+      'https://user:pass@www.laposte.fr/pay', 'https://www.laposte.fr@example.com/pay', 'javascript:alert(1)', 'www.laposte.fr/pay', '', 'constructor']) {
+      expect(paymentPage({ ...listed, payment_url: url }), url).toBeNull();
+    }
   });
 });

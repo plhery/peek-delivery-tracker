@@ -5,6 +5,7 @@ import { locatePlace } from 'universal-parcel-scraper/places';
 import type {
   ApiCarrierId,
   ApiEventPlace,
+  ApiDeliveryRequest,
   ApiImportCharges,
   ApiLikelyCarrier,
   ApiParcelAlerts,
@@ -19,6 +20,7 @@ import type {
   ApiTrackingEventRow,
 } from '../generated/apiContract';
 import { carrierRequirements } from '../lib/carriers';
+import { paymentPage } from '../lib/importCharges';
 import { storedPostcodeCountry } from '../lib/postcodeStored';
 import { laterAtOneInstant, tieOrder } from '../lib/stages';
 import { clientNetwork, clientSite, json } from './api';
@@ -388,10 +390,19 @@ const SHOWN_IN_GIFT = new Set([
   'likely_carrier', 'return_held', 'return_followed_until', 'unconfirmed_delivery_until',
 ]);
 
+/** What the carrier waits for, without its page for whoever isn't the parcel's owner: nothing for a viewer to answer. */
+function shownRequest(request: JsonObject, owner: boolean): ApiDeliveryRequest {
+  const { kind, scan, who, carrier, url, until } = request as unknown as ApiDeliveryRequest;
+  return { kind, scan, who, ...carrier ? { carrier } : {}, ...owner && url ? { url } : {}, ...until ? { until } : {} };
+}
+
 const IMPORT_CHARGE_AMOUNTS = ['customs', 'carrier_fee', 'carrier_fee_online'] as const;
 
-/** Import charges with the members a link shows; none without a currency or anything they say. */
-function shownImportCharges(value: unknown): ApiImportCharges | undefined {
+/**
+ * Import charges with the members a link shows; none without a currency or anything they say. The page to pay them names
+ * the parcel's number: only whoever is shown the number gets it.
+ */
+function shownImportCharges(value: unknown, numberShown: boolean): ApiImportCharges | undefined {
   if (!isRecord(value) || typeof value.currency !== 'string' || !/^[A-Z]{3}$/.test(value.currency)) return undefined;
   const charges: ApiImportCharges = { currency: value.currency };
   for (const key of IMPORT_CHARGE_AMOUNTS) {
@@ -400,6 +411,8 @@ function shownImportCharges(value: unknown): ApiImportCharges | undefined {
   }
   if (flag(value.paid)) charges.paid = value.paid;
   if (text(value.status_code) && value.status_code.length <= 60) charges.status_code = value.status_code;
+  const page = numberShown ? paymentPage(value) : null;
+  if (page) charges.payment_url = page.url;
   return Object.keys(charges).length > 1 ? charges : undefined;
 }
 
@@ -429,7 +442,7 @@ function publicCarrierData(
 ): ApiPublicPackage['carrier_data'] {
   // A member of the import charges a later scraper release adds stays on the server too.
   const stored: Record<string, unknown> = isRecord(value)
-    ? { ...value, import_charges: shownImportCharges(value.import_charges), likely_carrier: shownLikelyCarrier(value.routing),
+    ? { ...value, import_charges: shownImportCharges(value.import_charges, numberShown), likely_carrier: shownLikelyCarrier(value.routing),
       carrier_unanswered: shownCarrierUnanswered(value.routing) } : {};
   const shown = numberShown ? { ...SHOWN_CARRIER_DATA, ...SHOWN_WITH_NUMBER } : SHOWN_CARRIER_DATA;
   return Object.fromEntries(Object.entries(shown)
@@ -741,6 +754,8 @@ export function publicParcelResponse(
       ...(!wrapped && typeof row.delivery_round_over_at === 'string' ? { delivery_round_over_at: row.delivery_round_over_at } : {}),
       // Nor until when it waits.
       ...(!wrapped && typeof row.pickup_deadline === 'string' ? { pickup_deadline: row.pickup_deadline } : {}),
+      // Nor what its carrier waits for. Only the parcel's owner gets the page to answer on.
+      ...(!wrapped && isRecord(row.delivery_request) ? { delivery_request: shownRequest(row.delivery_request, owner) } : {}),
       // Nor that it is on its way back.
       ...(!wrapped && typeof row.return_scan === 'string' ? { return_scan: row.return_scan } : {}),
       // Which says "Sent back" where it does say it is returned.

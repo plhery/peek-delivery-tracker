@@ -6,9 +6,11 @@ import { useGuidePages } from '../../guides/GuidePagesContext';
 import { guideHref } from '../../guides/guideLookup';
 import type { Locale } from '../../lib/locale';
 import { numberToCheck, type Translate } from '../../lib/messages';
-import { trackAction } from '../../lib/analytics';
+import { trackAction, type DeliveryRequestReason } from '../../lib/analytics';
 import { useHouseNumberShown } from '../../lib/houseNumberAsk';
-import { importChargesLine } from '../../lib/importCharges';
+import { askingScan, deliveryRequestLine, openDeliveryRequest } from '../../lib/deliveryRequest';
+import { useDeliveryRequestShown, usePaymentPageShown } from '../../lib/deliveryRequestShown';
+import { importChargesLine, paymentPage } from '../../lib/importCharges';
 import { formatDimensions, formatWeight } from '../../lib/units';
 import { activeTrackingCarrierId, carrierInfo, formatTrackingNumber, tracksAutomatically, type CardCarrier } from '../../lib/carrierAnswers';
 import { carrierPages } from '../../lib/carrierPages';
@@ -21,8 +23,9 @@ import {
 import type { ParcelAttention } from '../../lib/parcelPriority';
 import { awaitedCarrier } from '../../lib/parcelStatus';
 import { returnShop } from '../../lib/shopReturn';
-import { awaitingHandover, currentEvent, heldReturn, returnInProgress, returnStart } from '../../lib/stages';
+import { awaitingHandover, currentEvent, heldReturn, isFinal, returnInProgress, returnStart } from '../../lib/stages';
 import { trackingLinkNote, trackingLinksByNumber, type CarrierPageLink } from '../../lib/trackingRows';
+import type { ApiDeliveryRequest } from '../../generated/apiContract';
 import type { CarrierId, ParcelWithEvents, Stage } from '../../types';
 import { maskedNumber, parcelLinkErrorKey, type ParcelLinkError, type ParcelLinkView } from '../links';
 import { Glyph } from './glyphs';
@@ -140,7 +143,7 @@ export interface Note {
   /** A card on paper for what the reader should know; a quiet one for what Peek is doing about it. */
   paper?: boolean;
   /** A page of the carrier's to go on to, opened in a new tab, and what a click counts as. */
-  link?: { label: string; href: string; action?: string; reason?: 'refusal' };
+  link?: { label: string; href: string; action?: string; reason?: 'refusal' | DeliveryRequestReason };
   /** Something the reader can do about it here, under the link. */
   action?: { label: string; run: () => void; busy?: boolean };
 }
@@ -179,6 +182,19 @@ export function quietNote(parcel: ParcelWithEvents, carrier: CardCarrier, t: Tra
     id: 'quiet', icon: <Icon name="hourglass" />, body: `${t(long ? 'link.quietLong' : 'link.quiet', { carrier: carrier.name })}${abroad}`,
     link: help ? { label: t('link.help', { carrier: help.name }), href: help.href } : undefined,
   };
+}
+
+/**
+ * How the reader gets the carrier the right address (`openDeliveryRequest`): the card's flag says that it has a wrong one.
+ * Only the parcel's owner (`owner`) gets a page to go on to: the carrier's own about it, else its help page for an
+ * address nobody is known to correct.
+ */
+export function requestNote(request: ApiDeliveryRequest, owner: boolean, t: Translate, locale: Locale): Note {
+  const asked = owner ? request.carrier : undefined;
+  const help = asked && request.who === 'contact' ? carrierPages(asked).helpUrl : undefined;
+  const href = asked && (request.url ?? (help && localizedCarrierUrl(asked, help, locale)));
+  return { id: 'request', icon: <Glyph name="warning" />, body: deliveryRequestLine(request, t, locale), paper: true,
+    ...asked && href ? { link: { label: t('link.help', { carrier: carrierInfo(asked, locale).name }), href, action: 'parcel-delivery-request-open', reason: request.who } } : {} };
 }
 
 export function NoteCard({ note }: { note: Note }) {
@@ -264,7 +280,10 @@ export function Notes({ view, stage, flag, trouble, carrier, outage, prompted, o
   // On a return, the words that started it say why.
   const returning = returnInProgress(parcel);
   const backTo = returnShop(parcel);
-  const quoted = returning ? returnStart(parcel) : stage === 'exception' || stage === 'failed_attempt' || scan?.recipientAction ? scan : null;
+  const request = openDeliveryRequest(parcel);
+  useDeliveryRequestShown(parcel.id, request);
+  if (request) notes.push(requestNote(request, view.link.role === 'owner', t, locale));
+  const quoted = returning ? returnStart(parcel) : request ? askingScan(parcel, request) ?? scan : stage === 'exception' || stage === 'failed_attempt' || scan?.recipientAction ? scan : null;
   if (quoted?.description.trim()) {
     notes.push({ id: 'says', icon: <Glyph name="info" />, title: t('link.carrierSays', { carrier: (returning && backTo) || carrier.name }), body: quoted.description.trim(), quoted: true, paper: true });
   }
@@ -282,13 +301,15 @@ export function Notes({ view, stage, flag, trouble, carrier, outage, prompted, o
  * whoever shared the parcel.
  */
 export function ShipmentFacts({ parcel, stage }: { parcel: ParcelWithEvents; stage: Stage | null }) {
-  const { t, languageTag, weightUnit } = useI18n();
+  const { t, locale, languageTag, weightUnit } = useI18n();
   const sender = parcel.senderName?.trim();
   // While the parcel waits, its pickup point has a card of its own.
   const pickup = stage === 'ready_for_pickup' ? undefined : parcel.pickupPoint?.trim();
   const weight = Number.isFinite(parcel.weightKg) && parcel.weightKg! > 0
     ? formatWeight(parcel.weightKg!, weightUnit, languageTag) : null;
   const charges = importChargesLine(parcel.importCharges, stage === 'delivered', t, languageTag);
+  const payment = charges && !isFinal(stage ?? 'pending') && parcel.trackingNumber ? paymentPage(parcel.importCharges) : null;
+  usePaymentPageShown(parcel.id, !!payment);
   if (!sender && !charges && !pickup && !weight && !parcel.dimensionsText) return null;
   return <div className="peekp-facts">
     {sender && <p>{t('parcel.sender', { sender })}</p>}
@@ -298,6 +319,8 @@ export function ShipmentFacts({ parcel, stage }: { parcel: ParcelWithEvents; sta
       {weight && <div><dt>{t('detail.weight')}</dt><dd>{weight}</dd></div>}
       {parcel.dimensionsText && <div><dt>{t('detail.dimensions')}</dt><dd>{formatDimensions(parcel.dimensionsText, weightUnit, languageTag)}</dd></div>}
     </dl>}
+    {payment && <p><a className="peekp-note__link" href={payment.url} target="_blank" rel="noopener noreferrer"
+      onClick={() => trackAction('parcel-import-charges-open')}><span>{t('detail.importChargesPay', { carrier: carrierInfo(payment.carrier, locale).name })}</span><Icon name="arrow" /></a></p>}
     {charges?.payableOnline && !parcel.trackingNumber && <p>{t('detail.importChargesAskNumber')}</p>}
   </div>;
 }

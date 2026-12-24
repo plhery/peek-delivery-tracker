@@ -29,6 +29,7 @@ import { PeekSessionProvider, type PeekSession } from './session';
 import { servingGuides } from '../test/guidePages';
 import { resetWrittenAheadShown } from '../lib/writtenAheadShown';
 import { resetPeekAiDoubtShown } from '../lib/peekAiDoubtShown';
+import { resetDeliveryRequestShown } from '../lib/deliveryRequestShown';
 
 // GZYL stands for a carrier that writes its route ahead and has no help page, YunExpress for one with none and Ciblex for
 // one with no page to type a number in, whatever the catalog gives them.
@@ -846,6 +847,46 @@ describe('ParcelPage stages and troubles', () => {
     expect(screen.queryByText('What DHL says')).toBeNull();
   });
 
+  it('says who can give the carrier the right address, under what the carrier says, and counts it once a day', async () => {
+    resetDeliveryRequestShown();
+    const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
+    onTestFinished(() => counted.mockRestore());
+    const counts = (name: string) => counted.mock.calls.filter(([action]) => action === name);
+    const wrong = scan('failed_attempt', 2, 'Wrong address');
+    const page = 'https://www.myhermes.de/service/fragen/empfangen/warum-kann-meine-sendung-nicht-zugestellt-werden.html';
+    const asked = { deliveryRequest: { kind: 'address', scan: wrong.id, who: 'recipient', carrier: 'hermes-de', url: page } } as const;
+    // A later scan in the same place leaves it waiting.
+    const events = [...journey, wrong, scan('in_transit', 1, 'Held at the depot')];
+    await shown(view(events, { carrier: 'hermes-de', ...asked }));
+    expect(within(card()).getByText('The address is wrong or incomplete')).toBeVisible();
+    const [line, says] = screen.getAllByRole('note');
+    expect(line).toHaveTextContent('You can correct it at Hermes Germany. Peek can’t pass an address on.');
+    expect(says!.querySelector('blockquote')).toHaveTextContent('Wrong address');
+    const link = within(line!).getByRole('link', { name: 'Get help from Hermes Germany' });
+    expect(link).toHaveAttribute('href', page);
+    // jsdom opens no page.
+    link.addEventListener('click', (event) => event.preventDefault());
+    await userEvent.click(link);
+    expect(counts('parcel-delivery-request-open')).toEqual([['parcel-delivery-request-open', undefined, undefined, 'recipient']]);
+    cleanup();
+
+    // A viewer is told as much, and has nowhere to go on to.
+    await shown(view(events, { carrier: 'hermes-de', deliveryRequest: { ...asked.deliveryRequest, url: undefined } }, false));
+    expect(screen.getAllByRole('note')[0]).toHaveTextContent('You can correct it at Hermes Germany.');
+    expect(within(screen.getAllByRole('note')[0]!).queryByRole('link')).toBeNull();
+    expect(counts('parcel-delivery-request-shown')).toEqual([['parcel-delivery-request-shown', undefined, undefined, 'recipient']]);
+    cleanup();
+
+    await shown(view(events, { carrier: 'austrian-post', deliveryRequest: { kind: 'address', scan: wrong.id, who: 'sender', carrier: 'austrian-post' } }));
+    expect(screen.getAllByRole('note')[0]).toHaveTextContent(/^Only the sender can correct it\. Tell the shop now\.$/);
+    cleanup();
+
+    // Where nobody is known to correct it, the help page of the carrier that delivers.
+    await shown(view(events, { carrier: 'yanwen', deliveryRequest: { kind: 'address', scan: wrong.id, who: 'contact', carrier: 'dhl' } }));
+    expect(screen.getAllByRole('note')[0]).toHaveTextContent('Contact DHL or the shop. Peek can’t pass an address on.');
+    expect(within(screen.getAllByRole('note')[0]!).getByRole('link', { name: 'Get help from DHL' })).toHaveAttribute('href', pages.carrierPages('dhl').helpUrl);
+  });
+
   it('shows where a parcel waits for pickup, with a way to get there', async () => {
     await shown(view([...journey, scan('ready_for_pickup', 2)], { pickupPoint: 'Example Kiosk\nExample Street 1, 9999 Sampleville' }));
     expect(screen.getByRole('heading', { level: 1, name: 'Ready for pickup' })).toBeVisible();
@@ -1160,6 +1201,32 @@ describe('ParcelPage stages and troubles', () => {
     await shown(view(journey, { carrier: 'poste-italiane', importCharges: { ...importCharges, paid: true, status_code: 'PAGATO' } }, false));
     expect(screen.getByText('Import charges').nextElementSibling).toHaveTextContent('Paid (€34.41 on delivery, €31.50 online)');
     expect(screen.queryByText(ask)).toBeNull();
+  });
+
+  it('links La Poste\'s page to pay the import charges while they are owed, wherever the number shows', async () => {
+    resetDeliveryRequestShown();
+    const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
+    onTestFinished(() => counted.mockRestore());
+    const shownCount = () => counted.mock.calls.filter(([action]) => action === 'parcel-import-charges-shown').length;
+    const importCharges = { currency: 'EUR', customs: 12, payment_url: 'https://www.laposte.fr/frais-douane/TEST00000001' };
+    const pay = () => screen.queryByRole('link', { name: 'Pay online at La Poste / Colissimo' });
+    await shown(view(journey, { carrier: 'la-poste', importCharges }));
+    expect(pay()).toHaveAttribute('href', importCharges.payment_url);
+    expect(shownCount()).toBe(1);
+    cleanup();
+
+    for (const [events, charges, owner] of [
+      [journey, { ...importCharges, paid: true }, true],
+      [journey, { ...importCharges, payment_url: 'https://example.com/pay' }, true],
+      [[...journey, scan('delivered', 1)], importCharges, true],
+      [journey, importCharges, false],
+    ] as const) {
+      await shown(view([...events], { carrier: 'la-poste', importCharges: charges }, owner));
+      expect(screen.getByText('Import charges')).toBeVisible();
+      expect(pay()).toBeNull();
+      cleanup();
+    }
+    expect(shownCount()).toBe(1);
   });
 
   it('draws the route across the card once a scan has a place, behind a button that opens the map', async () => {

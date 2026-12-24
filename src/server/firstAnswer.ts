@@ -4,13 +4,14 @@ import { isRecord, type JsonObject } from './types';
 /**
  * Whether the carrier's first answer with scans for a parcel to verify (toVerify.ts) is the parcel its email named, or
  * another shipment under the same code. It contradicts the email when its newest scan is more than 30 days older than
- * the email, it was delivered before the email came, or, where both say, it goes to another country or postcode or
- * comes from another shop. Each test that cannot tell, as when the carrier gives no sender or masks the address, says
- * nothing: only what the answer shows can contradict the email.
+ * the email, it was delivered before the email came, or, where both say, it goes to another country or postcode. Each
+ * test that cannot tell, as when the email's own time is unknown or the carrier masks the address, says nothing: only
+ * what the answer shows can contradict the email. Another sender's name does not: a marketplace's parcel comes from its
+ * seller, and a shop's from the warehouse that packs for it. It confirms the parcel, and says so (`otherSender`).
  */
 export type FirstAnswer =
-  | { verdict: 'confirmed' }
-  | { verdict: 'contradicted'; reason: 'old_scans' | 'delivered_before' | 'destination_country' | 'destination_postcode' | 'shop' };
+  | { verdict: 'confirmed'; otherSender?: true }
+  | { verdict: 'contradicted'; reason: 'old_scans' | 'delivered_before' | 'destination_country' | 'destination_postcode' };
 
 const DAY_MS = 86_400_000;
 /** A shipping email follows its parcel's scans within days: an answer whose newest scan is older is another shipment's. */
@@ -101,9 +102,7 @@ export function firstAnswer(parcel: JsonObject, result: CarrierResult, events: r
     && holdsPostcode(result.receiver_address, context.postcode) === false) {
     return { verdict: 'contradicted', reason: 'destination_postcode' };
   }
-  if (typeof context.shop === 'string' && typeof result.sender_name === 'string'
-    && sameShop(result.sender_name, context.shop) === false) {
-    return { verdict: 'contradicted', reason: 'shop' };
-  }
-  return { verdict: 'confirmed' };
+  const otherSender = typeof context.shop === 'string' && typeof result.sender_name === 'string'
+    && sameShop(result.sender_name, context.shop) === false;
+  return { verdict: 'confirmed', ...otherSender ? { otherSender } : {} };
 }

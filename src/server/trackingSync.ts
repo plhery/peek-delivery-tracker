@@ -4711,6 +4711,9 @@ export class TrackingSyncService {
         await audit.finish({ outcome: 'superseded' });
         return 'superseded';
       }
+      if (verified?.verdict === 'confirmed' && verified.otherSender) {
+        logOperationalEvent('email_doubtful_parcel_other_sender', { package_id: String(parcel.id), carrier: sourceCarrierId });
+      }
       if (verified) values.verify_until = null;
       // The log line names the stage the parcel keeps, and why it is not the selected one: the answer
       // was set aside (an older or unproven summary, a delivery it does not dispute), or it reads as

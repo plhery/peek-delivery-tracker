@@ -16,8 +16,8 @@ export const VERIFY_DAYS = 7;
 
 /** What an email that adds a parcel from a doubtful code says of it, which the carrier's first answer is checked against. */
 export interface ToVerify {
-  /** When the email came, as an ISO 8601 date and time. */
-  emailAt: string;
+  /** When the email was written, as an ISO 8601 date and time; null when that is unknown, as of one forwarded by hand. */
+  emailAt: string | null;
   /** The delivery postcode it gives (deliveryPostcode.ts), when it gives one. */
   postcode?: DeliveryPostcode | null;
   /** The shop that sends the parcel, as the email names it, when it names one. */
@@ -27,11 +27,11 @@ export interface ToVerify {
 /** The longest shop name the mark keeps. */
 const MOST_SHOP_LENGTH = 120;
 
-/** What the mark keeps (`packages.verify_context`): email_at, and the postcode, its country and the shop when given. */
+/** What the mark keeps (`packages.verify_context`): email_at, the postcode, its country and the shop, each when given. */
 export function verifyContext({ emailAt, postcode, shop }: ToVerify): JsonObject {
   const name = shop?.trim().slice(0, MOST_SHOP_LENGTH);
   return {
-    email_at: new Date(emailAt).toISOString(),
+    ...emailAt ? { email_at: new Date(emailAt).toISOString() } : {},
     ...postcode?.postcode ? { postcode: postcode.postcode } : {},
     ...postcode?.postcode && postcode.country ? { country: postcode.country } : {},
     ...name ? { shop: name } : {},

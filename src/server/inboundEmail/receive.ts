@@ -317,9 +317,18 @@ function shortCodeOf(mail: InboundMail, reading: MailReading, additions: readonl
 }
 
 /**
+ * When the email was written, as a parcel's scans are checked against it: its own date, or when it came if that is
+ * earlier or it has none. Null for one forwarded by hand, days or weeks after its parcel may have been delivered.
+ */
+function emailTime(mail: InboundMail, receivedAt: string): string | null {
+  if (mail.forwardedByHand) return null;
+  return mail.sentAt && Date.parse(mail.sentAt) < Date.parse(receivedAt) ? mail.sentAt : receivedAt;
+}
+
+/**
  * Adds the code the doubt ladder takes (`ShortCodeVerdict.add`) as any of the email's numbers, under the carrier that
  * anchors it, if one does. One in doubt (`verify`) is marked to verify against what the email says (toVerify.ts): when
- * it came (`emailAt`), its delivery postcode and its shop.
+ * it was written (`emailAt`), its delivery postcode and its shop.
  */
 function addShortCode(
   service: SupabaseServiceClient,
@@ -328,7 +337,7 @@ function addShortCode(
   reading: MailReading,
   name: string,
   verdict: ShortCodeVerdict & { add: NonNullable<ShortCodeVerdict['add']> },
-  emailAt: string,
+  emailAt: string | null,
 ): Promise<ParcelAddition[]> {
   const postcode = emailPostcode(mail, reading);
   return addNumbersToAccount(service, userId, [shortCodeNumber(verdict.add)], name, {
@@ -340,7 +349,7 @@ function addShortCode(
 /**
  * Adds an email's parcels once it is counted, with the code its doubt ladder takes, names those followed without a
  * name, puts what it says on its one parcel's page and announces those it added: what an email that comes does, and
- * one the maintainer reads again (reread.ts), which says when it came (`emailAt`). `result` is the email's outcome
+ * one the maintainer reads again (reread.ts), which says when it came (`receivedAt`). `result` is the email's outcome
  * (mailResult); `shortCode` what the doubt ladder says of its doubtful code.
  */
 export async function addFromMail(
@@ -348,7 +357,7 @@ export async function addFromMail(
   userId: string,
   mail: InboundMail,
   reading: MailReading,
-  emailAt = new Date().toISOString(),
+  receivedAt = new Date().toISOString(),
 ): Promise<{
   additions: ParcelAddition[];
   named: number;
@@ -382,7 +391,7 @@ export async function addFromMail(
   });
   if (nextLinks) recordInboundEmailNextLink(nextLinkOutcome(nextLinks, additions));
   const shortCode = shortCodeOf(mail, reading, additions, waiting);
-  if (shortCode?.add) additions.push(...await addShortCode(service, userId, mail, reading, name, { ...shortCode, add: shortCode.add }, emailAt));
+  if (shortCode?.add) additions.push(...await addShortCode(service, userId, mail, reading, name, { ...shortCode, add: shortCode.add }, emailTime(mail, receivedAt)));
   const named = await nameFollowedParcels(service, userId, additions, name);
   if (reading.labelSaid && name === label && (named || additions.some(({ outcome }) => outcome === 'added'))) used.add('shop');
   // A shop's email, read whole: a carrier's counts parcels, not items.

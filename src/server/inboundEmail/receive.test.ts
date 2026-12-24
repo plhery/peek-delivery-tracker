@@ -5,7 +5,8 @@ import { readInboundMail } from './mail';
 import { addFromMail, mailReading } from './receive';
 
 const GOLDEN_DIRECTORY = new URL('../fixtures/golden-emails/', import.meta.url);
-const golden = (file: string) => readInboundMail(new Uint8Array(readFileSync(new URL(file, GOLDEN_DIRECTORY))), (address) => address.endsWith('@in.example.com'));
+const inbox = (address: string) => address.endsWith('@in.example.com');
+const golden = (file: string) => readInboundMail(new Uint8Array(readFileSync(new URL(file, GOLDEN_DIRECTORY))), inbox);
 
 function database(followed = new Map<string, string>()) {
   const service = new SupabaseServiceClient('https://database.example', 'service-key');
@@ -68,6 +69,29 @@ describe('an email whose one code the doubt ladder takes', () => {
     expect(create).toHaveBeenCalledExactlyOnceWith('user', 'K7Q2MZ4P', 'Example Outdoor', 'unknown', null, null);
     expect(mark).toHaveBeenCalledExactlyOnceWith('user', 'new-K7Q2MZ4P', '2026-12-08T09:00:00.000Z',
       { email_at: '2026-12-01T08:30:00.000Z', shop: 'Example Outdoor' });
+  });
+
+  it('checks its scans against the email\'s own date, and against none when a reader forwarded it by hand', async () => {
+    const body = 'Your order is on the way\r\n\r\nTracking number: K7Q2MZ4P\r\n';
+    const emailAt = async (headers: string[], text = body) => {
+      const mail = await readInboundMail(new TextEncoder().encode(`${headers.join('\r\n')}\r\nTo: add+k4m2q7x9r3t5w8y2@in.example.com\r\n\r\n${text}`), inbox);
+      const { service, mark } = database();
+      await addFromMail(service, 'user', mail, mailReading(mail), '2026-12-01T08:30:00Z');
+      expect(mark).toHaveBeenCalledOnce();
+      return mark.mock.calls[0]![3].email_at;
+    };
+    const shop = ['From: Example Outdoor <store@example-outdoor.test>', 'Subject: Your order #1042 is on the way'];
+    expect(await emailAt(shop)).toBe('2026-12-01T08:30:00.000Z');
+    expect(await emailAt([...shop, 'Date: Tue, 01 Dec 2026 09:29:40 +0100'])).toBe('2026-12-01T08:29:40.000Z');
+    // A mail app that redirects an old email keeps the shop's own headers.
+    expect(await emailAt([...shop, 'Date: Thu, 26 Nov 2026 08:00:00 +0100'])).toBe('2026-11-26T07:00:00.000Z');
+    // A sender's clock that runs ahead, or a date that is none.
+    expect(await emailAt([...shop, 'Date: Wed, 02 Dec 2026 08:00:00 +0100'])).toBe('2026-12-01T08:30:00.000Z');
+    expect(await emailAt([...shop, 'Date: yesterday'])).toBe('2026-12-01T08:30:00.000Z');
+    const reader = ['From: Alex Example <alex@example.com>', 'Date: Tue, 01 Dec 2026 09:29:40 +0100'];
+    const forward = `---------- Forwarded message ---------\r\nFrom: Example Outdoor <store@example-outdoor.test>\r\nDate: Thu, 26 Nov 2026\r\nSubject: Your order #1042 is on the way\r\n\r\n${body}`;
+    expect(await emailAt([...reader, 'Subject: Fwd: Your order #1042 is on the way'], forward)).toBeUndefined();
+    expect(await emailAt([...reader, 'Subject: Your order #1042 is on the way', 'X-Mailer: iPhone Mail (22A100)'])).toBeUndefined();
   });
 
   it('adds no code whose parcel the reader deleted for good', async () => {

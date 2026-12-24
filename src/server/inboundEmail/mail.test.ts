@@ -103,6 +103,21 @@ describe('reading a forwarded shipping email', () => {
   ])('labels a message forwarded by hand in %s with the shop that wrote it', async (_, subject, block) => {
     const mail = await readInboundMail(mime({ From: 'Alex <alex@example.com>', Subject: subject }, `See below\n\n${block}\n\nTracking: ${UPS}`));
     expect(mail.sender).toBe('Example Shop');
+    expect(mail).toMatchObject({ forwardedByHand: true, sentAt: null });
+  });
+
+  it('keeps when an email was sent, unless it was forwarded by hand', async () => {
+    const dated = async (headers: Record<string, string>, body = UPS) => {
+      const { sentAt, forwardedByHand } = await readInboundMail(mime({ From: 'Example Shop <orders@example-shop.com>', Subject: 'Shipped', ...headers }, body));
+      return [sentAt, forwardedByHand];
+    };
+    expect(await dated({ Date: 'Tue, 01 Dec 2026 09:29:40 +0100' })).toEqual(['2026-12-01T08:29:40.000Z', false]);
+    expect(await dated({})).toEqual([null, false]);
+    expect(await dated({ Date: 'soon' })).toEqual([null, false]);
+    expect(await dated({ Date: 'Tue, 01 Dec 2026 09:29:40 +0100', Subject: 'Fwd: Shipped' })).toEqual([null, true]);
+    // A forward under the email's own subject, opened by a line with its date and sender.
+    expect(await dated({ From: 'alex@example.com', Date: 'Tue, 01 Dec 2026 09:29:40 +0100' }, `22.11.2026 17:43:04 Example Shop <orders@example-shop.com>:\n\n${UPS}`))
+      .toEqual([null, true]);
   });
 
   it.each([

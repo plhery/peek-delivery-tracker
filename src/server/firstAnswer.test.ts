@@ -67,13 +67,16 @@ describe('the first answer for a parcel an email added from a doubtful code', ()
     expect(to('75***')).toEqual({ verdict: 'confirmed' });
   });
 
-  it('finds another shipment from another shop, only when the carrier names its sender', () => {
+  it('confirms a parcel another sender sends, as a marketplace\'s seller or a warehouse, and says so', () => {
     const scans = [scan('2026-12-02T09:00:00Z')];
     const from = (sender_name?: string | null) => firstAnswer(marked({ shop: 'Example Shop' }), answer({ sender_name }), scans);
-    expect(from('Other Retail GmbH')).toEqual({ verdict: 'contradicted', reason: 'shop' });
+    expect(from('Other Retail GmbH')).toEqual({ verdict: 'confirmed', otherSender: true });
     expect(from('EXAMPLE SHOP B.V.')).toEqual({ verdict: 'confirmed' });
     expect(from(undefined)).toEqual({ verdict: 'confirmed' });
     expect(from(null)).toEqual({ verdict: 'confirmed' });
+    // The other tests hold whoever sends it.
+    expect(firstAnswer(marked({ shop: 'Example Shop' }), answer({ sender_name: 'Other Retail GmbH' }), [scan('2026-10-01T09:00:00Z')]))
+      .toEqual({ verdict: 'contradicted', reason: 'old_scans' });
   });
 });
 

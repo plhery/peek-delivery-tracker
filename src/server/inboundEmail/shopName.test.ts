@@ -103,6 +103,8 @@ describe('the shop a carrier\'s email names', () => {
     expect(shopNamedIn('Info', 'Versender\nMag. Alex-Kim Sample\nSamplestraße 1')).toBe('Alex-Kim Sample');
     expect(shopNamedIn('Info', 'Absender: Prof. Dr. Alex Sample')).toBe('Alex Sample');
     expect(shopNamedIn('Info', 'Absender: Dr. Example GmbH')).toBe('Example');
+    expect(shopNamedIn('Your package', 'Your shipment from St. Sample Store is on the way.')).toBe('St. Sample Store');
+    expect(shopNamedIn('Your package', 'Your shipment from J. K. Sample. Track it here.')).toBe('J. K. Sample');
     // A sole trader's owner after the shop is no part of its name.
     expect(shopNamedIn('Info', 'Versender\nExample Werkstatt Inh. Alex Sample\nSamplestraße 1')).toBe('Example Werkstatt');
     expect(shopNamedIn('Info', 'Absender: Example Inhaberin Alex Sample')).toBe('Example');
@@ -211,6 +213,15 @@ describe('the shop a carrier\'s email names', () => {
     expect(read('From *EXAMPLE TOYS SP. Z O.O. 230-1234B *')).toBe('Example Toys');
     expect(read('From ABC DC 4 - NORTH')).toBe('ABC');
     expect(read('Von EXAMPLE WERKSTATT GMBH', 'Voraussichtliche Zustellung')).toBe('Example Werkstatt');
+    // A period there ends a short word or a legal form, never the name's first word.
+    expect(read('From DR. SAMPLE SHOES')).toBe('Sample Shoes');
+    expect(read('From MRS. ALEX SAMPLE')).toBe('Alex Sample');
+    expect(read('From ST. SAMPLE STORE')).toBe('St. Sample Store');
+    expect(read('From J. SAMPLE')).toBe('J. Sample');
+    expect(read('From E.X.A. COSMETICS')).toBe('E.X.A. Cosmetics');
+    expect(read('From EXAMPLE BROS. SHOES')).toBe('Example Bros. Shoes');
+    expect(read('From EXAMPLE TOYS CO. LTD.')).toBe('Example Toys');
+    expect(read('From EXAMPLE TOYS INC. 1234')).toBe('Example Toys');
     // A sentence, a place, a route, the carrier itself and a banner name nobody.
     for (const line of ['From Monday', 'From Example Outfitters to your door', 'From EXAMPLETON, US', 'From UPS', 'FROM NOW ON', 'From 09:00', 'From $9.99'])
       expect(read(line)).toBe('');

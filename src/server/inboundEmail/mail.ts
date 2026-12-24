@@ -22,6 +22,13 @@ export interface InboundMail {
    * forwarded by hand. Empty when the forwarded part names nobody's address.
    */
   origin: string;
+  /**
+   * When it was sent, as its Date header says, in ISO 8601. Null when it has none, and for a message forwarded by hand,
+   * whose date is the forward's: the shop wrote it some time before.
+   */
+  sentAt: string | null;
+  /** Whether it was forwarded by hand: it holds another sender's message, or its subject or the reader's mail app says so. */
+  forwardedByHand: boolean;
   /** The subject, as far as it is read. */
   subject: string;
   /** The subject, the body as text, and the links of its HTML, one per line. */
@@ -531,10 +538,14 @@ export async function readInboundMail(raw: Uint8Array, inbox: (address: string) 
   const from = mailbox(email.from)?.address.trim().toLowerCase() ?? '';
   const byReader = Boolean(from) && sender.address === from
     && ((recipients(email).some(inbox) && (writtenInMailApp(email) || FORWARDED_SUBJECT.test(subject))) || forwardingMailboxes(email).includes(from));
+  const forwardedByHand = byReader || sender.address !== from || FORWARDED_SUBJECT.test(subject);
+  const sentAt = Date.parse(email.date ?? '');
   return {
     sender: sender.name,
     from,
     origin: sender.address,
+    sentAt: Number.isFinite(sentAt) && !forwardedByHand ? new Date(sentAt).toISOString() : null,
+    forwardedByHand,
     subject,
     text,
     parcelDelivery: parcelDeliveryData(html.slice(0, MOST_HTML_LENGTH)),

@@ -736,9 +736,11 @@ Key server modules:
     carrier would be asked first (row 4). Any other is refused (row 5).
   - A parcel the ladder adds, unless the carrier's own link carries the code in its shape, is marked to verify
     for a week (`AddingOptions.verify`, `src/server/toVerify.ts`): `packages.verify_until`, with the email's time, delivery postcode and shop in
-    `verify_context`. The carrier's first answer with scans confirms it, and the write that stores them clears the mark,
-    or shows another shipment (`src/server/firstAnswer.ts`): a newest scan more than 30 days before the email, a delivery
-    a day or more before it, or, where both name one, another country, postcode or shop. That parcel is deleted, with
+    `verify_context`. An email forwarded by hand gives no time: its date is the forward's. The carrier's first answer
+    with scans confirms it, and the write that stores them clears the mark, or shows another shipment
+    (`src/server/firstAnswer.ts`): a newest scan more than 30 days before the email, a delivery a day or more before it,
+    or, where both name one, another country or postcode. Another sender than the email's shop, as a marketplace's
+    seller or a warehouse, confirms it all the same, and is logged. A parcel shown to be another shipment is deleted, with
     nothing stored or announced, and the check ends as superseded (`delete_contradicted_parcel`). For 90 days no email
     adds that code in doubt again to the account (`account_contradicted_numbers`): an email that did nothing else is
     logged `none`. One that gives the code for certain adds it, and so does its reader by hand. A rename, a note, a

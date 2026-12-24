@@ -131,8 +131,13 @@ const A_PARCEL_WORD = new RegExp(`^(?:${PARCEL_WORDS})$`, 'iu');
 /** How many places of a text are tried for one wording: the first that names somebody is taken. */
 const MOST_TRIES = 12;
 
-/** Where a name ends on its line: at punctuation, a dash set apart, or a sentence's end. */
-const NAME_END = /[(:,;!?|•·<>]|\s[-–—]\s|\.(?=\s|$)/;
+/**
+ * Where a name ends on its line: at punctuation, a dash set apart, or a sentence's end, which is not the period of
+ * "St." or of initials that open the name ("St. Example Store", "J. Sample").
+ */
+const NAME_END = /[(:,;!?|•·<>]|\s[-–—]\s|(?<!^(?:(?:St|Ste|\p{Lu})\.\s+)*(?:St|Ste|\p{Lu}))\.(?=\s|$)/u;
+/** Where a name ends on a line of its own (FROM_LINE), whose periods end short words alone: "EXAMPLE BROS. SHOES". */
+const NAME_END_ON_ITS_LINE = /[(:,;!?|•·<>]|\s[-–—]\s/;
 /** Small words a name holds between its capitalised ones: "Galeries de Paris", "Marks and Spencer". */
 const CONNECTORS = new Set(['de', 'la', 'le', 'du', 'des', 'von', 'der', 'und', 'and', 'et', 'y', 'e', 'di', 'del', 'the', 'of', '&', '+']);
 /**
@@ -163,11 +168,12 @@ const capital = (word: string) => /^[\p{Lu}\p{N}]/u.test(word);
 /** A name starts with a capital letter: a number there is an hour, a count or a price. */
 const startsName = (word: string) => /^\p{Lu}/u.test(word) && !NOT_A_NAME.test(word) && !A_PARCEL_WORD.test(word);
 
+const TITLES = ['Dipl\\.-Ing', 'DI', 'MMag', 'Mag', 'Dr', 'Prof', 'Ing', 'Hr', 'Fr', 'Mr', 'Mrs', 'Ms', 'Mme', 'Mlle', 'M', 'Dott', 'Sig', 'Sr', 'Sra'];
 /**
- * A title written short before a person's name, which a seller's label may hold ("Versender: Dr. Alex Sample"): its
- * period ends no name, and the parcel is called after the name.
+ * A title written short before a person's name, which a seller's label may hold ("Versender: Dr. Alex Sample"), in
+ * capitals too ("From DR. ALEX SAMPLE"): its period ends no name, and the parcel is called after the name.
  */
-const LEADING_TITLES = /^(?:(?:Dipl\.-Ing|DI|MMag|Mag|Dr|Prof|Ing|Hr|Fr|Mr|Mrs|Ms|Mme|Mlle|M|Dott|Sig|Sr|Sra)\.\s+)+(?=\p{Lu})/u;
+const LEADING_TITLES = new RegExp(`^(?:(?:${TITLES.flatMap((title) => [title, title.toUpperCase()]).join('|')})\\.\\s+)+(?=\\p{Lu})`, 'u');
 
 /** The Polish legal form and what follows it, whose periods would end the name in its middle: "Example Sp. z o.o.". */
 const POLISH_FORM = /\s+sp\.?\s*z\s*o\.?\s*o(?![\p{L}]).*$/iu;
@@ -211,15 +217,15 @@ function nameAfterCode(start: string): string {
 /**
  * The name at the start of what follows "from": its capitalised words, and the small words between them, a name that
  * ends in "!" (nameWithBang), or the web address that stands for the shop ("Your shipment from www.example-shop.com is
- * on the way").
+ * on the way"). `end` is where such a name ends there.
  */
-function nameAtStart(rest: string): string {
+function nameAtStart(rest: string, end = NAME_END): string {
   const start = rest.trim().replace(LEADING_TITLES, '').replace(POLISH_FORM, '');
   const bang = nameWithBang(start);
   if (bang) return bang;
   const coded = nameAfterCode(start);
   if (coded) return coded;
-  const all = start.split(NAME_END, 1)[0]!.trim().split(/\s+/).filter(Boolean);
+  const all = start.split(end, 1)[0]!.trim().split(/\s+/).filter(Boolean);
   const site = WEB_ADDRESS.exec(all[0] ?? '')?.[1];
   if (site) return site;
   const capitalised = all.length > 0 && startsName(all[0]!);
@@ -287,7 +293,9 @@ function saidAloud(name: string): string {
   return name.split(' ').map((word, index) => {
     const lower = word.toLowerCase();
     if (index > 0 && CONNECTORS.has(lower)) return lower;
-    // A short word in capitals that is no connector is most likely initials: "ABC Store".
+    // A short word that ends with a period is cut short, "ST. EXAMPLE STORE"; without one, in capitals and no connector,
+    // it is most likely initials: "ABC Store".
+    if (/^\p{L}{2,}\.$/u.test(word)) return word[0]! + lower.slice(1);
     if (word.length <= 3 && !CONNECTORS.has(lower)) return word;
     if (WEB_ADDRESS.test(word)) return lower[0]!.toUpperCase() + lower.slice(1);
     return word.replace(/\p{L}+/gu, (part) => part[0]! + part.slice(1).toLowerCase());
@@ -344,13 +352,15 @@ function namedInAddress(text: string): string {
   return '';
 }
 
-/** The shipper alone on its line after "From" (FROM_LINE). */
+/** The shipper alone on its line after "From" (FROM_LINE), up to a legal form written with its period ("EXAMPLE INC. 1234"). */
 function namedOnItsLine(text: string): string {
   const lines = text.split('\n').map((line) => line.replace(EMPHASIS, '$1').trim()).filter(Boolean);
   for (const [index, line] of lines.entries()) {
     const rest = FROM_LINE.exec(line)?.[1];
     if (!rest || rest !== rest.toUpperCase() || TO_LINE.test(lines[index + 1] ?? '')) continue;
-    const name = nameAtStart(rest);
+    const words = rest.split(/\s+/);
+    const form = words.findIndex((word, at) => at > 0 && word.endsWith('.') && LEGAL_FORMS.has(word.replace(/\./g, '').toLowerCase()));
+    const name = nameAtStart((form > 0 ? words.slice(0, form) : words).join(' '), NAME_END_ON_ITS_LINE);
     if (/\p{L}{2}/u.test(name)) return tidy(withoutWarehouse(name));
   }
   return '';

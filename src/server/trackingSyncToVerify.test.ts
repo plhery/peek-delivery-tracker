@@ -3,6 +3,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { CarrierResult } from 'universal-parcel-scraper';
 import * as metrics from './metrics';
+import * as observability from './observability';
 import type { SupabaseServiceClient } from './supabase';
 import { TrackingSyncService } from './trackingSync';
 import type { JsonObject } from './types';
@@ -78,6 +79,15 @@ describe('the first answer of a parcel to verify', () => {
     expect(written[0]![1]).toMatchObject({ verify_until: null, current_stage: 'in_transit' });
     expect(summary).toMatchObject({ updated: 1 });
     expect(counted).toHaveBeenCalledExactlyOnceWith('confirmed');
+  });
+
+  it('stores the scans of a parcel another sender sends, and logs that it is not the email\'s shop', async () => {
+    const logged = vi.spyOn(observability, 'logOperationalEvent');
+    const { client, written } = await check({ ...marked, verify_context: { ...marked.verify_context, shop: 'Example Market' } },
+      { ...answer('2026-12-02T08:00:00+01:00'), sender_name: 'Sample Ceramics' });
+    expect(client.deleteContradictedParcel).not.toHaveBeenCalled();
+    expect(written[0]![1]).toMatchObject({ verify_until: null, current_stage: 'in_transit' });
+    expect(logged).toHaveBeenCalledWith('email_doubtful_parcel_other_sender', { package_id: 'from-email', carrier: 'poste-italiane' });
   });
 
   it('checks a parcel filed under no carrier against the provider that finds it', async () => {

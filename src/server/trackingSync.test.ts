@@ -8884,6 +8884,47 @@ describe('TrackingSyncService', () => {
     expect(await sync()).toEqual({ stage: 'in_transit', anomalies: [] });
   });
 
+  it.each([
+    // The scraper reads the partner's order after the origin's leg as in transit, and alone as the label it is.
+    ['its late label alone, the leg before it missing', 'in_transit', 'unchanged', ['scans_withdrawn'], []],
+    ['a label it wrote before any movement', 'registered', 'error', ['progress_disappeared', 'scans_withdrawn'], ['progress_disappeared']],
+  ])('while the origin does not answer, a delivery partner listing %s', async (_case, stored, outcome, first, next) => {
+    const client = { ...fakeClient(), acquireTrackingProvider: vi.fn(), finishTrackingProvider: vi.fn() };
+    let now = new Date('2026-01-12T10:30:00Z');
+    const moved = { time: '2026-01-11T10:00:00Z', description: 'In transport', stage: 'in_transit' };
+    const order = { time: stored === 'in_transit' ? '2026-01-12T08:00:00Z' : '2026-01-10T08:00:00Z', description: 'Order submitted', stage: 'registered' };
+    const landed = { time: '2026-01-12T09:00:00Z', description: 'Arrived', stage: 'in_transit' };
+    const origin: CarrierResult = { status: 'in_transit', destination_country: 'FI', delivery_carrier: 'posti', last_update: moved.time, events: [moved] };
+    let delivery: CarrierResult = { status: 'in_transit', current_stage: 'in_transit', last_status_text: landed.description, last_update: landed.time,
+      events: [landed, { ...order, stage: stored }, moved] };
+    let originAnswers = true;
+    const adapter = { fetchUniversal: vi.fn(), fetch: vi.fn(async (carrier: string) => {
+      if (carrier === 'posti') return delivery;
+      if (!originAnswers) throw new Error('unreachable');
+      return origin;
+    }) };
+    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => now);
+    const row = (carrier: string, scan: { time: string; description: string; stage: string }) => ({ stage: scan.stage,
+      description: scan.description, occurred_at: scan.time, provider_event_id: providerEventId(carrier, scan.time, '', scan.description) });
+    let parcel: JsonObject = { id: 'partner-late-label', carrier: 'la-poste', tracking_number: 'CW123456785FR', current_stage: 'in_transit',
+      last_status_text: moved.description, [STORED_EVENT_IDENTITIES]: [row('la-poste', moved)] };
+    const sync = async () => {
+      await service.syncPackage(parcel);
+      parcel = { ...parcel, ...client.updatePackage.mock.calls.at(-1)![1] };
+      return client.completeSyncAttempt.mock.calls.at(-1)![1] as JsonObject;
+    };
+    expect(await sync()).toMatchObject({ source_carrier: 'posti', anomaly_codes: [] });
+
+    originAnswers = false;
+    delivery = { status: 'pending', current_stage: 'registered', last_status_text: order.description, last_update: order.time, events: [order] };
+    parcel = { ...parcel, [STORED_EVENT_IDENTITIES]: [row('la-poste', moved), row('posti', { ...order, stage: stored }), row('posti', landed)] };
+    now = new Date('2026-01-12T14:30:00Z');
+    expect(await sync()).toMatchObject({ source_carrier: 'posti', outcome, anomaly_codes: first });
+    expect(parcel).toMatchObject({ current_stage: 'in_transit', last_status_text: landed.description, sync_status: outcome === 'error' ? 'error' : 'ok' });
+    now = new Date('2026-01-12T18:30:00Z');
+    expect(await sync()).toMatchObject({ outcome, anomaly_codes: next });
+  });
+
   it('does not let a Swiss issuer suffix bypass an explicitly selected Posti adapter', async () => {
     const client = fakeClient();
     const adapter = { fetch: vi.fn().mockResolvedValue({ status: 'delivered' }) };
@@ -10725,6 +10766,61 @@ describe('TrackingSyncService', () => {
       const checked = await check(answer({ stage: 'registered', description: 'Label printed again', time: '2026-10-21T08:00:00Z' }, ...reread));
       expect(checked.attempt).toMatchObject({ outcome: 'error', anomaly_codes: ['progress_disappeared'], error_type: 'ProgressDisappeared' });
       expect(checked.parcel).toMatchObject({ current_stage: 'in_transit', sync_status: 'error' });
+    });
+
+    // An answer that joins the leg before the carrier's own, whose label the scraper then reads in transit, as it comes
+    // after scans that moved the parcel (iMile's order after Cainiao's leg). Asked without that leg, the label is one.
+    const left = { stage: 'in_transit', description: 'Example leg 1', time: '2026-10-19T10:00:00Z' };
+    const order = { stage: 'in_transit', description: 'Order submitted', time: '2026-10-19T22:00:00Z' };
+    const landed = { stage: 'in_transit', description: 'Example leg 2', time: '2026-10-20T07:00:00Z' };
+    const alone = { ...order, stage: 'registered' };
+
+    it.each([
+      ['alone', [alone]],
+      ['with an older label the rows lack', [alone, { ...label, time: '2026-10-19T08:00:00Z' }]],
+    ])('keeps the stored progress when the leg before its late label is missing, the label %s', async (_case, events) => {
+      const { store, check } = await tracked({}, answer(landed, order, left));
+      const rows = structuredClone([...store.rows.values()]);
+      const checked = await check(answer(...events));
+      expect(checked.counts).toMatchObject({ unchanged: 1, errors: 0 });
+      expect(checked.attempt).toMatchObject({ outcome: 'unchanged', anomaly_codes: ['scans_withdrawn'], error_type: null });
+      expect(checked.parcel).toMatchObject({ current_stage: 'in_transit', last_status_text: landed.description, sync_status: 'ok', sync_error: null });
+      expect(checked.refresh).toMatchObject({ healthy: true });
+      expect([...store.rows.values()]).toEqual(rows);
+      expect((await check(answer(...events))).attempt).toMatchObject({ outcome: 'unchanged', anomaly_codes: [], error_type: null });
+      const whole = await check(answer({ ...departed, time: '2026-10-21T10:00:00Z' }, landed, order, left));
+      expect(whole.attempt).toMatchObject({ outcome: 'updated', anomaly_codes: [] });
+    });
+
+    it('takes no such label for scans read again when only other rows show the leg before it', async () => {
+      const { store, check } = await tracked({}, answer(order, left));
+      for (const [id, row] of [...store.rows]) {
+        if (row.description !== left.description) continue;
+        store.rows.delete(id);
+        store.rows.set('aliexpress:left', { ...row, provider_event_id: 'aliexpress:left' });
+      }
+      const rows = structuredClone([...store.rows.values()]);
+      const checked = await check(answer(alone));
+      expect(checked.attempt).toMatchObject({ outcome: 'unchanged', anomaly_codes: [], error_type: null });
+      expect(checked.parcel).toMatchObject({ current_stage: 'in_transit', sync_status: 'ok', sync_error: null });
+      expect([...store.rows.values()]).toEqual(rows);
+    });
+
+    it.each([
+      ['a newer scan in an earlier stage beside its late label', [landed, order, left],
+        [{ stage: 'registered', description: 'Label printed again', time: '2026-10-21T08:00:00Z' }, alone]],
+      ['another scan of its own read as a label beside its late label', [landed, order, { ...left, stage: 'accepted' }],
+        [alone, { ...left, stage: 'registered' }]],
+      ['a scan before every movement read as a label', [landed, left], [{ ...left, stage: 'registered' }]],
+      ['a scan within a minute of the first movement read as a label', [landed, { ...order, time: '2026-10-19T10:00:40Z' }, left],
+        [{ ...alone, time: '2026-10-19T10:00:40Z' }]],
+    ])('still finds the progress gone after %s', async (_case, first, events) => {
+      const { store, check } = await tracked({}, answer(...first));
+      const rows = structuredClone([...store.rows.values()]);
+      const checked = await check(answer(...events));
+      expect(checked.attempt).toMatchObject({ outcome: 'error', anomaly_codes: ['progress_disappeared'], error_type: 'ProgressDisappeared' });
+      expect(checked.parcel).toMatchObject({ current_stage: 'in_transit', sync_status: 'error' });
+      expect([...store.rows.values()]).toEqual(rows);
     });
 
     // A carrier that only ever lists the label, and a universal provider's copies of an origin leg it never shows.

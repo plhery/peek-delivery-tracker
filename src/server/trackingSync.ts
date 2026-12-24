@@ -2367,6 +2367,9 @@ const EARLY_STAGES = ['pending', 'registered', 'accepted'];
 /** Stages a carrier reports once it moves the parcel, short of a final one. */
 const MOVING_STAGES = new Set(['in_transit', 'customs', 'out_for_delivery', 'failed_attempt', 'ready_for_pickup']);
 
+/** How long after the scan that first moved the parcel a label still reads as one: the scraper's own minute. */
+const LATE_LABEL_MS = 60_000;
+
 /** How far a stage takes a parcel: the early stages in order, then any moving one; -1 for a final or unknown one. */
 function stageRank(stage: string): number {
   return MOVING_STAGES.has(stage) ? EARLY_STAGES.length : EARLY_STAGES.indexOf(stage);
@@ -4151,10 +4154,21 @@ export class TrackingSyncService {
         const id = String(event.provider_event_id);
         return matches.reused.get(id) ?? matches.skipped.get(id) ?? (storedIds.has(id) ? id : undefined);
       };
+      // A stored label the answer reads as one only because it leaves out the scan that moved the parcel before it: the
+      // scraper reads a label dated after such a scan as in transit, the stage it is stored in, when one answer holds
+      // both (iMile's order without Cainiao's leg in front, PostNL's notices without Spring's own scans).
+      const movedAt = Math.min(...stored.filter((row) => (row.stage === 'accepted' || stageRank(String(row.stage ?? '')) === EARLY_STAGES.length)
+        && row.observed_without_provider_timestamp !== true && !shown.has(String(row.provider_event_id)))
+        .map((row) => Date.parse(String(row.occurred_at ?? ''))).filter(Number.isFinite));
+      const lateLabel = (event: JsonObject) => {
+        const row = event.stage === 'registered' ? rowOf(event) : undefined;
+        return row !== undefined && storedStages.get(row) === 'in_transit'
+          && Date.parse(String(event.occurred_at ?? '')) - movedAt > LATE_LABEL_MS;
+      };
       const listsFewer = (answered: readonly JsonObject[], progressAt: number, newerLabels = false) => answered.length > 0 && answered.every((event) => {
         if (newerLabels && event.stage === 'registered') return true;
         const row = rowOf(event);
-        return row === undefined ? Date.parse(String(event.occurred_at ?? '')) < progressAt : storedStages.get(row) === event.stage;
+        return row === undefined ? Date.parse(String(event.occurred_at ?? '')) < progressAt : storedStages.get(row) === event.stage || lateLabel(event);
       });
       const progressAt = latest(past(stored));
       // The answering source's own rows past the selected stage, and whether its answer leaves one out.
@@ -4188,16 +4202,22 @@ export class TrackingSyncService {
       // the label, still makes progress disappear.
       const othersProgress = carrierWithoutProgress && ownRows.length === 0 && past(stored).length > 0
         && listsFewer(events, progressAt, true);
+      // An answer of the carrier's or a delivery partner's that shows no progress only because the leg before its
+      // label is missing from it (`lateLabel`), with nothing newer than its own stored progress, takes nothing back
+      // either: the stored progress stays and the check answered, with a `scans_withdrawn` signal once when it leaves
+      // out a scan of its own.
+      const legMissing = anomalies.includes('progress_disappeared') && typeof result.tracking_provider !== 'string'
+        && events.some(lateLabel) && listsFewer(events, latest(ownRows));
       // Nor does its answer that lists every stored scan of its own, and nothing newer than the stored progress,
       // but reads one past the answer's stage in an earlier stage: a scraper release read the rows again (Shouwu's
       // received scan read as the label), and the carrier withdrew nothing. The stored progress stays and the check
       // answered, with a `stages_reread` signal, until the release's replay of the stored scans puts the rows and
       // the parcel right (scripts/replay-stored-scans.mjs).
-      const reread = carrierWithoutProgress && ownRows.length > 0 && listsEveryOwn
+      const reread = carrierWithoutProgress && !legMissing && ownRows.length > 0 && listsEveryOwn
         && ownRows.some((row) => answeredAs.has(String(row.provider_event_id))
           && stageRank(answeredAs.get(String(row.provider_event_id))!) <= stageRank(selectedStage ?? 'pending'))
         && events.every((event) => rowOf(event) !== undefined || Date.parse(String(event.occurred_at ?? '')) < progressAt);
-      if (fewerStoredScans || othersProgress || reread) anomalies = anomalies.filter((code) => code !== 'progress_disappeared');
+      if (fewerStoredScans || othersProgress || legMissing || reread) anomalies = anomalies.filter((code) => code !== 'progress_disappeared');
       if (reread) anomalies = [...anomalies, 'stages_reread'];
       // A delivery partner that falls behind scans of its own and no longer lists them withdraws scans the
       // same way (Posti back at its posting scan without its own scan in transit). The parcel holds its stage
@@ -4210,7 +4230,7 @@ export class TrackingSyncService {
       const progressDisappeared = anomalies.includes('progress_disappeared');
       // A fallback that knows less is no error: what is saved stays, as with an older snapshot.
       const fallbackWithoutProgress = anomalies.includes('fallback_without_progress');
-      const keepSaved = progressDisappeared || fallbackWithoutProgress || fewerStoredScans || othersProgress || reread
+      const keepSaved = progressDisappeared || fallbackWithoutProgress || fewerStoredScans || othersProgress || legMissing || reread
         || fetched.preserveHistory === true || summaryBehindStored(parcel, result, sourceCarrierId!);
       // Copies a universal provider read in the wrong zone must not make a result
       // look fresher, or the carrier's own reply older, than it is: neither those

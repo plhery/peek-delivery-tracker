@@ -2986,14 +2986,12 @@ export class SupabaseServiceClient extends SupabaseClient {
   }
 
   /**
-   * Expires the open observations of a carrier's wording that no sighting refreshed since
-   * `before`, as this server version; answers how many. Wording a universal provider relays,
-   * filed under the carrier `unknown`, is the provider's own and stays open.
+   * Expires the open observations of a wording that no sighting refreshed since `before`, as this
+   * server version; answers how many.
    */
   async expireTrackingStatusObservations(version: string, before: Date): Promise<number> {
     const params = query([
       ['reviewed_at', 'is.null'],
-      ['carrier', 'neq.unknown'],
       ['last_seen', `lt.${before.toISOString()}`],
       ['select', 'observation_key'],
     ]);
@@ -3001,7 +2999,7 @@ export class SupabaseServiceClient extends SupabaseClient {
       method: 'PATCH',
       body: {
         reviewed_at: new Date().toISOString(), resolution: 'expired', reviewed_version: version.slice(0, 100) || null,
-        review_note: 'No check showed this wording for 8 days: no followed parcel carries it any more.',
+        review_note: 'No check showed this wording for 8 days.',
       },
       prefer: 'return=representation',
     })).length;

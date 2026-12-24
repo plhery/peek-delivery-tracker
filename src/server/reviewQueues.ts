@@ -22,8 +22,10 @@ export const REPLAYED_CASES_AT_ONCE = 100;
 /** The most recently seen open status observations one replay reads. */
 export const MAX_REPLAYED_OBSERVATIONS = 1000;
 /**
- * A carrier wording no sighting refreshed for this long expires: every check of a parcel
- * records its wording again, and a followed parcel is checked at least weekly.
+ * A wording no sighting refreshed for this long expires: every check of a parcel records its
+ * wording again, and a followed parcel is checked at least weekly. One a universal provider
+ * relays (carrier `unknown`) expires too, though a provider is asked less often: its words can
+ * name a person, and a sighting reopens it.
  */
 export const UNSEEN_WORDING_EXPIRY_MS = 8 * 24 * 60 * 60_000;
 

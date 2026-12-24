@@ -334,7 +334,7 @@ order by passed desc, with_plan desc, carrier;
 -- A carrier's wording last seen on a server version that another replaced more than 2 days ago
 -- is left out: a followed parcel is checked again within a day, so the versions since no longer
 -- produce it, and the replay expires its row after 8 days unseen (src/server/reviewQueues.ts).
--- Wording a universal provider relays (carrier `unknown`) is the provider's own and stays. It
+-- Wording a universal provider relays (carrier `unknown`) is the provider's own and expires the same way. It
 -- shows as relayed by the provider its sample scan names, beside the carrier of that scan's parcel.
 with templates as (
   select o.id, o.carrier, o.provider_code, o.chosen_stage, o.count, o.first_seen, o.last_seen, o.last_seen_version, o.reviewed_at,

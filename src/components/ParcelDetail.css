@@ -149,6 +149,7 @@
 .detail--postcard .detail__freshness { padding-top: 10px; }
 .tracking-journal > summary { display: flex; justify-content: space-between; gap: 12px; align-items: center; list-style: none; cursor: pointer; min-height: 36px; font-size: 14px; font-weight: 550; }
 .tracking-journal > summary::-webkit-details-marker { display: none; }
+.tracking-journal > summary h2 { margin: 0; font: inherit; letter-spacing: inherit; text-wrap: inherit; }
 .tracking-journal__count { display: inline-flex; align-items: center; gap: 10px; color: var(--ink-soft); font-size: 11px; font-weight: 400; }
 .tracking-journal__count svg { width: 13px; height: 13px; }
 .tracking-journal[open] > summary svg { transform: rotate(180deg); }

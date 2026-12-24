@@ -116,7 +116,7 @@ export function TrackingJournal({ events: allEvents, planned = [], written = [],
   </ol>;
 
   return <details className={use24HourTime ? 'tracking-journal' : 'tracking-journal tracking-journal--am-pm'} open>
-    <summary><span>{t('timeline.label')}</span><span className="tracking-journal__count">{updates(events.length)}<svg aria-hidden="true" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5" /></svg></span></summary>
+    <summary><h2>{t('timeline.label')}</h2><span className="tracking-journal__count">{updates(events.length)}<svg aria-hidden="true" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5" /></svg></span></summary>
     {predicted.length > 0 ? <PredictedSteps steps={predicted} note={note} open={planOpen} />
       : writtenAheadBy && <p className="tracking-journal__predicted-note">{note}</p>}
     {!events.length ? <p className="timeline-empty">{t(syncing ? 'timeline.emptySyncing' : 'timeline.empty')}</p>

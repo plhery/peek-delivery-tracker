@@ -44,6 +44,12 @@ describe('dates in full on a desktop', () => {
 describe('TrackingJournal', () => {
   afterEach(() => { vi.useRealTimers(); });
 
+  it('is a section of its page: a heading a level above its days', () => {
+    render(<TrackingJournal events={[event('scan', '2024-11-28T14:32:00', 'With courier')]} />);
+    expect(screen.getByRole('heading', { level: 2, name: 'Tracking history' })).toBeVisible();
+    expect(screen.getByRole('heading', { level: 3, name: 'Thu 28 Nov 2024' })).toBeVisible();
+  });
+
   it('keeps all scans in newest-first calendar-day groups, including older years', () => {
     const { container } = render(<TrackingJournal events={[
       event('first', '2024-09-07T10:00:00', 'Collected', 'Germany'),

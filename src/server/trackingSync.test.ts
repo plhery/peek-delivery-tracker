@@ -9746,6 +9746,57 @@ describe('TrackingSyncService', () => {
     expect(listed).not.toHaveProperty('unlisted');
   });
 
+  it('keeps what a partner tells of a parcel before its first scan, import charges still to pay included', async () => {
+    vi.spyOn(observability, 'reportRoutingEvent').mockImplementation(() => undefined);
+    const client = fakeClient();
+    let now = new Date('2026-09-10T10:00:00Z');
+    const originUpdate = '2026-09-09T11:00:00+02:00';
+    // Poste Italiane's answer before its first movement: nothing in it is dated.
+    const charges = { currency: 'EUR', customs: 12.4, carrier_fee: 9.5, carrier_fee_online: 7.5, status_code: 'DA_PAGARE' };
+    const announced: CarrierResult = { status: 'pending', current_stage: 'registered', last_status_text: 'Tracking information received',
+      last_update: null, service_name: 'Pacco dall’estero', import_charges: charges, events: [] };
+    let partner = (): CarrierResult => announced;
+    const adapter = { fetch: vi.fn(async (carrier: string): Promise<CarrierResult> => carrier === 'poste-italiane' ? partner()
+      : { status: 'in_transit', destination_country: 'IT', last_update: originUpdate, timezone: 'Europe/Paris',
+        events: [{ time: originUpdate, description: 'In transit', stage: 'in_transit' }] }) };
+    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => now);
+    let parcel: JsonObject = { id: 'charges', carrier: 'la-poste', tracking_number: 'LX123456785FR' };
+    const probe = async (at: string) => {
+      now = new Date(at);
+      await service.syncPackage(parcel, { trigger: 'scheduled' });
+      parcel = { ...parcel, ...client.updatePackage.mock.calls.at(-1)![1] };
+      return (parcel.carrier_data as JsonObject).delivery_probe;
+    };
+
+    // The origin names no partner: the one that has the parcel on record is named, and nothing makes it asked sooner.
+    const listed = await probe('2026-09-10T10:00:00Z');
+    expect(listed).toMatchObject({ carrier: 'poste-italiane', listed: true, held: true, import_charges: charges, misses: 1 });
+    expect(listed).not.toHaveProperty('announced');
+    expect(parcel).toMatchObject({ current_stage: 'in_transit' });
+    expect(parcel.carrier_data).not.toHaveProperty('import_charges');
+    // A check that does not ask it again keeps it all, and so does one its service fails.
+    expect(await probe('2026-09-10T10:10:00Z')).toMatchObject({ at: '2026-09-10T10:00:00.000Z', listed: true, import_charges: charges });
+    partner = () => { throw new ChallengeError('Poste Italiane'); };
+    expect(await probe('2026-09-10T12:00:00Z')).toMatchObject({ at: '2026-09-10T12:00:00.000Z', listed: true, held: true, import_charges: charges });
+    // Paid, they are no longer asked for.
+    partner = () => ({ ...announced, import_charges: { ...charges, paid: true } });
+    const paid = await probe('2026-09-11T10:00:00Z');
+    expect(paid).toMatchObject({ listed: true, held: true });
+    expect(paid).not.toHaveProperty('import_charges');
+    // An answer that tells nothing of the parcel announces nothing.
+    partner = () => ({ status: 'pending', current_stage: 'registered', last_status_text: 'Tracking information received', last_update: null, events: [] });
+    const bare = await probe('2026-09-12T10:00:00Z');
+    expect(bare).not.toHaveProperty('listed');
+    expect(bare).not.toHaveProperty('held');
+    // Nor does one that no longer knows the number.
+    partner = () => announced;
+    expect(await probe('2026-09-13T10:00:00Z')).toMatchObject({ listed: true, import_charges: charges });
+    partner = () => { throw new NotFoundError('Poste Italiane'); };
+    const unknown = await probe('2026-09-14T10:00:00Z');
+    expect(unknown).toMatchObject({ unlisted: true });
+    expect(unknown).not.toHaveProperty('import_charges');
+  });
+
   it('asks a partner that has announced the parcel on every check until its first scan', async () => {
     const client = fakeClient();
     let now = new Date('2026-09-10T16:00:00Z');

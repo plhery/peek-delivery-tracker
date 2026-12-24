@@ -104,6 +104,21 @@ it('says when the named delivering carrier lists the parcel without a scan of it
   expect(withoutEventSources({ carrier_data: { delivery_probe: probe } })).toEqual({ carrier_data: {} });
 });
 
+it('shows the import charges a partner asks for before its first scan, until the parcel is delivered or returned', () => {
+  const charges = { currency: 'EUR', customs: 12.4, carrier_fee: 9.5 };
+  const probe = { at: '2026-11-05T10:00:00Z', origin_update: null, carrier: 'poste-italiane', number: 'TESTPARTNER001', listed: true, held: true,
+    import_charges: charges };
+  const served = (data: Record<string, unknown>, current_stage?: string) =>
+    (withEventPlaces({ current_stage, carrier_data: data }) as { carrier_data: Record<string, unknown> }).carrier_data;
+  expect(served({ delivery_probe: probe })).toEqual({ delivery_carrier: 'poste-italiane', delivery_tracking_number: 'TESTPARTNER001',
+    delivery_announced: true, import_charges: charges });
+  for (const stage of ['delivered', 'returned']) expect(served({ delivery_probe: probe }, stage)).not.toHaveProperty('import_charges');
+  // The followed carrier's own charges stay, and another partner's are not the named one's.
+  const own = { currency: 'EUR', customs: 3 };
+  expect(served({ delivery_probe: probe, import_charges: own })).toMatchObject({ import_charges: own });
+  expect(served({ delivery_probe: probe, delivery_carrier: 'dpd' })).not.toHaveProperty('import_charges');
+});
+
 it('says when the named delivering carrier did not know the number, until it is handed over, delivered or returned', () => {
   const probe = { at: '2026-11-05T10:00:00Z', origin_update: null, carrier: 'colis-prive', number: 'TESTPARTNER001', unlisted: true };
   const served = (data: Record<string, unknown>, row: Record<string, unknown> = {}) =>

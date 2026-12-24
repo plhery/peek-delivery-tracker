@@ -173,8 +173,8 @@ function newestFirst(left: JsonObject, right: JsonObject): number {
 /**
  * A package row without the carrier data that only the service reads (`SERVICE_DATA`), and with what the card says of
  * the delivering carrier's check: the partner it found holding the parcel (`probedPartner`), whether that carrier has
- * only been told of it (`delivery_announced`), and whether it knows nothing of it yet (`delivery_unlisted`). Planned
- * steps and the rows written ahead are served on their own (`SERVED_APART`).
+ * only been told of it (`delivery_announced`), with the import charges it asks for by then, and whether it knows nothing
+ * of it yet (`delivery_unlisted`). Planned steps and the rows written ahead are served on their own (`SERVED_APART`).
  */
 function withoutServiceData(row: JsonObject): JsonObject {
   const stored = isRecord(row.carrier_data) ? row.carrier_data : null;
@@ -188,8 +188,10 @@ function withoutServiceData(row: JsonObject): JsonObject {
   const waits = probed !== null && !['delivered', 'returned'].includes(shownStage(row) ?? '');
   const announced = probed === 'listed' && (waits || SCHEDULED_DELIVERIES.has(String(row.carrier) as CarrierId));
   const unlisted = probed === 'unlisted' && waits;
+  const charges = probed === 'listed' && waits && stored && isRecord(stored.delivery_probe) ? stored.delivery_probe.import_charges : null;
   if (!stored || !named || !(SERVICE_DATA.some((key) => key in stored) || apart)) return row;
-  const data: JsonObject = { ...named, ...announced ? { delivery_announced: true } : {}, ...unlisted ? { delivery_unlisted: true } : {} };
+  const data: JsonObject = { ...named, ...announced ? { delivery_announced: true } : {}, ...unlisted ? { delivery_unlisted: true } : {},
+    ...isRecord(charges) && named.import_charges == null ? { import_charges: charges } : {} };
   for (const key of SERVICE_DATA) delete data[key];
   if (apart) {
     const routing = { ...stored.routing as JsonObject };

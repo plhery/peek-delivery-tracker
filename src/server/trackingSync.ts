@@ -347,10 +347,13 @@ interface DeliveryProbe extends JsonObject {
   /** The partner had the parcel on record, however old the record, without a scan of its own: the card says so. */
   listed?: true;
   /**
-   * The partner had the parcel, on record or scanned, dated no earlier than the origin's first scan, and was not
-   * adopted (its scans older than the origin's newest): the card names it when the origin names no partner.
+   * The partner had the parcel, on record or scanned, dated no earlier than the origin's first scan or on a record
+   * without a date (`tellsOfParcel`), and was not adopted (its scans older than the origin's newest): the card names it
+   * when the origin names no partner.
    */
   held?: true;
+  /** The import charges still to pay that a partner without a scan of its own lists: the card shows them. */
+  import_charges?: CarrierResult['import_charges'];
   /** The partner did not know the number: its page for the parcel shows nothing yet, and its link says so. */
   unlisted?: true;
   /** The probes in a row that found nothing while the origin (Cainiao for Swiss Post) had no news. */
@@ -560,9 +563,19 @@ function previousDeliveryProbe(parcel: JsonObject, carrier: string, number: stri
     ...(stored.announced === true ? { announced: true as const } : {}),
     ...(stored.listed === true ? { listed: true as const } : {}),
     ...(stored.held === true ? { held: true as const } : {}),
+    ...(isRecord(stored.import_charges) ? { import_charges: stored.import_charges as CarrierResult['import_charges'] } : {}),
     ...(stored.unlisted === true ? { unlisted: true as const } : {}),
     ...(stored.withheld === true ? { withheld: true as const } : {}),
     ...(Number.isSafeInteger(stored.misses) && Number(stored.misses) > 0 ? { misses: Number(stored.misses) } : {}) };
+}
+
+/**
+ * Whether a partner's answer without a scan or a date tells something of the parcel, as Poste Italiane does before its
+ * first movement: the service, the addressee, the import charges. A reused number's earlier parcel would show scans.
+ */
+function tellsOfParcel(result: CarrierResult): boolean {
+  return !result.events?.length && [result.import_charges, result.service_name, result.sender_name, result.receiver_name,
+    result.receiver_address, result.expected_delivery, result.weight_kg, result.dimensions_text].some(Boolean);
 }
 
 /**
@@ -5184,13 +5197,17 @@ export class TrackingSyncService {
           }
           // It has the parcel on record and no scan yet: the record the earlier carrier sent ahead. With news of
           // its own, its first scan comes next.
-          if (!scanned && dated) Object.assign(probe, { listed: true }, fresh ? { announced: true, misses: 1 } : {});
+          const undated = !scanned && !dated && tellsOfParcel(delivery);
+          if ((!scanned && dated) || undated) {
+            Object.assign(probe, { listed: true }, fresh && dated ? { announced: true, misses: 1 } : {});
+            if (delivery.import_charges && delivery.import_charges.paid !== true) probe.import_charges = delivery.import_charges;
+          }
           // Either way it has the parcel, unless its answer predates the origin's first scan (a reused number's
           // earlier parcel); an origin with no dated scan can't tell. India Post's EMS items in Germany: DHL scans
           // them, and India Post relays a later German scan, so the origin stays followed and the card names DHL.
           const originFirst = earliestResultTime(origin, carrierId);
-          if (originFirst > 0 && ((deliveryTime > 0 && deliveryTime >= originFirst)
-            || (deliveryDay !== '' && deliveryDay >= dayOf(originFirst)))) probe.held = true;
+          if (undated || (originFirst > 0 && ((deliveryTime > 0 && deliveryTime >= originFirst)
+            || (deliveryDay !== '' && deliveryDay >= dayOf(originFirst))))) probe.held = true;
         } catch (error) {
           fallbackError = errorType(error);
           // The probe gives a partner no input but a postcode (fetchHandoff): a partner asking for
@@ -5209,8 +5226,11 @@ export class TrackingSyncService {
             if (previousProbe) origin.delivery_probe = { ...previousProbe, carrier: candidate.carrier, number: candidate.number };
             else delete origin.delivery_probe;
           } else if (!isUnannouncedTrackingError(error) && !inconclusiveAnswer(error)) {
-            // The partner's service failed. One that does not know the item yet, or answers inconclusively
-            // (a national post's miss), is waited for, not reported as failing.
+            // The partner's service failed: what it last said of the parcel stands. One that does not know the item yet,
+            // or answers inconclusively (a national post's miss), is waited for, not reported as failing.
+            for (const key of ['listed', 'held', 'import_charges'] as const) {
+              if (previousProbe?.[key]) Object.assign(probe, { [key]: previousProbe[key] });
+            }
             reportRoutingEvent('provider_failed', {
               carrier: carrierId, provider: candidate.carrier, trackingNumber, category: routingFailure(error).kind,
               errorClass: fallbackError, error,

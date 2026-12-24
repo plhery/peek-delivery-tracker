@@ -1476,14 +1476,17 @@ A parcel often changes carrier at the border. The origin history is always kept.
   none, they name the partner the last confirmation found with the parcel, scanned or on record,
   dated no earlier than the origin's first dated scan, which an origin without one lacks (the
   probe's `held` marker, served as `delivery_carrier`): DHL for an India Post EMS item whose later German scan India Post relays,
-  which keeps India Post followed. While that partner's
-  last answer is a dated record without a scan of its own, however old, the line reads "Announced
+  which keeps India Post followed. A record without a scan or a date counts too when it tells
+  something of the parcel, such as its service or addressee (Poste Italiane before its first
+  movement): a reused number's earlier parcel would show scans. While that partner's
+  last answer is a record without a scan of its own, however old, the line reads "Announced
   to DHL, not received yet" instead of "Delivery with DHL" (`delivery_announced`, served from the
   probe's `listed` marker in [`eventPlaces.ts`](../src/server/eventPlaces.ts)), until the parcel
   is delivered or returned, by its stage or, on the account's rows, by its scans. A carrier that
   writes the delivered step on a schedule (GZYL) keeps `delivery_announced` after delivery: the
   partner never scanned the parcel, so the clients tell the reader the delivery is a scheduled
   step and to ask the seller (`scheduledDelivery`), and, by the stage, no longer say "Announced".
+  Import charges that record still asks for are shown with it (`import_charges`).
   While that partner's last answer is that it does not know the number, as Colis Privé's until it
   scans a parcel Amazon gives it, the link to its page says "Not ready yet" (`delivery_unlisted`,
   from the probe's `unlisted` marker): the page shows nothing yet, or leads to the partner's home

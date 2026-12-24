@@ -1,6 +1,6 @@
 import 'server-only';
 import { hasPrivateDeliveryDetails } from 'universal-parcel-scraper';
-import { trackingPlace } from 'universal-parcel-scraper/app';
+import { senderMayBePrivate as namesPeople, trackingPlace } from 'universal-parcel-scraper/app';
 import { locatePlace } from 'universal-parcel-scraper/places';
 import { isRecord } from './types';
 
@@ -13,23 +13,14 @@ export const PRIVATE_CARRIER_DATA = [
 ] as const;
 
 /**
- * The carriers whose answer names a firm as the sender: couriers that work for shops, and those that give the shop's own
- * name, as La Poste and Hermes do, or leave a private sender's out, as Evri and DPD UK do. At any other, as a post, a bus
- * company or a parcel shop's network, and at one Peek doesn't know, the name can be a private person's.
- */
-const FIRMS_SEND: ReadonlySet<unknown> = new Set([
-  'airmee', 'amazon-shipping', 'bob-go', 'citymail', 'cj-packet', 'dhl-ecommerce', 'doordash', 'dpd-uk', 'evri-uk',
-  'fedex-international-connect', 'geodis', 'helthjem', 'hermes', 'hermes-de', 'intelcom', 'la-poste', 'pargo', 'total-express', 'veho',
-]);
-
-/**
- * Whether a stored parcel's sender (`sender_name`) can be a private person, whose name its owner alone reads. The parcel
- * doesn't keep which carrier named them: one of those it was followed at that can name a person is enough.
+ * Whether a stored parcel's sender (`sender_name`) can be a private person, whose name its owner alone reads. The scraper
+ * knows the carriers that name firms alone, but the parcel doesn't keep which carrier named its sender: one of those it
+ * was followed at that can name a person is enough.
  */
 export function senderMayBePrivate(parcel: { carrier?: unknown; carrier_data?: unknown }): boolean {
   const data = isRecord(parcel.carrier_data) ? parcel.carrier_data : {};
   return [parcel.carrier, data.original_carrier, data.active_tracking_carrier, data.auto_changed_from]
-    .some((carrier, at) => (at === 0 || (carrier && carrier !== 'unknown')) && !FIRMS_SEND.has(carrier));
+    .some((carrier, at) => (at === 0 || (carrier && carrier !== 'unknown')) && namesPeople(String(carrier)));
 }
 
 interface Scan {

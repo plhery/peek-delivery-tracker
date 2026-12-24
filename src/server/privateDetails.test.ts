@@ -5,7 +5,7 @@ import {
 
 describe('a sender who can be a private person', () => {
   it('is any but one whose every carrier names firms alone', () => {
-    for (const carrier of ['la-poste', 'evri-uk', 'veho']) expect(senderMayBePrivate({ carrier })).toBe(false);
+    for (const carrier of ['la-poste', 'evri-uk', 'veho', 'uniuni']) expect(senderMayBePrivate({ carrier })).toBe(false);
     expect(senderMayBePrivate({ carrier: 'evri-uk', carrier_data: { active_tracking_carrier: 'evri-uk', auto_changed_from: 'unknown' } })).toBe(false);
     for (const carrier of ['packeta', 'dpd-de', 'unknown', undefined]) expect(senderMayBePrivate({ carrier })).toBe(true);
     // The first carrier's sender stays on a parcel another one delivers, and either can have named them.

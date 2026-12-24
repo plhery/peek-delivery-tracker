@@ -4,7 +4,7 @@ description: Cómo seguir un pedido de douglas.es en España: teléfono 900 866 
 slug: seguimiento-pedido-douglas
 picture: Un frasco de perfume alto y un pintalabios junto a una caja de regalo pequeña y una furgoneta de reparto, y Pip de pie sobre la caja de regalo.
 published: 2026-10-26
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 Para seguir un pedido de **douglas.es** en España, busca el enlace o número de seguimiento en los correos de tu compra y pégalo en [Peek](/). Si no lo encuentras o tu paquete se retrasa, llega incompleto o con un frasco roto, contacta con Douglas en el 900 866 634 o en web@douglas.es con tu número de pedido. Douglas responde del envío hasta que lo recibes y te ofrece 30 días naturales para devolverlo (frente a los 14 días legales).
@@ -102,7 +102,7 @@ Dónde está el número de seguimiento de la devolución: [seguimiento de devolu
 
 ## ¿Puedo seguir un paquete de Douglas en Peek?
 
-Sí, con el número de seguimiento del transportista: pégalo en [Peek](/). Cuando varios transportistas comparten una forma de número, Peek pregunta a los probables y muestra el que lo conoce. Si lo conocen varios, pulsa «Elegir»; si muestra el que no es, pulsa «Cambiar» y elige el correcto. Peek sigue a más de 5500 transportistas, así que pega el número aunque no sepas de quién es. Si el pedido llega en varios paquetes, añade cada número, y el de tu devolución igual.
+Sí, con el número de seguimiento del transportista: pégalo en [Peek](/). Cuando varios transportistas comparten una forma de número, Peek pregunta a los probables y muestra el que lo conoce. Si lo conocen varios, elige el tuyo; si muestra el que no es, pulsa «Cambiar» y elige el correcto. Peek sigue a más de 5500 transportistas, así que pega el número aunque no sepas de quién es. Si el pedido llega en varios paquetes, añade cada número, y el de tu devolución igual.
 
 Si un paquete cambia de transportista por el camino y el primero nombra al que lo coge, Peek conserva el historial desde el principio y sigue al nuevo. Peek muestra lo que publica el transportista. Las reclamaciones, los reembolsos y las devoluciones se quedan con Douglas.
 

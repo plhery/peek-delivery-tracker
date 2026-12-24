@@ -4,7 +4,7 @@ description: Chi consegna gli ordini Galaxus e Digitec in Svizzera e in Italia, 
 slug: tracking-ordine-galaxus
 picture: Alti scaffali di magazzino pieni di scatole di ogni misura, un furgone delle consegne e Pip sullo scaffale più alto.
 published: 2026-10-17
-updated: 2026-10-17
+updated: 2026-12-25
 ---
 
 Lo stato del tuo ordine Galaxus o Digitec è nel tuo conto cliente: in Svizzera la panoramica ordini mostra la data di consegna prevista. Lì i pacchi li portano la Posta o Planzer. In Italia DHL li spedisce dalla Germania e li passa a DHL Express o a Poste Italiane. Ogni negozio Galaxus consegna solo nel suo paese.
@@ -122,7 +122,7 @@ Sì, con il numero del corriere. Incollalo in [Peek](/). Peek riconosce questi s
 - DHL Express: `JJD0146` e 14 cifre, oppure `JD01` e 16 cifre
 - DHL: quasi tutti gli altri numeri con `JJD` e 18 cifre
 
-Se lo stesso formato appartiene a più corrieri, Peek interroga quelli probabili e ti mostra quello che conosce il numero. Se lo conoscono in tanti, tocca «Scegli»; se Peek mostra quello sbagliato, tocca «Cambia» e scegli quello giusto.
+Se lo stesso formato appartiene a più corrieri, Peek interroga quelli probabili e ti mostra quello che conosce il numero. Se lo conoscono in tanti, scegli il tuo; se Peek mostra quello sbagliato, tocca «Cambia» e scegli quello giusto.
 
 Quando DHL passa il pacco a DHL Express o a Poste Italiane, Peek tiene la cronologia dall'inizio e segue il nuovo corriere se DHL lo indica. Se un commerciante, un fornitore o una società di spedizione usa un altro corriere, incolla comunque il suo numero: Peek segue più di 5.500 corrieri. L'articolo di un commerciante ha un suo numero solo se viene spedito con tracciamento.
 

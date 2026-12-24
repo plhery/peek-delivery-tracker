@@ -4,7 +4,7 @@ description: Dónde seguir tu pedido del Apple Store online en España, quién l
 slug: seguimiento-pedido-apple
 picture: Una caja plana de portátil con una caja pequeña de móvil encima, junto a una furgoneta de reparto, y Pip de pie en lo más alto.
 published: 2026-10-26
-updated: 2026-10-26
+updated: 2026-12-25
 ---
 
 Sigues un pedido del Apple Store online en Estado del pedido, en apple.com/es, con tu Cuenta de Apple o con tu número de pedido, y con el email de notificación de envío que Apple te manda cuando sale del almacén. Apple elige el transportista, y ese email te dice cuál es y te da el número de seguimiento. Si el paquete se retrasa, no llega o llega dañado, contacta con Apple: lo investiga con el transportista.
@@ -122,7 +122,7 @@ Devuélvelo con el recibo, el embalaje original y los accesorios. Las tarjetas r
 
 ## ¿Puedo seguir un paquete de Apple en Peek?
 
-Sí: pega en [Peek](/) el número de seguimiento del email de notificación de envío o de Estado del pedido. Apple no nombra en sus páginas el transportista que te entrega, así que pega su número igualmente: Peek sigue a más de 5500 transportistas. Si el número tiene la misma forma que los de otros transportistas, Peek pregunta a los probables y muestra el que lo conoce. Si lo conocen varios, pulsa «Elegir»; si muestra el que no es, pulsa «Cambiar» y elige el que dice tu email.
+Sí: pega en [Peek](/) el número de seguimiento del email de notificación de envío o de Estado del pedido. Apple no nombra en sus páginas el transportista que te entrega, así que pega su número igualmente: Peek sigue a más de 5500 transportistas. Si el número tiene la misma forma que los de otros transportistas, Peek pregunta a los probables y muestra el que lo conoce. Si lo conocen varios, elige el tuyo; si muestra el que no es, pulsa «Cambiar» y elige el que dice tu email.
 
 Los números de UPS, que recoge las devoluciones en casa, son `1Z` y 16 letras o cifras, como `1Z0000000000000000` (inventado): Peek los reconoce solo por su forma. Apple avisa: «Los envíos por correo postal no permiten hacer un seguimiento online del pedido». Si el pedido llega en varios paquetes, añade cada número.
 

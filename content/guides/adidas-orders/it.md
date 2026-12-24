@@ -4,7 +4,7 @@ description: Dove segui il tuo ordine adidas in Italia, chi lo consegna, quanto 
 slug: tracciamento-ordine-adidas
 picture: Due scatole da scarpe, una aperta con un paio di sneaker dentro, un furgone delle consegne, e Pip in piedi sulla scatola chiusa.
 published: 2026-10-26
-updated: 2026-10-26
+updated: 2026-12-25
 ---
 
 Segui un ordine adidas nella pagina di tracking dell'ordine, con il numero d'ordine e il tuo indirizzo e-mail, e il pacco con il link nell'e-mail di conferma della spedizione. In Italia adidas spedisce con Poste Italiane o BRT, e con UPS la spedizione express. Se risulta consegnato ma non ce l'hai, aspetta 24 ore e segnala un problema di consegna dal tracking dell'ordine.
@@ -122,7 +122,7 @@ Sì: incolla in [Peek](/) il numero di tracking dell'e-mail di conferma della sp
 - Poste Italiane: C, E, L o R, un'altra lettera, 9 cifre e `IT`, come `RR000000005IT`; `RA` o `JF` e 11 cifre; `2IMA` e 10 cifre.
 - UPS: `1Z` e 16 lettere o cifre.
 
-I numeri BRT di 12, 14 o 15 cifre hanno la stessa forma di quelli di altri corrieri. Peek chiede ai corrieri probabili e mostra quello che conosce il numero. Se lo conoscono in più, premi «Scegli»; se mostra quello sbagliato, premi «Cambia» e scegli il corriere giusto. Per un corriere che questa guida non nomina, incolla comunque il numero: Peek segue più di 5.500 corrieri. I numeri di reso funzionano allo stesso modo.
+I numeri BRT di 12, 14 o 15 cifre hanno la stessa forma di quelli di altri corrieri. Peek chiede ai corrieri probabili e mostra quello che conosce il numero. Se lo conoscono in più, scegli il tuo; se mostra quello sbagliato, premi «Cambia» e scegli il corriere giusto. Per un corriere che questa guida non nomina, incolla comunque il numero: Peek segue più di 5.500 corrieri. I numeri di reso funzionano allo stesso modo.
 
 Se un pacco cambia corriere lungo la strada e il primo nomina quello che lo prende in carico, Peek tiene la cronologia dall'inizio e segue il nuovo corriere. Peek mostra quello che pubblica il corriere. Reclami, rimborsi e resi restano ad adidas.
 

@@ -4,7 +4,7 @@ description: Inoltra un'e-mail di spedizione al tuo indirizzo Peek e Peek aggiun
 slug: tracciare-pacchi-dalle-email
 picture: Una busta scivola fuori da una casella di posta in un elenco di pacchi su un telefono, e Pip, il pacco con la faccia, saluta dalla cima dell'elenco.
 published: 2026-11-19
-updated: 2026-12-11
+updated: 2026-12-25
 ---
 
 Inoltra l'e-mail di spedizione al tuo indirizzo e-mail Peek personale e Peek aggiunge il pacco alle tue consegne. L'indirizzo lo trovi in «Impostazioni» → «Consegne» → «Aggiungi pacchi via e-mail», e puoi inoltrare un'e-mail a mano oppure lasciare che la tua app di posta inoltri da sola le e-mail di spedizione.
@@ -21,7 +21,7 @@ Serve un account Peek: gli ospiti, che seguono i pacchi senza account, non ricev
 
 Ogni pacco prende il nome del negozio che ha inviato l'e-mail, ripulito («EXAMPLE® SHOP AG» diventa «Example Shop»), oppure, per l'e-mail di un corriere, quello del negozio per cui dice di consegnare. Se il mittente non indica un nome, o solo il suo indirizzo, il pacco prende il nome del suo dominio, a meno che l'e-mail non ti ringrazi per un ordine presso un negozio che nomina. Peek lo segna come nuovo nel tuo elenco e invia una sola notifica, «Aggiunto dalla tua e-mail», con il suo nome e il corriere.
 
-Se l'e-mail nomina uno dei tuoi pacchi e nessun altro, Peek mette anche ciò che elenca, come gli articoli, il numero d'ordine o un codice di ritiro, in cima alla nota di quel pacco, sotto «Dalla tua e-mail», visibile solo a te e a un assistente a cui permetti di vedere i tuoi pacchi: «Tieni nella mia nota» lo copia nella tua nota, «Rimuovi» lo toglie per sempre e «Aggiungi alla nota del pacco ciò che dice l’e-mail», nella stessa pagina, lo disattiva.
+Se l'e-mail di un negozio nomina uno dei tuoi pacchi e nessun altro, Peek mette anche ciò che elenca, come gli articoli, il numero d'ordine o un codice di ritiro, in cima alla nota di quel pacco, sotto «Dalla tua e-mail», visibile solo a te e a un assistente a cui permetti di vedere i tuoi pacchi: «Tieni nella mia nota» lo copia nella tua nota, «Rimuovi» lo toglie per sempre e «Aggiungi alla nota del pacco ciò che dice l’e-mail», nella stessa pagina, lo disattiva.
 
 ## Posso tracciare i pacchi in automatico dalle mie e-mail?
 
@@ -39,7 +39,7 @@ Crea nella tua app di posta una regola che inoltri un'e-mail al tuo indirizzo Pe
 
 :::steps
 - Scegli il tuo servizio di posta | In «Il tuo servizio di posta»: Gmail, Outlook, iCloud, Yahoo o «Altro». Peek preseleziona quello a cui appartiene l'indirizzo e-mail del tuo account.
-- Scegli le lingue | In «Lingue in cui ti scrivono negozi e corrieri», scegli tra dieci. Peek preseleziona la lingua in cui lo usi, quella del tuo browser e l'inglese.
+- Scegli le lingue | In «Lingue in cui ti scrivono negozi e corrieri», scegli tra undici. Peek preseleziona la lingua in cui lo usi, quella del tuo browser e l'inglese.
 - Copia le parole | Per Gmail, Peek crea una ricerca da mettere in un filtro: «Copia ricerca». Per gli altri, elenca alcune parole da cercare nell'oggetto: «Tocca una parola per copiarla.»
 - Crea la regola | Segui i passaggi che Peek mostra per il tuo servizio, con il tuo indirizzo Peek come destinatario dell'inoltro. Per Gmail, Outlook e iCloud si fanno su un computer.
 :::
@@ -54,7 +54,7 @@ Hai già un'e-mail di spedizione nella posta in arrivo? Inoltra quella a mano.
 
 Peek legge le e-mail che riguardano un pacco: quelle con una parola di spedizione nell'oggetto, in una delle lingue di Peek, o quelle di un corriere. Di ogni altra e-mail, come una newsletter, legge solo i link al sito di un corriere o alla pagina di tracciamento di un negozio, mai il testo, e la conserva solo se quei link aggiungono un pacco; altrimenti l'e-mail viene ignorata.
 
-Peek legge l'oggetto, il testo e i link di un'e-mail, mai gli allegati. Prende i codici tracking la cui forma appartiene chiaramente a un corriere, come quando incolli un testo, e ogni numero che l'e-mail indica come codice tracking, mai un numero d'ordine: al massimo 10 per e-mail. Un link alla pagina di tracciamento di un negozio, come «Follow package» di H&M su parcelLab, aggiunge i pacchi che quella pagina nomina; se il negozio non ha ancora spedito, Peek lo aspetta, controllando ogni poche ore per 14 giorni. Per un corriere che trova un pacco solo con il codice postale di consegna, come GLS in Germania, Peek prende anche il codice postale dell'indirizzo di consegna indicato nell'e-mail e lo conserva con quel pacco; se non c'è, te lo chiede.
+Peek legge l'oggetto, il testo e i link di un'e-mail, mai gli allegati. Prende i codici tracking la cui forma appartiene chiaramente a un corriere, come quando incolli un testo, e ogni numero che l'e-mail indica come codice tracking, mai un numero d'ordine: al massimo 20 per e-mail. Un link alla pagina di tracciamento di un negozio, come «Follow package» di H&M su parcelLab, aggiunge i pacchi che quella pagina nomina; se il negozio non ha ancora spedito, Peek lo aspetta, controllando ogni poche ore, poi una volta al giorno dopo 14 giorni. Per un corriere che trova un pacco solo con il codice postale di consegna, come GLS in Germania, Peek prende anche il codice postale dell'indirizzo di consegna indicato nell'e-mail e lo conserva con quel pacco; se non c'è, te lo chiede.
 
 La sua [informativa sulla privacy](https://peektracker.com/privacy.html) elenca cosa conserva:
 
@@ -98,10 +98,10 @@ Seleziona «Disattiva» in fondo alla pagina «Aggiungi pacchi via e-mail»: eli
 - [Peek: testi in italiano](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/it.json) – tutte le etichette, i risultati, le note su Yahoo e Proton
 - [Peek: servizi di posta e parole del filtro](https://github.com/plhery/peek-delivery-tracker/blob/main/src/lib/emailFilter.ts) – servizi, lingue, la ricerca di Gmail senza le parole per «consegnato»
 - [Peek: ricezione di un'e-mail inoltrata](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/receive.ts) – qualsiasi mittente, niente doppioni, pacchi consegnati, vecchi indirizzi, solo i link delle altre e-mail
-- [Peek: pagine di tracciamento dei negozi](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/shopWaits.ts) – i link di parcelLab, l'attesa del negozio per 14 giorni
+- [Peek: pagine di tracciamento dei negozi](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/shopWaits.ts) – i link di parcelLab, l'attesa del negozio, un controllo al giorno dopo 14 giorni
 - [Peek: il codice postale di consegna](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/deliveryPostcode.ts) – il codice postale che serve a GLS, dall'indirizzo di consegna
 - [Peek: lettura di un'e-mail](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/mail.ts) – la riga «Da:» del messaggio inoltrato, oggetto, testo e link, niente allegati
-- [Peek: numeri presi da un testo](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/parcelsFromText.ts) – numeri che un corriere riconosce come suoi, numeri indicati come codice tracking, 10 per e-mail, il limite giornaliero
+- [Peek: numeri presi da un testo](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/parcelsFromText.ts) – numeri che un corriere riconosce come suoi, numeri indicati come codice tracking, 20 per e-mail, il limite giornaliero
 - [Peek: nomi dei negozi](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/shopName.ts) – come viene chiamato un pacco
 - [Peek: indirizzo e limiti](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/settings.ts) – l'indirizzo casuale di 16 caratteri, il limite giornaliero
 - [Peek: worker e-mail di Cloudflare](https://github.com/plhery/peek-delivery-tracker/blob/main/ops/cloudflare/inbound-email-worker.js) – Cloudflare Email Routing, il limite di 1 MB

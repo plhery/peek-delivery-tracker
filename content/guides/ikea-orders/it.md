@@ -4,7 +4,7 @@ description: Tracciamento ordine IKEA Italia: «Traccia e gestisci il tuo ordine
 slug: tracciamento-ordine-ikea
 picture: Una pila di lunghe scatole piatte, una chiave a brugola, un camion delle consegne e Pip sulla scatola in cima.
 published: 2026-10-18
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 Puoi seguire ogni ordine IKEA Italia su «Traccia e gestisci il tuo ordine» inserendo il numero d'ordine e l'email o il telefono usati per l'acquisto. Gli ordini fino a 30 kg, con colli sotto i 25 kg, possono viaggiare come Consegna Pacchi Leggeri tramite un corriere (ad esempio Poste Italiane), con informazioni per tracciare la spedizione. I mobili arrivano con i trasportatori di IKEA, di solito su appuntamento: allora li segui nel tracking IKEA e il trasportatore ti chiama circa 30 minuti prima.
@@ -135,7 +135,7 @@ Ordini mancanti, danneggiati o incompleti vanno segnalati entro due mesi. Dove t
 
 ## Posso tracciare un pacco IKEA in Peek?
 
-Sì, per i pacchi: incolla il numero del corriere in [Peek](/). Peek riconosce dalla sola forma i numeri di Poste Italiane della tabella. Con un altro corriere, incolla comunque il numero: Peek segue più di 5.500 corrieri. Se la forma è comune a più corrieri, Peek chiede a quelli probabili e mostra quello che conosce il numero. Se lo conoscono in più, premi «Scegli»; se mostra quello sbagliato, premi «Cambia» e scegli il corriere indicato nell'email. Se ricevi più numeri, aggiungili tutti.
+Sì, per i pacchi: incolla il numero del corriere in [Peek](/). Peek riconosce dalla sola forma i numeri di Poste Italiane della tabella. Con un altro corriere, incolla comunque il numero: Peek segue più di 5.500 corrieri. Se la forma è comune a più corrieri, Peek chiede a quelli probabili e mostra quello che conosce il numero. Se lo conoscono in più, scegli il tuo; se mostra quello sbagliato, premi «Cambia» e scegli il corriere indicato nell'email. Se ricevi più numeri, aggiungili tutti.
 
 Segui le consegne su appuntamento con i trasportatori di IKEA in «Traccia e gestisci il tuo ordine» e con la telefonata del trasportatore.
 

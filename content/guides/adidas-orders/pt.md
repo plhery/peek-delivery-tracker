@@ -4,7 +4,7 @@ description: Onde segues a tua encomenda adidas em Portugal, quem a entrega, qua
 slug: seguimento-encomenda-adidas
 picture: Duas caixas de sapatilhas, uma aberta com um par de sapatilhas lá dentro, uma carrinha de entregas, e o Pip de pé em cima da caixa fechada.
 published: 2026-10-26
-updated: 2026-10-26
+updated: 2026-12-25
 ---
 
 Segues uma encomenda adidas na página Localizar encomendas, com o número da encomenda e o teu e-mail, e o pacote na hiperligação do e-mail de confirmação do envio. Em Portugal, a adidas envia com a Correos ou os CTT, e com a UPS a entrega expressa. Se consta como entregue e não a tens, espera 24 horas e comunica um problema de entrega, ou contacta a adidas.
@@ -119,7 +119,7 @@ Sim: cola no [Peek](/) o número de seguimento do e-mail de confirmação do env
 - Correos: 2 letras, 9 algarismos e `ES`, como `RR000000005ES`; `PR`, 15 algarismos e `C`; ou 16 ou 23 caracteres que começam por `P` ou `D` e outra letra e acabam em letra.
 - UPS: `1Z` e 16 letras ou algarismos.
 
-Para uma transportadora que este guia não nomeia, cola o número na mesma: o Peek segue mais de 5500 transportadoras. Se várias usarem a mesma forma de número, o Peek pergunta às prováveis e mostra a que o conhece. Se várias o conhecerem, carrega em «Escolher»; se mostrar a errada, carrega em «Alterar» e escolhe a certa. Os números de devolução funcionam da mesma forma.
+Para uma transportadora que este guia não nomeia, cola o número na mesma: o Peek segue mais de 5500 transportadoras. Se várias usarem a mesma forma de número, o Peek pergunta às prováveis e mostra a que o conhece. Se várias o conhecerem, escolhe a tua; se mostrar a errada, carrega em «Alterar» e escolhe a certa. Os números de devolução funcionam da mesma forma.
 
 Se um pacote muda de transportadora pelo caminho e a primeira nomeia a que fica com ele, o Peek mantém o histórico desde o início e segue a nova. O Peek mostra o que a transportadora publica. As reclamações, os reembolsos e as devoluções ficam com a adidas.
 

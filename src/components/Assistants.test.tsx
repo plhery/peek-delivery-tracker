@@ -76,7 +76,7 @@ describe('assistants in Settings', () => {
     await user.click(screen.getByRole('button', { name: 'Copy address' }));
     expect(copy).toHaveBeenCalledWith('https://peektracker.com/mcp');
     expect(screen.getByText('claude.example · Sees and adds parcels · not used yet')).toBeInTheDocument();
-    expect(screen.getByText('chatgpt.example · Sees, adds, edits and archives parcels · not used yet')).toBeInTheDocument();
+    expect(screen.getByText('chatgpt.example · Sees, adds, edits, archives and deletes parcels · not used yet')).toBeInTheDocument();
     // Personal tokens have no screen: none is listed, and none can be made.
     expect(screen.queryByText('Home script')).not.toBeInTheDocument();
     expect(screen.queryByText(/token|\/api\/parcels/i)).not.toBeInTheDocument();

@@ -1,6 +1,6 @@
 # Peek terms of use
 
-Effective: 17 November 2026
+Effective: 25 December 2026
 
 Peek follows parcels, on the web at [peektracker.com](https://peektracker.com)
 and in its iPhone and Android apps. These terms apply when you use the official
@@ -45,9 +45,9 @@ with them.
 ## Assistants and personal tokens
 
 - An assistant you connect, such as Claude or ChatGPT, acts on your account
-  within what you allowed: it sees your parcels and, if you allowed it, adds
-  and archives them. What it does with that access is between you and its
-  provider, whose own terms apply.
+  within what you allowed: it sees your parcels and, if you allowed it, adds,
+  edits, archives and deletes them. What it does with that access is between you
+  and its provider, whose own terms apply.
 - You can disconnect an assistant at any time in Settings › Assistants.
 - Peek is not made or endorsed by the companies behind these assistants.
 

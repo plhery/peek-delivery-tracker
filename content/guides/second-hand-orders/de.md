@@ -4,7 +4,7 @@ description: Kleinanzeigen-, willhaben-, Ricardo- und tutti.ch-Pakete verfolgen:
 slug: kleinanzeigen-sendungsverfolgung
 picture: Ein Handy mit einem Abgabecode, ein Paket mit handgeschriebenem Etikett, ein Lieferwagen und Pip, der darauf wartet.
 published: 2026-10-17
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 Ein verschickter Kauf auf Kleinanzeigen, willhaben, Ricardo oder tutti.ch läuft als reguläres Paket über DHL, Hermes, DPD oder die Post: Wer über „Sicher bezahlen“, PayLivery oder Käuferschutz+ zahlt, bekommt die Sendungsnummer automatisch über die Plattform, während das Geld bis nach der Zustellung verwahrt bleibt. Nur bei tutti.ch zahlst du direkt an den Verkäufer; die Sendungsnummer bekommst du, wenn er sie dir schickt. Für andere Plattformen gibt es eigene Ratgeber: [Vinted](guide:vinted-orders) und [eBay](guide:ebay-orders).
@@ -146,7 +146,7 @@ Eine Sendungsnummer hast du nur, wenn der Verkäufer sie dir schickt. Vorsicht b
 
 ## Kann ich das Paket außerhalb der Plattform verfolgen?
 
-Ja. Kopier die Nummer aus deinem Kauf und füg sie in [Peek](/) ein. Peek erkennt DHL, Hermes Deutschland, die Österreichische Post und die Schweizer Post an ihrer Nummer. Nutzen mehrere Versanddienste dieselbe Form, etwa 14 Ziffern, fragt Peek sie ab und zeigt, wer das Paket hat. Haben es mehrere, wählst du den, den die Plattform nennt, und mit „Paketdienst ändern“ beim Paket korrigierst du es später. Die österreichischen Netze von Hermes und DPD kennt Peek nicht eigens: Diese willhaben-Sendungen verfolgst du am besten in willhaben. Bestätigen, ein Problem melden und dein Geld zurückbekommen geht nur auf der Plattform.
+Ja. Kopier die Nummer aus deinem Kauf und füg sie in [Peek](/) ein. Peek erkennt DHL, Hermes Deutschland, die Österreichische Post und die Schweizer Post an ihrer Nummer. Nutzen mehrere Versanddienste dieselbe Form, etwa 14 Ziffern, fragt Peek sie ab und zeigt, wer das Paket hat. Haben es mehrere, wählst du den, den die Plattform nennt, und mit „Paketdienst ändern“ beim Paket korrigierst du es später. Bestätigen, ein Problem melden und dein Geld zurückbekommen geht nur auf der Plattform.
 
 :::sources
 - [Kleinanzeigen: So funktioniert der Kauf mit „Sicher bezahlen“](https://hilfe.kleinanzeigen.de/hc/de/articles/17211974127004-So-funktioniert-der-Kauf-mit-Sicher-bezahlen) – Adyen verwahrt das Geld, 48 Stunden, nur Deutschland, Benachrichtigung, 14 Tage

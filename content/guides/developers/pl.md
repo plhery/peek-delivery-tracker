@@ -4,7 +4,7 @@ description: Peek to open source (AGPL-3.0). Hostuj go u siebie, uruchom lokalni
 slug: sledzenie-przesylek-open-source
 picture: Pip, paczka z buzią, siedzi na otwartym laptopie, którego terminal wypisuje skany przesyłki linijka po linijce.
 published: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-25
 ---
 
 [Peek](/) to darmowy tracker przesyłek o otwartym kodzie: aplikacja webowa, API oraz aplikacje na iPhone’a i Androida są na GitHubie na licencji GNU AGPL 3.0, a dane od przewoźników odczytuje osobny silnik, Universal Parcel Scraper, darmowy do użytku niekomercyjnego. Peek nie ma publicznego API z kluczami, więc żeby śledzić przesyłki z własnego kodu, użyj scrapera: jako polecenia, biblioteki Node albo serwera HTTP, bez konta i bez klucza API. Możesz też postawić własnego Peeka albo uruchomić go na swoim komputerze z wymyślonymi przesyłkami.
@@ -37,7 +37,7 @@ Z zewnątrz jedyną drogą jest logowanie asystenta. Claude, ChatGPT, Gemini alb
 
 Przez Universal Parcel Scraper, silnik, który odczytuje dla Peeka dane od przewoźników. Ustala przewoźnika, czyta jego własną stronę, sięga po uniwersalne trackery tylko wtedy, gdy musi, i zwraca ten sam JSON dla każdego przewoźnika, z każdym skanem przypisanym do wspólnego etapu doręczenia.
 
-Jego README mówi o ponad 5500 przewoźnikach, obsługiwanych przez ponad 800 dedykowanych adapterów i uniwersalne trackery zapasowe. W jego benchmarku 100 przewoźników wybranych pod kątem kupujących w Europie adaptery zwracają historię dla 92, a ze wszystkimi trackerami zapasowymi dla 95, wobec 73 w przypadku najlepszego pojedynczego agregatora.
+Jego README mówi o ponad 5500 przewoźnikach, obsługiwanych przez ponad 3300 dedykowanych adapterów i uniwersalne trackery zapasowe. W jego benchmarku 100 przewoźników wybranych pod kątem kupujących w Europie adaptery zwracają historię dla 92, a ze wszystkimi trackerami zapasowymi dla 95, wobec 73 w przypadku najlepszego pojedynczego agregatora.
 
 Oprócz wiersza poleceń działa na trzy sposoby:
 
@@ -51,8 +51,8 @@ Zanim zaczniesz na nim budować:
 
 - **Odpowiada na jedno zapytanie naraz.** Zapisywanie przesyłek i ponowne ich sprawdzanie należą do ciebie: to właśnie tę część dokłada Peek.
 - **Niektóre strony przewoźników odpowiadają tylko przeglądarce.** Do nich potrzebuje Chromium, którym steruje przez opcjonalne pakiety, albo swojej usługi przeglądarkowej TRAWL. Obraz Dockera ma Chromium w środku.
-- **Trackery zapasowe trzeba włączyć.** Domyślnie włączony jest tylko UPU; Ship24, 17TRACK, Postal Ninja i Track718 czekają, aż je włączysz, a każdy włączony dostaje numer przesyłki.
-- **Zapytanie wysyła numer do przewoźnika**, razem z kodem pocztowym, linkiem albo cyframi telefonu, jeśli przewoźnik o nie prosi. Telemetrii nie ma.
+- **Trackery zapasowe trzeba włączyć.** Domyślnie włączony jest tylko UPU; pozostałe, takie jak Ship24 i 17TRACK, czekają, aż je włączysz, a każdy włączony dostaje numer przesyłki i podany kod pocztowy.
+- **Zapytanie wysyła numer do przewoźnika**, razem z kodem pocztowym, linkiem, cyframi telefonu albo numerem domu, jeśli przewoźnik o nie prosi. Telemetrii nie ma.
 
 ## Czy mogę hostować własnego Peeka?
 
@@ -60,9 +60,9 @@ Tak. Samodzielnie hostowany Peek to jeden stale działający kontener z aplikacj
 
 - **stacku Supabase** (Auth, PostgREST i Postgres) z przetestowaną kopią zapasową i odtwarzaniem;
 - **SMTP**, jeśli włączone jest logowanie e-mailem albo e-mail o dostarczeniu;
-- **hosta, który zbuduje Dockerfile i utrzyma kontener w działaniu.** Hosting serverless się nie nada: worker musi cały czas działać.
+- **hosta, który utrzyma kontener w działaniu.** Hosting serverless się nie nada: worker musi cały czas działać.
 
-Web push, powiadomienia na iPhonie (zespół Apple i klucz APNs) i na Androidzie (Firebase) są opcjonalne. Asystenci też: łączą się wszędzie tam, gdzie ustawiono `CANONICAL_ORIGIN`, chyba że `ASSISTANTS=off`; w przeciwnym razie nie ma `/mcp` ani `/oauth`. `PERSONAL_TOKENS=on` włącza osobiste tokeny dla twoich skryptów, tworzone przez API. [docs/DEPLOYMENT.md](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md) opisuje kroki: od bazy danych i logowania po aktualizacje, kopie zapasowe i przenosiny na inny host.
+Web push, powiadomienia na iPhonie (zespół Apple i klucz APNs) i na Androidzie (Firebase) są opcjonalne. Asystenci też: łączą się wszędzie tam, gdzie ustawiono `CANONICAL_ORIGIN`, chyba że `ASSISTANTS=off`; w przeciwnym razie nie ma `/mcp` ani `/oauth`. `PERSONAL_TOKENS=on` włącza osobiste tokeny dla twoich skryptów, tworzone przez API. [docs/SELF-HOSTING.md](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/SELF-HOSTING.md) opisuje kroki od bazy danych i logowania po aktualizacje i kopie zapasowe, a [docs/DEPLOYMENT.md](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md) części opcjonalne i przenosiny na inny host.
 
 ### Najpierw uruchom go na swoim komputerze
 
@@ -82,15 +82,15 @@ Zgłoś go do scrapera, bo przewoźnicy są właśnie tam. Na jego [stronie nowe
 
 Peek sam przyjmuje nowe wydania scrapera, więc przewoźnik nie wymaga żadnego pull requesta do Peeka. A aplikacja na iPhone’a odświeża listę przewoźników z serwera, więc nie trzeba też nowego wydania aplikacji.
 
-Nie masz konta na GitHubie? Daj znać Peekowi ze strony przesyłki, w przeglądarce, na iPhonie albo na Androidzie, z kontem Peeka lub bez:
+Nie masz konta na GitHubie? Najpierw poszukaj przewoźnika na stronie przesyłki, w przeglądarce, na iPhonie albo na Androidzie, z kontem Peeka lub bez:
 
 :::steps
-- Odpowiedz na pytanie | Gdy Peek nie znajduje przewoźnika dla przesyłki, jej strona pyta „Czy strona przewoźnika ją pokazuje?”. Wybierz „Tak”.
-- Wskaż przewoźnika | Pod pytaniem „Kto ją wiezie?” wpisz go w polu „Przewoźnik lub sklep” albo wklej jego link do śledzenia w polu „Strona śledzenia, jeśli masz link”. Wystarczy jedno z dwóch.
-- Wyślij | Wybierz „Wyślij”. Wraz z odpowiedzią idzie numer przesyłki i nic o tobie.
+- Odpowiedz na pytanie | Gdy Peek nie znajduje przewoźnika dla przesyłki, jej strona pyta „Wiesz, kto dostarcza przesyłkę?”. Wybierz przewoźnika, którego proponuje.
+- Przejrzyj listę | „Inny przewoźnik” albo, gdy Peek nikogo nie proponuje, „Wybierz przewoźnika” otwiera listę przewoźników: wyszukaj nazwę albo wklej adres strony śledzenia.
+- Nie ma go na liście? | Napisz na hello@peektracker.com i podaj nazwę przewoźnika oraz jego stronę śledzenia.
 :::
 
-Te odpowiedzi czyta człowiek, ale nikt nie może ci odpisać: jeśli chcesz odpowiedzi, napisz na hello@peektracker.com, adres podany na [stronie pomocy Peeka](https://peektracker.com/support.html). Jak Peek ustala przewoźnika na podstawie tego, co wklejasz, opisuje poradnik [Śledź przesyłkę, nawet gdy nie znasz przewoźnika](guide:track-without-carrier).
+hello@peektracker.com to adres podany na [stronie pomocy Peeka](https://peektracker.com/support.html). Jak Peek ustala przewoźnika na podstawie tego, co wklejasz, opisuje poradnik [Śledź przesyłkę, nawet gdy nie znasz przewoźnika](guide:track-without-carrier).
 
 :::sources
 - [Peek na GitHubie: README](https://github.com/plhery/peek-delivery-tracker) – co zawiera repozytorium, przewoźnicy w scraperze, uruchomienie lokalne, własny hosting, build na iPhone’a
@@ -102,9 +102,9 @@ Te odpowiedzi czyta człowiek, ale nikt nie może ci odpisać: jeśli chcesz odp
 - [Peek na GitHubie: Architecture](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/ARCHITECTURE.md) – logowanie asystentów i Home Assistant, GET /api/parcels, osobiste tokeny wyłączone
 - [Peek na GitHubie: konfiguracja asystentów na serwerze](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/assistants/settings.ts) – osobiste tokeny wyłączone, o ile PERSONAL_TOKENS nie jest włączone, ASSISTANTS
 - [Peek: Połącz Peek z Claude, ChatGPT lub Gemini](https://peektracker.com/pl/assistants) – droga dla asystentów
-- [Peek na GitHubie: Deployment](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md) – czego potrzeba do własnego hostingu, części opcjonalne, asystenci i osobiste tokeny na twojej instancji
+- [Peek na GitHubie: Self-hosting](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/SELF-HOSTING.md) – czego potrzeba do własnego hostingu, kroki, kopie zapasowe; części opcjonalne, asystenci i osobiste tokeny są w docs/DEPLOYMENT.md
 - [Peek na GitHubie: Contributing](https://github.com/plhery/peek-delivery-tracker/blob/main/CONTRIBUTING.md) – sprawdzenia przed pull requestem, przewoźnicy trafiają do scrapera, nowe wydania przyjmowane automatycznie
-- [Peek na GitHubie: opinia o przesyłce](https://github.com/plhery/peek-delivery-tracker/blob/main/src/peek/parcel/Feedback.tsx) – „Kto ją wiezie?”, gdy nie znaleziono przewoźnika, do wysłania wystarczy jedno z dwóch pól
-- [Peek: Help](https://peektracker.com/support.html) – zgłaszanie przewoźnika bez GitHuba, publiczne Issues, zgłoszenia bezpieczeństwa, kontakt
+- [Peek na GitHubie: pytanie o przewoźnika](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/CarrierQuestion.tsx) – „Wiesz, kto dostarcza przesyłkę?”, gdy nie znaleziono przewoźnika, proponowani przewoźnicy, „Inny przewoźnik”
+- [Peek: Help](https://peektracker.com/support.html) – publiczne Issues, zgłoszenia bezpieczeństwa, kontakt
 - [Peek: Terms of use](https://peektracker.com/terms.html) – darmowy, niekomercyjny projekt bez reklam
 :::

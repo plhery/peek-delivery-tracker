@@ -4,7 +4,7 @@ description: Como seguir encomendas do Allegro em Portugal: envio por Allegro Ku
 slug: seguir-encomenda-allegro
 picture: Uma encomenda num cacifo One Box aberto, um telemóvel com uma encomenda no ecrã e o Pip a correr para a levantar.
 published: 2026-10-17
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 O Allegro é um marketplace polaco (allegro.pl, allegro.cz, allegro.sk e allegro.hu), sem site próprio para Portugal. Os vendedores do allegro.pl podem enviar para Portugal por Allegro Kurier DPD ou Allegro Kurier DHL, se oferecerem esse método no anúncio (segundo o Allegro, 4 e 4 a 5 dias úteis de transporte, mais o tempo de envio do vendedor); na Polónia, as entregas seguem por Allegro One, InPost (incluindo Allegro Kurier24 InPost), DPD, DHL, ORLEN Paczka ou Pocztex. O número de seguimento aparece em «Moje przesyłki» (As minhas encomendas), em «Moje zakupy» (As minhas compras) e no e-mail que o Allegro envia quando o número é adicionado.
@@ -122,7 +122,7 @@ Com um vendedor profissional tens pelo menos 14 dias a partir do dia seguinte à
 
 ## Posso seguir uma encomenda do Allegro no Peek?
 
-Sim, com o número da transportadora. Copia-o de «Moje zakupy» e cola-o no [Peek](/). O Peek reconhece e segue sozinho os números Allegro One (`A0` ou `AD` e 8 caracteres, `AD0` e 14) e reconhece logo pela forma também a DPD Polónia (13 algarismos e uma letra) e a Pocztex (`PX` e 10 algarismos). Se uma forma for usada por várias transportadoras, como os 24 algarismos da InPost, `210` e 10 algarismos da ORLEN Paczka, 14 algarismos começados por `13` da DPD ou 11 algarismos da DHL, o Peek pergunta às transportadoras prováveis e mostra a que conhece o número. Se várias o conhecerem, toca em «Escolher»; se mostrar a errada, toca em «Alterar» e escolhe a que aparece nos detalhes da compra.
+Sim, com o número da transportadora. Copia-o de «Moje zakupy» e cola-o no [Peek](/). O Peek reconhece e segue sozinho os números Allegro One (`A0` ou `AD` e 8 caracteres, `AD0` e 14) e reconhece logo pela forma também a DPD Polónia (13 algarismos e uma letra) e a Pocztex (`PX` e 10 algarismos). Se uma forma for usada por várias transportadoras, como os 24 algarismos da InPost, `210` e 10 algarismos da ORLEN Paczka, 14 algarismos começados por `13` da DPD ou 11 algarismos da DHL, o Peek pergunta às transportadoras prováveis e mostra a que conhece o número. Se várias o conhecerem, escolhe a tua; se mostrar a errada, toca em «Alterar» e escolhe a que aparece nos detalhes da compra.
 
 O número da encomenda do Allegro não é um número de seguimento, e o Peek não o consegue seguir. O Peek mostra o que a transportadora publica. As comunicações de problemas, a proteção do comprador e os reembolsos ficam na tua conta Allegro.
 

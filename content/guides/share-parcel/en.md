@@ -4,7 +4,7 @@ description: Send someone a link to follow your parcel, no account needed. Choos
 slug: share-parcel-tracking-link
 picture: Pip, the parcel with a face, wearing a red ribbon and holding up a phone that shows a parcel link to a smiling friend.
 published: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-25
 ---
 
 To share a parcel's tracking in [Peek](/), open the parcel, tap its share button and send the link Peek makes: the person you send it to opens the parcel's page with no account. Turn on "Wrap as a gift" first, and the page keeps what's inside and who sent it a surprise until it's delivered, then shows your note.
@@ -13,11 +13,11 @@ Sharing works the same on the website and in the iPhone, iPad, Mac and Android a
 
 :::steps
 - Open the share sheet | On the parcel's page, tap the share button ("Share this parcel").
-- Choose what the link shows | Three switches, all off to start: "Show the full number", "Show its name" (only if the parcel has a name) and "Wrap as a gift". The card above them, "What they’ll see", shows the page as the link will.
+- Choose what the link shows | Up to four switches, all off to start: "Show the full number", "Show its name" (only if the parcel has a name), "Show the shop" (only if Peek knows the shop) and "Wrap as a gift". The card above them, "What they’ll see", shows the page as the link will.
 - Send the link | "Share…" opens your phone's or computer's own share menu, for Messages, WhatsApp or mail. Or tap "Copy" beside the link.
 :::
 
-Peek sends nothing by itself: the link goes only where you send it. Turn "Show the full number" or "Wrap as a gift" on or off later, and a link you already sent shows the change at once. "Show its name" counts only from the next time you tap "Share…" or "Copy".
+Peek sends nothing by itself: the link goes only where you send it. Turn "Show the full number" or "Wrap as a gift" on or off later, and a link you already sent shows the change at once. "Show its name" and "Show the shop" count only from the next time you tap "Share…" or "Copy".
 
 ## How do I share a parcel's tracking with someone?
 
@@ -39,7 +39,7 @@ They don't need an account: the link opens the parcel's page, marked "Shared wit
 
 | They see | They never see |
 | --- | --- |
-| Status, estimate, carrier, map and tracking history | A pickup code, a PIN, who signed for the parcel, a door number, a postcode, phone digits, or the recipient's name or address. A delivery just reads "Delivered". Nor your private note on the parcel, or its photos and PDFs |
+| Status, estimate, carrier, map and tracking history | A pickup code, a PIN, who signed for the parcel, a door number, the postcode or phone digits you gave, or the recipient's name or address. A delivery just reads "Delivered". Nor your private note on the parcel, or its photos and PDFs |
 | The tracking number, if "Show the full number" is on | Otherwise only its last few characters, such as "••• 0899", even in the carrier's scan wording |
 | The parcel's name, if "Show its name" is on | Otherwise, any name you gave it |
 

@@ -4,7 +4,7 @@ description: Onde segues a tua encomenda Zara em Portugal, o que quer dizer cada
 slug: seguimento-encomenda-zara
 picture: Um saco de papel com asas de corda ao lado de uma carrinha de entregas, e o Pip a espreitar de dentro do saco.
 published: 2026-10-25
-updated: 2026-10-25
+updated: 2026-12-25
 ---
 
 Segues a tua encomenda Zara na tua conta, na secção «Compras», ou, se compraste sem registo, no link de qualquer um dos e-mails sobre a encomenda. As páginas da Zara não dizem que transportadora leva a encomenda: se algo correr mal, contacta a Zara, que verifica a situação com a empresa de transporte. Tens 30 dias a contar do envio para devolver, grátis numa loja Zara.
@@ -118,7 +118,7 @@ A Zara trata da devolução nas 72 horas seguintes a recebê-la nas suas instala
 
 ## Posso seguir uma encomenda Zara no Peek?
 
-Sim, se tiveres o número da transportadora: cola-o no [Peek](/). A Zara não nomeia as suas transportadoras, por isso cola o número na mesma: o Peek segue mais de 5500 transportadoras. Se várias transportadoras usarem a mesma forma de número, o Peek pergunta às prováveis e mostra a que o conhece. Se várias o conhecerem, carrega em «Escolher»; se mostrar a errada, carrega em «Alterar» e escolhe a certa. Se cada entrega tiver o seu número, adiciona-os todos. A etiqueta de devolução tem o seu próprio número: cola-o da mesma forma.
+Sim, se tiveres o número da transportadora: cola-o no [Peek](/). A Zara não nomeia as suas transportadoras, por isso cola o número na mesma: o Peek segue mais de 5500 transportadoras. Se várias transportadoras usarem a mesma forma de número, o Peek pergunta às prováveis e mostra a que o conhece. Se várias o conhecerem, escolhe a tua; se mostrar a errada, carrega em «Alterar» e escolhe a certa. Se cada entrega tiver o seu número, adiciona-os todos. A etiqueta de devolução tem o seu próprio número: cola-o da mesma forma.
 
 Os estados da Zara, de `Comprado` a `Entregue ao cliente`, vês na tua conta ou no link dos seus e-mails.
 

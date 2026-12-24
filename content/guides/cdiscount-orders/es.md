@@ -4,7 +4,7 @@ description: Si Cdiscount envía a España, qué transportista lleva tu pedido, 
 slug: seguimiento-pedido-cdiscount
 picture: Una fila de taquillas de paquetes, una pila de cajas de todos los tamaños y Pip asomándose por una taquilla abierta.
 published: 2026-10-17
-updated: 2026-10-28
+updated: 2026-12-25
 ---
 
 Cdiscount vende en línea en cdiscount.com, una web en francés, y entrega en Francia continental y en otros nueve países europeos, España incluida. El seguimiento está en tu cuenta de cliente, en «Mes commandes» (mis pedidos), y el correo de envío nombra al transportista. Los paquetes de Cdiscount viajan con Colissimo, Chronopost, DPD, Mondial Relay o Relais Colis, o con cita si son grandes. Los vendedores del Marketplace que envían ellos mismos usan su propio transportista, con número de seguimiento solo si el envío lo lleva.
@@ -147,7 +147,7 @@ Las normas de la UE te dan 14 días desde la entrega para desistir de una compra
 
 Sí, con el número del transportista: cópialo de «Suivre ma livraison» o del correo de envío y pégalo en [Peek](/). Peek reconoce solo por la forma los números de Colissimo de una cifra, una letra y 11 cifras, los de Chronopost que empiezan por `XR`, `XT`, `XU`, `XW`, `XY` o `PZ`, los de Relais Colis que empiezan por `CC` y los de DPD France de `250` y 12 cifras. Con un número de C Chez Vous, Peek pregunta a C Chez Vous y lo nombra en cuanto C Chez Vous conoce el número.
 
-Si una forma la usan varios transportistas, como las 14 cifras de DPD y Chronopost, Peek pregunta a los transportistas probables y muestra el que conoce el número. Si lo conocen varios, pulsa «Elegir» y escoge el del correo de envío; si muestra solo uno y no es el bueno, pulsa «Cambiar». Con 8, 10 o 12 cifras, puede que Peek no nombre a Mondial Relay por sí solo: pulsa «Cambiar» y elige Mondial Relay.
+Si una forma la usan varios transportistas, como las 14 cifras de DPD y Chronopost, Peek pregunta a los transportistas probables y muestra el que conoce el número. Si lo conocen varios, elige el del correo de envío; si muestra solo uno y no es el bueno, pulsa «Cambiar». Con 8, 10 o 12 cifras, puede que Peek no nombre a Mondial Relay por sí solo: pulsa «Cambiar» y elige Mondial Relay.
 
 Si el paquete de un vendedor cambia de transportista en el camino y el primero nombra al que toma el relevo, Peek conserva el historial desde el principio y cambia cuando se mueve el seguimiento del nuevo transportista. Peek muestra lo que publica el transportista; los avisos de problemas, los reembolsos y las devoluciones se quedan en tu cuenta de Cdiscount.
 

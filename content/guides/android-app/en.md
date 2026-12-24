@@ -4,7 +4,7 @@ description: Peek for Android is on Google Play and F-Droid, and also in Peek's 
 slug: parcel-tracker-app-android
 picture: An Android phone with the Parcels widget on its home screen, and Pip, the parcel with a face, peeking over the top of the phone.
 published: 2026-11-19
-updated: 2026-12-15
+updated: 2026-12-25
 ---
 
 Peek for Android is on [Google Play](https://play.google.com/store/apps/details?id=com.plhery.peekdeliverytracker) and [F-Droid](https://f-droid.org/packages/com.plhery.peekdeliverytracker/), and also in Peek's own F-Droid repository and on GitHub. It needs Android 12 or later and no account, and it adds a "Parcels" widget to your home screen and "Add to Peek" to your share sheet.
@@ -47,15 +47,15 @@ Notifications in each build are explained in [parcel delivery notifications](gui
 
 Android 12 or later, in both builds. A device without a camera on its back can still install it, just without the scanner.
 
-It speaks ten languages: English, German, French, Italian, Spanish, Portuguese, Brazilian Portuguese, Polish, Russian and Simplified Chinese. Choose one in "Settings" › "Preferences" › "Language" (Settings opens from the Account button at the top of Deliveries), or in Android's own per-app language setting. Choosing it in Peek's Settings leaves "Add to Peek", the widget's name in the picker and the "Add a parcel" shortcut in your phone's language; the widget's own words follow Peek's.
+It speaks eleven languages: English, German, French, Italian, Spanish, Portuguese, Brazilian Portuguese, Polish, Russian, Ukrainian and Simplified Chinese. Choose one in "Settings" › "Preferences" › "Language" (Settings opens from the Account button at the top of Deliveries), or in Android's own per-app language setting. Choosing it in Peek's Settings leaves "Add to Peek", the widget's name in the picker and the "Add a parcel" shortcut in your phone's language; the widget's own words follow Peek's.
 
 ## Can I use Peek on Android without an account?
 
-Yes. Paste a tracking number on the first screen and Peek tracks it, listed on that phone only; the widget and the next-parcel shortcut work too. Deliveries shows "All your parcels in one place", with "On this device only, for now." and a "Sign in" button.
+Yes. Paste a tracking number on the first screen and Peek tracks it, listed on that phone only; the widget and the next-parcel shortcut work too. Deliveries shows "All your parcels in one place", with "On all your devices and in ChatGPT, added from your emails, and much more." and a "Sign in" button.
 
 Peek forgets a parcel you looked up 30 days after delivery; the app then keeps its last answer, marked "No longer updated", until you delete it. "Settings" › "On this device" › "Forget all" forgets them all at once. The phone's own backups carry the parcels it follows and Peek's preferences.
 
-An account adds the same list on every device and on peektracker.com, the passport and friends, delivery emails and "Add parcels by email" ([adding parcels by email](guide:add-parcels-by-email)). Sign in with "Continue with Google" or "Sign in with email"; there's no Sign in with Apple on Android. "Explore the demo", on the Sign in screen, needs no account either. [Using Peek without an account](guide:account-or-guest) compares the two.
+An account adds the same list on every device and on peektracker.com, Friends, delivery emails and "Add parcels by email" ([adding parcels by email](guide:add-parcels-by-email)). Sign in with "Continue with Google", "Sign in with email" or "Continue with Apple", which goes through Peek's website. "Explore the demo", on the Sign in screen, needs no account either. [Using Peek without an account](guide:account-or-guest) compares the two.
 
 ## How do I add the Peek widget to my home screen?
 

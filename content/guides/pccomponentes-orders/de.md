@@ -4,7 +4,7 @@ description: Ob PcComponentes nach Deutschland liefert, wer deine Bestellung bri
 slug: pccomponentes-sendungsverfolgung
 picture: Ein hoher Karton für einen PC-Tower und ein Monitorkarton auf einer Sackkarre, ein Lieferwagen und Pip an einer offenen Haustür.
 published: 2026-10-17
-updated: 2026-10-17
+updated: 2026-12-25
 ---
 
 PcComponentes ist ein spanischer Onlineshop für Computer, Komponenten und Elektronik, mit einer deutschen Seite: pccomponentes.de. Einen festen Paketdienst gibt es nicht. PcComponentes verschickt mit der Transportagentur, „die zu diesem Zeitpunkt verfügbar ist“, und schreibt dir beim Versand eine E-Mail mit der Agentur und der Sendungsverfolgungsnummer. Den Status siehst du in deinem Kundenkonto unter „Bestellungen, Rückgaben und Rechnungen“. Ein Artikel eines Marktplatz-Verkäufers kommt von diesem Verkäufer.
@@ -106,7 +106,7 @@ Ist das Produkt abgeholt oder bei PcComponentes eingegangen, ist die Rücksendun
 
 ## Kann ich ein PcComponentes-Paket in Peek verfolgen?
 
-Ja, mit der Nummer der Agentur. Kopier sie aus der Versandmail und füg sie in [Peek](/) ein, egal welche Agentur es ist: Peek verfolgt mehr als 5.500 Paketdienste. Haben mehrere Paketdienste dasselbe Nummernformat, fragt Peek die wahrscheinlichen ab und zeigt dir den, der die Nummer kennt. Kennen sie mehrere, tipp auf „Wählen“; zeigt Peek den falschen, tipp auf „Ändern“ und wähl die Agentur aus der E-Mail.
+Ja, mit der Nummer der Agentur. Kopier sie aus der Versandmail und füg sie in [Peek](/) ein, egal welche Agentur es ist: Peek verfolgt mehr als 5.500 Paketdienste. Haben mehrere Paketdienste dasselbe Nummernformat, fragt Peek die wahrscheinlichen ab und zeigt dir den, der die Nummer kennt. Kennen sie mehrere, wähl deinen; zeigt Peek den falschen, tipp auf „Ändern“ und wähl die Agentur aus der E-Mail.
 
 Ein Artikel eines Marktplatz-Verkäufers hat nur dann eine eigene Nummer, wenn der Verkäufer ihn mit Sendungsverfolgung verschickt. Wechselt ein Paket unterwegs den Paketdienst und nennt der erste den neuen, behält Peek den Verlauf von Anfang an und folgt dem neuen Paketdienst. Die Bestellnummer von PcComponentes ist keine Sendungsnummer: Peek kann sie nicht verfolgen.
 

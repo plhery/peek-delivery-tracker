@@ -4,7 +4,7 @@ description: Paste a tracking number, a carrier's link or the whole shipping ema
 slug: track-parcel-without-knowing-carrier
 picture: Pip, the parcel with a face, reading a long shipping email pasted into a search field, while three delivery vans wait behind a big question mark.
 published: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-25
 ---
 
 You don't need to know the carrier to track a parcel: paste its tracking number, the carrier's tracking link or the whole shipping email or text into the field on [Peek](/), and Peek picks out the number, works out the carrier and opens the parcel's page. On peektracker.com there's no account to make, and Peek follows parcels across more than 5,500 carriers.
@@ -16,7 +16,7 @@ You don't need to know the carrier to track a parcel: paste its tracking number,
 - Choose "Track" | The parcel opens on its own page, and the home page lists it on this device.
 :::
 
-The apps read a pasted text the same way: the + button opens "Add a parcel", with "Paste", and you can share a text or link to "Add to Peek" (see [Peek for iPhone, iPad and Mac](guide:iphone-app) and [Peek for Android](guide:android-app)). Signed in on the website, "Add parcel" at the top of your deliveries opens a sheet that reads a pasted text or link too, but without the list of several numbers, the typo suggestion or the notes on shop order numbers.
+The apps read a pasted text the same way: the + button opens "Add a parcel", with "Paste", and you can share a text or link to "Add to Peek" (see [Peek for iPhone, iPad and Mac](guide:iphone-app) and [Peek for Android](guide:android-app)). Signed in on the website, "Add parcel" at the top of your deliveries opens a sheet that reads a pasted text or link too, but without the typo suggestion or the notes on shop order numbers.
 
 ## Can I track a parcel without knowing the carrier?
 
@@ -32,16 +32,16 @@ Yes. Paste the whole email or text message, or only the carrier's link, and Peek
 
 - A carrier's link counts through its tracking number; a number elsewhere in a link, such as a shop's help page, doesn't.
 - A number whose shape proves its carrier is always picked out. Each line is read on its own.
-- A plainer number is read when it's the message's only number, the only one on a line about tracking, or one the email calls a tracking number in English, German, French, Italian, Spanish, Portuguese, Polish, Russian or Chinese.
-- No part of an order number is taken for the tracking number, and two unlabelled numbers with nothing to tell them apart aren't read.
+- A plainer number is read when it's the message's only number, the only one on a line about tracking, or one the email calls a tracking number in English, German, French, Italian, Spanish, Portuguese, Polish, Russian, Ukrainian or Chinese.
+- No part of an order number is taken for the tracking number, and two unlabelled numbers in a message with nothing to tell them apart aren't read.
 
 Otherwise Peek says "Peek couldn’t find a tracking number. Paste the number or a tracking link." [How to find your tracking number](guide:find-tracking-number) shows where to look.
 
 ## What if the email has several tracking numbers?
 
-Peek lists them, and you track them one at a time. Numbers whose carriers are certain appear under, say, "3 tracking numbers in this text", each once, with its carrier, in the order written; one whose check digit doesn't add up is left out. The first is selected: pick another if you like, then choose "Track this one", which in the apps takes the place of "Add parcel".
+Peek lists them. Numbers whose carriers are certain appear under, say, "3 tracking numbers in this text", each once, with its carrier, in the order written; one whose check digit doesn't add up is left out. On the home page you track them one at a time: the first is selected, so pick another if you like, then choose "Track this one". In the apps and the signed-in website's sheet, up to 10 come ticked: untick any you don't want, then choose, say, "Add 3 parcels".
 
-Without an account, the list ends with "Following all of them?" and a "Sign in and Peek keeps them together" button. With an account, you can forward the shipping email instead and Peek adds every parcel in it: see [adding parcels by email](guide:add-parcels-by-email). The signed-in website's sheet shows no list, so paste the number you want there on its own.
+Without an account, the list ends with "Following all of them?" and a "Sign in and Peek keeps them together" button. With an account, you can forward the shipping email instead and Peek adds every parcel in it: see [adding parcels by email](guide:add-parcels-by-email).
 
 ## What if more than one carrier knows my number?
 

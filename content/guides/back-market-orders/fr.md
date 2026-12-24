@@ -4,7 +4,7 @@ description: Suivi commande Back Market : où trouver le numéro de suivi, quel 
 slug: suivi-commande-back-market
 picture: Un smartphone reconditionné et un ordinateur portable avec une étiquette verte à côté d'une camionnette de livraison, et Pip debout sur l'ordinateur portable.
 published: 2026-10-27
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 Sur Back Market, chaque commande est préparée et expédiée directement par un reconditionneur professionnel (en général sous 1 jour ouvré, avec le transporteur de son choix, par exemple Chronopost, Colissimo ou DHL en France, DHL, FedEx ou UPS en Belgique). Tu reçois le numéro de suivi sous 24 heures dans « Mes commandes » et dans l'e-mail d'expédition. Si un colis tarde, disparaît ou arrive abîmé, clique sur « Obtenir de l'aide » sur la commande pour contacter le vendeur (Back Market peut intervenir si besoin) ; tu as 30 jours pour un retour et une garantie commerciale d'au moins 12 mois.
@@ -110,7 +110,7 @@ Oui, avec le numéro de suivi du transporteur : copie-le depuis « Suivre mon co
 | UPS | `1Z` et 16 lettres ou chiffres, comme `1Z0000000000000000` |
 | DHL Express | `JD01` et 16 chiffres, comme `JD014600000000000000` |
 
-Les numéros FedEx de 12 chiffres et les numéros d'expédition DHL Express de 10 chiffres partagent leur forme avec ceux d'autres transporteurs. Peek interroge alors les transporteurs probables et affiche celui qui connaît le numéro. Si plusieurs le connaissent, appuie sur « Choisir » ; s'il affiche le mauvais, appuie sur « Changer » et choisis le bon transporteur ; en France, l'e-mail d'expédition le nomme. Pour un transporteur que ce guide ne nomme pas, colle son numéro quand même : Peek suit plus de 5 500 transporteurs. Si ta commande vient de plusieurs vendeurs, ajoute chaque numéro.
+Les numéros FedEx de 12 chiffres et les numéros d'expédition DHL Express de 10 chiffres partagent leur forme avec ceux d'autres transporteurs. Peek interroge alors les transporteurs probables et affiche celui qui connaît le numéro. Si plusieurs le connaissent, choisis le tien ; s'il affiche le mauvais, appuie sur « Changer » et choisis le bon transporteur ; en France, l'e-mail d'expédition le nomme. Pour un transporteur que ce guide ne nomme pas, colle son numéro quand même : Peek suit plus de 5 500 transporteurs. Si ta commande vient de plusieurs vendeurs, ajoute chaque numéro.
 
 Si un colis change de transporteur en route et que le premier nomme celui qui prend le relais, Peek garde l'historique depuis le début et suit le nouveau transporteur. Peek affiche ce que publie le transporteur. Les réclamations, remboursements, retours et réparations sous garantie se font chez Back Market et le vendeur.
 

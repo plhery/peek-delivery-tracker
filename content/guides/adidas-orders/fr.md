@@ -4,7 +4,7 @@ description: Où suivre ta commande adidas en France, en Belgique et en Suisse, 
 slug: suivi-commande-adidas
 picture: Deux boîtes à chaussures, l'une ouverte avec une paire de baskets, une camionnette de livraison, et Pip debout sur la boîte fermée.
 published: 2026-10-26
-updated: 2026-10-26
+updated: 2026-12-25
 ---
 
 Tu suis une commande adidas sur la page « Suivi de commande », avec ton numéro de commande et ton adresse e-mail, et le colis lui-même par le lien de l'e-mail d'expédition. En France, adidas livre avec Chronopost ou Colissimo, et UPS pour l'express ; en Belgique avec DPD, et UPS pour l'express ; en Suisse avec la Poste suisse. Si le suivi indique « livré » sans que tu aies rien reçu, attends 24 heures, puis signale un problème de livraison à adidas.
@@ -137,7 +137,7 @@ Oui : colle le numéro de suivi de l'e-mail d'expédition dans [Peek](/). Peek r
 - UPS : `1Z` et 16 lettres ou chiffres.
 - La Poste suisse : 18 chiffres commençant par `98` ou `99`, ou 2 lettres, 9 chiffres et `CH`, comme `RR000000005CH`.
 
-Les numéros DPD de 14 chiffres partagent leur forme avec d'autres transporteurs. Peek interroge alors les transporteurs probables et affiche celui qui connaît le numéro. Si plusieurs le connaissent, appuie sur « Choisir » ; s'il affiche le mauvais, appuie sur « Changer » et choisis le bon transporteur. Pour un transporteur que ce guide ne nomme pas, colle son numéro quand même : Peek suit plus de 5 500 transporteurs. Les numéros de retour fonctionnent de la même façon.
+Les numéros DPD de 14 chiffres partagent leur forme avec d'autres transporteurs. Peek interroge alors les transporteurs probables et affiche celui qui connaît le numéro. Si plusieurs le connaissent, choisis le tien ; s'il affiche le mauvais, appuie sur « Changer » et choisis le bon transporteur. Pour un transporteur que ce guide ne nomme pas, colle son numéro quand même : Peek suit plus de 5 500 transporteurs. Les numéros de retour fonctionnent de la même façon.
 
 Si un colis change de transporteur en route et que le premier nomme celui qui prend le relais, Peek garde l'historique depuis le début et suit le nouveau transporteur. Peek affiche ce que publie le transporteur. Les réclamations, remboursements et retours se font chez adidas.
 

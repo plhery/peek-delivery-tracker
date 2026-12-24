@@ -4,7 +4,7 @@ description: Czy Cdiscount wysyła do Polski, który przewoźnik dostarcza zamó
 slug: sledzenie-zamowienia-cdiscount
 picture: Rząd skrytek automatu paczkowego, stos kartonów różnej wielkości i Pip wyglądający z otwartej skrytki.
 published: 2026-10-17
-updated: 2026-10-28
+updated: 2026-12-25
 ---
 
 Cdiscount sprzedaje online na cdiscount.com, stronie po francusku, i dostarcza do Francji kontynentalnej i do dziewięciu innych krajów Europy. Polski wśród nich nie ma: do takich krajów Cdiscount odsyła do ColisExpat, swojego partnera od dalszej wysyłki. Śledzenie znajdziesz na koncie klienta, w „Mes commandes” (moje zamówienia), a e-mail o wysyłce podaje przewoźnika. Paczki Cdiscount wożą Colissimo, Chronopost, DPD, Mondial Relay albo Relais Colis, a duże przedmioty przyjeżdżają po umówieniu terminu. Sprzedawcy z marketplace’u, którzy wysyłają sami, korzystają z własnego przewoźnika, a numer przesyłki dają tylko przy wysyłce śledzonej.
@@ -147,7 +147,7 @@ Przepisy UE dają ci 14 dni od dostawy na odstąpienie od zakupu przez internet,
 
 Tak, numerem przesyłki przewoźnika: skopiuj go z „Suivre ma livraison” albo z e-maila o wysyłce i wklej do [Peek](/). Po samym kształcie Peek rozpoznaje numery Colissimo z cyfrą, literą i 11 cyframi, numery Chronopost zaczynające się od `XR`, `XT`, `XU`, `XW`, `XY` albo `PZ`, numery Relais Colis z `CC` oraz numery DPD France z `250` i 12 cyframi. Numer C Chez Vous Peek sprawdza w C Chez Vous i wskazuje przewoźnika, gdy C Chez Vous zna numer.
 
-Gdy kilka firm ma numery tego samego kształtu, jak 14 cyfr u DPD i Chronopost, Peek pyta prawdopodobnych przewoźników i pokazuje tego, który zna numer. Jeśli zna go kilku, naciśnij „Wybierz” i wybierz tego z e-maila o wysyłce; jeśli Peek pokaże tylko jednego i to zły, naciśnij „Zmień”. Przy 8, 10 lub 12 cyfrach Peek może sam nie wskazać Mondial Relay: wtedy naciśnij „Zmień” i wybierz Mondial Relay.
+Gdy kilka firm ma numery tego samego kształtu, jak 14 cyfr u DPD i Chronopost, Peek pyta prawdopodobnych przewoźników i pokazuje tego, który zna numer. Jeśli zna go kilku, wybierz tego z e-maila o wysyłce; jeśli Peek pokaże tylko jednego, i to złego, naciśnij „Zmień”. Przy 8, 10 lub 12 cyfrach Peek może sam nie wskazać Mondial Relay: wtedy naciśnij „Zmień” i wybierz Mondial Relay.
 
 Jeśli paczka sprzedawcy zmieni po drodze przewoźnika, a pierwszy przewoźnik wskaże tego, który ją przejmuje, Peek zachowuje historię od początku i przełącza się, gdy ruszy śledzenie nowego przewoźnika. Peek pokazuje to, co publikuje przewoźnik; zgłoszenia, zwroty pieniędzy i zwroty towaru zostają na twoim koncie Cdiscount.
 

@@ -4,7 +4,7 @@ description: Manda un link per seguire il tuo pacco, senza account. Scegli se mo
 slug: condividere-tracking-pacco
 picture: Pip, il pacco con la faccia, porta un fiocco rosso e mostra a un'amica sorridente un telefono con il link di un pacco.
 published: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-25
 ---
 
 Per condividere il tracciamento di un pacco in [Peek](/), apri il pacco, tocca il suo pulsante di condivisione e manda il link che crea Peek: chi lo riceve apre la pagina del pacco senza account. Se prima attivi «Incarta come regalo», la pagina tiene nascosti il contenuto e il mittente fino alla consegna, poi mostra il tuo biglietto.
@@ -13,11 +13,11 @@ La condivisione funziona allo stesso modo sul sito e nelle app per iPhone, iPad,
 
 :::steps
 - Apri la finestra di condivisione | Nella pagina del pacco, tocca il pulsante di condivisione («Condividi questo pacco»).
-- Scegli cosa mostra il link | Tre interruttori, all'inizio tutti spenti: «Mostra il numero completo», «Mostra il suo nome» (solo se il pacco ha un nome) e «Incarta come regalo». La scheda sopra, «Cosa mostra il link», mostra la pagina come la mostrerà il link.
+- Scegli cosa mostra il link | Fino a quattro interruttori, all'inizio tutti spenti: «Mostra il numero completo», «Mostra il suo nome» (solo se il pacco ha un nome), «Mostra il negozio» (solo se Peek conosce il negozio) e «Incarta come regalo». La scheda sopra, «Cosa mostra il link», mostra la pagina come la mostrerà il link.
 - Manda il link | «Condividi…» apre il menu di condivisione del telefono o del computer, per Messaggi, WhatsApp o e-mail. Oppure tocca «Copia» accanto al link.
 :::
 
-Peek non manda niente da solo: il link va solo dove lo mandi tu. Se più tardi attivi o disattivi «Mostra il numero completo» o «Incarta come regalo», un link già inviato mostra subito la modifica. «Mostra il suo nome» conta solo dalla prossima volta che tocchi «Condividi…» o «Copia».
+Peek non manda niente da solo: il link va solo dove lo mandi tu. Se più tardi attivi o disattivi «Mostra il numero completo» o «Incarta come regalo», un link già inviato mostra subito la modifica. «Mostra il suo nome» e «Mostra il negozio» contano solo dalla prossima volta che tocchi «Condividi…» o «Copia».
 
 ## Come condivido il tracciamento di un pacco con qualcuno?
 
@@ -39,7 +39,7 @@ Non le serve un account: il link apre la pagina del pacco, con la scritta «Cond
 
 | Vede | Non vede mai |
 | --- | --- |
-| Stato, stima, corriere, mappa e cronologia del tracciamento | Un codice di ritiro, un PIN, chi ha firmato alla consegna, un numero civico, un CAP, cifre del telefono, o il nome o l'indirizzo del destinatario. Una consegna dice solo «Consegnato». Né la tua nota privata sul pacco, né le sue foto e i suoi PDF |
+| Stato, stima, corriere, mappa e cronologia del tracciamento | Un codice di ritiro, un PIN, chi ha firmato alla consegna, un numero civico, il CAP o le cifre del telefono che hai indicato, o il nome o l'indirizzo del destinatario. Una consegna dice solo «Consegnato». Né la tua nota privata sul pacco, né le sue foto e i suoi PDF |
 | Il numero di tracciamento, se «Mostra il numero completo» è attivo | Altrimenti solo gli ultimi caratteri, come «••• 0899», anche nel testo delle scansioni del corriere |
 | Il nome del pacco, se «Mostra il suo nome» è attivo | Altrimenti nessun nome che gli hai dato |
 

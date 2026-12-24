@@ -4,7 +4,7 @@ description: Benachrichtigungen, wenn dein Paket sich bewegt, in Zustellung geht
 slug: paket-benachrichtigungen
 picture: Ein Handy leuchtet mit einer Zustellbenachrichtigung auf, und daneben läutet Pip, das Paket mit Gesicht, eine kleine Glocke.
 published: 2026-11-19
-updated: 2026-11-25
+updated: 2026-12-25
 ---
 
 Peek schickt dir eine Benachrichtigung, wenn es Neues von deinem Paket gibt, im Browser auf peektracker.com oder in der Peek-App auf iPhone, iPad, Mac und Android. Du wählst, wie viel Peek dir meldet, „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“, und mit einem Konto kann Peek dir auch eine E-Mail schicken, wenn ein Paket abholbereit ist, vor dem letzten Abholtag und wenn es zugestellt ist.
@@ -47,9 +47,9 @@ Was jeder Schritt bedeutet: [Sendungsstatus erklärt](guide:tracking-statuses). 
 
 Ja, Paket für Paket. Auf der Website hat die Seite eines Pakets einen Knopf „Sag mir Bescheid“: Bevor sich das Paket bewegt hat, steht dort „Sag mir Bescheid, wenn sich etwas tut“, und solange der Paketdienst noch unbekannt ist, „Sag mir Bescheid, wenn es gefunden ist“. Wähle unter „Mitteilungen für“ zwischen „Jeden Scan“, „Wichtige Schritte“ und „Nur die Zustellung“, dann „Einschalten“. Es „Funktioniert auch, wenn diese Seite geschlossen ist. Endet mit der Zustellung.“ Ist es an, gibt „Für jedes Paket in diesem Browser“ den Paketen, die du dort verfolgst, dieselben Benachrichtigungen.
 
-In den Apps ohne Konto bietet Einstellungen › „Mitteilungen“ unter „Welche Aktualisierungen?“ dieselben drei Möglichkeiten, gespeichert auf dem Gerät für jedes Paket, das es verfolgt. Bis du wählst, bekommt jedes Paket, das noch unterwegs ist, jeden Scan, bis es sich bewegt, danach die wichtigen Schritte. Der Schalter der Seite schaltet alle ab, die Glocke eines Pakets nur seine. Die iPhone-App fragt nach der Erlaubnis, sobald zum ersten Mal ein Paket aufs Handy kommt; die Android-App lädt dich mit „Lieferupdates erhalten“ in deiner Liste ein, solange ein Paket unterwegs ist. Auf dem Mac ist es der Tab „Mitteilungen“ im Fenster „Einstellungen“.
+In den Apps ohne Konto bietet Einstellungen › „Mitteilungen“ unter „Welche Aktualisierungen?“ dieselben drei Möglichkeiten, gespeichert auf dem Gerät für jedes Paket, das es verfolgt. Bis du wählst, bekommt jedes Paket, das noch unterwegs ist, jeden Scan, wenn es sich beim Hinzufügen noch nicht bewegt hatte, sonst die wichtigen Schritte. Der Schalter der Seite schaltet alle ab, die Glocke eines Pakets nur seine. Die iPhone-App fragt nach der Erlaubnis, sobald zum ersten Mal ein Paket aufs Handy kommt; die Android-App lädt dich mit „Lieferupdates erhalten“ in deiner Liste ein, solange ein Paket unterwegs ist. Auf dem Mac ist es der Tab „Mitteilungen“ im Fenster „Einstellungen“.
 
-Ohne Konto zeigen Benachrichtigungen nie den Namen oder die Nummer des Pakets, Peek kann dir keine E-Mail schicken, und „Sag mir Bescheid“ gibt es nicht mehr, sobald die Reise vorbei ist.
+Ohne Konto zeigen Benachrichtigungen nie die Nummer des Pakets, Peek kann dir keine E-Mail schicken, und „Sag mir Bescheid“ gibt es nicht mehr, sobald die Reise vorbei ist.
 
 ## Warum zeigt der Browser auf meinem iPhone keine Benachrichtigungen an?
 

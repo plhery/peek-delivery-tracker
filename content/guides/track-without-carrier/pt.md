@@ -4,7 +4,7 @@ description: Cola o número de seguimento, a ligação da transportadora ou o e-
 slug: seguir-encomenda-sem-saber-transportadora
 picture: O Pip, a encomenda com cara, a ler um longo e-mail de envio colado num campo de pesquisa, enquanto três carrinhas de entregas esperam atrás de um grande ponto de interrogação.
 published: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-25
 ---
 
 Não precisas de saber a transportadora para seguir uma encomenda: cola o número de seguimento, a ligação de seguimento da transportadora ou o e-mail ou SMS de envio inteiro no campo do [Peek](/), e o Peek encontra o número, descobre a transportadora e abre a página da encomenda. Em peektracker.com não tens de criar conta, e o Peek segue encomendas de mais de 5500 transportadoras.
@@ -16,7 +16,7 @@ Não precisas de saber a transportadora para seguir uma encomenda: cola o númer
 - Escolhe «Seguir» | A encomenda abre-se na sua própria página, e a página inicial passa a mostrá-la na lista deste dispositivo.
 :::
 
-As apps leem um texto colado da mesma forma: o botão + abre «Adicionar uma encomenda», com «Colar», e podes partilhar um texto ou uma ligação com «Adicionar ao Peek» (vê [o Peek para iPhone, iPad e Mac](guide:iphone-app) e [o Peek para Android](guide:android-app)). Com sessão iniciada no site, «Adicionar encomenda», no topo das tuas entregas, abre um painel que também lê um texto ou uma ligação colados, mas sem a lista de vários números, a sugestão para gralhas nem os avisos sobre números de pedido de lojas.
+As apps leem um texto colado da mesma forma: o botão + abre «Adicionar uma encomenda», com «Colar», e podes partilhar um texto ou uma ligação com «Adicionar ao Peek» (vê [o Peek para iPhone, iPad e Mac](guide:iphone-app) e [o Peek para Android](guide:android-app)). Com sessão iniciada no site, «Adicionar encomenda», no topo das tuas entregas, abre um painel que também lê um texto ou uma ligação colados, mas sem a sugestão para gralhas nem os avisos sobre números de pedido de lojas.
 
 ## Posso seguir uma encomenda sem saber a transportadora?
 
@@ -32,16 +32,16 @@ Sim. Cola o e-mail ou o SMS inteiro, ou só a ligação da transportadora, e o P
 
 - A ligação de uma transportadora conta pelo número de seguimento que contém; um número noutra parte de uma ligação, como a página de ajuda de uma loja, não conta.
 - Um número cujo formato prova a transportadora é sempre encontrado. Cada linha é lida à parte.
-- Um número menos característico é lido quando é o único da mensagem, o único numa linha sobre o seguimento ou um que o e-mail chama número de seguimento em inglês, alemão, francês, italiano, espanhol, português, polaco, russo ou chinês.
-- Nenhuma parte de um número de pedido é tomada pelo número de seguimento, e dois números sem identificação que nada distingue não são lidos.
+- Um número menos característico é lido quando é o único da mensagem, o único numa linha sobre o seguimento ou um que o e-mail chama número de seguimento em inglês, alemão, francês, italiano, espanhol, português, polaco, russo, ucraniano ou chinês.
+- Nenhuma parte de um número de pedido é tomada pelo número de seguimento, e, numa mensagem, dois números sem identificação que nada distingue não são lidos.
 
 Caso contrário, o Peek diz «O Peek não encontrou nenhum número de seguimento. Cola o número ou uma ligação de seguimento.» [Onde encontrar o número de seguimento](guide:find-tracking-number) mostra onde procurar.
 
 ## E se o e-mail tiver vários números de seguimento?
 
-O Peek mostra-os numa lista, e segues um de cada vez. Os números cuja transportadora é certa aparecem por baixo de, por exemplo, «3 números de seguimento neste texto», cada um uma só vez, com a sua transportadora, pela ordem em que estão escritos; um número cujo dígito de controlo não bate certo fica de fora. O primeiro fica selecionado: escolhe outro se quiseres e depois «Seguir este», que nas apps substitui «Adicionar encomenda».
+O Peek mostra-os numa lista. Os números cuja transportadora é certa aparecem por baixo de, por exemplo, «3 números de seguimento neste texto», cada um uma só vez, com a sua transportadora, pela ordem em que estão escritos; um número cujo dígito de controlo não bate certo fica de fora. Na página inicial segues um de cada vez: o primeiro fica selecionado, por isso escolhe outro se quiseres e depois «Seguir este». Nas apps e no painel do site com sessão iniciada, até 10 aparecem já marcados: desmarca os que não quiseres e escolhe, por exemplo, «Adicionar 3 encomendas».
 
-Sem conta, a lista termina com «Vais seguir todas?» e um botão «Inicia sessão e o Peek mantém-nas juntas». Com conta, podes antes reencaminhar o e-mail de envio, e o Peek adiciona todas as encomendas que ele contém: vê [como adicionar encomendas por e-mail](guide:add-parcels-by-email). O painel do site com sessão iniciada não mostra nenhuma lista, por isso cola lá só o número que queres.
+Sem conta, a lista termina com «Vais seguir todos?» e um botão «Inicia sessão e o Peek guarda-os juntos». Com conta, podes antes reencaminhar o e-mail de envio, e o Peek adiciona todas as encomendas que ele contém: vê [como adicionar encomendas por e-mail](guide:add-parcels-by-email).
 
 ## E se mais do que uma transportadora conhecer o meu número?
 

@@ -4,7 +4,7 @@ description: Tracking says delivered but there's no parcel? What to check first,
 slug: parcel-delivered-but-not-received
 picture: A closed door, a notification with a green tick, an empty box outline on the doormat, and a worried Pip.
 published: 2026-10-09
-updated: 2026-11-17
+updated: 2026-12-25
 ---
 
 If tracking says delivered but you haven't received the parcel, don't assume it's gone: "delivered" is a scan on the driver's handheld, not proof it reached you. Look for a photo or a name in the tracking, search the usual spots and give it a day. If it's still missing, go to the seller, not the carrier: in the UK and Ireland, a parcel bought from a business stays the seller's responsibility until you physically have it.
@@ -120,7 +120,7 @@ Often, as a last resort:
 
 ### Can Peek find my parcel?
 
-No. [Peek](/) shows only what the carrier publishes and can't contact a carrier or file a claim, and [no other tracker can](guide:universal-tracker) either. It does check up to every 2 minutes once a parcel is out for delivery, while you have it open or notifications are on (on that day, from 6 a.m. local time, while the carrier's own tracker answers), and can notify you, so you reach the door soon after the "delivered" scan. Through tracking services such as 17TRACK it checks up to every 15 minutes that day while you have it open or notifications are on, and a few carriers set a longer interval (hourly for GLS in Germany, Austria, Switzerland, France, the Netherlands, Poland, Czechia, Slovakia, Hungary, Romania and Slovenia, for DHL eCommerce Poland, for Royal Mail, for China Post, for Morning Global, for Kuwait Post, for PasarEX and for Correos de Costa Rica; hourly, and every 30 minutes once the parcel is out for delivery, for Correios in Brazil; every 30 minutes for PostNL, USPS, GOFO in the US, Cainiao, J&T Express in Brazil and Onlog Express; every 30 minutes, and every 10 minutes once the parcel is out for delivery, for Poste Italiane; every 15 minutes for an Amazon order followed through Amazon's shared tracking link).
+No. [Peek](/) shows only what the carrier publishes and can't contact a carrier or file a claim, and [no other tracker can](guide:universal-tracker) either. It does check up to every 2 minutes once a parcel is out for delivery, while you have it open or notifications are on (on that day, from 6 a.m. local time, while the carrier's own tracker answers), and can notify you, so you reach the door soon after the "delivered" scan. Through tracking services such as 17TRACK it checks up to every 15 minutes that day while you have it open or notifications are on, and some carriers set a longer interval (for example hourly for Royal Mail and for GLS in Germany, every 30 minutes for PostNL and USPS).
 
 ### Should I report a stolen parcel to the police?
 

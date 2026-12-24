@@ -776,7 +776,7 @@ See [OBSERVABILITY.md](OBSERVABILITY.md) for verification monitoring.
   preview notice.json`, read every language and who it shows to, then pipe `set notice.json
   <code>` to production's psql: the code is the preview's, and changes with anything in the
   notice. `end <id>` ends one, `list` lists the recent ones. Each server reads them once a
-  minute. The wording is one or two short sentences, in each of the apps' ten languages;
+  minute. The wording is one or two short sentences, in each of the apps' eleven languages;
   English shows where one is missing. A notice is never changed: end it and set another,
   which readers who hid the first see again. One shows for 48 hours unless its `hours` says
   otherwise, 30 days at most. Only apps that send `X-Peek-App` get one, in the parcel list

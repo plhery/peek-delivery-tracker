@@ -4,7 +4,7 @@ description: Where El Corte Inglés sells online, who delivers your order in Spa
 slug: el-corte-ingles-order-tracking
 picture: A department store with a green awning, a delivery van at the door, and Pip beside a gift-wrapped box.
 published: 2026-10-17
-updated: 2026-10-17
+updated: 2026-12-25
 ---
 
 El Corte Inglés sells online in Spain, at elcorteingles.es, and in Portugal, at elcorteingles.pt. In Spain, a delivery agency it doesn't name brings your order home, same-day delivery reaches 54 cities, and you can collect your order for free at one of its stores or for €3 at Supercor, Correos or Celeritas. The order's status is in your account under "Mis compras" (my purchases) and behind the link in the confirmation email. An item from an outside seller on its Marketplace comes from that seller, with the seller's delivery times.
@@ -120,7 +120,7 @@ An El Corte Inglés store refunds you on the spot; after a home collection or a 
 
 ## Can I track an El Corte Inglés parcel in Peek?
 
-Yes, when you have a carrier's tracking number. Copy it from the delivery agency's or Correos's emails or texts and paste it into [Peek](/). Peek recognises the Correos numbers above by their shape alone. For a shape several carriers share, Peek asks the likely carriers and shows the one that knows the number. If several know it, press "Choose"; if it shows the wrong one, press "Change" and pick the carrier the email names. Peek doesn't recognise Celeritas numbers by their shape: press "Change" and pick Celeritas.
+Yes, when you have a carrier's tracking number. Copy it from the delivery agency's or Correos's emails or texts and paste it into [Peek](/). Peek recognises the Correos numbers above by their shape alone. For a shape several carriers share, Peek asks the likely carriers and shows the one that knows the number. If several know it, choose yours; if it shows the wrong one, press "Change" and pick the carrier the email names. Peek doesn't recognise Celeritas numbers by their shape: press "Change" and pick Celeritas.
 
 An outside seller's item comes with the carrier the seller picks: if the shipping is tracked, Peek detects it among more than 5,500 carriers. If a parcel changes carrier on the way and the first carrier names the one taking over, Peek keeps the history from the start and follows the new carrier. The El Corte Inglés order number and a pickup's QR code aren't tracking numbers: Peek can't follow them.
 

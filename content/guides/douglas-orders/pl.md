@@ -4,7 +4,7 @@ description: Jak śledzić zamówienie z douglas.pl: gdzie znaleźć numer przes
 slug: sledzenie-zamowienia-douglas
 picture: Wysoki flakon perfum i szminka obok małego pudełka na prezent i samochodu dostawczego, a na pudełku stoi Pip.
 published: 2026-10-26
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 Zamówienia z douglas.pl i aplikacji Douglas dostarczane są na adresy w Polsce kurierem, do punktu odbioru lub automatu paczkowego albo do wybranej perfumerii Douglas. Po nadaniu paczki Douglas wysyła e-mail z potwierdzeniem wysłania (przy dostawie w częściach — osobny dla każdej przesyłki). Masz 30 dni od odbioru na odstąpienie od umowy, a przy opóźnieniu, braku produktu lub uszkodzeniu skontaktujesz się z obsługą pod numerem 22 278 14 14 lub adresem info@douglas.pl.
@@ -117,7 +117,7 @@ Jak śledzić zwrot: [śledzenie zwrotów](guide:returns-tracking).
 
 ## Czy mogę śledzić zamówienie Douglas w Peek?
 
-Tak: wklej do [Peek](/) numer przesyłki od przewoźnika. Gdy numery kilku przewoźników mają ten sam kształt, Peek pyta prawdopodobnych przewoźników i pokazuje tego, który zna numer. Jeśli zna go kilku, naciśnij „Wybierz”; jeśli pokaże złego, naciśnij „Zmień” i wybierz właściwego. Peek śledzi ponad 5500 przewoźników, więc numer od przewoźnika Partnera Douglas też po prostu wklej. Jeśli zamówienie przyszło w kilku paczkach, dodaj każdy numer.
+Tak: wklej do [Peek](/) numer przesyłki od przewoźnika. Gdy numery kilku przewoźników mają ten sam kształt, Peek pyta prawdopodobnych przewoźników i pokazuje tego, który zna numer. Jeśli zna go kilku, wybierz swojego; jeśli pokaże złego, naciśnij „Zmień” i wybierz właściwego. Peek śledzi ponad 5500 przewoźników, więc numer od przewoźnika Partnera Douglas też po prostu wklej. Jeśli zamówienie przyszło w kilku paczkach, dodaj każdy numer.
 
 Numer przesyłki zwrotnej wklej tak samo. 24-cyfrowe numery InPost mają ten sam kształt co numery kilku innych przewoźników, a numery ORLEN Paczki i DHL także dzielą kształt z innymi. Przy zwrocie kurierem DHL, jeśli Peek pokaże innego przewoźnika, naciśnij „Zmień” i wybierz z listy właściwą usługę DHL.
 

@@ -4,7 +4,7 @@ description: Rastrear pedido de Temu en España: dónde ver el número real, si 
 slug: seguimiento-pedido-temu
 picture: Una pila de paquetes pequeños saliendo de la bodega de un avión, una furgoneta y Pip contándolos.
 published: 2026-10-17
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 Para rastrear un pedido de Temu en España y ver cuándo llega o si está en reparto, necesitas el número de seguimiento del transportista (como CTT Express o Correos), no el número de pedido de Temu que empieza por «PO». Pégalo en [Peek](/), que identifica la empresa entre más de 5500, muestra la fecha de entrega prevista cuando el transportista la da y, si la primera empresa indica quién toma el relevo en España, pasa a la nueva. Un número recién creado puede tardar uno o dos días en mostrar el primer escaneo.
@@ -41,8 +41,8 @@ Sobre la aduana: desde el 1 de julio de 2026, una compra de hasta 150 € que ll
 El número suele existir antes de que la empresa de reparto tenga el paquete. Hasta el primer escaneo, Peek muestra uno de estos avisos:
 
 - **Etiqueta creada**: la empresa tiene la etiqueta, no el paquete (CTT Express escribe `Pendiente de recepción en CTT Express`; Correos, `Pre-admisión`). Pasado un día, Peek te dice que el remitente aún no se lo ha entregado; el seguimiento empezará cuando lo entregue.
-- **Esperando a** y el nombre de la empresa («Esperando a Correos»): el paquete está guardado con esa empresa, por la forma del número o porque la elegiste tú, pero la empresa aún no ha registrado el número o no se ha podido conectar con ella. Peek sigue preguntándole. Si dos días después sigue sin reconocer el número y ninguna otra fuente responde por él, Peek te pide que revises el número, elijas otra empresa o elimines el paquete.
-- **Probablemente** y el nombre de una empresa: el número tiene la forma de los suyos, pero esa empresa aún no lo tiene. Peek sigue preguntándole y mostrará el paquete en cuanto lo tenga. ¿Sigue sin aparecer después de una semana? Comprueba el número con Temu o elige otra empresa.
+- **Esperando a** y el nombre de la empresa («Esperando a Correos»): el paquete está guardado con esa empresa, por la forma del número o porque la elegiste tú, pero la empresa aún no ha registrado el número o no se ha podido conectar con ella. Peek sigue preguntándole. Si dos días después sigue sin reconocer el número y ninguna otra fuente responde por él, Peek lo indica y añade que un paquete del extranjero puede tardar días en aparecer. Entonces puedes elegir otra empresa.
+- **¿Sabes quién lo entrega?** y hasta tres empresas: el número tiene la forma de los suyos, pero ninguna lo tiene aún. Toca la que indica Temu y Peek le pregunta al momento. ¿Sigue sin aparecer después de una semana? Comprueba el número con Temu o elige otra empresa.
 - **Transportista aún no encontrado**: ninguna empresa conoce el número. Es normal uno o dos días después del pedido, y Peek seguirá comprobando.
 
 Un paquete que viene de China en avión puede tardar mucho más: hasta 11 días sin un primer escaneo, y luego nada durante el vuelo. Si CTT Express muestra `En tránsito internacional. Pendiente de recepción en CTT Express`, el paquete viene del extranjero y aún no ha llegado a su red.
@@ -74,5 +74,5 @@ Peek muestra lo que publican las empresas de reparto. Las reclamaciones y los re
 - [BIC: Container Identification Number, en inglés](https://www.bic-code.org/identification-number/) – código del propietario, U para los contenedores de carga, número de serie de seis cifras y dígito de control
 - [BIC: Registered BIC Code TEMU, en inglés](https://www.bic-code.org/bic-codes/temu/) – Textainer Equipment Management
 - [Textainer, en inglés](https://www.textainer.com/) – alquiler de contenedores
-- [Peek: Routing, en inglés](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/ROUTING.md) – número de contenedor por el que no responde ningún transportista: dónde está el número de seguimiento, elegir transportista; «Esperando a» una empresa y la petición de revisar el número a los dos días
+- [Peek: Routing, en inglés](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/ROUTING.md) – número de contenedor por el que no responde ningún transportista: dónde está el número de seguimiento, elegir transportista; «Esperando a» una empresa y la nota a los dos días
 :::

@@ -4,7 +4,7 @@ description: Seguimiento de pedidos en Allegro desde España: envío desde alleg
 slug: seguimiento-pedido-allegro
 picture: Un paquete en una taquilla One Box abierta, un móvil que muestra un pedido y Pip corriendo a recogerlo.
 published: 2026-10-17
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 Allegro es el marketplace polaco (allegro.pl, allegro.cz, allegro.sk y allegro.hu): no tiene web en español, pero permite elegir idioma inglés y envío a España en «Lokalizacja» cuando el vendedor ofrece Allegro Kurier DPD o Allegro Kurier DHL (según Allegro, 4 y 3–4 días laborables de transporte, más el tiempo de envío del vendedor). El número de seguimiento está en tu cuenta bajo «Moje przesyłki» y «Moje zakupy», y en el correo que Allegro envía en cuanto se añade el número.
@@ -122,7 +122,7 @@ Con un vendedor profesional tienes al menos 14 días desde el día siguiente a l
 
 ## ¿Puedo seguir un paquete de Allegro en Peek?
 
-Sí, con el número del transportista. Cópialo de «Moje zakupy» y pégalo en [Peek](/). Peek reconoce y sigue automáticamente los números de Allegro One (`A0` o `AD` y 8 caracteres, `AD0` y 14) y reconoce al instante por su forma también DPD Polonia (13 cifras y una letra) y Pocztex (`PX` y 10 cifras). Si una forma la usan varios transportistas, como las 24 cifras de InPost, `210` y 10 cifras de ORLEN Paczka, 14 cifras que empiezan por `13` de DPD u 11 cifras de DHL, Peek consulta a los transportistas probables y muestra el que conoce el número. Si lo conocen varios, pulsa «Elegir»; si muestra el que no es, pulsa «Cambiar» y elige el que indican los detalles de la compra.
+Sí, con el número del transportista. Cópialo de «Moje zakupy» y pégalo en [Peek](/). Peek reconoce y sigue automáticamente los números de Allegro One (`A0` o `AD` y 8 caracteres, `AD0` y 14) y reconoce al instante por su forma también DPD Polonia (13 cifras y una letra) y Pocztex (`PX` y 10 cifras). Si una forma la usan varios transportistas, como las 24 cifras de InPost, `210` y 10 cifras de ORLEN Paczka, 14 cifras que empiezan por `13` de DPD u 11 cifras de DHL, Peek consulta a los transportistas probables y muestra el que conoce el número. Si lo conocen varios, elige el tuyo; si muestra el que no es, pulsa «Cambiar» y elige el que indican los detalles de la compra.
 
 El número de pedido de Allegro no es un número de seguimiento, y Peek no puede seguirlo. Peek muestra lo que publica el transportista. Los avisos de problemas, la protección al comprador y los reembolsos se quedan en tu cuenta de Allegro.
 

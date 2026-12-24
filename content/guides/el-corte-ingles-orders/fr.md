@@ -4,7 +4,7 @@ description: Où El Corte Inglés vend en ligne, qui livre ta commande en Espagn
 slug: suivi-commande-el-corte-ingles
 picture: Un grand magasin avec un auvent vert, une camionnette de livraison devant la porte et Pip à côté d'un paquet emballé pour un cadeau.
 published: 2026-10-17
-updated: 2026-10-17
+updated: 2026-12-25
 ---
 
 El Corte Inglés vend en ligne en Espagne, sur elcorteingles.es, et au Portugal, sur elcorteingles.pt. En Espagne, une agence de transport qu'il ne nomme pas t'apporte la commande chez toi, la livraison dans la journée couvre 54 villes, et tu peux retirer ta commande gratuitement dans l'un de ses magasins ou pour 3 € chez Supercor, Correos ou Celeritas. Le statut de la commande est dans ton compte, sous « Mis compras » (mes achats), et derrière le lien de l'e-mail de confirmation. Les articles des vendeurs externes de la Marketplace arrivent par le vendeur, avec ses délais.
@@ -120,7 +120,7 @@ Un magasin El Corte Inglés te rembourse sur le moment ; après un enlèvement �
 
 ## Puis-je suivre un colis El Corte Inglés dans Peek ?
 
-Oui, quand tu as un numéro de transporteur. Copie-le depuis les e-mails ou SMS de l'agence de transport ou de Correos et colle-le dans [Peek](/). Peek reconnaît à leur seule forme les numéros de Correos ci-dessus. Pour une forme que plusieurs transporteurs partagent, Peek interroge les transporteurs possibles et affiche celui qui connaît le numéro. S'ils sont plusieurs, touche « Choisir » ; s'il affiche le mauvais, touche « Changer » et choisis le transporteur que nomme l'e-mail. Peek ne reconnaît pas les numéros de Celeritas à leur forme : touche « Changer » et choisis Celeritas.
+Oui, quand tu as un numéro de transporteur. Copie-le depuis les e-mails ou SMS de l'agence de transport ou de Correos et colle-le dans [Peek](/). Peek reconnaît à leur seule forme les numéros de Correos ci-dessus. Pour une forme que plusieurs transporteurs partagent, Peek interroge les transporteurs possibles et affiche celui qui connaît le numéro. S'ils sont plusieurs, choisis le tien ; s'il affiche le mauvais, touche « Changer » et choisis le transporteur que nomme l'e-mail. Peek ne reconnaît pas les numéros de Celeritas à leur forme : touche « Changer » et choisis Celeritas.
 
 Un article d'un vendeur externe arrive avec le transporteur choisi par le vendeur : si l'envoi est suivi, Peek le détecte parmi plus de 5 500 transporteurs. Si un colis change de transporteur en route et que le premier nomme celui qui prend le relais, Peek garde l'historique depuis le début et suit le nouveau. Le numéro de commande El Corte Inglés et le QR code d'un retrait ne sont pas des numéros de suivi : Peek ne peut pas les suivre.
 

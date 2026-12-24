@@ -4,7 +4,7 @@ description: Śledzenie zamówienia IKEA w Polsce: „Śledź i zarządzaj swoim
 slug: sledzenie-zamowienia-ikea
 picture: Stos długich płaskich kartonów, klucz imbusowy, ciężarówka dostawcza i Pip na najwyższym kartonie.
 published: 2026-10-18
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 Każde zamówienie online z IKEA.pl sprawdzisz na stronie „Śledź i zarządzaj swoim zamówieniem” po podaniu numeru zamówienia oraz adresu e-mail lub numeru telefonu z zakupu. Mniejsze przesyłki jadą kurierem GLS (do 50 kg) albo do Paczkomatu InPost (do 24 kg) z osobnym numerem przewoźnika, natomiast meble przywozi firma transportowa w wybranym dniu (kierowca dzwoni ok. pół godziny przed przyjazdem). Poniżej: statusy IKEA, zmiana terminu, cennik dostaw i reklamacja brakujących lub uszkodzonych paczek.
@@ -136,7 +136,7 @@ Jeśli płaciłeś kartą lub gotówką, za produkt nieużywany w oryginalnym op
 
 ## Czy mogę śledzić paczkę z IKEA w Peek?
 
-Tak, paczki GLS i InPost: wklej numer przesyłki do [Peek](/). Numery InPostu z `8YDR` i 9 cyframi Peek rozpoznaje po samym kształcie. 24 cyfry InPostu mają też inni przewoźnicy, więc Peek pyta prawdopodobnych i pokazuje tego, który zna numer. Jeśli zna go kilku, naciśnij „Wybierz”; jeśli pokaże złego, naciśnij „Zmień” i wybierz InPost. Przy GLS, także przy numerze GLS Truck ID ze zwrotu, wklej numer, naciśnij „Zmień” i wybierz GLS Poland. Gdy zamówienie przyszło w kilku paczkach, dodaj każdy numer.
+Tak, paczki GLS i InPost: wklej numer przesyłki do [Peek](/). Numery InPostu z `8YDR` i 9 cyframi Peek rozpoznaje po samym kształcie. 24 cyfry InPostu mają też inni przewoźnicy, więc Peek pyta prawdopodobnych i pokazuje tego, który zna numer. Jeśli zna go kilku, wybierz swojego; jeśli pokaże złego, naciśnij „Zmień” i wybierz InPost. Przy GLS, także przy numerze GLS Truck ID ze zwrotu, wklej numer; jeśli Peek nie wskaże GLS Poland, naciśnij „Zmień” i wybierz GLS Poland. Gdy zamówienie przyszło w kilku paczkach, dodaj każdy numer.
 
 Dostawę firmą transportową śledzisz w „Śledź i zarządzaj swoim zamówieniem” i dzięki telefonowi kierowcy.
 

@@ -4,7 +4,7 @@ description: Połącz Peek z ChatGPT, Claude lub Gemini i pytaj, gdzie są twoje
 slug: sledzenie-przesylek-chatgpt-claude-gemini
 picture: Pip, paczka z buzią, wychyla się z okna czatu na laptopie, a na pytanie o przesyłki z tego tygodnia przychodzi tam krótka lista.
 published: 2026-11-19
-updated: 2026-12-14
+updated: 2026-12-25
 ---
 
 Swoje przesyłki możesz śledzić w Claude, ChatGPT lub Gemini, jeśli połączysz je z [Peek](/), darmowym trackerem przesyłek: asystent może ci wtedy powiedzieć, gdzie są twoje przesyłki, i dodać numery śledzenia, które mu podasz. Potrzebujesz konta Peek, a o tym, kto może z tego korzystać, decyduje każdy asystent: Claude w każdym planie, ChatGPT na chatgpt.com i w jego aplikacjach (w każdym planie, również Free i Go, także w aplikacjach na iPhone’a i Androida), w przypadku Gemini po angielsku (w USA dorośli z osobistym kontem Google, w innych krajach przez jego „Developer Mode”), a w przypadku OpenClaw ten, kto go uruchamia.
@@ -27,7 +27,7 @@ Home Assistant łączy się inaczej, przez własną integrację Peek: zobacz por
 
 ## Jak dodać Peek do Claude, ChatGPT lub Gemini?
 
-Peek dodajesz w asystencie, z jego katalogu albo podając adres Peek dla asystentów: `https://peektracker.com/mcp`. Poniższe kroki to [kroki samego Peek](https://peektracker.com/pl/assistants); po zalogowaniu na stronie Peek (nie w aplikacjach) znajdziesz je też w „Ustawienia” → „Dostawy” → „Asystenci”, z przyciskiem „Kopiuj adres”.
+Peek dodajesz w asystencie, z jego katalogu albo podając adres Peek dla asystentów: `https://peektracker.com/mcp`. Poniższe kroki to [kroki samego Peek](https://peektracker.com/pl/assistants); po zalogowaniu na stronie Peek lub w aplikacjach znajdziesz je też w „Ustawienia” → „Dostawy” → „Asystenci”, z przyciskiem „Kopiuj adres”.
 
 ### Claude
 
@@ -96,7 +96,7 @@ Pytaj własnymi słowami, na przykład:
 
 Potrafi też wskazać przesyłki, które wymagają twojej uwagi, na przykład taką, która czeka w punkcie odbioru, albo taką, której przewoźnik potrzebuje kodu pocztowego doręczenia, oraz te spodziewane dzisiaj, według twojej strefy czasowej. Jeśli pozwolisz mu zmieniać twoje przesyłki, podaj mu kod pocztowy, a Peek zapisze go przy tej przesyłce i sprawdzi ją ponownie; Peek nigdy nie odsyła mu kodu pocztowego.
 
-Żeby dodać przesyłki, podaj mu numer śledzenia albo część e-maila o wysyłce: Peek śledzi każdy znaleziony numer, do 10 naraz, i zapisuje tylko numery oraz podaną nazwę, nigdy tekst. Link do własnej strony śledzenia lub zamówienia sklepu, na przykład „Follow package” H&M albo link do zamówienia w potwierdzeniu ze sklepu na Shopify, dodaje przesyłki, które ta strona wymienia, albo sprawia, że Peek czeka, aż sklep wyśle paczkę. Link do śledzenia udostępniony z aplikacji Amazon też dodaje swoją przesyłkę. Numer zamówienia to nie numer śledzenia: [zobacz, jak je odróżnić](guide:find-tracking-number).
+Żeby dodać przesyłki, podaj mu numer śledzenia albo część e-maila o wysyłce: Peek śledzi każdy znaleziony numer, do 20 naraz, i zapisuje tylko numery, podaną nazwę i potrzebne linki, nigdy tekst. Link do własnej strony śledzenia lub zamówienia sklepu, na przykład „Follow package” H&M albo link do zamówienia w potwierdzeniu ze sklepu na Shopify, dodaje przesyłki, które ta strona wymienia, albo sprawia, że Peek czeka, aż sklep wyśle paczkę. Link do śledzenia udostępniony z aplikacji Amazon też dodaje swoją przesyłkę. Numer zamówienia to nie numer śledzenia: [zobacz, jak je odróżnić](guide:find-tracking-number).
 
 ### Zamówienia z Amazona
 
@@ -118,7 +118,7 @@ Odznacz to, czego nie chcesz; przycisk „Zezwól” pozostaje wyszarzony, dopó
 
 Dostaje to, na co mu pozwalasz: nazwy, nadawców, przewoźników, numery śledzenia, statusy, przewidywane dni, punkty odbioru i skany twoich przesyłek, a także twoją notatkę do przesyłki z nazwami jej zdjęć i plików PDF, nigdy same pliki. Gdy otwiera przesyłkę, dostaje też to, co Peek zachował z przekazanych przez ciebie e-maili na jej temat: produkty, numer zamówienia, kod odbioru lub zwrotu i liczbę dni na zwrot (zobacz [dodawanie przesyłek e-mailem](guide:add-parcels-by-email)). Nigdy imienia i nazwiska odbiorcy ani podanego przez ciebie kodu pocztowego czy cyfr telefonu: skan, który wymienia odbiorcę, osobę podpisującą odbiór, kod albo drzwi, trafia do niego tylko jako etap, na przykład „Dostarczona”. Miejsce skanu zostaje takie, jak zapisał je przewoźnik, więc może zawierać miejscowość doręczenia i jej kod pocztowy. Potem obowiązują zasady prywatności dostawcy asystenta. [Informacja o prywatności](https://peektracker.com/privacy.html) Peek opisuje, co Peek przechowuje o każdym połączonym asystencie. Gdy zgłasza Peek, że strona śledzenia przewoźnika pokazuje przesyłkę inaczej, zespół Peek czyta to zgłoszenie, aby poprawić śledzenie; Peek przechowuje je z numerem śledzenia i tym, co pokazywał Peek, a nie z twoim kontem.
 
-Aby odłączyć asystenta, na stronie Peek:
+Aby odłączyć asystenta, na stronie Peek lub w aplikacji:
 
 :::steps
 - Otwórz „Ustawienia” | Przez okrągły przycisk na górze z pierwszą literą twojego adresu e-mail.

@@ -92,7 +92,7 @@ test('asks its questions in order, with the field first and the name, the code a
   await expect(page.locator('.door-pill--rating')).toHaveAttribute('href', /[?&]ct=web-rating(&|$)/);
   await expect(page.getByRole('img', { name: 'Works with Swiss Post, DHL, UPS, DPD Switzerland, GLS and thousands more carriers' })).toBeVisible();
   const moves = page.getByRole('region', { name: 'Will I know when it moves?' });
-  await expect(moves.getByRole('listitem')).toHaveText(['Checked up to every 10 min', 'Every 2 min on delivery day', 'Peek AI estimates the hour']);
+  await expect(moves.getByRole('listitem')).toHaveText(['Checked up to every 10 min', 'Up to every 2 min on delivery day', 'Peek AI estimates the hour']);
 
   // Peek AI in the app's own sheets: three of the things it says on a wide screen, the hour alone on a phone. The page
   // arrives on the 24-hour clock and a browser writes the hour on its reader's, here the 12-hour one.

@@ -4,7 +4,7 @@ description: Zara-Bestellung verfolgen (DE, AT, CH): Bestellstatus im Konto oder
 slug: zara-sendungsverfolgung
 picture: Eine Papiertüte mit Kordelgriffen neben einem Lieferwagen, und Pip schaut aus der Tüte.
 published: 2026-10-25
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 Deine Zara-Bestellung verfolgst du in Deutschland, Österreich und der Schweiz im Zara-Konto unter „Bestellungen“ oder als Gast über den Link in deinen Bestell-E-Mails. Zara nennt keinen Paketdienst, zeigt aber Status, voraussichtliches Lieferdatum und Teillieferungen direkt in den Bestelldetails. Steht dort `Dem Kunden zugestellt`, obwohl kein Paket ankam, melde es bei Zara — Zara klärt den Fall mit dem Transportunternehmen.
@@ -120,9 +120,9 @@ Zara erstattet auf die Zahlungsart, mit der du bezahlt hast. Eine Rücksendung b
 
 ## Wie verfolge ich ein Zara-Paket in Peek?
 
-Ja, mit der Sendungsnummer des Paketdienstes. Für die Lieferung nennt Zara in Deutschland, Österreich und der Schweiz keinen Paketdienst: Füg die Nummer trotzdem in [Peek](/) ein, Peek verfolgt mehr als 5.500 Paketdienste. Bei einer Form, die sich mehrere Dienste teilen, fragt Peek die infrage kommenden Dienste und zeigt den, der die Nummer kennt. Kennen sie mehrere, tippst du auf „Wählen“; zeigt Peek den falschen, tippst du auf „Ändern“ und wählst den richtigen Dienst.
+Ja, mit der Sendungsnummer des Paketdienstes. Für die Lieferung nennt Zara in Deutschland, Österreich und der Schweiz keinen Paketdienst: Füg die Nummer trotzdem in [Peek](/) ein, Peek verfolgt mehr als 5.500 Paketdienste. Bei einer Form, die sich mehrere Dienste teilen, fragt Peek die infrage kommenden Dienste und zeigt den, der die Nummer kennt. Kennen sie mehrere, wählst du deinen; zeigt Peek den falschen, tippst du auf „Ändern“ und wählst den richtigen Dienst.
 
-Für Rücksendungen gilt: Nummern der Österreichischen Post aus zwei Buchstaben, 9 Ziffern und `AT`, etwa `RR000000005AT`, erkennt Peek allein an der Form, ebenso Nummern der Schweizerischen Post aus zwei Buchstaben, 9 Ziffern und `CH` oder aus 18 Ziffern ab `98` oder `99`. Reine Ziffernfolgen der Österreichischen Post mit 22 oder 24 Ziffern teilen sich mehrere Dienste: Dann hilft „Wählen“ oder „Ändern“.
+Für Rücksendungen gilt: Nummern der Österreichischen Post aus zwei Buchstaben, 9 Ziffern und `AT`, etwa `RR000000005AT`, erkennt Peek allein an der Form, ebenso Nummern der Schweizerischen Post aus zwei Buchstaben, 9 Ziffern und `CH` oder aus 18 Ziffern ab `98` oder `99`. Reine Ziffernfolgen der Österreichischen Post mit 22 oder 24 Ziffern teilen sich mehrere Dienste: Kennen mehrere die Nummer, wählst du deinen; zeigt Peek den falschen, hilft „Ändern“.
 
 Wechselt ein Paket unterwegs den Paketdienst und nennt der erste den nächsten, behält Peek den Verlauf von Anfang an und folgt dem neuen Dienst. Peek zeigt, was der Paketdienst veröffentlicht. Meldungen, Erstattungen und Rückgaben laufen über dein Zara-Konto.
 

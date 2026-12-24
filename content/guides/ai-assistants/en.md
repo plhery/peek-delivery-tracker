@@ -4,7 +4,7 @@ description: Connect Peek to ChatGPT, Claude or Gemini and ask where your parcel
 slug: track-parcels-chatgpt-claude-gemini
 picture: Pip, the parcel with a face, leaning out of a chat window on a laptop, where a question about this week's parcels gets a short list in reply.
 published: 2026-11-19
-updated: 2026-12-14
+updated: 2026-12-25
 ---
 
 You can track your parcels in Claude, ChatGPT or Gemini by connecting them to [Peek](/), a free parcel tracker: the assistant can then tell you where your parcels are and add the tracking numbers you give it. You need a Peek account, and each assistant decides who can: Claude on any plan, ChatGPT at chatgpt.com and in its apps (on any plan, Free and Go too, iPhone and Android apps included), Gemini in English (in the US for adults with a personal Google Account, elsewhere through its Developer Mode), and OpenClaw for whoever runs it.
@@ -27,7 +27,7 @@ Home Assistant connects through Peek's own integration instead: see the guide [T
 
 ## How do I add Peek to Claude, ChatGPT or Gemini?
 
-You add Peek in the assistant, from its directory or with Peek's address for assistants: `https://peektracker.com/mcp`. The steps below are [Peek's own](https://peektracker.com/assistants); signed in on Peek's website (not its apps), they're also under "Settings" → "Deliveries" → "Assistants", with a "Copy address" button.
+You add Peek in the assistant, from its directory or with Peek's address for assistants: `https://peektracker.com/mcp`. The steps below are [Peek's own](https://peektracker.com/assistants); signed in on Peek's website or in its apps, they're also under "Settings" → "Deliveries" → "Assistants", with a "Copy address" button.
 
 ### Claude
 
@@ -96,7 +96,7 @@ Ask in your own words, for example:
 
 It can also pick out the parcels that need you, such as one waiting at a pickup point or one whose carrier needs the delivery postcode, and those expected today, in your time zone. If you let it change your parcels, give it the postcode and Peek saves it for that parcel and checks again; Peek never sends a postcode back.
 
-To add parcels, give it a tracking number or the shipping part of an email: Peek follows each tracking number it finds, up to 10 at a time, and keeps only the numbers and the name given, never the text. A link to a shop's own tracking or order page, such as H&M's "Follow package" or the "View your order" link in a Shopify shop's order confirmation, adds the parcels that page names, or has Peek wait until the shop ships. A tracking link shared from the Amazon app adds its parcel too. An order number isn't a tracking number: [here's how to tell them apart](guide:find-tracking-number).
+To add parcels, give it a tracking number or the shipping part of an email: Peek follows each tracking number it finds, up to 20 at a time, and keeps only the numbers, the name given and the links it needs, never the text. A link to a shop's own tracking or order page, such as H&M's "Follow package" or the "View your order" link in a Shopify shop's order confirmation, adds the parcels that page names, or has Peek wait until the shop ships. A tracking link shared from the Amazon app adds its parcel too. An order number isn't a tracking number: [here's how to tell them apart](guide:find-tracking-number).
 
 ### Amazon orders
 
@@ -118,7 +118,7 @@ Untick what you don't want; "Allow" stays greyed out until one box is ticked. If
 
 It receives what you allowed: your parcels' names, senders, carriers, tracking numbers, statuses, expected days, pickup points and scans, and your note on a parcel with the names of its photos and PDFs, never the files. When it opens a parcel, it also gets what Peek kept from your forwarded emails about it: the items, order number, pickup or return code and days to return (see [adding parcels by email](guide:add-parcels-by-email)). Never the recipient's name, or the postcode or phone digits you gave: a scan that names the recipient, who signed, a code or a door reaches it only as its stage, such as "Delivered". A scan's place stays as the carrier wrote it, so it can name the delivery town and its postcode. Its provider's own privacy terms then apply. Peek's [privacy notice](https://peektracker.com/privacy.html) says what Peek keeps about each assistant you connect. When it tells Peek that the carrier's own tracking website shows a parcel otherwise, Peek's team reads the report to fix the tracking; Peek keeps it with the tracking number and what Peek showed, not with your account.
 
-To disconnect an assistant, on Peek's website:
+To disconnect an assistant, on Peek's website or in its apps:
 
 :::steps
 - Open "Settings" | From the round button at the top with the first letter of your email address.

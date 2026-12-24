@@ -4,7 +4,7 @@ description: Wohin Cdiscount liefert, welcher Paketdienst deine Bestellung bring
 slug: cdiscount-bestellung-verfolgen
 picture: Eine Reihe Paketstationen, ein Stapel Kartons in allen Größen und Pip, der aus einem offenen Fach lugt.
 published: 2026-10-17
-updated: 2026-10-28
+updated: 2026-12-25
 ---
 
 Cdiscount verkauft online auf cdiscount.com, einer Seite nur auf Französisch, und liefert nach Frankreich und in neun weitere europäische Länder, darunter Deutschland und Österreich, aber nicht in die Schweiz. Die Sendungsverfolgung steht in deinem Kundenkonto unter „Mes commandes“ (meine Bestellungen), und die Versandmail nennt den Paketdienst. Die eigenen Pakete von Cdiscount bringen Colissimo, Chronopost, DPD, Mondial Relay oder Relais Colis, sperrige Artikel kommen mit Termin. Marktplatz-Verkäufer, die selbst verschicken, nehmen ihren eigenen Paketdienst, mit Sendungsnummer nur bei einem Versand mit Sendungsverfolgung.
@@ -147,7 +147,7 @@ Nach französischem Recht hast du nach einem Online-Kauf mindestens 14 Tage, um 
 
 Ja, mit der Nummer des Paketdienstes: Kopiere sie aus „Suivre ma livraison“ oder der Versandmail und füge sie in [Peek](/) ein. Diese Nummern erkennt Peek allein an der Form: Colissimo-Nummern aus einer Ziffer, einem Buchstaben und 11 Ziffern, Chronopost-Nummern, die mit `XR`, `XT`, `XU`, `XW`, `XY` oder `PZ` beginnen, Relais-Colis-Nummern mit `CC` sowie DPD-France-Nummern aus `250` und 12 Ziffern. Bei einer Nummer von C Chez Vous fragt Peek bei C Chez Vous nach und nennt den Paketdienst, sobald C Chez Vous die Nummer kennt.
 
-Bei einer Form, die sich mehrere Dienste teilen, etwa 14 Ziffern bei DPD und Chronopost, fragt Peek die infrage kommenden Dienste und zeigt den, der die Nummer kennt. Kennen sie mehrere, tippst du auf „Wählen“ und nimmst den aus der Versandmail; zeigt Peek nur einen und ist es der falsche, tippst du auf „Ändern“. Bei 8, 10 oder 12 Ziffern nennt Peek Mondial Relay womöglich nicht von selbst: Dann tippst du auf „Ändern“ und wählst Mondial Relay.
+Bei einer Form, die sich mehrere Dienste teilen, etwa 14 Ziffern bei DPD und Chronopost, fragt Peek die infrage kommenden Dienste und zeigt den, der die Nummer kennt. Kennen sie mehrere, nimmst du den aus der Versandmail; zeigt Peek nur einen und ist es der falsche, tippst du auf „Ändern“. Bei 8, 10 oder 12 Ziffern nennt Peek Mondial Relay womöglich nicht von selbst: Dann tippst du auf „Ändern“ und wählst Mondial Relay.
 
 Wechselt das Paket eines Verkäufers unterwegs den Paketdienst und nennt der erste Dienst den nächsten, behält Peek den Verlauf vom Start und wechselt, sobald die eigene Sendungsverfolgung des neuen Dienstes weitergeht. Peek zeigt, was der Paketdienst veröffentlicht; Meldungen, Erstattungen und Rücksendungen bleiben in deinem Cdiscount-Konto.
 

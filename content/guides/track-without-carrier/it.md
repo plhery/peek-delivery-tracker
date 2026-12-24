@@ -4,7 +4,7 @@ description: Incolla un numero di tracciamento, il link di un corriere o l'inter
 slug: tracciare-pacco-senza-sapere-corriere
 picture: Pip, il pacco con la faccia, legge una lunga e-mail di spedizione incollata in un campo di ricerca, mentre tre furgoni delle consegne aspettano dietro un grande punto interrogativo.
 published: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-25
 ---
 
 Per tracciare un pacco non serve sapere il corriere: incolla il numero di tracciamento, il link di tracciamento del corriere o l'intera e-mail o SMS di spedizione nel campo di [Peek](/), e Peek trova il numero, capisce il corriere e apre la pagina del pacco. Su peektracker.com non c'è nessun account da creare, e Peek segue i pacchi di oltre 5.500 corrieri.
@@ -16,7 +16,7 @@ Per tracciare un pacco non serve sapere il corriere: incolla il numero di tracci
 - Scegli «Traccia» | Il pacco si apre nella sua pagina, e la home page lo elenca su questo dispositivo.
 :::
 
-Le app leggono un testo incollato allo stesso modo: il pulsante + apre «Aggiungi un pacco», con «Incolla», e puoi condividere un testo o un link con «Aggiungi a Peek» (vedi [Peek per iPhone, iPad e Mac](guide:iphone-app) e [Peek per Android](guide:android-app)). Se hai fatto l'accesso sul sito, «Aggiungi pacco» in cima alle tue consegne apre un pannello che legge anch'esso un testo o un link incollato, ma senza la lista di più numeri, il suggerimento per gli errori di battitura e le note sui numeri d'ordine dei negozi.
+Le app leggono un testo incollato allo stesso modo: il pulsante + apre «Aggiungi un pacco», con «Incolla», e puoi condividere un testo o un link con «Aggiungi a Peek» (vedi [Peek per iPhone, iPad e Mac](guide:iphone-app) e [Peek per Android](guide:android-app)). Se hai fatto l'accesso sul sito, «Aggiungi pacco» in cima alle tue consegne apre un pannello che legge anch'esso un testo o un link incollato, ma senza il suggerimento per gli errori di battitura e le note sui numeri d'ordine dei negozi.
 
 ## Posso tracciare un pacco senza sapere il corriere?
 
@@ -32,16 +32,16 @@ Sì. Incolla l'intera e-mail o l'SMS, o solo il link del corriere, e Peek dice q
 
 - Il link di un corriere conta tramite il suo numero di tracciamento; un numero altrove in un link, come la pagina di assistenza di un negozio, no.
 - Un numero la cui forma dimostra il corriere viene sempre individuato. Ogni riga viene letta a sé.
-- Un numero meno riconoscibile viene letto quando è l'unico numero del messaggio, l'unico su una riga che parla di tracciamento, o uno che l'e-mail chiama numero di tracciamento in inglese, tedesco, francese, italiano, spagnolo, portoghese, polacco, russo o cinese.
-- Nessuna parte di un numero d'ordine viene presa per il numero di tracciamento, e due numeri senza etichetta che niente distingue non vengono letti.
+- Un numero meno riconoscibile viene letto quando è l'unico numero del messaggio, l'unico su una riga che parla di tracciamento, o uno che l'e-mail chiama numero di tracciamento in inglese, tedesco, francese, italiano, spagnolo, portoghese, polacco, russo, ucraino o cinese.
+- Nessuna parte di un numero d'ordine viene presa per il numero di tracciamento, e in un messaggio due numeri senza etichetta che niente distingue non vengono letti.
 
 Altrimenti Peek dice «Nessun numero di tracciamento trovato. Incolla il numero o un link di tracciamento.» [Dove si trova il codice tracking](guide:find-tracking-number) mostra dove cercare.
 
 ## E se l'e-mail contiene più numeri di tracciamento?
 
-Peek li elenca, e tu li tracci uno alla volta. I numeri il cui corriere è certo compaiono sotto, per esempio, «3 numeri di tracciamento in questo testo», ognuno una volta, con il suo corriere, nell'ordine in cui sono scritti; quello la cui cifra di controllo non torna resta fuori. Il primo è selezionato: scegline un altro se vuoi, poi scegli «Traccia questo», che nelle app prende il posto di «Aggiungi pacco».
+Peek li elenca. I numeri il cui corriere è certo compaiono sotto, per esempio, «3 numeri di tracciamento in questo testo», ognuno una volta, con il suo corriere, nell'ordine in cui sono scritti; quello la cui cifra di controllo non torna resta fuori. Nella home page li tracci uno alla volta: il primo è selezionato, quindi scegline un altro se vuoi, poi scegli «Traccia questo». Nelle app, e nel pannello del sito quando hai fatto l'accesso, ne trovi fino a 10 già spuntati: togli la spunta a quelli che non vuoi, poi scegli per esempio «Aggiungi 3 pacchi».
 
-Senza account, la lista finisce con «Li segui tutti?» e un pulsante «Accedi e Peek li tiene insieme». Con un account, puoi invece inoltrare l'e-mail di spedizione e Peek aggiunge ogni pacco che contiene: vedi [tracciare i pacchi dalle tue e-mail](guide:add-parcels-by-email). Quando hai fatto l'accesso, il pannello del sito non mostra nessuna lista, quindi lì incolla solo il numero che ti serve.
+Senza account, la lista finisce con «Li segui tutti?» e un pulsante «Accedi e Peek li tiene insieme». Con un account, puoi invece inoltrare l'e-mail di spedizione e Peek aggiunge ogni pacco che contiene: vedi [tracciare i pacchi dalle tue e-mail](guide:add-parcels-by-email).
 
 ## E se più corrieri conoscono il mio numero?
 

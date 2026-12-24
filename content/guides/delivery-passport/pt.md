@@ -4,7 +4,7 @@ description: Cada encomenda entregue conta no passaporte do Peek e algumas ganha
 slug: passaporte-de-entregas-selos
 picture: O Pip, a encomenda com cara, segura com orgulho um pequeno passaporte aberto cheio de selos coloridos, enquanto os passaportes de dois amigos espreitam de lado.
 published: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-25
 ---
 
 O passaporte de entregas é o separador «Passaporte» do [Peek](/): conta as encomendas que te são entregues, dá-te um selo por algumas delas, como a tua primeira entrega ou uma encomenda que atravessou uma fronteira, e deixa um carimbo por cada país por onde passaram. Também mostra o teu tempo médio de entrega e a tua entrega mais rápida, e com uma conta podes comparar passaportes com amigos, enquanto as tuas encomendas continuam privadas.
@@ -112,7 +112,7 @@ Para mudares o que partilhas, escolhe «O que partilhas» no topo de Amigos, mud
 
 ## Como removo um amigo?
 
-Abre o cartão do amigo, depois «Gerir amizade» › «Remover amizade», e confirma com «Remover amizade»: «Deixam de ver os Passaportes um do outro. Podem voltar a ligar-se com um novo convite.» Qualquer um dos dois pode remover o outro, e a amizade termina dos dois lados ao mesmo tempo.
+Abre o cartão do amigo, depois «Gerir amizade» › «Remover amizade», e confirma com «Remover amizade»: «Deixam de ver os passaportes um do outro. Podem voltar a ligar-se com um novo convite.» Qualquer um dos dois pode remover o outro, e a amizade termina dos dois lados ao mesmo tempo.
 
 Apagar a tua conta apaga o teu perfil de Amigos, as tuas amizades e os teus convites; [usar o Peek sem conta](guide:account-or-guest) explica como. «Transferir os meus dados» inclui o teu perfil de Amigos e as alcunhas dos teus amigos, nunca as estatísticas deles.
 

@@ -22,8 +22,8 @@ must use HTTPS, keep authenticated responses uncached, apply every database
 migration, configure production SMTP and Auth abuse controls, and retain
 row-level-security tests. Private API routes require a validated Supabase token,
 account ownership is enforced again by Postgres RLS, and new ownerless records
-are rejected. Carrier integrations are best-effort and must not be treated as
-trusted input.
+other than lookups made without an account are rejected. Carrier integrations
+are best-effort and must not be treated as trusted input.
 
 When upgrading from a pre-account deployment, finish the ownership migration in
 `docs/DEPLOYMENT.md` before removing edge authentication. Keep the database, service-role

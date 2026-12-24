@@ -4,7 +4,7 @@ description: L'app gratuita di Peek per iPhone, iPad e Mac traccia i pacchi senz
 slug: app-tracking-pacchi-iphone
 picture: Un iPhone con il widget «Pacchi» nella schermata Home, un iPad e un Mac dietro, e Pip, il pacco con la faccia, che saluta dal widget.
 published: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-25
 ---
 
 Peek per iPhone, iPad e Mac è un'app gratuita che traccia i pacchi di oltre 5.500 corrieri, senza bisogno di un account. Aggiungi il suo widget «Pacchi» alla schermata Home, mandale i link di tracking con «Aggiungi a Peek» dal menu di condivisione, oppure scansiona il codice a barre sull'etichetta con l'iPhone o l'iPad.
@@ -33,11 +33,11 @@ Scaricala dall'[App Store](https://apps.apple.com/app/id6823615370); su un compu
 | Aggiungere pacchi via e-mail | «Impostazioni» › «Consegne» › «Aggiungi pacchi via e-mail», con un account; vedi [tracciare i pacchi dalle tue e-mail](guide:add-parcels-by-email) |
 | Modalità scura | «Impostazioni» › «Preferenze» › «Aspetto», poi «Scuro» |
 | Peek IA | «Impostazioni» › «Preferenze» › «Peek IA»; vedi [la stima di consegna di Peek IA](guide:peek-ai) |
-| Assistenti IA | Non nell'app: vedi [la guida agli assistenti](guide:ai-assistants) |
+| Assistenti IA | «Impostazioni» › «Consegne» › «Assistenti», con un account; vedi [la guida agli assistenti](guide:ai-assistants) |
 
 ## Posso usare l'app Peek senza un account?
 
-Sì. I pacchi che aggiungi compaiono solo su quel dispositivo, e il widget, «Aggiungi a Peek», lo scanner di codici a barre e Siri funzionano tutti. «Consegne» mostra «Tutti i tuoi pacchi in un unico posto», con «Per ora, solo su questo iPhone.» e un pulsante «Accedi»; su iPad o Mac la frase nomina invece quel dispositivo.
+Sì. I pacchi che aggiungi compaiono solo su quel dispositivo, e il widget, «Aggiungi a Peek», lo scanner di codici a barre e Siri funzionano tutti. «Consegne» mostra «Tutti i tuoi pacchi in un unico posto», con «Su tutti i tuoi dispositivi e in ChatGPT, aggiunti dalle tue e-mail, e molto altro.» e un pulsante «Accedi».
 
 Peek dimentica un pacco cercato senza account 30 giorni dopo la consegna; l'app ne tiene allora l'ultima risposta, segnata «Non più aggiornato», finché non lo elimini. «Impostazioni» › «Su questo dispositivo» › «Dimentica tutti» li dimentica tutti in una volta.
 
@@ -56,7 +56,7 @@ Aggiungi «Pacchi», l'unico widget di Peek, dalla galleria dei widget, dove si 
 
 La guida attuale di Apple permette anche di tenere premuta l'icona di Peek e di scegliere una dimensione in fondo al menu.
 
-Il widget elenca i pacchi in arrivo, poi quelli consegnati nell'ultimo giorno, nell'ordine di Peek. In un widget medio o grande, toccare un pacco lo apre; quello piccolo apre la tua lista. Si aggiorna almeno ogni 20 minuti e a mezzanotte, così «domani» diventa «oggi» anche con l'app chiusa.
+Il widget elenca i pacchi in arrivo, poi quelli consegnati nell'ultimo giorno, nell'ordine di Peek. In un widget medio o grande, toccare un pacco lo apre; quello piccolo apre la tua lista, o il suo unico pacco. Si aggiorna almeno ogni 20 minuti e a mezzanotte, così «domani» diventa «oggi» anche con l'app chiusa.
 
 | Il widget mostra | Cosa significa |
 | --- | --- |

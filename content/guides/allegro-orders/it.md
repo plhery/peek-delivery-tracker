@@ -4,7 +4,7 @@ description: Chi consegna gli ordini Allegro, se allegro.pl spedisce in Italia, 
 slug: tracciare-ordine-allegro
 picture: Un pacco in un locker One Box aperto, un telefono che mostra un ordine e Pip che corre a ritirarlo.
 published: 2026-10-17
-updated: 2026-10-28
+updated: 2026-12-25
 ---
 
 Allegro è un marketplace polacco: le sue condizioni nominano allegro.pl, allegro.cz, allegro.sk e allegro.hu, e non c'è nessun sito per l'Italia. I venditori di allegro.pl possono spedirti in Italia con Allegro Kurier DPD o Allegro Kurier DHL, se li offrono nell'annuncio. Il codice di tracking è nel tuo account Allegro, in «Moje przesyłki» (Le mie spedizioni) e «Moje zakupy» (I miei acquisti), e nell'e-mail che Allegro ti manda quando il codice viene aggiunto.
@@ -122,7 +122,7 @@ Con un venditore professionale hai almeno 14 giorni dal giorno dopo la consegna 
 
 ## Posso tracciare un pacco Allegro con Peek?
 
-Sì, con il codice del corriere. Copialo da «Moje zakupy» e incollalo in [Peek](/). Peek riconosce e segue da solo i codici Allegro One (`A0` o `AD` e 8 caratteri, `AD0` e 14) e riconosce subito dalla forma anche DPD Polonia (13 cifre e una lettera) e Pocztex (`PX` e 10 cifre). Se più corrieri usano la stessa forma di numero, come le 24 cifre di InPost, `210` e 10 cifre di ORLEN Paczka, 14 cifre che iniziano con `13` di DPD o 11 cifre di DHL, Peek chiede a quelli probabili e mostra quello che conosce il numero. Se lo conoscono in più, tocca «Scegli»; se mostra quello sbagliato, tocca «Cambia» e scegli quello indicato nei dettagli dell'acquisto.
+Sì, con il codice del corriere. Copialo da «Moje zakupy» e incollalo in [Peek](/). Peek riconosce e segue da solo i codici Allegro One (`A0` o `AD` e 8 caratteri, `AD0` e 14) e riconosce subito dalla forma anche DPD Polonia (13 cifre e una lettera) e Pocztex (`PX` e 10 cifre). Se più corrieri usano la stessa forma di numero, come le 24 cifre di InPost, `210` e 10 cifre di ORLEN Paczka, 14 cifre che iniziano con `13` di DPD o 11 cifre di DHL, Peek chiede a quelli probabili e mostra quello che conosce il numero. Se lo conoscono in più, scegli il tuo; se mostra quello sbagliato, tocca «Cambia» e scegli quello indicato nei dettagli dell'acquisto.
 
 Il numero d'ordine di Allegro non è un codice di tracking, e Peek non può seguirlo. Peek mostra quello che pubblica il corriere. Segnalazioni di problemi, protezione acquirenti e rimborsi restano nel tuo account Allegro.
 

@@ -4,7 +4,7 @@ description: Peek è open source con licenza AGPL-3.0. Ospitalo in proprio, avvi
 slug: tracciamento-pacchi-open-source
 picture: Pip, il pacco con la faccia, appollaiato su un portatile aperto il cui terminale stampa le scansioni di un pacco riga per riga.
 published: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-25
 ---
 
 [Peek](/) è un tracker di pacchi gratuito e open source: la web app, l'API e le app per iPhone e Android sono su GitHub con licenza GNU AGPL 3.0, e a interrogare i corrieri è un motore separato, Universal Parcel Scraper, libero per usi non commerciali. Peek non ha un'API pubblica con chiavi: per tracciare i pacchi dal tuo codice usa lo scraper, come comando, come libreria Node o come server HTTP, senza account e senza chiave API. Puoi anche ospitare Peek in proprio, o avviarlo sul tuo computer con pacchi inventati.
@@ -37,7 +37,7 @@ Dall'esterno, l'unico modo per entrare è l'accesso di un assistente. Claude, Ch
 
 Con Universal Parcel Scraper, il motore che interroga i corrieri per Peek. Trova il corriere, legge il sito del corriere stesso, ripiega sui tracker universali solo quando deve, e restituisce lo stesso JSON per ogni corriere, con ogni scansione assegnata a una fase di consegna comune.
 
-Il suo README conta oltre 5.500 corrieri, tramite più di 800 adattatori dedicati e fallback universali. Nel suo benchmark su 100 corrieri scelti per chi compra in Europa, gli adattatori restituiscono una cronologia per 92 corrieri, 95 con tutti i fallback, contro i 73 del miglior aggregatore singolo.
+Il suo README conta oltre 5.500 corrieri, tramite più di 3.300 adattatori dedicati e fallback universali. Nel suo benchmark su 100 corrieri scelti per chi compra in Europa, gli adattatori restituiscono una cronologia per 92 corrieri, 95 con tutti i fallback, contro i 73 del miglior aggregatore singolo.
 
 Oltre alla riga di comando, funziona in tre modi:
 
@@ -51,8 +51,8 @@ Prima di costruirci sopra:
 
 - **Risponde a una ricerca alla volta.** Salvare i pacchi e ricontrollarli tocca a te: è la parte che aggiunge Peek.
 - **Alcuni siti di corrieri rispondono solo a un browser.** Per quelli gli serve un Chromium che pilota tramite pacchetti opzionali, o il suo servizio browser TRAWL. L'immagine Docker include Chromium.
-- **I fallback vanno attivati.** Solo UPU è attivo di default; Ship24, 17TRACK, Postal Ninja e Track718 aspettano che li attivi tu, e ognuno di quelli che attivi riceve il numero di tracciamento.
-- **Una ricerca invia il numero al corriere**, con il codice postale, il link o le cifre del numero di telefono quando il corriere li chiede. Nessuna telemetria.
+- **I fallback vanno attivati.** Solo UPU è attivo di default; gli altri, come Ship24 e 17TRACK, aspettano che li attivi tu, e ognuno di quelli che attivi riceve il numero di tracciamento e il codice postale, se lo indichi.
+- **Una ricerca invia il numero al corriere**, con il codice postale, il link, le cifre del numero di telefono o il numero civico quando il corriere li chiede. Nessuna telemetria.
 
 ## Posso ospitare Peek in proprio?
 
@@ -60,9 +60,9 @@ Sì. Un Peek self-hosted è un unico container sempre in esecuzione, con la web 
 
 - **uno stack Supabase** (Auth, PostgREST e Postgres) con backup e ripristino testati;
 - **SMTP**, se l'accesso via e-mail o l'e-mail di consegna è attivo;
-- **un host che sappia fare la build del Dockerfile e tenere in esecuzione il container.** L'hosting serverless non va bene: il worker deve restare in vita.
+- **un host che tenga in esecuzione un container.** L'hosting serverless non va bene: il worker deve restare in vita.
 
-Le notifiche web push, quelle per iPhone (un team Apple e una chiave APNs) e quelle per Android (Firebase) sono opzionali. Anche gli assistenti: si collegano ovunque sia impostato `CANONICAL_ORIGIN`, salvo con `ASSISTANTS=off`; altrimenti `/mcp` e `/oauth` non ci sono. `PERSONAL_TOKENS=on` attiva i token personali per i tuoi script, creati tramite l'API. [docs/DEPLOYMENT.md](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md) ha i passaggi, dal database e dall'accesso fino agli aggiornamenti, ai backup e alla migrazione su un altro host.
+Le notifiche web push, quelle per iPhone (un team Apple e una chiave APNs) e quelle per Android (Firebase) sono opzionali. Anche gli assistenti: si collegano ovunque sia impostato `CANONICAL_ORIGIN`, salvo con `ASSISTANTS=off`; altrimenti `/mcp` e `/oauth` non ci sono. `PERSONAL_TOKENS=on` attiva i token personali per i tuoi script, creati tramite l'API. [docs/SELF-HOSTING.md](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/SELF-HOSTING.md) ha i passaggi, dal database e dall'accesso fino agli aggiornamenti e ai backup, e [docs/DEPLOYMENT.md](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md) ha le parti opzionali e la migrazione su un altro host.
 
 ### Provalo prima sul tuo computer
 
@@ -82,15 +82,15 @@ Segnalalo allo scraper, dove vivono i corrieri. Nella sua [pagina per aprire una
 
 Peek adotta da solo le nuove versioni dello scraper, quindi per un corriere non serve nessuna pull request a Peek. E l'app per iPhone aggiorna la lista dei corrieri dal server, quindi non serve nemmeno una nuova versione dell'app.
 
-Non hai un account GitHub? Dillo a Peek dalla pagina del pacco, sul web, su iPhone o su Android, con o senza account Peek:
+Non hai un account GitHub? Cerca prima il corriere nella pagina del pacco, sul web, su iPhone o su Android, con o senza account Peek:
 
 :::steps
-- Rispondi alla domanda | Quando Peek non trova un corriere per un pacco, la sua pagina chiede «Il sito del corriere lo mostra?». Scegli «Sì».
-- Indica il corriere | In «Chi lo trasporta?», scrivilo sotto «Corriere o negozio», oppure incolla il suo link di tracciamento sotto «La sua pagina di tracciamento, se hai il link». Basta uno dei due.
-- Invia | Scegli «Invia». La risposta parte con il numero del pacco e niente su di te.
+- Rispondi alla domanda | Quando Peek non trova un corriere per un pacco, la sua pagina chiede «Sai chi lo consegna?». Scegli uno dei corrieri che ti suggerisce.
+- Cerca nella lista | «Altro corriere», o «Scegli il corriere» quando Peek non ne suggerisce nessuno, apre la lista dei corrieri: cerca un nome o incolla l'indirizzo della pagina di tracciamento.
+- Non è nella lista? | Scrivi a hello@peektracker.com con il nome del corriere e la sua pagina di tracciamento.
 :::
 
-Una persona legge queste risposte, ma nessuno può risponderti: per avere una risposta scrivi a hello@peektracker.com, l'indirizzo indicato nella [pagina di aiuto di Peek](https://peektracker.com/support.html). Come Peek riconosce un corriere da quello che incolli è spiegato in [Tracciare un pacco senza sapere il corriere](guide:track-without-carrier).
+hello@peektracker.com è l'indirizzo indicato nella [pagina di aiuto di Peek](https://peektracker.com/support.html). Come Peek riconosce un corriere da quello che incolli è spiegato in [Tracciare un pacco senza sapere il corriere](guide:track-without-carrier).
 
 :::sources
 - [Peek su GitHub: README (in inglese)](https://github.com/plhery/peek-delivery-tracker) – cosa contiene il repository, i corrieri nello scraper, avviarlo in locale, ospitarlo in proprio, la build per iPhone
@@ -102,9 +102,9 @@ Una persona legge queste risposte, ma nessuno può risponderti: per avere una ri
 - [Peek su GitHub: architettura (in inglese)](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/ARCHITECTURE.md) – l'accesso degli assistenti e di Home Assistant, GET /api/parcels, token personali disattivati
 - [Peek su GitHub: impostazioni degli assistenti](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/assistants/settings.ts) – token personali disattivati se PERSONAL_TOKENS non è attivo, ASSISTANTS
 - [Peek: Collegare Peek a Claude, ChatGPT o Gemini](https://peektracker.com/it/assistants) – la via d'accesso per gli assistenti
-- [Peek su GitHub: deployment (in inglese)](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md) – cosa serve per il self-hosting, le parti opzionali, assistenti e token personali sulla tua istanza
+- [Peek su GitHub: self-hosting (in inglese)](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/SELF-HOSTING.md) – cosa serve per il self-hosting, i passaggi, i backup; le parti opzionali, gli assistenti e i token personali sono in docs/DEPLOYMENT.md
 - [Peek su GitHub: come contribuire (in inglese)](https://github.com/plhery/peek-delivery-tracker/blob/main/CONTRIBUTING.md) – controlli prima di una pull request, i corrieri vanno nello scraper, nuove versioni adottate da sole
-- [Peek su GitHub: feedback sul pacco](https://github.com/plhery/peek-delivery-tracker/blob/main/src/peek/parcel/Feedback.tsx) – «Chi lo trasporta?» quando non si trova un corriere, basta uno dei due campi per inviare
-- [Peek: aiuto (in inglese)](https://peektracker.com/support.html) – segnalare un corriere senza GitHub, issue pubbliche, segnalazioni di sicurezza, contatti
+- [Peek su GitHub: la domanda sul corriere](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/CarrierQuestion.tsx) – «Sai chi lo consegna?» quando non si trova un corriere, i corrieri proposti, «Altro corriere»
+- [Peek: aiuto (in inglese)](https://peektracker.com/support.html) – issue pubbliche, segnalazioni di sicurezza, contatti
 - [Peek: condizioni d'uso (in inglese)](https://peektracker.com/terms.html) – un progetto gratuito e non commerciale, senza pubblicità
 :::

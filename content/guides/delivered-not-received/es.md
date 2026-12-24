@@ -4,7 +4,7 @@ description: ¿Pone «entregado» pero no tienes el paquete (o sigue en tránsit
 slug: paquete-entregado-pero-no-recibido
 picture: Una puerta cerrada, una notificación con un tic verde, el contorno vacío de una caja con un interrogante sobre el felpudo y Pip, preocupado.
 published: 2026-10-09
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 Si el seguimiento pone «Entregado» pero no tienes el paquete, no lo des por perdido: «entregado» es un escaneo en la PDA del repartidor, no la prueba de que llegó a tus manos (si solo indica que el paquete ha salido de las instalaciones del transportista o sigue en tránsito, todavía no se ha entregado: consulta [qué significa cada estado](guide:tracking-statuses)). Mira dónde o con quién se quedó, busca en los sitios de siempre y date un margen; si sigue sin aparecer, reclama a la tienda, no al transportista, porque en España, si compraste a una empresa, el paquete es responsabilidad del vendedor hasta que lo tengas en tus manos.
@@ -116,7 +116,7 @@ A veces, como último recurso:
 
 ### ¿Puede Peek encontrar mi paquete?
 
-No. Como cualquier [localizador universal](guide:universal-tracker), [Peek](/) solo muestra lo que publica el transportista y no puede contactar con él ni reclamar por ti. Eso sí, cuando un paquete está en reparto, consulta el seguimiento hasta una vez cada 2 minutos mientras lo tienes abierto en pantalla o con las notificaciones activadas (ese día, desde las 6:00, hora local, y mientras responda el propio seguimiento de la empresa) y puede enviarte una notificación, así llegas a la puerta poco después del escaneo «Entregado». A través de servicios de seguimiento como 17TRACK, ese día consulta hasta una vez cada 15 minutos mientras lo tienes abierto o con las notificaciones activadas, y algunas empresas fijan un intervalo más largo (cada hora, GLS en Alemania, Austria, Suiza, Francia, Países Bajos, Polonia, Chequia, Eslovaquia, Hungría, Rumanía y Eslovenia, DHL eCommerce en Polonia, Royal Mail, China Post, Morning Global, Kuwait Post, PasarEX y Correos de Costa Rica; cada hora, y cada 30 minutos una vez que el paquete está en reparto, Correios en Brasil; cada 30 minutos, PostNL, USPS, GOFO en Estados Unidos, Cainiao, J&T Express en Brasil y Onlog Express; cada 30 minutos, y cada 10 minutos una vez que el paquete está en reparto, Poste Italiane; cada 15 minutos, un pedido de Amazon seguido con el enlace de seguimiento compartido de Amazon).
+No. Como cualquier [localizador universal](guide:universal-tracker), [Peek](/) solo muestra lo que publica el transportista y no puede contactar con él ni reclamar por ti. Eso sí, cuando un paquete está en reparto, consulta el seguimiento hasta una vez cada 2 minutos mientras lo tienes abierto en pantalla o con las notificaciones activadas (ese día, desde las 6:00, hora local, y mientras responda el propio seguimiento de la empresa) y puede enviarte una notificación, así llegas a la puerta poco después del escaneo «Entregado». A través de servicios de seguimiento como 17TRACK, ese día consulta hasta una vez cada 15 minutos mientras lo tienes abierto o con las notificaciones activadas, y algunas empresas fijan un intervalo más largo (por ejemplo, cada hora para Royal Mail y para GLS en Alemania, y cada 30 minutos para PostNL y USPS).
 
 ### ¿Tengo que denunciar el robo a la policía?
 

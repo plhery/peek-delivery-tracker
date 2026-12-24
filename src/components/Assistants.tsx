@@ -93,7 +93,7 @@ export function useAssistants(apiAuth: ApiAuth | undefined, open: boolean) {
   };
 }
 
-/** What a connection may do, by whether it sees, adds, and edits and archives parcels. */
+/** What a connection may do, by whether it sees, adds, and edits, archives and deletes parcels. */
 const SCOPE_TEXT: Record<string, MessageKey> = {
   read: 'assistants.scope.read',
   write: 'assistants.scope.write',

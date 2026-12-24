@@ -4,7 +4,7 @@ description: Seguimento de encomenda IKEA em Portugal: «Acompanhar e gerir», e
 slug: seguimento-encomenda-ikea
 picture: Uma pilha de caixas planas compridas, uma chave Allen, um camião de entregas e o Pip em cima da caixa do topo.
 published: 2026-10-18
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 Em Portugal, segues todas as encomendas IKEA online na página «Acompanhar e gerir a sua encomenda» com o número da encomenda e o e-mail da compra. As entregas pequenas (até 60 kg; no continente, a IKEA prevê 3 a 7 dias) seguem pela DPD com número de seguimento próprio, e até 20 kg podes recolher num dos mais de 1.500 pontos DPD do continente; os móveis chegam pela transportadora da IKEA numa janela horária confirmada por SMS, e o Apoio ao Cliente atende no 21 989 99 45.
@@ -138,7 +138,7 @@ Onde está o número de seguimento da devolução: [seguimento de devoluções](
 
 ## Posso seguir uma encomenda IKEA no Peek?
 
-Sim, as entregas pequenas da DPD: cola o número no [Peek](/). Os números de 14 algarismos da DPD têm a mesma forma que os de outras transportadoras. O Peek pergunta às prováveis e mostra a que conhece o número. Se várias o conhecerem, carrega em «Escolher»; se mostrar a errada, carrega em «Alterar» e escolhe a DPD Portugal. Se receberes vários números, adiciona cada um. Com outra transportadora, cola o número na mesma: o Peek segue mais de 5500 transportadoras.
+Sim, as entregas pequenas da DPD: cola o número no [Peek](/). Os números de 14 algarismos da DPD têm a mesma forma que os de outras transportadoras. O Peek pergunta às prováveis e mostra a que conhece o número. Se várias o conhecerem, escolhe a tua; se mostrar a errada, carrega em «Alterar» e escolhe a DPD Portugal. Se receberes vários números, adiciona cada um. Com outra transportadora, cola o número na mesma: o Peek segue mais de 5500 transportadoras.
 
 As entregas à porta e em casa da transportadora da IKEA seguem-se em «Acompanhar e gerir a sua encomenda» e com o SMS do dia da entrega.
 

@@ -4,7 +4,7 @@ description: Forward a shipping email to your own Peek address and Peek adds the
 slug: add-parcels-by-email
 picture: An envelope sliding out of an inbox into a list of parcels on a phone, with Pip, the parcel with a face, waving from the top of the list.
 published: 2026-11-19
-updated: 2026-12-11
+updated: 2026-12-25
 ---
 
 Forward the shipping email to your own Peek email address, and Peek adds the parcel to your deliveries. You find that address under "Settings" → "Deliveries" → "Add parcels by email", and you can forward one email by hand or have your mail app forward shipping emails by itself.
@@ -21,7 +21,7 @@ It needs a Peek account: guests, who follow parcels without one, don't get an ad
 
 Each parcel is named after the shop that sent the email, tidied ("EXAMPLE® SHOP AG" becomes "Example Shop"), or, for a carrier's email, after the shop it says it carries for. A sender that gives no name, or only its address, is named after its domain, unless the email thanks you for an order from a shop it names. Peek marks it new in your list and sends one notification, "Added from your email", with its name and carrier.
 
-When the email names one of your parcels and no other, Peek also puts what it lists, such as the items, the order number or a pickup code, at the top of that parcel's note under "From your email", for you alone and an assistant you allow to see your parcels: "Keep in my note" copies it into your note, "Remove" takes it away for good, and "Add what the email says to the parcel’s note", on the same page, turns it off.
+When a shop's email names one of your parcels and no other, Peek also puts what it lists, such as the items, the order number or a pickup code, at the top of that parcel's note under "From your email", for you alone and an assistant you allow to see your parcels: "Keep in my note" copies it into your note, "Remove" takes it away for good, and "Add what the email says to the parcel’s note", on the same page, turns it off.
 
 ## Can I track packages automatically from my email?
 
@@ -39,7 +39,7 @@ Set a rule in your mail app that forwards an email to your Peek address when its
 
 :::steps
 - Pick your mail service | Under "Your mail service": Gmail, Outlook, iCloud, Yahoo or "Other". Peek starts on the one your account's email address belongs to.
-- Pick the languages | Under "Languages your shops and carriers write in", choose from ten. Peek starts with its own language, your browser's and English.
+- Pick the languages | Under "Languages your shops and carriers write in", choose from eleven. Peek starts with its own language, your browser's and English.
 - Copy the words | For Gmail, Peek builds a search to put in a filter: "Copy search". For the others, it lists a few words to look for in the subject: "Tap a word to copy it."
 - Make the rule | Follow the steps Peek shows for your service, forwarding to your Peek address. For Gmail, Outlook and iCloud, they're done on a computer.
 :::
@@ -54,7 +54,7 @@ Already have a shipping email in your inbox? Forward that one by hand.
 
 Peek reads an email about a parcel: one with a shipping word in its subject, in any of Peek's languages, or one from a carrier. Of any other email, such as a newsletter, it reads only the links to a carrier's site or a shop's tracking page, never the text, and keeps it only if those links add a parcel; otherwise the email is ignored.
 
-Peek reads an email's subject, text and links, never its attachments. It takes the tracking numbers whose shape clearly belongs to a carrier, as when you paste text, and any number the email labels as a tracking number, never an order number: at most 10 per email. A link to a shop's own tracking page, such as H&M's "Follow package" on parcelLab, adds the parcels that page names; if the shop hasn't shipped yet, Peek waits for it, checking every few hours for 14 days. For a carrier that finds a parcel only with its delivery postcode, such as GLS in Germany, Peek also takes the postcode of the delivery address the email gives and keeps it with that parcel; with none, it asks you for it.
+Peek reads an email's subject, text and links, never its attachments. It takes the tracking numbers whose shape clearly belongs to a carrier, as when you paste text, and any number the email labels as a tracking number, never an order number: at most 20 per email. A link to a shop's own tracking page, such as H&M's "Follow package" on parcelLab, adds the parcels that page names; if the shop hasn't shipped yet, Peek waits for it, checking every few hours, then daily after 14 days. For a carrier that finds a parcel only with its delivery postcode, such as GLS in Germany, Peek also takes the postcode of the delivery address the email gives and keeps it with that parcel; with none, it asks you for it.
 
 Its [privacy notice](https://peektracker.com/privacy.html) lists what it keeps:
 
@@ -98,10 +98,10 @@ Select "Turn off" at the bottom of "Add parcels by email": it deletes your addre
 - [Peek: English copy](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/en.json) – every label, the results, the Yahoo and Proton notes
 - [Peek: mail services and filter words](https://github.com/plhery/peek-delivery-tracker/blob/main/src/lib/emailFilter.ts) – services, languages, the Gmail search without "delivered" words
 - [Peek: receiving a forwarded email](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/receive.ts) – any sender, no duplicates, delivered emails, old addresses, links alone for other emails
-- [Peek: shop tracking pages](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/shopWaits.ts) – parcelLab links, waiting for the shop for 14 days
+- [Peek: shop tracking pages](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/shopWaits.ts) – parcelLab links, waiting for the shop, daily after 14 days
 - [Peek: the delivery postcode](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/deliveryPostcode.ts) – the postcode GLS needs, from the delivery address
 - [Peek: reading an email](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/mail.ts) – the forwarded From: line, subject, text and links, no attachments
-- [Peek: numbers taken from a text](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/parcelsFromText.ts) – numbers a carrier claims, labelled numbers, 10 per email, the daily allowance
+- [Peek: numbers taken from a text](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/parcelsFromText.ts) – numbers a carrier claims, labelled numbers, 20 per email, the daily allowance
 - [Peek: shop names](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/shopName.ts) – how a parcel is named
 - [Peek: address and limits](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/settings.ts) – the random 16-character address, the daily limit
 - [Peek: Cloudflare email worker](https://github.com/plhery/peek-delivery-tracker/blob/main/ops/cloudflare/inbound-email-worker.js) – Cloudflare Email Routing, the 1 MB limit

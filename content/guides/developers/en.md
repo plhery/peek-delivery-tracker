@@ -4,7 +4,7 @@ description: Peek is open source under the AGPL-3.0. Host your own, run it local
 slug: open-source-parcel-tracking
 picture: Pip, the parcel with a face, perched on an open laptop whose terminal prints a parcel's scans line by line.
 published: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-25
 ---
 
 [Peek](/) is a free, open-source parcel tracker: its web app, API and iPhone and Android apps are on GitHub under the GNU AGPL 3.0, and its carriers are read by a separate engine, Universal Parcel Scraper, free for noncommercial use. Peek has no public API with keys, so to track parcels from your own code, use the scraper, as a command, a Node library or an HTTP server, with no account and no API key. You can also host your own Peek, or run it on your computer with made-up parcels.
@@ -37,7 +37,7 @@ From outside, the only way in is an assistant's sign-in. Claude, ChatGPT, Gemini
 
 Use Universal Parcel Scraper, the engine that reads carriers for Peek. It finds the carrier, reads that carrier's own site, falls back on universal trackers only where it has to, and returns the same JSON for every carrier, with each scan filed under a common delivery stage.
 
-Its README counts more than 5,500 carriers, through more than 800 dedicated adapters and universal fallbacks. In its benchmark of 100 carriers picked for shoppers in Europe, the adapters return a history for 92, or 95 with every fallback, against 73 for the best single aggregator.
+Its README counts more than 5,500 carriers, through more than 3,300 dedicated adapters and universal fallbacks. In its benchmark of 100 carriers picked for shoppers in Europe, the adapters return a history for 92, or 95 with every fallback, against 73 for the best single aggregator.
 
 Besides the command line, it runs in three ways:
 
@@ -51,8 +51,8 @@ Before you build on it:
 
 - **It answers one lookup at a time.** Storing parcels and checking them again are up to you: that's the part Peek adds.
 - **Some carrier sites only answer a browser.** For those, it needs a Chromium it drives through optional packages, or its TRAWL browser service. The Docker image ships Chromium.
-- **Fallbacks are opt-in.** Only UPU is on by default; Ship24, 17TRACK, Postal Ninja and Track718 wait until you enable them, and each one you enable receives the tracking number.
-- **A lookup sends the number to the carrier**, with the postcode, link or phone digits when the carrier asks. There's no telemetry.
+- **Fallbacks are opt-in.** Only UPU is on by default; the others, such as Ship24 and 17TRACK, wait until you enable them, and each one you enable receives the tracking number and any postcode you give.
+- **A lookup sends the number to the carrier**, with the postcode, link, phone digits or house number when the carrier asks. There's no telemetry.
 
 ## Can I host my own Peek?
 
@@ -60,9 +60,9 @@ Yes. A self-hosted Peek is one long-running container, holding the web app, the 
 
 - **a Supabase stack** (Auth, PostgREST and Postgres) with a tested backup and restore;
 - **SMTP**, if email sign-in or the delivery email is on;
-- **a host that can build the Dockerfile and keep the container running.** Serverless hosting won't work: the worker must stay alive.
+- **a host that keeps a container running.** Serverless hosting won't work: the worker must stay alive.
 
-Web push, iPhone notifications (an Apple team and an APNs key) and Android notifications (Firebase) are optional. So are assistants: they connect wherever `CANONICAL_ORIGIN` is set, unless `ASSISTANTS=off`; otherwise `/mcp` and `/oauth` aren't there. `PERSONAL_TOKENS=on` turns on personal tokens for your scripts, made through the API. [docs/DEPLOYMENT.md](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md) has the steps, from the database and sign-in to upgrades, backups and moving hosts.
+Web push, iPhone notifications (an Apple team and an APNs key) and Android notifications (Firebase) are optional. So are assistants: they connect wherever `CANONICAL_ORIGIN` is set, unless `ASSISTANTS=off`; otherwise `/mcp` and `/oauth` aren't there. `PERSONAL_TOKENS=on` turns on personal tokens for your scripts, made through the API. [docs/SELF-HOSTING.md](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/SELF-HOSTING.md) has the steps, from the database and sign-in to upgrades and backups, and [docs/DEPLOYMENT.md](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md) the optional parts and moving hosts.
 
 ### Run it on your computer first
 
@@ -82,15 +82,15 @@ Report it to the scraper, where carriers live. On its [new issue page](https://g
 
 Peek adopts new scraper releases by itself, so a carrier needs no pull request to Peek, and the iPhone app refreshes its carrier list from the server, so no app release either.
 
-No GitHub account? Tell Peek from the parcel's page, on the web, iPhone or Android, with or without a Peek account:
+No GitHub account? Look for the carrier on the parcel's page first, on the web, iPhone or Android, with or without a Peek account:
 
 :::steps
-- Answer the question | When Peek finds no carrier for a parcel, its page asks "Does the carrier’s own site show it?". Choose "Yes".
-- Name the carrier | In "Who’s carrying it?", name it under "Carrier or shop", or paste its tracking link under "Its tracking page, if you have the link". One of the two is enough.
-- Send it | Select "Send". It goes with the parcel's number and nothing about you.
+- Answer the question | When Peek finds no carrier for a parcel, its page asks "Do you know who delivers it?". Choose a carrier it suggests.
+- Look through the list | "Another carrier", or "Choose the carrier" when Peek suggests none, opens the list of carriers: search for a name, or paste the address of the tracking page.
+- Not in the list? | Write to hello@peektracker.com with the carrier's name and its tracking page.
 :::
 
-A person reads these answers, but nobody can write back: for a reply, write to hello@peektracker.com, the address on [Peek's help page](https://peektracker.com/support.html). How Peek names a carrier from what you paste is in [Track a parcel without knowing the carrier](guide:track-without-carrier).
+hello@peektracker.com is the address on [Peek's help page](https://peektracker.com/support.html). How Peek names a carrier from what you paste is in [Track a parcel without knowing the carrier](guide:track-without-carrier).
 
 :::sources
 - [Peek on GitHub: README](https://github.com/plhery/peek-delivery-tracker) – what the repository holds, carriers in the scraper, run it locally, host your own, the iPhone build
@@ -102,9 +102,9 @@ A person reads these answers, but nobody can write back: for a reply, write to h
 - [Peek on GitHub: Architecture](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/ARCHITECTURE.md) – the assistants' and Home Assistant's sign-in, GET /api/parcels, personal tokens off
 - [Peek on GitHub: assistants' settings](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/assistants/settings.ts) – personal tokens off unless PERSONAL_TOKENS is on, ASSISTANTS
 - [Peek: Connect Peek to Claude, ChatGPT or Gemini](https://peektracker.com/assistants) – the way in for assistants
-- [Peek on GitHub: Deployment](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md) – what self-hosting needs, optional parts, assistants and personal tokens on your own instance
+- [Peek on GitHub: Self-hosting](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/SELF-HOSTING.md) – what self-hosting needs, the steps, backups; optional parts, assistants and personal tokens are in docs/DEPLOYMENT.md
 - [Peek on GitHub: Contributing](https://github.com/plhery/peek-delivery-tracker/blob/main/CONTRIBUTING.md) – checks before a pull request, carriers go to the scraper, releases adopted by themselves
-- [Peek on GitHub: parcel feedback](https://github.com/plhery/peek-delivery-tracker/blob/main/src/peek/parcel/Feedback.tsx) – "Who’s carrying it?" when no carrier is found, either field enough to send
-- [Peek: Help](https://peektracker.com/support.html) – reporting a carrier without GitHub, public issues, security reports, contact
+- [Peek on GitHub: carrier question](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/CarrierQuestion.tsx) – "Do you know who delivers it?" when no carrier is found, the carriers offered, "Another carrier"
+- [Peek: Help](https://peektracker.com/support.html) – public issues, security reports, contact
 - [Peek: Terms of use](https://peektracker.com/terms.html) – a free, non-commercial project with no advertising
 :::

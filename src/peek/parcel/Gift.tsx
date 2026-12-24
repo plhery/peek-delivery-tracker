@@ -9,8 +9,7 @@ export function GiftSurprise({ early = false }: { early?: boolean }) {
 
 /**
  * What a gift's link carried all along and shows once the parcel is
- * delivered: the sender's note, who it is from, and what is inside. None of
- * it ever reached a server.
+ * delivered: the sender's note, who it is from, and what is inside.
  */
 export function GiftNote({ note, from, inside }: { note: string | null; from: string | null; inside: string | null }) {
   const { t } = useI18n();

@@ -4,7 +4,7 @@ description: Jak śledzić zamówienie Zara w Polsce: statusy w „Zakupach”, 
 slug: sledzenie-zamowienia-zara
 picture: Papierowa torba z uchwytami ze sznurka obok samochodu dostawczego i Pip wyglądający ze środka torby.
 published: 2026-10-25
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 Zamówienie z **zara.com/pl** sprawdzisz w sekcji „Zakupy” na swoim koncie albo — przy zakupie jako gość — przez link w dowolnym e-mailu od Zara, a jeśli masz numer kuriera, także w [Peek](/). Strony pomocy Zara nie podają nazwy przewoźnika: przy opóźnieniu, braku paczki lub błędnym statusie „doręczone” skontaktuj się z Zara (infolinia 800 702 469 lub czat), a Zara sprawdzi sprawę z firmą transportową. Na zwrot masz 30 dni od wysyłki: w sklepie Zara za darmo, w punkcie odbioru za 6,90 zł lub z odbiorem kuriera za 9,90 zł.
@@ -118,7 +118,7 @@ Zara zajmuje się zwrotem w ciągu 72 godzin od jego dotarcia i wysyła e-mail z
 
 ## Czy mogę śledzić zamówienie z Zara w Peek?
 
-Tak, jeśli masz numer przewoźnika: wklej go do [Peek](/). Zara nie podaje nazw swoich przewoźników, więc i tak wklej numer: Peek śledzi ponad 5500 przewoźników. Jeśli taki kształt numeru ma kilku przewoźników, Peek pyta prawdopodobnych i pokazuje tego, który zna numer. Jeśli zna go kilku, naciśnij „Wybierz”; jeśli pokaże złego, naciśnij „Zmień” i wybierz właściwego. Jeśli każda dostawa ma własny numer, dodaj je wszystkie. Etykieta zwrotna ma własny numer: wklej go tak samo.
+Tak, jeśli masz numer przewoźnika: wklej go do [Peek](/). Zara nie podaje nazw swoich przewoźników, więc i tak wklej numer: Peek śledzi ponad 5500 przewoźników. Jeśli taki kształt numeru ma kilku przewoźników, Peek pyta prawdopodobnych i pokazuje tego, który zna numer. Jeśli zna go kilku, wybierz swojego; jeśli pokaże złego, naciśnij „Zmień” i wybierz właściwego. Jeśli każda dostawa ma własny numer, dodaj je wszystkie. Etykieta zwrotna ma własny numer: wklej go tak samo.
 
 Statusy Zara, od `Kupione` do `Doręczone do klienta`, widzisz na koncie albo przez link z jej e-maili.
 

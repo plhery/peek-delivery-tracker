@@ -4,7 +4,7 @@ description: Suivre une commande Apple Store en France, Belgique ou Suisse : num
 slug: suivi-commande-apple
 picture: Un carton d'ordinateur portable plat avec une petite boîte de téléphone posée dessus, à côté d'une camionnette de livraison, et Pip debout tout en haut.
 published: 2026-10-26
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 Pour suivre une commande passée sur l'**Apple Store en ligne** (France, Belgique ou Suisse), ouvre la page **État de votre commande** sur `apple.com` avec ton compte Apple ou ton numéro de commande, ou utilise le lien de suivi de l'avis d'expédition envoyé par e-mail (disponible dans les 24 heures après l'envoi). Apple choisit le transporteur — en France, les commandes de moins de 100 € partent par service postal sans suivi en ligne, et celles de plus de 100 € par service de course — et gère directement les retards, colis perdus et dommages. Selon ses conditions françaises, le retour sous 14 jours est gratuit, sauf les frais liés à une livraison express.
@@ -120,7 +120,7 @@ Oui, avec le numéro de suivi du transporteur, pris dans l'avis d'expédition ou
 | --- | --- |
 | UPS | `1Z` et 16 lettres ou chiffres, comme `1Z0000000000000000` |
 
-Peek reconnaît ce numéro à sa seule forme. Pour le service de course ou la poste qui livre ton colis, et qu'Apple ne nomme pas, colle le numéro quand même : Peek suit plus de 5 500 transporteurs. Si un numéro partage sa forme avec ceux d'autres transporteurs, Peek interroge les transporteurs probables et affiche celui qui le connaît. Si plusieurs le connaissent, appuie sur « Choisir » ; s'il affiche le mauvais, appuie sur « Changer » et choisis le bon transporteur. Pour un envoi postal, Apple écrit : « Le suivi de commande en ligne n'est pas disponible pour les livraisons postales. » Si la commande arrive en plusieurs colis, ajoute chaque numéro.
+Peek reconnaît ce numéro à sa seule forme. Pour le service de course ou la poste qui livre ton colis, et qu'Apple ne nomme pas, colle le numéro quand même : Peek suit plus de 5 500 transporteurs. Si un numéro partage sa forme avec ceux d'autres transporteurs, Peek interroge les transporteurs probables et affiche celui qui le connaît. Si plusieurs le connaissent, choisis le tien ; s'il affiche le mauvais, appuie sur « Changer » et choisis le bon transporteur. Pour un envoi postal, Apple écrit : « Le suivi de commande en ligne n'est pas disponible pour les livraisons postales. » Si la commande arrive en plusieurs colis, ajoute chaque numéro.
 
 Si un colis change de transporteur en route et que le premier nomme celui qui prend le relais, Peek garde l'historique depuis le début et suit le nouveau transporteur. Peek affiche ce que publie le transporteur. Les réclamations, remboursements et retours passent par Apple.
 

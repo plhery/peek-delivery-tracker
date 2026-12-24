@@ -4,7 +4,7 @@ description: Dónde vende Fnac en línea, quién entrega tu pedido de fnac.es, d
 slug: seguimiento-pedido-fnac
 picture: Un punto de recogida con un cartel de paquetes, Pip en la acera, y la caja, los libros y el juego que contenía.
 published: 2026-10-17
-updated: 2026-10-27
+updated: 2026-12-25
 ---
 
 Fnac vende en línea en Francia, Bélgica, Suiza, España y Portugal. En España, la app de Fnac dice que desde ella sigues el estado de tu pedido. Fnac Darty explica que, en el grupo, los paquetes de la venta en línea los llevan empresas de mensajería: a casa, a una tienda del grupo o a otro punto de recogida. fnac.es tiene además un Marketplace, donde venden otros vendedores profesionales.
@@ -81,7 +81,7 @@ Los gastos directos de devolución son tuyos, salvo que la tienda acepte pagarlo
 
 ## ¿Puedo seguir un paquete de Fnac en Peek?
 
-Sí, con el número del transportista: pégalo en [Peek](/). Peek reconoce muchos números solo por su forma. Si una forma la usan varios transportistas, Peek pregunta a los transportistas probables y muestra el que conoce el número. Si lo conocen varios, pulsa «Elegir»; si muestra el que no es, pulsa «Cambiar» y elige el que indica Fnac o el vendedor.
+Sí, con el número del transportista: pégalo en [Peek](/). Peek reconoce muchos números solo por su forma. Si una forma la usan varios transportistas, Peek pregunta a los transportistas probables y muestra el que conoce el número. Si lo conocen varios, elige el tuyo; si muestra el que no es, pulsa «Cambiar» y elige el que indica Fnac o el vendedor.
 
 Peek busca entre más de 5500 transportistas. Si el paquete de un vendedor cambia de transportista en el camino y el primero nombra al que toma el relevo, Peek conserva el historial desde el principio y cambia cuando se mueve el seguimiento del nuevo transportista; la tarjeta muestra entonces ese transportista y su número.
 

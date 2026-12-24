@@ -4,7 +4,7 @@ description: Peek's free app for iPhone, iPad and Mac tracks parcels without an 
 slug: parcel-tracker-app-iphone
 picture: An iPhone with the Parcels widget on its Home Screen, an iPad and a Mac behind it, and Pip, the parcel with a face, waving from the widget.
 published: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-25
 ---
 
 Peek for iPhone, iPad and Mac is a free app that tracks parcels from more than 5,500 carriers, with no account needed. Add its "Parcels" widget to your Home Screen, send tracking links to it with "Add to Peek" in the share sheet, or scan the barcode on the label with your iPhone or iPad.
@@ -33,11 +33,11 @@ Get it from the [App Store](https://apps.apple.com/app/id6823615370); on a compu
 | Add parcels by email | "Settings" › "Deliveries" › "Add parcels by email", with an account; see [adding parcels by email](guide:add-parcels-by-email) |
 | Dark mode | "Settings" › "Preferences" › "Appearance", then "Dark" |
 | Peek AI | "Settings" › "Preferences" › "Peek AI"; see [Peek AI's delivery estimate](guide:peek-ai) |
-| AI assistants | Not in the app: see [the assistants guide](guide:ai-assistants) |
+| AI assistants | "Settings" › "Deliveries" › "Assistants", with an account; see [the assistants guide](guide:ai-assistants) |
 
 ## Can I use the Peek app without an account?
 
-Yes. The parcels you add are listed on that device only, and the widget, "Add to Peek", the barcode scanner and Siri all work. Deliveries shows "All your parcels in one place", with "On this iPhone only, for now." and a "Sign in" button; an iPad or Mac names itself instead.
+Yes. The parcels you add are listed on that device only, and the widget, "Add to Peek", the barcode scanner and Siri all work. Deliveries shows "All your parcels in one place", with "On all your devices and in ChatGPT, added from your emails, and much more." and a "Sign in" button.
 
 Peek forgets a parcel you looked up without an account 30 days after it's delivered; the app then keeps its last answer, marked "No longer updated", until you delete it. "Settings" › "On this device" › "Forget all" forgets them all at once.
 
@@ -56,7 +56,7 @@ Add "Parcels", Peek's one widget, from the widget gallery, where it reads "See t
 
 Apple's current guide also lets you touch and hold Peek's icon and pick a size at the bottom of the menu.
 
-The widget lists the parcels on their way, then those delivered in the last day, in Peek's order. In a medium or large widget, tapping a parcel opens it; the small one opens your list. It refreshes at least every 20 minutes and at midnight, so "tomorrow" turns into "today" even with the app closed.
+The widget lists the parcels on their way, then those delivered in the last day, in Peek's order. In a medium or large widget, tapping a parcel opens it; the small one opens your list, or its only parcel. It refreshes at least every 20 minutes and at midnight, so "tomorrow" turns into "today" even with the app closed.
 
 | The widget shows | What it means |
 | --- | --- |

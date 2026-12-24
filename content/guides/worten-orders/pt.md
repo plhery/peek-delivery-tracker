@@ -4,7 +4,7 @@ description: Onde a Worten entrega, quem leva a tua encomenda em Portugal, onde 
 slug: seguimento-encomenda-worten
 picture: Uma caixa de máquina de lavar e um pequeno pacote ao lado de uma carrinha de entregas, e o Pip de pé em cima da máquina de lavar.
 published: 2026-10-17
-updated: 2026-10-17
+updated: 2026-12-25
 ---
 
 A Worten vende online na worten.pt e entrega em Portugal Continental, na Madeira e nos Açores. Os artigos pequenos chegam com uma transportadora, cujo nome vês na tua área de cliente, ou esperam por ti numa loja Worten. Os grandes eletrodomésticos chegam no dia e no período que escolheste na compra. Os vendedores do Marketplace enviam os seus artigos, ou deixam o envio à Worten.
@@ -127,7 +127,7 @@ Onde está o número da devolução e quando chega o dinheiro: [seguimento de de
 
 ## Posso seguir uma encomenda Worten no Peek?
 
-Sim, com o número da transportadora. Abre «Ver Detalhes», segue o link até ao site da transportadora, copia o número e cola-o no [Peek](/). O Peek reconhece alguns números só pela forma, como os dos [CTT](carrier:ctt): 2 letras, 9 dígitos e `PT`, como `RR000000005PT` (inventado). Se várias transportadoras usarem a mesma forma de número, o Peek pergunta às prováveis e mostra a que conhece o número. Se várias o conhecerem, carrega em «Escolher»; se mostrar a errada, carrega em «Alterar» e escolhe a de «Enviado por». Com outra transportadora, cola o número na mesma: o Peek segue mais de 5500.
+Sim, com o número da transportadora. Abre «Ver Detalhes», segue o link até ao site da transportadora, copia o número e cola-o no [Peek](/). O Peek reconhece alguns números só pela forma, como os dos [CTT](carrier:ctt): 2 letras, 9 dígitos e `PT`, como `RR000000005PT` (inventado). Se várias transportadoras usarem a mesma forma de número, o Peek pergunta às prováveis e mostra a que conhece o número. Se várias o conhecerem, escolhe a tua; se mostrar a errada, carrega em «Alterar» e escolhe a de «Enviado por». Com outra transportadora, cola o número na mesma: o Peek segue mais de 5500.
 
 Um artigo do Marketplace só tem número próprio se o vendedor o enviar com seguimento. Se a encomenda mudar de transportadora pelo caminho e a primeira indicar a que fica com ela, o Peek guarda o histórico desde o início e passa a seguir a nova. O número da encomenda Worten não é um número de seguimento: cola no Peek o da transportadora.
 

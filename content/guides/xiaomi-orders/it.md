@@ -4,7 +4,7 @@ description: Dove seguire il tuo ordine mi.com in Italia, chi lo consegna, quant
 slug: tracciamento-ordine-xiaomi
 picture: Un monopattino elettrico, una piccola scatola di telefono e un furgone delle consegne, con Pip in piedi sulla pedana del monopattino.
 published: 2026-10-26
-updated: 2026-10-26
+updated: 2026-12-25
 ---
 
 Segui un ordine Xiaomi di mi.com sul sito, nei dettagli dell'ordine del tuo Mi Account, oppure sul sito del corriere con il numero di tracciamento. In Italia Xiaomi consegna con DHL, dal suo magazzino di Roma. Alla consegna controlla la scatola: se ti sembra aperta o rovinata, non firmare, restituisci il pacco al corriere e contatta Xiaomi.
@@ -114,7 +114,7 @@ Il reso viaggia con il suo numero di tracciamento. Di più: [tracciare un reso](
 
 ## Posso tracciare un ordine Xiaomi in Peek?
 
-Sì: incolla in [Peek](/) il numero di tracciamento DHL del tuo ordine. I numeri DHL di 10 cifre condividono la forma con quelli di altri corrieri. Peek chiede ai corrieri probabili e mostra quello che conosce il numero. Se lo conoscono in più, premi «Scegli»; se mostra quello sbagliato, premi «Cambia» e scegli il corriere giusto.
+Sì: incolla in [Peek](/) il numero di tracciamento DHL del tuo ordine. I numeri DHL di 10 cifre condividono la forma con quelli di altri corrieri. Peek chiede ai corrieri probabili e mostra quello che conosce il numero. Se lo conoscono in più, scegli il tuo; se mostra quello sbagliato, premi «Cambia» e scegli il corriere giusto.
 
 Per un corriere che questa guida non nomina, incolla comunque il numero: Peek segue più di 5.500 corrieri. Lo stesso vale per il numero del reso. Se l'ordine arriva in più pacchi, aggiungi ogni numero.
 

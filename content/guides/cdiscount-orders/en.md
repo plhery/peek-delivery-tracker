@@ -4,7 +4,7 @@ description: Where Cdiscount delivers, which carrier brings your order, where th
 slug: cdiscount-order-tracking
 picture: A bank of parcel lockers, a pile of boxes of every size, and Pip peeking out of an open locker.
 published: 2026-10-17
-updated: 2026-10-28
+updated: 2026-12-25
 ---
 
 Cdiscount sells online on cdiscount.com, a French-language site, and delivers to mainland France and nine other European countries, Ireland included. Your order's tracking is in your customer account under "Mes commandes" (my orders), and the shipping email names the carrier. Cdiscount's own parcels go with Colissimo, Chronopost, DPD, Mondial Relay or Relais Colis, or by appointment for large items. Marketplace sellers who ship themselves use their own carrier, with a tracking number only when the shipping is tracked.
@@ -149,7 +149,7 @@ French law gives you at least 14 days to change your mind after buying online; C
 
 Yes, with the carrier's number: copy it from "Suivre ma livraison" or the shipping email and paste it into [Peek](/). Peek recognises these by their shape alone: Colissimo numbers of a digit, a letter and 11 digits, Chronopost numbers starting `XR`, `XT`, `XU`, `XW`, `XY` or `PZ`, Relais Colis numbers starting `CC`, and DPD France numbers of `250` and 12 digits. For a C Chez Vous number, Peek asks C Chez Vous and names it once C Chez Vous knows the number.
 
-For a shape several carriers share, such as 14 digits at DPD and Chronopost, Peek asks the likely carriers and shows the one that knows the number. If several know it, press "Choose" and pick the one in the shipping email; if it shows just one and it's the wrong one, press "Change". With 8, 10 or 12 digits, Peek may not name Mondial Relay on its own: press "Change" and pick it.
+For a shape several carriers share, such as 14 digits at DPD and Chronopost, Peek asks the likely carriers and shows the one that knows the number. If several know it, pick the one in the shipping email; if it shows just one and it's the wrong one, press "Change". With 8, 10 or 12 digits, Peek may not name Mondial Relay on its own: press "Change" and pick it.
 
 If a seller's parcel changes carrier on the way and the first carrier names the one taking over, Peek keeps the history from the start and switches once the new carrier's own tracking moves. Peek shows what the carrier publishes; reports, refunds and returns stay in your Cdiscount account.
 

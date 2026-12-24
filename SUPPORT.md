@@ -17,17 +17,16 @@ missing.
 - Compare the number with the shipping message. One wrong character is enough.
 - Some carriers also need the delivery postcode or the complete tracking link.
   Peek asks for it when a carrier does.
-- Wrong carrier: signed in, open the parcel's ••• menu and choose
-  **Change carrier**.
+- Wrong carrier: open your parcel's ••• menu and choose **Change carrier**.
 - The parcel's page links to the carrier's own website. When that site says the
   same as Peek, the carrier has the answer.
 
-Still wrong? Below a parcel's history, Pip, the parcel with a face, asks
-**Did I get this one right?** Choose **Not quite**, pick what is off, and add a
-note if you like. When no carrier was found, the page asks whether the
-carrier's own site shows the parcel, and lets you name the carrier. A person
-reads the answers. An answer carries the parcel's number and nothing about
-you, so nobody can write back: for a reply, use the address under Contact.
+Still wrong? Below a parcel's history, Pip, the parcel with a face, asks **Did
+I get this one right?** Choose **Not quite**, pick what is off, and add a note
+if you like. A person reads the answers. An answer carries the parcel's number
+and nothing about you, so nobody can write back: for a reply, use the address
+under Contact. When no carrier was found, the page asks **Do you know who
+delivers it?** instead: choose the carrier, and Peek asks it.
 
 ## The sign-in code did not arrive
 
@@ -53,9 +52,9 @@ Peek has no passwords. It emails a six-digit code to the address you enter.
   Settings › Notifications covers every parcel in the account.
 - Nothing arrives? Check that Peek may send notifications: in the browser's
   site settings, or in iPhone or Android settings.
-- In a browser or signed in, Peek announces only the updates you chose: every
-  scan, the important steps or delivery only. The apps without an account
-  choose for you: every scan for a parcel not yet on its way when added, the
+- Peek announces only the updates you chose: every scan, the important steps or
+  delivery only. In the apps without an account, until you choose in Settings ›
+  Notifications: every scan for a parcel not yet on its way when added, the
   important steps for one already on its way.
 - Signed in, Settings › Notifications also has
   **Email me when a parcel arrives**.

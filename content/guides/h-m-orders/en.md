@@ -4,7 +4,7 @@ description: Where to track an H&M order in the UK and US, who delivers it, what
 slug: hm-order-tracking
 picture: A coat on a hanger on a clothes rail, a stack of folded jumpers and a delivery van, and Pip standing on the jumpers.
 published: 2026-10-26
-updated: 2026-11-10
+updated: 2026-12-25
 ---
 
 You track an H&M order through the link in the shipping confirmation email, or under Orders when you sign in to your H&M account. In the UK, Evri delivers H&M parcels, or InPost if you choose one of its lockers or shops; in the US, it's USPS, DHL, DoorDash, GLS or UPS, and you can't pick which. If the tracking says delivered but the parcel isn't there, ask your household and neighbours, then contact H&M.
@@ -137,7 +137,7 @@ Yes, with the carrier's tracking number: paste it into [Peek](/). Here's what nu
 | Purolator (Canada returns) | 3 letters and 9 digits, like `ABC000000000` |
 | Australia Post | `C`, `E` or `L`, another letter, 9 digits and `AU`, like `CE000000005AU` |
 
-Peek recognises these by their shape alone, except Purolator's, which other carriers' numbers share: Peek asks Purolator and shows it once Purolator knows the number. For Evri's 16-character numbers starting with H or T, Peek asks Evri and shows it once Evri knows the number. InPost and DHL numbers can share their shape with other carriers' numbers: Peek asks the likely ones the same way. If several carriers know a number, press "Choose"; if Peek shows the wrong one, press "Change" and pick the right carrier. For a GLS or DoorDash delivery in the US, or a Canadian order (H&M Canada doesn't name its carrier), paste the number all the same: Peek follows more than 5,500 carriers. If the order comes in several parcels, add each number.
+Peek recognises these by their shape alone, except Purolator's, which other carriers' numbers share: Peek asks Purolator and shows it once Purolator knows the number. For Evri's 16-character numbers starting with H or T, Peek asks Evri and shows it once Evri knows the number. InPost and DHL numbers can share their shape with other carriers' numbers: Peek asks the likely ones the same way. If several carriers know a number, choose yours; if Peek shows the wrong one, press "Change" and pick the right carrier. For a GLS or DoorDash delivery in the US, or a Canadian order (H&M Canada doesn't name its carrier), paste the number all the same: Peek follows more than 5,500 carriers. If the order comes in several parcels, add each number.
 
 Once the parcel is out for delivery, Peek checks up to every 2 minutes with the carriers it reads directly, or every 5 minutes when the check has to open a browser (on that day, from 6 a.m. local time or, when the carrier gives a window, from half an hour before it opens, while the carrier's own tracker answers). USPS sets a longer interval, every 30 minutes, and through tracking services such as 17TRACK Peek checks every 15 minutes.
 

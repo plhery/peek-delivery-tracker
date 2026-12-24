@@ -4,7 +4,7 @@ description: Ricevi una notifica quando il tuo pacco si muove, è in consegna o 
 slug: notifiche-consegna-pacchi
 picture: Un telefono si illumina con una notifica di consegna, e Pip, il pacco con la faccia, suona un campanellino lì accanto.
 published: 2026-11-19
-updated: 2026-11-25
+updated: 2026-12-25
 ---
 
 Peek ti manda una notifica quando il tuo pacco ha novità, nel browser su peektracker.com o nell'app Peek su iPhone, iPad, Mac e Android. Scegli tu quanto ti dice, «Ogni scansione», «Passaggi importanti» o «Solo la consegna», e con un account Peek può anche mandarti un'e-mail quando un pacco è pronto per il ritiro, il giorno prima della scadenza per ritirarlo e quando viene consegnato.
@@ -47,9 +47,9 @@ Cosa significa ogni passaggio: [gli stati del tracking spiegati](guide:tracking-
 
 Sì, pacco per pacco. Sul sito, la pagina di un pacco ha un pulsante «Avvisami»: prima che il pacco si sia mosso dice «Avvisami quando si muove», e finché il corriere è ancora sconosciuto, «Avvisami quando viene trovato». In «Avvisami per», scegli «Ogni scansione», «Passaggi importanti» o «Solo la consegna», poi «Attiva». «Funziona anche con questa pagina chiusa. Si ferma quando il pacco è consegnato.» Una volta attivo, «Per ogni pacco in questo browser» dà le stesse notifiche ai pacchi che segui lì.
 
-Senza account, anche le app hanno Impostazioni › «Notifiche», con le stesse tre scelte sotto «Quali aggiornamenti?», salvate sul dispositivo per ogni pacco che segue. Finché non scegli, ogni pacco ancora in viaggio riceve ogni scansione finché non si muove, poi i passaggi importanti. L'interruttore della pagina le spegne tutte, e la campanella di un pacco spegne le sue. L'app per iPhone chiede il permesso la prima volta che un pacco arriva sul telefono; l'app per Android ti invita con «Ricevi aggiornamenti» nell'elenco finché un pacco è in viaggio. Su Mac, è la scheda «Notifiche» della finestra «Impostazioni».
+Senza account, anche le app hanno Impostazioni › «Notifiche», con le stesse tre scelte sotto «Quali aggiornamenti?», salvate sul dispositivo per ogni pacco che segue. Finché non scegli, ogni pacco ancora in viaggio riceve ogni scansione se non si era ancora mosso quando l'hai aggiunto, altrimenti i passaggi importanti. L'interruttore della pagina le spegne tutte, e la campanella di un pacco spegne le sue. L'app per iPhone chiede il permesso la prima volta che un pacco arriva sul telefono; l'app per Android ti invita con «Ricevi aggiornamenti» nell'elenco finché un pacco è in viaggio. Su Mac, è la scheda «Notifiche» della finestra «Impostazioni».
 
-Senza account, le notifiche non mostrano mai il nome o il numero del pacco, Peek non può mandarti e-mail, e «Avvisami» non viene più offerto quando il viaggio è finito.
+Senza account, le notifiche non mostrano mai il numero del pacco, Peek non può mandarti e-mail, e «Avvisami» non viene più offerto quando il viaggio è finito.
 
 ## Perché il browser del mio iPhone non mostra le notifiche?
 

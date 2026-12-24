@@ -4,7 +4,7 @@ description: Colle un numéro de suivi, le lien d'un transporteur ou tout l'e-ma
 slug: suivre-colis-sans-connaitre-transporteur
 picture: Pip, le colis qui a un visage, lit un long e-mail d'expédition collé dans un champ de recherche, pendant que trois camionnettes de livraison attendent derrière un grand point d'interrogation.
 published: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-25
 ---
 
 Pas besoin de connaître le transporteur pour suivre un colis : colle son numéro de suivi, le lien de suivi du transporteur ou tout l'e-mail ou le SMS d'expédition dans le champ de [Peek](/), et Peek repère le numéro, trouve le transporteur et ouvre la page du colis. Sur peektracker.com, il n'y a pas de compte à créer, et Peek suit les colis de plus de 5 500 transporteurs.
@@ -16,7 +16,7 @@ Pas besoin de connaître le transporteur pour suivre un colis : colle son numér
 - Choisis « Suivre » | Le colis s'ouvre sur sa propre page, et la page d'accueil le liste sur cet appareil.
 :::
 
-Les apps lisent un texte collé de la même façon : le bouton + ouvre « Ajouter un colis », avec « Coller », et tu peux partager un texte ou un lien vers « Ajouter à Peek » (voir [Peek pour iPhone, iPad et Mac](guide:iphone-app) et [Peek pour Android](guide:android-app)). Si tu es connecté sur le site, « Ajouter un colis » en haut de tes livraisons ouvre un panneau qui lit lui aussi un texte ou un lien collé, mais sans la liste de plusieurs numéros, la suggestion en cas de faute de frappe ni les notes sur les numéros de commande des boutiques.
+Les apps lisent un texte collé de la même façon : le bouton + ouvre « Ajouter un colis », avec « Coller », et tu peux partager un texte ou un lien vers « Ajouter à Peek » (voir [Peek pour iPhone, iPad et Mac](guide:iphone-app) et [Peek pour Android](guide:android-app)). Si tu es connecté sur le site, « Ajouter un colis » en haut de tes livraisons ouvre un panneau qui lit lui aussi un texte ou un lien collé, mais sans la suggestion en cas de faute de frappe ni les notes sur les numéros de commande des boutiques.
 
 ## Peut-on suivre un colis sans connaître le transporteur ?
 
@@ -32,16 +32,16 @@ Oui. Colle tout l'e-mail ou le SMS, ou seulement le lien du transporteur, et Pee
 
 - Le lien d'un transporteur compte par le numéro de suivi qu'il contient ; un numéro ailleurs dans un lien, comme la page d'aide d'une boutique, ne compte pas.
 - Un numéro dont le format prouve son transporteur est toujours repéré. Chaque ligne est lue séparément.
-- Un numéro moins parlant est lu quand c'est le seul numéro du message, le seul sur une ligne qui parle de suivi, ou un numéro que l'e-mail appelle numéro de suivi en anglais, allemand, français, italien, espagnol, portugais, polonais, russe ou chinois.
-- Aucune partie d'un numéro de commande n'est prise pour le numéro de suivi, et deux numéros sans intitulé que rien ne distingue ne sont pas lus.
+- Un numéro moins parlant est lu quand c'est le seul numéro du message, le seul sur une ligne qui parle de suivi, ou un numéro que l'e-mail appelle numéro de suivi en anglais, allemand, français, italien, espagnol, portugais, polonais, russe, ukrainien ou chinois.
+- Aucune partie d'un numéro de commande n'est prise pour le numéro de suivi, et, dans un message, deux numéros sans intitulé que rien ne distingue ne sont pas lus.
 
 Sinon, Peek affiche « Aucun numéro de suivi trouvé. Colle le numéro ou un lien de suivi. » [Où trouver son numéro de suivi](guide:find-tracking-number) montre où chercher.
 
 ## Que faire si l'e-mail contient plusieurs numéros de suivi ?
 
-Peek les liste, et tu les suis un par un. Les numéros dont le transporteur est certain apparaissent sous, par exemple, « 3 numéros de suivi dans ce texte », chacun une fois, avec son transporteur, dans l'ordre où ils sont écrits ; un numéro dont le chiffre de contrôle ne correspond pas est écarté. Le premier est sélectionné : choisis-en un autre si tu veux, puis « Suivre celui-ci », qui remplace « Ajouter un colis » dans les apps.
+Peek les liste. Les numéros dont le transporteur est certain apparaissent sous, par exemple, « 3 numéros de suivi dans ce texte », chacun une fois, avec son transporteur, dans l'ordre où ils sont écrits ; un numéro dont le chiffre de contrôle ne correspond pas est écarté. Sur la page d'accueil, tu les suis un par un : le premier est sélectionné, choisis-en un autre si tu veux, puis « Suivre celui-ci ». Dans les apps et dans le panneau du site quand tu es connecté, jusqu'à 10 sont cochés d'avance : décoche ceux que tu ne veux pas, puis choisis par exemple « Ajouter 3 colis ».
 
-Sans compte, la liste se termine par « Tu les suis tous ? » et un bouton « Connecte-toi et Peek les garde ensemble ». Avec un compte, tu peux plutôt transférer l'e-mail d'expédition, et Peek ajoute chaque colis qu'il contient : voir [suivre ses colis depuis ses e-mails](guide:add-parcels-by-email). Quand tu es connecté, le panneau du site n'affiche pas de liste : colles-y seulement le numéro que tu veux.
+Sans compte, la liste se termine par « Tu les suis tous ? » et un bouton « Connecte-toi et Peek les garde ensemble ». Avec un compte, tu peux plutôt transférer l'e-mail d'expédition, et Peek ajoute chaque colis qu'il contient : voir [suivre ses colis depuis ses e-mails](guide:add-parcels-by-email).
 
 ## Que faire si plusieurs transporteurs connaissent mon numéro ?
 

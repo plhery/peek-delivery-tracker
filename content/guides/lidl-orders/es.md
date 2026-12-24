@@ -4,7 +4,7 @@ description: Quién entrega un pedido de lidl.es, dónde está el número de seg
 slug: seguimiento-pedido-lidl
 picture: Una silla de jardín junto a una caja de madera con herramientas embaladas y una furgoneta de reparto, y Pip de pie sobre la caja.
 published: 2026-10-26
-updated: 2026-11-20
+updated: 2026-12-25
 ---
 
 Lidl vende online en España: en lidl.es y en la app Lidl Plus compras artículos de bazar, no alimentación. Entrega en la Península, Baleares y Canarias con SEUR, GLS y Rhenus, y cuando el pedido sale de su centro logístico te manda un email con el transportista y el número de seguimiento; si tienes cuenta, también ves el estado en «Pedidos online». En la Península y Baleares, el envío a domicilio cuesta 4,99 € y es gratis en los pedidos de más de 79 € con tu cuenta Lidl. Si falta algo o llega dañado, avisa a Lidl en las 48 horas siguientes a recibirlo; si no lo quieres, tienes 30 días desde la entrega para devolverlo gratis.
@@ -116,7 +116,7 @@ Cómo seguir una devolución: [seguimiento de devoluciones](guide:returns-tracki
 
 ## ¿Puedo seguir un paquete de Lidl en Peek?
 
-Sí: pega en [Peek](/) el número de seguimiento del email de confirmación de envío. Los números de SEUR y de GLS tienen la misma forma que los de otros transportistas: Peek pregunta a los probables y muestra el que lo conoce. A GLS solo le pregunta con el código postal de entrega, así que con un número de GLS puede decir: «Puede que GLS Spain tenga este paquete. Añade el código postal de entrega para seguirlo.» Si lo conocen varios, pulsa «Elegir»; si muestra el que no es, pulsa «Cambiar» y elige el transportista que nombra tu email de envío. Para Rhenus, o un transportista que esta guía no nombra, pega su número igualmente: Peek sigue a más de 5500 transportistas. Si el pedido llega en varios paquetes, añade cada número.
+Sí: pega en [Peek](/) el número de seguimiento del email de confirmación de envío. Los números de SEUR y de GLS tienen la misma forma que los de otros transportistas: Peek pregunta a los probables y muestra el que lo conoce. A GLS solo le pregunta con el código postal de entrega, así que con un número de GLS puede decir: «Puede que GLS Spain tenga este paquete. Añade el código postal de entrega para seguirlo.» Si lo conocen varios, elige el tuyo; si muestra el que no es, pulsa «Cambiar» y elige el transportista que nombra tu email de envío. Para Rhenus, o un transportista que esta guía no nombra, pega su número igualmente: Peek sigue a más de 5500 transportistas. Si el pedido llega en varios paquetes, añade cada número.
 
 Si un paquete cambia de transportista por el camino y el primero nombra al que lo coge, Peek conserva el historial desde el principio y sigue al nuevo. Peek muestra lo que publica el transportista. Las reclamaciones, los reembolsos y las devoluciones se quedan con Lidl.
 

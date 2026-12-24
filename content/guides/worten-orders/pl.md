@@ -4,7 +4,7 @@ description: Dokąd Worten dostarcza (nie do Polski), kto przywozi zamówienie w
 slug: sledzenie-zamowienia-worten
 picture: Karton z pralką i mała paczka obok samochodu dostawczego, a Pip stoi na pralce.
 published: 2026-10-17
-updated: 2026-10-17
+updated: 2026-12-25
 ---
 
 Worten to portugalska sieć sklepów z AGD i elektroniką. Sprzedaje online na worten.pt i dostarcza tylko w Portugalii: na kontynencie, na Maderze i na Azorach. Do Polski nie wysyła. W Portugalii śledzenie znajdziesz na swoim koncie, w „Compras” (zakupy) > „Ver detalhes” (zobacz szczegóły), gdzie pole „Enviado por” (wysłane przez) podaje przewoźnika. Duże AGD przyjeżdża w umówionym terminie, o którym Worten informuje SMS-em. Sprzedawcy z jego marketplace’u wysyłają swoje produkty sami albo zlecają wysyłkę Worten.
@@ -134,7 +134,7 @@ Gdzie jest numer przesyłki zwrotnej i kiedy wracają pieniądze: [śledzenie zw
 
 ## Czy mogę śledzić paczkę z Worten w Peek?
 
-Tak, jeśli masz numer przewoźnika. Otwórz „Ver detalhes”, przejdź linkiem na stronę przewoźnika, skopiuj numer i wklej go w [Peek](/). Niektóre numery Peek rozpoznaje po samym kształcie, na przykład numery CTT, portugalskiej poczty: 2 litery, 9 cyfr i `PT`, jak `RR000000005PT` (zmyślony). Jeśli ten sam kształt numeru ma kilku przewoźników, Peek pyta tych prawdopodobnych i pokazuje tego, który zna numer. Jeśli zna go kilku, stuknij „Wybierz”; w przeciwnym razie, jeśli Peek pokaże złego, stuknij „Zmień” i wybierz tego z „Enviado por”. Jeśli to inny przewoźnik, nawet nieznany ci z nazwy, i tak wklej jego numer: Peek śledzi ponad 5500 przewoźników.
+Tak, jeśli masz numer przewoźnika. Otwórz „Ver detalhes”, przejdź linkiem na stronę przewoźnika, skopiuj numer i wklej go w [Peek](/). Niektóre numery Peek rozpoznaje po samym kształcie, na przykład numery CTT, portugalskiej poczty: 2 litery, 9 cyfr i `PT`, jak `RR000000005PT` (zmyślony). Jeśli ten sam kształt numeru ma kilku przewoźników, Peek pyta tych prawdopodobnych i pokazuje tego, który zna numer. Jeśli zna go kilku, wybierz swojego; w przeciwnym razie, jeśli Peek pokaże złego, stuknij „Zmień” i wybierz tego z „Enviado por”. Jeśli to inny przewoźnik, nawet nieznany ci z nazwy, i tak wklej jego numer: Peek śledzi ponad 5500 przewoźników.
 
 Przy dużym AGD, dostarczanym w umówionym terminie, Worten nie mówi o numerze przesyłki. Produkt z marketplace’u ma własny numer tylko wtedy, gdy sprzedawca wysyła go ze śledzeniem. Jeśli paczka w drodze zmieni przewoźnika, a pierwszy poda tego, który ją przejmuje, Peek zachowa historię od początku i będzie śledzić nowego przewoźnika. Numer zamówienia Worten nie jest numerem przesyłki: wklej do Peek numer przewoźnika.
 

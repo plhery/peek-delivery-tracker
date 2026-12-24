@@ -4,7 +4,7 @@ description: Wo du deine adidas-Bestellung in Deutschland, Österreich und der S
 slug: adidas-sendungsverfolgung
 picture: Zwei Schuhkartons, einer offen mit einem Paar Sneaker darin, ein Lieferwagen, und Pip steht auf dem geschlossenen Karton.
 published: 2026-10-26
-updated: 2026-10-26
+updated: 2026-12-25
 ---
 
 Eine adidas-Bestellung verfolgst du unter „Bestellstatus“ mit deiner Bestellnummer und deiner E-Mail-Adresse, das Paket selbst über den Link in der Versandbestätigung. In Deutschland liefern DHL und Hermes, in Österreich DHL, DPD und für Express UPS, in der Schweiz die Schweizerische Post. Steht ein Paket als zugestellt da, ist aber nicht angekommen, wartest du 24 Stunden und meldest dann bei adidas ein Lieferproblem.
@@ -139,7 +139,7 @@ Ja: Füg die Sendungsnummer aus der Versandbestätigung in [Peek](/) ein. Allein
 - UPS: `1Z` und 16 Buchstaben oder Ziffern.
 - Schweizerische Post: 18 Ziffern ab `98` oder `99`, oder zwei Buchstaben, 9 Ziffern und `CH`, wie `RR000000005CH`.
 
-Die 12-stelligen DHL-Nummern und die 14-stelligen Nummern von Hermes und DPD teilen sich ihre Form mit anderen Diensten. Dann fragt Peek die infrage kommenden Dienste und zeigt den, der die Nummer kennt. Kennen sie mehrere, tippst du auf „Wählen“; zeigt Peek den falschen, tippst du auf „Ändern“ und wählst den richtigen Dienst. Für einen Paketdienst, den dieser Ratgeber nicht nennt, gilt: Füg seine Nummer trotzdem ein, Peek verfolgt mehr als 5.500 Paketdienste. Rücksendenummern funktionieren genauso.
+Die 12-stelligen DHL-Nummern und die 14-stelligen Nummern von Hermes und DPD teilen sich ihre Form mit anderen Diensten. Dann fragt Peek die infrage kommenden Dienste und zeigt den, der die Nummer kennt. Kennen sie mehrere, wählst du deinen; zeigt Peek den falschen, tippst du auf „Ändern“ und wählst den richtigen Dienst. Für einen Paketdienst, den dieser Ratgeber nicht nennt, gilt: Füg seine Nummer trotzdem ein, Peek verfolgt mehr als 5.500 Paketdienste. Rücksendenummern funktionieren genauso.
 
 Wechselt ein Paket unterwegs den Paketdienst und nennt der erste den nächsten, behält Peek den Verlauf von Anfang an und folgt dem neuen Dienst. Peek zeigt, was der Paketdienst veröffentlicht. Meldungen, Erstattungen und Rückgaben laufen über adidas.
 

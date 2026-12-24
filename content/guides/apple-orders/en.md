@@ -4,7 +4,7 @@ description: Where to track an Apple Store order in the UK and US, who delivers 
 slug: apple-order-tracking
 picture: A slim laptop box with a small phone box on it beside a delivery van, and Pip standing on top.
 published: 2026-10-26
-updated: 2026-10-26
+updated: 2026-12-25
 ---
 
 You track an Apple Store order in Order Status on apple.com, signed in with your Apple Account or with your order number, and through the shipment notification email Apple sends when it ships. Apple picks the carrier. In the UK, orders below £200 go by post without tracking, and orders above £200 go with a carrier that may ask for a signature. If a parcel is late, missing or damaged, contact Apple: it takes the matter up with the carrier.
@@ -131,7 +131,7 @@ Yes, with the carrier's tracking number from the shipment notification email or 
 | TNT | `GE`, 9 digits and `WW`, like `GE000000005WW` |
 | Australia Post | `C`, `E` or `L`, another letter, 9 digits and `AU`, like `CE000000005AU` |
 
-Peek recognises these by their shape alone. FedEx's 12-digit numbers and TNT's 9-digit ones share their shape with other carriers' numbers: Peek asks the likely carriers and shows the one that knows the number. If several know it, press "Choose"; if Peek shows the wrong one, press "Change" and pick the right carrier. For a carrier this guide doesn't name, paste its number all the same: Peek follows more than 5,500 carriers. If the order comes in several parcels, add each number.
+Peek recognises these by their shape alone. FedEx's 12-digit numbers and TNT's 9-digit ones share their shape with other carriers' numbers: Peek asks the likely carriers and shows the one that knows the number. If several know it, choose yours; if Peek shows the wrong one, press "Change" and pick the right carrier. For a carrier this guide doesn't name, paste its number all the same: Peek follows more than 5,500 carriers. If the order comes in several parcels, add each number.
 
 If a parcel changes carrier on the way and the first carrier names the one taking over, Peek keeps the history from the start and follows the new carrier. Peek shows what the carrier publishes. Claims, refunds and returns go through Apple.
 

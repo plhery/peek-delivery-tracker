@@ -4,7 +4,7 @@ description: Wohin Worten liefert (nicht nach Deutschland, Österreich oder in d
 slug: worten-bestellung-verfolgen
 picture: Ein Waschmaschinenkarton und ein kleines Paket neben einem Lieferwagen, und Pip steht oben auf der Waschmaschine.
 published: 2026-10-17
-updated: 2026-10-17
+updated: 2026-12-25
 ---
 
 Worten ist eine portugiesische Kette für Haushaltsgeräte und Elektronik. Sie verkauft online auf worten.pt und liefert nur innerhalb Portugals: aufs Festland, nach Madeira und auf die Azoren. Nach Deutschland, Österreich und in die Schweiz liefert sie nicht. In Portugal steht die Sendungsverfolgung in deinem Konto unter „Compras“ (Einkäufe) > „Ver detalhes“ (Details ansehen); dort nennt das Feld „Enviado por“ (versendet von) den Paketdienst. Große Haushaltsgeräte kommen zu einem Termin, den Worten per SMS ankündigt. Verkäufer auf dem Worten-Marktplatz verschicken ihre Artikel selbst oder lassen Worten sie verschicken.
@@ -136,7 +136,7 @@ Wo die Sendungsnummer der Rücksendung steht und wann das Geld kommt: [Rücksend
 
 ## Kann ich ein Worten-Paket mit Peek verfolgen?
 
-Ja, mit der Nummer des Paketdienstes. Öffne „Ver detalhes“, folge dem Link zur Seite des Paketdienstes, kopier die Nummer und füg sie in [Peek](/) ein. Manche Nummern erkennt Peek allein an ihrer Form, etwa die von CTT, der portugiesischen Post: 2 Buchstaben, 9 Ziffern und `PT`, zum Beispiel `RR000000005PT` (erfunden). Haben mehrere Paketdienste dasselbe Nummernformat, fragt Peek die wahrscheinlichen ab und zeigt dir den, der die Nummer kennt. Kennen sie mehrere, tipp auf „Wählen“; sonst, wenn Peek den falschen zeigt, tipp auf „Ändern“ und wähl den aus „Enviado por“. Bei einem anderen Paketdienst, auch wenn dir der Name nichts sagt, füg die Nummer trotzdem ein: Peek verfolgt mehr als 5.500 Paketdienste.
+Ja, mit der Nummer des Paketdienstes. Öffne „Ver detalhes“, folge dem Link zur Seite des Paketdienstes, kopier die Nummer und füg sie in [Peek](/) ein. Manche Nummern erkennt Peek allein an ihrer Form, etwa die von CTT, der portugiesischen Post: 2 Buchstaben, 9 Ziffern und `PT`, zum Beispiel `RR000000005PT` (erfunden). Haben mehrere Paketdienste dasselbe Nummernformat, fragt Peek die wahrscheinlichen ab und zeigt dir den, der die Nummer kennt. Kennen sie mehrere, wähl deinen; sonst, wenn Peek den falschen zeigt, tipp auf „Ändern“ und wähl den aus „Enviado por“. Bei einem anderen Paketdienst, auch wenn dir der Name nichts sagt, füg die Nummer trotzdem ein: Peek verfolgt mehr als 5.500 Paketdienste.
 
 Für große Haushaltsgeräte, die zum Termin kommen, nennt Worten keine Sendungsnummer. Ein Marktplatz-Artikel hat nur dann eine eigene Nummer, wenn der Verkäufer ihn mit Sendungsverfolgung verschickt. Wechselt ein Paket unterwegs den Paketdienst und nennt der erste den neuen, behält Peek den Verlauf von Anfang an und folgt dem neuen Paketdienst. Die Worten-Bestellnummer ist keine Sendungsnummer: Füg stattdessen die Nummer des Paketdienstes in Peek ein.
 

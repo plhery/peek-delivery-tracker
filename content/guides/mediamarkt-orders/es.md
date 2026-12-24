@@ -4,7 +4,7 @@ description: Gastos de envío y seguimiento de MediaMarkt España: gratis en ped
 slug: seguimiento-pedido-mediamarkt
 picture: Una caja plana de televisor y un paquete pequeño junto a una furgoneta de reparto, Pip contento y una tienda con un cartel de recogida.
 published: 2026-10-17
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 En España, MediaMarkt (mediamarkt.es) envía la paquetería con Paack, SEUR, Correos, TIPSA, [InPost](carrier:inpost), Method, Ader o Citylogin: los gastos de envío estándar son gratis en pedidos de más de 49 € (desde 2,99 € por debajo, hasta 8,99 € en voluminosos en Península y gratis con recogida en tienda). Cuando el pedido sale del almacén, te llega un correo para seguir el envío en la web del transportista, y el estado también está en «Mi cuenta». Lo que venden otros vendedores del marketplace lo envía el propio vendedor, con sus gastos y condiciones.
@@ -118,7 +118,7 @@ Para los artículos de otro vendedor del marketplace, el plazo es de 30 días de
 
 ## ¿Puedo seguir un paquete de MediaMarkt en Peek?
 
-Sí, con el número del transportista. Cópialo del correo de envío o de la web del transportista y pégalo en [Peek](/). Peek reconoce solo por la forma los números de Paack con `PK` y 18 cifras, y los de Correos de la tabla. Si una forma la usan varios transportistas, como las 14 cifras de SEUR, DPD y BRT o las 10 cifras de DHL y Mondial Relay, Peek pregunta a los transportistas probables y muestra el que conoce el número. Si lo conocen varios, pulsa «Elegir»; si muestra el que no es, pulsa «Cambiar» y elige el que indica el correo de MediaMarkt.
+Sí, con el número del transportista. Cópialo del correo de envío o de la web del transportista y pégalo en [Peek](/). Peek reconoce solo por la forma los números de Paack con `PK` y 18 cifras, y los de Correos de la tabla. Si una forma la usan varios transportistas, como las 14 cifras de SEUR, DPD y BRT o las 10 cifras de DHL y Mondial Relay, Peek pregunta a los transportistas probables y muestra el que conoce el número. Si lo conocen varios, elige el tuyo; si muestra el que no es, pulsa «Cambiar» y elige el que indica el correo de MediaMarkt.
 
 Si el pedido llega en varias expediciones, añade cada número. Un artículo de otro vendedor llega con el transportista que él elija: Peek lo detecta entre más de 5500. El número de pedido de MediaMarkt no es un número de seguimiento, y una recogida en tienda o un envío con Glovo no tienen número que Peek pueda seguir.
 

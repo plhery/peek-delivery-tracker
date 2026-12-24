@@ -4,7 +4,7 @@ description: Sigue un paquete en Peek sin cuenta ni contraseña. Mira qué se qu
 slug: seguir-paquetes-sin-cuenta
 picture: Pip, el paquete con cara, saluda desde la pantalla de un móvil, con un portátil y una tableta al lado y una puerta abierta entre ellos.
 published: 2026-11-19
-updated: 2026-12-11
+updated: 2026-12-25
 ---
 
 No necesitas cuenta para seguir un paquete en [Peek](/): búscalo, síguelo, activa sus notificaciones y compártelo, sin dirección de correo ni contraseña. Inicia sesión cuando quieras tener tus paquetes juntos en la web, el iPhone, el iPad, el Mac y Android, o los extras que añade una cuenta, como los correos de entrega y añadir paquetes por correo.
@@ -18,9 +18,9 @@ Esto es todo lo que cambia al iniciar sesión:
 | Cuántos paquetes | 100 en la lista de un navegador | 100 activos y 500 en total |
 | Paquetes nuevos al día | En la web, unas pocas búsquedas al día por cada red, y luego «No quedan búsquedas por hoy» | Un cupo diario para añadir paquetes |
 | [Notificaciones](guide:parcel-notifications) | En la web, «Notificarme» en la página de un paquete y luego, si quieres, todos los paquetes de ese navegador. En las apps, Ajustes › «Notificaciones» elige las novedades de cada paquete del dispositivo, y la campana de un paquete apaga las suyas | Ajustes › «Notificaciones» cubre todos los paquetes y puede avisarte por correo cuando llega uno |
-| [Añadir paquetes por correo](guide:add-parcels-by-email), [asistentes de IA](guide:ai-assistants) | No se ofrecen | Ajustes › «Añadir paquetes por correo»; «Asistentes», solo en la web |
+| [Añadir paquetes por correo](guide:add-parcels-by-email), [asistentes de IA](guide:ai-assistants) | No se ofrecen | Ajustes › «Añadir paquetes por correo» y «Asistentes» |
 | [Pasaporte y Amigos](guide:delivery-passport) | Web: sin pestañas, pero un paquete entregado que viene del extranjero ofrece «Empezar un pasaporte». Apps: las dos pestañas; Pasaporte cuenta los paquetes de ese dispositivo y Amigos te pide iniciar sesión | Las dos pestañas, en la web y en todas las apps |
-| Ajustes | Web: el botón del engranaje «Ajustes» contiene «Preferencias», con «Idioma» en la página de un paquete; en la página principal, el idioma está en el menú al pie de la página. Apps: «Entregas» (con «Notificaciones»), «Preferencias» y «En este dispositivo» | «Entregas», «Preferencias» (con «Idioma») y «Cuenta y datos». En la web, solo «Punto en los paquetes actualizados» y «Peek IA» te siguen a tus otros dispositivos |
+| Ajustes | Web: el botón del engranaje «Ajustes» contiene «Preferencias», con «Idioma» en la página de un paquete; en la página principal, el idioma está en el menú al pie de la página. Apps: «Entregas» (con «Notificaciones»), «Preferencias» y «En este dispositivo» | «Entregas», «Preferencias» (con «Idioma») y «Cuenta y datos». En la web, solo «Punto en los paquetes actualizados», «Peek IA» y «Código postal de entrega» te siguen a tus otros dispositivos |
 | Tus datos | «Olvidarlo ahora» en la página de un paquete u «Olvidar todos»; las apps también tienen «Descargar mis datos» | «Descargar mis datos», «Cerrar sesión», «Eliminar cuenta» |
 
 Iniciar sesión lleva un minuto, con un código que Peek te envía por correo:
@@ -33,7 +33,7 @@ Iniciar sesión lleva un minuto, con un código que Peek te envía por correo:
 
 ## ¿Necesito una cuenta para seguir un paquete?
 
-No. Sin cuenta, Peek no guarda ninguna cuenta ni dirección de correo: solo el número de seguimiento, el transportista, el código postal, el enlace de seguimiento o las cifras de teléfono que pida el transportista, el historial de seguimiento y un enlace al paquete.
+No. Sin cuenta, Peek no guarda ninguna cuenta ni dirección de correo: solo el número de seguimiento, el transportista, el código postal, el número de la dirección, el enlace de seguimiento o las cifras de teléfono que pida el transportista, el código postal de entrega si guardaste uno en «Ajustes», el historial de seguimiento y un enlace al paquete.
 
 Un nombre que le pongas al paquete se queda en tu dispositivo y nunca llega a Peek, salvo que compartas el paquete como regalo (mira [cómo compartir un paquete](guide:share-parcel)). Lo mismo pasa con una nota privada que escribas en él, con sus fotos y PDF, hasta que guardes el paquete en una cuenta. Solo el dispositivo que buscó el paquete ve su número completo, puede olvidarlo y puede guardarlo más tarde en una cuenta. En la web, tus paquetes aparecen bajo «En este dispositivo», cuyo botón de descarga guarda la lista en un archivo.
 
@@ -70,7 +70,7 @@ Las apps pasan solas sus paquetes a la cuenta cuando inicias sesión; los que un
 
 Peek no tiene contraseñas: te envía por correo un código de seis dígitos, válido durante 30 minutos. ¿No te ha llegado? [La ayuda de Peek](https://peektracker.com/support.html) dice que mires en el correo no deseado y revises la dirección, esperes un minuto y vuelvas a elegir «Enviarme un código».
 
-La web también ofrece «Continuar con Google», que abre la misma cuenta que el código por correo si usas una dirección de Google, y «Continuar con Apple». La app de Android nunca ofrece la opción de Apple.
+La web y las apps también ofrecen «Continuar con Google», que abre la misma cuenta que el código por correo si usas una dirección de Google, y «Continuar con Apple».
 
 ## ¿Cómo elimino mi cuenta de Peek o mis datos?
 
@@ -91,7 +91,7 @@ Eliminarla también borra tus enlaces compartidos, tus altas en notificaciones, 
 Todo el mundo tiene «Preferencias», con cuenta o sin ella, en la web y en las apps; la tabla de arriba indica dónde.
 
 - **«Apariencia»**: «Sistema» (sigue a tu dispositivo), «Claro» u «Oscuro».
-- **«Idioma»**: inglés, alemán, francés, italiano, español, portugués, portugués de Brasil, polaco, ruso o chino simplificado.
+- **«Idioma»**: inglés, alemán, francés, italiano, español, portugués, portugués de Brasil, polaco, ruso, ucraniano o chino simplificado.
 - **«Formato de hora»**: «24 horas», «12 horas» o Automático.
 - **«Distancia»** y **«Peso»**: kilómetros o millas, kilogramos o libras. Si los dejas en Automático, siguen a tu dispositivo; con libras, los tamaños de los paquetes también salen en pulgadas.
 - **«Punto en los paquetes actualizados»**: «Aparece un punto en un paquete con novedades desde la última vez que lo abriste.»
@@ -114,5 +114,5 @@ Para añadir Peek a la pantalla de inicio de un iPhone y recibir notificaciones,
 - [Peek: ajustes de Android](https://github.com/plhery/peek-delivery-tracker/blob/main/android/app/src/main/kotlin/com/plhery/peekdeliverytracker/ui/settings/SettingsSheet.kt) – lo mismo en Android
 - [Peek: límites (en inglés)](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md) – 100 paquetes activos y 500 en total, los cupos diarios
 - [Peek: textos en español](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/es.json) – cada etiqueta citada aquí
-- [Peek: README (en inglés)](https://github.com/plhery/peek-delivery-tracker/blob/main/README.md) – diez idiomas, unidades en Automático, sin anuncios
+- [Peek: README (en inglés)](https://github.com/plhery/peek-delivery-tracker/blob/main/README.md) – once idiomas, unidades en Automático, sin anuncios
 :::

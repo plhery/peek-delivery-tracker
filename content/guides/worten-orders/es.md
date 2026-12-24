@@ -4,7 +4,7 @@ description: Dónde vende Worten tras el cierre de worten.es, quién reparte en 
 slug: seguimiento-pedido-worten
 picture: Una caja de lavadora y un paquete pequeño junto a una furgoneta de reparto, y Pip de pie encima de la lavadora.
 published: 2026-10-17
-updated: 2026-10-17
+updated: 2026-12-25
 ---
 
 worten.es ha cerrado la venta online en la España peninsular y su web ya no muestra productos. En Canarias, Worten Canarias sigue vendiendo en canarias.worten.es. En Portugal, worten.pt vende y entrega en el continente, Madeira y Azores. Los artículos pequeños llegan con una empresa de transporte, cuyo nombre ves en tu área de cliente, o te esperan en una tienda Worten. Los grandes electrodomésticos llegan el día y en la franja que elegiste. Los vendedores del Marketplace envían sus artículos, o dejan el envío a Worten.
@@ -131,7 +131,7 @@ Dónde está el número de seguimiento de la devolución y cuándo llega el dine
 
 ## ¿Puedo seguir un paquete de Worten en Peek?
 
-Sí, con el número de la empresa de transporte. Abre «Ver Detalhes», sigue el enlace hasta su web, copia el número y pégalo en [Peek](/). Con un pedido en curso de worten.es, usa el número del correo de envío. Peek reconoce algunos números solo por la forma, como los de CTT, el correo portugués: 2 letras, 9 cifras y `PT`, como `RR000000005PT` (inventado). Si varias empresas comparten la forma, como pasa con los números de SEUR de Worten Canarias, Peek pregunta a las probables y muestra la que conoce el número. Si lo conocen varias, pulsa «Elegir»; si muestra la que no es, pulsa «Cambiar» y elige la que indica tu pedido. Con otra empresa, pega su número igualmente: Peek sigue a más de 5500 transportistas.
+Sí, con el número de la empresa de transporte. Abre «Ver Detalhes», sigue el enlace hasta su web, copia el número y pégalo en [Peek](/). Con un pedido en curso de worten.es, usa el número del correo de envío. Peek reconoce algunos números solo por la forma, como los de CTT, el correo portugués: 2 letras, 9 cifras y `PT`, como `RR000000005PT` (inventado). Si varias empresas comparten la forma, como pasa con los números de SEUR de Worten Canarias, Peek pregunta a las probables y muestra la que conoce el número. Si lo conocen varias, elige la tuya; si muestra la que no es, pulsa «Cambiar» y elige la que indica tu pedido. Con otra empresa, pega su número igualmente: Peek sigue a más de 5500 transportistas.
 
 Un artículo del Marketplace tiene su propio número solo si el vendedor lo envía con seguimiento. Si un paquete cambia de transportista por el camino y el primero nombra al que lo coge, Peek conserva el historial desde el principio y sigue al nuevo. El número de pedido de Worten no es un número de seguimiento: pega en Peek el de la empresa de transporte.
 

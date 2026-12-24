@@ -4,7 +4,7 @@ description: Seguimiento de pedidos Xiaomi (mi.com/es y Mi Store): SEUR, DHL, Co
 slug: seguimiento-pedido-xiaomi
 picture: Un patinete eléctrico, una caja pequeña de móvil y una furgoneta de reparto, y Pip de pie sobre la plataforma del patinete.
 published: 2026-10-26
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 Sigues un pedido de Xiaomi de mi.com/es o de la app Mi Store en la página «Cuenta» de tu cuenta Mi —donde ves el estado, las fechas estimadas y el seguimiento— o en la web del transportista con el número de seguimiento. En España peninsular, Xiaomi entrega con SEUR, DHL y Correos, y con Mobel los televisores de 65 a 100 pulgadas y los electrodomésticos grandes; el envío estándar es gratis en pedidos de más de 20 €. Si el paquete llega dañado, márcalo en el recibo, haz una foto, firma como no conforme y avisa a Xiaomi en 48 horas.
@@ -116,7 +116,7 @@ Tu devolución viaja con su propio número de seguimiento. Más: [seguimiento de
 
 Sí: pega en [Peek](/) el número de seguimiento del transportista que ves en tu página de pedidos. Peek reconoce los números de Correos solo por su forma: 2 letras, 9 cifras y `ES`, como `RR000000005ES`, o `PR`, 15 cifras y `C`.
 
-Los números de SEUR, como los de 14 cifras, y los de DHL, como los de 10, comparten forma con los de otros transportistas. Peek pregunta a los probables y muestra el que conoce el número. Si lo conocen varios, pulsa «Elegir»; si muestra el que no es, pulsa «Cambiar» y elige el correcto. Para Mobel, o para un transportista que esta guía no nombra, pega su número igualmente: Peek sigue a más de 5500 transportistas. Los números de devolución funcionan igual. Si el pedido llega en varios paquetes, añade cada número.
+Los números de SEUR, como los de 14 cifras, y los de DHL, como los de 10, comparten forma con los de otros transportistas. Peek pregunta a los probables y muestra el que conoce el número. Si lo conocen varios, elige el tuyo; si muestra el que no es, pulsa «Cambiar» y elige el correcto. Para Mobel, o para un transportista que esta guía no nombra, pega su número igualmente: Peek sigue a más de 5500 transportistas. Los números de devolución funcionan igual. Si el pedido llega en varios paquetes, añade cada número.
 
 Si un paquete cambia de transportista por el camino y el primero nombra al que lo coge, Peek conserva el historial desde el principio y sigue al nuevo. Peek muestra lo que publica el transportista. Las reclamaciones, los reembolsos y las devoluciones se quedan con Xiaomi.
 

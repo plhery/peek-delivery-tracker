@@ -4,7 +4,7 @@ description: Dove consegna Worten (non in Italia), chi porta il tuo ordine in Po
 slug: tracciare-ordine-worten
 picture: Il cartone di una lavatrice e un piccolo pacco accanto a un furgone delle consegne, e Pip in piedi sopra la lavatrice.
 published: 2026-10-17
-updated: 2026-10-17
+updated: 2026-12-25
 ---
 
 Worten è una catena portoghese di elettrodomestici ed elettronica. Vende online su worten.pt e consegna solo in Portogallo: sul continente, a Madera e nelle Azzorre. In Italia e in Svizzera non consegna. In Portogallo il tracciamento è nel tuo account, in «Compras» (acquisti) > «Ver detalhes» (vedi dettagli), dove il campo «Enviado por» (spedito da) indica il corriere; i grandi elettrodomestici arrivano su appuntamento, annunciato via SMS. I venditori del suo Marketplace spediscono da sé i loro articoli, oppure li fanno spedire a Worten.
@@ -136,7 +136,7 @@ Dove trovare il numero di tracciamento del reso e quando arrivano i soldi: [trac
 
 ## Posso tracciare un pacco Worten con Peek?
 
-Sì, con il numero del corriere. Apri «Ver detalhes», segui il link al sito del corriere, copia il numero e incollalo in [Peek](/). Peek riconosce alcuni numeri solo dal formato, come quelli di CTT, le poste portoghesi: 2 lettere, 9 cifre e `PT`, per esempio `RR000000005PT` (inventato). Se lo stesso formato di numero appartiene a più corrieri, Peek interroga quelli probabili e ti mostra quello che conosce il numero. Se lo conosce più di uno, tocca «Scegli»; altrimenti, se Peek mostra quello sbagliato, tocca «Cambia» e scegli quello indicato in «Enviado por». Con un altro corriere, anche se non lo conosci, incolla comunque il numero: Peek segue più di 5.500 corrieri.
+Sì, con il numero del corriere. Apri «Ver detalhes», segui il link al sito del corriere, copia il numero e incollalo in [Peek](/). Peek riconosce alcuni numeri solo dal formato, come quelli di CTT, le poste portoghesi: 2 lettere, 9 cifre e `PT`, per esempio `RR000000005PT` (inventato). Se lo stesso formato di numero appartiene a più corrieri, Peek interroga quelli probabili e ti mostra quello che conosce il numero. Se lo conosce più di uno, scegli il tuo; altrimenti, se Peek mostra quello sbagliato, tocca «Cambia» e scegli quello indicato in «Enviado por». Con un altro corriere, anche se non lo conosci, incolla comunque il numero: Peek segue più di 5.500 corrieri.
 
 Per i grandi elettrodomestici, consegnati su appuntamento, Worten non parla di numero di tracciamento. Un articolo del Marketplace ha un suo numero solo se il venditore lo spedisce con tracciamento. Se il pacco cambia corriere lungo la strada e il primo indica quello che lo prende in carico, Peek tiene la cronologia dall'inizio e segue il nuovo corriere. Il numero d'ordine Worten non è un numero di tracciamento: in Peek incolla invece il numero del corriere.
 

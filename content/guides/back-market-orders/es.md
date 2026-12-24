@@ -4,7 +4,7 @@ description: Los vendedores de Back Market envían sus propios paquetes. Dónde 
 slug: seguimiento-pedido-back-market
 picture: Un móvil y un portátil reacondicionados con una etiqueta verde junto a una furgoneta de reparto, y Pip de pie sobre el portátil.
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-25
 ---
 
 Back Market es un marketplace de móviles, portátiles y otros aparatos reacondicionados. Los vendedores, reacondicionadores profesionales, preparan y envían cada pedido con el transportista que eligen. Todos los pedidos tienen número de seguimiento, en «Pedidos» de tu cuenta de Back Market y enlazado desde el email de envío. Si un paquete se retrasa, se pierde o llega dañado, pide ayuda en el pedido con «Obtener ayuda»: la solicitud llega al vendedor, y Back Market puede intervenir si el vendedor no lo resuelve. Tienes 30 días para devolver un producto y una garantía comercial de 2 años.
@@ -108,7 +108,7 @@ Sí, con el número de seguimiento del transportista: cópialo de «Seguimiento 
 | UPS | `1Z` y 16 letras o cifras, como `1Z0000000000000000` |
 | DHL Express | `JD01` y 16 cifras, como `JD014600000000000000` |
 
-Los números de SEUR de 14 cifras y los de DHL de 10 cifras tienen la misma forma que los de otros transportistas. Peek pregunta a los probables y muestra el que lo conoce. Si lo conocen varios, pulsa «Elegir»; si muestra el que no es, pulsa «Cambiar» y elige el transportista correcto. Para un transportista que esta guía no nombra, pega su número igualmente: Peek sigue a más de 5500 transportistas. Si recibes varios paquetes, añade cada número.
+Los números de SEUR de 14 cifras y los de DHL de 10 cifras tienen la misma forma que los de otros transportistas. Peek pregunta a los probables y muestra el que lo conoce. Si lo conocen varios, elige el tuyo; si muestra el que no es, pulsa «Cambiar» y elige el transportista correcto. Para un transportista que esta guía no nombra, pega su número igualmente: Peek sigue a más de 5500 transportistas. Si recibes varios paquetes, añade cada número.
 
 Si un paquete cambia de transportista por el camino y el primero nombra al que lo coge, Peek conserva el historial desde el principio y sigue al nuevo. Peek muestra lo que publica el transportista. Las reclamaciones, los reembolsos, las devoluciones y las reparaciones en garantía se quedan con Back Market y el vendedor.
 

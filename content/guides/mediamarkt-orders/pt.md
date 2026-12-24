@@ -4,7 +4,7 @@ description: Entrega ao domicílio e seguimento de encomendas MediaMarkt em Port
 slug: seguimento-encomenda-mediamarkt-darty
 picture: Uma caixa plana de televisor e uma encomenda pequena ao lado de uma carrinha de entregas, o Pip contente e uma loja com uma placa de recolha.
 published: 2026-10-17
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Em Portugal, a MediaMarkt passou a chamar-se Darty (do grupo Fnac Darty): o histórico de encomendas passou para darty.pt, e as garantias da MediaMarkt continuam válidas. Na entrega ao domicílio (em Portugal continental, de segunda a sexta das 8h às 19h em artigos standard e segunda a sábado das 8h às 20h em volumosos), acompanhas o envio pelo link no e-mail da transportadora ou em «Minha conta» em darty.pt; se precisares de apoio, a Darty atende no 210 042 210.
@@ -109,7 +109,7 @@ Onde está o número da devolução e quando chega o dinheiro: [seguimento de de
 
 ## Posso seguir uma encomenda MediaMarkt ou Darty no Peek?
 
-Sim, com o número da transportadora. Copia-o do e-mail ou do link de seguimento e cola-o no [Peek](/), que descobre a transportadora entre mais de 5500. Se várias transportadoras usarem a mesma forma de número, o Peek pergunta às prováveis e mostra a que conhece o número. Se várias o conhecerem, carrega em «Escolher»; se mostrar a errada, carrega em «Alterar» e escolhe a que aparece no e-mail da transportadora.
+Sim, com o número da transportadora. Copia-o do e-mail ou do link de seguimento e cola-o no [Peek](/), que descobre a transportadora entre mais de 5500. Se várias transportadoras usarem a mesma forma de número, o Peek pergunta às prováveis e mostra a que conhece o número. Se várias o conhecerem, escolhe a tua; se mostrar a errada, carrega em «Alterar» e escolhe a que aparece no e-mail da transportadora.
 
 Se vierem vários produtos em envios diferentes, adiciona cada número. O número da encomenda da Darty não é um número de seguimento, e a recolha em loja não tem número para seguir.
 

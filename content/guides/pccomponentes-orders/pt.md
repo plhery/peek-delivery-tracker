@@ -4,7 +4,7 @@ description: Quem entrega a tua encomenda da PcComponentes em Portugal, onde vê
 slug: seguimento-encomenda-pccomponentes
 picture: Uma caixa alta de torre de computador e a caixa de um monitor num carrinho de mão, uma carrinha de entregas e o Pip à porta de casa aberta.
 published: 2026-10-17
-updated: 2026-10-17
+updated: 2026-12-25
 ---
 
 A PcComponentes vende em Portugal na pccomponentes.pt, com ajuda e apoio ao cliente próprios. A transportadora é escolhida por um algoritmo segundo o código postal e, quando o pedido sai do armazém, recebes um e-mail com o nome da transportadora e o número de seguimento. Também podes levantar a encomenda num ponto de recolha. O estado está na tua conta, em «Pedidos, devoluções e faturas». Os artigos de vendedores externos do Marketplace são enviados pelo próprio vendedor.
@@ -110,7 +110,7 @@ A devolução é grátis para produtos novos e recondicionados. Nos do Marketpla
 
 ## Posso seguir uma encomenda PcComponentes no Peek?
 
-Sim, com o número da transportadora. Copia-o do e-mail de envio da PcComponentes ou das mensagens da transportadora e cola-o no [Peek](/). O Peek procura a transportadora entre mais de 5500. Reconhece só pela forma, por exemplo, os números dos [CTT](carrier:ctt) com 2 letras, 9 dígitos e `PT`, como `DA000000005PT` (inventado). Se várias transportadoras usarem a mesma forma de número, o Peek pergunta às prováveis e mostra a que conhece o número. Se várias o conhecerem, carrega em «Escolher»; se mostrar a errada, carrega em «Alterar» e escolhe a que o e-mail indica.
+Sim, com o número da transportadora. Copia-o do e-mail de envio da PcComponentes ou das mensagens da transportadora e cola-o no [Peek](/). O Peek procura a transportadora entre mais de 5500. Reconhece só pela forma, por exemplo, os números dos [CTT](carrier:ctt) com 2 letras, 9 dígitos e `PT`, como `DA000000005PT` (inventado). Se várias transportadoras usarem a mesma forma de número, o Peek pergunta às prováveis e mostra a que conhece o número. Se várias o conhecerem, escolhe a tua; se mostrar a errada, carrega em «Alterar» e escolhe a que o e-mail indica.
 
 Um artigo do Marketplace só tem número próprio se o vendedor o enviar com seguimento. Se a encomenda mudar de transportadora pelo caminho e a primeira indicar a que fica com ela, o Peek guarda o histórico desde o início e segue a nova. O número da encomenda da PcComponentes não é um número de seguimento: o Peek não o consegue seguir.
 

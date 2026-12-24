@@ -4,7 +4,7 @@ description: Każda dostarczona przesyłka liczy się w paszporcie Peeka, a niek
 slug: paszport-dostaw-znaczki
 picture: Pip, paczka z buzią, z dumą trzyma otwarty mały paszport pełen kolorowych znaczków, a z boku zaglądają paszporty dwojga znajomych.
 published: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-25
 ---
 
 Paszport dostaw to zakładka „Paszport” w [Peeku](/): liczy przesyłki dostarczone do ciebie, za niektóre z nich daje ci znaczek, na przykład za pierwszą dostawę albo za przesyłkę, która przekroczyła granicę, i przybija pieczątkę za każdy kraj, przez który przeszły. Pokazuje też twój średni czas dostawy i najszybszą dostawę, a z kontem możesz porównywać paszporty ze znajomymi, przy czym twoje przesyłki pozostają prywatne.
@@ -112,7 +112,7 @@ Znajomi nigdy nie widzą nazw ani zawartości przesyłek, numerów przesyłek, p
 
 ## Jak usunąć znajomego?
 
-Otwórz kartę znajomego, potem „Zarządzaj znajomością” › „Usuń ze znajomych” i potwierdź przyciskiem „Usuń ze znajomych”: „Nie będziecie już widzieć nawzajem swoich Paszportów. Nowe zaproszenie pozwoli odnowić znajomość.” Każda ze stron może usunąć drugą, a znajomość kończy się po obu stronach jednocześnie.
+Otwórz kartę znajomego, potem „Zarządzaj znajomością” › „Usuń ze znajomych” i potwierdź przyciskiem „Usuń ze znajomych”: „Nie będziecie już widzieć nawzajem swoich paszportów. Nowe zaproszenie pozwoli odnowić znajomość.” Każda ze stron może usunąć drugą, a znajomość kończy się po obu stronach jednocześnie.
 
 Usunięcie konta usuwa twój profil w Znajomych, połączenia i zaproszenia; jak to zrobić, wyjaśnia poradnik o [korzystaniu z Peeka bez konta](guide:account-or-guest). „Pobierz moje dane” obejmuje twój profil w Znajomych i pseudonimy twoich znajomych, nigdy ich statystyki.
 

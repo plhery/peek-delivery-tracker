@@ -4,7 +4,7 @@ description: Every delivered parcel counts in Peek's passport, and some earn one
 slug: delivery-passport-stamps
 picture: Pip, the parcel with a face, proudly holding open a little passport full of colourful stamps, while two friends' passports peek in from the side.
 published: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-25
 ---
 
 The delivery passport is the "Passport" tab in [Peek](/): it counts the parcels delivered to you, gives you a stamp for some of them, such as your first delivery or a parcel that crossed a border, and inks one for every country they went through. It also shows your average and fastest delivery times, and with an account you can compare passports with friends while your parcels stay private.
@@ -112,7 +112,7 @@ To change what you share, choose "What you share" at the top of Friends, change 
 
 ## How do I remove a friend?
 
-Open the friend's card, then "Manage friendship" › "Remove friend", and confirm with "Remove friend": "You’ll stop seeing each other’s Passports. You can reconnect with a new invitation." Either friend can remove the other, and it ends on both sides at once.
+Open the friend's card, then "Manage friendship" › "Remove friend", and confirm with "Remove friend": "You’ll stop seeing each other’s passports. You can reconnect with a new invitation." Either friend can remove the other, and it ends on both sides at once.
 
 Deleting your account deletes your Friends profile, connections and invitations; [Peek without an account](guide:account-or-guest) explains how. "Download my data" includes your Friends profile and your friends' nicknames, never their stats.
 

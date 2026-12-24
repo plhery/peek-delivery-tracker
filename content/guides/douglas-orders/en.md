@@ -4,7 +4,7 @@ description: Track a Douglas order (douglas.de, douglas.at, douglas.ch): DHL, DP
 slug: douglas-order-tracking
 picture: A tall perfume bottle and a lipstick beside a small gift box and a delivery van, and Pip standing on the gift box.
 published: 2026-10-26
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 Douglas doesn't run an online shop in the UK, Ireland, the US, Canada or Australia — its sites cover continental Europe (with Nocibé in France and Monaco). On douglas.de, DHL delivers standard orders in 1 to 3 working days (free from €34.95) and Douglas confirms dispatch by email with carrier tracking; douglas.at uses DPD, Austrian Post and Atalogic (2–4 working days), and douglas.ch delivers duty-paid in 2–4 working days. For missing, damaged or leaking parcels, contact Douglas customer service.
@@ -125,7 +125,7 @@ Yes, with the carrier's tracking number: paste it into [Peek](/). Peek recognise
 | DHL (Germany) | Most 20-digit numbers starting with `00340434`, like `00340434610000000001` |
 | Austrian Post | 2 letters, 9 digits and `AT`, like `RR000000005AT` |
 
-DHL's 12-digit numbers, DPD's 14-digit numbers and Austrian Post's 22-digit numbers share their shape with other carriers' numbers. Peek asks the likely carriers and shows the one that knows the number. If several know it, press "Choose"; if it shows the wrong one, press "Change" and pick the right carrier. For Atalogic, a Swiss delivery or a partner's carrier, paste its number all the same: Peek follows more than 5,500 carriers. If your order comes in several parcels, add each number.
+DHL's 12-digit numbers, DPD's 14-digit numbers and Austrian Post's 22-digit numbers share their shape with other carriers' numbers. Peek asks the likely carriers and shows the one that knows the number. If several know it, choose yours; if it shows the wrong one, press "Change" and pick the right carrier. For Atalogic, a Swiss delivery or a partner's carrier, paste its number all the same: Peek follows more than 5,500 carriers. If your order comes in several parcels, add each number.
 
 If a parcel changes carrier on the way and the first carrier names the one taking over, Peek keeps the history from the start and follows the new carrier. Peek shows what the carrier publishes. Claims, refunds and returns stay with Douglas.
 

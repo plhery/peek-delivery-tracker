@@ -4,7 +4,7 @@ description: Recibe una notificación cuando tu paquete se mueva, salga a repart
 slug: notificaciones-entrega-paquetes
 picture: Un móvil se ilumina con una notificación de entrega, y Pip, el paquete con cara, toca una campanita a su lado.
 published: 2026-11-19
-updated: 2026-11-25
+updated: 2026-12-25
 ---
 
 Peek te envía una notificación cuando tu paquete tiene novedades, en tu navegador en peektracker.com o en la app Peek para iPhone, iPad, Mac y Android. Tú eliges cuánto te cuenta, «Cada escaneo», «Pasos importantes» o «Solo la entrega», y con una cuenta Peek también puede escribirte un correo cuando un paquete está listo para recoger, la víspera del último día de recogida y cuando se ha entregado.
@@ -47,9 +47,9 @@ Qué significa cada paso: [los estados del seguimiento, explicados](guide:tracki
 
 Sí, paquete a paquete. En la web, la página de un paquete tiene un botón «Notificarme»: antes de que el paquete se mueva dice «Notificarme cuando se mueva» y, mientras aún no se sabe el transportista, «Notificarme cuando aparezca». En «Notificarme de», elige «Cada escaneo», «Pasos importantes» o «Solo la entrega» y luego «Activar». Peek lo resume así: «Funciona aunque esta página esté cerrada. Se detiene cuando se entrega el paquete». Una vez activado, «Para todos los paquetes de este navegador» da las mismas notificaciones a los paquetes que sigues en ese navegador.
 
-Sin cuenta, las apps también tienen Ajustes › «Notificaciones», con las mismas tres opciones bajo «¿Qué novedades quieres recibir?», guardadas en el dispositivo para cada paquete que sigue. Hasta que elijas, cada paquete que sigue en camino recibe cada escaneo hasta que se mueve, y los pasos importantes a partir de ahí. El interruptor de la página las apaga todas, y la campana de un paquete apaga las suyas. La app de iPhone pide permiso la primera vez que llega un paquete al móvil; la de Android te invita con «Recibir novedades de entrega» en tu lista mientras un paquete está en camino. En un Mac, es la pestaña «Notificaciones» de la ventana de ajustes.
+Sin cuenta, las apps también tienen Ajustes › «Notificaciones», con las mismas tres opciones bajo «¿Qué novedades quieres recibir?», guardadas en el dispositivo para cada paquete que sigue. Hasta que elijas, cada paquete que sigue en camino recibe cada escaneo si aún no se había movido cuando lo añadiste, y si no, los pasos importantes. El interruptor de la página las apaga todas, y la campana de un paquete apaga las suyas. La app de iPhone pide permiso la primera vez que llega un paquete al móvil; la de Android te invita con «Recibir novedades de entrega» en tu lista mientras un paquete está en camino. En un Mac, es la pestaña «Notificaciones» de la ventana de ajustes.
 
-Sin cuenta, las notificaciones nunca llevan el nombre ni el número del paquete, Peek no puede escribirte correos y «Notificarme» no aparece cuando el trayecto ha terminado.
+Sin cuenta, las notificaciones nunca llevan el número del paquete, Peek no puede escribirte correos y «Notificarme» no aparece cuando el trayecto ha terminado.
 
 ## ¿Por qué el navegador de mi iPhone no muestra notificaciones?
 

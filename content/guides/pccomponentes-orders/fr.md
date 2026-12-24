@@ -4,7 +4,7 @@ description: Suivre une commande PcComponentes (FR/BE) : transporteur, 3–5 jou
 slug: suivi-commande-pccomponentes
 picture: Un grand carton de tour d'ordinateur et un carton d'écran sur un diable, une camionnette de livraison, et Pip sur le pas d'une porte d'entrée ouverte.
 published: 2026-10-17
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 Pour suivre une commande passée sur **pccomponentes.fr** (ou **pccomponentes.be** en Belgique), ouvre l'e-mail d'expédition qui nomme le transporteur disponible choisi au départ et fournit le numéro de suivi, ou consulte « Commandes, retours et factures » dans ton espace client. La livraison standard prend 3 à 5 jours ouvrés en France métropolitaine et en Belgique (jusqu'à 9 jours ouvrés pour la Corse), est gratuite dès 50 € sur les produits vendus et expédiés par PcComponentes en France métropolitaine, et les retours s'effectuent sous 30 jours calendaires.
@@ -123,7 +123,7 @@ Une fois l'article collecté ou déposé, le retour est en général finalisé e
 
 ## Puis-je suivre un colis PcComponentes dans Peek ?
 
-Oui, avec le numéro du transporteur. Copie-le depuis l'e-mail d'expédition et colle-le dans [Peek](/). Le numéro Mondial Relay à 8 chiffres a la même forme que ceux d'autres transporteurs : Peek interroge les transporteurs probables et affiche celui qui connaît le numéro. Si plusieurs le connaissent, appuie sur « Choisir » ; si Peek affiche le mauvais, appuie sur « Changer » et choisis le transporteur que nomme l'e-mail. Si l'e-mail nomme un autre transporteur, colle quand même son numéro : Peek suit plus de 5 500 transporteurs.
+Oui, avec le numéro du transporteur. Copie-le depuis l'e-mail d'expédition et colle-le dans [Peek](/). Pour un numéro Mondial Relay à 8 chiffres, Peek peut te demander le code postal de livraison. Quand plusieurs transporteurs partagent une forme, il interroge les plus probables et affiche celui qui connaît le numéro. Si plusieurs le connaissent, choisis le tien ; si Peek affiche le mauvais, appuie sur « Changer » et choisis le transporteur que nomme l'e-mail. Si l'e-mail nomme un autre transporteur, colle quand même son numéro : Peek suit plus de 5 500 transporteurs.
 
 L'article d'un vendeur de la Marketplace a son propre numéro seulement si le vendeur l'expédie avec suivi. Si un colis change de transporteur en route et que le premier nomme celui qui prend le relais, Peek garde l'historique depuis le début et suit le nouveau transporteur. Le numéro de commande PcComponentes n'est pas un numéro de suivi : Peek ne peut pas le suivre.
 

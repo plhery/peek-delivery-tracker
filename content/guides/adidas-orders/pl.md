@@ -4,7 +4,7 @@ description: Gdzie śledzić zamówienie z adidas w Polsce, kto je dostarcza, il
 slug: sledzenie-zamowienia-adidas
 picture: Dwa pudełka po butach, jedno otwarte z parą sneakersów w środku, samochód dostawczy i Pip stojący na zamkniętym pudełku.
 published: 2026-10-26
-updated: 2026-10-26
+updated: 2026-12-25
 ---
 
 Zamówienie z adidas śledzisz na stronie monitorowania zamówienia, z numerem zamówienia i adresem e-mail, a paczkę przez link w e-mailu potwierdzającym wysyłkę. W Polsce adidas wysyła z InPost, do domu albo do punktu odbioru. Jeśli status mówi, że paczka jest doręczona, a jej nie masz, odczekaj 24 godziny i zgłoś problem z dostawą w monitorowaniu zamówienia.
@@ -113,7 +113,7 @@ Zwrot ma własny numer śledzenia od firmy kurierskiej. Gdy na stronie przewoźn
 
 ## Czy mogę śledzić paczkę z adidas w Peek?
 
-Tak: wklej do [Peek](/) numer z e-maila potwierdzającego wysyłkę. Numery InPost mają 24 cyfry, tak jak numery kilku innych przewoźników. Peek pyta prawdopodobnych przewoźników i pokazuje tego, który zna numer. Jeśli zna go kilku, naciśnij „Wybierz”; jeśli pokaże złego, naciśnij „Zmień” i wybierz właściwego. Dla przewoźnika, którego ten poradnik nie wymienia, i tak wklej numer: Peek śledzi ponad 5500 przewoźników. Numery zwrotów działają tak samo.
+Tak: wklej do [Peek](/) numer z e-maila potwierdzającego wysyłkę. Numery InPost mają 24 cyfry, tak jak numery kilku innych przewoźników. Peek pyta prawdopodobnych przewoźników i pokazuje tego, który zna numer. Jeśli zna go kilku, wybierz swojego; jeśli pokaże złego, naciśnij „Zmień” i wybierz właściwego. Dla przewoźnika, którego ten poradnik nie wymienia, i tak wklej numer: Peek śledzi ponad 5500 przewoźników. Numery zwrotów działają tak samo.
 
 Jeśli paczka zmienia przewoźnika po drodze, a pierwszy podaje, kto ją przejmuje, Peek zachowuje historię od początku i śledzi nowego przewoźnika. Peek pokazuje to, co publikuje przewoźnik. Reklamacje, zwroty pieniędzy i zwroty produktów załatwiasz z adidas.
 

@@ -4,7 +4,7 @@ description: Seguimiento pedido Zara en España: cómo verlo en tu cuenta o como
 slug: seguimiento-pedido-zara
 picture: Una bolsa de papel con asas de cuerda junto a una furgoneta de reparto, y Pip asomándose desde dentro de la bolsa.
 published: 2026-10-25
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 Para seguir un pedido de Zara en España, entra en tu cuenta en el apartado «Compras» o abre el enlace de cualquiera de los correos de Zara si compraste como invitado. Zara no dice qué transportista lleva el pedido: si se retrasa o consta como `Entregado a cliente` sin haber llegado, contacta con Zara (chat, WhatsApp o 900 814 900) para que lo revise con la empresa de transporte. Además tienes 30 días desde el envío para devolverlo gratis en tienda o en un punto de entrega.
@@ -118,7 +118,7 @@ Zara gestiona la devolución en las 72 horas siguientes a que llegue a sus insta
 
 ## ¿Puedo seguir un pedido de Zara en Peek?
 
-Sí, si tienes el número del transportista: pégalo en [Peek](/). Para la entrega, Zara no nombra a sus transportistas, así que pega su número igualmente: Peek sigue a más de 5500 transportistas. Si varios transportistas usan la misma forma de número, Peek pregunta a los probables y muestra el que lo conoce. Si lo conocen varios, pulsa «Elegir»; si muestra el que no es, pulsa «Cambiar» y elige el correcto. Si cada entrega tiene su propio número, añádelos todos. La etiqueta de devolución lleva su propio número: pégalo igual.
+Sí, si tienes el número del transportista: pégalo en [Peek](/). Para la entrega, Zara no nombra a sus transportistas, así que pega su número igualmente: Peek sigue a más de 5500 transportistas. Si varios transportistas usan la misma forma de número, Peek pregunta a los probables y muestra el que lo conoce. Si lo conocen varios, elige el tuyo; si muestra el que no es, pulsa «Cambiar» y elige el correcto. Si cada entrega tiene su propio número, añádelos todos. La etiqueta de devolución lleva su propio número: pégalo igual.
 
 Los estados de Zara, de `Comprado` a `Entregado a cliente`, los ves en tu cuenta o en el enlace de sus correos.
 

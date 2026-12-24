@@ -4,7 +4,7 @@ description: Reencaminha um e-mail de envio para o teu próprio endereço Peek e
 slug: seguir-encomendas-por-email
 picture: Um envelope sai de uma caixa de entrada e entra numa lista de encomendas num telemóvel, e o Pip, a encomenda com cara, acena do topo da lista.
 published: 2026-11-19
-updated: 2026-12-11
+updated: 2026-12-25
 ---
 
 Reencaminha o e-mail de envio para o teu próprio endereço de e-mail Peek, e o Peek adiciona a encomenda às tuas entregas. Encontras esse endereço em «Definições» → «Entregas» → «Adicionar encomendas por e-mail», e podes reencaminhar um e-mail à mão ou pôr a tua app de e-mail a reencaminhar sozinha os e-mails de envio.
@@ -21,7 +21,7 @@ Precisas de uma conta Peek: os convidados, que seguem encomendas sem conta, não
 
 Cada encomenda recebe o nome da loja que enviou o e-mail, arrumado («EXAMPLE® SHOP AG» passa a «Example Shop»), ou, num e-mail de uma transportadora, o da loja para a qual esta diz que a transporta. Se o remetente não indicar nenhum nome, ou só o endereço, a encomenda recebe o nome do domínio dele, a não ser que o e-mail te agradeça um pedido feito numa loja que nomeia. O Peek marca-a como nova na tua lista e envia uma única notificação, «Adicionada a partir do teu e-mail», com o nome e a transportadora.
 
-Quando o e-mail indica uma das tuas encomendas e nenhuma outra, o Peek põe também o que ele enumera, como os artigos, o número do pedido ou um código de levantamento, no topo da nota dessa encomenda, em «Do teu e-mail», só para ti e para um assistente a quem permitas ver as tuas encomendas: «Guardar na minha nota» copia-o para a tua nota, «Remover» tira-o de vez e «Adicionar à nota da encomenda o que o e-mail diz», na mesma página, desliga-o.
+Quando o e-mail de uma loja indica uma das tuas encomendas e nenhuma outra, o Peek põe também o que ele enumera, como os artigos, o número do pedido ou um código de levantamento, no topo da nota dessa encomenda, em «Do teu e-mail», só para ti e para um assistente a quem permitas ver as tuas encomendas: «Guardar na minha nota» copia-o para a tua nota, «Remover» tira-o de vez e «Adicionar à nota da encomenda o que o e-mail diz», na mesma página, desliga-o.
 
 ## Posso seguir encomendas automaticamente a partir do meu e-mail?
 
@@ -39,7 +39,7 @@ Cria uma regra na tua app de e-mail que reencaminhe um e-mail para o teu endere�
 
 :::steps
 - Escolhe o teu serviço de e-mail | Em «O teu serviço de e-mail»: Gmail, Outlook, iCloud, Yahoo ou «Outro». O Peek começa pelo serviço a que pertence o endereço de e-mail da tua conta.
-- Escolhe as línguas | Em «Línguas em que as lojas e as transportadoras te escrevem», escolhe entre dez. O Peek começa com a sua própria língua, a do teu navegador e o inglês.
+- Escolhe as línguas | Em «Línguas em que as lojas e as transportadoras te escrevem», escolhe entre onze. O Peek começa com a sua própria língua, a do teu navegador e o inglês.
 - Copia as palavras | Para o Gmail, o Peek cria uma pesquisa para pores num filtro: «Copiar pesquisa». Para os outros, mostra algumas palavras a procurar no assunto: «Toca numa palavra para a copiar».
 - Cria a regra | Segue os passos que o Peek mostra para o teu serviço, com o reencaminhamento para o teu endereço Peek. No Gmail, no Outlook e no iCloud, fazem-se num computador.
 :::
@@ -54,7 +54,7 @@ Já tens um e-mail de envio na tua caixa de entrada? Reencaminha-o à mão.
 
 O Peek lê os e-mails sobre uma encomenda: os que têm uma palavra de envio no assunto, em qualquer uma das línguas do Peek, ou os que vêm de uma transportadora. De qualquer outro e-mail, como uma newsletter, só lê as ligações para o site de uma transportadora ou para a página de seguimento de uma loja, nunca o texto, e só o guarda se essas ligações adicionarem uma encomenda; caso contrário, o e-mail é ignorado.
 
-O Peek lê o assunto, o texto e as ligações de um e-mail, nunca os anexos. Fica com os números de seguimento cujo formato pertence claramente a uma transportadora, como quando colas um texto, e com qualquer número que o e-mail indique como número de seguimento, nunca um número de pedido: no máximo 10 por e-mail. Uma ligação para a página de seguimento da própria loja, como o «Follow package» da H&M no parcelLab, adiciona as encomendas que essa página indica; se a loja ainda não a enviou, o Peek espera por ela e verifica de poucas em poucas horas durante 14 dias. Para uma transportadora que só encontra uma encomenda com o código postal de entrega, como a GLS na Alemanha, o Peek também fica com o código postal da morada de entrega que o e-mail indica e guarda-o com essa encomenda; se não houver nenhum, pede-to.
+O Peek lê o assunto, o texto e as ligações de um e-mail, nunca os anexos. Fica com os números de seguimento cujo formato pertence claramente a uma transportadora, como quando colas um texto, e com qualquer número que o e-mail indique como número de seguimento, nunca um número de pedido: no máximo 20 por e-mail. Uma ligação para a página de seguimento da própria loja, como o «Follow package» da H&M no parcelLab, adiciona as encomendas que essa página indica; se a loja ainda não a enviou, o Peek espera por ela e verifica de poucas em poucas horas e, ao fim de 14 dias, uma vez por dia. Para uma transportadora que só encontra uma encomenda com o código postal de entrega, como a GLS na Alemanha, o Peek também fica com o código postal da morada de entrega que o e-mail indica e guarda-o com essa encomenda; se não houver nenhum, pede-to.
 
 O seu [aviso de privacidade](https://peektracker.com/privacy.html) lista o que guarda:
 
@@ -98,10 +98,10 @@ Seleciona «Desativar», no fundo de «Adicionar encomendas por e-mail»: apaga 
 - [Peek no GitHub: textos em português](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/pt.json) – cada etiqueta, os resultados, as notas sobre o Yahoo e o Proton
 - [Peek no GitHub: serviços de e-mail e palavras do filtro](https://github.com/plhery/peek-delivery-tracker/blob/main/src/lib/emailFilter.ts) – serviços, línguas, a pesquisa do Gmail sem palavras de «entregue»
 - [Peek no GitHub: receção de um e-mail reencaminhado](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/receive.ts) – qualquer remetente, sem duplicados, e-mails de entrega, endereços antigos, só as ligações nos outros e-mails
-- [Peek no GitHub: páginas de seguimento das lojas](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/shopWaits.ts) – ligações do parcelLab, esperar pela loja durante 14 dias
+- [Peek no GitHub: páginas de seguimento das lojas](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/shopWaits.ts) – ligações do parcelLab, esperar pela loja, uma vez por dia ao fim de 14 dias
 - [Peek no GitHub: o código postal de entrega](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/deliveryPostcode.ts) – o código postal de que a GLS precisa, tirado da morada de entrega
 - [Peek no GitHub: leitura de um e-mail](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/mail.ts) – a linha «De:» da mensagem reencaminhada, assunto, texto e ligações, sem anexos
-- [Peek no GitHub: números tirados de um texto](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/parcelsFromText.ts) – números que uma transportadora reconhece, números identificados, 10 por e-mail, o limite diário
+- [Peek no GitHub: números tirados de um texto](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/parcelsFromText.ts) – números que uma transportadora reconhece, números identificados, 20 por e-mail, o limite diário
 - [Peek no GitHub: nomes das lojas](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/shopName.ts) – como uma encomenda recebe o nome
 - [Peek no GitHub: endereço e limites](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/settings.ts) – o endereço aleatório de 16 caracteres, o limite diário
 - [Peek no GitHub: worker de e-mail da Cloudflare](https://github.com/plhery/peek-delivery-tracker/blob/main/ops/cloudflare/inbound-email-worker.js) – Cloudflare Email Routing, o limite de 1 MB

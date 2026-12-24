@@ -4,7 +4,7 @@ description: Gdzie Fnac sprzedaje online, czy Fnac jest w Polsce, kto dostarcza 
 slug: sledzenie-zamowienia-fnac
 picture: Punkt odbioru z szyldem z paczką, Pip na chodniku, a obok karton, książki i gra, które w nim były.
 published: 2026-10-17
-updated: 2026-10-28
+updated: 2026-12-25
 ---
 
 W Polsce nie ma Fnac: ani sklepów, ani polskiej strony. Fnac sprzedaje online we Francji, w Belgii, Szwajcarii, Hiszpanii i Portugalii. We Francji, jak podaje aplikacja Fnac, zamówienia i paczki śledzisz w każdej chwili na swoim koncie klienta. Zwykłe paczki Fnac Darty powierza przewoźnikom takim jak Colissimo, Chronopost czy FedEx, którzy dowożą je do domu albo do punktu odbioru, a w ramach Click & Collect wysyła je do sklepu Fnac; towary gabarytowe, jak duże AGD i duże telewizory, dostarcza i instaluje sieć Darty. Artykuły sprzedawców z marketplace’u Fnac przyjeżdżają z przewoźnikiem sprzedawcy, pod osobnym numerem przesyłki, jeśli wysyłka jest śledzona.
@@ -102,7 +102,7 @@ Koszt odesłania ponosisz ty, chyba że sprzedawca go pokrywa albo nie uprzedzi�
 
 ## Czy mogę śledzić paczkę z Fnac w Peek?
 
-Tak, numerem przesyłki przewoźnika. Skopiuj go z konta Fnac i wklej do [Peek](/). Numery Colissimo z cyfrą, literą i 11 cyframi Peek rozpoznaje po samym kształcie, podobnie jak numery Chronopost zaczynające się od `XR`, `XT`, `XU`, `XW`, `XY` albo `PZ` i numery UPS z `1Z`. Gdy kilka firm ma numery tego samego kształtu, jak 12 cyfr u FedEx i innych, Peek pyta prawdopodobnych przewoźników i pokazuje tego, który zna numer. Jeśli zna go kilku, naciśnij „Wybierz”; jeśli pokaże złego, naciśnij „Zmień” i wybierz przewoźnika, którego podaje Fnac albo sprzedawca. Colis Privé pokazuje przesyłkę tylko po podaniu kodu pocztowego adresu dostawy, a tego Peek nie zgadnie: wybierz Colis Privé jako przewoźnika, a pojawi się pole na kod pocztowy, albo wpisz 12-znakowy numer, a po nim kod pocztowy, np. `AB1234567890 75001` (zmyślony).
+Tak, numerem przesyłki przewoźnika. Skopiuj go z konta Fnac i wklej do [Peek](/). Numery Colissimo z cyfrą, literą i 11 cyframi Peek rozpoznaje po samym kształcie, podobnie jak numery Chronopost zaczynające się od `XR`, `XT`, `XU`, `XW`, `XY` albo `PZ` i numery UPS z `1Z`. Gdy kilka firm ma numery tego samego kształtu, jak 12 cyfr u FedEx i innych, Peek pyta prawdopodobnych przewoźników i pokazuje tego, który zna numer. Jeśli zna go kilku, wybierz swojego; jeśli pokaże złego, naciśnij „Zmień” i wybierz przewoźnika, którego podaje Fnac albo sprzedawca. Colis Privé pokazuje przesyłkę tylko po podaniu kodu pocztowego adresu dostawy, a tego Peek nie zgadnie: wybierz Colis Privé jako przewoźnika, a pojawi się pole na kod pocztowy, albo wpisz 12-znakowy numer, a po nim kod pocztowy, np. `AB1234567890 75001` (zmyślony).
 
 Peek nie śledzi dostaw Darty: te śledzisz na koncie Fnac. Jeśli paczka sprzedawcy zmieni po drodze przewoźnika, a pierwszy przewoźnik wskaże tego, który ją przejmuje, Peek zachowuje historię od początku i przełącza się, gdy ruszy śledzenie nowego przewoźnika; karta pokazuje wtedy tego przewoźnika i jego numer.
 

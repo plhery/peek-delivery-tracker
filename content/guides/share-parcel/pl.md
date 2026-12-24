@@ -4,7 +4,7 @@ description: Wyślij komuś link do śledzenia przesyłki, bez zakładania konta
 slug: udostepnianie-sledzenia-przesylki
 picture: Pip, przesyłka z buzią, przewiązany czerwoną wstążką, trzyma w górze telefon z linkiem do przesyłki i pokazuje go uśmiechniętemu przyjacielowi.
 published: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-25
 ---
 
 Żeby udostępnić śledzenie przesyłki w [Peeku](/), otwórz przesyłkę, stuknij jej przycisk udostępniania i wyślij link, który utworzy Peek: osoba, która go dostanie, otworzy stronę przesyłki bez konta. Jeśli najpierw włączysz „Zapakuj na prezent”, strona do czasu doręczenia zachowa w tajemnicy, co jest w środku i kto to wysłał, a potem pokaże twój liścik.
@@ -13,11 +13,11 @@ Udostępnianie działa tak samo na stronie internetowej i w aplikacjach na iPhon
 
 :::steps
 - Otwórz okno udostępniania | Na stronie przesyłki stuknij przycisk udostępniania („Udostępnij tę przesyłkę”).
-- Wybierz, co pokaże link | Trzy przełączniki, na początku wszystkie wyłączone: „Pokaż cały numer”, „Pokaż nazwę” (tylko jeśli przesyłka ma nazwę) i „Zapakuj na prezent”. Karta nad nimi, „Co pokazuje link”, przedstawia stronę tak, jak zobaczy ją druga osoba.
+- Wybierz, co pokaże link | Najwyżej cztery przełączniki, na początku wszystkie wyłączone: „Pokaż cały numer”, „Pokaż nazwę” (tylko jeśli przesyłka ma nazwę), „Pokaż sklep” (tylko jeśli Peek zna sklep) i „Zapakuj na prezent”. Karta nad nimi, „Co pokazuje link”, przedstawia stronę tak, jak zobaczy ją druga osoba.
 - Wyślij link | „Udostępnij…” otwiera systemowe menu udostępniania telefonu lub komputera, np. do Wiadomości, WhatsAppa albo poczty. Możesz też stuknąć „Kopiuj” obok linku.
 :::
 
-Peek niczego nie wysyła sam: link trafia tylko tam, gdzie go wyślesz. Jeśli później włączysz lub wyłączysz „Pokaż cały numer” albo „Zapakuj na prezent”, wysłany już link od razu pokaże zmianę. „Pokaż nazwę” liczy się dopiero od następnego stuknięcia „Udostępnij…” lub „Kopiuj”.
+Peek niczego nie wysyła sam: link trafia tylko tam, gdzie go wyślesz. Jeśli później włączysz lub wyłączysz „Pokaż cały numer” albo „Zapakuj na prezent”, wysłany już link od razu pokaże zmianę. „Pokaż nazwę” i „Pokaż sklep” liczą się dopiero od następnego stuknięcia „Udostępnij…” lub „Kopiuj”.
 
 ## Jak udostępnić komuś śledzenie przesyłki?
 
@@ -39,7 +39,7 @@ Nie potrzebuje konta: link otwiera stronę przesyłki z napisem „Udostępniono
 
 | Widzi | Nigdy nie widzi |
 | --- | --- |
-| Status, przewidywaną datę, przewoźnika, mapę i historię śledzenia | Kodu odbioru, PIN-u, tego, kto pokwitował odbiór, numeru drzwi, kodu pocztowego, cyfr telefonu ani imienia, nazwiska czy adresu odbiorcy. Przy doręczeniu widnieje tylko „Dostarczona”. Ani twojej prywatnej notatki do przesyłki, ani jej zdjęć i plików PDF |
+| Status, przewidywaną datę, przewoźnika, mapę i historię śledzenia | Kodu odbioru, PIN-u, tego, kto pokwitował odbiór, numeru drzwi, podanego przez ciebie kodu pocztowego czy cyfr telefonu ani imienia, nazwiska czy adresu odbiorcy. Przy doręczeniu widnieje tylko „Dostarczona”. Ani twojej prywatnej notatki do przesyłki, ani jej zdjęć i plików PDF |
 | Numer przesyłki, jeśli „Pokaż cały numer” jest włączone | W przeciwnym razie tylko jego ostatnie znaki, np. „••• 0899”, nawet w opisach skanów przewoźnika |
 | Nazwę przesyłki, jeśli „Pokaż nazwę” jest włączone | W przeciwnym razie żadnej nadanej przez ciebie nazwy |
 

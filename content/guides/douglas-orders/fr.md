@@ -4,7 +4,7 @@ description: Douglas ne vend pas en ligne en France sous son nom. Livraison, sui
 slug: suivi-commande-douglas
 picture: Un grand flacon de parfum et un rouge à lèvres à côté d'une petite boîte cadeau et d'une camionnette de livraison, et Pip debout sur la boîte cadeau.
 published: 2026-10-26
-updated: 2026-10-26
+updated: 2026-12-25
 ---
 
 Douglas, l'enseigne de parfums et de cosmétiques, ne vend pas en ligne en France sous son nom. Ce guide suit les conditions générales de sa boutique suisse, douglas.ch, et te donne tes droits pour une commande sur douglas.be, en Belgique. En Suisse, Douglas confirme l'expédition par e-mail, et la livraison est offerte à partir de 49,95 CHF. Si un colis manque, arrive abîmé ou a coulé, contacte le service client de Douglas.
@@ -85,7 +85,7 @@ Pour suivre un retour : [suivi des retours](guide:returns-tracking).
 
 Oui, avec le numéro de suivi du transporteur : colle-le dans [Peek](/). En Suisse, les CGV de Douglas ne nomment pas le transporteur : colle son numéro quand même, Peek suit plus de 5 500 transporteurs.
 
-Si le numéro a la même forme que ceux d'autres transporteurs, Peek interroge les transporteurs probables et affiche celui qui connaît le numéro. Si plusieurs le connaissent, appuie sur « Choisir » ; s'il affiche le mauvais, appuie sur « Changer » et choisis le bon transporteur. Si ta commande arrive en plusieurs colis, ajoute chaque numéro.
+Si le numéro a la même forme que ceux d'autres transporteurs, Peek interroge les transporteurs probables et affiche celui qui connaît le numéro. Si plusieurs le connaissent, choisis le tien ; s'il affiche le mauvais, appuie sur « Changer » et choisis le bon transporteur. Si ta commande arrive en plusieurs colis, ajoute chaque numéro.
 
 Si un colis change de transporteur en route et que le premier nomme celui qui prend le relais, Peek garde l'historique depuis le début et suit le nouveau transporteur. Peek affiche ce que publie le transporteur. Les réclamations, remboursements et retours se font chez Douglas.
 

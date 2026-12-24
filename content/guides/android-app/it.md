@@ -4,7 +4,7 @@ description: Peek per Android è su Google Play e F-Droid, e anche nel repositor
 slug: app-tracking-pacchi-android
 picture: Un telefono Android con il widget «Pacchi» nella schermata Home, e Pip, il pacco con la faccia, che sbircia da sopra il telefono.
 published: 2026-11-19
-updated: 2026-12-15
+updated: 2026-12-25
 ---
 
 Peek per Android è su [Google Play](https://play.google.com/store/apps/details?id=com.plhery.peekdeliverytracker) e [F-Droid](https://f-droid.org/packages/com.plhery.peekdeliverytracker/), e anche nel repository F-Droid di Peek e su GitHub. Richiede Android 12 o successivo ma nessun account, e aggiunge un widget «Pacchi» alla schermata Home e «Aggiungi a Peek» al menu di condivisione.
@@ -47,15 +47,15 @@ Per le notifiche di ciascuna versione, vedi [le notifiche di consegna](guide:par
 
 Android 12 o successivo, in entrambe le versioni. Un dispositivo senza fotocamera posteriore può comunque installarlo, solo senza lo scanner.
 
-Parla dieci lingue: inglese, tedesco, francese, italiano, spagnolo, portoghese, portoghese brasiliano, polacco, russo e cinese semplificato. Scegline una in «Impostazioni» › «Preferenze» › «Lingua» («Impostazioni» si apre con il pulsante dell'account in alto in «Consegne») o nell'impostazione della lingua per app di Android. Se la scegli nelle impostazioni di Peek, «Aggiungi a Peek», il nome del widget nel selettore e la scorciatoia «Aggiungi un pacco» restano nella lingua del telefono; le parole del widget stesso seguono quella di Peek.
+Parla undici lingue: inglese, tedesco, francese, italiano, spagnolo, portoghese, portoghese brasiliano, polacco, russo, ucraino e cinese semplificato. Scegline una in «Impostazioni» › «Preferenze» › «Lingua» («Impostazioni» si apre con il pulsante dell'account in alto in «Consegne») o nell'impostazione della lingua per app di Android. Se la scegli nelle impostazioni di Peek, «Aggiungi a Peek», il nome del widget nel selettore e la scorciatoia «Aggiungi un pacco» restano nella lingua del telefono; le parole del widget stesso seguono quella di Peek.
 
 ## Posso usare Peek su Android senza un account?
 
-Sì. Incolla un codice tracking nella prima schermata e Peek lo segue, elencato solo su quel telefono; funzionano anche il widget e la scorciatoia del prossimo pacco. «Consegne» mostra «Tutti i tuoi pacchi in un unico posto», con «Per ora, solo su questo dispositivo.» e un pulsante «Accedi».
+Sì. Incolla un codice tracking nella prima schermata e Peek lo segue, elencato solo su quel telefono; funzionano anche il widget e la scorciatoia del prossimo pacco. «Consegne» mostra «Tutti i tuoi pacchi in un unico posto», con «Su tutti i tuoi dispositivi e in ChatGPT, aggiunti dalle tue e-mail, e molto altro.» e un pulsante «Accedi».
 
 Peek dimentica un pacco cercato 30 giorni dopo la consegna; l'app ne tiene allora l'ultima risposta, segnata «Non più aggiornato», finché non lo elimini. «Impostazioni» › «Su questo dispositivo» › «Dimentica tutti» li dimentica tutti in una volta. I backup del telefono stesso includono i pacchi che segue e le preferenze di Peek.
 
-Un account aggiunge la stessa lista su ogni dispositivo e su peektracker.com, il passaporto e gli amici, le e-mail di consegna e «Aggiungi pacchi via e-mail» ([tracciare i pacchi dalle tue e-mail](guide:add-parcels-by-email)). Accedi con «Continua con Google» o «Accedi con l’e-mail»; su Android non c'è l'accesso con Apple. Neanche «Esplora la demo», nella schermata di accesso, richiede un account. [Usare Peek senza account](guide:account-or-guest) mette a confronto le due scelte.
+Un account aggiunge la stessa lista su ogni dispositivo e su peektracker.com, gli Amici, le e-mail di consegna e «Aggiungi pacchi via e-mail» ([tracciare i pacchi dalle tue e-mail](guide:add-parcels-by-email)). Accedi con «Continua con Google», «Accedi con l’e-mail» o «Continua con Apple», che passa dal sito di Peek. Neanche «Esplora la demo», nella schermata di accesso, richiede un account. [Usare Peek senza account](guide:account-or-guest) mette a confronto le due scelte.
 
 ## Come aggiungo il widget di Peek alla schermata Home?
 

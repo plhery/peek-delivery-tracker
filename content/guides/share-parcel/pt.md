@@ -4,7 +4,7 @@ description: Envia a alguém uma ligação para seguir a tua encomenda, sem cont
 slug: partilhar-seguimento-encomenda
 picture: O Pip, a encomenda com cara, tem uma fita vermelha e ergue um telemóvel que mostra a ligação de uma encomenda a um amigo sorridente.
 published: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-25
 ---
 
 Para partilhar o seguimento de uma encomenda no [Peek](/), abre a encomenda, toca no botão de partilha e envia a ligação que o Peek cria: quem a receber abre a página da encomenda sem conta. Se ativares antes «Embrulhar como presente», a página guarda segredo sobre o que vem dentro e quem a enviou até à entrega, e depois mostra a tua nota.
@@ -13,11 +13,11 @@ A partilha funciona da mesma forma no site e nas apps para iPhone, iPad, Mac e A
 
 :::steps
 - Abre o painel de partilha | Na página da encomenda, toca no botão de partilha («Partilhar esta encomenda»).
-- Escolhe o que a ligação mostra | Três interruptores, todos desligados de início: «Mostrar o número completo», «Mostrar o nome» (só se a encomenda tiver nome) e «Embrulhar como presente». O cartão por cima deles, «O que a ligação mostra», apresenta a página tal como a outra pessoa a vai ver.
+- Escolhe o que a ligação mostra | Até quatro interruptores, todos desligados de início: «Mostrar o número completo», «Mostrar o nome» (só se a encomenda tiver nome), «Mostrar a loja» (só se o Peek souber qual é) e «Embrulhar como presente». O cartão por cima deles, «O que a ligação mostra», apresenta a página tal como a outra pessoa a vai ver.
 - Envia a ligação | «Partilhar…» abre o menu de partilha do teu telemóvel ou computador, para as Mensagens, o WhatsApp ou o e-mail. Ou toca em «Copiar» ao lado da ligação.
 :::
 
-O Peek não envia nada sozinho: a ligação só vai para onde a enviares. Se mais tarde ligares ou desligares «Mostrar o número completo» ou «Embrulhar como presente», uma ligação que já enviaste mostra a mudança de imediato. «Mostrar o nome» só conta a partir da próxima vez que tocares em «Partilhar…» ou «Copiar».
+O Peek não envia nada sozinho: a ligação só vai para onde a enviares. Se mais tarde ligares ou desligares «Mostrar o número completo» ou «Embrulhar como presente», uma ligação que já enviaste mostra a mudança de imediato. «Mostrar o nome» e «Mostrar a loja» só contam a partir da próxima vez que tocares em «Partilhar…» ou «Copiar».
 
 ## Como partilho o seguimento de uma encomenda com alguém?
 
@@ -39,7 +39,7 @@ Não precisa de conta: a ligação abre a página da encomenda, com a indicaçã
 
 | Vê | Nunca vê |
 | --- | --- |
-| O estado, a data prevista, a transportadora, o mapa e o histórico de seguimento | Um código de levantamento, um PIN, quem assinou a receção, um número de porta, um código postal, dígitos do telefone, nem o nome ou a morada do destinatário. Uma entrega diz apenas «Entregue». Nem a tua nota privada sobre a encomenda, nem as fotos e PDF dela |
+| O estado, a data prevista, a transportadora, o mapa e o histórico de seguimento | Um código de levantamento, um PIN, quem assinou a receção, um número de porta, o código postal ou os dígitos do telefone que indicaste, nem o nome ou a morada do destinatário. Uma entrega diz apenas «Entregue». Nem a tua nota privada sobre a encomenda, nem as fotos e PDF dela |
 | O número de seguimento, se «Mostrar o número completo» estiver ligado | Caso contrário, só os últimos caracteres, como «••• 0899», mesmo no texto das leituras da transportadora |
 | O nome da encomenda, se «Mostrar o nome» estiver ligado | Caso contrário, nenhum nome que lhe tenhas dado |
 

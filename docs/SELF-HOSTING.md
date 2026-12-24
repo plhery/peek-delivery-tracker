@@ -241,8 +241,9 @@ Keep `.env` with the dumps, as safe as they are. Some of its values can't change
 
 ## Optional services
 
-Each one is off until its settings are there, and [`.env.example`](../.env.example) lists them.
-[Deployment](DEPLOYMENT.md) has notifications (Web Push, APNs, Firebase) and the apps on your
-server, the delivery email, adding parcels by email, assistants (MCP), the site's name, apps and
-documents, browser verification, and moving to another host. Logs, Sentry and metrics are in
-[Observability](OBSERVABILITY.md), usage counts in [Analytics](ANALYTICS.md).
+Each one is off until its settings are there, except assistants, which `ASSISTANTS=off` turns
+off, and [`.env.example`](../.env.example) lists them. [Deployment](DEPLOYMENT.md) has
+notifications (Web Push, APNs, Firebase) and the apps on your server, the delivery email, adding
+parcels by email, assistants (MCP), the site's name, apps and documents, browser verification,
+and moving to another host. Logs, Sentry and metrics are in [Observability](OBSERVABILITY.md),
+usage counts in [Analytics](ANALYTICS.md).

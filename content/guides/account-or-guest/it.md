@@ -4,7 +4,7 @@ description: Traccia un pacco su Peek senza account e senza password. Cosa resta
 slug: tracking-pacchi-senza-account
 picture: Pip, il pacco con la faccia, saluta dallo schermo di un telefono, con accanto un portatile e un tablet e una porta aperta tra loro.
 published: 2026-11-19
-updated: 2026-12-11
+updated: 2026-12-25
 ---
 
 Per tracciare un pacco su [Peek](/) non serve un account: cercalo, seguilo, attiva le sue notifiche e condividilo, senza indirizzo e-mail e senza password. Accedi quando vuoi tenere insieme i tuoi pacchi sul sito, su iPhone, iPad, Mac e Android, o per gli extra di un account, come le e-mail di consegna e l'aggiunta di pacchi via email.
@@ -18,9 +18,9 @@ Ecco tutto ciò che cambia quando accedi:
 | Quanti pacchi | 100 nella lista di un browser | 100 attivi e 500 in tutto |
 | Nuovi pacchi al giorno | Sul sito, alcune ricerche al giorno per ogni rete, poi «Ricerche finite per oggi» | Una quota giornaliera per aggiungere pacchi |
 | [Notifiche](guide:parcel-notifications) | Sul sito, «Avvisami» sulla pagina di un pacco, poi, se vuoi, ogni pacco di quel browser. Nelle app, Impostazioni › «Notifiche» sceglie gli aggiornamenti di ogni pacco del dispositivo, e la campanella di un pacco spegne i suoi | Impostazioni › «Notifiche» vale per tutti i pacchi, e può mandarti un'e-mail quando ne arriva uno |
-| [Aggiungere pacchi via email](guide:add-parcels-by-email), [assistenti IA](guide:ai-assistants) | Non disponibile | Impostazioni › «Aggiungi pacchi via e-mail»; «Assistenti», solo sul sito |
+| [Aggiungere pacchi via email](guide:add-parcels-by-email), [assistenti IA](guide:ai-assistants) | Non disponibile | Impostazioni › «Aggiungi pacchi via e-mail» e «Assistenti» |
 | [Passaporto e Amici](guide:delivery-passport) | Sito: nessuna scheda, ma un pacco consegnato dall'estero propone «Inizia un passaporto». App: entrambe le schede; il Passaporto conta i pacchi su quel dispositivo, Amici ti chiede di accedere | Entrambe le schede, sul sito e in ogni app |
-| Impostazioni | Sito: il pulsante a ingranaggio «Impostazioni» contiene «Preferenze», con «Lingua» sulla pagina di un pacco; nella pagina iniziale, la lingua è nel menu in fondo alla pagina. App: «Consegne» (con «Notifiche»), «Preferenze» e «Su questo dispositivo» | «Consegne», «Preferenze» (con «Lingua») e «Account e dati». Sul sito, solo «Puntino sui pacchi aggiornati» e «Peek IA» ti seguono sugli altri dispositivi |
+| Impostazioni | Sito: il pulsante a ingranaggio «Impostazioni» contiene «Preferenze», con «Lingua» sulla pagina di un pacco; nella pagina iniziale, la lingua è nel menu in fondo alla pagina. App: «Consegne» (con «Notifiche»), «Preferenze» e «Su questo dispositivo» | «Consegne», «Preferenze» (con «Lingua») e «Account e dati». Sul sito, solo «Puntino sui pacchi aggiornati», «Peek IA» e «Codice postale di consegna» ti seguono sugli altri dispositivi |
 | I tuoi dati | «Dimenticalo ora» sulla pagina di un pacco o «Dimentica tutti»; le app hanno anche «Scarica i miei dati» | «Scarica i miei dati», «Esci», «Elimina account» |
 
 Accedere richiede un minuto, con un codice che Peek ti manda via e-mail:
@@ -33,7 +33,7 @@ Accedere richiede un minuto, con un codice che Peek ti manda via e-mail:
 
 ## Mi serve un account per tracciare un pacco?
 
-No. Senza account, Peek non conserva nessun account e nessun indirizzo e-mail: solo il numero di tracciamento, il corriere, il CAP, il link di tracciamento o le cifre del telefono che servono al corriere, la cronologia del tracciamento e un link al pacco.
+No. Senza account, Peek non conserva nessun account e nessun indirizzo e-mail: solo il numero di tracciamento, il corriere, il CAP, il numero civico, il link di tracciamento o le cifre del telefono che servono al corriere, il CAP di consegna se l'hai salvato nelle «Impostazioni», la cronologia del tracciamento e un link al pacco.
 
 Un nome che dai al pacco resta sul tuo dispositivo e non arriva mai a Peek, a meno che tu non condivida il pacco come regalo (vedi [condividere il tracciamento di un pacco](guide:share-parcel)). Lo stesso vale per una nota privata che ci scrivi, con le sue foto e i suoi PDF, finché non tieni il pacco in un account. Solo il dispositivo che ha cercato il pacco vede il suo numero completo, può dimenticarlo e può tenerlo più avanti in un account. Sul sito, i tuoi pacchi sono elencati sotto «Su questo dispositivo», il cui pulsante di download salva la lista in un file.
 
@@ -70,7 +70,7 @@ Le app spostano da sole i loro pacchi nell'account quando accedi; quelli che un 
 
 Peek non ha password: ti manda via e-mail un codice a sei cifre, valido 30 minuti. Non è arrivato? [L'assistenza di Peek (in inglese)](https://peektracker.com/support.html) consiglia di controllare lo spam e l'indirizzo, aspettare un minuto e scegliere di nuovo «Inviami un codice».
 
-Il sito offre anche «Continua con Google», che per un indirizzo Google apre lo stesso account del codice via e-mail, e «Continua con Apple». L'app Android non offre mai Apple.
+Il sito e le app offrono anche «Continua con Google», che per un indirizzo Google apre lo stesso account del codice via e-mail, e «Continua con Apple».
 
 ## Come elimino il mio account Peek o i miei dati?
 
@@ -91,7 +91,7 @@ L'eliminazione rimuove anche i tuoi link condivisi, le iscrizioni alle notifiche
 Tutti hanno «Preferenze», con o senza account, sul sito e nelle app; la tabella sopra mostra dove.
 
 - **«Aspetto»**: «Sistema» (segue il tuo dispositivo), «Chiaro» o «Scuro».
-- **«Lingua»**: inglese, tedesco, francese, italiano, spagnolo, portoghese, portoghese brasiliano, polacco, russo o cinese semplificato.
+- **«Lingua»**: inglese, tedesco, francese, italiano, spagnolo, portoghese, portoghese brasiliano, polacco, russo, ucraino o cinese semplificato.
 - **«Formato dell’ora»**: «24 ore», «12 ore» o Automatico.
 - **«Distanza»** e **«Peso»**: chilometri o miglia, chilogrammi o libbre. Lasciati su Automatico, seguono il tuo dispositivo; con le libbre anche le dimensioni dei pacchi sono in pollici.
 - **«Puntino sui pacchi aggiornati»**: «Un puntino compare su un pacco con novità dall’ultima volta che l’hai aperto.»
@@ -114,5 +114,5 @@ Per aggiungere Peek alla schermata Home di un iPhone e ricevere le notifiche, ve
 - [Peek: impostazioni su Android](https://github.com/plhery/peek-delivery-tracker/blob/main/android/app/src/main/kotlin/com/plhery/peekdeliverytracker/ui/settings/SettingsSheet.kt) – lo stesso su Android
 - [Peek: limiti (in inglese)](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md) – 100 pacchi attivi e 500 in tutto, le quote giornaliere
 - [Peek: testi in italiano](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/it.json) – ogni etichetta citata qui
-- [Peek: README (in inglese)](https://github.com/plhery/peek-delivery-tracker/blob/main/README.md) – dieci lingue, unità su Automatico, niente pubblicità
+- [Peek: README (in inglese)](https://github.com/plhery/peek-delivery-tracker/blob/main/README.md) – undici lingue, unità su Automatico, niente pubblicità
 :::

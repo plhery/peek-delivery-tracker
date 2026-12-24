@@ -4,7 +4,7 @@ description: Peek's Home Assistant integration brings your parcels in as sensors
 slug: track-parcels-home-assistant
 picture: A tablet on a kitchen wall showing a home dashboard, with a list of parcels, a small delivery calendar, and Pip, the parcel with a face, smiling from one of the cards.
 published: 2026-11-19
-updated: 2026-12-11
+updated: 2026-12-25
 ---
 
 To track your parcels in Home Assistant, install Peek for Home Assistant: it brings your [Peek](/) parcel list in as sensors, a deliveries calendar, a dashboard card and a tool for Assist. You need a free Peek account and Home Assistant 2026.11 or later, where you search for Peek in the Marketplace; on 2026.10, you search for it in HACS.
@@ -30,7 +30,7 @@ Home Assistant reads Peek every 30 minutes, every 10 minutes on a day a parcel i
 - **A Peek account.** Setting up opens Peek to sign in, with a six-digit code Peek emails you, or with Google or Apple where the screen offers it. Your first sign-in creates the account; a guest can't connect Home Assistant.
 - **Nothing else.** Peek is free, and there's no client id, secret or Application Credentials to type. One Peek account can be connected to each Home Assistant.
 
-The integration connects the way assistants do. If Peek says "Peek can’t connect assistants to this account yet.", the integration can't be set up yet.
+The integration connects the way assistants do.
 
 ## How do I install the Peek integration?
 
@@ -80,7 +80,7 @@ Yes. The README has four ready-made automations:
 - a morning message listing what arrives today;
 - archiving what was delivered, every evening.
 
-When you add parcels from a text, Peek adds each tracking number it finds, at most 10 at a time, and keeps only the numbers and the name you give, so send just the shipping part of an email when you can.
+When you add parcels from a text, Peek adds each tracking number it finds, at most 20 at a time, and keeps only the numbers, the name you give and the links it needs, so send just the shipping part of an email when you can.
 
 Once one of Peek's entities is exposed to Assist ("Settings › Voice assistants › Expose"), you can ask "what arrives today?" or where your parcel from a shop is. Assist's Peek tool only reads: it never adds, changes or archives parcels. What it returns (names, shops, carriers, stages, expected days and the latest scan's place) goes to the conversation agent you chose, which may be a cloud service.
 
@@ -93,7 +93,7 @@ Once one of Peek's entities is exposed to Assist ("Settings › Voice assistants
 
 Home Assistant talks to Peek only, at peektracker.com, and keeps the sign-in's tokens in its configuration like any integration. Its history records the sensors' counts and the "Parcel updates" events, with the parcel's name, carrier, stage and latest place, but not the sensors' parcel lists. The card runs in your browser from Home Assistant's own data and loads nothing from anywhere else.
 
-To remove it, delete Peek in "Settings › Devices & services": Home Assistant gives its access back to Peek, which forgets the connection, and your parcels stay in Peek. If Peek can't be reached then, or to cut Home Assistant off from Peek's side, select "Disconnect" next to Home Assistant on Peek's website (not its apps), under "Settings" → "Deliveries" → "Assistants". An integration you keep after that says "Authentication expired for Peek"; reconfiguring it starts the same sign-in.
+To remove it, delete Peek in "Settings › Devices & services": Home Assistant gives its access back to Peek, which forgets the connection, and your parcels stay in Peek. If Peek can't be reached then, or to cut Home Assistant off from Peek's side, select "Disconnect" next to Home Assistant on Peek's website or in its apps, under "Settings" → "Deliveries" → "Assistants". An integration you keep after that says "Authentication expired for Peek"; reconfiguring it starts the same sign-in.
 
 :::sources
 - [Peek for Home Assistant: README](https://github.com/plhery/peek-ha) – what it adds, actions, versions, install, sign-in, the card, automations, Assist, privacy, removal

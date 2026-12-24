@@ -4,7 +4,7 @@ description: Su Back Market sono i venditori a spedire i pacchi. Dove trovi il t
 slug: tracciamento-ordine-back-market
 picture: Uno smartphone e un portatile ricondizionati con un'etichetta verde accanto a un furgone delle consegne, e Pip in piedi sul portatile.
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-25
 ---
 
 Back Market è un marketplace di smartphone, portatili e altri dispositivi ricondizionati. I venditori, ricondizionatori professionisti, preparano e spediscono ogni ordine con un corriere scelto da loro. Ogni ordine ha un numero di tracking, che trovi in «Ordini» nel tuo account Back Market e tramite il link nell'email di spedizione. Se un pacco è in ritardo, non arriva o arriva danneggiato, chiedi aiuto dall'ordine con «Contattaci»: la richiesta arriva al venditore, e Back Market può intervenire se il venditore non risolve. Hai 30 giorni per il reso e una garanzia commerciale di almeno 12 mesi.
@@ -108,7 +108,7 @@ Sì, con il numero di tracking del corriere: copialo dal «Link di tracciabilit�
 | UPS | `1Z` e 16 lettere o cifre, come `1Z0000000000000000` |
 | DHL Express | `JD01` e 16 cifre, come `JD014600000000000000` |
 
-I numeri FedEx da 12 cifre e quelli DHL da 10 cifre hanno la stessa forma di quelli di altri corrieri. Peek chiede ai corrieri probabili e mostra quello che conosce il numero. Se lo conoscono in più, premi «Scegli»; se mostra quello sbagliato, premi «Cambia» e scegli il corriere giusto. Un numero Chronopost: incollalo e, se Peek mostra un altro corriere, premi «Cambia» e scegli Chronopost. Per un corriere che questa guida non nomina, incolla comunque il numero: Peek segue più di 5.500 corrieri. Se ricevi più pacchi, aggiungi ogni numero.
+I numeri FedEx da 12 cifre e quelli DHL da 10 cifre hanno la stessa forma di quelli di altri corrieri. Peek chiede ai corrieri probabili e mostra quello che conosce il numero. Se lo conoscono in più, scegli il tuo; se mostra quello sbagliato, premi «Cambia» e scegli il corriere giusto. Un numero Chronopost: incollalo e, se Peek mostra un altro corriere, premi «Cambia» e scegli Chronopost. Per un corriere che questa guida non nomina, incolla comunque il numero: Peek segue più di 5.500 corrieri. Se ricevi più pacchi, aggiungi ogni numero.
 
 Se un pacco cambia corriere lungo il percorso e il primo nomina quello che lo prende in carico, Peek tiene la cronologia dall'inizio e segue il nuovo. Peek mostra ciò che pubblica il corriere. Reclami, rimborsi, resi e riparazioni in garanzia restano a Back Market e al venditore.
 

@@ -4,7 +4,7 @@ description: Où suivre ta commande Leroy Merlin, ce que la loi impose au vendeu
 slug: suivi-commande-leroy-merlin
 picture: Un pot de peinture et un rouleau sur une pile de planches en bois à côté d'une camionnette de livraison, et Pip debout sur les planches.
 published: 2026-10-26
-updated: 2026-11-10
+updated: 2026-12-25
 ---
 
 Pour suivre ta commande Leroy Merlin, pars de ton espace client sur leroymerlin.fr et des e-mails reçus pour la commande ; les pages du site donnent aussi ses modes de livraison, ses tarifs et ses conditions de retour. La loi rend le vendeur responsable de la livraison qu'il organise jusqu'à ce que tu aies la marchandise en main : il doit livrer à la date annoncée, ou dans les 30 jours s'il n'en a pas donné, et tu peux changer d'avis sur la plupart des articles dans les 14 jours suivant leur réception.
@@ -95,7 +95,7 @@ Un article défectueux est couvert par la garantie légale pendant au moins 2 an
 
 Oui, avec le numéro de suivi du transporteur, pris dans l'e-mail d'expédition ou dans ta commande : colle-le dans [Peek](/). Peek reconnaît à leur seule forme la plupart des numéros Colissimo d'un chiffre, une lettre et 11 chiffres, comme `6A12345678905` (exemple inventé).
 
-Les numéros Mondial Relay de 8, 10 ou 12 chiffres partagent leur forme avec ceux d'autres transporteurs. Peek interroge alors les transporteurs probables et affiche celui qui connaît le numéro. Si plusieurs le connaissent, appuie sur « Choisir » ; s'il affiche le mauvais, appuie sur « Changer » et choisis le bon transporteur. Pour tout autre transporteur, colle son numéro quand même : Peek suit plus de 5 500 transporteurs. Si ta commande arrive en plusieurs colis, ajoute chaque numéro.
+Les numéros Mondial Relay de 8, 10 ou 12 chiffres partagent leur forme avec ceux d'autres transporteurs. Peek interroge alors les transporteurs probables et affiche celui qui connaît le numéro. Si plusieurs le connaissent, choisis le tien ; s'il affiche le mauvais, ou ne nomme pas Mondial Relay (il ne l'interroge pas de lui-même pour 8 ou 12 chiffres), appuie sur « Changer » et choisis le bon transporteur. Pour tout autre transporteur, colle son numéro quand même : Peek suit plus de 5 500 transporteurs. Si ta commande arrive en plusieurs colis, ajoute chaque numéro.
 
 Quand le colis est en cours de livraison, Peek vérifie jusqu'à toutes les 2 minutes chez les transporteurs qu'il lit directement, ou toutes les 5 minutes quand la vérification doit ouvrir un navigateur (le jour même, dès 6 h, heure locale, ou, si le transporteur donne un créneau, à partir d'une demi-heure avant son début, et tant que c'est le suivi du transporteur qui répond). Quand ce sont des services de suivi comme 17TRACK qui répondent, il vérifie toutes les 15 minutes, et quelques transporteurs fixent un intervalle plus long.
 

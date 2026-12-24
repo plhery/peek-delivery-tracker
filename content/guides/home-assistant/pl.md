@@ -4,7 +4,7 @@ description: Integracja Peek dla Home Assistant pokazuje twoje przesyłki jako c
 slug: sledzenie-przesylek-home-assistant
 picture: Tablet na ścianie w kuchni z pulpitem domu: lista przesyłek, mały kalendarz dostaw i Pip, paczka z buzią, uśmiechnięty na jednej z kart.
 published: 2026-11-19
-updated: 2026-12-11
+updated: 2026-12-25
 ---
 
 Żeby śledzić przesyłki w Home Assistant, zainstaluj Peek for Home Assistant: integracja przenosi twoją listę przesyłek z [Peek](/) do Home Assistant jako czujniki, kalendarz dostaw, kartę na pulpit i narzędzie dla Assist. Potrzebujesz darmowego konta Peek i Home Assistant 2026.11 lub nowszego, gdzie wyszukujesz Peek w Marketplace; w wersji 2026.10 wyszukujesz go w HACS.
@@ -30,7 +30,7 @@ Home Assistant odczytuje dane z Peek co 30 minut, co 10 minut w dniu, w którym 
 - **Konta Peek.** Konfiguracja otwiera logowanie do Peek: sześciocyfrowym kodem, który Peek wysyła ci e-mailem, albo przez Google lub Apple, jeśli ekran to proponuje. Pierwsze logowanie tworzy konto; gość nie może połączyć Home Assistant.
 - **Niczego więcej.** Peek jest darmowy i nie trzeba wpisywać żadnego identyfikatora klienta, sekretu ani „Application Credentials”. Z każdym Home Assistant można połączyć jedno konto Peek.
 
-Integracja łączy się tak samo jak asystenci. Jeśli Peek wyświetli komunikat „Peek nie może jeszcze łączyć asystentów z tym kontem.”, integracji nie da się jeszcze skonfigurować.
+Integracja łączy się tak samo jak asystenci.
 
 ## Jak zainstalować integrację Peek?
 
@@ -80,7 +80,7 @@ Tak. README zawiera cztery gotowe automatyzacje:
 - poranną wiadomość z listą tego, co dziś dotrze;
 - archiwizowanie doręczonych przesyłek co wieczór.
 
-Gdy dodajesz przesyłki z tekstu, Peek dodaje każdy znaleziony numer śledzenia, maksymalnie 10 naraz, i zapisuje tylko numery oraz podaną nazwę, więc w miarę możliwości wysyłaj tylko część e-maila o wysyłce.
+Gdy dodajesz przesyłki z tekstu, Peek dodaje każdy znaleziony numer śledzenia, maksymalnie 20 naraz, i zapisuje tylko numery, podaną nazwę i potrzebne linki, więc w miarę możliwości wysyłaj tylko część e-maila o wysyłce.
 
 Gdy jedna z encji Peek jest udostępniona dla Assist („Settings › Voice assistants › Expose”), możesz zapytać „co dziś dotrze?” albo gdzie jest twoja przesyłka z jakiegoś sklepu. Narzędzie Peek w Assist tylko odczytuje dane: nigdy nie dodaje, nie zmienia ani nie archiwizuje przesyłek. To, co zwraca (nazwy, sklepy, przewoźnicy, etapy, przewidywane dni i miejsce ostatniego skanu), trafia do wybranego przez ciebie agenta konwersacji, którym może być usługa w chmurze.
 
@@ -93,7 +93,7 @@ Gdy jedna z encji Peek jest udostępniona dla Assist („Settings › Voice assi
 
 Home Assistant łączy się tylko z Peek, pod adresem peektracker.com, i jak każda integracja przechowuje tokeny logowania w swojej konfiguracji. Jego historia zapisuje liczby z czujników i zdarzenia „Parcel updates” z nazwą przesyłki, przewoźnikiem, etapem i ostatnim miejscem, ale nie listy przesyłek z czujników. Karta działa w twojej przeglądarce na danych samego Home Assistant i niczego nie wczytuje z innych miejsc.
 
-Aby ją usunąć, skasuj Peek w „Settings › Devices & services”: Home Assistant oddaje Peek swój dostęp, a Peek zapomina to połączenie, przy czym twoje przesyłki zostają w Peek. Jeśli Peek jest wtedy nieosiągalny albo chcesz odciąć Home Assistant po stronie Peek, wybierz „Odłącz” obok Home Assistant na stronie Peek (nie w aplikacjach), w „Ustawienia” → „Dostawy” → „Asystenci”. Integracja, którą potem zostawisz, pokaże „Authentication expired for Peek”; ponowna konfiguracja uruchamia to samo logowanie.
+Aby ją usunąć, skasuj Peek w „Settings › Devices & services”: Home Assistant oddaje Peek swój dostęp, a Peek zapomina to połączenie, przy czym twoje przesyłki zostają w Peek. Jeśli Peek jest wtedy nieosiągalny albo chcesz odciąć Home Assistant po stronie Peek, wybierz „Odłącz” obok Home Assistant na stronie Peek lub w aplikacjach, w „Ustawienia” → „Dostawy” → „Asystenci”. Integracja, którą potem zostawisz, pokaże „Authentication expired for Peek”; ponowna konfiguracja uruchamia to samo logowanie.
 
 :::sources
 - [Peek for Home Assistant: README](https://github.com/plhery/peek-ha) – co dodaje, akcje, wersje, instalacja, logowanie, karta, automatyzacje, Assist, prywatność, usuwanie

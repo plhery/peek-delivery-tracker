@@ -37,8 +37,8 @@ your browser. Quiet hours keep the night quiet, and an email can tell you it arr
 
 **When will it really arrive?**<br>
 Carriers give a date, or none. Peek AI adds its own estimate when it has a strong hint: an
-hour, a likelier day, or that today won't happen. Right at least 7 times in 10, or it says
-nothing. [About Peek AI](https://peektracker.com/guides/when-will-my-parcel-arrive)
+hour, a likelier day, or that today won't happen. Each is right at least 7 times in 10.
+[About Peek AI](https://peektracker.com/guides/when-will-my-parcel-arrive)
 
 **Do I have to paste every number?**<br>
 No. With an account,
@@ -217,7 +217,8 @@ Once it answers, `scripts/smoke-url.sh https://your-host` checks the site from o
 **Optional.** Notifications (Web Push, APNs, Firebase), the delivery email, adding
 parcels by email, assistants (MCP), usage analytics (Umami), Sentry, Turnstile, and
 FlareSolverr and tracking proxies for the carriers whose sites turn servers away.
-Each one is off until its settings are there; `.env.example` lists them.
+Each one is off until its settings are there, except assistants, which `ASSISTANTS=off`
+turns off; `.env.example` lists them.
 
 **Peek's apps on your server.** The iPhone, iPad, Mac and Android apps can use your server:
 in Settings › Account & data › Advanced › Server, or under the sign-in, enter its address. They sign in the ways your page does, except with Apple. With Web

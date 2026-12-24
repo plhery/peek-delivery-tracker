@@ -4,7 +4,7 @@ description: Tracciare un ordine PcComponentes in Italia: tempi di consegna 3–
 slug: tracciare-ordine-pccomponentes
 picture: Un alto cartone di un case per computer e il cartone di un monitor su un carrello portapacchi, un furgone delle consegne e Pip sulla porta di casa aperta.
 published: 2026-10-17
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 PcComponentes è un negozio online spagnolo di informatica ed elettronica con sito dedicato all'Italia (pccomponentes.it) e consegna standard in 3–5 giorni lavorativi. Non utilizza un corriere fisso: «Useremo l'agenzia disponibile in quel momento», scrive, e quando il pacco parte ti manda un'e-mail con il corriere assegnato e il numero di tracciamento; lo stato dell'ordine è nel tuo account, in «Ordini, resi e fatture». Di seguito: come seguire il pacco, costi e punti di ritiro, e cosa fare se l'ordine ritarda o arriva danneggiato.
@@ -99,7 +99,7 @@ Una volta ritirato il prodotto o lasciato in un punto di ritiro, arriva a PcComp
 
 ## Posso tracciare un pacco PcComponentes in Peek?
 
-Sì, con il numero dell'agenzia. Copialo dall'e-mail di spedizione e incollalo in [Peek](/), qualunque sia l'agenzia: Peek segue più di 5.500 corrieri. Se lo stesso formato di numero appartiene a più corrieri, Peek interroga quelli probabili e ti mostra quello che conosce il numero. Se lo conoscono in tanti, tocca «Scegli»; se Peek mostra quello sbagliato, tocca «Cambia» e scegli l'agenzia indicata nell'e-mail.
+Sì, con il numero dell'agenzia. Copialo dall'e-mail di spedizione e incollalo in [Peek](/), qualunque sia l'agenzia: Peek segue più di 5.500 corrieri. Se lo stesso formato di numero appartiene a più corrieri, Peek interroga quelli probabili e ti mostra quello che conosce il numero. Se lo conoscono in tanti, scegli il tuo; se Peek mostra quello sbagliato, tocca «Cambia» e scegli l'agenzia indicata nell'e-mail.
 
 L'articolo di un venditore del Marketplace ha un suo numero solo se il venditore lo spedisce con tracciamento. Se il pacco cambia corriere lungo la strada e il primo indica quello che lo prende in carico, Peek tiene la cronologia dall'inizio e segue il nuovo corriere. Il numero d'ordine PcComponentes non è un numero di tracciamento: Peek non può seguirlo.
 

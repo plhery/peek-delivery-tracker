@@ -4,7 +4,7 @@ description: Dostań powiadomienie, gdy przesyłka rusza, trafia do doręczenia 
 slug: powiadomienia-o-dostawie-przesylek
 picture: Telefon rozświetla się powiadomieniem o dostawie, a Pip, paczka z buzią, dzwoni obok małym dzwoneczkiem.
 published: 2026-11-19
-updated: 2026-11-25
+updated: 2026-12-25
 ---
 
 Peek wysyła powiadomienie, gdy twoja przesyłka ma nowości: w przeglądarce na peektracker.com albo w aplikacji Peek na iPhone’a, iPada, Maca i Androida. Ty wybierasz, ile ci mówi: „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”, a z kontem Peek może też wysłać ci e-mail, gdy przesyłka będzie gotowa do odbioru, przed ostatnim dniem na odbiór i gdy zostanie doręczona.
@@ -47,9 +47,9 @@ Co oznacza każdy etap: [statusy śledzenia wyjaśnione](guide:tracking-statuses
 
 Tak, dla każdej przesyłki osobno. W przeglądarce strona przesyłki ma przycisk „Powiadom mnie”: zanim przesyłka ruszy, brzmi on „Powiadom mnie, gdy ruszy”, a dopóki przewoźnik jest nieznany – „Powiadom mnie, gdy się znajdzie”. W sekcji „Kiedy wysyłać powiadomienia?” wybierz „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”, a potem „Włącz”. Jak podsumowuje Peek: „Działa, gdy ta strona jest zamknięta. Kończy się po doręczeniu przesyłki”. Po włączeniu opcja „Dla każdej przesyłki w tej przeglądarce” daje te same powiadomienia przesyłkom, które śledzisz w tej przeglądarce.
 
-Bez konta aplikacje też mają Ustawienia › „Powiadomienia”, z tymi samymi trzema opcjami w sekcji „Które aktualizacje?”, zapisanymi na urządzeniu dla każdej śledzonej na nim przesyłki. Dopóki nie wybierzesz, każda przesyłka, która jest jeszcze w drodze, dostaje każdy skan, dopóki nie ruszy, a potem ważne etapy. Przełącznik na tej stronie wyłącza wszystkie, a dzwonek przesyłki wyłącza jej własne. Aplikacja na iPhone’a prosi o zgodę, gdy pierwsza przesyłka trafi na telefon; aplikacja na Androida zaprasza cię na liście kartą „Otrzymuj aktualizacje dostaw”, dopóki jakaś przesyłka jest w drodze. Na Macu to karta „Powiadomienia” w oknie ustawień.
+Bez konta aplikacje też mają Ustawienia › „Powiadomienia”, z tymi samymi trzema opcjami w sekcji „Które aktualizacje?”, zapisanymi na urządzeniu dla każdej śledzonej na nim przesyłki. Dopóki nie wybierzesz, każda przesyłka, która jest jeszcze w drodze, dostaje każdy skan, jeśli w chwili dodania jeszcze nie ruszyła, a w przeciwnym razie ważne etapy. Przełącznik na tej stronie wyłącza wszystkie, a dzwonek przesyłki wyłącza jej własne. Aplikacja na iPhone’a prosi o zgodę, gdy pierwsza przesyłka trafi na telefon; aplikacja na Androida zaprasza cię na liście kartą „Otrzymuj aktualizacje dostaw”, dopóki jakaś przesyłka jest w drodze. Na Macu to karta „Powiadomienia” w oknie ustawień.
 
-Bez konta powiadomienia nigdy nie zawierają nazwy ani numeru przesyłki, Peek nie może wysyłać ci e-maili, a „Powiadom mnie” nie pojawia się, gdy podróż przesyłki się skończy.
+Bez konta powiadomienia nigdy nie zawierają numeru przesyłki, Peek nie może wysyłać ci e-maili, a „Powiadom mnie” nie pojawia się, gdy podróż przesyłki się skończy.
 
 ## Dlaczego przeglądarka na iPhonie nie pokazuje powiadomień?
 

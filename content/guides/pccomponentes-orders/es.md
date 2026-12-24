@@ -4,7 +4,7 @@ description: Quién entrega tu pedido de PcComponentes en España, dónde ver el
 slug: seguimiento-pedido-pccomponentes
 picture: Una caja alta de torre de ordenador y la caja de un monitor sobre una carretilla, una furgoneta de reparto y Pip en una puerta de casa abierta.
 published: 2026-10-17
-updated: 2026-10-17
+updated: 2026-12-25
 ---
 
 En España, PcComponentes (pccomponentes.com) envía tu pedido con la agencia de transporte que tenga disponible y, cuando sale del almacén, te escribe con el nombre de la agencia y el número de seguimiento. También puedes recogerlo en un punto de recogida o en una de sus tiendas. El estado está en tu cuenta, en «Pedidos, devoluciones y facturas». Lo que vende un vendedor externo del Marketplace lo envía el propio vendedor, con sus plazos.
@@ -116,7 +116,7 @@ La devolución es gratis para productos nuevos y reacondicionados. En los del Ma
 
 ## ¿Puedo seguir un paquete de PcComponentes en Peek?
 
-Sí, con el número de la agencia. Cópialo del correo de envío de PcComponentes o de los mensajes de la agencia y pégalo en [Peek](/). Peek reconoce solo por la forma los números de Correos de arriba. La forma de los de GLS la comparten otros transportistas: Peek pregunta a los probables y muestra el que conoce el número. Si lo conocen varios, pulsa «Elegir»; si muestra el que no es, pulsa «Cambiar» y elige la agencia que dice el correo. Con otra agencia, pega su número igualmente: Peek sigue a más de 5500 transportistas.
+Sí, con el número de la agencia. Cópialo del correo de envío de PcComponentes o de los mensajes de la agencia y pégalo en [Peek](/). Peek reconoce solo por la forma los números de Correos de arriba. La forma de los de GLS la comparten otros transportistas, y GLS necesita el código postal de entrega: cuando nadie más conoce el número, Peek propone GLS Spain y te pide ese código postal (en España, Portugal y Andorra). Si Peek muestra el transportista que no es, pulsa «Cambiar» y elige la agencia que dice el correo. Con otra agencia, pega su número igualmente: Peek sigue a más de 5500 transportistas.
 
 Un artículo del Marketplace tiene su propio número solo si el vendedor lo envía con seguimiento. Si un paquete cambia de transportista por el camino y el primero nombra al que lo coge, Peek conserva el historial desde el principio y sigue al nuevo. El número de pedido de PcComponentes no es un número de seguimiento: Peek no puede seguirlo.
 

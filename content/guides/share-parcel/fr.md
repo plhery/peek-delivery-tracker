@@ -4,7 +4,7 @@ description: Envoie un lien pour suivre ton colis, sans compte. Choisis s'il mon
 slug: partager-suivi-colis
 picture: Pip, le colis avec un visage, porte un ruban rouge et tend à une amie souriante un téléphone qui affiche le lien d'un colis.
 published: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-25
 ---
 
 Pour partager le suivi d'un colis dans [Peek](/), ouvre le colis, touche son bouton de partage et envoie le lien que Peek crée : la personne qui le reçoit ouvre la page du colis sans compte. Active d'abord « Emballer en cadeau », et la page garde le contenu et l'expéditeur secrets jusqu'à la livraison, puis affiche ton mot.
@@ -13,11 +13,11 @@ Le partage fonctionne de la même façon sur le site et dans les apps iPhone, iP
 
 :::steps
 - Ouvre la fenêtre de partage | Sur la page du colis, touche le bouton de partage (« Partager ce colis »).
-- Choisis ce que montre le lien | Trois interrupteurs, tous désactivés au départ : « Afficher le numéro complet », « Afficher son nom » (seulement si le colis a un nom) et « Emballer en cadeau ». La carte au-dessus, « Ce que le lien montre », affiche la page telle que le lien la montrera.
+- Choisis ce que montre le lien | Jusqu'à quatre interrupteurs, tous désactivés au départ : « Afficher le numéro complet », « Afficher son nom » (seulement si le colis a un nom), « Afficher la boutique » (seulement si Peek connaît la boutique) et « Emballer en cadeau ». La carte au-dessus, « Ce que le lien montre », affiche la page telle que le lien la montrera.
 - Envoie le lien | « Partager… » ouvre le menu de partage de ton téléphone ou de ton ordinateur, pour Messages, WhatsApp ou un e-mail. Ou touche « Copier » à côté du lien.
 :::
 
-Peek n'envoie rien de lui-même : le lien ne va que là où tu l'envoies. Active ou désactive plus tard « Afficher le numéro complet » ou « Emballer en cadeau », et un lien déjà envoyé montre le changement aussitôt. « Afficher son nom » ne compte qu'à partir de la prochaine fois que tu touches « Partager… » ou « Copier ».
+Peek n'envoie rien de lui-même : le lien ne va que là où tu l'envoies. Active ou désactive plus tard « Afficher le numéro complet » ou « Emballer en cadeau », et un lien déjà envoyé montre le changement aussitôt. « Afficher son nom » et « Afficher la boutique » ne comptent qu'à partir de la prochaine fois que tu touches « Partager… » ou « Copier ».
 
 ## Comment partager le suivi d'un colis avec quelqu'un ?
 
@@ -39,7 +39,7 @@ Elle n'a pas besoin de compte : le lien ouvre la page du colis, marquée « Part
 
 | Elle voit | Elle ne voit jamais |
 | --- | --- |
-| Le statut, l'estimation, le transporteur, la carte et l'historique de suivi | Un code de retrait, un code PIN, qui a signé à la réception du colis, un numéro de porte, un code postal, des chiffres de téléphone, ni le nom ou l'adresse du destinataire. Une livraison indique juste « Livré ». Ni ta note privée sur le colis, ni ses photos et PDF |
+| Le statut, l'estimation, le transporteur, la carte et l'historique de suivi | Un code de retrait, un code PIN, qui a signé à la réception du colis, un numéro de porte, le code postal ou les chiffres de téléphone que tu as donnés, ni le nom ou l'adresse du destinataire. Une livraison indique juste « Livré ». Ni ta note privée sur le colis, ni ses photos et PDF |
 | Le numéro de suivi, si « Afficher le numéro complet » est activé | Sinon, seulement ses derniers caractères, comme « ••• 0899 », même dans le texte des scans du transporteur |
 | Le nom du colis, si « Afficher son nom » est activé | Sinon, aucun nom que tu lui as donné |
 

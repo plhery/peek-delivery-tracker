@@ -4,7 +4,7 @@ description: In Italia MediaMarkt si chiama MediaWorld: corrieri (BRT, Poste, Am
 slug: tracking-ordine-mediaworld-mediamarkt
 picture: Una scatola piatta di un televisore e un piccolo pacco accanto a un furgone delle consegne, Pip allegro e un negozio con il cartello del ritiro.
 published: 2026-10-17
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 In Italia MediaMarkt opera come MediaWorld (mediaworld.it, gruppo MediaMarktSaturn). Segui il tuo ordine in «I tuoi ordini» dentro «Il mio profilo» o dalla terza e-mail di conferma spedizione: i prodotti leggeri viaggiano con Amazon Shipping, BRT, Poste Italiane o altri corrieri, oppure li ritiri in un InPost Point o Locker entro 5 giorni lavorativi, mentre elettrodomestici e TV grandi li consegnano Ceva Logistics, Energo, Rhenus Logistics o altri corrieri su appuntamento telefonico. Per ritardi, danni o ordini mancanti puoi contattare MediaWorld al `+39 02.94751717` (tutti i giorni 9–21) o dal modulo online; i prodotti Marketplace seguono le condizioni del singolo venditore.
@@ -125,7 +125,7 @@ Per i prodotti del Marketplace valgono le condizioni del venditore. Dove trovi i
 
 Sì, con il numero del corriere. Cercalo nello stato della spedizione in «I tuoi ordini» e incollalo su [Peek](/). Peek riconosce da solo, dalla forma, i numeri di Poste Italiane con `RA` e 11 cifre, `2IMA` e 10 cifre o `JF` e 11 cifre. Un numero Amazon, come `IT` e 10 cifre o `TBA` e 12 cifre, Peek lo chiede prima al tracking pubblico di Amazon: se risponde, il pacco viaggia con Amazon Shipping e Peek lo segue da solo.
 
-Se una forma la usano più corrieri, come le 12 cifre di BRT e Poste Italiane, le 14 cifre di BRT e DPD o le 24 cifre di InPost, Peek chiede ai corrieri probabili e mostra quello che conosce il numero. Se lo conoscono in più, premi «Scegli»; se mostra quello sbagliato, premi «Cambia» e scegli quello indicato da MediaWorld.
+Se una forma la usano più corrieri, come le 12 cifre di BRT e Poste Italiane, le 14 cifre di BRT e DPD o le 24 cifre di InPost, Peek chiede ai corrieri probabili e mostra quello che conosce il numero. Se lo conoscono in più, scegli il tuo; se mostra quello sbagliato, premi «Cambia» e scegli quello indicato da MediaWorld.
 
 Ceva Logistics, Energo e Rhenus Logistics, che portano i prodotti pesanti, ti chiamano per fissare la data. Per un prodotto del Marketplace, Peek riconosce il corriere tra più di 5.500. Il numero d'ordine MediaWorld non è un numero di tracking, e il ritiro in negozio non ha un numero da seguire.
 

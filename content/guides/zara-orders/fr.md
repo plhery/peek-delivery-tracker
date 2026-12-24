@@ -4,7 +4,7 @@ description: Suivi de commande Zara en France, Belgique et Suisse : où trouver 
 slug: suivi-commande-zara
 picture: Un sac en papier à poignées en corde à côté d'une camionnette de livraison, et Pip qui sort la tête du sac.
 published: 2026-10-25
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 Pour suivre une commande Zara en France, en Belgique ou en Suisse, ouvre la rubrique « Achats » de ton compte Zara, ou utilise le lien présent dans les e-mails de commande si tu as commandé en invité. Tu y vois le statut (de `En préparation` et `Envoyé` à `Retiré par le coursier` et `Livré au client`) et la date estimée, que tu te fasses livrer à domicile, dans un magasin Zara (où tu as 15 jours pour retirer ta commande) ou en point relais. Si le suivi indique livré sans que le colis soit arrivé, Zara demande en France une déclaration sur l'honneur de non-réception et en Belgique une attestation.
@@ -120,7 +120,7 @@ Zara rembourse sur le moyen de paiement utilisé. Elle traite le retour dans les
 
 Oui, avec le numéro du transporteur : colle-le dans [Peek](/). Peek reconnaît à leur seule forme les numéros Chronopost de 2 lettres, 9 chiffres et `JB`, `JF` ou `TS`, comme `AB000000000JB`, les numéros Colissimo d'un chiffre, une lettre et 11 chiffres, comme `6A12345678905`, les numéros Relais Colis commençant par `CC` suivi de 10 à 14 chiffres, les numéros Paack commençant par `PK` suivi de 18 chiffres, les numéros UPS commençant par `1Z` suivi de 16 lettres ou chiffres, les numéros Asendia commençant par `ASE` et les numéros Amazon commençant par `TBA` suivi de 12 chiffres. Pour la Poste suisse, il reconnaît les numéros de 18 chiffres commençant par `98` ou `99` et ceux de 2 lettres, 9 chiffres et `CH`, comme `RR000000005CH`.
 
-Mondial Relay, GLS et DHL Express utilisent aussi des numéros de 10 ou 12 chiffres que d'autres transporteurs partagent. Peek interroge alors les transporteurs probables et affiche celui qui connaît le numéro. Si plusieurs le connaissent, appuie sur « Choisir » ; s'il affiche le mauvais, appuie sur « Changer » et choisis le bon transporteur. Un numéro Paack de 12 chiffres n'a pas de forme à lui : colle-le, appuie sur « Changer » et choisis Paack. Pour VIR, et pour une livraison en Belgique ou en Suisse, où Zara ne nomme pas le transporteur, colle le numéro quand même : Peek suit plus de 5 500 transporteurs.
+Mondial Relay, GLS et DHL Express utilisent aussi des numéros de 10 ou 12 chiffres que d'autres transporteurs partagent. Peek interroge alors les transporteurs probables et affiche celui qui connaît le numéro ; pour 12 chiffres, choisis toi-même Mondial Relay avec « Changer ». Si plusieurs le connaissent, choisis le tien ; s'il affiche le mauvais, appuie sur « Changer » et choisis le bon transporteur. Un numéro Paack de 12 chiffres n'a pas de forme à lui : colle-le, appuie sur « Changer » et choisis Paack. Pour VIR, et pour une livraison en Belgique ou en Suisse, où Zara ne nomme pas le transporteur, colle le numéro quand même : Peek suit plus de 5 500 transporteurs.
 
 Si un colis change de transporteur en route et que le premier nomme celui qui prend le relais, Peek garde l'historique depuis le début et suit le nouveau transporteur. Peek affiche ce que publie le transporteur. Les déclarations, remboursements et retours se font dans ton compte Zara.
 

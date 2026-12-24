@@ -4,7 +4,7 @@ description: Schick einen Link zu deinem Paket, ohne Konto. Wähle, ob er die ga
 slug: sendungsverfolgung-teilen
 picture: Pip, das Paket mit Gesicht, trägt eine rote Schleife und hält einer lächelnden Freundin ein Handy hin, auf dem ein Paket-Link zu sehen ist.
 published: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-25
 ---
 
 Um die Sendungsverfolgung eines Pakets in [Peek](/) zu teilen, öffne das Paket, tippe auf seinen Teilen-Knopf und schick den Link, den Peek erstellt: Wer ihn bekommt, öffnet die Seite des Pakets ohne Konto. Schaltest du vorher „Als Geschenk verpacken“ ein, bleibt auf der Seite bis zur Zustellung eine Überraschung, was drin ist und wer es geschickt hat; danach zeigt sie deine Nachricht.
@@ -13,11 +13,11 @@ Teilen funktioniert auf der Website und in den Apps für iPhone, iPad, Mac und A
 
 :::steps
 - Öffne das Teilen-Fenster | Tippe auf der Seite des Pakets auf den Teilen-Knopf („Dieses Paket teilen“).
-- Wähle, was der Link zeigt | Drei Schalter, anfangs alle aus: „Ganze Nummer zeigen“, „Namen zeigen“ (nur wenn das Paket einen Namen hat) und „Als Geschenk verpacken“. Die Karte darüber, „Das zeigt der Link“, zeigt die Seite so, wie der Link sie zeigen wird.
+- Wähle, was der Link zeigt | Bis zu vier Schalter, anfangs alle aus: „Ganze Nummer zeigen“, „Namen zeigen“ (nur wenn das Paket einen Namen hat), „Shop zeigen“ (nur wenn Peek den Shop kennt) und „Als Geschenk verpacken“. Die Karte darüber, „Das zeigt der Link“, zeigt die Seite so, wie der Link sie zeigen wird.
 - Schick den Link | „Teilen …“ öffnet das Teilen-Menü deines Handys oder Computers, für Nachrichten, WhatsApp oder E-Mail. Oder tippe neben dem Link auf „Kopieren“.
 :::
 
-Peek verschickt nichts von selbst: Der Link geht nur dorthin, wohin du ihn schickst. Schaltest du „Ganze Nummer zeigen“ oder „Als Geschenk verpacken“ später ein oder aus, zeigt ein schon verschickter Link die Änderung sofort. „Namen zeigen“ zählt erst ab dem nächsten Tippen auf „Teilen …“ oder „Kopieren“.
+Peek verschickt nichts von selbst: Der Link geht nur dorthin, wohin du ihn schickst. Schaltest du „Ganze Nummer zeigen“ oder „Als Geschenk verpacken“ später ein oder aus, zeigt ein schon verschickter Link die Änderung sofort. „Namen zeigen“ und „Shop zeigen“ zählen erst ab dem nächsten Tippen auf „Teilen …“ oder „Kopieren“.
 
 ## Wie teile ich die Sendungsverfolgung eines Pakets mit jemandem?
 
@@ -39,7 +39,7 @@ Sie braucht kein Konto: Der Link öffnet die Seite des Pakets mit dem Hinweis �
 
 | Sie sieht | Sie sieht nie |
 | --- | --- |
-| Status, voraussichtliche Ankunft, Paketdienst, Karte und Sendungsverlauf | Einen Abholcode, eine PIN, wer für das Paket unterschrieben hat, eine Hausnummer, eine Postleitzahl, Ziffern einer Telefonnummer oder Name und Adresse des Empfängers. Eine Zustellung heißt für sie nur „Zugestellt“. Auch nicht deine private Notiz zum Paket oder ihre Fotos und PDFs |
+| Status, voraussichtliche Ankunft, Paketdienst, Karte und Sendungsverlauf | Einen Abholcode, eine PIN, wer für das Paket unterschrieben hat, eine Hausnummer, die Postleitzahl oder Telefonziffern, die du angegeben hast, oder Name und Adresse des Empfängers. Eine Zustellung heißt für sie nur „Zugestellt“. Auch nicht deine private Notiz zum Paket oder ihre Fotos und PDFs |
 | Die Sendungsnummer, wenn „Ganze Nummer zeigen“ an ist | Sonst nur ihre letzten Zeichen, etwa „••• 0899“, auch im Wortlaut der Scans des Paketdienstes |
 | Den Namen des Pakets, wenn „Namen zeigen“ an ist | Sonst keinen Namen, den du ihm gegeben hast |
 

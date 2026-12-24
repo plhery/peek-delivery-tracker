@@ -55,7 +55,7 @@ describe('Landing', () => {
     expect(questions()).toEqual(['Will I know when it moves?', 'When will it really arrive?', 'Is it any good?', 'Following more than one?', 'Who’s behind Peek?']);
     const moves = screen.getByRole('region', { name: 'Will I know when it moves?' });
     expect(within(moves).getAllByRole('listitem').map((item) => item.textContent))
-      .toEqual(['Checked up to every 10 min', 'Every 2 min on delivery day', 'Peek AI estimates the hour']);
+      .toEqual(['Checked up to every 10 min', 'Up to every 2 min on delivery day', 'Peek AI estimates the hour']);
     const more = screen.getByRole('region', { name: 'Following more than one?' });
     expect(within(more).getAllByRole('listitem')).toHaveLength(3);
     expect(within(more).getByText('Notifications for the steps you choose')).toBeVisible();

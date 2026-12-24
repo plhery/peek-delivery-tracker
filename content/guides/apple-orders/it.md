@@ -4,7 +4,7 @@ description: Dove seguire il tuo ordine dell'Apple Store online in Italia, chi l
 slug: tracciamento-ordine-apple
 picture: Una scatola sottile di portatile con sopra una piccola scatola di telefono, accanto a un furgone delle consegne, e Pip in piedi in cima.
 published: 2026-10-26
-updated: 2026-10-26
+updated: 2026-12-25
 ---
 
 Segui un ordine dell'Apple Store online nella pagina Stato dell'ordine di apple.com/it, con il tuo Apple Account o con il numero d'ordine, e con l'email di notifica di spedizione che Apple ti manda quando l'articolo lascia il magazzino. Il corriere lo sceglie Apple. Gli ordini di importo superiore a 280 € viaggiano con un corriere, che può chiedere la firma; quelli di importo inferiore a 280 € arrivano per posta, senza tracking. Se il pacco è in ritardo, non arriva o è danneggiato, contatta Apple: se ne occupa lei con il corriere.
@@ -122,7 +122,7 @@ L'hai comprato in un altro negozio? Le condizioni di Apple valgono solo per il s
 
 ## Posso tracciare un pacco Apple in Peek?
 
-Sì: incolla in [Peek](/) il numero di tracking dell'email di notifica di spedizione o di Stato dell'ordine. Apple non nomina i suoi corrieri nelle pagine, quindi incolla comunque il numero: Peek segue più di 5.500 corrieri. Se il numero ha la stessa forma di quelli di altri corrieri, Peek chiede ai corrieri probabili e mostra quello che lo conosce. Se lo conoscono in più, premi «Scegli»; se mostra quello sbagliato, premi «Cambia» e scegli il corriere che leggi nell'email.
+Sì: incolla in [Peek](/) il numero di tracking dell'email di notifica di spedizione o di Stato dell'ordine. Apple non nomina i suoi corrieri nelle pagine, quindi incolla comunque il numero: Peek segue più di 5.500 corrieri. Se il numero ha la stessa forma di quelli di altri corrieri, Peek chiede ai corrieri probabili e mostra quello che lo conosce. Se lo conoscono in più, scegli il tuo; se mostra quello sbagliato, premi «Cambia» e scegli il corriere che leggi nell'email.
 
 Un ordine inferiore a 280 € viaggia per posta e, dice Apple, «il tracking dell'ordine non è disponibile». Se il reso ha un numero di tracking, incollalo allo stesso modo. Se l'ordine arriva in più pacchi, aggiungi ogni numero.
 

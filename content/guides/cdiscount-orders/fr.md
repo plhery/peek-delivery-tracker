@@ -4,7 +4,7 @@ description: Suivi commande Cdiscount en France et en Belgique : qui livre (Coli
 slug: suivi-commande-cdiscount
 picture: Une rangée de consignes à colis, une pile de cartons de toutes les tailles, et Pip qui sort la tête d'une consigne ouverte.
 published: 2026-10-17
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 Ta commande Cdiscount se suit dans ton Espace client, rubrique « Mes commandes », et l'e-mail d'expédition nomme le transporteur. Ce que Cdiscount expédie part avec Colissimo, Chronopost, DPD, Mondial Relay ou Relais Colis, ou sur rendez-vous pour un gros colis. Un article vendu et expédié par un vendeur de la marketplace part avec le transporteur du vendeur, sous son propre numéro quand l'envoi est suivi.
@@ -145,7 +145,7 @@ La loi te donne au moins 14 jours pour changer d'avis après un achat en ligne ;
 
 Oui, avec le numéro du transporteur : copie-le depuis « Suivre ma livraison » ou l'e-mail d'expédition et colle-le dans [Peek](/). Peek reconnaît à leur seule forme les numéros Colissimo d'un chiffre, une lettre et 11 chiffres, les numéros Chronopost en `XR`, `XT`, `XU`, `XW`, `XY` ou `PZ`, les numéros Relais Colis en `CC` et les numéros DPD France en `250` suivis de 12 chiffres. Pour un numéro C Chez Vous, Peek interroge C Chez Vous et le nomme dès que C Chez Vous connaît le numéro.
 
-Pour une forme partagée par plusieurs transporteurs, comme 14 chiffres chez DPD et Chronopost, Peek interroge les transporteurs probables et affiche celui qui connaît le numéro. Si plusieurs le connaissent, appuie sur « Choisir » et prends celui de l'e-mail d'expédition ; s'il en affiche un seul et que ce n'est pas le bon, appuie sur « Changer ». Avec 8, 10 ou 12 chiffres, Peek peut ne pas nommer Mondial Relay de lui-même : appuie alors sur « Changer » et choisis Mondial Relay.
+Pour une forme partagée par plusieurs transporteurs, comme 14 chiffres chez DPD et Chronopost, Peek interroge les transporteurs probables et affiche celui qui connaît le numéro. Si plusieurs le connaissent, prends celui de l'e-mail d'expédition ; s'il en affiche un seul et que ce n'est pas le bon, appuie sur « Changer ». Avec 8, 10 ou 12 chiffres, Peek peut ne pas nommer Mondial Relay de lui-même : appuie alors sur « Changer » et choisis Mondial Relay.
 
 Si le colis d'un vendeur change de transporteur en route et que le premier nomme celui qui prend le relais, Peek garde l'historique du départ et passe au nouveau transporteur dès que son propre suivi avance. Peek affiche ce que publie le transporteur ; les déclarations, remboursements et retours restent dans ton Espace client.
 

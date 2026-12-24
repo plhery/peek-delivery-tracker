@@ -4,7 +4,7 @@ description: Darmowa aplikacja Peek na iPhone’a, iPada i Maca śledzi przesył
 slug: aplikacja-sledzenie-przesylek-iphone
 picture: iPhone z widżetem Przesyłki na ekranie głównym, za nim iPad i Mac, a z widżetu macha Pip, paczka z buzią.
 published: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-25
 ---
 
 Peek na iPhone’a, iPada i Maca to darmowa aplikacja, która śledzi przesyłki ponad 5500 przewoźników, bez zakładania konta. Dodaj jej widżet „Przesyłki” do ekranu głównego, wysyłaj do niej linki do śledzenia przez „Dodaj do Peeka” w menu udostępniania albo zeskanuj kod kreskowy z etykiety iPhone’em lub iPadem.
@@ -33,11 +33,11 @@ Pobierz ją z [App Store](https://apps.apple.com/app/id6823615370); na komputerz
 | Dodawanie przesyłek e-mailem | „Ustawienia” › „Dostawy” › „Dodawaj przesyłki e-mailem”, z kontem; zobacz [dodawanie przesyłek e-mailem](guide:add-parcels-by-email) |
 | Tryb ciemny | „Ustawienia” › „Preferencje” › „Wygląd”, a potem „Ciemny” |
 | Peek AI | „Ustawienia” › „Preferencje” › „Peek AI”; zobacz [prognozę dostawy Peek AI](guide:peek-ai) |
-| Asystenci AI | Nie ma ich w aplikacji: zobacz [poradnik o asystentach](guide:ai-assistants) |
+| Asystenci AI | „Ustawienia” › „Dostawy” › „Asystenci”, z kontem; zobacz [poradnik o asystentach](guide:ai-assistants) |
 
 ## Czy z aplikacji Peek można korzystać bez konta?
 
-Tak. Dodane przesyłki widać tylko na tym jednym urządzeniu, a widżet, „Dodaj do Peeka”, skaner kodów kreskowych i Siri działają normalnie. Ekran Dostawy pokazuje „Wszystkie przesyłki w jednym miejscu” z napisem „Na razie tylko na tym iPhonie.” i przyciskiem „Zaloguj się”; na iPadzie lub Macu komunikat podaje nazwę tego urządzenia.
+Tak. Dodane przesyłki widać tylko na tym jednym urządzeniu, a widżet, „Dodaj do Peeka”, skaner kodów kreskowych i Siri działają normalnie. Ekran Dostawy pokazuje „Wszystkie przesyłki w jednym miejscu” z napisem „Na wszystkich urządzeniach i w ChatGPT, dodawane prosto z e-maili – i wiele więcej.” i przyciskiem „Zaloguj się”.
 
 Peek zapomina przesyłkę sprawdzoną bez konta 30 dni po doręczeniu; aplikacja zachowuje wtedy jej ostatnią odpowiedź z oznaczeniem „Nie jest już aktualizowana”, dopóki jej nie usuniesz. A „Ustawienia” › „Na tym urządzeniu” › „Zapomnij o wszystkich” usuwa wszystkie naraz.
 
@@ -56,7 +56,7 @@ Dodaj „Przesyłki”, jedyny widżet Peeka, z galerii widżetów, gdzie ma opi
 
 Według aktualnej instrukcji Apple możesz też dotknąć i przytrzymać ikonę Peeka i wybrać rozmiar na dole menu.
 
-Widżet pokazuje przesyłki w drodze, a potem te doręczone w ciągu ostatniej doby, w kolejności z Peeka. W średnim lub dużym widżecie stuknięcie przesyłki ją otwiera; mały widżet otwiera twoją listę. Odświeża się co najmniej co 20 minut i o północy, więc „jutro” zmienia się w „dziś” nawet przy zamkniętej aplikacji.
+Widżet pokazuje przesyłki w drodze, a potem te doręczone w ciągu ostatniej doby, w kolejności z Peeka. W średnim lub dużym widżecie stuknięcie przesyłki ją otwiera; mały widżet otwiera twoją listę albo swoją jedyną przesyłkę. Odświeża się co najmniej co 20 minut i o północy, więc „jutro” zmienia się w „dziś” nawet przy zamkniętej aplikacji.
 
 | Widżet pokazuje | Co to znaczy |
 | --- | --- |

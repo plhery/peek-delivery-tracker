@@ -4,7 +4,7 @@ description: Come tracciare un ordine su douglas.it: dove trovare il tracking, r
 slug: tracciamento-ordine-douglas
 picture: Un flacone di profumo alto e un rossetto accanto a una piccola scatola regalo e a un furgone delle consegne, e Pip in piedi sulla scatola regalo.
 published: 2026-10-26
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 Per tracciare un ordine effettuato su **douglas.it**, recupera il codice o il link del corriere nelle email di Douglas e incollalo su [Peek](/). Se il codice manca, il pacco è in ritardo, incompleto o arriva rotto, oppure vuoi chiedere un reso, scrivi al servizio clienti a shop@douglas.it indicando il numero d'ordine: hai 30 giorni lavorativi dalla consegna per richiedere il ritiro tramite corriere (oltre ai 14 giorni di recesso UE).
@@ -102,7 +102,7 @@ Per seguire il reso: [tracking dei resi](guide:returns-tracking).
 
 ## Posso tracciare un pacco Douglas in Peek?
 
-Sì, con il numero del corriere: incollalo su [Peek](/). Quando più corrieri hanno numeri della stessa forma, Peek chiede ai corrieri probabili e mostra quello che conosce il numero. Se lo conoscono in più, premi «Scegli»; se mostra quello sbagliato, premi «Cambia» e scegli il corriere giusto. Peek segue più di 5.500 corrieri, quindi incolla il numero anche se non sai di chi è. Se l'ordine arriva in più pacchi, aggiungi ogni numero, e lo stesso vale per il reso.
+Sì, con il numero del corriere: incollalo su [Peek](/). Quando più corrieri hanno numeri della stessa forma, Peek chiede ai corrieri probabili e mostra quello che conosce il numero. Se lo conoscono in più, scegli il tuo; se mostra quello sbagliato, premi «Cambia» e scegli il corriere giusto. Peek segue più di 5.500 corrieri, quindi incolla il numero anche se non sai di chi è. Se l'ordine arriva in più pacchi, aggiungi ogni numero, e lo stesso vale per il reso.
 
 Se un pacco cambia corriere lungo la strada e il primo nomina quello che lo prende in carico, Peek tiene la cronologia dall'inizio e segue il nuovo corriere. Peek mostra quello che pubblica il corriere. Reclami, rimborsi e resi restano a Douglas.
 

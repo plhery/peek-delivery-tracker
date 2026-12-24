@@ -4,7 +4,7 @@ description: Wo El Corte Inglés verkauft, ob es nach Deutschland liefert, wer d
 slug: el-corte-ingles-bestellung-verfolgen
 picture: Ein Kaufhaus mit grüner Markise, ein Lieferwagen vor der Tür und Pip neben einem als Geschenk verpackten Karton.
 published: 2026-10-17
-updated: 2026-10-17
+updated: 2026-12-25
 ---
 
 El Corte Inglés ist eine spanische Kaufhauskette mit Online-Shops in Spanien (elcorteingles.es) und Portugal (elcorteingles.pt). Der spanische Shop liefert auch nach Deutschland; Österreich und die Schweiz stehen nicht auf seiner Liste der Lieferländer. Die Sendungsverfolgung steht in deinem Konto unter „Mis compras“ (meine Einkäufe). Die Bestellung kommt mit einem Paketdienst, den El Corte Inglés „agencia“ (Agentur) nennt, oder wartet in Spanien in einem Kaufhaus, einem Supercor-Markt oder bei Correos oder Celeritas auf dich.
@@ -144,7 +144,7 @@ Mit El Corte Inglés Plus sind Rücksendungen kostenlos. Aus Deutschland schicks
 
 ## Kann ich ein El-Corte-Inglés-Paket mit Peek verfolgen?
 
-Ja, wenn du die Sendungsnummer des Paketdienstes hast. Kopiere sie und füge sie in [Peek](/) ein: Peek sucht den Paketdienst unter mehr als 5500. Allein an der Form erkennt Peek zum Beispiel Nummern von Correos, der spanischen Post, mit 2 Buchstaben, 9 Ziffern und `ES`, etwa `RR000000005ES` (erfunden), oder mit `PR`, 15 Ziffern und `C`. Teilen sich mehrere Dienste eine Nummernform, fragt Peek die infrage kommenden und zeigt den, der die Nummer kennt. Kennen sie mehrere, tippst du auf „Wählen“; zeigt Peek den falschen, tippst du auf „Ändern“ und wählst den Paketdienst, den El Corte Inglés oder der Verkäufer nennt. Celeritas-Nummern erkennt Peek nicht an der Form: Tippe auf „Ändern“ und wähle Celeritas.
+Ja, wenn du die Sendungsnummer des Paketdienstes hast. Kopiere sie und füge sie in [Peek](/) ein: Peek sucht den Paketdienst unter mehr als 5.500. Allein an der Form erkennt Peek zum Beispiel Nummern von Correos, der spanischen Post, mit 2 Buchstaben, 9 Ziffern und `ES`, etwa `RR000000005ES` (erfunden), oder mit `PR`, 15 Ziffern und `C`. Teilen sich mehrere Dienste eine Nummernform, fragt Peek die infrage kommenden und zeigt den, der die Nummer kennt. Kennen sie mehrere, wählst du deinen; zeigt Peek den falschen, tippst du auf „Ändern“ und wählst den Paketdienst, den El Corte Inglés oder der Verkäufer nennt. Celeritas-Nummern erkennt Peek nicht an der Form: Tippe auf „Ändern“ und wähle Celeritas.
 
 Wechselt das Paket unterwegs den Paketdienst und nennt der erste Dienst den nächsten, behält Peek den Verlauf vom Start und wechselt, sobald die Sendungsverfolgung des neuen Dienstes weitergeht; die Karte zeigt dann diesen Dienst und seine Nummer. Die Bestellnummer von El Corte Inglés und der QR-Code einer Abholung sind keine Sendungsnummern: Peek kann ihnen nicht folgen. Zum Abholen reichen die Bestellnummer oder der QR-Code.
 

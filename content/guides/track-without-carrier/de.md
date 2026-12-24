@@ -4,7 +4,7 @@ description: Paket verfolgen ohne Paketdienst zu kennen: Sendungsnummer, Trackin
 slug: paket-verfolgen-ohne-paketdienst
 picture: Pip, das Paket mit Gesicht, liest eine lange Versandmail, die in ein Suchfeld eingefügt wurde, während hinter einem großen Fragezeichen drei Lieferwagen warten.
 published: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-25
 ---
 
 Du musst nicht wissen, welcher Paketdienst dein Paket bringt: Füge die Sendungsnummer, den Tracking-Link oder die ganze Versandmail oder SMS ins Feld auf [Peek](/) ein. Peek fischt die Nummer aus dem Text, erkennt den Paketdienst an ihrer Form oder fragt die wahrscheinlichsten unter mehr als 5.500 Paketdiensten ab und öffnet die Sendungsseite — ganz ohne Konto.
@@ -16,7 +16,7 @@ Du musst nicht wissen, welcher Paketdienst dein Paket bringt: Füge die Sendungs
 - Wähle „Verfolgen“ | Das Paket öffnet sich auf seiner eigenen Seite, und die Startseite listet es auf diesem Gerät.
 :::
 
-Die Apps lesen einen eingefügten Text genauso: Der +-Knopf öffnet „Paket hinzufügen“, mit „Einfügen“, und du kannst einen Text oder Link an „Zu Peek hinzufügen“ teilen (siehe [Peek für iPhone, iPad und Mac](guide:iphone-app) und [Peek für Android](guide:android-app)). Bist du auf der Website angemeldet, öffnet „Paket hinzufügen“ oben in deinen Sendungen ein Fenster, das ebenfalls einen eingefügten Text oder Link liest, aber ohne die Liste mehrerer Nummern, den Vorschlag bei Tippfehlern und die Hinweise zu Bestellnummern von Shops.
+Die Apps lesen einen eingefügten Text genauso: Der +-Knopf öffnet „Paket hinzufügen“, mit „Einfügen“, und du kannst einen Text oder Link an „Zu Peek hinzufügen“ teilen (siehe [Peek für iPhone, iPad und Mac](guide:iphone-app) und [Peek für Android](guide:android-app)). Bist du auf der Website angemeldet, öffnet „Paket hinzufügen“ oben in deinen Sendungen ein Fenster, das ebenfalls einen eingefügten Text oder Link liest, aber ohne den Vorschlag bei Tippfehlern und die Hinweise zu Bestellnummern von Shops.
 
 ## Wie erkennt Peek den Paketdienst anhand der Sendungsnummer?
 
@@ -32,16 +32,16 @@ Ja. Füge die ganze Mail oder SMS ein, oder nur den Link des Paketdienstes, und 
 
 - Ein Link des Paketdienstes zählt über die Sendungsnummer darin; eine Nummer anderswo in einem Link, etwa im Link zur Hilfeseite eines Shops, zählt nicht.
 - Eine Nummer, deren Form ihren Paketdienst beweist, wird immer herausgefischt. Jede Zeile wird für sich gelesen.
-- Eine weniger eindeutige Nummer wird gelesen, wenn sie die einzige Nummer der Nachricht ist, die einzige in einer Zeile über die Sendungsverfolgung oder eine, die die Mail auf Englisch, Deutsch, Französisch, Italienisch, Spanisch, Portugiesisch, Polnisch, Russisch oder Chinesisch Sendungsnummer nennt.
-- Kein Teil einer Bestellnummer wird für die Sendungsnummer gehalten, und zwei unbeschriftete Nummern, die nichts voneinander unterscheidet, werden nicht gelesen.
+- Eine weniger eindeutige Nummer wird gelesen, wenn sie die einzige Nummer der Nachricht ist, die einzige in einer Zeile über die Sendungsverfolgung oder eine, die die Mail auf Englisch, Deutsch, Französisch, Italienisch, Spanisch, Portugiesisch, Polnisch, Russisch, Ukrainisch oder Chinesisch Sendungsnummer nennt.
+- Kein Teil einer Bestellnummer wird für die Sendungsnummer gehalten, und in einer Nachricht werden zwei unbeschriftete Nummern, die nichts voneinander unterscheidet, nicht gelesen.
 
 Sonst sagt Peek „Keine Sendungsnummer gefunden. Füge die Nummer oder einen Tracking-Link ein.“ Wo du suchen kannst, zeigt [Sendungsnummer finden](guide:find-tracking-number).
 
 ## Was, wenn in der Mail mehrere Sendungsnummern stehen?
 
-Peek listet sie auf, und du verfolgst sie einzeln. Nummern, deren Paketdienst sicher ist, stehen etwa unter „3 Sendungsnummern in diesem Text“, jede einmal, mit ihrem Paketdienst, in der Reihenfolge, in der sie dastehen; eine, deren Prüfziffer nicht aufgeht, fehlt. Die erste ist ausgewählt: Nimm eine andere, wenn du willst, dann wähle „Diese verfolgen“, das in den Apps an die Stelle von „Paket hinzufügen“ tritt.
+Peek listet sie auf. Nummern, deren Paketdienst sicher ist, stehen etwa unter „3 Sendungsnummern in diesem Text“, jede einmal, mit ihrem Paketdienst, in der Reihenfolge, in der sie dastehen; eine, deren Prüfziffer nicht aufgeht, fehlt. Auf der Startseite verfolgst du sie einzeln: Die erste ist ausgewählt, nimm eine andere, wenn du willst, dann wähle „Diese verfolgen“. In den Apps und im Fenster der Website für Angemeldete sind bis zu 10 schon angehakt: Nimm den Haken bei denen weg, die du nicht willst, dann wähle etwa „3 Pakete hinzufügen“.
 
-Ohne Konto endet die Liste mit „Verfolgst du alle?“ und einem Knopf „Anmelden, und Peek behält alle im Blick“. Mit Konto kannst du die Versandmail stattdessen weiterleiten, und Peek fügt jedes Paket darin hinzu: siehe [Pakete aus deinen E-Mails verfolgen](guide:add-parcels-by-email). Das Fenster der Website für Angemeldete zeigt keine Liste, füge dort also nur die gewünschte Nummer ein.
+Ohne Konto endet die Liste mit „Verfolgst du alle?“ und einem Knopf „Anmelden, und Peek behält alle im Blick“. Mit Konto kannst du die Versandmail stattdessen weiterleiten, und Peek fügt jedes Paket darin hinzu: siehe [Pakete aus deinen E-Mails verfolgen](guide:add-parcels-by-email).
 
 ## Was tun, wenn mehrere Paketdienste dieselbe Sendungsnummer kennen?
 

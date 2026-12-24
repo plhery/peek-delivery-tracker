@@ -4,7 +4,7 @@ description: IKEA order tracking on Track my order: how to track parcel (DPD, Fe
 slug: ikea-order-tracking
 picture: A stack of long flat-pack boxes, an Allen key, a delivery truck, and Pip on the top box.
 published: 2026-10-18
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 IKEA tracks every online order on the "Track my order" page of the country's IKEA site where you ordered (such as ikea.com/gb, ikea.com/us, ikea.com/ie, ikea.com/ca or ikea.com/au): you need the order number and the email or phone number you ordered with. Small orders go by parcel, with DPD in the UK and Ireland, FedEx in the US, and FedEx or Purolator in Canada, and those come with the carrier's own tracking number. Furniture comes by truck with IKEA's delivery partners in a time window, and only IKEA's tracker and the driver's call or text follow it.
@@ -131,7 +131,7 @@ Canada takes opened items back within 90 days, and Australia unopened ones withi
 
 ## Can I track an IKEA parcel in Peek?
 
-Yes, for parcels: paste the DPD, FedEx or Purolator number into [Peek](/). DPD UK numbers of 14 digits, FedEx numbers of 12 digits and Purolator numbers of 3 letters and 9 digits share their shape with other carriers, so Peek asks the likely carriers and shows the one that knows the number. If several know it, press "Choose"; if it shows the wrong one, press "Change" and pick the right carrier. For DPD Ireland, paste the number, press "Change" and pick DPD Ireland. In Australia, where IKEA doesn't name its parcel carrier, paste the number all the same: Peek follows more than 5,500 carriers.
+Yes, for parcels: paste the DPD, FedEx or Purolator number into [Peek](/). DPD UK numbers of 14 digits, FedEx numbers of 12 digits and Purolator numbers of 3 letters and 9 digits share their shape with other carriers, so Peek asks the likely carriers and shows the one that knows the number. If several know it, choose yours; if it shows the wrong one, press "Change" and pick the right carrier. From Ireland, Peek asks DPD Ireland too. In Australia, where IKEA doesn't name its parcel carrier, paste the number all the same: Peek follows more than 5,500 carriers.
 
 Follow truck deliveries in IKEA's Track my order, and with the driver's call or text.
 

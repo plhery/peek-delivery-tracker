@@ -4,7 +4,7 @@ description: Como seguir a tua encomenda da douglas.pt, os teus direitos de devo
 slug: seguimento-encomenda-douglas
 picture: Um frasco de perfume alto e um batom ao lado de uma pequena caixa de presente e de uma carrinha de entregas, e o Pip de pé em cima da caixa de presente.
 published: 2026-10-26
-updated: 2026-10-26
+updated: 2026-12-25
 ---
 
 Em Portugal, a Douglas vende online na douglas.pt. Se a encomenda atrasar, vier incompleta ou danificada, fala com o apoio ao cliente da Douglas, pelos contactos indicados na douglas.pt, com o número da encomenda. A lei dá-te 14 dias para devolver uma compra online sem justificação e 3 anos de garantia, com reparação ou troca sem custos, para um produto com defeito.
@@ -98,7 +98,7 @@ Onde está o número de seguimento da devolução: [seguimento de devoluções](
 
 ## Posso seguir uma encomenda Douglas no Peek?
 
-Sim, com o número de seguimento da transportadora: cola-o no [Peek](/). Se o número tiver a mesma forma que os de outras transportadoras, o Peek pergunta às prováveis e mostra a que conhece o número. Se o conhecerem várias, carrega em «Escolher»; se mostrar a errada, carrega em «Alterar» e escolhe a transportadora certa. O Peek segue mais de 5500 transportadoras, por isso cola o número mesmo que não saibas de quem é.
+Sim, com o número de seguimento da transportadora: cola-o no [Peek](/). Se o número tiver a mesma forma que os de outras transportadoras, o Peek pergunta às prováveis e mostra a que conhece o número. Se o conhecerem várias, escolhe a tua; se mostrar a errada, carrega em «Alterar» e escolhe a transportadora certa. O Peek segue mais de 5500 transportadoras, por isso cola o número mesmo que não saibas de quem é.
 
 Se a devolução tiver número de seguimento, cola-o da mesma maneira. Se a encomenda vier em vários pacotes, adiciona cada número.
 

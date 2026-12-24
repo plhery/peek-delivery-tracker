@@ -4,7 +4,7 @@ description: Qui livre les commandes Galaxus et Digitec en Suisse, en France et 
 slug: suivi-commande-galaxus
 picture: De hautes étagères d'entrepôt chargées de cartons de toutes tailles, une camionnette de livraison et Pip sur l'étagère du haut.
 published: 2026-10-17
-updated: 2026-10-28
+updated: 2026-12-25
 ---
 
 Le statut de ta commande Galaxus ou Digitec est dans ton compte client : l'aperçu de commande affiche la date de livraison prévue. En Suisse, La Poste ou Planzer livrent les colis. En France et en Belgique, DHL les expédie depuis l'Allemagne et les remet à La Poste / Colissimo ou à bpost. Chaque boutique Galaxus ne livre que son propre pays.
@@ -123,7 +123,7 @@ Oui, avec le numéro du transporteur. Colle-le dans [Peek](/). Peek reconnaît c
 - Planzer : 13 chiffres commençant par `99990`, ou 20 chiffres commençant par `91346097`
 - DHL : la plupart des numéros `JJD` suivis de 18 chiffres
 
-Pour une forme que plusieurs transporteurs partagent, Peek interroge les transporteurs possibles et affiche celui qui connaît le numéro. S'ils sont plusieurs, touche « Choisir » ; s'il affiche le mauvais, touche « Changer » et choisis le bon.
+Pour une forme que plusieurs transporteurs partagent, Peek interroge les transporteurs possibles et affiche celui qui connaît le numéro. S'ils sont plusieurs, choisis le tien ; s'il affiche le mauvais, touche « Changer » et choisis le bon.
 
 Quand DHL passe ton colis à La Poste / Colissimo ou à bpost, Peek garde l'historique depuis le début et suit le relais si DHL le nomme. Si un commerçant, un fournisseur ou une entreprise de transport passe par un autre service, colle son numéro quand même : Peek suit plus de 5 500 transporteurs. Un article de commerçant n'a son propre numéro que s'il est envoyé avec suivi.
 

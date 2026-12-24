@@ -4,7 +4,7 @@ description: Douglas-Bestellung verfolgen (DE/AT/CH): DHL-Sendungsnummer, versan
 slug: douglas-sendungsverfolgung
 picture: Ein hoher Parfumflakon und ein Lippenstift neben einer kleinen Geschenkbox und einem Lieferwagen, und Pip steht auf der Geschenkbox.
 published: 2026-10-26
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 Deine Bestellung von **douglas.de** verfolgst du über den Link oder die Sendungsnummer in der Versandbestätigung per E-Mail (auch direkt in [Peek](/)). In Deutschland liefert DHL standardmäßig in 1–3 Werktagen und ab 34,95 € versandkostenfrei; in Österreich liefern laut AGB DPD, die Österreichische Post oder Atalogic in 2–4 Werktagen. Bei fehlender, beschädigter oder ausgelaufener Ware erreichst du den Douglas-Kundenservice in Deutschland unter 0800 690 690 5 oder service@douglas.de.
@@ -129,7 +129,7 @@ Ja, mit der Sendungsnummer des Paketdienstes: Füg sie in [Peek](/) ein. Peek er
 | DHL | Die meisten 20-stelligen Nummern ab `00340434`, wie `00340434610000000001` |
 | Österreichische Post | 2 Buchstaben, 9 Ziffern und `AT`, wie `RR000000005AT` |
 
-Die 12-stelligen DHL-Nummern, die 14-stelligen DPD-Nummern und die 22-stelligen Nummern der Österreichischen Post teilen sich ihre Form mit anderen Diensten. Dann fragt Peek die infrage kommenden Dienste und zeigt den, der die Nummer kennt. Kennen sie mehrere, tippst du auf „Wählen“; zeigt Peek den falschen, tippst du auf „Ändern“ und wählst den richtigen Dienst. Für Atalogic, eine Lieferung in die Schweiz oder den Paketdienst eines Partners füg die Nummer trotzdem ein: Peek verfolgt mehr als 5.500 Paketdienste. Kommt die Bestellung in mehreren Paketen, füg jede Nummer hinzu.
+Die 12-stelligen DHL-Nummern, die 14-stelligen DPD-Nummern und die 22-stelligen Nummern der Österreichischen Post teilen sich ihre Form mit anderen Diensten. Dann fragt Peek die infrage kommenden Dienste und zeigt den, der die Nummer kennt. Kennen sie mehrere, wählst du deinen; zeigt Peek den falschen, tippst du auf „Ändern“ und wählst den richtigen Dienst. Für Atalogic, eine Lieferung in die Schweiz oder den Paketdienst eines Partners füg die Nummer trotzdem ein: Peek verfolgt mehr als 5.500 Paketdienste. Kommt die Bestellung in mehreren Paketen, füg jede Nummer hinzu.
 
 Wechselt ein Paket unterwegs den Paketdienst und nennt der erste den nächsten, behält Peek den Verlauf von Anfang an und folgt dem neuen Dienst. Peek zeigt, was der Paketdienst veröffentlicht. Reklamationen, Erstattungen und Rückgaben laufen über Douglas.
 

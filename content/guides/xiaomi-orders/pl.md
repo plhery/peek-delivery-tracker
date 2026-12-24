@@ -4,7 +4,7 @@ description: Śledzenie zamówienia Xiaomi (mi.com/pl i Mi Store): InPost i Pacz
 slug: sledzenie-zamowienia-xiaomi
 picture: Hulajnoga elektryczna, małe pudełko po telefonie i furgonetka kurierska, a Pip stoi na podeście hulajnogi.
 published: 2026-10-26
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 Zamówienie z mi.com/pl lub aplikacji Mi Store śledzisz w Centrum Zamówień na koncie Mi albo na stronie przewoźnika z numerem przesyłki — strona Xiaomi o wysyłce w Polsce odsyła do śledzenia i protokołu szkody InPost. Zamówienia złożone przed 15:00 wychodzą w ciągu 4 dni roboczych, a dostawa zamówień powyżej 159 zł jest darmowa, z wyjątkiem niektórych towarów. Przy odbiorze sprawdź paczkę: jeśli jest uszkodzona, zaznacz to w pokwitowaniu, nie potwierdzaj odbioru i oddaj ją kurierowi.
@@ -116,7 +116,7 @@ Zwrot jedzie z własnym numerem przesyłki. Więcej: [śledzenie zwrotów](guide
 
 ## Czy mogę śledzić zamówienie z Xiaomi w Peek?
 
-Tak: wklej do [Peek](/) numer przesyłki od przewoźnika. Numery InPost mają zwykle 24 cyfry, a taki kształt mają też numery kilku innych przewoźników. Peek pyta prawdopodobnych przewoźników i pokazuje tego, który zna numer. Jeśli zna go kilku, naciśnij „Wybierz”; jeśli pokaże złego, naciśnij „Zmień” i wybierz właściwego.
+Tak: wklej do [Peek](/) numer przesyłki od przewoźnika. Numery InPost mają zwykle 24 cyfry, a taki kształt mają też numery kilku innych przewoźników. Peek pyta prawdopodobnych przewoźników i pokazuje tego, który zna numer. Jeśli zna go kilku, wybierz swojego; jeśli pokaże złego, naciśnij „Zmień” i wybierz właściwego.
 
 Numer przesyłki zwrotnej wklej tak samo. Jeśli zwrot jedzie z DHL, a Peek pokaże innego przewoźnika, naciśnij „Zmień” i wybierz z listy właściwą usługę DHL. Dla przewoźnika, którego ten poradnik nie wymienia, i tak wklej numer: Peek śledzi ponad 5500 przewoźników. Jeśli zamówienie przyszło w kilku paczkach, dodaj każdy numer.
 

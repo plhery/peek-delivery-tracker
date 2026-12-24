@@ -4,7 +4,7 @@ description: Peek AI to własna prognoza Peeka, kiedy przyjdzie twoja przesyłka
 slug: kiedy-przyjdzie-paczka
 picture: Pip, paczka z buzią, zagląda w telefon, na którym karta przesyłki pokazuje małą gwiazdkę i „Peek AI do 16:00” pod datą przewoźnika.
 published: 2026-11-24
-updated: 2026-12-16
+updated: 2026-12-25
 ---
 
 Gdy [Peek](/) ma mocną wskazówkę, kiedy przyjdzie twoja przesyłka, Peek AI podaje to obok daty przewoźnika albo zamiast niej, jeśli przewoźnik żadnej nie podaje: „pewnie do 16:00”, „pewnie dziś lub jutro”, „może wcześniej” albo „dziś raczej nie”. „✦ ?” po dacie przewoźnika znaczy, że Peek AI w nią wątpi: „może później”. To własna prognoza Peeka, nigdy obietnica przewoźnika, a większość przesyłek nie pokazuje żadnej.
@@ -30,7 +30,7 @@ Peek AI podaje prognozę tylko wtedy, gdy ma jedną z pięciu wskazówek, a każ
 | Przewoźnik podaje dzisiejszą datę; po południu przesyłka wciąż nie jest w doręczeniu | „dziś raczej nie” | „Przewoźnik DPD podaje dzisiejszą datę, ale przesyłka nie jest jeszcze w doręczeniu.” |
 | Data przewoźnika przypadała wczoraj; skan w ciągu ostatnich 24 godzin | „pewnie dziś lub jutro” | „Przewoźnik DPD podawał wczorajszą datę, ale przesyłka znów jest w drodze.” |
 | Data przewoźnika za kilka dni; podobne przesyłki zwykle docierają przed nią | „może wcześniej” | „Przewoźnik DPD podaje pt 27 lis. Przesyłka jest przed czasem.” |
-| Przewoźnik nie podaje daty | „pewnie do czw 26 lis”, „pewnie w tym tygodniu” i inne | „Przewoźnik UPS nie podaje daty. Dotarła do urzędu celnego wczoraj.” |
+| Przewoźnik nie podaje daty | „pewnie do czw 26 lis”, „pewnie do końca przyszłego tygodnia, najpewniej czw 3 gru” i inne | „Przewoźnik UPS nie podaje daty. Dotarła do urzędu celnego wczoraj.” |
 
 DPD i UPS zastępują tu twojego przewoźnika. Na karcie „dziś raczej nie” skraca się do „nie dziś” albo do „raczej nie” obok daty przewoźnika, która przypada na dziś. Godziny są w twoim formacie, 12- albo 24-godzinnym.
 
@@ -43,7 +43,7 @@ Zwykle dlatego, że Peek nie ma mocnej wskazówki. Peek AI milczy też:
 - gdy przesyłka jest doręczona, zarchiwizowana, czeka w punkcie odbioru albo wraca do nadawcy, a także po próbie doręczenia (zobacz [awizo po nieudanym doręczeniu](guide:missed-delivery));
 - przed pierwszym prawdziwym skanem: sama etykieta nie wystarczy do prognozy, tylko do wątpliwości co do daty przewoźnika („może później”);
 - gdy przewoźnik ma doręczenie wśród zaplanowanych etapów albo podaje na dziś godzinę lub przedział, które jeszcze nie minęły;
-- zanim przesyłka trafi do doręczenia, jeśli Peek nie sprawdzał jej ostatnio (w ciągu 36 godzin, poza „dziś raczej nie”);
+- jeśli Peek nie sprawdzał jej ostatnio (w ciągu 36 godzin albo, gdy jest już w doręczeniu lub ma dotrzeć dziś, kilku godzin);
 - gdy data przewoźnika minęła ponad dzień temu (zobacz, [kiedy się martwić](guide:tracking-not-updating));
 - przy „może wcześniej” i prognozach bez daty przewoźnika: 45 dni po pierwszym skanie albo 30 dni po najnowszym.
 
@@ -56,17 +56,17 @@ Nie zawsze, i Peek AI mówi o tym w trzech przypadkach: „może wcześniej”, 
 - przewoźnik ma etykietę, ale nie zeskanował jeszcze samej przesyłki: „Przewoźnik DPD na razie tylko zarejestrował przesyłkę. Na tym etapie przesyłki docierały później, niż podał przewoźnik, 6 razy na 10.”;
 - data to najbliższy dzień doręczeń przewoźnika, a przesyłka wygląda na opóźnioną: „Przewoźnik DPD podaje pt 27 lis. Przesyłki z podobnymi aktualizacjami docierały później, niż podał przewoźnik, 5 razy na 10.”
 
-„Może wcześniej” może podać pierwszy prawdopodobny dzień („może wcześniej, już od jutra”, „może wcześniej, od czw 26 lis”) i nigdy się nie pojawia, gdy przewoźnik podaje przedział dni.
+„Może wcześniej” może podać najbardziej prawdopodobny dzień („może wcześniej, najpewniej jutro”) albo pierwszy prawdopodobny („może wcześniej, od czw 26 lis”) i nigdy się nie pojawia, gdy przewoźnik podaje przedział dni.
 
 ## Przesyłka wydana do doręczenia, a wciąż jej nie ma: czy dotrze dziś?
 
-Peek AI może ci to powiedzieć. „Pewnie do 16:00” znaczy, że większość przesyłek tego przewoźnika śledzonych przez Peek, które wcześnie wydano do doręczenia, zwykle przed 10:00, docierała do tej godziny tego samego dnia; pojawia się tylko wtedy, gdy przewoźnik nie podaje godziny, a przesyłka wyjechała przed tą wczesną godziną, bo kurs, który rusza później, później się kończy. „Dlaczego” w oknie może podać, o ile przesyłek chodzi, na przykład: „Spośród 85 przesyłek przewoźnika DPD śledzonych przez Peek, które wydano do doręczenia przed 10:00, większość dotarła do 16:00 tego dnia.” Pod koniec dnia „dziś raczej nie” znaczy, że tak późno dociera niewiele przesyłek: „O tej porze wciąż w doręczeniu. U przewoźnika DPD niewiele przesyłek dociera tak późno.” U niektórych przewoźników Peek AI nic nie mówi, dopóki przesyłka jest w doręczeniu, bo Peek nie ufa ich skanom „W doręczeniu”.
+Peek AI może ci to powiedzieć. „Pewnie do 16:00” znaczy, że większość przesyłek tego przewoźnika śledzonych przez Peek, które o tej porze dnia wciąż były w doręczeniu, docierała do 16:00; pojawia się tylko wtedy, gdy przewoźnik nie podaje godziny, a ta z prognozy może się w ciągu dnia przesuwać na późniejszą. „Dlaczego” w oknie mówi na przykład: „Większość przesyłek przewoźnika DPD śledzonych przez Peek dotarła do 16:00 w dniu wydania do doręczenia. Ta jest w doręczeniu od 09:12.” Pod koniec dnia „dziś raczej nie” znaczy, że tak późno dociera niewiele przesyłek: „O tej porze wciąż w doręczeniu. U przewoźnika DPD niewiele przesyłek dociera tak późno.” U niektórych przewoźników Peek AI nic nie mówi, dopóki przesyłka jest w doręczeniu, bo Peek nie ufa ich skanom „W doręczeniu”.
 
 Zwykłe godziny każdego przewoźnika i to, dlaczego kurier może jeszcze jeździć o 20:00, opisuje poradnik [o której dostarczają paczki](guide:delivery-times); co oznacza status, wyjaśniają [statusy przesyłek](guide:tracking-statuses).
 
 ## Przewoźnik nie podaje daty dostawy: ile to potrwa?
 
-Peek AI może podać dzień albo przedział, zależnie od tego, czego jego model jest wystarczająco pewny: „pewnie do czw 26 lis”, „pewnie dziś lub jutro” (tylko gdy przewoźnik doręcza jutro), „pewnie w tym tygodniu” (do niedzieli) albo „pewnie do końca przyszłego tygodnia” (do kolejnej niedzieli). Pomija dni, w które przewoźnicy nie pracują: święta państwowe 19 krajów, do których najczęściej jadą przesyłki śledzone w Peeku, i dni wolne samego przewoźnika, na przykład święta, w które nie pracuje Royal Mail. Święta regionalne nadal liczą się jako dni doręczeń.
+Peek AI może podać dzień albo przedział, zależnie od tego, czego jego model jest wystarczająco pewny: „pewnie do czw 26 lis”, „pewnie dziś lub jutro” (tylko gdy przewoźnik doręcza w oba te dni) albo „pewnie do końca przyszłego tygodnia” (do niedzieli włącznie). Pomija dni, w które przewoźnicy nie pracują: święta państwowe 19 krajów, do których najczęściej jadą przesyłki śledzone w Peeku, i dni wolne samego przewoźnika, na przykład święta, w które nie pracuje Royal Mail. Święta regionalne nadal liczą się jako dni doręczeń.
 
 Ile zwykle idą przesyłki z Chin, piszemy w poradniku [śledzenie paczki z Chin](guide:tracking-from-china).
 
@@ -74,11 +74,11 @@ Ile zwykle idą przesyłki z Chin, piszemy w poradniku [śledzenie paczki z Chin
 
 Peek AI to wytrenowany model i tabele reguł na własnym serwerze Peeka, a pokazuje tylko te rodzaje prognoz, które trafiały co najmniej 7 razy na 10.
 
-Model, klasyfikator gradient boosting złożony z drzew decyzyjnych, podaje, z jaką szansą przesyłka dotrze najpóźniej w każdy z najbliższych dni doręczeń przewoźnika. Bierze pod uwagę skany i miejsca, w których je zrobiono, przewoźnika, usługę, wagę, strefę czasową i zadeklarowany kraj docelowy, a także to, czy przesyłkę sprawdzano bez konta. Tabele reguł zawierają zwykłą godzinę doręczeń każdego przewoźnika i to, jak często sprawdzał się każdy rodzaj prognozy. „Pewnie dziś lub jutro” po niedotrzymanej dacie przewoźnika czeka też na własny dowód Peeka: pojawia się dopiero, gdy Peek prześledził 30 takich przesyłek w ostatnim roku, a z 30 najnowszych sprawdziło się co najmniej 7 na 10, i znów milknie, jeśli ten wynik spadnie.
+Model, klasyfikator gradient boosting złożony z drzew decyzyjnych, podaje, z jaką szansą przesyłka dotrze najpóźniej w każdy z najbliższych dni doręczeń przewoźnika. Bierze pod uwagę skany i miejsca, w których je zrobiono, przewoźnika, jego datę i najbliższe dni doręczeń, usługę, wagę, strefę czasową i kraj docelowy (zadeklarowany albo ten, z którego sprawdzano przesyłkę), a także to, czy sprawdzano ją bez konta. Tabele reguł zawierają zwykłą godzinę doręczeń każdego przewoźnika i to, jak często sprawdzał się każdy rodzaj prognozy. „Pewnie dziś lub jutro” po niedotrzymanej dacie przewoźnika czeka też na własny dowód Peeka: pojawia się dopiero, gdy Peek prześledził 30 takich przesyłek w ostatnim roku, a z 30 najnowszych sprawdziło się co najmniej 7 na 10, i znów milknie, jeśli ten wynik spadnie.
 
-Serwer wylicza prognozę za każdym razem, gdy wysyła dane przesyłki do twojego telefonu lub przeglądarki, i nie korzysta przy tym z żadnej zewnętrznej usługi; one tylko ją pokazują. Model ma wyłącznie serwer Peeka: ani model, ani kod, który go trenuje, nie są częścią [otwartego kodu Peeka](guide:developers). To nie jest chatbot.
+Serwer wylicza prognozę za każdym razem, gdy wysyła dane przesyłki do twojego telefonu lub przeglądarki, i nie korzysta przy tym z żadnej zewnętrznej usługi; one tylko ją pokazują. Model, z którego korzysta peektracker.com, zostaje na serwerze Peeka, a kod, który go trenuje, jest prywatny; [otwarty kod Peeka](guide:developers) zawiera publiczny model, odświeżany rzadziej. To nie jest chatbot.
 
-„Pewność” mówi „Przy podobnych przesyłkach trafia 7 razy na 10.”, a przy „dziś raczej nie” – „O tej porze trafia 7 razy na 10.” Liczba to 7, 8 albo 9: Peek AI nie pokazuje niczego poniżej 7 na 10, nigdy nie podaje więcej niż 9 i zaokrągla w dół. Wyjątkiem jest „może później”, pokazywane już od 5 na 10: jego „Pewność” mówi, jak często data przewoźnika się nie sprawdzała, na przykład „Podobne przesyłki docierały później, niż podał przewoźnik, 6 razy na 10.”
+„Pewność” mówi „Przy podobnych przesyłkach trafia 7 razy na 10.”, a przy „dziś raczej nie” – „O tej porze trafia 7 razy na 10.” Liczba to 7, 8 albo 9: Peek AI nie pokazuje niczego poniżej 7 na 10, nigdy nie podaje więcej niż 9 i zaokrągla w dół. Osobną liczbę ma dzień podany po „najpewniej”, na przykład „Najbardziej prawdopodobny dzień sprawdza się 5 razy na 10.” Wyjątkiem jest „może później”, pokazywane już od 5 na 10: jego „Pewność” mówi, jak często data przewoźnika się nie sprawdzała, na przykład „Podobne przesyłki docierały później, niż podał przewoźnik, 6 razy na 10.”
 
 ## Jak wyłączyć Peek AI?
 
@@ -86,14 +86,14 @@ Wyłącz „Peek AI” w sekcji „Preferencje” ekranu „Ustawienia” Peeka 
 
 :::steps
 - Otwórz „Ustawienia” | Na stronie: przycisk konta (twój inicjał), a bez konta przycisk z kołem zębatym „Ustawienia”. W aplikacjach: przycisk Konto u góry ekranu Dostawy; na Macu okno ustawień Peeka, karta „Ogólne”.
-- Znajdź Peek AI | „Peek AI” to ostatni wiersz w sekcji „Preferencje”, z opisem „Gdy Peek ma mocną wskazówkę, podaje, kiedy jego zdaniem przyjdzie przesyłka.”
+- Znajdź Peek AI | „Peek AI” jest w sekcji „Preferencje”, z opisem „Gdy Peek ma mocną wskazówkę, podaje, kiedy jego zdaniem przyjdzie przesyłka.”
 - Wyłącz przełącznik | Peek AI znika z kart, z karty „Najbliższa dostawa”, ze stron przesyłek i z widżetów na tym urządzeniu.
 :::
 
 Z kontem twój wybór przenosi się na pozostałe urządzenia, a podłączeni asystenci przestają dostawać prognozę. Bez konta zostaje w tej przeglądarce albo na tym urządzeniu; poradnik [Peek bez konta](guide:account-or-guest) porównuje obie możliwości.
 
 :::sources
-- [Peek: Peek AI na serwerze](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/peekAi.ts) – pięć wskazówek, 7 na 10, wątpliwość co do daty przewoźnika od 5 na 10, 36 godzin, kiedy milczy, start kursu, 30 ostatnich przypadków, święta
+- [Peek: Peek AI na serwerze](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/peekAi.ts) – pięć wskazówek, 7 na 10, wątpliwość co do daty przewoźnika od 5 na 10, 36 godzin, kiedy milczy, 30 ostatnich przypadków, święta
 - [Peek: słowa Peek AI](https://github.com/plhery/peek-delivery-tracker/blob/main/src/lib/peekAi.ts) – słowa na kartach i stronach, kiedy kończy się każda prognoza, Pewność
 - [Peek: karta i okno Peek AI](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/PeekAi.tsx) – karta, okno pod (i), Pokazuj Peek AI
 - [Peek: model](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/peekAiModel.ts) – drzewa decyzyjne, co bierze pod uwagę, 45 i 30 dni

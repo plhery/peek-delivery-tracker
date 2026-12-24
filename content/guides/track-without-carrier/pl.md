@@ -4,7 +4,7 @@ description: Jak śledzić paczkę, nie znając przewoźnika: wklej numer, link 
 slug: sledzenie-przesylki-bez-znajomosci-przewoznika
 picture: Pip, paczka z buzią, czyta długi e-mail o wysyłce wklejony w pole wyszukiwania, a za wielkim znakiem zapytania czekają trzy furgonetki kurierskie.
 published: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-25
 ---
 
 Nie musisz znać nazwy kuriera ani poczty, żeby śledzić paczkę: wklej numer przesyłki, link śledzenia od przewoźnika albo cały e-mail lub SMS o wysyłce na stronie [Peeka](/). Peek sam wyłowi numer z tekstu, rozpozna przewoźnika po kształcie numeru albo sprawdzi najbardziej prawdopodobnych spośród ponad 5500 przewoźników i otworzy stronę przesyłki — bez zakładania konta.
@@ -16,7 +16,7 @@ Nie musisz znać nazwy kuriera ani poczty, żeby śledzić paczkę: wklej numer 
 - Wybierz „Śledź” | Przesyłka otworzy się na własnej stronie, a strona główna pokaże ją na liście na tym urządzeniu.
 :::
 
-Aplikacje czytają wklejony tekst tak samo: przycisk + otwiera „Dodaj przesyłkę” z przyciskiem „Wklej”, a tekst albo link możesz udostępnić przez „Dodaj do Peeka” (zobacz [Peek na iPhone’a, iPada i Maca](guide:iphone-app) i [Peek na Androida](guide:android-app)). Po zalogowaniu na stronie przycisk „Dodaj przesyłkę” nad listą twoich dostaw otwiera panel, który też czyta wklejony tekst albo link, ale bez listy kilku numerów, podpowiedzi przy literówce i uwag o numerach zamówień ze sklepów.
+Aplikacje czytają wklejony tekst tak samo: przycisk + otwiera „Dodaj przesyłkę” z przyciskiem „Wklej”, a tekst albo link możesz udostępnić przez „Dodaj do Peeka” (zobacz [Peek na iPhone’a, iPada i Maca](guide:iphone-app) i [Peek na Androida](guide:android-app)). Po zalogowaniu na stronie przycisk „Dodaj przesyłkę” nad listą twoich dostaw otwiera panel, który też czyta wklejony tekst albo link, ale bez podpowiedzi przy literówce i uwag o numerach zamówień ze sklepów.
 
 ## Jak Peek rozpoznaje przewoźnika po samym numerze przesyłki?
 
@@ -32,16 +32,16 @@ Tak. Wklej cały e-mail lub SMS albo tylko link od przewoźnika, a Peek powie, j
 
 - Link przewoźnika liczy się dzięki numerowi przesyłki, który zawiera; numer w innym miejscu linku, na przykład w adresie strony pomocy sklepu, już nie.
 - Numer, którego kształt wskazuje przewoźnika, zawsze zostanie wyłowiony. Każdy wiersz jest czytany osobno.
-- Mniej charakterystyczny numer zostanie odczytany, gdy jest jedynym numerem w wiadomości, jedynym w wierszu o śledzeniu albo takim, który e-mail nazywa numerem przesyłki po angielsku, niemiecku, francusku, włosku, hiszpańsku, portugalsku, polsku, rosyjsku lub chińsku.
-- Żadna część numeru zamówienia nie zostanie wzięta za numer przesyłki, a dwa nieopisane numery, których nic nie odróżnia, nie zostaną odczytane.
+- Mniej charakterystyczny numer zostanie odczytany, gdy jest jedynym numerem w wiadomości, jedynym w wierszu o śledzeniu albo takim, który e-mail nazywa numerem przesyłki po angielsku, niemiecku, francusku, włosku, hiszpańsku, portugalsku, polsku, rosyjsku, ukraińsku lub chińsku.
+- Żadna część numeru zamówienia nie zostanie wzięta za numer przesyłki, a dwa nieopisane numery w wiadomości, których nic nie odróżnia, nie zostaną odczytane.
 
 W przeciwnym razie Peek mówi „Nie znaleziono numeru śledzenia. Wklej numer lub link śledzenia.” Gdzie szukać, podpowiada poradnik [gdzie znaleźć numer przesyłki](guide:find-tracking-number).
 
 ## Co, jeśli w e-mailu jest kilka numerów przesyłek?
 
-Peek wypisze je na liście, a ty śledzisz je po jednym. Numery, których przewoźnik jest pewny, pojawiają się pod nagłówkiem, na przykład „3 numery śledzenia w tym tekście”, każdy raz, ze swoim przewoźnikiem, w kolejności z wiadomości; numer, którego cyfra kontrolna się nie zgadza, zostaje pominięty. Pierwszy jest zaznaczony: wybierz inny, jeśli chcesz, a potem „Śledź ten”, który w aplikacjach zastępuje „Dodaj przesyłkę”.
+Peek wypisze je na liście. Numery, których przewoźnik jest pewny, pojawiają się pod nagłówkiem, na przykład „3 numery śledzenia w tym tekście”, każdy raz, ze swoim przewoźnikiem, w kolejności z wiadomości; numer, którego cyfra kontrolna się nie zgadza, zostaje pominięty. Na stronie głównej śledzisz je po jednym: pierwszy jest zaznaczony, więc jeśli chcesz, wybierz inny, a potem „Śledź ten”. W aplikacjach i w panelu na stronie po zalogowaniu od razu zaznaczonych jest do 10 numerów: odznacz te, których nie chcesz, a potem wybierz na przykład „Dodaj 3 przesyłki”.
 
-Bez konta lista kończy się pytaniem „Śledzisz wszystkie?” i przyciskiem „Zaloguj się, a Peek zachowa je razem”. Z kontem możesz zamiast tego przekazać dalej e-mail o wysyłce, a Peek doda każdą przesyłkę, która w nim jest: zobacz [dodawanie przesyłek e-mailem](guide:add-parcels-by-email). Panel na stronie po zalogowaniu nie pokazuje listy, więc wklej tam sam numer, o który ci chodzi.
+Bez konta lista kończy się pytaniem „Śledzisz wszystkie?” i przyciskiem „Zaloguj się, a Peek zachowa je razem”. Z kontem możesz zamiast tego przekazać dalej e-mail o wysyłce, a Peek doda każdą przesyłkę, która w nim jest: zobacz [dodawanie przesyłek e-mailem](guide:add-parcels-by-email).
 
 ## Co zrobić, gdy numer przesyłki pasuje do kilku przewoźników?
 

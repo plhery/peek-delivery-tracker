@@ -4,7 +4,7 @@ description: How to track an Etsy order or parcel, with or without an account: f
 slug: etsy-order-tracking
 picture: A parcel tied with string and stamped, a post van, and Pip hurrying along.
 published: 2026-10-17
-updated: 2026-12-13
+updated: 2026-12-25
 ---
 
 To track an Etsy order or package, sign in and open **Purchases and reviews** (or **You** → **Purchases** in the Etsy app), or, if you checked out as a guest, open the **Track your package** link at the top of your Etsy shipping notification email once the seller has added a tracking number. Etsy doesn't ship orders itself: each shop makes or packs its own parcel, chooses the carrier, and adds a tracking number when the shipping method includes one. Next to each order you'll see its status, its estimated delivery date and, if the seller added one, the tracking number (with a **Track Package** button for carriers Etsy supports directly). If an Etsy delivery is late or missing, message the seller via **Help with order** first, then open a case with Etsy.
@@ -144,7 +144,7 @@ Etsy suggests these checks first: ask the people you live or work with, wait a d
 
 ## How do I track an Etsy package outside Etsy?
 
-With the carrier's number. Paste it into [Peek](/): it recognises international postal numbers (`US`, `GB`, `CA`, `IE`, `AU`), USPS 22-digit numbers and UPS `1Z` numbers straight away. For shapes shared across carriers or matched with lower confidence — such as 16-digit Canada Post or Evri numbers, Evri `H`/`T` codes, FedEx 12- or 15-digit numbers and 10-character Chit Chats codes — Peek checks the likely carriers and asks if more than one matches, or you can press "Change" and pick the carrier the seller used. For a postal item sent abroad, when the sending post reports the destination country but names no partner, Peek can propose one lookup at your country's post (USPS, Royal Mail, Canada Post, An Post or Australia Post) with the same number. It keeps the sending post's history, and follows your post once its tracking shows fresh progress. Etsy's own steps stay on Etsy: Peek can't see a `Not Shipped` order or open a case for you.
+With the carrier's number. Paste it into [Peek](/): it recognises international postal numbers (`US`, `GB`, `CA`, `IE`, `AU`), USPS 22-digit numbers and UPS `1Z` numbers straight away. For shapes shared across carriers or matched with lower confidence — such as 16-digit Canada Post numbers, Evri `H`/`T` codes, FedEx 12- or 15-digit numbers and 10-character Chit Chats codes — Peek checks the likely carriers and asks if more than one matches, or you can press "Change" and pick the carrier the seller used. For a postal item sent abroad, when the sending post reports the destination country but names no partner, Peek can propose one lookup at your country's post (USPS, Royal Mail, Canada Post, An Post or Australia Post) with the same number. It keeps the sending post's history, and follows your post once its tracking shows fresh progress. Etsy's own steps stay on Etsy: Peek can't see a `Not Shipped` order or open a case for you.
 
 :::sources
 - [Etsy: What's the Status of My Order?](https://help.etsy.com/hc/en-us/articles/115015521948-What-s-the-Status-of-My-Order) – statuses, Track Package on the order and in emails, View Receipt, guest checkout, quiet abroad, no tracking, delivered checks

@@ -4,7 +4,7 @@ description: Track a parcel on Peek with no account and no password. See what st
 slug: track-parcels-without-account
 picture: Pip, the parcel with a face, waving from a phone screen, with a laptop and a tablet beside it and an open door between them.
 published: 2026-11-19
-updated: 2026-12-11
+updated: 2026-12-25
 ---
 
 You don't need an account to track a parcel on [Peek](/): look it up, follow it, turn on its notifications and share it, with no email address and no password. Sign in when you want your parcels kept together on the website, iPhone, iPad, Mac and Android, or the extras an account adds, such as delivery emails and adding parcels by email.
@@ -18,9 +18,9 @@ Here is everything that changes when you sign in:
 | How many parcels | 100 in a browser's list | 100 active and 500 in all |
 | New parcels a day | On the website, a few lookups a day for each network, then "No lookups left for today" | A daily allowance for adding parcels |
 | [Notifications](guide:parcel-notifications) | On the website, "Notify me" on a parcel's page, then every parcel in that browser if you like. In the apps, Settings › "Notifications" sets which updates every parcel on the device gets, and a parcel's bell turns its own off | Settings › "Notifications" covers every parcel, and can email you when one arrives |
-| [Add parcels by email](guide:add-parcels-by-email), [AI assistants](guide:ai-assistants) | Not offered | Settings › "Add parcels by email"; "Assistants", on the website only |
+| [Add parcels by email](guide:add-parcels-by-email), [AI assistants](guide:ai-assistants) | Not offered | Settings › "Add parcels by email" and "Assistants" |
 | [Passport and Friends](guide:delivery-passport) | Website: no tabs, but a delivered parcel from abroad offers "Start a passport". Apps: both tabs; Passport counts the parcels on that device, Friends asks you to sign in | Both tabs, on the website and in every app |
-| Settings | Website: the gear button "Settings" holds "Preferences", with "Language" on a parcel's page; on the front page, the language is in the menu at its foot. Apps: "Deliveries" (with "Notifications"), "Preferences" and "On this device" | "Deliveries", "Preferences" (with "Language") and "Account & data". On the website, only "Dot on updated parcels" and "Peek AI" follow you to your other devices |
+| Settings | Website: the gear button "Settings" holds "Preferences", with "Language" on a parcel's page; on the front page, the language is in the menu at its foot. Apps: "Deliveries" (with "Notifications"), "Preferences" and "On this device" | "Deliveries", "Preferences" (with "Language") and "Account & data". On the website, only "Dot on updated parcels", "Peek AI" and "Delivery postcode" follow you to your other devices |
 | Your data | "Forget it now" on a parcel's page or "Forget all"; the apps also have "Download my data" | "Download my data", "Sign out", "Delete account" |
 
 Signing in takes a minute, with a code Peek emails you:
@@ -33,7 +33,7 @@ Signing in takes a minute, with a code Peek emails you:
 
 ## Do I need an account to track a parcel?
 
-No. Without one, Peek stores no account and no email address: only the tracking number, the carrier, any postcode, tracking link or phone digits the carrier needs, the tracking history and a link to the parcel.
+No. Without one, Peek stores no account and no email address: only the tracking number, the carrier, any postcode, house number, tracking link or phone digits the carrier needs, the delivery postcode if you saved one in "Settings", the tracking history and a link to the parcel.
 
 A name you give the parcel stays on your device and never reaches Peek, unless you share the parcel as a gift (see [sharing a parcel](guide:share-parcel)). So does a private note you write on it, with its photos and PDFs, until you keep the parcel in an account. Only the device that looked the parcel up sees its full number, can forget it and can keep it in an account later. On the website, your parcels are listed under "On this device", whose download button saves the list as a file.
 
@@ -70,7 +70,7 @@ The apps move their parcels into the account by themselves when you sign in; any
 
 Peek has no passwords: it emails you a six-digit code, which lasts 30 minutes. Not arrived? [Peek's help](https://peektracker.com/support.html) says to check your spam and the address, wait a minute and choose "Email me a code" again.
 
-The website also offers "Continue with Google", which opens the same account as the email code for a Google address, and "Continue with Apple". The Android app never offers Apple.
+The website and the apps also offer "Continue with Google", which opens the same account as the email code for a Google address, and "Continue with Apple".
 
 ## How do I delete my Peek account or my data?
 
@@ -91,7 +91,7 @@ Deleting also removes your shared links, notification sign-ups, delivery emails,
 Everyone has "Preferences", with or without an account, on the website and in the apps; the table above shows where.
 
 - **"Appearance"**: "System" (follows your device), "Light" or "Dark".
-- **"Language"**: English, German, French, Italian, Spanish, Portuguese, Brazilian Portuguese, Polish, Russian or Simplified Chinese.
+- **"Language"**: English, German, French, Italian, Spanish, Portuguese, Brazilian Portuguese, Polish, Russian, Ukrainian or Simplified Chinese.
 - **"Time format"**: "24-hour", "12-hour" or Automatic.
 - **"Distance"** and **"Weight"**: kilometres or miles, kilograms or pounds. Left on Automatic, they follow your device; pounds also give parcel sizes in inches.
 - **"Dot on updated parcels"**: "A dot appears on a parcel with a new update since you last opened it."
@@ -114,5 +114,5 @@ To add Peek to an iPhone's Home Screen for notifications, see [parcel delivery n
 - [Peek: Android settings](https://github.com/plhery/peek-delivery-tracker/blob/main/android/app/src/main/kotlin/com/plhery/peekdeliverytracker/ui/settings/SettingsSheet.kt) – the same on Android
 - [Peek: limits](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md) – 100 active and 500 parcels, the daily allowances
 - [Peek: English copy](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/en.json) – every label quoted here
-- [Peek: README](https://github.com/plhery/peek-delivery-tracker/blob/main/README.md) – ten languages, units on Automatic, no ads
+- [Peek: README](https://github.com/plhery/peek-delivery-tracker/blob/main/README.md) – eleven languages, units on Automatic, no ads
 :::

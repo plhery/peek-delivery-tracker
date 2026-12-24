@@ -4,7 +4,7 @@ description: Czy PcComponentes wysyła do Polski, kto dostarcza zamówienie w Hi
 slug: sledzenie-zamowienia-pccomponentes
 picture: Wysoki karton z obudową komputera i karton z monitorem na wózku transportowym, samochód dostawczy i Pip w otwartych drzwiach wejściowych.
 published: 2026-10-17
-updated: 2026-10-17
+updated: 2026-12-25
 ---
 
 PcComponentes to hiszpański sklep internetowy z komputerami, podzespołami i elektroniką. Ma strony dla Hiszpanii, Portugalii, Francji, Włoch, Niemiec i Belgii, ale nie dla Polski. Hiszpańska pomoc wymienia Polskę wśród krajów, w których „recogida disponible solo en nuestras tiendas” (odbiór możliwy tylko w naszych sklepach). W Hiszpanii PcComponentes wysyła zamówienie przez agencję przewozową, która akurat jest dostępna, i podaje jej nazwę i numer przesyłki w e-mailu. Status zamówienia znajdziesz na koncie, w „Pedidos, devoluciones y facturas” (zamówienia, zwroty i faktury).
@@ -123,7 +123,7 @@ Zwrot widzisz w „Historial de devoluciones” (historia zwrotów), gdzie może
 
 ## Czy mogę śledzić paczkę z PcComponentes w Peek?
 
-Tak, jeśli masz numer agencji. Skopiuj go z e-maila o wysyłce albo z wiadomości agencji i wklej w [Peek](/). Numery Correos opisane wyżej Peek rozpoznaje po samym kształcie. Kształt numeru GLS mają też inni przewoźnicy: Peek pyta tych prawdopodobnych i pokazuje tego, który zna numer. Jeśli zna go kilku, stuknij „Wybierz”; jeśli Peek pokaże złego, stuknij „Zmień” i wybierz agencję z e-maila. Jeśli e-mail podaje inną agencję, i tak wklej jej numer: Peek śledzi ponad 5500 przewoźników.
+Tak, jeśli masz numer agencji. Skopiuj go z e-maila o wysyłce albo z wiadomości agencji i wklej w [Peek](/). Numery Correos opisane wyżej Peek rozpoznaje po samym kształcie. Kształt numeru GLS mają też inni przewoźnicy, a GLS wymaga kodu pocztowego odbiorcy: gdy nikt inny nie zna numeru, Peek proponuje GLS Spain i prosi o ten kod (w Hiszpanii, Portugalii i Andorze). Jeśli Peek pokaże złego przewoźnika, stuknij „Zmień” i wybierz agencję z e-maila. Jeśli e-mail podaje inną agencję, i tak wklej jej numer: Peek śledzi ponad 5500 przewoźników.
 
 Produkt zewnętrznego sprzedawcy ma własny numer tylko wtedy, gdy sprzedawca wysyła go ze śledzeniem. Jeśli paczka w drodze zmieni przewoźnika, a pierwszy poda tego, który ją przejmuje, Peek zachowa historię od początku i będzie śledzić nowego przewoźnika. Numer zamówienia PcComponentes nie jest numerem przesyłki: Peek nie może go śledzić. Jeśli odbierasz zamówienie w sklepie przez własnego przewoźnika, śledź numer, który da ci ten przewoźnik.
 

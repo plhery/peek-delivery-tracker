@@ -4,7 +4,7 @@ description: Back Market order tracking: where to find your tracking number, whi
 slug: back-market-order-tracking
 picture: A refurbished phone and a laptop with a green tag beside a delivery van, and Pip standing on the laptop.
 published: 2026-10-27
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 Back Market is a marketplace where professional refurbishers pack and ship each order themselves, usually within 1 business day, with a carrier they choose, such as Royal Mail, DPD or DHL in the UK, USPS, UPS, FedEx or DHL Express in the US, and Australia Post in Australia. Your tracking number arrives within 24 hours in your shipping email and under "Orders" in your account. If a parcel is late, missing or damaged, select "Get help" on the order to contact the seller (and Back Market can step in if needed); every item includes 30-day returns and at least a 12-month seller warranty.
@@ -112,7 +112,7 @@ Yes, with the carrier's tracking number: copy it from "Track my package" and pas
 | USPS | Most 22-digit numbers starting with `94`, like `9400100000000000000006` |
 | DHL Express | `JD01` and 16 digits, like `JD014600000000000000` |
 
-DPD UK's 14-digit numbers, FedEx's 12-digit numbers and DHL Express's 10-digit numbers share their shape with other carriers' numbers. Peek asks the likely carriers and shows the one that knows the number. If several know it, press "Choose"; if it shows the wrong one, press "Change" and pick the right carrier. For a carrier this guide doesn't name, paste its number all the same: Peek follows more than 5,500 carriers. If your order comes from several sellers, add each number.
+DPD UK's 14-digit numbers, FedEx's 12-digit numbers and DHL Express's 10-digit numbers share their shape with other carriers' numbers. Peek asks the likely carriers and shows the one that knows the number. If several know it, choose yours; if it shows the wrong one, press "Change" and pick the right carrier. For a carrier this guide doesn't name, paste its number all the same: Peek follows more than 5,500 carriers. If your order comes from several sellers, add each number.
 
 If a parcel changes carrier on the way and the first carrier names the one taking over, Peek keeps the history from the start and follows the new carrier. Peek shows what the carrier publishes. Claims, refunds, returns and warranty repairs stay with Back Market and the seller.
 

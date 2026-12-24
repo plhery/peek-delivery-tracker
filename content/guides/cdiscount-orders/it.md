@@ -4,7 +4,7 @@ description: Se Cdiscount spedisce in Italia, quale corriere porta il tuo ordine
 slug: tracciare-ordine-cdiscount
 picture: Una fila di locker per pacchi, una pila di scatole di ogni misura e Pip che spunta da uno sportello aperto.
 published: 2026-10-17
-updated: 2026-10-28
+updated: 2026-12-25
 ---
 
 Cdiscount vende online su cdiscount.com, un sito in francese, e consegna nella Francia continentale e in altri nove paesi europei, Italia compresa. Il tracciamento è nel tuo account cliente, in «Mes commandes» (i miei ordini), e l'email di spedizione indica il corriere. I pacchi di Cdiscount viaggiano con Colissimo, Chronopost, DPD, Mondial Relay o Relais Colis, oppure su appuntamento se sono grandi. I venditori del marketplace che spediscono da sé usano il loro corriere, con un codice di tracciamento solo se la spedizione è tracciata.
@@ -147,7 +147,7 @@ Le regole dell'UE ti danno 14 giorni dalla consegna per recedere da un acquisto 
 
 Sì, con il codice del corriere: copialo da «Suivre ma livraison» o dall'email di spedizione e incollalo in [Peek](/). Peek riconosce dalla sola forma i codici Colissimo di una cifra, una lettera e 11 cifre, quelli Chronopost che iniziano con `XR`, `XT`, `XU`, `XW`, `XY` o `PZ`, quelli Relais Colis che iniziano con `CC` e quelli DPD France di `250` e 12 cifre. Con un codice C Chez Vous, Peek chiede a C Chez Vous e lo indica appena C Chez Vous conosce il codice.
 
-Se una forma è usata da più corrieri, come le 14 cifre di DPD e Chronopost, Peek interroga i corrieri probabili e mostra quello che conosce il codice. Se lo conoscono in più di uno, premi «Scegli» e prendi quello dell'email di spedizione; se ne mostra solo uno ed è quello sbagliato, premi «Cambia». Con 8, 10 o 12 cifre Peek potrebbe non indicare Mondial Relay da solo: in quel caso premi «Cambia» e scegli Mondial Relay.
+Se una forma è usata da più corrieri, come le 14 cifre di DPD e Chronopost, Peek interroga i corrieri probabili e mostra quello che conosce il codice. Se lo conoscono in più di uno, prendi quello dell'email di spedizione; se ne mostra solo uno ed è quello sbagliato, premi «Cambia». Con 8, 10 o 12 cifre Peek potrebbe non indicare Mondial Relay da solo: in quel caso premi «Cambia» e scegli Mondial Relay.
 
 Se il pacco di un venditore cambia corriere durante il viaggio e il primo corriere indica quello che subentra, Peek conserva la cronologia dall'inizio e passa al nuovo corriere quando il suo tracciamento si muove. Peek mostra quello che pubblica il corriere; segnalazioni, rimborsi e resi restano nel tuo account Cdiscount.
 

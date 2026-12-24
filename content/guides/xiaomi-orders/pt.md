@@ -4,7 +4,7 @@ description: A Xiaomi não tem loja online em Portugal: onde segues uma encomend
 slug: seguimento-encomenda-xiaomi
 picture: Uma trotinete elétrica, uma caixa pequena de telemóvel e uma carrinha de entregas, e o Pip de pé sobre a plataforma da trotinete.
 published: 2026-10-26
-updated: 2026-10-26
+updated: 2026-12-25
 ---
 
 A Xiaomi não tem loja online em Portugal, por isso segues uma encomenda Xiaomi na loja onde a compraste: é ela que te dá o número de seguimento, escolhe a transportadora e trata das devoluções. Com esse número, segues o pacote no site da transportadora. A Xiaomi Portugal trata da garantia e das reparações: apoio ao cliente pelo 800 600 908 e reparação por correio nos centros TAMET do Porto e de Lisboa.
@@ -113,7 +113,7 @@ A devolução viaja com o seu próprio número de seguimento. Mais: [seguimento 
 
 Sim: cola no [Peek](/) o número de seguimento que a loja te deu. Para a transportadora da loja, que este guia não nomeia, ou para a Mobel, cola o número na mesma: o Peek segue mais de 5500 transportadoras.
 
-Numa encomenda de mi.com/es, o Peek reconhece os números dos Correos só pela forma: 2 letras, 9 algarismos e `ES`, como `RR000000005ES`. Os números da SEUR, como os de 14 algarismos, e os da DHL, como os de 10, têm a mesma forma que os de outras transportadoras. O Peek pergunta às prováveis e mostra a que conhece o número. Se o conhecerem várias, carrega em «Escolher»; se mostrar a errada, carrega em «Alterar» e escolhe a certa. Os números de devolução funcionam da mesma maneira. Se a encomenda vier em vários pacotes, adiciona cada número.
+Numa encomenda de mi.com/es, o Peek reconhece os números dos Correos só pela forma: 2 letras, 9 algarismos e `ES`, como `RR000000005ES`. Os números da SEUR, como os de 14 algarismos, e os da DHL, como os de 10, têm a mesma forma que os de outras transportadoras. O Peek pergunta às prováveis e mostra a que conhece o número. Se o conhecerem várias, escolhe a tua; se mostrar a errada, carrega em «Alterar» e escolhe a certa. Os números de devolução funcionam da mesma maneira. Se a encomenda vier em vários pacotes, adiciona cada número.
 
 Se um pacote muda de transportadora pelo caminho e a primeira nomeia a que fica com ele, o Peek guarda o histórico desde o início e segue a nova. O Peek mostra o que a transportadora publica. As reclamações, os reembolsos e as devoluções ficam com a loja onde compraste, ou com a Xiaomi se compraste em mi.com/es.
 

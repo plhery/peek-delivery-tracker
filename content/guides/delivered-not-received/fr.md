@@ -4,7 +4,7 @@ description: Colis marqué livré mais non reçu (La Poste, Colis Privé, bpost,
 slug: colis-livre-mais-non-recu
 picture: Une porte fermée, une notification avec une coche verte, la silhouette d'un colis en pointillés sur le paillasson et Pip, inquiet.
 published: 2026-10-09
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 Si ton colis est marqué « livré » mais que tu n'as rien reçu (La Poste, Colis Privé, bpost ou La Poste suisse), commence par vérifier la preuve dans le suivi, la boîte aux lettres, tes voisins, le gardien ou le point relais : « livré » n'est qu'un scan du livreur, pas une preuve de remise en main propre. S'il reste introuvable le lendemain, contacte d'abord le vendeur (et réclame chez La Poste au 3631 ou sur laposte.fr si besoin) : en France (art. L221-15) et en Belgique (art. VI.44), le vendeur professionnel reste responsable jusqu'à ce que tu aies le colis en main.
@@ -125,7 +125,7 @@ Souvent, en dernier recours :
 
 ### Peek peut-il retrouver mon colis ?
 
-Non. [Peek](/), comme tout [suivi de colis universel](guide:universal-tracker), ne montre que ce que le transporteur publie, et ne peut ni le contacter ni réclamer à ta place. En revanche, il vérifie le suivi jusqu'à toutes les 2 minutes le jour de la livraison, tant que tu as le colis ouvert à l'écran ou que tes notifications sont activées (une fois le colis remis au livreur, dès 6 h, heure locale, et tant que c'est le suivi du transporteur qui répond), et peut t'envoyer une notification : tu peux ainsi aller voir à ta porte juste après le scan « livré ». Quand ce sont des services de suivi comme 17TRACK qui répondent, il vérifie ce jour-là jusqu'à toutes les 15 minutes, tant que tu as le colis ouvert à l'écran ou que tes notifications sont activées, et quelques transporteurs fixent un intervalle plus long (toutes les heures pour GLS en Allemagne, en Autriche, en Suisse, en France, aux Pays-Bas, en Pologne, en Tchéquie, en Slovaquie, en Hongrie, en Roumanie et en Slovénie, pour DHL eCommerce en Pologne, pour Royal Mail, pour China Post, pour Morning Global, pour Kuwait Post, pour PasarEX et pour Correos de Costa Rica ; toutes les heures, et toutes les 30 minutes une fois le colis en cours de livraison, pour Correios au Brésil ; toutes les 30 minutes pour PostNL, USPS, GOFO aux États-Unis, Cainiao, J&T Express au Brésil et Onlog Express ; toutes les 30 minutes, et toutes les 10 minutes une fois le colis en cours de livraison, pour Poste Italiane ; toutes les 15 minutes pour une commande Amazon suivie par le lien de suivi partagé d'Amazon).
+Non. [Peek](/), comme tout [suivi de colis universel](guide:universal-tracker), ne montre que ce que le transporteur publie, et ne peut ni le contacter ni réclamer à ta place. En revanche, il vérifie le suivi jusqu'à toutes les 2 minutes le jour de la livraison, tant que tu as le colis ouvert à l'écran ou que tes notifications sont activées (une fois le colis remis au livreur, dès 6 h, heure locale, et tant que c'est le suivi du transporteur qui répond), et peut t'envoyer une notification : tu peux ainsi aller voir à ta porte juste après le scan « livré ». Quand ce sont des services de suivi comme 17TRACK qui répondent, il vérifie ce jour-là jusqu'à toutes les 15 minutes, tant que tu as le colis ouvert à l'écran ou que tes notifications sont activées, et certains transporteurs fixent un intervalle plus long (par exemple toutes les heures pour Royal Mail et pour GLS en Allemagne, toutes les 30 minutes pour PostNL et USPS).
 
 ### Faut-il porter plainte pour un colis volé ?
 

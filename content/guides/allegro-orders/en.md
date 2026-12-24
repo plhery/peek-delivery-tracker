@@ -4,7 +4,7 @@ description: Track an Allegro order (Moje przesyłki / My Parcels) in English: A
 slug: allegro-order-tracking
 picture: A parcel in an open One Box locker, a phone showing an order, and Pip running to collect it.
 published: 2026-10-17
-updated: 2026-12-13
+updated: 2026-12-25
 ---
 
 To track your Allegro parcel in English, open **My Parcels** (`Moje przesyłki`) or **Purchase History** (`Moje zakupy`): Allegro lists the carrier (Allegro One, InPost, DPD, DHL, ORLEN Paczka or Poczta Polska) and tracking number once added, and emails you both. Paste the number into [Peek](/) to read Allegro One's updates in English, switch Allegro's language under **Location settings**, or report a purchase problem for Allegro Buyer Protection (up to PLN 20,000) if a parcel doesn't arrive. Allegro operates allegro.pl, .cz, .sk and .hu (with shipping to 23 EU countries, not the US, UK, Canada or Australia).
@@ -129,7 +129,7 @@ As a consumer, you have at least 14 days from the day after delivery to tell the
 
 ## Can I track an Allegro parcel in Peek?
 
-Yes, with the tracking number. Copy it from My Parcels or the order in Purchase History and paste it into [Peek](/). Peek recognises Allegro One numbers (`A0` or `AD` and 8 characters, or `AD0` and 14 characters) and tracks them automatically, as well as an allegro.pl Allegro Delivery or One Kurier tracking link carrying an Allegro One number, and shows Allegro's tracking wording in English unless you use Peek in Polish. It also recognises DPD Poland (13 digits and a letter) and Poczta Polska (`PX` and 10 digits when its check digit adds up, 20-digit `00…5900773…` numbers with a valid check digit, and international `…PL` postal numbers starting `C`, `E`, `L` or `R`) straight away. When several carriers share a number's shape — such as InPost's 24 digits, ORLEN Paczka's `210` and 10 digits, DPD's 14 digits starting `13`, a `PX` number without the Pocztex check digit, or DHL's 11 digits — Peek asks the likely carriers and shows the one that knows the number. If several know it, press "Choose"; if Peek shows the wrong one, press "Change" and pick the carrier the purchase details name.
+Yes, with the tracking number. Copy it from My Parcels or the order in Purchase History and paste it into [Peek](/). Peek recognises Allegro One numbers (`A0` or `AD` and 8 characters, or `AD0` and 14 characters) and tracks them automatically, as well as an allegro.pl Allegro Delivery or One Kurier tracking link carrying an Allegro One number, and shows Allegro's tracking wording in English unless you use Peek in Polish. It also recognises DPD Poland (13 digits and a letter) and Poczta Polska (`PX` and 10 digits when its check digit adds up, 20-digit `00…5900773…` numbers with a valid check digit, and international `…PL` postal numbers starting `C`, `E`, `L` or `R`) straight away. When several carriers share a number's shape — such as InPost's 24 digits, ORLEN Paczka's `210` and 10 digits, DPD's 14 digits starting `13`, a `PX` number without the Pocztex check digit, or DHL's 11 digits — Peek asks the likely carriers and shows the one that knows the number. If several know it, choose yours; if Peek shows the wrong one, press "Change" and pick the carrier the purchase details name.
 
 - **Several parcels, several numbers.** Add each one: Peek tracks each parcel separately.
 - **An order or offer number isn't enough.** Peek needs the tracking number.

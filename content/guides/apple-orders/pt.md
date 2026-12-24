@@ -4,7 +4,7 @@ description: Onde segues uma encomenda da Apple Store Online em Portugal, quem a
 slug: seguimento-encomenda-apple
 picture: Uma caixa fina de portátil com uma caixa pequena de telemóvel em cima, ao lado de uma carrinha de entregas, e o Pip de pé no topo.
 published: 2026-10-26
-updated: 2026-10-26
+updated: 2026-12-25
 ---
 
 Segues uma encomenda da Apple Store Online na Lista de encomendas de apple.com/pt, com a tua conta Apple, e no email de notificação de envio que a Apple te manda quando o artigo sai do armazém. É a Apple que escolhe a transportadora, e esse email traz as informações dela. Se a encomenda vier pelo correio, a Apple avisa que não é possível acompanhá-la online. Se o pacote atrasar, não chegar ou chegar danificado, contacta a Apple: é ela que trata do assunto com a transportadora.
@@ -116,7 +116,7 @@ Compraste noutra loja? As condições da Apple só valem para a Apple Store Onli
 
 ## Posso seguir uma encomenda Apple no Peek?
 
-Sim: cola no [Peek](/) o número de seguimento do email de notificação de envio ou da Lista de encomendas. A Apple não nomeia as transportadoras nas suas páginas, por isso cola o número na mesma: o Peek segue mais de 5500 transportadoras. Se o número tiver a mesma forma que os de outras transportadoras, o Peek pergunta às prováveis e mostra a que conhece o número. Se o conhecerem várias, carrega em «Escolher»; se mostrar a errada, carrega em «Alterar» e escolhe a transportadora certa.
+Sim: cola no [Peek](/) o número de seguimento do email de notificação de envio ou da Lista de encomendas. A Apple não nomeia as transportadoras nas suas páginas, por isso cola o número na mesma: o Peek segue mais de 5500 transportadoras. Se o número tiver a mesma forma que os de outras transportadoras, o Peek pergunta às prováveis e mostra a que conhece o número. Se o conhecerem várias, escolhe a tua; se mostrar a errada, carrega em «Alterar» e escolhe a transportadora certa.
 
 Para entregas por correio, diz a Apple, «não é possível acompanhar o estado da encomenda online». Se a devolução tiver número de seguimento, cola-o da mesma maneira. Se a encomenda vier em vários pacotes, adiciona cada número.
 

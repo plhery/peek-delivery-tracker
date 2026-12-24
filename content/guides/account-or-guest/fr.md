@@ -4,7 +4,7 @@ description: Suis un colis sur Peek sans compte ni mot de passe. Ce qui reste su
 slug: suivi-colis-sans-compte
 picture: Pip, le colis avec un visage, fait coucou depuis l'écran d'un téléphone, à côté d'un ordinateur portable et d'une tablette, avec une porte ouverte entre eux.
 published: 2026-11-19
-updated: 2026-12-11
+updated: 2026-12-25
 ---
 
 Pas besoin de compte pour suivre un colis sur [Peek](/) : recherche-le, suis-le, active ses notifications et partage-le, sans adresse e-mail ni mot de passe. Connecte-toi quand tu veux retrouver tes colis ensemble sur le site, sur iPhone, iPad, Mac et Android, ou pour les extras d'un compte, comme les e-mails de livraison et l'ajout de colis par e-mail.
@@ -18,9 +18,9 @@ Voici tout ce qui change quand tu te connectes :
 | Combien de colis | 100 dans la liste d'un navigateur | 100 actifs et 500 en tout |
 | Nouveaux colis par jour | Sur le site, quelques recherches par jour pour chaque réseau, puis « Plus aucune recherche possible aujourd’hui » | Un quota quotidien pour ajouter des colis |
 | [Notifications](guide:parcel-notifications) | Sur le site, « Préviens-moi » sur la page d'un colis, puis, si tu veux, chaque colis de ce navigateur. Dans les apps, Réglages › « Notifications » choisit les mises à jour de chaque colis de l'appareil, et la cloche d'un colis coupe les siennes | Réglages › « Notifications » couvre tous les colis, et peut t'envoyer un e-mail quand l'un d'eux arrive |
-| [Ajouter des colis par e-mail](guide:add-parcels-by-email), [assistants IA](guide:ai-assistants) | Pas proposé | Réglages › « Ajouter des colis par e-mail » ; « Assistants », sur le site seulement |
+| [Ajouter des colis par e-mail](guide:add-parcels-by-email), [assistants IA](guide:ai-assistants) | Pas proposé | Réglages › « Ajouter des colis par e-mail » et « Assistants » |
 | [Passeport et Amis](guide:delivery-passport) | Site : pas d'onglets, mais un colis livré venu de l'étranger propose « Commencer un passeport ». Apps : les deux onglets ; Passeport compte les colis de cet appareil, Amis te demande de te connecter | Les deux onglets, sur le site et dans chaque app |
-| Réglages | Site : le bouton engrenage « Réglages » contient « Préférences », avec « Langue » sur la page d'un colis ; sur la page d'accueil, la langue est dans le menu en bas de page. Apps : « Livraisons » (avec « Notifications »), « Préférences » et « Sur cet appareil » | « Livraisons », « Préférences » (avec « Langue ») et « Compte et données ». Sur le site, seuls « Point sur les colis mis à jour » et « Peek IA » te suivent sur tes autres appareils |
+| Réglages | Site : le bouton engrenage « Réglages » contient « Préférences », avec « Langue » sur la page d'un colis ; sur la page d'accueil, la langue est dans le menu en bas de page. Apps : « Livraisons » (avec « Notifications »), « Préférences » et « Sur cet appareil » | « Livraisons », « Préférences » (avec « Langue ») et « Compte et données ». Sur le site, seuls « Point sur les colis mis à jour », « Peek IA » et « Code postal de livraison » te suivent sur tes autres appareils |
 | Tes données | « L’oublier maintenant » sur la page d'un colis ou « Tout oublier » ; les apps ont aussi « Télécharger mes données » | « Télécharger mes données », « Se déconnecter », « Supprimer le compte » |
 
 Se connecter prend une minute, avec un code que Peek t'envoie par e-mail :
@@ -33,7 +33,7 @@ Se connecter prend une minute, avec un code que Peek t'envoie par e-mail :
 
 ## Ai-je besoin d'un compte pour suivre un colis ?
 
-Non. Sans compte, Peek ne stocke ni compte ni adresse e-mail : seulement le numéro de suivi, le transporteur, le code postal, le lien de suivi ou les chiffres de téléphone dont le transporteur a besoin, l'historique de suivi et un lien vers le colis.
+Non. Sans compte, Peek ne stocke ni compte ni adresse e-mail : seulement le numéro de suivi, le transporteur, le code postal, le numéro de rue, le lien de suivi ou les chiffres de téléphone dont le transporteur a besoin, le code postal de livraison si tu l'as enregistré dans les « Réglages », l'historique de suivi et un lien vers le colis.
 
 Un nom que tu donnes au colis reste sur ton appareil et n'arrive jamais chez Peek, sauf si tu partages le colis en cadeau (voir [partager le suivi d'un colis](guide:share-parcel)). Il en va de même pour une note privée que tu écris dessus, avec ses photos et PDF, jusqu'à ce que tu gardes le colis dans un compte. Seul l'appareil qui a recherché le colis voit son numéro complet, peut l'oublier et peut le garder plus tard dans un compte. Sur le site, tes colis sont listés sous « Sur cet appareil », dont le bouton de téléchargement enregistre la liste dans un fichier.
 
@@ -70,7 +70,7 @@ Les apps transfèrent d'elles-mêmes leurs colis dans le compte quand tu te conn
 
 Peek n'a pas de mots de passe : il t'envoie par e-mail un code à six chiffres, valable 30 minutes. Pas reçu ? [L'aide de Peek (en anglais)](https://peektracker.com/support.html) conseille de vérifier tes spams et l'adresse, d'attendre une minute et de choisir à nouveau « M’envoyer un code ».
 
-Le site propose aussi « Continuer avec Google », qui ouvre le même compte que le code par e-mail pour une adresse Google, et « Continuer avec Apple ». L'app Android ne propose jamais Apple.
+Le site et les apps proposent aussi « Continuer avec Google », qui ouvre le même compte que le code par e-mail pour une adresse Google, et « Continuer avec Apple ».
 
 ## Comment supprimer mon compte Peek ou mes données ?
 
@@ -91,7 +91,7 @@ La suppression retire aussi tes liens partagés, tes inscriptions aux notificati
 Tout le monde a « Préférences », avec ou sans compte, sur le site et dans les apps ; le tableau plus haut montre où.
 
 - **« Apparence »** : « Système » (suit ton appareil), « Clair » ou « Sombre ».
-- **« Langue »** : anglais, allemand, français, italien, espagnol, portugais, portugais du Brésil, polonais, russe ou chinois simplifié.
+- **« Langue »** : anglais, allemand, français, italien, espagnol, portugais, portugais du Brésil, polonais, russe, ukrainien ou chinois simplifié.
 - **« Format de l’heure »** : « 24 heures », « 12 heures » ou Automatique.
 - **« Distance »** et **« Poids »** : kilomètres ou miles, kilogrammes ou livres. Laissés sur Automatique, ils suivent ton appareil ; les livres donnent aussi les dimensions des colis en pouces.
 - **« Point sur les colis mis à jour »** : « Un point apparaît sur un colis qui a bougé depuis la dernière fois que tu l’as ouvert. »
@@ -114,5 +114,5 @@ Pour ajouter Peek à l'écran d'accueil d'un iPhone et recevoir ses notification
 - [Peek : réglages sur Android](https://github.com/plhery/peek-delivery-tracker/blob/main/android/app/src/main/kotlin/com/plhery/peekdeliverytracker/ui/settings/SettingsSheet.kt) – la même chose sur Android
 - [Peek : limites (en anglais)](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md) – 100 colis actifs et 500 en tout, les quotas quotidiens
 - [Peek : textes en français](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/fr.json) – chaque libellé cité ici
-- [Peek : README (en anglais)](https://github.com/plhery/peek-delivery-tracker/blob/main/README.md) – dix langues, unités sur Automatique, pas de pub
+- [Peek : README (en anglais)](https://github.com/plhery/peek-delivery-tracker/blob/main/README.md) – onze langues, unités sur Automatique, pas de pub
 :::

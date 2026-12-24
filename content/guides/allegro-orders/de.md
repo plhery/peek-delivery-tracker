@@ -4,7 +4,7 @@ description: Allegro Sendungsverfolgung für Deutschland, Österreich & Schweiz:
 slug: allegro-sendungsverfolgung
 picture: Ein Paket in einem offenen One-Box-Automaten, ein Handy mit einer Bestellung und Pip, der losläuft, um es abzuholen.
 published: 2026-10-17
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 Allegro ist ein polnischer Marktplatz (allegro.pl, allegro.cz, allegro.sk und allegro.hu) ohne eigenen Shop für Deutschland, Österreich oder die Schweiz. Händler auf allegro.pl können per Allegro Kurier DPD oder Allegro Kurier DHL nach Deutschland und Österreich liefern, wenn sie es anbieten (laut Allegro 2 Werktage Transport nach Deutschland, 2 bis 4 nach Österreich, dazu die Versandzeit des Händlers), nicht jedoch in die Schweiz; in Polen liefern Allegro One, InPost (Paczkomaty und Kurier24), DPD, DHL, ORLEN Paczka und Pocztex. Die Sendungsnummer steht unter „Moje przesyłki“, „Moje zakupy“ und in Allegros Versandmail; bei Problemen greift der Käuferschutz bis 20 000 zł.
@@ -124,7 +124,7 @@ Bei einem gewerblichen Händler hast du mindestens 14 Tage ab dem Tag nach dem E
 
 ## Kann ich ein Allegro-Paket in Peek verfolgen?
 
-Ja, mit der Nummer des Paketdienstes. Kopiere sie aus „Moje zakupy“ und füge sie in [Peek](/) ein. Nummern von Allegro One (`A0` oder `AD` und 8 Zeichen, `AD0` und 14) erkennt und verfolgt Peek automatisch, ebenso sofort DPD Polen (13 Ziffern und ein Buchstabe) und Pocztex (`PX` und 10 Ziffern) an ihrer Form. Teilen sich mehrere Dienste eine Form, etwa 24 Ziffern bei InPost, `210` und 10 Ziffern bei ORLEN Paczka, 14 Ziffern ab `13` bei DPD oder 11 Ziffern bei DHL, fragt Peek die wahrscheinlichen Paketdienste und zeigt den, der die Nummer kennt. Kennen sie mehrere, tippe auf „Wählen“; zeigt Peek den falschen, tippe auf „Ändern“ und wähle den Paketdienst aus deinen Kaufdetails.
+Ja, mit der Nummer des Paketdienstes. Kopiere sie aus „Moje zakupy“ und füge sie in [Peek](/) ein. Nummern von Allegro One (`A0` oder `AD` und 8 Zeichen, `AD0` und 14) erkennt und verfolgt Peek automatisch, ebenso sofort DPD Polen (13 Ziffern und ein Buchstabe) und Pocztex (`PX` und 10 Ziffern) an ihrer Form. Teilen sich mehrere Dienste eine Form, etwa 24 Ziffern bei InPost, `210` und 10 Ziffern bei ORLEN Paczka, 14 Ziffern ab `13` bei DPD oder 11 Ziffern bei DHL, fragt Peek die wahrscheinlichen Paketdienste und zeigt den, der die Nummer kennt. Kennen sie mehrere, wähle deinen; zeigt Peek den falschen, tippe auf „Ändern“ und wähle den Paketdienst aus deinen Kaufdetails.
 
 Die Bestellnummer von Allegro ist keine Sendungsnummer, Peek kann sie nicht verfolgen. Peek zeigt, was der Paketdienst veröffentlicht. Problemmeldungen, Käuferschutz und Erstattungen bleiben in deinem Allegro-Konto.
 

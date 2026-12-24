@@ -4,7 +4,7 @@ description: Co to znaczy „Przesyłka utworzona” w InPost? Przewoźnik nie m
 slug: statusy-przesylek-co-oznaczaja
 picture: Kręta trasa z odhaczonymi przystankami (etykieta z kodem kreskowym, magazyn, samolot), furgonetka na obecnym przystanku, dom jeszcze przed nią i pędzący Pip.
 published: 2026-10-09
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 „Przesyłka utworzona” (na przykład w InPost) albo „przygotowana przez nadawcę” znaczy, że sklep wygenerował etykietę, ale przewoźnik nie ma jeszcze twojej paczki. Dopiero status nadania, na przykład „Odebrana od Nadawcy” w InPost, potwierdza, że paczka wyruszyła w drogę; „w trasie” albo „w tranzycie” znaczy, że jest między dwoma skanami w sieci przewoźnika, a „W doręczeniu” – że jedzie już z kurierem, zwykle tego samego dnia. Większość statusów niczego od ciebie nie wymaga: działać musisz dopiero przy awizo, oczekiwaniu na odbiór, opłatach celnych albo statusie „doręczona”, gdy paczki nie ma.
@@ -74,7 +74,7 @@ Zwykle tak, ale przewoźnicy ujmują to różnie:
 
 Uwaga: `W doręczeniu.` pojawia się u InPost także wtedy, gdy kurier cię nie zastał: w opisie zobaczysz wtedy, że kolejna próba będzie w następnym dniu roboczym.
 
-[Peek](/) sprawdza paczkę nawet co 2 minuty w dniu doręczenia, albo co 5 minut, jeśli sprawdzenie wymaga otwarcia przeglądarki (gdy jest już wydana do doręczenia, a ty masz ją otwartą albo włączone powiadomienia, od 6:00 czasu lokalnego, a gdy przewoźnik podaje okno doręczenia, od pół godziny przed jego początkiem, i dopóki odpowiada własne śledzenie przewoźnika), a powiadomienia możesz ograniczyć do samego doręczenia (ustawienie „Tylko doręczenie”). Przez serwisy śledzenia przesyłek, takie jak 17TRACK, sprawdza tego dnia nawet co 15 minut, gdy masz paczkę otwartą albo włączone powiadomienia, a niektórzy przewoźnicy mają dłuższy odstęp (co godzinę GLS w Niemczech, Austrii, Szwajcarii, Francji, Holandii, Polsce, Czechach, Rumunii i Słowenii, na Słowacji i na Węgrzech, DHL eCommerce w Polsce, Royal Mail, China Post, Morning Global, Kuwait Post, PasarEX i Correos de Costa Rica; co godzinę, a co 30 minut, gdy paczka jest wydana do doręczenia, Correios w Brazylii; co 30 minut PostNL, USPS, GOFO w USA, Cainiao, J&T Express w Brazylii i Onlog Express; co 30 minut, a co 10 minut, gdy paczka jest wydana do doręczenia, Poste Italiane; co 15 minut zamówienie z Amazona śledzone przez udostępniony link śledzenia z Amazona). Gdy doręczenie przejmuje inny przewoźnik, Peek sprawdza paczkę w tempie tego, który ją doręcza.
+[Peek](/) sprawdza paczkę nawet co 2 minuty w dniu doręczenia, albo co 5 minut, jeśli sprawdzenie wymaga otwarcia przeglądarki (gdy jest już wydana do doręczenia, a ty masz ją otwartą albo włączone powiadomienia, od 6:00 czasu lokalnego, a gdy przewoźnik podaje okno doręczenia, od pół godziny przed jego początkiem, i dopóki odpowiada własne śledzenie przewoźnika), a powiadomienia możesz ograniczyć do samego doręczenia (ustawienie „Tylko doręczenie”). Przez serwisy śledzenia przesyłek, takie jak 17TRACK, sprawdza tego dnia nawet co 15 minut, gdy masz paczkę otwartą albo włączone powiadomienia, a niektórzy przewoźnicy mają dłuższy odstęp (na przykład co godzinę Royal Mail i GLS w Niemczech, a co 30 minut PostNL i USPS). Gdy doręczenie przejmuje inny przewoźnik, Peek sprawdza paczkę w tempie tego, który ją doręcza.
 
 ## Awizo i nieudana próba doręczenia: co teraz?
 

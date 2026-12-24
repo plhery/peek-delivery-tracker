@@ -4,7 +4,7 @@ description: L'app gratuite de Peek pour iPhone, iPad et Mac suit tes colis sans
 slug: application-suivi-colis-iphone
 picture: Un iPhone avec le widget « Colis » sur son écran d'accueil, un iPad et un Mac derrière lui, et Pip, le colis avec un visage, qui fait coucou depuis le widget.
 published: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-25
 ---
 
 Peek pour iPhone, iPad et Mac est une app gratuite qui suit les colis de plus de 5 500 transporteurs, sans avoir besoin de compte. Ajoute son widget « Colis » à ton écran d'accueil, envoie-lui des liens de suivi avec « Ajouter à Peek » dans le menu de partage, ou scanne le code-barres de l'étiquette avec ton iPhone ou ton iPad.
@@ -33,11 +33,11 @@ Télécharge-la sur l'[App Store](https://apps.apple.com/app/id6823615370) ; sur
 | Ajouter des colis par e-mail | « Réglages » › « Livraisons » › « Ajouter des colis par e-mail », avec un compte ; voir [suivre ses colis depuis ses e-mails](guide:add-parcels-by-email) |
 | Mode sombre | « Réglages » › « Préférences » › « Apparence », puis « Sombre » |
 | Peek IA | « Réglages » › « Préférences » › « Peek IA » ; voir [l'estimation de Peek IA](guide:peek-ai) |
-| Assistants IA | Pas dans l'app : voir [le guide des assistants](guide:ai-assistants) |
+| Assistants IA | « Réglages » › « Livraisons » › « Assistants », avec un compte ; voir [le guide des assistants](guide:ai-assistants) |
 
 ## Peut-on utiliser l'app Peek sans compte ?
 
-Oui. Les colis que tu ajoutes ne sont listés que sur cet appareil, et le widget, « Ajouter à Peek », le scanner de codes-barres et Siri fonctionnent tous. « Livraisons » affiche « Tous tes colis au même endroit », avec « Sur cet iPhone seulement, pour l’instant. » et un bouton « Se connecter » ; sur iPad ou Mac, la phrase nomme cet appareil à la place.
+Oui. Les colis que tu ajoutes ne sont listés que sur cet appareil, et le widget, « Ajouter à Peek », le scanner de codes-barres et Siri fonctionnent tous. « Livraisons » affiche « Tous tes colis au même endroit », avec « Sur tous tes appareils et dans ChatGPT, ajoutés depuis tes e-mails, et bien plus encore. » et un bouton « Se connecter ».
 
 Peek oublie un colis recherché sans compte 30 jours après sa livraison ; l'app garde alors sa dernière réponse, marquée « Plus mis à jour », jusqu'à ce que tu le supprimes. « Réglages » › « Sur cet appareil » › « Tout oublier » les oublie tous d'un coup.
 
@@ -56,7 +56,7 @@ Ajoute « Colis », l'unique widget de Peek, depuis la galerie de widgets, où i
 
 Le guide actuel d'Apple permet aussi de maintenir le doigt sur l'icône de Peek et de choisir une taille en bas du menu.
 
-Le widget liste les colis en route, puis ceux livrés dans la dernière journée, dans l'ordre de Peek. Dans un widget moyen ou grand, toucher un colis l'ouvre ; le petit ouvre ta liste. Il se met à jour au moins toutes les 20 minutes et à minuit, pour que « demain » devienne « aujourd’hui » même quand l'app est fermée.
+Le widget liste les colis en route, puis ceux livrés dans la dernière journée, dans l'ordre de Peek. Dans un widget moyen ou grand, toucher un colis l'ouvre ; le petit ouvre ta liste, ou le colis s'il n'y en a qu'un. Il se met à jour au moins toutes les 20 minutes et à minuit, pour que « demain » devienne « aujourd’hui » même quand l'app est fermée.
 
 | Le widget affiche | Ce que ça veut dire |
 | --- | --- |

@@ -4,7 +4,7 @@ description: Avec l'intégration Peek, Home Assistant affiche tes colis en capte
 slug: suivre-colis-home-assistant
 picture: Une tablette sur un mur de cuisine affiche un tableau de bord de la maison, avec une liste de colis, un petit calendrier des livraisons et Pip, le colis avec un visage, qui sourit depuis l'une des cartes.
 published: 2026-11-19
-updated: 2026-12-11
+updated: 2026-12-25
 ---
 
 Pour suivre tes colis dans Home Assistant, installe Peek pour Home Assistant : l'intégration y apporte ta liste de colis [Peek](/) sous forme de capteurs, d'un calendrier des livraisons, d'une carte de tableau de bord et d'un outil pour Assist. Il te faut un compte Peek gratuit et Home Assistant 2026.11 ou plus récent, où tu cherches Peek dans le Marketplace ; avec la version 2026.10, tu le cherches dans HACS.
@@ -30,7 +30,7 @@ Home Assistant interroge Peek toutes les 30 minutes, toutes les 10 minutes un jo
 - **Un compte Peek.** La configuration ouvre Peek pour que tu te connectes, avec un code à six chiffres que Peek t'envoie par e-mail, ou avec Google ou Apple quand l'écran le propose. Ta première connexion crée le compte ; un invité ne peut pas connecter Home Assistant.
 - **Rien d'autre.** Peek est gratuit, et il n'y a ni identifiant client, ni secret, ni Application Credentials à saisir. Un seul compte Peek peut être connecté à chaque Home Assistant.
 
-L'intégration se connecte comme les assistants. Si Peek affiche « Peek ne peut pas encore connecter d’assistants à ce compte. », l'intégration ne peut pas encore être configurée.
+L'intégration se connecte comme les assistants.
 
 ## Comment installer l'intégration Peek ?
 
@@ -80,7 +80,7 @@ Oui. Le README propose quatre automatisations toutes prêtes :
 - un message le matin avec ce qui arrive aujourd'hui ;
 - l'archivage de ce qui a été livré, chaque soir.
 
-Quand tu ajoutes des colis à partir d'un texte, Peek ajoute chaque numéro de suivi qu'il trouve, 10 au plus à la fois, et ne garde que les numéros et le nom que tu donnes : envoie donc seulement la partie expédition d'un e-mail quand tu le peux.
+Quand tu ajoutes des colis à partir d'un texte, Peek ajoute chaque numéro de suivi qu'il trouve, 20 au plus à la fois, et ne garde que les numéros, le nom que tu donnes et les liens dont il a besoin : envoie donc seulement la partie expédition d'un e-mail quand tu le peux.
 
 Une fois qu'une des entités de Peek est exposée à Assist (« Settings › Voice assistants › Expose »), tu peux demander « Qu'est-ce qui arrive aujourd'hui ? » ou où se trouve ton colis venant de telle boutique. L'outil Peek d'Assist ne fait que lire : il n'ajoute, ne modifie ni n'archive jamais de colis. Ce qu'il renvoie (noms, boutiques, transporteurs, étapes, jours prévus et lieu du dernier scan) part vers l'agent de conversation que tu as choisi, qui peut être un service cloud.
 
@@ -93,7 +93,7 @@ Une fois qu'une des entités de Peek est exposée à Assist (« Settings › Voi
 
 Home Assistant ne parle qu'à Peek, sur peektracker.com, et garde les jetons de la connexion dans sa configuration, comme toute intégration. Son historique enregistre les chiffres des capteurs et les événements « Mises à jour des colis », avec le nom du colis, son transporteur, son étape et son dernier lieu, mais pas les listes de colis des capteurs. La carte tourne dans ton navigateur avec les données de Home Assistant lui-même et ne charge rien d'ailleurs.
 
-Pour la supprimer, supprime Peek dans « Settings › Devices & services » : Home Assistant rend son accès à Peek, qui oublie la connexion, et tes colis restent dans Peek. Si Peek est injoignable à ce moment-là, ou pour couper Home Assistant du côté de Peek, sélectionne « Déconnecter » à côté de Home Assistant sur le site de Peek (pas dans ses apps), dans « Réglages » → « Livraisons » → « Assistants ». Une intégration que tu gardes ensuite affiche « Authentication expired for Peek » ; la reconfigurer relance la même connexion.
+Pour la supprimer, supprime Peek dans « Settings › Devices & services » : Home Assistant rend son accès à Peek, qui oublie la connexion, et tes colis restent dans Peek. Si Peek est injoignable à ce moment-là, ou pour couper Home Assistant du côté de Peek, sélectionne « Déconnecter » à côté de Home Assistant sur le site de Peek ou dans ses apps, dans « Réglages » → « Livraisons » → « Assistants ». Une intégration que tu gardes ensuite affiche « Authentication expired for Peek » ; la reconfigurer relance la même connexion.
 
 :::sources
 - [Peek pour Home Assistant : README (en anglais)](https://github.com/plhery/peek-ha) – ce qu'elle ajoute, actions, versions, installation, connexion, la carte, automatisations, Assist, confidentialité, suppression

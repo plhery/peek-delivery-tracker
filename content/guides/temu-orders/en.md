@@ -4,7 +4,7 @@ description: Track a Temu order with the carrier number (not the PO order number
 slug: temu-order-tracking
 picture: A stack of small parcels leaving a plane's hold, a van, and Pip counting them.
 published: 2026-10-17
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 To track a Temu order, you need the carrier's tracking number, not Temu's order number (PO and 20 digits). Paste it into [Peek](/): it works out the carrier among more than 5,500, from USPS to Royal Mail, Evri and An Post in Ireland, then follows the local partner if the first carrier names one. Temu shows your estimated delivery time on the product page and in your order, and a new number can show nothing for a day or two before the carrier scans the parcel.
@@ -44,8 +44,8 @@ Whether you owe anything at the border depends on your country ([customs](guide:
 The number often exists before the carrier has the parcel. Until its first scan, Peek shows one of these:
 
 - **Label created**: the carrier has the label, not the parcel (USPS writes `Shipping Label Created`, Royal Mail `Sender preparing item`). After a day, Peek says the sender hasn't handed it over yet; tracking starts when they do.
-- **Waiting for** and the carrier's name: the parcel is filed under that carrier, by the number's shape or your choice, but the carrier hasn't listed the number yet or couldn't be reached. If it still doesn't know the number two days later and nothing else has answered, Peek asks you to check it, choose another carrier or delete the parcel.
-- **Probably** and a carrier's name: the number has that carrier's shape, but the carrier doesn't list it yet. Peek keeps asking and shows the parcel once it does. Still nothing after a week? Check the number with Temu, or choose another carrier.
+- **Waiting for** and the carrier's name: the parcel is filed under that carrier, by the number's shape or your choice, but the carrier hasn't listed the number yet or couldn't be reached. If it still doesn't know the number two days later and nothing else has answered, Peek says so and adds that a parcel from abroad can take days to show up. You can then choose another carrier.
+- **Do you know who delivers it?** and up to three carriers: the number has their shape, but none lists it yet. Tap the one Temu names, and Peek asks it at once. Still nothing after a week? Check the number with Temu, or choose another carrier.
 - **Carrier not found yet**: no carrier knows the number. That's normal for a day or two after ordering, and Peek keeps checking.
 
 A parcel flown from China can stay quiet much longer: up to 11 days before its first scan, then nothing during the flight.
@@ -82,5 +82,5 @@ Peek shows what the carrier publishes. A claim or a refund stays in your Temu ac
 - [BIC: Container Identification Number](https://www.bic-code.org/identification-number/) – owner code, U for freight containers, six-digit serial number and check digit
 - [BIC: Registered BIC Code TEMU](https://www.bic-code.org/bic-codes/temu/) – Textainer Equipment Management
 - [Textainer](https://www.textainer.com/) – container leasing
-- [Peek: Routing](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/ROUTING.md) – a shipping container's number no carrier answered for: where the tracking number is, choosing the carrier; "Waiting for" a carrier, the two-day request
+- [Peek: Routing](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/ROUTING.md) – a shipping container's number no carrier answered for: where the tracking number is, choosing the carrier; "Waiting for" a carrier, the two-day note
 :::

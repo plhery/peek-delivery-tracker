@@ -4,7 +4,7 @@ description: Wer Galaxus- und Digitec-Bestellungen in der Schweiz, in Deutschlan
 slug: galaxus-sendungsverfolgung
 picture: Hohe Lagerregale voller Kartons in allen Größen, ein Lieferwagen und Pip ganz oben auf dem obersten Regal.
 published: 2026-10-17
-updated: 2026-10-17
+updated: 2026-12-25
 ---
 
 Den Stand deiner Galaxus- oder Digitec-Bestellung siehst du in deinem Kundenkonto: Die Bestellübersicht zeigt das aktuelle Lieferdatum. In der Schweiz bringen die Post oder Planzer die Pakete, in Deutschland DHL, und in Österreich übergibt DHL sie an die Post. Jeder Galaxus-Shop beliefert nur sein eigenes Land.
@@ -120,7 +120,7 @@ Wo du die Nummer der Retoure findest: [Retoure verfolgen](guide:returns-tracking
 
 ## Kann ich ein Galaxus-Paket mit Peek verfolgen?
 
-Ja, mit der Sendungsnummer des Paketdienstes. Füg sie in [Peek](/) ein. Nummern der Schweizerischen Post aus 18 Ziffern ab `98` oder `99` oder aus zwei Buchstaben, 9 Ziffern und `CH` erkennt Peek allein an der Form, ebenso Planzer-Nummern aus 13 Ziffern ab `99990` oder 20 Ziffern ab `91346097`, die meisten DHL-Nummern aus `JJD` und 18 Ziffern und Nummern der Österreichischen Post aus zwei Buchstaben, 9 Ziffern und `AT`. Bei einer Form, die sich mehrere Dienste teilen, fragt Peek die infrage kommenden Dienste und zeigt den, der die Nummer kennt. Kennen sie mehrere, tippst du auf „Wählen“; zeigt Peek den falschen, tippst du auf „Ändern“ und wählst den richtigen Dienst.
+Ja, mit der Sendungsnummer des Paketdienstes. Füg sie in [Peek](/) ein. Nummern der Schweizerischen Post aus 18 Ziffern ab `98` oder `99` oder aus zwei Buchstaben, 9 Ziffern und `CH` erkennt Peek allein an der Form, ebenso Planzer-Nummern aus 13 Ziffern ab `99990` oder 20 Ziffern ab `91346097`, die meisten DHL-Nummern aus `JJD` und 18 Ziffern und Nummern der Österreichischen Post aus zwei Buchstaben, 9 Ziffern und `AT`. Bei einer Form, die sich mehrere Dienste teilen, fragt Peek die infrage kommenden Dienste und zeigt den, der die Nummer kennt. Kennen sie mehrere, wählst du deinen; zeigt Peek den falschen, tippst du auf „Ändern“ und wählst den richtigen Dienst.
 
 Übergibt DHL dein Paket in Österreich an die Post, behält Peek den Verlauf von Anfang an und folgt der Post, wenn DHL sie als übernehmenden Dienst nennt. Bringt ein anderer Dienst die Ware eines Händlers, Lieferanten oder einer Spedition, füg seine Nummer trotzdem ein: Peek verfolgt mehr als 5.500 Paketdienste. Ein Händlerartikel hat nur dann eine eigene Nummer, wenn der Händler mit Sendungsverfolgung verschickt.
 

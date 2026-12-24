@@ -4,7 +4,7 @@ description: Où Worten livre (ni en France, ni en Belgique, ni en Suisse), qui 
 slug: suivi-commande-worten
 picture: Un carton de lave-linge et un petit colis à côté d'une camionnette de livraison, et Pip debout sur le lave-linge.
 published: 2026-10-17
-updated: 2026-10-17
+updated: 2026-12-25
 ---
 
 Worten est une chaîne portugaise d'électroménager et d'électronique. Elle vend en ligne sur worten.pt et ne livre qu'au Portugal : sur le continent, à Madère et aux Açores. Elle ne livre ni en France, ni en Belgique, ni en Suisse. Au Portugal, le suivi est dans ton compte, sous « Compras » (achats) > « Ver detalhes » (voir les détails), où le champ « Enviado por » (envoyé par) nomme le transporteur ; le gros électroménager arrive sur rendez-vous, annoncé par SMS. Les vendeurs de son Marketplace expédient leurs articles eux-mêmes, ou laissent Worten les expédier.
@@ -136,7 +136,7 @@ Où trouver le numéro de suivi du retour et quand l'argent arrive : [suivre un 
 
 ## Puis-je suivre un colis Worten dans Peek ?
 
-Oui, quand tu as le numéro du transporteur. Ouvre « Ver detalhes », suis le lien vers le site du transporteur, copie le numéro et colle-le dans [Peek](/). Peek reconnaît certains numéros à leur seule forme, comme ceux de CTT, la poste portugaise : 2 lettres, 9 chiffres et `PT`, par exemple `RR000000005PT` (inventé). Si plusieurs transporteurs partagent la forme du numéro, Peek interroge les transporteurs probables et affiche celui qui connaît le numéro. Si plusieurs le connaissent, touche « Choisir » ; sinon, si Peek affiche le mauvais, touche « Changer » et choisis celui que nomme « Enviado por ». Pour un autre transporteur, même inconnu de toi, colle son numéro quand même : Peek suit plus de 5 500 transporteurs.
+Oui, quand tu as le numéro du transporteur. Ouvre « Ver detalhes », suis le lien vers le site du transporteur, copie le numéro et colle-le dans [Peek](/). Peek reconnaît certains numéros à leur seule forme, comme ceux de CTT, la poste portugaise : 2 lettres, 9 chiffres et `PT`, par exemple `RR000000005PT` (inventé). Si plusieurs transporteurs partagent la forme du numéro, Peek interroge les transporteurs probables et affiche celui qui connaît le numéro. Si plusieurs le connaissent, choisis le tien ; sinon, si Peek affiche le mauvais, touche « Changer » et choisis celui que nomme « Enviado por ». Pour un autre transporteur, même inconnu de toi, colle son numéro quand même : Peek suit plus de 5 500 transporteurs.
 
 Pour le gros électroménager, livré sur rendez-vous, Worten ne parle pas de numéro de suivi. Un article du Marketplace a son propre numéro seulement si le vendeur l'expédie avec suivi. Si un colis change de transporteur en route et que le premier nomme celui qui prend le relais, Peek garde l'historique depuis le début et suit le nouveau. Le numéro de commande Worten n'est pas un numéro de suivi : colle plutôt dans Peek le numéro du transporteur.
 

@@ -4,12 +4,12 @@ description: Peek für Android gibt es bei Google Play und F-Droid, außerdem in
 slug: sendungsverfolgung-app-android
 picture: Ein Android-Handy mit dem Widget „Pakete“ auf dem Startbildschirm, und Pip, das Paket mit Gesicht, schaut oben über den Rand des Handys.
 published: 2026-11-19
-updated: 2026-12-15
+updated: 2026-12-25
 ---
 
 Peek für Android gibt es bei [Google Play](https://play.google.com/store/apps/details?id=com.plhery.peekdeliverytracker) und [F-Droid](https://f-droid.org/packages/com.plhery.peekdeliverytracker/), außerdem in Peeks eigener F-Droid-Paketquelle und auf GitHub. Es braucht Android 12 oder neuer und kein Konto, und es bringt ein Widget „Pakete“ auf deinen Startbildschirm und „Zu Peek hinzufügen“ in dein Teilen-Menü.
 
-Es verfolgt Pakete von mehr als 5500 Paketdiensten: Füge eine Sendungsnummer, einen Link vom Paketdienst oder eine ganze Versandmail ein, und [Peek](/) findet den Paketdienst und zeigt die Reise auf einer Karte. Es ist kostenlos, ohne In-App-Käufe und ohne Werbung. Für iPhone, iPad oder Mac siehe [Peek für iPhone, iPad und Mac](guide:iphone-app).
+Es verfolgt Pakete von mehr als 5.500 Paketdiensten: Füge eine Sendungsnummer, einen Link vom Paketdienst oder eine ganze Versandmail ein, und [Peek](/) findet den Paketdienst und zeigt die Reise auf einer Karte. Es ist kostenlos, ohne In-App-Käufe und ohne Werbung. Für iPhone, iPad oder Mac siehe [Peek für iPhone, iPad und Mac](guide:iphone-app).
 
 ## Gibt es Peek bei Google Play?
 
@@ -47,15 +47,15 @@ Wie die Benachrichtigungen in jeder Version funktionieren, steht unter [Paketben
 
 Android 12 oder neuer, in beiden Versionen. Ein Gerät ohne Kamera auf der Rückseite kann es trotzdem installieren, nur ohne Scanner.
 
-Es spricht zehn Sprachen: Englisch, Deutsch, Französisch, Italienisch, Spanisch, Portugiesisch, brasilianisches Portugiesisch, Polnisch, Russisch und vereinfachtes Chinesisch. Wähl eine unter „Einstellungen“ › „Präferenzen“ › „Sprache“ („Einstellungen“ öffnest du mit dem Konto-Knopf oben in „Sendungen“) oder in Androids eigener Spracheinstellung pro App. Wählst du sie in Peeks Einstellungen, bleiben „Zu Peek hinzufügen“, der Name des Widgets in der Auswahl und die Verknüpfung „Paket hinzufügen“ in der Sprache deines Handys; die Texte im Widget selbst folgen der Sprache von Peek.
+Es spricht elf Sprachen: Englisch, Deutsch, Französisch, Italienisch, Spanisch, Portugiesisch, brasilianisches Portugiesisch, Polnisch, Russisch, Ukrainisch und vereinfachtes Chinesisch. Wähl eine unter „Einstellungen“ › „Präferenzen“ › „Sprache“ („Einstellungen“ öffnest du mit dem Konto-Knopf oben in „Sendungen“) oder in Androids eigener Spracheinstellung pro App. Wählst du sie in Peeks Einstellungen, bleiben „Zu Peek hinzufügen“, der Name des Widgets in der Auswahl und die Verknüpfung „Paket hinzufügen“ in der Sprache deines Handys; die Texte im Widget selbst folgen der Sprache von Peek.
 
 ## Kann ich Peek auf Android ohne Konto nutzen?
 
-Ja. Füge auf dem ersten Bildschirm eine Sendungsnummer ein, und Peek verfolgt sie, gelistet nur auf diesem Handy; das Widget und die Verknüpfung zum nächsten Paket funktionieren auch. In „Sendungen“ steht „Alle deine Pakete an einem Ort“, mit „Vorerst nur auf diesem Gerät.“ und einem Knopf „Anmelden“.
+Ja. Füge auf dem ersten Bildschirm eine Sendungsnummer ein, und Peek verfolgt sie, gelistet nur auf diesem Handy; das Widget und die Verknüpfung zum nächsten Paket funktionieren auch. In „Sendungen“ steht „Alle deine Pakete an einem Ort“, mit „Auf all deinen Geräten und in ChatGPT, aus deinen E-Mails hinzugefügt, und vieles mehr.“ und einem Knopf „Anmelden“.
 
 Ein Paket, das du nachgeschlagen hast, vergisst Peek 30 Tage nach der Zustellung; die App behält dann seine letzte Antwort, markiert mit „Nicht mehr aktualisiert“, bis du es löschst. „Einstellungen“ › „Auf diesem Gerät“ › „Alle vergessen“ vergisst alle auf einmal. Die eigenen Backups des Handys enthalten die Pakete, die es verfolgt, und Peeks Präferenzen.
 
-Ein Konto bringt dieselbe Liste auf jedem Gerät und auf peektracker.com, dazu den Reisepass und Freunde, Liefer-E-Mails und „Pakete per E-Mail hinzufügen“ ([Pakete aus deinen E-Mails verfolgen](guide:add-parcels-by-email)). Melde dich mit „Mit Google fortfahren“ oder „Mit E-Mail anmelden“ an; ein Anmelden mit Apple gibt es auf Android nicht. Auch „Demo erkunden“ auf dem Anmeldebildschirm braucht kein Konto. [Peek ohne Konto nutzen](guide:account-or-guest) vergleicht beides.
+Ein Konto bringt dieselbe Liste auf jedem Gerät und auf peektracker.com, dazu Freunde, Liefer-E-Mails und „Pakete per E-Mail hinzufügen“ ([Pakete aus deinen E-Mails verfolgen](guide:add-parcels-by-email)). Melde dich mit „Mit Google fortfahren“, „Mit E-Mail anmelden“ oder „Mit Apple fortfahren“ an; die Anmeldung mit Apple läuft über Peeks Website. Auch „Demo erkunden“ auf dem Anmeldebildschirm braucht kein Konto. [Peek ohne Konto nutzen](guide:account-or-guest) vergleicht beides.
 
 ## Wie lege ich das Peek-Widget auf meinen Startbildschirm?
 

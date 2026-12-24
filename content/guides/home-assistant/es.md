@@ -4,7 +4,7 @@ description: La integración de Peek para Home Assistant trae tus paquetes como 
 slug: seguimiento-paquetes-home-assistant
 picture: Una tableta en la pared de una cocina con el panel de la casa: una lista de paquetes, un pequeño calendario de entregas y Pip, el paquete con cara, sonriendo desde una de las tarjetas.
 published: 2026-11-19
-updated: 2026-12-11
+updated: 2026-12-25
 ---
 
 Para seguir tus paquetes en Home Assistant, instala Peek for Home Assistant: trae tu lista de paquetes de [Peek](/) como sensores, un calendario de entregas, una tarjeta para tus paneles y una herramienta para Assist. Necesitas una cuenta gratuita de Peek y Home Assistant 2026.11 o posterior, donde buscas Peek en el Marketplace; en la versión 2026.10, lo buscas en HACS.
@@ -30,7 +30,7 @@ Home Assistant consulta Peek cada 30 minutos, cada 10 minutos los días en que u
 - **Una cuenta de Peek.** Al configurar la integración, se abre Peek para que inicies sesión, con un código de seis cifras que Peek te envía por correo, o con Google o Apple si la pantalla lo ofrece. Tu primer inicio de sesión crea la cuenta; un invitado no puede conectar Home Assistant.
 - **Nada más.** Peek es gratis, y no hay que escribir ningún ID de cliente, secreto ni «Application Credentials». Cada Home Assistant puede conectarse a una sola cuenta de Peek.
 
-La integración se conecta como lo hacen los asistentes. Si Peek dice «Peek aún no puede conectar asistentes a esta cuenta.», todavía no se puede configurar la integración.
+La integración se conecta como lo hacen los asistentes.
 
 ## ¿Cómo instalo la integración de Peek?
 
@@ -80,7 +80,7 @@ Sí. El README trae cuatro automatizaciones listas para usar:
 - un mensaje por la mañana con lo que llega hoy;
 - archivar lo que se ha entregado, cada noche.
 
-Cuando añades paquetes a partir de un texto, Peek añade cada número de seguimiento que encuentra, hasta 10 a la vez, y solo guarda los números y el nombre que le das, así que, cuando puedas, envía solo la parte del correo sobre el envío.
+Cuando añades paquetes a partir de un texto, Peek añade cada número de seguimiento que encuentra, hasta 20 a la vez, y solo guarda los números, el nombre que le das y los enlaces que necesita, así que, cuando puedas, envía solo la parte del correo sobre el envío.
 
 Cuando una de las entidades de Peek está expuesta a Assist («Settings › Voice assistants › Expose»), puedes preguntar «¿qué llega hoy?» o dónde está tu paquete de una tienda. La herramienta de Peek en Assist solo lee: nunca añade, cambia ni archiva paquetes. Lo que devuelve (nombres, tiendas, transportistas, etapas, días previstos y el lugar del último escaneo) va al agente de conversación que hayas elegido, que puede ser un servicio en la nube.
 
@@ -93,7 +93,7 @@ Cuando una de las entidades de Peek está expuesta a Assist («Settings › Voic
 
 Home Assistant solo habla con Peek, en peektracker.com, y guarda los tokens del inicio de sesión en su configuración, como cualquier integración. Su historial registra los recuentos de los sensores y los eventos «Parcel updates», con el nombre del paquete, su transportista, su etapa y su último lugar, pero no las listas de paquetes de los sensores. La tarjeta funciona en tu navegador con los datos del propio Home Assistant y no carga nada de ningún otro sitio.
 
-Para quitarla, borra Peek en «Settings › Devices & services»: Home Assistant le devuelve su acceso a Peek, que olvida la conexión, y tus paquetes siguen en Peek. Si en ese momento no se puede contactar con Peek, o para cortar el acceso de Home Assistant desde el lado de Peek, selecciona «Desconectar» junto a Home Assistant en la web de Peek (no en sus apps), en «Ajustes» → «Entregas» → «Asistentes». Una integración que conserves después muestra «Authentication expired for Peek»; al reconfigurarla empieza el mismo inicio de sesión.
+Para quitarla, borra Peek en «Settings › Devices & services»: Home Assistant le devuelve su acceso a Peek, que olvida la conexión, y tus paquetes siguen en Peek. Si en ese momento no se puede contactar con Peek, o para cortar el acceso de Home Assistant desde el lado de Peek, selecciona «Desconectar» junto a Home Assistant en la web de Peek o en sus apps, en «Ajustes» → «Entregas» → «Asistentes». Una integración que conserves después muestra «Authentication expired for Peek»; al reconfigurarla empieza el mismo inicio de sesión.
 
 :::sources
 - [Peek for Home Assistant: README (en inglés)](https://github.com/plhery/peek-ha) – qué añade, acciones, versiones, instalación, inicio de sesión, la tarjeta, automatizaciones, Assist, privacidad, cómo quitarla

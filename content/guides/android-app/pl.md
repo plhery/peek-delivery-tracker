@@ -4,7 +4,7 @@ description: Peek na Androida jest w Google Play i F-Droid, a także we własnym
 slug: aplikacja-sledzenie-przesylek-android
 picture: Telefon z Androidem z widżetem Przesyłki na ekranie głównym i Pip, paczka z buzią, zerkający znad telefonu.
 published: 2026-11-19
-updated: 2026-12-15
+updated: 2026-12-25
 ---
 
 Peek na Androida jest w [Google Play](https://play.google.com/store/apps/details?id=com.plhery.peekdeliverytracker) i [F-Droid](https://f-droid.org/packages/com.plhery.peekdeliverytracker/), a także we własnym repozytorium F-Droid Peeka i na GitHubie. Wymaga Androida 12 lub nowszego i nie wymaga konta, a do ekranu głównego dodaje widżet „Przesyłki”, do menu udostępniania zaś „Dodaj do Peeka”.
@@ -47,15 +47,15 @@ Powiadomienia w każdej z wersji wyjaśnia poradnik [powiadomienia o dostawie pr
 
 Androida 12 lub nowszego, w obu wersjach. Urządzenie bez tylnego aparatu też może go zainstalować, tylko bez skanera.
 
-Peek jest dostępny w dziesięciu językach: angielskim, niemieckim, francuskim, włoskim, hiszpańskim, portugalskim, brazylijskim portugalskim, polskim, rosyjskim i chińskim uproszczonym. Wybierz jeden w „Ustawienia” › „Preferencje” › „Język” (ustawienia otwiera przycisk Konto u góry ekranu Dostawy) albo w androidowym ustawieniu języka dla poszczególnych aplikacji. Jeśli wybierzesz go w ustawieniach Peeka, „Dodaj do Peeka”, nazwa widżetu w selektorze i skrót „Dodaj przesyłkę” zostaną w języku telefonu; napisy w samym widżecie będą w języku Peeka.
+Peek jest dostępny w jedenastu językach: angielskim, niemieckim, francuskim, włoskim, hiszpańskim, portugalskim, brazylijskim portugalskim, polskim, rosyjskim, ukraińskim i chińskim uproszczonym. Wybierz jeden w „Ustawienia” › „Preferencje” › „Język” (ustawienia otwiera przycisk Konto u góry ekranu Dostawy) albo w androidowym ustawieniu języka dla poszczególnych aplikacji. Jeśli wybierzesz go w ustawieniach Peeka, „Dodaj do Peeka”, nazwa widżetu w selektorze i skrót „Dodaj przesyłkę” zostaną w języku telefonu; napisy w samym widżecie będą w języku Peeka.
 
 ## Czy mogę używać Peeka na Androidzie bez konta?
 
-Tak. Wklej numer przesyłki na pierwszym ekranie, a Peek zacznie ją śledzić i pokaże tylko na tym telefonie; widżet i skrót do najbliższej przesyłki też działają. Ekran Dostawy pokazuje „Wszystkie przesyłki w jednym miejscu” z napisem „Na razie tylko na tym urządzeniu.” i przyciskiem „Zaloguj się”.
+Tak. Wklej numer przesyłki na pierwszym ekranie, a Peek zacznie ją śledzić i pokaże tylko na tym telefonie; widżet i skrót do najbliższej przesyłki też działają. Ekran Dostawy pokazuje „Wszystkie przesyłki w jednym miejscu” z napisem „Na wszystkich urządzeniach i w ChatGPT, dodawane prosto z e-maili – i wiele więcej.” i przyciskiem „Zaloguj się”.
 
 Peek zapomina sprawdzoną przesyłkę 30 dni po doręczeniu; aplikacja zachowuje wtedy jej ostatnią odpowiedź z oznaczeniem „Nie jest już aktualizowana”, dopóki jej nie usuniesz. A „Ustawienia” › „Na tym urządzeniu” › „Zapomnij o wszystkich” usuwa wszystkie naraz. Kopie zapasowe samego telefonu obejmują śledzone na nim przesyłki i preferencje Peeka.
 
-Konto daje tę samą listę na każdym urządzeniu i na peektracker.com, paszport i znajomych, e-maile o dostawie oraz „Dodawaj przesyłki e-mailem” ([dodawanie przesyłek e-mailem](guide:add-parcels-by-email)). Zaloguj się przez „Kontynuuj z Google” albo „Zaloguj się przez e-mail”; na Androidzie nie ma logowania przez Apple. „Wypróbuj demo” na ekranie logowania też nie wymaga konta. Poradnik [korzystanie z Peeka bez konta](guide:account-or-guest) porównuje obie możliwości.
+Konto daje tę samą listę na każdym urządzeniu i na peektracker.com, Znajomych, e-maile o dostawie oraz „Dodawaj przesyłki e-mailem” ([dodawanie przesyłek e-mailem](guide:add-parcels-by-email)). Zaloguj się przez „Kontynuuj z Google”, „Zaloguj się przez e-mail” albo „Kontynuuj z Apple”, które prowadzi przez stronę internetową Peeka. „Wypróbuj demo” na ekranie logowania też nie wymaga konta. Poradnik [korzystanie z Peeka bez konta](guide:account-or-guest) porównuje obie możliwości.
 
 ## Jak dodać widżet Peeka do ekranu głównego?
 

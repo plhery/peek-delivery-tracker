@@ -4,7 +4,7 @@ description: A app grátis do Peek para iPhone, iPad e Mac segue encomendas sem 
 slug: app-seguimento-encomendas-iphone
 picture: Um iPhone com o widget Encomendas no ecrã principal, um iPad e um Mac atrás, e o Pip, a encomenda com cara, a acenar a partir do widget.
 published: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-25
 ---
 
 O Peek para iPhone, iPad e Mac é uma app grátis que segue encomendas de mais de 5500 transportadoras, sem precisares de conta. Adiciona o widget «Encomendas» ao ecrã principal, envia-lhe ligações de seguimento com «Adicionar ao Peek» no menu de partilha ou lê o código de barras da etiqueta com o teu iPhone ou iPad.
@@ -33,11 +33,11 @@ As «Definições» abrem-se a partir do botão Conta, no canto superior direito
 | Adicionar encomendas por e-mail | «Definições» › «Entregas» › «Adicionar encomendas por e-mail», com uma conta; vê [como adicionar encomendas por e-mail](guide:add-parcels-by-email) |
 | Modo escuro | «Definições» › «Preferências» › «Aspeto» e depois «Escuro» |
 | Peek IA | «Definições» › «Preferências» › «Peek IA»; vê [a estimativa do Peek IA](guide:peek-ai) |
-| Assistentes de IA | Não estão na app: vê [o guia dos assistentes](guide:ai-assistants) |
+| Assistentes de IA | «Definições» › «Entregas» › «Assistentes», com uma conta; vê [o guia dos assistentes](guide:ai-assistants) |
 
 ## Posso usar a app do Peek sem conta?
 
-Podes. As encomendas que adicionas ficam listadas só nesse dispositivo, e o widget, «Adicionar ao Peek», o leitor de códigos de barras e a Siri funcionam todos. Entregas mostra «Todas as tuas encomendas num só lugar», com «Por agora, só neste iPhone.» e um botão «Iniciar sessão»; num iPad ou num Mac, a mensagem nomeia esse dispositivo.
+Podes. As encomendas que adicionas ficam listadas só nesse dispositivo, e o widget, «Adicionar ao Peek», o leitor de códigos de barras e a Siri funcionam todos. Entregas mostra «Todas as tuas encomendas num só lugar», com «Em todos os teus dispositivos e no ChatGPT, adicionadas a partir dos teus e-mails, e muito mais.» e um botão «Iniciar sessão».
 
 O Peek esquece uma encomenda procurada sem conta 30 dias depois de ser entregue; a app guarda então a última resposta, marcada «Já não é atualizada», até a apagares. «Definições» › «Neste dispositivo» › «Esquecer todas» esquece-as todas de uma vez.
 
@@ -56,7 +56,7 @@ Adiciona «Encomendas», o único widget do Peek, a partir da galeria de widgets
 
 O guia atual da Apple também te deixa tocar sem largar no ícone do Peek e escolher um tamanho na parte de baixo do menu.
 
-O widget lista as encomendas a caminho e depois as entregues no último dia, pela ordem do Peek. Num widget médio ou grande, tocar numa encomenda abre-a; o pequeno abre a tua lista. Atualiza-se pelo menos de 20 em 20 minutos e à meia-noite, por isso «amanhã» passa a «hoje» mesmo com a app fechada.
+O widget lista as encomendas a caminho e depois as entregues no último dia, pela ordem do Peek. Num widget médio ou grande, tocar numa encomenda abre-a; o pequeno abre a tua lista, ou a encomenda, se só tiver uma. Atualiza-se pelo menos de 20 em 20 minutos e à meia-noite, por isso «amanhã» passa a «hoje» mesmo com a app fechada.
 
 | O widget mostra | O que significa |
 | --- | --- |

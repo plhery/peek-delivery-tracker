@@ -4,7 +4,7 @@ description: Verfolge ein Paket mit Peek ohne Konto und Passwort. Was auf deinem
 slug: sendungsverfolgung-ohne-konto
 picture: Pip, das Paket mit Gesicht, winkt aus einem Handybildschirm, daneben ein Laptop und ein Tablet und zwischen ihnen eine offene Tür.
 published: 2026-11-19
-updated: 2026-12-11
+updated: 2026-12-25
 ---
 
 Um ein Paket mit [Peek](/) zu verfolgen, brauchst du kein Konto: Frag es ab, verfolge es, schalte seine Benachrichtigungen ein und teile es, ohne E-Mail-Adresse und ohne Passwort. Melde dich an, wenn du deine Pakete auf der Website, auf iPhone, iPad, Mac und Android beisammen haben willst, oder für die Extras eines Kontos, etwa Zustell-E-Mails und das Hinzufügen von Paketen per E-Mail.
@@ -18,9 +18,9 @@ Das alles ändert sich, wenn du dich anmeldest:
 | Wie viele Pakete | 100 in der Liste eines Browsers | 100 aktive und 500 insgesamt |
 | Neue Pakete pro Tag | Auf der Website ein paar Abfragen pro Tag und Netzwerk, dann „Für heute sind die Abfragen aufgebraucht“ | Ein Tageskontingent zum Hinzufügen von Paketen |
 | [Benachrichtigungen](guide:parcel-notifications) | Auf der Website „Sag mir Bescheid“ auf der Seite eines Pakets, danach auf Wunsch für jedes Paket in diesem Browser. In den Apps legt Einstellungen › „Mitteilungen“ fest, welche Aktualisierungen jedes Paket auf dem Gerät bekommt, und die Glocke eines Pakets schaltet seine eigenen ab | Einstellungen › „Mitteilungen“ gilt für jedes Paket und kann dir eine E-Mail schicken, wenn eines ankommt |
-| [Pakete per E-Mail hinzufügen](guide:add-parcels-by-email), [KI-Assistenten](guide:ai-assistants) | Nicht verfügbar | Einstellungen › „Pakete per E-Mail hinzufügen“; „Assistenten“, nur auf der Website |
+| [Pakete per E-Mail hinzufügen](guide:add-parcels-by-email), [KI-Assistenten](guide:ai-assistants) | Nicht verfügbar | Einstellungen › „Pakete per E-Mail hinzufügen“ und „Assistenten“ |
 | [Reisepass und Freunde](guide:delivery-passport) | Website: keine Tabs, aber ein zugestelltes Paket aus dem Ausland bietet „Reisepass anlegen“ an. Apps: beide Tabs; der Reisepass zählt die Pakete auf diesem Gerät, Freunde bittet dich, dich anzumelden | Beide Tabs, auf der Website und in jeder App |
-| Einstellungen | Website: Der Zahnrad-Knopf „Einstellungen“ enthält „Präferenzen“, mit „Sprache“ auf der Seite eines Pakets; auf der Startseite steht die Sprache im Menü ganz unten. Apps: „Sendungen“ (mit „Mitteilungen“), „Präferenzen“ und „Auf diesem Gerät“ | „Sendungen“, „Präferenzen“ (mit „Sprache“) und „Konto & Daten“. Auf der Website folgen dir nur „Punkt bei aktualisierten Paketen“ und „Peek AI“ auf deine anderen Geräte |
+| Einstellungen | Website: Der Zahnrad-Knopf „Einstellungen“ enthält „Präferenzen“, mit „Sprache“ auf der Seite eines Pakets; auf der Startseite steht die Sprache im Menü ganz unten. Apps: „Sendungen“ (mit „Mitteilungen“), „Präferenzen“ und „Auf diesem Gerät“ | „Sendungen“, „Präferenzen“ (mit „Sprache“) und „Konto & Daten“. Auf der Website folgen dir nur „Punkt bei aktualisierten Paketen“, „Peek AI“ und „Postleitzahl der Lieferadresse“ auf deine anderen Geräte |
 | Deine Daten | „Jetzt vergessen“ auf der Seite eines Pakets oder „Alle vergessen“; die Apps haben auch „Meine Daten herunterladen“ | „Meine Daten herunterladen“, „Abmelden“, „Konto löschen“ |
 
 Die Anmeldung dauert eine Minute, mit einem Code, den Peek dir per E-Mail schickt:
@@ -33,7 +33,7 @@ Die Anmeldung dauert eine Minute, mit einem Code, den Peek dir per E-Mail schick
 
 ## Brauche ich ein Konto, um ein Paket zu verfolgen?
 
-Nein. Ohne Konto speichert Peek kein Konto und keine E-Mail-Adresse: nur die Sendungsnummer, den Paketdienst, eine Postleitzahl, einen Sendungslink oder Ziffern einer Telefonnummer, falls der Paketdienst sie braucht, den Sendungsverlauf und einen Link zum Paket.
+Nein. Ohne Konto speichert Peek kein Konto und keine E-Mail-Adresse: nur die Sendungsnummer, den Paketdienst, eine Postleitzahl, eine Hausnummer, einen Sendungslink oder Ziffern einer Telefonnummer, falls der Paketdienst sie braucht, die Postleitzahl der Lieferadresse, falls du sie in den „Einstellungen“ gespeichert hast, den Sendungsverlauf und einen Link zum Paket.
 
 Ein Name, den du dem Paket gibst, bleibt auf deinem Gerät und erreicht Peek nie, außer du teilst das Paket als Geschenk (siehe [die Sendungsverfolgung eines Pakets teilen](guide:share-parcel)). Dasselbe gilt für eine private Notiz, die du dazu schreibst, mit ihren Fotos und PDFs, bis du das Paket in einem Konto behältst. Nur das Gerät, das das Paket abgefragt hat, sieht seine ganze Nummer, kann es vergessen und es später in ein Konto übernehmen. Auf der Website stehen deine Pakete unter „Auf diesem Gerät“; der Download-Knopf dort speichert die Liste als Datei.
 
@@ -70,7 +70,7 @@ Die Apps übernehmen ihre Pakete beim Anmelden von selbst ins Konto; Pakete, die
 
 Peek hat keine Passwörter: Es schickt dir einen sechsstelligen Code per E-Mail, der 30 Minuten gilt. Nicht angekommen? [Peeks Hilfe (auf Englisch)](https://peektracker.com/support.html) rät, den Spam-Ordner und die Adresse zu prüfen, eine Minute zu warten und noch einmal „Code per E-Mail senden“ zu wählen.
 
-Die Website bietet auch „Mit Google fortfahren“, das für eine Google-Adresse dasselbe Konto öffnet wie der E-Mail-Code, und „Mit Apple fortfahren“. Die Android-App bietet Apple nie an.
+Die Website und die Apps bieten auch „Mit Google fortfahren“, das für eine Google-Adresse dasselbe Konto öffnet wie der E-Mail-Code, und „Mit Apple fortfahren“.
 
 ## Wie lösche ich mein Peek-Konto oder meine Daten?
 
@@ -91,7 +91,7 @@ Das Löschen entfernt auch deine geteilten Links, Anmeldungen für Benachrichtig
 Alle haben „Präferenzen“, mit oder ohne Konto, auf der Website und in den Apps; wo, zeigt die Tabelle oben.
 
 - **„Darstellung“**: „System“ (folgt deinem Gerät), „Hell“ oder „Dunkel“.
-- **„Sprache“**: Englisch, Deutsch, Französisch, Italienisch, Spanisch, Portugiesisch, brasilianisches Portugiesisch, Polnisch, Russisch oder vereinfachtes Chinesisch.
+- **„Sprache“**: Englisch, Deutsch, Französisch, Italienisch, Spanisch, Portugiesisch, brasilianisches Portugiesisch, Polnisch, Russisch, Ukrainisch oder vereinfachtes Chinesisch.
 - **„Zeitformat“**: „24 Stunden“, „12 Stunden“ oder Automatisch.
 - **„Entfernung“** und **„Gewicht“**: Kilometer oder Meilen, Kilogramm oder Pfund. Stehen sie auf Automatisch, folgen sie deinem Gerät; mit Pfund werden Paketgrößen auch in Zoll angegeben.
 - **„Punkt bei aktualisierten Paketen“**: „Ein Punkt erscheint bei einem Paket, bei dem sich seit dem letzten Öffnen etwas getan hat.“
@@ -114,5 +114,5 @@ Wie du Peek für Benachrichtigungen auf den Home-Bildschirm eines iPhones legst,
 - [Peek: Einstellungen unter Android](https://github.com/plhery/peek-delivery-tracker/blob/main/android/app/src/main/kotlin/com/plhery/peekdeliverytracker/ui/settings/SettingsSheet.kt) – dasselbe unter Android
 - [Peek: Grenzen (auf Englisch)](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md) – 100 aktive und 500 Pakete, die Tageskontingente
 - [Peek: deutsche Texte](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/de.json) – jede hier zitierte Beschriftung
-- [Peek: README (auf Englisch)](https://github.com/plhery/peek-delivery-tracker/blob/main/README.md) – zehn Sprachen, Einheiten auf Automatisch, keine Werbung
+- [Peek: README (auf Englisch)](https://github.com/plhery/peek-delivery-tracker/blob/main/README.md) – elf Sprachen, Einheiten auf Automatisch, keine Werbung
 :::

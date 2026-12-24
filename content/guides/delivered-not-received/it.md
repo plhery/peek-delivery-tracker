@@ -4,7 +4,7 @@ description: Il tracking dice consegnato ma il pacco non c'è? I controlli da fa
 slug: pacco-consegnato-ma-non-ricevuto
 picture: Una porta chiusa, una notifica con la spunta verde, la sagoma vuota di un pacco sullo zerbino e Pip preoccupato.
 published: 2026-10-09
-updated: 2026-11-17
+updated: 2026-12-25
 ---
 
 Se il tracking dice consegnato ma il pacco non ce l'hai, non darlo per perso: «consegnato» è una scansione sul palmare del corriere, non la prova che il pacco è arrivato a te. Cerca nel tracking una foto o un nome, guarda nei soliti posti e aspetta un giorno. Se non salta fuori, scrivi al venditore, non al corriere: in Italia, se hai comprato da un'azienda, il pacco resta a rischio del venditore finché non lo hai materialmente in mano. In Ticino questa tutela non c'è, ma per un pacco spedito in Svizzera con [la Posta](carrier:swiss-post) puoi aprire tu una ricerca.
@@ -120,7 +120,7 @@ Spesso sì, come ultima strada:
 
 ### Peek può trovare il mio pacco?
 
-No. [Peek](/) mostra solo quello che pubblica il corriere e non può contattarlo né fare reclamo per te. Però, quando il pacco è in consegna, mentre lo hai aperto sullo schermo o hai le notifiche attive, lo ricontrolla fino a ogni 2 minuti (il giorno stesso, dalle 6.00 ora locale e finché risponde il tracking del corriere stesso) e può mandarti una notifica: così arrivi alla porta poco dopo la scansione «consegnato». Quando rispondono servizi di tracciamento come 17TRACK, quel giorno lo controlla fino a ogni 15 minuti, solo mentre lo hai aperto o hai le notifiche attive, e alcuni corrieri hanno un intervallo più lungo (ogni ora GLS in Germania, Austria, Svizzera, Francia, Paesi Bassi, Polonia, Cechia, Slovacchia, Ungheria, Romania e Slovenia, DHL eCommerce in Polonia, Royal Mail, China Post, Morning Global, Kuwait Post, PasarEX e Correos de Costa Rica; ogni ora, e ogni 30 minuti quando il pacco è in consegna, Correios in Brasile; ogni 30 minuti PostNL, USPS, GOFO negli Stati Uniti, Cainiao, J&T Express in Brasile e Onlog Express; ogni 30 minuti, e ogni 10 minuti quando il pacco è in consegna, Poste Italiane; ogni 15 minuti un ordine Amazon seguito con il link di tracciamento condiviso da Amazon). Cosa non può vedere nessun tracker lo spiega [la guida al tracking universale](guide:universal-tracker).
+No. [Peek](/) mostra solo quello che pubblica il corriere e non può contattarlo né fare reclamo per te. Però, quando il pacco è in consegna, mentre lo hai aperto sullo schermo o hai le notifiche attive, lo ricontrolla fino a ogni 2 minuti (il giorno stesso, dalle 6.00 ora locale e finché risponde il tracking del corriere stesso) e può mandarti una notifica: così arrivi alla porta poco dopo la scansione «consegnato». Quando rispondono servizi di tracciamento come 17TRACK, quel giorno lo controlla fino a ogni 15 minuti, solo mentre lo hai aperto o hai le notifiche attive, e alcuni corrieri hanno un intervallo più lungo (per esempio ogni ora per Royal Mail e per GLS in Germania, ogni 30 minuti per PostNL e USPS). Cosa non può vedere nessun tracker lo spiega [la guida al tracking universale](guide:universal-tracker).
 
 ### Pacco rubato: serve la denuncia?
 
@@ -156,5 +156,5 @@ Puoi farla, ma nessuna delle regole qui sopra la pone come condizione per il rim
 - [Centro Europeo Consumatori Italia: Rimborso tramite chargeback (gennaio 2021)](https://www.euroconsumatori.org/it/download/extoXXMnP.pdf) – chargeback per merce non consegnata
 - [ACSI: Il chargeback, un'arma in più](https://www.acsi.ch/wp-content/uploads/2025/02/Chargeback.pdf) – prima il commerciante, formulario entro 30 giorni dalla fattura
 - [Vinted: Termini e condizioni di Vinted Pro](https://www.vinted.it/pro-terms-and-conditions) – 14 giorni per gli ordini dai Seller Pro
-- [Peek: home page](https://peektracker.com/it) – «Ogni 2 min il giorno di consegna»
+- [Peek: home page](https://peektracker.com/it) – «Anche ogni 2 min il giorno di consegna»
 :::

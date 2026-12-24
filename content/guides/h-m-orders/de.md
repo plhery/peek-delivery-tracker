@@ -4,7 +4,7 @@ description: Wo du deine H&M-Bestellung in Deutschland, Österreich und der Schw
 slug: hm-sendungsverfolgung
 picture: Ein Mantel auf einem Bügel an einer Kleiderstange, ein Stapel gefalteter Pullover und ein Lieferwagen, und Pip steht auf den Pullovern.
 published: 2026-10-26
-updated: 2026-11-10
+updated: 2026-12-25
 ---
 
 Du verfolgst eine H&M-Bestellung über den Link in der Versandbestätigung oder in deinem Kundenkonto: Bestellung öffnen, „Diese Bestellung verfolgen“. In Deutschland liefern DHL und Deutsche Post, für Express DPD; in Österreich DPD, die Österreichische Post oder GLS; in der Schweiz die Post oder Planzer. Zeigt die Sendungsverfolgung „zugestellt“, das Paket ist aber nicht da, frag Haushalt und Nachbarn und melde dich dann bei H&M.
@@ -138,7 +138,7 @@ Ja, mit der Sendungsnummer des Paketdiensts: Füg sie in [Peek](/) ein. So sehen
 | Die Post (Schweiz) | 18 Ziffern, beginnend mit `98` oder `99`, wie `990000000000000000` |
 | Planzer | 13 Ziffern, beginnend mit `99990`, wie `9999000000000` |
 
-Peek erkennt diese Nummern allein an ihrer Form. Reine Ziffernfolgen von DPD, GLS oder der Österreichischen Post und manche DHL-Nummern teilen ihre Form mit anderen Paketdiensten: Peek fragt dann die wahrscheinlichen Paketdienste und zeigt den, der die Nummer kennt. Kennen sie mehrere, tipp auf „Wählen“; zeigt Peek den falschen, tipp auf „Ändern“ und wähl den richtigen Paketdienst. Eine Instabox-Nummer fügst du ein, tippst auf „Ändern“ und wählst Instabox. Für ein Paket einer anderen Marke, deren Paketdienst H&M nicht nennt, füg die Nummer trotzdem ein: Peek verfolgt mehr als 5.500 Paketdienste. Kommt die Bestellung in mehreren Paketen, füg jede Nummer hinzu.
+Peek erkennt diese Nummern allein an ihrer Form. Reine Ziffernfolgen von DPD, GLS oder der Österreichischen Post und manche DHL-Nummern teilen ihre Form mit anderen Paketdiensten: Peek fragt dann die wahrscheinlichen Paketdienste und zeigt den, der die Nummer kennt. Kennen sie mehrere, wähl deinen; zeigt Peek den falschen, tipp auf „Ändern“ und wähl den richtigen Paketdienst. Eine Instabox-Nummer fügst du ein, tippst auf „Ändern“ und wählst Instabox. Für ein Paket einer anderen Marke, deren Paketdienst H&M nicht nennt, füg die Nummer trotzdem ein: Peek verfolgt mehr als 5.500 Paketdienste. Kommt die Bestellung in mehreren Paketen, füg jede Nummer hinzu.
 
 Sobald ein Paket in Zustellung ist, fragt Peek bei Paketdiensten, die es direkt abruft, bis zu alle 2 Minuten nach, oder alle 5 Minuten, wenn die Abfrage einen Browser öffnen muss (am Tag der Zustelltour ab 6 Uhr Ortszeit oder, wenn der Paketdienst ein Zeitfenster nennt, ab einer halben Stunde vor dessen Beginn, und solange der Paketdienst selbst antwortet). Für GLS in Österreich gilt ein längerer Abstand, stündlich, und über Tracking-Dienste wie 17TRACK fragt Peek alle 15 Minuten nach.
 

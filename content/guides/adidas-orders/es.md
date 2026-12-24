@@ -4,7 +4,7 @@ description: Dónde seguir tu pedido de adidas en España, quién lo entrega, cu
 slug: seguimiento-pedido-adidas
 picture: Dos cajas de zapatillas, una abierta con un par de zapatillas dentro, una furgoneta de reparto, y Pip de pie sobre la caja cerrada.
 published: 2026-10-26
-updated: 2026-10-26
+updated: 2026-12-25
 ---
 
 Sigues un pedido de adidas en su página de seguimiento de pedidos, con tu número de pedido y tu correo electrónico, y el paquete en el enlace del correo de confirmación del envío. En España, adidas envía con Correos o CTT Express, y con UPS el envío exprés. Si consta como entregado y no lo tienes, espera 24 horas y reporta un problema de entrega desde el seguimiento del pedido.
@@ -123,7 +123,7 @@ Sí: pega en [Peek](/) el número de seguimiento del correo de confirmación del
 - CTT Express: 22 cifras, que empiezan por `00`, cuatro cifras más y otra vez `00`.
 - UPS: `1Z` y 16 letras o cifras.
 
-Para un transportista que esta guía no nombra, pega su número igualmente: Peek sigue a más de 5500 transportistas. Si su forma la comparten varios, Peek pregunta a los probables y muestra el que conoce el número. Si lo conocen varios, pulsa «Elegir»; si muestra el que no es, pulsa «Cambiar» y elige el correcto. Los números de devolución funcionan igual.
+Para un transportista que esta guía no nombra, pega su número igualmente: Peek sigue a más de 5500 transportistas. Si su forma la comparten varios, Peek pregunta a los probables y muestra el que conoce el número. Si lo conocen varios, elige el tuyo; si muestra el que no es, pulsa «Cambiar» y elige el correcto. Los números de devolución funcionan igual.
 
 Si un paquete cambia de transportista por el camino y el primero nombra al que lo coge, Peek conserva el historial desde el principio y sigue al nuevo. Peek muestra lo que publica el transportista. Las reclamaciones, los reembolsos y las devoluciones se quedan con adidas.
 

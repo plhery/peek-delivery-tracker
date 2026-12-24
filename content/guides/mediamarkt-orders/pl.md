@@ -4,7 +4,7 @@ description: Śledzenie zamówienia MediaMarkt w Polsce: kiedy przychodzi numer 
 slug: sledzenie-zamowienia-mediamarkt
 picture: Płaskie pudło z telewizorem i mała paczka obok furgonetki kurierskiej, wesoły Pip i sklep z szyldem odbioru.
 published: 2026-10-17
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 W Polsce MediaMarkt (mediamarkt.pl) wysyła zamówienia głównie przez InPost (Paczkomat 24/7 lub kurier, darmowa dostawa od 99 zł, zwykle w 48 godzin w dni robocze) albo do odbioru w markecie nawet w 29 minut. Numer przesyłki dostajesz mailem w dniu nadania, a status zamówienia sprawdzisz też na koncie, u asystenta eMMa na czacie lub SMS-em (735 702 222); zamówienia Marketplace wysyła bezpośrednio sprzedawca.
@@ -131,7 +131,7 @@ Gdzie jest numer zwrotu i kiedy wrócą pieniądze: [śledzenie zwrotów](guide:
 
 ## Czy mogę śledzić paczkę z MediaMarkt w Peek?
 
-Tak, numerem przesyłki. Skopiuj go z maila i wklej do [Peek](/). Peek sam rozpoznaje po kształcie numery DPD Polska z 13 cyframi i literą, a także link śledzenia z inpost.pl z numerem w adresie. Gdy kilka firm ma numery tego samego kształtu, jak 24 cyfry InPostu, bpost i Austrian Post albo 14 cyfr DPD, Peek pyta prawdopodobnych przewoźników i pokazuje tego, który zna numer. Jeśli zna go kilku, naciśnij „Wybierz”; jeśli pokaże złego, naciśnij „Zmień” i wybierz przewoźnika z maila MediaMarkt.
+Tak, numerem przesyłki. Skopiuj go z maila i wklej do [Peek](/). Peek sam rozpoznaje po kształcie numery DPD Polska z 13 cyframi i literą, a także link śledzenia z inpost.pl z numerem w adresie. Gdy kilka firm ma numery tego samego kształtu, jak 24 cyfry InPostu, bpost i Austrian Post albo 14 cyfr DPD, Peek pyta prawdopodobnych przewoźników i pokazuje tego, który zna numer. Jeśli zna go kilku, wybierz swojego; jeśli pokaże złego, naciśnij „Zmień” i wybierz przewoźnika z maila MediaMarkt.
 
 Numer Rabena (15 cyfr zaczynających się od 27) może też należeć do BRT albo Yundy, więc Peek pyta prawdopodobnych przewoźników. Możesz też wkleić cały link śledzenia z myraben.com albo nacisnąć „Zmień” i wybrać Raben. Produkt od sprzedawcy Marketplace jedzie z kurierem, którego wybrał sprzedawca: Peek rozpozna przewoźnika spośród ponad 5500.
 

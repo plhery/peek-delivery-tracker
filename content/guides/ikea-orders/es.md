@@ -4,7 +4,7 @@ description: Seguimiento de pedidos IKEA España: «Sigue y gestiona tu pedido»
 slug: seguimiento-pedido-ikea
 picture: Una pila de cajas planas alargadas, una llave Allen, un camión de reparto y Pip encima de la caja de arriba.
 published: 2026-10-18
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 Puedes seguir cualquier pedido online de IKEA España (Península) en «Sigue y gestiona tu pedido» con tu número de pedido y el correo o teléfono de la compra. Los pedidos pequeños (hasta 25 kg) viajan por paquetería con SEUR o Correos (unos 3 a 6 días laborables) y llevan número de seguimiento del transportista; los muebles medianos o voluminosos llegan en camión con el transportista de IKEA en una franja horaria y se siguen en la web de IKEA.
@@ -141,7 +141,7 @@ Dónde está el número de seguimiento de la devolución: [seguimiento de devolu
 
 ## ¿Puedo seguir un paquete de IKEA en Peek?
 
-Sí, los paquetes: pega el número de SEUR o Correos en [Peek](/). Peek reconoce solo por la forma los números de Correos de la tabla. Los de SEUR, de 14 cifras, y los de [Correos Express](carrier:correos-express), de 16, comparten forma con otros transportistas. Peek pregunta a los transportistas probables y muestra el que conoce el número. Si lo conocen varios, pulsa «Elegir»; si muestra el que no es, pulsa «Cambiar» y elige el del enlace del correo de IKEA. Si recibes varios números, añade cada uno. Si te lo entrega otra agencia, pega su número igualmente: Peek sigue a más de 5500 transportistas.
+Sí, los paquetes: pega el número de SEUR o Correos en [Peek](/). Peek reconoce solo por la forma los números de Correos de la tabla. Los de SEUR, de 14 cifras, y los de [Correos Express](carrier:correos-express), de 16, comparten forma con otros transportistas. Peek pregunta a los transportistas probables y muestra el que conoce el número. Si lo conocen varios, elige el tuyo; si muestra el que no es, pulsa «Cambiar» y elige el del enlace del correo de IKEA. Si recibes varios números, añade cada uno. Si te lo entrega otra agencia, pega su número igualmente: Peek sigue a más de 5500 transportistas.
 
 Sigue las entregas en camión en «Sigue y gestiona tu pedido» de IKEA y con el aviso de la franja del mismo día.
 

@@ -13,8 +13,8 @@ using Peek involves.
 - Your email address, account ID, session metadata, authentication security
   events, the language your apps use, basic Google profile data when you
   choose Google sign-in, and Apple's identifier for you when you choose Sign in
-  with Apple, which the Android app does not offer. Apple shares only an email
-  address, which can be a private relay address that forwards to yours.
+  with Apple. Apple shares only an email address, which can be a private relay
+  address that forwards to yours.
 - Parcel labels, tracking numbers, carrier selection, tracking history, status,
   timestamps, the operational location a carrier attaches to each scan — the
   city, region, country, and the postcode or name of the depot, parcel shop or
@@ -36,13 +36,13 @@ using Peek involves.
   the page is first read, so that it can open the page again as the same
   visitor. A link that names no parcel yet is kept as an order when the page
   gives one, or as a wait with the name the parcel will take, and read again
-  every few hours. Once it names parcels, it stays with them and is read again
-  twice a day, for 60 days at most, for the parcels the shop ships later. Only
-  the parcels' numbers and carriers, the order's number and date, and where the
-  shop says the order and each parcel stand are taken from it. You can open the
-  shop's page from the parcel or the order. The link and its cookies are
-  deleted with the order or a day after the last of its parcels, or when a
-  wait's 14 days end.
+  every few hours, then once a day after 14 days. Once it names parcels, it
+  stays with them and is read again twice a day, for 60 days at most, for the
+  parcels the shop ships later. Only the parcels' numbers and carriers, the
+  order's number and date, and where the shop says the order and each parcel
+  stand are taken from it. You can open the shop's page from the parcel or the
+  order. The link and its cookies are deleted with the order or a day after the
+  last of its parcels, or when a wait's 14 days end.
 - Web Push subscription endpoints, encryption keys, browser user agent, native
   iPhone APNs device token or Android Firebase Cloud Messaging registration
   token, or, in the Android app without Google's services, its random
@@ -69,7 +69,7 @@ using Peek involves.
   confirmation for three days. They stay stored until a newer confirmation
   replaces them, another email is recorded after those three days, or you
   renew or delete the forwarding address or delete your account. An email
-  whose subject and sender are about no parcel, such as a newsletter, is
+  whose subject, sender and links are about no parcel, such as a newsletter, is
   ignored: only that it came, its sender's name and that it was ignored are
   recorded. Each email the service reads is kept as it
   came, with your account's id and when it came, for 30 days. It is used to
@@ -91,11 +91,12 @@ using Peek involves.
   later emails.
 - When you connect an assistant or make a personal token: its name, the site
   or app it answers to, what you allowed it (to see your parcels, to add
-  them, to edit or archive them), when you connected it and when it last used Peek, and
-  its keys, kept only as fingerprints that cannot be turned back into them. Of
-  a text the assistant sends to add parcels, the service keeps only the
-  tracking numbers it adds, the private tracking link a carrier needs, the
-  name given and a shop's link it keeps, as below, never the text itself.
+  them, to edit, archive or delete them), when you connected it and when it last
+  used Peek, and its keys, kept only as fingerprints that cannot be turned back
+  into them. Of a text the assistant sends to add parcels, the service keeps
+  only the tracking numbers it adds, the private tracking link a carrier needs,
+  the name, note, shop and postcode given and a shop's link it keeps, as above,
+  never the text itself.
 - The links you make to share a parcel or to follow one without an account, and
   what each link shows.
 - What you answer when a parcel's page asks whether it is right, and what an
@@ -226,7 +227,7 @@ To get a parcel's history, the service sends its tracking number to the
 carrier. When needed, it also asks other carriers the number could belong to, a
 carrier that takes the parcel over on its way, and universal tracking services
 such as Ship24, 17TRACK and the Universal Postal Union. The
-carriers and services it can ask are listed in the open-source
+carriers and services it can ask are listed in the public
 [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper).
 A postcode or private link you supply goes to the carrier it is for; 17TRACK
 also receives the postcode and the parcel's carrier. In an
@@ -241,13 +242,13 @@ shares it. Dachser's link shows more than the journey: the service keeps
 the recipient's name and address it shows and discards its sender, contact and
 document fields.
 
-J&T Express Mexico and J&T Express China show a parcel only with the last four
-digits of the recipient's or sender's phone, so their parcels have an optional
-field for them. If you fill it in, the service keeps those four digits with the
-parcel and sends them to that carrier with each check, and to no other carrier
-or tracking service. They never go into a link, a notification or analytics.
-Like tracking numbers and postcodes, server logs and error reports can include
-them. They are deleted when you clear the field, choose another
+Some carriers, such as J&T Express China and JD Logistics, show a parcel only
+with the last four digits of the recipient's or sender's phone, so their parcels
+have an optional field for them. If you fill it in, the service keeps those four
+digits with the parcel and sends them to that carrier with each check, and to no
+other carrier or tracking service. They never go into a link, a notification or
+analytics. Like tracking numbers and postcodes, server logs and error reports
+can include them. They are deleted when you clear the field, choose another
 carrier for the parcel, delete or forget the parcel, or delete your account.
 
 Browser push services receive encrypted Web Push messages; Apple processes the
@@ -387,13 +388,13 @@ unrelated to your account, your parcels and the device's own identifiers. Once
 a day when you open Peek, and again when you sign in, it is sent to the service
 on its own, with the platform, whether you are signed in and how many parcels
 the device follows; it never travels with another request. The service keeps
-only a keyed hash of it, with the first and last day it was seen, on how many
-days, the first day it was seen without an account and signed in, and that
-parcel count; never your IP address, an account, a link or a tracking number.
-The counts made from it only measure how Peek is used and are never combined
-with other data. Your device replaces the identifier after 13 months. The
-service deletes a hash not seen for 90 days, and every hash 25 months after it
-was first seen.
+only a keyed hash of it, with the platform, the first and last day it was seen,
+on how many days, the first day it was seen without an account and signed in,
+and that parcel count; never your IP address, an account, a link or a tracking
+number. The counts made from it only measure how Peek is used and are never
+combined with other data. Your device replaces the identifier after 13 months.
+The service deletes a hash not seen for 90 days, and every hash 25 months after
+it was first seen.
 
 The identifier stays on your device until it is replaced, or until you delete
 the app's or the site's data: removing the app from an iPhone or iPad deletes
@@ -417,11 +418,12 @@ sent when the website sends nothing to Umami.
 ## Following a parcel without an account
 
 You can follow a parcel without signing in. The service then stores its
-tracking number, the carrier, a postcode, tracking link or phone digits if the
-carrier needs them, the tracking history, and a link to the parcel. No account or email
-address is stored. A name you give the parcel stays in your browser or in the
-iPhone or Android app, and in the part of a link after `#`, which is not sent
-to the service, unless you share the parcel as a gift, as described below.
+tracking number, the carrier, a postcode, house number, tracking link or phone
+digits if the carrier needs them, the tracking history, and a link to the
+parcel. No account or email address is stored. A name you give the parcel stays
+in your browser or in the iPhone or Android app, and in the part of a link after
+`#`, which is not sent to the service, unless you share the parcel as a gift, as
+described below.
 
 Your device keeps a key that shows it made the lookup; the service stores only
 a hash of that key. Anyone who has the link can see the parcel's status and
@@ -516,11 +518,12 @@ APNs device token, Firebase Cloud Messaging registration token, or installation
 token with its UnifiedPush endpoint and encryption keys, with its
 language, which updates to announce, and whether the device that made the lookup
 turned notifications on. This is deleted when the parcel is delivered or
-returned, when the browser or phone turns notifications off, its push
-subscription ends or Apple, Google or the distributor says the token or endpoint is no longer valid, when the link
-is forgotten, and, for everyone but the device that made the lookup, when
-sharing is stopped. The notifications carry the parcel's status and never its
-number or name; a gift's do not say where it is before it arrives.
+returned, or up to three days later while that may still change, when the
+browser or phone turns notifications off, its push subscription ends or Apple,
+Google or the distributor says the token or endpoint is no longer valid, when
+the link is forgotten, and, for everyone but the device that made the lookup,
+when sharing is stopped. The notifications carry the parcel's status and never
+its number or name; a gift's do not say where it is before it arrives.
 
 Your browser is asked for notifications, and creates its push subscription,
 only when you choose "Turn on". Once they are on for a parcel, you can have them
@@ -590,8 +593,8 @@ Friends uses a nickname you choose, separate from your sign-in profile. There
 is no public directory or contact upload. Only people you connect with through
 a single-use invitation can see your friend card. Invitations expire after
 seven days. Current invitation keys are stored in an access-restricted table
-and removed when accepted or revoked. Anyone holding a link can preview your
-nickname and choose to accept after signing in; the link is an invitation
+and stop working when accepted or revoked. Anyone holding a link can preview
+your nickname and choose to accept after signing in; the link is an invitation
 credential. Older invitation formats use a separately hashed acceptance token.
 
 You choose whether to share your delivered-parcel count, average journey
@@ -643,19 +646,19 @@ Disconnecting an assistant or deleting a personal token removes it and its
 keys. A connection unused for 60 days, whose keys have all expired, is removed
 the next time you open the list or connect an assistant.
 
-Use **Download my data** in the account menu for a machine-readable export,
-including your Friends profile and connections, and each parcel's note with
-its files' names, types and sizes. Use **Delete account** to
+Use **Download my data** in Settings › Account & data for a machine-readable
+export, including your Friends profile and connections, and each parcel's note
+with its files' names, types and sizes. Use **Delete account** to
 permanently delete the Auth user and, with it, your parcels, tracking events,
 notes and their files, shared links, browser subscriptions, native device registrations, delivery
 acknowledgements, delivery email records, forwarding address and kept emails, connected
 assistants and personal tokens, and your Friends
 profile, connections and invitations. If you use Sign in with Apple, the iPhone app asks you to
 sign in with Apple once more, and the service asks Apple to revoke Peek's
-access to your Apple ID before deleting your account; the Android app, which
-has no Sign in with Apple, deletes the account without that step. Deletion
-cannot remove data already sent to a carrier or data a processor must retain
-for security or legal obligations.
+access to your Apple ID before deleting your account; the Android app and the
+website delete the account without that step. Deletion cannot remove data
+already sent to a carrier or data a processor must retain for security or legal
+obligations.
 
 The browser stores the Supabase session, application preferences, an offline
 application shell, and an account-scoped offline parcel snapshot. A language
@@ -669,10 +672,10 @@ the address as it opens and puts it in the field, and nothing is looked up until
 you track it. The number checker names a carrier from the number's
 shape in your browser, without sending the number anywhere. The
 iPhone app stores its session
-in Keychain and a protected account-scoped parcel snapshot; it requests a
-current APNs token from Apple instead of persisting that token locally. It
-stores a random installation identifier and the Home Screen widget preferences
-on the device. The Android app keeps its
+in Keychain and a protected account-scoped parcel snapshot; with an account, it
+requests a current APNs token from Apple instead of persisting that token
+locally. It stores a random installation identifier and the Home Screen widget
+preferences on the device. The Android app keeps its
 session and an account-scoped parcel snapshot in the app's private storage; its
 home-screen widgets and its place in Android's share menu read only what is
 already on the phone. Each snapshot can include tracking history, a private

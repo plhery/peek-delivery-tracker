@@ -4,7 +4,7 @@ description: Laut Sendungsverfolgung zugestellt, aber kein Paket da? Wo du suchs
 slug: paket-zugestellt-aber-nicht-erhalten
 picture: Eine geschlossene Haustür, eine Mitteilung mit grünem Haken, auf der Fußmatte der gestrichelte Umriss eines Pakets mit Fragezeichen und ein besorgter Pip.
 published: 2026-10-09
-updated: 2026-11-17
+updated: 2026-12-25
 ---
 
 Die Sendungsverfolgung sagt „zugestellt“, aber bei dir ist kein Paket? Dann ist es noch lange nicht verloren: „Zugestellt“ ist nur ein Scan im Handgerät des Zustellers, kein Beweis, dass das Paket bei dir angekommen ist. Schau nach, an wen oder wohin es laut Sendungsverfolgung ging, such die üblichen Stellen ab und warte ein, zwei Tage. Fehlt es dann immer noch, wende dich an den Händler, nicht an den Paketdienst. Der Händler hat den Paketdienst beauftragt, und hast du bei einem Shop bestellt, trägt er in Deutschland und Österreich das Risiko, bis du das Paket wirklich in den Händen hältst.
@@ -123,7 +123,7 @@ Oft, als letzter Schritt. Schreib vorher dem Händler, denn Banken wollen sehen,
 
 ### Kann Peek mein Paket finden?
 
-Nein. [Peek](/) zeigt wie [jeder Paket-Tracker](guide:universal-tracker) nur, was der Paketdienst veröffentlicht, und kann weder den Paketdienst kontaktieren noch für dich reklamieren. Ist ein Paket in Zustellung, fragt Peek aber bis zu alle 2 Minuten nach, solange du es geöffnet hast oder Mitteilungen eingeschaltet sind (am Tag der Zustelltour ab 6:00 Uhr Ortszeit und solange der Paketdienst selbst antwortet), und kann dir eine Mitteilung schicken, sobald es zugestellt ist. So stehst du kurz nach dem Scan an der Tür. Über Tracking-Dienste wie 17TRACK fragt Peek an diesem Tag bis zu alle 15 Minuten nach, solange du das Paket geöffnet hast oder Mitteilungen eingeschaltet sind, und einige Paketdienste setzen einen längeren Abstand (stündlich GLS in Deutschland, Österreich, der Schweiz, Frankreich, den Niederlanden, Polen, Tschechien, der Slowakei, Ungarn, Rumänien und Slowenien, DHL eCommerce in Polen, Royal Mail, China Post, Morning Global, Kuwait Post, PasarEX und Correos de Costa Rica; stündlich und alle 30 Minuten, sobald das Paket in Zustellung ist, Correios in Brasilien; alle 30 Minuten PostNL, USPS, GOFO in den USA, Cainiao, J&T Express in Brasilien und Onlog Express; alle 30 Minuten und alle 10 Minuten, sobald das Paket in Zustellung ist, Poste Italiane; alle 15 Minuten eine Amazon-Bestellung, der Peek über den geteilten Tracking-Link von Amazon folgt).
+Nein. [Peek](/) zeigt wie [jeder Paket-Tracker](guide:universal-tracker) nur, was der Paketdienst veröffentlicht, und kann weder den Paketdienst kontaktieren noch für dich reklamieren. Ist ein Paket in Zustellung, fragt Peek aber bis zu alle 2 Minuten nach, solange du es geöffnet hast oder Mitteilungen eingeschaltet sind (am Tag der Zustelltour ab 6:00 Uhr Ortszeit und solange der Paketdienst selbst antwortet), und kann dir eine Mitteilung schicken, sobald es zugestellt ist. So stehst du kurz nach dem Scan an der Tür. Über Tracking-Dienste wie 17TRACK fragt Peek an diesem Tag bis zu alle 15 Minuten nach, solange du das Paket geöffnet hast oder Mitteilungen eingeschaltet sind, und einige Paketdienste setzen einen längeren Abstand (zum Beispiel stündlich bei Royal Mail und bei GLS in Deutschland, alle 30 Minuten bei PostNL und USPS).
 
 ### Soll ich den Diebstahl bei der Polizei anzeigen?
 

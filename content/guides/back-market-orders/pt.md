@@ -4,7 +4,7 @@ description: Seguimento de encomendas Back Market em Portugal (UPS, FedEx, DHL E
 slug: seguimento-encomenda-back-market
 picture: Um telemóvel e um portátil recondicionados com uma etiqueta verde ao lado de uma carrinha de entregas, e o Pip de pé sobre o portátil.
 published: 2026-10-27
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 No Back Market Portugal (backmarket.pt), cada encomenda de telemóvel, portátil ou aparelho recondicionado é preparada e enviada pelo vendedor (recondicionador profissional) com a transportadora que escolhe, por exemplo UPS, FedEx ou DHL Express, as que a ajuda do Back Market em Portugal nomeia. O número de seguimento chega em 24 horas no e-mail de envio e em «Encomendas» na tua conta. Se a encomenda se atrasar, se perder ou chegar danificada, abre «Encomendas» > «Obter ajuda» (o Back Market pode intervir se o vendedor não resolver). Tens 30 dias de devolução e 24 meses de garantia comercial.
@@ -106,7 +106,7 @@ Sim, com o número de seguimento da transportadora: copia-o de «Acompanhar a mi
 | UPS | `1Z` e 16 letras ou algarismos, como `1Z0000000000000000` |
 | DHL Express | `JD01` e 16 algarismos, como `JD014600000000000000` |
 
-Os números de 12 algarismos da FedEx e os de 10 algarismos da DHL Express têm a mesma forma que os de outras transportadoras. O Peek pergunta às prováveis e mostra a que conhece o número. Se várias o conhecerem, carrega em «Escolher»; se mostrar a errada, carrega em «Alterar» e escolhe a transportadora certa. Para uma transportadora que este guia não nomeia, cola o número na mesma: o Peek segue mais de 5500 transportadoras. Se receberes várias encomendas, adiciona cada número.
+Os números de 12 algarismos da FedEx e os de 10 algarismos da DHL Express têm a mesma forma que os de outras transportadoras. O Peek pergunta às prováveis e mostra a que conhece o número. Se várias o conhecerem, escolhe a tua; se mostrar a errada, carrega em «Alterar» e escolhe a transportadora certa. Para uma transportadora que este guia não nomeia, cola o número na mesma: o Peek segue mais de 5500 transportadoras. Se receberes várias encomendas, adiciona cada número.
 
 Se uma encomenda mudar de transportadora pelo caminho e a primeira indicar a que a recebe, o Peek mantém o histórico desde o início e segue a nova. O Peek mostra o que a transportadora publica. As reclamações, os reembolsos, as devoluções e as reparações em garantia ficam com o Back Market e o vendedor.
 

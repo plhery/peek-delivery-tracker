@@ -4,7 +4,7 @@ description: Dove vende El Corte Inglés, se spedisce in Italia, chi consegna il
 slug: tracciare-ordine-el-corte-ingles
 picture: Un grande magazzino con una tenda verde, un furgone delle consegne davanti alla porta e Pip accanto a una scatola incartata da regalo.
 published: 2026-10-17
-updated: 2026-10-17
+updated: 2026-12-25
 ---
 
 El Corte Inglés vende online in Spagna, su elcorteingles.es, e in Portogallo, su elcorteingles.pt. All'estero, il sito spagnolo elenca solo Germania, Francia, Belgio, Paesi Bassi e Irlanda: l'Italia non è nell'elenco. In Spagna, lo stato dell'ordine è nel tuo account, in «Mis compras» (i miei acquisti). L'ordine arriva a casa con un corriere, che El Corte Inglés chiama «agencia» (agenzia), oppure ti aspetta in un grande magazzino El Corte Inglés, in un Supercor o in un punto Correos o Celeritas.
@@ -144,7 +144,7 @@ Con El Corte Inglés Plus i resi sono gratuiti. Da un paese dell'Unione Europea,
 
 ## Posso tracciare un pacco El Corte Inglés con Peek?
 
-Sì, se hai il codice del corriere. Copialo e incollalo in [Peek](/): Peek cerca il corriere tra più di 5500. Riconosce dalla sola forma, per esempio, i codici di Correos, le poste spagnole, con 2 lettere, 9 cifre ed `ES`, come `RR000000005ES` (inventato), o con `PR`, 15 cifre e `C`. Se più corrieri usano la stessa forma di codice, Peek chiede a quelli probabili e mostra quello che conosce il codice. Se lo conoscono in più di uno, tocca «Scegli»; se mostra quello sbagliato, tocca «Cambia» e scegli il corriere indicato da El Corte Inglés o dal venditore. Peek non riconosce dalla forma i codici Celeritas: tocca «Cambia» e scegli Celeritas.
+Sì, se hai il codice del corriere. Copialo e incollalo in [Peek](/): Peek cerca il corriere tra più di 5500. Riconosce dalla sola forma, per esempio, i codici di Correos, le poste spagnole, con 2 lettere, 9 cifre ed `ES`, come `RR000000005ES` (inventato), o con `PR`, 15 cifre e `C`. Se più corrieri usano la stessa forma di codice, Peek chiede a quelli probabili e mostra quello che conosce il codice. Se lo conoscono in più di uno, scegli il tuo; se mostra quello sbagliato, tocca «Cambia» e scegli il corriere indicato da El Corte Inglés o dal venditore. Peek non riconosce dalla forma i codici Celeritas: tocca «Cambia» e scegli Celeritas.
 
 Se il pacco cambia corriere durante il viaggio e il primo corriere indica quello che subentra, Peek conserva la cronologia dall'inizio e passa al nuovo corriere quando il suo tracciamento si muove; la scheda mostra allora quel corriere e il suo codice. Il numero d'ordine di El Corte Inglés e il codice QR di un ritiro non sono codici di tracciamento: Peek non può seguirli. Per ritirare bastano il numero d'ordine o il codice QR.
 

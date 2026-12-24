@@ -4,7 +4,7 @@ description: Track a parcel bought on Depop, Mercari, Poshmark, Gumtree or Faceb
 slug: second-hand-tracking
 picture: A phone showing a drop-off code, a parcel with a handwritten label, a van, and Pip waiting for it.
 published: 2026-10-17
-updated: 2026-10-17
+updated: 2026-12-25
 ---
 
 On Depop, Mercari, Poshmark, Gumtree and Facebook Marketplace, a shipped order is an ordinary parcel: the app gives the seller a prepaid label or a QR code for a national carrier, and that carrier's tracking number is what you follow. Pay and ship inside the app: that keeps the tracking in your order and your money held until the parcel arrives. Vinted and eBay have their own guides: [Vinted orders](guide:vinted-orders) and [eBay orders](guide:ebay-orders).
@@ -143,7 +143,7 @@ You'll only have tracking if the seller sends you the number. Watch out for mess
 
 ## Can I track it outside the app?
 
-Yes. Copy the carrier's number from the order and paste it into [Peek](/). It recognises the carriers above from the number. When a shape is shared, such as 16 digits, Peek asks the carriers that use it and shows which one has the parcel; if several do, you pick the one the app names, and **Change carrier** on the parcel fixes it later. Confirming delivery, opening a claim and getting a refund stay in the app.
+Yes. Copy the carrier's number from the order and paste it into [Peek](/). It recognises the carriers above from the number. When a shape is shared, such as 12 digits, Peek asks the carriers that use it and shows which one has the parcel; if several do, you pick the one the app names, and **Change carrier** on the parcel fixes it later. Confirming delivery, opening a claim and getting a refund stay in the app.
 
 :::sources
 - [Depop: How to ship - UK](https://depophelp.zendesk.com/hc/en-gb/articles/16523025929617-How-to-ship-UK) – Evri label, QR code, tracking without typing, own shipping

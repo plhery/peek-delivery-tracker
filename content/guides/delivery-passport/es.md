@@ -4,7 +4,7 @@ description: Cada paquete entregado cuenta en el pasaporte de Peek y algunos gan
 slug: pasaporte-de-entregas-sellos
 picture: Pip, el paquete con cara, sostiene con orgullo un pequeño pasaporte abierto lleno de sellos de colores, mientras los pasaportes de dos amigos asoman por un lado.
 published: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-25
 ---
 
 El pasaporte de entregas es la pestaña «Pasaporte» de [Peek](/): cuenta los paquetes que te entregan, te da un sello por algunos de ellos, como tu primera entrega o un paquete que ha cruzado una frontera, y estampa un sello de tinta por cada país por el que han pasado. También muestra tu plazo medio de entrega y tu entrega más rápida, y con una cuenta puedes comparar pasaportes con amigos sin que tus paquetes dejen de ser privados.
@@ -112,7 +112,7 @@ Para cambiar lo que compartes, elige «Lo que compartes» arriba en Amigos, camb
 
 ## ¿Cómo elimino a un amigo?
 
-Abre la tarjeta del amigo, luego «Gestionar amistad» › «Eliminar amistad», y confirma con «Eliminar amistad»: «Dejaréis de ver el Pasaporte del otro. Podréis volver a conectar con una nueva invitación.» Cualquiera de los dos puede eliminar al otro, y la amistad termina para ambos a la vez.
+Abre la tarjeta del amigo, luego «Gestionar amistad» › «Eliminar amistad», y confirma con «Eliminar amistad»: «Dejaréis de ver el pasaporte del otro. Podréis volver a conectar con una nueva invitación.» Cualquiera de los dos puede eliminar al otro, y la amistad termina para ambos a la vez.
 
 Si eliminas tu cuenta, se eliminan tu perfil de Amigos, tus conexiones y tus invitaciones; [usar Peek sin cuenta](guide:account-or-guest) explica cómo. «Descargar mis datos» incluye tu perfil de Amigos y los alias de tus amigos, nunca sus estadísticas.
 

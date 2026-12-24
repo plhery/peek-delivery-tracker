@@ -4,7 +4,7 @@ description: Peek pour Android est sur Google Play et F-Droid, et aussi dans le 
 slug: application-suivi-colis-android
 picture: Un téléphone Android avec le widget « Colis » sur son écran d'accueil, et Pip, le colis avec un visage, qui jette un œil par-dessus le téléphone.
 published: 2026-11-19
-updated: 2026-12-15
+updated: 2026-12-25
 ---
 
 Peek pour Android est sur [Google Play](https://play.google.com/store/apps/details?id=com.plhery.peekdeliverytracker) et [F-Droid](https://f-droid.org/packages/com.plhery.peekdeliverytracker/), et aussi dans le dépôt F-Droid de Peek et sur GitHub. Il demande Android 12 ou plus récent, pas de compte, et il ajoute un widget « Colis » à ton écran d'accueil et « Ajouter à Peek » à ton menu de partage.
@@ -47,15 +47,15 @@ Les notifications de chaque version sont expliquées dans [les notifications de 
 
 Android 12 ou plus récent, dans les deux versions. Un appareil sans appareil photo au dos peut quand même l'installer, simplement sans le scanner.
 
-Il parle dix langues : anglais, allemand, français, italien, espagnol, portugais, portugais du Brésil, polonais, russe et chinois simplifié. Choisis-en une dans « Réglages » › « Préférences » › « Langue » (« Réglages » s'ouvre avec le bouton du compte, en haut de « Livraisons »), ou dans le réglage de langue par app d'Android. Si tu la choisis dans les réglages de Peek, « Ajouter à Peek », le nom du widget dans le sélecteur et le raccourci « Ajouter un colis » restent dans la langue de ton téléphone ; les textes du widget lui-même suivent celle de Peek.
+Il parle onze langues : anglais, allemand, français, italien, espagnol, portugais, portugais du Brésil, polonais, russe, ukrainien et chinois simplifié. Choisis-en une dans « Réglages » › « Préférences » › « Langue » (« Réglages » s'ouvre avec le bouton du compte, en haut de « Livraisons »), ou dans le réglage de langue par app d'Android. Si tu la choisis dans les réglages de Peek, « Ajouter à Peek », le nom du widget dans le sélecteur et le raccourci « Ajouter un colis » restent dans la langue de ton téléphone ; les textes du widget lui-même suivent celle de Peek.
 
 ## Peut-on utiliser Peek sur Android sans compte ?
 
-Oui. Colle un numéro de suivi sur le premier écran et Peek le suit, listé sur ce téléphone seulement ; le widget et le raccourci du prochain colis fonctionnent aussi. « Livraisons » affiche « Tous tes colis au même endroit », avec « Sur cet appareil seulement, pour l’instant. » et un bouton « Se connecter ».
+Oui. Colle un numéro de suivi sur le premier écran et Peek le suit, listé sur ce téléphone seulement ; le widget et le raccourci du prochain colis fonctionnent aussi. « Livraisons » affiche « Tous tes colis au même endroit », avec « Sur tous tes appareils et dans ChatGPT, ajoutés depuis tes e-mails, et bien plus encore. » et un bouton « Se connecter ».
 
 Peek oublie un colis recherché 30 jours après sa livraison ; l'app garde alors sa dernière réponse, marquée « Plus mis à jour », jusqu'à ce que tu le supprimes. « Réglages » › « Sur cet appareil » › « Tout oublier » les oublie tous d'un coup. Les sauvegardes du téléphone lui-même incluent les colis qu'il suit et les préférences de Peek.
 
-Un compte ajoute la même liste sur tous tes appareils et sur peektracker.com, le passeport et les amis, les e-mails de livraison et « Ajouter des colis par e-mail » ([suivre ses colis depuis ses e-mails](guide:add-parcels-by-email)). Connecte-toi avec « Continuer avec Google » ou « Se connecter par e-mail » ; il n'y a pas de connexion avec Apple sur Android. « Explorer la démo », sur l'écran de connexion, ne demande pas de compte non plus. [Utiliser Peek sans compte](guide:account-or-guest) compare les deux.
+Un compte ajoute la même liste sur tous tes appareils et sur peektracker.com, les Amis, les e-mails de livraison et « Ajouter des colis par e-mail » ([suivre ses colis depuis ses e-mails](guide:add-parcels-by-email)). Connecte-toi avec « Continuer avec Google », « Se connecter par e-mail » ou « Continuer avec Apple », qui passe par le site de Peek. « Explorer la démo », sur l'écran de connexion, ne demande pas de compte non plus. [Utiliser Peek sans compte](guide:account-or-guest) compare les deux.
 
 ## Comment ajouter le widget Peek à mon écran d'accueil ?
 

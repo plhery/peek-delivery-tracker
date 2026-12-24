@@ -4,7 +4,7 @@ description: Śledź przesyłkę w Peeku bez konta i bez hasła. Zobacz, co zost
 slug: sledzenie-przesylek-bez-konta
 picture: Pip, przesyłka z buzią, macha z ekranu telefonu, obok stoją laptop i tablet, a między nimi otwarte drzwi.
 published: 2026-11-19
-updated: 2026-12-11
+updated: 2026-12-25
 ---
 
 Nie potrzebujesz konta, żeby śledzić przesyłkę w [Peeku](/): wyszukaj ją, śledź, włącz jej powiadomienia i udostępnij, bez adresu e-mail i bez hasła. Zaloguj się, gdy chcesz mieć swoje przesyłki razem na stronie internetowej, iPhonie, iPadzie, Macu i Androidzie, albo dodatki, które daje konto, np. e-maile o doręczeniu i dodawanie przesyłek e-mailem.
@@ -18,9 +18,9 @@ Oto wszystko, co zmienia się po zalogowaniu:
 | Ile przesyłek | 100 na liście w przeglądarce | 100 aktywnych i 500 łącznie |
 | Nowe przesyłki dziennie | Na stronie internetowej kilka wyszukiwań dziennie na każdą sieć, potem „Dzisiejszy limit wyszukiwań się wyczerpał” | Dzienny limit dodawania przesyłek |
 | [Powiadomienia](guide:parcel-notifications) | Na stronie internetowej „Powiadom mnie” na stronie przesyłki, a potem, jeśli chcesz, wszystkie przesyłki w tej przeglądarce. W aplikacjach Ustawienia › „Powiadomienia” ustalają, jakie aktualizacje dostaje każda przesyłka na urządzeniu, a dzwonek przesyłki wyłącza jej własne | Ustawienia › „Powiadomienia” obejmują wszystkie przesyłki i mogą wysłać ci e-maila, gdy któraś dotrze |
-| [Dodawanie przesyłek e-mailem](guide:add-parcels-by-email), [asystenci AI](guide:ai-assistants) | Niedostępne | Ustawienia › „Dodawaj przesyłki e-mailem”; „Asystenci”, tylko na stronie internetowej |
+| [Dodawanie przesyłek e-mailem](guide:add-parcels-by-email), [asystenci AI](guide:ai-assistants) | Niedostępne | Ustawienia › „Dodawaj przesyłki e-mailem” i „Asystenci” |
 | [Paszport i Znajomi](guide:delivery-passport) | Strona internetowa: bez tych zakładek, ale doręczona przesyłka z zagranicy proponuje „Załóż paszport”. Aplikacje: obie zakładki; Paszport liczy przesyłki na tym urządzeniu, a Znajomi proszą o zalogowanie | Obie zakładki, na stronie internetowej i we wszystkich aplikacjach |
-| Ustawienia | Strona internetowa: przycisk z kołem zębatym „Ustawienia” zawiera „Preferencje”, z pozycją „Język” na stronie przesyłki; na stronie głównej język wybiera się w menu na dole strony. Aplikacje: „Dostawy” (z pozycją „Powiadomienia”), „Preferencje” i „Na tym urządzeniu” | „Dostawy”, „Preferencje” (z pozycją „Język”) i „Konto i dane”. Na stronie internetowej tylko „Kropka przy zaktualizowanych przesyłkach” i „Peek AI” przechodzą na twoje inne urządzenia |
+| Ustawienia | Strona internetowa: przycisk z kołem zębatym „Ustawienia” zawiera „Preferencje”, z pozycją „Język” na stronie przesyłki; na stronie głównej język wybiera się w menu na dole strony. Aplikacje: „Dostawy” (z pozycją „Powiadomienia”), „Preferencje” i „Na tym urządzeniu” | „Dostawy”, „Preferencje” (z pozycją „Język”) i „Konto i dane”. Na stronie internetowej tylko „Kropka przy zaktualizowanych przesyłkach”, „Peek AI” i „Kod pocztowy odbiorcy” przechodzą na twoje inne urządzenia |
 | Twoje dane | „Zapomnij teraz” na stronie przesyłki albo „Zapomnij o wszystkich”; aplikacje mają też „Pobierz moje dane” | „Pobierz moje dane”, „Wyloguj się”, „Usuń konto” |
 
 Logowanie zajmuje minutę i wymaga kodu, który Peek wyśle ci e-mailem:
@@ -33,7 +33,7 @@ Logowanie zajmuje minutę i wymaga kodu, który Peek wyśle ci e-mailem:
 
 ## Czy potrzebuję konta, żeby śledzić przesyłkę?
 
-Nie. Bez konta Peek nie przechowuje żadnego konta ani adresu e-mail: tylko numer przesyłki, przewoźnika, kod pocztowy, link do śledzenia lub cyfry telefonu, jeśli przewoźnik ich potrzebuje, historię śledzenia i link do przesyłki.
+Nie. Bez konta Peek nie przechowuje żadnego konta ani adresu e-mail: tylko numer przesyłki, przewoźnika, kod pocztowy, numer domu, link do śledzenia lub cyfry telefonu, jeśli przewoźnik ich potrzebuje, kod pocztowy odbiorcy, jeśli zapiszesz go w Ustawieniach, historię śledzenia i link do przesyłki.
 
 Nazwa, którą nadasz przesyłce, zostaje na twoim urządzeniu i nigdy nie trafia do Peeka, chyba że udostępnisz przesyłkę jako prezent (zobacz [udostępnianie śledzenia przesyłki](guide:share-parcel)). Tak samo jest z prywatną notatką, którą do niej napiszesz, z jej zdjęciami i plikami PDF, dopóki nie zachowasz przesyłki na koncie. Tylko urządzenie, które wyszukało przesyłkę, widzi jej cały numer, może o niej zapomnieć i może później zachować ją na koncie. Na stronie internetowej twoje przesyłki są na liście „Na tym urządzeniu”, której przycisk pobierania zapisuje listę do pliku.
 
@@ -70,7 +70,7 @@ Aplikacje same przenoszą swoje przesyłki na konto, gdy się zalogujesz; te, kt
 
 Peek nie ma haseł: wysyła ci e-mailem sześciocyfrowy kod, ważny przez 30 minut. Nie dotarł? [Pomoc Peeka](https://peektracker.com/support.html) radzi sprawdzić spam i adres, odczekać minutę i ponownie wybrać „Wyślij mi kod”.
 
-Strona internetowa ma też „Kontynuuj z Google”, które przy adresie Google otwiera to samo konto co kod z e-maila, oraz „Kontynuuj z Apple”. Aplikacja na Androida nigdy nie proponuje logowania przez Apple.
+Strona internetowa i aplikacje mają też „Kontynuuj z Google”, które przy adresie Google otwiera to samo konto co kod z e-maila, oraz „Kontynuuj z Apple”.
 
 ## Jak usunąć konto w Peeku albo moje dane?
 
@@ -91,7 +91,7 @@ Usunięcie konta usuwa też twoje udostępnione linki, zapisy na powiadomienia, 
 Każdy ma „Preferencje”, z kontem lub bez, na stronie internetowej i w aplikacjach; tabela wyżej pokazuje, gdzie.
 
 - **„Wygląd”**: „Systemowy” (według ustawień urządzenia), „Jasny” albo „Ciemny”.
-- **„Język”**: angielski, niemiecki, francuski, włoski, hiszpański, portugalski, portugalski brazylijski, polski, rosyjski albo chiński uproszczony.
+- **„Język”**: angielski, niemiecki, francuski, włoski, hiszpański, portugalski, portugalski brazylijski, polski, rosyjski, ukraiński albo chiński uproszczony.
 - **„Format czasu”**: „24-godzinny”, „12-godzinny” albo Automatycznie.
 - **„Odległość”** i **„Waga”**: kilometry albo mile, kilogramy albo funty. Ustawione na Automatycznie, dopasowują się do urządzenia; przy funtach wymiary przesyłek są też podawane w calach.
 - **„Kropka przy zaktualizowanych przesyłkach”**: „Kropka pojawia się przy przesyłce, w której coś się zmieniło od ostatniego otwarcia.”
@@ -114,5 +114,5 @@ Każdy ma „Preferencje”, z kontem lub bez, na stronie internetowej i w aplik
 - [Peek: ustawienia na Androidzie](https://github.com/plhery/peek-delivery-tracker/blob/main/android/app/src/main/kotlin/com/plhery/peekdeliverytracker/ui/settings/SettingsSheet.kt) – to samo na Androidzie
 - [Peek: limity](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md) – 100 aktywnych i 500 przesyłek łącznie, dzienne limity
 - [Peek: teksty po polsku](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/pl.json) – każda cytowana tu etykieta
-- [Peek: README](https://github.com/plhery/peek-delivery-tracker/blob/main/README.md) – dziesięć języków, jednostki ustawione na Automatycznie, brak reklam
+- [Peek: README](https://github.com/plhery/peek-delivery-tracker/blob/main/README.md) – jedenaście języków, jednostki ustawione na Automatycznie, brak reklam
 :::

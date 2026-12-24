@@ -4,7 +4,7 @@ description: Gdzie El Corte Inglés sprzedaje, czy wysyła do Polski, kto dostar
 slug: sledzenie-zamowienia-el-corte-ingles
 picture: Dom towarowy z zieloną markizą, samochód dostawczy pod drzwiami i Pip obok kartonu zapakowanego na prezent.
 published: 2026-10-17
-updated: 2026-10-17
+updated: 2026-12-25
 ---
 
 El Corte Inglés to hiszpańska sieć domów towarowych, która sprzedaje online w Hiszpanii (elcorteingles.es) i w Portugalii (elcorteingles.pt). Za granicą hiszpańska strona wymienia tylko Niemcy, Francję, Belgię, Holandię i Irlandię: Polski nie ma na tej liście. W Hiszpanii śledzenie zamówienia znajdziesz na swoim koncie, w „Mis compras” (moje zakupy). Zamówienie przywozi firma przewozowa, którą El Corte Inglés nazywa „agencia” (agencja), albo czeka na ciebie w domu towarowym El Corte Inglés, w sklepie Supercor albo w punkcie Correos lub Celeritas.
@@ -142,7 +142,7 @@ Z El Corte Inglés Plus zwroty są darmowe. Z innego kraju UE odsyłasz produkt 
 
 ## Czy mogę śledzić paczkę z El Corte Inglés w Peek?
 
-Tak, jeśli masz numer przewoźnika. Skopiuj go i wklej w [Peek](/): Peek szuka przewoźnika wśród ponad 5500. Sam kształt wystarcza Peek na przykład przy numerach Correos, hiszpańskiej poczty, z 2 literami, 9 cyframi i `ES`, jak `RR000000005ES` (zmyślony), albo z `PR`, 15 cyframi i `C`. Jeśli ten sam kształt numeru ma kilku przewoźników, Peek pyta tych prawdopodobnych i pokazuje tego, który zna numer. Jeśli zna go kilku, stuknij „Wybierz”; jeśli Peek pokaże złego, stuknij „Zmień” i wybierz przewoźnika, którego podaje El Corte Inglés albo sprzedawca. Numerów Celeritas Peek nie rozpoznaje po kształcie: stuknij „Zmień” i wybierz Celeritas.
+Tak, jeśli masz numer przewoźnika. Skopiuj go i wklej w [Peek](/): Peek szuka przewoźnika wśród ponad 5500. Sam kształt wystarcza Peek na przykład przy numerach Correos, hiszpańskiej poczty, z 2 literami, 9 cyframi i `ES`, jak `RR000000005ES` (zmyślony), albo z `PR`, 15 cyframi i `C`. Jeśli ten sam kształt numeru ma kilku przewoźników, Peek pyta tych prawdopodobnych i pokazuje tego, który zna numer. Jeśli zna go kilku, wybierz swojego; jeśli Peek pokaże złego, stuknij „Zmień” i wybierz przewoźnika, którego podaje El Corte Inglés albo sprzedawca. Numerów Celeritas Peek nie rozpoznaje po kształcie: stuknij „Zmień” i wybierz Celeritas.
 
 Jeśli paczka w drodze zmieni przewoźnika, a pierwszy poda tego, który ją przejmuje, Peek zachowa historię od początku i przełączy się, gdy śledzenie nowego przewoźnika ruszy; karta pokaże wtedy tego przewoźnika i jego numer. Numer zamówienia El Corte Inglés i kod QR do odbioru nie są numerami przesyłki: Peek nie może ich śledzić. Do odbioru wystarczy numer zamówienia albo kod QR.
 

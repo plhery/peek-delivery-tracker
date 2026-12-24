@@ -4,7 +4,7 @@ description: Do kiedy wysłać paczkę przed świętami 2026: terminy DHL i DPD,
 slug: do-kiedy-wyslac-paczke-przed-swietami
 picture: Kartka z kalendarza z zakreślonym jednym grudniowym dniem, samochód dostawczy wiozący przez padający śnieg paczkę przewiązaną czerwoną wstążką i biegnący obok Pip.
 published: 2026-10-09
-updated: 2026-12-01
+updated: 2026-12-25
 ---
 
 Na święta 2026 terminy podały już DHL eCommerce i DPD. DHL obiecuje dostawę przed Wigilią paczkom krajowym nadanym do wtorku 22 grudnia, a DPD radzi wysłać paczkę do piątku 18 grudnia. InPost, Poczta Polska, ORLEN Paczka i GLS jeszcze ich nie podały. W 2025 roku [Poczta Polska](carrier:poczta-polska) radziła nadać paczkę najpóźniej w niedzielę 21 grudnia, a [InPost](carrier:inpost) gwarantował, że paczki krajowe do Paczkomatów nadane do poniedziałku 22 grudnia dotrą do wtorku 23 grudnia. Przy tych dwóch przewoźnikach tabele podają więc daty zeszłoroczne. Poniżej znajdziesz też godziny nadania w strefach InPostu, dni wolne przewoźników i terminy wysyłki za granicę.
@@ -102,7 +102,7 @@ Dni wolne InPostu i ORLEN Paczki sprawdzisz na ich stronach.
 - Paczka stoi po świętach? | Przeczytaj, [dlaczego status przesyłki się nie zmienia](guide:tracking-not-updating).
 :::
 
-Czekasz na prezent? Wklej jego numer do [Peeka](/) i ustaw powiadomienia na „Tylko doręczenie”: gdy paczka wyjedzie do doręczenia, Peek sprawdza ją nawet co 2 minuty u przewoźników, których czyta bezpośrednio, albo co 5 minut, jeśli sprawdzenie wymaga otwarcia przeglądarki (tego dnia, od 6:00 czasu lokalnego, a gdy przewoźnik podaje okno doręczenia, od pół godziny przed jego początkiem, i dopóki odpowiada własne śledzenie przewoźnika), ale nie sprawi, że dotrze szybciej. Przez serwisy śledzenia przesyłek, takie jak 17TRACK, sprawdza co 15 minut, a niektórzy przewoźnicy mają dłuższy odstęp (co godzinę GLS w Niemczech, Austrii, Szwajcarii, Francji, Holandii, Polsce, Czechach, Rumunii i Słowenii, na Słowacji i na Węgrzech, DHL eCommerce w Polsce, Royal Mail, China Post, Morning Global, Kuwait Post, PasarEX i Correos de Costa Rica; co godzinę, a co 30 minut, gdy paczka jest wydana do doręczenia, Correios w Brazylii; co 30 minut PostNL, USPS, GOFO w USA, Cainiao, J&T Express w Brazylii i Onlog Express; co 30 minut, a co 10 minut, gdy paczka jest wydana do doręczenia, Poste Italiane; co 15 minut zamówienie z Amazona śledzone przez udostępniony link śledzenia z Amazona). Gdy doręczenie przejmuje inny przewoźnik, Peek sprawdza paczkę w tempie tego, który ją doręcza.
+Czekasz na prezent? Wklej jego numer do [Peeka](/) i ustaw powiadomienia na „Tylko doręczenie”: gdy paczka wyjedzie do doręczenia, Peek sprawdza ją nawet co 2 minuty u przewoźników, których czyta bezpośrednio, albo co 5 minut, jeśli sprawdzenie wymaga otwarcia przeglądarki (tego dnia, od 6:00 czasu lokalnego, a gdy przewoźnik podaje okno doręczenia, od pół godziny przed jego początkiem, i dopóki odpowiada własne śledzenie przewoźnika), ale nie sprawi, że dotrze szybciej. Przez serwisy śledzenia przesyłek, takie jak 17TRACK, sprawdza co 15 minut, a niektórzy przewoźnicy mają dłuższy odstęp (na przykład co godzinę Royal Mail i GLS w Niemczech, a co 30 minut PostNL i USPS). Gdy doręczenie przejmuje inny przewoźnik, Peek sprawdza paczkę w tempie tego, który ją doręcza.
 
 :::sources
 - [Poczta Polska: Uwaga, ważne terminy! Sprawdź, kiedy wysłać prezenty, by dotarły pod choinkę](https://www.poczta-polska.pl/news/uwaga-wazne-terminy-sprawdz-kiedy-wyslac-prezenty-by-dotarly-pod-choinke/) – terminy z 2025 r.: 21 i 22 grudnia

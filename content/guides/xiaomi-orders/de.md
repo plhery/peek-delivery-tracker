@@ -4,7 +4,7 @@ description: Wo du deine Xiaomi-Bestellung von mi.com in Deutschland und Österr
 slug: xiaomi-sendungsverfolgung
 picture: Ein E-Scooter, eine kleine Handyschachtel und ein Lieferwagen, und Pip steht auf dem Trittbrett des Scooters.
 published: 2026-10-26
-updated: 2026-10-26
+updated: 2026-12-25
 ---
 
 Eine Xiaomi-Bestellung von mi.com verfolgst du in deinem Kundenkonto auf mi.com oder mit der Sendungsnummer direkt beim Paketdienst. In Deutschland liefern DHL und UPS, in Österreich UPS, DHL Express und für große Fernseher Hermes. Sieht die Verpackung beschädigt aus, unterschreib nicht, nimm das Paket nicht an und gib es dem Zusteller zurück.
@@ -124,7 +124,7 @@ Ja, mit der Sendungsnummer: Füg sie in [Peek](/) ein. Peek erkennt allein an ih
 - UPS: `1Z` und 16 Buchstaben oder Ziffern.
 - DHL Express: `JD01` und 16 Ziffern.
 
-Die 12-stelligen DHL-Nummern, die 10-stelligen Nummern von DHL Express und die Nummern von Hermes für große Fernseher teilen sich ihre Form mit anderen Diensten. Dann fragt Peek die infrage kommenden Dienste und zeigt den, der die Nummer kennt. Kennen sie mehrere, tippst du auf „Wählen“; zeigt Peek den falschen, tippst du auf „Ändern“ und wählst den richtigen Dienst. Für einen Dienst, den dieser Ratgeber nicht nennt, füg die Nummer trotzdem ein: Peek verfolgt mehr als 5.500 Paketdienste. Rücksendenummern funktionieren genauso. Kommt die Bestellung in mehreren Paketen, füg jede Nummer hinzu.
+Die 12-stelligen DHL-Nummern, die 10-stelligen Nummern von DHL Express und die Nummern von Hermes für große Fernseher teilen sich ihre Form mit anderen Diensten. Dann fragt Peek die infrage kommenden Dienste und zeigt den, der die Nummer kennt. Kennen sie mehrere, wählst du deinen; zeigt Peek den falschen, tippst du auf „Ändern“ und wählst den richtigen Dienst. Für einen Dienst, den dieser Ratgeber nicht nennt, füg die Nummer trotzdem ein: Peek verfolgt mehr als 5.500 Paketdienste. Rücksendenummern funktionieren genauso. Kommt die Bestellung in mehreren Paketen, füg jede Nummer hinzu.
 
 Wechselt ein Paket unterwegs den Paketdienst und nennt der erste den nächsten, behält Peek den Verlauf von Anfang an und folgt dem neuen Dienst. Peek zeigt, was der Paketdienst veröffentlicht. Reklamationen, Erstattungen und Rückgaben laufen über Xiaomi.
 

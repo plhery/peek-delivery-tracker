@@ -4,7 +4,7 @@ description: Onde a Fnac vende online, quem entrega as encomendas da fnac.pt, o 
 slug: seguimento-encomenda-fnac
 picture: Um ponto de recolha com uma placa de encomendas, o Pip no passeio, e a caixa, os livros e o jogo que trazia.
 published: 2026-10-17
-updated: 2026-10-17
+updated: 2026-12-25
 ---
 
 A Fnac vende online em França, na Bélgica, na Suíça, em Espanha e em Portugal. Em Portugal, a app da Fnac diz que podes pedir levantamento gratuito numa loja perto de ti. A Fnac Darty explica que, no grupo, as encomendas online são entregues por transportadoras: em casa, numa loja do grupo ou noutro ponto de recolha. A fnac.pt tem ainda um Marketplace, onde vendem outros vendedores profissionais.
@@ -88,7 +88,7 @@ Os custos da devolução são teus, salvo se a loja aceitar pagá-los ou não te
 
 ## Posso seguir uma encomenda Fnac no Peek?
 
-Sim, com o número da transportadora: cola-o no [Peek](/). O Peek reconhece muitos números só pela forma. Se várias transportadoras usarem a mesma forma de número, o Peek pergunta às prováveis e mostra a que conhece o número. Se várias o conhecerem, carrega em «Escolher»; se mostrar a errada, carrega em «Alterar» e escolhe a que a Fnac ou o vendedor indicam.
+Sim, com o número da transportadora: cola-o no [Peek](/). O Peek reconhece muitos números só pela forma. Se várias transportadoras usarem a mesma forma de número, o Peek pergunta às prováveis e mostra a que conhece o número. Se várias o conhecerem, escolhe a tua; se mostrar a errada, carrega em «Alterar» e escolhe a que a Fnac ou o vendedor indicam.
 
 O Peek procura entre mais de 5500 transportadoras. Se a encomenda de um vendedor mudar de transportadora pelo caminho e a primeira indicar a que fica com ela, o Peek guarda o histórico desde o início e muda quando o seguimento da nova transportadora avança; o cartão mostra então essa transportadora e o seu número.
 

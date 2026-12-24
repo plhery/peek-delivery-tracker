@@ -4,7 +4,7 @@ description: Dove vende Fnac online, se c'è una Fnac in Italia, chi consegna il
 slug: tracciare-ordine-fnac
 picture: Un punto di ritiro con un'insegna per i pacchi, Pip sul marciapiede, e la scatola, i libri e il gioco che conteneva.
 published: 2026-10-17
-updated: 2026-10-28
+updated: 2026-12-25
 ---
 
 In Italia Fnac non c'è: qui il gruppo Fnac Darty possiede Unieuro, una catena con il suo nome. Fnac vende online in Francia, Belgio, Svizzera, Spagna e Portogallo. In Francia, secondo l'app Fnac, segui i tuoi ordini e i tuoi pacchi in qualsiasi momento dal tuo account cliente. Fnac Darty affida i pacchi standard a corrieri come Colissimo, Chronopost o FedEx, che li consegnano a casa o in un punto di ritiro, oppure li manda in un negozio Fnac per il Click & Collect; la sua rete Darty consegna e installa gli articoli ingombranti, come i grandi elettrodomestici e i televisori grandi. Gli articoli dei venditori del marketplace Fnac arrivano con il corriere del venditore, con un codice di tracciamento proprio quando la spedizione è tracciata.
@@ -104,7 +104,7 @@ Le spese di reso sono tue, a meno che il venditore non le paghi o non ti abbia a
 
 ## Posso tracciare un pacco Fnac con Peek?
 
-Sì, con il codice del corriere. Copialo dal tuo account Fnac e incollalo in [Peek](/). Peek riconosce dalla sola forma i codici Colissimo con una cifra, una lettera e 11 cifre, come anche i codici Chronopost che iniziano con `XR`, `XT`, `XU`, `XW`, `XY` o `PZ` e quelli UPS con `1Z`. Per una forma che hanno più corrieri, come le 12 cifre di FedEx e di altri, Peek chiede ai corrieri probabili e mostra quello che conosce il codice. Se lo conoscono in più di uno, tocca «Scegli»; se mostra quello sbagliato, tocca «Cambia» e scegli il corriere indicato da Fnac o dal venditore. Colis Privé risponde solo con il codice postale di consegna, che Peek non può indovinare: scegli Colis Privé come corriere per far comparire il campo del codice postale, oppure scrivi il codice di 12 caratteri seguito dal codice postale, come `AB1234567890 75001` (inventato).
+Sì, con il codice del corriere. Copialo dal tuo account Fnac e incollalo in [Peek](/). Peek riconosce dalla sola forma i codici Colissimo con una cifra, una lettera e 11 cifre, come anche i codici Chronopost che iniziano con `XR`, `XT`, `XU`, `XW`, `XY` o `PZ` e quelli UPS con `1Z`. Per una forma che hanno più corrieri, come le 12 cifre di FedEx e di altri, Peek chiede ai corrieri probabili e mostra quello che conosce il codice. Se lo conoscono in più di uno, scegli il tuo; se mostra quello sbagliato, tocca «Cambia» e scegli il corriere indicato da Fnac o dal venditore. Colis Privé risponde solo con il codice postale di consegna, che Peek non può indovinare: scegli Colis Privé come corriere per far comparire il campo del codice postale, oppure scrivi il codice di 12 caratteri seguito dal codice postale, come `AB1234567890 75001` (inventato).
 
 Peek non segue le consegne Darty: seguile nel tuo account Fnac. Se il pacco di un venditore cambia corriere durante il viaggio e il primo corriere indica quello che subentra, Peek conserva la cronologia dall'inizio e passa al nuovo corriere quando il suo tracciamento si muove; la scheda mostra allora quel corriere e il suo codice.
 

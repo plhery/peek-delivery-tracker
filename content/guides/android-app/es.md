@@ -4,7 +4,7 @@ description: Peek para Android está en Google Play y F-Droid, y también en el 
 slug: app-seguimiento-paquetes-android
 picture: Un móvil Android con el widget Paquetes en la pantalla de inicio, y Pip, el paquete con cara, asomándose por encima del móvil.
 published: 2026-11-19
-updated: 2026-12-15
+updated: 2026-12-25
 ---
 
 Peek para Android está en [Google Play](https://play.google.com/store/apps/details?id=com.plhery.peekdeliverytracker) y [F-Droid](https://f-droid.org/packages/com.plhery.peekdeliverytracker/), y también en el repositorio de F-Droid del propio Peek y en GitHub. Necesita Android 12 o posterior, no pide cuenta y añade un widget «Paquetes» a tu pantalla de inicio y «Añadir a Peek» a tu menú de compartir.
@@ -47,15 +47,15 @@ Las notificaciones de cada versión se explican en [las notificaciones de entreg
 
 Android 12 o posterior, en las dos versiones. Un dispositivo sin cámara trasera también puede instalarlo, solo que sin el lector.
 
-Está en diez idiomas: inglés, alemán, francés, italiano, español, portugués, portugués de Brasil, polaco, ruso y chino simplificado. Elige uno en «Ajustes» › «Preferencias» › «Idioma» (los ajustes se abren desde el botón Cuenta, arriba en Entregas) o en el ajuste de idioma por app del propio Android. Si lo eliges en los ajustes de Peek, «Añadir a Peek», el nombre del widget en el selector y el acceso directo «Añadir un paquete» siguen en el idioma de tu móvil; los textos del propio widget siguen el de Peek.
+Está en once idiomas: inglés, alemán, francés, italiano, español, portugués, portugués de Brasil, polaco, ruso, ucraniano y chino simplificado. Elige uno en «Ajustes» › «Preferencias» › «Idioma» (los ajustes se abren desde el botón Cuenta, arriba en Entregas) o en el ajuste de idioma por app del propio Android. Si lo eliges en los ajustes de Peek, «Añadir a Peek», el nombre del widget en el selector y el acceso directo «Añadir un paquete» siguen en el idioma de tu móvil; los textos del propio widget siguen el de Peek.
 
 ## ¿Puedo usar Peek en Android sin cuenta?
 
-Sí. Pega un número de seguimiento en la primera pantalla y Peek lo sigue, y el paquete aparece solo en ese móvil; el widget y el acceso directo al próximo paquete también funcionan. Entregas muestra «Todos tus paquetes en un solo lugar», con «Solo en este dispositivo, por ahora.» y un botón «Iniciar sesión».
+Sí. Pega un número de seguimiento en la primera pantalla y Peek lo sigue, y el paquete aparece solo en ese móvil; el widget y el acceso directo al próximo paquete también funcionan. Entregas muestra «Todos tus paquetes en un solo lugar», con «En todos tus dispositivos y en ChatGPT, añadidos desde tus correos, y mucho más.» y un botón «Iniciar sesión».
 
 Peek olvida un paquete buscado 30 días después de la entrega; la app guarda entonces su última respuesta, marcada «Ya no se actualiza», hasta que lo borres. «Ajustes» › «En este dispositivo» › «Olvidar todos» los olvida todos de una vez. Las copias de seguridad del propio móvil guardan los paquetes que sigue y las preferencias de Peek.
 
-Una cuenta añade la misma lista en todos tus dispositivos y en peektracker.com, el pasaporte y los amigos, los correos de entrega y «Añadir paquetes por correo» ([cómo añadir paquetes por correo](guide:add-parcels-by-email)). Inicia sesión con «Continuar con Google» o «Acceder con correo»; en Android no hay inicio de sesión con Apple. «Explorar la demo», en la pantalla para iniciar sesión, tampoco necesita cuenta. [Usar Peek sin cuenta](guide:account-or-guest) compara las dos opciones.
+Una cuenta añade la misma lista en todos tus dispositivos y en peektracker.com, Amigos, los correos de entrega y «Añadir paquetes por correo» ([cómo añadir paquetes por correo](guide:add-parcels-by-email)). Inicia sesión con «Continuar con Google», con «Acceder con correo» o con «Continuar con Apple», que pasa por la web de Peek. «Explorar la demo», en la pantalla para iniciar sesión, tampoco necesita cuenta. [Usar Peek sin cuenta](guide:account-or-guest) compara las dos opciones.
 
 ## ¿Cómo añado el widget de Peek a la pantalla de inicio?
 

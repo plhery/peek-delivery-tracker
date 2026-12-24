@@ -4,7 +4,7 @@ description: Co znaczy „Przesyłka doręczona”, gdy paczki nie ma? Kto móg�
 slug: paczka-doreczona-a-jej-nie-ma
 picture: Zamknięte drzwi, powiadomienie z zielonym ptaszkiem, pusty, przerywany kontur paczki ze znakiem zapytania na wycieraczce i zmartwiony Pip.
 published: 2026-10-09
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 Status „Przesyłka doręczona” albo „paczka doręczona” to wpis z terminala kuriera, a nie dowód, że paczka trafiła w twoje ręce: mógł ją odebrać dorosły domownik, sąsiad, recepcja albo ktoś z kodem odbioru, bądź kurier zostawił ją w uzgodnionym miejscu (np. safeplace w DPD). Sprawdź w szczegółach przesyłki, kto ją odebrał, zapytaj domowników i sąsiadów i odczekaj dzień lub dwa. Jeśli nadal jej nie ma, napisz do sprzedawcy, nie do kuriera: przy zakupie od firmy ryzyko utraty paczki przechodzi na ciebie dopiero z chwilą, gdy ci ją wydano (art. 548 § 3 Kodeksu cywilnego).
@@ -115,7 +115,7 @@ Często tak, jako ostatni krok:
 
 ### Czy Peek znajdzie moją paczkę?
 
-Nie. [Peek](/), jak [każdy tracker](guide:universal-tracker), pokazuje tylko to, co publikuje przewoźnik, i nie skontaktuje się z nim ani nie złoży za ciebie reklamacji. W dniu doręczenia, gdy masz paczkę otwartą na ekranie albo włączone powiadomienia, sprawdza śledzenie nawet co 2 minuty (gdy paczka jest już wydana do doręczenia, od 6:00 czasu lokalnego i dopóki odpowiada własne śledzenie przewoźnika) i może wysłać ci powiadomienie, więc dotrzesz do drzwi niedługo po skanie „doręczona”. Przez serwisy śledzenia przesyłek, takie jak 17TRACK, sprawdza tego dnia nawet co 15 minut, gdy masz paczkę otwartą albo włączone powiadomienia, a niektórzy przewoźnicy mają dłuższy odstęp (co godzinę GLS w Niemczech, Austrii, Szwajcarii, Francji, Holandii, Polsce, Czechach, Rumunii i Słowenii, na Słowacji i na Węgrzech, DHL eCommerce w Polsce, Royal Mail, China Post, Morning Global, Kuwait Post, PasarEX i Correos de Costa Rica; co godzinę, a co 30 minut, gdy paczka jest wydana do doręczenia, Correios w Brazylii; co 30 minut PostNL, USPS, GOFO w USA, Cainiao, J&T Express w Brazylii i Onlog Express; co 30 minut, a co 10 minut, gdy paczka jest wydana do doręczenia, Poste Italiane; co 15 minut zamówienie z Amazona śledzone przez udostępniony link śledzenia z Amazona).
+Nie. [Peek](/), jak [każdy tracker](guide:universal-tracker), pokazuje tylko to, co publikuje przewoźnik, i nie skontaktuje się z nim ani nie złoży za ciebie reklamacji. W dniu doręczenia, gdy masz paczkę otwartą na ekranie albo włączone powiadomienia, sprawdza śledzenie nawet co 2 minuty (gdy paczka jest już wydana do doręczenia, od 6:00 czasu lokalnego i dopóki odpowiada własne śledzenie przewoźnika) i może wysłać ci powiadomienie, więc dotrzesz do drzwi niedługo po skanie „doręczona”. Przez serwisy śledzenia przesyłek, takie jak 17TRACK, sprawdza tego dnia nawet co 15 minut, gdy masz paczkę otwartą albo włączone powiadomienia, a niektórzy przewoźnicy mają dłuższy odstęp (na przykład co godzinę Royal Mail i GLS w Niemczech, a co 30 minut PostNL i USPS).
 
 ### Czy zgłaszać kradzież paczki na policję?
 

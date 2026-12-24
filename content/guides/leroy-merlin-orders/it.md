@@ -4,7 +4,7 @@ description: Chi consegna un ordine di leroymerlin.it, dove vederne lo stato, co
 slug: tracciamento-ordine-leroy-merlin
 picture: Un barattolo di vernice e un rullo su una pila di assi di legno accanto a un furgone delle consegne, e Pip in piedi sulle assi.
 published: 2026-10-26
-updated: 2026-11-10
+updated: 2026-12-25
 ---
 
 Leroy Merlin vende online in Italia su leroymerlin.it, nell'app e per telefono. Ritiri gratis in negozio o in un locker all'ingresso, oppure ricevi a casa, fronte strada o al piano. Le sue pagine non nominano i corrieri. Lo stato di ogni ordine è in «Ordini e Resi» della tua area clienti. Quando ritiri, conta i colli e controlla gli imballi prima di firmare la bolla di consegna; per un guasto, la garanzia legale va fatta valere entro due mesi dalla scoperta del difetto.
@@ -108,7 +108,7 @@ Come seguire un reso: [tracking dei resi](guide:returns-tracking).
 
 Sì, se hai il numero di tracking del corriere, per esempio da «Segui il mio ordine» di un ordine del Marketplace: incollalo in [Peek](/). Le pagine di Leroy Merlin Italia non nominano i corrieri, quindi incolla comunque il numero: Peek segue più di 5.500 corrieri.
 
-Molti numeri hanno la stessa forma di quelli di altri corrieri. Peek interroga i corrieri probabili e mostra quello che conosce il numero. Se lo conoscono in più di uno, premi «Scegli»; se ne mostra uno sbagliato, premi «Cambia» e scegli il corriere giusto. Se l'ordine arriva in più pacchi, aggiungi ogni numero.
+Molti numeri hanno la stessa forma di quelli di altri corrieri. Peek interroga i corrieri probabili e mostra quello che conosce il numero. Se lo conoscono in più di uno, scegli il tuo; se ne mostra uno sbagliato, premi «Cambia» e scegli il corriere giusto. Se l'ordine arriva in più pacchi, aggiungi ogni numero.
 
 Quando il pacco è in consegna, Peek lo ricontrolla fino a ogni 2 minuti con i corrieri che legge direttamente, o ogni 5 minuti quando il controllo deve aprire un browser (il giorno stesso, dalle 6:00 ora locale o, se il corriere indica una fascia oraria, da mezz'ora prima che inizi, e finché risponde il tracking del corriere stesso). Quando rispondono servizi di tracciamento come 17TRACK, Peek controlla ogni 15 minuti, e alcuni corrieri hanno un intervallo più lungo.
 

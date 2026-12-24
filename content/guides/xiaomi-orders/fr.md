@@ -4,7 +4,7 @@ description: Suivi de commande Xiaomi (mi.com/fr et mi.com/be-fr) : livraison Co
 slug: suivi-commande-xiaomi
 picture: Une trottinette électrique, une petite boîte de téléphone et une camionnette de livraison, et Pip debout sur le plateau de la trottinette.
 published: 2026-10-26
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 Tu suis une commande Xiaomi passée sur mi.com/fr ou mi.com/be-fr depuis ton compte Mi, ou sur le site du transporteur avec ton numéro de suivi. En France métropolitaine, Xiaomi expédie de son entrepôt de Paris avec Colissimo (gratuit dès 20 €, livré en général sous 4 jours ouvrables, hors Corse) ; en Belgique, il nomme DPD (gratuit au-delà de 69 €). Si le carton ou le scellé est abîmé à la livraison, tu as le droit de refuser le colis.
@@ -112,7 +112,7 @@ Ton retour a son propre numéro de suivi. Plus d'infos : [suivre un retour](guid
 
 Oui : colle le numéro de suivi dans [Peek](/). Peek reconnaît les numéros Colissimo à leur seule forme : un chiffre, une lettre et 11 chiffres, comme `6A00000000000`.
 
-Les numéros DPD de 14 chiffres partagent leur forme avec d'autres transporteurs. Peek interroge alors les transporteurs probables et affiche celui qui connaît le numéro. Si plusieurs le connaissent, appuie sur « Choisir » ; s'il affiche le mauvais, appuie sur « Changer » et choisis le bon transporteur. Pour un transporteur que ce guide ne nomme pas, colle son numéro quand même : Peek suit plus de 5 500 transporteurs. Les numéros de retour fonctionnent de la même façon. Si ta commande arrive en plusieurs colis, ajoute chaque numéro.
+Les numéros DPD de 14 chiffres partagent leur forme avec d'autres transporteurs. Peek interroge alors les transporteurs probables et affiche celui qui connaît le numéro. Si plusieurs le connaissent, choisis le tien ; s'il affiche le mauvais, appuie sur « Changer » et choisis le bon transporteur. Pour un transporteur que ce guide ne nomme pas, colle son numéro quand même : Peek suit plus de 5 500 transporteurs. Les numéros de retour fonctionnent de la même façon. Si ta commande arrive en plusieurs colis, ajoute chaque numéro.
 
 Si un colis change de transporteur en route et que le premier nomme celui qui prend le relais, Peek garde l'historique depuis le début et suit le nouveau transporteur. Peek affiche ce que publie le transporteur. Les réclamations, remboursements et retours se font chez Xiaomi.
 

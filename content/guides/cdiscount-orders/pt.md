@@ -4,7 +4,7 @@ description: Cdiscount entrega em Portugal? Como acompanhar «Mes commandes», c
 slug: seguimento-encomenda-cdiscount
 picture: Uma fila de cacifos de encomendas, uma pilha de caixas de todos os tamanhos e o Pip a espreitar de um cacifo aberto.
 published: 2026-10-17
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 A Cdiscount (cdiscount.com, site em francês) entrega em França continental e em mais nove países europeus, incluindo Portugal, onde só chegam os produtos pequenos. Acompanha a entrega na tua conta em «Mes commandes» → «Suivre ma livraison» e no e-mail de envio que indica a transportadora; tens 14 dias da UE para devolver e até 30 dias após a data prevista para sinalizar um pedido não recebido.
@@ -147,7 +147,7 @@ As regras da UE dão-te 14 dias a contar da entrega para desistires de uma compr
 
 Sim, com o número da transportadora: copia-o de «Suivre ma livraison» ou do e-mail de envio e cola-o no [Peek](/). O Peek reconhece só pela forma os números da Colissimo com um dígito, uma letra e 11 dígitos, os da Chronopost começados por `XR`, `XT`, `XU`, `XW`, `XY` ou `PZ`, os da Relais Colis começados por `CC` e os da DPD France com `250` e 12 dígitos. Com um número da C Chez Vous, o Peek pergunta à C Chez Vous e indica-a assim que a C Chez Vous conhecer o número.
 
-Se várias transportadoras usarem a mesma forma, como os 14 dígitos da DPD e da Chronopost, o Peek pergunta às prováveis e mostra a que conhece o número. Se várias o conhecerem, carrega em «Escolher» e escolhe a do e-mail de envio; se mostrar só uma e for a errada, carrega em «Alterar». Com 8, 10 ou 12 dígitos, o Peek pode não indicar sozinho a Mondial Relay: nesse caso, carrega em «Alterar» e escolhe a Mondial Relay.
+Se várias transportadoras usarem a mesma forma, como os 14 dígitos da DPD e da Chronopost, o Peek pergunta às prováveis e mostra a que conhece o número. Se várias o conhecerem, escolhe a do e-mail de envio; se mostrar só uma e for a errada, carrega em «Alterar». Com 8, 10 ou 12 dígitos, o Peek pode não indicar sozinho a Mondial Relay: nesse caso, carrega em «Alterar» e escolhe a Mondial Relay.
 
 Se a encomenda de um vendedor mudar de transportadora pelo caminho e a primeira indicar a que fica com ela, o Peek guarda o histórico desde o início e muda quando o seguimento da nova transportadora avança. O Peek mostra o que a transportadora publica; as reclamações, os reembolsos e as devoluções ficam na tua conta Cdiscount.
 

@@ -4,7 +4,7 @@ description: Dove segui il tuo ordine H&M in Italia, chi lo consegna, quanto cos
 slug: tracciamento-ordine-hm
 picture: Un cappotto su una gruccia appeso a uno stender, una pila di maglioni piegati e un furgone delle consegne, e Pip in piedi sui maglioni.
 published: 2026-10-26
-updated: 2026-11-10
+updated: 2026-12-25
 ---
 
 Segui il tuo ordine H&M in «Ordini», dentro «Il mio H&M», o con il numero d'ordine dell'e-mail di conferma, e il pacco con il link nell'e-mail di spedizione. In Italia H&M lavora con Poste Italiane, InPost, GLS e Paack. Se risulta consegnato ma non ce l'hai, cerca nella cassetta, chiedi ai vicini e poi contatta H&M.
@@ -130,7 +130,7 @@ Sì, con il numero di tracciamento del corriere: incollalo in [Peek](/). Ecco co
 | GLS | 2 lettere e 9 cifre | Chiede ai corrieri probabili |
 | InPost | 24 cifre | Chiede ai corrieri probabili |
 
-Quando più corrieri usano la stessa forma di numero, Peek chiede a quelli probabili e mostra quello che conosce il numero. Se lo conoscono in più, premi «Scegli»; se mostra quello sbagliato, premi «Cambia» e scegli il corriere giusto. Per un corriere che questa guida non nomina, come quello di un'altra marca, incolla comunque il numero: Peek segue più di 5.500 corrieri. Se l'ordine arriva in due pacchi, aggiungi tutti e due i numeri.
+Quando più corrieri usano la stessa forma di numero, Peek chiede a quelli probabili e mostra quello che conosce il numero. Se lo conoscono in più, scegli il tuo; se mostra quello sbagliato, premi «Cambia» e scegli il corriere giusto. Per un corriere che questa guida non nomina, come quello di un'altra marca, incolla comunque il numero: Peek segue più di 5.500 corrieri. Se l'ordine arriva in due pacchi, aggiungi tutti e due i numeri.
 
 Quando il pacco è in consegna, Peek lo ricontrolla fino a ogni 2 minuti con i corrieri che legge direttamente, o ogni 5 minuti quando il controllo deve aprire un browser (il giorno stesso, dalle 6:00 ora locale o, se il corriere indica una fascia oraria, da mezz'ora prima che inizi, e finché risponde il tracking del corriere stesso). Poste Italiane ha un intervallo più lungo, ogni ora, e quando rispondono servizi di tracciamento come 17TRACK Peek controlla ogni 15 minuti.
 

@@ -4,7 +4,7 @@ description: Envía a alguien un enlace para seguir tu paquete, sin cuenta. Elig
 slug: compartir-seguimiento-de-paquete
 picture: Pip, el paquete con cara, lleva un lazo rojo y sostiene en alto un móvil que enseña el enlace de un paquete a un amigo sonriente.
 published: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-25
 ---
 
 Para compartir el seguimiento de un paquete en [Peek](/), abre el paquete, toca su botón de compartir y envía el enlace que crea Peek: la persona que lo recibe abre la página del paquete sin cuenta. Si antes activas «Envolver como regalo», la página mantiene en secreto qué hay dentro y quién lo envía hasta que se entrega, y luego muestra tu nota.
@@ -13,11 +13,11 @@ Compartir funciona igual en la web y en las apps de iPhone, iPad, Mac y Android.
 
 :::steps
 - Abre el panel de compartir | En la página del paquete, toca el botón de compartir («Compartir este paquete»).
-- Elige qué muestra el enlace | Tres interruptores, todos desactivados al principio: «Mostrar el número completo», «Mostrar su nombre» (solo si el paquete tiene nombre) y «Envolver como regalo». La tarjeta que hay encima, «Lo que muestra el enlace», enseña la página tal como la verá la otra persona.
+- Elige qué muestra el enlace | Hasta cuatro interruptores, todos desactivados al principio: «Mostrar el número completo», «Mostrar su nombre» (solo si el paquete tiene nombre), «Mostrar la tienda» (solo si Peek sabe cuál es) y «Envolver como regalo». La tarjeta que hay encima, «Lo que muestra el enlace», enseña la página tal como la verá la otra persona.
 - Envía el enlace | «Compartir…» abre el menú de compartir de tu móvil u ordenador, para Mensajes, WhatsApp o el correo. O toca «Copiar» junto al enlace.
 :::
 
-Peek no envía nada por su cuenta: el enlace solo llega adonde tú lo mandas. Si más tarde activas o desactivas «Mostrar el número completo» o «Envolver como regalo», un enlace que ya has enviado muestra el cambio al momento. «Mostrar su nombre» solo cuenta a partir de la próxima vez que toques «Compartir…» o «Copiar».
+Peek no envía nada por su cuenta: el enlace solo llega adonde tú lo mandas. Si más tarde activas o desactivas «Mostrar el número completo» o «Envolver como regalo», un enlace que ya has enviado muestra el cambio al momento. «Mostrar su nombre» y «Mostrar la tienda» solo cuentan a partir de la próxima vez que toques «Compartir…» o «Copiar».
 
 ## ¿Cómo comparto el seguimiento de un paquete con alguien?
 
@@ -39,7 +39,7 @@ No necesita cuenta: el enlace abre la página del paquete, con el aviso «Compar
 
 | Ve | Nunca ve |
 | --- | --- |
-| El estado, la fecha prevista, el transportista, el mapa y el historial de seguimiento | Un código de recogida, un PIN, quién firmó la entrega, un número de puerta, un código postal, cifras de teléfono, ni el nombre o la dirección del destinatario. Una entrega solo dice «Entregado». Tampoco tu nota privada del paquete, ni sus fotos y PDF |
+| El estado, la fecha prevista, el transportista, el mapa y el historial de seguimiento | Un código de recogida, un PIN, quién firmó la entrega, un número de puerta, el código postal o las cifras de teléfono que diste, ni el nombre o la dirección del destinatario. Una entrega solo dice «Entregado». Tampoco tu nota privada del paquete, ni sus fotos y PDF |
 | El número de seguimiento, si «Mostrar el número completo» está activado | Si no, solo sus últimos caracteres, como «••• 0899», incluso en el texto de los escaneos del transportista |
 | El nombre del paquete, si «Mostrar su nombre» está activado | Si no, ningún nombre que le hayas puesto |
 

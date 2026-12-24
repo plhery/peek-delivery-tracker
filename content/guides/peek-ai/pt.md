@@ -4,7 +4,7 @@ description: O Peek IA é a estimativa do próprio Peek de quando a tua encomend
 slug: quando-chega-a-minha-encomenda
 picture: O Pip, a encomenda com cara, a espreitar um telemóvel onde o cartão de uma encomenda mostra uma pequena estrela e «Peek IA até às 16:00» por baixo da data da transportadora.
 published: 2026-11-24
-updated: 2026-12-16
+updated: 2026-12-25
 ---
 
 Quando o [Peek](/) tem uma pista forte sobre quando a tua encomenda vai chegar, o Peek IA di-lo ao lado da data da transportadora, ou no lugar dela quando a transportadora não indica nenhuma: «provavelmente até às 16:00», «provavelmente hoje ou amanhã», «talvez antes» ou «hoje é pouco provável». Um «✦ ?» depois da data da transportadora quer dizer que o Peek IA duvida dela: «talvez mais tarde». É uma estimativa do próprio Peek, nunca uma promessa da transportadora, e a maioria das encomendas não mostra nenhuma.
@@ -26,11 +26,11 @@ O Peek IA só dá uma estimativa quando tem uma de cinco pistas, cada uma das qu
 
 | A pista | O Peek IA diz | A linha do porquê, por exemplo |
 | --- | --- | --- |
-| Em distribuição, sem hora da transportadora | «provavelmente até às 16:00» | «Em entrega desde as 09:12. DPD não indica hora.» |
-| A transportadora diz hoje; à tarde ainda não saiu para entrega | «hoje é pouco provável» | «DPD diz hoje, mas a encomenda ainda não saiu para entrega.» |
+| Em distribuição, sem hora da transportadora | «provavelmente até às 16:00» | «Em distribuição desde as 09:12. DPD não indica hora.» |
+| A transportadora diz hoje; à tarde ainda não saiu para distribuição | «hoje é pouco provável» | «DPD diz hoje, mas a encomenda ainda não saiu para distribuição.» |
 | A data da transportadora era ontem; uma leitura nas últimas 24 horas | «provavelmente hoje ou amanhã» | «A data de DPD era ontem, mas a encomenda voltou a avançar.» |
 | A data da transportadora está a uns dias; encomendas como esta costumam chegar antes | «talvez antes» | «DPD diz sex 27 nov. A encomenda vai adiantada.» |
-| Sem data da transportadora | «provavelmente até qui 26 nov», «provavelmente esta semana» e outras | «UPS não indica data. Chegou à alfândega ontem.» |
+| Sem data da transportadora | «provavelmente até qui 26 nov», «provavelmente até ao fim da próxima semana, mais provável qui 3 dez» e outras | «UPS não indica data. Chegou à alfândega ontem.» |
 
 A DPD e a UPS estão no lugar da tua transportadora. Num cartão, «hoje é pouco provável» fica só «hoje não», ou «pouco provável» ao lado de uma data da transportadora que é hoje. As horas seguem o teu formato de 12 ou 24 horas.
 
@@ -43,7 +43,7 @@ Normalmente, porque o Peek não tem uma pista forte. O Peek IA também fica cala
 - quando a encomenda já foi entregue, está arquivada, espera num ponto de levantamento ou está a ser devolvida, ou depois de uma tentativa de entrega (vê [encomenda não entregue](guide:missed-delivery));
 - antes da primeira leitura a sério: uma etiqueta sozinha não chega para uma estimativa, só para uma dúvida sobre a data da transportadora («talvez mais tarde»);
 - quando a transportadora tem a entrega entre os passos previstos, ou indica para hoje uma hora ou um intervalo que ainda não passou;
-- antes de a encomenda sair para entrega, se o Peek não a consultou há pouco tempo (nas últimas 36 horas, exceto para «hoje é pouco provável»);
+- se o Peek não a consultou há pouco tempo (nas últimas 36 horas ou, quando já saiu para entrega ou está prevista para hoje, nas últimas horas);
 - quando a data da transportadora passou há mais de um dia (vê [quando te deves preocupar](guide:tracking-not-updating));
 - para «talvez antes» e para as estimativas sem data da transportadora, 45 dias depois da primeira leitura ou 30 dias depois da mais recente.
 
@@ -56,17 +56,17 @@ Nem sempre, e o Peek IA di-lo em três casos: «talvez antes», quando as encome
 - a transportadora tem a etiqueta, mas ainda não leu a encomenda propriamente dita: «Por agora, DPD só registou a etiqueta. Nesta fase, as encomendas chegaram depois da data da transportadora 6 em cada 10 vezes.»;
 - a data é o próximo dia de entregas da transportadora e a encomenda parece atrasada: «DPD diz sex 27 nov. As encomendas com registos como os desta chegaram depois da data da transportadora 5 em cada 10 vezes.»
 
-«Talvez antes» pode indicar o primeiro dia provável («talvez antes, a partir de amanhã», «talvez antes, a partir de qui 26 nov») e nunca aparece quando a transportadora indica um intervalo de dias.
+«Talvez antes» pode indicar o dia mais provável («talvez antes, mais provável amanhã») ou o primeiro dia provável («talvez antes, a partir de qui 26 nov») e nunca aparece quando a transportadora indica um intervalo de dias.
 
 ## Encomenda em distribuição mas ainda não chegou: ainda chega hoje?
 
-O Peek IA pode dizer-te. «Provavelmente até às 16:00» quer dizer que a maioria das encomendas dessa transportadora que o Peek seguiu e que saíram para entrega cedo, normalmente antes das 10:00, chegou até essa hora nesse dia; só aparece quando a transportadora não indica hora e a encomenda saiu antes dessa hora de início, já que uma ronda de entregas que sai mais tarde acaba mais tarde. O «Porquê» da folha pode dizer quantas encomendas são, por exemplo: «Das 85 encomendas de DPD que o Peek seguiu e que saíram para entrega antes das 10:00, a maioria chegou até às 16:00 nesse dia.» Ao fim do dia, «hoje é pouco provável» quer dizer que poucas chegam tão tarde: «Ainda em entrega a esta hora. Com DPD, poucas chegam tão tarde.» Com algumas transportadoras não diz nada enquanto a encomenda está em distribuição, porque o Peek não confia nas suas leituras «Em distribuição».
+O Peek IA pode dizer-te. «Provavelmente até às 16:00» quer dizer que a maioria das encomendas dessa transportadora que o Peek seguiu e que à mesma hora do dia ainda estavam em distribuição chegou até às 16:00; só aparece quando a transportadora não indica hora, e a hora pode passar para mais tarde ao longo do dia. O «Porquê» da folha diz, por exemplo: «A maioria das encomendas de DPD que o Peek seguiu chegou até às 16:00 no dia em que saiu para distribuição. Esta saiu às 09:12.» Ao fim do dia, «hoje é pouco provável» quer dizer que poucas chegam tão tarde: «Ainda em distribuição a esta hora. Com DPD, poucas chegam tão tarde.» Com algumas transportadoras não diz nada enquanto a encomenda está em distribuição, porque o Peek não confia nas suas leituras «Em distribuição».
 
 As horas habituais de cada transportadora, e porque é que uma carrinha ainda pode andar na rua às 20:00, estão em [a que horas chegam as encomendas](guide:delivery-times); o que quer dizer o estado, em [estados da encomenda](guide:tracking-statuses).
 
 ## A transportadora não indica data de entrega: quanto tempo vai demorar?
 
-O Peek IA pode dar um dia ou um intervalo, conforme aquilo de que o seu modelo tiver certeza suficiente: «provavelmente até qui 26 nov», «provavelmente hoje ou amanhã» (só quando a transportadora entrega amanhã), «provavelmente esta semana» (até domingo) ou «provavelmente até ao fim da próxima semana» (até ao domingo seguinte). Deixa de fora os dias em que as transportadoras fecham: os feriados nacionais dos 19 países para onde mais vão as encomendas do Peek, e os de cada transportadora, como os feriados em que a Royal Mail fecha. Os feriados regionais continuam a contar como dias de entrega.
+O Peek IA pode dar um dia ou um intervalo, conforme aquilo de que o seu modelo tiver certeza suficiente: «provavelmente até qui 26 nov», «provavelmente hoje ou amanhã» (só quando a transportadora entrega nos dois dias) ou «provavelmente até ao fim da próxima semana» (até ao domingo dessa semana). Deixa de fora os dias em que as transportadoras fecham: os feriados nacionais dos 19 países para onde mais vão as encomendas do Peek, e os de cada transportadora, como os feriados em que a Royal Mail fecha. Os feriados regionais continuam a contar como dias de entrega.
 
 Para os prazos habituais das encomendas vindas da China, vê [como seguir uma encomenda da China](guide:tracking-from-china).
 
@@ -74,11 +74,11 @@ Para os prazos habituais das encomendas vindas da China, vê [como seguir uma en
 
 O Peek IA é um modelo treinado mais tabelas de regras, no próprio servidor do Peek, e só mostra os tipos de estimativa que acertaram pelo menos 7 vezes em cada 10.
 
-O modelo, um classificador de gradient boosting feito de árvores de decisão, dá a probabilidade de uma encomenda já ter chegado em cada um dos próximos dias de entrega da transportadora. Tem em conta as leituras e onde foram feitas, a transportadora, o serviço, o peso, o fuso horário e o país de destino declarado, e se a encomenda foi consultada sem conta. As tabelas de regras guardam a hora de entrega habitual de cada transportadora e quantas vezes cada tipo de estimativa se confirmou. «Provavelmente hoje ou amanhã» depois de uma data da transportadora falhada também espera pelas provas do próprio Peek: só aparece quando o Peek já seguiu 30 encomendas destas no último ano e pelo menos 7 em cada 10 das 30 mais recentes se confirmaram, e volta a calar-se se isso baixar.
+O modelo, um classificador de gradient boosting feito de árvores de decisão, dá a probabilidade de uma encomenda já ter chegado em cada um dos próximos dias de entrega da transportadora. Tem em conta as leituras e onde foram feitas, a transportadora, a data que ela indica e os seus próximos dias de entrega, o serviço, o peso, o fuso horário e o país de destino (o declarado, ou aquele de onde a encomenda foi consultada), e se a encomenda foi consultada sem conta. As tabelas de regras guardam a hora de entrega habitual de cada transportadora e quantas vezes cada tipo de estimativa se confirmou. «Provavelmente hoje ou amanhã» depois de uma data da transportadora falhada também espera pelas provas do próprio Peek: só aparece quando o Peek já seguiu 30 encomendas destas no último ano e pelo menos 7 em cada 10 das 30 mais recentes se confirmaram, e volta a calar-se se isso baixar.
 
-O servidor calcula a estimativa sempre que envia os dados da encomenda para o teu telemóvel ou o teu navegador, sem recorrer a nenhum serviço externo; estes só a mostram. Só o servidor do Peek tem o modelo: nem o modelo nem o código que o treina estão no [código aberto do Peek](guide:developers). Não é um chatbot.
+O servidor calcula a estimativa sempre que envia os dados da encomenda para o teu telemóvel ou o teu navegador, sem recorrer a nenhum serviço externo; estes só a mostram. O modelo que o peektracker.com usa fica no servidor do Peek, e o código que o treina é privado; o [código aberto do Peek](guide:developers) traz um modelo público, atualizado com menos frequência. Não é um chatbot.
 
-«Fiabilidade» diz «Acerta 7 em cada 10 vezes com encomendas como esta.» ou, para «hoje é pouco provável», «Acerta 7 em cada 10 vezes a esta hora.» O número é 7, 8 ou 9: o Peek IA não mostra nada abaixo de 7 em cada 10, nunca diz mais de 9 e arredonda para baixo. «Talvez mais tarde» é a exceção e aparece a partir de 5 em cada 10: a sua «Fiabilidade» diz quantas vezes a data da transportadora falhou, como em «As encomendas como esta chegaram depois da data da transportadora 6 em cada 10 vezes.»
+«Fiabilidade» diz «Acerta 7 em cada 10 vezes com encomendas como esta.» ou, para «hoje é pouco provável», «Acerta 7 em cada 10 vezes a esta hora.» O número é 7, 8 ou 9: o Peek IA não mostra nada abaixo de 7 em cada 10, nunca diz mais de 9 e arredonda para baixo. O dia mais provável tem um número próprio, como em «O dia mais provável é o certo 5 em cada 10 vezes.» «Talvez mais tarde» é a exceção e aparece a partir de 5 em cada 10: a sua «Fiabilidade» diz quantas vezes a data da transportadora falhou, como em «As encomendas como esta chegaram depois da data da transportadora 6 em cada 10 vezes.»
 
 ## Como desativo o Peek IA?
 
@@ -86,14 +86,14 @@ Desativa «Peek IA» em «Preferências», nas «Definições» do Peek, ou toca
 
 :::steps
 - Abre as «Definições» | No site, o botão da tua conta (a tua inicial) ou, sem conta, o botão da roda dentada «Definições». Nas apps, o botão Conta, no topo de Entregas; num Mac, a janela de definições do Peek, separador «Geral».
-- Procura o Peek IA | «Peek IA» é a última linha de «Preferências», com o texto «Quando tem uma pista forte, o Peek diz-te quando acha que a encomenda vai chegar.»
+- Procura o Peek IA | «Peek IA» está em «Preferências», com o texto «Quando tem uma pista forte, o Peek diz-te quando acha que a encomenda vai chegar.»
 - Desativa-o | O Peek IA desaparece dos cartões, de «A seguir», das páginas das encomendas e dos widgets nesse dispositivo.
 :::
 
 Com uma conta, a escolha acompanha-te nos outros dispositivos, e os assistentes ligados deixam de receber a estimativa. Sem conta, fica nesse navegador ou nesse dispositivo; [o Peek sem conta](guide:account-or-guest) compara as duas opções.
 
 :::sources
-- [Peek: o Peek IA no servidor](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/peekAi.ts) – as cinco pistas, 7 em cada 10, a dúvida sobre a data da transportadora a partir de 5 em cada 10, 36 horas, quando não diz nada, o início da ronda, os 30 casos mais recentes, feriados
+- [Peek: o Peek IA no servidor](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/peekAi.ts) – as cinco pistas, 7 em cada 10, a dúvida sobre a data da transportadora a partir de 5 em cada 10, 36 horas, quando não diz nada, os 30 casos mais recentes, feriados
 - [Peek: as palavras do Peek IA](https://github.com/plhery/peek-delivery-tracker/blob/main/src/lib/peekAi.ts) – o que dizem os cartões e as páginas, quando acaba cada estimativa, Fiabilidade
 - [Peek: o cartão e a folha do Peek IA](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/PeekAi.tsx) – o cartão, a folha do (i), Mostrar o Peek IA
 - [Peek: o modelo](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/peekAiModel.ts) – árvores de decisão, o que lê, 45 e 30 dias

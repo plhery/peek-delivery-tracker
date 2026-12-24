@@ -4,7 +4,7 @@ description: O Peek para Android está no Google Play e no F-Droid, e também no
 slug: app-seguimento-encomendas-android
 picture: Um telemóvel Android com o widget Encomendas no ecrã principal, e o Pip, a encomenda com cara, a espreitar por cima do telemóvel.
 published: 2026-11-19
-updated: 2026-12-15
+updated: 2026-12-25
 ---
 
 O Peek para Android está no [Google Play](https://play.google.com/store/apps/details?id=com.plhery.peekdeliverytracker) e no [F-Droid](https://f-droid.org/packages/com.plhery.peekdeliverytracker/), e também no repositório F-Droid do próprio Peek e no GitHub. Precisa do Android 12 ou posterior, não pede conta e acrescenta um widget «Encomendas» ao ecrã principal e «Adicionar ao Peek» ao menu de partilha.
@@ -47,15 +47,15 @@ As notificações de cada versão estão explicadas em [notificações de entreg
 
 Android 12 ou posterior, nas duas versões. Um dispositivo sem câmara traseira também a pode instalar, só que sem o leitor.
 
-Está disponível em dez idiomas: inglês, alemão, francês, italiano, espanhol, português, português do Brasil, polaco, russo e chinês simplificado. Escolhe um em «Definições» › «Preferências» › «Idioma» (as definições abrem-se a partir do botão Conta, no topo de Entregas) ou na definição de idioma por app do próprio Android. Se o escolheres nas definições do Peek, «Adicionar ao Peek», o nome do widget no seletor e o atalho «Adicionar uma encomenda» ficam no idioma do telemóvel; os textos do próprio widget seguem o do Peek.
+Está disponível em onze idiomas: inglês, alemão, francês, italiano, espanhol, português, português do Brasil, polaco, russo, ucraniano e chinês simplificado. Escolhe um em «Definições» › «Preferências» › «Idioma» (as definições abrem-se a partir do botão Conta, no topo de Entregas) ou na definição de idioma por app do próprio Android. Se o escolheres nas definições do Peek, «Adicionar ao Peek», o nome do widget no seletor e o atalho «Adicionar uma encomenda» ficam no idioma do telemóvel; os textos do próprio widget seguem o do Peek.
 
 ## Posso usar o Peek no Android sem conta?
 
-Podes. Cola um número de seguimento no primeiro ecrã e o Peek segue-o, listado só nesse telemóvel; o widget e o atalho para a próxima encomenda também funcionam. Entregas mostra «Todas as tuas encomendas num só lugar», com «Por agora, só neste dispositivo.» e um botão «Iniciar sessão».
+Podes. Cola um número de seguimento no primeiro ecrã e o Peek segue-o, listado só nesse telemóvel; o widget e o atalho para a próxima encomenda também funcionam. Entregas mostra «Todas as tuas encomendas num só lugar», com «Em todos os teus dispositivos e no ChatGPT, adicionadas a partir dos teus e-mails, e muito mais.» e um botão «Iniciar sessão».
 
 O Peek esquece uma encomenda procurada 30 dias depois da entrega; a app guarda então a última resposta, marcada «Já não é atualizada», até a apagares. «Definições» › «Neste dispositivo» › «Esquecer todas» esquece-as todas de uma vez. As cópias de segurança do próprio telemóvel guardam as encomendas que ele segue e as preferências do Peek.
 
-Uma conta acrescenta a mesma lista em todos os teus dispositivos e em peektracker.com, o passaporte e os amigos, os e-mails de entrega e «Adicionar encomendas por e-mail» ([como adicionar encomendas por e-mail](guide:add-parcels-by-email)). Inicia sessão com «Continuar com o Google» ou «Iniciar sessão com e-mail»; no Android não há início de sessão com a Apple. «Explorar a demonstração», no ecrã de início de sessão, também não precisa de conta. [Usar o Peek sem conta](guide:account-or-guest) compara as duas opções.
+Uma conta acrescenta a mesma lista em todos os teus dispositivos e em peektracker.com, os Amigos, os e-mails de entrega e «Adicionar encomendas por e-mail» ([como adicionar encomendas por e-mail](guide:add-parcels-by-email)). Inicia sessão com «Continuar com o Google», «Iniciar sessão com e-mail» ou «Continuar com a Apple», que passa pelo site do Peek. «Explorar a demonstração», no ecrã de início de sessão, também não precisa de conta. [Usar o Peek sem conta](guide:account-or-guest) compara as duas opções.
 
 ## Como adiciono o widget do Peek ao ecrã principal?
 

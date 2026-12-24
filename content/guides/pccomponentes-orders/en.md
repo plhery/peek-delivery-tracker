@@ -4,7 +4,7 @@ description: Where PcComponentes sells and delivers, who brings your order in Sp
 slug: pccomponentes-order-tracking
 picture: A tall computer-tower box and a monitor box on a hand trolley, a delivery van, and Pip at an open front door.
 published: 2026-10-17
-updated: 2026-10-17
+updated: 2026-12-25
 ---
 
 PcComponentes sells computers, components and electronics online from Spain, with sister shops for Portugal, France, Italy, Germany and Belgium. In Spain, whichever delivery agency is available brings your order, and PcComponentes emails you the agency's name and the tracking number when the order leaves. You can also collect at a pickup point or at one of its stores. Outside sellers on its Marketplace ship their own items.
@@ -122,7 +122,7 @@ Returns are free for new and refurbished items. For Marketplace items, check the
 
 ## Can I track a PcComponentes parcel in Peek?
 
-Yes, with the agency's tracking number. Copy it from PcComponentes's shipping email or the agency's messages and paste it into [Peek](/). Peek recognises the Correos numbers above by their shape alone. The GLS shape is shared with other carriers: Peek asks the likely carriers and shows the one that knows the number. If several know it, press "Choose"; if it shows the wrong one, press "Change" and pick the agency the email names. For another agency, paste its number all the same: Peek follows more than 5,500 carriers.
+Yes, with the agency's tracking number. Copy it from PcComponentes's shipping email or the agency's messages and paste it into [Peek](/). Peek recognises the Correos numbers above by their shape alone. The GLS shape is shared with other carriers, and GLS needs the delivery postcode: when nobody else knows the number, Peek suggests GLS Spain and asks for the postcode (in Spain, Portugal and Andorra). If Peek shows the wrong carrier, press "Change" and pick the agency the email names. For another agency, paste its number all the same: Peek follows more than 5,500 carriers.
 
 An outside seller's item has its own number only if the seller ships it with tracking. If a parcel changes carrier on the way and the first carrier names the one taking over, Peek keeps the history from the start and follows the new carrier. The PcComponentes order number isn't a tracking number: Peek can't follow it.
 

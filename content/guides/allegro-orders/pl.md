@@ -4,7 +4,7 @@ description: Śledzenie przesyłki Allegro (Allegro Delivery, One Box, DPD, InPo
 slug: sledzenie-przesylki-allegro
 picture: Paczka w otwartej skrytce One Box, telefon z zamówieniem i Pip, który biegnie ją odebrać.
 published: 2026-10-17
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Śledzenie przesyłki Allegro – w tym Allegro Delivery, Allegro One Box, DPD, InPost, DHL, ORLEN Paczki i Poczty Polskiej – znajdziesz w zakładce „Moje przesyłki” oraz w szczegółach zakupu w „Moich zakupach”, razem z numerem i nazwą przewoźnika. W programie Allegro Delivery (obejmującym m.in. One Box, One Punkt, DPD, DHL i ORLEN Paczkę) za proces dostawy odpowiada Allegro. Gdy paczka nie dociera, piszesz do sprzedającego, zgłaszasz problem z zakupem, a jeśli to nie pomoże, Allegro może oddać ci pieniądze w ramach Allegro Ochrony Kupujących.
@@ -134,7 +134,7 @@ Kupując od osoby prywatnej, nie masz prawa odstąpienia od umowy. Gdzie jest nu
 
 ## Czy mogę śledzić paczkę z Allegro w Peek?
 
-Tak, numerem przesyłki. Skopiuj go z „Moich przesyłek” albo ze szczegółów zakupu i wklej do [Peek](/). Numery Allegro One, czyli `A0` albo `AD` i 8 znaków albo `AD0` i 14 znaków, Peek rozpoznaje i śledzi automatycznie, podobnie jak link śledzenia z allegro.pl z numerem w adresie. Od razu po kształcie rozpoznaje też DPD (13 cyfr i litera) i Pocztex (`PX` i 10 cyfr). Numery o kształcie wspólnym dla kilku firm, jak 24 cyfry InPostu, `210` i 10 cyfr ORLEN Paczki, 14 cyfr DPD od `13` albo 11 cyfr DHL i GLS, Peek sprawdza u prawdopodobnych przewoźników i pokazuje tego, który zna numer. Gdy zna go kilku, naciśnij „Wybierz”, a gdy Peek pokaże niewłaściwego, naciśnij „Zmień” i wybierz przewoźnika podanego w szczegółach zakupu. Do numeru GLS dodaj kod pocztowy odbiorcy: bez niego GLS nie pokazuje skanów, a Peek szuka ich w innych źródłach.
+Tak, numerem przesyłki. Skopiuj go z „Moich przesyłek” albo ze szczegółów zakupu i wklej do [Peek](/). Numery Allegro One, czyli `A0` albo `AD` i 8 znaków albo `AD0` i 14 znaków, Peek rozpoznaje i śledzi automatycznie, podobnie jak link śledzenia z allegro.pl z numerem w adresie. Od razu po kształcie rozpoznaje też DPD (13 cyfr i litera) i Pocztex (`PX` i 10 cyfr). Numery o kształcie wspólnym dla kilku firm, jak 24 cyfry InPostu, `210` i 10 cyfr ORLEN Paczki, 14 cyfr DPD od `13` albo 11 cyfr DHL i GLS, Peek sprawdza u prawdopodobnych przewoźników i pokazuje tego, który zna numer. Gdy zna go kilku, wybierz swojego, a gdy Peek pokaże niewłaściwego, naciśnij „Zmień” i wybierz przewoźnika podanego w szczegółach zakupu. Do numeru GLS dodaj kod pocztowy odbiorcy: bez niego GLS nie pokazuje skanów, a Peek szuka ich w innych źródłach.
 
 - **Kilka paczek, kilka numerów.** Dodaj każdy: Peek śledzi każdą paczkę osobno.
 - **Numer zamówienia ani numer oferty nie wystarczą.** Peek potrzebuje numeru przesyłki.

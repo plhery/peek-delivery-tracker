@@ -4,7 +4,7 @@ description: Where Worten sells and delivers, who brings your order in Portugal,
 slug: worten-order-tracking
 picture: A washing-machine box and a small parcel beside a delivery van, and Pip standing on top of the washing machine.
 published: 2026-10-17
-updated: 2026-10-17
+updated: 2026-12-25
 ---
 
 Worten sells electronics and appliances online at worten.pt and delivers in mainland Portugal, Madeira and the Azores. Small items come with a carrier, named in your account, or wait for you in a Worten store. Large appliances arrive on the day and in the time slot you chose when you ordered. Sellers on its Marketplace ship their own items, or let Worten ship them.
@@ -129,7 +129,7 @@ Where the return's tracking number is and when the money arrives: [returns track
 
 ## Can I track a Worten parcel in Peek?
 
-Yes, with the carrier's tracking number. Open "Ver Detalhes", follow the link to the carrier's site, copy the number and paste it into [Peek](/). Peek recognises some numbers by their shape alone, such as those of [CTT](carrier:ctt), Portugal's postal service: 2 letters, 9 digits and `PT`, as in `RR000000005PT` (made up). When several carriers share a number shape, Peek asks the likely carriers and shows the one that knows the number. If several know it, press "Choose"; if it shows the wrong one, press "Change" and pick the carrier under "Enviado por". For another carrier, paste its number all the same: Peek follows more than 5,500 carriers.
+Yes, with the carrier's tracking number. Open "Ver Detalhes", follow the link to the carrier's site, copy the number and paste it into [Peek](/). Peek recognises some numbers by their shape alone, such as those of [CTT](carrier:ctt), Portugal's postal service: 2 letters, 9 digits and `PT`, as in `RR000000005PT` (made up). When several carriers share a number shape, Peek asks the likely carriers and shows the one that knows the number. If several know it, choose yours; if it shows the wrong one, press "Change" and pick the carrier under "Enviado por". For another carrier, paste its number all the same: Peek follows more than 5,500 carriers.
 
 A Marketplace item has its own number only if the seller ships it with tracking. If a parcel changes carrier on the way and the first carrier names the one taking over, Peek keeps the history from the start and follows the new carrier. The Worten order number isn't a tracking number: paste the carrier's number into Peek instead.
 

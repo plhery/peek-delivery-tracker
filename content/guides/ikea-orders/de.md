@@ -4,7 +4,7 @@ description: IKEA Sendungsverfolgung in DE, AT und CH: Bestellstatus mit Bestell
 slug: ikea-sendungsverfolgung
 picture: Ein Stapel langer flacher Möbelkartons, ein Inbusschlüssel, ein Lieferwagen und Pip oben auf dem obersten Karton.
 published: 2026-10-18
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 Verfolge jede IKEA-Online-Bestellung direkt auf der IKEA-Seite deines Landes („Verfolge und verwalte deine Bestellung“ in Deutschland, „Meine Bestellungen“ in Österreich und der Schweiz) mit deiner Bestellnummer und der E-Mail-Adresse oder Telefonnummer aus der Bestellung. Pakete bekommen zusätzlich eine eigene Sendungsnummer per E-Mail (in Österreich von der Österreichischen Post, in der Schweiz von der Post oder Planzer; in Deutschland nennt IKEA den Paketdienst nicht), die du auch in Peek verfolgen kannst. Möbel liefert eine Spedition im Zeitfenster (in Deutschland 12 Stunden mit Anruf ca. 1 Stunde vorher) — die verfolgst du bei IKEA und über den Anruf oder die Nachricht des Fahrers.
@@ -128,7 +128,7 @@ Wo du die Nummer der Retoure findest: [Retoure verfolgen](guide:returns-tracking
 
 ## Kann ich ein IKEA-Paket mit Peek verfolgen?
 
-Ja, bei Paketen: Füg die Sendungsnummer aus der E-Mail in [Peek](/) ein. Nummern der Österreichischen Post aus zwei Buchstaben, 9 Ziffern und `AT` erkennt Peek allein an der Form, ebenso Nummern der Schweizerischen Post aus 18 Ziffern ab `98` oder `99` und Planzer-Nummern aus 13 Ziffern ab `99990` oder 20 Ziffern ab `91346097`. Bei einer 13-stelligen Planzer-Nummer fragt Peek im Feld „Vollständiger Tracking-Link“ nach dem geteilten Link von trackandtrace.planzergroup.com mit accessKey. Bei einer Form, die sich mehrere Dienste teilen, etwa 22 Ziffern bei der Österreichischen Post, fragt Peek die infrage kommenden Dienste und zeigt den, der die Nummer kennt. Kennen sie mehrere, tippst du auf „Wählen“; zeigt Peek den falschen, tippst du auf „Ändern“ und wählst den richtigen Dienst. In Deutschland nennt IKEA den Paketdienst nicht: Füg die Nummer trotzdem ein, Peek verfolgt mehr als 5.500 Paketdienste.
+Ja, bei Paketen: Füg die Sendungsnummer aus der E-Mail in [Peek](/) ein. Nummern der Österreichischen Post aus zwei Buchstaben, 9 Ziffern und `AT` erkennt Peek allein an der Form, ebenso Nummern der Schweizerischen Post aus 18 Ziffern ab `98` oder `99` und Planzer-Nummern aus 13 Ziffern ab `99990` oder 20 Ziffern ab `91346097`. Bei einer 13-stelligen Planzer-Nummer fragt Peek im Feld „Vollständiger Tracking-Link“ nach dem geteilten Link von trackandtrace.planzergroup.com mit accessKey. Bei einer Form, die sich mehrere Dienste teilen, etwa 22 Ziffern bei der Österreichischen Post, fragt Peek die infrage kommenden Dienste und zeigt den, der die Nummer kennt. Kennen sie mehrere, wählst du deinen; zeigt Peek den falschen, tippst du auf „Ändern“ und wählst den richtigen Dienst. In Deutschland nennt IKEA den Paketdienst nicht: Füg die Nummer trotzdem ein, Peek verfolgt mehr als 5.500 Paketdienste.
 
 Sobald ein Paket in Zustellung ist, fragt Peek bei Paketdiensten, die es direkt abruft, bis zu alle 2 Minuten nach, oder alle 5 Minuten, wenn die Abfrage einen Browser öffnen muss (am Tag der Zustelltour ab 6:00 Uhr Ortszeit oder, wenn der Paketdienst ein Zeitfenster nennt, ab einer halben Stunde vor dessen Beginn, und solange der Paketdienst selbst antwortet). Über Tracking-Dienste wie 17TRACK fragt Peek alle 15 Minuten nach, und einige Paketdienste setzen einen längeren Abstand. Übernimmt ein anderer Paketdienst die Zustellung, richtet sich Peek nach dem Takt dessen, der das Paket zustellt.
 

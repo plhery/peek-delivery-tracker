@@ -4,7 +4,7 @@ description: Dónde ver el estado de tu pedido de El Corte Inglés en «Mis comp
 slug: seguimiento-pedido-el-corte-ingles
 picture: Unos grandes almacenes con un toldo verde, una furgoneta de reparto en la puerta y Pip junto a una caja envuelta para regalo.
 published: 2026-10-17
-updated: 2026-11-10
+updated: 2026-12-25
 ---
 
 En España, El Corte Inglés (elcorteingles.es) te envía el pedido a casa con una agencia de transporte, te lo lleva en el día en 54 ciudades o te lo guarda para que lo recojas gratis en uno de sus centros comerciales, o por 3 € en Supercor, Correos o Celeritas. El estado del pedido está en tu cuenta, en «Mis compras», y en el enlace del correo de confirmación, y El Corte Inglés te avisa cuando está en camino o listo para recoger. Lo que vende un vendedor externo del Marketplace lo envía el propio vendedor, con sus plazos.
@@ -110,7 +110,7 @@ Si lo devuelves en tienda, te devuelven el dinero en el momento; si lo recoge un
 
 ## ¿Puedo seguir un paquete de El Corte Inglés en Peek?
 
-Sí, cuando tienes un número de transportista. Cópialo de los correos o SMS de la agencia de transporte, o de Correos, y pégalo en [Peek](/). Peek reconoce solo por la forma los números de Correos de arriba. Si una forma la usan varios transportistas, Peek pregunta a los transportistas probables y muestra el que conoce el número. Si lo conocen varios, pulsa «Elegir»; si muestra el que no es, pulsa «Cambiar» y elige el que indica el correo. Peek no reconoce por la forma los números de Celeritas: pulsa «Cambiar» y elige Celeritas, o pega el enlace de seguimiento de Celeritas entero, y Peek saca de él el número y el transportista.
+Sí, cuando tienes un número de transportista. Cópialo de los correos o SMS de la agencia de transporte, o de Correos, y pégalo en [Peek](/). Peek reconoce solo por la forma los números de Correos de arriba. Si una forma la usan varios transportistas, Peek pregunta a los transportistas probables y muestra el que conoce el número. Si lo conocen varios, elige el tuyo; si muestra el que no es, pulsa «Cambiar» y elige el que indica el correo. Peek no reconoce por la forma los números de Celeritas: pulsa «Cambiar» y elige Celeritas, o pega el enlace de seguimiento de Celeritas entero, y Peek saca de él el número y el transportista.
 
 Un artículo de un vendedor externo llega con el transportista que él elija: si el envío tiene seguimiento, Peek lo detecta entre más de 5500. Si un paquete cambia de transportista por el camino y el primero nombra al que lo coge, Peek conserva el historial desde el principio y sigue al nuevo, al ritmo del que reparte el paquete. El número de pedido de El Corte Inglés y el QR de una recogida no son números de seguimiento: Peek no puede seguirlos.
 

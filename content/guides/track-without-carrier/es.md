@@ -4,7 +4,7 @@ description: Pega el número de seguimiento, el enlace del transportista o el co
 slug: seguir-paquete-sin-saber-transportista
 picture: Pip, el paquete con cara, lee un largo correo de envío pegado en un campo de búsqueda, mientras tres furgonetas de reparto esperan detrás de un gran signo de interrogación.
 published: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-25
 ---
 
 No necesitas saber el transportista para seguir un paquete: pega su número de seguimiento, el enlace de seguimiento del transportista o el correo o SMS de envío entero en el campo de [Peek](/), y Peek saca el número, averigua el transportista y abre la página del paquete. En peektracker.com no hay que crear ninguna cuenta, y Peek sigue paquetes de más de 5500 transportistas.
@@ -16,7 +16,7 @@ No necesitas saber el transportista para seguir un paquete: pega su número de s
 - Elige «Seguir» | El paquete se abre en su propia página, y la página de inicio lo muestra en su lista en este dispositivo.
 :::
 
-Las apps leen un texto pegado de la misma forma: el botón + abre «Añadir un paquete», con «Pegar», y puedes compartir un texto o un enlace con «Añadir a Peek» (mira [Peek para iPhone, iPad y Mac](guide:iphone-app) y [Peek para Android](guide:android-app)). Con la sesión iniciada en la web, «Añadir paquete», arriba en tus entregas, abre un panel que también lee un texto o un enlace pegado, pero sin la lista de varios números, la sugerencia ante una errata ni los avisos sobre números de pedido de tiendas.
+Las apps leen un texto pegado de la misma forma: el botón + abre «Añadir un paquete», con «Pegar», y puedes compartir un texto o un enlace con «Añadir a Peek» (mira [Peek para iPhone, iPad y Mac](guide:iphone-app) y [Peek para Android](guide:android-app)). Con la sesión iniciada en la web, «Añadir paquete», arriba en tus entregas, abre un panel que también lee un texto o un enlace pegado, pero sin la sugerencia ante una errata ni los avisos sobre números de pedido de tiendas.
 
 ## ¿Puedo seguir un paquete sin saber el transportista?
 
@@ -32,16 +32,16 @@ Sí. Pega el correo o el SMS entero, o solo el enlace del transportista, y Peek 
 
 - El enlace de un transportista cuenta por su número de seguimiento; un número en otra parte de un enlace, como la página de ayuda de una tienda, no.
 - Un número cuya forma demuestra su transportista se detecta siempre. Cada línea se lee por separado.
-- Un número menos característico se lee cuando es el único del mensaje, el único de una línea que habla del seguimiento o uno que el correo llama número de seguimiento en inglés, alemán, francés, italiano, español, portugués, polaco, ruso o chino.
-- Ninguna parte de un número de pedido se toma por el número de seguimiento, y dos números sin etiqueta que nada distingue no se leen.
+- Un número menos característico se lee cuando es el único del mensaje, el único de una línea que habla del seguimiento o uno que el correo llama número de seguimiento en inglés, alemán, francés, italiano, español, portugués, polaco, ruso, ucraniano o chino.
+- Ninguna parte de un número de pedido se toma por el número de seguimiento, y, en un mensaje, dos números sin etiqueta que nada distingue no se leen.
 
 Si no, Peek dice «No se ha encontrado un número de seguimiento. Pega el número o un enlace de seguimiento.» [Cómo encontrar tu número de seguimiento](guide:find-tracking-number) te dice dónde buscar.
 
 ## ¿Y si el correo trae varios números de seguimiento?
 
-Peek te los muestra en una lista y los sigues de uno en uno. Los números cuyo transportista es seguro aparecen bajo, por ejemplo, «3 números de seguimiento en este texto», cada uno una sola vez, con su transportista, en el orden en que están escritos; el que tiene un dígito de control que no cuadra se queda fuera. El primero está seleccionado: elige otro si quieres y luego «Seguir este», que en las apps sustituye a «Añadir paquete».
+Peek te los muestra en una lista. Los números cuyo transportista es seguro aparecen bajo, por ejemplo, «3 números de seguimiento en este texto», cada uno una sola vez, con su transportista, en el orden en que están escritos; el que tiene un dígito de control que no cuadra se queda fuera. En la página de inicio los sigues de uno en uno: el primero está seleccionado, así que elige otro si quieres y luego «Seguir este». En las apps y en el panel de la web con la sesión iniciada, aparecen marcados hasta 10: desmarca los que no quieras y luego elige, por ejemplo, «Añadir 3 paquetes».
 
-Sin cuenta, la lista termina con «¿Los sigues todos?» y un botón «Inicia sesión y Peek los mantiene juntos». Con una cuenta, puedes reenviar el correo de envío en su lugar y Peek añade todos los paquetes que trae: mira [cómo añadir paquetes por correo](guide:add-parcels-by-email). El panel de la web con la sesión iniciada no muestra ninguna lista, así que pega allí solo el número que quieras.
+Sin cuenta, la lista termina con «¿Los sigues todos?» y un botón «Inicia sesión y Peek los mantiene juntos». Con una cuenta, puedes reenviar el correo de envío en su lugar y Peek añade todos los paquetes que trae: mira [cómo añadir paquetes por correo](guide:add-parcels-by-email).
 
 ## ¿Y si mi número lo conoce más de un transportista?
 

@@ -4,7 +4,7 @@ description: Transfère un e-mail d'expédition à ton adresse Peek et Peek ajou
 slug: suivre-colis-depuis-e-mail
 picture: Une enveloppe glisse d'une boîte de réception vers une liste de colis sur un téléphone, et Pip, le colis avec un visage, fait coucou en haut de la liste.
 published: 2026-11-19
-updated: 2026-12-11
+updated: 2026-12-25
 ---
 
 Transfère l'e-mail d'expédition à ta propre adresse e-mail Peek, et Peek ajoute le colis à tes livraisons. Tu trouves cette adresse dans « Réglages » → « Livraisons » → « Ajouter des colis par e-mail », et tu peux transférer un e-mail à la main ou laisser ta messagerie transférer d'elle-même les e-mails d'expédition.
@@ -21,7 +21,7 @@ Il faut un compte Peek : les invités, qui suivent des colis sans compte, n'ont 
 
 Chaque colis prend le nom de la boutique qui a envoyé l'e-mail, nettoyé (« EXAMPLE® SHOP AG » devient « Example Shop »), ou, pour l'e-mail d'un transporteur, celui de la boutique pour laquelle il dit livrer. Si l'expéditeur ne donne pas de nom, ou seulement son adresse, le colis prend le nom de son domaine, sauf si l'e-mail te remercie d'une commande passée chez une boutique qu'il nomme. Peek le marque comme nouveau dans ta liste et envoie une seule notification, « Ajouté depuis ton e-mail », avec son nom et son transporteur.
 
-Si l'e-mail nomme un de tes colis et aucun autre, Peek met aussi ce qu'il liste, comme les articles, le numéro de commande ou un code de retrait, en haut de la note de ce colis, sous « D’après ton e-mail », rien que pour toi et un assistant que tu autorises à voir tes colis : « Garder dans ma note » le copie dans ta note, « Retirer » l'enlève pour de bon, et « Ajouter ce que dit l’e-mail à la note du colis », sur la même page, le désactive.
+Si l'e-mail d'une boutique nomme un de tes colis et aucun autre, Peek met aussi ce qu'il liste, comme les articles, le numéro de commande ou un code de retrait, en haut de la note de ce colis, sous « D’après ton e-mail », rien que pour toi et un assistant que tu autorises à voir tes colis : « Garder dans ma note » le copie dans ta note, « Retirer » l'enlève pour de bon, et « Ajouter ce que dit l’e-mail à la note du colis », sur la même page, le désactive.
 
 ## Peut-on suivre ses colis automatiquement depuis ses e-mails ?
 
@@ -39,7 +39,7 @@ Crée dans ta messagerie une règle qui transfère un e-mail à ton adresse Peek
 
 :::steps
 - Choisis ta messagerie | Sous « Ta messagerie » : Gmail, Outlook, iCloud, Yahoo ou « Autre ». Peek présélectionne celle à laquelle appartient l'adresse e-mail de ton compte.
-- Choisis les langues | Sous « Langues dans lesquelles tes boutiques et transporteurs t’écrivent », choisis parmi dix. Peek présélectionne la langue dans laquelle il s'affiche, celle de ton navigateur et l'anglais.
+- Choisis les langues | Sous « Langues dans lesquelles tes boutiques et transporteurs t’écrivent », choisis parmi onze. Peek présélectionne la langue dans laquelle il s'affiche, celle de ton navigateur et l'anglais.
 - Copie les mots | Pour Gmail, Peek compose une recherche à mettre dans un filtre : « Copier la recherche ». Pour les autres, il liste quelques mots à chercher dans l'objet : « Touche un mot pour le copier. »
 - Crée la règle | Suis les étapes que Peek affiche pour ta messagerie, avec ton adresse Peek comme destination du transfert. Pour Gmail, Outlook et iCloud, elles se font sur un ordinateur.
 :::
@@ -54,7 +54,7 @@ Tu as déjà un e-mail d'expédition dans ta boîte de réception ? Transfère-l
 
 Peek lit les e-mails qui parlent d'un colis : ceux dont l'objet contient un mot d'expédition, dans l'une des langues de Peek, ou qui viennent d'un transporteur. De tout autre e-mail, comme une newsletter, il ne lit que les liens vers le site d'un transporteur ou la page de suivi d'une boutique, jamais le texte, et ne le garde que si ces liens ajoutent un colis ; sinon, l'e-mail est ignoré.
 
-Peek lit l'objet, le texte et les liens d'un e-mail, jamais ses pièces jointes. Il prend les numéros de suivi dont la forme appartient clairement à un transporteur, comme quand tu colles du texte, et tout numéro que l'e-mail présente comme un numéro de suivi, jamais un numéro de commande : 10 au maximum par e-mail. Un lien vers la page de suivi d'une boutique, comme « Follow package » de H&M sur parcelLab, ajoute les colis que cette page nomme ; si la boutique n'a pas encore expédié, Peek l'attend et vérifie plusieurs fois par jour pendant 14 jours. Pour un transporteur qui ne trouve un colis qu'avec le code postal de livraison, comme GLS en Allemagne, Peek prend aussi le code postal de l'adresse de livraison donnée par l'e-mail et le garde avec ce colis ; s'il n'y en a pas, il te le demande.
+Peek lit l'objet, le texte et les liens d'un e-mail, jamais ses pièces jointes. Il prend les numéros de suivi dont la forme appartient clairement à un transporteur, comme quand tu colles du texte, et tout numéro que l'e-mail présente comme un numéro de suivi, jamais un numéro de commande : 20 au maximum par e-mail. Un lien vers la page de suivi d'une boutique, comme « Follow package » de H&M sur parcelLab, ajoute les colis que cette page nomme ; si la boutique n'a pas encore expédié, Peek l'attend et vérifie plusieurs fois par jour, puis une fois par jour après 14 jours. Pour un transporteur qui ne trouve un colis qu'avec le code postal de livraison, comme GLS en Allemagne, Peek prend aussi le code postal de l'adresse de livraison donnée par l'e-mail et le garde avec ce colis ; s'il n'y en a pas, il te le demande.
 
 Son [avis de confidentialité](https://peektracker.com/privacy.html) liste ce qu'il garde :
 
@@ -98,10 +98,10 @@ Sélectionne « Désactiver » en bas de la page « Ajouter des colis par e-mail
 - [Peek : textes en français](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/fr.json) – chaque libellé, les résultats, les notes sur Yahoo et Proton
 - [Peek : messageries et mots du filtre](https://github.com/plhery/peek-delivery-tracker/blob/main/src/lib/emailFilter.ts) – messageries, langues, la recherche Gmail sans les mots qui disent « livré »
 - [Peek : réception d'un e-mail transféré](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/receive.ts) – tout expéditeur, pas de doublons, colis déjà livrés, anciennes adresses, seulement les liens des autres e-mails
-- [Peek : pages de suivi des boutiques](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/shopWaits.ts) – les liens parcelLab, l'attente de la boutique pendant 14 jours
+- [Peek : pages de suivi des boutiques](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/shopWaits.ts) – les liens parcelLab, l'attente de la boutique, une fois par jour après 14 jours
 - [Peek : le code postal de livraison](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/deliveryPostcode.ts) – le code postal dont GLS a besoin, tiré de l'adresse de livraison
 - [Peek : lecture d'un e-mail](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/mail.ts) – la ligne « De : » du message transféré, objet, texte et liens, pas de pièces jointes
-- [Peek : numéros tirés d'un texte](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/parcelsFromText.ts) – numéros qu'un transporteur revendique, numéros présentés comme numéros de suivi, 10 par e-mail, le quota quotidien
+- [Peek : numéros tirés d'un texte](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/parcelsFromText.ts) – numéros qu'un transporteur revendique, numéros présentés comme numéros de suivi, 20 par e-mail, le quota quotidien
 - [Peek : noms de boutique](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/shopName.ts) – comment un colis est nommé
 - [Peek : adresse et limites](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/settings.ts) – l'adresse aléatoire de 16 caractères, la limite quotidienne
 - [Peek : worker e-mail Cloudflare](https://github.com/plhery/peek-delivery-tracker/blob/main/ops/cloudflare/inbound-email-worker.js) – Cloudflare Email Routing, la limite de 1 Mo

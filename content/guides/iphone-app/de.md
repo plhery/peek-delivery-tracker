@@ -4,10 +4,10 @@ description: Peeks kostenlose App für iPhone, iPad und Mac verfolgt Pakete ohne
 slug: sendungsverfolgung-app-iphone
 picture: Ein iPhone mit dem Widget „Pakete“ auf dem Home-Bildschirm, dahinter ein iPad und ein Mac, und Pip, das Paket mit Gesicht, winkt aus dem Widget.
 published: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-25
 ---
 
-Peek für iPhone, iPad und Mac ist eine kostenlose App, die Pakete von mehr als 5500 Paketdiensten verfolgt, ganz ohne Konto. Leg ihr Widget „Pakete“ auf deinen Home-Bildschirm, schick ihr Tracking-Links mit „Zu Peek hinzufügen“ im Teilen-Menü, oder scanne mit iPhone oder iPad den Barcode auf dem Etikett.
+Peek für iPhone, iPad und Mac ist eine kostenlose App, die Pakete von mehr als 5.500 Paketdiensten verfolgt, ganz ohne Konto. Leg ihr Widget „Pakete“ auf deinen Home-Bildschirm, schick ihr Tracking-Links mit „Zu Peek hinzufügen“ im Teilen-Menü, oder scanne mit iPhone oder iPad den Barcode auf dem Etikett.
 
 Füge eine Sendungsnummer, einen Link vom Paketdienst oder eine ganze Versandmail ein, und [Peek](/) findet den Paketdienst und zeigt die Reise auf einer Karte. Es gibt keine In-App-Käufe und keine Werbung.
 
@@ -33,11 +33,11 @@ Du bekommst sie im [App Store](https://apps.apple.com/app/id6823615370); am Comp
 | Pakete per E-Mail hinzufügen | „Einstellungen“ › „Sendungen“ › „Pakete per E-Mail hinzufügen“, mit Konto; siehe [Pakete aus deinen E-Mails verfolgen](guide:add-parcels-by-email) |
 | Dunkelmodus | „Einstellungen“ › „Präferenzen“ › „Darstellung“, dann „Dunkel“ |
 | Peek AI | „Einstellungen“ › „Präferenzen“ › „Peek AI“; siehe [die Lieferschätzung von Peek AI](guide:peek-ai) |
-| KI-Assistenten | Nicht in der App: siehe [den Ratgeber zu Assistenten](guide:ai-assistants) |
+| KI-Assistenten | „Einstellungen“ › „Sendungen“ › „Assistenten“, mit Konto; siehe [den Ratgeber zu Assistenten](guide:ai-assistants) |
 
 ## Kann ich die Peek-App ohne Konto nutzen?
 
-Ja. Die Pakete, die du hinzufügst, stehen dann nur auf diesem Gerät in der Liste, und das Widget, „Zu Peek hinzufügen“, der Barcode-Scanner und Siri funktionieren alle. In „Sendungen“ steht „Alle deine Pakete an einem Ort“, mit „Vorerst nur auf diesem iPhone.“ und einem Knopf „Anmelden“; auf einem iPad oder Mac nennt der Satz stattdessen dieses Gerät.
+Ja. Die Pakete, die du hinzufügst, stehen dann nur auf diesem Gerät in der Liste, und das Widget, „Zu Peek hinzufügen“, der Barcode-Scanner und Siri funktionieren alle. In „Sendungen“ steht „Alle deine Pakete an einem Ort“, mit „Auf all deinen Geräten und in ChatGPT, aus deinen E-Mails hinzugefügt, und vieles mehr.“ und einem Knopf „Anmelden“.
 
 Ein Paket, das du ohne Konto nachgeschlagen hast, vergisst Peek 30 Tage nach der Zustellung; die App behält dann seine letzte Antwort, markiert mit „Nicht mehr aktualisiert“, bis du es löschst. „Einstellungen“ › „Auf diesem Gerät“ › „Alle vergessen“ vergisst alle auf einmal.
 
@@ -56,7 +56,7 @@ Füge „Pakete“, Peeks einziges Widget, aus der Widget-Galerie hinzu, wo dazu
 
 Laut Apples aktueller Anleitung kannst du auch Peeks App-Symbol gedrückt halten und unten im Menü eine Größe wählen.
 
-Das Widget listet die Pakete, die unterwegs sind, dann die am letzten Tag zugestellten, in Peeks Reihenfolge. Im mittleren oder großen Widget öffnet ein Tippen auf ein Paket dieses Paket; das kleine öffnet deine Liste. Es aktualisiert sich mindestens alle 20 Minuten und um Mitternacht, sodass aus „morgen“ auch bei geschlossener App „heute“ wird.
+Das Widget listet die Pakete, die unterwegs sind, dann die am letzten Tag zugestellten, in Peeks Reihenfolge. Im mittleren oder großen Widget öffnet ein Tippen auf ein Paket dieses Paket; das kleine öffnet deine Liste oder sein einziges Paket. Es aktualisiert sich mindestens alle 20 Minuten und um Mitternacht, sodass aus „morgen“ auch bei geschlossener App „heute“ wird.
 
 | Das Widget zeigt | Was es bedeutet |
 | --- | --- |

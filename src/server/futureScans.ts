@@ -1,5 +1,8 @@
 import { languageStageStatus, type CarrierEvent, type CarrierResult, type Stage } from 'universal-parcel-scraper';
+import { DateTime } from 'luxon';
 import { eventTimestamp, resultTimezone } from 'universal-parcel-scraper/app';
+import { carrierHomeZone } from 'universal-parcel-scraper/places';
+import { scanDay } from './eventIdentity';
 import { isRecord, type JsonObject } from './types';
 
 /**
@@ -120,12 +123,23 @@ export function storedAheadOfCheck(stored: readonly JsonObject[]): Set<string> {
  * right, the carrier gave it a later time. Nor one whose provider dated it by then (17TRACK's `provider_time_iso`,
  * which the scraper read again in the zone of the scan's place): the scan had happened, and its wall clock was
  * read in a zone it isn't on (a carrier's home clock on a scan abroad), so it counts once its time has passed.
+ * Nor one told by its day alone once that day had begun: the sync orders it among the day's scans (`afterSameDayScans`),
+ * so its instant can pass the check by hours.
  */
 export function storedAhead(row: JsonObject, storedAt: unknown): boolean {
   if (row.retimed_from || typeof storedAt !== 'string') return false;
   const check = new Date(storedAt);
   const ownInstant = Date.parse(typeof row.provider_time_iso === 'string' ? row.provider_time_iso : '');
-  return datedAfterCheck(row.occurred_at, 'UTC', check) && !(ownInstant <= check.getTime() + FUTURE_SCAN_MS);
+  return datedAfterCheck(row.occurred_at, 'UTC', check) && !(ownInstant <= check.getTime() + FUTURE_SCAN_MS)
+    && !dayBegun(row, check);
+}
+
+/** Whether a scan told by its day alone tells a day that had begun at the check, on its carrier's home clock. */
+function dayBegun(row: JsonObject, check: Date): boolean {
+  const day = scanDay(row);
+  if (!day) return false;
+  const zone = carrierHomeZone(String(row.provider_event_id ?? '').split(':')[0]!) ?? 'UTC';
+  return DateTime.fromISO(day, { zone }).toMillis() <= check.getTime() + FUTURE_SCAN_MS;
 }
 
 /**

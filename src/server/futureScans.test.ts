@@ -33,6 +33,21 @@ describe('scans dated after the check', () => {
     expect(ahead({ occurred_at: early.occurred_at, description: early.description, raw_data: { local_time: '2026-10-31' } })).toBe(true);
   });
 
+  it('keeps a scan known by its day alone in its stage once Peek dates it after a later scan of that day', () => {
+    // BRT gives its round by the day, which starts at 23:00 UTC in Rome; Peek first read it at 08:59 and dates it after
+    // the scan another carrier timed at 11:40 (synthetic scans).
+    const round = (more: object = {}) => ({ provider_event_id: 'brt:round', time: null, local_time: '2026-10-30', description: 'Synthetic round',
+      occurred_at: '2026-10-30T11:40:24+00:00', created_at: '2026-10-30T08:59:45+00:00', ...more });
+    expect(storedAheadOfCheck([round()])).toEqual(new Set());
+    expect(storedAheadOfCheck([round({ provider_event_id: 'unknown:round' })])).toEqual(new Set());
+    // The round of the next day, told before it starts there, and a scan with a clock still are.
+    const early = round({ occurred_at: '2026-10-29T23:00:00+00:00', created_at: '2026-10-29T15:23:00+00:00' });
+    expect(storedAheadOfCheck([early])).toEqual(new Set([scanKey(early)]));
+    expect(storedAheadOfCheck([{ ...early, occurred_at: '2026-10-30T09:12:01+00:00' }])).toEqual(new Set([scanKey(early)]));
+    const clocked = round({ time: '2026-10-30T12:40:24+01:00' });
+    expect(storedAheadOfCheck([clocked])).toEqual(new Set([scanKey(clocked)]));
+  });
+
   it('takes the summary from the newest scan before the check, and leaves a summary no future scan gave', () => {
     const notice = { time: '2026-10-30T19:16:41+01:00', description: 'Synthetic notice', stage: 'accepted' };
     const deposit = { time: '2026-10-30T10:56:57+01:00', description: 'Synthetic deposit', stage: 'in_transit' };

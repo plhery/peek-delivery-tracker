@@ -575,6 +575,46 @@ describe('tracking event normalization', () => {
     }, 'usps', new Date('2026-10-21T08:00:00Z')).map((row) => row.occurred_at)).toEqual(['2026-10-20T07:00:00Z']);
   });
 
+  it('keeps the round a carrier tells by its day once another source times a scan of that day hours after Peek read it', async () => {
+    // Česká pošta tells its steps by the day alone; 17TRACK timed one at the depot at 09:00 (synthetic scans).
+    const word: Record<string, string> = { accepted: 'Taken over', in_transit: 'At the depot', out_for_delivery: 'Out for delivery' };
+    const follow = async (answers: [at: string, stages: string[]][], depot = '2026-11-18T09:00:00Z') => {
+      const store = eventStore();
+      const client = Object.assign(store.client, { acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: '' }),
+        finishTrackingProvider: vi.fn().mockResolvedValue(undefined) });
+      let saved: JsonObject = { id: 'by-day', carrier: 'ceska-posta', tracking_number: `RR${s10('20481357')}CZ`, current_stage: 'pending',
+        created_at: '2026-11-17T09:00:00Z' };
+      const seen: unknown[] = [];
+      for (const [at, stages] of answers) {
+        if (Date.parse(depot) <= Date.parse(at)) store.rows.set('unknown:depot', { id: 'depot', provider_event_id: 'unknown:depot', occurred_at: depot,
+          stage: 'in_transit', description: 'Arrived at the depot', location: null, created_at: depot, raw_data: { time: depot, universal_provider: '17TRACK' } });
+        const events = [...stages.map((stage) => ({ local_time: '2026-11-18', description: word[stage]!, stage })),
+          { local_time: '2026-11-17', description: word.accepted!, stage: 'accepted' }];
+        const told = { status: 'in_transit', current_stage: events[0]!.stage, last_status_text: events[0]!.description, last_update: null,
+          last_update_local: events[0]!.local_time, events } as CarrierResult;
+        await new TrackingSyncService(client as unknown as SupabaseServiceClient, { fetch: vi.fn().mockResolvedValue(told),
+          fetchUniversal: vi.fn().mockRejectedValue(new Error('down')) }, null, () => new Date(at))
+          .syncPackage({ ...saved, [STORED_EVENT_IDENTITIES]: store.identities() });
+        saved = { ...saved, ...client.applyTrackingSync.mock.calls.at(-1)![1] };
+        for (const row of store.rows.values()) row.created_at ??= at;
+        const page = withEventPlaces({ ...saved, tracking_events: [...store.rows.values()].map(({ raw_data, created_at, ...row }) =>
+          ({ ...row, ...(raw_data as JsonObject), stored_at: created_at })) }) as { tracking_events: JsonObject[] };
+        seen.push([saved.current_stage, page.tracking_events.sort((left, right) => String(right.occurred_at).localeCompare(String(left.occurred_at)))[0]!.stage]);
+      }
+      return seen;
+    };
+    const round = ['out_for_delivery', 'out_for_delivery'];
+    expect(await follow([['2026-11-18T06:30:00Z', ['out_for_delivery']], ['2026-11-18T09:30:00Z', ['out_for_delivery']],
+      ['2026-11-18T10:30:00Z', ['out_for_delivery']]])).toEqual([round, round, round]);
+    // Back at the depot in the words of the morning.
+    const depot = ['in_transit', 'in_transit'];
+    const back = ['in_transit', 'out_for_delivery', 'in_transit'];
+    expect(await follow([['2026-11-18T06:30:00Z', ['in_transit']], ['2026-11-18T09:30:00Z', back], ['2026-11-18T10:30:00Z', back]]))
+      .toEqual([depot, depot, depot]);
+    // First read with the depot scan stored, the round follows it the same way.
+    expect(await follow([['2026-11-18T09:30:00Z', ['out_for_delivery']], ['2026-11-18T10:30:00Z', ['out_for_delivery']]])).toEqual([round, round]);
+  });
+
   it('dates a carrier\'s scans on a wall clock in no zone by their day, among its dated scans', () => {
     // YunExpress gives some scans a wall clock and no zone, the others in full (synthetic scans).
     const answer = (events: JsonObject[], extra: JsonObject = {}): CarrierResult => ({ status: 'in_transit', current_stage: 'in_transit',

@@ -1,7 +1,7 @@
 import { act, cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import * as pages from 'universal-parcel-scraper/pages';
 import { withoutPages } from '../test/carrierHelp';
-import '../test/parcelCode';
+import { pageStatus } from '../test/parcelCode';
 import { renderOnPeek } from '../test/site';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
@@ -94,7 +94,7 @@ describe('ParcelPage', () => {
     open();
     expect(screen.getByText('Checking for updates', { selector: '[role="status"]' })).toBeVisible();
     expect(document.title).toBe('Checking for updates · Peek');
-    expect(await screen.findByRole('heading', { level: 1, name: 'In transit' })).toBeVisible();
+    expect(await pageStatus('In transit')).toBeVisible();
     const page = document.querySelector('main')!;
     expect(page).toHaveAttribute('data-entrance', 'direct');
     expect(page).toHaveAttribute('data-live', 'true');
@@ -174,7 +174,7 @@ describe('ParcelPage', () => {
     cleanup();
     mocks.read.mockResolvedValue(testView({ owner: false, parcel: stopped }));
     open();
-    await screen.findByRole('heading', { level: 1, name: 'In transit' });
+    await pageStatus('In transit');
     expect(screen.queryByText('Updates from Amazon stopped')).toBeNull();
   });
 
@@ -195,7 +195,7 @@ describe('ParcelPage', () => {
     const gift = testView({ owner: false });
     mocks.read.mockResolvedValue({ ...gift, link: { ...gift.link, gift: true } });
     open();
-    await screen.findByRole('heading', { level: 1 });
+    await pageStatus();
     expect(document.querySelector('.shop-badge')).toBeNull();
     expect(tracked).not.toHaveBeenCalledWith('shop-badge-page-shown', expect.anything(), expect.anything(), expect.anything());
     tracked.mockRestore();
@@ -325,7 +325,7 @@ describe('ParcelPage', () => {
     open();
     expect(await screen.findByRole('alert')).toHaveTextContent('Something went wrong. Please try again.');
     await user.click(screen.getByRole('button', { name: 'Try again' }));
-    expect(await screen.findByRole('heading', { level: 1, name: 'In transit' })).toBeVisible();
+    expect(await pageStatus('In transit')).toBeVisible();
     expect(mocks.read).toHaveBeenLastCalledWith(LINK_ID, expect.objectContaining({ advance: true }));
   });
 
@@ -335,7 +335,7 @@ describe('ParcelPage', () => {
     const user = userEvent.setup();
     open();
     await user.click(await screen.findByRole('button', { name: 'Check now' }));
-    expect(await screen.findByRole('heading', { level: 1, name: 'Delivered' })).toBeVisible();
+    expect(await pageStatus('Delivered')).toBeVisible();
     expect(mocks.read).toHaveBeenLastCalledWith(LINK_ID, expect.objectContaining({ advance: true }));
     expect(screen.getByText('Tracking updated')).toHaveAttribute('role', 'status');
     const news = screen.getByText('New update').closest('[role=status]')!;
@@ -400,7 +400,7 @@ describe('ParcelPage', () => {
     mocks.read.mockResolvedValue(testView());
     const user = userEvent.setup();
     const { unmount } = open();
-    await screen.findByRole('heading', { level: 1 });
+    await pageStatus();
     await act(async () => { await user.click(screen.getByRole('button', { name: 'Peek' })); });
     expect(location.pathname).toBe('/');
     unmount();
@@ -416,7 +416,7 @@ describe('ParcelPage stages and troubles', () => {
   async function shown(parcelView: ParcelLinkView) {
     mocks.read.mockResolvedValue(parcelView);
     open();
-    await screen.findByRole('heading', { level: 1 });
+    await pageStatus();
   }
 
   it('says a label was made but nothing was scanned yet', async () => {
@@ -574,7 +574,7 @@ describe('ParcelPage stages and troubles', () => {
       expect(within(question()!).getAllByRole('button').map((button) => button.textContent)).toEqual(['BRT', 'DPD', 'Another carrier']);
       await user.click(within(question()!).getByRole('button', { name: 'BRT' }));
       expect(mocks.changeCarrier).toHaveBeenCalledExactlyOnceWith(LINK_ID, OWNER_KEY, { trackingNumber: '1234567899', carrier: 'brt' });
-      expect(await screen.findByRole('heading', { level: 1, name: 'In transit' })).toBeVisible();
+      expect(await pageStatus('In transit')).toBeVisible();
       expect(question()).toBeNull();
       expect(window.location.pathname).toBe(`/p/${LINK_ID}`);
       const answered = counted.mock.calls.filter(([name]) => name === 'parcel-carrier-ask-answered');
@@ -1129,7 +1129,7 @@ describe('ParcelPage stages and troubles', () => {
       weightKg: 1.2, dimensionsText: '30 × 20 × 10 cm',
     }));
     renderOnPeek(<I18nProvider><ParcelPage linkId={LINK_ID} /></I18nProvider>, { wrapper: servingGuides });
-    await screen.findByRole('heading', { level: 1 });
+    await pageStatus();
     expect(screen.getByText('Weight').nextElementSibling).toHaveTextContent('2.6 lb');
     expect(screen.getByText('Dimensions').nextElementSibling).toHaveTextContent('11.8 × 7.9 × 3.9 in');
     expect(screen.getByText('Weighed 1.2 kg at the depot')).toBeVisible();
@@ -1195,7 +1195,7 @@ describe('ParcelPage stages and troubles', () => {
     mocks.read.mockResolvedValue(view([scan('accepted', 600), scan('delivered', 500)]));
     const user = userEvent.setup();
     open({ account: 'visitor', signIn });
-    expect(await screen.findByRole('heading', { level: 1, name: 'Delivered' })).toBeVisible();
+    expect(await pageStatus('Delivered')).toBeVisible();
     // No card about forgetting: the day is a line of the footer, beside the way to forget the parcel at once.
     const foot = within(document.querySelector('footer')!);
     expect(foot.getByText('Peek forgets this parcel on 30 Dec.')).toBeVisible();
@@ -1272,7 +1272,7 @@ describe('ParcelPage stages and troubles', () => {
     visit.unmount();
     history.replaceState(null, '', `/p/${LINK_ID}`);
     open({ account: 'signed-in', signIn: vi.fn(), deliveries: [], openDeliveries: vi.fn(), keep: vi.fn() });
-    await screen.findByRole('heading', { level: 1 });
+    await pageStatus();
     expect(screen.queryByRole('region', { name: 'Also on this device' })).toBeNull();
   });
 });
@@ -1668,7 +1668,7 @@ describe('ParcelPage actions', () => {
     asked.link = { ...asked.link, inputNeeded: { carrier: 'dhl', field: 'dpdPostcode' } };
     mocks.read.mockResolvedValue(asked);
     open();
-    expect(await screen.findByRole('heading', { level: 1 })).toBeVisible();
+    expect(await pageStatus()).toBeVisible();
     expect(screen.queryByText('DHL has this parcel. Add the delivery postcode to track it.')).toBeNull();
     expect(screen.queryByRole('button', { name: 'Add postcode' })).toBeNull();
     const suggested = testView({ parcel: { carrier: 'unknown', trackingNumber: '99999990' } });
@@ -1676,7 +1676,7 @@ describe('ParcelPage actions', () => {
     mocks.read.mockResolvedValue(suggested);
     cleanup();
     open();
-    expect(await screen.findByRole('heading', { level: 1 })).toBeVisible();
+    expect(await pageStatus()).toBeVisible();
     expect(screen.queryByText('Mondial Relay may have this parcel. Add the delivery postcode to track it.')).toBeNull();
   });
 });
@@ -1728,7 +1728,7 @@ describe('ParcelPage keeping', () => {
     expect(within(document.querySelector('header')!).getByRole('button', { name: 'Sign in' })).toBeVisible();
     page.unmount();
     open({ account: 'visitor', signIn });
-    await screen.findByRole('heading', { level: 1 });
+    await pageStatus();
     expect(screen.queryByRole('button', { name: /Create an account/ })).toBeNull();
   });
 
@@ -1746,7 +1746,7 @@ describe('ParcelPage keeping', () => {
     const closed = JSON.parse(localStorage.getItem(ACCOUNT_INVITATION_STORAGE_KEY)!);
     localStorage.setItem(ACCOUNT_INVITATION_STORAGE_KEY, JSON.stringify({ ...closed, lastShownAt: Date.now() - 31 * 24 * HOUR, hiddenUntil: Date.now() - HOUR }));
     elsewhere();
-    await screen.findByRole('heading', { level: 1 });
+    await pageStatus();
     expect(screen.queryByRole('button', { name: /Create an account/ })).toBeNull();
   });
 
@@ -1872,7 +1872,7 @@ describe('ParcelPage keeping', () => {
   it('offers nothing to keep while the account is still being checked', async () => {
     mocks.read.mockResolvedValue(testView());
     open({ account: 'checking', signIn: vi.fn() });
-    await screen.findByRole('heading', { level: 1 });
+    await pageStatus();
     expect(screen.queryByRole('button', { name: /Create an account/ })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Sign in' })).toBeNull();
   });
@@ -2020,7 +2020,7 @@ describe('ParcelPage for the sample parcel', () => {
 
   it('shows the parcel as its owner would see it, says that it is a sample, and promises nothing about forgetting it', async () => {
     openSample();
-    expect(await screen.findByRole('heading', { level: 1, name: 'In transit' })).toBeVisible();
+    expect(await pageStatus('In transit')).toBeVisible();
     expect(mocks.read).toHaveBeenCalledWith(SAMPLE_LINK_ID, expect.anything());
     expect(screen.getByText('Sample parcel')).toBeVisible();
     expect(within(card()).getByText('Moon lamp 🌙')).toBeVisible();
@@ -2039,7 +2039,7 @@ describe('ParcelPage for the sample parcel', () => {
   it('ends on its own invitation: no button in the header, and none of the device’s parcels at its foot', async () => {
     rememberParcel({ id: OTHER_LINK_ID, key: OWNER_KEY, view: testView({ id: OTHER_LINK_ID, stages: ['registered', 'delivered'] }) });
     openSample({ account: 'visitor', signIn: vi.fn() });
-    await screen.findByRole('heading', { level: 1, name: 'In transit' });
+    await pageStatus('In transit');
     expect(screen.getByRole('heading', { level: 2, name: 'Following more than one?' })).toBeVisible();
     expect(within(document.querySelector('header')!).queryByRole('button', { name: 'Sign in' })).toBeNull();
     expect(screen.queryByRole('region', { name: 'Also on this device' })).toBeNull();
@@ -2057,7 +2057,7 @@ describe('ParcelPage for the sample parcel', () => {
   it('takes another name for as long as the page lives', async () => {
     const user = userEvent.setup();
     openSample();
-    await screen.findByRole('heading', { level: 1, name: 'In transit' });
+    await pageStatus('In transit');
     await user.click(screen.getByRole('button', { name: 'Edit parcel name' }));
     const input = screen.getByRole('textbox', { name: 'Parcel name' });
     expect(input).toHaveValue('Moon lamp 🌙');
@@ -2080,7 +2080,7 @@ describe('ParcelPage for the sample parcel', () => {
     const arrived = vi.fn();
     window.addEventListener('popstate', arrived);
     openSample({ account: 'visitor', signIn });
-    await screen.findByRole('heading', { level: 1, name: 'In transit' });
+    await pageStatus('In transit');
     expect(screen.getByRole('heading', { level: 2, name: 'Waiting for a real one?' })).toBeVisible();
     expect(screen.getByText('Paste a tracking number or a carrier link, no account needed.')).toBeVisible();
     expect(screen.getByRole('heading', { level: 2, name: 'Following more than one?' })).toBeVisible();
@@ -2119,7 +2119,7 @@ describe('ParcelPage for the sample parcel', () => {
     const openDeliveries = vi.fn();
     const keep = vi.fn();
     openSample({ account: 'signed-in', signIn: vi.fn(), keep, openDeliveries, deliveries: [] });
-    await screen.findByRole('heading', { level: 1, name: 'In transit' });
+    await pageStatus('In transit');
     expect(screen.getByText('Sample parcel')).toBeVisible();
     expect(screen.queryByRole('heading', { name: 'Following more than one?' })).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Try the demo' })).not.toBeInTheDocument();
@@ -2140,7 +2140,7 @@ describe('ParcelPage for the sample parcel', () => {
   it('opens the alerts without the account’s pitch: the sample joins no deliveries', async () => {
     const user = userEvent.setup();
     openSample({ account: 'visitor', signIn: vi.fn() });
-    await screen.findByRole('heading', { level: 1, name: 'In transit' });
+    await pageStatus('In transit');
     await user.click(screen.getByRole('button', { name: /^Notify me/ }));
     const sheet = screen.getByRole('dialog', { name: 'Notify me when it arrives' });
     expect(within(sheet).queryByText('Notifications on all your devices')).not.toBeInTheDocument();

@@ -1,7 +1,7 @@
 import { Icon } from '../../components/Icon';
 import { useI18n } from '../../i18n';
 import { DEMO_PATH } from '../../lib/experience';
-import type { CarrierInfo } from '../../lib/carriers';
+import type { CardCarrier } from '../../lib/carrierAnswers';
 import { followDemoLink, followInPlace } from '../landing/links';
 import { Glyph } from './glyphs';
 import { CardStack } from './Keep';
@@ -24,7 +24,7 @@ export function SampleNote({ landingPath, onLanding }: {
  * to look at first.
  */
 export function SampleInvitation({ carrier, onTrack, onSignIn }: {
-  carrier: CarrierInfo;
+  carrier: CardCarrier;
   onTrack: () => void;
   /** Offered to a visitor only. */
   onSignIn?: () => void;

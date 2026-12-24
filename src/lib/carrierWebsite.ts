@@ -1,6 +1,6 @@
 import type { CarrierId } from '../types';
 import { carrierPages } from './carrierPages';
-import { carrierInfo } from './carriers';
+import { hasParcelPage } from './parcelAnswers';
 
 /**
  * Whether the catalog gives the carrier a page to send a reader to: its tracking page, its page for typing a number in,
@@ -8,5 +8,5 @@ import { carrierInfo } from './carriers';
  */
 export function carrierHasWebsite(id: CarrierId): boolean {
   const { trackingSearchUrl, helpUrl } = carrierPages(id);
-  return Boolean(carrierInfo(id).trackingUrl || trackingSearchUrl || helpUrl);
+  return Boolean(hasParcelPage(id) || trackingSearchUrl || helpUrl);
 }

@@ -70,6 +70,16 @@ it('starts a parcel\'s page with its card alone: the catalog, the front door, an
     || specifier.startsWith('universal-parcel-scraper'))).toEqual([]);
 });
 
+it('draws a parcel\'s page without the catalog, which comes last: only `catalogParts` brings it along', () => {
+  const page = ['src/peek/ParcelScreens.ts'];
+  expect(startupPaths(page, (specifier, file) => file === join(ROOT, 'src/lib/carriers.ts') || specifier === 'universal-parcel-scraper', false)).toEqual([]);
+  // What it takes from the scraper beside it knows countries and places alone.
+  const taking = startupPaths(page, (specifier) => specifier === 'universal-parcel-scraper/app', false).map((path) => path.split(' → ').at(-2)!);
+  const taken = taking.flatMap((file) => [...readFileSync(join(ROOT, file), 'utf8').matchAll(/import \{([^}]+)\} from 'universal-parcel-scraper\/app'/g)]
+    .flatMap(([, names]) => names!.split(',').map((name) => name.trim().split(' as ')[0]!)).filter((name) => name && !name.startsWith('type ')));
+  expect([...new Set(taken)].sort()).toEqual(['countryFlag', 'countryName', 'trackingLocationCountry', 'trackingPlace']);
+});
+
 it('brings a parcel\'s page without every carrier\'s search and help pages, which it fetches for the few that need them (carrierPagesCode.ts)', () => {
   const pages = (entry: string) => startupPaths([entry], (specifier) => specifier === 'universal-parcel-scraper/pages', false);
   for (const entry of ['src/peek/ParcelScreens.ts', 'src/peek/lookup/doorWorks.ts', 'src/AccountApplication.tsx']) expect(pages(entry)).toEqual([]);
@@ -82,7 +92,7 @@ function sources(folder: string): string[] {
     .filter((file) => /\.tsx?$/.test(file) && !/\.test\.|^test\//.test(file)).map((file) => join(folder, file));
 }
 
-it('has the catalog answer every question about a carrier (carrierAnswers.ts) but those a parcel\'s page starts with', () => {
+it('has the catalog answer every question about a carrier (carrierAnswers.ts) but those of a parcel\'s page', () => {
   const app = [...sources('app'), 'instrumentation.ts'];
   // Code fetched on its own may run where its importer is, so it brings the catalog too.
   const fetched = [...app, ...sources('src')].flatMap((file) => [...readFileSync(join(ROOT, file), 'utf8').matchAll(/(?<!typeof )\bimport\(\s*['"]([^'"]+)['"]\s*\)/g)]
@@ -90,6 +100,7 @@ it('has the catalog answer every question about a carrier (carrierAnswers.ts) bu
   const loads = (entry: string, module: string, inBrowser: boolean) => entry === module || startupPaths([entry], (_, file) => file === join(ROOT, module), inBrowser).length > 0;
   const without = (inBrowser: boolean) => [...new Set([...app, ...fetched])]
     .filter((entry) => loads(entry, 'src/lib/carrierAnswers.ts', inBrowser) && !loads(entry, 'src/lib/carriers.ts', inBrowser)).sort();
-  expect(without(false)).toEqual([]);
+  // Only a browser draws the parcel's whole page.
+  expect(without(false)).toEqual(['src/peek/ParcelScreens.ts']);
   expect(without(true)).toEqual(['app/p/[id]/page.tsx', 'app/sample/page.tsx']);
 }, 60_000);

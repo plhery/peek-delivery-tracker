@@ -4,7 +4,7 @@ import type { Locale } from '../lib/locale';
 /** Its name and colour; then its name in the languages that write it otherwise, whether it delivers in China alone, and whether Peek only links to it. */
 type CardCarrierRow = readonly [name: string, color: string, more?: { names?: Partial<Record<Locale, string>>; inChina?: true; linkOnly?: true }];
 
-/** The carriers that have a page on Peek, by catalog id. */
+/** The carriers that have a page on Peek, by catalog id, and 'unknown', for none. */
 export const CARD_CARRIERS: Readonly<Partial<Record<string, CardCarrierRow>>> = {
   "17feia": ["17FEIA","#00a9e4",{"inChina":true}],
   "360lion": ["360Lion","#cf5d15"],
@@ -374,6 +374,7 @@ export const CARD_CARRIERS: Readonly<Partial<Record<string, CardCarrierRow>>> = 
   "zipasgo": ["ZipasGo","#ffdb1c"],
   "zto": ["ZTO Express","#0279ff",{"inChina":true}],
   "zto-international": ["ZTO International","#3a8eff"],
+  "unknown": ["Unknown carrier","#8e8e93",{"names":{"de":"Paketdienst unbekannt","fr":"Transporteur inconnu","it":"Corriere sconosciuto","es":"Transportista desconocido","pt":"Transportadora desconhecida","pl":"Nieznany przewoźnik","ru":"Неизвестная служба доставки","zh":"未知快递公司","uk":"Невідома служба доставки"}}],
 };
 
 /** Amazon's numbers, whichever carrier the parcel was added under: capitals, without spaces, dots or hyphens. */

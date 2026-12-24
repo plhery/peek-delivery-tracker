@@ -1,7 +1,7 @@
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import '../test/parcelCode';
+import { pageStatus } from '../test/parcelCode';
 import { LINK_ID, OWNER_KEY, testView } from '../test/parcelLinks';
 import { renderOnPeek } from '../test/site';
 import type { ParcelWithEvents, Stage, TrackingEvent } from '../types';
@@ -36,10 +36,15 @@ async function open(shown: ParcelLinkView, linkId = LINK_ID, onPeek = true) {
   if (shown.link.role === 'owner' && linkId === LINK_ID) rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: shown });
   mocks.read.mockResolvedValue(shown);
   const page = (onPeek ? renderOnPeek : render)(<ParcelPage linkId={linkId} />);
-  await screen.findByRole('heading', { level: 1 });
+  await pageStatus();
   return page;
 }
 const bubble = () => document.querySelector<HTMLElement>('.peekfb-bubble');
+/** The question, once the page shows the answer it read. */
+async function question() {
+  await waitFor(() => expect(bubble()).not.toBeNull());
+  return bubble()!;
+}
 
 beforeEach(() => {
   mocks.read.mockReset();
@@ -56,9 +61,9 @@ describe('the question on a parcel’s page', () => {
     const user = userEvent.setup();
     await open(view());
     // After the journal and the line that says when the carrier was last asked.
-    const fresh = document.querySelector('.peekp-fresh')!;
-    expect(fresh.compareDocumentPosition(bubble()!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    await user.click(within(bubble()!).getByRole('button', { name: 'Yes' }));
+    const asked = await question();
+    expect(document.querySelector('.peekp-fresh')!.compareDocumentPosition(asked) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    await user.click(within(await question()).getByRole('button', { name: 'Yes' }));
     expect(mocks.feedback).toHaveBeenCalledExactlyOnceWith(LINK_ID, expect.objectContaining({ answer: 'right', asked: 'page', app: 'web', locale: 'en' }), OWNER_KEY);
     await waitFor(() => expect(linkNote(LINK_ID).feedback?.scan?.startsWith(`3:${journey[2].occurredAt}|`)).toBe(true));
   });
@@ -66,7 +71,7 @@ describe('the question on a parcel’s page', () => {
   it('keeps quiet about the same history on the next visit after an answer, with a way to report a problem, and asks again after a new scan', async () => {
     const user = userEvent.setup();
     const first = await open(view());
-    await user.click(within(bubble()!).getByRole('button', { name: 'Yes' }));
+    await user.click(within(await question()).getByRole('button', { name: 'Yes' }));
     await waitFor(() => expect(linkNote(LINK_ID).feedback?.at).toBeDefined());
     first.unmount();
     const again = await open(view());
@@ -74,13 +79,13 @@ describe('the question on a parcel’s page', () => {
     expect(screen.getByRole('button', { name: 'Report a problem' })).toBeVisible();
     again.unmount();
     await open(view({ events: [...journey, scan('out_for_delivery', 1)] }));
-    expect(within(bubble()!).getByText('Did I get this one right?')).toBeVisible();
+    expect(within(await question()).getByText('Did I get this one right?')).toBeVisible();
   });
 
   it('asks whoever opened a shared link, without a key, and names the carrier in what the sheet promises', async () => {
     const user = userEvent.setup();
     await open(view({ owner: false }));
-    await user.click(within(bubble()!).getByRole('button', { name: 'Not quite' }));
+    await user.click(within(await question()).getByRole('button', { name: 'Not quite' }));
     await user.click(within(bubble()!).getByRole('button', { name: 'Wrong status' }));
     expect(mocks.feedback).toHaveBeenCalledExactlyOnceWith(LINK_ID, expect.objectContaining({ answer: 'wrong', reasons: ['status'] }), null);
     await user.click(await within(bubble()!).findByRole('button', { name: 'Add details' }));
@@ -124,7 +129,7 @@ describe('the question on a parcel’s page', () => {
     expect(bubble()).toBeNull();
     opened.unmount();
     await open(view({ link: { gift: true } }));
-    expect(within(bubble()!).getByText('Did I get this one right?')).toBeVisible();
+    expect(within(await question()).getByText('Did I get this one right?')).toBeVisible();
   });
 
   it('waits for the check opening the link queued, and is asked about what it brought', async () => {
@@ -133,7 +138,7 @@ describe('the question on a parcel’s page', () => {
     history.replaceState(null, '', `/p/${LINK_ID}`);
     mocks.read.mockResolvedValueOnce(queued).mockResolvedValue(view({ owner: false, events: arrived }));
     renderOnPeek(<ParcelPage linkId={LINK_ID} />);
-    await screen.findByRole('heading', { level: 1 });
+    await pageStatus();
     expect(bubble()).toBeNull();
     await waitFor(() => expect(mocks.read).toHaveBeenCalledTimes(2), { timeout: 4_000 });
     await waitFor(() => expect(within(bubble()!).getByText('Did I get this one right?')).toBeVisible());

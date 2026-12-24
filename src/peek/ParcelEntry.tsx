@@ -1,21 +1,26 @@
-import { useCallback, useContext, useEffect, useState } from 'react';
+import { Suspense, useCallback, useContext, useDeferredValue, useEffect, useState, type ReactNode } from 'react';
 import { ParcelIllustration } from '../components/Icon';
 import { maintenanceText } from '../components/MaintenanceStrip';
 import { useI18n } from '../i18n';
 import { trackScreen } from '../lib/analytics';
-import { activeTrackingCarrierId, CatalogNeeded, displayedCarrierId } from '../lib/carrierAnswers';
+import { CARD_CARRIERS } from '../generated/cardCarriers';
+import { activeTrackingCarrierId, CatalogNeeded, displayedCarrierId, fetchCatalogWith } from '../lib/carrierAnswers';
 import { useCarrierPages } from '../lib/carrierPagesCode';
+import { catalogCode } from '../lib/catalogCode';
 import type { CarrierId, ParcelWithEvents } from '../types';
 import { parcelLinkErrorKey, type ParcelLinkView } from './links';
 import { EarlyParcel } from './parcel/EarlyParcel';
 import { Gone, Leave, Shell } from './parcel/Frame';
 import { SentPage } from './parcel/SentPage';
-import { parcelCode } from './parcelCode';
+import { asksReader, catalogParts, goOn, parcelCode } from './parcelCode';
 import { PIP_TRANSITION_NAME } from './route';
 import { SAMPLE_LINK_ID } from './sample';
 import { useSentCard } from './SentCardProvider';
 import { usePeekSession } from './session';
 import { useParcelLink } from './useParcelLink';
+
+// A page only the whole carrier catalog can draw waits for it.
+fetchCatalogWith(catalogCode.insist);
 
 /**
  * One parcel at its own address, for anyone with the link. `entrance="reveal"`
@@ -40,11 +45,15 @@ export function ParcelEntry({ over = false, ...page }: {
   return whole ? <whole.OverDoor linkId={page.linkId}><Page {...page} /></whole.OverDoor> : null;
 }
 
-/** The carriers whose own search and help pages the parcel's page links (Details.tsx, EstimatesNote.tsx, feedbackModel.ts). */
-function linkedCarriers(parcel: ParcelWithEvents): (CarrierId | undefined)[] {
-  try { return [displayedCarrierId(parcel), activeTrackingCarrierId(parcel), parcel.writtenAheadBy]; } catch (reason) {
-    // The whole page brings the catalog, which can tell.
-    if (reason instanceof CatalogNeeded) return [];
+/**
+ * The carriers whose own search and help pages the parcel's page links (Details.tsx, EstimatesNote.tsx, feedbackModel.ts),
+ * or null while only the catalog can tell.
+ */
+function linkedCarriers(parcel: ParcelWithEvents): CarrierId[] | null {
+  try {
+    return [displayedCarrierId(parcel), activeTrackingCarrierId(parcel), parcel.writtenAheadBy].filter((id) => id !== undefined);
+  } catch (reason) {
+    if (reason instanceof CatalogNeeded) return null;
     throw reason;
   }
 }
@@ -62,7 +71,14 @@ function Page({ linkId, entrance = 'direct', initial }: {
   const [entered, setEntered] = useState(false);
   // What the server sent with the page stands until the whole page does, wherever the page's first part can't tell more.
   const sent = useSentCard(linkId, entered || (state.status !== 'loading' && !state.view));
-  const linked = useCarrierPages(state.view ? linkedCarriers(state.view.parcel) : [], useCallback(() => setLinkless(true), []));
+  const carriers = state.view ? linkedCarriers(state.view.parcel) : [];
+  const linked = useCarrierPages(carriers ?? [], useCallback(() => setLinkless(true), []));
+  // What the whole page may be held back for, it comes with.
+  const catalog = catalogCode.useCode(!carriers || carriers.some((id) => !Object.hasOwn(CARD_CARRIERS, id)));
+  catalogParts.useCode(!!state.view && asksReader(state.view), entered ? goOn : undefined);
+  // The page the reader has open stays as it is while an answer that only the catalog can draw waits for it.
+  const drawable = useDeferredValue(entered && !catalog ? state : null);
+  const shown = (!catalog && drawable) || state;
   const signedIn = session.account === 'signed-in';
   const sample = linkId === SAMPLE_LINK_ID;
   useEffect(() => { trackScreen('parcel-link', sample ? 'demo' : signedIn ? 'account' : 'anonymous'); }, [sample, signedIn]);
@@ -92,8 +108,21 @@ function Page({ linkId, entrance = 'direct', initial }: {
   if (!state.view) return waiting;
   // Once the whole page is here it stays, with what the reader has open on it. A carrier that only comes later may have
   // its links a moment after its name.
-  const enter = whole && (linked || linkless || entered);
-  if (enter && !entered) setEntered(true);
-  return enter ? <whole.ParcelPage linkId={linkId} entrance={entrance} state={state} view={state.view} onHome={home} />
-    : <EarlyParcel linkId={linkId} state={state} view={state.view} onHome={home} waiting={waiting} />;
+  const enter = !!whole && ((!!carriers && (linked || linkless)) || entered);
+  return <Whole enter={enter} onEntered={setEntered} early={<EarlyParcel linkId={linkId} state={state} view={state.view} onHome={home} waiting={waiting} />}>
+    {whole && <whole.ParcelPage linkId={linkId} entrance={entrance} standing={entered} state={shown} view={shown.view ?? state.view} onHome={home} />}
+  </Whole>;
+}
+
+/** The whole page, once it may `enter` and everything it can't be drawn without is here: `early` stands until then. */
+function Whole({ enter, onEntered, early, children }: { enter: boolean; onEntered: (entered: true) => void; early: ReactNode; children: ReactNode }) {
+  // Drawn aside first: while it is held back, what stands is not touched.
+  const entered = useDeferredValue(enter);
+  return <Suspense fallback={early}>{entered ? <Entered onEntered={onEntered}>{children}</Entered> : early}</Suspense>;
+}
+
+/** Says that the page stands: no effect runs while it is held back. */
+function Entered({ onEntered, children }: { onEntered: (entered: true) => void; children: ReactNode }) {
+  useEffect(() => { onEntered(true); }, [onEntered]);
+  return children;
 }

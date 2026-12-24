@@ -1,14 +1,9 @@
 import type { ApiParcelFeedbackPageSaid, ApiParcelFeedbackReason, ApiParcelFeedbackRequest } from '../../generated/apiContract';
+import { activeTrackingCarrierId, carrierInfo, type CardCarrier } from '../../lib/carrierAnswers';
 import { carrierPages } from '../../lib/carrierPages';
-import {
-  activeTrackingCarrierId,
-  carrierInfo,
-  localizedCarrierUrl,
-  scheduledDelivery,
-  writtenDelivery,
-  type CarrierInfo,
-} from '../../lib/carriers';
+import { scheduledDelivery, writtenDelivery } from '../../lib/deliveringCarrier';
 import type { Locale } from '../../lib/locale';
+import { localizedCarrierUrl } from '../../lib/parcelAnswers';
 import { expectedDeliveryDay } from '../../lib/parcelPriority';
 import { currentEvent } from '../../lib/stages';
 import type { ParcelWithEvents, Stage, TrackingEvent } from '../../types';
@@ -59,7 +54,7 @@ export interface MissingStep {
  * on its way by steps its carrier writes in advance (a delivery on a schedule, or a route written ahead); or not
  * delivered yet. The step names the carrier that writes the steps, else the one whose help page it links.
  */
-export function missingStep(parcel: ParcelWithEvents, stage: Stage | null | undefined, displayed: CarrierInfo, locale: Locale): MissingStep {
+export function missingStep(parcel: ParcelWithEvents, stage: Stage | null | undefined, displayed: CardCarrier, locale: Locale): MissingStep {
   const active = carrierInfo(activeTrackingCarrierId(parcel), locale);
   const helper = [active, displayed].map((candidate) => ({ candidate, url: carrierPages(candidate.id).helpUrl })).find(({ url }) => url);
   const help = helper?.url ? { carrier: helper.candidate.name, href: localizedCarrierUrl(helper.candidate.id, helper.url, locale) } : undefined;

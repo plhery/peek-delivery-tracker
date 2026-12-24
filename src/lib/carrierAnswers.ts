@@ -2,6 +2,7 @@ import { AMAZON_NUMBER, CARD_CARRIERS } from '../generated/cardCarriers';
 import type { CarrierId } from '../types';
 import type { CarrierInfo } from './carriers';
 import { catalogLanguage, tagLocale } from './locale';
+import { StillToCome } from './stillToCome';
 
 /** What a card shows of a carrier. */
 export type CardCarrier = Pick<CarrierInfo, 'id' | 'name' | 'color'>;
@@ -29,10 +30,19 @@ export interface CarrierAnswers {
   formatTrackingNumber(number: string, carrier: CarrierId): string;
 }
 
-/** Only the whole catalog can tell. */
-export class CatalogNeeded extends Error {
+let catalogCame: () => void;
+const catalogArrival = new Promise<void>((resolve) => { catalogCame = resolve; });
+let fetchCatalog = () => {};
+
+/** What fetches the catalog for a page held back by `CatalogNeeded`. */
+export function fetchCatalogWith(fetchIt: () => void): void {
+  fetchCatalog = fetchIt;
+}
+
+/** Only the whole catalog can tell. A page that asks as it draws waits for the catalog. */
+export class CatalogNeeded extends StillToCome {
   constructor(question: string) {
-    super(`The carrier catalog is needed: ${question}`);
+    super(`The carrier catalog is needed: ${question}`, catalogArrival, fetchCatalog);
     this.name = 'CatalogNeeded';
   }
 }
@@ -43,9 +53,14 @@ function row(id: CarrierId) {
   return found;
 }
 
+/** Only the reader's own Amazon account shows the parcel. */
+export const onlyAmazonShows = (carrier: CarrierId, trackingNumber = '') => carrier !== 'amazon-shipping'
+  && (carrier === 'amazon-logistics' || AMAZON_NUMBER.test(trackingNumber.replace(/[\s.-]/g, '').toUpperCase()));
+
 /**
- * The answers of the carriers that have a page on Peek, which most parcels are with: the same words as the catalog's, from a list
- * a hundred times lighter. Any other question throws `CatalogNeeded`.
+ * The answers of the carriers that have a page on Peek, which most parcels are with, and of no carrier: the same words as
+ * the catalog's, from a list a hundred times lighter. Any other question throws `CatalogNeeded`. Only a number kept with
+ * a slip in its letters reads as typed until the catalog, which corrects it, is here.
  */
 export const LIGHT_ANSWERS: CarrierAnswers = {
   carrierInfo(id, locale) {
@@ -57,11 +72,10 @@ export const LIGHT_ANSWERS: CarrierAnswers = {
   tracksAutomatically: (id) => !row(id)[2]?.linkOnly,
   inChinaAlone: (id) => !!row(id)[2]?.inChina,
   activeTrackingCarrierId({ carrier, trackingNumber, trackingSource }) {
-    const number = trackingNumber.replace(/[\s.-]/g, '').toUpperCase();
-    if (carrier !== 'amazon-shipping' && (carrier === 'amazon-logistics' || AMAZON_NUMBER.test(number))) return 'amazon-logistics';
+    if (onlyAmazonShows(carrier, trackingNumber)) return 'amazon-logistics';
     if (trackingSource) return trackingSource;
     // A Swiss postal number may be AliExpress's: its check digit says.
-    if (/^L[A-Z]\d{9}CH$/.test(number)) throw new CatalogNeeded('who follows a Swiss postal number');
+    if (/^L[A-Z]\d{9}CH$/i.test(trackingNumber.replace(/[\s.-]/g, ''))) throw new CatalogNeeded('who follows a Swiss postal number');
     return carrier;
   },
   formatTrackingNumber(number, carrier) {
@@ -77,6 +91,7 @@ let answers = LIGHT_ANSWERS;
 /** The whole catalog answers from now on: `carriers.ts` calls this as it loads. */
 export function answerFromCatalog(catalog: CarrierAnswers): void {
   answers = catalog;
+  catalogCame();
 }
 
 /**

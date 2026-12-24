@@ -3,7 +3,7 @@ import { localizedDeliveryEstimate, useI18n } from '../i18n';
 import { trackAction } from '../lib/analytics';
 import type { ApiAuth } from '../lib/apiClient';
 import { carrierBrand } from '../lib/carrierBrand';
-import { carrierInfo, displayedCarrierId } from '../lib/carriers';
+import { carrierInfo, displayedCarrierId } from '../lib/carrierAnswers';
 import { parcelDeliveryEstimate } from '../lib/parcelStatus';
 import {
   parcelPeekAi, peekAiCarrierWord, peekAiClaim, peekAiDoubts, peekAiHeading, peekAiLikely, peekAiReason, peekAiRecord, peekAiWhy, useShowPeekAi,

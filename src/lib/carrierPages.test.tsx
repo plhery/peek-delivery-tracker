@@ -15,7 +15,7 @@ const OTHER = CARRIER_IDS.find((id) => !LISTED.includes(id) && pages.carrierPage
 describe('the carriers\' own search and help pages', () => {
   it('are told at once for every carrier with a page on Peek (npm run guides)', () => {
     expect(everyCarrierPages.read()).toBeUndefined();
-    expect(LISTED).toEqual([...Object.keys(CARD_CARRIERS), 'unknown']);
+    expect(LISTED).toEqual(Object.keys(CARD_CARRIERS));
     for (const id of LISTED) expect(carrierPages(id), id).toEqual(pages.carrierPages(id));
     const { result } = renderHook(() => useCarrierPages(['dhl', 'unknown', undefined, null], () => undefined));
     expect(result.current).toBe(true);

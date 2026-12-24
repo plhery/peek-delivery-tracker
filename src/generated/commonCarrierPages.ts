@@ -372,3 +372,18 @@ export const COMMON_CARRIER_PAGES: Readonly<Partial<Record<string, readonly [sea
   "zto-international": ["https://m.ztoglobal.com/?path=Search&lang=en",""],
   "unknown": ["https://t.17track.net/en",""],
 };
+
+/** Those of them whose address changes with the reader's language, by carrier, page and language. */
+export const PAGES_BY_LANGUAGE: Readonly<Partial<Record<string, Readonly<Partial<Record<string, Readonly<Partial<Record<string, string>>>>>>>>> = {"swiss-post":{"https://www.post.ch/de/empfangen/sendung-verfolgen":{"en":"https://www.post.ch/de/empfangen/sendung-verfolgen?lang=en","de":"https://www.post.ch/de/empfangen/sendung-verfolgen?lang=de","fr":"https://www.post.ch/de/empfangen/sendung-verfolgen?lang=fr","it":"https://www.post.ch/de/empfangen/sendung-verfolgen?lang=it","es":"https://www.post.ch/de/empfangen/sendung-verfolgen?lang=en","pt":"https://www.post.ch/de/empfangen/sendung-verfolgen?lang=en","pl":"https://www.post.ch/de/empfangen/sendung-verfolgen?lang=en"},"https://www.post.ch/de/hilfe-und-kontakt/empfangen":{"en":"https://www.post.ch/de/hilfe-und-kontakt/empfangen?lang=en","de":"https://www.post.ch/de/hilfe-und-kontakt/empfangen?lang=de","fr":"https://www.post.ch/de/hilfe-und-kontakt/empfangen?lang=fr","it":"https://www.post.ch/de/hilfe-und-kontakt/empfangen?lang=it","es":"https://www.post.ch/de/hilfe-und-kontakt/empfangen?lang=en","pt":"https://www.post.ch/de/hilfe-und-kontakt/empfangen?lang=en","pl":"https://www.post.ch/de/hilfe-und-kontakt/empfangen?lang=en"}},"unknown":{"https://t.17track.net/en":{"de":"https://t.17track.net/de","fr":"https://t.17track.net/fr","it":"https://t.17track.net/it","es":"https://t.17track.net/es","pt":"https://t.17track.net/pt","pl":"https://t.17track.net/pl"}}};
+
+/** What a carrier calls its site, where that is not the carrier's name. */
+export const SITE_NAMES: Readonly<Partial<Record<string, string>>> = {"unknown":"17TRACK"};
+
+/** The carriers without a page that shows one parcel. */
+export const WITHOUT_PARCEL_PAGE: readonly string[] = ["a-tu-hora-express","alphastline","atual-cargas","bh-posta","chunghwa-post","cyprus-post","dachser","dk-logistics-ee","fan-courier-international","huahan","juxi-express","kuayuan-express","memphis-courier","metropolitan-warehouse","packlink","posta-srbije","russian-post","sengi-express","serpost","siuntos-autobusais","starintlship","takesend","techlink","tiptop","xuchuan-logistics","xyl-ships","z-leading"];
+
+/** The carriers whose page doesn't show some parcels' journey in the destination country. */
+export const HIDE_DESTINATION_LEG: readonly string[] = ["spring-gds"];
+
+/** The tracking services that have a page for a parcel. */
+export const PROVIDERS_WITH_PAGE: readonly string[] = ["17TRACK","Ordertracker","ParcelsApp","Postal Ninja","Ship24","UPU"];

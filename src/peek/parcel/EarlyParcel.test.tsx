@@ -1,11 +1,14 @@
 import { act, cleanup, render } from '@testing-library/react';
 import type { ReactNode } from 'react';
-import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { ago, day, JOURNEYS, journey, PARCELS, stateOf } from '../../test/parcelCards';
 import { LINK_ID, testView } from '../../test/parcelLinks';
 import type { CarrierId, ParcelWithEvents, Stage } from '../../types';
 import type { ParcelLinkView } from '../links';
 import type { ParcelLinkState } from '../useParcelLink';
+
+// The map's data never comes: the card has its room for it, and would have the drawing whenever that is here.
+vi.mock('../../components/map/geography', async (original) => ({ ...await original<typeof import('../../components/map/geography')>(), useWorld: () => false }));
 
 // The start of a parcel's page, in a module registry of its own: nothing here may import the carrier catalog above.
 let start: {
@@ -14,13 +17,17 @@ let start: {
   I18nProvider: typeof import('../../i18n').I18nProvider;
 };
 beforeAll(async () => {
+  // Each card is drawn twice, and says how long ago it was checked: the clock stands still between the two.
+  vi.useFakeTimers({ toFake: ['Date'], now: Date.now() });
   vi.resetModules();
   const [{ EarlyParcel }, { carrierInfo }, { I18nProvider }] = await Promise.all([import('./EarlyParcel'), import('../../lib/carrierAnswers'), import('../../i18n')]);
   start = { EarlyParcel, carrierInfo, I18nProvider };
 });
+afterAll(() => { vi.useRealTimers(); });
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
+  vi.doUnmock('../../lib/catalogReaders');
 });
 
 /** Whose card the start leaves to the whole page, each for the one thing it can't tell. */
@@ -46,7 +53,7 @@ const CASES: Case[] = Object.entries(JOURNEYS).flatMap(([journeyName, stages], r
 }));
 
 const onWidth = (wide: boolean) => vi.stubGlobal('matchMedia', (query: string) => ({ matches: wide && query.includes('min-width'), addEventListener: vi.fn(), removeEventListener: vi.fn() }));
-/** What stands on the screen of the page's frame and card: the whole page has its buttons, its map's drawing and an open box besides. */
+/** What stands on the screen of the page's frame and card: the whole page has its buttons and an open box besides. */
 function drawn(root: HTMLElement) {
   const page = root.querySelector<HTMLElement>('.peekp')!;
   const card = page.querySelector('.peekp-card')!.cloneNode(true) as HTMLElement;
@@ -74,7 +81,7 @@ describe('the card a parcel\'s page draws while its code is on its way', () => {
       cleanup();
     }
     expect(() => start.carrierInfo('no-page' as CarrierId)).toThrow('catalog');
-  });
+  }, 120_000);
 
   it.each(Object.entries(LEFT))('leaves the page waiting for %s', (_, { parcel, stages, view: link, state, link: linkId }) => {
     onWidth(false);
@@ -83,15 +90,24 @@ describe('the card a parcel\'s page draws while its code is on its way', () => {
     expect(drawEarly({ view, state: stateOf(view, state) }, linkId).innerHTML).toBe('<p>Waiting</p>');
   });
 
-  it('is the whole page\'s own', async () => {
+  it('is the whole page\'s own, which reads the same before and after the catalog', async () => {
+    let bring!: () => void;
+    const arrival = new Promise<void>((resolve) => { bring = resolve; });
+    vi.doMock('../../lib/catalogReaders', async (original) => { await arrival; return original(); });
     const { ParcelPage } = await import('../ParcelPage');
-    expect(start.carrierInfo('dhl')).toHaveProperty('countries');
-    for (const { title, view, state, wide } of CASES) {
+    const whole = ({ title, view, state, wide }: Case) => {
       onWidth(wide);
       let root!: HTMLElement;
       act(() => { root = render(page(<ParcelPage linkId={LINK_ID} entrance="direct" view={view} state={state} onHome={() => undefined} />)).container; });
       expect(drawn(root), title).toEqual(early.get(title));
+      const text = root.textContent;
       cleanup();
-    }
+      return text;
+    };
+    const before = CASES.map(whole);
+    expect(() => start.carrierInfo('no-page' as CarrierId)).toThrow('catalog');
+    await act(async () => { bring(); await import('../../lib/carriers'); });
+    expect(start.carrierInfo('dhl')).toHaveProperty('countries');
+    CASES.forEach((each, i) => expect(whole(each), each.title).toBe(before[i]));
   }, 120_000);
 });

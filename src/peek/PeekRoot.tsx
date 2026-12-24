@@ -13,7 +13,7 @@ import type { TrackedParcel } from './FrontDoor';
 import { frontDoorCode } from './frontDoorCode';
 import { forgetParcelLink, type ParcelLinkView } from './links';
 import { afterDoor } from './lookup/doorCode';
-import { parcelCode, parcelStart } from './parcelCode';
+import { catalogParts, parcelCode, parcelStart } from './parcelCode';
 import { NoticeToast } from './parcel/Toast';
 import { forgetRecent, halfTypedLookups, noteParcel, recentFor, rememberParcel } from './recents';
 import { openParcelLink, parcelLinkPath, useParcelLinkRoute } from './route';
@@ -45,9 +45,9 @@ export function PeekRoot({ session, serverLinkId = null }: {
   // Once the door has shown it stays, under any page opened afterwards. A parcel's own address opens without it.
   const [door, setDoor] = useState(linkId === null);
   if (linkId === null && !door) setDoor(true);
-  // A number typed at the door may be any carrier's, whose own pages the parcel's page links.
+  // A number typed at the door may be any carrier's, whose own pages the parcel's page links, or none's.
   useEffect(() => whenIdle(() => {
-    void afterDoor(parcelCode.load).then(() => door ? everyCarrierPages.load() : undefined).catch(() => undefined);
+    void afterDoor(parcelCode.load).then(() => door ? Promise.all([catalogParts.load(), everyCarrierPages.load()]) : undefined).catch(() => undefined);
   }), [door]);
   // A lookup or the sample is done with once its page shows: the door starts over underneath.
   const [visit, setVisit] = useState(0);
@@ -71,8 +71,8 @@ export function PeekRoot({ session, serverLinkId = null }: {
     };
     // An answer that comes before the page's code waits for it. If the code cannot be fetched, the browser opens the
     // parcel's address itself.
-    if (parcelCode.read()) open();
-    else void parcelCode.load().then(open, () => window.location.assign(parcelLinkPath(id)));
+    if (parcelCode.read() && catalogParts.read()) open();
+    else void Promise.all([parcelCode.load(), catalogParts.load()]).then(open, () => window.location.assign(parcelLinkPath(id)));
   }, []);
 
   const onTracked = useCallback(({ id, key, response, order }: TrackedParcel) => {

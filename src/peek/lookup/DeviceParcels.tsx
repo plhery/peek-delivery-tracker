@@ -24,7 +24,7 @@ import { localizedExpectedDay, useI18n, type Locale, type MessageKey } from '../
 import { carrierBrand } from '../../lib/carrierBrand';
 import { ON_THE_WAY, useDeliveredHold } from '../../lib/deliveredHold';
 import type { CardList } from '../../lib/deliveredMove';
-import { carrierInfo, displayedCarrierId, formatTrackingNumber, normalizeTrackingNumber } from '../../lib/carriers';
+import { carrierInfo, displayedCarrierId } from '../../lib/carriers';
 import { useMarkNewUpdates } from '../../lib/newUpdate';
 import { isActiveParcel, prioritizeActiveParcels } from '../../lib/parcelPriority';
 import { localizedParcelCompletionDate, parcelCollectBy, parcelDeliveryEstimate, parcelHasCarrierUpdate, parcelRoundOver, parcelStatusLabel } from '../../lib/parcelStatus';
@@ -63,12 +63,7 @@ import { usePeekSession } from '../session';
 import { downloadDeviceExport } from './deviceExport';
 import { MoveSheet } from './MoveSheet';
 import { deviceListDown, deviceListReadAt, forgetDeviceParcels, leadParcel, onDeviceListDown, refreshDeviceParcelsNow, watchDeviceParcels } from './deviceList';
-
-/** A long number as a card writes it: its two ends. A short one stays whole. */
-export function shortNumber(number: string, carrier: RecentParcel['carrier']): string {
-  const plain = normalizeTrackingNumber(number);
-  return plain.length > 14 ? `${plain.slice(0, 7)}…${plain.slice(-4)}` : formatTrackingNumber(number, carrier);
-}
+import { shortNumber } from './shortNumber';
 
 /** What a card calls its parcel: the name this device gave it, else its number. */
 function useParcelTitle(recent: RecentParcel): string {

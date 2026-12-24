@@ -32,6 +32,7 @@ import { SAMPLE_COUNT, SampleLine, SampleText } from './landing/Sample';
 import { useLive, useReducedMotion } from './landing/useLive';
 import { useSampleLoop } from './landing/useSampleLoop';
 import { isParcelLinkId, sampleStory, startSample, type ParcelLinkView, type ParcelLookup } from './links';
+import { deviceCode } from './lookup/deviceCode';
 import { afterDoor, DOOR_FIELD_ID, doorCode } from './lookup/doorCode';
 import { DoorIcon } from './lookup/DoorNote';
 import { DoorShopLink } from './lookup/DoorShopLink';
@@ -40,7 +41,6 @@ import { DOOR_STOPS, doorStops } from './lookup/stops';
 import { useLookup, type Relinking } from './lookup/useLookup';
 import { LookupVerification } from './lookup/LookupVerification';
 import { canVerifyLookup, getLookupProof, LookupVerificationError } from './lookup/verification';
-import { parcelCode } from './parcelCode';
 import { deviceOrderFor, forgetDeviceOrder, keepDeviceOrder, useDeviceOrders, type DeviceOrder } from './deviceOrders';
 import { askedAdd, onAskedAdd, takeAskedAdd } from './askedAdd';
 import { clearPendingAdd, rememberPendingAdd } from './pendingAdd';
@@ -120,7 +120,7 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
   // With parcels or orders on this device the first screen is theirs: the field, then the list.
   const firstVisit = recents.length === 0 && orders.length === 0;
   // Their list, with its routes, is code a first visit comes without.
-  const screens = parcelCode.useCode(!firstVisit);
+  const deviceList = deviceCode.useCode(!firstVisit);
   // The buttons wait for the page to be live; what was typed into the field before that stays.
   const ready = useSyncExternalStore(subscribeToHydration, () => true, () => false);
   // The installed app, known once the page is live: until then its stylesheet shows only the name (AppDoor.css).
@@ -555,7 +555,7 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
             hop={answered} named={!covered} onOpening={() => { setUnboxing(true); sample.current = startSample(locale); }}
             onOpen={() => void sample.current?.then(onSample)} />}
           {opening && <div className="door-skeleton" aria-hidden="true"><span /><span /><span /></div>}
-          {screens && <screens.DeviceParcels onSignIn={onSignIn} onForgotten={() => field.current?.focus()} onAddNumber={addNumber} covered={covered} />}
+          {deviceList && <deviceList.DeviceParcels onSignIn={onSignIn} onForgotten={() => field.current?.focus()} onAddNumber={addNumber} covered={covered} />}
         </div>
         {poster && <AppJourney header={header} body={body} paused={written || unboxing || covered} onOpen={openSample} />}
         {(firstVisit || !app) && <CarrierRibbon />}

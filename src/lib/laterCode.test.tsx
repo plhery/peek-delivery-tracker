@@ -1,5 +1,5 @@
 import { act, render, screen, waitFor } from '@testing-library/react';
-import { useEffect } from 'react';
+import { Suspense, useEffect } from 'react';
 import { hydrateRoot, type Root } from 'react-dom/client';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { laterCode, type LaterCode } from './laterCode';
@@ -126,6 +126,23 @@ describe('laterCode', () => {
     await act(async () => { calls[0].reject(new Error('gone')); });
     await act(async () => { await vi.advanceTimersByTimeAsync(10_000); });
     expect(fetchCode).toHaveBeenCalledTimes(1);
+  });
+
+  it('holds back a page that can\'t be drawn without it, asking for it as `useCode` does', async () => {
+    vi.useFakeTimers();
+    const { fetchCode, calls } = deferred();
+    const code = laterCode(fetchCode, () => false);
+    const Needy = () => <p>{code.need().name}</p>;
+    render(<Suspense fallback={<p>held back</p>}><Needy /></Suspense>);
+    expect(screen.getByText('held back')).toBeVisible();
+    expect(fetchCode).toHaveBeenCalledOnce();
+    await act(async () => { calls[0].reject(new Error('gone')); });
+    await act(async () => { await vi.advanceTimersByTimeAsync(1_000); });
+    expect(fetchCode).toHaveBeenCalledTimes(2);
+    await act(async () => { calls[1].resolve({ name: 'here now' }); });
+    expect(screen.getByText('here now')).toBeVisible();
+    expect(screen.queryByText('held back')).toBeNull();
+    expect(code.need()).toEqual({ name: 'here now' });
   });
 
   /** The page as the server drew it, coming alive in the browser. */

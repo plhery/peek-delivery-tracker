@@ -1,7 +1,7 @@
-import { Fragment, useEffect, useState, type ReactNode } from 'react';
+import { Fragment, useEffect, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { Icon } from '../../components/Icon';
 import { trackingFailureMessage, useI18n, type MessageKey } from '../../i18n';
-import { AMAZON_HISTORY_EXPIRED } from '../../lib/amazon';
+import { AMAZON_HISTORY_EXPIRED } from '../../lib/amazonHistory';
 import { useGuidePages } from '../../guides/GuidePagesContext';
 import { guideHref } from '../../guides/guideLookup';
 import type { Locale } from '../../lib/locale';
@@ -10,28 +10,20 @@ import { trackAction } from '../../lib/analytics';
 import { useHouseNumberShown } from '../../lib/houseNumberAsk';
 import { importChargesLine } from '../../lib/importCharges';
 import { formatDimensions, formatWeight } from '../../lib/units';
+import { activeTrackingCarrierId, carrierInfo, formatTrackingNumber, tracksAutomatically, type CardCarrier } from '../../lib/carrierAnswers';
 import { carrierPages } from '../../lib/carrierPages';
 import { carrierHasWebsite } from '../../lib/carrierWebsite';
 import { carrierTroubleWords, type CarrierTrouble } from '../../lib/carrierTrouble';
+import { catalogReaders } from '../../lib/catalogCode';
 import {
-  activeTrackingCarrierId,
-  carrierInfo,
-  carrierTrackingHintKey,
-  formatTrackingNumber,
-  localizedCarrierUrl,
-  parcelTrackingLinks,
-  parcelTrackingNumbers,
-  trackingLinkNote,
-  trackingLinksByNumber,
-  tracksAutomatically,
-  type CarrierInfo,
-  type ParcelTrackingLink,
-} from '../../lib/carriers';
+  carrierTrackingHintKey, hidesDestinationLeg, localizedCarrierUrl, parcelTrackingLinks, parcelTrackingNumbers, trackingSiteName,
+} from '../../lib/parcelAnswers';
 import type { ParcelAttention } from '../../lib/parcelPriority';
 import { awaitedCarrier } from '../../lib/parcelStatus';
 import { returnShop } from '../../lib/shopReturn';
 import { awaitingHandover, currentEvent, heldReturn, returnInProgress, returnStart } from '../../lib/stages';
-import type { ParcelWithEvents, Stage } from '../../types';
+import { trackingLinkNote, trackingLinksByNumber, type CarrierPageLink } from '../../lib/trackingRows';
+import type { CarrierId, ParcelWithEvents, Stage } from '../../types';
 import { maskedNumber, parcelLinkErrorKey, type ParcelLinkError, type ParcelLinkView } from '../links';
 import { Glyph } from './glyphs';
 import { copyText } from './share';
@@ -40,16 +32,28 @@ import type { Freshness } from './summary';
 /**
  * Where the carrier shows the parcel. A link that masks the number leads to
  * the carrier's page for typing one in, never to the parcel itself, and
- * nowhere when the carrier has no such page.
+ * nowhere when the carrier has no such page. The parcel's own pages have no
+ * address until the carrier catalog is here (`openPage`).
  */
-export function carrierLinks(view: ParcelLinkView, locale: string): ParcelTrackingLink[] {
+export function carrierLinks(view: ParcelLinkView, locale: string): CarrierPageLink[] {
   const { parcel } = view;
   if (parcel.trackingNumber) return parcelTrackingLinks(parcel, locale);
   const carrier = carrierInfo(activeTrackingCarrierId(parcel), locale);
   const { trackingSearchUrl } = carrierPages(carrier.id);
   if (!trackingSearchUrl) return [];
   const url = localizedCarrierUrl(carrier.id, trackingSearchUrl, locale);
-  return [{ carrier, name: carrier.trackingSiteName ?? carrier.name, url, active: true, ready: true, role: 'active' }];
+  return [{ carrier, name: trackingSiteName(carrier.id, locale), url, role: 'active' }];
+}
+
+/** Opens a carrier's page tapped before its address was here: its tab opens with the tap, as the browser allows none later. */
+async function openPage(view: ParcelLinkView, locale: string, { carrier, name, role }: CarrierPageLink): Promise<void> {
+  const tab = window.open('', '_blank');
+  if (!tab) return;
+  tab.opener = null;
+  await catalogReaders().catch(() => undefined);
+  const url = carrierLinks(view, locale).find((link) => link.role === role && link.carrier.id === carrier.id && link.name === name)?.url;
+  if (url) tab.location.replace(url);
+  else tab.close();
 }
 
 /**
@@ -58,9 +62,9 @@ export function carrierLinks(view: ParcelLinkView, locale: string): ParcelTracki
  */
 export function NumberSection({ view, links, onVisit }: {
   view: ParcelLinkView;
-  links: readonly ParcelTrackingLink[];
+  links: readonly CarrierPageLink[];
   /** The reader leaves for a carrier's own page. */
-  onVisit?: (link: ParcelTrackingLink) => void;
+  onVisit?: (link: CarrierPageLink) => void;
 }) {
   const { t, locale } = useI18n();
   const { parcel, numberHint } = view;
@@ -74,7 +78,7 @@ export function NumberSection({ view, links, onVisit }: {
     return () => clearTimeout(timer);
   }, [copied]);
 
-  async function copy(number: string, carrier: CarrierInfo['id']) {
+  async function copy(number: string, carrier: CarrierId) {
     const done = await copyText(carrier === 'postlogistics' ? formatTrackingNumber(number, carrier) : number);
     setFailed(!done);
     if (!done) return;
@@ -83,19 +87,25 @@ export function NumberSection({ view, links, onVisit }: {
   }
 
   /** The carriers' own pages, each with what it is to this parcel where that needs saying (`trackingLinkNote`). */
-  const pages = (shown: readonly ParcelTrackingLink[], own: boolean) => shown.map((link) => {
+  const pages = (shown: readonly CarrierPageLink[], own: boolean) => shown.map((link, index) => {
     const note = trackingLinkNote(link, parcel, own);
     const role = note && t(note);
     const website = t('detail.carrierWebsite', { carrier: link.name });
-    return <a key={`${link.role}:${link.url}`} className="peekp-number__link" href={link.url} target="_blank" rel="noopener noreferrer"
-      aria-label={role ? `${website} — ${role}` : undefined} onClick={() => { trackAction('parcel-carrier-link'); onVisit?.(link); }}>
+    const visit = () => {
+      trackAction('parcel-carrier-link');
+      onVisit?.(link);
+      if (!link.url) void openPage(view, locale, link);
+    };
+    return <a key={`${link.role}:${index}`} className="peekp-number__link" href={link.url} target="_blank" rel="noopener noreferrer"
+      {...link.url ? {} : { role: 'link', tabIndex: 0, onKeyDown: (event: KeyboardEvent) => { if (event.key === 'Enter') visit(); } }}
+      aria-label={role ? `${website} — ${role}` : undefined} onClick={visit}>
       <span>{website}</span><Icon name="arrow" />{role && <small>{role}</small>}
     </a>;
   });
 
   /** Each carrier names its own number once there are several; the one the carrier tracks the parcel by says so. */
   const several = numbers.filter((entry) => !entry.tracksAs && !entry.merged).length > 1;
-  const label = ({ carrier, tracksAs, merged }: { carrier: CarrierInfo['id']; tracksAs?: boolean; merged?: boolean }) => merged
+  const label = ({ carrier, tracksAs, merged }: { carrier: CarrierId; tracksAs?: boolean; merged?: boolean }) => merged
     ? t('detail.mergedNumber') : tracksAs ? t('detail.tracksAs', { carrier: carrierInfo(carrier, locale).name })
       : several ? carrierInfo(carrier, locale).name : t('detail.trackingNumber');
 
@@ -142,7 +152,7 @@ const LONG_QUIET_MS = 21 * 24 * 60 * 60 * 1000;
  * Where to ask the carrier about the parcel: the help page of the carrier that has it, else of the
  * one it is filed under (`carrier`), in the reader's language. No page, nothing.
  */
-export function carrierHelp(parcel: ParcelWithEvents, carrier: CarrierInfo, locale: Locale): { name: string; href: string } | null {
+export function carrierHelp(parcel: ParcelWithEvents, carrier: CardCarrier, locale: Locale): { name: string; href: string } | null {
   const active = carrierInfo(activeTrackingCarrierId(parcel), locale);
   const help = [active, carrier].map((candidate) => ({ candidate, url: carrierPages(candidate.id).helpUrl })).find(({ url }) => url);
   return help?.url ? { name: help.candidate.name, href: localizedCarrierUrl(help.candidate.id, help.url, locale) } : null;
@@ -154,7 +164,7 @@ export function carrierHelp(parcel: ParcelWithEvents, carrier: CarrierInfo, loca
  * to ask the carrier (`carrierHelp`). No page, no link. A parcel out for delivery on a round that
  * has ended is told only where to ask, and nothing without a page to ask on.
  */
-export function quietNote(parcel: ParcelWithEvents, carrier: CarrierInfo, t: Translate, locale: Locale, now = Date.now()): Note | null {
+export function quietNote(parcel: ParcelWithEvents, carrier: CardCarrier, t: Translate, locale: Locale, now = Date.now()): Note | null {
   const active = carrierInfo(activeTrackingCarrierId(parcel), locale);
   const help = carrierHelp(parcel, carrier, locale);
   const scan = currentEvent(parcel.events, parcel.returnHeld);
@@ -163,7 +173,7 @@ export function quietNote(parcel: ParcelWithEvents, carrier: CarrierInfo, t: Tra
       link: { label: t('link.quietRound', { carrier: help.name }), href: help.href } };
   }
   const number = parcel.activeTrackingNumber ?? parcel.trackingNumber;
-  const abroad = number && active.hidesDestinationLeg?.(number) ? ` ${t('link.quietAbroad', { carrier: active.name })}` : '';
+  const abroad = number && hidesDestinationLeg(active.id, number) ? ` ${t('link.quietAbroad', { carrier: active.name })}` : '';
   const long = now - Date.parse(scan?.occurredAt ?? '') >= LONG_QUIET_MS;
   return {
     id: 'quiet', icon: <Icon name="hourglass" />, body: `${t(long ? 'link.quietLong' : 'link.quiet', { carrier: carrier.name })}${abroad}`,
@@ -198,7 +208,7 @@ export function Notes({ view, stage, flag, trouble, carrier, outage, prompted, o
   flag: ParcelAttention | null;
   /** Why the page's own read failed, when it did and the device is online. */
   trouble: ParcelLinkError | null;
-  carrier: CarrierInfo;
+  carrier: CardCarrier;
   /** The site of the carrier tracking the parcel is down, or refuses every check, as the page shows it. */
   outage?: CarrierTrouble;
   /** The page already asks its owner for what the carrier wants, above these notes. */

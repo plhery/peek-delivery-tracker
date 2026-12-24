@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 // outlast waitFor's 5 seconds before the hand-over this file tests.
 import '../test/doorCode';
 import '../test/frontDoor';
-import '../test/parcelCode';
+import { pageStatus } from '../test/parcelCode';
 import { shutOff } from '../test/modalBackground';
 import { LINK_ID, OTHER_LINK_ID, OWNER_KEY, pendingView, testView } from '../test/parcelLinks';
 import { PeekRoot } from './PeekRoot';
@@ -198,7 +198,7 @@ describe('PeekRoot', () => {
     waiting = moved();
     history.forward();
     await act(() => waiting);
-    expect(await screen.findByRole('heading', { level: 1, name: 'In transit' })).toBeVisible();
+    expect(await pageStatus('In transit')).toBeVisible();
     expect(document.querySelector('.peekp-main')).toHaveAttribute('data-entrance', 'direct');
     expect(mocks.read).toHaveBeenCalledWith(LINK_ID, expect.objectContaining({ key: OWNER_KEY }));
   });
@@ -263,7 +263,7 @@ describe('PeekRoot', () => {
   it('opens the parcel page for a parcel address, a malformed one included', async () => {
     history.replaceState(null, '', `/p/${LINK_ID}`);
     const view = render(<PeekRoot session={visitor} serverLinkId={LINK_ID} />);
-    expect(await screen.findByRole('heading', { level: 1, name: 'In transit' })).toBeVisible();
+    expect(await pageStatus('In transit')).toBeVisible();
     expect(document.querySelector('.peekp-main')).toHaveAttribute('data-entrance', 'direct');
     view.unmount();
     mocks.read.mockResolvedValue('unavailable');
@@ -283,7 +283,7 @@ describe('PeekRoot', () => {
       sendCode: vi.fn(async () => undefined), verifyCode: vi.fn(async () => undefined),
     };
     render(<PeekRoot session={{ ...visitor, signInWith }} serverLinkId={LINK_ID} />);
-    await screen.findByRole('heading', { level: 1, name: 'In transit' });
+    await pageStatus('In transit');
     // No door opened under it: the page is the whole screen.
     expect(document.querySelector('.door')).toBeNull();
     const page = document.querySelector<HTMLElement>('.peekp')!;

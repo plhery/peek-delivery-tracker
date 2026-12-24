@@ -6,7 +6,7 @@ import { settleImports } from '../test/settleImports';
 import type { PeekSession } from './session';
 
 // The parcel's screens stand in as plain words, and arrive when the test lets them.
-const mocks = vi.hoisted(() => ({ lookup: vi.fn(), arrive: () => undefined as void, fetched: 0 }));
+const mocks = vi.hoisted(() => ({ lookup: vi.fn(), arrive: () => undefined as void, fetched: 0, lists: 0 }));
 vi.mock('./links', async (original) => ({ ...await original<typeof import('./links')>(), lookupParcel: mocks.lookup }));
 /** The code as the next page will fetch it: it counts the fetch, and arrives when the test says. */
 function parcelScreens() {
@@ -15,8 +15,11 @@ function parcelScreens() {
     await new Promise<void>((resolve) => { mocks.arrive = resolve; });
     return {
       ParcelEntry: ({ linkId, entrance }: { linkId: string; entrance: string }) => <p>Parcel page {linkId}, {entrance}</p>,
-      DeviceParcels: () => <p>On this device</p>,
     };
+  });
+  vi.doMock('./lookup/DeviceParcels', () => {
+    mocks.lists += 1;
+    return { DeviceParcels: () => <p>On this device</p> };
   });
 }
 
@@ -29,6 +32,7 @@ const WAIT = { timeout: 10_000 };
 async function page({ door = true } = {}) {
   vi.resetModules();
   mocks.fetched = 0;
+  mocks.lists = 0;
   parcelScreens();
   // What reads the door's field is in hand, as on a page that has fetched it: the parcel screens' code comes after it.
   await import('../test/doorCode');
@@ -42,7 +46,7 @@ beforeEach(() => { mocks.lookup.mockResolvedValue({ id: LINK_ID, key: OWNER_KEY,
 afterEach(async () => {
   vi.useRealTimers();
   await settleImports(mocks.arrive);
-  vi.doUnmock('./ParcelScreens'); delete root.dataset.entry; localStorage.clear(); history.replaceState(null, '', '/');
+  vi.doUnmock('./ParcelScreens'); vi.doUnmock('./lookup/DeviceParcels'); delete root.dataset.entry; localStorage.clear(); history.replaceState(null, '', '/');
 }, 20_000);
 
 describe('the parcel screens’ code', () => {
@@ -102,12 +106,14 @@ describe('the parcel screens’ code', () => {
     expect(await screen.findByText(`Parcel page ${LINK_ID}, direct`, {}, WAIT)).toBeVisible();
   });
 
-  it('comes with the door at a parcel’s address, for the way out', async () => {
+  it('comes before the door at a parcel’s address, which is for the way out', async () => {
     history.replaceState(null, '', `/p/${LINK_ID}`);
     const { PeekRoot } = await page({ door: false });
     await import('../ParcelClientApplication');
     const { frontDoorCode } = await import('./frontDoorCode');
     await waitFor(() => expect(mocks.fetched).toBe(1), WAIT);
+    expect(frontDoorCode.read()).toBeUndefined();
+    mocks.arrive();
     await waitFor(() => expect(frontDoorCode.read()).toBeDefined(), WAIT);
     render(<PeekRoot session={visitor} serverLinkId={LINK_ID} />);
     expect(screen.queryByRole('heading', { level: 1, name: 'Where’s my parcel?' })).not.toBeInTheDocument();
@@ -120,18 +126,17 @@ describe('the parcel screens’ code', () => {
     rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView() });
     render(<PeekRoot session={visitor} />);
     expect(screen.queryByText('On this device')).not.toBeInTheDocument();
-    await waitFor(() => expect(mocks.fetched).toBe(1), WAIT);
-    await act(async () => { mocks.arrive(); });
     expect(await screen.findByText('On this device', {}, WAIT)).toBeVisible();
     forgetAllRecents();
   });
 
-  it('is asked for at once by a browser marked as having parcels on the device', async () => {
+  it('leaves the list first to a browser marked as having parcels on the device, which asks for it at once', async () => {
     root.dataset.entry = 'device';
     await page();
-    expect(mocks.fetched).toBe(1);
+    await waitFor(() => expect(mocks.lists).toBe(1), WAIT);
+    expect(mocks.fetched).toBe(0);
     delete root.dataset.entry;
     await page();
-    expect(mocks.fetched).toBe(0);
+    expect(mocks.lists).toBe(0);
   });
 });

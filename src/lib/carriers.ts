@@ -14,20 +14,23 @@ import {
   localizedCarrierUrl as scraperCarrierUrl,
   normalizeTrackingNumber,
   parseTrackingInput as scraperParseTrackingInput,
+  requiresAmazonAccount,
   tracksAutomatically,
   type TrackingInputMatch,
   validTrackingNumber,
 } from 'universal-parcel-scraper';
 import { answerFromCatalog } from './carrierAnswers';
-import { namedDeliveryCarrier, type NamedDelivery } from './deliveringCarrier';
-import { catalogLanguage, tagLocale } from './locale';
+import { tagLocale } from './locale';
 import type { MessageKey } from './messages';
+import { answerParcelsFromCatalog, catalogLocale } from './parcelAnswers';
+import { trackingNumberRows, trackingPageLinks, type NumberRules } from './trackingRows';
 import type { DeliveryAddress } from '../types';
 import {
   activeTrackingCarrierId,
   capabilityUrlAddress,
   capabilityUrlFromAddress,
   capabilityUrlTakesAddress,
+  carrierTrackingHintKey,
   parcelTrackingLinks as scraperTrackingLinks,
   parcelTrackingNumbers as scraperTrackingNumbers,
   type ParcelTrackingLink,
@@ -53,12 +56,7 @@ export {
   recognitionAskedCarriers,
 } from 'universal-parcel-scraper/app';
 export { deliveringCarrierId, deliveryLineKey, SCHEDULED_DELIVERIES, scheduledDelivery, writtenDelivery } from './deliveringCarrier';
-
-/** The scraper writes carriers' names and pages in seven languages: Brazilian Portuguese takes the Portuguese ones, the others English. */
-function catalogLocale(locale?: string): string | undefined {
-  const language = locale ? tagLocale(locale) : null;
-  return language ? catalogLanguage(language) : locale;
-}
+export { trackingLinkNote, trackingLinksByNumber } from './trackingRows';
 
 /** A carrier, named in the reader's own language where the catalog has it, as the unknown carrier's name, else as `catalogLocale` says. */
 export function carrierInfo(id: CarrierId, locale?: string) {
@@ -78,31 +76,6 @@ answerFromCatalog({
 
 export function localizedCarrierUrl(carrierId: CarrierId, url: string, locale?: string): string {
   return scraperCarrierUrl(carrierId, url, catalogLocale(locale));
-}
-
-/**
- * Each carrier's page under its own number: the followed page under the first number, and an earlier or a named
- * delivering carrier's under the number it gave the parcel. A page with no number of its own is `loose`, and follows them.
- */
-export function trackingLinksByNumber(numbers: ReturnType<typeof parcelTrackingNumbers>, links: readonly ParcelTrackingLink[]) {
-  const rows = numbers.map((entry) => ({ ...entry, links: [] as ParcelTrackingLink[] }));
-  const loose: ParcelTrackingLink[] = [];
-  for (const link of links) {
-    const row = link.role === 'active' ? rows[0] : rows.slice(1).find((entry) => !entry.tracksAs && !entry.merged && entry.carrier === link.carrier.id);
-    (row?.links ?? loose).push(link);
-  }
-  return { numbers: rows, loose };
-}
-
-/**
- * What a carrier's page is to the parcel, said beside its link: not ready yet, or an earlier journey. Under its own
- * number (`own`) a link needs no more words, unless its carrier does not know the number yet (`deliveryUnlisted`): its
- * page then opens on nothing, or on the carrier's home page (Colis Privé).
- */
-export function trackingLinkNote(link: Pick<ParcelTrackingLink, 'role'>, parcel: { deliveryUnlisted?: boolean }, own: boolean):
-  'detail.sourceWaiting' | 'detail.sourceHistory' | null {
-  if (link.role === 'waiting') return !own || parcel.deliveryUnlisted ? 'detail.sourceWaiting' : null;
-  return own || link.role === 'active' ? null : 'detail.sourceHistory';
 }
 
 /**
@@ -408,14 +381,6 @@ export function carrierClaimingNumber(trackingNumber: string, carrierId: Carrier
     && carrierInfo(match.carrier).capabilities.selectable ? match.carrier : null;
 }
 
-/** The carrier the followed one names as delivering (`namedDeliveryCarrier`), with the number it gave the parcel. */
-function namedDelivery(parcel: Parameters<typeof scraperTrackingNumbers>[0] & NamedDelivery) {
-  const carrier = namedDeliveryCarrier(parcel);
-  if (!carrier) return null;
-  const number = parcel.deliveryTrackingNumber;
-  return { carrier, number: number && !scraperTrackingNumbers(parcel).some((held) => held.number === number) ? number : undefined };
-}
-
 /** A parcel's numbers that Add knows it by (`parcelNumbers`). */
 interface HeldNumbers {
   id: string;
@@ -443,33 +408,25 @@ export function parcelNumbers(parcels: readonly HeldNumbers[]): Map<string, stri
   return held;
 }
 
-/**
- * Distinct numbers, the followed one first, then the named delivering carrier's own, and last the number the followed
- * carrier tracks the parcel by when it is none of them. That one is `tracksAs`: a reference the carrier's search
- * resolved to a parcel, or a number typed with more or less than the carrier's own, shown so the reader can tell
- * which parcel the carrier answered for. A number merged into the parcel as the same parcel comes after them, as `merged`.
- */
-export function parcelTrackingNumbers(parcel: Parameters<typeof scraperTrackingNumbers>[0] & NamedDelivery
-  & { canonicalTrackingNumber?: string; mergedParcel?: { trackingNumber: string } }) {
-  const named = namedDelivery(parcel);
-  const numbers: { carrier: CarrierId; number: string; tracksAs?: true; merged?: true }[] = named?.number
-    ? [...scraperTrackingNumbers(parcel), { carrier: named.carrier, number: named.number }] : scraperTrackingNumbers(parcel);
-  const listed = (value: string) => numbers.some(({ number }) => normalizeTrackingNumber(number) === normalizeTrackingNumber(value));
-  const canonical = parcel.canonicalTrackingNumber;
-  if (canonical && !listed(canonical)) numbers.push({ carrier: numbers[0]!.carrier, number: canonical, tracksAs: true });
-  const merged = parcel.mergedParcel?.trackingNumber;
-  if (merged && !listed(merged)) numbers.push({ carrier: numbers[0]!.carrier, number: merged, merged: true });
-  return numbers;
-}
+type NumberedParcel = Parameters<typeof scraperTrackingLinks>[0];
+const SCRAPER_RULES: NumberRules<NumberedParcel, ParcelTrackingLink> = {
+  normalizeTrackingNumber, trackingNumbers: scraperTrackingNumbers, trackingLinks: scraperTrackingLinks,
+};
+
+/** A parcel's distinct numbers, each with the carrier it is one of (`trackingNumberRows`). */
+export const parcelTrackingNumbers = (parcel: Parameters<typeof trackingNumberRows<NumberedParcel>>[1]) => trackingNumberRows(SCRAPER_RULES, parcel);
 
 /** The followed carrier's page first, and then the named delivering carrier's, for its own number. */
-export function parcelTrackingLinks(parcel: Parameters<typeof scraperTrackingLinks>[0] & NamedDelivery, locale?: string): ParcelTrackingLink[] {
-  const catalog = catalogLocale(locale);
-  const links = scraperTrackingLinks(parcel, catalog);
-  const named = namedDelivery(parcel);
-  if (!named?.number) return links;
-  // The parcel is not followed there yet.
-  return [...links, ...scraperTrackingLinks({ carrier: named.carrier, trackingNumber: named.number }, catalog)
-    .filter((link) => link.carrier.id === named.carrier)
-    .map((link) => ({ ...link, active: false, ready: false, role: 'waiting' as const }))];
-}
+export const parcelTrackingLinks = (parcel: NumberedParcel & Parameters<typeof trackingNumberRows>[1], locale?: string): ParcelTrackingLink[] =>
+  trackingPageLinks(SCRAPER_RULES, parcel, catalogLocale(locale));
+
+// A parcel's page asks the rest through `parcelAnswers.ts`, which draws without the catalog too.
+answerParcelsFromCatalog({
+  normalizeTrackingNumber, requiresAmazonAccount, carrierTrackingHintKey, localizedCarrierUrl, parcelTrackingNumbers, parcelTrackingLinks,
+  hasParcelPage: (id) => !!scraperCarrierInfo(id).trackingUrl,
+  trackingSiteName(id, locale) {
+    const carrier = carrierInfo(id, locale);
+    return carrier.trackingSiteName ?? carrier.name;
+  },
+  hidesDestinationLeg: (id, number) => !!scraperCarrierInfo(id).hidesDestinationLeg?.(number),
+});

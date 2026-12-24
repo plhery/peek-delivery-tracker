@@ -1602,8 +1602,9 @@ be followed. These addresses are written on `CANONICAL_ORIGIN` when it is set
 
 The landing comes without the code of the screens behind it. The account's screens (the
 deliveries, signing in, an invitation, the demo) are fetched when one of them is about to
-show ([`accountCode.ts`](../src/accountCode.ts)); the parcel page and the list of the
-device's parcels once the landing is live ([`parcelCode.ts`](../src/peek/parcelCode.ts)).
+show ([`accountCode.ts`](../src/accountCode.ts)); the parcel page once the landing is live
+([`parcelCode.ts`](../src/peek/parcelCode.ts)); the list of the device's parcels when there
+are some ([`deviceCode.ts`](../src/peek/lookup/deviceCode.ts)).
 The deliveries come without what opens over them or beside them (a parcel's page, Add's
 sheet, an order's page, the passport and friends): it is fetched once they are drawn, or
 at once when one is asked for first, or the address opens on one or a sign-in brings back
@@ -1629,7 +1630,7 @@ The sign-in SDK comes with the page to a browser that holds a sign-in or returns
 and to anyone else once the page is idle or a sign-in starts
 ([`AuthContext.tsx`](../src/auth/AuthContext.tsx)). A browser the script marked asks for
 what it will open on as its page loads, and comes alive with it: for the device's own parcels, their
-screens, what reads their numbers, the catalog and, in a build without an API, the demo's answers. An address that opens on
+list, what reads their numbers, the catalog and, in a build without an API, the demo's answers. An address that opens on
 such a screen (`/demo`, `/invite`) brings the code along.
 A parcel's address (`/p/<id>`) starts with the first part of its page
 ([`ParcelEntry.tsx`](../src/peek/ParcelEntry.tsx)): it reads the link, draws the parcel's card, and fetches
@@ -1644,14 +1645,20 @@ otherwise, and a line that depends on the hour, or that Safari would write in ot
 ([`sentCard.ts`](../src/peek/parcel/sentCard.ts)); the page's first script marks which of them this is
 ([`earlyRead.ts`](../src/peek/earlyRead.ts)). A gift, a link that leads nowhere, whatever the reason, a card that needs more
 than words, a preview program and a crawler get the page without a card. A browser that has more to show (it keeps the
-parcel, holds a sign-in or was given words in the link's `#`) hides the card and waits for the page. The catalog comes with the
-rest: until then the card's carriers come from a short list of those with a page on Peek
-([`carrierAnswers.ts`](../src/lib/carrierAnswers.ts), written by `npm run guides`), and a card that needs
+parcel, holds a sign-in or was given words in the link's `#`) hides the card and waits for the page. A card that needs
 more than the start holds waits for the whole page
-([`EarlyParcel.tsx`](../src/peek/parcel/EarlyParcel.tsx)). The page links the search and help pages of the carriers with
+([`EarlyParcel.tsx`](../src/peek/parcel/EarlyParcel.tsx)).
+The page is drawn without the carrier catalog. What it asks about carriers, short lists of those with a page on Peek
+answer ([`carrierAnswers.ts`](../src/lib/carrierAnswers.ts) for the card, [`parcelAnswers.ts`](../src/lib/parcelAnswers.ts)
+for the rest, written by `npm run guides`). The catalog comes last, after the map, with the addresses of the parcel's
+page at each carrier: a tap on one before then waits for it. Where only the catalog can tell, the whole page is held
+back until it is here, with what stood in its place ([`stillToCome.ts`](../src/lib/stillToCome.ts)), and so is one that asks its owner for
+something, whose forms bring the catalog along (`catalogParts` in [`parcelCode.ts`](../src/peek/parcelCode.ts)). Once it
+stands it stays: a later answer that only the catalog can draw waits for it behind the open page, and a form asked for shows
+once its code is here, which an owner's page fetches after the catalog. The page links the search and help pages of the carriers with
 a page on Peek from a short list too, and fetches every carrier's for any other one, before it takes over
 ([`carrierPagesCode.ts`](../src/lib/carrierPagesCode.ts)). The front door, where leaving the parcel leads, comes
-with the rest ([`frontDoorCode.ts`](../src/peek/frontDoorCode.ts)); the landing's addresses bring it along. Every page
+after the page ([`frontDoorCode.ts`](../src/peek/frontDoorCode.ts)); the landing's addresses bring it along. Every page
 of the app loads all the stylesheets, in one order, from [`cascade.ts`](../src/cascade.ts)
 alone: a screen that imported one as well would split them into more files on every page. A
 guide is drawn by the server alone, with the site's base styles and its own

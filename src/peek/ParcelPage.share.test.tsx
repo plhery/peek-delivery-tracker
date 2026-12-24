@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import '../test/parcelCode';
+import { pageStatus } from '../test/parcelCode';
 import { restoreAlertBrowser, stubAlertBrowser } from '../test/alertBrowser';
 import { LINK_ID, OWNER_KEY, testView } from '../test/parcelLinks';
 import type { ParcelWithEvents, Stage, TrackingEvent } from '../types';
@@ -74,10 +74,11 @@ describe('the parcel page of a recipient', () => {
     const user = userEvent.setup();
     open(view({ owner: false }), { hash: `#n=${encodeURIComponent('For Mum')}` });
     expect(await screen.findByText('Shared with you · no account needed')).toBeVisible();
-    expect(screen.getByText('For Mum')).toBeVisible();
+    // Once the device keeps the link it read, its name can be edited.
+    await waitFor(() => expect(actions().getAllByRole('button').map((button) => button.textContent)).toEqual(['Notify me', 'Add to calendar', 'Edit parcel name']));
+    expect(await screen.findByText('For Mum')).toBeVisible();
     expect(screen.getByText('Tracking number').parentElement).toHaveTextContent('••• 99');
     expect(screen.queryByRole('button', { name: 'Copy tracking number' })).toBeNull();
-    expect(actions().getAllByRole('button').map((button) => button.textContent)).toEqual(['Notify me', 'Add to calendar', 'Edit parcel name']);
     // The alerts are among the actions: the card's corner stays empty.
     expect(document.querySelector('.peekp-bell')).toBeNull();
     // Forgetting is the owner's, and so is choosing what the link shows.
@@ -139,7 +140,7 @@ describe('the parcel page of a recipient', () => {
     expect(screen.queryByText(/no account needed/)).toBeNull();
     unmount();
     open(view());
-    expect(await screen.findByRole('heading', { level: 1, name: 'In transit' })).toBeVisible();
+    expect(await pageStatus('In transit')).toBeVisible();
     expect(screen.queryByText(/Shared with you/)).toBeNull();
   });
 });
@@ -248,11 +249,11 @@ describe('the parcel page of a link’s owner', () => {
     unknown.unmount();
 
     const delivered = open(view({ events: arrived, parcel: { expectedDelivery: undefined } }));
-    expect(await screen.findByRole('heading', { level: 1, name: 'Delivered' })).toBeVisible();
+    expect(await pageStatus('Delivered')).toBeVisible();
     expect(screen.queryByRole('button', { name: /Notify me/ })).toBeNull();
     delivered.unmount();
     open(view({ events: [...journey, scan('returned', 1)] }));
-    await screen.findByRole('heading', { level: 1 });
+    await pageStatus();
     expect(screen.queryByRole('button', { name: /Notify me/ })).toBeNull();
   });
 
@@ -303,7 +304,7 @@ describe('the parcel page of a link’s owner', () => {
     stubAlertBrowser({ permission: 'granted' });
     noteLink(LINK_ID, { alert: { preset: 'all', endpoint: 'demo:1' } });
     open(view({ events: [...journey, scan('returned', 3), scan('in_transit', 1)], parcel: { returnHeld: true, expectedDelivery: undefined } }));
-    expect(await screen.findByRole('heading', { level: 1, name: 'Returned to sender' })).toBeVisible();
+    expect(await pageStatus('Returned to sender')).toBeVisible();
     expect(await actions().findByRole('button', { name: 'Notifications on' })).toBeVisible();
     await waitFor(() => expect(mocks.read).toHaveBeenCalled());
     expect(linkNote(LINK_ID).alert).toBeDefined();
@@ -313,7 +314,7 @@ describe('the parcel page of a link’s owner', () => {
     noteLink(LINK_ID, { alert: { preset: 'all', endpoint: 'demo:1' } });
     const user = userEvent.setup();
     open(view({ events: arrived, parcel: { expectedDelivery: undefined } }));
-    expect(await screen.findByRole('heading', { level: 1, name: 'Delivered' })).toBeVisible();
+    expect(await pageStatus('Delivered')).toBeVisible();
     expect(actions().getAllByRole('button').map((button) => button.textContent)).toEqual(['I have it', 'Share', 'Name it', 'Add a note', 'Archive']);
     // The alerts ended with the delivery.
     await waitFor(() => expect(linkNote(LINK_ID).alert).toBeUndefined());
@@ -354,11 +355,11 @@ describe('the parcel page of a link’s owner', () => {
 
   it('does not offer “I have it” to a recipient, or for a parcel shared from an account', async () => {
     const recipient = open(view({ owner: false, events: arrived }));
-    expect(await screen.findByRole('heading', { level: 1, name: 'Delivered' })).toBeVisible();
+    expect(await pageStatus('Delivered')).toBeVisible();
     expect(screen.queryByRole('button', { name: 'I have it' })).toBeNull();
     recipient.unmount();
     open(view({ events: arrived, link: { kind: 'shared', forgetAt: null } }));
-    expect(await screen.findByRole('heading', { level: 1, name: 'Delivered' })).toBeVisible();
+    expect(await pageStatus('Delivered')).toBeVisible();
     expect(screen.queryByRole('button', { name: 'I have it' })).toBeNull();
   });
 });
@@ -371,7 +372,7 @@ describe('a gift', () => {
 
   it('on its way is wrapped: something is coming, when, and nothing the link carries about what or from whom', async () => {
     open(wrapped(), { hash: words });
-    expect(await screen.findByRole('heading', { level: 1, name: 'Something’s on its way to you' })).toBeVisible();
+    expect(await pageStatus('Something’s on its way to you')).toBeVisible();
     const card = screen.getByRole('region', { name: 'Something’s on its way to you' });
     expect(card).toHaveClass('peekp-card--gift', 'peekp-card--wrapped', 'peekp-card--hero');
     expect(within(card).getByText(/^Arrives /)).toBeVisible();
@@ -439,7 +440,7 @@ describe('a gift', () => {
   it('tells where it comes from once: the scans the server blurred alike are one row', async () => {
     const newest = origin('c', 26);
     open(wrapped([origin('a', 30), origin('b', 28), newest, scan('customs', 10, 'Cleared customs', { location: 'Basel, Switzerland' }), scan('out_for_delivery', 2, 'With the courier')]), { hash: words });
-    await screen.findByRole('heading', { level: 1 });
+    await pageStatus();
     expect(screen.getAllByText('Left the sender')).toHaveLength(1);
     expect(screen.getByText('3 updates')).toBeVisible();
     // The row keeps the newest of the blurred scans, and names no more than the country.
@@ -467,7 +468,7 @@ describe('a gift', () => {
     const importCharges = { currency: 'EUR', customs: 23.41, carrier_fee: 11, carrier_fee_online: 8.09 };
     const gift = wrapped();
     open({ ...gift, parcel: { ...gift.parcel, carrier: 'poste-italiane', importCharges } }, { hash: words });
-    await screen.findByRole('heading', { level: 1, name: 'Something’s on its way to you' });
+    await pageStatus('Something’s on its way to you');
     expect(screen.getByText('Import charges').nextElementSibling).toHaveTextContent('€34.41 (€31.50 if paid online)');
     expect(screen.getByText('To pay online, ask the person who shared this parcel for its tracking number.')).toBeVisible();
     expect(screen.queryByRole('link', { name: /website/ })).toBeNull();
@@ -488,7 +489,7 @@ describe('a gift', () => {
     vi.setSystemTime(new Date(2026, 9, 14, 12, 0));
     const events = [scan('registered', 50), scan('accepted', 30), scan('in_transit', 6), scan('out_for_delivery', 3), scan('delivered', 0)];
     open(view({ owner: false, link: { gift: true }, events, parcel: { expectedDelivery: undefined } }), { hash: words });
-    expect(await screen.findByRole('heading', { level: 1, name: 'It’s here' })).toBeVisible();
+    expect(await pageStatus('It’s here')).toBeVisible();
     const card = screen.getByRole('region', { name: 'It’s here' });
     expect(card).toHaveClass('peekp-card--gift', 'peekp-card--opened');
     expect(within(card).getByText(/^Delivered today at \d\d:\d\d$/)).toBeVisible();
@@ -505,20 +506,20 @@ describe('a gift', () => {
 
   it('delivered without any words is simply here', async () => {
     open(view({ owner: false, link: { gift: true }, events: arrived }));
-    expect(await screen.findByRole('heading', { level: 1, name: 'It’s here' })).toBeVisible();
+    expect(await pageStatus('It’s here')).toBeVisible();
     expect(document.querySelector('.peekp-giftnote')).toBeNull();
   });
 
   it('shows its sender the usual page with a small marker, before and after delivery', async () => {
     const sent = open(view({ link: { gift: true } }), { hash: words });
-    expect(await screen.findByRole('heading', { level: 1, name: 'In transit' })).toBeVisible();
+    expect(await pageStatus('In transit')).toBeVisible();
     expect(screen.getByText('Gift')).toBeVisible();
     expect(document.querySelector('.peekp-card--gift')).toBeNull();
     expect(screen.getByText('Tracking number').parentElement).toHaveTextContent('1234567899');
     expect(screen.queryByText(/stay a surprise/)).toBeNull();
     sent.unmount();
     open(view({ link: { gift: true }, events: arrived }));
-    expect(await screen.findByRole('heading', { level: 1, name: 'Delivered' })).toBeVisible();
+    expect(await pageStatus('Delivered')).toBeVisible();
     expect(screen.getByText('Gift')).toBeVisible();
   });
 });
@@ -545,7 +546,7 @@ describe('a link that is not shared anymore', () => {
 
   it('keeps showing its owner the parcel, with a word that sharing is stopped', async () => {
     open(view({ link: { shared: false } }));
-    expect(await screen.findByRole('heading', { level: 1, name: 'In transit' })).toBeVisible();
+    expect(await pageStatus('In transit')).toBeVisible();
     expect(screen.getByText('Sharing is stopped. The link shows nothing to anyone else.')).toBeVisible();
   });
 });

@@ -23,7 +23,7 @@ import { MovedHost } from './lib/movedHost';
 import { ParcelIllustration } from './components/Icon';
 import { followAlertLanguage } from './peek/alerts';
 import { usePendingInvitation } from './lib/friendInvites';
-import { parcelCode } from './peek/parcelCode';
+import { deviceCode } from './peek/lookup/deviceCode';
 import { doorCode } from './peek/lookup/doorCode';
 import { demoLinksCode } from './peek/links';
 import { PageWords } from './PageWords';
@@ -64,10 +64,10 @@ export function ClientApplication({ movedTo, ...props }: ApplicationProps & {
 
 function Application({ invitationRoute = false, parcelLinkId = null, demoRoute = false, landingRoute = false, deliveryEmails = false, initialLocale, initialGuides }: ApplicationProps) {
   // A browser that will open on the account's screens, or on its own parcels, comes alive with their code in hand:
-  // the parcels' screens, the door that reads their numbers, the carrier catalog they are read with and, in a build
+  // the list of the parcels, the door that reads their numbers, the carrier catalog they are read with and, in a build
   // without an API, the demo's links that answer for them.
   accountCode.useEarly();
-  parcelCode.useEarly();
+  deviceCode.useEarly();
   doorCode.useEarly();
   catalogCode.useEarly();
   demoLinksCode.useEarly();

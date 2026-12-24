@@ -13,8 +13,7 @@ export {
   amazonShippingUrl,
   requiresAmazonAccount,
 } from 'universal-parcel-scraper';
-
-export const AMAZON_HISTORY_EXPIRED = 'amazon_shipping_history_expired';
+export { AMAZON_HISTORY_EXPIRED } from './amazonHistory';
 
 /**
  * Why a parcel Amazon tracks itself is not added. The server sends it with the address of the guide that shows where an

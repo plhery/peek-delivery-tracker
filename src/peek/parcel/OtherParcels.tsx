@@ -4,7 +4,7 @@ import { Icon } from '../../components/Icon';
 import { PeekAiPhrase, useParcelPeekAi, usePeekAiDoubt } from '../../components/PeekAi';
 import { localizedExpectedDay, useI18n } from '../../i18n';
 import { carrierBrand } from '../../lib/carrierBrand';
-import { carrierInfo, displayedCarrierId } from '../../lib/carriers';
+import { carrierInfo, displayedCarrierId } from '../../lib/carrierAnswers';
 import { localizedParcelCompletionDate, parcelCollectBy, parcelDeliveryEstimate, parcelRoundOver, parcelStatusLabel } from '../../lib/parcelStatus';
 import { useCollectByShown } from '../../lib/collectByShown';
 import { useReturningShown } from '../../lib/returningShown';
@@ -12,8 +12,8 @@ import { useRoundOverShown } from '../../lib/roundOverShown';
 import { peekAiCardLikely, peekAiCardWords, peekAiDoubts } from '../../lib/peekAi';
 import { usePeekAiLikelyShown } from '../../lib/peekAiLikelyShown';
 import { maskedNumber } from '../links';
-import { shortNumber } from '../lookup/DeviceParcels';
 import { watchDeviceParcels } from '../lookup/deviceList';
+import { shortNumber } from '../lookup/shortNumber';
 import { frozenOnTheWay, useRecents, type RecentParcel } from '../recents';
 import { openParcelLink, parcelLinkPath } from '../route';
 

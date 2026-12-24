@@ -7,7 +7,7 @@ import { SignInScreen } from '../../components/SignInScreen';
 import { useI18n } from '../../i18n';
 import { useSite } from '../../SiteContext';
 import { carrierBrand } from '../../lib/carrierBrand';
-import { carrierInfo, type CarrierInfo } from '../../lib/carriers';
+import { carrierInfo, type CardCarrier } from '../../lib/carrierAnswers';
 import { closeSentCodeSheet } from '../../lib/codeFirst';
 import { useSheetDialog } from '../../lib/modal';
 import { signInsFor } from '../../lib/signInWish';
@@ -18,7 +18,7 @@ import { clearPendingKeep, rememberPendingKeep } from '../pending';
 import type { SignInMethods } from '../session';
 
 /** The parcel among other parcels: three little cards, the front one in its carrier's colours. */
-export function CardStack({ carrier }: { carrier: CarrierInfo }) {
+export function CardStack({ carrier }: { carrier: CardCarrier }) {
   return <span className="peekp-stack" aria-hidden="true">
     <span><CarrierTruck carrier={carrierInfo('gls-de')} /></span>
     <span><CarrierTruck carrier={carrierInfo('swiss-post')} /></span>
@@ -31,7 +31,7 @@ export function CardStack({ carrier }: { carrier: CarrierInfo }) {
  * accounts, it can be closed for a while after a few visits; elsewhere at once, for good (`accountInvitation`). What
  * this visit shows is settled when it first appears.
  */
-export function AccountRow({ carrier, onSignIn }: { carrier: CarrierInfo; onSignIn: () => void }) {
+export function AccountRow({ carrier, onSignIn }: { carrier: CardCarrier; onSignIn: () => void }) {
   const { t } = useI18n();
   const reminds = useSite().accountReminders === true;
   const [visit, setVisit] = useState(() => showAccountInvitation(reminds));
@@ -58,7 +58,7 @@ export function AccountRow({ carrier, onSignIn }: { carrier: CarrierInfo; onSign
  */
 export function KeepSheet({ linkId, carrier, title, summary, email = false, methods, onClose }: {
   linkId: string;
-  carrier: CarrierInfo;
+  carrier: CardCarrier;
   /** The parcel's name, or its number. */
   title: string;
   /** Its status and estimate, on one line. */

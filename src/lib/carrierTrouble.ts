@@ -1,7 +1,7 @@
 import type { CarrierId, ParcelWithEvents } from '../types';
 import { carrierInfo } from './carrierAnswers';
-import type { ParcelTrackingLink } from './carriers';
 import type { Translate } from './messages';
+import type { CarrierPageLink } from './trackingRows';
 
 /** What keeps a parcel's carrier from telling Peek anything: its own site down, or (`refused`) its refusing every check. */
 export interface CarrierTrouble {
@@ -21,7 +21,7 @@ export function carrierTrouble({ carrierOutage, carrierRefusal }: Pick<ParcelWit
  * The carriers' pages a parcel's page lists under its number, without the one its words for `trouble` link already: a
  * carrier that refuses every check has its page there. One whose site is down keeps both.
  */
-export function linksBesideTrouble(links: readonly ParcelTrackingLink[], trouble: CarrierTrouble | undefined): ParcelTrackingLink[] {
+export function linksBesideTrouble<Link extends CarrierPageLink>(links: readonly Link[], trouble: CarrierTrouble | undefined): Link[] {
   return links.filter((link) => !(trouble?.refused && trouble.trackingUrl && link.role === 'active' && link.carrier.id === trouble.carrier));
 }
 

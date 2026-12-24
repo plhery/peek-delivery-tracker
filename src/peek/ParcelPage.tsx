@@ -1,6 +1,5 @@
-import { useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Suspense, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { CarrierQuestion } from '../components/CarrierQuestion';
 import { EstimatesNote } from '../components/EstimatesNote';
 import { AndroidTestRow } from '../components/AndroidTest';
 import { ShopStoppedNotice } from '../components/ShopStoppedNotice';
@@ -22,10 +21,11 @@ import { useCollectByShown } from '../lib/collectByShown';
 import { useRefusalShown, useReturningShown } from '../lib/returningShown';
 import { useRoundOverShown } from '../lib/roundOverShown';
 import { useWrittenAheadShown } from '../lib/writtenAheadShown';
+import { activeTrackingCarrierId, carrierInfo, tracksAutomatically } from '../lib/carrierAnswers';
 import { carrierBrand } from '../lib/carrierBrand';
 import { linksBesideTrouble } from '../lib/carrierTrouble';
-import { activeTrackingCarrierId, addressForm, carrierInfo, carrierRequirements, normalizeTrackingNumber, tracksAutomatically } from '../lib/carriers';
 import { writeCarrierHandoff } from '../lib/carrierHandoff';
+import { catalogCode } from '../lib/catalogCode';
 import { LANDING_PATH } from '../lib/experience';
 import { REFUSED_NUMBER, stoppedWaiting } from '../lib/messages';
 import { useShowPeekAi } from '../lib/peekAi';
@@ -60,8 +60,7 @@ import { Leave, Shell } from './parcel/Frame';
 import { AccountRow, AddToDeliveries, KeepSheet, PassportTeaser } from './parcel/Keep';
 import { OtherParcels } from './parcel/OtherParcels';
 import { cardCheck, cardNotes, parcelCard } from './parcel/parcelCard';
-import { phoneDigitsField, PhoneDigitsRefused, PhoneDigitsSheet } from './parcel/PhoneDigits';
-import { PhoneDigitsSuggested, PostcodeAsked, PostcodeSheet, postcodeRequest } from './parcel/Postcode';
+import { postcodeRequest } from './parcel/postcodeRequest';
 import { RouteMap } from './parcel/RouteMap';
 import { SampleInvitation, SampleNote } from './parcel/Sample';
 import { copyText, shareParcelLink } from './parcel/share';
@@ -78,7 +77,7 @@ import { announceKeepOutcome, onKeepOutcome, usePendingKeep, type KeepOutcome } 
 import { archiveRecent, markRecentDelivered, recentFor, renameParcel } from './recents';
 import { deviceNoteFilesOf, useAllDeviceNoteFiles } from './noteFiles';
 import { GuestNote } from './parcel/GuestNote';
-import { nonTrackingNote, unansweredShape } from './lookup/reading';
+import { catalogParts, goOn } from './parcelCode';
 import { closeParcelLink, forgetParcelLinkOpener, openLanding, parcelLinkOpener, parcelLinkURL } from './route';
 import { SAMPLE_LINK_ID } from './sample';
 import { usePeekSession } from './session';
@@ -126,11 +125,14 @@ function handSuggestion(number: string, carrier: CarrierId): void {
 
 /**
  * The whole page of a parcel, for `ParcelEntry`, which reads the link and draws the card until this code is here. What
- * the card shows is worked out in parcelCard.ts, for both.
+ * the card shows is worked out in parcelCard.ts, for both. It asks about carriers without their catalog
+ * (carrierAnswers.ts, parcelAnswers.ts), and is held back where only that can tell (`catalogParts`), until it stands:
+ * then it stays, and shows what a later answer asks for once that code is here.
  */
-export function ParcelPage({ linkId, entrance, state, view, onHome }: {
+export function ParcelPage({ linkId, entrance, standing = false, state, view, onHome }: {
   linkId: string;
   entrance: 'reveal' | 'direct';
+  standing?: boolean;
   state: ParcelLinkState;
   view: ParcelLinkView;
   onHome: () => void;
@@ -178,13 +180,17 @@ export function ParcelPage({ linkId, entrance, state, view, onHome }: {
   useRefusalShown(parcel.id, outage?.refused === true);
   useWrittenAheadShown(parcel.id, writtenStep ? 'step' : writtenOnly ? 'timeline' : null);
 
-  const { route } = useParcelRoute(parcel, languageTag, card.mapped);
+  const { route, placed, ready: drawn } = useParcelRoute(parcel, languageTag, card.mapped);
+  // The catalog writes the addresses of the carriers' pages, once nothing the reader sees is on its way.
+  const catalog = catalogCode.useCode(!placed || drawn, goOn);
+  const asking = () => standing ? catalogParts.read() : catalogParts.need();
   const [mapOpen, setMapOpen] = useState(false);
   const openMap = () => { if (route) { trackAction('parcel-map-open'); setMapOpen(true); } };
 
   const activeCarrier = carrierInfo(activeTrackingCarrierId(parcel), locale);
   // Forgetting and changing what the link shows are the owner's alone: they need the key this device holds.
   const key = owner ? recentFor(linkId)?.key ?? null : null;
+  catalogParts.useCode(!!key && !!catalog, goOn);
   // The owner may take the number to another carrier: from the ••• menu at any time, and with a button of its own when
   // the page says to, as for a number its carrier refuses, still doesn't know after two days or doesn't show.
   const canChooseCarrier = owner && !sample && !frozen && !present && !!parcel.trackingNumber;
@@ -192,14 +198,15 @@ export function ParcelPage({ linkId, entrance, state, view, onHome }: {
   const question = !carrierKnown && !placeholder && canChooseCarrier && key && !offline && !afterwards ? parcel.carrierQuestion : undefined;
   // Or a number that looks like a shop's order number or a shipping container's, or is shorter than tracking numbers
   // are: its owner, who looked it up, is told where the tracking number is, and may choose the carrier.
-  const shape = !carrierKnown && !placeholder && !present && !parcel.likelyCarrier && !parcel.carrierQuestion && parcel.trackingNumber
-    ? unansweredShape(normalizeTrackingNumber(parcel.trackingNumber)) : null;
+  const reading = !carrierKnown && !placeholder && !present && !parcel.likelyCarrier && !parcel.carrierQuestion && parcel.trackingNumber
+    ? asking() : undefined;
+  const shape = reading?.unansweredShape(reading.normalizeTrackingNumber(parcel.trackingNumber)) ?? null;
   const chooseAnother = canChooseCarrier && (parcel.syncError === REFUSED_NUMBER || stoppedWaiting(parcel.syncError));
   const choosing = (!!shape && canChooseCarrier) || chooseAnother;
   const waitedAWeek = !carrierKnown && unfoundForAWeek(parcel, now);
   const notes = cardNotes(view, card, {
     checking, previousEstimate,
-    unknownNote: () => shape ? nonTrackingNote(shape, t, locale) : question?.kind === 'none' ? t('link.unknown.noFit')
+    unknownNote: () => reading && shape ? reading.nonTrackingNote(shape, t, locale) : question?.kind === 'none' ? t('link.unknown.noFit')
       : waitedAWeek ? t('link.unknown.week') : number ? t('link.unknown.body', { number }) : t('link.unknown.bodyNoNumber'),
   }, wording).map((note) => typeof note === 'string' ? note : <EstimatesNote key="estimates" carrier={note.estimates} askOnly={note.askOnly} />);
 
@@ -391,20 +398,21 @@ export function ParcelPage({ linkId, entrance, state, view, onHome }: {
   // Or its own carrier shows the parcel only with the house number of the delivery address, and got none: the front door
   // asks for it in the same way.
   const houseNumberAsked = !!key && !frozen && parcel.syncError === 'carrier:input_required'
-    && !!parcel.trackingNumber && addressForm(parcel.carrier, parcel.trackingNumber, undefined, {}) !== null;
+    && !!parcel.trackingNumber && !!asking()?.addressForm(parcel.carrier, parcel.trackingNumber, undefined, {});
   // Else a tracking service's ask, or the postcode its own carrier refused or could not check: the owner gives another.
   const requested = key ? postcodeRequest(parcel, asked && {
     carrier: asked.carrier, ask: !link.inputNeeded ? 'suggested' : asked.carrier === parcel.carrier ? 'own' : 'other',
   }) : null;
   // Or its own carrier refused the phone digits it was given (J&T China's): the owner gives others, on this page.
-  const digitsField = key && !frozen && parcel.trackingNumber && ownCarrierRefusedDigits(parcel) ? phoneDigitsField(parcel) : null;
+  const digitsField = key && !frozen && parcel.trackingNumber && ownCarrierRefusedDigits(parcel) ? asking()?.phoneDigitsField(parcel) : null;
   // Or it asks for another detail it takes, or refuses the one given: the front door opens on its field, as an account's
   // page opens the carrier change. A postcode asked for has its own prompt.
   const detailAsked = !!key && !frozen && !houseNumberAsked && !digitsField && !requested && !!parcel.trackingNumber
     && (parcel.syncError === 'carrier:input_required' || parcel.syncError === 'carrier:invalid_input')
-    && displayed.id === parcel.carrier && carrierRequirements(parcel.carrier, parcel.trackingNumber).length > 0;
+    && displayed.id === parcel.carrier && !!asking()?.carrierRequirements(parcel.carrier, parcel.trackingNumber).length;
   const [addingPostcode, setAddingPostcode] = useState(false);
   const [editingDigits, setEditingDigits] = useState(false);
+  const parts = question || requested || digitsSuggested || digitsField ? asking() : null;
 
   // Archive is among the page's actions once the journey is over; before then, and once they are gone, at its foot.
   const archiveInRow = !afterwards && (final || frozen);
@@ -565,11 +573,11 @@ export function ParcelPage({ linkId, entrance, state, view, onHome }: {
         {wrapped && state.words.early && <GiftNote note={state.words.note} from={state.words.from} inside={null} />}
         {wrapped && <GiftSurprise early={!!state.words.early} />}
         {opened && <GiftNote note={state.words.note} from={state.words.from} inside={state.words.name ?? state.name} />}
-        {requested && !question && <PostcodeAsked request={requested} provider={parcel.providerInputNeeded} onAdd={() => setAddingPostcode(true)} />}
-        {digitsField && <PhoneDigitsRefused parcel={parcel} onEdit={() => setEditingDigits(true)} />}
-        {digitsSuggested && <PhoneDigitsSuggested carrier={digitsSuggested} onAdd={() => chooseCarrier(digitsSuggested)} />}
+        {parts && requested && !question && <parts.PostcodeAsked request={requested} provider={parcel.providerInputNeeded} onAdd={() => setAddingPostcode(true)} />}
+        {parts && digitsField && <parts.PhoneDigitsRefused parcel={parcel} onEdit={() => setEditingDigits(true)} />}
+        {parts && digitsSuggested && <parts.PhoneDigitsSuggested carrier={digitsSuggested} onAdd={() => chooseCarrier(digitsSuggested)} />}
         {owner && link.shared === false && <p className="peekp-shared"><Glyph name="info" />{t('share.stopped.owner')}</p>}
-        {question && <CarrierQuestion question={question} parcelId={linkId} trackingNumber={parcel.trackingNumber}
+        {parts && question && <parts.CarrierQuestion question={question} parcelId={linkId} trackingNumber={parcel.trackingNumber}
           inputFor={suggestedInput?.carrier} onAsk={askCarrier} onInput={giveInput} />}
         {/* Opening the page asks the carriers again, and an alert keeps Peek asking. After a week, its words ask to check
             the number instead; no carrier will answer for an order number, or one of a kind Peek does not know. */}
@@ -619,9 +627,12 @@ export function ParcelPage({ linkId, entrance, state, view, onHome }: {
         </section>}
         {!final && !frozen && freshness.kind !== 'live' && <FreshnessLine freshness={freshness} busy={refreshing} onCheck={() => void check()} />}
         <FeedbackQuestion feedback={feedback} />
-        {/* The sample ends on the way to a parcel of one's own; any other page on the device's other parcels. */}
+        {/* The sample ends on the way to a parcel of one's own; any other page on the device's other parcels,
+            which wait alone for a carrier only the catalog knows. */}
         {sample ? !beside && invitation
-          : <OtherParcels linkId={linkId} visitor={visitor} over={afterwards} onTrackAnother={onHome} onSignIn={signInToKeep} />}
+          : <Suspense fallback={null}>
+            <OtherParcels linkId={linkId} visitor={visitor} over={afterwards} onTrackAnother={onHome} onSignIn={signInToKeep} />
+          </Suspense>}
       </div>
       {beside && <div className="peekp-column">
         {map('tile')}
@@ -654,10 +665,10 @@ export function ParcelPage({ linkId, entrance, state, view, onHome }: {
       calendar={calendarWindow} onCalendar={calendarFile}
       onSignIn={session.account === 'visitor' && !sample ? signInFor : undefined} everyParcel={session.account === 'visitor' && !sample}
       onClose={() => setAlerting(false)} />}
-    {addingPostcode && requested && key && <PostcodeSheet linkId={linkId} ownerKey={key} request={requested}
+    {parts && addingPostcode && requested && key && <parts.PostcodeSheet linkId={linkId} ownerKey={key} request={requested}
       provider={parcel.providerInputNeeded} trackingNumber={parcel.trackingNumber} destination={parcel.destinationCountry}
       onAdded={adopt} onClose={() => { setAddingPostcode(false); setSaidCarrier(null); }} />}
-    {editingDigits && digitsField && key && <PhoneDigitsSheet linkId={linkId} ownerKey={key} parcel={parcel} requirement={digitsField}
+    {parts && editingDigits && digitsField && key && <parts.PhoneDigitsSheet linkId={linkId} ownerKey={key} parcel={parcel} requirement={digitsField}
       onChanged={adopt} onClose={() => setEditingDigits(false)} />}
     {forgetting && <ForgetDialog arrived={forgetting === 'arrived' ? { forgetLine } : undefined} onForget={forget} onCancel={() => setForgetting(false)} />}
     {mapOpen && route && <ParcelMapSheet route={route} stage={stage ?? undefined} brand={brand} onClose={() => setMapOpen(false)} />}

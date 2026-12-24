@@ -1,7 +1,8 @@
 import { useI18n } from '../i18n';
 import { trackAction } from '../lib/analytics';
+import { carrierInfo } from '../lib/carrierAnswers';
 import { carrierPages } from '../lib/carrierPages';
-import { carrierInfo, localizedCarrierUrl } from '../lib/carriers';
+import { localizedCarrierUrl } from '../lib/parcelAnswers';
 import type { CarrierId } from '../types';
 import { Filled } from './Filled';
 

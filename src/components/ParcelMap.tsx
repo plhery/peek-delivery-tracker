@@ -18,7 +18,7 @@ import { routeLabel, WorldMap, type PipPlacing, type Rect } from './map/WorldMap
  * `placed` is known at once, so the card can keep room for the map while it loads.
  * A card that draws no map passes `wanted` as false, and never asks for the map data.
  */
-export function useParcelRoute(parcel: ParcelWithEvents, languageTag: string, wanted = true): { placed: boolean; route: Route | null } {
+export function useParcelRoute(parcel: ParcelWithEvents, languageTag: string, wanted = true): { placed: boolean; ready: boolean; route: Route | null } {
   const { t } = useI18n();
   const placed = wanted && hasPlace(parcel.events);
   const ready = useWorld(placed);
@@ -37,7 +37,7 @@ export function useParcelRoute(parcel: ParcelWithEvents, languageTag: string, wa
           ? countryPlace(parcel.destinationCountry, countryName(parcel.destinationCountry, languageTag), label) : undefined;
     return routeFromEvents(parcel.events, destination, (code) => countryName(code, languageTag));
   }, [placed, ready, back, parcel.events, parcel.destinationCountry, parcel.destinationPlace, parcel.usualPlace, near, languageTag]);
-  return { placed, route };
+  return { placed, ready, route };
 }
 
 /** Pip keeps below the top row of the parcel's page, and of Next up alike, so both show the same picture. */

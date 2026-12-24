@@ -26,9 +26,9 @@ function light<Answer>(ask: () => Answer): Answer | '?' {
 }
 
 describe('what a parcel\'s page knows of carriers before the catalog', () => {
-  it('lists every carrier with a page on Peek (npm run guides)', () => {
+  it('lists every carrier with a page on Peek, and no carrier (npm run guides)', () => {
     const paged = new Set(carrierPages.map(({ catalog }) => catalog));
-    expect(LISTED).toEqual(CARRIER_IDS.filter((id) => paged.has(id)).sort());
+    expect(LISTED).toEqual([...CARRIER_IDS.filter((id) => paged.has(id)).sort(), 'unknown']);
     expect(AMAZON_NUMBER.source).toBe(AMAZON_NUMBER_PATTERN);
   });
 
@@ -49,7 +49,7 @@ describe('what a parcel\'s page knows of carriers before the catalog', () => {
 
   it('leaves any other carrier to the catalog', () => {
     const other = CARRIER_IDS.find((id) => !LISTED.includes(id))!;
-    for (const id of [other, 'unknown', 'constructor'] as CarrierId[]) {
+    for (const id of [other, 'constructor'] as CarrierId[]) {
       expect(() => LIGHT_ANSWERS.carrierInfo(id)).toThrow(CatalogNeeded);
       expect(() => LIGHT_ANSWERS.isCarrier(id)).toThrow(CatalogNeeded);
     }

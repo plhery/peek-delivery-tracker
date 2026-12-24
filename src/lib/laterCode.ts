@@ -1,6 +1,7 @@
 import { use, useEffect, useSyncExternalStore } from 'react';
 import { type CodeReloadCause, noteCodeReload } from './codeReloads';
 import { claimReload } from './pageReload';
+import { StillToCome } from './stillToCome';
 
 /** How long to wait before asking again for code that could not be fetched. */
 const RETRY_MS = [1_000, 3_000];
@@ -33,6 +34,10 @@ export interface LaterCode<Code> {
   load(): Promise<void>;
   /** The code, once it is here. */
   read(): Code | undefined;
+  /** The code, for a page that can't be drawn without it: until it is here the page is held back, and it is asked for. */
+  need(): Code;
+  /** Fetches the code, and tries again as `useCode` does; when it keeps failing, reloads the page. */
+  insist(): void;
   /** Settles once a fetch asked for so far is over, whether it brought the code or not; at once when none was asked for. */
   settled(): Promise<void>;
   /**
@@ -64,10 +69,13 @@ export function laterCode<Code>(fetchCode: () => Promise<Code>, expected: () => 
     return () => { listeners.delete(listener); };
   };
   const read = () => code;
+  let came: () => void;
+  const arrival = new Promise<void>((resolve) => { came = resolve; });
 
   function provide(provided: Code): void {
     code = provided;
     failures = 0;
+    came();
     for (const listener of listeners) listener();
   }
 
@@ -79,6 +87,35 @@ export function laterCode<Code>(fetchCode: () => Promise<Code>, expected: () => 
     });
   }
 
+  /** Asks until the code is here, as `useCode` says. Returns what stops asking. */
+  function pursue(giveUp: () => void): () => void {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let stopped = false;
+    const attempt = () => {
+      load().then(stop, () => {
+        if (stopped || code || navigator.onLine === false) return;
+        const wait = RETRY_MS[failures++];
+        if (wait === undefined) giveUp();
+        else timer = setTimeout(attempt, wait);
+      });
+    };
+    function stop() {
+      stopped = true;
+      clearTimeout(timer);
+      window.removeEventListener('online', attempt);
+    }
+    attempt();
+    window.addEventListener('online', attempt);
+    return stop;
+  }
+
+  let insisting = false;
+  function insist(): void {
+    if (code || insisting || typeof window === 'undefined') return;
+    insisting = true;
+    pursue(reloadForScreens);
+  }
+
   // It never fails: a page whose code could not be fetched comes alive without it, and asks again when a screen needs it.
   const early = typeof window !== 'undefined' && expected() ? load().catch(() => undefined) : null;
 
@@ -86,28 +123,16 @@ export function laterCode<Code>(fetchCode: () => Promise<Code>, expected: () => 
     provide,
     load,
     read,
+    insist,
+    need() {
+      if (code) return code;
+      throw new StillToCome('This code is still on its way', arrival, insist);
+    },
     settled: () => (loading ?? Promise.resolve()).then(() => undefined, () => undefined),
     useCode(wanted, giveUp = reloadForScreens) {
       const loaded = useSyncExternalStore(subscribe, read, read);
       useEffect(() => {
-        if (!wanted || loaded) return;
-        let timer: ReturnType<typeof setTimeout> | undefined;
-        let stopped = false;
-        const attempt = () => {
-          load().catch(() => {
-            if (stopped || code || navigator.onLine === false) return;
-            const wait = RETRY_MS[failures++];
-            if (wait === undefined) giveUp();
-            else timer = setTimeout(attempt, wait);
-          });
-        };
-        attempt();
-        window.addEventListener('online', attempt);
-        return () => {
-          stopped = true;
-          clearTimeout(timer);
-          window.removeEventListener('online', attempt);
-        };
+        if (wanted && !loaded) return pursue(giveUp);
       }, [wanted, loaded, giveUp]);
       return loaded;
     },

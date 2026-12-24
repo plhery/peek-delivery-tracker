@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import type { ParcelWithEvents, ShopPause } from '../types';
-import { requiresAmazonAccount } from './amazon';
 import { trackAction } from './analytics';
+import { requiresAmazonAccount } from './parcelAnswers';
 import { isDelivered } from './stages';
 
 /**

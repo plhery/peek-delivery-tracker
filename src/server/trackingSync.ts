@@ -1589,8 +1589,8 @@ function followedDelivery(parcel: JsonObject, now: Date): boolean {
 
 /**
  * A delivery the parcel's own carrier just reported without its time (`delivery_untimed_at`, when the check read it),
- * so its row holds the check's time: GOFO's summary says delivered minutes before its scan does. It is checked hourly
- * until an answer is saved, DELIVERY_TIME_AWAITED_MS at most, then as any other delivery.
+ * so its row holds the check's time: GOFO's summary says delivered up to an hour before its scan does. It is checked
+ * hourly until the scan is saved, DELIVERY_TIME_AWAITED_MS at most, then as any other delivery.
  */
 function awaitsDeliveryTime(parcel: JsonObject, now: Date): boolean {
   const since = isRecord(parcel.carrier_data) ? now.getTime() - Date.parse(String(parcel.carrier_data.delivery_untimed_at ?? '')) : Number.NaN;
@@ -4642,11 +4642,11 @@ export class TrackingSyncService {
         if ((values.current_stage ?? previousStage) === 'delivered' && typeof deliveryFollowed === 'string'
           && Date.parse(deliveryFollowed) > now.getTime()) {
           carrierData.delivery_followed_until = deliveryFollowed;
-          // Read without its time: the next check comes within the hour (`awaitsDeliveryTime`), then daily. An answer
-          // that is the carrier's status alone never has one.
-          if (previousStage !== 'delivered' && result.summary_only !== true && untimedDelivery(rowsOnceSaved())) {
-            carrierData.delivery_untimed_at = now.toISOString();
-          }
+          // Read without its time: the next checks come within the hour (`awaitsDeliveryTime`) until one has it, then
+          // daily. An answer that is the carrier's status alone never has one.
+          const untimedSince = previousStage === 'delivered' ? previousData.delivery_untimed_at
+            : result.summary_only === true ? undefined : now.toISOString();
+          if (typeof untimedSince === 'string' && untimedDelivery(rowsOnceSaved())) carrierData.delivery_untimed_at = untimedSince;
         }
         // A parcel collected from its pickup point keeps the point once the carrier stops naming it.
         const collectedAt = collectedPickupPoint(parcel, carrierData, String(values.current_stage ?? previousStage),

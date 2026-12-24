@@ -909,7 +909,7 @@ checked daily too, until 7 days after the delivery's scan (`delivery_followed_un
 carrier can scan the parcel again after it, as USPS does a mailbox delivery whose forwarding
 order expired, then the parcel's return to its sender, which replaces the delivery (Older or
 regressing result, below). One it reported without
-a time, as GOFO's summary does minutes before its scan, is first checked hourly until an answer is
+a time, as GOFO's summary does up to an hour before its scan, is first checked hourly until the scan is
 saved, for 3 hours at most (`delivery_untimed_at`): the scan's time replaces the check's. A lookup without an account
 gets these hourly checks, not the daily ones. A delivery over 7 days
 old when a check first reads it is not followed, and a link's alerts still end at the delivery.

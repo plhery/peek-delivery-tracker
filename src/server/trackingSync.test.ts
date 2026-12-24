@@ -2815,12 +2815,17 @@ describe('TrackingSyncService', () => {
       expect(isOpenedParcelSyncDue(first, new Date('2026-10-01T11:10:00Z'))).toBe(true);
       // The checks in between failed: daily once 3 hours have passed.
       expect(isOpenedParcelSyncDue(first, new Date('2026-10-01T13:10:00Z'))).toBe(false);
-      const scanned = await check('2026-10-01T11:10:00Z', delivered);
+      // An answer still without the scan keeps the wait, which counts from the first one.
+      const still = await check('2026-10-01T11:10:00Z', untimed);
+      expect(still.carrier_data).toMatchObject({ delivery_untimed_at: '2026-10-01T10:00:00.000Z' });
+      expect(isOpenedParcelSyncDue(still, new Date('2026-10-01T12:10:00Z'))).toBe(true);
+      expect(isOpenedParcelSyncDue(still, new Date('2026-10-01T13:10:00Z'))).toBe(false);
+      const scanned = await check('2026-10-01T12:10:00Z', delivered);
       expect((scanned.stages as string[]).filter((stage) => stage === 'delivered')).toHaveLength(1);
       expect(scanned.carrier_data).toMatchObject({ delivery_followed_until: expect.any(String) });
       expect(scanned.carrier_data).not.toHaveProperty('delivery_untimed_at');
-      expect(isOpenedParcelSyncDue(scanned, new Date('2026-10-01T12:20:00Z'))).toBe(false);
-      expect(isOpenedParcelSyncDue(scanned, new Date('2026-10-02T11:20:00Z'))).toBe(true);
+      expect(isOpenedParcelSyncDue(scanned, new Date('2026-10-01T13:20:00Z'))).toBe(false);
+      expect(isOpenedParcelSyncDue(scanned, new Date('2026-10-02T12:20:00Z'))).toBe(true);
       // A carrier that gives its status alone has no scan to wait for.
       const alone = parcel();
       await alone('2026-10-01T08:00:00Z', onItsRound);

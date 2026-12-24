@@ -3,7 +3,7 @@ title: Rastreamento Poste Italiane: códigos, status e retirada
 description: Rastreie encomendas da Poste Italiane: onde achar o código, status em italiano, entregas não realizadas, Punto Poste, reclamações e contato.
 slug: rastreamento-poste-italiane
 published: 2026-11-24
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 A Poste Italiane é o serviço postal italiano, com sede em Roma, responsável por entregar encomendas de lojas da Itália e do exterior. Você pode rastrear um pacote em "Cerca Spedizioni" no site poste.it, pelo aplicativo da Poste Italiane ou colando o código na caixa acima. O código fica no comprovante do remetente; em compras online, a própria loja envia o número para você.
@@ -90,7 +90,7 @@ O Peek lê a Poste Italiane diretamente (e recorre a um navegador quando necess�
 
 Quando a Poste informa um endereço do destinatário, a cidade dele encerra a rota no mapa para o dono da encomenda (oculta em links compartilhados); "Destinatário" só aparece quando você está conectado a uma conta Peek, nunca em links compartilhados nem sem conta. O Peek não exibe remetente nem peso. Tanto um código desconhecido quanto um antigo demais para rastrear aparecem como não encontrados. Quando os eventos da Poste mostram um número postal válido de 13 caracteres terminado em `IT` (como `RR…IT`, `CW…IT` ou `ZC…IT`) seguindo para o exterior, o Peek também o consulta na transportadora que faz a entrega no destino, como Royal Mail, USPS ou DHL, passando para essa transportadora assim que ela tiver movimentações mais recentes.
 
-Enquanto o rastreamento próprio da Poste Italiane responde, o Peek verifica de hora em hora, e até a cada 30 minutos enquanto você estiver com a encomenda aberta no Peek ou no dia da entrega com notificações ligadas; essas verificações sobem para a cada 10 minutos a partir das 6h no horário da Itália no dia em que sai para entrega. Depois de uma consulta que falhou, ele espera uma hora (atualizar manualmente espera o mesmo tempo). Só por serviços de rastreamento, o Peek verifica de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos no dia em que sai para entrega enquanto você a mantém aberta ou com notificações ligadas. Quando uma transportadora no exterior assume, passa a valer o ritmo dela.
+Enquanto o rastreamento próprio da Poste Italiane responde, o Peek verifica de hora em hora, e até a cada 30 minutos enquanto você estiver com a encomenda aberta no Peek ou no dia da entrega com notificações ligadas; essas verificações sobem para a cada 10 minutos a partir das 6h no horário da Itália no dia em que sai para entrega. Depois de uma consulta que falhou, ele espera uma hora. Só por serviços de rastreamento, o Peek verifica de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos no dia em que sai para entrega enquanto você a mantém aberta ou com notificações ligadas. Quando uma transportadora no exterior assume, passa a valer o ritmo dela.
 
 Após dois dias sem novidades (12 horas enquanto a encomenda ainda mostra "Etiqueta criada" ou "Recebida pela transportadora"), o Peek verifica de hora em hora, e a cada 6 horas após sete dias sem novidades em "Etiqueta criada". Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega.
 

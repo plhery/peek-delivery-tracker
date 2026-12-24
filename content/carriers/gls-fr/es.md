@@ -3,7 +3,7 @@ title: Seguimiento GLS France: estados, Relais GLS y contacto
 description: Sigue un paquete de GLS France: qué número usar, significado de los estados, entregas fallidas, Relais GLS, taquillas y contacto.
 slug: seguimiento-gls-france
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-25
 ---
 
 GLS France, parte del grupo GLS, trabaja únicamente con empresas, por lo que tu paquete procede de una tienda o compañía. Puedes seguirlo en la [página de seguimiento de GLS France](https://gls-group.com/FR/en/parcel-tracking/) solo con el número de paquete, sin código postal, o pegando el número en la casilla de arriba. Lo encontrarás en el correo de confirmación del vendedor o en el correo electrónico o SMS con el que GLS anuncia la entrega.
@@ -80,7 +80,7 @@ Pega el número en [Peek](/): Peek sigue más de 5500 transportistas. Tanto los 
 
 Peek muestra el estado, el historial, el día de entrega previsto (hasta que sale a reparto, llega a un punto de recogida o surge una incidencia), el nombre del remitente, la hora de entrega y, mientras espera, el nombre y la dirección del Relais GLS, la taquilla o la delegación. Los escaneos de GLS solo traen códigos internos como `FR0012` y no ciudades, así que no aparece nada en el mapa. Como GLS France solo envía códigos de estado, los textos de cada paso son los propios de Peek. Tus datos de contacto y las instrucciones de entrega se descartan, y no hay peso.
 
-Peek consulta a GLS France aproximadamente una vez por hora, incluido el día de entrega (cada 4 horas tras un intento fallido), y actualizar manualmente no adelanta la consulta; tras siete días sin novedades en «Etiqueta creada», comprueba cada 6 horas. Cuando las notificaciones del paquete están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto. Puedes elegir notificaciones para «Cada escaneo», «Pasos importantes» o «Solo la entrega». Si un envío queda detenido, Peek enlaza la ayuda de GLS France como «Pide ayuda a GLS France». Los paquetes antiguos desaparecen del seguimiento de GLS y Peek no continúa el seguimiento en otro transportista.
+Peek consulta a GLS France aproximadamente una vez por hora, incluido el día de entrega (cada 4 horas tras un intento fallido); tras siete días sin novedades en «Etiqueta creada», comprueba cada 6 horas. Cuando las notificaciones del paquete están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto. Puedes elegir notificaciones para «Cada escaneo», «Pasos importantes» o «Solo la entrega». Si un envío queda detenido, Peek enlaza la ayuda de GLS France como «Pide ayuda a GLS France». Los paquetes antiguos desaparecen del seguimiento de GLS y Peek no continúa el seguimiento en otro transportista.
 
 ## Preguntas sobre el seguimiento de GLS en Francia
 

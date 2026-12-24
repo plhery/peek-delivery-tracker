@@ -3,7 +3,7 @@ title: Poste Italiane pakket volgen: nummers, statussen en afhaal
 description: Volg een Poste Italiane pakket: verzendcodes, Italiaanse statussen vertaald, gemiste bezorging, Punto Poste, inklaring en telefoonnummer.
 slug: poste-italiane-pakket-volgen
 published: 2026-11-27
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Poste Italiane is de Italiaanse nationale post, gevestigd in Rome, die binnenlandse pakketten van Italiaanse webwinkels bezorgt en internationale zendingen afhandelt die in Italië aankomen. Plak je verzendcode ("codice spedizione") in het zoekvak hierboven, vul hem in bij "Cerca Spedizioni" op poste.it of bekijk hem in de Poste Italiane-app: de code staat op het afgiftebewijs van de afzender of in de verzendbevestiging van de winkel.
@@ -90,7 +90,7 @@ Peek leest Poste Italiane rechtstreeks uit (en valt zo nodig terug op een browse
 
 Wanneer Poste een adres van de ontvanger opgeeft, eindigt die plaats de route op de kaart voor de eigenaar van het pakket (verborgen op gedeelde links); "Recipient" verschijnt alleen wanneer je bent ingelogd op een Peek-account, nooit op gedeelde links of zonder account. Peek laat afzender en gewicht weg. Een onbekende code en een te oude code verschijnen beide als niet gevonden. Wanneer de scans van Poste een geldig internationaal postnummer van 13 tekens op `IT` (zoals `RR…IT`, `CW…IT` of `ZC…IT`) richting het buitenland tonen, vraagt Peek het nummer ook op bij de bezorgende buitenlandse vervoerder, zoals Royal Mail, USPS of DHL, en schakelt over zodra die nieuwere scans heeft.
 
-Zolang de eigen tracker van Poste Italiane antwoordt, controleert Peek elk uur, en tot elke 30 minuten zolang je het pakket open hebt in Peek of op de bezorgdag met meldingen aan; die controles gaan naar elke 10 minuten vanaf 6:00 uur Italiaanse tijd op de dag van bezorging. Na een mislukte controle wacht Peek een uur (handmatig verversen wacht even lang). Alleen via volgdiensten controleert Peek elk uur, elke 3 uur na een rustige dag, en tot elke 15 minuten op de dag van bezorging zolang je het open hebt of meldingen aan hebt staan. Zodra een buitenlandse vervoerder het overneemt, geldt diens tempo.
+Zolang de eigen tracker van Poste Italiane antwoordt, controleert Peek elk uur, en tot elke 30 minuten zolang je het pakket open hebt in Peek of op de bezorgdag met meldingen aan; die controles gaan naar elke 10 minuten vanaf 6:00 uur Italiaanse tijd op de dag van bezorging. Na een mislukte controle wacht Peek een uur. Alleen via volgdiensten controleert Peek elk uur, elke 3 uur na een rustige dag, en tot elke 15 minuten op de dag van bezorging zolang je het open hebt of meldingen aan hebt staan. Zodra een buitenlandse vervoerder het overneemt, geldt diens tempo.
 
 Na twee dagen zonder nieuws (12 uur zolang het pakket nog "Label created" of "Received by carrier" toont) controleert Peek elk uur, en elke 6 uur na zeven dagen zonder nieuws op "Label created". Staan de meldingen voor het pakket uit en heeft niemand het afgelopen uur Peek of de link ervan geopend, dan controleert Peek het elke 6 uur, ook tijdens de bezorging.
 

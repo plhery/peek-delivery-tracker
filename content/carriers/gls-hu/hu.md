@@ -3,7 +3,7 @@ title: GLS Hungary csomagkövetés: számok, automaták, segítség
 description: GLS Magyarország csomagkövetés: 10–11 jegyű csomagszámok, FlexDeliveryService, 5 munkanapos CsomagPont-őrzés, 40 kg határ és +36 29 886-700 ügyfélszolgálat.
 slug: gls-magyarorszag-csomagkovetes
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 A GLS Hungary (*GLS General Logistics Systems Hungary Csomag-Logisztikai Kft.*, székhely: Alsónémedi) az európai GLS csomaglogisztikai hálózat magyarországi vállalata. Belföldön jellemzően másnapi (24 órán belüli) kiszállítást kínál, közel 1000 GLS CsomagPonttal, GLS Csomagautomatákkal és nemzetközi európai fuvarozással webáruházak, vállalatok és eseti feladók (*eCsomag*, CsomagPont) számára. A részletes csomagkövetést és átirányítási lehetőségeket a [GLS Hungary csomagkövetés oldalán](https://gls-group.com/HU/hu/csomagkovetes/) érheted el, vagy beillesztheted a csomagszámot a fenti mezőbe.
@@ -68,7 +68,7 @@ A [Peek](/) a beillesztett `gls-group.com/HU/...` és `gls-group.eu/HU/...` link
 
 A Peek a GLS Hungary áttekintő adatait kéri le, ugyanazt, amit a csomagkövető oldal irányítószám nélkül mutat, és ennek állapotát jeleníti meg („Label created”, „Received by carrier”, „In transit”, „Returned to sender”, „Delivered”) a GLS szövegével. Az áttekintésben nincsenek szkennelések, helyszínek, várható kézbesítési nap, sem CsomagPont- vagy Automata-adatok: ezeket a GLS csak a kézbesítési irányítószámmal mutatja, ezért a részletekhez vagy a FlexDeliveryService átirányításhoz nyisd meg a [gls-group.com/HU/hu/csomagkovetes/](https://gls-group.com/HU/hu/csomagkovetes/) oldalt az irányítószámmal.
 
-A Peek egy GLS Hungary-csomagot legfeljebb óránként egyszer ellenőriz, a kézi frissítést is beleértve, sikertelen ellenőrzés után pedig 4 órát vár (csak követési szolgáltatásokon keresztül óránként, egy csendes nap után pedig 3 óránként). Hét nap „Label created” állapot után 6 óránként ellenőriz. Ha a csomag értesítései ki vannak kapcsolva, és az elmúlt órában senki sem nyitotta meg a Peeket vagy a csomag linkjét, a Peek 6 óránként ellenőrzi, akkor is, ha a csomag már kézbesítés alatt van.
+A Peek egy GLS Hungary-csomagot legfeljebb óránként egyszer ellenőriz, sikertelen ellenőrzés után pedig 4 órát vár (csak követési szolgáltatásokon keresztül óránként, egy csendes nap után pedig 3 óránként). Hét nap „Label created” állapot után 6 óránként ellenőriz. Ha a csomag értesítései ki vannak kapcsolva, és az elmúlt órában senki sem nyitotta meg a Peeket vagy a csomag linkjét, a Peek 6 óránként ellenőrzi, akkor is, ha a csomag már kézbesítés alatt van.
 
 Ha a GLS Hungary állapota négy napja nem változott, és a csomag még „Label created”, „Received by carrier” vagy „In transit” állapotban van, a Peek azzal a nappal jelzi, amikor utoljára változást látott, például: „No tracking update since Mon 12 Oct”. A „Label created” állapot után a csomag oldalán emellett megjelenik a „Parcels often go quiet on long flights, at customs or over a weekend.” megjegyzés és egy „Get help from GLS Hungary” hivatkozás a GLS Hungary kapcsolati oldalára. Három hét új hír nélkül ez a megjegyzés így szól: „Nothing new for over three weeks. If it still hasn’t arrived, ask the seller.”
 

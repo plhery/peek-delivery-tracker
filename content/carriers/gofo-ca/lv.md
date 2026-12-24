@@ -3,7 +3,7 @@ title: GOFO Canada sekošana: GFCA numuri, statusi un kavēšanās
 description: Sekojiet GOFO pakai Kanādā: kā izskatās GFCA numurs, ko nozīmē GOFO skenēšanas Peek un ko darīt kavēšanās, neveiksmīgas piegādes vai pazušanas gadījumā.
 slug: gofo-canada-sutijuma-sekosana
 published: 2026-12-04
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 GOFO Canada ir paku pārvadātāja GOFO Kanādas tīkls — uzņēmumam ir tīkli vairākās valstīs, un tas izmanto to pašu izsekošanas sistēmu kā GOFO Amerikas Savienotajās Valstīs. GOFO norāda, ka tā Kanādas tīkls darbojas Toronto un Vankūverā un pārklājums turpina paplašināties. Tā numuri sākas ar `GFCA`: izsekojiet vienu GOFO Kanādas izsekošanas lapā vietnē gofo.com vai ielīmējiet to lodziņā augstāk. Vēl nav numura? Skatiet [kā atrast izsekošanas numuru](guide:find-tracking-number).
@@ -66,7 +66,7 @@ Piegādes problēmas vai izsekošanas jautājuma gadījumā GOFO norāda šos ka
 
 Peek nolasa pašas GOFO Canada izsekošanu: statusu, katru skenēšanu ar tās laiku un pilsētu un provinci, ko GOFO norāda tai, šīs vietas kartē, piegādes laiku un galamērķa valsti. Skenēšanas parādās tā, kā tās raksta GOFO, bez atbalsta rindas. Peek rāda GOFO paredzamo piegādes datumu, līdz paka ir nodota piegādei, piegādāta, atgriezta vai saņemšanas punktā, un izlaiž piegādes fotoattēlus, koordinātas un svaru.
 
-Kamēr paka jums ir atvērta Peek vai tās piegādes dienā ar ieslēgtiem paziņojumiem, Peek pārbauda līdz ik pēc 30 minūtēm, arī tad, kad paka ir nodota piegādei (tikai caur izsekošanas servisiem — reizi stundā un pēc klusas dienas ik pēc 3 stundām, līdz paka tiek nodota piegādei). Citādi tas pārbauda reizi stundā. Pēc neveiksmīgas pārbaudes tas gaida stundu, un manuāla atsvaidzināšana gaida tikpat ilgi. Pēc 12 stundām ar tikai „Label created“ vai „Received by carrier“, vai pēc divām dienām bez jaunumiem, tas pārbauda reizi stundā, bet pēc septiņām dienām pie „Label created“ — ik pēc 6 stundām. Kad pakas paziņojumi ir izslēgti un pēdējās stundas laikā neviens nav atvēris Peek vai pakas saiti, Peek to pārbauda ik pēc 6 stundām, arī tad, kad paka jau ir nodota piegādei.
+Kamēr paka jums ir atvērta Peek vai tās piegādes dienā ar ieslēgtiem paziņojumiem, Peek pārbauda līdz ik pēc 30 minūtēm, arī tad, kad paka ir nodota piegādei (tikai caur izsekošanas servisiem — reizi stundā un pēc klusas dienas ik pēc 3 stundām, līdz paka tiek nodota piegādei). Citādi tas pārbauda reizi stundā. Pēc neveiksmīgas pārbaudes tas gaida stundu. Pēc 12 stundām ar tikai „Label created“ vai „Received by carrier“, vai pēc divām dienām bez jaunumiem, tas pārbauda reizi stundā, bet pēc septiņām dienām pie „Label created“ — ik pēc 6 stundām. Kad pakas paziņojumi ir izslēgti un pēdējās stundas laikā neviens nav atvēris Peek vai pakas saiti, Peek to pārbauda ik pēc 6 stundām, arī tad, kad paka jau ir nodota piegādei.
 
 Kad jaunākā skenēšana ir četras dienas veca un paka joprojām ir posmā „Label created“, „Received by carrier“ vai „In transit“, Peek atzīmē to ar šīs skenēšanas dienu, piemēram, „No tracking update since Mon 12 Oct“. Pakas lapā tad rakstīts „Parcels often go quiet on long flights, at customs or over a weekend.“ ar saiti „Get help from GOFO Canada“ uz GOFO Kanādas klientu atbalsta lapu. Pēc trim nedēļām bez jaunas skenēšanas tajā rakstīts „Nothing new for over three weeks. If it still hasn’t arrived, ask the seller.“ Paka, kas rāda tikai `Shipping Label Created`, nesaņem nevienu no šīm piezīmēm: Peek raksta „The sender hasn’t handed it to GOFO Canada yet.“
 

@@ -3,7 +3,7 @@ title: Rastreamento GOFO Canada: códigos GFCA, status e atrasos
 description: Rastreie um pacote da GOFO no Canadá: formato do código GFCA, significado dos status no Peek, o que fazer com atraso, entrega não realizada ou extravio.
 slug: rastreamento-gofo-canada
 published: 2026-11-24
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 A GOFO Canada é a rede canadense da GOFO, transportadora de encomendas presente em vários países, e opera o mesmo sistema de rastreamento da GOFO nos Estados Unidos. A GOFO informa que sua rede no Canadá já funciona em Toronto e Vancouver, com ampliação de cobertura em andamento. Seus códigos começam com `GFCA`: rastreie na página canadense da GOFO em gofo.com ou cole o código na caixa acima. Ainda sem número? Veja [como encontrar um código de rastreamento](guide:find-tracking-number).
@@ -66,7 +66,7 @@ O [Peek](/) identifica um código da GOFO Canada pelo formato: `GFCA` e 14 dígi
 
 O Peek lê o rastreamento próprio da GOFO Canada: o status, cada movimentação com horário, cidade e província informados pela GOFO, esses locais no mapa, o horário da entrega e o país de destino. Os eventos aparecem como a GOFO escreve, sem a linha de suporte. O Peek mostra a data prevista da GOFO até o pacote sair para entrega, ser entregue, voltar ou aguardar retirada, e omite fotos de entrega, coordenadas e peso.
 
-Enquanto o pacote estiver aberto no Peek, ou no dia da entrega com alertas ligados, o Peek verifica até a cada 30 minutos, inclusive quando sai para entrega (só por serviços de rastreamento, de hora em hora, e a cada 3 horas após um dia sem novidades, até sair para entrega). Nos demais casos, verifica de hora em hora. Ele aguarda 1 hora após uma consulta falha, e a atualização manual espera o mesmo. Após 12 horas apenas em "Etiqueta criada" ou "Recebida pela transportadora", ou dois dias sem novidade, verifica de hora em hora, e a cada 6 horas depois de sete dias em "Etiqueta criada". Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega.
+Enquanto o pacote estiver aberto no Peek, ou no dia da entrega com alertas ligados, o Peek verifica até a cada 30 minutos, inclusive quando sai para entrega (só por serviços de rastreamento, de hora em hora, e a cada 3 horas após um dia sem novidades, até sair para entrega). Nos demais casos, verifica de hora em hora. Ele aguarda 1 hora após uma consulta falha. Após 12 horas apenas em "Etiqueta criada" ou "Recebida pela transportadora", ou dois dias sem novidade, verifica de hora em hora, e a cada 6 horas depois de sete dias em "Etiqueta criada". Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega.
 
 Quando o registro mais recente completa quatro dias e o pacote segue em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito", o Peek sinaliza com a data desse registro, como "Sem atualizações desde seg 12 out". A página passa a exibir "É comum uma encomenda ficar sem atualizações em voos longos, na alfândega ou no fim de semana." junto com o link "Pedir ajuda a GOFO Canada" para a página canadense de suporte. Após três semanas sem novidade, mostra "Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, fale com o vendedor." Um pacote que só mostra `Shipping Label Created` não recebe nenhuma das duas notas: o Peek mostra "O remetente ainda não entregou a encomenda a GOFO Canada."
 

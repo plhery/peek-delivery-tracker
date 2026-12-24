@@ -3,7 +3,7 @@ title: GLS France tracking: statuses, Relais GLS and contact
 description: Track a GLS parcel in France: which number to use, what GLS's statuses mean, missed deliveries, Relais GLS and lockers, and how to reach GLS France.
 slug: gls-france-tracking
 published: 2026-10-11
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 GLS France, part of the GLS Group, works only with businesses, so your parcel comes from a shop or company. Track it on [GLS France's tracking page](https://gls-group.com/FR/en/parcel-tracking/) with the parcel number, no postcode needed, or paste the number in the box above. The number is in the seller's confirmation email or in GLS's email or SMS announcing the delivery.
@@ -80,7 +80,7 @@ As read on gls-group.com on 17 December 2026, GLS France lists:
 
 Peek shows the status, the history, the expected day (until the parcel is out for delivery, waiting at a pickup point or held up by a problem), the sender's name, the delivery time and, while the parcel waits, the shop, locker or depot's name and address. GLS's scans carry facility codes such as `FR0012` rather than towns, so nothing appears on the map, and "Recipient" shows only when signed in to a Peek account (never without an account or on shared links). GLS France sends only status codes, so the wordings are Peek's own. Your contact details and delivery instructions are dropped, and Peek shows no weight.
 
-Peek checks GLS France at most once an hour (delivery day included, whether through GLS's own tracker or tracking services alone), waiting 4 hours after a failed check (refreshing by hand waits the same). After seven days without news at "Label created", or when the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+Peek checks GLS France at most once an hour (delivery day included, whether through GLS's own tracker or tracking services alone), waiting 4 hours after a failed check. After seven days without news at "Label created", or when the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 
 After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to GLS France yet." After four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it, and past "Label created" it also shows the note "Parcels often go quiet on long flights, at customs or over a weekend." with "Get help from GLS France" (to GLS France's French help page). It can notify you of "Every scan", "Important steps" or "Delivery only". Old parcels drop out of GLS's tracking, and Peek doesn't follow a parcel to another carrier or contact GLS for you.
 

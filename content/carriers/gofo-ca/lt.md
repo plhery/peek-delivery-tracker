@@ -3,7 +3,7 @@ title: GOFO Canada sekimas: GFCA numeriai, būsenos ir vėlavimai
 description: Sekite GOFO siuntą Kanadoje: kaip atrodo GFCA numeris, ką reiškia GOFO nuskaitymai Peek ir ką daryti vėluojant, nepavykus pristatyti ar dingus siuntai.
 slug: gofo-canada-siuntos-sekimas
 published: 2026-12-04
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 GOFO Canada yra kelių šalių tinklus turinčio siuntų vežėjo GOFO tinklas Kanadoje, naudojantis tą pačią sekimo sistemą kaip ir GOFO Jungtinėse Valstijose. GOFO teigia, kad jos Kanados tinklas veikia Toronte ir Vankuveryje, o aprėptis plečiama. Jos numeriai prasideda `GFCA`: sekite numerį Kanados GOFO sekimo puslapyje adresu gofo.com arba įklijuokite jį aukščiau esančiame laukelyje. Dar neturite numerio? Žr. [kaip rasti sekimo numerį](guide:find-tracking-number).
@@ -66,7 +66,7 @@ Dėl pristatymo problemos ar sekimo klausimo GOFO savo [Kanados klientų aptarna
 
 Peek skaito pačios GOFO Canada sekimą: būseną, kiekvieną nuskaitymą su jo laiku ir miestu bei provincija, kuriuos GOFO nurodo, tas vietas žemėlapyje, pristatymo laiką ir paskirties šalį. Nuskaitymai rodomi taip, kaip juos rašo GOFO, be pagalbos eilutės. Peek rodo GOFO numatomą pristatymo datą, kol siunta neišvežta pristatyti, nepristatyta, negrąžinta ar nėra atsiėmimo punkte, ir neįtraukia pristatymo nuotraukų, koordinačių bei svorio.
 
-Kol siuntą laikote atidarytą Peek arba jos pristatymo dieną su įjungtais pranešimais, Peek tikrina iki kas 30 minučių, taip pat ir tada, kai siunta išvežta pristatyti (tik per sekimo tarnybas – kas valandą, o po ramios dienos kas 3 valandas, kol siunta išvežama pristatyti). Kitu metu jis tikrina kas valandą. Po nepavykusio patikrinimo jis palaukia valandą, o rankinis atnaujinimas laukia tiek pat. Po 12 valandų turint tik „Label created“ arba „Received by carrier“, arba po dviejų dienų be naujienų, jis tikrina kas valandą, o po septynių dienų ties „Label created“ – kas 6 valandas. Kai siuntos pranešimai išjungti ir per pastarąją valandą niekas neatidarė Peek ar siuntos nuorodos, Peek ją tikrina kas 6 valandas, net kai siunta išvežta pristatyti.
+Kol siuntą laikote atidarytą Peek arba jos pristatymo dieną su įjungtais pranešimais, Peek tikrina iki kas 30 minučių, taip pat ir tada, kai siunta išvežta pristatyti (tik per sekimo tarnybas – kas valandą, o po ramios dienos kas 3 valandas, kol siunta išvežama pristatyti). Kitu metu jis tikrina kas valandą. Po nepavykusio patikrinimo jis palaukia valandą. Po 12 valandų turint tik „Label created“ arba „Received by carrier“, arba po dviejų dienų be naujienų, jis tikrina kas valandą, o po septynių dienų ties „Label created“ – kas 6 valandas. Kai siuntos pranešimai išjungti ir per pastarąją valandą niekas neatidarė Peek ar siuntos nuorodos, Peek ją tikrina kas 6 valandas, net kai siunta išvežta pristatyti.
 
 Kai naujausias nuskaitymas yra keturių dienų senumo ir siunta vis dar yra etape „Label created“, „Received by carrier“ arba „In transit“, Peek pažymi ją to nuskaitymo diena, pavyzdžiui, „No tracking update since Mon 12 Oct“. Tada siuntos puslapyje rodoma „Parcels often go quiet on long flights, at customs or over a weekend.“ su nuoroda „Get help from GOFO Canada“ į GOFO Kanados klientų aptarnavimo puslapį. Po trijų savaičių be naujo nuskaitymo rodoma „Nothing new for over three weeks. If it still hasn’t arrived, ask the seller.“ Siunta, rodanti tik `Shipping Label Created`, negauna nė vienos iš šių pastabų: Peek rašo „The sender hasn’t handed it to GOFO Canada yet.“
 

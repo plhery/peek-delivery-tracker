@@ -3,7 +3,7 @@ title: GLS Poland tracking: statuses, GLS Points, lockers and help
 description: Track a GLS Poland parcel: 11- or 12-digit numbers and Track-ID, optional postcode, statuses, GLS Points and ORLEN lockers, FlexDeliveryService and contact.
 slug: gls-poland-tracking
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-25
 ---
 
 GLS Poland (*General Logistics Systems Poland Sp. z o.o.*, headquartered in Głuchowo near Poznań, with its central sorting hub in Stryków near Łódź) operates about 50 branches and over 26,000 out-of-home collection locations across Poland — including more than 18,000 GLS Points (among them all 11,000 Żabka convenience stores) and around 8,000 shared [ORLEN Paczka](carrier:orlen-paczka) 24/7 parcel lockers. Track your shipment on [GLS Poland's tracking page](https://gls-group.com/PL/en/parcel-tracking/) using the parcel number or Track-ID, or paste the number into the box above.
@@ -80,7 +80,7 @@ The "Delivery postcode" field is marked "Optional", but GLS shows its scans only
 
 With the postcode, you see the status, each scan's place on a map, the expected day, the weight, the delivery time and, at a GLS Point, its name and address. Your name, address, contact details, the signature and the sender's reference are dropped. Peek reads GLS's English service rather than the Polish page: there, `W doręczeniu` reads `In delivery` and `Paczka została doręczona` reads `The parcel has been delivered.` A GLS Point or locker arrival shows as "Ready for pickup". Times are read as Polish time.
 
-Peek checks GLS about once an hour, delivery day included, and refreshing by hand doesn't check sooner (4 hours after a failed check); every 6 hours after seven days without news at "Label created". Through tracking services alone, it checks hourly, and every 3 hours after a quiet day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+Peek checks GLS about once an hour, delivery day included (4 hours after a failed check); every 6 hours after seven days without news at "Label created". Through tracking services alone, it checks hourly, and every 3 hours after a quiet day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 
 When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from GLS Poland" link to GLS Poland's contact page. After three weeks with no new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 

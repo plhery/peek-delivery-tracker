@@ -3,7 +3,7 @@ title: GLS Poland Sendungsverfolgung: Status, Points & Locker
 description: GLS-Poland-Paket verfolgen: 11-/12-stellige Nummern & Track-ID, optionale PLZ, Status, GLS Points & ORLEN-Automaten, FlexDeliveryService & Hilfe.
 slug: gls-poland-sendungsverfolgung
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-25
 ---
 
 GLS Poland (*General Logistics Systems Poland Sp. z o.o.*, mit Sitz in Głuchowo bei Posen und zentralem Sortierhub in Stryków bei Łódź) betreibt rund 50 Niederlassungen und über 26.000 Abholstandorte in ganz Polen – darunter mehr als 18.000 GLS Points (einschließlich aller 11.000 Żabka-Filialen) sowie etwa 8.000 gemeinsam genutzte [ORLEN-Paczka](carrier:orlen-paczka)-Paketautomaten rund um die Uhr. Verfolge deine Sendung auf der [Tracking-Seite von GLS Poland](https://gls-group.com/PL/en/parcel-tracking/) mit Paketnummer oder Track-ID oder füge die Nummer oben ein.
@@ -80,7 +80,7 @@ Das Feld „Postleitzahl der Lieferadresse“ ist als „Optional“ gekennzeich
 
 Mit Postleitzahl siehst du Status, den Ort jedes Scans auf einer Karte, den voraussichtlichen Zustelltag, Gewicht, Zustellzeit sowie bei einem GLS Point dessen Namen und Adresse. Dein Name, deine Adresse, Kontaktdaten, die Unterschrift und die Absenderreferenz werden verworfen. Peek liest den englischen Dienst von GLS statt der polnischen Seite: Dort steht `In delivery` statt `W doręczeniu` und `The parcel has been delivered.` statt `Paczka została doręczona`. Eine Ankunft im GLS Point oder Automaten erscheint als „Abholbereit“. Zeiten werden als polnische Zeit gelesen.
 
-Peek fragt GLS etwa einmal pro Stunde ab, Zustelltag eingeschlossen, und manuelles Aktualisieren fragt nicht früher ab (4 Stunden nach einer fehlgeschlagenen Abfrage); nach sieben Tagen ohne Neuigkeiten auf „Etikett erstellt“ alle 6 Stunden. Über Tracking-Dienste allein prüft es stündlich und nach einem stillen Tag alle 3 Stunden. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist.
+Peek fragt GLS etwa einmal pro Stunde ab, Zustelltag eingeschlossen (4 Stunden nach einer fehlgeschlagenen Abfrage); nach sieben Tagen ohne Neuigkeiten auf „Etikett erstellt“ alle 6 Stunden. Über Tracking-Dienste allein prüft es stündlich und nach einem stillen Tag alle 3 Stunden. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist.
 
 Ist der neueste Scan vier Tage alt und das Paket steht noch auf „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“, markiert Peek es mit dem Datum dieses Scans, etwa „Keine Aktualisierung seit Mo 12. Okt“. Über „Etikett erstellt“ hinaus steht auf der Paketseite auch „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket.“, mit dem Link „Hol dir Hilfe bei GLS Poland“ zur Kontaktseite von GLS Poland. Nach drei Wochen ohne neuen Scan heißt es: „Seit über drei Wochen nichts Neues. Ist das Paket noch nicht angekommen, frag beim Verkäufer nach.“
 

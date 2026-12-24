@@ -3,7 +3,7 @@ title: PostNL sledenje: številke, statusi in dostava v tujini
 description: PostNL sledenje zunaj Nizozemske: kaj pomenijo številke NL in 3S, kaj sporočajo statusi na postnl.post, kdo dostavlja pri vas in koga vprašati.
 slug: postnl-sledenje-posiljki
 published: 2026-12-03
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 PostNL je nizozemska pošta. Pošilja pakete in pisma nizozemskih trgovin v tujino, prek svoje mednarodne enote Spring GDS pa prevaža pakete za spletne prodajalce po vsem svetu. Oboje lahko spremljate na mednarodni strani PostNL, [postnl.post](https://postnl.post/), ali v polju zgoraj. V vaši državi paket dostavi lokalni prevoznik, pogosto nacionalna pošta. Številka je v potrditvenem e-poštnem sporočilu trgovine o odpremi ali na strani vašega naročila.
@@ -91,7 +91,7 @@ Za vse drugo je trgovina ali spletna tržnica, kjer ste kupili, najhitrejša pot
 
 Peek bere postnl.post ter lastno sledenje PostNL, ko vnesete poštno številko. Prikazuje status, zgodovino z državo vsakega skeniranja, čas dostave in ciljno državo. Časi skeniranj so prikazani v časovnem pasu vaše naprave (na peektracker.com ter v aplikacijah za iPhone in Android se zgodovina konča z »Times are in your time zone:« in njegovim imenom); v državah z več časovnimi pasovi, kot so ZDA, Kanada in Avstralija, mora Peek predpostaviti enega, zato lahko skeniranje odstopa za nekaj ur. PostNL ne podaja pošiljatelja. Pričakovani datum ali časovno okno dostave poda le lastno sledenje PostNL, ko vnesete poštno številko. Za številko NL Peek takoj, ko PostNL navede cilj, pod isto številko vpraša nacionalno pošto te države, kot sta Royal Mail ali USPS, in preklopi nanjo, ko pokaže novejši napredek. postnl.post označuje 13-znakovne črtne kode 3S kot napačne, zato za te brez poštne številke Peek išče paket prek [univerzalnih storitev za sledenje](guide:universal-tracker).
 
-Dokler imate paket odprt ali na dan njegove dostave z vklopljenimi obvestili, Peek preverja PostNL do vsakih 30 minut, tudi med dostavo; sicer ter po dveh dneh brez novosti (12 ur, dokler paket še vedno kaže »Label created« ali »Received by carrier«) preverja vsako uro, po sedmih dneh brez novosti pri »Label created« pa vsakih 6 ur. Ročna osvežitev počaka istih 30 minut. Ko so obvestila za paket izklopljena in v zadnji uri nihče ni odprl Peeka ali povezave do paketa, ga Peek preverja vsakih 6 ur, tudi ko je paket že na dostavi. Ko dostavo prevzame drug prevoznik, Peek sledi tempu prevoznika, ki dostavlja paket. Peek vas lahko obvešča ob vsakem skeniranju, ob pomembnih korakih ali samo na dan dostave. V vašem imenu ne more stopiti v stik s PostNL ali s trgovino.
+Dokler imate paket odprt ali na dan njegove dostave z vklopljenimi obvestili, Peek preverja PostNL do vsakih 30 minut, tudi med dostavo; sicer ter po dveh dneh brez novosti (12 ur, dokler paket še vedno kaže »Label created« ali »Received by carrier«) preverja vsako uro, po sedmih dneh brez novosti pri »Label created« pa vsakih 6 ur. Ko so obvestila za paket izklopljena in v zadnji uri nihče ni odprl Peeka ali povezave do paketa, ga Peek preverja vsakih 6 ur, tudi ko je paket že na dostavi. Ko dostavo prevzame drug prevoznik, Peek sledi tempu prevoznika, ki dostavlja paket. Peek vas lahko obvešča ob vsakem skeniranju, ob pomembnih korakih ali samo na dan dostave. V vašem imenu ne more stopiti v stik s PostNL ali s trgovino.
 
 ## Vprašanja o sledenju PostNL
 

@@ -3,7 +3,7 @@ title: Śledzenie GLS Hungary: numery, automaty i kontakt
 description: Śledź paczkę GLS Hungary: kody 10- i 11-cyfrowe, FlexDeliveryService, 5 dni roboczych na odbiór w Parcel Shopie, limit 40 kg oraz +36 29 886-700.
 slug: sledzenie-gls-hungary
 published: 2026-11-24
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 GLS Hungary (*GLS General Logistics Systems Hungary Csomag-Logisztikai Kft.* z siedzibą w Alsónémedi pod Budapesztem) to węgierski oddział ogólnoeuropejskiej sieci paczkowej GLS. Zapewniając standardowe doręczenie następnego dnia roboczego na całych Węgrzech, blisko 1 000 punktów GLS Parcel Shop, automaty GLS Parcel Locker i połączenia europejskie, GLS Hungary obsługuje sklepy internetowe oraz nadawców indywidualnych (przez *eCsomag* i Parcel Shopy). Pełną historię skanów i opcje przekierowania sprawdzisz na [angielskiej stronie śledzenia GLS Hungary](https://gls-group.com/HU/en/parcel-tracking/) lub [węgierskiej stronie śledzenia](https://gls-group.com/HU/hu/csomagkovetes/), albo wklejając numer paczki powyżej.
@@ -68,7 +68,7 @@ Oficjalne dane z [GLS Hungary Kontakt](https://gls-group.com/HU/hu/kapcsolat/), 
 
 Peek pobiera z GLS Hungary skrócony przegląd widoczny bez kodu pocztowego i wyświetla etap („Zarejestrowana”, „Przyjęta przez przewoźnika”, „W transporcie”, „Zwrócona nadawcy”, „Dostarczona”) z komunikatem GLS. Przegląd nie zawiera szczegółowych skanów, lokalizacji, przewidywanego dnia ani danych Parcel Shopu lub automatu: GLS udostępnia je dopiero z kodem pocztowym odbiorcy, więc otwórz [gls-group.com/HU/en/parcel-tracking/](https://gls-group.com/HU/en/parcel-tracking/) z kodem, aby zobaczyć skany, adres odbioru lub przekierowanie FlexDeliveryService.
 
-Peek sprawdza paczkę GLS Hungary najwyżej raz na godzinę, łącznie z ręcznym odświeżeniem, i czeka 4 godziny po nieudanej próbie (przez same usługi śledzenia co godzinę, a po dniu bez nowości co 3 godziny). Po siedmiu dniach na etapie „Zarejestrowana” sprawdza co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu.
+Peek sprawdza paczkę GLS Hungary najwyżej raz na godzinę i czeka 4 godziny po nieudanej próbie (przez same usługi śledzenia co godzinę, a po dniu bez nowości co 3 godziny). Po siedmiu dniach na etapie „Zarejestrowana” sprawdza co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu.
 
 Gdy status GLS Hungary nie zmienił się od czterech dni, a przesyłka nadal widnieje jako „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie”, Peek oznacza ją dniem ostatniej zauważonej zmiany, np. „Brak aktualizacji od pon 12 paź”. Po etapie „Zarejestrowana” na stronie paczki pojawia się także napis „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.”, wraz z linkiem „Poproś przewoźnika GLS Hungary o pomoc” do strony kontaktowej GLS Hungary. Po trzech tygodniach bez zmian widnieje komunikat: „Od ponad trzech tygodni nic nowego. Jeśli przesyłka wciąż nie dotarła, zapytaj sprzedawcę.”
 

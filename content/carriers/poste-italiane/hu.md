@@ -3,7 +3,7 @@ title: Poste Italiane csomagkövetés: számok, állapotok, átvétel
 description: Kövesse Poste Italiane csomagját: küldeménykódok, olasz állapotok fordítása, sikertelen kézbesítés, Punto Poste, vámkezelés és telefonszám.
 slug: poste-italiane-csomagkovetes
 published: 2026-11-27
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 A Poste Italiane Olaszország nemzeti postája, római központtal, amely olasz webáruházak belföldi csomagjait és Olaszországba érkező nemzetközi küldeményeket kézbesít. Illessze be a küldeménykódot („codice spedizione”) a fenti mezőbe, adja meg a poste.it „Cerca Spedizioni” felületén vagy ellenőrizze a Poste Italiane alkalmazásban — a kód a feladó bizonylatán vagy a bolt szállítási e-mailjében szerepel.
@@ -90,7 +90,7 @@ A Peek közvetlenül olvassa a Poste Italianét (és szükség esetén böngész
 
 Amikor a Poste megad egy címzettcímet, annak városa zárja le a csomag tulajdonosának térképes útvonalát (megosztott linkeken rejtve); a „Recipient” csak Peek-fiókba bejelentkezve jelenik meg, megosztott linkeken vagy fiók nélkül soha. A Peek elhagyja a feladót és a tömeget. Az ismeretlen kód és a követéshez túl régi kód egyaránt nem találhatóként jelenik meg. Amikor a Poste szkennelései külföldre tartó, érvényes 13 karakteres `IT` végű postai számot mutatnak (például `RR…IT`, `CW…IT` vagy `ZC…IT`), a Peek az ott kézbesítő fuvarozónál is ellenőrzi (például Royal Mail, USPS vagy DHL), és átvált rá, amint annak frissebb szkennelései vannak.
 
-Amíg a Poste Italiane saját követője válaszol, a Peek óránként ellenőriz, illetve akár 30 percenként, amíg a csomag nyitva van a Peekben vagy a kézbesítés napján bekapcsolt értesítésekkel; ezek az ellenőrzések olasz idő szerint reggel 6 órától 10 percenkéntire gyorsulnak azon a napon, amikor a csomag kézbesítés alatt van. Sikertelen ellenőrzés után egy órát vár (a kézi frissítés ugyanannyit vár). Kizárólag követési szolgáltatásokon keresztül a Peek óránként, egy csendes nap után 3 óránként, a kézbesítés napján pedig legfeljebb 15 percenként ellenőriz, amíg nyitva van vagy be vannak kapcsolva az értesítései. Amint külföldi fuvarozó veszi át, annak a ritmusa érvényes.
+Amíg a Poste Italiane saját követője válaszol, a Peek óránként ellenőriz, illetve akár 30 percenként, amíg a csomag nyitva van a Peekben vagy a kézbesítés napján bekapcsolt értesítésekkel; ezek az ellenőrzések olasz idő szerint reggel 6 órától 10 percenkéntire gyorsulnak azon a napon, amikor a csomag kézbesítés alatt van. Sikertelen ellenőrzés után egy órát vár. Kizárólag követési szolgáltatásokon keresztül a Peek óránként, egy csendes nap után 3 óránként, a kézbesítés napján pedig legfeljebb 15 percenként ellenőriz, amíg nyitva van vagy be vannak kapcsolva az értesítései. Amint külföldi fuvarozó veszi át, annak a ritmusa érvényes.
 
 Két eseménytelen nap után (12 óra után, amíg a csomag még „Label created” vagy „Received by carrier” állapotban van) a Peek óránként ellenőriz, hét eseménytelen nap után „Label created” állapotban pedig 6 óránként. Ha a csomag értesítései ki vannak kapcsolva és egy órája senki nem nyitotta meg a Peeket vagy a linkjét, a Peek 6 óránként ellenőriz, még kézbesítés közben is.
 

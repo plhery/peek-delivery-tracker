@@ -3,7 +3,7 @@ title: Poste Italiane sporing: numre, statusser og afhentning
 description: Spor en pakke med Poste Italiane: sporingskoder, italienske statusser, mislykket levering og Punto Poste-afhentning, toldgebyrer og telefon.
 slug: poste-italiane-spor-pakke
 published: 2026-11-29
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Poste Italiane er Italiens nationale postvæsen med hovedsæde i Rom og leverer både indenrigspakker fra italienske butikker og internationale forsendelser, der ankommer til Italien. Indsæt din sporingskode ("codice spedizione") i feltet ovenfor, indtast den i "Cerca Spedizioni" på poste.it eller tjek den i Poste Italiane-appen — koden står på afsenderens kvittering eller i butikkens forsendelsesmail.
@@ -90,7 +90,7 @@ Peek læser Poste Italiane direkte (og skifter til browser ved behov) og viser s
 
 Når Poste angiver en modtageradresse, afslutter dens by ruten på kortet for pakkens ejer (skjult på delte links); "Recipient" vises kun, når du er logget ind på en Peek-konto, aldrig på delte links eller uden konto. Peek udelader afsender og vægt. En ukendt kode og en kode, der er for gammel til sporing, vises begge som ikke fundet. Når Postes scanninger viser et gyldigt 13-tegns postnummer, der slutter på `IT` (som `RR…IT`, `CW…IT` eller `ZC…IT`) på vej til udlandet, tjekker Peek det også hos den transportør, der leverer der, såsom Royal Mail, USPS eller DHL, og skifter til den transportør, når den har nyere scanninger.
 
-Så længe Poste Italianes egen sporing svarer, tjekker Peek hver time og op til hvert 30. minut, mens du har pakken åben i Peek eller på leveringsdagen med notifikationer slået til; disse tjek øges til hvert 10. minut fra kl. 6 italiensk tid på den dag, pakken er ude til levering. Efter et mislykket tjek venter Peek en time (manuel opdatering venter lige så længe). Kun via sporingstjenester tjekker Peek hver time, hver 3. time efter en stille dag og op til hvert 15. minut på leveringsdagen, mens du har den åben eller har notifikationer til. Når en transportør i udlandet overtager, gælder dens tempo.
+Så længe Poste Italianes egen sporing svarer, tjekker Peek hver time og op til hvert 30. minut, mens du har pakken åben i Peek eller på leveringsdagen med notifikationer slået til; disse tjek øges til hvert 10. minut fra kl. 6 italiensk tid på den dag, pakken er ude til levering. Efter et mislykket tjek venter Peek en time. Kun via sporingstjenester tjekker Peek hver time, hver 3. time efter en stille dag og op til hvert 15. minut på leveringsdagen, mens du har den åben eller har notifikationer til. Når en transportør i udlandet overtager, gælder dens tempo.
 
 Efter to dage uden nyt (12 timer, mens pakken stadig viser "Label created" eller "Received by carrier") tjekker Peek hver time, og hver 6. time efter syv dage uden nyt ved "Label created". Når pakkens notifikationer er slået fra, og ingen har åbnet Peek eller dens link i en time, tjekker Peek hver 6. time, selv når den er ude til levering.
 

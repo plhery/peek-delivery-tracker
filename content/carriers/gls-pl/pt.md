@@ -3,7 +3,7 @@ title: Rastreio GLS Poland: estados, GLS Points, cacifos e ajuda
 description: Segue uma encomenda GLS Poland: números de 11 ou 12 dígitos e Track-ID, código postal opcional, estados, GLS Points, cacifos ORLEN e contactos.
 slug: rastreio-gls-poland
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-25
 ---
 
 A GLS Poland (*General Logistics Systems Poland Sp. z o.o.*, com sede em Głuchowo perto de Poznań e principal centro de triagem em Stryków perto de Łódź) opera cerca de 50 filiais e mais de 26 000 pontos de levantamento fora de casa na Polónia — incluindo mais de 18 000 GLS Points (entre eles todas as 11 000 lojas de conveniência Żabka) e cerca de 8 000 cacifos partilhados 24/7 [ORLEN Paczka](carrier:orlen-paczka). Acompanha a tua encomenda na [página de rastreio da GLS Poland](https://gls-group.com/PL/en/parcel-tracking/) com o número da encomenda ou Track-ID, ou cola o número na caixa acima.
@@ -80,7 +80,7 @@ O campo «Código postal de entrega» surge como «Opcional», mas a GLS só mos
 
 Com o código postal vês o estado, o local de cada registo no mapa, o dia previsto, o peso, a hora de entrega e, num GLS Point, o respetivo nome e morada. O teu nome, morada, contactos, assinatura e referência do remetente são descartados. O Peek lê o serviço em inglês da GLS em vez da página polaca: aí `W doręczeniu` surge como `In delivery` e `Paczka została doręczona` como `The parcel has been delivered.`. A chegada a um GLS Point ou cacifo aparece como «Pronta para levantamento». As horas são lidas na hora da Polónia.
 
-O Peek verifica a GLS cerca de uma vez por hora, dia de entrega incluído, e atualizar à mão não verifica mais cedo (4 horas após uma verificação falhada); de 6 em 6 horas após sete dias sem novidades em «Etiqueta criada». Através de serviços de rastreio apenas, verifica de hora em hora e de 3 em 3 horas após um dia sem novidades. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-a de 6 em 6 horas, mesmo em distribuição.
+O Peek verifica a GLS cerca de uma vez por hora, dia de entrega incluído (4 horas após uma verificação falhada); de 6 em 6 horas após sete dias sem novidades em «Etiqueta criada». Através de serviços de rastreio apenas, verifica de hora em hora e de 3 em 3 horas após um dia sem novidades. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-a de 6 em 6 horas, mesmo em distribuição.
 
 Quando o último registo tem quatro dias e a encomenda continua em «Etiqueta criada», «Aceite pela transportadora» ou «Em trânsito», o Peek assinala-o com a data desse registo, como «Sem atualizações desde seg 12 out». Depois de «Etiqueta criada», a página mostra também «É habitual uma encomenda ficar sem novidades em voos longos, na alfândega ou ao fim de semana.», com a ligação «Pede ajuda a GLS Poland» para a página de contactos da GLS Poland. Após três semanas sem novos registos, mostra: «Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, contacta o vendedor.»
 

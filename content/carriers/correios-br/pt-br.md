@@ -3,7 +3,7 @@ title: Rastreamento Correios — códigos BR e Minhas Importações
 description: Rastreie encomendas dos Correios no Brasil e no exterior: códigos de 13 caracteres, status, Remessa Conforme, Minhas Importações, prazos de guarda e SAC.
 slug: rastreamento-correios-brasil
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-25
 ---
 
 Os **Correios** (*Empresa Brasileira de Correios e Telégrafos*) são a empresa pública postal do Brasil. Encomendas postadas no Brasil mantêm o mesmo código dos Correios até o destino, sendo entregues no exterior pelos correios locais; da mesma forma, compras vindas de fora mantêm o código do correio de origem e são entregues pelos Correios no Brasil. Você pode consultar até 20 códigos (ou pesquisar por CPF/CNPJ, com verificação por imagem) no [Rastreamento dos Correios](https://rastreamento.correios.com.br/app/index.php) ou colar o código no campo acima.
@@ -81,7 +81,7 @@ O Peek traduz os eventos para etapas claras: **Etiqueta criada** (`Etiqueta emit
 
 Quando o registro mais recente tem quatro dias e a encomenda continua em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito", o Peek sinaliza com o dia desse registro, por exemplo "Sem atualizações desde seg 12 out". A página da encomenda mostra então "É comum uma encomenda ficar sem atualizações em voos longos, na alfândega ou no fim de semana.", com o link "Pedir ajuda a Correios Brazil" para a Central de Atendimento dos Correios. Depois de três semanas sem registro novo, aparece "Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, fale com o vendedor."
 
-O Peek consulta os Correios no máximo uma vez por hora, e até a cada 30 minutos no dia em que os Correios registram `Objeto saiu para entrega ao destinatário` com a encomenda aberta no Peek ou com as notificações ativadas; uma atualização manual espera o mesmo tempo. Depois de sete dias em "Etiqueta criada" sem novidade, consulta a cada 6 horas. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega. Nos alertas, escolha entre "Cada movimentação", "Etapas importantes" ou "Só a entrega".
+O Peek consulta os Correios no máximo uma vez por hora, e até a cada 30 minutos no dia em que os Correios registram `Objeto saiu para entrega ao destinatário` com a encomenda aberta no Peek ou com as notificações ativadas. Depois de sete dias em "Etiqueta criada" sem novidade, consulta a cada 6 horas. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega. Nos alertas, escolha entre "Cada movimentação", "Etapas importantes" ou "Só a entrega".
 
 ## Telefones e atendimento oficial dos Correios
 

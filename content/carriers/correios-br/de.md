@@ -3,7 +3,7 @@ title: Correios Brasilien Sendungsverfolgung: Codes, Status, Zoll
 description: Correios-Paket aus oder nach Brasilien verfolgen: BR-Codes, Bedeutung portugiesischer Status, Einfuhrsteuern, Minhas Importações und Kontakt.
 slug: correios-brasilien-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Correios (*Empresa Brasileira de Correios e Telégrafos*) ist die brasilianische Post. Pakete aus Brasilien behalten ihren Correios-Code auf dem gesamten Weg, und die Post des Ziellands liefert sie aus. Pakete aus dem Ausland behalten den Code der Absenderpost, und Correios stellt sie in Brasilien zu. Verfolge Sendungen im [Correios-Tracker](https://rastreamento.correios.com.br/app/index.php) (bis zu 20 Codes oder CPF/CNPJ nach Eingabe eines Bildcodes) oder oben im Eingabefeld.
@@ -106,7 +106,7 @@ Peek ruft den Verlauf bei Correios ab und zeigt Status, jeden Scan mit Ort und B
 
 Da Correios Peek das Zielland nicht nennt, fragt Peek außerhalb Brasiliens mit demselben Code auch deine Landespost (etwa Deutsche Post, USPS, Royal Mail, Canada Post, An Post oder Australia Post) und wechselt, sobald sie einen Scan liefert, der nicht älter ist als der letzte von Correios, unter Erhalt der Correios-Historie. Ein Paket nach Brasilien mit fremdem Postcode wird bei jener Post verfolgt; Peek fragt auch bei Correios nach, sobald diese Brasilien als Ziel nennt (oder ohne Zielangabe, wenn du in Brasilien suchst).
 
-Peek prüft Correios höchstens einmal pro Stunde, und bis zu alle 30 Minuten am Tag, an dem Correios „In Zustellung“ meldet, solange das Paket in Peek geöffnet ist oder Benachrichtigungen aktiv sind; eine manuelle Aktualisierung wartet genauso lange. Nach sieben Tagen ohne Neuigkeiten bei „Etikett erstellt“ prüft Peek alle 6 Stunden. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Für Benachrichtigungen wählst du „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“. Nach vier Tagen ohne Scan auf „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“ zeigt Peek das Datum des letzten Scans („Keine Aktualisierung seit …“) samt „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket.“ und dem Link „Hol dir Hilfe bei Correios Brazil“ zum Kundenservice. Peek kann weder Correios kontaktieren noch Steuern zahlen oder reklamieren.
+Peek prüft Correios höchstens einmal pro Stunde, und bis zu alle 30 Minuten am Tag, an dem Correios „In Zustellung“ meldet, solange das Paket in Peek geöffnet ist oder Benachrichtigungen aktiv sind. Nach sieben Tagen ohne Neuigkeiten bei „Etikett erstellt“ prüft Peek alle 6 Stunden. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Für Benachrichtigungen wählst du „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“. Nach vier Tagen ohne Scan auf „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“ zeigt Peek das Datum des letzten Scans („Keine Aktualisierung seit …“) samt „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket.“ und dem Link „Hol dir Hilfe bei Correios Brazil“ zum Kundenservice. Peek kann weder Correios kontaktieren noch Steuern zahlen oder reklamieren.
 
 ## Häufige Fragen zu Correios Brasilien
 

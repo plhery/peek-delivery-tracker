@@ -3,7 +3,7 @@ title: Rastreio GLS Hungary: números, cacifos e contactos
 description: Segue uma encomenda GLS Hungary: códigos de 10 e 11 dígitos, FlexDeliveryService, guarda 5 dias úteis em Parcel Shop, limite 40 kg e +36 29 886-700.
 slug: rastreio-gls-hungary
 published: 2026-11-24
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 A GLS Hungary (*GLS General Logistics Systems Hungary Csomag-Logisztikai Kft.*, sediada em Alsónémedi perto de Budapeste) é a filial húngara da rede europeia de encomendas GLS. Com entrega normal no dia útil seguinte em toda a Hungria, quase 1 000 GLS Parcel Shops, cacifos GLS Parcel Lockers e ligações europeias transfronteiriças, a GLS Hungary serve lojas online e expedidores particulares (através de *eCsomag* e Parcel Shops). Podes ver o histórico completo de registos e opções de redirecionamento no [rastreio em inglês da GLS Hungary](https://gls-group.com/HU/en/parcel-tracking/) ou no [rastreio em húngaro](https://gls-group.com/HU/hu/csomagkovetes/), ou colar o número da encomenda na caixa acima.
@@ -68,7 +68,7 @@ O [Peek](/) reconhece um link colado `gls-group.com/HU/...` ou `gls-group.eu/HU/
 
 O Peek pede à GLS Hungary o resumo que a sua página mostra sem código postal e apresenta a etapa («Etiqueta criada», «Aceite pela transportadora», «Em trânsito», «Devolvida ao remetente», «Entregue») com o texto da GLS. O resumo não inclui registos detalhados, localidades, dia previsto nem dados de Parcel Shop ou Locker: a GLS só mostra esses dados com o código postal de entrega, pelo que deves abrir [gls-group.com/HU/en/parcel-tracking/](https://gls-group.com/HU/en/parcel-tracking/) com ele para ver registos, moradas de levantamento ou redirecionamentos FlexDeliveryService.
 
-O Peek verifica uma encomenda GLS Hungary no máximo uma vez por hora, atualização manual incluída, e aguarda 4 horas após uma tentativa falhada (só através de serviços de seguimento, de hora a hora e de 3 em 3 horas após um dia sem novidades). Após sete dias em «Etiqueta criada», verifica de 6 em 6 horas. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-a de 6 em 6 horas, mesmo em distribuição.
+O Peek verifica uma encomenda GLS Hungary no máximo uma vez por hora e aguarda 4 horas após uma tentativa falhada (só através de serviços de seguimento, de hora a hora e de 3 em 3 horas após um dia sem novidades). Após sete dias em «Etiqueta criada», verifica de 6 em 6 horas. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-a de 6 em 6 horas, mesmo em distribuição.
 
 Quando o estado da GLS Hungary não muda há quatro dias e a encomenda continua em «Etiqueta criada», «Aceite pela transportadora» ou «Em trânsito», o Peek assinala-o com o dia da última mudança vista, como «Sem atualizações desde seg 12 out». Depois de «Etiqueta criada», a página mostra também «É habitual uma encomenda ficar sem novidades em voos longos, na alfândega ou ao fim de semana.», com a ligação «Pede ajuda a GLS Hungary» para a página de contactos da GLS Hungary. Após três semanas sem novidades, mostra: «Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, contacta o vendedor.»
 

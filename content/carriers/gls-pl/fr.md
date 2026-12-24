@@ -3,7 +3,7 @@ title: Suivi GLS Poland : statuts, GLS Points, consignes et aide
 description: Suis un colis GLS Poland : numéros à 11 ou 12 chiffres et Track-ID, code postal facultatif, statuts, GLS Points, consignes ORLEN et contact.
 slug: suivi-gls-poland
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-25
 ---
 
 GLS Poland (*General Logistics Systems Poland Sp. z o.o.*, dont le siège est à Głuchowo près de Poznań et le centre de tri central à Stryków près de Łódź) exploite environ 50 agences et plus de 26 000 points de retrait hors domicile en Pologne — dont plus de 18 000 GLS Points (incluant les 11 000 magasins de proximité Żabka) et environ 8 000 consignes automatiques 24h/24 partagées [ORLEN Paczka](carrier:orlen-paczka). Suis ton envoi sur [la page de suivi de GLS Poland](https://gls-group.com/PL/en/parcel-tracking/) avec le numéro de colis ou le Track-ID, ou colle le numéro dans le champ ci-dessus.
@@ -80,7 +80,7 @@ Le champ « Code postal de livraison » porte la mention « Facultatif », mais 
 
 Avec le code postal, tu vois le statut, le lieu de chaque scan sur une carte, le jour prévu, le poids, l’heure de livraison et, en GLS Point, son nom et son adresse. Ton nom, ton adresse, tes coordonnées, la signature et la référence de l’expéditeur sont retirés. Peek lit le service anglais de GLS plutôt que la page polonaise : `W doręczeniu` y apparaît comme `In delivery` et `Paczka została doręczona` comme `The parcel has been delivered.`. Une arrivée en GLS Point ou en consigne s’affiche en « Prêt à être retiré ». Les horaires sont lus en heure polonaise.
 
-Peek vérifie GLS environ une fois par heure, jour de livraison inclus, et actualiser à la main ne vérifie pas plus tôt (4 heures après un échec) ; toutes les 6 heures après sept jours sans nouvelles sur « Étiquette créée ». Via des services de suivi seuls, il vérifie toutes les heures, et toutes les 3 heures après une journée calme. Lorsque les notifications du colis sont désactivées et que personne n'a ouvert Peek ni son lien depuis une heure, Peek le vérifie toutes les 6 heures, même en cours de livraison.
+Peek vérifie GLS environ une fois par heure, jour de livraison inclus (4 heures après un échec) ; toutes les 6 heures après sept jours sans nouvelles sur « Étiquette créée ». Via des services de suivi seuls, il vérifie toutes les heures, et toutes les 3 heures après une journée calme. Lorsque les notifications du colis sont désactivées et que personne n'a ouvert Peek ni son lien depuis une heure, Peek le vérifie toutes les 6 heures, même en cours de livraison.
 
 Lorsque le dernier scan date de quatre jours et que le colis reste à « Étiquette créée », « Pris en charge » ou « En transit », Peek le signale avec la date de ce scan, par exemple « Aucune mise à jour depuis lun 12 oct ». Une fois passé « Étiquette créée », la fiche du colis affiche aussi « Un colis reste souvent silencieux pendant un long vol, à la douane ou le week-end. », avec un lien « Demande de l’aide à GLS Poland » vers la page de contact de GLS Poland. Après trois semaines sans nouveau scan, elle indique « Rien de nouveau depuis plus de trois semaines. Si le colis n’est toujours pas arrivé, contacte le vendeur. »
 

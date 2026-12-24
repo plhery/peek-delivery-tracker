@@ -3,7 +3,7 @@ title: Tracciamento GLS Poland: stati, GLS Points, locker e aiuto
 description: Traccia un pacco GLS Poland: codici a 11 o 12 cifre e Track-ID, CAP facoltativo, stati, GLS Points e locker ORLEN, FlexDeliveryService e contatti.
 slug: tracciamento-gls-poland
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-25
 ---
 
 GLS Poland (*General Logistics Systems Poland Sp. z o.o.*, con sede a Głuchowo vicino a Poznań e hub centrale di smistamento a Stryków vicino a Łódź) gestisce circa 50 filiali e oltre 26.000 punti di ritiro fuori casa in Polonia — tra cui più di 18.000 GLS Points (compresi tutti gli 11.000 negozi Żabka) e circa 8.000 locker condivisi 24/7 [ORLEN Paczka](carrier:orlen-paczka). Traccia la spedizione sulla [pagina di tracciamento di GLS Poland](https://gls-group.com/PL/en/parcel-tracking/) con numero pacco o Track-ID, oppure incolla il codice nel riquadro qui sopra.
@@ -80,7 +80,7 @@ Il campo «Codice postale di consegna» riporta «Facoltativo», ma GLS mostra l
 
 Con il codice postale vedi lo stato, il luogo di ogni scansione sulla mappa, il giorno previsto, il peso, l’ora di consegna e, in un GLS Point, nome e indirizzo del punto. Il tuo nome, indirizzo, contatti, firma e riferimento del mittente vengono eliminati. Peek legge il servizio inglese di GLS anziché la pagina polacca: lì `W doręczeniu` diventa `In delivery` e `Paczka została doręczona` diventa `The parcel has been delivered.`. L’arrivo in un GLS Point o locker appare come «Pronto per il ritiro». Gli orari sono letti in ora polacca.
 
-Peek controlla GLS circa una volta l’ora, giorno di consegna incluso, e aggiornare a mano non controlla prima (4 ore dopo un controllo fallito); ogni 6 ore dopo sette giorni senza novità su «Etichetta creata». Solo tramite servizi di tracciamento controlla ogni ora, e ogni 3 ore dopo una giornata senza novità. Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna.
+Peek controlla GLS circa una volta l’ora, giorno di consegna incluso (4 ore dopo un controllo fallito); ogni 6 ore dopo sette giorni senza novità su «Etichetta creata». Solo tramite servizi di tracciamento controlla ogni ora, e ogni 3 ore dopo una giornata senza novità. Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna.
 
 Quando la scansione più recente risale a quattro giorni prima e il pacco è ancora su «Etichetta creata», «Preso in carico» o «In transito», Peek lo segnala con la data di quella scansione, ad esempio «Nessun aggiornamento da lun 12 ott». Oltre «Etichetta creata», la pagina del pacco mostra anche «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.», con il link «Chiedi aiuto a GLS Poland» alla pagina contatti di GLS Poland. Dopo tre settimane senza nuove scansioni mostra: «Niente di nuovo da più di tre settimane. Se il pacco non è ancora arrivato, contatta il venditore.»
 

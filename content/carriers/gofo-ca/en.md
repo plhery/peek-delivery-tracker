@@ -3,7 +3,7 @@ title: GOFO Canada tracking: GFCA numbers, statuses and delays
 description: Track a GOFO Canada parcel: GFCA tracking numbers, scan meanings, 1–2 day station delivery, proof of delivery photos, and GOFO's support contacts.
 slug: gofo-canada-tracking
 published: 2026-10-28
-updated: 2026-12-13
+updated: 2026-12-25
 ---
 
 GOFO Canada is the Canadian network of GOFO, a U.S.-founded parcel carrier with networks in several countries, and it runs the same tracking system as GOFO in the United States. GOFO says its Canadian network is operating in Toronto and Vancouver, with more coverage on the way. Its numbers begin with `GFCA`: track one on [GOFO's Canadian tracking page](https://www.gofo.com/ca/track) or paste it in the box above. No number yet? GOFO suggests looking in the shop's order confirmation email, the orders or purchase history in your account with the shop, or the shipping email sent after dispatch, and otherwise asking the sender. See [how to find a tracking number](guide:find-tracking-number).
@@ -67,7 +67,7 @@ As read on 13 December 2026, GOFO lists these contacts on its [Canadian customer
 
 Peek reads GOFO Canada's own tracking: the status, each scan with its time and the town and province GOFO gives for it, those places on a map, the delivery time and the destination country. Scans appear as GOFO writes them, without the support line. Peek shows GOFO's expected delivery date until the parcel is out for delivery, delivered, returned or at a pickup point, and leaves out the delivery photos, coordinates and weight.
 
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 30 minutes, out for delivery too (through tracking services alone, hourly, and every 3 hours after a quiet day, until the parcel is out for delivery). Otherwise it checks hourly. It waits an hour after a failed check, and a refresh by hand waits the same. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 30 minutes, out for delivery too (through tracking services alone, hourly, and every 3 hours after a quiet day, until the parcel is out for delivery). Otherwise it checks hourly. It waits an hour after a failed check. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 
 When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Once GOFO has scanned the parcel, its page then says "Parcels often go quiet on long flights, at customs or over a weekend." and, after three weeks with no new scan, "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller.", each with a "Get help from GOFO Canada" link to GOFO's Canadian customer service page. A parcel showing only `Shipping Label Created` gets neither note: a day after the label, Peek says "The sender hasn’t handed it to GOFO Canada yet."
 

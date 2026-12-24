@@ -3,7 +3,7 @@ title: GOFO Canada sledovanie: čísla GFCA, stavy a meškania
 description: Sledujte balík GOFO v Kanade: ako vyzerá číslo GFCA, čo znamenajú stavy GOFO v Peeku a čo robiť pri meškaní, zmeškanom doručení či strate balíka.
 slug: gofo-canada-sledovanie-zasielok
 published: 2026-12-04
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 GOFO Canada je kanadská sieť spoločnosti GOFO, balíkového prepravcu so sieťami vo viacerých krajinách, a využíva rovnaký sledovací systém ako GOFO v Spojených štátoch. GOFO uvádza, že jeho kanadská sieť funguje v Toronte a Vancouveri a ďalšie pokrytie je na ceste. Jeho čísla sa začínajú na `GFCA`: sledujte ich na kanadskej sledovacej stránke GOFO na gofo.com alebo číslo vložte do poľa vyššie. Ešte nemáte číslo? Pozrite si [ako nájsť sledovacie číslo](guide:find-tracking-number).
@@ -66,7 +66,7 @@ Pri probléme s doručením alebo otázke k sledovaniu uvádza GOFO na svojej [k
 
 Peek číta vlastné sledovanie GOFO Canada: stav, každý sken s jeho časom a mestom i provinciou, ktoré GOFO udáva, tieto miesta na mape, čas doručenia a cieľovú krajinu. Skeny sa zobrazujú tak, ako ich GOFO píše, bez riadku podpory. Peek zobrazuje očakávaný dátum doručenia GOFO, kým balík nie je v rozvoze, doručený, vrátený alebo na výdajnom mieste, a vynecháva fotky doručenia, súradnice a hmotnosť.
 
-Kým máte balík otvorený v Peeku alebo v deň jeho doručenia so zapnutými oznámeniami, Peek kontroluje až každých 30 minút, aj keď je balík v rozvoze (iba cez sledovacie služby každú hodinu a každé 3 hodiny po pokojnom dni, kým balík nejde do rozvozu). Inak kontroluje každú hodinu. Po neúspešnej kontrole čaká hodinu a ručné obnovenie čaká rovnako dlho. Po 12 hodinách iba so stavom „Label created“ alebo „Received by carrier“, alebo po dvoch dňoch bez správ, kontroluje každú hodinu, a každých 6 hodín po siedmich dňoch pri „Label created“. Keď má balík vypnuté oznámenia a nikto za poslednú hodinu neotvoril Peek ani odkaz balíka, Peek ho kontroluje každých 6 hodín, aj keď je balík v rozvoze.
+Kým máte balík otvorený v Peeku alebo v deň jeho doručenia so zapnutými oznámeniami, Peek kontroluje až každých 30 minút, aj keď je balík v rozvoze (iba cez sledovacie služby každú hodinu a každé 3 hodiny po pokojnom dni, kým balík nejde do rozvozu). Inak kontroluje každú hodinu. Po neúspešnej kontrole čaká hodinu. Po 12 hodinách iba so stavom „Label created“ alebo „Received by carrier“, alebo po dvoch dňoch bez správ, kontroluje každú hodinu, a každých 6 hodín po siedmich dňoch pri „Label created“. Keď má balík vypnuté oznámenia a nikto za poslednú hodinu neotvoril Peek ani odkaz balíka, Peek ho kontroluje každých 6 hodín, aj keď je balík v rozvoze.
 
 Keď je najnovší sken štyri dni starý a balík je stále v stave „Label created“, „Received by carrier“ alebo „In transit“, Peek ho označí dňom tohto skenu, napríklad „No tracking update since Mon 12 Oct“. Stránka balíka potom uvádza „Parcels often go quiet on long flights, at customs or over a weekend.“ s odkazom „Get help from GOFO Canada“ na kanadskú stránku zákazníckej podpory GOFO. Po troch týždňoch bez nového skenu píše „Nothing new for over three weeks. If it still hasn’t arrived, ask the seller.“ Balík ukazujúci iba `Shipping Label Created` nedostane ani jednu z týchto poznámok: Peek hovorí „The sender hasn’t handed it to GOFO Canada yet.“
 

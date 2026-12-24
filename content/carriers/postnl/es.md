@@ -3,7 +3,7 @@ title: PostNL seguimiento: números, estados y entrega en España
 description: Seguimiento de PostNL desde España: cómo son los números NL y 3S, qué dicen los estados de postnl.post, quién te entrega el paquete y a quién preguntar si se para.
 slug: postnl-seguimiento
 published: 2026-11-01
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 PostNL es el operador postal de los Países Bajos. Lleva al extranjero los paquetes y cartas de tiendas neerlandesas y, a través de Spring GDS, su filial internacional, los de vendedores online de todo el mundo. Puedes seguirlos en [postnl.post](https://postnl.post/), la web de seguimiento internacional de PostNL (en inglés), o en la casilla de arriba. En España te lo entrega un transportista local, a menudo el servicio postal. El número está en el correo de envío de la tienda o en la página de tu pedido.
@@ -86,7 +86,7 @@ Para todo lo demás, lo más rápido es la tienda o el marketplace donde compras
 
 Peek lee postnl.post: muestra el estado, el historial con el país de cada escaneo, la hora de entrega y el país de destino. Lee la hora de cada escaneo como hora local del país donde se hizo (en España, la de la península) y te la muestra en la zona horaria de tu dispositivo. PostNL no da el remitente. La fecha prevista de entrega o la franja horaria solo las da el seguimiento propio de PostNL, si rellenas el código postal. Con un número NL, en cuanto PostNL indica España como destino, Peek pregunta a Correos por el mismo número; si Correos muestra avances más recientes, Peek pasa a seguirlo allí y verás «Entrega con Correos». Si PostNL aún no indica el destino, Peek toma tu país: la región de tu móvil en la app o, en el navegador, el país desde el que te conectas. postnl.post da por incorrectos los 3S de 13 caracteres, así que para esos, si no rellenas el campo opcional «Código postal de entrega» (con el país de entrega), Peek busca el paquete en [servicios de seguimiento universales](guide:universal-tracker); si lo rellenas, pregunta antes al seguimiento propio de PostNL.
 
-Mientras tengas el paquete abierto, o el día de su entrega con las notificaciones activadas, Peek consulta PostNL como mucho cada 30 minutos, también con el paquete en reparto; si no, y tras dos días sin novedades (12 horas mientras siga en «Etiqueta creada» o «Admitido por el transportista»), consulta cada hora, y cada 6 horas tras siete días sin novedades en «Etiqueta creada». Actualizar a mano espera los mismos 30 minutos. Cuando las notificaciones del paquete están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto. Puede avisarte en cada escaneo, solo en los pasos importantes o solo el día de entrega. No puede contactar con PostNL, con Correos ni con la tienda por ti.
+Mientras tengas el paquete abierto, o el día de su entrega con las notificaciones activadas, Peek consulta PostNL como mucho cada 30 minutos, también con el paquete en reparto; si no, y tras dos días sin novedades (12 horas mientras siga en «Etiqueta creada» o «Admitido por el transportista»), consulta cada hora, y cada 6 horas tras siete días sin novedades en «Etiqueta creada». Cuando las notificaciones del paquete están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto. Puede avisarte en cada escaneo, solo en los pasos importantes o solo el día de entrega. No puede contactar con PostNL, con Correos ni con la tienda por ti.
 
 ## Preguntas sobre el seguimiento de PostNL
 

@@ -3,7 +3,7 @@ title: Rastreamento Royal Mail: códigos, status e nova entrega
 description: Rastreie encomendas do Royal Mail: formatos de código, significado dos status, entregas não realizadas e cartão vermelho, alfândega, indenizações e contato.
 slug: rastreamento-royal-mail
 published: 2026-11-24
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 O Royal Mail é o serviço postal nacional do Reino Unido, e sua página "Track your item" também rastreia encomendas da Parcelforce. Digite o número lá ou cole-o na caixa acima. O código vem do remetente: procure no e-mail de confirmação do pedido, no aviso de envio ou na nota fiscal da loja.
@@ -90,7 +90,7 @@ Estes são os canais que o Royal Mail e o POSTRS informam em seus sites:
 
 O [Peek](/) identifica o Royal Mail de imediato em códigos válidos no padrão `AB482917367GB` e mostra "Transportadora detectada". Com dígito verificador incorreto, ele avisa "O dígito verificador deste código não confere.": compare com a mensagem de envio ou escolha "Rastrear como digitado" e selecione Royal Mail com "Trocar". Quando uma letra pode ter sido lida como número, como `O` no lugar de `0`, ele sugere o código com dígito válido. Para referências de 21 e 16 caracteres, consulta primeiro serviços de rastreamento e por último o site do Royal Mail, o que pode levar um pouco mais de tempo; se nada responder ou se uma referência rara for associada à Australia Post, escolha Royal Mail em "Trocar". Um link do Royal Mail com `trackNumber=` ou `#/tracking-results/` identifica o Royal Mail de imediato para qualquer desses formatos.
 
-O Peek acessa o site do Royal Mail por meio de um navegador em seu próprio servidor. Como o Royal Mail frequentemente bloqueia acessos automatizados, o Peek verifica automaticamente uma encomenda do Royal Mail cerca de uma vez por hora, tanto em dias comuns quanto no dia da entrega, mesmo quando o Royal Mail informa uma janela de horário, e atualizar manualmente não antecipa a verificação; após sete dias sem novidades em "Etiqueta criada", verifica a cada 6 horas. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega. Serviços de rastreamento retêm pouco histórico do Royal Mail, então o status pode ficar horas sem mudar.
+O Peek acessa o site do Royal Mail por meio de um navegador em seu próprio servidor. Como o Royal Mail frequentemente bloqueia acessos automatizados, o Peek verifica automaticamente uma encomenda do Royal Mail cerca de uma vez por hora, tanto em dias comuns quanto no dia da entrega, mesmo quando o Royal Mail informa uma janela de horário; após sete dias sem novidades em "Etiqueta criada", verifica a cada 6 horas. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega. Serviços de rastreamento retêm pouco histórico do Royal Mail, então o status pode ficar horas sem mudar.
 
 Você vê o status, cada leitura no mapa com o local, a data prevista de entrega (com a janela de horário do Royal Mail quando fornecida), o horário da entrega e o país de destino. Leituras no Reino Unido têm horário exato. Linhas de entrega aparecem como "Entregue", e dados de destinatário, endereço e foto são descartados. O Peek pode notificar em "Cada movimentação", "Etapas importantes" ou "Só a entrega".
 
@@ -100,7 +100,7 @@ Uma encomenda vinda do exterior com código de rastreamento postal internacional
 
 ### Quanto tempo o rastreamento do Royal Mail leva para atualizar?
 
-Não há intervalo fixo: o status muda na próxima leitura física do objeto. O Peek verifica encomendas do Royal Mail automaticamente no máximo cerca de uma vez por hora, inclusive no dia da entrega, e atualizar manualmente não faz o Peek verificar mais cedo.
+Não há intervalo fixo: o status muda na próxima leitura física do objeto. O Peek verifica encomendas do Royal Mail automaticamente no máximo cerca de uma vez por hora, inclusive no dia da entrega.
 
 ### Em que horário o Royal Mail faz entregas?
 

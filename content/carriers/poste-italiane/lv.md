@@ -3,7 +3,7 @@ title: Poste Italiane izsekošana: numuri, statusi un saņemšana
 description: Izsekojiet Poste Italiane sūtījumu: izsekošanas kodu formāti, itāļu statusu tulkojumi, neveiksmīga piegāde un Punto Poste, muitas maksas un tālrunis.
 slug: poste-italiane-sutijuma-sekosana
 published: 2026-11-29
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Poste Italiane ir Itālijas nacionālais pasts ar galveno biroju Romā, kas piegādā iekšzemes pakas no Itālijas veikaliem, kā arī starptautiskus sūtījumus, kas ierodas Itālijā. Ielīmējiet savu izsekošanas kodu („codice spedizione“) lodziņā augstāk, ievadiet to sadaļā „Cerca Spedizioni“ vietnē poste.it vai pārbaudiet lietotnē Poste Italiane — kods redzams uz nosūtītāja kvīts vai veikala nosūtīšanas e-pastā.
@@ -90,7 +90,7 @@ Peek lasa Poste Italiane tieši (un vajadzības gadījumā izmanto pārlūku), r
 
 Kad Poste norāda saņēmēja adresi, tās pilsēta noslēdz maršrutu kartē sūtījuma īpašniekam (kopīgotajās saitēs paslēpta); „Recipient“ tiek rādīts tikai tad, kad esat pierakstījies Peek kontā, nekad kopīgotajās saitēs vai bez konta. Peek izlaiž sūtītāju un svaru. Nezināms kods un izsekošanai pārāk vecs kods abi parādās kā neatrasti. Kad Poste skenējumi rāda derīgu 13 rakstzīmju pasta numuru ar `IT` beigās (piemēram, `RR…IT`, `CW…IT` vai `ZC…IT`) ceļā uz ārzemēm, Peek to pārbauda arī piegādājošajā pārvadātājā tur, piemēram, Royal Mail, USPS vai DHL, un pārslēdzas uz to, kad tam ir jaunāki skenējumi.
 
-Kamēr atbild pašas Poste Italiane izsekošana, Peek pārbauda reizi stundā, bet līdz pat reizei 30 minūtēs, kamēr paka ir atvērta Peek vai piegādes dienā ar ieslēgtiem paziņojumiem; piegādes dienā no plkst. 6.00 pēc Itālijas laika šīs pārbaudes paātrinās līdz reizei 10 minūtēs. Pēc neveiksmīgas pārbaudes tā gaida stundu (manuāla atsvaidzināšana gaida tikpat ilgi). Tikai caur izsekošanas servisiem Peek pārbauda reizi stundā, ik pēc 3 stundām pēc klusas dienas un piegādes dienā līdz reizei 15 minūtēs, kamēr paka ir atvērta vai paziņojumi ieslēgti. Tiklīdz paku pārņem ārvalstu pārvadātājs, darbojas tā temps.
+Kamēr atbild pašas Poste Italiane izsekošana, Peek pārbauda reizi stundā, bet līdz pat reizei 30 minūtēs, kamēr paka ir atvērta Peek vai piegādes dienā ar ieslēgtiem paziņojumiem; piegādes dienā no plkst. 6.00 pēc Itālijas laika šīs pārbaudes paātrinās līdz reizei 10 minūtēs. Pēc neveiksmīgas pārbaudes tā gaida stundu. Tikai caur izsekošanas servisiem Peek pārbauda reizi stundā, ik pēc 3 stundām pēc klusas dienas un piegādes dienā līdz reizei 15 minūtēs, kamēr paka ir atvērta vai paziņojumi ieslēgti. Tiklīdz paku pārņem ārvalstu pārvadātājs, darbojas tā temps.
 
 Pēc divām dienām bez jaunumiem (12 stundām, kamēr paka joprojām rāda „Label created“ vai „Received by carrier“) Peek pārbauda reizi stundā, bet pēc septiņām dienām bez jaunumiem statusā „Label created“ — ik pēc 6 stundām. Kad pakas paziņojumi ir izslēgti un stundu neviens nav atvēris Peek vai tās saiti, Peek pārbauda ik pēc 6 stundām, pat piegādes dienā.
 

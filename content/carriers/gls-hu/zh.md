@@ -3,7 +3,7 @@ title: GLS 匈牙利（GLS Hungary）物流查询：单号、快递柜与客服
 description: 查询 GLS 匈牙利（GLS Hungary）包裹：10/11 位单号、FlexDeliveryService、5 个工作日保管期、40 公斤限重及客服。
 slug: gls-hungary-tracking
 published: 2026-11-26
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 GLS 匈牙利（GLS Hungary，*GLS General Logistics Systems Hungary Csomag-Logisztikai Kft.*，总部位于布达佩斯附近的 Alsónémedi）是泛欧 GLS 包裹网络的匈牙利分支。GLS 匈牙利在匈牙利全境提供标准次工作日上门派送，同时运营近 1,000 家 GLS Parcel Shop 自提点、GLS 智能快递柜及欧洲跨境线路，既服务网店也面向个人寄件人（通过 *eCsomag* 及 Parcel Shop）。你可以在 [GLS Hungary 英文查询页](https://gls-group.com/HU/en/parcel-tracking/)或[匈牙利语查询页](https://gls-group.com/HU/hu/csomagkovetes/)查看完整扫描记录与改派选项，或直接将包裹号粘贴到上方输入框。
@@ -68,7 +68,7 @@ GLS Hungary [常见问题](https://gls-group.com/HU/en/faq/)建议收货时当�
 
 Peek 向 GLS Hungary 获取其查件页面在不填邮编时显示的概览，展示对应阶段（“已生成面单”、“已揽收”、“运输中”、“已退回寄件人”、“已签收”）以及 GLS 原文。该概览不包含逐条扫描、地点、预计送达日或 Parcel Shop/快递柜详情：GLS 仅在输入收件邮编后才显示这些内容，因此如需查看详细轨迹、取件地址或进行 FlexDeliveryService 改派，请前往 [gls-group.com/HU/en/parcel-tracking/](https://gls-group.com/HU/en/parcel-tracking/) 输入邮编查看。
 
-Peek 对 GLS Hungary 包裹最多每小时检查一次（含手动刷新），查询失败后等待 4 小时（仅通过物流查询服务时，每小时一次，静默一天后每 3 小时一次）；停留在“已生成面单”满 7 天后改为每 6 小时一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。
+Peek 对 GLS Hungary 包裹最多每小时检查一次，查询失败后等待 4 小时（仅通过物流查询服务时，每小时一次，静默一天后每 3 小时一次）；停留在“已生成面单”满 7 天后改为每 6 小时一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。
 
 若 GLS Hungary 状态连续 4 天无变化且包裹仍处于“已生成面单”、“已揽收”或“运输中”，Peek 会以上次见到变化的日期提示，例如“自10月12日周一起没有物流更新”。离开“已生成面单”阶段后，包裹页面还会显示“包裹在长途航班上、在海关或遇到周末时，常常暂时没有动静。”，并提供前往 GLS Hungary 联系页面的“向 GLS Hungary 寻求帮助”链接。若超过三周无新动态，则会提示“已超过三周没有新动态。如果还没收到，请联系卖家。”
 

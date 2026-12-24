@@ -3,7 +3,7 @@ title: PostNL izsekošana: numuri, statusi un piegāde ārzemēs
 description: PostNL izsekošana ārpus Nīderlandes: ko nozīmē NL un 3S numuri, ko rāda postnl.post statusi, kas piegādā Jūsu valstī un kam jautāt.
 slug: postnl-sutijuma-sekosana
 published: 2026-12-03
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 PostNL ir Nīderlandes pasts. Tas sūta Nīderlandes veikalu pakas un vēstules uz ārzemēm, bet ar savas starptautiskās nodaļas Spring GDS starpniecību pārvadā pakas tiešsaistes pārdevējiem visā pasaulē. Abus var izsekot PostNL starptautiskajā vietnē [postnl.post](https://postnl.post/) vai augstāk esošajā lodziņā. Jūsu valstī sūtījumu piegādā vietējais pārvadātājs, bieži vien nacionālais pasts. Numurs ir veikala nosūtīšanas e-pastā vai Jūsu pasūtījuma lapā.
@@ -91,7 +91,7 @@ Visos pārējos gadījumos ātrākais ceļš ir veikals vai platforma, kurā iep
 
 Peek lasa postnl.post, kā arī paša PostNL izsekošanu, ja ievadījāt pasta indeksu. Tas rāda statusu, vēsturi ar katra skenējuma valsti, piegādes laiku un galamērķa valsti. Skenējumu laiki tiek rādīti Jūsu ierīces laika joslā (vietnē peektracker.com un iPhone un Android lietotnēs vēsture beidzas ar „Times are in your time zone:“ un tās nosaukumu); valstīs ar vairākām laika joslām, piemēram, ASV, Kanādā un Austrālijā, Peek jāpieņem viena, tāpēc skenējums var atšķirties par dažām stundām. PostNL nenorāda sūtītāju. Paredzamo piegādes datumu vai laika logu norāda tikai paša PostNL izsekošana, ja ievadījāt pasta indeksu. NL numuram, tiklīdz PostNL nosauc galamērķi, Peek ar to pašu numuru pārbauda šīs valsts nacionālo pastu, piemēram, Royal Mail vai USPS, un pārslēdzas uz to, tiklīdz tas rāda jaunāku progresu. postnl.post uzskata 13 rakstzīmju 3S svītrkodus par nepareiziem, tāpēc tiem bez pasta indeksa Peek meklē paku caur [universāliem izsekošanas servisiem](guide:universal-tracker).
 
-Kamēr sūtījums ir atvērts vai tā piegādes dienā ar ieslēgtiem paziņojumiem, Peek pārbauda PostNL līdz pat reizei 30 minūtēs, arī piegādes laikā; citādi, kā arī pēc divām dienām bez jaunumiem (12 stundām, kamēr paka vēl rāda „Label created“ vai „Received by carrier“), tas pārbauda reizi stundā, un ik pēc 6 stundām pēc septiņām dienām bez jaunumiem pie „Label created“. Manuāla atsvaidzināšana gaida tās pašas 30 minūtes. Kad piegādi pārņem cits pārvadātājs, Peek seko paku piegādājošā pārvadātāja ritmam. Kad pakas paziņojumi ir izslēgti un pēdējās stundas laikā neviens nav atvēris Peek vai pakas saiti, Peek to pārbauda ik pēc 6 stundām, arī tad, kad paka jau ir nodota piegādei. Peek var Jums paziņot par katru skenējumu, svarīgiem soļiem vai tikai piegādes dienā. Tas nevar Jūsu vietā sazināties ar PostNL vai veikalu.
+Kamēr sūtījums ir atvērts vai tā piegādes dienā ar ieslēgtiem paziņojumiem, Peek pārbauda PostNL līdz pat reizei 30 minūtēs, arī piegādes laikā; citādi, kā arī pēc divām dienām bez jaunumiem (12 stundām, kamēr paka vēl rāda „Label created“ vai „Received by carrier“), tas pārbauda reizi stundā, un ik pēc 6 stundām pēc septiņām dienām bez jaunumiem pie „Label created“. Kad piegādi pārņem cits pārvadātājs, Peek seko paku piegādājošā pārvadātāja ritmam. Kad pakas paziņojumi ir izslēgti un pēdējās stundas laikā neviens nav atvēris Peek vai pakas saiti, Peek to pārbauda ik pēc 6 stundām, arī tad, kad paka jau ir nodota piegādei. Peek var Jums paziņot par katru skenējumu, svarīgiem soļiem vai tikai piegādes dienā. Tas nevar Jūsu vietā sazināties ar PostNL vai veikalu.
 
 ## Jautājumi par PostNL izsekošanu
 

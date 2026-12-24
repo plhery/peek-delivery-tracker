@@ -3,7 +3,7 @@ title: GLS Sendungsverfolgung Deutschland: Status und Paketshop
 description: GLS Sendungsverfolgung Deutschland: Paketnummer oder Track-ID mit PLZ prüfen, Status-Bedeutungen, Paketshop-Lagerfrist (8 Arbeitstage), Zoll und GLS-Kontakt.
 slug: gls-sendungsverfolgung-deutschland
 published: 2026-10-11
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 GLS Germany (*General Logistics Systems Germany*, Neuenstein) liefert montags bis freitags zu und hat laut GLS-Gruppe 9.780 Paketshops und 2.520 Paketstationen in Deutschland. Für die Sendungsverfolgung gibst du die Paketnummer (oder die Track-ID von der Benachrichtigungskarte) zusammen mit der Empfänger-PLZ auf [gls-group.com](https://gls-group.com/EU/en/parcel-tracking) oder direkt oben im Feld ein.
@@ -87,7 +87,7 @@ Den Vertrag mit GLS hat der Versender, bei einem Online-Kauf ist also der Shop d
 
 Das Feld „Postleitzahl der Lieferadresse“ ist Pflicht, weil GLS sie für den detaillierten Verlauf braucht. Findet GLS das Paket mit deiner Postleitzahl nicht, sagt Peek dir das, und du kannst sie ändern. Jedes Länderformat geht. Die Postleitzahl geht an GLS und bei Bedarf an Tracking-Dienste.
 
-Dann siehst du den Status, jeden Scan mit Ort und Land auf einer Karte, den erwarteten Zustelltag, das Gewicht, den Zeitpunkt der Zustellung und, solange das Paket im Paketshop wartet, Name und Adresse des Shops (ohne Öffnungszeiten). Die Scans stehen in den englischen Sätzen von GLS, ihre Uhrzeiten werden als deutsche Zeit gelesen. GLS wird stündlich abgefragt, auch am Zustelltag, nach einer gescheiterten Abfrage erst nach 4 Stunden wieder; auch wenn du von Hand aktualisierst, fragt Peek nicht früher nach; nach sieben Tagen ohne Neuigkeiten auf „Etikett erstellt“ prüft es alle 6 Stunden. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Zu einem anderen Paketdienst wechselt die Verfolgung nur, wenn GLS die Schweizerische Post als Zusteller nennt. Übernimmt ein anderer Paketdienst die Zustellung, richtet sich Peek nach dem Takt dessen, der das Paket zustellt. Auf Wunsch bekommst du Mitteilungen: „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“.
+Dann siehst du den Status, jeden Scan mit Ort und Land auf einer Karte, den erwarteten Zustelltag, das Gewicht, den Zeitpunkt der Zustellung und, solange das Paket im Paketshop wartet, Name und Adresse des Shops (ohne Öffnungszeiten). Die Scans stehen in den englischen Sätzen von GLS, ihre Uhrzeiten werden als deutsche Zeit gelesen. GLS wird stündlich abgefragt, auch am Zustelltag, nach einer gescheiterten Abfrage erst nach 4 Stunden wieder; nach sieben Tagen ohne Neuigkeiten auf „Etikett erstellt“ prüft Peek alle 6 Stunden. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Zu einem anderen Paketdienst wechselt die Verfolgung nur, wenn GLS die Schweizerische Post als Zusteller nennt. Übernimmt ein anderer Paketdienst die Zustellung, richtet sich Peek nach dem Takt dessen, der das Paket zustellt. Auf Wunsch bekommst du Mitteilungen: „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“.
 
 ## Fragen zur GLS Sendungsverfolgung
 

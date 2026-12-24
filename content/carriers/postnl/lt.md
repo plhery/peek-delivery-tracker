@@ -3,7 +3,7 @@ title: PostNL sekimas: numeriai, būsenos ir pristatymas užsienyje
 description: PostNL sekimas už Nyderlandų ribų: ką reiškia NL ir 3S numeriai, ką rodo postnl.post būsenos, kas pristato Jūsų šalyje ir ko klausti sustojus.
 slug: postnl-siuntos-sekimas
 published: 2026-12-03
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 PostNL yra Nyderlandų paštas. Jis siunčia Nyderlandų parduotuvių siuntinius ir laiškus į užsienį, o per savo tarptautinį padalinį Spring GDS gabena siuntas interneto pardavėjams visame pasaulyje. Abiejų tipų siuntas galima sekti tarptautinėje PostNL svetainėje [postnl.post](https://postnl.post/) arba viršuje esančiame laukelyje. Jūsų šalyje siuntą pristato vietinis vežėjas, dažniausiai nacionalinis paštas. Numerį rasite parduotuvės išsiuntimo el. laiške arba savo užsakymo puslapyje.
@@ -91,7 +91,7 @@ Visais kitais atvejais greičiausias kelias yra parduotuvė ar prekyvietė, kuri
 
 Peek skaito postnl.post, o pateikus pašto kodą – ir paties PostNL sekimo sistemą. Jis rodo būseną, istoriją su kiekvieno skenavimo šalimi, pristatymo laiką ir paskirties šalį. Skenavimo laikai rodomi Jūsų įrenginio laiko juostoje (svetainėje peektracker.com bei iPhone ir Android programėlėse istorija baigiasi eilute „Times are in your time zone:“ ir jos pavadinimu); šalyse su keliomis laiko juostomis, tokiose kaip JAV, Kanada ir Australija, Peek turi pasirinkti vieną, todėl skenavimo laikas gali skirtis keliomis valandomis. PostNL nenurodo siuntėjo. Numatomą pristatymo datą arba laiko intervalą nurodo tik paties PostNL sekimo sistema, kai pateikiate pašto kodą. Gavęs paskirties šalį NL numeriui, Peek tuo pačiu numeriu patikrina tos šalies nacionalinį paštą, pavyzdžiui, Royal Mail arba USPS, ir persijungia prie jo, kai tik šis parodo naujesnę eigą. postnl.post 13 simbolių 3S brūkšninius kodus laiko klaidingais, todėl jiems be pašto kodo Peek ieško siuntos per [universalias sekimo tarnybas](guide:universal-tracker).
 
-Kol siunta atverta arba jos pristatymo dieną įjungus pranešimus, Peek tikrina PostNL iki kas 30 minučių, taip pat ir pristatymo dieną; kitu atveju, taip pat po dviejų dienų be naujienų (12 valandų, kol siunta dar rodo „Label created“ arba „Received by carrier“), jis tikrina kas valandą, o po septynių dienų be naujienų ties „Label created“ – kas 6 valandas. Rankinis atnaujinimas laukia tų pačių 30 minučių. Kai pristatymą perima kitas vežėjas, Peek laikosi siuntą pristatančio vežėjo ritmo. Kai siuntos pranešimai išjungti ir per pastarąją valandą niekas neatidarė Peek ar siuntos nuorodos, Peek ją tikrina kas 6 valandas, net kai siunta išvežta pristatyti. Peek gali pranešti Jums apie kiekvieną skenavimą, svarbius žingsnius arba tik pristatymo dieną. Jis negali susisiekti su PostNL ar parduotuve už Jus.
+Kol siunta atverta arba jos pristatymo dieną įjungus pranešimus, Peek tikrina PostNL iki kas 30 minučių, taip pat ir pristatymo dieną; kitu atveju, taip pat po dviejų dienų be naujienų (12 valandų, kol siunta dar rodo „Label created“ arba „Received by carrier“), jis tikrina kas valandą, o po septynių dienų be naujienų ties „Label created“ – kas 6 valandas. Kai pristatymą perima kitas vežėjas, Peek laikosi siuntą pristatančio vežėjo ritmo. Kai siuntos pranešimai išjungti ir per pastarąją valandą niekas neatidarė Peek ar siuntos nuorodos, Peek ją tikrina kas 6 valandas, net kai siunta išvežta pristatyti. Peek gali pranešti Jums apie kiekvieną skenavimą, svarbius žingsnius arba tik pristatymo dieną. Jis negali susisiekti su PostNL ar parduotuve už Jus.
 
 ## Klausimai apie PostNL sekimą
 

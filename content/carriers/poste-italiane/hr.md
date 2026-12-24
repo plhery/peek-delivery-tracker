@@ -3,7 +3,7 @@ title: Poste Italiane praćenje: brojevi, statusi i preuzimanje
 description: Pratite paket Poste Italiane: oblici kodova za praćenje, prijevodi talijanskih statusa, propuštena dostava i Punto Poste, carinske naknade i telefon.
 slug: poste-italiane-pracenje-posiljke
 published: 2026-11-29
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Poste Italiane je talijanska nacionalna pošta sa sjedištem u Rimu koja dostavlja domaće pakete iz talijanskih trgovina te međunarodne pošiljke koje stižu u Italiju. Zalijepite svoj kod za praćenje („codice spedizione“) u polje iznad, unesite ga u „Cerca Spedizioni“ na poste.it ili ga provjerite u aplikaciji Poste Italiane — kod se nalazi na potvrdi pošiljatelja ili u e-poruci o slanju od trgovine.
@@ -90,7 +90,7 @@ Peek čita Poste Italiane izravno (i po potrebi prelazi na preglednik), prikazuj
 
 Kad Poste navede adresu primatelja, njezin grad završava rutu na karti za vlasnika paketa (skriveno na podijeljenim poveznicama); „Recipient“ se prikazuje samo kad ste prijavljeni na Peek račun, nikad na podijeljenim poveznicama ili bez računa. Peek izostavlja pošiljatelja i težinu. Nepoznat kod i kod prestar za praćenje oba se prikazuju kao nepronađeni. Kad skeniranja Poste pokažu valjan 13-znakovni poštanski broj koji završava na `IT` (poput `RR…IT`, `CW…IT` ili `ZC…IT`) na putu u inozemstvo, Peek ga provjerava i kod prijevoznika koji tamo dostavlja, poput Royal Maila, USPS-a ili DHL-a, te prelazi na njega kad ima novija skeniranja.
 
-Dok vlastito praćenje Poste Italiane odgovara, Peek provjerava svakog sata, i do svakih 30 minuta dok imate paket otvoren u Peeku ili na dan dostave s uključenim obavijestima; te provjere ubrzavaju na svakih 10 minuta od 6:00 po talijanskom vremenu na dan kad je paket na dostavi. Nakon neuspjele provjere čeka sat vremena (ručno osvježavanje čeka jednako). Samo putem usluga praćenja Peek provjerava svakog sata, svaka 3 sata nakon mirnog dana i do svakih 15 minuta na dan dostave dok ga imate otvorenog ili s uključenim obavijestima. Kad inozemni prijevoznik preuzme pošiljku, vrijedi njegov ritam.
+Dok vlastito praćenje Poste Italiane odgovara, Peek provjerava svakog sata, i do svakih 30 minuta dok imate paket otvoren u Peeku ili na dan dostave s uključenim obavijestima; te provjere ubrzavaju na svakih 10 minuta od 6:00 po talijanskom vremenu na dan kad je paket na dostavi. Nakon neuspjele provjere čeka sat vremena. Samo putem usluga praćenja Peek provjerava svakog sata, svaka 3 sata nakon mirnog dana i do svakih 15 minuta na dan dostave dok ga imate otvorenog ili s uključenim obavijestima. Kad inozemni prijevoznik preuzme pošiljku, vrijedi njegov ritam.
 
 Nakon dva dana bez novosti (12 sati dok paket još pokazuje „Label created“ ili „Received by carrier“) Peek provjerava svakog sata, a svakih 6 sati nakon sedam dana bez novosti u statusu „Label created“. Kad su obavijesti za paket isključene i nitko sat vremena nije otvorio Peek ni njegovu poveznicu, Peek provjerava svakih 6 sati, čak i na dostavi.
 

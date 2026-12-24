@@ -3,7 +3,7 @@ title: Tracking PostNL: codici, stati e consegna in Italia
 description: Tracking PostNL in Italia: com'è fatto un codice 3S o NL, cosa dicono gli stati su postnl.post, chi ti consegna il pacco in Italia e a chi chiedere se si blocca.
 slug: postnl-tracking
 published: 2026-10-22
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 PostNL è la posta olandese. Porta all'estero i pacchi dei negozi olandesi e, con Spring GDS, la sua divisione internazionale, quelli di venditori online di tutto il mondo. Lo segui su [postnl.post](https://postnl.post/), il sito internazionale di PostNL, in inglese, o nel box qui sopra. In Italia lo consegna di solito Poste Italiane o, per i pacchi Parcel EU con codice 3S, un partner di PostNL. Il codice è nell'e-mail di spedizione del negozio.
@@ -84,7 +84,7 @@ Per tutto il resto, la via più rapida è il negozio o il marketplace dove hai c
 
 Peek legge postnl.post. Mostra lo stato, la cronologia con il Paese di ogni scansione, l'ora di consegna e il Paese di destinazione, con gli orari letti sull'ora locale di ogni Paese e mostrati nel fuso orario del tuo dispositivo. PostNL non dà il mittente. Una data di consegna prevista o una fascia oraria la dà solo il tracking di PostNL, se compili il codice postale. Con un codice NL, quando PostNL indica l'Italia come destinazione, Peek chiede anche a Poste Italiane con lo stesso codice e passa a Poste appena mostra scansioni più recenti. Se PostNL non indica una destinazione, Peek usa il tuo Paese: nell'app per iPhone o Android la regione impostata, nel browser il Paese da cui hai aggiunto il pacco. postnl.post rifiuta i 3S da 13 caratteri: per quelli, se non compili il campo facoltativo «Codice postale di consegna» (con il Paese di consegna), Peek cerca il pacco nei [servizi di tracking universali](guide:universal-tracker); se lo compili, chiede prima al tracking di PostNL.
 
-Mentre tieni il pacco aperto, o nel giorno della consegna con le notifiche attive, Peek controlla PostNL al massimo ogni 30 minuti, anche quando il pacco è in consegna; altrimenti, e dopo due giorni senza novità (12 ore finché il pacco resta su «Etichetta creata» o «Preso in carico»), controlla ogni ora, e ogni 6 ore dopo sette giorni senza novità su «Etichetta creata». Aggiornare a mano attende gli stessi 30 minuti. Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Può avvisarti a ogni scansione, solo per i passaggi importanti o solo il giorno di consegna. Non può contattare PostNL, Poste o il negozio al posto tuo.
+Mentre tieni il pacco aperto, o nel giorno della consegna con le notifiche attive, Peek controlla PostNL al massimo ogni 30 minuti, anche quando il pacco è in consegna; altrimenti, e dopo due giorni senza novità (12 ore finché il pacco resta su «Etichetta creata» o «Preso in carico»), controlla ogni ora, e ogni 6 ore dopo sette giorni senza novità su «Etichetta creata». Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Può avvisarti a ogni scansione, solo per i passaggi importanti o solo il giorno di consegna. Non può contattare PostNL, Poste o il negozio al posto tuo.
 
 ## Domande sul tracking PostNL
 

@@ -3,7 +3,7 @@ title: GOFO Canada sporing: GFCA-numre, statuser og forsinkelser
 description: Spor en GOFO-pakke i Canada: hvordan et GFCA-nummer ser ut, hva GOFOs skanninger betyr i Peek og hva du gjør ved forsinkelse, mislykket levering eller tap.
 slug: gofo-canada-sporing
 published: 2026-12-04
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 GOFO Canada er det canadiske nettverket til GOFO, en pakketransportør med nettverk i flere land, og det kjører det samme sporingssystemet som GOFO i USA. GOFO sier at det canadiske nettverket er aktivt i Toronto og Vancouver, med mer dekning på vei. Numrene begynner med `GFCA`: spor ett på GOFOs canadiske sporingsside, på gofo.com, eller lim det inn i feltet over. Ikke noe nummer ennå? Se [hvordan du finner et sporingsnummer](guide:find-tracking-number).
@@ -66,7 +66,7 @@ Ved et leveringsproblem eller sporingsspørsmål oppgir GOFO disse kanalene på 
 
 Peek leser GOFO Canadas egen sporing: statusen, hver skanning med klokkeslett og byen og provinsen GOFO oppgir for den, disse stedene på et kart, leveringstidspunktet og destinasjonslandet. Skanninger vises slik GOFO skriver dem, uten supportlinjen. Peek viser GOFOs forventede leveringsdato frem til pakken er ute til levering, levert, returnert eller på et hentested, og utelater leveringsbilder, koordinater og vekt.
 
-Mens du har pakken åpen i Peek, eller på leveringsdagen med varsler på, sjekker Peek opptil hvert 30. minutt, også når den er ute til levering (kun gjennom sporingstjenester hver time, og hver 3. time etter en stille dag, til den er ute til levering). Ellers sjekker det hver time. Det venter en time etter en mislykket sjekk, og en manuell oppdatering venter like lenge. Etter 12 timer med bare «Label created» eller «Received by carrier», eller to dager uten nytt, sjekker det hver time, og hver 6. time etter sju dager på «Label created». Når varslene for pakken er av og ingen har åpnet Peek eller pakkens lenke den siste timen, sjekker Peek den hver 6. time, også når den er ute til levering.
+Mens du har pakken åpen i Peek, eller på leveringsdagen med varsler på, sjekker Peek opptil hvert 30. minutt, også når den er ute til levering (kun gjennom sporingstjenester hver time, og hver 3. time etter en stille dag, til den er ute til levering). Ellers sjekker det hver time. Det venter en time etter en mislykket sjekk. Etter 12 timer med bare «Label created» eller «Received by carrier», eller to dager uten nytt, sjekker det hver time, og hver 6. time etter sju dager på «Label created». Når varslene for pakken er av og ingen har åpnet Peek eller pakkens lenke den siste timen, sjekker Peek den hver 6. time, også når den er ute til levering.
 
 Når den nyeste skanningen er fire dager gammel og pakken fortsatt står på «Label created», «Received by carrier» eller «In transit», merker Peek den med dagen for den skanningen, som «No tracking update since Mon 12 Oct». Pakkesiden sier da «Parcels often go quiet on long flights, at customs or over a weekend.», med en «Get help from GOFO Canada»-lenke til GOFOs canadiske kundeserviceside. Etter tre uker uten ny skanning står det «Nothing new for over three weeks. If it still hasn’t arrived, ask the seller.» En pakke som bare viser `Shipping Label Created` får ingen av meldingene: Peek sier «The sender hasn’t handed it to GOFO Canada yet.»
 

@@ -3,7 +3,7 @@ title: GLS Suisse suivi colis : statuts, La Poste et contact
 description: Suivi colis GLS Suisse (GLS Schweiz) : numéro de colis et code postal, statuts en anglais, dédouanement et livraison par La Poste, frais et contact Swiss Post GLS.
 slug: gls-suisse-suivi-colis
 published: 2026-10-11
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 En Suisse (GLS Suisse / GLS Schweiz), GLS n'a pas de filiale propre : son partenaire est Swiss Post GLS, une unité de La Poste à Bâle, et c'est La Poste qui dédouane et livre les colis GLS entrants. Pour suivre le tien, saisis son numéro puis ton code postal sur [la page de suivi de GLS](https://gls-group.com/EU/en/parcel-tracking), ou colle le numéro dans le champ ci-dessus. Ce numéro vient de l'expéditeur : cherche-le dans l'e-mail d'expédition de la boutique ou sur la page de ta commande.
@@ -83,7 +83,7 @@ Au Liechtenstein, c'est le même partenaire, avec les mêmes contacts.
 
 GLS n'affiche son historique qu'avec le code postal : le champ « Code postal de livraison » est donc obligatoire (quatre chiffres, comme 8000), et le suivi attend qu'il soit rempli. Ce code est envoyé à GLS et, si besoin, à des services de suivi ; s'il ne correspond pas au colis, Peek te le dit (« GLS Switzerland n’a pas trouvé ce colis avec le code postal … ») pour que tu le corriges.
 
-Tu vois ensuite le statut, la ville et le pays de chaque scan sur une carte, le jour de livraison prévu, le poids et l'heure de livraison. Un colis déposé en ParcelShop s'affiche « Prêt à être retiré ». Les heures des scans sont interprétées comme heure suisse. GLS est consulté environ une fois par heure, jour de livraison compris, et de nouveau 4 heures après une consultation qui a échoué ; actualiser à la main ne fait pas consulter GLS plus tôt ; après sept jours sans nouvelle sur « Étiquette créée », Peek vérifie toutes les 6 heures. Lorsque les notifications du colis sont désactivées et que personne n'a ouvert Peek ni son lien depuis une heure, Peek le vérifie toutes les 6 heures, même en cours de livraison. Quand un autre transporteur prend le relais pour la livraison, Peek suit le rythme de celui qui livre le colis. Notifications au choix : « Chaque scan », « Étapes importantes » ou « Livraison seulement ».
+Tu vois ensuite le statut, la ville et le pays de chaque scan sur une carte, le jour de livraison prévu, le poids et l'heure de livraison. Un colis déposé en ParcelShop s'affiche « Prêt à être retiré ». Les heures des scans sont interprétées comme heure suisse. GLS est consulté environ une fois par heure, jour de livraison compris, et de nouveau 4 heures après une consultation qui a échoué ; après sept jours sans nouvelle sur « Étiquette créée », Peek vérifie toutes les 6 heures. Lorsque les notifications du colis sont désactivées et que personne n'a ouvert Peek ni son lien depuis une heure, Peek le vérifie toutes les 6 heures, même en cours de livraison. Quand un autre transporteur prend le relais pour la livraison, Peek suit le rythme de celui qui livre le colis. Notifications au choix : « Chaque scan », « Étapes importantes » ou « Livraison seulement ».
 
 Quand GLS nomme La Poste comme livreur, la page du colis affiche « Livraison par Swiss Post » (ou « Annoncé à Swiss Post, pas encore reçu » tant que La Poste n'a que l'annonce du colis, sans scan de sa part), et le suivi peut passer sur celui de La Poste, avec le même numéro, dès qu'elle y montre une étape au moins aussi récente que le dernier scan de GLS.
 

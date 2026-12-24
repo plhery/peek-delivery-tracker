@@ -3,7 +3,7 @@ title: Śledzenie Correios Brazylia: kody, statusy i cło
 description: Śledzenie paczki Correios z lub do Brazylii: format kodów BR, znaczenie portugalskich statusów, podatki, Minhas Importações i kontakt.
 slug: sledzenie-correios-brazylia
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Correios (*Empresa Brasileira de Correios e Telégrafos*) to narodowa poczta Brazylii. Paczka nadana z Brazylii zachowuje kod Correios przez całą drogę i doręcza ją poczta kraju docelowego. Paczka kupiona za granicą zachowuje kod poczty nadawcy, a w Brazylii doręcza ją Correios. Śledź ją w [śledzeniu Correios](https://rastreamento.correios.com.br/app/index.php), które przyjmuje do 20 kodów albo CPF lub CNPJ po przepisaniu znaków z obrazka, albo wklej kod w polu powyżej.
@@ -106,7 +106,7 @@ Peek pobiera historię z Correios i pokazuje status, każdy skan z miastem i sta
 
 Ponieważ Correios nie podaje Peekowi kraju docelowego, poza Brazylią Peek pyta tym samym kodem także twoją pocztę krajową (np. USPS, Royal Mail, Canada Post, An Post czy Australia Post) i przełącza się na nią, gdy pokaże skan nie starszy niż ostatni skan Correios, zachowując historię Correios. Paczka zmierzająca do Brazylii z kodem innej poczty śledzona jest u tamtej poczty; Peek pyta także Correios, gdy tamta poczta wskaże Brazylię jako cel (lub bez wskazania celu, jeśli szukasz z Brazylii).
 
-Peek sprawdza Correios najwyżej raz na godzinę, a w dniu, gdy Correios nada status „W doręczeniu”, nawet co 30 minut, gdy masz przesyłkę otwartą w Peek lub włączone powiadomienia; ręczne odświeżenie czeka tyle samo. Po siedmiu dniach bez wiadomości przy statusie „Zarejestrowana” sprawdza co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Dla powiadomień wybierz „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. Po czterech dniach bez nowego skanu przy statusie „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie” Peek pokazuje datę ostatniego skanu („Brak aktualizacji od …”) i komunikat „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.” z linkiem „Poproś przewoźnika Correios Brazil o pomoc” do centrum obsługi. Peek nie może kontaktować się z Correios, opłacać podatków ani składać reklamacji w twoim imieniu.
+Peek sprawdza Correios najwyżej raz na godzinę, a w dniu, gdy Correios nada status „W doręczeniu”, nawet co 30 minut, gdy masz przesyłkę otwartą w Peek lub włączone powiadomienia. Po siedmiu dniach bez wiadomości przy statusie „Zarejestrowana” sprawdza co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Dla powiadomień wybierz „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. Po czterech dniach bez nowego skanu przy statusie „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie” Peek pokazuje datę ostatniego skanu („Brak aktualizacji od …”) i komunikat „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.” z linkiem „Poproś przewoźnika Correios Brazil o pomoc” do centrum obsługi. Peek nie może kontaktować się z Correios, opłacać podatków ani składać reklamacji w twoim imieniu.
 
 ## Pytania o śledzenie Correios Brazylia
 

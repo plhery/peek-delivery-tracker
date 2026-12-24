@@ -3,7 +3,7 @@ title: GLS Svizzera tracking: stati, Posta Svizzera e contatti
 description: Tracking GLS in Svizzera e Ticino: numero di pacco e NPA, stati in inglese, consegna con La Posta (Swiss Post GLS), dazi doganali e numero +41 848 48 48 47.
 slug: gls-svizzera-tracking
 published: 2026-10-11
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 GLS è una rete europea di spedizione pacchi senza società propria in Svizzera: in Ticino, nel resto della Svizzera e nel Liechtenstein lo sdoganamento e la consegna passano dal partner Swiss Post GLS (La Posta Svizzera). Per tracciare un pacco inserisci numero di spedizione e NPA sulla [pagina di tracking di GLS](https://gls-group.com/EU/en/parcel-tracking) oppure incollalo nel box qui sopra. Di seguito: significato degli stati in inglese, invito di ritiro della Posta, dazi e contatti.
@@ -82,7 +82,7 @@ GLS non ha un numero proprio per la Svizzera. La sua pagina contatti rimanda al 
 
 GLS mostra la cronologia delle scansioni solo con l'NPA di consegna, quindi il campo «Codice postale di consegna» è obbligatorio: quattro cifre (il campo propone 8000 come esempio), e finché è vuoto Peek non segue il pacco. L'NPA va a GLS e, se serve, a servizi di tracciamento; se non corrisponde al pacco, Peek te lo dice («GLS Switzerland non ha trovato questo pacco con il codice postale …») per correggerlo. Se l'hai già inserito su questo dispositivo, il campo te lo ripropone.
 
-Poi vedi lo stato, la città e il paese di ogni scansione su una mappa, il giorno di consegna previsto, il peso e l'ora di consegna. Un pacco al ParcelShop compare come «Pronto per il ritiro». Gli orari delle scansioni sono letti come ora svizzera. GLS viene controllato circa una volta all'ora, anche il giorno di consegna, e dopo un controllo non riuscito si riprova dopo 4 ore; aggiornare a mano non fa controllare GLS prima; dopo sette giorni senza novità su «Etichetta creata», controlla ogni 6 ore. Se la consegna passa a un altro corriere, Peek segue il ritmo di quello che consegna il pacco. Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Puoi ricevere notifiche per ogni scansione, solo per i passaggi importanti o «Solo la consegna».
+Poi vedi lo stato, la città e il paese di ogni scansione su una mappa, il giorno di consegna previsto, il peso e l'ora di consegna. Un pacco al ParcelShop compare come «Pronto per il ritiro». Gli orari delle scansioni sono letti come ora svizzera. GLS viene controllato circa una volta all'ora, anche il giorno di consegna, e dopo un controllo non riuscito si riprova dopo 4 ore; dopo sette giorni senza novità su «Etichetta creata», controlla ogni 6 ore. Se la consegna passa a un altro corriere, Peek segue il ritmo di quello che consegna il pacco. Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Puoi ricevere notifiche per ogni scansione, solo per i passaggi importanti o «Solo la consegna».
 
 Quando GLS indica che a consegnare è la Posta, la pagina del pacco mostra «Consegna con Swiss Post» (o «Annunciato a Swiss Post, non ancora ricevuto» finché la Posta ha il pacco solo annunciato, senza una sua scansione), e Peek può seguire il pacco sul tracking della Posta con lo stesso numero, appena la Posta mostra una scansione recente almeno quanto l'ultima di GLS. Peek non può contattare GLS o la Posta al posto tuo.
 

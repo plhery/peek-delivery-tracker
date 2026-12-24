@@ -3,7 +3,7 @@ title: GOFO Canada volgen: GFCA-nummers, statussen en vertragingen
 description: Volg een GOFO-pakket in Canada: hoe een GFCA-nummer eruitziet, wat de scans van GOFO in Peek betekenen en wat je doet bij vertraging, gemiste bezorging of verlies.
 slug: gofo-canada-pakket-volgen
 published: 2026-12-04
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 GOFO Canada is het Canadese netwerk van GOFO, een pakketvervoerder met netwerken in meerdere landen, en draait op hetzelfde volgsysteem als GOFO in de Verenigde Staten. GOFO zegt dat zijn Canadese netwerk live is in Toronto en Vancouver, met meer dekking onderweg. De nummers beginnen met `GFCA`: volg er een op de Canadese trackingpagina van GOFO, op gofo.com, of plak het in het vak hierboven. Nog geen nummer? Zie [hoe je een trackingnummer vindt](guide:find-tracking-number).
@@ -66,7 +66,7 @@ Voor een bezorgprobleem of een trackingvraag vermeldt GOFO deze kanalen op zijn 
 
 Peek leest de eigen tracking van GOFO Canada: de status, elke scan met zijn tijdstip en de plaats en provincie die GOFO ervoor geeft, die plaatsen op een kaart, de bezorgtijd en het land van bestemming. Scans verschijnen zoals GOFO ze schrijft, zonder de supportregel. Peek toont de verwachte bezorgdatum van GOFO totdat het pakket uit voor bezorging is, bezorgd is, geretourneerd is of bij een afhaalpunt ligt, en laat de bezorgfoto's, coördinaten en het gewicht weg.
 
-Terwijl je het pakket open hebt in Peek, of op de bezorgdag met meldingen aan, controleert Peek tot elke 30 minuten, ook als het uit voor bezorging is (enkel via trackingdiensten elk uur, en elke 3 uur na een stille dag, totdat het uit voor bezorging is). Anders controleert hij elk uur. Hij wacht een uur na een mislukte controle, en handmatig vernieuwen wacht even lang. Na 12 uur met alleen "Label created" of "Received by carrier", of twee dagen zonder nieuws, controleert hij elk uur, en elke 6 uur na zeven dagen op "Label created". Staan de meldingen voor het pakket uit en heeft niemand het afgelopen uur Peek of de link van het pakket geopend, dan controleert Peek het elke 6 uur, ook als het uit voor bezorging is.
+Terwijl je het pakket open hebt in Peek, of op de bezorgdag met meldingen aan, controleert Peek tot elke 30 minuten, ook als het uit voor bezorging is (enkel via trackingdiensten elk uur, en elke 3 uur na een stille dag, totdat het uit voor bezorging is). Anders controleert hij elk uur. Hij wacht een uur na een mislukte controle. Na 12 uur met alleen "Label created" of "Received by carrier", of twee dagen zonder nieuws, controleert hij elk uur, en elke 6 uur na zeven dagen op "Label created". Staan de meldingen voor het pakket uit en heeft niemand het afgelopen uur Peek of de link van het pakket geopend, dan controleert Peek het elke 6 uur, ook als het uit voor bezorging is.
 
 Wanneer de nieuwste scan vier dagen oud is en het pakket nog steeds op "Label created", "Received by carrier" of "In transit" staat, markeert Peek het met de dag van die scan, zoals "No tracking update since Mon 12 Oct". De pakketpagina zegt dan "Parcels often go quiet on long flights, at customs or over a weekend.", met een link "Get help from GOFO Canada" naar de Canadese klantenservicepagina van GOFO. Na drie weken zonder nieuwe scan staat er "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." Een pakket met alleen `Shipping Label Created` krijgt geen van beide meldingen: Peek zegt "The sender hasn’t handed it to GOFO Canada yet."
 

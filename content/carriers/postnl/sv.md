@@ -3,7 +3,7 @@ title: PostNL spårning: nummer, statusar och leverans utomlands
 description: Spåra PostNL utanför Nederländerna: vad NL- och 3S-nummer betyder, vad statusarna på postnl.post säger, vem som levererar i ditt land och vem du kontaktar.
 slug: postnl-spara-paket
 published: 2026-11-28
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 PostNL är den nederländska posten. Den skickar paket och brev från nederländska butiker utomlands, och via Spring GDS, sin internationella del, fraktar den paket åt nätbutiker över hela världen. Båda spåras på PostNL:s internationella webbplats, [postnl.post](https://postnl.post/), eller i rutan ovan. I ditt land levereras paketet av ett lokalt fraktbolag, ofta den nationella posten. Numret finns i butikens leveransmejl eller på din beställningssida.
@@ -91,7 +91,7 @@ För allt annat är butiken eller marknadsplatsen du köpte ifrån den snabbaste
 
 Peek läser postnl.post, samt PostNL:s egen spårare när du angett postnumret. Det visar statusen, historiken med landet för varje skanning, leveranstiden och mottagarlandet. Skanningstider visas i din enhets tidszon (på peektracker.com och i apparna för iPhone och Android avslutas historiken med "Times are in your time zone:" och tidszonens namn); i länder med flera tidszoner, som USA, Kanada och Australien, måste Peek anta en, så en skanning kan ligga några timmar fel. PostNL anger ingen avsändare. Bara PostNL:s egen spårare anger, när du angett postnumret, en beräknad leveransdag eller ett tidsfönster. För ett NL-nummer frågar Peek, så snart PostNL anger mottagarlandet, det landets nationella post — som Royal Mail eller USPS — under samma nummer, och växlar över till den när den visar nyare framsteg. postnl.post kallar 3S-streckkoder på 13 tecken felaktiga, så för dem, utan postnumret, söker Peek efter paketet via [universella spårningstjänster](guide:universal-tracker) (på engelska).
 
-Medan du har paketet öppet, eller på dess leveransdag med aviseringar på, kontrollerar Peek PostNL upp till var 30:e minut, även under utkörning; annars, samt efter två dagar utan nytt (12 timmar medan paketet fortfarande visar "Label created" eller "Received by carrier"), kontrollerar Peek varje timme, och var 6:e timme efter sju dagar utan nyheter i "Label created". En manuell uppdatering väntar samma 30 minuter. När ett annat fraktbolag tar över leveransen följer Peek takten för bolaget som levererar paketet. När paketets aviseringar är avstängda och ingen har öppnat Peek eller paketets länk den senaste timmen, kontrollerar Peek det var 6:e timme, även när det är ute för leverans. Peek kan meddela dig vid varje skanning, vid viktiga steg eller bara på leveransdagen. Det kan inte kontakta PostNL eller butiken åt dig.
+Medan du har paketet öppet, eller på dess leveransdag med aviseringar på, kontrollerar Peek PostNL upp till var 30:e minut, även under utkörning; annars, samt efter två dagar utan nytt (12 timmar medan paketet fortfarande visar "Label created" eller "Received by carrier"), kontrollerar Peek varje timme, och var 6:e timme efter sju dagar utan nyheter i "Label created". När ett annat fraktbolag tar över leveransen följer Peek takten för bolaget som levererar paketet. När paketets aviseringar är avstängda och ingen har öppnat Peek eller paketets länk den senaste timmen, kontrollerar Peek det var 6:e timme, även när det är ute för leverans. Peek kan meddela dig vid varje skanning, vid viktiga steg eller bara på leveransdagen. Det kan inte kontakta PostNL eller butiken åt dig.
 
 ## Frågor om PostNL-spårning
 

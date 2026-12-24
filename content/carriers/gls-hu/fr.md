@@ -3,7 +3,7 @@ title: Suivi GLS Hungary : numéros, consignes, délais et aide
 description: Suis un colis GLS Hungary : codes à 10 ou 11 chiffres, FlexDeliveryService, garde de 5 jours ouvrables en Parcel Shop, limite 40 kg et hotline.
 slug: suivi-gls-hungary
 published: 2026-11-24
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 GLS Hungary (*GLS General Logistics Systems Hungary Csomag-Logisztikai Kft.*, basé à Alsónémedi près de Budapest) est la filiale hongroise du réseau européen de colis GLS. Avec une livraison standard le jour ouvrable suivant partout en Hongrie, près de 1 000 GLS Parcel Shops, des consignes GLS Parcel Locker et des liaisons européennes transfrontalières, GLS Hungary dessert aussi bien les boutiques en ligne que les particuliers (via *eCsomag* et les Parcel Shops). Tu peux consulter l’historique complet des scans et les options de redirection sur [le suivi anglais de GLS Hungary](https://gls-group.com/HU/en/parcel-tracking/) ou [le suivi hongrois](https://gls-group.com/HU/hu/csomagkovetes/), ou coller ton numéro de colis dans le champ ci-dessus.
@@ -68,7 +68,7 @@ Contacts officiels publiés sur [GLS Hungary Contact](https://gls-group.com/HU/h
 
 Peek demande à GLS Hungary l’aperçu que sa page affiche sans code postal, et montre son étape (« Étiquette créée », « Pris en charge », « En transit », « Retourné à l’expéditeur », « Livré ») avec le libellé de GLS. Cet aperçu ne contient ni scans détaillés, ni lieux, ni jour prévu, ni informations Parcel Shop ou Locker : GLS ne les affiche qu’avec le code postal de livraison, donc ouvre [gls-group.com/HU/en/parcel-tracking/](https://gls-group.com/HU/en/parcel-tracking/) avec ton code postal pour voir les scans, adresses de retrait ou redirections FlexDeliveryService.
 
-Peek vérifie un colis GLS Hungary au plus une fois par heure, actualisation manuelle incluse, et attend 4 heures après un échec (via les services de suivi seuls, toutes les heures et toutes les 3 heures après un jour sans nouvelle). Après sept jours sur « Étiquette créée », il vérifie toutes les 6 heures. Lorsque les notifications du colis sont désactivées et que personne n'a ouvert Peek ni son lien depuis une heure, Peek le vérifie toutes les 6 heures, même en cours de livraison.
+Peek vérifie un colis GLS Hungary au plus une fois par heure et attend 4 heures après un échec (via les services de suivi seuls, toutes les heures et toutes les 3 heures après un jour sans nouvelle). Après sept jours sur « Étiquette créée », il vérifie toutes les 6 heures. Lorsque les notifications du colis sont désactivées et que personne n'a ouvert Peek ni son lien depuis une heure, Peek le vérifie toutes les 6 heures, même en cours de livraison.
 
 Lorsque le statut GLS Hungary n’a pas changé depuis quatre jours et que le colis reste à « Étiquette créée », « Pris en charge » ou « En transit », Peek le signale avec le jour du dernier changement constaté, par exemple « Aucune mise à jour depuis lun 12 oct ». Une fois passé « Étiquette créée », la fiche du colis affiche aussi « Un colis reste souvent silencieux pendant un long vol, à la douane ou le week-end. », avec un lien « Demande de l’aide à GLS Hungary » vers la page de contact de GLS Hungary. Après trois semaines sans rien de nouveau, elle indique « Rien de nouveau depuis plus de trois semaines. Si le colis n’est toujours pas arrivé, contacte le vendeur. »
 

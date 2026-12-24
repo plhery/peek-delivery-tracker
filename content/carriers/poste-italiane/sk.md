@@ -3,7 +3,7 @@ title: Poste Italiane sledovanie: čísla, stavy a vyzdvihnutie
 description: Sledujte balík Poste Italiane: tvary sledovacích kódov, preklad talianskych stavov, zmeškané doručenie a Punto Poste, colné poplatky a telefón.
 slug: poste-italiane-sledovanie-zasielok
 published: 2026-11-29
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Poste Italiane je talianska národná pošta so sídlom v Ríme, ktorá doručuje vnútroštátne balíky z talianskych obchodov aj medzinárodné zásielky prichádzajúce do Talianska. Vložte svoj sledovací kód („codice spedizione“) do poľa vyššie, zadajte ho v sekcii „Cerca Spedizioni“ na poste.it alebo si ho skontrolujte v aplikácii Poste Italiane — kód je na podacom lístku odosielateľa alebo v e-maile o odoslaní od obchodu.
@@ -90,7 +90,7 @@ Peek číta Poste Italiane priamo (a v prípade potreby prejde na prehliadač), 
 
 Keď Poste uvedie adresu príjemcu, jeho mesto uzatvára trasu na mape pre vlastníka balíka (na zdieľaných odkazoch je skryté); „Recipient“ sa zobrazuje len po prihlásení do účtu Peek, nikdy na zdieľaných odkazoch ani bez účtu. Peek vynecháva odosielateľa aj hmotnosť. Neznámy kód aj kód príliš starý na sledovanie sa oba zobrazia ako nenájdené. Keď skeny Poste ukazujú platné 13-miestne poštové číslo končiace na `IT` (ako `RR…IT`, `CW…IT` alebo `ZC…IT`) smerujúce do zahraničia, Peek ho kontroluje aj u dopravcu, ktorý ho tam doručuje, napríklad Royal Mail, USPS alebo DHL, a prepne naň, keď má novšie skeny.
 
-Kým vlastný sledovací systém Poste Italiane odpovedá, Peek kontroluje každú hodinu a najviac každých 30 minút, kým máte zásielku otvorenú v Peeku alebo v deň doručenia so zapnutými upozorneniami; tieto kontroly sa v deň rozvozu od 6:00 talianskeho času zrýchlia na každých 10 minút. Po neúspešnej kontrole čaká hodinu (ručné obnovenie čaká rovnako dlho). Len cez sledovacie služby Peek kontroluje každú hodinu, každé 3 hodiny po pokojnom dni a najviac každých 15 minút v deň doručenia, kým ju máte otvorenú alebo so zapnutými upozorneniami. Akonáhle zásielku prevezme zahraničný dopravca, platí jeho tempo.
+Kým vlastný sledovací systém Poste Italiane odpovedá, Peek kontroluje každú hodinu a najviac každých 30 minút, kým máte zásielku otvorenú v Peeku alebo v deň doručenia so zapnutými upozorneniami; tieto kontroly sa v deň rozvozu od 6:00 talianskeho času zrýchlia na každých 10 minút. Po neúspešnej kontrole čaká hodinu. Len cez sledovacie služby Peek kontroluje každú hodinu, každé 3 hodiny po pokojnom dni a najviac každých 15 minút v deň doručenia, kým ju máte otvorenú alebo so zapnutými upozorneniami. Akonáhle zásielku prevezme zahraničný dopravca, platí jeho tempo.
 
 Po dvoch dňoch bez správ (12 hodín, kým balík stále zobrazuje „Label created“ alebo „Received by carrier“) Peek kontroluje každú hodinu a po siedmich dňoch bez správ v stave „Label created“ každých 6 hodín. Keď má balík vypnuté upozornenia a nikto za poslednú hodinu neotvoril Peek ani jeho odkaz, Peek ho kontroluje každých 6 hodín, aj keď je v rozvoze.
 

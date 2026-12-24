@@ -3,7 +3,7 @@ title: Royal Mail tracking: numbers, statuses and redelivery
 description: Track a Royal Mail or Parcelforce parcel: 13-character GB, 16- and 21-character numbers, status meanings, red card redelivery, customs bills and claims.
 slug: royal-mail-tracking
 published: 2026-10-13
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Royal Mail is the UK's national post, and its Track your item page tracks [Parcelforce](carrier:parcelforce) parcels as well as Royal Mail items. Paste your tracking number in the box above or enter it on Royal Mail's website to check its status, redelivery options and customs notices. Your number comes from the sender — check the shop's order confirmation, shipping email or invoice.
@@ -93,7 +93,7 @@ As read on help.royalmail.com, internationaldistributionservices.com and the POS
 
 [Peek](/) names Royal Mail at once for a valid `AB000000005GB`-style number (other than Parcelforce's `E…`, `CP` and `GI` prefixes, and the shared `PZ`, `XR`, `XT`, `XU`, `XW`, `XY` and `PS` codes) and shows "Detected carrier". With a wrong check digit, it says "This number’s check digit doesn’t add up.": compare it with your shipping message, or choose "Track it as typed" and pick Royal Mail with "Change". When a letter may have been read as a digit, such as `O` for `0`, it suggests the number that adds up. For 21- and 16-character references it asks tracking services first and Royal Mail's site last, so this can take a little while; if nothing answers, or a rare reference is named [Australia Post](carrier:australia-post), pick Royal Mail with "Change". A Royal Mail tracking link with `trackNumber=` or `#/tracking-results/` names Royal Mail at once with any of these numbers.
 
-Peek opens Royal Mail's site in a browser on its own server. Royal Mail often refuses automated visits, so Peek checks a Royal Mail parcel on its own about once an hour, on an ordinary day and on delivery day alike, even when Royal Mail gives a delivery window, and refreshing by hand doesn't make it check sooner; after seven days without news at "Label created", it checks every 6 hours. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. Tracking services hold little of its history, so it can stay on its last status for hours.
+Peek opens Royal Mail's site in a browser on its own server. Royal Mail often refuses automated visits, so Peek checks a Royal Mail parcel on its own about once an hour, on an ordinary day and on delivery day alike, even when Royal Mail gives a delivery window; after seven days without news at "Label created", it checks every 6 hours. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. Tracking services hold little of its history, so it can stay on its last status for hours.
 
 You see the status, each scan on a map with its place, the expected delivery day (with Royal Mail's time window when it gives one), the delivery time and the destination country. UK scans carry exact times, shown in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and the zone's name. Delivered lines read "Delivered", and the recipient, address and photo are dropped. Other statuses keep Royal Mail's wording. When the result comes from Royal Mail's own site, "Open the Royal Mail website" opens the item on royalmail.com (or on the Royal Mail link you added it from); while only a tracking service has answered, the link opens that service's site instead. You can choose alerts for "Every scan", "Important steps" or "Delivery only".
 
@@ -103,7 +103,7 @@ A parcel from abroad with a postal number can be followed on Royal Mail once Roy
 
 ### How long does Royal Mail tracking take to update?
 
-There is no fixed interval: tracking updates only when the item receives its next scan, and Signed For 1st and 2nd Class items are scanned only on acceptance and delivery. Peek checks a Royal Mail parcel automatically about once an hour at most, including on delivery day, and refreshing by hand doesn't make it check sooner.
+There is no fixed interval: tracking updates only when the item receives its next scan, and Signed For 1st and 2nd Class items are scanned only on acceptance and delivery. Peek checks a Royal Mail parcel automatically about once an hour at most, including on delivery day.
 
 ### What time does Royal Mail deliver parcels?
 

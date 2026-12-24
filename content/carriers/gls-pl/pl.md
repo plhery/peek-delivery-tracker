@@ -3,7 +3,7 @@ title: Śledzenie GLS Polska: statusy, punkty GLS, automaty i pomoc
 description: Śledź paczkę GLS Polska: numer paczki lub Track-ID, kod pocztowy, statusy, punkty GLS i automaty ORLEN Paczka, FlexDeliveryService, reklamacje i kontakt.
 slug: sledzenie-gls-polska
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-25
 ---
 
 GLS Polska (*General Logistics Systems Poland Sp. z o.o.* z siedzibą w Głuchowie koło Poznania i centralną sortownią w Strykowie pod Łodzią) prowadzi około 50 filii oraz ponad 26 000 punktów odbioru i nadania w całym kraju — w tym ponad 18 000 punktów GLS (wśród nich wszystkie 11 000 sklepów Żabka) oraz około 8 000 współdzielonych całodobowych automatów paczkowych [ORLEN Paczka](carrier:orlen-paczka). Paczkę sprawdzisz na [polskiej stronie śledzenia paczek GLS](https://gls-group.com/PL/pl/sledzenie-paczek/) po numerze paczki albo kodzie Track-ID, lub wklejając numer w polu powyżej.
@@ -80,7 +80,7 @@ Pole „Kod pocztowy odbiorcy” ma etykietę „Opcjonalnie”, ale GLS pokazuj
 
 Z kodem pocztowym widzisz status, lokalizację każdego skanu na mapie, przewidywany dzień, wagę, godzinę doręczenia, a w punkcie GLS jego nazwę i adres. Imię, adres, dane kontaktowe, podpis i numer referencyjny nadawcy są pomijane. Peek odczytuje angielski serwis GLS zamiast strony polskiej: `W doręczeniu` widnieje tam jako `In delivery`, a `Paczka została doręczona` jako `The parcel has been delivered.`. Dotarcie do punktu GLS lub automatu pokazuje status „Do odbioru”. Godziny odczytywane są w czasie polskim.
 
-Peek sprawdza GLS mniej więcej raz na godzinę, także w dniu doręczenia, a ręczne odświeżenie tego nie przyspiesza (po nieudanej próbie co 4 godziny); po siedmiu dniach bez nowości przy „Zarejestrowana” co 6 godzin. Gdy śledzi paczkę tylko przez usługi śledzenia, sprawdza co godzinę, a po dniu bez zmian co 3 godziny. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu.
+Peek sprawdza GLS mniej więcej raz na godzinę, także w dniu doręczenia (po nieudanej próbie co 4 godziny); po siedmiu dniach bez nowości przy „Zarejestrowana” co 6 godzin. Gdy śledzi paczkę tylko przez usługi śledzenia, sprawdza co godzinę, a po dniu bez zmian co 3 godziny. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu.
 
 Gdy najnowszy skan ma cztery dni, a przesyłka wciąż ma status „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie”, Peek oznacza ją dniem tego skanu, np. „Brak aktualizacji od pon 12 paź”. Po etapie „Zarejestrowana” strona przesyłki pokazuje także „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.” z linkiem „Poproś przewoźnika GLS Poland o pomoc” do strony kontaktowej GLS Polska. Po trzech tygodniach bez nowego skanu pojawia się „Od ponad trzech tygodni nic nowego. Jeśli przesyłka wciąż nie dotarła, zapytaj sprzedawcę.”
 

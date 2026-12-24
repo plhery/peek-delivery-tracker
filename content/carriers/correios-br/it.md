@@ -3,7 +3,7 @@ title: Tracciamento Correios Brasile: codici, stati e dogana
 description: Traccia un pacco Correios da o verso il Brasile: formato dei codici BR, stati in portoghese, dazi di importazione, Minhas Importações e contatti.
 slug: tracciamento-correios-brasile
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Correios (*Empresa Brasileira de Correios e Telégrafos*) è la posta nazionale del Brasile. Un pacco spedito dal Brasile mantiene il codice Correios lungo tutto il percorso ed è consegnato dalla posta del paese di destinazione. Un pacco acquistato all’estero mantiene il codice della posta di partenza ed è consegnato da Correios in Brasile. Traccialo sul [tracker Correios](https://rastreamento.correios.com.br/app/index.php), che accetta fino a 20 codici o un CPF o CNPJ dopo la verifica da immagine, oppure incolla il codice nel campo sopra.
@@ -106,7 +106,7 @@ Peek recupera la cronologia da Correios e mostra stato, ogni scansione con citt�
 
 Poiché Correios non comunica a Peek la destinazione, fuori dal Brasile Peek interroga con lo stesso codice anche la tua posta nazionale (Poste Italiane, USPS, Royal Mail, Canada Post, An Post o Australia Post, per esempio) e passa a quella non appena presenta una scansione non più vecchia dell’ultima di Correios, conservando la cronologia Correios. Un pacco diretto in Brasile con codice di un’altra posta è seguito su quella posta; Peek interroga anche Correios appena l’altra posta indica il Brasile come destinazione (o senza destinazione se cerchi dal Brasile).
 
-Peek controlla Correios al massimo una volta all’ora, e fino a ogni 30 minuti nel giorno in cui Correios segna «In consegna» mentre hai il pacco aperto in Peek o con le notifiche attive; un aggiornamento manuale attende lo stesso intervallo. Dopo sette giorni senza novità su «Etichetta creata», controlla ogni 6 ore. Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Per le notifiche scegli «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Dopo quattro giorni senza scansioni su «Etichetta creata», «Preso in carico» o «In transito», Peek mostra la data dell’ultima scansione («Nessun aggiornamento da …») e «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.», con il link «Chiedi aiuto a Correios Brazil» al centro assistenza. Peek non può contattare Correios, pagare tasse né aprire reclami per te.
+Peek controlla Correios al massimo una volta all’ora, e fino a ogni 30 minuti nel giorno in cui Correios segna «In consegna» mentre hai il pacco aperto in Peek o con le notifiche attive. Dopo sette giorni senza novità su «Etichetta creata», controlla ogni 6 ore. Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Per le notifiche scegli «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Dopo quattro giorni senza scansioni su «Etichetta creata», «Preso in carico» o «In transito», Peek mostra la data dell’ultima scansione («Nessun aggiornamento da …») e «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.», con il link «Chiedi aiuto a Correios Brazil» al centro assistenza. Peek non può contattare Correios, pagare tasse né aprire reclami per te.
 
 ## Domande frequenti su Correios Brasile
 

@@ -3,7 +3,7 @@ title: Suivi Poste Italiane : codes 1UW et 3UW, statuts et délais
 description: Suivi colis Poste Italiane (Cerca Spedizioni / SDA / Crono) : codes 1UW, 3UW, 8UW, 5P et IT, traduction des statuts italiens, délais et +39 06 4526 3160.
 slug: suivi-poste-italiane
 published: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Poste Italiane est l'opérateur postal italien qui achemine aussi les commandes e-commerce (boutiques italiennes, Vinted, eBay) via ses réseaux Crono et SDA. Suis ton colis avec son *codice spedizione* (`1UW`, `3UW`, `8UW`, `5P`, `RA` ou code international en `…IT`) dans « Cerca Spedizioni » sur poste.it, dans l'app Poste Italiane ou ci-dessus — vers la France, la Belgique ou la Suisse, un code postal `…IT` bascule ensuite vers ta poste nationale après le centre d'échange italien.
@@ -90,7 +90,7 @@ Peek lit directement Poste Italiane (en passant par un navigateur si besoin), et
 
 Quand Poste fournit une adresse de destinataire, sa ville termine l'itinéraire sur la carte pour le propriétaire du colis (masquée sur les liens partagés) ; « Destinataire » ne s'affiche que si tu es connecté à un compte Peek, jamais sur les liens partagés ni sans compte. Peek laisse de côté l'expéditeur et le poids. Un code inconnu et un code trop ancien pour être suivi apparaissent tous deux comme introuvables. Quand les scans de Poste montrent un numéro postal valide de 13 caractères finissant par `IT` (comme `RR…IT`, `CW…IT` ou `ZC…IT`) parti à l'étranger, Peek vérifie aussi auprès du transporteur qui livre là-bas, comme Royal Mail, USPS ou DHL, et bascule vers ce transporteur dès qu'il a des scans plus récents.
 
-Tant que le suivi propre de Poste Italiane répond, Peek vérifie toutes les heures et jusqu'à toutes les 30 minutes quand le colis est ouvert dans Peek ou le jour de livraison avec notifications actives ; ces vérifications passent à toutes les 10 minutes à partir de 6 h heure italienne le jour où il est en livraison. Après un échec, il attend une heure (un rafraîchissement manuel attend la même durée). Via les services de suivi seuls, Peek vérifie toutes les heures, toutes les 3 heures après une journée calme et jusqu'à toutes les 15 minutes le jour de livraison quand le colis est ouvert ou que ses notifications sont actives. Dès qu'un transporteur à l'étranger prend le relais, son rythme s'applique.
+Tant que le suivi propre de Poste Italiane répond, Peek vérifie toutes les heures et jusqu'à toutes les 30 minutes quand le colis est ouvert dans Peek ou le jour de livraison avec notifications actives ; ces vérifications passent à toutes les 10 minutes à partir de 6 h heure italienne le jour où il est en livraison. Après un échec, il attend une heure. Via les services de suivi seuls, Peek vérifie toutes les heures, toutes les 3 heures après une journée calme et jusqu'à toutes les 15 minutes le jour de livraison quand le colis est ouvert ou que ses notifications sont actives. Dès qu'un transporteur à l'étranger prend le relais, son rythme s'applique.
 
 Après deux jours sans nouvelles (12 heures tant que le colis reste sur « Étiquette créée » ou « Pris en charge »), Peek vérifie toutes les heures, et toutes les 6 heures après sept jours sans nouvelles à « Étiquette créée ». Lorsque les notifications du colis sont désactivées et que personne n'a ouvert Peek ou son lien depuis une heure, Peek vérifie toutes les 6 heures, même en livraison.
 

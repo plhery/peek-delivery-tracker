@@ -3,7 +3,7 @@ title: Poste Italiane tracking: codici 1UW e 3UW, stati e giacenza
 description: Tracking Poste Italiane: codici 1UW e 3UW, ex Pacco Celere 3 (Poste Delivery Express), «disponibile per il ritiro», verifica ritiro e numero verde 803 160.
 slug: poste-italiane-tracking
 published: 2026-10-11
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Poste Italiane è il corriere dei codici 1UW e 3UW, dell'ex Pacco Celere 3 (oggi Poste Delivery Express), delle raccomandate e dei pacchi dall'estero. Cerca il codice spedizione in «Cerca Spedizioni» su poste.it (ex Dove Quando), nell'App Poste Italiane o nel box qui sopra. Il codice è sulla ricevuta o nell'e-mail del venditore; numero verde 803 160 (+39 06 4526 3160 da cellulare).
@@ -108,7 +108,7 @@ Peek legge Poste Italiane direttamente (e ricorre a un browser quando serve), mo
 
 Quando Poste fornisce un indirizzo del destinatario, la sua città conclude il percorso sulla mappa per il proprietario del pacco (nascosta sui link condivisi); «Destinatario» compare solo se hai effettuato l'accesso a un account Peek, mai sui link condivisi né senza account. Peek omette il mittente e il peso. Un codice sconosciuto e uno troppo vecchio per essere tracciato compaiono entrambi come non trovati. Quando le scansioni di Poste mostrano un numero postale valido di 13 caratteri che finisce con `IT` (come `RR…IT`, `CW…IT` o `ZC…IT`) diretto all'estero, Peek lo controlla anche presso il corriere che consegna lì, come Royal Mail, USPS o DHL, e passa a quel corriere quando ha scansioni più recenti.
 
-Finché il tracker di Poste Italiane risponde, Peek controlla ogni ora, e fino a ogni 30 minuti mentre hai il pacco aperto in Peek o nel giorno di consegna con notifiche attive; quei controlli passano a ogni 10 minuti dalle 6:00 ora italiana nel giorno in cui è in consegna. Dopo un controllo non riuscito attende un'ora (l'aggiornamento manuale attende lo stesso intervallo). Solo tramite servizi di tracciamento, Peek controlla ogni ora, ogni 3 ore dopo una giornata tranquilla e fino a ogni 15 minuti nel giorno in cui è in consegna mentre lo hai aperto o con notifiche attive. Una volta che subentra un corriere all'estero, vale il suo ritmo.
+Finché il tracker di Poste Italiane risponde, Peek controlla ogni ora, e fino a ogni 30 minuti mentre hai il pacco aperto in Peek o nel giorno di consegna con notifiche attive; quei controlli passano a ogni 10 minuti dalle 6:00 ora italiana nel giorno in cui è in consegna. Dopo un controllo non riuscito attende un'ora. Solo tramite servizi di tracciamento, Peek controlla ogni ora, ogni 3 ore dopo una giornata tranquilla e fino a ogni 15 minuti nel giorno in cui è in consegna mentre lo hai aperto o con notifiche attive. Una volta che subentra un corriere all'estero, vale il suo ritmo.
 
 Dopo due giorni senza novità (12 ore mentre il pacco mostra ancora «Etichetta creata» o «Preso in carico»), Peek controlla ogni ora, e ogni 6 ore dopo sette giorni senza novità su «Etichetta creata». Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il suo link per un'ora, Peek controlla ogni 6 ore, anche quando è in consegna.
 

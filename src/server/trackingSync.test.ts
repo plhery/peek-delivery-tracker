@@ -4558,6 +4558,19 @@ describe('TrackingSyncService', () => {
     const second = await check(first.next, held, '2026-11-11T09:00:00Z');
     expect(second.values.current_stage).toBe('exception');
     expect(second.outcome).toBe('unchanged');
+    // So does an answer that names its stage by its status alone, with no scan in that stage.
+    const byStatus: CarrierResult = { status: 'in_transit', last_status_text: 'Synthetic label', last_update: '2026-11-10T07:00:00Z',
+      events: [{ time: '2026-11-10T07:00:00Z', description: 'Synthetic label', stage: 'registered' }] };
+    const labelled = await check({ id: 'status', carrier: 'dpd', tracking_number: '06080000000003', current_stage: 'pending', [STORED_EVENT_IDENTITIES]: [] },
+      byStatus, '2026-11-10T08:00:00Z');
+    expect(labelled.values.current_stage).toBe('in_transit');
+    const stopped: CarrierResult = { ...byStatus, last_status_text: 'Synthetic hold', last_update: '2026-11-11T07:08:00Z',
+      events: [{ time: '2026-11-11T07:08:00Z', description: 'Synthetic hold', stage: 'exception' }, ...byStatus.events!] };
+    const hold = await check(labelled.next, stopped, '2026-11-11T08:00:00Z');
+    expect(hold.values.current_stage).toBe('exception');
+    const again = await check(hold.next, stopped, '2026-11-11T09:00:00Z');
+    expect(again.events.filter((event) => event.occurred_at === '2026-11-11T09:00:00.000Z')).toEqual([]);
+    expect(again.values.current_stage ?? 'exception').toBe('exception');
     // The other leg's later scan beside a summary in a stage no scan of its answer has.
     const partner: CarrierResult = { status: 'in_transit', current_stage: 'in_transit', last_status_text: 'On its way', last_update: '2026-11-10T08:00:00Z',
       events: [{ time: '2026-11-10T08:00:00Z', description: 'Synthetic posting', stage: 'accepted' }] };

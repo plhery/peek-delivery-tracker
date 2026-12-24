@@ -2062,7 +2062,7 @@ export function buildEvents(
     && result.last_update_local > String(previousData.last_update_local ?? '');
   const currentAlreadyTimed = rows.some((row) => row.stage === current);
   // The saved stage can be a scan's, past the summary (`newestScanStage`): the summary the last answer gave too is no change.
-  const summaryRepeated = ON_ITS_WAY.has(previousStage) && previousData.current_stage === current;
+  const summaryRepeated = ON_ITS_WAY.has(previousStage) && resultStage(previousData as unknown as CarrierResult) === current;
   // The summary is that scan, whose stage the parcel takes (summaryNamesWordedSetback): a row dated at the check in the
   // summary's stage would be newer and give the parcel the summary's stage at every stage change, back and forth.
   const summary = String(result.last_status_text ?? '').trim();

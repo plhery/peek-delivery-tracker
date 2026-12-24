@@ -95,7 +95,6 @@
       "tracking_url": null,
       "dpd_postcode": null,
       "carrier_data": {
-        "sender_name": "Example Shop",
         "weight_kg": 1.2,
         "destination_country": "CH"
       },

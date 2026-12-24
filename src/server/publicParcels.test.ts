@@ -239,6 +239,19 @@ describe('what a link shows', () => {
     }
   });
 
+  it('names the sender to its owner, and to a viewer only where no private person can be the sender', () => {
+    const sender = (carrier: string, data: Record<string, unknown>, link: Record<string, unknown> = { owner: false, show_number: true }) => publicParcelResponse({
+      link: { id: 'k7Qm2xHd9RtW', created_at: '2026-10-02T08:00:00Z', forget_at: null, ...link },
+      package: { id: 'parcel', tracking_number: 'TESTPARCEL983456', carrier, sync_status: 'ok', created_at: '2026-10-02T08:00:00Z',
+        carrier_data: { sender_name: 'Ann Example', ...data }, tracking_events: [] },
+    }, alerts).package.carrier_data.sender_name;
+    expect(sender('packeta', {})).toBeUndefined();
+    expect(sender('unknown', {})).toBeUndefined();
+    expect(sender('packeta', {}, { owner: true })).toBe('Ann Example');
+    expect(sender('la-poste', {})).toBe('Ann Example');
+    expect(sender('la-poste', { original_carrier: 'packeta' })).toBeUndefined();
+  });
+
   it('publishes exactly the carrier details the contract lists', () => {
     const schema = contract.components.schemas.PublicPackage;
     const listed = Object.keys(schema.properties.carrier_data.properties).sort();
@@ -266,7 +279,7 @@ describe('what a link shows', () => {
     expect(shown({ owner: false }).carrier_data.likely_carrier).toEqual({ carrier: 'brt', since: '2026-10-02T08:00:00Z' });
     expect(JSON.stringify(shown({ owner: true }))).not.toContain('9999');
     expect(Object.keys(shown({ owner: false }).carrier_data).sort())
-      .toEqual(listed.filter((key) => !key.endsWith('_tracking_number')));
+      .toEqual(listed.filter((key) => !key.endsWith('_tracking_number') && key !== 'sender_name'));
     for (const hidden of ['routing', 'receiver_name', 'receiver_address', 'signed_by', 'signed_by_recipient', 'original_tracking_url', 'original_package_id',
       'dpd_postcode_verified', 'delivery_probe', 'upu_history', 'pickup_code']) {
       expect(listed).not.toContain(hidden);
@@ -664,7 +677,7 @@ describe('what a link shows', () => {
         [masked, 'Exampletown'],
       ]);
       expect(parcel.planned_events?.[0]?.description).toBe('Delivery by Example Post, ••• 4321');
-      expect(parcel.carrier_data).toMatchObject({ pickup_point: 'Example Locker\nfor ••• 7562', sender_name: 'Example Shop' });
+      expect(parcel.carrier_data).toMatchObject({ pickup_point: 'Example Locker\nfor ••• 7562' });
     });
 
     it('masks them for a gift\'s viewer too, whatever the link shows, and leaves them to the owner and to whoever is shown the number', () => {
@@ -880,7 +893,7 @@ describe('a gift on its way', () => {
     expect(answer).toEqual({ ...plain, link: { ...plain.link, gift: true } });
     expect(answer.link).toMatchObject({ gift: true, numberShown: true, canKeep: true });
     expect(answer.package.tracking_number).toBe('TESTGIFT23406789');
-    expect(answer.package.carrier_data).toMatchObject({ sender_name: 'Example Shop', weight_kg: 2, pickup_point: 'Example Kiosk' });
+    expect(answer.package.carrier_data).toMatchObject({ weight_kg: 2, pickup_point: 'Example Kiosk' });
     expect(answer.package.last_status_text).toBeNull();
     expect(told(answer.package.tracking_events)).toEqual([
       kept('registered', 'Hamburg, DE', 'city Hamburg'), kept('accepted', 'Hamburg, DE', 'city Hamburg'),

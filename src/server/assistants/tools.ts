@@ -43,7 +43,7 @@ import { storedFile } from '../parcelFiles';
 import { assistantNote, MAX_PARCEL_FILES, type AssistantNote } from '../parcelNotes';
 import { accountOrders, createOrder, findOrder, ORDER_STAGES, orderNumber, removeOrder, setOrderArchived, updateOrder } from '../parcelOrders';
 import { holdsPostcodeCountry, savePostcodeCountry } from '../postcodeCountry';
-import { privateValues, redactedScans, viewerStatusText } from '../privateDetails';
+import { privateValues, redactedScans, senderMayBePrivate, viewerStatusText } from '../privateDetails';
 import { accountShopWaits, removeShopWait } from '../shopWaits';
 import { assistantServerTitle, parcelFeedbackOn } from '../siteSettings';
 import { SupabaseError, type SameParcelAnswer, type SupabaseServiceClient } from '../supabase';
@@ -315,8 +315,8 @@ function locationWords({ location, place, writtenPlace }: TrackingEvent): string
  * A parcel as a tool reads it: its scans and status line as a link's viewer reads them (`redactedScans`). A delivery
  * reads "Delivered", a scan that names the recipient, the courier, who signed, a code or a door reads its stage's name ("Sent back"
  * for a return with a carrier that is not known to end it, `sent_back`), and a status
- * line or place that does is left out: an assistant gets none of them (PRIVACY.md), while the parcel's status and what
- * it needs still follow every scan.
+ * line or place that does is left out, and so is a sender who can be a private person (`senderMayBePrivate`): an assistant
+ * gets none of them (PRIVACY.md), while the parcel's status and what it needs still follow every scan.
  */
 function asParcel(row: Parameters<typeof withEventPlaces>[0]): ParcelWithEvents {
   const placed = withEventPlaces(row) as unknown as ApiPackageRow;
@@ -324,7 +324,10 @@ function asParcel(row: Parameters<typeof withEventPlaces>[0]): ParcelWithEvents 
   const parcel = toParcel({ ...placed, tracking_events: redactedScans(placed.tracking_events ?? [],
     (stage) => stageWords(placed.sent_back && stage === 'returned' ? 'sent_back' : stage), recipient) });
   const statusText = viewerStatusText(parcel.lastStatusText ?? null, currentStage(parcel.events, parcel.returnHeld), recipient);
-  return { ...parcel, trackingNumber: displayReference(parcel), lastStatusText: statusText ?? undefined };
+  return {
+    ...parcel, trackingNumber: displayReference(parcel), lastStatusText: statusText ?? undefined,
+    senderName: senderMayBePrivate(placed) ? undefined : parcel.senderName,
+  };
 }
 
 /** The account's stored parcel a tool's `parcel` names: its id, or its tracking number. With `note`, the user's note on it. */

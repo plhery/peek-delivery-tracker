@@ -1,6 +1,6 @@
 # Peek privacy notice
 
-Effective: 22 December 2026
+Effective: 24 December 2026
 
 Peek follows parcels, on the web and in its iPhone and Android apps. This
 notice says what the official service at peektracker.com processes to do that.
@@ -157,7 +157,8 @@ and passes them to the service. An assistant you connect, such as Claude or
 ChatGPT, receives what you allowed it: your parcels' names, senders, carriers,
 tracking numbers, statuses, expected days, pickup points and scans, whose places
 can name the delivery town and its postcode, never the recipient's name or the
-postcode or phone digits you gave. Of your private note on a parcel it receives
+postcode or phone digits you gave. It is told the sender only where the carrier
+names companies alone. Of your private note on a parcel it receives
 the text and the names of its photos and PDFs, never the files themselves.
 When it opens a parcel, it also receives what Peek kept from your emails about
 that parcel: the items, order number, pickup or return code and days to return.
@@ -483,8 +484,8 @@ You can share a parcel through its link, with or without an account. Anyone
 who has the link sees the parcel's status and history. They never see a pickup
 code, a PIN, who signed for the parcel, a door number, the postcode or phone digits
 you gave, or the recipient's name or address: a delivery reads "Delivered" for them,
-though a scan's place, as the carrier wrote it, can name the delivery town and its postcode. They see the name you gave the parcel
-only if you choose to show it, and
+though a scan's place, as the carrier wrote it, can name the delivery town and its postcode. The page names the sender only where
+the carrier names companies alone. They see the name you gave the parcel only if you choose to show it, and
 the tracking number stays masked unless you choose to show it. An app that
 previews the link, a chat app for instance, gets the parcel's status, carrier
 and estimate, never the number, a name or a place.

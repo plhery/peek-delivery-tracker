@@ -664,7 +664,9 @@ describe('reading a parcel link', () => {
     expect(answer.package).toMatchObject({ tracking_number: null, number_hint: { head: '', tail: '3456' }, tracking_url: null });
     expect(answer.package.carrier_data).not.toHaveProperty('active_tracking_number');
     expect(answer.package.carrier_data).not.toHaveProperty('original_tracking_number');
-    expect(answer.package.carrier_data).toMatchObject({ sender_name: 'Example Shop', active_tracking_carrier: 'swiss-post' });
+    expect(answer.package.carrier_data).toMatchObject({ active_tracking_carrier: 'swiss-post' });
+    // Planzer takes parcels from anyone: who sent this one is its owner's to know.
+    expect(text).not.toContain('Example Shop');
   });
 
   it('shows a viewer the number of a link that shares it, and a link from an account has no forget date', async () => {

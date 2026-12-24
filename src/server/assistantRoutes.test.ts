@@ -183,14 +183,14 @@ async function call(secret: string, name: string, args: Record<string, unknown> 
 
 /** A stored parcel row, as the database gives it to the server, with a receiver and a postcode that must not reach an assistant. */
 function stored(index: number, stage: string, options: {
-  archived?: boolean; trackingNumber?: string; label?: string; sender?: string; expected?: string; latest?: string; shop?: string;
+  archived?: boolean; trackingNumber?: string; label?: string; carrier?: string; sender?: string; expected?: string; latest?: string; shop?: string;
 } = {}) {
   const id = `7d000000-0000-4000-a000-${String(index).padStart(12, '0')}`;
   return {
     id,
     tracking_number: options.trackingNumber ?? `SYNTHETIC${index}`,
     label: options.label ?? `Synthetic parcel ${index}`,
-    carrier: 'ups',
+    carrier: options.carrier ?? 'ups',
     created_at: ADDED,
     sync_status: 'ok',
     archived_at: options.archived ? ago(2) : null,
@@ -480,7 +480,7 @@ describe('the MCP endpoint', () => {
     expect(response.headers.get('content-type')).toMatch(/^application\/json/);
   });
 
-  it('lists the account\'s parcels without the receiver\'s name or postcode', async () => {
+  it('lists the account\'s parcels without the receiver\'s name or postcode, or a sender who can be a private person', async () => {
     const list = vi.spyOn(service, 'listAccountPackages').mockResolvedValue([
       stored(1, 'in_transit'), stored(2, 'delivered'), stored(3, 'in_transit', { archived: true }),
     ]);
@@ -503,7 +503,7 @@ describe('the MCP endpoint', () => {
         deliveredAt: null,
         lastUpdate: { time: LATEST, description: 'Latest scan', location: 'Example Hub' },
         pickupPoint: null,
-        sender: 'Example Shop',
+        sender: null,
         archived: false,
         addedAt: ADDED,
       }],
@@ -750,7 +750,7 @@ describe('the MCP endpoint', () => {
       stored(11, 'delivered', { latest: ago(30) }),
       // Archived by hand after its delivery, which is the latest.
       stored(12, 'delivered', { latest: ago(5), archived: true, label: 'Synthetic lamp' }),
-      stored(13, 'in_transit', { expected: dayFromToday(2), sender: 'Synthetic Furniture' }),
+      stored(13, 'in_transit', { expected: dayFromToday(2), carrier: 'evri-uk', sender: 'Synthetic Furniture' }),
       stored(14, 'in_transit', { expected: dayFromToday(10), latest: ago(3) }),
       stored(15, 'out_for_delivery', { expected: dayFromToday(0), latest: ago(2) }),
       stored(16, 'in_transit', { expected: dayFromToday(-1) }),
@@ -776,7 +776,9 @@ describe('the MCP endpoint', () => {
     expect((await listed({ status: 'today' })).ids).toEqual([15, 17]);
     expect((await listed({ status: 'week' })).ids).toEqual([15, 13, 17]);
     vi.mocked(service.listAccountPackages).mockResolvedValue(parcels);
-    expect(await listed({ search: 'furniture' })).toMatchObject({ status: 'all', sort: 'updated', ids: [13] });
+    expect(await listed({ search: 'furniture' })).toMatchObject({ status: 'all', sort: 'updated', ids: [13], parcels: [{ sender: 'Synthetic Furniture' }] });
+    // UPS takes parcels from anyone: their sender is neither named nor searched.
+    expect(await listed({ search: 'example shop' })).toMatchObject({ total: 0 });
     expect(await listed({ search: 'LAMP' })).toMatchObject({ ids: [12] });
     expect(await listed({ search: 'lamp', status: 'active' })).toMatchObject({ total: 0, ids: [] });
     expect((await listed({ status: 'all', sort: 'delivered' })).ids.slice(0, 2)).toEqual([12, 11]);

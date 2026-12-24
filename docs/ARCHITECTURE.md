@@ -451,7 +451,9 @@ Key server modules:
   own, at most one live link per parcel. The database functions behind
   `/api/packages/{id}/share` run under the user's token and refuse another account's parcel
   like a missing one. A lookup's owner changes its link with the owner key.
-  - A viewer's answer uses the same allow-list for both kinds of link. A public name can
+  - A viewer's answer uses the same allow-list for both kinds of link. It names the sender only where
+    every carrier the parcel was followed at names firms alone (`senderMayBePrivate` in `src/server/privateDetails.ts`):
+    anywhere else it can be a private person. An assistant reads the same. A public name can
     travel after `#n=…`, and the shop the parcel came from after `#s=…`, which the share sheet offers, off at
     first, under the name for a parcel with a shop; the page shows it in the same badge after the carrier's mark, beside or under it by the room, and keeps it on the
     device while the device has none. Gift names, shops,

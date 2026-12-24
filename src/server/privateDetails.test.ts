@@ -1,7 +1,19 @@
 import { describe, expect, it } from 'vitest';
 import {
-  privateValues, redactedScans, VIEWER_DELIVERY_DESCRIPTION, viewerLocation, viewerScan, viewerScans, viewerStatusText,
+  privateValues, redactedScans, senderMayBePrivate, VIEWER_DELIVERY_DESCRIPTION, viewerLocation, viewerScan, viewerScans, viewerStatusText,
 } from './privateDetails';
+
+describe('a sender who can be a private person', () => {
+  it('is any but one whose every carrier names firms alone', () => {
+    for (const carrier of ['la-poste', 'evri-uk', 'veho']) expect(senderMayBePrivate({ carrier })).toBe(false);
+    expect(senderMayBePrivate({ carrier: 'evri-uk', carrier_data: { active_tracking_carrier: 'evri-uk', auto_changed_from: 'unknown' } })).toBe(false);
+    for (const carrier of ['packeta', 'dpd-de', 'unknown', undefined]) expect(senderMayBePrivate({ carrier })).toBe(true);
+    // The first carrier's sender stays on a parcel another one delivers, and either can have named them.
+    expect(senderMayBePrivate({ carrier: 'la-poste', carrier_data: { original_carrier: 'packeta' } })).toBe(true);
+    expect(senderMayBePrivate({ carrier: 'la-poste', carrier_data: { active_tracking_carrier: 'dpd-de' } })).toBe(true);
+    expect(senderMayBePrivate({ carrier: 'bob-go', carrier_data: { auto_changed_from: 'packeta' } })).toBe(true);
+  });
+});
 
 describe('a scan as a viewer reads it', () => {
   const scan = (stage: string, description: string, location: string | null = 'Example Town') => ({ stage, description, location, place: { name: 'x' } });

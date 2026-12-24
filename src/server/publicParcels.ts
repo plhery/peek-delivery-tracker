@@ -30,7 +30,7 @@ import type { LookupVerification } from './lookupVerification';
 import {
   type AllowanceHolder, allowanceForecast, captureOverallAllowance, captureSharedAllowance, logOperationalEvent, type SharedAllowanceSign,
 } from './observability';
-import { privateValues, viewerScans, viewerStatusText, withoutTemplate } from './privateDetails';
+import { privateValues, senderMayBePrivate, viewerScans, viewerStatusText, withoutTemplate } from './privateDetails';
 import { pushServices } from './push';
 import { legacyHosts } from './siteHosts';
 import type { PublicAllowance, StoredParcelLink, SupabaseServiceClient } from './supabase';
@@ -424,7 +424,7 @@ function shownCarrierUnanswered(routing: unknown): true | undefined {
 
 /** The carrier details written in words, which can name a number. */
 function publicCarrierData(
-  value: unknown, numberShown: boolean, wrapped: boolean, told: (text: string) => string,
+  value: unknown, numberShown: boolean, senderShown: boolean, wrapped: boolean, told: (text: string) => string,
 ): ApiPublicPackage['carrier_data'] {
   // A member of the import charges a later scraper release adds stays on the server too.
   const stored: Record<string, unknown> = isRecord(value)
@@ -432,7 +432,7 @@ function publicCarrierData(
       carrier_unanswered: shownCarrierUnanswered(value.routing) } : {};
   const shown = numberShown ? { ...SHOWN_CARRIER_DATA, ...SHOWN_WITH_NUMBER } : SHOWN_CARRIER_DATA;
   return Object.fromEntries(Object.entries(shown)
-    .filter(([key, valid]) => valid(stored[key]) && (!wrapped || SHOWN_IN_GIFT.has(key)))
+    .filter(([key, valid]) => valid(stored[key]) && (!wrapped || SHOWN_IN_GIFT.has(key)) && (senderShown || key !== 'sender_name'))
     .map(([key]) => [key, WORDED_CARRIER_DATA.includes(key) ? told(String(stored[key])) : stored[key]]));
 }
 
@@ -625,8 +625,9 @@ export function isWrappedGift({ link, package: row }: StoredParcelLink): boolean
  * the courier, a code that collects the parcel or the number of its door keeps
  * its stage without its words, and a place or status line that does is left
  * out (`viewerScan`), nor the town it is addressed to (`destination_place`),
- * nor the shop's site a guest's app imported it from (`shop`). A parcel only
- * the phone follows shows the phone's readings as its scans, masked alike.
+ * nor a sender who can be a private person (`senderMayBePrivate`), nor the shop's
+ * site a guest's app imported it from (`shop`). A parcel only the phone
+ * follows shows the phone's readings as its scans, masked alike.
  */
 export function publicParcelResponse(
   found: StoredParcelLink, alerts: ApiParcelAlerts,
@@ -751,7 +752,7 @@ export function publicParcelResponse(
       // A stored link is always a private credential (Planzer, Dachser, a Freightways sender's account), and a postcode is the recipient's.
       tracking_url: null,
       dpd_postcode: null,
-      carrier_data: publicCarrierData(carrierData, numberShown, wrapped, told),
+      carrier_data: publicCarrierData(carrierData, numberShown, owner || !senderMayBePrivate(row), wrapped, told),
       archived_at: null,
       notifications_muted: false,
       tracking_events: wrapped ? giftEvents(viewed, destination) : viewed,

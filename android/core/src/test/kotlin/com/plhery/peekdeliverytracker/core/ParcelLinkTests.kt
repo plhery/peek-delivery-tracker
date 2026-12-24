@@ -94,7 +94,7 @@ class ParcelLinkTests {
         assertNull(viewed.parcel.trackingNumber)
         assertEquals(ParcelNumberHint(head = "", tail = "3456"), viewed.parcel.numberHint)
         assertEquals(CarrierId.Dpd, viewed.parcel.carrier)
-        assertEquals("Example Shop", viewed.parcel.carrierData.senderName)
+        assertNull(viewed.parcel.carrierData.senderName)
         assertEquals(1.2, viewed.parcel.carrierData.weightKg)
         assertEquals(TrackingStage.InTransit, viewed.parcel.trackingEvents.firstOrNull()?.stage)
 
@@ -137,7 +137,7 @@ class ParcelLinkTests {
         assertNull(parcel.dpdPostcode)
         assertFalse(parcel.isArchived)
         assertFalse(parcel.notificationsMuted)
-        assertEquals("Example Shop", parcel.carrierData?.senderName)
+        assertNull(parcel.carrierData?.senderName)
         assertEquals(1.2, parcel.carrierData?.weightKg)
         assertEquals("CH", parcel.carrierData?.destinationCountry)
         assertEquals(shared.trackingEvents, parcel.trackingEvents)

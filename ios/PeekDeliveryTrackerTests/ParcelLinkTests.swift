@@ -34,7 +34,7 @@ final class ParcelLinkTests: XCTestCase {
         XCTAssertNil(viewed.package.trackingNumber)
         XCTAssertEqual(viewed.package.numberHint, ParcelNumberHint(head: "", tail: "3456"))
         XCTAssertEqual(viewed.package.carrier, .dpd)
-        XCTAssertEqual(viewed.package.carrierData.senderName, "Example Shop")
+        XCTAssertNil(viewed.package.carrierData.senderName)
         XCTAssertEqual(viewed.package.carrierData.weightKg, 1.2)
         XCTAssertEqual(viewed.package.trackingEvents.first?.stage, .inTransit)
 
@@ -129,7 +129,7 @@ final class ParcelLinkTests: XCTestCase {
         XCTAssertNil(parcel.dpdPostcode)
         XCTAssertFalse(parcel.isArchived)
         XCTAssertFalse(parcel.notificationsMuted)
-        XCTAssertEqual(parcel.carrierData?.senderName, "Example Shop")
+        XCTAssertNil(parcel.carrierData?.senderName)
         XCTAssertEqual(parcel.carrierData?.weightKg, 1.2)
         XCTAssertEqual(parcel.carrierData?.destinationCountry, "CH")
         XCTAssertEqual(parcel.trackingEvents, package.trackingEvents)

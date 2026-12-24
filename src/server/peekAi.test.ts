@@ -423,6 +423,8 @@ describe('the model', () => {
     expect(days('IT', [2029], 'poste-italiane')).not.toContain('2029-01-02');
     // Réunion keeps France's holidays, and 20 December.
     expect(days('RE', [2026])).toEqual([...days('FR', [2026]), '2026-12-20'].sort());
+    // DPD's Swiss depots close on 2 January, which most cantons don't keep.
+    expect(days('CH', [2027], 'dpd-ch').filter((day) => !days('CH', [2027]).includes(day))).toEqual(['2027-01-02']);
     // Amazon closes on Christmas Day, and in the US on New Year's Day and Thanksgiving, on no weekday instead.
     expect(days('DE', [2026], 'amazon-order')).toEqual(['2026-12-25']);
     expect(days('US', [2027], 'amazon-shipping')).toEqual(['2027-01-01', '2027-11-25', '2027-12-25']);

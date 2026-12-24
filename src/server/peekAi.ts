@@ -629,6 +629,8 @@ const CARRIER_HOLIDAYS: Record<string, { country: string; also: Holidays } | { i
   'canada-post': { country: 'CA', also: { days: (y) => [y.easter(1), y.date(9, 30), y.date(11, 11)] } },
   brt: { country: 'IT', also: ITALIAN_EVES },
   'poste-italiane': { country: 'IT', also: { days: (y) => [...ITALIAN_EVES.days(y), ...mod(y.date(1, 2) + 3, 7) === 5 ? [y.date(1, 2)] : []] } },
+  // Its depots stay closed on 2 January too, a holiday in some cantons only (https://www.dpd.com/ch/en/).
+  'dpd-ch': { country: 'CH', also: { days: (y) => [y.date(1, 2)] } },
   'amazon-logistics': { instead: amazonHolidays },
   'amazon-order': { instead: amazonHolidays },
   'amazon-shipping': { instead: amazonHolidays },

@@ -85,6 +85,12 @@
       "pattern": "^IKEA1[0-9]{9}(?:[0-9]{4})?$"
     },
     {
+      "shop": "ikea",
+      "shape": "IKEA's order number alone: 10 digits that start 163 to 169, which its counter reached a few months after the public number above. One that passes DHL Express's check digit is left alone, as its waybills have 10 digits too.",
+      "pattern": "^16[3-9][0-9]{7}$",
+      "unlessCheckDigit": "dhl-express"
+    },
+    {
       "shop": null,
       "shape": "19 digits that start 51, as Taobao's orders (tousu.sina.com.cn/complaint/view/17397453637), or 69, as Douyin's (developer.aliyun.com/article/1768033): no shop is named. OCA's have 0000 after the 5th digit.",
       "pattern": "^(?:51|69)(?![0-9]{3}0000)[0-9]{17}$"

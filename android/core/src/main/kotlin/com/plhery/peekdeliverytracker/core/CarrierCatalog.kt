@@ -2601,7 +2601,8 @@ class CarrierCatalog private constructor(
          * carrier answered for (`unansweredShape` in src/peek/lookup/reading.ts). */
         private fun unansweredOrder(normalized: String): NonTrackingShape? {
             val rule = readingRules?.unansweredOrders?.firstOrNull {
-                matches(normalized, it.pattern) && !(it.unlessCheckDigit == "gs1" && gs1CheckDigitHolds(normalized))
+                matches(normalized, it.pattern) && !(it.unlessCheckDigit == "gs1" && gs1CheckDigitHolds(normalized)) &&
+                    !(it.unlessCheckDigit == "dhl-express" && checksumPasses("dhl-express", normalized) == true)
             } ?: return null
             return rule.shop?.let(NonTrackingShape::Order) ?: NonTrackingShape.OrderReference
         }

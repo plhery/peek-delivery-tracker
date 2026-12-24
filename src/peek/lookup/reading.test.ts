@@ -404,7 +404,13 @@ describe('a looked-up number no carrier answered for', () => {
     ['IKEA15928634590010', { kind: 'order', shop: 'ikea' }],
     ['IKEA159286345900', null],
     ['IKEA0592863459', null],
+    // Its order number alone, in the part of the counter in use: not with DHL Express's check digit, nor from another part.
+    ['1645728391', { kind: 'order', shop: 'ikea' }],
+    ['1645728394', null],
     ['1592863459', null],
+    ['1628728391', null],
+    ['1705728391', null],
+    ['16457283910', null],
     // Taobao's or Douyin's 19 digits name no shop; OCA's four zeros after the fifth digit leave a number alone.
     ['5113812345678906727', { kind: 'orderReference' }],
     ['6949590647158888888', { kind: 'orderReference' }],
@@ -421,7 +427,7 @@ describe('a looked-up number no carrier answered for', () => {
     // Made-up digits, the same on every run.
     let seed = 7;
     const digits = (length: number) => Array.from({ length }, () => (seed = (seed * 48271) % 2147483647) % 10).join('');
-    const starts = [['82', 14], ['58', 16], ['261', 18], ['IKEA1', 9], ['IKEA1', 13], ['51', 17], ['69', 17]] as const;
+    const starts = [['82', 14], ['58', 16], ['261', 18], ['IKEA1', 9], ['IKEA1', 13], ['164', 7], ['51', 17], ['69', 17]] as const;
     let noted = 0;
     for (const [start, length] of starts) {
       for (let count = 0; count < 400; count += 1) {

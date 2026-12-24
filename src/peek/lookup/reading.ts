@@ -213,6 +213,12 @@ function gs1CheckDigitHolds(digits: string): boolean {
   return (10 - (sum % 10)) % 10 === Number(digits.at(-1));
 }
 
+/** Whether 10 digits are a DHL Express waybill's: the last is what the nine before it leave when divided by 7. */
+const dhlExpressCheckDigitHolds = (digits: string) => Number(digits.slice(0, -1)) % 7 === Number(digits.at(-1));
+
+/** The check digits that leave an unanswered order number's shape alone, by the name `unlessCheckDigit` gives. */
+const CHECK_DIGITS: Record<string, (digits: string) => boolean> = { gs1: gs1CheckDigitHolds, 'dhl-express': dhlExpressCheckDigitHolds };
+
 const isOrderReference = (normalized: string) => ORDER_REFERENCE.test(normalized)
   && !(rules.orderReference.unlessCheckDigit === 'gs1' && gs1CheckDigitHolds(normalized));
 
@@ -403,7 +409,7 @@ export function nonTrackingShape(normalized: string): NonTrackingShape | null {
  */
 export function unansweredShape(normalized: string): NonTrackingShape | null {
   const order = UNANSWERED_ORDERS.find(({ pattern, unlessCheckDigit }) => pattern.test(normalized)
-    && !(unlessCheckDigit === 'gs1' && gs1CheckDigitHolds(normalized)));
+    && !(unlessCheckDigit && CHECK_DIGITS[unlessCheckDigit]?.(normalized)));
   if (order) return order.shop ? { kind: 'order', shop: order.shop } : { kind: 'orderReference' };
   return nonTrackingShape(normalized);
 }

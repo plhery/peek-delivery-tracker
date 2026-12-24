@@ -1036,6 +1036,14 @@ export class SupabaseClient {
     });
   }
 
+  /** Removes a phone's registration by its token alone, from whichever account has it. */
+  async forgetNativePushDevice(token: string, transport: NativePushTransport): Promise<void> {
+    await this.request(`/rest/v1/native_push_devices?${query({ token: `eq.${token}`, transport: `eq.${transport}` })}`, {
+      method: 'DELETE',
+      prefer: 'return=minimal',
+    });
+  }
+
   /**
    * Each package's newest scans, enough to tell a generated track by (`generatedScans`), a carrier's
    * repeats of a scan (`repeatedScans`), its notices in the stage of the scan before them (`stageNotices`),

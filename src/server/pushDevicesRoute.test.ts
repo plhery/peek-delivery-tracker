@@ -2,6 +2,7 @@ import { createECDH, generateKeyPairSync, randomBytes } from 'node:crypto';
 import { NextRequest } from 'next/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import webpush from 'web-push';
+import { DELETE as FORGET } from '../../app/api/public/push/devices/route';
 import { DELETE, POST } from '../../app/api/push/devices/route';
 import { SupabaseAuthenticator } from './auth';
 import { FcmClient } from './fcm';
@@ -253,5 +254,61 @@ describe('an Android phone without Google\'s services', () => {
     for (const line of lines) {
       for (const secret of ['synthetic-endpoint', keys.p256dh, keys.auth, token]) expect(line).not.toContain(secret);
     }
+  });
+});
+
+describe('a phone that signed out while the server could not be reached', () => {
+  let address = 0;
+  const forget = (body: unknown, headers: Record<string, string> = {}) => FORGET(new NextRequest('https://delivery.example/api/public/push/devices', {
+    method: 'DELETE',
+    headers: { 'content-type': 'application/json', 'x-real-ip': `192.0.2.${++address}`, ...headers },
+    body: JSON.stringify(body),
+  }), { params: Promise.resolve({}) });
+  const removal = () => vi.spyOn(SupabaseServiceClient.prototype, 'request').mockResolvedValue(null);
+
+  beforeEach(() => { vi.stubEnv('TRUST_PROXY_HEADERS', 'true'); });
+
+  it.each([
+    ['an iPhone\'s, sent without a transport', { token: apnsToken.toUpperCase() }, apnsToken, 'apns'],
+    ['an Android phone\'s, letter case kept', { token: fcmToken, transport: 'fcm' }, fcmToken, 'fcm'],
+    ['an inbox phone\'s', { token: 'Ab0_-'.repeat(8) + 'xyz', transport: 'inbox' }, 'Ab0_-'.repeat(8) + 'xyz', 'inbox'],
+  ])('leaves its account\'s notifications by its token alone: %s', async (_name, body, token, transport) => {
+    const asked = removal();
+    const response = await forget(body);
+    expect(response.status).toBe(200);
+    expect(response.headers.get('cache-control')).toBe('no-store');
+    // The same answer whether or not an account had it: the database is asked to return nothing.
+    expect(await response.json()).toEqual({ ok: true });
+    expect(SupabaseAuthenticator.prototype.validate).not.toHaveBeenCalled();
+    // One registration, and nothing of the alerts the phone holds on parcel links.
+    expect(asked).toHaveBeenCalledOnce();
+    const [path, options] = asked.mock.calls[0]!;
+    expect(path.split('?')[0]).toBe('/rest/v1/native_push_devices');
+    expect(Object.fromEntries(new URLSearchParams(path.split('?')[1]))).toEqual({ token: `eq.${token}`, transport: `eq.${transport}` });
+    expect(options).toEqual({ method: 'DELETE', prefer: 'return=minimal' });
+  });
+
+  it.each([
+    ['no token', {}],
+    ['a token too short', { token: 'ab'.repeat(8) }],
+    ['a token with a character none has', { token: `${fcmToken},*`, transport: 'fcm' }],
+    ['a list of tokens', { token: [apnsToken] }],
+    ['an unknown transport', { token: fcmToken, transport: 'gcm' }],
+  ])('removes nothing for %s', async (_name, body) => {
+    const asked = removal();
+    expect((await forget(body)).status).toBe(400);
+    expect(asked).not.toHaveBeenCalled();
+  });
+
+  it('is limited by address, refuses another site\'s page, and never logs the token', async () => {
+    const asked = removal();
+    expect((await forget({ token: apnsToken }, { origin: 'https://elsewhere.example', 'sec-fetch-site': 'cross-site' })).status).toBe(403);
+    expect(asked).not.toHaveBeenCalled();
+    const statuses = [];
+    for (let attempt = 0; attempt < 21; attempt += 1) statuses.push((await forget({ token: apnsToken }, { 'x-real-ip': '203.0.113.9' })).status);
+    expect(statuses).toEqual([...Array<number>(20).fill(200), 429]);
+    const lines = [...vi.mocked(console.log).mock.calls, ...vi.mocked(console.error).mock.calls].map((line) => line.map(String).join(' '));
+    expect(lines.some((line) => line.includes('/api/public/push/devices'))).toBe(true);
+    for (const line of lines) expect(line).not.toContain(apnsToken);
   });
 });

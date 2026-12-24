@@ -160484,6 +160484,48 @@
         }
       }
     },
+    "/api/public/push/devices": {
+      "delete": {
+        "operationId": "forgetNativePushDevice",
+        "summary": "Take a phone off the notifications of the account it was left on, without a sign-in",
+        "description": "For an app that signed out while the server could not be reached. Knowing the device token is the right to it. The phone's alerts on parcel links stay, and the answer is the same when no account had the token.",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeleteNativePushDeviceRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "No account's notifications go to this phone",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "429": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "502": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "503": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        }
+      }
+    },
     "/api/public/push/inbox": {
       "post": {
         "operationId": "takePushInbox",

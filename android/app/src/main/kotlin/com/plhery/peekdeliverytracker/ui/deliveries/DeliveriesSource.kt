@@ -1332,6 +1332,12 @@ class PageWork {
     /** Another text fills the Add sheet with `id`: nothing came of its numbers yet. */
     fun startSeveral(id: UUID) {
         choices -= id
+        heldAll -= id
+    }
+
+    /** The Add sheet with `id` stays for the numbers past those it added: what it added is where it began ([beganWith]). */
+    fun goOn(id: UUID) {
+        additions.remove(id)?.let { beginnings[id] = it }
     }
 
     /**

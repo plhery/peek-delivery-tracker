@@ -57,8 +57,11 @@ export type CheckReason = 'opened' | 'refresh';
 export type CarrierAskReason = 'guess' | 'several' | 'none';
 /** Which of the question's buttons was tapped: a carrier by its place, or "Another carrier". */
 export type CarrierAskSpot = 'first' | 'second' | 'third' | 'other';
-/** Which of a pasted text's several numbers Add added: all of them, some or one, sent with `add-several-add`. */
-export type AddSeveralReason = 'all' | 'some' | 'one';
+/**
+ * Which of a pasted text's several numbers Add added: all of them, some or one, or those it offered with more left in
+ * the field, sent with `add-several-add`.
+ */
+export type AddSeveralReason = 'all' | 'some' | 'one' | 'more';
 /** A link to a number whose number stood in the address (`/track/<number>`), sent with the `track-link-*` events. */
 export type TrackLinkReason = 'address';
 /** Sent with `parcel-carrier-link` where the parcel's page says that its carrier refuses every check. */

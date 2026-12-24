@@ -1524,6 +1524,14 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     func severalNumbers(in raw: String, country: String? = ParcelLookupCountry.hint()) -> [NumberInText] {
         let key = "\(country ?? "")\n\(raw)" as NSString
         if let memo = severalRead.object(forKey: key) { return memo.value }
+        let every = everyNumber(in: raw, country: country)
+        let several = every.count > 1 ? Array(every.prefix(Self.mostNumbers)) : []
+        severalRead.setObject(Memo(several), forKey: key)
+        return several
+    }
+
+    /// Every parcel's number a text names, once each, past the most Add offers at once too.
+    private func everyNumber(in raw: String, country: String?) -> [NumberInText] {
         var each: [NumberInText] = []
         for number in listOfNumbers(raw) ?? Self.linkedNumbersOnce(numbers(in: raw)) {
             guard !isAmazonTrackingNumber(number.normalized), !requiresAmazonAccount(number.match.carrier),
@@ -1532,9 +1540,27 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
                   !each.contains(where: { $0.normalized == number.normalized }) else { continue }
             each.append(number)
         }
-        let several = each.count > 1 ? Array(each.prefix(Self.mostNumbers)) : []
-        severalRead.setObject(Memo(several), forKey: key)
-        return several
+        return each
+    }
+
+    /// What stays in Add's field once the numbers it offered are added (`textPastOffered` in src/lib/severalNumbers.ts):
+    /// the text past them, as typed, from the line after the last of them, or from right behind it where the next one
+    /// shares its line. Where that text names one of them again, or loses the label that told the others, the others stay
+    /// alone, one per line. Empty where the text names no more.
+    func textPastOffered(in raw: String, country: String? = ParcelLookupCountry.hint()) -> String {
+        let every = everyNumber(in: raw, country: country)
+        let offered = every.prefix(Self.mostNumbers), left = every.dropFirst(Self.mostNumbers)
+        guard !left.isEmpty else { return "" }
+        let ends = offered.compactMap { raw.range(of: $0.match.trackingNumber, options: [.backwards, .literal])?.upperBound }
+        let past = raw[(ends.max() ?? raw.startIndex)...]
+        let separates = { (character: Character) in character.isWhitespace || character == "," || character == ";" }
+        let typed = [past.drop { !$0.isNewline }, past.drop { !separates($0) }].map { Self.trimmed(String($0.drop(while: separates))) }
+        return typed.first { rest in
+            var named = everyNumber(in: rest, country: country).map(\.normalized)
+            // One alone is read as if typed.
+            if named.isEmpty { named = [Self.normalize(readTrackingInput(rest).trackingNumber)] }
+            return named.starts(with: left.map(\.normalized)) && !offered.contains { named.contains($0.normalized) }
+        } ?? left.map(\.match.trackingNumber).joined(separator: "\n")
     }
 
     /// The numbers of a list with nothing else in it, one per line or parted by commas, whatever carrier their shapes fit.

@@ -171,6 +171,34 @@ import XCTest
         XCTAssertFalse(add.closed)
     }
 
+    func testNumbersPastTheMostOfferedStayInTheFieldForAnotherTap() async throws {
+        let many = [Self.ups] + (1...11).map { "0000000000\(1040 + $0)" }
+        let add = try await open(many.joined(separator: "\n"))
+        try await press("Add 10 parcels")
+        try await wait("The rest isn't offered") { self.element("Add 2 parcels") != nil }
+        XCTAssertFalse(add.closed)
+        XCTAssertEqual(add.sent.map(\.number), Array(many.prefix(10)))
+        XCTAssertNil(element(ending: Self.ups), "A number just added is offered no more")
+        try await press("Add 2 parcels")
+        try await wait("Add stayed open") { add.closed }
+        XCTAssertEqual(add.sent.map(\.number), many)
+        XCTAssertEqual(Set(add.sent.map(\.label)), ["Shoes"])
+        XCTAssertEqual(add.added, [add.ids[many[0]], add.ids[many[10]]])
+    }
+
+    func testTheDaysLimitKeepsTheNumbersPastTheMostOffered() async throws {
+        let many = [Self.ups] + (1...11).map { "0000000000\(1040 + $0)" }
+        let add = try await open(many.joined(separator: "\n"))
+        add.refusals[many[1]] = (429, #"{"error":"Today’s allowance is used up","scope":"daily"}"#)
+        try await press("Add 10 parcels")
+        let limit = localizer.errorMessage(DeliveryAPIError.allowanceUsed)
+        try await wait("What was added isn't told") { self.element(containing: "Added 1 of 10. \(limit)") != nil }
+        XCTAssertFalse(add.closed)
+        add.refusals = [:]
+        try await press("Add 9 parcels")
+        try await wait("The rest isn't offered") { self.element("Add 2 parcels") != nil }
+    }
+
     func testAnOrderTakesTheFirstNumberAndTheOthersStandBesideIt() async throws {
         let order = ParcelOrder(id: UUID(), label: "Desk lamp", note: nil, createdAt: "2026-12-01T09:00:00.000Z")
         let add = try await open(Self.message, order: order)

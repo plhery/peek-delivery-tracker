@@ -1231,6 +1231,26 @@ class AddParcelTest {
     }
 
     @Test
+    fun numbersPastTheMostOfferedStayInTheFieldForAnotherTap() {
+        val many = listOf(ups) + (1..11).map { "0000000000${1040 + it}" }
+        show { addedId = null }
+        open()
+        type(many.joinToString("\n"))
+        node(ADD_NAME).performTextReplacement("Shoes")
+        settle()
+        assertEquals(text("link.bring.add.many", mapOf("count" to 10)), description(ADD_SAVE))
+        save()
+        assertEquals(many.take(10), source.additions.map { it.trackingNumber })
+        assertFalse("A number just added is offered no more", exists(numberRowTag(ups)))
+        assertEquals(text("link.bring.add.many", mapOf("count" to 2)), description(ADD_SAVE))
+        save()
+        assertClosed()
+        assertEquals(many, source.additions.map { it.trackingNumber })
+        assertEquals(setOf("Shoes"), source.additions.map { it.label }.toSet())
+        assertEquals(listOf("more" to DeliveryAnalytics.Outcome.Success, "all" to DeliveryAnalytics.Outcome.Success), countedTogether())
+    }
+
+    @Test
     fun aNumberLeftOutIsNotAddedAndTheOneLeftGoesAsIfTypedAlone() {
         show()
         open()

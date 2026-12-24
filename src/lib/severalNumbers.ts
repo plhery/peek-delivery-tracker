@@ -1,7 +1,7 @@
 import { certainNumbers, linkedNumbersOnce, numberAlone, withListedNumbers, type NumberInText } from '../peek/lookup/reading';
 import type { CarrierFrom, CarrierId, NewParcelInput } from '../types';
 import { isAmazonTrackingNumber, requiresAmazonAccount } from './amazon';
-import { carrierRequirements, isPickupCode, notTrackingNumber, requirementSatisfied } from './carriers';
+import { carrierRequirements, isPickupCode, normalizeTrackingNumber, notTrackingNumber, readTrackingInput, requirementSatisfied } from './carriers';
 import { initialPostcodeCountry, postcodeFieldFor, sentPostcodeCountry } from './postcodeCountry';
 import { linkedPostcode, rememberedPostcodeField, type GivenPostcode } from './postcodeMemory';
 
@@ -24,17 +24,48 @@ function listed(text: string): NumberInText[] | null {
   return numbers.length > 1 && numbers.every((number) => number !== null) && !brokenOverLines(text, numbers) ? numbers : null;
 }
 
-/**
- * The parcels' numbers a text pasted in Add names, when there are several: a list of numbers, or those a message names,
- * read as an email's, or that one of its tracking labels lists. One that Add adds only with more, or never, is left out: Amazon's own, a pickup code, a phone's.
- */
-export function severalNumbers(text: string, country: string | null): NumberInText[] {
+/** Every parcel's number a text names, once each, past the most Add offers at once too. */
+function everyNumber(text: string, country: string | null): NumberInText[] {
   if (!text.trim()) return [];
   const each = new Map((listed(text) ?? linkedNumbersOnce(withListedNumbers(certainNumbers(text), text)))
     .filter(({ normalized, match }) => !isAmazonTrackingNumber(normalized) && !requiresAmazonAccount(match.carrier)
       && !isPickupCode(normalized) && !notTrackingNumber(normalized, country))
     .map((number) => [number.normalized, number]));
-  return each.size > 1 ? [...each.values()].slice(0, MOST_NUMBERS) : [];
+  return [...each.values()];
+}
+
+/**
+ * The parcels' numbers a text pasted in Add names, when there are several: a list of numbers, or those a message names,
+ * read as an email's, or that one of its tracking labels lists. One that Add adds only with more, or never, is left out: Amazon's own, a pickup code, a phone's.
+ */
+export function severalNumbers(text: string, country: string | null): NumberInText[] {
+  const every = everyNumber(text, country);
+  return every.length > 1 ? every.slice(0, MOST_NUMBERS) : [];
+}
+
+/**
+ * What stays in Add's field once the numbers it offered are added: the text past them, as typed, from the line after the
+ * last of them, or from right behind it where the next one shares its line. Where that text names one of them again, or
+ * loses the label that told the others, the others stay alone, one per line. Empty where the text names no more.
+ */
+export function textPastOffered(text: string, country: string | null): string {
+  const every = everyNumber(text, country);
+  const offered = every.slice(0, MOST_NUMBERS), left = every.slice(MOST_NUMBERS);
+  if (!left.length) return '';
+  const past = text.slice(Math.max(0, ...offered.map(({ match: { trackingNumber } }) => {
+    const index = text.lastIndexOf(trackingNumber);
+    return index < 0 ? 0 : index + trackingNumber.length;
+  })));
+  const namesTheOthers = (rest: string) => {
+    const named = everyNumber(rest, country).map(({ normalized }) => normalized);
+    // One alone is read as if typed.
+    if (!named.length) named.push(normalizeTrackingNumber(readTrackingInput(rest).trackingNumber));
+    return left.every(({ normalized }, index) => named[index] === normalized)
+      && !offered.some(({ normalized }) => named.includes(normalized));
+  };
+  return [past.replace(/^[^\r\n]*/, ''), past.replace(/^[^\s,;]*/, '')]
+    .map((rest) => rest.replace(/^[\s,;]+/, '').trimEnd()).find(namesTheOthers)
+    ?? left.map(({ match }) => match.trackingNumber).join('\n');
 }
 
 /**

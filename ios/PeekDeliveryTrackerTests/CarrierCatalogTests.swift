@@ -3486,6 +3486,24 @@ extension CarrierCatalogTests {
         }
     }
 
+    /// What stays in Add's field past the numbers it offers at once (shared/reading.json), as on the website.
+    func testTheTextPastTheNumbersOfferedStaysAsTheWebsiteLeavesIt() throws {
+        struct Example: Decodable {
+            let text: String
+            let country: String?
+            let left: String
+        }
+        struct File: Decodable {
+            let past: [Example]
+        }
+        let url = try XCTUnwrap(Bundle.main.url(forResource: "Reading", withExtension: "json"))
+        let file = try JSONDecoder().decode(File.self, from: Data(contentsOf: url))
+        XCTAssertGreaterThan(file.past.count, 5)
+        for example in file.past {
+            XCTAssertEqual(catalog.textPastOffered(in: example.text, country: example.country), example.left, String(reflecting: example.text))
+        }
+    }
+
     /// A link encoded inside another writes its "=" as "%3D": the escape is no part of the number after it, in the link or
     /// in the rest of one wrapped onto the next line, while a number the encoded link names is still read, as on the web.
     func testNoNumberIsReadOutOfAPercentEscapeInALink() {

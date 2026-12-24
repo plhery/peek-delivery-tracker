@@ -1249,6 +1249,9 @@ struct AddParcelView: View {
     /// The parcels' numbers the field names, when it names two or more: all are added, but those left out.
     private var several: [NumberInText] { catalog.severalNumbers(in: trackingInput) }
 
+    /// What stays in the field once those offered are added: the numbers past the most Add offers at once.
+    private var textPast: String { several.isEmpty ? "" : catalog.textPastOffered(in: trackingInput) }
+
     /// The order this sheet adds the number of: the parcel takes its place, named as it is.
     private var orderForNumber: ParcelOrder? { orderTaken ? nil : openedFor }
 
@@ -1845,6 +1848,18 @@ struct AddParcelView: View {
         }
     }
 
+    /// Once those offered are added, the numbers past them stay in the field under the same name, for Add's next press; once
+    /// Add closes, the list shows the first of those added.
+    private func goOn(with text: String, added: UUID?) {
+        if let added {
+            orderTaken = true
+            onAdded(added)
+        }
+        saving = false
+        addingTogether = false
+        fill(SharedParcelDraft(label: label, trackingInput: text))
+    }
+
     /// Adds the numbers picked, one after the other, all under the name given; the first becomes the order this sheet adds
     /// the number of. One followed already is passed over; where one fails, as at the day's limit, those added say so and
     /// the others stay picked. One that is refused is named, and a new try leaves it for last.
@@ -1873,7 +1888,9 @@ struct AddParcelView: View {
                         choice.hold([number.normalized])
                     }
                 }
-                DeliveryAnalytics.shared.action("add-several-add", .success, reason: reason)
+                let past = textPast
+                DeliveryAnalytics.shared.action("add-several-add", .success, reason: past.isEmpty ? reason : "more")
+                guard past.isEmpty else { return goOn(with: past, added: first) }
                 guard let first else {
                     saving = false
                     addingTogether = false
@@ -1960,9 +1977,11 @@ struct AddParcelView: View {
                     asTyped: parsed.unrecognized
                 )
                 if parsed.unrecognized { DeliveryAnalytics.shared.action("parcel-add-unrecognized") }
-                if !several.isEmpty { DeliveryAnalytics.shared.action("add-several-add", .success, reason: "one") }
+                let past = textPast
+                if !several.isEmpty { DeliveryAnalytics.shared.action("add-several-add", .success, reason: past.isEmpty ? "one" : "more") }
                 // That one went with a parcel, never the number itself.
                 if added.deliveryAddress != nil { DeliveryAnalytics.shared.action("house-number-given", spot: "add") }
+                guard past.isEmpty else { return goOn(with: past, added: parcel.id) }
                 onAdded(parcel.id)
                 dismiss()
             } catch where error.isCancellation {

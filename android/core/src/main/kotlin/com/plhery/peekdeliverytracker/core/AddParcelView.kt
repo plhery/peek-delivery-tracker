@@ -225,6 +225,9 @@ data class ParcelAddition(
     /** The parcels' numbers the field names, when it names two or more: all are added, but those left out. */
     val several: List<NumberInText> get() = catalog.severalNumbers(trackingInput, deviceLookupCountry)
 
+    /** What stays in the field once those offered are added: the numbers past the most Add offers at once. */
+    val textPast: String get() = if (several.isEmpty()) "" else catalog.textPastOffered(trackingInput, deviceLookupCountry)
+
     /** The numbers of several to add. */
     val picked: List<NumberInText> get() = choice.picked(several)
 

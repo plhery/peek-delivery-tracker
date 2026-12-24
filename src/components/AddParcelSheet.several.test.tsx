@@ -237,6 +237,65 @@ describe('Add given several numbers', () => {
     expect(onAdd.mock.calls.map(([{ trackingNumber }]) => trackingNumber)).toEqual([UPS, POST, POST]);
   });
 
+  describe('more than it offers at once', () => {
+    const MANY = Array.from({ length: 12 }, (_, index) => `0000000000${1040 + index}`);
+    const field = () => screen.getByRole('textbox', { name: /tracking number or link/i });
+    const numbers = (onAdd: ReturnType<typeof sheet>['onAdd']) => onAdd.mock.calls.map(([{ trackingNumber }]) => trackingNumber);
+
+    it('leaves the rest in the field as typed, for another tap under the same name', async () => {
+      const { onAdd, onClose, onAdded, user } = sheet({ initialTrackingInput: MANY.join('\n') });
+      await user.type(screen.getByRole('textbox', { name: /What’s inside|Title|Name/i }), 'Shoes');
+      await user.click(screen.getByRole('button', { name: 'Add 10 parcels' }));
+      await user.click(await screen.findByRole('button', { name: 'Add 2 parcels' }));
+      await waitFor(() => expect(onClose).toHaveBeenCalledOnce());
+      expect(numbers(onAdd)).toEqual(MANY);
+      expect(new Set(onAdd.mock.calls.map(([{ label }]) => label))).toEqual(new Set(['Shoes']));
+      expect(onAdded).toHaveBeenCalledExactlyOnceWith(`id-${MANY[10]}`);
+      expect(counted()).toEqual([['add-several-shown'], ['add-several-add', 'success', undefined, 'more'], ['add-several-add', 'success', undefined, 'all']]);
+    });
+
+    it('closes for what it added when the rest is left there', async () => {
+      const { onAdd, onAdded, onClose, user } = sheet({ initialTrackingInput: [...MANY.slice(0, 10), '0000 0000 0010 50'].join('\n') });
+      await user.click(screen.getByRole('button', { name: 'Add 10 parcels' }));
+      await waitFor(() => expect(field()).toHaveValue('0000 0000 0010 50'));
+      expect(onClose).not.toHaveBeenCalled();
+      expect(screen.getByRole('button', { name: 'Add parcel' })).toBeEnabled();
+      await user.click(screen.getByRole('button', { name: 'Close' }));
+      expect(onClose).toHaveBeenCalledOnce();
+      expect(onAdded).toHaveBeenCalledExactlyOnceWith(`id-${MANY[0]}`);
+      expect(numbers(onAdd)).toEqual(MANY.slice(0, 10));
+    });
+
+    it('leaves it too after the one picked of those offered, with none of what was given for that one', async () => {
+      const order = { id: 'order-1', label: 'Lamp' } as Parameters<typeof AddParcelSheet>[0]['order'];
+      const { onAdd, user } = sheet({ order, initialTrackingInput: MANY.slice(0, 11).join('\n') });
+      for (const box of screen.getAllByRole('checkbox').slice(1)) await user.click(box);
+      await pickCarrier(user, screen.getByRole('button', { name: /(Change|Choose)$/ }), 'UPS');
+      await user.click(screen.getByRole('button', { name: 'Add tracking number' }));
+      await waitFor(() => expect(field()).toHaveValue(MANY[10]));
+      await user.click(screen.getByRole('button', { name: 'Add tracking number' }));
+      await waitFor(() => expect(onAdd).toHaveBeenCalledTimes(2));
+      expect(onAdd.mock.calls.map(([{ trackingNumber, carrier, orderId }]) => [trackingNumber, carrier, orderId]))
+        .toEqual([[MANY[0], 'ups', 'order-1'], [MANY[10], 'unknown', undefined]]);
+      expect(counted().at(-1)).toEqual(['add-several-add', 'success', undefined, 'more']);
+    });
+
+    it('keeps the whole text where one fails, as at the day’s limit', async () => {
+      let limit = true;
+      const onAdd = vi.fn(async ({ trackingNumber }: { trackingNumber: string }) => {
+        if (trackingNumber === MANY[3] && limit) throw Object.assign(new Error('Today’s tracking allowance is used up'), { status: 429, scope: 'daily' });
+        return { id: trackingNumber };
+      });
+      const { user } = sheet({ onAdd, initialTrackingInput: MANY.join('\n') });
+      await user.click(screen.getByRole('button', { name: 'Add 10 parcels' }));
+      expect((await screen.findByRole('alert')).textContent).toMatch(/^Added 3 of 10\. ./);
+      expect(field()).toHaveValue(MANY.join('\n'));
+      limit = false;
+      await user.click(screen.getByRole('button', { name: 'Add 7 parcels' }));
+      await waitFor(() => expect(field()).toHaveValue(MANY.slice(10).join('\n')));
+    });
+  });
+
   it('gives an order its first number and adds the other beside it', async () => {
     const order = { id: 'order-1', label: 'Lamp' } as Parameters<typeof AddParcelSheet>[0]['order'];
     const { onAdd, user } = sheet({ order });

@@ -1299,7 +1299,9 @@ internal class DeliveriesState(
             // That one went with a parcel, never the number itself.
             if (form.sentDeliveryAddress != null) source.action(HOUSE_NUMBER_GIVEN, spot = "add")
             if (form.parsed.unrecognized) source.action("parcel-add-unrecognized")
-            if (form.several.isNotEmpty()) source.action("add-several-add", DeliveryAnalytics.Outcome.Success, reason = "one")
+            if (form.several.isNotEmpty()) {
+                source.action("add-several-add", DeliveryAnalytics.Outcome.Success, reason = if (form.textPast.isEmpty()) "one" else "more")
+            }
             if (trackLink) source.action("track-link-add", spot = TRACK_LINK_SPOT)
             order?.let(::numbered)
             parcel.id
@@ -1338,7 +1340,7 @@ internal class DeliveriesState(
             if (added == 0) message else text("add.several.stopped", mapOf("count" to added, "total" to total, "message" to message))
         }
         val done = {
-            source.action("add-several-add", DeliveryAnalytics.Outcome.Success, reason = reason)
+            source.action("add-several-add", DeliveryAnalytics.Outcome.Success, reason = if (form.textPast.isEmpty()) reason else "more")
             if (trackLink) source.action("track-link-add", spot = TRACK_LINK_SPOT)
         }
         work.addTogether(request.id, numbers, source.scope, message, done) { number, first ->

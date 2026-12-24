@@ -853,11 +853,39 @@ class CarrierCatalog private constructor(
      * more, or never, is left out: Amazon's own, a pickup code, a placeholder or a phone's as it is dialled in [country].
      */
     fun severalNumbers(raw: String, country: String?): List<NumberInText> = memos.severalRead.getOrPut("${country.orEmpty()}\n$raw") {
-        val each = (listOfNumbers(raw) ?: linkedNumbersOnce(numbers(raw))).filter { number ->
+        val every = everyNumber(raw, country)
+        if (every.size > 1) every.take(MOST_NUMBERS) else emptyList()
+    }
+
+    /** Every parcel's number a text names, once each, past the most Add offers at once too. */
+    private fun everyNumber(raw: String, country: String?): List<NumberInText> =
+        (listOfNumbers(raw) ?: linkedNumbersOnce(numbers(raw))).filter { number ->
             !isAmazonTrackingNumber(number.normalized) && !requiresAmazonAccount(number.match.carrier) &&
                 !isPickupCode(number.normalized) && !isPlaceholderNumber(number.normalized) && !isPhoneNumber(number.normalized, country)
         }.distinctBy { it.normalized }
-        if (each.size > 1) each.take(MOST_NUMBERS) else emptyList()
+
+    /**
+     * What stays in Add's field once the numbers it offered are added (`textPastOffered` in src/lib/severalNumbers.ts):
+     * the text past them, as typed, from the line after the last of them, or from right behind it where the next one
+     * shares its line. Where that text names one of them again, or loses the label that told the others, the others stay
+     * alone, one per line. Empty where the text names no more.
+     */
+    fun textPastOffered(raw: String, country: String?): String {
+        val every = everyNumber(raw, country)
+        val offered = every.take(MOST_NUMBERS).map { it.normalized }
+        val left = every.drop(MOST_NUMBERS)
+        if (left.isEmpty()) return ""
+        val past = raw.substring(
+            every.take(MOST_NUMBERS).maxOf { (_, match) -> raw.lastIndexOf(match.trackingNumber).let { if (it < 0) 0 else it + match.trackingNumber.length } },
+        )
+        val separates = { character: Char -> isSpace(character.code) || character == ',' || character == ';' }
+        return listOf(past.dropWhile { it != '\r' && it != '\n' }, past.dropWhile { !separates(it) })
+            .map { trimmed(it.dropWhile(separates)) }
+            .firstOrNull { rest ->
+                // One alone is read as if typed.
+                val named = everyNumber(rest, country).map { it.normalized }.ifEmpty { listOf(normalize(readTrackingInput(rest).trackingNumber)) }
+                named.take(left.size) == left.map { it.normalized } && offered.none { it in named }
+            } ?: left.joinToString("\n") { it.match.trackingNumber }
     }
 
     /** The numbers of a list with nothing else in it, one per line or parted by commas, whatever carrier their shapes fit. */

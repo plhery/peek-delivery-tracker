@@ -47,7 +47,7 @@ import { useTypingPause } from '../lib/typingPause';
 import { FoundNumber } from '../peek/lookup/FoundNumber';
 import { lookupCarrier } from '../lib/carrierDetection';
 import { useNumberRefusal } from '../lib/numberRefusal';
-import { oneOfSeveral, severalNumbers } from '../lib/severalNumbers';
+import { oneOfSeveral, severalNumbers, textPastOffered } from '../lib/severalNumbers';
 import { countHouseNumberGiven, useHouseNumberShown } from '../lib/houseNumberAsk';
 import { useHouseNumberCheck } from '../lib/houseNumberCheck';
 import type { ApiAuth } from '../lib/apiClient';
@@ -575,6 +575,16 @@ export function AddParcelSheet({
     forgetExistingParcel();
   }
 
+  /** Once those offered are added, the numbers past them stay in the field, as if just pasted, and nothing given before goes to them. */
+  function goOnWith(text: string) {
+    setTrackingInputValue(text);
+    setSettledTrackingInput(text);
+    setRecognitionNumber(normalizeTrackingNumber(readTrackingInput(text).trackingNumber));
+    setChosenCarrier({ carrier: 'auto' });
+    setTypedUrl('');
+    setSaving(false);
+  }
+
   /**
    * Adds the numbers picked, one after the other, all under the name given; one followed already is passed over. It stops
    * at one that fails, as at the day's limit, and says how many were added; one that was refused is named, and left for
@@ -615,12 +625,13 @@ export function AddParcelSheet({
           setChosenCarrier((current) => current.at === number.normalized ? { carrier: 'auto' } : current);
         }
       }
-      trackAction('add-several-add', 'success', undefined, reason);
+      const past = textPastOffered(trackingInputValue, dialling);
+      trackAction('add-several-add', 'success', undefined, past ? 'more' : reason);
       if (!mounted.current) return;
-      if (added) {
-        saved.current = first;
-        onClose();
-      } else {
+      if (first) saved.current = first;
+      if (past) goOnWith(past);
+      else if (added) onClose();
+      else {
         setHeldText(trackingInputValue);
         setSaving(false);
       }
@@ -685,11 +696,15 @@ export function AddParcelSheet({
         ...(order && !orderTaken.current ? { orderId: order.id } : {}),
       });
       if (parsedTracking.unrecognized) trackAction('parcel-add-unrecognized');
-      if (alone) trackAction('add-several-add', 'success', undefined, 'one');
+      const past = alone ? textPastOffered(trackingInputValue, dialling) : '';
+      if (alone) trackAction('add-several-add', 'success', undefined, past ? 'more' : 'one');
       if (asksHouseNumber && carrierInputValue('houseNumber').trim()) countHouseNumberGiven('add');
       if (!mounted.current) return;
       saved.current = parcel?.id ?? null;
-      onClose();
+      if (past) {
+        orderTaken.current = true;
+        goOnWith(past);
+      } else onClose();
     } catch (err) {
       if (!mounted.current) return;
       if (err instanceof ParcelAlreadyExistsError) {

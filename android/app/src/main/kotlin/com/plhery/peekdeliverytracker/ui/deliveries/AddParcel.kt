@@ -539,13 +539,6 @@ private fun AddParcelView(state: DeliveriesState, request: AddRequest, form: Add
     val scannerAvailable = LocalLabelScanner.current.available()
     val canScan by rememberUpdatedState(scannerAvailable)
 
-    // Saved: the list hears of the parcel, and Add goes down.
-    val added = work.added(request.id)
-    LaunchedEffect(added) {
-        if (added == null) return@LaunchedEffect
-        state.added(request, added)
-        state.closeAdd()
-    }
     // Of several numbers, a later one failed: Add stays, and once it closes the list shows the first of those added.
     val began = work.beganWith(request.id)
     LaunchedEffect(began) { if (began != null) state.added(request, began) }
@@ -680,6 +673,14 @@ private fun AddParcelView(state: DeliveriesState, request: AddRequest, form: Add
     actions.current = { current() }
     actions.reduceMotion = reduceMotion
     actions.saving = saving
+    // Saved: the list hears of the parcel, and Add goes down, or stays with the numbers past the most it offers at once.
+    val added = work.added(request.id)
+    val allHeld = work.allHeld(request.id)
+    LaunchedEffect(added, allHeld) {
+        if (added != null) state.added(request, added) else if (!allHeld) return@LaunchedEffect
+        val past = current().textPast
+        if (past.isNotEmpty()) actions.goOn(past) else if (added != null) state.closeAdd()
+    }
     // A change's spring covers that change only, as `withAnimation` does: what comes later moves on the form's own.
     SideEffect { motion.duration = null }
     // What another app shared while Add was up takes the field's place, as a paste does (`onChange(of: draft)`), once;
@@ -749,7 +750,7 @@ private fun AddParcelView(state: DeliveriesState, request: AddRequest, form: Add
     }
     AddAnnouncements(
         error, form.pasteFailures, spokenNotice(addition, localizer, shopNotice), spokenCarrierLine(addition, localizer),
-        held = if (work.allHeld(request.id)) localizer.text("add.several.held") else null,
+        held = if (allHeld) localizer.text("add.several.held") else null,
     )
 
     // What the title and Add leave the form, which the number's field needs.
@@ -959,6 +960,15 @@ private class AddActions(
         form.take(current().typing(text).settling(text))
         form.shopLinkAtOnce = form.trackingInput
         prepareRequiredDetails(form, current(), state.source.givenPostcodes)
+    }
+
+    /**
+     * `goOn(with:added:)`: once those offered are added, the numbers past them stay in the field under the same name, for
+     * Add's next press.
+     */
+    fun goOn(text: String) {
+        state.source.pageWork.goOn(request.id)
+        fill(form.label, text)
     }
 
     /** The scan button: the scanner opens over Add, the keyboard gone. */

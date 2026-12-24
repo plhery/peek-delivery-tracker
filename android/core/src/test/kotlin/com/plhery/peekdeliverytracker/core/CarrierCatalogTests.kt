@@ -3102,6 +3102,20 @@ class CarrierCatalogTests {
     @Serializable
     private data class ListedNumber(val number: String, val carrier: String)
 
+    @Serializable
+    private data class PastExample(val text: String, val country: String? = null, val left: String)
+
+    @Serializable
+    private data class PastExamples(val past: List<PastExample>)
+
+    /** What stays in Add's field past the numbers it offers at once (shared/reading.json), as on the website. */
+    @Test
+    fun theTextPastTheNumbersOfferedStaysAsTheWebsiteLeavesIt() {
+        val file = ApiJson.decodeFromString(PastExamples.serializer(), SharedResources.text("Reading.json"))
+        assertTrue(file.past.size > 5)
+        for (example in file.past) assertEquals(example.text, example.left, catalog.textPastOffered(example.text, example.country))
+    }
+
     /** [add]: what Add offers, where it isn't the same. */
     @Serializable
     private data class SeveralExample(val text: String, val country: String? = null, val numbers: List<ListedNumber>, val add: List<ListedNumber>? = null)

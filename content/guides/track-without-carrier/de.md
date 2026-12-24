@@ -10,7 +10,7 @@ updated: 2026-11-30
 Du musst nicht wissen, welcher Paketdienst dein Paket bringt: Füge die Sendungsnummer, den Tracking-Link oder die ganze Versandmail oder SMS ins Feld auf [Peek](/) ein. Peek fischt die Nummer aus dem Text, erkennt den Paketdienst an ihrer Form oder fragt die wahrscheinlichsten unter mehr als 5.500 Paketdiensten ab und öffnet die Sendungsseite — ganz ohne Konto.
 
 :::steps
-- Öffne peektracker.com | Im Feld unter „Wo ist mein Paket?“ steht „Nummer, Link oder Nachricht einfügen“.
+- Öffne peektracker.com | Im Feld unter „Wo ist mein Paket?“ steht „Nummer, Link oder Nachricht“.
 - Füge ein, was du hast | Wähle im Feld „Einfügen“, wenn dein Browser es anbietet, oder füge wie gewohnt ein. Beim ersten Besuch auf dem Handy erledigt „Einfügen und verfolgen“ beides auf einmal.
 - Prüfe, was Peek gelesen hat | Aus einem Text oder Link zeigt Peek die Nummer, die es übernommen hat; die Zeile unter dem Feld sagt, was es über den Paketdienst weiß.
 - Wähle „Verfolgen“ | Das Paket öffnet sich auf seiner eigenen Seite, und die Startseite listet es auf diesem Gerät.

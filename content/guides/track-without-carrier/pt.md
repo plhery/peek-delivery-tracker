@@ -10,7 +10,7 @@ updated: 2026-11-30
 Não precisas de saber a transportadora para seguir uma encomenda: cola o número de seguimento, a ligação de seguimento da transportadora ou o e-mail ou SMS de envio inteiro no campo do [Peek](/), e o Peek encontra o número, descobre a transportadora e abre a página da encomenda. Em peektracker.com não tens de criar conta, e o Peek segue encomendas de mais de 5500 transportadoras.
 
 :::steps
-- Abre peektracker.com | O campo por baixo de «Onde está a minha encomenda?» diz «Cola um número, ligação ou mensagem».
+- Abre peektracker.com | O campo por baixo de «Onde está a minha encomenda?» diz «Cola número, ligação ou mensagem».
 - Cola o que tiveres | Escolhe «Colar» no campo quando o navegador o oferecer, ou cola como de costume. Na primeira visita num telemóvel, «Colar e seguir» faz as duas coisas de uma vez.
 - Confirma o que o Peek leu | A partir de um texto ou de uma ligação, o Peek mostra o número que retirou; a linha por baixo do campo diz o que sabe sobre a transportadora.
 - Escolhe «Seguir» | A encomenda abre-se na sua própria página, e a página inicial passa a mostrá-la na lista deste dispositivo.

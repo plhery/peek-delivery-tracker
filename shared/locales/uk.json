@@ -78,7 +78,7 @@
   "add.shareTooLarge": "Надісланий текст задовгий. Вставте сюди лише номер або посилання для відстеження.",
   "add.title": "Додати посилку",
   "add.tracking": "Трек-номер або посилання",
-  "add.trackingPlaceholder": "Вставте номер, посилання або повідомлення",
+  "add.trackingPlaceholder": "Номер, посилання чи текст",
   "app.addParcel": "Додати посилку",
   "app.addParcelAria": "Додати посилку",
   "app.archived": "Архів",

@@ -10,7 +10,7 @@ updated: 2026-11-30
 Pas besoin de connaître le transporteur pour suivre un colis : colle son numéro de suivi, le lien de suivi du transporteur ou tout l'e-mail ou le SMS d'expédition dans le champ de [Peek](/), et Peek repère le numéro, trouve le transporteur et ouvre la page du colis. Sur peektracker.com, il n'y a pas de compte à créer, et Peek suit les colis de plus de 5 500 transporteurs.
 
 :::steps
-- Ouvre peektracker.com | Le champ sous « Où est mon colis ? » indique « Colle un numéro, un lien ou un message ».
+- Ouvre peektracker.com | Le champ sous « Où est mon colis ? » indique « Colle un numéro, lien ou message ».
 - Colle ce que tu as | Choisis « Coller » dans le champ quand ton navigateur le propose, ou colle comme d'habitude. Lors d'une première visite sur un téléphone, « Coller et suivre » fait les deux d'un coup.
 - Vérifie ce que Peek a lu | À partir d'un texte ou d'un lien, Peek affiche le numéro qu'il a retenu ; la ligne sous le champ dit ce qu'il sait du transporteur.
 - Choisis « Suivre » | Le colis s'ouvre sur sa propre page, et la page d'accueil le liste sur cet appareil.

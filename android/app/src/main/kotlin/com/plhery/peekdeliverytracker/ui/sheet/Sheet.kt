@@ -99,6 +99,7 @@ import com.plhery.peekdeliverytracker.ui.draw.UnevenContinuousRoundedShape
 import com.plhery.peekdeliverytracker.ui.draw.sheetEdgePath
 import com.plhery.peekdeliverytracker.ui.tabs.EscapeGoesBack
 import com.plhery.peekdeliverytracker.ui.tabs.FocusFloor
+import com.plhery.peekdeliverytracker.ui.tabs.FocusFloorBox
 import com.plhery.peekdeliverytracker.ui.tabs.KeepsEscape
 import com.plhery.peekdeliverytracker.ui.tabs.LocalLayersAbove
 import com.plhery.peekdeliverytracker.ui.tabs.LocalTabOverlay
@@ -172,7 +173,7 @@ internal class SheetMenus {
         val menu = content ?: return
         EscapeGoesBack { floor }
         KeepsEscape(floor)
-        Box(Modifier.focusFloor(floor) { null }, propagateMinConstraints = true) { menu() }
+        FocusFloorBox(floor, above = { null }, propagateMinConstraints = true) { menu() }
     }
 }
 

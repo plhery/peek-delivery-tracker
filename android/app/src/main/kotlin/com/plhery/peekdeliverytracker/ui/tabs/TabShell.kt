@@ -310,9 +310,10 @@ class WindowLayers private constructor(restored: List<String>) {
                 CompositionLocalProvider(place) {
                     CompositionLocalProvider(LocalLayersAbove provides above) {
                         KeepsEscape(layer.floor)
-                        Box(
-                            (if (under) Modifier.clearAndSetSemantics {} else Modifier)
-                                .focusFloor(layer.floor) { top?.takeIf { it !== layer.floor } },
+                        FocusFloorBox(
+                            layer.floor,
+                            above = { top?.takeIf { it !== layer.floor } },
+                            if (under) Modifier.clearAndSetSemantics {} else Modifier,
                         ) { layer.content() }
                     }
                 }

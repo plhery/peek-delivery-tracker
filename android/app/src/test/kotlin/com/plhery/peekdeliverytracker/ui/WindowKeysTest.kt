@@ -6,6 +6,8 @@ import android.view.accessibility.AccessibilityManager
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
@@ -38,6 +40,9 @@ import com.plhery.peekdeliverytracker.ui.deliveries.PARCEL_LIST
 import com.plhery.peekdeliverytracker.ui.deliveries.SEARCH_BUTTON
 import com.plhery.peekdeliverytracker.ui.deliveries.cardNamed
 import com.plhery.peekdeliverytracker.ui.passport.PASSPORT_ACCOUNT_BUTTON
+import com.plhery.peekdeliverytracker.ui.settings.SETTINGS_ACCOUNT_DATA
+import com.plhery.peekdeliverytracker.ui.settings.SETTINGS_CLOSE
+import com.plhery.peekdeliverytracker.ui.settings.SETTINGS_FEEDBACK
 import com.plhery.peekdeliverytracker.ui.settings.SETTINGS_SHEET
 import java.util.UUID
 import kotlinx.coroutines.CompletableDeferred
@@ -346,6 +351,36 @@ class WindowKeysTest {
                 assertEquals("Key $key, press ${it + 1} in $menu", 1, inside.fetchSemanticsNodes().size)
             }
         }
+    }
+
+    /**
+     * Tab goes round all that stands on a sheet, whose bar is placed after what scrolls under it: Settings' Close at its
+     * top first, then each of its rows down to the last, then Close again; Shift-Tab the other way.
+     */
+    @Test
+    fun tabGoesRoundTheWholeSheet() {
+        show()
+        press(KeyEvent.KEYCODE_COMMA, CTRL)
+        val down = tabs()
+        assertEquals(SETTINGS_CLOSE, down.first())
+        assertTrue("$down", down.containsAll(listOf(SETTINGS_ACCOUNT_DATA, SETTINGS_FEEDBACK)))
+        assertEquals(SETTINGS_FEEDBACK, down.last())
+        val up = tabs(KeyEvent.META_SHIFT_ON or KeyEvent.META_SHIFT_LEFT_ON)
+        assertEquals(down.drop(1).reversed(), up)
+    }
+
+    /** What Tab, with `meta`, stops at in Settings from here till it comes to its Close again; null for one untold. */
+    private fun tabs(meta: Int = 0): List<String?> {
+        val stops = mutableListOf<String?>()
+        do {
+            press(KeyEvent.KEYCODE_TAB, meta)
+            val focused = compose.onAllNodes(isFocused(), useUnmergedTree = true).fetchSemanticsNodes()
+            val inside = compose.onAllNodes(isFocused() and hasAnyAncestor(hasTestTag(SETTINGS_SHEET)), useUnmergedTree = true)
+            assertEquals("After $stops", focused.size, inside.fetchSemanticsNodes().size)
+            stops += focused.firstOrNull()?.config?.getOrNull(SemanticsProperties.TestTag)
+            assertTrue("$stops", stops.size < 40)
+        } while (stops.size == 1 || stops.last() != SETTINGS_CLOSE)
+        return stops.dropLast(1)
     }
 
     /** While the search shows, Escape closes it, listed under Deliveries as Hide search, as the iPad's key button is. */

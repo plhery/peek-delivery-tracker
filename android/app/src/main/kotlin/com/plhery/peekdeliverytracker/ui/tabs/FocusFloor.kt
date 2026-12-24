@@ -5,6 +5,8 @@ import android.view.View
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.focusGroup
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -15,12 +17,17 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.focus.FocusManager
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.focusTarget
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.input.InputMode
+import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.node.RootForTest
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.SemanticsActions
@@ -38,6 +45,10 @@ import androidx.lifecycle.compose.LifecycleStartEffect
 internal class FocusFloor {
     val requester = FocusRequester()
 
+    /** Before and after all that stands on it, which only [around] stops at. */
+    val start = Edge()
+    val end = Edge()
+
     /** What had the focus here when something came to stand over it, for it to come back to. */
     var left: SemanticsNode? = null
 
@@ -54,7 +65,67 @@ internal class FocusFloor {
             else -> direction
         },
     )
+
+    /**
+     * Moves the focus on from where it is in this floor, `forward` as Tab does or back as Shift-Tab: past the last of
+     * what stands on it comes the first, whose order is the one they are placed in, a sheet's bar after what scrolls
+     * under it.
+     */
+    fun around(forward: Boolean, manager: FocusManager) {
+        val direction = if (forward) FocusDirection.Next else FocusDirection.Previous
+        val (first, last) = if (forward) start to end else end to start
+        start.open = true
+        end.open = true
+        manager.moveFocus(direction)
+        if (last.reached) {
+            first.requester.requestFocus()
+            manager.moveFocus(direction)
+        }
+        start.open = false
+        end.open = false
+    }
+
+    /** An end of a floor, which takes the focus only while it is [open]. */
+    class Edge {
+        val requester = FocusRequester()
+        var open = false
+        var reached = false
+    }
 }
+
+/** What stands on `floor`, over the rest of the window ([focusFloor]). Tab goes round it, from its last to its first. */
+@Composable
+internal fun FocusFloorBox(
+    floor: FocusFloor,
+    above: () -> FocusFloor?,
+    modifier: Modifier = Modifier,
+    propagateMinConstraints: Boolean = false,
+    content: @Composable () -> Unit,
+) {
+    val manager = LocalFocusManager.current
+    Box(
+        modifier.focusFloor(floor, above).onKeyEvent { event ->
+            val direction = event.nativeKeyEvent.focusDirection()
+            val tab = direction == FocusDirection.Next || direction == FocusDirection.Previous
+            if (tab && event.nativeKeyEvent.action == KeyEvent.ACTION_DOWN) floor.around(direction == FocusDirection.Next, manager)
+            tab
+        },
+        propagateMinConstraints = propagateMinConstraints,
+    ) {
+        FloorEdge(floor.start)
+        content()
+        FloorEdge(floor.end)
+    }
+}
+
+@Composable
+private fun FloorEdge(edge: FocusFloor.Edge) = Spacer(
+    Modifier
+        .focusRequester(edge.requester)
+        .focusProperties { canFocus = edge.open }
+        .onFocusChanged { edge.reached = it.isFocused }
+        .focusTarget(),
+)
 
 /**
  * Makes this `floor`. While another stands over it ([above], read as a key comes), a hardware keyboard reaches only that

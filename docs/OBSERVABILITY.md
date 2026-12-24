@@ -150,7 +150,8 @@ All tables and views here are service-role only.
   `saved_stage`, the stage the parcel keeps, and `stage_held` when the two differ:
   `answer_set_aside` when the check kept the saved summary (an older or unproven answer, or a
   delivery or return the answer does not dispute), `earlier_stage` when the answer reads as an
-  earlier stage than the saved one or the stored scans show. When the check restaged stored
+  earlier stage than the saved one or the stored scans show, `newer_scan` when a scan newer than
+  the answer's summary shows another stage. When the check restaged stored
   scans into a delivery or pickup readiness to announce, it has `scans_reannounced`, the
   scans whose receipts it dropped, and `reannouncement_failed` when that failed (also
   reported to Sentry as `reopen_announcements`). A not-yet-announced number

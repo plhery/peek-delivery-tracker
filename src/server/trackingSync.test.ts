@@ -43,7 +43,7 @@ import {
   holdsTruncatedPart,
   scopedCarrier,
   resultStage,
-  stageShown,
+  newestScanStage, stageShown,
   shownScanText,
   stageToSave,
   TrackingSyncService,
@@ -4493,6 +4493,85 @@ describe('TrackingSyncService', () => {
     const stored = [{ stage: 'out_for_delivery', occurred_at: '2026-11-12T13:00:00Z', time: '2026-11-12T13:00:00Z',
       description: 'Out for delivery', created_at: '2026-11-12T08:00:00Z' }];
     expect(stageShown('registered', [...rows(['registered', '2026-11-10T08:00:00Z']), ...stored], now, stored)).toBe('registered');
+  });
+
+  it('saves the stage of the newest scan over a summary that trails it, as the apps read the rows', () => {
+    const now = new Date('2026-11-13T08:00:00Z');
+    const rows = (...scans: [string, string, string?][]) => scans.map(([stage, occurred_at, source = 'gls']) => (
+      { stage, occurred_at, provider_event_id: `${source}:${occurred_at}`, description: `Synthetic ${stage}` }));
+    const loaded = { [STORED_EVENT_IDENTITIES]: [] };
+    // The summary names a scan in its stage, unless told otherwise.
+    const saved = (stage: string, scans: JsonObject[], summary: { text?: string; lastUpdate?: string; earlier?: string } = {}, parcel: JsonObject = loaded) =>
+      newestScanStage(stage, parcel, { text: `Synthetic ${stage}`, lastUpdate: null, earlier: undefined, ...summary }, scans, now, []);
+    const moved = rows(['customs', '2026-11-10T08:00:00Z'], ['in_transit', '2026-11-11T08:00:00Z']);
+    expect(saved('customs', moved)).toBe('in_transit');
+    expect(saved('in_transit', [...moved, ...rows(['exception', '2026-11-12T08:00:00Z'])])).toBe('exception');
+    // One naming the newest scan itself takes that scan's stage, but for the adapter's own reading of a delivery round.
+    expect(saved('customs', moved, { text: 'Synthetic in_transit' })).toBe('in_transit');
+    expect(saved('out_for_delivery', moved, { text: 'Synthetic in_transit' })).toBe('out_for_delivery');
+    // One in words of its own may be newer than the scans, unless it is dated before the newest.
+    expect(saved('customs', moved, { text: 'Own words' })).toBe('customs');
+    expect(saved('customs', moved, { text: 'Own words', lastUpdate: '2026-11-11T08:00:00Z' })).toBe('customs');
+    expect(saved('customs', moved, { text: 'Own words', lastUpdate: '2026-11-10T08:00:00Z' })).toBe('in_transit');
+    // A partner that holds the parcel keeps its stage over the earlier carrier's late scan, not over its own.
+    const collected = [...rows(['ready_for_pickup', '2026-11-10T08:00:00Z', 'posti']), ...rows(['in_transit', '2026-11-11T08:00:00Z', 'la-poste'])];
+    expect(saved('ready_for_pickup', collected, { earlier: 'la-poste' })).toBe('ready_for_pickup');
+    expect(saved('ready_for_pickup', collected, { earlier: 'dhl' })).toBe('in_transit');
+    expect(saved('customs', moved, { earlier: 'gls' })).toBe('in_transit');
+    // A notice after the scans moves nothing, nor does Peek's own row.
+    expect(saved('customs', [...moved, ...rows(['accepted', '2026-11-12T08:00:00Z'], ['pending', '2026-11-12T09:00:00Z', 'app'])])).toBe('in_transit');
+    // The page shows a newest scan in no stage in the summary's.
+    expect(saved('customs', [...moved, ...rows(['pending', '2026-11-12T08:00:00Z'])])).toBe('customs');
+    // A delivery and a return, the summary's or the rows', have their own rules.
+    for (const end of ['delivered', 'returned']) {
+      expect(saved(end, moved)).toBe(end);
+      expect(saved('in_transit', [...moved, ...rows([end, '2026-11-12T08:00:00Z'])])).toBe('in_transit');
+    }
+    // Nor does a scan dated over an hour after its check show a stage, or a parcel loaded without its rows.
+    expect(saved('customs', rows(['customs', '2026-11-10T08:00:00Z'], ['in_transit', '2026-11-13T10:00:00Z']))).toBe('customs');
+    expect(saved('customs', [])).toBe('customs');
+    expect(saved('customs', moved, {}, {})).toBe('customs');
+  });
+
+  it('keeps the newest scan\'s stage at every check while the summary stays behind it, and dates no row at the check', async () => {
+    const check = async (parcel: JsonObject, answer: CarrierResult, at: string) => {
+      const client = fakeClient([parcel]);
+      await new TrackingSyncService(client as unknown as SupabaseServiceClient, { fetch: vi.fn().mockResolvedValue(answer) }, null,
+        () => new Date(at)).syncPackage(parcel, { trigger: 'scheduled' });
+      const values = client.updatePackage.mock.calls.at(-1)![1] as JsonObject;
+      const events = client.insertEvents.mock.calls.flatMap(([rows]) => rows as JsonObject[]);
+      const attempt = client.completeSyncAttempt.mock.calls.at(-1)!;
+      return { values, events, outcome: (attempt[1] as JsonObject).outcome,
+        details: (attempt[2] as JsonObject[]).find((step) => step.step === 'persist_package')?.details as JsonObject,
+        next: { ...parcel, ...values, [STORED_EVENT_IDENTITIES]: [
+          ...(parcel[STORED_EVENT_IDENTITIES] as JsonObject[] ?? []).filter((row) => !events.some((event) => event.provider_event_id === row.provider_event_id)),
+          ...events.map((event) => ({ ...event, ...(event.raw_data as JsonObject) }))] } };
+    };
+    // One carrier's progress bar still in transit beside its scan that holds the parcel.
+    const held: CarrierResult = { status: 'in_transit', current_stage: 'in_transit', last_status_text: 'Synthetic hold', last_update: '2026-11-11T07:08:00Z',
+      events: [{ time: '2026-11-11T07:08:00Z', description: 'Synthetic hold', stage: 'exception' },
+        { time: '2026-11-11T04:20:00Z', description: 'Synthetic arrival', stage: 'in_transit' }] };
+    const first = await check({ id: 'held', carrier: 'dpd', tracking_number: '06080000000003', current_stage: 'pending', [STORED_EVENT_IDENTITIES]: [] },
+      held, '2026-11-11T08:00:00Z');
+    expect(first.values.current_stage).toBe('exception');
+    expect(first.details).toMatchObject({ selected_stage: 'in_transit', saved_stage: 'exception', stage_held: 'newer_scan' });
+    const second = await check(first.next, held, '2026-11-11T09:00:00Z');
+    expect(second.values.current_stage).toBe('exception');
+    expect(second.outcome).toBe('unchanged');
+    // The other leg's later scan beside a summary in a stage no scan of its answer has.
+    const partner: CarrierResult = { status: 'in_transit', current_stage: 'in_transit', last_status_text: 'On its way', last_update: '2026-11-10T08:00:00Z',
+      events: [{ time: '2026-11-10T08:00:00Z', description: 'Synthetic posting', stage: 'accepted' }] };
+    const legs = await check({ id: 'legs', carrier: 'dpd', tracking_number: '06080000000003', current_stage: 'customs',
+      carrier_data: { current_stage: 'in_transit', status: 'in_transit' }, [STORED_EVENT_IDENTITIES]: [
+        { provider_event_id: 'gls:synthetic-customs', occurred_at: '2026-11-11T02:00:00.000Z', stage: 'customs', description: 'Synthetic customs',
+          time: '2026-11-11T02:00:00Z' }] }, partner, '2026-11-11T12:00:00Z');
+    expect(legs.events.map((event) => event.stage)).toEqual(['accepted']);
+    expect(legs.values.current_stage ?? 'customs').toBe('customs');
+    // A summary that changes is still seen at the check.
+    const round = await check(legs.next, { ...partner, status: 'out_for_delivery', current_stage: 'out_for_delivery', last_update: '2026-11-11T12:30:00Z' },
+      '2026-11-11T13:00:00Z');
+    expect(round.events.filter((event) => event.stage === 'out_for_delivery').map((event) => event.occurred_at)).toEqual(['2026-11-11T13:00:00.000Z']);
+    expect(round.values.current_stage).toBe('out_for_delivery');
   });
 
   it('words the summary as the current scan of the stage the parcel keeps while the answer\'s summary names only scans before it', () => {

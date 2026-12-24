@@ -2061,6 +2061,8 @@ export function buildEvents(
     && typeof result.last_update_local === 'string'
     && result.last_update_local > String(previousData.last_update_local ?? '');
   const currentAlreadyTimed = rows.some((row) => row.stage === current);
+  // The saved stage can be a scan's, past the summary (`newestScanStage`): the summary the last answer gave too is no change.
+  const summaryRepeated = ON_ITS_WAY.has(previousStage) && previousData.current_stage === current;
   // The summary is that scan, whose stage the parcel takes (summaryNamesWordedSetback): a row dated at the check in the
   // summary's stage would be newer and give the parcel the summary's stage at every stage change, back and forth.
   const summary = String(result.last_status_text ?? '').trim();
@@ -2075,7 +2077,7 @@ export function buildEvents(
     && reportedCurrent !== null
     && (result.status !== 'pending' || rows.length === 0)
     && current !== 'pending'
-    && (current !== previousStage || newUpuMilestone)
+    && ((current !== previousStage && !summaryRepeated) || newUpuMilestone)
     && !currentAlreadyTimed
     && !summaryIsWordedSetback
     && !summaryHoldsReturn
@@ -2367,6 +2369,8 @@ export function collectMappedStatusKeys(
 const EARLY_STAGES = ['pending', 'registered', 'accepted'];
 /** Stages a carrier reports once it moves the parcel, short of a final one. */
 const MOVING_STAGES = new Set(['in_transit', 'customs', 'out_for_delivery', 'failed_attempt', 'ready_for_pickup']);
+/** The stages of a parcel past its acceptance and short of its end: a problem holds it there. */
+const ON_ITS_WAY: ReadonlySet<string> = new Set([...MOVING_STAGES, 'exception']);
 
 /** How long after the scan that first moved the parcel a label still reads as one: the scraper's own minute. */
 const LATE_LABEL_MS = 60_000;
@@ -2499,6 +2503,34 @@ export function stageShown(stage: string, rows: readonly JsonObject[], now: Date
   const ahead = aheadOfCheck(stored, now);
   const shown = String(currentScan(rows.filter((row) => row.stage !== 'pending' && !ahead(row)).sort(newestScanFirst))?.stage ?? '');
   return MOVING_STAGES.has(shown) ? shown : stage;
+}
+
+/**
+ * The stage a parcel on its way is saved in once its newest scan, as the apps read it (`currentScan`), has passed the
+ * summary: a summary can trail its own scans (GLS's progress bar in transit beside the scan that holds the parcel), or
+ * be one leg's beside the other's later scans (a delivery partner still at customs once the origin's scans left it).
+ * `text` and `lastUpdate` are the summary's words and moment. It stands in words no scan has while no older than that
+ * scan, which it may follow; at out for delivery over the very scan it names, the adapter's own reading of the round;
+ * over a newest scan in no stage, which the page shows in the summary's (`withStoredStage`, eventPlaces.ts); and once
+ * the delivery partner holds the parcel, over a late scan of the `earlier` carrier. A delivery or a return has rules of
+ * its own. A parcel loaded without its rows proves nothing.
+ */
+export function newestScanStage(stage: string, parcel: JsonObject, summary: { text: unknown; lastUpdate: string | null; earlier: unknown },
+  rows: readonly JsonObject[], now: Date, stored: readonly JsonObject[]): string {
+  if (!ON_ITS_WAY.has(stage) || !Array.isArray(parcel[STORED_EVENT_IDENTITIES])) return stage;
+  const ahead = aheadOfCheck(stored, now);
+  const scans = rows.filter((row) => !ahead(row) && !String(row.provider_event_id ?? '').startsWith('app:')).sort(newestScanFirst);
+  const current = scans[0]?.stage === 'pending' ? undefined : currentScan(scans.filter((row) => row.stage !== 'pending'));
+  const shown = String(current?.stage ?? '');
+  if (!current || shown === stage || !ON_ITS_WAY.has(shown)) return stage;
+  const at = (row: JsonObject) => Date.parse(String(row.occurred_at ?? ''));
+  const text = String(summary.text ?? '').trim();
+  const named = scans.filter((row) => String(row.description ?? '').trim() === text);
+  if (named.length === 0 && !(Date.parse(summary.lastUpdate ?? '') < at(current))) return stage;
+  if (stage === 'out_for_delivery' && named.some((row) => at(row) >= at(current))) return stage;
+  if (HELD_BY_PARTNER.has(stage) && typeof summary.earlier === 'string'
+    && String(current.provider_event_id ?? '').startsWith(`${summary.earlier}:`)) return stage;
+  return shown;
 }
 
 /**
@@ -4551,7 +4583,8 @@ export class TrackingSyncService {
           const swappedBehind = fetched.correction && !events.some((event) => event.stage === previousStage
             || (stageRank(previousStage) >= 0 && stageRank(String(event.stage)) >= stageRank(previousStage)));
           const kept = swappedBehind ? selectedStage : stageToSave(heldStage(parcel, previousStage, rows), selectedStage);
-          values.current_stage = stageShown(kept, rows, now, stored);
+          values.current_stage = newestScanStage(stageShown(kept, rows, now, stored), parcel, { text: values.last_status_text,
+            lastUpdate: eventTimestamp(result.last_update, resultTimezone(sourceCarrierId, result)), earlier: carrierData.original_carrier }, rows, now, stored);
           const shownText = values.current_stage !== selectedStage
             ? shownScanText(values.last_status_text, String(values.current_stage), rows, now, stored) : null;
           if (shownText) values.last_status_text = shownText;
@@ -4785,8 +4818,8 @@ export class TrackingSyncService {
       }
       if (verified) values.verify_until = null;
       // The log line names the stage the parcel keeps, and why it is not the selected one: the answer
-      // was set aside (an older or unproven summary, a delivery it does not dispute), or it reads as
-      // an earlier stage than the saved one or the stored scans show.
+      // was set aside (an older or unproven summary, a delivery it does not dispute), it reads as an
+      // earlier stage than the saved one or the stored scans show, or a scan newer than it shows another.
       const savedStage = String(values.current_stage ?? previousStage);
       operation = 'persist_package';
       await audit.step('persist_package', async () => {
@@ -4796,7 +4829,7 @@ export class TrackingSyncService {
         selected_stage: selectedStage,
         saved_stage: savedStage,
         ...(selectedStage !== null && savedStage !== selectedStage
-          ? { stage_held: preserveSummary ? 'answer_set_aside' : 'earlier_stage' } : {}),
+          ? { stage_held: preserveSummary ? 'answer_set_aside' : EARLY_STAGES.includes(selectedStage) ? 'earlier_stage' : 'newer_scan' } : {}),
         // The review's "Expected days dropped" leaves out a day the carrier withdrew (ops/review/signals.sql).
         ...(droppedWithdrawn ? { expected_delivery_withdrawn: true } : {}),
       }));

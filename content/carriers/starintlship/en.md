@@ -3,10 +3,10 @@ title: StarinTlship tracking: DHHL numbers, shipping lines and help
 description: Track a StarinTlship cross-border parcel from China: DHHL…CN tracking numbers, dedicated small-packet lines, 2 kg weight limits, transit times and support.
 slug: starintlship-tracking
 published: 2026-11-28
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
-Track a StarinTlship cross-border e-commerce parcel shipped from China by pasting its `DHHL…CN` tracking number or `starintlship.top` tracking link into the box above. StarinTlship (`starintlship.top`) provides cross-border small-packet dedicated lines, international postal parcels and express shipping from China to over 200 countries and regions — including the United States, the United Kingdom, Germany, France, Canada and Australia — with final delivery handed over to local postal or express carriers. You can check a shipment on [starintlship.top/waybill-tracking/](https://starintlship.top/waybill-tracking/) or follow it in Peek with automatic updates.
+Track a StarinTlship cross-border e-commerce parcel shipped from China by pasting its `DHHL…CN` tracking number or `starintlship.top` tracking link into the box above. StarinTlship (`starintlship.top`) provides cross-border small-packet dedicated lines, international postal parcels and express shipping from China to over 200 countries and regions — including the United States, the United Kingdom, Germany, France, Canada and Australia — with final delivery handed over to local postal or express carriers. Peek follows it with automatic updates; StarinTlship's own website didn't open on 23 December 2026.
 
 ## StarinTlship tracking number: what it looks like
 

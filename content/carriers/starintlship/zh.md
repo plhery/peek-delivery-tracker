@@ -3,10 +3,10 @@ title: StarinTlship 单号查询：DHHL单号格式、跨境专线与联系
 description: 查询 StarinTlship 从中国发往欧美澳等 200 多个国家和地区的跨境小包：DHHL…CN 单号规则、专线参考时效、限重清关与客服联系。
 slug: starintlship-wuliu-chaxun
 published: 2026-11-28
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
-把以 `DHHL` 开头、`CN` 结尾的运单号或 `starintlship.top` 查询链接粘贴到上方查询框，即可跟踪 **StarinTlship** 中国跨境电商包裹。StarinTlship（`starintlship.top`）面向跨境电商提供专线小包、国际邮政小包和国际快递渠道，覆盖全球 200 多个国家和地区（主力方向包括美国、英国、德国、法国、加拿大和澳大利亚），清关后由目的国邮政或本土快递完成派送。你可以在 [starintlship.top/waybill-tracking/](https://starintlship.top/waybill-tracking/) 查件，也可以交给 Peek 自动更新状态。
+把以 `DHHL` 开头、`CN` 结尾的运单号或 `starintlship.top` 查询链接粘贴到上方查询框，即可跟踪 **StarinTlship** 中国跨境电商包裹。StarinTlship（`starintlship.top`）面向跨境电商提供专线小包、国际邮政小包和国际快递渠道，覆盖全球 200 多个国家和地区（主力方向包括美国、英国、德国、法国、加拿大和澳大利亚），清关后由目的国邮政或本土快递完成派送。你可以交给 Peek 自动更新状态；StarinTlship 官网在 2026 年 12 月 23 日无法打开。
 
 ## StarinTlship 单号格式：DHHL 单号长什么样
 

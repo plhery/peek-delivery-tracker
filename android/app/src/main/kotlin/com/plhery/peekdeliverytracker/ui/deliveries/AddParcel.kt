@@ -764,10 +764,10 @@ private fun AddParcelView(state: DeliveriesState, request: AddRequest, form: Add
     val headingScrolls = large || low
     val heading = Modifier.onSizeChanged { headingHeight = it.height }
 
-    // Under a long list, what stopped it is out of view.
+    // Under a long list, or a form taller than its room, what stopped it is out of view.
     val scroll = rememberScrollState()
     LaunchedEffect(error) {
-        if (error == null || several.isEmpty()) return@LaunchedEffect
+        if (error == null) return@LaunchedEffect
         withTimeoutOrNull((STATE_MOTION * 2_000).toLong()) {
             snapshotFlow { scroll.maxValue }.collectLatest { if (reduceMotion) scroll.scrollTo(it) else scroll.animateScrollTo(it) }
         }

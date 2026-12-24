@@ -2224,6 +2224,21 @@ class AddParcelTest {
         assertFalse(exists(ADD_ERROR))
     }
 
+    /** On a small phone the form is taller than its room: it scrolls to what stopped the save, whole above the button. */
+    @Test
+    @Config(qualifiers = "w320dp-h568dp-xhdpi")
+    fun onASmallPhoneWhatStoppedTheSaveComesIntoView() {
+        show(fontScale = 1.3f, reduceMotion = false) {
+            failure = IllegalStateException("Peek can't reach the tracking service. Check your internet connection and try again.")
+        }
+        open()
+        type("1Z999AA10123456784")
+        node(ADD_SAVE).performClick()
+        settle()
+        val (told, button) = bounds(ADD_ERROR) to bounds(ADD_SAVE)
+        assertTrue("$told under $button", told.bottom <= button.top)
+    }
+
     @Test
     fun theButtonsWordsSwapAtOnceOnTheTapAndCrossOnlyWhereAnErrorComesOrGoesWithThem() {
         show(reduceMotion = false) {

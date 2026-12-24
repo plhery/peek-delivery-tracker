@@ -4026,6 +4026,106 @@ final class DeviceParcelTests: XCTestCase {
         XCTAssertNil(device.alertsRetryAt)
     }
 
+    /// The token an account signed out of here left on the service: without an account, the device takes it off before
+    /// it registers with Apple again, so that account's notifications don't come in. The notifications of the parcels
+    /// followed here wait with it while the service can't be told, and are left alone by the removal.
+    func testATokenAnAccountLeftIsTakenOffBeforeAGuestsDeviceRegistersAgain() async throws {
+        let transport = PostcodeTestURLProtocol.transport()
+        defer { transport.invalidateAndCancel() }
+        nonisolated(unsafe) var status = 503
+        nonisolated(unsafe) var removals: [URLRequest] = []
+        PostcodeTestURLProtocol.handler = { request in
+            guard request.url?.path == "/api/public/push/devices" else { return (404, Data()) }
+            removals.append(request)
+            return (status, Data(status == 200 ? #"{"ok":true}"#.utf8 : #"{"error":"x"}"#.utf8))
+        }
+        var configuration = PostcodeTestURLProtocol.configuration
+        configuration.storageSuffix = "-left-token.test"
+        let pending = NotificationDeviceKeys.revocation + configuration.storageSuffix
+        UserDefaults.standard.set("left-token", forKey: pending)
+        defer { UserDefaults.standard.removeObject(forKey: pending) }
+        let shown = PublicParcelResponse(link: reader("33333333333A"), package: package(UUID(), stage: .registered))
+        let calls = Calls()
+        let device = DeviceParcels(client: client(calls, read: { _ in shown }, alert: { _ in .on }), storage: Memory())
+        var registered = 0
+        let notifications = DeviceNotificationAccess(status: { .authorized }, request: {}, register: { registered += 1 }, token: { "token1" })
+        let session = SessionStore(configuration: configuration, persistence: PostcodeTestSessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport, device: device,
+                                deviceNotifications: notifications)
+        func alerts() -> [String] { calls.all.filter { $0.hasPrefix("alert") || $0.hasPrefix("unalert") } }
+
+        _ = try await store.follow(ParcelLinkRoute(id: "33333333333A", name: "Books"), shown)
+        await store.askForDeviceAlerts(language: .en)
+        await store.refreshNotificationState()
+        XCTAssertFalse(removals.isEmpty)
+        XCTAssertEqual(registered, 0, "Down, the service would go on sending the account's notifications")
+        XCTAssertEqual(alerts(), [])
+        XCTAssertEqual(UserDefaults.standard.string(forKey: pending), "left-token")
+
+        // The service is back: the next return to the app takes the token off, then registers.
+        status = 200
+        removals = []
+        await store.refreshNotificationState()
+        XCTAssertEqual(removals.count, 1)
+        let removal = try XCTUnwrap(removals.first)
+        XCTAssertEqual(removal.httpMethod, "DELETE")
+        XCTAssertNil(removal.value(forHTTPHeaderField: "Authorization"))
+        let body = try JSONSerialization.jsonObject(with: PostcodeTestURLProtocol.body(of: removal)) as? [String: String]
+        XCTAssertEqual(body?["token"], "left-token")
+        XCTAssertEqual(registered, 1)
+        XCTAssertNil(UserDefaults.standard.string(forKey: pending))
+        await store.registerDeviceAlerts(token: "token1", language: .en)
+        XCTAssertEqual(alerts().count, 1)
+        XCTAssertTrue(device.hasAlertsOn)
+        await store.refreshNotificationState()
+        XCTAssertEqual(removals.count, 1, "Once off, nothing is left to do")
+
+        // A server from before this has no such answer: the parcels followed here get their notifications, and the
+        // token waits for the next account.
+        status = 404
+        UserDefaults.standard.set("left-token", forKey: pending)
+        registered = 0
+        await store.refreshNotificationState()
+        XCTAssertEqual(registered, 1)
+        XCTAssertEqual(UserDefaults.standard.string(forKey: pending), "left-token")
+    }
+
+    /// A device waiting to take such a token off tries again once the list hears from the service, the app still open.
+    func testAGuestsListHearingFromTheServiceTakesTheTokenAnAccountLeftOff() async throws {
+        let transport = PostcodeTestURLProtocol.transport()
+        defer { transport.invalidateAndCancel() }
+        nonisolated(unsafe) var status = 503
+        PostcodeTestURLProtocol.handler = { request in
+            request.url?.path == "/api/public/push/devices" ? (status, Data(#"{"ok":true}"#.utf8)) : (404, Data())
+        }
+        var configuration = PostcodeTestURLProtocol.configuration
+        configuration.storageSuffix = "-left-token-list.test"
+        let pending = NotificationDeviceKeys.revocation + configuration.storageSuffix
+        UserDefaults.standard.set("left-token", forKey: pending)
+        defer { UserDefaults.standard.removeObject(forKey: pending) }
+        let shown = PublicParcelResponse(link: reader("33333333333A"), package: package(UUID(), stage: .registered))
+        var now = Date()
+        let device = DeviceParcels(client: client(Calls(), read: { _ in shown }, alert: { _ in .on }), storage: Memory(), now: { now })
+        var registered = 0
+        let notifications = DeviceNotificationAccess(status: { .authorized }, request: {}, register: { registered += 1 }, token: { nil })
+        let session = SessionStore(configuration: configuration, persistence: PostcodeTestSessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport, device: device,
+                                deviceNotifications: notifications)
+        session.showWelcome()
+        _ = try await store.follow(ParcelLinkRoute(id: "33333333333A", name: "Books"), shown)
+        await store.refreshNotificationState()
+        XCTAssertEqual(registered, 0)
+
+        status = 200
+        now = now.addingTimeInterval(24 * 3600)
+        await store.load()
+        for _ in 0..<500 where registered == 0 { try await Task.sleep(for: .milliseconds(10)) }
+        XCTAssertGreaterThan(registered, 0)
+        XCTAssertNil(UserDefaults.standard.string(forKey: pending))
+    }
+
     /// A server that can't notify the app (`AppConfiguration.appNotifications`) is given no token, and iOS isn't asked.
     func testAServerThatCantNotifyTheAppGetsNoTokenForTheParcelsFollowedHere() async throws {
         let transport = PostcodeTestURLProtocol.transport()

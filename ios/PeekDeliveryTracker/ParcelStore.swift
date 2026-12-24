@@ -227,6 +227,10 @@ final class ParcelStore: ObservableObject {
     /// as late: opening a parcel lets a read in flight land, with the later of the two.
     private var seenHere: [UUID: String] = [:]
     private var nativePushGeneration = 0
+    /// The removal, without an account, of a token an account left on the service (`takeLeftTokenOff`), while under way.
+    private var leftTokenRemoval: Task<Bool, Never>?
+    /// The device waits to register with Apple until such a token is off the service (`registerWithApple`).
+    private var registrationWaits = false
     /// Counts saved preferences: the answer to a read that began before a save is older than it.
     private var notificationPreferenceSaves = 0
     /// Each display choice's saves: the last on its way, how many choices were made, so the answer to an earlier one
@@ -1321,8 +1325,7 @@ final class ParcelStore: ObservableObject {
             status = await deviceNotifications.status()
         }
         if isGuest { noteNotificationStatus(status) }
-        guard NotificationDevicePolicy.isAuthorized(status) else { return }
-        deviceNotifications.register()
+        guard NotificationDevicePolicy.isAuthorized(status), await registerWithApple() else { return }
         if let token = deviceNotifications.token() { await registerDeviceAlerts(token: token, language: language) }
     }
 
@@ -1342,7 +1345,7 @@ final class ParcelStore: ObservableObject {
         noteNotificationStatus(status)
         dismissNotificationInvitation()
         guard allowed else { throw DeliveryAPIError.notificationsDenied }
-        deviceNotifications.register()
+        guard await registerWithApple() else { return }
         if let token = deviceNotifications.token() { await registerDeviceAlerts(token: token, language: language) }
     }
 
@@ -2200,7 +2203,7 @@ final class ParcelStore: ObservableObject {
             do {
                 await device.alertsOff()
                 guard !device.hasAlertsOn else { throw DeliveryAPIError.serviceFailed(503) }
-                if session.isAuthenticated { try await takeTokensOffTheAccount() }
+                if session.isAuthenticated { try await takeTokensOffTheAccount() } else { _ = await settleNativePushRevocation() }
             } catch {
                 // The app stays: signed up again as before.
                 await refreshNotificationState()
@@ -2276,11 +2279,20 @@ final class ParcelStore: ObservableObject {
             status: notificationStatus,
             optedOut: notificationsOptedOut
         ), !isGuest || device.hasParcelsOnTheirWay else { return }
-        // Another account signed in brings the device back to Apple's service only once the token of the account
-        // before is off the service, so that account's notifications can't come in under this one.
+        _ = await registerWithApple()
+    }
+
+    /// Brings the device back to Apple's service, only once the token an account left is off the service: that account's
+    /// notifications would otherwise come in under another account, or with nobody signed in. While it can't be taken
+    /// off, as with the service out of reach, the device waits: the app's next return tries again, and without an account
+    /// the list's next answer does too.
+    private func registerWithApple() async -> Bool {
+        let generation = session.generation
         let settled = await settleNativePushRevocation()
-        guard (try? session.checkGeneration(generation)) != nil, settled || !session.isAuthenticated else { return }
-        deviceNotifications.register()
+        guard (try? session.checkGeneration(generation)) != nil else { return false }
+        registrationWaits = !settled
+        if settled { deviceNotifications.register() }
+        return settled
     }
 
     /// The "off" that applies: a guest's, for the parcels followed without an account, or the account's.
@@ -2316,14 +2328,21 @@ final class ParcelStore: ObservableObject {
         }
     }
 
-    /// Settles a token the account that signed out could not take off the service, and says whether none is left.
-    /// That account signing in again has its notifications back as its own. Another account takes the token over,
-    /// which moves it to that account on the service, then takes it off; the service lets an account remove only
-    /// its own tokens. Without an account signed in, the token waits.
+    /// Settles a token the account that signed out could not take off the service, and says whether the device may
+    /// register with Apple again. That account signing in again has its notifications back as its own. Another account
+    /// takes the token over, which moves it to that account on the service, then takes it off; the service lets an
+    /// account remove only its own tokens. Without an account signed in, the device takes it off itself.
     func settleNativePushRevocation() async -> Bool {
+        // A removal without an account ends first: a late one could take the token off someone who signed in meanwhile.
+        if let removal = leftTokenRemoval {
+            let settled = await removal.value
+            guard session.isAuthenticated else { return settled }
+        }
         let defaults = UserDefaults.standard
         guard let token = defaults.string(forKey: nativePushRevocationKey) else { return true }
-        guard !isDemo, session.isAuthenticated, let user = session.user?.id else { return false }
+        guard !isDemo else { return false }
+        guard session.isAuthenticated else { return await takeLeftTokenOff(token) }
+        guard let user = session.user?.id else { return false }
         if notificationOwner == user {
             defaults.removeObject(forKey: nativePushRevocationKey)
             return true
@@ -2336,6 +2355,27 @@ final class ParcelStore: ObservableObject {
         }
         if defaults.string(forKey: nativePushRevocationKey) == token { defaults.removeObject(forKey: nativePushRevocationKey) }
         return true
+    }
+
+    /// Takes off the service, with nobody signed in, the token an account left there. A server from before it could be
+    /// asked that refuses, and the token waits for the next account; the parcels followed here still get their
+    /// notifications meanwhile. One out of reach, down or busy is asked again.
+    private func takeLeftTokenOff(_ token: String) async -> Bool {
+        let removal = Task { [configuration, transport, nativePushRevocationKey] in
+            do {
+                try await DeliveryAPIClient.forgetNativePushToken(token, configuration: configuration, transport: transport)
+            } catch DeliveryAPIError.serviceFailed(let status) where (400..<500).contains(status) {
+                return true
+            } catch {
+                return false
+            }
+            let defaults = UserDefaults.standard
+            if defaults.string(forKey: nativePushRevocationKey) == token { defaults.removeObject(forKey: nativePushRevocationKey) }
+            return true
+        }
+        leftTokenRemoval = removal
+        defer { leftTokenRemoval = nil }
+        return await removal.value
     }
 
     /// Takes the device's tokens off the account signed in, before this server stops being the one to notify it: the
@@ -2449,7 +2489,7 @@ final class ParcelStore: ObservableObject {
         if !isDemo {
             nativePushGeneration += 1
             do {
-                if session.isAuthenticated { try await takeTokensOffTheAccount() }
+                if session.isAuthenticated { try await takeTokensOffTheAccount() } else { _ = await settleNativePushRevocation() }
                 await device.alertsOff()
                 guard !device.hasAlertsOn else { throw DeliveryAPIError.serviceFailed(503) }
             } catch {
@@ -3063,6 +3103,7 @@ final class ParcelStore: ObservableObject {
         guard generation == session.generation, isGuest, !retired else { return }
         // A round the service answered nothing says nothing of it; one that failed for it says it is down.
         if let down = trouble as? ServerDown { noteDown(down) } else if trouble == nil, contacted { noteUp() }
+        if trouble == nil, contacted, registrationWaits { Task { await refreshNotificationState() } }
         listReadAt = device.lastCheckedAt
         if pendingMutations.isEmpty {
             let next = deviceList()

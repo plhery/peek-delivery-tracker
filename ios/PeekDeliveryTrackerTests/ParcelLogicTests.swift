@@ -6929,6 +6929,8 @@ extension SessionIsolationTests {
         nonisolated(unsafe) var calls: [String] = []
         nonisolated(unsafe) var reachable = true
         let answer: (URLRequest, @escaping (Result<(Int, Data), Error>) -> Void) -> Void = { request, complete in
+            // A server from before a device could take a token off without an account.
+            if request.url?.path == "/api/public/push/devices" { return complete(.success((404, Data()))) }
             guard request.url?.path == "/api/push/devices" else { return complete(.success((200, Data("{}".utf8)))) }
             let bearer = request.value(forHTTPHeaderField: "Authorization") ?? ""
             calls.append("\(request.httpMethod ?? "") \(bearer.hasSuffix(owner.uuidString) ? "owner" : "other")")
@@ -6944,8 +6946,9 @@ extension SessionIsolationTests {
         await store.revokeNativePushToken("synthetic-token")
         session.forceSignOut()
         reachable = true
-        let waiting = await store.settleNativePushRevocation()
-        XCTAssertFalse(waiting, "Without an account, it waits")
+        let registers = await store.settleNativePushRevocation()
+        XCTAssertTrue(registers, "The parcels followed here still get their notifications")
+        XCTAssertEqual(UserDefaults.standard.string(forKey: NotificationDeviceKeys.revocation), "synthetic-token", "It waits for an account")
 
         // Another account takes it over, which moves it there, then takes it off; only then may the device register again.
         try await authorize(session)
@@ -6973,6 +6976,48 @@ extension SessionIsolationTests {
         let own = await store.settleNativePushRevocation()
         XCTAssertTrue(own)
         XCTAssertEqual(calls, [])
+    }
+
+    /// With nobody signed in, the device takes the token an account left on the service off itself. Someone signing in
+    /// while that is on its way is given the token only once it ended: a late removal would take it off them.
+    @MainActor func testSigningInWaitsForTheRemovalOfATokenAnAccountLeft() async throws {
+        let transport = transport()
+        defer { transport.invalidateAndCancel() }
+        let session = SessionStore(configuration: configuration, persistence: MemorySessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        let keys = ["sdt.notificationsDeviceOptOut", "sdt.notificationsOwner.v1", "sdt.notificationsRevocationPending.v1",
+                    "sdt.notificationsForwardedToken.v1", "sdt.notificationsNativePushRegistered.v1"]
+        for key in keys { UserDefaults.standard.removeObject(forKey: key) }
+        defer { for key in keys { UserDefaults.standard.removeObject(forKey: key) } }
+        UserDefaults.standard.set(UUID().uuidString, forKey: NotificationDeviceKeys.owner)
+        UserDefaults.standard.set("synthetic-token", forKey: NotificationDeviceKeys.revocation)
+        let store = accountOnlyStore(session, transport, configuration)
+        nonisolated(unsafe) var calls: [String] = []
+        nonisolated(unsafe) var answerRemoval: (() -> Void)?
+        let removalSent = expectation(description: "The removal is on its way")
+        SessionTestURLProtocol.handler = { request, complete in
+            calls.append("\(request.httpMethod ?? "") \(request.url?.path ?? "")")
+            answerRemoval = { complete(.success((200, Data(#"{"ok":true}"#.utf8)))) }
+            removalSent.fulfill()
+        }
+        let guest = Task { await store.settleNativePushRevocation() }
+        await fulfillment(of: [removalSent], timeout: 5)
+
+        try await authorize(session)
+        SessionTestURLProtocol.handler = { request, complete in
+            calls.append("\(request.httpMethod ?? "") \(request.url?.path ?? "")")
+            complete(.success((200, Data(#"{"ok":true,"testSent":false}"#.utf8))))
+        }
+        nonisolated(unsafe) var ended = false
+        let account = Task { let settled = await store.settleNativePushRevocation(); ended = true; return settled }
+        for _ in 0..<200 { await Task.yield() }
+        XCTAssertFalse(ended, "The account waits for the removal to end")
+        answerRemoval?()
+        let (guestSettled, accountSettled) = (await guest.value, await account.value)
+        XCTAssertTrue(guestSettled)
+        XCTAssertTrue(accountSettled)
+        XCTAssertEqual(calls, ["DELETE /api/public/push/devices"], "Once off, the account has nothing to take over")
+        XCTAssertNil(UserDefaults.standard.string(forKey: NotificationDeviceKeys.revocation))
     }
 
     @MainActor func testATokenLeftOnTheServiceByAnAccountTheAppSignedOutIsTakenOffByTheNextAccount() async throws {

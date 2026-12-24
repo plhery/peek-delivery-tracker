@@ -644,6 +644,31 @@ final class DeliveryAPIClient {
         let _: OKResponse = try await request("/api/push/devices", method: "DELETE", body: removal)
     }
 
+    /// Takes a token an account left on the service off it, without sign-in or cookies: knowing the token is the right to.
+    /// The notifications of the parcels followed without an account stay on it. A server from before this answers 404.
+    static func forgetNativePushToken(_ token: String, configuration: AppConfiguration = .current, transport: URLSession = .shared) async throws {
+        var removal = DeleteNativePushDeviceRequest(token: token)
+        if let relay = configuration.pushRelay {
+            guard let relayed = try relay.relayed(removal) else { return }
+            removal = relayed
+        }
+        var request = URLRequest(url: configuration.apiBaseURL.appending(path: "api/public/push/devices"),
+                                 cachePolicy: .reloadIgnoringLocalAndRemoteCacheData, timeoutInterval: 15)
+        request.httpMethod = "DELETE"
+        request.httpShouldHandleCookies = false
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.httpBody = try JSONEncoder.deliveryTracker.encode(removal)
+        let (data, response) = try await transport.data(for: request)
+        guard let response = response as? HTTPURLResponse else { throw DeliveryAPIError.invalidResponse }
+        switch response.statusCode {
+        case 200:
+            guard (try? JSONDecoder.deliveryTracker.decode(OKResponse.self, from: data))?.ok == true else { throw DeliveryAPIError.invalidResponse }
+        case 429: throw DeliveryAPIError.rateLimited(retryAfterSeconds(response.value(forHTTPHeaderField: "Retry-After")))
+        default: throw DeliveryAPIError.serviceFailed(response.statusCode)
+        }
+    }
+
     func exportAccount() async throws -> Data {
         try await rawRequest("/api/account/export").0
     }

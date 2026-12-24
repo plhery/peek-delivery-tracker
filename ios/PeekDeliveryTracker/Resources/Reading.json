@@ -1028,11 +1028,11 @@
   ],
   "candidates": [
     {
-      "source": "\\b(?![A-Z]{2}[\\s.-])(?:(?:FR|DE|BE|UK|IT|ES|NL|AT|IE|PL|SE|PT|LU|FI|CZ|SK|HU|RO|HR|SI|EE|LV|LT|GR|CY|MT|CH|NO|IS|LI|TR)(?:[\\s.-]*[0-9]){10}|TB[ACM](?:[\\s.-]*[0-9]){12}|TBAU(?:[\\s.-]*[0-9]){9}|TBR(?:[\\s.-]*[0-9]){9})\\b",
+      "source": "\\b(?![A-Z]{2}[\\s.-])(?![A-Z]{2}[^\\S\\r\\n]*(?:\\d{1,2}\\.\\d{1,2}\\.\\d{4}|\\d{1,2}-\\d{1,2}-\\d{4}|\\d{4}-\\d{1,2}-\\d{1,2})(?!\\d))(?:(?:FR|DE|BE|UK|IT|ES|NL|AT|IE|PL|SE|PT|LU|FI|CZ|SK|HU|RO|HR|SI|EE|LV|LT|GR|CY|MT|CH|NO|IS|LI|TR)(?:(?:[.-]|[^\\S\\r\\n])*[0-9]){10}|TB[ACM](?:(?:[.-]|[^\\S\\r\\n])*[0-9]){12}|TBAU(?:(?:[.-]|[^\\S\\r\\n])*[0-9]){9}|TBR(?:(?:[.-]|[^\\S\\r\\n])*[0-9]){9})(?:(?<=[0-9]{10})|(?!(?:[.:-]|[^\\S\\r\\n])*[0-9]))\\b",
       "flags": "gi"
     },
     {
-      "source": "\\b(?![A-Z]{2}\\.)(?:(?:FR|DE|BE|UK|IT|ES|NL|AT|IE|PL|SE|PT|LU|FI|CZ|SK|HU|RO|HR|SI|EE|LV|LT|GR|CY|MT|CH|NO|IS|LI|TR)(?:[\\s.-]*[0-9]){10}|TB[ACM](?:[\\s.-]*[0-9]){12}|TBAU(?:[\\s.-]*[0-9]){9}|TBR(?:[\\s.-]*[0-9]){9})\\b",
+      "source": "\\b(?![A-Z]{2}\\.)(?![A-Z]{2}[^\\S\\r\\n]*(?:\\d{1,2}\\.\\d{1,2}\\.\\d{4}|\\d{1,2}-\\d{1,2}-\\d{4}|\\d{4}-\\d{1,2}-\\d{1,2})(?!\\d))(?:(?:FR|DE|BE|UK|IT|ES|NL|AT|IE|PL|SE|PT|LU|FI|CZ|SK|HU|RO|HR|SI|EE|LV|LT|GR|CY|MT|CH|NO|IS|LI|TR)(?:(?:[.-]|[^\\S\\r\\n])*[0-9]){10}|TB[ACM](?:(?:[.-]|[^\\S\\r\\n])*[0-9]){12}|TBAU(?:(?:[.-]|[^\\S\\r\\n])*[0-9]){9}|TBR(?:(?:[.-]|[^\\S\\r\\n])*[0-9]){9})(?:(?<=[0-9]{10})|(?!(?:[.:-]|[^\\S\\r\\n])*[0-9]))\\b",
       "flags": "g"
     },
     {
@@ -1076,7 +1076,7 @@
       "flags": "gi"
     },
     {
-      "source": "\\b\\d(?:[\\s.-]?\\d){9,19}\\b",
+      "source": "\\b\\d(?:(?:[.-]|(?<![0-9]{10})[^\\S\\r\\n](?![0-9]{10}|(?:\\d{1,2}\\.\\d{1,2}\\.\\d{4}|\\d{1,2}-\\d{1,2}-\\d{4}|\\d{4}-\\d{1,2}-\\d{1,2})(?!\\d)))?\\d){9,19}\\b",
       "flags": "g"
     },
     {
@@ -2066,6 +2066,7 @@
     "austrian-post",
     "postnord",
     "posti",
+    "correos-express",
     "seur",
     "mrw",
     "nacex",
@@ -2216,6 +2217,7 @@
     "am-plus-services",
     "ama-international",
     "amalgamated-distribution",
+    "amazon-in",
     "amazon-order",
     "ambro-express",
     "ameex",
@@ -2659,6 +2661,7 @@
     "dellin",
     "delnext",
     "depo",
+    "deppon",
     "deprisa",
     "der-kurier",
     "derochers-trucking-and-courier-services",
@@ -2674,6 +2677,7 @@
     "dhl-ecommerce-uk",
     "dhl-express",
     "dhl-freight",
+    "dhlink",
     "dicargo",
     "dimex",
     "dingju",
@@ -2759,6 +2763,7 @@
     "e-fun-logistics",
     "e-pick",
     "e-suda",
+    "e24metro-ca",
     "eagle-air-freight",
     "early-bird",
     "eastern-medical-courier",
@@ -3075,7 +3080,9 @@
     "guangzhou-meihuan",
     "guatex",
     "gude-supply-chain",
+    "gulf-air-cargo",
     "gzfst",
+    "gzyl",
     "h-and-f-logistics",
     "haba-trans",
     "hadeland-bud",
@@ -3388,6 +3395,7 @@
     "jp-home",
     "jrs-express",
     "jrt",
+    "js-express",
     "jthq",
     "jts-express",
     "juding-international",
@@ -4085,6 +4093,7 @@
     "sat-ukraine",
     "satco-express",
     "saudi-post",
+    "saudia-cargo",
     "savino-del-bene",
     "sbs-sokuhai",
     "scan-global-logistics",
@@ -4391,6 +4400,7 @@
     "topex-logistics",
     "topnic",
     "toptrans",
+    "topyou",
     "torrestir",
     "tortuga-veloz",
     "total-express",
@@ -4969,6 +4979,7 @@
     "allegro-one",
     "alljoy",
     "alphastline",
+    "amazon-in",
     "ambro-express",
     "amerijet",
     "anc-delivers",
@@ -5204,6 +5215,7 @@
     "gls-it",
     "gls-nl",
     "gls-pl",
+    "gls-ro",
     "gls-si",
     "gls-sk",
     "gls-us",

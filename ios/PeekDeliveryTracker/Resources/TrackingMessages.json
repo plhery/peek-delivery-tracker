@@ -510,6 +510,19 @@
       "zh": "已到达快递处理中心",
       "uk": "Прибула на склад служби доставки"
     },
+    "delayed": {
+      "en": "Delayed on the way",
+      "de": "Verzögerung beim Transport",
+      "fr": "Acheminement retardé",
+      "it": "Ritardo nel trasporto",
+      "es": "Retraso en el transporte",
+      "pt": "Atraso no transporte",
+      "pt-br": "Atraso no transporte",
+      "pl": "Opóźnienie w transporcie",
+      "ru": "Задержка в пути",
+      "zh": "运输延误",
+      "uk": "Затримка в дорозі"
+    },
     "processing_at_facility": {
       "en": "Being processed at a carrier facility",
       "de": "Wird im Paketzentrum bearbeitet",
@@ -809,6 +822,32 @@
       "zh": "已到达目的国",
       "uk": "Прибула в країну призначення"
     },
+    "collected_from_terminal": {
+      "en": "Collected from the cargo terminal",
+      "de": "Am Frachtterminal abgeholt",
+      "fr": "Récupéré au terminal de fret",
+      "it": "Ritirato dal terminal merci",
+      "es": "Recogido en la terminal de carga",
+      "pt": "Levantada no terminal de carga",
+      "pt-br": "Retirada no terminal de cargas",
+      "pl": "Odebrana z terminalu cargo",
+      "ru": "Забрана с грузового терминала",
+      "zh": "已从货站提货",
+      "uk": "Забрана з вантажного термінала"
+    },
+    "handed_to_carrier": {
+      "en": "Handed over for onward transport",
+      "de": "Für den Weitertransport übergeben",
+      "fr": "Remis pour la suite de l’acheminement",
+      "it": "Affidato a un vettore per proseguire il viaggio",
+      "es": "Traspasado para continuar el transporte",
+      "pt": "Passada à transportadora que segue com o transporte",
+      "pt-br": "Repassada à transportadora que segue com o transporte",
+      "pl": "Przekazana do dalszego transportu",
+      "ru": "Передана для дальнейшей перевозки",
+      "zh": "已移交承运商继续运输",
+      "uk": "Передана для подальшого перевезення"
+    },
     "handed_to_local_carrier": {
       "en": "Handed over to the local delivery company",
       "de": "An den Zusteller vor Ort übergeben",
@@ -835,6 +874,19 @@
       "zh": "已移交，正运往目的国；后续物流请在 Vinted 应用中查看",
       "uk": "Передана для перевезення до країни призначення; подальше відстеження — у застосунку Vinted"
     },
+    "arrived_delivery_region": {
+      "en": "Arrived in the delivery region",
+      "de": "In der Zustellregion angekommen",
+      "fr": "Arrivé dans la région de livraison",
+      "it": "Arrivato nella zona di consegna",
+      "es": "Llegada a la zona de reparto",
+      "pt": "Chegou à zona de entrega",
+      "pt-br": "Chegou à região de entrega",
+      "pl": "Dotarła do rejonu doręczenia",
+      "ru": "Прибыла в регион доставки",
+      "zh": "已到达派送地区",
+      "uk": "Прибула в регіон доставки"
+    },
     "arrived_delivery_depot": {
       "en": "Arrived at the delivery depot",
       "de": "Im Zustelldepot angekommen",
@@ -847,6 +899,19 @@
       "ru": "Прибыла на местный склад службы доставки",
       "zh": "已到达派送网点",
       "uk": "Прибула на місцевий склад служби доставки"
+    },
+    "delivery_in_preparation": {
+      "en": "Delivery is being prepared",
+      "de": "Zustellung wird vorbereitet",
+      "fr": "Livraison en cours de préparation",
+      "it": "Consegna in preparazione",
+      "es": "Entrega en preparación",
+      "pt": "Entrega em preparação",
+      "pt-br": "Entrega em preparação",
+      "pl": "Doręczenie jest przygotowywane",
+      "ru": "Готовится доставка",
+      "zh": "正在安排派送",
+      "uk": "Готується доставка"
     },
     "driver_assigned": {
       "en": "A delivery driver has been assigned",
@@ -1095,6 +1160,32 @@
       "zh": "已投递至信箱",
       "uk": "Доставлена в поштову скриньку"
     },
+    "delivered_locker": {
+      "en": "Delivered to a parcel locker",
+      "de": "In ein Paketfach zugestellt",
+      "fr": "Livré dans un casier à colis",
+      "it": "Consegnato in un locker",
+      "es": "Entregado en un locker",
+      "pt": "Entregue num cacifo",
+      "pt-br": "Entregue em um locker",
+      "pl": "Dostarczona do skrytki na paczki",
+      "ru": "Доставлена в ячейку для посылок",
+      "zh": "已投递至快递柜",
+      "uk": "Доставлена в комірку для посилок"
+    },
+    "delivered_reception": {
+      "en": "Delivered to reception or the mailroom",
+      "de": "Am Empfang oder in der Poststelle abgegeben",
+      "fr": "Remis à l’accueil ou au gardien",
+      "it": "Consegnato in portineria o alla reception",
+      "es": "Entregado en conserjería o recepción",
+      "pt": "Entregue na portaria ou receção",
+      "pt-br": "Entregue na portaria ou recepção",
+      "pl": "Dostarczona do recepcji lub portierni",
+      "ru": "Доставлена на ресепшен или консьержу",
+      "zh": "已送达前台或收发室",
+      "uk": "Доставлена на рецепцію або консьєржу"
+    },
     "delivered_neighbor": {
       "en": "Delivered to a neighbor",
       "de": "Bei einem Nachbarn abgegeben",
@@ -1146,6 +1237,32 @@
       "ru": "Получателю отправлено уведомление",
       "zh": "已通知收件人",
       "uk": "Отримувачу надіслано сповіщення"
+    },
+    "on_hold": {
+      "en": "Shipment on hold",
+      "de": "Sendung angehalten",
+      "fr": "Envoi mis en attente",
+      "it": "Spedizione sospesa",
+      "es": "Envío retenido",
+      "pt": "Envio retido",
+      "pt-br": "Envio retido",
+      "pl": "Przesyłka wstrzymana",
+      "ru": "Отправление задержано",
+      "zh": "快件已暂停运送",
+      "uk": "Відправлення затримано"
+    },
+    "returned_to_sender": {
+      "en": "Returned to the sender",
+      "de": "An den Absender zurückgegeben",
+      "fr": "Retourné à l’expéditeur",
+      "it": "Restituito al mittente",
+      "es": "Devuelto al remitente",
+      "pt": "Devolvida ao remetente",
+      "pt-br": "Devolvida ao remetente",
+      "pl": "Zwrócona do nadawcy",
+      "ru": "Возвращена отправителю",
+      "zh": "已退回寄件人",
+      "uk": "Повернена відправнику"
     },
     "returning_to_sender": {
       "en": "On its way back to the sender",

@@ -67,7 +67,7 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "swiss-post-cargo",
       "recognitionRank": 550
     },
-    "trackingUrlTemplate": "https://apv.swisspost-cargo.com/public/trackandtrace/{trackingNumber}",
+    "trackingUrlTemplate": "https://tt.swisspost-cargo.com/public/trackandtrace/{trackingNumber}",
     "linkRules": [
       {
         "domains": [
@@ -94,7 +94,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CH"
     ],
-    "trackingSearchUrl": "https://apv.swisspost-cargo.com/public/trackandtrace/",
+    "trackingSearchUrl": "https://tt.swisspost-cargo.com/public/trackandtrace/",
     "helpUrl": "https://www.swisspost-cargo.com/ch-de/hilfe-und-kontakt"
   },
   "quickpac": {
@@ -290,6 +290,14 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^35\\d{3}0000\\d{9}$",
+        "confidence": "low"
+      },
+      {
+        "pattern": "^(?!3232|44|35)(?:0[1-9]|[1-4]\\d|5[0-2])\\d{3}0000\\d{9}$",
+        "confidence": "low"
+      },
+      {
+        "pattern": "^CN(?:ESP|PRT)\\d{20}$",
         "confidence": "low"
       },
       {
@@ -656,11 +664,11 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       }
     ],
-    "trackingUrlTemplate": "https://apv.swisspost-cargo.com/public/trackandtrace/{trackingNumber}",
+    "trackingUrlTemplate": "https://tt.swisspost-cargo.com/public/trackandtrace/{trackingNumber}",
     "countries": [
       "CH"
     ],
-    "trackingSearchUrl": "https://apv.swisspost-cargo.com/public/trackandtrace/",
+    "trackingSearchUrl": "https://tt.swisspost-cargo.com/public/trackandtrace/",
     "helpUrl": "https://www.swisspost-cargo.com/ch-de/hilfe-und-kontakt"
   },
   "dachser": {
@@ -2161,7 +2169,10 @@ export const CARRIER_CAPABILITIES = {
           "autoComplete": "postal-code"
         }
       ],
-      "recognitionRank": 675
+      "recognitionRank": 675,
+      "recognitionPattern": "^(?!(?:AW|BOOM)\\d{9}$)[A-Z0-9]+$",
+      "browserRecognitionRank": 675,
+      "browserRecognitionPattern": "^(?:AW|BOOM)\\d{9}$"
     },
     "trackingUrlTemplate": "https://track.asendia.com/track/{trackingNumber}",
     "linkRules": [
@@ -2205,6 +2216,10 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^AW\\d{9}$",
+        "confidence": "low"
+      },
+      {
+        "pattern": "^BOOM\\d{9}$",
         "confidence": "low"
       }
     ],
@@ -3188,7 +3203,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "correos-express",
       "recognitionRank": 800
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "s.correosexpress.com"
+        ],
+        "pathPattern": "^/c/?$",
+        "params": [
+          "n"
+        ]
+      }
+    ],
     "detectionRules": [
       {
         "pattern": "^\\d{16}$",
@@ -3799,7 +3824,7 @@ export const CARRIER_CAPABILITIES = {
           "qtc_tLabels1",
           "origTrackNum"
         ],
-        "path": "^/tracking/(\\d{20}|\\d{22}|\\d{26}|[A-Z]{2}\\d{9}[A-Z]{2})/?$"
+        "path": "^/tracking/(\\d{20}|\\d{22}|\\d{26}|420\\d{27}|420\\d{31}|[A-Z]{2}\\d{9}[A-Z]{2})/?$"
       }
     ],
     "detectionRules": [
@@ -4498,7 +4523,9 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "UTC",
     "tracking": {
       "mode": "automatic",
-      "adapter": "yunexpress"
+      "adapter": "yunexpress",
+      "browserRecognitionRank": 110,
+      "browserRecognitionPattern": "^PN\\d{11}$"
     },
     "linkRules": [
       {
@@ -4530,6 +4557,10 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^ET\\d{16}$",
         "confidence": "high"
+      },
+      {
+        "pattern": "^PN\\d{11}$",
+        "confidence": "low"
       }
     ],
     "trackingUrlTemplate": "https://www.yuntrack.com/parcelTracking?id={trackingNumber}",
@@ -4605,6 +4636,11 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^616873\\d{8}$",
         "confidence": "low",
         "preferred": true
+      },
+      {
+        "pattern": "^L[FT]\\d{9}SG$",
+        "confidence": "low",
+        "checksum": "s10"
       }
     ],
     "trackingUrlTemplate": "https://track.4px.com/#/result/0/{trackingNumber}",
@@ -5122,6 +5158,10 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^JD(?:[A-Z]\\d{12}|[A-Z]{2}\\d{11})(?:1[1-9]|2[2-9]|3[3-9]|4[4-9]|5[5-9]|6[6-9]|7[7-9]|8[89]|99|[1-9]{2}\\d)$",
         "confidence": "high"
+      },
+      {
+        "pattern": "^FS20\\d{2}[0-9A-Z]{2}\\d{12}$",
+        "confidence": "high"
       }
     ],
     "trackingUrlTemplate": "https://www.jingdonglogistics.com/Tracking?waybillCodes={trackingNumber}",
@@ -5132,7 +5172,12 @@ export const CARRIER_CAPABILITIES = {
     "helpUrl": "https://www.jingdonglogistics.com/contact",
     "aliases": [
       "Jingdong Logistics",
-      "京东物流"
+      "京东物流",
+      "京東物流",
+      "JD Worldwide",
+      "京东国际",
+      "京東國際",
+      "京东国际物流"
     ]
   },
   "yamato": {
@@ -5282,7 +5327,7 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "dtdc",
       "browserRecognitionRank": 600,
-      "browserRecognitionPattern": "^(?:[BCDHPRTUV]\\d{10}|[B-DFHIKMPVXZ]\\d{8})$"
+      "browserRecognitionPattern": "^(?:[BCDHMPRTUV]\\d{10}|[B-DFHIKMPVXZ]\\d{8})$"
     },
     "linkRules": [
       {
@@ -5305,7 +5350,7 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       },
       {
-        "pattern": "^[BCDHPRTUV]\\d{10}$",
+        "pattern": "^[BCDHMPRTUV]\\d{10}$",
         "confidence": "low"
       },
       {
@@ -6356,6 +6401,12 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "domains": [
+          "tracking.dpd.de"
+        ],
+        "path": "^/status/[a-z]{2}_[A-Z]{2}/parcel/[A-Z][A-Z0-9][A-Z](\\d{14})\\d{8}/?$"
+      },
+      {
+        "domains": [
           "my.dpd.de"
         ],
         "query": "(?:^|&)parcelno=[A-Z][A-Z0-9][A-Z](\\d{14})\\d{8}(?=&|$)"
@@ -6708,7 +6759,7 @@ export const CARRIER_CAPABILITIES = {
         "domains": [
           "novaposhta.ua"
         ],
-        "path": "^/(?:en/)?tracking/(\\d{14})(?:/|$)"
+        "path": "^/(?:en/)?tracking/(\\d{14}|(?:RS)?(?:SH|TN)[A-Z]{2}\\d{10})(?:/|$)"
       },
       {
         "domains": [
@@ -7367,6 +7418,11 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^PK\\d{20}$",
         "confidence": "low"
+      },
+      {
+        "pattern": "^Y\\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\\d|3[01])\\d{10}(?:W\\d)?$",
+        "confidence": "low",
+        "preferred": true
       }
     ],
     "trackingSearchUrl": "https://www.gofo.com/fr/tracking-results/",
@@ -8431,7 +8487,7 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [
       {
-        "pattern": "^1\\d{9}$",
+        "pattern": "^1[2-5]\\d{8}$",
         "confidence": "low"
       },
       {
@@ -11264,6 +11320,11 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^[A-Z]{3}\\dUW\\d[A-Z0-9]{9}$",
         "confidence": "low",
         "preferred": true
+      },
+      {
+        "pattern": "^\\d{12}$",
+        "confidence": "low",
+        "checksum": "gls"
       }
     ],
     "trackingSearchUrl": "https://vintedgo.com/en/tracking?region=europe",
@@ -11697,7 +11758,7 @@ export const CARRIER_CAPABILITIES = {
     ],
     "color": "#2e2d77",
     "selectable": true,
-    "timezone": "America/New_York",
+    "timezone": "UTC",
     "tracking": {
       "mode": "automatic",
       "adapter": "apc-postal-logistics"
@@ -13112,7 +13173,15 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "deppon"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "deppon.com"
+        ],
+        "pathPattern": "^/orderTrack/?$",
+        "query": "(?:^|&)value=\\[\\s*\"([^\"]+)\""
+      }
+    ],
     "detectionRules": [
       {
         "pattern": "^DPK\\d{12}$",
@@ -13904,7 +13973,7 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       },
       {
-        "pattern": "^49\\d{12}$",
+        "pattern": "^(?:49\\d|50[0-3])\\d{11}$",
         "confidence": "low",
         "preferred": true
       },
@@ -13929,6 +13998,15 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^SE[A-Z]{2}\\d{10}YQ$",
         "confidence": "low"
+      },
+      {
+        "pattern": "^50[4-9]\\d{11}$",
+        "confidence": "low"
+      },
+      {
+        "pattern": "^188\\d{6}$",
+        "confidence": "low",
+        "servedCountryLookupsOnly": true
       }
     ],
     "trackingSearchUrl": "https://www.imile.com/en/track",
@@ -16941,7 +17019,17 @@ export const CARRIER_CAPABILITIES = {
       "recognitionRank": 995
     },
     "trackingUrlTemplate": "https://www.dhlink.com/trackQuery?intlExpressNo={trackingNumber}&lang=en",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "dhlink.com"
+        ],
+        "pathPattern": "^/trackQuery/?$",
+        "params": [
+          "intlExpressNo"
+        ]
+      }
+    ],
     "detectionRules": [
       {
         "pattern": "^FC\\d{13}$",
@@ -17109,7 +17197,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "gzyl",
       "recognitionRank": 988
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "134.175.243.207"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
     "detectionRules": [
       {
         "pattern": "^YL(?!738)\\d{10}YQ$",
@@ -25608,7 +25706,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "js-express",
       "recognitionRank": 916
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "js-exp.com"
+        ],
+        "pathPattern": "^/EN/index\\.php$",
+        "params": [
+          "card_num"
+        ]
+      }
+    ],
     "detectionRules": [
       {
         "pattern": "^JSE(?:FBA)?[A-Z]{2}\\d{10}YQ$",
@@ -26398,6 +26506,15 @@ export const CARRIER_CAPABILITIES = {
           "dpd.pt"
         ],
         "pathPattern": "^/(?:track-and-trace|en/getting-parcel/track-trace)/?$",
+        "params": [
+          "reference"
+        ]
+      },
+      {
+        "domains": [
+          "tracking.dpd.pt"
+        ],
+        "pathPattern": "^/(?:pt|en)/?$",
         "params": [
           "reference"
         ]
@@ -28922,13 +29039,13 @@ export const CARRIER_CAPABILITIES = {
           "spx.sg"
         ],
         "pathPattern": "^/(?:m/)?track/?$",
-        "query": "^(SPXSG\\d{11}[0-9A-Z])$"
+        "query": "^(SPXSG\\d{11}[0-9A-Z]|SG\\d{12}[0-9A-Z])$"
       },
       {
         "domains": [
           "spx.sg"
         ],
-        "path": "^/detail/(SPXSG\\d{11}[0-9A-Z])/?$"
+        "path": "^/detail/(SPXSG\\d{11}[0-9A-Z]|SG\\d{12}[0-9A-Z])/?$"
       }
     ],
     "detectionRules": [
@@ -35710,7 +35827,16 @@ export const CARRIER_CAPABILITIES = {
       "recognitionRank": 58
     },
     "trackingUrlTemplate": "https://track.szty56.com/?track={trackingNumber}",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "track.szty56.com"
+        ],
+        "params": [
+          "track"
+        ]
+      }
+    ],
     "detectionRules": [
       {
         "pattern": "^TYZR[A-Z]\\d{10}YQ$",
@@ -44620,7 +44746,14 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "e24metro-ca",
       "recognitionRank": 89
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "tracking-ca.fareye.co"
+        ],
+        "query": "^(?=(?:.*&)?encodedString=Qg8NNI2PxmSa3TWy2asu6u3MzTI0ThS54ELjfozEWy2Wvg==(?:&|$))(?:.*&)?param1=([^&]+)(?=&|$)"
+      }
+    ],
     "detectionRules": [
       {
         "pattern": "^(?=(?:\\d*[A-F]){2})[0-9A-F]{14}$",
@@ -57404,6 +57537,10 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^SXW\\d{12}$",
         "confidence": "high"
+      },
+      {
+        "pattern": "^MX\\d{10}$",
+        "confidence": "low"
       }
     ],
     "trackingUrlTemplate": "http://www.sxwexpress.cn:8082/trackIndex.htm?documentCode={trackingNumber}",
@@ -58245,9 +58382,7 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       }
     ],
-    "trackingSearchUrl": "https://xylships.com/",
-    "helpUrl": "https://xylships.com/",
-    "trackingUrlTemplate": "https://xylships.com/?trackNo={trackingNumber}"
+    "noOfficialPage": "down"
   },
   "baikal-service": {
     "displayName": "Baikal Service",
@@ -71608,7 +71743,7 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [
       {
-        "pattern": "^QH\\d{12}FS$",
+        "pattern": "^QH\\d{12}(?:FS)?$",
         "confidence": "low",
         "preferred": true
       },
@@ -75551,7 +75686,9 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Bucharest",
     "tracking": {
       "mode": "automatic",
-      "adapter": "gls-ro"
+      "adapter": "gls-ro",
+      "recognitionRank": 558,
+      "recognitionServedCountriesOnly": true
     },
     "trackingUrlTemplate": "https://gls-group.com/RO/ro/urmarire-colet/?match={trackingNumber}",
     "linkRules": [
@@ -75568,7 +75705,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^62\\d{8}$",
+        "confidence": "low"
+      }
+    ],
     "trackingSearchUrl": "https://gls-group.com/RO/ro/urmarire-colet/",
     "helpUrl": "https://gls-group.com/RO/ro/gls-contact/"
   },
@@ -125556,7 +125698,8 @@ export const CARRIER_CAPABILITIES = {
         "pathPattern": "^/orders/drive/?$",
         "params": [
           "trackingNumber"
-        ]
+        ],
+        "lettersOnlyIds": true
       }
     ],
     "detectionRules": [
@@ -133188,7 +133331,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "saudia-cargo",
       "recognitionRank": 137
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "sal.sa"
+        ],
+        "pathPattern": "^/trackshipment/?$",
+        "params": [
+          "trackId"
+        ]
+      }
+    ],
     "detectionRules": [
       {
         "pattern": "^065\\d{8}$",
@@ -156413,7 +156566,14 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "gulf-air-cargo",
       "recognitionRank": 138
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "ebooking.champ.aero"
+        ],
+        "query": "^(?=(?:.*&)?Carrier=GF(?:&|$))(?:.*&)?Shipment_text=([^&]+)(?=&|$)"
+      }
+    ],
     "detectionRules": [
       {
         "pattern": "^072\\d{8}$",
@@ -157762,6 +157922,46 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "http://www.gghjtd.com:8082/trackIndex.htm"
+  },
+  "amazon-in": {
+    "displayName": "Amazon India",
+    "aliases": [
+      "Amazon Shipping India",
+      "Amazon Shipping (IN)",
+      "Amazon Logistics India",
+      "Amazon Transportation Services"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "color": "#ff9900",
+    "selectable": true,
+    "timezone": "Asia/Kolkata",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "amazon-in",
+      "recognitionRank": 557,
+      "recognitionServedCountriesOnly": true
+    },
+    "trackingUrlTemplate": "https://track.amazon.in/tracking/{trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "track.amazon.in"
+        ],
+        "path": "^/tracking/(\\d{12})/?$"
+      }
+    ],
+    "detectionRules": [
+      {
+        "pattern": "^37\\d{10}$",
+        "confidence": "low",
+        "checksum": "gs1",
+        "preferred": true
+      }
+    ],
+    "trackingSearchUrl": "https://track.amazon.in/",
+    "helpUrl": "https://track.amazon.in/contact-us"
   }
 } as const;
 
@@ -163364,7 +163564,8 @@ export const CARRIER_IDS = [
   "temu-order",
   "kimigo",
   "j-and-t-pe",
-  "junhe"
+  "junhe",
+  "amazon-in"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

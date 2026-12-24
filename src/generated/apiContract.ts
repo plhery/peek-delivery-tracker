@@ -158937,6 +158937,45 @@ export const CARRIER_CAPABILITIES = {
     ],
     "trackingSearchUrl": "https://www.go21.com.ph/tracking",
     "helpUrl": "https://www.go21.com.ph/contact"
+  },
+  "spaceship": {
+    "displayName": "Spaceship",
+    "aliases": [
+      "Spaceship Air",
+      "Spaceship Pro",
+      "Spaceship App"
+    ],
+    "countries": [
+      "HK"
+    ],
+    "color": "#17f082",
+    "selectable": true,
+    "timezone": "Asia/Hong_Kong",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "spaceship",
+      "recognitionRank": 184
+    },
+    "trackingUrlTemplate": "https://ship.spaceshipapp.com/track/{trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "ship.spaceshipapp.com"
+        ],
+        "path": "^/track/([A-Za-z0-9]{6,40})/?$"
+      }
+    ],
+    "detectionRules": [
+      {
+        "pattern": "^SS\\d{13}$",
+        "confidence": "high"
+      },
+      {
+        "pattern": "^SSHK\\d{8,9}$",
+        "confidence": "high"
+      }
+    ],
+    "helpUrl": "https://support.spaceshipapp.com/en/tracking-your-shipments"
   }
 } as const;
 
@@ -164541,7 +164580,8 @@ export const CARRIER_IDS = [
   "j-and-t-pe",
   "junhe",
   "amazon-in",
-  "go21"
+  "go21",
+  "spaceship"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

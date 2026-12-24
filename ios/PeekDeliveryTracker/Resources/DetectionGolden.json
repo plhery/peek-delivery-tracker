@@ -144814,6 +144814,14 @@
     "candidates": []
   },
   {
+    "input": "SS2819608108860",
+    "carrier": "spaceship",
+    "confidence": "high",
+    "candidates": [
+      "spaceship"
+    ]
+  },
+  {
     "input": "SS643530608AZ",
     "carrier": "intl-post",
     "confidence": "high",
@@ -144822,6 +144830,14 @@
     ],
     "asked": [
       "chronopost"
+    ]
+  },
+  {
+    "input": "SSHK501760666",
+    "carrier": "spaceship",
+    "confidence": "high",
+    "candidates": [
+      "spaceship"
     ]
   },
   {

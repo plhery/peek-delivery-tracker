@@ -40,20 +40,21 @@ begin
   end if;
 
   -- And they carry what an account's events carry: a provider's copy names its provider, a day-only scan its day, a
-  -- re-dated row the time it was first given.
+  -- re-dated row the time it was first given, a provider's copy the instant it stated and a truck's position that it was timed.
   insert into public.tracking_events (package_id, stage, description, occurred_at, provider_event_id, raw_data)
   values (parcel, 'in_transit', 'Scan', now() - interval '1 day', 'unknown:copy', jsonb_build_object(
     'universal_provider', '17TRACK', 'time', '2026-11-14', 'local_time', '2026-11-14', 'observed_without_provider_timestamp', true,
     'tie_order', 2, 'stage_source', 'none', 'retimed_from', '2026-11-14T08:00:00Z', 'provider_code', 'IT13',
-    'written_at', '2026-11-14T07:00:00Z'));
+    'written_at', '2026-11-14T07:00:00Z', 'provider_time_iso', '2026-11-14T16:00:00+08:00', 'timed_position', true));
   if not exists (
     select 1 from jsonb_array_elements(public.parcel_link_view(link_id)#>'{package,tracking_events}') as event
     where event->>'provider_event_id' = 'unknown:copy' and event->>'universal_provider' = '17TRACK'
       and event->>'time' = '2026-11-14' and event->>'local_time' = '2026-11-14' and event->'observed' = 'true'::jsonb
       and event->'tie_order' = '2'::jsonb and event->>'stage_source' = 'none' and event->>'retimed_from' = '2026-11-14T08:00:00Z'
       and event->>'provider_code' = 'IT13' and event->>'written_at' = '2026-11-14T07:00:00Z'
+      and event->>'provider_time_iso' = '2026-11-14T16:00:00+08:00' and event->'timed_position' = 'true'::jsonb
   ) then
-    raise exception 'A link''s events do not carry their provider, times, order, stage source, first time, code and written time';
+    raise exception 'A link''s events do not carry their provider, times, order, stage source, first time, code, written time, stated instant and timed position';
   end if;
 end;
 $$;

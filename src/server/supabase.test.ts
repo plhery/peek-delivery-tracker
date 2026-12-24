@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { databaseCall, readerCheck, STORED_EVENT_IDENTITIES, SupabaseError, SupabaseServiceClient, SupabaseUserClient, TRACKING_FAMILIES } from './supabase';
 import { postgrestTables } from '../test/postgrest';
@@ -232,6 +233,17 @@ describe('guarded tracking writes', () => {
     expect(select(userRequest, 3)).not.toContain('package_notes');
     expect(select(serviceRequest, 0)).not.toMatch(/package_notes|package_files/);
     expect(select(serviceRequest, 1)).not.toMatch(/package_notes|package_files/);
+  });
+
+  it('reads of a link\'s scans every field it reads of an account\'s', async () => {
+    const user = new SupabaseUserClient('https://database.example', 'anon-key', 'token');
+    const request = vi.spyOn(user, 'request').mockResolvedValue([]);
+    await user.getPackage('package-1');
+    const scans = decodeURIComponent(String(request.mock.calls[0]![0])).match(/tracking_events\(([^)]*)\)/)![1]!.split(',').map((field) => field.split(':')[0]!);
+    const views = readdirSync('supabase/migrations').sort().map((file) => readFileSync(`supabase/migrations/${file}`, 'utf8'))
+      .filter((sql) => sql.includes('create or replace function public.parcel_link_view('));
+    const scan = views.at(-1)!.split(`'tracking_events', coalesce((`)[1]!.split('order by event.occurred_at desc')[0]!;
+    expect([...scan.matchAll(/^ {8}'(\w+)', /gm)].map(([, field]) => field).sort()).toEqual([...scans].sort());
   });
 
   it('always scopes batch status reads to the requesting owner', async () => {

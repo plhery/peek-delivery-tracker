@@ -180,6 +180,38 @@ final class CarrierCatalogTests: XCTestCase {
         XCTAssertEqual(try link(.ninjaVan, "NVSGABCD12345678"), "https://www.ninjavan.co/en-sg/tracking?id=NVSGABCD12345678")
         XCTAssertEqual(try link(.ninjaVan, "NJVTT12345678901"), "https://www.ninjaxpress.co/en-id/tracking?id=NJVTT12345678901")
         XCTAssertEqual(try link(.ninjaVan, "NVMYSTAMP123456789"), "https://www.ninjavan.co/en-my/tracking?id=NVMYSTAMP123456789")
+        // Synthetic numbers, as they are kept and as the page finds them.
+        for (carrier, kept, printed) in [
+            (CarrierID.aqxLogistics, "HF0000000F", "HF-0000000F"),
+            (.bjsHomeDelivery, "B00000000001", "B0000000-0001"),
+            (.e24metroCa, "0A0B0C0D0E0F01", "0A0B0C-0D0E0F01"),
+            (.energiaTk, "00000000001R", "0000-0000001R"),
+            (.globalExpressTz, "GEL2026000001", "GEL-2026-000001"),
+            (.gtlGoto, "TKGTL0000000000A", "TKGTL-0000000000A"),
+            (.intexPaketdienst, "00000001", "0000000-1"),
+            (.joomLogistics, "EL0002601010001", "EL000-260101-0001"),
+            (.mbeEs, "ES00000L00000000T1", "ES0000-0L-00000000T1"),
+            (.mbeHr, "HR00000L00000000T1", "HR0000-0L-00000000T1"),
+            (.mbeIt, "IT00000L00000000T1", "IT0000-0L-00000000T1"),
+            (.moova, "0A0B0C0D00004000800000000000000F", "0a0b0c0d-0000-4000-8000-00000000000f"),
+            (.olvaCourier, "ALIOLVA00000001", "ALI-OLVA00000001"),
+            (.ponyExpress, "0000000001", "00-0000-0001"),
+            (.ponyExpress, "RU260101000001", "RU260101-000001"),
+            (.sapxExpress, "TKP010000000A", "TKP01-0000000A"),
+            (.tasCourier, "V0000001", "V-0000001"),
+        ] {
+            XCTAssertTrue(try link(carrier, kept).contains(printed), printed)
+        }
+        // Another shape of the carrier's stays as it is.
+        XCTAssertTrue(try link(.energiaTk, "0000001").hasSuffix("#0000001"))
+        let brt = "https://vas.brt.it/vas/sped_det_show.hsm?referer=sped_numspe_par.htm"
+        for number in ["000000000001", "BRT000000000001"] {
+            XCTAssertEqual(try link(.brt, number), "\(brt)&Nspediz=000000000001&RicercaNumeroSpedizione=Ricerca&lang=en")
+        }
+        XCTAssertEqual(try link(.brt, "000000000000001"), "\(brt)&ChiSono=000000000000001&RicercaChiSono=Ricerca&lang=en")
+        XCTAssertTrue(try link(.brt, "99000000000002").contains("brtCode=99000000000002"))
+        XCTAssertEqual(try link(.yanwen, "UK000000005YP"),
+                       "https://track.yw56.com.cn/en/querydel?nums=UK000000005YP&cyp=7cbe10bb0451c723ffac72e72cb79aa2")
     }
 
     func testFindsANumberOnlyTheCatalogKnowsInAShippingMessage() {

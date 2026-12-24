@@ -18,6 +18,7 @@ import java.nio.ByteBuffer
 import java.nio.charset.CodingErrorAction
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
+import java.security.MessageDigest
 import java.time.Duration
 import java.time.Instant
 import java.util.Locale
@@ -3461,6 +3462,31 @@ class CarrierCatalog private constructor(
             if (carrier == CarrierId.ForzaDelivery && foundationMatches(normalized, "^FD[0-9]{8}1$")) {
                 linkNumber = normalized.dropLast(1)
             }
+            // Moova's page finds a UUID only in lower case with its hyphens.
+            if (carrier == CarrierId.Moova && foundationMatches(normalized, "^[0-9A-F]{32}$")) {
+                val id = normalized.lowercase()
+                linkNumber = foundationReplacing(id, "^(.{8})(.{4})(.{4})(.{4})", "\$1-\$2-\$3-\$4-")
+            }
+            PRINTED_FORMS.firstOrNull { it.first == carrier && foundationMatches(normalized, it.second) }
+                ?.let { linkNumber = foundationReplacing(normalized, it.second, it.third) }
+            // BRT's page of a BRTcode knows neither its shipment numbers nor its parcel IDs, which have a page of their own.
+            if (carrier == CarrierId.Brt) {
+                val shipmentPage = "https://vas.brt.it/vas/sped_det_show.hsm?referer=sped_numspe_par.htm"
+                if (foundationMatches(normalized, "^(?:BRT)?[0-9]{12}$")) {
+                    return "$shipmentPage&Nspediz=${normalized.takeLast(12)}&RicercaNumeroSpedizione=Ricerca&lang=en"
+                }
+                if (foundationMatches(normalized, "^(?:[0-9]{15}|EOB[0-9]{17})$")) {
+                    return "$shipmentPage&ChiSono=$normalized&RicercaChiSono=Ricerca&lang=en"
+                }
+            }
+            // Yanwen's page shows a parcel only under the signature its form makes; without it, it is the form with the
+            // number in it. The constant is in the page's public script.
+            if (carrier == CarrierId.Yanwen) {
+                val signature = MessageDigest.getInstance("MD5")
+                    .digest("${normalized}00#78a13&ba6c;73LOL".toByteArray(Charsets.UTF_8))
+                    .joinToString("") { "%02x".format(it) }
+                return "https://track.yw56.com.cn/en/querydel?nums=${urlEncode(normalized)}&cyp=$signature"
+            }
             // InPost's Polish page does not find Yodel's layouts; InPost UK's page does.
             if (carrier == CarrierId.Inpost &&
                 foundationMatches(normalized, "^(J?JD[0-9]{16}|8YDR[0-9]{9}|[0-9]{2}[A-Z]{3}[0-9]{7}A[0-9]{3})$")
@@ -3486,6 +3512,33 @@ class CarrierCatalog private constructor(
             val page = code?.let { postcodeTemplate?.replace("{postcode}", it.addingPercentEncoding(POSTCODE_ALLOWED)) } ?: template
             return page.replace("{trackingNumber}", urlEncode(linkNumber))
         }
+
+        /**
+         * Carriers that print a number with separators and whose page looks it up as its address writes it: the layout a
+         * number is kept in, and the printed one. The library's catalog holds the same list.
+         */
+        private val PRINTED_FORMS = listOf(
+            Triple(CarrierId.AqxLogistics, "^HF([0-9A-F]{8})$", "HF-\$1"),
+            Triple(CarrierId.BjsHomeDelivery, "^(B[0-9]{7})([0-9]{4})$", "\$1-\$2"),
+            Triple(CarrierId.E24metroCa, "^([0-9A-F]{6})([0-9A-F]{8})$", "\$1-\$2"),
+            Triple(CarrierId.EnergiaTk, "^([0-9]{3,4})([0-9]{7}R?)$", "\$1-\$2"),
+            Triple(CarrierId.GlobalExpressTz, "^GEL([0-9]{4})([0-9]{6})$", "GEL-\$1-\$2"),
+            Triple(CarrierId.GtlGoto, "^TKGTL([0-9A-Z]{11})$", "TKGTL-\$1"),
+            Triple(CarrierId.IntexPaketdienst, "^([0-9]{7})([0-9])$", "\$1-\$2"),
+            Triple(
+                CarrierId.JoomLogistics,
+                "^([A-Z]{2}[0-9]{3})([0-9]{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12][0-9]|3[01]))([0-9]{4})$",
+                "\$1-\$2-\$3",
+            ),
+            Triple(CarrierId.MbeEs, "^(ES[0-9]{4})([0-9A-Z]{2})([0-9A-Z]{10})$", "\$1-\$2-\$3"),
+            Triple(CarrierId.MbeHr, "^(HR[0-9]{4})([0-9A-Z]{2})([0-9A-Z]{10})$", "\$1-\$2-\$3"),
+            Triple(CarrierId.MbeIt, "^(IT[0-9]{4})([0-9A-Z]{2})([0-9A-Z]{10})$", "\$1-\$2-\$3"),
+            Triple(CarrierId.OlvaCourier, "^ALI(OLVA[0-9]{8})$", "ALI-\$1"),
+            Triple(CarrierId.PonyExpress, "^([0-9]{2})([0-9]{4})([0-9]{4})$", "\$1-\$2-\$3"),
+            Triple(CarrierId.PonyExpress, "^(RU[0-9]{6})([0-9]{6})$", "\$1-\$2"),
+            Triple(CarrierId.SapxExpress, "^TKP01([A-Z0-9]{8})$", "TKP01-\$1"),
+            Triple(CarrierId.TasCourier, "^V([0-9]{6,10})$", "V-\$1"),
+        )
 
         private fun bundledDefinitions(): Map<CarrierId, CarrierDefinition> = try {
             val data = SharedResources.open("CarrierCatalog.json").use { it.readBytes() }

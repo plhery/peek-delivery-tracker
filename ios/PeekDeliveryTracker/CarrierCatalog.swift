@@ -1,4 +1,5 @@
 import Combine
+import CryptoKit
 import Foundation
 
 struct CarrierRequirement: Codable, Hashable, Sendable {
@@ -4701,6 +4702,33 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         if carrier == .forzaDelivery, normalized.range(of: "^FD[0-9]{8}1$", options: .regularExpression) != nil {
             linkNumber = String(normalized.dropLast())
         }
+        // Moova's page finds a UUID only in lower case with its hyphens.
+        if carrier == .moova, normalized.range(of: "^[0-9A-F]{32}$", options: .regularExpression) != nil {
+            linkNumber = normalized.lowercased().replacingOccurrences(
+                of: "^(.{8})(.{4})(.{4})(.{4})", with: "$1-$2-$3-$4-", options: .regularExpression)
+        }
+        if let form = printedForms.first(where: {
+            $0.carrier == carrier && normalized.range(of: $0.kept, options: .regularExpression) != nil
+        }) {
+            linkNumber = normalized.replacingOccurrences(of: form.kept, with: form.printed, options: .regularExpression)
+        }
+        // BRT's page of a BRTcode knows neither its shipment numbers nor its parcel IDs, which have a page of their own.
+        if carrier == .brt {
+            let page = "https://vas.brt.it/vas/sped_det_show.hsm?referer=sped_numspe_par.htm"
+            if normalized.range(of: "^(?:BRT)?[0-9]{12}$", options: .regularExpression) != nil {
+                return "\(page)&Nspediz=\(normalized.suffix(12))&RicercaNumeroSpedizione=Ricerca&lang=en"
+            }
+            if normalized.range(of: "^(?:[0-9]{15}|EOB[0-9]{17})$", options: .regularExpression) != nil {
+                return "\(page)&ChiSono=\(normalized)&RicercaChiSono=Ricerca&lang=en"
+            }
+        }
+        // Yanwen's page shows a parcel only under the signature its form makes; without it, it is the form with the number
+        // in it. The constant is in the page's public script.
+        if carrier == .yanwen {
+            let signature = Insecure.MD5.hash(data: Data("\(normalized)00#78a13&ba6c;73LOL".utf8))
+                .map { String(format: "%02x", $0) }.joined()
+            return "https://track.yw56.com.cn/en/querydel?nums=\(urlEncode(normalized))&cyp=\(signature)"
+        }
         // InPost's Polish page does not find Yodel's layouts; InPost UK's page does.
         if carrier == .inpost,
            normalized.range(of: "^(J?JD[0-9]{16}|8YDR[0-9]{9}|[0-9]{2}[A-Z]{3}[0-9]{7}A[0-9]{3})$", options: .regularExpression) != nil {
@@ -4725,6 +4753,27 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             with: urlEncode(linkNumber)
         )
     }
+
+    /// Carriers that print a number with separators and whose page looks it up as its address writes it: the layout a
+    /// number is kept in, and the printed one. The library's catalog holds the same list.
+    private static let printedForms: [(carrier: CarrierID, kept: String, printed: String)] = [
+        (.aqxLogistics, "^HF([0-9A-F]{8})$", "HF-$1"),
+        (.bjsHomeDelivery, "^(B[0-9]{7})([0-9]{4})$", "$1-$2"),
+        (.e24metroCa, "^([0-9A-F]{6})([0-9A-F]{8})$", "$1-$2"),
+        (.energiaTk, "^([0-9]{3,4})([0-9]{7}R?)$", "$1-$2"),
+        (.globalExpressTz, "^GEL([0-9]{4})([0-9]{6})$", "GEL-$1-$2"),
+        (.gtlGoto, "^TKGTL([0-9A-Z]{11})$", "TKGTL-$1"),
+        (.intexPaketdienst, "^([0-9]{7})([0-9])$", "$1-$2"),
+        (.joomLogistics, "^([A-Z]{2}[0-9]{3})([0-9]{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12][0-9]|3[01]))([0-9]{4})$", "$1-$2-$3"),
+        (.mbeEs, "^(ES[0-9]{4})([0-9A-Z]{2})([0-9A-Z]{10})$", "$1-$2-$3"),
+        (.mbeHr, "^(HR[0-9]{4})([0-9A-Z]{2})([0-9A-Z]{10})$", "$1-$2-$3"),
+        (.mbeIt, "^(IT[0-9]{4})([0-9A-Z]{2})([0-9A-Z]{10})$", "$1-$2-$3"),
+        (.olvaCourier, "^ALI(OLVA[0-9]{8})$", "ALI-$1"),
+        (.ponyExpress, "^([0-9]{2})([0-9]{4})([0-9]{4})$", "$1-$2-$3"),
+        (.ponyExpress, "^(RU[0-9]{6})([0-9]{6})$", "$1-$2"),
+        (.sapxExpress, "^TKP01([A-Z0-9]{8})$", "TKP01-$1"),
+        (.tasCourier, "^V([0-9]{6,10})$", "V-$1"),
+    ]
 
     private static func bundledDefinitions(in bundle: Bundle) -> [CarrierID: CarrierDefinition] {
         guard let url = bundle.url(forResource: "CarrierCatalog", withExtension: "json"),

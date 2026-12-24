@@ -276,6 +276,40 @@ class CarrierCatalogTests {
         assertEquals("https://www.ninjavan.co/en-sg/tracking?id=NVSGABCD12345678", link(CarrierId.NinjaVan, "NVSGABCD12345678"))
         assertEquals("https://www.ninjaxpress.co/en-id/tracking?id=NJVTT12345678901", link(CarrierId.NinjaVan, "NJVTT12345678901"))
         assertEquals("https://www.ninjavan.co/en-my/tracking?id=NVMYSTAMP123456789", link(CarrierId.NinjaVan, "NVMYSTAMP123456789"))
+        // Synthetic numbers, as they are kept and as the page finds them.
+        for ((carrier, kept, printed) in listOf(
+            Triple(CarrierId.AqxLogistics, "HF0000000F", "HF-0000000F"),
+            Triple(CarrierId.BjsHomeDelivery, "B00000000001", "B0000000-0001"),
+            Triple(CarrierId.E24metroCa, "0A0B0C0D0E0F01", "0A0B0C-0D0E0F01"),
+            Triple(CarrierId.EnergiaTk, "00000000001R", "0000-0000001R"),
+            Triple(CarrierId.GlobalExpressTz, "GEL2026000001", "GEL-2026-000001"),
+            Triple(CarrierId.GtlGoto, "TKGTL0000000000A", "TKGTL-0000000000A"),
+            Triple(CarrierId.IntexPaketdienst, "00000001", "0000000-1"),
+            Triple(CarrierId.JoomLogistics, "EL0002601010001", "EL000-260101-0001"),
+            Triple(CarrierId.MbeEs, "ES00000L00000000T1", "ES0000-0L-00000000T1"),
+            Triple(CarrierId.MbeHr, "HR00000L00000000T1", "HR0000-0L-00000000T1"),
+            Triple(CarrierId.MbeIt, "IT00000L00000000T1", "IT0000-0L-00000000T1"),
+            Triple(CarrierId.Moova, "0A0B0C0D00004000800000000000000F", "0a0b0c0d-0000-4000-8000-00000000000f"),
+            Triple(CarrierId.OlvaCourier, "ALIOLVA00000001", "ALI-OLVA00000001"),
+            Triple(CarrierId.PonyExpress, "0000000001", "00-0000-0001"),
+            Triple(CarrierId.PonyExpress, "RU260101000001", "RU260101-000001"),
+            Triple(CarrierId.SapxExpress, "TKP010000000A", "TKP01-0000000A"),
+            Triple(CarrierId.TasCourier, "V0000001", "V-0000001"),
+        )) {
+            assertTrue(printed, link(carrier, kept).contains(printed))
+        }
+        // Another shape of the carrier's stays as it is.
+        assertTrue(link(CarrierId.EnergiaTk, "0000001").endsWith("#0000001"))
+        val brt = "https://vas.brt.it/vas/sped_det_show.hsm?referer=sped_numspe_par.htm"
+        for (number in listOf("000000000001", "BRT000000000001")) {
+            assertEquals("$brt&Nspediz=000000000001&RicercaNumeroSpedizione=Ricerca&lang=en", link(CarrierId.Brt, number))
+        }
+        assertEquals("$brt&ChiSono=000000000000001&RicercaChiSono=Ricerca&lang=en", link(CarrierId.Brt, "000000000000001"))
+        assertTrue(link(CarrierId.Brt, "99000000000002").contains("brtCode=99000000000002"))
+        assertEquals(
+            "https://track.yw56.com.cn/en/querydel?nums=UK000000005YP&cyp=7cbe10bb0451c723ffac72e72cb79aa2",
+            link(CarrierId.Yanwen, "UK000000005YP"),
+        )
     }
 
     @Test

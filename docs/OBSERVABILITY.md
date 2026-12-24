@@ -1793,7 +1793,11 @@ carrier or provider outage, and a scheduled sync that is missed, fails or passes
   and refresh incidents fail; an incident whose failed checks were all still answered another
   way does not count, nor does a direct step's. One carrier failing is its own Sentry
   incident. Several at once usually mean Peek's side: the network, Chromium, the database or
-  a provider many carriers share.
+  a provider many carriers share. A carrier or provider known to be down is left out of these
+  counts until a day you set, 60 days away at most, and counts again after it:
+  `insert into metrics.known_down (source, until, why) values ('<carrier>', '<day>', '<reason>')`;
+  delete its row once it answers. The "Failing carriers" panels of "Peek — Carrier scrapers"
+  show both counts, with the names, days and reasons.
 - **Peek scheduled sync slow**: a scheduled sync that finished in the last 2 hours took
   over 7.5 minutes. A run starts no check after 4 minutes, so a run this long means a check
   took minutes.
@@ -1852,7 +1856,7 @@ is a fault to fix. The database rules read
 failures and the carriers they failed for, the time since a check last finished, the
 longest scheduled sync of the last 2 hours, the open health incidents, those of them that
 failed in the last 3 hours, the carriers of those whose failures left a check without an
-answer, the parcels first flagged with a scan in the future in the last hour, and the
+answer, the ones known to be down apart, the parcels first flagged with a scan in the future in the last hour, and the
 carriers and providers asked about 20 parcels or more in the last 3 hours that found none,
 counted when read. A query that fails, as while Prometheus restarts, leaves each
 rule in its last state instead of putting it in Error. A query that returns nothing alerts,

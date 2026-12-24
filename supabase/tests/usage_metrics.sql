@@ -207,6 +207,49 @@ begin
 end;
 $$;
 
+-- A carrier known to be down, a check's own or an incident's, counts apart until its day; one whose day has passed
+-- counts again, and five others failing at once are still seen beside it.
+do $$
+declare
+  parcel constant uuid := 'f3000000-0000-4000-8000-000000000007';
+  before metrics.health;
+  after metrics.health;
+begin
+  insert into public.packages (id, user_id, one_off, tracking_number, carrier) values (parcel, null, true, 'HEALTH0004', 'unknown');
+  select * into strict before from metrics.health;
+  insert into metrics.known_down (source, until, why, confirmed_on) values
+    ('known-down', current_date, 'Its site is down', current_date - 3),
+    ('known-before', current_date - 1, 'Its site was down', current_date - 9);
+  insert into public.tracking_sync_attempts (package_id, trigger, configured_carrier, outcome, started_at, completed_at)
+  select parcel, 'scheduled', carrier, 'error', now() - interval '61 minutes', now() - interval '60 minutes'
+  from unnest(array['known-down', 'known-before']) as carrier;
+  insert into public.tracking_health_incidents (kind, subject, active)
+  select kind, subject, true from unnest(array['known-down', 'known-before', 'outage-1', 'outage-2', 'outage-3', 'outage-4', 'outage-5']) as subject,
+    unnest(array['provider', 'refresh']) as kind;
+  insert into public.tracking_health_samples (attempt_id, kind, subject, healthy, observed_at)
+  select gen_random_uuid(), kind, subject, false, now() - interval '1 hour'
+  from public.tracking_health_incidents where subject like 'known-%' or subject like 'outage-%';
+  select * into strict after from metrics.health;
+
+  if after.failed_checks_3h <> before.failed_checks_3h + 1 or after.failed_carriers_3h <> before.failed_carriers_3h + 1
+      or after.checks_3h <> before.checks_3h + 2 then
+    raise exception 'The failed checks of a carrier known to be down were miscounted: % then %', before, after;
+  end if;
+  if after.failing_incident_carriers <> before.failing_incident_carriers + 6 or after.known_down_failing <> before.known_down_failing + 1 then
+    raise exception 'Failing carriers known to be down were miscounted: % then %', before, after;
+  end if;
+  if (select array_agg(source order by source) from metrics.failing_carriers where known_until is not null) is distinct from array['known-down']
+      or (select count(*) from metrics.failing_carriers where source = 'known-before' and known_until is null and last_failure = now() - interval '1 hour') <> 1 then
+    raise exception 'metrics.failing_carriers does not name the carriers metrics.health counts';
+  end if;
+  begin
+    insert into metrics.known_down (source, until, why) values ('known-for-ever', current_date + 61, 'Its site is down');
+    raise exception 'A carrier was left out of the alert for more than 60 days';
+  exception when check_violation then null;
+  end;
+end;
+$$;
+
 -- A parcel counts once, in the hour its first check found a scan dated in the future; a parcel
 -- flagged before that hour does not count again.
 do $$
@@ -295,7 +338,8 @@ set local role metrics_reader;
 select accounts, active_day, parcels_open_account, link_alerts from metrics.live;
 select stage, account, lookup from metrics.open_parcels;
 select day, carrier, parcels from metrics.carriers where carrier = 'unknown' limit 1;
-select checks_3h, failed_carriers_3h, seconds_since_check, open_health_incidents, failing_health_incidents, failing_incident_carriers, future_scan_parcels_1h, silent_sources_3h from metrics.health;
+select checks_3h, failed_carriers_3h, seconds_since_check, open_health_incidents, failing_health_incidents, failing_incident_carriers, future_scan_parcels_1h, silent_sources_3h, known_down_failing from metrics.health;
+select source, last_failure, known_until, why from metrics.failing_carriers;
 select source, parcels_3h from metrics.silent_sources;
 do $$
 begin

@@ -40,6 +40,9 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import com.plhery.peekdeliverytracker.core.CarrierTrouble
 import com.plhery.peekdeliverytracker.core.CarrierVisualIdentity
+import com.plhery.peekdeliverytracker.core.DeliveryRequestShown
+import com.plhery.peekdeliverytracker.core.ImportChargesShown
+import com.plhery.peekdeliverytracker.core.ParcelTrackingLink
 import com.plhery.peekdeliverytracker.core.PickupPoint
 import com.plhery.peekdeliverytracker.core.ShipmentFact
 import com.plhery.peekdeliverytracker.core.activeTrackingCarrier
@@ -48,14 +51,18 @@ import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.asksHouseNumber
 import com.plhery.peekdeliverytracker.core.awaitedCarrier
+import com.plhery.peekdeliverytracker.core.deliveryRequestLine
 import com.plhery.peekdeliverytracker.core.isActive
+import com.plhery.peekdeliverytracker.core.openDeliveryRequest
 import com.plhery.peekdeliverytracker.core.refusedPhoneDigits
+import com.plhery.peekdeliverytracker.core.requestLink
 import com.plhery.peekdeliverytracker.core.servedElsewhere
 import com.plhery.peekdeliverytracker.core.shownCarrierTrouble
 import com.plhery.peekdeliverytracker.core.troubleNote
 import com.plhery.peekdeliverytracker.ui.AccessibilityFocus
 import com.plhery.peekdeliverytracker.ui.LocalLanguage
 import com.plhery.peekdeliverytracker.ui.LocalLocalizer
+import com.plhery.peekdeliverytracker.ui.LocalNow
 import com.plhery.peekdeliverytracker.ui.accessibilityFocus
 import com.plhery.peekdeliverytracker.ui.draw.ContinuousRoundedShape
 import com.plhery.peekdeliverytracker.ui.symbols.PeekSymbol
@@ -294,11 +301,69 @@ internal fun CarrierSaysNote(words: String, carrier: String, modifier: Modifier 
 }
 
 /**
- * The shipment's facts (`shipmentFact`), 10 apart: each its label in caption2 secondary, 3 above its value in footnote.
- * An empty list still takes its place among the page's parts, as the iPhone's empty stack does.
+ * Who can give the parcel's carrier the right address ([deliveryRequestLine]), under what the card's flag says it waits for,
+ * in the outline of [CarrierSaysNote]: the warning symbol beside the line in footnote and, on the reader's own parcel
+ * ([owner]), the carrier's page to go on to in [tint] ([requestLink]). Counted once a day for each parcel and line as it
+ * shows ([DeliveryRequestShown]), and as the page is opened, with who can answer as the reason.
  */
 @Composable
-internal fun ShipmentFacts(facts: List<ShipmentFact>, modifier: Modifier = Modifier) {
+internal fun DeliveryRequestNote(parcel: Parcel, owner: Boolean, tint: Color, action: (String, String?) -> Unit, modifier: Modifier = Modifier) {
+    val now = LocalNow.current
+    val request = parcel.openDeliveryRequest(now()) ?: return
+    val localizer = LocalLocalizer.current
+    val catalog = LocalCarrierIdentities.current?.catalog ?: return
+    val colors = PeekTheme.colors
+    val type = PeekTheme.type
+    val who = request.who.rawValue
+    LaunchedEffect(parcel.id, who) {
+        if (DeliveryRequestShown.take(parcel.id, now(), line = who)) action(DeliveryRequestShown.action, who)
+    }
+    val link = if (owner) catalog.requestLink(request, LocalLanguage.current)?.takeIf { isWebAddress(it.url) } else null
+    Row(
+        modifier
+            .fillMaxWidth()
+            .border(1.dp, colors.secondaryLabel.copy(alpha = colors.secondaryLabel.alpha * 0.3f), ContinuousRoundedShape(CARD_RADIUS))
+            // The link's own height leaves room below it.
+            .padding(start = 16.dp, top = 14.dp, end = 16.dp, bottom = if (link == null) 14.dp else 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.Top,
+    ) {
+        PeekSymbol("exclamationmark.triangle", font = type.fixed(17f), tint = colors.secondaryText)
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(localizer.deliveryRequestLine(request, catalog), color = colors.label, style = type.footnote.sfLines())
+            if (link != null) {
+                QuietHelpLink(
+                    localizer.text("link.help", mapOf("carrier" to link.name)), link.url, tint,
+                    onHelp = { action("parcel-delivery-request-open", who) }, Modifier.testTag(REQUEST_LINK),
+                )
+            }
+        }
+    }
+}
+
+/**
+ * The carrier's page to pay the parcel's import charges on ([paymentLink]), in [tint] under their line: counted once a day
+ * for each parcel as it shows ([ImportChargesShown]), and as it is opened.
+ */
+@Composable
+internal fun ImportChargesPayLink(parcelId: UUID, link: ParcelTrackingLink, tint: Color, action: (String) -> Unit) {
+    val now = LocalNow.current
+    LaunchedEffect(parcelId) {
+        if (ImportChargesShown.take(parcelId, now())) action(ImportChargesShown.action)
+    }
+    QuietHelpLink(
+        LocalLocalizer.current.text("detail.importChargesPay", mapOf("carrier" to link.name)), link.url, tint,
+        onHelp = { action("parcel-import-charges-open") }, Modifier.testTag(PAY_LINK),
+    )
+}
+
+/**
+ * The shipment's facts (`shipmentFact`), 10 apart: each its label in caption2 secondary, 3 above its value in footnote,
+ * and under the import charges the page to pay them ([payment]). An empty list still takes its place among the page's
+ * parts, as the iPhone's empty stack does.
+ */
+@Composable
+internal fun ShipmentFacts(facts: List<ShipmentFact>, modifier: Modifier = Modifier, payment: @Composable () -> Unit = {}) {
     val localizer = LocalLocalizer.current
     val colors = PeekTheme.colors
     val type = PeekTheme.type
@@ -307,6 +372,7 @@ internal fun ShipmentFacts(facts: List<ShipmentFact>, modifier: Modifier = Modif
             Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Text(localizer.text(fact.key), color = colors.secondaryText, style = type.caption2.sfLines())
                 Text(fact.value, color = colors.label, style = type.footnote.sfLines())
+                if (fact.key == "detail.importCharges") payment()
             }
         }
     }
@@ -547,6 +613,9 @@ const val PAGE_PICKUP_POINT = "parcelPage.pickupPoint"
 const val PAGE_PICKUP_DIRECTIONS = "parcelPage.pickupDirections"
 const val PAGE_PICKUP_COPY = "parcelPage.pickupCopy"
 const val PAGE_CARRIER_SAYS = "parcelPage.carrierSays"
+const val PAGE_REQUEST = "parcelPage.request"
+const val REQUEST_LINK = "parcelRequest.link"
+const val PAY_LINK = "importCharges.pay"
 const val PAGE_FACTS = "parcelPage.facts"
 const val PAGE_CARRIER_HINT = "parcelPage.carrierHint"
 const val PAGE_SYNC_ERROR = "parcelPage.syncError"

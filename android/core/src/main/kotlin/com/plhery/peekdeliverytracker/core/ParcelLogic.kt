@@ -639,6 +639,8 @@ fun Parcel.attention(now: Instant = AppClock.now()): ParcelAttention? {
     if (returnInProgress) return ParcelAttention.Returning
     // The carrier waits on the recipient until a later scan says it moved on.
     currentEvent?.recipientAction?.let { return ParcelAttention(it) }
+    // Or for the right address, over the scans that leave it waiting.
+    if (openDeliveryRequest(now) != null) return ParcelAttention.Address
     when (currentStage) {
         TrackingStage.FailedAttempt -> return ParcelAttention.FailedAttempt
         TrackingStage.ReadyForPickup -> return ParcelAttention.ReadyForPickup
@@ -764,10 +766,13 @@ object DeliveryAddressShown : ShownOnceADay("parcel-delivery-address-shown")
 open class ShownOnceADay(val action: String) {
     private val counted = mutableSetOf<String>()
 
-    /** Whether the parcel's line counts as shown at `now`: once each day on the phone's calendar. */
+    /**
+     * Whether the parcel's line counts as shown at `now`: once each day on the phone's calendar, and once for each `line`
+     * where there are several.
+     */
     @Synchronized
-    fun take(parcelId: UUID, now: Instant = AppClock.now(), zone: ZoneId = ZoneId.systemDefault()): Boolean =
-        counted.add("$parcelId:${now.atZone(zone).toLocalDate()}")
+    fun take(parcelId: UUID, now: Instant = AppClock.now(), zone: ZoneId = ZoneId.systemDefault(), line: String? = null): Boolean =
+        counted.add("$parcelId:${line.orEmpty()}:${now.atZone(zone).toLocalDate()}")
 
     /** Forgets what was counted, for tests. */
     @Synchronized
@@ -1219,6 +1224,8 @@ enum class ParcelAttention(val rawValue: String) {
     CustomsTaxId("customs_tax_id"),
     CustomsDuties("customs_duties"),
     CustomsDocuments("customs_documents"),
+    /** The carrier has a wrong address ([Parcel.deliveryRequest]). */
+    Address("address"),
     ReadyForPickup("ready_for_pickup"),
     Customs("customs"),
     Exception("exception"),

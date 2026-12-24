@@ -72,7 +72,7 @@ import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.CarrierInputSuggestedField
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.TrackingEvent
-import com.plhery.peekdeliverytracker.core.api.TrackingStage
+import com.plhery.peekdeliverytracker.core.askingScan
 import com.plhery.peekdeliverytracker.core.attention
 import com.plhery.peekdeliverytracker.core.awaitingHandover
 import com.plhery.peekdeliverytracker.core.badgeShop
@@ -90,6 +90,7 @@ import com.plhery.peekdeliverytracker.core.isActive
 import com.plhery.peekdeliverytracker.core.isArchived
 import com.plhery.peekdeliverytracker.core.isEmailMuted
 import com.plhery.peekdeliverytracker.core.nonTrackingShape
+import com.plhery.peekdeliverytracker.core.openDeliveryRequest
 import com.plhery.peekdeliverytracker.core.openingLine
 import com.plhery.peekdeliverytracker.core.postcodeAsk
 import com.plhery.peekdeliverytracker.core.providerRefusedPostcode
@@ -593,10 +594,8 @@ internal fun LivePassCard(
                     style = type.caption.sfLines(),
                 )
             }
-            carrierWaits(parcel)?.let { waits ->
-                val key = waits.recipientAction?.let { ParcelAttention(it).localizationKey }
-                    ?: if (waits.stage == TrackingStage.FailedAttempt) "attention.failed_attempt" else "attention.exception"
-                ParcelFlag(localizer.text(key), "exclamationmark.triangle")
+            parcel.waitsOnReaderFor?.takeIf { !parcel.isArchived }?.let {
+                ParcelFlag(localizer.text(it.localizationKey), "exclamationmark.triangle")
             }
             if (parcel.attention(now) == ParcelAttention.Generated) {
                 ParcelFlag(localizer.text("attention.generated"), "exclamationmark.triangle")
@@ -998,16 +997,16 @@ private fun PostcodeNote(text: String, button: String?, modifier: Modifier, acti
     }
 }
 
-/** The scan after which the carrier waits on the reader ([waitsOnReader]), while the parcel isn't archived nor on its way back. */
-internal fun carrierWaits(parcel: Parcel): TrackingEvent? =
-    parcel.currentEvent?.takeIf { !parcel.isArchived && !parcel.returnInProgress && it.waitsOnReader() }
-
 /**
- * The scan whose words the page quotes: the one the carrier waits on the reader for ([carrierWaits]), or, on a return in
- * progress, the one that started it, which says why.
+ * The scan whose words the page quotes: on a return in progress, the one that started it, which says why; while the carrier
+ * waits for the right address, the one that asks ([askingScan]); else the newest, while the carrier waits on the reader for
+ * something else ([waitsOnReaderFor]). None for an archived parcel.
  */
-internal fun carrierSays(parcel: Parcel): TrackingEvent? =
-    if (parcel.returnInProgress) parcel.returnStart?.takeIf { !parcel.isArchived } else carrierWaits(parcel)
+internal fun carrierSays(parcel: Parcel): TrackingEvent? = when {
+    parcel.isArchived -> null
+    parcel.returnInProgress -> parcel.returnStart
+    else -> parcel.openDeliveryRequest()?.let(parcel::askingScan) ?: parcel.currentEvent?.takeIf { parcel.waitsOnReaderFor != null }
+}
 
 /**
  * Where the card's buttons and the delivering carrier's mark stand on it, in points from its top leading corner, which

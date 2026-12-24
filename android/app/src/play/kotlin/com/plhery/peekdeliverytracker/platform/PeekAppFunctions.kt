@@ -271,8 +271,8 @@ data class ParcelSummary(
     val statusText: String?,
     /**
      * Why it needs the user, if it does: returning (on its way back to its sender), sync_error, failed_attempt,
-     * customs_tax_id, customs_duties, customs_documents, ready_for_pickup, customs, exception, generated, stalled or
-     * not_announced.
+     * customs_tax_id, customs_duties, customs_documents, address (its carrier has a wrong or incomplete address),
+     * ready_for_pickup, customs, exception, generated, stalled or not_announced.
      */
     val needsAttention: String?,
     /**

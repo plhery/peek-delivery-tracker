@@ -351,7 +351,7 @@ class PageStatesDeviceTest {
     /**
      * B-ST05: archived, a parcel's page no longer checks or asks (ParcelDetailView's `isArchived`): no next check
      * (`syncStatus`), no refresh, no "detail.editPostcode" (`if parcel.archivedAt == nil, editable`), no quote of what
-     * the carrier says (`carrierWaits`) and no question, and its ••• menu offers Restore where it offered Archive. The
+     * the carrier says (`carrierSays`) and no question, and its ••• menu offers Restore where it offered Archive. The
      * same parcel not archived shows each of those first.
      */
     @Test

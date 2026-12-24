@@ -89,18 +89,20 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.plhery.peekdeliverytracker.core.CarrierTrouble
 import com.plhery.peekdeliverytracker.core.DateParser
+import com.plhery.peekdeliverytracker.core.ParcelAttention
 import com.plhery.peekdeliverytracker.core.SENT_BACK_KEY
 import com.plhery.peekdeliverytracker.core.activeTrackingCarrier
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.Parcel
-import com.plhery.peekdeliverytracker.core.api.TrackingEvent
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import com.plhery.peekdeliverytracker.core.automaticallyChangedFrom
 import com.plhery.peekdeliverytracker.core.core
 import com.plhery.peekdeliverytracker.core.currentEvent
+import com.plhery.peekdeliverytracker.core.currentStage
 import com.plhery.peekdeliverytracker.core.displayedCarrier
 import com.plhery.peekdeliverytracker.core.localizationKey
 import com.plhery.peekdeliverytracker.core.metadata
+import com.plhery.peekdeliverytracker.core.openDeliveryRequest
 import com.plhery.peekdeliverytracker.core.quietNoteKey
 import com.plhery.peekdeliverytracker.core.quietOnRound
 import com.plhery.peekdeliverytracker.core.returnInProgress
@@ -568,7 +570,7 @@ const val QUIET_HAVE_IT = "parcelQuiet.haveIt"
 
 /** The quiet note's way to the carrier's help page, in `tint` with its arrow, opened in the browser after `onHelp`. */
 @Composable
-private fun QuietHelpLink(label: String, url: String, tint: Color, onHelp: () -> Unit, modifier: Modifier = Modifier) {
+internal fun QuietHelpLink(label: String, url: String, tint: Color, onHelp: () -> Unit, modifier: Modifier = Modifier) {
     val type = PeekTheme.type
     val uriHandler = LocalUriHandler.current
     Row(
@@ -600,15 +602,25 @@ internal fun OutwardArrow(tint: Color, modifier: Modifier = Modifier, size: Floa
 }
 
 /**
- * Whether the carrier waits on the reader after this scan: a missed delivery or a problem, or customs asking the
- * reader for something. The card flags it with a warning, and the page says what it waits on.
+ * What the parcel's carrier waits on the reader for, but not while it takes the parcel back: customs asking for something,
+ * the right address ([openDeliveryRequest]), or the next step after a missed delivery or a problem. The card flags it with a
+ * warning, and the page says what it is.
  */
-internal fun TrackingEvent.waitsOnReader(): Boolean =
-    recipientAction != null || stage == TrackingStage.FailedAttempt || stage == TrackingStage.Exception
+internal val Parcel.waitsOnReaderFor: ParcelAttention?
+    get() {
+        if (returnInProgress) return null
+        currentEvent?.recipientAction?.let { return ParcelAttention(it) }
+        if (openDeliveryRequest() != null) return ParcelAttention.Address
+        return when (currentStage) {
+            TrackingStage.FailedAttempt -> ParcelAttention.FailedAttempt
+            TrackingStage.Exception -> ParcelAttention.Exception
+            else -> null
+        }
+    }
 
 /** What keeps the parcel's carrier from telling anything, as its card says it: nothing while the carrier waits on the reader. */
 internal val Parcel.cardTrouble: CarrierTrouble?
-    get() = shownCarrierTrouble?.takeIf { returnInProgress || currentEvent?.waitsOnReader() != true }
+    get() = shownCarrierTrouble?.takeIf { waitsOnReaderFor == null }
 
 /**
  * `.coordinateSpace(name: DeliveryListSpace.name)` as a lazy list can have it: the list puts this on each of its items,

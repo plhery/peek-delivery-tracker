@@ -36,7 +36,6 @@ import com.plhery.peekdeliverytracker.core.ParcelCheck
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import com.plhery.peekdeliverytracker.core.badgeShop
-import com.plhery.peekdeliverytracker.core.currentEvent
 import com.plhery.peekdeliverytracker.core.currentStage
 import com.plhery.peekdeliverytracker.core.deliveringCarrier
 import com.plhery.peekdeliverytracker.core.deliveryLineKey
@@ -147,9 +146,8 @@ fun ParcelPassCard(
     val drawsRoute = placed && !PeekTheme.dynamicTypeSize.isAccessibilitySize
     // A past delivery's card is paler, once it stands among the past deliveries.
     val past = !arrived && (stage?.isFinal == true || parcel.isArchived)
-    // Customs, a pickup and a return in progress say all they need in the status line; after a missed delivery or a problem,
-    // or while customs asks the reader for something, the carrier waits on the reader, but not while it takes the parcel back.
-    val actionNeeded = !parcel.returnInProgress && parcel.currentEvent?.waitsOnReader() == true
+    // Customs, a pickup and a return in progress say all they need in the status line, unless the carrier waits on the reader.
+    val actionNeeded = parcel.waitsOnReaderFor != null
     val carrierIssue = parcel.returnInProgress || (!actionNeeded && (stage == TrackingStage.Customs || stage == TrackingStage.ReadyForPickup))
     // The carrier's site down, or its refusing every check, tells why no update comes, unless the carrier waits on the reader.
     val outage = parcel.cardTrouble?.let { localizer.troubleFlag(it, identities.displayName(it.carrier, language)) }

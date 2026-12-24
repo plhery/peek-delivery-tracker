@@ -30,6 +30,9 @@ import com.plhery.peekdeliverytracker.core.api.CarrierData
 import com.plhery.peekdeliverytracker.core.api.CarrierDataRouting
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.CarrierPostcodeRefused
+import com.plhery.peekdeliverytracker.core.api.DeliveryRequest
+import com.plhery.peekdeliverytracker.core.api.DeliveryRequestKind
+import com.plhery.peekdeliverytracker.core.api.DeliveryRequestWho
 import com.plhery.peekdeliverytracker.core.api.ImportCharges
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.PlannedTrackingEvent
@@ -259,6 +262,43 @@ class PassNotesScreenshotTest {
                 carrierData = (it.carrierData ?: CarrierData()).copy(
                     importCharges = ImportCharges(currency = "EUR", customs = 23.41), pickupPoint = "Example Kiosk\nSample Street 1",
                     receiverName = "A. Reader", weightKg = 1.25, dimensionsText = "30 × 20 × 10 cm",
+                ),
+            )
+        },
+        "Moon lamp", PAGE_FACTS,
+    )
+
+    /** Birthday gift, whose carrier has a wrong address that its recipient can correct until tonight. */
+    private fun wrongAddress(): List<Parcel> = demo("Birthday gift") {
+        val scan = TrackingEvent(
+            id = UUID.nameUUIDFromBytes("wrong-address".toByteArray()), packageId = it.id, stage = TrackingStage.Exception,
+            description = "Incorrect address", occurredAt = DateParser.isoString(CAPTURED.minus(Duration.ofHours(1))),
+        )
+        it.copy(
+            carrier = CarrierId.LaPoste, trackingEvents = it.trackingEvents + scan, peekAi = null,
+            deliveryRequest = DeliveryRequest(
+                DeliveryRequestKind.Address, scan.id, DeliveryRequestWho.Recipient, CarrierId.LaPoste,
+                url = "https://www.laposte.fr/conseils-pratiques/erreur-adresse-incomplete", until = DateParser.isoString(CAPTURED.plus(Duration.ofHours(3))),
+            ),
+        )
+    }
+
+    @Test
+    fun aWrongAddress() = page("page_wrong_address_light", wrongAddress(), "Birthday gift", PAGE_CARRIER_SAYS)
+
+    @Test
+    fun aWrongAddressDark() = page("page_wrong_address_dark", wrongAddress(), "Birthday gift", PAGE_CARRIER_SAYS, dark = true)
+
+    /** The import charges with the page to pay them on. */
+    @Test
+    fun theImportChargesToPay() = page(
+        "page_import_charges_pay_light",
+        demo("Moon lamp") {
+            it.copy(
+                carrier = CarrierId.LaPoste,
+                carrierData = (it.carrierData ?: CarrierData()).copy(
+                    importCharges = ImportCharges(currency = "EUR", customs = 23.41, paymentUrl = "https://www.laposte.fr/frais-douane/TEST00000001"),
+                    receiverName = "A. Reader", weightKg = 1.25,
                 ),
             )
         },

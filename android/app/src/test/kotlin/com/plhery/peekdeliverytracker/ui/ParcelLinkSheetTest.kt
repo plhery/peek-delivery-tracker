@@ -54,6 +54,7 @@ import com.plhery.peekdeliverytracker.core.CarrierRefusalShown
 import com.plhery.peekdeliverytracker.core.CollectByShown
 import com.plhery.peekdeliverytracker.core.DateParser
 import com.plhery.peekdeliverytracker.core.DeliveryAnalytics
+import com.plhery.peekdeliverytracker.core.DeliveryRequestShown
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.Parcel
 import com.plhery.peekdeliverytracker.core.ParcelLinkClaim
@@ -67,6 +68,9 @@ import com.plhery.peekdeliverytracker.core.WrittenAheadStepShown
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.CarrierOutage
 import com.plhery.peekdeliverytracker.core.api.CarrierRefusal
+import com.plhery.peekdeliverytracker.core.api.DeliveryRequest
+import com.plhery.peekdeliverytracker.core.api.DeliveryRequestKind
+import com.plhery.peekdeliverytracker.core.api.DeliveryRequestWho
 import com.plhery.peekdeliverytracker.core.api.GiftWords
 import com.plhery.peekdeliverytracker.core.api.ImportCharges
 import com.plhery.peekdeliverytracker.core.api.ParcelFeedbackAnswer
@@ -123,6 +127,7 @@ import com.plhery.peekdeliverytracker.ui.deliveries.LINK_NOTHING_CLOSE
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_OPEN_EXISTING
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_OUTAGE_PAGE
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_REFRESH
+import com.plhery.peekdeliverytracker.ui.deliveries.LINK_REQUEST
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_SCROLL
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_SHEET
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_SIGN_IN
@@ -136,8 +141,10 @@ import com.plhery.peekdeliverytracker.ui.deliveries.PAGE_CARRIER_LINK
 import com.plhery.peekdeliverytracker.ui.deliveries.PAGE_COPY_NUMBER
 import com.plhery.peekdeliverytracker.ui.deliveries.PAGE_NUMBER
 import com.plhery.peekdeliverytracker.ui.deliveries.PAGE_SHOP_BADGE
+import com.plhery.peekdeliverytracker.ui.deliveries.PAY_LINK
 import com.plhery.peekdeliverytracker.ui.deliveries.PEEK_AI_CARD
 import com.plhery.peekdeliverytracker.ui.deliveries.PEEK_AI_DOUBT
+import com.plhery.peekdeliverytracker.ui.deliveries.REQUEST_LINK
 import com.plhery.peekdeliverytracker.ui.deliveries.ZurichTime
 import com.plhery.peekdeliverytracker.ui.deliveries.assertAnnounced
 import com.plhery.peekdeliverytracker.ui.sheet.FullScreenCover
@@ -855,6 +862,43 @@ class ParcelLinkSheetTest {
         assertFalse(shows("“Nobody was home”"))
     }
 
+    // As src/peek/ParcelPage.test.tsx: whoever has the link reads who can correct the address; its owner alone gets the page.
+    @Test
+    fun aWrongAddressSaysWhoCanCorrectItWithThePageForItsOwnerAloneAndNothingOnAWrappedGift() {
+        DeliveryRequestShown.reset()
+        val page = "https://www.laposte.fr/conseils-pratiques/erreur-adresse-incomplete"
+        fun asked(response: PublicParcelResponse, url: String? = null): PublicParcelResponse {
+            val scan = response.parcel.trackingEvents.first().copy(stage = TrackingStage.Exception, description = "Incorrect address")
+            val request = DeliveryRequest(DeliveryRequestKind.Address, scan.id, DeliveryRequestWho.Recipient, CarrierId.LaPoste, url)
+            return response.copy(parcel = response.parcel.copy(trackingEvents = listOf(scan), deliveryRequest = request))
+        }
+        val own = "n5Tp4zKf3VwY"
+        show(FakeParcelLinks().apply {
+            read = { id, _ ->
+                when (id) {
+                    giftId -> asked(LinkFixtures.wrappedGift())
+                    own -> asked(LinkFixtures.owner(), page).let { it.copy(link = it.link.copy(id = own)) }
+                    else -> asked(LinkFixtures.viewer())
+                }
+            }
+        })
+        val line = "You can correct it at La Poste / Colissimo. Peek can’t pass an address on."
+        open()
+        assertTrue(exists(LINK_REQUEST))
+        assertTrue(shows(line))
+        assertTrue(shows("“Incorrect address”"))
+        assertFalse(exists(REQUEST_LINK))
+        open(own)
+        assertTrue(shows(line))
+        compose.onNodeWithTag(REQUEST_LINK).performScrollTo().performClick()
+        val opens = links.actions.withIndex().filter { it.value == "parcel-delivery-request-open" }
+        assertEquals(listOf("recipient"), opens.map { links.reasons[it.index] })
+        open(giftId)
+        assertTrue(exists(LINK_GIFT_CARD))
+        assertFalse(exists(LINK_REQUEST))
+        DeliveryRequestShown.reset()
+    }
+
     // As src/peek/ParcelPage.test.tsx: a return's card sends its reader to the sender, and the words that started it say why.
     @Test
     fun aLinkOnItsWayBackSaysWhyAndWhoToAskAndOnceBackOnlyWhoToAsk() {
@@ -936,7 +980,9 @@ class ParcelLinkSheetTest {
 
     @Test
     fun importChargesAreReadAsOneAndAHiddenNumberIsAskedForToPayThemOnline() {
-        val charges = ImportCharges(currency = "CHF", customs = 12.0, carrierFee = 18.0, carrierFeeOnline = 9.0)
+        val charges = ImportCharges(
+            currency = "CHF", customs = 12.0, carrierFee = 18.0, carrierFeeOnline = 9.0, paymentUrl = "https://www.laposte.fr/frais-douane/TEST00000001",
+        )
         val shown = "n5Tp4zKf3VwY"
         fun charged(response: PublicParcelResponse) =
             response.copy(parcel = response.parcel.copy(carrierData = response.parcel.carrierData.copy(importCharges = charges)))
@@ -950,11 +996,14 @@ class ParcelLinkSheetTest {
         val title = text("detail.importCharges")
         val ask = text("detail.importChargesAskNumber")
         compose.onNode(hasText(title) and hasText(ask)).performScrollTo()
+        assertFalse(exists(PAY_LINK))
 
-        // A number the link shows is there to pay with.
+        // A number the link shows is there to pay with, on the carrier's page.
         open(shown)
         compose.onNode(hasText(title)).performScrollTo()
         assertFalse(shows(ask))
+        compose.onNodeWithTag(PAY_LINK).performScrollTo().performClick()
+        assertEquals(1, links.actions.count { it == "parcel-import-charges-open" })
     }
 
     @Test

@@ -29,7 +29,12 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.core.AppLanguage
+import com.plhery.peekdeliverytracker.core.DateParser
 import com.plhery.peekdeliverytracker.core.Localizer
+import com.plhery.peekdeliverytracker.core.api.CarrierOutage
+import com.plhery.peekdeliverytracker.core.api.DeliveryRequest
+import com.plhery.peekdeliverytracker.core.api.DeliveryRequestKind
+import com.plhery.peekdeliverytracker.core.api.DeliveryRequestWho
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.RecipientAction
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
@@ -222,6 +227,19 @@ class CardSemanticsTest {
         )
         compose.setContent { CardHost { ParcelPassCard(held, notice = DemoCards.notice(held), onOpen = {}) } }
         assertTrue(button().label().endsWith(", ${localizer.parcelStatus(held)}, Import duties or taxes to pay"))
+    }
+
+    /** Over the carrier's own trouble, and whatever the newest scan says. */
+    @Test
+    fun aWrongAddressIsFlaggedAfterItsStatus() {
+        compose.waitsForMaps()
+        val trail = DemoCards.parcel("Trail weekend kit")
+        val asked = trail.copy(
+            deliveryRequest = DeliveryRequest(DeliveryRequestKind.Address, trail.trackingEvents.first().id, DeliveryRequestWho.Sender),
+            carrierOutage = CarrierOutage(carrier = trail.carrier, since = DateParser.isoString(CAPTURED)),
+        )
+        compose.setContent { CardHost { ParcelPassCard(asked, notice = DemoCards.notice(asked), onOpen = {}) } }
+        assertTrue(button().label().endsWith(", ${localizer.parcelStatus(asked)}, The address is wrong or incomplete"))
     }
 
     @Test

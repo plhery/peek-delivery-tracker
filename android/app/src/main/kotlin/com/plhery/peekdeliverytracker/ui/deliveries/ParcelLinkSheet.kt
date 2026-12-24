@@ -137,6 +137,7 @@ import com.plhery.peekdeliverytracker.core.hasCarrierUpdate
 import com.plhery.peekdeliverytracker.core.hasMappedPlace
 import com.plhery.peekdeliverytracker.core.linksBesideTrouble
 import com.plhery.peekdeliverytracker.core.masked
+import com.plhery.peekdeliverytracker.core.paymentLink
 import com.plhery.peekdeliverytracker.core.quotedWords
 import com.plhery.peekdeliverytracker.core.reason
 import com.plhery.peekdeliverytracker.core.returnInProgress
@@ -685,8 +686,12 @@ private fun LinkShared(
                     val words = response.link.giftWords
                     GiftNote(route?.note ?: words?.note, route?.from ?: words?.from, route?.name ?: words?.name)
                 }
-                // After a missed delivery or a problem, or on a return, the carrier's words say why. A wrapped gift tells none.
+                // After a missed delivery or a problem, or on a return, the carrier's words say why, and while it waits for the
+                // right address, a line before them who can give it. A wrapped gift tells none.
                 if (!wrapped) {
+                    DeliveryRequestNote(
+                        parcel, owner = response.link.role == ParcelLinkRole.Owner, tint, action = source::action, Modifier.testTag(LINK_REQUEST),
+                    )
                     carrierSays(parcel)?.quotedWords?.let { words ->
                         CarrierSaysNote(words, parcel.returnShop?.takeIf { parcel.returnInProgress } ?: checkedCarrier, Modifier.testTag(LINK_CARRIER_SAYS))
                     }
@@ -703,7 +708,11 @@ private fun LinkShared(
                     // The number and the carrier's own page would tell where a gift comes from.
                     if (!wrapped) SharedParcelNumber(source, parcel, response.parcel.numberHint, tint, announce) { feedback?.visited(it.name) }
                     // A gift's recipient usually pays them at the door.
-                    localizer.importCharges(parcel)?.let { SharedImportCharges(it, asksForNumber = parcel.trackingNumber.isEmpty()) }
+                    localizer.importCharges(parcel)?.let {
+                        SharedImportCharges(it, asksForNumber = parcel.trackingNumber.isEmpty()) {
+                            identities.catalog.paymentLink(parcel, language)?.let { page -> ImportChargesPayLink(parcel.id, page, tint, source::action) }
+                        }
+                    }
                     if (identities.catalog.tracksAutomatically(parcel.activeTrackingCarrier) || parcel.hasCarrierUpdate) {
                         // While the card names how far the carrier's pre-written route goes, or says it posts a pre-written
                         // timeline, its steps show at first.
@@ -1644,21 +1653,25 @@ private object GiftNotePalette {
 
 /**
  * SharedImportCharges (B-S46): "detail.importCharges" in caption2 secondary over the charges in footnote, and, where
- * they are paid online and the link hides the number, that the carrier will ask for it; read as one.
+ * they are paid online and the link hides the number, that the carrier will ask for it; read as one. Under them, the
+ * page to pay them ([payment]).
  */
 @Composable
-private fun SharedImportCharges(charges: ImportChargesLine, asksForNumber: Boolean) {
+private fun SharedImportCharges(charges: ImportChargesLine, asksForNumber: Boolean, payment: @Composable () -> Unit) {
     val colors = PeekTheme.colors
     val type = PeekTheme.type
-    Column(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(3.dp)) {
-        Text(localized("detail.importCharges"), color = colors.secondaryText, style = type.caption2.sfLines())
-        Text(charges.text, color = colors.label, style = type.footnote.sfLines())
-        if (charges.payableOnline && asksForNumber) {
-            Text(
-                localized("detail.importChargesAskNumber"), Modifier.padding(top = 4.dp), color = colors.secondaryText,
-                style = type.caption.sfLines(),
-            )
+    Column(Modifier.fillMaxWidth()) {
+        Column(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            Text(localized("detail.importCharges"), color = colors.secondaryText, style = type.caption2.sfLines())
+            Text(charges.text, color = colors.label, style = type.footnote.sfLines())
+            if (charges.payableOnline && asksForNumber) {
+                Text(
+                    localized("detail.importChargesAskNumber"), Modifier.padding(top = 4.dp), color = colors.secondaryText,
+                    style = type.caption.sfLines(),
+                )
+            }
         }
+        payment()
     }
 }
 
@@ -1751,6 +1764,7 @@ const val LINK_DETAIL = "parcelLink.detail"
 const val LINK_REFRESH = "parcelLink.refresh"
 const val LINK_NOTE = "parcelLink.note"
 const val LINK_CARRIER_SAYS = "parcelLink.carrierSays"
+const val LINK_REQUEST = "parcelLink.request"
 const val LINK_ADD = "parcelLink.add"
 const val LINK_FOLLOW = "parcelLink.follow"
 const val LINK_SIGN_IN = "parcelLink.signIn"

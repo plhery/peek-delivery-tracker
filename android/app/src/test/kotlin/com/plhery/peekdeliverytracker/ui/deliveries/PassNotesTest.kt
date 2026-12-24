@@ -44,6 +44,8 @@ import com.plhery.peekdeliverytracker.core.CarrierRefusalShown
 import com.plhery.peekdeliverytracker.core.DateParser
 import com.plhery.peekdeliverytracker.core.DeliveryAddressShown
 import com.plhery.peekdeliverytracker.core.DeliveryAnalytics
+import com.plhery.peekdeliverytracker.core.DeliveryRequestShown
+import com.plhery.peekdeliverytracker.core.ImportChargesShown
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.ParcelAttention
 import com.plhery.peekdeliverytracker.core.ReceivedByShown
@@ -60,6 +62,9 @@ import com.plhery.peekdeliverytracker.core.api.CarrierPhoneDigitsRefused
 import com.plhery.peekdeliverytracker.core.api.CarrierPostcodeRefused
 import com.plhery.peekdeliverytracker.core.api.CarrierRefusal
 import com.plhery.peekdeliverytracker.core.api.CarrierServedElsewhere
+import com.plhery.peekdeliverytracker.core.api.DeliveryRequest
+import com.plhery.peekdeliverytracker.core.api.DeliveryRequestKind
+import com.plhery.peekdeliverytracker.core.api.DeliveryRequestWho
 import com.plhery.peekdeliverytracker.core.api.ImportCharges
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.PlannedTrackingEvent
@@ -832,7 +837,109 @@ class PassNotesTest {
         assertFalse(exists(PAGE_CARRIER_SAYS))
     }
 
+    // Who can give the carrier the right address.
+
+    private val correctionPage = "https://www.laposte.fr/conseils-pratiques/erreur-adresse-incomplete"
+
+    /** Birthday gift, whose carrier has a wrong address since a missed round, with a scan since that leaves it waiting. */
+    private fun asked(who: DeliveryRequestWho, url: String? = null, until: String? = null, carrier: CarrierId? = CarrierId.LaPoste, change: (Parcel) -> Parcel = { it }) =
+        demo("Birthday gift") {
+            val failed = it.scanned(TrackingStage.FailedAttempt, "Incorrect address")
+            val request = DeliveryRequest(DeliveryRequestKind.Address, failed.trackingEvents.last().id, who, carrier, url, until)
+            val since = TrackingEvent(
+                id = UUID.nameUUIDFromBytes("${it.id}-since".toByteArray()), packageId = it.id, stage = TrackingStage.InTransit,
+                description = "At the depot", occurredAt = DateParser.isoString(CAPTURED.minus(Duration.ofMinutes(20))),
+            )
+            change(failed.copy(trackingEvents = failed.trackingEvents + since, deliveryRequest = request))
+        }
+
+    private fun put(parcels: List<Parcel>) {
+        compose.runOnUiThread { source.parcels.value = parcels }
+        settle()
+    }
+
+    private fun counts(action: String): List<String?> = source.actions.indices.filter { source.actions[it] == action }.map { source.reasons[it] }
+
+    @Test
+    fun aWrongAddressIsFlaggedWithWhoCanCorrectItItsPageAndTheScanThatAsks() {
+        DeliveryRequestShown.reset()
+        show(asked(DeliveryRequestWho.Recipient, correctionPage, until = DateParser.isoString(CAPTURED.plus(Duration.ofHours(3)))))
+        open(gift)
+        assertTrue(textExists("The address is wrong or incomplete"))
+        assertFalse(textExists("Check the carrier’s next steps"))
+        assertTrue(textExists("You can correct it at La Poste / Colissimo until midnight tonight. Peek can’t pass an address on."))
+        assertEquals(listOf("What Chronopost says", "“Incorrect address”"), texts(node(PAGE_CARRIER_SAYS)))
+        assertTrue(bounds(PAGE_REQUEST).top < bounds(PAGE_CARRIER_SAYS).top)
+        assertEquals(listOf<String?>("recipient"), counts("parcel-delivery-request-shown"))
+
+        compose.onNodeWithTag(REQUEST_LINK).performScrollTo().performClick()
+        settle()
+        assertEquals(correctionPage, opened()?.dataString)
+        assertEquals(listOf<String?>("recipient"), counts("parcel-delivery-request-open"))
+        assertTrue(textExists("Get help from La Poste / Colissimo"))
+
+        // Past the last moment, the carrier or the shop, with the carrier's help page; a line of its own.
+        put(asked(DeliveryRequestWho.Recipient, correctionPage, until = DateParser.isoString(CAPTURED.minus(Duration.ofMinutes(1)))))
+        assertTrue(textExists("Contact La Poste / Colissimo or the shop. Peek can’t pass an address on."))
+        compose.onNodeWithTag(REQUEST_LINK).performScrollTo().performClick()
+        settle()
+        assertEquals(identities.catalog.helpUrl(CarrierId.LaPoste, AppLanguage.En), opened()?.dataString)
+        assertEquals(listOf<String?>("recipient", "contact"), counts("parcel-delivery-request-shown"))
+        assertEquals(listOf<String?>("recipient", "contact"), counts("parcel-delivery-request-open"))
+
+        // Only the sender: nowhere to go on to.
+        put(asked(DeliveryRequestWho.Sender))
+        assertTrue(textExists("Only the sender can correct it. Tell the shop now."))
+        assertFalse(textExists("Peek can’t pass an address on."))
+        assertFalse(exists(REQUEST_LINK))
+        DeliveryRequestShown.reset()
+    }
+
+    @Test
+    fun aWrongAddressIsNoLongerSaidOnceDeliveredArchivedOrOnItsWayBack() {
+        show(asked(DeliveryRequestWho.Contact, carrier = null))
+        open(gift)
+        assertTrue(textExists("Contact the carrier or the shop. Peek can’t pass an address on."))
+        assertFalse(exists(REQUEST_LINK))
+        val changes = listOf<(Parcel) -> Parcel>(
+            { it.copy(archivedAt = archivedTime) },
+            { it.copy(markedDeliveredAt = DateParser.isoString(CAPTURED)) },
+            { it.copy(returnScan = it.deliveryRequest!!.scan) },
+        )
+        for (change in changes) {
+            put(asked(DeliveryRequestWho.Contact, change = change))
+            assertTrue(exists(PAGE_PASS))
+            assertFalse(exists(PAGE_REQUEST))
+            assertFalse(textExists("The address is wrong or incomplete"))
+        }
+    }
+
     // The facts.
+
+    @Test
+    fun theImportChargesOwedLinkTheCarriersPageToPayThem() {
+        ImportChargesShown.reset()
+        val page = "https://www.laposte.fr/frais-douane/TEST00000001"
+        fun charged(url: String, paid: Boolean? = null) = demo("Moon lamp") {
+            it.copy(carrierData = (it.carrierData ?: CarrierData()).copy(importCharges = ImportCharges(currency = "EUR", customs = 23.41, paid = paid, paymentUrl = url)))
+        }
+        show(charged(page))
+        open(id("Moon lamp"))
+        compose.onNodeWithTag(PAY_LINK).performScrollTo()
+        assertEquals(1, buttons("Pay online at La Poste / Colissimo"))
+        compose.onNodeWithTag(PAY_LINK).performClick()
+        settle()
+        assertEquals(page, opened()?.dataString)
+        assertEquals(1, counts("parcel-import-charges-shown").size)
+        assertEquals(1, counts("parcel-import-charges-open").size)
+
+        for (parcels in listOf(charged(page, paid = true), charged("https://www.laposte.fr.example.com/pay"))) {
+            put(parcels)
+            assertTrue(exists(PAGE_FACTS))
+            assertFalse(exists(PAY_LINK))
+        }
+        ImportChargesShown.reset()
+    }
 
     @Test
     fun theFactsAreTheCarriersInThePagesOrder() {

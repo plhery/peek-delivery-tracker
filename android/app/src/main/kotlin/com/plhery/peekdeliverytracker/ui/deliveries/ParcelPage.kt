@@ -103,6 +103,7 @@ import com.plhery.peekdeliverytracker.core.isArchived
 import com.plhery.peekdeliverytracker.core.linksBesideTrouble
 import com.plhery.peekdeliverytracker.core.marksDelivered
 import com.plhery.peekdeliverytracker.core.parcelPeekAiDoubt
+import com.plhery.peekdeliverytracker.core.paymentLink
 import com.plhery.peekdeliverytracker.core.quotedWords
 import com.plhery.peekdeliverytracker.core.receivedBy
 import com.plhery.peekdeliverytracker.core.returnInProgress
@@ -597,8 +598,9 @@ private fun PickupPoint(state: DeliveriesState, parcel: Parcel) {
 }
 
 /**
- * What the carrier says the parcel waits on, or why it goes back ([CarrierSaysNote]), where a scan does ([carrierSays])
- * and says something; then `ParcelQuietNote` while the parcel goes quiet, with a carrier known: without one, Peek is still
+ * Who can give the carrier the right address while it waits for one ([DeliveryRequestNote]); what the carrier says the
+ * parcel waits on, or why it goes back ([CarrierSaysNote]), where a scan does ([carrierSays]) and says something; then
+ * `ParcelQuietNote` while the parcel goes quiet, with a carrier known: without one, Peek is still
  * finding who has the parcel, as its status says. On the reader's own parcel the note offers to mark it delivered
  * (`link.quietHaveIt`), counted once for each opening of the page it shows on, and as it is tapped.
  */
@@ -607,6 +609,14 @@ private fun CarrierNotes(state: DeliveriesState, parcel: Parcel, pageId: UUID) {
     val now = LocalNow.current()
     val localizer = LocalLocalizer.current
     val language = LocalLanguage.current
+    if (!state.source.isFrozen(parcel)) {
+        shownCarrierIdentity(parcel, localizer, language)?.let { identity ->
+            DeliveryRequestNote(
+                parcel, owner = state.source.viewerLink(parcel) == null, PeekTheme.colors.resolve(identity.ink),
+                action = { name, reason -> state.source.action(name, reason = reason) }, Modifier.testTag(PAGE_REQUEST),
+            )
+        }
+    }
     val words = carrierSays(parcel)?.quotedWords
     if (words != null) {
         val says = parcel.returnShop?.takeIf { parcel.returnInProgress }
@@ -662,7 +672,8 @@ private fun ShipmentIdentity(state: DeliveriesState, parcel: Parcel, pageId: UUI
 }
 
 /**
- * After the numbers, the shipment's facts where the parcel has carrier data ([ShipmentFacts]), then what the page says
+ * After the numbers, the shipment's facts where the parcel has carrier data ([ShipmentFacts]), with the page to pay its
+ * import charges while they are owed ([ImportChargesPayLink]), then what the page says
  * where no carrier is asked, or why the last check failed ([TrackingNotes]): its carrier changes open the editor, and
  * its switch moves the parcel to the carrier its number names, where the parcel is the reader's to change rather than
  * the sample, followed through someone else's link or a copy the service forgot. Its Delete asks as the ••• menu's
@@ -673,9 +684,18 @@ private fun ShipmentIdentity(state: DeliveriesState, parcel: Parcel, pageId: UUI
 @Composable
 private fun ShipmentDetails(state: DeliveriesState, parcel: Parcel, pageId: UUID) {
     val localizer = LocalLocalizer.current
-    localizer.shipmentFacts(parcel, LocalWeightUnit.current)?.let { ShipmentFacts(it, Modifier.testTag(PAGE_FACTS)) }
+    val language = LocalLanguage.current
+    val identity = shownCarrierIdentity(parcel, localizer, language)
+    val payment = LocalCarrierIdentities.current?.catalog?.paymentLink(parcel, language)?.takeIf { !state.source.isFrozen(parcel) }
+    localizer.shipmentFacts(parcel, LocalWeightUnit.current)?.let {
+        ShipmentFacts(it, Modifier.testTag(PAGE_FACTS)) {
+            if (payment != null && identity != null) {
+                ImportChargesPayLink(parcel.id, payment, PeekTheme.colors.resolve(identity.ink)) { name -> state.source.action(name) }
+            }
+        }
+    }
     DeliveryFactsCounted(parcel.id, receivedBy = localizer.receivedBy(parcel) != null, address = parcel.deliveryAddress != null) { state.source.action(it) }
-    val identity = shownCarrierIdentity(parcel, localizer, LocalLanguage.current) ?: return
+    if (identity == null) return
     val sample = state.sample(pageId) != null
     TrackingNotes(
         parcel, editable = !sample && state.source.viewerLink(parcel) == null && !state.source.isFrozen(parcel), working = state.pageWorking(pageId),

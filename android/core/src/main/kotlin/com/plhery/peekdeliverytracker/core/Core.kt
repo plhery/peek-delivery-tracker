@@ -906,7 +906,7 @@ class Localizer(
         val value = parcel.expectedDelivery ?: return null
         val stage = parcel.currentStage
         if (stage?.isFinal == true || stage == TrackingStage.ReadyForPickup || stage == TrackingStage.FailedAttempt ||
-            stage == TrackingStage.Exception || parcel.returnInProgress
+            stage == TrackingStage.Exception || parcel.returnInProgress || parcel.openDeliveryRequest(now) != null
         ) return null
         val date = DateParser.deliveryDate(value) ?: return null
         val zone = ZoneId.systemDefault()

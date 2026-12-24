@@ -131,7 +131,8 @@ test('adds two numbers with one press, the second typed just before it', async (
   await page.getByRole('button', { name: 'Add a parcel' }).click();
   const sheet = page.getByRole('dialog', { name: 'Add a parcel' });
   const field = sheet.getByLabel('Tracking number or link');
-  await field.fill('1ZDEMO202600000001');
+  // Neither is among the demo's own parcels.
+  await field.fill('1ZDEMO202600000029');
   await expect(sheet.getByText('UPS', { exact: true })).toBeVisible();
   await field.press('Shift+Enter');
   await page.keyboard.insertText('LF123436785DE');

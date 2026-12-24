@@ -593,6 +593,7 @@ class ParcelStore(
      */
     private val seenHere = mutableMapOf<UUID, String>()
     private var nativePushGeneration = 0
+    private val settlingNativePushRevocation = Mutex()
 
     /** Counts saved preferences: the answer to a read that began before a save is older than it. */
     private var notificationPreferenceSaves = 0
@@ -814,6 +815,7 @@ class ParcelStore(
             if (loading) loading = false
             if (!isGuest) {
                 if (parcels.isNotEmpty()) parcels = emptyList()
+                settleNativePushRevocation()
                 return
             }
             load()
@@ -865,10 +867,11 @@ class ParcelStore(
             // outside the app, from a link in an email.
             if (returning && !isDemo) scope.launch { refreshNotificationPreferences() }
         } else if (active && isGuest) {
-            scope.launch {
-                if (notifications.available) refreshNotificationState()
-                load()
-            }
+            // A token to take off the service first may wait on a slow network; the list doesn't wait for it.
+            if (notifications.available) scope.launch { refreshNotificationState() }
+            scope.launch { load() }
+        } else if (active) {
+            scope.launch { settleNativePushRevocation() }
         }
     }
 
@@ -2061,19 +2064,25 @@ class ParcelStore(
     }
 
     /**
-     * Settles a token the account that left could not take off the service, and says whether none is left. That
-     * account signing in again takes it off as its own before the phone registers again, as the phone's address may be
-     * a new one. Another account takes the token over, which moves it to that account on the service, then takes it
-     * off: the service lets an account remove only its own tokens. Without an account signed in, the token waits; the
-     * parcels this phone follows itself still sign up for their own alerts meanwhile.
+     * Settles a token the account that left could not take off the service, and says whether none is left. With nobody
+     * signed in, the token alone takes itself off; a self-hosted server too old for that keeps it waiting for the next
+     * account, and the parcels this phone follows itself still sign up for their own alerts meanwhile. That account
+     * signing in again takes it off as its own before the phone registers again, as the phone's address may be a new
+     * one. Another account takes the token over, which moves it to that account on the service, then takes it off: the
+     * service lets an account remove only its own tokens. One at a time, so an answer that comes late never takes off
+     * what the next account has just registered.
      */
-    private suspend fun settleNativePushRevocation(): Boolean {
+    private suspend fun settleNativePushRevocation(): Boolean = settlingNativePushRevocation.withLock {
         val token = defaults.string(forKey = nativePushRevocationKey) ?: return true
-        if (isDemo || !session.isAuthenticated) return false
-        val user = session.user?.id ?: return false
+        if (isDemo) return false
+        val user = session.user?.id
         try {
-            if (notificationOwner != user) api.registerNativePushToken(token, installationId, localizer.language, sendTest = false)
-            api.unregisterNativePushToken(token)
+            if (user == null) {
+                api.forgetNativePushToken(token)
+            } else {
+                if (notificationOwner != user) api.registerNativePushToken(token, installationId, localizer.language, sendTest = false)
+                api.unregisterNativePushToken(token)
+            }
         } catch (error: Exception) {
             if (error is CancellationException) currentCoroutineContext().ensureActive()
             return false
@@ -2103,12 +2112,13 @@ class ParcelStore(
         }
         if (notificationsEnabledOnDevice != enabled) notificationsEnabledOnDevice = enabled
         if (!notificationStateLoaded) notificationStateLoaded = true
+        // Another account signed in brings the phone back to Firebase only once the token of the account before is off
+        // the service, so that account's notifications can't come in under this one, nor with this one's turned off.
+        val settled = settleNativePushRevocation()
+        if (!stillCurrent(generation)) return
         // Allowed again in Android's settings, a guest's parcels are signed up as the token comes back, with nothing to tap.
         if (!NotificationDevicePolicy.shouldRegisterForRemoteNotifications(notificationStatus, optedOut)) return
-        // Another account signed in brings the phone back to Firebase only once the token of the account before is off
-        // the service, so that account's notifications can't come in under this one.
-        val settled = settleNativePushRevocation()
-        if (!stillCurrent(generation) || (!settled && session.isAuthenticated)) return
+        if (!settled && session.isAuthenticated) return
         notifications.registerForRemoteNotifications()
     }
 

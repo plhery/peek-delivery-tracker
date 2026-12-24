@@ -17,8 +17,9 @@ import org.junit.Test
 
 /**
  * A token the account leaving could not take off the service waits on the phone (`sdt.notificationsRevocationPending.v1`),
- * as on the iPhone: Sign out pressed while offline, or a session that ended without Sign out. The next account takes it
- * over and off before the phone registers again, and the same account signing in again takes it off as its own.
+ * as on the iPhone: Sign out pressed while offline, or a session that ended without Sign out. With nobody signed in it
+ * takes itself off once the service answers. On an older server, which can't do that, the next account takes it over
+ * and off before the phone registers again, and the same account signing in again takes it off as its own.
  * Firebase, offline, keeps handing the same token out; F-Droid's build forgets its installation token with the account
  * and makes a new one, so the one the service holds would otherwise stay the account's, reaching nobody.
  */
@@ -33,6 +34,9 @@ class PushTokenRevocationTests {
     private val bearers = mapOf("access-a" to alice, "access-b" to bob)
 
     private var online = true
+
+    /** The service takes a token off without a sign-in; a self-hosted server on an older version answers 404. */
+    private var takesOffAlone = true
 
     /** The service's push devices: each token's account, the one that registered it last. */
     private val rows = mutableMapOf<String, UUID>()
@@ -94,6 +98,15 @@ class PushTokenRevocationTests {
                 if (request.method == "POST") rows[token] = user
                 if (request.method == "DELETE" && rows[token] == user) rows.remove(token)
                 jsonResponse(200, """{"ok":true,"testSent":false}""")
+            }
+            request.path == "/api/public/push/devices" -> {
+                deviceCalls += "${request.method} alone"
+                assertNull("No sign-in goes with it", request.header("Authorization"))
+                val body = Json.parseToJsonElement(request.body!!.decodeToString()).jsonObject
+                assertEquals(setOf("token", "transport"), body.keys)
+                if (!takesOffAlone) return jsonResponse(404, "<html>Not found</html>")
+                rows.remove(body["token"]!!.jsonPrimitive.content)
+                jsonResponse(200, """{"ok":true}""")
             }
             request.path == "/api/packages" && request.method == "GET" ->
                 jsonResponse(200, JsonEncoder.deliveryTracker.encode(PackageListResponse.serializer(), PackageListResponse(emptyList())).decodeToString())
@@ -167,10 +180,49 @@ class PushTokenRevocationTests {
     }
 
     @Test
-    fun aTokenLeftOnTheServiceWaitsWithoutAnAccountAndWhileTheServiceCantBeReached() = runTest {
+    fun withNobodySignedInATokenLeftOnTheServiceTakesItselfOffBeforeThePhoneRegistersAgain() = runTest {
+        val (phone, token) = signedOut(online = false)
+        online = false
+        foreground(phone)
+        assertEquals("Offline, it is kept", token, defaults.string(forKey = NotificationDeviceKeys.REVOCATION))
+        assertEquals(alice, rows[token])
+
+        online = true
+        foreground(phone)
+        assertNull("The token no longer brings A's notifications", rows[token])
+        assertNull(defaults.string(forKey = NotificationDeviceKeys.REVOCATION))
+        assertEquals(listOf("POST as A", "DELETE alone"), deviceCalls)
+        assertEquals("The phone has an address for its own parcels", token, phone.push.currentDeviceToken)
+        foreground(phone)
+        assertEquals("Asked once", 2, deviceCalls.size)
+    }
+
+    @Test
+    fun aTokenLeftOnTheServiceTakesItselfOffWithThePhonesNotificationsTurnedOffToo() = runTest {
+        val (phone, token) = signedOut(online = false)
+        phone.store.disableNotifications()
+        assertNull(rows[token])
+        assertEquals(listOf("POST as A", "DELETE alone"), deviceCalls)
+        assertNull("Off, the phone asks for no address", phone.push.currentDeviceToken)
+    }
+
+    @Test
+    fun aSessionOverWithoutSignOutTakesItsTokenOffFromTheSignInScreen() = runTest {
+        val (phone, token) = sessionEnded()
+        assertEquals(AuthenticationState.SignedOut, phone.session.state)
+        phone.store.start()
+        assertNull(rows[token])
+        assertNull(defaults.string(forKey = NotificationDeviceKeys.REVOCATION))
+        assertEquals(listOf("POST as A", "DELETE alone"), deviceCalls)
+    }
+
+    @Test
+    fun onAnOlderServerATokenLeftOnTheServiceWaitsWithoutAnAccountAndWhileTheServiceCantBeReached() = runTest {
+        takesOffAlone = false
         val (phone, token) = signedOut(online = false)
         foreground(phone)
         assertEquals(token, defaults.string(forKey = NotificationDeviceKeys.REVOCATION))
+        assertEquals("Its own parcels sign up for their alerts meanwhile", token, phone.push.currentDeviceToken)
 
         online = false
         signIn(phone, bob)

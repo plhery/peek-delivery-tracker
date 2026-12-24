@@ -836,6 +836,27 @@ class DeliveryApiClient(
         )
     }
 
+    /**
+     * Takes this phone's address off the notifications of whichever account it was left on, with nobody signed in: the
+     * address is all the server asks for. An older server has no such route and answers 404, which throws.
+     */
+    suspend fun forgetNativePushToken(token: String) {
+        val address = PushAddress.of(token)
+        val request = HttpRequest(
+            url = configuration.apiBaseUrl.appendingPath("api/public/push/devices"),
+            method = "DELETE",
+            headers = linkedMapOf("Accept" to "application/json", "Content-Type" to "application/json", "X-Requested-With" to "XMLHttpRequest"),
+            body = encode(
+                DeleteNativePushDeviceRequest.serializer(),
+                DeleteNativePushDeviceRequest(token = address.token, transport = address.transport),
+            ),
+            timeout = 15.0,
+            handlesCookies = false,
+        )
+        val response = transport.data(request)
+        if (response.statusCode != 200) throw DeliveryApiError.ServiceFailed(response.statusCode)
+    }
+
     suspend fun exportAccount(): ByteArray = rawRequest("/api/account/export").body
 
     suspend fun deleteAccount(confirmation: String, appleAuthorizationCode: String? = null) {

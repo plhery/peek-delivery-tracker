@@ -18,6 +18,9 @@ import type { JsonObject } from './types';
 // Synthetic identifiers, numbers and files only.
 const userId = '7b000000-0000-4000-a000-000000000001';
 const strangerId = '7b000000-0000-4000-a000-000000000002';
+/** Uploads of its own: an account's are counted over a minute. */
+const resendingId = '7b000000-0000-4000-a000-000000000003';
+
 const parcelId = '7b000000-0000-4000-b000-000000000001';
 const otherParcelId = '7b000000-0000-4000-b000-000000000002';
 const fileId = (index: number) => `7b000000-0000-4000-c000-${String(index).padStart(12, '0')}`;
@@ -280,6 +283,40 @@ describe('POST /api/packages/{id}/files', () => {
       return database(path, options);
     });
     expect((await upload(PDF, 'application/pdf')).status).toBe(404);
+  });
+
+  it('reads a file for a full parcel whose last one was just added: it may be that one, sent again', async () => {
+    const minutesAgo = (minutes: number) => new Date(Date.now() - minutes * 60_000).toISOString();
+    const page = (index: number, minutes: number): StoredFile => ({
+      id: fileId(index), name: `Page ${index}.pdf`, content_type: 'application/pdf', size: PDF.byteLength, width: null, height: null, created_at: minutesAgo(minutes),
+    });
+    files = [1, 2, 3, 4].map((index) => page(index, 60)).concat(page(5, 2));
+    const add = userRequest.getMockImplementation()!;
+    // The database knows the fifth by its content, and refuses any other.
+    vi.mocked(SupabaseAuthenticator.prototype.validate).mockResolvedValue({ id: resendingId, email: null, authenticatedAt: null, sessionId: null });
+    userRequest.mockImplementation(async (path, options) => {
+      if (path !== '/rest/v1/rpc/add_package_file') return add(path, options);
+      if (Buffer.from(String((options!.body as JsonObject).p_content), 'base64').equals(PDF)) return { ...files[4]! };
+      throw new SupabaseError('Supabase POST request failed (400)', 400, 'PF001');
+    });
+    const again = await upload(PDF, 'application/pdf', 'Page 5.pdf');
+    expect(again.status).toBe(201);
+    const body = await again.json();
+    expect(body.file.id).toBe(fileId(5));
+    expect(body.package.files).toHaveLength(5);
+    const other = await upload(Buffer.concat([PDF, Buffer.from('another')]), 'application/pdf', 'Page 6.pdf');
+    expect(other.status).toBe(409);
+    expect(await other.json()).toMatchObject({ code: 'parcel_files_full' });
+  });
+
+  it('sends the database the same photo, byte for byte, when it is sent again', async () => {
+    vi.mocked(SupabaseAuthenticator.prototype.validate).mockResolvedValue({ id: resendingId, email: null, authenticatedAt: null, sessionId: null });
+    await upload(photo, 'image/jpeg');
+    await upload(photo, 'image/jpeg');
+    const [first, second] = userRequest.mock.calls.filter(([path]) => path === '/rest/v1/rpc/add_package_file')
+      .map(([, options]) => (options!.body as JsonObject).p_content);
+    expect(first).toBeTruthy();
+    expect(second).toBe(first);
   });
 
   it('answers 404 for a parcel that is not the account\'s', async () => {

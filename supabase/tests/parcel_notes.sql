@@ -193,16 +193,33 @@ select set_config('request.jwt.claim.sub', 'e1000000-0000-4000-8000-000000000001
 do $$
 declare
   parcel constant uuid := 'e1000000-0000-4000-8000-000000000011';
-  pdf constant text := encode('%PDF-1.7 synthetic'::bytea, 'base64');
+  added jsonb;
+  again jsonb;
 begin
   for n in 2..5 loop
-    perform public.add_package_file(parcel, 'Page ' || n || '.pdf', 'application/pdf', pdf);
+    added := public.add_package_file(parcel, 'Page ' || n || '.pdf', 'application/pdf', encode(('%PDF-1.7 page ' || n)::bytea, 'base64'));
   end loop;
+  -- The fifth sent again, as its answer was lost, is the one the parcel holds.
+  again := public.add_package_file(parcel, 'Page 5 again.pdf', 'application/pdf', encode('%PDF-1.7 page 5'::bytea, 'base64'));
+  if again <> added or (select count(*) from public.package_files where package_id = parcel) <> 5 then
+    raise exception 'The file sent again was answered with %, not %', again, added;
+  end if;
   begin
-    perform public.add_package_file(parcel, 'Page 6.pdf', 'application/pdf', pdf);
+    perform public.add_package_file(parcel, 'Page 6.pdf', 'application/pdf', encode('%PDF-1.7 page 6'::bytea, 'base64'));
     raise exception 'A sixth file was stored';
   exception when sqlstate 'PF001' then null;
   end;
+  -- Removed, it joins the note again; another parcel takes the same file as its own.
+  perform public.delete_package_file((added->>'id')::uuid);
+  again := public.add_package_file(parcel, 'Page 5.pdf', 'application/pdf', encode('%PDF-1.7 page 5'::bytea, 'base64'));
+  if again->>'id' = added->>'id' or (select count(*) from public.package_files where package_id = parcel) <> 5 then
+    raise exception 'A file removed and added again did not come back: %', again;
+  end if;
+  added := public.add_package_file('e1000000-0000-4000-8000-000000000012', 'Page 5.pdf', 'application/pdf', encode('%PDF-1.7 page 5'::bytea, 'base64'));
+  if added->>'id' = again->>'id' then
+    raise exception 'Another parcel was given this one''s file';
+  end if;
+  perform set_config('note_test.kept', added->>'id', true);
   begin
     perform public.add_package_file('e1000000-0000-4000-8000-000000000012', 'Big.jpg', 'image/jpeg',
       encode('\xffd8ff'::bytea || decode(repeat('00', 10485758), 'hex'), 'base64'));
@@ -211,6 +228,25 @@ begin
   end;
   perform public.add_package_file('e1000000-0000-4000-8000-000000000012', 'Largest.jpg', 'image/jpeg',
     encode('\xffd8ff'::bytea || decode(repeat('00', 10485757), 'hex'), 'base64'));
+end;
+$$;
+reset role;
+
+-- After 10 minutes the same file is one more.
+update public.package_files set created_at = now() - interval '11 minutes'
+where id = current_setting('note_test.kept')::uuid;
+set local role authenticated;
+select set_config('request.jwt.claim.sub', 'e1000000-0000-4000-8000-000000000001', true);
+do $$
+declare
+  later jsonb := public.add_package_file('e1000000-0000-4000-8000-000000000012', 'Page 5.pdf', 'application/pdf',
+    encode('%PDF-1.7 page 5'::bytea, 'base64'));
+begin
+  if later->>'id' = current_setting('note_test.kept') then
+    raise exception 'A file added 11 minutes later was taken for the first';
+  end if;
+  perform public.delete_package_file((later->>'id')::uuid);
+  perform public.delete_package_file(current_setting('note_test.kept')::uuid);
 end;
 $$;
 reset role;

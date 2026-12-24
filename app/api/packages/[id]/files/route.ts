@@ -14,6 +14,7 @@ import { MAX_FILE_BYTES, MAX_PARCEL_FILES, servedFile } from '../../../../../src
 import { clientInputs } from '../../../../../src/server/suggestedInputs';
 import { SupabaseError } from '../../../../../src/server/supabase';
 import { keptByOwner } from '../../../../../src/server/toVerify';
+import { isRecord } from '../../../../../src/server/types';
 import { servedOwnParcel } from '../../../../../src/server/usualPlace';
 import type { ApiAddPackageFileResponse, ApiPackageFile, ApiPackageRow } from '../../../../../src/generated/apiContract';
 
@@ -27,6 +28,12 @@ export const runtime = 'nodejs';
 function parcelFull(): HttpError {
   return new HttpError(409, 'A parcel can have up to 5 files', undefined, { code: 'parcel_files_full' });
 }
+
+/**
+ * How long ago the last file may have been added for a full parcel's file to be read all the same: it may be that one,
+ * sent again after its answer was lost, which the database knows by its content (migration 20261224200000_same_file_sent_again).
+ */
+const SENT_AGAIN_MS = 10 * 60_000;
 
 /** What the database's own refusals mean (migration 20261125200000_parcel_notes). */
 function addRefusal(error: unknown): never {
@@ -43,7 +50,8 @@ function addRefusal(error: unknown): never {
 
 /**
  * Adds a photo or PDF to the parcel's private note: the body is the file, its type the Content-Type, its name the
- * percent-encoded `X-File-Name`. A photo is stored written again (parcelFiles.ts); the database keeps the limits.
+ * percent-encoded `X-File-Name`. A photo is stored written again (parcelFiles.ts); the database keeps the limits, and
+ * answers a file sent again within 10 minutes with the one it holds.
  */
 export const POST = apiRoute<PackageParameters>(async (context) => {
   const { id } = await context.route.params;
@@ -63,7 +71,9 @@ export const POST = apiRoute<PackageParameters>(async (context) => {
   if (!found) throw new HttpError(404, 'Package not found');
   // A parcel merged into another still answers to its old id: add to the one found.
   const packageId = String(found.id);
-  if (Array.isArray(found.files) && found.files.length >= MAX_PARCEL_FILES) {
+  const files: unknown[] = Array.isArray(found.files) ? found.files : [];
+  if (files.length >= MAX_PARCEL_FILES
+    && !files.some((file) => isRecord(file) && Date.now() - Date.parse(String(file.created_at)) < SENT_AGAIN_MS)) {
     void request.body?.cancel().catch(() => undefined);
     throw parcelFull();
   }

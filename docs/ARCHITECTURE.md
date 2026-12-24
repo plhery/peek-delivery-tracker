@@ -1858,7 +1858,9 @@ number, which no carrier tracks.
   PDFs, in `package_notes`, `package_files` and `package_file_contents`, which only the
   service role reads. The owner reads and writes them under their own token
   (`set_package_note`, `add_package_file`, `delete_package_file`); the database keeps the
-  limits (10 MB a file, 200 MB an account). The server writes each photo again upright,
+  limits (10 MB a file, 200 MB an account). The same content sent again to the parcel within
+  10 minutes, as "Try again" does once an upload's answer is lost, is the file already there.
+  The server writes each photo again upright,
   within 2,560 px and without its metadata, with a 384 px copy (`src/server/parcelFiles.ts`),
   and refuses what its first bytes do not show to be a JPEG, PNG, WebP or PDF. Only the
   owner's reads embed them (`SupabaseUserClient`), so links, passports, emails, notifications

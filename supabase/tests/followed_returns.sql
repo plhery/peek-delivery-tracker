@@ -74,6 +74,18 @@ begin
   if exists (select from public.followed_one_off_packages(now() - interval '1 day') where id = recent) then
     raise exception 'A delivered parcel is followed through a return follow-up';
   end if;
+  -- A delivery its carrier gave no time is followed for the three hours its scan is asked again, like an account's.
+  update public.packages set carrier_data = jsonb_build_object('delivery_untimed_at', to_jsonb(now() - interval '1 hour'))
+  where id = recent;
+  if not exists (select from public.followed_one_off_packages(now() - interval '1 day') where id = recent) then
+    raise exception 'A delivery without its time is not asked again';
+  end if;
+  update public.packages set carrier_data = jsonb_build_object('delivery_untimed_at', to_jsonb(now() - interval '4 hours'))
+  where id = recent;
+  update public.packages set current_stage = 'delivered', carrier_data = '{"delivery_untimed_at": "soon"}' where id = plain;
+  if exists (select from public.followed_one_off_packages(now() - interval '1 day') where id in (recent, plain)) then
+    raise exception 'A delivery without its time is asked again for longer than three hours, or on an unreadable date';
+  end if;
 end;
 $$;
 rollback;

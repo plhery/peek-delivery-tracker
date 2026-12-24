@@ -1679,7 +1679,7 @@ number, which no carrier tracks.
   itself shown under as another carrier's copy, the scan being the carrier's or the one of the
   answer stored when the parcel was added, before its carrier was known, so the headline stays on the scan, and it
   announces nothing (`src/server/stageNotices.ts`). A problem its carrier tells again at that place in no more
-  than the opening words of the scan that told it, nothing else having happened since (GLS keeps a parcel that needs
+  than the opening words of the scan that told it (its opening sentence, where it names no place), nothing else having happened since (GLS keeps a parcel that needs
   address details, then writes every day only that it stores it), goes under that scan too, so the page
   quotes what the carrier waits for; it still announces itself. A scan its adapter leaves in no
   stage, or pending (AliExpress's last-mile notice), whose code or wording the carrier's map notes keeps the

@@ -58,10 +58,19 @@ export function keptStage(value: unknown): boolean {
   return value === true || value === 'true';
 }
 
-/** Whether `words` are no more than the opening of `fuller`: its first sentence, or its first words. */
-function opens(words: string, fuller: string): boolean {
+/** What follows an opening that says something whole: a stop, a colon or a dash, or a bracket. */
+const STOP = /^(?:\s*\p{P}+\s|\s+\(|\s*[，。；：！？（])/u;
+
+/**
+ * Whether `words` are no more than the opening of `fuller`: its first sentence, or, told at one known place (`stays`), its
+ * first words. Without a place, words that go on without a stop may be another step: Allegro One, which names none, writes
+ * "accepted at the branch" after "accepted at the branch of dispatch" as the parcel moves.
+ */
+function opens(words: string, fuller: string, stays: boolean): boolean {
   const opening = words.replace(/[\s\p{P}]+$/u, '');
-  return opening !== '' && fuller.length > words.length && fuller.startsWith(opening) && !/^[\p{L}\p{N}]/u.test(fuller.slice(opening.length));
+  if (opening === '' || fuller.length <= words.length || !fuller.startsWith(opening)) return false;
+  const rest = fuller.slice(opening.length);
+  return STOP.test(rest) || (stays && /^\s/u.test(rest));
 }
 
 /**
@@ -75,7 +84,7 @@ function restated(scan: NoticeScan, ordered: readonly NoticeScan[]): NoticeScan 
   const before = ordered.filter((other) => other.at < scan.at && other.stage !== 'pending' && other.source !== 'app').reverse();
   const moved = before.findIndex((other) => other.stage !== 'exception');
   return (moved < 0 ? before : before.slice(0, moved))
-    .find((other) => other.source === scan.source && other.place === place && other.words !== undefined && opens(words, other.words));
+    .find((other) => other.source === scan.source && other.place === place && other.words !== undefined && opens(words, other.words, Boolean(place)));
 }
 
 /**

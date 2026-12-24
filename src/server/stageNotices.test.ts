@@ -32,10 +32,24 @@ describe('a problem told again in the opening words of the scan that told it', (
     expect(latestUpdate(parcel)?.id).toBe('day-one');
   });
 
-  it('reads the opening words without a sentence of their own, never half a word', () => {
-    const italian = row('held', 40, 'exception', 'Spedizione ferma per indirizzo sconosciuto');
-    expect(headline(italian, row('again', 20, 'exception', 'Spedizione ferma'))).toBe('held');
-    expect(headline(row('held', 40, 'exception', 'Parcel damaged'), row('again', 20, 'exception', 'Parcel dam'))).toBe('again');
+  it.each([
+    ['Spedizione ferma: indirizzo sconosciuto', 'Spedizione ferma'],
+    ['On hold - address incomplete', 'On hold'],
+    ['On hold (address incomplete)', 'On hold.'],
+    ['包裹滞留，地址不详', '包裹滞留'],
+  ])('reads what "%s" says before its reason', (told, again) => {
+    for (const location of ['Example Depot', null]) {
+      expect(headline(row('held', 40, 'exception', told, { location }), row('again', 20, 'exception', again, { location }))).toBe('held');
+    }
+  });
+
+  it('reads first words without a stop at a known place only, where the parcel has not moved, and never half a word', () => {
+    const next = (first: string, words: string, location: string | null) =>
+      headline(row('first', 40, 'exception', first, { location }), row('next', 20, 'exception', words, { location }));
+    expect(next('Spedizione ferma per indirizzo sconosciuto', 'Spedizione ferma', 'Example Depot')).toBe('first');
+    expect(next('Parcel has been accepted at the branch of dispatch', 'Parcel has been accepted at the branch', null)).toBe('next');
+    expect(next('Held in Example-Town', 'Held in Example', 'Example Depot')).toBe('next');
+    expect(next('Parcel damaged', 'Parcel dam', 'Example Depot')).toBe('next');
   });
 
   it('is news in other words, at another place, from another source or once the parcel moved', () => {

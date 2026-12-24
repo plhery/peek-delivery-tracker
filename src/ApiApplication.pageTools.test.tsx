@@ -5,6 +5,7 @@ import contractFixture from '../contracts/fixtures/delivery-api.json';
 import { ApiApplication } from './ApiApplication';
 import { AuthProvider } from './auth/AuthContext';
 import './test/accountCode';
+import './test/frontDoor';
 import './test/parcelCode';
 import { stubIntersections } from './test/intersections';
 import { fakeModelContext } from './test/modelContext';

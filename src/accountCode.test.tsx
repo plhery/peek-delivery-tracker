@@ -32,6 +32,7 @@ async function page() {
   vi.resetModules();
   mocks.fetched = 0;
   accountScreens();
+  await import('./test/frontDoor');
   const { ApiApplication } = await import('./ApiApplication');
   const { accountCode } = await import('./accountCode');
   return { ApiApplication, accountCode };

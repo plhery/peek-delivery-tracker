@@ -7,6 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 
 import { ApiApplication } from './ApiApplication';
 import { CARRIER_HANDOFF_STORAGE_KEY, writeCarrierHandoff } from './lib/carrierHandoff';
 import './test/accountCode';
+import './test/frontDoor';
 import './test/parcelCode';
 import { onKeepOutcome, pendingKeep, rememberPendingKeep, type KeepOutcome } from './peek/pending';
 import { rememberPendingAdd, takePendingAdd } from './peek/pendingAdd';

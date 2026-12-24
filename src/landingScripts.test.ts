@@ -60,8 +60,8 @@ it('starts a guide and a carrier\'s page without the catalog and the list of eve
     || (specifier.startsWith('universal-parcel-scraper') && specifier !== NOT_THE_CATALOG))).toEqual([]);
 });
 
-it('starts a parcel\'s page with its card alone: the catalog, and all that stands around the card, come after it', () => {
-  const later = ['src/lib/carriers.ts', 'src/peek/ParcelScreens.ts', 'src/peek/ParcelPage.tsx', 'src/components/ParcelMap.tsx', 'src/lib/carrierPages.ts'].map((file) => join(ROOT, file));
+it('starts a parcel\'s page with its card alone: the catalog, the front door, and all that stands around the card, come after it', () => {
+  const later = ['src/lib/carriers.ts', 'src/peek/ParcelScreens.ts', 'src/peek/ParcelPage.tsx', 'src/components/ParcelMap.tsx', 'src/lib/carrierPages.ts', 'src/peek/FrontDoor.tsx', 'src/peek/landing/Landing.tsx'].map((file) => join(ROOT, file));
   expect(startupPaths(PARCEL_PAGE, (specifier, file) => (!!file && later.includes(file))
     || (specifier.startsWith('universal-parcel-scraper') && specifier !== NOT_THE_CATALOG))).toEqual([]);
 });

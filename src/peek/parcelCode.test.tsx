@@ -25,13 +25,14 @@ const root = document.documentElement;
 /** Other work on the machine can hold a test back; what is waited for here comes in a moment otherwise. */
 const WAIT = { timeout: 10_000 };
 
-/** A page as it loads: its modules run anew, with what the browser holds at that moment. */
-async function page() {
+/** A page as it loads: its modules run anew, with what the browser holds at that moment. A parcel's address has no `door`. */
+async function page({ door = true } = {}) {
   vi.resetModules();
   mocks.fetched = 0;
   parcelScreens();
   // What reads the door's field is in hand, as on a page that has fetched it: the parcel screens' code comes after it.
   await import('../test/doorCode');
+  if (door) await import('../test/frontDoor');
   const { PeekRoot } = await import('./PeekRoot');
   const { rememberParcel, forgetAllRecents } = await import('./recents');
   return { PeekRoot, rememberParcel, forgetAllRecents };
@@ -82,20 +83,36 @@ describe('the parcel screens’ code', () => {
 
   it('leaves a parcel’s address the first part of its page, without the door, until it is here', async () => {
     history.replaceState(null, '', `/p/${LINK_ID}`);
-    const { PeekRoot } = await page();
+    const { PeekRoot } = await page({ door: false });
     const { parcelStart } = await import('./parcelCode');
     parcelStart.ParcelEntry = function FirstPart({ linkId }) { return <p>First part of {linkId}</p>; };
     render(<PeekRoot session={visitor} serverLinkId={LINK_ID} />);
     expect(screen.getByText(`First part of ${LINK_ID}`)).toBeVisible();
     expect(screen.queryByRole('heading', { level: 1, name: 'Where’s my parcel?' })).not.toBeInTheDocument();
     await waitFor(() => expect(mocks.fetched).toBe(1), WAIT);
-    // Over the door, a page needs the rest of its code to open.
+    // Left before the door is here, the page says it is opening until it is.
     await act(async () => { history.pushState(null, '', '/'); window.dispatchEvent(new PopStateEvent('popstate')); });
+    expect(screen.queryByText(`First part of ${LINK_ID}`)).not.toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Where’s my parcel?' }, WAIT)).toBeInTheDocument();
+    // Over the door, a page needs the rest of its code to open.
     await act(async () => { history.pushState(null, '', `/p/${LINK_ID}`); window.dispatchEvent(new PopStateEvent('popstate')); });
     expect(screen.queryByText(`First part of ${LINK_ID}`)).not.toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 1, name: 'Where’s my parcel?' })).toBeInTheDocument();
     await act(async () => { mocks.arrive(); });
     expect(await screen.findByText(`Parcel page ${LINK_ID}, direct`, {}, WAIT)).toBeVisible();
+  });
+
+  it('comes with the door at a parcel’s address, for the way out', async () => {
+    history.replaceState(null, '', `/p/${LINK_ID}`);
+    const { PeekRoot } = await page({ door: false });
+    await import('../ParcelClientApplication');
+    const { frontDoorCode } = await import('./frontDoorCode');
+    await waitFor(() => expect(mocks.fetched).toBe(1), WAIT);
+    await waitFor(() => expect(frontDoorCode.read()).toBeDefined(), WAIT);
+    render(<PeekRoot session={visitor} serverLinkId={LINK_ID} />);
+    expect(screen.queryByRole('heading', { level: 1, name: 'Where’s my parcel?' })).not.toBeInTheDocument();
+    await act(async () => { history.pushState(null, '', '/'); window.dispatchEvent(new PopStateEvent('popstate')); });
+    expect(screen.getByRole('heading', { level: 1, name: 'Where’s my parcel?' })).toBeInTheDocument();
   });
 
   it('brings the list of the device’s parcels to a door that has some', async () => {

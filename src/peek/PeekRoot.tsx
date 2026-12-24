@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
+import { ParcelIllustration } from '../components/Icon';
 import { useI18n } from '../i18n';
 import { trackAction } from '../lib/analytics';
 import { everyCarrierPages } from '../lib/carrierPagesCode';
@@ -8,7 +9,8 @@ import { whenIdle } from '../lib/idle';
 import { modelContext } from '../lib/modelContext';
 import { AlertEveryParcel } from './alertsForAll';
 import { deviceOrderFor, forgetDeviceOrder } from './deviceOrders';
-import { FrontDoor, type TrackedParcel } from './FrontDoor';
+import type { TrackedParcel } from './FrontDoor';
+import { frontDoorCode } from './frontDoorCode';
 import { forgetParcelLink, type ParcelLinkView } from './links';
 import { afterDoor } from './lookup/doorCode';
 import { parcelCode, parcelStart } from './parcelCode';
@@ -114,9 +116,12 @@ export function PeekRoot({ session, serverLinkId = null }: {
 
   // Over the door, the page opens whole.
   const Page = linkId ? (screens ?? (door ? undefined : parcelStart))?.ParcelEntry : null;
+  const doorShows = door || !Page;
+  const landing = frontDoorCode.useCode(doorShows);
   return <PeekSessionProvider value={session}>
     {/* An address that became a parcel's before its page's code arrived keeps the door until it does. */}
-    {(door || !Page) && <FrontDoor key={visit} onTracked={onTracked} onSample={onSample} onSignIn={onSignIn} covered={Boolean(Page)} />}
+    {doorShows && (landing ? <landing.FrontDoor key={visit} onTracked={onTracked} onSample={onSample} onSignIn={onSignIn} covered={Boolean(Page)} />
+      : <div className="auth-loading" role="status"><ParcelIllustration /><span>{t('auth.loading')}</span></div>)}
     {Page && linkId && <Page key={linkId} linkId={linkId} entrance={answer ? 'reveal' : 'direct'} initial={answer} over={door} />}
     {session.account === 'visitor' && <AlertEveryParcel />}
     {/* A word that outlives the page it was said on, such as a parcel forgotten. */}

@@ -7,6 +7,7 @@ import { ApiApplication } from './ApiApplication';
 import { AuthProvider, type AuthConfig } from './auth/AuthContext';
 import { REQUESTED_PARCEL_STORAGE_KEY as NOTE_KEY } from './lib/requestedParcel';
 import './test/accountCode';
+import './test/frontDoor';
 import './test/parcelCode';
 import { stubIntersections } from './test/intersections';
 

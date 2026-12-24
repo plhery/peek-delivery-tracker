@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 // The door's code is in hand too: a lookup's Track waits for it, and its first fetch, cold on a busy runner, could
 // outlast waitFor's 5 seconds before the hand-over this file tests.
 import '../test/doorCode';
+import '../test/frontDoor';
 import '../test/parcelCode';
 import { shutOff } from '../test/modalBackground';
 import { LINK_ID, OTHER_LINK_ID, OWNER_KEY, pendingView, testView } from '../test/parcelLinks';

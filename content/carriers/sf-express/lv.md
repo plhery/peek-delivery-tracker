@@ -3,7 +3,7 @@ title: SF Express izsekošana: pavadzīmes numuri, statusi, piegāde
 description: Sekojiet SF Express (顺丰) vai SF International sūtījumam: 12 ciparu vai SF + 13 ciparu numuri, „Accepted“ nozīme, piegādes laiki un 95338.
 slug: sf-express-sutijuma-sekosana
 published: 2026-12-02
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 SF Express (顺丰, dibināts 1993. gadā Šeņdžeņā) un SF International piegādā sūtījumus kontinentālajā Ķīnā, Honkongā, Taivānā un visā pasaulē. Sekojiet savai 12 ciparu vai `SF` + 13 ciparu pavadzīmei vietnēs [sf-express.com](https://www.sf-express.com/chn/en), [hk.sf-express.com](https://hk.sf-express.com/hk/en/waybill/list), [htm.sf-express.com](https://htm.sf-express.com/tw/en/dynamic_function/waybill/) vai augstāk esošajā laukā; zemāk ir statusu nozīmes (tostarp kāpēc `Accepted` nozīmē piegādāts), aptuvenie piegādes laiki un reģionālās palīdzības līnijas.
@@ -87,7 +87,7 @@ Pēc stāvokļa uz 2026. gada 10. novembri SF International norāda šīs līnij
 - **Austrālija**: 1300 148 168, pirmdiena–piektdiena 09:00–17:00.
 - **Apvienotā Karaliste**: SF nenorāda tālruņa līniju; tās AK vietnē norādīts e-pasts uk_csd@sf-express.com. Nav arī Īrijas līnijas.
 - **Eiropa**: SF International Eiropas vietne, pēc stāvokļa uz 2026. gada 10. novembri, norāda WhatsApp līniju +31 6 43249528, pirmdiena–piektdiena 9:00–17:00 (laika josla nav nosaukta), brīvdienās un svētku dienās slēgts.
-- **Kontinentālā Ķīna**: 95338 vai +86 755 95338 no ārzemēm, katru dienu 08:00–21:00.
+- **Kontinentālā Ķīna**: 95338 vai +86 755 95338 no ārzemēm, katru dienu 08:00–21:00 (E-Parcel un E-Commerce Express sūtījumiem 09:00–20:00).
 - **Honkonga**: 273 00 273 vai +852 2730 0273, pirmdiena–piektdiena 08:00–20:30, brīvdienās un svētku dienās 08:00–20:00.
 - **Taivāna**: 412 8830 (no mobilā vispirms sastādiet 02), pirmdiena–piektdiena 08:00–20:00, sestdiena 08:00–17:30.
 

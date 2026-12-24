@@ -3,7 +3,7 @@ title: Rastreamento DPD Países Baixos: status, entregas e contato
 description: Rastreie encomendas da DPD nos Países Baixos: código de 14 dígitos, significado dos status, dias de entrega, Parcel Points, extravios e telefone.
 slug: dpd-netherlands-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-24
 ---
 
 A DPD Países Baixos (DPD Netherlands, *DPD (Nederland) B.V.*) é a empresa da DPD responsável pelas entregas nos Países Baixos. Rastreie com o número de encomenda de 14 dígitos enviado por e-mail pela DPD: no Track & Trace em dpd.nl, no app myDPD ou na caixa acima.
@@ -37,7 +37,7 @@ O Peek lê as etapas da DPD em inglês. Na ordem em que a encomenda costuma pass
 | `Return to sender` | Retornando ao remetente. |
 | `Other tracking update` | Mensagem da DPD sem etapa própria; a encomenda permanece na etapa anterior. |
 
-A DPD repassa ao Peek cada etapa apenas uma vez, com sua data mais recente e sem local, omitindo movimentações intermediárias e tentativas anteriores. Os horários seguem o fuso dos Países Baixos, salvo quando a DPD informa outro fuso.
+Sem o código postal, a DPD repassa ao Peek cada etapa apenas uma vez, com sua data mais recente e sem local, omitindo movimentações intermediárias e tentativas anteriores. Com o código postal de entrega, a DPD libera o histórico completo e verificado, com os locais. Os horários seguem o fuso dos Países Baixos, salvo quando a DPD informa outro fuso.
 
 ## Entregas DPD nos Países Baixos: dias, faixas e Parcel Points
 
@@ -101,7 +101,7 @@ Cole o código de 14 dígitos no [Peek](/). Como outras transportadoras usam o m
 
 Cole somente os 14 dígitos: com um caractere a mais depois deles, a verificação de transportadora do Peek deixa a DPD Países Baixos de fora. Links do myDPD em `www.dpdgroup.com/nl/` com `parcelNumber=` também funcionam e selecionam DPD Netherlands imediatamente.
 
-O Peek mostra o status da DPD, as etapas listadas acima, a data prevista e o horário de entrega. Como a DPD exige código postal para mostrar mais detalhes e o Peek não envia código postal à DPD Países Baixos, ela entrega seu resumo curto; por isso o Peek também consulta serviços de rastreamento e exibe histórico mais completo quando disponível.
+O Peek mostra o status da DPD, as etapas listadas acima, a data prevista e o horário de entrega. No campo opcional "Código postal de entrega", você pode informar o seu: o Peek mostra então todo o histórico da DPD, com os locais, além da janela de entrega, do remetente, do peso e do ponto de retirada quando a DPD os informa. Se a DPD recusar o código postal, fica só o resumo. Sem código postal, ela entrega apenas esse resumo curto; por isso o Peek também consulta serviços de rastreamento e exibe histórico mais completo quando disponível.
 
 Às vezes a DPD Países Baixos transfere o envio para outra unidade da DPD: [DPD Alemanha](carrier:dpd-de), [DPD França](carrier:dpd-fr), [DPD Reino Unido](carrier:dpd-uk), [DPD Irlanda](carrier:dpd-ie), [DPD Polônia](carrier:dpd-pl), [DPD Portugal](carrier:dpd-pt), DPD Áustria, [DPD Suíça](carrier:dpd-ch), [SEUR](carrier:seur) na Espanha ou [BRT](carrier:brt) na Itália. Assim que a DPD indica chegada a um depósito de entrega nesses países ou etapa posterior, o Peek consulta essa empresa com o mesmo código e passa a segui-la quando surgir movimentação ao menos tão recente quanto a última da DPD Países Baixos (antes disso, o cartão já indica quem entregará).
 

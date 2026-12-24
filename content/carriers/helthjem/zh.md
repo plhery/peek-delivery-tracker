@@ -3,7 +3,7 @@ title: Helthjem 物流查询：挪威夜间派送、状态与取件点
 description: 查询挪威 Helthjem 包裹：18 位单号查找方法、挪威语物流状态中文含义、夜间上门投递、取件点与 PostNord 交接及客服联系方式。
 slug: helthjem-wuliu-chaxun
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-24
 ---
 
 Helthjem 是一家面向网店的挪威包裹配送服务商：它把包裹放在你的门垫上或投进信箱（包括夜间班次），或送至取件点。把单号粘贴到上方输入框即可查询；Helthjem 网站 helthjem.no 也提供查询页面。Helthjem 的物流文案为挪威语，下文为你逐条翻译说明。
@@ -53,7 +53,7 @@ Helthjem 查询页会显示包裹状态、带地点的扫描记录、预计送�
 
 **夜间班次。** 上门派送前一天，Helthjem 会把包裹排入夜间班次并提示：`Planlagt levering natt til 8. oktober!` 表示在进入 10 月 8 日的那个夜间送出，此时尚未交给派送员。
 
-**放置位置。** 放在门垫上（`Pakken er levert på dørmatten din!`）或信箱里（`Pakken er levert i postkassen din!`）。Helthjem 网站查询页可能提供投递照片；Peek 不展示照片，请前往其网站查看。
+**放置位置。** 放在门垫上（`Pakken er levert på dørmatten din!`）或信箱里（`Pakken er levert i postkassen din!`）。派送员通常会拍照记录放置位置，用 Vipps 登录 Helthjem 查询页即可查看；Peek 不展示照片。
 
 **取件点（hentested）。** 2023 年 Helthjem 通过门店发放包裹，适用于大件、选择自提的收件人以及发行商不覆盖的区域。改送取件点的包裹会显示 `På vei til hentested`，Helthjem 会贴上带新单号的新面单，但用原单号仍能查到。到店可取时状态变为 `Klar til henting`，Helthjem 网站会写明取件点及地址。逾期未取则出现 `Pakke ikke hentet` 并退回网店。
 
@@ -73,9 +73,9 @@ Helthjem 查询页会显示包裹状态、带地点的扫描记录、预计送�
 
 ## Helthjem 客服与联系方式
 
-Helthjem 网站 helthjem.no 设有帮助与联系页面。在派送前连续四天没有新扫描时，Peek 的提示会以“向 Helthjem 寻求帮助”链接到该页面。涉及订单本身、退款或理赔，请联系向 Helthjem 下单的商家。
+可用挪威语致电 Helthjem：400 64 009（挪威时间周一至周五 8:00–16:00），或使用 [helthjem.no/kontakt-oss](https://helthjem.no/kontakt-oss) 上的在线聊天：人工客服周一至周五 8:00–16:00、周六 8:00–13:00，聊天机器人全天在线。联系前请备好运单号或取件码。在派送前连续四天没有新扫描时，Peek 的提示会以“向 Helthjem 寻求帮助”链接到该页面。涉及订单本身、退款或理赔，请联系向 Helthjem 下单的商家。
 
-> 挪威通信管理局（Nkom）提醒警惕短信里的所有链接，即使你正好在等包裹通知：这类链接往往指向索要银行卡信息的假页面，自称挪威公司但域名不以 `.no` 结尾的链接尤其要小心。警方建议自行搜索网站访问，不要点击短信链接。更多见[快递诈骗短信识别](guide:delivery-scam-texts)（英文）。
+> Helthjem 声明绝不会通过短信或邮件索要银行卡信息，收到你的包裹后也不会再加收费用。挪威通信管理局（Nkom）提醒警惕短信里的所有链接，即使你正好在等包裹通知：这类链接往往指向索要银行卡信息的假页面，自称挪威公司但域名不以 `.no` 结尾的链接尤其要小心。警方建议自行搜索网站访问，不要点击短信链接。更多见[快递诈骗短信识别](guide:delivery-scam-texts)（英文）。
 
 ## 用 Peek 跟踪 Helthjem 包裹
 
@@ -105,7 +105,7 @@ Peek 会显示当前状态、每次扫描的地点（包括 Helthjem 网站隐�
 
 ### 怎么联系 Helthjem？
 
-通过其网站 helthjem.no 的帮助与联系页面。退款和理赔请联系发货的网店。
+致电 400 64 009（挪威时间周一至周五 8:00–16:00），或使用 [helthjem.no/kontakt-oss](https://helthjem.no/kontakt-oss) 上的在线聊天。退款和理赔请联系发货的网店。
 
 :::sources
 - [Brønnøysund Register Centre: Helthjem Netthandel AS](https://virksomhet.brreg.no/nb/oppslag/enheter/914919010) – 奥斯陆注册、邮政与快递业务

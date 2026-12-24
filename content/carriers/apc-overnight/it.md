@@ -3,7 +3,7 @@ title: Tracciamento APC Overnight: numeri, stati e consegne
 description: Traccia un pacco APC: numero di spedizione a 7 e 22 cifre, significato di Carded, riprogrammare una consegna mancata e contattare il deposito locale.
 slug: tracciamento-apc-overnight
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 APC Overnight, che oggi si presenta come The APC, è la più grande rete indipendente di consegna pacchi del Regno Unito: oltre 90 depositi a gestione locale che consegnano per lo più il giorno lavorativo successivo. Traccia un pacco su APC Choice con il numero di spedizione e il codice postale, oppure incolla il numero lungo o il link di tracciamento nella casella qui sopra. Trovi il numero nella conferma di spedizione del mittente, in un’e-mail o un SMS di APC o del negozio, oppure sull’avviso «Sorry we missed you» di APC.
@@ -59,7 +59,7 @@ APC Choice consente di modificare la consegna fino all’avvenuto recapito, anch
 
 **Luogo sicuro:** APC può lasciare un pacco senza firma solo con l’autorizzazione del mittente, oppure con la tua su APC Choice dove consentito. Gli indirizzi aziendali non hanno opzioni di luogo sicuro né di consegna a un vicino, e lì i tentativi iniziano dalle 8:00 (ora britannica).
 
-**Dopo un avviso:** gli autisti non possono ripassare lo stesso giorno, e quel giorno non è possibile neppure il ritiro in deposito. Dopo il primo tentativo puoi riprogrammare ancora una volta. Una consegna riprogrammata mantiene lo stesso servizio; passare a una fascia garantita o al sabato spetta al mittente.
+**Dopo un avviso:** gli autisti non possono ripassare lo stesso giorno, e quel giorno non è possibile neppure il ritiro in deposito. Dopo il primo tentativo puoi riprogrammare ancora una volta; se hai scelto la data sbagliata, contatta il tuo deposito locale per cambiarla. Una consegna riprogrammata mantiene lo stesso servizio; passare a una fascia garantita o al sabato spetta al mittente.
 
 **Ritiro in deposito:** richiedilo entro le 19:00 (ora britannica) per il ritiro del giorno seguente e porta documento d’identità e prova di indirizzo. Controlla prima gli orari di apertura del deposito.
 

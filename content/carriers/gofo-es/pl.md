@@ -3,7 +3,7 @@ title: Śledzenie GOFO Spain: kody GFES i CIES, 3 próby
 description: Śledź paczkę GOFO Spain (GOFO Express): kody GFES i CIES, hiszpańskie statusy, 3 próby, 2 tygodnie przechowywania, zdjęcia POD i kontakt.
 slug: sledzenie-gofo-spain
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-24
 ---
 
 GOFO Spain to hiszpański oddział GOFO — założonego w USA w sierpniu 2023 roku operatora logistyki ostatniej mili, współpracującego z firmami doręczeniowymi w Stanach Zjednoczonych, Kanadzie, Francji, Holandii, Włoszech i Hiszpanii. W Hiszpanii GOFO doręcza przesyłki dla marek e-commerce, sklepów i operatorów logistycznych; po trzech nieudanych próbach paczka wraca do centrum dystrybucyjnego i jest tam przechowywana przez dwa tygodnie. Przesyłkę sprawdzisz na [stronie śledzenia GOFO Spain](https://www.gofo.com/es/tracking-results/) albo wklejając numer w pole powyżej.
@@ -41,7 +41,7 @@ Według [gofo.com/es/en/](https://www.gofo.com/es/en/) i [FAQ obsługi klienta G
 
 - **Trzy próby i dwa tygodnie przechowywania:** GOFO Spain wprost podaje, że po **trzech nieudanych próbach doręczenia** paczka wraca do centrum dystrybucji i jest **bezpiecznie przechowywana przez dwa tygodnie**. Skontaktuj się przed upływem tych dwóch tygodni, aby ustalić doręczenie lub poprawić adres.
 - **Zdjęcia potwierdzenia doręczenia (POD):** dla doręczonych przesyłek [główny portal GOFO Spain](https://www.gofo.com/es/) udostępnia dane POD zawierające zwykle zdjęcie miejsca pozostawienia paczki oraz opis dostawy.
-- **Zamówienia spoza UE i cło:** wiele przesyłek GOFO Spain pochodzi ze sklepów spoza Unii Europejskiej. Zgodnie z [Reformą Celną Komisji Europejskiej](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) zamówienie spoza UE o wartości do 150 € podlega cłu 3 € za artykuł, a każde takie zamówienie unijnej opłacie manipulacyjnej 2 € za artykuł, chyba że sklep pobrał je przy płatności. Zobacz [przesyłki zatrzymane w urzędzie celnym](guide:customs).
+- **Zamówienia spoza UE i cło:** wiele przesyłek GOFO Spain pochodzi ze sklepów spoza Unii Europejskiej. Zgodnie z [Reformą Celną Komisji Europejskiej](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) zamówienie spoza UE o wartości do 150 € podlega cłu 3 € za rodzaj produktu (nie za sztukę), a każde takie zamówienie unijnej opłacie manipulacyjnej 2 € za rodzaj produktu, chyba że sklep pobrał je przy płatności. Zobacz [przesyłki zatrzymane w urzędzie celnym](guide:customs).
 
 ## Paczka GOFO Spain zaginiona, uszkodzona lub oznaczona jako doręczona
 
@@ -98,6 +98,6 @@ Napisz na `cs@es.gofo.com`; infolinia dla odbiorców nadal widnieje jako wkrótc
 - [GOFO Spain: Tracking Results](https://www.gofo.com/es/tracking-results/) – portal śledzenia wielu przesyłek
 - [GOFO Spain: Customer Support (angielski)](https://www.gofo.com/es/en/contact-us/) – `cs@es.gofo.com`, zapowiadana infolinia dla odbiorców (pon.–pt. `09:00–18:00`), instrukcje POD/braku paczki i zasada reklamacji u nadawcy
 - [GOFO Spain: Contacto (hiszpański)](https://www.gofo.com/es/contact-us/) – hiszpańska strona kontaktowa (adres pomocy linkowany przez Peek)
-- [Komisja Europejska: Reforma Celna UE](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – cło 3 € za artykuł do 150 € od 1 lipca 2026 r. i unijna opłata 2 € od 1 listopada 2026 r.
+- [Komisja Europejska: Reforma Celna UE](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – cło 3 € za rodzaj produktu do 150 € od 1 lipca 2026 r. i unijna opłata 2 € od 1 listopada 2026 r.
 - [Universal Parcel Scraper: gofo-es](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/gofo-es) – wykrywanie `GFES`/`CIES` z sumą kontrolną `gofo-europe`, reguły linków `gofo.com/es`, numeryczne kody operacji (`100`, `200`–`208`, `257`/`264`), strefy czasowe skanów, odrzucane pola POD/szczegółów i adres pomocy
 :::

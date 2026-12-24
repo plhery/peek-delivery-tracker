@@ -3,7 +3,7 @@ title: Śledzenie DPD Holandia: statusy, doręczenie i kontakt
 description: Śledź przesyłkę DPD w Holandii: 14-cyfrowy numer paczki, znaczenie statusów, dni dostaw, punkty Parcel Point, zaginione paczki i kontakt z DPD.
 slug: sledzenie-dpd-holandia
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-24
 ---
 
 DPD Holandia to DPD (Nederland) B.V., spółka DPD doręczająca paczki w Holandii. Przesyłkę sprawdzisz 14-cyfrowym numerem paczki z e-maila od DPD: w narzędziu Track & Trace na `dpd.nl`, w aplikacji myDPD lub w polu powyżej.
@@ -37,7 +37,7 @@ Peek odczytuje etapy DPD po angielsku. W typowej kolejności:
 | `Return to sender` | Paczka wraca do nadawcy. |
 | `Other tracking update` | Komunikat DPD bez osobnego etapu. Paczka pozostaje na dotychczasowym etapie. |
 
-Bez kodu pocztowego DPD przekazuje Peek każdy etap tylko raz, z najnowszą datą i bez lokalizacji — brakuje skanów pośrednich i wcześniejszych prób. Godziny podawane są w czasie holenderskim, chyba że DPD wskaże inną strefę czasową.
+Bez kodu pocztowego DPD przekazuje Peek każdy etap tylko raz, z najnowszą datą i bez lokalizacji — brakuje skanów pośrednich i wcześniejszych prób. Z kodem pocztowym odbiorcy DPD udostępnia pełną, zweryfikowaną historię skanów z miejscowościami. Godziny podawane są w czasie holenderskim, chyba że DPD wskaże inną strefę czasową.
 
 ## Dostawa DPD w Holandii: dni, okna czasowe i Parcel Points
 
@@ -101,7 +101,7 @@ Wklej 14-cyfrowy numer w [Peek](/), który obsługuje ponad 5500 przewoźników.
 
 Wklej wyłącznie 14 cyfr: z dodatkowym znakiem na końcu wyszukiwanie Peek pominie DPD Holandia. Link myDPD z `www.dpdgroup.com/nl/` z parametrem `parcelNumber=` też działa i od razu wskazuje DPD Holandia.
 
-Peek pokazuje status DPD, jego etapy zgodnie z tabelą wyżej, przewidywany dzień doręczenia (bez okna czasowego w odpowiedzi dla gości z DPD) oraz godzinę doręczenia w twojej strefie czasowej („Godziny w twojej strefie czasowej:”). Ponieważ DPD wymaga kodu pocztowego do pełniejszych danych, a Peek go nie wysyła, DPD zwraca skrócone podsumowanie; Peek pyta więc również usługi śledzenia i pokazuje ich pełniejszą historię, gdy któraś ją posiada.
+Peek pokazuje status DPD, jego etapy zgodnie z tabelą wyżej, przewidywany dzień doręczenia oraz godzinę doręczenia w twojej strefie czasowej („Godziny w twojej strefie czasowej:”). W opcjonalnym polu „Kod pocztowy odbiorcy” możesz podać swój kod: Peek pokazuje wtedy pełną historię skanów DPD z miejscowościami oraz okno czasowe, nadawcę, wagę i punkt odbioru, gdy DPD je podaje. Jeśli DPD odrzuci kod, zostaje samo podsumowanie. Bez kodu pocztowego DPD zwraca tylko to skrócone podsumowanie; Peek pyta więc również usługi śledzenia i pokazuje ich pełniejszą historię, gdy któraś ją posiada.
 
 Czasami DPD Holandia przekazuje przesyłkę spółce DPD w innym kraju: [DPD Niemcy](carrier:dpd-de), DPD Francja, [DPD Wielka Brytania](carrier:dpd-uk), DPD Irlandia, [DPD Polska](carrier:dpd-pl), [DPD Portugalia](carrier:dpd-pt), DPD Austria, [DPD Szwajcaria](carrier:dpd-ch), [SEUR](carrier:seur) w Hiszpanii lub [BRT](carrier:brt) we Włoszech. Gdy DPD wskaże paczkę w oddziale doręczeń któregoś z tych krajów lub dalej, Peek pyta tamtą spółkę pod tym samym numerem i przejmuje śledzenie, gdy ma ona skan co najmniej tak świeży jak ostatni z DPD Holandia; wcześniej karta paczki już podaje przewoźnika doręczającego.
 

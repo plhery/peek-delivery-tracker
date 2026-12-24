@@ -3,7 +3,7 @@ title: eBay SpeedPAK 物流查询：28位单号、状态与尾程
 description: 查询eBay与橙联SpeedPAK跨境包裹：ES/EE/EX28位单号规则、中英文状态与LM尾程单号含义、欧美时效、售后及客服电话。
 slug: ebay-speedpak-wuliu-chaxun
 published: 2026-11-23
-updated: 2026-11-29
+updated: 2026-12-24
 ---
 
 SpeedPAK 是 eBay 联合橙联（Orange Connex）为中国等多个国家发往海外的跨境订单打造的官方物流服务（参见 [eBay SpeedPAK 官方介绍](https://export.ebay.com/en/services-tools/ebay-speedpak/)）。在橙联查件系统上读到的 SpeedPAK 运单号均为 28 位字符，以 `ES`、`EE` 或 `EX` 开头——你可以直接粘贴到上方查询框，或前往橙联追踪页 `www.orangeconnex.com/tracking` 查询。在 eBay 买家端，单号直接显示在「Purchase history（购买记录）」对应商品旁边的链接中。
@@ -18,7 +18,7 @@ SpeedPAK 是 eBay 联合橙联（Orange Connex）为中国等多个国家发往�
 | `EE4829173605142839605142839X` | `EE` 加 13 位数字，再加 13 位字母或数字（共 28 位）：SpeedPAK 运单号。 |
 | `EE482917367CN` | 2 位字母 + 9 位数字 + 2 位字母：国际邮政单号，不是 SpeedPAK。 |
 
-eBay 卖家页面还提到以 `EX` 或 `EM` 开头的 SpeedPAK 编号：Peek 会将 28 位 `EX` 编号按 SpeedPAK 跟踪（目前读到的这类包裹全程由 DHL Express 承运），但暂不将 `EM` 编号按 SpeedPAK 自动归类。
+eBay 卖家页面还提到以 `EX` 或 `EM` 开头的 SpeedPAK 编号：Peek 会将 28 位 `EX` 编号按 SpeedPAK 跟踪（目前读到的这类包裹全程由 DHL Express 承运），但不会在 SpeedPAK 查询 `EM` 编号。你仍可粘贴 `EM` 编号，Peek 会向物流查询服务查询。
 
 **如何找到单号及尾程单号。** 按 [eBay 买家查件帮助](https://www.ebay.co.uk/help/buying/postage-delivery/tracking-item?id=4027)，登录买家在 Purchase history 点击单号即可；游客下单可打开标题以「Order Confirmed」开头的邮件，依次点击 View order details 和 Show delivery details；若尚未上传单号请直接联系卖家。找不到单号也可参考 [如何找到你的快递单号](guide:find-tracking-number)（英文）。包裹抵达收件国后，SpeedPAK 轨迹可能会附带当地尾程快递商名称及其独立尾程单号。
 
@@ -52,7 +52,7 @@ SpeedPAK 不直接上门投递，而是在目的国移交给合作快递商：�
 ## SpeedPAK 物流不更新、延误或丢件怎么办
 
 - **超过五天无动静：** 橙联建议买家先联系卖家核实发货，若连续超过 5 天没有任何移动也应第一时间联系卖家。另见 [物流为什么停止更新](guide:tracking-not-updating)（英文）和 [eBay 订单追踪指南](guide:ebay-orders)（英文）。
-- **延误、未收到或已签收没拿到：** eBay 英国站允许买家在预计送达日期后的 30 个自然日内提交「未收到物品」申请，卖家应在 3 个工作日内答复；若未解决可在开启申请后 21 个工作日内请 eBay 客服介入，退款通常在 3–5 个工作日内到账。显示已签收但没收到请先询问邻居再提交申请。按 [橙联理赔说明页](https://help.orangeconnex.com/helpCentre/claims.html)，橙联的理赔通道仅面向发货卖家而非个人买家，收件人退款一律通过卖家和 eBay 平台办理。
+- **延误、未收到或已签收没拿到：** eBay 英国站允许买家在预计送达日期后的 30 个自然日内提交「未收到物品」申请，卖家应在 3 个工作日内答复；若未解决可在开启申请后 21 个工作日内请 eBay 客服介入，eBay 通常在 48 小时内答复；退款通常在 3–5 个工作日内到账。显示已签收但没收到请先询问邻居再提交申请。按 [橙联理赔说明页](https://help.orangeconnex.com/helpCentre/claims.html)，橙联的理赔通道仅面向发货卖家而非个人买家，收件人退款一律通过卖家和 eBay 平台办理。
 
 ## SpeedPAK（橙联）客服电话与邮箱
 
@@ -90,9 +90,9 @@ eBay 把 SpeedPAK 介绍为与橙联合作的自有物流服务。如果包裹�
 
 eBay 与橙联没有公开英国固定合作尾程商，请等待轨迹里出现 `LM Carrier` 交接行查看实际派送公司与单号。
 
-### 为什么我打开橙联 SpeedPAK 查件页默认显示中文？
+### 为什么橙联 SpeedPAK 查件页会显示中文？
 
-橙联追踪页支持中英文，除非你此前手动选过英文或浏览器语言正好设为通用 `en`，否则会默认打开中文界面；使用页面上的语言切换即可，但个别原始扫描行仍可能保留中文。
+橙联追踪页只有中英文。含单号的链接可能打开中文界面，取决于浏览器语言和你上次访问时的选择；直接打开 orangeconnex.com/tracking 则先显示英文。使用页面上的语言切换即可，但个别原始扫描行仍可能保留中文。
 
 :::sources
 - [eBay：SpeedPAK 跨境物流服务与时效（英文）](https://export.ebay.com/sea-en/speedpak/speedpak-shipping-services/) – 中国发往欧美标准/经济时效、覆盖国家与橙联客服邮箱时段

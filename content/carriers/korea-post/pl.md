@@ -3,7 +3,7 @@ title: Śledzenie Korea Post: kody EMS KR, 13 cyfr i pomoc
 description: Śledź przesyłkę Korea Post (ePOST): numery S10 z końcówką KR, 13-cyfrowe kody krajowe, statusy EMS i koreańskie, odprawa celna, terminy i kontakt.
 slug: sledzenie-korea-post
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Korea Post (*우정사업본부*, portal online *ePOST* / *인터넷우체국*) to narodowy operator pocztowy Korei Południowej podlegający Ministerstwu Nauki i ICT. Obsługuje krajowe paczki i przesyłki polecone na terenie Korei Południowej oraz międzynarodowe usługi **EMS** (Express Mail Service do ponad 100 kierunków oraz ponad 70 krajów przez EMS Premium), **K-Packet** i międzynarodowe lotnicze przesyłki polecone i paczki. Przesyłki międzynarodowe sprawdzisz w [anglojęzycznym śledzeniu EMS Korea Post](https://trace.epost.go.kr/xtts/tt/epost/ems/ems_eng.jsp), przesyłki krajowe w [krajowym śledzeniu ePOST](https://service.epost.go.kr/iservice/usr/trace/usrtrc001k01.jsp), albo po prostu wklejając numer w pole powyżej.
@@ -15,7 +15,7 @@ Sprawdź potwierdzenie nadania z poczty, stronę zamówienia w koreańskim sklep
 | Format (wymyślony) | Co to jest |
 | --- | --- |
 | `EM482917367KR` | Międzynarodowa przesyłka **EMS** z towarem (format UPU S10 zakończony `KR`; dokumenty zwykle zaczynają się od `EE`). |
-| `RR482917367KR` | Międzynarodowa przesyłka polecona lub K-Packet (format UPU S10: 2 litery + 9 cyfr z cyfrą kontrolną + `KR`). |
+| `RR482917367KR` | Międzynarodowa przesyłka polecona (format UPU S10: 2 litery + 9 cyfr z cyfrą kontrolną + `KR`). |
 | `6482917364058` | 13-cyfrowy krajowy numer południowokoreańskiej przesyłki poleconej lub paczki (zaczynający się od cyfr `1`–`6`). Taki sam 13-cyfrowy układ numeryczny stosują [Correos de Chile](carrier:correos-chile), [Delhivery](carrier:delhivery), [Econt](carrier:econt), [Paquetexpress](carrier:paquetexpress) i inni przewoźnicy. |
 
 Na [stronie przeglądu EMS Korea Post](https://ems.epost.go.kr/front.Introduction01.postal) prefiks `EE` oznacza dokumenty EMS (niewymagające celnej kontroli towarów), a prefiks `EM` przesyłki EMS z towarami. Inne międzynarodowe kody pocztowe opisuje poradnik [formaty numerów śledzenia](guide:tracking-number-formats).
@@ -76,7 +76,7 @@ Możesz wybrać powiadomienia dla opcji „Każdy skan”, „Ważne etapy” lu
 
 ### Co oznaczają `EE...KR`, `EM...KR` i `RR...KR`?
 
-To 13-znakowe międzynarodowe numery pocztowe UPU S10 nadane w Korei Południowej: `EE` oznacza dokumenty EMS, `EM` przesyłki EMS z towarami, a `RR` (oraz inne prefiksy `R`/`C`/`L`) przesyłki polecone, K-Packet i paczki międzynarodowe.
+To 13-znakowe międzynarodowe numery pocztowe UPU S10 nadane w Korei Południowej: `EE` oznacza dokumenty EMS, `EM` przesyłki EMS z towarami, a `RR` międzynarodowe przesyłki polecone.
 
 ### Dlaczego moja paczka EMS Korea Post przestała się aktualizować po opuszczeniu lotniska?
 

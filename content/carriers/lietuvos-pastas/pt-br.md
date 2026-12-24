@@ -3,7 +3,7 @@ title: Rastreamento Lietuvos paštas: correio da Lituânia e lockers
 description: Rastreie encomendas da Lietuvos paštas (Correio da Lituânia e LP Express): formatos LT, status explicados, lockers, taxas alfandegárias e atendimento.
 slug: rastreamento-lietuvos-pastas
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A Lietuvos paštas (Correio da Lituânia) é o serviço postal nacional da Lituânia, e LP Express é sua marca para lockers de encomendas, entregas por entregador e postagem em autoatendimento. Você pode rastrear um pacote em [lpexpress.lt/track](https://lpexpress.lt/track), que tem opção de idioma em inglês, ou colar o código na caixa acima. O número chega por SMS ou e-mail da Lietuvos paštas, ou no comprovante se você mesmo postou o item.
@@ -41,7 +41,7 @@ O site lpexpress.lt/track exibe cada etapa em inglês, lituano, letão ou estoni
 | `The parcel has been delivered to the recipient` | Entregue ou retirado do locker. |
 | `Sent to receiver` | É apenas um título de bloco, não um evento: em trânsito ou aguardando no locker. |
 
-Dois pontos confundem bastante. O título `Sent to receiver` permanece desde a primeira triagem até você retirar o pacote, inclusive durante todo o tempo em que ele aguarda no locker — só a linha de evento confirma que já está disponível. Além disso, a mensagem do locker menciona UNISEND mesmo em lockers dentro da Lituânia identificados como LP EXPRESS: Unisend é o nome da rede na Letônia e na Estônia.
+Dois pontos confundem bastante. O título `Sent to receiver` permanece também durante todo o tempo em que o pacote aguarda no locker — só a linha de evento confirma que já está disponível. Além disso, a mensagem do locker menciona UNISEND mesmo em lockers dentro da Lituânia identificados como LP EXPRESS: Unisend é o nome da rede na Letônia e na Estônia.
 
 Se a página mostrar `Your parcel could not be found`, revise o código; `Without tracking` indica envio sem rastreamento. Dentro da Lituânia, apenas objetos registrados exibem o percurso. Veja mais em [o que significam os status de rastreamento](guide:tracking-statuses).
 
@@ -53,9 +53,9 @@ Se a página mostrar `Your parcel could not be found`, revise o código; `Withou
 
 **Entrega em domicílio.** O entregador espera no máximo 10 minutos e colhe assinatura no dispositivo. Se não houver ninguém, você recebe SMS ou e-mail e o pacote fica guardado gratuitamente no centro logístico por 7 dias corridos desde o primeiro dia de tentativa.
 
-**Agência postal.** Itens registrados têm uma tentativa em domicílio; se você estiver ausente, chega um aviso na caixa de correio, por e-mail ou SMS. Leve o aviso com documento de identidade. Pacotes e cartas aguardam 30 dias a partir do dia seguinte ao aviso pelas regras TAI-16 (o FAQ em post.lt fala em um mês corrido), salvo contrato diferente do remetente.
+**Agência postal.** Itens registrados têm uma tentativa em domicílio; se você estiver ausente, chega um aviso na caixa de correio, por e-mail ou SMS. Leve o aviso com documento de identidade. Pacotes e cartas aguardam 30 dias a partir do dia seguinte ao aviso pelas regras TAI-16 (o FAQ em post.lt fala em um mês corrido), salvo contrato diferente do remetente. Segundo o mesmo FAQ, itens econômicos (`Ekonomiška siunta`) e expressos nacionais aguardam só 7 dias, e expressos internacionais, 15.
 
-**Compras de fora da UE.** A Lietuvos paštas pede o pagamento das taxas de importação no autoatendimento LP EXPRESS em até 7 dias corridos após o aviso de cobrança, sob pena de devolução ao remetente. Pago o valor, o pacote segue para a agência ou locker sem mais nada a pagar lá. Para declarar a encomenda por você, a Lietuvos paštas cobra €6,99 até €150 e €30 acima disso ou em declaração padrão, além de 21% de IVA sobre mercadorias e frete. Se você declarar por conta própria ou se a loja recolheu o IVA no checkout (IOSS), a taxa é de €2. Desde 1º de julho de 2026, compras online de fora da UE pagam direito aduaneiro de €3 por item em pacotes até €150; desde 1º de novembro de 2026, pagam também a taxa de manuseio da União de €2 por item, qualquer que seja o valor. Um item é o conjunto de mercadorias com mesma classificação tarifária, descrição e, quando exigido, origem. Veja [encomendas retidas na alfândega](guide:customs).
+**Compras de fora da UE.** Informe à Lietuvos paštas os dados para declarar o pacote, ou escolha declará-lo por conta própria, em até 14 dias após o primeiro SMS ou e-mail (21 se ela só tiver seu endereço e deixar um aviso em papel); caso contrário, ele volta ao remetente. A Lietuvos paštas pede o pagamento das taxas de importação no autoatendimento LP EXPRESS em até 7 dias corridos após o aviso de cobrança, sob pena de devolução ao remetente. Pago o valor, o pacote segue para a agência ou locker sem mais nada a pagar lá. Para declarar a encomenda por você, a Lietuvos paštas cobra €6,99 até €150 e €30 acima disso ou em declaração padrão, além de 21% de IVA sobre mercadorias e frete. Se você declarar por conta própria ou se a loja recolheu o IVA no checkout (IOSS), a taxa é de €2. Desde 1º de julho de 2026, compras online de fora da UE pagam direito aduaneiro de €3 por item em pacotes até €150; desde 1º de novembro de 2026, pagam também a taxa de manuseio da União de €2 por item, qualquer que seja o valor. A Lietuvos paštas soma essa taxa ao que você paga, €2 por categoria de produto, mas não em presentes de até €45. Um item é o conjunto de mercadorias com mesma classificação tarifária, descrição e, quando exigido, origem. Veja [encomendas retidas na alfândega](guide:customs).
 
 ## Encomenda atrasada, extraviada ou devolvida na Lietuvos paštas
 
@@ -97,7 +97,7 @@ O Peek lê o serviço por trás de lpexpress.lt/track em inglês e pode notifica
 
 ### Existe rastreamento do Correio da Lituânia em inglês?
 
-Sim, em lpexpress.lt/track: basta trocar o idioma para inglês. O site principal post.lt não possui versão em inglês.
+Sim, em lpexpress.lt/track: basta trocar o idioma para inglês. O site principal post.lt é em lituano; o botão EN mostra só a tradução automática do Google.
 
 ### Posso rastrear uma encomenda internacional na Lietuvos paštas?
 
@@ -115,7 +115,7 @@ Segundo a Lietuvos paštas, pacotes para locker dentro da Lituânia costumam che
 - [Lietuvos paštas: LP EXPRESS paštomatai](https://www.post.lt/lt/duk/lp-express-pastomatai) – 72h, redirecionamento em 4 dias, 15 dias se grande demais e pagamento prévio de importação
 - [Lietuvos paštas: Siuntų siuntimas paštomatu](https://www.post.lt/lt/lp-express-pastomatai) – LP EXPRESS e Unisend, cerca de 1.500 lockers, PIN e dia útil seguinte
 - [Lietuvos paštas: Pašto paslaugų teikimo nesutartiniams naudotojams taisyklės TAI-16](https://www.post.lt/sites/default/files/Dokumentai/PA%C5%A0TO%20PASLAUG%C5%B2%20TEIKIMO%20TAISYKL%C4%96S.pdf) – CC e CH, regras de entrega, 7 e 30 dias de guarda, documento, danos e pagamento em 7 dias
-- [Lietuvos paštas: Siuntų deklaravimas](https://www.post.lt/lt/siuntu-deklaravimas) – taxas de declaração, IVA e prazo de 7 dias
+- [Lietuvos paštas: Siuntų deklaravimas](https://www.post.lt/lt/siuntu-deklaravimas) – 14 ou 21 dias para informar os dados, taxas de declaração, IVA, 7 dias para pagar e taxa de manuseio não cobrada em presentes de até €45
 - [Lietuvos paštas: Kontaktai](https://www.post.lt/lt/kontaktai) – telefones, horários, custo, e-mail e chat
 - [Lietuvos paštas: Rašykite mums](https://www.post.lt/rasykite-mums) – formulário de contato, reclamações e busca internacional
 - [Lietuvos paštas: Būkite atsargūs, Lietuvos paštu apsimetantys sukčiai](https://www.post.lt/lt/apie-mus/naujienos/bukite-atsargus-lietuvos-pastu-apsimetantys-sukciai-gviesiasi-pinigu-ir-duomenu) – alerta de SMS falsos, remetentes oficiais e prevencija@post.lt

@@ -3,7 +3,7 @@ title: Poste Italiane pakket volgen: nummers, statussen en afhaal
 description: Volg een Poste Italiane pakket: verzendcodes, Italiaanse statussen vertaald, gemiste bezorging, Punto Poste, inklaring en telefoonnummer.
 slug: poste-italiane-pakket-volgen
 published: 2026-11-27
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Poste Italiane is de Italiaanse nationale post, gevestigd in Rome, die binnenlandse pakketten van Italiaanse webwinkels bezorgt en internationale zendingen afhandelt die in Italië aankomen. Plak je verzendcode ("codice spedizione") in het zoekvak hierboven, vul hem in bij "Cerca Spedizioni" op poste.it of bekijk hem in de Poste Italiane-app: de code staat op het afgiftebewijs van de afzender of in de verzendbevestiging van de winkel.
@@ -67,7 +67,7 @@ De pagina's van Poste zeggen niets over tracking die niet meer beweegt. Neem eer
 
 Zowel afzender als ontvanger mag een klacht indienen, maar een vergoeding gaat naar de afzender tenzij die daar formeel afstand van doet ten gunste van jou; voor een online bestelling is de webwinkel dus de snelste weg. Voor een pakket uit het buitenland raadt Poste de afzender aan contact op te nemen met de postdienst van het land van verzending. Meld schade direct bij aflevering: accepteer het pakket met een formulier voor "consegna cautelare", of weiger het.
 
-Termijnen hangen af van de gekozen dienst: voor Crono en Poste Delivery Business 20 kalenderdagen nadat Poste het pakket bij de afzender heeft opgehaald; voor Poste Delivery Standard vanaf de 6e werkdag na verzending, tot maximaal 3 maanden. Dien een klacht online in via het pakketklachtenformulier, per gecertificeerde e-mail (PEC) met de klachtenbrief van Poste, per aangetekende brief aan Casella Postale 160, 00144 Roma, of op een postkantoor. Het dienstverleningshandvest van Poste belooft binnen 45 dagen antwoord, gevolgd door bemiddeling (conciliazione) en daarna de toezichthouder AGCOM. Voor een pakket dat als [bezorgd staat gemeld maar niet is ontvangen](guide:delivered-not-received) (Engels) geldt dezelfde weg: Poste biedt geen aparte procedure.
+Termijnen hangen af van de gekozen dienst: voor Crono en Poste Delivery Business 20 kalenderdagen nadat Poste het pakket bij de afzender heeft opgehaald; voor Poste Delivery Standard vanaf de 6e werkdag na verzending, tot maximaal 3 maanden. Dien een klacht online in via het pakketklachtenformulier, per gecertificeerde e-mail (PEC, reclamiretail@postecert.it) met de klachtenbrief van Poste, per aangetekende brief aan Casella Postale 160, 00144 Roma, of op een postkantoor. Het dienstverleningshandvest van Poste belooft binnen 45 dagen antwoord, gevolgd door bemiddeling (conciliazione) en daarna de toezichthouder AGCOM. Voor een pakket dat als [bezorgd staat gemeld maar niet is ontvangen](guide:delivered-not-received) (Engels) geldt dezelfde weg: Poste biedt geen aparte procedure.
 
 ## Telefoonnummer en klantenservice van Poste Italiane
 
@@ -78,7 +78,7 @@ De contactkanalen van Poste Italiane, zoals vermeld op poste.it op 11 oktober 20
 - **E-mail:** assistenza.spedizioni@posteitaliane.it, of via het formulier op de Engelse pagina [Contact us](https://www.poste.it/assistenza/scrivici-en).
 - **Chat:** de digitale assistent van Poste op poste.it, 24 uur per dag.
 
-> Poste waarschuwt dat valse sms'jes in haar echte berichtenthreads kunnen verschijnen. Klik nooit op links in zulke berichten: typ zelf www.poste.it in. Poste vraagt nooit om kaartgegevens, codes of wachtwoorden.
+> Poste waarschuwt dat valse sms'jes in haar echte berichtenthreads kunnen verschijnen. Klik nooit op links in zulke berichten: typ zelf www.poste.it in. Poste vraagt nooit om kaartgegevens, codes of wachtwoorden. Meld verdachte berichten via antiphishing@posteitaliane.it.
 
 ## Poste Italiane pakketten volgen met Peek
 

@@ -3,7 +3,7 @@ title: Rastreamento Australia Post: códigos, status e lockers
 description: Rastreie uma encomenda da Australia Post: onde achar o código, significado dos status, retirada em agências e Parcel Lockers, atrasos e contato.
 slug: rastreamento-australia-post
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A Australia Post é o serviço postal nacional da Austrália. Rastreie uma encomenda em [auspost.com.au/mypost/track](https://auspost.com.au/mypost/track), no aplicativo AusPost ou colando o código na caixa acima, sem precisar de conta. O código vem do remetente: na confirmação do pedido da loja, em um e-mail da Australia Post ou no recibo da agência dos correios (Post Office).
@@ -87,7 +87,7 @@ Conforme informado em auspost.com.au:
 
 A StarTrack, braço de encomendas expressas e cargas da Australia Post, tem linha própria (13 23 45) e formulários separados; suas remessas são rastreadas pela mesma rede e também aparecem no aplicativo AusPost.
 
-> A Australia Post nunca liga nem envia SMS ou e-mail pedindo dados pessoais ou financeiros não autorizados, nem pagamentos inesperados. Mensagens falsas citam uma "taxa de reentrega", confirmação de código postal ou um motorista que não encontrou local seguro, e algumas chegam com o remetente "AusPost". Encaminhe-as para scams@auspost.com.au.
+> A Australia Post nunca liga nem envia SMS ou e-mail pedindo dados pessoais ou financeiros não autorizados, nem pagamentos inesperados. Mensagens falsas citam uma "taxa de reentrega", confirmação de código postal ou um motorista que não encontrou local seguro, e algumas chegam com o remetente "AusPost". Encaminhe-as para scams@auspost.com.au. Em 4 de dezembro de 2026, a Australia Post descobriu um acesso não autorizado a nomes, endereços e e-mails de alguns clientes; dados bancários e de cartão não foram afetados ([o comunicado, em inglês](https://auspost.com.au/disruptions-and-updates/domestic-service-updates/cyber-security-incident)). Por isso, uma mensagem falsa pedindo dinheiro ou dados pode parecer mais convincente que o normal.
 
 ## Como rastrear encomendas da Australia Post no Peek
 

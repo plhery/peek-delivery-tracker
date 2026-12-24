@@ -3,7 +3,7 @@ title: Sledovanie zásielok InPost: čísla, stavy a vyzdvihnutie
 description: Sledujte zásielku InPost vo Veľkej Británii, Poľsku, Taliansku alebo Portugalsku: čísla JD/JJD/8YDR a 24-miestne, Yodel by InPost, lehoty v boxoch a kontakty.
 slug: inpost-tracking
 published: 2026-11-28
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Sledujte zásielku InPost (alebo Yodel by InPost) vo Veľkej Británii, Poľsku, Taliansku alebo Portugalsku vložením sledovacieho čísla (`JD`/`JJD` + 16 číslic, `8YDR` + 9 číslic, 24 číslic alebo 8 číslic) do poľa vyššie alebo na miestnej stránke InPost, napríklad [inpost.co.uk/tracking](https://inpost.co.uk/tracking). Sledovacie číslo dostanete od obchodu alebo predajcu – váš kód na vyzdvihnutie z boxu (9 číslic vo Veľkej Británii, 6-miestny PIN v Portugalsku) otvorí schránku až po doručení zásielky (na vyzdvihnutie máte 3 dni vo Veľkej Británii a približne 3 dni v Taliansku).
@@ -72,12 +72,12 @@ Potom sa zásielka vráti odosielateľovi; InPost Italy za to nič neúčtuje a 
 
 ## Zákaznícka podpora a telefónne čísla InPost
 
-Podľa údajov uvedených k 9. novembru 2026:
+Podľa údajov uvedených k 24. decembru 2026:
 
 - **Veľká Británia:** 0330 335 0950 za miestnu sadzbu vášho operátora, pondelok až piatok 7:00 – 22:00, víkendy 8:00 – 20:00, alebo „Leave a message“ na [stránke pomoci InPost](https://inpost.co.uk/yodel-help).
 - **Poľsko:** kontaktný formulár, AI chatovací asistent v aplikácii InPost Mobile, +48 722 444 000 alebo +48 746 600 000, alebo list na adresu InPost sp. z o.o., ul. Pana Tadeusza 4, 30-727 Kraków.
 - **Taliansko:** +39 0238582894, pondelok až sobota 8:00 – 20:00, alebo [inpost.it/contatti-e-assistenza](https://inpost.it/contatti-e-assistenza).
-- **Portugalsko:** 211 245 624, pracovné dni 9:00 – 18:00.
+- **Španielsko a Portugalsko:** v Španielsku 900 900 137 (zadarmo, len zo Španielska) alebo +34 938 16 62 34 z ktorejkoľvek krajiny, pondelok až piatok 8:30 – 20:30 a sobota 9:00 – 13:00; v Portugalsku 211 245 624, pracovné dni 9:00 – 18:00.
 
 ## Sledovanie zásielky InPost pomocou Peek
 

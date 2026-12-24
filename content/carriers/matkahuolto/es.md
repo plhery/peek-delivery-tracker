@@ -3,7 +3,7 @@ title: Seguimiento Matkahuolto: estados, recogida y contacto
 description: Sigue un paquete de Matkahuolto en Finlandia: número de envío, estados en inglés, códigos de recogida, custodia, taquillas y contacto.
 slug: seguimiento-matkahuolto
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Matkahuolto es una empresa finlandesa de paquetería con puntos de recogida y taquillas en toda Finlandia, incluidos algunos K-Market y quioscos R-kioski. Sigue tu envío en matkahuolto.fi/tracking (en inglés) o en la app Paketit con el identificador de envío del correo de la tienda o del SMS de Matkahuolto, o pégalo en el recuadro superior.
@@ -52,7 +52,7 @@ El seguimiento de Matkahuolto está disponible en finés (por defecto), sueco e 
 
 **Plazo de custodia.** 5 días y después vuelve al remitente; 14 días cuando el aviso llega en papel porque no había teléfono ni correo. Puedes comprar de 1 a 16 días extra en la app o, si estás registrado, en la web, salvo bloqueo del remitente. Como la página finlandesa de GLS da 10 días a sus paquetes, guíate siempre por el último día de tu aviso.
 
-**Cambiar el punto.** Una vez gratis en la app: antes de que Matkahuolto reciba el paquete según su FAQ en inglés, o al primer aviso según su página en sueco; no durante el tránsito. Tras el aviso de llegada puedes comprar un traslado.
+**Cambiar el punto.** Una vez gratis en la app, cuando el paquete ya aparece en ella y antes de que Matkahuolto lo reciba; no durante el tránsito. Tras el aviso de llegada solo puedes comprar un traslado.
 
 **Entregas a domicilio.** Los *Home Parcels* llegan en días laborables de 8:00 a 18:00 (hora finlandesa); los *Business Parcels* y paquetes [FedEx](carrier:fedex) en días laborables de 8:00 a 16:00 (hora finlandesa), sin aviso previo. El aviso indica el día previsto, que puedes mover a uno de los cinco días laborables siguientes el mismo día que lo recibes. El paquete se deja en un lugar seguro y cubierto junto a la puerta; si no es posible y no te localizan, pasa a un punto de recogida cercano el siguiente día laborable.
 
@@ -124,7 +124,7 @@ Por lo general 1 a 2 días laborables a taquillas y puntos de recogida, y como m
 - [Matkahuolto: Usein kysyttyä](https://www.matkahuolto.fi/usein-kysyttya) – precio de la línea, tres días laborables, Business Parcels y FedEx 8:00–16:00, formulario
 - [Matkahuolto: Seuraa pakettisi matkaa](https://www.matkahuolto.fi/asiakaspalvelu/paketit/seuraa-paketin-matkaa) – algo más de una semana desde el extranjero, enlace de pago para gastos de devolución del remitente
 - [Matkahuolto: Track the parcel](https://www.matkahuolto.fi/tracking) – seguimiento en inglés, finés y sueco, textos de estado
-- [Matkahuolto: Ta emot paket](https://www.matkahuolto.fi/paket/ta-emot-paket) – en sueco: cambio gratuito de punto al primer aviso
+- [Matkahuolto: Ta emot paket](https://www.matkahuolto.fi/paket/ta-emot-paket) – en sueco: cambio de punto en la app
 - [Matkahuolto: Spåra ditt paket](https://www.matkahuolto.fi/kundservice/paket/spara-ditt-paket) – en sueco: todos los paquetes en tres días
 - [Matkahuolto: Åland Post blir Matkahuoltos nya transportpartner på Åland](https://www.matkahuolto.fi/news/%C3%85land%20Post%20blir%20Matkahuoltos%20nya%20transportpartner%20p%C3%A5%20%C3%85land) – en sueco: Åland Post en Åland desde el 1 de octubre de 2026
 - [GLS Finlandia: Lähetysseuranta](https://gls-group.com/FI/fi/laehetysseuranta.html) – puntos Matkahuolto, Finland parcel number, 10 días

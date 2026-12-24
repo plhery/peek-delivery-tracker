@@ -3,7 +3,7 @@ title: Speedaf Express nyomkövetés: számok, állapotok, elérhetőség
 description: Kövesd Speedaf Express (速达非) csomagodat Kínából Nigériába, Kenyába, Ghánába, Pakisztánba vagy az EAE-be: NG/KE/PK számok, pending Tax és ügyfélszolgálat.
 slug: speedaf-csomagkovetes
 published: 2026-12-04
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A Speedaf Express (速达非, 2019-ben alapítva a ZTO részvételével az alapító részvényesek között) légi úton szállít e-kereskedelmi csomagokat Kínából Afrikába, a Közel-Keletre, Pakisztánba és Európa egyes részeire, saját futárokkal kézbesítve őket (az eParcel irányadó ideje 5–10 munkanap). Kövesd országkódos fuvarleveledet (`NG…`, `KE…`, `PK…`, `AE…`) nagybetűkkel a [speedaf.com](https://www.speedaf.com/cn-en/send-parcel) oldalon, a Speedaf alkalmazásban vagy a fenti mezőben.
@@ -101,7 +101,7 @@ A 2026. október 28-i adatok szerint (Egyiptom és Marokkó november 8., Nigéri
 | Marokkó | +212 522 100 888 | ma.info@speedaf.com | H–P 9:00–18:00 |
 | Kína | +86 400 888 0975 | info@speedaf.com | H–P 9:30–18:30 |
 
-A Speedaf Help Center további forródrótokat ad meg a lista többi országához: Kazahsztán +7 778 371 9358, Mauritius 4687316, Maldív-szigetek +960 7678788, Svájc és Szerbia +41 798559737, Montenegró +382 60021040, Albánia +355 45620111. Minden oldalon van egy "Customer Support" űrlap is.
+A Speedaf Help Center további forródrótokat ad meg a lista többi országához: Kazahsztán +7 778 371 9358, Mauritius 4687316, Maldív-szigetek +960 7678788, Svájc +41 798559737 (WhatsApp +41 786030610, ch.info@speedaf.com, H–P 8:00–18:30), Szerbia +41 798559737, Montenegró +382 60021040, Albánia +355 45620111. Minden oldalon van egy "Customer Support" űrlap is.
 
 ## Speedaf csomag követése a Peekkel
 

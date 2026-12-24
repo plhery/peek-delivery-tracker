@@ -3,7 +3,7 @@ title: Posti tracking: item ID, statuses, lockers and contact
 description: Track a Posti (SmartPosti) parcel in Finland in English: JJFI item ID, English tracking statuses, 5-day locker holds, OmaPosti, customs fees and 0100 5577.
 slug: posti-tracking
 published: 2026-10-12
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Posti is Finland's national postal and parcel carrier (and operates as SmartPosti in Estonia, Latvia and Lithuania). Track a `JJFI` parcel, `…FI` registered item or incoming foreign postal parcel in English on [posti.fi/en/tracking](https://www.posti.fi/en/tracking), in the OmaPosti app, or by pasting the item ID in the box above. The item ID comes from the sender or Posti's arrival notice in OmaPosti, by SMS or by email.
@@ -68,7 +68,7 @@ Posti's tracking shows its wordings in English, Finnish or Swedish, following th
 
 **Damaged.** Tell the driver at handover, take photos, use Posti's damaged item form and tell the sender.
 
-**Customs.** A parcel from outside the EU (or from EU territories outside its tax area, such as the Åland Islands or the Canary Islands) may need clearing before delivery, on Finnish Customs' site or in OmaPosti. It waits 20 days in Posti's warehouse, then goes back. When taxes are due at clearance, Posti adds a €3.10 handling fee (€3.30 at an outlet), paid on Posti's own website. Since 1 July 2026, purchases from outside the EU worth up to €150 carry a €3 customs duty per goods item, and since 1 November 2026 Finnish Customs also charges €2 per goods item on online purchases. The €3 duty applies until 1 July 2028. For a purchase under €150 whose VAT the shop charged at checkout (IOSS), the sender clears customs and you pay nothing on arrival; if the payment details for the duty and fee are missing, Posti returns the parcel to the sender. Current fees are on [Posti's customs page](https://www.posti.fi/en/receiving/customs-clearance).
+**Customs.** A parcel from outside the EU (or from EU territories outside its tax area, such as the Åland Islands or the Canary Islands) may need clearing before delivery, on Finnish Customs' site or in OmaPosti. It waits 20 days in Posti's warehouse, then goes back. When taxes are due at clearance, Posti adds a €3.10 handling fee (€3.30 at an outlet), paid on Posti's own website. Since 1 July 2026, purchases from outside the EU worth up to €150 carry a €3 customs duty per goods item, and since 1 November 2026 Finnish Customs also charges €2 per goods item on online purchases. The €3 duty applies until 1 July 2028. For a purchase under €150 whose VAT the shop charged at checkout (IOSS), the sender clears customs and you pay nothing on arrival. If the shop left out customs details, you clear the parcel yourself and pay the VAT again; if the payment details for the duty and fee are missing, Posti returns the parcel to the sender. Current fees are on [Posti's customs page](https://www.posti.fi/en/receiving/customs-clearance).
 
 > Posti never sends a link to pay customs or a handling fee. A fake message can even contain a genuine tracking code: delete it without opening the link.
 

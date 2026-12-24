@@ -3,7 +3,7 @@ title: Tracciamento Pošta Slovenije: stati, ritiro e contatti
 description: Traccia un pacco Pošta Slovenije: numero a 13 caratteri, stati in inglese, locker PS Paketomat, giacenza, reclami e contatti.
 slug: tracciamento-posta-slovenije
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Pošta Slovenije (Post of Slovenia in inglese) è la posta nazionale della Slovenia. Puoi seguire un pacco sulla sua [pagina di tracciamento MojaPošta](https://moja.posta.si/tracking), dotata di selettore per l’inglese, nell’app MojaPošta oppure incollando il numero nel riquadro qui sopra. Il codice arriva di solito nel messaggio del mittente, come l’e-mail di spedizione del negozio.
@@ -61,7 +61,7 @@ Scaduto il termine, il pacco torna al mittente.
 
 Pošta Slovenije consegna la maggior parte degli invii nazionali il giorno successivo alla spedizione (D+1), al più tardi entro tre giorni (D+3). All’estero il tracciamento dipende dai dati inviati dalla posta dell’altro paese. Se nulla si muove da giorni, vedi [tracciamento che non si aggiorna](guide:tracking-not-updating).
 
-**Dogana.** Le merci provenienti da fuori UE passano in dogana. Quando Pošta Slovenije chiede dati, inviali subito, preferibilmente online. La tariffa di sdoganamento per invii fino a 150 € è 6,50 € se pagata online o 9,00 € alla consegna; l’amministrazione finanziaria (FURS) aggiunge un dazio temporaneo di 3 € per tipo di articolo più IVA. Vedi [pacchi fermi in dogana](guide:customs).
+**Dogana.** Le merci provenienti da fuori UE passano in dogana. Quando Pošta Slovenije chiede dati, inviali subito, preferibilmente online. La tariffa di sdoganamento per invii fino a 150 € è 6,50 € se pagata online o 9,00 € alla consegna; l’amministrazione finanziaria (FURS) aggiunge un dazio temporaneo di 3 € per tipo di articolo, dal 1° novembre 2026 [una tassa UE di gestione di 2 € per tipo di articolo](https://www.gov.si/novice/2026-10-15-za-spletne-posiljke-iz-drzav-zunaj-evropske-unije-dodatna-pristojbina-dveh-evrov/) e l’IVA. Vedi [pacchi fermi in dogana](guide:customs).
 
 **Reclami.** Ricontrolla lo stato, poi presenta reclamo online dopo l’accesso a posta.si oppure in ufficio postale (modulo P-105 nazionale, CN-08 internazionale) entro 3 mesi dalla spedizione (6 mesi per l’estero). Segnala danni o contenuto mancante subito, o entro 30 giorni dalla consegna, conservando l’imballaggio. Il destinatario può reclamare al posto del mittente. Pošta Slovenije risponde per iscritto entro 15 giorni (2 mesi per l’estero); in mancanza di risposta puoi fare ricorso all’autorità AKOS nei 15 giorni successivi.
 
@@ -98,7 +98,7 @@ Sì, con il suo numero postale: il tracciamento mostra gli invii dall’estero a
 
 ### Per quanto tempo Pošta Slovenije tiene in giacenza un pacco?
 
-8 giorni in ufficio postale per la maggior parte dei pacchi di negozi online, 15 giorni per gli invii del servizio postale universale. In un PS Paketomat 60 ore, poi 5 giorni in ufficio postale.
+8 giorni in ufficio postale per i pacchi MojPaket, che i negozi spediscono a contratto, 15 giorni per gli invii del servizio postale universale. In un PS Paketomat 60 ore, poi 5 giorni in ufficio postale.
 
 ### Perché il mio pacco risulta «picked up» se non ce l’ho?
 

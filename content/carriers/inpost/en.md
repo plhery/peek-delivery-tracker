@@ -3,7 +3,7 @@ title: InPost tracking: numbers, statuses and locker pickup
 description: Track an InPost parcel in the UK, Poland, Italy or Portugal: JD/JJD/8YDR and 24-digit numbers, Yodel by InPost, 3–5 day locker limits and support phone numbers.
 slug: inpost-tracking
 published: 2026-10-11
-updated: 2026-12-14
+updated: 2026-12-24
 ---
 
 Track an InPost (or Yodel by InPost) parcel in the UK, Poland, Italy or Portugal by pasting your tracking number (`JD`/`JJD` + 16 digits, `8YDR` + 9 digits, 24 digits or 8 digits) in the box above or on your local InPost site such as [inpost.co.uk/tracking](https://inpost.co.uk/tracking). Get the tracking number from the shop or seller — your locker collection code (9 digits in the UK, 6-digit PIN in Portugal) only opens the locker once the parcel arrives (you have 3 days to collect in the UK and about 3 in Italy).
@@ -72,12 +72,12 @@ Then it goes back to the sender; InPost Italy charges you nothing for that, and 
 
 ## InPost customer service and phone number
 
-As read on InPost's regional sites on 14 December 2026:
+As read on InPost's regional sites on 24 December 2026:
 
 - **UK:** 0330 335 0950 from the UK at your network's local rate (+44 330 335 0950 from abroad), Monday to Friday 7am to 10pm, weekends 8am to 8pm, or "Leave a message" on [InPost's help page](https://inpost.co.uk/yodel-help).
 - **Poland:** a contact form or chat on [inpost.pl/kontakt](https://inpost.pl/kontakt), an AI chat assistant in the InPost Mobile app, +48 722 444 000 or +48 746 600 000, or a letter to InPost sp. z o.o., ul. Pana Tadeusza 4, 30-727 Kraków.
 - **Italy:** +39 0238582894, Monday to Saturday 8:00–20:00, or the support options on [inpost.it/contatti-e-assistenza](https://inpost.it/contatti-e-assistenza).
-- **Portugal:** 211 245 624 in Portugal (+351 211 245 624 from abroad), weekdays 9:00–18:00, or the contact form on [inpost.pt/fala-connosco](https://www.inpost.pt/fala-connosco).
+- **Spain and Portugal:** in Spain 900 900 137 (free, from Spain only) or +34 938 16 62 34 (from any country), Monday to Friday 8:30–20:30 and Saturday 9:00–13:00 ([inpost.es](https://www.inpost.es/contacta-con-nosotros)); in Portugal 211 245 624 (+351 211 245 624 from abroad), weekdays 9:00–18:00, or the contact form on [inpost.pt/fala-connosco](https://www.inpost.pt/fala-connosco).
 
 ## Tracking an InPost parcel with Peek
 

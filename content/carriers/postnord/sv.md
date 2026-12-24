@@ -3,7 +3,7 @@ title: Spåra paket med PostNord: statusar, ombud och tull
 description: Spåra PostNord-paket till ombud eller paketbox: försändelse-ID, vad statusarna betyder, sista hämtdag, tull och moms, kundservice och vem som ansvarar.
 slug: postnord-spara-paket
 published: 2026-10-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 PostNord sköter post och paket till, från och inom Norden – inklusive paket som hämtas hos postombud eller i paketbox. I Sverige har Post- och telestyrelsen (PTS) utsett PostNord att sköta den samhällsomfattande posttjänsten. Du spårar paketet med ditt försändelse-ID på [PostNords spårningssida](https://tracking.postnord.com/se/), i PostNord-appen eller i fältet ovanför; numret kommer från avsändaren, oftast webbutiken.
@@ -82,7 +82,7 @@ I PostNords spårning heter numret försändelse-ID. Det här är formerna du of
 
 **Moms betalar du alltid.** För de flesta varor är den 25 procent. Ibland har du redan betalat den i webbutikens kassa.
 
-**Tullavgift på 3 euro.** Sedan 1 juli 2026 tas en tullavgift på 3 euro ut på varor värda upp till 150 euro, när du handlar på nätet och varan skickas från ett land utanför EU.
+**Tullavgift på 3 euro.** Sedan 1 juli 2026 tas en tullavgift på 3 euro ut på varor värda upp till 150 euro, när du handlar på nätet och varan skickas från ett land utanför EU. Sedan 1 november 2026 tillkommer [en hanteringsavgift på 2 euro](https://www.tullverket.se/privat/panatet/handlapanatet.4.7df61c5915510cfe9e7104fe.html), oavsett vad varan är värd.
 
 **Transportföretagets avgift.** Den som fraktar paketet, till exempel PostNord, kan lägga på en avgift för att hantera paketet och göra din tulldeklaration. Vill du veta hur avgiften är beräknad frågar du transportföretaget.
 

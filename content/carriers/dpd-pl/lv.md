@@ -3,7 +3,7 @@ title: DPD Poland sūtījuma sekošana: statusi, Pickup un kontakti
 description: Sekojiet DPD Poland (DPD Polska) sūtījumam: 14 zīmju numuri, statusu nozīme, Pickup punkti un pakomāti, 2 darba dienu glabāšana un tālruņa numuri.
 slug: dpd-pl-sutijuma-sekosana
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 DPD Poland (DPD Polska) ir Varšavā bāzēts Polijas pārvadātājs Geopost tīklā, kas pieder Francijas uzņēmumam [La Poste](carrier:la-poste). Sekojiet sūtījumam angļu valodā DPD [Track & Trace lapā](https://tracktrace.dpd.com.pl/EN/findParcel), izmantojot savu 14 zīmju sūtījuma numuru (13 cipari un burts, vai 14 cipari) no veikala nosūtīšanas e-pasta, vai ielīmējiet to lodziņā augstāk. Zemāk atradīsiet angļu statusu nozīmi, Predict paziņojumus, noteikumus DPD Pickup punktiem un pakomātiem (DPD saskaita vairāk nekā 35 000; sūtījumi gaida divas pilnas darba dienas), pretenziju iesniegšanu un Kontaktu centra tālruņa numurus.
@@ -67,8 +67,8 @@ DPD pieņem lēmumu 30 kalendāro dienu laikā pēc pilnīgas pretenzijas saņem
 
 Kā norādīts DPD Poland poļu valodas lapās:
 
-- **Kontaktu centrs:** 801 400 373 vai 22 577 55 55 (+48 22 577 55 55 no ārzemēm) pēc jūsu operatora tarifa. Pirmdiena–piektdiena 9:00–17:00, sestdiena 8:00–14:00.
-- **DPD Pickup pakomāti:** +48 22 571 52 52, pirmdiena–piektdiena 8:00–20:00, sestdiena 8:00–14:00.
+- **Kontaktu centrs:** 801 400 373 vai 22 577 55 55 (+48 22 577 55 55 no ārzemēm) pēc jūsu operatora tarifa. Pirmdiena–piektdiena 9:00–17:00, sestdiena 8:00–14:00 (pēc Polijas laika).
+- **DPD Pickup pakomāti:** +48 22 571 52 52, pirmdiena–piektdiena 8:00–20:00, sestdiena 8:00–14:00 (pēc Polijas laika).
 - **E-pasts un čats:** DPD Poland kontaktu lapās nav norādīti.
 
 DPD angļu kontaktu lapā tālruņa numuri nav norādīti, un neviena lapa neapgalvo, ka Kontaktu centrs apkalpo angļu valodā.
@@ -97,7 +97,7 @@ Jā. Lietotne DPD Mobile rāda sūtījumus, kas piesaistīti jūsu tālruņa num
 
 ### Kāds ir DPD Poland klientu apkalpošanas tālruņa numurs?
 
-Zvaniet Kontaktu centram pa tālruni 801 400 373 vai +48 22 577 55 55 (P.–Pk. 9:00–17:00, S. 8:00–14:00), vai DPD Pickup pakomātu palīdzības līnijai pa tālruni +48 22 571 52 52 (P.–Pk. 8:00–20:00, S. 8:00–14:00). DPD poļu kontaktu lapās nav teikts, vai ir pieejama apkalpošana angļu valodā.
+Zvaniet Kontaktu centram pa tālruni 801 400 373 vai +48 22 577 55 55 (P.–Pk. 9:00–17:00, S. 8:00–14:00 pēc Polijas laika), vai DPD Pickup pakomātu palīdzības līnijai pa tālruni +48 22 571 52 52 (P.–Pk. 8:00–20:00, S. 8:00–14:00 pēc Polijas laika). DPD poļu kontaktu lapās nav teikts, vai ir pieejama apkalpošana angļu valodā.
 
 ### Kad DPD Poland sūtījums tiek uzskatīts par pazudušu un kā ziņot par bojājumiem?
 

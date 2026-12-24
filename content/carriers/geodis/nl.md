@@ -3,7 +3,7 @@ title: GEODIS tracking: 1G-nummer, statussen en bezorgopties
 description: Volg een GEODIS-pakket of -pallet in Frankrijk: waar het 1G-trackingnummer staat, wat de statussen betekenen, hoe je de bezorging wijzigt en contact.
 slug: geodis-tracking
 published: 2026-11-28
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 GEODIS is een Franse transportgroep in eigendom van SNCF, en het pakket- en palletnetwerk bezorgt online bestellingen in heel Frankrijk. Volg een bezorging in de ontvangersomgeving van GEODIS ("Espace destinataire") met het 12-tekens lange nummer dat begint met `1G`, of plak dat nummer in het vak hierboven. De winkel of afzender geeft je het nummer, meestal in de orderbevestiging of verzendmail.
@@ -66,7 +66,7 @@ Na een mislukte bezorging bewaart GEODIS het pakket 8 kalenderdagen bij zijn lok
 
 **Beschadigde of ontbrekende artikelen.** Controleer de goederen in het bijzijn van de chauffeur en schrijf nauwkeurige voorbehouden op de afleverbon, op papier of elektronisch. De ontvangersomgeving van GEODIS meldt dat de vervoerswet je toestaat om schade of ontbrekende goederen binnen drie dagen na bezorging schriftelijk te melden. Zonder geldige voorbehouden kan er volgens de voorwaarden van GEODIS geen vordering tegen het bedrijf worden ingesteld. Vergoeding loopt via het contract van de afzender, dus begin bij de winkel.
 
-**Ontevreden over de bezorging.** De voorwaarden van GEODIS verwijzen consumenten eerst naar de verkoper en daarna naar de klantenservice van de vervoerder die met de bezorging belast is of naar dpm@geodis.com. Krijg je binnen 2 maanden geen antwoord, of een antwoord waarmee je het niet eens bent, dan kun je naar de consumentenbemiddelaar AME.
+**Ontevreden over de bezorging.** De voorwaarden van GEODIS verwijzen consumenten eerst naar de verkoper en daarna naar de klantenservice van de vervoerder die met de bezorging belast is of naar dpm@geodis.com. Krijg je binnen 2 maanden geen antwoord, of een antwoord waarmee je het niet eens bent, dan kun je naar de consumentenbemiddelaar AME, die nu [Avenir Conso](https://www.avenir-conso.com/) heet.
 
 ## Contact en klantenservice van GEODIS
 

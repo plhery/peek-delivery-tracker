@@ -3,7 +3,7 @@ title: DPD Niederlande Sendungsverfolgung: Status & Kontakt
 description: DPD Paket in den Niederlanden verfolgen: 14-stellige Paketnummer, Status-Erklärung, Liefertage, Parcel Points, fehlende Pakete und Telefonnummer.
 slug: dpd-niederlande-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-24
 ---
 
 DPD Niederlande ist DPD (Nederland) B.V., die DPD-Gesellschaft, die Pakete in den Niederlanden zustellt. Du verfolgst ein Paket mit der 14-stelligen Paketnummer aus der E-Mail von DPD: über Track & Trace auf `dpd.nl`, in der myDPD-App oder im Feld oben.
@@ -37,7 +37,7 @@ Peek liest die Schritte von DPD auf Englisch aus. In typischer Reihenfolge:
 | `Return to sender` | Das Paket geht zurück an den Absender. |
 | `Other tracking update` | Eine Meldung von DPD ohne eigenen Schritt. Das Paket bleibt auf dem vorherigen Schritt. |
 
-Ohne Postleitzahl liefert DPD Peek jeden Schritt nur einmal, mit dem neuesten Datum und ohne Ort: Zwischenscans und frühere Durchläufe fehlen. Uhrzeiten gelten in niederländischer Zeit, sofern DPD keine andere Zeitzone nennt.
+Ohne Postleitzahl liefert DPD Peek jeden Schritt nur einmal, mit dem neuesten Datum und ohne Ort: Zwischenscans und frühere Durchläufe fehlen. Mit der Postleitzahl der Lieferadresse gibt DPD den vollständigen, bestätigten Scanverlauf mit Orten frei. Uhrzeiten gelten in niederländischer Zeit, sofern DPD keine andere Zeitzone nennt.
 
 ## DPD Zustellung in den Niederlanden: Tage, Zeitfenster und Parcel Points
 
@@ -101,7 +101,7 @@ Füge die 14-stellige Nummer in [Peek](/) ein — Peek verfolgt über 5500 Paket
 
 Füge nur die 14 Ziffern ein: Mit einem weiteren Zeichen dahinter lässt Peeks Prüfung DPD Niederlande außen vor. Ein myDPD-Link von `www.dpdgroup.com/nl/` mit `parcelNumber=` funktioniert ebenfalls und benennt DPD Niederlande sofort.
 
-Peek zeigt den DPD-Status, die Schritte gemäß Tabelle oben, den voraussichtlichen Liefertag (ohne Zeitfenster aus der Gast-API) und die Zustellzeit in deiner Geräte-Zeitzone („Uhrzeiten in deiner Zeitzone:“). Da DPD für ausführlichere Details die Postleitzahl verlangt und Peek keine sendet, liefert DPD nur seine Kurzübersicht; Peek fragt daher zusätzlich Tracking-Dienste an und zeigt deren ausführlicheren Verlauf, sobald einer ihn hat.
+Peek zeigt den DPD-Status, die Schritte gemäß Tabelle oben, den voraussichtlichen Liefertag und die Zustellzeit in deiner Geräte-Zeitzone („Uhrzeiten in deiner Zeitzone:“). Im optionalen Feld „Postleitzahl der Lieferadresse“ kannst du deine Postleitzahl eingeben: Dann zeigt Peek den vollständigen Scanverlauf von DPD mit Orten sowie Zeitfenster, Absender, Gewicht und Abholort, wenn DPD sie nennt. Lehnt DPD die Postleitzahl ab, bleibt es bei der Kurzübersicht. Ohne Postleitzahl liefert DPD nur diese Kurzübersicht; Peek fragt daher zusätzlich Tracking-Dienste an und zeigt deren ausführlicheren Verlauf, sobald einer ihn hat.
 
 Manchmal übergibt DPD Niederlande ein Paket an eine DPD-Gesellschaft im Ausland: [DPD Deutschland](carrier:dpd-de), DPD Frankreich, [DPD UK](carrier:dpd-uk), DPD Irland, [DPD Polen](carrier:dpd-pl), [DPD Portugal](carrier:dpd-pt), DPD Österreich, [DPD Schweiz](carrier:dpd-ch), [SEUR](carrier:seur) in Spanien oder [BRT](carrier:brt) in Italien. Sobald DPD das Paket in einem Zustelldepot eines dieser Länder oder weiter meldet, fragt Peek dort mit derselben Nummer nach und übernimmt den Verlauf, sobald ein mindestens ebenso aktueller Scan vorliegt; bis dahin nennt die Paketkarte den Zusteller bereits vorab.
 

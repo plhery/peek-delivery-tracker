@@ -3,7 +3,7 @@ title: Seguimento GOFO Canada: números GFCA, estados e atrasos
 description: Segue uma encomenda GOFO no Canadá: formato do número GFCA, significado dos estados no Peek e o que fazer em caso de atraso, ausência ou extravio.
 slug: seguimento-gofo-ca
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-24
 ---
 
 A GOFO Canada é a rede canadiana da GOFO, uma transportadora presente em vários países que usa o mesmo sistema de seguimento da GOFO nos Estados Unidos. A GOFO indica que a rede canadiana está ativa em Toronto e Vancouver, com mais cobertura a caminho. Os números começam por `GFCA`: pesquisa o teu na página canadiana em gofo.com ou cola-o na caixa acima. Ainda sem número? Vê [como encontrar um número de seguimento](guide:find-tracking-number).
@@ -53,8 +53,8 @@ Compraste na Temu ou na Shein? Vê [encomendas Temu](guide:temu-orders) e [encom
 
 Para pedidos atrasados, em falta ou danificados, começa sempre pela loja com o número da encomenda e o número `GFCA`. Para problemas de entrega ou dúvidas de seguimento, a GOFO indica estes canais na [página canadiana de apoio ao cliente](https://www.gofo.com/ca/customer-service):
 
-- **E-mail:** cs@mail.gofo.com
-- **Telefone (linha de destinatários):** +1 (949) 688-6032, segunda a sexta das 9h00 às 21h00, sábado e domingo das 11h00 às 19h00 (hora do Leste).
+- **E-mail:** tracking@mail.gofo.com para o rastreio e complaints@mail.gofo.com para reclamações; nas perguntas frequentes, a GOFO indica também cs@mail.gofo.com
+- **Telefone (linha de destinatários):** +1 (949) 688-6032, segunda a sexta das 9h00 às 21h00, sábado e domingo das 11h00 às 19h00 (a GOFO não indica o fuso horário).
 - **WhatsApp:** +1 (787) 469-5811, segunda a sexta das 9h00 às 21h00, sábado e domingo das 11h00 às 20h00 (hora do Leste).
 - **Online:** formulário de pedido (pede o número de carta de porte) e chat na mesma página.
 

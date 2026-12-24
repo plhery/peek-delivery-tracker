@@ -3,7 +3,7 @@ title: Śledzenie Pošta Slovenije: statusy, odbiór i kontakt
 description: Śledź przesyłkę Pošta Slovenije: 13-znakowy numer, angielskie statusy, automaty PS Paketomat, terminy odbioru, reklamacje i kontakt.
 slug: sledzenie-posta-slovenije
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Pošta Slovenije (po angielsku Post of Slovenia) to narodowa poczta Słowenii. Przesyłkę sprawdzisz na [stronie śledzenia MojaPošta](https://moja.posta.si/tracking) z przełącznikiem języka angielskiego, w aplikacji MojaPošta albo wklejając numer w pole powyżej. Numer znajdziesz zwykle w wiadomości od nadawcy, np. w e-mailu z potwierdzeniem wysyłki ze sklepu.
@@ -61,7 +61,7 @@ Po tym czasie paczka wraca do nadawcy.
 
 Pošta Slovenije doręcza większość przesyłek krajowych następnego dnia po nadaniu (D+1), a najpóźniej w ciągu trzech dni (D+3). Za granicą śledzenie zależy od danych przekazywanych przez tamtejszą pocztę. Jeśli przez kilka dni nic się nie zmienia, zobacz [śledzenie nie aktualizuje się](guide:tracking-not-updating).
 
-**Cło.** Towary spoza UE przechodzą odprawę celną. Gdy Pošta Slovenije poprosi o dane, prześlij je szybko, najlepiej online. Jej opłata za odprawę przesyłek do 150 € wynosi 6,50 € przy płatności online lub 9,00 € przy doręczeniu; administracja skarbowa (FURS) dolicza tymczasowe cło 3 € za każdy rodzaj towaru oraz VAT. Zobacz [przesyłki zatrzymane na cle](guide:customs).
+**Cło.** Towary spoza UE przechodzą odprawę celną. Gdy Pošta Slovenije poprosi o dane, prześlij je szybko, najlepiej online. Jej opłata za odprawę przesyłek do 150 € wynosi 6,50 € przy płatności online lub 9,00 € przy doręczeniu; administracja skarbowa (FURS) dolicza tymczasowe cło 3 € za każdy rodzaj towaru, od 1 listopada 2026 r. także [unijną opłatę manipulacyjną 2 € za każdy rodzaj towaru](https://www.gov.si/novice/2026-10-15-za-spletne-posiljke-iz-drzav-zunaj-evropske-unije-dodatna-pristojbina-dveh-evrov/), oraz VAT. Zobacz [przesyłki zatrzymane na cle](guide:customs).
 
 **Reklamacje.** Sprawdź jeszcze raz status, a potem złóż reklamację online po zalogowaniu na posta.si albo na poczcie (formularz P-105 krajowy, CN-08 zagraniczny) w ciągu 3 miesięcy od nadania (6 miesięcy w obrocie zagranicznym). Uszkodzenie lub braki w zawartości zgłoś od razu albo w ciągu 30 dni od doręczenia wraz z opakowaniem. Odbiorca może złożyć reklamację zamiast nadawcy. Pošta Slovenije odpowiada pisemnie w ciągu 15 dni (2 miesięcy za granicą); w razie braku odpowiedzi możesz odwołać się do regulatora AKOS w ciągu kolejnych 15 dni.
 
@@ -98,7 +98,7 @@ Tak, po jej numerze pocztowym: śledzenie pokazuje przesyłki z zagranicy od chw
 
 ### Jak długo Pošta Slovenije przechowuje paczkę?
 
-8 dni na poczcie dla większości paczek ze sklepów internetowych, 15 dni dla przesyłek w ramach usługi powszechnej. W automacie PS Paketomat 60 godzin, a potem 5 dni na poczcie.
+8 dni na poczcie dla paczek MojPaket, które sklepy nadają na podstawie umowy, 15 dni dla przesyłek w ramach usługi powszechnej. W automacie PS Paketomat 60 godzin, a potem 5 dni na poczcie.
 
 ### Dlaczego status pokazuje „picked up”, skoro nie mam paczki?
 

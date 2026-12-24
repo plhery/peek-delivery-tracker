@@ -3,7 +3,7 @@ title: Rastreamento SF Express: códigos SF, status e contato
 description: Rastreie encomendas SF Express (顺丰) da China: formato de 12 dígitos ou SF com 15 caracteres, significado de Accepted, alfândega e telefones.
 slug: rastreamento-sf-express
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A SF Express (*顺丰*, *SF*) é uma empresa chinesa de logística fundada em 1993 e sediada em Shenzhen. Sua divisão internacional, a SF International, transporta encomendas ao exterior para empresas, lojistas online e clientes particulares. Cada site regional possui um rastreador próprio: [sf-express.com](https://www.sf-express.com/chn/en) para a China continental, [hk.sf-express.com](https://hk.sf-express.com/hk/en/waybill/list) para Hong Kong e [htm.sf-express.com](https://htm.sf-express.com/tw/en/dynamic_function/waybill/) para Taiwan — ou cole o número diretamente na caixa acima.
@@ -83,7 +83,7 @@ A SF International divulga os seguintes canais regionais (em horário local):
 - **Austrália:** `1300 148 168` (segunda a sexta, `09:00–17:00`).
 - **Reino Unido:** sem linha telefônica; e-mail `uk_csd@sf-express.com`.
 - **Europa:** WhatsApp `+31 6 43249528` (segunda a sexta, `9:00–17:00`, fechado em fins de semana e feriados).
-- **China continental:** `95338` ou `+86 755 95338` do exterior (todos os dias, `08:00–21:00`).
+- **China continental:** `95338` ou `+86 755 95338` do exterior (todos os dias, `08:00–21:00`; para E-Parcel e E-Commerce Express, `09:00–20:00`).
 - **Hong Kong:** `273 00 273` ou `+852 2730 0273` (segunda a sexta `08:00–20:30`, fins de semana e feriados `08:00–20:00`).
 - **Taiwan:** `412 8830` (`02` antes no celular; segunda a sexta `08:00–20:00`, sábado `08:00–17:30`).
 

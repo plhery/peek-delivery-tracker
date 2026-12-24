@@ -3,7 +3,7 @@ title: InPost praćenje: brojevi, statusi i preuzimanje u paketomatu
 description: Prati InPost paket u Ujedinjenom Kraljevstvu, Poljskoj, Italiji ili Portugalu: JD/JJD/8YDR i 24 cifre, Yodel by InPost, 3–5 dana u paketomatu i podrška.
 slug: inpost-pracenje-posiljke
 published: 2026-10-11
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Prati paket InPost (ili Yodel by InPost) u Ujedinjenom Kraljevstvu, Poljskoj, Italiji ili Portugalu tako što ćeš nalepiti svoj broj za praćenje (`JD`/`JJD` + 16 cifara, `8YDR` + 9 cifara, 24 cifre ili 8 cifara) u polje iznad ili na lokalnom InPost sajtu kao što je [inpost.co.uk/tracking](https://inpost.co.uk/tracking). Broj za praćenje dobijaš od prodavnice ili prodavca — tvoj kod za otvaranje paketomata (9 cifara u Ujedinjenom Kraljevstvu, 6-cifreni PIN u Portugalu) otvara paketomat tek kada paket stigne (imaš 3 dana za preuzimanje u Ujedinjenom Kraljevstvu i oko 3 u Italiji).
@@ -72,12 +72,12 @@ Zatim se vraća pošiljaocu; InPost Italija ti za to ništa ne naplaćuje, a u U
 
 ## Korisnička služba i broj telefona InPosta
 
-Prema podacima od 9. novembra 2026.:
+Prema podacima od 24. decembra 2026.:
 
 - **Ujedinjeno Kraljevstvo:** 0330 335 0950 po lokalnoj tarifi tvoje mreže, ponedeljak–petak 7:00–22:00, vikendom 8:00–20:00, ili „Leave a message” na [stranici pomoći InPosta](https://inpost.co.uk/yodel-help).
 - **Poljska:** kontakt formular, AI čet asistent u aplikaciji InPost Mobile, +48 722 444 000 ili +48 746 600 000, ili pismo na adresu InPost sp. z o.o., ul. Pana Tadeusza 4, 30-727 Kraków.
 - **Italija:** +39 0238582894, ponedeljak–subota 8:00–20:00, ili [inpost.it/contatti-e-assistenza](https://inpost.it/contatti-e-assistenza).
-- **Portugal:** 211 245 624, radnim danima 9:00–18:00.
+- **Španija i Portugal:** u Španiji 900 900 137 (besplatno, samo iz Španije) ili +34 938 16 62 34 iz svih zemalja, ponedeljak–petak 8:30–20:30 i subota 9:00–13:00; u Portugalu 211 245 624, radnim danima 9:00–18:00.
 
 ## Praćenje InPost paketa uz Peek
 

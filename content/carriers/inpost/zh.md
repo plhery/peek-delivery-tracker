@@ -3,7 +3,7 @@ title: InPost 物流查询：单号格式、状态说明与自提柜取件
 description: 查询英国、波兰、意大利和葡萄牙的 InPost 包裹：单号格式与查找、物流状态中文说明、自提柜取件码与保管期限，以及各国客服联系方式。
 slug: inpost-tracking
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 InPost 是一家起源于波兰的自提柜网络，目前在英国、波兰、意大利、葡萄牙及其他国家提供自提柜、合作门店及上门派送服务。你可以在对应国家或地区的 InPost 网站查询包裹（例如英国站 [inpost.co.uk/tracking](https://inpost.co.uk/tracking)），或直接把单号粘贴到上方输入框中。单号由商家或寄件人提供；自提柜取件码则是另外一组码。
@@ -76,8 +76,8 @@ InPost 英国 2024 年 7 月的官方博客按顺序列出了其网站显示的�
 
 - **英国：** 拨打 0330 335 0950（按运营商本地通话费计费），周一至周五 7:00 至 22:00、周末 8:00 至 20:00，或在 [InPost 帮助页面](https://inpost.co.uk/yodel-help)使用“Leave a message”留言。
 - **波兰：** 在线联系表单、InPost Mobile 应用内的 AI 聊天助手、电话 +48 722 444 000 或 +48 746 600 000，或致信 InPost sp. z o.o., ul. Pana Tadeusza 4, 30-727 Kraków。
-- **意大利：** 拨打 +39 0238582894，周一至周六 8:00–20:00，或发邮件至 [inpost.it/contatti-e-assistenza](https://inpost.it/contatti-e-assistenza)。
-- **葡萄牙：** 拨打 211 245 624，工作日 9:00–18:00。
+- **意大利：** 拨打 +39 0238582894，周一至周六 8:00–20:00，或访问 [inpost.it/contatti-e-assistenza](https://inpost.it/contatti-e-assistenza)。
+- **西班牙和葡萄牙：** 西班牙拨打 900 900 137（免费，仅限西班牙境内）或 +34 938 16 62 34（各国均可拨打），周一至周五 8:30–20:30、周六 9:00–13:00；葡萄牙拨打 211 245 624，工作日 9:00–18:00。
 
 ## 使用 Peek 查询 InPost 包裹
 

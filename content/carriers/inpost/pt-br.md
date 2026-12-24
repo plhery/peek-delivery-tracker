@@ -3,7 +3,7 @@ title: Rastreamento InPost: códigos, status e retirada em armário
 description: Rastreie uma encomenda da InPost no Reino Unido, Polônia, Itália ou Portugal: formato do código, significado dos status, prazo nos armários e telefones.
 slug: rastreamento-inpost
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A InPost é uma rede de armários de encomendas que começou na Polônia e entrega em armários, lojas parceiras e endereços residenciais no Reino Unido, Polônia, Itália, Portugal e outros países. Rastreie uma encomenda no site da InPost do seu país, como [inpost.co.uk/tracking](https://inpost.co.uk/tracking), ou cole o código na caixa acima. O número vem da loja ou do vendedor; o código de retirada do armário é outro.
@@ -77,7 +77,7 @@ Estes são os canais oficiais de contato da InPost:
 - **Reino Unido:** 0330 335 0950 com tarifa local da sua operadora, de segunda a sexta das 7h às 22h e fins de semana das 8h às 20h, ou "Leave a message" na [página de ajuda da InPost](https://inpost.co.uk/yodel-help).
 - **Polônia:** formulário de contato, assistente de chat com IA no app InPost Mobile, +48 722 444 000 ou +48 746 600 000, ou carta para InPost sp. z o.o., ul. Pana Tadeusza 4, 30-727 Kraków.
 - **Itália:** +39 0238582894, de segunda a sábado das 8h às 20h, ou [inpost.it/contatti-e-assistenza](https://inpost.it/contatti-e-assistenza).
-- **Portugal:** 211 245 624, em dias úteis das 9h às 18h.
+- **Espanha e Portugal:** na Espanha, 900 900 137 (gratuito, só a partir da Espanha) ou +34 938 16 62 34 de qualquer país, de segunda a sexta das 8h30 às 20h30 e sábado das 9h às 13h; em Portugal, 211 245 624, em dias úteis das 9h às 18h.
 
 ## Como rastrear uma encomenda da InPost com o Peek
 

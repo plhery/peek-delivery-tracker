@@ -3,7 +3,7 @@ title: Suivi Aramex Nouvelle-Zélande : numéros, statuts, contacts
 description: Suis un colis Aramex New Zealand (ex-Fastway) : format du numéro, statuts anglais traduits, livraison manquée, zones rurales, dépôts et Peek.
 slug: suivi-aramex-nouvelle-zelande
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Aramex New Zealand, anciennement Fastway Couriers, est un réseau de coursiers en franchise qui livre des colis pour des boutiques de Kaitaia à Bluff. Tu peux suivre un colis avec son numéro d’étiquette sur [aramex.co.nz](https://www.aramex.co.nz/tools/track/) ou en le collant dans le champ ci-dessus. Comme c’est la boutique qui crée l’étiquette, le numéro figure dans son e-mail d’expédition ou sur ta page de commande.
@@ -91,7 +91,7 @@ Peek affiche le statut, le dépôt de chaque scan sur une carte et la date de li
 
 Pour un colis rural remis à NZ Post avec une étiquette NZ Post, Peek affiche « Livraison par NZ Post » et peut le suivre sur NZ Post tout en conservant les scans d’Aramex. Les scans nationaux sont lus sur l’heure d’Auckland et affichés dans ton fuseau horaire (l’historique se termine par « Heures dans ton fuseau horaire : » suivi de son nom) ; les scans venant de l’étranger sans fuseau sont lus sur l’heure de leur lieu (ou d’un fuseau du pays).
 
-Tant que tu as le colis ouvert dans Peek — ou le jour de la livraison si les notifications sont activées — Peek interroge directement Aramex New Zealand jusqu’à toutes les 10 minutes, et jusqu’à toutes les 2 minutes dès 6 h heure néo-zélandaise le jour où il passe en livraison (`Onboard for delivery` ou `In transit with our freight partners`), tant que le suivi d’Aramex répond. Sinon, et après deux jours sans nouvelle (12 heures sur « Étiquette créée » ou « Pris en charge »), il vérifie toutes les heures. Pour les notifications, choisis « Chaque scan », « Étapes importantes » ou « Livraison seulement ». Après quatre jours sans nouveau scan sur un colis « Étiquette créée », « Pris en charge » ou « En transit », Peek affiche dans ta liste la date du dernier scan (« Aucune mise à jour depuis … ») et, sur la fiche, « Un colis reste souvent silencieux pendant un long vol, à la douane ou le week-end. », accompagné alors seulement du lien « Demande de l’aide à Aramex New Zealand » vers sa page de contact.
+Tant que tu as le colis ouvert à l’écran — ou le jour de la livraison si les notifications sont activées — Peek interroge Aramex New Zealand jusqu’à toutes les 10 minutes, et jusqu’à toutes les 2 minutes dès 6 h, heure néo-zélandaise, quand il est en livraison, tant que le suivi d’Aramex répond. Sinon, il vérifie toutes les heures, et seulement toutes les 6 heures si le colis en est depuis sept jours à « Étiquette créée », ou si ses notifications sont désactivées et que personne n’a ouvert Peek ni son lien depuis une heure. Pour les notifications, choisis « Chaque scan », « Étapes importantes » ou « Livraison seulement ». Après quatre jours sans nouveau scan sur un colis « Étiquette créée », « Pris en charge » ou « En transit », Peek affiche dans ta liste la date du dernier scan (« Aucune mise à jour depuis … ») et, sur la fiche, « Un colis reste souvent silencieux pendant un long vol, à la douane ou le week-end. », accompagné alors seulement du lien « Demande de l’aide à Aramex New Zealand » vers sa page de contact.
 
 ## Questions sur le suivi Aramex NZ
 

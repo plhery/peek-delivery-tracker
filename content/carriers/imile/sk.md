@@ -56,7 +56,7 @@ Dôvody vodiča pre neúspešný pokus okrem `User not at home`: `wrong address`
 
 Služba International Dropship Delivery spoločnosti iMile uvádza „Self-owned last-mile delivery team“. Jej linky z Číny mieria do Spojených arabských emirátov, Saudskej Arábie, Mexika, Ománu, Kuvajtu, Kataru, Bahrajnu, Libanonu, Austrálie, Jordánska, Južnej Afriky a Malajzie. Z krajín, ktoré táto stránka pokrýva, je na tomto zozname iba Austrália.
 
-**Austrália.** iMile má austrálsky web a spoločnosť iMile Delivery & Logistic Pty Ltd v South Granville v Novom Južnom Walese. Uvádza, že doručuje objednávky pre austrálsky e-shop The Nile vo veľkých austrálskych mestách. Kontakty sú nižšie.
+**Austrália.** iMile má austrálsky web a spoločnosť iMile Delivery & Logistic Pty Ltd v South Granville v Novom Južnom Walese. Kontakty sú nižšie.
 
 **Spojené kráľovstvo.** iMile má britský web a spoločnosť so sídlom v Londýne, iMile Logistics Co., Ltd. Nezverejňuje žiaden britský telefón, e-mail, pravidlá doručenia ani partnerského dopravcu.
 
@@ -120,10 +120,10 @@ Predajca vytvoril objednávku doručenia, ale iMile balík ešte nemá. Preklep 
 
 ### Je iMile dôveryhodný dopravca?
 
-Áno. iMile je doručovacia spoločnosť založená v Dubaji v roku 2017 s vlastnou sledovacou stránkou a pobočkami okrem iného v Austrálii, Spojenom kráľovstve, Nemecku a Taliansku. V Austrálii uvádza, že doručuje pre internetový obchod The Nile.
+Áno. iMile je doručovacia spoločnosť založená v Dubaji v roku 2017 s vlastnou sledovacou stránkou a pobočkami okrem iného v Austrálii, Spojenom kráľovstve, Nemecku a Taliansku.
 
 :::sources
-- [iMile: Home page](https://www.imile.com/en) – založené v Dubaji v roku 2017, cezhraničné doručovanie a colnica, PUDO, The Nile v Austrálii
+- [iMile: Home page](https://www.imile.com/en) – založené v Dubaji v roku 2017, cezhraničné doručovanie a colnica, PUDO
 - [iMile: Track Your Shipment](https://www.imile.com/en/track) – sledovacia stránka, „ORDER STATUS“, prázdny výsledok, náhľad dokladu o doručení
 - [iMile: FAQs](https://www.imile.com/en/CustomerService/FAQ) – sledovanie, linka na preplánovanie, zmena adresy, Online Bot, doklad o doručení, nefunkčný odkaz
 - [iMile: International Dropshipping](https://www.imile.com/en/logistics-solutions/international-dropship-delivery) – vlastný tím pre poslednú míľu, linky z Číny

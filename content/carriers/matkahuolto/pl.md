@@ -3,7 +3,7 @@ title: Śledzenie Matkahuolto: statusy, punkty odbioru i kontakt
 description: Śledź paczkę Matkahuolto w Finlandii: numer przesyłki, angielskie statusy, kody odbioru, czas przechowywania, automaty i kontakt.
 slug: sledzenie-matkahuolto
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Matkahuolto to fiński przewoźnik paczkowy z punktami odbioru i automatami w całej Finlandii, w tym w części sklepów K-Market i kiosków R-kioski. Przesyłkę sprawdzisz na matkahuolto.fi/tracking (po angielsku) lub w aplikacji Paketit za pomocą identyfikatora przesyłki z e-maila ze sklepu albo SMS-a od Matkahuolto, lub wklejając go powyżej.
@@ -52,7 +52,7 @@ Brak numeru? Jeśli masz konto w Matkahuolto lub korzystasz z aplikacji Paketit,
 
 **Czas przechowywania.** 5 dni, po czym paczka wraca do nadawcy; 14 dni, gdy awizo przychodzi papierowo z powodu braku telefonu i e-maila. Możesz dokupić 1 do 16 dodatkowych dni w aplikacji lub po zalogowaniu na stronie, chyba że nadawca to zablokował. Fińska strona GLS podaje dla swoich paczek 10 dni, więc kieruj się ostatnim dniem odbioru ze swojego powiadomienia.
 
-**Zmiana punktu.** Raz bezpłatnie w aplikacji: przed przejęciem paczki przez Matkahuolto według angielskiego FAQ, albo przy pierwszym powiadomieniu według szwedzkiej strony; nie podczas transportu. Po nadejściu powiadomienia możesz wykupić przeniesienie.
+**Zmiana punktu.** Raz bezpłatnie w aplikacji, gdy paczka już się w niej pojawi, a Matkahuolto jeszcze jej nie przejęło; nie podczas transportu. Po zawiadomieniu o nadejściu paczki możesz już tylko wykupić przeniesienie.
 
 **Dostawy pod drzwi.** *Home Parcels* doręczane są w dni robocze 8:00–18:00 (czasu fińskiego); *Business Parcels* i paczki [FedEx](carrier:fedex) w dni robocze 8:00–16:00 (czasu fińskiego), bez wcześniejszej zapowiedzi. Powiadomienie podaje planowany dzień, który możesz przesunąć na jeden z kolejnych pięciu dni roboczych w dniu otrzymania wiadomości. Paczka zostaje zostawiona w bezpiecznym, osłoniętym miejscu przy drzwiach; jeśli to niemożliwe i nie ma z tobą kontaktu, kolejnego dnia roboczego trafia do pobliskiego punktu odbioru.
 
@@ -124,7 +124,7 @@ Zwykle 1–2 dni robocze do automatów i punktów odbioru i maksymalnie trzy dni
 - [Matkahuolto: Usein kysyttyä](https://www.matkahuolto.fi/usein-kysyttya) – cena infolinii, trzy dni robocze, Business Parcels i FedEx 8:00–16:00, formularz
 - [Matkahuolto: Seuraa pakettisi matkaa](https://www.matkahuolto.fi/asiakaspalvelu/paketit/seuraa-paketin-matkaa) – nieco ponad tydzień z zagranicy, link płatniczy zwrotu dla nadawców
 - [Matkahuolto: Track the parcel](https://www.matkahuolto.fi/tracking) – śledzenie po angielsku, fińsku i szwedzku, brzmienie statusów
-- [Matkahuolto: Ta emot paket](https://www.matkahuolto.fi/paket/ta-emot-paket) – po szwedzku: darmowa zmiana punktu przy pierwszym powiadomieniu
+- [Matkahuolto: Ta emot paket](https://www.matkahuolto.fi/paket/ta-emot-paket) – po szwedzku: zmiana punktu w aplikacji
 - [Matkahuolto: Spåra ditt paket](https://www.matkahuolto.fi/kundservice/paket/spara-ditt-paket) – po szwedzku: wszystkie paczki w trzy dni
 - [Matkahuolto: Åland Post blir Matkahuoltos nya transportpartner på Åland](https://www.matkahuolto.fi/news/%C3%85land%20Post%20blir%20Matkahuoltos%20nya%20transportpartner%20p%C3%A5%20%C3%85land) – po szwedzku: Åland Post na Wyspach Alandzkich od 1 października 2026 r.
 - [GLS Finlandia: Lähetysseuranta](https://gls-group.com/FI/fi/laehetysseuranta.html) – punkty Matkahuolto, Finland parcel number, 10 dni

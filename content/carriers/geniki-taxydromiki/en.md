@@ -3,7 +3,7 @@ title: Geniki Taxydromiki tracking: vouchers, statuses, contacts
 description: Track a Geniki Taxydromiki parcel in Greece or Cyprus: 10-digit voucher, English and Greek statuses, BOX NOW lockers, claims and phone +30 210 4851100.
 slug: geniki-taxydromiki-tracking
 published: 2026-10-13
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Geniki Taxydromiki (Γενική Ταχυδρομική, General Post) is a Greek courier founded in 1994 operating across Greece, Cyprus, Bulgaria and Romania. Track your 10-digit voucher (SYDETA) number on taxydromiki.com or paste it in the box above; below are English and Greek status meanings, Geniki's indicative delivery times (1–2 business days on the Greek mainland, the next business day within Cyprus), BOX NOW locker and store pickup, claims and Call Center contacts.
@@ -74,7 +74,7 @@ As read on taxydromiki.com on 15 December 2026:
 - **Email:** info@taxydromiki.gr, or the contact form ("Having an issue with your shipment?").
 - **Complaints:** the Complaint Submission form on taxydromiki.com.
 - **Head office:** 81 Makrigianni Str., Ag. I. Rentis, Attica, 18233; Monday to Friday 09:00 to 20:00, Saturday 09:00 to 14:00, Greek time.
-- **Cyprus:** 72 Digeni Akrita Av., 1061 Nicosia, tel. +357 22002146 or 77770727. No hours given.
+- **Cyprus, Bulgaria and Romania:** 72 Digeni Akrita Av., 1061 Nicosia, tel. +357 22002146 or 77770727; Malkia Drum, 2800 Sandanski, tel. +359 74990807 or 74990868; Ana Ipatescu 44, 077120 Jilava, Ilfov, tel. +40 314337800. No hours given.
 
 > Geniki warns of fake emails, SMS and Viber messages asking for a small shipping, reshipping or storage fee, an address update through a link, or card details. It never asks for card payments through links in SMS, email or Viber, and its real emails come only from addresses ending @taxydromiki.gr.
 

@@ -3,7 +3,7 @@ title: Suivi InPost : numéros, statuts, Lockers et Mondial Relay
 description: Suivi colis InPost (groupe de Mondial Relay) en France, Belgique, Suisse et Europe : numéros 24/8 chiffres, Locker & Point Relais (3–5 jours), douane et contacts.
 slug: inpost-suivi
 published: 2026-11-17
-updated: 2026-11-27
+updated: 2026-12-24
 ---
 
 Le groupe **InPost** (`InPost S.A.`, environ 95 000 Lockers et points de retrait dans 9 pays européens) a racheté [Mondial Relay](carrier:mondial-relay) en 2021 : il conserve le nom Mondial Relay en France, Belgique et Luxembourg, opère comme InPost en Pologne, Italie, Espagne, Portugal et au Royaume-Uni (avec Yodel by InPost), et passe progressivement sous le nom InPost aux Pays-Bas. Collez votre numéro InPost (24 chiffres, `8YDR`, `JD`/`JJD` ou `FV`) ci-dessus pour suivre le trajet, les délais de garde et les règles douanières.
@@ -84,8 +84,8 @@ Pour un achat en ligne professionnel dans l'UE, le vendeur reste responsable jus
 - **France, Belgique et Luxembourg :** via [Mondial Relay](carrier:mondial-relay).
 - **Royaume-Uni :** `0330 335 0950` (tarif local UK), lun–ven 7 h–22 h, sam–dim 8 h–20 h, sur [inpost.co.uk/help](https://inpost.co.uk/help).
 - **Pologne :** formulaire, chat IA dans InPost Mobile, `+48 722 444 000` / `+48 746 600 000`, `InPost sp. z o.o., ul. Pana Tadeusza 4, 30-727 Kraków`.
-- **Italie :** `+39 0238582894` (lun–sam 8 h–20 h CEST, indiqué dans les conditions du compte InPost).
-- **Espagne et Portugal :** `900 900 137` ou `+34 938 16 62 34` (lun–ven 8 h 30–20 h, sam 9 h–13 h) sur [inpost.es/contacta-con-nosotros](https://www.inpost.es/contacta-con-nosotros) ; `211 245 624` (lun–ven 9 h–18 h) sur [inpost.pt/fala-connosco](https://www.inpost.pt/fala-connosco).
+- **Italie :** `+39 0238582894` (lun–sam 8 h–20 h).
+- **Espagne et Portugal :** `900 900 137` ou `+34 938 16 62 34` (lun–ven 8 h 30–20 h 30, sam 9 h–13 h) sur [inpost.es/contacta-con-nosotros](https://www.inpost.es/contacta-con-nosotros) ; `211 245 624` (lun–ven 9 h–18 h) sur [inpost.pt/fala-connosco](https://www.inpost.pt/fala-connosco).
 
 ## Suivre un colis InPost avec Peek
 

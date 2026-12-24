@@ -3,7 +3,7 @@ title: 立陶宛邮政 Lietuvos paštas 查询：单号、状态与快递柜
 description: 查询立陶宛邮政 Lietuvos paštas（LP Express）包裹：LT 单号格式、物流状态解读、快递柜与邮局保管期、清关费及客服电话。
 slug: lietuvos-pastas-litaowan-youzheng-chaxun
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 立陶宛邮政（Lietuvos paštas）是立陶宛国家邮政服务机构，LP Express 则是其面向快递柜、上门派送和自助寄件的品牌。你可以在支持英文切换的 [lpexpress.lt/track](https://lpexpress.lt/track) 页面查件，或直接把运单号粘贴到上方输入框。单号通常出现在立陶宛邮政发送的短信或邮件里，自行寄件时也会印在寄件回执上。
@@ -41,7 +41,7 @@ lpexpress.lt/track 可用英语、立陶宛语、拉脱维亚语或爱沙尼亚�
 | `The parcel has been delivered to the recipient` | 已由收件人签收，或已从快递柜取走。 |
 | `Sent to receiver` | 仅为阶段标题而非具体步骤：包裹在途或正停放在快递柜中。 |
 
-有两处容易让人误解：一是标题 `Sent to receiver` 会从首次分拣扫描一直持续到你领走包裹（包含存放在快递柜的整段时间），只有查看下方的事件描述才能确认是否已经可以取件；二是即使包裹在立陶宛境内的 LP EXPRESS 快递柜里，轨迹原文也会写着 UNISEND，因为 Unisend 是该快递柜网络在拉脱维亚和爱沙尼亚使用的名称。
+有两处容易让人误解：一是标题 `Sent to receiver` 在包裹存放于快递柜的整段时间里也一直显示，只有查看下方的事件描述才能确认是否已经可以取件；二是即使包裹在立陶宛境内的 LP EXPRESS 快递柜里，轨迹原文也会写着 UNISEND，因为 Unisend 是该快递柜网络在拉脱维亚和爱沙尼亚使用的名称。
 
 如果页面提示 `Your parcel could not be found`，请检查单号是否输错；`Without tracking` 表示该邮件未购买跟踪服务。在立陶宛境内，只有挂号类邮件才会显示完整轨迹。另见[物流状态说明](guide:tracking-statuses)（英文）。
 
@@ -53,9 +53,9 @@ lpexpress.lt/track 可用英语、立陶宛语、拉脱维亚语或爱沙尼亚�
 
 **快递员上门派送：** 快递员上门等待不超过 10 分钟，需在快递员手持终端上签收。如果家中无人，你会收到短信或邮件通知，包裹会自首次派送日起在物流中心免费保管 7 个自然日。
 
-**邮局邮件：** 挂号邮件上门派送一次；无人接收时会通过信箱、邮件或短信发出通知单。领件需携带通知单与身份证件。按 TAI-16 条款，邮局包裹和信件自通知次日起保管 30 天（post.lt 常见问题写为一个自然月），除非寄件人合同另有约定。
+**邮局邮件：** 挂号邮件上门派送一次；无人接收时会通过信箱、邮件或短信发出通知单。领件需携带通知单与身份证件。按 TAI-16 条款，邮局包裹和信件自通知次日起保管 30 天（post.lt 常见问题写为一个自然月），除非寄件人合同另有约定。同一常见问题写明，经济件（`Ekonomiška siunta`）和立陶宛境内快件只保管 7 天，国际快件保管 15 天。
 
-**来自欧盟境外的包裹：** 立陶宛邮政要求在收到缴费通知后 **7 个自然日内**通过 LP EXPRESS 自助系统缴清进口税费，逾期将退回寄件人。缴清后包裹会送往邮局或快递柜，取件时无需再缴费。委托立陶宛邮政代为申报的清关服务费为：货值 150 欧元以内 6.99 欧元，超过 150 欧元或标准报关为 30 欧元，另加按货值及运费计征的 21% 进口增值税。若自行申报或商家已在结账时通过 IOSS 代收增值税，其服务费为 2 欧元。自 2026 年 7 月 1 日起，从欧盟境外网购且货值不超过 150 欧元的包裹按每项商品征收 3 欧元欧盟关税；自 2026 年 11 月 1 日起，无论货值高低均按每项商品加征 2 欧元欧盟统一处理费。“一项商品”指共享同一税则分类、品名描述及（如需）原产地的货品。另见[包裹滞留海关怎么办](guide:customs)（英文）。
+**来自欧盟境外的包裹：** 请在首次收到短信或邮件后 14 天内（若邮政只有你的地址、留下的是纸质通知，则为 21 天）向立陶宛邮政提供申报所需信息，或选择自行申报，否则包裹将退回寄件人。立陶宛邮政要求在收到缴费通知后 **7 个自然日内**通过 LP EXPRESS 自助系统缴清进口税费，逾期将退回寄件人。缴清后包裹会送往邮局或快递柜，取件时无需再缴费。委托立陶宛邮政代为申报的清关服务费为：货值 150 欧元以内 6.99 欧元，超过 150 欧元或标准报关为 30 欧元，另加按货值及运费计征的 21% 进口增值税。若自行申报或商家已在结账时通过 IOSS 代收增值税，其服务费为 2 欧元。自 2026 年 7 月 1 日起，从欧盟境外网购且货值不超过 150 欧元的包裹按每项商品征收 3 欧元欧盟关税；自 2026 年 11 月 1 日起，无论货值高低均按每项商品加征 2 欧元欧盟统一处理费。立陶宛邮政会把这笔费用计入你要缴的税费（每类商品 2 欧元），但 45 欧元以内的礼物不收。“一项商品”指共享同一税则分类、品名描述及（如需）原产地的货品。另见[包裹滞留海关怎么办](guide:customs)（英文）。
 
 ## 包裹延误、丢失或退回怎么办？
 
@@ -97,7 +97,7 @@ LP Express 是立陶宛邮政在立陶宛境内用于快递柜、快递员上门
 
 ### 立陶宛邮政有英文查询页面吗？
 
-有。打开 lpexpress.lt/track 即可把界面切换为英文；主站 post.lt 目前没有英文版。
+有。打开 lpexpress.lt/track 即可把界面切换为英文；主站 post.lt 为立陶宛语，页面上的 EN 按钮只提供谷歌机器翻译。
 
 ### 立陶宛邮政能查国际包裹吗？
 
@@ -115,7 +115,7 @@ LP Express 是立陶宛邮政在立陶宛境内用于快递柜、快递员上门
 - [Lietuvos paštas: LP EXPRESS paštomatai](https://www.post.lt/lt/duk/lp-express-pastomatai) – 72 小时取件期、4 天免费改投、超尺寸转存 15 天与预缴进口税费
 - [Lietuvos paštas: Siuntų siuntimas paštomatu](https://www.post.lt/lt/lp-express-pastomatai) – LP EXPRESS 与 Unisend 品牌、约 1,500 组快递柜、PIN 通知与次日达
 - [Lietuvos paštas: Pašto paslaugų teikimo nesutartiniams naudotojams taisyklės TAI-16](https://www.post.lt/sites/default/files/Dokumentai/PA%C5%A0TO%20PASLAUG%C5%B2%20TEIKIMO%20TAISYKL%C4%96S.pdf) – CC 与 CH 前缀、派送规则、7 天和 30 天保管期、证件、破损与 7 天缴费期
-- [Lietuvos paštas: Siuntų deklaravimas](https://www.post.lt/lt/siuntu-deklaravimas) – 报关服务费、增值税与 7 天缴费期
+- [Lietuvos paštas: Siuntų deklaravimas](https://www.post.lt/lt/siuntu-deklaravimas) – 14 或 21 天内提供申报信息、报关服务费、增值税、7 天缴费期、45 欧元以内礼物免收处理费
 - [Lietuvos paštas: Kontaktai](https://www.post.lt/lt/kontaktai) – 电话、服务时间、资费、邮箱与在线客服
 - [Lietuvos paštas: Rašykite mums](https://www.post.lt/rasykite-mums) – 在线表单、理赔与国际查单入口
 - [Lietuvos paštas: Būkite atsargūs, Lietuvos paštu apsimetantys sukčiai](https://www.post.lt/lt/apie-mus/naujienos/bukite-atsargus-lietuvos-pastu-apsimetantys-sukciai-gviesiasi-pinigu-ir-duomenu) – 诈骗短信提醒、官方发件名与 prevencija@post.lt

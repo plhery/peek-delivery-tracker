@@ -3,7 +3,7 @@ title: Seguimiento Yusuda: números SYD…YQ, plazos y entrega
 description: Sigue un paquete Yusuda desde China a España: formato SYD…YQ y XM, plazos orientativos, aduanas UE, pasos programados y contacto del transportista.
 slug: seguimiento-yusuda
 published: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Yusuda — oficialmente Guangzhou Yusuda Freight Forwarding Co., Ltd. (`广州裕速达货运代理有限公司`, también llamada YUSUDA Global Logistics y `裕速达`) — es un transitario de Cantón (Guangzhou, China). Envía paquetes de comercio electrónico hacia Europa (incluidas España, Francia, Alemania, Italia, Países Bajos y Reino Unido), Estados Unidos y Canadá, y los traspasa a una red local tras la aduana. Pega tu número `SYD…YQ` o tu referencia `XM` arriba, o introdúcelo en el buscador de `www.ysdhy.cn`. ¿Aún sin código? Mira [cómo encontrar tu número de seguimiento](guide:find-tracking-number).
@@ -66,7 +66,7 @@ Tras pasar aduanas en destino, Yusuda indica el traspaso a una red local de repa
 
 **Pausa en mitad del viaje.** Varios días sin novedades son frecuentes durante el vuelo, la aduana o el traspaso al repartidor español. Ver [por qué deja de actualizarse el seguimiento](guide:tracking-not-updating).
 
-**Retraso, pérdida, daños o entregado sin recibirlo.** Yusuda trabaja para comercios, así que escribe primero al vendedor o plataforma. Según *Your Europe*, en la UE el vendedor debe entregar en 30 días (salvo pacto distinto), responde de los daños hasta que recibes el pedido y los bienes tienen una garantía mínima gratuita de dos años (tres en España). Si figura entregado sin tenerlo, mira buzón, conserjería y vecinos y reclama al vendedor. Más en [entregado pero no recibido](guide:delivered-not-received), [paquete dañado](guide:damaged-parcel), [paquete perdido](guide:lost-parcel) y [devuelto al remitente](guide:returned-to-sender).
+**Retraso, pérdida, daños o entregado sin recibirlo.** Yusuda trabaja para comercios, así que escribe primero al vendedor o plataforma. Según *Your Europe*, en la UE el vendedor debe entregar en 30 días (salvo pacto distinto), responde de los daños hasta que recibes el pedido y los bienes tienen una garantía mínima gratuita de dos años (tres en España). Si no llega a tiempo, dale al vendedor un plazo adicional razonable; si tampoco cumple, puedes cancelar y recuperar tu dinero (sin plazo adicional si se niega a entregar o si la fecha era esencial y lo avisaste al comprar). Si figura entregado sin tenerlo, mira buzón, conserjería y vecinos y reclama al vendedor. Más en [entregado pero no recibido](guide:delivered-not-received), [paquete dañado](guide:damaged-parcel), [paquete perdido](guide:lost-parcel) y [devuelto al remitente](guide:returned-to-sender).
 
 ## Contacto de Yusuda
 

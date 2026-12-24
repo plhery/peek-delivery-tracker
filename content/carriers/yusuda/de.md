@@ -3,7 +3,7 @@ title: Yusuda Sendungsverfolgung: SYD…YQ-Nummern & Zustellung
 description: Yusuda-Paket aus China nach Deutschland, Österreich und in die Schweiz verfolgen: SYD…YQ- und XM-Nummern, Laufzeiten, Zoll, geplante Schritte und Kontakt.
 slug: yusuda-sendungsverfolgung
 published: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Yusuda — offiziell Guangzhou Yusuda Freight Forwarding Co., Ltd. (`广州裕速达货运代理有限公司`, auch YUSUDA Global Logistics und `裕速达`) — ist ein chinesischer Spediteur mit Sitz in Guangzhou. Das Unternehmen verschickt E-Commerce-Pakete aus Südchina nach Europa (unter anderem nach Deutschland, Frankreich, Italien, Spanien, in die Niederlande und nach Großbritannien), in die USA und nach Kanada und übergibt sie nach der Einfuhrverzollung an einen lokalen Zusteller. Füge deine `SYD…YQ`-Nummer oder `XM`-Referenz oben in das Feld ein oder gib sie im Tracking-Feld auf der Startseite von Yusuda (`www.ysdhy.cn`) ein. Noch keine Nummer zur Hand? Sieh in [Sendungsnummer finden](guide:find-tracking-number) nach.
@@ -66,7 +66,7 @@ Nach der Einfuhrverzollung übergibt Yusuda das Paket laut Leistungsseite an ein
 
 **Mehrere Tage kein Update unterwegs.** Pausen von mehreren Tagen sind während Flugkonsolidierung, Lufttransport, Zollprüfung oder Übergabe an den lokalen Zusteller normal. Sieh dir dazu [Warum aktualisiert sich das Tracking nicht?](guide:tracking-not-updating) an.
 
-**Verspätet, beschädigt, verloren oder angeblich zugestellt.** Yusuda ist ein Dienstleister für Händler: Wende dich deshalb **zuerst an den Shop oder Marktplatz**. In der EU (Deutschland und Österreich) muss der Händler laut *Your Europe* innerhalb von 30 Tagen liefern (sofern nichts anderes vereinbart wurde), haftet bis zur Übergabe für Transportschäden und gewährt mindestens zwei Jahre kostenlose gesetzliche Gewährleistung. Steht das Paket auf zugestellt, obwohl du nichts bekommen hast, prüfe Briefkasten, Nachbarn und Ablageorte und melde dich beim Händler. Weiteres in [zugestellt, aber nicht erhalten](guide:delivered-not-received), [beschädigtes Paket](guide:damaged-parcel), [verlorenes Paket](guide:lost-parcel) und [zurück an den Absender](guide:returned-to-sender).
+**Verspätet, beschädigt, verloren oder angeblich zugestellt.** Yusuda ist ein Dienstleister für Händler: Wende dich deshalb **zuerst an den Shop oder Marktplatz**. In der EU (Deutschland und Österreich) muss der Händler laut *Your Europe* innerhalb von 30 Tagen liefern (sofern nichts anderes vereinbart wurde), haftet bis zur Übergabe für Transportschäden und gewährt mindestens zwei Jahre kostenlose gesetzliche Gewährleistung. Kommt die Ware nicht rechtzeitig, setz dem Händler eine angemessene Nachfrist; liefert er auch dann nicht, kannst du vom Vertrag zurücktreten und bekommst dein Geld zurück (ohne Nachfrist, wenn er die Lieferung verweigert oder der Termin erkennbar entscheidend war). Steht das Paket auf zugestellt, obwohl du nichts bekommen hast, prüfe Briefkasten, Nachbarn und Ablageorte und melde dich beim Händler. Weiteres in [zugestellt, aber nicht erhalten](guide:delivered-not-received), [beschädigtes Paket](guide:damaged-parcel), [verlorenes Paket](guide:lost-parcel) und [zurück an den Absender](guide:returned-to-sender).
 
 ## Kontakt zu Yusuda
 

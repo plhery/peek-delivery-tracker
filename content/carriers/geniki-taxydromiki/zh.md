@@ -3,7 +3,7 @@ title: Geniki Taxydromiki 物流查询：运单号、状态与联系
 description: 查询希腊和塞浦路斯的 Geniki Taxydromiki 包裹：10 位运单号、各状态含义、派送未成功、理赔与联系方式。
 slug: geniki-taxydromiki-wuliu-chaxun
 published: 2026-11-26
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Geniki Taxydromiki（Γενική Ταχυδρομική，有时称为 General Post）是一家希腊快递公司，在希腊、塞浦路斯、保加利亚和罗马尼亚拥有自有派送网络。你可以在 taxydromiki.com 的 Track & Trace 页面输入 10 位运单号（voucher）查询包裹，或直接粘贴到上方输入框。单号由下单寄件的一方提供，通常是你购物的商家。
@@ -74,7 +74,7 @@ taxydromiki.com 公布的联系方式：
 - **邮箱：** info@taxydromiki.gr，或使用联系表单（“Having an issue with your shipment?”）。
 - **投诉：** 通过 taxydromiki.com 上的 Complaint Submission 表单提交。
 - **总部地址：** 81 Makrigianni Str., Ag. I. Rentis, Attica, 18233；希腊时间周一至周五 09:00 至 20:00、周六 09:00 至 14:00。
-- **塞浦路斯办事处：** 72 Digeni Akrita Av., 1061 Nicosia，电话 +357 22002146 或 77770727，未公布办公时间。
+- **塞浦路斯、保加利亚和罗马尼亚办事处：** 72 Digeni Akrita Av., 1061 Nicosia，电话 +357 22002146 或 77770727；Malkia Drum, 2800 Sandanski，电话 +359 74990807 或 74990868；Ana Ipatescu 44, 077120 Jilava, Ilfov，电话 +40 314337800。均未公布办公时间。
 
 > Geniki 提醒警惕仿冒邮件、短信和 Viber 消息，这些诈骗信息会要求支付小额运费、重派费或仓储费，或诱导点击链接修改地址、填写银行卡信息。Geniki 绝不会通过短信、邮件或 Viber 链接要求银行卡付款，其官方邮件仅来自以 @taxydromiki.gr 结尾的地址。
 

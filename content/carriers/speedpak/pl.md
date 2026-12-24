@@ -3,7 +3,7 @@ title: SpeedPAK śledzenie paczki: statusy, eBay i kto doręcza
 description: Śledź przesyłkę eBay SpeedPAK w Polsce: jak wygląda 28-znakowy numer ES/EE/EX, co oznaczają angielskie statusy, kto doręcza paczkę, cło i z kim pisać.
 slug: speedpak-sledzenie
 published: 2026-11-18
-updated: 2026-11-20
+updated: 2026-12-24
 ---
 
 SpeedPAK to transgraniczna usługa wysyłkowa dla zamówień z eBay, prowadzona wspólnie z firmą logistyczną Orange Connex głównie dla paczek nadawanych z Chin. Numer przesyłki ma 28 znaków i zaczyna się od `ES`, `EE` lub `EX`: możesz wpisać go na stronie śledzenia Orange Connex ([orangeconnex.com/tracking](https://www.orangeconnex.com/tracking) albo [globalshipping.orangeconnex.de/tracking](https://globalshipping.orangeconnex.de/tracking), gdzie naraz sprawdzisz do 30 numerów) bądź wkleić od razu w pole powyżej. Przy zakupie na eBay numer znajdziesz w historii zakupów obok zamówionego przedmiotu; szczegóły znajdziesz też w naszym poradniku, [jak śledzić zamówienie z eBay](guide:ebay-orders).
@@ -18,7 +18,7 @@ Każdy numer obsługiwany przez śledzenie SpeedPAK składa się z 28 wielkich l
 | `EE1000482910573649281047290X` | `EE` oraz 13 cyfr, po nich 13 liter lub cyfr: również przesyłka SpeedPAK. |
 | `EE482910576CN` | Dwie litery, dziewięć cyfr z cyfrą kontrolną S10 i dwie litery: międzynarodowy numer pocztowy (tu [China Post](carrier:china-post)), a nie SpeedPAK. |
 
-Peek rozpoznaje jako SpeedPAK także 28-znakowe numery z prefiksem `EX` – w przesyłkach odczytanych dotąd pod tym formatem całą trasę od nadawcy do odbiorcy obsługiwał [DHL Express](carrier:dhl-express). Jeśli w zamówieniu brakuje numeru, Orange Connex zaleca kupującym skontaktować się bezpośrednio ze sprzedawcą na eBay lub platformie zakupu, aby potwierdzić wysyłkę. Pomocne wskazówki znajdziesz również w poradniku [gdzie znaleźć numer śledzenia](guide:find-tracking-number).
+Peek rozpoznaje jako SpeedPAK także 28-znakowe numery z prefiksem `EX` – w przesyłkach odczytanych dotąd pod tym formatem całą trasę od nadawcy do odbiorcy obsługiwał [DHL Express](carrier:dhl-express). Jeśli w zamówieniu brakuje numeru, Orange Connex zaleca kupującym skontaktować się bezpośrednio ze sprzedawcą na eBay lub platformie zakupu, aby potwierdzić wysyłkę. Strony eBay dla sprzedawców wspominają też o numerach zaczynających się od `EM`: Peek nie śledzi ich w SpeedPAK, ale mimo to wklej taki numer, a Peek zapyta o niego serwisy śledzące. Pomocne wskazówki znajdziesz również w poradniku [gdzie znaleźć numer śledzenia](guide:find-tracking-number).
 
 **Drugi numer na ostatnim odcinku.** Po dotarciu paczki do Europy historia SpeedPAK często ujawnia przewoźnika ostatniej mili i jego własny numer lokalny, którym sprawdzisz doręczenie na stronie tego operatora.
 
@@ -52,7 +52,7 @@ SpeedPAK nie ma własnych kurierów doręczających pod drzwi w Polsce – ostat
 ## Śledzenie SpeedPAK stoi w miejscu albo paczka nie dotarła
 
 - **Brak aktualizacji od ponad 5 dni:** Orange Connex wskazuje wprost, że jeśli kupujący nie widzi żadnego statusu lub przesyłka nie poruszyła się od **ponad pięciu dni**, powinien skontaktować się ze sprzedawcą przez oficjalną stronę eBay albo platformę, na której złożył zamówienie. Zobacz też [dlaczego śledzenie się nie aktualizuje](guide:tracking-not-updating).
-- **Zagubiona, opóźniona lub oznaczona jako doręczona:** dział reklamacji Orange Connex (*Claims*) w portalu pomocy jest przeznaczony wyłącznie dla sprzedawców, a nie dla odbiorców. Zgłoszenie niedoręczonego lub uszkodzonego przedmiotu, zwrot towaru i wniosek o zwrot pieniędzy załatwiasz ze sprzedawcą na eBay (szczegóły procedury znajdziesz w poradniku [zamówienia z eBay](guide:ebay-orders); w Unii Europejskiej przy zakupie konsumenckim sprzedawca odpowiada też za dostawę w ciągu 30 dni oraz za uszkodzenia w transporcie według zasad opisanych na *Your Europe*). Zajrzyj również do poradników [zagubiona paczka](guide:lost-parcel) oraz [dostarczona, ale nieodebrana](guide:delivered-not-received).
+- **Zagubiona, opóźniona lub oznaczona jako doręczona:** dział reklamacji Orange Connex (*Claims*) w portalu pomocy jest przeznaczony wyłącznie dla sprzedawców, a nie dla odbiorców. Zgłoszenie niedoręczonego lub uszkodzonego przedmiotu, zwrot towaru i wniosek o zwrot pieniędzy załatwiasz ze sprzedawcą na eBay. Według [eBay.pl](https://www.ebay.pl/help/buying/returns-refunds/get-help-item-hasnt-arrived?id=4042) masz 30 dni od szacowanej daty dostawy na zgłoszenie, że przedmiot nie dotarł; jeśli sprzedawca nie rozwiąże sprawy w 3 dni robocze, możesz poprosić eBay o pomoc, najpóźniej [21 dni od otwarcia zgłoszenia](https://www.ebay.pl/help/buying/returns-refunds/ask-ebay-step-help-buyers?id=4701), a eBay zwykle odpowiada w ciągu 48 godzin (szczegóły procedury znajdziesz w poradniku [zamówienia z eBay](guide:ebay-orders); w Unii Europejskiej przy zakupie konsumenckim sprzedawca odpowiada też za dostawę w ciągu 30 dni oraz za uszkodzenia w transporcie według zasad opisanych na *Your Europe*). Zajrzyj również do poradników [zagubiona paczka](guide:lost-parcel) oraz [dostarczona, ale nieodebrana](guide:delivered-not-received).
 
 ## SpeedPAK i Orange Connex: kontakt i bezpieczeństwo
 
@@ -86,7 +86,7 @@ Orange Connex nie publikuje nazwy jednego stałego przewoźnika dla Polski. Nazw
 
 ### Dlaczego strona śledzenia SpeedPAK otwiera się po chińsku?
 
-Wyszukiwarka na `orangeconnex.com` obsługuje tylko język angielski i chiński – przy polskiej konfiguracji przeglądarki potrafi domyślnie wyświetlić wersję chińską. Wystarczy przełączyć język w górnym menu strony albo wkleić numer w Peek, który pobiera opisy angielskie (i zamienia chiński status `货物运输中` na `In transit`).
+Wyszukiwarka na `orangeconnex.com` obsługuje tylko język angielski i chiński – link z twoim numerem może otworzyć się po chińsku, zależnie od języka przeglądarki i ostatniej wizyty, a strona otwarta bezpośrednio startuje po angielsku. Wystarczy przełączyć język w górnym menu strony albo wkleić numer w Peek, który pobiera opisy angielskie (i zamienia chiński status `货物运输中` na `In transit`).
 
 ### Co zrobić, gdy śledzenie SpeedPAK nie zmienia się od tygodnia?
 

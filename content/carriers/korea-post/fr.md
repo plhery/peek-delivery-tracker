@@ -3,7 +3,7 @@ title: Suivi Korea Post : codes EMS KR, colis 13 chiffres et aide
 description: Suis un colis Korea Post (ePOST) : numéros S10 en KR, codes internes à 13 chiffres, statuts EMS et coréens, passage en douane, délais et contact.
 slug: suivi-korea-post
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Korea Post (*우정사업본부*, portail en ligne *ePOST* / *인터넷우체국*) est l’opérateur postal national de Corée du Sud, rattaché au ministère des Sciences et des TIC. Il assure la livraison de colis et de courriers recommandés sur tout le territoire sud-coréen ainsi que les envois internationaux **EMS** (Express Mail Service vers plus de 100 destinations, et plus de 70 pays via EMS Premium), **K-Packet** et les colis et courriers recommandés par avion. Tu peux consulter un envoi international sur [le suivi EMS en anglais de Korea Post](https://trace.epost.go.kr/xtts/tt/epost/ems/ems_eng.jsp), vérifier un colis national sur [le suivi national ePOST](https://service.epost.go.kr/iservice/usr/trace/usrtrc001k01.jsp), ou coller ton numéro de suivi dans le champ ci-dessus.
@@ -15,7 +15,7 @@ Regarde ton reçu de guichet postal, la page de commande de la boutique coréenn
 | Format (inventé) | De quoi il s’agit |
 | --- | --- |
 | `EM482917367KR` | Envoi international **EMS** de marchandises (format UPU S10 terminé par `KR` ; les documents commencent généralement par `EE`). |
-| `RR482917367KR` | Courrier recommandé international ou envoi K-Packet (format UPU S10 : 2 lettres + 9 chiffres avec chiffre de contrôle + `KR`). |
+| `RR482917367KR` | Courrier recommandé international (format UPU S10 : 2 lettres + 9 chiffres avec chiffre de contrôle + `KR`). |
 | `6482917364058` | Numéro national sud-coréen à 13 chiffres de courrier recommandé ou de colis (commençant par un chiffre de `1` à `6`). Partage ce format numérique à 13 chiffres avec [Correos de Chile](carrier:correos-chile), [Delhivery](carrier:delhivery), [Econt](carrier:econt), [Paquetexpress](carrier:paquetexpress) et d’autres transporteurs. |
 
 Sur [la présentation EMS de Korea Post](https://ems.epost.go.kr/front.Introduction01.postal), le préfixe `EE` désigne les documents EMS (exemptés d’inspection douanière pour marchandises) tandis que le préfixe `EM` désigne les envois EMS de marchandises. Pour d’autres codes postaux internationaux, consulte [les formats de numéros de suivi](guide:tracking-number-formats).
@@ -76,7 +76,7 @@ Tu peux choisir entre les réglages d’alertes « Chaque scan », « Étapes im
 
 ### Que signifient `EE...KR`, `EM...KR` et `RR...KR` ?
 
-Ce sont des numéros postaux internationaux UPU S10 de 13 caractères expédiés depuis la Corée du Sud : `EE` sert aux documents EMS, `EM` aux colis de marchandises EMS et `RR` (ou d’autres préfixes `R`/`C`/`L`) aux courriers recommandés, envois K-Packet et colis internationaux.
+Ce sont des numéros postaux internationaux UPU S10 de 13 caractères expédiés depuis la Corée du Sud : `EE` sert aux documents EMS, `EM` aux colis de marchandises EMS et `RR` aux courriers recommandés internationaux.
 
 ### Pourquoi mon colis EMS Korea Post ne bouge-t-il plus après avoir quitté l’aéroport ?
 

@@ -3,7 +3,7 @@ title: Śledzenie Bring (Posten): numery, statusy i odbiór
 description: Śledzenie paczki Bring lub Posten w Norwegii, Szwecji i Danii: format numeru, znaczenie statusów, terminy odbioru, reklamacje i kontakt.
 slug: sledzenie-bring
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Bring to marka przesyłkowa Posten Bring, państwowej norweskiej grupy pocztowej; Posten jest jej marką dla klientów indywidualnych w Norwegii. Obie korzystają z jednego systemu śledzenia: użyj `sporing.bring.no`, `sporing.posten.no` lub aplikacji Posten albo wklej numer w polu powyżej. Numer pochodzi ze sklepu albo z SMS-a lub e-maila od Bring lub Posten.
@@ -84,7 +84,7 @@ Dane ze stron Bring i Posten (godziny w czasie lokalnym Norwegii, Szwecji i Dani
 - **Posten, Norwegia:** `22 03 00 00`, w dni robocze 08:00–17:00; czat całodobowy.
 - **Bring, Norwegia:** `04045`, z zagranicy `+47 22030045`, w dni robocze 08:00–17:00; czat całodobowy.
 - **Reklamacje pisemne:** Posten and Bring customer service, Kjøita 19, 4630 Kristiansand.
-- **Szwecja:** `0770-11 33 00`, w dni robocze 08:00–17:00; czat całodobowy.
+- **Szwecja:** `0770-11 33 00`, w dni robocze 08:00–18:00; czat całodobowy.
 - **Dania:** `70 28 60 70` (`+45 70 28 60 70`), w dni robocze 08:00–17:00; czat całodobowy.
 
 > Posten nigdy nie wysyła SMS-ów ani e-maili z prośbą o opłacenie paczki — korzysta wyłącznie z aplikacji Posten, Digipost i listów papierowych. Usuń takie wiadomości.

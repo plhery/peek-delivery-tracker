@@ -3,7 +3,7 @@ title: Tracciamento DHL eCommerce Iberia: stati e ServicePoint
 description: Traccia un pacco DHL eCommerce in Spagna o Portogallo: significato degli stati, mancate consegne, ServicePoint, CTT Express e assistenza.
 slug: tracciamento-dhl-ecommerce-iberia
 published: 2026-11-22
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 DHL eCommerce Iberia è la rete pacchi di DHL in Spagna e Portogallo, in passato DHL Parcel Iberia — il nome DHL Parcel compare ancora qua e là. Incolla il numero nel campo sopra per tracciare il pacco; nella sua scheda, «Apri il sito DHL eCommerce Iberia» apre la stessa spedizione sul tracciamento DHL. Il numero viene fornito dal negozio che ha spedito l’ordine.
@@ -18,7 +18,7 @@ I formati noti al catalogo di Peek (esempi inventati):
 | --- | --- | --- |
 | 10 cifre | `4829173649` | DHL eCommerce Iberia, ma anche [DHL Express](carrier:dhl-express), [Mondial Relay](carrier:mondial-relay), Relais Colis e GLS Spagna |
 | Due lettere (non `AD` né `QR`), 7 cifre, poi `0` | `KL48291730` | DHL eCommerce Iberia, ma anche [GLS Italia](carrier:gls-it) e [TNT Italia](carrier:tnt-it) |
-| `JJD000061`, `JJD000268`, `JJD000269` o `JJD000368`, poi 14 cifre | `JJD00006148291736482917` | DHL eCommerce Iberia |
+| `JJD000061`, `JJD000064`, `JJD000268`, `JJD000269` o `JJD000368`, poi 14 cifre | `JJD00006148291736482917` | DHL eCommerce Iberia |
 
 Se l’e-mail del negozio cita [Mondial Relay](carrier:mondial-relay) o GLS Spagna per un codice a 10 cifre, traccialo lì. Due lettere, nove cifre ed `ES` identificano un numero [Correos](carrier:correos-spain).
 

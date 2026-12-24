@@ -3,7 +3,7 @@ title: InPost seguimiento: estados, PIN, Locker y Punto Pack
 description: Seguimiento InPost en España: número de envío (FV u 8–12 cifras), código PIN de 6 dígitos, 5 días en Locker o Punto Pack, teléfono 900 900 137 y estados.
 slug: inpost-seguimiento
 published: 2026-10-26
-updated: 2026-11-27
+updated: 2026-12-24
 ---
 
 Para hacer el seguimiento de un paquete InPost en España (más de 13 000 Lockers y Puntos Pack entre España y Portugal, además de entrega a domicilio si la tienda la ofrece), introduce el número de envío (`FV` + 8 cifras, u 8, 10 o 12 cifras) en [el seguimiento de inpost.es](https://www.inpost.es/seguimiento-del-envio) o pégalo arriba. El código PIN de 6 dígitos sirve solo para recoger el paquete (tienes 5 días naturales desde el aviso), no para rastrearlo; para incidencias llama gratis al `900 900 137`.
@@ -91,13 +91,12 @@ Canarias, Ceuta y Melilla quedan fuera del IVA de la UE, así que lo que llega d
 
 ## InPost teléfono y atención al cliente
 
-Según [Atención al Cliente de InPost](https://www.inpost.es/contacta-con-nosotros), consultada el 10 de noviembre de 2026:
+Según [Atención al Cliente de InPost](https://www.inpost.es/contacta-con-nosotros), consultada el 24 de diciembre de 2026:
 
-- **Asistente virtual:** 24/7, con el botón «Hablar ahora».
+- **Asistente virtual:** 24/7, con el botón «Preguntar ahora».
 - **Formulario de contacto**, en la misma página, para incidencias.
-- **Teléfono:** 900 900 137 (gratuito) y +34 938 16 62 34 desde cualquier país, de lunes a viernes de 8:30 a 20:00 y los sábados de 9:00 a 13:00.
-- **Intérprete de lengua de signos:** de lunes a viernes, de 8:00 a 22:00.
-- **WhatsApp:** InPost dice que su canal «no está operativo».
+- **Teléfono:** 900 900 137 (gratuito) y +34 938 16 62 34 desde cualquier país, de lunes a viernes de 8:30 a 20:30 y los sábados de 9:00 a 13:00.
+- **WhatsApp:** la página no indica ningún canal.
 
 > InPost nunca te pedirá pagar un servicio o la aduana por SMS, hacer una transferencia para liberar un paquete, llamar a un 807 o 906 ni darle contraseñas o datos de tarjeta, y avisa de webs falsas como inpost-es.com; sus correos solo llegan desde @inpost.es o @inpost-spain.com. Reenvía lo sospechoso a fraude@inpost.es; si diste tus datos, llama a tu banco y denúncialo ante la Policía Nacional o el INCIBE (017), como aconseja InPost. Mira [SMS falsos de paquetería](guide:delivery-scam-texts).
 
@@ -130,7 +129,7 @@ InPost indica una media de 3 días hábiles dentro de España y entre 3 y 6 día
 
 ### ¿Cuál es el teléfono gratuito de atención al cliente de InPost en España?
 
-Llama gratis al `900 900 137` (o al `+34 938 16 62 34` desde cualquier país) de lunes a viernes de 8:30 a 20:00 y sábados de 9:00 a 13:00, o usa el formulario y el asistente virtual 24/7 en inpost.es (WhatsApp no está operativo). Para compras online dañadas o perdidas, avisa también primero a la tienda.
+Llama gratis al `900 900 137` (o al `+34 938 16 62 34` desde cualquier país) de lunes a viernes de 8:30 a 20:30 y sábados de 9:00 a 13:00, o usa el formulario y el asistente virtual 24/7 en inpost.es. Para compras online dañadas o perdidas, avisa también primero a la tienda.
 
 :::sources
 - [InPost: Seguimiento de Envíos](https://www.inpost.es/seguimiento-del-envio) – un campo, 8 caracteres, remitente

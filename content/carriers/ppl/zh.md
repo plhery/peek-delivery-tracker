@@ -3,7 +3,7 @@ title: PPL（PPL CZ）物流查询：11 位单号、状态与 Parcelshop
 description: 查询捷克 PPL（PPL CZ）包裹：11 位运单号格式、英文物流状态中文含义、Parcelshop 网点与 Parcelbox 快递柜及联系。
 slug: ppl-wuliu-chaxun
 published: 2026-11-26
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 PPL（PPL CZ）是隶属于 DHL 集团的捷克包裹承运商，在捷克全境提供送货上门、Parcelshop 自提网点和 Parcelbox 快递柜服务。你可以在 [PPL 网站查询页](https://www.ppl.cz/en)、mojePPL 应用中输入 11 位运单号查件，或粘贴到上方输入框后选择 PPL。单号来自商家的发货邮件、订单页，或 PPL 发出的邮件和短信。
@@ -50,7 +50,7 @@ PPL 查询页仅提供捷克语或英语文案；以下是将网站切换为英�
 
 **人不在家时。** PPL 条款允许地址上的成年亲属或其他人代收。个人客户的上门件 PPL 尝试派送一次；如司机无法联系到你，包裹可能转送至最近的自提点，或你在 mojePPL 中设置的常用自提点。
 
-**取件规则。** 凭短信、邮件或 mojePPL 中的 PIN 码取件，持有 PIN 码的任何人都可代取。自收到短信或邮件起，Parcelshop 保管 7 个自然日，PPL Parcelbox 最多 72 小时，第三方快递柜或 AlzaBox 为 48 小时。只有 Parcelbox 可以延期：在 mojePPL 中可用 PPL 积分或银行卡每次延长 2、4 或 6 天，累计最多延长 30 个自然日。10 月 1 日至次年 1 月 31 日期间，PPL 条款允许缩短保管期且不能延期，因此请以短信或邮件写明的地点和截止日为准。未取件会退回寄件人，PPL 不会再次派送。
+**取件规则。** 凭短信、邮件或 mojePPL 中的 PIN 码取件，持有 PIN 码的任何人都可代取。自收到短信或邮件起，Parcelshop 保管 [7 个营业日](https://www.ppl.cz/en/storage-period-at-ppl-shops-returning-to-7-opening-days)（门店不营业的日子不计），PPL Parcelbox 最多 72 小时，第三方快递柜或 AlzaBox 为 48 小时。只有 Parcelbox 可以延期：在 mojePPL 中可用 PPL 积分或银行卡每次延长 2、4 或 6 天，累计最多延长 30 个自然日。10 月 1 日至次年 1 月 31 日期间，PPL 条款允许缩短保管期且不能延期，因此请以短信或邮件写明的地点和截止日为准。未取件会退回寄件人，PPL 不会再次派送。
 
 **货到付款。** 司机上门可用现金或捷克发行的银行卡付款。Parcelshop 可能没有刷卡机；Parcelbox 只能刷卡；其他快递柜须先在 mojePPL 或通过短信/邮件链接在线付款。
 

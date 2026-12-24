@@ -3,7 +3,7 @@ title: Australia Post praćenje: brojevi, statusi i ormarići
 description: Pratite paket Australia Posta: gdje je broj, što znači svaki status, preuzimanje u pošti i Parcel Lockeru, kašnjenja i kontakti.
 slug: australia-post-pracenje-posiljke
 published: 2026-12-04
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Australia Post je australska nacionalna poštanska služba. Pratite paket na [auspost.com.au/mypost/track](https://auspost.com.au/mypost/track), u aplikaciji AusPost ili lijepljenjem broja u polje iznad, bez potrebe za računom. Broj dolazi od pošiljatelja: iz potvrde narudžbe trgovine, e-poruke Australia Posta ili potvrde iz poštanskog ureda.
@@ -87,7 +87,7 @@ Kako je navedeno na auspost.com.au:
 
 StarTrack, kurirski i teretni odjel Australia Posta, ima vlastitu telefonsku liniju (13 23 45) i obrasce za upite; njegovi se paketi prate kroz istu mrežu i također se prikazuju u aplikaciji AusPost.
 
-> Australia Post nikada ne zove, ne šalje SMS-ove niti e-poruke tražeći neovlaštene osobne ili financijske podatke niti uplatu koju ne očekujete. Lažni SMS-ovi spominju „redelivery fee“, provjeru vašeg poštanskog broja ili vozača koji nije našao sigurno mjesto, a neki dolaze pod imenom pošiljatelja „AusPost“. Proslijedite ih na scams@auspost.com.au.
+> Australia Post nikada ne zove, ne šalje SMS-ove niti e-poruke tražeći neovlaštene osobne ili financijske podatke niti uplatu koju ne očekujete. Lažni SMS-ovi spominju „redelivery fee“, provjeru vašeg poštanskog broja ili vozača koji nije našao sigurno mjesto, a neki dolaze pod imenom pošiljatelja „AusPost“. Proslijedite ih na scams@auspost.com.au. Australia Post je 4. prosinca 2026. otkrio neovlašteni pristup imenima, adresama i adresama e-pošte dijela klijenata; bankovni podaci i podaci o karticama nisu obuhvaćeni ([obavijest, na engleskom](https://auspost.com.au/disruptions-and-updates/domestic-service-updates/cyber-security-incident)). Lažna poruka koja traži novac ili podatke zato može izgledati uvjerljivije nego inače.
 
 ## Praćenje paketa Australia Posta s Peekom
 

@@ -3,7 +3,7 @@ title: Bulgarian Posts Sendungsverfolgung: PS/BG, Zoll & Hilfe
 description: Bulgarian-Posts-Paket verfolgen: PS- und S10-BG-Nummern, englische und bulgarische Status, 20 Tage Lagerfrist, EU-Zollgebühren und Kontakt.
 slug: bulgarian-posts-sendungsverfolgung
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-24
 ---
 
 Bulgarian Posts (*Български пощи ЕАД*) ist Bulgariens nationaler Universaldienst-Postbetreiber für inländische Briefe, E-Pakete und Pakete sowie internationale Weltpostverein-Sendungen (UPU) und EMS-/Bulpost-Kurierzustellungen. Du kannst eine Sendung auf der [Tracking-Seite von Bulgarian Posts](https://www.bgpost.bg/en/postal-services/track-package) prüfen oder die Sendungsnummer oben einfügen.
@@ -77,8 +77,8 @@ Veröffentlichte Kontakte auf [bgpost.bg/en/contacts](https://www.bgpost.bg/en/c
 
 - **Allgemeiner Kundenservice:** `*7678` oder `+359 2 962 50 50` (werktags 08:00–17:30 Uhr), E-Mail `info@bgpost.bg`.
 - **EMS-/Bulpost-Kurier:** `*6666` oder `0700 19 666` (werktags 07:00–19:00 Uhr).
-- **Zollservice (1900 Sofia BESC):** `customerservice@bgpost.bg` (Mo–Fr 08:00–16:00 Uhr); EMS-Sendungen mit `E`: `emscustomerservice@bgpost.bg` (Mo–Fr 08:30–16:00 Uhr); Zollpostamt Warna `psm.varna@bgpost.bg` / `052 604 143`.
-- **Reklamations-Hotlines (werktags 09:00–17:30 Uhr):** Inland `+359 2 949 3326`, Ausland Eingang `+359 2 949 3121`, Ausland Ausgang `+359 2 949 3343`, Hilfe RQMS-Portal `02 949 31 90`.
+- **Zollservice (1900 Sofia BESC):** `customerservice@bgpost.bg` (Mo–Fr 08:00–16:00 Uhr); EMS-Sendungen mit `E`: `emscustomerservice@bgpost.bg` (Mo–Fr 08:30–16:00 Uhr); Zollpostamt Warna `psm.varna@bgpost.bg` / `+359 52 604 143`.
+- **Reklamations-Hotlines (werktags 09:00–17:30 Uhr):** Inland `+359 2 949 3326`, Ausland Eingang `+359 2 949 3121`, Ausland Ausgang `+359 2 949 3343`, Hilfe RQMS-Portal `+359 2 949 31 90`.
 - **Zentrale:** 1, Akademik Stefan Mladenov Str., Bl. 31, 1700 Sofia, Bulgarien.
 
 > Sei vorsichtig bei unverlangten SMS oder E-Mails, die eine Kartenzahlung online verlangen, um eine Bulgarian-Posts-Zustellung „zu planen“: Verzollte Sendungen werden in deiner zuständigen Postfiliale bezahlt und abgeholt. Prüfe deinen Barcode direkt auf [bgpost.bg](https://www.bgpost.bg/en/postal-services/track-package). Siehe [Betrügerische Paket-SMS](guide:delivery-scam-texts).

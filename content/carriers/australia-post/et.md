@@ -3,7 +3,7 @@ title: Australia Post jälgimine: numbrid, staatused ja kapid
 description: Jälgi Australia Posti pakki: kust leida number, mida tähendavad staatused, kättesaamine postkontorist ja Parcel Lockerist ning kontaktid.
 slug: australia-post-paki-jalgimine
 published: 2026-12-04
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Australia Post on Austraalia riiklik postiteenus. Jälgige pakki aadressil [auspost.com.au/mypost/track](https://auspost.com.au/mypost/track), AusPosti äpis või kleepides numbri ülalolevasse kasti, kontot pole vaja. Number tuleb saatjalt: poe tellimuse kinnituselt, Australia Posti e-kirjast või teie postkontori tšekilt.
@@ -87,7 +87,7 @@ Nagu märgitud lehel auspost.com.au:
 
 StarTrackil, Australia Posti kuller- ja kaubaveoharul, on oma telefoniliin (13 23 45) ja päringuvormid; selle pakke jälgitakse sama võrgustiku kaudu ning need kuvatakse ka AusPosti äpis.
 
-> Australia Post ei helista, ei saada SMS-e ega e-kirju, küsides volitamata isiku- või finantsandmeid ega makset, mida te ei oota. Võlts-SMS-id mainivad „redelivery fee“, teie postiindeksi kinnitamist või kullerit, kes ei leidnud turvalist kohta, ja mõned saabuvad saatjanimega „AusPost“. Edastage need aadressile scams@auspost.com.au.
+> Australia Post ei helista, ei saada SMS-e ega e-kirju, küsides volitamata isiku- või finantsandmeid ega makset, mida te ei oota. Võlts-SMS-id mainivad „redelivery fee“, teie postiindeksi kinnitamist või kullerit, kes ei leidnud turvalist kohta, ja mõned saabuvad saatjanimega „AusPost“. Edastage need aadressile scams@auspost.com.au. 4. detsembril 2026 avastas Australia Post, et keegi oli loata pääsenud ligi osa klientide nimedele, aadressidele ja e-posti aadressidele; panga- ega kaardiandmeid see ei puuduta ([teade, inglise keeles](https://auspost.com.au/disruptions-and-updates/domestic-service-updates/cyber-security-incident)). Raha või andmeid küsiv võltssõnum võib seetõttu tunduda tavalisest usutavam.
 
 ## Australia Posti pakkide jälgimine Peekiga
 

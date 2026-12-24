@@ -3,7 +3,7 @@ title: Rastreamento DHL eCommerce: códigos GM, status e contato
 description: Rastreie encomendas DHL eCommerce (antiga DHL Global Mail): formato GM, significado dos status em inglês, entrega pela USPS ou correios locais e contatos.
 slug: rastreamento-dhl-ecommerce
 published: 2026-11-25
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A DHL eCommerce, antiga DHL Global Mail, é a divisão de encomendas da DHL voltada para lojas online. Ela faz a triagem do pacote nos próprios centros de distribuição e depois o repassa a uma transportadora do seu país: [USPS](carrier:usps) nos Estados Unidos e, em outros países, os correios locais ou outra transportadora. Rastreie com o código do e-mail de envio da loja no site Webtrack da DHL eCommerce ou cole-o na caixa acima.
@@ -71,12 +71,12 @@ Alteração de endereço: o FAQ do Webtrack informa que, depois que o pacote sai
 
 Procure a loja primeiro, como recomenda o FAQ do Webtrack. A página "Contact Customer Service" do Webtrack traz um cartão por país:
 
-- **Estados Unidos e Canadá** (pacotes enviados dos EUA): +1 317-554-5191, segunda a sexta das 8h às 20h EST (o cartão do Canadá informa 8h às 21h ET).
+- **Estados Unidos e Canadá** (pacotes enviados dos EUA ou do Canadá): +1 317-554-5191, segunda a sexta das 8h às 20h EST (o cartão do Canadá informa 8h às 21h ET).
 - **Alemanha:** encaminha para o [atendimento da DHL na Alemanha](https://www.dhl.de/de/privatkunden/hilfe-kundenservice.html), segunda a domingo das 7h às 20h.
 - **Irlanda:** 818 370050 (ligando da Irlanda), segunda a sexta das 8h às 18h.
 - **Austrália:** +61 37 0356818, segunda a sexta das 8h às 18h.
-- **Áustria e Suíça:** +49 228 92 95 95 95, segunda a sexta das 9h às 18h (o cartão da Áustria informa 8h).
-- **Reino Unido:** lista a linha da DHL eCommerce UK, 024 7693 7770.
+- **Áustria, Suíça e países sem cartão próprio:** +49 228 92 95 95 95, segunda a sexta das 9h às 18h (o cartão da Áustria informa 8h).
+- **Reino Unido:** lista a linha da DHL eCommerce UK, 024 7693 7770 (WhatsApp +44 330 053 2583).
 
 O formulário "Contact Support" do Webtrack informa retorno "em 24 a 72 horas". O custo das ligações não é informado.
 

@@ -3,7 +3,7 @@ title: Ekart izsekošana: ID formāti, statusi un RTO skaidrojums
 description: Izsekojiet Ekart Logistics paku Indijā: 14 rakstzīmju ID formāts, ko nozīmē InscannedAtDH, undelivered_attempted un RTO, un kontakti.
 slug: ekart-sutijuma-sekosana
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-24
 ---
 
 Izsekojiet Ekart (eKart Logistics) paku Indijā, ielīmējot tās 14 rakstzīmju izsekošanas ID (trīs burti, `C`, `P` vai `R` un desmit cipari — piemēram, `FMPP…`) augstāk esošajā laukā vai ekartlogistics.in. Paņemiet izsekošanas ID (nevis veikala pasūtījuma numuru) no pārdevēja nosūtīšanas ziņojuma. Ja izsekošana rāda `InscannedAtDH`, jūsu paka ir piegādes centrā pirms izbraukšanas; `ShipmentRtoConfirmed` vai `Marked RTO` nozīmē atgriešanu pārdevējam — vispirms sazinieties ar veikalu vai tirdzniecības platformu, jo Ekart nenorāda tālruņa numuru saņēmējiem.
@@ -52,7 +52,7 @@ Ekart izsekotājs katram skenējumam uzrāda datumu, laiku un pilsētu. Dažas r
 
 Peek kods pazīst Ekart tikai Indijā. Rindiņas augstāk iezīmē maršrutu: savākšana pie pārdevēja, Ekart centri, piegādes centrs jūsu tuvumā un tad piegādes maršruts. Peek nenodod Ekart pakas nevienam citam pārvadātājam.
 
-Šī lapa nesniedz piegādes laikus, mēģinājumu noteikumus vai pārplānošanas veidus, un Peek kods nesaka, cik vēl mēģinājumu Ekart veic pēc `undelivered_attempted` vai kad paka dodas atpakaļ pie pārdevēja: jautājiet veikalam, kas pasūtīja Ekart. Skatiet [nokavēta piegāde](guide:missed-delivery).
+Saskaņā ar Ekart BUJ pārdevējiem piegādes laiks ir atkarīgs no pasta indeksa (pincode), kurā paku saņem no pārdevēja, un pēc neveiksmīgas piegādes Ekart mēģina vēl trīs reizes. Pēc klienta lūguma pārdevējs var pārplānot piegādi, kamēr paka nav atzīmēta kā RTO. Ja vēlaties citu dienu, jautājiet veikalam, kas pasūtīja Ekart. Skatiet [nokavēta piegāde](guide:missed-delivery).
 
 ## Ekart izsekošana neatjaunojas, RTO vai nav piegādāta
 
@@ -109,7 +109,7 @@ Ekart izsekošanas ID ir 14 rakstzīmes: trīs burti, tad `C`, `P` vai `R`, tad 
 Ekart vietne nepublicē klientu apkalpošanas tālruņa numuru vai e-pastu saņēmējiem (tās BUJ aptver pārdevēju portāla pieteikumus, uz kuriem atbild 24 stundu laikā). Sazinieties ar veikalu vai tirdzniecības platformu, kur pasūtījāt, par kavējumiem, RTO atmaksām vai aizvietošanu.
 
 :::sources
-- [Ekart Logistics: FAQ](https://www.ekartlogistics.in/faq) – atbalsts pārdevējiem ar pieteikumu portālā, atbilde 24 stundu laikā
+- [Ekart Logistics: FAQ](https://www.ekartlogistics.in/faq) – trīs atkārtoti piegādes mēģinājumi, pārplānošana pirms RTO, atbalsts pārdevējiem ar pieteikumu portālā, atbilde 24 stundu laikā
 - [Universal Parcel Scraper: Ekart](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/ekart) – nosaukumi, izsekošanas ID formas un kā Peek tās atpazīst, izsekošanas saites, Ekart izsekotājs, skenējumu formulējumi un kodi ar posmiem, RTO, paredzamais piegādes datums
 - [Universal Parcel Scraper: Shiprocket](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/shiprocket) – Shiprocket izsekošanas saites
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – Parcelforce PB un AliExpress HRBC formas, pārvadātāji, kam jautā atpazīšanā, nodošanas

@@ -3,7 +3,7 @@ title: Tracciamento SEUR: numero, stati spagnoli e punti Pickup
 description: Segui un pacco SEUR dalla Spagna verso l’Italia o la Svizzera: formato del codice, significato degli stati in spagnolo, punti Pickup, dogana e assistenza.
 slug: tracciamento-seur
 published: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 SEUR è un corriere espresso spagnolo del gruppo Geopost, lo stesso di [BRT](carrier:brt) in Italia e di [DPD Svizzera](carrier:dpd-ch). Puoi seguire la spedizione senza account nell’area miSEUR su seur.com, tramite link SEUR o incollando il codice qui sopra.
@@ -83,7 +83,7 @@ Per SEUR usa il supporto di miSEUR su seur.com. Per la rete Geopost locale:
 - **Italia ([BRT](carrier:brt)):** supporto su [services.brt.it](https://services.brt.it/en/support) e [FAQ BRT](https://www.brt.it/en/customer-service/faq/).
 - **Svizzera ([DPD Svizzera](carrier:dpd-ch)):** `058 311 13 13` (lun.–ven. 8:00–18:00, max. 0,08 CHF/min) o [pagina di supporto](https://www.dpd.com/ch/it/centro-supporto/la-richiesta/).
 
-> Nel febbraio 2021 l’INCIBE ha segnalato SMS truffa a nome SEUR con link a un sito falso che chiedeva un piccolo pagamento per rubare i dati della carta: non seguire il link, digita l’indirizzo di SEUR nel browser e contatta subito la banca se hai inserito la carta.
+> Nel febbraio 2021 l’INCIBE ha segnalato SMS truffa a nome SEUR con link a un sito falso che chiedeva un piccolo pagamento per rubare i dati della carta: non seguire il link, digita l’indirizzo di SEUR nel browser e contatta subito la banca se hai inserito la carta. L’11 dicembre 2026 SEUR ha confermato un accesso non autorizzato a dati personali: possono essere coinvolti nomi, indirizzi postali, numeri di telefono e indirizzi e-mail ([il suo comunicato, in spagnolo](https://www.seur.com/es/informacion-servicios/)). Un messaggio falso che chiede denaro o dati può quindi sembrare più credibile del solito.
 
 ## Seguire un pacco SEUR con Peek
 

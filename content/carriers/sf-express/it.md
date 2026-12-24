@@ -3,7 +3,7 @@ title: Tracciamento SF Express: numero, stati, dogana e consegna
 description: Traccia un pacco SF Express dalla Cina: numero a 12 cifre o con SF, significato degli stati in inglese, consegna SF International, dogana e contatti.
 slug: tracciamento-sf-express
 published: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 SF Express (顺丰, abbreviato in SF) è un gruppo logistico cinese fondato nel 1993 con sede a Shenzhen. Il suo ramo internazionale, SF International, spedisce pacchi all’estero per aziende, negozi online e privati. Ogni sito regionale di SF ha una propria pagina di ricerca: www.sf-express.com per la Cina continentale, htm.sf-express.com per Taiwan e www.sf-international.com per la rete internazionale. In alternativa puoi incollare il numero nel riquadro qui sopra.
@@ -82,7 +82,7 @@ Al 17 novembre 2026 SF International non indica alcun numero telefonico né una 
 
 Sulla pagina mondiale dei contatti di SF International sono elencate tra le altre queste linee telefoniche, con orari espressi nell’ora locale (Cina, Hong Kong e Taiwan sono avanti di 7 ore rispetto all’ora italiana e svizzera in inverno, di 6 in estate):
 
-- **Cina continentale**: `95338`, dall’estero `+86 755 95338`, tutti i giorni dalle 8:00 alle 21:00.
+- **Cina continentale**: `95338`, dall’estero `+86 755 95338`, tutti i giorni dalle 8:00 alle 21:00 (dalle 9:00 alle 20:00 per E-Parcel ed E-Commerce Express).
 - **Hong Kong**: `273 00 273`, dall’estero `+852 2730 0273`, dal lunedì al venerdì dalle 8:00 alle 20:30, fine settimana e festivi dalle 8:00 alle 20:00.
 - **Taiwan**: `412 8830` (anteponendo `02` da cellulare), dall’estero secondo SF `+886 412 8830`, dal lunedì al venerdì dalle 8:00 alle 20:00 e il sabato dalle 8:00 alle 17:30.
 

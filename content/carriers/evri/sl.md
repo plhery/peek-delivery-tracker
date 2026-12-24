@@ -3,7 +3,7 @@ title: Evri sledenje: statusi, ParcelShopi in zamujene dostave
 description: Sledite paketu Evri ali dostavi v ParcelShop (nekdanji Hermes UK): 16-znakovna številka, združitev Evri Group / DHL, noreply.priority@evri.com in 0330 808 5456.
 slug: evri-sledenje-posiljki
 published: 2026-12-01
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Evri je britanski dostavljavec paketov, prej znan kot Hermes UK (preimenovan marca 2022) in zdaj del skupine Evri Group po združitvi z DHL eCommerce UK oktobra 2025 (ohranjenim kot ločeno omrežje, ki se preimenuje v Evri Premium). Dostavo na dom, v paketomat Locker ali v ParcelShop spremljajte na [evri.com](https://www.evri.com/track-a-parcel) s 16-znakovno številko za sledenje ali 8-mestno številko z obvestila o dostavi (calling card) oziroma prilepite črtno kodo ali povezavo zgoraj. Za zadeve, ki jih služba za stranke ni rešila (0330 808 5456, e-pošta ali klepet v aplikaciji Evri), gumb »Tell us straight« na strani Evri pošlje e-pošto njegovi vodstveni ekipi na noreply.priority@evri.com.
@@ -64,7 +64,7 @@ Evri navaja te kanale za Združeno kraljestvo (prebrano 17. decembra 2026) in no
 
 - **Klepet** s svetovalcem v živo v aplikaciji Evri, ko se prijavite (More, nato Get help & support).
 - **E-pošta** 24/7 z gumbom »Email us« na [evri.com/contact-us](https://www.evri.com/contact-us), z odgovorom v 4 delovnih urah ali hitreje.
-- **Telefon** 0330 808 5456, odprt 24/7, s svetovalci od ponedeljka do petka od 8. do 16. ure in v soboto od 8. do 14. ure (druge Evrijeve strani navajajo drugače). Imejte pri roki številko za sledenje, številko potrdila ParcelShopa (`P` in sedem števk) ali številko z obvestila o dostavi: če nimate nobene od njih, Evri navaja, da morda ne boste dobili zveze. Najprej se oglasi glasovni pomočnik, Evri pa odgovori v 24 urah ali hitreje. GOV.UK navaja, da klici na številke 03 stanejo približno enako kot na številke 01 in 02.
+- **Telefon** 0330 808 5456, odprt 24/7, s svetovalci od ponedeljka do petka od 8. do 16. ure in v soboto od 8. do 14. ure (po britanskem času; druge Evrijeve strani navajajo drugače). Imejte pri roki številko za sledenje, številko potrdila ParcelShopa (`P` in sedem števk) ali številko z obvestila o dostavi: če nimate nobene od njih, Evri navaja, da morda ne boste dobili zveze. Najprej se oglasi glasovni pomočnik, Evri pa odgovori v 24 urah ali hitreje. GOV.UK navaja, da klici na številke 03 stanejo približno enako kot na številke 01 in 02.
 - **Tell us straight:** če služba za stranke ni mogla pomagati, pišite na noreply.priority@evri.com s to zadevo, da dosežete vodstveno ekipo Evrija.
 
 > E-pošta družbe Evri običajno prihaja z domen @evri.com, @hermes-europe.co.uk ali @myhermes.co.uk; njen celoten seznam dodaja @custhelp.com, @globalco.uk, @globaleco.app in poddomene vseh šestih. Njena SMS-sporočila prihajajo samo od pošiljatelja »Evri«, nikoli z mobilne številke, nikoli vas ne prosijo za prestavitev dostave, plačilo za to ali namestitev aplikacije in vodijo samo do sledenja `evri.link`, za katerega Evri opozarja, da ga je vseeno mogoče ponarediti. Sumljivo SMS-sporočilo brezplačno posredujte na 7726. Več v članku [goljufiva SMS-sporočila o paketih](guide:delivery-scam-texts).

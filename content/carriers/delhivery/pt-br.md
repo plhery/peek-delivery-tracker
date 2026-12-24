@@ -3,7 +3,7 @@ title: Rastreamento Delhivery: códigos AWB, status e atendimento
 description: Rastreie encomendas Delhivery na Índia e no exterior: formato do código AWB, significado de RTO e outros status, entregas não realizadas, reclamações e atendimento.
 slug: rastreamento-delhivery
 published: 2026-11-25
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A Delhivery é uma empresa de logística indiana que se define como a maior provedora logística totalmente integrada da Índia. Ela entrega pedidos online de marketplaces e lojas para mais de 18.850 códigos postais e despacha da Índia para mais de 220 países e territórios. Rastreie uma encomenda na [página de rastreamento da Delhivery](https://www.delhivery.com/tracking) com o número AWB, o ID do pedido, um LRN ou seu número de celular, ou cole o AWB na caixa acima. O AWB vem do remetente: em compras online, procure no SMS ou e-mail de envio da loja, ou pergunte ao vendedor.
@@ -44,7 +44,7 @@ O rastreamento da Delhivery tem uma barra de etapas e a lista de eventos ocorrid
 
 ## Entrega Delhivery na Índia: ligações, ausências e endereço
 
-**Quem entrega.** A rede própria da Delhivery: mais de 4.500 centros diretos de entrega, presença em todos os estados e 99,5% dos códigos postais cobertos, incluindo o Nordeste da Índia e Jammu e Caxemira. Segundo a empresa, essa rede opera 24 horas por dia, 7 dias por semana, 365 dias por ano.
+**Quem entrega.** A rede própria da Delhivery: mais de 5.000 centros diretos de entrega, presença em todos os estados e 99,5% dos códigos postais cobertos, incluindo o Nordeste da Índia e Jammu e Caxemira. Segundo a empresa, essa rede opera 24 horas por dia, 7 dias por semana, 365 dias por ano.
 
 **Ligações e mensagens.** Os termos da Delhivery dizem que ela ou parceiros podem ligar, enviar SMS ou mandar mensagem e ligar pelo WhatsApp para combinar a entrega, checar disponibilidade e resolver problemas, e que essas chamadas podem ser gravadas. Lojas também podem autorizar a Delhivery a confirmar pedidos por ligação automatizada com IA ou WhatsApp.
 

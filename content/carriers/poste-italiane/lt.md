@@ -3,7 +3,7 @@ title: Poste Italiane sekimas: numeriai, būsenos ir atsiėmimas
 description: Sekite Poste Italiane siuntą: sekimo kodų formatai, itališkų būsenų vertimai, nepavykęs pristatymas ir Punto Poste, muitinės mokesčiai ir telefonas.
 slug: poste-italiane-siuntos-sekimas
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Poste Italiane yra Italijos nacionalinis paštas, įsikūręs Romoje, pristatantis vietines siuntas iš Italijos parduotuvių bei į Italiją atvykstančias tarptautines siuntas. Įklijuokite savo sekimo kodą („codice spedizione“) į aukščiau esantį laukelį, įveskite jį skiltyje „Cerca Spedizioni“ svetainėje poste.it arba patikrinkite Poste Italiane programėlėje — kodas pateikiamas siuntėjo kvite arba parduotuvės išsiuntimo el. laiške.
@@ -67,7 +67,7 @@ Poste puslapiai nieko nesako apie sekimą, kuris nustojo judėti. Pradėkite nuo
 
 Skundą gali pateikti ir siuntėjas, ir gavėjas, tačiau kompensacija atitenka siuntėjui, nebent jis oficialiai jos atsisako jūsų naudai, todėl internetiniam užsakymui parduotuvė yra greitesnis kelias. Siuntai iš užsienio Poste pataria siuntėjui kreiptis į išsiuntimo šalies paštą. Apie pažeidimą praneškite pristatymo metu: priimkite siuntą su „consegna cautelare“ forma arba jos atsisakykite.
 
-Terminai priklauso nuo siuntėjo paslaugos: Crono ir Poste Delivery Business — 20 kalendorinių dienų po to, kai Poste paėmė siuntą iš siuntėjo; Poste Delivery Standard — nuo 6-osios darbo dienos po išsiuntimo iki 3 mėnesių. Pateikite skundą internetu per siuntų skundų formą, sertifikuotu el. paštu (PEC) su Poste skundo laišku, registruotu laišku adresu Casella Postale 160, 00144 Roma arba pašto skyriuje. Poste chartija žada atsakymą per 45 dienas, vėliau taikinimą, o po to reguliuotoją AGCOM. Siunta, [pažymėta kaip pristatyta, bet negauta](guide:delivered-not-received), eina tuo pačiu keliu: Poste nenurodo kitos tvarkos.
+Terminai priklauso nuo siuntėjo paslaugos: Crono ir Poste Delivery Business — 20 kalendorinių dienų po to, kai Poste paėmė siuntą iš siuntėjo; Poste Delivery Standard — nuo 6-osios darbo dienos po išsiuntimo iki 3 mėnesių. Pateikite skundą internetu per siuntų skundų formą, sertifikuotu el. paštu (PEC, reclamiretail@postecert.it) su Poste skundo laišku, registruotu laišku adresu Casella Postale 160, 00144 Roma arba pašto skyriuje. Poste chartija žada atsakymą per 45 dienas, vėliau taikinimą, o po to reguliuotoją AGCOM. Siunta, [pažymėta kaip pristatyta, bet negauta](guide:delivered-not-received), eina tuo pačiu keliu: Poste nenurodo kitos tvarkos.
 
 ## Poste Italiane kontaktinis numeris ir klientų aptarnavimas anglų kalba
 
@@ -78,7 +78,7 @@ Poste kanalai, kaip nurodyta poste.it 2026 m. spalio 11 d.:
 - **El. paštas:** assistenza.spedizioni@posteitaliane.it, arba forma angliškame puslapyje [Contact us](https://www.poste.it/assistenza/scrivici-en).
 - **Pokalbių langas:** skaitmeninis Poste asistentas svetainėje poste.it, visą parą.
 
-> Poste įspėja, kad jos tikrose žinučių gijose gali pasirodyti suklastotos SMS žinutės. Nespauskite jų nuorodų: patys įveskite www.poste.it. Poste niekada neprašo kortelės duomenų, kodų ar slaptažodžių.
+> Poste įspėja, kad jos tikrose žinučių gijose gali pasirodyti suklastotos SMS žinutės. Nespauskite jų nuorodų: patys įveskite www.poste.it. Poste niekada neprašo kortelės duomenų, kodų ar slaptažodžių. Apie įtartinas žinutes praneškite adresu antiphishing@posteitaliane.it.
 
 ## Poste Italiane siuntų sekimas su Peek
 

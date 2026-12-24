@@ -3,7 +3,7 @@ title: Rastreamento Venipak: status, armários e entregas
 description: Rastreie uma encomenda Venipak na Lituânia, Letônia ou Estônia: formato V…E…, significado dos status, armários, pontos de retirada e contatos.
 slug: venipak-tracking
 published: 2026-11-27
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 A Venipak é uma transportadora que entrega encomendas de lojas na Lituânia, Letônia e Estônia — na sua porta, em um de seus armários ou em um ponto de retirada. Digite o código na página de rastreamento da Venipak do seu país ou cole-o na caixa acima. Ele vem da loja ou, na Lituânia, por SMS da própria Venipak.
@@ -51,7 +51,7 @@ A Venipak não publica glossário de status, e nenhum status de entrega não rea
 
 **Mudança de endereço.** Possível a partir do dia útil seguinte à coleta: informe o novo endereço ao atendimento por e-mail ou telefone, e a entrega ocorre um dia útil depois. O FAQ da Lituânia permite alterar até no próprio dia da entrega, transferindo-a para o próximo dia útil.
 
-**Armários.** Um SMS chega no instante em que o pacote entra no armário (na Estônia, SMS ou e-mail conforme os dados passados pelo remetente). Retire em 3 a 5 dias corridos (a data exata consta na mensagem) usando o PIN do SMS ou o QR code do e-mail. Se o armário estiver com defeito ou sem compartimento do tamanho certo, o pacote vai para o mais próximo disponível: confira a mensagem.
+**Armários.** Assim que o pacote entra no armário, chega um SMS ou um e-mail, conforme os dados passados pelo remetente. Retire em 3 a 5 dias corridos (a data exata consta na mensagem) usando o PIN do SMS ou o QR code do e-mail. Se o armário estiver com defeito ou sem compartimento do tamanho certo, o pacote vai para o mais próximo disponível: confira a mensagem.
 
 **Pontos de retirada** são lojas ou centros de serviço abertos em dias úteis e fins de semana para pacotes grandes demais para armários. A Venipak informa 5 dias úteis em uma página e 5 dias corridos em outra: siga a data do seu SMS. O prazo não pode ser estendido, e pacotes não retirados voltam ao remetente.
 

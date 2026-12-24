@@ -3,7 +3,7 @@ title: Sledenje J&T Express Australia: številke JTAU in statusi
 description: Sledi paketu J&T Express Australia: kako je videti številka JTAU, kaj pomeni vsak status in kaj storiti ob zamudi, izgubi ali nedostavi.
 slug: jt-express-australia-sledenje-posiljki
 published: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-24
 ---
 
 J&T Express Australia (J&T Express Australia Pty Ltd, Villawood NSW) je avstralska veja družbe J&T Express, paketne skupine za znamko J&T v jugovzhodni Aziji in na Kitajskem. V Avstraliji dostavlja pakete za spletne platforme, blagovne znamke in trgovce, vključno z naročili iz tujine po carinjenju. Če je trgovina naročilo poslala z J&T, se sledilna številka začne z `JTAU`: prilepi jo v zgornje polje ali jo preveri v [lastnem sledilniku J&T](https://www.jtexpress.au/tracking). Številko ima trgovina, ki je poslala naročilo, v e-pošti o odpremi ali na strani naročila.
@@ -88,7 +88,7 @@ Kot je navedeno na [kontaktni strani J&T](https://www.jtexpress.au/contact):
 - **Telefon:** 13 18 18, delovni čas od 08:00 do 20:00. Stran ne navaja dni.
 - **E-pošta:** service@jtexpress.au.
 
-Drugi naslovi na strani so za podjetja (business@jtexpress.au) in morebitne dostavne partnerje (partner@jtexpress.au). Obvestilo o zasebnosti J&T navaja, da sta njegov klicni center in podpora strankam v Maleziji in na Filipinih.
+Drugi naslov na strani je za podjetja (business@jtexpress.au). Obvestilo o zasebnosti J&T navaja, da sta njegov klicni center in podpora strankam v Maleziji in na Filipinih.
 
 Pri spletnem naročilu obvesti tudi trgovino: dostavo pri J&T je naročila ona. Pri naročilu na tržnici uporabi pomoč na strani naročila. Pri paketu, ki se je ustavil, povezava "Get help from J&T Express Australia" v Peeku odpre kontaktno stran J&T.
 
@@ -128,7 +128,7 @@ Da. Njeno obvestilo o zasebnosti navaja, da vozniki fotografirajo paket in mesto
 
 :::sources
 - [J&T Express Australia: Track & Trace](https://www.jtexpress.au/tracking) – sledilnik, tracking ali waybill number, `No tracking records yet`
-- [J&T Express Australia: Contact Us](https://www.jtexpress.au/contact) – telefon 13 18 18, delovni čas, e-pošta za stranke, podjetja in partnerje; spletne platforme, blagovne znamke in trgovci
+- [J&T Express Australia: Contact Us](https://www.jtexpress.au/contact) – telefon 13 18 18, delovni čas, e-pošta za stranke in podjetja; spletne platforme, blagovne znamke in trgovci
 - [J&T Express Australia: Delivery Partners](https://www.jtexpress.au/career) – dostavni partnerji po Avstraliji za dostavo zadnjega kilometra in prevzem
 - [J&T Express Australia: About Us](https://www.jtexpress.au/about) – skupina J&T Express, 01519.HK, ustanovljena v Indoneziji leta 2015, jugovzhodna Azija in Kitajska
 - [J&T Express Australia: Privacy Notice](https://www.jtexpress.au/privacy-policy) – ime podjetja in registrirana pisarna; podatki prejemnika od pošiljateljev in tržnic; dokazilo o dostavi, fotografije in SMS povezava; navodila proti fotografiranju in kontakt za zasebnost; preiskave; dokazilo o dostavi pošiljateljem; ponudniki podpore v Maleziji in na Filipinih

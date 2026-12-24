@@ -3,7 +3,7 @@ title: Rastreamento APC Overnight: códigos, status e entregas
 description: Rastreie encomendas da APC no Reino Unido: código de 7 dígitos e de 22 dígitos, o que significa Carded, como reagendar entregas não realizadas e contatar depósitos.
 slug: apc-overnight-tracking
 published: 2026-11-26
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 A APC Overnight — que hoje se apresenta como The APC — é a maior rede independente de encomendas do Reino Unido, reunindo mais de 90 depósitos locais que entregam, em sua maioria, no próximo dia útil. Rastreie no APC Choice usando o número da remessa e seu código postal, ou cole o código longo de 22 dígitos ou o link de rastreamento na caixa acima. O número aparece na confirmação de envio do remetente, no e-mail ou SMS da APC ou da loja, ou no cartão "Sorry we missed you" deixado pela APC.
@@ -59,7 +59,7 @@ O APC Choice permite alterações até a entrega, mesmo após cartão deixado. C
 
 **Local seguro:** a APC só pode deixar sem assinatura com permissão do remetente ou sua pelo APC Choice quando liberado. Endereços comerciais não têm opção de local seguro ou vizinho, e tentativas neles começam a partir das 8h (horário do Reino Unido).
 
-**Após um cartão:** o motorista não consegue tentar novamente no mesmo dia, e a retirada no depósito também não é possível no mesmo dia. Você pode reagendar mais uma vez após a primeira tentativa, mantendo o mesmo serviço; upgrades para horário marcado ou sábado dependem do remetente.
+**Após um cartão:** o motorista não consegue tentar novamente no mesmo dia, e a retirada no depósito também não é possível no mesmo dia. Você pode reagendar mais uma vez após a primeira tentativa, mantendo o mesmo serviço (se escolheu a data errada, fale com o depósito local para mudá-la); upgrades para horário marcado ou sábado dependem do remetente.
 
 **Retirada no depósito:** solicite antes das 19h (horário do Reino Unido) para retirar no dia seguinte e leve documento de identidade e comprovante de endereço. Confira antes o horário de funcionamento do depósito.
 

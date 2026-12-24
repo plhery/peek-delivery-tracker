@@ -3,7 +3,7 @@ title: Lietuvos paštas paki jälgimine: staatused ja pakiautomaadid
 description: Jälgi Lietuvos paštase (LP Express / Unisend) pakki eesti keeles: jälgimisnumber, staatuste tähendus, pakiautomaadid, hoiutähtajad, nõuded ja kontaktid.
 slug: lietuvos-pastas-paki-jalgimine
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-24
 ---
 
 Lietuvos paštas (Leedu Post) on Leedu riiklik postiettevõte ning LP Express on selle kaubamärk pakiautomaatidele, kulleritele ja iseteeninduses saatmisele. Jälgi pakki lehel [lpexpress.lt/track](https://lpexpress.lt/track), kus saab valida ka eesti keele, või kleebi number ülalolevasse lahtrisse. Number on SMS-is või e-kirjas, mille Lietuvos paštas sulle saadab, või kviitungil, kui panid saadetise ise teele.
@@ -41,7 +41,7 @@ Teised riigitähed tähendavad teist posti: `…LV` on [Latvijas Pasts](carrier:
 | `The parcel has been delivered to the recipient` | Kohale toimetatud või pakiautomaadist välja võetud. |
 | `Sent to receiver` | Pealkiri, mitte samm: teel või ootab pakiautomaadis. |
 
-Kaks neist ajavad inimesi segadusse. Pealkiri `Sent to receiver` püsib alates esimesest sorteerimisskaneeringust kuni paki kättesaamiseni, sealhulgas kogu aja, mil see pakiautomaadis ootab; ainult sündmuserida ütleb, et pakk on valmis. Ja pakiautomaadi real seisab `UNISEND` isegi Leedus asuvate pakiautomaatide puhul, mis kannavad LP EXPRESSi kaubamärki: Unisend on nende nimi Lätis ja Eestis.
+Kaks neist ajavad inimesi segadusse. Pealkiri `Sent to receiver` püsib ka kogu aja, mil pakk pakiautomaadis ootab; ainult sündmuserida ütleb, et pakk on valmis. Ja pakiautomaadi real seisab `UNISEND` isegi Leedus asuvate pakiautomaatide puhul, mis kannavad LP EXPRESSi kaubamärki: Unisend on nende nimi Lätis ja Eestis.
 
 Kui leht ütleb `Your parcel could not be found`, kontrolli numbrit; `Without tracking` tähendab, et saadetis pandi teele ilma jälgimiseta. Leedu piires näitavad teekonda ainult tähitud saadetised. Rohkem lehel [mida jälgimisstaatused tähendavad](guide:tracking-statuses) (inglise keeles).
 
@@ -53,9 +53,9 @@ Kui leht ütleb `Your parcel could not be found`, kontrolli numbrit; `Without tr
 
 **Kuller ukseni.** Kuller ei pea ootama kauem kui 10 minutit; sa annad allkirja kulleri seadmel. Kui kedagi pole kodus, antakse sulle sellest teada SMS-i või e-kirjaga ja pakki hoitakse logistikakeskuses tasuta 7 kalendripäeva alates päevast, mil see esimest korda kohaletoimetamisele läks.
 
-**Postkontori saadetised.** Tähitud saadetised tuuakse sinu aadressile üks kord; kui oled ära, tuleb teade postkasti, e-kirja või SMS-iga. Võta see kaasa koos isikut tõendava dokumendiga. TAI-16 reeglite järgi ootavad pakid ja kirjad 30 päeva alates teatele järgnevast päevast; `post.lt` KKK ütleb üks kalendrikuu, kui saatja lepingus pole teisiti määratud.
+**Postkontori saadetised.** Tähitud saadetised tuuakse sinu aadressile üks kord; kui oled ära, tuleb teade postkasti, e-kirja või SMS-iga. Võta see kaasa koos isikut tõendava dokumendiga. TAI-16 reeglite järgi ootavad pakid ja kirjad 30 päeva alates teatele järgnevast päevast; `post.lt` KKK ütleb üks kalendrikuu, kui saatja lepingus pole teisiti määratud. Sama KKK järgi ootavad ökonoomsed saadetised (`Ekonomiška siunta`) ja Leedu-sisesed kiirsaadetised ainult 7 päeva, rahvusvahelised kiirsaadetised 15.
 
-**Väljastpoolt EL-i.** Lietuvos paštas palub imporditasud maksta LP EXPRESSi iseteeninduses 7 kalendripäeva jooksul alates makseteatest, vastasel juhul läheb pakk tagasi saatjale. Kui tasu on makstud, saadetakse see edasi postkontorisse või pakiautomaati ja seal pole enam midagi maksta. Kui Lietuvos paštas deklareerib paki sinu eest, küsib ta kuni €150 väärtuses €6,99 ja üle selle või tavadeklaratsiooni puhul €30, millele lisandub 21% impordikäibemaks kaupadelt ja saatmiselt. Kui deklareerid ise või pood kogus käibemaksu kassas (IOSS), on tema tasu €2. Alates 1. juulist 2026 kehtib väljastpoolt EL-i internetist ostetud kaupadele kuni €150 väärtusega pakkides €3 EL-i tollimaks ühe kaubaartikli kohta; alates 1. novembrist 2026 lisandub neile väärtusest sõltumata ka €2 liidu käitlustasu ühe artikli kohta. Artikkel on pakis olevad kaubad, millel on sama tariifiklassifikatsioon, kirjeldus ja vajaduse korral päritolu. Vaata [tollis kinni peetud pakid](guide:customs) (inglise keeles).
+**Väljastpoolt EL-i.** Anna Lietuvos paštasele deklareerimiseks vajalikud andmed või vali ise deklareerimine 14 päeva jooksul alates esimesest SMS-ist või e-kirjast (21 päeva, kui tal on ainult sinu aadress ja ta jätab paberteate), muidu läheb pakk tagasi saatjale. Lietuvos paštas palub imporditasud maksta LP EXPRESSi iseteeninduses 7 kalendripäeva jooksul alates makseteatest, vastasel juhul läheb pakk tagasi saatjale. Kui tasu on makstud, saadetakse see edasi postkontorisse või pakiautomaati ja seal pole enam midagi maksta. Kui Lietuvos paštas deklareerib paki sinu eest, küsib ta kuni €150 väärtuses €6,99 ja üle selle või tavadeklaratsiooni puhul €30, millele lisandub 21% impordikäibemaks kaupadelt ja saatmiselt. Kui deklareerid ise või pood kogus käibemaksu kassas (IOSS), on tema tasu €2. Alates 1. juulist 2026 kehtib väljastpoolt EL-i internetist ostetud kaupadele kuni €150 väärtusega pakkides €3 EL-i tollimaks ühe kaubaartikli kohta; alates 1. novembrist 2026 lisandub neile väärtusest sõltumata ka €2 liidu käitlustasu ühe artikli kohta. Lietuvos paštas lisab selle sinu makstavatele tasudele, €2 iga kaubakategooria eest, kuid mitte kuni €45 kingitustele. Artikkel on pakis olevad kaubad, millel on sama tariifiklassifikatsioon, kirjeldus ja vajaduse korral päritolu. Vaata [tollis kinni peetud pakid](guide:customs) (inglise keeles).
 
 ## Lietuvos paštase pakk hilineb, kadus või saadeti tagasi
 
@@ -97,7 +97,7 @@ LP Express on nimi, mida Lietuvos paštas kasutab Leedus oma pakiautomaatide, ku
 
 ### Kas Lietuvos paštase jälgimine on saadaval eesti või inglise keeles?
 
-Jah, lehel `lpexpress.lt/track`: lülita keel ümber eesti, inglise, leedu või läti keelele. Lehel `post.lt` endal eesti- ega ingliskeelset versiooni pole.
+Jah, lehel `lpexpress.lt/track`: lülita keel ümber eesti, inglise, leedu või läti keelele. `post.lt` ise on leedu keeles; selle EN-nupp näitab ainult Google'i masintõlget.
 
 ### Kas ma saan Lietuvos paštasega jälgida rahvusvahelist pakki?
 
@@ -115,7 +115,7 @@ Lietuvos paštas ütleb, et pakiautomaadipakk jõuab Leedus pakiautomaati tavali
 - [Lietuvos paštas: LP EXPRESS paštomatai](https://www.post.lt/lt/duk/lp-express-pastomatai) – 72 tundi, 4-päevane ümbersuunamine, 15 päeva liiga suure paki puhul, imporditasude ettemaks
 - [Lietuvos paštas: Siuntų siuntimas paštomatu](https://www.post.lt/lt/lp-express-pastomatai) – LP EXPRESSi ja Unisendi nimed, umbes 1500 pakiautomaati, PIN-teade, järgmine tööpäev
 - [Lietuvos paštas: Pašto paslaugų teikimo nesutartiniams naudotojams taisyklės TAI-16](https://www.post.lt/sites/default/files/Dokumentai/PA%C5%A0TO%20PASLAUG%C5%B2%20TEIKIMO%20TAISYKL%C4%96S.pdf) – `CC` ja `CH`, kullerireeglid, 7-päevane hoidmine, 30 päeva postkontoris, üks kord kohale toomine, isikut tõendav dokument, kahjustus, maksmine 7 päeva jooksul
-- [Lietuvos paštas: Siuntų deklaravimas](https://www.post.lt/lt/siuntu-deklaravimas) – deklareerimistasud, käibemaks, 7 päeva maksmiseks
+- [Lietuvos paštas: Siuntų deklaravimas](https://www.post.lt/lt/siuntu-deklaravimas) – 14 või 21 päeva andmete esitamiseks, deklareerimistasud, käibemaks, 7 päeva maksmiseks, käitlustasu puudub kuni €45 kingitustel
 - [Lietuvos paštas: Kontaktai](https://www.post.lt/lt/kontaktai) – telefoninumbrid, lahtiolekuajad, kõne hind, e-post, vestlus
 - [Lietuvos paštas: Rašykite mums](https://www.post.lt/rasykite-mums) – kontaktivorm, nõuete ja otsingute vahekaardid
 - [Lietuvos paštas: Būkite atsargūs, Lietuvos paštu apsimetantys sukčiai](https://www.post.lt/lt/apie-mus/naujienos/bukite-atsargus-lietuvos-pastu-apsimetantys-sukciai-gviesiasi-pinigu-ir-duomenu) – võlts-SMS-ide hoiatus, saatjanimed, prevencija@post.lt

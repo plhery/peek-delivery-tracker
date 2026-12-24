@@ -3,7 +3,7 @@ title: GEODIS Sendungsverfolgung: 1G-Nummer, Status & Kontakt
 description: GEODIS-Sendung verfolgen: wo die 1G-Sendungsnummer steht, was die französischen Statusmeldungen heißen, wie du die Zustellung änderst und Kontakt.
 slug: geodis-sendungsverfolgung
 published: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 GEODIS ist ein französischer Transport- und Logistikkonzern, der seit 2008 zu 100 % zur französischen Staatsbahn SNCF gehört. Sein Paket- und Palettennetz (*Distribution & Express*) liefert Bestellungen in Frankreich und im europäischen Straßenverkehr aus. Eine solche Sendung verfolgst du ohne Konto in GEODIS’ Empfängerbereich (*Espace destinataire*) unter [espace-client.geodis.com/services/destinataires/](https://espace-client.geodis.com/services/destinataires/) mit der 12-stelligen `1G`-Sendungsnummer – oder direkt im Suchfeld oben auf dieser Seite. Das Portal *Mon espace GEODIS* ist dagegen für Versender mit Kundenkonto gedacht.
@@ -73,7 +73,7 @@ Den Beförderungsvertrag mit GEODIS hat der Absender geschlossen – bei Problem
 
 **Beschädigt oder unvollständig.** Prüfe die Ware im Beisein des Fahrers und vermerke konkrete, begründete Vorbehalte (*réserves précises et motivées*) auf dem Papier- oder digitalen Lieferschein. Der Empfängerbereich weist darauf hin, dass das Transportrecht eine schriftliche Meldung von Schäden oder Fehlmengen innerhalb von drei Tagen nach der Zustellung erlaubt; ohne ordnungsgemäße Vorbehalte schließen GEODIS’ Bedingungen Ansprüche gegen den Frachtführer aus. Mehr dazu unter [Paket beschädigt](guide:damaged-parcel) – und melde den Schaden parallel dem Verkäufer.
 
-**Beschwerde zur Zustellung.** GEODIS’ französische Bedingungen bitten Verbraucher, sich zuerst an den Verkäufer zu wenden, danach an den Kundendienst des ausführenden GEODIS-Betriebs oder per E-Mail an `dpm@geodis.com`. Kommt innerhalb von 2 Monaten keine Antwort oder bleibt der Streit offen, nennt GEODIS die französische Verbraucherschlichtungsstelle *Médiation de la consommation AME Conso* (197 Boulevard Saint Germain, 75007 Paris).
+**Beschwerde zur Zustellung.** GEODIS’ französische Bedingungen bitten Verbraucher, sich zuerst an den Verkäufer zu wenden, danach an den Kundendienst des ausführenden GEODIS-Betriebs oder per E-Mail an `dpm@geodis.com`. Kommt innerhalb von 2 Monaten keine Antwort oder bleibt der Streit offen, nennt GEODIS die französische Verbraucherschlichtungsstelle *Médiation de la consommation AME Conso*, heute [Avenir Conso](https://www.avenir-conso.com/) (197 Boulevard Saint Germain, 75007 Paris).
 
 ## GEODIS Kontakt und Kundenservice
 

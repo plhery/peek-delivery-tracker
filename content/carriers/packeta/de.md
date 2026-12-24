@@ -3,7 +3,7 @@ title: Packeta Sendungsverfolgung: Z-Nummer, Status und Abholung
 description: Packeta-Paket in Deutschland verfolgen: wie die Z-Nummer aussieht, was die Status heißen, wie lange der Pick-Up Point dein Paket aufhebt und wen du fragst.
 slug: packeta-sendungsverfolgung
 published: 2026-10-26
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Packeta bringt Bestellungen aus Online-Shops an Abholstellen oder direkt an deine Adresse. Dahinter steht die Packeta Group, die 2010 in Tschechien als Zásilkovna begann und heute unter anderem in der Slowakei, Ungarn, Polen und Rumänien tätig ist. In Deutschland ist das die Packeta eCommerce GmbH in Leipzig. Dein Paket verfolgst du in [Packetas Sendungsverfolgung](https://tracking.packeta.com/de/), in der Packeta-App oder oben im Feld. Die Sendungsnummer besteht aus einem `Z` und zehn Ziffern. Sie steht in der E-Mail oder SMS von Packeta und in der App.
@@ -47,7 +47,7 @@ Am letzten Abholtag zeigt Packetas Sendungsverfolgung den Hinweis „Letzter Tag
 
 ## Zustellung in Deutschland: Pick-Up Point oder Adresse
 
-Laut AGB liefert Packeta an eine Abholstelle, die Packeta selbst oder ein Vertragspartner betreibt, oder an eine Adresse. Eigene Pick-Up Points zählt die Startseite von packeta.de nur in Tschechien, der Slowakei, Ungarn und Rumänien, Z-BOX-Automaten nur in Tschechien, der Slowakei und Ungarn. Für Deutschland zählt sie 17.239 Pick-Up Points von Partnern. An einem davon wartet dein Paket, oder es kommt an deine Adresse.
+Laut AGB liefert Packeta an eine Abholstelle, die Packeta selbst oder ein Vertragspartner betreibt, oder an eine Adresse. Eigene Pick-Up Points zählt die Startseite von packeta.de nur in Tschechien, der Slowakei, Ungarn und Rumänien, Z-BOX-Automaten nur in Tschechien, der Slowakei und Ungarn. Die ungarischen heißen seit 2026 [FOXPOST Z-BOX](https://foxpost.hu/a-box-es-z-box-utmutato) und öffnen mit dem sechsstelligen Code aus der Benachrichtigung oder der FOXPOST-App, nicht mehr mit der Packeta-App. Für Deutschland zählt sie 17.239 Pick-Up Points von Partnern. An einem davon wartet dein Paket, oder es kommt an deine Adresse.
 
 **Wer zustellt.** Eigene Fahrer setzt Packeta laut FAQ in Tschechien ein, in anderen Ländern arbeitet es mit Dutzenden externen Partnern. Vom Depot geht ein Paket laut packeta.de zu dir oder an einen ausländischen Versanddienstpartner. Welcher Partner in Deutschland zustellt, sagt packeta.de nicht. Die Übergabe zeigt die Sendungsverfolgung mit `The parcel has been handed over to the carrier…`.
 

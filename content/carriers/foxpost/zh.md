@@ -3,7 +3,7 @@ title: 匈牙利 Foxpost 物流查询：单号、状态、快递柜与客服
 description: 查询匈牙利 Foxpost 包裹：CLFOX 与 66639 单号来源、匈语状态中文对照、快递柜 5 天保管期、Z-Pont 取件及客服联系。
 slug: foxpost-tracking
 published: 2026-11-26
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Foxpost 是匈牙利的包裹快递服务商，负责在匈牙利全境将包裹派送至其智能快递柜和收件人地址；自 2026 年 1 月起已合并整合 Packeta Hungary。你可以在 [foxpost.hu](https://foxpost.hu/csomagkovetes/) 查件，或直接将单号粘贴到上方输入框。包裹单号位于包裹创建时 Foxpost 发给你的邮件末尾，通常以 `CLFOX` 开头。
@@ -67,7 +67,7 @@ Foxpost 查询页按简短标题、日期时间和一句说明展示每个步骤
 Foxpost 联系页面公布如下：
 
 - **电话：** `06-1-999-0-369`，匈牙利时间周一、周二、周三、周五 08:00–18:00，周四 08:00–20:00（按国内标准市话计费）。
-- **现场受理：** 1097 Budapest, Könyves Kálmán krt. 12-14, green staircase, 2nd floor，仅限周四 08:00–20:00（匈牙利时间）。
+- **现场受理：** 1097 Budapest, Könyves Kálmán krt. 12-14, green staircase, 2nd floor，仅限周四 07:00–19:00（匈牙利时间）。
 - **书面提交：** [在线联系表单](https://foxpost.hu/kapcsolatfelveteli-urlapok?pageType=c2c)（含查件申请 `Csomag utáni érdeklődés`）与[理赔表单](https://foxpost.hu/reklamacio?pageType=c2c)。Foxpost 未公布客服电子邮箱。如为 Packeta 包裹，请联系 Packeta 客服。
 
 > Foxpost 仅使用 `foxpost.hu` 域名发信。任何非 `foxpost.hu` 结尾的链接均为诈骗；Foxpost 绝不会索要网银登录信息，也不会致电要求你“确认派送”——遇到此类来电请直接挂断。

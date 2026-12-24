@@ -3,7 +3,7 @@ title: Seguimiento GOFO España: códigos GFES/CIES y ayuda
 description: Rastrea tu paquete de GOFO España: códigos GFES y CIES, estados en español, 3 intentos de entrega, 2 semanas de almacenaje, foto POD y contacto.
 slug: seguimiento-gofo-espana
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-24
 ---
 
 GOFO España es la filial española de GOFO, operador logístico de última milla fundado en Estados Unidos en agosto de 2023 que colabora con proveedores de entrega en EE. UU., Canadá, Francia, Países Bajos, Italia y España. En España reparte para marcas de comercio electrónico, minoristas y operadores logísticos; tras tres intentos de entrega fallidos, el paquete vuelve a su centro de distribución y se guarda allí dos semanas. Puedes consultar un envío en la [página de seguimiento de GOFO España](https://www.gofo.com/es/tracking-results/) o pegar el número en el campo superior.
@@ -41,7 +41,7 @@ Según [gofo.com/es/](https://www.gofo.com/es/) y la página de [Atención al Cl
 
 - **Tres intentos y dos semanas de custodia:** GOFO España indica expresamente que los paquetes regresan al centro de distribución tras **tres intentos de entrega fallidos** y se **almacenan de forma segura durante dos semanas**. Contacta antes de que pasen esas dos semanas si necesitas coordinar la entrega o aclarar un error en la dirección.
 - **Foto de prueba de entrega (POD):** en envíos entregados, el portal [gofo.com/es/](https://www.gofo.com/es/) suele mostrar el justificante POD con una fotografía del lugar donde se dejó el paquete y una descripción detallada.
-- **Pedidos desde fuera de la UE y aduanas:** muchos paquetes entregados por GOFO España proceden de tiendas de fuera de la Unión Europea. Conforme a la [Reforma Aduanera de la Comisión Europea](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en), un pedido de fuera de la UE que vale 150 € o menos paga 3 € de derecho de aduana por artículo, y todo pedido de fuera de la UE la tasa de tramitación de la UE de 2 € por artículo, salvo que la tienda los cobrara al comprar. Consulta [paquetes retenidos en aduanas](guide:customs).
+- **Pedidos desde fuera de la UE y aduanas:** muchos paquetes entregados por GOFO España proceden de tiendas de fuera de la Unión Europea. Conforme a la [Reforma Aduanera de la Comisión Europea](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en), un pedido de fuera de la UE que vale 150 € o menos paga 3 € de derecho de aduana por tipo de producto (no por unidad), y todo pedido de fuera de la UE la tasa de tramitación de la UE de 2 € por tipo de producto, salvo que la tienda los cobrara al comprar. Consulta [paquetes retenidos en aduanas](guide:customs).
 
 ## Paquete de GOFO España perdido, dañado o marcado como entregado
 
@@ -98,6 +98,6 @@ Escribe a `cs@es.gofo.com`; la línea telefónica para destinatarios aún aparec
 - [GOFO España: Rastrear](https://www.gofo.com/es/tracking-results/) – consulta de uno o varios paquetes
 - [GOFO España: Atención al Cliente](https://www.gofo.com/es/contact-us/) – `cs@es.gofo.com`, teléfono para destinatarios (próximamente, lunes a viernes `09:00–18:00`) (enlace de ayuda usado por Peek)
 - [GOFO España: Customer Support (inglés)](https://www.gofo.com/es/en/contact-us/) – pasos ante paquete entregado no recibido, foto del portal y reclamaciones vía remitente
-- [Comisión Europea: Reforma Aduanera de la UE](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – derecho de aduana de 3 € por artículo hasta 150 € desde el 1 de julio de 2026 y tasa de tramitación de la UE de 2 € desde el 1 de noviembre de 2026
+- [Comisión Europea: Reforma Aduanera de la UE](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – derecho de aduana de 3 € por tipo de producto hasta 150 € desde el 1 de julio de 2026 y tasa de tramitación de la UE de 2 € desde el 1 de noviembre de 2026
 - [Universal Parcel Scraper: gofo-es](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/gofo-es) – detección `GFES`/`CIES` con dígito de control `gofo-europe`, reglas de enlace `gofo.com/es`, códigos numéricos (`100`, `200`–`208`, `257`/`264`), hora de los escaneos, campos omitidos y URL de ayuda
 :::

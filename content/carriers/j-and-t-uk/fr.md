@@ -3,10 +3,10 @@ title: Suivi J&T Express UK : numéros JTUK et statuts
 description: Suivre un colis J&T Express UK : format du numéro JTUK, signification des statuts de suivi, droits au Royaume-Uni et que faire en cas de retard ou de perte.
 slug: suivi-jt-express-uk
 published: 2026-11-21
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
-J&T Express UK livre des colis au Royaume-Uni. Si une boutique a expédié ta commande avec J&T, le numéro de suivi commence par `JTUK` : colle-le dans le champ ci-dessus ou consulte-le sur le suivi de J&T à l'adresse www.jtexpress.uk/tracking. Le numéro figure dans l'e-mail d'expédition ou sur la page de commande de la boutique. Peek n'ayant pas pu lire le site web de J&T Express UK, cette page s'appuie sur ce que le code de Peek sait du suivi de J&T et sur les sources officielles britanniques.
+J&T Express UK livre des colis au Royaume-Uni. Si une boutique a expédié ta commande avec J&T, le numéro de suivi commence par `JTUK` : colle-le dans le champ ci-dessus ou consulte-le sur le suivi de J&T à l'adresse www.jtexpress.uk/tracking. Le numéro figure dans l'e-mail d'expédition ou sur la page de commande de la boutique. En cas de problème avec une commande, commence par la boutique ; le service client de J&T Express UK répond au +44 (0)333 888 0016 ou à support@jtexpress.uk.
 
 ## Numéro de suivi J&T Express UK : à quoi il ressemble
 
@@ -51,9 +51,9 @@ Dans les historiques présents dans le code de Peek, le livreur de J&T part en t
 
 **Problème d'adresse.** Après `The delivery address is incomplete or incorrect.`, vérifie l'adresse sur ta commande. S'il manque un élément (numéro d'appartement, code postal), préviens aussitôt la boutique qui a réservé l'envoi. Voir [comment modifier une adresse de livraison](guide:change-delivery-address) et [livraison manquée](guide:missed-delivery).
 
-**Tentatives, lieux sûrs et points de retrait.** Peek n'ayant pas pu lire le site web de J&T Express UK, cette page n'indique pas le nombre de tentatives, les règles de dépôt chez un voisin ou en lieu sûr, ni la durée de garde d'un colis non livré. Renseigne-toi auprès du vendeur ou dans tes messages de livraison.
+**Tentatives, lieux sûrs et points de retrait.** Pour un colis indiqué comme livré, la [FAQ de J&T Express UK](https://www.jtexpress.uk/faq) renvoie aux lieux sûrs (devant la porte, boîte aux lettres, garage, jardin, réception) et à un proche, un voisin ou le personnel de l'immeuble : J&T peut donc y laisser ton colis. Elle ne dit ni combien de fois J&T tente la livraison, ni combien de temps un point de retrait garde le colis. Renseigne-toi auprès du vendeur ou dans tes messages de livraison.
 
-**Commandes depuis l'étranger vers le Royaume-Uni.** Selon GOV.UK, pour des marchandises provenant de l'étranger, l'entreprise qui livre te contacte si une TVA, des droits de douane ou des frais de livraison sont dus, en envoyant une facture indiquant le montant exact à payer. Elle garde en général le colis environ 3 semaines, puis le retourne à l'expéditeur faute de paiement. Pour des biens d'une valeur de 135 £ ou moins achetés toi-même (hors produits soumis à accises comme l'alcool, le tabac ou les cigarettes électroniques), le vendeur inclut déjà la TVA dans le prix. Au-dessus de 135 £, tu paies la TVA au transporteur avant la livraison ou au retrait, plus d'éventuels droits de douane selon la marchandise et son origine. L'Irlande du Nord applique des règles propres. Peek n'a pas pu vérifier comment J&T facture les frais d'importation. Voir [colis retenu à la douane](guide:customs).
+**Commandes depuis l'étranger vers le Royaume-Uni.** Selon GOV.UK, pour des marchandises provenant de l'étranger, l'entreprise qui livre te contacte si une TVA, des droits de douane ou des frais de livraison sont dus, en envoyant une facture indiquant le montant exact à payer. Elle garde en général le colis environ 3 semaines, puis le retourne à l'expéditeur faute de paiement. Pour des biens d'une valeur de 135 £ ou moins achetés toi-même (hors produits soumis à accises comme l'alcool, le tabac ou les cigarettes électroniques), le vendeur inclut déjà la TVA dans le prix. Au-dessus de 135 £, tu paies la TVA au transporteur avant la livraison ou au retrait, plus d'éventuels droits de douane selon la marchandise et son origine. L'Irlande du Nord applique des règles propres. La FAQ de J&T Express UK ne dit pas comment J&T facture les frais d'importation. Voir [colis retenu à la douane](guide:customs).
 
 ## Colis J&T Express UK en retard, perdu ou retourné
 
@@ -63,15 +63,15 @@ C'est la boutique qui a choisi J&T : pour un achat en ligne, elle est donc ton p
 
 **Pas encore de suivi.** Un numéro que le suivi de J&T ne connaît pas encore s'affiche comme « En attente de J&T Express UK ». Une boutique peut générer le numéro avant de remettre le colis. Si J&T ne le connaît toujours pas deux jours plus tard et qu'aucune autre source n'a répondu, Peek l'indique et précise qu'un colis venu de l'étranger peut mettre plusieurs jours à apparaître. Dans un compte Peek, le numéro n'est ensuite revérifié que 3 et 7 jours après son ajout, et plus du tout après 14 jours, sauf si le colis est actualisé manuellement ou son lien ouvert. Vérifie le numéro auprès du vendeur et demande si le colis a bien été expédié.
 
-**Livré, mais rien reçu.** Vérifie autour de ta porte, auprès de ton foyer et des voisins, puis préviens la boutique : d'après la loi britannique, le colis reste à ses risques jusqu'à sa remise effective ; demande un remboursement ou un renvoi. Voir [colis livré mais non reçu](guide:delivered-not-received).
+**Livré, mais rien reçu.** Vérifie autour de ta porte, dans la boîte aux lettres, le garage et le jardin, puis demande à ton foyer, aux voisins et à la réception. Si tu ne trouves rien, signale-le au service client de J&T (+44 (0)333 888 0016) et à la boutique : d'après la loi britannique, le colis reste à ses risques jusqu'à sa remise effective ; demande un remboursement ou un renvoi. Voir [colis livré mais non reçu](guide:delivered-not-received).
 
-**Perdu ou endommagé.** Demande au vendeur un remboursement ou un remplacement avec ton numéro de suivi. Peek n'a pas pu lire les règles de réclamation de J&T ; voir [colis perdu](guide:lost-parcel) et [colis endommagé](guide:damaged-parcel).
+**Perdu ou endommagé.** Demande au vendeur un remboursement ou un remplacement avec ton numéro de suivi. D'après sa FAQ, J&T transporte certains objets sans les indemniser en cas de perte, de dommage ou de retard : verre, céramique, tableaux ou dommages internes aux appareils électroniques, par exemple. Voir [colis perdu](guide:lost-parcel) et [colis endommagé](guide:damaged-parcel).
 
 **Retourné.** Si le colis repart chez le vendeur après un échec de livraison, c'est le vendeur qui traite le remboursement ou le renvoi. Voir [colis retourné à l'expéditeur](guide:returned-to-sender).
 
 ## Service client et contact J&T Express UK
 
-Peek n'ayant pas pu lire le site web de J&T Express UK, cette page ne fournit aucun numéro de téléphone, e-mail ni chat : Peek ne mentionne que des coordonnées vérifiées sur les pages propres du transporteur. Le registre britannique Companies House indique comme siège social `C/O Tmf Group 13th Floor, One Angel Court, London, United Kingdom, EC2R 7HJ`, une adresse légale domiciliée chez un tiers et non un guichet colis.
+D'après la [page de contact de J&T Express UK](https://www.jtexpress.uk/contact), le service client répond au +44 (0)333 888 0016 (du lundi au vendredi de 8 h à 20 h, heure britannique, sauf jours fériés), par e-mail à support@jtexpress.uk et via le bouton « Live Chat » du site. J&T Express précise qu'il ne demande jamais par e-mail, SMS ou téléphone tes données de carte bancaire, tes identifiants de banque en ligne, un code à usage unique ou un mot de passe. Le registre britannique Companies House indique comme siège social `C/O Tmf Group 13th Floor, One Angel Court, London, United Kingdom, EC2R 7HJ`, une adresse légale domiciliée chez un tiers et non un guichet colis.
 
 Contacte d'abord la boutique qui a réservé l'envoi, ou passe par l'aide sur la page de commande d'une place de marché. Le suivi propre à J&T se trouve sur www.jtexpress.uk/tracking.
 
@@ -105,7 +105,7 @@ Vérifie qu'il commence par `JTUK` suivi de 12 chiffres : les numéros des autre
 
 ### Comment contacter J&T Express UK ?
 
-Commence par la boutique qui a réservé la livraison. Peek n'ayant pas pu lire le site web de J&T Express UK, cette page n'indique aucun numéro de téléphone ni adresse e-mail.
+Commence par la boutique qui a réservé la livraison. Tu peux aussi joindre le service client de J&T Express UK au +44 (0)333 888 0016 (du lundi au vendredi de 8 h à 20 h, heure britannique, sauf jours fériés), par e-mail à support@jtexpress.uk ou par le Live Chat de jtexpress.uk.
 
 :::sources
 - [Universal Parcel Scraper : J&T Express UK](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/j-and-t-uk) – noms, format `JTUK`, liens de suivi, page d'aide `jtexpress.uk/contact`, phrases du suivi et leurs étapes (y compris le dépôt en point de retrait après absence), horaires exacts, absence de lieu/date prévue/poids, preuve de livraison exclue

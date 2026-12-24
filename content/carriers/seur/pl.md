@@ -3,7 +3,7 @@ title: Śledzenie przesyłek SEUR: numer, statusy i punkty Pickup
 description: Śledź paczkę SEUR z Hiszpanii do Polski: formaty numerów, znaczenie hiszpańskich statusów, punkty Pickup, doręczenie w sieci Geopost i kontakt.
 slug: sledzenie-seur
 published: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 SEUR to hiszpańska firma kurierska z grupy Geopost — tej samej, do której należą [DPD Polska](carrier:dpd-pl), [DPD Szwajcaria](carrier:dpd-ch), [Chronopost](carrier:chronopost) i [BRT](carrier:brt). Paczkę sprawdzisz bez konta w miSEUR na seur.com, przez link SEUR albo wklejając numer powyżej.
@@ -75,7 +75,7 @@ Z SEUR skontaktujesz się w sekcji wsparcia miSEUR na seur.com. W Polsce dla sie
 - **Infolinia DPD Polska:** `801 400 373` lub `22 577-55-55` (pon.–pt. 9:00–17:00, sob. 8:00–14:00) na [stronie kontaktu DPD Polska](https://www.dpd.com/pl/pl/o-dpd/kontakt-2/dzial-obslugi-klienta/).
 - **Pomoc techniczna automatów DPD Pickup:** `22 571 52 52` (w dni robocze).
 
-> W lutym 2021 r. hiszpański instytut INCIBE ostrzegł przed fałszywymi SMS-ami w imieniu SEUR żądającymi drobnej dopłaty w celu kradzieży danych karty: nie klikaj linku, wpisz adres SEUR ręcznie w przeglądarce i pilnie skontaktuj się z bankiem, jeśli podałeś dane karty. DPD Polska ostrzega też przed linkami spoza `dpd.com.pl` i skróconymi URL-ami.
+> W lutym 2021 r. hiszpański instytut INCIBE ostrzegł przed fałszywymi SMS-ami w imieniu SEUR żądającymi drobnej dopłaty w celu kradzieży danych karty: nie klikaj linku, wpisz adres SEUR ręcznie w przeglądarce i pilnie skontaktuj się z bankiem, jeśli podałeś dane karty. DPD Polska ostrzega też przed linkami spoza `dpd.com.pl` i skróconymi URL-ami. 11 grudnia 2026 r. SEUR potwierdził nieuprawniony dostęp do danych osobowych: może to dotyczyć imion i nazwisk, adresów pocztowych, numerów telefonów i adresów e-mail ([komunikat SEUR, po hiszpańsku](https://www.seur.com/es/informacion-servicios/)). Fałszywa wiadomość z prośbą o pieniądze lub dane może więc wyglądać bardziej wiarygodnie niż zwykle.
 
 ## Śledzenie paczek SEUR w Peek
 

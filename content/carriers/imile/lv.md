@@ -3,7 +3,7 @@ title: iMile sūtījumu izsekošana: numuri, statusi un piegāde
 description: Sekojiet iMile sūtījumam: kā izskatās iMile numuri, ko nozīmē angļu skenējumi, kas piegādā jūsu valstī un kā sazināties ar iMile.
 slug: imile-sutijuma-izsekosana
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 iMile ir e-komercijas piegādes uzņēmums, kas dibināts Dubaijā 2017. gadā. Tas pārvadā sūtījumus pāri robežām, tostarp no Ķīnas, kārto muitošanu un dažās valstīs pēdējo jūdzi piegādā ar saviem kurjeriem. Sekojiet numuram pašas iMile lapā, [imile.com/track](https://www.imile.com/en/track), vai laukā augstāk. Numuru atsūta veikals jūsu pasūtījuma nosūtīšanas detaļās.
@@ -56,7 +56,7 @@ Tālāk norādītie iMile skenējumi ir uzņēmuma angļu formulējumā, kā tos
 
 iMile pakalpojums International Dropship Delivery norāda „Self-owned last-mile delivery team“. Tā maršruti no Ķīnas ved uz Apvienotajiem Arābu Emirātiem, Saūda Arābiju, Meksiku, Omānu, Kuveitu, Kataru, Bahreinu, Libānu, Austrāliju, Jordāniju, Dienvidāfriku un Malaiziju. No valstīm, ko aptver šī lapa, sarakstā ir tikai Austrālija.
 
-**Austrālija.** iMile ir Austrālijas vietne un uzņēmums iMile Delivery & Logistic Pty Ltd South Granville, Jaundienvidvelsā. Tas norāda, ka piegādā Austrālijas interneta veikala The Nile pasūtījumus lielākajās Austrālijas pilsētās. Kontakti ir zemāk.
+**Austrālija.** iMile ir Austrālijas vietne un uzņēmums iMile Delivery & Logistic Pty Ltd South Granville, Jaundienvidvelsā. Kontakti ir zemāk.
 
 **Apvienotā Karaliste.** iMile ir AK vietne un uzņēmums ar reģistrētu adresi Londonā — iMile Logistics Co., Ltd. Tas nepublicē AK tālruni, e-pastu, piegādes noteikumus vai partnerpārvadātāju.
 
@@ -120,10 +120,10 @@ Pārdevējs ir izveidojis piegādes pasūtījumu, bet iMile sūtījuma vēl nav.
 
 ### Vai iMile ir īsts un drošs pārvadātājs?
 
-Jā. iMile ir piegādes uzņēmums, kas dibināts Dubaijā 2017. gadā, ar savu izsekošanas lapu un uzņēmumiem, tostarp Austrālijā, Apvienotajā Karalistē, Vācijā un Itālijā. Austrālijā tas norāda, ka piegādā interneta veikalam The Nile.
+Jā. iMile ir piegādes uzņēmums, kas dibināts Dubaijā 2017. gadā, ar savu izsekošanas lapu un uzņēmumiem, tostarp Austrālijā, Apvienotajā Karalistē, Vācijā un Itālijā.
 
 :::sources
-- [iMile: Sākumlapa](https://www.imile.com/en) – dibināts Dubaijā 2017. gadā, pārrobežu piegāde un muita, PUDO, The Nile Austrālijā
+- [iMile: Sākumlapa](https://www.imile.com/en) – dibināts Dubaijā 2017. gadā, pārrobežu piegāde un muita, PUDO
 - [iMile: Sekot sūtījumam](https://www.imile.com/en/track) – izsekošanas lapa, „ORDER STATUS“, tukšs rezultāts, piegādes pierādījuma skats
 - [iMile: BUJ](https://www.imile.com/en/CustomerService/FAQ) – izsekošana, tālruņa līnija laika maiņai, adreses maiņa, Online Bot, piegādes pierādījums, nestrādājoša saite
 - [iMile: International Dropshipping](https://www.imile.com/en/logistics-solutions/international-dropship-delivery) – pašu pēdējās jūdzes komanda, maršruti no Ķīnas

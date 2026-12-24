@@ -3,7 +3,7 @@ title: Śledzenie Bulgarian Posts: kody PS/BG, cło i pomoc
 description: Śledź paczkę Bulgarian Posts: kody PS i S10 BG, statusy angielskie i bułgarskie, odbiór w 20 dni, opłaty celne UE, reklamacje i kontakt.
 slug: sledzenie-bulgarian-posts
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-24
 ---
 
 Bulgarian Posts (*Български пощи ЕАД*) to narodowy operator pocztowy Bułgarii, obsługujący krajowe listy, e-przesyłki i paczki, a także międzynarodową pocztę Światowego Związku Pocztowego (UPU) oraz przesyłki kurierskie EMS / Bulpost. Przesyłkę sprawdzisz na [stronie śledzenia Bulgarian Posts](https://www.bgpost.bg/en/postal-services/track-package) albo wklejając numer w pole powyżej.
@@ -77,8 +77,8 @@ Dane kontaktowe opublikowane na [bgpost.bg/en/contacts](https://www.bgpost.bg/en
 
 - **Ogólna obsługa klienta:** `*7678` lub `+359 2 962 50 50` (dni robocze 08:00–17:30), e-mail `info@bgpost.bg`.
 - **Kurier EMS / Bulpost:** `*6666` lub `0700 19 666` (dni robocze 07:00–19:00).
-- **Obsługa celna (1900 Sofia BESC):** `customerservice@bgpost.bg` (pon.–pt. 08:00–16:00); przesyłki EMS na literę `E`: `emscustomerservice@bgpost.bg` (pon.–pt. 08:30–16:00); urząd celny Warna `psm.varna@bgpost.bg` / `052 604 143`.
-- **Infolinie reklamacyjne (dni robocze 09:00–17:30):** krajowe `+359 2 949 3326`, międzynarodowe przychodzące `+359 2 949 3121`, międzynarodowe wychodzące `+359 2 949 3343`, pomoc portalu RQMS `02 949 31 90`.
+- **Obsługa celna (1900 Sofia BESC):** `customerservice@bgpost.bg` (pon.–pt. 08:00–16:00); przesyłki EMS na literę `E`: `emscustomerservice@bgpost.bg` (pon.–pt. 08:30–16:00); urząd celny Warna `psm.varna@bgpost.bg` / `+359 52 604 143`.
+- **Infolinie reklamacyjne (dni robocze 09:00–17:30):** krajowe `+359 2 949 3326`, międzynarodowe przychodzące `+359 2 949 3121`, międzynarodowe wychodzące `+359 2 949 3343`, pomoc portalu RQMS `+359 2 949 31 90`.
 - **Siedziba:** 1, Akademik Stefan Mladenov Str., Bl. 31, 1700 Sofia, Bułgaria.
 
 > Uważaj na niechciane SMS-y i e-maile proszące o zapłatę kartą online za „zaplanowanie doręczenia” przesyłki Bulgarian Posts: przesyłki po odprawie celnej opłaca się i odbiera we wskazanej placówce pocztowej. Sprawdzaj kod bezpośrednio na [bgpost.bg](https://www.bgpost.bg/en/postal-services/track-package). Zobacz [fałszywe SMS-y o przesyłce](guide:delivery-scam-texts).

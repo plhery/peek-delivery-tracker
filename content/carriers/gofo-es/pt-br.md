@@ -3,7 +3,7 @@ title: Rastreamento GOFO Espanha: códigos GFES e CIES e suporte
 description: Rastreie encomendas GOFO Spain (GOFO Express): códigos GFES e CIES, status em espanhol, 3 tentativas, guarda por 2 semanas, fotos de entrega e suporte.
 slug: gofo-spain-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-24
 ---
 
 A GOFO Spain é a operação espanhola da GOFO, provedora de logística de última milha fundada nos Estados Unidos em agosto de 2023 que atua em parceria com entregadores nos Estados Unidos, Canadá, França, Países Baixos, Itália e Espanha. Na Espanha, a GOFO realiza entregas para marcas de e-commerce, varejistas e operadores logísticos; após três entregas não realizadas, a encomenda volta ao centro de distribuição e permanece guardada por duas semanas. Você pode consultar um envio na [página de rastreamento da GOFO Spain](https://www.gofo.com/es/tracking-results/) ou colar seu código na caixa acima.
@@ -41,7 +41,7 @@ De acordo com [gofo.com/es/en/](https://www.gofo.com/es/en/) e as [Perguntas Fre
 
 - **Três tentativas e guarda por duas semanas:** a GOFO Spain afirma expressamente que, após **três entregas não realizadas**, as encomendas retornam ao centro de distribuição e ficam **armazenadas em segurança por duas semanas**. Entre em contato antes que esse prazo termine caso precise coordenar a entrega ou corrigir um problema de endereço.
 - **Fotos de Comprovante de Entrega (POD):** para envios entregues, o [portal principal da GOFO Spain](https://www.gofo.com/es/) disponibiliza detalhes de POD que geralmente incluem uma foto do local onde o pacote foi deixado e uma descrição da entrega.
-- **Pedidos de e-commerce fora da UE e alfândega:** muitas entregas da GOFO Spain vêm de lojas fora da União Europeia. Pela [Reforma Aduaneira da UE da Comissão Europeia](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en), pedidos de fora da UE de até €150 pagam €3 de imposto aduaneiro por item, e todo pedido desse tipo paga a taxa de manuseio da União de €2 por item, salvo cobrança prévia no checkout da loja. Veja [encomendas retidas na alfândega](guide:customs).
+- **Pedidos de e-commerce fora da UE e alfândega:** muitas entregas da GOFO Spain vêm de lojas fora da União Europeia. Pela [Reforma Aduaneira da UE da Comissão Europeia](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en), pedidos de fora da UE de até €150 pagam €3 de imposto aduaneiro por tipo de produto (não por unidade), e todo pedido desse tipo paga a taxa de manuseio da União de €2 por tipo de produto, salvo cobrança prévia no checkout da loja. Veja [encomendas retidas na alfândega](guide:customs).
 
 ## Encomenda GOFO Spain sumida, danificada ou marcada como entregue
 
@@ -98,6 +98,6 @@ Envie um e-mail para `cs@es.gofo.com`; a linha telefônica para destinatários a
 - [GOFO Spain: Resultados de rastreamento](https://www.gofo.com/es/tracking-results/) – portal de consulta de múltiplas encomendas
 - [GOFO Spain: Suporte ao cliente (inglês)](https://www.gofo.com/es/en/contact-us/) – `cs@es.gofo.com`, telefone para destinatários (em breve, seg–sex `09:00–18:00`), passos para POD/extravio e regra de pedido de indenização pelo remetente
 - [GOFO Spain: Contacto (espanhol)](https://www.gofo.com/es/contact-us/) – página de contato em espanhol (URL de ajuda vinculada pelo Peek)
-- [Comissão Europeia: Reforma Aduaneira da UE](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – €3 de imposto aduaneiro por item em remessas até €150 desde 1º de julho de 2026 e taxa de manuseio da União de €2 desde 1º de novembro de 2026
+- [Comissão Europeia: Reforma Aduaneira da UE](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – €3 de imposto aduaneiro por tipo de produto em remessas até €150 desde 1º de julho de 2026 e taxa de manuseio da União de €2 desde 1º de novembro de 2026
 - [Universal Parcel Scraper: gofo-es](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/gofo-es) – detecção `GFES`/`CIES` com dígito verificador `gofo-europe`, regras de link `gofo.com/es`, códigos numéricos (`100`, `200`–`208`, `257`/`264`), fusos das leituras, campos removidos e URL de ajuda
 :::

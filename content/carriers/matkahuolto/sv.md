@@ -3,7 +3,7 @@ title: Spåra Matkahuolto-paket: statusar, hämtning och kundtjänst
 description: Spåra ditt Matkahuolto-paket: var du hittar försändelsekoden, vad statusarna betyder, hur länge paketet väntar på dig och hur du når Matkahuoltos kundtjänst.
 slug: matkahuolto-spara-paket
 published: 2026-10-26
-updated: 2026-11-17
+updated: 2026-12-24
 ---
 
 Matkahuolto kör paket till serviceställen, paketautomater och hem till dörren i hela Finland. Du spårar paketet i [Matkahuoltos uppföljning](https://www.matkahuolto.fi/uppfoljning) eller i appen Paketit med försändelsekoden, eller så klistrar du in koden i fältet ovanför.
@@ -58,7 +58,7 @@ Serviceställena är Matkahuoltos egna ställen och bland annat många K-butiker
 
 **Förvaringstid.** Paketet väntar 5 dygn. Kommer ankomstavin på papper, för att avsändaren inte gav ditt telefonnummer eller din e-post, väntar det 14 dagar enligt Matkahuoltos pressmeddelande på finska. Sista hämtningsdagen står i avin och i appen, och Matkahuolto påminner dig när den närmar sig. I appen, eller som registrerad kund på webbplatsen, kan du köpa upp till 16 dygn till, om inte avsändaren har spärrat det. Ett paket som inte hämtas går tillbaka till avsändaren.
 
-**Byta ställe.** I appen kan du byta serviceställe en gång utan kostnad. Enligt Matkahuoltos frågor och svar går det innan Matkahuolto har fått paketet, enligt sidan Ta emot paket när du får det första ankomstmeddelandet. Mitt under transporten går det inte, och är det valda stället fullt kan paketet hamna på ett annat. När paketet har kommit fram kan du köpa en överföring i appen från ett serviceställe med personlig service, i huvudstadsregionen också från en automat (med Wolt). Inloggad på webbplatsen, under Inkommande paket, kostar flytten 6,90 €. Paketet får ett nytt försändelsenummer.
+**Byta ställe.** I appen kan du byta serviceställe en gång utan kostnad, när paketet syns där men innan Matkahuolto har fått det. Mitt under transporten går det inte, och är det valda stället fullt kan paketet hamna på ett annat. När paketet har kommit fram kan du köpa en överföring i appen från ett serviceställe med personlig service, i huvudstadsregionen också från en automat (med Wolt). Inloggad på webbplatsen, under Inkommande paket, kostar flytten 6,90 €. Paketet får ett nytt försändelsenummer.
 
 **Hemleverans.** Hemleveranser körs vardagar kl. 8–18 i hela Finland. Matkahuolto meddelar dig i appen, via WhatsApp eller per e-post och ger ett beräknat leveransdatum. Samma dag som du får beskedet kan du byta till en annan dag, i regel någon av de fem följande vardagarna. Du behöver inte vara hemma: paketet lämnas på en säker plats. Har du eller avsändaren köpt Kontaktleverans måste däremot någon ta emot det. Du kan också styra om paketet till ett serviceställe. Kan paketet inte lämnas säkert och föraren inte når dig går det följande vardag till ett utlämningsställe i närheten. Har avsändaren valt leverans kl. 8–16, som Matkahuolto rekommenderar för företag, kommer paketet vardagar utan förhandsbesked, och leveransdagen kan du inte ändra.
 

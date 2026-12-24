@@ -3,7 +3,7 @@ title: Australia Post sekošana: numuri, statusi un pakomāti
 description: Sekojiet Australia Post pakai: kur atrast numuru, ko nozīmē statusi, saņemšana pastā un Parcel Locker, kavēšanās un kontakti.
 slug: australia-post-sutijuma-sekosana
 published: 2026-12-04
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Australia Post ir Austrālijas nacionālais pasta dienests. Sekojiet pakai vietnē [auspost.com.au/mypost/track](https://auspost.com.au/mypost/track), lietotnē AusPost vai ielīmējot numuru augstāk esošajā lodziņā, bez konta. Numurs nāk no sūtītāja: no veikala pasūtījuma apstiprinājuma, e-pasta no Australia Post vai jūsu pasta nodaļas čeka.
@@ -87,7 +87,7 @@ Kā norādīts vietnē auspost.com.au:
 
 StarTrack, Australia Post kurjeru un kravu nodaļai, ir sava tālruņa līnija (13 23 45) un pieprasījumu veidlapas; tās pakas tiek izsekotas tajā pašā tīklā un rādītas arī lietotnē AusPost.
 
-> Australia Post nekad nezvana, nesūta īsziņas un neraksta e-pastus, lūdzot nesankcionētus personas vai finanšu datus vai maksājumu, ko negaidāt. Viltus īsziņas piemin „redelivery fee“, pasta indeksa apstiprināšanu vai šoferi, kurš neatrada drošu vietu, un dažas pienāk ar sūtītāja nosaukumu „AusPost“. Pārsūtiet tās uz scams@auspost.com.au.
+> Australia Post nekad nezvana, nesūta īsziņas un neraksta e-pastus, lūdzot nesankcionētus personas vai finanšu datus vai maksājumu, ko negaidāt. Viltus īsziņas piemin „redelivery fee“, pasta indeksa apstiprināšanu vai šoferi, kurš neatrada drošu vietu, un dažas pienāk ar sūtītāja nosaukumu „AusPost“. Pārsūtiet tās uz scams@auspost.com.au. 2026. gada 4. decembrī Australia Post atklāja, ka kāds bez atļaujas piekļuvis daļas klientu vārdiem, adresēm un e-pasta adresēm; bankas un karšu dati nav skarti ([paziņojums angļu valodā](https://auspost.com.au/disruptions-and-updates/domestic-service-updates/cyber-security-incident)). Tāpēc viltus ziņa, kurā prasa naudu vai datus, var izskatīties ticamāka nekā parasti.
 
 ## Australia Post paku izsekošana ar Peek
 

@@ -3,7 +3,7 @@ title: Korea Post Sendungsverfolgung: EMS-KR-Codes, Status & Hilfe
 description: Verfolge ein Korea-Post-Paket (ePOST): S10-Codes mit KR, 13-stellige Inlandscodes, EMS- und koreanische Status, Zollübergabe, Laufzeiten und Kontakt.
 slug: korea-post-sendungsverfolgung
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Korea Post (*우정사업본부*, Online-Portal *ePOST* / *인터넷우체국*) ist die nationale Post Südkoreas unter dem Ministerium für Wissenschaft und IKT. Sie übernimmt die Zustellung von Inlandspaketen und Einschreiben in ganz Südkorea sowie den internationalen Versand per **EMS** (Express Mail Service in über 100 Ziele plus über 70 Länder über EMS Premium), **K-Packet** und internationale Luftpost-Einschreiben und -Pakete. Internationale Sendungen kannst du im [englischen EMS-Tracker von Korea Post](https://trace.epost.go.kr/xtts/tt/epost/ems/ems_eng.jsp) prüfen, Inlandssendungen im [ePOST-Inlandstracking](https://service.epost.go.kr/iservice/usr/trace/usrtrc001k01.jsp) nachschlagen oder deine Sendungsnummer einfach in das Feld oben einfügen.
@@ -15,7 +15,7 @@ Schau auf deine Postquittung, in die Bestellübersicht des koreanischen Onlinesh
 | Format (erfunden) | Worum es sich handelt |
 | --- | --- |
 | `EM482917367KR` | Internationale **EMS**-Warensendung (UPU-S10-Format mit Endung `KR`; Dokumente beginnen in der Regel mit `EE`). |
-| `RR482917367KR` | Internationales Einschreiben oder K-Packet (UPU-S10-Format: 2 Buchstaben + 9 Ziffern mit Prüfziffer + `KR`). |
+| `RR482917367KR` | Internationales Einschreiben (UPU-S10-Format: 2 Buchstaben + 9 Ziffern mit Prüfziffer + `KR`). |
 | `6482917364058` | 13-stellige südkoreanische Inlandsnummer für Einschreiben oder Pakete (beginnt mit den Ziffern `1`–`6`). Teilt das 13-stellige Ziffernformat mit [Correos de Chile](carrier:correos-chile), [Delhivery](carrier:delhivery), [Econt](carrier:econt), [Paquetexpress](carrier:paquetexpress) und weiteren Diensten. |
 
 Auf der [EMS-Übersichtsseite von Korea Post](https://ems.epost.go.kr/front.Introduction01.postal) kennzeichnet `EE` EMS-Dokumente (ohne Warenzollprüfung), während `EM` für EMS-Warensendungen steht. Weitere internationale Postformate findest du unter [Sendungsnummern-Formate](guide:tracking-number-formats).
@@ -76,7 +76,7 @@ Bei den Benachrichtigungen kannst du zwischen „Jeden Scan“, „Wichtige Schr
 
 ### Was bedeuten `EE...KR`, `EM...KR` und `RR...KR`?
 
-Das sind 13-stellige internationale UPU-S10-Postnummern aus Südkorea: `EE` steht für EMS-Dokumente, `EM` für EMS-Warensendungen und `RR` (oder andere Präfixe mit `R`/`C`/`L`) für Einschreiben, K-Packet und internationale Pakete.
+Das sind 13-stellige internationale UPU-S10-Postnummern aus Südkorea: `EE` steht für EMS-Dokumente, `EM` für EMS-Warensendungen und `RR` für internationale Einschreiben.
 
 ### Warum aktualisiert sich mein Korea-Post-EMS-Paket nach dem Abflug nicht mehr?
 

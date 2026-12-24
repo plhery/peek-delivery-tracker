@@ -3,7 +3,7 @@ title: Vinted Go encomenda: rastreio, cacifos e levantamento
 description: Envio pela transportadora Vinted Go em Portugal: rastreio do código, estados, prazo de 7 dias para levantar no cacifo ou loja, demora e apoio ao cliente.
 slug: vinted-go-encomenda
 published: 2026-10-11
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 A Vinted Go é a transportadora própria da Vinted: faz envios entre cacifos e lojas de encomendas em Portugal (e entre Portugal, Espanha e Itália), com prazo indicativo de 3 a 6 dias úteis e 7 dias consecutivos para levantar. Para acompanhar um envio Vinted Go, abre a conversa da encomenda na Vinted e pressiona «Acompanhar encomenda», ou escreve o código na [página de acompanhamento da Vinted Go](https://vintedgo.com/pt/tracking?country=pt&region=europe) ou no campo acima.
@@ -81,7 +81,7 @@ A 25 de outubro de 2026, nem o vintedgo.com nem a ajuda da Vinted indicavam para
 - **Problemas num cacifo em Portugal:** pressiona «Obter ajuda» no cacifo e digitaliza o código QR do ecrã com o telemóvel. Abre-se um chat em direto com o apoio da Vinted Go, todos os dias entre as 7h e as 22h (hora local).
 - **Num cacifo em Espanha, França, Bélgica ou nos Países Baixos:** o botão «?» no ecrã inicial do cacifo mostra o telefone do apoio da Vinted Go, e o horário do apoio aparece no ecrã.
 
-A Vinted avisa que as tentativas de phishing também chegam por mensagens de texto para o teu telemóvel.
+A Vinted avisa que as tentativas de phishing também chegam por mensagens de texto para o teu telemóvel. Reencaminha os e-mails de phishing para phishing@vinted.com.
 
 ## Acompanhar encomenda Vinted Go com o Peek
 

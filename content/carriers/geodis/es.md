@@ -3,7 +3,7 @@ title: Seguimiento GEODIS: número 1G, estados y contacto
 description: Sigue tu envío GEODIS: dónde está el número 1G, qué significan los estados en francés, cómo cambiar la fecha de entrega, recogida en agencia y contacto.
 slug: geodis-seguimiento
 published: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 GEODIS es un grupo francés de transporte y logística que desde 2008 pertenece al 100 % a los ferrocarriles públicos franceses SNCF. Su red de paquetería y paletería (*Distribution & Express*) reparte pedidos en Francia y por carretera en Europa. Como destinatario puedes consultar un envío sin cuenta en el espacio de destinatarios (*Espace destinataire*) en [espace-client.geodis.com/services/destinataires/](https://espace-client.geodis.com/services/destinataires/) con tu código `1G` de 12 caracteres, o pegarlo arriba en el buscador. El portal *Mon espace GEODIS*, en cambio, es para clientes remitentes con cuenta.
@@ -73,7 +73,7 @@ El contrato de transporte lo tiene el remitente con GEODIS, así que la tienda s
 
 **Dañado o incompleto.** Comprueba la mercancía ante el conductor y anota reservas precisas y motivadas (*réserves précises et motivées*) en el albarán. El portal recuerda que la ley de transporte da tres días tras la entrega para reclamar daños o faltas por escrito; sin reservas válidas, las condiciones de GEODIS descartan reclamaciones al transportista. Más en [paquete dañado](guide:damaged-parcel), y avisa también al comercio.
 
-**Reclamaciones de consumo.** Las condiciones francesas indican reclamar primero al vendedor, luego a atención al cliente de la entidad GEODIS o a `dpm@geodis.com`. Sin respuesta en 2 meses o si sigue el litigio, GEODIS remite al servicio francés de mediación *Médiation de la consommation AME Conso* (197 Boulevard Saint Germain, 75007 París).
+**Reclamaciones de consumo.** Las condiciones francesas indican reclamar primero al vendedor, luego a atención al cliente de la entidad GEODIS o a `dpm@geodis.com`. Sin respuesta en 2 meses o si sigue el litigio, GEODIS remite al servicio francés de mediación *Médiation de la consommation AME Conso*, hoy [Avenir Conso](https://www.avenir-conso.com/) (197 Boulevard Saint Germain, 75007 París).
 
 ## Contacto y atención al cliente de GEODIS
 

@@ -3,7 +3,7 @@ title: Sledování SF Express: čísla přepravních listů, stavy, dodání
 description: Sledujte zásilku SF Express (顺丰) nebo SF International: 12místná čísla a SF + 13 číslic, význam stavu „Accepted“, dodací lhůty a linka 95338.
 slug: sf-express-sledovani-zasilek
 published: 2026-12-02
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 SF Express (顺丰, založená v roce 1993 v Šen-čenu) a SF International přepravují zásilky po pevninské Číně, Hongkongu, Tchaj-wanu i po celém světě. Sledujte svůj 12místný přepravní list nebo `SF` + 13 číslic na [sf-express.com](https://www.sf-express.com/chn/en), [hk.sf-express.com](https://hk.sf-express.com/hk/en/waybill/list), [htm.sf-express.com](https://htm.sf-express.com/tw/en/dynamic_function/waybill/) nebo v poli výše; níže najdete význam stavů (včetně toho, proč `Accepted` znamená doručeno), orientační doby přepravy a regionální linky.
@@ -87,7 +87,7 @@ Podle stavu z 10. listopadu 2026 uvádí SF International tyto linky s provozní
 - **Austrálie**: 1300 148 168, pondělí až pátek 09:00 až 17:00.
 - **Spojené království**: SF neuvádí žádnou telefonní linku; její britský web uvádí e-mail uk_csd@sf-express.com. Neexistuje ani irská linka.
 - **Evropa**: evropský web SF International podle stavu z 10. listopadu 2026 uvádí linku WhatsApp +31 6 43249528, pondělí až pátek 9:00 až 17:00 (neuvádí časové pásmo), o víkendech a svátcích zavřeno.
-- **Pevninská Čína**: 95338, nebo +86 755 95338 ze zahraničí, každý den 08:00 až 21:00.
+- **Pevninská Čína**: 95338, nebo +86 755 95338 ze zahraničí, každý den 08:00 až 21:00 (pro E-Parcel a E-Commerce Express 09:00 až 20:00).
 - **Hongkong**: 273 00 273, nebo +852 2730 0273, pondělí až pátek 08:00 až 20:30, víkendy a svátky 08:00 až 20:00.
 - **Tchaj-wan**: 412 8830 (z mobilu nejprve vytočte 02), pondělí až pátek 08:00 až 20:00, sobota 08:00 až 17:30.
 

@@ -3,7 +3,7 @@ title: Landmark Global suivi : statuts, livreur et contact
 description: Suivi colis Landmark Global (numéro LTN) en France, Belgique et Suisse : où suivre sur track.landmarkglobal.com, statuts, livreur local et service client.
 slug: landmark-global-suivi
 published: 2026-10-11
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Pour le suivi d'un colis Landmark Global, prends le numéro LTN envoyé par la boutique (en général dans la confirmation de commande) et colle-le sur [track.landmarkglobal.com](https://track.landmarkglobal.com/?lang=fr) ou dans le champ ci-dessus. Filiale de Bnode (le groupe bruxellois qui gère aussi bpost), Landmark Global transporte les commandes en ligne d'un pays à l'autre puis confie le plus souvent ton colis à un livreur local pour la fin du trajet.
@@ -77,7 +77,7 @@ Landmark travaille pour la boutique, pas pour toi : il traite les envois selon l
 Relevé sur les pages de Landmark le 12 octobre 2026 :
 
 - **France, Belgique et Suisse :** [la page service client en français](https://landmarkglobal.com/eu/fr/formulaire-de-support-client/) propose la FAQ et un bouton « Envoyer un e-mail » vers ClientservicesEU@landmarkglobal-group.com. Indique ton numéro de suivi et les détails de l'envoi.
-- **Téléphone :** aucun numéro pour l'Europe. Le seul que Landmark publie figure sur sa page États-Unis et Canada et vise ces deux pays.
+- **Téléphone :** aucun numéro pour l'Europe. Le seul que Landmark publie vise les États-Unis et le Canada : [1-888-205-2251](https://landmarkglobal.com/us/en/customer-support-form/), du lundi au vendredi de 8 h à 20 h (heure de l'Est), e-mail clientservices@landmarkglobal.com.
 - **Adresse affichée :** Plateau 18/1, 110 Bis avenue du général Leclerc, 93500 Pantin, France.
 
 La page « Contact » générale de Landmark sert aux demandes commerciales : les questions de suivi envoyées par ce formulaire ne sont pas traitées. Une fois le livreur nommé, c'est à lui qu'il faut s'adresser pour un passage manqué ou un retrait.

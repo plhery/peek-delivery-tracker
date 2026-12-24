@@ -3,7 +3,7 @@ title: Australia Post -seuranta: numerot, tilat ja lokerot
 description: Seuraa Australia Post -pakettia: mistä seurantanumero löytyy, mitä tilat tarkoittavat, nouto postista ja Parcel Lockerista sekä yhteystiedot.
 slug: australia-post-paketin-seuranta
 published: 2026-12-04
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Australia Post on Australian kansallinen postipalvelu. Seuraa pakettia osoitteessa [auspost.com.au/mypost/track](https://auspost.com.au/mypost/track), AusPost-sovelluksessa tai liittämällä numero yllä olevaan kenttään, ilman tiliä. Numero tulee lähettäjältä: kaupan tilausvahvistuksesta, Australia Postin sähköpostista tai postitoimiston kuitista.
@@ -87,7 +87,7 @@ Kuten sivulla auspost.com.au ilmoitetaan:
 
 StarTrackilla, Australia Postin kuriiri- ja rahtiyksiköllä, on oma puhelinlinja (13 23 45) ja omat kyselylomakkeet; sen paketit seurataan saman verkoston kautta ja ne näkyvät myös AusPost-sovelluksessa.
 
-> Australia Post ei koskaan soita, tekstaa tai lähetä sähköpostia kysyäkseen luvattomia henkilö- tai maksutietoja taikka odottamatonta maksua. Huijausviestit mainitsevat maksun "redelivery fee", postinumerosi vahvistamisen tai kuljettajan, joka ei löytänyt turvallista paikkaa, ja osa tulee lähettäjänimellä "AusPost". Lähetä ne edelleen osoitteeseen scams@auspost.com.au.
+> Australia Post ei koskaan soita, tekstaa tai lähetä sähköpostia kysyäkseen luvattomia henkilö- tai maksutietoja taikka odottamatonta maksua. Huijausviestit mainitsevat maksun "redelivery fee", postinumerosi vahvistamisen tai kuljettajan, joka ei löytänyt turvallista paikkaa, ja osa tulee lähettäjänimellä "AusPost". Lähetä ne edelleen osoitteeseen scams@auspost.com.au. Australia Post havaitsi 4. joulukuuta 2026, että joku oli päässyt luvatta käsiksi joidenkin asiakkaiden nimiin, osoitteisiin ja sähköpostiosoitteisiin; pankki- tai korttitietoja asia ei koske ([tiedote, englanniksi](https://auspost.com.au/disruptions-and-updates/domestic-service-updates/cyber-security-incident)). Rahaa tai tietoja pyytävä huijausviesti voi siksi näyttää tavallista uskottavammalta.
 
 ## Australia Post -pakettien seuranta Peekillä
 

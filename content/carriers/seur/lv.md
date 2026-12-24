@@ -3,7 +3,7 @@ title: SEUR sūtījuma izsekošana: numuri, statusi un Pickup punkti
 description: Izsekojiet SEUR paku Spānijā: kā izskatās numurs, ko nozīmē SEUR spāņu statusi, Pickup punkti, neizdevušās piegādes un saziņa ar SEUR.
 slug: seur-sutijuma-izsekosana
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 SEUR ir Spānijas paku un eksprespārvadājumu pārvadātājs, kas ietilpst Geopost grupā, kura pārvalda arī DPD. Izsekojiet bez konta SEUR miSEUR izsekošanas lapā vietnē seur.com, ar SEUR izsekošanas saiti vai ielīmējot numuru augšējā lodziņā.
@@ -70,7 +70,7 @@ Atzīmēta kā piegādāta, bet nav pie jums? Ja izsekošanā rakstīts `EL ENV�
 
 Lai sazinātos ar SEUR klientu apkalpošanu, dodieties uz miSEUR atbalsta sadaļu vietnē seur.com.
 
-> 2021. gada februārī Spānijas Nacionālais kiberdrošības institūts INCIBE brīdināja par viltus SMS ar SEUR nosaukumu: saite veda uz SEUR vietnes kopiju, kas prasīja nelielu maksājumu karšu datu zādzībai. Institūta padoms: nesekojiet saitei, paši ierakstiet SEUR adresi pārlūkprogrammā, lai pārbaudītu paku, un, ja esat ievadījuši kartes datus, pēc iespējas ātrāk sazinieties ar savu banku.
+> 2021. gada februārī Spānijas Nacionālais kiberdrošības institūts INCIBE brīdināja par viltus SMS ar SEUR nosaukumu: saite veda uz SEUR vietnes kopiju, kas prasīja nelielu maksājumu karšu datu zādzībai. Institūta padoms: nesekojiet saitei, paši ierakstiet SEUR adresi pārlūkprogrammā, lai pārbaudītu paku, un, ja esat ievadījuši kartes datus, pēc iespējas ātrāk sazinieties ar savu banku. 2026. gada 11. decembrī SEUR apstiprināja, ka kāds bez atļaujas piekļuvis personas datiem: tas var attiekties uz vārdiem, pasta adresēm, tālruņa numuriem un e-pasta adresēm ([SEUR paziņojums spāņu valodā](https://www.seur.com/es/informacion-servicios/)). Tāpēc viltus ziņa, kurā prasa naudu vai datus, var izskatīties ticamāka nekā parasti.
 
 ## SEUR paku izsekošana ar Peek
 

@@ -3,7 +3,7 @@ title: APC Overnight sekimas: numeriai, būsenos ir pristatymas
 description: Sek APC Overnight (The APC) siuntą JK: 7 ir 22 skaitmenų numeriai, būsena Carded, 2 val. pristatymo langai, 3 d. saugojimas, Parcelly ir depo kontaktai.
 slug: apc-overnight-siuntos-sekimas
 published: 2026-11-27
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 APC Overnight (dabar veikianti prekės ženklu The APC) yra didžiausias nepriklausomas siuntų pristatymo tinklas Jungtinėje Karalystėje, jungiantis daugiau nei 90 vietinių depų ir Nacionalinį skirstymo centrą Kanoke (Cannock), daugiausia vykdantis pristatymą kitą darbo dieną. Sek savo siuntą sistemoje APC Choice su 7 skaitmenų siuntos numeriu (consignment number) ir pašto kodu, arba įklijuok 22 skaitmenų užsakymo numerį ar APC Choice nuorodą į laukelį aukščiau. Numerį rasi išsiuntimo patvirtinime, APC el. laiške ar SMS žinutėje arba ant palikto pranešimo „Sorry we missed you“.
@@ -59,7 +59,7 @@ APC Choice leidžia keisti nustatymus iki pat pristatymo — net ir gavus kortel
 
 **Saugi vieta.** APC gali palikti siuntą be parašo tik turėdamas siuntėjo leidimą arba tavo sutikimą per APC Choice, kur tai leidžiama. Verslo adresams saugios vietos ir kaimyno pasirinkimas netaikomas, o bandymai ten pradedami nuo 8:00 JK laiku.
 
-**Po paliktos kortelės.** Vairuotojas negali bandyti pristatyti dar kartą tą pačią dieną, taip pat tą pačią dieną negalima atsiimti iš depo. Po pirmojo bandymo pristatymą galima perkelti dar kartą. Perkelta siunta pristatoma pagal tą pačią paslaugą; tikslesnę valandą ar šeštadienio pristatymą turi užsakyti siuntėjas.
+**Po paliktos kortelės.** Vairuotojas negali bandyti pristatyti dar kartą tą pačią dieną, taip pat tą pačią dieną negalima atsiimti iš depo. Po pirmojo bandymo pristatymą galima perkelti dar kartą; jei pasirinkai ne tą datą, dėl pakeitimo kreipkis į vietinį depą. Perkelta siunta pristatoma pagal tą pačią paslaugą; tikslesnę valandą ar šeštadienio pristatymą turi užsakyti siuntėjas.
 
 **Atsiėmimas depe.** Prašyk iki 19:00 JK laiku, jei nori atsiimti kitą dieną, ir turėk tapatybės dokumentą bei adreso įrodymą. Pirmiausia pasitikrink depo darbo laiką.
 

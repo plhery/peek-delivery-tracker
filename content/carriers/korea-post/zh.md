@@ -3,7 +3,7 @@ title: Korea Post 韩国邮政追踪：EMS KR 单号、13 位包裹与客服
 description: 追踪韩国邮政（Korea Post / ePOST）包裹：KR 结尾国际单号与 13 位境内单号、EMS 与韩语状态含义、清关交接及客服电话。
 slug: korea-post-tracking
 published: 2026-11-26
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 韩国邮政（Korea Post，韩文 *우정사업본부*，线上门户 *ePOST* / *인터넷우체국*）是韩国科学技术信息通信部下属的国家邮政运营商，负责韩国全境的国内包裹与挂号信派送，并运营通达 100 多个目的地的国际 **EMS**（特快专递，另通过 EMS Premium 覆盖 70 多个国家）、**K-Packet** 以及国际挂号航空函件与包裹。你可以在 [Korea Post 英文 EMS 追踪页](https://trace.epost.go.kr/xtts/tt/epost/ems/ems_eng.jsp)查询国际邮件，在 [ePOST 国内追踪页](https://service.epost.go.kr/iservice/usr/trace/usrtrc001k01.jsp)查询韩国境内包裹，或直接将单号粘贴到上方输入框中。
@@ -15,7 +15,7 @@ updated: 2026-12-23
 | 格式（虚构） | 说明 |
 | --- | --- |
 | `EM482917367KR` | 国际 **EMS** 商品类快件（以 `KR` 结尾的 UPU S10 格式；文件类通常以 `EE` 开头）。 |
-| `RR482917367KR` | 国际挂号邮件或 K-Packet 货件（UPU S10 格式：2 位字母 + 9 位含校验码数字 + `KR`）。 |
+| `RR482917367KR` | 国际挂号邮件（UPU S10 格式：2 位字母 + 9 位含校验码数字 + `KR`）。 |
 | `6482917364058` | 13 位韩国国内挂号信或包裹单号（以数字 `1`–`6` 开头）。与 [Correos de Chile](carrier:correos-chile)、[Delhivery](carrier:delhivery)、[Econt](carrier:econt)、[Paquetexpress](carrier:paquetexpress) 等承运商共享 13 位纯数字格式。 |
 
 根据 [Korea Post EMS 服务概览](https://ems.epost.go.kr/front.Introduction01.postal)，`EE` 前缀用于 EMS 文件（无需商品海关查验），而 `EM` 前缀用于 EMS 商品包裹。如需了解其他国际邮政单号格式，请参阅[单号格式指南](guide:tracking-number-formats)（英文）。
@@ -76,7 +76,7 @@ Peek 会分别为 `KR` 单号读取 Korea Post 英文 EMS 追踪器、为 13 位
 
 ### `EE...KR`、`EM...KR` 和 `RR...KR` 分别代表什么？
 
-它们均为从韩国发出的 13 位 UPU S10 国际邮政单号：`EE` 代表 EMS 文件，`EM` 代表 EMS 商品包裹，`RR`（及其他 `R`/`C`/`L` 前缀）代表国际挂号邮件、K-Packet 及国际包裹。
+它们均为从韩国发出的 13 位 UPU S10 国际邮政单号：`EE` 代表 EMS 文件，`EM` 代表 EMS 商品包裹，`RR` 代表国际挂号邮件。
 
 ### 为什么我的 Korea Post EMS 包裹在离开机场后停止更新？
 

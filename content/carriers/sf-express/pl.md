@@ -3,7 +3,7 @@ title: Śledzenie SF Express: numer listu, statusy, cło i dostawa
 description: Śledź paczkę SF Express z Chin do Polski: numer 12-cyfrowy lub z prefiksem SF, znaczenie angielskich statusów, odprawa celna w UE, czasy dostawy i kontakt.
 slug: sledzenie-sf-express
 published: 2026-11-18
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 SF Express (顺丰, w skrócie SF) to chińska grupa logistyczna założona w 1993 roku z siedzibą w Shenzhen, a jej oddział transgraniczny SF International obsługuje przesyłki międzynarodowe dla firm, sklepów internetowych i osób prywatnych. Każdy serwis regionalny SF ma własną wyszukiwarkę: `www.sf-express.com` dla Chin kontynentalnych, `htm.sf-express.com` dla Tajwanu oraz `www.sf-international.com` dla sieci międzynarodowej. Numer swojej paczki możesz też wkleić bezpośrednio w pole powyżej.
@@ -74,7 +74,7 @@ Jeśli odmówisz przyjęcia paczki albo nie uregulujesz należności celno-podat
 
 Według europejskiej strony kontaktowej SF International przewoźnik nie prowadzi osobnej polskiej infolinii ani oddziału w Polsce. Dla całej Europy udostępnia numer WhatsApp `+31 6 43249528`, czynny od poniedziałku do piątku w godzinach `09:00–17:00` (nieczynny w weekendy i święta). Na globalnej liście infolinii SF International podaje m.in.:
 
-- **Chiny kontynentalne:** `95338` (z zagranicy `+86 755 95338`), codziennie `08:00–21:00` czasu chińskiego (`UTC+8`, czyli o 7 godzin później niż w Polsce zimą i o 6 godzin latem).
+- **Chiny kontynentalne:** `95338` (z zagranicy `+86 755 95338`), codziennie `08:00–21:00`, a dla E-Parcel i E-Commerce Express `09:00–20:00` czasu chińskiego (`UTC+8`, czyli o 7 godzin później niż w Polsce zimą i o 6 godzin latem).
 - **Hongkong:** `273 00 273` (`+852 2730 0273`), pon.–pt. `08:00–20:30`, weekendy i święta `08:00–20:00`.
 - **Tajwan:** `412 8830` (z telefonu komórkowego z prefiksem `02`, z zagranicy `+886 412 8830`), pon.–pt. `08:00–20:00`, sobota `08:00–17:30`.
 

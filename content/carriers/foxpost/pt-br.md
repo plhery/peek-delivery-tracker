@@ -3,7 +3,7 @@ title: Rastreamento Foxpost: status, lockers e contatos na Hungria
 description: Rastreie encomendas da Foxpost na Hungria: onde achar o código CLFOX, tradução dos status em húngaro, retirada em lockers, prazos, reclamações e contatos.
 slug: foxpost-tracking
 published: 2026-11-26
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A Foxpost é um serviço húngaro de entregas para armários inteligentes (lockers) e domicílios em toda a Hungria; desde janeiro de 2026 incorporou também a Packeta Hungria. Rastreie em [foxpost.hu](https://foxpost.hu/csomagkovetes/) ou cole o código na caixa acima. O número aparece no final do e-mail enviado pela Foxpost quando o envio é criado e normalmente começa com `CLFOX`.
@@ -67,7 +67,7 @@ Leia sempre a frase inteira, não apenas o título: "Automatában" (no locker) a
 Nas páginas de contato da Foxpost:
 
 - **Telefone:** `06-1-999-0-369`, segunda, terça, quarta e sexta das 08:00 às 18:00, quinta das 08:00 às 20:00 (horário da Hungria), com tarifa nacional padrão.
-- **Presencial:** 1097 Budapest, Könyves Kálmán krt. 12-14, escada verde, 2º andar, apenas às quintas-feiras das 08:00 às 20:00 (horário da Hungria).
+- **Presencial:** 1097 Budapest, Könyves Kálmán krt. 12-14, escada verde, 2º andar, apenas às quintas-feiras das 07:00 às 19:00 (horário da Hungria).
 - **Por escrito:** [formulários de contato](https://foxpost.hu/kapcsolatfelveteli-urlapok?pageType=c2c) (incluindo consulta de encomenda `Csomag utáni érdeklődés`) e [formulário de reclamação](https://foxpost.hu/reklamacio?pageType=c2c). A Foxpost não publica endereço de e-mail para clientes. Para encomendas Packeta, use o suporte da Packeta.
 
 > A Foxpost envia mensagens apenas de endereços `foxpost.hu`. Qualquer link que não termine em `foxpost.hu` é golpe; a Foxpost nunca pede dados bancários nem liga pedindo para "confirmar a entrega" — desligue.

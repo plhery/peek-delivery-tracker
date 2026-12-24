@@ -3,7 +3,7 @@ title: PPL tracking: shipment numbers, statuses and Parcelshops
 description: Track a PPL CZ parcel in Czechia in English: 11-digit shipment number, status meanings, Parcelshop (7 days) and Parcelbox (72h) pickup, mojePPL and support.
 slug: ppl-tracking
 published: 2026-10-12
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 PPL (PPL CZ) is a Czech parcel carrier in DHL Group delivering across Czechia to homes, Parcelshops, 24/7 Parcelboxes and partner lockers such as AlzaBox. Track your 11-digit shipment number in English on [PPL's tracking page](https://www.ppl.cz/en), in the mojePPL app, or in the box above (pick PPL). Below: what PPL's English statuses mean, storage limits and extensions, missed-delivery rules and claims.
@@ -50,7 +50,7 @@ You choose home delivery or a pickup point at the shop's checkout: a Parcelshop,
 
 **Not at home.** PPL's terms let an adult relative or someone else at the address take the parcel for you. For private customers PPL tries the address once: if the driver can't reach you, the parcel may go to the nearest pickup point, or to the favourite pickup point you set in mojePPL.
 
-**Picking it up.** Bring the PIN from the SMS, email or mojePPL; anyone with the PIN can pick it up. PPL gives 7 calendar days at a Parcelshop, at most 72 hours in a PPL Parcelbox and 48 hours in a third-party box or AlzaBox, counted from the SMS or email. Only Parcelbox storage can be extended: in mojePPL, by two, four or six days at a time, with PPL points or a card, up to 30 extra calendar days. Between 1 October and 31 January PPL's terms let it shorten storage with no extension, so trust the SMS or email, which says where the parcel is and until when. Parcels not picked up go back to the sender, and PPL doesn't deliver again.
+**Picking it up.** Bring the PIN from the SMS, email or mojePPL; anyone with the PIN can pick it up. PPL gives [7 opening days](https://www.ppl.cz/en/storage-period-at-ppl-shops-returning-to-7-opening-days) at a Parcelshop (days the shop is closed don't count), at most 72 hours in a PPL Parcelbox and 48 hours in a third-party box or AlzaBox, counted from the SMS or email. Only Parcelbox storage can be extended: in mojePPL, by two, four or six days at a time, with PPL points or a card, up to 30 extra calendar days. Between 1 October and 31 January PPL's terms let it shorten storage with no extension, so trust the SMS or email, which says where the parcel is and until when. Parcels not picked up go back to the sender, and PPL doesn't deliver again.
 
 **Cash on delivery.** Pay the driver in cash or with a Czech-issued card. Parcelshops may have no terminal; Parcelboxes take cards only; other boxes need payment online first, in mojePPL or via the link in the SMS or email.
 
@@ -98,7 +98,7 @@ Yes. Both [ppl.cz/en/track-a-shipment](https://www.ppl.cz/en) and PPL's help pag
 
 ### How long does PPL hold a parcel at a Parcelshop or Parcelbox?
 
-PPL holds parcels for 7 calendar days at a Parcelshop, up to 72 hours in a PPL Parcelbox (extendable in mojePPL by 2, 4 or 6 days up to 30 extra calendar days) and 48 hours in a third-party box or AlzaBox. Between 1 October and 31 January, PPL's terms allow shorter storage without extension, so check the deadline in your SMS or email.
+PPL holds parcels for 7 opening days at a Parcelshop (days the shop is closed don't count), up to 72 hours in a PPL Parcelbox (extendable in mojePPL by 2, 4 or 6 days up to 30 extra calendar days) and 48 hours in a third-party box or AlzaBox. Between 1 October and 31 January, PPL's terms allow shorter storage without extension, so check the deadline in your SMS or email.
 
 ### What is the difference between a PPL Parcelshop and a Parcelbox?
 

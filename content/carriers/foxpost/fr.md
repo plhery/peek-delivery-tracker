@@ -3,7 +3,7 @@ title: Suivi Foxpost : statuts, casiers et contacts
 description: Suivre un colis Foxpost en Hongrie : numéro CLFOX, signification des statuts hongrois, retrait en casier, délais et contacts.
 slug: suivi-foxpost
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Foxpost est un service hongrois de livraison de colis qui livre dans ses casiers automatiques et à domicile partout en Hongrie ; depuis janvier 2026, il a aussi absorbé Packeta Hungary. Suis un colis sur [foxpost.hu](https://foxpost.hu/csomagkovetes/) ou colle son numéro dans le champ ci-dessus. Le numéro se trouve à la fin de l'e-mail que Foxpost envoie lors de la création du colis et commence le plus souvent par `CLFOX`.
@@ -67,7 +67,7 @@ Lis la phrase, pas seulement le titre : « Automatában » (dans le casier) couv
 Sur les pages de contact de Foxpost :
 
 - **Téléphone :** 06-1-999-0-369, lundi, mardi, mercredi et vendredi de 8 h à 18 h, jeudi de 8 h à 20 h (heure hongroise), au tarif national normal.
-- **Sur place :** 1097 Budapest, Könyves Kálmán krt. 12-14, escalier vert, 2e étage, uniquement le jeudi de 8 h à 20 h (heure hongroise).
+- **Sur place :** 1097 Budapest, Könyves Kálmán krt. 12-14, escalier vert, 2e étage, uniquement le jeudi de 7 h à 19 h (heure hongroise).
 - **Par écrit :** via les [formulaires de contact](https://foxpost.hu/kapcsolatfelveteli-urlapok?pageType=c2c), dont la recherche de colis (« Csomag utáni érdeklődés »), et le [formulaire de réclamation](https://foxpost.hu/reklamacio?pageType=c2c). Foxpost ne publie pas d'adresse e-mail client. Pour un colis Packeta, passe par l'aide Packeta.
 
 > Foxpost écrit uniquement depuis des adresses foxpost.hu. Tout lien ne finissant pas par foxpost.hu est une arnaque ; Foxpost ne demande jamais tes identifiants bancaires et n'appelle jamais pour te demander de « confirmer la livraison » : raccroche.

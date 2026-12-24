@@ -3,7 +3,7 @@ title: Rastreamento SEUR: códigos, status e pontos Pickup
 description: Rastreie um pacote da SEUR na Espanha: formato dos códigos, significado dos status em espanhol, pontos Pickup, entregas não realizadas e contato.
 slug: rastreamento-seur
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A SEUR é uma transportadora espanhola de encomendas e entregas expressas, parte do grupo Geopost, que também opera a DPD. Rastreie sem conta na página miSEUR em seur.com, com um link de rastreamento da SEUR ou colando o código na caixa acima.
@@ -70,7 +70,7 @@ Marcado como entregue, mas não está com você? Se o status disser `EL ENVÍO H
 
 Para atendimento da SEUR, acesse a área de suporte do miSEUR em seur.com.
 
-> Em fevereiro de 2021, o INCIBE, instituto nacional de cibersegurança da Espanha, alertou sobre SMS falsos usando o nome da SEUR: um link levava a uma cópia do site da SEUR que pedia um pequeno pagamento para roubar dados de cartão. A orientação é não abrir o link, digitar o endereço da SEUR diretamente no navegador para consultar o pacote e, caso tenha inserido dados do cartão, avisar o banco o quanto antes.
+> Em fevereiro de 2021, o INCIBE, instituto nacional de cibersegurança da Espanha, alertou sobre SMS falsos usando o nome da SEUR: um link levava a uma cópia do site da SEUR que pedia um pequeno pagamento para roubar dados de cartão. A orientação é não abrir o link, digitar o endereço da SEUR diretamente no navegador para consultar o pacote e, caso tenha inserido dados do cartão, avisar o banco o quanto antes. Em 11 de dezembro de 2026, a SEUR confirmou um acesso não autorizado a dados pessoais: nomes, endereços, telefones e e-mails podem ter sido afetados ([o comunicado da SEUR, em espanhol](https://www.seur.com/es/informacion-servicios/)). Por isso, uma mensagem falsa pedindo dinheiro ou dados pode parecer mais convincente que o normal.
 
 ## Como rastrear encomendas da SEUR no Peek
 

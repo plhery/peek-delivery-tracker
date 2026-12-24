@@ -3,7 +3,7 @@ title: Poste Italiane sledovanie: čísla, stavy a vyzdvihnutie
 description: Sledujte balík Poste Italiane: tvary sledovacích kódov, preklad talianskych stavov, zmeškané doručenie a Punto Poste, colné poplatky a telefón.
 slug: poste-italiane-sledovanie-zasielok
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Poste Italiane je talianska národná pošta so sídlom v Ríme, ktorá doručuje vnútroštátne balíky z talianskych obchodov aj medzinárodné zásielky prichádzajúce do Talianska. Vložte svoj sledovací kód („codice spedizione“) do poľa vyššie, zadajte ho v sekcii „Cerca Spedizioni“ na poste.it alebo si ho skontrolujte v aplikácii Poste Italiane — kód je na podacom lístku odosielateľa alebo v e-maile o odoslaní od obchodu.
@@ -67,7 +67,7 @@ Stránky Poste nehovoria nič o sledovaní, ktoré sa prestalo hýbať. Začnite
 
 Reklamovať môže odosielateľ aj príjemca, no náhrada patrí odosielateľovi, pokiaľ sa jej vo váš prospech formálne nevzdá, takže pri online objednávke je obchod rýchlejšou cestou. Pri balíku zo zahraničia Poste radí odosielateľovi kontaktovať poštu krajiny, z ktorej odišiel. Na poškodenie upozornite pri doručení: prevezmite balík s formulárom „consegna cautelare“, alebo ho odmietnite.
 
-Lehoty závisia od služby odosielateľa: pre Crono a Poste Delivery Business 20 kalendárnych dní po tom, čo ho Poste prevzala od odosielateľa; pre Poste Delivery Standard od 6. pracovného dňa po podaní, najviac do 3 mesiacov. Reklamáciu podajte online formulárom na reklamácie balíkov, certifikovaným e-mailom (PEC) s reklamačným listom Poste, doporučeným listom na adresu Casella Postale 160, 00144 Roma alebo na pošte. Charta Poste sľubuje odpoveď do 45 dní, potom zmierovacie konanie a napokon regulátora AGCOM. Balík [označený ako doručený, ale nedostaný](guide:delivered-not-received) ide rovnakou cestou: Poste neuvádza žiaden iný postup.
+Lehoty závisia od služby odosielateľa: pre Crono a Poste Delivery Business 20 kalendárnych dní po tom, čo ho Poste prevzala od odosielateľa; pre Poste Delivery Standard od 6. pracovného dňa po podaní, najviac do 3 mesiacov. Reklamáciu podajte online formulárom na reklamácie balíkov, certifikovaným e-mailom (PEC, reclamiretail@postecert.it) s reklamačným listom Poste, doporučeným listom na adresu Casella Postale 160, 00144 Roma alebo na pošte. Charta Poste sľubuje odpoveď do 45 dní, potom zmierovacie konanie a napokon regulátora AGCOM. Balík [označený ako doručený, ale nedostaný](guide:delivered-not-received) ide rovnakou cestou: Poste neuvádza žiaden iný postup.
 
 ## Kontaktné číslo Poste Italiane a zákaznícky servis v angličtine
 
@@ -78,7 +78,7 @@ Kanály Poste uvedené na poste.it 11. októbra 2026:
 - **E-mail:** assistenza.spedizioni@posteitaliane.it, alebo formulár na anglickej stránke [Contact us](https://www.poste.it/assistenza/scrivici-en).
 - **Čet:** digitálny asistent Poste na poste.it, 24 hodín denne.
 
-> Poste varuje, že v jej skutočných vláknach správ sa môžu objaviť falošné SMS. Neklikajte na ich odkazy: zadajte www.poste.it sami. Poste nikdy nežiada údaje o karte, kódy ani heslá.
+> Poste varuje, že v jej skutočných vláknach správ sa môžu objaviť falošné SMS. Neklikajte na ich odkazy: zadajte www.poste.it sami. Poste nikdy nežiada údaje o karte, kódy ani heslá. Podozrivé správy nahláste na antiphishing@posteitaliane.it.
 
 ## Sledovanie balíkov Poste Italiane s Peekom
 

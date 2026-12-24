@@ -3,7 +3,7 @@ title: Australia Post sledovanie: čísla, stavy a Parcel Locker
 description: Sledujte balík Australia Post: kde nájsť sledovacie číslo, čo znamenajú stavy, vyzdvihnutie na pošte a v Parcel Lockeri, meškania a kontakty.
 slug: australia-post-sledovanie-zasielok
 published: 2026-12-04
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Australia Post je austrálska národná poštová služba. Balík sledujte na [auspost.com.au/mypost/track](https://auspost.com.au/mypost/track), v aplikácii AusPost alebo vložením čísla do poľa vyššie bez potreby účtu. Číslo pochádza od odosielateľa: z potvrdenia objednávky obchodu, e-mailu od Australia Post alebo z podacieho lístka z pošty.
@@ -87,7 +87,7 @@ Ako je uvedené na auspost.com.au:
 
 StarTrack, kuriérska a nákladná divízia Australia Post, má vlastnú telefónnu linku (13 23 45) a formuláre na dopyty; jeho balíky sa sledujú v rovnakej sieti a zobrazujú sa aj v aplikácii AusPost.
 
-> Australia Post nikdy nevolá, neposiela SMS ani e-maily so žiadosťou o neautorizované osobné alebo finančné údaje ani o platbu, ktorú neočakávate. Falošné SMS spomínajú „redelivery fee“, overenie vášho PSČ alebo vodiča, ktorý nenašiel bezpečné miesto, a niektoré prichádzajú pod menom odosielateľa „AusPost“. Prepošlite ich na scams@auspost.com.au.
+> Australia Post nikdy nevolá, neposiela SMS ani e-maily so žiadosťou o neautorizované osobné alebo finančné údaje ani o platbu, ktorú neočakávate. Falošné SMS spomínajú „redelivery fee“, overenie vášho PSČ alebo vodiča, ktorý nenašiel bezpečné miesto, a niektoré prichádzajú pod menom odosielateľa „AusPost“. Prepošlite ich na scams@auspost.com.au. Dňa 4. decembra 2026 zistila Australia Post neoprávnený prístup k menám, adresám a e-mailovým adresám časti zákazníkov; bankových údajov ani údajov o kartách sa to netýka ([oznámenie, v angličtine](https://auspost.com.au/disruptions-and-updates/domestic-service-updates/cyber-security-incident)). Falošná správa, ktorá žiada peniaze alebo údaje, preto môže pôsobiť vierohodnejšie ako zvyčajne.
 
 ## Sledovanie balíkov Australia Post s Peekom
 

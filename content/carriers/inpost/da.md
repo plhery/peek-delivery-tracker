@@ -3,7 +3,7 @@ title: Spor InPost: numre, statusser og afhentning i pakkeboks
 description: Spor en InPost-pakke i Storbritannien, Polen, Italien eller Portugal: JD/JJD/8YDR- og 24-cifrede numre, Yodel by InPost, 3–5 dages frist og support.
 slug: inpost-spor-pakke
 published: 2026-10-11
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Spor en InPost-pakke (eller Yodel by InPost) i Storbritannien, Polen, Italien eller Portugal ved at indsætte dit sporingsnummer (`JD`/`JJD` + 16 cifre, `8YDR` + 9 cifre, 24 cifre eller 8 cifre) i feltet ovenfor eller på dit lokale InPost-site såsom [inpost.co.uk/tracking](https://inpost.co.uk/tracking). Få sporingsnummeret fra butikken eller sælgeren — din afhentningskode til pakkeboksen (9 cifre i Storbritannien, 6-cifret PIN i Portugal) åbner først boksen, når pakken ankommer (du har 3 dage til afhentning i Storbritannien og omkring 3 i Italien).
@@ -72,12 +72,12 @@ Derefter går den tilbage til afsenderen; InPost Italien opkræver intet af dig 
 
 ## InPost kundeservice og telefonnummer
 
-Som anført den 9. november 2026:
+Som anført den 24. december 2026:
 
 - **Storbritannien:** 0330 335 0950 til dit netværks lokaltakst, mandag til fredag kl. 7–22, weekender kl. 8–20, eller "Leave a message" på [InPosts hjælpeside](https://inpost.co.uk/yodel-help).
 - **Polen:** en kontaktformular, en AI-chatassistent i appen InPost Mobile, +48 722 444 000 eller +48 746 600 000, eller et brev til InPost sp. z o.o., ul. Pana Tadeusza 4, 30-727 Kraków.
 - **Italien:** +39 0238582894, mandag til lørdag kl. 8.00–20.00, eller [inpost.it/contatti-e-assistenza](https://inpost.it/contatti-e-assistenza).
-- **Portugal:** 211 245 624, hverdage kl. 9.00–18.00.
+- **Spanien og Portugal:** i Spanien 900 900 137 (gratis, kun fra Spanien) eller +34 938 16 62 34 fra alle lande, mandag til fredag kl. 8.30–20.30 og lørdag kl. 9.00–13.00; i Portugal 211 245 624, hverdage kl. 9.00–18.00.
 
 ## Spor en InPost-pakke med Peek
 

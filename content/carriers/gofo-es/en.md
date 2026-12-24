@@ -3,7 +3,7 @@ title: GOFO Spain tracking: GFES and CIES codes, 3 attempts, help
 description: Track a GOFO Spain (GOFO Express) parcel: GFES and CIES codes, Spanish scan statuses, 3 delivery attempts, 2-week depot storage, POD photos and support.
 slug: gofo-spain-tracking
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-24
 ---
 
 GOFO Spain is the Spanish arm of GOFO, a U.S.-founded last-mile logistics provider founded in August 2023 that works with delivery providers in the United States, Canada, France, the Netherlands, Italy and Spain. In Spain, GOFO delivers for e-commerce brands, retailers and logistics providers; after three failed delivery attempts, a parcel goes back to its distribution centre and is kept there for two weeks. You can check a shipment on [GOFO Spain's tracking page](https://www.gofo.com/es/tracking-results/), or paste your tracking number into the box above.
@@ -41,7 +41,7 @@ According to [gofo.com/es/en/](https://www.gofo.com/es/en/) and [GOFO Spain's Cu
 
 - **Three attempts and two-week storage:** GOFO Spain explicitly states that parcels are returned to the distribution centre after **three failed delivery attempts** and **stored securely for two weeks**. Reach out before those two weeks expire if you need to coordinate delivery or clarify an address issue.
 - **Proof of Delivery (POD) photos:** for delivered items, GOFO Spain's [main portal](https://www.gofo.com/es/) provides POD details that usually include a photo of where the parcel was left and a delivery description.
-- **Non-EU e-commerce orders and customs:** many GOFO Spain deliveries originate from online stores outside the European Union. Under the [European Commission's EU Customs Reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en), an order from outside the EU worth €150 or less pays €3 customs duty per item, and every such order the €2 Union handling fee per item, unless the shop charged them at checkout. The €3 duty applies until 1 July 2028. See [parcels held at customs](guide:customs).
+- **Non-EU e-commerce orders and customs:** many GOFO Spain deliveries originate from online stores outside the European Union. Under the [European Commission's EU Customs Reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en), an order from outside the EU worth €150 or less pays €3 customs duty per type of item (not per piece), and every such order the €2 Union handling fee per type of item, unless the shop charged them at checkout. The €3 duty applies until 1 July 2028. See [parcels held at customs](guide:customs).
 
 ## GOFO Spain parcel missing, damaged or marked delivered
 
@@ -98,6 +98,6 @@ Email `cs@es.gofo.com`; the phone line for recipients is still listed as coming 
 - [GOFO Spain: Tracking Results](https://www.gofo.com/es/tracking-results/) – multi-parcel tracking portal
 - [GOFO Spain: Customer Support (English)](https://www.gofo.com/es/en/contact-us/) – `cs@es.gofo.com`, the recipient hotline (coming soon, Mon–Fri `09:00–18:00`), POD/missing-parcel steps and sender-claim rule
 - [GOFO Spain: Contacto (Spanish)](https://www.gofo.com/es/contact-us/) – Spanish contact page (help URL linked by Peek)
-- [European Commission: EU Customs Reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – €3 customs duty per item on consignments up to €150 from 1 July 2026, €2 Union handling fee from 1 November 2026
+- [European Commission: EU Customs Reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – €3 customs duty per type of item on consignments up to €150 from 1 July 2026, €2 Union handling fee from 1 November 2026
 - [Universal Parcel Scraper: gofo-es](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/gofo-es) – `GFES`/`CIES` detection with `gofo-europe` checksum, `gofo.com/es` link rules, numeric operation codes (`100`, `200`–`208`, `257`/`264`), scan clocks, dropped POD/detail fields and help URL
 :::

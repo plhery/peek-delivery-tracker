@@ -3,7 +3,7 @@ title: Sledenje iMile: številke, statusi in kdo dostavlja
 description: Sledite pošiljki iMile: kako so videti številke iMile, kaj pomenijo angleški skeni, kdo dostavlja v vaši državi in kako stopiti v stik z iMile.
 slug: imile-sledenje-posiljki
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 iMile je podjetje za dostavo iz spletne trgovine, ustanovljeno v Dubaju leta 2017. Pošiljke prevaža čez meje, tudi iz Kitajske, opravlja carinjenje in v nekaterih državah zadnji kilometer dostavlja z lastnimi kurirji. Številko lahko spremljate na strani podjetja iMile, [imile.com/track](https://www.imile.com/en/track), ali v zgornjem polju. Številko dobite od trgovine v podatkih o odpremi naročila.
@@ -56,7 +56,7 @@ Voznikovi razlogi za neuspel poskus poleg `User not at home`: `wrong address` (a
 
 Storitev International Dropship Delivery podjetja iMile navaja »Self-owned last-mile delivery team«. Njene proge iz Kitajske vodijo v Združene arabske emirate, Savdsko Arabijo, Mehiko, Oman, Kuvajt, Katar, Bahrajn, Libanon, Avstralijo, Jordanijo, Južno Afriko in Malezijo. Od držav, ki jih obravnava ta stran, je na tem seznamu samo Avstralija.
 
-**Avstralija.** iMile ima avstralsko spletno mesto in podjetje iMile Delivery & Logistic Pty Ltd v kraju South Granville v Novem Južnem Walesu. Navaja, da dostavlja naročila za avstralskega spletnega trgovca The Nile po večjih avstralskih mestih. Njegovi stiki so spodaj.
+**Avstralija.** iMile ima avstralsko spletno mesto in podjetje iMile Delivery & Logistic Pty Ltd v kraju South Granville v Novem Južnem Walesu. Njegovi stiki so spodaj.
 
 **Združeno kraljestvo.** iMile ima britansko spletno mesto in podjetje z registriranim naslovom v Londonu, iMile Logistics Co., Ltd. Ne objavlja britanske telefonske številke, e-pošte, pravil dostave ali partnerskega prevoznika.
 
@@ -120,10 +120,10 @@ Prodajalec je ustvaril naročilo za dostavo, vendar iMile pošiljke še nima. Za
 
 ### Ali je iMile zanesljivo podjetje?
 
-Da. iMile je dostavno podjetje, ustanovljeno v Dubaju leta 2017, z lastno stranjo za sledenje in podjetji med drugim v Avstraliji, Združenem kraljestvu, Nemčiji in Italiji. V Avstraliji navaja, da dostavlja za spletnega trgovca The Nile.
+Da. iMile je dostavno podjetje, ustanovljeno v Dubaju leta 2017, z lastno stranjo za sledenje in podjetji med drugim v Avstraliji, Združenem kraljestvu, Nemčiji in Italiji.
 
 :::sources
-- [iMile: Domača stran](https://www.imile.com/en) – ustanovljeno v Dubaju leta 2017, čezmejna dostava in carina, PUDO, The Nile v Avstraliji
+- [iMile: Domača stran](https://www.imile.com/en) – ustanovljeno v Dubaju leta 2017, čezmejna dostava in carina, PUDO
 - [iMile: Sledenje pošiljki](https://www.imile.com/en/track) – stran za sledenje, »ORDER STATUS«, prazen rezultat, pogled dokazila o dostavi
 - [iMile: Pogosta vprašanja](https://www.imile.com/en/CustomerService/FAQ) – sledenje, telefonska linija za spremembo termina, sprememba naslova, Online Bot, dokazilo o dostavi, nedelujoča povezava
 - [iMile: International Dropshipping](https://www.imile.com/en/logistics-solutions/international-dropship-delivery) – lastna ekipa za dostavo zadnjega kilometra, proge iz Kitajske

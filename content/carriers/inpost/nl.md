@@ -3,7 +3,7 @@ title: InPost pakket volgen: nummers, statussen en pakketkluis
 description: Volg een InPost-pakket in het VK, Polen, Italië of Portugal: JD/JJD/8YDR- en 24-cijferige nummers, Yodel by InPost, 3–5 dagen afhaaltijd en telefoonnummers.
 slug: inpost-pakket-volgen
 published: 2026-10-11
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Volg een InPost-pakket (of Yodel by InPost) in het Verenigd Koninkrijk, Polen, Italië of Portugal door je trackingnummer (`JD`/`JJD` + 16 cijfers, `8YDR` + 9 cijfers, 24 cijfers of 8 cijfers) in het vak hierboven te plakken of op je lokale InPost-site zoals [inpost.co.uk/tracking](https://inpost.co.uk/tracking). Vraag het trackingnummer aan de winkel of verkoper — je afhaalcode voor de kluis (9 cijfers in het VK, 6-cijferige pincode in Portugal) opent de kluis pas zodra het pakket is aangekomen (je hebt 3 dagen om af te halen in het VK en ongeveer 3 in Italië).
@@ -72,12 +72,12 @@ Daarna gaat het terug naar de afzender; InPost Italië rekent daar niets voor, e
 
 ## Klantenservice en telefoonnummer van InPost
 
-Zoals vermeld op 9 november 2026:
+Zoals vermeld op 24 december 2026:
 
 - **VK:** 0330 335 0950 tegen het lokale tarief van je netwerk, maandag tot en met vrijdag 7:00 tot 22:00 uur, in het weekend 8:00 tot 20:00 uur, of "Leave a message" op [de helppagina van InPost](https://inpost.co.uk/yodel-help).
 - **Polen:** een contactformulier, een AI-chatassistent in de InPost Mobile-app, +48 722 444 000 of +48 746 600 000, of een brief aan InPost sp. z o.o., ul. Pana Tadeusza 4, 30-727 Kraków.
 - **Italië:** +39 0238582894, maandag tot en met zaterdag 8:00–20:00, of [inpost.it/contatti-e-assistenza](https://inpost.it/contatti-e-assistenza).
-- **Portugal:** 211 245 624, op werkdagen 9:00–18:00.
+- **Spanje en Portugal:** in Spanje 900 900 137 (gratis, alleen vanuit Spanje) of +34 938 16 62 34 vanuit elk land, maandag tot en met vrijdag 8:30–20:30 en zaterdag 9:00–13:00; in Portugal 211 245 624, op werkdagen 9:00–18:00.
 
 ## Een InPost-pakket volgen met Peek
 

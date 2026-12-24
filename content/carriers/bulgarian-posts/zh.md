@@ -3,7 +3,7 @@ title: 保加利亚邮政（Bulgarian Posts）物流查询：PS 与 BG 单号、
 description: 查询保加利亚邮政（Bulgarian Posts）包裹：PS 与 S10 BG 单号格式、英文与保语状态含义、20 天邮局代管、欧盟清关费用、理赔与客服电话。
 slug: bulgarian-posts-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-24
 ---
 
 保加利亚邮政（Bulgarian Posts，*Български пощи ЕАД*）是保加利亚国家普遍邮政运营商，负责处理国内信函、电子包裹（e-package）与普通包裹，以及国际万国邮政联盟（UPU）邮件和 EMS / Bulpost 快递派送。你可以在[保加利亚邮政查询页面](https://www.bgpost.bg/en/postal-services/track-package)跟踪邮件，或直接将运单号粘贴到上方输入框中。
@@ -77,8 +77,8 @@ updated: 2026-11-26
 
 - **综合客服：** `*7678` 或 `+359 2 962 50 50`（工作日 08:00–17:30），邮箱 `info@bgpost.bg`。
 - **EMS / Bulpost 快递：** `*6666` 或 `0700 19 666`（工作日 07:00–19:00）。
-- **清关服务（1900 Sofia BESC）：** `customerservice@bgpost.bg`（周一至周五 08:00–16:00）；`E` 开头的 EMS 邮件：`emscustomerservice@bgpost.bg`（周一至周五 08:30–16:00）；瓦尔纳清关邮局 `psm.varna@bgpost.bg` / `052 604 143`。
-- **理赔热线（工作日 09:00–17:30）：** 国内 `+359 2 949 3326`，国际入境 `+359 2 949 3121`，国际出境 `+359 2 949 3343`，RQMS 门户协助 `02 949 31 90`。
+- **清关服务（1900 Sofia BESC）：** `customerservice@bgpost.bg`（周一至周五 08:00–16:00）；`E` 开头的 EMS 邮件：`emscustomerservice@bgpost.bg`（周一至周五 08:30–16:00）；瓦尔纳清关邮局 `psm.varna@bgpost.bg` / `+359 52 604 143`。
+- **理赔热线（工作日 09:00–17:30）：** 国内 `+359 2 949 3326`，国际入境 `+359 2 949 3121`，国际出境 `+359 2 949 3343`，RQMS 门户协助 `+359 2 949 31 90`。
 - **总部地址：** 1, Akademik Stefan Mladenov Str., Bl. 31, 1700 Sofia, Bulgaria。
 
 > 请警惕要求你点击链接在线刷卡缴费以“安排保加利亚邮政派送”的陌生短信或邮件：清关包裹均在指定邮局付款并领取。请直接在 [bgpost.bg](https://www.bgpost.bg/en/postal-services/track-package) 核对条码。另见[快递诈骗短信识别](guide:delivery-scam-texts)（英文）。

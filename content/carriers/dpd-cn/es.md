@@ -3,7 +3,7 @@ title: Seguimiento DPD China: números 8415, estados y contacto
 description: Sigue con su número de 14 cifras un paquete de DPD China (Lenton Group) que llega a España: qué significan sus estados, quién lo entrega, aduana e IVA y contacto.
 slug: seguimiento-dpd-china
 published: 2026-12-06
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 **DPD China** es la marca DPD by Geopost en China continental, Hong Kong, Taiwán y Singapur, donde la representa **Lenton Group**. Envía paquetes de China a Europa (`ezEurope`, también a España), Sudáfrica, Australia y Nueva Zelanda, Kazajistán y Canadá, y trae envíos del extranjero a China (`ezChina`). Para seguir tu paquete, pega su número de 14 cifras, o un enlace de `tracking.dpd.cn`, en el recuadro de arriba, o búscalo en [el rastreador de DPD China](https://tracking.dpd.cn/). Peek te muestra en una sola lista los escaneos en China y los de la red DPD de destino.
@@ -80,7 +80,7 @@ En **Canarias**, **Ceuta** y **Melilla** no se aplica la ventanilla única IOSS:
 
 En las páginas de [contacto en inglés](https://www.dpd.com/cn/en/contact/), [contacto en chino](https://www.dpd.com/cn/zh/contact/) y [ayuda](https://www.dpd.com/cn/en/support/) de DPD China, consultadas el 6 de diciembre de 2026:
 
-- **Teléfono (Shenzhen, China):** `0755-2550 7972` (`+86 755 2550 7972` desde España). Su horario de oficina es de lunes a viernes de 09:00 a 18:00, hora de China.
+- **Teléfono (Shenzhen, China):** `0755-2550 7972` (`+86 755 2550 7972` desde España). Su horario de oficina es de lunes a viernes de 09:00 a 18:00, hora de China. Correo electrónico: szxcs@dpd.cn (para envíos a China con `ezChina`, ezChina@dpd.cn).
 - **Reclamaciones:** el formulario de quejas de su web o la línea de atención al cliente `021-34096560` (`+86 21 3409 6560` desde España).
 - **Formulario:** en [dpd.com/cn/en/contact/](https://www.dpd.com/cn/en/contact/), con la categoría «Parcel Tracking» y un campo para el número.
 - **Seguimiento:** [tracking.dpd.cn](https://tracking.dpd.cn/) o la plataforma Hub-ez ([tracking.hub-ez.com](https://tracking.hub-ez.com)).
@@ -123,7 +123,7 @@ Según DPD China, si eres particular puedes cambiarla después de recibir el avi
 
 ### ¿Cómo contacto con DPD China?
 
-Con una compra online, contacta primero con la tienda. DPD China da el teléfono `0755-2550 7972` (`+86 755 2550 7972` desde España), con horario de oficina de lunes a viernes de 09:00 a 18:00, hora de China, y el formulario de [dpd.com/cn/en/contact/](https://www.dpd.com/cn/en/contact/).
+Con una compra online, contacta primero con la tienda. DPD China da el teléfono `0755-2550 7972` (`+86 755 2550 7972` desde España), con horario de oficina de lunes a viernes de 09:00 a 18:00, hora de China, el correo szxcs@dpd.cn y el formulario de [dpd.com/cn/en/contact/](https://www.dpd.com/cn/en/contact/).
 
 :::sources
 - [DPD China: Home](https://www.dpd.com/cn/en/) – rutas de China a Europa, Sudáfrica, Australia, Nueva Zelanda, Kazajistán y Canadá, `ezChina`
@@ -132,7 +132,7 @@ Con una compra online, contacta primero con la tienda. DPD China da el teléfono
 - [DPD China: Partner Network](https://www.dpd.com/cn/en/partner-network/) – equipos en 12 ciudades y más de 50 socios en China
 - [DPD China: Support](https://www.dpd.com/cn/en/support/) – DPD Classic Home, Classic Business y DPD Shop, 25 países con España, LHR, CDG y AMS, límites de peso y medidas, correo obligatorio, Predict, retrasos sin aviso, entregado sin recibir, reclamaciones, línea `021-34096560`, Hub-ez
 - [DPD China: Contact (EN)](https://www.dpd.com/cn/en/contact/) – formulario con la categoría Parcel Tracking
-- [DPD China: 联系我们 (contacto)](https://www.dpd.com/cn/zh/contact/) – teléfono `0755-2550 7972`, horario de oficina de lunes a viernes de 09:00 a 18:00
+- [DPD China: 联系我们 (contacto)](https://www.dpd.com/cn/zh/contact/) – teléfono `0755-2550 7972`, correo szxcs@dpd.cn, horario de oficina de lunes a viernes de 09:00 a 18:00
 - [DPD China: Tracking](https://tracking.dpd.cn/) – rastreador de DPD China
 - [DPD: Find your local DPD partner](https://www.dpd.com/) – SEUR como socio de DPD en España, marcas de Geopost
 - [Geopost: SEUR](https://www.geopost.com/en/about-us/our-companies-and-partners/seur/) – más de 80 años en España, más de 7.000 tiendas y taquillas

@@ -3,7 +3,7 @@ title: GOFO Canada sekimas: GFCA numeriai, būsenos ir vėlavimai
 description: Sekite GOFO siuntą Kanadoje: kaip atrodo GFCA numeris, ką reiškia GOFO nuskaitymai Peek ir ką daryti vėluojant, nepavykus pristatyti ar dingus siuntai.
 slug: gofo-canada-siuntos-sekimas
 published: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-24
 ---
 
 GOFO Canada yra kelių šalių tinklus turinčio siuntų vežėjo GOFO tinklas Kanadoje, naudojantis tą pačią sekimo sistemą kaip ir GOFO Jungtinėse Valstijose. GOFO teigia, kad jos Kanados tinklas veikia Toronte ir Vankuveryje, o aprėptis plečiama. Jos numeriai prasideda `GFCA`: sekite numerį Kanados GOFO sekimo puslapyje adresu gofo.com arba įklijuokite jį aukščiau esančiame laukelyje. Dar neturite numerio? Žr. [kaip rasti sekimo numerį](guide:find-tracking-number).
@@ -55,8 +55,8 @@ Dėl vėluojančio, dingusio ar apgadinto užsakymo pradėkite nuo jį išsiuntu
 
 Dėl pristatymo problemos ar sekimo klausimo GOFO savo [Kanados klientų aptarnavimo puslapyje](https://www.gofo.com/ca/customer-service) nurodo šiuos kanalus:
 
-- **El. paštas:** cs@mail.gofo.com
-- **Telefonas (karštoji linija gavėjams):** +1 (949) 688-6032, nuo pirmadienio iki penktadienio 9:00–21:00, šeštadienį ir sekmadienį 11:00–19:00 Rytų laiku (Eastern Time).
+- **El. paštas:** tracking@mail.gofo.com siuntų sekimui ir complaints@mail.gofo.com skundams; DUK atsakymuose GOFO nurodo ir cs@mail.gofo.com
+- **Telefonas (karštoji linija gavėjams):** +1 (949) 688-6032, nuo pirmadienio iki penktadienio 9:00–21:00, šeštadienį ir sekmadienį 11:00–19:00 (GOFO laiko juostos nenurodo).
 - **WhatsApp:** +1 (787) 469-5811, nuo pirmadienio iki penktadienio 9:00–21:00, šeštadienį ir sekmadienį 11:00–20:00 Rytų laiku (Eastern Time).
 - **Internete:** užklausos forma, kurioje prašoma važtaraščio numerio, ir pokalbių langas – abu tame pačiame puslapyje.
 

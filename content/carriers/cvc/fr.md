@@ -3,7 +3,7 @@ title: Suivi CVC (Си Ви Си) : suivre un colis en Bulgarie
 description: Suivre un colis CVC (Си Ви Си, e-CVC) en Bulgarie avec Peek : ajouter le numéro, choisir CVC, sens des statuts bulgares et que faire s’il bloque.
 slug: suivi-cvc
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-24
 ---
 
 CVC est un transporteur en Bulgarie. Le catalogue de Peek le connaît également sous les noms Си Ви Си, Си Ви Си ЕООД et e-CVC. Pour suivre un colis CVC, colle un lien vers le suivi de CVC dans la case ci-dessus, ou colle son numéro et sélectionne CVC comme transporteur : Peek ne peut pas reconnaître un numéro CVC à sa seule forme. Le numéro provient de la boutique ou de la personne qui a expédié le colis. Le suivi propre de CVC se trouve sur my.e-cvc.bg/track, en bulgare : il demande le numéro de lettre de voiture et ne comporte qu’un bouton, « Провери » (Vérifier).
@@ -95,7 +95,7 @@ Oui. Le suivi de CVC sur my.e-cvc.bg s’appelle e-CVC.bg et porte le logo de CV
 
 ### Pourquoi mon colis CVC affiche-t-il « En attente de CVC » ?
 
-Sur peektracker.com, un colis classé sous CVC affiche ce message tant que le suivi de CVC (ou un service de suivi) n’a pas encore d’étape pour ce numéro, ou qu’il n’a pas pu être joint : sa page précise alors « Impossible de joindre CVC pour l’instant. Peek continue d’essayer. » Vérifie le numéro auprès de la boutique et consulte-le directement via « Ouvrir le site CVC ».
+Sur peektracker.com, un colis classé sous CVC affiche ce message tant que le suivi de CVC n’a pas encore d’étape pour ce numéro, ou qu’il n’a pas pu être joint : dans ce dernier cas, sa page précise « Impossible de joindre CVC pour l’instant. Peek continue d’essayer. » Peek continue de vérifier. Vérifie le numéro auprès de la boutique et consulte-le directement via « Ouvrir le site CVC ».
 
 ### Quel est le numéro de téléphone de CVC ?
 

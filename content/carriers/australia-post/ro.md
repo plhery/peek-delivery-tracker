@@ -3,7 +3,7 @@ title: Urmărire Australia Post: numere, statusuri și lockere
 description: Urmărește un colet Australia Post: unde găsești numărul, ce înseamnă fiecare status, ridicare de la Post Office și Parcel Locker și contact.
 slug: australia-post-urmarire-colet
 published: 2026-12-04
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Australia Post este serviciul poștal național al Australiei. Urmărește un colet pe [auspost.com.au/mypost/track](https://auspost.com.au/mypost/track), în aplicația AusPost sau lipind numărul în caseta de mai sus, fără să ai nevoie de cont. Numărul vine de la expeditor: din confirmarea comenzii de la magazin, dintr-un e-mail de la Australia Post sau de pe chitanța de la oficiul poștal.
@@ -87,7 +87,7 @@ Așa cum apare pe auspost.com.au:
 
 StarTrack, divizia de curierat și marfă a Australia Post, are propria linie telefonică (13 23 45) și formulare de sesizare; coletele sale sunt urmărite prin aceeași rețea și apar și în aplicația AusPost.
 
-> Australia Post nu sună, nu trimite SMS-uri și nu trimite e-mailuri cerând date personale sau financiare neautorizate ori o plată la care nu te aștepți. SMS-urile false menționează un „redelivery fee”, verificarea codului poștal sau un șofer care nu a găsit un loc sigur, iar unele vin sub numele de expeditor „AusPost”. Redirecționează-le la scams@auspost.com.au.
+> Australia Post nu sună, nu trimite SMS-uri și nu trimite e-mailuri cerând date personale sau financiare neautorizate ori o plată la care nu te aștepți. SMS-urile false menționează un „redelivery fee”, verificarea codului poștal sau un șofer care nu a găsit un loc sigur, iar unele vin sub numele de expeditor „AusPost”. Redirecționează-le la scams@auspost.com.au. Pe 4 decembrie 2026, Australia Post a descoperit un acces neautorizat la numele, adresele și adresele de e-mail ale unor clienți; datele bancare sau de card nu sunt vizate ([comunicatul, în engleză](https://auspost.com.au/disruptions-and-updates/domestic-service-updates/cyber-security-incident)). De aceea, un mesaj fals care cere bani sau date poate părea mai convingător decât de obicei.
 
 ## Urmărirea coletelor Australia Post cu Peek
 

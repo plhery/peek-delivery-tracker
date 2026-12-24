@@ -3,7 +3,7 @@ title: Śledzenie bpost: kod kreskowy, statusy i punkty odbioru
 description: Śledź paczkę bpost z Belgii lub do Belgii: formaty kodu kreskowego, angielskie statusy Track & Trace, czas odbioru z automatów bbox i kontakt.
 slug: bpost-sledzenie
 published: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 bpost to belgijski operator pocztowy i marka grupy bnode (do grudnia 2025 r. bpostgroup) odpowiadająca za doręczenia ostatniej mili w Belgii oraz w Holandii. Przesyłkę sprawdzisz w [Track & Trace bpost](https://track.bpost.cloud/), w aplikacji My bpost albo wklejając numer powyżej. Kod kreskowy znajdziesz w e-mailu ze sklepu, w wiadomości od bpost, na etykiecie paczki lub na awizie w skrzynce.
@@ -71,7 +71,7 @@ Komunikat `Item arrived at the distribution center - Item can't be assigned to a
 
 ## Kontakt z bpost i rzecznik pocztowy
 
-- **Telefon:** `02 278 51 26` na stronach angielskich/niderlandzkich (`+32 2 278 51 26` z zagranicy) i `02 278 51 27` na francuskich/niemieckich; pon.–pt. 08:00–12:30 i 13:00–18:00, sob. 09:00–13:00 (opłata strefowa).
+- **Telefon:** `02 278 51 26` na stronach angielskich/niderlandzkich (`+32 2 278 51 26` z zagranicy) i `02 278 51 27` na francuskich/niemieckich; pon.–pt. 08:00–12:30 i 13:00–18:00, sob. 09:00–13:00 czasu belgijskiego (opłata strefowa).
 - **Czat i placówki:** czat m.in. przy Track & Trace (bez podanych godzin) oraz obsługa w Post Office, Post Point i Parcel Point.
 - **Listownie (bez znaczka w Belgii):** `bpost, Box 5000, 1000 Brussels`.
 

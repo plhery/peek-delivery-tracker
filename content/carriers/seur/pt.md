@@ -3,7 +3,7 @@ title: SEUR encomenda: rastreio, estados e contactos em Portugal
 description: Rastreio SEUR em Portugal: códigos de 7, 14 ou 21 dígitos, estados em espanhol explicados, relação com a DPD Portugal, entregas falhadas e contactos.
 slug: seur-encomenda
 published: 2026-10-11
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Para rastrear uma encomenda SEUR em Portugal (transportadora espanhola do grupo Geopost; em Portugal, juntou-se à Chronopost em 2019 para formar a DPD Portugal), cola o código de 7, 14 ou 21 algarismos na caixa acima ou usa o miSEUR em seur.com sem criar conta. Os estados aparecem em espanhol e em maiúsculas (como `EL ENVÍO ESTÁ EN REPARTO.` ou `EL ENVÍO NO SE HA ENTREGADO POR AUSENCIA O CIERRE. SE PUEDE REPROGRAMAR UNA NUEVA ENTREGA.`); para encomendas já na DPD Portugal, o apoio é `21 854 6001` e `suporte.cliente@dpd.pt`.
@@ -73,7 +73,7 @@ Compraste online? Começa pela loja: segundo as regras da UE, o vendedor é resp
 
 Para o apoio ao cliente da SEUR, vai à área de suporte do miSEUR, em seur.com. Para uma encomenda que já está nas mãos da DPD Portugal, os contactos desta, lidos a 11 de outubro de 2026, são o suporte.cliente@dpd.pt e o 21 854 6001 (particulares), de segunda a sexta das 8h30 às 19h30 e ao sábado das 9h00 às 13h00; o formulário pede o número da encomenda.
 
-> Não cliques em ligações de SMS ou e-mails que te peçam um pagamento para entregar a encomenda: a DPD Portugal diz que não manda e-mails nem SMS a pedir pagamentos.
+> Não cliques em ligações de SMS ou e-mails que te peçam um pagamento para entregar a encomenda: a DPD Portugal diz que não manda e-mails nem SMS a pedir pagamentos. A 11 de dezembro de 2026, a SEUR confirmou um acesso não autorizado a dados pessoais: podem estar em causa nomes, moradas, números de telefone e endereços de e-mail ([o comunicado da SEUR, em espanhol](https://www.seur.com/es/informacion-servicios/)). Por isso, uma mensagem falsa a pedir dinheiro ou dados pode parecer mais credível do que o habitual.
 
 ## Rastrear encomenda SEUR com o Peek
 

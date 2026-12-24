@@ -3,7 +3,7 @@ title: Suivi PPL : numéro à 11 chiffres, statuts et Parcelbox
 description: Suis un colis PPL en Tchéquie avec son numéro à 11 chiffres : statuts en anglais, PPL shop, PPL box, AlzaBox, réclamations et contact.
 slug: suivi-ppl
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 PPL (PPL CZ) est un transporteur de colis tchèque, filiale du groupe DHL depuis 2006, qui livre à domicile, en PPL shop (Parcelshop) et en PPL box (Parcelbox) dans toute la Tchéquie. Tu peux suivre un colis avec son numéro d’expédition à 11 chiffres sur le [site de suivi de PPL](https://www.ppl.cz/en), dans l’application mojePPL ou dans le champ ci-dessus en sélectionnant PPL. Le numéro figure dans l’e-mail d’expédition du vendeur ou dans les messages envoyés par PPL.
@@ -48,15 +48,15 @@ Lors de la commande, tu choisis la livraison à une adresse ou en point de retra
 
 **Modifier la livraison.** Dans mojePPL, ou sur la [page de modification PPL](https://www.ppl.cz/en?form=change-delivery) avec le numéro d’expédition et le code PIN, tu peux faire livrer le colis dans un point de retrait PPL.
 
-**En cas d’absence.** Si le livreur ne te trouve pas lors de la première tentative, le colis peut être déposé automatiquement au point de retrait le plus proche (ou dans ton point favori défini dans mojePPL).
+**En cas d’absence.** Selon les conditions de PPL, un proche majeur ou une autre personne présente à l’adresse peut recevoir le colis pour toi. Pour les particuliers, PPL ne se présente qu’une fois : si le livreur ne te trouve pas, le colis peut être déposé automatiquement au point de retrait le plus proche (ou dans ton point favori défini dans mojePPL).
 
-**Retrait en point relais ou consigne.** Le retrait s’effectue toujours avec le code PIN reçu par SMS, e-mail ou dans mojePPL ; ce code est transférable, donc quelqu’un d’autre peut retirer le colis à ta place. Les délais standards indiqués par PPL sont de 7 jours calendaires en PPL shop (sans prolongation), au maximum 72 heures en PPL box (prolongeable dans mojePPL) et au maximum 48 heures en consigne partenaire telle qu’AlzaBox (sans prolongation). Entre le 1er octobre et le 31 janvier, les conditions générales autorisent PPL à raccourcir les délais de garde (par exemple à 4 jours en PPL shop en période de Noël) : fie-toi donc toujours à la date limite indiquée dans le SMS ou l’e-mail. Passé ce délai, le colis repart chez l’expéditeur sans nouvelle tentative.
+**Retrait en point relais ou consigne.** Le retrait s’effectue toujours avec le code PIN reçu par SMS, e-mail ou dans mojePPL ; ce code est transférable, donc quelqu’un d’autre peut retirer le colis à ta place. Les délais standards indiqués par PPL sont de [7 jours d’ouverture](https://www.ppl.cz/en/storage-period-at-ppl-shops-returning-to-7-opening-days) en PPL shop (les jours de fermeture ne comptent pas ; sans prolongation), au maximum 72 heures en PPL box (prolongeable dans mojePPL, avec des points PPL ou par carte, de 2, 4 ou 6 jours à la fois, 30 jours calendaires au plus au total) et au maximum 48 heures en consigne partenaire telle qu’AlzaBox (sans prolongation). Entre le 1er octobre et le 31 janvier, les conditions générales autorisent PPL à raccourcir les délais de garde, sans prolongation possible : fie-toi donc toujours à la date limite indiquée dans le SMS ou l’e-mail. Passé ce délai, le colis repart chez l’expéditeur sans nouvelle tentative.
 
 **Paiement à la livraison (contre-remboursement).** Chez le livreur, tu règles en espèces (montant exact conseillé) ou par carte bancaire émise en Tchéquie, ou d’avance dans mojePPL. En PPL shop, tous les commerces n’ont pas encore de terminal carte ; les PPL box n’acceptent que la carte ; pour les consignes partenaires comme AlzaBox, le paiement se fait obligatoirement en ligne à l’avance via mojePPL ou le lien reçu par SMS et e-mail.
 
 ## Colis PPL retardé, endommagé ou non livré
 
-PPL traite les réclamations principalement avec l’expéditeur qui a commandé le transport : commence donc par contacter la boutique en cas de retard ou de perte. Voir aussi [pourquoi un suivi ne bouge plus](guide:tracking-not-updating).
+PPL traite les réclamations principalement avec l’expéditeur qui a commandé le transport : commence donc par contacter la boutique en cas de retard ou de perte. Une perte se signale dans les 30 jours qui suivent la remise du colis à PPL par l’expéditeur, sur la [page de réclamation de PPL](https://www.ppl.cz/en?form=claim). Voir aussi [pourquoi un suivi ne bouge plus](guide:tracking-not-updating).
 
 **Carton endommagé :** tu peux accepter le colis, mais fais consigner l’avarie sur le scanner du livreur (acceptation sous réserve). **Contenu endommagé dans un carton intact :** déclare le sinistre via le [formulaire de réclamation PPL](https://www.ppl.cz/en?form=claim) dans les 7 jours calendaires suivant la livraison, avec des photos du colis, du contenu, du calage, de l’emballage avec toutes ses étiquettes et la facture d’achat. PPL traite les réclamations complètes et documentées sous 30 jours.
 
@@ -94,7 +94,7 @@ Oui, mojePPL sur Android et iOS. Elle permet de suivre ses colis, de définir un
 
 ### Quelle est la différence entre un PPL shop et une PPL box ?
 
-Un PPL shop est un commerce partenaire qui remet les colis pendant ses horaires d’ouverture (7 jours de garde). Une PPL box est une consigne automatique ouverte 24 h/24 qui accepte uniquement le paiement par carte (72 heures de garde, prolongeable dans mojePPL).
+Un PPL shop est un commerce partenaire qui remet les colis pendant ses horaires d’ouverture (7 jours d’ouverture de garde). Une PPL box est une consigne automatique ouverte 24 h/24 qui accepte uniquement le paiement par carte (72 heures de garde, prolongeable dans mojePPL).
 
 ### PPL et DHL, est-ce la même entreprise ?
 

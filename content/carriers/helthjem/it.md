@@ -3,7 +3,7 @@ title: Tracciamento Helthjem: stati, ritiro e contatti
 description: Traccia un pacco Helthjem in Norvegia: dove trovare il codice, stati norvegesi tradotti, consegne notturne, punti di ritiro e contatti.
 slug: tracciamento-helthjem
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-24
 ---
 
 Helthjem è un servizio norvegese di consegna pacchi per negozi online: lascia i pacchi sullo zerbino o nella cassetta postale, anche nei giri notturni, oppure li invia a un punto di ritiro. Incolla il numero nel campo sopra per tracciare il tuo; anche il sito `helthjem.no` dispone di una pagina di tracciamento. Poiché Helthjem usa il norvegese, gli stati sono tradotti qui sotto.
@@ -53,7 +53,7 @@ La pagina Helthjem mostra stato, scansioni con località, giorno previsto, negoz
 
 **Giri notturni.** Il giorno prima della consegna a domicilio, Helthjem inserisce il pacco in un giro notturno segnalando `Planlagt levering natt til 8. oktober!`: uscirà la notte che porta all’8 ottobre. In quel momento non è ancora con un fattorino.
 
-**Dove viene lasciato.** Sullo zerbino (`Pakken er levert på dørmatten din!`) o nella cassetta postale (`Pakken er levert i postkassen din!`). La pagina Helthjem può mostrare una foto del deposito; Peek non la mostra, quindi verifica lì.
+**Dove viene lasciato.** Sullo zerbino (`Pakken er levert på dørmatten din!`) o nella cassetta postale (`Pakken er levert i postkassen din!`). Di solito il corriere fotografa il punto in cui lo lascia: la foto si vede sulla pagina di tracciamento Helthjem se accedi con Vipps. Peek non la mostra.
 
 **Punti di ritiro (*hentested*).** Nel 2023 Helthjem consegnava presso negozi per colli grandi, per chi preferiva il ritiro e nelle aree non servite dai distributori. Un pacco deviato lì mostra `På vei til hentested` e riceve una nuova etichetta con un nuovo numero; il tuo numero originario continua a trovarlo. Quando è pronto passa a `Klar til henting` con nome e indirizzo sulla pagina Helthjem. Se non viene ritirato in tempo segue `Pakke ikke hentet` e rientra al negozio.
 
@@ -73,9 +73,9 @@ La pagina Helthjem mostra stato, scansioni con località, giorno previsto, negoz
 
 ## Assistenza clienti e contatti Helthjem
 
-Il sito `helthjem.no` offre una pagina di aiuto e contatto. Se passano quattro giorni senza scansioni prima della consegna, la nota di Peek collega direttamente quella pagina con «Chiedi aiuto a Helthjem». Per l’ordine, un rimborso o un reclamo rivolgiti al negozio che ha prenotato Helthjem.
+Puoi chiamare Helthjem, in norvegese, al 400 64 009 (dal lunedì al venerdì dalle 8:00 alle 16:00, ora norvegese) o usare la chat su [helthjem.no/kontakt-oss](https://helthjem.no/kontakt-oss): gli operatori rispondono dal lunedì al venerdì dalle 8:00 alle 16:00 e il sabato dalle 8:00 alle 13:00, un chatbot 24 ore su 24. Tieni pronto il numero di tracciamento o il codice di ritiro. Se passano quattro giorni senza scansioni prima della consegna, la nota di Peek collega direttamente quella pagina con «Chiedi aiuto a Helthjem». Per l’ordine, un rimborso o un reclamo rivolgiti al negozio che ha prenotato Helthjem.
 
-> Nkom, l’autorità norvegese per le comunicazioni, invita a diffidare di ogni link negli SMS anche quando aspetti un pacco: portano spesso a pagine false che chiedono dati della carta, e un link che si spaccia per un’azienda norvegese senza dominio `.no` richiede massima cautela. La polizia consiglia di cercare il sito da sé anziché cliccare il link. Altro in [SMS truffa sulle consegne](guide:delivery-scam-texts).
+> Helthjem avverte che non chiede mai i dati della carta via SMS o e-mail e che non chiede altri soldi una volta che ha il tuo pacco. Nkom, l’autorità norvegese per le comunicazioni, invita a diffidare di ogni link negli SMS anche quando aspetti un pacco: portano spesso a pagine false che chiedono dati della carta, e un link che si spaccia per un’azienda norvegese senza dominio `.no` richiede massima cautela. La polizia consiglia di cercare il sito da sé anziché cliccare il link. Altro in [SMS truffa sulle consegne](guide:delivery-scam-texts).
 
 ## Tracciare un pacco Helthjem con Peek
 
@@ -107,7 +107,7 @@ Helthjem non conosce il numero o non lo conserva più, oppure appartiene a un al
 
 ### Come contatto Helthjem?
 
-Tramite la pagina di aiuto e contatti su `helthjem.no`. Per rimborsi e reclami rivolgiti al negozio che ha spedito il pacco.
+Chiama il 400 64 009 (dal lunedì al venerdì dalle 8:00 alle 16:00, ora norvegese) o usa la chat su [helthjem.no/kontakt-oss](https://helthjem.no/kontakt-oss). Per rimborsi e reclami rivolgiti al negozio che ha spedito il pacco.
 
 :::sources
 - [Brønnøysund Register Centre: Helthjem Netthandel AS](https://virksomhet.brreg.no/nb/oppslag/enheter/914919010) – azienda a Oslo, servizi postali e corriere

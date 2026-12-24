@@ -87,7 +87,7 @@ Ningún canal publica horario, así que NACEX no anuncia un teléfono 24 horas:
 - **Tu agencia:** el [localizador de puntos](https://www.nacex.es/irCerca.do), con pestañas para España, Portugal y Andorra, te muestra la «Franquicia NACEX de tu zona».
 - **Reclamaciones:** la [página de Reclamaciones](https://www.nacex.es/irReclamaciones.do).
 
-Para Andorra, NACEX no da canales propios: usa los de España. En Portugal, su número gratuito es el 800 200 077.
+Para Andorra, NACEX no da canales propios: usa los de España. En Portugal, su número gratuito es el 800 200 077 y su correo, atencao.cliente@nacex.com.
 
 **Pedir una recogida.** Si eres tú quien envía, la FAQ de NACEX da tres vías: el formulario [Solicitar Recogida](https://www.nacex.es/irRecogida.do) de su web; el 900 100 000 o atencion.cliente@nacex.com, que te ponen en contacto con la franquicia de tu zona; o la franquicia más cercana al punto de recogida. El formulario pide tus datos (NIF incluido), la fecha y tu horario de mañana o de tarde, las direcciones de recogida y de entrega, el servicio, los bultos, el peso y las medidas. Sin cuenta en una franquicia, se paga en efectivo; con el formulario web, en el momento de la recogida. NACEX lleva hasta 40 kg por bulto y menos de 200 cm sumando largo, alto y ancho; si te pasas, consulta antes con la agencia de tu zona. O llévalo a un punto NACEX.shop, donde también se hacen envíos. Para seguir tu petición, usa el bloque «Solicitud de envío» de la página de seguimiento, con la agencia y el «Nº solicitud».
 

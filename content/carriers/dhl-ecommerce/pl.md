@@ -3,7 +3,7 @@ title: Śledzenie DHL eCommerce: numery GM, statusy i kontakt
 description: Śledź paczkę DHL eCommerce (dawniej DHL Global Mail): format GM, znaczenie statusów, doręczenie przez USPS lub lokalną pocztę i kontakt.
 slug: sledzenie-dhl-ecommerce
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 DHL eCommerce, dawniej DHL Global Mail, to oddział paczkowy DHL dla sklepów internetowych. Sortuje przesyłkę we własnych centrach dystrybucji, a następnie przekazuje ją firmie doręczającej w twoim kraju: [USPS](carrier:usps) w USA, a gdzie indziej lokalnej poczcie lub innemu przewoźnikowi. Śledź ją numerem z e-maila sklepu na stronie Webtrack DHL eCommerce albo wklejając go w pole powyżej.
@@ -71,12 +71,13 @@ Zmiana adresu: według FAQ Webtrack po opuszczeniu sklepu DHL eCommerce nie moż
 
 Najpierw skontaktuj się ze sklepem, jak radzi FAQ Webtrack. Strona „Contact Customer Service” Webtrack ma karty według krajów:
 
-- **USA i Kanada** (paczki z USA): +1 317-554-5191, pon.–pt. 8:00–20:00 EST (karta Kanady podaje 8:00–21:00 ET).
+- **USA i Kanada** (paczki z USA lub Kanady): +1 317-554-5191, pon.–pt. 8:00–20:00 EST (karta Kanady podaje 8:00–21:00 ET).
 - **Niemcy:** odsyła do [obsługi klienta DHL Niemcy](https://www.dhl.de/de/privatkunden/hilfe-kundenservice.html), pon.–ndz. 7:00–20:00 (czasu niemieckiego).
+- **Polska:** +48 42 634 53 45, pon.–pt. 7:00–20:00, sob. 8:00–14:00.
 - **Irlandia:** 818 370050 (z Irlandii), pon.–pt. 8:00–18:00 (czasu irlandzkiego).
 - **Australia:** +61 37 0356818, pon.–pt. 8:00–18:00.
-- **Austria i Szwajcaria:** +49 228 92 95 95 95, pon.–pt. 9:00–18:00 (od 8:00 w Austrii, czasu środkowoeuropejskiego).
-- **Wielka Brytania:** podaje linię DHL eCommerce UK, 024 7693 7770. Zobacz stronę [DHL eCommerce UK](carrier:dhl-ecommerce-uk).
+- **Austria, Szwajcaria i kraje bez własnej karty:** +49 228 92 95 95 95, pon.–pt. 9:00–18:00 (od 8:00 w Austrii, czasu środkowoeuropejskiego).
+- **Wielka Brytania:** podaje linię DHL eCommerce UK, 024 7693 7770 (WhatsApp +44 330 053 2583). Zobacz stronę [DHL eCommerce UK](carrier:dhl-ecommerce-uk).
 
 Formularz „Contact Support” na Webtrack zapowiada odpowiedź w ciągu 24–72 godzin. Kosztu połączeń nie podano.
 

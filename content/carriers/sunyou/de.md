@@ -3,7 +3,7 @@ title: SunYou Tracking: Sendungsverfolgung, Status und Kontakt
 description: SunYou-Paket (SYPost) aus China verfolgen: wie die SY-Nummer aussieht, was die Status bedeuten, wer in Deutschland zustellt und wen du fragst, wenn nichts kommt.
 slug: sunyou-sendungsverfolgung
 published: 2026-10-12
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 SunYou, auch SYPost geschrieben, ist ein Logistikunternehmen aus Shenzhen, das kleine Pakete für Onlinehändler in China ins Ausland bringt und sie im Zielland einem Paketdienst vor Ort übergibt. Seine Nummern beginnen mit SY: Gib deine auf SunYous Tracking-Seite [sypost.net](https://www.sypost.net) ein oder oben ins Feld. Die Nummer bekommst du vom Shop, mit den Versanddaten deiner Bestellung.
@@ -74,7 +74,7 @@ Manche SunYou-Pakete reisen als einfache Briefpost. Die lässt sich laut SunYou 
 
 SunYou nennt für alle Länder dieselben Kanäle, ohne Ansprechpartner in Deutschland, Österreich oder der Schweiz und ohne Kontaktseite auf Deutsch:
 
-- **Hotline:** +86 4006075388, eine chinesische Nummer. Erreichbarkeit und Kosten nennt SunYou nicht.
+- **Hotline:** +86 4006075388 oder Festnetz in Shenzhen +86 755 8656 5656, beides chinesische Nummern. Erreichbarkeit und Kosten nennt SunYou nicht.
 - **E-Mail:** mto@sypost.com, das Postfach für Sendungsverfolgung.
 - **Beschwerden:** tousu@sypost.com, auf einer Kontaktseite auf Chinesisch.
 
@@ -106,7 +106,7 @@ SunYou sitzt in Shenzhen, China, mit Niederlassungen in Guangzhou, Dongguan, Yiw
 
 ### Hat SunYou eine deutsche Telefonnummer?
 
-Nein: SunYou nennt nur die chinesische Hotline +86 4006075388 und die E-Mail-Adresse mto@sypost.com. Schneller hilft meist der Händler oder der Paketdienst vor Ort.
+Nein: SunYou nennt nur die chinesischen Nummern +86 4006075388 und +86 755 8656 5656 und die E-Mail-Adresse mto@sypost.com. Schneller hilft meist der Händler oder der Paketdienst vor Ort.
 
 :::sources
 - [SunYou: Sunyou Package Tracking](https://www.sypost.net/) – Tracking-Seite, Sprachen, Nummerneingabe, Hotline, E-Mail, Status, Nummer des Paketdiensts vor Ort, Scans und Zusteller

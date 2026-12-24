@@ -82,7 +82,7 @@ Oltre alla pagina contatti su chronopost.fr, La Poste Groupe, Geopost e Pickup i
 
 Se un reclamo scritto, datato e firmato inviato a Chronopost resta senza risposta per almeno due mesi, o la risposta non ti soddisfa, puoi rivolgerti al *Médiateur du Groupe La Poste* entro un anno dal reclamo.
 
-> Pickup avverte di SMS ed e-mail truffa che chiedono oneri doganali o affrancatura, usano link non ufficiali o mettono fretta («ultima occasione»). Non cliccare sul link: verifica sul sito ufficiale. Leggi [SMS truffa sulle consegne](guide:delivery-scam-texts).
+> Pickup avverte di SMS ed e-mail truffa che chiedono oneri doganali o affrancatura, usano link non ufficiali o mettono fretta («ultima occasione»). Non cliccare sul link: verifica sul sito ufficiale. Inoltra le e-mail sospette a nome di Chronopost ad abuse@chronopost.fr. Leggi [SMS truffa sulle consegne](guide:delivery-scam-texts).
 
 ## Seguire un pacco Chronopost con Peek
 

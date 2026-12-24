@@ -3,7 +3,7 @@ title: GLS Spain seguimiento: estados, Parcel Shop y teléfono
 description: Seguimiento GLS Spain: número y código postal obligatorio, 24 h laborables, Parcel Shops y Lockers (10 500 puntos), WhatsApp y teléfono 910 80 62 29.
 slug: gls-spain-seguimiento
 published: 2026-10-11
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Para hacer el seguimiento de un paquete de **GLS Spain** (filial del grupo GLS, que compró ASM Transporte Urgente en 2016), introduce el número de envío junto con el **código postal de destino** en el recuadro de arriba, en «Seguimiento de envío» de la web de GLS o en la app My GLS: GLS exige ambos datos para mostrar el estado. Dentro de España peninsular el plazo estándar es de 24 horas laborables, y desde el seguimiento puedes redirigir gratis el paquete a un Parcel Shop (GLS tiene más de 10 500 GLS Points).
@@ -44,7 +44,7 @@ GLS reparte de lunes a viernes, «en horario habitual de 9 a 20h aproximadamente
 
 **Si no estás.** El repartidor deja una nota de paso que dice dónde está el paquete. Los envíos EconomyParcel tienen un solo intento y luego van al Parcel Shop más cercano. Otros servicios pueden tener un segundo intento; si tampoco se entrega, el paquete espera en la agencia y vuelve al remitente 7 días naturales después del primer intento.
 
-**Parcel Shop.** GLS dice que tiene más de 10 500 GLS Points. Sus páginas no coinciden en cuánto tiempo guardan el paquete: 7 días naturales según la página de redirección, 9 tras una entrega fallida según la de destinatarios. Cuenta con una semana y mira la nota de paso o el seguimiento. Lleva un documento oficial de identidad. Otra persona puede recogerlo con la autorización firmada de GLS y una copia de tu DNI o NIE.
+**Parcel Shop.** GLS dice que tiene más de 10 500 GLS Points. Según sus páginas, te guardan el paquete 7 días naturales si lo rediriges allí, o 9 si llega tras una entrega fallida en tu domicilio. Mira también la nota de paso o el seguimiento. Lleva un documento oficial de identidad. Otra persona puede recogerlo con la autorización firmada de GLS y una copia de tu DNI o NIE.
 
 **Parcel Lockers.** GLS te manda un PIN por SMS, por correo o en My GLS. Tienes 7 días naturales desde que llega para recogerlo, y GLS recomienda hacerlo en 48 horas.
 

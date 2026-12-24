@@ -3,7 +3,7 @@ title: Rastreamento Geniki Taxydromiki: voucher, status e contato
 description: Rastreie uma encomenda Geniki Taxydromiki na Grécia ou em Chipre: voucher de 10 dígitos, significado de cada status, entregas não realizadas, reclamações e contato.
 slug: rastreamento-geniki-taxydromiki
 published: 2026-11-26
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A Geniki Taxydromiki (Γενική Ταχυδρομική, às vezes chamada de General Post) é uma transportadora grega com rede própria na Grécia, em Chipre, na Bulgária e na Romênia. Rastreie uma encomenda com o número de voucher de 10 dígitos na página Track & Trace em taxydromiki.com ou cole-o no campo acima. O número vem de quem contratou o envio, normalmente a loja onde você fez a compra.
@@ -74,7 +74,7 @@ Canais da Geniki em taxydromiki.com:
 - **E-mail:** info@taxydromiki.gr, ou pelo formulário de contato ("Having an issue with your shipment?").
 - **Reclamações:** formulário Complaint Submission em taxydromiki.com.
 - **Sede:** 81 Makrigianni Str., Ag. I. Rentis, Attica, 18233; segunda a sexta das 9h às 20h, sábado das 9h às 14h, horário da Grécia.
-- **Chipre:** 72 Digeni Akrita Av., 1061 Nicósia, tel. +357 22002146 ou 77770727. Sem horário informado.
+- **Chipre, Bulgária e Romênia:** 72 Digeni Akrita Av., 1061 Nicósia, tel. +357 22002146 ou 77770727; Malkia Drum, 2800 Sandanski, tel. +359 74990807 ou 74990868; Ana Ipatescu 44, 077120 Jilava, Ilfov, tel. +40 314337800. Sem horário informado.
 
 > A Geniki alerta sobre e-mails, SMS e mensagens no Viber falsos pedindo pequena taxa de envio, reenvio ou armazenagem, atualização de endereço por link ou dados de cartão. Ela nunca pede pagamento com cartão por links em SMS, e-mail ou Viber, e seus e-mails legítimos vêm apenas de endereços terminados em @taxydromiki.gr.
 

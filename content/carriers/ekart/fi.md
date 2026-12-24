@@ -3,7 +3,7 @@ title: Ekart seuranta: seurantatunnukset, tilat ja RTO
 description: Seuraa Ekart Logistics -pakettia Intiassa: 14-merkkisen tunnuksen muoto, InscannedAtDH, undelivered_attempted ja RTO sekä yhteydenotto.
 slug: ekart-paketin-seuranta
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-24
 ---
 
 Seuraa Ekart-pakettia (eKart Logistics) Intiassa liittämällä sen 14-merkkisen seurantatunnuksen (kolme kirjainta, `C`, `P` tai `R` sekä kymmenen numeroa — esimerkiksi `FMPP…`) yllä olevaan kenttään tai osoitteeseen ekartlogistics.in. Ota seurantatunnus (älä kaupan tilausnumeroa) myyjän lähetysviestistä. Jos seuranta näyttää `InscannedAtDH`, pakettisi on jakelukeskuksessa ennen jakeluun lähtöä; `ShipmentRtoConfirmed` tai `Marked RTO` tarkoittaa palautusta myyjälle — ota ensin yhteyttä kauppaan tai kauppapaikkaan, sillä Ekart ei ilmoita vastaanottajille puhelinnumeroa.
@@ -52,7 +52,7 @@ Ekartin seuranta listaa jokaisen skannauksen päivämäärän, ajan ja kaupungin
 
 Peekin koodi tuntee Ekartin vain Intiassa. Yllä olevat rivit kuvaavat reitin: nouto myyjältä, Ekartin keskukset, lähelläsi oleva jakelukeskus ja sitten jakelukierros. Peek ei siirrä Ekart-paketteja millekään muulle kuljetusyhtiölle.
 
-Tämä sivu ei kerro toimitusaikoja, toimitusyritysten sääntöjä tai uudelleenajastustapoja, eikä Peekin koodi kerro, kuinka monta uutta yritystä Ekart tekee merkinnän `undelivered_attempted` jälkeen tai milloin paketti palautuu myyjälle: kysy Ekartin tilanneelta kaupalta. Katso [epäonnistunut toimitus](guide:missed-delivery).
+Ekartin myyjille tarkoitetun UKK:n mukaan toimitusaika riippuu siitä, miltä postinumeroalueelta (pincode) paketti noudetaan myyjältä, ja epäonnistuneen toimituksen jälkeen Ekart yrittää vielä kolme kertaa. Myyjä voi siirtää toimituspäivää asiakkaan pyynnöstä, kunhan pakettia ei ole merkitty RTO-palautukseksi. Jos haluat toisen päivän, kysy Ekartin tilanneelta kaupalta. Katso [epäonnistunut toimitus](guide:missed-delivery).
 
 ## Ekart-seuranta ei päivity, RTO tai ei toimitettu
 
@@ -109,7 +109,7 @@ Ekart-seurantatunnuksessa on 14 merkkiä: kolme kirjainta, sitten `C`, `P` tai `
 Ekartin verkkosivut eivät julkaise vastaanottajille asiakaspalvelun puhelinnumeroa tai sähköpostiosoitetta (sen UKK kattaa myyjäportaalin tukipyynnöt, joihin vastataan 24 tunnissa). Ota yhteyttä kauppaan tai kauppapaikkaan, josta tilasit, viivästyksistä, RTO-hyvityksistä tai korvaavasta lähetyksestä.
 
 :::sources
-- [Ekart Logistics: FAQ](https://www.ekartlogistics.in/faq) – myyjien tuki portaalin tukipyynnöllä, vastaus 24 tunnin kuluessa
+- [Ekart Logistics: FAQ](https://www.ekartlogistics.in/faq) – kolme uutta toimitusyritystä, toimituspäivän siirto ennen RTO-merkintää, myyjien tuki portaalin tukipyynnöllä, vastaus 24 tunnin kuluessa
 - [Universal Parcel Scraper: Ekart](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/ekart) – nimet, seurantatunnusten muodot ja miten Peek tunnistaa ne, seurantalinkit, Ekartin seuranta, skannaussanamuodot ja koodit vaiheineen, RTO, arvioitu toimituspäivä
 - [Universal Parcel Scraper: Shiprocket](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/shiprocket) – Shiprocketin seurantalinkit
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – Parcelforcen PB- ja AliExpressin HRBC-muodot, tunnistuksessa kysyttävät yhtiöt, luovutukset

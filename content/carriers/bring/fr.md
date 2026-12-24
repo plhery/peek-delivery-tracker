@@ -3,7 +3,7 @@ title: Suivi Bring (Posten) : numéros, statuts et délais de retrait
 description: Suivi d’un colis Bring ou Posten en Norvège, Suède ou Danemark : format du numéro, sens des statuts, délais de retrait, réclamations et contacts.
 slug: suivi-bring
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Bring est la marque colis de Posten Bring, le groupe postal public norvégien ; Posten est sa marque pour les particuliers en Norvège. Les deux partagent le même suivi : utilise `sporing.bring.no`, `sporing.posten.no` ou l’application Posten, ou colle le numéro dans la case ci-dessus. Le numéro vient de la boutique, ou de Bring ou Posten par SMS ou e-mail.
@@ -84,7 +84,7 @@ Coordonnées indiquées sur les pages de Bring et Posten (horaires en heure loca
 - **Posten, Norvège :** `22 03 00 00`, du lundi au vendredi de 8 h à 17 h ; chat 24 h/24.
 - **Bring, Norvège :** `04045`, ou `+47 22030045` depuis l’étranger, du lundi au vendredi de 8 h à 17 h ; chat 24 h/24.
 - **Réclamations écrites :** Posten and Bring customer service, Kjøita 19, 4630 Kristiansand.
-- **Suède :** `0770-11 33 00`, du lundi au vendredi de 8 h à 17 h ; chat 24 h/24.
+- **Suède :** `0770-11 33 00`, du lundi au vendredi de 8 h à 18 h ; chat 24 h/24.
 - **Danemark :** `70 28 60 70` (`+45 70 28 60 70`), du lundi au vendredi de 8 h à 17 h ; chat 24 h/24.
 
 > Posten n’envoie jamais de SMS ni d’e-mail te demandant de payer pour un colis : il passe uniquement par l’application Posten, Digipost et le courrier papier. Supprime ces messages.

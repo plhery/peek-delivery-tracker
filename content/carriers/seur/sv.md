@@ -3,7 +3,7 @@ title: SEUR spårning: nummer, statusar och Pickup-ombud
 description: Spåra ett SEUR-paket i Spanien: hur numret ser ut, vad SEUR:s spanska statusar betyder, Pickup-ombud, missade leveranser och kontakt med SEUR.
 slug: seur-spara-paket
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 SEUR är en spansk paket- och expresstransportör som ingår i Geopost-koncernen, som också driver DPD. Spåra utan konto på SEUR:s spårningssida miSEUR på seur.com, med en SEUR-spårningslänk eller genom att klistra in numret i rutan ovan.
@@ -70,7 +70,7 @@ Markerat som levererat men inte hos dig? Om spårningen säger `EL ENVÍO HA SID
 
 För SEUR:s kundtjänst, gå till supportavdelningen i miSEUR på seur.com.
 
-> I februari 2021 varnade INCIBE, Spaniens nationella cybersäkerhetsinstitut, för falska sms i SEUR:s namn: en länk ledde till en kopia av SEUR:s webbplats som bad om en liten betalning för att stjäla kortuppgifter. Rådet var: klicka inte på länken, skriv in SEUR:s adress själv i webbläsaren för att kontrollera paketet och kontakta din bank så snart som möjligt om du har angett dina kortuppgifter.
+> I februari 2021 varnade INCIBE, Spaniens nationella cybersäkerhetsinstitut, för falska sms i SEUR:s namn: en länk ledde till en kopia av SEUR:s webbplats som bad om en liten betalning för att stjäla kortuppgifter. Rådet var: klicka inte på länken, skriv in SEUR:s adress själv i webbläsaren för att kontrollera paketet och kontakta din bank så snart som möjligt om du har angett dina kortuppgifter. Den 11 december 2026 bekräftade SEUR att någon utan tillåtelse hade kommit åt personuppgifter: namn, postadresser, telefonnummer och e-postadresser kan vara berörda ([SEUR:s meddelande, på spanska](https://www.seur.com/es/informacion-servicios/)). Ett falskt meddelande som ber om pengar eller uppgifter kan därför verka mer övertygande än vanligt.
 
 ## Spåra SEUR-paket med Peek
 

@@ -3,7 +3,7 @@ title: Tracciamento GOFO Canada: codici GFCA, stati e ritardi
 description: Traccia un pacco GOFO in Canada: formato del codice GFCA, significato degli stati in Peek e cosa fare in caso di ritardo, consegna mancata o smarrimento.
 slug: tracciamento-gofo-ca
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-24
 ---
 
 GOFO Canada è la rete canadese di GOFO, un corriere presente in diversi paesi che usa lo stesso sistema di tracciamento di GOFO negli Stati Uniti. GOFO indica che la rete canadese è attiva a Toronto e Vancouver, con altre aree in arrivo. I codici iniziano con `GFCA`: inserisci il tuo sulla pagina canadese di tracciamento su gofo.com oppure incollalo qui sopra. Non hai ancora il codice? Leggi [come trovare il numero di tracciamento](guide:find-tracking-number).
@@ -53,8 +53,8 @@ Ordine su Temu o Shein? Vedi [ordini Temu](guide:temu-orders) e [ordini Shein](g
 
 Per un ordine in ritardo, mancante o danneggiato, parti dal negozio tenendo a portata di mano numero d’ordine e codice `GFCA`. Per problemi di consegna o domande sul tracciamento, GOFO indica questi canali nella [pagina assistenza canadese](https://www.gofo.com/ca/customer-service):
 
-- **E-mail:** cs@mail.gofo.com
-- **Telefono (linea destinatari):** +1 (949) 688-6032, dal lunedì al venerdì 9:00–21:00, sabato e domenica 11:00–19:00 (Eastern Time).
+- **E-mail:** tracking@mail.gofo.com per il tracciamento e complaints@mail.gofo.com per i reclami; nelle FAQ GOFO indica anche cs@mail.gofo.com
+- **Telefono (linea destinatari):** +1 (949) 688-6032, dal lunedì al venerdì 9:00–21:00, sabato e domenica 11:00–19:00 (GOFO non indica il fuso orario).
 - **WhatsApp:** +1 (787) 469-5811, dal lunedì al venerdì 9:00–21:00, sabato e domenica 11:00–20:00 (Eastern Time).
 - **Online:** modulo di richiesta (chiede il numero di lettera di vettura) e chat nella stessa pagina.
 

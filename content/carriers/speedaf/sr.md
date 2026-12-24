@@ -3,7 +3,7 @@ title: Praćenje Speedaf Express: brojevi, statusi i kontakti
 description: Prati paket Speedaf Express (速达非) iz Kine u Nigeriju, Keniju, Ganu, Pakistan ili UAE: brojevi NG/KE/PK, status pending Tax, 3 pokušaja i telefoni.
 slug: speedaf-pracenje-posiljke
 published: 2026-12-04
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Speedaf Express (速达非, osnovan 2019. sa ZTO-om među izvornim akcionarima) vazdušno prevozi pakete e-trgovine iz Kine u Afriku, na Bliski istok, u Pakistan i delove Evrope, dostavljajući ih sopstvenim kuririma (5–10 radnih dana okvirno za eParcel). Prati svoj tovarni list sa kodom zemlje (`NG…`, `KE…`, `PK…`, `AE…`) velikim slovima na [speedaf.com](https://www.speedaf.com/cn-en/send-parcel), u aplikaciji Speedafa ili u polju iznad.
@@ -101,7 +101,7 @@ Pročitano 28. oktobra 2026. (Egipat i Maroko 8. novembra, Nigerija i Kina 14. n
 | Maroko | +212 522 100 888 | ma.info@speedaf.com | Pon–Pet 9:00–18:00 |
 | Kina | +86 400 888 0975 | info@speedaf.com | Pon–Pet 9:30–18:30 |
 
-Centar za pomoć Speedafa dodaje dežurnu liniju za ostale zemlje na listi: Kazahstan +7 778 371 9358, Mauricijus 4687316, Maldivi +960 7678788, Švajcarska i Srbija +41 798559737, Crna Gora +382 60021040, Albanija +355 45620111. Svaka stranica ima i obrazac "Customer Support".
+Centar za pomoć Speedafa dodaje dežurnu liniju za ostale zemlje na listi: Kazahstan +7 778 371 9358, Mauricijus 4687316, Maldivi +960 7678788, Švajcarska +41 798559737 (WhatsApp +41 786030610, ch.info@speedaf.com, pon–pet 8:00–18:30), Srbija +41 798559737, Crna Gora +382 60021040, Albanija +355 45620111. Svaka stranica ima i obrazac "Customer Support".
 
 ## Prati paket Speedafa uz Peek
 

@@ -3,7 +3,7 @@ title: bpost Sendungsverfolgung: Status, Abholung, bbox, Zoll
 description: bpost-Paket verfolgen: wo der Strichcode steht, was die Status heißen, wie lange Abholstelle und bbox warten, was der Zoll kostet und wie du bpost erreichst.
 slug: bpost-sendungsverfolgung
 published: 2026-10-27
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 bpost ist die Post Belgiens. Dein Paket verfolgst du mit dem Strichcode, so heißt bei bpost die Sendungsnummer: in [Track & Trace](https://track.bpost.cloud/), das es auch auf Deutsch gibt, in der App My bpost oder oben im Feld. Den Strichcode schickt dir meist der Absender per E-Mail oder SMS. Er steht auch auf dem Versandetikett, dem Beleg vom Postamt und der Abwesenheitsbenachrichtigung.
@@ -106,7 +106,7 @@ Ein Geschenk von einer Privatperson an eine andere, ohne kommerziellen Charakter
 
 So nennen die deutschen Seiten von bpost ihre Kanäle:
 
-- **Telefon:** 02 278 51 27, aus dem Ausland 00 32 2 278 51 27, so auf den deutschen und französischen Seiten von bpost; die englischen und niederländischen nennen 02 278 51 26. Montags bis freitags 8.00 bis 12.30 und 13.00 bis 18.00 Uhr, samstags 9.00 bis 13.00 Uhr, zum Ortstarif.
+- **Telefon:** 02 278 51 27, aus dem Ausland 00 32 2 278 51 27, so auf den deutschen und französischen Seiten von bpost; die englischen und niederländischen nennen 02 278 51 26. Montags bis freitags 8.00 bis 12.30 und 13.00 bis 18.00 Uhr, samstags 9.00 bis 13.00 Uhr (belgischer Zeit), zum Ortstarif.
 - **Online:** das Online-Formular und die Beschwerdeformulare.
 - **Vor Ort:** in einem Postamt, PostPunkt oder PaketPunkt.
 - **Per Brief, ohne Briefmarke:** bpost, Postbus 5000, 1000 Brüssel.

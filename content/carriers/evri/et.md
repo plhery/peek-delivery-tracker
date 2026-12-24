@@ -3,7 +3,7 @@ title: Evri jälgimine: staatused, ParcelShopid ja luhtunud tarned
 description: Jälgi Evri pakki või ParcelShopi tarnet (endine Hermes UK): 16-märgiline number, Evri Group / DHL ühinemine, noreply.priority@evri.com ja 0330 808 5456.
 slug: evri-paki-jalgimine
 published: 2026-12-01
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Evri on Ühendkuningriigi pakivedaja, varem tuntud kui Hermes UK (nimetati ümber 2022. aasta märtsis) ja nüüd osa Evri Groupist pärast 2025. aasta oktoobri ühinemist DHL eCommerce UK-ga (mis jäeti eraldi võrgustikuks ja nimetatakse ümber Evri Premiumiks). Jälgi koju, Locker-pakiautomaati või ParcelShopi suunduvat pakki lehel [evri.com](https://www.evri.com/track-a-parcel) selle 16-märgilise jälgimisnumbri või 8-kohalise teatisekaardi (calling card) numbriga, või kleebi vöötkood või link ülalolevale väljale. Probleemide puhul, mida klienditeenindus ei suutnud lahendada (0330 808 5456, e-post või vestlus Evri äpis), saadab Evri nupp „Tell us straight“ e-kirja ettevõtte kõrgemale juhtkonnale aadressile noreply.priority@evri.com.
@@ -64,7 +64,7 @@ Evri loetleb need Ühendkuningriigi kanalid (loetud 2026. aasta 17. detsembril),
 
 - **Vestlus (Chat)** nõustajaga Evri äpis pärast sisselogimist (More, seejärel Get help & support).
 - **E-post** 24/7 nupuga „Email us“ lehel [evri.com/contact-us](https://www.evri.com/contact-us), vastusega 4 töötunni jooksul.
-- **Telefon** 0330 808 5456, avatud 24/7, nõustajatega esmaspäevast reedeni 8–16 ja laupäeval 8–14 (teised Evri lehed erinevad). Hoia jälgimisnumber, ParcelShopi kviitungi number (`P` ja seitse numbrit) või teatisekaardi number valmis: ilma nendeta ei pruugi sa Evri sõnul läbi pääseda. Kõigepealt võtab kõne vastu häälassistent ja Evri vastab 24 tunni jooksul või kiiremini. GOV.UK andmetel maksavad 03-numbrid umbes sama palju kui 01- ja 02-numbrid.
+- **Telefon** 0330 808 5456, avatud 24/7, nõustajatega esmaspäevast reedeni 8–16 ja laupäeval 8–14 (Ühendkuningriigi aja järgi; teised Evri lehed erinevad). Hoia jälgimisnumber, ParcelShopi kviitungi number (`P` ja seitse numbrit) või teatisekaardi number valmis: ilma nendeta ei pruugi sa Evri sõnul läbi pääseda. Kõigepealt võtab kõne vastu häälassistent ja Evri vastab 24 tunni jooksul või kiiremini. GOV.UK andmetel maksavad 03-numbrid umbes sama palju kui 01- ja 02-numbrid.
 - **Tell us straight:** kui klienditeenindus ei saanud aidata, saada e-kiri aadressile noreply.priority@evri.com selle teemareaga, et võtta ühendust Evri kõrgema juhtkonnaga.
 
 > Evri e-kirjad tulevad tavaliselt domeenidelt @evri.com, @hermes-europe.co.uk või @myhermes.co.uk; täielik loend lisab @custhelp.com, @globalco.uk, @globaleco.app ja kõigi kuue alamdomeenid. Selle SMS-id tulevad ainult saatjalt „Evri“, mitte kunagi mobiilinumbrilt, ei palu sul kunagi tarnet ümber ajastada, selle eest maksta ega äppi paigaldada ning viivad ainult `evri.link` jälgimisele, mida Evri sõnul saab siiski võltsida. Edasta kahtlane SMS tasuta numbrile 7726. Lähemalt artiklis [petu-SMS-id pakkide kohta](guide:delivery-scam-texts).

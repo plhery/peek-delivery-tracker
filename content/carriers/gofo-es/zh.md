@@ -3,7 +3,7 @@ title: GOFO Spain 快递追踪：GFES 与 CIES 单号、三次派送与客服
 description: 追踪西班牙 GOFO Spain 包裹：GFES 与 CIES 单号格式、西班牙语状态代码含义、三次派送与两周仓库寄存、签收照片及客服联系方式。
 slug: gofo-spain-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-24
 ---
 
 GOFO Spain 是 GOFO 在西班牙的分支机构。GOFO 是一家创立于 2023 年 8 月的美国末端物流服务商，与美国、加拿大、法国、荷兰、意大利及西班牙的派送服务商合作。在西班牙，GOFO 为电商平台、零售商及物流企业提供派送服务；三次派送未成功后，包裹将退回分拨中心并安全保管两周。你可以在 [GOFO Spain 追踪页面](https://www.gofo.com/es/tracking-results/) 查询货件，或将追踪单号粘贴到上方输入框中。
@@ -41,7 +41,7 @@ GOFO Spain 追踪数据以数字状态代码配合西班牙语说明呈现，时
 
 - **三次派送与两周寄存：** GOFO Spain 明确说明，**三次派送未成功**后包裹将退回分拨中心并**安全保管两周**。如需协调重新派送或核实地址问题，请在两周期满前联系客服。
 - **签收证明（POD）照片：** 对于已送达的包裹，[GOFO Spain 主门户](https://www.gofo.com/es/)提供 POD 签收详情，通常包含包裹放置位置照片及派送说明。
-- **非欧盟电商订单与海关：** 许多 GOFO Spain 包裹来自欧盟以外的网店。根据[欧盟委员会欧盟海关改革](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en)规定，来自欧盟以外、价值不超过 150 欧元的订单每件商品需缴纳 3 欧元关税，且每件此类订单均适用每件 2 欧元的欧盟处理费（除非商家在结账时已代收）。详见[包裹滞留海关指南](guide:customs)（英文）。
+- **非欧盟电商订单与海关：** 许多 GOFO Spain 包裹来自欧盟以外的网店。根据[欧盟委员会欧盟海关改革](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en)规定，来自欧盟以外、价值不超过 150 欧元的订单按商品种类（而非件数）每种缴纳 3 欧元关税，此类订单不论金额还需按每种商品缴纳 2 欧元欧盟处理费（除非商家在结账时已代收）。详见[包裹滞留海关指南](guide:customs)（英文）。
 
 ## GOFO Spain 包裹丢失、损坏或显示已签收
 
@@ -98,6 +98,6 @@ GOFO Spain 会进行**三次派送尝试**。三次都未成功后，包裹将�
 - [GOFO Spain：追踪结果页](https://www.gofo.com/es/tracking-results/) – 多包裹追踪查询门户
 - [GOFO Spain：客服支持（英文）](https://www.gofo.com/es/en/contact-us/) – `cs@es.gofo.com`、收件人热线（即将上线，周一至周五 `09:00–18:00`）、POD/丢件排查步骤及发件人理赔规则
 - [GOFO Spain：Contacto（西班牙文）](https://www.gofo.com/es/contact-us/) – 西班牙语联系页面（Peek 帮助按钮链接地址）
-- [欧盟委员会：欧盟海关改革](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – 自 2026 年 7 月 1 日起 150 欧元以下货件每件征收 3 欧元关税，自 2026 年 11 月 1 日起征收 2 欧元欧盟处理费
+- [欧盟委员会：欧盟海关改革](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – 自 2026 年 7 月 1 日起 150 欧元以下货件按每种商品征收 3 欧元关税，自 2026 年 11 月 1 日起征收 2 欧元欧盟处理费
 - [Universal Parcel Scraper: gofo-es](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/gofo-es) – 含 `gofo-europe` 校验位的 `GFES`/`CIES` 识别、`gofo.com/es` 链接规则、数字操作代码（`100`、`200`–`208`、`257`/`264`）、扫描时区、过滤的 POD/详情字段及帮助链接
 :::

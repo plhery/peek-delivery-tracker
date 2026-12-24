@@ -3,7 +3,7 @@ title: Seguimiento Posti: código JJFI, estados y contacto
 description: Sigue un paquete de Posti en Finlandia: formato del código JJFI, significado de los estados en inglés, plazo en taquillas, aduanas y contacto.
 slug: seguimiento-posti
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Posti es la empresa postal y de paquetería de Finlandia. Sigue un paquete en la [página de seguimiento de Posti](https://www.posti.fi/en/tracking) o en la app OmaPosti con su identificador de envío (*item ID*), o pega el número en el recuadro de arriba. El código viene del remitente y aparece también en el aviso de llegada de Posti en OmaPosti, por SMS o por correo electrónico.
@@ -68,7 +68,7 @@ El seguimiento de Posti muestra los textos en inglés, finés o sueco según el 
 
 **Dañado.** Avisa al repartidor en la entrega, haz fotos, usa el formulario de daños de Posti y avisa al remitente.
 
-**Aduanas.** Un paquete de fuera de la UE (o de territorios de la UE fuera de su territorio fiscal, como las islas Åland o Canarias) puede requerir despacho aduanero antes de entregarse, en la web de Aduanas de Finlandia o en OmaPosti. Espera 20 días en el almacén de Posti y luego vuelve al remitente. Cuando hay impuestos en el despacho, Posti cobra una tasa de gestión de 3,10 € (3,30 € en oficina), pagada en la propia web de Posti. Desde el 1 de julio de 2026 se aplica un arancel fijo de 3 € por artículo a paquetes de hasta 150 €, y desde el 1 de noviembre de 2026 Aduanas de Finlandia cobra también 2 € por artículo en las compras en línea. En una compra inferior a 150 € cuyo IVA cobró la tienda al pagar (IOSS), el remitente despacha la aduana y no pagas nada al llegar; si faltan los datos de pago de aranceles y tasas, Posti devuelve el envío al remitente. Las tarifas vigentes están en la [página de aduanas de Posti](https://www.posti.fi/en/receiving/customs-clearance).
+**Aduanas.** Un paquete de fuera de la UE (o de territorios de la UE fuera de su territorio fiscal, como las islas Åland o Canarias) puede requerir despacho aduanero antes de entregarse, en la web de Aduanas de Finlandia o en OmaPosti. Espera 20 días en el almacén de Posti y luego vuelve al remitente. Cuando hay impuestos en el despacho, Posti cobra una tasa de gestión de 3,10 € (3,30 € en oficina), pagada en la propia web de Posti. Desde el 1 de julio de 2026 se aplica un arancel fijo de 3 € por artículo a paquetes de hasta 150 €, y desde el 1 de noviembre de 2026 Aduanas de Finlandia cobra también 2 € por artículo en las compras en línea. En una compra inferior a 150 € cuyo IVA cobró la tienda al pagar (IOSS), el remitente despacha la aduana y no pagas nada al llegar. Si la tienda no envió todos los datos aduaneros, haces tú el despacho y pagas el IVA otra vez; si faltan los datos de pago de aranceles y tasas, Posti devuelve el envío al remitente. Las tarifas vigentes están en la [página de aduanas de Posti](https://www.posti.fi/en/receiving/customs-clearance).
 
 > Posti nunca envía enlaces para pagar aduanas ni tasas de tramitación. Un mensaje falso puede incluso contener un código de seguimiento real: bórralo sin abrir el enlace.
 

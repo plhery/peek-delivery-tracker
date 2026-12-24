@@ -3,14 +3,14 @@ title: Lietuvos paštas: Litauische Post & LP Express Tracking
 description: Lietuvos paštas und LP Express Paket verfolgen: Sendungsnummer, englische Status auf Deutsch, Packstationen, Zollgebühren, Reklamation und Kontakt.
 slug: lietuvos-pastas-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Lietuvos paštas (Litauische Post) ist die nationale Post Litauens, und LP Express ist ihre Marke für Paketautomaten, Kuriere und Selbstbedienungsversand. Verfolge ein Paket auf [lpexpress.lt/track](https://lpexpress.lt/track) (mit englischer Sprachauswahl) oder füge die Nummer oben ein. Du findest die Nummer in der SMS oder E-Mail von Lietuvos paštas oder auf dem Einlieferungsbeleg.
 
 ## Lietuvos paštas Sendungsnummer
 
-Eine Nummer der Litauischen Post hat 13 Zeichen im [internationalen Postformat](guide:tracking-number-formats): zwei Buchstaben, neun Ziffern und `LT`. Die Bedingungen von Lietuvos paštas nennen zwei LP-Express-Präfixe, `CC` und `CH` (zudem nutzt LP Express `HC`).
+Eine Nummer der Litauischen Post hat 13 Zeichen im [internationalen Postformat](guide:tracking-number-formats): zwei Buchstaben, neun Ziffern und `LT`. Die Bedingungen von Lietuvos paštas nennen zwei LP-Express-Präfixe, `CC` und `CH`.
 
 | Format (erfunden) | Bedeutung |
 | --- | --- |
@@ -41,7 +41,7 @@ lpexpress.lt/track zeigt jeden Schritt auf Englisch, Litauisch, Lettisch oder Es
 | `The parcel has been delivered to the recipient` | Zugestellt oder aus dem Automaten abgeholt. |
 | `Sent to receiver` | Eine Überschrift, kein eigener Schritt: unterwegs oder wartend im Automaten. |
 
-Zwei Punkte sorgen oft für Verwirrung. Die Überschrift `Sent to receiver` bleibt vom ersten Sortier-Scan bis zur Abholung stehen — auch während das Paket im Automaten liegt; erst die Ereigniszeile zeigt die Abholbereitschaft an. Außerdem nennt die Automat-Zeile selbst bei Automaten in Litauen den Namen UNISEND, obwohl sie dort die Marke LP EXPRESS tragen: Unisend ist ihr Name in Lettland und Estland.
+Zwei Punkte sorgen oft für Verwirrung. Die Überschrift `Sent to receiver` bleibt auch die ganze Zeit stehen, in der das Paket im Automaten liegt; erst die Ereigniszeile zeigt die Abholbereitschaft an. Außerdem nennt die Automat-Zeile selbst bei Automaten in Litauen den Namen UNISEND, obwohl sie dort die Marke LP EXPRESS tragen: Unisend ist ihr Name in Lettland und Estland.
 
 Meldet die Seite `Your parcel could not be found`, prüfe die Nummer; `Without tracking` bedeutet unregistrierten Versand ohne Verfolgung. Innerhalb Litauens zeigen nur registrierte Sendungen ihren Verlauf. Mehr unter [Sendungsstatus verstehen](guide:tracking-statuses).
 
@@ -53,9 +53,9 @@ Meldet die Seite `Your parcel could not be found`, prüfe die Nummer; `Without t
 
 **Kurier bis an die Tür.** Der Kurier muss höchstens 10 Minuten warten; du unterschreibst auf seinem Gerät. Ist niemand anzutreffen, erhältst du Nachricht per SMS oder E-Mail und das Paket liegt ab dem Tag des ersten Zustellversuchs 7 Kalendertage kostenlos im Logistikzentrum.
 
-**Postfilial-Sendungen.** Einschreiben werden einmal an der Adresse zugestellt; bei Abwesenheit folgt eine Benachrichtigung per Briefkasten, E-Mail oder SMS. Bringe sie mit Ausweis mit. Laut TAI-16-Regeln warten Pakete und Briefe 30 Tage ab dem Tag nach der Benachrichtigung; die FAQ auf post.lt nennen einen Kalendermonat, sofern der Absendervertrag nichts anderes vorsieht.
+**Postfilial-Sendungen.** Einschreiben werden einmal an der Adresse zugestellt; bei Abwesenheit folgt eine Benachrichtigung per Briefkasten, E-Mail oder SMS. Bringe sie mit Ausweis mit. Laut TAI-16-Regeln warten Pakete und Briefe 30 Tage ab dem Tag nach der Benachrichtigung; die FAQ auf post.lt nennen einen Kalendermonat, sofern der Absendervertrag nichts anderes vorsieht. Economy-Sendungen (`Ekonomiška siunta`) und Expresssendungen aus Litauen warten laut FAQ nur 7 Tage, internationale Expresssendungen 15.
 
-**Von außerhalb der EU.** Lietuvos paštas fordert dich auf, Einfuhrabgaben binnen 7 Kalendertagen nach der Zahlungsaufforderung im LP-EXPRESS-Selbstbedienungsportal zu begleichen, sonst geht das Paket zurück. Nach Zahlung geht es ohne weitere Kosten an Filiale oder Automaten. Für die Verzollung berechnet Lietuvos paštas 6,99 € bis 150 € Warenwert und 30 € darüber oder für eine Standardanmeldung, zuzüglich 21 % Einfuhrumsatzsteuer auf Waren und Versand. Bei Selbstverzollung oder bereits im Shop erhobener Mehrwertsteuer (IOSS) beträgt die Gebühr 2 €. Seit dem 1. Juli 2026 gilt für Onlinekäufe von außerhalb der EU ein vorübergehender EU-Zoll von 3 € pro Warenart in Paketen bis 150 €; seit dem 1. November 2026 kommt unabhängig vom Wert die EU-Bearbeitungsgebühr von 2 € pro Artikel hinzu. Als Artikel gelten Waren im Paket mit gleicher Tarifnummer, Beschreibung und gegebenenfalls gleichem Ursprung. Siehe [Paket hängt beim Zoll](guide:customs).
+**Von außerhalb der EU.** Gib Lietuvos paštas die Angaben für die Zollanmeldung oder wähle die Selbstverzollung, und zwar binnen 14 Tagen nach der ersten SMS oder E-Mail (21 Tage, wenn nur deine Anschrift bekannt ist und ein Zettel im Briefkasten liegt), sonst geht das Paket zurück. Lietuvos paštas fordert dich auf, Einfuhrabgaben binnen 7 Kalendertagen nach der Zahlungsaufforderung im LP-EXPRESS-Selbstbedienungsportal zu begleichen, sonst geht das Paket zurück. Nach Zahlung geht es ohne weitere Kosten an Filiale oder Automaten. Für die Verzollung berechnet Lietuvos paštas 6,99 € bis 150 € Warenwert und 30 € darüber oder für eine Standardanmeldung, zuzüglich 21 % Einfuhrumsatzsteuer auf Waren und Versand. Bei Selbstverzollung oder bereits im Shop erhobener Mehrwertsteuer (IOSS) beträgt die Gebühr 2 €. Seit dem 1. Juli 2026 gilt für Onlinekäufe von außerhalb der EU ein vorübergehender EU-Zoll von 3 € pro Warenart in Paketen bis 150 €; seit dem 1. November 2026 kommt unabhängig vom Wert die EU-Bearbeitungsgebühr von 2 € pro Artikel hinzu. Lietuvos paštas schlägt sie auf deine Einfuhrabgaben auf, 2 € je Warenkategorie, aber nicht bei Geschenken bis 45 €. Als Artikel gelten Waren im Paket mit gleicher Tarifnummer, Beschreibung und gegebenenfalls gleichem Ursprung. Siehe [Paket hängt beim Zoll](guide:customs).
 
 ## Lietuvos paštas Paket verspätet, verloren oder zurückgeschickt
 
@@ -99,7 +99,7 @@ LP Express ist der Name von Lietuvos paštas in Litauen für Paketautomaten, Kur
 
 ### Gibt es eine Sendungsverfolgung von Lietuvos paštas auf Englisch?
 
-Ja, auf lpexpress.lt/track über den Sprachumschalter. Die Hauptseite post.lt gibt es nur auf Litauisch.
+Ja, auf lpexpress.lt/track über den Sprachumschalter. Die Hauptseite post.lt ist auf Litauisch; ihr EN-Schalter zeigt nur eine maschinelle Google-Übersetzung.
 
 ### Kann ich ein internationales Paket mit der Litauischen Post verfolgen?
 
@@ -117,7 +117,7 @@ Laut Lietuvos paštas erreicht ein Automatenpaket innerhalb Litauens meist am n�
 - [Lietuvos paštas: LP EXPRESS paštomatai](https://www.post.lt/lt/duk/lp-express-pastomatai) – 72 Stunden, 4-Tage-Umleitung, 15 Tage bei Übergröße, Vorauszahlung von Einfuhrabgaben
 - [Lietuvos paštas: Siuntų siuntimas paštomatu](https://www.post.lt/lt/lp-express-pastomatai) – LP EXPRESS und Unisend, rund 1.500 Automaten, PIN-Nachricht, nächster Werktag
 - [Lietuvos paštas: Pašto paslaugų teikimo nesutartiniams naudotojams taisyklės TAI-16](https://www.post.lt/sites/default/files/Dokumentai/PA%C5%A0TO%20PASLAUG%C5%B2%20TEIKIMO%20TAISYKL%C4%96S.pdf) – `CC` und `CH`, Kurierregeln, 7 Tage Lagerung, 30 Tage in der Filiale, Ausweis, Schäden, Zahlung binnen 7 Tagen
-- [Lietuvos paštas: Siuntų deklaravimas](https://www.post.lt/lt/siuntu-deklaravimas) – Verzollungsgebühren, Mehrwertsteuer, 7 Tage Zahlungsfrist
+- [Lietuvos paštas: Siuntų deklaravimas](https://www.post.lt/lt/siuntu-deklaravimas) – 14 oder 21 Tage für die Angaben, Verzollungsgebühren, Mehrwertsteuer, 7 Tage Zahlungsfrist, Bearbeitungsgebühr nicht bei Geschenken bis 45 €
 - [Lietuvos paštas: Kontaktai](https://www.post.lt/lt/kontaktai) – Telefonnummern, Zeiten, Kosten, E-Mail, Chat
 - [Lietuvos paštas: Rašykite mums](https://www.post.lt/rasykite-mums) – Kontaktformular, Reklamations- und Suchreiter
 - [Lietuvos paštas: Būkite atsargūs, Lietuvos paštu apsimetantys sukčiai](https://www.post.lt/lt/apie-mus/naujienos/bukite-atsargus-lietuvos-pastu-apsimetantys-sukciai-gviesiasi-pinigu-ir-duomenu) – Warnung vor gefälschten SMS, Absendernamen, prevencija@post.lt

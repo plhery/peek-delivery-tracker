@@ -3,7 +3,7 @@ title: Urmărire J&T Express Australia: numere JTAU și statusuri
 description: Urmărește un colet J&T Express Australia: cum arată un număr JTAU, ce înseamnă fiecare status și ce faci când coletul întârzie sau se pierde.
 slug: jt-express-australia-urmarire-colet
 published: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-24
 ---
 
 J&T Express Australia (J&T Express Australia Pty Ltd, Villawood NSW) este filiala australiană a J&T Express, grupul de coletărie din spatele J&T din Asia de Sud-Est și China. Livrează colete în Australia pentru platforme de comerț electronic, mărci și comercianți, inclusiv comenzi din străinătate după ce au trecut de vamă. Dacă magazinul ți-a trimis comanda prin J&T, numărul de urmărire începe cu `JTAU`: lipește-l în câmpul de mai sus sau caută-l în [trackerul propriu J&T](https://www.jtexpress.au/tracking). Magazinul care a expediat comanda are numărul în e-mailul de expediere sau pe pagina comenzii tale.
@@ -88,7 +88,7 @@ Conform [paginii de contact J&T](https://www.jtexpress.au/contact):
 - **Telefon:** 13 18 18, program 08:00 – 20:00. Pagina nu menționează zilele.
 - **E-mail:** service@jtexpress.au.
 
-Celelalte adrese de pe pagină sunt pentru companii (business@jtexpress.au) și viitori parteneri de livrare (partner@jtexpress.au). Nota de confidențialitate J&T menționează că centrul de apeluri și furnizorii săi de asistență clienți sunt în Malaezia și Filipine.
+Cealaltă adresă de pe pagină este pentru companii (business@jtexpress.au). Nota de confidențialitate J&T menționează că centrul de apeluri și furnizorii săi de asistență clienți sunt în Malaezia și Filipine.
 
 Pentru o comandă online, anunță și magazinul: el a rezervat livrarea cu J&T. Pentru o comandă pe un marketplace, folosește ajutorul de pe pagina comenzii. Pe un colet care s-a oprit din mișcare, linkul "Get help from J&T Express Australia" din Peek deschide pagina de contact J&T.
 
@@ -128,7 +128,7 @@ Da. Nota sa de confidențialitate spune că șoferii fotografiază coletul și l
 
 :::sources
 - [J&T Express Australia: Track & Trace](https://www.jtexpress.au/tracking) – tracker, număr de urmărire sau waybill, `No tracking records yet`
-- [J&T Express Australia: Contact Us](https://www.jtexpress.au/contact) – telefon 13 18 18, program, e-mailuri de asistență, business și parteneri; platforme e-commerce, mărci și comercianți
+- [J&T Express Australia: Contact Us](https://www.jtexpress.au/contact) – telefon 13 18 18, program, e-mailuri de asistență și business; platforme e-commerce, mărci și comercianți
 - [J&T Express Australia: Delivery Partners](https://www.jtexpress.au/career) – parteneri de livrare în toată Australia pentru livrarea pe ultimul kilometru și colectare
 - [J&T Express Australia: About Us](https://www.jtexpress.au/about) – grupul J&T Express, 01519.HK, fondat în Indonezia în 2015, Asia de Sud-Est și China
 - [J&T Express Australia: Privacy Notice](https://www.jtexpress.au/privacy-policy) – numele companiei și sediul social; datele destinatarului de la expeditori și marketplace-uri; dovada livrării, fotografii și link SMS; instrucțiuni fără foto și contact confidențialitate; investigații; dovada livrării pentru expeditori; furnizori de suport în Malaezia și Filipine

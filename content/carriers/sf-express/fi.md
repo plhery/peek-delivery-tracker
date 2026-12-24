@@ -3,7 +3,7 @@ title: SF Express seuranta: rahtikirjanumerot, tilat ja toimitus
 description: Seuraa SF Express (顺丰)- tai SF International -pakettia: 12-numeroiset tai SF + 13-numeroiset koodit, "Accepted"-tilan merkitys, toimitusajat ja 95338.
 slug: sf-express-paketin-seuranta
 published: 2026-12-02
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 SF Express (顺丰, perustettu vuonna 1993 Shenzhenissä) ja SF International kuljettavat paketteja Manner-Kiinassa, Hongkongissa, Taiwanissa ja maailmanlaajuisesti. Seuraa 12-numeroista rahtikirjaasi tai `SF` + 13 numeroa osoitteissa [sf-express.com](https://www.sf-express.com/chn/en), [hk.sf-express.com](https://hk.sf-express.com/hk/en/waybill/list), [htm.sf-express.com](https://htm.sf-express.com/tw/en/dynamic_function/waybill/) tai yllä olevassa kentässä; alta löydät tilojen merkitykset (mukaan lukien miksi `Accepted` tarkoittaa toimitettua), arvioidut kuljetusajat ja alueelliset palvelunumerot.
@@ -87,7 +87,7 @@ SF International ilmoittaa 10. marraskuuta 2026 tarkistetun tiedon mukaan nämä
 - **Australia**: 1300 148 168, maanantai–perjantai 09.00–17.00.
 - **Iso-Britannia**: SF ei ilmoita puhelinlinjaa; Ison-Britannian sivustolla on sähköposti uk_csd@sf-express.com. Irlannin linjaa ei myöskään ole.
 - **Eurooppa**: SF Internationalin Euroopan sivusto ilmoittaa 10. marraskuuta 2026 tarkistetun tiedon mukaan WhatsApp-linjan +31 6 43249528, maanantai–perjantai 9.00–17.00 (aikavyöhykettä ei mainita), suljettu viikonloppuisin ja pyhäpäivinä.
-- **Manner-Kiina**: 95338, tai ulkomailta +86 755 95338, joka päivä 08.00–21.00.
+- **Manner-Kiina**: 95338, tai ulkomailta +86 755 95338, joka päivä 08.00–21.00 (E-Parcel- ja E-Commerce Express -lähetyksille 09.00–20.00).
 - **Hongkong**: 273 00 273, tai +852 2730 0273, maanantai–perjantai 08.00–20.30, viikonloput ja pyhäpäivät 08.00–20.00.
 - **Taiwan**: 412 8830 (valitse matkapuhelimesta ensin 02), maanantai–perjantai 08.00–20.00, lauantai 08.00–17.30.
 

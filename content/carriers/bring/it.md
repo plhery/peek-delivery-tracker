@@ -3,7 +3,7 @@ title: Tracciamento Bring (Posten): codici, stati e ritiro
 description: Traccia un pacco Bring o Posten in Norvegia, Svezia o Danimarca: formato del numero, significato degli stati, scadenze di ritiro e contatti.
 slug: tracciamento-bring
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Bring è il marchio pacchi di Posten Bring, il gruppo postale pubblico norvegese; Posten è il marchio per i privati in Norvegia. Entrambi condividono lo stesso tracciamento: usa `sporing.bring.no`, `sporing.posten.no` o l’app Posten, oppure incolla il numero nel campo qui sopra. Il codice arriva dal negozio o da Bring o Posten via SMS o e-mail.
@@ -84,7 +84,7 @@ Contatti riportati sulle pagine Bring e Posten (orari nell’ora locale di Norve
 - **Posten, Norvegia:** `22 03 00 00`, feriali 08:00–17:00; chat 24 ore su 24.
 - **Bring, Norvegia:** `04045`, oppure `+47 22030045` dall’estero, feriali 08:00–17:00; chat 24 ore su 24.
 - **Reclami scritti:** Posten and Bring customer service, Kjøita 19, 4630 Kristiansand.
-- **Svezia:** `0770-11 33 00`, feriali 08:00–17:00; chat 24 ore su 24.
+- **Svezia:** `0770-11 33 00`, feriali 08:00–18:00; chat 24 ore su 24.
 - **Danimarca:** `70 28 60 70` (`+45 70 28 60 70`), feriali 08:00–17:00; chat 24 ore su 24.
 
 > Posten non invia mai SMS o e-mail per chiederti di pagare un pacco: usa solo l’app Posten, Digipost e lettere cartacee. Elimina questi messaggi.

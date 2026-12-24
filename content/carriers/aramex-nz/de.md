@@ -3,7 +3,7 @@ title: Aramex Neuseeland Sendungsverfolgung: Status & Kontakte
 description: Aramex New Zealand (ehemals Fastway) Paket verfolgen: Nummernformat, englische Status auf Deutsch, verpasste Zustellung, ländliche Gebiete & Depots.
 slug: aramex-neuseeland-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Aramex New Zealand, ehemals Fastway Couriers, ist ein Franchise-Kuriernetz, das Pakete für Shops von Kaitaia bis Bluff ausliefert. Verfolge ein Paket mit seiner Etikettennummer auf [aramex.co.nz](https://www.aramex.co.nz/tools/track/) oder füge sie oben ein. Da der Shop das Etikett erstellt, steht die Nummer in der Versandmail oder auf deiner Bestellseite.
@@ -91,7 +91,7 @@ Peek zeigt Status, Depot jedes Scans auf der Karte und ein voraussichtliches Lie
 
 Bei ländlichen Paketen, die an NZ Post mit NZ-Post-Nummer übergeben werden, zeigt Peek „Zustellung durch NZ Post“ und kann dort weiterverfolgen, während Aramex’ Scans erhalten bleiben. Inlandsscans werden in Auckland-Zeit gelesen und in deiner Zeitzone angezeigt (der Verlauf endet mit „Uhrzeiten in deiner Zeitzone:“ samt ihrem Namen); Auslandsscans ohne Zeitzone liest Peek auf der Uhrzeit ihres Orts (oder einer Zone des Landes).
 
-Solange du das Paket in Peek geöffnet hast — oder am Zustelltag mit aktivierten Benachrichtigungen — fragt Peek direkt bei Aramex New Zealand bis zu alle 10 Minuten nach, und ab 6:00 Uhr neuseeländischer Zeit bis zu alle 2 Minuten an dem Tag, an dem es in Zustellung geht (`Onboard for delivery` oder `In transit with our freight partners`), solange Aramex’ Tracker antwortet. Sonst sowie nach zwei Tagen ohne neuen Schritt (12 Stunden bei „Etikett erstellt“ oder „Beim Paketdienst eingegangen“) prüft Peek stündlich. Für Benachrichtigungen wähle „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“. Nach vier Tagen ohne neuen Scan bei einem Paket in „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“ zeigt Peek in deiner Liste den Tag des letzten Scans („Keine Aktualisierung seit …“) und auf der Paketseite „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket.“, erst dann samt Link „Hol dir Hilfe bei Aramex New Zealand“ zur Kontaktseite.
+Solange du das Paket geöffnet hast — oder am Zustelltag mit aktivierten Benachrichtigungen — fragt Peek bei Aramex New Zealand bis zu alle 10 Minuten nach, ab 6:00 Uhr neuseeländischer Zeit bis zu alle 2 Minuten, wenn es in Zustellung ist, solange Aramex’ Tracker antwortet. Sonst prüft Peek stündlich, und nur alle 6 Stunden, wenn das Paket seit sieben Tagen bei „Etikett erstellt“ steht oder seine Benachrichtigungen aus sind und seit einer Stunde niemand Peek oder den Link zum Paket geöffnet hat. Für Benachrichtigungen wähle „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“. Nach vier Tagen ohne neuen Scan bei einem Paket in „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“ zeigt Peek in deiner Liste den Tag des letzten Scans („Keine Aktualisierung seit …“) und auf der Paketseite „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket.“, erst dann samt Link „Hol dir Hilfe bei Aramex New Zealand“ zur Kontaktseite.
 
 ## Fragen zur Aramex NZ Sendungsverfolgung
 

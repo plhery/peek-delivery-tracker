@@ -3,7 +3,7 @@ title: An Post Sendungsverfolgung: Status, Zoll und Kontakt
 description: Verfolge dein An Post Paket aus oder nach Irland: IE-Sendungsnummer, englische Status erklärt, Zollgebühren, Abholung in der Filiale und Kontakt.
 slug: an-post-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 An Post ist der nationale Postdienst Irlands. Füge deine Sendungsnummer oben in das Feld ein oder prüfe sie direkt in der [Sendungsverfolgung von An Post](https://www.anpost.com/Post-Parcels/Track/Search). Die Nummer erhältst du vom Absender, meist in der Versandbestätigung des Shops.
@@ -56,13 +56,13 @@ An Post benachrichtigt dich per SMS, E-Mail und Postkarte. Bezahlt wird online, 
 
 > Revenue betont, dass An Post niemals einen Link in einer Zoll-SMS verschickt: Eine angebliche An-Post-SMS mit anklickbarem Zahlungslink ist Betrug. Auch Revenue selbst verschickt keine Zahlungslinks per E-Mail oder SMS.
 
-**Verloren oder nicht angekommen.** Bei Online-Käufen hält die irische Verbraucherschutzbehörde CCPC fest, dass der Händler für die Lieferung verantwortlich bleibt – auch beim Versand über einen Paketdienst: Geht die Ware unterwegs verloren oder wird beschädigt, muss der Verkäufer Ersatz leisten. Hast du selbst versendet oder hilft der Shop nicht weiter, wende dich an An Post (siehe unten).
+**Verloren oder nicht angekommen.** Bei Online-Käufen hält die irische Verbraucherschutzbehörde CCPC fest, dass der Händler für die Lieferung verantwortlich bleibt – auch beim Versand über einen Paketdienst: Geht die Ware unterwegs verloren oder wird beschädigt, muss der Verkäufer Ersatz leisten. Hast du selbst versendet oder hilft der Shop nicht weiter, wende dich an An Post (siehe unten). Eine Beschwerde soll An Post bei Inlandssendungen binnen 30 Tagen klären, bei internationalen binnen 40 oder 60. Bist du mit der endgültigen Antwort nicht einverstanden, hast du 30 Kalendertage, um den Customer Advocate von An Post einzuschalten.
 
 ## An Post Kundenservice und Kontakt
 
 Auf der [Kontaktseite von An Post](https://www.anpost.com/Help-Support/Contact-Us) nennt der Postdienst diese Wege (irische Ortszeit):
 
-- **Telefon:** +353 1 705 7600 (innerhalb Irlands 01 705 7600; Auswahl 3 für Zollfragen oder Einsprüche gegen Zollgebühren, mit Sendungsnummer und Zollreferenz).
+- **Telefon:** +353 1 705 7600, Montag bis Freitag 9:00–17:30 Uhr und Samstag 9:00–14:00 Uhr (innerhalb Irlands 01 705 7600; Auswahl 3 für Zollfragen oder Einsprüche gegen Zollgebühren, mit Sendungsnummer und Zollreferenz).
 - **Webchat:** Montag bis Freitag 9:00–17:00 Uhr und Samstag 9:00–14:00 Uhr (irische Zeit), zusätzlich der Chatbot OscarBot rund um die Uhr.
 - **WhatsApp:** Montag bis Freitag 9:00–17:00 Uhr (irische Zeit) für Brief- und Paketfragen direkt über die Kontaktseite.
 - **Soziale Medien:** Nachricht über Facebook oder Direktnachricht auf X (`@postvox`).

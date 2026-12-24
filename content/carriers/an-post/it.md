@@ -3,7 +3,7 @@ title: Tracciamento An Post: stati, dogana e contatti Irlanda
 description: Traccia un pacco An Post con il codice IE: stati in inglese spiegati, dazi doganali, ritiro all’ufficio postale e come contattare An Post.
 slug: tracciamento-an-post
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 An Post è il servizio postale nazionale dell’Irlanda. Incolla il codice di tracciamento nel riquadro qui sopra oppure cercalo nella [pagina di tracciamento An Post](https://www.anpost.com/Post-Parcels/Track/Search). Il codice arriva dal mittente, di solito nell’e-mail di spedizione del negozio.
@@ -56,13 +56,13 @@ An Post ti contatta via SMS, e-mail e cartolina; paghi online, sull’app An Pos
 
 > Revenue avverte che An Post non inserisce mai link negli SMS doganali: un SMS che sembra di An Post con un link cliccabile per pagare è una truffa. Neanche Revenue invia mai link di pagamento via e-mail o SMS.
 
-**Smarrito o non consegnato.** Per gli acquisti online, la CCPC (autorità irlandese dei consumatori) chiarisce che il venditore resta responsabile della consegna anche quando si affida a un corriere: se il pacco viene perso o danneggiato durante il trasporto, deve sostituire il prodotto. Se hai spedito tu o il negozio non aiuta, contatta An Post.
+**Smarrito o non consegnato.** Per gli acquisti online, la CCPC (autorità irlandese dei consumatori) chiarisce che il venditore resta responsabile della consegna anche quando si affida a un corriere: se il pacco viene perso o danneggiato durante il trasporto, deve sostituire il prodotto. Se hai spedito tu o il negozio non aiuta, contatta An Post, che dovrebbe risolvere un reclamo entro 30 giorni per gli invii nazionali ed entro 40 o 60 per quelli internazionali. Se la risposta finale non ti soddisfa, hai 30 giorni di calendario per rivolgerti al suo Customer Advocate.
 
 ## Contatti e assistenza clienti An Post
 
 Nella [pagina di contatto](https://www.anpost.com/Help-Support/Contact-Us), An Post indica questi canali (ora irlandese):
 
-- **Telefono:** +353 1 705 7600 (01 705 7600 in Irlanda; tasto 3 per domande o contestazioni su oneri doganali, tenendo a portata codice di tracciamento e riferimento doganale).
+- **Telefono:** +353 1 705 7600, lunedì–venerdì 9:00–17:30 e sabato 9:00–14:00 (01 705 7600 in Irlanda; tasto 3 per domande o contestazioni su oneri doganali, tenendo a portata codice di tracciamento e riferimento doganale).
 - **Webchat:** lunedì–venerdì 9:00–17:00 e sabato 9:00–14:00 (ora irlandese), accanto al chatbot OscarBot attivo 24/7.
 - **WhatsApp:** lunedì–venerdì 9:00–17:00 (ora irlandese) per posta e pacchi dalla pagina di contatto.
 - **Social:** messaggio su Facebook o DM su X (`@postvox`).

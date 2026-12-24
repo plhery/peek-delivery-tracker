@@ -3,14 +3,14 @@ title: Tracciamento Lietuvos paštas (Poste Lituane) e LP Express
 description: Traccia un pacco Lietuvos paštas o LP Express: formato del numero, stati in italiano, locker Unisend, spese doganali, reclami e contatti.
 slug: tracciamento-lietuvos-pastas
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Lietuvos paštas sono le poste nazionali della Lituania, e LP Express è il loro marchio per locker, corrieri e spedizioni self-service. Puoi tracciare un pacco su [lpexpress.lt/track](https://lpexpress.lt/track), che dispone di interfaccia in inglese, oppure incollando il numero nel riquadro in alto. Trovi il numero nell’SMS o nell’email di Lietuvos paštas, oppure sulla ricevuta se hai spedito tu.
 
 ## Numero di tracciamento Lietuvos paštas
 
-Un numero delle poste lituane ha 13 caratteri nel [formato postale internazionale](guide:tracking-number-formats): due lettere, nove cifre e `LT`. Le regole di Lietuvos paštas indicano due prefissi LP Express, `CC` e `CH` (LP Express usa anche `HC`).
+Un numero delle poste lituane ha 13 caratteri nel [formato postale internazionale](guide:tracking-number-formats): due lettere, nove cifre e `LT`. Le regole di Lietuvos paštas indicano due prefissi LP Express, `CC` e `CH`.
 
 | Formato (inventato) | Cos’è |
 | --- | --- |
@@ -41,7 +41,7 @@ lpexpress.lt/track mostra ogni passaggio in inglese, lituano, lettone o estone; 
 | `The parcel has been delivered to the recipient` | Consegnato o ritirato dal locker. |
 | `Sent to receiver` | È un titolo, non un singolo passaggio: in viaggio oppure fermo nel locker. |
 
-Due punti generano spesso confusione. Il titolo `Sent to receiver` resta dal primo smistamento fino al ritiro, compreso tutto il tempo di attesa nel locker: solo la riga dell’evento avvisa che è pronto. Inoltre la dicitura del locker indica UNISEND anche per i locker in Lituania con marchio LP EXPRESS: Unisend è il nome usato in Lettonia ed Estonia.
+Due punti generano spesso confusione. Il titolo `Sent to receiver` resta anche per tutto il tempo in cui il pacco attende nel locker: solo la riga dell’evento avvisa che è pronto. Inoltre la dicitura del locker indica UNISEND anche per i locker in Lituania con marchio LP EXPRESS: Unisend è il nome usato in Lettonia ed Estonia.
 
 Se compare `Your parcel could not be found`, controlla il codice; `Without tracking` indica un invio non tracciato. In Lituania solo le spedizioni registrate mostrano il percorso. Altri dettagli in [cosa significano gli stati di tracciamento](guide:tracking-statuses).
 
@@ -53,9 +53,9 @@ Se compare `Your parcel could not be found`, controlla il codice; `Without track
 
 **Corriere a domicilio.** Il corriere non è tenuto ad attendere più di 10 minuti; firmi sul suo dispositivo. Se non trova nessuno, ricevi avviso via SMS o email e il pacco resta gratis al centro logistico per 7 giorni di calendario dal primo giorno di uscita in consegna.
 
-**Spedizioni in ufficio postale.** Gli invii registrati vengono portati una volta all’indirizzo; se sei assente arriva un avviso in cassetta, email o SMS da presentare con un documento. Secondo le regole TAI-16 restano 30 giorni dal giorno successivo all’avviso; le FAQ di post.lt indicano un mese solare, salvo diverso contratto del mittente.
+**Spedizioni in ufficio postale.** Gli invii registrati vengono portati una volta all’indirizzo; se sei assente arriva un avviso in cassetta, email o SMS da presentare con un documento. Secondo le regole TAI-16 restano 30 giorni dal giorno successivo all’avviso; le FAQ di post.lt indicano un mese solare, salvo diverso contratto del mittente. Secondo le stesse FAQ, gli invii economici (`Ekonomiška siunta`) e gli espressi nazionali restano solo 7 giorni, gli espressi internazionali 15.
 
-**Da fuori UE.** Lietuvos paštas richiede il pagamento degli oneri di importazione nell’area self-service LP EXPRESS entro 7 giorni di calendario dall’avviso di pagamento, altrimenti il pacco torna al mittente. Pagato l’importo, prosegue verso ufficio o locker senza altri costi. Per la dichiarazione doganale Lietuvos paštas applica 6,99 € fino a 150 € e 30 € oltre tale soglia o per dichiarazione standard, più il 21% di IVA all’importazione su beni e spedizione. Se dichiari tu o il negozio ha riscosso l’IVA all’acquisto (IOSS), la tariffa è 2 €. Dal 1° luglio 2026 gli acquisti online extra-UE scontano un dazio UE temporaneo di 3 € per articolo su pacchi fino a 150 €; dal 1° novembre 2026 si aggiunge una commissione di gestione dell’Unione di 2 € per articolo a prescindere dal valore. Per articolo si intendono le merci del pacco con uguale classificazione tariffaria, descrizione e, se richiesta, origine. Vedi [pacchi fermi in dogana](guide:customs).
+**Da fuori UE.** Fornisci a Lietuvos paštas i dati per dichiarare il pacco, o scegli di dichiararlo da te, entro 14 giorni dal primo SMS o email (21 se ha solo il tuo indirizzo e lascia un avviso cartaceo), altrimenti il pacco torna al mittente. Lietuvos paštas richiede il pagamento degli oneri di importazione nell’area self-service LP EXPRESS entro 7 giorni di calendario dall’avviso di pagamento, altrimenti il pacco torna al mittente. Pagato l’importo, prosegue verso ufficio o locker senza altri costi. Per la dichiarazione doganale Lietuvos paštas applica 6,99 € fino a 150 € e 30 € oltre tale soglia o per dichiarazione standard, più il 21% di IVA all’importazione su beni e spedizione. Se dichiari tu o il negozio ha riscosso l’IVA all’acquisto (IOSS), la tariffa è 2 €. Dal 1° luglio 2026 gli acquisti online extra-UE scontano un dazio UE temporaneo di 3 € per articolo su pacchi fino a 150 €; dal 1° novembre 2026 si aggiunge una commissione di gestione dell’Unione di 2 € per articolo a prescindere dal valore. Lietuvos paštas la somma agli oneri che paghi, 2 € per categoria di merce, ma non sui regali fino a 45 €. Per articolo si intendono le merci del pacco con uguale classificazione tariffaria, descrizione e, se richiesta, origine. Vedi [pacchi fermi in dogana](guide:customs).
 
 ## Pacco Lietuvos paštas in ritardo, smarrito o restituito
 
@@ -99,7 +99,7 @@ Ogni passaggio appare sulla mappa con città, centro di smistamento o paese, fas
 
 ### Esiste un tracciamento Lietuvos paštas in inglese?
 
-Sì, su lpexpress.lt/track cambiando lingua in inglese. Il sito post.lt è disponibile solo in lituano.
+Sì, su lpexpress.lt/track cambiando lingua in inglese. Il sito post.lt è in lituano; il suo pulsante EN mostra solo la traduzione automatica di Google.
 
 ### Posso tracciare un pacco internazionale con le Poste Lituane?
 
@@ -117,7 +117,7 @@ Lietuvos paštas indica che un pacco verso locker in Lituania arriva solitamente
 - [Lietuvos paštas: LP EXPRESS paštomatai](https://www.post.lt/lt/duk/lp-express-pastomatai) – 72 ore, reindirizzamento 4 giorni, 15 giorni se troppo grande, pagamento anticipato importazione
 - [Lietuvos paštas: Siuntų siuntimas paštomatu](https://www.post.lt/lt/lp-express-pastomatai) – marchi LP EXPRESS e Unisend, circa 1.500 locker, avviso PIN, giorno lavorativo successivo
 - [Lietuvos paštas: Pašto paslaugų teikimo nesutartiniams naudotojams taisyklės TAI-16](https://www.post.lt/sites/default/files/Dokumentai/PA%C5%A0TO%20PASLAUG%C5%B2%20TEIKIMO%20TAISYKL%C4%96S.pdf) – `CC` e `CH`, regole corriere, custodia 7 giorni, 30 giorni in ufficio, documento, danni, pagamento in 7 giorni
-- [Lietuvos paštas: Siuntų deklaravimas](https://www.post.lt/lt/siuntu-deklaravimas) – spese di dichiarazione, IVA, 7 giorni per pagare
+- [Lietuvos paštas: Siuntų deklaravimas](https://www.post.lt/lt/siuntu-deklaravimas) – 14 o 21 giorni per fornire i dati, spese di dichiarazione, IVA, 7 giorni per pagare, commissione di gestione non dovuta sui regali fino a 45 €
 - [Lietuvos paštas: Kontaktai](https://www.post.lt/lt/kontaktai) – telefoni, orari, costi, email, chat
 - [Lietuvos paštas: Rašykite mums](https://www.post.lt/rasykite-mums) – modulo e schede reclami e ricerche
 - [Lietuvos paštas: Būkite atsargūs, Lietuvos paštu apsimetantys sukčiai](https://www.post.lt/lt/apie-mus/naujienos/bukite-atsargus-lietuvos-pastu-apsimetantys-sukciai-gviesiasi-pinigu-ir-duomenu) – avviso SMS truffa, mittenti, prevencija@post.lt

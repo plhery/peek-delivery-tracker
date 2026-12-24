@@ -3,7 +3,7 @@ title: Sledovanie Latvijas Pasts: čísla, stavy a balíkomaty
 description: Sledujte balík Latvijas Pasts (Lotyšská pošta) po anglicky: poštové čísla LV, stavy, 7-dňové balíkomaty, Unisend, presmerovanie a podpora.
 slug: latvijas-pasts-tracking
 published: 2026-11-28
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Latvijas Pasts (Lotyšská pošta) je lotyšská štátna národná pošta a prevádzkuje najväčšiu sieť balíkomatov v krajine. Zásielku končiacu na `…LV` (alebo prichádzajúci zahraničný poštový balík) môžete sledovať v angličtine pomocou prepínača jazyka na [mans.pasts.lv/track](https://mans.pasts.lv/track), alebo vložte číslo do poľa vyššie. Číslo nájdete v správe o odoslaní od obchodu alebo v SMS od kuriéra Latvijas Pasts pred doručením.
@@ -70,7 +70,7 @@ Ak sledovacia stránka zobrazí `No information received on the tracking of the 
 
 **Pošta alebo zákaznícke centrum.** Dostanete SMS alebo písomné oznámenie s názvom pobočky. Prineste si doklad totožnosti; vodičský preukaz stačí pre zásielky v hodnote do 150 €. Vyzdvihnúť si ju môžete aj bez oznámenia, ak poznáte číslo zásielky, alebo môžete zavolať na číslo na oznámení a dať si ju doručiť na adresu za poplatok uhradený pri odovzdaní. Zásielku môže vyzdvihnúť aj iná osoba s vaším splnomocnením a vlastným pasom alebo občianskym preukazom. Pri doporučených alebo poistených zásielkach príde druhé oznámenie po 5 dňoch a ak sa nevyzdvihnú do 30 dní od prvého, vracajú sa odosielateľovi. Ak je na štítku iba časť vášho mena a zásielka pochádza zo zahraničného e-shopu, okrem dokladu totožnosti prineste aj dôkaz, že objednávka patrí vám.
 
-**Presmerovanie.** Ak odosielateľ uviedol vaše telefónne číslo alebo ste si aktivovali SMS upozornenia, SMS obsahuje odkaz na presmerovanie zásielky do balíkomatu, zákazníckeho centra alebo na inú adresu, prípadne do bezplatnej služby „Postman at home“, kde je pre vašu adresu dostupná. Stránka presmerovania uvádza balíkomat zdarma, zákaznícke centrum za 1,89 € a kuriéra na adresu za 4,99 € vrátane DPH. Nemožno presmerovať zásielku, ktorá už je v balíkomate alebo pod colným dohľadom, ani poslať do balíkomatu doporučenú či poistenú zásielku s potvrdením o doručení alebo dobierku väčšiu než 38 × 38 × 58 cm. Pri aktivácii SMS upozornení si môžete nastaviť aj obľúbený balíkomat pre svoje zásielky.
+**Presmerovanie.** Ak odosielateľ uviedol vaše telefónne číslo alebo ste si aktivovali SMS upozornenia, SMS obsahuje odkaz na presmerovanie zásielky do balíkomatu, zákazníckeho centra alebo na inú adresu, prípadne do bezplatnej služby „Postman at home“, kde je pre vašu adresu dostupná. Stránka presmerovania uvádza balíkomat za 1,39 €, zákaznícke centrum za 1,89 € a kuriéra na adresu za 4,99 € vrátane DPH. Nemožno presmerovať zásielku, ktorá už je v balíkomate alebo pod colným dohľadom, ani poslať do balíkomatu doporučenú či poistenú zásielku s potvrdením o doručení, dobierku ani zásielku väčšiu než 38 × 38 × 58 cm. Pri aktivácii SMS upozornení si môžete nastaviť aj obľúbený balíkomat pre svoje zásielky.
 
 ## Stratený, poškodený alebo nedoručený balík Latvijas Pasts
 

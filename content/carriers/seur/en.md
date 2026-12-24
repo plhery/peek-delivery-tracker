@@ -3,7 +3,7 @@ title: SEUR tracking: numbers, statuses and pickup points
 description: Track a SEUR parcel in Spain: what the number looks like, what SEUR's Spanish statuses mean, Pickup points, missed deliveries and how to reach SEUR.
 slug: seur-tracking
 published: 2026-10-11
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 SEUR is a Spanish parcel and express carrier, part of the Geopost group that also runs DPD. Track it without an account on SEUR's miSEUR tracking page on seur.com, with a SEUR tracking link or by pasting the number in the box above.
@@ -71,7 +71,7 @@ Marked delivered but not with you? If the tracking says `EL ENVÍO HA SIDO ENTRE
 
 For SEUR's customer service, go to the support area of miSEUR, on seur.com.
 
-> In February 2021, INCIBE, Spain's national cybersecurity institute, warned of fake SMS using SEUR's name: a link led to a copy of SEUR's site that asked for a small payment to steal card details. Its advice: don't follow the link, type SEUR's address into your browser to check the parcel, and if you've entered your card details, contact your bank as soon as possible.
+> In February 2021, INCIBE, Spain's national cybersecurity institute, warned of fake SMS using SEUR's name: a link led to a copy of SEUR's site that asked for a small payment to steal card details. Its advice: don't follow the link, type SEUR's address into your browser to check the parcel, and if you've entered your card details, contact your bank as soon as possible. On 11 December 2026, SEUR confirmed that someone had accessed personal data without permission: names, postal addresses, phone numbers and email addresses may be affected ([its notice, in Spanish](https://www.seur.com/es/informacion-servicios/)). A fake message asking for money or details may therefore look more convincing than usual.
 
 ## Tracking SEUR parcels with Peek
 

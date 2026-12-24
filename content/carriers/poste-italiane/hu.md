@@ -3,7 +3,7 @@ title: Poste Italiane csomagkövetés: számok, állapotok, átvétel
 description: Kövesse Poste Italiane csomagját: küldeménykódok, olasz állapotok fordítása, sikertelen kézbesítés, Punto Poste, vámkezelés és telefonszám.
 slug: poste-italiane-csomagkovetes
 published: 2026-11-27
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A Poste Italiane Olaszország nemzeti postája, római központtal, amely olasz webáruházak belföldi csomagjait és Olaszországba érkező nemzetközi küldeményeket kézbesít. Illessze be a küldeménykódot („codice spedizione”) a fenti mezőbe, adja meg a poste.it „Cerca Spedizioni” felületén vagy ellenőrizze a Poste Italiane alkalmazásban — a kód a feladó bizonylatán vagy a bolt szállítási e-mailjében szerepel.
@@ -67,7 +67,7 @@ A Poste oldalai nem adnak külön útmutatást a megállt követésre. Először
 
 A feladó és a címzett egyaránt tehet panaszt, de a kártérítés a feladót illeti, hacsak hivatalosan le nem mond róla az Ön javára, ezért online rendelésnél a bolt a gyorsabb út. Külföldről érkező csomagnál a Poste azt javasolja, hogy a feladó keresse meg a feladási ország postáját. A sérülést kézbesítéskor jelezze: vegye át a csomagot „consegna cautelare” nyilatkozattal, vagy tagadja meg az átvételt.
 
-A határidők a feladó által választott szolgáltatástól függenek: Crono és Poste Delivery Business esetén 20 naptári nap attól, hogy a Poste átvette a feladótól; Poste Delivery Standard esetén a feladást követő 6. munkanaptól legfeljebb 3 hónapig. Panaszt nyújthat be online a csomagpanasz-űrlapon, hitelesített e-mailben (PEC) a Poste panaszlevelével, ajánlott levélben a Casella Postale 160, 00144 Roma címre vagy bármely postán. A Poste szolgáltatási chartája 45 napon belüli választ ígér, ezt követheti az egyeztetés (conciliazione), majd a szabályozó hatóság, az AGCOM. A [kézbesítettnek jelölt, de meg nem kapott csomag](guide:delivered-not-received) (angolul) ugyanerre az eljárásra tartozik: a Poste nem ad meg külön menetet.
+A határidők a feladó által választott szolgáltatástól függenek: Crono és Poste Delivery Business esetén 20 naptári nap attól, hogy a Poste átvette a feladótól; Poste Delivery Standard esetén a feladást követő 6. munkanaptól legfeljebb 3 hónapig. Panaszt nyújthat be online a csomagpanasz-űrlapon, hitelesített e-mailben (PEC, reclamiretail@postecert.it) a Poste panaszlevelével, ajánlott levélben a Casella Postale 160, 00144 Roma címre vagy bármely postán. A Poste szolgáltatási chartája 45 napon belüli választ ígér, ezt követheti az egyeztetés (conciliazione), majd a szabályozó hatóság, az AGCOM. A [kézbesítettnek jelölt, de meg nem kapott csomag](guide:delivered-not-received) (angolul) ugyanerre az eljárásra tartozik: a Poste nem ad meg külön menetet.
 
 ## Poste Italiane telefonszám és ügyfélszolgálat
 
@@ -78,7 +78,7 @@ A Poste Italiane poste.it oldalon 2026. október 11-én feltüntetett elérhető
 - **E-mail:** assistenza.spedizioni@posteitaliane.it, vagy az angol nyelvű [Contact us](https://www.poste.it/assistenza/scrivici-en) űrlap.
 - **Csevegés:** a Poste digitális asszisztense a poste.it oldalon, a nap 24 órájában.
 
-> A Poste figyelmeztet, hogy hamis SMS-ek a valódi üzenetszálaiban is megjelenhetnek. Ne kattintson a bennük lévő linkekre: írja be saját maga a www.poste.it címet. A Poste soha nem kér kártyaadatokat, kódokat vagy jelszavakat.
+> A Poste figyelmeztet, hogy hamis SMS-ek a valódi üzenetszálaiban is megjelenhetnek. Ne kattintson a bennük lévő linkekre: írja be saját maga a www.poste.it címet. A Poste soha nem kér kártyaadatokat, kódokat vagy jelszavakat. A gyanús üzeneteket jelentse az antiphishing@posteitaliane.it címen.
 
 ## Poste Italiane csomagok követése a Peekkel
 

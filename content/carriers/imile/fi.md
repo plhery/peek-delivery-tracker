@@ -3,7 +3,7 @@ title: iMile seuranta: numerot, tilat ja kuka toimittaa
 description: Seuraa iMile-pakettia: miltä iMile-numerot näyttävät, mitä englanninkieliset skannaukset tarkoittavat, kuka toimittaa maassasi ja miten tavoitat iMilen.
 slug: imile-paketin-seuranta
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 iMile on Dubaissa vuonna 2017 perustettu verkkokaupan kuljetusyhtiö. Se kuljettaa paketteja rajojen yli, myös Kiinasta, hoitaa tullauksen ja toimittaa viimeisen osuuden omilla kuriireillaan joissakin maissa. Seuraa numeroa iMilen omalla sivulla [imile.com/track](https://www.imile.com/en/track) tai yllä olevassa kentässä. Numero tulee kaupalta tilauksesi lähetystiedoista.
@@ -56,7 +56,7 @@ Kuljettajan syyt epäonnistuneeseen yritykseen rivin `User not at home` lisäksi
 
 iMilen International Dropship Delivery -palvelu mainitsee "Self-owned last-mile delivery team". Sen reitit Kiinasta kulkevat Yhdistyneisiin arabiemiirikuntiin, Saudi-Arabiaan, Meksikoon, Omaniin, Kuwaitiin, Qatariin, Bahrainiin, Libanoniin, Australiaan, Jordaniaan, Etelä-Afrikkaan ja Malesiaan. Tämän sivun kattamista maista vain Australia on tuolla listalla.
 
-**Australia.** iMilellä on australialainen sivusto ja yhtiö, iMile Delivery & Logistic Pty Ltd, South Granvillessa Uudessa Etelä-Walesissa. Se kertoo toimittavansa tilauksia australialaiselle verkkokaupalle The Nile suurissa australialaiskaupungeissa. Sen yhteystiedot ovat alla.
+**Australia.** iMilellä on australialainen sivusto ja yhtiö, iMile Delivery & Logistic Pty Ltd, South Granvillessa Uudessa Etelä-Walesissa. Sen yhteystiedot ovat alla.
 
 **Iso-Britannia.** iMilellä on brittiläinen sivusto ja yhtiö rekisteröidyllä osoitteella Lontoossa, iMile Logistics Co., Ltd. Se ei julkaise brittiläistä puhelinnumeroa, sähköpostia, toimitussääntöjä eikä kumppanikuljettajaa.
 
@@ -120,10 +120,10 @@ Myyjä on luonut toimitustilauksen, mutta paketti ei ole vielä iMilellä. Kirjo
 
 ### Onko iMile luotettava?
 
-Kyllä. iMile on Dubaissa vuonna 2017 perustettu kuljetusyhtiö, jolla on oma seurantasivu ja yhtiöitä muun muassa Australiassa, Isossa-Britanniassa, Saksassa ja Italiassa. Australiassa se kertoo toimittavansa verkkokaupalle The Nile.
+Kyllä. iMile on Dubaissa vuonna 2017 perustettu kuljetusyhtiö, jolla on oma seurantasivu ja yhtiöitä muun muassa Australiassa, Isossa-Britanniassa, Saksassa ja Italiassa.
 
 :::sources
-- [iMile: Home page](https://www.imile.com/en) – perustettu Dubaissa 2017, rajat ylittävä toimitus ja tulli, PUDO-pisteet, The Nile Australiassa
+- [iMile: Home page](https://www.imile.com/en) – perustettu Dubaissa 2017, rajat ylittävä toimitus ja tulli, PUDO-pisteet
 - [iMile: Track Your Shipment](https://www.imile.com/en/track) – seurantasivu, "ORDER STATUS", tyhjä tulos, toimitustodistenäkymä
 - [iMile: FAQs](https://www.imile.com/en/CustomerService/FAQ) – seuranta, asiakaslinja uudelleenajoitukseen, osoitteenmuutos, Online Bot, toimitustodiste, linkki ei toimi
 - [iMile: International Dropshipping](https://www.imile.com/en/logistics-solutions/international-dropship-delivery) – oma viimeisen osuuden jakelutiimi, reitit Kiinasta

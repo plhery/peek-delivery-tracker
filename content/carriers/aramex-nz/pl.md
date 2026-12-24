@@ -3,7 +3,7 @@ title: Śledzenie Aramex Nowa Zelandia: numery, statusy i kontakt
 description: Śledź paczkę Aramex New Zealand (dawniej Fastway): format numeru, statusy po polsku, nieudane doręczenie, obszary wiejskie, oddziały i kontakt.
 slug: sledzenie-aramex-nowa-zelandia
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Aramex New Zealand, dawniej Fastway Couriers, to franczyzowa sieć kurierska doręczająca paczki ze sklepów od Kaitaia po Bluff. Przesyłkę możesz śledzić według numeru etykiety na [aramex.co.nz](https://www.aramex.co.nz/tools/track/) lub wklejając go w pole powyżej. Etykietę tworzy sklep, więc numer znajdziesz w e-mailu o wysyłce lub na stronie zamówienia.
@@ -91,7 +91,7 @@ Peek pokazuje status, oddział każdego skanu na mapie oraz przewidywany dzień 
 
 Dla paczek wiejskich przekazanych NZ Post z etykietą NZ Post Peek pokazuje „Doręcza: NZ Post” i może kontynuować śledzenie tam z zachowaniem skanów Aramex. Skany krajowe są odczytywane w czasie Auckland i przeliczane na Twoją strefę czasową (historia kończy się dopiskiem „Godziny w twojej strefie czasowej:” z jej nazwą); skany zagraniczne bez strefy są czytane w czasie ich miejsca (lub jednej ze stref kraju).
 
-Gdy masz paczkę otwartą w Peek — albo w dniu doręczenia z włączonymi powiadomieniami — Peek odpytuje bezpośrednio Aramex New Zealand nawet co 10 minut, a od 6:00 czasu nowozelandzkiego nawet co 2 minuty w dniu wejścia w doręczenie (`Onboard for delivery` lub `In transit with our freight partners`), o ile system Aramex odpowiada. W pozostałym czasie oraz po dwóch dniach bez nowego skanu (12 godzin przy „Zarejestrowana” lub „Przyjęta przez przewoźnika”) sprawdza co godzinę. W powiadomieniach wybierz „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. Po czterech dniach bez nowego skanu przesyłki w statusie „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie” Peek pokazuje na liście dzień ostatniego skanu („Brak aktualizacji od …”), a na karcie paczki „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.” z linkiem „Poproś przewoźnika Aramex New Zealand o pomoc” do strony kontaktu wyłącznie w tej informacji.
+Gdy masz paczkę otwartą na ekranie — albo w dniu doręczenia z włączonymi powiadomieniami — Peek odpytuje Aramex New Zealand nawet co 10 minut, a gdy jest w doręczeniu, od 6:00 czasu nowozelandzkiego nawet co 2 minuty, o ile system Aramex odpowiada. W pozostałym czasie sprawdza co godzinę, a tylko co 6 godzin, gdy od siedmiu dni ma status „Zarejestrowana” albo gdy jej powiadomienia są wyłączone i nikt od godziny nie otworzył Peek ani jej linku. W powiadomieniach wybierz „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. Po czterech dniach bez nowego skanu przesyłki w statusie „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie” Peek pokazuje na liście dzień ostatniego skanu („Brak aktualizacji od …”), a na karcie paczki „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.” z linkiem „Poproś przewoźnika Aramex New Zealand o pomoc” do strony kontaktu wyłącznie w tej informacji.
 
 ## Pytania o śledzenie Aramex NZ
 

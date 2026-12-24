@@ -3,7 +3,7 @@ title: Rastreio Thailand Post: códigos TH S10, EMS e 1545
 description: Segue uma encomenda Thailand Post (ไปรษณีย์ไทย): códigos TH S10 de 13 caracteres, estados domésticos e EMS, cobrança COD, alfândega e linha 1545.
 slug: rastreio-thailand-post
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A **Thailand Post** (*Thailand Post Co., Ltd.*, em tailandês *บริษัท ไปรษณีย์ไทย จำกัด*) é o operador postal nacional da Tailândia ([thailandpost.co.th](https://www.thailandpost.co.th/index.php?page=index&language=en)). Assegura correio doméstico, encomendas registadas, EMS, Same Day, cargas pesadas LogisPost e pagamento na entrega (COD) na Tailândia, bem como serviços internacionais [EMS](carrier:ems) World, Registered, ePacket, Courier Post (até 200 kg) e Courier Post Plus para todo o mundo. O rastreio público está em [track.thailandpost.co.th](https://track.thailandpost.co.th/) e os avisos internacionais em [international.thailandpost.com](https://sites.google.com/thailandpost.com/interthp/update). Podes consultar aí um envio postal tailandês ou colar o teu código `TH` de 13 caracteres na caixa acima.
@@ -51,7 +51,7 @@ O rastreio da Thailand Post combina códigos numéricos `statusID` alinhados com
 
 Canais oficiais publicados em [Thailand Post Contact Us](https://www.thailandpost.co.th/un/contact_thp/un/41) e [thailandpost.co.th](https://www.thailandpost.co.th/index.php?page=index&language=en):
 
-- **THP Contact Center (Tailândia):** **`1545`** (informações gerais, pesquisa de envios e reclamações).
+- **THP Contact Center (Tailândia):** **`1545`** (informações gerais, pesquisa de envios e reclamações), de segunda a sexta das 8h00 às 18h00, aos fins de semana e feriados das 9h00 às 17h00.
 - **Portal oficial de contacto e pedidos:** [thailandpost.co.th/un/contact_thp/un/41](https://www.thailandpost.co.th/un/contact_thp/un/41).
 - **Rastreio online e avisos internacionais:** [track.thailandpost.co.th](https://track.thailandpost.co.th/) e [international.thailandpost.com](https://sites.google.com/thailandpost.com/interthp/update).
 

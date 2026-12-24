@@ -3,7 +3,7 @@ title: Seguimento Venipak: estados, cacifos e entregas falhadas
 description: Acompanhe uma encomenda Venipak na Lituânia, Letónia ou Estónia: número de seguimento, estados, cacifos, pontos de recolha, entrega falhada e contactos.
 slug: seguimento-venipak
 published: 2026-11-23
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 A Venipak é uma transportadora que entrega encomendas de lojas online na Lituânia, na Letónia e na Estónia, em casa, num dos seus cacifos automáticos ou num ponto de recolha. Introduza o número na página de seguimento da Venipak do seu país ou cole-o na caixa acima. O número vem da loja ou, na Lituânia, por SMS da própria Venipak.
@@ -51,7 +51,7 @@ A Venipak não publica uma lista de estados e não surge no seguimento nenhum es
 
 **Alterar a morada.** Possível a partir do dia útil seguinte à recolha pelo motorista: envie a nova morada por e-mail ao apoio ao cliente ou ligue, e chegará um dia útil depois. A FAQ lituana da Venipak permite também alterar no próprio dia da entrega, passando-a para o dia útil seguinte.
 
-**Cacifos.** Chega um SMS assim que a encomenda é colocada no compartimento; na Estónia, um SMS ou um e-mail, consoante os contactos dados pelo remetente. Levante-a em 3 a 5 dias de calendário (a data consta do SMS ou e-mail) com o PIN do SMS ou o código QR do e-mail. Se o seu cacifo tiver uma avaria ou não houver compartimento livre do tamanho certo, a encomenda segue para o cacifo disponível mais próximo: consulte a mensagem.
+**Cacifos.** Assim que a encomenda é colocada no compartimento, chega um SMS ou um e-mail, consoante os contactos dados pelo remetente. Levante-a em 3 a 5 dias de calendário (a data consta do SMS ou e-mail) com o PIN do SMS ou o código QR do e-mail. Se o seu cacifo tiver uma avaria ou não houver compartimento livre do tamanho certo, a encomenda segue para o cacifo disponível mais próximo: consulte a mensagem.
 
 **Pontos de recolha.** São lojas ou centros de serviço abertos nos dias úteis e ao fim de semana, para encomendas demasiado grandes para cacifos. A Venipak indica 5 dias úteis numa página e 5 dias de calendário noutra: guie-se pelo seu SMS. O prazo de guarda não pode ser prolongado e uma encomenda não levantada regressa ao remetente.
 

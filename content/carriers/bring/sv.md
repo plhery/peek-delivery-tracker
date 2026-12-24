@@ -3,7 +3,7 @@ title: Spåra Bring-paket: statusar, ombud, paketbox och tull
 description: Spåra Bring-paket i Sverige: kollinummer (17/18/20 siffror), statusar, 7 dagar hos ombud och 4 dagar i paketbox, tull 3 €/2 € från Norge och tel 0770-11 33 00.
 slug: bring-spara-paket
 published: 2026-10-26
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 För att spåra ett **Bring**-paket i Sverige (en del av norska Posten Bring-koncernen) klistrar du in ditt kollinummer (17, 18 eller 20 siffror, eller ett `…NO`-nummer) i fältet ovanför, på [Brings spårningssida](https://tracking.bring.se/tracking/) eller i Bring-appen. Bring levererar till ombud, dygnet-runt-öppna paketboxar och hem till dörren, och efter den första aviseringen kan du gratis byta utlämningsställe i appen under `Ändra leverans`, så länge paketet inte har skickats ut för leverans.
@@ -87,7 +87,7 @@ Handlar du på nätet från ett land utanför EU räknas det som privatimport. D
 
 Saknar du ett paket kontaktar du först butiken. Så når du Brings kundservice, enligt Brings sida (svensk tid):
 
-- **Telefon:** 0770-11 33 00, vardagar 08.00–17.00. Först svarar en AI-assistent, som under öppettiderna kan koppla dig till en medarbetare.
+- **Telefon:** 0770-11 33 00, vardagar 08.00–18.00. Först svarar en AI-assistent, som under öppettiderna kan koppla dig till en medarbetare.
 - **Chatt:** Brings digitala medarbetare svarar dygnet runt.
 
 > Falska mejl och sms i Brings namn handlar ofta om spårning, ett paket som är klart att hämtas eller en avgift du måste betala. Klicka inte på länken: skriv själv in www.bring.se eller kolla paketet i Bring-appen. Bluff-sms kan du vidarebefordra till 7726. Har du lämnat ut kortuppgifter kontaktar du banken direkt, och har du blivit lurad gör du en polisanmälan. Tullverket skickar aldrig sms.
@@ -118,7 +118,7 @@ Ja. Norge står utanför EU, så du betalar moms (25 % för de flesta varor), en
 
 ### Vad gör jag om mitt Bring-paket är borta, och hur når jag kundservice?
 
-Klagomål om borttappat eller skadat paket tar du skriftligen med butiken, som ansvarar tills du fått varan och reklamerar till Bring (vid skada ber Bring dig kontakta butiken inom två dagar). Brings egen kundservice når du via chatt dygnet runt eller på telefon 0770-11 33 00 vardagar 08.00–17.00.
+Klagomål om borttappat eller skadat paket tar du skriftligen med butiken, som ansvarar tills du fått varan och reklamerar till Bring (vid skada ber Bring dig kontakta butiken inom två dagar). Brings egen kundservice når du via chatt dygnet runt eller på telefon 0770-11 33 00 vardagar 08.00–18.00.
 
 :::sources
 - [Bring: Spåra din sändning](https://tracking.bring.se/tracking/) – statusarna, uthämtningsperiod, förlängning, levererat på angiven plats, ingen träff, kollinummer och sändningsnummer

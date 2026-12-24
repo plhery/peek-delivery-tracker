@@ -3,7 +3,7 @@ title: USPS seguimiento: estados, reintento de entrega y envíos
 description: Sigue tu paquete de USPS: dónde está el número, qué significan sus estados en inglés, cómo pedir un reintento de entrega y qué pasa si el envío va a España.
 slug: usps-seguimiento
 published: 2026-10-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 USPS, el U.S. Postal Service, es el correo de Estados Unidos: llega a todas las direcciones del país, y la mayoría de sus servicios de paquetes nacionales incluyen seguimiento gratis. Para seguir un paquete, escribe el número en USPS Tracking, en usps.com o en su versión en español, es.usps.com; también puedes mandarlo por SMS al 28777 o pegarlo en la casilla de arriba. El número te lo da quien envía, normalmente en el correo de envío de la tienda. Esta página te sirve si vives en Estados Unidos y también si estás en España esperando un paquete que viene de allí.
@@ -88,7 +88,7 @@ Según es.usps.com y correos.es, consultados el 22 de octubre de 2026:
 
 - **1-800-ASK-USPS** (1-800-275-8777), de lunes a viernes de 8 a. m. a 8:30 p. m. y los sábados de 8 a. m. a 6 p. m., hora del Este.
 - **1-800-222-1811** para USPS Tracking nacional e internacional, en el mismo horario.
-- **Formulario en línea** para contar tu problema, y chat para fallos técnicos de USPS.com, en [Comuníquese con nosotros](https://es.usps.com/help/contact-us.htm).
+- **Formulario en línea** para contar tu problema, y chat para fallos técnicos de USPS.com (o por teléfono, 1-800-344-7779, en el mismo horario), en [Comuníquese con nosotros](https://es.usps.com/help/contact-us.htm).
 - **Personas sordas, con pérdida auditiva o con dificultades del habla:** servicio de retransmisión (TRS) de tu estado, marcando el 7-1-1.
 - **Correos (España):** 915 197 197 o 900 400 004, de lunes a viernes no festivos de 8 a 20 h y los sábados de 9 a 13 h.
 

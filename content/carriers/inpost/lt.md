@@ -3,7 +3,7 @@ title: InPost sekimas: numeriai, statusai ir paštomatai
 description: Sek InPost siuntą JK, Lenkijoje, Italijoje ar Portugalijoje: JD/JJD/8YDR ir 24 skaitmenų numeriai, Yodel by InPost, 3–5 dienų terminai ir pagalbos telefonai.
 slug: inpost-siuntos-sekimas
 published: 2026-10-11
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Sek InPost (arba Yodel by InPost) siuntą Jungtinėje Karalystėje, Lenkijoje, Italijoje ar Portugalijoje įklijuodamas savo sekimo numerį (`JD`/`JJD` + 16 skaitmenų, `8YDR` + 9 skaitmenys, 24 skaitmenys arba 8 skaitmenys) aukščiau esančiame laukelyje arba vietinėje InPost svetainėje, pavyzdžiui, [inpost.co.uk/tracking](https://inpost.co.uk/tracking). Sekimo numerį gauk iš parduotuvės ar pardavėjo — paštomato atsiėmimo kodas (9 skaitmenys JK, 6 skaitmenų PIN Portugalijoje) atidaro dureles tik siuntai atvykus (JK atsiėmimui turi 3 dienas, o Italijoje — apie 3).
@@ -72,12 +72,12 @@ Po to ji grįžta siuntėjui; InPost Italija už tai nieko neima, o JK bet koks 
 
 ## InPost klientų aptarnavimas ir telefono numeris
 
-Kaip nurodyta 2026 m. lapkričio 9 d.:
+Kaip nurodyta 2026 m. gruodžio 24 d.:
 
 - **JK:** 0330 335 0950 tavo tinklo vietiniu tarifu, pirmadieniais–penktadieniais 7:00–22:00, savaitgaliais 8:00–20:00, arba „Leave a message“ [InPost pagalbos puslapyje](https://inpost.co.uk/yodel-help).
 - **Lenkija:** kontaktinė forma, DI pokalbių asistentas programėlėje InPost Mobile, +48 722 444 000 arba +48 746 600 000, arba laiškas adresu InPost sp. z o.o., ul. Pana Tadeusza 4, 30-727 Kraków.
 - **Italija:** +39 0238582894, pirmadieniais–šeštadieniais 8:00–20:00, arba [inpost.it/contatti-e-assistenza](https://inpost.it/contatti-e-assistenza).
-- **Portugalija:** 211 245 624, darbo dienomis 9:00–18:00.
+- **Ispanija ir Portugalija:** Ispanijoje 900 900 137 (nemokamai, tik iš Ispanijos) arba +34 938 16 62 34 iš bet kurios šalies, pirmadieniais–penktadieniais 8:30–20:30 ir šeštadieniais 9:00–13:00; Portugalijoje 211 245 624, darbo dienomis 9:00–18:00.
 
 ## InPost siuntos sekimas su Peek
 

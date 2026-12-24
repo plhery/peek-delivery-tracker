@@ -3,7 +3,7 @@ title: Śledzenie Thailand Post: kody TH S10, statusy EMS i 1545
 description: Śledź przesyłkę Thailand Post (ไปรษณีย์ไทย): 13-znakowe kody TH S10, statusy krajowe i EMS, pobranie COD, cło oraz Contact Center 1545.
 slug: sledzenie-thailand-post
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 **Thailand Post** (*Thailand Post Co., Ltd.*, po tajsku *บริษัท ไปรษณีย์ไทย จำกัด*) to narodowy operator pocztowy Tajlandii ([thailandpost.co.th](https://www.thailandpost.co.th/index.php?page=index&language=en)). Obsługuje krajowe listy, przesyłki polecone, EMS, Same Day, ciężkie paczki LogisPost i przesyłki za pobraniem (COD) w Tajlandii, a także usługi międzynarodowe [EMS](carrier:ems) World, Registered, ePacket, Courier Post (do 200 kg) oraz Courier Post Plus na cały świat. Publiczne śledzenie działa pod adresem [track.thailandpost.co.th](https://track.thailandpost.co.th/), a komunikaty międzynarodowe na [international.thailandpost.com](https://sites.google.com/thailandpost.com/interthp/update). Możesz sprawdzić tam tajską przesyłkę pocztową lub wkleić 13-znakowy numer `TH` w pole powyżej.
@@ -51,7 +51,7 @@ Tracker Thailand Post łączy numeryczne kody `statusID` zgodne z UPU z angielsk
 
 Oficjalne kanały opublikowane na [Thailand Post Contact Us](https://www.thailandpost.co.th/un/contact_thp/un/41) i [thailandpost.co.th](https://www.thailandpost.co.th/index.php?page=index&language=en):
 
-- **THP Contact Center (Tajlandia):** **`1545`** (pytania ogólne, poszukiwanie przesyłek i reklamacje).
+- **THP Contact Center (Tajlandia):** **`1545`** (pytania ogólne, poszukiwanie przesyłek i reklamacje), od poniedziałku do piątku 8:00–18:00, w weekendy i święta 9:00–17:00.
 - **Oficjalny portal kontaktowy i zgłoszeniowy:** [thailandpost.co.th/un/contact_thp/un/41](https://www.thailandpost.co.th/un/contact_thp/un/41).
 - **Tracker online i komunikaty międzynarodowe:** [track.thailandpost.co.th](https://track.thailandpost.co.th/) oraz [international.thailandpost.com](https://sites.google.com/thailandpost.com/interthp/update).
 

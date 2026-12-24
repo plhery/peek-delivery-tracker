@@ -3,7 +3,7 @@ title: Planzer tracking: what each status means and what to do
 description: Track a Planzer parcel in Switzerland: where the number is, why Shipped means delivered, parcel shops, missed deliveries and how to reach Planzer.
 slug: planzer-tracking
 published: 2026-10-10
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Planzer Paket (Planzer Parcel on its English pages) is the Swiss Planzer group's parcel service, delivering senders' parcels of up to 30 kg in Switzerland and Liechtenstein. Your tracking number is in the email or SMS titled "A delivery is on its way to you", from the shop or from Planzer. Its link opens Planzer's recipient portal, or paste the number in the box above.
@@ -73,7 +73,7 @@ As listed on Planzer Paket's and Quickpac's pages:
 
 - **Customer Service Centre:** 0848 00 19 36, Monday to Friday 8 am to 6 pm Swiss time, CHF 0.08 per minute from Swiss landlines. Have your tracking number ready.
 - **Contact form:** on [Planzer Paket's contact page](https://www.planzer-paket.ch/en/contact/), for a missing parcel, redelivery, a new date, an address change, damage or complaints, with a call-back option.
-- **Other lines:** Quickpac's homepage gives 044 438 50 40, 021 821 02 02 and 091 611 54 84 for Planzer Paket's customer service, one per language, and the tracking box on planzer-paket.ch gives +41 44 438 50 40 in its error message. No page explains how these relate to 0848.
+- **Other lines:** Quickpac's homepage gives 044 438 50 40, 021 821 02 02 and 091 611 54 84 for Planzer Paket's customer service, one per language, and the tracking box on planzer-paket.ch gives +41 44 438 50 40 in its error message. No page explains how these relate to 0848. For a large item brought by [Planzer Homeservice](https://planzer-homeservice.ch/de/kontakt/), call +41 44 744 68 56 (German and English), Monday to Friday 8 am to 5 pm Swiss time, or write to service@planzer-homeservice.ch.
 - **From abroad:** no page says whether 0848 works outside Switzerland or gives a +41 form of it, so use the contact form.
 - **Email:** none for recipients. The legal notice lists info@planzer-paket.ch.
 - **Address:** Planzer Paket, Lerzenstrasse 14, 8953 Dietikon.

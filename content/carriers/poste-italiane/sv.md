@@ -3,7 +3,7 @@ title: Poste Italiane spårning: nummer, statusar och hämtning
 description: Spåra ett paket med Poste Italiane: format för spårningskoder, italienska statusar, missad leverans och Punto Poste, tullavgifter och telefon.
 slug: poste-italiane-spara-paket
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Poste Italiane är Italiens nationella postverk med huvudkontor i Rom och levererar både inrikespaket från italienska butiker och internationella försändelser som anländer till Italien. Klistra in din spårningskod ("codice spedizione") i rutan ovan, ange den i "Cerca Spedizioni" på poste.it eller kontrollera den i appen Poste Italiane — koden finns på avsändarens kvitto eller i butikens avsändningsmejl.
@@ -67,7 +67,7 @@ Postes sidor säger inget om spårning som slutar röra sig. Börja med butiken,
 
 Både avsändare och mottagare kan reklamera, men ersättningen går till avsändaren om denne inte formellt avstår den till dig, så vid en nätbeställning är butiken den snabbare vägen. För ett paket från utlandet råder Poste avsändaren att kontakta postverket i det land det skickades från. Påpeka skador vid leverans: ta emot paketet med blanketten "consegna cautelare", eller vägra att ta emot det.
 
-Tidsfristerna beror på avsändarens tjänst: för Crono och Poste Delivery Business 20 kalenderdagar efter att Poste hämtade det hos avsändaren; för Poste Delivery Standard från den 6:e arbetsdagen efter inlämning, upp till 3 månader. Lämna in reklamationen online via formuläret för paketreklamationer, med certifierad e-post (PEC) med Postes reklamationsbrev, med rekommenderat brev till Casella Postale 160, 00144 Roma, eller på ett postkontor. Postes servicegaranti utlovar svar inom 45 dagar, därefter medling och sedan tillsynsmyndigheten AGCOM. Ett paket som är [markerat som levererat men inte mottaget](guide:delivered-not-received) följer samma väg: Poste anger inget annat förfarande.
+Tidsfristerna beror på avsändarens tjänst: för Crono och Poste Delivery Business 20 kalenderdagar efter att Poste hämtade det hos avsändaren; för Poste Delivery Standard från den 6:e arbetsdagen efter inlämning, upp till 3 månader. Lämna in reklamationen online via formuläret för paketreklamationer, med certifierad e-post (PEC, reclamiretail@postecert.it) med Postes reklamationsbrev, med rekommenderat brev till Casella Postale 160, 00144 Roma, eller på ett postkontor. Postes servicegaranti utlovar svar inom 45 dagar, därefter medling och sedan tillsynsmyndigheten AGCOM. Ett paket som är [markerat som levererat men inte mottaget](guide:delivered-not-received) följer samma väg: Poste anger inget annat förfarande.
 
 ## Poste Italiane kontaktnummer och kundservice på engelska
 
@@ -78,7 +78,7 @@ Postes kontaktvägar, enligt poste.it den 11 oktober 2026:
 - **E-post:** assistenza.spedizioni@posteitaliane.it, eller formuläret på den engelska sidan [Contact us](https://www.poste.it/assistenza/scrivici-en).
 - **Chatt:** Postes digitala assistent på poste.it, dygnet runt.
 
-> Poste varnar för att falska sms kan dyka upp i deras riktiga meddelandetrådar. Klicka inte på länkarna: skriv själv in www.poste.it. Poste frågar aldrig efter kortuppgifter, koder eller lösenord.
+> Poste varnar för att falska sms kan dyka upp i deras riktiga meddelandetrådar. Klicka inte på länkarna: skriv själv in www.poste.it. Poste frågar aldrig efter kortuppgifter, koder eller lösenord. Anmäl misstänkta meddelanden till antiphishing@posteitaliane.it.
 
 ## Spåra Poste Italiane-paket med Peek
 

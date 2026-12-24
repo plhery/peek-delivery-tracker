@@ -3,7 +3,7 @@ title: SpeedPAK tracking: pacchi eBay, stati e chi consegna
 description: Tracking SpeedPAK per i pacchi eBay: com'è fatto il numero di 28 caratteri, cosa vogliono dire gli stati in inglese e a chi chiedere se il pacco si ferma.
 slug: speedpak-tracking
 published: 2026-10-11
-updated: 2026-11-29
+updated: 2026-12-24
 ---
 
 SpeedPAK è il servizio di spedizione di eBay per gli ordini dall'estero, gestito con la società di logistica Orange Connex e pensato per i pacchi che partono dalla Cina. Il numero ha 28 caratteri e comincia con ES, EE o EX: inseriscilo sulla pagina di tracciamento di Orange Connex, [orangeconnex.com/tracking](https://www.orangeconnex.com/tracking), oppure incollalo nel box qui sopra. Su eBay lo trovi come link accanto all'oggetto, in «Cronologia acquisti».
@@ -18,7 +18,7 @@ Tutti i numeri SpeedPAK letti sul tracking di Orange Connex avevano 28 lettere e
 | `EE1234567890123456789012345X` | EE e 13 cifre, poi 13 lettere o cifre: anche questo è SpeedPAK. |
 | `EE123456789CN` | Due lettere, nove cifre, due lettere: un numero postale internazionale, non SpeedPAK. |
 
-Le pagine di eBay per i venditori parlano anche di numeri SpeedPAK che cominciano con EX o EM. Peek traccia come SpeedPAK un numero EX di 28 caratteri: nei numeri letti finora, [DHL Express](carrier:dhl-express) ha portato il pacco per tutto il tragitto. I numeri EM non li traccia come SpeedPAK.
+Le pagine di eBay per i venditori parlano anche di numeri SpeedPAK che cominciano con EX o EM. Peek traccia come SpeedPAK un numero EX di 28 caratteri: nei numeri letti finora, [DHL Express](carrier:dhl-express) ha portato il pacco per tutto il tragitto. I numeri EM non li traccia presso SpeedPAK, ma incollali lo stesso: Peek chiede a servizi di tracking.
 
 **Dove trovarlo.** In «Cronologia acquisti» eBay mostra «il codice della spedizione dell'oggetto sotto forma di link accanto all'oggetto». Se hai comprato senza account, apri l'e-mail «Ordine confermato», poi «Vedi i dettagli dell'ordine» e «Mostra i dettagli della spedizione». Se il numero non c'è, eBay ti dice di contattare il venditore e chiedergli di caricarlo. Gli altri posti dove cercarlo sono in [dove si trova il codice tracking](guide:find-tracking-number).
 
@@ -63,7 +63,7 @@ Alcuni pacchi SpeedPAK sono tracciati solo per una parte del viaggio. Orange Con
 
 **Nessun aggiornamento.** Orange Connex chiede a chi compra di contattare il venditore per verificare che abbia spedito, e di scrivergli se non c'è movimento da più di cinque giorni. Vedi anche [perché il tracking non si aggiorna](guide:tracking-not-updating). Le scadenze di eBay sono in [tracciare un ordine eBay](guide:ebay-orders).
 
-**In ritardo o perso.** eBay.it: «Dalla data di consegna prevista, hai 30 giorni di tempo per informare il venditore di non aver ricevuto l'oggetto.» Il venditore ha poi 3 giorni lavorativi per aggiornarti sulla consegna; se non risponde o non risolve, puoi chiedere a eBay di intervenire.
+**In ritardo o perso.** eBay.it: «Dalla data di consegna prevista, hai 30 giorni di tempo per informare il venditore di non aver ricevuto l'oggetto.» Il venditore ha poi 3 giorni lavorativi per aggiornarti sulla consegna; se non risponde o non risolve, puoi chiedere a eBay di intervenire, al massimo 21 giorni lavorativi dopo la segnalazione; eBay di solito risponde entro 48 ore.
 
 **Il numero non funziona.** Se Orange Connex risponde `No record found. Please confirm that you have typed correct tracking No. and try again.`, il numero non è registrato o è scritto male: ricontrollalo, poi chiedi al venditore.
 
@@ -75,7 +75,7 @@ Al 12 ottobre 2026 né eBay né Orange Connex indicano un contatto SpeedPAK per 
 
 Il servizio clienti di Orange Connex, come lo elenca il suo sito in inglese:
 
-- **Telefono**: 400 126 0008 o 86 21 60662670 (Cina continentale), 852 30183458 (Hong Kong).
+- **Telefono**: 400 126 0008 (Cina continentale), 852 30183458 (Hong Kong).
 - **Orari**: da lunedì a sabato, dalle 9:00 alle 18:00; chiuso la domenica e nei giorni festivi.
 - **E-mail**: CS@orangeconnex.com.
 
@@ -105,7 +105,7 @@ Nessuna pagina ufficiale lo dice. Il corriere che consegna il tuo pacco compare 
 
 ### Perché il tracking SpeedPAK è in cinese?
 
-La pagina di Orange Connex esiste solo in inglese e in cinese, e si apre in cinese a meno che tu non abbia già scelto l'inglese o che il browser sia impostato esattamente su «en». Cambia lingua sulla pagina; qualche riga resta comunque in cinese.
+La pagina di Orange Connex esiste solo in inglese e in cinese. Un link con il tuo numero può aprirsi in cinese, a seconda della lingua del browser e della tua ultima visita; se apri direttamente orangeconnex.com/tracking, parte in inglese. Cambia lingua sulla pagina; qualche riga resta comunque in cinese.
 
 :::sources
 - [Orange Connex: Tracking For SpeedPAK](https://www.orangeconnex.com/tracking) – FAQ, livelli di servizio, tracking Economy, lingue, contatti e orari, diciture degli stati, corrieri dell'ultimo tratto, messaggio di numero non trovato

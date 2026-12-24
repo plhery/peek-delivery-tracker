@@ -3,7 +3,7 @@ title: GOFO Canada 加拿大快递查询：GFCA 单号、状态与延误
 description: 查询加拿大 GOFO Canada 包裹：GFCA 单号格式、物流扫描状态说明、包裹延误、派送未成功或丢失时该怎么办，以及如何联系 GOFO。
 slug: gofo-ca-tracking
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-24
 ---
 
 GOFO Canada 是多国快递网络 GOFO 在加拿大运营的分支，并与美国 GOFO 使用同一套物流跟踪系统。GOFO 表示其加拿大网络已在多伦多和温哥华上线，覆盖范围正在继续扩大。它的单号以 `GFCA` 开头：可在 gofo.com 的 GOFO 加拿大查询页查询，或直接把单号粘贴到上方查询框。还没有单号？请看[如何查找运单号](guide:find-tracking-number)（英文）。
@@ -55,8 +55,8 @@ GOFO 会在部分扫描文本里附上客服电话和邮箱，Peek 会像 GOFO �
 
 针对派送问题或物流查询，GOFO 在其[加拿大客户服务页面](https://www.gofo.com/ca/customer-service)列出了以下渠道：
 
-- **电子邮箱：** cs@mail.gofo.com
-- **电话（收件人热线）：** +1 (949) 688-6032，美国/加拿大东部时间周一至周五 9:00 至 21:00，周六、周日 11:00 至 19:00。
+- **电子邮箱：** tracking@mail.gofo.com（包裹查询）、complaints@mail.gofo.com（投诉与反馈）；GOFO 常见问题中还列有 cs@mail.gofo.com
+- **电话（收件人热线）：** +1 (949) 688-6032，周一至周五 9:00 至 21:00，周六、周日 11:00 至 19:00（GOFO 未注明时区）。
 - **WhatsApp：** +1 (787) 469-5811，东部时间周一至周五 9:00 至 21:00，周六、周日 11:00 至 20:00。
 - **在线渠道：** 同一页面提供需填写运单号的在线咨询表单以及在线聊天。
 

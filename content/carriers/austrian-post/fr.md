@@ -3,7 +3,7 @@ title: Suivi Austrian Post : numéros, statuts et retrait
 description: Suivre un colis Austrian Post (poste autrichienne) : formats de numéro, statuts en anglais et allemand, avis jaunes, consignes Poststation et contact.
 slug: suivi-austrian-post
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Austrian Post (Österreichische Post AG, basée à Vienne) est la société postale autrichienne. Suis ton colis sur post.at, qui propose une version anglaise, dans la Post App, ou colle le numéro dans la case ci-dessus. Le numéro provient de la boutique qui a expédié le colis, de l'avis électronique d'Austrian Post ou de l'avis jaune laissé après une livraison manquée.
@@ -61,7 +61,7 @@ Les pages d'aide utilisent des statuts résumés comme `Item in distribution`, t
 
 **Post Empfangsbox.** Le facteur laisse un avis dont le code-barres n'ouvre la boîte à colis de ton immeuble qu'une seule fois : retire donc le colis tout de suite.
 
-**Douane.** Austrian Post déclare les colis venant hors UE et perçoit la TVA d'importation, les droits de douane et ses propres frais d'importation à la livraison ou au guichet. Depuis le 1er juillet 2026, les colis d'une valeur allant jusqu'à 150 € acquittent un droit forfaitaire de 3 € par type de produit, et depuis le 1er novembre 2026 s'y ajoute, pour les achats en ligne, une redevance de traitement de l'UE de 2 € par type de produit, quelle que soit la valeur. Voir [colis retenu à la douane](guide:customs).
+**Douane.** Austrian Post déclare les colis venant hors UE et perçoit la TVA d'importation, les droits de douane et ses propres frais d'importation à la livraison ou au guichet. [Ces frais](https://www.post.at/en/p/c/import) sont de 6 € jusqu'à 150 € de marchandise (rien si la boutique utilise l'IOSS), 12 € jusqu'à 1 000 € et 36 € au-delà ; si Austrian Post doit te contacter pour des informations manquantes, 28,80 € de traitement et de stockage s'ajoutent. Pour les colis de plus de 10 kg et les envois EMS, la TVA vient en plus. Depuis le 1er juillet 2026, les colis d'une valeur allant jusqu'à 150 € acquittent un droit forfaitaire de 3 € par type de produit, et depuis le 1er novembre 2026 s'y ajoute, pour les achats en ligne, une redevance de traitement de l'UE de 2 € par type de produit, quelle que soit la valeur. Voir [colis retenu à la douane](guide:customs).
 
 ## Colis Austrian Post en retard, perdu ou abîmé
 
@@ -79,7 +79,7 @@ L'expéditeur est le client d'Austrian Post ; c'est donc ton premier interlocute
 
 Canaux indiqués sur les pages d'Austrian Post :
 
-- **Hotline particuliers :** +43 800 010 100, du lundi au vendredi de 7 h à 19 h et le samedi de 8 h à 13 h.
+- **Hotline particuliers :** +43 800 010 100, du lundi au vendredi de 7 h à 19 h et le samedi de 8 h à 13 h. Pour les Poststation et autres automates : +43 800 01 01 01, du lundi au vendredi de 7 h à 20 h et le samedi de 8 h à 20 h.
 - **Formulaire de contact :** sur [la page de formulaire de post.at](https://www.post.at/k/f/kontaktformular), accessible 24 h/24.
 - **E-mail :** aucun pour les destinataires.
 
@@ -91,7 +91,7 @@ Canaux indiqués sur les pages d'Austrian Post :
 
 Peek affiche le statut, l'historique avec chaque centre sur une carte, le poids, les dimensions, l'heure de livraison ainsi qu'une livraison estimée (un jour, une plage de jours ou un créneau horaire) tant que le colis est pris en charge ou en distribution ; une fois en livraison, uniquement le créneau du jour. Les horaires apparaissent dans le fuseau de ton appareil ; sur peektracker.com et dans les applis iPhone et Android, l'historique se termine par « Heures dans ton fuseau horaire : » suivi de son nom. Il indique qu'un colis est prêt au retrait sans préciser où, et n'affiche pas l'expéditeur.
 
-Tant que tu gardes le colis ouvert à l'écran, ou le jour de la livraison avec les notifications activées, Peek vérifie jusqu'à toutes les 10 minutes, et toutes les 2 minutes le jour où Austrian Post scanne le colis en livraison à partir de 6 h heure locale (ou 30 minutes avant l'ouverture du créneau quand elle en indique un), tant que le suivi d'Austrian Post répond (via les services de suivi seuls, toutes les heures, toutes les 3 heures après un jour sans nouvelle et jusqu'à toutes les 15 minutes ce jour-là). Autrement, et après deux jours sans nouvelle (12 heures tant que le colis affiche encore « Étiquette créée » ou « Pris en charge »), il vérifie toutes les heures, et toutes les 6 heures après sept jours sans nouvelle sur « Étiquette créée ». Lorsque les notifications du colis sont désactivées et que personne n'a ouvert Peek ni son lien depuis une heure, Peek le vérifie toutes les 6 heures, même en cours de livraison. Tu peux activer les notifications sur « Chaque scan », « Étapes importantes » (y compris les scans douaniers) ou « Livraison seulement ». Après `Übergabe an Zustellpartner` sur un numéro à 22 chiffres, Peek ne suit pas le partenaire. Un numéro postal terminé par AT que tu suis depuis la France passe à [La Poste](carrier:la-poste) dès qu'elle montre un scan au moins aussi récent que le dernier d'Austrian Post ; le numéro postal d'une autre poste passe de la même façon à Austrian Post quand la poste d'origine indique l'Autriche comme destination ou, sans destination, quand tu le suis depuis l'Autriche. Peek suit alors le rythme du transporteur qui livre.
+Peek vérifie un colis Austrian Post au plus une fois par heure, même quand tu l'as ouvert à l'écran. Le jour où il est en livraison, et seulement ce jour-là, il vérifie jusqu'à toutes les 20 minutes, tant que tu l'as ouvert ou que ses notifications sont activées. Si les données ne viennent que de services de suivi, il passe à toutes les 3 heures après un jour sans nouvelle, et après sept jours sans nouvelle sur « Étiquette créée », à toutes les 6 heures. Lorsque les notifications du colis sont désactivées et que personne n'a ouvert Peek ni son lien depuis une heure, Peek le vérifie toutes les 6 heures, même en cours de livraison. Tu peux activer les notifications sur « Chaque scan », « Étapes importantes » (y compris les scans douaniers) ou « Livraison seulement ». Après `Übergabe an Zustellpartner` sur un numéro à 22 chiffres, Peek ne suit pas le partenaire. Un numéro postal terminé par AT que tu suis depuis la France passe à [La Poste](carrier:la-poste) dès qu'elle montre un scan au moins aussi récent que le dernier d'Austrian Post ; le numéro postal d'une autre poste passe de la même façon à Austrian Post quand la poste d'origine indique l'Autriche comme destination ou, sans destination, quand tu le suis depuis l'Autriche. Peek suit alors le rythme du transporteur qui livre.
 
 ## Questions sur le suivi Austrian Post
 

@@ -3,7 +3,7 @@ title: 泰国邮政（Thailand Post）物流查询：TH 单号、EMS 状态与�
 description: 查询泰国邮政（Thailand Post）包裹：了解 13 位 TH S10 单号、国内与 EMS 状态码、货到付款、清关及 1545 客服热线。
 slug: thailand-post-tracking
 published: 2026-11-27
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 **泰国邮政（Thailand Post**，全称 *Thailand Post Co., Ltd.*，泰文 *บริษัท ไปรษณีย์ไทย จำกัด*）是泰国国家邮政运营商（[thailandpost.co.th](https://www.thailandpost.co.th/index.php?page=index&language=en)）。它在泰国境内提供平邮、挂号包裹、EMS、当日达（Same Day）、大件 LogisPost 及货到付款（COD）服务，国际业务则涵盖 EMS World、挂号邮件（Registered）、ePacket、Courier Post（最高 200 公斤）及 Courier Post Plus。公开追踪页面位于 [track.thailandpost.co.th](https://track.thailandpost.co.th/)，国际业务公告见 [international.thailandpost.com](https://sites.google.com/thailandpost.com/interthp/update)。你可在那里查询，或直接把 13 位 `TH` 追踪单号粘贴到上方输入框。
@@ -51,7 +51,7 @@ updated: 2026-12-23
 
 以下官方支持渠道公布于 [泰国邮政联系我们](https://www.thailandpost.co.th/un/contact_thp/un/41) 与 [thailandpost.co.th](https://www.thailandpost.co.th/index.php?page=index&language=en)：
 
-- **THP 联络中心（泰国境内）：** **`1545`**（一般咨询、查单与投诉）。
+- **THP 联络中心（泰国境内）：** **`1545`**（一般咨询、查单与投诉），周一至周五 8:00–18:00，周末及公众假期 9:00–17:00。
 - **官方联系与咨询门户：** [thailandpost.co.th/un/contact_thp/un/41](https://www.thailandpost.co.th/un/contact_thp/un/41)。
 - **在线追踪与国际公告：** [track.thailandpost.co.th](https://track.thailandpost.co.th/) 及 [international.thailandpost.com](https://sites.google.com/thailandpost.com/interthp/update)。
 

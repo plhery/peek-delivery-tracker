@@ -3,7 +3,7 @@ title: Quick Fort śledzenie przesyłki do UK: numer QFT i pomoc
 description: Śledź paczkę Quick Fort (QFT) z Chin do Wielkiej Brytanii: format numeru, angielskie i francuskie statusy, cło w UK, prawa konsumenta i kontakt.
 slug: quick-fort-sledzenie
 published: 2026-12-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Quick Fort (`速丰捷运国际物流有限公司`, QuickFort) to spedytor z Hongkongu i Chin kontynentalnych obsługujący przesyłki ekspresowe, fracht lotniczy i morski oraz paczki ze sklepów internetowych. Jeśli mieszkasz w Wielkiej Brytanii i czekasz na przesyłkę Quick Fort, wklej 15-znakowy numer `QFT` (lub link z `quick-fort.com`) w pole powyżej albo sprawdź go na [stronie śledzenia Quick Fort](https://www.quick-fort.com/cms/c/orders). Nie masz numeru? Zobacz [jak znaleźć numer przesyłki](guide:find-tracking-number).
@@ -71,9 +71,9 @@ Według [GOV.UK](https://www.gov.uk/accepting-returns-and-giving-refunds) przy z
 
 ## Kontakt z Quick Fort
 
-W sprawie zakupu online pisz najpierw do sklepu. Na [stronie kontaktowej Quick Fort](https://www.quick-fort.com/cms/c/contactus) (stan na 22 grudnia 2026 r.) podano:
+W sprawie zakupu online pisz najpierw do sklepu. Na [stronie kontaktowej Quick Fort](https://www.quick-fort.com/cms/c/contactus) (stan na 24 grudnia 2026 r.) podano:
 
-- **Infolinia:** `（852）26681868` (`+852 2668 1868` z UK i zagranicy), poniedziałek–sobota 09:00–18:00.
+- **Infolinia:** `（852）43836906` (`+852 4383 6906` z UK i zagranicy), poniedziałek–sobota 09:00–18:00. Link do połączenia na tej stronie wybiera inny numer: `+852 2668 1868`.
 - **E-mail:** quick-fort@126.com (formularz otwiera program pocztowy; na zgłoszenia z dni roboczych 09:00–18:00 zespół operacyjny odpowiada zwykle tego samego lub następnego dnia roboczego).
 - **Oddziały:** Shenzhen (poniedziałek–sobota 09:00–18:00) i Szanghaj (poniedziałek–piątek 09:00–18:00).
 
@@ -102,7 +102,7 @@ Według GOV.UK możesz wystąpić o zwrot VAT lub cła, jeśli towar odesłałe�
 - [Quick Fort: O nas](https://www.quick-fort.com/cms/c/aboutus) – założenie w 2000 r., węzły (Shenzhen, Hongkong, Szanghaj, Ningbo, Rotterdam, Hamburg i inne)
 - [Quick Fort: Usługi](https://www.quick-fort.com/cms/c/services) – tabela usług i czasów (2–7 dni roboczych ekspres, 3–8 dni lotniczy, Delta Rzeki Perłowej–Hongkong ten sam/następny dzień), wyłączenia i wyszukiwanie wielu numerów przez `;`
 - [Quick Fort: Śledzenie zamówień](https://www.quick-fort.com/cms/c/orders) – wyszukiwarka online i wskazówka formatu `QFT`
-- [Quick Fort: Kontakt](https://www.quick-fort.com/cms/c/contactus) – infolinia `（852）26681868` (pon.–sob. 09:00–18:00), e-mail `quick-fort@126.com`, godziny oddziałów Shenzhen i Szanghaj
+- [Quick Fort: Kontakt](https://www.quick-fort.com/cms/c/contactus) – infolinia `（852）43836906` (pon.–sob. 09:00–18:00), e-mail `quick-fort@126.com`, godziny oddziałów Shenzhen i Szanghaj
 - [GOV.UK: Tax and customs for goods sent from abroad](https://www.gov.uk/goods-sent-from-abroad/tax-and-duty) – progi VAT i cła w UK (£135, £39 prezenty, akcyza, 3 tygodnie, Irlandia Północna 3 € + 2 €, formularze BOR 286 i C285)
 - [UK Legislation: Consumer Rights Act 2015, section 28](https://www.legislation.gov.uk/ukpga/2015/15/section/28) – 30-dniowy termin dostawy i prawo odstąpienia
 - [UK Legislation: Consumer Rights Act 2015, section 29](https://www.legislation.gov.uk/ukpga/2015/15/section/29) – ryzyko po stronie sprzedawcy do fizycznego odbioru

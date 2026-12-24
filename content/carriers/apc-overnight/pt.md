@@ -3,7 +3,7 @@ title: Seguimento APC Overnight: números, estados e entregas
 description: Acompanha uma encomenda APC: número de envio de 7 e 22 dígitos, significado de Carded, reagendar uma entrega falhada e contactar o depósito local.
 slug: seguimento-apc-overnight
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A APC Overnight, que agora se apresenta como The APC, é a maior rede independente de entregas de encomendas do Reino Unido: mais de 90 depósitos de gestão local que entregam, na maioria dos casos, no dia útil seguinte. Acompanha uma encomenda no APC Choice com o número de envio e o teu código postal, ou cola o número longo ou a ligação de seguimento na caixa acima. Encontras o número na confirmação de envio do remetente, num e-mail ou SMS da APC ou da loja, ou no cartão «Sorry we missed you» da APC.
@@ -59,7 +59,7 @@ O APC Choice permite fazer alterações até a encomenda ser entregue, mesmo ap�
 
 **Local seguro:** a APC só pode deixar uma encomenda sem assinatura com autorização do remetente, ou tua no APC Choice quando permitido. Moradas comerciais não têm opção de local seguro nem de vizinho, e as tentativas aí começam a partir das 8:00 (hora do Reino Unido).
 
-**Após um cartão de aviso:** os motoristas não podem voltar no mesmo dia e também não é possível levantar no depósito nesse dia. Podes reagendar mais uma vez após a primeira tentativa. Uma entrega reagendada usa o mesmo serviço; passar para horário marcado ou sábado tem de partir do remetente.
+**Após um cartão de aviso:** os motoristas não podem voltar no mesmo dia e também não é possível levantar no depósito nesse dia. Podes reagendar mais uma vez após a primeira tentativa; se escolheste a data errada, contacta o teu depósito local para a alterar. Uma entrega reagendada usa o mesmo serviço; passar para horário marcado ou sábado tem de partir do remetente.
 
 **Levantamento no depósito:** faz o pedido antes das 19:00 (hora do Reino Unido) para levantamento no dia seguinte e leva documento de identificação e comprovativo de morada. Confirma primeiro o horário do depósito.
 

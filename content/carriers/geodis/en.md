@@ -3,7 +3,7 @@ title: GEODIS tracking: 1G number, statuses and delivery options
 description: Track a GEODIS parcel or pallet in France: where the 1G tracking number is, what the statuses mean, how to change the delivery and who to contact.
 slug: geodis-tracking
 published: 2026-10-12
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 GEODIS is a French transport group owned by SNCF, and its parcel and pallet network delivers online orders across France. Track a delivery in GEODIS's recipient space ("Espace destinataire") with the 12-character number starting `1G`, or paste that number in the box above. The shop or sender gives you the number, most often in the order confirmation or shipping email.
@@ -66,7 +66,7 @@ After a failed delivery, GEODIS keeps the parcel at its local agency for 8 calen
 
 **Damaged or missing items.** Check the goods in front of the driver and write precise reservations on the delivery note, paper or electronic. GEODIS's recipient space says transport law lets you report damage or missing goods in writing within three days of delivery. Without proper reservations, GEODIS's terms say no action can be brought against it. Compensation runs through the sender's contract, so start with the shop.
 
-**Unhappy with the delivery.** GEODIS's terms tell consumers to contact the seller first, then the customer service of the carrier in charge of the delivery or dpm@geodis.com. With no answer within 2 months, or one you disagree with, you can go to the consumer mediator AME.
+**Unhappy with the delivery.** GEODIS's terms tell consumers to contact the seller first, then the customer service of the carrier in charge of the delivery or dpm@geodis.com. With no answer within 2 months, or one you disagree with, you can go to the consumer mediator AME, now called [Avenir Conso](https://www.avenir-conso.com/).
 
 ## GEODIS contact and customer service
 

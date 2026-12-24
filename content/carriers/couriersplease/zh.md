@@ -1,9 +1,9 @@
 ---
 title: CouriersPlease 快递查询：CP 单号、状态与自提帮助
-description: 查询澳大利亚 CouriersPlease 包裹：CP 托运单号格式、大都市 1–3 个工作日预估、HUBBED 自提点（7 天）、重新派送及 1300 客服电话。
+description: 查询澳大利亚 CouriersPlease 包裹：CP 托运单号格式、大都市 1–3 个工作日预估、HUBBED 自提点（7 天）、重新派送及联系客服的方式。
 slug: couriersplease-kuaidi-chaxun
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-24
 ---
 
 CouriersPlease（隶属 FMH Group）通过当地加盟商合作伙伴（Franchise Partners）在澳大利亚大都市和偏远地区派送包裹。你可以在 [CouriersPlease 官网查询页](https://www.couriersplease.com.au/tools-track)输入托运单号（consignment number，通常以 `CP` 开头）进行查询，或将其粘贴到上方输入框中。托运单号出现在商家的发货邮件或 CouriersPlease 从 noreply@couriersplease.com.au 发出的邮件里。
@@ -70,8 +70,8 @@ CouriersPlease 说明，`In transit to regional delivery centre` 并不一定表
 
 CouriersPlease 联系渠道：
 
-- **电话**：1300 36 1000，用于处理帮助中心未能解答的问题。请准备好托运单号。官网未公布接听时间。
-- **帮助中心**：[support.couriersplease.com.au](https://support.couriersplease.com.au/hc/en-au)，以及 couriersplease.com.au 上的虚拟助手聊天。
+- **虚拟助手**：通过 [couriersplease.com.au](https://www.couriersplease.com.au/faqs) 上的聊天联系客服，请准备好托运单号。CouriersPlease 的联系页面已不再提供包裹咨询电话。
+- **帮助中心**：[support.couriersplease.com.au](https://support.couriersplease.com.au/hc/en-au)。
 - **口译服务**：TIS National，电话 131 450，全天候 24/7 提供。
 
 > CouriersPlease 表示绝不会要求你更改银行账户信息。其邮件仅来自 noreply@couriersplease.com.au，短信发送方为 `Courierspls`。如有疑问，请删除消息并直接在 couriersplease.com.au 查询。
@@ -104,11 +104,11 @@ CouriersPlease 不使用自提柜，而是使用超过 3,000 个 HUBBED 自提�
 
 ### 如何预约 CouriersPlease 重新派送或网点自提？
 
-在 6 个工作日内使用托运单号或通知卡号前往 couriersplease.com.au/book/redelivery 预约一次重新派送（通常 1 至 2 个工作日送达），或联系客服安排 5 个工作日内携带带照片身份证件到当地网点自提。
+在 6 个工作日内使用托运单号或通知卡号前往 couriersplease.com.au/book/redelivery 预约一次重新派送（通常 1 至 2 个工作日送达），或联系客服申请到当地网点自提：收到可取件确认后，须在 5 个工作日内携带照片身份证件取件。
 
 ### CouriersPlease 客服电话是多少，以及如何申诉未收到的包裹？
 
-拨打 1300 36 1000（需要口译可拨 TIS National 131 450），或访问 support.couriersplease.com.au 使用虚拟助手和帮助中心。未收到包裹须在送达扫描后 14 个工作日内反馈，破损理赔需由寄件人在 14 个工作日内提交。
+CouriersPlease 的联系页面已不再提供包裹咨询电话，请通过 couriersplease.com.au 上的虚拟助手联系客服（需要口译可拨 TIS National 131 450）。未收到包裹须在送达扫描后 14 个工作日内反馈，破损理赔需由寄件人在 14 个工作日内提交。
 
 :::sources
 - [CouriersPlease Help Centre: What do the tracking statuses on my parcel mean?](https://support.couriersplease.com.au/hc/en-au/articles/61769208923673-What-do-the-tracking-statuses-on-my-parcel-mean) – 状态文案与含义、14 个工作日申诉期
@@ -133,7 +133,7 @@ CouriersPlease 不使用自提柜，而是使用超过 3,000 个 HUBBED 自提�
 - [CouriersPlease Help Centre: How do I get proof of delivery for my parcel?](https://support.couriersplease.com.au/hc/en-au/articles/31356692166169-How-do-I-get-proof-of-delivery-for-my-parcel) – 照片或签字、最长 1 小时显示
 - [CouriersPlease Help Centre: How do I lodge a claim for a damaged parcel?](https://support.couriersplease.com.au/hc/en-au/articles/31316595981849-How-do-I-lodge-a-claim-for-a-damaged-parcel) – 收件人联系寄件人、14 个工作日
 - [CouriersPlease: Parcel Protect domestic cover](https://www.couriersplease.com.au/parcel-protect-domestic-cover) – 1,000 澳元与 100 澳元免赔、ATL 不保
-- [CouriersPlease Help Centre: How can I contact CouriersPlease?](https://support.couriersplease.com.au/hc/en-au/articles/31862664565529-How-can-I-contact-CouriersPlease) – 客服电话 1300 36 1000
+- [CouriersPlease Help Centre: How can I contact CouriersPlease?](https://support.couriersplease.com.au/hc/en-au/articles/31862664565529-How-can-I-contact-CouriersPlease) – 通过虚拟助手咨询包裹
 - [CouriersPlease Help Centre: How can I access an interpreting service?](https://support.couriersplease.com.au/hc/en-au/articles/31617439158937-How-can-I-access-an-interpreting-service) – TIS National 131 450
 - [CouriersPlease: Phishing Scam Information](https://www.couriersplease.com.au/scam-protection) – 官方邮件和短信发送方、银行信息提示
 - [CouriersPlease: Our Story](https://www.couriersplease.com.au/our-story) – FMH Group、加盟商合作伙伴

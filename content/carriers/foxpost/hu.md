@@ -3,7 +3,7 @@ title: Foxpost csomagkövetés: státuszok, nyitókód, átvétel
 description: Így követheted a Foxpost-csomagot CLFOX vagy 66639 kezdetű számmal: mit jelentenek a státuszok, meddig vár a csomag az automatában, hogyan fizetsz utánvétet.
 slug: foxpost-csomagkovetes
 published: 2026-10-25
-updated: 2026-10-27
+updated: 2026-12-24
 ---
 
 A Foxpost magyar csomagküldő cég: országszerte csomagautomatákba (A-BOX és Z-BOX), Z-Pont átvevőhelyekre és házhoz szállít. 2026. január 1-jén a Packeta Hungary beolvadt a FoxPost Kft.-be, ezért a hálózat ma „FOXPOST – Packeta Group” néven fut. A csomagodat a foxpost.hu [Csomagkövetés](https://foxpost.hu/csomagkovetes/) oldalán követheted, vagy beírhatod a számot a fenti mezőbe.
@@ -85,7 +85,7 @@ A Csomagkövetés minden lépésnél egy rövid címet (például „Automatába
 Az elérhetőségek a foxpost.hu oldalon:
 
 - **Telefon:** 06-1-999-0-369, hétfőn, kedden, szerdán és pénteken 8 és 18 óra között, csütörtökön 8 és 20 óra között, belföldi normál díjjal. A packeta.hu ugyanezt a számot adja meg.
-- **Személyesen:** 1097 Budapest, Könyves Kálmán krt. 12-14., zöld lépcsőház, 2. emelet, kizárólag csütörtökön 8 és 20 óra között.
+- **Személyesen:** 1097 Budapest, Könyves Kálmán krt. 12-14., zöld lépcsőház, 2. emelet, kizárólag csütörtökön 7 és 19 óra között.
 - **Írásban:** a [kapcsolatfelvételi űrlapokon](https://foxpost.hu/kapcsolatfelveteli-urlapok?pageType=c2c) (köztük a „Csomag utáni érdeklődés”) és a [kárigény-bejelentő űrlapon](https://foxpost.hu/reklamacio?pageType=c2c). Packeta-csomaggal a [Packeta ügyfélszolgálatához](https://www.packeta.hu/ugyfelszolgalat) fordulj.
 
 > A Foxpost csak a foxpost.hu oldalon és @foxpost.hu végű e-mail-címekről kommunikál. Banki belépési adatokat soha nem kér, és nem telefonál azért, hogy „erősítsd meg a szállítást”: az ilyen hívást szakítsd meg. Ha kár ért, azonnal fordulj a bankodhoz és a rendőrséghez.

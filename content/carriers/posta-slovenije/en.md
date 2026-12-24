@@ -3,7 +3,7 @@ title: Pošta Slovenije tracking: statuses, pickup and contacts
 description: Track a Pošta Slovenije (Post of Slovenia) parcel on MojaPošta: 13-character SI and foreign barcodes, English statuses, PS Paketomat (60h) and 080 14 00.
 slug: posta-slovenije-tracking
 published: 2026-10-13
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Track a Pošta Slovenije (Post of Slovenia) parcel or registered item on [moja.posta.si/tracking](https://moja.posta.si/tracking) (English switch available), in the MojaPošta app or by pasting your 13-character `SI` or foreign postal acceptance number (*sprejemna številka*) in the box above. A PS Paketomat locker holds an item for 60 hours, then a post office for 5 days, and customer care answers on 080 14 00 (+386 2 449 20 00 from abroad) or info@posta.si.
@@ -61,7 +61,7 @@ After that, the parcel goes back to the sender.
 
 Pošta Slovenije delivers most domestic items the day after posting (D+1), at the latest within three days (D+3). Tracking abroad depends on the other country's post sending data. If nothing moves for days, see [tracking that isn't updating](guide:tracking-not-updating).
 
-**Customs.** Goods from outside the EU go through customs. When Pošta Slovenije asks for data, send it quickly, ideally online. Its clearance fee for items up to 150 EUR is 6.50 EUR paid online or 9.00 EUR on delivery; the Financial Administration (FURS) adds a temporary 3 EUR duty per type of item plus VAT. See [parcels held at customs](guide:customs).
+**Customs.** Goods from outside the EU go through customs. When Pošta Slovenije asks for data, send it quickly, ideally online. Its clearance fee for items up to 150 EUR is 6.50 EUR paid online or 9.00 EUR on delivery; the Financial Administration (FURS) adds a temporary 3 EUR duty per type of item, [a 2 EUR EU handling fee per type of item](https://www.gov.si/novice/2026-10-15-za-spletne-posiljke-iz-drzav-zunaj-evropske-unije-dodatna-pristojbina-dveh-evrov/) since 1 November 2026, and VAT. See [parcels held at customs](guide:customs).
 
 **Complaints.** Check the status again, then file online after logging in to posta.si, or at a post office (form P-105 domestic, CN-08 international): within 3 months of posting (6 for international items). Report damage or missing contents at once, or within 30 days of delivery, with the packaging. The recipient may claim instead of the sender. Pošta Slovenije answers in writing within 15 days (2 months internationally); if it doesn't, you can appeal to the regulator AKOS within the next 15 days.
 

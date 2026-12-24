@@ -3,17 +3,17 @@ title: E24 (Metro Supply Chain) Sendungsverfolgung & Kontakt
 description: Verfolge ein Paket von E24 (Metro Supply Chain) in Kanada: Sendungsreferenzen, Lieferdienste, Peek-Status, Paket-Hilfe und Hauptsitz Montreal.
 slug: e24metro-ca-sendungsverfolgung
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-24
 ---
 
-**E24** (*Metro E24*, *Metro E24 Solutions*) ist ein kanadischer Zustelldienst. Peek führt ihn auch unter dem Namen **Metro Supply Chain**, einem in Montreal ansässigen Kontraktlogistik-Unternehmen (3PL), dessen eigene Website den Namen E24 nicht verwendet ([metroscg.com](https://www.metroscg.com/)). Metro Supply Chain betreibt 190 Standorte von 6 Ländern aus mit 22,5 Millionen Quadratfuß Lagerfläche und führt jährlich 7 Millionen Zustellungen auf der letzten Meile in Nordamerika durch; zum Angebot gehören E-Commerce- und Direct-to-Consumer-Fulfillment, *White Glove Delivery*, *Last-Mile Delivery*, *Time Critical Logistics* und *Reverse Logistics*. Du kannst die Sendungsreferenz deines Händlers oben einfügen und **E24** auswählen.
+**E24** (*Metro E24*, *Metro E24 Solutions*) ist ein kanadischer Zustelldienst. Peek führt ihn auch unter dem Namen **Metro Supply Chain**, einem in Montreal ansässigen Kontraktlogistik-Unternehmen (3PL), dessen eigene Website den Namen E24 nicht verwendet ([metroscg.com](https://www.metroscg.com/)). Metro Supply Chain betreibt 190 Standorte von 6 Ländern aus mit 22,5 Millionen Quadratfuß Lagerfläche und führt jährlich 7 Millionen Zustellungen auf der letzten Meile in Nordamerika durch; zum Angebot gehören E-Commerce- und Direct-to-Consumer-Fulfillment, *White Glove Delivery*, *Last-Mile Delivery*, *Time Critical Logistics* und *Reverse Logistics*. Füge deine 14-stellige E24-Nummer oben ein, mit oder ohne Bindestrich; schlägt Peek E24 nicht vor, wähle **E24** selbst.
 
 ## Sendungsnummern von E24 (Metro Supply Chain)
 
-Peek kennt kein festes Nummernformat und keine Link-Regel für E24:
+Der Tracker von E24 nimmt 14 Zeichen aus `0`–`9` und `A`–`F` an, geschrieben als sechs und acht Zeichen mit einem Bindestrich nach dem sechsten, zum Beispiel `5D20E7-94B3A61C` (erfunden). Groß- und Kleinschreibung, Leerzeichen und Bindestrich spielen in Peek keine Rolle.
 
 - **Wo du deine Nummer findest:** Nutze die Sendungsreferenz aus der Versandbestätigung oder der Bestellseite deines Händlers.
-- **E24 auswählen:** Peek wählt E24 nie anhand der Nummernform aus; gib daher die Referenz ein und wähle **E24** selbst. Siehe [Sendungsnummern-Formate](guide:tracking-number-formats).
+- **So erkennt Peek die Nummer:** Bei einer solchen Nummer mit mindestens zwei Buchstaben von `A` bis `F` schlägt Peek E24 nur vor. In Kanada fragt Peek zuerst den Tracker von E24, außerhalb Kanadas erst als letzte Möglichkeit. Enthält deine Nummer weniger als zwei dieser Buchstaben, wähle **E24** selbst. Siehe [Sendungsnummern-Formate](guide:tracking-number-formats).
 
 ## Leistungen von Metro Supply Chain
 
@@ -46,7 +46,7 @@ Offizielle Firmenadressen und Kontaktportal auf [Metro Supply Chain Kontakt](htt
 
 ## Ein E24-Paket mit Peek verfolgen
 
-Da Peek kein Nummernformat und keine Link-Regel für E24 hat, gib deine Referenz in [Peek](/) ein, tippe beim Hinzufügen auf „Ändern“ (oder in der Sendungsansicht auf „Paketdienst ändern“) und wähle **E24** (auch die Suche nach „Metro E24“, „Metro E24 Solutions“, „e24 Metro“ oder „Metro Supply Chain“ findet den Dienst).
+Gib deine E24-Nummer in [Peek](/) ein. Enthält sie weniger als zwei Buchstaben von `A` bis `F` oder wird sie noch nicht gefunden, tippe beim Hinzufügen auf „Ändern“ (oder in der Sendungsansicht auf „Paketdienst ändern“) und wähle **E24** (auch die Suche nach „Metro E24“, „Metro E24 Solutions“, „e24 Metro“ oder „Metro Supply Chain“ findet den Dienst).
 
 Peek fragt E24s eigenen Tracker direkt ab und, wenn dieser nicht antwortet, Tracking-Dienste; sobald Updates zu deiner Referenz vorliegen, zeigt Peek die Phase („Etikett erstellt“, „Beim Paketdienst eingegangen“, „Unterwegs“, „In Zustellung“, „Zustellversuch“, „Handlungsbedarf“, „Zurück an Absender“, „Zugestellt“) und die Scans an.
 
@@ -64,7 +64,7 @@ Peek führt E24 als kanadischen Zustelldienst, auch unter den Namen Metro E24 un
 
 ### Warum hat Peek E24 nicht automatisch an meiner Nummer erkannt?
 
-Peek kennt kein festes Nummernformat für E24; wähle **E24** daher selbst über „Ändern“ oder „Paketdienst ändern“.
+Peek schlägt E24 nur bei 14 Zeichen aus `0`–`9` und `A`–`F` mit mindestens zwei Buchstaben vor und fragt E24 außerhalb Kanadas erst als letzte Möglichkeit. In den übrigen Fällen wähle **E24** selbst über „Ändern“ oder „Paketdienst ändern“.
 
 ### Wen kontaktiere ich, um eine E24-Lieferung umzuterminieren?
 
@@ -77,5 +77,5 @@ Der kanadische Hauptsitz von Metro Supply Chain befindet sich in 1002 Sherbrooke
 :::sources
 - [Metro Supply Chain: Offizielle Website](https://www.metroscg.com/) – 3PL-Fulfillment, White-Glove- & Last-Mile-Zustellung, 22,5 Mio. sq ft Lagerfläche, 190 Standorte von 6 Ländern aus, 7 Mio. Zustellungen/Jahr in Nordamerika und „find my package“-Hilfe
 - [Metro Supply Chain: Kontakt](https://www.metroscg.com/contact-us/) – kanadischer Hauptsitz Montreal, UK-Büro und Online-Kontaktportal
-- [Universal Parcel Scraper: e24metro-ca](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/e24metro-ca) – Aliase (*Metro E24*, *Metro Supply Chain*), Region Kanada (`America/Toronto`), E24s eigener Tracker und manuelle Paketdienst-Auswahl
+- [Universal Parcel Scraper: e24metro-ca](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/e24metro-ca) – Aliase (*Metro E24*, *Metro Supply Chain*), Region Kanada (`America/Toronto`), Regel für 14-stellige Nummern und E24s eigener Tracker
 :::

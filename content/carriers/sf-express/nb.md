@@ -3,7 +3,7 @@ title: SF Express sporing: fraktbrevnumre, statuser og levering
 description: Spor en SF Express (顺丰)- eller SF International-pakke: 12-sifrede eller SF + 13-sifrede numre, hva «Accepted» betyr, leveringstider og 95338.
 slug: sf-express-sporing
 published: 2026-12-02
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 SF Express (顺丰, grunnlagt i 1993 i Shenzhen) og SF International sender pakker på tvers av Fastlands-Kina, Hongkong, Taiwan og verden over. Spor ditt 12-sifrede fraktbrev eller `SF` + 13 sifre på [sf-express.com](https://www.sf-express.com/chn/en), [hk.sf-express.com](https://hk.sf-express.com/hk/en/waybill/list), [htm.sf-express.com](https://htm.sf-express.com/tw/en/dynamic_function/waybill/) eller i feltet ovenfor; nedenfor finner du statusbetydninger (inkludert hvorfor `Accepted` betyr levert), veiledende transittider og regionale servicenumre.
@@ -87,7 +87,7 @@ Som lest 10. november 2026 oppgir SF International disse linjene med åpningstid
 - **Australia**: 1300 148 168, mandag til fredag 09.00 til 17.00.
 - **Storbritannia**: SF oppgir ingen telefonlinje; den britiske siden gir e-posten uk_csd@sf-express.com. Det finnes heller ingen irsk linje.
 - **Europa**: SF Internationals Europa-side oppgir, som lest 10. november 2026, en WhatsApp-linje, +31 6 43249528, mandag til fredag 9.00 til 17.00 (ingen tidssone er oppgitt), stengt i helger og på helligdager.
-- **Fastlands-Kina**: 95338, eller +86 755 95338 fra utlandet, hver dag 08.00 til 21.00.
+- **Fastlands-Kina**: 95338, eller +86 755 95338 fra utlandet, hver dag 08.00 til 21.00 (09.00 til 20.00 for E-Parcel og E-Commerce Express).
 - **Hongkong**: 273 00 273, eller +852 2730 0273, mandag til fredag 08.00 til 20.30, helger og helligdager 08.00 til 20.00.
 - **Taiwan**: 412 8830 (slå 02 først fra mobil), mandag til fredag 08.00 til 20.00, lørdag 08.00 til 17.30.
 

@@ -3,10 +3,10 @@ title: TIPSA rastreio: número, estados, agências e contactos
 description: Rastreio TIPSA em Portugal: o número de 22 algarismos, os estados em espanhol explicados, entregas falhadas, levantamento na agência e contactos.
 slug: tipsa-rastreio
 published: 2026-10-26
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
-A TIPSA (Transporte Integral de Paquetería) é uma transportadora espanhola de encomendas urgentes, da rede Geopost, com agências em Espanha, Portugal e Andorra. Para seguir a encomenda, escreve o número de 22 algarismos no [localizador de envios](https://www.tip-sa.com/pt/localizador-envios) do site português da TIPSA ou cola-o na caixa acima. Quem te dá o número é o remetente, por exemplo, a loja onde compraste. Se não o tens, pede-o à loja ou à delegação da TIPSA que entrega na tua zona, que encontras escrevendo a tua morada no [localizador de agências](https://www.tip-sa.com/pt/agencias-de-transporte). É também com essa delegação que combinas a entrega se o seguimento disser `Ausente`, ou o levantamento se preferires ir lá buscá-la; se a encomenda se perder ou chegar danificada, avisa a loja.
+A TIPSA (Transporte Integral de Paquetería) é uma transportadora espanhola de encomendas urgentes, da rede Geopost, com agências em Espanha, Portugal e Andorra. Para seguir a encomenda, escreve o número de 22 algarismos e o código postal de destino no [localizador de envios](https://www.tip-sa.com/pt/localizador-envios) do site português da TIPSA ou cola-o na caixa acima. Quem te dá o número é o remetente, por exemplo, a loja onde compraste. Se não o tens, pede-o à loja ou à delegação da TIPSA que entrega na tua zona, que encontras escrevendo a tua morada no [localizador de agências](https://www.tip-sa.com/pt/agencias-de-transporte). É também com essa delegação que combinas a entrega se o seguimento disser `Ausente`, ou o levantamento se preferires ir lá buscá-la; se a encomenda se perder ou chegar danificada, avisa a loja.
 
 ## Número de rastreio TIPSA: 22 algarismos
 
@@ -59,7 +59,7 @@ A TIPSA diz ter estrutura própria de distribuição em toda a Península Ibéri
 
 **Levantar na delegação.** Se não fores estar em casa no dia previsto ou preferires ir buscá-la, a FAQ da TIPSA diz que a encomenda fica 15 dias na delegação mais próxima do teu código postal, a contar da saída do envio e não da chegada; depois, volta ao remetente. Leva o teu documento de identificação ou o passaporte; quem for por ti leva uma fotocópia do teu. Com o serviço RECOLHA NA AGÊNCIA, a loja manda a encomenda diretamente para uma delegação, onde a levanta quem ela autorizar.
 
-**Pontos de recolha e cacifos.** A TIPSA diz que completa a entrega em casa com pontos de recolha e cacifos em Espanha, Portugal e no resto da Europa, com cacifos abertos 24 horas por dia, 7 dias por semana. Mas as páginas portuguesas não explicam como funcionam em Portugal: a página dos pontos de recolha descreve a rede espanhola, a do serviço PORTUGAL não os lista e o [localizador de pontos](https://aplicaciones.tip-sa.com/puntospickup/) está só em espanhol.
+**Pontos de recolha e cacifos.** A TIPSA diz que completa a entrega em casa com pontos de recolha e cacifos em Espanha, Portugal e no resto da Europa, com cacifos abertos 24 horas por dia, 7 dias por semana. Mas as páginas portuguesas não explicam como funcionam em Portugal: a página dos pontos de recolha descreve a rede espanhola, partilhada com a [SEUR](carrier:seur), onde a encomenda espera 7 dias, a do serviço PORTUGAL não os lista e o [localizador de pontos](https://aplicaciones.tip-sa.com/puntospickup/) está só em espanhol.
 
 **Mudar a entrega.** Só o remetente pode autorizar uma mudança de morada ou dos dados do envio; se és o destinatário, pede-a à loja. Mais em [mudar a morada de entrega](guide:change-delivery-address).
 
@@ -132,7 +132,7 @@ Não. O localizador da TIPSA pede o número de 22 algarismos, e os 10 do fim sã
 
 ### A TIPSA tem pontos de recolha em Portugal?
 
-Diz que sim, com pontos e cacifos, mas não diz onde ficam nem quanto tempo lá espera a encomenda. Na delegação mais próxima do teu código postal, a encomenda fica 15 dias a contar da saída do envio.
+Diz que sim, com pontos e cacifos, mas não diz onde ficam em Portugal nem quanto tempo lá espera a encomenda; na rede espanhola são 7 dias. Na delegação mais próxima do teu código postal, a encomenda fica 15 dias a contar da saída do envio.
 
 :::sources
 - [TIPSA: Rastrear o meu envio](https://www.tip-sa.com/pt/localizador-envios) – 22 algarismos, campo de 22 carateres, pesquisa pela referência com identificador (agência + cliente)

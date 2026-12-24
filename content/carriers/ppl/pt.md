@@ -3,7 +3,7 @@ title: Seguimento PPL: código de 11 dígitos, estados e boxes
 description: Segue uma encomenda PPL na Chéquia com o número de 11 dígitos: estados em inglês, PPL shops, PPL boxes, AlzaBox, reclamações e contacto.
 slug: seguimento-ppl
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A PPL (PPL CZ) é uma transportadora checa de encomendas, integrada no grupo DHL desde 2006, que entrega ao domicílio, em PPL shops (Parcelshops) e em cacifos PPL box (Parcelboxes) por toda a Chéquia. Segues uma encomenda com o número de envio de 11 dígitos na [página de seguimento da PPL](https://www.ppl.cz/en), na app mojePPL ou na caixa acima, selecionando PPL. O número chega no e-mail de envio da loja ou nos e-mails e SMS da PPL.
@@ -48,15 +48,15 @@ Na loja escolhes entrega ao domicílio ou ponto de recolha: PPL shop, PPL box ou
 
 **Alterar a entrega.** Na mojePPL, ou na [página de alteração de entrega](https://www.ppl.cz/en?form=change-delivery) com o número de envio e o PIN, podes reencaminhar a encomenda para um ponto de levantamento PPL.
 
-**Ausência.** Se o motorista não te encontrar na primeira tentativa, a encomenda pode ser depositada automaticamente no ponto de levantamento mais próximo (ou no ponto favorito definido na mojePPL).
+**Ausência.** Segundo os termos da PPL, um familiar adulto ou outra pessoa na morada pode receber a encomenda por ti. A particulares, a PPL faz uma única tentativa de entrega: se o motorista não te encontrar, a encomenda pode ser depositada automaticamente no ponto de levantamento mais próximo (ou no ponto favorito definido na mojePPL).
 
-**Levantamento.** Precisas sempre do PIN recebido por SMS, e-mail ou mojePPL; o PIN é transmissível, pelo que outra pessoa pode levantar por ti. Os prazos habituais indicados pela PPL são 7 dias de calendário num PPL shop (sem prolongamento), máximo de 72 horas numa PPL box (prolongável na mojePPL) e máximo de 48 horas num cacifo parceiro como AlzaBox (sem prolongamento). Entre 1 de outubro e 31 de janeiro, os termos permitem à PPL encurtar a guarda (na época de Natal a PPL refere, por exemplo, 4 dias nos PPL shops): segue sempre a data limite do SMS ou e-mail. Findo o prazo, a encomenda regressa ao remetente sem nova tentativa.
+**Levantamento.** Precisas sempre do PIN recebido por SMS, e-mail ou mojePPL; o PIN é transmissível, pelo que outra pessoa pode levantar por ti. Os prazos habituais indicados pela PPL são [7 dias de abertura](https://www.ppl.cz/en/storage-period-at-ppl-shops-returning-to-7-opening-days) num PPL shop (os dias em que fecha não contam; sem prolongamento), máximo de 72 horas numa PPL box (prolongável na mojePPL, com pontos PPL ou cartão, 2, 4 ou 6 dias de cada vez e até 30 dias de calendário no total) e máximo de 48 horas num cacifo parceiro como AlzaBox (sem prolongamento). Entre 1 de outubro e 31 de janeiro, os termos permitem à PPL encurtar a guarda sem prolongamento: segue sempre a data limite do SMS ou e-mail. Findo o prazo, a encomenda regressa ao remetente sem nova tentativa.
 
 **Envio à cobrança.** Ao motorista pagas em dinheiro (de preferência quantia exata) ou com cartão emitido na Chéquia, ou antecipadamente na mojePPL. Nem todos os PPL shops têm terminal multibanco; as PPL boxes aceitam só cartão; nos cacifos parceiros como AlzaBox é obrigatório pagar online antes através da mojePPL ou da ligação no SMS e e-mail.
 
 ## Encomenda PPL atrasada, danificada ou não entregue
 
-A PPL trata as reclamações sobretudo com o remetente que contratou o envio, pelo que deves começar pela loja em caso de atraso ou perda. Vê [porque o seguimento não atualiza](guide:tracking-not-updating).
+A PPL trata as reclamações sobretudo com o remetente que contratou o envio, pelo que deves começar pela loja em caso de atraso ou perda. Uma perda tem de ser comunicada nos 30 dias seguintes ao dia em que o remetente entregou a encomenda à PPL, na [página de reclamações da PPL](https://www.ppl.cz/en?form=claim). Vê [porque o seguimento não atualiza](guide:tracking-not-updating).
 
 **Caixa danificada:** podes aceitá-la, mas pede ao motorista que registe o dano no leitor (aceitação com reserva). **Conteúdo danificado com caixa intacta:** reporta no [formulário de reclamações](https://www.ppl.cz/en?form=claim) nos 7 dias de calendário após a entrega, anexando fotos da encomenda, do conteúdo, do enchimento, da embalagem com todas as etiquetas e da fatura. A PPL resolve reclamações completas e documentadas em 30 dias.
 
@@ -94,7 +94,7 @@ Sim, a mojePPL para Android e iOS. Permite seguir encomendas, definir ponto favo
 
 ### Qual é a diferença entre PPL shop e PPL box?
 
-Um PPL shop é uma loja parceira que entrega encomendas durante o horário de funcionamento (7 dias de calendário). Uma PPL box é um cacifo automático aberto 24/7 que só aceita cartão (72 horas, prolongável na mojePPL).
+Um PPL shop é uma loja parceira que entrega encomendas durante o horário de funcionamento (7 dias de abertura). Uma PPL box é um cacifo automático aberto 24/7 que só aceita cartão (72 horas, prolongável na mojePPL).
 
 ### A PPL é o mesmo que a DHL?
 

@@ -3,7 +3,7 @@ title: Śledzenie Australia Post: numery, statusy i automaty
 description: Śledź paczkę Australia Post: gdzie znaleźć article ID, co oznaczają angielskie statusy, odbiór na poczcie lub w Parcel Locker, odprawa celna i kontakt.
 slug: sledzenie-australia-post
 published: 2026-11-21
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Australia Post to narodowy operator pocztowy **Australii**. Przesyłkę sprawdzisz bez logowania na stronie [auspost.com.au/mypost/track](https://auspost.com.au/mypost/track), w aplikacji AusPost albo wklejając numer w pole powyżej. Kod pochodzi od nadawcy: z potwierdzenia zamówienia w sklepie internetowym, z wiadomości e-mail od Australia Post lub z paragonu nadania w australijskiej placówce pocztowej.
@@ -89,7 +89,7 @@ Kanały kontaktu podawane przez Australia Post:
 
 StarTrack, oddział kurierski i frachtowy Australia Post, ma własną infolinię (`13 23 45`) i formularze, lecz jego przesyłki śledzi się w tej samej sieci oraz w aplikacji AusPost.
 
-> Australia Post zastrzega, że nigdy nie dzwoni, nie wysyła SMS-ów ani e-maili z prośbą o nieautoryzowane dane osobowe bądź finansowe ani o niespodziewaną dopłatę (np. za ponowne doręczenie czy weryfikację kodu pocztowego), nawet gdy nadawcą wiadomości wydaje się *AusPost*. Podejrzane wiadomości przekaż na adres `scams@auspost.com.au` i przeczytaj [fałszywe SMS-y o paczce](guide:delivery-scam-texts).
+> Australia Post zastrzega, że nigdy nie dzwoni, nie wysyła SMS-ów ani e-maili z prośbą o nieautoryzowane dane osobowe bądź finansowe ani o niespodziewaną dopłatę (np. za ponowne doręczenie czy weryfikację kodu pocztowego), nawet gdy nadawcą wiadomości wydaje się *AusPost*. Podejrzane wiadomości przekaż na adres `scams@auspost.com.au` i przeczytaj [fałszywe SMS-y o paczce](guide:delivery-scam-texts). 4 grudnia 2026 r. Australia Post wykryła nieuprawniony dostęp do imion i nazwisk, adresów i adresów e-mail części klientów; nie dotyczy to danych bankowych ani danych kart ([komunikat, po angielsku](https://auspost.com.au/disruptions-and-updates/domestic-service-updates/cyber-security-incident)). Fałszywa wiadomość z prośbą o pieniądze lub dane może więc wyglądać bardziej wiarygodnie niż zwykle.
 
 ## Śledzenie przesyłek Australia Post w Peek
 

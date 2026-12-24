@@ -3,7 +3,7 @@ title: Tracciamento Austrian Post: numeri, stati e ritiro
 description: Traccia un pacco Austrian Post (Poste austriache): formati del numero, stati in inglese e tedesco, avvisi gialli, locker Poststation e contatti.
 slug: tracciamento-austrian-post
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Austrian Post (Österreichische Post AG, con sede a Vienna) è l'azienda postale austriaca. Traccia un pacco su post.at, che ha una versione in inglese, nella Post App, oppure incolla il numero nel riquadro qui sopra. Il numero arriva dal negozio che ha spedito il pacco, dalla notifica elettronica di Austrian Post oppure dall'avviso giallo lasciato dopo una consegna mancata.
@@ -61,7 +61,7 @@ Le pagine di aiuto usano stati sintetici come `Item in distribution`, mentre le 
 
 **Post Empfangsbox.** Il corriere lascia un avviso il cui codice a barre apre una sola volta il box pacchi del tuo edificio: estrai quindi subito il pacco.
 
-**Dogana.** Austrian Post dichiara i pacchi provenienti da fuori UE e riscuote IVA all'importazione, dazi e la propria tariffa di importazione alla consegna o in filiale. Dal 1° luglio 2026 i pacchi fino a 150 € pagano un dazio forfettario di 3 € per tipo di prodotto, e dal 1° novembre 2026 è dovuta anche, per gli acquisti online, una tassa UE di gestione di 2 € per tipo di prodotto, a prescindere dal valore. Approfondisci in [pacchi fermi in dogana](guide:customs).
+**Dogana.** Austrian Post dichiara i pacchi provenienti da fuori UE e riscuote IVA all'importazione, dazi e la propria tariffa di importazione alla consegna o in filiale. [Questa tariffa](https://www.post.at/en/p/c/import) è di 6 € per merce fino a 150 € (nulla se il negozio usa l'IOSS), 12 € fino a 1.000 € e 36 € oltre; se Austrian Post deve contattarti per dati mancanti, si aggiungono 28,80 € di gestione e deposito. Per i pacchi oltre 10 kg e gli invii EMS si aggiunge l'IVA. Dal 1° luglio 2026 i pacchi fino a 150 € pagano un dazio forfettario di 3 € per tipo di prodotto, e dal 1° novembre 2026 è dovuta anche, per gli acquisti online, una tassa UE di gestione di 2 € per tipo di prodotto, a prescindere dal valore. Approfondisci in [pacchi fermi in dogana](guide:customs).
 
 ## Pacco Austrian Post in ritardo, smarrito o danneggiato
 
@@ -79,7 +79,7 @@ Il cliente di Austrian Post è il mittente, quindi in caso di problemi è il tuo
 
 Canali indicati sulle pagine di Austrian Post:
 
-- **Hotline privati:** +43 800 010 100, dal lunedì al venerdì 7:00–19:00, sabato 8:00–13:00.
+- **Hotline privati:** +43 800 010 100, dal lunedì al venerdì 7:00–19:00, sabato 8:00–13:00. Per le Poststation e gli altri sportelli automatici: +43 800 01 01 01, dal lunedì al venerdì 7:00–20:00, sabato 8:00–20:00.
 - **Modulo di contatto:** sul [modulo di post.at](https://www.post.at/k/f/kontaktformular), attivo 24 ore su 24.
 - **E-mail:** nessuna per i destinatari.
 
@@ -91,7 +91,7 @@ Canali indicati sulle pagine di Austrian Post:
 
 Peek mostra stato, cronologia con ogni impianto sulla mappa, peso, dimensioni, orario di consegna e una consegna prevista (giorno, intervallo di giorni o fascia oraria) finché il pacco è preso in carico o in distribuzione; una volta in consegna, solo la fascia oraria di quel giorno. Gli orari appaiono nel fuso del tuo dispositivo; su peektracker.com e nelle app per iPhone e Android la cronologia termina con «Orari nel tuo fuso orario:» e il suo nome. Segnala quando è pronto per il ritiro ma non dove, e non mostra il mittente.
 
-Finché tieni il pacco aperto sullo schermo, o nel giorno di consegna con le notifiche attive, Peek controlla fino a ogni 10 minuti, e ogni 2 minuti nel giorno in cui Austrian Post scansiona il pacco in consegna, dalle 6:00 ora locale (o da mezz'ora prima della fascia oraria quando ne indica una), finché il tracking di Austrian Post risponde (tramite i soli servizi di tracciamento, ogni ora, ogni 3 ore dopo un giorno senza novità e fino a ogni 15 minuti quel giorno). Altrimenti, e dopo due giorni senza novità (12 ore finché mostra ancora «Etichetta creata» o «Preso in carico»), controlla ogni ora, e ogni 6 ore dopo sette giorni senza novità su «Etichetta creata». Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Puoi impostare le notifiche per «Ogni scansione», «Passaggi importanti» (inclusi gli eventi doganali) o «Solo la consegna». Dopo `Übergabe an Zustellpartner` su un numero a 22 cifre, Peek non segue il partner. Un numero postale internazionale che termina in AT e che segui dall'Italia passa a [Poste Italiane](carrier:poste-italiane) appena questa mostra una scansione recente almeno quanto l'ultima di Austrian Post; il numero postale di un'altra posta passa allo stesso modo ad Austrian Post quando la posta d'origine indica l'Austria come destinazione o, senza destinazione, quando lo segui dall'Austria. Peek segue allora il ritmo del corriere che consegna.
+Peek controlla un pacco Austrian Post al massimo una volta all'ora, anche se lo tieni aperto sullo schermo. Solo nel giorno in cui è in consegna controlla fino a ogni 20 minuti, finché lo tieni aperto o hai le notifiche attive. Se i dati arrivano solo da servizi di tracciamento, passa a ogni 3 ore dopo un giorno senza novità, e dopo sette giorni senza novità su «Etichetta creata» a ogni 6 ore. Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Puoi impostare le notifiche per «Ogni scansione», «Passaggi importanti» (inclusi gli eventi doganali) o «Solo la consegna». Dopo `Übergabe an Zustellpartner` su un numero a 22 cifre, Peek non segue il partner. Un numero postale internazionale che termina in AT e che segui dall'Italia passa a [Poste Italiane](carrier:poste-italiane) appena questa mostra una scansione recente almeno quanto l'ultima di Austrian Post; il numero postale di un'altra posta passa allo stesso modo ad Austrian Post quando la posta d'origine indica l'Austria come destinazione o, senza destinazione, quando lo segui dall'Austria. Peek segue allora il ritmo del corriere che consegna.
 
 ## Domande sul tracciamento Austrian Post
 

@@ -3,10 +3,10 @@ title: Śledzenie J&T Express UK: numery JTUK i statusy
 description: Śledź paczkę J&T Express UK: jak wygląda numer JTUK, co oznaczają kolejne statusy, cło w Wielkiej Brytanii i co zrobić w razie opóźnienia lub zaginięcia.
 slug: sledzenie-jt-express-uk
 published: 2026-11-21
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
-J&T Express UK doręcza przesyłki w Wielkiej Brytanii. Jeśli sklep wysłał zamówienie przez J&T, numer śledzenia zaczyna się od `JTUK`: wklej go w pole powyżej albo sprawdź w śledzeniu J&T na www.jtexpress.uk/tracking. Numer podaje sklep w e-mailu o wysyłce lub na stronie zamówienia. Ponieważ Peek nie mógł odczytać strony internetowej J&T Express UK, ten poradnik opiera się na tym, co kod Peek wie o śledzeniu J&T, oraz na oficjalnych źródłach brytyjskich.
+J&T Express UK doręcza przesyłki w Wielkiej Brytanii. Jeśli sklep wysłał zamówienie przez J&T, numer śledzenia zaczyna się od `JTUK`: wklej go w pole powyżej albo sprawdź w śledzeniu J&T na www.jtexpress.uk/tracking. Numer podaje sklep w e-mailu o wysyłce lub na stronie zamówienia. Z problemem z zamówieniem zacznij od sklepu; obsługa klienta J&T Express UK odpowiada pod numerem +44 (0)333 888 0016 i adresem support@jtexpress.uk.
 
 ## Numer śledzenia J&T Express UK: jak wygląda
 
@@ -51,9 +51,9 @@ W historiach w kodzie Peek kurier J&T wyjeżdża z paczką i ją doręcza, zgła
 
 **Problem z adresem.** Po wpisie `The delivery address is incomplete or incorrect.` sprawdź adres w zamówieniu. Jeśli czegoś brakuje (np. numeru mieszkania lub kodu pocztowego), natychmiast napisz do sklepu, który wykupił dostawę. Zobacz [jak zmienić adres dostawy](guide:change-delivery-address) i [nieudane doręczenie](guide:missed-delivery).
 
-**Próby, bezpieczne miejsca i punkty odbioru.** Ponieważ Peek nie mógł odczytać strony J&T Express UK, nie podaje tutaj liczby prób doręczenia, zasad zostawiania paczek u sąsiadów ani czasu przechowywania nieodebranej przesyłki. Zapytaj sklep albo sprawdź otrzymane wiadomości o dostawie.
+**Próby, bezpieczne miejsca i punkty odbioru.** Przy paczce oznaczonej jako dostarczona [FAQ J&T Express UK](https://www.jtexpress.uk/faq) wskazuje bezpieczne miejsca (przy drzwiach, w skrzynce na listy, garażu, ogrodzie lub recepcji) oraz domownika, sąsiada albo pracownika budynku, więc J&T może zostawić ją właśnie tam. Nie podaje, ile razy J&T próbuje doręczyć paczkę ani jak długo czeka ona w punkcie odbioru. Zapytaj sklep albo sprawdź otrzymane wiadomości o dostawie.
 
-**Zamówienia spoza Wielkiej Brytanii.** Według GOV.UK przy przesyłkach z zagranicy firma doręczająca kontaktuje się z odbiorcą, jeśli należny jest podatek VAT, cło lub opłata za doręczenie, wysyłając rachunek z dokładną kwotą. Zwykle przechowuje paczkę przez około 3 tygodnie, a potem odsyła ją nadawcy, jeśli rachunek nie zostanie opłacony. Przy samodzielnych zakupach o wartości do 135 £ (z wyjątkiem towarów akcyzowych, takich jak alkohol, tytoń czy e-papierosy) sprzedawca wliczył już VAT w cenę. Powyżej 135 £ płacisz VAT przewoźnikowi przed doręczeniem lub przy odbiorze oraz ewentualne cło zależne od towaru i kraju pochodzenia. Irlandia Północna ma odrębne zasady. Peek nie mógł sprawdzić, jak J&T nalicza opłaty importowe. Więcej w [przesyłki zatrzymane na cle](guide:customs).
+**Zamówienia spoza Wielkiej Brytanii.** Według GOV.UK przy przesyłkach z zagranicy firma doręczająca kontaktuje się z odbiorcą, jeśli należny jest podatek VAT, cło lub opłata za doręczenie, wysyłając rachunek z dokładną kwotą. Zwykle przechowuje paczkę przez około 3 tygodnie, a potem odsyła ją nadawcy, jeśli rachunek nie zostanie opłacony. Przy samodzielnych zakupach o wartości do 135 £ (z wyjątkiem towarów akcyzowych, takich jak alkohol, tytoń czy e-papierosy) sprzedawca wliczył już VAT w cenę. Powyżej 135 £ płacisz VAT przewoźnikowi przed doręczeniem lub przy odbiorze oraz ewentualne cło zależne od towaru i kraju pochodzenia. Irlandia Północna ma odrębne zasady. FAQ J&T Express UK nie podaje, jak J&T nalicza opłaty importowe. Więcej w [przesyłki zatrzymane na cle](guide:customs).
 
 ## Paczka J&T Express UK opóźniona, zaginiona lub zwrócona
 
@@ -63,15 +63,15 @@ To sklep wybrał J&T, więc w zakupach online sklep jest pierwszym kontaktem. Zg
 
 **Brak śledzenia.** Numer nieznany jeszcze systemowi J&T wyświetla się jako „Oczekiwanie na przewoźnika J&T Express UK”. Sklep może wygenerować numer przed przekazaniem paczki. Jeśli dwa dni później J&T wciąż go nie zna, a żadne inne źródło nie odpowiedziało, Peek o tym informuje i dodaje, że przesyłka z zagranicy może pojawić się dopiero po kilku dniach. Na koncie Peek numer jest potem sprawdzany ponownie tylko 3 i 7 dni po dodaniu, a po 14 dniach już nie, chyba że przesyłka zostanie odświeżona lub ktoś otworzy jej link. Sprawdź numer w sklepie i zapytaj, czy paczka naprawdę została nadana.
 
-**Dostarczona, ale nic nie przyszło.** Sprawdź okolice drzwi, zapytaj domowników i sąsiadów, a potem zgłoś sprawę sklepowi: zgodnie z tą ustawą ryzyko spoczywa na nim do faktycznego odbioru, więc poproś o zwrot pieniędzy lub ponowną wysyłkę. Zobacz [dostarczona, ale nieotrzymana](guide:delivered-not-received).
+**Dostarczona, ale nic nie przyszło.** Sprawdź okolice drzwi, skrzynkę na listy, garaż i ogród, zapytaj domowników, sąsiadów i recepcję. Jeśli paczki nie ma, zgłoś to na infolinię J&T (+44 (0)333 888 0016) i sklepowi: zgodnie z tą ustawą ryzyko spoczywa na nim do faktycznego odbioru, więc poproś o zwrot pieniędzy lub ponowną wysyłkę. Zobacz [dostarczona, ale nieotrzymana](guide:delivered-not-received).
 
-**Zaginiona lub uszkodzona.** Poproś sklep o zwrot pieniędzy lub wymianę, podając numer śledzenia. Peek nie mógł odczytać zasad reklamacji J&T; zobacz [zaginiona przesyłka](guide:lost-parcel) i [uszkodzona przesyłka](guide:damaged-parcel).
+**Zaginiona lub uszkodzona.** Poproś sklep o zwrot pieniędzy lub wymianę, podając numer śledzenia. Według FAQ niektóre rzeczy J&T przewozi, ale nie płaci odszkodowania za ich utratę, uszkodzenie ani opóźnienie, np. szkło, ceramikę, obrazy czy wewnętrzne uszkodzenia elektroniki. Zobacz [zaginiona przesyłka](guide:lost-parcel) i [uszkodzona przesyłka](guide:damaged-parcel).
 
 **Zwrócona.** Jeśli paczka wraca do sklepu po nieudanym doręczeniu, sklep decyduje o zwrocie pieniędzy lub ponownej wysyłce. Zobacz [zwrot do nadawcy](guide:returned-to-sender).
 
 ## Obsługa klienta i kontakt z J&T Express UK
 
-Ponieważ Peek nie mógł odczytać strony internetowej J&T Express UK, nie podaje tutaj numeru telefonu, e-maila ani czatu: Peek zamieszcza wyłącznie kontakty zweryfikowane na stronach samego przewoźnika. Rejestr Companies House podaje adres siedziby `C/O Tmf Group 13th Floor, One Angel Court, London, United Kingdom, EC2R 7HJ`: to adres rejestrowy u zewnętrznego podmiotu, a nie punkt obsługi przesyłek.
+Według [strony kontaktowej J&T Express UK](https://www.jtexpress.uk/contact) obsługa klienta odpowiada pod numerem +44 (0)333 888 0016 (od poniedziałku do piątku 8:00–20:00 czasu brytyjskiego, oprócz świąt), pod adresem support@jtexpress.uk i przez przycisk „Live Chat” na stronie. J&T Express uprzedza, że nigdy nie prosi e-mailem, SMS-em ani przez telefon o dane karty, dane logowania do banku, kody jednorazowe czy hasła. Rejestr Companies House podaje adres siedziby `C/O Tmf Group 13th Floor, One Angel Court, London, United Kingdom, EC2R 7HJ`: to adres rejestrowy u zewnętrznego podmiotu, a nie punkt obsługi przesyłek.
 
 Zacznij od sklepu, który zamówił dostawę, albo skorzystaj z pomocy na stronie zamówienia na platformie sprzedażowej. Własne śledzenie J&T działa na www.jtexpress.uk/tracking.
 
@@ -105,7 +105,7 @@ Sprawdź, czy zaczyna się od `JTUK` i ma potem 12 cyfr: numery innych sieci J&T
 
 ### Jak skontaktować się z J&T Express UK?
 
-Zapytaj najpierw sklep, który zlecił dostawę. Ponieważ Peek nie mógł odczytać strony internetowej J&T Express UK, na tej stronie nie ma numeru telefonu ani adresu e-mail.
+Zapytaj najpierw sklep, który zlecił dostawę. Z J&T Express UK skontaktujesz się też pod numerem +44 (0)333 888 0016 (od poniedziałku do piątku 8:00–20:00 czasu brytyjskiego, oprócz świąt), pod adresem support@jtexpress.uk lub przez Live Chat na jtexpress.uk.
 
 :::sources
 - [Universal Parcel Scraper: J&T Express UK](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/j-and-t-uk) – nazwy, format `JTUK`, linki śledzenia, strona pomocy `jtexpress.uk/contact`, zdania statusów i etapy (w tym odwiezienie do punktu odbioru po nieobecności), dokładne godziny, brak miejsca/daty/wagi, pominięte potwierdzenie doręczenia

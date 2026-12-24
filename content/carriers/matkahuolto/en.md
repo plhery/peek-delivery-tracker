@@ -3,7 +3,7 @@ title: Matkahuolto tracking: statuses, pickup points and contact
 description: Track a Matkahuolto parcel in Finland with your shipment ID: English tracking statuses, pickup codes, 5-day pickup time, lockers and phone support.
 slug: matkahuolto-tracking
 published: 2026-10-13
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Matkahuolto is a Finnish parcel carrier with parcel points and lockers across Finland, including some K-markets and R-kiosks. Track your parcel in English on matkahuolto.fi/tracking or in the Paketit app using the shipment ID (lähetystunnus) from the shop's shipping email or Matkahuolto's SMS, or paste it in the box above. Below: what Matkahuolto's English statuses mean, how pickup codes and the 5-day storage limit work, and who to contact if tracking stops.
@@ -52,7 +52,7 @@ Matkahuolto's tracking comes in Finnish (the default), Swedish and English, each
 
 **How long it waits.** 5 days, then it goes back to the sender; 14 days when the notice comes on paper because the sender gave no phone or email. You can buy 1 to 16 more days in the app or, if registered, on the website, unless the sender has blocked it. GLS's own page gives its parcels 10 days, so go by the last pickup day in your notice.
 
-**Changing the point.** Once, free, in the app: before Matkahuolto has the parcel, says its Q&A, or when the first arrival notice comes, says its Swedish page on receiving parcels. Not while it's in transit. After the arrival notice you can buy a transfer.
+**Changing the point.** Once, free, in the app, as soon as the parcel shows there and before Matkahuolto has it. Not while it's in transit. After the arrival notice you can only buy a transfer.
 
 **Home Parcels** come on weekdays between 8:00 and 18:00 Finnish time; Business Parcels and [FedEx](carrier:fedex) parcels come on weekdays between 8:00 and 16:00 Finnish time, without notice. A notice gives the planned day, which you can move to one of the next five business days on the day the notice arrives. The parcel is left in a safe, sheltered spot by the door; if that isn't possible and you can't be reached, it goes to a nearby pickup point the next business day.
 
@@ -130,7 +130,7 @@ Usually 1 to 2 working days to lockers and parcel points, and within three days 
 - [Matkahuolto: Usein kysyttyä](https://www.matkahuolto.fi/usein-kysyttya) – helpline price, three working days, Business Parcels and FedEx 8:00 to 16:00, feedback form
 - [Matkahuolto: Seuraa pakettisi matkaa](https://www.matkahuolto.fi/asiakaspalvelu/paketit/seuraa-paketin-matkaa) – a little over a week from abroad, the senders' payment link for return costs
 - [Matkahuolto: Track the parcel](https://www.matkahuolto.fi/tracking) – tracking in English, Finnish and Swedish, status wordings
-- [Matkahuolto: Ta emot paket](https://www.matkahuolto.fi/paket/ta-emot-paket) – in Swedish: free point change at the first arrival notice
+- [Matkahuolto: Ta emot paket](https://www.matkahuolto.fi/paket/ta-emot-paket) – in Swedish: point changes in the app
 - [Matkahuolto: Spåra ditt paket](https://www.matkahuolto.fi/kundservice/paket/spara-ditt-paket) – in Swedish: all parcels within three days
 - [Matkahuolto: Åland Post blir Matkahuoltos nya transportpartner på Åland](https://www.matkahuolto.fi/news/%C3%85land%20Post%20blir%20Matkahuoltos%20nya%20transportpartner%20p%C3%A5%20%C3%85land) – in Swedish: Åland Post on Åland since 1 October 2026
 - [GLS Finland: Lähetysseuranta](https://gls-group.com/FI/fi/laehetysseuranta.html) – Matkahuolto points, Finland parcel number, 10 days

@@ -3,7 +3,7 @@ title: Rastreamento SunYou (SYPost): códigos SY, status e entrega
 description: Rastreie encomendas SunYou (SYPost) da China: formato dos códigos SY, significado dos status em inglês, qual transportadora entrega e o que fazer em atrasos.
 slug: rastreamento-sunyou
 published: 2026-11-25
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A SunYou, também chamada de SYPost, é uma empresa de logística de Shenzhen que transporta pequenas encomendas para lojas online da China e as repassa a uma transportadora local no seu país para o trecho final. Seus códigos começam com SY: consulte o seu no site de rastreamento da SunYou, [sypost.net](https://www.sypost.net), ou na caixa acima. A loja fornece o código nos detalhes de envio do pedido.
@@ -74,7 +74,7 @@ Algumas encomendas SunYou seguem como correio simples, que segundo a própria Su
 
 A SunYou lista os mesmos canais para todos os países, sem escritório local para destinatários:
 
-- **Telefone:** +86 4006075388, número chinês. Não há horários nem custos de ligação publicados.
+- **Telefone:** +86 4006075388 ou o fixo de Shenzhen +86 755 8656 5656, ambos números chineses. Não há horários nem custos de ligação publicados.
 - **E-mail:** mto@sypost.com, caixa de rastreamento.
 - **Reclamações:** tousu@sypost.com, exibido em uma página de contato em chinês.
 

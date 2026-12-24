@@ -3,7 +3,7 @@ title: Suivi Venipak : statuts, consignes et livraisons manquées
 description: Suivez un colis Venipak en Lituanie, Lettonie ou Estonie : numéro de suivi, statuts, consignes, points relais, livraison manquée et service client.
 slug: suivi-venipak
 published: 2026-11-23
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Venipak est un transporteur qui livre des colis pour des boutiques en Lituanie, en Lettonie et en Estonie, à domicile, dans l’une de ses consignes automatiques ou dans un point de retrait. Saisissez le numéro sur la page de suivi Venipak de votre pays, ou collez-le dans le champ ci-dessus. Il est fourni par la boutique ou, en Lituanie, par Venipak par SMS.
@@ -51,7 +51,7 @@ Venipak ne publie pas de liste de statuts, et aucun statut correspondant à une 
 
 **Changement d’adresse.** Possible dès le jour ouvré suivant la collecte par le chauffeur : envoyez la nouvelle adresse par e-mail au service client ou appelez-le, et le colis arrive un jour ouvré plus tard. La FAQ lituanienne autorise également un changement le jour même de la livraison, qui est alors reportée au jour ouvré suivant.
 
-**Consignes automatiques.** Un SMS est envoyé dès que le colis est placé dans le casier ; en Estonie, un SMS ou un e-mail, selon les coordonnées transmises par l’expéditeur. Retirez-le sous 3 à 5 jours calendaires (la date limite figure dans le SMS ou l’e-mail) avec le code PIN reçu par SMS ou le code QR reçu par e-mail. Si la consigne choisie est en panne ou n’a plus de casier disponible à la bonne taille, le colis est déposé dans la consigne libre la plus proche : vérifiez le message reçu.
+**Consignes automatiques.** Dès que le colis est placé dans le casier, vous recevez un SMS ou un e-mail, selon les coordonnées transmises par l’expéditeur. Retirez-le sous 3 à 5 jours calendaires (la date limite figure dans le SMS ou l’e-mail) avec le code PIN reçu par SMS ou le code QR reçu par e-mail. Si la consigne choisie est en panne ou n’a plus de casier disponible à la bonne taille, le colis est déposé dans la consigne libre la plus proche : vérifiez le message reçu.
 
 **Points de retrait.** Ce sont des commerces ou centres de services ouverts en semaine et le week-end, pour les colis trop volumineux pour une consigne. Venipak indique 5 jours ouvrés sur une page et 5 jours calendaires sur une autre : fiez-vous à votre SMS. Le délai de garde ne peut pas être prolongé, et tout colis non retiré repart chez l’expéditeur.
 

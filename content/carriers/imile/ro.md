@@ -3,7 +3,7 @@ title: Urmărire iMile: numere, statusuri și cine livrează
 description: Urmărește un colet iMile: cum arată numerele iMile, ce înseamnă scanările în engleză, cine livrează în țara ta și cum contactezi iMile la întârzieri.
 slug: imile-urmarire-colet
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 iMile este o companie de livrări pentru comerț electronic fondată în Dubai în 2017. Transportă colete peste granițe, inclusiv din China, face vămuirea și livrează ultimul kilometru cu propriii curieri în unele țări. Urmărește numărul pe pagina proprie a iMile, [imile.com/track](https://www.imile.com/en/track), sau în caseta de mai sus. Numărul vine de la magazin, în detaliile de expediere ale comenzii tale.
@@ -56,7 +56,7 @@ Motivele șoferului pentru o încercare eșuată, pe lângă `User not at home`:
 
 Serviciul International Dropship Delivery al iMile menționează o echipă „Self-owned last-mile delivery team”. Rutele sale din China merg spre Emiratele Arabe Unite, Arabia Saudită, Mexic, Oman, Kuweit, Qatar, Bahrain, Liban, Australia, Iordania, Africa de Sud și Malaezia. Dintre țările pe care le acoperă această pagină, doar Australia apare pe acea listă.
 
-**Australia.** iMile are un site și o companie australiană, iMile Delivery & Logistic Pty Ltd, în South Granville, New South Wales. Spune că livrează comenzi pentru The Nile, un magazin online australian, în marile orașe australiene. Datele sale de contact sunt mai jos.
+**Australia.** iMile are un site și o companie australiană, iMile Delivery & Logistic Pty Ltd, în South Granville, New South Wales. Datele sale de contact sunt mai jos.
 
 **Regatul Unit.** iMile are un site britanic și o companie cu sediul social la Londra, iMile Logistics Co., Ltd. Nu publică niciun număr de telefon, e-mail, reguli de livrare sau curier partener în Regatul Unit.
 
@@ -120,10 +120,10 @@ Vânzătorul a creat comanda de livrare, dar iMile nu are încă coletul. Greșe
 
 ### Este iMile legitim?
 
-Da. iMile este o companie de livrări fondată în Dubai în 2017, cu propria pagină de urmărire și companii în Australia, Regatul Unit, Germania și Italia, printre altele. În Australia, spune că livrează pentru magazinul online The Nile.
+Da. iMile este o companie de livrări fondată în Dubai în 2017, cu propria pagină de urmărire și companii în Australia, Regatul Unit, Germania și Italia, printre altele.
 
 :::sources
-- [iMile: Home page](https://www.imile.com/en) – fondat în Dubai în 2017, livrare transfrontalieră și vamă, PUDO-uri, The Nile în Australia
+- [iMile: Home page](https://www.imile.com/en) – fondat în Dubai în 2017, livrare transfrontalieră și vamă, PUDO-uri
 - [iMile: Track Your Shipment](https://www.imile.com/en/track) – pagina de urmărire, „ORDER STATUS”, rezultat gol, vizualizare dovadă de livrare
 - [iMile: FAQs](https://www.imile.com/en/CustomerService/FAQ) – urmărire, linie telefonică pentru reprogramare, schimbare adresă, Online Bot, dovadă de livrare, link care nu funcționează
 - [iMile: International Dropshipping](https://www.imile.com/en/logistics-solutions/international-dropship-delivery) – echipă proprie pentru ultimul kilometru, rute din China

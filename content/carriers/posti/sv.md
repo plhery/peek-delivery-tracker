@@ -3,7 +3,7 @@ title: Spåra Posti-paket: försändelsekod, automat och kundtjänst
 description: Spåra ditt Posti-paket: så ser försändelsekoden ut, det här betyder statusarna, så hämtar du paketet ur automaten och så når du Postis kundtjänst.
 slug: posti-spara-paket
 published: 2026-10-26
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Posti delar ut post och paket i Finland. Du spårar paketet i [Postis uppföljning](https://www.posti.fi/sv/uppfoljning) eller i OmaPosti-appen med försändelsekoden, eller så klistrar du in koden i fältet ovanför. Koden får du av avsändaren, oftast webbutiken.
@@ -87,7 +87,7 @@ Postis uppföljning på svenska visar överst en rubrik för det steg paketet ä
 
 ## Tull på paket från länder utanför EU
 
-**Förtullning.** Allt du beställer från länder utanför EU måste förtullas, och det gäller också varor från vissa områden inom EU, som Åland och Kanarieöarna. Posti meddelar dig när ett paket behöver förtullas, och du förtullar det i Tullens tjänst på tulli.fi eller i OmaPosti. Ett köp på högst 150 euro där du redan har betalat momsen i webbutiken (ett så kallat IOSS-köp) förtullar Posti åt dig, om butiken har skickat med alla uppgifter som behövs. Annars förtullar du själv.
+**Förtullning.** Allt du beställer från länder utanför EU måste förtullas, och det gäller också varor från vissa områden inom EU, som Åland och Kanarieöarna. Posti meddelar dig när ett paket behöver förtullas, och du förtullar det i Tullens tjänst på tulli.fi eller i OmaPosti. Ett köp på högst 150 euro där du redan har betalat momsen i webbutiken (ett så kallat IOSS-köp) förtullar Posti åt dig, om butiken har skickat med alla uppgifter som behövs. Annars förtullar du själv och betalar momsen en gång till. Saknas betalningsuppgifterna för tullen och Tullens behandlingsavgift skickar Posti tillbaka paketet till avsändaren.
 
 **Tidsfrist.** Paketet väntar i Postis lager medan du förtullar det, i högst 20 dygn från att det kom till Finland. Förtullar du inte inom den tiden skickas det tillbaka till avsändaren, och mer tid kan du inte få.
 

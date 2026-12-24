@@ -3,7 +3,7 @@ title: InPost seuranta: numerot, tilat ja automaattinouto
 description: Seuraa InPost-pakettia Britanniassa, Puolassa, Italiassa tai Portugalissa: JD/JJD/8YDR- ja 24-numeroiset tunnukset, Yodel by InPost, 3–5 päivän ajat ja tuki.
 slug: inpost-paketin-seuranta
 published: 2026-10-11
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Seuraa InPost-pakettia (tai Yodel by InPost) Iso-Britanniassa, Puolassa, Italiassa tai Portugalissa liittämällä seurantanumerosi (`JD`/`JJD` + 16 numeroa, `8YDR` + 9 numeroa, 24 numeroa tai 8 numeroa) yllä olevaan kenttään tai paikalliselle InPost-sivulle kuten [inpost.co.uk/tracking](https://inpost.co.uk/tracking). Hanki seurantanumero kaupasta tai myyjältä — pakettiautomaatin noutokoodisi (9 numeroa Iso-Britanniassa, 6-numeroinen PIN Portugalissa) avaa lokeron vasta paketin saavuttua (sinulla on 3 päivää noutaa Iso-Britanniassa ja noin 3 Italiassa).
@@ -72,12 +72,12 @@ Sen jälkeen se palaa lähettäjälle; InPost Italia ei veloita sinulta siitä m
 
 ## InPostin asiakaspalvelu ja puhelinnumero
 
-Tilanne 9. marraskuuta 2026:
+Tilanne 24. joulukuuta 2026:
 
 - **Iso-Britannia:** 0330 335 0950 verkkosi paikallispuhelun hinnalla, maanantaista perjantaihin klo 7–22, viikonloppuisin klo 8–20, tai "Leave a message" [InPostin tukisivulla](https://inpost.co.uk/yodel-help).
 - **Puola:** yhteydenottolomake, tekoälychat InPost Mobile -sovelluksessa, +48 722 444 000 tai +48 746 600 000, tai kirje osoitteeseen InPost sp. z o.o., ul. Pana Tadeusza 4, 30-727 Kraków.
 - **Italia:** +39 0238582894, maanantaista lauantaihin klo 8.00–20.00, tai [inpost.it/contatti-e-assistenza](https://inpost.it/contatti-e-assistenza).
-- **Portugali:** 211 245 624, arkisin klo 9.00–18.00.
+- **Espanja ja Portugali:** Espanjassa 900 900 137 (maksuton, vain Espanjasta) tai +34 938 16 62 34 kaikista maista, maanantaista perjantaihin klo 8.30–20.30 ja lauantaisin klo 9.00–13.00; Portugalissa 211 245 624, arkisin klo 9.00–18.00.
 
 ## InPost-paketin seuranta Peekillä
 

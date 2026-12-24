@@ -3,7 +3,7 @@ title: Sledenje Speedaf Express: številke, statusi in kontakti
 description: Sledi paketu Speedaf Express (速达非) iz Kitajske v Nigerijo, Kenijo, Gano, Pakistan ali ZAE: številke NG/KE/PK, pending Tax, 3 poskusi in podpora.
 slug: speedaf-sledenje-posiljki
 published: 2026-12-04
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Speedaf Express (速达非, ustanovljen leta 2019 z ZTO med prvotnimi delničarji) po zraku prevaža pakete spletne trgovine iz Kitajske v Afriko, na Bližnji vzhod, v Pakistan in dele Evrope ter jih dostavlja z lastnimi kurirji (5–10 delovnih dni okvirni čas pri eParcel). Sledi svojemu tovornemu listu s kodo države (`NG…`, `KE…`, `PK…`, `AE…`) z velikimi črkami na [speedaf.com](https://www.speedaf.com/cn-en/send-parcel), v aplikaciji Speedaf ali v zgornjem polju.
@@ -101,7 +101,7 @@ Kot prebrano 28. oktobra 2026 (Egipt in Maroko 8. novembra, Nigerija in Kitajska
 | Maroko | +212 522 100 888 | ma.info@speedaf.com | Pon–Pet 9:00–18:00 |
 | Kitajska | +86 400 888 0975 | info@speedaf.com | Pon–Pet 9:30–18:30 |
 
-Center za pomoč Speedaf dodaja telefonsko linijo za preostale države s seznama: Kazahstan +7 778 371 9358, Mauritius 4687316, Maldivi +960 7678788, Švica in Srbija +41 798559737, Črna gora +382 60021040, Albanija +355 45620111. Vsaka stran ima tudi obrazec "Customer Support".
+Center za pomoč Speedaf dodaja telefonsko linijo za preostale države s seznama: Kazahstan +7 778 371 9358, Mauritius 4687316, Maldivi +960 7678788, Švica +41 798559737 (WhatsApp +41 786030610, ch.info@speedaf.com, pon–pet 8:00–18:30), Srbija +41 798559737, Črna gora +382 60021040, Albanija +355 45620111. Vsaka stran ima tudi obrazec "Customer Support".
 
 ## Sledi paketu Speedaf s Peekom
 

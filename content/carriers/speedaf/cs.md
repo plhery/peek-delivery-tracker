@@ -3,7 +3,7 @@ title: Sledování Speedaf Express: čísla, stavy a kontakty
 description: Sledujte balík Speedaf Express (速达非) z Číny do Nigérie, Keni, Ghany, Pákistánu nebo SAE: čísla NG/KE/PK, stav pending Tax, 3 pokusy a linky.
 slug: speedaf-sledovani-zasilky
 published: 2026-12-04
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Speedaf Express (速达非, založená v roce 2019 se ZTO mezi původními akcionáři) přepravuje letecky e-commerce balíky z Číny do Afriky, na Blízký východ, do Pákistánu a částí Evropy a doručuje je vlastními kurýry (orientační doba u eParcel 5–10 pracovních dnů). Sledujte svůj nákladní list s kódem země (`NG…`, `KE…`, `PK…`, `AE…`) velkými písmeny na [speedaf.com](https://www.speedaf.com/cn-en/send-parcel), v aplikaci Speedaf nebo v poli výše.
@@ -101,7 +101,7 @@ Podle stavu k 28. říjnu 2026 (Egypt a Maroko k 8. listopadu, Nigérie a Čína
 | Maroko | +212 522 100 888 | ma.info@speedaf.com | Po–Pá 9:00–18:00 |
 | Čína | +86 400 888 0975 | info@speedaf.com | Po–Pá 9:30–18:30 |
 
-Centrum nápovědy Speedaf přidává horkou linku pro ostatní země na seznamu: Kazachstán +7 778 371 9358, Mauricius 4687316, Maledivy +960 7678788, Švýcarsko a Srbsko +41 798559737, Černá Hora +382 60021040, Albánie +355 45620111. Každý web má také formulář "Customer Support".
+Centrum nápovědy Speedaf přidává horkou linku pro ostatní země na seznamu: Kazachstán +7 778 371 9358, Mauricius 4687316, Maledivy +960 7678788, Švýcarsko +41 798559737 (WhatsApp +41 786030610, ch.info@speedaf.com, Po–Pá 8:00–18:30), Srbsko +41 798559737, Černá Hora +382 60021040, Albánie +355 45620111. Každý web má také formulář "Customer Support".
 
 ## Sledování balíku Speedaf v Peeku
 

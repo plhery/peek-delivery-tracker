@@ -3,7 +3,7 @@ title: J&T Express Australia jälgimine: JTAU-numbrid ja staatused
 description: Jälgi J&T Express Australia pakki: milline on JTAU-number, mida iga staatus tähendab ja mida teha, kui pakk hilineb, kaob või jääb saamata.
 slug: jt-express-australia-paki-jalgimine
 published: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-24
 ---
 
 J&T Express Australia (J&T Express Australia Pty Ltd, Villawood NSW) on Kagu-Aasias ja Hiinas tegutseva J&T Expressi pakikontserni Austraalia haru. See tarnib Austraalias pakke e-kaubanduse platvormidele, brändidele ja jaemüüjatele, sealhulgas välismaalt saabuvatele tellimustele pärast tollivormistust. Kui pood saatis sinu tellimuse J&T-ga, algab jälgimisnumber tähtedega `JTAU`: kleebi see ülalolevasse kasti või otsi seda [J&T enda jälgimislehelt](https://www.jtexpress.au/tracking). Number on tellimuse saatnud poel – selle saatmismeilis või sinu tellimuse lehel.
@@ -88,7 +88,7 @@ Pood valis J&T, seega veebitellimuse puhul on pood sinu esimene kontakt.
 - **Telefon:** 13 18 18, tööaeg 08:00 kuni 20:00. Lehel ei mainita nädalapäevi.
 - **E-post:** service@jtexpress.au.
 
-Lehe teised aadressid on ettevõtetele (business@jtexpress.au) ja tulevastele tarnepartneritele (partner@jtexpress.au). J&T privaatsusteade ütleb, et selle kõnekeskus ja klienditoe pakkujad asuvad Malaisias ja Filipiinidel.
+Lehe teine aadress on ettevõtetele (business@jtexpress.au). J&T privaatsusteade ütleb, et selle kõnekeskus ja klienditoe pakkujad asuvad Malaisias ja Filipiinidel.
 
 Veebitellimuse puhul teavita ka poodi: pood tellis tarne J&T-lt. Turuplatsi tellimuse puhul kasuta tellimuse lehel olevat abi. Seisma jäänud pakil avab Peeki link "Get help from J&T Express Australia" J&T kontaktilehe.
 
@@ -128,7 +128,7 @@ Jah. Selle privaatsusteade ütleb, et autojuhid pildistavad pakki ja kohta, kuhu
 
 :::sources
 - [J&T Express Australia: Track & Trace](https://www.jtexpress.au/tracking) – jälgimine, tracking või waybill number, `No tracking records yet`
-- [J&T Express Australia: Contact Us](https://www.jtexpress.au/contact) – telefon 13 18 18, tööaeg, klienditeeninduse, äri- ja partnerie-postid; e-kaubanduse platvormid, brändid ja jaemüüjad
+- [J&T Express Australia: Contact Us](https://www.jtexpress.au/contact) – telefon 13 18 18, tööaeg, klienditeeninduse ja äriklientide e-post; e-kaubanduse platvormid, brändid ja jaemüüjad
 - [J&T Express Australia: Delivery Partners](https://www.jtexpress.au/career) – tarnepartnerid üle Austraalia viimase miili kohaletoimetamiseks ja kogumiseks
 - [J&T Express Australia: About Us](https://www.jtexpress.au/about) – J&T Expressi kontsern, 01519.HK, asutatud Indoneesias 2015, Kagu-Aasia ja Hiina
 - [J&T Express Australia: Privacy Notice](https://www.jtexpress.au/privacy-policy) – ettevõtte nimi ja registreeritud kontor; saaja andmed saatjatelt ja turuplatsidelt; tarnekinnitus, fotod ja SMS-link; fotokeelu juhised ja privaatsuskontakt; uurimised; tarnekinnitus saatjatele; tugiteenuse pakkujad Malaisias ja Filipiinidel

@@ -3,7 +3,7 @@ title: SF Express praćenje: brojevi tovarnih listova i statusi
 description: Pratite SF Express (顺丰) ili SF International pošiljku: 12-znamenkasti ili SF + 13-znamenkasti brojevi, značenje „Accepted“, rokovi i linija 95338.
 slug: sf-express-pracenje-posiljke
 published: 2026-12-02
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 SF Express (顺丰, osnovan 1993. u Shenzhenu) i SF International prevoze pošiljke diljem kontinentalne Kine, Hong Konga, Tajvana i svijeta. Pratite svoj 12-znamenkasti tovarni list ili `SF` + 13 znamenki na [sf-express.com](https://www.sf-express.com/chn/en), [hk.sf-express.com](https://hk.sf-express.com/hk/en/waybill/list), [htm.sf-express.com](https://htm.sf-express.com/tw/en/dynamic_function/waybill/) ili u polju iznad; u nastavku su značenja statusa (uključujući zašto `Accepted` znači dostavljeno), okvirni rokovi dostave i regionalne telefonske linije.
@@ -87,7 +87,7 @@ Prema podacima od 10. studenoga 2026., SF International navodi ove linije s radn
 - **Australija**: 1300 148 168, ponedjeljak do petak 09:00 do 17:00.
 - **Ujedinjeno Kraljevstvo**: SF ne navodi telefonsku liniju; njegova britanska stranica daje e-poštu uk_csd@sf-express.com. Nema ni irske linije.
 - **Europa**: europska stranica SF Internationala, prema podacima od 10. studenoga 2026., navodi WhatsApp liniju +31 6 43249528, ponedjeljak do petak 9:00 do 17:00 (ne navodi vremensku zonu), zatvoreno vikendom i praznicima.
-- **Kontinentalna Kina**: 95338, ili +86 755 95338 iz inozemstva, svaki dan 08:00 do 21:00.
+- **Kontinentalna Kina**: 95338, ili +86 755 95338 iz inozemstva, svaki dan 08:00 do 21:00 (09:00 do 20:00 za E-Parcel i E-Commerce Express).
 - **Hong Kong**: 273 00 273, ili +852 2730 0273, ponedjeljak do petak 08:00 do 20:30, vikendom i praznicima 08:00 do 20:00.
 - **Tajvan**: 412 8830 (s mobitela najprije birajte 02), ponedjeljak do petak 08:00 do 20:00, subota 08:00 do 17:30.
 

@@ -3,7 +3,7 @@ title: SEUR seuranta: numerot, tilat ja Pickup-pisteet
 description: Seuraa SEUR-pakettia Espanjassa: miltä numero näyttää, mitä SEUR:n espanjankieliset tilat tarkoittavat, Pickup-pisteet, epäonnistuneet toimitukset ja tuki.
 slug: seur-paketin-seuranta
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 SEUR on espanjalainen paketti- ja pikakuljetusyhtiö, joka kuuluu myös DPD:tä hallinnoivaan Geopost-konserniin. Seuraa lähetystä ilman tiliä SEUR:n miSEUR-seurantasivulla osoitteessa seur.com, SEUR:n seurantalinkillä tai liittämällä numero yllä olevaan kenttään.
@@ -70,7 +70,7 @@ Merkitty toimitetuksi, mutta ei ole sinulla? Jos seuranta sanoo `EL ENVÍO HA SI
 
 SEUR:n asiakaspalveluun pääset miSEUR:n tukiosion kautta osoitteessa seur.com.
 
-> Helmikuussa 2021 Espanjan kansallinen kyberturvallisuusinstituutti INCIBE varoitti SEUR:n nimissä lähetetyistä huijaustekstiviesteistä: linkki vei SEUR:n sivuston kopiolle, jossa pyydettiin pientä maksua korttitietojen varastamiseksi. Sen neuvo: älä avaa linkkiä, kirjoita SEUR:n osoite itse selaimeen paketin tarkistamiseksi ja ota mahdollisimman pian yhteyttä pankkiisi, jos olet syöttänyt korttitietosi.
+> Helmikuussa 2021 Espanjan kansallinen kyberturvallisuusinstituutti INCIBE varoitti SEUR:n nimissä lähetetyistä huijaustekstiviesteistä: linkki vei SEUR:n sivuston kopiolle, jossa pyydettiin pientä maksua korttitietojen varastamiseksi. Sen neuvo: älä avaa linkkiä, kirjoita SEUR:n osoite itse selaimeen paketin tarkistamiseksi ja ota mahdollisimman pian yhteyttä pankkiisi, jos olet syöttänyt korttitietosi. SEUR vahvisti 11. joulukuuta 2026, että joku oli päässyt luvatta käsiksi henkilötietoihin: asia voi koskea nimiä, postiosoitteita, puhelinnumeroita ja sähköpostiosoitteita ([SEUR:n tiedote, espanjaksi](https://www.seur.com/es/informacion-servicios/)). Rahaa tai tietoja pyytävä huijausviesti voi siksi näyttää tavallista uskottavammalta.
 
 ## SEUR-pakettien seuranta Peekillä
 

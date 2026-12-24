@@ -3,7 +3,7 @@ title: Australia Post csomagkövetés: számok, státuszok, automaták
 description: Kövesd az Australia Post csomagod: hol találod a számot, mit jelentenek a státuszok, átvétel postán és Parcel Lockerben, késések és elérhetőségek.
 slug: australia-post-csomagkovetes
 published: 2026-12-04
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Az Australia Post Ausztrália nemzeti postai szolgáltatója. Kövess egy csomagot az [auspost.com.au/mypost/track](https://auspost.com.au/mypost/track) oldalon, az AusPost alkalmazásban vagy a szám fenti mezőbe illesztésével, fiók nélkül. A szám a feladótól érkezik: a bolt rendelés-visszaigazolásából, az Australia Post e-mailjéből vagy a postai nyugtádról.
@@ -87,7 +87,7 @@ Az auspost.com.au tájékoztatása szerint:
 
 A StarTrack, az Australia Post futár- és teherfuvarozási ága saját telefonvonallal (13 23 45) és megkeresési űrlapokkal rendelkezik; csomagjai ugyanazon a hálózaton keresztül követhetők, és az AusPost alkalmazásban is megjelennek.
 
-> Az Australia Post soha nem hív fel, nem küld SMS-t vagy e-mailt jogosulatlan személyes vagy pénzügyi adatok, illetve nem várt befizetés kérésével. A hamis SMS-ek „redelivery fee” díjat, irányítószám-ellenőrzést vagy biztonságos helyet nem találó futárt említenek, és némelyik „AusPost” feladónévvel érkezik. Továbbítsd őket a scams@auspost.com.au címre.
+> Az Australia Post soha nem hív fel, nem küld SMS-t vagy e-mailt jogosulatlan személyes vagy pénzügyi adatok, illetve nem várt befizetés kérésével. A hamis SMS-ek „redelivery fee” díjat, irányítószám-ellenőrzést vagy biztonságos helyet nem találó futárt említenek, és némelyik „AusPost” feladónévvel érkezik. Továbbítsd őket a scams@auspost.com.au címre. 2026. december 4-én az Australia Post észlelte, hogy valaki engedély nélkül hozzáfért az ügyfelek egy részének nevéhez, címéhez és e-mail-címéhez; bank- vagy kártyaadatokat ez nem érint ([a közlemény, angolul](https://auspost.com.au/disruptions-and-updates/domestic-service-updates/cyber-security-incident)). Ezért egy pénzt vagy adatokat kérő hamis üzenet a szokásosnál hitelesebbnek tűnhet.
 
 ## Australia Post csomagok követése a Peekkel
 

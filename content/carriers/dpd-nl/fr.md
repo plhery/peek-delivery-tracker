@@ -3,7 +3,7 @@ title: Suivi DPD Pays-Bas : statuts, livraison et contact
 description: Suivi d’un colis DPD aux Pays-Bas : numéro à 14 chiffres, sens des statuts, jours de livraison, Parcel Points, colis manquant et service client.
 slug: suivi-dpd-pays-bas
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-24
 ---
 
 DPD Pays-Bas correspond à DPD (Nederland) B.V., la société DPD qui livre les colis aux Pays-Bas. Suis un colis avec le numéro de colis à 14 chiffres reçu par e-mail de DPD : sur le Track & Trace de `dpd.nl`, dans l’application myDPD ou dans la case ci-dessus.
@@ -37,7 +37,7 @@ Peek lit les étapes de DPD en anglais. Dans l’ordre habituel :
 | `Return to sender` | Le colis retourne à l’expéditeur. |
 | `Other tracking update` | Un message DPD sans étape propre. Le colis reste à son étape précédente. |
 
-Sans code postal, DPD transmet chaque étape une seule fois à Peek, avec sa date la plus récente et sans lieu : les scans intermédiaires et les passages précédents manquent. Les heures sont lues à l’heure des Pays-Bas, sauf si DPD indique un autre fuseau horaire.
+Sans code postal, DPD transmet chaque étape une seule fois à Peek, avec sa date la plus récente et sans lieu : les scans intermédiaires et les passages précédents manquent. Avec le code postal de livraison, DPD ouvre son historique complet et vérifié, avec les lieux. Les heures sont lues à l’heure des Pays-Bas, sauf si DPD indique un autre fuseau horaire.
 
 ## Livraison DPD aux Pays-Bas : jours, créneaux et Parcel Points
 
@@ -101,7 +101,7 @@ Colle le numéro à 14 chiffres dans [Peek](/), qui suit plus de 5 500 transport
 
 Colle uniquement les 14 chiffres : avec un caractère supplémentaire à la fin, la vérification de Peek exclut DPD Pays-Bas. Un lien myDPD depuis `www.dpdgroup.com/nl/` contenant `parcelNumber=` fonctionne aussi et identifie DPD Pays-Bas immédiatement.
 
-Peek affiche le statut DPD, ses étapes selon le tableau ci-dessus, le jour de livraison estimé (sans créneau horaire dans la réponse invitée de DPD) et l’heure de livraison, convertis dans ton fuseau horaire (« Heures dans ton fuseau horaire : » suivi de son nom). Comme DPD exige un code postal pour afficher davantage de détails et que Peek n’en envoie pas, DPD ne renvoie que son résumé court ; Peek interroge donc aussi des services de suivi et affiche leur historique plus complet lorsqu’un service le possède.
+Peek affiche le statut DPD, ses étapes selon le tableau ci-dessus, le jour de livraison estimé et l’heure de livraison, convertis dans ton fuseau horaire (« Heures dans ton fuseau horaire : » suivi de son nom). Tu peux saisir ton code postal dans le champ facultatif « Code postal de livraison » : Peek affiche alors tout l’historique de DPD, avec les lieux, ainsi que le créneau, l’expéditeur, le poids et le point de retrait quand DPD les donne. Si DPD refuse le code postal, il ne reste que le résumé. Sans code postal, DPD ne renvoie que ce résumé court ; Peek interroge donc aussi des services de suivi et affiche leur historique plus complet lorsqu’un service le possède.
 
 Il arrive que DPD Pays-Bas remette un colis à la filiale DPD d’un autre pays : [DPD Allemagne](carrier:dpd-de), [DPD France](carrier:dpd-fr), [DPD Royaume-Uni](carrier:dpd-uk), DPD Irlande, [DPD Pologne](carrier:dpd-pl), [DPD Portugal](carrier:dpd-pt), DPD Autriche, [DPD Suisse](carrier:dpd-ch), [SEUR](carrier:seur) en Espagne ou [BRT](carrier:brt) en Italie. Dès que DPD indique le colis au dépôt de livraison de l’un de ces pays (ou plus loin), Peek interroge cette filiale sous le même numéro et la suit dès qu’elle affiche un scan au moins aussi récent que le dernier de DPD Pays-Bas ; avant cela, la fiche du colis mentionne déjà le transporteur chargé de la livraison.
 

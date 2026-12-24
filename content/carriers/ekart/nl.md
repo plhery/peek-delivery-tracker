@@ -3,7 +3,7 @@ title: Ekart pakket volgen: tracking-ID's, statussen en RTO
 description: Volg een Ekart Logistics-pakket in India: formaat van de 14-tekens tracking-ID, betekenis van InscannedAtDH, undelivered_attempted en RTO, en contact.
 slug: ekart-pakket-volgen
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-24
 ---
 
 Volg een Ekart-pakket (eKart Logistics) in India door de 14-tekens tracking-ID (drie letters, `C`, `P` of `R` en tien cijfers — zoals `FMPP…`) in het vak hierboven te plakken of op ekartlogistics.in. Haal de tracking-ID (niet het bestelnummer van de winkel) uit het verzendbericht van de verkoper. Toont de tracking `InscannedAtDH`, dan is je pakket bij het bezorgcentrum voordat het op bezorging gaat; `ShipmentRtoConfirmed` of `Marked RTO` betekent dat het teruggaat naar de verkoper — neem eerst contact op met de winkel of marktplaats, want Ekart vermeldt geen telefoonnummer voor ontvangers.
@@ -52,7 +52,7 @@ De tracker van Ekart toont bij elke scan een datum, een tijd en een stad. Sommig
 
 De code van Peek kent Ekart alleen in India. De regels hierboven schetsen de route: ophalen bij de verkoper, hubs van Ekart, het bezorgcentrum bij jou in de buurt en daarna de bezorgrit. Peek draagt Ekart-pakketten aan geen enkele andere vervoerder over.
 
-Deze pagina geeft geen levertijden, regels voor bezorgpogingen of manieren om opnieuw in te plannen, en de code van Peek vermeldt niet hoeveel extra pogingen Ekart doet na `undelivered_attempted` of wanneer een pakket teruggaat naar de verkoper: vraag de winkel die Ekart boekte. Zie [bezorging gemist](guide:missed-delivery).
+Volgens Ekarts FAQ voor verkopers hangt de levertijd af van de postcode (pincode) waar het pakket bij de verkoper wordt opgehaald, en doet Ekart na een mislukte bezorging nog drie pogingen. De verkoper kan de bezorging op verzoek van de klant verzetten zolang het pakket niet als RTO is gemarkeerd. Wil je een andere dag, vraag dat dan aan de winkel die Ekart boekte. Zie [bezorging gemist](guide:missed-delivery).
 
 ## Ekart-tracking werkt niet bij, RTO of niet bezorgd
 
@@ -109,7 +109,7 @@ Een Ekart tracking-ID bestaat uit 14 tekens: drie letters, dan `C`, `P` of `R`, 
 De website van Ekart publiceert geen telefoonnummer of e-mailadres voor klantenservice voor ontvangers (de FAQ behandelt tickets op het verkopersportaal, beantwoord binnen 24 uur). Neem contact op met de winkel of marktplaats waar je bestelde voor vertragingen, RTO-terugbetalingen of vervanging.
 
 :::sources
-- [Ekart Logistics: FAQ](https://www.ekartlogistics.in/faq) – ondersteuning voor verkopers via een ticket op het portaal, beantwoord binnen 24 uur
+- [Ekart Logistics: FAQ](https://www.ekartlogistics.in/faq) – drie nieuwe bezorgpogingen, verzetten vóór RTO, ondersteuning voor verkopers via een ticket op het portaal, beantwoord binnen 24 uur
 - [Universal Parcel Scraper: Ekart](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/ekart) – namen, vormen van tracking-ID's en hoe Peek ze herkent, trackinglinks, Ekarts tracker, scanformuleringen en codes met fasen, RTO, verwachte bezorgdatum
 - [Universal Parcel Scraper: Shiprocket](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/shiprocket) – trackinglinks van Shiprocket
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – vormen PB van Parcelforce en HRBC van AliExpress, vervoerders die bij herkenning worden gevraagd, overdrachten

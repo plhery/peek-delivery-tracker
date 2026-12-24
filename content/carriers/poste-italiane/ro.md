@@ -3,7 +3,7 @@ title: Poste Italiane urmărire: numere, statusuri și ridicare
 description: Urmărește un colet Poste Italiane: formate de coduri, traducerea statusurilor italiene, livrare ratată și Punto Poste, taxe vamale și telefon.
 slug: poste-italiane-urmarire-colet
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Poste Italiane este poșta națională a Italiei, cu sediul la Roma, care livrează colete interne din magazinele italiene, precum și trimiteri internaționale care sosesc în Italia. Lipește codul de urmărire („codice spedizione”) în caseta de mai sus, introdu-l în „Cerca Spedizioni” pe poste.it sau verifică-l în aplicația Poste Italiane — codul apare pe chitanța expeditorului sau în e-mailul de expediere al magazinului.
@@ -67,7 +67,7 @@ Paginile Poste nu spun nimic despre urmărirea care nu se mai actualizează. În
 
 Atât expeditorul, cât și destinatarul pot depune o reclamație, dar despăgubirea revine expeditorului, cu excepția cazului în care renunță oficial la ea în favoarea ta, astfel că pentru o comandă online magazinul este calea mai rapidă. Pentru un colet din străinătate, Poste recomandă expeditorului să contacteze poșta țării din care a fost expediat. Semnalează deteriorarea la livrare: acceptă coletul cu un formular „consegna cautelare” sau refuză-l.
 
-Termenele depind de serviciul expeditorului: pentru Crono și Poste Delivery Business, 20 de zile calendaristice după ce Poste l-a preluat de la expeditor; pentru Poste Delivery Standard, din a 6-a zi lucrătoare după depunere, până la 3 luni. Depune reclamația online prin formularul de reclamații pentru colete, prin e-mail certificat (PEC) cu scrisoarea de reclamație a Poste, prin scrisoare recomandată la Casella Postale 160, 00144 Roma sau la un oficiu poștal. Carta Poste promite un răspuns în 45 de zile, apoi conciliere, apoi autoritatea de reglementare, AGCOM. Un colet [marcat ca livrat, dar neprimit](guide:delivered-not-received) urmează aceeași cale: Poste nu prevede o altă procedură.
+Termenele depind de serviciul expeditorului: pentru Crono și Poste Delivery Business, 20 de zile calendaristice după ce Poste l-a preluat de la expeditor; pentru Poste Delivery Standard, din a 6-a zi lucrătoare după depunere, până la 3 luni. Depune reclamația online prin formularul de reclamații pentru colete, prin e-mail certificat (PEC, reclamiretail@postecert.it) cu scrisoarea de reclamație a Poste, prin scrisoare recomandată la Casella Postale 160, 00144 Roma sau la un oficiu poștal. Carta Poste promite un răspuns în 45 de zile, apoi conciliere, apoi autoritatea de reglementare, AGCOM. Un colet [marcat ca livrat, dar neprimit](guide:delivered-not-received) urmează aceeași cale: Poste nu prevede o altă procedură.
 
 ## Număr de contact Poste Italiane și asistență clienți în engleză
 
@@ -78,7 +78,7 @@ Canalele Poste, așa cum figurau pe poste.it la 11 octombrie 2026:
 - **E-mail:** assistenza.spedizioni@posteitaliane.it, sau formularul de pe pagina în engleză [Contact us](https://www.poste.it/assistenza/scrivici-en).
 - **Chat:** asistentul digital al Poste pe poste.it, 24 de ore din 24.
 
-> Poste avertizează că în conversațiile sale reale de mesaje pot apărea SMS-uri false. Nu accesa linkurile lor: tastează singur www.poste.it. Poste nu cere niciodată datele cardului, coduri sau parole.
+> Poste avertizează că în conversațiile sale reale de mesaje pot apărea SMS-uri false. Nu accesa linkurile lor: tastează singur www.poste.it. Poste nu cere niciodată datele cardului, coduri sau parole. Raportează mesajele suspecte la antiphishing@posteitaliane.it.
 
 ## Urmărirea coletelor Poste Italiane cu Peek
 

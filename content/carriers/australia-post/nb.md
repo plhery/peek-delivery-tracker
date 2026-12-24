@@ -3,7 +3,7 @@ title: Australia Post sporing: numre, statuser og pakkebokser
 description: Spor en pakke med Australia Post: hvor nummeret står, hva hver status betyr, henting på postkontor og i Parcel Locker samt kontakt.
 slug: australia-post-sporing
 published: 2026-12-04
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Australia Post er Australias nasjonale posttjeneste. Spor en pakke på [auspost.com.au/mypost/track](https://auspost.com.au/mypost/track), i AusPost-appen eller ved å lime inn nummeret i feltet over, uten konto. Nummeret kommer fra avsenderen: butikkens ordrebekreftelse, en e-post fra Australia Post eller kvitteringen fra postkontoret.
@@ -87,7 +87,7 @@ Som oppført på auspost.com.au:
 
 StarTrack, Australia Posts bud- og fraktgren, har sin egen telefonlinje (13 23 45) og henvendelsesskjemaer; pakkene spores gjennom det samme nettverket og vises i AusPost-appen også.
 
-> Australia Post ringer, tekster eller sender aldri e-post for å be om uautoriserte personlige eller økonomiske opplysninger, eller om en betaling du ikke forventer. Falske SMS-er nevner et «redelivery fee», bekreftelse av postnummeret ditt eller en sjåfør som ikke fant noe trygt sted, og noen kommer under avsendernavnet «AusPost». Videresend dem til scams@auspost.com.au.
+> Australia Post ringer, tekster eller sender aldri e-post for å be om uautoriserte personlige eller økonomiske opplysninger, eller om en betaling du ikke forventer. Falske SMS-er nevner et «redelivery fee», bekreftelse av postnummeret ditt eller en sjåfør som ikke fant noe trygt sted, og noen kommer under avsendernavnet «AusPost». Videresend dem til scams@auspost.com.au. 4. desember 2026 oppdaget Australia Post at noen uten tillatelse hadde fått tilgang til navn, adresser og e-postadresser til en del av kundene; bank- og kortopplysninger er ikke berørt ([meldingen, på engelsk](https://auspost.com.au/disruptions-and-updates/domestic-service-updates/cyber-security-incident)). En falsk melding som ber om penger eller opplysninger, kan derfor virke mer troverdig enn vanlig.
 
 ## Sporing av Australia Post-pakker med Peek
 

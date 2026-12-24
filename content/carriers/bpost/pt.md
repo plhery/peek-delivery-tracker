@@ -3,7 +3,7 @@ title: Seguimento bpost: código de barras, estados e levantamento
 description: Segue uma encomenda bpost da Bélgica ou para a Bélgica: formatos do código de barras, estados em inglês no Track & Trace, prazos nos cacifos bbox e contactos.
 slug: bpost-seguimento
 published: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A bpost é o operador postal da Bélgica e a marca do grupo bnode (antigo bpostgroup desde dezembro de 2025) para a entrega final na Bélgica e nos Países Baixos. Segue uma encomenda no [Track & Trace da bpost](https://track.bpost.cloud/), na app My bpost ou colando o número na caixa acima. O código de barras vem no e-mail de expedição da loja, na mensagem da bpost, na etiqueta ou no aviso deixado na caixa do correio.
@@ -71,7 +71,7 @@ Se surgir `Item arrived at the distribution center - Item can't be assigned to a
 
 ## Apoio ao cliente bpost e mediação postal
 
-- **Telefone:** `02 278 51 26` nas páginas em inglês/neerlandês (`+32 2 278 51 26` do estrangeiro) e `02 278 51 27` em francês/alemão; seg.–sex. 08h00–12h30 e 13h00–18h00, sáb. 09h00–13h00 (tarifa zonal).
+- **Telefone:** `02 278 51 26` nas páginas em inglês/neerlandês (`+32 2 278 51 26` do estrangeiro) e `02 278 51 27` em francês/alemão; seg.–sex. 08h00–12h30 e 13h00–18h00, sáb. 09h00–13h00, hora belga (tarifa zonal).
 - **Chat e balcões:** chat em páginas como o Track & Trace (sem horário publicado) e atendimento em Post Office, Post Point ou Parcel Point.
 - **Correio (sem selo na Bélgica):** `bpost, Box 5000, 1000 Brussels`.
 

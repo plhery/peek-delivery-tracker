@@ -3,7 +3,7 @@ title: Urmărire GOFO Canada: numere GFCA, statusuri și întârzieri
 description: Urmărește un colet GOFO în Canada: cum arată un număr GFCA, ce înseamnă scanările GOFO în Peek și ce să faci în caz de întârziere, livrare ratată sau pierdere.
 slug: gofo-canada-urmarire-colet
 published: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-24
 ---
 
 GOFO Canada este rețeaua canadiană a GOFO, un curier de colete cu rețele în mai multe țări, și folosește același sistem de urmărire ca GOFO în Statele Unite. GOFO spune că rețeaua sa canadiană este activă în Toronto și Vancouver, cu mai multă acoperire pe drum. Numerele sale încep cu `GFCA`: urmărește unul pe pagina canadiană de urmărire GOFO, pe gofo.com, sau lipește-l în caseta de mai sus. Nu ai încă un număr? Vezi [cum să găsești un număr de urmărire](guide:find-tracking-number).
@@ -55,8 +55,8 @@ Pentru o comandă întârziată, lipsă sau deteriorată, începe cu magazinul c
 
 Pentru o problemă de livrare sau o întrebare de urmărire, GOFO listează aceste canale pe [pagina sa canadiană de relații cu clienții](https://www.gofo.com/ca/customer-service):
 
-- **E-mail:** cs@mail.gofo.com
-- **Telefon (linie pentru destinatari):** +1 (949) 688-6032, de luni până vineri 9:00–21:00, sâmbătă și duminică 11:00–19:00, ora de est (Eastern Time).
+- **E-mail:** tracking@mail.gofo.com pentru urmărire și complaints@mail.gofo.com pentru reclamații; în răspunsurile FAQ, GOFO indică și cs@mail.gofo.com
+- **Telefon (linie pentru destinatari):** +1 (949) 688-6032, de luni până vineri 9:00–21:00, sâmbătă și duminică 11:00–19:00 (GOFO nu precizează fusul orar).
 - **WhatsApp:** +1 (787) 469-5811, de luni până vineri 9:00–21:00, sâmbătă și duminică 11:00–20:00, ora de est (Eastern Time).
 - **Online:** un formular de sesizare, care cere numărul de AWB, și un chat, ambele pe aceeași pagină.
 

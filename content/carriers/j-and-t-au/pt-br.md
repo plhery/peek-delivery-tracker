@@ -3,7 +3,7 @@ title: Rastreamento J&T Express Austrália: códigos JTAU e status
 description: Rastreie encomendas J&T Express na Austrália: formato JTAU de 16 caracteres, significado dos status, fotos de comprovação e telefone 13 18 18.
 slug: rastreamento-jt-express-australia
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-24
 ---
 
 A J&T Express Australia (*J&T Express Australia Pty Ltd*, Villawood NSW) é o braço australiano da J&T Express, o grupo de entregas responsável pela J&T no Sudeste Asiático e na China. Ela entrega encomendas na Austrália para marketplaces, marcas e varejistas — incluindo pedidos internacionais vindos do exterior após o desembaraço aduaneiro. Se uma loja despachou seu pedido pela J&T na Austrália, o código de rastreamento começa com `JTAU`: cole-o na caixa acima ou consulte diretamente no [rastreador oficial da J&T Austrália](https://www.jtexpress.au/tracking). A loja que enviou o pedido informa esse número no e-mail de confirmação de envio ou na página do seu pedido.
@@ -88,7 +88,7 @@ Conforme divulgado na [página de contato da J&T Austrália](https://www.jtexpre
 - **Telefone:** `13 18 18`, horário de atendimento das `08:00` às `20:00` (a página não especifica os dias da semana).
 - **E-mail:** `service@jtexpress.au`.
 
-A mesma página traz endereços voltados a empresas (`business@jtexpress.au`) e interessados em ser parceiros de entrega (`partner@jtexpress.au`). O aviso de privacidade informa que os centros de atendimento e suporte ao cliente da J&T ficam na Malásia e nas Filipinas.
+A mesma página traz um endereço voltado a empresas (`business@jtexpress.au`). O aviso de privacidade informa que os centros de atendimento e suporte ao cliente da J&T ficam na Malásia e nas Filipinas.
 
 Em pedidos de lojas online, notifique sempre o vendedor; em marketplaces, use a ajuda da página do pedido. Quando a encomenda para de atualizar, o link "Pedir ajuda a J&T Express Australia" no Peek abre diretamente a página de contato da J&T.
 
@@ -128,7 +128,7 @@ Sim. O aviso de privacidade da J&T informa que os motoristas fotografam o pacote
 
 :::sources
 - [J&T Express Australia: Track & Trace](https://www.jtexpress.au/tracking) – rastreador oficial, tracking/waybill number e `No tracking records yet`
-- [J&T Express Australia: Contact Us](https://www.jtexpress.au/contact) – telefone `13 18 18`, horário de atendimento e e-mails de suporte, comercial e parceiros
+- [J&T Express Australia: Contact Us](https://www.jtexpress.au/contact) – telefone `13 18 18`, horário de atendimento e e-mails de suporte e comercial
 - [J&T Express Australia: Delivery Partners](https://www.jtexpress.au/career) – parceiros de entrega e coleta de última milha na Austrália
 - [J&T Express Australia: About Us](https://www.jtexpress.au/about) – grupo J&T Express (`01519.HK`), fundado na Indonésia em 2015
 - [J&T Express Australia: Privacy Notice](https://www.jtexpress.au/privacy-policy) – razão social em Villawood NSW, comprovante fotográfico por SMS, `dataprotection@jtexpress.au` e atendimento na Malásia e Filipinas

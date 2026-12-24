@@ -3,7 +3,7 @@ title: Rastreio Aramex Nova Zelândia: números, estados, contactos
 description: Rastreia uma encomenda Aramex New Zealand (ex-Fastway): formato do número, estados em português, entrega falhada, zonas rurais e depósitos.
 slug: rastreio-aramex-nova-zelandia
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A Aramex New Zealand, anteriormente Fastway Couriers, é uma rede de estafetas em franchising que entrega encomendas de lojas desde Kaitaia até Bluff. Podes acompanhar uma encomenda com o número de etiqueta em [aramex.co.nz](https://www.aramex.co.nz/tools/track/) ou colando-o na caixa acima. Como a loja cria a etiqueta, o número aparece no email de envio ou na página da encomenda.
@@ -91,7 +91,7 @@ O Peek mostra o estado, o depósito de cada registo num mapa e o dia estimado qu
 
 Para encomendas rurais entregues à NZ Post com etiqueta NZ Post, o Peek mostra «Entrega: NZ Post» e pode acompanhar aí mantendo os registos da Aramex. Os registos nacionais são lidos na hora de Auckland e mostrados no teu fuso horário (o histórico termina com «Horas no teu fuso horário:» seguido do nome); registos do estrangeiro sem fuso são lidos na hora do local (ou de um fuso do país).
 
-Enquanto mantiveres a encomenda aberta no Peek — ou no dia da entrega com as notificações ligadas — o Peek consulta diretamente a Aramex New Zealand até de 10 em 10 minutos, e até de 2 em 2 minutos a partir das 6h da Nova Zelândia no dia em que sai para entrega (`Onboard for delivery` ou `In transit with our freight partners`), enquanto o rastreio da Aramex responder. Fora disso, e após dois dias sem novidades (12 horas em «Etiqueta criada» ou «Aceite pela transportadora»), verifica de hora em hora. Nas notificações, escolhe «Todos os registos», «Passos importantes» ou «Só a entrega». Após quatro dias sem novidades numa encomenda em «Etiqueta criada», «Aceite pela transportadora» ou «Em trânsito», o Peek mostra na tua lista o dia do último registo («Sem atualizações desde …») e no ecrã da encomenda «É habitual uma encomenda ficar sem novidades em voos longos, na alfândega ou ao fim de semana.», com a ligação «Pede ajuda a Aramex New Zealand» para os contactos apenas nesse aviso.
+Enquanto tiveres a encomenda aberta no ecrã — ou no dia da entrega com as notificações ligadas — o Peek consulta a Aramex New Zealand até de 10 em 10 minutos, e até de 2 em 2 minutos a partir das 6h da Nova Zelândia quando está em distribuição, enquanto o rastreio da Aramex responder. Fora disso, verifica de hora em hora, e só de 6 em 6 horas se ela estiver há sete dias em «Etiqueta criada» ou se as suas notificações estiverem desativadas e ninguém tiver aberto o Peek nem a respetiva ligação na última hora. Nas notificações, escolhe «Todos os registos», «Passos importantes» ou «Só a entrega». Após quatro dias sem novidades numa encomenda em «Etiqueta criada», «Aceite pela transportadora» ou «Em trânsito», o Peek mostra na tua lista o dia do último registo («Sem atualizações desde …») e no ecrã da encomenda «É habitual uma encomenda ficar sem novidades em voos longos, na alfândega ou ao fim de semana.», com a ligação «Pede ajuda a Aramex New Zealand» para os contactos apenas nesse aviso.
 
 ## Perguntas sobre o rastreio Aramex NZ
 

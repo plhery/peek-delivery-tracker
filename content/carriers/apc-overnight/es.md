@@ -3,7 +3,7 @@ title: Seguimiento APC Overnight: números, estados y entregas
 description: Sigue un paquete de APC: número de envío de 7 dígitos y de 22 dígitos, qué significa Carded, reprogramar una entrega fallida y contactar con tu depósito.
 slug: seguimiento-apc-overnight
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 APC Overnight, que ahora se presenta como The APC, es la mayor red independiente de paquetería del Reino Unido: más de 90 depósitos de gestión local que entregan en su mayoría al siguiente día laborable. Sigue un paquete en APC Choice con el número de envío y tu código postal, o pega el número largo o el enlace de seguimiento en el cuadro de arriba. Encontrarás el número en la confirmación de envío del remitente, en un correo o SMS de APC o de la tienda, o en la tarjeta de aviso «Sorry we missed you» de APC.
@@ -59,7 +59,7 @@ APC Choice te permite hacer cambios hasta que el paquete se entrega, incluso des
 
 **Lugar seguro:** APC solo puede dejar un paquete sin firma con permiso del remitente, o tuyo a través de APC Choice cuando esté permitido. Las direcciones comerciales no tienen opción de lugar seguro ni de vecino, y allí los intentos comienzan a partir de las 8:00 (hora británica).
 
-**Tras una tarjeta de aviso:** los conductores no pueden volver a intentarlo el mismo día, y tampoco es posible recogerlo en el depósito ese día. Puedes reprogramar una vez más tras el primer intento. Una entrega reprogramada mantiene el mismo servicio; pasar a horario garantizado o entrega en sábado debe solicitarlo el remitente.
+**Tras una tarjeta de aviso:** los conductores no pueden volver a intentarlo el mismo día, y tampoco es posible recogerlo en el depósito ese día. Puedes reprogramar una vez más tras el primer intento; si elegiste mal la fecha, pide a tu depósito local que la cambie. Una entrega reprogramada mantiene el mismo servicio; pasar a horario garantizado o entrega en sábado debe solicitarlo el remitente.
 
 **Recogida en depósito:** solicítala antes de las 19:00 (hora británica) para recoger al día siguiente y lleva documento de identidad y justificante de domicilio. Comprueba primero el horario de apertura del depósito.
 

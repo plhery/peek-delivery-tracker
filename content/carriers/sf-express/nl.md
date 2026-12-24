@@ -3,7 +3,7 @@ title: SF Express volgen: vrachtbrieven, statussen en bezorging
 description: Volg een SF Express (顺丰)- of SF International-pakket: 12-cijferige of SF + 13-cijferige nummers, betekenis van "Accepted", levertijden en 95338.
 slug: sf-express-pakket-volgen
 published: 2026-12-02
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 SF Express (顺丰, opgericht in 1993 in Shenzhen) en SF International verzenden pakketten binnen het Chinese vasteland, Hongkong, Taiwan en wereldwijd. Volg je 12-cijferige vrachtbrief of `SF` + 13 cijfers op [sf-express.com](https://www.sf-express.com/chn/en), [hk.sf-express.com](https://hk.sf-express.com/hk/en/waybill/list), [htm.sf-express.com](https://htm.sf-express.com/tw/en/dynamic_function/waybill/) of in het vak hierboven; hieronder vind je statusbetekenissen (inclusief waarom `Accepted` bezorgd betekent), richtlijnen voor de transittijd en regionale hulplijnen.
@@ -87,7 +87,7 @@ Zoals gelezen op 10 november 2026 vermeldt SF International deze lijnen, met ope
 - **Australië**: 1300 148 168, maandag t/m vrijdag 09:00 tot 17:00.
 - **VK**: SF vermeldt geen telefoonlijn; de Britse site geeft het e-mailadres uk_csd@sf-express.com. Er is ook geen Ierse lijn.
 - **Europa**: de Europese site van SF International geeft, zoals gelezen op 10 november 2026, een WhatsApp-lijn, +31 6 43249528, maandag t/m vrijdag 9:00 tot 17:00 (zonder vermelding van een tijdzone), gesloten in het weekend en op feestdagen.
-- **Chinees vasteland**: 95338, of +86 755 95338 vanuit het buitenland, elke dag 08:00 tot 21:00.
+- **Chinees vasteland**: 95338, of +86 755 95338 vanuit het buitenland, elke dag 08:00 tot 21:00 (09:00 tot 20:00 voor E-Parcel en E-Commerce Express).
 - **Hongkong**: 273 00 273, of +852 2730 0273, maandag t/m vrijdag 08:00 tot 20:30, weekend en feestdagen 08:00 tot 20:00.
 - **Taiwan**: 412 8830 (draai vanaf een mobiele telefoon eerst 02), maandag t/m vrijdag 08:00 tot 20:00, zaterdag 08:00 tot 17:30.
 

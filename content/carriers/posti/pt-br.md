@@ -3,7 +3,7 @@ title: Rastreamento Posti: código JJFI, status e armários
 description: Rastreie encomendas dos Correios da Finlândia (Posti): formato JJFI, status em inglês, prazo nos armários, alfândega e atendimento ao cliente.
 slug: rastreamento-posti
 published: 2026-11-25
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A Posti é a empresa postal e de encomendas da Finlândia. Rastreie um pacote na [página de rastreamento da Posti](https://www.posti.fi/en/tracking) ou no aplicativo OmaPosti usando o código do item (*item ID*), ou cole o código na caixa acima. O número vem do remetente e também aparece no aviso de chegada da Posti no OmaPosti, por SMS ou por e-mail.
@@ -68,7 +68,7 @@ O rastreamento da Posti exibe os textos em inglês, finlandês ou sueco conforme
 
 **Danificada.** Avise o motorista no recebimento, tire fotos, preencha o formulário de item danificado da Posti e informe o remetente.
 
-**Alfândega.** Pacotes vindos de fora da UE (ou de territórios fora da área fiscal da UE, como Ilhas Åland ou Ilhas Canárias) podem precisar de desembaraço no site da Alfândega Finlandesa ou no OmaPosti, aguardando até 20 dias no armazém da Posti antes de retornar. Quando há tributos no desembaraço, a Posti cobra taxa de manuseio de €3,10 (€3,30 no posto), paga no próprio site da Posti. Desde 1º de novembro de 2026, a Alfândega Finlandesa também cobra €2 por item de mercadoria em compras online. Para compras abaixo de €150 cujo IVA a loja cobrou no checkout (IOSS), o remetente realiza o desembaraço e você nada paga na chegada; se faltarem os dados de pagamento do imposto e da taxa, a Posti devolve o pacote ao remetente. As tarifas atuais constam na [página aduaneira da Posti](https://www.posti.fi/en/receiving/customs-clearance).
+**Alfândega.** Pacotes vindos de fora da UE (ou de territórios fora da área fiscal da UE, como Ilhas Åland ou Ilhas Canárias) podem precisar de desembaraço no site da Alfândega Finlandesa ou no OmaPosti, aguardando até 20 dias no armazém da Posti antes de retornar. Quando há tributos no desembaraço, a Posti cobra taxa de manuseio de €3,10 (€3,30 no posto), paga no próprio site da Posti. Desde 1º de julho de 2026, compras de fora da UE de até €150 pagam ainda €3 de imposto de importação por item de mercadoria e, desde 1º de novembro de 2026, a Alfândega Finlandesa também cobra €2 por item de mercadoria em compras online. Para compras abaixo de €150 cujo IVA a loja cobrou no checkout (IOSS), o remetente realiza o desembaraço e você nada paga na chegada. Se a loja não enviou todos os dados aduaneiros, você mesmo faz o desembaraço e paga o IVA de novo; se faltarem os dados de pagamento do imposto e da taxa, a Posti devolve o pacote ao remetente. As tarifas atuais constam na [página aduaneira da Posti](https://www.posti.fi/en/receiving/customs-clearance).
 
 > A Posti nunca envia link para pagar alfândega ou taxa de manuseio. Mensagens falsas podem até incluir um código real: apague sem abrir o link.
 

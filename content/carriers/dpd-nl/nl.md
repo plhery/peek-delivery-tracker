@@ -3,7 +3,7 @@ title: DPD Nederland volgen — pakketnummer, tijdvak en contact
 description: Volg je DPD Nederland pakket: 14-cijferig pakketnummer, 1-uurs tijdvak, myDPD wijzigen, 1.500 Parcel Points, 5 dagen kluis, invoer en 085-0022222.
 slug: dpd-nederland-volgen
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-24
 ---
 
 **DPD Nederland** (*DPD (Nederland) B.V.*) is de Nederlandse pakketvervoerder binnen het internationale DPD-netwerk voor zakelijke en particuliere pakketten in Nederland ([dpd.com/nl/nl/ontvangen](https://www.dpd.com/nl/nl/ontvangen/)). Je volgt je pakket met het **14-cijferige pakketnummer** uit de e-mail van DPD via Track & Trace op `dpd.nl`, in de myDPD-app of door het nummer hierboven in te plakken.
@@ -20,7 +20,7 @@ DPD's eigen tracker accepteert ook een referentienummer (zoals op een niet-thuis
 
 ## Wat betekenen de trackingstatussen van DPD Nederland?
 
-Peek leest DPD's mijlpalen in het Engels uit en toont elke stap eenmalig met de laatste bekende datum (in Nederlandse tijd, tenzij DPD een andere tijdzone noemt):
+Peek leest de stappen van DPD in het Engels. Zonder postcode geeft DPD elke stap maar één keer, met de laatste datum en zonder plaats; met de postcode van het bezorgadres geeft DPD zijn volledige scangeschiedenis met plaatsen vrij. DPD's tijden zijn Nederlandse tijd, tenzij DPD een andere tijdzone noemt:
 
 | Status (zoals Peek die toont) | Betekenis in het Nederlands |
 | --- | --- |
@@ -60,7 +60,7 @@ Bij een zoekgeraakt of beschadigd pakket verwijst DPD je naar de webshop of verz
 
 Plak de 14 cijfers los in [Peek](/): met een teken erachter laat Peeks vervoerderscontrole DPD Nederland weg. In Nederland vraagt Peek DPD Netherlands vroeg. Je ziet "DPD Netherlands has this parcel." zodra DPD het pakket in Nederland plaatst. Zolang DPD het nog in een ander land plaatst, houdt Peek het niet voor een pakket van DPD Nederland: een pakket dat nog in Duitsland is, kan als pakket van [DPD Duitsland](carrier:dpd-de) verschijnen, en Peek volgt het dan van daar naar Nederland. Zie je "not found yet · Peek keeps checking", tik dan op "Change" en kies DPD Netherlands, of gebruik "Change carrier" bij een pakket dat al is toegevoegd (de app-interface van Peek is in het Engels). Een myDPD-link van `www.dpdgroup.com/nl/` met `parcelNumber=` werkt ook en noemt DPD Netherlands meteen.
 
-Peek leest DPD Nederland via de open-source [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/dpd-nl) zonder postcode, en toont de status, de stappen in de woorden van de tabel hierboven, de verwachte bezorgdag en de bezorgtijd. Zonder postcode geeft DPD alleen zijn korte samenvatting, dus vraagt Peek ook trackingdiensten en toont het hun uitgebreidere geschiedenis als een van hen die heeft.
+Peek leest DPD Nederland via de open-source [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/dpd-nl) en toont de status, de stappen in de woorden van de tabel hierboven, de verwachte bezorgdag en de bezorgtijd. Vul je in het optionele veld "Delivery postcode" je postcode in, dan toont Peek de volledige scangeschiedenis van DPD met plaatsen, en het tijdvak, de afzender, het gewicht en het afhaalpunt als DPD die geeft. Wijst DPD de postcode af, dan blijft het bij de samenvatting. Zonder postcode geeft DPD alleen die korte samenvatting, dus vraagt Peek ook trackingdiensten en toont het hun uitgebreidere geschiedenis als een van hen die heeft.
 
 Soms geeft DPD Nederland een pakket door aan het DPD-bedrijf in een ander land: [DPD Duitsland](carrier:dpd-de), [DPD Frankrijk](carrier:dpd-fr), [DPD UK](carrier:dpd-uk), [DPD Ierland](carrier:dpd-ie), [DPD Polen](carrier:dpd-pl), [DPD Portugal](carrier:dpd-pt), [DPD Oostenrijk](carrier:dpd-at), [DPD Zwitserland](carrier:dpd-ch), [SEUR](carrier:seur) in Spanje of [BRT](carrier:brt) in Italië. Zodra DPD meldt dat het pakket in een bezorgdepot in een van die landen is, of verder, vraagt Peek dat bedrijf met hetzelfde nummer. Het volgt dat bedrijf zodra het een scan heeft die even recent is als de laatste van DPD Nederland. Tot dan volgt Peek DPD Nederland, en de kaart van het pakket noemt al het bedrijf dat bezorgt.
 

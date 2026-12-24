@@ -3,7 +3,7 @@ title: Seguimento SF Express: número de carta, estados e entrega
 description: Segue uma encomenda SF Express vinda da China: número de 12 dígitos ou com SF, significado dos estados, entrega da SF International, alfândega e contactos.
 slug: seguimento-sf-express
 published: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A SF Express (顺丰, abreviada SF) é uma empresa chinesa de logística fundada em 1993, com sede em Shenzhen. O seu braço internacional, a SF International, envia encomendas para o estrangeiro para empresas, lojas online e clientes particulares. Cada site regional da SF tem a sua própria página de pesquisa: www.sf-express.com para a China continental, htm.sf-express.com para Taiwan e www.sf-international.com para a rede internacional. Também podes colar o número na caixa acima.
@@ -80,7 +80,7 @@ Em 17 de novembro de 2026, a SF International não indica qualquer linha telefó
 
 Na página mundial de contactos da SF International constam entre outras estas linhas telefónicas, em hora local (China, Hong Kong e Taiwan estão 8 horas à frente de Portugal continental e Madeira no inverno e 7 no verão):
 
-- **China continental**: `95338`, ou `+86 755 95338` a partir do estrangeiro, todos os dias das 8:00 às 21:00.
+- **China continental**: `95338`, ou `+86 755 95338` a partir do estrangeiro, todos os dias das 8:00 às 21:00 (das 9:00 às 20:00 para E-Parcel e E-Commerce Express).
 - **Hong Kong**: `273 00 273`, ou `+852 2730 0273`, de segunda a sexta-feira das 8:00 às 20:30, fins de semana e feriados das 8:00 às 20:00.
 - **Taiwan**: `412 8830` (marcando `02` antes a partir de telemóvel), ou `+886 412 8830` do estrangeiro segundo a SF, de segunda a sexta-feira das 8:00 às 20:00 e ao sábado das 8:00 às 17:30.
 

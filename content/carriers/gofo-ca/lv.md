@@ -3,7 +3,7 @@ title: GOFO Canada sekošana: GFCA numuri, statusi un kavēšanās
 description: Sekojiet GOFO pakai Kanādā: kā izskatās GFCA numurs, ko nozīmē GOFO skenēšanas Peek un ko darīt kavēšanās, neveiksmīgas piegādes vai pazušanas gadījumā.
 slug: gofo-canada-sutijuma-sekosana
 published: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-24
 ---
 
 GOFO Canada ir paku pārvadātāja GOFO Kanādas tīkls — uzņēmumam ir tīkli vairākās valstīs, un tas izmanto to pašu izsekošanas sistēmu kā GOFO Amerikas Savienotajās Valstīs. GOFO norāda, ka tā Kanādas tīkls darbojas Toronto un Vankūverā un pārklājums turpina paplašināties. Tā numuri sākas ar `GFCA`: izsekojiet vienu GOFO Kanādas izsekošanas lapā vietnē gofo.com vai ielīmējiet to lodziņā augstāk. Vēl nav numura? Skatiet [kā atrast izsekošanas numuru](guide:find-tracking-number).
@@ -55,8 +55,8 @@ Kavēta, pazuduša vai bojāta pasūtījuma gadījumā sāciet ar veikalu, kas t
 
 Piegādes problēmas vai izsekošanas jautājuma gadījumā GOFO norāda šos kanālus savā [Kanādas klientu atbalsta lapā](https://www.gofo.com/ca/customer-service):
 
-- **E-pasts:** cs@mail.gofo.com
-- **Tālrunis (tālruņa līnija saņēmējiem):** +1 (949) 688-6032, no pirmdienas līdz piektdienai 9:00–21:00, sestdienās un svētdienās 11:00–19:00 pēc Austrumu laika (Eastern Time).
+- **E-pasts:** tracking@mail.gofo.com sūtījumu izsekošanai un complaints@mail.gofo.com sūdzībām; atbildēs uz biežāk uzdotajiem jautājumiem GOFO norāda arī cs@mail.gofo.com
+- **Tālrunis (tālruņa līnija saņēmējiem):** +1 (949) 688-6032, no pirmdienas līdz piektdienai 9:00–21:00, sestdienās un svētdienās 11:00–19:00 (GOFO laika joslu nenorāda).
 - **WhatsApp:** +1 (787) 469-5811, no pirmdienas līdz piektdienai 9:00–21:00, sestdienās un svētdienās 11:00–20:00 pēc Austrumu laika (Eastern Time).
 - **Tiešsaistē:** pieprasījuma veidlapa, kurā prasa pavadzīmes numuru, un čats — abi tajā pašā lapā.
 

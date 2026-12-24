@@ -3,7 +3,7 @@ title: Rastreamento Packeta (Zásilkovna): códigos Z e pontos
 description: Rastreie encomendas da Packeta (Zásilkovna): formato do código Z, status explicados, prazo em pontos e Z-BOX, danos e telefones de atendimento.
 slug: rastreamento-packeta
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A Packeta é a marca do grupo por trás da Zásilkovna, seu nome na República Tcheca, com envios para 33 países. Você pode rastrear um volume na [página de rastreamento da Packeta](https://tracking.packeta.com/en/), no aplicativo Packeta ou na caixa acima. O código consiste em `Z` seguido de dez dígitos e aparece no e-mail, no SMS ou no app da Packeta.
@@ -48,7 +48,7 @@ A Packeta também exibe um status geral: `The package has been delivered` (retir
 
 A Packeta informa prazo de **7 dias** para retirada, com o código do SMS ou e-mail, permitindo prorrogar duas vezes gratuitamente. Na República Tcheca isso totaliza 7 + 7 + 7 (até 21 dias), e um documento com seu nome substitui o código. Na Polônia, um SMS para a Packeta estende gratuitamente até 21 dias. A prorrogação é feita na página de rastreamento ou no app; no Natal o prazo pode ser menor. Na Hungria, os termos preveem 5 dias (máximo 7) de 1º de outubro a 20 de janeiro, e 7 dias (máximo 21) no resto do ano. Na Romênia, os termos citam 7 dias (4 mais 1 mediante pedido de 1º de outubro a 20 de janeiro), enquanto packeta.ro afirma que responder ao SMS prorroga gratuitamente até 21 dias. Terceiros podem retirar com seu código.
 
-**Lockers Z-BOX** (República Tcheca, Eslováquia, Romênia) abrem 24 horas pelo app via Bluetooth; os da Hungria viraram FOXPOST Z-BOX em 2026 e passaram a usar o app FOXPOST; na República Tcheca também é possível digitar um código de seis dígitos no teclado. Na República Tcheca o pacote aguarda 2 dias corridos (mais 1 se prorrogado); na Romênia os termos citam 48 horas e o FAQ cita 2 dias mais 1.
+**Lockers Z-BOX** (República Tcheca, Eslováquia, Romênia) abrem 24 horas pelo app via Bluetooth; os da Hungria viraram [FOXPOST Z-BOX](https://foxpost.hu/a-box-es-z-box-utmutato) em 2026, abrem com o código de seis dígitos do aviso ou com o app FOXPOST e guardam o pacote por 5 dias; na República Tcheca também é possível digitar um código de seis dígitos no teclado. Na República Tcheca o pacote aguarda 2 dias corridos (mais 1 se prorrogado); na Romênia os termos citam 48 horas e o FAQ cita 2 dias mais 1.
 
 **Entrega em domicílio.** Motoristas próprios da Packeta entregam na República Tcheca e na Eslováquia, diz packeta.com (já o FAQ de packeta.de cita motoristas próprios só na República Tcheca e parceiros nos demais países). Eles enviam uma janela de entrega (o site eslovaco dá previsão por minuto e rastreamento ao vivo na última hora); se não houver ninguém, o volume pode seguir ao ponto de retirada mais próximo. Na República Tcheca, o motorista liga duas vezes na chegada e faz uma tentativa no endereço: pacotes não entregues vão ao ponto mais próximo com vaga, disponíveis ainda no mesmo dia. Na Romênia, packeta.ro informa que o entregador liga antes; em outros países, parceiros locais podem entregar.
 

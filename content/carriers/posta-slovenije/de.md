@@ -3,7 +3,7 @@ title: Pošta Slovenije Sendungsverfolgung: Status und Kontakt
 description: Pošta Slovenije Paket verfolgen: 13-stellige Nummer, Bedeutung der englischen Status, PS Paketomat, Lagerfristen, Reklamation und Kontakt.
 slug: posta-slovenije-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Pošta Slovenije (auf Englisch Post of Slovenia) ist die nationale Post Sloweniens. Verfolge dein Paket auf der [MojaPošta-Trackingseite](https://moja.posta.si/tracking), die einen Sprachschalter für Englisch bietet, in der MojaPošta-App oder indem du die Nummer oben einfügst. Die Nummer steht meist in der Nachricht des Absenders, etwa in der Versandmail des Shops.
@@ -61,7 +61,7 @@ Danach geht das Paket zurück an den Absender.
 
 Pošta Slovenije stellt die meisten Inlandssendungen am Tag nach der Aufgabe (D+1) zu, spätestens innerhalb von drei Tagen (D+3). Im Ausland hängt das Tracking davon ab, ob die dortige Post Daten übermittelt. Bewegt sich tagelang nichts, siehe [Sendungsverfolgung aktualisiert sich nicht](guide:tracking-not-updating).
 
-**Zoll.** Waren von außerhalb der EU durchlaufen den Zoll. Wenn Pošta Slovenije Daten anfordert, übermittle sie rasch, am besten online. Die Verzollungsgebühr für Sendungen bis 150 € beträgt 6,50 € bei Online-Zahlung oder 9,00 € bei Zustellung; die slowenische Finanzverwaltung (FURS) erhebt eine vorübergehende Abgabe von 3 € pro Warenart zuzüglich Mehrwertsteuer. Mehr unter [Pakete beim Zoll](guide:customs).
+**Zoll.** Waren von außerhalb der EU durchlaufen den Zoll. Wenn Pošta Slovenije Daten anfordert, übermittle sie rasch, am besten online. Die Verzollungsgebühr für Sendungen bis 150 € beträgt 6,50 € bei Online-Zahlung oder 9,00 € bei Zustellung; die slowenische Finanzverwaltung (FURS) erhebt eine vorübergehende Abgabe von 3 € pro Warenart, seit 1. November 2026 [eine EU-Bearbeitungsgebühr von 2 € pro Warenart](https://www.gov.si/novice/2026-10-15-za-spletne-posiljke-iz-drzav-zunaj-evropske-unije-dodatna-pristojbina-dveh-evrov/) und die Mehrwertsteuer. Mehr unter [Pakete beim Zoll](guide:customs).
 
 **Reklamationen.** Prüfe zuerst erneut den Status und reiche dann eine Reklamation online nach Login auf posta.si oder in einer Postfiliale ein (Formular P-105 Inland, CN-08 Ausland) – innerhalb von 3 Monaten ab Aufgabe (6 Monate im Ausland). Schäden oder fehlenden Inhalt meldest du sofort oder binnen 30 Tagen ab Zustellung samt Verpackung. Auch der Empfänger darf statt des Absenders reklamieren. Pošta Slovenije antwortet schriftlich innerhalb von 15 Tagen (2 Monate international); bleibt die Antwort aus, kannst du innerhalb der nächsten 15 Tage Beschwerde bei der Regulierungsbehörde AKOS einlegen.
 
@@ -98,7 +98,7 @@ Ja, mit seiner Postnummer: Das Tracking zeigt Sendungen aus dem Ausland, sobald 
 
 ### Wie lange lagert Pošta Slovenije ein Paket?
 
-8 Tage in der Postfiliale bei den meisten Online-Shop-Paketen, 15 Tage bei Universaldienst-Sendungen. Im PS Paketomat 60 Stunden, danach 5 Tage in der Postfiliale.
+8 Tage in der Postfiliale bei MojPaket-Paketen, die Shops mit Vertrag verschicken, 15 Tage bei Universaldienst-Sendungen. Im PS Paketomat 60 Stunden, danach 5 Tage in der Postfiliale.
 
 ### Warum steht dort „picked up“, obwohl ich das Paket nicht habe?
 

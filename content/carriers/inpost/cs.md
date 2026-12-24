@@ -3,7 +3,7 @@ title: Sledování InPost: čísla, stavy a vyzvednutí v boxu
 description: Sleduj zásilku InPost ve Spojeném království, Polsku, Itálii nebo Portugalsku: čísla JD/JJD/8YDR a 24 číslic, Yodel by InPost, 3–5 dnů v boxu a podpora.
 slug: inpost-sledovani-zasilek
 published: 2026-10-11
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Sleduj zásilku InPost (nebo Yodel by InPost) ve Spojeném království, Polsku, Itálii nebo Portugalsku vložením sledovacího čísla (`JD`/`JJD` + 16 číslic, `8YDR` + 9 číslic, 24 číslic nebo 8 číslic) do pole výše nebo na místním webu InPost, například [inpost.co.uk/tracking](https://inpost.co.uk/tracking). Sledovací číslo získáš od obchodu nebo prodejce — tvůj kód pro vyzvednutí v boxu (9 číslic ve Spojeném království, 6místný PIN v Portugalsku) box otevře až po doručení zásilky (ve Spojeném království máš na vyzvednutí 3 dny a v Itálii zhruba 3).
@@ -72,12 +72,12 @@ Poté se vrací odesílateli; InPost Itálie za to nic neúčtuje a ve Spojeném
 
 ## Zákaznický servis a telefonní číslo InPost
 
-Podle údajů z 9. listopadu 2026:
+Podle údajů z 24. prosince 2026:
 
 - **Spojené království:** 0330 335 0950 za místní tarif tvé sítě, pondělí až pátek 7:00–22:00, víkendy 8:00–20:00, nebo „Leave a message“ na [stránce nápovědy InPost](https://inpost.co.uk/yodel-help).
 - **Polsko:** kontaktní formulář, AI chatovací asistent v aplikaci InPost Mobile, +48 722 444 000 nebo +48 746 600 000, případně dopis na adresu InPost sp. z o.o., ul. Pana Tadeusza 4, 30-727 Kraków.
 - **Itálie:** +39 0238582894, pondělí až sobota 8:00–20:00, nebo [inpost.it/contatti-e-assistenza](https://inpost.it/contatti-e-assistenza).
-- **Portugalsko:** 211 245 624, v pracovní dny 9:00–18:00.
+- **Španělsko a Portugalsko:** ve Španělsku 900 900 137 (zdarma, jen ze Španělska) nebo +34 938 16 62 34 z kterékoli země, pondělí až pátek 8:30–20:30 a sobota 9:00–13:00; v Portugalsku 211 245 624, v pracovní dny 9:00–18:00.
 
 ## Sledování zásilky InPost s Peek
 

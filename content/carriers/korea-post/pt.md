@@ -3,7 +3,7 @@ title: Rastreio Korea Post: códigos EMS KR, 13 dígitos e ajuda
 description: Rastreia uma encomenda Korea Post (ePOST): códigos S10 em KR, números internos de 13 dígitos, estados EMS e coreanos, alfândega, prazos e apoio.
 slug: rastreio-korea-post
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A Korea Post (*우정사업본부*, portal online *ePOST* / *인터넷우체국*) é o operador postal nacional da Coreia do Sul, sob o Ministério da Ciência e TIC. Assegura entregas internas de encomendas e correio registado em toda a Coreia do Sul, bem como serviços internacionais **EMS** (Express Mail Service para mais de 100 destinos, além de mais de 70 países via EMS Premium), **K-Packet** e correio registado ou encomendas aéreas internacionais. Podes verificar envios internacionais no [rastreio EMS em inglês da Korea Post](https://trace.epost.go.kr/xtts/tt/epost/ems/ems_eng.jsp), consultar encomendas internas no [rastreio nacional ePOST](https://service.epost.go.kr/iservice/usr/trace/usrtrc001k01.jsp) ou colar o número de rastreio na caixa acima.
@@ -15,7 +15,7 @@ Procura o código no recibo dos correios, na página da encomenda da loja corean
 | Formato (inventado) | O que é |
 | --- | --- |
 | `EM482917367KR` | Envio internacional **EMS** de mercadorias (formato UPU S10 terminado em `KR`; documentos começam normalmente por `EE`). |
-| `RR482917367KR` | Correio registado internacional ou envio K-Packet (formato UPU S10: 2 letras + 9 dígitos com dígito de controlo + `KR`). |
+| `RR482917367KR` | Correio registado internacional (formato UPU S10: 2 letras + 9 dígitos com dígito de controlo + `KR`). |
 | `6482917364058` | Número interno sul-coreano de 13 dígitos para correio registado ou encomenda (começa por um dígito de `1` a `6`). Partilha o formato numérico de 13 dígitos com [Correos de Chile](carrier:correos-chile), [Delhivery](carrier:delhivery), [Econt](carrier:econt), [Paquetexpress](carrier:paquetexpress) e outras transportadoras. |
 
 Na [apresentação EMS da Korea Post](https://ems.epost.go.kr/front.Introduction01.postal), o prefixo `EE` identifica documentos EMS (isentos de inspeção aduaneira de mercadorias), enquanto o prefixo `EM` identifica envios EMS de mercadorias. Para outros códigos postais internacionais, consulta [formatos de números de rastreio](guide:tracking-number-formats).
@@ -76,7 +76,7 @@ Podes escolher alertas para «Todos os registos», «Passos importantes» ou «S
 
 ### O que significam `EE...KR`, `EM...KR` e `RR...KR`?
 
-São números postais internacionais UPU S10 de 13 caracteres expedidos a partir da Coreia do Sul: `EE` é usado para documentos EMS, `EM` para encomendas EMS com mercadorias e `RR` (ou outros prefixos `R`/`C`/`L`) para correio registado, K-Packet e encomendas internacionais.
+São números postais internacionais UPU S10 de 13 caracteres expedidos a partir da Coreia do Sul: `EE` é usado para documentos EMS, `EM` para encomendas EMS com mercadorias e `RR` para correio registado internacional.
 
 ### Porque é que a minha encomenda EMS da Korea Post parou de atualizar depois de sair do aeroporto?
 

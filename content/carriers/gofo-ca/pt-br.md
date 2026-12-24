@@ -3,7 +3,7 @@ title: Rastreamento GOFO Canada: códigos GFCA, status e atrasos
 description: Rastreie um pacote da GOFO no Canadá: formato do código GFCA, significado dos status no Peek, o que fazer com atraso, entrega não realizada ou extravio.
 slug: rastreamento-gofo-canada
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-24
 ---
 
 A GOFO Canada é a rede canadense da GOFO, transportadora de encomendas presente em vários países, e opera o mesmo sistema de rastreamento da GOFO nos Estados Unidos. A GOFO informa que sua rede no Canadá já funciona em Toronto e Vancouver, com ampliação de cobertura em andamento. Seus códigos começam com `GFCA`: rastreie na página canadense da GOFO em gofo.com ou cole o código na caixa acima. Ainda sem número? Veja [como encontrar um código de rastreamento](guide:find-tracking-number).
@@ -55,8 +55,8 @@ Para pedidos atrasados, perdidos ou avariados, comece pela loja que enviou e ten
 
 Para problemas de entrega ou dúvidas de rastreamento, a GOFO lista estes canais na [página de atendimento no Canadá](https://www.gofo.com/ca/customer-service):
 
-- **E-mail:** cs@mail.gofo.com
-- **Telefone (linha direta para destinatários):** +1 (949) 688-6032, de segunda a sexta-feira das 9h às 21h, sábados e domingos das 11h às 19h (horário do Leste).
+- **E-mail:** tracking@mail.gofo.com para rastreamento e complaints@mail.gofo.com para reclamações; nas perguntas frequentes, a GOFO também cita cs@mail.gofo.com
+- **Telefone (linha direta para destinatários):** +1 (949) 688-6032, de segunda a sexta-feira das 9h às 21h, sábados e domingos das 11h às 19h (a GOFO não informa o fuso horário).
 - **WhatsApp:** +1 (787) 469-5811, de segunda a sexta-feira das 9h às 21h, sábados e domingos das 11h às 20h (horário do Leste).
 - **Online:** formulário de consulta (que pede o número do waybill) e chat, ambos na mesma página.
 

@@ -3,7 +3,7 @@ title: Suivi Helthjem : statuts, points de retrait et contact
 description: Suivre un colis Helthjem en Norvège : où trouver le numéro, sens des statuts norvégiens, livraisons de nuit, points de retrait et contacts.
 slug: suivi-helthjem
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-24
 ---
 
 Helthjem est un service norvégien de livraison de colis pour les boutiques en ligne : il dépose les colis sur ton paillasson ou dans ta boîte aux lettres, y compris lors de tournées nocturnes, ou les achemine vers un point de retrait. Colle le numéro dans la case ci-dessus pour suivre le tien ; le propre site de Helthjem, `helthjem.no`, propose aussi une page de suivi. Comme Helthjem rédige son suivi en norvégien, les statuts sont traduits ci-dessous.
@@ -53,7 +53,7 @@ La page de suivi Helthjem affiche le statut du colis et ses scans avec leur lieu
 
 **Tournées nocturnes.** La veille d’une livraison à domicile, Helthjem programme le colis sur une tournée de nuit et l’annonce : `Planlagt levering natt til 8. oktober!` signifie qu’il part dans la nuit menant au 8 octobre. Aucun livreur ne l’a encore à ce moment-là.
 
-**Où il est laissé.** Sur ton paillasson (`Pakken er levert på dørmatten din!`) ou dans ta boîte aux lettres (`Pakken er levert i postkassen din!`). La page de suivi Helthjem peut afficher une photo du dépôt ; Peek ne l’affiche pas, vérifie donc sur le site de Helthjem.
+**Où il est laissé.** Sur ton paillasson (`Pakken er levert på dørmatten din!`) ou dans ta boîte aux lettres (`Pakken er levert i postkassen din!`). Le plus souvent, le livreur prend une photo du dépôt : tu la vois sur la page de suivi Helthjem une fois connecté avec Vipps. Peek ne l’affiche pas.
 
 **Points de retrait (*hentested*).** En 2023, Helthjem remettait des colis en magasin pour les colis volumineux, pour les clients préférant les retirer, et dans les zones non couvertes par ses distributeurs. Un colis dirigé vers un point de retrait affiche `På vei til hentested`, et Helthjem lui appose une nouvelle étiquette avec un nouveau numéro ; ton numéro initial continue de le retrouver. Une fois prêt, le statut passe à `Klar til henting` et la page Helthjem affiche le nom et l’adresse du point. S’il n’est pas retiré à temps, `Pakke ikke hentet` s’affiche et il repart à la boutique.
 
@@ -73,9 +73,9 @@ La page de suivi Helthjem affiche le statut du colis et ses scans avec leur lieu
 
 ## Service client et contact Helthjem
 
-Le site `helthjem.no` dispose d’une page d’aide et de contact. Après quatre jours sans nouveau scan avant la mise en livraison, la note de Peek propose un lien direct « Demande de l’aide à Helthjem » vers cette page. Pour la commande elle-même, un remboursement ou une réclamation, contacte la boutique : c’est elle qui a réservé Helthjem.
+Tu peux joindre Helthjem, en norvégien, au 400 64 009 (du lundi au vendredi de 8 h à 16 h, heure de Norvège) ou par le chat de [helthjem.no/kontakt-oss](https://helthjem.no/kontakt-oss) : des conseillers y répondent du lundi au vendredi de 8 h à 16 h et le samedi de 8 h à 13 h, un chatbot 24 h/24. Prépare ton numéro de suivi ou ton code de retrait. Après quatre jours sans nouveau scan avant la mise en livraison, la note de Peek propose un lien direct « Demande de l’aide à Helthjem » vers cette page. Pour la commande elle-même, un remboursement ou une réclamation, contacte la boutique : c’est elle qui a réservé Helthjem.
 
-> Nkom, l’autorité norvégienne des communications, recommande de se méfier de tout lien reçu par SMS, même lorsque tu attends un colis : ces liens mènent vers de fausses pages réclamant les données de ta carte, et un lien prétendant provenir d’une entreprise norvégienne sans domaine en `.no` appelle une vigilance accrue. La police conseille de chercher soi-même le site plutôt que d’utiliser le lien. Plus dans [arnaques aux faux SMS de livraison](guide:delivery-scam-texts).
+> Helthjem prévient qu’il ne demande jamais de données de carte par SMS ou e-mail et ne réclame rien de plus une fois qu’il a ton colis. Nkom, l’autorité norvégienne des communications, recommande de se méfier de tout lien reçu par SMS, même lorsque tu attends un colis : ces liens mènent vers de fausses pages réclamant les données de ta carte, et un lien prétendant provenir d’une entreprise norvégienne sans domaine en `.no` appelle une vigilance accrue. La police conseille de chercher soi-même le site plutôt que d’utiliser le lien. Plus dans [arnaques aux faux SMS de livraison](guide:delivery-scam-texts).
 
 ## Suivre un colis Helthjem avec Peek
 
@@ -107,7 +107,7 @@ Soit Helthjem ne connaît pas le numéro ou ne le conserve plus, soit il apparti
 
 ### Comment contacter Helthjem ?
 
-Par la page d’aide et de contact sur son site `helthjem.no`. Pour un remboursement ou une réclamation, contacte la boutique qui a expédié le colis.
+Appelle le 400 64 009 (du lundi au vendredi de 8 h à 16 h, heure de Norvège) ou utilise le chat de [helthjem.no/kontakt-oss](https://helthjem.no/kontakt-oss). Pour un remboursement ou une réclamation, contacte la boutique qui a expédié le colis.
 
 :::sources
 - [Brønnøysund Register Centre: Helthjem Netthandel AS](https://virksomhet.brreg.no/nb/oppslag/enheter/914919010) – société à Oslo, services postaux et de messagerie

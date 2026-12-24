@@ -3,7 +3,7 @@ title: InPost praćenje: brojevi, statusi i preuzimanje u paketomatu
 description: Prati InPost paket u Ujedinjenom Kraljevstvu, Poljskoj, Italiji ili Portugalu: JD/JJD/8YDR i 24 znamenke, Yodel by InPost, 3–5 dana u paketomatu i telefoni.
 slug: inpost-pracenje-posiljke
 published: 2026-10-11
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Prati paket InPost (ili Yodel by InPost) u Ujedinjenom Kraljevstvu, Poljskoj, Italiji ili Portugalu tako da zalijepiš svoj broj za praćenje (`JD`/`JJD` + 16 znamenki, `8YDR` + 9 znamenki, 24 znamenke ili 8 znamenki) u polje iznad ili na lokalnoj InPost stranici kao što je [inpost.co.uk/tracking](https://inpost.co.uk/tracking). Broj za praćenje dobivaš od trgovine ili prodavatelja — tvoj kod za otvaranje paketomata (9 znamenki u Ujedinjenom Kraljevstvu, 6-znamenkasti PIN u Portugalu) otvara paketomat tek kada paket stigne (imaš 3 dana za preuzimanje u Ujedinjenom Kraljevstvu i oko 3 u Italiji).
@@ -72,12 +72,12 @@ Zatim se vraća pošiljatelju; InPost Italija ti za to ništa ne naplaćuje, a u
 
 ## Korisnička služba i telefonski broj InPosta
 
-Prema podacima od 9. studenoga 2026.:
+Prema podacima od 24. prosinca 2026.:
 
 - **Ujedinjeno Kraljevstvo:** 0330 335 0950 po lokalnoj tarifi tvoje mreže, ponedjeljak–petak 7:00–22:00, vikendom 8:00–20:00, ili „Leave a message“ na [stranici pomoći InPosta](https://inpost.co.uk/yodel-help).
 - **Poljska:** kontaktni obrazac, AI chat asistent u aplikaciji InPost Mobile, +48 722 444 000 ili +48 746 600 000, ili pismo na adresu InPost sp. z o.o., ul. Pana Tadeusza 4, 30-727 Kraków.
 - **Italija:** +39 0238582894, ponedjeljak–subota 8:00–20:00, ili [inpost.it/contatti-e-assistenza](https://inpost.it/contatti-e-assistenza).
-- **Portugal:** 211 245 624, radnim danom 9:00–18:00.
+- **Španjolska i Portugal:** u Španjolskoj 900 900 137 (besplatno, samo iz Španjolske) ili +34 938 16 62 34 iz svih zemalja, ponedjeljak–petak 8:30–20:30 i subota 9:00–13:00; u Portugalu 211 245 624, radnim danom 9:00–18:00.
 
 ## Praćenje InPost paketa uz Peek
 

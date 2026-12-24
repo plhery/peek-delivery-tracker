@@ -3,7 +3,7 @@ title: SEUR Sendungsverfolgung: Nummer, Status und Pickup
 description: SEUR-Paket aus Spanien nach Deutschland, Österreich oder in die Schweiz verfolgen: Nummernformate, spanische Statusmeldungen, Pickup-Punkte und Hilfe.
 slug: seur-sendungsverfolgung
 published: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 SEUR ist ein spanischer Paket- und Expressdienst der Geopost-Gruppe, zu der auch [DPD Deutschland](carrier:dpd-de), DPD Österreich und [DPD Schweiz](carrier:dpd-ch) gehören. Du verfolgst deine Sendung ohne Konto unter miSEUR auf seur.com, per SEUR-Link oder oben im Suchfeld.
@@ -85,7 +85,7 @@ SEUR erreichst du im Supportbereich von miSEUR auf seur.com. Lokal im Geopost-Ne
 - **Österreich (DPD Österreich):** [Kontakt- und Depotseite](https://www.dpd.com/at/en/support/contact/).
 - **Schweiz ([DPD Schweiz](carrier:dpd-ch)):** `058 311 13 13` (Mo–Fr 8:00–18:00 Uhr, max. CHF 0.08/Min.) oder [Supportcenter](https://www.dpd.com/ch/de/supportcenter/anliegen-schildern/).
 
-> Im Februar 2021 warnte Spaniens Cybersicherheitsinstitut INCIBE vor gefälschten SEUR-SMS, die per Link eine kleine Zahlung forderten, um Kartendaten zu stehlen: Öffne den Link nicht, gib SEURs Adresse selbst im Browser ein und informiere sofort deine Bank, falls du Kartendaten eingetragen hast.
+> Im Februar 2021 warnte Spaniens Cybersicherheitsinstitut INCIBE vor gefälschten SEUR-SMS, die per Link eine kleine Zahlung forderten, um Kartendaten zu stehlen: Öffne den Link nicht, gib SEURs Adresse selbst im Browser ein und informiere sofort deine Bank, falls du Kartendaten eingetragen hast. Am 11. Dezember 2026 bestätigte SEUR einen unbefugten Zugriff auf personenbezogene Daten: Betroffen sein können Namen, Postanschriften, Telefonnummern und E-Mail-Adressen ([Mitteilung von SEUR, auf Spanisch](https://www.seur.com/es/informacion-servicios/)). Eine gefälschte Nachricht, die Geld oder Daten verlangt, kann deshalb echter wirken als sonst.
 
 ## SEUR-Pakete mit Peek verfolgen
 

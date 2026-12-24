@@ -3,7 +3,7 @@ title: Rastreamento Latvijas Pasts: códigos, status e armários
 description: Rastreie encomendas dos Correios da Letônia (Latvijas Pasts): formato LV, status em inglês, armários de encomendas, entregas não realizadas e contatos.
 slug: rastreamento-latvijas-pasts
 published: 2026-11-25
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 A Latvijas Pasts (Correios da Letônia) é o serviço postal estatal da Letônia e opera a maior rede de armários de encomendas do país. Rastreie um envio em [mans.pasts.lv/track](https://mans.pasts.lv/track), que abre em letão e oferece opção em inglês, ou cole o código na caixa acima. O código vem na mensagem de envio da loja ou do remetente, ou no SMS enviado pelo entregador antes da entrega.
@@ -70,7 +70,7 @@ Se o rastreador disser `No information received on the tracking of the postal it
 
 **Agência ou Centro de Atendimento.** Você recebe SMS ou aviso impresso indicando a agência. Leve documento de identidade; carteira de motorista vale para itens de até €150. É possível retirar sem o aviso se você souber o número do envio, ou ligar para o número do aviso para pedir entrega em casa pagando a taxa na entrega. Outra pessoa pode retirar com sua autorização e passaporte ou identidade própria. Em objetos registrados ou segurados, há segundo aviso após 5 dias, e devolução ao remetente se não retirados em até 30 dias do primeiro. Se a etiqueta de uma compra internacional tiver apenas parte do seu nome, leve comprovante do pedido junto com seu documento.
 
-**Redirecionamento.** Se o remetente forneceu seu telefone ou você ativou alertas por SMS, a mensagem traz link para enviar o pacote a um armário, Centro de Atendimento, outro endereço ou ao serviço gratuito "Postman at home" onde disponível. A página de redirecionamento indica armário gratuito, Centro de Atendimento por €1,89 e entrega por courier em domicílio por €4,99, com IVA incluso. Não é possível redirecionar item já em armário ou sob controle aduaneiro, nem mandar para armário um objeto registrado ou segurado com aviso de recebimento, ou um objeto com pagamento na entrega maior que 38 × 38 × 58 cm. Ao ativar SMS, você também pode definir um armário favorito.
+**Redirecionamento.** Se o remetente forneceu seu telefone ou você ativou alertas por SMS, a mensagem traz link para enviar o pacote a um armário, Centro de Atendimento, outro endereço ou ao serviço gratuito "Postman at home" onde disponível. A página de redirecionamento indica armário por €1,39, Centro de Atendimento por €1,89 e entrega por courier em domicílio por €4,99, com IVA incluso. Não é possível redirecionar item já em armário ou sob controle aduaneiro, nem mandar para armário um objeto registrado ou segurado com aviso de recebimento, um objeto com pagamento na entrega ou um objeto maior que 38 × 38 × 58 cm. Ao ativar SMS, você também pode definir um armário favorito.
 
 ## Encomenda Latvijas Pasts perdida, danificada ou atrasada
 

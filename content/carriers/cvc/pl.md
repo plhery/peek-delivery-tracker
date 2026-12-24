@@ -3,7 +3,7 @@ title: Śledzenie CVC (Си Ви Си): paczka w Bułgarii
 description: Śledź paczkę CVC (Си Ви Си, e-CVC) w Bułgarii w Peek: jak dodać numer i wybrać CVC, co oznaczają bułgarskie statusy i co zrobić, gdy przesyłka stoi.
 slug: sledzenie-cvc
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-24
 ---
 
 CVC to bułgarski przewoźnik. Katalog Peek zna go także pod nazwami Си Ви Си, Си Ви Си ЕООД oraz e-CVC. Aby śledzić paczkę CVC, wklej link do śledzenia CVC w pole powyżej albo wklej sam numer i wybierz CVC jako przewoźnika: Peek nie rozpozna numeru CVC po samym kształcie. Numer podaje sklep lub osoba, która nadała paczkę. Własne śledzenie CVC działa pod adresem my.e-cvc.bg/track po bułgarsku: prosi o numer listu przewozowego i ma jeden przycisk, „Провери” (Sprawdź).
@@ -95,7 +95,7 @@ Tak. Śledzenie CVC na my.e-cvc.bg nazywa się e-CVC.bg i ma logo CVC, a katalog
 
 ### Dlaczego moja paczka CVC pokazuje „Oczekiwanie na przewoźnika CVC”?
 
-Na peektracker.com paczka przypisana do CVC pokazuje taki status, dopóki śledzenie CVC (lub usługa śledzenia) nie ma jeszcze żadnego wpisu dla tego numeru albo nie udało się z nim połączyć: strona informuje wówczas „Nie udało się jeszcze połączyć z przewoźnikiem CVC. Peek próbuje dalej.” Potwierdź numer w sklepie i sprawdź go przyciskiem „Otwórz stronę przewoźnika CVC”.
+Na peektracker.com paczka przypisana do CVC pokazuje taki status, dopóki śledzenie CVC nie ma jeszcze żadnego wpisu dla tego numeru albo nie udało się z nim połączyć: w tym drugim przypadku na stronie paczki widać „Nie udało się jeszcze połączyć z przewoźnikiem CVC. Peek próbuje dalej.” Peek sprawdza dalej. Potwierdź numer w sklepie i sprawdź go przyciskiem „Otwórz stronę przewoźnika CVC”.
 
 ### Jaki jest numer telefonu do CVC?
 

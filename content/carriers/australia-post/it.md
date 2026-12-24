@@ -3,7 +3,7 @@ title: Tracciamento Australia Post: codici, stati e locker
 description: Traccia un pacco Australia Post: dove trovare l'article ID, cosa significano gli stati in inglese, ritiro in ufficio postale o Parcel Locker, dogana e contatti.
 slug: tracciamento-australia-post
 published: 2026-11-21
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Australia Post è il servizio postale nazionale dell'**Australia**. Puoi seguire una spedizione senza registrarti su [auspost.com.au/mypost/track](https://auspost.com.au/mypost/track), nell'app AusPost o incollando il codice nel riquadro qui sopra. Il numero viene fornito dal mittente: si trova nella conferma d'ordine del negozio, in un'e-mail di Australia Post o sulla ricevuta dell'ufficio postale australiano.
@@ -89,7 +89,7 @@ Recapiti pubblicati da Australia Post:
 
 StarTrack, il ramo corrieri e merci di Australia Post, ha un numero dedicato (`13 23 45`) e propri moduli, ma le sue spedizioni si tracciano sulla stessa rete e compaiono anche nell'app AusPost.
 
-> Australia Post ricorda di non chiamare, mandare SMS né inviare e-mail chiedendo dati personali o bancari non autorizzati né pagamenti inattesi (come presunte spese di riconsegna o verifiche del CAP), nemmeno quando il mittente visualizzato è *AusPost*. Inoltra i messaggi sospetti a `scams@auspost.com.au` e consulta [SMS truffa sulle consegne](guide:delivery-scam-texts).
+> Australia Post ricorda di non chiamare, mandare SMS né inviare e-mail chiedendo dati personali o bancari non autorizzati né pagamenti inattesi (come presunte spese di riconsegna o verifiche del CAP), nemmeno quando il mittente visualizzato è *AusPost*. Inoltra i messaggi sospetti a `scams@auspost.com.au` e consulta [SMS truffa sulle consegne](guide:delivery-scam-texts). Il 4 dicembre 2026 Australia Post ha scoperto un accesso non autorizzato a nomi, indirizzi e indirizzi e-mail di alcuni clienti; non sono coinvolti dati bancari né di carte ([il suo comunicato, in inglese](https://auspost.com.au/disruptions-and-updates/domestic-service-updates/cyber-security-incident)). Un messaggio falso che chiede denaro o dati può quindi sembrare più credibile del solito.
 
 ## Tracciare i pacchi Australia Post con Peek
 

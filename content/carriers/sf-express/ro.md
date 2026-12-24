@@ -3,7 +3,7 @@ title: Urmărire SF Express: numere AWB, statusuri și livrare
 description: Urmărește un colet SF Express (顺丰) sau SF International: AWB-uri de 12 cifre sau SF + 13 cifre, sensul „Accepted”, timpi de livrare și 95338.
 slug: sf-express-urmarire-colet
 published: 2026-12-02
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 SF Express (顺丰, fondată în 1993 la Shenzhen) și SF International transportă colete în China continentală, Hong Kong, Taiwan și în întreaga lume. Urmărește AWB-ul tău din 12 cifre sau `SF` + 13 cifre pe [sf-express.com](https://www.sf-express.com/chn/en), [hk.sf-express.com](https://hk.sf-express.com/hk/en/waybill/list), [htm.sf-express.com](https://htm.sf-express.com/tw/en/dynamic_function/waybill/) sau în caseta de mai sus; mai jos găsești semnificația statusurilor (inclusiv de ce `Accepted` înseamnă livrat), estimările de tranzit și liniile telefonice regionale.
@@ -87,7 +87,7 @@ Așa cum a fost verificat la 10 noiembrie 2026, SF International afișează aces
 - **Australia**: 1300 148 168, luni până vineri 09:00–17:00.
 - **Regatul Unit**: SF nu afișează o linie telefonică; site-ul său britanic oferă adresa de e-mail uk_csd@sf-express.com. Nu există nici o linie pentru Irlanda.
 - **Europa**: site-ul european al SF International, verificat la 10 noiembrie 2026, oferă o linie WhatsApp, +31 6 43249528, luni până vineri 9:00–17:00 (nu menționează fusul orar), închis în weekend și de sărbătorile legale.
-- **China continentală**: 95338, sau +86 755 95338 din străinătate, zilnic 08:00–21:00.
+- **China continentală**: 95338, sau +86 755 95338 din străinătate, zilnic 08:00–21:00 (09:00–20:00 pentru E-Parcel și E-Commerce Express).
 - **Hong Kong**: 273 00 273, sau +852 2730 0273, luni până vineri 08:00–20:30, weekend și sărbători legale 08:00–20:00.
 - **Taiwan**: 412 8830 (formează mai întâi 02 de pe mobil), luni până vineri 08:00–20:00, sâmbătă 08:00–17:30.
 

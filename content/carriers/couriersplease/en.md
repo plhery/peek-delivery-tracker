@@ -1,9 +1,9 @@
 ---
 title: CouriersPlease tracking: numbers, statuses and help
-description: Track a CouriersPlease parcel in Australia: CP consignment numbers, 1–3 business day metro estimate, HUBBED collection points (7 days), redelivery and 1300 phone.
+description: Track a CouriersPlease parcel in Australia: CP consignment numbers, 1–3 business day metro estimate, HUBBED collection points (7 days), redelivery and contact.
 slug: couriersplease-tracking
 published: 2026-10-15
-updated: 2026-11-27
+updated: 2026-12-24
 ---
 
 CouriersPlease (part of FMH Group) delivers parcels across metropolitan and regional Australia through local Franchise Partners. Track your parcel by entering its consignment number (usually starting `CP`) on [CouriersPlease's tracking page](https://www.couriersplease.com.au/tools-track) or pasting it in the box above. The consignment number appears in the shop's dispatch email or CouriersPlease's emails from noreply@couriersplease.com.au.
@@ -70,8 +70,8 @@ These are the Help Centre's wordings, in the order a parcel usually meets them:
 
 CouriersPlease's channels:
 
-- **Phone:** 1300 36 1000, for questions the Help Centre doesn't answer. Have the consignment number ready. No opening hours are published.
-- **Help Centre:** [support.couriersplease.com.au](https://support.couriersplease.com.au/hc/en-au), and a Virtual Assistant chat on couriersplease.com.au.
+- **Virtual Assistant:** the chat on [couriersplease.com.au](https://www.couriersplease.com.au/faqs) is the way to Support; have the consignment number ready. CouriersPlease's contact page no longer gives a phone number for parcel questions.
+- **Help Centre:** [support.couriersplease.com.au](https://support.couriersplease.com.au/hc/en-au).
 - **Interpreter:** TIS National on 131 450, 24 hours a day, 7 days a week.
 
 > CouriersPlease says it will never ask you to change banking details. Its emails come from noreply@couriersplease.com.au and its texts from `Courierspls`. If in doubt, delete the message and track on couriersplease.com.au.
@@ -104,11 +104,11 @@ Rather than lockers, CouriersPlease uses over 3,000 HUBBED collection points. On
 
 ### How do I book a CouriersPlease redelivery or depot pickup?
 
-Book one redelivery on couriersplease.com.au/book/redelivery within 6 business days using your consignment or card number (delivery usually follows in 1 to 2 business days), or ask Support to arrange local depot pickup within 5 business days with photo ID.
+Book one redelivery on couriersplease.com.au/book/redelivery within 6 business days using your consignment or card number (delivery usually follows in 1 to 2 business days), or ask Support for a depot pickup: wait for the message that the parcel is ready, then collect it within 5 business days with photo ID.
 
 ### What is the CouriersPlease contact number, and how do I dispute a delivery?
 
-Call 1300 36 1000 (or TIS National on 131 450 for an interpreter) or use the Virtual Assistant and Help Centre at support.couriersplease.com.au. Report missing deliveries within 14 business days of the delivery scan, and ask the sender to lodge damaged-parcel claims within 14 business days.
+CouriersPlease's contact page no longer gives a phone number for parcel questions. Use the Virtual Assistant on couriersplease.com.au to reach Support (for an interpreter, TIS National on 131 450). Report missing deliveries within 14 business days of the delivery scan, and ask the sender to lodge damaged-parcel claims within 14 business days.
 
 :::sources
 - [CouriersPlease Help Centre: What do the tracking statuses on my parcel mean?](https://support.couriersplease.com.au/hc/en-au/articles/61769208923673-What-do-the-tracking-statuses-on-my-parcel-mean) – status wordings and meanings, 14-business-day dispute window
@@ -133,7 +133,7 @@ Call 1300 36 1000 (or TIS National on 131 450 for an interpreter) or use the Vir
 - [CouriersPlease Help Centre: How do I get proof of delivery for my parcel?](https://support.couriersplease.com.au/hc/en-au/articles/31356692166169-How-do-I-get-proof-of-delivery-for-my-parcel) – photo or signature, up to 1 hour
 - [CouriersPlease Help Centre: How do I lodge a claim for a damaged parcel?](https://support.couriersplease.com.au/hc/en-au/articles/31316595981849-How-do-I-lodge-a-claim-for-a-damaged-parcel) – receiver contacts sender, 14 business days
 - [CouriersPlease: Parcel Protect domestic cover](https://www.couriersplease.com.au/parcel-protect-domestic-cover) – AUD 1,000 and AUD 100, ATL exclusion
-- [CouriersPlease Help Centre: How can I contact CouriersPlease?](https://support.couriersplease.com.au/hc/en-au/articles/31862664565529-How-can-I-contact-CouriersPlease) – phone 1300 36 1000
+- [CouriersPlease Help Centre: How can I contact CouriersPlease?](https://support.couriersplease.com.au/hc/en-au/articles/31862664565529-How-can-I-contact-CouriersPlease) – Virtual Assistant for parcel enquiries
 - [CouriersPlease Help Centre: How can I access an interpreting service?](https://support.couriersplease.com.au/hc/en-au/articles/31617439158937-How-can-I-access-an-interpreting-service) – TIS National 131 450
 - [CouriersPlease: Phishing Scam Information](https://www.couriersplease.com.au/scam-protection) – official email and SMS sender, banking details
 - [CouriersPlease: Our Story](https://www.couriersplease.com.au/our-story) – FMH Group, Franchise Partners

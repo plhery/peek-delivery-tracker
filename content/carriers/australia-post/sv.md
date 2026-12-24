@@ -3,7 +3,7 @@ title: Australia Post spårning: nummer, statusar och paketskåp
 description: Spåra ett paket med Australia Post: var numret finns, vad varje status betyder, hämtning på postkontor och i Parcel Locker samt kontakt.
 slug: australia-post-spara-paket
 published: 2026-12-04
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Australia Post är Australiens nationella posttjänst. Spåra ett paket på [auspost.com.au/mypost/track](https://auspost.com.au/mypost/track), i AusPost-appen eller genom att klistra in numret i rutan ovan, inget konto behövs. Numret kommer från avsändaren: butikens orderbekräftelse, ett mejl från Australia Post eller ditt kvitto från postkontoret.
@@ -87,7 +87,7 @@ Enligt auspost.com.au:
 
 StarTrack, Australia Posts kurir- och fraktgren, har en egen telefonlinje (13 23 45) och egna formulär; dess paket spåras genom samma nätverk och visas också i AusPost-appen.
 
-> Australia Post ringer, sms:ar eller mejlar aldrig för att be om obehöriga person- eller finansuppgifter, eller om en betalning du inte förväntar dig. Falska sms nämner en "redelivery fee", att bekräfta ditt postnummer eller en förare som inte hittade någon säker plats, och vissa kommer under avsändarnamnet "AusPost". Vidarebefordra dem till scams@auspost.com.au.
+> Australia Post ringer, sms:ar eller mejlar aldrig för att be om obehöriga person- eller finansuppgifter, eller om en betalning du inte förväntar dig. Falska sms nämner en "redelivery fee", att bekräfta ditt postnummer eller en förare som inte hittade någon säker plats, och vissa kommer under avsändarnamnet "AusPost". Vidarebefordra dem till scams@auspost.com.au. Den 4 december 2026 upptäckte Australia Post att någon utan tillåtelse hade kommit åt en del kunders namn, adresser och e-postadresser; bank- och kortuppgifter berörs inte ([meddelandet, på engelska](https://auspost.com.au/disruptions-and-updates/domestic-service-updates/cyber-security-incident)). Ett falskt meddelande som ber om pengar eller uppgifter kan därför verka mer övertygande än vanligt.
 
 ## Spåra Australia Post-paket med Peek
 

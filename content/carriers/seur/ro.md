@@ -3,7 +3,7 @@ title: Urmărire SEUR: numere, statusuri și puncte Pickup
 description: Urmărește un colet SEUR în Spania: cum arată numărul, ce înseamnă statusurile SEUR în spaniolă, punctele Pickup, livrările ratate și suportul SEUR.
 slug: seur-urmarire-colet
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 SEUR este un curier spaniol de colete și transport expres, parte a grupului Geopost, care operează și DPD. Poți urmări fără cont pe pagina miSEUR de pe seur.com, cu un link de urmărire SEUR sau lipind numărul în caseta de mai sus.
@@ -70,7 +70,7 @@ Marcat livrat, dar nu e la tine? Dacă urmărirea spune `EL ENVÍO HA SIDO ENTRE
 
 Pentru serviciul clienți SEUR, intră în secțiunea de suport a miSEUR, pe seur.com.
 
-> În februarie 2021, INCIBE, institutul național de securitate cibernetică al Spaniei, a avertizat cu privire la SMS-uri false care foloseau numele SEUR: un link ducea spre o copie a site-ului SEUR care cerea o mică plată pentru a fura datele cardului. Sfatul lor: nu urma linkul, tastează singur adresa SEUR în browser pentru a verifica coletul, iar dacă ai introdus datele cardului, contactează banca cât mai curând posibil.
+> În februarie 2021, INCIBE, institutul național de securitate cibernetică al Spaniei, a avertizat cu privire la SMS-uri false care foloseau numele SEUR: un link ducea spre o copie a site-ului SEUR care cerea o mică plată pentru a fura datele cardului. Sfatul lor: nu urma linkul, tastează singur adresa SEUR în browser pentru a verifica coletul, iar dacă ai introdus datele cardului, contactează banca cât mai curând posibil. Pe 11 decembrie 2026, SEUR a confirmat un acces neautorizat la date personale: pot fi vizate nume, adrese poștale, numere de telefon și adrese de e-mail ([comunicatul SEUR, în spaniolă](https://www.seur.com/es/informacion-servicios/)). De aceea, un mesaj fals care cere bani sau date poate părea mai convingător decât de obicei.
 
 ## Urmărirea coletelor SEUR cu Peek
 

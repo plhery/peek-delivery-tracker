@@ -3,7 +3,7 @@ title: GOFO Canada praćenje: GFCA brojevi, statusi i kašnjenja
 description: Pratite GOFO paket u Kanadi: kako izgleda GFCA broj, šta znače GOFO skeniranja u Peeku i šta raditi ako paket kasni, nije uručen ili nestane.
 slug: gofo-canada-pracenje-posiljke
 published: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-24
 ---
 
 GOFO Canada je kanadska mreža kompanije GOFO, prevoznika paketa sa mrežama u više zemalja, i koristi isti sistem praćenja kao GOFO u Sjedinjenim Američkim Državama. GOFO navodi da je njegova kanadska mreža aktivna u Torontu i Vankuveru, dok je šira pokrivenost u pripremi. Njegovi brojevi počinju sa `GFCA`: pratite jedan na kanadskoj stranici za praćenje GOFO na gofo.com ili ga nalepite u polje iznad. Još nemate broj? Pogledajte [kako pronaći broj za praćenje](guide:find-tracking-number).
@@ -55,8 +55,8 @@ Za zakasnelu, nestalu ili oštećenu porudžbinu počnite od prodavnice koja ju 
 
 Za problem sa dostavom ili pitanje o praćenju GOFO navodi ove kanale na svojoj [kanadskoj stranici korisničke podrške](https://www.gofo.com/ca/customer-service):
 
-- **Imejl:** cs@mail.gofo.com
-- **Telefon (linija za primaoce):** +1 (949) 688-6032, od ponedeljka do petka od 9:00 do 21:00, subotom i nedeljom od 11:00 do 19:00 po istočnom vremenu (Eastern Time).
+- **Imejl:** tracking@mail.gofo.com za praćenje i complaints@mail.gofo.com za žalbe; u odgovorima na pitanja GOFO navodi i cs@mail.gofo.com
+- **Telefon (linija za primaoce):** +1 (949) 688-6032, od ponedeljka do petka od 9:00 do 21:00, subotom i nedeljom od 11:00 do 19:00 (GOFO ne navodi vremensku zonu).
 - **WhatsApp:** +1 (787) 469-5811, od ponedeljka do petka od 9:00 do 21:00, subotom i nedeljom od 11:00 do 20:00 po istočnom vremenu (Eastern Time).
 - **Onlajn:** obrazac za upit, koji traži broj tovarnog lista, i čet, oba na istoj stranici.
 

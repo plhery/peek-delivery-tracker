@@ -3,14 +3,14 @@ title: Rastreio Lietuvos paštas (Correios da Lituânia)
 description: Rastreia uma encomenda Lietuvos paštas ou LP Express: número de seguimento, estados em português, cacifos Unisend, alfândega e contactos.
 slug: rastreio-lietuvos-pastas
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A Lietuvos paštas é o serviço postal nacional da Lituânia e a LP Express é a sua marca para cacifos de encomendas, estafetas e envios self-service. Podes rastrear uma encomenda em [lpexpress.lt/track](https://lpexpress.lt/track), que tem opção em inglês, ou colando o número na caixa acima. O número aparece no SMS ou email enviado pela Lietuvos paštas, ou no talão se foste tu a expedir.
 
 ## Número de seguimento da Lietuvos paštas
 
-Um número dos Correios da Lituânia tem 13 caracteres no [formato postal internacional](guide:tracking-number-formats): duas letras, nove dígitos e `LT`. As regras da Lietuvos paštas referem dois prefixos LP Express, `CC` e `CH` (a LP Express também usa `HC`).
+Um número dos Correios da Lituânia tem 13 caracteres no [formato postal internacional](guide:tracking-number-formats): duas letras, nove dígitos e `LT`. As regras da Lietuvos paštas referem dois prefixos LP Express, `CC` e `CH`.
 
 | Formato (inventado) | O que é |
 | --- | --- |
@@ -41,7 +41,7 @@ O site lpexpress.lt/track apresenta cada etapa em inglês, lituano, letão ou es
 | `The parcel has been delivered to the recipient` | Entregue ou levantada no cacifo. |
 | `Sent to receiver` | É um título, não um evento concreto: em trânsito ou a aguardar no cacifo. |
 
-Dois pontos confundem frequentemente. O título `Sent to receiver` permanece desde a primeira triagem até ao levantamento, incluindo enquanto espera no cacifo — apenas a linha de evento confirma que está pronta. Além disso, a linha do cacifo menciona UNISEND mesmo em cacifos na Lituânia com a marca LP EXPRESS: Unisend é o nome na Letónia e na Estónia.
+Dois pontos confundem frequentemente. O título `Sent to receiver` permanece também durante todo o tempo em que a encomenda espera no cacifo — apenas a linha de evento confirma que está pronta. Além disso, a linha do cacifo menciona UNISEND mesmo em cacifos na Lituânia com a marca LP EXPRESS: Unisend é o nome na Letónia e na Estónia.
 
 Se surgir `Your parcel could not be found`, confirma o código; `Without tracking` indica envio sem seguimento. Dentro da Lituânia só envios registados mostram percurso. Mais em [o que significam os estados de seguimento](guide:tracking-statuses).
 
@@ -53,9 +53,9 @@ Se surgir `Your parcel could not be found`, confirma o código; `Without trackin
 
 **Estafeta ao domicílio.** O estafeta não é obrigado a esperar mais de 10 minutos; assinas no terminal dele. Se ninguém atender, recebes aviso por SMS ou email e a encomenda fica guardada gratuitamente no centro logístico durante 7 dias seguidos a contar do primeiro dia em que saiu para entrega.
 
-**Envios na estação de correios.** Encomendas registadas são levadas uma vez à morada; se não estiveres, chega aviso por caixa do correio, email ou SMS. Leva-o com documento de identificação. Segundo as regras TAI-16 aguardam 30 dias a partir do dia seguinte ao aviso; as perguntas frequentes em post.lt referem um mês civil, salvo contrato diferente do remetente.
+**Envios na estação de correios.** Encomendas registadas são levadas uma vez à morada; se não estiveres, chega aviso por caixa do correio, email ou SMS. Leva-o com documento de identificação. Segundo as regras TAI-16 aguardam 30 dias a partir do dia seguinte ao aviso; as perguntas frequentes em post.lt referem um mês civil, salvo contrato diferente do remetente. Segundo as mesmas perguntas, os envios económicos (`Ekonomiška siunta`) e os expresso nacionais aguardam só 7 dias, e os expresso internacionais 15.
 
-**De fora da UE.** A Lietuvos paštas pede o pagamento dos encargos de importação no self-service LP EXPRESS no prazo de 7 dias seguidos após o aviso de pagamento, ou a encomenda volta ao remetente. Pago o valor, segue para estação ou cacifo sem nada mais a pagar lá. Para declarar por ti, a Lietuvos paštas cobra 6,99 € até 150 € e 30 € acima desse valor ou para declaração normal, acrescidos de 21% de IVA de importação sobre bens e envio. Se declarares tu ou a loja tiver cobrado o IVA na compra (IOSS), a taxa é 2 €. Desde 1 de julho de 2026, compras online fora da UE pagam um direito aduaneiro temporário da UE de 3 € por artigo em encomendas até 150 €; desde 1 de novembro de 2026, aplicam-se também 2 € de taxa de tratamento da União por artigo, qualquer que seja o valor. Um artigo corresponde aos bens da encomenda com a mesma classificação pautal, descrição e, quando exigida, origem. Ver [encomendas retidas na alfândega](guide:customs).
+**De fora da UE.** Dá à Lietuvos paštas os dados para declarar a encomenda, ou escolhe declará-la tu, no prazo de 14 dias após o primeiro SMS ou email (21 se só tiver a tua morada e deixar um aviso em papel); caso contrário, volta ao remetente. A Lietuvos paštas pede o pagamento dos encargos de importação no self-service LP EXPRESS no prazo de 7 dias seguidos após o aviso de pagamento, ou a encomenda volta ao remetente. Pago o valor, segue para estação ou cacifo sem nada mais a pagar lá. Para declarar por ti, a Lietuvos paštas cobra 6,99 € até 150 € e 30 € acima desse valor ou para declaração normal, acrescidos de 21% de IVA de importação sobre bens e envio. Se declarares tu ou a loja tiver cobrado o IVA na compra (IOSS), a taxa é 2 €. Desde 1 de julho de 2026, compras online fora da UE pagam um direito aduaneiro temporário da UE de 3 € por artigo em encomendas até 150 €; desde 1 de novembro de 2026, aplicam-se também 2 € de taxa de tratamento da União por artigo, qualquer que seja o valor. A Lietuvos paštas soma-a ao que pagas, 2 € por categoria de produto, mas não em prendas até 45 €. Um artigo corresponde aos bens da encomenda com a mesma classificação pautal, descrição e, quando exigida, origem. Ver [encomendas retidas na alfândega](guide:customs).
 
 ## Encomenda Lietuvos paštas atrasada, perdida ou devolvida
 
@@ -99,7 +99,7 @@ Cada etapa aparece no mapa com cidade, centro de triagem ou país, passos alfand
 
 ### Há rastreio da Lietuvos paštas em inglês?
 
-Sim, em lpexpress.lt/track mudando o idioma para inglês. O site post.lt existe apenas em lituano.
+Sim, em lpexpress.lt/track mudando o idioma para inglês. O site post.lt está em lituano; o botão EN só mostra a tradução automática do Google.
 
 ### Posso rastrear uma encomenda internacional nos Correios da Lituânia?
 
@@ -117,7 +117,7 @@ A Lietuvos paštas refere que uma encomenda para cacifo na Lituânia costuma che
 - [Lietuvos paštas: LP EXPRESS paštomatai](https://www.post.lt/lt/duk/lp-express-pastomatai) – 72 horas, redirecionamento em 4 dias, 15 dias se for grande demais, pagamento prévio de importação
 - [Lietuvos paštas: Siuntų siuntimas paštomatu](https://www.post.lt/lt/lp-express-pastomatai) – nomes LP EXPRESS e Unisend, cerca de 1.500 cacifos, aviso com PIN, dia útil seguinte
 - [Lietuvos paštas: Pašto paslaugų teikimo nesutartiniams naudotojams taisyklės TAI-16](https://www.post.lt/sites/default/files/Dokumentai/PA%C5%A0TO%20PASLAUG%C5%B2%20TEIKIMO%20TAISYKL%C4%96S.pdf) – `CC` e `CH`, regras de estafeta, guarda de 7 dias, 30 dias na estação, documento, danos, pagamento em 7 dias
-- [Lietuvos paštas: Siuntų deklaravimas](https://www.post.lt/lt/siuntu-deklaravimas) – taxas de declaração, IVA, 7 dias para pagar
+- [Lietuvos paštas: Siuntų deklaravimas](https://www.post.lt/lt/siuntu-deklaravimas) – 14 ou 21 dias para dar os dados, taxas de declaração, IVA, 7 dias para pagar, taxa de tratamento não cobrada em prendas até 45 €
 - [Lietuvos paštas: Kontaktai](https://www.post.lt/lt/kontaktai) – telefones, horários, custo, email, chat
 - [Lietuvos paštas: Rašykite mums](https://www.post.lt/rasykite-mums) – formulário e separadores de reclamações e pesquisas
 - [Lietuvos paštas: Būkite atsargūs, Lietuvos paštu apsimetantys sukčiai](https://www.post.lt/lt/apie-mus/naujienos/bukite-atsargus-lietuvos-pastu-apsimetantys-sukciai-gviesiasi-pinigu-ir-duomenu) – aviso contra SMS falsos, remetentes, prevencija@post.lt

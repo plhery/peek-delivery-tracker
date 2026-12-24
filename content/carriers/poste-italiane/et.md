@@ -3,7 +3,7 @@ title: Poste Italiane jälgimine: koodid, staatused ja kättesaamine
 description: Jälgi Poste Italiane pakki: jälgimiskoodide kujud, itaaliakeelsete staatuste tõlked, nurjunud tarne ja Punto Poste, tollimaksud ning telefon.
 slug: poste-italiane-paki-jalgimine
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Poste Italiane on Itaalia riiklik postiteenus peakontoriga Roomas, mis toimetab kohale nii Itaalia poodide siseriiklikke pakke kui ka Itaaliasse saabuvaid rahvusvahelisi saadetisi. Kleebi oma jälgimiskood („codice spedizione“) ülaltoodud kasti, sisesta see poste.it lehel jaotisse „Cerca Spedizioni“ või kontrolli seda Poste Italiane rakenduses — kood on saatja kviitungil või poe lähetuskirjas.
@@ -67,7 +67,7 @@ Poste lehed ei ütle midagi jälgimise kohta, mis lakkab liikumast. Alusta poest
 
 Kaebuse võivad esitada nii saatja kui ka saaja, kuid hüvitis läheb saatjale, kui too sellest ametlikult sinu kasuks ei loobu, nii et veebitellimuse puhul on pood kiirem tee. Välismaalt tulnud paki puhul soovitab Poste saatjal pöörduda lähetusriigi posti poole. Osuta kahjustusele kohaletoimetamisel: võta pakk vastu vormiga „consegna cautelare“ või keeldu sellest.
 
-Tähtajad olenevad saatja teenusest: Crono ja Poste Delivery Business puhul 20 kalendripäeva pärast seda, kui Poste paki saatjalt peale võttis; Poste Delivery Standard puhul alates 6. tööpäevast pärast postitamist kuni 3 kuuni. Esita kaebus veebis pakikaebuste vormi kaudu, sertifitseeritud e-postiga (PEC) koos Poste kaebuskirjaga, tähitud kirjaga aadressile Casella Postale 160, 00144 Roma või postkontoris. Poste harta lubab vastust 45 päeva jooksul, seejärel lepitust ja siis regulaatorit AGCOM. Pakk, mis on [märgitud kohale toimetatuks, kuid kätte saamata](guide:delivered-not-received), käib sama teed: Poste ei anna muud menetlust.
+Tähtajad olenevad saatja teenusest: Crono ja Poste Delivery Business puhul 20 kalendripäeva pärast seda, kui Poste paki saatjalt peale võttis; Poste Delivery Standard puhul alates 6. tööpäevast pärast postitamist kuni 3 kuuni. Esita kaebus veebis pakikaebuste vormi kaudu, sertifitseeritud e-postiga (PEC, reclamiretail@postecert.it) koos Poste kaebuskirjaga, tähitud kirjaga aadressile Casella Postale 160, 00144 Roma või postkontoris. Poste harta lubab vastust 45 päeva jooksul, seejärel lepitust ja siis regulaatorit AGCOM. Pakk, mis on [märgitud kohale toimetatuks, kuid kätte saamata](guide:delivered-not-received), käib sama teed: Poste ei anna muud menetlust.
 
 ## Poste Italiane kontaktnumber ja ingliskeelne klienditeenindus
 
@@ -78,7 +78,7 @@ Poste kanalid, nagu need olid poste.it lehel 11. oktoobril 2026:
 - **E-post:** assistenza.spedizioni@posteitaliane.it, või vorm ingliskeelsel [Contact us](https://www.poste.it/assistenza/scrivici-en) lehel.
 - **Vestlus:** Poste digitaalne assistent lehel poste.it, ööpäevaringselt.
 
-> Poste hoiatab, et tema päris sõnumilõimedesse võivad ilmuda võlts-SMS-id. Ära klõpsa nende linkidel: trüki www.poste.it ise. Poste ei küsi kunagi kaardiandmeid, koode ega paroole.
+> Poste hoiatab, et tema päris sõnumilõimedesse võivad ilmuda võlts-SMS-id. Ära klõpsa nende linkidel: trüki www.poste.it ise. Poste ei küsi kunagi kaardiandmeid, koode ega paroole. Kahtlasest sõnumist teata aadressil antiphishing@posteitaliane.it.
 
 ## Poste Italiane pakkide jälgimine Peekiga
 

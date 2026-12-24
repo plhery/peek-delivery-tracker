@@ -3,7 +3,7 @@ title: Poste Italiane seuranta: numerot, tilat ja nouto
 description: Seuraa Poste Italianen pakettia: seurantakoodien muodot, italiankieliset tilat, epäonnistunut toimitus, Punto Poste -nouto, tullimaksut ja puhelin.
 slug: poste-italiane-paketin-seuranta
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Poste Italiane on Italian kansallinen postilaitos, jonka pääkonttori on Roomassa. Se toimittaa sekä italialaisten verkkokauppojen kotimaanpaketteja että Italiaan saapuvia kansainvälisiä lähetyksiä. Liitä seurantakoodisi ("codice spedizione") yllä olevaan kenttään, syötä se poste.it-sivuston kohtaan "Cerca Spedizioni" tai tarkista se Poste Italiane -sovelluksessa — koodi on lähettäjän kuitissa tai kaupan lähetyssähköpostissa.
@@ -67,7 +67,7 @@ Posten sivut eivät sano mitään seurannasta, joka lakkaa liikkumasta. Aloita k
 
 Sekä lähettäjä että vastaanottaja voivat reklamoida, mutta korvaus maksetaan lähettäjälle, ellei tämä luovuta oikeutta virallisesti sinulle, joten verkkotilauksessa kauppa on nopeampi reitti. Ulkomailta tulleessa paketissa Poste neuvoo lähettäjää ottamaan yhteyttä lähetysmaan postiin. Ilmoita vahingosta toimituksen yhteydessä: ota paketti vastaan "consegna cautelare" -lomakkeella tai kieltäydy vastaanottamasta sitä.
 
-Määräajat riippuvat lähettäjän palvelusta: Crono- ja Poste Delivery Business -lähetyksissä 20 kalenteripäivää siitä, kun Poste nouti paketin lähettäjältä; Poste Delivery Standard -lähetyksissä 6. arkipäivästä postituksen jälkeen enintään 3 kuukauteen. Tee reklamaatio verkossa pakettireklamaatiolomakkeella, varmennetulla sähköpostilla (PEC) Posten reklamaatiokirjeellä, kirjattuna kirjeenä osoitteeseen Casella Postale 160, 00144 Roma tai postitoimistossa. Posten palvelusitoumus lupaa vastauksen 45 päivässä, sen jälkeen sovittelun ja sitten sääntelyviranomaisen AGCOM:n. Paketti, joka on [merkitty toimitetuksi, mutta jota ei ole saatu](guide:delivered-not-received), etenee samalla tavalla: Poste ei anna muuta menettelyä.
+Määräajat riippuvat lähettäjän palvelusta: Crono- ja Poste Delivery Business -lähetyksissä 20 kalenteripäivää siitä, kun Poste nouti paketin lähettäjältä; Poste Delivery Standard -lähetyksissä 6. arkipäivästä postituksen jälkeen enintään 3 kuukauteen. Tee reklamaatio verkossa pakettireklamaatiolomakkeella, varmennetulla sähköpostilla (PEC, reclamiretail@postecert.it) Posten reklamaatiokirjeellä, kirjattuna kirjeenä osoitteeseen Casella Postale 160, 00144 Roma tai postitoimistossa. Posten palvelusitoumus lupaa vastauksen 45 päivässä, sen jälkeen sovittelun ja sitten sääntelyviranomaisen AGCOM:n. Paketti, joka on [merkitty toimitetuksi, mutta jota ei ole saatu](guide:delivered-not-received), etenee samalla tavalla: Poste ei anna muuta menettelyä.
 
 ## Poste Italianen puhelinnumero ja englanninkielinen asiakaspalvelu
 
@@ -78,7 +78,7 @@ Posten kanavat poste.it-sivustolla 11.10.2026 ilmoitetun mukaisesti:
 - **Sähköposti:** assistenza.spedizioni@posteitaliane.it, tai lomake englanninkielisellä [Contact us](https://www.poste.it/assistenza/scrivici-en) -sivulla.
 - **Chat:** Posten digitaalinen avustaja poste.it-sivustolla, 24 tuntia vuorokaudessa.
 
-> Poste varoittaa, että sen oikeiden viestiketjujen sekaan voi ilmestyä huijaustekstiviestejä. Älä napsauta niiden linkkejä: kirjoita www.poste.it itse. Poste ei koskaan kysy korttitietoja, koodeja tai salasanoja.
+> Poste varoittaa, että sen oikeiden viestiketjujen sekaan voi ilmestyä huijaustekstiviestejä. Älä napsauta niiden linkkejä: kirjoita www.poste.it itse. Poste ei koskaan kysy korttitietoja, koodeja tai salasanoja. Ilmoita epäilyttävistä viesteistä osoitteeseen antiphishing@posteitaliane.it.
 
 ## Poste Italiane -pakettien seuranta Peekillä
 

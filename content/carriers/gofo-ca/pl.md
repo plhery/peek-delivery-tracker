@@ -3,7 +3,7 @@ title: Śledzenie GOFO Canada: numery GFCA, statusy i opóźnienia
 description: Śledź paczkę GOFO w Kanadzie: format numeru GFCA, znaczenie skanów w Peek oraz co zrobić przy opóźnieniu, nieudanej próbie doręczenia lub zaginięciu.
 slug: sledzenie-gofo-ca
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-24
 ---
 
 GOFO Canada to kanadyjska sieć kurierska GOFO, firmy działającej w kilku krajach i korzystającej z tego samego systemu śledzenia co GOFO w Stanach Zjednoczonych. GOFO informuje, że jej kanadyjska sieć działa w Toronto i Vancouver, a kolejne obszary są w przygotowaniu. Numery zaczynają się od `GFCA`: sprawdź przesyłkę na kanadyjskiej stronie śledzenia gofo.com albo wklej numer w pole powyżej. Nie masz jeszcze numeru? Zobacz [jak znaleźć numer śledzenia](guide:find-tracking-number).
@@ -53,8 +53,8 @@ Zamówienie z Temu lub Shein? Zobacz [zamówienia Temu](guide:temu-orders) i [za
 
 W sprawie opóźnionego, brakującego lub uszkodzonego zamówienia zacznij od sklepu, mając pod ręką numer zamówienia i numer `GFCA`. W kwestiach doręczenia lub śledzenia GOFO podaje te kanały na [kanadyjskiej stronie obsługi klienta](https://www.gofo.com/ca/customer-service):
 
-- **E-mail:** cs@mail.gofo.com
-- **Telefon (infolinia dla odbiorców):** +1 (949) 688-6032, poniedziałek–piątek 9:00–21:00, sobota–niedziela 11:00–19:00 (czas wschodni, Eastern Time).
+- **E-mail:** tracking@mail.gofo.com w sprawie śledzenia i complaints@mail.gofo.com w sprawie skarg; w odpowiedziach FAQ GOFO podaje też cs@mail.gofo.com
+- **Telefon (infolinia dla odbiorców):** +1 (949) 688-6032, poniedziałek–piątek 9:00–21:00, sobota–niedziela 11:00–19:00 (GOFO nie podaje strefy czasowej).
 - **WhatsApp:** +1 (787) 469-5811, poniedziałek–piątek 9:00–21:00, sobota–niedziela 11:00–20:00 (czas wschodni, Eastern Time).
 - **Online:** formularz zgłoszeniowy (wymaga numeru listu przewozowego) oraz czat na tej samej stronie.
 

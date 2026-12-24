@@ -3,7 +3,7 @@ title: Praćenje pošiljke Hrvatske pošte: statusi, rokovi i kontakt
 description: HP praćenje pošiljaka i Paket24 paketa Hrvatske pošte: prijamni broj, značenje statusa, rokovi u paketomatu i poštanskom uredu, carina i Kontakt centar.
 slug: hrvatska-posta-pracenje-posiljke
 published: 2026-10-22
-updated: 2026-11-27
+updated: 2026-12-24
 ---
 
 Hrvatska pošta (HP) nacionalni je poštanski operater koji za brzu dostavu nudi i uslugu Paket24. Za HP praćenje pošiljaka i paketa upiši prijamni broj pošiljke na [posiljka.posta.hr](https://posiljka.posta.hr/hr/tracking) ili ga zalijepi u polje iznad. Prijamni broj dobiješ od pošiljatelja u e-poruci web-trgovine ili na stranici narudžbe, a stoji i u službenim obavijestima Hrvatske pošte.
@@ -75,7 +75,7 @@ Propisani rokovi uručenja: u unutarnjem prometu 85 % pošiljaka najbrže katego
 
 ## Kontakt centar Hrvatske pošte
 
-- **Kontakt centar:** 072 303 304, od ponedjeljka do petka 7 do 19 sati, subotom 7 do 15 sati. Poziv se naplaćuje po cijeni poziva prema fiksnoj mreži tvog operatera. Pripremi prijamni broj pošiljke.
+- **Kontakt centar:** 072 303 304, od ponedjeljka do petka 7 do 19 sati, subotom 7 do 15 sati. Poziv se naplaćuje po cijeni poziva prema fiksnoj mreži tvog operatera. Iz inozemstva nazovi +385 1 6626 870 ([hrvatska.posta.hr](https://hrvatska.posta.hr/en/contact-us)). Pripremi prijamni broj pošiljke.
 - **Web obrazac:** [kontakt.posta.hr](https://obrasci.posta.hr/kontakt), preporučeni put za prigovore.
 - **E-pošta:** kontakt.szk@posta.hr.
 - **Poštom:** HP - Hrvatska pošta d.d., Služba za upravljanje korisničkim iskustvom, Poštanska ulica 9, 10410 Velika Gorica. Prigovor je besplatan ako ga pošalješ pismom s oznakom „PRIGOVOR“.

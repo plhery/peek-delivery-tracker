@@ -3,7 +3,7 @@ title: Seguimiento Latvijas Pasts: números, estados y taquillas
 description: Sigue un envío de Latvijas Pasts (correos de Letonia): formato del número, significado de cada estado, taquillas, entregas fallidas y contacto.
 slug: seguimiento-latvijas-pasts
 published: 2026-11-23
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Latvijas Pasts es el operador postal estatal de Letonia y cuenta con la mayor red de taquillas de paquetes del país. Puedes seguir un envío en [mans.pasts.lv/track](https://mans.pasts.lv/track?locale=en-GB), que se abre en letón pero incluye selector de idioma en español e inglés, o pegar el número en el recuadro superior. Encontrarás el número en el correo de envío de la tienda o del remitente, o en el SMS que envía el mensajero antes de pasar.
@@ -70,7 +70,7 @@ Si el buscador responde `No information received on the tracking of the postal i
 
 **Oficina postal o Customer Centre.** Recibirás un SMS o un aviso escrito indicando la oficina exacta. Lleva un documento de identidad válido; el permiso de conducir sirve para envíos certificados o asegurados de hasta 150 €. Puedes recogerlo sin el aviso si conoces el número de envío, o llamar al número del aviso para solicitar entrega a domicilio abonando la tarifa al recibirlo. Otra persona puede recogerlo con tu autorización y su pasaporte o documento de identidad. En envíos certificados o asegurados se manda un segundo aviso a los 5 días, y el envío regresa al remitente a los 30 días del primer aviso. Si la etiqueta de una tienda extranjera solo incluye parte de tu nombre, presenta tu documento y un justificante de compra.
 
-**Redirección.** Si el remitente dio tu teléfono o estás suscrito a avisos por SMS, el mensaje incluye un enlace para redirigir el envío a una taquilla (0,00 €, IVA incluido), un punto de atención al cliente (1,89 €, IVA incluido), otra dirección por mensajero (4,99 €, IVA incluido) o el servicio gratuito «Postman at home» donde esté disponible. No se puede redirigir un paquete que ya está en una taquilla ni bajo control aduanero, ni mandar a taquilla un certificado o asegurado con prueba de entrega, un contrarreembolso mayor de 38 × 38 × 58 cm o envíos sin teléfono. Al registrarte para avisos por SMS también puedes fijar una taquilla favorita.
+**Redirección.** Si el remitente dio tu teléfono o estás suscrito a avisos por SMS, el mensaje incluye un enlace para redirigir el envío a una taquilla (1,39 €, IVA incluido), un punto de atención al cliente (1,89 €, IVA incluido), otra dirección por mensajero (4,99 €, IVA incluido) o el servicio gratuito «Postman at home» donde esté disponible. No se puede redirigir un paquete que ya está en una taquilla ni bajo control aduanero, ni mandar a taquilla un certificado o asegurado con prueba de entrega, un contrarreembolso, un paquete de más de 38 × 38 × 58 cm o envíos sin teléfono. Al registrarte para avisos por SMS también puedes fijar una taquilla favorita.
 
 ## Paquete de Latvijas Pasts perdido, dañado o retrasado
 

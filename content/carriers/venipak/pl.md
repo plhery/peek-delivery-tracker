@@ -3,7 +3,7 @@ title: Śledzenie Venipak: statusy, automaty paczkowe i kontakt
 description: Śledź paczkę Venipak na Litwie, Łotwie lub w Estonii: gdzie znaleźć numer, co oznaczają statusy, automaty paczkowe, punkty odbioru i kontakt z Venipak.
 slug: sledzenie-venipak
 published: 2026-11-23
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Venipak to firma kurierska dostarczająca paczki ze sklepów na Litwie, Łotwie i w Estonii pod drzwi, do własnych automatów paczkowych lub do punktów odbioru. Wpisz numer na stronie śledzenia Venipak dla swojego kraju albo wklej go w pole powyżej. Numer podaje sklep albo — na Litwie — sam Venipak w wiadomości SMS.
@@ -51,7 +51,7 @@ Venipak nie publikuje listy statusów, a w jego śledzeniu nie pojawiają się o
 
 **Zmiana adresu.** Możliwa od dnia roboczego następującego po odbiorze paczki przez kierowcę: wyślij nowy adres e-mailem do obsługi klienta lub zadzwoń, a przesyłka dotrze dzień roboczy później. Litewskie FAQ pozwala zmienić adres nawet w samym dniu doręczenia, przesuwając je na kolejny dzień roboczy.
 
-**Automaty paczkowe.** SMS przychodzi natychmiast po umieszczeniu paczki w skrytce; w Estonii SMS lub e-mail, zależnie od danych podanych przez nadawcę. Odbierz ją w ciągu 3 do 5 dni kalendarzowych (termin znajdziesz w SMS-ie lub e-mailu) za pomocą kodu PIN z SMS-a lub kodu QR z e-maila. Jeśli wybrany automat ma awarię lub brakuje wolnej skrytki w odpowiednim rozmiarze, paczka trafia do najbliższego dostępnego automatu — sprawdź wiadomość.
+**Automaty paczkowe.** Po umieszczeniu paczki w skrytce przychodzi SMS lub e-mail, zależnie od danych podanych przez nadawcę. Odbierz ją w ciągu 3 do 5 dni kalendarzowych (termin znajdziesz w SMS-ie lub e-mailu) za pomocą kodu PIN z SMS-a lub kodu QR z e-maila. Jeśli wybrany automat ma awarię lub brakuje wolnej skrytki w odpowiednim rozmiarze, paczka trafia do najbliższego dostępnego automatu — sprawdź wiadomość.
 
 **Punkty odbioru.** To sklepy lub punkty usługowe otwarte w dni robocze i weekendy, przeznaczone dla paczek zbyt dużych do automatów. Venipak podaje 5 dni roboczych na jednej stronie i 5 dni kalendarzowych na innej — kieruj się datą z SMS-a. Czasu odbioru nie można przedłużyć, a nieodebrana paczka wraca do nadawcy.
 

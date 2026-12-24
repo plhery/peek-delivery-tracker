@@ -56,7 +56,7 @@ A sofőr további okai sikertelen kísérletnél a `User not at home` mellett: `
 
 Az iMile International Dropship Delivery szolgáltatása „Self-owned last-mile delivery team” csapatot sorol fel. Kínából induló útvonalai az Egyesült Arab Emírségekbe, Szaúd-Arábiába, Mexikóba, Ománba, Kuvaitba, Katarba, Bahreinbe, Libanonba, Ausztráliába, Jordániába, Dél-Afrikába és Malajziába vezetnek. Az ezen az oldalon tárgyalt országok közül csak Ausztrália szerepel ezen a listán.
 
-**Ausztrália.** Az iMile rendelkezik ausztrál oldallal és céggel, az iMile Delivery & Logistic Pty Ltd-vel, South Granville-ben, Új-Dél-Walesben. Saját közlése szerint a The Nile ausztrál webáruház rendeléseit kézbesíti a nagyobb ausztrál városokban. Elérhetőségei alább találhatók.
+**Ausztrália.** Az iMile rendelkezik ausztrál oldallal és céggel, az iMile Delivery & Logistic Pty Ltd-vel, South Granville-ben, Új-Dél-Walesben. Elérhetőségei alább találhatók.
 
 **Egyesült Királyság.** Az iMile rendelkezik brit oldallal és londoni székhelyű céggel, az iMile Logistics Co., Ltd.-vel. Nem közöl brit telefonszámot, e-mail-címet, kézbesítési szabályokat vagy partnerfutárt.
 
@@ -120,10 +120,10 @@ Az eladó létrehozta a kézbesítési megbízást, de a csomag még nincs az iM
 
 ### Megbízható az iMile?
 
-Igen. Az iMile 2017-ben Dubaiban alapított kézbesítő vállalat, saját követési oldallal és többek között Ausztráliában, az Egyesült Királyságban, Németországban és Olaszországban működő cégekkel. Ausztráliában saját közlése szerint a The Nile webáruház számára kézbesít.
+Igen. Az iMile 2017-ben Dubaiban alapított kézbesítő vállalat, saját követési oldallal és többek között Ausztráliában, az Egyesült Királyságban, Németországban és Olaszországban működő cégekkel.
 
 :::sources
-- [iMile: Home page](https://www.imile.com/en) – 2017-ben Dubaiban alapítva, határon átnyúló kézbesítés és vám, PUDO-k, The Nile Ausztráliában
+- [iMile: Home page](https://www.imile.com/en) – 2017-ben Dubaiban alapítva, határon átnyúló kézbesítés és vám, PUDO-k
 - [iMile: Track Your Shipment](https://www.imile.com/en/track) – követési oldal, „ORDER STATUS”, üres eredmény, kézbesítési igazolás nézet
 - [iMile: FAQs](https://www.imile.com/en/CustomerService/FAQ) – követés, forródrót átütemezéshez, címváltoztatás, Online Bot, kézbesítési igazolás, nem működő link
 - [iMile: International Dropshipping](https://www.imile.com/en/logistics-solutions/international-dropship-delivery) – saját utolsó mérföldes csapat, útvonalak Kínából

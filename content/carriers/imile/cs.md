@@ -3,7 +3,7 @@ title: iMile sledování: čísla, stavy a kdo doručuje
 description: Sledujte balík iMile: jak vypadají čísla iMile, co znamenají anglické skeny, kdo doručuje ve vaší zemi a jak kontaktovat iMile při zdržení.
 slug: imile-sledovani-zasilek
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 iMile je doručovací společnost pro e-commerce založená v Dubaji v roce 2017. Přepravuje balíky přes hranice, mimo jiné z Číny, odbavuje je na celnici a v některých zemích doručuje poslední míli vlastními kurýry. Sledujte číslo na vlastní stránce iMile, [imile.com/track](https://www.imile.com/en/track), nebo v poli výše. Číslo pochází z obchodu, z údajů o odeslání vaší objednávky.
@@ -56,7 +56,7 @@ Důvody řidiče pro neúspěšný pokus kromě `User not at home`: `wrong addre
 
 Služba International Dropship Delivery společnosti iMile uvádí „Self-owned last-mile delivery team“. Její linky z Číny míří do Spojených arabských emirátů, Saúdské Arábie, Mexika, Ománu, Kuvajtu, Kataru, Bahrajnu, Libanonu, Austrálie, Jordánska, Jižní Afriky a Malajsie. Ze zemí, které tato stránka pokrývá, je na tomto seznamu pouze Austrálie.
 
-**Austrálie.** iMile má australský web a společnost iMile Delivery & Logistic Pty Ltd v South Granville v Novém Jižním Walesu. Uvádí, že doručuje objednávky pro australský e-shop The Nile ve velkých australských městech. Kontakty jsou níže.
+**Austrálie.** iMile má australský web a společnost iMile Delivery & Logistic Pty Ltd v South Granville v Novém Jižním Walesu. Kontakty jsou níže.
 
 **Spojené království.** iMile má britský web a společnost se sídlem v Londýně, iMile Logistics Co., Ltd. Nezveřejňuje žádný britský telefon, e-mail, pravidla doručení ani partnerského dopravce.
 
@@ -120,10 +120,10 @@ Prodejce vytvořil objednávku doručení, ale iMile balík ještě nemá. Přek
 
 ### Je iMile důvěryhodný dopravce?
 
-Ano. iMile je doručovací společnost založená v Dubaji v roce 2017 s vlastní sledovací stránkou a pobočkami mimo jiné v Austrálii, Spojeném království, Německu a Itálii. V Austrálii uvádí, že doručuje pro internetový obchod The Nile.
+Ano. iMile je doručovací společnost založená v Dubaji v roce 2017 s vlastní sledovací stránkou a pobočkami mimo jiné v Austrálii, Spojeném království, Německu a Itálii.
 
 :::sources
-- [iMile: Home page](https://www.imile.com/en) – založeno v Dubaji v roce 2017, přeshraniční doručování a celnice, PUDO, The Nile v Austrálii
+- [iMile: Home page](https://www.imile.com/en) – založeno v Dubaji v roce 2017, přeshraniční doručování a celnice, PUDO
 - [iMile: Track Your Shipment](https://www.imile.com/en/track) – sledovací stránka, „ORDER STATUS“, prázdný výsledek, náhled dokladu o doručení
 - [iMile: FAQs](https://www.imile.com/en/CustomerService/FAQ) – sledování, linka pro přeplánování, změna adresy, Online Bot, doklad o doručení, nefunkční odkaz
 - [iMile: International Dropshipping](https://www.imile.com/en/logistics-solutions/international-dropship-delivery) – vlastní tým pro poslední míli, linky z Číny

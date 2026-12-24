@@ -3,7 +3,7 @@ title: Delhivery Sendungsverfolgung: AWB, Status und Support
 description: Delhivery-Paket in Indien oder international verfolgen: 13- und 14-stellige AWB-Nummern, Status wie RTO, Fehlversuche, Zoll, Reklamationen und Support.
 slug: delhivery-sendungsverfolgung
 published: 2026-11-21
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Das 2011 gegründete Unternehmen Delhivery (*Delhivery Limited*) bezeichnet sich als Indiens größten voll integrierten Logistikanbieter: Es stellt Online-Bestellungen für Marktplätze und Shops in über `18.850` PIN-Codes zu und versendet aus Indien in mehr als `220` Länder und Gebiete. Verfolge dein Paket auf [Delhiverys Tracking-Seite](https://www.delhivery.com/tracking) per AWB-Nummer, Bestellnummer (`Order Id`), `LRN` oder Mobilnummer – oder füge die AWB direkt oben in das Suchfeld ein.
@@ -42,7 +42,7 @@ Mehr zu den allgemeinen Versandphasen liest du unter [Tracking-Status verstehen]
 
 ## Zustellung in Indien: Anrufe, Fehlversuche und Adresse
 
-**Netzwerk.** Delhivery betreibt `50` automatisierte Sortierzentren, `123` Gateways und über `4.500` direkte Zustellzentren in allen indischen Bundesstaaten und deckt rund um die Uhr `99,5 %` aller PIN-Codes ab, einschließlich Nordostindien sowie Jammu und Kaschmir.
+**Netzwerk.** Delhivery betreibt `51` automatisierte Sortierzentren, `144` Gateways und über `5.000` direkte Zustellzentren in allen indischen Bundesstaaten und deckt rund um die Uhr `99,5 %` aller PIN-Codes ab, einschließlich Nordostindien sowie Jammu und Kaschmir.
 
 **Anrufe und WhatsApp.** Laut Nutzungsbedingungen dürfen Delhivery und seine Zustellpartner dich per Telefon, SMS oder WhatsApp kontaktieren (Gespräche können aufgezeichnet werden), um die Übergabe abzustimmen. Für Online-Shops bietet Delhivery `Smart NDR` mit KI-Anrufen und WhatsApp-Bestätigungen für neue Zustellversuche an – fragt zur Adressbestätigung aber **niemals** nach einem `OTP` oder Zugangsdaten.
 
@@ -97,7 +97,7 @@ Delhivery nennt keine telefonische Kundenhotline: Der Support ist ausschließlic
 :::sources
 - [Delhivery: Track your order](https://www.delhivery.com/tracking) – Suche per Mobilnummer, AWB, Order Id oder LRN sowie Betrugshinweise
 - [Delhivery: Support](https://www.delhivery.com/support) – OTP-Login, Ticket-Eröffnung und Themen inklusive Grievance Officer
-- [Delhivery: About Us](https://www.delhivery.com/about-us) – Gründung 2011, über 18.850 PIN-Codes, 50 Sortierzentren und über 4.500 Zustellzentren 24/7
+- [Delhivery: About Us](https://www.delhivery.com/about-us) – Gründung 2011, über 18.850 PIN-Codes, 51 Sortierzentren und über 5.000 Zustellzentren 24/7
 - [Delhivery: Startseite](https://www.delhivery.com/) – über 220 Länder und Gebiete sowie strategische Partner FedEx und Aramex
 - [Delhivery: Express Parcel](https://www.delhivery.com/services/express-parcel) – 99,5 % PIN-Code-Abdeckung, Smart NDR per WhatsApp/KI-Anruf und E-Commerce-Schutz
 - [Delhivery: International](https://www.delhivery.com/services/international) – DLV Saver und DLV Premium ab 50 g samt Laufzeiten

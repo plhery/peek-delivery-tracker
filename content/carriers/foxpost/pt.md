@@ -3,7 +3,7 @@ title: Seguimento Foxpost: estados, cacifos e contactos
 description: Segue uma encomenda da Foxpost na Hungria: número CLFOX, significado dos estados húngaros, levantamento em cacifo, prazos e contactos.
 slug: seguimento-foxpost
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A Foxpost é um serviço de encomendas húngaro que entrega nos seus cacifos e ao domicílio em toda a Hungria; desde janeiro de 2026 integrou também a Packeta Hungary. Acompanha uma encomenda em [foxpost.hu](https://foxpost.hu/csomagkovetes/) ou cola o número na caixa acima. O número aparece no fim do e-mail que a Foxpost envia quando a encomenda é criada e começa normalmente por `CLFOX`.
@@ -67,7 +67,7 @@ Lê a frase e não só o título: «Automatában» (no cacifo) aplica-se tanto a
 Nas páginas de contacto da Foxpost:
 
 - **Telefone:** 06-1-999-0-369, segunda, terça, quarta e sexta das 8:00 às 18:00, quinta das 8:00 às 20:00 (hora húngara), à tarifa nacional normal.
-- **Presencial:** 1097 Budapest, Könyves Kálmán krt. 12-14, escada verde, 2.º andar, apenas às quintas das 8:00 às 20:00 (hora húngara).
+- **Presencial:** 1097 Budapest, Könyves Kálmán krt. 12-14, escada verde, 2.º andar, apenas às quintas das 7:00 às 19:00 (hora húngara).
 - **Por escrito:** nos [formulários de contacto](https://foxpost.hu/kapcsolatfelveteli-urlapok?pageType=c2c), incluindo pesquisa de encomenda («Csomag utáni érdeklődés»), e no [formulário de reclamação](https://foxpost.hu/reklamacio?pageType=c2c). A Foxpost não divulga e-mail de apoio ao cliente. Para encomendas Packeta usa o apoio da Packeta.
 
 > A Foxpost escreve apenas de endereços foxpost.hu. Qualquer ligação que não acabe em foxpost.hu é fraude; nunca pede dados de acesso bancário nem telefona para «confirmar a entrega»: desliga.

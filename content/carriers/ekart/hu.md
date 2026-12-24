@@ -3,7 +3,7 @@ title: Ekart csomagkövetés: azonosítók, státuszok és RTO
 description: Kövesd az Ekart Logistics csomagodat Indiában: 14 karakteres azonosító formátum, InscannedAtDH, undelivered_attempted és RTO jelentése, kapcsolat.
 slug: ekart-csomagkovetes
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-24
 ---
 
 Kövesd nyomon az Ekart (eKart Logistics) csomagodat Indiában a 14 karakteres nyomkövetési azonosító (három betű, `C`, `P` vagy `R`, majd tíz számjegy — például `FMPP…`) a fenti mezőbe illesztésével vagy az ekartlogistics.in oldalon. Használd az eladó feladási üzenetében lévő nyomkövetési azonosítót (nem az áruház rendelésszámát). Ha a követés `InscannedAtDH` státuszt mutat, a csomagod a kézbesítési központban van a kiszállítás előtt; a `ShipmentRtoConfirmed` vagy `Marked RTO` visszaküldést jelent az eladónak — először az áruházzal vagy piactérrel vedd fel a kapcsolatot, mivel az Ekart nem közöl telefonszámot címzetteknek.
@@ -52,7 +52,7 @@ Az Ekart követője minden szkenneléshez dátumot, időpontot és várost sorol
 
 A Peek kódja az Ekartot csak Indiában ismeri. A fenti sorok mutatják az útvonalat: felvétel az eladótól, az Ekart központjai, a közeledben lévő kézbesítési központ, majd a kiszállítási kör. A Peek nem ad át Ekart csomagokat más futárszolgálatnak.
 
-Ez az oldal nem ad meg kézbesítési időket, kézbesítési kísérletekre vonatkozó szabályokat vagy átütemezési lehetőségeket, és a Peek kódja nem mondja meg, hány további kísérletet tesz az Ekart `undelivered_attempted` után vagy mikor megy vissza a csomag az eladóhoz: kérdezd a boltot, amely az Ekartot megrendelte. Lásd: [elmulasztott kézbesítés](guide:missed-delivery).
+Az Ekart eladóknak szóló GYIK-je szerint a kézbesítési idő attól az irányítószámtól (pincode) függ, ahol a csomagot az eladótól átveszik, és sikertelen kézbesítés után az Ekart még háromszor próbálkozik. Az eladó a vevő kérésére átütemezheti a kézbesítést, amíg a csomag nem kapott RTO-jelölést. Ha másik napot szeretnél, kérdezd a boltot, amely az Ekartot megrendelte. Lásd: [elmulasztott kézbesítés](guide:missed-delivery).
 
 ## Az Ekart követés nem frissül, RTO vagy nem kézbesítve
 
@@ -109,7 +109,7 @@ Az `undelivered_attempted` vagy `Unsuccessful` azt jelenti, hogy a kiszállítá
 Az Ekart weboldala nem tesz közzé ügyfélszolgálati telefonszámot vagy e-mail-címet címzettek számára (a GYIK a 24 órán belül megválaszolt eladói portáljegyeket fedi le). Késés, RTO-visszatérítés vagy csere ügyében keresd a boltot vagy piacteret, ahonnan rendeltél.
 
 :::sources
-- [Ekart Logistics: FAQ](https://www.ekartlogistics.in/faq) – eladói támogatás a portálon nyitott jeggyel, 24 órán belüli válasz
+- [Ekart Logistics: FAQ](https://www.ekartlogistics.in/faq) – három újabb kézbesítési kísérlet, átütemezés az RTO előtt, eladói támogatás a portálon nyitott jeggyel, 24 órán belüli válasz
 - [Universal Parcel Scraper: Ekart](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/ekart) – nevek, nyomkövetési azonosító formák és felismerésük a Peekben, nyomkövetési linkek, az Ekart követője, szkennelési szövegek és kódok fázisokkal, RTO, várható kézbesítési dátum
 - [Universal Parcel Scraper: Shiprocket](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/shiprocket) – Shiprocket nyomkövetési linkek
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – a Parcelforce PB és az AliExpress HRBC formája, a felismeréskor lekérdezett futárszolgálatok, átadások

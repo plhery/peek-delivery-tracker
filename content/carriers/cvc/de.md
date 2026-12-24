@@ -3,7 +3,7 @@ title: CVC Sendungsverfolgung (Си Ви Си): Paket in Bulgarien
 description: CVC-Paket (Си Ви Си, e-CVC) in Bulgarien mit Peek verfolgen: Nummer hinzufügen, CVC wählen, bulgarische Status erklärt und Hilfe bei Stillstand.
 slug: cvc-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-24
 ---
 
 CVC ist ein Paketdienst in Bulgarien. Im Katalog von Peek ist er auch als Си Ви Си, Си Ви Си ЕООД und e-CVC bekannt. Um ein CVC-Paket zu verfolgen, füge oben einen Link zum CVC-Tracking ein, oder füge die Nummer ein und wähle CVC als Paketdienst: An der Form allein erkennt Peek keine CVC-Nummer. Die Nummer kommt vom Shop oder von der Person, die das Paket verschickt hat. Das eigene Tracking von CVC liegt auf my.e-cvc.bg/track auf Bulgarisch: es fragt nach der Frachtbriefnummer und hat eine einzige Schaltfläche, „Провери“ (Prüfen).
@@ -95,7 +95,7 @@ Ja. Das CVC-Tracking auf my.e-cvc.bg nennt sich e-CVC.bg und trägt das CVC-Logo
 
 ### Warum steht bei meinem CVC-Paket „Warten auf CVC“?
 
-Auf peektracker.com erscheint das, solange das CVC-Tracking (oder ein Tracking-Dienst) noch keinen Eintrag für die Nummer hat oder nicht erreichbar war: die Seite zeigt dann „CVC war noch nicht erreichbar. Peek versucht es weiter.“ Prüfe die Nummer beim Shop und schau über „Website von CVC öffnen“ direkt bei CVC nach.
+Auf peektracker.com erscheint das, solange das CVC-Tracking noch keinen Eintrag für die Nummer hat oder nicht erreichbar war: Im zweiten Fall steht auf der Paketseite „CVC war noch nicht erreichbar. Peek versucht es weiter.“ Peek fragt weiter nach. Prüfe die Nummer beim Shop und schau über „Website von CVC öffnen“ direkt bei CVC nach.
 
 ### Wie lautet die Telefonnummer von CVC?
 

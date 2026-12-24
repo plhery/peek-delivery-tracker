@@ -3,7 +3,7 @@ title: InPost paki jälgimine: numbrid, staatused ja pakiautomaat
 description: Jälgi InPost pakki Ühendkuningriigis, Poolas, Itaalias või Portugalis: JD/JJD/8YDR ja 24-kohalised numbrid, Yodel by InPost, 3–5 päeva hoiuaeg ja tugi.
 slug: inpost-paki-jalgimine
 published: 2026-10-11
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Jälgi InPosti (või Yodel by InPosti) pakki Ühendkuningriigis, Poolas, Itaalias või Portugalis, kleepides jälgimisnumbri (`JD`/`JJD` + 16 numbrit, `8YDR` + 9 numbrit, 24 numbrit või 8 numbrit) ülalolevasse kasti või kohalikule InPosti lehele nagu [inpost.co.uk/tracking](https://inpost.co.uk/tracking). Küsi jälgimisnumber poelt või müüjalt — pakiautomaadi kättesaamiskood (9 numbrit Ühendkuningriigis, 6-kohaline PIN Portugalis) avab kapi alles siis, kui pakk kohale jõuab (sul on kättesaamiseks 3 päeva Ühendkuningriigis ja umbes 3 Itaalias).
@@ -72,12 +72,12 @@ Seejärel läheb see saatjale tagasi; InPost Itaalia ei võta selle eest tasu ni
 
 ## InPosti klienditeenindus ja telefoninumber
 
-Seisuga 9. november 2026:
+Seisuga 24. detsember 2026:
 
 - **Ühendkuningriik:** 0330 335 0950 sinu võrgu kohaliku tariifiga, esmaspäevast reedeni 7–22, nädalavahetustel 8–20, või „Leave a message“ [InPosti abilehel](https://inpost.co.uk/yodel-help).
 - **Poola:** kontaktivorm, tehisintellekti vestlusassistent rakenduses InPost Mobile, +48 722 444 000 või +48 746 600 000, või kiri aadressile InPost sp. z o.o., ul. Pana Tadeusza 4, 30-727 Kraków.
 - **Itaalia:** +39 0238582894, esmaspäevast laupäevani 8.00–20.00, või [inpost.it/contatti-e-assistenza](https://inpost.it/contatti-e-assistenza).
-- **Portugal:** 211 245 624, tööpäevadel 9.00–18.00.
+- **Hispaania ja Portugal:** Hispaanias 900 900 137 (tasuta, ainult Hispaaniast) või +34 938 16 62 34 igast riigist, esmaspäevast reedeni 8.30–20.30 ja laupäeval 9.00–13.00; Portugalis 211 245 624, tööpäevadel 9.00–18.00.
 
 ## InPost paki jälgimine Peekiga
 

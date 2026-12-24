@@ -3,7 +3,7 @@ title: Rastreamento PPL: código de 11 dígitos, status e Parcelshops
 description: Rastreie uma encomenda PPL na Tchéquia: código de 11 dígitos, significado dos status em inglês, Parcelshops, Parcelboxes, entregas não realizadas e contatos.
 slug: rastreamento-ppl
 published: 2026-11-26
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A PPL (PPL CZ) é uma transportadora tcheca integrante do DHL Group que entrega em domicílios, Parcelshops e Parcelboxes em toda a Tchéquia. Rastreie uma encomenda pelo número de 11 dígitos na [página de rastreamento da PPL](https://www.ppl.cz/en), no aplicativo mojePPL ou no campo acima, escolhendo PPL. O número vem no e-mail de envio ou na página do pedido da loja, ou no e-mail e SMS da própria PPL.
@@ -50,7 +50,7 @@ Você escolhe entrega em casa ou ponto de retirada no checkout da loja: um Parce
 
 **Ausente em casa.** Os termos da PPL permitem que um parente adulto ou outra pessoa no endereço receba por você. Para clientes particulares a PPL faz uma tentativa no endereço: se o motorista não conseguir contato, o pacote pode ir para o ponto de retirada mais próximo ou para o ponto favorito definido no mojePPL.
 
-**Retirada.** Leve o PIN enviado por SMS, e-mail ou mojePPL; qualquer pessoa com o PIN pode retirar. A PPL concede 7 dias corridos em Parcelshop, no máximo 72 horas em PPL Parcelbox e 48 horas em armário de terceiros ou AlzaBox, contados do SMS ou e-mail. Só a guarda em Parcelbox pode ser prorrogada: no mojePPL, em blocos de dois, quatro ou seis dias usando pontos PPL ou cartão, até 30 dias corridos extras. Entre 1º de outubro e 31 de janeiro, os termos da PPL permitem encurtar o prazo sem prorrogação; confie sempre no SMS ou e-mail que informa onde está o pacote e até quando. Encomendas não retiradas voltam ao remetente e a PPL não tenta entregar de novo.
+**Retirada.** Leve o PIN enviado por SMS, e-mail ou mojePPL; qualquer pessoa com o PIN pode retirar. A PPL concede [7 dias de funcionamento](https://www.ppl.cz/en/storage-period-at-ppl-shops-returning-to-7-opening-days) em Parcelshop (os dias em que a loja fecha não contam), no máximo 72 horas em PPL Parcelbox e 48 horas em armário de terceiros ou AlzaBox, contados do SMS ou e-mail. Só a guarda em Parcelbox pode ser prorrogada: no mojePPL, em blocos de dois, quatro ou seis dias usando pontos PPL ou cartão, até 30 dias corridos extras. Entre 1º de outubro e 31 de janeiro, os termos da PPL permitem encurtar o prazo sem prorrogação; confie sempre no SMS ou e-mail que informa onde está o pacote e até quando. Encomendas não retiradas voltam ao remetente e a PPL não tenta entregar de novo.
 
 **Pagamento na entrega.** Pague ao motorista em dinheiro ou cartão emitido na Tchéquia. Parcelshops podem não ter maquininha; Parcelboxes aceitam apenas cartão; outros armários exigem pagamento online antes, no mojePPL ou pelo link no SMS ou e-mail.
 

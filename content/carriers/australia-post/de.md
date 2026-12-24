@@ -3,7 +3,7 @@ title: Australia Post Sendungsverfolgung: Nummern, Status & Fach
 description: Australia Post Paket verfolgen: Artikelnummer finden, englische Statusmeldungen verstehen, Abholung in Postfiliale oder Parcel Locker, Zoll und Kontakt.
 slug: australia-post-sendungsverfolgung
 published: 2026-11-21
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Australia Post ist der staatliche Postdienst **Australiens**. Ein Paket lässt sich ohne Benutzerkonto auf [auspost.com.au/mypost/track](https://auspost.com.au/mypost/track), in der AusPost-App oder durch Einfügen der Sendungsnummer oben verfolgen. Die Nummer stammt vom Absender: aus der Bestellbestätigung des Onlineshops, einer E-Mail von Australia Post oder vom Einlieferungsbeleg einer australischen Postfiliale.
@@ -89,7 +89,7 @@ Offizielle Kontaktwege von Australia Post:
 
 StarTrack, die Kurier- und Frachtsparte von Australia Post, hat eine eigene Rufnummer (`13 23 45`) und eigene Formulare; ihre Sendungen laufen über dasselbe Trackingnetz und erscheinen ebenfalls in der AusPost-App.
 
-> Australia Post fragt niemals unaufgefordert per Anruf, SMS oder E-Mail nach persönlichen Daten, Bankdaten oder unerwarteten Zahlungen (etwa angeblichen Nachzustellgebühren oder Postleitzahl-Bestätigungen) – auch dann nicht, wenn als Absenderkennung *AusPost* erscheint. Leite verdächtige Nachrichten an `scams@auspost.com.au` weiter und lies [Gefälschte Paket-SMS erkennen](guide:delivery-scam-texts).
+> Australia Post fragt niemals unaufgefordert per Anruf, SMS oder E-Mail nach persönlichen Daten, Bankdaten oder unerwarteten Zahlungen (etwa angeblichen Nachzustellgebühren oder Postleitzahl-Bestätigungen) – auch dann nicht, wenn als Absenderkennung *AusPost* erscheint. Leite verdächtige Nachrichten an `scams@auspost.com.au` weiter und lies [Gefälschte Paket-SMS erkennen](guide:delivery-scam-texts). Am 4. Dezember 2026 stellte Australia Post fest, dass jemand unbefugt auf Namen, Anschriften und E-Mail-Adressen einiger Kunden zugegriffen hatte; Bank- oder Kartendaten waren nicht dabei ([Mitteilung, auf Englisch](https://auspost.com.au/disruptions-and-updates/domestic-service-updates/cyber-security-incident)). Eine gefälschte Nachricht, die Geld oder Daten verlangt, kann deshalb echter wirken als sonst.
 
 ## Australia Post Pakete mit Peek verfolgen
 

@@ -3,7 +3,7 @@ title: Ekart jälgimine: koodid, staatused ja RTO selgitus
 description: Jälgi Ekart Logisticsi pakki Indias: 14-kohalise ID vorming, mida tähendavad InscannedAtDH, undelivered_attempted ja RTO, ning kellega ühendust võtta.
 slug: ekart-paki-jalgimine
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-24
 ---
 
 Jälgi Ekarti (eKart Logistics) pakki Indias, kleepides selle 14-kohalise jälgimis-ID (kolm tähte, `C`, `P` või `R` ning kümme numbrit — näiteks `FMPP…`) ülalolevasse kasti või aadressil ekartlogistics.in. Võta jälgimis-ID (mitte poe tellimuse number) müüja saatmisteatest. Kui jälgimine näitab `InscannedAtDH`, on su pakk enne väljasaatmist jaotuskeskuses; `ShipmentRtoConfirmed` või `Marked RTO` tähendab tagastamist müüjale — võta esmalt ühendust poe või kauplemisplatvormiga, kuna Ekart ei avalda saajatele telefoninumbrit.
@@ -52,7 +52,7 @@ Ekarti jälgimine esitab iga skannimise juures kuupäeva, kellaaja ja linna. Mõ
 
 Peeki kood tunneb Ekartit ainult Indias. Ülaltoodud read näitavad teekonda: pealekorje müüjalt, Ekarti keskused, sinu lähedal asuv jaotuskeskus, seejärel tarnering. Peek ei anna Ekarti pakke üle ühelegi teisele vedajale.
 
-See leht ei anna tarneaegu, katsete reegleid ega ümberplaneerimise viise ning Peeki kood ei ütle, mitu katset Ekart pärast `undelivered_attempted` veel teeb või millal pakk müüjale tagasi läheb: küsi poelt, kes Ekarti tellis. Vaata [ebaõnnestunud tarne](guide:missed-delivery).
+Ekarti müüjatele mõeldud KKK järgi sõltub tarneaeg sihtnumbrist (pincode), kust pakk müüja juurest ära viiakse, ja pärast ebaõnnestunud tarnet proovib Ekart veel kolm korda. Müüja saab tarne kliendi palvel ümber planeerida, kuni pakk pole märgitud RTO-ks. Kui soovid teist päeva, küsi poelt, kes Ekarti tellis. Vaata [ebaõnnestunud tarne](guide:missed-delivery).
 
 ## Ekarti jälgimine ei uuene, RTO või kätte saamata
 
@@ -109,7 +109,7 @@ Ekarti jälgimis-ID koosneb 14 märgist: kolm tähte, seejärel `C`, `P` või `R
 Ekarti veebileht ei avalda saajatele klienditeeninduse telefoninumbrit ega e-posti aadressi (selle KKK käsitleb müüjaportaali pileteid, millele vastatakse 24 tunni jooksul). Hilinemiste, RTO tagasimaksete või asenduste osas võta ühendust poe või kauplemisplatvormiga, kust tellisid.
 
 :::sources
-- [Ekart Logistics: FAQ](https://www.ekartlogistics.in/faq) – tugi müüjatele portaali piletiga, vastus 24 tunni jooksul
+- [Ekart Logistics: FAQ](https://www.ekartlogistics.in/faq) – kolm korduskatset, ümberplaneerimine enne RTO-d, tugi müüjatele portaali piletiga, vastus 24 tunni jooksul
 - [Universal Parcel Scraper: Ekart](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/ekart) – nimed, jälgimis-ID kujud ja kuidas Peek neid tuvastab, jälgimislingid, Ekarti jälgimine, skannimiste sõnastused ja koodid etappidega, RTO, eeldatav tarnekuupäev
 - [Universal Parcel Scraper: Shiprocket](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/shiprocket) – Shiprocketi jälgimislingid
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – Parcelforce'i PB ja AliExpressi HRBC kujud, tuvastamisel küsitavad vedajad, üleandmised

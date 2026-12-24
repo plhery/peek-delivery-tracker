@@ -3,7 +3,7 @@ title: GOFO Canada sledovanie: čísla GFCA, stavy a meškania
 description: Sledujte balík GOFO v Kanade: ako vyzerá číslo GFCA, čo znamenajú stavy GOFO v Peeku a čo robiť pri meškaní, zmeškanom doručení či strate balíka.
 slug: gofo-canada-sledovanie-zasielok
 published: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-24
 ---
 
 GOFO Canada je kanadská sieť spoločnosti GOFO, balíkového prepravcu so sieťami vo viacerých krajinách, a využíva rovnaký sledovací systém ako GOFO v Spojených štátoch. GOFO uvádza, že jeho kanadská sieť funguje v Toronte a Vancouveri a ďalšie pokrytie je na ceste. Jeho čísla sa začínajú na `GFCA`: sledujte ich na kanadskej sledovacej stránke GOFO na gofo.com alebo číslo vložte do poľa vyššie. Ešte nemáte číslo? Pozrite si [ako nájsť sledovacie číslo](guide:find-tracking-number).
@@ -55,8 +55,8 @@ Pri meškajúcej, chýbajúcej alebo poškodenej objednávke začnite u obchodu,
 
 Pri probléme s doručením alebo otázke k sledovaniu uvádza GOFO na svojej [kanadskej stránke zákazníckej podpory](https://www.gofo.com/ca/customer-service) tieto kanály:
 
-- **E-mail:** cs@mail.gofo.com
-- **Telefón (linka pre príjemcov):** +1 (949) 688-6032, pondelok až piatok 9:00 až 21:00, sobota a nedeľa 11:00 až 19:00 východného času.
+- **E-mail:** tracking@mail.gofo.com pre sledovanie a complaints@mail.gofo.com pre sťažnosti; v odpovediach na otázky GOFO uvádza aj cs@mail.gofo.com
+- **Telefón (linka pre príjemcov):** +1 (949) 688-6032, pondelok až piatok 9:00 až 21:00, sobota a nedeľa 11:00 až 19:00 (GOFO neuvádza časové pásmo).
 - **WhatsApp:** +1 (787) 469-5811, pondelok až piatok 9:00 až 21:00, sobota a nedeľa 11:00 až 20:00 východného času.
 - **Online:** formulár na dopyty, ktorý vyžaduje číslo nákladného listu, a chat, oboje na tej istej stránke.
 

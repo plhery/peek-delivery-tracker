@@ -3,7 +3,7 @@ title: SEUR sledenje pošiljki: številke, statusi in Pickup
 description: Sledite paketu SEUR v Španiji: videz številke, pomen španskih statusov SEUR, točke Pickup, zamujene dostave in podpora SEUR.
 slug: seur-sledenje-posiljki
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 SEUR je španski paketni in ekspresni prevoznik, del skupine Geopost, ki upravlja tudi DPD. Sledite brez računa na SEUR-jevi strani za sledenje miSEUR na seur.com, s povezavo za sledenje SEUR ali tako, da številko prilepite v zgornje polje.
@@ -70,7 +70,7 @@ Označeno kot dostavljeno, pa ga nimate? Če sledenje pravi `EL ENVÍO HA SIDO E
 
 Za podporo strankam SEUR pojdite v razdelek za podporo miSEUR na seur.com.
 
-> Februarja 2021 je INCIBE, španski nacionalni inštitut za kibernetsko varnost, opozoril na lažna sporočila SMS z imenom SEUR: povezava je vodila na kopijo spletne strani SEUR, ki je zahtevala majhno plačilo za krajo podatkov o kartici. Njegov nasvet: ne sledite povezavi, v brskalnik sami vnesite naslov SEUR za preverjanje paketa, in če ste vnesli podatke o kartici, čim prej stopite v stik s svojo banko.
+> Februarja 2021 je INCIBE, španski nacionalni inštitut za kibernetsko varnost, opozoril na lažna sporočila SMS z imenom SEUR: povezava je vodila na kopijo spletne strani SEUR, ki je zahtevala majhno plačilo za krajo podatkov o kartici. Njegov nasvet: ne sledite povezavi, v brskalnik sami vnesite naslov SEUR za preverjanje paketa, in če ste vnesli podatke o kartici, čim prej stopite v stik s svojo banko. SEUR je 11. decembra 2026 potrdil nepooblaščen dostop do osebnih podatkov: zadeva lahko imena, poštne naslove, telefonske številke in e-poštne naslove ([obvestilo SEUR, v španščini](https://www.seur.com/es/informacion-servicios/)). Lažno sporočilo, ki zahteva denar ali podatke, je zato lahko videti prepričljivejše kot običajno.
 
 ## Sledenje paketom SEUR s Peekom
 

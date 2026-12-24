@@ -3,7 +3,7 @@ title: Tracciamento PPL: codice a 11 cifre, stati e PPL box
 description: Traccia un pacco PPL in Cechia con il numero di 11 cifre: stati in inglese, PPL shop, PPL box, AlzaBox, reclami e assistenza.
 slug: tracciamento-ppl
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 PPL (PPL CZ) è un corriere pacchi ceco, parte di DHL Group dal 2006, che consegna a domicilio, nei PPL shop (Parcelshop) e nei locker PPL box (Parcelbox) in tutta la Repubblica Ceca. Puoi seguire un pacco con il numero di spedizione di 11 cifre sulla [pagina di tracciamento PPL](https://www.ppl.cz/en), nell’app mojePPL oppure nel riquadro qui sopra scegliendo PPL. Il codice arriva nell’e-mail di spedizione del negozio o nei messaggi di PPL.
@@ -48,15 +48,15 @@ Al checkout scegli consegna all’indirizzo oppure punto di ritiro: PPL shop, PP
 
 **Modificare la consegna.** In mojePPL, o nella [pagina di cambio consegna](https://www.ppl.cz/en?form=change-delivery) con numero di spedizione e PIN, puoi dirottare il pacco verso un punto di ritiro PPL.
 
-**Assenza.** Se il corriere non ti trova al primo tentativo, il pacco può essere depositato automaticamente nel punto di ritiro più vicino (o nel tuo punto preferito impostato in mojePPL).
+**Assenza.** Secondo le condizioni di PPL, un parente adulto o un’altra persona presente all’indirizzo può ritirare il pacco per te. Ai privati PPL fa un solo tentativo di consegna: se il corriere non ti trova, il pacco può essere depositato automaticamente nel punto di ritiro più vicino (o nel tuo punto preferito impostato in mojePPL).
 
-**Ritiro.** Serve sempre il PIN ricevuto via SMS, e-mail o mojePPL; il PIN è trasferibile, quindi può ritirare anche un’altra persona. I tempi standard indicati da PPL sono 7 giorni di calendario in un PPL shop (non prorogabili), massimo 72 ore in un PPL box (prorogabili in mojePPL) e massimo 48 ore in un locker partner come AlzaBox (non prorogabili). Tra il 1° ottobre e il 31 gennaio le condizioni consentono a PPL di abbreviare la giacenza (nel periodo natalizio PPL indica ad esempio 4 giorni nei PPL shop): segui sempre la scadenza scritta su SMS o e-mail. Scaduto il termine, il pacco rientra al mittente senza ulteriori tentativi.
+**Ritiro.** Serve sempre il PIN ricevuto via SMS, e-mail o mojePPL; il PIN è trasferibile, quindi può ritirare anche un’altra persona. I tempi standard indicati da PPL sono [7 giorni di apertura](https://www.ppl.cz/en/storage-period-at-ppl-shops-returning-to-7-opening-days) in un PPL shop (i giorni di chiusura non contano; non prorogabili), massimo 72 ore in un PPL box (prorogabili in mojePPL, con punti PPL o carta, di 2, 4 o 6 giorni alla volta e fino a 30 giorni di calendario in tutto) e massimo 48 ore in un locker partner come AlzaBox (non prorogabili). Tra il 1° ottobre e il 31 gennaio le condizioni consentono a PPL di abbreviare la giacenza senza proroga: segui sempre la scadenza scritta su SMS o e-mail. Scaduto il termine, il pacco rientra al mittente senza ulteriori tentativi.
 
 **Contrassegno.** Al corriere paghi in contanti (preferibilmente importo esatto) o con carta emessa in Cechia, oppure in anticipo in mojePPL. Non tutti i PPL shop dispongono di POS; i PPL box accettano solo carta; per i locker partner come AlzaBox occorre pagare prima online tramite mojePPL o il link ricevuto via SMS ed e-mail.
 
 ## Pacco PPL in ritardo, danneggiato o non consegnato
 
-PPL gestisce i reclami soprattutto con il mittente che ha ordinato la spedizione: in caso di ritardo o smarrimento rivolgiti quindi prima al negozio. Vedi [perché il tracciamento non si aggiorna](guide:tracking-not-updating).
+PPL gestisce i reclami soprattutto con il mittente che ha ordinato la spedizione: in caso di ritardo o smarrimento rivolgiti quindi prima al negozio. Lo smarrimento va segnalato entro 30 giorni dal giorno in cui il mittente ha affidato il pacco a PPL, sulla [pagina reclami di PPL](https://www.ppl.cz/en?form=claim). Vedi [perché il tracciamento non si aggiorna](guide:tracking-not-updating).
 
 **Scatola danneggiata:** puoi accettarla, ma fai registrare il danno sullo scanner del corriere (accettazione con riserva). **Contenuto danneggiato in scatola integra:** segnala il reclamo tramite il [modulo reclami PPL](https://www.ppl.cz/en?form=claim) entro 7 giorni di calendario dalla consegna, allegando foto del pacco, del contenuto, dell’imbottitura, dell’imballaggio con tutte le etichette e la fattura d’acquisto. PPL gestisce i reclami completi e documentati entro 30 giorni.
 
@@ -94,7 +94,7 @@ Sì, mojePPL per Android e iOS. Consente di tracciare pacchi, scegliere il punto
 
 ### Qual è la differenza tra PPL shop e PPL box?
 
-Un PPL shop è un negozio partner che consegna i pacchi durante gli orari di apertura (7 giorni di giacenza). Un PPL box è un locker self-service aperto 24/7 con pagamento solo con carta (72 ore, prorogabili in mojePPL).
+Un PPL shop è un negozio partner che consegna i pacchi durante gli orari di apertura (7 giorni di apertura di giacenza). Un PPL box è un locker self-service aperto 24/7 con pagamento solo con carta (72 ore, prorogabili in mojePPL).
 
 ### PPL è la stessa cosa di DHL?
 

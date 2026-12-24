@@ -3,7 +3,7 @@ title: Rastreio Bulgarian Posts: códigos PS/BG, alfândega e ajuda
 description: Segue uma encomenda Bulgarian Posts: códigos PS e S10 BG, estados em inglês e búlgaro, guarda 20 dias, taxas alfandegárias UE e contactos.
 slug: rastreio-bulgarian-posts
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-24
 ---
 
 A Bulgarian Posts (*Български пощи ЕАД*) é o operador postal universal nacional da Bulgária, gerindo correio nacional, e-encomendas e volumes postais, bem como envios internacionais da União Postal Universal (UPU) e entregas expresso EMS / Bulpost. Podes acompanhar um envio na [página de rastreio da Bulgarian Posts](https://www.bgpost.bg/en/postal-services/track-package), ou colar o código de rastreio na caixa acima.
@@ -77,8 +77,8 @@ Contactos publicados em [bgpost.bg/en/contacts](https://www.bgpost.bg/en/contact
 
 - **Apoio geral ao cliente:** `*7678` ou `+359 2 962 50 50` (dias úteis 08:00–17:30), e-mail `info@bgpost.bg`.
 - **Expresso EMS / Bulpost:** `*6666` ou `0700 19 666` (dias úteis 07:00–19:00).
-- **Serviço aduaneiro (1900 Sófia BESC):** `customerservice@bgpost.bg` (seg–sex 08:00–16:00); envios EMS começados por `E`: `emscustomerservice@bgpost.bg` (seg–sex 08:30–16:00); estação aduaneira de Varna `psm.varna@bgpost.bg` / `052 604 143`.
-- **Linhas de reclamações (dias úteis 09:00–17:30):** nacional `+359 2 949 3326`, internacional entrada `+359 2 949 3121`, internacional saída `+359 2 949 3343`, apoio portal RQMS `02 949 31 90`.
+- **Serviço aduaneiro (1900 Sófia BESC):** `customerservice@bgpost.bg` (seg–sex 08:00–16:00); envios EMS começados por `E`: `emscustomerservice@bgpost.bg` (seg–sex 08:30–16:00); estação aduaneira de Varna `psm.varna@bgpost.bg` / `+359 52 604 143`.
+- **Linhas de reclamações (dias úteis 09:00–17:30):** nacional `+359 2 949 3326`, internacional entrada `+359 2 949 3121`, internacional saída `+359 2 949 3343`, apoio portal RQMS `+359 2 949 31 90`.
 - **Sede:** 1, Akademik Stefan Mladenov Str., Bl. 31, 1700 Sófia, Bulgária.
 
 > Desconfia de SMS ou e-mails não solicitados que peçam pagamento por cartão online para «agendar entrega» de uma encomenda Bulgarian Posts: os envios desalfandegados pagam-se e levantam-se no posto de correios designado. Verifica o teu código diretamente em [bgpost.bg](https://www.bgpost.bg/en/postal-services/track-package). Consulta [SMS falsas de entregas](guide:delivery-scam-texts).

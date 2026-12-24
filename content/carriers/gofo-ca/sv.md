@@ -3,7 +3,7 @@ title: GOFO Canada spårning: GFCA-nummer, statusar och förseningar
 description: Spåra ett GOFO-paket i Kanada: hur ett GFCA-nummer ser ut, vad GOFO:s skanningar betyder i Peek och vad du gör vid försening, missad leverans eller förlust.
 slug: gofo-canada-spara-paket
 published: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-24
 ---
 
 GOFO Canada är GOFO:s kanadensiska nätverk – en pakettransportör med nätverk i flera länder – och det använder samma spårningssystem som GOFO i USA. GOFO uppger att det kanadensiska nätverket är igång i Toronto och Vancouver, med mer täckning på väg. Numren börjar med `GFCA`: spåra ett på GOFO:s kanadensiska spårningssida, på gofo.com, eller klistra in det i rutan ovan. Inget nummer ännu? Se [hur du hittar ett spårningsnummer](guide:find-tracking-number).
@@ -55,8 +55,8 @@ Vid en försenad, saknad eller skadad beställning, börja med butiken som skick
 
 För leveransproblem eller spårningsfrågor listar GOFO dessa kanaler på sin [kanadensiska kundtjänstsida](https://www.gofo.com/ca/customer-service):
 
-- **E-post:** cs@mail.gofo.com
-- **Telefon (hjälplinje för mottagare):** +1 (949) 688-6032, måndag till fredag 09.00–21.00, lördag och söndag 11.00–19.00, Eastern Time.
+- **E-post:** tracking@mail.gofo.com för spårning och complaints@mail.gofo.com för klagomål; i sina FAQ-svar anger GOFO även cs@mail.gofo.com
+- **Telefon (hjälplinje för mottagare):** +1 (949) 688-6032, måndag till fredag 09.00–21.00, lördag och söndag 11.00–19.00 (GOFO anger ingen tidszon).
 - **WhatsApp:** +1 (787) 469-5811, måndag till fredag 09.00–21.00, lördag och söndag 11.00–20.00, Eastern Time.
 - **Online:** ett formulär som frågar efter fraktsedelsnumret, och en chatt, båda på samma sida.
 

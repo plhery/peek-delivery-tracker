@@ -3,7 +3,7 @@ title: DHL eCommerce tracking: GM numbers, statuses and contacts
 description: Track a DHL eCommerce parcel (formerly DHL Global Mail): the GM number, what each status means, who delivers it and who to ask when it stalls.
 slug: dhl-ecommerce-tracking
 published: 2026-10-11
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 DHL eCommerce, formerly DHL Global Mail, is DHL's parcel division for online shops. It sorts your parcel at its own distribution centres, then hands it to a delivery company in your country: [USPS](carrier:usps) in the US, elsewhere the local post or another carrier. Track it with the number in the shop's shipping email on DHL eCommerce's Webtrack site, or paste it in the box above.
@@ -76,7 +76,7 @@ Ask the shop first, as Webtrack's FAQ advises. As read on 18 December 2026, Webt
 - **Ireland:** 818 370050 (from within Ireland), Monday to Friday 8 AM to 6 PM.
 - **Australia:** +61 37 0356818, Monday to Friday 8 AM to 6 PM.
 - **France:** +33 1 80 14 63 32, Monday to Friday 8 AM to 6 PM.
-- **Austria and Switzerland:** +49 228 92 95 95 95, Monday to Friday 9 AM to 6 PM (Austria's card says 8 AM).
+- **Austria, Switzerland and countries without a card of their own:** +49 228 92 95 95 95, Monday to Friday 9 AM to 6 PM (Austria's card says 8 AM).
 - **United Kingdom:** the card lists DHL eCommerce UK's line, 024 7693 7770 (and WhatsApp +44 330 053 2583). See the [DHL eCommerce UK](carrier:dhl-ecommerce-uk) page.
 
 Webtrack's "Contact Support" form says someone should be in touch "within 24-72 hours". Call costs aren't stated.

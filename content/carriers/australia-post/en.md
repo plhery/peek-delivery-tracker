@@ -90,7 +90,7 @@ As read on auspost.com.au on 15 December 2026:
 
 StarTrack, Australia Post's courier and freight arm, has its own phone line (13 23 45; StarTrack Courier 13 13 20) and enquiry forms; its parcels are tracked through the same network and show in the AusPost app too.
 
-> Australia Post never calls, texts or emails asking for unauthorised personal or financial details, or for a payment you aren't expecting. Fake texts mention a "redelivery fee", verifying your postcode or a driver who found no safe place, and some arrive under the "AusPost" sender name. Forward them to scams@auspost.com.au.
+> Australia Post never calls, texts or emails asking for unauthorised personal or financial details, or for a payment you aren't expecting. Fake texts mention a "redelivery fee", verifying your postcode or a driver who found no safe place, and some arrive under the "AusPost" sender name. Forward them to scams@auspost.com.au. On 4 December 2026, Australia Post found that someone had accessed some customers' names, addresses and email addresses without permission; no bank or card details were involved ([its notice](https://auspost.com.au/disruptions-and-updates/domestic-service-updates/cyber-security-incident)). A fake message asking for money or details may therefore look more convincing than usual.
 
 ## Tracking Australia Post parcels with Peek
 

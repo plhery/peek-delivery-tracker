@@ -3,7 +3,7 @@ title: „iMile“ siuntų sekimas: numeriai, būsenos ir kas pristato
 description: Sekite „iMile“ siuntą: kaip atrodo „iMile“ numeriai, ką reiškia angliški nuskaitymai, kas pristato jūsų šalyje ir kaip susisiekti su „iMile“.
 slug: imile-siuntu-sekimas
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 „iMile“ yra el. prekybos pristatymo bendrovė, įkurta Dubajuje 2017 m. Ji gabena siuntas per sienas, įskaitant iš Kinijos, atlieka muitinį įforminimą ir kai kuriose šalyse paskutinę mylią pristato per savo kurjerius. Numerį sekite pačios „iMile“ svetainėje, [imile.com/track](https://www.imile.com/en/track), arba laukelyje aukščiau. Numerį suteikia parduotuvė jūsų užsakymo siuntimo informacijoje.
@@ -56,7 +56,7 @@ Kitos kurjerio nurodomos nepavykusio bandymo priežastys be `User not at home`: 
 
 „iMile“ paslaugoje „International Dropship Delivery“ nurodyta „Self-owned last-mile delivery team“. Jos maršrutai iš Kinijos veda į Jungtinius Arabų Emyratus, Saudo Arabiją, Meksiką, Omaną, Kuveitą, Katarą, Bahreiną, Libaną, Australiją, Jordaniją, Pietų Afriką ir Malaiziją. Iš šalių, kurias apima šis puslapis, šiame sąraše yra tik Australija.
 
-**Australija.** „iMile“ turi Australijos svetainę ir bendrovę „iMile Delivery & Logistic Pty Ltd“, įsikūrusią South Granville, Naujajame Pietų Velse. Ji teigia pristatanti Australijos internetinės parduotuvės „The Nile“ užsakymus didžiuosiuose Australijos miestuose. Jos kontaktai pateikti žemiau.
+**Australija.** „iMile“ turi Australijos svetainę ir bendrovę „iMile Delivery & Logistic Pty Ltd“, įsikūrusią South Granville, Naujajame Pietų Velse. Jos kontaktai pateikti žemiau.
 
 **Jungtinė Karalystė.** „iMile“ turi JK svetainę ir bendrovę su registruotu adresu Londone – „iMile Logistics Co., Ltd.“ Ji neskelbia JK telefono, el. pašto, pristatymo taisyklių ar partnerio vežėjo.
 
@@ -120,10 +120,10 @@ Pardavėjas sukūrė pristatymo užsakymą, bet „iMile“ siuntos dar neturi. 
 
 ### Ar „iMile“ yra patikima?
 
-Taip. „iMile“ yra pristatymo bendrovė, įkurta Dubajuje 2017 m., turinti savo sekimo puslapį ir įmones, be kita ko, Australijoje, JK, Vokietijoje ir Italijoje. Australijoje ji teigia pristatanti internetinės parduotuvės „The Nile“ užsakymus.
+Taip. „iMile“ yra pristatymo bendrovė, įkurta Dubajuje 2017 m., turinti savo sekimo puslapį ir įmones, be kita ko, Australijoje, JK, Vokietijoje ir Italijoje.
 
 :::sources
-- [iMile: Pagrindinis puslapis](https://www.imile.com/en) – įkurta Dubajuje 2017 m., tarpvalstybinis pristatymas ir muitinė, PUDO, „The Nile“ Australijoje
+- [iMile: Pagrindinis puslapis](https://www.imile.com/en) – įkurta Dubajuje 2017 m., tarpvalstybinis pristatymas ir muitinė, PUDO
 - [iMile: Sekti siuntą](https://www.imile.com/en/track) – sekimo puslapis, „ORDER STATUS“, tuščias rezultatas, pristatymo įrodymo peržiūra
 - [iMile: DUK](https://www.imile.com/en/CustomerService/FAQ) – sekimas, linija perkėlimui, adreso keitimas, „Online Bot“, pristatymo įrodymas, neveikianti nuoroda
 - [iMile: International Dropshipping](https://www.imile.com/en/logistics-solutions/international-dropship-delivery) – nuosava paskutinės mylios komanda, maršrutai iš Kinijos

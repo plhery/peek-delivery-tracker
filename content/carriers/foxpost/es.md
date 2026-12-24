@@ -3,7 +3,7 @@ title: Seguimiento Foxpost: estados, taquillas y contacto
 description: Sigue un paquete de Foxpost en Hungría: número CLFOX, qué significan los estados húngaros, recogida en taquilla, plazos y contacto.
 slug: seguimiento-foxpost
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Foxpost es un servicio húngaro de paquetería que entrega en sus taquillas y a domicilio en toda Hungría; desde enero de 2026 absorbió además a Packeta Hungary. Sigue un envío en [foxpost.hu](https://foxpost.hu/csomagkovetes/) o pega su número en el recuadro superior. El número aparece al final del correo que envía Foxpost cuando se crea el paquete y suele empezar por `CLFOX`.
@@ -67,7 +67,7 @@ Lee la frase, no solo el título: «Automatában» (en taquilla) cubre tanto el 
 En las páginas de contacto de Foxpost:
 
 - **Teléfono:** 06-1-999-0-369, lunes, martes, miércoles y viernes de 8:00 a 18:00, jueves de 8:00 a 20:00 (hora húngara), a tarifa nacional estándar.
-- **Presencial:** 1097 Budapest, Könyves Kálmán krt. 12-14, escalera verde, 2.ª planta, solo jueves de 8:00 a 20:00 (hora húngara).
+- **Presencial:** 1097 Budapest, Könyves Kálmán krt. 12-14, escalera verde, 2.ª planta, solo jueves de 7:00 a 19:00 (hora húngara).
 - **Por escrito:** en los [formularios de contacto](https://foxpost.hu/kapcsolatfelveteli-urlapok?pageType=c2c), incluida la consulta de paquete («Csomag utáni érdeklődés»), y el [formulario de reclamación](https://foxpost.hu/reklamacio?pageType=c2c). Foxpost no publica correo electrónico de atención al cliente. Para paquetes Packeta usa el soporte de Packeta.
 
 > Foxpost escribe solo desde direcciones foxpost.hu. Cualquier enlace que no termine en foxpost.hu es una estafa; nunca pide claves bancarias ni llama por teléfono para «confirmar la entrega»: cuelga.

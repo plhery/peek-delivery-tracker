@@ -3,7 +3,7 @@ title: InPost csomagkövetés: számok, státuszok és automata
 description: Kövesd InPost csomagodat az Egyesült Királyságban, Lengyelországban, Olaszországban vagy Portugáliában: JD/JJD/8YDR, 24 jegyű számok, Yodel, 3–5 napos átvétel.
 slug: inpost-csomagkovetes
 published: 2026-10-11
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Kövesd InPost (vagy Yodel by InPost) csomagodat az Egyesült Királyságban, Lengyelországban, Olaszországban vagy Portugáliában úgy, hogy a nyomkövetési számodat (`JD`/`JJD` + 16 számjegy, `8YDR` + 9 számjegy, 24 számjegy vagy 8 számjegy) beilleszted a fenti mezőbe vagy a helyi InPost oldalára, például az [inpost.co.uk/tracking](https://inpost.co.uk/tracking) címre. A nyomkövetési számot a webáruháztól vagy eladótól kapod meg — az automata átvételi kódja (9 számjegy az Egyesült Királyságban, 6 jegyű PIN Portugáliában) csak akkor nyitja ki a rekeszt, amikor a csomag megérkezett (3 napod van az átvételre az Egyesült Királyságban és körülbelül 3 Olaszországban).
@@ -72,12 +72,12 @@ Ezután visszamegy a feladóhoz; az InPost Olaszország ezért nem számít fel 
 
 ## InPost ügyfélszolgálat és telefonszám
 
-A 2026. november 9-i adatok szerint:
+A 2026. december 24-i adatok szerint:
 
 - **Egyesült Királyság:** 0330 335 0950 a hálózatod helyi tarifájával, hétfőtől péntekig 7:00–22:00, hétvégén 8:00–20:00, vagy „Leave a message” az [InPost súgóoldalán](https://inpost.co.uk/yodel-help).
 - **Lengyelország:** kapcsolatfelvételi űrlap, AI csevegőasszisztens az InPost Mobile alkalmazásban, +48 722 444 000 vagy +48 746 600 000, vagy levél az InPost sp. z o.o., ul. Pana Tadeusza 4, 30-727 Kraków címre.
 - **Olaszország:** +39 0238582894, hétfőtől szombatig 8:00–20:00, vagy [inpost.it/contatti-e-assistenza](https://inpost.it/contatti-e-assistenza).
-- **Portugália:** 211 245 624, munkanapokon 9:00–18:00.
+- **Spanyolország és Portugália:** Spanyolországban 900 900 137 (ingyenes, csak Spanyolországból) vagy bármely országból +34 938 16 62 34, hétfőtől péntekig 8:30–20:30, szombaton 9:00–13:00; Portugáliában 211 245 624, munkanapokon 9:00–18:00.
 
 ## InPost csomag követése a Peekkel
 

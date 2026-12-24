@@ -3,7 +3,7 @@ title: Planzer 快递查询：状态含义、自提点与瑞士客服
 description: 查询瑞士 Planzer Paket 包裹：单号查找方法、为何 Shipped 表示已签收、Parcel shop 自提、未妥投改约及官方联系方式。
 slug: planzer-kuaidi-chaxun
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Planzer Paket（英文页面称 Planzer Parcel）是瑞士 Planzer 集团旗下的包裹服务，在瑞士和列支敦士登派送单件最高 30 公斤的包裹。你的运单号位于商家或 Planzer 发来的标题为“A delivery is on its way to you”的邮件或短信中。点击其中的链接可打开 Planzer 收件人门户，也可以直接将单号粘贴到上方输入框查询。
@@ -73,7 +73,7 @@ Planzer 收件人门户（tracking.app.planzer.ch）会根据你的浏览器语�
 
 - **客户服务中心**：0848 00 19 36，周一至周五瑞士时间 8:00 至 18:00，瑞士座机拨打每分钟 0.08 瑞士法郎。请准备好运单号。
 - **联系表单**：见 [Planzer Paket 联系页面](https://www.planzer-paket.ch/en/contact/)，可处理遗失、重派、改期、改址、破损或投诉，支持预约回电。
-- **其他热线**：Quickpac 首页按语言列出了 Planzer Paket 客服电话 044 438 50 40、021 821 02 02 和 091 611 54 84，planzer-paket.ch 查询框的错误提示中也给出了 +41 44 438 50 40。但官网未说明这些号码与 0848 热线的关系。
+- **其他热线**：Quickpac 首页按语言列出了 Planzer Paket 客服电话 044 438 50 40、021 821 02 02 和 091 611 54 84，planzer-paket.ch 查询框的错误提示中也给出了 +41 44 438 50 40。但官网未说明这些号码与 0848 热线的关系。大件商品若由 [Planzer Homeservice](https://planzer-homeservice.ch/de/kontakt/) 配送，请致电 +41 44 744 68 56（德语和英语），周一至周五瑞士时间 8:00 至 17:00，或发邮件至 service@planzer-homeservice.ch。
 - **境外拨打**：官网未说明 0848 是否支持瑞士境外拨打，也未提供对应的 +41 格式号码，请使用联系表单。
 - **电子邮箱**：无面向收件人的邮箱。法律声明页列出了 info@planzer-paket.ch。
 - **地址**：Planzer Paket, Lerzenstrasse 14, 8953 Dietikon。

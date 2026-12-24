@@ -3,7 +3,7 @@ title: Speedaf Express -seuranta: numerot, tilat ja yhteystiedot
 description: Seuraa Speedaf Express (速达非) -pakettia Kiinasta Nigeriaan, Keniaan, Ghanaan, Pakistaniin tai Arabiemiraatteihin: NG/KE/PK-numerot, pending Tax ja tuki.
 slug: speedaf-paketin-seuranta
 published: 2026-12-04
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Speedaf Express (速达非, perustettu 2019 ZTO yhtenä alkuperäisistä osakkeenomistajista) lennättää verkkokauppapaketteja Kiinasta Afrikkaan, Lähi-itään, Pakistaniin ja osaan Eurooppaa sekä toimittaa ne omien kuriiriensa kautta (5–10 arkipäivän ohjeellinen aika eParcel-palvelussa). Seuraa maakoodillista rahtikirjaasi (`NG…`, `KE…`, `PK…`, `AE…`) isoilla kirjaimilla sivulla [speedaf.com](https://www.speedaf.com/cn-en/send-parcel), Speedafin sovelluksessa tai yllä olevassa kentässä.
@@ -101,7 +101,7 @@ Speedafin seurantasivu kertoo, kuka kuittasi paketin: tarkista se ensin. Lisää
 | Marokko | +212 522 100 888 | ma.info@speedaf.com | Ma–pe 9:00–18:00 |
 | Kiina | +86 400 888 0975 | info@speedaf.com | Ma–pe 9:30–18:30 |
 
-Speedafin Help Center lisää tukilinjan listan muille maille: Kazakstan +7 778 371 9358, Mauritius 4687316, Malediivit +960 7678788, Sveitsi ja Serbia +41 798559737, Montenegro +382 60021040, Albania +355 45620111. Jokaisella sivustolla on myös "Customer Support" -lomake.
+Speedafin Help Center lisää tukilinjan listan muille maille: Kazakstan +7 778 371 9358, Mauritius 4687316, Malediivit +960 7678788, Sveitsi +41 798559737 (WhatsApp +41 786030610, ch.info@speedaf.com, ma–pe 8:00–18:30), Serbia +41 798559737, Montenegro +382 60021040, Albania +355 45620111. Jokaisella sivustolla on myös "Customer Support" -lomake.
 
 ## Speedaf-paketin seuranta Peekillä
 

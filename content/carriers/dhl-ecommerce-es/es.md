@@ -3,7 +3,7 @@ title: DHL eCommerce Iberia seguimiento: estados y ServicePoints
 description: Seguimiento DHL eCommerce Iberia (antes DHL Parcel) en España y Portugal: números JJD/10 cifras, estados ServicePoint, alianza CTT Express y reclamaciones.
 slug: dhl-ecommerce-iberia-seguimiento
 published: 2026-10-11
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 DHL eCommerce Iberia (antes DHL Parcel Iberia) es la red de paquetería de DHL en España y Portugal — distinta de DHL Express y aliada desde mayo de 2026 con CTT Express para entregas a particulares. Pega el número de seguimiento de la tienda en la casilla de arriba para ver los estados (`Out for delivery`, `Delivered to DHL ServicePoint`, `Delivered, POD pending`) y abrir el envío directamente en la web de DHL.
@@ -18,7 +18,7 @@ Estas son las formas que conoce el catálogo de Peek (ejemplos inventados):
 | --- | --- | --- |
 | 10 cifras | `4829173649` | DHL eCommerce Iberia, pero también Mondial Relay, Relais Colis, GLS Spain o, si cuadra su dígito de control, [DHL Express](carrier:dhl-express) |
 | Dos letras (no `AD` ni `QR`), 7 cifras y un `0` | `KL48291730` | DHL eCommerce Iberia, pero también [GLS Italy](carrier:gls-it) y [TNT Italia](carrier:tnt-it) |
-| `JJD000061`, `JJD000268`, `JJD000269` o `JJD000368` y 14 cifras | `JJD00006148291736482917` | DHL eCommerce Iberia |
+| `JJD000061`, `JJD000064`, `JJD000268`, `JJD000269` o `JJD000368` y 14 cifras | `JJD00006148291736482917` | DHL eCommerce Iberia |
 
 Si el correo de la tienda nombra a [Mondial Relay](carrier:mondial-relay) o [GLS Spain](carrier:gls-es) para un número de 10 cifras, el paquete es suyo, no de DHL. Dos letras, nueve cifras y `ES` es un número de [Correos](carrier:correos-spain), no de DHL.
 

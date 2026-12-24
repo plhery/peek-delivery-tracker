@@ -3,7 +3,7 @@ title: Urmărire Ekart: coduri, statusuri și RTO explicate
 description: Urmărește un colet Ekart Logistics în India: format ID de 14 caractere, ce înseamnă InscannedAtDH, undelivered_attempted și RTO și contact.
 slug: ekart-urmarire-colet
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-24
 ---
 
 Urmărește un colet Ekart (eKart Logistics) în India lipind ID-ul de urmărire de 14 caractere (trei litere, `C`, `P` sau `R` și zece cifre — precum `FMPP…`) în caseta de mai sus sau pe ekartlogistics.in. Folosește ID-ul de urmărire (nu numărul de comandă al magazinului) din mesajul de expediere al vânzătorului. Dacă urmărirea arată `InscannedAtDH`, coletul tău este la hubul de livrare înainte să iasă pe traseu; `ShipmentRtoConfirmed` sau `Marked RTO` înseamnă retur la vânzător — contactează mai întâi magazinul sau platforma, deoarece Ekart nu publică un număr de telefon pentru destinatari.
@@ -52,7 +52,7 @@ Sistemul Ekart listează fiecare scanare cu dată, oră și oraș. Unele linii s
 
 Codul Peek cunoaște Ekart doar în India. Liniile de mai sus trasează ruta: ridicare de la vânzător, huburile Ekart, hubul de livrare de lângă tine, apoi cursa de livrare. Peek nu predă coletele Ekart niciunui alt curier.
 
-Această pagină nu oferă timpi de livrare, reguli de reîncercare sau modalități de reprogramare, iar codul Peek nu spune câte încercări mai face Ekart după `undelivered_attempted` ori când se întoarce un colet la vânzător: întreabă magazinul care a comandat Ekart. Vezi [livrare ratată](guide:missed-delivery).
+Potrivit paginii FAQ a Ekart pentru vânzători, timpul de livrare depinde de codul poștal (pincode) de unde este ridicat coletul de la vânzător, iar după o livrare nereușită Ekart mai încearcă de trei ori. Vânzătorul poate reprograma livrarea la cererea clientului, cât timp coletul nu este marcat RTO. Dacă vrei altă zi, întreabă magazinul care a comandat Ekart. Vezi [livrare ratată](guide:missed-delivery).
 
 ## Urmărire Ekart blocată, RTO sau colet nelivrat
 
@@ -109,7 +109,7 @@ Un ID de urmărire Ekart are 14 caractere: trei litere, apoi `C`, `P` sau `R`, a
 Site-ul Ekart nu publică un număr de telefon sau un e-mail de suport pentru destinatari (FAQ-ul său acoperă tichetele de pe portalul vânzătorilor, cu răspuns în 24 de ore). Contactează magazinul sau platforma de unde ai comandat pentru întârzieri, rambursări RTO sau înlocuiri.
 
 :::sources
-- [Ekart Logistics: FAQ](https://www.ekartlogistics.in/faq) – suport pentru vânzători printr-un tichet pe portal, cu răspuns în 24 de ore
+- [Ekart Logistics: FAQ](https://www.ekartlogistics.in/faq) – trei noi încercări de livrare, reprogramare înainte de RTO, suport pentru vânzători printr-un tichet pe portal, cu răspuns în 24 de ore
 - [Universal Parcel Scraper: Ekart](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/ekart) – denumiri, forme de ID-uri de urmărire și cum le detectează Peek, linkuri de urmărire, sistemul Ekart, formulări și coduri de scanare cu etapele lor, RTO, data estimată de livrare
 - [Universal Parcel Scraper: Shiprocket](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/shiprocket) – linkuri de urmărire Shiprocket
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – formele PB ale Parcelforce și HRBC ale AliExpress, curierii întrebați la recunoaștere, predări

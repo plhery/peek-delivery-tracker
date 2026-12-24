@@ -3,7 +3,7 @@ title: PPL sledování zásilky: číslo, stavy a výdejní místa
 description: Jak sledovat zásilku PPL: kde najdete 11místné číslo zásilky, co znamenají stavy, jak dlouho čeká balík v PPL shopu a boxu, reklamace a kontakty.
 slug: ppl-sledovani-zasilky
 published: 2026-10-25
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 PPL (PPL CZ) je český přepravce balíků, od roku 2006 součást skupiny DHL Group. Doručuje na adresu, do PPL shopů a PPL boxů a do boxů jiných sítí, třeba Alza boxů. Zásilku sledujete na stránce [Vyhledat zásilku](https://www.ppl.cz/) na ppl.cz, v aplikaci mojePPL, nebo tak, že 11místné číslo zásilky vložíte do pole nahoře. Číslo vám pošle e-mailem e-shop nebo přímo PPL.
@@ -55,7 +55,7 @@ Při objednávce si vyberete doručení na adresu, nebo na výdejní místo PPL:
 
 **Vyzvednutí.** Na výdejním místě potřebujete PIN ze SMS, e-mailu nebo z mojePPL. Můžete ho dát komukoli, kdo zásilku vyzvedne za vás. Jak dlouho zásilka čeká:
 
-- v PPL shopu 7 kalendářních dnů od uložení (obchodní podmínky píšou 7 otevíracích dní),
+- v PPL shopu [7 otevíracích dní](https://www.ppl.cz/ulozni-doba-v-ppl-shopech-se-vraci-zpet-na-7-oteviracich-dni) (dny, kdy má shop zavřeno, se nepočítají),
 - v PPL boxu nejvýš 72 hodin,
 - v boxu jiné sítě, třeba v Alza boxu, nejvýš 48 hodin.
 
@@ -112,7 +112,7 @@ Ano, mojePPL pro Android a iOS. Sledujete v ní zásilky, měníte místo doruč
 
 ### Jaký je rozdíl mezi PPL shopem a PPL boxem?
 
-PPL shop (PPL Parcelshop) je obchod nebo provozovna, kde zásilku vyzvednete v otevírací době; čeká tam 7 dní. PPL box (PPL Parcelbox) je samoobslužný box s nepřetržitým provozem, platí se v něm jen kartou a zásilka tam čeká nejvýš 72 hodin. K obojímu potřebujete PIN.
+PPL shop (PPL Parcelshop) je obchod nebo provozovna, kde zásilku vyzvednete v otevírací době; čeká tam 7 otevíracích dní. PPL box (PPL Parcelbox) je samoobslužný box s nepřetržitým provozem, platí se v něm jen kartou a zásilka tam čeká nejvýš 72 hodin. K obojímu potřebujete PIN.
 
 ### Je PPL totéž co DHL?
 

@@ -3,7 +3,7 @@ title: PostNord tracking: numbers, statuses and pickup times
 description: Track a PostNord parcel in Sweden or Denmark: what the number looks like, what PostNord's English statuses mean, pickup deadlines, customs and contact.
 slug: postnord-tracking
 published: 2026-10-12
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 PostNord is the postal and parcel group of Sweden and Denmark, formed when Post Danmark and Sweden's Posten AB merged. Track a parcel on [PostNord's tracking page](https://tracking.postnord.com/en/) or in the PostNord app with the shipment number, or paste it in the box above. The number comes from the shop that sent the parcel.
@@ -74,7 +74,7 @@ PostNord can't correct a wrong name or address: an undeliverable parcel goes bac
 
 As read on postnord.dk and group.postnord.com on 15 December 2026 (hours in Danish time):
 
-- **Denmark:** chat in the PostNord app under "support" or in Tracking under the parcel (weekdays 9:00 to 16:00 on PostNord Denmark's contact page, Monday to Friday 8:00 to 17:00 on its chat opening-hours page); customs questions on chat Monday to Friday, 10:00 to 14:00. PostNord Bot answers around the clock, and there's a contact form. PostNord Denmark no longer has a phone line.
+- **Denmark:** chat in the PostNord app under "support" or in Tracking under the parcel Monday to Friday, 9:00 to 16:00; customs questions on chat Monday to Friday, 10:00 to 14:00. PostNord Bot answers around the clock, and there's a contact form. PostNord Denmark no longer has a phone line.
 - **Sweden:** customer service on postnord.se or in the PostNord app.
 - **Norway:** customer service on postnord.no.
 - **Finland:** customer service on postnord.fi or in the PostNord app.

@@ -3,7 +3,7 @@ title: Śledzenie Helthjem: statusy, punkty odbioru i kontakt
 description: Śledzenie paczki Helthjem w Norwegii: skąd wziąć numer, tłumaczenie norweskich statusów, dostawy nocne, punkty odbioru i kontakt.
 slug: sledzenie-helthjem
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-24
 ---
 
 Helthjem to norweska usługa kurierska dla sklepów internetowych: zostawia paczki na wycieraczce lub w skrzynce pocztowej — również podczas nocnych kursów — albo przekazuje je do punktu odbioru. Wklej numer w polu powyżej, aby śledzić przesyłkę; własna strona `helthjem.no` też ma śledzenie. Ponieważ Helthjem podaje komunikaty po norwesku, poniżej znajdziesz ich tłumaczenia.
@@ -53,7 +53,7 @@ Strona Helthjem pokazuje status, skany z miejscowością, przewidywany dzień, s
 
 **Nocne kursy.** W przeddzień dostawy do domu Helthjem wpisuje paczkę na kurs nocny z komunikatem `Planlagt levering natt til 8. oktober!`, co oznacza wyjazd w nocy poprzedzającej 8 października. W chwili tego wpisu kurier jeszcze jej nie ma.
 
-**Gdzie jest zostawiana.** Na wycieraczce (`Pakken er levert på dørmatten din!`) lub w skrzynce (`Pakken er levert i postkassen din!`). Strona Helthjem może wyświetlić zdjęcie z doręczenia; Peek go nie pokazuje, więc sprawdź tam.
+**Gdzie jest zostawiana.** Na wycieraczce (`Pakken er levert på dørmatten din!`) lub w skrzynce (`Pakken er levert i postkassen din!`). Kurier zwykle robi zdjęcie miejsca, w którym ją zostawił: zobaczysz je na stronie śledzenia Helthjem po zalogowaniu przez Vipps. Peek go nie pokazuje.
 
 **Punkty odbioru (*hentested*).** W 2023 r. Helthjem wydawał w sklepach większe paczki, przesyłki klientów wybierających odbiór oraz przesyłki tam, gdzie kolporterzy nie docierali. Paczka skierowana do punktu ma status `På vei til hentested` i dostaje nową etykietę z nowym numerem, ale twój pierwotny numer nadal ją odnajduje. Gdy jest gotowa, pojawia się `Klar til henting` z nazwą i adresem punktu na stronie Helthjem. Po przekroczeniu terminu pojawia się `Pakke ikke hentet` i paczka wraca do sklepu.
 
@@ -73,9 +73,9 @@ Strona Helthjem pokazuje status, skany z miejscowością, przewidywany dzień, s
 
 ## Obsługa klienta i kontakt Helthjem
 
-Na stronie `helthjem.no` znajduje się dział pomocy i kontaktu. Gdy przed doręczeniem miną cztery dni bez skanu, komunikat w Peek kieruje tam linkiem „Poproś przewoźnika Helthjem o pomoc”. W sprawach zamówienia, zwrotu lub reklamacji pisz do sklepu, który nadał paczkę przez Helthjem.
+Z Helthjem skontaktujesz się po norwesku pod numerem 400 64 009 (od poniedziałku do piątku 8:00–16:00 czasu norweskiego) lub na czacie na [helthjem.no/kontakt-oss](https://helthjem.no/kontakt-oss): konsultanci odpisują od poniedziałku do piątku 8:00–16:00 i w soboty 8:00–13:00, a chatbot przez całą dobę. Przygotuj numer śledzenia lub kod odbioru. Gdy przed doręczeniem miną cztery dni bez skanu, komunikat w Peek kieruje tam linkiem „Poproś przewoźnika Helthjem o pomoc”. W sprawach zamówienia, zwrotu lub reklamacji pisz do sklepu, który nadał paczkę przez Helthjem.
 
-> Nkom, norweski urząd łączności, ostrzega przed każdym linkiem w SMS-ie, nawet jeśli czekasz na paczkę: takie linki prowadzą na fałszywe strony wyłudzające dane kart, a rzekomy link od norweskiej firmy bez domeny `.no` wymaga szczególnej ostrożności. Policja radzi samemu wyszukać stronę zamiast klikać link. Więcej w [fałszywe SMS-y o dostawie](guide:delivery-scam-texts).
+> Helthjem zaznacza, że nigdy nie prosi o dane karty w SMS-ie ani e-mailu i nie pobiera dodatkowych opłat, gdy ma już twoją paczkę. Nkom, norweski urząd łączności, ostrzega przed każdym linkiem w SMS-ie, nawet jeśli czekasz na paczkę: takie linki prowadzą na fałszywe strony wyłudzające dane kart, a rzekomy link od norweskiej firmy bez domeny `.no` wymaga szczególnej ostrożności. Policja radzi samemu wyszukać stronę zamiast klikać link. Więcej w [fałszywe SMS-y o dostawie](guide:delivery-scam-texts).
 
 ## Śledzenie paczki Helthjem w Peek
 
@@ -107,7 +107,7 @@ Helthjem nie zna tego numeru lub już go nie przechowuje, albo należy on do inn
 
 ### Jak skontaktować się z Helthjem?
 
-Przez stronę pomocy i kontaktu na `helthjem.no`. W sprawie zwrotów pieniędzy i reklamacji kontaktuj się ze sklepem, który wysłał paczkę.
+Zadzwoń pod 400 64 009 (od poniedziałku do piątku 8:00–16:00 czasu norweskiego) lub napisz na czacie na [helthjem.no/kontakt-oss](https://helthjem.no/kontakt-oss). W sprawie zwrotów pieniędzy i reklamacji kontaktuj się ze sklepem, który wysłał paczkę.
 
 :::sources
 - [Brønnøysund Register Centre: Helthjem Netthandel AS](https://virksomhet.brreg.no/nb/oppslag/enheter/914919010) – spółka w Oslo, usługi pocztowe i kurierskie

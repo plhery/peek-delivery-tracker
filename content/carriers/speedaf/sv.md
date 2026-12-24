@@ -3,7 +3,7 @@ title: Spåra Speedaf Express: nummer, statusar och kontakter
 description: Spåra paket med Speedaf Express (速达非) från Kina till Nigeria, Kenya, Ghana, Pakistan eller UAE: NG/KE/PK-nummer, pending Tax, 3 försök och kundtjänst.
 slug: speedaf-spara-paket
 published: 2026-12-04
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Speedaf Express (速达非, grundat 2019 med ZTO bland ursprungsägarna) flyger e-handelspaket från Kina till Afrika, Mellanöstern, Pakistan och delar av Europa samt levererar via egna kurirer (5–10 arbetsdagar rikttid på eParcel). Spåra din fraktsedel med landskod (`NG…`, `KE…`, `PK…`, `AE…`) med versaler på [speedaf.com](https://www.speedaf.com/cn-en/send-parcel), i Speedafs app eller i rutan ovan.
@@ -101,7 +101,7 @@ Läst den 28 oktober 2026 (Egypten och Marocko 8 november, Nigeria och Kina 14 n
 | Marocko | +212 522 100 888 | ma.info@speedaf.com | Mån–fre 9:00–18:00 |
 | Kina | +86 400 888 0975 | info@speedaf.com | Mån–fre 9:30–18:30 |
 
-Speedafs Help Center lägger till en telefonlinje för övriga länder på listan: Kazakstan +7 778 371 9358, Mauritius 4687316, Maldiverna +960 7678788, Schweiz och Serbien +41 798559737, Montenegro +382 60021040, Albanien +355 45620111. Varje sajt har också formuläret "Customer Support".
+Speedafs Help Center lägger till en telefonlinje för övriga länder på listan: Kazakstan +7 778 371 9358, Mauritius 4687316, Maldiverna +960 7678788, Schweiz +41 798559737 (WhatsApp +41 786030610, ch.info@speedaf.com, mån–fre 8:00–18:30), Serbien +41 798559737, Montenegro +382 60021040, Albanien +355 45620111. Varje sajt har också formuläret "Customer Support".
 
 ## Spåra ett Speedaf-paket med Peek
 

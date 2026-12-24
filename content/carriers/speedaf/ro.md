@@ -3,7 +3,7 @@ title: Urmărire Speedaf Express: numere, statusuri și contacte
 description: Urmărește un colet Speedaf Express (速达非) din China spre Nigeria, Kenya, Ghana, Pakistan sau EAU: numere NG/KE/PK, pending Tax, 3 încercări și contact.
 slug: speedaf-urmarire-colet
 published: 2026-12-04
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Speedaf Express (速达非, fondată în 2019 cu ZTO printre acționarii inițiali) transportă pe calea aerului colete de comerț electronic din China spre Africa, Orientul Mijlociu, Pakistan și părți ale Europei, livrându-le prin curierii săi proprii (5–10 zile lucrătoare timp de referință la eParcel). Urmărește scrisoarea de transport cu cod de țară (`NG…`, `KE…`, `PK…`, `AE…`) cu majuscule pe [speedaf.com](https://www.speedaf.com/cn-en/send-parcel), în aplicația Speedaf sau în câmpul de mai sus.
@@ -101,7 +101,7 @@ Conform datelor citite la 28 octombrie 2026 (Egipt și Maroc la 8 noiembrie, Nig
 | Maroc | +212 522 100 888 | ma.info@speedaf.com | Lun–Vin 9:00–18:00 |
 | China | +86 400 888 0975 | info@speedaf.com | Lun–Vin 9:30–18:30 |
 
-Help Center al Speedaf adaugă linii telefonice pentru celelalte țări din listă: Kazahstan +7 778 371 9358, Mauritius 4687316, Maldive +960 7678788, Elveția și Serbia +41 798559737, Muntenegru +382 60021040, Albania +355 45620111. Fiecare site are și un formular "Customer Support".
+Help Center al Speedaf adaugă linii telefonice pentru celelalte țări din listă: Kazahstan +7 778 371 9358, Mauritius 4687316, Maldive +960 7678788, Elveția +41 798559737 (WhatsApp +41 786030610, ch.info@speedaf.com, lun–vin 8:00–18:30), Serbia +41 798559737, Muntenegru +382 60021040, Albania +355 45620111. Fiecare site are și un formular "Customer Support".
 
 ## Urmărește un colet Speedaf cu Peek
 

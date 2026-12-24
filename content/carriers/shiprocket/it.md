@@ -3,7 +3,7 @@ title: Tracciamento Shiprocket: codici AWB, stati e RTO
 description: Traccia un pacco Shiprocket o ShiprocketX: formato AWB, significato degli stati, consegne mancate (NDR), RTO e contatti.
 slug: tracciamento-shiprocket
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Shiprocket, con sede a Gurugram, è una piattaforma indiana di spedizioni e non un corriere: i negozi online prenotano tramite essa corrieri come Delhivery, Blue Dart o Xpressbees, e Shiprocket fornisce all’acquirente una pagina di tracciamento. ShiprocketX è il servizio per spedizioni dall’India all’estero. Traccia il pacco sulla [pagina di tracciamento Shiprocket](https://www.shiprocket.in/shipment-tracking/) con AWB, ID ordine o numero di cellulare, sul link `shiprocket.co` inviato dal venditore oppure nel riquadro sopra. Shiprocket indica che l’AWB viene inviato via e-mail e SMS alla conferma dell’ordine.
@@ -71,7 +71,7 @@ Una volta in rientro, chiedi al venditore una nuova spedizione o il rimborso. Ve
 
 Recapiti pubblicati da Shiprocket:
 
-- **Telefono:** 9643887070, 9711451060 e 8510042020 (numeri indiani, +91 dall’estero). Il sito di tracciamento li elenca per problemi di tracciamento insieme alla live chat come assistenza 24/7; la pagina contatti indica gli stessi numeri dalle 9:00 alle 21:00 (ora indiana).
+- **Telefono:** 9643887070, 9711451060 e 8510042020 (numeri indiani, +91 dall’estero). Il sito di tracciamento li elenca per problemi di tracciamento insieme alla live chat come assistenza 24/7; la pagina contatti indica gli stessi numeri dalle 9:00 alle 19:00 (ora indiana).
 - **E-mail:** support@shiprocket.in.
 - **Escalation:** il supporto risponde entro 5 giorni lavorativi. In caso contrario scrivi a escalation@shiprocket.com, poi a grievance@shiprocket.com; ciascuno risponde entro 3 giorni lavorativi.
 

@@ -3,14 +3,14 @@ title: Śledzenie Lietuvos paštas (Poczta Litewska) i LP Express
 description: Śledź przesyłkę Lietuvos paštas lub LP Express: numer śledzenia, statusy po polsku, automaty Unisend, odprawa celna, reklamacje i kontakt.
 slug: sledzenie-lietuvos-pastas
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Lietuvos paštas (Poczta Litewska) to narodowa poczta Litwy, a LP Express to jej marka dla automatów paczkowych, kurierów i samoobsługowego nadawania. Przesyłkę możesz śledzić na [lpexpress.lt/track](https://lpexpress.lt/track) (z wyborem języka angielskiego) albo wklejając numer w pole powyżej. Numer znajdziesz w SMS-ie lub e-mailu od Lietuvos paštas albo na potwierdzeniu nadania.
 
 ## Numer śledzenia Lietuvos paštas
 
-Numer Poczty Litewskiej ma 13 znaków w [międzynarodowym formacie pocztowym](guide:tracking-number-formats): dwie litery, dziewięć cyfr i `LT`. Regulamin Lietuvos paštas wskazuje dwa prefiksy LP Express, `CC` i `CH` (LP Express używa też `HC`).
+Numer Poczty Litewskiej ma 13 znaków w [międzynarodowym formacie pocztowym](guide:tracking-number-formats): dwie litery, dziewięć cyfr i `LT`. Regulamin Lietuvos paštas wskazuje dwa prefiksy LP Express, `CC` i `CH`.
 
 | Format (wymyślony) | Co to jest |
 | --- | --- |
@@ -41,7 +41,7 @@ lpexpress.lt/track pokazuje każdy krok po angielsku, litewsku, łotewsku lub es
 | `The parcel has been delivered to the recipient` | Doręczona lub odebrana z automatu. |
 | `Sent to receiver` | Nagłówek, nie konkretny etap: w drodze albo czeka w automacie. |
 
-Dwa elementy często mylą odbiorców. Nagłówek `Sent to receiver` zostaje od pierwszego skanu sortowania aż do odbioru, także przez cały czas postoju w automacie — dopiero wiersz zdarzenia mówi, że paczka jest gotowa. Ponadto komunikat o skrytce podaje nazwę UNISEND nawet dla automatów na Litwie oznaczonych LP EXPRESS: Unisend to ich marka na Łotwie i w Estonii.
+Dwa elementy często mylą odbiorców. Nagłówek `Sent to receiver` zostaje także przez cały czas, gdy paczka czeka w automacie — dopiero wiersz zdarzenia mówi, że paczka jest gotowa. Ponadto komunikat o skrytce podaje nazwę UNISEND nawet dla automatów na Litwie oznaczonych LP EXPRESS: Unisend to ich marka na Łotwie i w Estonii.
 
 Komunikat `Your parcel could not be found` wymaga sprawdzenia numeru, a `Without tracking` oznacza wysyłkę bez śledzenia. Na Litwie trasę pokazują wyłącznie przesyłki rejestrowane. Więcej w [co znaczą statusy przesyłek](guide:tracking-statuses).
 
@@ -53,9 +53,9 @@ Komunikat `Your parcel could not be found` wymaga sprawdzenia numeru, a `Without
 
 **Kurier pod drzwi.** Kurier nie musi czekać dłużej niż 10 minut; odbiór potwierdzasz podpisem na jego urządzeniu. Jeśli nikogo nie ma, otrzymujesz powiadomienie SMS-em lub e-mailem, a paczka czeka bezpłatnie w centrum logistycznym przez 7 dni kalendarzowych od pierwszego dnia wyjścia w doręczenie.
 
-**Placówki pocztowe.** Przesyłki rejestrowane są doręczane pod adres raz; w razie nieobecności dostajesz awizo do skrzynki, e-mailem lub SMS-em. Weź je z dokumentem tożsamości. Według regulaminu TAI-16 czekają 30 dni od dnia następnego po awizie; FAQ na post.lt podaje jeden miesiąc kalendarzowy, o ile umowa nadawcy nie stanowi inaczej.
+**Placówki pocztowe.** Przesyłki rejestrowane są doręczane pod adres raz; w razie nieobecności dostajesz awizo do skrzynki, e-mailem lub SMS-em. Weź je z dokumentem tożsamości. Według regulaminu TAI-16 czekają 30 dni od dnia następnego po awizie; FAQ na post.lt podaje jeden miesiąc kalendarzowy, o ile umowa nadawcy nie stanowi inaczej. Według tego samego FAQ przesyłki ekonomiczne (`Ekonomiška siunta`) i krajowe ekspresowe czekają tylko 7 dni, a międzynarodowe ekspresowe 15.
 
-**Spoza UE.** Lietuvos paštas prosi o opłacenie należności importowych w samoobsłudze LP EXPRESS w ciągu 7 dni kalendarzowych od wezwania, inaczej paczka wraca do nadawcy. Po opłaceniu trafia na pocztę lub do automatu bez dodatkowych opłat na miejscu. Za zgłoszenie celne Lietuvos paštas pobiera 6,99 € do 150 € oraz 30 € powyżej tej kwoty lub za zgłoszenie standardowe, plus 21% podatku VAT od towarów i wysyłki. Gdy zgłaszasz samodzielnie albo sklep pobrał VAT przy zakupie (IOSS), opłata wynosi 2 €. Od 1 lipca 2026 r. zakupy internetowe spoza UE podlegają tymczasowemu cłu UE 3 € za pozycję w paczkach do 150 €; od 1 listopada 2026 r. obowiązuje też unijna opłata manipulacyjna 2 € za pozycję niezależnie od wartości. Pozycja to towary w przesyłce o tej samej klasyfikacji taryfowej, opisie i — gdy wymagane — pochodzeniu. Zobacz [paczka zatrzymana na cle](guide:customs).
+**Spoza UE.** Podaj Lietuvos paštas dane do zgłoszenia celnego albo wybierz samodzielne zgłoszenie w ciągu 14 dni od pierwszego SMS-a lub e-maila (21 dni, gdy poczta zna tylko twój adres i zostawia papierowe zawiadomienie), inaczej paczka wraca do nadawcy. Lietuvos paštas prosi o opłacenie należności importowych w samoobsłudze LP EXPRESS w ciągu 7 dni kalendarzowych od wezwania, inaczej paczka wraca do nadawcy. Po opłaceniu trafia na pocztę lub do automatu bez dodatkowych opłat na miejscu. Za zgłoszenie celne Lietuvos paštas pobiera 6,99 € do 150 € oraz 30 € powyżej tej kwoty lub za zgłoszenie standardowe, plus 21% podatku VAT od towarów i wysyłki. Gdy zgłaszasz samodzielnie albo sklep pobrał VAT przy zakupie (IOSS), opłata wynosi 2 €. Od 1 lipca 2026 r. zakupy internetowe spoza UE podlegają tymczasowemu cłu UE 3 € za pozycję w paczkach do 150 €; od 1 listopada 2026 r. obowiązuje też unijna opłata manipulacyjna 2 € za pozycję niezależnie od wartości. Lietuvos paštas dolicza ją do twoich należności, 2 € za kategorię towaru, ale nie przy prezentach do 45 €. Pozycja to towary w przesyłce o tej samej klasyfikacji taryfowej, opisie i — gdy wymagane — pochodzeniu. Zobacz [paczka zatrzymana na cle](guide:customs).
 
 ## Paczka Lietuvos paštas opóźniona, zaginiona lub zwrócona
 
@@ -99,7 +99,7 @@ To nazwa, pod którą Lietuvos paštas prowadzi na Litwie automaty paczkowe, kur
 
 ### Czy śledzenie Lietuvos paštas działa po angielsku?
 
-Tak, na lpexpress.lt/track po przełączeniu języka na angielski. Główny serwis post.lt jest dostępny tylko po litewsku.
+Tak, na lpexpress.lt/track po przełączeniu języka na angielski. Główny serwis post.lt jest po litewsku; jego przełącznik EN pokazuje tylko tłumaczenie maszynowe Google.
 
 ### Czy mogę śledzić paczkę międzynarodową w Poczcie Litewskiej?
 
@@ -117,7 +117,7 @@ Lietuvos paštas podaje, że paczka do automatu na Litwie trafia zwykle następn
 - [Lietuvos paštas: LP EXPRESS paštomatai](https://www.post.lt/lt/duk/lp-express-pastomatai) – 72 godziny, przekierowanie w 4 dni, 15 dni przy nadgabarycie, opłata z góry
 - [Lietuvos paštas: Siuntų siuntimas paštomatu](https://www.post.lt/lt/lp-express-pastomatai) – nazwy LP EXPRESS i Unisend, ok. 1500 automatów, PIN, następny dzień roboczy
 - [Lietuvos paštas: Pašto paslaugų teikimo nesutartiniams naudotojams taisyklės TAI-16](https://www.post.lt/sites/default/files/Dokumentai/PA%C5%A0TO%20PASLAUG%C5%B2%20TEIKIMO%20TAISYKL%C4%96S.pdf) – `CC` i `CH`, zasady kurierskie, 7 dni przechowania, 30 dni na poczcie, dowód, uszkodzenia, 7 dni na zapłatę
-- [Lietuvos paštas: Siuntų deklaravimas](https://www.post.lt/lt/siuntu-deklaravimas) – opłaty za zgłoszenie, VAT, 7 dni na opłatę
+- [Lietuvos paštas: Siuntų deklaravimas](https://www.post.lt/lt/siuntu-deklaravimas) – 14 lub 21 dni na podanie danych, opłaty za zgłoszenie, VAT, 7 dni na opłatę, brak opłaty manipulacyjnej przy prezentach do 45 €
 - [Lietuvos paštas: Kontaktai](https://www.post.lt/lt/kontaktai) – telefony, godziny, koszty, e-mail, czat
 - [Lietuvos paštas: Rašykite mums](https://www.post.lt/rasykite-mums) – formularz oraz zakładki reklamacji i poszukiwań
 - [Lietuvos paštas: Būkite atsargūs, Lietuvos paštu apsimetantys sukčiai](https://www.post.lt/lt/apie-mus/naujienos/bukite-atsargus-lietuvos-pastu-apsimetantys-sukciai-gviesiasi-pinigu-ir-duomenu) – ostrzeżenie przed fałszywymi SMS-ami, nazwy nadawcy, prevencija@post.lt

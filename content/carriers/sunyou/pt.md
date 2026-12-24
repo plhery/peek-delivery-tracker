@@ -3,7 +3,7 @@ title: SunYou rastreamento: número SY, estados e quem entrega
 description: Rastrear uma encomenda SunYou (SYPost) em Portugal: como é o número SY, o que quer dizer cada estado, quem faz a entrega e a quem perguntar quando fica parada.
 slug: sunyou-rastreamento
 published: 2026-10-12
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A SunYou, também escrita SYPost, é uma empresa de logística de Shenzhen que leva para o estrangeiro as encomendas pequenas de vendedores online chineses e as passa a uma transportadora local para o último troço. Os números começam por SY: escreve o teu no site de seguimento da SunYou, o [sypost.net](https://www.sypost.net), ou cola-o na caixa acima. O número vem da loja, nos detalhes de envio da encomenda.
@@ -76,7 +76,7 @@ Algumas encomendas SunYou viajam como correio normal, que, diz a SunYou, só se 
 
 A SunYou indica os mesmos canais para todos os países, sem escritório para quem recebe em Portugal:
 
-- **Linha de apoio:** +86 4006075388, um número chinês. Não publica horário nem custo da chamada.
+- **Linha de apoio:** +86 4006075388 ou o fixo de Shenzhen +86 755 8656 5656, ambos números chineses. Não publica horário nem custo da chamada.
 - **E-mail:** mto@sypost.com, a caixa de correio de seguimento.
 - **Reclamações:** tousu@sypost.com, numa página de contactos em chinês.
 

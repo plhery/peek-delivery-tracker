@@ -3,7 +3,7 @@ title: Rastreamento Speedaf Express: códigos, status e contatos
 description: Rastreie um pacote da Speedaf Express da China para Nigéria, Quênia, Gana, Paquistão ou EAU: formatos de código, status, tentativas de entrega e contatos.
 slug: rastreamento-speedaf
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A Speedaf Express (速达非) é uma rede de entregas fundada em 2019 que transporta encomendas por via aérea de seus armazéns na China para a África, o Oriente Médio, o Paquistão e alguns países europeus, fazendo ela mesma a entrega final. Rastreie uma encomenda em "Track" no site [speedaf.com](https://www.speedaf.com/cn-en/send-parcel), no aplicativo de clientes da Speedaf ou na caixa acima. O código fica nos dados de envio da loja.
@@ -101,7 +101,7 @@ Cada site nacional da Speedaf lista seus próprios contatos no rodapé (os da Ir
 | Marrocos | +212 522 100 888 | ma.info@speedaf.com | Seg–Sex 9h–18h |
 | China | +86 400 888 0975 | info@speedaf.com | Seg–Sex 9h30–18h30 |
 
-A Central de Ajuda da Speedaf acrescenta telefones para os demais países da lista: Cazaquistão +7 778 371 9358, Maurício 4687316, Maldivas +960 7678788, Suíça e Sérvia +41 798559737, Montenegro +382 60021040 e Albânia +355 45620111. Cada site também conta com um formulário "Customer Support".
+A Central de Ajuda da Speedaf acrescenta telefones para os demais países da lista: Cazaquistão +7 778 371 9358, Maurício 4687316, Maldivas +960 7678788, Suíça +41 798559737 (WhatsApp +41 786030610, ch.info@speedaf.com, seg–sex 8h–18h30), Sérvia +41 798559737, Montenegro +382 60021040 e Albânia +355 45620111. Cada site também conta com um formulário "Customer Support".
 
 ## Como rastrear um pacote da Speedaf no Peek
 

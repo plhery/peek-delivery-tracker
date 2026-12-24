@@ -3,7 +3,7 @@ title: SEUR sledování zásilky: čísla, stavy a místa Pickup
 description: Sledujte zásilku SEUR ve Španělsku: jak číslo vypadá, co znamenají španělské stavy SEUR, místa Pickup, zmeškaná doručení a kontakt na SEUR.
 slug: seur-sledovani-zasilek
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 SEUR je španělský balíkový a expresní dopravce, součást skupiny Geopost, která provozuje také DPD. Zásilku můžete sledovat bez účtu na sledovací stránce SEUR miSEUR na seur.com, pomocí sledovacího odkazu SEUR nebo vložením čísla do pole výše.
@@ -70,7 +70,7 @@ Označeno jako doručené, ale nemáte ho? Pokud sledování uvádí `EL ENVÍO 
 
 Pro zákaznický servis SEUR přejděte do sekce podpory miSEUR na seur.com.
 
-> V únoru 2021 varoval španělský národní institut pro kybernetickou bezpečnost INCIBE před falešnými SMS se jménem SEUR: odkaz vedl na kopii stránek SEUR, která požadovala malou platbu za účelem krádeže údajů o kartě. Jeho doporučení zní: na odkaz neklikejte, zadejte adresu SEUR ručně do prohlížeče a zásilku zkontrolujte tam; pokud jste zadali údaje o kartě, co nejdříve kontaktujte svou banku.
+> V únoru 2021 varoval španělský národní institut pro kybernetickou bezpečnost INCIBE před falešnými SMS se jménem SEUR: odkaz vedl na kopii stránek SEUR, která požadovala malou platbu za účelem krádeže údajů o kartě. Jeho doporučení zní: na odkaz neklikejte, zadejte adresu SEUR ručně do prohlížeče a zásilku zkontrolujte tam; pokud jste zadali údaje o kartě, co nejdříve kontaktujte svou banku. Dne 11. prosince 2026 SEUR potvrdil neoprávněný přístup k osobním údajům: může jít o jména, poštovní adresy, telefonní čísla a e-mailové adresy ([oznámení SEUR, ve španělštině](https://www.seur.com/es/informacion-servicios/)). Falešná zpráva, která chce peníze nebo údaje, proto může působit věrohodněji než obvykle.
 
 ## Sledování zásilek SEUR pomocí Peeku
 

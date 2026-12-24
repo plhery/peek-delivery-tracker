@@ -3,7 +3,7 @@ title: Rastreamento Ekart Índia: códigos, status e RTO explicados
 description: Rastreie encomendas da Ekart na Índia: formato do código de rastreamento, significados de InscannedAtDH e RTO, entregas não realizadas e o que fazer.
 slug: rastreamento-ekart
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-24
 ---
 
 A Ekart (também chamada eKart Logistics) é uma transportadora indiana que coleta pedidos online com os vendedores, movimenta os volumes por seus centros de triagem e realiza a entrega final. O vendedor ou a loja fornece o código de rastreamento (*tracking ID*): procure-o na mensagem de envio ou solicite à loja e cole na caixa acima. O rastreador oficial da Ekart fica em ekartlogistics.in.
@@ -52,7 +52,7 @@ O rastreador da Ekart lista cada movimentação com data, hora e cidade. Algumas
 
 O código do Peek cobre a Ekart apenas na Índia. O percurso segue as etapas acima: coleta no vendedor, hubs intermediários, centro de entrega próximo a você e rota final, sem repasse a outra transportadora.
 
-Esta página não informa prazos de entrega, regras de tentativas ou reagendamento, e o código do Peek não especifica quantas tentativas a Ekart faz após `undelivered_attempted` nem quando inicia a devolução: pergunte à loja que contratou a Ekart. Veja [entrega não realizada](guide:missed-delivery).
+Segundo o FAQ da Ekart para vendedores, o prazo de entrega depende do código postal (pincode) de onde o pacote é coletado, e a Ekart faz mais três tentativas depois de uma entrega que não deu certo. O vendedor pode reagendar a entrega a pedido do cliente, desde que o pacote não esteja marcado como RTO. Para mudar o dia, fale com a loja que contratou a Ekart. Veja [entrega não realizada](guide:missed-delivery).
 
 ## Rastreamento Ekart parado, RTO ou encomenda não entregue
 
@@ -109,7 +109,7 @@ Indica que o volume chegou a um centro de entrega (*Delivery Hub*) da Ekart: na 
 A loja ou marketplace onde você comprou, que contratou a Ekart. O site da Ekart não divulga telefone de suporte para destinatários.
 
 :::sources
-- [Ekart Logistics: FAQ](https://www.ekartlogistics.in/faq) – suporte a vendedores por chamado no portal com resposta em até 24 horas
+- [Ekart Logistics: FAQ](https://www.ekartlogistics.in/faq) – três novas tentativas de entrega, reagendamento antes do RTO, suporte a vendedores por chamado no portal com resposta em até 24 horas
 - [Universal Parcel Scraper: Ekart](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/ekart) – nomes, formatos do código e como o Peek os reconhece, links de rastreamento, o rastreador da Ekart, textos e códigos das leituras com suas etapas, RTO, data prevista de entrega
 - [Universal Parcel Scraper: Shiprocket](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/shiprocket) – links de rastreamento da Shiprocket
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – formatos PB da Parcelforce e HRBC do AliExpress, transportadoras consultadas no reconhecimento, transferências, o que o Peek lê e mostra

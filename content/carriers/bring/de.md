@@ -3,7 +3,7 @@ title: Bring Sendungsverfolgung (Posten): Nummern, Status, Fristen
 description: Bring- oder Posten-Paket in Norwegen, Schweden oder Dänemark verfolgen: Nummernformat, Statusmeldungen, Abholfristen, Reklamationen und Kontakt.
 slug: bring-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Bring ist die Paketmarke von Posten Bring, der staatlichen norwegischen Postgruppe; Posten ist deren Marke für Privatkunden in Norwegen. Beide nutzen dieselbe Sendungsverfolgung: Auf `sporing.bring.no`, `sporing.posten.no`, in der Posten-App oder oben im Eingabefeld kannst du dein Paket verfolgen. Die Nummer erhältst du vom Shop oder per SMS bzw. E-Mail von Bring oder Posten.
@@ -84,7 +84,7 @@ Kontaktdaten laut den Seiten von Bring und Posten (Zeiten in Ortszeit Norwegen, 
 - **Posten, Norwegen:** `22 03 00 00`, werktags 08:00 bis 17:00 Uhr; Chat rund um die Uhr.
 - **Bring, Norwegen:** `04045`, aus dem Ausland `+47 22030045`, werktags 08:00 bis 17:00 Uhr; Chat rund um die Uhr.
 - **Schriftliche Beschwerden:** Posten and Bring customer service, Kjøita 19, 4630 Kristiansand.
-- **Schweden:** `0770-11 33 00`, werktags 08:00 bis 17:00 Uhr; Chat rund um die Uhr.
+- **Schweden:** `0770-11 33 00`, werktags 08:00 bis 18:00 Uhr; Chat rund um die Uhr.
 - **Dänemark:** `70 28 60 70` (`+45 70 28 60 70`), werktags 08:00 bis 17:00 Uhr; Chat rund um die Uhr.
 
 > Posten verschickt niemals SMS oder E-Mails mit Zahlungsaufforderungen für ein Paket, sondern nutzt ausschließlich die Posten-App, Digipost und Briefe. Lösche solche Nachrichten.

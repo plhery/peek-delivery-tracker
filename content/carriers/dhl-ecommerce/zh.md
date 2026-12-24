@@ -3,7 +3,7 @@ title: DHL eCommerce 快递查询：GM 单号、状态与客服
 description: 查询 DHL eCommerce（原 DHL Global Mail）包裹：GM 单号格式、英文物流状态对照、USPS 与本地邮政末端派送及客服电话。
 slug: dhl-ecommerce-kuaidi-chaxun
 published: 2026-11-25
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 DHL eCommerce（原名 DHL Global Mail）是 DHL 旗下专攻电商网购的包裹业务部门。它在自有分拣中心处理包裹后，交由你所在国家的派送公司完成末端派送：在美国交由 [USPS](carrier:usps)，在其他国家则交给当地邮政或其他快递公司。你可以在 DHL eCommerce 的 Webtrack 网站输入商家发货邮件里的单号查询，或直接粘贴到上方查询框中。
@@ -71,12 +71,12 @@ Webtrack 会在顶部展示一行汇总状态（如 `En Route`、`Delivered`、`
 
 按照 Webtrack 常见问题的建议，请先联系商家。Webtrack 的 “Contact Customer Service” 页面按国家列出了客服卡片：
 
-- **美国与加拿大**（从美国寄出的包裹）：+1 317-554-5191，周一至周五 EST 8:00 至 20:00（加拿大卡片写为 ET 8:00 至 21:00）。
+- **美国与加拿大**（从美国或加拿大寄出的包裹）：+1 317-554-5191，周一至周五 EST 8:00 至 20:00（加拿大卡片写为 ET 8:00 至 21:00）。
 - **德国：** 卡片引导至 [DHL 德国客服页面](https://www.dhl.de/de/privatkunden/hilfe-kundenservice.html)，周一至周日 7:00 至 20:00。
 - **爱尔兰：** 818 370050（爱尔兰境内拨打），周一至周五 8:00 至 18:00。
 - **澳大利亚：** +61 37 0356818，周一至周五 8:00 至 18:00。
-- **奥地利与瑞士：** +49 228 92 95 95 95，周一至周五 9:00 至 18:00（奥地利卡片标注早上 8:00 起）。
-- **英国：** 卡片列出的是 DHL eCommerce UK 专线 024 7693 7770。
+- **奥地利、瑞士及没有单独卡片的国家：** +49 228 92 95 95 95，周一至周五 9:00 至 18:00（奥地利卡片标注早上 8:00 起）。
+- **英国：** 卡片列出的是 DHL eCommerce UK 专线 024 7693 7770（WhatsApp +44 330 053 2583）。
 
 Webtrack 的 “Contact Support” 表单说明客服会在 “24-72 小时内”回复，页面未标明通话资费。
 

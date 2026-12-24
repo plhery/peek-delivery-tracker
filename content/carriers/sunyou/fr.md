@@ -3,7 +3,7 @@ title: SunYou tracking : suivi du colis, statuts et qui livre
 description: Suivre un colis SunYou (SYPost) venu de Chine : à quoi ressemble le numéro SY, ce que veut dire chaque statut, qui le livre chez toi et qui contacter s'il bloque.
 slug: sunyou-suivi
 published: 2026-10-12
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 SunYou, aussi appelé SYPost, est une entreprise logistique de Shenzhen qui expédie à l'étranger les petits colis de vendeurs en ligne chinois, puis les confie à un transporteur de ton pays pour la fin du trajet. Ses numéros commencent par SY : saisis le tien sur son site de suivi, [sypost.net](https://www.sypost.net), qui existe en français, ou colle-le dans le champ ci-dessus. C'est la boutique qui te donne ce numéro, avec les informations d'expédition de ta commande.
@@ -72,7 +72,7 @@ Certains colis SunYou voyagent en courrier ordinaire, que SunYou dit suivre seul
 
 SunYou donne les mêmes canaux pour tous les pays, sans bureau pour les destinataires en France, en Belgique ou en Suisse, et sans page de contact en français :
 
-- **Téléphone :** +86 4006075388, un numéro chinois. Ni horaires ni coût d'appel publiés.
+- **Téléphone :** +86 4006075388 ou le fixe de Shenzhen +86 755 8656 5656, deux numéros chinois. Ni horaires ni coût d'appel publiés.
 - **E-mail :** mto@sypost.com, sa boîte de suivi des colis.
 - **Réclamations :** tousu@sypost.com, sur une page de contact en chinois.
 

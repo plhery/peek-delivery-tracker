@@ -3,7 +3,7 @@ title: Pošta Slovenije pakket volgen: statussen, afhaal en contact
 description: Volg een Pošta Slovenije (Post of Slovenia) pakket in MojaPošta: 13-tekencode op SI, Engelse statussen, PS Paketomat (60 uur) en telefoon 080 14 00.
 slug: posta-slovenije-pakket-volgen
 published: 2026-11-27
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Volg een pakket of aangetekende zending van Pošta Slovenije (Post of Slovenia) via MojaPošta (in de MojaPošta-app of op moja.posta.si) of door je 13-tekens aanvaardingscode (*sprejemna številka*) met `SI` of een buitenlandse postcode in het zoekvak hierboven te plakken. Een PS Paketomat-pakketkluis bewaart een zending 60 uur, daarna een postkantoor 5 dagen, en de klantenservice is bereikbaar via 080 14 00 (+386 2 449 20 00 vanuit het buitenland) of info@posta.si.
@@ -61,7 +61,7 @@ Daarna gaat het pakket terug naar de afzender.
 
 Pošta Slovenije bezorgt de meeste binnenlandse zendingen de dag na verzending (D+1), uiterlijk binnen drie dagen (D+3). Tracking in het buitenland hangt af van de gegevens die de andere postdienst doorgeeft. Beweegt er dagenlang niets, zie [tracking die niet bijwerkt](guide:tracking-not-updating) (Engels).
 
-**Douane.** Goederen van buiten de EU gaan door de douane. Als Pošta Slovenije om gegevens vraagt, stuur die snel door, bij voorkeur online. De inklaringskosten voor zendingen tot 150 EUR bedragen 6,50 EUR bij online betaling of 9,00 EUR bij bezorging; de Sloveense belastingdienst (FURS) rekent daarnaast een tijdelijk invoerrecht van 3 EUR per soort artikel plus btw. Zie [pakketten bij de douane](guide:customs) (Engels).
+**Douane.** Goederen van buiten de EU gaan door de douane. Als Pošta Slovenije om gegevens vraagt, stuur die snel door, bij voorkeur online. De inklaringskosten voor zendingen tot 150 EUR bedragen 6,50 EUR bij online betaling of 9,00 EUR bij bezorging; de Sloveense belastingdienst (FURS) rekent daarnaast een tijdelijk invoerrecht van 3 EUR per soort artikel, sinds 1 november 2026 [2 EUR EU-afhandelingskosten per soort artikel](https://www.gov.si/novice/2026-10-15-za-spletne-posiljke-iz-drzav-zunaj-evropske-unije-dodatna-pristojbina-dveh-evrov/) en btw. Zie [pakketten bij de douane](guide:customs) (Engels).
 
 **Klachten.** Controleer eerst de status opnieuw en dien daarna online een klacht in na inloggen op posta.si, of op een postkantoor (formulier P-105 binnenland, CN-08 internationaal): binnen 3 maanden na verzending (6 maanden internationaal). Meld schade of ontbrekende inhoud direct of binnen 30 dagen na bezorging, samen met de verpakking. Ook de ontvanger mag in plaats van de afzender claimen. Pošta Slovenije antwoordt schriftelijk binnen 15 dagen (2 maanden internationaal); blijft antwoord uit, dan kun je binnen de volgende 15 dagen in beroep gaan bij toezichthouder AKOS.
 

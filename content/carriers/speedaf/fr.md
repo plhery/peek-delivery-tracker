@@ -3,7 +3,7 @@ title: Suivi colis Speedaf Express : numéro, statuts et contacts
 description: Suivre un colis Speedaf Express envoyé de Chine au Maroc, au Nigeria, au Kenya ou aux Émirats : le numéro, chaque statut, les tentatives de livraison, les contacts.
 slug: speedaf-suivi
 published: 2026-11-01
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Speedaf Express (速达非) est un réseau de livraison fondé en 2019 qui envoie par avion les colis de ses entrepôts en Chine vers l'Afrique, le Moyen-Orient, le Pakistan et quelques pays d'Europe, puis les livre lui-même. Pour suivre ton colis, saisis son numéro sous « Track » sur [speedaf.com](https://www.speedaf.com/cn-en/send-parcel) ou colle-le ci-dessus. Le numéro figure dans les détails d'expédition de ta commande.
@@ -101,7 +101,7 @@ Coordonnées relevées le 28 octobre 2026 (Égypte, Maroc et Chine le 14 novembr
 | Maroc | +212 522 100 888 | ma.info@speedaf.com | lun.-ven. 9 h-18 h |
 | Chine | +86 400 888 0975 | info@speedaf.com | lun.-ven. 9 h 30-18 h 30 |
 
-Le centre d'aide de Speedaf donne aussi une ligne pour les autres pays de sa liste : Kazakhstan +7 778 371 9358, Maurice 4687316, Maldives +960 7678788, Suisse et Serbie +41 798559737, Monténégro +382 60021040, Albanie +355 45620111. Chaque site a aussi un formulaire « Customer Support ».
+Le centre d'aide de Speedaf donne aussi une ligne pour les autres pays de sa liste : Kazakhstan +7 778 371 9358, Maurice 4687316, Maldives +960 7678788, Suisse +41 798559737 (WhatsApp +41 786030610, ch.info@speedaf.com, lun.-ven. 8 h-18 h 30), Serbie +41 798559737, Monténégro +382 60021040, Albanie +355 45620111. Chaque site a aussi un formulaire « Customer Support ».
 
 ## Suivre un colis Speedaf avec Peek
 

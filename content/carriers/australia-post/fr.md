@@ -3,7 +3,7 @@ title: Suivi Australia Post : numéros, statuts et consignes
 description: Suivre un colis Australia Post : où trouver le numéro d'article, sens des statuts en anglais, retrait en bureau de poste ou Parcel Locker, retards et contact.
 slug: suivi-australia-post
 published: 2026-11-21
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Australia Post est l'opérateur postal national de l'**Australie**. Tu peux suivre un envoi sans compte sur [auspost.com.au/mypost/track](https://auspost.com.au/mypost/track), dans l'application AusPost ou en collant directement le numéro dans le champ ci-dessus. Ce code provient de l'expéditeur : confirmation de commande de la boutique, e-mail d'Australia Post ou reçu remis au guichet d'un bureau de poste australien.
@@ -89,7 +89,7 @@ Canaux publiés par Australia Post :
 
 StarTrack, la branche messagerie express et fret d'Australia Post, dispose de sa propre ligne (`13 23 45`) et de ses formulaires, mais ses envois se suivent sur le même réseau et dans l'application AusPost.
 
-> Australia Post indique ne jamais appeler, envoyer de SMS ni d'e-mail pour demander des coordonnées personnelles ou bancaires non sollicitées ni un paiement inattendu (faux frais de relivraison, vérification de code postal, absence de lieu sûr), même lorsque le message s'affiche sous l'intitulé *AusPost*. Transfère les messages suspects à `scams@auspost.com.au` et consulte [SMS d'arnaque à la livraison](guide:delivery-scam-texts).
+> Australia Post indique ne jamais appeler, envoyer de SMS ni d'e-mail pour demander des coordonnées personnelles ou bancaires non sollicitées ni un paiement inattendu (faux frais de relivraison, vérification de code postal, absence de lieu sûr), même lorsque le message s'affiche sous l'intitulé *AusPost*. Transfère les messages suspects à `scams@auspost.com.au` et consulte [SMS d'arnaque à la livraison](guide:delivery-scam-texts). Le 4 décembre 2026, Australia Post a découvert un accès non autorisé aux noms, adresses et adresses e-mail de certains clients ; aucune donnée bancaire ni de carte n'est concernée ([son communiqué, en anglais](https://auspost.com.au/disruptions-and-updates/domestic-service-updates/cyber-security-incident)). Un faux message qui réclame de l'argent ou des informations peut donc paraître plus crédible que d'habitude.
 
 ## Suivre un colis Australia Post avec Peek
 

@@ -3,7 +3,7 @@ title: Colis Privé pakket volgen: statussen, afhaalpunt en contact
 description: Volg je Colis Privé-pakket in België met het nummer van 12 tekens en je postcode: wat elke status betekent, hoelang een afhaalpunt het bewaart en wie je contacteert.
 slug: colis-prive-pakket-volgen
 published: 2026-10-26
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Colis Privé is een Franse pakketbezorger voor webshops. In België en Luxemburg levert Colis Privé BeLux sinds 2021 aan huis en in afhaalpunten. Je volgt je pakket op [colisprive.be](https://colisprive.be/nl/) met het pakketnummer van 12 tekens én de postcode van het leveringsadres, of je plakt ze in het veld hierboven. Colis Privé en Paack gaan voortaan samen verder onder het merk [Paack](carrier:paack), dat vanaf januari 2027 geleidelijk wordt ingevoerd.
@@ -79,7 +79,7 @@ Wacht je pakket nog op inklaring, dan staat het op “Pakket verwacht door Colis
 
 Op een gekocht pakket betaal je altijd btw. Tot 150 euro komt er sinds 1 juli 2026 een douanerecht van 3 euro per artikel (tariefcode) bij, daarboven de gewone invoerrechten. Sinds 1 november 2026 rekent de EU ook een afhandelingsvergoeding van 2 euro aan, en de koerier kan inklaringskosten vragen. Meer in de gids over [pakketten bij de douane](guide:customs) (in het Engels).
 
-> Colis Privé vraagt je nooit om te betalen om je pakket te volgen, extra kosten over te schrijven, je bankgegevens via mail of sms door te geven of een betalend nummer te bellen. Officiële mails komen alleen van livraison@notification.colisprive.com. Stuur een verdacht bericht door naar verdacht@safeonweb.be.
+> Colis Privé vraagt je nooit om te betalen om je pakket te volgen, extra kosten over te schrijven, je bankgegevens via mail of sms door te geven of een betalend nummer te bellen. Officiële mails komen alleen van livraison@notification.colisprive.com. Stuur een verdacht bericht door naar verdacht@safeonweb.be. In december 2026 meldde Colis Privé dat iemand zonder toestemming namen en postadressen van een aantal ontvangers had ingezien; bankgegevens zijn niet getroffen ([het bericht, in het Engels](https://colisprive.be/en/)). Een nepbericht waarin om geld of gegevens wordt gevraagd, kan daardoor echter lijken dan anders.
 
 ## Klantendienst van Colis Privé contacteren
 

@@ -3,7 +3,7 @@ title: Tracciamento Posti: codice JJFI, stati, locker e contatti
 description: Traccia un pacco Posti in Finlandia: formato del codice JJFI, significato degli stati in inglese, giacenza nei locker, dogana e contatti.
 slug: tracciamento-posti
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Posti è l'azienda postale e di spedizioni della Finlandia. Traccia un pacco sulla [pagina di tracciamento di Posti](https://www.posti.fi/en/tracking) o nell'app OmaPosti con il suo codice (*item ID*), oppure incolla il numero nel riquadro qui sopra. Il codice arriva dal mittente e compare anche sull'avviso di arrivo Posti in OmaPosti, via SMS o via e-mail.
@@ -68,7 +68,7 @@ Il tracking di Posti mostra le diciture in inglese, finlandese o svedese a secon
 
 **Danneggiato.** Segnalalo subito all'autista alla consegna, scatta foto, usa il modulo danni di Posti e avvisa il mittente.
 
-**Dogana.** Un pacco da fuori UE (o da territori UE fuori dal suo territorio fiscale, come le isole Åland o le Canarie) può richiedere sdoganamento prima della consegna, sul sito delle Dogane finlandesi o in OmaPosti. Resta 20 giorni nel magazzino di Posti, poi torna indietro. Quando sono dovute tasse allo sdoganamento, Posti aggiunge una tariffa di gestione di 3,10 € (3,30 € in filiale), pagata sul sito ufficiale di Posti. Dal 1° luglio 2026 si applica inoltre un dazio fisso di 3 € per articolo fino a 150 €, e dal 1° novembre 2026 le Dogane finlandesi riscuotono anche 2 € per articolo sugli acquisti online. Per acquisti sotto i 150 € con IVA già addebitata dal negozio (IOSS), lo sdoganamento spetta al mittente e non paghi nulla all'arrivo; se mancano i dati di pagamento per dazio e tassa, Posti restituisce il pacco al mittente. Le tariffe aggiornate sono sulla [pagina dogana di Posti](https://www.posti.fi/en/receiving/customs-clearance).
+**Dogana.** Un pacco da fuori UE (o da territori UE fuori dal suo territorio fiscale, come le isole Åland o le Canarie) può richiedere sdoganamento prima della consegna, sul sito delle Dogane finlandesi o in OmaPosti. Resta 20 giorni nel magazzino di Posti, poi torna indietro. Quando sono dovute tasse allo sdoganamento, Posti aggiunge una tariffa di gestione di 3,10 € (3,30 € in filiale), pagata sul sito ufficiale di Posti. Dal 1° luglio 2026 si applica inoltre un dazio fisso di 3 € per articolo fino a 150 €, e dal 1° novembre 2026 le Dogane finlandesi riscuotono anche 2 € per articolo sugli acquisti online. Per acquisti sotto i 150 € con IVA già addebitata dal negozio (IOSS), lo sdoganamento spetta al mittente e non paghi nulla all'arrivo. Se il negozio non ha trasmesso tutti i dati doganali, sdogani tu il pacco e paghi di nuovo l'IVA; se mancano i dati di pagamento per dazio e tassa, Posti restituisce il pacco al mittente. Le tariffe aggiornate sono sulla [pagina dogana di Posti](https://www.posti.fi/en/receiving/customs-clearance).
 
 > Posti non invia mai link per pagare dogana o spese di gestione. Un messaggio falso può persino contenere un codice di tracciamento autentico: cancellalo senza aprire il link.
 

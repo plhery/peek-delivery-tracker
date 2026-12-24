@@ -3,7 +3,7 @@ title: Seguimiento Planzer: qué significa cada estado y contacto
 description: Sigue un paquete Planzer en Suiza y Liechtenstein: dónde está el número, por qué Shipped significa entregado, puntos Parcel shop, ausencias y contacto.
 slug: seguimiento-planzer
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Planzer Paket (Planzer Parcel en sus páginas en inglés) es el servicio de paquetería del grupo suizo Planzer, que entrega paquetes de hasta 30 kg en Suiza y Liechtenstein. Tu número de seguimiento aparece en el correo o SMS titulado «A delivery is on its way to you», enviado por la tienda o por Planzer. Su enlace abre el portal de destinatarios de Planzer, o puedes pegar el número en el buscador de arriba.
@@ -73,7 +73,7 @@ Canales publicados en las páginas de Planzer Paket y Quickpac:
 
 - **Centro de Atención al Cliente:** 0848 00 19 36, de lunes a viernes de 8:00 a 18:00 (hora suiza), 0,08 CHF por minuto desde fijos suizos. Ten a mano el número de seguimiento.
 - **Formulario de contacto:** en la [página de contacto de Planzer Paket](https://www.planzer-paket.ch/en/contact/) para paquetes desaparecidos, nueva entrega, cambio de fecha o dirección, daños y quejas, con opción de devolución de llamada.
-- **Otras líneas:** la portada de Quickpac lista 044 438 50 40, 021 821 02 02 y 091 611 54 84 por idioma para Planzer Paket, y el cuadro de seguimiento en planzer-paket.ch muestra +41 44 438 50 40 en sus avisos de error. Ninguna página aclara cómo se relacionan con el 0848.
+- **Otras líneas:** la portada de Quickpac lista 044 438 50 40, 021 821 02 02 y 091 611 54 84 por idioma para Planzer Paket, y el cuadro de seguimiento en planzer-paket.ch muestra +41 44 438 50 40 en sus avisos de error. Ninguna página aclara cómo se relacionan con el 0848. Si un artículo voluminoso te lo lleva [Planzer Homeservice](https://planzer-homeservice.ch/de/kontakt/), llama al +41 44 744 68 56 (alemán e inglés), de lunes a viernes de 8:00 a 17:00 (hora suiza), o escribe a service@planzer-homeservice.ch.
 - **Desde el extranjero:** ninguna página confirma si el 0848 funciona fuera de Suiza ni da su formato con +41, así que usa el formulario de contacto.
 - **Correo electrónico:** ninguno para destinatarios; el aviso legal incluye info@planzer-paket.ch.
 - **Dirección:** Planzer Paket, Lerzenstrasse 14, 8953 Dietikon.

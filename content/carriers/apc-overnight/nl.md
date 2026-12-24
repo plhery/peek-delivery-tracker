@@ -3,7 +3,7 @@ title: APC Overnight tracking: nummers, statussen en bezorging
 description: Volg een APC Overnight (The APC)-pakket in het VK: 7- en 22-cijferige nummers, Carded, 2-uurstijdvakken, 3 dagen bewaring, Parcelly en depotcontact.
 slug: apc-overnight-tracking
 published: 2026-11-28
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 APC Overnight (nu onder de merknaam The APC) is het grootste onafhankelijke pakketbezorgnetwerk van het Verenigd Koninkrijk, met meer dan 90 lokale aangesloten depots en een National Sortation Centre in Cannock voor bezorging meestal op de volgende werkdag. Volg je pakket op APC Choice met je 7-cijferige zendingsnummer en postcode, of plak het 22-cijferige boekingsnummer of de APC Choice-link in het vak hierboven. Je vindt het nummer in de verzendbevestiging, in de e-mail of sms van APC, of op een "Sorry we missed you"-kaartje.
@@ -59,7 +59,7 @@ Met APC Choice kun je opties wijzigen totdat het pakket is bezorgd, ook na een k
 
 **Veilige plek:** APC mag een pakket alleen zonder handtekening achterlaten met toestemming van de afzender, of met jouw toestemming via APC Choice waar dat is toegestaan. Zakelijke adressen hebben geen optie voor een veilige plek of buur, en bezorgpogingen daar beginnen vanaf 08:00 Britse tijd.
 
-**Na een kaartje:** chauffeurs kunnen het niet dezelfde dag nog eens proberen, en je kunt het pakket die dag ook niet bij het depot afhalen. Je kunt na de eerste poging nog één keer een nieuwe bezorging plannen. Een opnieuw geboekte bezorging gebruikt dezelfde service; een upgrade naar een tijdvak of zaterdag moet via de afzender lopen.
+**Na een kaartje:** chauffeurs kunnen het niet dezelfde dag nog eens proberen, en je kunt het pakket die dag ook niet bij het depot afhalen. Je kunt na de eerste poging nog één keer een nieuwe bezorging plannen; heb je de verkeerde datum gekozen, neem dan contact op met je lokale depot om die te wijzigen. Een opnieuw geboekte bezorging gebruikt dezelfde service; een upgrade naar een tijdvak of zaterdag moet via de afzender lopen.
 
 **Afhalen bij het depot:** vraag dit vóór 19:00 Britse tijd aan voor afhalen op de volgende dag, en neem een identiteitsbewijs en een adresbewijs mee. Controleer eerst de openingstijden van het depot.
 

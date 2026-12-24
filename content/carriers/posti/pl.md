@@ -3,7 +3,7 @@ title: Śledzenie Posti: kod JJFI, statusy, automaty i kontakt
 description: Śledzenie przesyłek Posti (Finlandia) i SmartPosti: kody JJFI i FI, znaczenie statusów po angielsku, 5 dni w automacie OmaPosti, cło (3 € i 2 €) i kontakt.
 slug: sledzenie-posti
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Posti to fiński operator pocztowy i paczkowy (działający w Estonii, na Łotwie i Litwie jako SmartPosti). Wklej identyfikator przesyłki (*item ID*, np. 21-znakowy kod `JJFI…` albo międzynarodowy numer `…FI`) w pole powyżej lub sprawdź go na [stronie śledzenia Posti](https://www.posti.fi/en/tracking) i w aplikacji OmaPosti, aby zobaczyć angielskie statusy, kod odbioru i termin przechowywania.
@@ -68,7 +68,7 @@ Kod odbioru i kod otwarcia skrytki (6 lub 9 znaków) nie są numerami śledzenia
 
 **Uszkodzona.** Zgłoś kierowcy przy odbiorze, zrób zdjęcia, wypełnij formularz uszkodzonej przesyłki Posti i poinformuj nadawcę.
 
-**Cło.** Paczka spoza UE (albo z terytoriów UE poza jej obszarem podatkowym, jak Wyspy Alandzkie czy Kanary) może wymagać odprawy celnej przed doręczeniem, na stronie fińskich służb celnych albo w OmaPosti. Czeka 20 dni w magazynie Posti, po czym wraca. Gdy przy odprawie należne są podatki, Posti dolicza opłatę manipulacyjną 3,10 € (3,30 € w placówce), opłacaną na własnej stronie Posti. Od 1 lipca 2026 r. na przesyłki do 150 € obowiązuje też ryczałtowe cło 3 € za pozycję towarową, a od 1 listopada 2026 r. fińskie służby celne pobierają również 2 € za każdą pozycję towarową z zakupów online. Przy zakupie poniżej 150 €, dla którego sklep pobrał VAT w koszyku (IOSS), odprawę robi nadawca i nie płacisz nic przy odbiorze; jeśli brakuje danych płatności cła i opłaty, Posti zwraca paczkę nadawcy. Aktualne stawki podaje [strona celna Posti](https://www.posti.fi/en/receiving/customs-clearance).
+**Cło.** Paczka spoza UE (albo z terytoriów UE poza jej obszarem podatkowym, jak Wyspy Alandzkie czy Kanary) może wymagać odprawy celnej przed doręczeniem, na stronie fińskich służb celnych albo w OmaPosti. Czeka 20 dni w magazynie Posti, po czym wraca. Gdy przy odprawie należne są podatki, Posti dolicza opłatę manipulacyjną 3,10 € (3,30 € w placówce), opłacaną na własnej stronie Posti. Od 1 lipca 2026 r. na przesyłki do 150 € obowiązuje też ryczałtowe cło 3 € za pozycję towarową, a od 1 listopada 2026 r. fińskie służby celne pobierają również 2 € za każdą pozycję towarową z zakupów online. Przy zakupie poniżej 150 €, dla którego sklep pobrał VAT w koszyku (IOSS), odprawę robi nadawca i nie płacisz nic przy odbiorze. Jeśli sklep nie przekazał wszystkich danych celnych, odprawiasz paczkę samodzielnie i płacisz VAT jeszcze raz; jeśli brakuje danych płatności cła i opłaty, Posti zwraca paczkę nadawcy. Aktualne stawki podaje [strona celna Posti](https://www.posti.fi/en/receiving/customs-clearance).
 
 > Posti nigdy nie wysyła linków do opłacenia cła ani opłaty manipulacyjnej. Fałszywa wiadomość może zawierać nawet prawdziwy kod śledzenia — usuń ją bez klikania linku.
 

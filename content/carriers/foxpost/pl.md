@@ -3,7 +3,7 @@ title: Śledzenie Foxpost: statusy, automaty i kontakt
 description: Śledź paczkę Foxpost na Węgrzech: numer CLFOX, znaczenie węgierskich statusów, odbiór z automatu, terminy i kontakt z obsługą.
 slug: sledzenie-foxpost
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Foxpost to węgierska firma kurierska doręczająca do automatów paczkowych i pod drzwi na całych Węgrzech; od stycznia 2026 roku wchłonęła również Packeta Hungary. Paczkę sprawdzisz na [foxpost.hu](https://foxpost.hu/csomagkovetes/) lub wklejając numer w pole powyżej. Numer widnieje na końcu e-maila wysyłanego przez Foxpost przy utworzeniu przesyłki i zazwyczaj zaczyna się od `CLFOX`.
@@ -67,7 +67,7 @@ Czytaj zdanie, a nie sam tytuł: „Automatában” (w automacie) obejmuje zaró
 Na stronach kontaktowych Foxpost:
 
 - **Telefon:** 06-1-999-0-369, poniedziałek, wtorek, środa i piątek 8:00–18:00, czwartek 8:00–20:00 (czasu węgierskiego), według standardowej stawki krajowej.
-- **Osobiście:** 1097 Budapest, Könyves Kálmán krt. 12-14, zielona klatka schodowa, 2. piętro, wyłącznie w czwartki 8:00–20:00 (czasu węgierskiego).
+- **Osobiście:** 1097 Budapest, Könyves Kálmán krt. 12-14, zielona klatka schodowa, 2. piętro, wyłącznie w czwartki 7:00–19:00 (czasu węgierskiego).
 - **Pisemnie:** [formularze kontaktowe](https://foxpost.hu/kapcsolatfelveteli-urlapok?pageType=c2c), w tym zapytanie o paczkę („Csomag utáni érdeklődés”), oraz [formularz reklamacyjny](https://foxpost.hu/reklamacio?pageType=c2c). Foxpost nie publikuje adresu e-mail dla klientów. Dla paczek Packeta korzystaj z pomocy Packeta.
 
 > Foxpost pisze wyłącznie z adresów foxpost.hu. Link niekończący się na foxpost.hu to oszustwo; Foxpost nigdy nie prosi o dane logowania do banku i nie dzwoni z prośbą o „potwierdzenie dostawy” – rozłącz się.

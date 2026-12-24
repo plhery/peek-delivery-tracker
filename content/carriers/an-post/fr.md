@@ -3,7 +3,7 @@ title: Suivi An Post : statuts, douane et contact en Irlande
 description: Suis un colis An Post avec son numéro IE : statuts en anglais traduits, frais de douane, retrait au bureau de poste et comment contacter An Post.
 slug: suivi-an-post
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 An Post est le service postal national d’Irlande. Colle ton numéro de suivi dans le champ ci-dessus ou consulte-le sur la [page de suivi d’An Post](https://www.anpost.com/Post-Parcels/Track/Search). Le numéro vient de l’expéditeur, le plus souvent dans l’e-mail d’expédition de la boutique.
@@ -56,13 +56,13 @@ An Post te prévient par SMS, e-mail et carte postale ; tu règles en ligne, dan
 
 > Revenue rappelle qu’An Post n’inclut jamais de lien dans un SMS de douane : un SMS prétendant venir d’An Post avec un lien de paiement cliquable est une arnaque. Revenue n’envoie jamais non plus de lien de paiement par e-mail ou SMS.
 
-**Colis perdu ou non livré.** Pour un achat en ligne, la CCPC (autorité irlandaise de protection des consommateurs) précise que le vendeur reste responsable de l’acheminement, même s’il passe par un transporteur : en cas de perte ou de dommage pendant le transport, c’est au vendeur de remplacer le produit. Si tu as expédié le colis toi-même ou si le vendeur ne peut pas aider, contacte An Post ci-dessous.
+**Colis perdu ou non livré.** Pour un achat en ligne, la CCPC (autorité irlandaise de protection des consommateurs) précise que le vendeur reste responsable de l’acheminement, même s’il passe par un transporteur : en cas de perte ou de dommage pendant le transport, c’est au vendeur de remplacer le produit. Si tu as expédié le colis toi-même ou si le vendeur ne peut pas aider, contacte An Post ci-dessous. An Post est censé régler une réclamation en 30 jours pour un envoi intérieur, en 40 ou 60 jours pour un envoi international. Si la réponse finale ne te convient pas, tu as 30 jours calendaires pour saisir son Customer Advocate.
 
 ## Contacter le service client An Post
 
 Sur sa [page de contact](https://www.anpost.com/Help-Support/Contact-Us), An Post propose les canaux suivants (heures d’Irlande) :
 
-- **Téléphone :** +353 1 705 7600 (01 705 7600 depuis l’Irlande ; choix 3 pour contester ou poser une question sur des frais de douane, avec le numéro de suivi et la référence douanière).
+- **Téléphone :** +353 1 705 7600, du lundi au vendredi de 9 h à 17 h 30 et le samedi de 9 h à 14 h (01 705 7600 depuis l’Irlande ; choix 3 pour contester ou poser une question sur des frais de douane, avec le numéro de suivi et la référence douanière).
 - **Chat en ligne (Webchat) :** du lundi au vendredi de 9 h à 17 h et le samedi de 9 h à 14 h (heure d’Irlande), en complément du chatbot OscarBot accessible 24 h/24.
 - **WhatsApp :** du lundi au vendredi de 9 h à 17 h (heure d’Irlande) pour les questions courrier et colis, via la page de contact.
 - **Réseaux sociaux :** messagerie Facebook ou message privé sur X (`@postvox`).

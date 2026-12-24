@@ -3,7 +3,7 @@ title: SunYou tracking: numer SY, statusy i kontakt
 description: Paczka SunYou (SYPost) z Chin: jak wygląda numer SY, co znaczą angielskie statusy, kto doręcza ostatni odcinek i do kogo pisać, gdy paczka stoi.
 slug: sunyou-sledzenie
 published: 2026-10-12
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 SunYou, pisane też SYPost, to firma logistyczna z Shenzhen, która wysyła małe paczki za granicę dla sprzedawców internetowych z Chin, a ostatni odcinek oddaje lokalnemu przewoźnikowi w kraju odbiorcy. Jej numery zaczynają się od SY: wpisz swój na stronie śledzenia SunYou, [sypost.net](https://www.sypost.net), albo wklej go w pole powyżej. Numer dostajesz od sklepu, razem z danymi wysyłki zamówienia.
@@ -76,7 +76,7 @@ Część paczek SunYou jedzie jako zwykła przesyłka pocztowa. Według SunYou d
 
 SunYou podaje te same kanały dla wszystkich krajów, bez biura ani numeru dla Polski:
 
-- **Infolinia:** +86 4006075388, chiński numer. SunYou nie podaje godzin ani kosztu połączenia.
+- **Infolinia:** +86 4006075388 albo telefon stacjonarny w Shenzhen +86 755 8656 5656, oba to numery chińskie. SunYou nie podaje godzin ani kosztu połączenia.
 - **E-mail:** mto@sypost.com, skrzynka do spraw śledzenia.
 - **Skargi:** tousu@sypost.com, na stronie kontaktowej po chińsku.
 
@@ -108,7 +108,7 @@ SunYou tego nie wyjaśnia. Numer `SYRM` to zwykły kształt SunYou, a litery nie
 
 ### Czy SunYou ma polski numer telefonu?
 
-Nie, SunYou podaje tylko chińską infolinię +86 4006075388 i e-mail mto@sypost.com. W sprawie zamówienia szybciej pomoże sklep.
+Nie, SunYou podaje tylko chińskie numery +86 4006075388 i +86 755 8656 5656 oraz e-mail mto@sypost.com. W sprawie zamówienia szybciej pomoże sklep.
 
 :::sources
 - [SunYou: Sunyou Package Tracking](https://www.sypost.net/) – strona śledzenia, języki, przyjmowane numery, infolinia, e-mail, etykiety statusów, numer przewoźnika, linie skanów i lokalni przewoźnicy

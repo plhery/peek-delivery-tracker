@@ -3,7 +3,7 @@ title: Australia Post sledenje: številke, statusi in paketomati
 description: Sledite paketu Australia Post: kje najdete številko, kaj pomeni vsak status, prevzem na pošti in v Parcel Lockerju, zamude in stiki.
 slug: australia-post-sledenje-posiljki
 published: 2026-12-04
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Australia Post je avstralska nacionalna poštna služba. Paketu sledite na [auspost.com.au/mypost/track](https://auspost.com.au/mypost/track), v aplikaciji AusPost ali tako, da številko prilepite v zgornje polje, brez računa. Številka prihaja od pošiljatelja: iz potrditve naročila trgovine, e-pošte Australia Post ali potrdila s pošte.
@@ -87,7 +87,7 @@ Kot je navedeno na auspost.com.au:
 
 StarTrack, kurirska in tovorna enota Australia Post, ima lastno telefonsko linijo (13 23 45) in obrazce za poizvedbe; njegovi paketi se sledijo prek istega omrežja in se prikažejo tudi v aplikaciji AusPost.
 
-> Australia Post nikoli ne kliče, ne pošilja SMS-ov ali e-pošte z zahtevo po nepooblaščenih osebnih ali finančnih podatkih niti po plačilu, ki ga ne pričakujete. Lažni SMS-i omenjajo »redelivery fee«, potrjevanje poštne številke ali voznika, ki ni našel varnega mesta, nekateri pa pridejo pod imenom pošiljatelja »AusPost«. Posredujte jih na scams@auspost.com.au.
+> Australia Post nikoli ne kliče, ne pošilja SMS-ov ali e-pošte z zahtevo po nepooblaščenih osebnih ali finančnih podatkih niti po plačilu, ki ga ne pričakujete. Lažni SMS-i omenjajo »redelivery fee«, potrjevanje poštne številke ali voznika, ki ni našel varnega mesta, nekateri pa pridejo pod imenom pošiljatelja »AusPost«. Posredujte jih na scams@auspost.com.au. Australia Post je 4. decembra 2026 odkrila nepooblaščen dostop do imen, naslovov in e-poštnih naslovov dela strank; bančnih podatkov in podatkov o karticah to ne zadeva ([obvestilo, v angleščini](https://auspost.com.au/disruptions-and-updates/domestic-service-updates/cyber-security-incident)). Lažno sporočilo, ki zahteva denar ali podatke, je zato lahko videti prepričljivejše kot običajno.
 
 ## Sledenje paketom Australia Post s Peekom
 

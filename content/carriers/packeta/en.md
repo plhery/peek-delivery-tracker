@@ -3,7 +3,7 @@ title: Packeta tracking: Z numbers, statuses and pickup points
 description: Track a Packeta (Zásilkovna) parcel: what the Z number looks like, what each status means, how long pickup points keep parcels and how to reach Packeta.
 slug: packeta-tracking
 published: 2026-10-11
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Packeta is the group brand behind Zásilkovna, its Czech name, and ships to 33 countries. Track a parcel on [Packeta's tracking page](https://tracking.packeta.com/en/), in the Packeta app or in the box above. The number is a `Z` and ten digits, found in Packeta's email, its SMS or the app.
@@ -48,7 +48,7 @@ Packeta also gives an overall status: `The package has been delivered` (picked u
 
 Packeta says you have 7 days to pick a parcel up, with the code from the SMS or email, and can extend storage twice for free. In Czechia that makes 7 + 7 + 7, so 21 days at most, and an ID with your name works instead of the code. In Poland, an SMS to Packeta extends it to 21 days for free. Extend on the tracking page or in the app; storage may be shorter at Christmas. In Hungary, Packeta's terms give 5 days, at most 7, from 1 October to 20 January, and 7, at most 21, the rest of the year. Romania's terms give 7 days, but 4 plus 1 on request from 1 October to 20 January, while packeta.ro says an SMS reply extends storage free up to 21 days. Someone else can pick it up with your code.
 
-**Z-BOX lockers** (Czechia, Slovakia, Romania) open 24/7 with the app over Bluetooth; Hungary's became FOXPOST Z-BOXes in 2026, and the FOXPOST app has replaced Packeta's there; in Czechia a six-digit code typed on the keypad opens them too. In Czechia a parcel waits 2 calendar days, plus 1 if extended; in Romania the terms say 48 hours, the FAQ 2 days plus 1.
+**Z-BOX lockers** (Czechia, Slovakia, Romania) open 24/7 with the app over Bluetooth; in Czechia a six-digit code typed on the keypad opens them too. Hungary's became [FOXPOST Z-BOXes](https://foxpost.hu/a-box-es-z-box-utmutato) in 2026: they open with the six-digit code from your notice or with the FOXPOST app, which has replaced Packeta's there, and keep a parcel 5 days. In Czechia a parcel waits 2 calendar days, plus 1 if extended; in Romania the terms say 48 hours, the FAQ 2 days plus 1.
 
 **Home delivery.** Packeta's own drivers deliver in Czechia and Slovakia, says packeta.com, though packeta.de's FAQ names own drivers in Czechia only and partners elsewhere. They send a delivery window (Slovakia's site gives an estimated time to the minute and live tracking for the last hour); if they miss you, the parcel can go to the nearest pickup point. In Czechia the driver calls you twice on arrival and tries the address once: a missed parcel goes to the nearest pickup point with room, where you can collect it the same day. In Romania packeta.ro says "our courier" contacts you beforehand; elsewhere a partner carrier may deliver.
 

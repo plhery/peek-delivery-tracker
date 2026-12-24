@@ -3,7 +3,7 @@ title: Bring（Posten）物流查询：单号、状态与取件期限
 description: 查询挪威、瑞典和丹麦的 Bring 与 Posten 包裹：各类单号格式、英文状态含义、快递柜与自提网点保管期限、挪威清关、理赔与电话。
 slug: bring-wuliu-chaxun
 published: 2026-11-26
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Bring 是挪威国有邮政集团 Posten Bring 旗下的包裹品牌；Posten 则是其在挪威面向个人用户的品牌。两者共用同一套查询系统：可在 sporing.bring.no、sporing.posten.no、Posten 应用或上方输入框查件。单号由商家提供，或通过 Bring/Posten 的短信和邮件发送。
@@ -84,7 +84,7 @@ Bring 与 Posten 网站公布的信息（均为挪威、瑞典、丹麦当地时
 - **挪威 Posten：** 22 03 00 00，工作日 08:00–17:00；全天候在线聊天。
 - **挪威 Bring：** 04045（海外拨打 +47 22030045），工作日 08:00–17:00；全天候在线聊天。
 - **书面投诉：** Posten and Bring customer service, Kjøita 19, 4630 Kristiansand。
-- **瑞典：** 0770-11 33 00，工作日 08:00–17:00；全天候在线聊天。
+- **瑞典：** 0770-11 33 00，工作日 08:00–18:00；全天候在线聊天。
 - **丹麦：** 70 28 60 70（+45 70 28 60 70），工作日 08:00–17:00；全天候在线聊天。
 
 > Posten 绝不会通过短信或邮件要求你为包裹付款：缴费只走 Posten 应用、Digipost 和纸质信件。收到此类链接请直接删除。

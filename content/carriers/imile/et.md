@@ -3,7 +3,7 @@ title: iMile paki jälgimine: numbrid, staatused ja kohaletoimetaja
 description: Jälgi iMile pakki: millised on iMile numbrid, mida tähendavad ingliskeelsed skannid, kes toimetab kohale sinu riigis ja kuidas iMile'iga ühendust võtta.
 slug: imile-paki-jalgimine
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 iMile on 2017. aastal Dubais asutatud e-kaubanduse tarneettevõte. See veab pakke üle piiride, sealhulgas Hiinast, korraldab tollivormistuse ning toimetab mõnes riigis viimase miili kohale oma kulleritega. Jälgi numbrit iMile'i enda lehel, [imile.com/track](https://www.imile.com/en/track), või ülalolevas kastis. Numbri annab pood sinu tellimuse tarneandmetes.
@@ -56,7 +56,7 @@ Juhi põhjused ebaõnnestunud katseks lisaks reale `User not at home`: `wrong ad
 
 iMile'i teenus International Dropship Delivery loetleb „Self-owned last-mile delivery team“. Selle marsruudid Hiinast lähevad Araabia Ühendemiraatidesse, Saudi Araabiasse, Mehhikosse, Omaani, Kuveiti, Katari, Bahreini, Liibanoni, Austraaliasse, Jordaaniasse, Lõuna-Aafrikasse ja Malaisiasse. Sellel lehel käsitletavatest riikidest on selles nimekirjas ainult Austraalia.
 
-**Austraalia.** iMile'il on Austraalia veebisait ja ettevõte iMile Delivery & Logistic Pty Ltd asukohaga South Granville, Uus-Lõuna-Wales. Ettevõte ütleb, et toimetab Austraalia veebipoe The Nile tellimusi kohale suuremates Austraalia linnades. Kontaktid on allpool.
+**Austraalia.** iMile'il on Austraalia veebisait ja ettevõte iMile Delivery & Logistic Pty Ltd asukohaga South Granville, Uus-Lõuna-Wales. Kontaktid on allpool.
 
 **Ühendkuningriik.** iMile'il on Ühendkuningriigi veebisait ja Londonis registreeritud aadressiga ettevõte iMile Logistics Co., Ltd. See ei avalda Ühendkuningriigi telefoninumbrit, e-posti, tarnereegleid ega partnervedajat.
 
@@ -120,10 +120,10 @@ Müüja on tarnetellimuse loonud, aga pakk ei ole veel iMile'i käes. Kirjaviga 
 
 ### Kas iMile on usaldusväärne?
 
-Jah. iMile on 2017. aastal Dubais asutatud tarneettevõte, millel on oma jälgimisleht ning ettevõtted muu hulgas Austraalias, Ühendkuningriigis, Saksamaal ja Itaalias. Austraalias ütleb see, et toimetab kohale veebipoe The Nile tellimusi.
+Jah. iMile on 2017. aastal Dubais asutatud tarneettevõte, millel on oma jälgimisleht ning ettevõtted muu hulgas Austraalias, Ühendkuningriigis, Saksamaal ja Itaalias.
 
 :::sources
-- [iMile: Avaleht](https://www.imile.com/en) – asutatud Dubais 2017. aastal, piiriülene tarne ja toll, PUDO-d, The Nile Austraalias
+- [iMile: Avaleht](https://www.imile.com/en) – asutatud Dubais 2017. aastal, piiriülene tarne ja toll, PUDO-d
 - [iMile: Jälgi saadetist](https://www.imile.com/en/track) – jälgimisleht, „ORDER STATUS“, tühi tulemus, tarnetõendi vaade
 - [iMile: KKK](https://www.imile.com/en/CustomerService/FAQ) – jälgimine, infoliin aja muutmiseks, aadressi muutmine, Online Bot, tarnetõend, mittetöötav link
 - [iMile: International Dropshipping](https://www.imile.com/en/logistics-solutions/international-dropship-delivery) – oma viimase miili meeskond, marsruudid Hiinast

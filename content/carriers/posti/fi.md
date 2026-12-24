@@ -3,7 +3,7 @@ title: Postin seuranta: lähetystunnus, tilat ja pakettiautomaatit
 description: Seuraa Postin pakettia: miltä JJFI-alkuinen lähetystunnus näyttää, mitä seurannan tilat tarkoittavat, kauanko paketti odottaa automaatissa ja miten tavoitat Postin.
 slug: posti-seuranta
 published: 2026-10-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Posti on Suomen posti- ja pakettiyhtiö. Pakettia seuraat [Postin seurannassa](https://www.posti.fi/seuranta) tai OmaPosti-sovelluksessa lähetystunnuksella, tai voit liittää tunnuksen yllä olevaan kenttään. Tunnuksen saat lähettäjältä. Jos lähettäjä on merkinnyt lähetyksen tietoihin puhelinnumerosi, paketti näkyy OmaPostissa automaattisesti.
@@ -76,7 +76,7 @@ Tarkka viimeinen noutopäivä on saapumisilmoituksessa.
 
 **Rikki.** Ilmoita vauriosta heti paketin luovuttaneelle Postin työntekijälle. Kotiinkuljetuksessa tee vahingosta merkintä lähetysasiakirjoihin yhdessä kuljettajan kanssa. Ota kuvat pakkauksesta, tuotteen suojauksesta ja tuotteesta, tee vahinkoilmoitus Postin lomakkeella ja kerro lähettäjälle.
 
-**Tulli.** EU:n ulkopuolelta tuleva tavara pitää tullata, ja tullauksen teet tulli.fi-palvelussa. Paketti odottaa Postin väliaikaisessa varastossa 20 vuorokautta Suomeen saapumisesta. Jos maksoit tullauksessa veroja, maksa vielä Postin käsittelymaksu 3,10 € Postin verkkosivuilla (paikan päällä Postissa 3,30 €). Alle 150 euron IOSS-ostokset Posti tullaa puolestasi. Tullimaksu koskee 1.7.2026 alkaen kaikkia EU:n ulkopuolisia ostoksia, ja enintään 150 euron ostoksessa se on 3 euroa lähetyksen jokaisesta tavaraerästä. 1.11.2026 alkaen verkko-ostoksista maksetaan lisäksi Tullin käsittelymaksu, 2 euroa tavaraerältä.
+**Tulli.** EU:n ulkopuolelta tuleva tavara pitää tullata, ja tullauksen teet tulli.fi-palvelussa. Paketti odottaa Postin väliaikaisessa varastossa 20 vuorokautta Suomeen saapumisesta, ja sen jälkeen se palautetaan lähettäjälle. Jos maksoit tullauksessa veroja, maksa vielä Postin käsittelymaksu 3,10 € Postin verkkosivuilla (paikan päällä Postissa 3,30 €). Alle 150 euron IOSS-ostokset Posti tullaa puolestasi. Jos verkkokauppa ei ole toimittanut kaikkia tullaustietoja, tullaat paketin itse ja maksat arvonlisäveron uudelleen. Jos taas tullimaksun ja Tullin käsittelymaksun maksutiedot puuttuvat, Posti palauttaa paketin lähettäjälle. Tullimaksu koskee 1.7.2026 alkaen kaikkia EU:n ulkopuolisia ostoksia, ja enintään 150 euron ostoksessa se on 3 euroa lähetyksen jokaisesta tavaraerästä. 1.11.2026 alkaen verkko-ostoksista maksetaan lisäksi Tullin käsittelymaksu, 2 euroa tavaraerältä.
 
 > Posti ei lähetä linkkiä tullauksen tai käsittelymaksun maksamista varten. Huijausviestissä voi olla aito Postin seurantatunnus: poista viesti avaamatta linkkiä.
 

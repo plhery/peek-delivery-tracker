@@ -3,7 +3,7 @@ title: Rastreamento Bring: códigos, status e prazos de retirada
 description: Rastreie uma encomenda Bring ou Posten na Noruega, Suécia ou Dinamarca: formatos de código, status, prazos em pontos e armários, indenizações e contatos.
 slug: rastreamento-bring
 published: 2026-11-26
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A Bring é a marca de encomendas da Posten Bring, o grupo postal estatal da Noruega; a Posten é a marca voltada a pessoas físicas na Noruega. Ambas compartilham o mesmo rastreamento: use sporing.bring.no, sporing.posten.no, o aplicativo Posten ou cole o código no campo acima. O número vem da loja ou por SMS e e-mail da Bring ou da Posten.
@@ -84,7 +84,7 @@ Conforme listado nas páginas da Bring e da Posten (horário local na Noruega, S
 - **Posten, Noruega:** 22 03 00 00, dias úteis das 8h às 17h; chat 24 horas.
 - **Bring, Noruega:** 04045, ou +47 22030045 do exterior, dias úteis das 8h às 17h; chat 24 horas.
 - **Reclamações por escrito:** Posten and Bring customer service, Kjøita 19, 4630 Kristiansand.
-- **Suécia:** 0770-11 33 00, dias úteis das 8h às 17h; chat 24 horas.
+- **Suécia:** 0770-11 33 00, dias úteis das 8h às 18h; chat 24 horas.
 - **Dinamarca:** 70 28 60 70 (+45 70 28 60 70), dias úteis das 8h às 17h; chat 24 horas.
 
 > A Posten nunca envia SMS nem e-mail pedindo pagamento por uma encomenda: ela usa somente o app da Posten, o Digipost e cartas. Apague mensagens desse tipo.

@@ -3,7 +3,7 @@ title: Australia Post praćenje: brojevi, statusi i paketomati
 description: Pratite paket Australia Posta: gde je broj, šta znači svaki status, preuzimanje u pošti i Parcel Lockeru, kašnjenja i kontakti.
 slug: australia-post-pracenje-posiljke
 published: 2026-12-04
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Australia Post je nacionalna poštanska služba Australije. Pratite paket na [auspost.com.au/mypost/track](https://auspost.com.au/mypost/track), u aplikaciji AusPost ili lepljenjem broja u polje iznad, bez naloga. Broj dolazi od pošiljaoca: iz potvrde porudžbine prodavnice, imejla od Australia Posta ili potvrde iz pošte.
@@ -87,7 +87,7 @@ Kako je navedeno na auspost.com.au:
 
 StarTrack, kurirski i teretni ogranak Australia Posta, ima sopstvenu telefonsku liniju (13 23 45) i obrasce za upite; njegovi paketi se prate kroz istu mrežu i prikazuju se i u aplikaciji AusPost.
 
-> Australia Post nikada ne zove, ne šalje SMS poruke niti imejlove tražeći neovlašćene lične ili finansijske podatke niti uplatu koju ne očekujete. Lažne SMS poruke pominju „redelivery fee”, proveru vašeg poštanskog broja ili vozača koji nije našao bezbedno mesto, a neke dolaze pod imenom pošiljaoca „AusPost”. Prosledite ih na scams@auspost.com.au.
+> Australia Post nikada ne zove, ne šalje SMS poruke niti imejlove tražeći neovlašćene lične ili finansijske podatke niti uplatu koju ne očekujete. Lažne SMS poruke pominju „redelivery fee”, proveru vašeg poštanskog broja ili vozača koji nije našao bezbedno mesto, a neke dolaze pod imenom pošiljaoca „AusPost”. Prosledite ih na scams@auspost.com.au. Australia Post je 4. decembra 2026. otkrila neovlašćen pristup imenima, adresama i imejl adresama dela klijenata; bankovni podaci i podaci o karticama nisu obuhvaćeni ([obaveštenje, na engleskom](https://auspost.com.au/disruptions-and-updates/domestic-service-updates/cyber-security-incident)). Lažna poruka koja traži novac ili podatke zato može da izgleda uverljivije nego inače.
 
 ## Praćenje paketa Australia Posta pomoću Peeka
 

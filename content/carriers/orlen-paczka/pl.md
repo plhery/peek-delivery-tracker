@@ -3,10 +3,10 @@ title: ORLEN Paczka śledzenie: numer, statusy i odbiór paczki
 description: Śledzenie ORLEN Paczka: 13-cyfrowy numer od 210, statusy, 3 dni robocze na odbiór z automatu lub punktu, Allegro Delivery, infolinia 22 33 33 999 i reklamacja.
 slug: orlen-paczka-sledzenie
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-24
 ---
 
-Aby sprawdzić, gdzie jest przesyłka ORLEN Paczka (dawniej Paczka w RUCHu; według ORLEN-u 5000 automatów paczkowych i 11 000 punktów odbioru w Polsce), wklej 13-cyfrowy numer paczki zaczynający się od `210` w pole powyżej albo na orlenpaczka.pl. Według ORLEN Paczki przesyłki ze sklepów docierają do punktu zwykle w 1 dzień roboczy, a na odbiór masz 3 dni robocze od pierwszego SMS-a lub e-maila z kodem odbioru (przesyłki Allegro Delivery z numerem `AD` śledzisz w aplikacji Allegro). Infolinia ORLEN Paczki działa pod numerem `22 33 33 999`.
+Aby sprawdzić, gdzie jest przesyłka ORLEN Paczka (dawniej Paczka w RUCHu; według ORLEN-u 5000 automatów paczkowych i 11 000 punktów odbioru w Polsce), wklej 13-cyfrowy numer paczki zaczynający się od `210` w pole powyżej albo na orlenpaczka.pl. Według ORLEN Paczki przesyłki ze sklepów docierają do punktu w 1–3 dni robocze, a na odbiór masz 3 dni robocze od pierwszego SMS-a lub e-maila z kodem odbioru (przesyłki Allegro Delivery z numerem `AD` śledzisz w aplikacji Allegro). Infolinia ORLEN Paczki działa pod numerem `22 33 33 999`.
 
 ## Gdzie jest numer paczki ORLEN Paczka
 

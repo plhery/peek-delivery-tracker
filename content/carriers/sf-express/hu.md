@@ -3,7 +3,7 @@ title: SF Express csomagkövetés: fuvarlevélszámok és állapotok
 description: Kövesse SF Express (顺丰) vagy SF International csomagját: 12 jegyű vagy SF + 13 jegyű számok, az „Accepted” jelentése, szállítási idők és 95338.
 slug: sf-express-csomagkovetes
 published: 2026-12-02
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Az SF Express (顺丰, 1993-ban Sencsenben alapították) és az SF International Kína szárazföldi részén, Hongkongban, Tajvanon és világszerte szállít csomagokat. Kövesse 12 jegyű vagy `SF` + 13 számjegyű fuvarlevelét az [sf-express.com](https://www.sf-express.com/chn/en), a [hk.sf-express.com](https://hk.sf-express.com/hk/en/waybill/list), a [htm.sf-express.com](https://htm.sf-express.com/tw/en/dynamic_function/waybill/) oldalon vagy a fenti mezőben; alább megtalálja az állapotok jelentését (köztük miért jelent kézbesítést az `Accepted`), az irányadó szállítási időket és a regionális ügyfélszolgálati számokat.
@@ -87,7 +87,7 @@ A 2026. november 10-i állapot szerint az SF International az alábbi vonalakat 
 - **Ausztrália**: 1300 148 168, hétfőtől péntekig 09:00–17:00.
 - **Egyesült Királyság**: az SF nem ad meg telefonszámot; a brit oldalon az uk_csd@sf-express.com e-mail-cím szerepel. Ír telefonszám sincs.
 - **Európa**: az SF International európai oldala a 2026. november 10-i állapot szerint WhatsApp-vonalat ad meg, +31 6 43249528, hétfőtől péntekig 9:00–17:00 (időzónát nem említ), hétvégén és ünnepnapokon zárva.
-- **Kína szárazföldi része**: 95338, külföldről +86 755 95338, mindennap 08:00–21:00.
+- **Kína szárazföldi része**: 95338, külföldről +86 755 95338, mindennap 08:00–21:00 (E-Parcel és E-Commerce Express esetén 09:00–20:00).
 - **Hongkong**: 273 00 273, vagy +852 2730 0273, hétfőtől péntekig 08:00–20:30, hétvégén és ünnepnapokon 08:00–20:00.
 - **Tajvan**: 412 8830 (mobilról tárcsázza elé a 02-t), hétfőtől péntekig 08:00–20:00, szombaton 08:00–17:30.
 

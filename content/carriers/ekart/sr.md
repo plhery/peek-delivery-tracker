@@ -3,7 +3,7 @@ title: Ekart praćenje pošiljke: ID brojevi, statusi i RTO
 description: Pratite Ekart Logistics paket u Indiji: format 14-karakternog ID-a, šta znače InscannedAtDH, undelivered_attempted i RTO, i kome se obratiti.
 slug: ekart-pracenje-posiljke
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-24
 ---
 
 Pratite Ekart (eKart Logistics) paket u Indiji tako što ćete nalepiti njegov 14-karakterni ID za praćenje (tri slova, `C`, `P` ili `R` i deset cifara — poput `FMPP…`) u polje iznad ili na ekartlogistics.in. Uzmite ID za praćenje (ne broj porudžbine prodavnice) iz poruke prodavca o slanju. Ako praćenje pokazuje `InscannedAtDH`, vaš paket je u dostavnom centru pre izlaska na dostavu; `ShipmentRtoConfirmed` ili `Marked RTO` znači povraćaj prodavcu — najpre kontaktirajte prodavnicu ili platformu, jer Ekart ne navodi broj telefona za primaoce.
@@ -52,7 +52,7 @@ Ekart-ovo praćenje navodi svako skeniranje sa datumom, vremenom i gradom. Neki 
 
 Kod Peek-a poznaje Ekart samo u Indiji. Redovi iznad prate rutu: preuzimanje od prodavca, Ekart-ova čvorišta, dostavni centar u vašoj blizini i zatim rutu dostave. Peek ne predaje Ekart-ove pakete nijednom drugom prevozniku.
 
-Ova stranica ne daje rokove isporuke, pravila pokušaja ni načine zakazivanja novog termina, a kod Peek-a ne govori koliko još pokušaja Ekart pravi posle `undelivered_attempted` niti kada se paket vraća prodavcu: pitajte prodavnicu koja je angažovala Ekart. Pogledajte [propuštena dostava](guide:missed-delivery).
+Prema čestim pitanjima za prodavce na sajtu Ekart-a, rok isporuke zavisi od poštanskog broja (pincode) na kom se paket preuzima od prodavca, a posle neuspele isporuke Ekart pokušava još tri puta. Prodavac može na zahtev kupca da zakaže nov termin, sve dok paket nije označen kao RTO. Ako želite drugi dan, pitajte prodavnicu koja je angažovala Ekart. Pogledajte [propuštena dostava](guide:missed-delivery).
 
 ## Ekart praćenje se ne ažurira, RTO ili nije isporučeno
 
@@ -109,7 +109,7 @@ Ekart ID za praćenje ima 14 karaktera: tri slova, zatim `C`, `P` ili `R`, zatim
 Sajt Ekart-a ne objavljuje broj telefona ni imejl korisničke podrške za primaoce (njegova česta pitanja pokrivaju tikete na portalu za prodavce sa odgovorom u roku od 24 sata). Kontaktirajte prodavnicu ili platformu na kojoj ste naručili zbog kašnjenja, povraćaja novca kod RTO-a ili zamene.
 
 :::sources
-- [Ekart Logistics: FAQ](https://www.ekartlogistics.in/faq) – podrška za prodavce putem tiketa na portalu, odgovor u roku od 24 sata
+- [Ekart Logistics: FAQ](https://www.ekartlogistics.in/faq) – tri ponovna pokušaja isporuke, nov termin pre RTO, podrška za prodavce putem tiketa na portalu, odgovor u roku od 24 sata
 - [Universal Parcel Scraper: Ekart](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/ekart) – nazivi, oblici ID-ova za praćenje i kako ih Peek prepoznaje, linkovi za praćenje, Ekart-ovo praćenje, formulacije i kodovi skeniranja sa fazama, RTO, očekivani datum isporuke
 - [Universal Parcel Scraper: Shiprocket](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/shiprocket) – Shiprocket-ovi linkovi za praćenje
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – oblici PB za Parcelforce i HRBC za AliExpress, prevoznici koje prepoznavanje pita, predaje

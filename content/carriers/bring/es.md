@@ -3,7 +3,7 @@ title: Seguimiento Bring (Posten): números, estados y plazos
 description: Sigue un paquete de Bring o Posten en Noruega, Suecia o Dinamarca: formato del número, significado de estados, plazos de recogida y contacto.
 slug: seguimiento-bring
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Bring es la marca de paquetería de Posten Bring, el grupo postal público de Noruega; Posten es su marca para particulares en Noruega. Ambas comparten el mismo seguimiento: usa `sporing.bring.no`, `sporing.posten.no` o la app de Posten, o pega el número en el cuadro de arriba. El número llega de la tienda o por SMS o correo de Bring o Posten.
@@ -84,7 +84,7 @@ Datos publicados en las páginas de Bring y Posten (horarios en hora local de No
 - **Posten, Noruega:** `22 03 00 00`, de lunes a viernes de 08:00 a 17:00; chat las 24 horas.
 - **Bring, Noruega:** `04045`, o `+47 22030045` desde el extranjero, de lunes a viernes de 08:00 a 17:00; chat las 24 horas.
 - **Reclamaciones por escrito:** Posten and Bring customer service, Kjøita 19, 4630 Kristiansand.
-- **Suecia:** `0770-11 33 00`, de lunes a viernes de 08:00 a 17:00; chat las 24 horas.
+- **Suecia:** `0770-11 33 00`, de lunes a viernes de 08:00 a 18:00; chat las 24 horas.
 - **Dinamarca:** `70 28 60 70` (`+45 70 28 60 70`), de lunes a viernes de 08:00 a 17:00; chat las 24 horas.
 
 > Posten nunca envía un SMS ni un correo pidiéndote pagar por un paquete: usa únicamente la app de Posten, Digipost y cartas. Borra esos mensajes.

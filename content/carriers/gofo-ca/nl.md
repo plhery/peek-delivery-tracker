@@ -3,7 +3,7 @@ title: GOFO Canada volgen: GFCA-nummers, statussen en vertragingen
 description: Volg een GOFO-pakket in Canada: hoe een GFCA-nummer eruitziet, wat de scans van GOFO in Peek betekenen en wat je doet bij vertraging, gemiste bezorging of verlies.
 slug: gofo-canada-pakket-volgen
 published: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-24
 ---
 
 GOFO Canada is het Canadese netwerk van GOFO, een pakketvervoerder met netwerken in meerdere landen, en draait op hetzelfde volgsysteem als GOFO in de Verenigde Staten. GOFO zegt dat zijn Canadese netwerk live is in Toronto en Vancouver, met meer dekking onderweg. De nummers beginnen met `GFCA`: volg er een op de Canadese trackingpagina van GOFO, op gofo.com, of plak het in het vak hierboven. Nog geen nummer? Zie [hoe je een trackingnummer vindt](guide:find-tracking-number).
@@ -55,8 +55,8 @@ Begin bij een te late, vermiste of beschadigde bestelling bij de winkel die deze
 
 Voor een bezorgprobleem of een trackingvraag vermeldt GOFO deze kanalen op zijn [Canadese klantenservicepagina](https://www.gofo.com/ca/customer-service):
 
-- **E-mail:** cs@mail.gofo.com
-- **Telefoon (hotline voor ontvangers):** +1 (949) 688-6032, maandag tot en met vrijdag 9.00 tot 21.00 uur, zaterdag en zondag 11.00 tot 19.00 uur, Eastern Time.
+- **E-mail:** tracking@mail.gofo.com voor tracking en complaints@mail.gofo.com voor klachten; in de FAQ noemt GOFO ook cs@mail.gofo.com
+- **Telefoon (hotline voor ontvangers):** +1 (949) 688-6032, maandag tot en met vrijdag 9.00 tot 21.00 uur, zaterdag en zondag 11.00 tot 19.00 uur (GOFO vermeldt geen tijdzone).
 - **WhatsApp:** +1 (787) 469-5811, maandag tot en met vrijdag 9.00 tot 21.00 uur, zaterdag en zondag 11.00 tot 20.00 uur, Eastern Time.
 - **Online:** een aanvraagformulier, dat om het vrachtbriefnummer vraagt, en een chat, beide op dezelfde pagina.
 

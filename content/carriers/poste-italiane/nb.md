@@ -3,7 +3,7 @@ title: Poste Italiane sporing: numre, statuser og henting
 description: Spor en pakke med Poste Italiane: sporingskoder, italienske statuser, mislykket levering og Punto Poste-henting, tollgebyrer og telefon.
 slug: poste-italiane-sporing
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Poste Italiane er Italias nasjonale postvesen med hovedkontor i Roma, og leverer både innenrikspakker fra italienske butikker og internasjonale sendinger som ankommer Italia. Lim inn sporingskoden («codice spedizione») i feltet ovenfor, skriv den inn i «Cerca Spedizioni» på poste.it eller sjekk den i Poste Italiane-appen — koden står på avsenderens kvittering eller i butikkens forsendelses-e-post.
@@ -67,7 +67,7 @@ Postes sider sier ingenting om sporing som stopper opp. Begynn hos butikken som 
 
 Både avsender og mottaker kan klage, men erstatningen går til avsenderen med mindre vedkommende formelt overfører kravet til deg, så for en nettbestilling er butikken den raskeste veien. For en pakke fra utlandet råder Poste avsenderen til å kontakte postvesenet i landet den ble sendt fra. Påpek skade ved levering: ta imot pakken med skjemaet «consegna cautelare», eller avvis den.
 
-Frister avhenger av avsenderens tjeneste: for Crono og Poste Delivery Business 20 kalenderdager etter at Poste hentet den hos avsenderen; for Poste Delivery Standard fra 6. virkedag etter innlevering, opptil 3 måneder. Send klagen på nett med pakkeklageskjemaet, via sertifisert e-post (PEC) med Postes klagebrev, som rekommandert brev til Casella Postale 160, 00144 Roma, eller på et postkontor. Postes serviceerklæring lover svar innen 45 dager, deretter mekling og deretter tilsynsmyndigheten AGCOM. En pakke som er [merket levert, men ikke mottatt](guide:delivered-not-received) går samme vei: Poste oppgir ingen annen prosedyre.
+Frister avhenger av avsenderens tjeneste: for Crono og Poste Delivery Business 20 kalenderdager etter at Poste hentet den hos avsenderen; for Poste Delivery Standard fra 6. virkedag etter innlevering, opptil 3 måneder. Send klagen på nett med pakkeklageskjemaet, via sertifisert e-post (PEC, reclamiretail@postecert.it) med Postes klagebrev, som rekommandert brev til Casella Postale 160, 00144 Roma, eller på et postkontor. Postes serviceerklæring lover svar innen 45 dager, deretter mekling og deretter tilsynsmyndigheten AGCOM. En pakke som er [merket levert, men ikke mottatt](guide:delivered-not-received) går samme vei: Poste oppgir ingen annen prosedyre.
 
 ## Poste Italiane kontaktnummer og kundeservice på engelsk
 
@@ -78,7 +78,7 @@ Postes kanaler, slik de sto på poste.it 11. oktober 2026:
 - **E-post:** assistenza.spedizioni@posteitaliane.it, eller skjemaet på den engelske siden [Contact us](https://www.poste.it/assistenza/scrivici-en).
 - **Chat:** Postes digitale assistent på poste.it, døgnet rundt.
 
-> Poste advarer om at falske SMS-er kan dukke opp i de ekte meldingstrådene deres. Ikke klikk på lenkene: skriv inn www.poste.it selv. Poste ber aldri om kortdetaljer, koder eller passord.
+> Poste advarer om at falske SMS-er kan dukke opp i de ekte meldingstrådene deres. Ikke klikk på lenkene: skriv inn www.poste.it selv. Poste ber aldri om kortdetaljer, koder eller passord. Meld fra om mistenkelige meldinger til antiphishing@posteitaliane.it.
 
 ## Sporing av Poste Italiane-pakker med Peek
 

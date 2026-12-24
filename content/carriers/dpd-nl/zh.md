@@ -3,7 +3,7 @@ title: DPD 荷兰（DPD Netherlands）物流查询：状态、自提点与客服
 description: 查询荷兰 DPD 包裹：14 位包裹号查找方法、英文物流状态含义、派送时段与改派、Parcel Point 与 5 天快递柜保管及客服电话。
 slug: dpd-netherlands-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-24
 ---
 
 DPD 荷兰（DPD Netherlands，即 DPD (Nederland) B.V.）是 DPD 在荷兰境内负责派送包裹的公司。你可以凭 DPD 邮件中的 14 位包裹号在 dpd.nl 的 Track & Trace 页面、myDPD 应用中查件，或直接将单号粘贴到上方输入框。
@@ -37,7 +37,7 @@ Peek 以英文读取 DPD 的各步骤。以下按包裹通常经过的顺序列�
 | `Return to sender` | 正在退回寄件人。 |
 | `Other tracking update` | 来自 DPD 的其他消息，不对应新阶段，包裹保持原有阶段。 |
 
-DPD 向 Peek 仅提供每个步骤的最新日期（各步仅一条，不带地点），因此步骤之间的细扫描及早期重复轮次不会显示。除非 DPD 另有标注，时间均按荷兰时间解析。
+未填写邮编时，DPD 向 Peek 仅提供每个步骤的最新日期（各步仅一条，不带地点），因此步骤之间的细扫描及早期重复轮次不会显示；填写收件邮编后，DPD 会开放带地点的完整扫描记录。除非 DPD 另有标注，时间均按荷兰时间解析。
 
 ## DPD 荷兰派送：派送日期、时间段与自提点
 
@@ -101,7 +101,7 @@ DPD 未说明客服是否提供英语服务。
 
 请仅粘贴 14 位纯数字：末尾多出一位字符会导致 Peek 跳过 DPD Netherlands。直接粘贴 `www.dpdgroup.com/nl/` 带 `parcelNumber=` 的 myDPD 链接同样可用并会立即归属 DPD Netherlands。
 
-Peek 会展示 DPD 状态、上表对应的各步骤文字、预计送达日与签收时间。因 DPD 需验证邮编才给出更多明细，而 Peek 不向 DPD Netherlands 发送邮编，DPD 仅返回简版概要，因此 Peek 也会同时查询物流查询服务，并在有更完整轨迹时一并展示。
+Peek 会展示 DPD 状态、上表对应的各步骤文字、预计送达日与签收时间。你可以在选填的“收件邮编”栏填写邮编：Peek 随后会显示 DPD 带地点的完整扫描记录，并在 DPD 提供时显示派送时间窗、寄件人、重量和自提点。如果 DPD 不接受该邮编，则只显示概要。未填写邮编时，DPD 仅返回简版概要，因此 Peek 也会同时查询物流查询服务，并在有更完整轨迹时一并展示。
 
 有时 DPD Netherlands 会将包裹转交给其他国家的 DPD 成员：[DPD Germany](carrier:dpd-de)、[DPD France](carrier:dpd-fr)、[DPD UK](carrier:dpd-uk)、[DPD Ireland](carrier:dpd-ie)、[DPD Poland](carrier:dpd-pl)、[DPD Portugal](carrier:dpd-pt)、DPD Austria、[DPD Switzerland](carrier:dpd-ch)、西班牙 [SEUR](carrier:seur) 或意大利 [BRT](carrier:brt)。一旦 DPD 显示包裹进入上述国家的派送站或更靠后节点，Peek 会用同一单号向对方公司查询，并在对方出现不早于 DPD Netherlands 最新扫描的记录后转由对方跟进（此前仍留在 DPD Netherlands，包裹卡片已提前标明末端派送公司）。
 

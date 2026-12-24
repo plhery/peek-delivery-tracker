@@ -3,7 +3,7 @@ title: Śledzenie Planzer: znaczenie statusów i kontakt
 description: Śledź paczkę Planzer w Szwajcarii i Liechtensteinie: gdzie znaleźć numer, dlaczego Shipped oznacza doręczoną paczkę, punkty Parcel shop i kontakt.
 slug: sledzenie-planzer
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Planzer Paket (na angielskich stronach Planzer Parcel) to usługa paczkowa szwajcarskiej grupy Planzer, doręczająca przesyłki do 30 kg w Szwajcarii i Liechtensteinie. Numer śledzenia znajdziesz w e-mailu lub SMS-ie zatytułowanym „A delivery is on its way to you” od sklepu albo Planzer. Zawarty w nim link otwiera portal odbiorcy Planzer; możesz też wkleić numer w pole powyżej.
@@ -73,7 +73,7 @@ Kanały publikowane na stronach Planzer Paket i Quickpac:
 
 - **Centrum Obsługi Klienta:** 0848 00 19 36, poniedziałek–piątek 8:00–18:00 (czas szwajcarski), 0,08 CHF za minutę ze szwajcarskich telefonów stacjonarnych. Przygotuj numer śledzenia.
 - **Formularz kontaktowy:** na [stronie kontaktowej Planzer Paket](https://www.planzer-paket.ch/en/contact/) w sprawach zaginięcia, ponownego doręczenia, zmiany terminu, adresu, szkód lub skarg, z opcją oddzwonienia.
-- **Inne linie:** strona główna Quickpac podaje numery 044 438 50 40, 021 821 02 02 i 091 611 54 84 (po jednym na język) dla Planzer Paket, a okno śledzenia na planzer-paket.ch podaje +41 44 438 50 40 w komunikacie błędu. Żadna strona nie wyjaśnia ich relacji z 0848.
+- **Inne linie:** strona główna Quickpac podaje numery 044 438 50 40, 021 821 02 02 i 091 611 54 84 (po jednym na język) dla Planzer Paket, a okno śledzenia na planzer-paket.ch podaje +41 44 438 50 40 w komunikacie błędu. Żadna strona nie wyjaśnia ich relacji z 0848. Jeśli duży towar dostarcza [Planzer Homeservice](https://planzer-homeservice.ch/de/kontakt/), zadzwoń pod +41 44 744 68 56 (po niemiecku i angielsku), poniedziałek–piątek 8:00–17:00 (czas szwajcarski), lub napisz na service@planzer-homeservice.ch.
 - **Z zagranicy:** żadna strona nie potwierdza działania 0848 spoza Szwajcarii ani nie podaje formy z +41, dlatego skorzystaj z formularza.
 - **E-mail:** brak adresu dla odbiorców; nota prawna podaje info@planzer-paket.ch.
 - **Adres:** Planzer Paket, Lerzenstrasse 14, 8953 Dietikon.

@@ -3,7 +3,7 @@ title: Tracciamento CVC (Си Ви Си): seguire un pacco in Bulgaria
 description: Traccia un pacco CVC (Си Ви Си, e-CVC) in Bulgaria con Peek: come aggiungere il numero e scegliere CVC, significato degli stati e cosa fare se si ferma.
 slug: tracciamento-cvc
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-24
 ---
 
 CVC è un corriere in Bulgaria. Il catalogo di Peek lo conosce anche come Си Ви Си, Си Ви Си ЕООД ed e-CVC. Per tracciare un pacco CVC, incolla un link al tracciamento di CVC nella casella qui sopra, oppure incolla il numero e scegli CVC come corriere: Peek non riconosce un numero CVC dalla sola forma. Il numero arriva dal negozio o dalla persona che ha spedito il pacco. Il tracciamento di CVC è su my.e-cvc.bg/track, in bulgaro: chiede il numero di lettera di vettura e ha un unico pulsante, «Провери» (Controlla).
@@ -95,7 +95,7 @@ Sì. Il tracciamento di CVC su my.e-cvc.bg si chiama e-CVC.bg e porta il logo CV
 
 ### Perché il mio pacco CVC mostra «In attesa di CVC»?
 
-Su peektracker.com un pacco registrato con CVC mostra questo stato finché il tracciamento di CVC (o un servizio di tracciamento) non ha ancora righe per il numero, oppure non è raggiungibile: la pagina indica allora «Non è ancora stato possibile raggiungere CVC. Peek continua a provare.» Controlla il numero con il negozio e verificalo con «Apri il sito CVC».
+Su peektracker.com un pacco registrato con CVC mostra questo stato finché il tracciamento di CVC non ha ancora righe per il numero, oppure non è raggiungibile: in quest’ultimo caso la pagina indica «Non è ancora stato possibile raggiungere CVC. Peek continua a provare.» Peek continua a controllare. Controlla il numero con il negozio e verificalo con «Apri il sito CVC».
 
 ### Qual è il numero di telefono di CVC?
 

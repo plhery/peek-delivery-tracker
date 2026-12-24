@@ -3,7 +3,7 @@ title: Quick Fort tracking: QFT numbers, statuses and contact
 description: Track a Quick Fort (速丰捷运) QFT parcel from China: 15-character format, English and French scan wordings, planned-step handling, transit times and contact.
 slug: quick-fort-tracking
 published: 2026-11-28
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Track a Quick Fort (速丰捷运国际物流有限公司, QuickFort) parcel by pasting its 15-character `QFT` tracking number (or a `quick-fort.com` tracking link) in the box above. Quick Fort is a Hong Kong and Mainland China cross-border logistics forwarder handling international express, air and ocean freight, Mainland–Hong Kong lines and e-commerce parcels. You can also check a shipment on [Quick Fort's order tracking page](https://www.quick-fort.com/cms/c/orders); Peek reads that tracker for you in Hong Kong time and keeps the steps Quick Fort writes in advance, `Delivered` included, apart from real scans.
@@ -70,9 +70,9 @@ According to Quick Fort's [home](https://www.quick-fort.com/) and [services](htt
 
 ## Quick Fort contact number and customer service
 
-As read on 13 December 2026, [Quick Fort's contact page](https://www.quick-fort.com/cms/c/contactus) lists:
+As read on 24 December 2026, [Quick Fort's contact page](https://www.quick-fort.com/cms/c/contactus) lists:
 
-- **Service hotline:** `（852）26681868` (`+852 2668 1868` from abroad), Monday to Saturday 09:00–18:00.
+- **Service hotline:** `（852）43836906` (`+852 4383 6906` from abroad), Monday to Saturday 09:00–18:00. The page's call link dials another number, `+852 2668 1868`.
 - **Business email:** `quick-fort@126.com` (the site's form opens your local email client addressed here; Quick Fort states its operations team usually replies the same day or the next working day for requests received on working days between 09:00 and 18:00).
 - **Operations hubs:** Shenzhen (Monday–Saturday 09:00–18:00) and Shanghai (Monday–Friday 09:00–18:00), plus overseas agent hubs.
 - **Online tracking:** [quick-fort.com/cms/c/orders](https://www.quick-fort.com/cms/c/orders), available 24 hours a day.
@@ -113,13 +113,13 @@ Quick Fort uses overseas partner agents for destination customs clearance and la
 
 ### How do I contact Quick Fort?
 
-For an online order, contact the seller or marketplace first. Quick Fort's contact page lists hotline `（852）26681868` (`+852 2668 1868`, Mon–Sat 09:00–18:00) and business email `quick-fort@126.com`.
+For an online order, contact the seller or marketplace first. Quick Fort's contact page lists hotline `（852）43836906` (`+852 4383 6906`, Mon–Sat 09:00–18:00) and business email `quick-fort@126.com`.
 
 :::sources
 - [Quick Fort: 首页 (home page)](https://www.quick-fort.com/) – company name (速丰捷运国际物流有限公司), six service areas, reference transit times and tracking box
 - [Quick Fort: 关于我们 (about us)](https://www.quick-fort.com/cms/c/aboutus) – stated founding in 2000, global hubs (Shenzhen, Hong Kong, Shanghai, Ningbo, Singapore, Bangkok, Dubai, Rotterdam, Hamburg, Los Angeles, New York), six workflow steps and one-business-day exception follow-up
 - [Quick Fort: 运营项目 (services)](https://www.quick-fort.com/cms/c/services) – reference transit times (2–7 business days express, 3–8 days air, same/next day Pearl River Delta–Hong Kong, 1–3 days domestic), calculation start and exclusions, batch lookup with `;`
 - [Quick Fort: 订单查询 (order tracking)](https://www.quick-fort.com/cms/c/orders) – online tracking page, `QFT` + 12-digit format hint and where to find the waybill number
-- [Quick Fort: 联系我们 (contact us)](https://www.quick-fort.com/cms/c/contactus) – hotline `（852）26681868`, Mon–Sat 09:00–18:00, email `quick-fort@126.com`, Shenzhen and Shanghai hub hours, same-day or next-working-day response
+- [Quick Fort: 联系我们 (contact us)](https://www.quick-fort.com/cms/c/contactus) – hotline `（852）43836906`, Mon–Sat 09:00–18:00, email `quick-fort@126.com`, Shenzhen and Shanghai hub hours, same-day or next-working-day response
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `QFT` + 12-digit high-confidence detection, link rule, English and French scan wordings, Hong Kong clock, steps written in advance and expected delivery date, help page and `未查询到对应订单` not-found handling
 :::

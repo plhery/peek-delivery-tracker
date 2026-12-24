@@ -3,7 +3,7 @@ title: Packeta śledzenie: numer Z, statusy i punkty odbioru
 description: Śledzenie Packeta (Zásilkovna) w Polsce: numer Z + 10 cyfr, statusy, 7 dni w punkcie (przedłużenie SMS do 21 dni), Z-BOX, telefon +48 334 457 020 i reklamacje.
 slug: packeta-sledzenie
 published: 2026-10-11
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Aby sprawdzić, gdzie jest paczka Packeta (czeska grupa Zásilkovna, w Polsce Packeta Poland; dostawy do 33 krajów), wklej numer zaczynający się od `Z` i 10 cyfr w pole powyżej albo na [tracking.packeta.com/pl/](https://tracking.packeta.com/pl/). Numer dostaniesz w e-mailu lub SMS-ie po nadaniu przez sklep (nie myl go z kodem odbioru, który przychodzi dopiero po dostawie do punktu). Według packeta.pl paczka czeka w punkcie odbioru 7 dni (przed świętami może krócej), a SMS-em przedłużysz ten czas za darmo do 21 dni kalendarzowych. Infolinia Packeta Poland działa pod numerem `+48 334 457 020` (pon.–pt. 8–17).
@@ -49,7 +49,7 @@ Na polskiej stronie śledzenia ostatni dzień w punkcie widać jako `Ostatni dzi
 
 **Punkt odbioru.** Gdy paczka dotrze do wybranego punktu, dostaniesz SMS i e-mail z kodem. „W punkcie odbioru wystarczy podać kod z SMS lub wiadomości e-mail.” Według packeta.pl masz na odbiór 7 dni. Wyślij Packecie SMS, a czas przechowywania wydłuży się za darmo do 21 dni kalendarzowych; przedłużyć możesz też na stronie śledzenia. Packeta zastrzega, że przed świętami ten czas może być krótszy. Za paczkę za pobraniem zapłacisz w punkcie gotówką albo zbliżeniowo kartą, a towar możesz tam obejrzeć. Pobranie opłacisz też z góry: kartą na stronie śledzenia („Zapłać za pobraniem”) albo w aplikacji, gdy Packeta napisze, że paczka czeka w punkcie. Słowacka strona Packety dodaje, że kod możesz przekazać komuś, kto odbierze paczkę za ciebie.
 
-**Z-BOX.** Automaty Z-BOX Packeta działają w Czechach, na Słowacji, Węgrzech i w Rumunii; polska strona o Z-BOX-ach nie wymienia żadnego w Polsce.
+**Z-BOX.** Automaty Z-BOX Packeta działają w Czechach, na Słowacji i w Rumunii; węgierskie od 2026 r. należą do [FOXPOST](https://foxpost.hu/a-box-es-z-box-utmutato) i otwierasz je sześciocyfrowym kodem z powiadomienia albo aplikacją FOXPOST. Polska strona o Z-BOX-ach nie wymienia żadnego w Polsce.
 
 **Kurier.** Przy doręczeniu do domu według packeta.pl „z wyprzedzeniem skontaktuje się z Tobą nasz kurier”, a o dniu i godzinie doręczenia Packeta informuje wcześniej. Ile prób doręczenia jest w Polsce i czy paczka trafia potem do punktu, strony Packety nie mówią. Przekierowanie paczki jest według packeta.pl możliwe tylko w trzech przypadkach, opisanych na stronie obsługi klienta.
 
@@ -95,7 +95,7 @@ Według packeta.pl paczka czeka w punkcie odbioru 7 dni (przed świętami czas m
 
 ### Czy w Polsce działają automaty Z-BOX Packeta?
 
-Polska strona Packety żadnego nie wymienia: packeta.pl podaje automaty Z-BOX tylko w Czechach, na Słowacji, Węgrzech i w Rumunii. W Polsce odbierasz przesyłkę w punkcie odbioru albo od kuriera partnerskiego.
+Polska strona Packety żadnego nie wymienia: packeta.pl podaje automaty Z-BOX tylko w Czechach, na Słowacji, w Rumunii i na Węgrzech, gdzie dziś działają pod nazwą FOXPOST. W Polsce odbierasz przesyłkę w punkcie odbioru albo od kuriera partnerskiego.
 
 ### Czy ORLEN Paczka i Packeta to ta sama firma?
 

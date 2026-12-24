@@ -3,7 +3,7 @@ title: GOFO Spain Sendungsverfolgung: GFES & CIES & Kontakt
 description: GOFO-Spain-Paket verfolgen: GFES- und CIES-Nummern, spanische Status, 3 Versuche, 2 Wochen Lagerung, POD-Fotos und Kundenservice.
 slug: gofo-spain-sendungsverfolgung
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-24
 ---
 
 GOFO Spain ist der spanische Ableger von GOFO, einem im August 2023 in den USA gegründeten Letzte-Meile-Logistiker, der mit Zustellpartnern in den USA, Kanada, Frankreich, den Niederlanden, Italien und Spanien zusammenarbeitet. In Spanien stellt GOFO für E-Commerce-Marken, Händler und Logistiker zu; nach drei erfolglosen Zustellversuchen geht ein Paket zurück ins Verteilzentrum und wird dort zwei Wochen lang gelagert. Prüfe eine Sendung auf der [Tracking-Seite von GOFO Spain](https://www.gofo.com/es/tracking-results/) oder füge deine Nummer oben ein.
@@ -41,7 +41,7 @@ Laut [gofo.com/es/en/](https://www.gofo.com/es/en/) und den [Kundenservice-FAQ v
 
 - **Drei Versuche und zwei Wochen Lagerung:** GOFO Spain gibt an, dass Pakete nach **drei fehlgeschlagenen Zustellversuchen** ins Verteilzentrum zurückkehren und dort **zwei Wochen sicher gelagert** werden. Melde dich vor Ablauf dieser zwei Wochen, um die Zustellung oder Adresse zu klären.
 - **Zustellfotos (POD):** Bei zugestellten Sendungen zeigt das [Hauptportal von GOFO Spain](https://www.gofo.com/es/) POD-Angaben, meist samt Foto des Ablageorts und Zustellbeschreibung.
-- **Nicht-EU-Bestellungen und Zoll:** Viele GOFO-Spain-Sendungen kommen aus Shops außerhalb der EU. Gemäß der [EU-Zollreform der Europäischen Kommission](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) fallen bei Bestellungen bis 150 € pauschal 3 € Zoll pro Artikel und bei jeder Nicht-EU-Bestellung 2 € EU-Bearbeitungsgebühr pro Artikel an, sofern nicht bereits beim Kauf erhoben. Siehe [Paket beim Zoll](guide:customs).
+- **Nicht-EU-Bestellungen und Zoll:** Viele GOFO-Spain-Sendungen kommen aus Shops außerhalb der EU. Gemäß der [EU-Zollreform der Europäischen Kommission](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) fallen bei Bestellungen bis 150 € pauschal 3 € Zoll pro Warenart (nicht pro Stück) und bei jeder Nicht-EU-Bestellung 2 € EU-Bearbeitungsgebühr pro Warenart an, sofern nicht bereits beim Kauf erhoben. Siehe [Paket beim Zoll](guide:customs).
 
 ## GOFO-Spain-Paket fehlt, beschädigt oder als zugestellt gemeldet
 

@@ -3,7 +3,7 @@ title: Rastreamento Colis Privé: código, CEP e status em francês
 description: Rastreie encomendas da Colis Privé na França, Bélgica e Luxemburgo: código de 12 caracteres, exigência do código postal, status, pontos e atendimento.
 slug: rastreamento-colis-prive
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A Colis Privé é uma transportadora francesa voltada a lojas online, com entregas na França, Bélgica e Luxemburgo em domicílio, pontos de retirada e, na França, lockers. Rastreie uma encomenda com o código de 12 caracteres e o código postal de entrega em [colisprive.fr](https://colisprive.fr/en/) (França) ou [colisprive.be](https://colisprive.be/en/) (Bélgica e Luxemburgo). O número vem no e-mail de envio da loja ou nas notificações da Colis Privé. Em 16 de outubro de 2026, a Colis Privé anunciou que ela e a [Paack](carrier:paack) passarão a operar sob uma única marca, Paack, com transição gradual a partir de janeiro de 2027.
@@ -67,7 +67,7 @@ Canais divulgados nas páginas da Colis Privé:
 - **França:** 0 806 000 250 (serviço gratuito + custo da chamada), segunda a sexta 9h–19h e sábado 9h–13h (horário da França, conforme a página em francês). Não há e-mail público; reclamações passam pela página de rastreamento.
 - **Bélgica e Luxemburgo:** sem telefone de atendimento. O site colisprive.be informa suividecolis@colisprive.com na página em inglês e opvolgenvanpakketten@colisprive.com nas páginas em holandês. Envie nome, código postal e número da encomenda; reclamações por e-mail levam de 4 a 7 dias.
 
-> A Colis Privé afirma nunca cobrar para rastrear, nunca pedir dados bancários por e-mail ou SMS nem indicar números tarifados. Na França, encaminhe SMS suspeitos para 33700.
+> A Colis Privé afirma nunca cobrar para rastrear, nunca pedir dados bancários por e-mail ou SMS nem indicar números tarifados. Na França, encaminhe SMS suspeitos para 33700. Em dezembro de 2026, a Colis Privé anunciou um acesso não autorizado a nomes e endereços de alguns destinatários; dados bancários não foram afetados ([o comunicado, em inglês](https://colisprive.be/en/)). Por isso, uma mensagem falsa pedindo dinheiro ou dados pode parecer mais convincente que o normal.
 
 ## Como rastrear uma encomenda da Colis Privé no Peek
 

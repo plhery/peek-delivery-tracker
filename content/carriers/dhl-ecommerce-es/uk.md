@@ -3,7 +3,7 @@ title: Відстеження DHL eCommerce Iberia: статуси та ServiceP
 description: Відстежуйте посилку DHL eCommerce Iberia в Іспанії та Португалії: 10-значні й JJD номери, значення статусів, пункти ServicePoint, CTT Express і контакти.
 slug: dhl-ecommerce-iberia-vidstezhennia
 published: 2026-11-27
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 DHL eCommerce Iberia (колишня DHL Parcel Iberia) — мережа доставки посилок DHL в Іспанії та Португалії, і за угодою про спільне підприємство, підписаною в травні 2026 року, CTT Express бере на себе її доставку споживачам в Іспанії, а CTT Expresso — її бізнес у Португалії. Вставте отриманий від магазину 10-значний номер, код із двох літер + 7 цифр + `0` або номер `JJD` у поле вище (і за потреби відкривайте трекер DHL прямо зі сторінки посилки). Нижче — значення англійських та іспанських статусів, видача в пунктах ServicePoint і дії у разі затримки або пошкодження.
@@ -18,7 +18,7 @@ DHL eCommerce Iberia (колишня DHL Parcel Iberia) — мережа дос�
 | --- | --- | --- |
 | 10 цифр | `4829173649` | DHL eCommerce Iberia, але також DHL Express, Mondial Relay, Relais Colis та GLS Spain |
 | Дві літери (крім `AD` і `QR`), 7 цифр, потім `0` | `KL48291730` | DHL eCommerce Iberia, але також GLS Italy і TNT Italy |
-| `JJD000061`, `JJD000268`, `JJD000269` або `JJD000368`, потім 14 цифр | `JJD00006148291736482917` | DHL eCommerce Iberia |
+| `JJD000061`, `JJD000064`, `JJD000268`, `JJD000269` або `JJD000368`, потім 14 цифр | `JJD00006148291736482917` | DHL eCommerce Iberia |
 
 Якщо в листі магазину для 10-значного номера вказано Mondial Relay або GLS Spain, відстежуйте його там. Дві літери, дев’ять цифр і `ES` — це номер Correos.
 

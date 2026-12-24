@@ -3,7 +3,7 @@ title: Ecoscooting rastreio: estados, pontos de recolha e contacto
 description: Contacto da Ecoscooting em Portugal (+351 300 609 006 e suportecliente@ecoscooting.com), horário de entrega, pontos de recolha e o que querem dizer os estados.
 slug: ecoscooting-rastreio
 published: 2026-10-12
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 A Ecoscooting entrega em Portugal e Espanha encomendas de plataformas internacionais e pertence à Cainiao, a empresa de logística do grupo Alibaba. Faz só a última parte do caminho, em casa ou num ponto de recolha: segue a encomenda no ecoscooting.com com o número dos e-mails da Ecoscooting, ou cola-o na caixa no topo desta página. Para contactar a Ecoscooting em Portugal (linha única para todo o país, incluindo Lisboa), liga para o +351 300 609 006 ou escreve para suportecliente@ecoscooting.com, de segunda a sexta das 9h00 às 18h00 e ao sábado e domingo das 9h00 às 13h00.
@@ -121,7 +121,7 @@ A sede da Ecoscooting Delivery, S.L. fica em San Fernando de Henares, perto de M
 - [Ecoscooting: Rede de pontos de recolha e cacifos](https://www.ecoscooting.com/pickUpPoint) – mais de 8.000 pontos de recolha, cacifos
 - [Ecoscooting: Aviso legal](https://www.ecoscooting.com/aviso-legal) – nome da empresa, sede, reclamações
 - [Ecoscooting: textos do site](https://www.ecoscooting.com/static/js/main.c7031648.js) – textos das páginas nas três línguas; contactos, horário, tentativas, 10 dias úteis e aviso legal relidos a 14 de novembro de 2026
-- [Air Cargo Week: Cainiao expands delivery network in Spain](https://aircargoweek.com/cainiao-expands-delivery-network-in-spain) – compra da Ecoscooting pela Cainiao
+- [Cainiao España: Súmate a la red de última milla (em espanhol)](https://es.cainiao.com/dsp.html) – a Cainiao apresenta a Ecoscooting como a sua rede de entrega
 - [Comissão Europeia: EU Customs Reform (em inglês)](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – taxa de tratamento de 2 € desde 1 de novembro de 2026
 - [Revenue: Union Handling Fee (em inglês)](https://www.revenue.ie/en/corporate/press-office/press-releases/2026/pr-092926-handling-fee.aspx) – paga pela loja ou por quem entrega, que a pode cobrar ao cliente
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – o que o Peek mostra, formas dos números, estados

@@ -3,7 +3,7 @@ title: Śledzenie An Post: statusy, cło i kontakt w Irlandii
 description: Śledź paczkę An Post po numerze IE: angielskie statusy po polsku, opłaty celne, odbiór na poczcie i jak skontaktować się z An Post.
 slug: sledzenie-an-post
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 An Post to narodowy operator pocztowy Irlandii. Wklej numer śledzenia w pole powyżej albo wpisz go na [stronie śledzenia An Post](https://www.anpost.com/Post-Parcels/Track/Search). Numer pochodzi od nadawcy — zwykle z e-maila sklepu z potwierdzeniem wysyłki.
@@ -56,13 +56,13 @@ An Post powiadamia SMS-em, e-mailem i kartką pocztową; opłatę uiszcza się o
 
 > Revenue ostrzega, że An Post nigdy nie umieszcza linków w SMS-ach dotyczących cła: wiadomość rzekomo od An Post z klikalnym linkiem do płatności to oszustwo. Revenue również nigdy nie wysyła linków do płatności e-mailem ani SMS-em.
 
-**Zaginiona lub niedoręczona.** Przy zakupach w sieci irlandzki urząd ochrony konsumentów CCPC przypomina, że za dostarczenie towaru odpowiada sprzedawca, nawet jeśli korzysta z kuriera lub poczty: gdy paczka zginie albo ulegnie uszkodzeniu w transporcie, sklep powinien wymienić towar. Jeśli nadawałeś ją samodzielnie lub sklep nie pomaga, skontaktuj się z An Post.
+**Zaginiona lub niedoręczona.** Przy zakupach w sieci irlandzki urząd ochrony konsumentów CCPC przypomina, że za dostarczenie towaru odpowiada sprzedawca, nawet jeśli korzysta z kuriera lub poczty: gdy paczka zginie albo ulegnie uszkodzeniu w transporcie, sklep powinien wymienić towar. Jeśli nadawałeś ją samodzielnie lub sklep nie pomaga, skontaktuj się z An Post. Reklamację An Post powinna rozpatrzyć w 30 dni przy przesyłkach krajowych, a w 40 lub 60 dni przy międzynarodowych. Jeśli ostateczna odpowiedź cię nie zadowala, masz 30 dni kalendarzowych, by zwrócić się do jej Customer Advocate.
 
 ## Obsługa klienta i kontakt An Post
 
 Na [stronie kontaktowej An Post](https://www.anpost.com/Help-Support/Contact-Us) podano następujące kanały (czas irlandzki):
 
-- **Telefon:** +353 1 705 7600 (w Irlandii 01 705 7600; opcja 3 w sprawach celnych i sporów o naliczone opłaty — przygotuj numer śledzenia i numer referencyjny z zawiadomienia celnego).
+- **Telefon:** +353 1 705 7600, poniedziałek–piątek 9:00–17:30 i sobota 9:00–14:00 (w Irlandii 01 705 7600; opcja 3 w sprawach celnych i sporów o naliczone opłaty — przygotuj numer śledzenia i numer referencyjny z zawiadomienia celnego).
 - **Webchat:** poniedziałek–piątek 9:00–17:00 oraz sobota 9:00–14:00 (czas irlandzki), a obok całodobowy chatbot OscarBot.
 - **WhatsApp:** poniedziałek–piątek 9:00–17:00 (czas irlandzki) dla pytań o listy i paczki ze strony kontaktowej.
 - **Media społecznościowe:** wiadomość na Facebooku lub wiadomość prywatna na X (`@postvox`).

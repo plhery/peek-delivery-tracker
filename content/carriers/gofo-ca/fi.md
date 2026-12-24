@@ -3,7 +3,7 @@ title: GOFO Canada -seuranta: GFCA-numerot, tilat ja viivästykset
 description: Seuraa GOFO-pakettia Kanadassa: miltä GFCA-numero näyttää, mitä GOFO:n skannaukset tarkoittavat Peekissä ja mitä tehdä, jos paketti viipyy, jää saamatta tai katoaa.
 slug: gofo-canada-paketin-seuranta
 published: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-24
 ---
 
 GOFO Canada on useissa maissa verkostoja ylläpitävän pakettikuljettaja GOFO:n Kanadan verkosto, ja se käyttää samaa seurantajärjestelmää kuin GOFO Yhdysvalloissa. GOFO kertoo Kanadan verkostonsa toimivan Torontossa ja Vancouverissa, ja peittoalue laajenee. Sen numerot alkavat kirjaimilla `GFCA`: seuraa numeroa GOFO:n Kanadan seurantasivulla osoitteessa gofo.com tai liitä se yllä olevaan kenttään. Eikö numeroa vielä ole? Katso [miten löydät seurantanumeron](guide:find-tracking-number).
@@ -55,8 +55,8 @@ Myöhästyneessä, puuttuvassa tai vahingoittuneessa tilauksessa aloita lähett�
 
 Toimitusongelmiin tai seurantakysymyksiin GOFO listaa nämä kanavat [Kanadan asiakaspalvelusivullaan](https://www.gofo.com/ca/customer-service):
 
-- **Sähköposti:** cs@mail.gofo.com
-- **Puhelin (vastaanottajien palvelunumero):** +1 (949) 688-6032, maanantaista perjantaihin klo 9–21, lauantaina ja sunnuntaina klo 11–19 Eastern Time -aikaa.
+- **Sähköposti:** tracking@mail.gofo.com seurantaa varten ja complaints@mail.gofo.com valituksia varten; usein kysytyissä kysymyksissä GOFO mainitsee myös osoitteen cs@mail.gofo.com
+- **Puhelin (vastaanottajien palvelunumero):** +1 (949) 688-6032, maanantaista perjantaihin klo 9–21, lauantaina ja sunnuntaina klo 11–19 (GOFO ei ilmoita aikavyöhykettä).
 - **WhatsApp:** +1 (787) 469-5811, maanantaista perjantaihin klo 9–21, lauantaina ja sunnuntaina klo 11–20 Eastern Time -aikaa.
 - **Verkossa:** yhteydenottolomake, joka kysyy rahtikirjanumeroa, sekä chat, molemmat samalla sivulla.
 

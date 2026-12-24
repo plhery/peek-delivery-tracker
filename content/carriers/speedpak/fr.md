@@ -3,7 +3,7 @@ title: SpeedPAK suivi : colis eBay, statuts et qui contacter
 description: Suivre un colis eBay SpeedPAK : à quoi ressemble le numéro de 28 caractères, ce que veut dire chaque statut, qui le livre et qui contacter s'il bloque.
 slug: speedpak-suivi
 published: 2026-10-11
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 SpeedPAK est le service d'expédition d'eBay pour les commandes venues de l'étranger, conçu avec la société logistique Orange Connex pour les colis qui partent de Chine. Son numéro compte 28 caractères et commence par ES, EE ou EX : saisis-le sur la page de suivi d'Orange Connex, [orangeconnex.com/tracking](https://www.orangeconnex.com/tracking), ou colle-le dans le champ ci-dessus. Sur eBay.fr, tu le trouves sous forme de lien à côté de l'objet, dans « Mon eBay », puis « Objets achetés ».
@@ -18,7 +18,7 @@ Tous les numéros SpeedPAK lus sur le suivi d'Orange Connex comptaient 28 lettre
 | `EE1234567890123456789012345X` | EE puis 13 chiffres, puis 13 lettres ou chiffres : SpeedPAK aussi. |
 | `EE123456789CN` | Deux lettres, neuf chiffres, deux lettres : un numéro postal international, pas SpeedPAK. |
 
-Les pages d'eBay destinées aux vendeurs parlent aussi de numéros SpeedPAK qui commencent par EX ou EM. Peek suit comme SpeedPAK un numéro EX de 28 caractères : sur ceux lus jusqu'ici, [DHL Express](carrier:dhl-express) a transporté le colis de bout en bout. Les numéros EM, Peek ne les suit pas comme des numéros SpeedPAK.
+Les pages d'eBay destinées aux vendeurs parlent aussi de numéros SpeedPAK qui commencent par EX ou EM. Peek suit comme SpeedPAK un numéro EX de 28 caractères : sur ceux lus jusqu'ici, [DHL Express](carrier:dhl-express) a transporté le colis de bout en bout. Les numéros EM, Peek ne les suit pas chez SpeedPAK, mais colle-les quand même : il interroge des services de suivi à leur sujet.
 
 **Où le trouver.** Sur eBay.fr, va dans « Mon eBay », puis « Objets achetés » : « Le numéro de suivi s'affiche sous la forme de lien » à côté de l'objet. Si tu as acheté sans compte, ouvre l'e-mail « Commande confirmée », puis « Afficher les informations sur la livraison ». Si aucun numéro n'apparaît, eBay te conseille de contacter le vendeur et de lui demander de l'ajouter. Plus de pistes dans [où trouver son numéro de suivi](guide:find-tracking-number).
 
@@ -26,7 +26,7 @@ Les pages d'eBay destinées aux vendeurs parlent aussi de numéros SpeedPAK qui 
 
 ## Suivi colis SpeedPAK : ce que veulent dire les statuts
 
-Le suivi d'Orange Connex n'existe qu'en anglais et en chinois, sans version française. Il s'ouvre en chinois, sauf si tu as déjà choisi l'anglais sur la page ou si la langue de ton navigateur est exactement « en » : avec un navigateur en français, cherche donc le bouton de langue. Les lignes principales, dans l'ordre où un colis les rencontre :
+Le suivi d'Orange Connex n'existe qu'en anglais et en chinois, sans version française. Si la page s'ouvre en chinois, utilise son bouton de langue. Les lignes principales, dans l'ordre où un colis les rencontre :
 
 | Ce qu'affiche SpeedPAK | Ce que ça veut dire pour toi |
 | --- | --- |
@@ -63,7 +63,7 @@ Certains colis SpeedPAK ne sont suivis qu'une partie du trajet. Orange Connex in
 
 **Pas de mise à jour.** Orange Connex demande aux acheteurs de contacter le vendeur pour vérifier qu'il a bien expédié l'objet, et de le contacter aussi quand le colis n'a plus bougé depuis plus de cinq jours. Voir aussi [pourquoi un suivi de colis ne bouge plus](guide:tracking-not-updating). Les délais d'eBay sont dans [suivre une commande eBay](guide:ebay-orders).
 
-**En retard ou perdu.** Sur eBay.fr, tu as « 30 jours à partir de la date de livraison estimée » pour signaler au vendeur que l'objet n'est pas arrivé. Le vendeur a « 3 jours ouvrables » pour répondre, et eBay écrit : « S'il n'a pas trouvé de solution après 3 jours ouvrables, nous pouvons intervenir. »
+**En retard ou perdu.** Sur eBay.fr, tu as « 30 jours à partir de la date de livraison estimée » pour signaler au vendeur que l'objet n'est pas arrivé. Le vendeur a « 3 jours ouvrables » pour répondre, et eBay écrit : « S'il n'a pas trouvé de solution après 3 jours ouvrables, nous pouvons intervenir. » Demande-le au plus tard 21 jours ouvrables après l'ouverture de ta demande ; eBay répond en général sous 48 heures.
 
 **Livré mais introuvable.** Si tu n'étais pas là, eBay conseille de demander à un voisin s'il a accepté le colis pour toi. Sinon, passe par la même demande sur eBay. Le vendeur et eBay restent tes interlocuteurs.
 
@@ -75,7 +75,7 @@ Relevé le 12 octobre 2026, ni eBay ni Orange Connex ne propose de contact Speed
 
 Le service client d'Orange Connex, tel que son site le présente :
 
-- **Téléphone** : 400 126 0008 ou 86 21 60662670 (Chine continentale), 852 30183458 (Hong Kong).
+- **Téléphone** : 400 126 0008 (Chine continentale), 852 30183458 (Hong Kong).
 - **Horaires** : du lundi au samedi, de 9 h à 18 h, fermé le dimanche et les jours fériés ; eBay précise qu'il s'agit de l'heure de Chine.
 - **E-mail** : CS@orangeconnex.com.
 
@@ -105,7 +105,7 @@ Suis les consignes du transporteur nommé dans la ligne `LM Carrier` : c'est lui
 
 ### Pourquoi le suivi SpeedPAK s'affiche en chinois ?
 
-La page d'Orange Connex n'existe qu'en anglais et en chinois, et s'ouvre en chinois sauf si ton navigateur est réglé sur l'anglais tout court (« en ») ou si tu as déjà choisi l'anglais. Change la langue sur la page ; quelques lignes restent en chinois malgré tout.
+La page d'Orange Connex n'existe qu'en anglais et en chinois. Un lien qui contient ton numéro peut s'ouvrir en chinois, selon la langue de ton navigateur et ta dernière visite ; ouverte directement, orangeconnex.com/tracking démarre en anglais. Change la langue sur la page ; quelques lignes restent en chinois malgré tout.
 
 :::sources
 - [Orange Connex : Tracking For SpeedPAK](https://www.orangeconnex.com/tracking) – FAQ, niveaux de service, suivi Economy, langues, téléphone, horaires et e-mail, statuts, transporteurs locaux

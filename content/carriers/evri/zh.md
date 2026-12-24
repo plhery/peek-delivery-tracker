@@ -3,7 +3,7 @@ title: Evri（原 Hermes UK）查询：单号、状态与 ParcelShop
 description: 查询英国 Evri（原 Hermes UK）包裹：16 位单号与通知卡号、英文物流状态含义、ParcelShop 自提点、自提柜与客服联系。
 slug: evri-yingguo-kuaidi-chaxun
 published: 2026-11-26
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Evri 是英国快递公司，在 2022 年 3 月之前名为 Hermes UK。你可以在 [evri.com](https://www.evri.com/track-a-parcel) 输入 16 位运单号或通知卡（calling card）上的 8 位号码查询包裹，也可以直接把条码或 Evri 查件链接粘贴到上方查询框。寄件人通常会通过邮件发送单号，Evri 发出的短信和邮件中也会附上该号码。
@@ -64,7 +64,7 @@ Evri 查件页面展示包裹从揽收到签收的每个阶段。以下为 Evri 
 
 - **应用内聊天：** 登录 Evri 应用后与人工客服聊天（依次点 More、Get help & support）。
 - **邮件：** 全天 24 小时可通过 [evri.com/contact-us](https://www.evri.com/contact-us) 上的 “Email us” 按钮发送，4 个工作小时内回复。
-- **电话：** 0330 808 5456，全天 24 小时接通，人工客服时间为周一至周五 8:00 至 16:00、周六 8:00 至 14:00（Evri 其他页面说法不同）。请备好运单号、ParcelShop 回执号（`P` 加 7 位数字）或通知卡号：Evri 表示，没有这些号码可能无法接通。来电先由语音助手接听，Evri 会在 24 小时内回复。GOV.UK 说明 03 开头号码资费与 01/02 普通固话大致相同。
+- **电话：** 0330 808 5456，全天 24 小时接通，人工客服时间为周一至周五 8:00 至 16:00、周六 8:00 至 14:00（英国时间；Evri 其他页面说法不同）。请备好运单号、ParcelShop 回执号（`P` 加 7 位数字）或通知卡号：Evri 表示，没有这些号码可能无法接通。来电先由语音助手接听，Evri 会在 24 小时内回复。GOV.UK 说明 03 开头号码资费与 01/02 普通固话大致相同。
 - **高级团队反馈（Tell us straight）：** 若普通客服未能解决，可发邮件至 noreply.priority@evri.com，邮件主题写明 “Tell us straight” 以直达 Evri 高级处理团队。
 
 > Evri 官方邮件通常来自 @evri.com、@hermes-europe.co.uk 或 @myhermes.co.uk；完整清单还包括 @custhelp.com、@globalco.uk、@globaleco.app 及这六个域名的子域名。官方短信发件人仅为 “Evri”，绝不来自手机号，绝不要求改期、付改派费或安装应用，且链接仅指向 `evri.link`（但 Evri 也提醒该链接可能被仿冒）。可疑短信可免费转发至 7726 举报。详见[防范快递诈骗短信](guide:delivery-scam-texts)（英文）。

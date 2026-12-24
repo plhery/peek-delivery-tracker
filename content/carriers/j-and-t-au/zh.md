@@ -3,7 +3,7 @@ title: 极兔澳大利亚（J&T Express Australia）单号查询与客服
 description: 查询极兔澳大利亚（J&T Express Australia）包裹：JTAU 16 位单号规则、英文轨迹状态、清关揽收与签收照片说明及客服 13 18 18。
 slug: jt-express-australia-chaxun
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-24
 ---
 
 J&T Express Australia（极兔澳大利亚，*J&T Express Australia Pty Ltd*，位于新南威尔士州 Villawood）是极兔速递集团在澳大利亚的快递网络，与东南亚及中国的极兔隶属同一集团。它为电商平台、品牌方和零售商在澳大利亚境内派送包裹，包括海外订单完成清关后的澳洲末端派送。如果商家通过极兔澳大利亚发货，运单号会以 `JTAU` 开头：你可以直接粘贴到上方查询框中，或在 [J&T 澳大利亚官方查件页](https://www.jtexpress.au/tracking) 查询。运单号由发货商家随发货邮件或订单详情提供。
@@ -88,7 +88,7 @@ J&T 将其称为 tracking number（追踪单号）或 waybill number（运单号
 - **客服电话：** `13 18 18`，服务时间 `08:00–20:00`（页面未标注具体星期）。
 - **客服邮箱：** `service@jtexpress.au`。
 
-该页面另列出商务合作邮箱（`business@jtexpress.au`）与派送合作伙伴招募邮箱（`partner@jtexpress.au`）。极兔隐私声明注明其呼叫中心与客户支持服务商位于马来西亚和菲律宾。
+该页面另列出商务合作邮箱（`business@jtexpress.au`）。极兔隐私声明注明其呼叫中心与客户支持服务商位于马来西亚和菲律宾。
 
 网购订单请同时通知卖家，电商平台订单请直接在订单页发起客服工单。包裹停滞时，Peek 页面中的“向 J&T Express Australia 寻求帮助”会直接打开极兔联系页面。
 
@@ -128,7 +128,7 @@ Peek 会展示当前阶段、精确到分钟的每条扫描时间及签收时间
 
 :::sources
 - [J&T Express Australia: 运单查询](https://www.jtexpress.au/tracking) – 官方查件页、tracking/waybill 名称及 `No tracking records yet`
-- [J&T Express Australia: 联系我们](https://www.jtexpress.au/contact) – 电话 `13 18 18`、服务时间、客服/商务/合作邮箱及电商零售客户
+- [J&T Express Australia: 联系我们](https://www.jtexpress.au/contact) – 电话 `13 18 18`、服务时间、客服/商务邮箱及电商零售客户
 - [J&T Express Australia: 派送合作伙伴](https://www.jtexpress.au/career) – 覆盖全澳的末端派送与揽收合作伙伴
 - [J&T Express Australia: 关于我们](https://www.jtexpress.au/about) – 极兔速递集团（`01519.HK`）、2015 年创立于印尼、东南亚与中国网络
 - [J&T Express Australia: 隐私声明](https://www.jtexpress.au/privacy-policy) – 公司全称与注册地址、签收照片与短信链接、`dataprotection@jtexpress.au` 不拍照申请、理赔调查及马来西亚/菲律宾客服支持

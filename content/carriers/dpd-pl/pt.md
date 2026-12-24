@@ -3,7 +3,7 @@ title: Seguimento DPD Polónia (DPD Polska): estados e DPD Pickup
 description: Segue uma encomenda da DPD Polónia pelo código de 14 caracteres: significado dos estados, pontos e cacifos DPD Pickup, reclamações e contacto.
 slug: dpd-poland-tracking
 published: 2026-11-21
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A DPD Poland (DPD Polska), sediada em Varsóvia, é a transportadora polaca do grupo Geopost, detido pela francesa [La Poste](carrier:la-poste). Podes seguir um envio na [página Track & Trace da DPD Polónia](https://tracktrace.dpd.com.pl/EN/findParcel) introduzindo o número da encomenda de 14 caracteres, ou colá-lo diretamente na caixa acima. Normalmente a loja indica esse código no e-mail de expedição ou nos detalhes da encomenda.
@@ -62,7 +62,7 @@ A DPD emite decisão até **30 dias seguidos** após receber a reclamação comp
 ## Contactos e apoio ao cliente da DPD Polónia
 
 - **Contact Center**: `801 400 373` ou `22 577 55 55` (`+48 22 577 55 55` a partir do estrangeiro, ao custo do teu operador), de segunda a sexta-feira das 9:00 às 17:00 e sábado das 8:00 às 14:00, hora da Polónia (as páginas de contacto não garantem atendimento em inglês ou português).
-- **Apoio técnico de cacifos DPD Pickup**: `+48 22 571 52 52`, de segunda a sexta-feira das 8:00 às 20:00 e sábado das 8:00 às 14:00.
+- **Apoio técnico de cacifos DPD Pickup**: `+48 22 571 52 52`, de segunda a sexta-feira das 8:00 às 20:00 e sábado das 8:00 às 14:00, hora da Polónia.
 - **E-mail e chat**: as páginas de contacto da DPD Polónia não disponibilizam e-mail de apoio ao cliente nem chat.
 
 > A DPD Polónia alerta para SMS e e-mails falsos a pedir pagamentos adicionais por excesso de peso ou erro na morada: a DPD Polónia nunca envia links para pagar taxas adicionais por SMS ou e-mail. Se clicaste, altera as palavras-passe, contacta o teu banco e avisa o Contact Center.

@@ -3,7 +3,7 @@ title: Rastreamento DPD Poland: status, pontos Pickup e contato
 description: Rastreie um pacote da DPD na Polônia: código de 14 caracteres, significado dos status, pontos e armários DPD Pickup, reclamações e contato.
 slug: rastreamento-dpd-polonia
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A DPD Poland (DPD Polska) é uma transportadora sediada em Varsóvia pertencente ao grupo Geopost, controlado pelos correios franceses [La Poste](carrier:la-poste). Rastreie uma encomenda na [página Track & Trace da DPD](https://tracktrace.dpd.com.pl/EN/findParcel) com o código de 14 caracteres ou cole-o na caixa acima. A loja normalmente informa o código no e-mail de envio ou na página do pedido.
@@ -67,8 +67,8 @@ A DPD decide em até 30 dias corridos após o pedido completo. Em serviços post
 
 Conforme publicado nas páginas em polonês da DPD Poland:
 
-- **Contact Center:** 801 400 373 ou 22 577 55 55 (+48 22 577 55 55 do exterior), com tarifa da sua operadora. De segunda a sexta-feira das 9h às 17h, sábados das 8h às 14h.
-- **Armários DPD Pickup:** +48 22 571 52 52, de segunda a sexta-feira das 8h às 20h, sábados das 8h às 14h.
+- **Contact Center:** 801 400 373 ou 22 577 55 55 (+48 22 577 55 55 do exterior), com tarifa da sua operadora. De segunda a sexta-feira das 9h às 17h, sábados das 8h às 14h (horário da Polônia).
+- **Armários DPD Pickup:** +48 22 571 52 52, de segunda a sexta-feira das 8h às 20h, sábados das 8h às 14h (horário da Polônia).
 - **E-mail e chat:** não listados nas páginas de contato da DPD Poland.
 
 A página de contato em inglês não lista telefones, e nenhuma página informa se o Contact Center atende em inglês.

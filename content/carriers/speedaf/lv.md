@@ -3,7 +3,7 @@ title: Speedaf Express izsekošana: numuri, statusi un kontakti
 description: Seko Speedaf Express (速达非) pakai no Ķīnas uz Nigēriju, Keniju, Ganu, Pakistānu vai AAE: NG/KE/PK numuri, pending Tax, 3 mēģinājumi un līnijas.
 slug: speedaf-sutijuma-sekosana
 published: 2026-12-04
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Speedaf Express (速达非, dibināts 2019. gadā ar ZTO starp sākotnējiem akcionāriem) gaisa pārvadājumos piegādā e-komercijas pakas no Ķīnas uz Āfriku, Tuvajiem Austrumiem, Pakistānu un daļu Eiropas, piegādājot tās ar saviem kurjeriem (5–10 darba dienas orientējošais laiks eParcel pakalpojumā). Seko savai pavadzīmei ar valsts kodu (`NG…`, `KE…`, `PK…`, `AE…`) ar lielajiem burtiem vietnē [speedaf.com](https://www.speedaf.com/cn-en/send-parcel), Speedaf lietotnē vai augstāk esošajā laukā.
@@ -101,7 +101,7 @@ Kā lasīts 2026. gada 28. oktobrī (Ēģipte un Maroka 8. novembrī, Nigērija 
 | Maroka | +212 522 100 888 | ma.info@speedaf.com | P–Pk 9:00–18:00 |
 | Ķīna | +86 400 888 0975 | info@speedaf.com | P–Pk 9:30–18:30 |
 
-Speedaf Help Center pievieno tālruņa līnijas pārējām saraksta valstīm: Kazahstāna +7 778 371 9358, Maurīcija 4687316, Maldīvija +960 7678788, Šveice un Serbija +41 798559737, Melnkalne +382 60021040, Albānija +355 45620111. Katrā vietnē ir arī forma "Customer Support".
+Speedaf Help Center pievieno tālruņa līnijas pārējām saraksta valstīm: Kazahstāna +7 778 371 9358, Maurīcija 4687316, Maldīvija +960 7678788, Šveice +41 798559737 (WhatsApp +41 786030610, ch.info@speedaf.com, P–Pk 8:00–18:30), Serbija +41 798559737, Melnkalne +382 60021040, Albānija +355 45620111. Katrā vietnē ir arī forma "Customer Support".
 
 ## Seko Speedaf pakai ar Peek
 

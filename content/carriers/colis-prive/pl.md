@@ -3,7 +3,7 @@ title: Śledzenie Colis Privé: francuskie statusy i co zrobić
 description: Śledzenie paczki Colis Privé we Francji, Belgii i Luksemburgu: 12-znakowy numer, kod pocztowy, tłumaczenie statusów z francuskiego i kontakt.
 slug: sledzenie-colis-prive
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Colis Privé to francuska firma kurierska dla sklepów internetowych, doręczająca we Francji, Belgii i Luksemburgu pod adres, do punktów odbioru, a we Francji także do automatów paczkowych. Paczkę śledzisz 12-znakowym numerem wraz z kodem pocztowym doręczenia na [colisprive.fr](https://colisprive.fr/en/) dla Francji lub [colisprive.be](https://colisprive.be/en/) dla Belgii i Luksemburga. Numer znajdziesz w e-mailu wysyłkowym sklepu lub w powiadomieniach Colis Privé. 16 października 2026 r. Colis Privé ogłosiło połączenie z [Paack](carrier:paack) pod wspólną marką Paack, wdrażaną stopniowo od stycznia 2027 r.
@@ -67,7 +67,7 @@ Dane ze stron Colis Privé:
 - **Francja:** `0 806 000 250` (usługa bezpłatna plus koszt połączenia), według francuskiej strony od poniedziałku do piątku 9:00–19:00 i w soboty 9:00–13:00 czasu francuskiego. Brak adresu e-mail; reklamacje składa się na stronie śledzenia.
 - **Belgia i Luksemburg:** brak przychodzącej infolinii. `colisprive.be` podaje dwa adresy e-mail: `suividecolis@colisprive.com` na stronie angielskiej oraz `opvolgenvanpakketten@colisprive.com` na niderlandzkich. Podaj imię i nazwisko, kod pocztowy i numer paczki; reklamacje mailowe mogą potrwać 4–7 dni.
 
-> Colis Privé podkreśla, że nigdy nie żąda opłat za śledzenie przesyłki, nie prosi o dane bankowe e-mailem ani SMS-em i nie używa numerów o podwyższonej opłacie. We Francji podejrzane SMS-y można przekazać na numer `33700`.
+> Colis Privé podkreśla, że nigdy nie żąda opłat za śledzenie przesyłki, nie prosi o dane bankowe e-mailem ani SMS-em i nie używa numerów o podwyższonej opłacie. We Francji podejrzane SMS-y można przekazać na numer `33700`. W grudniu 2026 r. Colis Privé poinformował o nieuprawnionym dostępie do imion, nazwisk i adresów pocztowych części odbiorców; nie dotyczy to danych bankowych ([komunikat, po angielsku](https://colisprive.be/en/)). Fałszywa wiadomość z prośbą o pieniądze lub dane może więc wyglądać bardziej wiarygodnie niż zwykle.
 
 ## Śledzenie paczki Colis Privé w Peek
 

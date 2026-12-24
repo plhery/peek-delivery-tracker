@@ -3,7 +3,7 @@ title: Suivi Posti : code JJFI, statuts, consignes et contact
 description: Suivre un colis Posti en Finlande : format du code JJFI, signification des statuts anglais, durée en consigne, douane et contact Posti.
 slug: suivi-posti
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Posti est l'opérateur postal et de colis de Finlande. Suis un colis sur la [page de suivi de Posti](https://www.posti.fi/en/tracking) ou dans l'application OmaPosti avec son identifiant d'envoi (*item ID*), ou colle le numéro dans la case ci-dessus. Le numéro provient de l'expéditeur et figure aussi sur l'avis d'arrivée de Posti dans OmaPosti, par SMS ou par e-mail.
@@ -68,7 +68,7 @@ Le suivi de Posti affiche ses libellés en anglais, en finnois ou en suédois se
 
 **Abîmé.** Signale-le au chauffeur lors de la remise, prends des photos, remplis le formulaire d'objet endommagé de Posti et préviens l'expéditeur.
 
-**Douane.** Un colis venu hors UE (ou de territoires de l'UE hors de son territoire fiscal, comme les îles Åland ou les Canaries) peut nécessiter un dédouanement avant livraison, sur le site des douanes finlandaises ou dans OmaPosti. Il reste 20 jours dans l'entrepôt de Posti, puis repart. Lorsque des taxes sont dues au dédouanement, Posti ajoute des frais de traitement de 3,10 € (3,30 € en point de retrait), payés sur le site officiel de Posti. Depuis le 1er juillet 2026 un droit de douane forfaitaire de 3 € par article s'applique aux colis jusqu'à 150 €, et depuis le 1er novembre 2026 les douanes finlandaises perçoivent aussi, sur les achats en ligne, la redevance de 2 € par article. Pour un achat de moins de 150 € dont la TVA a été prélevée par la boutique (IOSS), l'expéditeur effectue le dédouanement et tu ne paies rien à l'arrivée ; si les données de paiement des droits et frais manquent, Posti renvoie le colis à l'expéditeur. Les tarifs en vigueur figurent sur la [page douane de Posti](https://www.posti.fi/en/receiving/customs-clearance).
+**Douane.** Un colis venu hors UE (ou de territoires de l'UE hors de son territoire fiscal, comme les îles Åland ou les Canaries) peut nécessiter un dédouanement avant livraison, sur le site des douanes finlandaises ou dans OmaPosti. Il reste 20 jours dans l'entrepôt de Posti, puis repart. Lorsque des taxes sont dues au dédouanement, Posti ajoute des frais de traitement de 3,10 € (3,30 € en point de retrait), payés sur le site officiel de Posti. Depuis le 1er juillet 2026 un droit de douane forfaitaire de 3 € par article s'applique aux colis jusqu'à 150 €, et depuis le 1er novembre 2026 les douanes finlandaises perçoivent aussi, sur les achats en ligne, la redevance de 2 € par article. Pour un achat de moins de 150 € dont la TVA a été prélevée par la boutique (IOSS), l'expéditeur effectue le dédouanement et tu ne paies rien à l'arrivée. Si la boutique n'a pas transmis toutes les données douanières, tu dédouanes le colis toi-même et tu paies la TVA une deuxième fois ; si les données de paiement des droits et frais manquent, Posti renvoie le colis à l'expéditeur. Les tarifs en vigueur figurent sur la [page douane de Posti](https://www.posti.fi/en/receiving/customs-clearance).
 
 > Posti n'envoie jamais de lien pour payer des frais de douane ou de traitement. Un faux message peut même contenir un vrai code de suivi : supprime-le sans ouvrir le lien.
 

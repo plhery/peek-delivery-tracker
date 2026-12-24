@@ -3,7 +3,7 @@ title: Śledzenie Latvijas Pasts: numery, statusy i automaty
 description: Śledź przesyłkę Latvijas Pasts (poczty łotewskiej): format numeru, znaczenie statusów, automaty paczkowe, nieudane doręczenia i kontakt.
 slug: sledzenie-latvijas-pasts
 published: 2026-11-23
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Latvijas Pasts to państwowy operator pocztowy Łotwy z największą w kraju siecią automatów paczkowych. Przesyłkę sprawdzisz na [mans.pasts.lv/track](https://mans.pasts.lv/track?locale=en-GB) — strona otwiera się po łotewsku, ale ma przełącznik języka, m.in. na angielski — albo wklejając numer w pole powyżej. Numer znajdziesz w wiadomości od sklepu lub nadawcy albo w SMS-ie od kuriera przed doręczeniem.
@@ -70,7 +70,7 @@ Jeśli wyszukiwarka pokazuje `No information received on the tracking of the pos
 
 **Placówka pocztowa lub Customer Centre.** Otrzymasz SMS lub pisemne awizo ze wskazaną placówką. Zabierz ważny dokument tożsamości; prawo jazdy wystarcza dla przesyłek poleconych i ubezpieczonych o wartości do 150 €. Paczkę odbierzesz także bez awiza, jeśli znasz jej numer, albo możesz zadzwonić pod numer z awiza i zamówić doręczenie pod adres z opłatą przy odbiorze. Inna osoba może odebrać przesyłkę z twoim upoważnieniem oraz paszportem lub dowodem osobistym. Dla przesyłek poleconych i ubezpieczonych po 5 dniach przychodzi drugie awizo, a po 30 dniach od pierwszego przesyłka wraca do nadawcy. Jeśli na etykiecie z zagranicznego sklepu widnieje tylko część twojego imienia lub nazwiska, zabierz dokument tożsamości i dowód zamówienia.
 
-**Przekierowanie.** Jeśli nadawca podał twój numer telefonu albo zapisałeś się na powiadomienia SMS, wiadomość zawiera link do przekierowania przesyłki do automatu paczkowego (0,00 € z VAT), punktu obsługi klienta (1,89 € z VAT), pod inny adres kurierem (4,99 € z VAT) lub bezpłatnej usługi „Postman at home”, jeśli jest dostępna pod twoim adresem. Nie przekierujesz przesyłki już włożonej do automatu ani objętej kontrolą celną, poleconej lub ubezpieczonej z potwierdzeniem odbioru do automatu, pobraniowej powyżej 38 × 38 × 58 cm do automatu ani przesyłki bez numeru telefonu. Zapisując się na SMS-y, możesz też wskazać ulubiony automat paczkowy.
+**Przekierowanie.** Jeśli nadawca podał twój numer telefonu albo zapisałeś się na powiadomienia SMS, wiadomość zawiera link do przekierowania przesyłki do automatu paczkowego (1,39 € z VAT), punktu obsługi klienta (1,89 € z VAT), pod inny adres kurierem (4,99 € z VAT) lub bezpłatnej usługi „Postman at home”, jeśli jest dostępna pod twoim adresem. Nie przekierujesz przesyłki już włożonej do automatu ani objętej kontrolą celną, poleconej lub ubezpieczonej z potwierdzeniem odbioru do automatu, pobraniowej ani większej niż 38 × 38 × 58 cm do automatu ani przesyłki bez numeru telefonu. Zapisując się na SMS-y, możesz też wskazać ulubiony automat paczkowy.
 
 ## Przesyłka Latvijas Pasts zagubiona, uszkodzona lub opóźniona
 

@@ -3,7 +3,7 @@ title: Suivi Shiprocket : numéros AWB, statuts et RTO
 description: Suis un colis Shiprocket ou ShiprocketX : format du numéro AWB, sens des statuts, échecs de livraison (NDR), RTO et contacts.
 slug: suivi-shiprocket
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Shiprocket, basée à Gurugram, est une plateforme d’expédition indienne et non un transporteur : les vendeurs en ligne réservent leurs colis via Shiprocket auprès de transporteurs comme Delhivery, Blue Dart ou Xpressbees, et Shiprocket fournit une page de suivi à l’acheteur. ShiprocketX est son service pour les colis expédiés d’Inde vers l’étranger. Suis un colis sur la [page de suivi Shiprocket](https://www.shiprocket.in/shipment-tracking/) avec son AWB, numéro de commande ou numéro de mobile, sur le lien `shiprocket.co` envoyé par le vendeur, ou dans le champ ci-dessus. Shiprocket indique t’envoyer l’AWB par e-mail et SMS dès la confirmation de commande.
@@ -71,7 +71,7 @@ Une fois le colis reparti, demande au vendeur un nouvel envoi ou un remboursemen
 
 Coordonnées publiées par Shiprocket :
 
-- **Téléphone :** 9643887070, 9711451060 et 8510042020 (numéros indiens, +91 depuis l’étranger). Le site de suivi les indique pour les problèmes de suivi, avec chat en direct, comme un support 24 h/24 et 7 j/7 ; la page de contact donne ces mêmes numéros de 9 h à 21 h (heure indienne).
+- **Téléphone :** 9643887070, 9711451060 et 8510042020 (numéros indiens, +91 depuis l’étranger). Le site de suivi les indique pour les problèmes de suivi, avec chat en direct, comme un support 24 h/24 et 7 j/7 ; la page de contact donne ces mêmes numéros de 9 h à 19 h (heure indienne).
 - **E-mail :** support@shiprocket.in.
 - **Escalade :** le support répond sous 5 jours ouvrés. Sans résolution, écris à escalation@shiprocket.com, puis à grievance@shiprocket.com ; chaque niveau répond sous 3 jours ouvrés.
 

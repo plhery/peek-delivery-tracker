@@ -3,7 +3,7 @@ title: Latvijas Pasts sporing: LV-nummer, statuser og pakkebokser
 description: Spor en Latvijas Pasts (Latvias post) pakke: LV-postnumre, sporingsstatuser, 7 dagers pakkebokser, Unisend, omdirigering og kundeservice.
 slug: latvijas-pasts-sporing
 published: 2026-11-29
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Latvijas Pasts (Latvian Post) er Latvias statseide nasjonale postvesen og driver landets største nettverk av pakkebokser. Spor en `…LV`-sending (eller en innkommende utenlandsk postpakke) på engelsk med språkvelgeren på [mans.pasts.lv/track](https://mans.pasts.lv/track), eller lim inn nummeret i feltet ovenfor. Nummeret kommer fra butikkens sendingsmelding, eller fra bud-SMS-en fra Latvijas Pasts før levering.
@@ -70,7 +70,7 @@ Hvis sporingen sier `No information received on the tracking of the postal item.
 
 **Postkontor eller kundesenter.** Du får en SMS eller skriftlig melding som oppgir kontoret. Ta med legitimasjon; førerkort godtas for sendinger verdt opptil €150. Du kan hente uten meldingen hvis du kjenner sendingsnummeret, eller ringe nummeret på meldingen for å få den levert til adressen din mot et leveringsgebyr ved overlevering. En annen kan hente med din fullmakt og sitt eget pass eller ID-kort. For rekommanderte eller forsikrede sendinger sendes en andre melding etter 5 dager, og sendingen går tilbake til avsender hvis den ikke hentes innen 30 dager fra den første. Hvis etiketten bare viser deler av navnet ditt og sendingen kommer fra en utenlandsk nettbutikk, ta med bekreftelse på at bestillingen er din i tillegg til legitimasjon.
 
-**Omdirigering.** Hvis avsenderen oppga telefonnummeret ditt eller du har meldt deg på SMS-varsler, inneholder SMS-en en lenke for å sende sendingen til en pakkeboks, et kundesenter eller en annen adresse, eller til gratis-tjenesten «Postman at home» der adressen din tilbyr det. Omdirigeringssiden lister pakkeboks som gratis, Customer Service Location til €1,89 og bud til adresse til €4,99 inkl. mva. Du kan ikke omdirigere en sending som allerede ligger i en pakkeboks eller er under tollkontroll, heller ikke sende til pakkeboks en rekommandert eller forsikret sending med leveringsbevis, eller en oppkravssending større enn 38 × 38 × 58 cm. Når du melder deg på SMS-varsler kan du også velge en favorittpakkeboks for sendingene dine.
+**Omdirigering.** Hvis avsenderen oppga telefonnummeret ditt eller du har meldt deg på SMS-varsler, inneholder SMS-en en lenke for å sende sendingen til en pakkeboks, et kundesenter eller en annen adresse, eller til gratis-tjenesten «Postman at home» der adressen din tilbyr det. Omdirigeringssiden lister pakkeboks til €1,39, Customer Service Location til €1,89 og bud til adresse til €4,99 inkl. mva. Du kan ikke omdirigere en sending som allerede ligger i en pakkeboks eller er under tollkontroll, heller ikke sende til pakkeboks en rekommandert eller forsikret sending med leveringsbevis, en oppkravssending eller en sending større enn 38 × 38 × 58 cm. Når du melder deg på SMS-varsler kan du også velge en favorittpakkeboks for sendingene dine.
 
 ## Latvijas Pasts pakke mistet, skadet eller forsinket
 

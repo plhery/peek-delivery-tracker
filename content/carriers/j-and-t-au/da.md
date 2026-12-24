@@ -3,7 +3,7 @@ title: J&T Express Australia sporing: JTAU-numre og statusser
 description: Spor en J&T Express Australia-pakke: hvordan et JTAU-nummer ser ud, hvad hver linje betyder, og hvad du gør ved forsinkelse eller tab.
 slug: jt-express-australia-sporing
 published: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-24
 ---
 
 J&T Express Australia (J&T Express Australia Pty Ltd, Villawood NSW) er den australske gren af J&T Express, pakkekoncernen bag J&T i Sydøstasien og Kina. Det leverer pakker i Australien for e-handelsplatforme, mærker og forhandlere, herunder ordrer fra udlandet, så snart de er kommet gennem tolden. Hvis en butik sendte din ordre med J&T, begynder sporingsnummeret med `JTAU`: indsæt det i feltet ovenfor eller slå det op på [J&T's egen sporing](https://www.jtexpress.au/tracking). Butikken, der sendte din ordre, har nummeret i sin forsendelsesmail eller på din ordreside.
@@ -88,7 +88,7 @@ Som angivet på [J&T's kontaktside](https://www.jtexpress.au/contact):
 - **Telefon:** 13 18 18, åbningstid 08:00 til 20:00. Siden nævner ingen ugedage.
 - **E-mail:** service@jtexpress.au.
 
-Sidens andre adresser er til virksomheder (business@jtexpress.au) og kommende leveringspartnere (partner@jtexpress.au). J&T's privatlivsmeddelelse siger, at dets callcenter og kundeserviceleverandører ligger i Malaysia og Filippinerne.
+Sidens anden adresse er til virksomheder (business@jtexpress.au). J&T's privatlivsmeddelelse siger, at dets callcenter og kundeserviceleverandører ligger i Malaysia og Filippinerne.
 
 Ved en onlineordre skal du også give butikken besked: den bookede leveringen hos J&T. Ved en markedspladsordre, brug hjælpen på ordresiden. På en pakke, der er holdt op med at bevæge sig, åbner Peeks link "Get help from J&T Express Australia" J&T's kontaktside.
 
@@ -128,7 +128,7 @@ Ja. Dets privatlivsmeddelelse siger, at chauffører fotograferer pakken og hvor 
 
 :::sources
 - [J&T Express Australia: Track & Trace](https://www.jtexpress.au/tracking) – sporing, sporings- eller fragtbrevsnummer, `No tracking records yet`
-- [J&T Express Australia: Contact Us](https://www.jtexpress.au/contact) – telefon 13 18 18, åbningstid, e-mails service, business og partner; e-handelsplatforme, mærker og forhandlere
+- [J&T Express Australia: Contact Us](https://www.jtexpress.au/contact) – telefon 13 18 18, åbningstid, e-mails service og business; e-handelsplatforme, mærker og forhandlere
 - [J&T Express Australia: Delivery Partners](https://www.jtexpress.au/career) – leveringspartnere i hele Australien til sidste-mil-levering og afhentning
 - [J&T Express Australia: About Us](https://www.jtexpress.au/about) – J&T Express-koncernen, 01519.HK, grundlagt i Indonesien i 2015, Sydøstasien og Kina
 - [J&T Express Australia: Privacy Notice](https://www.jtexpress.au/privacy-policy) – virksomhedsnavn og registreret kontor; modtageroplysninger fra afsendere og markedspladser; leveringsbevis, fotos og sms-link; instruktioner mod foto og privatlivskontakt; undersøgelser; leveringsbevis til afsendere; supportleverandører i Malaysia og Filippinerne

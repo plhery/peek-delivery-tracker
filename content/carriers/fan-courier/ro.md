@@ -3,7 +3,7 @@ title: Urmărire colet FAN Courier: AWB, statusuri și FANbox
 description: Urmărește un colet FAN Courier: unde găsești AWB-ul, ce înseamnă statusurile, cât stă coletul în FANbox, ce faci dacă nu ești acasă și cum contactezi FAN.
 slug: fan-courier-urmarire-awb
 published: 2026-10-23
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 FAN Courier se prezintă drept liderul curieratului din România încă din 2006 și a anunțat în iunie 2026 că a ajuns la 3.000 de lockere FANbox în toată țara. Coletul îl urmărești cu numărul AWB pe [pagina de tracking a FAN](https://www.fancourier.ro/awb-tracking/), din linkul primit prin SMS de la FAN sau în aplicația FAN Courier. AWB-ul ți-l dă cine a trimis coletul, de obicei magazinul online. Îl poți lipi și în căsuța de mai sus.
@@ -22,9 +22,9 @@ De unde iei AWB-ul și unde mai vezi coletul:
 
 - **Din emailul sau de pe pagina comenzii**, la magazin. Fără AWB, FAN nu poate verifica nimic în baza de date, așa că te trimite să-l ceri magazinului de la care ai comandat.
 - **Din SMS-ul de la FAN.** Primești un link securizat și un cod de acces: în link vezi intervalul estimat de livrare, PIN-ul și datele curierului. În ziua livrării, un SMS îți spune când vine curierul.
-- **Din aplicația FAN Courier**, unde vezi statusul coletului și, în ziua livrării, numărul de telefon al curierului.
+- **Din aplicația FAN Courier**, unde vezi statusul coletului și, în ziua livrării, numărul de telefon al curierului. Dacă te autentifici, găsești și coletele trimise pe numărul tău de telefon, chiar înainte ca expeditorul să le predea.
 
-Dacă trackerul răspunde `AWB-ul nu a fost gasit.`, verifică întâi cifrele. Dacă îți spune că AWB-ul „a fost înregistrat de către expeditor, însă nu a fost predat curierului” (în engleză, `The AWB has been registered by sender`), magazinul a creat AWB-ul, dar încă nu a dat coletul la FAN.
+Dacă trackerul răspunde `AWB-ul nu a fost gasit.`, verifică întâi cifrele. Dacă îți spune că AWB-ul „a fost înregistrat de către expeditor, însă nu a fost predat curierului” (în engleză, `The AWB has been registered by sender`), magazinul a creat AWB-ul, dar încă nu a dat coletul la FAN. Dacă trebuie să-l lase într-un FANbox, condițiile FAN îi dau 30 de zile calendaristice de la generarea comenzii, în lipsa altui termen în contract.
 
 ## Ce înseamnă statusurile FAN Courier
 
@@ -56,7 +56,7 @@ Dacă nu ești găsit la adresă sau nu ridici coletul la timp, condițiile gene
 
 **FANbox.** Lockerele din spații deschise sunt accesibile 24 de ore din 24, 7 zile din 7; cele din spații cu program limitat, doar în programul acestora. Când coletul ajunge, primești un SMS și, dacă FAN are datele tale, un email și o notificare în aplicație. SMS-ul are un link securizat și un cod de patru cifre: intri în link, introduci codul și vezi PIN-ul. În email și în aplicație ai direct PIN-ul și un cod QR. La locker scanezi codul QR sau introduci PIN-ul pe tabletă.
 
-Ai 36 de ore de la notificare, fără cost. Dacă lockerul iese din funcțiune din motive tehnice și termenul expiră cât e offline, FAN ți-l prelungește gratuit cu 24 de ore după ce lockerul funcționează din nou. Condițiile FANbox spun că, înainte să expire termenul, poți cumpăra din aplicația FAN Courier o prelungire de 24, 48 sau 72 de ore ori de 5 zile. Un colet trimis direct la FANbox și neridicat se întoarce la expeditor. Unul pe care l-ai redirecționat tu la FANbox ajunge, după termen, la cel mai apropiat sediu FAN și stă acolo până la termenul de retur. La locker plătești doar cu cardul, iar după ce ai plătit și s-a deschis caseta nu mai poți refuza coletul. Dacă nu se deschide caseta, sună la 021.9336 sau scrie la fanbox@fancourier.ro.
+Ai 36 de ore de la notificare, fără cost. Dacă lockerul iese din funcțiune din motive tehnice și termenul expiră cât e offline, FAN ți-l prelungește gratuit cu 24 de ore după ce lockerul funcționează din nou. Condițiile FANbox spun că, înainte să expire termenul, poți cumpăra din aplicația FAN Courier o prelungire de 24, 48 sau 72 de ore ori de 5 zile. Tot din aplicație poți activa prelungirea automată, valabilă și pentru coletele următoare. Un colet trimis direct la FANbox și neridicat se întoarce la expeditor. Unul pe care l-ai redirecționat tu la FANbox ajunge, după termen, la cel mai apropiat sediu FAN și stă acolo până la termenul de retur. La locker plătești doar cu cardul, iar după ce ai plătit și s-a deschis caseta nu mai poți refuza coletul. Dacă nu se deschide caseta, sună la 021.9336 sau scrie la fanbox@fancourier.ro.
 
 **Collect Point.** Sunt magazine din rețeaua PayPoint, doar pentru colete deja plătite, de până la 10 kg. Primești prin SMS sau email un cod unic de 5 caractere și adresa magazinului. Mergi cu codul și cu cartea de identitate: fără ele nu primești coletul. Altcineva îl poate ridica în locul tău dacă îi dai codul și vine cu propria carte de identitate. Ai 7 zile calendaristice, apoi coletul se întoarce la expeditor.
 
@@ -97,7 +97,7 @@ Peek nu arată o zi estimată de livrare și nici numele FANbox-ului, și lasă 
 
 ### Cum urmăresc un colet FAN Courier fără AWB?
 
-Pe site-ul FAN nu poți: trackerul cere AWB-ul sau o referință. Cere AWB-ul magazinului sau deschide linkul din SMS-ul de la FAN.
+Pe site-ul FAN nu poți: trackerul cere AWB-ul sau o referință. Cere AWB-ul magazinului, deschide linkul din SMS-ul de la FAN sau autentifică-te în aplicația FAN Courier, care arată coletele trimise pe numărul tău de telefon.
 
 ### Cât timp stă coletul în FANbox?
 

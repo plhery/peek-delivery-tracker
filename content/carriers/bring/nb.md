@@ -3,7 +3,7 @@ title: Posten- og Bring-sporing: nummer, status og hentefrister
 description: Spor pakken fra Posten eller Bring: slik ser sporingsnummeret ut, dette betyr statusene, så lenge venter pakken på hentestedet, og slik når du kundeservice.
 slug: bring-sporing
 published: 2026-10-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Posten og Bring hører til Posten Bring-konsernet og har felles sporing: Posten er merkevaren for privatkunder, Bring for bedrifter. Du sporer pakken på sporing.posten.no, sporing.bring.no eller i Posten-appen, eller du limer inn nummeret i feltet over. Sporingsnummeret får du av nettbutikken, eller på SMS eller e-post fra Posten.
@@ -58,7 +58,7 @@ Noen avsendere tillater ikke at fristen forlenges. Pakker som ikke blir hentet, 
 
 **Legitimasjon.** Ta med ID-kort. Legitimasjon kreves for rekommanderte sendinger og verdisendinger, og noen ganger for pakker. Står det personlig utlevering (PUM), kan bare du hente.
 
-**Hjemlevering.** Har du valgt levering på døren i nettbutikken, kommer pakken mandag til fredag mellom kl. 17 og 21 i byer og tettsteder og på dagtid i resten av landet. Skal pakken til et hentested, kan du likevel få den kjørt hjem: via lenken i meldingen fra Posten mens den er underveis, for 75 kroner, eller fra hentestedet etter at den har kommet fram, for 100 kroner. Hver ekstra pakke fra samme avsender koster 50 kroner. Det gjelder ikke pakker til Pakkeboks eller til et annet hentested enn ditt vanlige, pakker med toll, postoppkrav eller temperaturfølsomt innhold, og heller ikke i Black Week og juletrafikken.
+**Hjemlevering.** Har du valgt levering på døren i nettbutikken, kommer pakken mandag til fredag mellom kl. 17 og 21 i byer og tettsteder (kl. 15–22 rundt Oslo, Stokke og Drammen) og på dagtid i resten av landet. En Pakke i postkassen som ikke får plass, blir satt utenfor døren din, så merk døren med navnet ditt. Skal pakken til et hentested, kan du likevel få den kjørt hjem: via lenken i meldingen fra Posten mens den er underveis, for 75 kroner, eller fra hentestedet etter at den har kommet fram, for 100 kroner. Hver ekstra pakke fra samme avsender koster 50 kroner. Det gjelder ikke pakker til Pakkeboks eller til et annet hentested enn ditt vanlige, pakker med toll, postoppkrav eller temperaturfølsomt innhold, og heller ikke i Black Week og juletrafikken.
 
 ## Pakken er forsinket, borte eller skadet
 

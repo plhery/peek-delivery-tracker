@@ -3,7 +3,7 @@ title: Suivi GOFO Spain : codes GFES et CIES, 3 tentatives
 description: Suis un colis GOFO Spain (GOFO Express) : codes GFES et CIES, statuts espagnols, 3 tentatives, garde 2 semaines, photos POD et contact.
 slug: suivi-gofo-spain
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-24
 ---
 
 GOFO Spain est la filiale espagnole de GOFO, un opérateur logistique du dernier kilomètre fondé aux États-Unis en août 2023 qui collabore avec des prestataires de livraison aux États-Unis, au Canada, en France, aux Pays-Bas, en Italie et en Espagne. En Espagne, GOFO livre pour des marques e-commerce, détaillants et prestataires logistiques ; après trois tentatives de livraison échouées, le colis retourne à son centre de distribution où il est conservé deux semaines. Tu peux vérifier un envoi sur [la page de suivi de GOFO Spain](https://www.gofo.com/es/tracking-results/), ou coller ton numéro de suivi dans le champ ci-dessus.
@@ -41,7 +41,7 @@ D’après [gofo.com/es/en/](https://www.gofo.com/es/en/) et la [FAQ Support cli
 
 - **Trois tentatives et garde de deux semaines :** GOFO Spain indique explicitement qu’un colis retourne au centre de distribution après **trois tentatives de livraison échouées** et y est **conservé en sécurité pendant deux semaines**. Contacte le support avant la fin de ces deux semaines si tu dois convenir de la livraison ou corriger une adresse.
 - **Photos de preuve de livraison (POD) :** pour les colis livrés, le [portail principal de GOFO Spain](https://www.gofo.com/es/) fournit les détails POD comprenant généralement une photo de l’endroit où le colis a été laissé et une description de la remise.
-- **Commandes e-commerce hors UE et douane :** de nombreux colis GOFO Spain viennent de boutiques situées hors de l’Union européenne. Selon la [réforme douanière de la Commission européenne](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en), une commande hors UE d’au plus 150 € paie 3 € de droits de douane par article, et toute commande de ce type la taxe de traitement UE de 2 € par article, sauf perception au paiement par la boutique. Consulte [colis retenu en douane](guide:customs).
+- **Commandes e-commerce hors UE et douane :** de nombreux colis GOFO Spain viennent de boutiques situées hors de l’Union européenne. Selon la [réforme douanière de la Commission européenne](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en), une commande hors UE d’au plus 150 € paie 3 € de droits de douane par type de produit (et non par pièce), et toute commande de ce type la taxe de traitement UE de 2 € par type de produit, sauf perception au paiement par la boutique. Consulte [colis retenu en douane](guide:customs).
 
 ## Colis GOFO Spain manquant, endommagé ou indiqué livré
 

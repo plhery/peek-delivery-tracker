@@ -3,7 +3,7 @@ title: iMile tracking: numbers, statuses, delivery and contact
 description: Track an iMile parcel: tracking number shapes, English status meanings, delivery in the UK, US and Australia, missed attempts and how to contact iMile.
 slug: imile-tracking
 published: 2026-10-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 iMile is an e-commerce delivery company founded in Dubai in 2017. It carries parcels across borders, including from China, clears customs and delivers the last mile with its own couriers in some countries. Track the number on iMile's own page, [imile.com/track](https://www.imile.com/en/track), or in the box above. The number comes from the shop, in your order's shipping details.
@@ -89,7 +89,7 @@ iMile's tracking page has a proof-of-delivery view that asks you to confirm you'
 
 As read on 13 December 2026, iMile lists these channels:
 
-- **iMile Chat**: the chat button at the bottom right of imile.com, or help.imile.com directly, opens Chris, a virtual assistant that answers in English, Arabic, Spanish, Italian, Portuguese, Hungarian or German.
+- **iMile Chat**: the chat button at the bottom right of imile.com, or help.imile.com directly, opens a virtual assistant that answers in English, Arabic, Spanish, Italian, Portuguese, Hungarian or German.
 - **Australia**: hotline +61 272 557 988, email customerservice-aus@imile.me, and +61 423796724 for WhatsApp messages only. Its office is in South Granville NSW 2142.
 - **United Kingdom**: no phone or email. The UK legal notice names only iMile Logistics Co., Ltd. (company number 15652374) and its registered London address.
 - **US, Canada, Ireland**: no contact published.
@@ -136,7 +136,7 @@ Yes. iMile is an e-commerce delivery company founded in Dubai in 2017 that says 
 - [iMile: Legal Notice (Australia)](https://www.imile.com/AU-en/LegalNotice) – iMile Delivery & Logistic Pty Ltd, ACN 664 403 785, address, phone, email
 - [iMile: Legal Notice (United Kingdom)](https://www.imile.com/GB-en/LegalNotice) – iMile Logistics Co., Ltd., company number 15652374, registered address only
 - [iMile: Customer Support](https://www.imile.com/en/CustomerService/CustomerSupport) – contact form and its fields
-- [iMile: iMile Chat](https://help.imile.com/) – virtual assistant Chris and its seven languages
+- [iMile: iMile Chat](https://help.imile.com/) – virtual assistant and its seven languages
 - [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – €3 customs duty per kind of product up to €150 since 1 July 2026, €2 EU handling fee since 1 November 2026
 - [European Commission: Guidance on the €3 customs duty and Union handling fee (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – €2 per kind of product like the €3, whatever the value
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – number shapes, status wordings, what Peek shows

@@ -3,7 +3,7 @@ title: Suivi Matkahuolto : statuts, points relais et contact
 description: Suis un colis Matkahuolto en Finlande : numéro d’envoi, statuts en anglais, codes de retrait, délais de garde, casiers et contact.
 slug: suivi-matkahuolto
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Matkahuolto est un transporteur finlandais disposant de points relais et de casiers à travers toute la Finlande, y compris dans certains magasins K-Market et kiosques R-kioski. Suis un colis sur matkahuolto.fi/tracking (en anglais) ou dans l’application Paketit à l’aide du numéro d’envoi figurant dans l’e-mail de la boutique ou le SMS de Matkahuolto, ou colle-le dans le champ ci-dessus.
@@ -52,7 +52,7 @@ Le suivi Matkahuolto existe en finnois (par défaut), en suédois et en anglais,
 
 **Délai de garde.** 5 jours avant le retour à l’expéditeur ; 14 jours lorsque l’avis arrive par courrier papier faute de téléphone ou d’e-mail. Tu peux acheter 1 à 16 jours supplémentaires dans l’application ou, si tu es inscrit, sur le site web, sauf blocage par l’expéditeur. La page de GLS Finlande donnant 10 jours à ses colis, fie-toi toujours à la date limite de ton avis.
 
-**Changer de point.** Une fois gratuitement dans l’application : avant que Matkahuolto n’ait le colis selon sa FAQ anglaise, ou à réception du premier avis selon sa page suédoise ; pas pendant le transit. Après l’avis d’arrivée, tu peux acheter un transfert.
+**Changer de point.** Une fois gratuitement dans l’application, dès que le colis y apparaît et avant que Matkahuolto ne l’ait reçu ; pas pendant le transit. Après l’avis d’arrivée, tu peux seulement acheter un transfert.
 
 **Livraison à domicile.** Les *Home Parcels* sont livrés en semaine de 8 h à 18 h (heure finlandaise) ; les *Business Parcels* et colis [FedEx](carrier:fedex) en semaine de 8 h à 16 h (heure finlandaise), sans préavis. L’avis indique le jour prévu, que tu peux décaler sur l’un des cinq jours ouvrés suivants le jour même de sa réception. Le colis est déposé dans un endroit sûr et abrité près de la porte ; si c’est impossible et que tu es injoignable, il va dans un point relais proche le jour ouvré suivant.
 
@@ -124,7 +124,7 @@ En règle générale 1 à 2 jours ouvrés vers les casiers et points relais, et 
 - [Matkahuolto : Usein kysyttyä](https://www.matkahuolto.fi/usein-kysyttya) – tarif du numéro, trois jours ouvrés, Business Parcels et FedEx 8 h à 16 h, formulaire
 - [Matkahuolto : Seuraa pakettisi matkaa](https://www.matkahuolto.fi/asiakaspalvelu/paketit/seuraa-paketin-matkaa) – un peu plus d’une semaine depuis l’étranger, lien de paiement pour frais de retour expéditeur
 - [Matkahuolto : Track the parcel](https://www.matkahuolto.fi/tracking) – suivi en anglais, finnois et suédois, libellés des statuts
-- [Matkahuolto : Ta emot paket](https://www.matkahuolto.fi/paket/ta-emot-paket) – en suédois : changement gratuit de point au premier avis d’arrivée
+- [Matkahuolto : Ta emot paket](https://www.matkahuolto.fi/paket/ta-emot-paket) – en suédois : changement de point dans l’application
 - [Matkahuolto : Spåra ditt paket](https://www.matkahuolto.fi/kundservice/paket/spara-ditt-paket) – en suédois : tous les colis sous trois jours
 - [Matkahuolto : Åland Post blir Matkahuoltos nya transportpartner på Åland](https://www.matkahuolto.fi/news/%C3%85land%20Post%20blir%20Matkahuoltos%20nya%20transportpartner%20p%C3%A5%20%C3%85land) – en suédois : Åland Post sur Åland depuis le 1er octobre 2026
 - [GLS Finlande : Lähetysseuranta](https://gls-group.com/FI/fi/laehetysseuranta.html) – points Matkahuolto, Finland parcel number, 10 jours

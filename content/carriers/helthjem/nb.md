@@ -3,7 +3,7 @@ title: Helthjem sporing — sporingsnummer, statuser og hentested
 description: Spor Helthjem-pakker i Norge: 18- og 20-sifrede numre, nattlevering på dørmatten, hentested, overlevering til PostNord, manglende pakker og kontakt.
 slug: helthjem-sporing
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-24
 ---
 
 **Helthjem** (*Helthjem Netthandel AS*, registrert i Oslo — [Brønnøysundregistrene](https://virksomhet.brreg.no/nb/oppslag/enheter/914919010)) er en norsk pakketjeneste for nettbutikker som legger pakker på dørmatten eller i postkassen, også på nattrunder, eller sender dem til et hentested. Lim inn sporingsnummeret i feltet øverst for å følge pakken din, eller søk direkte på `helthjem.no`.
@@ -49,7 +49,7 @@ Helthjems sporingsside viser pakkens status, skanninger med sted, beregnet lever
 
 - **Hvem som leverer:** I 2023 solgte Helthjem pakkelevering til nettbutikker og ga pakkene til avisdistributørene i Helthjem-nettverket, som alle leverte seks dager i uken. Større pakker som ikke kunne settes ved døren, gikk med [PostNord](carrier:postnord).
 - **Nattrunder:** Dagen før hjemmelevering melder Helthjem gjerne `Planlagt levering natt til ...` — det betyr at pakken er booket på runden natt til den angitte datoen, ikke at budet allerede står utenfor.
-- **Levering på dørmatte eller i postkasse:** Den siste meldingen angir om pakken er lagt på dørmatten eller i postkassen. Helthjems sporingsside kan vise et bilde av leveringen; Peek viser det ikke, så se der.
+- **Levering på dørmatte eller i postkasse:** Den siste meldingen angir om pakken er lagt på dørmatten eller i postkassen. For de fleste hjemleveringer tar budet et bilde av hvor pakken ble lagt. Du ser det på Helthjems sporingsside når du er logget inn med Vipps; Peek viser det ikke.
 - **Hentested:** I 2023 delte Helthjem ut pakker i butikker: for store pakker, for dem som heller ville hente selv, og der distributørene ikke leverte. En pakke som sendes dit i stedet for hjem til deg, får `På vei til hentested`, og Helthjem setter en ny etikett med nytt nummer på den; nummeret ditt finner den fortsatt. Når den er klar, endres statusen til `Klar til henting`, og Helthjems side viser hentestedet og adressen. Hentes ikke pakken i tide, følger `Pakke ikke hentet`, og den går tilbake til butikken.
 - **PostNord-pakker og pakker fra Kina via 4PX:** Når Helthjem markerer en pakke som et PostNord-produkt, sender Helthjems sporingsside deg videre til sporingen hos [PostNord](carrier:postnord) med sendingsnummeret. En `Parcel arrival notified`-linje i historikken hos 4PX er Helthjems melding om at butikken har meldt pakken, videreformidlet på engelsk når 4PX overleverer den.
 
@@ -60,7 +60,7 @@ Helthjems sporingsside viser pakkens status, skanninger med sted, beregnet lever
 - **Mistet, skadet eller forsinket:** Det er nettbutikken som er Helthjems oppdragsgiver. [Forbrukerrådet](https://www.forbrukerradet.no/forside/okonomi-og-betaling/netthandel-misfornoyd/) anbefaler å klage til selger først; med en norsk nettbutikk kan saken deretter bringes inn for Forbrukertilsynet til mekling, og ved betaling med kredittkort har du lovfestet rett til å kreve pengene tilbake fra banken dersom varen ikke kommer frem ([lost parcel](guide:lost-parcel)).
 - **Returnert eller kansellert:** Ved `Pakke ikke hentet`, `Returneres` eller `Pakken er kansellert` kontakter du nettbutikken for refusjon eller ny utsending.
 
-> **Advarsel mot SMS-svindel:** [Nkom](https://nkom.no/aktuelt/slik-kan-du-avslore-sms-svindel) advarer mot å klikke på lenker i pakke-SMS som leder til falske sider og ber om kortopplysninger — vær ekstra kritisk dersom adressen ikke slutter på `.no`. [Politiet](https://www.politiet.no/rad/beskytt-deg-mot-svindel-og-id-tyveri) råder til å skrive inn nettsiden selv i nettleseren ([delivery scam texts](guide:delivery-scam-texts)).
+> **Advarsel mot SMS-svindel:** Helthjem ber aldri om kortinformasjon på SMS eller e-post, og du skal aldri betale noe mer når Helthjem først har fått pakken. [Nkom](https://nkom.no/aktuelt/slik-kan-du-avslore-sms-svindel) advarer mot å klikke på lenker i pakke-SMS som leder til falske sider og ber om kortopplysninger — vær ekstra kritisk dersom adressen ikke slutter på `.no`. [Politiet](https://www.politiet.no/rad/beskytt-deg-mot-svindel-og-id-tyveri) råder til å skrive inn nettsiden selv i nettleseren ([delivery scam texts](guide:delivery-scam-texts)).
 
 ## Spor Helthjem med Peek
 
@@ -78,7 +78,7 @@ Mens du har pakken åpen i Peek, eller på leveringsdagen med varsler slått på
 
 ## Kontakt Helthjem kundeservice
 
-Helthjems eget nettsted, helthjem.no, har en hjelpe- og kontaktside (`helthjem.no/kontakt-oss`). Gjelder henvendelsen selve bestillingen, refusjon, erstatning eller ny utsending, kontakter du nettbutikken som sendte pakken: det er den som booket Helthjem.
+Ring 400 64 009 (mandag–fredag kl. 8–16) eller bruk chatten på [helthjem.no/kontakt-oss](https://helthjem.no/kontakt-oss): der svarer kundeservice mandag–fredag kl. 8–16 og lørdag kl. 8–13, og en chatbot hele døgnet. Ha sporingsnummeret eller hentekoden klar. Gjelder henvendelsen selve bestillingen, refusjon, erstatning eller ny utsending, kontakter du nettbutikken som sendte pakken: det er den som booket Helthjem.
 
 ## Ofte stilte spørsmål
 
@@ -96,7 +96,7 @@ Enten har ikke Helthjem mottatt pakken ennå, Helthjem har ikke lenger nummeret,
 
 ### Hvordan kontakter jeg Helthjem ved manglende eller skadet pakke?
 
-Bruk kontaktsiden på `helthjem.no` for leveringsspørsmål, og kontakt alltid nettbutikken først for reklamasjon, erstatning eller ny vare.
+Ring 400 64 009 (mandag–fredag kl. 8–16) eller bruk chatten på [helthjem.no/kontakt-oss](https://helthjem.no/kontakt-oss) for leveringsspørsmål, og kontakt alltid nettbutikken først for reklamasjon, erstatning eller ny vare.
 
 :::sources
 - [Brønnøysundregistrene — Helthjem Netthandel AS](https://virksomhet.brreg.no/nb/oppslag/enheter/914919010)

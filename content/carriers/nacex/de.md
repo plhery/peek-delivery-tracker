@@ -87,7 +87,7 @@ Bei Verbraucherkäufen in der EU haftet laut *Your Europe* der Onlinehändler f�
 Auf seinen spanischen Kontaktseiten nennt NACEX folgende Kanäle (ohne veröffentlichte Servicezeiten):
 
 - **Telefon (Spanien und Andorra):** `+34 919 34 10 05` oder `900 100 000` (Letztere innerhalb Spaniens laut NACEX-FAQ und CNMC kostenlos aus Fest- und Mobilnetz; ob die Nummer aus dem Ausland erreichbar ist, sagt NACEX nicht).
-- **E-Mail:** `atencion.cliente@nacex.com` (sowie `shop@nacex.com` auf der Kontaktseite).
+- **E-Mail:** `atencion.cliente@nacex.com`; für Portugal `atencao.cliente@nacex.com` und kostenlos `800 200 077` ([nacex.pt](https://www.nacex.pt/irContactenosContacto.do)).
 - **Live-Chat:** auf der [NACEX-Kontaktseite](https://www.nacex.es/irContactenosContacto.do) (*„Chatee ahora con nuestros agentes“*).
 - **Lokale Agenturen:** Adressen und Öffnungszeiten im [NACEX-Punktefinder](https://www.nacex.es/irCerca.do).
 - **Reklamationen:** Hinweise für Auftraggeber auf der [NACEX-Reklamationsseite](https://www.nacex.es/irReclamaciones.do) (erste Prüfung binnen 48 Arbeitsstunden, angestrebter Abschluss binnen 7 Kalendertagen je nach Vorgang).

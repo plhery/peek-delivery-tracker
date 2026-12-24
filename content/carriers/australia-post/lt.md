@@ -3,7 +3,7 @@ title: Australia Post sekimas: numeriai, būsenos ir paštomatai
 description: Sekite Australia Post siuntą: kur rasti numerį, ką reiškia būsenos, atsiėmimas pašte ir Parcel Locker, vėlavimai ir kontaktai.
 slug: australia-post-siuntos-sekimas
 published: 2026-12-04
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Australia Post yra Australijos nacionalinė pašto tarnyba. Sekite siuntą adresu [auspost.com.au/mypost/track](https://auspost.com.au/mypost/track), programėlėje AusPost arba įklijavę numerį aukščiau esančiame laukelyje, be paskyros. Numeris ateina iš siuntėjo: iš parduotuvės užsakymo patvirtinimo, el. laiško iš Australia Post arba jūsų pašto skyriaus kvito.
@@ -87,7 +87,7 @@ Kaip nurodyta svetainėje auspost.com.au:
 
 StarTrack, Australia Post kurjerių ir krovinių padalinys, turi savo telefono liniją (13 23 45) ir užklausos formas; jo siuntos sekamos per tą patį tinklą ir taip pat rodomos programėlėje AusPost.
 
-> Australia Post niekada neskambina, nerašo SMS ir nesiunčia el. laiškų, prašydama neįgaliotų asmens ar finansinių duomenų arba mokėjimo, kurio nesitikite. Netikros SMS mini „redelivery fee“, jūsų pašto kodo patvirtinimą arba vairuotoją, neradusį saugios vietos, o kai kurios ateina siuntėjo vardu „AusPost“. Persiųskite jas adresu scams@auspost.com.au.
+> Australia Post niekada neskambina, nerašo SMS ir nesiunčia el. laiškų, prašydama neįgaliotų asmens ar finansinių duomenų arba mokėjimo, kurio nesitikite. Netikros SMS mini „redelivery fee“, jūsų pašto kodo patvirtinimą arba vairuotoją, neradusį saugios vietos, o kai kurios ateina siuntėjo vardu „AusPost“. Persiųskite jas adresu scams@auspost.com.au. 2026 m. gruodžio 4 d. Australia Post nustatė, kad kažkas be leidimo prisijungė prie dalies klientų vardų ir pavardžių, adresų ir el. pašto adresų; banko ar kortelių duomenų tarp jų nebuvo ([pranešimas anglų kalba](https://auspost.com.au/disruptions-and-updates/domestic-service-updates/cyber-security-incident)). Todėl netikra žinutė, kurioje prašoma pinigų ar duomenų, gali atrodyti įtikinamiau nei įprastai.
 
 ## Australia Post siuntų sekimas su Peek
 

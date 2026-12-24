@@ -3,7 +3,7 @@ title: SEUR siuntos sekimas: numeriai, būsenos ir Pickup punktai
 description: Sekite SEUR siuntą Ispanijoje: kaip atrodo numeris, ką reiškia ispaniškos SEUR būsenos, Pickup punktai, praleisti pristatymai ir pagalba.
 slug: seur-siuntos-sekimas
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 SEUR yra Ispanijos siuntų ir skubių pervežimų vežėjas, priklausantis „Geopost“ grupei, kuri taip pat valdo DPD. Sekti siuntą be paskyros galite SEUR sekimo puslapyje miSEUR svetainėje seur.com, naudodami SEUR sekimo nuorodą arba įklijavę numerį į aukščiau esantį laukelį.
@@ -70,7 +70,7 @@ Pažymėta kaip pristatyta, bet pas jus jos nėra? Jei sekimas nurodo `EL ENVÍO
 
 Norėdami susisiekti su SEUR klientų aptarnavimu, eikite į miSEUR pagalbos skiltį svetainėje seur.com.
 
-> 2021 m. vasario mėn. Ispanijos nacionalinis kibernetinio saugumo institutas INCIBE įspėjo apie suklastotas SMS žinutes su SEUR pavadinimu: nuoroda vedė į SEUR svetainės kopiją, kurioje buvo prašoma nedidelio mokėjimo, siekiant pavogti kortelės duomenis. Instituto patarimas: nespauskite nuorodos, patys įveskite SEUR adresą naršyklėje siuntai patikrinti, o jei įvedėte kortelės duomenis, kuo greičiau susisiekite su savo banku.
+> 2021 m. vasario mėn. Ispanijos nacionalinis kibernetinio saugumo institutas INCIBE įspėjo apie suklastotas SMS žinutes su SEUR pavadinimu: nuoroda vedė į SEUR svetainės kopiją, kurioje buvo prašoma nedidelio mokėjimo, siekiant pavogti kortelės duomenis. Instituto patarimas: nespauskite nuorodos, patys įveskite SEUR adresą naršyklėje siuntai patikrinti, o jei įvedėte kortelės duomenis, kuo greičiau susisiekite su savo banku. 2026 m. gruodžio 11 d. SEUR patvirtino, kad kažkas be leidimo prisijungė prie asmens duomenų: tai gali būti vardai ir pavardės, pašto adresai, telefono numeriai ir el. pašto adresai ([SEUR pranešimas ispanų kalba](https://www.seur.com/es/informacion-servicios/)). Todėl netikra žinutė, kurioje prašoma pinigų ar duomenų, gali atrodyti įtikinamiau nei įprastai.
 
 ## SEUR siuntų sekimas su „Peek“
 

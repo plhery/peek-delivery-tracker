@@ -3,7 +3,7 @@ title: Seguimento Helthjem: estados, pontos de recolha e contacto
 description: Acompanha uma encomenda Helthjem na Noruega: onde está o número, estados noruegueses traduzidos, entregas noturnas, levantamento e contactos.
 slug: seguimento-helthjem
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-24
 ---
 
 A Helthjem é um serviço norueguês de entregas para lojas online: deixa encomendas no tapete da porta ou na caixa de correio, incluindo em voltas noturnas, ou envia-as para um ponto de levantamento. Cola o número na caixa acima para acompanhar a tua; o site da Helthjem, `helthjem.no`, também tem rastreador. Como os estados surgem em norueguês, encontras as traduções abaixo.
@@ -53,7 +53,7 @@ A página da Helthjem exibe o estado, os registos com localidade, o dia previsto
 
 **Voltas noturnas.** Na véspera de uma entrega ao domicílio, a Helthjem marca a encomenda para uma volta noturna: `Planlagt levering natt til 8. oktober!` significa saída na noite que antecede 8 de outubro. Nesse momento ainda não está com o estafeta.
 
-**Onde fica.** No tapete (`Pakken er levert på dørmatten din!`) ou na caixa de correio (`Pakken er levert i postkassen din!`). A página da Helthjem pode mostrar uma foto da entrega; o Peek não a mostra, pelo que deves consultar lá.
+**Onde fica.** No tapete (`Pakken er levert på dørmatten din!`) ou na caixa de correio (`Pakken er levert i postkassen din!`). Em geral, o estafeta tira uma fotografia do local onde a deixou: podes vê-la na página de seguimento da Helthjem se iniciares sessão com o Vipps. O Peek não a mostra.
 
 **Pontos de levantamento (*hentested*).** Em 2023 a Helthjem entregava encomendas em lojas parceiras para volumes grandes, destinatários que preferiam levantar e zonas fora da cobertura dos distribuidores. Uma encomenda desviada para lá mostra `På vei til hentested` e recebe uma nova etiqueta com novo número; o teu número inicial continua a encontrá-la. Quando fica disponível passa a `Klar til henting`, mostrando nome e morada na página da Helthjem. Se não for levantada a tempo surge `Pakke ikke hentet` e volta para a loja.
 
@@ -73,9 +73,9 @@ A página da Helthjem exibe o estado, os registos com localidade, o dia previsto
 
 ## Apoio ao cliente e contacto da Helthjem
 
-O site `helthjem.no` tem página de ajuda e contacto. Quando passam quatro dias sem novos registos antes da distribuição, a nota do Peek liga diretamente para lá como «Pede ajuda a Helthjem». Para o pedido, reembolso ou reclamação, contacta a loja que contratou a Helthjem.
+Podes contactar a Helthjem, em norueguês, pelo 400 64 009 (de segunda a sexta, das 8:00 às 16:00, hora da Noruega) ou pelo chat em [helthjem.no/kontakt-oss](https://helthjem.no/kontakt-oss): respondem pessoas de segunda a sexta, das 8:00 às 16:00, e ao sábado, das 8:00 às 13:00, e um chatbot 24 horas por dia. Tem à mão o número de seguimento ou o código de levantamento. Quando passam quatro dias sem novos registos antes da distribuição, a nota do Peek liga diretamente para lá como «Pede ajuda a Helthjem». Para o pedido, reembolso ou reclamação, contacta a loja que contratou a Helthjem.
 
-> A Nkom, autoridade norueguesa das comunicações, aconselha desconfiar de todas as ligações em SMS, mesmo à espera de uma encomenda: conduzem a páginas falsas que pedem dados de cartão, e uma ligação em nome de uma empresa norueguesa sem domínio `.no` merece cuidado redobrado. A polícia recomenda pesquisar o site por iniciativa própria em vez de clicar na ligação. Mais em [SMS fraudulentos de entregas](guide:delivery-scam-texts).
+> A Helthjem avisa que nunca pede dados de cartão por SMS ou e-mail nem cobra mais nada depois de ter a tua encomenda. A Nkom, autoridade norueguesa das comunicações, aconselha desconfiar de todas as ligações em SMS, mesmo à espera de uma encomenda: conduzem a páginas falsas que pedem dados de cartão, e uma ligação em nome de uma empresa norueguesa sem domínio `.no` merece cuidado redobrado. A polícia recomenda pesquisar o site por iniciativa própria em vez de clicar na ligação. Mais em [SMS fraudulentos de entregas](guide:delivery-scam-texts).
 
 ## Seguir uma encomenda Helthjem com o Peek
 
@@ -107,7 +107,7 @@ Ou a Helthjem não conhece o número ou já não o guarda, ou pertence a outra t
 
 ### Como contacto a Helthjem?
 
-Pela página de ajuda e contacto em `helthjem.no`. Para reembolsos e reclamações, contacta a loja que enviou a encomenda.
+Liga para o 400 64 009 (de segunda a sexta, das 8:00 às 16:00, hora da Noruega) ou usa o chat em [helthjem.no/kontakt-oss](https://helthjem.no/kontakt-oss). Para reembolsos e reclamações, contacta a loja que enviou a encomenda.
 
 :::sources
 - [Brønnøysund Register Centre: Helthjem Netthandel AS](https://virksomhet.brreg.no/nb/oppslag/enheter/914919010) – empresa em Oslo, serviços postais e de estafeta

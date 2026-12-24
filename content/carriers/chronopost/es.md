@@ -82,7 +82,7 @@ Además de la página de contacto en chronopost.fr, La Poste Groupe, Geopost y P
 
 Si una reclamación escrita, fechada y firmada a Chronopost lleva dos meses sin respuesta o esta no te convence, puedes acudir al *Médiateur du Groupe La Poste* dentro del año siguiente a la reclamación.
 
-> Pickup alerta de SMS y correos falsos que piden gastos de aduana o franqueo, enlazan fuera del sitio oficial o meten prisa («última oportunidad»). No abras el enlace: consulta el envío en la web oficial. Ver [SMS falsos de reparto](guide:delivery-scam-texts).
+> Pickup alerta de SMS y correos falsos que piden gastos de aduana o franqueo, enlazan fuera del sitio oficial o meten prisa («última oportunidad»). No abras el enlace: consulta el envío en la web oficial. Reenvía los correos dudosos en nombre de Chronopost a abuse@chronopost.fr. Ver [SMS falsos de reparto](guide:delivery-scam-texts).
 
 ## Seguir un paquete de Chronopost con Peek
 

@@ -3,10 +3,10 @@ title: Rastreamento J&T Express UK: códigos JTUK e status
 description: Rastreie encomendas da J&T Express UK no Reino Unido: formato JTUK de 16 caracteres, status explicados, taxas de importação, atrasos e suporte.
 slug: rastreamento-jt-express-uk
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
-A J&T Express UK realiza entregas de encomendas no Reino Unido. Se uma loja despachou seu pedido com a J&T, o código começa por `JTUK`: cole-o na caixa acima ou consulte no rastreador da própria J&T em www.jtexpress.uk/tracking. Quem fornece o número é a loja, no e-mail de envio ou na página do pedido. Como o Peek não conseguiu ler o site da J&T Express UK, esta página se baseia no que o código do Peek conhece sobre o rastreador da J&T e em fontes oficiais britânicas.
+A J&T Express UK realiza entregas de encomendas no Reino Unido. Se uma loja despachou seu pedido com a J&T, o código começa por `JTUK`: cole-o na caixa acima ou consulte no rastreador da própria J&T em www.jtexpress.uk/tracking. Quem fornece o número é a loja, no e-mail de envio ou na página do pedido. Se houver problema com o pedido, comece pela loja; o atendimento da J&T Express UK responde pelo +44 (0)333 888 0016 e por support@jtexpress.uk.
 
 ## Como é o código de rastreamento da J&T Express UK
 
@@ -51,9 +51,9 @@ Nos históricos conhecidos pelo Peek, o próprio entregador da J&T sai para entr
 
 **Problema de endereço.** Após `The delivery address is incomplete or incorrect.`, confira o endereço no pedido. Se faltar complemento ou código postal, avise a loja imediatamente: foi ela quem enviou os dados à J&T. Veja [como alterar um endereço de entrega](guide:change-delivery-address) e [entrega não realizada](guide:missed-delivery).
 
-**Tentativas, local seguro e pontos de retirada.** Como o Peek não conseguiu ler o site da J&T Express UK, esta página não detalha quantas tentativas a J&T faz, se deixa com vizinhos ou em local seguro, nem por quantos dias guarda pacotes não entregues — pergunte à loja ou verifique suas mensagens de entrega.
+**Tentativas, local seguro e pontos de retirada.** Para uma encomenda que consta como entregue, as [perguntas frequentes da J&T Express UK](https://www.jtexpress.uk/faq) apontam locais seguros (junto à porta, caixa de correio, garagem, jardim ou recepção) e um familiar, vizinho ou funcionário do prédio, então a J&T pode deixá-la ali. Elas não dizem quantas vezes a J&T tenta a entrega nem por quanto tempo um ponto de retirada guarda o pacote: pergunte à loja ou verifique suas mensagens de entrega.
 
-**Compras vindas de fora do Reino Unido.** Segundo o portal GOV.UK, a transportadora contata você caso haja IVA, imposto de importação ou taxas devidas, enviando cobrança discriminada; normalmente guarda o pacote por cerca de 3 semanas antes de devolver sem pagamento. Para compras pessoais de até £135 (exceto produtos sujeitos a imposto especial, como álcool, tabaco ou vapes), o vendedor já inclui o IVA no preço. Acima de £135, você paga IVA à transportadora antes da entrega ou na retirada, mais eventuais direitos aduaneiros conforme produto e origem. A Irlanda do Norte tem regras próprias. O Peek não pôde confirmar como a J&T cobra encargos de importação. Saiba mais em [encomendas retidas na alfândega](guide:customs).
+**Compras vindas de fora do Reino Unido.** Segundo o portal GOV.UK, a transportadora contata você caso haja IVA, imposto de importação ou taxas devidas, enviando cobrança discriminada; normalmente guarda o pacote por cerca de 3 semanas antes de devolver sem pagamento. Para compras pessoais de até £135 (exceto produtos sujeitos a imposto especial, como álcool, tabaco ou vapes), o vendedor já inclui o IVA no preço. Acima de £135, você paga IVA à transportadora antes da entrega ou na retirada, mais eventuais direitos aduaneiros conforme produto e origem. A Irlanda do Norte tem regras próprias. As perguntas frequentes da J&T Express UK não dizem como a J&T cobra encargos de importação. Saiba mais em [encomendas retidas na alfândega](guide:customs).
 
 ## Encomenda da J&T Express UK atrasada, extraviada ou devolvida
 
@@ -63,15 +63,15 @@ A loja escolheu a J&T, portanto em compras online ela é seu primeiro contato. P
 
 **Ainda sem rastreamento.** Códigos ainda desconhecidos pelo rastreador da J&T exibem "Aguardando J&T Express UK" — a loja pode gerar o número antes de postar. Se após dois dias a J&T seguir sem reconhecer e nenhum outro serviço responder, o Peek avisa e acrescenta que uma encomenda do exterior pode levar dias para aparecer. Em uma conta Peek, o código só volta a ser verificado 3 e 7 dias depois de adicionado, e deixa de ser verificado após 14 dias, a menos que a encomenda seja atualizada manualmente ou o link dela seja aberto. Confira o código com a loja e pergunte se já foi despachado.
 
-**Entregue, mas não chegou.** Olhe ao redor da porta e pergunte a familiares e vizinhos; depois acione a loja. Pela lei acima, o risco é dela até você ou alguém autorizado receber — peça reembolso ou reenvio. Veja [encomenda entregue mas não recebida](guide:delivered-not-received).
+**Entregue, mas não chegou.** Olhe ao redor da porta, na caixa de correio, na garagem e no jardim e pergunte a familiares, vizinhos e na recepção. Se não encontrar, avise o atendimento da J&T (+44 (0)333 888 0016) e a loja. Pela lei acima, o risco é dela até você ou alguém autorizado receber — peça reembolso ou reenvio. Veja [encomenda entregue mas não recebida](guide:delivered-not-received).
 
-**Extravio ou dano.** Peça reembolso ou substituição à loja informando o código de rastreamento. O Peek não conseguiu ler as regras de reclamação da J&T; veja [encomendas extraviadas](guide:lost-parcel) e [encomendas danificadas](guide:damaged-parcel).
+**Extravio ou dano.** Peça reembolso ou substituição à loja informando o código de rastreamento. Segundo suas perguntas frequentes, a J&T transporta alguns itens sem indenizar perda, dano ou atraso, como vidro, cerâmica, quadros e danos internos em eletrônicos. Veja [encomendas extraviadas](guide:lost-parcel) e [encomendas danificadas](guide:damaged-parcel).
 
 **Devolvida.** Se retornar à loja após uma entrega não realizada, cabe à loja decidir sobre reembolso ou novo envio. Veja [devolvida ao remetente](guide:returned-to-sender).
 
 ## Atendimento e contato da J&T Express UK
 
-Como o Peek não conseguiu ler o site da J&T Express UK, esta página não lista telefone, e-mail ou chat — o Peek só mostra contatos lidos nas páginas da própria transportadora. O registro britânico *Companies House* indica sede legal em c/o TMF Group, 13th Floor, One Angel Court, London EC2R 7HJ (endereço societário junto a escritório terceirizado, não um balcão de encomendas).
+Segundo a [página de contato da J&T Express UK](https://www.jtexpress.uk/contact), o atendimento responde pelo +44 (0)333 888 0016 (segunda a sexta, das 8h às 20h, horário britânico, exceto feriados), por e-mail em support@jtexpress.uk e pelo botão "Live Chat" do site. A J&T Express avisa que nunca pede por e-mail, SMS ou telefone dados do cartão, acesso ao banco on-line, códigos de uso único ou senhas. O registro britânico *Companies House* indica sede legal em c/o TMF Group, 13th Floor, One Angel Court, London EC2R 7HJ (endereço societário junto a escritório terceirizado, não um balcão de encomendas).
 
 Comece sempre pela loja que contratou o envio (ou pelo suporte do pedido no marketplace). O rastreador da própria J&T fica em www.jtexpress.uk/tracking.
 
@@ -105,7 +105,7 @@ Confira se começa por `JTUK` seguido de 12 dígitos: códigos de outras redes d
 
 ### Como entrar em contato com a J&T Express UK?
 
-Procure a loja primeiro: foi ela quem contratou o frete. Como o Peek não conseguiu ler o site da J&T Express UK, esta página não informa telefone nem e-mail.
+Procure a loja primeiro: foi ela quem contratou o frete. Você também pode falar com a J&T Express UK pelo +44 (0)333 888 0016 (segunda a sexta, das 8h às 20h, horário britânico, exceto feriados), por support@jtexpress.uk ou pelo Live Chat em jtexpress.uk.
 
 :::sources
 - [Companies House: J&T EXPRESS UK LTD](https://find-and-update.company-information.service.gov.uk/company/16920174) – empresa privada ativa, constituída em 18 de dezembro de 2025, ramo de atividade e sede registrada

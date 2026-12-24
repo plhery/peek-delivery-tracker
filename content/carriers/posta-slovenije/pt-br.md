@@ -3,7 +3,7 @@ title: Rastreamento Pošta Slovenije: correio da Eslovênia e locker
 description: Rastreie encomendas da Pošta Slovenije (Correio da Eslovênia): código de 13 caracteres, status explicados, PS Paketomat, alfândega, reclamações e contato.
 slug: rastreamento-posta-slovenije
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A Pošta Slovenije (Post of Slovenia em inglês) é o serviço postal nacional da Eslovênia. Você pode rastrear uma encomenda na [página MojaPošta](https://moja.posta.si/tracking), que oferece opção em inglês, pelo aplicativo MojaPošta ou colando o código na caixa acima. O número geralmente vem na mensagem do remetente, como o e-mail de envio da loja.
@@ -61,7 +61,7 @@ Passado esse prazo, a encomenda retorna ao remetente.
 
 A Pošta Slovenije entrega a maioria dos objetos domésticos no dia seguinte à postagem (D+1) e no máximo em três dias (D+3). O rastreamento internacional depende do envio de dados pelo correio do outro país. Se nada mudar por dias, veja [rastreamento que não atualiza](guide:tracking-not-updating).
 
-**Alfândega.** Compras vindas de fora da UE passam por desembaraço aduaneiro. Quando a Pošta Slovenije pedir informações, envie rapidamente, de preferência online. A taxa de despacho para itens até €150 é de €6,50 pagando online ou €9,00 na entrega; a Administração Financeira (FURS) acrescenta um direito aduaneiro temporário de €3 por tipo de item mais IVA. Veja [encomendas retidas na alfândega](guide:customs).
+**Alfândega.** Compras vindas de fora da UE passam por desembaraço aduaneiro. Quando a Pošta Slovenije pedir informações, envie rapidamente, de preferência online. A taxa de despacho para itens até €150 é de €6,50 pagando online ou €9,00 na entrega; a Administração Financeira (FURS) acrescenta um direito aduaneiro temporário de €3 por tipo de item, [uma taxa de manuseio da UE de €2 por tipo de item](https://www.gov.si/novice/2026-10-15-za-spletne-posiljke-iz-drzav-zunaj-evropske-unije-dodatna-pristojbina-dveh-evrov/) desde 1º de novembro de 2026 e o IVA. Veja [encomendas retidas na alfândega](guide:customs).
 
 **Reclamações.** Confira o status novamente e registre o pedido online após login em posta.si ou numa agência (formulário P-105 nacional, CN-08 internacional) em até 3 meses da postagem (6 meses para internacionais). Comunique danos ou falta de conteúdo imediatamente — ou em até 30 dias da entrega — mantendo a embalagem. O destinatário pode reclamar no lugar do remetente. A Pošta Slovenije responde por escrito em até 15 dias (2 meses para internacionais); sem resposta no prazo, cabe recurso à reguladora AKOS nos 15 dias seguintes.
 
@@ -96,7 +96,7 @@ Sim, usando o número postal internacional: o rastreador passa a exibir o objeto
 
 ### Por quanto tempo a Pošta Slovenije guarda um pacote?
 
-8 dias na agência para a maioria das compras online (MojPaket) e 15 dias para objetos postais universais. Num PS Paketomat, cerca de 60 horas e depois mais 5 dias numa agência.
+8 dias na agência para as encomendas MojPaket, que as lojas postam sob contrato, e 15 dias para objetos postais universais. Num PS Paketomat, 60 horas e depois mais 5 dias numa agência.
 
 ### Por que meu pacote diz "picked up" se ainda não recebi?
 

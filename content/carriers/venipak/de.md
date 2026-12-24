@@ -3,7 +3,7 @@ title: Venipak Sendungsverfolgung: Status, Automaten und Kontakt
 description: Verfolge ein Venipak-Paket in Litauen, Lettland oder Estland: Sendungsnummer, Status, Paketautomaten, Abholstellen, verpasste Zustellung und Kontakt.
 slug: venipak-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Venipak ist ein Kurierdienst, der Pakete für Online-Shops in Litauen, Lettland und Estland an deine Haustür, an einen seiner Paketautomaten oder an eine Abholstelle liefert. Gib die Sendungsnummer auf der Venipak-Trackingseite deines Landes ein oder füge sie oben in das Feld ein. Die Nummer bekommst du vom Shop oder in Litauen per SMS von Venipak.
@@ -51,7 +51,7 @@ Venipak veröffentlicht keine Statusliste, und ein eigener Status für fehlgesch
 
 **Adresse ändern.** Möglich ab dem Werktag nach der Abholung durch den Fahrer: Sende die neue Adresse per E-Mail an den Kundenservice oder rufe an; die Zustellung erfolgt dann einen Werktag später. Laut der litauischen FAQ ist eine Änderung sogar noch am Zustelltag selbst möglich, wobei die Lieferung auf den nächsten Werktag verschoben wird.
 
-**Paketautomaten.** Sobald das Paket im Fach liegt, kommt eine SMS; in Estland eine SMS oder eine E-Mail, je nachdem, welche Kontaktdaten der Absender angegeben hat. Hole das Paket innerhalb von 3 bis 5 Kalendertagen ab (das genaue Datum steht in der Nachricht) — mit der PIN aus der SMS oder dem QR-Code aus der E-Mail. Ist der gewünschte Automat gestört oder kein passendes Fach frei, landet das Paket im nächstgelegenen verfügbaren Automaten; achte auf die Benachrichtigung.
+**Paketautomaten.** Sobald das Paket im Fach liegt, kommt eine SMS oder eine E-Mail, je nachdem, welche Kontaktdaten der Absender angegeben hat. Hole das Paket innerhalb von 3 bis 5 Kalendertagen ab (das genaue Datum steht in der Nachricht) — mit der PIN aus der SMS oder dem QR-Code aus der E-Mail. Ist der gewünschte Automat gestört oder kein passendes Fach frei, landet das Paket im nächstgelegenen verfügbaren Automaten; achte auf die Benachrichtigung.
 
 **Abholstellen.** Das sind Geschäfte oder Servicezentren mit Öffnungszeiten an Werktagen und am Wochenende, gedacht für Pakete, die zu groß für Automaten sind. Venipak nennt auf einer Seite 5 Werktage und auf einer anderen 5 Kalendertage: Maßgeblich ist deine SMS. Die Lagerfrist lässt sich nicht verlängern; nicht abgeholte Pakete gehen an den Absender zurück.
 

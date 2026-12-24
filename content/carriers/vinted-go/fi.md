@@ -77,7 +77,7 @@ Vinted Go ei tarjoa ostajille sähköpostiosoitetta tai yhteydenottolomaketta yl
 - **Tilausongelmat** (myöhästyminen, katoaminen, vaurio, väärä tuote): ota yhteyttä Vintedin asiakaspalveluun oman Vinted-tilisi tilauskeskustelun kautta.
 - **Ongelma pakettiautomaatilla:** Ranskassa, Belgiassa, Alankomaissa ja Espanjassa automaatin aloitusnäytön ”?”-painike näyttää paikallisen tukipuhelinnumeron ja aukioloajat (Alankomaissa ja Belgiassa FAQ mainitsee myös numeron `+31 20 793 2587`). Portugalissa automaatin ”Obter ajuda” -painikkeen QR-koodi avaa chatin päivittäin klo 7.00–22.00 paikallista aikaa.
 
-> [Vintedin ohje](https://www.vinted.fi/help/628) varoittaa, että tietojenkalasteluviestejä tulee puhelimeen, sähköpostiin ja Vintedin postilaatikkoon: älä avaa epäilyttäviä linkkejä äläkä anna maksutietojasi viestillä. Katso myös [huijaustekstiviestit toimituksista](guide:delivery-scam-texts).
+> [Vintedin ohje](https://www.vinted.fi/help/628) varoittaa, että tietojenkalasteluviestejä tulee puhelimeen, sähköpostiin ja Vintedin postilaatikkoon: älä avaa epäilyttäviä linkkejä äläkä anna maksutietojasi viestillä. Välitä kalastelusähköpostit osoitteeseen phishing@vinted.com. Katso myös [huijaustekstiviestit toimituksista](guide:delivery-scam-texts).
 
 ## Vinted Go -paketin seuraaminen Peekissä
 

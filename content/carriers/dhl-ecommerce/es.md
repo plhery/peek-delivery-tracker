@@ -3,7 +3,7 @@ title: Seguimiento DHL eCommerce: números GM, estados y contacto
 description: Sigue un paquete DHL eCommerce (antes DHL Global Mail): formato GM, significado de los estados, entrega con USPS o correo local y contacto.
 slug: seguimiento-dhl-ecommerce
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 DHL eCommerce, antes DHL Global Mail, es la división de paquetería de DHL para tiendas online. Clasifica tu paquete en sus centros de distribución y luego lo entrega a un operador de tu país: [USPS](carrier:usps) en EE. UU., y fuera de EE. UU. el correo local u otro transportista. Síguelo con el número del correo de envío de la tienda en el portal Webtrack de DHL eCommerce o pégalo en el recuadro de arriba.
@@ -71,12 +71,12 @@ Cambio de dirección: la FAQ de Webtrack advierte que una vez el paquete sale de
 
 Habla primero con la tienda, como aconseja la FAQ de Webtrack. La página «Contact Customer Service» de Webtrack ofrece una ficha por país:
 
-- **Estados Unidos y Canadá** (envíos salidos de EE. UU.): +1 317-554-5191, de lunes a viernes de 8:00 a 20:00 EST (la ficha de Canadá indica de 8:00 a 21:00 ET).
+- **Estados Unidos y Canadá** (envíos salidos de EE. UU. o Canadá): +1 317-554-5191, de lunes a viernes de 8:00 a 20:00 EST (la ficha de Canadá indica de 8:00 a 21:00 ET).
 - **Alemania:** remite al [servicio al cliente de DHL Alemania](https://www.dhl.de/de/privatkunden/hilfe-kundenservice.html), de lunes a domingo de 7:00 a 20:00 (hora alemana).
 - **Irlanda:** 818 370050 (desde Irlanda), de lunes a viernes de 8:00 a 18:00 (hora irlandesa).
 - **Australia:** +61 37 0356818, de lunes a viernes de 8:00 a 18:00.
-- **Austria y Suiza:** +49 228 92 95 95 95, de lunes a viernes de 9:00 a 18:00 (desde las 8:00 en Austria, hora centroeuropea).
-- **Reino Unido:** redirige a la línea de DHL eCommerce UK, 024 7693 7770. Consulta nuestra página de [DHL eCommerce UK](carrier:dhl-ecommerce-uk).
+- **Austria, Suiza y países sin ficha propia:** +49 228 92 95 95 95, de lunes a viernes de 9:00 a 18:00 (desde las 8:00 en Austria, hora centroeuropea).
+- **Reino Unido:** redirige a la línea de DHL eCommerce UK, 024 7693 7770 (WhatsApp +44 330 053 2583). Consulta nuestra página de [DHL eCommerce UK](carrier:dhl-ecommerce-uk).
 
 El formulario «Contact Support» de Webtrack indica respuesta en un plazo de 24 a 72 horas. No detalla el coste de las llamadas.
 

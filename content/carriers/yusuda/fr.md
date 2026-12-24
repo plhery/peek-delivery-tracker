@@ -3,7 +3,7 @@ title: Suivi Yusuda : numéros SYD…YQ, délais et livraison
 description: Suivre un colis Yusuda depuis la Chine vers la France : numéros SYD…YQ et XM, délais indicatifs, douane UE, étapes planifiées et contacts du transporteur.
 slug: suivi-yusuda
 published: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Yusuda — officiellement Guangzhou Yusuda Freight Forwarding Co., Ltd. (`广州裕速达货运代理有限公司`, également appelée YUSUDA Global Logistics et `裕速达`) — est un transitaire de Guangzhou (Chine). Il expédie des colis e-commerce vers l'Europe (dont la France, l'Allemagne, l'Italie, l'Espagne, les Pays-Bas et le Royaume-Uni), les États-Unis et le Canada, puis les remet à un transporteur local après dédouanement. Colle ton numéro `SYD…YQ` ou ta référence `XM` ci-dessus, ou saisis-le sur la page d'accueil de Yusuda (`www.ysdhy.cn`). Pas encore de numéro ? Voir [où trouver un numéro de suivi](guide:find-tracking-number).
@@ -66,7 +66,7 @@ Après le dédouanement, Yusuda indique remettre le colis à un réseau de livra
 
 **Pause en cours de route.** Plusieurs jours sans mise à jour sont normaux pendant le vol, la douane ou le transfert au transporteur local. Voir [pourquoi le suivi ne se met plus à jour](guide:tracking-not-updating).
 
-**Retard, perte, avarie ou livré non reçu.** Yusuda sert les commerçants : contacte d'abord le vendeur ou la plateforme. Dans l'UE (France, Belgique), *Your Europe* rappelle que le commerçant doit livrer sous 30 jours (sauf autre délai convenu) et répond de tout dommage jusqu'à la réception, avec une garantie légale gratuite d'au moins 2 ans en cas de produit défectueux. Si le colis est marqué livré sans rien recevoir, vérifie boîte aux lettres, gardien et voisins, puis préviens le vendeur. Voir [livré mais non reçu](guide:delivered-not-received), [colis endommagé](guide:damaged-parcel), [colis perdu](guide:lost-parcel) et [retour à l'expéditeur](guide:returned-to-sender).
+**Retard, perte, avarie ou livré non reçu.** Yusuda sert les commerçants : contacte d'abord le vendeur ou la plateforme. Dans l'UE (France, Belgique), *Your Europe* rappelle que le commerçant doit livrer sous 30 jours (sauf autre délai convenu) et répond de tout dommage jusqu'à la réception, avec une garantie légale gratuite d'au moins 2 ans en cas de produit défectueux. Si la commande n'arrive pas à temps, accorde-lui un délai supplémentaire raisonnable ; s'il ne livre toujours pas, tu peux annuler et te faire rembourser (sans délai supplémentaire s'il refuse de livrer ou si la date était essentielle et annoncée avant l'achat). Si le colis est marqué livré sans rien recevoir, vérifie boîte aux lettres, gardien et voisins, puis préviens le vendeur. Voir [livré mais non reçu](guide:delivered-not-received), [colis endommagé](guide:damaged-parcel), [colis perdu](guide:lost-parcel) et [retour à l'expéditeur](guide:returned-to-sender).
 
 ## Contacter Yusuda
 

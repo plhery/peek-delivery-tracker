@@ -3,7 +3,7 @@ title: Seguimento J&T Express Australia: códigos JTAU e estados
 description: Segue uma encomenda J&T Express Australia: formato JTAU de 12 algarismos, estados em inglês, foto de entrega, linha 13 18 18 e seguimento Peek.
 slug: seguimento-jt-express-australia
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-24
 ---
 
 A J&T Express Australia (*J&T Express Australia Pty Ltd*, com sede social em Villawood, Nova Gales do Sul) é o ramo australiano do grupo J&T Express, presente no Sudeste Asiático e na China continental. Entrega encomendas na Austrália para plataformas de comércio eletrónico, marcas e retalhistas, incluindo compras vindas do estrangeiro depois de desalfandegadas. Os seus números começam por `JTAU`: cola o teu na caixa acima ou pesquisa-o no [localizador oficial da J&T Australia](https://www.jtexpress.au/tracking). A loja envia-te o código no e-mail de expedição ou na página da encomenda.
@@ -72,7 +72,7 @@ Como a loja escolheu a J&T, numa compra online contacta primeiro o vendedor.
 Na [página de contactos da J&T Australia](https://www.jtexpress.au/contact) constam:
 
 - **Telefone:** `13 18 18`, horário de funcionamento `08:00-20:00` (sem indicação de dias).
-- **E-mail de apoio:** `service@jtexpress.au` (`business@jtexpress.au` e `partner@jtexpress.au` destinam-se a empresas e parceiros de entrega, e, segundo o aviso de privacidade, `dataprotection@jtexpress.au` à privacidade na sede `10/2 Christina Road, Villawood NSW 2163`).
+- **E-mail de apoio:** `service@jtexpress.au` (`business@jtexpress.au` destina-se a empresas, e, segundo o aviso de privacidade, `dataprotection@jtexpress.au` à privacidade na sede `10/2 Christina Road, Villawood NSW 2163`).
 
 O aviso de privacidade refere que os prestadores de centro de atendimento e apoio ao cliente estão na Malásia e nas Filipinas.
 
@@ -110,7 +110,7 @@ Sim: o aviso de privacidade indica que os motoristas fotografam a encomenda no l
 
 :::sources
 - [J&T Express Australia: Track & Trace](https://www.jtexpress.au/tracking) – localizador oficial e mensagem `No tracking records yet`
-- [J&T Express Australia: Contact Us](https://www.jtexpress.au/contact) – telefone 13 18 18 (08:00-20:00), service@jtexpress.au, business@jtexpress.au, partner@jtexpress.au e ABN 18 698 743 609
+- [J&T Express Australia: Contact Us](https://www.jtexpress.au/contact) – telefone 13 18 18 (08:00-20:00), service@jtexpress.au, business@jtexpress.au e ABN 18 698 743 609
 - [J&T Express Australia: Delivery Partners](https://www.jtexpress.au/career) – parceiros de recolha e entrega de última milha na Austrália
 - [J&T Express Australia: About Us](https://www.jtexpress.au/about) – grupo J&T Express (01519.HK), fundado na Indonésia em 2015, Sudeste Asiático e China continental
 - [J&T Express Australia: Privacy Notice](https://www.jtexpress.au/privacy-policy) – sede em 10/2 Christina Road, Villawood NSW 2163, fotos de entrega e ligação SMS, dataprotection@jtexpress.au, averiguações e suporte na Malásia e Filipinas

@@ -3,7 +3,7 @@ title: iMile spårning: nummer, statusar och vem som levererar
 description: Spåra ett iMile-paket: hur iMile-nummer ser ut, vad de engelska skanningarna betyder, vem som levererar i ditt land och hur du når iMile vid stopp.
 slug: imile-spara-paket
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 iMile är ett leveransföretag för e-handel som grundades i Dubai 2017. Det fraktar paket över gränser, bland annat från Kina, tullklarerar dem och levererar den sista sträckan med egna bud i vissa länder. Spåra numret på iMiles egen sida, [imile.com/track](https://www.imile.com/en/track), eller i rutan ovan. Numret kommer från butiken, i leveransuppgifterna för din beställning.
@@ -56,7 +56,7 @@ Förarens orsaker till ett misslyckat försök, utöver `User not at home`: `wro
 
 iMiles tjänst International Dropship Delivery anger ett "Self-owned last-mile delivery team". Dess rutter från Kina går till Förenade Arabemiraten, Saudiarabien, Mexiko, Oman, Kuwait, Qatar, Bahrain, Libanon, Australien, Jordanien, Sydafrika och Malaysia. Av de länder den här sidan täcker finns bara Australien med på den listan.
 
-**Australien.** iMile har en australisk webbplats och ett bolag, iMile Delivery & Logistic Pty Ltd, i South Granville, New South Wales. Det uppger att det levererar beställningar åt The Nile, en australisk nätbutik, i större australiska städer. Kontaktuppgifterna står nedan.
+**Australien.** iMile har en australisk webbplats och ett bolag, iMile Delivery & Logistic Pty Ltd, i South Granville, New South Wales. Kontaktuppgifterna står nedan.
 
 **Storbritannien.** iMile har en brittisk webbplats och ett bolag med registrerad adress i London, iMile Logistics Co., Ltd. Det publicerar inget brittiskt telefonnummer, ingen e-postadress, inga leveransregler och ingen samarbetspartner.
 
@@ -120,10 +120,10 @@ Säljaren har skapat leveransordern, men iMile har inte paketet än. Stavfelet �
 
 ### Är iMile seriöst?
 
-Ja. iMile är ett leveransföretag grundat i Dubai 2017 med egen spårningssida och bolag i bland annat Australien, Storbritannien, Tyskland och Italien. I Australien uppger det att det levererar åt nätbutiken The Nile.
+Ja. iMile är ett leveransföretag grundat i Dubai 2017 med egen spårningssida och bolag i bland annat Australien, Storbritannien, Tyskland och Italien.
 
 :::sources
-- [iMile: Home page](https://www.imile.com/en) – grundat i Dubai 2017, gränsöverskridande leverans och tull, PUDO:er, The Nile i Australien
+- [iMile: Home page](https://www.imile.com/en) – grundat i Dubai 2017, gränsöverskridande leverans och tull, PUDO:er
 - [iMile: Track Your Shipment](https://www.imile.com/en/track) – spårningssida, "ORDER STATUS", tomt resultat, vy för leveransbevis
 - [iMile: FAQs](https://www.imile.com/en/CustomerService/FAQ) – spårning, kundlinje för ombokning, adressändring, Online Bot, leveransbevis, länk fungerar inte
 - [iMile: International Dropshipping](https://www.imile.com/en/logistics-solutions/international-dropship-delivery) – eget leveransteam för sista sträckan, rutter från Kina

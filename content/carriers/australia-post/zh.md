@@ -3,7 +3,7 @@ title: 澳洲邮政（Australia Post）物流查询：单号、状态与快递�
 description: 澳洲邮政（Australia Post）物流查询：快递单号在哪里、各状态什么意思、邮局和快递柜怎么自提、包裹延误或没收到时怎么办，以及客服电话。
 slug: aozhou-youzheng-wuliu-chaxun
 published: 2026-11-03
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 澳洲邮政（Australia Post，也叫 AusPost）是澳大利亚的国家邮政，在全国有 4,100 多家邮局（Post Office）。你可以在 [auspost.com.au/mypost/track](https://auspost.com.au/mypost/track) 或 AusPost App 里查询物流，不用注册账号；也可以把快递单号粘贴到上方的查询框。单号由寄件人提供。
@@ -92,7 +92,7 @@ auspost.com.au 公布的联系方式：
 
 StarTrack 是澳洲邮政旗下的快递和货运公司，另有客服电话 13 23 45 和查询表单；它的包裹走同一个网络，也能在 AusPost App 里跟踪。
 
-> 澳洲邮政绝不会打电话、发短信或发邮件，向你索要未经授权的个人或财务信息，也不会要你支付意料之外的费用，或者和你所订产品、服务无关的费用。常见的诈骗短信会要你付重新派送的费用、在 48 小时内验证邮编，或者自称是找不到安全地点放包裹的派送员；有的短信发件人还显示为 AusPost。可疑的短信或邮件请转发到 scams@auspost.com.au。
+> 澳洲邮政绝不会打电话、发短信或发邮件，向你索要未经授权的个人或财务信息，也不会要你支付意料之外的费用，或者和你所订产品、服务无关的费用。常见的诈骗短信会要你付重新派送的费用、在 48 小时内验证邮编，或者自称是找不到安全地点放包裹的派送员；有的短信发件人还显示为 AusPost。可疑的短信或邮件请转发到 scams@auspost.com.au。2026 年 12 月 4 日，澳洲邮政发现有人未经授权访问了部分客户的姓名、地址和电子邮箱，不涉及银行或银行卡信息（[官方公告，英语](https://auspost.com.au/disruptions-and-updates/domestic-service-updates/cyber-security-incident)）。因此，索要钱款或个人信息的诈骗消息可能比平时更像真的。
 
 ## 用 Peek 跟踪澳洲邮政包裹
 

@@ -3,7 +3,7 @@ title: Venipak tracking: statuses, lockers and missed deliveries
 description: Track a Venipak parcel in Lithuania, Latvia or Estonia: where the number is, what each status means, lockers, pickup points and how to reach Venipak.
 slug: venipak-tracking
 published: 2026-10-13
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Venipak is a courier that delivers parcels for shops in Lithuania, Latvia and Estonia, to your door, to one of its parcel lockers or to a pickup point. Enter the number on Venipak's tracking page for your country, or paste it in the box above. It comes from the shop, or, in Lithuania, from Venipak by SMS.
@@ -51,7 +51,7 @@ Venipak publishes no list of statuses, and no status for a failed attempt or a r
 
 **Changing the address.** Possible from the business day after the driver collected the parcel: email the new address to customer service or call, and it arrives a business day later. Venipak's Lithuanian FAQ allows a change on the delivery day itself too, with delivery moved to the next working day.
 
-**Lockers.** An SMS comes the moment the parcel is placed inside; in Estonia an SMS or an email, depending on the contact details the sender gave. Pick it up within 3 to 5 calendar days (the date is in the SMS or email) with the PIN from the SMS or the QR code from the email. If your locker has a fault or no free compartment of the right size, the parcel goes to the nearest available one: check the message.
+**Lockers.** Once the parcel is inside, you get an SMS or an email, depending on the contact details the sender gave. Pick it up within 3 to 5 calendar days (the date is in the SMS or email) with the PIN from the SMS or the QR code from the email. If your locker has a fault or no free compartment of the right size, the parcel goes to the nearest available one: check the message.
 
 **Pickup points** are shops or service centres, open on weekdays and weekends, for parcels too big for lockers. Venipak gives 5 working days on one page and 5 calendar days on another: go by your SMS. Storage can't be extended, and an uncollected parcel goes back to the sender.
 

@@ -3,7 +3,7 @@ title: SEUR seguimiento: número, estados y puntos Pickup
 description: Seguimiento SEUR (grupo Geopost): números de 14 o 21 cifras, estados explicados, puntos SEUR Pickup y lockers, plazos (SEUR 24) y soporte en miSEUR.
 slug: seur-seguimiento
 published: 2026-10-11
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 SEUR es la empresa española de paquetería urgente del grupo Geopost (como DPD), con entrega a domicilio y en miles de tiendas SEUR Pickup y lockers. Pega tu número, que suele tener 14 o 21 cifras (o una referencia `REC`), arriba o en miSEUR en seur.com sin cuenta; abajo tienes cada estado en mayúsculas explicado, plazos (24h en SEUR 24) y soporte.
@@ -80,7 +80,7 @@ La entrega también puede terminar con `EL DESTINATARIO HA RETIRADO EL ENVÍO DE
 
 Para contactar con la atención al cliente de SEUR, entra en el área de soporte de miSEUR, en seur.com.
 
-> En febrero de 2021, el INCIBE, el Instituto Nacional de Ciberseguridad, avisó de SMS falsos con el nombre de SEUR: un enlace llevaba a una copia de su web que pedía un pequeño pago para robar los datos de la tarjeta. Su consejo: no hagas clic en el enlace, escribe tú la dirección de SEUR en el navegador para comprobar el envío y, si ya has metido los datos de la tarjeta, contacta cuanto antes con tu banco.
+> En febrero de 2021, el INCIBE, el Instituto Nacional de Ciberseguridad, avisó de SMS falsos con el nombre de SEUR: un enlace llevaba a una copia de su web que pedía un pequeño pago para robar los datos de la tarjeta. Su consejo: no hagas clic en el enlace, escribe tú la dirección de SEUR en el navegador para comprobar el envío y, si ya has metido los datos de la tarjeta, contacta cuanto antes con tu banco. El 11 de diciembre de 2026, SEUR confirmó un acceso no autorizado a datos personales: pueden estar afectados nombres, direcciones postales, teléfonos y correos electrónicos ([su comunicado](https://www.seur.com/es/informacion-servicios/)). Por eso, un mensaje falso que pida dinero o datos puede parecer más creíble de lo habitual.
 
 ## Seguir un paquete de SEUR con Peek
 

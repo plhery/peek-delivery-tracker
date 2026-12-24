@@ -3,7 +3,7 @@ title: Rastreamento SpeedPAK (eBay): códigos de 28 caracteres
 description: Rastreie encomendas SpeedPAK do eBay (Orange Connex): códigos ES, EE e EX de 28 caracteres, status, entregador final, prazos, reembolso e contato.
 slug: rastreamento-speedpak
 published: 2026-11-24
-updated: 2026-11-29
+updated: 2026-12-24
 ---
 
 O SpeedPAK é o serviço de envio do eBay para pedidos internacionais, operado com a empresa logística Orange Connex e criado para encomendas que saem da China. O código tem 28 caracteres e começa com `ES`, `EE` ou `EX`: digite-o na página de rastreamento da Orange Connex, [orangeconnex.com/tracking](https://www.orangeconnex.com/tracking), ou na caixa acima. No eBay, o número aparece como link ao lado do item no seu Histórico de compras.
@@ -19,7 +19,7 @@ Todo código SpeedPAK lido no rastreador da Orange Connex tem 28 letras e dígit
 | `EX4829173640582917364058291A` | `EX` e 13 dígitos, depois 13 letras ou dígitos: SpeedPAK. Nos registros observados até hoje, a [DHL Express](carrier:dhl-express) fez todo o transporte. |
 | `EE482917367CN` | Duas letras, nove dígitos e duas letras: número postal internacional, não SpeedPAK. |
 
-As páginas do eBay para vendedores citam ainda códigos SpeedPAK começando com `EM`, que o Peek não rastreia como SpeedPAK.
+As páginas do eBay para vendedores citam ainda códigos SpeedPAK começando com `EM`, que o Peek não rastreia no próprio SpeedPAK. Cole o código mesmo assim: o Peek consulta serviços de rastreamento sobre ele.
 
 **Onde encontrar.** No Histórico de compras do eBay, o código surge como link ao lado do pedido. Comprou como convidado? Abra o e-mail cujo assunto começa com "Order Confirmed", clique em ver detalhes do pedido e depois em detalhes da entrega. Se não houver código, o eBay orienta pedir ao vendedor para adicioná-lo. Veja mais em [como encontrar seu código de rastreamento](guide:find-tracking-number).
 
@@ -64,7 +64,7 @@ Certos envios SpeedPAK têm rastreamento parcial. A Orange Connex informa que o 
 
 **Sem atualização.** A Orange Connex orienta compradores a procurar o vendedor para confirmar o despacho e a contatá-lo caso não haja movimentação por mais de cinco dias. Veja também [por que o rastreamento para de atualizar](guide:tracking-not-updating) e os prazos do eBay em [como rastrear um pedido do eBay](guide:ebay-orders).
 
-**Atraso ou extravio.** No eBay UK, você tem até 30 dias corridos após a data estimada de entrega para avisar que o item não chegou. O vendedor tem 3 dias úteis para responder; se não responder ou não resolver, você pode pedir intervenção do eBay em até 21 dias úteis da abertura do pedido. O eBay informa que reembolsos costumam ficar disponíveis em 3 a 5 dias úteis.
+**Atraso ou extravio.** No eBay UK, você tem até 30 dias corridos após a data estimada de entrega para avisar que o item não chegou. O vendedor tem 3 dias úteis para responder; se não responder ou não resolver, você pode pedir intervenção do eBay em até 21 dias úteis da abertura do pedido, e ele costuma responder em 48 horas. O eBay informa que reembolsos costumam ficar disponíveis em 3 a 5 dias úteis.
 
 **Entregue, mas não chegou.** O eBay recomenda checar primeiro com vizinhos e depois reportar pelo mesmo pedido.
 
@@ -110,7 +110,7 @@ Nenhuma página oficial confirma qual transportadora entrega pacotes SpeedPAK no
 
 ### Por que meu rastreamento SpeedPAK aparece em chinês?
 
-O site da Orange Connex oferece inglês ou chinês e abre em chinês a menos que você já tenha escolhido inglês ali ou que o idioma do navegador seja exatamente "en" (variantes britânica ou americana não contam). Troque o idioma na página; ainda assim algumas poucas linhas permanecem em chinês.
+O site da Orange Connex oferece só inglês ou chinês. Um link com o seu código pode abrir em chinês, conforme o idioma do navegador e a sua última visita; aberta diretamente, a página orangeconnex.com/tracking começa em inglês. Troque o idioma na página; ainda assim algumas poucas linhas permanecem em chinês.
 
 :::sources
 - [Orange Connex: Tracking For SpeedPAK](https://www.orangeconnex.com/tracking) – idiomas, telefones, horários, status e entregadores de última milha

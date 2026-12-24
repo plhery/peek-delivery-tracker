@@ -3,7 +3,7 @@ title: Suivi Latvijas Pasts : numéros, statuts et consignes
 description: Suivre un colis Latvijas Pasts (poste lettone) : format du numéro, sens des statuts, consignes, livraisons manquées et contacts.
 slug: suivi-latvijas-pasts
 published: 2026-11-23
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Latvijas Pasts est la poste nationale publique de Lettonie et exploite le plus grand réseau de consignes automatiques du pays. Tu peux suivre un envoi sur [mans.pasts.lv/track](https://mans.pasts.lv/track?locale=en-GB), qui s’ouvre en letton avec un sélecteur de langue proposant notamment le français et l’anglais, ou coller le numéro dans le champ ci-dessus. Le numéro figure dans l’e-mail d’expédition de la boutique ou de l’expéditeur, ou dans le SMS envoyé par le livreur avant son passage.
@@ -70,7 +70,7 @@ Si le suivi répond `No information received on the tracking of the postal item.
 
 **Bureau de poste ou Customer Centre.** Tu reçois un SMS ou un avis papier précisant le bureau. Apporte une pièce d’identité valide ; le permis de conduire est accepté pour les envois recommandés ou assurés jusqu’à 150 €. Tu peux retirer sans l’avis si tu connais le numéro d’envoi, ou appeler le numéro figurant sur l’avis pour demander une livraison à domicile (frais payés à la remise). Un tiers peut retirer l’envoi avec ton autorisation et sa carte d’identité ou son passeport. Pour un envoi recommandé ou assuré, un second avis est envoyé au bout de 5 jours, et l’envoi repart à l’expéditeur s’il n’est pas retiré dans les 30 jours suivant le premier avis. Si l’étiquette d’une boutique étrangère ne porte qu’une partie de ton nom, présente ta pièce d’identité et une preuve que la commande est à toi.
 
-**Redirection.** Si l’expéditeur a fourni ton numéro de téléphone ou si tu t’es inscrit aux notifications SMS, le SMS contient un lien unique pour rediriger le colis vers une consigne automatique (0,00 €, TVA incluse), un point d’accueil client (1,89 €, TVA incluse), une autre adresse par coursier (4,99 €, TVA incluse) ou le service gratuit « Postman at home » là où il existe. La redirection est impossible si le colis est déjà en consigne ou sous contrôle douanier, pour un recommandé ou envoi assuré avec preuve de livraison vers une consigne, pour un contre-remboursement dépassant 38 × 38 × 58 cm vers une consigne, ou en l’absence de numéro de téléphone. L’inscription aux notifications SMS permet aussi de choisir une consigne favorite.
+**Redirection.** Si l’expéditeur a fourni ton numéro de téléphone ou si tu t’es inscrit aux notifications SMS, le SMS contient un lien unique pour rediriger le colis vers une consigne automatique (1,39 €, TVA incluse), un point d’accueil client (1,89 €, TVA incluse), une autre adresse par coursier (4,99 €, TVA incluse) ou le service gratuit « Postman at home » là où il existe. La redirection est impossible si le colis est déjà en consigne ou sous contrôle douanier, pour un recommandé ou envoi assuré avec preuve de livraison vers une consigne, pour un contre-remboursement ou un colis de plus de 38 × 38 × 58 cm vers une consigne, ou en l’absence de numéro de téléphone. L’inscription aux notifications SMS permet aussi de choisir une consigne favorite.
 
 ## Colis Latvijas Pasts perdu, endommagé ou en retard
 

@@ -3,7 +3,7 @@ title: Vinted Go seguimiento: estados, taquillas y contacto
 description: Sigue tu paquete Vinted Go: dónde está el código de seguimiento, qué significa cada estado, cuánto espera en la taquilla y a quién acudir si algo falla.
 slug: vinted-go-seguimiento
 published: 2026-10-11
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Vinted Go es el servicio de paquetería del propio Vinted: lleva los paquetes vendidos en Vinted desde una taquilla o tienda de paquetería hasta otra taquilla o tienda de paquetería. Para seguir el tuyo, abre la conversación del pedido en Vinted y pulsa «Rastrear paquete», o escribe el número en la [página de seguimiento de Vinted Go](https://vintedgo.com/es/tracking?country=es&region=europe).
@@ -82,7 +82,7 @@ A 25 de octubre de 2026, ni vintedgo.com ni la ayuda de Vinted dan para España 
 - **Problemas con el pedido** (retraso, pérdida, daños, artículo equivocado): el equipo de asistencia de Vinted, entrando en tu cuenta y pulsando «Tengo un problema» en el pedido.
 - **Problemas en una taquilla:** pulsa el botón «?» en la pantalla de inicio de la taquilla para ver el teléfono del servicio de asistencia de Vinted Go. El horario de atención aparece en la misma pantalla. Si la pantalla no funciona, la ayuda de Vinted sugiere volver al día siguiente o al otro para ver si se ha resuelto.
 
-Vinted avisa de que el phishing también llega por mensajes de texto a tu teléfono.
+Vinted avisa de que el phishing también llega por mensajes de texto a tu teléfono. Reenvía los correos de phishing a phishing@vinted.com.
 
 ## Seguir un paquete Vinted Go con Peek
 

@@ -3,7 +3,7 @@ title: Austrian Post Sendungsverfolgung: Status, Abholung, Hilfe
 description: Österreichische Post Sendungsverfolgung: 22-stellige und AT-Nummern, Statusbedeutung, Abholfrist in Filiale und Poststation, Zollhindernis und Hotline.
 slug: austrian-post-sendungsverfolgung
 published: 2026-10-11
-updated: 2026-11-29
+updated: 2026-12-24
 ---
 
 Ein Paket der Österreichischen Post (Österreichische Post AG, Sitz in Wien, international Austrian Post) verfolgst du ohne Konto direkt oben im Feld, auf post.at unter „Sendungsverfolgung“ oder in der Post App. Die Sendungsnummer (22 Ziffern oder eine internationale Nummer wie `RR…AT`) findest du in der Versandmail des Shops, in der e-Benachrichtigung oder auf dem gelben Zettel. Abholbereite Pakete warten in Filiale oder Poststation meist mindestens 14 Kalendertage (bei manchen Versandhändlern 5 Werktage); die Hotline erreichst du unter +43 800 010 100.
@@ -67,7 +67,7 @@ Die Hilfeseiten der Post verwenden Kurzformen wie `Sendung in Verteilung` oder `
 
 **Post Empfangsbox.** Der Zusteller legt das Paket in die Box an deinem Haus und lässt einen Zettel mit Barcode da. Der Barcode öffnet die Box nur einmal, nimm das Paket also gleich heraus.
 
-**Zoll.** Pakete aus Nicht-EU-Ländern verzollt die Post. Einfuhrumsatzsteuer, Zoll und die Importgebühr der Post zahlst du bei der Zustellung oder in der Filiale. Seit 1. Juli 2026 fallen bei Paketen bis 150 € pauschal 3 € Zoll je Warenart an, und seit 1. November 2026 kommt bei Online-Bestellungen unabhängig vom Wert eine EU-Bearbeitungsgebühr von 2 € je Warenart hinzu. Mehr dazu in [Paket beim Zoll](guide:customs).
+**Zoll.** Pakete aus Nicht-EU-Ländern verzollt die Post. Einfuhrumsatzsteuer, Zoll und die Importgebühr der Post zahlst du bei der Zustellung oder in der Filiale. [Laut Post](https://www.post.at/p/c/import) beträgt diese Importgebühr 6 € bis 150 € Warenwert (entfällt, wenn der Shop über IOSS abrechnet), 12 € bis 1.000 € und 36 € darüber; muss die Post dich wegen fehlender Angaben kontaktieren, kommen 28,80 € Bearbeitungs- und Lagerentgelt dazu. Bei Paketen über 10 kg und EMS-Sendungen fällt darauf noch Umsatzsteuer an. Seit 1. Juli 2026 fallen bei Paketen bis 150 € pauschal 3 € Zoll je Warenart an, und seit 1. November 2026 kommt bei Online-Bestellungen unabhängig vom Wert eine EU-Bearbeitungsgebühr von 2 € je Warenart hinzu. Mehr dazu in [Paket beim Zoll](guide:customs).
 
 ## Post Paket nicht angekommen: was tun?
 
@@ -85,7 +85,7 @@ Der Versender ist Kunde der Post, darum ist er bei Problemen dein erster Ansprec
 
 So nennt die Post ihre Kanäle für Privatkunden:
 
-- **Hotline:** +43 800 010 100, Montag bis Freitag 7 bis 19 Uhr, Samstag 8 bis 13 Uhr.
+- **Hotline:** +43 800 010 100, Montag bis Freitag 7 bis 19 Uhr, Samstag 8 bis 13 Uhr. Für Poststationen und andere Selbstbedienungsgeräte: +43 800 01 01 01, Montag bis Freitag 7 bis 20 Uhr, Samstag 8 bis 20 Uhr.
 - **Kontaktformular:** auf [post.at/kontaktformular](https://www.post.at/k/f/kontaktformular), rund um die Uhr.
 - **E-Mail:** Eine Adresse für Empfänger nennt die Post nicht.
 
@@ -97,7 +97,7 @@ So nennt die Post ihre Kanäle für Privatkunden:
 
 Peek zeigt den Status, den Verlauf mit jedem Logistikzentrum auf einer Karte, Gewicht, Maße, die Zustellzeit und eine voraussichtliche Zustellung (ein Tag, ein paar Tage oder ein Zeitfenster), solange das Paket übernommen oder in Verteilung ist; sobald es in Zustellung ist, nur noch ein Zeitfenster für diesen Tag. Die Uhrzeiten siehst du in der Zeitzone deines Geräts; auf peektracker.com und in den Apps für iPhone und Android nennt eine Zeile unter dem Verlauf diese Zeitzone („Uhrzeiten in deiner Zeitzone: …“). Ein abholbereites Paket zeigt Peek als abholbereit, aber nicht, wo es liegt. Der Versender fehlt ebenfalls. Die Texte der Post erscheinen auf Deutsch, so wie die Post sie liefert: Ein zugestelltes Paket zeigt `Sendung wurde zugestellt`. Die Zollscans der Post, etwa `Lagereingang - Zollanmeldungshindernis`, zeigt Peek als „Beim Zoll“.
 
-Solange du das Paket geöffnet hast oder am Zustelltag Mitteilungen eingeschaltet sind, prüft Peek das Paket bis zu alle 10 Minuten, in Zustellung bis zu alle 2 Minuten (am Tag der Zustelltour ab 6:00 Uhr Ortszeit oder, wenn die Post ein Zeitfenster nennt, ab einer halben Stunde vor dessen Beginn, und solange die Post selbst antwortet; über Tracking-Dienste allein stündlich, nach einem Tag ohne Neuigkeiten alle 3 Stunden und an diesem Tag bis zu alle 15 Minuten). Sonst schaut Peek stündlich nach, ebenso, wenn zwei Tage lang nichts Neues kommt (solange das Paket noch „Etikett erstellt“ oder „Beim Paketdienst eingegangen“ zeigt, schon nach 12 Stunden), und nach sieben Tagen ohne Neuigkeiten auf „Etikett erstellt“ alle 6 Stunden. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Mitteilungen kann Peek dir bei jedem Scan schicken, nur bei wichtigen Schritten (dazu zählen die Zollscans) oder nur am Liefertag. Nach `Übergabe an Zustellpartner` folgt Peek bei einer 22-stelligen Nummer dem Partner nicht. Die Postnummer einer anderen Post geht an Austrian Post über, sobald Austrian Post einen Scan zeigt, der mindestens so neu ist wie der neueste der Absenderpost, wenn diese Österreich als Ziel nennt oder, ohne Ziel, solange du die Sendung aus Österreich verfolgst; eine AT-Postnummer, die du aus einem anderen Land verfolgst, geht ebenso an die Post dieses Landes über (DHL aus Deutschland, La Poste aus Frankreich). Peek folgt dann dem Takt des zustellenden Paketdienstes.
+Peek prüft ein Paket der Post höchstens einmal pro Stunde, auch wenn du es geöffnet hast. Nur an dem Tag, an dem es in Zustellung ist, prüft Peek bis zu alle 20 Minuten, solange du es geöffnet hast oder Mitteilungen eingeschaltet sind. Kommen die Daten nur von Tracking-Diensten, schaut Peek nach einem Tag ohne Neuigkeiten alle 3 Stunden nach, und nach sieben Tagen ohne Neuigkeiten auf „Etikett erstellt“ alle 6 Stunden. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Mitteilungen kann Peek dir bei jedem Scan schicken, nur bei wichtigen Schritten (dazu zählen die Zollscans) oder nur am Liefertag. Nach `Übergabe an Zustellpartner` folgt Peek bei einer 22-stelligen Nummer dem Partner nicht. Die Postnummer einer anderen Post geht an Austrian Post über, sobald Austrian Post einen Scan zeigt, der mindestens so neu ist wie der neueste der Absenderpost, wenn diese Österreich als Ziel nennt oder, ohne Ziel, solange du die Sendung aus Österreich verfolgst; eine AT-Postnummer, die du aus einem anderen Land verfolgst, geht ebenso an die Post dieses Landes über (DHL aus Deutschland, La Poste aus Frankreich). Peek folgt dann dem Takt des zustellenden Paketdienstes.
 
 ## Fragen zur Sendungsverfolgung der Post
 

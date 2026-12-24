@@ -3,7 +3,7 @@ title: SEUR csomagkövetés: számok, státuszok és Pickup pontok
 description: Kövess SEUR-csomagot Spanyolországban: a szám formátuma, a spanyol SEUR-státuszok jelentése, Pickup pontok, sikertelen kézbesítések és ügyfélszolgálat.
 slug: seur-csomagkovetes
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A SEUR spanyol csomag- és expresszfutár-szolgáltató, a DPD-t is működtető Geopost-csoport része. Fiók nélkül is követhető a SEUR miSEUR követőoldalán a seur.com címen, egy SEUR-követési hivatkozással vagy a szám fenti mezőbe illesztésével.
@@ -70,7 +70,7 @@ Kézbesítettnek jelölve, de nincs nálad? Ha a követés az `EL ENVÍO HA SIDO
 
 A SEUR ügyfélszolgálatához keresd fel a miSEUR támogatási részét a seur.com oldalon.
 
-> 2021 februárjában a spanyol nemzeti kiberbiztonsági intézet, az INCIBE a SEUR nevét használó hamis SMS-ekre figyelmeztetett: egy link a SEUR oldalának másolatára vitt, amely kis összegű fizetést kért kártyaadatok ellopásához. Tanácsuk: ne kövesd a linket, írd be magad a SEUR címét a böngészőbe a csomag ellenőrzéséhez, és ha megadtad a kártyaadataidat, minél előbb lépj kapcsolatba a bankoddal.
+> 2021 februárjában a spanyol nemzeti kiberbiztonsági intézet, az INCIBE a SEUR nevét használó hamis SMS-ekre figyelmeztetett: egy link a SEUR oldalának másolatára vitt, amely kis összegű fizetést kért kártyaadatok ellopásához. Tanácsuk: ne kövesd a linket, írd be magad a SEUR címét a böngészőbe a csomag ellenőrzéséhez, és ha megadtad a kártyaadataidat, minél előbb lépj kapcsolatba a bankoddal. 2026. december 11-én a SEUR megerősítette, hogy valaki engedély nélkül személyes adatokhoz fért hozzá: ez neveket, postacímeket, telefonszámokat és e-mail-címeket érinthet ([a SEUR közleménye, spanyolul](https://www.seur.com/es/informacion-servicios/)). Ezért egy pénzt vagy adatokat kérő hamis üzenet a szokásosnál hitelesebbnek tűnhet.
 
 ## SEUR-csomagok követése Peekkel
 

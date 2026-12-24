@@ -3,7 +3,7 @@ title: Suivi DPD China (DPD Chine) : numéros 8415 et statuts
 description: Suis avec son numéro à 14 chiffres un colis DPD China (Lenton Group) venu de Chine : sens des statuts, qui livre en France, Predict, douane et TVA, et contact.
 slug: suivi-dpd-chine
 published: 2026-12-06
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 **DPD China** est la marque DPD by Geopost en Chine continentale, à Hong Kong, à Taïwan et à Singapour, représentée par **Lenton Group**. Elle achemine des colis de la Chine vers l'Europe (`ezEurope`, France et Belgique comprises), l'Afrique du Sud, l'Australie et la Nouvelle-Zélande, le Kazakhstan et le Canada, et des envois de l'étranger vers la Chine (`ezChina`). Pour suivre ton colis, colle son numéro à 14 chiffres, ou un lien `tracking.dpd.cn`, dans le champ ci-dessus, ou cherche-le sur [le traceur de DPD China](https://tracking.dpd.cn/). Peek affiche dans une seule liste les scans en Chine et ceux du réseau DPD qui livre.
@@ -85,7 +85,7 @@ Si une somme reste due, refuser de la payer peut empêcher la remise du colis. D
 
 Sur les pages [contact en anglais](https://www.dpd.com/cn/en/contact/), [contact en chinois](https://www.dpd.com/cn/zh/contact/) et [aide](https://www.dpd.com/cn/en/support/) de DPD China, consultées le 6 décembre 2026 :
 
-- **Téléphone (Shenzhen, Chine) :** `0755-2550 7972` (`+86 755 2550 7972` depuis la France). Horaires de bureau : du lundi au vendredi de 9 h à 18 h, heure de Chine.
+- **Téléphone (Shenzhen, Chine) :** `0755-2550 7972` (`+86 755 2550 7972` depuis la France). Horaires de bureau : du lundi au vendredi de 9 h à 18 h, heure de Chine. E-mail : szxcs@dpd.cn (pour les envois vers la Chine avec `ezChina`, ezChina@dpd.cn).
 - **Réclamations :** le formulaire de réclamation du site ou la ligne du service client `021-34096560` (`+86 21 3409 6560` depuis la France).
 - **Formulaire :** sur [dpd.com/cn/en/contact/](https://www.dpd.com/cn/en/contact/), avec la catégorie « Parcel Tracking » et un champ pour le numéro.
 - **Suivi :** [tracking.dpd.cn](https://tracking.dpd.cn/) ou la plateforme Hub-ez ([tracking.hub-ez.com](https://tracking.hub-ez.com)).
@@ -130,7 +130,7 @@ Chez DPD France, 9 jours calendaires à partir de son dépôt dans le relais. Pa
 
 ### Comment contacter DPD China ?
 
-Pour un achat en ligne, contacte d'abord le vendeur. DPD China donne le `0755-2550 7972` (`+86 755 2550 7972` depuis la France), avec des horaires de bureau du lundi au vendredi de 9 h à 18 h, heure de Chine, et le formulaire de [dpd.com/cn/en/contact/](https://www.dpd.com/cn/en/contact/). Si c'est DPD France qui livre, appelle son Service Clients au 09 70 80 85 66.
+Pour un achat en ligne, contacte d'abord le vendeur. DPD China donne le `0755-2550 7972` (`+86 755 2550 7972` depuis la France), avec des horaires de bureau du lundi au vendredi de 9 h à 18 h, heure de Chine, l'e-mail szxcs@dpd.cn et le formulaire de [dpd.com/cn/en/contact/](https://www.dpd.com/cn/en/contact/). Si c'est DPD France qui livre, appelle son Service Clients au 09 70 80 85 66.
 
 :::sources
 - [DPD China : Home](https://www.dpd.com/cn/en/) – lignes de la Chine vers l'Europe, l'Afrique du Sud, l'Australie, la Nouvelle-Zélande, le Kazakhstan et le Canada, `ezChina`
@@ -139,7 +139,7 @@ Pour un achat en ligne, contacte d'abord le vendeur. DPD China donne le `0755-25
 - [DPD China : Partner Network](https://www.dpd.com/cn/en/partner-network/) – équipes dans 12 villes et plus de 50 partenaires en Chine
 - [DPD China : Support](https://www.dpd.com/cn/en/support/) – DPD Classic Home, Classic Business et DPD Shop, 25 pays, LHR, CDG et AMS, limites de poids et de dimensions, e-mail obligatoire, Predict, retards sans avis, livré mais pas reçu, ligne `021-34096560`, Hub-ez
 - [DPD China : Contact (EN)](https://www.dpd.com/cn/en/contact/) – formulaire avec la catégorie Parcel Tracking
-- [DPD China : 联系我们 (contact)](https://www.dpd.com/cn/zh/contact/) – téléphone `0755-2550 7972`, horaires de bureau du lundi au vendredi de 9 h à 18 h
+- [DPD China : 联系我们 (contact)](https://www.dpd.com/cn/zh/contact/) – téléphone `0755-2550 7972`, e-mail szxcs@dpd.cn, horaires de bureau du lundi au vendredi de 9 h à 18 h
 - [DPD China : Tracking](https://tracking.dpd.cn/) – traceur de DPD China
 - [DPD : Find your local DPD partner](https://www.dpd.com/) – DPD France, Chronopost France et DPD Belgium parmi les partenaires DPD, marques de Geopost
 - [DPD France : Pourquoi mon suivi colis indique-t-il « numéro de colis inconnu » ?](https://www.dpd.com/fr/fr/faq/pourquoi-mon-suivi-colis-indique-t-il-numero-de-colis-inconnu/) – colis de filiales DPD pris en charge par Chronopost, suivi Chronopost, numéro erroné ou hors réseau Geopost

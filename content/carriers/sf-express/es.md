@@ -3,7 +3,7 @@ title: Seguimiento SF Express: número de guía, estados y entrega
 description: Cómo seguir un paquete de SF Express (SF International) desde China: guía de 12 cifras o SF, estado «Accepted», aduanas UE (3 € y 2 €) y teléfono de contacto.
 slug: seguimiento-sf-express
 published: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Para rastrear un paquete de **SF Express** (顺丰) o su división internacional **SF International**, pega arriba tu número de guía —de 12 cifras o de 15 caracteres empezando por `SF`— o consúltalo en el buscador regional correspondiente (`sf-express.com` para China continental, `htm.sf-express.com` para Taiwán y `sf-international.com` para envíos internacionales). Fundada en 1993 con sede en Shenzhen, SF entrega los paquetes desde China al extranjero a través de colaboradores locales, y [Peek](/) convierte sus marcas horarias en hora china (UTC+8) a tu zona horaria.
@@ -80,7 +80,7 @@ A 17 de noviembre de 2026, la web europea de SF International no publica ningún
 
 En la página mundial de contacto de SF International aparecen además estas líneas, en hora local (China, Hong Kong y Taiwán van 7 horas por delante de la España peninsular en invierno y 6 en verano):
 
-- **China continental**: `95338`, o `+86 755 95338` desde el extranjero, todos los días de 8:00 a 21:00.
+- **China continental**: `95338`, o `+86 755 95338` desde el extranjero, todos los días de 8:00 a 21:00 (de 9:00 a 20:00 para E-Parcel y E-Commerce Express).
 - **Hong Kong**: `273 00 273`, o `+852 2730 0273`, de lunes a viernes de 8:00 a 20:30, fines de semana y festivos de 8:00 a 20:00.
 - **Taiwán**: `412 8830` (marcando `02` delante desde móvil), o `+886 412 8830` desde fuera según SF, de lunes a viernes de 8:00 a 20:00 y sábados de 8:00 a 17:30.
 

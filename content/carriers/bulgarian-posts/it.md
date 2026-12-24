@@ -3,7 +3,7 @@ title: Tracciamento Bulgarian Posts: codici PS/BG, dogana e aiuto
 description: Traccia un pacco Bulgarian Posts: codici PS e S10 BG, stati in inglese e bulgaro, giacenza 20 giorni, tariffe doganali UE, reclami e contatti.
 slug: tracciamento-bulgarian-posts
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-24
 ---
 
 Bulgarian Posts (*Български пощи ЕАД*) è l’operatore postale universale nazionale della Bulgaria, responsabile di lettere nazionali, e-package e pacchi, nonché della posta internazionale dell’Unione Postale Universale (UPU) e delle consegne corriere EMS / Bulpost. Puoi controllare una spedizione sulla [pagina di tracciamento di Bulgarian Posts](https://www.bgpost.bg/en/postal-services/track-package), oppure incollare il codice nel campo qui sopra.
@@ -77,8 +77,8 @@ Recapiti pubblicati su [bgpost.bg/en/contacts](https://www.bgpost.bg/en/contacts
 
 - **Assistenza clienti generale:** `*7678` oppure `+359 2 962 50 50` (giorni lavorativi 08:00–17:30), e-mail `info@bgpost.bg`.
 - **Corriere EMS / Bulpost:** `*6666` oppure `0700 19 666` (giorni lavorativi 07:00–19:00).
-- **Servizio doganale (1900 Sofia BESC):** `customerservice@bgpost.bg` (lun–ven 08:00–16:00); invii EMS che iniziano per `E`: `emscustomerservice@bgpost.bg` (lun–ven 08:30–16:00); ufficio doganale Varna `psm.varna@bgpost.bg` / `052 604 143`.
-- **Linee reclami (giorni lavorativi 09:00–17:30):** nazionale `+359 2 949 3326`, internazionale in arrivo `+359 2 949 3121`, internazionale in uscita `+359 2 949 3343`, supporto portale RQMS `02 949 31 90`.
+- **Servizio doganale (1900 Sofia BESC):** `customerservice@bgpost.bg` (lun–ven 08:00–16:00); invii EMS che iniziano per `E`: `emscustomerservice@bgpost.bg` (lun–ven 08:30–16:00); ufficio doganale Varna `psm.varna@bgpost.bg` / `+359 52 604 143`.
+- **Linee reclami (giorni lavorativi 09:00–17:30):** nazionale `+359 2 949 3326`, internazionale in arrivo `+359 2 949 3121`, internazionale in uscita `+359 2 949 3343`, supporto portale RQMS `+359 2 949 31 90`.
 - **Sede legale:** 1, Akademik Stefan Mladenov Str., Bl. 31, 1700 Sofia, Bulgaria.
 
 > Diffida di SMS o e-mail indesiderati che chiedono di pagare con carta online per «programmare una consegna» Bulgarian Posts: gli invii sdoganati si pagano e si ritirano presso l’ufficio postale designato. Controlla il codice direttamente su [bgpost.bg](https://www.bgpost.bg/en/postal-services/track-package). Consulta [SMS truffa sulle consegne](guide:delivery-scam-texts).

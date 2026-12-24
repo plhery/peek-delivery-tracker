@@ -3,7 +3,7 @@ title: DHL eCommerce Sendungsverfolgung: GM-Nummer, Status, Kontakt
 description: DHL-eCommerce-Paket verfolgen (früher DHL Global Mail): die GM-Nummer, was die englischen Status heißen, wer zustellt und wen du fragst, wenn es hängt.
 slug: dhl-ecommerce-sendungsverfolgung
 published: 2026-10-11
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 DHL eCommerce, früher DHL Global Mail, ist der Paketbereich von DHL für Online-Shops. Es sortiert dein Paket in seinen eigenen Verteilzentren und übergibt es dann einem Zusteller im Zielland: der Post vor Ort oder einem anderen Paketdienst. Verfolgen kannst du es mit der Nummer aus der Versandmail des Shops auf Webtrack, der Tracking-Seite von DHL eCommerce, oder im Feld oben.
@@ -85,8 +85,8 @@ Frag zuerst den Shop, so rät es auch Webtracks FAQ. Webtracks Seite „Contact 
 
 - **Deutschland:** Die Karte verweist auf den [Kundenservice von DHL](https://www.dhl.de/de/privatkunden/hilfe-kundenservice.html) auf dhl.de, Montag bis Sonntag 7 bis 20 Uhr.
 - **Österreich:** +49 228 92 95 95 95, Montag bis Freitag 8 bis 18 Uhr, Samstag und Sonntag geschlossen.
-- **Schweiz:** +49 228 92 95 95 95, Montag bis Freitag 9 bis 18 Uhr.
-- **Pakete aus den USA:** +1 317-554-5191, Montag bis Freitag 8 bis 20 Uhr Ostküstenzeit.
+- **Schweiz und Länder ohne eigene Karte:** +49 228 92 95 95 95, Montag bis Freitag 9 bis 18 Uhr.
+- **Pakete aus den USA oder Kanada:** +1 317-554-5191, Montag bis Freitag 8 bis 20 Uhr Ostküstenzeit.
 
 Über Webtracks Formular „Contact Support“ soll sich laut DHL innerhalb von 24 bis 72 Stunden jemand melden. Was ein Anruf kostet, steht nirgends. Auf Webtrack kannst du dir außerdem Updates per E-Mail schicken lassen: bei jedem Ereignis, bei Verzögerung oder bei Zustellung.
 

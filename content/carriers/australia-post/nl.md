@@ -3,7 +3,7 @@ title: Australia Post volgen: nummers, statussen en pakketkluizen
 description: Volg een Australia Post-pakket: waar het nummer staat, wat elke status betekent, ophalen bij Post Office of Parcel Locker en contact.
 slug: australia-post-pakket-volgen
 published: 2026-12-04
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Australia Post is de nationale postdienst van Australië. Volg een pakket op [auspost.com.au/mypost/track](https://auspost.com.au/mypost/track), in de AusPost-app of door het nummer in het vak hierboven te plakken, zonder account. Het nummer komt van de afzender: de orderbevestiging van de winkel, een e-mail van Australia Post of je kassabon van het postkantoor.
@@ -87,7 +87,7 @@ Zoals vermeld op auspost.com.au:
 
 StarTrack, de koeriers- en vrachttak van Australia Post, heeft een eigen telefoonlijn (13 23 45) en aanvraagformulieren; de pakketten ervan worden via hetzelfde netwerk gevolgd en staan ook in de AusPost-app.
 
-> Australia Post belt, sms't of mailt nooit met het verzoek om ongeautoriseerde persoonlijke of financiële gegevens, of om een betaling die je niet verwacht. Nep-sms'jes noemen een "redelivery fee", het verifiëren van je postcode of een bezorger die geen veilige plek vond, en sommige komen binnen onder de afzendernaam "AusPost". Stuur ze door naar scams@auspost.com.au.
+> Australia Post belt, sms't of mailt nooit met het verzoek om ongeautoriseerde persoonlijke of financiële gegevens, of om een betaling die je niet verwacht. Nep-sms'jes noemen een "redelivery fee", het verifiëren van je postcode of een bezorger die geen veilige plek vond, en sommige komen binnen onder de afzendernaam "AusPost". Stuur ze door naar scams@auspost.com.au. Op 4 december 2026 ontdekte Australia Post dat iemand zonder toestemming namen, adressen en e-mailadressen van een deel van de klanten had ingezien; bank- of kaartgegevens zaten er niet bij ([het bericht, in het Engels](https://auspost.com.au/disruptions-and-updates/domestic-service-updates/cyber-security-incident)). Een nepbericht waarin om geld of gegevens wordt gevraagd, kan daardoor echter lijken dan anders.
 
 ## Australia Post-pakketten volgen met Peek
 

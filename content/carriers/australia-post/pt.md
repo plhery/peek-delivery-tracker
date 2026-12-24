@@ -3,7 +3,7 @@ title: Seguimento Australia Post: códigos, estados e cacifos
 description: Segue uma encomenda da Australia Post: onde achar o article ID, o que significa cada estado em inglês, levantamento nos correios ou Parcel Locker e contactos.
 slug: seguimento-australia-post
 published: 2026-11-21
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A Australia Post é o operador postal nacional da **Austrália**. Podes seguir uma encomenda sem conta em [auspost.com.au/mypost/track](https://auspost.com.au/mypost/track), na aplicação AusPost ou colando o número na caixa acima. O código vem do remetente: consta da confirmação de encomenda da loja, de um e-mail enviado pela Australia Post ou do talão de aceitação numa estação de correios australiana.
@@ -89,7 +89,7 @@ Canais divulgados pela Australia Post:
 
 A StarTrack, divisão de expresso e carga da Australia Post, dispõe da linha `13 23 45` e de formulários próprios, mas os seus envios seguem na mesma rede e surgem também na aplicação AusPost.
 
-> A Australia Post sublinha que nunca telefona, envia SMS nem manda e-mails a pedir dados pessoais ou bancários não autorizados ou pagamentos inesperados (como supostas taxas de nova entrega ou confirmação de código postal), mesmo que surjam sob o nome *AusPost*. Reencaminha mensagens suspeitas para `scams@auspost.com.au` e lê [mensagens falsas de entregas](guide:delivery-scam-texts).
+> A Australia Post sublinha que nunca telefona, envia SMS nem manda e-mails a pedir dados pessoais ou bancários não autorizados ou pagamentos inesperados (como supostas taxas de nova entrega ou confirmação de código postal), mesmo que surjam sob o nome *AusPost*. Reencaminha mensagens suspeitas para `scams@auspost.com.au` e lê [mensagens falsas de entregas](guide:delivery-scam-texts). A 4 de dezembro de 2026, a Australia Post detetou um acesso não autorizado a nomes, moradas e endereços de e-mail de alguns clientes; não envolveu dados bancários nem de cartões ([o comunicado, em inglês](https://auspost.com.au/disruptions-and-updates/domestic-service-updates/cyber-security-incident)). Por isso, uma mensagem falsa a pedir dinheiro ou dados pode parecer mais credível do que o habitual.
 
 ## Seguir encomendas da Australia Post com o Peek
 

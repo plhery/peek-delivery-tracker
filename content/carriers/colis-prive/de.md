@@ -3,7 +3,7 @@ title: Colis Privé Sendungsverfolgung: französische Status erklärt
 description: Colis-Privé-Paket in Frankreich, Belgien oder Luxemburg verfolgen: 12-stellige Nummer, Postleitzahl, französische Status und Kontakt.
 slug: colis-prive-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Colis Privé ist ein französischer Paketdienst für Online-Shops, der in Frankreich, Belgien und Luxemburg an Haustüren, Abholstellen und in Frankreich auch an Paketstationen liefert. Verfolge ein Paket mit seiner 12-stelligen Nummer und der Lieferpostleitzahl auf [colisprive.fr](https://colisprive.fr/en/) für Frankreich oder [colisprive.be](https://colisprive.be/en/) für Belgien und Luxemburg. Die Nummer steht in der Versandmail des Shops oder in Nachrichten von Colis Privé. Am 16. Oktober 2026 gab Colis Privé bekannt, sich mit [Paack](carrier:paack) ab Januar 2027 schrittweise unter der gemeinsamen Marke Paack zusammenzuschließen.
@@ -67,7 +67,7 @@ Kontaktdaten laut den Seiten von Colis Privé:
 - **Frankreich:** `0 806 000 250` (kostenloser Dienst zuzüglich Gesprächspreis), laut französischer Seite Montag bis Freitag 9:00 bis 19:00 Uhr und Samstag 9:00 bis 13:00 Uhr französischer Zeit. Keine E-Mail-Adresse; Reklamationen laufen über die Trackingseite.
 - **Belgien und Luxemburg:** keine eingehende Telefonleitung. `colisprive.be` nennt zwei E-Mail-Adressen: `suividecolis@colisprive.com` auf der englischen Kontaktseite und `opvolgenvanpakketten@colisprive.com` auf den niederländischen Seiten. Nenne Namen, Postleitzahl und Paketnummer; E-Mail-Reklamationen können 4 bis 7 Tage dauern.
 
-> Colis Privé betont, niemals Zahlungen für das Tracking zu verlangen, keine Bankdaten per E-Mail oder SMS abzufragen und keine kostenpflichtigen Mehrwertnummern zu nutzen. In Frankreich lassen sich verdächtige SMS an `33700` weiterleiten.
+> Colis Privé betont, niemals Zahlungen für das Tracking zu verlangen, keine Bankdaten per E-Mail oder SMS abzufragen und keine kostenpflichtigen Mehrwertnummern zu nutzen. In Frankreich lassen sich verdächtige SMS an `33700` weiterleiten. Im Dezember 2026 meldete Colis Privé einen unbefugten Zugriff auf Namen und Postanschriften einiger Empfänger; Bankdaten sind nicht betroffen ([Mitteilung, auf Englisch](https://colisprive.be/en/)). Eine gefälschte Nachricht, die Geld oder Daten verlangt, kann deshalb echter wirken als sonst.
 
 ## Colis-Privé-Paket mit Peek verfolgen
 

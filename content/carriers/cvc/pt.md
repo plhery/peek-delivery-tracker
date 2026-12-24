@@ -3,7 +3,7 @@ title: Seguimento CVC (Си Ви Си): seguir encomenda na Bulgária
 description: Acompanha uma encomenda CVC (Си Ви Си, e-CVC) na Bulgária com o Peek: adicionar o número, escolher CVC, significado dos estados e o que fazer se parar.
 slug: seguimento-cvc
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-24
 ---
 
 A CVC é uma transportadora da Bulgária. O catálogo do Peek também a conhece por Си Ви Си, Си Ви Си ЕООД e e-CVC. Para seguir uma encomenda CVC, cola uma ligação para o seguimento da CVC na caixa acima, ou cola o número e escolhe CVC como transportadora: o Peek não consegue identificar um número CVC apenas pela forma. O número vem da loja ou da pessoa que enviou a encomenda. O seguimento próprio da CVC está em my.e-cvc.bg/track, em búlgaro: pede o número da guia de transporte e tem um único botão, «Провери» (Verificar).
@@ -95,7 +95,7 @@ Sim. O seguimento da CVC em my.e-cvc.bg chama-se e-CVC.bg e exibe o logótipo da
 
 ### Porque diz a minha encomenda CVC «À espera de CVC»?
 
-Em peektracker.com, uma encomenda registada na CVC mostra esta mensagem enquanto o seguimento da CVC (ou um serviço de seguimento) ainda não tiver registos para o número ou não puder ser contactado: a página mostra então «Ainda não foi possível contactar CVC. O Peek continua a tentar.» Confirma o número com a loja e verifica-o com «Abrir o site de CVC».
+Em peektracker.com, uma encomenda registada na CVC mostra esta mensagem enquanto o seguimento da CVC ainda não tiver registos para o número ou não puder ser contactado: neste último caso, a página mostra «Ainda não foi possível contactar CVC. O Peek continua a tentar.» O Peek continua a verificar. Confirma o número com a loja e verifica-o com «Abrir o site de CVC».
 
 ### Qual é o número de telefone da CVC?
 

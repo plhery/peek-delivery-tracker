@@ -3,7 +3,7 @@ title: Suivi SF Express : numéro, statuts, douane et livraison
 description: Suivre un colis SF Express depuis la Chine : numéro à 12 chiffres ou SF, sens des statuts en anglais, livraison SF International, douane et contacts.
 slug: suivi-sf-express
 published: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 SF Express (顺丰, en abrégé SF) est un groupe logistique chinois fondé en 1993 et basé à Shenzhen. Sa branche transfrontalière, SF International, expédie des colis à l’international pour les entreprises, les boutiques en ligne et les particuliers. Chaque site régional de SF dispose de son propre outil de suivi : www.sf-express.com pour la Chine continentale, htm.sf-express.com pour Taïwan et www.sf-international.com pour le réseau international. Tu peux aussi coller ton numéro dans le champ ci-dessus.
@@ -83,7 +83,7 @@ Au 17 novembre 2026, le site européen de SF International ne mentionne aucun nu
 La page mondiale de contact de SF International indique par ailleurs ces lignes téléphoniques, aux horaires locaux :
 
 - **Canada** : `1 289 203 2630` (depuis l’étranger `+1 289 203 2630`), du lundi au vendredi de 9 h 00 à 17 h 30 heure de l’Est (EST), fermé le week-end et les jours fériés.
-- **Chine continentale** : `95338`, ou `+86 755 95338` depuis l’étranger, tous les jours de 8 h 00 à 21 h 00 (UTC+8, soit 7 heures d’avance sur Paris, Bruxelles et Genève en hiver, 6 en été).
+- **Chine continentale** : `95338`, ou `+86 755 95338` depuis l’étranger, tous les jours de 8 h 00 à 21 h 00, ou de 9 h 00 à 20 h 00 pour l’E-Parcel et l’E-Commerce Express (UTC+8, soit 7 heures d’avance sur Paris, Bruxelles et Genève en hiver, 6 en été).
 - **Hong Kong** : `273 00 273`, ou `+852 2730 0273`, du lundi au vendredi de 8 h 00 à 20 h 30, week-ends et jours fériés de 8 h 00 à 20 h 00.
 - **Taïwan** : `412 8830` (composer le `02` devant depuis un mobile), ou `+886 412 8830` depuis l’étranger selon SF, du lundi au vendredi de 8 h 00 à 20 h 00 et le samedi de 8 h 00 à 17 h 30.
 

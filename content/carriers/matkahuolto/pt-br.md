@@ -3,7 +3,7 @@ title: Rastreamento Matkahuolto: status, pontos de coleta e ajuda
 description: Rastreie encomendas da Matkahuolto na Finlândia: onde achar o código, significado dos status em inglês, código de retirada, prazos de guarda, lockers e contato.
 slug: matkahuolto-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-24
 ---
 
 A Matkahuolto é uma transportadora finlandesa de encomendas com pontos de retirada e armários (lockers) espalhados por toda a Finlândia, incluindo unidades em mercados K-market e quiosques R-kioski. Rastreie uma encomenda em matkahuolto.fi/tracking, em inglês, ou no aplicativo Paketit usando o ID do envio presente no e-mail da loja ou no SMS da Matkahuolto, ou cole o código na caixa acima.
@@ -52,7 +52,7 @@ O rastreamento da Matkahuolto funciona em finlandês (padrão), sueco e inglês,
 
 **Prazo de guarda.** 5 dias, após os quais volta ao remetente; 14 dias quando o aviso é enviado em papel por falta de telefone ou e-mail. É possível comprar de 1 a 16 dias extras no aplicativo ou, com cadastro, no site, salvo se o remetente bloquear a extensão. A página da GLS indica 10 dias para suas remessas; siga sempre a data limite do seu aviso.
 
-**Mudar o ponto de retirada.** Uma vez gratuitamente no aplicativo: antes de a Matkahuolto receber o pacote, segundo o FAQ, ou quando chega o primeiro aviso de chegada, segundo a página em sueco sobre recebimento. Não é possível mudar durante o transporte. Depois do aviso de chegada, você pode pagar por uma transferência.
+**Mudar o ponto de retirada.** Uma vez gratuitamente no aplicativo, quando o pacote já aparece nele e antes de a Matkahuolto recebê-lo. Não é possível mudar durante o transporte. Depois do aviso de chegada, só pagando por uma transferência.
 
 **Entregas residenciais (Home Parcels)** ocorrem em dias úteis das 8:00 às 18:00 no horário da Finlândia; Business Parcels e encomendas [FedEx](carrier:fedex) são entregues em dias úteis das 8:00 às 16:00, sem aviso prévio. O aviso informa o dia previsto, que pode ser remarcado para um dos cinco dias úteis seguintes no dia em que a mensagem chega. O pacote é deixado em local seguro e protegido junto à porta; se isso não for possível e você não atender, ele segue para um ponto de retirada próximo no dia útil seguinte.
 
@@ -126,7 +126,7 @@ Em geral de 1 a 2 dias úteis para armários e pontos de retirada, e no máximo 
 - [Matkahuolto: Usein kysyttyä](https://www.matkahuolto.fi/usein-kysyttya) – preço da central, três dias úteis, Business Parcels e FedEx das 8h às 16h e formulário de contato
 - [Matkahuolto: Seuraa pakettisi matkaa](https://www.matkahuolto.fi/asiakaspalvelu/paketit/seuraa-paketin-matkaa) – pouco mais de uma semana do exterior e link de pagamento de devolução para remetentes
 - [Matkahuolto: Track the parcel](https://www.matkahuolto.fi/tracking) – rastreamento em inglês, finlandês e sueco e textos de status
-- [Matkahuolto: Ta emot paket](https://www.matkahuolto.fi/paket/ta-emot-paket) – em sueco: mudança gratuita de ponto no primeiro aviso de chegada
+- [Matkahuolto: Ta emot paket](https://www.matkahuolto.fi/paket/ta-emot-paket) – em sueco: mudança de ponto no aplicativo
 - [Matkahuolto: Spåra ditt paket](https://www.matkahuolto.fi/kundservice/paket/spara-ditt-paket) – em sueco: todas as encomendas em até três dias
 - [Matkahuolto: Åland Post blir Matkahuoltos nya transportpartner på Åland](https://www.matkahuolto.fi/news/%C3%85land%20Post%20blir%20Matkahuoltos%20nya%20transportpartner%20p%C3%A5%20%C3%85land) – em sueco: Åland Post em Åland desde 1º de outubro de 2026
 - [GLS Finland: Lähetysseuranta](https://gls-group.com/FI/fi/laehetysseuranta.html) – pontos Matkahuolto, número finlandês e prazo de 10 dias

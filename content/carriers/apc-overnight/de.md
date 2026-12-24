@@ -3,7 +3,7 @@ title: APC Overnight Sendungsverfolgung: Nummern und Status
 description: APC-Paket verfolgen: 7- und 22-stellige Sendungsnummer, was Carded bedeutet, verpasste Zustellung umbuchen und das zuständige Depot erreichen.
 slug: apc-overnight-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 APC Overnight, heute meist unter dem Namen The APC, ist das größte unabhängige Paketnetzwerk Großbritanniens: mehr als 90 lokal geführte Depots, die überwiegend am nächsten Werktag zustellen. Verfolge ein Paket über APC Choice mit der Sendungsnummer und deiner Postleitzahl oder füge die lange Nummer beziehungsweise den Tracking-Link oben in das Feld ein. Die Nummer steht in der Versandbestätigung des Absenders, in einer E-Mail oder SMS von APC oder dem Shop oder auf der APC-Benachrichtigungskarte „Sorry we missed you“.
@@ -59,7 +59,7 @@ Laut APC treffen die meisten Sendungen innerhalb Großbritanniens am nächsten W
 
 **Sicherer Ablageort:** Ohne Unterschrift darf APC ein Paket nur abstellen, wenn der Absender es erlaubt oder du es in APC Choice freigibst, sofern die Option verfügbar ist. Für Geschäftsadressen gibt es weder Ablageort noch Nachbarschaftsabgabe, und Zustellversuche starten dort ab 8:00 Uhr (britische Zeit).
 
-**Nach einer Karte:** Fahrer kommen am selben Tag kein zweites Mal vorbei, und auch die Abholung im Depot ist am selben Tag nicht möglich. Nach dem ersten Versuch kannst du noch ein weiteres Mal umbuchen. Eine neu gebuchte Zustellung erfolgt im selben Tarif; ein festes Zeitfenster oder Samstagszustellung muss der Absender beauftragen.
+**Nach einer Karte:** Fahrer kommen am selben Tag kein zweites Mal vorbei, und auch die Abholung im Depot ist am selben Tag nicht möglich. Nach dem ersten Versuch kannst du noch ein weiteres Mal umbuchen; hast du den falschen Tag gewählt, ändert ihn dein örtliches Depot. Eine neu gebuchte Zustellung erfolgt im selben Tarif; ein festes Zeitfenster oder Samstagszustellung muss der Absender beauftragen.
 
 **Depotabholung:** Buche die Abholung vor 19:00 Uhr (britische Zeit) für den nächsten Tag und bringe einen Identitätsnachweis sowie einen Adressnachweis mit. Prüfe vorher die Öffnungszeiten des Depots.
 

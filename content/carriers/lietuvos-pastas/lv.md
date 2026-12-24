@@ -3,7 +3,7 @@ title: Lietuvos paštas sūtījuma sekošana: statusi un pakomāti
 description: Izseko Lietuvos paštas (LP Express / Unisend) sūtījumu latviski: numura formāts, statusu nozīme, pakomāti, glabāšanas termiņi, pretenzijas un kontakti.
 slug: lietuvos-pastas-sutijuma-sekosana
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-24
 ---
 
 Lietuvos paštas (Lietuvas pasts) ir Lietuvas nacionālais pasta operators, bet LP Express ir tā zīmols pakomātiem, kurjeriem un pašapkalpošanās sūtīšanai. Izseko sūtījumu vietnē [lpexpress.lt/track](https://lpexpress.lt/track), kurai ir valodas izvēle arī latviešu valodā, vai ielīmē numuru augstāk esošajā laukā. Numurs atrodams SMS vai e-pastā, ko nosūta Lietuvos paštas, vai čekā, ja sūtījumu nodevi pats.
@@ -41,7 +41,7 @@ Citi valstu burti nozīmē citu pastu: `…LV` ir [Latvijas Pasts](carrier:latvi
 | `The parcel has been delivered to the recipient` | Piegādāts vai izņemts no pakomāta. |
 | `Sent to receiver` | Virsraksts, nevis solis: ceļā vai gaida pakomātā. |
 
-Divi no šiem mēdz mulsināt. Virsraksts `Sent to receiver` paliek no pirmās šķirošanas skenēšanas līdz brīdim, kad sūtījumu izņem, ieskaitot visu laiku, kamēr tas gaida pakomātā; tikai notikuma rinda pasaka, ka tas ir gatavs. Un pakomāta rindā rakstīts `UNISEND` pat pakomātiem Lietuvā, kuriem ir LP EXPRESS zīmols: Unisend ir to nosaukums Latvijā un Igaunijā.
+Divi no šiem mēdz mulsināt. Virsraksts `Sent to receiver` paliek arī visu laiku, kamēr sūtījums gaida pakomātā; tikai notikuma rinda pasaka, ka tas ir gatavs. Un pakomāta rindā rakstīts `UNISEND` pat pakomātiem Lietuvā, kuriem ir LP EXPRESS zīmols: Unisend ir to nosaukums Latvijā un Igaunijā.
 
 Ja lapa rāda `Your parcel could not be found`, pārbaudi numuru; `Without tracking` nozīmē, ka sūtījums nosūtīts bez izsekošanas. Lietuvas iekšienē maršrutu rāda tikai reģistrēti sūtījumi. Vairāk skati [ko nozīmē izsekošanas statusi](guide:tracking-statuses) (angļu valodā).
 
@@ -53,9 +53,9 @@ Ja lapa rāda `Your parcel could not be found`, pārbaudi numuru; `Without track
 
 **Kurjers līdz durvīm.** Kurjeram nav jāgaida ilgāk par 10 minūtēm; tu paraksties kurjera ierīcē. Ja neviens nav mājās, tevi informē ar SMS vai e-pastu un sūtījumu 7 kalendārās dienas bez maksas glabā loģistikas centrā, skaitot no dienas, kad tas pirmo reizi tika nodots piegādei.
 
-**Pasta nodaļas sūtījumi.** Reģistrētos sūtījumus uz tavu adresi piegādā vienreiz; ja neesi mājās, paziņojums pienāk pastkastītē, e-pastā vai SMS. Ņem to līdzi kopā ar personu apliecinošu dokumentu. Pēc TAI-16 noteikumiem pakas un vēstules gaida 30 dienas no nākamās dienas pēc paziņojuma; `post.lt` BUJ min vienu kalendāro mēnesi, ja sūtītāja līgumā nav noteikts citādi.
+**Pasta nodaļas sūtījumi.** Reģistrētos sūtījumus uz tavu adresi piegādā vienreiz; ja neesi mājās, paziņojums pienāk pastkastītē, e-pastā vai SMS. Ņem to līdzi kopā ar personu apliecinošu dokumentu. Pēc TAI-16 noteikumiem pakas un vēstules gaida 30 dienas no nākamās dienas pēc paziņojuma; `post.lt` BUJ min vienu kalendāro mēnesi, ja sūtītāja līgumā nav noteikts citādi. Pēc tā paša BUJ ekonomiskie sūtījumi (`Ekonomiška siunta`) un Lietuvas iekšzemes ātrsūtījumi gaida tikai 7 dienas, starptautiskie ātrsūtījumi – 15.
 
-**No valstīm ārpus ES.** Lietuvos paštas lūdz samaksāt importa maksājumus LP EXPRESS pašapkalpošanās vietnē 7 kalendāro dienu laikā no maksājuma paziņojuma, pretējā gadījumā sūtījums dodas atpakaļ pie sūtītāja. Kad samaksāts, to nosūta uz pasta nodaļu vai pakomātu un tur vairs nekas nav jāmaksā. Lai deklarētu sūtījumu tavā vietā, Lietuvos paštas iekasē €6,99 līdz €150 un €30 virs tā vai par standarta deklarāciju, plus 21% importa PVN par precēm un piegādi. Ja deklarē pats vai veikals iekasēja PVN pie apmaksas (IOSS), tā maksa ir €2. Kopš 2026. gada 1. jūlija tiešsaistē ārpus ES iegādātām precēm sūtījumos vērtībā līdz €150 piemēro €3 ES muitas nodokli par pozīciju; kopš 2026. gada 1. novembra tām neatkarīgi no vērtības piemēro arī €2 Savienības apstrādes maksu par pozīciju. Pozīcija ir preces vienā sūtījumā, kurām ir kopīga tarifa klasifikācija, apraksts un, kur prasīts, izcelsme. Skati [muitā aizturēti sūtījumi](guide:customs) (angļu valodā).
+**No valstīm ārpus ES.** Iesniedz Lietuvos paštas datus sūtījuma deklarēšanai vai izvēlies deklarēt pats 14 dienu laikā no pirmās SMS vai e-pasta vēstules (21 dienas laikā, ja tam ir tikai tava adrese un tas atstāj papīra paziņojumu), citādi sūtījums dodas atpakaļ pie sūtītāja. Lietuvos paštas lūdz samaksāt importa maksājumus LP EXPRESS pašapkalpošanās vietnē 7 kalendāro dienu laikā no maksājuma paziņojuma, pretējā gadījumā sūtījums dodas atpakaļ pie sūtītāja. Kad samaksāts, to nosūta uz pasta nodaļu vai pakomātu un tur vairs nekas nav jāmaksā. Lai deklarētu sūtījumu tavā vietā, Lietuvos paštas iekasē €6,99 līdz €150 un €30 virs tā vai par standarta deklarāciju, plus 21% importa PVN par precēm un piegādi. Ja deklarē pats vai veikals iekasēja PVN pie apmaksas (IOSS), tā maksa ir €2. Kopš 2026. gada 1. jūlija tiešsaistē ārpus ES iegādātām precēm sūtījumos vērtībā līdz €150 piemēro €3 ES muitas nodokli par pozīciju; kopš 2026. gada 1. novembra tām neatkarīgi no vērtības piemēro arī €2 Savienības apstrādes maksu par pozīciju. Lietuvos paštas to pieskaita taviem maksājumiem, €2 par preču kategoriju, bet ne dāvanām līdz €45. Pozīcija ir preces vienā sūtījumā, kurām ir kopīga tarifa klasifikācija, apraksts un, kur prasīts, izcelsme. Skati [muitā aizturēti sūtījumi](guide:customs) (angļu valodā).
 
 ## Lietuvos paštas sūtījums kavējas, pazudis vai atgriezts
 
@@ -97,7 +97,7 @@ LP Express ir nosaukums, ko Lietuvos paštas Lietuvā izmanto saviem pakomātiem
 
 ### Vai Lietuvos paštas izsekošana ir pieejama latviski vai angliski?
 
-Jā, vietnē `lpexpress.lt/track`: pārslēdz valodu uz latviešu, angļu, lietuviešu vai igauņu. Pašai `post.lt` lapai angļu vai latviešu versijas nav.
+Jā, vietnē `lpexpress.lt/track`: pārslēdz valodu uz latviešu, angļu, lietuviešu vai igauņu. Pati `post.lt` lapa ir lietuviski; tās EN poga rāda tikai Google mašīntulkojumu.
 
 ### Vai varu izsekot starptautisku sūtījumu ar Lietuvos paštas?
 
@@ -115,7 +115,7 @@ Lietuvos paštas norāda, ka pakomāta sūtījums parasti sasniedz pakomātu Lie
 - [Lietuvos paštas: LP EXPRESS paštomatai](https://www.post.lt/lt/duk/lp-express-pastomatai) – 72 stundas, 4 dienu pāradresācija, 15 dienas pārāk lieliem sūtījumiem, importa maksājumu priekšapmaksa
 - [Lietuvos paštas: Siuntų siuntimas paštomatu](https://www.post.lt/lt/lp-express-pastomatai) – LP EXPRESS un Unisend nosaukumi, ap 1500 pakomātu, PIN paziņojums, nākamā darba diena
 - [Lietuvos paštas: Pašto paslaugų teikimo nesutartiniams naudotojams taisyklės TAI-16](https://www.post.lt/sites/default/files/Dokumentai/PA%C5%A0TO%20PASLAUG%C5%B2%20TEIKIMO%20TAISYKL%C4%96S.pdf) – `CC` un `CH`, kurjera noteikumi, 7 dienu glabāšana, 30 dienas pasta nodaļā, piegāde vienreiz, personu apliecinošs dokuments, bojājumi, apmaksa 7 dienu laikā
-- [Lietuvos paštas: Siuntų deklaravimas](https://www.post.lt/lt/siuntu-deklaravimas) – deklarēšanas maksas, PVN, 7 dienas apmaksai
+- [Lietuvos paštas: Siuntų deklaravimas](https://www.post.lt/lt/siuntu-deklaravimas) – 14 vai 21 diena datu iesniegšanai, deklarēšanas maksas, PVN, 7 dienas apmaksai, apstrādes maksu nepiemēro dāvanām līdz €45
 - [Lietuvos paštas: Kontaktai](https://www.post.lt/lt/kontaktai) – tālruņu numuri, darba laiks, zvana maksa, e-pasts, tērzēšana
 - [Lietuvos paštas: Rašykite mums](https://www.post.lt/rasykite-mums) – kontaktforma, pretenziju un meklēšanas cilnes
 - [Lietuvos paštas: Būkite atsargūs, Lietuvos paštu apsimetantys sukčiai](https://www.post.lt/lt/apie-mus/naujienos/bukite-atsargus-lietuvos-pastu-apsimetantys-sukciai-gviesiasi-pinigu-ir-duomenu) – brīdinājums par viltus SMS, sūtītāju nosaukumi, prevencija@post.lt

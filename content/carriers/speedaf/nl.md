@@ -3,7 +3,7 @@ title: Speedaf Express volgen: nummers, statussen en contact
 description: Volg een Speedaf Express (速达非) pakket uit China naar Nigeria, Kenia, Ghana, Pakistan of de VAE: NG/KE/PK-nummers, pending Tax, 3 pogingen en hotlines.
 slug: speedaf-pakket-volgen
 published: 2026-12-04
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Speedaf Express (速达非, opgericht in 2019 met ZTO als een van de oorspronkelijke aandeelhouders) vliegt e-commercepakketten vanuit China naar Afrika, het Midden-Oosten, Pakistan en delen van Europa en bezorgt ze via eigen koeriers (5–10 werkdagen richtlooptijd bij eParcel). Volg je vrachtbrief met landcode (`NG…`, `KE…`, `PK…`, `AE…`) in hoofdletters op [speedaf.com](https://www.speedaf.com/cn-en/send-parcel), in de Speedaf-app of in het veld hierboven.
@@ -101,7 +101,7 @@ Zoals gelezen op 28 oktober 2026 (Egypte en Marokko op 8 november, Nigeria en Ch
 | Marokko | +212 522 100 888 | ma.info@speedaf.com | Ma–vr 9:00–18:00 |
 | China | +86 400 888 0975 | info@speedaf.com | Ma–vr 9:30–18:30 |
 
-Het Help Center van Speedaf voegt hotlines toe voor de andere landen op de lijst: Kazachstan +7 778 371 9358, Mauritius 4687316, de Malediven +960 7678788, Zwitserland en Servië +41 798559737, Montenegro +382 60021040, Albanië +355 45620111. Elke site heeft ook een formulier "Customer Support".
+Het Help Center van Speedaf voegt hotlines toe voor de andere landen op de lijst: Kazachstan +7 778 371 9358, Mauritius 4687316, de Malediven +960 7678788, Zwitserland +41 798559737 (WhatsApp +41 786030610, ch.info@speedaf.com, ma–vr 8:00–18:30), Servië +41 798559737, Montenegro +382 60021040, Albanië +355 45620111. Elke site heeft ook een formulier "Customer Support".
 
 ## Een Speedaf-pakket volgen met Peek
 

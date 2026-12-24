@@ -3,7 +3,7 @@ title: Posti Sendungsverfolgung: JJFI-Code, Status & Kontakt
 description: Posti-Paket in Finnland verfolgen: wie die JJFI-Nummer aussieht, englische Status, Lagerfristen im Locker, Zollgebühren und Kontakt.
 slug: posti-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Posti ist Finnlands Post- und Paketunternehmen. Verfolge ein Paket auf [Postis Tracking-Seite](https://www.posti.fi/en/tracking) oder in der OmaPosti-App mit seiner Sendungs-ID (*item ID*), oder füge die Nummer oben ins Feld ein. Die Nummer kommt vom Absender und steht auch auf Postis Ankunftsbenachrichtigung in OmaPosti, per SMS oder per E-Mail.
@@ -68,7 +68,7 @@ Postis Tracking zeigt Meldungen je nach Seitensprache auf Englisch, Finnisch ode
 
 **Beschädigt.** Sag es dem Fahrer bei Übergabe, mach Fotos, nutze Postis Schadensformular und informiere den Absender.
 
-**Zoll.** Ein Paket von außerhalb der EU (oder aus EU-Gebieten außerhalb ihres Steuergebiets wie Åland oder den Kanaren) muss vor der Zustellung eventuell beim finnischen Zoll oder in OmaPosti verzollt werden. Es lagert 20 Tage in Postis Lager und geht dann zurück. Fallen bei der Verzollung Steuern an, berechnet Posti eine Bearbeitungsgebühr von 3,10 € (3,30 € in einer Filiale), zahlbar auf Postis eigener Website. Seit dem 1. Juli 2026 gilt zudem ein pauschaler Zoll von 3 € pro Artikel auf Sendungen bis 150 €, und seit dem 1. November 2026 erhebt der finnische Zoll auf Online-Käufe außerdem 2 € pro Warenart. Bei Käufen unter 150 €, bei denen der Shop die Mehrwertsteuer an der Kasse erhoben hat (IOSS), verzollt der Absender und du zahlst bei Ankunft nichts; fehlen die Zahlungsangaben für Zoll und Gebühr, schickt Posti das Paket an den Absender zurück. Aktuelle Gebühren stehen auf [Postis Zollseite](https://www.posti.fi/en/receiving/customs-clearance).
+**Zoll.** Ein Paket von außerhalb der EU (oder aus EU-Gebieten außerhalb ihres Steuergebiets wie Åland oder den Kanaren) muss vor der Zustellung eventuell beim finnischen Zoll oder in OmaPosti verzollt werden. Es lagert 20 Tage in Postis Lager und geht dann zurück. Fallen bei der Verzollung Steuern an, berechnet Posti eine Bearbeitungsgebühr von 3,10 € (3,30 € in einer Filiale), zahlbar auf Postis eigener Website. Seit dem 1. Juli 2026 gilt zudem ein pauschaler Zoll von 3 € pro Artikel auf Sendungen bis 150 €, und seit dem 1. November 2026 erhebt der finnische Zoll auf Online-Käufe außerdem 2 € pro Warenart. Bei Käufen unter 150 €, bei denen der Shop die Mehrwertsteuer an der Kasse erhoben hat (IOSS), verzollt der Absender und du zahlst bei Ankunft nichts. Hat der Shop Zollangaben weggelassen, verzollst du das Paket selbst und zahlst die Mehrwertsteuer noch einmal; fehlen die Zahlungsangaben für Zoll und Gebühr, schickt Posti das Paket an den Absender zurück. Aktuelle Gebühren stehen auf [Postis Zollseite](https://www.posti.fi/en/receiving/customs-clearance).
 
 > Posti verschickt niemals Links zur Bezahlung von Zoll- oder Bearbeitungsgebühren. Eine gefälschte Nachricht kann sogar einen echten Tracking-Code enthalten: Lösche sie, ohne den Link zu öffnen.
 

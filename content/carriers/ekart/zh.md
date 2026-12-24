@@ -3,7 +3,7 @@ title: 印度 Ekart 快递查询：14 位单号、状态与 RTO 退件说明
 description: 查询印度 Ekart Logistics 包裹：14 位运单号前缀与格式、InscannedAtDH 与 RTO 退件等状态中文解读及客服渠道。
 slug: ekart-yindu-kuaidi-chaxun
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-24
 ---
 
 Ekart（又称 eKart Logistics）是印度一家快递公司，负责向卖家揽收电商订单，经旗下分拨枢纽转运并派送至收件人手中。运单号（tracking ID）由卖家或网店提供：请在发货通知里查找或向卖家索取，然后粘贴到上方输入框即可查询；Ekart 的查询页在 ekartlogistics.in。
@@ -52,7 +52,7 @@ Ekart 查件页为每次扫描列出日期、时间与城市。部分记录是�
 
 Peek 代码仅覆盖印度境内的 Ekart 派送。从上述状态可以看出其流转路径：从卖家揽收、途经各级枢纽、抵达你附近的派送枢纽，然后安排当日派送；Peek 不会把 Ekart 包裹交接给其他承运商。
 
-本页未提供具体送达时效、派送尝试次数或改期入口，Peek 代码中也不包含 `undelivered_attempted` 后还会重派几次或何时退回卖家的规则，请联系预订 Ekart 的网店确认。另见[派送未成功怎么办](guide:missed-delivery)（英文）。
+据 Ekart 面向卖家的常见问题，送达时效取决于向卖家揽收包裹处的邮编（pincode）；派送未成功后，Ekart 会再派送三次。只要包裹尚未标记为 RTO，卖家就可以应客户要求改期派送。如需改日期，请联系预订 Ekart 的网店。另见[派送未成功怎么办](guide:missed-delivery)（英文）。
 
 ## 轨迹停滞、RTO 退件或未收到怎么办？
 
@@ -109,7 +109,7 @@ RTO 指退回寄件人（Return to Origin）。出现 `ShipmentRtoConfirmed` 或
 请联系下单的网店或电商平台，因为是由商家预订的 Ekart；Ekart 的网站没有面向收件人的客服电话。
 
 :::sources
-- [Ekart Logistics: FAQ](https://www.ekartlogistics.in/faq) – 面向卖家的商家后台工单与 24 小时回复说明
+- [Ekart Logistics: FAQ](https://www.ekartlogistics.in/faq) – 三次再次派送、标记 RTO 前可改期、面向卖家的商家后台工单与 24 小时回复说明
 - [Universal Parcel Scraper: Ekart](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/ekart) – 名称、单号格式及 Peek 的识别方式、查件链接、Ekart 查件页、扫描措辞与代码及其阶段、RTO、预计送达日期
 - [Universal Parcel Scraper: Shiprocket](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/shiprocket) – Shiprocket 查件链接
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – Parcelforce 的 PB 与速卖通的 HRBC 格式、识别时询问的快递公司、转交

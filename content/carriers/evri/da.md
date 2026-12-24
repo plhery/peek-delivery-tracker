@@ -3,7 +3,7 @@ title: Evri sporing: statuser, ParcelShops og mislykket levering
 description: Spor en Evri-pakke eller ParcelShop-levering (tidl. Hermes UK): 16-tegns nummer, Evri Group / DHL-fusion, noreply.priority@evri.com og 0330 808 5456.
 slug: evri-sporing
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Evri er det britiske pakkefirma tidligere kendt som Hermes UK (omdøbt i marts 2022) og nu en del af Evri Group efter fusionen med DHL eCommerce UK i oktober 2025 (beholdt som et særskilt netværk, der omdøbes til Evri Premium). Spor en hjemme-, Locker- eller ParcelShop-pakke på [evri.com](https://www.evri.com/track-a-parcel) med dens 16-tegns sporingsnummer eller et 8-cifret beskedkortnummer, eller indsæt stregkoden eller linket ovenfor. For sager, som Customer Services (0330 808 5456, e-mail eller chat i Evri-appen) ikke kunne løse, sender Evris "Tell us straight"-knap en e-mail til det overordnede team på noreply.priority@evri.com.
@@ -64,7 +64,7 @@ Evri lister disse britiske kanaler (læst 17. december 2026) og ingen for Irland
 
 - **Chat** med en rådgiver i Evri-appen, når du er logget ind (More, derefter Get help & support).
 - **E-mail** 24/7 med knappen "Email us" på [evri.com/contact-us](https://www.evri.com/contact-us), med svar inden for 4 arbejdstimer.
-- **Telefon** 0330 808 5456, åben 24/7, med rådgivere mandag til fredag kl. 8 til 16 og lørdag kl. 8 til 14 (andre Evri-sider opgiver andre tider). Hav sporingsnummeret, ParcelShop-kvitteringsnummeret (`P` og syv cifre) eller beskedkortnummeret klar: uden et af dem kommer du ifølge Evri måske ikke igennem. En stemmeassistent tager imod opkaldet først, og Evri svarer inden for højst 24 timer. GOV.UK siger, at 03-numre koster omtrent det samme som 01- og 02-numre.
+- **Telefon** 0330 808 5456, åben 24/7, med rådgivere mandag til fredag kl. 8 til 16 og lørdag kl. 8 til 14 (britisk tid; andre Evri-sider opgiver andre tider). Hav sporingsnummeret, ParcelShop-kvitteringsnummeret (`P` og syv cifre) eller beskedkortnummeret klar: uden et af dem kommer du ifølge Evri måske ikke igennem. En stemmeassistent tager imod opkaldet først, og Evri svarer inden for højst 24 timer. GOV.UK siger, at 03-numre koster omtrent det samme som 01- og 02-numre.
 - **Tell us straight:** hvis Customer Services ikke kunne hjælpe, send en e-mail til noreply.priority@evri.com med det emne for at nå Evris overordnede team.
 
 > Evris e-mails kommer typisk fra @evri.com, @hermes-europe.co.uk eller @myhermes.co.uk; den fulde liste tilføjer @custhelp.com, @globalco.uk, @globaleco.app og underdomæner til alle seks. Dets sms'er kommer kun fra "Evri", aldrig fra et mobilnummer, beder dig aldrig om at ombooke en levering, betale for det eller installere en app, og linker kun til `evri.link`-sporing, som Evri siger alligevel kan forfalskes. Videresend en mistænkelig sms gratis til 7726. Mere i [svindel-sms'er om pakker](guide:delivery-scam-texts) (på engelsk).

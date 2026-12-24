@@ -3,7 +3,7 @@ title: SunYou seguimiento: número SY, estados y quién entrega
 description: Seguimiento SunYou (SYPost) desde China: formato del número SY, traducción de estados, cómo ver el transportista local en España y contacto si no actualiza.
 slug: sunyou-seguimiento
 published: 2026-10-12
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 SunYou (también llamada SYPost) es una empresa logística de Shenzhen que envía paquetes pequeños de tiendas chinas al extranjero y los entrega a un transportista local para el reparto final. Introduce tu número `SY` en [sypost.net](https://www.sypost.net) (disponible en español) o pégalo en la casilla de arriba. Abajo encontrarás el significado de cada estado de SunYou, cómo localizar el número del transportista local en España y a quién reclamar si el envío se detiene.
@@ -73,7 +73,7 @@ Algunos paquetes de SunYou viajan como correo ordinario, que según SunYou solo 
 
 SunYou no tiene teléfono, correo ni oficina en España. Estos son los canales que publica, iguales para todos los países:
 
-- **Teléfono:** +86 4006075388, un número chino. No publica horario ni coste de la llamada.
+- **Teléfono:** +86 4006075388 o el fijo de Shenzhen +86 755 8656 5656, ambos números chinos. No publica horario ni coste de la llamada.
 - **Correo:** mto@sypost.com, su buzón de seguimiento.
 - **Quejas:** tousu@sypost.com, en una página de contacto en chino.
 
@@ -109,7 +109,7 @@ Las cifras comerciales que SunYou da a vendedores indican de 4 a 5 días desde l
 
 ### ¿Tiene SunYou teléfono de contacto en España?
 
-No. SunYou no dispone de oficina ni teléfono español: solo publica el número chino +86 4006075388, el correo mto@sypost.com y tousu@sypost.com para quejas. Para un envío perdido o retrasado, escribe primero a la tienda.
+No. SunYou no dispone de oficina ni teléfono español: solo publica los números chinos +86 4006075388 y +86 755 8656 5656, el correo mto@sypost.com y tousu@sypost.com para quejas. Para un envío perdido o retrasado, escribe primero a la tienda.
 
 :::sources
 - [SunYou: Sunyou Package Tracking](https://www.sypost.net/) – web de seguimiento, idiomas, número, teléfono, correo, estados, número del transportista, escaneos y transportistas locales

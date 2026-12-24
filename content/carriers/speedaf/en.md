@@ -3,7 +3,7 @@ title: Speedaf Express tracking: numbers, statuses and contacts
 description: Track a Speedaf Express (速达非) parcel from China to Nigeria, Kenya, Ghana, Pakistan or the UAE: NG/KE/PK numbers, pending Tax status, 3 attempts and hotlines.
 slug: speedaf-tracking
 published: 2026-10-28
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Speedaf Express (速达非, founded in 2019 with ZTO among its original shareholders) flies e-commerce parcels from China to Africa, the Middle East, Pakistan and parts of Europe, delivering them through its own couriers (5–10 working days reference time on eParcel). Track your country-coded waybill (`NG…`, `KE…`, `PK…`, `AE…`) in capitals on [speedaf.com](https://www.speedaf.com/cn-en/send-parcel), in Speedaf's app or in the box above.
@@ -101,7 +101,7 @@ As read on speedaf.com on 17 December 2026, each Speedaf country site lists its 
 | Morocco | +212 522 100 888 | ma.info@speedaf.com | Mon-Fri 9:00am-6:00pm |
 | China | +86 400 888 0975 | info@speedaf.com | Mon-Fri 9:30am-6:30pm |
 
-Speedaf's Help Center adds a hotline for the other countries on its list: Kazakhstan +7 778 371 9358, Mauritius 4687316, the Maldives +960 7678788, Switzerland and Serbia +41 798559737, Montenegro +382 60021040, Albania +355 45620111. Each site also has a "Customer Support" form.
+Speedaf's Help Center adds a hotline for the other countries on its list: Kazakhstan +7 778 371 9358, Mauritius 4687316, the Maldives +960 7678788, Switzerland +41 798559737 (WhatsApp +41 786030610, ch.info@speedaf.com, Mon-Fri 8:00am-6:30pm), Serbia +41 798559737, Montenegro +382 60021040, Albania +355 45620111. Each site also has a "Customer Support" form.
 
 ## Track a Speedaf parcel with Peek
 

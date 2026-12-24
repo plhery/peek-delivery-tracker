@@ -3,7 +3,7 @@ title: USPS Sendungsverfolgung: Nummer, Status, Paket aus den USA
 description: USPS-Paket aus den USA verfolgen: wo die Trackingnummer steht, was die Status bedeuten, Zoll, verlorene Pakete und wie du USPS erreichst.
 slug: usps-sendungsverfolgung
 published: 2026-11-03
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 USPS, der United States Postal Service, ist die Post der USA. Bei vielen Sendungen ist die Sendungsverfolgung (USPS Tracking) ohne Aufpreis dabei, auch bei vielen, aber nicht allen internationalen Produkten. Gib die Trackingnummer in USPS Tracking auf usps.com ein oder füg sie oben ins Feld ein; in den USA kannst du sie auch per SMS an 28777 schicken. Die Nummer bekommst du vom Absender, meist in der Versandmail des Shops.
@@ -53,7 +53,7 @@ USPS nennt die Uhrzeit eines Scans in der Ortszeit des Orts, an dem er passiert 
 
 **Wer zustellt.** Ist die Nummer deines Pakets eine internationale Postnummer, die auf `US` endet und deren Prüfziffer stimmt, fragt Peek mit derselben Nummer auch die Post deines Landes: [DHL Paket](carrier:dhl) in Deutschland, die [Österreichische Post](carrier:austrian-post) in Österreich und die [Schweizerische Post](carrier:swiss-post) in der Schweiz. Als dein Land gilt in der iPhone- und der Android-App die eingestellte Region, im Browser das Land, aus dem du das Paket hinzugefügt hast. Zeigt deine Post einen Scan, der mindestens so neu ist wie der neueste von USPS, verfolgt Peek das Paket dort weiter und behält den Verlauf von USPS. Bei Nummern nur aus Ziffern und in Liechtenstein fragt Peek keine andere Post.
 
-**Zoll.** Ein Paket aus den USA muss durch den Zoll. Was du wem zahlst, steht in [Paket beim Zoll](guide:customs). In Deutschland und Österreich gilt, wie in der ganzen EU: Für Online-Bestellungen von außerhalb der EU bis 150 € fällt seit dem 1. Juli 2026 ein pauschaler Zoll von 3 € je Warenkategorie an. Seit dem 1. November 2026 kommt eine Bearbeitungsgebühr der EU (Union handling fee) von 2 € je Warenkategorie dazu, egal wie viel die Ware wert ist. Die Schweiz gehört nicht zur EU, dort gelten eigene Regeln.
+**Zoll.** Ein Paket aus den USA muss durch den Zoll. Einfuhrabgaben verlangt nicht USPS, sondern die Post oder der Paketdienst, der dir das Paket zustellt, auf eigenem Weg. Was du wem zahlst, steht in [Paket beim Zoll](guide:customs). In Deutschland und Österreich gilt, wie in der ganzen EU: Für Online-Bestellungen von außerhalb der EU bis 150 € fällt seit dem 1. Juli 2026 ein pauschaler Zoll von 3 € je Warenkategorie an. Seit dem 1. November 2026 kommt eine Bearbeitungsgebühr der EU (Union handling fee) von 2 € je Warenkategorie dazu, egal wie viel die Ware wert ist. Die Schweiz gehört nicht zur EU, dort gelten eigene Regeln.
 
 **In den USA verpasst.** Nach einem [gescheiterten Zustellversuch](guide:missed-delivery) liegt die pfirsichfarbene Karte PS Form 3849 im Briefkasten. Die erneute Zustellung (Redelivery) ist kostenlos, aber nicht überall verfügbar: online, per Telefon, über den QR-Code der Karte oder indem du die ausgefüllte Karte in den Briefkasten legst. Du kannst sie einmal beantragen, nur an die ursprüngliche Adresse und ohne Wunschuhrzeit. Oder du holst das Paket mit Lichtbildausweis und Karte in der Postfiliale ab; das kann auch jemand anderes, wenn du auf der Karte unterschreibst und seinen Namen einträgst. Bei den meisten Paketen kommt nach 5 Tagen eine zweite und letzte Benachrichtigung, nach 15 Tagen geht das Paket zurück. Priority Mail Express geht 5 Tage nach dem ersten Versuch zurück; die meisten Pakete aus dem Ausland warten 30 Tage.
 

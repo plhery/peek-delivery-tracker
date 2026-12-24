@@ -3,7 +3,7 @@ title: Poste Italiane tracking: numbers, statuses and pickup
 description: Track a Poste Italiane parcel in English: tracking code formats, Italian status translations, missed delivery and Punto Poste pickup, customs fees and phone.
 slug: poste-italiane-tracking
 published: 2026-10-11
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Poste Italiane is Italy's national post, headquartered in Rome, delivering domestic parcels from Italian shops as well as international shipments arriving in Italy. Paste your tracking code ("codice spedizione") in the box above, enter it in "Cerca Spedizioni" on poste.it or check it in the Poste Italiane app — the code appears on the sender's receipt or in the shop's shipping email.
@@ -67,7 +67,7 @@ Poste's pages say nothing about tracking that stops moving. Start with the shop,
 
 Sender and recipient may both complain, but compensation goes to the sender unless it formally waives it to you, so for an online order the shop is the quicker route. For a parcel from abroad, Poste advises the sender to contact the post of the country it left from. Point out damage at delivery: accept the parcel with a "consegna cautelare" form, or refuse it.
 
-Deadlines depend on the sender's service: for Crono and Poste Delivery Business, 20 calendar days after Poste collected it from the sender; for Poste Delivery Standard, from the 6th working day after posting, up to 3 months. File online with the parcel complaint form, by certified email (PEC) with Poste's complaint letter, by registered letter to Casella Postale 160, 00144 Roma, or at a post office. Poste's charter promises an answer within 45 days, then conciliation, then the regulator, AGCOM. A parcel [marked delivered but not received](guide:delivered-not-received) goes the same way: Poste gives no other procedure.
+Deadlines depend on the sender's service: for Crono and Poste Delivery Business, 20 calendar days after Poste collected it from the sender; for Poste Delivery Standard, from the 6th working day after posting, up to 3 months. File online with the parcel complaint form, by certified email (PEC, reclamiretail@postecert.it) with Poste's complaint letter, by registered letter to Casella Postale 160, 00144 Roma, or at a post office. Poste's charter promises an answer within 45 days, then conciliation, then the regulator, AGCOM. A parcel [marked delivered but not received](guide:delivered-not-received) goes the same way: Poste gives no other procedure.
 
 ## Poste Italiane contact number and customer service in English
 
@@ -78,7 +78,7 @@ As read on poste.it on 17 December 2026, Poste Italiane's channels are:
 - **Email:** assistenza.spedizioni@posteitaliane.it, or the form on the English [Contact us](https://www.poste.it/assistenza/scrivici-en) page.
 - **Chat:** Poste's digital assistant (*Assistente Digitale*) on poste.it, 24 hours a day, 7 days a week.
 
-> Poste warns that fake SMS can appear inside its real message threads. Don't click their links: type www.poste.it yourself. Poste never asks for card details, codes or passwords.
+> Poste warns that fake SMS can appear inside its real message threads. Don't click their links: type www.poste.it yourself. Poste never asks for card details, codes or passwords. Report suspicious messages to antiphishing@posteitaliane.it.
 
 ## Tracking Poste Italiane parcels with Peek
 

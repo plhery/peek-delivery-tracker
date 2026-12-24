@@ -3,7 +3,7 @@ title: SF Express jälgimine: saatelehe numbrid, staatused, tarne
 description: Jälgi SF Expressi (顺丰) või SF Internationali pakki: 12-kohalised või SF + 13-kohalised koodid, „Accepted“ tähendus, tarneajad ja 95338.
 slug: sf-express-paki-jalgimine
 published: 2026-12-02
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 SF Express (顺丰, asutatud 1993. aastal Shenzhenis) ja SF International saadavad pakke Mandri-Hiinas, Hongkongis, Taiwanis ja kogu maailmas. Jälgi oma 12-kohalist või `SF` + 13-kohalist saatelehte lehtedel [sf-express.com](https://www.sf-express.com/chn/en), [hk.sf-express.com](https://hk.sf-express.com/hk/en/waybill/list), [htm.sf-express.com](https://htm.sf-express.com/tw/en/dynamic_function/waybill/) või ülalolevas kastis; allpool leiad staatuste tähendused (sealhulgas miks `Accepted` tähendab kohaletoimetamist), orienteeruvad tarneajad ja piirkondlikud abitelefonid.
@@ -87,7 +87,7 @@ Seisuga 10. november 2026 loetleb SF International järgmised liinid, lahtioleku
 - **Austraalia**: 1300 148 168, esmaspäevast reedeni 09:00–17:00.
 - **Ühendkuningriik**: SF telefoniliini ei avalda; Briti leht annab e-posti aadressi uk_csd@sf-express.com. Samuti puudub Iirimaa liin.
 - **Euroopa**: SF Internationali Euroopa sait annab seisuga 10. november 2026 WhatsAppi liini +31 6 43249528, esmaspäevast reedeni 9:00–17:00 (ajavööndit ei nimetata), nädalavahetustel ja riigipühadel suletud.
-- **Mandri-Hiina**: 95338, või välismaalt +86 755 95338, iga päev 08:00–21:00.
+- **Mandri-Hiina**: 95338, või välismaalt +86 755 95338, iga päev 08:00–21:00 (E-Parceli ja E-Commerce Expressi puhul 09:00–20:00).
 - **Hongkong**: 273 00 273, või +852 2730 0273, esmaspäevast reedeni 08:00–20:30, nädalavahetustel ja riigipühadel 08:00–20:00.
 - **Taiwan**: 412 8830 (mobiililt vali esmalt 02), esmaspäevast reedeni 08:00–20:00, laupäeval 08:00–17:30.
 

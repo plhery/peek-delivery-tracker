@@ -3,14 +3,14 @@ title: Seguimiento Lietuvos paštas (Correos de Lituania)
 description: Sigue un envío de Lietuvos paštas o LP Express: formato del número, estados en español, taquillas Unisend, aduanas, reclamaciones y contacto.
 slug: seguimiento-lietuvos-pastas
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Lietuvos paštas es el correo nacional de Lituania y LP Express es su marca para taquillas de paquetes, mensajería y envíos en autoservicio. Puedes seguir un envío en [lpexpress.lt/track](https://lpexpress.lt/track) (que incluye selector de inglés) o pegando el código en el cuadro de arriba. El número aparece en el SMS o correo electrónico que envía Lietuvos paštas, o en el recibo si depositaste el paquete tú mismo.
 
 ## Número de seguimiento de Lietuvos paštas
 
-Un número de Lietuvos paštas tiene 13 caracteres en el [formato postal internacional](guide:tracking-number-formats): dos letras, nueve dígitos y `LT`. Las condiciones de Lietuvos paštas citan dos prefijos de LP Express, `CC` y `CH` (LP Express emplea también `HC`).
+Un número de Lietuvos paštas tiene 13 caracteres en el [formato postal internacional](guide:tracking-number-formats): dos letras, nueve dígitos y `LT`. Las condiciones de Lietuvos paštas citan dos prefijos de LP Express, `CC` y `CH`.
 
 | Formato (inventado) | Qué es |
 | --- | --- |
@@ -41,7 +41,7 @@ lpexpress.lt/track muestra cada paso en inglés, lituano, letón o estonio; post
 | `The parcel has been delivered to the recipient` | Entregado o recogido de la taquilla. |
 | `Sent to receiver` | Es un titular, no un paso concreto: en camino o esperando en una taquilla. |
 
-Dos mensajes suelen generar dudas. El titular `Sent to receiver` se mantiene desde el primer escaneo de clasificación hasta que recoges el paquete, incluido todo el tiempo que espera en la taquilla; solo la línea de evento indica que ya está listo. Además, el aviso de taquilla dice UNISEND incluso para taquillas en Lituania rotuladas como LP EXPRESS: Unisend es la marca en Letonia y Estonia.
+Dos mensajes suelen generar dudas. El titular `Sent to receiver` se mantiene también todo el tiempo que el paquete espera en la taquilla; solo la línea de evento indica que ya está listo. Además, el aviso de taquilla dice UNISEND incluso para taquillas en Lituania rotuladas como LP EXPRESS: Unisend es la marca en Letonia y Estonia.
 
 Si la página indica `Your parcel could not be found`, revisa el número; `Without tracking` significa que se envió sin seguimiento. Dentro de Lituania solo los envíos registrados muestran recorrido. Más en [qué significan los estados de seguimiento](guide:tracking-statuses).
 
@@ -53,9 +53,9 @@ Si la página indica `Your parcel could not be found`, revisa el número; `Witho
 
 **Mensajero a domicilio.** El mensajero no está obligado a esperar más de 10 minutos; firmas en su terminal. Si no hay nadie, recibes aviso por SMS o correo y el paquete se guarda gratis en el centro logístico durante 7 días naturales desde el primer día en que salió a reparto.
 
-**Envíos en oficina postal.** Los envíos registrados se llevan una vez a tu dirección; si no estás, llega aviso por buzón, correo o SMS. Llévalo con tu documento de identidad. Bajo las normas TAI-16 esperan 30 días desde el día siguiente al aviso; las preguntas frecuentes de post.lt indican un mes natural salvo que el contrato del remitente establezca otro plazo.
+**Envíos en oficina postal.** Los envíos registrados se llevan una vez a tu dirección; si no estás, llega aviso por buzón, correo o SMS. Llévalo con tu documento de identidad. Bajo las normas TAI-16 esperan 30 días desde el día siguiente al aviso; las preguntas frecuentes de post.lt indican un mes natural salvo que el contrato del remitente establezca otro plazo. Según esas mismas preguntas, los envíos económicos (`Ekonomiška siunta`) y los exprés nacionales solo esperan 7 días, y los exprés internacionales, 15.
 
-**Desde fuera de la UE.** Lietuvos paštas pide pagar los gastos de importación en el autoservicio LP EXPRESS en 7 días naturales desde el aviso de pago, o el paquete regresa al remitente. Una vez pagado, pasa a la oficina o taquilla sin más cobros allí. Si Lietuvos paštas tramita la declaración cobra 6,99 € hasta 150 € y 30 € por encima o por declaración estándar, más el 21 % de IVA de importación sobre mercancía y envío. Si lo declaras tú o la tienda cobró el IVA al comprar (IOSS), su tarifa es de 2 €. Desde el 1 de julio de 2026, las compras en línea fuera de la UE llevan un arancel temporal de la UE de 3 € por artículo en paquetes de hasta 150 €; desde el 1 de noviembre de 2026, conllevan además una tasa de gestión de la Unión de 2 € por artículo cualquiera que sea su valor. Un artículo agrupa los bienes del paquete con la misma clasificación arancelaria, descripción y, cuando corresponda, origen. Ver [paquetes retenidos en aduanas](guide:customs).
+**Desde fuera de la UE.** Da a Lietuvos paštas los datos para declarar el paquete, o elige declararlo tú, en 14 días desde su primer SMS o correo (21 si solo tiene tu dirección y deja un aviso en papel); si no, vuelve al remitente. Lietuvos paštas pide pagar los gastos de importación en el autoservicio LP EXPRESS en 7 días naturales desde el aviso de pago, o el paquete regresa al remitente. Una vez pagado, pasa a la oficina o taquilla sin más cobros allí. Si Lietuvos paštas tramita la declaración cobra 6,99 € hasta 150 € y 30 € por encima o por declaración estándar, más el 21 % de IVA de importación sobre mercancía y envío. Si lo declaras tú o la tienda cobró el IVA al comprar (IOSS), su tarifa es de 2 €. Desde el 1 de julio de 2026, las compras en línea fuera de la UE llevan un arancel temporal de la UE de 3 € por artículo en paquetes de hasta 150 €; desde el 1 de noviembre de 2026, conllevan además una tasa de gestión de la Unión de 2 € por artículo cualquiera que sea su valor. Lietuvos paštas la suma a lo que pagas, 2 € por categoría de producto, pero no en regalos de hasta 45 €. Un artículo agrupa los bienes del paquete con la misma clasificación arancelaria, descripción y, cuando corresponda, origen. Ver [paquetes retenidos en aduanas](guide:customs).
 
 ## Envío de Lietuvos paštas retrasado, perdido o devuelto
 
@@ -99,7 +99,7 @@ Es el nombre que utiliza Lietuvos paštas en Lituania para sus taquillas, mensaj
 
 ### ¿Se puede seguir Lietuvos paštas en inglés?
 
-Sí, en lpexpress.lt/track cambiando el idioma a inglés. La web post.lt solo existe en lituano.
+Sí, en lpexpress.lt/track cambiando el idioma a inglés. La web post.lt está en lituano; su botón EN solo muestra la traducción automática de Google.
 
 ### ¿Puedo seguir un paquete internacional con Correos de Lituania?
 
@@ -117,7 +117,7 @@ Lietuvos paštas señala que un paquete a taquilla en Lituania suele llegar el s
 - [Lietuvos paštas: LP EXPRESS paštomatai](https://www.post.lt/lt/duk/lp-express-pastomatai) – 72 horas, redirección en 4 días, 15 días si no cabe, pago previo de importación
 - [Lietuvos paštas: Siuntų siuntimas paštomatu](https://www.post.lt/lt/lp-express-pastomatai) – marcas LP EXPRESS y Unisend, unas 1.500 taquillas, aviso con PIN, siguiente día laborable
 - [Lietuvos paštas: Pašto paslaugų teikimo nesutartiniams naudotojams taisyklės TAI-16](https://www.post.lt/sites/default/files/Dokumentai/PA%C5%A0TO%20PASLAUG%C5%B2%20TEIKIMO%20TAISYKL%C4%96S.pdf) – `CC` y `CH`, normas de mensajería, custodia de 7 días, 30 días en oficina, documento, daños, pago en 7 días
-- [Lietuvos paštas: Siuntų deklaravimas](https://www.post.lt/lt/siuntu-deklaravimas) – tarifas de declaración, IVA, 7 días para pagar
+- [Lietuvos paštas: Siuntų deklaravimas](https://www.post.lt/lt/siuntu-deklaravimas) – 14 o 21 días para dar los datos, tarifas de declaración, IVA, 7 días para pagar, tasa de gestión no aplicada a regalos de hasta 45 €
 - [Lietuvos paštas: Kontaktai](https://www.post.lt/lt/kontaktai) – teléfonos, horarios, coste, correo, chat
 - [Lietuvos paštas: Rašykite mums](https://www.post.lt/rasykite-mums) – formulario y pestañas de reclamación y búsqueda
 - [Lietuvos paštas: Būkite atsargūs, Lietuvos paštu apsimetantys sukčiai](https://www.post.lt/lt/apie-mus/naujienos/bukite-atsargus-lietuvos-pastu-apsimetantys-sukciai-gviesiasi-pinigu-ir-duomenu) – aviso contra SMS falsos, remitentes, prevencija@post.lt

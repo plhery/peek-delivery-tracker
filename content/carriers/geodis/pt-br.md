@@ -3,7 +3,7 @@ title: Rastreamento GEODIS: código 1G, status e opções de entrega
 description: Rastreie encomendas e paletes da GEODIS na França: formato do código 1G, significado dos status em francês, reagendamento, retirada em agência e contato.
 slug: geodis-tracking
 published: 2026-11-26
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A GEODIS é um grupo francês de transporte pertencente à SNCF, cuja rede de encomendas e paletes entrega pedidos on-line em toda a França. Você pode acompanhar uma remessa no espaço do destinatário da GEODIS ("Espace destinataire") com o código de 12 caracteres iniciado por `1G`, ou colar esse número na caixa acima. A loja ou o remetente informa o código, geralmente no e-mail de confirmação do pedido ou no aviso de envio.
@@ -66,7 +66,7 @@ Após uma entrega não realizada, a GEODIS mantém a encomenda na agência local
 
 **Itens danificados ou faltando.** Confira a mercadoria diante do motorista e registre ressalvas precisas no comprovante de entrega, em papel ou eletrônico. O espaço do destinatário da GEODIS lembra que a legislação de transporte permite relatar danos ou falta de itens por escrito em até três dias após a entrega. Sem ressalvas adequadas, os termos da GEODIS afirmam que não cabe ação contra a transportadora. A indenização passa pelo contrato do remetente; comece pela loja.
 
-**Insatisfeito com a entrega.** As condições da GEODIS orientam os consumidores a falar primeiro com o vendedor e, depois, com o atendimento da transportadora responsável ou pelo e-mail dpm@geodis.com. Sem resposta em até 2 meses, ou se discordar da resposta, você pode recorrer ao mediador de consumo AME.
+**Insatisfeito com a entrega.** As condições da GEODIS orientam os consumidores a falar primeiro com o vendedor e, depois, com o atendimento da transportadora responsável ou pelo e-mail dpm@geodis.com. Sem resposta em até 2 meses, ou se discordar da resposta, você pode recorrer ao mediador de consumo AME, hoje chamado [Avenir Conso](https://www.avenir-conso.com/).
 
 ## Contato e atendimento ao cliente da GEODIS
 

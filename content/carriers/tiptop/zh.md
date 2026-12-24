@@ -3,7 +3,7 @@ title: TipTop（义乌壹皓物流）查询：YHC单号、暂停公告与帮助
 description: 查询 TipTop（义乌壹皓国际物流）17位YHC…CN跨境单号：单号格式、tiptop56暂停服务提示、Peek 聚合查询方式与联系信息。
 slug: tiptop-yihao-wuliu-chaxun
 published: 2026-11-28
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 TipTop（TipTop Express / 义乌壹皓国际物流有限公司）是一家总部位于浙江义乌的跨境电商物流服务商，其网站 `tiptop56.com` 曾推出欧洲专线与英国轻小件渠道，运单号为 17 位 `YHC…CN` 格式。**重要提示**：截至 2026 年 12 月 22 日查阅，`tiptop56.com` 全部页面均挂出声明称“TipTop Express 目前暂停服务”，且注明 `tiptop56.com` 并非快递公司。把 `YHC…CN` 单号粘贴到上方查询框后，Peek 会通过聚合追踪服务（如 ParcelsApp、Ship24 和 17TRACK）为你查询承运合作方回传的轨迹。
@@ -60,7 +60,7 @@ TipTop（TipTop Express / 义乌壹皓国际物流有限公司）是一家总部
 截至 2026 年 12 月 22 日查阅，[TipTop 联系页面](https://www.tiptop56.com/aboutus/contact/) 在暂停服务公告之外列出以下公司信息：
 
 - **公司名称**：义乌壹皓国际物流有限公司。
-- **联系电话**：`18858963860`（海外拨打 `+86 188 5896 3860`）。
+- **联系电话**：`18858963860`（海外拨打 `+86 188 5896 3860`）；**邮箱**：`632381980@qq.com`。
 - **公司地址**：浙江省金华市义乌市北苑街道丹溪北路 936 号柒悦大厦 6 楼 616。
 - **联系页面**：[tiptop56.com/aboutus/contact/](https://www.tiptop56.com/aboutus/contact/)。
 
@@ -98,12 +98,12 @@ Peek 没有 TipTop 的专属直连查询适配器，因此对 `YHC…CN` 单号�
 
 ### TipTop 包裹没收到该联系谁？
 
-请直接联系下单卖家或购物平台申请退款、补发或核实尾程快递。`tiptop56.com/aboutus/contact/` 页面在暂停服务声明旁列有电话 `18858963860` 与义乌办公地址。
+请直接联系下单卖家或购物平台申请退款、补发或核实尾程快递。`tiptop56.com/aboutus/contact/` 页面在暂停服务声明旁列有电话 `18858963860`、邮箱 `632381980@qq.com` 与义乌办公地址。
 
 :::sources
 - [TipTop：首页](https://www.tiptop56.com/) – 公司名称（义乌壹皓国际物流有限公司）、暂停服务通知（`重要通知：TipTop Express 目前暂停服务`）、非快递公司声明及服务的电商平台
 - [TipTop：欧洲专线](https://www.tiptop56.com/product/product2/) – 30 余欧洲国家覆盖、5–10 天参考时效、仅 DDP、165 美元申报上限、禁寄物及 300 元最高丢失赔付标准（延误破损不赔）
 - [TipTop：英国平邮快线](https://www.tiptop56.com/product/product3/) – 经香港直飞英国、100 克限重、尺寸要求、5–7 天参考时效、165 美元上限及不支持海外退件
-- [TipTop：联系我们](https://www.tiptop56.com/aboutus/contact/) – 电话 `18858963860`、义乌地址与暂停服务声明
+- [TipTop：联系我们](https://www.tiptop56.com/aboutus/contact/) – 电话 `18858963860`、邮箱 `632381980@qq.com`、义乌地址与暂停服务声明
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `YHC` + 12 位数字 + `CN` 识别规则、`YH` + 12 位数字 + `CN` 低置信规则、聚合查询模式（`adapter: "universal"`）与帮助页链接
 :::

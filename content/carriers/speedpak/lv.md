@@ -3,7 +3,7 @@ title: SpeedPAK sūtījuma sekošana: eBay pakas, statusi un palīdzība
 description: Izseko eBay SpeedPAK sūtījumu (28 rakstzīmju ES, EE vai EX numurs caur Orange Connex): ko nozīmē statusi un LM Carrier, termiņi un prasības eBay.
 slug: speedpak-sutijuma-sekosana
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-24
 ---
 
 Izseko eBay SpeedPAK sūtījumu, ielīmējot tā 28 rakstzīmju izsekošanas numuru (kas sākas ar `ES`, `EE` vai `EX`) augstāk esošajā laukā vai vietnē [orangeconnex.com/tracking](https://www.orangeconnex.com/tracking). SpeedPAK ir eBay pārrobežu piegādes pakalpojums, ko tas nodrošina kopā ar Orange Connex sūtījumiem no Ķīnas; atrodi numuru blakus precei savā eBay pirkumu vēsturē (Purchase history) un pievērs uzmanību rindai `LM Carrier`, kurā nosaukts vietējais pārvadātājs pēdējam posmam.
@@ -19,7 +19,7 @@ Katrs Orange Connex izsekošanā nolasītais SpeedPAK numurs bija 28 burtus un c
 | `EX4829173640582917364058291A` | `EX` un 13 cipari, pēc tam 13 burti vai cipari: SpeedPAK. Līdz šim nolasītajos gadījumos visu ceļu pārvadāja [DHL Express](carrier:dhl-express). |
 | `EE482917367CN` | Divi burti, deviņi cipari, divi burti: starptautisks pasta numurs, nevis SpeedPAK. |
 
-eBay lapās pārdevējiem minēti arī SpeedPAK numuri, kas sākas ar `EM`, taču Peek tos neizseko kā SpeedPAK.
+eBay lapās pārdevējiem minēti arī SpeedPAK numuri, kas sākas ar `EM`, taču Peek tos neizseko pie SpeedPAK. Tik un tā ielīmē šādu numuru: Peek par to vaicā izsekošanas pakalpojumiem.
 
 **Kur to atrast.** eBay sadaļā Purchase history numurs parādās kā saite blakus precei. Ja pirki kā viesis, atver e-pastu, kura tēma sākas ar „Order Confirmed“, tad „View order details“ un „Show delivery details“. Ja numurs neparādās, eBay iesaka sazināties ar pārdevēju un lūgt to augšupielādēt. Vairāk skati [kā atrast savu izsekošanas numuru](guide:find-tracking-number) (angļu valodā).
 
@@ -64,7 +64,7 @@ Dažas SpeedPAK pakas tiek izsekotas tikai daļā ceļa. Orange Connex norāda, 
 
 **Nav atjauninājumu.** Orange Connex lūdz pircējus sazināties ar pārdevēju, lai pārbaudītu, vai prece izsūtīta, un sazināties ar pārdevēju „if there has been no movement for more than five days“ (ja vairāk nekā piecas dienas nav kustības). Skati arī [kāpēc izsekošana pārstāj atjaunoties](guide:tracking-not-updating) (angļu valodā). Paša eBay termiņi ir sadaļā [eBay pasūtījuma izsekošana](guide:ebay-orders) (angļu valodā).
 
-**Kavējas vai pazudusi.** eBay UK dod līdz 30 kalendārajām dienām pēc paredzamā piegādes datuma, lai ziņotu, ka prece nav pienākusi. Pārdevējam „should respond within 3 business days“ (jāatbild 3 darba dienu laikā); ja viņš to nedara vai neatrisina, vari lūgt eBay iejaukties 21 darba dienas laikā pēc pieprasījuma atvēršanas. eBay norāda, ka atmaksas parasti pieejamas 3–5 darba dienu laikā.
+**Kavējas vai pazudusi.** eBay UK dod līdz 30 kalendārajām dienām pēc paredzamā piegādes datuma, lai ziņotu, ka prece nav pienākusi. Pārdevējam „should respond within 3 business days“ (jāatbild 3 darba dienu laikā); ja viņš to nedara vai neatrisina, vari lūgt eBay iejaukties 21 darba dienas laikā pēc pieprasījuma atvēršanas, un eBay parasti atbild 48 stundu laikā. eBay norāda, ka atmaksas parasti pieejamas 3–5 darba dienu laikā.
 
 **Piegādāta, bet nav tur.** eBay iesaka vispirms pārbaudīt pie kaimiņa un tad ziņot caur to pašu pieprasījumu.
 
@@ -114,7 +114,7 @@ Neviena eBay vai Orange Connex lapa nenosauc vienu vienīgu AK piegādes partner
 
 ### Kāpēc mana SpeedPAK izsekošana rādās ķīniešu valodā?
 
-Orange Connex izsekošana rāda ķīniešu vai angļu valodu un pēc noklusējuma atveras ķīniski, ja lapā nav izvēlēta angļu valoda vai tavs pārlūks nav iestatīts uz tīru `en`. Pārslēdz lapas valodu uz angļu; atsevišķas ķīniešu rindas, piemēram, `货物运输中` („prece ceļā“), tik un tā var parādīties.
+Orange Connex izsekošana ir angļu vai ķīniešu valodā. Saite ar tavu numuru var atvērties ķīniski atkarībā no pārlūka valodas un tava pēdējā apmeklējuma; tieši atvērta orangeconnex.com/tracking sākas angliski. Pārslēdz lapas valodu uz angļu; atsevišķas ķīniešu rindas, piemēram, `货物运输中` („prece ceļā“), tik un tā var parādīties.
 
 :::sources
 - [Orange Connex: Tracking For SpeedPAK](https://www.orangeconnex.com/tracking) – valodas, kontakttālruņi un darba laiks, statusu formulējumi, pēdējās jūdzes pārvadātāji

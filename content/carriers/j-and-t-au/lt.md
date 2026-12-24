@@ -3,7 +3,7 @@ title: J&T Express Australia sekimas: JTAU numeriai ir būsenos
 description: Sek J&T Express Australia siuntą: kaip atrodo JTAU numeris, ką reiškia kiekviena būsena ir ką daryti, jei siunta vėluoja, dingo ar nepristatyta.
 slug: jt-express-australia-siuntos-sekimas
 published: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-24
 ---
 
 J&T Express Australia (J&T Express Australia Pty Ltd, Villawood NSW) yra Australijos J&T Express padalinys, priklausantis siuntų grupei, veikiančiai Pietryčių Azijoje ir Kinijoje. Ji pristato siuntas Australijoje e. prekybos platformoms, prekių ženklams ir parduotuvėms, įskaitant užsakymus iš užsienio po muitinės įforminimo. Jei parduotuvė išsiuntė tavo užsakymą su J&T, sekimo numeris prasideda `JTAU`: įklijuok jį viršuje esančiame laukelyje arba patikrink [pačios J&T sekimo puslapyje](https://www.jtexpress.au/tracking). Numerį turi užsakymą išsiuntusi parduotuvė – išsiuntimo el. laiške arba tavo užsakymo puslapyje.
@@ -88,7 +88,7 @@ Kaip nurodyta [J&T kontaktų puslapyje](https://www.jtexpress.au/contact):
 - **Telefonas:** 13 18 18, darbo valandos nuo 08:00 iki 20:00. Puslapyje dienos nenurodytos.
 - **El. paštas:** service@jtexpress.au.
 
-Kiti adresai puslapyje skirti įmonėms (business@jtexpress.au) ir būsimiems pristatymo partneriams (partner@jtexpress.au). J&T privatumo pranešime nurodoma, kad jos skambučių centras ir klientų aptarnavimo teikėjai yra Malaizijoje ir Filipinuose.
+Kitas adresas puslapyje skirtas įmonėms (business@jtexpress.au). J&T privatumo pranešime nurodoma, kad jos skambučių centras ir klientų aptarnavimo teikėjai yra Malaizijoje ir Filipinuose.
 
 Dėl internetinio užsakymo pranešk ir parduotuvei: ji užsakė pristatymą per J&T. Užsakymui iš prekyvietės naudok pagalbą užsakymo puslapyje. Sustojusiai siuntai Peek nuoroda "Get help from J&T Express Australia" atidaro J&T kontaktų puslapį.
 
@@ -128,7 +128,7 @@ Taip. Jos privatumo pranešime nurodoma, kad vairuotojai nufotografuoja siuntą 
 
 :::sources
 - [J&T Express Australia: Track & Trace](https://www.jtexpress.au/tracking) – sekimas, tracking arba waybill number, `No tracking records yet`
-- [J&T Express Australia: Contact Us](https://www.jtexpress.au/contact) – telefonas 13 18 18, darbo valandos, aptarnavimo, verslo ir partnerių el. paštai; e. prekybos platformos, prekių ženklai ir parduotuvės
+- [J&T Express Australia: Contact Us](https://www.jtexpress.au/contact) – telefonas 13 18 18, darbo valandos, aptarnavimo ir verslo el. paštai; e. prekybos platformos, prekių ženklai ir parduotuvės
 - [J&T Express Australia: Delivery Partners](https://www.jtexpress.au/career) – pristatymo partneriai visoje Australijoje paskutinės mylios pristatymui ir surinkimui
 - [J&T Express Australia: About Us](https://www.jtexpress.au/about) – J&T Express grupė, 01519.HK, įkurta Indonezijoje 2015 m., Pietryčių Azija ir Kinija
 - [J&T Express Australia: Privacy Notice](https://www.jtexpress.au/privacy-policy) – įmonės pavadinimas ir registruotas biuras; gavėjo duomenys iš siuntėjų ir prekyviečių; pristatymo įrodymas, nuotraukos ir SMS nuoroda; instrukcijos be nuotraukos ir privatumo kontaktas; tyrimai; pristatymo įrodymas siuntėjams; palaikymo teikėjai Malaizijoje ir Filipinuose

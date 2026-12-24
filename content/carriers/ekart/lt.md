@@ -3,7 +3,7 @@ title: Ekart sekimas: ID formatai, būsenos ir RTO paaiškinimas
 description: Sekite Ekart Logistics siuntą Indijoje: 14 simbolių ID formatas, ką reiškia InscannedAtDH, undelivered_attempted ir RTO, ir į ką kreiptis.
 slug: ekart-siuntos-sekimas
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-24
 ---
 
 Sekite Ekart (eKart Logistics) siuntą Indijoje įklijuodami jos 14 simbolių sekimo ID (trys raidės, `C`, `P` arba `R` ir dešimt skaitmenų — pavyzdžiui `FMPP…`) į laukelį viršuje arba ekartlogistics.in. Naudokite sekimo ID (ne parduotuvės užsakymo numerį) iš pardavėjo išsiuntimo pranešimo. Jei sekimas rodo `InscannedAtDH`, jūsų siunta yra pristatymo centre prieš išvežiojimą; `ShipmentRtoConfirmed` arba `Marked RTO` reiškia grąžinimą pardavėjui — pirmiausia susisiekite su parduotuve arba prekyviete, nes Ekart nenurodo telefono numerio gavėjams.
@@ -52,7 +52,7 @@ Ekart sekimo sistema kiekvienam nuskaitymui pateikia datą, laiką ir miestą. K
 
 Peek kodas žino Ekart tik Indijoje. Eilutės aukščiau apibūdina maršrutą: paėmimas iš pardavėjo, Ekart centrai, pristatymo centras netoli jūsų, tada pristatymo maršrutas. Peek neperduoda Ekart siuntų jokiam kitam vežėjui.
 
-Šiame puslapyje nepateikiami pristatymo terminai, bandymų taisyklės ar perkėlimo būdai, o Peek kodas nesako, kiek dar kartų Ekart bandys po `undelivered_attempted` arba kada siunta grįžta pardavėjui: klauskite parduotuvės, kuri užsakė Ekart. Žr. [praleistas pristatymas](guide:missed-delivery).
+Pagal Ekart DUK pardavėjams pristatymo laikas priklauso nuo pašto kodo (pincode), kuriuo siunta paimama iš pardavėjo, o nepavykus pristatyti Ekart bando dar tris kartus. Kliento prašymu pardavėjas gali perkelti pristatymą, kol siunta nepažymėta RTO. Jei norite kitos dienos, klauskite parduotuvės, kuri užsakė Ekart. [praleistas pristatymas](guide:missed-delivery).
 
 ## Ekart sekimas nesinaujina, RTO arba nepristatyta
 
@@ -109,7 +109,7 @@ Ekart sekimo ID sudaro 14 simbolių: trys raidės, tada `C`, `P` arba `R`, tada 
 Ekart svetainė neskelbia klientų aptarnavimo telefono numerio ar el. pašto gavėjams (jos DUK apima pardavėjų portalo užklausas, į kurias atsakoma per 24 valandas). Dėl vėlavimų, RTO pinigų grąžinimo ar pakeitimo susisiekite su parduotuve ar prekyviete, iš kurios užsakėte.
 
 :::sources
-- [Ekart Logistics: FAQ](https://www.ekartlogistics.in/faq) – pagalba pardavėjams per užklausą portale, atsakoma per 24 valandas
+- [Ekart Logistics: FAQ](https://www.ekartlogistics.in/faq) – trys pakartotiniai bandymai pristatyti, perkėlimas iki RTO, pagalba pardavėjams per užklausą portale, atsakoma per 24 valandas
 - [Universal Parcel Scraper: Ekart](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/ekart) – pavadinimai, sekimo ID formos ir kaip Peek jas atpažįsta, sekimo nuorodos, Ekart sekimas, nuskaitymų formuluotės ir kodai su etapais, RTO, numatoma pristatymo data
 - [Universal Parcel Scraper: Shiprocket](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/shiprocket) – Shiprocket sekimo nuorodos
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – Parcelforce PB ir AliExpress HRBC formos, vežėjai, kurių klausiama atpažįstant, perdavimai

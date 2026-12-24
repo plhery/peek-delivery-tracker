@@ -3,7 +3,7 @@ title: SunYou tracking: numero SY, stati e chi consegna in Italia
 description: Traccia un pacco SunYou (SYPost) dalla Cina: com'è fatto il numero SY, cosa vogliono dire gli stati, chi lo consegna in Italia e a chi chiedere se si ferma.
 slug: sunyou-tracking
 published: 2026-10-12
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 SunYou, scritto anche SYPost, è un'azienda di logistica di Shenzhen che spedisce all'estero i piccoli pacchi dei venditori online cinesi e li affida, nel Paese di arrivo, a un corriere locale per l'ultimo tratto. I suoi numeri cominciano con SY: inserisci il tuo sul sito di tracciamento di SunYou, [sypost.net](https://www.sypost.net), oppure nel box qui sopra. Il numero te lo dà il negozio, con i dati di spedizione dell'ordine.
@@ -72,7 +72,7 @@ Alcuni pacchi SunYou viaggiano come posta ordinaria, che secondo SunYou si tracc
 
 SunYou indica gli stessi canali per tutti i Paesi, senza un ufficio per i destinatari in Italia o in Svizzera e senza una pagina di contatti in italiano:
 
-- **Telefono**: +86 4006075388, un numero cinese. Orari e costi della chiamata non sono indicati.
+- **Telefono**: +86 4006075388 o il fisso di Shenzhen +86 755 8656 5656, entrambi numeri cinesi. Orari e costi della chiamata non sono indicati.
 - **Email**: mto@sypost.com, la casella per il tracciamento.
 - **Reclami**: tousu@sypost.com, su una pagina di contatti in cinese.
 
@@ -104,7 +104,7 @@ SunYou ha sede a Shenzhen, in Cina, con filiali a Guangzhou, Dongguan, Yiwu, Kun
 
 ### SunYou ha un numero di telefono italiano?
 
-No: SunYou indica solo il numero cinese +86 4006075388 e l'email mto@sypost.com. Di solito ti aiutano prima il venditore o il corriere locale.
+No: SunYou indica solo i numeri cinesi +86 4006075388 e +86 755 8656 5656 e l'email mto@sypost.com. Di solito ti aiutano prima il venditore o il corriere locale.
 
 :::sources
 - [SunYou: Sunyou Package Tracking](https://www.sypost.net/) – sito di tracciamento, lingue, numeri accettati, telefono, email, stati, numero del corriere locale, scansioni e corrieri

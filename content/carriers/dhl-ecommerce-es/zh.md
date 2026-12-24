@@ -3,7 +3,7 @@ title: DHL eCommerce Iberia 物流查询：西班牙与葡萄牙状态和自提�
 description: 查询西班牙与葡萄牙 DHL eCommerce 包裹：单号格式、状态含义、ServicePoint 自提点、CTT Express 及售后。
 slug: dhl-ecommerce-iberia-tracking
 published: 2026-11-26
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 DHL eCommerce Iberia（原名 DHL Parcel Iberia，旧名称仍偶有出现）是 DHL 在西班牙和葡萄牙的包裹配送网络。直接将运单号粘贴到上方输入框即可跟踪；在包裹页面点击“打开 DHL eCommerce Iberia 官网”可直达 DHL 网站同一单号的查询页。运单号由发货网店提供。
@@ -18,7 +18,7 @@ DHL eCommerce Iberia（原名 DHL Parcel Iberia，旧名称仍偶有出现）是
 | --- | --- | --- |
 | 10 位数字 | `4829173649` | DHL eCommerce Iberia，但也可能属于 [DHL Express](carrier:dhl-express)、Mondial Relay、Relais Colis 和 GLS Spain |
 | 两位字母（非 `AD` 或 `QR`）+ 7 位数字 + `0` | `KL48291730` | DHL eCommerce Iberia，但也可能属于 [GLS Italy](carrier:gls-it) 和 [TNT Italy](carrier:tnt-it) |
-| `JJD000061`、`JJD000268`、`JJD000269` 或 `JJD000368` + 14 位数字 | `JJD00006148291736482917` | DHL eCommerce Iberia |
+| `JJD000061`、`JJD000064`、`JJD000268`、`JJD000269` 或 `JJD000368` + 14 位数字 | `JJD00006148291736482917` | DHL eCommerce Iberia |
 
 如果网店邮件对 10 位单号写明了 [Mondial Relay](carrier:mondial-relay) 或 [GLS Spain](carrier:gls-es)，请前往对应承运商查询。两位字母 + 九位数字 + `ES` 属于西班牙邮政 [Correos](carrier:correos-spain)。
 

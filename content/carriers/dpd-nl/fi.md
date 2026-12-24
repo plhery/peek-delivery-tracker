@@ -3,7 +3,7 @@ title: DPD Alankomaat -seuranta: tilat, toimitus ja tuki
 description: Seuraa DPD-pakettia Alankomaissa: 14-numeroinen koodi, DPD:n tilojen merkitykset, toimituspäivät, Parcel Point -pisteet, kadonneet paketit ja puhelin.
 slug: dpd-nl-paketin-seuranta
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-24
 ---
 
 DPD Netherlands on DPD (Nederland) B.V., DPD-yhtiö, joka toimittaa paketit Alankomaissa. Seuraa pakettia DPD:n sähköpostissa olevalla 14-numeroisella pakettinumerolla: DPD:n Track & Trace -palvelussa osoitteessa dpd.nl, myDPD-sovelluksessa tai yllä olevassa kentässä.
@@ -37,7 +37,7 @@ Peek lukee DPD:n vaiheet englanniksi. Siinä järjestyksessä, jossa paketti yle
 | `Return to sender` | Paketti on matkalla takaisin lähettäjälle. |
 | `Other tracking update` | DPD:n viesti ilman omaa vaihetta. Paketti pysyy aiemmassa vaiheessaan. |
 
-DPD antaa Peekille kunkin vaiheen kerran, sen uusimmalla päivämäärällä ja ilman paikkakuntaa: vaiheiden väliset skannaukset ja vaiheen aiemmat kierrokset puuttuvat. Kellonajat ovat Alankomaiden ajassa, ellei DPD mainitse toista aikavyöhykettä.
+Ilman postinumeroa DPD antaa Peekille kunkin vaiheen kerran, sen uusimmalla päivämäärällä ja ilman paikkakuntaa: vaiheiden väliset skannaukset ja vaiheen aiemmat kierrokset puuttuvat. Toimitusosoitteen postinumerolla DPD avaa koko vahvistetun skannaushistorian paikkakuntineen. Kellonajat ovat Alankomaiden ajassa, ellei DPD mainitse toista aikavyöhykettä.
 
 ## DPD-toimitus Alankomaissa: päivät, aikaikkunat ja Parcel Point -pisteet
 
@@ -101,7 +101,7 @@ Liitä 14-numeroinen koodi [Peekiin](/). Muutkin yhtiöt käyttävät tätä muo
 
 Liitä pelkät 14 numeroa: jos niiden perässä on lisämerkki, Peekin kuljetusyhtiötarkistus jättää DPD Netherlandsin pois. Myös myDPD-linkki osoitteesta www.dpdgroup.com/nl/ parametrilla `parcelNumber=` toimii ja nimeää DPD Netherlandsin heti.
 
-Peek näyttää DPD:n tilan, sen vaiheet yllä olevan taulukon sanoin, arvioidun toimituspäivän ja toimitusajan. DPD pyytää postinumeroasi näyttääkseen enemmän, eikä Peek lähetä sitä, joten DPD antaa Peekille lyhyen yhteenvedon. Peek kysyy siksi myös seurantapalveluilta ja näyttää niiden kattavamman historian, kun jollakin niistä on sellainen.
+Peek näyttää DPD:n tilan, sen vaiheet yllä olevan taulukon sanoin, arvioidun toimituspäivän ja toimitusajan. Valinnaiseen kenttään "Delivery postcode" voit antaa postinumerosi: silloin Peek näyttää DPD:n koko skannaushistorian paikkakuntineen sekä aikaikkunan, lähettäjän, painon ja noutopaikan, kun DPD antaa ne. Jos DPD hylkää postinumeron, näkyy vain yhteenveto. Ilman postinumeroa DPD antaa Peekille vain tämän lyhyen yhteenvedon. Peek kysyy siksi myös seurantapalveluilta ja näyttää niiden kattavamman historian, kun jollakin niistä on sellainen.
 
 Joskus DPD Netherlands luovuttaa paketin toisen maan DPD-yhtiölle: [DPD Germany](carrier:dpd-de), [DPD France](carrier:dpd-fr), [DPD UK](carrier:dpd-uk), [DPD Ireland](carrier:dpd-ie), [DPD Poland](carrier:dpd-pl), [DPD Portugal](carrier:dpd-pt), DPD Austria, [DPD Switzerland](carrier:dpd-ch), [SEUR](carrier:seur) Espanjassa tai [BRT](carrier:brt) Italiassa. Kun DPD ilmoittaa paketin olevan jakeluterminaalissa jossakin näistä maista tai pidemmällä, Peek kysyy kyseiseltä yhtiöltä samalla numerolla. Se siirtyy seuraamaan kyseistä yhtiötä, kun sillä on vähintään yhtä tuore skannaus kuin DPD Netherlandsin uusin. Siihen asti Peek seuraa DPD Netherlandsia, ja paketin kortti nimeää jo toimittavan yhtiön.
 

@@ -3,7 +3,7 @@ title: SF Express Sendungsverfolgung: Nummer, Status, Zustellung
 description: SF-Express-Paket aus China verfolgen: die 12-stellige oder SF-Sendungsnummer, was die Status bedeuten, wie SF International zustellt und wen du fragst.
 slug: sf-express-sendungsverfolgung
 published: 2026-11-03
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 SF Express (顺丰, kurz SF) ist ein chinesisches Logistikunternehmen, 1993 gegründet, mit Sitz in Shenzhen. Sein Auslandszweig SF International verschickt Sendungen ins Ausland, für Firmen, Onlinehändler und Privatkunden. Jede regionale Website von SF hat eine eigene Sendungsverfolgung: www.sf-express.com für Festlandchina, hk.sf-express.com für Hongkong und htm.sf-express.com für Taiwan. Oder du fügst die Nummer oben ins Feld ein.
@@ -80,7 +80,7 @@ Stand 2. November 2026 nennt SF keine Telefonnummer in Deutschland, Österreich 
 
 Auf der weltweiten Kontaktseite von SF International stehen unter anderem diese Hotlines. Die Zeiten gelten vor Ort: China, Hongkong und Taiwan sind der mitteleuropäischen Zeit im Winter 7 Stunden voraus, im Sommer 6.
 
-- **Festlandchina**: 95338, aus dem Ausland +86 755 95338, täglich 8:00 bis 21:00 Uhr.
+- **Festlandchina**: 95338, aus dem Ausland +86 755 95338, täglich 8:00 bis 21:00 Uhr (für E-Parcel und E-Commerce Express 9:00 bis 20:00 Uhr).
 - **Hongkong**: 273 00 273, aus dem Ausland +852 2730 0273, Montag bis Freitag 8:00 bis 20:30 Uhr, am Wochenende und an Feiertagen 8:00 bis 20:00 Uhr.
 - **Taiwan**: 412 8830 (vom Handy mit 02 davor), aus dem Ausland laut SF +886 412 8830, Montag bis Freitag 8:00 bis 20:00 Uhr, Samstag 8:00 bis 17:30 Uhr.
 

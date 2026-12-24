@@ -3,7 +3,7 @@ title: PPL Sendungsverfolgung: 11-stellige Nummer und Boxen
 description: Verfolge ein PPL Paket in Tschechien mit der 11-stelligen Sendungsnummer: englische Status, PPL Shops, PPL Boxen, AlzaBox und Kontakt.
 slug: ppl-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 PPL (PPL CZ) ist ein tschechischer Paketdienst und seit 2006 Teil der DHL Group. Er liefert in ganz Tschechien an Adressen, in PPL Shops (Parcelshops) und in PPL Boxen (Parcelboxen). Verfolge dein Paket mit der 11-stelligen Sendungsnummer auf der [Tracking-Seite von PPL](https://www.ppl.cz/en), in der mojePPL-App oder im Feld oben, indem du PPL auswählst. Die Nummer kommt aus der Versandbestätigung des Shops oder per E-Mail und SMS von PPL.
@@ -48,15 +48,15 @@ Beim Einkauf wählst du eine Lieferadresse oder einen Abholpunkt: PPL Shop, PPL 
 
 **Zustellung ändern.** In der mojePPL-App oder auf der [Seite zur Zustelländerung](https://www.ppl.cz/en?form=change-delivery) mit Sendungsnummer und PIN kannst du das Paket an einen PPL-Abholpunkt umleiten.
 
-**Nicht zu Hause.** Trifft der Fahrer beim ersten Versuch niemanden an, kann das Paket automatisch im nächsten Abholpunkt (oder in deinem in mojePPL hinterlegten Lieblingspunkt) hinterlegt werden.
+**Nicht zu Hause.** Laut AGB dürfen erwachsene Verwandte oder andere Personen an der Adresse das Paket für dich annehmen. Bei Privatkunden versucht PPL die Zustellung nur einmal: Trifft der Fahrer niemanden an, kann das Paket automatisch im nächsten Abholpunkt (oder in deinem in mojePPL hinterlegten Lieblingspunkt) hinterlegt werden.
 
-**Abholung.** Du brauchst immer die PIN aus SMS, E-Mail oder mojePPL; sie ist übertragbar, sodass auch jemand anderes abholen darf. Die regulären Lagerfristen laut PPL betragen 7 Kalendertage im PPL Shop (keine Verlängerung), maximal 72 Stunden in der PPL Box (in mojePPL verlängerbar) und maximal 48 Stunden in Partnerboxen wie AlzaBox (keine Verlängerung). Zwischen 1. Oktober und 31. Januar erlauben die AGB eine Verkürzung der Lagerfrist (im Weihnachtsgeschäft nennt PPL beispielsweise 4 Tage in PPL Shops): Richte dich stets nach der Frist in SMS oder E-Mail. Nicht abgeholte Pakete gehen ohne erneuten Versuch an den Absender zurück.
+**Abholung.** Du brauchst immer die PIN aus SMS, E-Mail oder mojePPL; sie ist übertragbar, sodass auch jemand anderes abholen darf. Die regulären Lagerfristen laut PPL betragen [7 Öffnungstage](https://www.ppl.cz/en/storage-period-at-ppl-shops-returning-to-7-opening-days) im PPL Shop (Schließtage zählen nicht; keine Verlängerung), maximal 72 Stunden in der PPL Box (in mojePPL mit PPL-Punkten oder Karte um jeweils 2, 4 oder 6 Tage verlängerbar, insgesamt um höchstens 30 Kalendertage) und maximal 48 Stunden in Partnerboxen wie AlzaBox (keine Verlängerung). Zwischen 1. Oktober und 31. Januar erlauben die AGB eine Verkürzung der Lagerfrist ohne Verlängerung: Richte dich stets nach der Frist in SMS oder E-Mail. Nicht abgeholte Pakete gehen ohne erneuten Versuch an den Absender zurück.
 
 **Nachnahme.** Beim Fahrer zahlst du bar (möglichst passend), mit einer in Tschechien ausgestellten Karte oder vorab in mojePPL. Nicht jeder PPL Shop hat ein Kartenterminal; PPL Boxen akzeptieren nur Karte; bei Partnerboxen wie AlzaBox muss die Nachnahme vorab online über mojePPL oder den Link aus SMS/E-Mail bezahlt werden.
 
 ## PPL Paket verspätet, beschädigt oder nicht angekommen
 
-PPL bearbeitet Reklamationen vorwiegend mit dem Absender als Auftraggeber – wende dich bei Verzögerung oder Verlust daher zuerst an den Shop. Siehe auch [Sendungsverfolgung aktualisiert sich nicht](guide:tracking-not-updating).
+PPL bearbeitet Reklamationen vorwiegend mit dem Absender als Auftraggeber – wende dich bei Verzögerung oder Verlust daher zuerst an den Shop. Ein Verlust muss innerhalb von 30 Tagen ab dem Tag gemeldet werden, an dem der Absender das Paket an PPL übergeben hat, auf [PPLs Reklamationsseite](https://www.ppl.cz/en?form=claim). Siehe auch [Sendungsverfolgung aktualisiert sich nicht](guide:tracking-not-updating).
 
 **Beschädigter Karton:** Du kannst das Paket annehmen, musst den Schaden aber vom Fahrer im Scanner festhalten lassen (Annahme unter Vorbehalt). **Beschädigter Inhalt bei unversehrtem Karton:** Melde den Schaden innerhalb von 7 Kalendertagen nach Zustellung über das [Reklamationsformular](https://www.ppl.cz/en?form=claim) mit Fotos von Paket, Inhalt, Polsterung, Verpackung samt allen Etiketten sowie der Kaufrechnung. Vollständig dokumentierte Reklamationen bearbeitet PPL innerhalb von 30 Tagen.
 
@@ -94,7 +94,7 @@ Ja, mojePPL für Android und iOS. Damit verfolgst du Pakete, legst einen Lieblin
 
 ### Was ist der Unterschied zwischen PPL Shop und PPL Box?
 
-Ein PPL Shop ist ein Partnergeschäft mit Ausgabe während der Öffnungszeiten (7 Kalendertage Lagerzeit). Eine PPL Box ist eine rund um die Uhr zugängliche Packstation mit reiner Kartenzahlung (72 Stunden Lagerzeit, in mojePPL verlängerbar).
+Ein PPL Shop ist ein Partnergeschäft mit Ausgabe während der Öffnungszeiten (7 Öffnungstage Lagerzeit). Eine PPL Box ist eine rund um die Uhr zugängliche Packstation mit reiner Kartenzahlung (72 Stunden Lagerzeit, in mojePPL verlängerbar).
 
 ### Ist PPL dasselbe wie DHL?
 

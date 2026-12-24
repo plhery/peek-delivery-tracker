@@ -3,7 +3,7 @@ title: Śledzenie APC Overnight: numery, statusy i doręczenia
 description: Śledź przesyłkę APC: 7- i 22-cyfrowy numer przesyłki, znaczenie statusu Carded, zmiana terminu nieudanego doręczenia i kontakt z lokalnym oddziałem.
 slug: sledzenie-apc-overnight
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 APC Overnight, występująca obecnie jako The APC, to największa niezależna sieć kurierska w Wielkiej Brytanii: ponad 90 lokalnie prowadzonych oddziałów, które zazwyczaj doręczają paczki następnego dnia roboczego. Przesyłkę możesz sprawdzić w APC Choice po numerze przesyłki i kodzie pocztowym albo wkleić długi numer lub link do śledzenia w pole powyżej. Numer znajdziesz w potwierdzeniu nadania od sprzedawcy, w e-mailu lub SMS-ie od APC albo sklepu, bądź na awizo APC „Sorry we missed you”.
@@ -59,7 +59,7 @@ APC Choice pozwala zmieniać dostawę aż do chwili doręczenia, także po pozos
 
 **Bezpieczne miejsce:** APC może zostawić przesyłkę bez podpisu wyłącznie za zgodą nadawcy lub za twoją zgodą w APC Choice, o ile opcja jest włączona. Adresy firmowe nie mają opcji bezpiecznego miejsca ani sąsiada, a próby doręczenia zaczynają się tam od 8:00 (czasu brytyjskiego).
 
-**Po awizie:** kurier nie wraca tego samego dnia i nie można też tego dnia odebrać paczki z oddziału. Po pierwszej próbie możesz zmienić termin jeszcze raz. Przełożona dostawa korzysta z tej samej usługi; zmianę na godzinę gwarantowaną lub sobotę musi zlecić nadawca.
+**Po awizie:** kurier nie wraca tego samego dnia i nie można też tego dnia odebrać paczki z oddziału. Po pierwszej próbie możesz zmienić termin jeszcze raz; jeśli wybierzesz złą datę, zmieni ją lokalny oddział. Przełożona dostawa korzysta z tej samej usługi; zmianę na godzinę gwarantowaną lub sobotę musi zlecić nadawca.
 
 **Odbiór w oddziale:** zgłoś chęć odbioru przed 19:00 (czasu brytyjskiego) na kolejny dzień i zabierz dokument tożsamości oraz potwierdzenie adresu. Najpierw sprawdź godziny otwarcia oddziału.
 

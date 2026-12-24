@@ -3,7 +3,7 @@ title: Colis Privé tracking: French statuses and what to do
 description: Track a Colis Privé parcel in France, Belgium or Luxembourg: 12-character number and postcode, French status meanings, 8-day pickup, claims and contacts.
 slug: colis-prive-tracking
 published: 2026-10-10
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Colis Privé is a French parcel carrier delivering online orders in France, Belgium and Luxembourg to homes, pickup points and (in France) outdoor lockers. Track your 12-character parcel number with the delivery postcode on [colisprive.fr](https://colisprive.fr/en/) (France), [colisprive.be](https://colisprive.be/en/) (Belgium and Luxembourg) or in Peek above; below are English meanings for its French statuses, 8-day pickup rules, claims and contacts. On 16 October 2026 Colis Privé announced that it and [Paack](carrier:paack) are uniting under the Paack brand, rolled out gradually from January 2027.
@@ -67,7 +67,7 @@ As listed on Colis Privé's pages:
 - **France:** 0 806 000 250 (free service plus the price of a call), Monday to Friday 9am to 7pm and Saturday 9am to 1pm French time, per the French page. There's no email address; claims go through the tracking page.
 - **Belgium and Luxembourg:** no incoming phone line. colisprive.be gives two email addresses: suividecolis@colisprive.com on its English contact page, opvolgenvanpakketten@colisprive.com on its Dutch pages. Send your name, postcode and parcel number; email claims can take 4 to 7 days.
 
-> Colis Privé says it never asks you to pay to track a parcel, to give bank details by email or text or to call a premium-rate number. In France, you can forward a suspicious text to 33700.
+> Colis Privé says it never asks you to pay to track a parcel, to give bank details by email or text or to call a premium-rate number. In France, you can forward a suspicious text to 33700. In December 2026, Colis Privé announced that someone had accessed some recipients' names and postal addresses without permission; no bank details were affected ([its notice](https://colisprive.be/en/)). A fake message asking for money or details may therefore look more convincing than usual.
 
 ## Tracking a Colis Privé parcel with Peek
 

@@ -84,7 +84,7 @@ Przy zakupach konsumenckich w UE serwis *Your Europe* przypomina, że sprzedawca
 Dane ze stron hiszpańskich NACEX (bez opublikowanych godzin pracy infolinii, e-maila czy czatu):
 
 - **Telefon (Hiszpania i Andora):** `+34 919 34 10 05` lub `900 100 000` (ten drugi w Hiszpanii bezpłatny z sieci stacjonarnych i komórkowych według FAQ NACEX oraz CNMC; NACEX nie podaje, czy działa z zagranicy).
-- **E-mail:** `atencion.cliente@nacex.com` (oraz `shop@nacex.com` na stronie kontaktowej).
+- **E-mail:** `atencion.cliente@nacex.com`; dla Portugalii `atencao.cliente@nacex.com` i bezpłatny numer `800 200 077` ([nacex.pt](https://www.nacex.pt/irContactenosContacto.do)).
 - **Czat online:** na [stronie kontaktowej NACEX](https://www.nacex.es/irContactenosContacto.do) (*„Chatee ahora con nuestros agentes”*).
 - **Oddziały lokalne:** adresy i godziny w [wyszukiwarce punktów NACEX](https://www.nacex.es/irCerca.do).
 - **Reklamacje:** zasady dla klientów na [stronie reklamacji NACEX](https://www.nacex.es/irReclamaciones.do) (wstępna weryfikacja w 48 godzin roboczych, docelowe zamknięcie w 7 dni kalendarzowych zależnie od sprawy).

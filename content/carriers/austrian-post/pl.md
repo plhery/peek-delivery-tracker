@@ -3,7 +3,7 @@ title: Śledzenie Austrian Post: numery, statusy i odbiór
 description: Śledź paczkę Austrian Post (Poczta Austriacka): formaty numerów, statusy po angielsku i niemiecku, żółte awiza, automaty Poststation i kontakt.
 slug: sledzenie-austrian-post
 published: 2026-11-22
-updated: 2026-11-29
+updated: 2026-12-24
 ---
 
 Austrian Post (Österreichische Post AG z siedzibą w Wiedniu) to austriacki operator pocztowy. Paczkę sprawdzisz na post.at (dostępnym także po angielsku), w aplikacji Post App albo wklejając numer w pole powyżej. Numer pochodzi ze sklepu, który wysłał przesyłkę, z elektronicznego powiadomienia Austrian Post albo z żółtego awiza zostawionego po nieudanej próbie doręczenia.
@@ -61,7 +61,7 @@ Strony pomocy posługują się statusami zbiorczymi, jak `Item in distribution`,
 
 **Post Empfangsbox.** Kurier zostawia awizo, którego kod kreskowy otwiera skrzynkę paczkową w budynku tylko raz — wyjmij więc paczkę od razu.
 
-**Cło.** Austrian Post zgłasza przesyłki spoza UE i pobiera importowy VAT, cło oraz własną opłatę importową przy odbiorze lub w placówce. Od 1 lipca 2026 r. paczki o wartości do 150 € podlegają ryczałtowemu cłu 3 € za rodzaj produktu, a od 1 listopada 2026 r. przy zakupach internetowych naliczana jest również unijna opłata manipulacyjna 2 € za rodzaj produktu, bez względu na wartość. Więcej w poradniku [przesyłki w odprawie celnej](guide:customs).
+**Cło.** Austrian Post zgłasza przesyłki spoza UE i pobiera importowy VAT, cło oraz własną opłatę importową przy odbiorze lub w placówce. [Ta opłata](https://www.post.at/en/p/c/import) wynosi 6 € przy towarach do 150 € (nie pobiera się jej, gdy sklep korzysta z IOSS), 12 € do 1000 € i 36 € powyżej; jeśli Austrian Post musi skontaktować się z Tobą w sprawie brakujących danych, dochodzi 28,80 € za obsługę i przechowanie. Do paczek powyżej 10 kg i przesyłek EMS doliczany jest jeszcze VAT. Od 1 lipca 2026 r. paczki o wartości do 150 € podlegają ryczałtowemu cłu 3 € za rodzaj produktu, a od 1 listopada 2026 r. przy zakupach internetowych naliczana jest również unijna opłata manipulacyjna 2 € za rodzaj produktu, bez względu na wartość. Więcej w poradniku [przesyłki w odprawie celnej](guide:customs).
 
 ## Paczka Austrian Post opóźniona, zagubiona lub uszkodzona
 
@@ -79,7 +79,7 @@ Klientem Austrian Post jest nadawca, dlatego przy problemach zgłoś się najpie
 
 Kanały podane na stronach Austrian Post:
 
-- **Infolinia dla klientów indywidualnych:** +43 800 010 100, poniedziałek–piątek 7:00–19:00, sobota 8:00–13:00.
+- **Infolinia dla klientów indywidualnych:** +43 800 010 100, poniedziałek–piątek 7:00–19:00, sobota 8:00–13:00. W sprawie Poststation i innych automatów samoobsługowych: +43 800 01 01 01, poniedziałek–piątek 7:00–20:00, sobota 8:00–20:00.
 - **Formularz kontaktowy:** przez [formularz na post.at](https://www.post.at/k/f/kontaktformular), całodobowo.
 - **E-mail:** brak dla odbiorców.
 
@@ -91,7 +91,7 @@ Kanały podane na stronach Austrian Post:
 
 Peek wyświetla status, historię z każdą placówką na mapie, wagę, wymiary, godzinę doręczenia i przewidywane doręczenie (dzień, zakres dni lub okno czasowe), dopóki przesyłka jest przyjęta lub w dystrybucji; po wyjściu do doręczenia tylko okno czasowe na dany dzień. Godziny wyświetlają się w strefie Twojego urządzenia; na peektracker.com oraz w aplikacjach na iPhone'a i Androida historia kończy się wierszem „Godziny w twojej strefie czasowej:” z jej nazwą. Pokazuje gotowość do odbioru bez nazwy miejsca i pomija nadawcę. Komunikaty Austrian Post pojawiają się po niemiecku, tak jak zwraca je śledzenie, np. `Sendung wurde zugestellt` po doręczeniu.
 
-Gdy masz paczkę otwartą na ekranie albo w dniu doręczenia przy włączonych powiadomieniach, Peek sprawdza status do co 10 minut, a w dniu zeskanowania w doręczeniu co 2 minuty od 6:00 czasu lokalnego (lub od pół godziny przed początkiem okna czasowego, jeśli jest podane), dopóki odpowiada śledzenie Austrian Post (przez same usługi śledzenia co godzinę, co 3 godziny po dniu bez nowości i do co 15 minut tego dnia). Poza tym oraz po dwóch dniach bez nowych zdarzeń (po 12 godzinach, gdy przesyłka ma jeszcze status „Zarejestrowana” lub „Przyjęta przez przewoźnika”) sprawdza raz na godzinę, a po siedmiu dniach bez nowości na etapie „Zarejestrowana” — co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Powiadomienia ustawisz na „Każdy skan”, „Ważne etapy” (w tym skany celne) lub „Tylko doręczenie”. Po `Übergabe an Zustellpartner` przy numerze 22-cyfrowym Peek nie śledzi partnera. Numer pocztowy zakończony na AT, który śledzisz z Polski, przechodzi do [Poczty Polskiej](carrier:poczta-polska), gdy tylko pokaże ona skan co najmniej tak świeży jak ostatni skan Austrian Post; numer pocztowy innego operatora pocztowego przechodzi w ten sam sposób do Austrian Post, gdy poczta nadania podaje Austrię jako kraj przeznaczenia albo, bez kraju przeznaczenia, gdy śledzisz go z Austrii. Peek przejmuje wtedy rytm przewoźnika, który doręcza.
+Peek sprawdza paczkę Austrian Post najwyżej raz na godzinę, nawet gdy masz ją otwartą na ekranie. Tylko w dniu, w którym jest w doręczeniu, sprawdza nawet co 20 minut, o ile masz ją otwartą lub masz włączone powiadomienia. Gdy dane pochodzą wyłącznie z serwisów śledzenia, po dniu bez nowości sprawdza co 3 godziny, a po siedmiu dniach bez nowości na etapie „Zarejestrowana” — co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Powiadomienia ustawisz na „Każdy skan”, „Ważne etapy” (w tym skany celne) lub „Tylko doręczenie”. Po `Übergabe an Zustellpartner` przy numerze 22-cyfrowym Peek nie śledzi partnera. Numer pocztowy zakończony na AT, który śledzisz z Polski, przechodzi do [Poczty Polskiej](carrier:poczta-polska), gdy tylko pokaże ona skan co najmniej tak świeży jak ostatni skan Austrian Post; numer pocztowy innego operatora pocztowego przechodzi w ten sam sposób do Austrian Post, gdy poczta nadania podaje Austrię jako kraj przeznaczenia albo, bez kraju przeznaczenia, gdy śledzisz go z Austrii. Peek przejmuje wtedy rytm przewoźnika, który doręcza.
 
 ## Pytania o śledzenie Austrian Post
 

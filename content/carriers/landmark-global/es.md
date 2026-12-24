@@ -3,7 +3,7 @@ title: Landmark Global seguimiento: estados, entrega y contacto
 description: Seguimiento de Landmark Global en España: código LTN, estados en inglés traducidos, qué empresa reparte, aduanas (IVA, 3 € y 2 €) y correo de atención.
 slug: landmark-global-seguimiento
 published: 2026-10-27
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Landmark Global —filial internacional del grupo belga Bnode (matriz de bpost)— transporta pedidos online entre países y para el último tramo suele confiar el paquete a un socio local. Para seguir tu envío, pega el código `LTN` (8 o 9 cifras) en la casilla de arriba o en [la web de seguimiento de Landmark](https://track.landmarkglobal.com/?lang=es), donde también aparece el transportista local y su código.
@@ -85,7 +85,7 @@ Landmark trabaja para la tienda, no para ti: gestiona cada envío según los dat
 Según las páginas en español de Landmark, consultadas el 27 de octubre de 2026:
 
 - **Correo electrónico:** la página de [atención al cliente](https://landmarkglobal.com/eu/es/customer-support/) tiene las preguntas frecuentes y un botón «Enviar correo electrónico» que escribe a ClientservicesEU@landmarkglobal-group.com. Pon tu número de seguimiento y los datos del envío que tengas.
-- **Teléfono:** no da ninguno, ni horario de atención.
+- **Teléfono:** no da ninguno para Europa, ni horario de atención. Para Estados Unidos y Canadá, [su página de soporte](https://landmarkglobal.com/us/en/customer-support-form/) indica el 1-888-205-2251 (de lunes a viernes de 8:00 a 20:00, hora del Este) y clientservices@landmarkglobal.com.
 - **Dirección:** Brucargo Building 829 C, 1830 Machelen (Bélgica).
 
 La página de [contacto](https://landmarkglobal.com/eu/es/contact/) es para consultas comerciales: Landmark avisa de que no procesará las preguntas de seguimiento que lleguen por ese formulario y pide dirigirlas a la tienda.

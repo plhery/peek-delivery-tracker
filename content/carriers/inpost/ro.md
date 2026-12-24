@@ -3,7 +3,7 @@ title: Urmărire InPost: numere, statusuri și ridicare la locker
 description: Urmărește un colet InPost în Regatul Unit, Polonia, Italia sau Portugalia: numere JD/JJD/8YDR și 24 cifre, Yodel by InPost, 3–5 zile la locker și contact.
 slug: inpost-urmarire-colet
 published: 2026-10-11
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Urmărește un colet InPost (sau Yodel by InPost) în Regatul Unit, Polonia, Italia sau Portugalia lipind numărul de urmărire (`JD`/`JJD` + 16 cifre, `8YDR` + 9 cifre, 24 de cifre sau 8 cifre) în caseta de mai sus ori pe site-ul tău local InPost, precum [inpost.co.uk/tracking](https://inpost.co.uk/tracking). Obține numărul de urmărire de la magazin sau vânzător — codul de ridicare pentru locker (9 cifre în Regatul Unit, PIN de 6 cifre în Portugalia) deschide lockerul abia după ce sosește coletul (ai 3 zile pentru ridicare în Regatul Unit și circa 3 în Italia).
@@ -72,12 +72,12 @@ Apoi se întoarce la expeditor; InPost Italia nu îți percepe nimic pentru asta
 
 ## Relații cu clienții și număr de telefon InPost
 
-Conform datelor din 9 noiembrie 2026:
+Conform datelor din 24 decembrie 2026:
 
 - **Regatul Unit:** 0330 335 0950 la tariful local al rețelei tale, luni–vineri 7:00–22:00, weekend 8:00–20:00, sau „Leave a message” pe [pagina de ajutor InPost](https://inpost.co.uk/yodel-help).
 - **Polonia:** formular de contact, asistent de chat AI în aplicația InPost Mobile, +48 722 444 000 sau +48 746 600 000, ori scrisoare către InPost sp. z o.o., ul. Pana Tadeusza 4, 30-727 Kraków.
 - **Italia:** +39 0238582894, luni–sâmbătă 8:00–20:00, sau [inpost.it/contatti-e-assistenza](https://inpost.it/contatti-e-assistenza).
-- **Portugalia:** 211 245 624, în zilele lucrătoare 9:00–18:00.
+- **Spania și Portugalia:** în Spania 900 900 137 (gratuit, doar din Spania) sau +34 938 16 62 34 din orice țară, luni–vineri 8:30–20:30 și sâmbătă 9:00–13:00; în Portugalia 211 245 624, în zilele lucrătoare 9:00–18:00.
 
 ## Urmărirea unui colet InPost cu Peek
 

@@ -3,7 +3,7 @@ title: 法国 Colis Privé 快递查询：12 位单号、邮编与状态
 description: 查询法国、比利时和卢森堡 Colis Privé 包裹：12 位单号与邮编输入规则、法语物流状态中文解读、自提点改派、理赔及客服联系方式。
 slug: colis-prive-kuaidi-chaxun
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Colis Privé 是法国面向电商的包裹快递公司，在法国、比利时和卢森堡提供送货上门、自提点以及（法国境内）快递柜派送服务。你可以凭 12 位运单号和收件邮编在法国网站 [colisprive.fr](https://colisprive.fr/en/) 或比利时/卢森堡网站 [colisprive.be](https://colisprive.be/en/) 查件。运单号可在商家的发货邮件或 Colis Privé 的通知里找到。2026 年 10 月 16 日，Colis Privé 宣布将与 [Paack](carrier:paack) 统一使用 Paack 一个品牌，自 2027 年 1 月起逐步推行。
@@ -67,7 +67,7 @@ Colis Privé 网站列出的联系方式：
 - **法国：** 0 806 000 250（免服务费、仅收普通通话费），法语页面注明法国时间周一至周五 9:00–19:00、周六 9:00–13:00。不设公开客服邮箱，申诉均通过查件页提交。
 - **比利时与卢森堡：** 无对外接听电话。colisprive.be 英文联系页给出邮箱 suividecolis@colisprive.com，荷兰语页面给出 opvolgenvanpakketten@colisprive.com。来信需附姓名、邮编与运单号，邮件理赔需 4 至 7 天。
 
-> Colis Privé 声明绝不会收取查件费、通过邮件或短信索要银行信息，也不会要求拨打高价付费电话。在法国可将可疑短信转发至 33700 举报。
+> Colis Privé 声明绝不会收取查件费、通过邮件或短信索要银行信息，也不会要求拨打高价付费电话。在法国可将可疑短信转发至 33700 举报。2026 年 12 月，Colis Privé 通报有人未经授权访问了部分收件人的姓名和邮寄地址，不涉及银行信息（[官方公告，英语](https://colisprive.be/en/)）。因此，索要钱款或个人信息的诈骗消息可能比平时更像真的。
 
 ## 用 Peek 查询和跟踪 Colis Privé 包裹
 

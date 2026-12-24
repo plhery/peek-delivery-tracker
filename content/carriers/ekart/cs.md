@@ -3,7 +3,7 @@ title: Sledování Ekart: ID zásilky, stavy a vysvětlení RTO
 description: Sledujte zásilku Ekart Logistics v Indii: formát 14znakového ID, co znamenají InscannedAtDH, undelivered_attempted a RTO, a koho kontaktovat.
 slug: ekart-sledovani-zasilky
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-24
 ---
 
 Sledujte zásilku Ekart (eKart Logistics) v Indii vložením jejího 14znakového sledovacího ID (tři písmena, `C`, `P` nebo `R` a deset číslic — například `FMPP…`) do pole výše nebo na ekartlogistics.in. Použijte sledovací ID (nikoli číslo objednávky obchodu) ze zprávy prodejce o odeslání. Pokud sledování zobrazuje `InscannedAtDH`, je váš balík na doručovacím uzlu před výjezdem; `ShipmentRtoConfirmed` nebo `Marked RTO` znamená vrácení prodejci — obraťte se nejprve na obchod nebo tržiště, protože Ekart neuvádí telefonní číslo pro příjemce.
@@ -52,7 +52,7 @@ Sledování Ekart uvádí u každého skenu datum, čas a město. Některé řá
 
 Kód Peeku zná Ekart pouze v Indii. Řádky výše vystihují trasu: svoz od prodejce, uzly Ekartu, doručovací uzel poblíž vás a poté rozvoz. Peek nepředává balíky Ekart žádnému jinému dopravci.
 
-Tato stránka neuvádí dodací lhůty, pravidla pokusů o doručení ani způsoby přeplánování a kód Peeku neříká, kolik dalších pokusů Ekart udělá po `undelivered_attempted` ani kdy se balík vrací prodejci: zeptejte se obchodu, který Ekart objednal. Viz [zmeškané doručení](guide:missed-delivery).
+Podle FAQ Ekartu pro prodejce závisí dodací lhůta na PSČ (pincode), kde se balík u prodejce vyzvedává, a po nezdařeném doručení to Ekart zkusí ještě třikrát. Prodejce může na přání zákazníka doručení přeplánovat, dokud balík není označen jako RTO. Chcete-li jiný den, zeptejte se obchodu, který Ekart objednal. Viz [zmeškané doručení](guide:missed-delivery).
 
 ## Sledování Ekart se neaktualizuje, RTO nebo nedoručeno
 
@@ -109,7 +109,7 @@ Sledovací ID Ekart má 14 znaků: tři písmena, poté `C`, `P` nebo `R`, poté
 Web Ekartu nezveřejňuje telefonní číslo ani e-mail zákaznické podpory pro příjemce (jeho FAQ řeší tikety na portálu pro prodejce s odpovědí do 24 hodin). Kvůli zpožděním, vrácení peněz při RTO nebo náhradě kontaktujte obchod nebo tržiště, kde jste objednali.
 
 :::sources
-- [Ekart Logistics: FAQ](https://www.ekartlogistics.in/faq) – podpora pro prodejce přes tiket na portálu, odpověď do 24 hodin
+- [Ekart Logistics: FAQ](https://www.ekartlogistics.in/faq) – tři opakované pokusy o doručení, přeplánování před RTO, podpora pro prodejce přes tiket na portálu, odpověď do 24 hodin
 - [Universal Parcel Scraper: Ekart](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/ekart) – názvy, tvary sledovacích ID a jak je Peek rozpoznává, sledovací odkazy, sledování Ekartu, znění a kódy skenů s fázemi, RTO, očekávané datum doručení
 - [Universal Parcel Scraper: Shiprocket](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/shiprocket) – sledovací odkazy Shiprocket
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – tvary PB pro Parcelforce a HRBC pro AliExpress, dopravci dotazovaní při rozpoznávání, předání

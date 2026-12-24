@@ -3,7 +3,7 @@ title: Rastreamento Poste Italiane: códigos, status e retirada
 description: Rastreie encomendas da Poste Italiane: onde achar o código, status em italiano, entregas não realizadas, Punto Poste, reclamações e contato.
 slug: rastreamento-poste-italiane
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A Poste Italiane é o serviço postal italiano, com sede em Roma, responsável por entregar encomendas de lojas da Itália e do exterior. Você pode rastrear um pacote em "Cerca Spedizioni" no site poste.it, pelo aplicativo da Poste Italiane ou colando o código na caixa acima. O código fica no comprovante do remetente; em compras online, a própria loja envia o número para você.
@@ -67,7 +67,7 @@ As páginas da Poste não trazem orientações específicas para rastreamento pa
 
 Tanto o remetente quanto o destinatário podem registrar reclamação, mas a indenização vai para o remetente, salvo se ele renunciar formalmente ao direito em seu favor — por isso, em compras online, acionar a loja costuma ser o caminho mais rápido. Para pacotes vindos do exterior, a Poste orienta que o remetente entre em contato com o correio do país de origem. Sinalize danos no ato da entrega: aceite o pacote assinando o formulário de "consegna cautelare" ou recuse o recebimento.
 
-Os prazos dependem do serviço contratado pelo remetente: para Crono e Poste Delivery Business, até 20 dias corridos após a coleta pela Poste; para Poste Delivery Standard, a partir do 6º dia útil após a postagem, até o limite de 3 meses. Registre a reclamação online pelo formulário de encomendas, por e-mail certificado (PEC) com a carta de reclamação da Poste, por carta registrada para Casella Postale 160, 00144 Roma, ou diretamente em uma agência. A carta de serviços da Poste prevê resposta em até 45 dias, seguida de conciliação e, depois, recurso à autoridade reguladora AGCOM. Um pacote [marcado como entregue mas não recebido](guide:delivered-not-received) segue o mesmo caminho: a Poste não publica outro procedimento.
+Os prazos dependem do serviço contratado pelo remetente: para Crono e Poste Delivery Business, até 20 dias corridos após a coleta pela Poste; para Poste Delivery Standard, a partir do 6º dia útil após a postagem, até o limite de 3 meses. Registre a reclamação online pelo formulário de encomendas, por e-mail certificado (PEC, reclamiretail@postecert.it) com a carta de reclamação da Poste, por carta registrada para Casella Postale 160, 00144 Roma, ou diretamente em uma agência. A carta de serviços da Poste prevê resposta em até 45 dias, seguida de conciliação e, depois, recurso à autoridade reguladora AGCOM. Um pacote [marcado como entregue mas não recebido](guide:delivered-not-received) segue o mesmo caminho: a Poste não publica outro procedimento.
 
 ## Telefone e atendimento ao cliente da Poste Italiane em inglês
 
@@ -78,7 +78,7 @@ Os canais da Poste listados no site poste.it são:
 - **E-mail:** assistenza.spedizioni@posteitaliane.it, ou o formulário na página em inglês [Contact us](https://www.poste.it/assistenza/scrivici-en).
 - **Chat:** assistente digital da Poste no poste.it, disponível 24 horas por dia.
 
-> A Poste alerta que mensagens SMS falsas podem aparecer dentro das conversas reais da empresa. Não clique nesses links: digite www.poste.it diretamente no navegador. A Poste nunca pede dados de cartão, códigos ou senhas.
+> A Poste alerta que mensagens SMS falsas podem aparecer dentro das conversas reais da empresa. Não clique nesses links: digite www.poste.it diretamente no navegador. A Poste nunca pede dados de cartão, códigos ou senhas. Denuncie mensagens suspeitas em antiphishing@posteitaliane.it.
 
 ## Como rastrear encomendas da Poste Italiane com o Peek
 

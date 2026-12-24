@@ -3,7 +3,7 @@ title: Matkahuolto 芬兰快递追踪：状态、自提点、自提柜与客服
 description: 追踪芬兰 Matkahuolto 包裹：了解运单号格式与查找位置、英文状态含义、取件码、自提点与自提柜保管期限、上门派送及客服联系渠道。
 slug: matkahuolto-tracking
 published: 2026-11-26
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Matkahuolto 是一家芬兰包裹快递公司，在芬兰全国各地设有自提点和快递自提柜（涵盖部分 K-market 超市与 R-kioski 便利店）。你可以凭商家发货邮件或 Matkahuolto 短信中的运单号（shipment ID）在 matkahuolto.fi/tracking（英文页面）或 Paketit 应用中查询物流，也可以直接粘贴到上方输入框中。
@@ -52,7 +52,7 @@ Matkahuolto 追踪系统支持芬兰语（默认）、瑞典语和英语，每�
 
 **保管期限：** 默认保管 5 天，逾期退回寄件人；若因寄件人未提供手机号或邮箱而寄发纸质通知，保管期为 14 天。除非寄件人禁止延期，否则你可以在应用内或登录网站付费延长 1 至 16 天。GLS 的页面称其转交包裹保管 10 天，请一律以到件通知上的最后取件日为准。
 
-**更改自提点：** 可在应用内免费修改一次：其问答称需在 Matkahuolto 揽收前操作，而瑞典语收件说明页称在收到首次到件通知时也可操作；运输途中不可更改。收到到件通知后可付费申请转运至其他自提点。
+**更改自提点：** 包裹在应用内显示后、Matkahuolto 揽收前，可免费修改一次；运输途中不可更改。收到到件通知后只能付费申请转运至其他自提点。
 
 **上门派送包裹（Home Parcels）：** 工作日芬兰时间 8:00 至 18:00 派送；商务包裹（Business Parcels）与 [FedEx](carrier:fedex) 包裹于工作日 8:00 至 16:00 无预告直接派送。通知会给出计划派送日，你可在收到通知当天改期至随后五个工作日中的任意一天。包裹会被放置在门边安全避雨处；如条件不允许且联系不上你，包裹会在下一个工作日转至附近自提点。
 
@@ -126,7 +126,7 @@ Peek 无法从 Matkahuolto 获取预计送达日或包裹重量，也会略去�
 - [Matkahuolto: Usein kysyttyä](https://www.matkahuolto.fi/usein-kysyttya) – 热线资费、三个工作日、商务件与 FedEx 8:00–16:00 派送及反馈表单
 - [Matkahuolto: Seuraa pakettisi matkaa](https://www.matkahuolto.fi/asiakaspalvelu/paketit/seuraa-paketin-matkaa) – 境外件约略超一周及寄件人退费付款链接
 - [Matkahuolto: Track the parcel](https://www.matkahuolto.fi/tracking) – 英、芬、瑞三语追踪与状态文案
-- [Matkahuolto: Ta emot paket](https://www.matkahuolto.fi/paket/ta-emot-paket) – 瑞典语页：首次到件通知时免费更改自提点
+- [Matkahuolto: Ta emot paket](https://www.matkahuolto.fi/paket/ta-emot-paket) – 瑞典语页：在应用内更改自提点
 - [Matkahuolto: Spåra ditt paket](https://www.matkahuolto.fi/kundservice/paket/spara-ditt-paket) – 瑞典语页：所有包裹三天内送达
 - [Matkahuolto: Åland Post blir Matkahuoltos nya transportpartner på Åland](https://www.matkahuolto.fi/news/%C3%85land%20Post%20blir%20Matkahuoltos%20nya%20transportpartner%20p%C3%A5%20%C3%85land) – 瑞典语公告：自 2026 年 10 月 1 日起由 Åland Post 承接奥兰群岛派送
 - [GLS Finland: Lähetysseuranta](https://gls-group.com/FI/fi/laehetysseuranta.html) – Matkahuolto 网点、Finland parcel number 与 10 天保管

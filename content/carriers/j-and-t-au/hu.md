@@ -3,7 +3,7 @@ title: J&T Express Australia nyomkövetés: JTAU számok és állapotok
 description: Kövesd J&T Express Australia csomagodat: milyen egy JTAU szám, mit jelent minden állapot, és mit tegyél késés, eltűnés vagy elmaradt kézbesítés esetén.
 slug: jt-express-australia-csomagkovetes
 published: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-24
 ---
 
 A J&T Express Australia (J&T Express Australia Pty Ltd, Villawood NSW) a Délkelet-Ázsiában és Kínában működő J&T Express csomagküldő csoport ausztrál ága. Ausztráliában kézbesít csomagokat e-kereskedelmi platformok, márkák és kereskedők számára, beleértve a külföldről érkező rendeléseket a vámkezelés után. Ha az üzlet a J&T-vel küldte a rendelésedet, a nyomkövetési szám `JTAU` előtaggal kezdődik: illeszd be a fenti mezőbe, vagy keresd le a [J&T saját nyomkövetőjén](https://www.jtexpress.au/tracking). A szám a rendelést feladó üzletnél található, a szállítási e-mailben vagy a rendelési oldaladon.
@@ -88,7 +88,7 @@ A [J&T kapcsolati oldala](https://www.jtexpress.au/contact) alapján:
 - **Telefon:** 13 18 18, nyitvatartás 08:00 és 20:00 között. Az oldal nem nevez meg napokat.
 - **E-mail:** service@jtexpress.au.
 
-Az oldal többi címe cégeknek (business@jtexpress.au) és leendő kézbesítési partnereknek (partner@jtexpress.au) szól. A J&T adatvédelmi tájékoztatója szerint a telefonközpont és az ügyfélszolgálati partnerek Malajziában és a Fülöp-szigeteken találhatók.
+Az oldal másik címe cégeknek szól (business@jtexpress.au). A J&T adatvédelmi tájékoztatója szerint a telefonközpont és az ügyfélszolgálati partnerek Malajziában és a Fülöp-szigeteken találhatók.
 
 Online rendelésnél az üzletnek is szólj: az üzlet rendelte meg a szállítást a J&T-nél. Piactéri rendelésnél használd a rendelés oldalán lévő súgót. Megállt csomagnál a Peek "Get help from J&T Express Australia" linkje a J&T kapcsolati oldalát nyitja meg.
 
@@ -128,7 +128,7 @@ Igen. Adatvédelmi tájékoztatója szerint a sofőrök lefényképezik a csomag
 
 :::sources
 - [J&T Express Australia: Track & Trace](https://www.jtexpress.au/tracking) – nyomkövető, tracking vagy waybill number, `No tracking records yet`
-- [J&T Express Australia: Contact Us](https://www.jtexpress.au/contact) – 13 18 18 telefonszám, nyitvatartás, ügyfélszolgálati, üzleti és partneri e-mail-címek; e-kereskedelmi platformok, márkák és kereskedők
+- [J&T Express Australia: Contact Us](https://www.jtexpress.au/contact) – 13 18 18 telefonszám, nyitvatartás, ügyfélszolgálati és üzleti e-mail-cím; e-kereskedelmi platformok, márkák és kereskedők
 - [J&T Express Australia: Delivery Partners](https://www.jtexpress.au/career) – kézbesítési partnerek Ausztrália-szerte az utolsó mérföldes kiszállításhoz és felvételhez
 - [J&T Express Australia: About Us](https://www.jtexpress.au/about) – J&T Express csoport, 01519.HK, Indonéziában alapítva 2015-ben, Délkelet-Ázsia és Kína
 - [J&T Express Australia: Privacy Notice](https://www.jtexpress.au/privacy-policy) – cégnév és székhely; címzettadatok feladóktól és piacterektől; kézbesítési igazolás, fotók és SMS-link; fotózás elutasításának menete és adatvédelmi kapcsolat; vizsgálatok; kézbesítési igazolás a feladóknak; ügyfélszolgálati partnerek Malajziában és a Fülöp-szigeteken

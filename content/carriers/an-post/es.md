@@ -3,7 +3,7 @@ title: Seguimiento An Post: estados, aduanas y contacto
 description: Sigue un paquete de An Post en Irlanda con tu número IE: estados en inglés explicados, tasas de aduana, recogida en oficina postal y contacto.
 slug: seguimiento-an-post
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 An Post es el servicio postal nacional de Irlanda. Pega tu número de seguimiento en el recuadro superior o consúltalo en la [página de seguimiento de An Post](https://www.anpost.com/Post-Parcels/Track/Search). El número lo facilita el remitente, normalmente en el correo de envío de la tienda.
@@ -56,13 +56,13 @@ An Post te avisa por SMS, correo electrónico y tarjeta postal; el pago se reali
 
 > Revenue advierte de que An Post nunca incluye un enlace en un SMS de aduanas: cualquier SMS que afirme ser de An Post con un enlace clicable de pago es una estafa. Revenue tampoco envía enlaces de pago por correo ni por SMS.
 
-**Perdido o no entregado.** Si compraste online, la CCPC (autoridad irlandesa de consumo) señala que la tienda es responsable de entregarte el pedido aunque utilice una empresa de mensajería: si el paquete se pierde o se daña en tránsito, el comercio debe sustituirlo. Si lo enviaste tú o la tienda no resuelve el problema, contacta con An Post.
+**Perdido o no entregado.** Si compraste online, la CCPC (autoridad irlandesa de consumo) señala que la tienda es responsable de entregarte el pedido aunque utilice una empresa de mensajería: si el paquete se pierde o se daña en tránsito, el comercio debe sustituirlo. Si lo enviaste tú o la tienda no resuelve el problema, contacta con An Post. An Post debería resolver una reclamación en 30 días si el envío es nacional y en 40 o 60 si es internacional. Si la respuesta final no te convence, tienes 30 días naturales para acudir a su Customer Advocate.
 
 ## Atención al cliente y contacto de An Post
 
 En su [página de contacto](https://www.anpost.com/Help-Support/Contact-Us), An Post ofrece los siguientes canales (hora irlandesa):
 
-- **Teléfono:** +353 1 705 7600 (01 705 7600 desde Irlanda; opción 3 para consultas o reclamaciones sobre tasas aduaneras, teniendo a mano el número de seguimiento y la referencia aduanera).
+- **Teléfono:** +353 1 705 7600, de lunes a viernes de 9:00 a 17:30 y sábados de 9:00 a 14:00 (01 705 7600 desde Irlanda; opción 3 para consultas o reclamaciones sobre tasas aduaneras, teniendo a mano el número de seguimiento y la referencia aduanera).
 - **Webchat:** de lunes a viernes de 9:00 a 17:00 y sábados de 9:00 a 14:00 (hora irlandesa), junto al chatbot OscarBot disponible 24/7.
 - **WhatsApp:** de lunes a viernes de 9:00 a 17:00 (hora irlandesa) para consultas de correo y paquetería desde la página de contacto.
 - **Redes sociales:** mensaje en Facebook o mensaje directo en X (`@postvox`).

@@ -3,7 +3,7 @@ title: InPost izsekošana: numuri, statusi un pakomāti
 description: Izseko InPost paku AK, Polijā, Itālijā vai Portugālē: JD/JJD/8YDR un 24 ciparu numuri, Yodel by InPost, 3–5 dienu glabāšanas termiņi un atbalsta tālruņi.
 slug: inpost-sutijuma-izsekosana
 published: 2026-10-11
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Izseko InPost (vai Yodel by InPost) sūtījumu Apvienotajā Karalistē, Polijā, Itālijā vai Portugālē, ielīmējot izsekošanas numuru (`JD`/`JJD` + 16 cipari, `8YDR` + 9 cipari, 24 cipari vai 8 cipari) augšējā lodziņā vai savā vietējā InPost vietnē, piemēram, [inpost.co.uk/tracking](https://inpost.co.uk/tracking). Izsekošanas numuru saņem no veikala vai pārdevēja — tavs pakomāta izņemšanas kods (9 cipari AK, 6 ciparu PIN Portugālē) atver skapīti tikai tad, kad paka ir pienākusi (izņemšanai tev ir 3 dienas AK un aptuveni 3 Itālijā).
@@ -72,12 +72,12 @@ Pēc tam paka atgriežas sūtītājam; InPost Itālija par to neko neiekasē, be
 
 ## InPost klientu serviss un tālruņa numurs
 
-Kā norādīts 2026. gada 9. novembrī:
+Kā norādīts 2026. gada 24. decembrī:
 
 - **AK:** 0330 335 0950 pēc tava tīkla vietējā tarifa, pirmdienās–piektdienās 7:00–22:00, brīvdienās 8:00–20:00, vai „Leave a message“ [InPost palīdzības lapā](https://inpost.co.uk/yodel-help).
 - **Polija:** kontaktu veidlapa, MI čata asistents lietotnē InPost Mobile, +48 722 444 000 vai +48 746 600 000, vai vēstule uz InPost sp. z o.o., ul. Pana Tadeusza 4, 30-727 Kraków.
 - **Itālija:** +39 0238582894, pirmdienās–sestdienās 8:00–20:00, vai [inpost.it/contatti-e-assistenza](https://inpost.it/contatti-e-assistenza).
-- **Portugāle:** 211 245 624, darba dienās 9:00–18:00.
+- **Spānija un Portugāle:** Spānijā 900 900 137 (bez maksas, tikai no Spānijas) vai +34 938 16 62 34 no jebkuras valsts, pirmdienās–piektdienās 8:30–20:30 un sestdienās 9:00–13:00; Portugālē 211 245 624, darba dienās 9:00–18:00.
 
 ## InPost sūtījuma izsekošana ar Peek
 

@@ -60,7 +60,7 @@ Os canais da La Poste, segundo a Arcep e o diretório oficial francês Service-P
 
 Se a encomenda estiver com a DPD Portugal ou com os CTT, os contactos deles estão nas nossas páginas da [DPD Portugal](carrier:dpd-pt) e dos [CTT](carrier:ctt).
 
-> Segundo o Cybermalveillance.gouv.fr, o serviço público francês de apoio às vítimas de ciberataques, a La Poste avisa que nunca te pedirá que pagues por SMS ou por email para levantares uma encomenda. Na dúvida, não toques no link: vê o rastreio verdadeiro no laposte.fr ou no Peek. Mais em [SMS falsos de encomendas](guide:delivery-scam-texts).
+> Segundo o Cybermalveillance.gouv.fr, o serviço público francês de apoio às vítimas de ciberataques, a La Poste avisa que nunca te pedirá que pagues por SMS ou por email para levantares uma encomenda. Na dúvida, não toques no link: vê o rastreio verdadeiro no laposte.fr ou no Peek. Reencaminha um email suspeito para phishing@laposte.fr. Mais em [SMS falsos de encomendas](guide:delivery-scam-texts).
 
 ## Rastrear uma encomenda Colissimo com o Peek
 

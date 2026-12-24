@@ -3,7 +3,7 @@ title: bpost suivi : code-barres, statuts et point relais
 description: Suivre un colis bpost (la poste belge) : trouver le code-barres, lire les statuts Track & Trace, délais en Point d'enlèvement ou Bbox et contact bpost.
 slug: bpost-suivi
 published: 2026-10-11
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Pour suivre un colis bpost (la poste belge, marque du groupe bnode en Belgique et aux Pays-Bas), saisis son code-barres (`3232…`, `3299…`, `JJBEA…` ou numéro postal en `BE`) sur le [Track & Trace de bpost](https://track.bpost.cloud/), dans l'app My bpost ou dans le champ ci-dessus. Le code-barres se trouve dans l'e-mail d'expédition de la boutique, dans le SMS ou l'e-mail de bpost, sur l'étiquette ou sur l'avis de passage.
@@ -83,7 +83,7 @@ Dans Peek, une tournée interrompue tient en deux lignes : `Delivery interrupted
 
 D'après les pages françaises de bpost :
 
-- **Téléphone :** 02 278 51 27 sur les pages françaises et allemandes de bpost, 02 278 51 26 sur ses pages anglaises et néerlandaises ; du lundi au vendredi de 8 h à 12 h 30 et de 13 h à 18 h, le samedi de 9 h à 13 h, au tarif zonal. Le temps d'attente varie.
+- **Téléphone :** 02 278 51 27 sur les pages françaises et allemandes de bpost, 02 278 51 26 sur ses pages anglaises et néerlandaises ; du lundi au vendredi de 8 h à 12 h 30 et de 13 h à 18 h, le samedi de 9 h à 13 h (heure belge), au tarif zonal. Le temps d'attente varie.
 - **Chat :** pour certains services, dont le Track & Trace. bpost ne publie pas d'horaires pour le chat.
 - **Sur place :** dans un Bureau de Poste, un Point Poste ou un Point Colis.
 - **Courrier (sans timbre) :** bpost, Boîte 5000, 1000 Bruxelles.

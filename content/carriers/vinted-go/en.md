@@ -3,7 +3,7 @@ title: Vinted Go tracking: statuses, lockers and who to contact
 description: Track a Vinted Go parcel (VGS or 16-digit number): locker & parcel shop pickup (7 calendar days), English statuses, 25-day missing rule and locker support.
 slug: vinted-go-tracking
 published: 2026-10-11
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Track a Vinted Go parcel by pasting your `VGS`, 16-digit or `UW` tracking number on [vintedgo.com/en/tracking](https://vintedgo.com/en/tracking) or in the box above. Vinted Go (Vinted's own parcel network across France, Belgium, the Netherlands, Spain, Portugal and Finland) delivers to lockers, parcel shops and neighbourhood points — holding parcels for 7 calendar days once ready — while all missing-parcel claims (after 25 business days) go through Vinted support.
@@ -55,7 +55,7 @@ Vinted Go's tracker also has the labels `Parcel lost`, `Shipment was cancelled` 
 
 **Where it goes.** Vinted Go's points are lockers, parcel shops and neighbourhood locations. Its home page lists France, Belgium, the Netherlands, Spain, Portugal and Finland, with over 18,000 locations across more than 4,000 cities. If your chosen point is temporarily closed or already at capacity, Vinted Go may bring the parcel to a different location nearby and will let you know where once it's ready.
 
-**When it's there.** Vinted Go emails you when the parcel is ready; you also get an order update through Vinted and may get an SMS.
+**When it's there.** Vinted Go emails you when the parcel is ready; you also get an order update through Vinted and may get an SMS. [Vinted warns](https://www.vinted.co.uk/help/628) that phishing also comes by text message; forward phishing emails to phishing@vinted.com.
 
 **Picking it up.** At a locker, scan or enter your pick-up code to open the right compartment. At a parcel shop or neighbourhood location, show your pick-up code or ID to the staff. Opening hours are set by each partner and listed on Vinted Go's map.
 

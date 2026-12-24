@@ -3,7 +3,7 @@ title: InPost sledenje: številke, statusi in prevzem v paketomatu
 description: Sledi paketu InPost v Združenem kraljestvu, na Poljskem, v Italiji ali na Portugalskem: JD/JJD/8YDR in 24 števk, Yodel by InPost, 3–5 dni za prevzem, podpora.
 slug: inpost-sledenje-posiljki
 published: 2026-10-11
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Sledi paketu InPost (ali Yodel by InPost) v Združenem kraljestvu, na Poljskem, v Italiji ali na Portugalskem tako, da prilepiš številko za sledenje (`JD`/`JJD` + 16 števk, `8YDR` + 9 števk, 24 števk ali 8 števk) v zgornje polje ali na svojo lokalno stran InPost, na primer [inpost.co.uk/tracking](https://inpost.co.uk/tracking). Številko za sledenje dobiš od trgovine ali prodajalca — tvoja koda za prevzem iz paketomata (9 števk v Združenem kraljestvu, 6-mestna koda PIN na Portugalskem) odpre predal šele, ko paket prispe (za prevzem imaš 3 dni v Združenem kraljestvu in okoli 3 v Italiji).
@@ -72,12 +72,12 @@ Nato se vrne pošiljatelju; InPost Italija ti za to ničesar ne zaračuna, v Zdr
 
 ## Podpora strankam in telefonska številka InPost
 
-Po podatkih z dne 9. novembra 2026:
+Po podatkih z dne 24. decembra 2026:
 
 - **Združeno kraljestvo:** 0330 335 0950 po lokalni tarifi tvojega omrežja, od ponedeljka do petka 7.00–22.00, ob koncu tedna 8.00–20.00, ali »Leave a message« na [strani za pomoč InPost](https://inpost.co.uk/yodel-help).
 - **Poljska:** kontaktni obrazec, klepetalni pomočnik z umetno inteligenco v aplikaciji InPost Mobile, +48 722 444 000 ali +48 746 600 000, ali pismo na naslov InPost sp. z o.o., ul. Pana Tadeusza 4, 30-727 Kraków.
 - **Italija:** +39 0238582894, od ponedeljka do sobote 8.00–20.00, ali [inpost.it/contatti-e-assistenza](https://inpost.it/contatti-e-assistenza).
-- **Portugalska:** 211 245 624, ob delavnikih 9.00–18.00.
+- **Španija in Portugalska:** v Španiji 900 900 137 (brezplačno, samo iz Španije) ali +34 938 16 62 34 iz katere koli države, od ponedeljka do petka 8.30–20.30 in v soboto 9.00–13.00; na Portugalskem 211 245 624, ob delavnikih 9.00–18.00.
 
 ## Sledenje paketu InPost s Peek
 

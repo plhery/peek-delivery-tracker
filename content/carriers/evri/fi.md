@@ -3,7 +3,7 @@ title: Evri-seuranta: tilat, ParcelShopit ja epäonnistunut toimitus
 description: Seuraa Evri-pakettia tai ParcelShop-toimitusta (ent. Hermes UK): 16 merkin numero, Evri Group / DHL -fuusio, noreply.priority@evri.com ja 0330 808 5456.
 slug: evri-paketin-seuranta
 published: 2026-12-01
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Evri on brittiläinen pakettikuljetusyhtiö, joka tunnettiin aiemmin nimellä Hermes UK (nimi muuttui maaliskuussa 2022) ja kuuluu nyt Evri Groupiin lokakuussa 2025 toteutuneen DHL eCommerce UK -fuusion myötä (jälkimmäinen säilytettiin erillisenä verkostona, jonka nimi muuttuu muotoon Evri Premium). Seuraa kotiinkuljetusta, Locker-pakettia tai ParcelShop-pakettia osoitteessa [evri.com](https://www.evri.com/track-a-parcel) sen 16-merkkisellä seurantanumerolla tai 8-numeroisella saapumisilmoituksen numerolla (calling card), tai liitä viivakoodi tai linkki yllä olevaan kenttään. Jos asiakaspalvelu ei saa asiaa ratkaistua (0330 808 5456, sähköposti tai chat Evrin sovelluksessa), Evrin "Tell us straight" -painike lähettää sähköpostia yhtiön ylemmälle johdolle osoitteeseen noreply.priority@evri.com.
@@ -64,7 +64,7 @@ Evri ilmoittaa nämä Ison-Britannian kanavat (luettu 17. joulukuuta 2026), eik�
 
 - **Chat** neuvojan kanssa Evrin sovelluksessa sisäänkirjautumisen jälkeen (More, sitten Get help & support).
 - **Sähköposti** 24/7 "Email us" -painikkeella sivustolla [evri.com/contact-us](https://www.evri.com/contact-us), vastaus 4 työtunnin kuluessa.
-- **Puhelin** 0330 808 5456, avoinna 24/7, neuvojat tavoitettavissa maanantaista perjantaihin klo 8–16 ja lauantaina klo 8–14 (muilla Evrin sivuilla on eri aikoja). Pidä valmiina seurantanumero, ParcelShop-kuitin numero (`P` ja seitsemän numeroa) tai saapumisilmoituskortin numero: ilman jotakin niistä et Evrin mukaan välttämättä pääse läpi. Ensin kuulet puheavustajan, ja Evri vastaa enintään 24 tunnissa. GOV.UK:n mukaan 03-numerot maksavat suunnilleen saman verran kuin 01- ja 02-numerot.
+- **Puhelin** 0330 808 5456, avoinna 24/7, neuvojat tavoitettavissa maanantaista perjantaihin klo 8–16 ja lauantaina klo 8–14 (Britannian aikaa; muilla Evrin sivuilla on eri aikoja). Pidä valmiina seurantanumero, ParcelShop-kuitin numero (`P` ja seitsemän numeroa) tai saapumisilmoituskortin numero: ilman jotakin niistä et Evrin mukaan välttämättä pääse läpi. Ensin kuulet puheavustajan, ja Evri vastaa enintään 24 tunnissa. GOV.UK:n mukaan 03-numerot maksavat suunnilleen saman verran kuin 01- ja 02-numerot.
 - **Tell us straight:** jos asiakaspalvelu ei pystynyt auttamaan, lähetä sähköpostia osoitteeseen noreply.priority@evri.com tällä otsikolla tavoittaaksesi Evrin ylemmän johdon.
 
 > Evrin sähköpostit tulevat yleensä verkkotunnuksista @evri.com, @hermes-europe.co.uk tai @myhermes.co.uk; täydelliseen luetteloon kuuluvat lisäksi @custhelp.com, @globalco.uk, @globaleco.app sekä kaikkien kuuden aliverkkotunnukset. Yhtiön tekstiviestit tulevat vain lähettäjältä "Evri", eivät koskaan matkapuhelinnumerosta, eivät koskaan pyydä sinua siirtämään toimitusta, maksamaan siitä tai asentamaan sovellusta, ja linkittävät vain `evri.link`-seurantaan, jonka Evri kertoo silti olevan väärennettävissä. Lähetä epäilyttävä tekstiviesti maksutta edelleen numeroon 7726. Lisää oppaassa [pakettihuijaustekstiviestit](guide:delivery-scam-texts).

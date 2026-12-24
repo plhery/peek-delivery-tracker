@@ -3,7 +3,7 @@ title: Rastreio Posti: código JJFI, estados, cacifos e contactos
 description: Segue uma encomenda Posti na Finlândia: formato do código JJFI, significado dos estados em inglês, prazos nos cacifos, alfândega e contactos.
 slug: rastreio-posti
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A Posti é o operador postal e de encomendas da Finlândia. Segue uma encomenda na [página de rastreio da Posti](https://www.posti.fi/en/tracking) ou na app OmaPosti com o seu código (*item ID*), ou cola o número na caixa acima. O número vem do remetente e aparece também no aviso de chegada da Posti na OmaPosti, por SMS ou por email.
@@ -68,7 +68,7 @@ O rastreio da Posti mostra descrições em inglês, finlandês ou sueco conforme
 
 **Danificada.** Avisa o motorista no ato da entrega, tira fotos, usa o formulário de danos da Posti e avisa o remetente.
 
-**Alfândega.** Uma encomenda de fora da UE (ou de territórios da UE fora do seu território fiscal, como as ilhas Åland ou as Canárias) pode precisar de desalfandegamento antes da entrega, no site da Alfândega Finlandesa ou na OmaPosti. Fica 20 dias no armazém da Posti e depois regressa. Quando há impostos no desalfandegamento, a Posti soma uma taxa de tratamento de 3,10 € (3,30 € num posto), paga no próprio site da Posti. Desde 1 de julho de 2026 aplica-se ainda um direito aduaneiro fixo de 3 € por artigo até 150 €, e desde 1 de novembro de 2026 a Alfândega Finlandesa cobra também 2 € por artigo nas compras online. Numa compra abaixo de 150 € cujo IVA a loja cobrou no pagamento (IOSS), o remetente desalfandega e nada pagas à chegada; se faltarem os dados de pagamento do direito e taxa, a Posti devolve a encomenda ao remetente. As tarifas atuais estão na [página aduaneira da Posti](https://www.posti.fi/en/receiving/customs-clearance).
+**Alfândega.** Uma encomenda de fora da UE (ou de territórios da UE fora do seu território fiscal, como as ilhas Åland ou as Canárias) pode precisar de desalfandegamento antes da entrega, no site da Alfândega Finlandesa ou na OmaPosti. Fica 20 dias no armazém da Posti e depois regressa. Quando há impostos no desalfandegamento, a Posti soma uma taxa de tratamento de 3,10 € (3,30 € num posto), paga no próprio site da Posti. Desde 1 de julho de 2026 aplica-se ainda um direito aduaneiro fixo de 3 € por artigo até 150 €, e desde 1 de novembro de 2026 a Alfândega Finlandesa cobra também 2 € por artigo nas compras online. Numa compra abaixo de 150 € cujo IVA a loja cobrou no pagamento (IOSS), o remetente desalfandega e nada pagas à chegada. Se a loja não enviou todos os dados aduaneiros, tratas tu do desalfandegamento e pagas o IVA outra vez; se faltarem os dados de pagamento do direito e taxa, a Posti devolve a encomenda ao remetente. As tarifas atuais estão na [página aduaneira da Posti](https://www.posti.fi/en/receiving/customs-clearance).
 
 > A Posti nunca envia links para pagar alfândega ou taxas de tratamento. Uma mensagem falsa pode até conter um código de rastreio real: apaga-a sem abrir o link.
 

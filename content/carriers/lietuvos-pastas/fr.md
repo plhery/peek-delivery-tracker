@@ -3,7 +3,7 @@ title: Suivi colis Lietuvos paštas : poste lituanienne, LP EXPRESS
 description: Suivre un colis Lietuvos paštas, la poste lituanienne (LP EXPRESS) : le numéro, ce que veut dire chaque statut, les consignes, la douane et qui contacter.
 slug: lietuvos-pastas-suivi
 published: 2026-11-02
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Lietuvos paštas est la poste nationale de Lituanie, et LP EXPRESS sa marque pour les consignes, les coursiers et l'envoi en libre-service. Pour suivre un colis, saisis son numéro sur [lpexpress.lt/track](https://lpexpress.lt/track) (en anglais) ou colle-le dans le champ ci-dessus. Il figure dans le SMS ou l'e-mail de Lietuvos paštas, ou sur le reçu remis à l'expéditeur.
@@ -15,7 +15,7 @@ Un numéro Lietuvos paštas compte 13 caractères au [format postal internationa
 | Numéro (inventé) | Ce que c'est |
 | --- | --- |
 | `RR482917367LT` | Un envoi postal déposé en Lituanie. |
-| `CC482917367LT` | Un colis LP EXPRESS de consigne à consigne. |
+| `CC482917367LT` | Un colis LP EXPRESS livré en consigne. |
 | `CH482917367LT` | Un colis LP EXPRESS livré par coursier, en Lituanie ou à l'étranger. |
 
 `…LV` désigne Latvijas Pasts, `…EE` Omniva, en Estonie. Un envoi venu d'ailleurs garde le numéro de sa poste d'origine. Venipak, autre transporteur lituanien, a une autre forme (`V48291E7365428`). Pas de numéro ? Voir [où trouver son numéro de suivi](guide:find-tracking-number).
@@ -37,7 +37,7 @@ Sur lpexpress.lt/track, un titre résume l'état du colis (`Label created`, `Par
 | `The parcel was delivered to the UNISEND parcel locker` | Prêt à être retiré | Il t'attend dans la consigne indiquée. |
 | `The parcel has been delivered to the recipient` | Livré | Livré, ou retiré à la consigne. |
 
-Le titre `Sent to receiver` reste du premier tri jusqu'au retrait, même en consigne : seule la ligne d'étape dit que le colis est prêt. Et la ligne de consigne dit UNISEND même en Lituanie : c'est le nom des consignes en Lettonie et en Estonie.
+Le titre `Sent to receiver` reste affiché même quand le colis attend en consigne : seule la ligne d'étape dit que le colis est prêt. Et la ligne de consigne dit UNISEND même en Lituanie : c'est le nom des consignes en Lettonie et en Estonie.
 
 Si la page affiche `Your parcel could not be found`, vérifie le numéro ; `Without tracking` signale un envoi sans suivi. En Lituanie, seuls les recommandés montrent leur trajet ; vers l'étranger, il faut un service « Su sekimu » (avec suivi). Voir [ce que veulent dire les statuts](guide:tracking-statuses).
 
@@ -49,9 +49,9 @@ Si la page affiche `Your parcel could not be found`, vérifie le numéro ; `With
 
 **Coursier.** Il n'a pas à attendre plus de 10 minutes ; tu signes sur son appareil. Absent ? Tu es prévenu par SMS ou e-mail, et le colis est gardé gratuitement au centre logistique 7 jours calendaires après sa première sortie en livraison.
 
-**Bureau de poste.** Un recommandé n'est présenté qu'une fois chez toi ; absent, tu reçois un avis (boîte aux lettres, e-mail ou SMS), à présenter avec une pièce d'identité. L'envoi attend 30 jours à partir du lendemain de l'avis selon le règlement TAI-16 ; la FAQ de post.lt dit un mois calendaire, sauf contrat contraire de l'expéditeur.
+**Bureau de poste.** Un recommandé n'est présenté qu'une fois chez toi ; absent, tu reçois un avis (boîte aux lettres, e-mail ou SMS), à présenter avec une pièce d'identité. L'envoi attend 30 jours à partir du lendemain de l'avis selon le règlement TAI-16 ; la FAQ de post.lt dit un mois calendaire, sauf contrat contraire de l'expéditeur, mais seulement 7 jours pour un envoi économique (`Ekonomiška siunta`) ou express national et 15 pour un express international.
 
-**Colis venu d'un pays hors UE.** Selon post.lt (lu le 30 octobre 2026), Lietuvos paštas facture 6,99 € pour déclarer un colis jusqu'à 150 € (dont 2 € de garde et de gestion), 30 € au-delà ou pour une déclaration standard (parfum, par exemple), plus la TVA de 21 % sur marchandise et port. Si tu déclares toi-même et paies la TVA par ta déclaration, ou si la boutique l'a encaissée (IOSS), ses frais tombent à 2 €. Ce qu'il facture se paie dans le libre-service LP EXPRESS sous 7 jours, sinon le colis repart chez l'expéditeur ; rien à payer au retrait. Selon la Commission européenne, les achats en ligne jusqu'à 150 € paient depuis le 1er juillet 2026 des droits de 3 € par article, un article regroupant les marchandises d'un colis de même classement tarifaire, désignation et, le cas échéant, origine. Depuis le 1er novembre 2026, l'UE ajoute 2 € de frais de traitement par article sur les achats en ligne venus de hors UE, quelle que soit leur valeur ; le 30 octobre, post.lt ne disait pas comment Lietuvos paštas les répercute. Voir [colis bloqué en douane](guide:customs).
+**Colis venu d'un pays hors UE.** Donne à Lietuvos paštas de quoi déclarer le colis, ou choisis de le déclarer toi-même, dans les 14 jours suivant son premier SMS ou e-mail (21 jours s'il n'a que ton adresse et laisse un avis papier) ; sinon, le colis repart chez l'expéditeur. Selon post.lt, Lietuvos paštas facture 6,99 € pour déclarer un colis jusqu'à 150 € (dont 2 € de garde et de gestion), 30 € au-delà ou pour une déclaration standard (parfum, par exemple), plus la TVA de 21 % sur marchandise et port. Si tu déclares toi-même et paies la TVA par ta déclaration, ou si la boutique l'a encaissée (IOSS), ses frais tombent à 2 €. Ce qu'il facture se paie dans le libre-service LP EXPRESS sous 7 jours, sinon le colis repart chez l'expéditeur ; rien à payer au retrait. Selon la Commission européenne, les achats en ligne jusqu'à 150 € paient depuis le 1er juillet 2026 des droits de 3 € par article, un article regroupant les marchandises d'un colis de même classement tarifaire, désignation et, le cas échéant, origine. Depuis le 1er novembre 2026, l'UE ajoute 2 € de frais de traitement par article sur les achats en ligne venus de hors UE, quelle que soit leur valeur ; Lietuvos paštas les ajoute à ce que tu paies, 2 € par catégorie de marchandises, sauf pour un cadeau jusqu'à 45 €. Voir [colis bloqué en douane](guide:customs).
 
 ## Colis Lietuvos paštas en retard, perdu ou renvoyé
 
@@ -107,7 +107,7 @@ En Lituanie, un colis de consigne à consigne arrive en général le jour ouvré
 - [Lietuvos paštas : LP EXPRESS paštomatai](https://www.post.lt/lt/duk/lp-express-pastomatai) – délais en consigne, taxes payées d'avance
 - [Lietuvos paštas : Siuntų siuntimas paštomatu](https://www.post.lt/lt/lp-express-pastomatai) – Unisend, 1 500 consignes, PIN, délai
 - [Lietuvos paštas : Pašto paslaugų teikimo nesutartiniams naudotojams taisyklės TAI-16](https://www.post.lt/sites/default/files/Dokumentai/PA%C5%A0TO%20PASLAUG%C5%B2%20TEIKIMO%20TAISYKL%C4%96S.pdf) – CC et CH, coursier, garde (30 jours, 7 jours), dommages
-- [Lietuvos paštas : Siuntų deklaravimas](https://www.post.lt/lt/siuntu-deklaravimas) – frais, TVA, paiement sous 7 jours
+- [Lietuvos paštas : Siuntų deklaravimas](https://www.post.lt/lt/siuntu-deklaravimas) – 14 ou 21 jours pour donner les informations, frais, TVA, paiement sous 7 jours, pas de frais de traitement sur un cadeau jusqu'à 45 €
 - [Unisend (LP EXPRESS) : API documentation (en anglais)](https://www.post.lt/savitarna/api_doc.html) – `Sent to receiver` jusqu'au retrait
 - [Lietuvos paštas : Kontaktai](https://www.post.lt/lt/kontaktai) – téléphones, horaires, e-mail, chat
 - [Lietuvos paštas : Rašykite mums](https://www.post.lt/rasykite-mums) – formulaire et onglets

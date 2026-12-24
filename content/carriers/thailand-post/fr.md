@@ -3,7 +3,7 @@ title: Suivi Thailand Post : codes TH S10, statuts EMS et 1545
 description: Suis un colis Thailand Post (ไปรษณีย์ไทย) : codes TH S10 à 13 caractères, codes de scan domestiques et EMS, contre-remboursement, douane et centre 1545.
 slug: suivi-thailand-post
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 **Thailand Post** (*Thailand Post Co., Ltd.*, en thaï *บริษัท ไปรษณีย์ไทย จำกัด*) est l’opérateur postal national de la Thaïlande ([thailandpost.co.th](https://www.thailandpost.co.th/index.php?page=index&language=en)). Assurant le courrier national, les colis recommandés, EMS, Same Day, les envois lourds LogisPost et le paiement à la livraison (COD) en Thaïlande ainsi que les services internationaux [EMS](carrier:ems) World, Registered, ePacket, Courier Post (jusqu’à 200 kg) et Courier Post Plus dans le monde entier, Thailand Post propose un suivi public sur [track.thailandpost.co.th](https://track.thailandpost.co.th/) et des avis internationaux sur [international.thailandpost.com](https://sites.google.com/thailandpost.com/interthp/update). Tu peux y consulter un envoi postal thaïlandais ou coller ton numéro `TH` à 13 caractères dans le champ ci-dessus.
@@ -51,7 +51,7 @@ Le suivi de Thailand Post associe des codes numériques `statusID` alignés sur 
 
 Canaux officiels publiés sur [Thailand Post Contact Us](https://www.thailandpost.co.th/un/contact_thp/un/41) et [thailandpost.co.th](https://www.thailandpost.co.th/index.php?page=index&language=en) :
 
-- **THP Contact Center (Thaïlande) :** **`1545`** (renseignements généraux, recherche d’envois et réclamations).
+- **THP Contact Center (Thaïlande) :** **`1545`** (renseignements généraux, recherche d’envois et réclamations), du lundi au vendredi de 8 h à 18 h, les week-ends et jours fériés de 9 h à 17 h.
 - **Portail officiel de contact et de demandes :** [thailandpost.co.th/un/contact_thp/un/41](https://www.thailandpost.co.th/un/contact_thp/un/41).
 - **Suivi en ligne et avis internationaux :** [track.thailandpost.co.th](https://track.thailandpost.co.th/) et [international.thailandpost.com](https://sites.google.com/thailandpost.com/interthp/update).
 

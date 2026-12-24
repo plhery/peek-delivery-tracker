@@ -3,7 +3,7 @@ title: Seguimiento Bulgarian Posts: códigos PS/BG y aduanas
 description: Rastrea un paquete de Bulgarian Posts: códigos PS y S10 BG, estados en inglés y búlgaro, custodia de 20 días, tasas aduaneras UE y contacto.
 slug: seguimiento-bulgarian-posts
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-24
 ---
 
 Bulgarian Posts (*Български пощи ЕАД*) es el operador postal universal nacional de Bulgaria, encargado de cartas, e-paquetes y paquetería nacional, así como de envíos internacionales de la Unión Postal Universal (UPU) y entregas urgentes EMS / Bulpost. Puedes rastrear un envío en la [página de seguimiento de Bulgarian Posts](https://www.bgpost.bg/en/postal-services/track-package), o pegar el número de seguimiento en el cuadro superior.
@@ -77,8 +77,8 @@ Contactos publicados en [bgpost.bg/en/contacts](https://www.bgpost.bg/en/contact
 
 - **Atención general al cliente:** `*7678` o `+359 2 962 50 50` (días laborables 08:00–17:30), correo `info@bgpost.bg`.
 - **Mensajería EMS / Bulpost:** `*6666` o `0700 19 666` (días laborables 07:00–19:00).
-- **Servicio de aduanas (1900 Sofía BESC):** `customerservice@bgpost.bg` (lun–vie 08:00–16:00); envíos EMS que empiezan por `E`: `emscustomerservice@bgpost.bg` (lun–vie 08:30–16:00); oficina aduanera de Varna `psm.varna@bgpost.bg` / `052 604 143`.
-- **Teléfonos de reclamaciones (días laborables 09:00–17:30):** nacional `+359 2 949 3326`, internacional entrante `+359 2 949 3121`, internacional saliente `+359 2 949 3343`, soporte portal RQMS `02 949 31 90`.
+- **Servicio de aduanas (1900 Sofía BESC):** `customerservice@bgpost.bg` (lun–vie 08:00–16:00); envíos EMS que empiezan por `E`: `emscustomerservice@bgpost.bg` (lun–vie 08:30–16:00); oficina aduanera de Varna `psm.varna@bgpost.bg` / `+359 52 604 143`.
+- **Teléfonos de reclamaciones (días laborables 09:00–17:30):** nacional `+359 2 949 3326`, internacional entrante `+359 2 949 3121`, internacional saliente `+359 2 949 3343`, soporte portal RQMS `+359 2 949 31 90`.
 - **Sede central:** 1, Akademik Stefan Mladenov Str., Bl. 31, 1700 Sofía, Bulgaria.
 
 > Desconfía de SMS o correos no solicitados que pidan pagar una tasa con tarjeta en línea para «concertar la entrega» de un paquete de Bulgarian Posts: los envíos con despacho aduanero se pagan y recogen en la oficina de correos asignada. Comprueba tu código directamente en [bgpost.bg](https://www.bgpost.bg/en/postal-services/track-package). Consulta [estafas por SMS de entrega](guide:delivery-scam-texts).

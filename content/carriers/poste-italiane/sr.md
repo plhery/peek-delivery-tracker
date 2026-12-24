@@ -3,7 +3,7 @@ title: Poste Italiane praćenje: brojevi, statusi i preuzimanje
 description: Pratite paket Poste Italiane: oblici kodova za praćenje, prevodi italijanskih statusa, propuštena dostava i Punto Poste, carinske naknade i telefon.
 slug: poste-italiane-pracenje-posiljke
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Poste Italiane je italijanska nacionalna pošta sa sedištem u Rimu koja dostavlja domaće pakete iz italijanskih prodavnica kao i međunarodne pošiljke koje stižu u Italiju. Nalepite svoj kod za praćenje („codice spedizione”) u polje iznad, unesite ga u „Cerca Spedizioni” na poste.it ili ga proverite u aplikaciji Poste Italiane — kod se nalazi na potvrdi pošiljaoca ili u mejlu o slanju od prodavnice.
@@ -67,7 +67,7 @@ Stranice Poste ne govore ništa o praćenju koje je prestalo da se pomera. Počn
 
 Prigovor mogu da podnesu i pošiljalac i primalac, ali naknada pripada pošiljaocu osim ako je se zvanično ne odrekne u vašu korist, pa je za onlajn porudžbinu prodavnica brži put. Za paket iz inostranstva Poste savetuje pošiljaocu da se obrati pošti zemlje iz koje je poslat. Na oštećenje ukažite pri dostavi: preuzmite paket uz obrazac „consegna cautelare” ili ga odbijte.
 
-Rokovi zavise od usluge pošiljaoca: za Crono i Poste Delivery Business 20 kalendarskih dana pošto ga je Poste preuzela od pošiljaoca; za Poste Delivery Standard od 6. radnog dana posle predaje, do 3 meseca. Prigovor podnesite onlajn obrascem za reklamacije paketa, overenim imejlom (PEC) sa pismom prigovora Poste, preporučenim pismom na adresu Casella Postale 160, 00144 Roma ili u pošti. Povelja Poste obećava odgovor u roku od 45 dana, zatim mirenje, pa regulatora AGCOM. Paket koji je [označen kao dostavljen, a nije primljen](guide:delivered-not-received) ide istim putem: Poste ne navodi drugi postupak.
+Rokovi zavise od usluge pošiljaoca: za Crono i Poste Delivery Business 20 kalendarskih dana pošto ga je Poste preuzela od pošiljaoca; za Poste Delivery Standard od 6. radnog dana posle predaje, do 3 meseca. Prigovor podnesite onlajn obrascem za reklamacije paketa, overenim imejlom (PEC, reclamiretail@postecert.it) sa pismom prigovora Poste, preporučenim pismom na adresu Casella Postale 160, 00144 Roma ili u pošti. Povelja Poste obećava odgovor u roku od 45 dana, zatim mirenje, pa regulatora AGCOM. Paket koji je [označen kao dostavljen, a nije primljen](guide:delivered-not-received) ide istim putem: Poste ne navodi drugi postupak.
 
 ## Kontakt broj Poste Italiane i korisnička služba na engleskom
 
@@ -78,7 +78,7 @@ Kanali Poste, kako su navedeni na poste.it 11. oktobra 2026:
 - **Imejl:** assistenza.spedizioni@posteitaliane.it, ili obrazac na engleskoj stranici [Contact us](https://www.poste.it/assistenza/scrivici-en).
 - **Čet:** digitalni asistent Poste na poste.it, 24 sata dnevno.
 
-> Poste upozorava da se lažni SMS-ovi mogu pojaviti unutar njenih stvarnih nizova poruka. Ne klikajte njihove linkove: sami upišite www.poste.it. Poste nikada ne traži podatke o kartici, kodove ili lozinke.
+> Poste upozorava da se lažni SMS-ovi mogu pojaviti unutar njenih stvarnih nizova poruka. Ne klikajte njihove linkove: sami upišite www.poste.it. Poste nikada ne traži podatke o kartici, kodove ili lozinke. Sumnjive poruke prijavite na antiphishing@posteitaliane.it.
 
 ## Praćenje paketa Poste Italiane u Peeku
 

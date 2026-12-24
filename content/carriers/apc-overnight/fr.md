@@ -3,7 +3,7 @@ title: Suivi APC Overnight : numéros, statuts et livraisons
 description: Suivre un colis APC : numéro d’envoi à 7 chiffres et numéro à 22 chiffres, signification de Carded, reprogrammation d’une livraison manquée et dépôt local.
 slug: suivi-apc-overnight
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 APC Overnight, qui se fait désormais appeler The APC, est le plus grand réseau indépendant de livraison de colis du Royaume-Uni : plus de 90 dépôts détenus localement qui livrent pour la plupart le jour ouvré suivant. Suis un colis sur APC Choice avec le numéro d’envoi et ton code postal, ou colle le numéro long ou le lien de suivi dans le champ ci-dessus. Tu trouveras le numéro dans la confirmation d’expédition de l’expéditeur, dans un e-mail ou un SMS d’APC ou du commerçant, ou sur l’avis de passage « Sorry we missed you » d’APC.
@@ -59,7 +59,7 @@ APC Choice permet de modifier la livraison jusqu’à ce que le colis soit livr�
 
 **Lieu sûr :** APC ne peut laisser un colis sans signature qu’avec l’autorisation de l’expéditeur, ou la tienne sur APC Choice si elle est permise. Les adresses professionnelles n’ont ni option lieu sûr ni livraison chez un voisin, et les passages y commencent à partir de 8 h (heure britannique).
 
-**Après un avis de passage :** les chauffeurs ne peuvent pas repasser le même jour, et le retrait au dépôt n’est pas non plus possible ce jour-là. Tu peux reprogrammer une fois de plus après la première tentative. Une nouvelle livraison utilise le même service ; un passage à un créneau horaire précis ou au samedi doit venir de l’expéditeur.
+**Après un avis de passage :** les chauffeurs ne peuvent pas repasser le même jour, et le retrait au dépôt n’est pas non plus possible ce jour-là. Tu peux reprogrammer une fois de plus après la première tentative ; si tu t’es trompé de date, contacte ton dépôt local pour la changer. Une nouvelle livraison utilise le même service ; un passage à un créneau horaire précis ou au samedi doit venir de l’expéditeur.
 
 **Retrait au dépôt :** fais la demande avant 19 h (heure britannique) pour un retrait le lendemain, et apporte une pièce d’identité ainsi qu’un justificatif de domicile. Vérifie d’abord les horaires d’ouverture du dépôt.
 

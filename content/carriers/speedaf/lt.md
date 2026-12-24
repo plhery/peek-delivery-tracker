@@ -3,7 +3,7 @@ title: Speedaf Express sekimas: numeriai, būsenos ir kontaktai
 description: Sek Speedaf Express (速达非) siuntą iš Kinijos į Nigeriją, Keniją, Ganą, Pakistaną ar JAE: NG/KE/PK numeriai, pending Tax, 3 bandymai ir linijos.
 slug: speedaf-siuntos-sekimas
 published: 2026-12-04
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Speedaf Express (速达非, įkurta 2019 m. su ZTO tarp pradinių akcininkų) oru skraidina e. prekybos siuntas iš Kinijos į Afriką, Artimuosius Rytus, Pakistaną ir dalį Europos, pristatydama jas per savo kurjerius (5–10 darbo dienų orientacinis laikas eParcel paslaugai). Sek savo važtaraštį su šalies kodu (`NG…`, `KE…`, `PK…`, `AE…`) didžiosiomis raidėmis svetainėje [speedaf.com](https://www.speedaf.com/cn-en/send-parcel), Speedaf programėlėje arba viršuje esančiame laukelyje.
@@ -101,7 +101,7 @@ Pagal 2026 m. spalio 28 d. duomenis (Egiptas ir Marokas – lapkričio 8 d., Nig
 | Marokas | +212 522 100 888 | ma.info@speedaf.com | Pr–Pn 9:00–18:00 |
 | Kinija | +86 400 888 0975 | info@speedaf.com | Pr–Pn 9:30–18:30 |
 
-Speedaf pagalbos centras prideda linijas kitoms sąrašo šalims: Kazachstanas +7 778 371 9358, Mauricijus 4687316, Maldyvai +960 7678788, Šveicarija ir Serbija +41 798559737, Juodkalnija +382 60021040, Albanija +355 45620111. Kiekvienoje svetainėje taip pat yra forma "Customer Support".
+Speedaf pagalbos centras prideda linijas kitoms sąrašo šalims: Kazachstanas +7 778 371 9358, Mauricijus 4687316, Maldyvai +960 7678788, Šveicarija +41 798559737 (WhatsApp +41 786030610, ch.info@speedaf.com, Pr–Pn 8:00–18:30), Serbija +41 798559737, Juodkalnija +382 60021040, Albanija +355 45620111. Kiekvienoje svetainėje taip pat yra forma "Customer Support".
 
 ## Sek Speedaf siuntą su Peek
 

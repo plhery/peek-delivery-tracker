@@ -3,7 +3,7 @@ title: SunYou tracking: SY numbers, statuses and who delivers
 description: Track a SunYou (SYPost) parcel from China: SY tracking numbers, status meanings, local last-mile carrier handover (Royal Mail, USPS, DHL) and support email.
 slug: sunyou-tracking
 published: 2026-10-12
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 SunYou (also written SYPost) is a Shenzhen logistics company that carries small parcels from Chinese online sellers and hands them to a local carrier in your country for final delivery. Enter your `SY` tracking number on [sypost.net](https://www.sypost.net/) (available in 15 languages) or paste it in the box above. Below: what SunYou statuses such as `Arrived At GMTC` and `Hand Over To Last Mile` mean, how to find your local carrier's number, and who to contact if tracking stalls.
@@ -75,7 +75,7 @@ Some SunYou parcels go as ordinary mail, which SunYou says can be tracked only u
 
 As read on sypost.net and sypost.com on 15 December 2026, SunYou lists the same channels for every country, with no local office for recipients:
 
-- **Hotline**: +86 4006075388 (printed on sypost.net; also listed as 400-607-5388 alongside Shenzhen landline 0755-8656-5656 on sypost.com). No hours or call costs are published.
+- **Hotline**: +86 4006075388 (printed on sypost.net; also listed as 400-607-5388 alongside Shenzhen landline 0755-8656-5656 on sypost.com, +86 755 8656 5656 from abroad). No hours or call costs are published.
 - **Email**: mto@sypost.com, its track-and-trace mailbox.
 - **Complaints**: tousu@sypost.com, on its Chinese contact page.
 

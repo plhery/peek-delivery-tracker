@@ -3,7 +3,7 @@ title: Tracciamento GOFO Spain: codici GFES e CIES e aiuto
 description: Traccia un pacco GOFO Spain (GOFO Express): codici GFES e CIES, stati in spagnolo, 3 tentativi, giacenza 2 settimane, foto POD e assistenza.
 slug: tracciamento-gofo-spain
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-24
 ---
 
 GOFO Spain è la divisione spagnola di GOFO, operatore logistico dell’ultimo miglio fondato negli Stati Uniti nell’agosto 2023 che collabora con partner di consegna in Stati Uniti, Canada, Francia, Paesi Bassi, Italia e Spagna. In Spagna GOFO consegna per marchi e-commerce, rivenditori e operatori logistici; dopo tre tentativi di consegna falliti il pacco rientra al centro di distribuzione e vi rimane custodito per due settimane. Puoi controllare una spedizione sulla [pagina di tracciamento di GOFO Spain](https://www.gofo.com/es/tracking-results/), oppure incollare il codice nel campo qui sopra.
@@ -41,7 +41,7 @@ Secondo [gofo.com/es/en/](https://www.gofo.com/es/en/) e le [FAQ assistenza clie
 
 - **Tre tentativi e giacenza di due settimane:** GOFO Spain dichiara esplicitamente che dopo **tre tentativi di consegna falliti** il pacco torna al centro di distribuzione e vi resta **custodito in sicurezza per due settimane**. Contatta il supporto prima della scadenza se devi coordinare la consegna o chiarire l’indirizzo.
 - **Foto di prova di consegna (POD):** per i pacchi consegnati, il [portale principale di GOFO Spain](https://www.gofo.com/es/) fornisce dettagli POD che di solito includono una foto del punto di rilascio e una nota descrittiva.
-- **Ordini extra-UE e dogana:** molte consegne GOFO Spain provengono da negozi fuori dall’Unione Europea. Secondo la [Riforma Doganale della Commissione Europea](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en), un ordine extra-UE fino a 150 € prevede 3 € di dazio doganale per articolo e ogni ordine extra-UE la commissione UE di gestione di 2 € per articolo, salvo riscossione al checkout. Consulta [pacchi fermi in dogana](guide:customs).
+- **Ordini extra-UE e dogana:** molte consegne GOFO Spain provengono da negozi fuori dall’Unione Europea. Secondo la [Riforma Doganale della Commissione Europea](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en), un ordine extra-UE fino a 150 € prevede 3 € di dazio doganale per tipo di prodotto (non per pezzo) e ogni ordine extra-UE la commissione UE di gestione di 2 € per tipo di prodotto, salvo riscossione al checkout. Consulta [pacchi fermi in dogana](guide:customs).
 
 ## Pacco GOFO Spain mancante, danneggiato o segnato consegnato
 

@@ -3,7 +3,7 @@ title: Ecoscooting seguimiento: estados, entregas y teléfono
 description: Sigue tu paquete de Ecoscooting en España: qué número usar, qué significa cada estado, qué pasa si falla la entrega, puntos de recogida y teléfonos.
 slug: ecoscooting-seguimiento
 published: 2026-10-12
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Ecoscooting es una empresa de reparto de compras online de plataformas extranjeras en España y Portugal, del grupo Cainiao, la logística de Alibaba. Solo hace el último tramo: lleva el paquete a tu casa o a un punto de recogida. Para seguirlo, escribe en ecoscooting.com el número que aparece en sus correos, o pégalo en la casilla de arriba.
@@ -97,7 +97,7 @@ Mientras tienes el paquete abierto, o el día de entrega con las notificaciones 
 
 ### ¿Qué es Ecoscooting?
 
-Es una empresa española de reparto, Ecoscooting Delivery, S.L., con sede cerca de Madrid y del grupo Cainiao desde 2022. Hace la entrega local de compras en plataformas extranjeras, a domicilio o en un punto de recogida, en España y Portugal.
+Es una empresa española de reparto, Ecoscooting Delivery, S.L., con sede cerca de Madrid y del grupo Cainiao. Hace la entrega local de compras en plataformas extranjeras, a domicilio o en un punto de recogida, en España y Portugal.
 
 ### ¿Ecoscooting entrega los domingos?
 
@@ -123,6 +123,6 @@ El +34 800 00 03 69, que Ecoscooting marca como «Línea gratuita». También at
 - [Ecoscooting: Red de puntos de recogida y lockers](https://www.ecoscooting.com/pickUpPoint) – más de 8000 puntos, taquillas
 - [Ecoscooting: Aviso legal](https://www.ecoscooting.com/aviso-legal) – empresa, sede, teléfono de reclamaciones, hojas de reclamaciones
 - [Ecoscooting: textos de la web](https://www.ecoscooting.com/static/js/main.c7031648.js) – textos de las páginas en tres idiomas; teléfonos, horario, 14 días y aviso legal consultados el 14 de noviembre de 2026
-- [Air Cargo Week: Cainiao expands delivery network in Spain](https://aircargoweek.com/cainiao-expands-delivery-network-in-spain) – compra de Ecoscooting por Cainiao
+- [Cainiao España: Súmate a la red de última milla](https://es.cainiao.com/dsp.html) – Cainiao presenta Ecoscooting como su red de reparto
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – lo que muestra Peek
 :::

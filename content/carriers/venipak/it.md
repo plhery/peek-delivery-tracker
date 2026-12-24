@@ -3,7 +3,7 @@ title: Tracciamento Venipak: stati, locker e consegne mancate
 description: Traccia un pacco Venipak in Lituania, Lettonia o Estonia: numero di tracciamento, stati, armadietti, punti di ritiro, consegna mancata e contatti.
 slug: tracciamento-venipak
 published: 2026-11-23
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Venipak è un corriere che consegna pacchi per negozi online in Lituania, Lettonia ed Estonia, a domicilio, presso uno dei suoi armadietti automatici (locker) o in un punto di ritiro. Inserisci il numero sulla pagina di tracciamento Venipak del tuo paese oppure incollalo nella casella qui sopra. Lo ricevi dal negozio oppure, in Lituania, da Venipak via SMS.
@@ -51,7 +51,7 @@ Venipak non pubblica un elenco di stati e nel suo tracciamento non compare nessu
 
 **Cambio di indirizzo.** Possibile dal giorno lavorativo successivo al ritiro da parte dell’autista: invia il nuovo indirizzo per e-mail al servizio clienti o chiama, e il pacco arriverà un giorno lavorativo dopo. Le FAQ lituane consentono la modifica anche il giorno stesso della consegna, spostandola al giorno lavorativo successivo.
 
-**Locker.** Un SMS arriva non appena il pacco viene inserito nello scomparto; in Estonia un SMS o un’e-mail, a seconda dei recapiti forniti dal mittente. Ritiralo entro 3–5 giorni di calendario (la scadenza è nell’SMS o nell’e-mail) con il PIN dell’SMS o il codice QR dell’e-mail. Se il locker scelto è guasto o non ha scomparti liberi della misura adatta, il pacco va al locker disponibile più vicino: controlla il messaggio.
+**Locker.** Non appena il pacco viene inserito nello scomparto arriva un SMS o un’e-mail, a seconda dei recapiti forniti dal mittente. Ritiralo entro 3–5 giorni di calendario (la scadenza è nell’SMS o nell’e-mail) con il PIN dell’SMS o il codice QR dell’e-mail. Se il locker scelto è guasto o non ha scomparti liberi della misura adatta, il pacco va al locker disponibile più vicino: controlla il messaggio.
 
 **Punti di ritiro.** Sono negozi o centri servizi aperti nei giorni feriali e nel fine settimana, per pacchi troppo grandi per i locker. Venipak indica 5 giorni lavorativi su una pagina e 5 giorni di calendario su un’altra: fai riferimento al tuo SMS. La giacenza non è prorogabile e un pacco non ritirato torna al mittente.
 

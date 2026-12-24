@@ -3,7 +3,7 @@ title: Rastreio Thailand Post: códigos TH S10, EMS e contato
 description: Rastreie encomendas dos Correios da Tailândia (Thailand Post): códigos TH S10 de 13 caracteres, status domésticos e EMS, COD, alfândega e 1545.
 slug: thailand-post-tracking
 published: 2026-11-27
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 O **Thailand Post** (*Thailand Post Co., Ltd.*, em tailandês *บริษัท ไปรษณีย์ไทย จำกัด*) é o operador postal nacional da Tailândia ([thailandpost.co.th](https://www.thailandpost.co.th/index.php?page=index&language=en)). Atendendo cartas nacionais, encomendas registradas, EMS, Same Day, LogisPost para cargas pesadas e pagamento na entrega (COD) em toda a Tailândia — além dos serviços internacionais EMS World, Registered, ePacket, Courier Post (até 200 kg) e Courier Post Plus para o mundo todo —, o Thailand Post oferece rastreamento público em [track.thailandpost.co.th](https://track.thailandpost.co.th/) e comunicados internacionais em [international.thailandpost.com](https://sites.google.com/thailandpost.com/interthp/update). Você pode consultar ali ou colar seu código `TH` de 13 caracteres na caixa acima.
@@ -51,7 +51,7 @@ O rastreador do Thailand Post associa códigos numéricos `statusID` alinhados �
 
 Canais oficiais divulgados em [Thailand Post Contact Us](https://www.thailandpost.co.th/un/contact_thp/un/41) e [thailandpost.co.th](https://www.thailandpost.co.th/index.php?page=index&language=en):
 
-- **THP Contact Center (Tailândia):** **`1545`** (dúvidas gerais, rastreamento e reclamações).
+- **THP Contact Center (Tailândia):** **`1545`** (dúvidas gerais, rastreamento e reclamações), de segunda a sexta das 8h às 18h, nos fins de semana e feriados das 9h às 17h.
 - **Portal oficial de contato:** [thailandpost.co.th/un/contact_thp/un/41](https://www.thailandpost.co.th/un/contact_thp/un/41).
 - **Rastreador on-line e avisos internacionais:** [track.thailandpost.co.th](https://track.thailandpost.co.th/) e [international.thailandpost.com](https://sites.google.com/thailandpost.com/interthp/update).
 

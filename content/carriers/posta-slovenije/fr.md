@@ -3,7 +3,7 @@ title: Suivi Pošta Slovenije : statuts, retrait et contacts
 description: Suis un colis Pošta Slovenije : numéro à 13 caractères, sens des statuts en anglais, retrait en PS Paketomat, réclamations et contacts.
 slug: suivi-posta-slovenije
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Pošta Slovenije (Post of Slovenia en anglais) est la poste nationale de Slovénie. Tu peux suivre un colis sur sa [page de suivi MojaPošta](https://moja.posta.si/tracking), qui propose une interface en anglais, dans l’application MojaPošta ou en collant le numéro dans le champ ci-dessus. Le numéro figure généralement dans le message de l’expéditeur, comme l’e-mail d’expédition de la boutique.
@@ -61,7 +61,7 @@ Passé ce délai, le colis repart chez l’expéditeur.
 
 Pošta Slovenije livre la plupart des envois nationaux le lendemain du dépôt (J+1), et au plus tard sous trois jours (J+3). À l’étranger, le suivi dépend des données transmises par la poste de l’autre pays. Si rien ne bouge pendant plusieurs jours, consulte [un suivi qui ne se met plus à jour](guide:tracking-not-updating).
 
-**Douane.** Les marchandises venues de hors UE passent en douane. Lorsque Pošta Slovenije te demande des informations, transmets-les rapidement, idéalement en ligne. Ses frais de dédouanement pour les envois jusqu’à 150 € s’élèvent à 6,50 € payés en ligne ou 9,00 € à la livraison ; l’administration financière (FURS) applique un droit temporaire de 3 € par type d’article, plus la TVA. Voir [colis bloqué en douane](guide:customs).
+**Douane.** Les marchandises venues de hors UE passent en douane. Lorsque Pošta Slovenije te demande des informations, transmets-les rapidement, idéalement en ligne. Ses frais de dédouanement pour les envois jusqu’à 150 € s’élèvent à 6,50 € payés en ligne ou 9,00 € à la livraison ; l’administration financière (FURS) applique un droit temporaire de 3 € par type d’article, [une redevance de traitement de l’UE de 2 € par type d’article](https://www.gov.si/novice/2026-10-15-za-spletne-posiljke-iz-drzav-zunaj-evropske-unije-dodatna-pristojbina-dveh-evrov/) depuis le 1er novembre 2026, et la TVA. Voir [colis bloqué en douane](guide:customs).
 
 **Réclamations.** Vérifie à nouveau le statut, puis dépose une réclamation en ligne après connexion sur posta.si, ou au bureau de poste (formulaire P-105 en Slovénie, CN-08 à l’international), dans les 3 mois suivant le dépôt (6 mois à l’international). Signale tout dommage ou contenu manquant immédiatement, ou sous 30 jours après livraison, avec l’emballage. Le destinataire peut réclamer à la place de l’expéditeur. Pošta Slovenije répond par écrit sous 15 jours (2 mois à l’international) ; sans réponse, tu peux saisir le régulateur AKOS dans les 15 jours suivants.
 
@@ -98,7 +98,7 @@ Oui, avec son numéro postal : le suivi affiche les envois étrangers dès leur 
 
 ### Combien de temps Pošta Slovenije garde-t-elle un colis ?
 
-8 jours au bureau de poste pour la plupart des colis de boutiques en ligne, 15 jours pour les envois du service postal universel. En casier PS Paketomat, 60 heures, puis 5 jours au bureau de poste.
+8 jours au bureau de poste pour les colis MojPaket, que les boutiques envoient sous contrat, 15 jours pour les envois du service postal universel. En casier PS Paketomat, 60 heures, puis 5 jours au bureau de poste.
 
 ### Pourquoi mon colis indique-t-il « picked up » alors que je ne l’ai pas ?
 

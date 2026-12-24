@@ -3,7 +3,7 @@ title: Poste Italiane izsekošana: numuri, statusi un saņemšana
 description: Izsekojiet Poste Italiane sūtījumu: izsekošanas kodu formāti, itāļu statusu tulkojumi, neveiksmīga piegāde un Punto Poste, muitas maksas un tālrunis.
 slug: poste-italiane-sutijuma-sekosana
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Poste Italiane ir Itālijas nacionālais pasts ar galveno biroju Romā, kas piegādā iekšzemes pakas no Itālijas veikaliem, kā arī starptautiskus sūtījumus, kas ierodas Itālijā. Ielīmējiet savu izsekošanas kodu („codice spedizione“) lodziņā augstāk, ievadiet to sadaļā „Cerca Spedizioni“ vietnē poste.it vai pārbaudiet lietotnē Poste Italiane — kods redzams uz nosūtītāja kvīts vai veikala nosūtīšanas e-pastā.
@@ -67,7 +67,7 @@ Poste lapās nekas nav teikts par izsekošanu, kas pārstāj kustēties. Sāciet
 
 Sūdzību var iesniegt gan nosūtītājs, gan saņēmējs, taču kompensācija pienākas nosūtītājam, ja vien tas oficiāli no tās neatsakās jūsu labā, tāpēc tiešsaistes pasūtījumam veikals ir ātrākais ceļš. Pakai no ārzemēm Poste iesaka nosūtītājam sazināties ar nosūtīšanas valsts pastu. Norādiet uz bojājumu piegādes brīdī: pieņemiet paku ar veidlapu „consegna cautelare“ vai atsakieties no tās.
 
-Termiņi ir atkarīgi no nosūtītāja pakalpojuma: Crono un Poste Delivery Business — 20 kalendārās dienas pēc tam, kad Poste to paņēma no nosūtītāja; Poste Delivery Standard — no 6. darba dienas pēc nosūtīšanas līdz 3 mēnešiem. Iesniedziet sūdzību tiešsaistē paku sūdzību veidlapā, ar sertificētu e-pastu (PEC) un Poste sūdzības vēstuli, ierakstītā vēstulē uz Casella Postale 160, 00144 Roma vai pasta nodaļā. Poste harta sola atbildi 45 dienu laikā, pēc tam izlīgumu un pēc tam regulatoru AGCOM. Paka, kas [atzīmēta kā piegādāta, bet nav saņemta](guide:delivered-not-received), iet to pašu ceļu: Poste nenorāda citu kārtību.
+Termiņi ir atkarīgi no nosūtītāja pakalpojuma: Crono un Poste Delivery Business — 20 kalendārās dienas pēc tam, kad Poste to paņēma no nosūtītāja; Poste Delivery Standard — no 6. darba dienas pēc nosūtīšanas līdz 3 mēnešiem. Iesniedziet sūdzību tiešsaistē paku sūdzību veidlapā, ar sertificētu e-pastu (PEC, reclamiretail@postecert.it) un Poste sūdzības vēstuli, ierakstītā vēstulē uz Casella Postale 160, 00144 Roma vai pasta nodaļā. Poste harta sola atbildi 45 dienu laikā, pēc tam izlīgumu un pēc tam regulatoru AGCOM. Paka, kas [atzīmēta kā piegādāta, bet nav saņemta](guide:delivered-not-received), iet to pašu ceļu: Poste nenorāda citu kārtību.
 
 ## Poste Italiane kontakttālrunis un klientu apkalpošana angļu valodā
 
@@ -78,7 +78,7 @@ Poste kanāli, kā norādīts poste.it 2026. gada 11. oktobrī:
 - **E-pasts:** assistenza.spedizioni@posteitaliane.it, vai veidlapa angļu lapā [Contact us](https://www.poste.it/assistenza/scrivici-en).
 - **Čats:** Poste digitālais asistents vietnē poste.it, 24 stundas diennaktī.
 
-> Poste brīdina, ka tās īstajos īsziņu pavedienos var parādīties viltotas īsziņas. Neklikšķiniet uz to saitēm: ierakstiet www.poste.it paši. Poste nekad neprasa kartes datus, kodus vai paroles.
+> Poste brīdina, ka tās īstajos īsziņu pavedienos var parādīties viltotas īsziņas. Neklikšķiniet uz to saitēm: ierakstiet www.poste.it paši. Poste nekad neprasa kartes datus, kodus vai paroles. Par aizdomīgām ziņām ziņojiet uz antiphishing@posteitaliane.it.
 
 ## Poste Italiane sūtījumu izsekošana ar Peek
 

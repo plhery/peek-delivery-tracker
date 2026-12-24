@@ -3,7 +3,7 @@ title: Suivi J&T Express Australia : numéros JTAU et statuts
 description: Suis un colis J&T Express Australia : format JTAU à 12 chiffres, signification des statuts anglais, photo de livraison, contact 13 18 18 et Peek.
 slug: suivi-jt-express-australia
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-24
 ---
 
 J&T Express Australia (*J&T Express Australia Pty Ltd*, basée à Villawood en Nouvelle-Galles du Sud) est la filiale australienne du groupe J&T Express, présent en Asie du Sud-Est et en Chine continentale. Elle livre des colis dans toute l'Australie pour les plateformes e-commerce, marques et détaillants, y compris les commandes venues de l'étranger après dédouanement. Ses numéros commencent par `JTAU` : colle le tien ci-dessus ou recherche-le sur le [traceur officiel de J&T Australia](https://www.jtexpress.au/tracking). Tu le trouveras dans l'e-mail d'expédition ou sur la page de commande de la boutique.
@@ -72,7 +72,7 @@ La boutique ayant choisi J&T reste ton premier interlocuteur.
 La [page de contact J&T Australia](https://www.jtexpress.au/contact) indique :
 
 - **Téléphone :** `13 18 18`, horaires de travail `08:00-20:00` (jours non précisés).
-- **E-mail service client :** `service@jtexpress.au` (les adresses `business@jtexpress.au` et `partner@jtexpress.au` concernent les entreprises et futurs partenaires de livraison ; selon la notice de confidentialité, `dataprotection@jtexpress.au` sert aux questions de confidentialité, au siège `10/2 Christina Road, Villawood NSW 2163`).
+- **E-mail service client :** `service@jtexpress.au` (l'adresse `business@jtexpress.au` concerne les entreprises ; selon la notice de confidentialité, `dataprotection@jtexpress.au` sert aux questions de confidentialité, au siège `10/2 Christina Road, Villawood NSW 2163`).
 
 La notice de confidentialité précise que ses prestataires de centre d'appels et d'assistance client sont situés en Malaisie et aux Philippines.
 
@@ -110,7 +110,7 @@ Oui : selon sa notice de confidentialité, les chauffeurs photographient le coli
 
 :::sources
 - [J&T Express Australia : Track & Trace](https://www.jtexpress.au/tracking) – traceur officiel et message `No tracking records yet`
-- [J&T Express Australia : Contact Us](https://www.jtexpress.au/contact) – ligne 13 18 18 (08:00-20:00), service@jtexpress.au, business@jtexpress.au, partner@jtexpress.au et ABN 18 698 743 609
+- [J&T Express Australia : Contact Us](https://www.jtexpress.au/contact) – ligne 13 18 18 (08:00-20:00), service@jtexpress.au, business@jtexpress.au et ABN 18 698 743 609
 - [J&T Express Australia : Delivery Partners](https://www.jtexpress.au/career) – recrutement de partenaires de collecte et de livraison du dernier kilomètre en Australie
 - [J&T Express Australia : About Us](https://www.jtexpress.au/about) – groupe J&T Express (01519.HK), fondation en Indonésie en 2015, Asie du Sud-Est et Chine continentale
 - [J&T Express Australia : Privacy Notice](https://www.jtexpress.au/privacy-policy) – siège à 10/2 Christina Road, Villawood NSW 2163, preuve de livraison par photo et lien SMS, dataprotection@jtexpress.au, enquêtes et support en Malaisie et aux Philippines

@@ -3,7 +3,7 @@ title: Suivi SEUR : numéro, statuts espagnols et points Pickup
 description: Suis un colis SEUR depuis l’Espagne vers la France, la Belgique ou la Suisse : format du numéro, sens des statuts espagnols, points Pickup et contact.
 slug: suivi-seur
 published: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 SEUR est un transporteur espagnol de colis et d’express du groupe Geopost, comme DPD et [Chronopost](carrier:chronopost). Tu peux suivre ton envoi sans compte dans miSEUR sur seur.com, avec un lien SEUR ou en collant le numéro ci-dessus.
@@ -85,7 +85,7 @@ Pour SEUR, passe par l’espace d’aide de miSEUR sur seur.com. Côté Geopost 
 - **Belgique (DPD Belgium) :** `070/222 222` (0,30 €/min, lun.–ven.) sur [dpd.com/be](https://www.dpd.com/be/en/contact/).
 - **Suisse ([DPD Suisse](carrier:dpd-ch)) :** `058 311 13 13` (lun.–ven. 8 h–18 h, max. 0,08 CHF/min) sur [dpd.com/ch](https://www.dpd.com/ch/fr/centre-de-support/votre-demande/).
 
-> En février 2021, l’INCIBE a alerté sur de faux SMS imitant SEUR pour réclamer un petit paiement et voler les données de carte : ne suis pas le lien, tape l’adresse de SEUR dans le navigateur et préviens ta banque si tu as saisi ta carte. En France, DPD France rappelle ses seuls domaines officiels (`@dpd.fr`, `@information.dpd.fr`, `@voc.dpd.fr`, `@mail.dpd.fr`, `@dpdgroup.com`, `@network.pickup.fr`) et le signalement au `33700`.
+> En février 2021, l’INCIBE a alerté sur de faux SMS imitant SEUR pour réclamer un petit paiement et voler les données de carte : ne suis pas le lien, tape l’adresse de SEUR dans le navigateur et préviens ta banque si tu as saisi ta carte. En France, DPD France rappelle ses seuls domaines officiels (`@dpd.fr`, `@information.dpd.fr`, `@voc.dpd.fr`, `@mail.dpd.fr`, `@dpdgroup.com`, `@network.pickup.fr`) et le signalement au `33700`. Le 11 décembre 2026, SEUR a confirmé un accès non autorisé à des données personnelles : noms, adresses postales, numéros de téléphone et adresses e-mail peuvent être concernés ([son communiqué, en espagnol](https://www.seur.com/es/informacion-servicios/)). Un faux message qui réclame de l’argent ou des informations peut donc paraître plus crédible que d’habitude.
 
 ## Suivre un colis SEUR avec Peek
 

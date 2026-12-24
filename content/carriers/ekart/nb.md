@@ -3,7 +3,7 @@ title: Ekart sporing: sporings-ID, statuser og RTO forklart
 description: Spor en Ekart Logistics-pakke i India: 14-tegns sporings-ID, hva InscannedAtDH, undelivered_attempted og RTO betyr, og hvem du kontakter.
 slug: ekart-sporing
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-24
 ---
 
 Spor en Ekart-pakke (eKart Logistics) i India ved å lime inn den 14-tegns sporings-ID-en (tre bokstaver, `C`, `P` eller `R` og ti sifre — som `FMPP…`) i feltet over eller på ekartlogistics.in. Hent sporings-ID-en (ikke butikkens ordrenummer) fra selgerens sendingsmelding. Viser sporingen `InscannedAtDH`, er pakken din på utleveringssenteret før utkjøring; `ShipmentRtoConfirmed` eller `Marked RTO` betyr at den går i retur til selgeren — kontakt butikken eller markedsplassen først, siden Ekart ikke oppgir telefonnummer for mottakere.
@@ -52,7 +52,7 @@ Ekarts sporing viser hver skanning med dato, klokkeslett og by. Noen linjer stå
 
 Peeks kode kjenner Ekart bare i India. Linjene over viser ruten: henting hos selgeren, Ekarts knutepunkter, utleveringssenteret i nærheten av deg og deretter leveringsrunden. Peek overfører ikke Ekart-pakker til noen annen transportør.
 
-Denne siden oppgir ingen leveringstider, regler for leveringsforsøk eller måter å endre tidspunkt på, og Peeks kode sier ikke hvor mange flere forsøk Ekart gjør etter `undelivered_attempted` eller når en pakke går tilbake til selgeren: spør butikken som bestilte Ekart. Se [mislykket levering](guide:missed-delivery).
+Ifølge Ekarts FAQ for selgere avhenger leveringstiden av postnummeret (pincode) der pakken hentes hos selgeren, og etter en mislykket levering prøver Ekart tre ganger til. Selgeren kan endre leveringsdagen hvis kunden ber om det, så lenge pakken ikke er merket RTO. Vil du ha en annen dag, spør butikken som bestilte Ekart. Se [mislykket levering](guide:missed-delivery).
 
 ## Ekart sporing oppdateres ikke, RTO eller ikke levert
 
@@ -109,7 +109,7 @@ En Ekart sporings-ID er 14 tegn: tre bokstaver, så `C`, `P` eller `R`, så ti s
 Ekarts nettsted oppgir intet telefonnummer eller e-post for kundeservice til mottakere (dets FAQ dekker saker i selgerportalen, besvart innen 24 timer). Kontakt butikken eller markedsplassen du bestilte fra for forsinkelser, RTO-refusjoner eller erstatninger.
 
 :::sources
-- [Ekart Logistics: FAQ](https://www.ekartlogistics.in/faq) – støtte for selgere via en sak i portalen, besvart innen 24 timer
+- [Ekart Logistics: FAQ](https://www.ekartlogistics.in/faq) – tre nye leveringsforsøk, ny leveringsdag før RTO, støtte for selgere via en sak i portalen, besvart innen 24 timer
 - [Universal Parcel Scraper: Ekart](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/ekart) – navn, sporings-ID-former og hvordan Peek gjenkjenner dem, sporingslenker, Ekarts sporing, skanningsordlyd og koder med stadier, RTO, forventet leveringsdato
 - [Universal Parcel Scraper: Shiprocket](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/shiprocket) – Shiprockets sporingslenker
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – Parcelforces PB- og AliExpress' HRBC-former, transportører som spørres ved gjenkjenning, overleveringer

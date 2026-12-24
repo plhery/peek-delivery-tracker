@@ -3,7 +3,7 @@ title: Matkahuolto Sendungsverfolgung: Status, Abholung, Kontakt
 description: Matkahuolto Paket in Finnland verfolgen: Sendungsnummer, englische Status, Abholcodes, Lagerfristen, Paketautomaten und Kontakt.
 slug: matkahuolto-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Matkahuolto ist ein finnischer Paketdienst mit Paketshops und Automaten in ganz Finnland, unter anderem in einigen K-Markets und R-Kiosks. Verfolge dein Paket auf matkahuolto.fi/tracking (auf Englisch) oder in der Paketit-App mit der Sendungs-ID aus der Versandmail des Shops oder der SMS von Matkahuolto – oder füge sie oben ein.
@@ -52,7 +52,7 @@ Das Tracking von Matkahuolto gibt es auf Finnisch (Standard), Schwedisch und Eng
 
 **Lagerfrist.** 5 Tage, danach geht es zurück an den Absender; 14 Tage bei Papierbenachrichtigung mangels Telefonnummer oder E-Mail. In der App oder eingeloggt auf der Website kannst du 1 bis 16 Tage hinzukaufen, sofern der Absender dies nicht gesperrt hat. Die finnische GLS-Seite gibt ihren Paketen 10 Tage, darum gilt immer das Datum in deiner Benachrichtigung.
 
-**Abholstelle ändern.** Einmal kostenlos in der App: laut englischer Q&A bevor Matkahuolto das Paket erhalten hat, laut schwedischer Seite bei der ersten Benachrichtigung – nicht während des Transports. Nach der Ankunftsbenachrichtigung ist eine kostenpflichtige Weiterleitung möglich.
+**Abholstelle ändern.** Einmal kostenlos in der App, sobald das Paket dort erscheint und bevor Matkahuolto es erhalten hat – nicht während des Transports. Nach der Ankunftsbenachrichtigung geht nur noch eine kostenpflichtige Weiterleitung.
 
 **Haustürzustellung.** *Home Parcels* kommen werktags von 8:00 bis 18:00 Uhr (finnische Zeit); *Business Parcels* und [FedEx](carrier:fedex)-Pakete werktags von 8:00 bis 16:00 Uhr (finnische Zeit) ohne Vorankündigung. Der Hinweis nennt den geplanten Tag, den du am Tag des Eingangs auf einen der nächsten fünf Werktage verschieben kannst. Das Paket wird sicher und geschützt vor der Tür abgestellt; ist das nicht möglich und bist du nicht erreichbar, geht es am nächsten Werktag an eine nahe Abholstelle.
 
@@ -124,7 +124,7 @@ In der Regel 1 bis 2 Werktage zu Automaten und Paketshops und höchstens drei Ta
 - [Matkahuolto: Usein kysyttyä](https://www.matkahuolto.fi/usein-kysyttya) – Hotline-Preis, drei Werktage, Business Parcels und FedEx 8:00–16:00, Feedbackformular
 - [Matkahuolto: Seuraa pakettisi matkaa](https://www.matkahuolto.fi/asiakaspalvelu/paketit/seuraa-paketin-matkaa) – gut eine Woche aus dem Ausland, Zahlungslink für Retourenkosten an Absender
 - [Matkahuolto: Track the parcel](https://www.matkahuolto.fi/tracking) – Tracking auf Englisch, Finnisch und Schwedisch, Statustexte
-- [Matkahuolto: Ta emot paket](https://www.matkahuolto.fi/paket/ta-emot-paket) – auf Schwedisch: kostenloser Abholstellenwechsel bei erster Benachrichtigung
+- [Matkahuolto: Ta emot paket](https://www.matkahuolto.fi/paket/ta-emot-paket) – auf Schwedisch: Abholstellenwechsel in der App
 - [Matkahuolto: Spåra ditt paket](https://www.matkahuolto.fi/kundservice/paket/spara-ditt-paket) – auf Schwedisch: alle Pakete binnen drei Tagen
 - [Matkahuolto: Åland Post blir Matkahuoltos nya transportpartner på Åland](https://www.matkahuolto.fi/news/%C3%85land%20Post%20blir%20Matkahuoltos%20nya%20transportpartner%20p%C3%A5%20%C3%85land) – auf Schwedisch: Åland Post auf Åland seit 1. Oktober 2026
 - [GLS Finnland: Lähetysseuranta](https://gls-group.com/FI/fi/laehetysseuranta.html) – Matkahuolto-Punkte, Finland parcel number, 10 Tage

@@ -3,7 +3,7 @@ title: Rastreio GOFO Spain: códigos GFES e CIES, 3 tentativas
 description: Segue uma encomenda GOFO Spain (GOFO Express): códigos GFES e CIES, estados em espanhol, 3 tentativas, guarda 2 semanas, fotos POD e apoio.
 slug: rastreio-gofo-spain
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-24
 ---
 
 A GOFO Spain é a filial espanhola da GOFO, operadora de logística de último quilómetro fundada nos Estados Unidos em agosto de 2023 que trabalha com parceiros de entrega nos Estados Unidos, Canadá, França, Países Baixos, Itália e Espanha. Em Espanha, a GOFO entrega para marcas de comércio eletrónico, retalhistas e operadores logísticos; após três tentativas de entrega falhadas, a encomenda regressa ao centro de distribuição e fica guardada duas semanas. Podes consultar um envio na [página de rastreio da GOFO Spain](https://www.gofo.com/es/tracking-results/), ou colar o número na caixa acima.
@@ -41,7 +41,7 @@ Segundo [gofo.com/es/en/](https://www.gofo.com/es/en/) e as [FAQ de apoio ao cli
 
 - **Três tentativas e guarda de duas semanas:** a GOFO Spain afirma expressamente que as encomendas regressam ao centro de distribuição após **três tentativas de entrega falhadas** e ficam **guardadas em segurança durante duas semanas**. Contacta o apoio antes de essas duas semanas expirarem para coordenar a entrega ou esclarecer a morada.
 - **Fotografias de prova de entrega (POD):** nos envios entregues, o [portal principal da GOFO Spain](https://www.gofo.com/es/) disponibiliza detalhes POD que costumam incluir fotografia do local onde ficou a encomenda e descrição da entrega.
-- **Pedidos fora da UE e alfândega:** muitas entregas GOFO Spain têm origem fora da União Europeia. Segundo a [Reforma Aduaneira da Comissão Europeia](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en), uma encomenda fora da UE até 150 € paga 3 € de direito aduaneiro por artigo e todas essas encomendas pagam 2 € de taxa de processamento da UE por artigo, salvo cobrança pela loja no checkout. Consulta [encomendas retidas na alfândega](guide:customs).
+- **Pedidos fora da UE e alfândega:** muitas entregas GOFO Spain têm origem fora da União Europeia. Segundo a [Reforma Aduaneira da Comissão Europeia](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en), uma encomenda fora da UE até 150 € paga 3 € de direito aduaneiro por tipo de produto (não por unidade) e todas essas encomendas pagam 2 € de taxa de processamento da UE por tipo de produto, salvo cobrança pela loja no checkout. Consulta [encomendas retidas na alfândega](guide:customs).
 
 ## Encomenda GOFO Spain em falta, danificada ou marcada entregue
 
@@ -98,6 +98,6 @@ Envia e-mail para `cs@es.gofo.com`; a linha telefónica para destinatários cont
 - [GOFO Spain: Tracking Results](https://www.gofo.com/es/tracking-results/) – portal de rastreio multi-encomenda
 - [GOFO Spain: Customer Support (inglês)](https://www.gofo.com/es/en/contact-us/) – `cs@es.gofo.com`, linha destinatários brevemente disponível (seg–sex `09:00–18:00`), passos POD/extravio e regra de reclamação ao remetente
 - [GOFO Spain: Contacto (espanhol)](https://www.gofo.com/es/contact-us/) – página de contacto espanhola (URL de ajuda ligado pelo Peek)
-- [Comissão Europeia: Reforma Aduaneira da UE](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – direito aduaneiro de 3 € por artigo até 150 € desde 1 de julho de 2026 e taxa UE de 2 € desde 1 de novembro de 2026
+- [Comissão Europeia: Reforma Aduaneira da UE](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – direito aduaneiro de 3 € por tipo de produto até 150 € desde 1 de julho de 2026 e taxa UE de 2 € desde 1 de novembro de 2026
 - [Universal Parcel Scraper: gofo-es](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/gofo-es) – deteção `GFES`/`CIES` com soma de controlo `gofo-europe`, regras de link `gofo.com/es`, códigos numéricos (`100`, `200`–`208`, `257`/`264`), fusos horários dos registos, campos POD/detalhes omitidos e URL de ajuda
 :::

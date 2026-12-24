@@ -3,7 +3,7 @@ title: GOFO Canada csomagkövetés: GFCA-számok, státuszok, késések
 description: Kövesd a GOFO-csomagod Kanadában: milyen a GFCA-szám, mit jelentenek a GOFO-beolvasások a Peekben, és mit tegyél késés, sikertelen kézbesítés vagy eltűnés esetén.
 slug: gofo-canada-csomagkovetes
 published: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-24
 ---
 
 A GOFO Canada a több országban hálózattal rendelkező GOFO csomagszállító kanadai hálózata, és ugyanazt a követési rendszert használja, mint a GOFO az Egyesült Államokban. A GOFO szerint kanadai hálózata Torontóban és Vancouverben működik, a lefedettség pedig tovább bővül. A számai `GFCA` előtaggal kezdődnek: kövess egyet a GOFO kanadai követési oldalán, a gofo.com-on, vagy illeszd be a fenti mezőbe. Még nincs számod? Lásd: [hogyan találod meg a követési számot](guide:find-tracking-number).
@@ -55,8 +55,8 @@ Késő, hiányzó vagy sérült rendelésnél kezdd a feladó boltnál, és tart
 
 Kézbesítési probléma vagy követési kérdés esetén a GOFO ezeket a csatornákat sorolja fel a [kanadai ügyfélszolgálati oldalán](https://www.gofo.com/ca/customer-service):
 
-- **E-mail:** cs@mail.gofo.com
-- **Telefon (címzettek ügyfélszolgálati vonala):** +1 (949) 688-6032, hétfőtől péntekig 9:00–21:00, szombaton és vasárnap 11:00–19:00, keleti idő szerint.
+- **E-mail:** tracking@mail.gofo.com a nyomkövetéshez és complaints@mail.gofo.com a panaszokhoz; a GYIK-ben a GOFO a cs@mail.gofo.com címet is megadja
+- **Telefon (címzettek ügyfélszolgálati vonala):** +1 (949) 688-6032, hétfőtől péntekig 9:00–21:00, szombaton és vasárnap 11:00–19:00 (a GOFO nem ad meg időzónát).
 - **WhatsApp:** +1 (787) 469-5811, hétfőtől péntekig 9:00–21:00, szombaton és vasárnap 11:00–20:00, keleti idő szerint.
 - **Online:** egy megkeresési űrlap, amely a fuvarlevélszámot kéri, valamint egy chat, mindkettő ugyanazon az oldalon.
 

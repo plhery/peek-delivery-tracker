@@ -3,7 +3,7 @@ title: Australia Post sledování: čísla, stavy a boxy Parcel Locker
 description: Sledujte balík Australia Post: kde najít sledovací číslo, co znamenají stavy, vyzvednutí na poště a v Parcel Lockeru, zpoždění a kontakty.
 slug: australia-post-sledovani-zasilek
 published: 2026-12-04
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Australia Post je australská národní poštovní služba. Balík sledujte na [auspost.com.au/mypost/track](https://auspost.com.au/mypost/track), v aplikaci AusPost nebo vložením čísla do pole výše bez nutnosti účtu. Číslo pochází od odesílatele: z potvrzení objednávky z obchodu, e-mailu od Australia Post nebo z podacího lístku z pošty.
@@ -87,7 +87,7 @@ Jak je uvedeno na auspost.com.au:
 
 StarTrack, kurýrní a nákladní divize Australia Post, má vlastní telefonní linku (13 23 45) a formuláře pro dotazy; jeho balíky se sledují ve stejné síti a ukazují se i v aplikaci AusPost.
 
-> Australia Post nikdy nevolá, neposílá SMS ani e-maily se žádostí o neautorizované osobní či finanční údaje ani o platbu, kterou neočekáváte. Falešné SMS zmiňují „redelivery fee“, ověření vašeho PSČ nebo řidiče, který nenašel bezpečné místo, a některé přicházejí pod jménem odesílatele „AusPost“. Přepošlete je na scams@auspost.com.au.
+> Australia Post nikdy nevolá, neposílá SMS ani e-maily se žádostí o neautorizované osobní či finanční údaje ani o platbu, kterou neočekáváte. Falešné SMS zmiňují „redelivery fee“, ověření vašeho PSČ nebo řidiče, který nenašel bezpečné místo, a některé přicházejí pod jménem odesílatele „AusPost“. Přepošlete je na scams@auspost.com.au. Dne 4. prosince 2026 zjistila Australia Post neoprávněný přístup ke jménům, adresám a e-mailovým adresám části zákazníků; bankovních údajů ani údajů o kartách se to netýká ([oznámení, v angličtině](https://auspost.com.au/disruptions-and-updates/domestic-service-updates/cyber-security-incident)). Falešná zpráva, která chce peníze nebo údaje, proto může působit věrohodněji než obvykle.
 
 ## Sledování balíků Australia Post s Peekem
 

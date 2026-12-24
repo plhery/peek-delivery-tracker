@@ -3,7 +3,7 @@ title: Seguimiento de Delhivery: números AWB, estados y soporte
 description: Rastrea un paquete de Delhivery en la India o al extranjero: formato del AWB, qué significan estados como RTO, entregas fallidas, aduanas y soporte oficial.
 slug: seguimiento-delhivery
 published: 2026-11-21
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Fundada en 2011, Delhivery (*Delhivery Limited*) se define como el mayor operador logístico totalmente integrado de la India: reparte pedidos online de marketplaces y comercios en más de `18.850` códigos PIN y envía desde la India a más de `220` países y territorios. Puedes localizar tu envío en la [página de seguimiento de Delhivery](https://www.delhivery.com/tracking) con el número AWB, el identificador de pedido (`Order Id`), un `LRN` o tu móvil, o pegando el AWB en el recuadro superior.
@@ -42,7 +42,7 @@ Más detalles sobre cada fase en [qué significan los estados de seguimiento](gu
 
 ## Reparto de Delhivery en la India: llamadas, ausencias y dirección
 
-**Red propia.** Delhivery cuenta con `50` centros automatizados de clasificación, `123` nodos y más de `4.500` centros de reparto directo en todos los estados indios, cubriendo el `99,5 %` de los códigos PIN (incluidos el noreste de la India y Jammu y Cachemira) las 24 horas, los 365 días del año.
+**Red propia.** Delhivery cuenta con `51` centros automatizados de clasificación, `144` nodos y más de `5.000` centros de reparto directo en todos los estados indios, cubriendo el `99,5 %` de los códigos PIN (incluidos el noreste de la India y Jammu y Cachemira) las 24 horas, los 365 días del año.
 
 **Llamadas y WhatsApp.** Sus condiciones prevén que Delhivery o sus repartidores te llamen, te envíen SMS o te escriban y llamen por WhatsApp (las llamadas pueden grabarse) para coordinar la entrega. Para tiendas online ofrece gestión de incidencias (`Smart NDR`) mediante WhatsApp y llamadas con IA, pero **nunca** pide códigos `OTP` ni credenciales para confirmar tu dirección.
 
@@ -97,7 +97,7 @@ Delhivery indica que su soporte solo atiende desde su web (`delhivery.com/suppor
 :::sources
 - [Delhivery: Track your order](https://www.delhivery.com/tracking) – rastreo por móvil, AWB, Order Id o LRN y alertas antifraude
 - [Delhivery: Support](https://www.delhivery.com/support) – acceso con OTP, envío de consultas y temas incluido Grievance Officer
-- [Delhivery: About Us](https://www.delhivery.com/about-us) – fundada en 2011, más de 18.850 códigos PIN, 50 centros de clasificación y más de 4.500 centros de reparto 24/7
+- [Delhivery: About Us](https://www.delhivery.com/about-us) – fundada en 2011, más de 18.850 códigos PIN, 51 centros de clasificación y más de 5.000 centros de reparto 24/7
 - [Delhivery: Inicio](https://www.delhivery.com/) – más de 220 países y territorios, y FedEx y Aramex como socios estratégicos
 - [Delhivery: Express Parcel](https://www.delhivery.com/services/express-parcel) – cobertura del 99,5 % de códigos PIN, Smart NDR por WhatsApp/IA y protección e-commerce
 - [Delhivery: International](https://www.delhivery.com/services/international) – plazos de DLV Saver y DLV Premium desde 50 g y aranceles e impuestos

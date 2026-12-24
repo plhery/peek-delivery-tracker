@@ -3,7 +3,7 @@ title: Suivi Take Send : numéros TS, statuts et livraison
 description: Suivre un colis Take Send (泰嘉物流) de Chine vers la France : numéros TS de 15 caractères, statuts, livraison par DPD ou la poste, douane UE et contact.
 slug: suivi-take-send
 published: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Take Send (`泰嘉物流`, `深圳市泰嘉物流有限公司`, Takesend Logistics, fondée en 2009 à Shenzhen) est un transitaire chinois implanté à Shenzhen, Guangzhou, Yiwu et Hong Kong pour les lignes dédiées, la poste et l'express international. Colle ton numéro `TS` de 15 caractères (ou un lien `k5.takesend.com`) dans la case ci-dessus. Pas encore de numéro ? Voir [où trouver un numéro de suivi](guide:find-tracking-number).
@@ -66,7 +66,7 @@ Pour les achats en ligne hors UE livrés en France ou en Belgique, s'ajoutent à
 
 Contacte d'abord le vendeur. Tels que lus le 22 décembre 2026 sur l'accueil, [À propos](https://www.takesend.com/about/) et le [Centre d'aide](https://www.takesend.com/kefu/) de `takesend.com` (en chinois, heure de Chine) :
 
-- **Ligne nationale (Chine) :** 400-098-5699 (lun–ven 09:00–18:00, sam 09:00–16:00, dim 11:00–18:00).
+- **Ligne nationale (Chine) :** 400-098-5699 (lun–ven 09:00–18:00, sam 09:00–16:00, dim 11:00–18:00, heure de Chine).
 - **Siège (Shenzhen Longhua) :** 0755-83895699 (+86 755 8389 5699 depuis l'étranger), opérations 0755-86180676 — Building B, Zhiyuan Yungu, No. 73 Guanlan Avenue, Longhua District, Shenzhen, Guangdong.
 - **Autres agences :** Shenzhen Futian 0755-83249387, Guangzhou 020-81002670, Yiwu 0579-85812895.
 - **En ligne et WeChat :** [takesend.com/kefu/](https://www.takesend.com/kefu/), chat sur [takesend.com](https://www.takesend.com/), WeChat `takesend`.

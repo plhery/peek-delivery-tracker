@@ -3,7 +3,7 @@ title: Latvijas Pasts Sendungsverfolgung: Nummern und Status
 description: Pakete von Latvijas Pasts (Lettische Post) verfolgen: Nummernformat, Statusmeldungen, Paketstationen, verpasste Zustellungen und Kontakt.
 slug: latvijas-pasts-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Latvijas Pasts ist die staatliche Post Lettlands und betreibt das größte Netz an Paketstationen (Pakomāti) im Land. Sendungen verfolgst du auf [mans.pasts.lv/track](https://mans.pasts.lv/track?locale=en-GB) – die Seite öffnet auf Lettisch, lässt sich aber auf Deutsch oder Englisch umstellen – oder indem du die Nummer oben einfügst. Die Nummer steht in der Versandnachricht des Shops oder Absenders oder in der SMS des Kuriers vor der Zustellung.
@@ -70,7 +70,7 @@ Meldet die Suche `No information received on the tracking of the postal item. Pl
 
 **Postfiliale oder Customer Centre.** Du erhältst eine SMS oder schriftliche Benachrichtigung mit der genauen Filiale. Bring einen gültigen Ausweis mit; ein Führerschein reicht für Einschreiben oder versicherte Sendungen bis 150 €. Kennst du die Sendungsnummer, geht die Abholung auch ohne Benachrichtigungsschein. Alternativ kannst du über die Nummer auf dem Schein eine Hauszustellung bestellen und die Gebühr bei Übergabe zahlen. Eine andere Person kann mit deiner Vollmacht und eigenem Ausweis abholen. Bei Einschreiben und versicherten Sendungen folgt nach 5 Tagen eine zweite Benachrichtigung, nach 30 Tagen ab der ersten geht die Sendung zurück. Steht bei einer ausländischen Onlinebestellung nur ein Teil deines Namens auf dem Etikett, bring Ausweis und Bestellnachweis mit.
 
-**Umleitung.** Wenn der Absender deine Telefonnummer angegeben hat oder du für SMS-Benachrichtigungen angemeldet bist, enthält die SMS einen Link zur Umleitung: kostenlos (0,00 € inkl. MwSt.) an eine Paketstation, für 1,89 € inkl. MwSt. an eine Kundenstelle, für 4,99 € inkl. MwSt. per Kurier an eine andere Adresse oder kostenlos über „Postman at home“, sofern an deiner Adresse verfügbar. Nicht umleitbar sind Sendungen, die bereits in einer Paketstation liegen, unter Zollaufsicht stehen, Einschreiben oder versicherte Sendungen mit Zustellnachweis an eine Station, Nachnahmesendungen über 38 × 38 × 58 cm an eine Station sowie Sendungen ohne Telefonnummer. Bei der SMS-Anmeldung kannst du auch eine Lieblings-Paketstation festlegen.
+**Umleitung.** Wenn der Absender deine Telefonnummer angegeben hat oder du für SMS-Benachrichtigungen angemeldet bist, enthält die SMS einen Link zur Umleitung: für 1,39 € inkl. MwSt. an eine Paketstation, für 1,89 € inkl. MwSt. an eine Kundenstelle, für 4,99 € inkl. MwSt. per Kurier an eine andere Adresse oder kostenlos über „Postman at home“, sofern an deiner Adresse verfügbar. Nicht umleitbar sind Sendungen, die bereits in einer Paketstation liegen, unter Zollaufsicht stehen, Einschreiben oder versicherte Sendungen mit Zustellnachweis an eine Station, Nachnahmesendungen und Sendungen über 38 × 38 × 58 cm an eine Station sowie Sendungen ohne Telefonnummer. Bei der SMS-Anmeldung kannst du auch eine Lieblings-Paketstation festlegen.
 
 ## Paket von Latvijas Pasts verloren, beschädigt oder verspätet
 

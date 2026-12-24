@@ -3,7 +3,7 @@ title: Seguimento SpeedPAK: encomendas eBay, estados e contacto
 description: Segue uma encomenda SpeedPAK do eBay pelo número de 28 caracteres: estados explicados, quem entrega no teu país e quem contactar se parar.
 slug: seguimento-speedpak
 published: 2026-11-23
-updated: 2026-11-29
+updated: 2026-12-24
 ---
 
 O SpeedPAK é o serviço de envio transfronteiriço do eBay, operado em parceria com a empresa de logística Orange Connex para encomendas enviadas a partir da China. O código tem 28 caracteres e começa por `ES`, `EE` ou `EX`: escreve-o na [página de seguimento da Orange Connex](https://www.orangeconnex.com/tracking) ou cola-o na caixa acima. No eBay, o número surge como ligação junto ao artigo no Histórico de compras.
@@ -19,7 +19,7 @@ Todos os números SpeedPAK lidos no seguimento da Orange Connex têm 28 letras e
 | `EX4829173640582917364058291A` | `EX` e 13 dígitos, depois 13 letras ou dígitos: SpeedPAK (nos envios observados, transportados pela [DHL Express](carrier:dhl-express)). |
 | `EE482917367CN` | Duas letras, nove dígitos, duas letras: código postal internacional, não SpeedPAK. |
 
-As páginas do eBay para vendedores referem também códigos SpeedPAK iniciados por `EM`, mas o Peek não segue números `EM` como SpeedPAK.
+As páginas do eBay para vendedores referem também códigos SpeedPAK iniciados por `EM`, que o Peek não segue junto do SpeedPAK. Cola-os na mesma: o Peek pergunta por eles a serviços de seguimento.
 
 **Onde encontrar o número.** No Histórico de compras do eBay, o código aparece como ligação junto ao artigo. Se compraste como convidado, abre o e-mail cujo assunto começa por «Order Confirmed», escolhe «View order details» e depois «Show delivery details». Se não existir código, o eBay aconselha contactar o vendedor para pedir que o carregue. Mais dicas em [como encontrar um número de seguimento](guide:find-tracking-number).
 
@@ -64,7 +64,7 @@ Algumas encomendas SpeedPAK têm seguimento apenas parcial. A Orange Connex indi
 
 **Sem novidades.** A Orange Connex pede aos compradores que contactem o vendedor para confirmar o envio e que falem com ele se não houver movimento há mais de cinco dias. Vê também [porque o seguimento não atualiza](guide:tracking-not-updating). Os prazos do eBay estão resumidos em [seguir uma encomenda eBay](guide:ebay-orders).
 
-**Atrasada ou perdida.** No eBay UK tens até 30 dias de calendário após a data estimada de entrega para comunicar que o artigo não chegou. O vendedor deve responder no prazo de 3 dias úteis; se não o fizer ou não resolver, podes pedir ao eBay que intervenha dentro de 21 dias úteis após abrir o pedido. O eBay indica que os reembolsos ficam normalmente disponíveis em 3 a 5 dias úteis.
+**Atrasada ou perdida.** No eBay UK tens até 30 dias de calendário após a data estimada de entrega para comunicar que o artigo não chegou. O vendedor deve responder no prazo de 3 dias úteis; se não o fizer ou não resolver, podes pedir ao eBay que intervenha dentro de 21 dias úteis após abrir o pedido, e o eBay costuma responder em 48 horas. O eBay indica que os reembolsos ficam normalmente disponíveis em 3 a 5 dias úteis.
 
 **Entregue mas não recebida.** O eBay sugere verificar primeiro junto dos vizinhos e, se continuar desaparecida, abrir o mesmo pedido de ajuda.
 
@@ -106,7 +106,7 @@ Nenhuma página oficial do eBay ou da Orange Connex fixa um único parceiro para
 
 ### Porque aparece chinês no seguimento do SpeedPAK?
 
-A página da Orange Connex existe em inglês e chinês, e abre em chinês a menos que já tenhas escolhido inglês antes ou que o navegador esteja definido para «en» simples (variantes regionais não contam). Usa o seletor de idioma na página; mesmo assim, algumas linhas permanecem em chinês.
+A página da Orange Connex existe só em inglês e chinês. Uma ligação com o teu número pode abrir em chinês, consoante o idioma do navegador e a tua última visita; aberta diretamente, orangeconnex.com/tracking começa em inglês. Usa o seletor de idioma na página; mesmo assim, algumas linhas permanecem em chinês.
 
 :::sources
 - [Orange Connex: Tracking For SpeedPAK](https://www.orangeconnex.com/tracking) – contactos (400 126 0008, 852 30183458, CS@orangeconnex.com), horário, idiomas

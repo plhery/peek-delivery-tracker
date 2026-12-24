@@ -3,7 +3,7 @@ title: Seguimento Colis Privé: estados franceses e o que fazer
 description: Acompanha uma encomenda Colis Privé em França, Bélgica ou Luxemburgo: número de 12 caracteres, código postal, estados em francês e contactos.
 slug: seguimento-colis-prive
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A Colis Privé é uma transportadora francesa de encomendas para lojas online, com entregas em França, Bélgica e Luxemburgo ao domicílio, em pontos de levantamento e, em França, em cacifos. Acompanha uma encomenda com o número de 12 caracteres e o código postal de entrega em [colisprive.fr](https://colisprive.fr/en/) para França ou [colisprive.be](https://colisprive.be/en/) para Bélgica e Luxemburgo. O número aparece no e-mail de envio da loja ou nas notificações da Colis Privé. Em 16 de outubro de 2026, a Colis Privé anunciou a fusão de marca com a [Paack](carrier:paack) sob o nome único Paack, com adoção gradual a partir de janeiro de 2027.
@@ -67,7 +67,7 @@ Contactos listados nas páginas da Colis Privé:
 - **França:** `0 806 000 250` (serviço gratuito acrescido do custo da chamada), segunda a sexta das 9:00 às 19:00 e sábado das 9:00 às 13:00 hora francesa, segundo a página francesa. Sem endereço de e-mail; reclamações pela página de seguimento.
 - **Bélgica e Luxemburgo:** sem linha telefónica de entrada. `colisprive.be` lista dois e-mails: `suividecolis@colisprive.com` no contacto em inglês e `opvolgenvanpakketten@colisprive.com` nas páginas neerlandesas. Envia nome, código postal e número da encomenda; reclamações por e-mail podem levar 4 a 7 dias.
 
-> A Colis Privé afirma nunca pedir pagamento para seguir uma encomenda, dados bancários por e-mail ou SMS nem chamadas para números de valor acrescentado. Em França podes reencaminhar SMS suspeitos para `33700`.
+> A Colis Privé afirma nunca pedir pagamento para seguir uma encomenda, dados bancários por e-mail ou SMS nem chamadas para números de valor acrescentado. Em França podes reencaminhar SMS suspeitos para `33700`. Em dezembro de 2026, a Colis Privé anunciou um acesso não autorizado a nomes e moradas de alguns destinatários; os dados bancários não foram afetados ([o comunicado, em inglês](https://colisprive.be/en/)). Por isso, uma mensagem falsa a pedir dinheiro ou dados pode parecer mais credível do que o habitual.
 
 ## Seguir uma encomenda Colis Privé com o Peek
 

@@ -3,7 +3,7 @@ title: DPD 中国（DPD China）单号查询：8415单号、状态与联系
 description: 查询 DPD 中国（Lenton 集团运营）14位跨境包裹：8415开头单号识别、英文物流状态含义、欧洲 Geopost 尾程派送、Predict 改派与联系方法。
 slug: dpd-zhongguo-wuliu-chaxun
 published: 2026-11-28
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 DPD 中国（DPD China）由拥有 50 年亚洲跨境物流经验的 **Lenton 集团**在中国大陆、香港、台湾及新加坡代表法国邮政旗下 Geopost 的 DPD 品牌运营，在全国 12 个城市设有本地团队并与 50 多家中国合作伙伴协作。把 14 位 DPD 单号粘贴到上方查询框，即可跟踪中国发往欧洲（`ezEurope`）、南非（`ezSouthAfrica`）、哈萨克斯坦（`ezKAZ`）、澳大利亚、新西兰与加拿大的出口包裹，以及经香港口岸进口至中国的 `ezChina` 货件；你也可以直接在 [tracking.dpd.cn](https://tracking.dpd.cn/) 查件。Peek 会同时读取深圳起运扫描与欧洲当地 DPD 的末端派送记录。
@@ -68,7 +68,7 @@ DPD 中国的 Hub-ez 查询接口按时间倒序返回英文节点，覆盖中�
 
 截至 2026 年 11 月 28 日查阅，DPD 中国 [中文联系页面](https://www.dpd.com/cn/zh/contact/)、[英文联系页面](https://www.dpd.com/cn/en/contact/) 与 [英文客户支持页](https://www.dpd.com/cn/en/support/) 列出：
 
-- **联系电话**：`0755-2550 7972`（海外拨打 `+86 755 2550 7972`），办公时间周一至周五 09:00–18:00。
+- **联系电话**：`0755-2550 7972`（海外拨打 `+86 755 2550 7972`），办公时间周一至周五 09:00–18:00。客服邮箱：szxcs@dpd.cn；`ezChina` 进口业务请写信至 ezChina@dpd.cn。
 - **投诉与客服热线（英文 FAQ 公布）**：`021-34096560`（海外拨打 `+86 21 3409 6560`）。
 - **在线留言表单**：[dpd.com/cn/zh/contact/](https://www.dpd.com/cn/zh/contact/)（中文）及 [dpd.com/cn/en/contact/](https://www.dpd.com/cn/en/contact/)（英文），可选“包裹追踪”分类并填写快递单号。
 - **客户专区与货件查询**：[dpd.com/cn/zh/support/](https://www.dpd.com/cn/zh/support/) 与 [tracking.dpd.cn](https://tracking.dpd.cn/)（亦可于 `tracking.hub-ez.com` 查询）。
@@ -107,7 +107,7 @@ DPD 14 位运单号的前四位标识起运网点，`8415` 对应 DPD 中国。�
 
 ### 怎么联系 DPD 中国客服？
 
-可填写 [dpd.com/cn/zh/contact/](https://www.dpd.com/cn/zh/contact/) 在线留言表，或拨打 `0755-2550 7972`（办公时间周一至周五 09:00–18:00）以及英文客户支持页公布的 `021-34096560`。网购收件人请优先联系卖家。
+可填写 [dpd.com/cn/zh/contact/](https://www.dpd.com/cn/zh/contact/) 在线留言表、发邮件至 szxcs@dpd.cn，或拨打 `0755-2550 7972`（办公时间周一至周五 09:00–18:00）以及英文客户支持页公布的 `021-34096560`。网购收件人请优先联系卖家。
 
 :::sources
 - [DPD 中国：首页](https://www.dpd.com/cn/zh/) – 中国至欧洲、南非、澳新、哈萨克斯坦与加拿大出口方案及最新服务说明
@@ -118,6 +118,6 @@ DPD 14 位运单号的前四位标识起运网点，`8415` 对应 DPD 中国。�
 - [DPD 中国：客户专区（中/英）](https://www.dpd.com/cn/zh/support/) – 31.5 kg / 175 cm / 300 cm 上限、体积重除数 6000、LHR/CDG/AMS 欧洲三口岸、25 个欧洲派送国、Predict 改派、必填邮箱、`ezChina` 英国 3–7 天参考与 2,000 元限额、投诉热线 `021-34096560`
 - [DPD：查找当地 DPD 合作伙伴](https://www.dpd.com/) – 各国 DPD 合作伙伴，包括 DPD 英国、DPD 德国、DPD 法国、Chronopost 法国、SEUR（西班牙）和 BRT（意大利）
 - [DPD 中国：货件查询](https://tracking.dpd.cn/) – 单号查不到时，中文页面显示“查无结果”，英文页面显示 `No Found`
-- [DPD 中国：联系我们](https://www.dpd.com/cn/zh/contact/) – 联系电话 `0755-2550 7972`、办公时间周一至周五 09:00–18:00 及在线表单
+- [DPD 中国：联系我们](https://www.dpd.com/cn/zh/contact/) – 联系电话 `0755-2550 7972`、邮箱 szxcs@dpd.cn、办公时间周一至周五 09:00–18:00 及在线表单
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `8415` + 10 位优先识别与 HTTP 核验规则、`tracking.dpd.cn` 链接规则、Hub-ez 接口、英文节点与非位移提示映射、联系方式剔除及本地时钟解析
 :::

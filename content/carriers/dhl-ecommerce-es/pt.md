@@ -3,7 +3,7 @@ title: DHL eCommerce Iberia rastreio: estados e ServicePoints
 description: Rastreio DHL eCommerce (antiga DHL Parcel) em Portugal: o que quer dizer cada estado, entregas falhadas, o ServicePoint, a CTT Express e encomendas perdidas.
 slug: dhl-ecommerce-iberia-rastreio
 published: 2026-10-11
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 A DHL eCommerce Iberia é a rede de encomendas da DHL em Portugal e Espanha, a antiga DHL Parcel Iberia; o nome DHL Parcel ainda aparece em vários sítios. Para seguires a encomenda, cola o número na caixa acima; na página da encomenda, «Abrir o site de DHL eCommerce Iberia» leva-te ao mesmo envio na página de seguimento da DHL. O número vem da loja que te enviou a encomenda.
@@ -18,7 +18,7 @@ As formas que o catálogo do Peek conhece (exemplos inventados):
 | --- | --- | --- |
 | 10 algarismos | `4829173649` | DHL eCommerce Iberia, mas também [DHL Express](carrier:dhl-express), Mondial Relay, Relais Colis e GLS Spain |
 | Duas letras (exceto `AD` e `QR`), 7 algarismos e `0` | `KL48291730` | DHL eCommerce Iberia, mas também [GLS Italy](carrier:gls-it) e [TNT Itália](carrier:tnt-it) |
-| `JJD000061`, `JJD000268`, `JJD000269` ou `JJD000368` e 14 algarismos | `JJD00006148291736482917` | DHL eCommerce Iberia |
+| `JJD000061`, `JJD000064`, `JJD000268`, `JJD000269` ou `JJD000368` e 14 algarismos | `JJD00006148291736482917` | DHL eCommerce Iberia |
 
 Se o email da loja indicar a [Mondial Relay](carrier:mondial-relay) para um número de 10 algarismos, segue-o lá. Duas letras, nove algarismos e `ES` é um código dos Correos espanhóis. Um número de 22 algarismos pode ser a etiqueta da [CTT Express](carrier:ctt-express), que entrega algumas encomendas da DHL.
 

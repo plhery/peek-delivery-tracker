@@ -3,7 +3,7 @@ title: DPD Polen (DPD Polska) Sendungsverfolgung: Status & Pickup
 description: DPD-Polen-Paket mit 14-stelliger Nummer verfolgen: englische Statusmeldungen, DPD-Pickup-Punkte und Automaten, Reklamation und Kontakt.
 slug: dpd-poland-tracking
 published: 2026-11-21
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 DPD Poland (DPD Polska) mit Sitz in Warschau ist die polnische Paketgesellschaft der Geopost-Gruppe, die zur französischen [La Poste](carrier:la-poste) gehört. Eine Sendung lässt sich auf der [Track-&-Trace-Seite von DPD Polen](https://tracktrace.dpd.com.pl/EN/findParcel) über die 14-stellige Paketnummer abfragen – oder direkt oben im Eingabefeld einfügen. Online-Händler senden die Nummer üblicherweise in der Versandbestätigung oder zeigen sie im Kundenkonto an.
@@ -62,7 +62,7 @@ DPD entscheidet binnen **30 Kalendertagen** nach Eingang der vollständigen Unte
 ## DPD Polen Kontakt und Kundenservice
 
 - **Contact Center**: `801 400 373` oder `22 577 55 55` (aus dem Ausland `+48 22 577 55 55`, zum Tarif deines Anbieters), Montag bis Freitag 9:00–17:00 Uhr, Samstag 8:00–14:00 Uhr polnischer Zeit (englisch- oder deutschsprachige Beratung wird auf den Kontaktseiten nicht zugesichert).
-- **Technischer Support DPD-Pickup-Automaten**: `+48 22 571 52 52`, Montag bis Freitag 8:00–20:00 Uhr, Samstag 8:00–14:00 Uhr.
+- **Technischer Support DPD-Pickup-Automaten**: `+48 22 571 52 52`, Montag bis Freitag 8:00–20:00 Uhr, Samstag 8:00–14:00 Uhr polnischer Zeit.
 - **E-Mail und Chat**: Auf den Kontaktseiten von DPD Polen werden weder Kunden-E-Mail noch Live-Chat angeboten.
 
 > DPD Polen warnt vor gefälschten SMS und E-Mails über angebliche Nachzahlungen wegen Übergewicht oder Adressfehlern: DPD Polen verschickt niemals Links für Nachzahlungen per SMS oder E-Mail. Nach einem Klick sofort Passwörter ändern, die Bank informieren und das Contact Center verständigen.

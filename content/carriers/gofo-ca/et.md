@@ -3,7 +3,7 @@ title: GOFO Canada jälgimine: GFCA numbrid, staatused ja hilinemine
 description: Jälgi GOFO pakki Kanadas: milline näeb välja GFCA number, mida tähendavad GOFO skannimised Peekis ja mida teha, kui pakk hilineb, jääb kätte saamata või kaob.
 slug: gofo-canada-paki-jalgimine
 published: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-24
 ---
 
 GOFO Canada on mitmes riigis võrgustikke haldava pakivedaja GOFO Kanada võrgustik ning see kasutab sama jälgimissüsteemi nagu GOFO Ameerika Ühendriikides. GOFO ütleb, et selle Kanada võrgustik töötab Torontos ja Vancouveris ning katvus laieneb. Selle numbrid algavad tähisega `GFCA`: jälgige üht GOFO Kanada jälgimislehel aadressil gofo.com või kleepige see ülalolevasse kasti. Pole veel numbrit? Vaadake [kuidas leida jälgimisnumbrit](guide:find-tracking-number).
@@ -55,8 +55,8 @@ Hilinenud, puuduva või kahjustatud tellimuse puhul alustage selle saatnud poest
 
 Kohaletoimetamise probleemi või jälgimisküsimuse korral loetleb GOFO need kanalid oma [Kanada klienditeeninduse lehel](https://www.gofo.com/ca/customer-service):
 
-- **E-post:** cs@mail.gofo.com
-- **Telefon (saajate infoliin):** +1 (949) 688-6032, esmaspäevast reedeni 9.00–21.00, laupäeval ja pühapäeval 11.00–19.00 idaranniku aja (Eastern Time) järgi.
+- **E-post:** tracking@mail.gofo.com saadetise jälgimiseks ja complaints@mail.gofo.com kaebusteks; KKK vastustes nimetab GOFO ka aadressi cs@mail.gofo.com
+- **Telefon (saajate infoliin):** +1 (949) 688-6032, esmaspäevast reedeni 9.00–21.00, laupäeval ja pühapäeval 11.00–19.00 (GOFO ei märgi ajavööndit).
 - **WhatsApp:** +1 (787) 469-5811, esmaspäevast reedeni 9.00–21.00, laupäeval ja pühapäeval 11.00–20.00 idaranniku aja (Eastern Time) järgi.
 - **Veebis:** päringuvorm, mis küsib saatelehe numbrit, ja vestlusaken – mõlemad samal lehel.
 

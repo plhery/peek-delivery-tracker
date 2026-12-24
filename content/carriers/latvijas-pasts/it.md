@@ -3,7 +3,7 @@ title: Tracciamento Latvijas Pasts: numeri, stati e locker
 description: Traccia un pacco Latvijas Pasts (poste lettoni): formato del codice, significato degli stati, locker, mancate consegne e contatti.
 slug: tracciamento-latvijas-pasts
 published: 2026-11-23
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Latvijas Pasts è la posta nazionale statale della Lettonia e gestisce la rete di locker più estesa del Paese. Puoi tracciare una spedizione su [mans.pasts.lv/track](https://mans.pasts.lv/track?locale=en-GB), che si apre in lettone ma permette di cambiare lingua (incluso l’inglese), oppure incollare il codice nel campo qui sopra. Il numero arriva via e-mail dal negozio o dal mittente, oppure nell’SMS del corriere prima della consegna.
@@ -70,7 +70,7 @@ Se il sito risponde `No information received on the tracking of the postal item.
 
 **Ufficio postale o Customer Centre.** Ricevi un SMS o un avviso cartaceo con la sede esatta. Porta un documento d’identità valido; la patente basta per raccomandate o assicurate fino a 150 €. Puoi ritirare anche senza l’avviso conoscendo il numero di spedizione, oppure chiamare il numero sull’avviso per richiedere la consegna a domicilio pagando il servizio alla consegna. Un delegato può ritirare con la tua autorizzazione e passaporto o carta d’identità. Per raccomandate e assicurate arriva un secondo avviso dopo 5 giorni e il pacco torna al mittente se non viene ritirato entro 30 giorni dal primo. Se sull’etichetta di un negozio estero compare solo parte del tuo nome, porta documento e prova dell’ordine.
 
-**Reindirizzamento.** Se il mittente ha fornito il tuo numero o ti sei iscritto agli SMS, il messaggio contiene un link per dirottare la spedizione verso un locker (0,00 €, IVA inclusa), un punto di assistenza clienti (1,89 €, IVA inclusa), un altro indirizzo tramite corriere (4,99 €, IVA inclusa) o il servizio gratuito «Postman at home» ove disponibile. Il reindirizzamento non è ammesso se il pacco è già in un locker o sotto controllo doganale, per raccomandate o assicurate con prova di consegna verso un locker, per contrassegni oltre 38 × 38 × 58 cm verso un locker o senza numero di telefono. Con l’iscrizione agli SMS puoi anche indicare un locker preferito.
+**Reindirizzamento.** Se il mittente ha fornito il tuo numero o ti sei iscritto agli SMS, il messaggio contiene un link per dirottare la spedizione verso un locker (1,39 €, IVA inclusa), un punto di assistenza clienti (1,89 €, IVA inclusa), un altro indirizzo tramite corriere (4,99 €, IVA inclusa) o il servizio gratuito «Postman at home» ove disponibile. Il reindirizzamento non è ammesso se il pacco è già in un locker o sotto controllo doganale, per raccomandate o assicurate con prova di consegna verso un locker, per contrassegni o pacchi oltre 38 × 38 × 58 cm verso un locker o senza numero di telefono. Con l’iscrizione agli SMS puoi anche indicare un locker preferito.
 
 ## Pacco Latvijas Pasts smarrito, danneggiato o in ritardo
 

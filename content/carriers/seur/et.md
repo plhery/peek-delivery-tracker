@@ -3,7 +3,7 @@ title: SEUR paki jälgimine: numbrid, olekud ja Pickup punktid
 description: Jälgi SEUR-i pakki Hispaanias: numbri kuju, mida SEUR-i hispaaniakeelsed olekud tähendavad, Pickup punktid, ebaõnnestunud kättetoimetamised ja tugi.
 slug: seur-paki-jalgimine
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 SEUR on Hispaania paki- ja kiirkullerfirma, mis kuulub Geoposti kontserni, mis haldab ka DPD-d. Pakki saab jälgida ilma kontota SEUR-i miSEUR jälgimislehel aadressil seur.com, SEUR-i jälgimislingiga või kleepides numbri ülalolevasse kasti.
@@ -70,7 +70,7 @@ Märgitud kohale toimetatuks, aga pole sinu käes? Kui jälgimine ütleb `EL ENV
 
 SEUR-i klienditeenindusega ühenduse võtmiseks ava miSEUR-i tugiala aadressil seur.com.
 
-> 2021. aasta veebruaris hoiatas Hispaania riiklik küberturvalisuse instituut INCIBE SEUR-i nime kasutavate võlts-SMS-ide eest: link viis SEUR-i saidi koopiale, mis küsis kaardiandmete varastamiseks väikest makset. Selle nõuanne: ära ava linki, trüki paki kontrollimiseks SEUR-i aadress ise brauserisse ja kui oled oma kaardiandmed sisestanud, võta võimalikult kiiresti ühendust oma pangaga.
+> 2021. aasta veebruaris hoiatas Hispaania riiklik küberturvalisuse instituut INCIBE SEUR-i nime kasutavate võlts-SMS-ide eest: link viis SEUR-i saidi koopiale, mis küsis kaardiandmete varastamiseks väikest makset. Selle nõuanne: ära ava linki, trüki paki kontrollimiseks SEUR-i aadress ise brauserisse ja kui oled oma kaardiandmed sisestanud, võta võimalikult kiiresti ühendust oma pangaga. 11. detsembril 2026 kinnitas SEUR, et keegi oli loata pääsenud ligi isikuandmetele: see võib puudutada nimesid, postiaadresse, telefoninumbreid ja e-posti aadresse ([SEUR-i teade, hispaania keeles](https://www.seur.com/es/informacion-servicios/)). Raha või andmeid küsiv võltssõnum võib seetõttu tunduda tavalisest usutavam.
 
 ## SEUR-i pakkide jälgimine Peekiga
 

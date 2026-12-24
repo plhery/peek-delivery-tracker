@@ -3,7 +3,7 @@ title: InPost Sendungsverfolgung: Nummern, Status & Abholung
 description: InPost-Paket in Deutschland, Österreich oder der Schweiz verfolgen: Nummer erkennen, Status verstehen, Abholfristen im Locker, Zoll und Kontakt.
 slug: inpost-sendungsverfolgung
 published: 2026-11-17
-updated: 2026-11-17
+updated: 2026-12-24
 ---
 
 Die 1999 in Polen gegründete InPost-Gruppe (`InPost S.A.`, Holding mit Sitz in Luxemburg) betreibt rund 95.000 Paketautomaten (Paczkomat / Locker) und Paketshops in neun europäischen Ländern — direkt unter dem Namen InPost in Polen, Italien, Großbritannien (inklusive Yodel by InPost seit April 2025), Spanien und Portugal sowie unter der 2021 übernommenen Marke [Mondial Relay](carrier:mondial-relay) in Frankreich, Belgien, Luxemburg und im Übergang auf InPost in den Niederlanden.
@@ -91,12 +91,12 @@ Für Nachforschungen im jeweiligen Versandland von InPost gelten folgende Friste
 
 ## InPost Kontakt und Kundenservice
 
-Offizielle Kontaktwege der Ländergesellschaften (geprüft im November 2026):
+Offizielle Kontaktwege der Ländergesellschaften (geprüft im Dezember 2026):
 
 - **Polen:** Kontaktformular, KI-Chat-Assistent in der App InPost Mobile, Telefon `+48 722 444 000` oder `+48 746 600 000` sowie schriftlich an `InPost sp. z o.o., ul. Pana Tadeusza 4, 30-727 Kraków`.
 - **Großbritannien:** `0330 335 0950` (zum britischen Ortstarif), Montag bis Freitag 7:00–22:00 Uhr, Samstag und Sonntag 8:00–20:00 Uhr, oder über [die Hilfeseite von InPost UK](https://inpost.co.uk/help).
-- **Italien:** `+39 0238582894`, Montag bis Samstag 8:00–20:00 Uhr CEST (laut InPost-Kontobedingungen).
-- **Spanien und Portugal:** in Spanien `900 900 137` (innerhalb Spaniens kostenfrei) und `+34 938 16 62 34` aus dem Ausland, Mo–Fr 8:30–20:00 Uhr und Sa 9:00–13:00 Uhr unter [inpost.es/contacta-con-nosotros](https://www.inpost.es/contacta-con-nosotros); in Portugal `211 245 624`, Mo–Fr 9:00–18:00 Uhr unter [inpost.pt/fala-connosco](https://www.inpost.pt/fala-connosco).
+- **Italien:** `+39 0238582894`, Montag bis Samstag 8:00–20:00 Uhr.
+- **Spanien und Portugal:** in Spanien `900 900 137` (innerhalb Spaniens kostenfrei) und `+34 938 16 62 34` aus dem Ausland, Mo–Fr 8:30–20:30 Uhr und Sa 9:00–13:00 Uhr unter [inpost.es/contacta-con-nosotros](https://www.inpost.es/contacta-con-nosotros); in Portugal `211 245 624`, Mo–Fr 9:00–18:00 Uhr unter [inpost.pt/fala-connosco](https://www.inpost.pt/fala-connosco).
 - **Frankreich, Belgien und Luxemburg:** über [Mondial Relay](carrier:mondial-relay).
 
 ## InPost mit Peek verfolgen

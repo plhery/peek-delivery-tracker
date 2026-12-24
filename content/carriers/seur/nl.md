@@ -3,7 +3,7 @@ title: SEUR tracking: nummers, statussen en Pickup-punten
 description: Volg een SEUR-pakket in Spanje: hoe het nummer eruitziet, wat de Spaanse statussen betekenen, Pickup-punten, gemiste bezorgingen en contact met SEUR.
 slug: seur-pakket-volgen
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 SEUR is een Spaanse pakket- en expresvervoerder, onderdeel van de Geopost-groep die ook DPD exploiteert. Je volgt een pakket zonder account op SEUR's miSEUR-trackingpagina op seur.com, via een SEUR-trackinglink of door het nummer in het vak hierboven te plakken.
@@ -70,7 +70,7 @@ Gemarkeerd als bezorgd, maar niet bij jou? Als de tracking `EL ENVÍO HA SIDO EN
 
 Ga voor de klantenservice van SEUR naar het ondersteuningsgedeelte van miSEUR, op seur.com.
 
-> In februari 2021 waarschuwde INCIBE, het Spaanse nationale instituut voor cyberbeveiliging, voor valse sms'jes met de naam van SEUR: een link leidde naar een kopie van de site van SEUR waar om een kleine betaling werd gevraagd om kaartgegevens te stelen. Het advies: volg de link niet, typ zelf het adres van SEUR in je browser om het pakket te controleren en neem zo snel mogelijk contact op met je bank als je je kaartgegevens hebt ingevuld.
+> In februari 2021 waarschuwde INCIBE, het Spaanse nationale instituut voor cyberbeveiliging, voor valse sms'jes met de naam van SEUR: een link leidde naar een kopie van de site van SEUR waar om een kleine betaling werd gevraagd om kaartgegevens te stelen. Het advies: volg de link niet, typ zelf het adres van SEUR in je browser om het pakket te controleren en neem zo snel mogelijk contact op met je bank als je je kaartgegevens hebt ingevuld. Op 11 december 2026 bevestigde SEUR dat iemand zonder toestemming persoonsgegevens had ingezien: het kan gaan om namen, postadressen, telefoonnummers en e-mailadressen ([bericht van SEUR, in het Spaans](https://www.seur.com/es/informacion-servicios/)). Een nepbericht waarin om geld of gegevens wordt gevraagd, kan daardoor echter lijken dan anders.
 
 ## SEUR-pakketten volgen met Peek
 

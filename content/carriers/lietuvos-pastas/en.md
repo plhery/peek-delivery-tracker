@@ -3,7 +3,7 @@ title: Lietuvos paštas: Lithuania Post tracking, statuses, lockers
 description: Track a Lietuvos paštas (Lithuania Post, LP Express) parcel in English: the number, what each status means, parcel lockers, claims and contacts.
 slug: lietuvos-pastas-lithuania-post-tracking
 published: 2026-10-13
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Lietuvos paštas (Lithuania Post) is Lithuania's national post, and LP Express is its brand for parcel lockers, couriers and self-service sending. Track a parcel on [lpexpress.lt/track](https://lpexpress.lt/track), which has an English switch, or paste the number in the box above. The number is in the SMS or email Lietuvos paštas sends you, or on the receipt if you posted the item yourself.
@@ -56,7 +56,7 @@ If the page says `Your parcel could not be found`, check the number; `Without tr
 
 **Courier to your door.** The courier needn't wait more than 10 minutes; you sign on the courier's device. If nobody is found, you're told by SMS or email and the parcel is kept free at the logistics centre for 7 calendar days from the day it first went out for delivery.
 
-**Post office items.** Letter carriers deliver five days a week, usually between 8:00 and 17:00. Registered items are brought to your address once; if you're out, a notice comes by letterbox, email or SMS. Bring it with ID. Parcels and letters wait 30 days from the day after the notice under the TAI-16 rules; the post.lt FAQ says one calendar month, unless the sender's contract says otherwise.
+**Post office items.** Letter carriers deliver five days a week, usually between 8:00 and 17:00. Registered items are brought to your address once; if you're out, a notice comes by letterbox, email or SMS. Bring it with ID. Parcels and letters wait 30 days from the day after the notice under the TAI-16 rules; the post.lt FAQ says one calendar month, unless the sender's contract says otherwise. By the same FAQ, economy items (`Ekonomiška siunta`) and domestic express items wait only 7 days, international express items 15.
 
 **From outside the EU.** Give Lietuvos paštas the details it needs to declare the parcel, or choose to declare it yourself, within 14 days of its first SMS or email (21 days when it has only your address and leaves a paper notice), or the parcel goes back to the sender. Lietuvos paštas asks you to pay import charges in LP EXPRESS self-service within 7 calendar days of the payment notice, or the parcel goes back to the sender. Once paid, it is sent on to a post office or locker, with nothing left to pay there. To declare a parcel for you, Lietuvos paštas charges €6.99 up to €150 and €30 above that or for a standard declaration, plus 21% import VAT on the goods and shipping. If you declare it yourself, or the shop collected the VAT at checkout (IOSS), its fee is €2.
 

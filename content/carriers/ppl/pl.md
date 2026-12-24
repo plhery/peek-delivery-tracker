@@ -3,7 +3,7 @@ title: Śledzenie PPL: 11-cyfrowy numer, statusy i PPL boxy
 description: Śledź paczkę PPL w Czechach po 11-cyfrowym numerze: angielskie statusy, PPL shopy, PPL boxy, AlzaBoxy, reklamacje i kontakt.
 slug: sledzenie-ppl
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 PPL (PPL CZ) to czeski przewoźnik paczkowy należący od 2006 roku do grupy DHL, doręczający pod adresy, do punktów PPL shop (Parcelshop) oraz automatów PPL box (Parcelbox) w całych Czechach. Paczkę sprawdzisz po 11-cyfrowym numerze przesyłki na [stronie śledzenia PPL](https://www.ppl.cz/en), w aplikacji mojePPL albo w polu powyżej po wybraniu PPL. Numer pochodzi z e-maila sklepu o wysyłce lub z wiadomości od PPL.
@@ -48,15 +48,15 @@ Przy zakupie wybierasz adres albo punkt odbioru: PPL shop, PPL box lub automat p
 
 **Zmiana doręczenia.** W mojePPL albo na [stronie zmiany doręczenia](https://www.ppl.cz/en?form=change-delivery), podając numer przesyłki i kod PIN, możesz przekierować paczkę do punktu odbioru PPL.
 
-**Nieobecność.** Jeśli kurier nie zastanie cię przy pierwszej próbie, paczka może automatycznie trafić do najbliższego punktu odbioru (lub ulubionego punktu ustawionego w mojePPL).
+**Nieobecność.** Zgodnie z regulaminem PPL paczkę może za ciebie odebrać dorosły krewny lub inna osoba pod tym adresem. Do osób prywatnych PPL przyjeżdża tylko raz: jeśli kurier cię nie zastanie, paczka może automatycznie trafić do najbliższego punktu odbioru (lub ulubionego punktu ustawionego w mojePPL).
 
-**Odbiór.** Zawsze potrzebny jest kod PIN z SMS-a, e-maila lub mojePPL; PIN można przekazać innej osobie, która odbierze paczkę. Standardowe terminy przechowywania podawane przez PPL wynoszą 7 dni kalendarzowych w PPL shopie (bez przedłużenia), maksymalnie 72 godziny w PPL boxie (z możliwością przedłużenia w mojePPL) oraz maksymalnie 48 godzin w automacie partnerskim takim jak AlzaBox (bez przedłużenia). Między 1 października a 31 stycznia regulamin pozwala PPL skrócić czas przechowywania (w okresie świątecznym PPL podaje np. 4 dni w PPL shopach), więc zawsze sprawdzaj datę w SMS-ie lub e-mailu. Nieodebrane paczki wracają do nadawcy bez ponownego doręczenia.
+**Odbiór.** Zawsze potrzebny jest kod PIN z SMS-a, e-maila lub mojePPL; PIN można przekazać innej osobie, która odbierze paczkę. Standardowe terminy przechowywania podawane przez PPL wynoszą [7 dni otwarcia](https://www.ppl.cz/en/storage-period-at-ppl-shops-returning-to-7-opening-days) w PPL shopie (dni, gdy sklep jest zamknięty, się nie liczą; bez przedłużenia), maksymalnie 72 godziny w PPL boxie (w mojePPL można je przedłużać za punkty PPL lub kartą o 2, 4 lub 6 dni, łącznie najwyżej o 30 dni kalendarzowych) oraz maksymalnie 48 godzin w automacie partnerskim takim jak AlzaBox (bez przedłużenia). Między 1 października a 31 stycznia regulamin pozwala PPL skrócić czas przechowywania bez możliwości przedłużenia, więc zawsze sprawdzaj datę w SMS-ie lub e-mailu. Nieodebrane paczki wracają do nadawcy bez ponownego doręczenia.
 
 **Płatność za pobraniem.** Kurierowi zapłacisz gotówką (najlepiej odliczoną) lub kartą wydaną w Czechach, albo z góry w mojePPL. Nie każdy PPL shop ma terminal płatniczy; PPL boxy przyjmują tylko karty; w automatach partnerskich jak AlzaBox pobranie trzeba opłacić wcześniej online w mojePPL lub przez link z SMS-a i e-maila.
 
 ## Paczka PPL opóźniona, uszkodzona lub niedoręczona
 
-PPL rozpatruje reklamacje głównie ze zleceniodawcą (nadawcą), dlatego przy opóźnieniu lub zaginięciu zacznij od sklepu. Zobacz [dlaczego śledzenie nie aktualizuje się](guide:tracking-not-updating).
+PPL rozpatruje reklamacje głównie ze zleceniodawcą (nadawcą), dlatego przy opóźnieniu lub zaginięciu zacznij od sklepu. Zaginięcie trzeba zgłosić w ciągu 30 dni od dnia, w którym nadawca przekazał paczkę PPL, na [stronie reklamacji PPL](https://www.ppl.cz/en?form=claim). Zobacz [dlaczego śledzenie nie aktualizuje się](guide:tracking-not-updating).
 
 **Uszkodzony karton:** możesz przyjąć paczkę, ale poproś kuriera o odnotowanie szkody w skanerze (odbiór z zastrzeżeniem). **Uszkodzona zawartość w nienaruszonym kartonie:** zgłoś reklamację przez [formularz reklamacyjny PPL](https://www.ppl.cz/en?form=claim) w ciągu 7 dni kalendarzowych od doręczenia, dołączając zdjęcia przesyłki, zawartości, wypełnienia, opakowania ze wszystkimi etykietami oraz fakturę zakupu. Kompletne i udokumentowane reklamacje PPL rozpatruje w ciągu 30 dni.
 
@@ -94,7 +94,7 @@ Tak, mojePPL na Androida i iOS. Pozwala śledzić paczki, ustawić ulubiony punk
 
 ### Czym różni się PPL shop od PPL boxa?
 
-PPL shop to partnerski sklep wydający paczki w godzinach otwarcia (7 dni przechowywania). PPL box to samoobsługowy automat czynny 24/7, przyjmujący wyłącznie płatność kartą (72 godziny, z możliwością przedłużenia w mojePPL).
+PPL shop to partnerski sklep wydający paczki w godzinach otwarcia (przechowuje je 7 dni otwarcia). PPL box to samoobsługowy automat czynny 24/7, przyjmujący wyłącznie płatność kartą (72 godziny, z możliwością przedłużenia w mojePPL).
 
 ### Czy PPL to to samo co DHL?
 

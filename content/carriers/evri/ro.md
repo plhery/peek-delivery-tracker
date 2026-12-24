@@ -3,7 +3,7 @@ title: Urmărire Evri: statusuri, ParcelShop și livrări ratate
 description: Urmărește un colet Evri sau o livrare la ParcelShop (fostul Hermes UK): cod de 16 caractere, fuziunea Evri Group / DHL, noreply.priority@evri.com și 0330 808 5456.
 slug: evri-tracking
 published: 2026-11-28
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Evri este curierul britanic cunoscut anterior ca Hermes UK (redenumit în martie 2022) și face acum parte din Evri Group în urma fuziunii sale din octombrie 2025 cu DHL eCommerce UK (păstrat ca rețea separată, în curs de redenumire în Evri Premium). Urmărește un colet la domiciliu, la Locker sau la ParcelShop pe [evri.com](https://www.evri.com/track-a-parcel) cu numărul de urmărire de 16 caractere sau numărul de 8 cifre de pe avizul de livrare, ori lipește codul de bare sau linkul de mai sus. Pentru probleme nerezolvate de Customer Services (0330 808 5456, e-mail sau chat în aplicația Evri), butonul „Tell us straight” al Evri trimite un e-mail echipei sale de conducere la noreply.priority@evri.com.
@@ -64,7 +64,7 @@ Evri afișează aceste canale pentru Marea Britanie (citite la 17 decembrie 2026
 
 - **Chat** cu un consultant în aplicația Evri, după ce te autentifici (More, apoi Get help & support).
 - **E-mail** 24/7 cu butonul „Email us” de pe [evri.com/contact-us](https://www.evri.com/contact-us), cu răspuns în cel mult 4 ore lucrătoare.
-- **Telefon** 0330 808 5456, deschis 24/7, cu consultanți de luni până vineri 8:00–16:00 și sâmbătă 8:00–14:00 (alte pagini Evri indică alt program). Ține la îndemână numărul de urmărire, numărul chitanței ParcelShop (`P` și șapte cifre) sau numărul de pe aviz: fără niciunul dintre ele, Evri spune că s-ar putea să nu reușești să iei legătura. Mai întâi răspunde un asistent vocal, iar Evri revine cu un răspuns în 24 de ore sau mai puțin. GOV.UK arată că numerele 03 costă aproximativ la fel ca numerele 01 și 02.
+- **Telefon** 0330 808 5456, deschis 24/7, cu consultanți de luni până vineri 8:00–16:00 și sâmbătă 8:00–14:00 (ora Regatului Unit; alte pagini Evri indică alt program). Ține la îndemână numărul de urmărire, numărul chitanței ParcelShop (`P` și șapte cifre) sau numărul de pe aviz: fără niciunul dintre ele, Evri spune că s-ar putea să nu reușești să iei legătura. Mai întâi răspunde un asistent vocal, iar Evri revine cu un răspuns în 24 de ore sau mai puțin. GOV.UK arată că numerele 03 costă aproximativ la fel ca numerele 01 și 02.
 - **Tell us straight:** dacă Customer Services nu te-a putut ajuta, trimite un e-mail la noreply.priority@evri.com cu acest subiect pentru a ajunge la echipa de conducere a Evri.
 
 > E-mailurile Evri vin de obicei de la @evri.com, @hermes-europe.co.uk sau @myhermes.co.uk; lista sa completă adaugă @custhelp.com, @globalco.uk, @globaleco.app și subdomeniile tuturor celor șase. SMS-urile sale vin doar de la „Evri”, niciodată de la un număr de mobil, nu îți cer niciodată să reprogramezi o livrare, să plătești pentru asta sau să instalezi o aplicație și trimit doar către linkuri de urmărire `evri.link`, despre care Evri spune că pot fi totuși falsificate. Redirecționează gratuit un SMS suspect la 7726. Mai multe în [SMS-uri frauduloase despre colete](guide:delivery-scam-texts) (în engleză).

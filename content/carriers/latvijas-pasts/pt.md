@@ -3,7 +3,7 @@ title: Seguimento Latvijas Pasts: números, estados e cacifos
 description: Acompanha uma encomenda Latvijas Pasts (correios da Letónia): formato do código, significado dos estados, cacifos, entregas falhadas e contactos.
 slug: seguimento-latvijas-pasts
 published: 2026-11-23
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 A Latvijas Pasts é o operador postal estatal da Letónia e dispõe da maior rede de cacifos de encomendas do país. Podes acompanhar um envio em [mans.pasts.lv/track](https://mans.pasts.lv/track?locale=en-GB) — que abre em letão e tem seletor de idioma (incluindo inglês) — ou colar o número na caixa acima. O código vem na mensagem de envio da loja ou do remetente, ou no SMS do estafeta antes da entrega.
@@ -70,7 +70,7 @@ Se o rastreador devolver `No information received on the tracking of the postal 
 
 **Estação postal ou Customer Centre.** Recebes um SMS ou aviso em papel com o posto exato. Leva documento de identificação válido; a carta de condução serve para envios registados ou segurados até 150 €. Podes levantar sem o aviso se souberes o número de envio, ou ligar para o número no aviso para pedir entrega ao domicílio pagando a taxa no ato da entrega. Outra pessoa pode levantar com a tua autorização e respetivo passaporte ou cartão de cidadão. Em registados ou segurados segue segundo aviso aos 5 dias, e devolução ao remetente após 30 dias do primeiro aviso. Se a etiqueta de uma loja estrangeira só tiver parte do teu nome, leva documento de identificação e comprovativo da compra.
 
-**Redirecionamento.** Se o remetente deu o teu telemóvel ou subscreveste notificações SMS, a mensagem traz um link para redirecionar o volume para um cacifo (0,00 €, IVA incluído), um centro de atendimento (1,89 €, IVA incluído), outra morada por estafeta (4,99 €, IVA incluído) ou o serviço gratuito «Postman at home» onde exista. Não é possível redirecionar envios já dentro de um cacifo ou sob controlo aduaneiro, registados ou segurados com prova de entrega para cacifo, envios à cobrança maiores que 38 × 38 × 58 cm para cacifo ou envios sem número de telefone. Ao ativar os avisos SMS podes também escolher um cacifo favorito.
+**Redirecionamento.** Se o remetente deu o teu telemóvel ou subscreveste notificações SMS, a mensagem traz um link para redirecionar o volume para um cacifo (1,39 €, IVA incluído), um centro de atendimento (1,89 €, IVA incluído), outra morada por estafeta (4,99 €, IVA incluído) ou o serviço gratuito «Postman at home» onde exista. Não é possível redirecionar envios já dentro de um cacifo ou sob controlo aduaneiro, registados ou segurados com prova de entrega para cacifo, envios à cobrança ou maiores que 38 × 38 × 58 cm para cacifo ou envios sem número de telefone. Ao ativar os avisos SMS podes também escolher um cacifo favorito.
 
 ## Encomenda Latvijas Pasts perdida, danificada ou atrasada
 

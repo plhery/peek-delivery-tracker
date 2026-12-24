@@ -3,7 +3,7 @@ title: Colis Privé suivi : statuts, relais et service client
 description: Suivi Colis Privé en France, en Belgique et au Luxembourg : le numéro de 12 caractères et le code postal, chaque statut, les relais et qui contacter.
 slug: suivi-colis-prive
 published: 2026-10-10
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Colis Privé est un transporteur de colis français pour les boutiques en ligne, qui livre en France, en Belgique et au Luxembourg, à domicile ou en point relais. Pour suivre ton colis, saisis son numéro de 12 caractères et le code postal de livraison sur [colisprive.fr](https://colisprive.fr/) (France) ou [colisprive.be](https://colisprive.be/) (Belgique, Luxembourg). Le numéro arrive dans l'e-mail de la boutique ou dans les notifications de Colis Privé. Rapprochés à l'été 2026, Colis Privé et [Paack](carrier:paack) passent sous une marque commune, Paack, déployée progressivement à partir de janvier 2027, selon l'annonce de Colis Privé du 16 octobre 2026.
@@ -71,7 +71,7 @@ Selon les pages de Colis Privé :
 
 Aucune page de Colis Privé ne donne de moyen de joindre le livreur.
 
-> Colis Privé ne te demandera jamais de payer pour suivre un colis, de donner tes coordonnées bancaires par e-mail ou SMS, ni d'appeler un numéro surtaxé. En France, transfère un SMS suspect au 33700 ; en Belgique, signale-le à suspect@safeonweb.be.
+> Colis Privé ne te demandera jamais de payer pour suivre un colis, de donner tes coordonnées bancaires par e-mail ou SMS, ni d'appeler un numéro surtaxé. En France, transfère un SMS suspect au 33700 ; en Belgique, signale-le à suspect@safeonweb.be. En décembre 2026, Colis Privé a annoncé un accès non autorisé aux noms, prénoms et adresses postales de certains destinataires ; aucune donnée bancaire n'est concernée ([son communiqué](https://colisprive.fr/)). Un faux message qui réclame de l'argent ou des informations peut donc paraître plus crédible que d'habitude.
 
 ## Suivre un colis Colis Privé avec Peek
 

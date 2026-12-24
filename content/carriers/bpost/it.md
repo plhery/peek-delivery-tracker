@@ -3,7 +3,7 @@ title: Tracciamento bpost: codice a barre, stati e punti di ritiro
 description: Traccia un pacco bpost dal o verso il Belgio: formati del codice a barre, stati in inglese su Track & Trace, tempi dei locker bbox e contatti.
 slug: bpost-tracciamento
 published: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 bpost è l'operatore postale del Belgio e il marchio del gruppo bnode (ex bpostgroup da dicembre 2025) per le consegne dell'ultimo miglio in Belgio e nei Paesi Bassi. Segui il tuo pacco sul [Track & Trace di bpost](https://track.bpost.cloud/), nell'app My bpost oppure incollando il codice qui sopra. Trovi il codice a barre nell'e-mail di spedizione del negozio, nel messaggio di bpost, sull'etichetta o sull'avviso nella cassetta postale.
@@ -71,7 +71,7 @@ Se compare `Item arrived at the distribution center - Item can't be assigned to 
 
 ## Assistenza clienti bpost e mediazione postale
 
-- **Telefono:** `02 278 51 26` sulle pagine in inglese/olandese (`+32 2 278 51 26` dall'estero) e `02 278 51 27` in francese/tedesco; lun.–ven. 08:00–12:30 e 13:00–18:00, sab. 09:00–13:00 (tariffa zonale).
+- **Telefono:** `02 278 51 26` sulle pagine in inglese/olandese (`+32 2 278 51 26` dall'estero) e `02 278 51 27` in francese/tedesco; lun.–ven. 08:00–12:30 e 13:00–18:00, sab. 09:00–13:00, ora belga (tariffa zonale).
 - **Chat e sportelli:** chat su pagine come Track & Trace (senza orari pubblicati) e sportelli Post Office, Post Point o Parcel Point.
 - **Posta (senza francobollo in Belgio):** `bpost, Box 5000, 1000 Brussels`.
 

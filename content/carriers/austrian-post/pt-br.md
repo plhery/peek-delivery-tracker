@@ -3,7 +3,7 @@ title: Rastreamento Austrian Post: códigos, status e retirada
 description: Rastreie encomendas da Austrian Post (Correios da Áustria): formatos de 22 dígitos e AT, status em alemão e inglês, aviso amarelo, Poststation e contatos.
 slug: rastreamento-austrian-post
 published: 2026-11-25
-updated: 2026-11-29
+updated: 2026-12-24
 ---
 
 A Austrian Post (Österreichische Post AG, com sede em Viena) é a empresa postal da Áustria. Rastreie uma encomenda em post.at, que tem versão em inglês, no Post App, ou colando o código na caixa acima. O código vem da loja que enviou o pacote, da notificação eletrônica da Austrian Post ou do aviso amarelo deixado após uma entrega não realizada.
@@ -61,7 +61,7 @@ As páginas de ajuda usam status resumidos como `Item in distribution`, enquanto
 
 **Post Empfangsbox.** O entregador deixa um aviso cujo código de barras abre a caixa de encomendas do seu prédio uma única vez, então retire o pacote na hora.
 
-**Alfândega.** A Austrian Post declara encomendas vindas de fora da UE e cobra IVA de importação, direito aduaneiro e sua taxa própria na entrega ou na agência. Desde 1º de julho de 2026, encomendas de até €150 pagam taxa alfandegária fixa de €3 por tipo de produto, e desde 1º de novembro de 2026 incide também a taxa de manuseio da União de €2 por tipo de produto em compras online, qualquer que seja o valor. Veja mais em [encomendas retidas na alfândega](guide:customs).
+**Alfândega.** A Austrian Post declara encomendas vindas de fora da UE e cobra IVA de importação, direito aduaneiro e sua taxa própria na entrega ou na agência. [Essa taxa própria](https://www.post.at/en/p/c/import) é de €6 para mercadorias de até €150 (não é cobrada se a loja usar o IOSS), €12 até €1.000 e €36 acima disso; se a Austrian Post precisar entrar em contato com você por falta de dados, somam-se €28,80 de processamento e armazenagem. Em encomendas com mais de 10 kg e envios EMS, ainda se soma o IVA. Desde 1º de julho de 2026, encomendas de até €150 pagam taxa alfandegária fixa de €3 por tipo de produto, e desde 1º de novembro de 2026 incide também a taxa de manuseio da União de €2 por tipo de produto em compras online, qualquer que seja o valor. Veja mais em [encomendas retidas na alfândega](guide:customs).
 
 ## Encomenda Austrian Post atrasada, extraviada ou danificada
 
@@ -79,7 +79,7 @@ O remetente é o cliente da Austrian Post, portanto deve ser seu primeiro contat
 
 Canais informados nas páginas da Austrian Post:
 
-- **Telefone para clientes particulares:** +43 800 010 100, segunda a sexta das 7h às 19h e sábado das 8h às 13h.
+- **Telefone para clientes particulares:** +43 800 010 100, segunda a sexta das 7h às 19h e sábado das 8h às 13h. Para as Poststation e outros terminais de autoatendimento: +43 800 01 01 01, segunda a sexta das 7h às 20h e sábado das 8h às 20h.
 - **Formulário online:** disponível 24 horas na [página de contato em post.at](https://www.post.at/k/f/kontaktformular).
 - **E-mail:** não há endereço de e-mail para destinatários.
 
@@ -91,7 +91,7 @@ O [Peek](/) reconhece na hora como Austrian Post um código internacional termin
 
 O Peek mostra o status, o histórico com cada unidade no mapa, peso, dimensões, horário de entrega e previsão de entrega (dia, intervalo de dias ou janela de horário) enquanto o envio está aceito ou em distribuição; ao sair para entrega, exibe apenas a janela horária do dia. Os horários aparecem no fuso horário do seu aparelho; em peektracker.com e nos aplicativos iPhone e Android, o histórico termina com "Horários no seu fuso horário:" e o nome dele. Ele indica quando está pronto para retirada, mas sem mostrar o local nem o remetente. Os textos aparecem em alemão, como enviados pela Austrian Post, então um pacote entregue mostra `Sendung wurde zugestellt`.
 
-Enquanto você mantém a encomenda aberta, ou no dia da entrega com alertas ligados, o Peek verifica até a cada 10 minutos — ou a cada 2 minutos no dia em que a Austrian Post registra a saída para entrega, a partir das 6h locais ou, se houver janela horária, meia hora antes de ela abrir — enquanto o rastreador da própria Austrian Post responde; nos demais momentos, e após dois dias sem novidades (12 horas enquanto ainda mostrar "Etiqueta criada" ou "Recebida pela transportadora"), verifica a cada hora, e a cada 6 horas após sete dias sem novidades em "Etiqueta criada". Quando apenas serviços de rastreamento respondem, consulta a cada hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos no dia da entrega enquanto o pacote estiver aberto ou com alertas ligados. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega. Pode notificar cada movimentação, apenas etapas importantes (incluindo alfândega) ou só no dia da entrega. Após `Übergabe an Zustellpartner` em um código de 22 dígitos, o Peek não acompanha a parceira. Números postais de outros correios passam à Austrian Post assim que ela exibir um evento ao menos tão recente quanto o último da origem, quando a origem indica Áustria como destino ou, sem destino informado, enquanto você acompanha da Áustria; um número postal AT acompanhado de outro país segue a mesma regra para os correios locais (DHL na Alemanha, La Poste na França), e o Peek passa a seguir o ritmo da empresa que entrega.
+O Peek verifica uma encomenda da Austrian Post no máximo uma vez por hora, mesmo com ela aberta na tela. Só no dia em que ela sai para entrega a verificação é feita até a cada 20 minutos, enquanto você a mantém aberta ou com alertas ligados. Quando apenas serviços de rastreamento respondem, passa a ser a cada 3 horas após um dia sem novidades e, após sete dias sem novidades em "Etiqueta criada", a cada 6 horas. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega. Pode notificar cada movimentação, apenas etapas importantes (incluindo alfândega) ou só no dia da entrega. Após `Übergabe an Zustellpartner` em um código de 22 dígitos, o Peek não acompanha a parceira. Números postais de outros correios passam à Austrian Post assim que ela exibir um evento ao menos tão recente quanto o último da origem, quando a origem indica Áustria como destino ou, sem destino informado, enquanto você acompanha da Áustria; um número postal AT acompanhado de outro país segue a mesma regra para os correios locais (DHL na Alemanha, La Poste na França), e o Peek passa a seguir o ritmo da empresa que entrega.
 
 ## Perguntas frequentes sobre o rastreamento Austrian Post
 

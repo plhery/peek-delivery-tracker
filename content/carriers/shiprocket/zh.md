@@ -3,7 +3,7 @@ title: Shiprocket 物流查询：AWB 单号、状态与退回（RTO）说明
 description: 查询印度 Shiprocket 与 ShiprocketX 包裹：了解 AWB 单号格式、各状态含义、未妥投（NDR）与退回（RTO）规则及客服渠道。
 slug: shiprocket-tracking
 published: 2026-11-26
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 总部位于印度古鲁格拉姆（Gurugram）的 Shiprocket 是一个物流聚合平台而非自营快递公司：网店卖家通过它在 Delhivery、Blue Dart 或 Xpressbees 等快递公司下单发货，而 Shiprocket 为买家提供追踪页面。ShiprocketX 则是其面向印度发往海外包裹的跨境服务。你可以在 [Shiprocket 追踪页面](https://www.shiprocket.in/shipment-tracking/) 使用 AWB 单号、订单 ID 或手机号查询，也可打开卖家发来的 shiprocket.co 链接，或直接把单号粘贴到上方输入框。Shiprocket 表示订单确认后会通过邮件和短信向你发送 AWB。
@@ -69,7 +69,7 @@ NDR（non-delivery report，未妥投报告）表示快递员未能成功派送�
 
 ## Shiprocket 客服电话与联系方式
 
-- **电话：** 9643887070、9711451060 与 8510042020（印度号码，海外加拨 +91）。Shiprocket 追踪网站将这三个号码及在线聊天列为追踪问题求助渠道并称全天候 24/7 支持；其联系页面则标注相同号码的服务时间为印度时间 9:00–21:00。
+- **电话：** 9643887070、9711451060 与 8510042020（印度号码，海外加拨 +91）。Shiprocket 追踪网站将这三个号码及在线聊天列为追踪问题求助渠道并称全天候 24/7 支持；其联系页面则标注相同号码的服务时间为印度时间 9:00–19:00。
 - **电子邮箱：** support@shiprocket.in。
 - **升级投诉：** 普通客服在 5 个工作日内答复；如未获解决，可依次写信至 escalation@shiprocket.com 和 grievance@shiprocket.com，两者均在 3 个工作日内答复。
 

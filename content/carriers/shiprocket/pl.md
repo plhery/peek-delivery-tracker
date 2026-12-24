@@ -3,7 +3,7 @@ title: Śledzenie Shiprocket: numery AWB, statusy i RTO
 description: Śledź paczkę Shiprocket lub ShiprocketX: format AWB, znaczenie statusów, nieudane doręczenia (NDR), RTO i kontakt.
 slug: sledzenie-shiprocket
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Shiprocket z siedzibą w Gurugram to indyjska platforma wysyłkowa, a nie firma kurierska: sprzedawcy internetowi nadają przez nią paczki u kurierów takich jak Delhivery, Blue Dart czy Xpressbees, a Shiprocket udostępnia kupującemu stronę śledzenia. ShiprocketX to jej usługa wysyłek z Indii za granicę. Przesyłkę sprawdzisz na [stronie śledzenia Shiprocket](https://www.shiprocket.in/shipment-tracking/) po numerze AWB, ID zamówienia lub numerze telefonu, przez link `shiprocket.co` od sprzedawcy albo w polu powyżej. Shiprocket podaje, że wysyła AWB e-mailem i SMS-em po potwierdzeniu zamówienia.
@@ -71,7 +71,7 @@ Gdy paczka wraca, poproś sprzedawcę o nową wysyłkę lub zwrot pieniędzy. Zo
 
 Dane publikowane przez Shiprocket:
 
-- **Telefon:** 9643887070, 9711451060 i 8510042020 (numery indyjskie, +91 z zagranicy). Strona śledzenia podaje je dla problemów ze śledzeniem wraz z czatem na żywo jako wsparcie 24/7; strona kontaktu podaje te same numery w godzinach 9:00–21:00 (czasu indyjskiego).
+- **Telefon:** 9643887070, 9711451060 i 8510042020 (numery indyjskie, +91 z zagranicy). Strona śledzenia podaje je dla problemów ze śledzeniem wraz z czatem na żywo jako wsparcie 24/7; strona kontaktu podaje te same numery w godzinach 9:00–19:00 (czasu indyjskiego).
 - **E-mail:** support@shiprocket.in.
 - **Eskalacja:** wsparcie odpowiada w ciągu 5 dni roboczych. Jeśli sprawa pozostaje nierozwiązana, napisz na escalation@shiprocket.com, a potem na grievance@shiprocket.com — oba zespoły odpowiadają w ciągu 3 dni roboczych.
 

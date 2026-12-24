@@ -1,9 +1,9 @@
 ---
 title: Rastreamento CouriersPlease: códigos, status e ajuda
-description: Rastreie um pacote CouriersPlease na Austrália: códigos CP, estimativa de 1–3 dias úteis em áreas metro, pontos HUBBED (7 dias), reentrega e telefone 1300.
+description: Rastreie um pacote CouriersPlease na Austrália: códigos CP, estimativa de 1–3 dias úteis em áreas metro, pontos HUBBED (7 dias), reentrega e contato.
 slug: rastreamento-couriersplease
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-24
 ---
 
 A CouriersPlease (parte do FMH Group) entrega encomendas em áreas metropolitanas e regionais da Austrália por meio de parceiros franqueados locais (Franchise Partners). Rastreie seu pacote informando o número de remessa (consignment number, geralmente iniciado por `CP`) na [página de rastreamento da CouriersPlease](https://www.couriersplease.com.au/tools-track) ou colando-o no campo acima. O número de remessa aparece no e-mail de envio da loja ou nos e-mails da CouriersPlease enviados por noreply@couriersplease.com.au.
@@ -70,8 +70,8 @@ Estas são as redações da Central de Ajuda, na ordem em que costumam aparecer:
 
 Canais da CouriersPlease:
 
-- **Telefone:** 1300 36 1000, para dúvidas que a Central de Ajuda não responda. Tenha o consignment number em mãos. Não há horário de atendimento publicado.
-- **Central de Ajuda:** [support.couriersplease.com.au](https://support.couriersplease.com.au/hc/en-au), além de chat com Assistente Virtual em couriersplease.com.au.
+- **Assistente Virtual:** o chat em [couriersplease.com.au](https://www.couriersplease.com.au/faqs) é o caminho até o Suporte; tenha o consignment number em mãos. A página de contato da CouriersPlease não traz mais telefone para dúvidas sobre pacotes.
+- **Central de Ajuda:** [support.couriersplease.com.au](https://support.couriersplease.com.au/hc/en-au).
 - **Intérprete:** TIS National no 131 450, 24 horas por dia, 7 dias por semana.
 
 > A CouriersPlease afirma que nunca pede alteração de dados bancários. Seus e-mails vêm de noreply@couriersplease.com.au e seus SMS de `Courierspls`. Em caso de dúvida, apague a mensagem e rastreie em couriersplease.com.au.
@@ -104,11 +104,11 @@ Em vez de armários, a CouriersPlease usa mais de 3.000 pontos de coleta HUBBED.
 
 ### Como agendar reentrega ou retirada no depósito da CouriersPlease?
 
-Agende uma reentrega em couriersplease.com.au/book/redelivery em até 6 dias úteis usando o consignment number ou o número do cartão (a entrega geralmente ocorre em 1 a 2 dias úteis), ou peça ao Suporte para agendar retirada no depósito local em até 5 dias úteis com documento com foto.
+Agende uma reentrega em couriersplease.com.au/book/redelivery em até 6 dias úteis usando o consignment number ou o número do cartão (a entrega geralmente ocorre em 1 a 2 dias úteis), ou peça ao Suporte a retirada no depósito: espere a confirmação de que o pacote está pronto e retire-o em até 5 dias úteis, com documento com foto.
 
 ### Qual é o telefone da CouriersPlease e como contestar uma entrega?
 
-Ligue para 1300 36 1000 (ou TIS National 131 450 para intérprete) ou use o Assistente Virtual e a Central de Ajuda em support.couriersplease.com.au. Relate entregas não recebidas em até 14 dias úteis da leitura de entrega e peça ao remetente para abrir reclamações por danos em até 14 dias úteis.
+A página de contato da CouriersPlease não traz mais telefone para dúvidas sobre pacotes. Use o Assistente Virtual em couriersplease.com.au para chegar ao Suporte (intérprete: TIS National, 131 450). Relate entregas não recebidas em até 14 dias úteis da leitura de entrega e peça ao remetente para abrir reclamações por danos em até 14 dias úteis.
 
 :::sources
 - [CouriersPlease Help Centre: What do the tracking statuses on my parcel mean?](https://support.couriersplease.com.au/hc/en-au/articles/61769208923673-What-do-the-tracking-statuses-on-my-parcel-mean) – textos e significados dos status, prazo de 14 dias úteis para contestação
@@ -133,7 +133,7 @@ Ligue para 1300 36 1000 (ou TIS National 131 450 para intérprete) ou use o Assi
 - [CouriersPlease Help Centre: How do I get proof of delivery for my parcel?](https://support.couriersplease.com.au/hc/en-au/articles/31356692166169-How-do-I-get-proof-of-delivery-for-my-parcel) – foto ou assinatura, até 1 hora
 - [CouriersPlease Help Centre: How do I lodge a claim for a damaged parcel?](https://support.couriersplease.com.au/hc/en-au/articles/31316595981849-How-do-I-lodge-a-claim-for-a-damaged-parcel) – destinatário contata o remetente, 14 dias úteis
 - [CouriersPlease: Parcel Protect domestic cover](https://www.couriersplease.com.au/parcel-protect-domestic-cover) – AUD 1.000 e AUD 100, exclusão de ATL
-- [CouriersPlease Help Centre: How can I contact CouriersPlease?](https://support.couriersplease.com.au/hc/en-au/articles/31862664565529-How-can-I-contact-CouriersPlease) – telefone 1300 36 1000
+- [CouriersPlease Help Centre: How can I contact CouriersPlease?](https://support.couriersplease.com.au/hc/en-au/articles/31862664565529-How-can-I-contact-CouriersPlease) – Assistente Virtual para dúvidas sobre pacotes
 - [CouriersPlease Help Centre: How can I access an interpreting service?](https://support.couriersplease.com.au/hc/en-au/articles/31617439158937-How-can-I-access-an-interpreting-service) – TIS National 131 450
 - [CouriersPlease: Phishing Scam Information](https://www.couriersplease.com.au/scam-protection) – remetente oficial de e-mail e SMS, dados bancários
 - [CouriersPlease: Our Story](https://www.couriersplease.com.au/our-story) – FMH Group, Franchise Partners

@@ -3,7 +3,7 @@ title: Posti praćenje pošiljke: JJFI broj, statusi i paketomati
 description: Pratite Posti (SmartPosti) pošiljku u Finskoj: JJFI format broja, značenje statusa, rok čuvanja 5 dana u paketomatu, OmaPosti, carina i telefon 0100 5577.
 slug: posti-pracenje-posiljke
 published: 2026-11-27
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Posti je finski nacionalni poštanski i paketni prijevoznik (a u Estoniji, Latviji i Litvi posluje pod imenom SmartPosti). Svoju `JJFI` pošiljku, preporučenu pošiljku s nastavkom `…FI` ili dolazni inozemni poštanski paket možete pratiti na engleskom na [posti.fi/en/tracking](https://www.posti.fi/en/tracking), u aplikaciji OmaPosti ili tako da zalijepite broj pošiljke u polje iznad. Broj pošiljke (item ID) dobivate od pošiljatelja ili u Postijevoj obavijesti o prispijeću putem OmaPosti aplikacije, SMS-a ili e-pošte.
@@ -68,7 +68,7 @@ Status `Item accepted from transport` zbunjuje mnoge korisnike. Posti objašnjav
 
 **Oštećeno.** Recite dostavljaču prilikom uručenja, fotografirajte pošiljku, ispunite Postijev obrazac za oštećenu pošiljku i obavijestite pošiljatelja.
 
-**Carina.** Paket izvan EU-a (ili s područja EU-a izvan porezne zone, poput Ålandskih ili Kanarskih otoka) može zahtijevati carinjenje prije dostave na stranici finske carine ili u OmaPostiju. U Postijevom skladištu čeka 20 dana, nakon čega se vraća. Kad se pri carinjenju plaćaju porezi, Posti naplaćuje naknadu za obradu od 3,10 € (3,30 € u poslovnici), koja se plaća na Postijevoj vlastitoj stranici. Od 1. studenoga 2026. finska carina također naplaćuje 2 € po stavci robe za internetske kupnje. Za kupnje ispod 150 € kod kojih je trgovina naplatila PDV na blagajni (IOSS), carinjenje obavlja pošiljatelj i pri dolasku ne plaćate ništa; ako nedostaju podaci o plaćanju carine i naknade, Posti vraća paket pošiljatelju. Trenutačne naknade navedene su na [Postijevoj stranici o carinjenju](https://www.posti.fi/en/receiving/customs-clearance).
+**Carina.** Paket izvan EU-a (ili s područja EU-a izvan porezne zone, poput Ålandskih ili Kanarskih otoka) može zahtijevati carinjenje prije dostave na stranici finske carine ili u OmaPostiju. U Postijevom skladištu čeka 20 dana, nakon čega se vraća. Kad se pri carinjenju plaćaju porezi, Posti naplaćuje naknadu za obradu od 3,10 € (3,30 € u poslovnici), koja se plaća na Postijevoj vlastitoj stranici. Od 1. srpnja 2026. na kupnje izvan EU-a do 150 € plaća se i carina od 3 € po stavci robe, a od 1. studenoga 2026. finska carina naplaćuje još 2 € po stavci robe za internetske kupnje. Za kupnje ispod 150 € kod kojih je trgovina naplatila PDV na blagajni (IOSS), carinjenje obavlja pošiljatelj i pri dolasku ne plaćate ništa. Ako trgovina nije poslala sve carinske podatke, paket carinite sami i ponovno plaćate PDV; ako nedostaju podaci o plaćanju carine i naknade, Posti vraća paket pošiljatelju. Trenutačne naknade navedene su na [Postijevoj stranici o carinjenju](https://www.posti.fi/en/receiving/customs-clearance).
 
 > Posti nikada ne šalje poveznicu za plaćanje carine ili naknade za obradu. Lažna poruka može sadržavati čak i pravi broj za praćenje: izbrišite je bez otvaranja poveznice.
 

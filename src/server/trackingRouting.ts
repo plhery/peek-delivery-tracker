@@ -1482,7 +1482,10 @@ export class TrackingRouter {
         failure.count = previous.count;
         failure.retry_at = iso(Math.max(now().getTime() + retryAfterMs, millis(previous.retry_at)));
       }
-      state.failures[provider] = failure;
+      // The earlier answer also stands as the carrier's last word on the number, so the next refresh asks it again. One
+      // that refuses, or that names a wait, is left alone until its wait is over.
+      state.failures[provider] = nothingEarly && provider === askedEarly && previous && kind === 'transport' && !retryAfterMs
+        ? previous : failure;
       // A provider sent the parcel's own postcode that asks for one all the same asks its owner to check it, in the
       // carrier's field. One sent the postcode given it in a field of its own beside the parcel's asks nothing.
       if (universalSource && kind === 'input_required' && !servedInputRequest(askingCarrier(error), requestCountry())) {

@@ -591,7 +591,7 @@ describe('a refresh by hand of a parcel its carrier does not know yet', () => {
   it.each<[string, () => Error, string]>([
     ['a rate limit', () => new UpstreamHttpError('La Poste', 429), 'rate_limited'],
     ['a bot check', () => new ChallengeError('La Poste', 'challenged'), 'verification'],
-    ['a lost connection', () => new Error('reset'), 'transport'],
+    ['a lost connection', () => new Error('reset'), 'not_found'],
   ])('leaves them as they were when it meets %s, which says nothing of the number', async (_, error, kind) => {
     for (const streak of [4, 0]) {
       const run = setup();
@@ -603,6 +603,21 @@ describe('a refresh by hand of a parcel its carrier does not know yet', () => {
       expect(kept(missedCheck)).toMatchObject({ count: 4, kind, retry_at: HELD });
       expect(missedCheck.routing.consecutive_failures).toBe(streak);
     }
+  });
+
+  it.each<[string, () => Error, number]>([
+    ['again after a lost connection', () => new Error('reset'), 2],
+    ['not again after a bot check', () => new ChallengeError('La Poste', 'challenged'), 1],
+    ['not again after a rate limit', () => new UpstreamHttpError('La Poste', 429), 1],
+  ])('the next refresh asks the carrier %s', async (_, error, asks) => {
+    const run = setup();
+    run.direct.mockRejectedValue(error());
+    const first = await missed(refresh(run), pending());
+    const parcel = { ...pending(), carrier_data: { routing: JSON.parse(JSON.stringify(first.routing)) as JsonObject } };
+    const second = await missed(refresh(run), parcel);
+    expect(run.direct).toHaveBeenCalledTimes(asks);
+    expect(kept(second)).toMatchObject({ count: 4, retry_at: HELD });
+    expect(second.routing.consecutive_failures).toBe(4);
   });
 
   it('waits longer when the carrier asks for it', async () => {

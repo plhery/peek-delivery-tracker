@@ -291,7 +291,8 @@ parcel, asks the parcel's own carrier again before a not-found or `no_history` w
 whoever refreshes often knows the parcel is on its way; one that withholds the scans of a parcel it
 knows keeps its wait. Finding nothing again, or a failure that says nothing of the number (a bot
 check, a rate limit, a lost connection), leaves the wait and the streak of missed checks as they
-were, but for a longer wait the carrier asks for. A carrier's not found within the hour
+were, but for a longer wait the carrier asks for. After a lost connection the next refresh asks it
+again; one that refused, or asked for a wait, is not asked again before the wait is over. A carrier's not found within the hour
 after it answered for the number itself (not a provider for it), the carrier confirmed for it with no failure since, is a passing
 miss, as a lost connection is (a load balancer's empty reply between full ones): it waits 15
 minutes, and the parcel keeps its stage, its confirmation, what the carrier planned and its

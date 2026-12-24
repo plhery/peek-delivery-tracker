@@ -8884,6 +8884,42 @@ describe('TrackingSyncService', () => {
     expect(await sync()).toEqual({ stage: 'in_transit', anomalies: [] });
   });
 
+  // A partner that replaces its latest scan with the next one (Evri, Poczta Polska) withdraws nothing; one that takes its
+  // delivery back, or a scan after it, still shows.
+  it.each<[string, string[], string[], string, string[]]>([
+    ['puts its delivery in the place of its round', ['posted', 'sorted', 'round', 'delivered'], ['delivered', 'sorted', 'posted'], 'delivered', []],
+    ['puts its return in the place of its round', ['posted', 'sorted', 'round', 'returned'], ['returned', 'posted'], 'returned', []],
+    ['no longer lists its delivery', ['posted', 'sorted', 'round', 'delivered'], ['round', 'sorted', 'posted'], 'delivered', ['terminal_stage_regression']],
+    ['is back at its acceptance after its delivery', ['posted', 'sorted', 'round', 'delivered'], ['posted'], 'delivered', ['terminal_stage_regression']],
+    ['lost its delivery and the scan before it while the parcel moved on', ['posted', 'sorted', 'delivered'], ['posted'], 'in_transit', ['scans_withdrawn']],
+    ['no longer lists its scan after its delivery', ['posted', 'sorted', 'delivered', 'depot'], ['delivered', 'sorted', 'posted'], 'delivered', ['scans_withdrawn']],
+  ])('reads a delivery partner that %s', async (_case, held, answered, stage, signalled) => {
+    const scans: Record<string, { time: string; description: string; stage: NonNullable<CarrierResult['current_stage']> }> = {
+      posted: { time: '2026-01-12T10:00:00Z', description: 'Item posted', stage: 'accepted' },
+      sorted: { time: '2026-01-12T11:00:00Z', description: 'Sorted', stage: 'in_transit' },
+      round: { time: '2026-01-12T12:00:00Z', description: 'On the round', stage: 'out_for_delivery' },
+      delivered: { time: '2026-01-12T13:00:00Z', description: 'Handed over', stage: 'delivered' },
+      returned: { time: '2026-01-12T13:00:00Z', description: 'Handed back to the sender', stage: 'returned' },
+      depot: { time: '2026-01-12T13:30:00Z', description: 'Sorted again', stage: 'in_transit' },
+    };
+    const client = { ...fakeClient(), acquireTrackingProvider: vi.fn(), finishTrackingProvider: vi.fn() };
+    const moved = { time: '2026-01-11T10:00:00Z', description: 'In transport', stage: 'in_transit' as const };
+    const origin: CarrierResult = { status: 'in_transit', destination_country: 'FI', delivery_carrier: 'posti', last_update: moved.time, events: [moved] };
+    const listed = answered.map((name) => scans[name]!);
+    const delivery: CarrierResult = { status: listed[0]!.stage === 'delivered' ? 'delivered' : 'in_transit', current_stage: listed[0]!.stage,
+      last_update: listed[0]!.time, events: listed };
+    const adapter = { fetch: vi.fn(async (carrier: string) => carrier === 'posti' ? delivery : origin), fetchUniversal: vi.fn() };
+    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => new Date('2026-01-12T16:00:00Z'));
+    const row = (carrier: string, scan: { time: string; description: string; stage: string }) => ({ stage: scan.stage, description: scan.description,
+      occurred_at: scan.time, provider_event_id: providerEventId(carrier, scan.time, '', scan.description) });
+    await service.syncPackage({ id: 'partner-replaces', carrier: 'la-poste', tracking_number: 'CW123456785FR', current_stage: stage,
+      carrier_data: { delivery_carrier: 'posti', active_tracking_carrier: 'posti' },
+      [STORED_EVENT_IDENTITIES]: [row('la-poste', moved), ...held.map((name) => row('posti', scans[name]!))] });
+    expect(client.completeSyncAttempt.mock.calls.at(-1)![1]).toMatchObject({ anomaly_codes: signalled });
+    const saved = client.updatePackage.mock.calls.at(-1)![1] as JsonObject;
+    expect(saved.current_stage ?? stage).toBe(stage);
+  });
+
   it.each([
     // The scraper reads the partner's order after the origin's leg as in transit, and alone as the label it is.
     ['its late label alone, the leg before it missing', 'in_transit', 'unchanged', ['scans_withdrawn'], []],

@@ -4223,11 +4223,15 @@ export class TrackingSyncService {
       // A delivery partner that falls behind scans of its own and no longer lists them withdraws scans the
       // same way (Posti back at its posting scan without its own scan in transit). The parcel holds its stage
       // anyway: this only signals it. The row of a stage the partner's summary showed is Peek's own
-      // (`observed_without_provider_timestamp`), no scan the partner lists or withdraws.
+      // (`observed_without_provider_timestamp`), no scan the partner lists or withdraws. Every row is past a delivery,
+      // a return or a problem (`stageRank`), so an answer in one of them withdraws only a scan later than all it lists:
+      // an earlier one made way for the next (Evri's and Poczta Polska's second round).
       const partnerScans = ownRows.filter((row) => row.observed_without_provider_timestamp !== true);
+      const partnerEvents = events.filter((event) => String(event.provider_event_id).startsWith(`${sourceCarrierId}:`));
       const partnerWithdrew = sourceCarrierId !== carrierId && typeof result.tracking_provider !== 'string'
-        && partnerScans.some((row) => !shown.has(String(row.provider_event_id)))
-        && listsFewer(events.filter((event) => String(event.provider_event_id).startsWith(`${sourceCarrierId}:`)), latest(partnerScans));
+        && partnerScans.some((row) => !shown.has(String(row.provider_event_id))
+          && (stageRank(selectedStage ?? 'pending') >= 0 || Date.parse(String(row.occurred_at ?? '')) > latest(partnerEvents)))
+        && listsFewer(partnerEvents, latest(partnerScans));
       const progressDisappeared = anomalies.includes('progress_disappeared');
       // A fallback that knows less is no error: what is saved stays, as with an older snapshot.
       const fallbackWithoutProgress = anomalies.includes('fallback_without_progress');

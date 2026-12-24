@@ -885,7 +885,7 @@ export type CarrierDecal = 'default' | 'dhl' | 'ups' | 'fedex' | 'dpd' | 'amazon
   | 'z-leading'
   | 'doordash'
   | 'ysd-post'
-  | 'jingshengxin' | 'parcellab' | 'temu' | 'ebay' | 'shein';
+  | 'jingshengxin' | 'parcellab' | 'temu' | 'ebay' | 'shein' | 'spaceship';
 
 /** A shop platform drawn as a carrier: the colour its card and truck take, and the truck's livery. */
 export interface ShopPlatformBrand {

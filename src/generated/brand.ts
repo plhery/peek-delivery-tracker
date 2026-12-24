@@ -1877,6 +1877,7 @@ export const CARRIER_DECALS: Record<string, CarrierDecal> = {
   "southeastern-freight-lines": "southeastern-freight-lines",
   "southwestern-motor-transport": "southwestern-motor-transport",
   "sp-express": "sp-express",
+  "spaceship": "spaceship",
   "spark-kz": "spark-kz",
   "spee-dee": "spee-dee",
   "speed-and-safe": "speed-and-safe",
@@ -2262,4 +2263,4 @@ export const CARRIER_TRUCK: TruckGeometry = {
   }
 };
 
-export const LIVERY_VERSION = "b3a871fdbe44";
+export const LIVERY_VERSION = "9d436e0c3062";

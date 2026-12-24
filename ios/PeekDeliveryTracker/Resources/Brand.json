@@ -1963,6 +1963,7 @@
     "southeastern-freight-lines": "southeastern-freight-lines",
     "southwestern-motor-transport": "southwestern-motor-transport",
     "sp-express": "sp-express",
+    "spaceship": "spaceship",
     "spark-kz": "spark-kz",
     "spee-dee": "spee-dee",
     "speed-and-safe": "speed-and-safe",
@@ -107276,6 +107277,27 @@
             [13.98, 13.1]
           ],
           "fill": "accent"
+        }
+      ],
+      "spaceship": [
+        {
+          "type": "polygon",
+          "d": "M14.07 8.45L14.07 8.12L15.3 8.12L15.3 4.6L6.7 4.6L6.7 8.45L7.93 9.75L7.93 10.08L6.7 10.08L6.7 13.6L15.3 13.6L15.3 9.75Z",
+          "points": [
+            [14.07, 8.45],
+            [14.07, 8.12],
+            [15.3, 8.12],
+            [15.3, 4.6],
+            [6.7, 4.6],
+            [6.7, 8.45],
+            [7.93, 9.75],
+            [7.93, 10.08],
+            [6.7, 10.08],
+            [6.7, 13.6],
+            [15.3, 13.6],
+            [15.3, 9.75]
+          ],
+          "fill": "#000000"
         }
       ],
       "spark-kz": [

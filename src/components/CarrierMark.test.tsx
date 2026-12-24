@@ -933,6 +933,7 @@ describe('carrier mark', () => {
     'doordash',
     'ysd-post',
     'jingshengxin',
+    'spaceship',
   ] as const)(
     'renders the declared decoration for %s', (id) => {
       const { container: mark } = render(<CarrierMark carrier={carrierInfo(id)} />);

@@ -28011,6 +28011,13 @@ export const CARRIER_LIVERIES: TruckLiveries = {
       "fill": "accent"
     }
   ],
+  "spaceship": [
+    {
+      "type": "polygon",
+      "d": "M14.07 8.45L14.07 8.12L15.3 8.12L15.3 4.6L6.7 4.6L6.7 8.45L7.93 9.75L7.93 10.08L6.7 10.08L6.7 13.6L15.3 13.6L15.3 9.75Z",
+      "fill": "#000000"
+    }
+  ],
   "spark-kz": [
     {
       "type": "polygon",

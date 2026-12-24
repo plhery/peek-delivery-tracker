@@ -1035,6 +1035,7 @@ describe('carrier brand', () => {
       'temu',
       'ebay',
       'shein',
+      'spaceship',
     ] as const) {
       for (const shape of SOURCE_DECALS[name]) {
         if (shape.type === 'circle') {

@@ -7,8 +7,10 @@ describe('a scan as a viewer reads it', () => {
   const scan = (stage: string, description: string, location: string | null = 'Example Town') => ({ stage, description, location, place: { name: 'x' } });
   const values = privateValues({ signed_by: 'A. Example', receiver_name: 'Ann Example', receiver_address: '12 Example Street', pickup_code: '48', other: 'Sorted' });
 
-  it('takes the recipient details of the carrier data, three characters or more', () => {
+  it('takes the recipient details of the carrier data, three characters or more, and a name of two in Chinese, Japanese or Korean', () => {
     expect(values).toEqual(['a. example', 'ann example', '12 example street']);
+    expect(privateValues({ courier_name: '示例', receiver_name: '예시', signed_by: 'Al', delivery_note: '示', receiver_address: '示例\n12 Example Street\nManchester' }))
+      .toEqual(['예시', '12 example street', '示例']);
     expect(privateValues(null)).toEqual([]);
   });
 
@@ -57,6 +59,7 @@ describe('a scan as a viewer reads it', () => {
     for (const words of ['Terminal Guatemalana', 'Anabel Depot', 'Banana 2']) expect(named(words, 'Ana')).toBe(false);
     expect(named('Guatemalana, for Ana', 'Ana')).toBe(true);
     expect(named('示例人名不在家', '示例人名')).toBe(true);
+    expect(named('快递员示例正在派件', '示例')).toBe(true);
     expect(named('예시이름님 부재', '예시이름')).toBe(true);
   });
 

@@ -25,17 +25,21 @@ interface Scan {
 
 /**
  * What tells a viewer's text apart from the owner's: the recipient details the parcel's carrier data holds,
- * each of three characters or more, found whatever their case. Of an address, only its street
- * (`streetLines`): a viewer reads the scans made in its town.
+ * each of three characters or more, or a name of two in Chinese, Japanese or Korean, found whatever their case. Of an
+ * address, only its street (`streetLines`): a viewer reads the scans made in its town.
  */
 export function privateValues(carrierData: unknown): string[] {
   if (!isRecord(carrierData)) return [];
   return PRIVATE_CARRIER_DATA.flatMap((key) => {
     const value = carrierData[key];
     if (typeof value !== 'string') return [];
-    return key === 'receiver_address' ? streetLines(value) : [value];
-  }).map((value) => value.trim().toLocaleLowerCase()).filter((value) => value.length >= 3);
+    const values = (key === 'receiver_address' ? streetLines(value) : [value]).map((part) => part.trim().toLocaleLowerCase());
+    return values.filter((part) => part.length >= 3 || (key !== 'receiver_address' && SHORT_NAME.test(part)));
+  });
 }
+
+/** A whole name in two characters, as many are in Chinese, Japanese and Korean. */
+const SHORT_NAME = /^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]{2}$/u;
 
 /**
  * An address without its town: the street comes first and the postcode and town last, on their own line, or on one line

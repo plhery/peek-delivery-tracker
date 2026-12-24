@@ -5,7 +5,7 @@ import { currentScan, EVENT_STAGE_ORDER, laterAtOneInstant, tieOrder } from '../
 import { recordPeekAiServed, recordPlaceCountryImplausible } from './metrics';
 import { captureOperationalError } from './observability';
 import { CARRIER_DEFINITIONS, classifyWording, RECIPIENT_ACTIONS, recipientAction, type CarrierId } from 'universal-parcel-scraper';
-import { scanTemplate, trackingLocationCountries, trackingPlace } from 'universal-parcel-scraper/app';
+import { scanTemplate, scanWords, trackingLocationCountries, trackingPlace } from 'universal-parcel-scraper/app';
 import { placesForEvents, type EventPoint } from 'universal-parcel-scraper/places';
 import { clockDay, placesApart, placeWithin, placeWords, scanDay, UNWORDED_STEP } from './eventIdentity';
 import { DIRECT_HISTORY, heldRows, providerCopies, providerCopyScans, toldLater } from './providerCopies';
@@ -66,6 +66,7 @@ function served(event: JsonObject, relayOf?: string, firstOfRun?: string, words:
   delete rest[RETURN_STATE];
   delete rest.provider_code;
   delete rest.written_at;
+  delete rest[STORED_WORDS];
   if (tieOrder(rest.tie_order) < 0) delete rest.tie_order;
   if (rest.timed_position !== true) delete rest.timed_position;
   return action ? { ...rest, recipient_action: action } : rest;
@@ -83,7 +84,8 @@ function servedTemplate(event: JsonObject): JsonObject | undefined {
   if (['', 'app', 'unknown'].includes(source) || !description || description === UNWORDED_STEP) return undefined;
   const relayed = typeof event.universal_provider === 'string' && event.universal_provider !== '';
   const providerCode = !relayed && typeof event.provider_code === 'string' ? event.provider_code : null;
-  const template = scanTemplate(source, { providerCode, description });
+  const template = scanTemplate(source, { providerCode, description })
+    ?? (typeof event[STORED_WORDS] === 'string' ? scanTemplate(source, { providerCode, description: event[STORED_WORDS] }) : undefined);
   return template ? { id: template.id, language: template.language } : undefined;
 }
 
@@ -273,6 +275,26 @@ function storedAhead(event: JsonObject): boolean {
   return storedAheadOf(event, event.stored_at);
 }
 
+/** The words a scan was stored with, beside the plainer ones it is shown in (`plainlyWorded`). The API returns none of them. */
+const STORED_WORDS = 'stored_words';
+
+/**
+ * A scan in the words its carrier's answer would have today (`scanWords`): one stored before the scraper read its wording
+ * so may name its place twice, tell its step in Chinese and in English, or keep a gap the carrier left in it. The stored
+ * row keeps its words, which its identity holds.
+ */
+function plainlyWorded(event: JsonObject): JsonObject {
+  if (typeof event.description !== 'string' || isOwnRow(event)) return event;
+  const text = (value: unknown) => (typeof value === 'string' ? value : null);
+  const description = scanWords(event.description, text(event.stage), text(event.location));
+  return description === event.description ? event : { ...event, description, [STORED_WORDS]: event.description };
+}
+
+/** A scan in the words it was stored with, those `plainlyWorded` changed included. */
+function asStored(event: JsonObject): JsonObject {
+  return typeof event[STORED_WORDS] === 'string' ? { ...event, description: event[STORED_WORDS] } : event;
+}
+
 /**
  * A row stored ahead of its time (`storedAhead`) is served without a stage, in its own words, as the server reads it: no
  * app takes it for the parcel's current step, its delivery or its postmark, then or once its time has passed.
@@ -310,7 +332,7 @@ function withStoredStage(row: JsonObject, shown: JsonObject[]): JsonObject[] {
 export function shownEvents(row: JsonObject): JsonObject[] {
   const copied = providerCopies(row);
   const placeholder = placeholderNumber(row);
-  const events = Array.isArray(row.tracking_events) ? row.tracking_events.filter(isRecord).map(withoutStageAhead) : [];
+  const events = Array.isArray(row.tracking_events) ? row.tracking_events.filter(isRecord).map(plainlyWorded).map(withoutStageAhead) : [];
   const left = new Set([...copied, ...restatedSightings(events), ...outdatedTimetable({ ...row, tracking_events: events })]);
   const kept = withSightedStage(events.filter((event) => !left.has(String(event.id))));
   const twins = wordingTwins(kept);
@@ -953,7 +975,7 @@ function placedEvents(row: JsonObject): JsonObject {
   const events = shownEvents(stored);
   const relayed = relayCopies({ ...row, tracking_events: events });
   const twins = new Map([...relayed, ...providerTwins(events, new Set([...relayed.keys(), ...relayed.values()]))]);
-  const translated = languageTwins(events, new Set([...twins.keys(), ...twins.values()]));
+  const translated = languageTwins(events.map(asStored), new Set([...twins.keys(), ...twins.values()]));
   const pairs = new Map([...twins, ...translated]);
   const current = currentCarrier(row);
   const relays = relayLeads(events, pairs, current);

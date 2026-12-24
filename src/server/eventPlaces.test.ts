@@ -769,6 +769,47 @@ describe('withEventPlaces', () => {
     });
   });
 
+  it('serves a scan stored before the scraper read its wording in the words it has today, and in the template its stored words name', () => {
+    const row = (id: string, source: string, stage: string, occurredAt: string, location: string | null, description: string) => ({
+      ...event(id, location, occurredAt), stage, description, stored_at: '2026-12-01T12:00:00Z', provider_event_id: `${source}:${id}`,
+    });
+    const tracking_events = [
+      row('left', 'hywl', 'in_transit', '2026-12-01T08:00:00Z', 'Shenzhen', 'Departure from [Shenzhen]'),
+      row('dashes', 'hywl', 'in_transit', '2026-12-01T08:10:00Z', 'EXAMPLE CITY, GB', 'NOA received----EXAMPLE CITY, GB'),
+      // Without its place, the words are all that names it.
+      row('unplaced', 'hywl', 'in_transit', '2026-12-01T08:20:00Z', null, 'NOA received----EXAMPLE CITY, GB'),
+      row('both', 'hywl', 'in_transit', '2026-12-01T08:30:00Z', null, '到达中转中心 Arrived at transit center'),
+      row('town', 'jrt', 'in_transit', '2026-12-01T08:40:00Z', null, 'Delivery, Your order has arrived at 【Example Town】'),
+      row('plain', 'hywl', 'in_transit', '2026-12-01T08:50:00Z', null, 'Hub scan'),
+    ];
+    const stored = structuredClone(tracking_events);
+    const served = (withEventPlaces({ id: 'parcel', carrier: 'hywl', carrier_data: {}, tracking_events }) as {
+      tracking_events: Record<string, unknown>[] }).tracking_events;
+    expect(Object.fromEntries(served.map(({ id, description }) => [id, description]))).toEqual({
+      left: 'Departure from Shenzhen', dashes: 'NOA received', unplaced: 'NOA received----EXAMPLE CITY, GB',
+      both: 'Arrived at transit center', town: 'Delivery, Your order has arrived at Example Town', plain: 'Hub scan',
+    });
+    expect(served.find(({ id }) => id === 'town')!.template).toEqual({ id: 'arrived_facility', language: 'en' });
+    expect(served.some((scan) => 'stored_words' in scan)).toBe(false);
+    expect(tracking_events).toEqual(stored);
+  });
+
+  it('serves a carrier\'s Chinese and English line as one step with its English row of the same second', () => {
+    const row = (id: string, occurredAt: string, description: string) => ({
+      ...event(id, null, occurredAt), description, stored_at: '2026-12-01T12:00:00Z', provider_event_id: `shengao:${id}`,
+    });
+    const served = (withEventPlaces({ id: 'parcel', carrier: 'shengao', carrier_data: {}, tracking_events: [
+      row('landed-both', '2026-12-01T08:00:10Z', '航班已抵达（The flight has landed）'),
+      row('landed', '2026-12-01T08:00:10Z', 'Arrived at the airport'),
+      row('left-both', '2026-12-01T09:00:10Z', '已离开机场（The parcel has left the airport）'),
+      row('left', '2026-12-01T09:00:10Z', 'Departed from the airport'),
+    ] }) as { tracking_events: Record<string, unknown>[] }).tracking_events;
+    expect(Object.fromEntries(served.map(({ id, relay_of, description }) => [id, [relay_of ?? null, description]]))).toEqual({
+      'landed-both': ['landed', 'Arrived at the airport'], landed: [null, 'Arrived at the airport'],
+      'left-both': ['left', 'Departed from the airport'], left: [null, 'Departed from the airport'],
+    });
+  });
+
   it('serves one scan stored in Chinese and in English as one step, in the English words', () => {
     const row = (id: string, source: string, stage: string, occurredAt: string, location: string | null, description: string) => ({
       ...event(id, location, occurredAt), stage, description, stored_at: '2026-12-01T12:00:00Z',

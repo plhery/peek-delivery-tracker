@@ -21,7 +21,10 @@ translating the rest.
   read them from `TrackingMessages.json`), so this needs no request per language
   (`localizedScanWording` in [`messages.ts`](../src/lib/messages.ts), `eventDescription` in
   `Core.swift` and `Core.kt`).
-- Any other carrier description is shown as the carrier wrote it. The [multilingual classifier](https://github.com/plhery/universal-parcel-scraper/blob/main/core/status/language.ts)
+- Any other carrier description is shown as the carrier wrote it, in the plain words the scraper's newest version gives
+  it (`scanWords`): the place named twice, status codes and the Chinese half of a Chinese and English line are left out.
+  A scan stored before is served in those words too, and its row keeps its own (`plainlyWorded` in
+  [`eventPlaces.ts`](../src/server/eventPlaces.ts)). The [multilingual classifier](https://github.com/plhery/universal-parcel-scraper/blob/main/core/status/language.ts)
   reads wording to pick a stage. It doesn't translate.
 - Scan locations keep the carrier's text, except for a country it wrote out: a flag leads
   the place and the country's name in the reader's language closes it, so "Zürich, CH"

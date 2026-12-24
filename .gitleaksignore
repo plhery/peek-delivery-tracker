@@ -60,3 +60,7 @@ a3e648c740d12fc7b33813d0a6386654ce59f146:scripts/indexnow.mjs:generic-api-key:20
 # A test's made-up owner key for a parcel on the device's list: no credential.
 # The current line names it through the parcel; this covers its original commit.
 a502a8a5622213ae0456afe1f3aa59f656607021:src/peek/alertsForAll.test.ts:generic-api-key:65
+
+# The share token of a public Amazon tracking link, from the public page the scraper's Amazon order samples cite: no credential.
+62a6272bec3c100b4fc637820e3f8d73f09c404d:shared/parse-inputs.json:generic-api-key:2036
+62a6272bec3c100b4fc637820e3f8d73f09c404d:ios/PeekDeliveryTracker/Resources/ParseGolden.json:generic-api-key:2036

@@ -493,4 +493,13 @@ enum OAuthFlow {
               !code.isEmpty else { return nil }
         return code
     }
+
+    /// Whether the reader pressed Cancel on Google's own page. The auth service passes that answer on as it is; a
+    /// refusal of its own says `access_denied` too, with an `error_code`.
+    static func declined(from callback: URL) -> Bool {
+        guard callback.scheme?.lowercased() == callbackScheme,
+              callback.host?.lowercased() == callbackHost,
+              let items = URLComponents(url: callback, resolvingAgainstBaseURL: false)?.queryItems else { return false }
+        return items.first { $0.name == "error" }?.value == "access_denied" && !items.contains { $0.name == "error_code" }
+    }
 }

@@ -209,6 +209,18 @@ class AuthenticationTests {
         assertEquals(listOf("sign-in-google Started", "sign-in-google Cancelled"), events)
 
         events.clear()
+        val declined = store(
+            RecordingTransport { throw AssertionError("Unexpected request") },
+            web = { _, _ -> "peekdeliverytracker://auth-callback?error=access_denied" }, analytics = analytics,
+        )
+        try {
+            declined.signInWithGoogle()
+            fail("Expected the cancellation")
+        } catch (_: AuthenticationError.OauthCancelled) {
+        }
+        assertEquals(listOf("sign-in-google Started", "sign-in-google Cancelled"), events)
+
+        events.clear()
         val refused = store(
             RecordingTransport { jsonResponse(400, """{"error":"invalid_grant","error_description":"Bad code"}""") },
             web = { _, _ -> "peekdeliverytracker://auth-callback?code=c1" }, analytics = analytics,

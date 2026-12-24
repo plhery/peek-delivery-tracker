@@ -463,6 +463,7 @@ class SessionStore(
         val authorizationUrl = OAuthFlow.authorizationUrl(baseUrl = base, provider = provider, codeChallenge = challenge)
             ?: throw AuthenticationError.InvalidResponse()
         val callback = webAuthentication.authenticate(authorizationUrl, OAuthFlow.callbackScheme)
+        if (OAuthFlow.declined(from = callback)) throw AuthenticationError.OauthCancelled()
         val code = OAuthFlow.authorizationCode(from = callback) ?: throw AuthenticationError.InvalidResponse()
         val result = authRequest(
             path = "token?grant_type=pkce",

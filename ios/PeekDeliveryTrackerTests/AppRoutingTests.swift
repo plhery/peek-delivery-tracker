@@ -518,6 +518,22 @@ final class AppRoutingTests: XCTestCase {
         ))
     }
 
+    func testCancelOnGooglesPageIsTheReadersOwnNoAndTheServersRefusalIsNot() {
+        let answers = [
+            "peekdeliverytracker://auth-callback?error=access_denied&error_description=The+user+denied+it": true,
+            "PeekDeliveryTracker://AUTH-CALLBACK?error=access_denied": true,
+            "peekdeliverytracker://auth-callback?error=access_denied&error_code=user_banned": false,
+            "peekdeliverytracker://auth-callback?error=server_error": false,
+            "peekdeliverytracker://auth-callback?code=valid-code": false,
+            "peekdeliverytracker://auth-callback": false,
+            "peekdeliverytracker://other?error=access_denied": false,
+            "https://auth-callback?error=access_denied": false,
+        ]
+        for (address, declined) in answers {
+            XCTAssertEqual(OAuthFlow.declined(from: URL(string: address)!), declined, address)
+        }
+    }
+
     func testCustomOIDCAuthorizationKeepsTheProviderAndPKCEInSeparateQueryItems() throws {
         let url = try XCTUnwrap(OAuthFlow.authorizationURL(
             baseURL: URL(string: "https://auth.example.com")!,

@@ -403,6 +403,9 @@ object OAuthFlow {
 
     private val customProvider = Regex("\\Acustom:[a-z0-9:-]+\\z")
 
+    /** What Google and Apple answer for Cancel. */
+    private val declinedErrors = setOf("access_denied", "user_cancelled_authorize")
+
     fun validCustomProvider(identifier: String): Boolean =
         identifier.characterCount <= 50 && customProvider.containsMatchIn(identifier)
 
@@ -427,5 +430,16 @@ object OAuthFlow {
         if (callback.scheme?.lowercased() != callbackScheme || callback.host?.lowercased() != callbackHost) return null
         val code = callback.components.queryItems?.firstOrNull { it.name == "code" }?.value
         return code?.takeIf { it.isNotEmpty() }
+    }
+
+    /**
+     * Whether the reader pressed Cancel on Google's or Apple's own page. The auth service passes that answer on as it
+     * is; a refusal of its own says `access_denied` too, with an `error_code`.
+     */
+    fun declined(from: String): Boolean {
+        val callback = Url.parse(from) ?: return false
+        if (callback.scheme?.lowercased() != callbackScheme || callback.host?.lowercased() != callbackHost) return false
+        val items = callback.components.queryItems ?: return false
+        return items.firstOrNull { it.name == "error" }?.value in declinedErrors && items.none { it.name == "error_code" }
     }
 }

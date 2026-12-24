@@ -59,7 +59,7 @@ are virtual names, never real URLs.
   with pages alone (`carriers/nl/<id>`), and so does the page on connecting an assistant
   (`assistants/fr`).
 - **Auth**: sign-in attempts and results, sign-out, demo entry/exit. In both apps a sign-in with
-  Apple, Google or OIDC that the reader closes before it comes back ends with outcome `cancelled`,
+  Apple, Google or OIDC that the reader closes or declines on the provider's page ends with outcome `cancelled`,
   not `error`. In the iPhone, iPad and Mac app a failed
   one says why in one word (`reason`): Apple's sheet's error code (`apple-1000`), the sign-in tab's
   (`web-2`), the sign-in server's refusal by its status (`server-400`), the server down

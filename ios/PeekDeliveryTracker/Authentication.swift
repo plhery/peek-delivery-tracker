@@ -300,6 +300,7 @@ final class SessionStore: ObservableObject {
             codeChallenge: challenge
         ) else { throw AuthenticationError.invalidResponse }
         let callback = try await startWebAuthentication(url: authorizationURL)
+        if OAuthFlow.declined(from: callback) { throw AuthenticationError.oauthCancelled }
         guard let code = OAuthFlow.authorizationCode(from: callback) else {
             throw AuthenticationError.invalidResponse
         }

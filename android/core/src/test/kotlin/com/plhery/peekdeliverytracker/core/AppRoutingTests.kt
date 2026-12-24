@@ -604,6 +604,22 @@ class AppRoutingTests {
     }
 
     @Test
+    fun cancelOnGooglesOrApplesPageIsTheReadersOwnNoAndTheServersRefusalIsNot() {
+        val answers = mapOf(
+            "peekdeliverytracker://auth-callback?error=access_denied&error_description=The+user+denied+it" to true,
+            "peekdeliverytracker://auth-callback?error=user_cancelled_authorize" to true,
+            "PeekDeliveryTracker://AUTH-CALLBACK?error=access_denied" to true,
+            "peekdeliverytracker://auth-callback?error=access_denied&error_code=user_banned" to false,
+            "peekdeliverytracker://auth-callback?error=server_error" to false,
+            "peekdeliverytracker://auth-callback?code=valid-code" to false,
+            "peekdeliverytracker://auth-callback" to false,
+            "peekdeliverytracker://other?error=access_denied" to false,
+            "https://auth-callback?error=access_denied" to false,
+        )
+        for ((address, declined) in answers) assertEquals(address, declined, OAuthFlow.declined(from = parsed(address)))
+    }
+
+    @Test
     fun customOidcAuthorizationKeepsTheProviderAndPkceInSeparateQueryItems() {
         val url = unwrap(
             OAuthFlow.authorizationUrl(

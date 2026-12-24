@@ -41,9 +41,14 @@ and then edits the app information that comes with it.
 Follow the app's [`PrivacyInfo.xcprivacy`](../../ios/PeekDeliveryTracker/PrivacyInfo.xcprivacy)
 and [PRIVACY.md](../../PRIVACY.md). Nothing is used for tracking.
 
-- Linked to the user, for app functionality: Email Address, Name (from Google sign-in), User
-  ID, Device ID (the push token), Other User Content (tracking numbers, parcel names,
-  postcodes, feedback), Other Data Types.
+- Linked to the user, for app functionality: Email Address, Name (from Google sign-in, and the
+  names carriers show), Phone Number (the last four digits a carrier asks for, and the numbers
+  carriers show), Physical Address (the postcode and house number a carrier asks for, and the
+  addresses carriers show), User ID, Photos or Videos (the photos of a parcel's note), Other
+  User Content (tracking numbers, parcel names, notes and their PDFs, and feedback, which is
+  kept without the account), Purchase History (orders) and Other Data Types.
+- Device ID, for app functionality, linked to the user (the push token), and for analytics, not
+  linked (the counting identifier). The manifest takes one answer for both: linked.
 - Linked to the user, for app functionality and analytics: Coarse Location (each parcel's
   country hint and postcode) and Product Interaction (when the apps last loaded the
   parcels). What Umami collects of both is not linked.

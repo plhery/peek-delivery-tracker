@@ -25,12 +25,16 @@ emphasis, rankings, prices or other companies' names. Play has no keywords.
 
 ## Data safety
 
-The App Store's privacy answers ([docs/app-store](../app-store/README.md)) in Play's terms. The app's crash reports
-([OBSERVABILITY.md](../OBSERVABILITY.md)) are Crash logs, under App info and performance: collected, not shared, kept
-rather than processed ephemerally, required, for app functionality and analytics, which Play's definition says covers
-diagnosing crashes. F-Droid's build sends none. What a shop's page the app couldn't read is made of, and the masked
-page a reader chose to send, are Other app performance data, under App info and performance: collected, not shared,
-optional, for app functionality.
+The App Store's privacy answers ([docs/app-store](../app-store/README.md)) in Play's terms. Name, Address, Phone number,
+Photos, Files and docs (the PDFs of a parcel's note) and Purchase history (orders) are collected, not shared, kept
+rather than processed ephemerally, optional, for app functionality; Name is for account management too. Device or other
+IDs are for app functionality, analytics, and fraud prevention, security and compliance (the key that proves the app).
+
+The app's crash reports ([OBSERVABILITY.md](../OBSERVABILITY.md)) are Crash logs, under App info and performance:
+collected, not shared, kept rather than processed ephemerally, required, for app functionality and analytics, which
+Play's definition says covers diagnosing crashes. F-Droid's build sends none. What a shop's page the app couldn't read
+is made of, and the masked page a reader chose to send, are Other app performance data, under App info and performance:
+collected, not shared, optional, for app functionality.
 
 ## Graphics
 

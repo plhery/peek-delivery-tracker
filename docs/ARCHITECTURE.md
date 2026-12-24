@@ -1828,7 +1828,8 @@ number, which no carrier tracks.
   sent on or returned keeps none. The point stays only while the same carrier delivers:
   the one that named it, or the handoff partner that did, even through a universal
   provider. A partner reached since, or a carrier the owner or a correction chose instead,
-  never shows it. A point the carrier names later replaces it
+  never shows it. A point the carrier names later replaces it, except by the bare name of
+  the saved one, whose address then stays
   ([`collectedPickupPoint.ts`](../src/server/collectedPickupPoint.ts)).
 - **The last day to collect a parcel** is saved with each check while its carrier names one
   (`pickup_deadline`, a day or a moment; one in the night ends the day before). It stays while a

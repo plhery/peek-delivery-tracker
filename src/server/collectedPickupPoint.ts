@@ -16,6 +16,13 @@ export function deliveringCarrier(data: JsonObject, carrier: string): string {
   return named(routed) ? routed : carrier;
 }
 
+/** Whether a new answer gives only the name of the saved point, which has its address too. */
+function onlyNames(point: string, saved: string): boolean {
+  const [name, ...address] = saved.split('\n');
+  const plain = (text: string) => text.normalize('NFC').trim().toLowerCase();
+  return address.some((line) => line.trim() !== '') && plain(point) === plain(name!);
+}
+
 /**
  * The pickup point a delivered parcel was collected from, kept from the saved
  * result when the new one names none: most carriers name the point only while
@@ -31,8 +38,10 @@ export function deliveringCarrier(data: JsonObject, carrier: string): string {
  *
  * `data` is the carrier data about to be saved, `stage` the stage saved with
  * it and `carrier` the parcel's carrier after this check. A point the new
- * result names itself always wins, so the answer is then undefined, as it is
- * whenever the point is not kept.
+ * result names itself wins, so the answer is then undefined, as it is whenever
+ * the point is not kept. A bare name is no other point: some carriers give the
+ * address only while the parcel waits, or from a directory that can fail, so
+ * the saved point of that name stays with its address, waiting or collected.
  */
 export function collectedPickupPoint(
   parcel: JsonObject,
@@ -43,8 +52,10 @@ export function collectedPickupPoint(
 ): string | undefined {
   const saved = isRecord(parcel.carrier_data) ? parcel.carrier_data : {};
   const point = saved.pickup_point;
-  if (stage !== 'delivered' || named(data.pickup_point) || !named(point)) return undefined;
+  if (!named(point)) return undefined;
   if (deliveringCarrier(saved, String(parcel.carrier ?? '')) !== deliveringCarrier(data, carrier)) return undefined;
+  if (named(data.pickup_point)) return onlyNames(data.pickup_point, point) ? point : undefined;
+  if (stage !== 'delivered') return undefined;
   const collected = collectedFromPickupPoint(scansToDelivery(scans.map((scan) => ({
     id: String(scan.provider_event_id ?? ''), stage: String(scan.stage ?? '') as Stage, occurredAt: String(scan.occurred_at ?? ''),
   }))));

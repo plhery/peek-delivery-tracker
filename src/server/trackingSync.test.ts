@@ -14763,6 +14763,20 @@ describe('the pickup point a parcel was collected from', () => {
     expect([point(1), point(2), point(3)]).toEqual([OTHER, OTHER, POINT]);
   });
 
+  it('keeps the address when the carrier later gives only the name of the same point', async () => {
+    const { point } = await follow({ id: 'named', carrier: 'la-poste' },
+      answer('ready_for_pickup', [arrived, waiting], { pickup_point: POINT }),
+      answer('ready_for_pickup', [arrived, waiting, reminder], { pickup_point: 'EXAMPLE KIOSK' }),
+      answer('delivered', [arrived, waiting, reminder, collected], { pickup_point: 'Example Kiosk' }),
+      answer('delivered', [arrived, waiting, reminder, collected], { pickup_point: 'Example Kiosk\nOther Street 3, 9999 Sampleville' }));
+    expect([point(1), point(2), point(3)]).toEqual([POINT, POINT, 'Example Kiosk\nOther Street 3, 9999 Sampleville']);
+
+    const other = await follow({ id: 'other-name', carrier: 'la-poste' },
+      answer('ready_for_pickup', [arrived, waiting], { pickup_point: POINT }),
+      answer('ready_for_pickup', [arrived, waiting, reminder], { pickup_point: 'Example Locker' }));
+    expect(other.point(1)).toBe('Example Locker');
+  });
+
   it('keeps a delivery partner’s point, and never hands one carrier’s point to another', async () => {
     // Followed on La Poste, which names Posti, whose own lookup then follows the parcel.
     const handed = scan('2026-10-02T06:00:00Z', 'in_transit', 'Handed to the delivery partner');

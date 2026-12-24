@@ -2192,6 +2192,23 @@ describe('a carrier\'s scan whose zone the scraper deduced', () => {
       time: `${wall}${offset}`, provider_time_iso: reported, time_provenance: 'carrier_reported' };
     expect(withStatedClocks([own], [copied])[0]).toBe(own);
   });
+
+  it('keeps the clock of the scan\'s own place against a copy that states the airport\'s summer offset in December', () => {
+    const own = { ...scan('js-express:arrived', '2026-12-10T14:05:00Z', 'Arrived at the airport', 'in_transit'), location: 'JFK',
+      raw_data: { time: '2026-12-10T09:05:00-05:00', local_time: '2026-12-10T09:05:00', time_zone: 'America/New_York',
+        time_zone_basis: 'place' } };
+    const copied = { ...row('unknown:arrived', '2026-12-10T13:05:00+00:00', 'Arrived at the airport', 'in_transit'), location: 'JFK',
+      universal_provider: '17TRACK', provider_time_iso: '2026-12-10T09:05:00-04:00', time_provenance: 'carrier_reported' };
+    expect(withStatedClocks([own], [copied])[0]).toBe(own);
+    // The copy is the scan's own, an hour off: it takes no row of its own, nor the scan's.
+    const kept = { ...row('js-express:arrived', '2026-12-10T14:05:00+00:00', 'Arrived at the airport', 'in_transit'), location: 'JFK',
+      ...own.raw_data };
+    const copy = { ...copied, raw_data: { universal_provider: '17TRACK', provider_time_iso: copied.provider_time_iso,
+      time_provenance: 'carrier_reported' } };
+    const shared = sharedScans([copy], [kept]);
+    expect(pairs(shared.skipped)).toEqual([['unknown:arrived', 'js-express:arrived']]);
+    expect(shared.reused.size).toBe(0);
+  });
 });
 
 describe('every copy at a carrier scan\'s instant', () => {

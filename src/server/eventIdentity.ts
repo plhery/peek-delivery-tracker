@@ -2164,11 +2164,15 @@ function statedClock(row: JsonObject): DateTime | null {
   return clock.isValid && (!reported || clock.toMillis() === instantOf(row)) ? clock : null;
 }
 
-/** The wall clock, to the minute, of a carrier's scan whose zone the scraper deduced (`time_zone_basis`). */
+/**
+ * The wall clock, to the minute, of a carrier's scan whose zone the scraper deduced (`time_zone_basis`) from anything
+ * but the scan's own place. The place's clock is surer than an offset a copy states: 17TRACK gives JS Express's scans at
+ * American airports their summer offset in December, and Shouwu's at Amsterdam China's.
+ */
 function deducedClock(row: JsonObject): string | null {
   const basis = rawOf(row, 'time_zone_basis');
   const local = localTimeOf(row);
-  return typeof basis === 'string' && basis !== STATED && LOCAL_CLOCK.test(local) ? local.slice(0, 16) : null;
+  return typeof basis === 'string' && basis !== STATED && basis !== 'place' && LOCAL_CLOCK.test(local) ? local.slice(0, 16) : null;
 }
 
 /** A copy that states the offset of a carrier's row whose zone was deduced, at the row's wall clock. */
@@ -2178,7 +2182,8 @@ function restates(copy: JsonObject, row: JsonObject): boolean {
 }
 
 /**
- * A carrier's scan whose zone the scraper deduced for its wall clock takes the
+ * A carrier's scan whose zone the scraper deduced for its wall clock, but not
+ * from the scan's own place (`deducedClock`), takes the
  * offset the carrier stated elsewhere for that wall clock, to the minute, in
  * the same wording and from no conflicting place: in a provider's copy, stored
  * or in the batch (17TRACK's USPS times, which USPS's own scans lack), or in

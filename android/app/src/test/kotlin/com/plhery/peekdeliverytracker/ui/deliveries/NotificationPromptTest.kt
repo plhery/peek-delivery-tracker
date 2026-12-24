@@ -4,8 +4,11 @@ import androidx.activity.ComponentActivity
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
@@ -229,7 +232,7 @@ class NotificationPromptTest {
         show()
         source.enableFailure = DeliveryApiError.PushTokenUnavailable()
         tap(NOTIFICATIONS_PROMPT_ENABLE)
-        assertTrue(exists(NOTIFICATIONS_PROMPT_ERROR))
+        compose.onNodeWithTag(NOTIFICATIONS_PROMPT_ERROR, useUnmergedTree = true).assert(SemanticsMatcher.expectValue(SemanticsProperties.LiveRegion, LiveRegionMode.Polite))
         assertTrue(shows(localizer.text("notifications.error.enable")))
         assertTrue(shows(localizer.text("notifications.enable")))
 

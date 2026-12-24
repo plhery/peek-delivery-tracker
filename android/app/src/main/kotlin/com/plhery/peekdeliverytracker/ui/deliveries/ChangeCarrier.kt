@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.InputTransformation
@@ -42,11 +44,13 @@ import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.contentType
 import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
@@ -351,7 +355,7 @@ private fun ChangeCarrierView(
  * `ChangeCarrierView`'s `Form`: the number and what changing its carrier does; the carrier, whose row pushes the picker,
  * and how it tracks; the fields the carrier asks for, an optional postcode offered from those given before as in Add;
  * the postcode a provider asks for, in the carrier's own field when it has one ([CarrierChange.needsProviderPostcode]);
- * and why the change failed.
+ * and why the change failed, brought into view where it stands under what a small phone shows, and read by TalkBack.
  * Cancel and Save in the bar, Save on only once the change is complete, and both off while it is saved. TalkBack starts
  * at the title.
  */
@@ -505,11 +509,16 @@ private fun ChangeCarrierForm(
             }
         }
         if (error != null) {
+            val inView = remember { BringIntoViewRequester() }
+            LaunchedEffect(error) { inView.bringIntoView() }
             FormSection(null) {
-                FormRowFrame(Modifier.testTag(CHANGE_CARRIER_ERROR)) {
+                FormRowFrame(Modifier.bringIntoViewRequester(inView).testTag(CHANGE_CARRIER_ERROR)) {
                     PeekSymbol("exclamationmark.triangle.fill", font = type.body, tint = colors.red)
                     Spacer(Modifier.width(ERROR_GAP))
-                    Text(error, Modifier.weight(1f), color = colors.red, style = type.body.sfLines())
+                    Text(
+                        error, Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite },
+                        color = colors.red, style = type.body.sfLines(),
+                    )
                 }
             }
         }

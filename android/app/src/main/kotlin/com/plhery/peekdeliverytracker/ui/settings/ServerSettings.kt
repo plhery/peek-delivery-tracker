@@ -219,7 +219,12 @@ internal fun PushRelayToggle(chooser: ServerChooser) {
             on, chooser::useRelay, localized("server.relay"), SERVER_RELAY, detail = localized("server.relayHint"), enabled = !chooser.relaying,
         )
     }
-    chooser.relayError?.let { Text(it, Modifier.testTag(SERVER_RELAY_ERROR), color = colors.red, style = type.subheadline.sfLines()) }
+    chooser.relayError?.let {
+        Text(
+            it, Modifier.testTag(SERVER_RELAY_ERROR).semantics { liveRegion = LiveRegionMode.Polite },
+            color = colors.red, style = type.subheadline.sfLines(),
+        )
+    }
 }
 
 /** The server in use, by name: Peek's, or the one chosen (`ServerSettingsView.name(of:)`). */

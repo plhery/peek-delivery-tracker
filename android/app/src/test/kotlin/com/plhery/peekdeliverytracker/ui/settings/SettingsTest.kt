@@ -14,6 +14,7 @@ import androidx.browser.customtabs.CustomTabsService
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -163,6 +164,9 @@ class SettingsTest {
     /** What TalkBack was last told, while it is news. */
     private fun announced(): String? = compose.onNodeWithTag(ANNOUNCEMENT).fetchSemanticsNode()
         .config.getOrNull(SemanticsProperties.ContentDescription)?.firstOrNull()?.ifEmpty { null }
+
+    /** Read out by TalkBack as it comes. */
+    private val spoken = SemanticsMatcher.expectValue(SemanticsProperties.LiveRegion, LiveRegionMode.Polite)
 
     private fun exists(tag: String) = compose.onAllNodes(hasTestTag(tag)).fetchSemanticsNodes().isNotEmpty()
 
@@ -511,6 +515,7 @@ class SettingsTest {
         assertEquals(ParcelAlertPreset.Delivery, source.deviceAlertPreset.value)
         assertTrue(source.savedPreferences.isEmpty())
         assertEquals(text("notifications.saved"), node(SETTINGS_NOTICE).fetchSemanticsNode().config.getOrNull(SemanticsProperties.Text)?.joinToString())
+        node(SETTINGS_NOTICE).assert(spoken)
 
         flip(SETTINGS_DEVICE_SWITCH)
         assertTrue("enableNotifications" in source.accountCalls)
@@ -848,6 +853,7 @@ class SettingsTest {
         tap(SETTINGS_ACCOUNT_DATA)
         tap(SETTINGS_EXPORT)
         assertTrue(exists(SETTINGS_ERROR))
+        node(SETTINGS_ERROR).assert(spoken)
         // AccountView keeps `errorMessage`, not the page pushed over it.
         press(SETTINGS_BACK)
         assertFalse(exists(SETTINGS_ERROR))
@@ -1082,6 +1088,7 @@ class SettingsTest {
         // The email switch saves on its own: the preset carries no email choice.
         assertNull(source.savedPreferences.single().emailOnDelivery)
         assertEquals(text("notifications.saved"), node(SETTINGS_NOTICE).fetchSemanticsNode().config.getOrNull(SemanticsProperties.Text)?.joinToString())
+        node(SETTINGS_NOTICE).assert(spoken)
 
         source.welcomeSent = false
         flip(SETTINGS_DEVICE_SWITCH)

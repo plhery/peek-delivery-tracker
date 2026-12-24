@@ -8,7 +8,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsEnabled
@@ -326,7 +328,7 @@ class ServerSettingsTest {
         flip(SERVER_RELAY)
         assertEquals("Still on, and why", listOf(true, false), chooser.relayed)
         assertEquals(true, chooser.relay)
-        node(SERVER_RELAY_ERROR).assert(hasText("The server can’t be reached."))
+        node(SERVER_RELAY_ERROR).assert(hasText("The server can’t be reached.") and SemanticsMatcher.expectValue(SemanticsProperties.LiveRegion, LiveRegionMode.Polite))
         compose.runOnUiThread { chooser.relaying = true }
         settle()
         node(SERVER_RELAY).assertIsNotEnabled()

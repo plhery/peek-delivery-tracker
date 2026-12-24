@@ -21,6 +21,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsDisplayed
@@ -53,6 +54,7 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.DpRect
+import androidx.compose.ui.unit.dp
 import androidx.core.graphics.Insets
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -775,6 +777,23 @@ class ChangeCarrierTest {
         node(CHANGE_CARRIER_SHEET).assertExists()
         goingDown({ compose.runOnUiThread { source.changing!!.complete(Unit) } }) { assertSaving() }
         assertEquals(listOf(FakeDeliveries.CarrierChangeRequest(lamp.id, CarrierId.Ups, null, null, null, null)), source.carrierRequests)
+    }
+
+    /** In a short window the reason, the form's last row, comes into view, and TalkBack reads it. */
+    @Test
+    @Config(qualifiers = "w320dp-h480dp-xhdpi")
+    fun inAShortWindowAFailuresReasonComesIntoView() {
+        show { failure = IllegalStateException("No connection") }
+        compose.openCard(lamp.label)
+        settle()
+        compose.runOnUiThread { deliveries.editCarrier(lamp.id, CarrierId.GlsCh) }
+        settle()
+        node(CHANGE_CARRIER_POSTCODE).performTextInput("8001")
+        node(CHANGE_CARRIER_SAVE).performClick()
+        settle()
+        compose.onNode(hasText("No connection"), useUnmergedTree = true).assert(SemanticsMatcher.expectValue(SemanticsProperties.LiveRegion, LiveRegionMode.Polite)).assertIsDisplayed()
+        val row = node(CHANGE_CARRIER_ERROR).getUnclippedBoundsInRoot()
+        assertTrue("$row", row.bottom <= 480.dp)
     }
 
     @Test

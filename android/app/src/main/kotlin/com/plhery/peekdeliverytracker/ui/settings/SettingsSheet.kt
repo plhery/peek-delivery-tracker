@@ -51,11 +51,13 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -809,7 +811,10 @@ private fun AccountDataPage(
             )
         }
         if (failure != null) {
-            Text(failure, Modifier.testTag(SETTINGS_ERROR), color = colors.red, style = type.subheadline.sfLines())
+            Text(
+                failure, Modifier.testTag(SETTINGS_ERROR).semantics { liveRegion = LiveRegionMode.Polite },
+                color = colors.red, style = type.subheadline.sfLines(),
+            )
         }
         // `serverGroup`: signed in, as a guest and signed out, but not in the demo.
         val chooser = LocalServerChooser.current

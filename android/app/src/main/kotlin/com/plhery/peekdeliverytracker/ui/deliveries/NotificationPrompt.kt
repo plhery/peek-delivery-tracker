@@ -20,8 +20,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -98,7 +100,10 @@ internal fun NotificationPrompt(state: DeliveriesState, modifier: Modifier = Mod
             }
         }
         if (error != null) {
-            Text(error, Modifier.testTag(NOTIFICATIONS_PROMPT_ERROR), color = colors.warning, style = type.caption.sfLines())
+            Text(
+                error, Modifier.testTag(NOTIFICATIONS_PROMPT_ERROR).semantics { liveRegion = LiveRegionMode.Polite },
+                color = colors.warning, style = type.caption.sfLines(),
+            )
         }
         val enable: @Composable (Modifier) -> Unit = { fill ->
             Row(

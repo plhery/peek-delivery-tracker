@@ -30,8 +30,10 @@ import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
@@ -216,8 +218,13 @@ internal fun DeliveryUpdatesPage(state: AccountHost, scroll: ScrollState, onBack
                 }
             }
         }
-        notice?.let { Text(it, Modifier.testTag(SETTINGS_NOTICE), color = colors.resolve(settingsGreen), style = type.caption.sfLines()) }
-        (failure ?: storeError)?.let { Text(it, Modifier.testTag(SETTINGS_UPDATES_ERROR), color = colors.red, style = type.caption.sfLines()) }
+        notice?.let { Text(it, Modifier.testTag(SETTINGS_NOTICE).semantics { liveRegion = LiveRegionMode.Polite }, color = colors.resolve(settingsGreen), style = type.caption.sfLines()) }
+        (failure ?: storeError)?.let {
+            Text(
+                it, Modifier.testTag(SETTINGS_UPDATES_ERROR).semantics { liveRegion = LiveRegionMode.Polite },
+                color = colors.red, style = type.caption.sfLines(),
+            )
+        }
         val shown = email
         if (shown != null) {
             val example = DeliveryEmail.exampleUrl(source.linkBaseUrl, language)

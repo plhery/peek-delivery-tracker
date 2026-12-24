@@ -402,8 +402,28 @@ import XCTest
         }
     }
 
-    /// The first parcel added shows on the list, not under a page of the demo's that has no parcel left.
+    /// The picture behind Settings and Sign in took the taps near their edges: each button answers over all of what it
+    /// draws, and the picture only under them.
+    func testTheFirstScreensButtonsAnswerOverAllOfThem() async throws {
+        let opened = account()
+        try serve(opened)
+        opened.session.showWelcome()
+        try await showTabs(opened, on: 0)
+        for label in [localizer.text("settings.title"), localizer.text("arrival.signInTitle")] {
+            try await wait("No \(label)") { self.onScreen { $0 == label } != nil }
+            XCTAssertGreaterThanOrEqual(try XCTUnwrap(onScreen { $0 == label }).accessibilityFrame.height, 44, label)
+        }
+        let picture = FirstOpenPictureTaps(top: 100).path(in: CGRect(x: 0, y: 20, width: 400, height: 600))
+        XCTAssertFalse(picture.contains(CGPoint(x: 200, y: 119)))
+        XCTAssertTrue(picture.contains(CGPoint(x: 200, y: 121)))
+        XCTAssertTrue(picture.contains(CGPoint(x: 200, y: 619)))
+        XCTAssertTrue(FirstOpenPictureTaps(top: 100).path(in: CGRect(x: 0, y: 0, width: 400, height: 60)).boundingRect.height == 0)
+    }
+
+    /// The first parcel added shows on the list, not under a page of the demo's that has no parcel left. An iPad shows
+    /// the page beside the list, where no stack counts it.
     func testTheDemosOpenParcelClosesWithTheDemo() async throws {
+        try XCTSkipIf(UIDevice.current.userInterfaceIdiom == .pad)
         let opened = account()
         try serve(opened)
         opened.session.enterDemo()

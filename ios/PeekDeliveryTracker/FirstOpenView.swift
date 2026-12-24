@@ -325,7 +325,7 @@ struct FirstOpenView: View {
             }
             .frame(height: height)
             .clipShape(corners)
-            .contentShape(Rectangle())
+            .contentShape(FirstOpenPictureTaps(top: top + FirstOpenHeroLayout.mastheadTop + heroMasthead))
             .matchedTransitionSource(id: FirstOpenJourney.parcelID, in: transition)
         }
         .buttonStyle(FirstOpenHeroStyle())
@@ -408,7 +408,7 @@ struct FirstOpenView: View {
                         .frame(height: routeTop)
                         .frame(maxHeight: .infinity, alignment: .top)
                 }
-                .contentShape(Rectangle())
+                .contentShape(FirstOpenPictureTaps(top: posterTop))
                 .matchedTransitionSource(id: FirstOpenJourney.parcelID, in: transition)
             }
             .buttonStyle(FirstOpenHeroStyle())
@@ -573,6 +573,16 @@ struct FirstOpenView: View {
     }
 }
 
+/// Where a picture takes taps: under the buttons that stand over its top. A finger covers more than a point, and one that
+/// reached past a small button went to the picture behind it.
+struct FirstOpenPictureTaps: Shape {
+    let top: CGFloat
+
+    func path(in rect: CGRect) -> Path {
+        Path(CGRect(x: rect.minX, y: rect.minY + top, width: rect.width, height: max(0, rect.height - top)))
+    }
+}
+
 /// The app's name, Settings, and the way back into an account. The parts of the first open are views of their own rather
 /// than properties of it: the types of one large view nest so deep that naming them took nearly all of the stack.
 private struct FirstOpenMasthead: View {
@@ -590,16 +600,19 @@ private struct FirstOpenMasthead: View {
                 settingsButton
                 // On one line, as large as a navigation bar's button gets: more would leave a narrow phone no room for
                 // the app's name.
-                Button(localizer.text("arrival.signInTitle")) { session.showSignIn() }
-                    .drawnButton()
-                    .font(.subheadline.weight(.medium))
-                    .fixedSize()
-                    .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
-                    .foregroundStyle(Brand.ink)
-                    .padding(.horizontal, 14)
-                    .frame(minHeight: 44)
-                    .background(Brand.paper.opacity(0.55), in: RoundedRectangle(cornerRadius: 12))
-                    .accessibilityIdentifier("welcome.signIn")
+                Button { session.showSignIn() } label: {
+                    Text(localizer.text("arrival.signInTitle"))
+                        .font(.subheadline.weight(.medium))
+                        .fixedSize()
+                        .foregroundStyle(Brand.ink)
+                        .padding(.horizontal, 14)
+                        .frame(minHeight: 44)
+                        .background(Brand.paper.opacity(0.55), in: RoundedRectangle(cornerRadius: 12))
+                        .contentShape(RoundedRectangle(cornerRadius: 12))
+                }
+                .drawnButton()
+                .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+                .accessibilityIdentifier("welcome.signIn")
             }
         }
         .accessibilityElement(children: .contain)

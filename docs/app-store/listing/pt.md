@@ -74,11 +74,12 @@ seguir,rastrear,rastreio,tracking,localizar,entrega,entregas,envio,envios,correi
 ## What's new
 
 ```text
-• Cola ou partilha um texto com vários números de seguimento e o Peek mostra-os todos numa lista: desmarca os que não queres e adiciona os restantes com um toque.
-• As devoluções estão mais claras: «Devolução em curso» enquanto a encomenda regressa, ou «Enviada de volta» quando a transportadora não diz se já chegou.
-• Quando o Peek não consegue consultar uma transportadora, a encomenda indica-o agora, com uma ligação para a página da transportadora.
-• Quando não é encontrada nenhuma transportadora para um número, o Peek pergunta-te quem entrega a encomenda e sugere até três transportadoras para escolheres com um toque.
-• Uma encomenda num ponto de levantamento mostra agora o último dia para a levantar, se a transportadora o indicar.
-• «Importar de lojas»: o Peek avisa agora quando uma página não carrega, e uma encomenda eliminada pode ser adicionada de novo.
-• Uma encomenda partilhada contigo mostra agora a mensagem exata da transportadora após uma tentativa de entrega sem sucesso ou um problema.
+• Cola mais de dez números de seguimento de uma vez sem perder nenhum: o Peek mostra os dez primeiros e deixa os restantes no campo.
+• Os números de seguimento que partilhas com o Peek um a seguir ao outro ficam agora todos guardados, para os adicionares um de cada vez. E, se um dos números que adicionas em conjunto for recusado, o Peek diz-te qual.
+• Quando adicionas uma encomenda, o primeiro resultado do seguimento aparece agora um pouco mais depressa. Enquanto a primeira verificação espera pela sua vez, o Peek indica que ainda está a verificar, em vez de dizer que a transportadora não respondeu.
+• Quando uma encomenda muda de transportadora mais do que uma vez, o cartão indica agora qual delas faz realmente a entrega.
+• Menos falsos alarmes: uma encomenda que marcaste como entregue já não mostra «A última atualização está indisponível», e o código postal de nove dígitos de uma morada dos EUA num texto colado já não é confundido com o número de seguimento de outra encomenda.
+• O Peek reconhece melhor os números de seguimento em textos colados.
+• Quando um número parece ser de um pedido da IKEA, o Peek avisa-te agora e diz-te onde encontrar o número de seguimento: no e-mail de envio ou na página do pedido.
+• Os textos da app foram revistos nas suas onze línguas.
 ```

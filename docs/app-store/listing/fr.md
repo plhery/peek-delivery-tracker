@@ -76,11 +76,12 @@ suivre,paquet,commande,poste,courrier,envoi,tracking,tracker,relais,lettre,numé
 ## What's new
 
 ```text
-• Colle ou partage un texte contenant plusieurs numéros de suivi et Peek les liste tous : décoche ceux dont tu ne veux pas et ajoute les autres d’un seul geste.
-• Les retours sont plus clairs : « Retour en cours » tant que le colis fait le chemin inverse, ou « Renvoyé à l’expéditeur » si le transporteur ne dit pas s’il est arrivé.
-• Quand Peek ne peut pas consulter un transporteur, le colis l’indique désormais, avec un lien vers la page du transporteur.
-• Quand aucun transporteur n’est trouvé pour un numéro, Peek te demande qui livre le colis et te propose jusqu’à trois transporteurs au choix.
-• Un colis en point de retrait affiche désormais le dernier jour pour le retirer, si le transporteur l’indique.
-• « Importer depuis les boutiques » : une page qui ne se charge pas est désormais signalée et un colis supprimé peut être ajouté de nouveau.
-• Un colis partagé avec toi affiche désormais le message exact du transporteur après une livraison manquée ou un problème.
+• Colle plus de dix numéros de suivi d’un coup sans en perdre un seul : Peek liste les dix premiers et garde les autres dans le champ.
+• Les numéros de suivi que tu partages avec Peek les uns après les autres sont désormais tous conservés : tu les ajoutes un par un. Et si l’un des numéros que tu ajoutes ensemble est refusé, Peek te dit lequel.
+• Quand tu ajoutes un colis, le premier résultat de suivi s’affiche désormais un peu plus vite. Tant que la première vérification attend son tour, Peek indique qu’elle est toujours en cours, au lieu de dire que le transporteur n’a pas répondu.
+• Quand un colis change de transporteur plus d’une fois, Peek indique désormais celui qui le livre vraiment.
+• Moins de fausses alertes : un colis que tu as marqué comme livré n’affiche plus « Dernière mise à jour indisponible », et le code postal à neuf chiffres d’une adresse américaine dans un texte collé n’est plus pris pour le numéro de suivi d’un autre colis.
+• Peek reconnaît mieux les numéros de suivi dans les textes collés.
+• Quand un numéro ressemble à un numéro de commande IKEA, Peek te le signale désormais et t’indique où trouver le numéro de suivi : dans l’e-mail d’expédition ou sur la page de la commande.
+• Les textes de l’app ont été relus dans ses onze langues.
 ```

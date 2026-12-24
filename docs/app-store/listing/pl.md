@@ -74,11 +74,12 @@ paczka,paczki,paczek,przesyłka,przesyłki,kurier,poczta,tracking,status,dostawa
 ## What's new
 
 ```text
-• Wklej lub udostępnij tekst z kilkoma numerami przesyłek, a Peek pokaże je wszystkie na liście: odznacz zbędne i dodaj resztę jednym stuknięciem.
-• Zwroty są czytelniejsze: „Zwrot w toku”, gdy przesyłka wraca, albo „Odesłana do nadawcy”, gdy przewoźnik nie podaje, czy już dotarła.
-• Gdy Peek nie może sprawdzić przewoźnika, przy przesyłce pojawia się teraz taka informacja i link do strony przewoźnika.
-• Gdy dla numeru nie znaleziono przewoźnika, Peek pyta, kto dostarcza przesyłkę, i podpowiada maksymalnie trzech przewoźników do wyboru.
-• Przesyłka w punkcie odbioru pokazuje teraz ostatni dzień odbioru, jeśli przewoźnik go podaje.
-• „Import ze sklepów”: gdy strona się nie wczyta, Peek teraz o tym poinformuje. Usuniętą przesyłkę można dodać ponownie.
-• Udostępniona ci przesyłka pokazuje teraz dokładny komunikat przewoźnika po nieudanej próbie doręczenia lub w razie problemu.
+• Wklej naraz więcej niż dziesięć numerów śledzenia, a żaden nie przepadnie: Peek pokaże dziesięć pierwszych, a resztę zostawi w polu tekstowym.
+• Numery śledzenia udostępniane aplikacji Peek jeden po drugim już nie giną: dodajesz je po kolei. A gdy jeden z numerów dodawanych razem zostanie odrzucony, Peek wskaże, który to.
+• Po dodaniu przesyłki pierwszy wynik śledzenia pojawia się teraz nieco szybciej. Dopóki pierwsze sprawdzenie czeka na swoją kolej, Peek informuje, że wciąż sprawdza, zamiast pisać, że przewoźnik nie odpowiedział.
+• Gdy przesyłka więcej niż raz zmienia przewoźnika, jej karta wskazuje teraz tego, który faktycznie ją doręcza.
+• Mniej fałszywych alarmów: przy przesyłce oznaczonej przez ciebie jako dostarczona nie pojawia się już „Najnowsza aktualizacja jest niedostępna”, a dziewięciocyfrowy kod pocztowy z adresu w USA we wklejonym tekście nie jest już brany za numer śledzenia innej przesyłki.
+• Peek lepiej rozpoznaje numery śledzenia we wklejonym tekście.
+• Gdy numer wygląda na numer zamówienia IKEA, Peek teraz o tym informuje i podpowiada, gdzie znaleźć numer śledzenia: w e-mailu o wysyłce albo na stronie zamówienia.
+• Teksty w aplikacji przeszły korektę we wszystkich jedenastu językach.
 ```

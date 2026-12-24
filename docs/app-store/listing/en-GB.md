@@ -76,11 +76,12 @@ package,tracking,shipment,shipping,courier,carrier,mail,post,postal,number,where
 ## What's new
 
 ```text
-• Paste or share a text with several tracking numbers and Peek lists them all: untick any you don’t want, and one tap adds the rest.
-• Returns are clearer: “Return in progress” while a parcel travels back, or “Sent back” when its carrier doesn’t say whether it has arrived.
-• When Peek can’t check a carrier, the parcel now says so, with a link to the carrier’s page.
-• When no carrier is found for a number, Peek asks who delivers the parcel, with up to three carriers to tap.
-• A parcel at a pickup point now shows the last day to collect it, if the carrier gives one.
-• Import from shops: a page that doesn’t load now says so, and a parcel you deleted can be added again.
-• A parcel shared with you now shows the carrier’s own words after a missed delivery or a problem.
+• Paste more than ten tracking numbers at once and none gets lost: Peek lists the first ten and keeps the rest in the field.
+• Share tracking numbers with Peek one after another and it now keeps them all, so you can add each in turn. And if one of several numbers you add together is refused, Peek tells you which.
+• When you add a parcel, its first tracking result now appears a little sooner. While the first check is still waiting its turn, Peek says it’s still checking, not that the carrier didn’t answer.
+• When a parcel changes carrier more than once, its card now names the one that actually delivers it.
+• Fewer false alarms: “Couldn’t get the latest update” no longer appears on a parcel you’ve marked as delivered, and the nine-digit ZIP code of a US address in pasted text is no longer mistaken for another parcel’s tracking number.
+• Peek now recognises tracking numbers in pasted text more reliably.
+• When a number looks like an IKEA order number, Peek now says so and tells you where to find the tracking number: in the shipping email or on the order page.
+• The app’s wording has been proofread in all eleven of its languages.
 ```

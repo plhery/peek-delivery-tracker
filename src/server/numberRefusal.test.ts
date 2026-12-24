@@ -15,6 +15,13 @@ it("asks a carrier's adapter whether it issues a number without sending a reques
   expect(fetch).not.toHaveBeenCalled();
 });
 
+it('hears the refusal of an adapter that looks at the signal before the number', async () => {
+  const fetch = vi.spyOn(globalThis, 'fetch');
+  // Synthetic: one digit more than XYL-Ships's numbers hold.
+  await expect(refusesNumber('xyl-ships', 'NUDE00000000001EX')).resolves.toBe(true);
+  expect(fetch).not.toHaveBeenCalled();
+});
+
 it('refuses nothing for a carrier without its own adapter', async () => {
   await expect(refusesNumber('unknown', 'ZZ12345678901')).resolves.toBe(false);
 });

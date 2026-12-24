@@ -239,6 +239,12 @@ it('passes over a carrier whose adapter refuses the number, until a release whos
   const dpd = parcel({ tracking_number: '123456789012345678' }, { reported_carriers: ['DPD France'] });
   expect(rerouteCarrier(dpd, 'newer', now)).toBe('dpd-fr');
   expect((await rerouteAskable(dpd, 'newer', now))?.carrier).not.toBe('dpd-fr');
+  // A number detection gives XYL-Ships, which its adapter refused and still refuses: no release checks it again.
+  const mistyped = parcel({ tracking_number: 'NUDE00000000001EX', current_stage: 'pending' }, { tracking_provider: undefined,
+    routing: { detected: 'xyl-ships', failures: { 'xyl-ships': { kind: 'schema', count: 1, retry_at: '2026-09-09T06:00:00Z',
+      user_error: 'carrier:invalid_input' } } } });
+  expect(rerouteCarrier(mistyped, 'newer', now)).toBe('xyl-ships');
+  expect((await rerouteAskable(mistyped, 'newer', now))?.carrier).not.toBe('xyl-ships');
 });
 
 it('ranks the checks most likely to change the answer first', async () => {

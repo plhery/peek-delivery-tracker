@@ -8,16 +8,22 @@ let numberChecks: AdapterRegistry | undefined;
 
 /**
  * Whether a carrier's adapter refuses the number as one it does not issue.
- * Adapters check the number before their first request, so the lookup starts
- * with its signal already aborted and nothing is sent. An adapter that checks
- * later, or needs another input first, does not refuse.
+ * Adapters check the number before anything they wait for, so the lookup is
+ * aborted as soon as it has started and nothing is sent. Not before: many
+ * adapters look at the signal first, and would report the abort instead of the
+ * number. An adapter that checks later, or needs another input first, does not
+ * refuse.
  */
 export async function refusesNumber(carrier: string, number: string): Promise<boolean> {
   numberChecks ??= new AdapterRegistry(REGISTRY, { fetcher: () => Promise.reject(new Error('Number check only')),
     trawl: null, browserExecutablePath: null, recorder: NOOP_RECORDER, env: process.env });
   const adapter = numberChecks.has(carrier) ? numberChecks.for(carrier) : null;
   if (!adapter) return false;
-  try { await adapter.track({ number }, { signal: AbortSignal.abort(), budgetMs: 1 }); }
-  catch (error) { return carrierErrorKind(error) === 'invalid_input'; }
+  const started = new AbortController();
+  try {
+    const lookup = adapter.track({ number }, { signal: started.signal, budgetMs: 1 });
+    started.abort();
+    await lookup;
+  } catch (error) { return carrierErrorKind(error) === 'invalid_input'; }
   return false;
 }

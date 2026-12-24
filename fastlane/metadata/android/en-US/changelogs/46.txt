@@ -1,0 +1,6 @@
+If Android closes Peek in the background, your parcel, tab or sign-in code step is there when you come back.
+Paste more than ten tracking numbers: Peek adds ten and keeps the rest ready.
+With a keyboard, Tab, the arrows and Escape work in every sheet and menu.
+TalkBack starts at a sheet’s title and returns to the button that opened it.
+On narrow phones, titles and carrier names are whole.
+On Android 12, the tab bar no longer shows an old blur.

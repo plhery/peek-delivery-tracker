@@ -313,7 +313,7 @@ function locationWords({ location, place, writtenPlace }: TrackingEvent): string
 
 /**
  * A parcel as a tool reads it: its scans and status line as a link's viewer reads them (`redactedScans`). A delivery
- * reads "Delivered", a scan that names the recipient, who signed, a code or a door reads its stage's name ("Sent back"
+ * reads "Delivered", a scan that names the recipient, the courier, who signed, a code or a door reads its stage's name ("Sent back"
  * for a return with a carrier that is not known to end it, `sent_back`), and a status
  * line or place that does is left out: an assistant gets none of them (PRIVACY.md), while the parcel's status and what
  * it needs still follow every scan.

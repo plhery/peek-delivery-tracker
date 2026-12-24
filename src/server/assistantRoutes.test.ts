@@ -835,12 +835,12 @@ describe('the MCP endpoint', () => {
     expect(parcels.find((parcel) => parcel.id === delivered.id)).toMatchObject({ statusText: 'Delivered', lastUpdate: { description: 'Delivered' } });
     expect(parcels.find((parcel) => parcel.id === named.id)).toMatchObject({ statusText: 'Latest scan' });
     const read = await call(secret, 'get_parcel', { parcel: named.id });
-    // A scan that names them reads its stage's name instead, without its place.
+    // A scan that names them reads its stage's name instead, and a place that does is left out.
     expect(read.result!.structuredContent!.history).toEqual([
       { time: LATEST, status: 'in_transit', description: 'Latest scan', location: 'Example Hub' },
-      { time: expect.any(String), status: 'in_transit', description: 'In transit', location: null },
+      { time: expect.any(String), status: 'in_transit', description: 'In transit', location: 'Example Hub' },
       { time: expect.any(String), status: 'in_transit', description: 'Sorted', location: null },
-      { time: expect.any(String), status: 'in_transit', description: 'In transit', location: null },
+      { time: expect.any(String), status: 'in_transit', description: 'In transit', location: 'Example Hub' },
       { time: ACCEPTED, status: 'accepted', description: 'Parcel received', location: 'Example Depot' },
     ]);
     for (const text of [JSON.stringify(list), JSON.stringify(read)]) {
@@ -868,10 +868,10 @@ describe('the MCP endpoint', () => {
     const read = await call(secret, 'get_parcel', { parcel: UPS });
     expect(read.result!.structuredContent).toMatchObject({
       status: 'ready_for_pickup', statusText: 'Ready for pickup',
-      lastUpdate: { description: 'Ready for pickup', location: null },
+      lastUpdate: { description: 'Ready for pickup', location: 'Example Locker' },
     });
     expect((read.result!.structuredContent!.history as Array<{ status: string; description: string }>)[0])
-      .toMatchObject({ status: 'ready_for_pickup', description: 'Ready for pickup', location: null });
+      .toMatchObject({ status: 'ready_for_pickup', description: 'Ready for pickup', location: 'Example Locker' });
     for (const text of [JSON.stringify(attention), JSON.stringify(read)]) expect(text).not.toContain('4815');
   });
 

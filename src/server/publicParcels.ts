@@ -620,10 +620,11 @@ export function isWrappedGift({ link, package: row }: StoredParcelLink): boolean
  * steps, status line and worded carrier details mask them (`parcelNumberMask`),
  * as a link's alerts do.
  *
- * Nor does anyone but the owner read the recipient's details: a delivery
- * reads "Delivered", and a scan, place or status line that names who signed,
- * the recipient, a code that collects the parcel or the number of its door is
- * left out (`viewerScan`), nor the town it is addressed to (`destination_place`),
+ * Nor does anyone but the owner read the recipient's details or the courier's:
+ * a delivery reads "Delivered", a scan that names who signed, the recipient,
+ * the courier, a code that collects the parcel or the number of its door keeps
+ * its stage without its words, and a place or status line that does is left
+ * out (`viewerScan`), nor the town it is addressed to (`destination_place`),
  * nor the shop's site a guest's app imported it from (`shop`). A parcel only
  * the phone follows shows the phone's readings as its scans, masked alike.
  */

@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { privateValues, redactedScans, VIEWER_DELIVERY_DESCRIPTION, viewerLocation, viewerScan, viewerStatusText } from './privateDetails';
+import {
+  privateValues, redactedScans, VIEWER_DELIVERY_DESCRIPTION, viewerLocation, viewerScan, viewerScans, viewerStatusText,
+} from './privateDetails';
 
 describe('a scan as a viewer reads it', () => {
   const scan = (stage: string, description: string, location: string | null = 'Example Town') => ({ stage, description, location, place: { name: 'x' } });
@@ -23,31 +25,64 @@ describe('a scan as a viewer reads it', () => {
     expect(viewerScan(scan('in_transit', 'Sorted', '12 Example Street'), street('12 Example Street\nManchester'))?.location).toBeNull();
   });
 
-  it('reads every delivery as a delivery, and leaves out any other scan that names the recipient or a code', () => {
+  it('reads every delivery as a delivery, and any other scan that names the recipient or a code without its words', () => {
     expect(viewerScan(scan('delivered', 'DELIVERED TO RECEPTION'))).toEqual(scan('delivered', VIEWER_DELIVERY_DESCRIPTION));
     const delivered = scan('delivered', VIEWER_DELIVERY_DESCRIPTION);
     expect(viewerScan(delivered)).toBe(delivered);
-    expect(viewerScan(scan('out_for_delivery', 'Out for delivery, PIN: 4711'))).toBeNull();
-    expect(viewerScan(scan('available_for_pickup', 'Ready, Abholcode 123456'))).toBeNull();
-    expect(viewerScan(scan('failed_attempt', 'ANN EXAMPLE not at home'), values)).toBeNull();
+    expect(viewerScan(scan('out_for_delivery', 'Out for delivery, PIN: 4711'))).toEqual(scan('out_for_delivery', ''));
+    expect(viewerScan(scan('ready_for_pickup', 'Ready, Abholcode 123456'))).toEqual(scan('ready_for_pickup', ''));
+    expect(viewerScan(scan('failed_attempt', 'ANN EXAMPLE not at home'), values)).toEqual(scan('failed_attempt', ''));
+    // Its place goes only when it names one too.
+    expect(viewerScan(scan('failed_attempt', 'ANN EXAMPLE not at home', '12 Example Street'), values))
+      .toEqual({ ...scan('failed_attempt', '', null), place: null });
     const sorted = scan('in_transit', 'Sorted');
     expect(viewerScan(sorted, values)).toBe(sorted);
+  });
+
+  it('keeps the courier and the note for the delivery to the owner', () => {
+    const held = privateValues({ courier_name: 'Sample Rider', courier_phone: '5500000000', delivery_note: 'behind the shed' });
+    expect(held).toEqual(['sample rider', '5500000000', 'behind the shed']);
+    for (const words of ['Sample Rider is on the way', 'Leave it behind the shed']) {
+      expect(viewerScan(scan('out_for_delivery', words), held)).toEqual(scan('out_for_delivery', ''));
+    }
+    // A phone number the carrier's words give is cut out of them, whoever's it is.
+    expect(viewerScan(scan('out_for_delivery', 'On the way, call +55 5500000000'), privateValues({ courier_phone: '+55 5500000000' }))?.description)
+      .toBe('On the way, call');
+  });
+
+  it('finds a name in whole words, and in the scripts that put no space between them', () => {
+    const named = (words: string, name: string) => viewerScan(scan('in_transit', words), privateValues({ receiver_name: name })).description === '';
+    expect(named('Left a card for Ana', 'Ana')).toBe(true);
+    expect(named('ANA: not at home', 'Ana')).toBe(true);
+    for (const words of ['Terminal Guatemalana', 'Anabel Depot', 'Banana 2']) expect(named(words, 'Ana')).toBe(false);
+    expect(named('Guatemalana, for Ana', 'Ana')).toBe(true);
+    expect(named('示例人名不在家', '示例人名')).toBe(true);
+    expect(named('예시이름님 부재', '예시이름')).toBe(true);
+  });
+
+  it('keeps a scan without its words in a history, but no notice in no stage and no other scan\'s copy', () => {
+    const read = (stage: string, more = {}) => viewerScans([{ ...scan(stage, 'ANN EXAMPLE not at home'), ...more }], values);
+    expect(read('failed_attempt')).toEqual([scan('failed_attempt', '')]);
+    expect(read('pending')).toEqual([]);
+    expect(read('failed_attempt', { relay_of: 'scan' })).toEqual([]);
+    const wordless = scan('pending', '');
+    expect(viewerScans([wordless], values)).toEqual([wordless]);
   });
 
   it('leaves a phone number out of a scan\'s words, never a number that can be the parcel\'s', () => {
     const read = (words: string) => viewerScan(scan('out_for_delivery', words))?.description;
     for (const [words, shown] of [
-      ['快件正在派送中（快递员：张三，联系电话：13800000000）', '快件正在派送中（快递员：张三）'],
-      ['The courier is 【Jane Example，500000000】, please be patient.', 'The courier is 【Jane Example】, please be patient.'],
-      ['El mensajero Juan Ejemplo (5500000000) va en camino', 'El mensajero Juan Ejemplo va en camino'],
-      ['Kurir Budi 081200000000 sedang mengantar paket', 'Kurir Budi sedang mengantar paket'],
-      ['Courier Jane, phone +44 7700 900000, is on the way', 'Courier Jane, is on the way'],
-      ['Zustellung durch Max, Tel. (030) 1234567', 'Zustellung durch Max'],
+      ['快件正在派送中（联系电话：13800000000）', '快件正在派送中'],
+      ['On the way 【Example Depot，500000000】, please be patient.', 'On the way 【Example Depot】, please be patient.'],
+      ['El envío va en camino (5500000000) hoy', 'El envío va en camino hoy'],
+      ['Paket 081200000000 sedang diantar', 'Paket sedang diantar'],
+      ['On the way, phone +44 7700 900000, today', 'On the way, today'],
+      ['In Zustellung, Tel. (030) 1234567', 'In Zustellung'],
     ]) expect(read(words!)).toBe(shown);
     for (const words of ['Handed to DHL 00340000000000000000', 'DPD 05000000000000 received', 'Order 123456789012 packed', 'AWB 176-12345675',
       'Planned for 02.04.2026 10:00', 'Arrived 2026-04-02 18:00', 'Hotline 95311']) expect(read(words)).toBe(words);
     // Words that were a number alone say nothing; the owner reads them.
-    expect(viewerScan(scan('out_for_delivery', 'Contact number: 09170000000'))).toBeNull();
+    expect(viewerScan(scan('out_for_delivery', 'Contact number: 09170000000'))).toEqual(scan('out_for_delivery', ''));
     expect(viewerStatusText('Out for delivery, 010-0000-0000', 'out_for_delivery')).toBe('Out for delivery');
   });
 
@@ -107,12 +142,12 @@ describe('a scan as a viewer reads it', () => {
     expect(viewerLocation('12 Example Street, Example Town', values)).toBeNull();
   });
 
-  it('keeps a scan it would leave out in words of its stage, without its place, for an assistant', () => {
+  it('reads a scan that loses its words in those of its stage, for an assistant', () => {
     const words = (stage: string) => `Stage ${stage}`;
     const scans = [scan('in_transit', 'Sorted'), scan('ready_for_pickup', 'Ready, Abholcode 123456'), scan('delivered', 'Delivered to Ann Example')];
     expect(redactedScans(scans, words, values)).toEqual([
       scans[0],
-      { stage: 'ready_for_pickup', description: 'Stage ready_for_pickup', location: null, place: null },
+      scan('ready_for_pickup', 'Stage ready_for_pickup'),
       scan('delivered', VIEWER_DELIVERY_DESCRIPTION),
     ]);
   });

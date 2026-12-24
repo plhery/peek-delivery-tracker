@@ -258,13 +258,15 @@ Key server modules:
     keeps, and those the words name after "tracking no", "waybill" or "AWB" or as a web
     address's parameter, in any of the parcel's scans, steps or worded fields
     (`hiddenNumbers.ts`); a link's alerts mask the scan's place alike. A number needs six
-    characters and a digit to count. A viewer reads no signatory, recipient, address,
-    collection code, PIN or door number either: every delivery reads "Delivered", since carriers
-    word it with who took the parcel, and a delivered parcel has no status line. Another scan
-    that names one is left out, and so are a place and a status line that do. A text names one
-    when the scraper's `hasPrivateDeliveryDetails` matches it or it contains the signatory,
-    recipient name, street or pickup code the parcel's carrier data holds (`privateDetails.ts`).
-    A scan's words lose a phone number, as a courier's.
+    characters and a digit to count. A viewer reads no signatory, recipient, courier, address,
+    delivery note, collection code, PIN or door number either: every delivery reads "Delivered",
+    since carriers word it with who took the parcel, and a delivered parcel has no status line.
+    Another scan that names one keeps its time and stage without its words, so the page names it
+    by its stage; a notice in no stage, another scan's copy, a place and a status line that name
+    one are left out. A text names one when the scraper's `hasPrivateDeliveryDetails` matches it
+    or it holds, in whole words, one of the details the parcel's carrier data holds
+    (`PRIVATE_CARRIER_DATA` in `privateDetails.ts`; of an address, its street). A scan's words
+    lose a phone number, as a courier's.
     A place loses a postcode that leads to a street, as Britain's do, and names its town instead.
     Nor does a viewer get the town the parcel is addressed to that the owner's map heads for,
     or the town the owner's parcels are usually delivered to; emails draw neither.
@@ -1411,7 +1413,7 @@ Key server modules:
     The tools' answers leave out the receiver's name and postcode, mask the postcode a
     C Chez Vous reference ends with, and read the scans as a
     link's viewer does (`redactedScans`): a delivery reads "Delivered", a scan
-    that names the recipient, who signed, a code or a door reads its stage's English name,
+    that names the recipient, the courier, who signed, a code or a door reads its stage's English name,
     and a status line or place that does is left out. The status and what the parcel needs
     still follow every scan.
     `get_parcel` lists each scan once, as the journal does: a row served under another

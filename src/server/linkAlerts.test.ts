@@ -27,6 +27,7 @@ import {
   WebPushNotificationService,
 } from './push';
 import { FCMAuthError, FCMError } from './fcm';
+import { PRIVATE_CARRIER_DATA } from './privateDetails';
 import { NonPublicAddressError } from './publicAddress';
 import { messagesFor } from './requestLocale';
 import { SupabaseServiceClient } from './supabase';
@@ -560,7 +561,7 @@ describe('what an alert says', () => {
     pending([row({ location: '12 EXAMPLE STREET, Example Town' })]);
     await alerts.dispatch();
     expect(send.mock.calls[0]![1]?.body).toBe('One step closer');
-    expect(recipients).toHaveBeenLastCalledWith([linkId], ['signed_by', 'receiver_name', 'receiver_address', 'pickup_code']);
+    expect(recipients).toHaveBeenLastCalledWith([linkId], PRIVATE_CARRIER_DATA);
     pending([row({ event_id: 'event-2' })]);
     await alerts.dispatch();
     expect(send.mock.calls[1]![1]?.body).toBe('One step closer\nExample Town');

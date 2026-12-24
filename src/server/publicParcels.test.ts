@@ -348,13 +348,16 @@ describe('what a link shows', () => {
     const viewer = shown({});
     expect(viewer.tracking_events.map(({ id, description, location }) => [id, description, location])).toEqual([
       ['a', 'Sorted', 'Example Town'],
+      // Its stage and place, without the words: the history has no hole.
+      ['bb', '', 'Example Town'],
       ['ccc', 'Delivered', 'Example Town'],
       ['dddd', 'Delivered', null],
+      ['eeeee', '', 'Example Town'],
       ['ffffff', 'Delivered', null],
     ]);
     expect(viewer.tracking_events.find(({ id }) => id === 'dddd')?.place).toBeNull();
     expect(viewer.last_status_text).toBeNull();
-    expect(viewer).not.toHaveProperty('planned_events');
+    expect(viewer.planned_events?.map(({ stage, description }) => [stage, description])).toEqual([['out_for_delivery', '']]);
     for (const secret of ['4711', 'A. Example', 'Door number', '0815', 'Ann Example', 'Sample Road', 'RECEPTION']) {
       expect(JSON.stringify(viewer)).not.toContain(secret);
     }
@@ -397,8 +400,11 @@ describe('what a link shows', () => {
     expect(shown([scan, added]).news_at).toBe('2026-10-02T07:20:00.123456+00:00');
     const hidden = { ...scan, id: 'private', description: 'Collect with PIN: 4711',
       occurred_at: '2026-10-03T07:00:00Z', stored_at: '2026-10-03T08:00:00Z' };
-    expect(shown([scan, hidden]).news_at).toBe(scan.stored_at);
-    expect(shown([scan, hidden], { owner: true }).news_at).toBe(hidden.stored_at);
+    // A viewer reads it without its words; the same notice in no stage is left out, and is no news to them.
+    expect(shown([scan, hidden]).news_at).toBe(hidden.stored_at);
+    const notice = { ...hidden, stage: 'pending' };
+    expect(shown([scan, notice]).news_at).toBe(scan.stored_at);
+    expect(shown([scan, notice], { owner: true }).news_at).toBe(hidden.stored_at);
     expect(JSON.stringify(shown([scan, added]).tracking_events)).not.toContain('stored_at');
     // Peek's own row is no news, and a gift on its way tells no scan.
     expect(shown([added])).not.toHaveProperty('news_at');

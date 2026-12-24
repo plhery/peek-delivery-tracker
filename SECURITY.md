@@ -20,8 +20,10 @@ does not maintain security backports for older commits or self-hosted forks.
 The Supabase service-role and VAPID private keys are server-only. A deployment
 must use HTTPS, keep authenticated responses uncached, apply every database
 migration, configure production SMTP and Auth abuse controls, and retain
-row-level-security tests. Private API routes require a validated Supabase token,
-account ownership is enforced again by Postgres RLS, and new ownerless records
+row-level-security tests. Private API routes require a validated Supabase
+token, for a few an assistant's own token, or for a note's file a signed
+address. Postgres RLS enforces account ownership wherever a route uses the
+user's own token, and the server itself does elsewhere; new ownerless records
 other than lookups made without an account are rejected. Carrier integrations
 are best-effort and must not be treated as trusted input.
 

@@ -3,7 +3,7 @@ title: An Post tracking: statuses, customs and contact
 description: Track an An Post parcel: what its IE tracking number looks like, what each status means, how customs charges are paid and how to complain to An Post.
 slug: an-post-tracking
 published: 2026-10-11
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 An Post is Ireland's national postal service: ComReg, the postal regulator, says it is designated as Ireland's universal postal service provider until 1 August 2029. Paste the tracking number in the box above, or look it up on An Post's own tracking at anpost.com. The number comes from the sender, usually in the shop's shipping email.
@@ -76,7 +76,7 @@ Still unhappy with the final answer? Within 30 calendar days, ask An Post's Cust
 
 An Post's scans carry no time zone. Peek reads them on Irish time; a scan An Post relays from the delivery partner abroad that names its place goes by that place's clock instead, and so do the placeless scans after it. Peek shows each scan in your device's time zone and lists An Post's own history.
 
-When An Post names the recipient, you also see that name under "Recipient"; someone you share the parcel with doesn't. Peek drops the sender's references and the proof of delivery, and An Post gives no expected delivery day. A number ending in another country's letters is followed on that country's post first. Peek also asks An Post once that post names Ireland as the destination, or names none while you're in Ireland, and switches to An Post when it shows fresh scans, keeping the earlier history. For an item leaving Ireland, the local delivery provider's scans that An Post relays stay in the history, and if you're outside Ireland, Peek can also ask your country's post with the same number and switch to it the same way.
+When An Post names the recipient, you also see that name under "Recipient"; someone you share the parcel with doesn't. Peek drops the sender's references and the proof of delivery, and An Post gives no expected delivery day. A number ending in another country's letters is followed on that country's post first. Peek also asks An Post once that post names Ireland as the destination, or names none while you're in Ireland, and switches to An Post when it shows fresh scans, keeping the earlier history. For an item leaving Ireland, the local delivery provider's scans that An Post relays stay in the history, and if you're outside Ireland, Peek can also ask your country's post once it has left, and switch to it the same way.
 
 While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day An Post scans it out for delivery, from 6 a.m. Irish time, every 2 minutes while An Post's own tracking answers. Otherwise it checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When only tracking services answer, Peek checks hourly, every 3 hours once a day passes without a new scan, and, on the out-for-delivery day, up to every 15 minutes while the parcel is open in Peek or has notifications on. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 

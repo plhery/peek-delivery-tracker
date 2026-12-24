@@ -3,7 +3,7 @@ title: Yunda Express tracking: waybill codes, statuses & 95546
 description: Track a Yunda Express (韵达快递) domestic China parcel: 13- and 15-digit waybills, Chinese scan stages, return-leg tracking and Shanghai 95546 customer support.
 slug: yunda-tracking
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 **Yunda Express** (*Shanghai Yunda Freight Co., Ltd.*, Chinese *韵达快递* / *韵达速递* / *上海韵达货运有限公司*) is one of China's largest nationwide express parcel networks, headquartered in Qingpu District, Shanghai ([yundaex.com](https://www.yundaex.com/cn/index.php)). Yunda runs express delivery, including e-commerce and international express, alongside warehousing, freight (*韵达快运*), cold chain and supply-chain services. You can check a domestic waybill on [web.yundaex.com/infoInquiry](https://web.yundaex.com/infoInquiry) or paste your 13- or 15-digit Yunda waybill number into the box above.
@@ -57,7 +57,7 @@ As read on yundaex.com on 17 December 2026, Yunda publishes these contact detail
 
 ## Track a Yunda Express parcel with Peek
 
-Typed anywhere but the box on this page, a 13-digit number (`3148291736054`, invented) doesn't lead [Peek](/) to Yunda Express by its shape alone: Peek asks other carriers whose rules fit (such as [iMile](carrier:imile) or [Econt](carrier:econt), depending on the starting digits and country) and the tracking services, and asks Yunda Express only if a tracking service names it. For most 15-digit numbers not starting `76` or `77` (`437391846205819`, invented), Peek asks Yunda Express straight away alongside [BRT](carrier:brt) when you look it up from China, and as a last resort outside China (or if a tracking service names it).
+Typed anywhere but the box on this page, a 13-digit number (`3148291736054`, invented) doesn't lead [Peek](/) to Yunda Express by its shape alone: Peek asks other carriers whose rules fit (such as [iMile](carrier:imile) or [Econt](carrier:econt), depending on the starting digits and country) and the tracking services, and asks Yunda Express only if a tracking service names it. For most 15-digit numbers not starting `76` or `77` (`437391846205819`, invented), Peek asks Yunda Express straight away alongside [BRT](carrier:brt) in China, and elsewhere as a last resort if they start `3` or `4` (or a tracking service names it).
 
 Typed in the box on this page, a 13- or 15-digit domestic number (not starting `76` or `77`) is asked of Yunda Express straight away, beside the carriers Peek asks anyway (a number in the form of another carrier's own, such as DPD France's 15-digit numbers starting `250`, goes to that carrier at once); the box doesn't make Peek favour Yunda Express when several carriers know the number. If Yunda Express alone knows it, Peek names Yunda Express; if another carrier knows it too, you choose yours. Picked by hand with "Change" ("Change carrier" on a parcel already added; searching "Yunda" or "uda International" finds it too), Peek can track only 13- or 15-digit numbers not starting `76` or `77` at Yunda Express; for any other number it says "Yunda Express doesn’t issue numbers like this one". A web.yundaex.com tracking link carrying the waybill number names Yunda Express straight away.
 

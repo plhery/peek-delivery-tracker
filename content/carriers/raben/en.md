@@ -3,7 +3,7 @@ title: Raben tracking: shipment number, statuses and delivery
 description: Track a Raben pallet or groupage shipment: where to find the number, myRaben status meanings, unloading rules (HUN/UNLO), 7-day damage claims and contacts.
 slug: raben-tracking
 published: 2026-11-01
-updated: 2026-12-18
+updated: 2026-12-25
 ---
 
 Raben Group is a family-owned European logistics carrier founded in 1931 in the Netherlands and headquartered near Poznań, Poland, moving pallets and groupage (part loads) across 17 European countries — including bulky online shop orders. Paste your shipment number or myRaben link into the box above, or enter it in the "Shipment tracking" box on raben-group.com, to follow each step and the planned delivery day; the sections below explain unloading and what to do about damage.
@@ -82,7 +82,7 @@ As read on 18 December 2026 on Raben's sites:
 
 ## Track a Raben shipment with Peek
 
-Raben's 15-digit shapes (`27`, `94` or `61` followed by 13 digits) are shared with [BRT](carrier:brt), Yunda and Ozon (and, for `61`, Danniao), so Peek can't tell Raben by the number alone. Paste it all the same: Peek follows more than 5,500 carriers. While you add it, Peek shows "Checking tracking services…" and asks Raben and BRT together (Yunda too from China, and Ozon from Russia for some numbers; otherwise these come last, after tracking services), showing "Raben has this parcel." when Raben's tracker knows the number; if several know it, you choose.
+Raben's 15-digit shapes (`27`, `94` or `61` followed by 13 digits) are shared with [BRT](carrier:brt), Yunda and Ozon (and, for `61`, Danniao), so Peek can't tell Raben by the number alone. Paste it all the same: Peek follows more than 5,500 carriers. While you add it, Peek shows "Checking tracking services…" and asks Raben and BRT together (Yunda too from China, and Ozon from Russia for some numbers; otherwise Ozon comes last, after tracking services), showing "Raben has this parcel." when Raben's tracker knows the number; if several know it, you choose.
 
 Typing another 4- to 40-character number with at least one digit in the box on this page also asks Raben first when it doesn't belong to another carrier by its shape. If none lists it yet, the parcel reads "No tracking history yet" while Peek keeps checking. To set the carrier yourself, tap "Change" and pick Raben (under "Fits this number" for a 15-digit shape) or search for it (`Raben Group`, `Raben Logistics` or `Raben Sittam` find it too); on a parcel already added, use "Change carrier".
 

@@ -3,7 +3,7 @@ title: Lietuvos paštas: Lithuania Post tracking, statuses, lockers
 description: Track a Lietuvos paštas (Lithuania Post, LP Express) parcel in English: the number, what each status means, parcel lockers, claims and contacts.
 slug: lietuvos-pastas-lithuania-post-tracking
 published: 2026-10-13
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Lietuvos paštas (Lithuania Post) is Lithuania's national post, and LP Express is its brand for parcel lockers, couriers and self-service sending. Track a parcel on [lpexpress.lt/track](https://lpexpress.lt/track), which has an English switch, or paste the number in the box above. The number is in the SMS or email Lietuvos paštas sends you, or on the receipt if you posted the item yourself.
@@ -92,7 +92,7 @@ For any other two letters with nine digits, `LT` and a valid check digit, Peek a
 
 An item from abroad with an international-format number is first followed at the sending country's post. When that post says the item is going to Lithuania, or names no country and you're in Lithuania, Peek can also ask Lietuvos paštas; once Lietuvos paštas shows new steps, Peek follows the parcel there and keeps the earlier ones. Otherwise pick "Lietuvos paštas" with "Change". At Lietuvos paštas, Peek can track only two letters, nine digits and `LT`, or another post's number in the same format (two letters, nine digits, two letters) with a valid check digit; for any other number it says "Lietuvos paštas doesn’t issue numbers like this one". A [DHL Paket](carrier:dhl) number that starts with C and ends in DE is never handed to Lietuvos paštas.
 
-Peek does the same for an item posted in Lithuania whose number has a valid check digit: it also asks the destination's post once Lietuvos paštas shows a sorting centre in the recipient's or a transit country or, until then, the post of the country you look it up from, if that isn't Lithuania. For items to Russia, Kazakhstan, China and some other countries, Peek doesn't ask the destination's post.
+Peek does the same for an item posted in Lithuania whose number has a valid check digit: it also asks the destination's post once Lietuvos paštas shows a sorting centre in the recipient's or a transit country or, until then, the post of the country you're in once the item has left Lithuania. For items to Russia, Kazakhstan, China and some other countries, Peek doesn't ask the destination's post.
 
 While Lietuvos paštas's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Lietuvos paštas shows the parcel out for delivery in Lithuania, from 6 a.m. Lithuanian time, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on. Once another post takes over the delivery abroad, Peek follows that post's pace, which can be slower: Royal Mail's at most hourly, or PostNL's and USPS's at most every 30 minutes, for example.
 

@@ -17,7 +17,7 @@
 .add-parcel-notices { display: grid; gap: 10px; min-width: 0; }
 /* Empty, it takes no gap; hidden, it would not be read out when it fills. */
 .add-parcel-tracking > .add-parcel-notices { animation: none; }
-.add-parcel-notices:empty { position: absolute; }
+.add-parcel-notices:empty, .add-parcel-notices:has(> .sr-only:only-child) { position: absolute; }
 .add-parcel-tracking .add-parcel-notice { display: grid; grid-template-rows: 1fr; animation: add-parcel-notice-open .24s ease-out both; }
 .add-parcel-notice > p { min-height: 0; overflow: hidden; margin: 0; padding-inline: 2px; color: var(--orange-text); font-size: 12px; line-height: 1.45; }
 @keyframes add-parcel-feedback-in { from { opacity: 0; translate: 0 -4px; } }

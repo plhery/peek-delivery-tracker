@@ -786,6 +786,7 @@ export function AddParcelSheet({
                 {trackingNotFound && <div className="add-parcel-notice"><p>{t('add.notFound')}</p></div>}
                 {pickupNotice && <div className="add-parcel-notice"><p><strong>{t('add.pickupCode.title')}</strong><br />{t('add.pickupCode.body')}</p></div>}
                 {placeholderNotice && <div className="add-parcel-notice"><p>{t('tracking.failure.placeholderNumber')}</p></div>}
+                {several.length > 0 && <p className="sr-only">{t('door.several.title.many', { count: several.length })}</p>}
               </div>
               {several.length > 0 && <SeveralNumbers numbers={several} standing={standing} leftOut={leftOut} disabled={saving}
                 carrierGiven={(number) => givenAlone.get(number)?.carrier}

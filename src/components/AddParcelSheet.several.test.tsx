@@ -85,6 +85,8 @@ describe('Add given several numbers', () => {
     expect(within(list()).getAllByRole('checkbox').every((box) => (box as HTMLInputElement).checked)).toBe(true);
     expect(screen.queryByRole('button', { name: /Change$/ })).not.toBeInTheDocument();
     expect(counted()).toEqual([['add-several-shown']]);
+    // A screen reader hears how many there are as they are found.
+    expect(document.querySelector('.add-parcel-notices')).toHaveTextContent('2 tracking numbers in this text');
     await user.type(screen.getByRole('textbox', { name: /What’s inside|Title|Name/i }), 'Shoes');
     await user.click(screen.getByRole('button', { name: 'Add 2 parcels' }));
     await waitFor(() => expect(onClose).toHaveBeenCalledOnce());

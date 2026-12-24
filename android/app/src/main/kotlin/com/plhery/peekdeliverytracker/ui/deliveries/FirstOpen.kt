@@ -536,14 +536,23 @@ private fun FirstOpenPage(scene: FirstOpenScene, insets: Safe, heroHeight: Dp, r
 /**
  * `spread(fold:)`: a device standing half open parts the screen at the fold, nothing across it. The picture takes the
  * part before it, as it leads a phone's screen, its corners on the fold's side rounded, under the status bar; the
- * question stands in the middle of the part after it, the carriers rolling at its foot. Beside an upright fold
- * ([beside]) the picture takes the whole height and comes in from the side.
+ * question stands in the middle of the part after it, the carriers rolling at its foot, and scrolls where that part is
+ * too short for it. Beside an upright fold ([beside]) the picture takes the whole height and comes in from the side.
  */
 @Composable
 private fun FirstOpenSpread(scene: FirstOpenScene, insets: Safe, screen: Dp, beside: Boolean, start: Dp, end: Dp) {
     val appearance = scene.appearance
-    val ask = @Composable { modifier: Modifier ->
-        FirstOpenAsk(scene, roomy = true, centred = true, fills = true, modifier = modifier.appearing({ appearance.value }, dy = APPEAR_FALL))
+    val ask = @Composable { modifier: Modifier, top: Dp ->
+        BoxWithConstraints(modifier.appearing({ appearance.value }, dy = APPEAR_FALL)) {
+            val room = maxHeight
+            val scroll = rememberScrollState()
+            Box(Modifier.fillMaxSize().verticalScroll(scroll, enabled = scroll.maxValue > 0).testTag(FIRST_OPEN_SPREAD_ASK)) {
+                FirstOpenAsk(
+                    scene, roomy = true, centred = true, fills = true,
+                    modifier = Modifier.heightIn(min = room).padding(top = top, bottom = insets.bottom),
+                )
+            }
+        }
     }
     if (beside) {
         Row(Modifier.fillMaxSize().padding(start = insets.start, end = insets.end).testTag(FIRST_OPEN_SPREAD)) {
@@ -552,7 +561,7 @@ private fun FirstOpenSpread(scene: FirstOpenScene, insets: Safe, screen: Dp, bes
                 Modifier.width((start - insets.start).coerceAtLeast(0.dp)).fillMaxHeight().appearing({ appearance.value }, dx = -APPEAR_RISE),
             )
             Spacer(Modifier.width(end - start))
-            ask(Modifier.weight(1f).fillMaxHeight().padding(top = insets.top, bottom = insets.bottom))
+            ask(Modifier.weight(1f).fillMaxHeight(), insets.top)
         }
     } else {
         Column(Modifier.fillMaxSize().padding(start = insets.start, end = insets.end).testTag(FIRST_OPEN_SPREAD)) {
@@ -561,7 +570,7 @@ private fun FirstOpenSpread(scene: FirstOpenScene, insets: Safe, screen: Dp, bes
                 Modifier.fillMaxWidth().height(start).appearing({ appearance.value }, dy = -APPEAR_RISE),
             )
             Spacer(Modifier.height(end - start))
-            ask(Modifier.weight(1f).fillMaxWidth().padding(bottom = insets.bottom))
+            ask(Modifier.weight(1f).fillMaxWidth(), 0.dp)
         }
     }
 }
@@ -1410,6 +1419,7 @@ const val FIRST_OPEN_POSTER_CAPTION = "firstOpen.posterCaption"
 const val FIRST_OPEN_PAGE = "firstOpen.page"
 const val FIRST_OPEN_SCROLL = "firstOpen.scroll"
 const val FIRST_OPEN_SPREAD = "firstOpen.spread"
+const val FIRST_OPEN_SPREAD_ASK = "firstOpen.spread.ask"
 const val FIRST_OPEN_PICTURE = "firstOpen.picture"
 const val FIRST_OPEN_RIBBON = "firstOpen.ribbon"
 const val FIRST_OPEN_FIELD = "welcome.field"

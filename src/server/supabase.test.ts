@@ -558,11 +558,22 @@ describe('one-off parcels and their links', () => {
       await client.enqueueSyncJob({ packageId: 'package-1', ...options });
       return (request.mock.calls.at(-1)![1]!.body as { priority: number }).priority;
     };
+    // A refresh of the whole list waits behind one of the parcel on screen.
     const order = [await priority({ userId: 'owner-1', reason: 'added' }), await priority({ userId: 'owner-1', reason: 'refresh' }),
-      await priority({ reason: 'added' }), await priority({ reason: 'opened' }), queued[2].priority as number];
+      await priority({ userId: 'owner-1', reason: 'refresh', list: true }), await priority({ reason: 'added' }), await priority({ reason: 'opened' }), queued[2].priority as number];
     expect(order).toEqual([...new Set(order)].sort((a, b) => b - a));
     await expect(client.enqueueSyncJob({ userId: 'owner-1' })).rejects.toThrow('require a package');
     await expect(client.enqueueSyncJob({ scheduled: true, packageId: 'package-1' })).rejects.toThrow('cannot target');
+  });
+
+  it('moves a parcel\'s check ahead of its refreshed list when the reader refreshes that parcel', async () => {
+    const client = service();
+    const waiting = { id: 'job', state: 'queued', priority: 9, reason: 'refresh' };
+    const request = vi.spyOn(client, 'request').mockResolvedValueOnce([]).mockResolvedValueOnce([waiting])
+      .mockResolvedValueOnce([{ ...waiting, priority: 10 }]);
+    await expect(client.enqueueSyncJob({ userId: 'owner-1', packageId: 'package-1', reason: 'refresh' }))
+      .resolves.toEqual({ row: { ...waiting, priority: 10 }, queued: false });
+    expect(request.mock.calls[2][1]).toMatchObject({ method: 'PATCH', body: { priority: 10 } });
   });
 
   it('moves a queued check up when someone asks for it, and leaves a running one alone', async () => {
@@ -1888,6 +1899,22 @@ describe('how a parcel came in', () => {
       method: 'PATCH', body: { carrier_named_by: 'format' }, prefer: 'return=minimal',
     });
   });
+});
+
+it('reads how long each parcel\'s newest check of the day took', async () => {
+  const client = new SupabaseServiceClient('https://database.example', 'service-key');
+  const request = vi.spyOn(client, 'request').mockResolvedValue([
+    { package_id: 'a', duration_ms: 420 }, { package_id: 'b', duration_ms: 24_000 }, { package_id: 'a', duration_ms: 9_000 },
+  ]);
+  const now = new Date('2026-10-02T10:35:00Z');
+  await expect(client.lastCheckDurations(['a', 'b', 'c'], now)).resolves.toEqual(new Map([['a', 420], ['b', 24_000]]));
+  const read = new URL(`https://database.example${String(request.mock.calls[0]![0])}`);
+  expect(read.pathname).toBe('/rest/v1/tracking_sync_attempts');
+  expect(Object.fromEntries(read.searchParams)).toMatchObject({
+    package_id: 'in.(a,b,c)', duration_ms: 'not.is.null', started_at: 'gte.2026-10-01T10:35:00.000Z', order: 'started_at.desc',
+  });
+  await expect(client.lastCheckDurations([], now)).resolves.toEqual(new Map());
+  expect(request).toHaveBeenCalledOnce();
 });
 
 describe('the checks refreshes by hand made', () => {

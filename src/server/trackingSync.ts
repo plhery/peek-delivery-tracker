@@ -53,7 +53,7 @@ import {
 } from './observability';
 import type { DeliveryEmailService } from './email/deliveryEmails';
 import { PushDispatchError, type CompositePushNotificationService, type PushChannel, type PushSummary } from './push';
-import { ACCOUNT_SYNC_PRIORITY, READER_SYNC_REASONS, REDETECTION_PAGE, SCHEDULED_SYNC_PRIORITY, STORED_EVENT_IDENTITIES, SupabaseError, SyncJobLeaseLost, type SupabaseServiceClient, type Waiting } from './supabase';
+import { LIST_REFRESH_PRIORITY, READER_SYNC_REASONS, REDETECTION_PAGE, SCHEDULED_SYNC_PRIORITY, STORED_EVENT_IDENTITIES, SupabaseError, SyncJobLeaseLost, type SupabaseServiceClient, type Waiting } from './supabase';
 import { providerAllowed } from './providerPolicy';
 import { personalIdNumber } from './cpfNumbers';
 import { CheckHolds, type CheckHold } from './checkHolds';
@@ -717,16 +717,22 @@ export function refreshHold(parcel: JsonObject, now: Date, refreshes: readonly n
   return { until, reason: usedDailyChecks(refreshes, now) ? 'daily' : 'recent' };
 }
 
+/** Where a parcel stands whose last check's length isn't known: between a carrier's own answer and one that opens a browser. */
+const UNKNOWN_CHECK_MS = 5_000;
+
 /**
  * The order a refresh of the whole list queues its parcels in, which take turns as checks of one account: out for
- * delivery first, then the others on their way, delivered or returned ones last, each the longest unchecked first.
+ * delivery first, then the others on their way, delivered or returned ones last. Within each, those whose last check
+ * was the shortest go first (`took`, in milliseconds by parcel id), so one slow carrier does not hold up all the others,
+ * then the longest unchecked.
  */
-export function refreshOrder<Parcel extends JsonObject>(parcels: Parcel[]): Parcel[] {
+export function refreshOrder<Parcel extends JsonObject>(parcels: Parcel[], took: ReadonlyMap<string, number> = new Map()): Parcel[] {
   const rank = (parcel: JsonObject) => parcel.current_stage === 'out_for_delivery' ? 0
     : parcel.current_stage === 'delivered' || parcel.current_stage === 'returned' ? 2 : 1;
+  const length = (parcel: JsonObject) => took.get(String(parcel.id)) ?? UNKNOWN_CHECK_MS;
   const checked = (parcel: JsonObject) => Date.parse(String(parcel.last_synced_at ?? '')) || 0;
   return parcels.map((parcel, index) => ({ parcel, index }))
-    .sort((a, b) => rank(a.parcel) - rank(b.parcel) || checked(a.parcel) - checked(b.parcel) || a.index - b.index)
+    .sort((a, b) => rank(a.parcel) - rank(b.parcel) || length(a.parcel) - length(b.parcel) || checked(a.parcel) - checked(b.parcel) || a.index - b.index)
     .map(({ parcel }) => parcel);
 }
 
@@ -2925,7 +2931,7 @@ export class TrackingSyncService {
           // queued again behind it (background.ts), with this run's lookups.
           const ahead = summary.checked > 0 ? await this.jobQueuedAhead() : null;
           if (ahead !== null && !waiting.some((parcel) => lastMile.has(parcel))) {
-            const to = ahead < ACCOUNT_SYNC_PRIORITY ? 'lookup' : 'account';
+            const to = ahead < LIST_REFRESH_PRIORITY ? 'lookup' : 'account';
             logOperationalEvent('scheduled_sync_gave_way', { checked: summary.checked, left: waiting.length, to });
             recordScheduledRunGaveWay(to);
             summary.gave_way = true;

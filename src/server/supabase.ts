@@ -1461,8 +1461,13 @@ export const SCHEDULED_SYNC_PRIORITY = -10;
  * check, ahead of the scheduled run, which stops for it between checks.
  */
 export const LOOKUP_SYNC_PRIORITY = -5;
-/** An account's check, such as a refresh or a new parcel: ahead of every other job. */
+/** An account's check, such as a parcel's refresh or a new parcel: ahead of every other job. */
 export const ACCOUNT_SYNC_PRIORITY = 10;
+/**
+ * A check of an account's refreshed list: behind the account's other checks, such as the refresh of the one parcel on
+ * screen, which moves the parcel's check up when the list's still waits.
+ */
+export const LIST_REFRESH_PRIORITY = 9;
 /**
  * How far a parcel's first check goes ahead of the other checks of its kind, an opening's or a refresh's: its page has
  * nothing to show yet, theirs have. An account's checks still go ahead of every lookup's.
@@ -3125,6 +3130,8 @@ export class SupabaseServiceClient extends SupabaseClient {
     background?: boolean;
     /** Why a reader's check is queued, which the check log records as its trigger. */
     reason?: Exclude<SyncReason, 'release'>;
+    /** One of the checks a refresh of the account's whole list queues (LIST_REFRESH_PRIORITY). */
+    list?: boolean;
   }): Promise<{ row: JsonObject; queued: boolean }> {
     const scheduled = options.scheduled ?? false;
     let kind: string;
@@ -3144,7 +3151,7 @@ export class SupabaseServiceClient extends SupabaseClient {
       dedupeKey = `package:${options.packageId}`;
       // A one-off parcel has no owner. Its check waits behind every account's own check and goes
       // ahead of the scheduled run, accounts' parcels' scheduled checks included.
-      priority = options.background ? BACKGROUND_SYNC_PRIORITY
+      priority = options.background ? BACKGROUND_SYNC_PRIORITY : options.list ? LIST_REFRESH_PRIORITY
         : (options.userId ? ACCOUNT_SYNC_PRIORITY : LOOKUP_SYNC_PRIORITY) + (options.reason === 'added' ? FIRST_CHECK_LEAD : 0);
       reason = options.background ? 'release' : options.reason ?? null;
     }
@@ -3428,6 +3435,25 @@ export class SupabaseServiceClient extends SupabaseClient {
       checks.set(row.package_id, [...checks.get(row.package_id) ?? [], at]);
     }
     return checks;
+  }
+
+  /** How long each parcel's last check of the day before `now` took, in milliseconds; a parcel without one is left out. */
+  async lastCheckDurations(packageIds: string[], now = new Date()): Promise<Map<string, number>> {
+    const durations = new Map<string, number>();
+    if (packageIds.length === 0) return durations;
+    const params = query({
+      select: 'package_id,duration_ms',
+      package_id: `in.(${packageIds.join(',')})`,
+      duration_ms: 'not.is.null',
+      started_at: `gte.${new Date(now.getTime() - 86_400_000).toISOString()}`,
+      order: 'started_at.desc',
+      limit: '1000',
+    });
+    for (const row of rows(await this.request(`/rest/v1/tracking_sync_attempts?${params}`))) {
+      const id = String(row.package_id);
+      if (!durations.has(id)) durations.set(id, Number(row.duration_ms));
+    }
+    return durations;
   }
 
   async getSyncJobs(jobIds: string[], userId: string): Promise<JsonObject[]> {

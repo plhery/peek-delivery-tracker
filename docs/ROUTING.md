@@ -752,7 +752,9 @@ of the account's is under way (`private.accounts_under_way`), and a reader's job
 provider is (`private.sync_jobs_passed_over`): a worker takes the next job, or starts the run, rather than stand waiting.
 A reader's job that has waited 2 minutes keeps its place in line: no later one that shares its carrier, provider or account
 is claimed before it. A parcel's first check goes ahead of openings and refreshes, whose pages already show something: an
-account's ahead of accounts' checks, a lookup's ahead of lookups' (`FIRST_CHECK_LEAD`).
+account's ahead of accounts' checks, a lookup's ahead of lookups' (`FIRST_CHECK_LEAD`). The checks of an account's
+refreshed list go behind its other checks (`LIST_REFRESH_PRIORITY`): a refresh of the one parcel on screen moves that
+parcel's check ahead of the list's.
 
 A check queued meanwhile that the readers' lane does not take, such as a carrier change, or with the lane off an
 account's or a lookup's check of any kind, goes ahead of the run: once the run has checked a parcel, it starts only the checks it took of parcels out for
@@ -816,8 +818,8 @@ carrier didn't answer. A check still waiting its turn after 3 minutes is no long
 ordinary line again
 ([parcelCheck.ts](../src/lib/parcelCheck.ts), [ParcelChecks.kt](../android/core/src/main/kotlin/com/plhery/peekdeliverytracker/core/ParcelChecks.kt), [ParcelChecks.swift](../ios/PeekDeliveryTracker/ParcelChecks.swift)). A parcel at any other stage changes over hours, and the next run takes it.
 A refresh of the list queues its parcels in the order its checks take turns, as checks of one account do: out for
-delivery first, then the others on their way, delivered or returned ones last, each the longest unchecked first
-([route.ts](../app/api/sync/route.ts)). While one of a refresh's checks runs, every read of the list names it in
+delivery first, then the others on their way, delivered or returned ones last, and within each those whose last check
+was the shortest first, so that one slow carrier does not hold up the rest ([route.ts](../app/api/sync/route.ts)). While one of a refresh's checks runs, every read of the list names it in
 `checking` and marks its parcel's `checking_since`, from when it started, so the parcel shows it being checked as
 above; one waiting its turn shows nothing yet. `checking_reason` says which marked it (`opened` or `refresh`).
 The web and the apps follow a refresh's checks the same way for up to 2 minutes, and reload the list as each starts

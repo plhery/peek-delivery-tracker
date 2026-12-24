@@ -23,8 +23,9 @@ export const POST = apiRoute(async (context) => {
   const held: ApiRefreshHold[] = [];
   let queued = false;
   const now = new Date();
-  const parcels = refreshOrder(await requireUserClient(context).listActivePackages())
+  const active = (await requireUserClient(context).listActivePackages())
     .filter((parcel): parcel is typeof parcel & { id: string } => typeof parcel.id === 'string');
+  const parcels = refreshOrder(active, await service.lastCheckDurations(active.map((parcel) => parcel.id), now));
   const refreshes = await service.refreshChecks(parcels.map((parcel) => parcel.id), now);
   for (const parcel of parcels) {
     // A parcel checked in the last 2 minutes, or the last hour once refreshes used its day's checks, is left as that
@@ -37,7 +38,7 @@ export const POST = apiRoute(async (context) => {
       }
       continue;
     }
-    const job = await service.enqueueSyncJob({ userId, packageId: parcel.id, reason: 'refresh' });
+    const job = await service.enqueueSyncJob({ userId, packageId: parcel.id, reason: 'refresh', list: true });
     queued ||= job.queued;
     if (typeof job.row.id === 'string' && !jobIds.includes(job.row.id)) jobIds.push(job.row.id);
   }

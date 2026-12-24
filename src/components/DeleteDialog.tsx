@@ -1,5 +1,6 @@
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import { useI18n, type MessageKey } from '../i18n';
+import { useQuestionDialog } from '../lib/modal';
 
 /** What a delete asks, for a parcel or an order: the menu it belongs to, the question with the name, what goes. */
 export const DELETE_WORDING = {
@@ -22,20 +23,8 @@ export function DeleteDialog({ kind, name, deleting, error = null, onCancel, onD
 }) {
   const { t } = useI18n();
   const wording = DELETE_WORDING[kind];
-  const dialog = useRef<HTMLDialogElement>(null);
   const cancel = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    const element = dialog.current;
-    if (!element) return;
-    if (typeof element.showModal === 'function') element.showModal();
-    else element.setAttribute('open', '');
-    // Only an open dialog's buttons take focus, so autoFocus would come too early.
-    cancel.current?.focus();
-    return () => {
-      if (typeof element.close === 'function' && element.open) element.close();
-    };
-  }, []);
+  const dialog = useQuestionDialog(cancel);
 
   return (
     <dialog

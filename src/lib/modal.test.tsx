@@ -1,8 +1,8 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { describe, expect, it, vi } from 'vitest';
-import { useModalDialog } from './modal';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { useModalDialog, useQuestionDialog } from './modal';
 
 function Sheet() {
   const dialog = useModalDialog<HTMLDivElement>(true, vi.fn());
@@ -82,5 +82,38 @@ describe('useModalDialog', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Done' }));
     expect(screen.queryByRole('button', { name: 'About' })).toBeNull();
     expect(screen.getByRole('button', { name: 'Back' })).toHaveFocus();
+  });
+});
+
+describe('useQuestionDialog', () => {
+  const native = HTMLDialogElement.prototype;
+  const { showModal, close } = native;
+  afterEach(() => { Object.assign(native, { showModal, close }); });
+
+  it('closes while it is still on the page, where a browser gives the keyboard back to the button that asked', () => {
+    // As browsers do, and jsdom doesn't: closing gives the focus back, unless the dialog has left the page.
+    let before: Element | null = null;
+    native.showModal = function showNative() { before = document.activeElement; this.setAttribute('open', ''); };
+    native.close = function closeNative() { this.removeAttribute('open'); if (this.isConnected) (before as HTMLElement).focus(); };
+    function Question({ onCancel }: { onCancel: () => void }) {
+      const cancel = useRef<HTMLButtonElement>(null);
+      return <dialog ref={useQuestionDialog(cancel)}><button type="button" ref={cancel} onClick={onCancel}>Cancel</button></dialog>;
+    }
+    function Page() {
+      const [asking, setAsking] = useState(false);
+      return <main>
+        <button type="button">Back</button>
+        <button type="button" onClick={() => setAsking(true)}>Forget it now</button>
+        {asking && <Question onCancel={() => setAsking(false)} />}
+      </main>;
+    }
+    render(<Page />);
+    const forget = screen.getByRole('button', { name: 'Forget it now' });
+    forget.focus();
+    fireEvent.click(forget);
+    expect(screen.getByRole('button', { name: 'Cancel' })).toHaveFocus();
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+    expect(document.querySelector('dialog')).toBeNull();
+    expect(forget).toHaveFocus();
   });
 });

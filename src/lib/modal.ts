@@ -1,4 +1,4 @@
-import { useEffect, useRef, type RefObject, type MouseEvent } from 'react';
+import { useEffect, useLayoutEffect, useRef, type RefObject, type MouseEvent } from 'react';
 
 /** Safari leaves clicked buttons unfocused; preserve the actual modal launcher. */
 export function focusClickedButton(event: MouseEvent<HTMLElement>) {
@@ -213,6 +213,23 @@ export function useModalDialog<T extends HTMLElement>(
     };
   }, [open, initialFocus]);
 
+  return dialog;
+}
+
+/** A question in a native `<dialog>`, open for as long as it is drawn, with the keyboard on `first`. */
+export function useQuestionDialog(first: RefObject<HTMLElement | null>): RefObject<HTMLDialogElement | null> {
+  const dialog = useRef<HTMLDialogElement>(null);
+  useLayoutEffect(() => {
+    const element = dialog.current;
+    if (!element) return;
+    if (typeof element.showModal === 'function') element.showModal();
+    else element.setAttribute('open', '');
+    // Only an open dialog's buttons take focus, so autoFocus would come too early.
+    first.current?.focus();
+    // Closed before React takes it off the page, which a layout effect is: a dialog closed later, or only removed, does
+    // not give the keyboard back to the button that asked.
+    return () => { if (typeof element.close === 'function' && element.open) element.close(); };
+  }, [first]);
   return dialog;
 }
 

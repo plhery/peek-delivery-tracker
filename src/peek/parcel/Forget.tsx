@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Icon } from '../../components/Icon';
 import { useI18n, type MessageKey } from '../../i18n';
 import { trackAction } from '../../lib/analytics';
+import { useQuestionDialog } from '../../lib/modal';
 import { useSite } from '../../SiteContext';
 import { LandingIcon } from '../landing/glyphs';
 import { turnOffAlert } from '../alerts';
@@ -68,20 +69,10 @@ export function ForgetDialog({ onForget, onCancel, arrived }: {
   arrived?: { forgetLine: string | null };
 }) {
   const { t } = useI18n();
-  const dialog = useRef<HTMLDialogElement>(null);
   const cancel = useRef<HTMLButtonElement>(null);
+  const dialog = useQuestionDialog(cancel);
   const [working, setWorking] = useState(false);
   const [error, setError] = useState<MessageKey | null>(null);
-
-  useEffect(() => {
-    const element = dialog.current;
-    if (!element) return;
-    if (typeof element.showModal === 'function') element.showModal();
-    else element.setAttribute('open', '');
-    // Only an open dialog's buttons take focus, so autoFocus would come too early.
-    cancel.current?.focus();
-    return () => { if (typeof element.close === 'function' && element.open) element.close(); };
-  }, []);
 
   async function forget() {
     if (working) return;

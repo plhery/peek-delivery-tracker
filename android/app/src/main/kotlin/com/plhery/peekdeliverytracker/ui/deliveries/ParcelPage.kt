@@ -35,6 +35,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.snapshots.Snapshot
@@ -180,7 +181,8 @@ internal val LocalPageStack = staticCompositionLocalOf<PageStack?> { null }
  * page; TalkBack hears it as "Parcel details" (`windowTitle`).
  *
  * A parcel the deliveries no longer have (deleted elsewhere, or signed out) shows `ContentUnavailableView` instead:
- * "Parcel", a box, and that it is no longer in the list (B-ST01).
+ * "Parcel", a box, and that it is no longer in the list (B-ST01). One a notification or a link opened before the list
+ * had it is asked for first: the list's spinner, then why the list couldn't be read ([Absence]).
  *
  * Esc goes back to the list from a page over it, and the ••• menu's keys act on the parcel while nothing covers it.
  */
@@ -190,6 +192,7 @@ internal fun ParcelPage(state: DeliveriesState, parcelId: UUID) {
     val parcel = state.sample(parcelId) ?: menuParcel
     // An order's or a shop wait's page is drawn on the same frame, from the parcel page's parts.
     val awaited = if (parcel == null) rememberAwaited(state, parcelId) else null
+    val absence = rememberAbsence(state, parcelId, shown = parcel != null || awaited != null)
     val colors = PeekTheme.colors
     val title = localized(if (awaited is AwaitedPage.Order) "order.details" else "detail.label")
     // Under the demo's bar, or clear of the page's own bar's row.
@@ -233,13 +236,13 @@ internal fun ParcelPage(state: DeliveriesState, parcelId: UUID) {
             AwaitedPageScroll(state, awaited, parcelId, PageMargins(start, top, end, bottom))
             if (top > 0.dp) SoftTopEdge(top)
         } else {
-            ContentUnavailable(
-                "shippingbox", localized("common.parcel"), localized("native.parcelMissing"),
-                Modifier
-                    .align(Alignment.Center)
-                    .padding(start = start + PAGE_SIDE, top = top, end = end + PAGE_SIDE, bottom = bottom)
-                    .testTag(PARCEL_MISSING),
-            )
+            val middle = Modifier.align(Alignment.Center).padding(start = start + PAGE_SIDE, top = top, end = end + PAGE_SIDE, bottom = bottom)
+            when (absence) {
+                Absence.Asked -> FirstLoad(middle.testTag(PARCEL_ASKED))
+                is Absence.Unread -> ContentUnavailable("shippingbox", localized("common.parcel"), absence.why, middle.testTag(PARCEL_UNREAD))
+                Absence.Gone ->
+                    ContentUnavailable("shippingbox", localized("common.parcel"), localized("native.parcelMissing"), middle.testTag(PARCEL_MISSING))
+            }
         }
         if (feedback != null) {
             ParcelFeedbackOverlays(
@@ -248,7 +251,7 @@ internal fun ParcelPage(state: DeliveriesState, parcelId: UUID) {
         }
         // What the page's note removed, with its Undo; a file removed in the open sheet says so in the sheet.
         val noteToast = state.source.notes.toast?.takeIf {
-            it.pageId == parcelId && !(it.kind == NoteToastKind.File && state.noting?.parcelId == it.parcelId)
+            it.pageId == parcelId && !(it.kind.ofFile && state.noting?.parcelId == it.parcelId)
         }
         if (noteToast != null) {
             NoteUndoToast(
@@ -263,6 +266,51 @@ internal fun ParcelPage(state: DeliveriesState, parcelId: UUID) {
     if (feedback != null) PageReviewing(state, feedback, parcel, parcelId)
     // A debug build's `sdt.debug.parcelShare` opens the share sheet as the page comes (`.task { showingShare = true }`).
     if (state.source.launchPreviews.share != null) LaunchedEffect(parcelId) { state.shareOnPage(parcelId, null) }
+}
+
+/** What a page says while the deliveries don't have its parcel. */
+private sealed interface Absence {
+    /** It is asked for: the account's list hasn't been read since the page came. */
+    data object Asked : Absence
+
+    /** The list couldn't be read, and [why]. */
+    data class Unread(val why: String) : Absence
+
+    /** The list was read without it, or had it and no longer does. */
+    data object Gone : Absence
+}
+
+/**
+ * What the page says while it isn't [shown]. An account's parcel can be newer than the list this phone read last, one
+ * added by email or on the web and opened from its notification: the list is read again before the page says it is gone,
+ * and reads that come later show it. The demo's parcels and a guest's are all on this phone.
+ */
+@Composable
+private fun rememberAbsence(state: DeliveriesState, parcelId: UUID, shown: Boolean): Absence {
+    val source = state.source
+    val session by source.session.collectAsState()
+    val readAt by source.listReadAt.collectAsState()
+    val error by source.errorMessage.collectAsState()
+    val down by source.serverDown.collectAsState()
+    val readBefore = remember(parcelId) { source.listReadAt.value }
+    var known by rememberSaveable(parcelId.toString()) { mutableStateOf(false) }
+    val read = readAt != readBefore && source.listIsWhole
+    if (shown || read) SideEffect { known = true }
+    val asks = !shown && !known && !read && session is AuthenticationState.SignedIn
+    var asking by remember(parcelId) { mutableStateOf(true) }
+    LaunchedEffect(parcelId, asks) {
+        if (!asks) return@LaunchedEffect
+        asking = true
+        source.reload()
+        asking = false
+    }
+    val notice = down
+    return when {
+        !asks -> Absence.Gone
+        asking -> Absence.Asked
+        notice != null -> Absence.Unread(LocalLocalizer.current.maintenanceText(notice, readAt = null))
+        else -> error?.let(Absence::Unread) ?: Absence.Asked
+    }
 }
 
 /**
@@ -1106,6 +1154,8 @@ const val PAGE_CONTENT = "parcelPage.content"
 const val PAGE_COLUMNS = "parcelPage.columns"
 const val PAGE_SINGLE_COLUMN = "parcelPage.singleColumn"
 const val PARCEL_MISSING = "parcelPage.missing"
+internal const val PARCEL_ASKED = "parcelPage.asked"
+internal const val PARCEL_UNREAD = "parcelPage.unread"
 const val PAGE_BAR = "parcelPage.bar"
 const val PAGE_BACK = "parcelPage.back"
 const val PAGE_MENU_BUTTON = "parcelPage.menuButton"

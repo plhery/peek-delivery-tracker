@@ -1834,7 +1834,11 @@ internal class DeliveriesState(
     private fun announce(key: String, parcel: Parcel) = announce(text(key, mapOf("name" to spokenName(parcel))))
 
     /** What went wrong with an action of a card, said in an alert (`actionError`). */
-    var actionError: String? by mutableStateOf(null)
+    var actionError: String?
+        get() = source.pageWork.cardFailure
+        set(value) {
+            source.pageWork.cardFailure = value
+        }
 
     /**
      * `shouldShowNotificationInvitation` (A-W07, C-ST19), as the tab last worked it out ([inviting]): under the list,

@@ -193,7 +193,7 @@ internal fun PeekRoot(
     val openParcel = remember(inbox) { { id: UUID -> inbox?.open(id) ?: Unit } }
     LaunchedEffect(inbox) {
         inbox ?: return@LaunchedEffect
-        merge(inbox.parcel.filterNotNull(), inbox.list.filter { it }).collect { bring(PeekTab.Deliveries) }
+        merge(inbox.parcel.filterNotNull(), inbox.list.filter { it }, inbox.notifiedShopFound.filterNotNull()).collect { bring(PeekTab.Deliveries) }
     }
     // `uncover()`: what a notification, the widget, a link or another app asks for shows on a tab, so a parcel's link
     // open over the tabs goes, but while it adds its parcel, when nothing closes it, and so does the unlock sheet, but

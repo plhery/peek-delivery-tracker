@@ -1213,6 +1213,12 @@ class PageWork {
     /** The carrier the page with `pageId` asks since its reader said that one delivers the parcel, while it does. */
     fun asking(pageId: UUID): CarrierAsking? = askings[pageId]
 
+    /**
+     * What went wrong with an action of a card, or of the list, until its alert closes (`actionError`): a window made
+     * again under the alert, or before the action failed, says it all the same.
+     */
+    var cardFailure: String? by mutableStateOf(null)
+
     /** Why the last change the page with `pageId` asked for failed, until its alert closes ([dismiss]). */
     fun failure(pageId: UUID): String? = failures[pageId]
 
@@ -1530,20 +1536,21 @@ class DeliveriesInbox(
     private val functionOpened: (String) -> Unit = {},
     private val trackLink: (String) -> String? = { null },
     private val widgetOpened: (String) -> Unit = {},
+    notifiedShopFound: String? = null,
 ) {
     private val parcelState = MutableStateFlow(parcel)
     private val addState = MutableStateFlow(add)
     private val friendState = MutableStateFlow(friend)
     private val notifiedFriendState = MutableStateFlow(notifiedFriend)
     private val notifiedLinkState = MutableStateFlow(notifiedLink)
-    private val notifiedShopFoundState = MutableStateFlow<String?>(null)
+    private val notifiedShopFoundState = MutableStateFlow(notifiedShopFound)
     private val linkAddedState = MutableStateFlow<LinkAdded?>(null)
     private val listState = MutableStateFlow(false)
     private val askedState = MutableStateFlow(false)
 
     /**
-     * Whether a parcel, the list or Add was just asked for ([parcel], [list], [add]), until the window's root has put
-     * away a parcel's link open over the tabs.
+     * Whether a parcel, the list, Add or a shop's list was just asked for ([parcel], [list], [add],
+     * [notifiedShopFound]), until the window's root has put away a parcel's link open over the tabs.
      */
     val asked: StateFlow<Boolean> = askedState.asStateFlow()
 
@@ -1612,7 +1619,8 @@ class DeliveriesInbox(
 
     /**
      * The site whose notification of packages a read added while the app was closed was opened, whose list the
-     * reads on opening show ([com.plhery.peekdeliverytracker.ui.settings.ShopOpeningReads]), and then take.
+     * reads on opening show over the deliveries ([com.plhery.peekdeliverytracker.ui.settings.ShopOpeningReads]), and
+     * then take. The tabs bring the deliveries forward while it waits.
      */
     val notifiedShopFound: StateFlow<String?> = notifiedShopFoundState.asStateFlow()
 
@@ -1707,7 +1715,10 @@ class DeliveriesInbox(
             is NativeRoute.Parcel -> open(route.id)
             is NativeRoute.Friend -> notifiedFriendState.value = route.id
             is NativeRoute.Link -> notifiedLinkState.value = route.id
-            is NativeRoute.ShopFound -> notifiedShopFoundState.value = route.site
+            is NativeRoute.ShopFound -> {
+                notifiedShopFoundState.value = route.site
+                askedState.value = true
+            }
             is NativeRoute.Add, NativeRoute.Parcels -> Unit
         }
     }
@@ -1724,6 +1735,7 @@ class DeliveriesInbox(
         private const val FRIEND = "friend"
         private const val NOTIFIED_FRIEND = "notifiedFriend"
         private const val NOTIFIED_LINK = "notifiedLink"
+        private const val NOTIFIED_SHOP_FOUND = "notifiedShopFound"
         private const val ADD = "add"
         private const val ADD_SHORTCUT = "addShortcut"
         private const val ADD_TRACK_LINK = "addTrackLink"
@@ -1766,6 +1778,7 @@ class DeliveriesInbox(
                 notificationOpened,
                 saved?.getString(ADD)?.let { AddLink(it, saved.getBoolean(ADD_SHORTCUT), saved.getBoolean(ADD_TRACK_LINK)) },
                 repeated, shortcutUsed, sharedDraftWaiting, functionOpened, trackLink, widgetOpened,
+                saved?.getString(NOTIFIED_SHOP_FOUND),
             )
             registry.registerSavedStateProvider(SAVED) {
                 Bundle().apply {
@@ -1773,6 +1786,7 @@ class DeliveriesInbox(
                     putString(FRIEND, inbox.friend.value?.toString())
                     putString(NOTIFIED_FRIEND, inbox.notifiedFriend.value?.toString())
                     putString(NOTIFIED_LINK, inbox.notifiedLink.value)
+                    putString(NOTIFIED_SHOP_FOUND, inbox.notifiedShopFound.value)
                     putString(ADD, inbox.add.value?.trackingInput)
                     putBoolean(ADD_SHORTCUT, inbox.add.value?.shortcut == true)
                     putBoolean(ADD_TRACK_LINK, inbox.add.value?.trackLink == true)

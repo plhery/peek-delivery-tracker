@@ -113,6 +113,9 @@ class NotificationTapTest {
     private fun friendPush() =
         mapOf("title" to "Peek", "body" to "A friend accepted your invitation", "kind" to "friend_accepted", "friend_id" to "$friend", "push_kind" to "friend")
 
+    /** Of the packages a read of a shop's site added while the app was closed, as the phone itself posts it. */
+    private fun shopPush() = mapOf("title" to "Amazon", "body" to "2 parcels added", "kind" to "shop_found", "shop_site" to "amazon.fr")
+
     /**
      * Android ending the process while the window is in the background, and starting it again as it comes back: its
      * first intent, the push's data included, and what it saved.
@@ -304,7 +307,7 @@ class NotificationTapTest {
         val window = window()
         fun app(url: String) = Intent(Intent.ACTION_VIEW, Uri.parse(url))
         val asks = listOf(
-            tapped(parcelPush()), app("peekdeliverytracker://parcel/$parcel"), app("peekdeliverytracker://parcels"),
+            tapped(parcelPush()), tapped(shopPush()), app("peekdeliverytracker://parcel/$parcel"), app("peekdeliverytracker://parcels"),
             app("peekdeliverytracker://add?trackingNumber=TEST0001"),
         )
         for (ask in asks) {
@@ -403,6 +406,26 @@ class NotificationTapTest {
         settle()
         tab("Passport")
         assertFalse(exists(SETTINGS_SHEET))
+    }
+
+    /**
+     * What a shop's read found, opened on another tab: the deliveries come forward, whose reads on opening show the
+     * shop's list, and it waits for them through a turn and after Android ended the process.
+     */
+    @Test
+    fun aShopsNotificationBringsTheDeliveriesForwardAndItsListWaits() {
+        val window = window()
+        tab("Passport")
+        assertFalse(exists(PARCEL_LIST))
+        val intent = tapped(shopPush())
+        window.newIntent(intent)
+        settle()
+        assertTrue(exists(PARCEL_LIST))
+        assertEquals("amazon.fr", window.get().inbox.notifiedShopFound.value)
+        window.recreate()
+        settle()
+        assertEquals("Through a turn", "amazon.fr", window.get().inbox.notifiedShopFound.value)
+        assertEquals("After the process ended", "amazon.fr", window.processEnded(intent).get().inbox.notifiedShopFound.value)
     }
 
     /** The sheet that asks a guest to sign in, left open: a parcel's notification puts it away. */

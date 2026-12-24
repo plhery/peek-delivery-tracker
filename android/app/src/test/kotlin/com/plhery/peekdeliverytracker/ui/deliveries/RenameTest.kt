@@ -334,6 +334,29 @@ class RenameTest {
         assertEquals(1, source.renames.size)
     }
 
+    /** The list's alert says why through the window made again, a turn or a fold, until it is closed. */
+    @Test
+    fun theListsAlertStaysThroughTheWindowMadeAgain() {
+        val recreation = Recreation(compose)
+        show(recreation = recreation)
+        source.failure = IllegalStateException("No connection")
+        renameFromCard("Birthday gift")
+        field().performTextReplacement("Desk lamp")
+        compose.onNodeWithTag(RENAME_SAVE).performClick()
+        settle()
+        compose.onNodeWithTag(ACTION_ERROR).assertExists()
+        recreation.recreate()
+        settle()
+        compose.onNodeWithTag(ACTION_ERROR).assertExists()
+        compose.onNode(hasText("No connection")).assertExists()
+        compose.onNodeWithTag(ACTION_ERROR_CLOSE).performClick()
+        settle()
+        compose.onNodeWithTag(ACTION_ERROR).assertDoesNotExist()
+        recreation.recreate()
+        settle()
+        compose.onNodeWithTag(ACTION_ERROR).assertDoesNotExist()
+    }
+
     @Test
     fun aCardsParcelGoneWhileItWasNamedIsTheStoresToRefuseAndTheListSaysWhy() {
         show()

@@ -363,7 +363,7 @@ private fun BottomControls(state: DeliveriesState, backdrop: MaterialBackdrop, i
     // What a card's note removed, with its Undo, or a page's once its page has gone.
     val noteToast = state.source.notes.toast?.takeIf {
         (it.pageId == null || it.pageId != state.navigator.navigation.shown) &&
-            !(it.kind == NoteToastKind.File && state.noting?.parcelId == it.parcelId)
+            !(it.kind.ofFile && state.noting?.parcelId == it.parcelId)
     }
     when {
         parcel != null -> InlineToast(
@@ -1553,7 +1553,7 @@ private fun Overview(state: DeliveriesState, active: Int, sideBySide: Boolean, c
 
 /** `ProgressView().controlSize(.large)` over "Opening…", while the parcels first load. */
 @Composable
-private fun FirstLoad(modifier: Modifier) {
+internal fun FirstLoad(modifier: Modifier) {
     val localizer = LocalLocalizer.current
     val language = LocalLanguage.current
     val text = remember(localizer, language) { localizer.text("app.opening") }

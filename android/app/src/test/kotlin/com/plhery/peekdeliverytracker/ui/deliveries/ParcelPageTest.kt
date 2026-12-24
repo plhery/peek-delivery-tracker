@@ -37,6 +37,7 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.DpRect
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.plhery.peekdeliverytracker.core.AuthUser
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.DeliveriesArrangement
 import com.plhery.peekdeliverytracker.core.DeliveryAnalytics
@@ -52,6 +53,7 @@ import com.plhery.peekdeliverytracker.ui.RootHost
 import com.plhery.peekdeliverytracker.ui.tabs.TAB_BAR
 import com.plhery.peekdeliverytracker.ui.zoom.ZoomBar
 import com.plhery.peekdeliverytracker.ui.zoom.ZoomGeometry
+import java.time.Instant
 import java.util.UUID
 import kotlinx.coroutines.CompletableDeferred
 import org.junit.Assert.assertEquals
@@ -270,6 +272,49 @@ class ParcelPageTest {
         compose.onNodeWithTag(PARCEL_MISSING).assertExists()
         compose.onNodeWithTag(PAGE_BACK).assertExists()
         compose.onNodeWithTag(PAGE_MENU_BUTTON).assertDoesNotExist()
+    }
+
+    /**
+     * A parcel added by email or on the web, opened from its notification before this phone's list has it: the page asks
+     * for the list, says why where it can't be read, shows the parcel once it comes, and says it is gone only once a
+     * list read since has come without it.
+     */
+    @Test
+    fun aParcelNewerThanTheListIsAskedForBeforeItIsSaidToBeGone() {
+        show(AuthenticationState.SignedIn(AuthUser(UUID(0, 5), email = "reader@example.com")))
+        source.listReadAt.value = Instant.parse("2026-11-15T08:00:00Z")
+        val held = CompletableDeferred<Unit>()
+        source.reloading = held
+        val added = DemoCards.parcel("Birthday gift").copy(id = UUID(0, 77))
+        compose.runOnUiThread { deliveries.navigator.open(added.id) }
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.waitForIdle()
+        assertEquals(1, source.reloads)
+        compose.onNodeWithTag(PARCEL_ASKED).assertExists()
+        assertTrue(!exists(PARCEL_MISSING))
+
+        // The list can't be read, then can.
+        source.errorMessage.value = "You’re offline"
+        held.complete(Unit)
+        compose.waitForIdle()
+        compose.onNode(hasText("You’re offline") and hasAnyAncestor(hasTestTag(PARCEL_UNREAD))).assertExists()
+        assertTrue(!exists(PARCEL_MISSING))
+        source.errorMessage.value = null
+        source.parcels.value += added
+        source.listReadAt.value = Instant.parse("2026-11-15T08:01:00Z")
+        compose.waitForIdle()
+        compose.onNodeWithTag(PAGE_CONTENT).assertExists()
+
+        // Another, which the list read since doesn't have.
+        compose.runOnUiThread { deliveries.navigator.open(UUID(0, 78)) }
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.waitForIdle()
+        compose.onNodeWithTag(PARCEL_ASKED).assertExists()
+        assertEquals(2, source.reloads)
+        source.listReadAt.value = Instant.parse("2026-11-15T08:02:00Z")
+        compose.waitForIdle()
+        compose.onNodeWithTag(PARCEL_MISSING).assertExists()
+        assertEquals(2, source.reloads)
     }
 
     @Test

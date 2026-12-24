@@ -51,7 +51,7 @@ Le scansioni di UPS sono in inglese, così come le legge Peek. In Svizzera, nel 
 | Pronto per il ritiro | `ARRIVATA AL BRT-fermopoint` | – |
 | Consegnato | `CONSEGNATA`, `RITIRATA AL BRT-fermopoint` (l'hai ritirato tu) | `Consegnata.` |
 | Da controllare | `MANIFESTAZIONE PUBBLICA`: una manifestazione blocca il pacco, che poi riparte | `Spedizione non in consegna. Il destinatario puo' prenotare la riconsegna tramite link presente in email / sms ricevuto` |
-| Restituzione in corso (su peektracker.com) | `RESO MITTENTE` | – |
+| Restituzione in corso | `RESO MITTENTE` | – |
 | Restituito al mittente | `CONSEGNATA` dopo `RESO MITTENTE` | – |
 
 Con GLS, dopo una mancata consegna e la tua prenotazione compare una riga che comincia con `Consegna prenotata il`, seguita dalla data che hai scelto: il pacco aspetta in sede fino a quel giorno, e Peek lo mostra «In transito».
@@ -112,7 +112,7 @@ Con BRT, il BRTcode lo trovi negli SMS, nelle e-mail o sul tagliando del corrier
 
 ## «Disponibile per il ritiro»: dove si trova il pacco?
 
-In un ufficio postale, in un punto di ritiro o in un locker, fino alla scadenza della tabella qui sopra. UPS lo segnala con `Delivered to UPS Access Point™`; per la Posta il pacco è disponibile da quando compare `Arrivo al punto di ritiro / ufficio di recapito`.
+In un ufficio postale, in un punto di ritiro o in un locker, fino alla scadenza della tabella qui sopra. UPS lo segnala con `Delivered to UPS Access Point™`; per la Posta il pacco è disponibile da quando compare `Arrivo al punto di ritiro / ufficio di recapito`. Quando il corriere indica l'ultimo giorno per il ritiro, Peek lo mostra insieme allo stato.
 
 Su Poste, invece, lo stato può restare `In consegna` anche se il pacco ti aspetta già in un ufficio postale, in un Punto Poste o in un Punto Poste Da Te. Se è all'ufficio postale, nel Cerca spedizioni compare il pulsante «Prenota»: scegli giorno e ora per ritirarlo, entro la giacenza.
 
@@ -145,6 +145,8 @@ I motivi dei corrieri: non ritirato in tempo, indirizzo sbagliato o incompleto, 
 - **BRT:** un pacco in giacenza torna indietro dopo 10 giorni dall'avviso di giacenza mandato al mittente, se lui non dà istruzioni scritte.
 
 A quel punto decide il venditore: chiedigli di [rispedirtelo o di rimborsarti](guide:returned-to-sender).
+
+Peek mostra «Restituzione in corso» mentre il pacco torna indietro, poi «Restituito al mittente». Per i corrieri che non segnalano mai l'arrivo al mittente, Peek mostra «Rispedito al mittente» fin dall'inizio.
 
 :::sources
 - [Poste Italiane: Cerca spedizioni, legenda degli stati](https://www.poste.it/cerca/index.html) – Presa in carico, In transito, In consegna, sdoganamento, Centro di lavorazione Internazionale, Resa al mittente, Tracciatura non disponibile, data prevista indicativa

@@ -9,7 +9,7 @@ updated: 2026-12-25
 
 Peek pour Android est sur [Google Play](https://play.google.com/store/apps/details?id=com.plhery.peekdeliverytracker) et [F-Droid](https://f-droid.org/packages/com.plhery.peekdeliverytracker/), et aussi dans le dépôt F-Droid de Peek et sur GitHub. Il demande Android 12 ou plus récent, pas de compte, et il ajoute un widget « Colis » à ton écran d'accueil et « Ajouter à Peek » à ton menu de partage.
 
-Il suit les colis de plus de 5 500 transporteurs : colle un numéro de suivi, le lien d'un transporteur ou tout un e-mail d'expédition, et [Peek](/) trouve le transporteur et affiche le trajet sur une carte. C'est gratuit, sans achats intégrés et sans pub. Pour un iPhone, un iPad ou un Mac, voir [Peek pour iPhone, iPad et Mac](guide:iphone-app).
+Il suit les colis de plus de 5 500 transporteurs : colle un numéro de suivi, le lien d'un transporteur ou tout un e-mail d'expédition, et [Peek](/) trouve le transporteur et affiche le trajet sur une carte. Si un texte contient plusieurs numéros de suivi, Peek ajoute jusqu'à 10 colis d'un coup. C'est gratuit, sans achats intégrés et sans pub. Pour un iPhone, un iPad ou un Mac, voir [Peek pour iPhone, iPad et Mac](guide:iphone-app).
 
 ## Peek est-il sur Google Play ?
 
@@ -55,7 +55,7 @@ Oui. Colle un numéro de suivi sur le premier écran et Peek le suit, listé sur
 
 Peek oublie un colis recherché 30 jours après sa livraison ; l'app garde alors sa dernière réponse, marquée « Plus mis à jour », jusqu'à ce que tu le supprimes. « Réglages » › « Sur cet appareil » › « Tout oublier » les oublie tous d'un coup. Les sauvegardes du téléphone lui-même incluent les colis qu'il suit et les préférences de Peek.
 
-Un compte ajoute la même liste sur tous tes appareils et sur peektracker.com, les Amis, les e-mails de livraison et « Ajouter des colis par e-mail » ([suivre ses colis depuis ses e-mails](guide:add-parcels-by-email)). Connecte-toi avec « Continuer avec Google », « Se connecter par e-mail » ou « Continuer avec Apple », qui passe par le site de Peek. « Explorer la démo », sur l'écran de connexion, ne demande pas de compte non plus. [Utiliser Peek sans compte](guide:account-or-guest) compare les deux.
+Un compte ajoute la même liste sur tous tes appareils et sur peektracker.com, les Amis, les e-mails de livraison et « Ajouter des colis par e-mail » ([suivre ses colis depuis ses e-mails](guide:add-parcels-by-email)). Connecte-toi avec « Continuer avec Google », « Se connecter par e-mail » ou « Continuer avec Apple », qui passe par le site de Peek. Une fois connecté, tu relies Peek à un assistant IA dans « Réglages » › « Livraisons » › « Assistants » : voir [le guide des assistants](guide:ai-assistants). « Explorer la démo », sur l'écran de connexion, ne demande pas de compte. [Utiliser Peek sans compte](guide:account-or-guest) compare les deux.
 
 ## Comment ajouter le widget Peek à mon écran d'accueil ?
 

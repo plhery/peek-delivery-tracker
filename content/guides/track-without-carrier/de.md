@@ -22,7 +22,7 @@ Die Apps lesen einen eingefügten Text genauso: Der +-Knopf öffnet „Paket hin
 
 Peek erkennt den Paketdienst an der Nummer oder fragt die Paketdienste, zu denen sie gehören könnte.
 
-Eine Nummer, deren Form ihren Paketdienst beweist, etwa eine UPS-Nummer, die mit `1Z` beginnt, verrät ihn sofort: In der Zeile des Paketdienstes steht „Erkannter Paketdienst“. Sonst fragt Peek die wahrscheinlichsten Paketdienste, fünf auf einmal, und nimmt die zuerst dran, die dein Land bedienen, während in der Zeile „Tracking-Dienste werden geprüft…“ steht. Es zählt nur die Antwort zu einem neueren Paket, denn Paketdienste vergeben alte Nummern neu. Die Formen zeigt [Sendungsnummern und ihre Paketdienste](guide:tracking-number-formats), und wie Tracker arbeiten, erklärt [Paketverfolgung aller Anbieter](guide:universal-tracker).
+Eine Nummer, deren Form ihren Paketdienst beweist, etwa eine UPS-Nummer, die mit `1Z` beginnt, verrät ihn sofort: In der Zeile des Paketdienstes steht „Erkannter Paketdienst“. Sonst fragt Peek die wahrscheinlichsten Paketdienste, fünf auf einmal, und nimmt die zuerst dran, die dein Land bedienen, während in der Zeile „Tracking-Dienste werden geprüft…“ steht. Es zählt nur die Antwort zu einem neueren Paket, denn Paketdienste vergeben alte Nummern neu. Die Formen zeigt [Sendungsnummern und ihre Paketdienste](guide:tracking-number-formats), und wie Tracker arbeiten, erklärt [Paketverfolgung aller Anbieter](guide:universal-tracker). Kennt noch kein Paketdienst die Nummer, fragt die Seite des Pakets „Weißt du, wer es liefert?“ und schlägt bis zu drei wahrscheinliche Paketdienste vor, dann „Anderer Paketdienst“.
 
 Ohne Konto fragt die Website pro Netzwerk ein paar Pakete am Tag ab und sagt dann „Für heute sind die Abfragen aufgebraucht“, mit „Anmelden“, um weiterzumachen.
 
@@ -67,7 +67,7 @@ Weil das, was du eingegeben hast, keine Sendungsnummer ist, und Peek sagt, wo du
 | Shopee | Das Bestelldatum und 8 Buchstaben und Ziffern | Die Versandinformationen der Bestellung |
 | Mercado Libre | 16 Ziffern, beginnend mit 20000 | Der Kauf in deinen Käufen, dort der Versandbereich |
 
-Sechs Ziffern allein bekommen „Das sieht nach einem Abholcode aus“, denn ein solcher Code „öffnet meist eine Paketstation oder gilt für die Abholung an einer Abholstelle“ (siehe [Packstation und Paketautomat](guide:parcel-lockers)). Ein Platzhalter wie `123456789` bekommt „Das sieht nicht nach einer echten Sendungsnummer aus.“ Eine Amazon-Sendungsnummer, etwa eine mit TBA am Anfang, wird nur hinzugefügt, wenn die öffentliche Sendungsverfolgung von Amazon Shipping sie bestätigt; sonst bietet Peek „Meine Amazon-Bestellungen öffnen“ an.
+Bei Bestellnummern einiger anderer Shops, etwa AliExpress und Douglas, fragt Peek erst die Paketdienste: Kennt keiner die Nummer, steht auf der Seite des Pakets „Das sieht nach einer Bestellnummer von AliExpress aus.“ Sechs Ziffern allein bekommen „Das sieht nach einem Abholcode aus“, denn ein solcher Code „öffnet meist eine Paketstation oder gilt für die Abholung an einer Abholstelle“ (siehe [Packstation und Paketautomat](guide:parcel-lockers)). Ein Platzhalter wie `123456789` bekommt „Das sieht nicht nach einer echten Sendungsnummer aus.“ Eine Amazon-Sendungsnummer, etwa eine mit TBA am Anfang, wird nur hinzugefügt, wenn die öffentliche Sendungsverfolgung von Amazon Shipping sie bestätigt; sonst bietet Peek „Meine Amazon-Bestellungen öffnen“ an.
 
 ## Tippfehler in der Sendungsnummer: Was bedeutet eine falsche Prüfziffer?
 

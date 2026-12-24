@@ -102,7 +102,7 @@ Per seguire il reso: [tracking dei resi](guide:returns-tracking).
 
 ## Posso tracciare un pacco Douglas in Peek?
 
-Sì, con il numero del corriere: incollalo su [Peek](/). Quando più corrieri hanno numeri della stessa forma, Peek chiede ai corrieri probabili e mostra quello che conosce il numero. Se lo conoscono in più, scegli il tuo; se mostra quello sbagliato, premi «Cambia» e scegli il corriere giusto. Peek segue più di 5.500 corrieri, quindi incolla il numero anche se non sai di chi è. Se l'ordine arriva in più pacchi, aggiungi ogni numero, e lo stesso vale per il reso.
+Sì, con il numero del corriere: incollalo su [Peek](/). Quando più corrieri hanno numeri della stessa forma, Peek chiede ai corrieri probabili e mostra quello che conosce il numero. Se lo conoscono in più, scegli il tuo; se mostra quello sbagliato, premi «Cambia» e scegli il corriere giusto. Peek segue più di 5.500 corrieri, quindi incolla il numero anche se non sai di chi è. Se l'ordine arriva in più pacchi, aggiungi ogni numero, e lo stesso vale per il reso. Se invece incolli il numero d'ordine Douglas e nessun corriere lo conosce, la pagina del pacco dice «Sembra un numero d’ordine Douglas.»
 
 Se un pacco cambia corriere lungo la strada e il primo nomina quello che lo prende in carico, Peek tiene la cronologia dall'inizio e segue il nuovo corriere. Peek mostra quello che pubblica il corriere. Reclami, rimborsi e resi restano a Douglas.
 

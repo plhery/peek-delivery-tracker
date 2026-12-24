@@ -4,7 +4,7 @@ description: Gdzie AliExpress pokazuje numer śledzenia, kto doręcza w Polsce, 
 slug: sledzenie-zamowienia-aliexpress
 picture: Etykieta paczki z zegarem odliczającym czas, samolot na niebie i Pip czekający pod drzwiami z telefonem.
 published: 2026-10-17
-updated: 2026-11-17
+updated: 2026-12-25
 ---
 
 Na AliExpress numer śledzenia jest przy zamówieniu: otwórz „Moje zamówienia”, znajdź zamówienie i kliknij „Śledź zamówienie”. Możesz go też wpisać na stronie Cainiao, firmy logistycznej grupy Alibaba, do której odsyłają strony pomocy AliExpress; ostatni odcinek w Polsce robi Poczta Polska albo inny przewoźnik. W szczegółach zamówienia biegnie też odliczanie, czyli Ochrona Kupującego: jeśli paczka nie dotrze, otwórz spór, zanim się skończy, i nie potwierdzaj odbioru, dopóki nie masz paczki w ręku.
@@ -110,7 +110,7 @@ Tak, numerem ze strony „Śledź zamówienie”. Wklej go do [Peek](/), który 
 - **Kształt numeru, który ma kilku przewoźników.** Z kształtami, które ma kilku przewoźników, jest tak samo: jeśli Peek pokaże złego przewoźnika, naciśnij „Zmień” i wybierz tego, którego podaje śledzenie AliExpress.
 - **Numery pocztowe.** Numer taki jak `RR000000005CN` Peek sprawdza w [China Post](carrier:china-post). Żeby śledzić go przez Cainiao, wklej link śledzenia z global.cainiao.com.
 - **Nowy przewoźnik w Polsce.** Jeśli pierwszy przewoźnik poda, kto przejmuje paczkę w Polsce, Peek zachowa wcześniejszą historię, przełączy się na nowego przewoźnika, gdy jego śledzenie pokaże postęp, i pokaże na karcie jego nazwę i numer.
-- **Kilka paczek, kilka numerów.** Dodaj każdy numer. Numer zamówienia AliExpress nie jest numerem śledzenia i Peek nie może go śledzić.
+- **Kilka paczek, kilka numerów.** Dodaj każdy numer. Numer zamówienia AliExpress nie jest numerem śledzenia i Peek nie może go śledzić: jeśli żaden przewoźnik go nie zna, strona paczki zwykle mówi „To wygląda na numer zamówienia AliExpress.”
 
 Peek pokazuje to, co publikują przewoźnicy. Ochronę Kupującego, spory, kupony i zwroty pieniędzy załatwiasz na swoim koncie AliExpress.
 

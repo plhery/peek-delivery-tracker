@@ -4,7 +4,7 @@ description: Why a parcel is returned to sender, whether the return can be stopp
 slug: returned-to-sender
 picture: A van carrying a parcel with a round return stamp drives back along a curved arrow to a shop, and Pip watches it go.
 published: 2026-10-14
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 "Returned to sender" means the carrier couldn't hand your parcel (or package) over and is taking it back to whoever sent it, because of the address, a refusal, a missed pickup deadline or unpaid charges. Once a return has started, carriers such as [Canada Post](carrier:canada-post) and DHL say they can't stop it. Message the seller straight away and say, in writing, whether you want it sent again or your money back.
@@ -101,7 +101,7 @@ The parcel goes back along much the same route, and the tracking runs backwards:
 
 [Peek](/) can notify you of returns as an important step, so you hear when a parcel turns around. It can't stop one.
 
-When the tracking says a parcel is going back, such as USPS's `Refused` or Canada Post's `Recipient not located at address provided. Item being returned to sender.`, its page on peektracker.com shows "Return in progress" and "On its way back since" with the date. A note adds what to do, for example "USPS is taking it back to the sender. Contact the sender about a refund or a new delivery." Once the sender has it back, Peek shows "Returned to sender", and the parcel moves to "Returned" in your list. Some carriers never report that last step: with them, peektracker.com shows "Sent back" from the start.
+When the tracking says a parcel is going back, such as USPS's `Refused` or Canada Post's `Recipient not located at address provided. Item being returned to sender.`, its page in Peek shows "Return in progress" and "On its way back since" with the date. A note adds what to do, for example "USPS is taking it back to the sender. Contact the sender about a refund or a new delivery." Once the sender has it back, Peek shows "Returned to sender", and the parcel moves to "Returned" in your list. Some carriers never report that last step: with them, Peek shows "Sent back" from the start.
 
 ## How long does a return to sender take?
 

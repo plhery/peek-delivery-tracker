@@ -4,7 +4,7 @@ description: What happens to a parcel not collected from the post office, a parc
 slug: parcel-not-collected-from-post-office
 picture: A parcel locker with one door open and Pip waiting inside, and a calendar with its last two days circled.
 published: 2026-10-14
-updated: 2026-11-14
+updated: 2026-12-25
 ---
 
 If nobody collects a parcel from a post office, parcel shop or locker, it goes back to the sender once its last day has passed. Post offices hold parcels longest (USPS usually 15 days, [Canada Post](carrier:canada-post) 15 calendar days), while many lockers give you only 2 or 3. The date on your card, text or email is the one that counts, and if you've missed it, ask the shop for a refund or to send it again.
@@ -70,7 +70,7 @@ Otherwise, work through these before the last day:
 
 USPS asks you to allow 2 days when you rebook with the paper notice, so book early. Australia Post can move a missed parcel to another Post Office for $7.55, using a form. For an [Amazon](carrier:amazon-logistics) Locker, forward the delivery confirmation email to whoever is collecting.
 
-With only 2 or 3 days at many lockers, a notice you see late can cost you the parcel. [Peek](/) can send a notification when the tracking says a parcel is waiting for pickup, and when it's returned to the sender: "Important steps" announces both, "Delivery only" neither. Only the carrier or the shop can move the deadline, though.
+With only 2 or 3 days at many lockers, a notice you see late can cost you the parcel. [Peek](/) can send a notification when the tracking says a parcel is waiting for pickup, and when it's returned to the sender: "Important steps" announces both, "Delivery only" neither. When the carrier names the last day, "Important steps" reminds you the day before. Only the carrier or the shop can move the deadline, though.
 
 ## Will I get a refund if I don't collect my parcel?
 

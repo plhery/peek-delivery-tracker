@@ -4,7 +4,7 @@ description: Onde ver o número de seguimento do AliExpress, quem entrega em Por
 slug: rastrear-encomenda-aliexpress
 picture: Uma etiqueta de encomenda com um relógio em contagem decrescente, um avião no céu e o Pip à espera à porta com o telemóvel.
 published: 2026-10-17
-updated: 2026-11-17
+updated: 2026-12-25
 ---
 
 No AliExpress, o número de seguimento está na encomenda: abre «Meus Pedidos», encontra a encomenda e carrega em «Rastrear Pedido». Também o podes procurar no site da Cainiao, a logística do grupo Alibaba; o último troço em Portugal é feito pelos CTT ou por outra transportadora. Nos detalhes da encomenda corre ainda uma contagem decrescente, a Proteção ao Comprador: se a encomenda não chegar, abre uma disputa antes de ela acabar, e não confirmes a receção enquanto não tiveres a encomenda na mão.
@@ -110,7 +110,7 @@ Sim, com o número da página «Rastrear Pedido». Cola-o no [Peek](/), que most
 - **Uma forma usada por várias transportadoras.** Com as formas partilhadas por várias transportadoras é igual: se o Peek mostrar a transportadora errada, toca em «Alterar» e escolhe a que o seguimento do AliExpress indica.
 - **Números postais e da Ecoscooting.** Um número postal como `RR000000005CN` vai para a [China Post](carrier:china-post), e um da Ecoscooting, `CNPRT` e 20 algarismos, o Peek reconhece pela forma. Para seguir um número postal pela Cainiao, cola a ligação de seguimento do global.cainiao.com.
 - **Uma nova transportadora em Portugal.** Se a primeira transportadora indicar quem fica com a encomenda em Portugal, o Peek guarda o histórico anterior, passa para a nova assim que o seguimento dela mostrar novidades e no cartão vês o nome e o número dela.
-- **Vários volumes, vários números.** Junta cada número. O número da encomenda do AliExpress não é um número de seguimento, e o Peek não o consegue seguir.
+- **Vários volumes, vários números.** Junta cada número. O número da encomenda do AliExpress não é um número de seguimento, e o Peek não o consegue seguir: se nenhuma transportadora o conhecer, a página da encomenda costuma dizer «Isto parece um número de pedido de AliExpress.»
 
 O Peek mostra o que as transportadoras publicam. A Proteção ao Comprador, as disputas, os cupões e os reembolsos ficam na tua conta AliExpress.
 

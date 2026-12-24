@@ -42,6 +42,7 @@ Non le serve un account: il link apre la pagina del pacco, con la scritta «Cond
 | Stato, stima, corriere, mappa e cronologia del tracciamento | Un codice di ritiro, un PIN, chi ha firmato alla consegna, un numero civico, il CAP o le cifre del telefono che hai indicato, o il nome o l'indirizzo del destinatario. Una consegna dice solo «Consegnato». Né la tua nota privata sul pacco, né le sue foto e i suoi PDF |
 | Il numero di tracciamento, se «Mostra il numero completo» è attivo | Altrimenti solo gli ultimi caratteri, come «••• 0899», anche nel testo delle scansioni del corriere |
 | Il nome del pacco, se «Mostra il suo nome» è attivo | Altrimenti nessun nome che gli hai dato |
+| Il negozio, se «Mostra il negozio» è attivo | Altrimenti da quale negozio arriva |
 
 Un nome che mostri viaggia nel link stesso, dopo il #, quindi Peek non lo conserva. L'anteprima del link in un'app di chat mostra lo stato, il corriere e la stima, mai il numero, un nome o un luogo. I motori di ricerca non indicizzano mai i link dei pacchi.
 
@@ -67,7 +68,7 @@ Ecco cosa vede l'altra persona:
 
 Prima della consegna, la pagina non mostra mittente, peso, dimensioni, punto di ritiro, numero di tracciamento (qualunque cosa dica l'interruttore del numero), riga di stato del corriere né link al sito del corriere. Per un pacco dall'estero, le scansioni nel Paese di partenza diventano un'unica riga, «Partito dal mittente», con quel Paese e senza città; all'interno di uno stesso Paese, lo diventano solo le scansioni della presa in carico da parte del corriere. I costi di importazione restano visibili, perché di solito li paga il destinatario alla porta: vedi [pacco fermo in dogana](guide:customs).
 
-Il destinatario può attivare le notifiche dalla campanella sulla scheda del regalo; prima dell'arrivo non dicono dove si trova. Non può tenere un regalo in un account né seguirlo nelle app finché non è consegnato. La tua pagina mostra il pacco per intero, con un piccolo segno «Regalo».
+Su peektracker.com, il destinatario può attivare le notifiche dalla campanella sulla scheda del regalo; prima dell'arrivo non dicono dove si trova. Non può tenere un regalo in un account né seguirlo nelle app finché non è consegnato. La tua pagina mostra il pacco per intero, con un piccolo segno «Regalo».
 
 ## La persona con cui condivido può ricevere notifiche?
 

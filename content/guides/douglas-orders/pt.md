@@ -100,7 +100,7 @@ Onde está o número de seguimento da devolução: [seguimento de devoluções](
 
 Sim, com o número de seguimento da transportadora: cola-o no [Peek](/). Se o número tiver a mesma forma que os de outras transportadoras, o Peek pergunta às prováveis e mostra a que conhece o número. Se o conhecerem várias, escolhe a tua; se mostrar a errada, carrega em «Alterar» e escolhe a transportadora certa. O Peek segue mais de 5500 transportadoras, por isso cola o número mesmo que não saibas de quem é.
 
-Se a devolução tiver número de seguimento, cola-o da mesma maneira. Se a encomenda vier em vários pacotes, adiciona cada número.
+Se a devolução tiver número de seguimento, cola-o da mesma maneira. Se a encomenda vier em vários pacotes, adiciona cada número. Se em vez disso colares o número da encomenda Douglas e nenhuma transportadora o conhecer, a página da encomenda diz «Isto parece um número de pedido de Douglas.»
 
 Se um pacote muda de transportadora pelo caminho e a primeira nomeia a que fica com ele, o Peek guarda o histórico desde o início e segue a nova. O Peek mostra o que a transportadora publica. As reclamações, os reembolsos e as devoluções ficam com a Douglas.
 

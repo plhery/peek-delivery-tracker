@@ -69,7 +69,7 @@ Inside another app's own browser, such as Instagram's or TikTok's, there's no wa
 
 Yes, with an account. On the Notifications page, under "By email", switch on "Email me when a parcel arrives": "A short email when a parcel is ready for pickup, before its last day to collect, and when it’s delivered", sent to the address you sign in with. "See an example" shows one; the [example email](https://peektracker.com/email/example?lang=en) is online too.
 
-It's off until you turn it on, and never covers earlier scans or a parcel already delivered when it joined your account. Subjects read "Delivered:", "Ready for pickup:", "Last day to collect is tomorrow:" or "Picked up:" and the parcel's name, and each email has a "See its journey" button. If you've never chosen, a delivered parcel offers it once: "An email when the next one arrives?"
+It's off until you turn it on, and never covers earlier scans or a parcel already delivered when it joined your account. Subjects read "Delivered:", "Ready for pickup:", "Last day to collect is tomorrow:" or "Picked up:" and the parcel's name, and each email has a "See its journey" button. If your notifications already bring the reminder before the last day, it isn't emailed too. If you've never chosen, a delivered parcel offers it once: "An email when the next one arrives?"
 
 ## How do I turn notifications off?
 

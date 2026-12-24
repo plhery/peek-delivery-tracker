@@ -4,7 +4,7 @@ description: Paczka wraca do nadawcy: powody (DPD, InPost, Poczta Polska, Allegr
 slug: paczka-wraca-do-nadawcy
 picture: Furgonetka z paczką z okrągłą pieczątką zwrotu jedzie po zakrzywionej strzałce z powrotem do sklepu, a Pip patrzy, jak odjeżdża.
 published: 2026-10-14
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 „Zwrot do nadawcy” oznacza, że przewoźnik (np. DPD, InPost, Allegro One lub Poczta Polska) nie doręczył przesyłki i odsyła ją do nadawcy — zwykle przez błędny adres, odmowę przyjęcia, miniony termin odbioru (2 dni w One Boxie, 14 dni na Poczcie Polskiej) albo nieopłacone cło. Gdy paczka już wraca, raczej nie da się jej zatrzymać; wcześniej zwykle może to zrobić tylko nadawca. Napisz od razu do sklepu, czy chcesz ponownej wysyłki, czy zwrotu pieniędzy — samo nieodebranie nie jest odstąpieniem od umowy (sklep oddaje środki w ciągu 14 dni od oświadczenia, ale może poczekać, aż paczka do niego wróci).
@@ -106,7 +106,7 @@ To myli wiele osób: ostatnie „doręczona” w historii zwrotu dotyczy nadawcy
 
 [Peek](/) przy ustawieniu „Ważne etapy” wysyła powiadomienia także o zwrotach, więc dowiesz się, gdy paczka zawróci. Zatrzymać jej nie może.
 
-Gdy śledzenie pokazuje, że paczka wraca, na jej stronie na peektracker.com widać „Zwrot w toku” i „W drodze powrotnej od” z datą. Gdy paczka jest już u nadawcy, Peek pokazuje „Zwrócona nadawcy”. Niektórzy przewoźnicy nie podają tego ostatniego kroku: w ich przypadku peektracker.com od razu pokazuje „Odesłana do nadawcy”.
+Gdy śledzenie pokazuje, że paczka wraca, na jej stronie w Peek widać „Zwrot w toku” i „W drodze powrotnej od” z datą. Gdy paczka jest już u nadawcy, Peek pokazuje „Zwrócona nadawcy”. Niektórzy przewoźnicy nie podają tego ostatniego kroku: w ich przypadku Peek od razu pokazuje „Odesłana do nadawcy”.
 
 ## Szybkie odpowiedzi
 

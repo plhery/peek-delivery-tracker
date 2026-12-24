@@ -85,7 +85,7 @@ Pour suivre un retour : [suivi des retours](guide:returns-tracking).
 
 Oui, avec le numéro de suivi du transporteur : colle-le dans [Peek](/). En Suisse, les CGV de Douglas ne nomment pas le transporteur : colle son numéro quand même, Peek suit plus de 5 500 transporteurs.
 
-Si le numéro a la même forme que ceux d'autres transporteurs, Peek interroge les transporteurs probables et affiche celui qui connaît le numéro. Si plusieurs le connaissent, choisis le tien ; s'il affiche le mauvais, appuie sur « Changer » et choisis le bon transporteur. Si ta commande arrive en plusieurs colis, ajoute chaque numéro.
+Si le numéro a la même forme que ceux d'autres transporteurs, Peek interroge les transporteurs probables et affiche celui qui connaît le numéro. Si plusieurs le connaissent, choisis le tien ; s'il affiche le mauvais, appuie sur « Changer » et choisis le bon transporteur. Si ta commande arrive en plusieurs colis, ajoute chaque numéro. Si tu colles plutôt le numéro de commande Douglas et qu'aucun transporteur ne le connaît, la page du colis affiche « On dirait un numéro de commande Douglas. »
 
 Si un colis change de transporteur en route et que le premier nomme celui qui prend le relais, Peek garde l'historique depuis le début et suit le nouveau transporteur. Peek affiche ce que publie le transporteur. Les réclamations, remboursements et retours se font chez Douglas.
 

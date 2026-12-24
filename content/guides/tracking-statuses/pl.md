@@ -100,7 +100,7 @@ Przy paczce pocztowej cięższej niż 2 kg albo przesyłce z należnościami cel
 
 ## „Gotowa do odbioru”: gdzie jest paczka?
 
-W automacie paczkowym, punkcie albo na poczcie, do [terminu z tabeli wyżej](guide:uncollected-parcel). U InPost Peek po angielsku pokazuje wtedy `Ready for collection`, a gdy paczka dalej czeka, `Reminder of a waiting parcel` (po polsku – polskie komunikaty InPost). Pocztex przysyła SMS z numerem przesyłki, adresem punktu, terminem odbioru i jednorazowym kodem odbioru. Paczkę z DPD Pickup odbierzesz w aplikacji DPD Mobile albo kodem z e-maila.
+W automacie paczkowym, punkcie albo na poczcie, do [terminu z tabeli wyżej](guide:uncollected-parcel). U InPost Peek po angielsku pokazuje wtedy `Ready for collection`, a gdy paczka dalej czeka, `Reminder of a waiting parcel` (po polsku – polskie komunikaty InPost). Pocztex przysyła SMS z numerem przesyłki, adresem punktu, terminem odbioru i jednorazowym kodem odbioru. Paczkę z DPD Pickup odbierzesz w aplikacji DPD Mobile albo kodem z e-maila. Gdy przewoźnik podaje ostatni dzień odbioru, Peek pokazuje go razem ze statusem.
 
 Gdy w wybranym automacie Paczkomat nie ma miejsca, paczka czeka w pobliskim automacie tymczasowym i odbierzesz ją tym samym kodem (`Stored Parcel - Temporary Parcel Locker`). Jeśli nie odbierzesz jej tam na czas, InPost zawozi ją do wybranego automatu (`The storage period has expired`).
 
@@ -126,7 +126,11 @@ Inaczej jest, gdy chodzi o adres: jeśli jest zły, napisz od razu do sprzedawcy
 
 Przewoźnicy podają takie powody: paczka nieodebrana w terminie, odmowa przyjęcia, nieopłacone należności.
 
-Odmowa działa od razu: w Pocztex odmówiona paczka wraca do nadawcy niezwłocznie, a odmowa zapłaty należności za przesyłkę liczy się jak odmowa przyjęcia. Przy paczce spoza Unii Poczta Polska też przypomina, że możesz odmówić jej przyjęcia. Przesyłka nieodebrana z poczty w terminie [wraca do nadawcy](guide:returned-to-sender). Gdy paczka już wraca, poproś sprzedawcę o ponowną wysyłkę albo zwrot pieniędzy.
+Odmowa działa od razu: w Pocztex odmówiona paczka wraca do nadawcy niezwłocznie, a odmowa zapłaty należności za przesyłkę liczy się jak odmowa przyjęcia. Przy paczce spoza Unii Poczta Polska też przypomina, że możesz odmówić jej przyjęcia. Przesyłka nieodebrana z poczty w terminie [wraca do nadawcy](guide:returned-to-sender).
+
+Dopóki paczka wraca, Peek pokazuje „Zwrot w toku”, a potem „Zwrócona nadawcy”. Jeśli przewoźnik nigdy nie podaje, że dotarła do nadawcy, Peek od początku pokazuje „Odesłana do nadawcy”.
+
+Gdy paczka już wraca, poproś sprzedawcę o ponowną wysyłkę albo zwrot pieniędzy.
 
 :::sources
 - [InPost: statusy przesyłek (API ShipX)](https://api-shipx-pl.easypack24.net/v1/statuses?lang=pl_PL) – „Przesyłka utworzona”, „Przygotowana przez Nadawcę”, „Paczka nadana w automacie Paczkomat”, „Nadana w PaczkoPunkcie”, „Odebrana od Nadawcy”, „W doręczeniu”

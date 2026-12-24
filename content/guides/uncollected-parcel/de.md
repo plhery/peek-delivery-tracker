@@ -4,7 +4,7 @@ description: Paket nicht abgeholt? Abholfristen bei DHL, Hermes, DPD und Post (3
 slug: paket-nicht-abgeholt
 picture: Eine Packstation mit einer offenen Tür, in deren Fach Pip wartet, und ein Kalender mit den letzten zwei Tagen eingekreist.
 published: 2026-10-14
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Holst du ein Paket nicht rechtzeitig aus Filiale, Paketshop oder Packstation ab, geht es nach der Abholfrist zurück an den Absender: bei DHL und Hermes meist nach 7 Werktagen, an Automaten wie DPD Paketstation, Hermes Box oder Amazon Locker nach 3 Tagen, bei der Österreichischen Post nach dem dritten Montag ab der Benachrichtigung, bei der Schweizerischen Post in der Regel nach 7 Tagen, bei Sendungen aus dem Ausland nach 15 (kostenlos verlängerbar). Es zählt das Datum auf deiner Benachrichtigung; danach fragst du den Shop nach Erstattung oder Neuversand.
@@ -80,7 +80,7 @@ Schaffst du es anderswo nicht rechtzeitig, bleiben dir diese Wege:
 
 Die zweite Zustellung von DHL kommt meist 2 Werktage nach der Buchung, buch sie also früh. Bei der Schweizerischen Post ist die zweite Zustellung zum Deponieren oder an den Nachbarn kostenlos, auf die Etage kostet sie CHF 3.30, am Samstag CHF 7.–. Weiterleiten an einen My Post 24-Automaten, eine Filiale oder eine andere Adresse kostet von Montag bis Freitag CHF 8.–.
 
-An einer DPD Paketstation oder einem Amazon Locker hast du nur 3 Tage, da kann dich eine späte Nachricht das Paket kosten. [Peek](/) kann dir eine Mitteilung schicken, wenn die Sendungsverfolgung meldet, dass ein Paket zur Abholung bereitliegt: Auch die Einstellung „Wichtige Schritte“ meldet das, „Nur die Zustellung“ dagegen nicht. Die Frist verlängern kann Peek nicht, das können nur der Paketdienst oder der Shop.
+An einer DPD Paketstation oder einem Amazon Locker hast du nur 3 Tage, da kann dich eine späte Nachricht das Paket kosten. [Peek](/) kann dir eine Mitteilung schicken, wenn die Sendungsverfolgung meldet, dass ein Paket zur Abholung bereitliegt: Auch die Einstellung „Wichtige Schritte“ meldet das, „Nur die Zustellung“ dagegen nicht. Nennt der Paketdienst den letzten Abholtag, erinnert dich „Wichtige Schritte“ am Tag davor. Die Frist verlängern kann Peek nicht, das können nur der Paketdienst oder der Shop.
 
 ## Paket nicht abgeholt: Bekomme ich mein Geld zurück?
 

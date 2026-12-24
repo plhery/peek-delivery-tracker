@@ -102,7 +102,7 @@ Este sí te necesita: [no había nadie para recibir el paquete](guide:missed-del
 
 ## «A disposición del destinatario» o «listo para recoger»: ¿dónde está?
 
-En una oficina, una tienda o un locker, [hasta que acabe el plazo](guide:uncollected-parcel) de la tabla de arriba. Correos usa `A disposición del destinatario` tanto para la oficina como para la taquilla Citypaq; GLS, `Depositado en Parcel Shop`; NACEX, `Disponible en punto NACEX`; SEUR, `EL ENVÍO ESTÁ DISPONIBLE PARA RECOGER EN EL PUNTO SEUR PICKUP.`, y CTT Express, `Disponible en Punto Collectt Express`, donde tienes 5 días para recogerlo. InPost te manda un email o un SMS cuando el paquete llega al Punto Pack o al Locker.
+En una oficina, una tienda o un locker, [hasta que acabe el plazo](guide:uncollected-parcel) de la tabla de arriba. Correos usa `A disposición del destinatario` tanto para la oficina como para la taquilla Citypaq; GLS, `Depositado en Parcel Shop`; NACEX, `Disponible en punto NACEX`; SEUR, `EL ENVÍO ESTÁ DISPONIBLE PARA RECOGER EN EL PUNTO SEUR PICKUP.`, y CTT Express, `Disponible en Punto Collectt Express`, donde tienes 5 días para recogerlo. InPost te manda un email o un SMS cuando el paquete llega al Punto Pack o al Locker. Si el transportista indica el último día para recogerlo, Peek lo muestra con el estado.
 
 Espera a ese estado o al aviso antes de ir: en Correos, el envío no está en la oficina hasta el día siguiente al SMS, o hasta el siguiente día laborable si te dejaron el aviso en papel. En un Punto Pack de InPost puedes enseñar el DNI, el pasaporte o el carnet de conducir.
 
@@ -131,6 +131,8 @@ Los motivos que dan los transportistas: no lo recogiste a tiempo, la dirección 
 - **Correos:** `Finalizado plazo retirada` no dice «devuelto», pero lo es: se acabó el plazo para recogerlo, y Correos lo devuelve al remitente. Y `Entregado al remitente` no es una entrega a ti: ya ha vuelto a quien lo envió.
 - **GLS:** si el segundo intento falla, el paquete se queda en la agencia y vuelve 7 días naturales después del primer intento.
 - **InPost:** pasados los 5 días en el Locker o el Punto Pack, vuelve al remitente (tienda online, vendedor o particular).
+
+Peek muestra «Devolución en curso» mientras el paquete vuelve y luego «Devuelto al remitente». Con los transportistas que nunca comunican su llegada, muestra «Enviado de vuelta» desde el principio.
 
 Si ya [va de vuelta](guide:returned-to-sender), habla con la tienda: pídele que te lo vuelva a enviar o que te devuelva el dinero.
 

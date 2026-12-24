@@ -9,7 +9,7 @@ updated: 2026-12-25
 
 Peek na iPhone’a, iPada i Maca to darmowa aplikacja, która śledzi przesyłki ponad 5500 przewoźników, bez zakładania konta. Dodaj jej widżet „Przesyłki” do ekranu głównego, wysyłaj do niej linki do śledzenia przez „Dodaj do Peeka” w menu udostępniania albo zeskanuj kod kreskowy z etykiety iPhone’em lub iPadem.
 
-Wklej numer przesyłki, link od przewoźnika albo cały e-mail o wysyłce, a [Peek](/) rozpozna przewoźnika i pokaże trasę na mapie. Nie ma zakupów w aplikacji ani reklam.
+Wklej numer przesyłki, link od przewoźnika albo cały e-mail o wysyłce, a [Peek](/) rozpozna przewoźnika i pokaże trasę na mapie. Jeśli tekst zawiera kilka numerów przesyłek, Peek doda do 10 przesyłek naraz. Nie ma zakupów w aplikacji ani reklam.
 
 :::steps
 - Pobierz aplikację | Na iPhonie lub iPadzie otwórz [peektracker.com/app](https://peektracker.com/app): strona prowadzi do „Peek: śledzenie przesyłek” w App Store.
@@ -31,6 +31,7 @@ Pobierz ją z [App Store](https://apps.apple.com/app/id6823615370); na komputerz
 | --- | --- |
 | Powiadomienia | „Ustawienia” › „Dostawy” › „Powiadomienia”, z kontem lub bez; zobacz [powiadomienia o dostawie przesyłek](guide:parcel-notifications) |
 | Dodawanie przesyłek e-mailem | „Ustawienia” › „Dostawy” › „Dodawaj przesyłki e-mailem”, z kontem; zobacz [dodawanie przesyłek e-mailem](guide:add-parcels-by-email) |
+| Język | „Ustawienia” › „Preferencje” › „Język”: angielski, niemiecki, francuski, włoski, hiszpański, portugalski, brazylijski portugalski, polski, rosyjski, ukraiński lub chiński uproszczony |
 | Tryb ciemny | „Ustawienia” › „Preferencje” › „Wygląd”, a potem „Ciemny” |
 | Peek AI | „Ustawienia” › „Preferencje” › „Peek AI”; zobacz [prognozę dostawy Peek AI](guide:peek-ai) |
 | Asystenci AI | „Ustawienia” › „Dostawy” › „Asystenci”, z kontem; zobacz [poradnik o asystentach](guide:ai-assistants) |

@@ -69,7 +69,7 @@ W przeglądarce wbudowanej w inną aplikację, np. w Instagram czy TikTok, nie d
 
 Tak, z kontem. Na stronie Powiadomienia, w sekcji „E-mailem”, włącz „E-mail, gdy przesyłka dotrze”: „Krótki e-mail, gdy przesyłka będzie gotowa do odbioru, przed ostatnim dniem na odbiór i gdy zostanie dostarczona”, wysyłany na adres, którym się logujesz. „Zobacz przykład” pokazuje taki e-mail; [przykładowy e-mail](https://peektracker.com/email/example?lang=pl) można też obejrzeć w sieci.
 
-E-mail jest wyłączony, dopóki go nie włączysz, i nigdy nie obejmuje wcześniejszych skanów ani przesyłki, która była już doręczona, gdy trafiła na twoje konto. Tematy brzmią „Dostarczono:”, „Do odbioru:”, „Jutro ostatni dzień na odbiór:” lub „Odebrano:” plus nazwa przesyłki, a każdy e-mail ma przycisk „Zobacz jej trasę”. Jeśli nie dokonano jeszcze wyboru, doręczona przesyłka raz to zaproponuje: „E-mail, gdy dotrze następna?”
+E-mail jest wyłączony, dopóki go nie włączysz, i nigdy nie obejmuje wcześniejszych skanów ani przesyłki, która była już doręczona, gdy trafiła na twoje konto. Tematy brzmią „Dostarczono:”, „Do odbioru:”, „Jutro ostatni dzień na odbiór:” lub „Odebrano:” plus nazwa przesyłki, a każdy e-mail ma przycisk „Zobacz jej trasę”. Jeśli przypomnienie przed ostatnim dniem dostajesz już w powiadomieniach, nie przyjdzie też e-mailem. Jeśli nie dokonano jeszcze wyboru, doręczona przesyłka raz to zaproponuje: „E-mail, gdy dotrze następna?”
 
 ## Jak wyłączyć powiadomienia?
 

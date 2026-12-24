@@ -4,7 +4,7 @@ description: Paquete devuelto al remitente: motivos habituales, si se puede fren
 slug: paquete-devuelto-al-remitente
 picture: Una furgoneta con un paquete con un sello redondo de devolución vuelve hacia una tienda siguiendo una flecha curva, y Pip la mira alejarse.
 published: 2026-10-14
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Cuando un envío figura como «Devuelto al remitente», el transportista no ha podido entregarlo — por un problema con la dirección, rechazo, plazo de recogida agotado o aduanas sin pagar — y lo lleva de vuelta a quien lo envió. Una vez iniciada la devolución, transportistas como DHL avisan de que no se puede detener; escribe hoy mismo al vendedor y dile por escrito si quieres un reenvío o el reembolso.
@@ -106,7 +106,7 @@ Eso confunde a mucha gente: Correos cierra una devolución con `Entregado al rem
 
 Con las notificaciones en «Pasos importantes», [Peek](/) te avisa de las devoluciones, así que te enteras de cuándo el paquete da la vuelta. Lo que no puede es pararla.
 
-Cuando el seguimiento dice que el paquete vuelve, como `En proceso de devolución` en Correos o `En devolución` en CTT Express, su página en peektracker.com muestra «Devolución en curso» y «Devolución iniciada:» con la fecha. Una nota te dice qué hacer, por ejemplo «Correos lo está devolviendo al remitente. Contacta con el remitente para un reembolso o un nuevo envío.» Cuando el remitente ya lo tiene (`Entregado al remitente` en Correos, `Devuelto a remitente` en CTT Express), Peek muestra «Devuelto al remitente», no «Entregado», y en tu lista el paquete pasa a «Devueltos». Algunos transportistas nunca comunican ese último paso: con ellos, peektracker.com muestra «Enviado de vuelta» desde el principio.
+Cuando el seguimiento dice que el paquete vuelve, como `En proceso de devolución` en Correos o `En devolución` en CTT Express, su página en Peek muestra «Devolución en curso» y «Devolución iniciada:» con la fecha. Una nota te dice qué hacer, por ejemplo «Correos lo está devolviendo al remitente. Contacta con el remitente para un reembolso o un nuevo envío.» Cuando el remitente ya lo tiene (`Entregado al remitente` en Correos, `Devuelto a remitente` en CTT Express), Peek muestra «Devuelto al remitente», no «Entregado», y en tu lista el paquete pasa a «Devueltos». Algunos transportistas nunca comunican ese último paso: con ellos, Peek muestra «Enviado de vuelta» desde el principio.
 
 ## ¿Cuánto tarda un paquete devuelto al remitente?
 

@@ -42,6 +42,7 @@ They don't need an account: the link opens the parcel's page, marked "Shared wit
 | Status, estimate, carrier, map and tracking history | A pickup code, a PIN, who signed for the parcel, a door number, the postcode or phone digits you gave, or the recipient's name or address. A delivery just reads "Delivered". Nor your private note on the parcel, or its photos and PDFs |
 | The tracking number, if "Show the full number" is on | Otherwise only its last few characters, such as "••• 0899", even in the carrier's scan wording |
 | The parcel's name, if "Show its name" is on | Otherwise, any name you gave it |
+| The shop, if "Show the shop" is on | Otherwise, which shop it comes from |
 
 A name you show travels in the link itself, after the #, so Peek doesn't store it. A chat app's preview of the link shows the status, the carrier and the estimate, never the number, a name or a place. Search engines never index parcel links.
 
@@ -67,7 +68,7 @@ Here is what the other person sees:
 
 Before delivery, the page shows no sender, weight, size, pickup point, tracking number (whatever the number switch says), carrier status line or link to the carrier's website. For a parcel from abroad, the scans in the country it comes from become one row, "Left the sender", with that country and no town; within one country, only the scans of the carrier taking it in do. Import charges still show, since the recipient usually pays at the door: see [parcels held at customs](guide:customs).
 
-The recipient can turn on notifications from the bell on the gift's card; they don't say where it is before it arrives. They can't keep a gift in an account or follow it in the apps until it's delivered. Your own page shows the whole parcel, with a small "Gift" marker.
+On peektracker.com, the recipient can turn on notifications from the bell on the gift's card; they don't say where it is before it arrives. They can't keep a gift in an account or follow it in the apps until it's delivered. Your own page shows the whole parcel, with a small "Gift" marker.
 
 ## Can the person I share with get notifications?
 

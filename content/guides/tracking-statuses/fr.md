@@ -51,7 +51,7 @@ Voici des libellés de chacun et l'étape qu'affiche Peek (chez Colis Privé, de
 | Prêt à être retiré | Chronopost : `Colis mis à disposition au point de retrait`. Colis Privé : `vous attend au relais`. Mondial Relay : `Disponible dans votre locker` |
 | Livré | Chronopost : `Colis remis au destinataire au point de retrait`. Colis Privé : `a été livré`. Mondial Relay : `Retiré par le destinataire` |
 | À vérifier | Chronopost : `Colis en attente d'informations complémentaires de votre part` (à toi d'agir), `Remise du colis annulée par l'expéditeur`. Colis Privé : `adresse incorrecte`. Mondial Relay : `Colis refusé` |
-| Retour en cours (sur peektracker.com) | Chronopost : `Colis en retour expéditeur`. Mondial Relay : `Retour en cours` |
+| Retour en cours | Chronopost : `Colis en retour expéditeur`. Mondial Relay : `Retour en cours` |
 | Retourné à l’expéditeur | Colis Privé : `retourné à l'expéditeur` |
 
 Chez Chronopost, `Colis retardé durant l'acheminement` et `Livraison reportée` restent « En transit » : le colis repart seul. `Destinataire informé par SMS ou mail` et `Instruction de livraison reçue` (ta consigne) ne sont pas des scans : Peek garde l'étape d'avant.
@@ -116,7 +116,7 @@ Là, il faut agir : [personne n'a pu prendre le colis](guide:missed-delivery), o
 
 ## Que veulent dire « en instance » et « disponible en point de retrait » ?
 
-Il t'attend au bureau de poste, en point relais ou en consigne, [jusqu'à la fin du délai](guide:uncollected-parcel) indiqué dans le tableau ci-dessus. Le suivi de La Poste dit alors que le colis « vous attend dans votre point de retrait », et Mondial Relay affiche les jours restants pour le retirer. Chez UPS, `Delivered to UPS Access Point™` veut dire qu'il t'attend au relais, pas chez toi.
+Il t'attend au bureau de poste, en point relais ou en consigne, [jusqu'à la fin du délai](guide:uncollected-parcel) indiqué dans le tableau ci-dessus. Le suivi de La Poste dit alors que le colis « vous attend dans votre point de retrait », et Mondial Relay affiche les jours restants pour le retirer. Chez UPS, `Delivered to UPS Access Point™` veut dire qu'il t'attend au relais, pas chez toi. Quand le transporteur donne le dernier jour de retrait, Peek l'affiche avec le statut.
 
 Attends ce statut ou le message du transporteur avant d'y aller : bpost demande de vérifier l'état du colis en ligne avant d'aller au Point d'enlèvement. À La Poste suisse, `Arrivée à l'office de retrait / à l'office de distribution` donne l'heure à partir de laquelle tu peux le retirer, et le point de retrait figure sur l'invitation à retirer un envoi.
 
@@ -143,8 +143,10 @@ Regarde de plus près quand le problème touche l'adresse, comme `Tentative de d
 Les raisons que donnent les transporteurs : colis non retiré à temps, adresse incorrecte, destinataire introuvable ou déménagé, refus, documents d'importation non conformes. Certains retours ne se reconnaissent pas au premier coup d'œil :
 
 - **Mondial Relay :** en Belgique, un colis non retiré dans le délai repart automatiquement vers l'expéditeur.
-- **Chronopost :** `Colis en retour expéditeur` ouvre le retour ; si le suivi affiche ensuite `Livraison effectuée`, c'est l'expéditeur qui a reçu le colis. Sur peektracker.com : « Retour en cours », puis « Retourné à l’expéditeur ».
+- **Chronopost :** `Colis en retour expéditeur` ouvre le retour ; si le suivi affiche ensuite `Livraison effectuée`, c'est l'expéditeur qui a reçu le colis.
 - **La Poste suisse :** `Renvoi`, avec le motif : `Envoi non retiré`, `Refusé`, `Destinataire introuvable à l'adresse indiquée` ou `Destinataire a déménagé, délai de réexpédition expiré`.
+
+Peek affiche « Retour en cours » pendant que le colis repart, puis « Retourné à l’expéditeur ». Pour les transporteurs qui n'annoncent jamais son arrivée, il affiche « Renvoyé à l’expéditeur » dès le début.
 
 Et ensuite ? Contacte l'expéditeur (le site marchand) pour [un nouvel envoi ou un remboursement](guide:returned-to-sender).
 

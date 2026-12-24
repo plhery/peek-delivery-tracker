@@ -42,6 +42,7 @@ No necesita cuenta: el enlace abre la página del paquete, con el aviso «Compar
 | El estado, la fecha prevista, el transportista, el mapa y el historial de seguimiento | Un código de recogida, un PIN, quién firmó la entrega, un número de puerta, el código postal o las cifras de teléfono que diste, ni el nombre o la dirección del destinatario. Una entrega solo dice «Entregado». Tampoco tu nota privada del paquete, ni sus fotos y PDF |
 | El número de seguimiento, si «Mostrar el número completo» está activado | Si no, solo sus últimos caracteres, como «••• 0899», incluso en el texto de los escaneos del transportista |
 | El nombre del paquete, si «Mostrar su nombre» está activado | Si no, ningún nombre que le hayas puesto |
+| La tienda, si «Mostrar la tienda» está activado | Si no, de qué tienda viene |
 
 El nombre, si lo muestras, viaja en el propio enlace, después de la #, así que Peek no lo guarda. La vista previa del enlace en una app de mensajería muestra el estado, el transportista y la fecha prevista, nunca el número, un nombre ni un lugar. Los buscadores nunca indexan los enlaces de paquetes.
 
@@ -67,7 +68,7 @@ Esto es lo que ve la otra persona:
 
 Antes de la entrega, la página no muestra remitente, peso, tamaño, punto de recogida, número de seguimiento (diga lo que diga el interruptor del número), línea de estado del transportista ni enlace a su web. En un paquete que viene del extranjero, los escaneos del país de origen se convierten en una sola fila, «Ha salido del remitente», con ese país y sin ciudad; dentro de un mismo país, solo pasan a esa fila los escaneos en los que el transportista lo recibe. Los cargos de importación siguen a la vista, porque normalmente los paga el destinatario en la puerta: mira [paquete retenido en aduanas](guide:customs).
 
-El destinatario puede activar las notificaciones con la campana de la tarjeta del regalo; no dicen dónde está antes de que llegue. No puede guardar un regalo en una cuenta ni seguirlo en las apps hasta que se entregue. Tu propia página muestra el paquete entero, con una pequeña marca «Regalo».
+En peektracker.com, el destinatario puede activar las notificaciones con la campana de la tarjeta del regalo; no dicen dónde está antes de que llegue. No puede guardar un regalo en una cuenta ni seguirlo en las apps hasta que se entregue. Tu propia página muestra el paquete entero, con una pequeña marca «Regalo».
 
 ## ¿Puede recibir notificaciones la persona con la que lo comparto?
 

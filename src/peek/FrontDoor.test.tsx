@@ -340,7 +340,7 @@ describe('FrontDoor', () => {
     expect(field).toHaveAccessibleDescription(notFound);
     const shapes = screen.getByRole('region', { name: 'What tracking numbers look like' });
     expect(within(shapes).getAllByRole('listitem').map((item) => item.textContent)).toEqual([
-      'UPS1Z and 16 letters or digits', 'DHL10 digits, or JJD and 18 digits', 'Swiss Post2 letters, 9 digits, 2 letters', 'DPD Switzerland14 digits',
+      'UPS1Z and 16 letters or digits', 'DHL10 digits, or JJD and 18 digits', 'Swiss Post18 digits starting 99, or 2 letters, 9 digits, 2 letters', 'DPD Switzerland14 digits',
     ]);
     expect(document.querySelector('.door-pip')).toBeNull();
     expect(mocks.lookup).not.toHaveBeenCalled();

@@ -94,7 +94,7 @@ This one needs you: [nobody could take the parcel](guide:missed-delivery), or th
 
 ## "Ready for pickup" or "awaiting collection": where is it?
 
-It's at a post office, shop or locker, [until the deadline](guide:uncollected-parcel) in the table above. Canada Post, like USPS, says `Available for Pickup`, and UPS's `Delivered to UPS Access Point™` means it's ready for you there.
+It's at a post office, shop or locker, [until the deadline](guide:uncollected-parcel) in the table above. Canada Post, like USPS, says `Available for Pickup`, and UPS's `Delivered to UPS Access Point™` means it's ready for you there. When the carrier names the last day to collect, Peek shows it with the status.
 
 Wait for this status or the carrier's message before going: USPS makes items available from the next business day, and Australia Post's notification gives the date and time. Canada Post prints the pickup place on the card, and it can change from one delivery to the next.
 
@@ -121,6 +121,8 @@ The carriers' reasons: not collected in time, a wrong or incomplete address, unp
 
 - **USPS** `Insufficient Address`: it's already heading back, and the sender must post it again with new postage.
 - **Australia Post** `Contact sender`: a return, after wrong details or 10 business days uncollected.
+
+Peek shows "Return in progress" while the parcel goes back, then "Returned to sender". For carriers that never announce its arrival, it shows "Sent back" from the start.
 
 Don't count on stopping it: "Once the return process starts, we can't stop it," says Canada Post. Ask the seller to [send it again or refund you](guide:returned-to-sender).
 

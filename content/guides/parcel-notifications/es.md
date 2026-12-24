@@ -69,7 +69,7 @@ Dentro del navegador propio de otra app, como el de Instagram o el de TikTok, no
 
 Sí, con una cuenta. En la página Notificaciones, en «Por correo», activa «Un correo cuando llegue un paquete»: «Un correo breve cuando un paquete esté listo para recoger, la víspera del último día de recogida y cuando se entregue», enviado a la dirección con la que inicias sesión. «Ver un ejemplo» muestra uno; el [correo de ejemplo](https://peektracker.com/email/example?lang=es) también se puede ver en la web.
 
-Está desactivado hasta que lo actives, y nunca cubre escaneos anteriores ni un paquete que ya estaba entregado cuando se unió a tu cuenta. Los asuntos dicen «Entregado:», «Listo para recoger:», «Mañana, último día de recogida:» o «Recogido:» y el nombre del paquete, y cada correo tiene un botón «Ver su trayecto». Si nunca has elegido, un paquete entregado te lo ofrece una vez: «¿Un correo cuando llegue el siguiente?»
+Está desactivado hasta que lo actives, y nunca cubre escaneos anteriores ni un paquete que ya estaba entregado cuando se unió a tu cuenta. Los asuntos dicen «Entregado:», «Listo para recoger:», «Mañana, último día de recogida:» o «Recogido:» y el nombre del paquete, y cada correo tiene un botón «Ver su trayecto». Si tus notificaciones ya traen el recordatorio de la víspera del último día, no te llega también por correo. Si nunca has elegido, un paquete entregado te lo ofrece una vez: «¿Un correo cuando llegue el siguiente?»
 
 ## ¿Cómo desactivo las notificaciones?
 

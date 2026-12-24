@@ -9,7 +9,7 @@ updated: 2026-12-25
 
 Peek für iPhone, iPad und Mac ist eine kostenlose App, die Pakete von mehr als 5.500 Paketdiensten verfolgt, ganz ohne Konto. Leg ihr Widget „Pakete“ auf deinen Home-Bildschirm, schick ihr Tracking-Links mit „Zu Peek hinzufügen“ im Teilen-Menü, oder scanne mit iPhone oder iPad den Barcode auf dem Etikett.
 
-Füge eine Sendungsnummer, einen Link vom Paketdienst oder eine ganze Versandmail ein, und [Peek](/) findet den Paketdienst und zeigt die Reise auf einer Karte. Es gibt keine In-App-Käufe und keine Werbung.
+Füge eine Sendungsnummer, einen Link vom Paketdienst oder eine ganze Versandmail ein, und [Peek](/) findet den Paketdienst und zeigt die Reise auf einer Karte. Aus einem Text mit mehreren Sendungsnummern fügt Peek bis zu 10 Pakete auf einmal hinzu. Es gibt keine In-App-Käufe und keine Werbung.
 
 :::steps
 - Hol dir die App | Öffne auf deinem iPhone oder iPad [peektracker.com/app](https://peektracker.com/app): Die Seite führt zu „Peek: Paket-Sendungsverfolgung“ im App Store.
@@ -31,6 +31,7 @@ Du bekommst sie im [App Store](https://apps.apple.com/app/id6823615370); am Comp
 | --- | --- |
 | Mitteilungen | „Einstellungen“ › „Sendungen“ › „Mitteilungen“, mit oder ohne Konto; siehe [Paketbenachrichtigungen](guide:parcel-notifications) |
 | Pakete per E-Mail hinzufügen | „Einstellungen“ › „Sendungen“ › „Pakete per E-Mail hinzufügen“, mit Konto; siehe [Pakete aus deinen E-Mails verfolgen](guide:add-parcels-by-email) |
+| Sprache | „Einstellungen“ › „Präferenzen“ › „Sprache“: Englisch, Deutsch, Französisch, Italienisch, Spanisch, Portugiesisch, brasilianisches Portugiesisch, Polnisch, Russisch, Ukrainisch oder vereinfachtes Chinesisch |
 | Dunkelmodus | „Einstellungen“ › „Präferenzen“ › „Darstellung“, dann „Dunkel“ |
 | Peek AI | „Einstellungen“ › „Präferenzen“ › „Peek AI“; siehe [die Lieferschätzung von Peek AI](guide:peek-ai) |
 | KI-Assistenten | „Einstellungen“ › „Sendungen“ › „Assistenten“, mit Konto; siehe [den Ratgeber zu Assistenten](guide:ai-assistants) |

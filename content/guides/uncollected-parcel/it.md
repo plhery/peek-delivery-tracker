@@ -4,7 +4,7 @@ description: Pacco in giacenza o non ritirato: quanti giorni rimane in posta (Po
 slug: pacco-in-giacenza-non-ritirato
 picture: Un locker con uno sportello aperto e Pip che aspetta nel vano, e un calendario con gli ultimi due giorni cerchiati.
 published: 2026-10-14
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 Un pacco in giacenza non ritirato all'ufficio postale, in filiale, in un punto di ritiro o in un locker di solito torna al mittente quando scade il termine. Gli uffici postali lo tengono più a lungo (Poste Italiane da 7 a 10 giorni lavorativi a seconda del servizio, la Posta svizzera 7 giorni e 15 per i pacchi dall'estero), mentre i locker InPost, Punto Poste e Amazon spesso solo 3 giorni. Conta l'ultimo giorno scritto sull'avviso, nell'SMS o nell'e-mail. Dopo, è il negozio a decidere se rimborsarti o rispedirlo.
@@ -77,7 +77,7 @@ Se non riesci ad arrivare in tempo:
 
 GLS e BRT chiedono al mittente cosa fare del pacco in giacenza: se è fermo in filiale, scrivi subito al negozio, perché i 10 giorni passano in fretta. Per un locker InPost basta inoltrare il codice QR o il PIN a una persona di fiducia.
 
-Con i 3 giorni di un locker, basta accorgersene tardi per perdere il pacco. [Peek](/) può mandarti una notifica quando il tracking dice che il pacco è pronto per il ritiro: basta scegliere «Passaggi importanti». La scadenza però la possono spostare solo il corriere o il negozio.
+Con i 3 giorni di un locker, basta accorgersene tardi per perdere il pacco. [Peek](/) può mandarti una notifica quando il tracking dice che il pacco è pronto per il ritiro: basta scegliere «Passaggi importanti». Quando il corriere indica l'ultimo giorno, «Passaggi importanti» te lo ricorda il giorno prima. La scadenza però la possono spostare solo il corriere o il negozio.
 
 ## Se non ritiro il pacco mi rimborsano?
 

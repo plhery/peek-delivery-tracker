@@ -66,6 +66,12 @@ describe('a carrier’s page', () => {
     expect(screen.queryByRole('navigation', { name: 'Other carriers' })).toBeNull();
   });
 
+  it('says only that Peek is not the carrier where Peek links to its tracking and reads none', () => {
+    const amazon = CARRIER_LINKS.en.find(({ id }) => id === 'amazon-logistics')!;
+    render(<CarrierPage text={text} carrier={amazon} locale="en" t={t('en', en)} guides={guides} others={[]} />);
+    expect(screen.getByRole('textbox', { name: `Track a ${amazon.name} parcel` })).toHaveAccessibleDescription(`Peek is an independent tracker, not ${amazon.name}.`);
+  });
+
   it('gives its status section the address a parcel’s link leads to, beside the heading’s own', () => {
     const { container } = render(<CarrierPage text={text} carrier={carrier} locale="en" t={t('en', en)} guides={guides} others={[]} statuses="numbers" />);
     expect(container.querySelector('h2#numbers > span#statuses')).not.toBeNull();

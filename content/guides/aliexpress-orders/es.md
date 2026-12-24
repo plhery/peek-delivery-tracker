@@ -4,7 +4,7 @@ description: Dónde ver el número de seguimiento de AliExpress, quién reparte 
 slug: seguimiento-pedido-aliexpress
 picture: Una etiqueta de paquete con un reloj de cuenta atrás, un avión en el cielo y Pip esperando en la puerta con el móvil.
 published: 2026-10-17
-updated: 2026-11-17
+updated: 2026-12-25
 ---
 
 En AliExpress, el número de seguimiento está en el pedido: abre «Mis pedidos», busca el pedido y pulsa «Seguir pedido». También puedes buscarlo en la web de Cainiao, la logística del grupo Alibaba; el último tramo en España lo hace Correos u otra empresa de reparto. En los detalles del pedido corre además una cuenta atrás, la Protección al Comprador: si el paquete no llega, abre una disputa antes de que termine, y no confirmes la recepción hasta tener el paquete en la mano.
@@ -110,7 +110,7 @@ Sí, con el número de la página «Seguir pedido». Pégalo en [Peek](/), que m
 - **Una forma que comparten varias empresas.** Con las formas que comparten varias empresas pasa lo mismo: si Peek muestra la empresa equivocada, pulsa «Cambiar» y elige la que indica el seguimiento de AliExpress.
 - **Números postales y de Ecoscooting.** Un número postal como `RR000000005CN` va a [China Post](carrier:china-post), y uno de Ecoscooting, `CNESP` y 20 cifras, Peek lo reconoce por su forma. Para seguir un número postal a través de Cainiao, pega el enlace de seguimiento de global.cainiao.com.
 - **Una nueva empresa en España.** Si la primera empresa indica quién toma el relevo en España, Peek guarda el historial anterior, pasa a la nueva en cuanto su seguimiento muestra novedades y en la tarjeta ves su nombre y su número.
-- **Varios paquetes, varios números.** Añade cada número. El número de pedido de AliExpress no es un número de seguimiento, y Peek no puede seguirlo. Si lo pegas (16 cifras que empiezan por 30, 31, 80 u 81) y ninguna empresa lo conoce, Peek te avisa: «Parece un número de pedido de AliExpress. El número de seguimiento está en el correo de envío o en la página del pedido.»
+- **Varios paquetes, varios números.** Añade cada número. El número de pedido de AliExpress no es un número de seguimiento, y Peek no puede seguirlo. Si lo pegas (16 cifras que empiezan por 30, 31, 80, 81 u 82) y ninguna empresa lo conoce, Peek te avisa: «Parece un número de pedido de AliExpress. El número de seguimiento está en el correo de envío o en la página del pedido.»
 
 Peek muestra lo que publican las empresas de reparto. La Protección al Comprador, las disputas, los cupones y los reembolsos se quedan en tu cuenta de AliExpress.
 

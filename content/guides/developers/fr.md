@@ -62,6 +62,8 @@ Oui. Un Peek auto-hébergé, c'est un seul conteneur qui tourne en continu, avec
 - **un serveur SMTP**, si la connexion par e-mail ou l'e-mail de livraison est activé ;
 - **un hébergeur qui garde un conteneur en marche.** L'hébergement serverless ne convient pas : le worker doit rester en vie.
 
+L'image publiée, `ghcr.io/plhery/delivery-tracker`, t'évite de construire la tienne ; son tag `weekly` est mis à jour le lundi. La licence du scraper vaut aussi pour ton Peek : il ne peut tourner qu'à des fins non commerciales. Les apps iPhone, iPad, Mac et Android peuvent utiliser ton serveur : saisis son adresse dans « Réglages » › « Compte et données » › « Avancé » › « Serveur ».
+
 Le push web, les notifications iPhone (une équipe Apple et une clé APNs) et les notifications Android (Firebase) sont facultatifs. Les assistants aussi : ils se connectent partout où `CANONICAL_ORIGIN` est défini, sauf avec `ASSISTANTS=off` ; sinon, `/mcp` et `/oauth` n'existent pas. `PERSONAL_TOKENS=on` active les jetons personnels pour tes scripts, créés via l'API. [docs/SELF-HOSTING.md](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/SELF-HOSTING.md) donne les étapes, de la base de données et de la connexion jusqu'aux mises à jour et aux sauvegardes, et [docs/DEPLOYMENT.md](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md) les parties facultatives et le changement d'hébergeur.
 
 ### Lance-le d'abord sur ton ordinateur

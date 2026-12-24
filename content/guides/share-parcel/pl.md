@@ -42,6 +42,7 @@ Nie potrzebuje konta: link otwiera stronę przesyłki z napisem „Udostępniono
 | Status, przewidywaną datę, przewoźnika, mapę i historię śledzenia | Kodu odbioru, PIN-u, tego, kto pokwitował odbiór, numeru drzwi, podanego przez ciebie kodu pocztowego czy cyfr telefonu ani imienia, nazwiska czy adresu odbiorcy. Przy doręczeniu widnieje tylko „Dostarczona”. Ani twojej prywatnej notatki do przesyłki, ani jej zdjęć i plików PDF |
 | Numer przesyłki, jeśli „Pokaż cały numer” jest włączone | W przeciwnym razie tylko jego ostatnie znaki, np. „••• 0899”, nawet w opisach skanów przewoźnika |
 | Nazwę przesyłki, jeśli „Pokaż nazwę” jest włączone | W przeciwnym razie żadnej nadanej przez ciebie nazwy |
+| Sklep, jeśli „Pokaż sklep” jest włączone | W przeciwnym razie tego, z którego sklepu pochodzi |
 
 Nazwa, którą pokażesz, jest zapisana w samym linku, po znaku #, więc Peek jej nie przechowuje. Podgląd linku w komunikatorze pokazuje status, przewoźnika i przewidywaną datę, nigdy numer, nazwę ani miejsce. Wyszukiwarki nigdy nie indeksują linków do przesyłek.
 
@@ -67,7 +68,7 @@ Oto, co widzi druga osoba:
 
 Przed doręczeniem strona nie pokazuje nadawcy, wagi, wymiarów, punktu odbioru, numeru przesyłki (niezależnie od przełącznika numeru), linii statusu przewoźnika ani linku do jego strony. Przy przesyłce z zagranicy skany z kraju nadania łączą się w jeden wiersz, „Wyruszyła od nadawcy”, z nazwą tego kraju i bez miejscowości; gdy przesyłka nie opuszcza kraju, do tego wiersza trafiają tylko skany przyjęcia przez przewoźnika. Opłaty importowe nadal są widoczne, bo zwykle płaci je odbiorca przy doręczeniu: zobacz [paczki zatrzymane przez urząd celny](guide:customs).
 
-Odbiorca może włączyć powiadomienia dzwonkiem na karcie prezentu; nie mówią one, gdzie jest przesyłka, zanim dotrze. Do czasu doręczenia nie może zachować prezentu na koncie ani śledzić go w aplikacjach. Twoja własna strona pokazuje całą przesyłkę, z małym oznaczeniem „Prezent”.
+Na peektracker.com odbiorca może włączyć powiadomienia dzwonkiem na karcie prezentu; nie mówią one, gdzie jest przesyłka, zanim dotrze. Do czasu doręczenia nie może zachować prezentu na koncie ani śledzić go w aplikacjach. Twoja własna strona pokazuje całą przesyłkę, z małym oznaczeniem „Prezent”.
 
 ## Czy osoba, której udostępniam przesyłkę, dostanie powiadomienia?
 

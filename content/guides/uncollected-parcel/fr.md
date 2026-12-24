@@ -4,7 +4,7 @@ description: Colis en instance au point de retrait : délai chez La Poste, Relai
 slug: colis-non-retire
 picture: Une consigne à colis avec une porte ouverte, Pip qui attend dans le casier, et un calendrier aux deux derniers jours entourés.
 published: 2026-10-14
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 Un colis en instance au bureau de poste, en point relais ou en consigne repart chez l'expéditeur une fois le délai de retrait passé : 9 jours calendaires chez Relais Colis et DPD Pickup en France, 14 jours au Point d'enlèvement bpost en Belgique, 7 jours en général à La Poste suisse (prolongeable en ligne sur l'invitation à retirer) et souvent 5 jours seulement en consigne. La date de ton avis de passage, SMS ou e-mail fait foi ; si tu l'as ratée, demande à la boutique un remboursement ou un renvoi.
@@ -74,7 +74,7 @@ La Poste suisse peut aussi faire suivre un envoi vers une autre filiale, ou vers
 
 Pour un Amazon Locker, transfère l'e-mail de confirmation de livraison à la personne qui ira chercher le colis.
 
-Avec 5 jours seulement en consigne, une notification lue trop tard peut suffire à te le faire rater. Quand le suivi indique que ton colis attend d'être retiré, [Peek](/) affiche « Prêt à être retiré » et, si le transporteur le donne, le point de retrait. Il peut t'en prévenir avec le réglage « Étapes importantes » (pas avec « Livraison seulement »), et par e-mail avec « Un e-mail quand un colis arrive » si tu as un compte. Il ne peut pas prolonger le délai : seuls le transporteur ou la boutique le peuvent.
+Avec 5 jours seulement en consigne, une notification lue trop tard peut suffire à te le faire rater. Quand le suivi indique que ton colis attend d'être retiré, [Peek](/) affiche « Prêt à être retiré » et, si le transporteur le donne, le point de retrait. Il peut t'en prévenir avec le réglage « Étapes importantes » (pas avec « Livraison seulement »), et par e-mail avec « Un e-mail quand un colis arrive » si tu as un compte. Quand le transporteur donne le dernier jour, « Étapes importantes » te le rappelle la veille. Peek ne peut pas prolonger le délai : seuls le transporteur ou la boutique le peuvent.
 
 ## Colis non retiré : suis-je remboursé ?
 

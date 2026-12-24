@@ -22,7 +22,7 @@ Le app leggono un testo incollato allo stesso modo: il pulsante + apre «Aggiung
 
 Sì. Peek capisce il corriere dal numero, oppure chiede ai corrieri a cui potrebbe appartenere.
 
-Un numero la cui forma dimostra il corriere, come un numero UPS che inizia con `1Z`, lo indica subito: la riga del corriere dice «Corriere rilevato». Altrimenti Peek chiede ai corrieri più probabili, cinque alla volta, mettendo avanti quelli che servono il tuo paese, mentre la riga dice «Verifica dei servizi di tracciamento…». Conta solo la risposta su un pacco recente, perché i corrieri riutilizzano i vecchi numeri. Le forme dei numeri sono in [come capire il corriere dal numero di tracking](guide:tracking-number-formats), e come funzionano i tracker in [tracking universale](guide:universal-tracker).
+Un numero la cui forma dimostra il corriere, come un numero UPS che inizia con `1Z`, lo indica subito: la riga del corriere dice «Corriere rilevato». Altrimenti Peek chiede ai corrieri più probabili, cinque alla volta, mettendo avanti quelli che servono il tuo paese, mentre la riga dice «Verifica dei servizi di tracciamento…». Conta solo la risposta su un pacco recente, perché i corrieri riutilizzano i vecchi numeri. Le forme dei numeri sono in [come capire il corriere dal numero di tracking](guide:tracking-number-formats), e come funzionano i tracker in [tracking universale](guide:universal-tracker). Se nessun corriere conosce ancora il numero, la pagina del pacco chiede «Sai chi lo consegna?» e propone fino a tre corrieri probabili, poi «Altro corriere».
 
 Senza account, il sito cerca qualche pacco al giorno per ogni rete, poi dice «Ricerche finite per oggi», con «Accedi» per continuare.
 
@@ -67,7 +67,7 @@ Perché quello che hai inserito non è un numero di tracciamento, e Peek ti dice
 | Shopee | La data dell'ordine e 8 lettere e cifre | Le informazioni di spedizione dell'ordine |
 | Mercado Libre | 16 cifre che iniziano con 20000 | L'acquisto tra i tuoi acquisti, la sezione della spedizione |
 
-Sei cifre da sole ricevono «Sembra un codice di ritiro», perché un codice così «di solito apre un armadietto o serve a ritirare un pacco in un punto di ritiro» (vedi [i pacchi nel locker](guide:parcel-lockers)). Un numero segnaposto come `123456789` riceve «Questo non sembra un vero numero di tracciamento.» Un numero di tracciamento Amazon, come uno che inizia con TBA, viene aggiunto solo se il tracciamento pubblico di Amazon Shipping lo conferma; altrimenti Peek propone «Apri i miei ordini Amazon».
+Per i numeri d'ordine di alcuni altri negozi, come AliExpress e Douglas, Peek chiede prima ai corrieri: se nessuno conosce il numero, la pagina del pacco dice «Sembra un numero d’ordine AliExpress.» Sei cifre da sole ricevono «Sembra un codice di ritiro», perché un codice così «di solito apre un armadietto o serve a ritirare un pacco in un punto di ritiro» (vedi [i pacchi nel locker](guide:parcel-lockers)). Un numero segnaposto come `123456789` riceve «Questo non sembra un vero numero di tracciamento.» Un numero di tracciamento Amazon, come uno che inizia con TBA, viene aggiunto solo se il tracciamento pubblico di Amazon Shipping lo conferma; altrimenti Peek propone «Apri i miei ordini Amazon».
 
 ## E se Peek dice che la cifra di controllo non torna?
 

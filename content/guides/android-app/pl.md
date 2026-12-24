@@ -9,7 +9,7 @@ updated: 2026-12-25
 
 Peek na Androida jest w [Google Play](https://play.google.com/store/apps/details?id=com.plhery.peekdeliverytracker) i [F-Droid](https://f-droid.org/packages/com.plhery.peekdeliverytracker/), a także we własnym repozytorium F-Droid Peeka i na GitHubie. Wymaga Androida 12 lub nowszego i nie wymaga konta, a do ekranu głównego dodaje widżet „Przesyłki”, do menu udostępniania zaś „Dodaj do Peeka”.
 
-Śledzi przesyłki ponad 5500 przewoźników: wklej numer przesyłki, link od przewoźnika albo cały e-mail o wysyłce, a [Peek](/) rozpozna przewoźnika i pokaże trasę na mapie. Jest darmowy, bez zakupów w aplikacji i bez reklam. Wersję na iPhone’a, iPada i Maca opisuje poradnik [Peek na iPhone’a, iPada i Maca](guide:iphone-app).
+Śledzi przesyłki ponad 5500 przewoźników: wklej numer przesyłki, link od przewoźnika albo cały e-mail o wysyłce, a [Peek](/) rozpozna przewoźnika i pokaże trasę na mapie. Jeśli tekst zawiera kilka numerów przesyłek, Peek doda do 10 przesyłek naraz. Jest darmowy, bez zakupów w aplikacji i bez reklam. Wersję na iPhone’a, iPada i Maca opisuje poradnik [Peek na iPhone’a, iPada i Maca](guide:iphone-app).
 
 ## Czy Peek jest w Google Play?
 
@@ -55,7 +55,7 @@ Tak. Wklej numer przesyłki na pierwszym ekranie, a Peek zacznie ją śledzić i
 
 Peek zapomina sprawdzoną przesyłkę 30 dni po doręczeniu; aplikacja zachowuje wtedy jej ostatnią odpowiedź z oznaczeniem „Nie jest już aktualizowana”, dopóki jej nie usuniesz. A „Ustawienia” › „Na tym urządzeniu” › „Zapomnij o wszystkich” usuwa wszystkie naraz. Kopie zapasowe samego telefonu obejmują śledzone na nim przesyłki i preferencje Peeka.
 
-Konto daje tę samą listę na każdym urządzeniu i na peektracker.com, Znajomych, e-maile o dostawie oraz „Dodawaj przesyłki e-mailem” ([dodawanie przesyłek e-mailem](guide:add-parcels-by-email)). Zaloguj się przez „Kontynuuj z Google”, „Zaloguj się przez e-mail” albo „Kontynuuj z Apple”, które prowadzi przez stronę internetową Peeka. „Wypróbuj demo” na ekranie logowania też nie wymaga konta. Poradnik [korzystanie z Peeka bez konta](guide:account-or-guest) porównuje obie możliwości.
+Konto daje tę samą listę na każdym urządzeniu i na peektracker.com, Znajomych, e-maile o dostawie oraz „Dodawaj przesyłki e-mailem” ([dodawanie przesyłek e-mailem](guide:add-parcels-by-email)). Zaloguj się przez „Kontynuuj z Google”, „Zaloguj się przez e-mail” albo „Kontynuuj z Apple”, które prowadzi przez stronę internetową Peeka. Po zalogowaniu połączysz Peeka z asystentem AI w „Ustawienia” › „Dostawy” › „Asystenci”: zobacz [poradnik o asystentach](guide:ai-assistants). „Wypróbuj demo” na ekranie logowania nie wymaga konta. Poradnik [korzystanie z Peeka bez konta](guide:account-or-guest) porównuje obie możliwości.
 
 ## Jak dodać widżet Peeka do ekranu głównego?
 

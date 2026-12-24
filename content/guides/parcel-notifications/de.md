@@ -69,7 +69,7 @@ Im eigenen Browser einer anderen App, etwa von Instagram oder TikTok, führt kei
 
 Ja, mit einem Konto. Schalte auf der Seite „Mitteilungen“ unter „Per E-Mail“ den Eintrag „E-Mail, sobald ein Paket ankommt“ ein: „Eine kurze E-Mail, wenn ein Paket abholbereit ist, vor dem letzten Abholtag und wenn es zugestellt ist“, an die Adresse, mit der du dich anmeldest. „Beispiel ansehen“ zeigt eine; die [Beispiel-E-Mail](https://peektracker.com/email/example?lang=de) gibt es auch online.
 
-Sie ist aus, bis du sie einschaltest, und gilt nie für frühere Scans oder für ein Paket, das schon zugestellt war, als es in dein Konto kam. Der Betreff lautet „Zugestellt:“, „Abholbereit:“, „Morgen letzter Abholtag:“ oder „Abgeholt:“ mit dem Namen des Pakets, und jede E-Mail hat einen Knopf „Reise ansehen“. Hast du nie gewählt, bietet ein zugestelltes Paket sie einmal an: „Eine E-Mail, wenn das nächste ankommt?“
+Sie ist aus, bis du sie einschaltest, und gilt nie für frühere Scans oder für ein Paket, das schon zugestellt war, als es in dein Konto kam. Der Betreff lautet „Zugestellt:“, „Abholbereit:“, „Morgen letzter Abholtag:“ oder „Abgeholt:“ mit dem Namen des Pakets, und jede E-Mail hat einen Knopf „Reise ansehen“. Bekommst du die Erinnerung vor dem letzten Abholtag schon als Benachrichtigung, kommt sie nicht auch per E-Mail. Hast du nie gewählt, bietet ein zugestelltes Paket sie einmal an: „Eine E-Mail, wenn das nächste ankommt?“
 
 ## Wie schalte ich Benachrichtigungen aus?
 

@@ -22,7 +22,7 @@ As apps leem um texto colado da mesma forma: o botão + abre «Adicionar uma enc
 
 Sim. O Peek descobre a transportadora a partir do número, ou pergunta às transportadoras a que o número pode pertencer.
 
-Um número cujo formato prova a transportadora, como um número da UPS que começa por `1Z`, indica-a logo: a linha da transportadora diz «Transportadora detetada». Caso contrário, o Peek pergunta às transportadoras mais prováveis, cinco de cada vez, pondo à frente as que servem o teu país, enquanto a linha diz «A verificar serviços de seguimento…». Só conta uma resposta sobre uma encomenda recente, porque as transportadoras reutilizam números antigos. Vê [os formatos dos números de seguimento](guide:tracking-number-formats) para os formatos, e [o seguimento universal de encomendas](guide:universal-tracker) para saberes como funcionam os serviços de seguimento.
+Um número cujo formato prova a transportadora, como um número da UPS que começa por `1Z`, indica-a logo: a linha da transportadora diz «Transportadora detetada». Caso contrário, o Peek pergunta às transportadoras mais prováveis, cinco de cada vez, pondo à frente as que servem o teu país, enquanto a linha diz «A verificar serviços de seguimento…». Só conta uma resposta sobre uma encomenda recente, porque as transportadoras reutilizam números antigos. Vê [os formatos dos números de seguimento](guide:tracking-number-formats) para os formatos, e [o seguimento universal de encomendas](guide:universal-tracker) para saberes como funcionam os serviços de seguimento. Se ainda nenhuma transportadora conhecer o número, a página da encomenda pergunta «Sabes quem entrega a encomenda?» e propõe até três transportadoras prováveis e depois «Outra transportadora».
 
 Sem conta, o site pesquisa algumas encomendas por dia para cada rede e depois diz «Já não há pesquisas por hoje», com «Iniciar sessão» para continuares.
 
@@ -67,7 +67,7 @@ Porque o que escreveste não é um número de seguimento, e o Peek diz-te onde e
 | Shopee | A data do pedido e 8 letras e algarismos | As informações de envio do pedido |
 | Mercado Libre | 16 algarismos começados por 20000 | **Minhas compras**, na secção de envio |
 
-Seis algarismos sozinhos recebem «Parece um código de levantamento», porque um código assim «costuma abrir um cacifo ou servir para levantar uma encomenda num ponto de levantamento» (vê [as encomendas em cacifos](guide:parcel-lockers)). Um número fictício como `123456789` recebe «Isto não parece um número de seguimento real.» Um número de seguimento da Amazon, como um que começa por TBA, só é adicionado quando o seguimento público da Amazon Shipping o confirma; caso contrário, o Peek oferece «Abrir os meus pedidos Amazon».
+Os números de pedido de algumas outras lojas, como o AliExpress e a Douglas, são primeiro pesquisados: se nenhuma transportadora conhecer um deles, a página da encomenda diz «Isto parece um número de pedido de AliExpress.» Seis algarismos sozinhos recebem «Parece um código de levantamento», porque um código assim «costuma abrir um cacifo ou servir para levantar uma encomenda num ponto de levantamento» (vê [as encomendas em cacifos](guide:parcel-lockers)). Um número fictício como `123456789` recebe «Isto não parece um número de seguimento real.» Um número de seguimento da Amazon, como um que começa por TBA, só é adicionado quando o seguimento público da Amazon Shipping o confirma; caso contrário, o Peek oferece «Abrir os meus pedidos Amazon».
 
 ## E se o Peek disser que o dígito de controlo não bate certo?
 

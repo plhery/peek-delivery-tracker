@@ -42,6 +42,7 @@ Elle n'a pas besoin de compte : le lien ouvre la page du colis, marquée « Part
 | Le statut, l'estimation, le transporteur, la carte et l'historique de suivi | Un code de retrait, un code PIN, qui a signé à la réception du colis, un numéro de porte, le code postal ou les chiffres de téléphone que tu as donnés, ni le nom ou l'adresse du destinataire. Une livraison indique juste « Livré ». Ni ta note privée sur le colis, ni ses photos et PDF |
 | Le numéro de suivi, si « Afficher le numéro complet » est activé | Sinon, seulement ses derniers caractères, comme « ••• 0899 », même dans le texte des scans du transporteur |
 | Le nom du colis, si « Afficher son nom » est activé | Sinon, aucun nom que tu lui as donné |
+| La boutique, si « Afficher la boutique » est activé | Sinon, la boutique d'où il vient |
 
 Un nom que tu affiches voyage dans le lien lui-même, après le #, donc Peek ne le stocke pas. L'aperçu du lien dans une app de messagerie montre le statut, le transporteur et l'estimation, jamais le numéro, un nom ou un lieu. Les moteurs de recherche n'indexent jamais les liens de colis.
 
@@ -67,7 +68,7 @@ Voici ce que voit l'autre personne :
 
 Avant la livraison, la page n'affiche ni expéditeur, ni poids, ni taille, ni point de retrait, ni numéro de suivi (quel que soit l'interrupteur du numéro), ni ligne de statut du transporteur, ni lien vers son site. Pour un colis venu de l'étranger, les scans dans son pays de départ deviennent une seule ligne, « A quitté l’expéditeur », avec ce pays et sans ville ; à l'intérieur d'un même pays, seuls les scans de prise en charge par le transporteur sont regroupés ainsi. Les frais d'importation restent affichés, car c'est en général le destinataire qui paie à la porte : voir [colis bloqué en douane](guide:customs).
 
-Le destinataire peut activer les notifications avec la cloche sur la carte du cadeau ; elles ne disent pas où il se trouve avant son arrivée. Il ne peut ni garder un cadeau dans un compte ni le suivre dans les apps avant la livraison. Ta propre page montre le colis en entier, avec un petit repère « Cadeau ».
+Sur peektracker.com, le destinataire peut activer les notifications avec la cloche sur la carte du cadeau ; elles ne disent pas où il se trouve avant son arrivée. Il ne peut ni garder un cadeau dans un compte ni le suivre dans les apps avant la livraison. Ta propre page montre le colis en entier, avec un petit repère « Cadeau ».
 
 ## La personne avec qui je partage peut-elle recevoir des notifications ?
 

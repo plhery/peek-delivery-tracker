@@ -4,7 +4,7 @@ description: Where AliExpress shows your tracking number, what its order statuse
 slug: aliexpress-order-tracking
 picture: A parcel tag with a countdown clock, a plane overhead, and Pip waiting by the door with a phone.
 published: 2026-10-17
-updated: 2026-11-20
+updated: 2026-12-25
 ---
 
 Go to **My Orders** on AliExpress, find the order and click **Track Order**, or type the number into the site of Cainiao, Alibaba's logistics group, where AliExpress's help points you. A carrier in your country does the last leg. The order details also show a countdown clock, your Buyer Protection time: if the parcel doesn't come, open a dispute before it runs out, and don't confirm receipt until the parcel is in your hands.
@@ -107,7 +107,7 @@ If the local carrier gives the parcel a number of its own, add that one. Peek fi
 
 When the first carrier names the local partner taking over, Peek keeps the first history, follows the partner once its own tracking shows fresh progress, and shows the partner's name and number on the card.
 
-If the order comes in several packages, add each number. The AliExpress order number isn't a tracking number, and Peek can't track it.
+If the order comes in several packages, add each number. The AliExpress order number isn't a tracking number, and Peek can't track it: once no carrier knows it, the parcel's page usually says "This looks like an order number from AliExpress."
 
 Peek shows what the carriers publish. Buyer Protection, disputes and refunds stay in your AliExpress account.
 

@@ -62,6 +62,8 @@ Tak. Samodzielnie hostowany Peek to jeden stale działający kontener z aplikacj
 - **SMTP**, jeśli włączone jest logowanie e-mailem albo e-mail o dostarczeniu;
 - **hosta, który utrzyma kontener w działaniu.** Hosting serverless się nie nada: worker musi cały czas działać.
 
+Opublikowany obraz, `ghcr.io/plhery/delivery-tracker`, oszczędza ci budowania własnego; jego tag `weekly` jest aktualizowany w poniedziałki. Licencja scrapera obejmuje też twojego Peeka: wolno go uruchamiać tylko w celach niekomercyjnych. Aplikacje na iPhone’a, iPada, Maca i Androida mogą korzystać z twojego serwera: wpisz jego adres w „Ustawienia” › „Konto i dane” › „Zaawansowane” › „Serwer”.
+
 Web push, powiadomienia na iPhonie (zespół Apple i klucz APNs) i na Androidzie (Firebase) są opcjonalne. Asystenci też: łączą się wszędzie tam, gdzie ustawiono `CANONICAL_ORIGIN`, chyba że `ASSISTANTS=off`; w przeciwnym razie nie ma `/mcp` ani `/oauth`. `PERSONAL_TOKENS=on` włącza osobiste tokeny dla twoich skryptów, tworzone przez API. [docs/SELF-HOSTING.md](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/SELF-HOSTING.md) opisuje kroki od bazy danych i logowania po aktualizacje i kopie zapasowe, a [docs/DEPLOYMENT.md](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md) części opcjonalne i przenosiny na inny host.
 
 ### Najpierw uruchom go na swoim komputerze

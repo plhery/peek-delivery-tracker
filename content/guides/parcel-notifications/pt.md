@@ -69,7 +69,7 @@ Dentro do navegador próprio de outra app, como o do Instagram ou o do TikTok, n
 
 Sim, com uma conta. Na página Notificações, em «Por e-mail», ativa «E-mail quando uma encomenda chegar»: «Um e-mail curto quando uma encomenda puder ser levantada, antes do último dia para a levantar e quando for entregue», enviado para o endereço com que inicias sessão. «Ver um exemplo» mostra um; o [e-mail de exemplo](https://peektracker.com/email/example?lang=pt) também se pode ver na web.
 
-Está desativado até o ativares e nunca cobre leituras anteriores nem uma encomenda que já estava entregue quando entrou na tua conta. Os assuntos dizem «Entregue:», «Pronta para levantamento:», «Amanhã é o último dia para levantar:» ou «Levantada:» e o nome da encomenda, e cada e-mail tem um botão «Ver o percurso». Se nunca escolheste, uma encomenda entregue oferece-o uma vez: «Um e-mail quando a próxima chegar?»
+Está desativado até o ativares e nunca cobre leituras anteriores nem uma encomenda que já estava entregue quando entrou na tua conta. Os assuntos dizem «Entregue:», «Pronta para levantamento:», «Amanhã é o último dia para levantar:» ou «Levantada:» e o nome da encomenda, e cada e-mail tem um botão «Ver o percurso». Se as tuas notificações já trazem o lembrete antes do último dia, não o recebes também por e-mail. Se nunca escolheste, uma encomenda entregue oferece-o uma vez: «Um e-mail quando a próxima chegar?»
 
 ## Como desativo as notificações?
 

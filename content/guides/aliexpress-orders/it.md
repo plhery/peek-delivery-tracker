@@ -4,7 +4,7 @@ description: Dove trovi il codice di tracciamento AliExpress, chi consegna in It
 slug: tracciare-ordine-aliexpress
 picture: Un'etichetta di pacco con un conto alla rovescia, un aereo in cielo e Pip che aspetta alla porta con il telefono.
 published: 2026-10-17
-updated: 2026-11-20
+updated: 2026-12-25
 ---
 
 Su AliExpress il codice di tracciamento è nell'ordine: apri "I miei ordini", trova l'ordine e clicca "Traccia ordine". Puoi scriverlo anche sul sito di Cainiao, la logistica del gruppo Alibaba, a cui rimandano le pagine di aiuto di AliExpress; l'ultimo tratto in Italia lo fa Poste Italiane o un corriere. Nei dettagli dell'ordine scorre anche un conto alla rovescia, la Protezione acquirenti: se il pacco non arriva, apri una controversia prima che finisca, e non confermare la ricezione finché non hai il pacco in mano.
@@ -110,7 +110,7 @@ Sì, con il codice della pagina "Traccia ordine". Incollalo in [Peek](/), che mo
 - **Una forma condivisa da più corrieri.** Le forme condivise da più corrieri funzionano allo stesso modo: un codice di 13 caratteri come `123A12345678B` può essere di Cainiao o di Poste Italiane, e Peek chiede a entrambi. Se mostra il corriere sbagliato, tocca "Cambia" e scegli quello indicato nel tracciamento di AliExpress.
 - **Codici postali.** Un codice come `RR000000005CN` va a [China Post](carrier:china-post). Per seguirlo con Cainiao, incolla il link di tracciamento di global.cainiao.com.
 - **Un nuovo corriere in Italia.** Se il primo corriere indica chi prende il pacco in Italia, Peek tiene la cronologia di prima, passa al nuovo corriere appena il suo tracciamento mostra novità e ne mostra nome e codice sulla scheda.
-- **Più pacchi, più codici.** Aggiungi ogni codice. Il numero d'ordine AliExpress non è un codice di tracciamento, e Peek non può seguirlo.
+- **Più pacchi, più codici.** Aggiungi ogni codice. Il numero d'ordine AliExpress non è un codice di tracciamento, e Peek non può seguirlo: se nessun corriere lo conosce, la pagina del pacco di solito dice "Sembra un numero d’ordine AliExpress."
 
 Peek mostra quello che pubblicano i corrieri. Protezione acquirenti, controversie, coupon e rimborsi restano nel tuo account AliExpress.
 

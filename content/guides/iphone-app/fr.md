@@ -9,7 +9,7 @@ updated: 2026-12-25
 
 Peek pour iPhone, iPad et Mac est une app gratuite qui suit les colis de plus de 5 500 transporteurs, sans avoir besoin de compte. Ajoute son widget « Colis » à ton écran d'accueil, envoie-lui des liens de suivi avec « Ajouter à Peek » dans le menu de partage, ou scanne le code-barres de l'étiquette avec ton iPhone ou ton iPad.
 
-Colle un numéro de suivi, le lien d'un transporteur ou tout un e-mail d'expédition, et [Peek](/) trouve le transporteur et affiche le trajet sur une carte. Pas d'achats intégrés, pas de pub.
+Colle un numéro de suivi, le lien d'un transporteur ou tout un e-mail d'expédition, et [Peek](/) trouve le transporteur et affiche le trajet sur une carte. Si un texte contient plusieurs numéros de suivi, Peek ajoute jusqu'à 10 colis d'un coup. Pas d'achats intégrés, pas de pub.
 
 :::steps
 - Télécharge l'app | Sur ton iPhone ou ton iPad, ouvre [peektracker.com/app](https://peektracker.com/app) : la page mène à « Peek : suivi colis & livraison » sur l'App Store.
@@ -31,6 +31,7 @@ Télécharge-la sur l'[App Store](https://apps.apple.com/app/id6823615370) ; sur
 | --- | --- |
 | Notifications | « Réglages » › « Livraisons » › « Notifications », avec ou sans compte ; voir [les notifications de livraison](guide:parcel-notifications) |
 | Ajouter des colis par e-mail | « Réglages » › « Livraisons » › « Ajouter des colis par e-mail », avec un compte ; voir [suivre ses colis depuis ses e-mails](guide:add-parcels-by-email) |
+| Langue | « Réglages » › « Préférences » › « Langue » : anglais, allemand, français, italien, espagnol, portugais, portugais du Brésil, polonais, russe, ukrainien ou chinois simplifié |
 | Mode sombre | « Réglages » › « Préférences » › « Apparence », puis « Sombre » |
 | Peek IA | « Réglages » › « Préférences » › « Peek IA » ; voir [l'estimation de Peek IA](guide:peek-ai) |
 | Assistants IA | « Réglages » › « Livraisons » › « Assistants », avec un compte ; voir [le guide des assistants](guide:ai-assistants) |

@@ -9,7 +9,7 @@ updated: 2026-12-25
 
 O Peek para iPhone, iPad e Mac é uma app grátis que segue encomendas de mais de 5500 transportadoras, sem precisares de conta. Adiciona o widget «Encomendas» ao ecrã principal, envia-lhe ligações de seguimento com «Adicionar ao Peek» no menu de partilha ou lê o código de barras da etiqueta com o teu iPhone ou iPad.
 
-Cola um número de seguimento, a ligação de uma transportadora ou um e-mail de envio inteiro, e o [Peek](/) descobre a transportadora e mostra o percurso num mapa. Não tem compras integradas nem anúncios.
+Cola um número de seguimento, a ligação de uma transportadora ou um e-mail de envio inteiro, e o [Peek](/) descobre a transportadora e mostra o percurso num mapa. Se um texto tiver vários números de seguimento, o Peek adiciona até 10 encomendas de uma vez. Não tem compras integradas nem anúncios.
 
 :::steps
 - Obtém a app | No teu iPhone ou iPad, abre [peektracker.com/app](https://peektracker.com/app): leva-te a «Peek: seguimento de encomendas» na App Store.
@@ -31,6 +31,7 @@ As «Definições» abrem-se a partir do botão Conta, no canto superior direito
 | --- | --- |
 | Notificações | «Definições» › «Entregas» › «Notificações», com ou sem conta; vê [as notificações de entrega de encomendas](guide:parcel-notifications) |
 | Adicionar encomendas por e-mail | «Definições» › «Entregas» › «Adicionar encomendas por e-mail», com uma conta; vê [como adicionar encomendas por e-mail](guide:add-parcels-by-email) |
+| Idioma | «Definições» › «Preferências» › «Idioma»: inglês, alemão, francês, italiano, espanhol, português, português do Brasil, polaco, russo, ucraniano ou chinês simplificado |
 | Modo escuro | «Definições» › «Preferências» › «Aspeto» e depois «Escuro» |
 | Peek IA | «Definições» › «Preferências» › «Peek IA»; vê [a estimativa do Peek IA](guide:peek-ai) |
 | Assistentes de IA | «Definições» › «Entregas» › «Assistentes», com uma conta; vê [o guia dos assistentes](guide:ai-assistants) |

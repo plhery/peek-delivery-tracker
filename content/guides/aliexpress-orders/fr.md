@@ -4,7 +4,7 @@ description: Où AliExpress affiche ton numéro de suivi, qui livre en France, e
 slug: suivi-colis-aliexpress
 picture: Une étiquette de colis avec un compte à rebours, un avion au-dessus, et Pip qui attend à la porte, téléphone en main.
 published: 2026-10-17
-updated: 2026-11-20
+updated: 2026-12-25
 ---
 
 Sur AliExpress, ouvre « Mes commandes », trouve la commande et clique sur « Suivre la commande ». Tu peux aussi taper le numéro sur le site de Cainiao, la branche logistique du groupe Alibaba, vers lequel renvoie l'aide d'AliExpress. Un transporteur de ton pays fait la dernière étape. Le détail de la commande affiche aussi un compte à rebours, celui de ta protection acheteur : si le colis n'arrive pas, ouvre un litige avant la fin, et ne confirme la réception qu'une fois le colis entre tes mains.
@@ -107,7 +107,7 @@ Un numéro postal comme `RR000000005CN` part vers [China Post](carrier:china-pos
 
 Quand le premier transporteur nomme le partenaire local qui prend le relais, Peek garde le premier historique, suit le partenaire dès que son propre suivi montre du nouveau, et affiche sur la carte le nom et le numéro du partenaire.
 
-Si la commande arrive en plusieurs colis, ajoute chaque numéro. Le numéro de commande AliExpress n'est pas un numéro de suivi, et Peek ne peut pas le suivre.
+Si la commande arrive en plusieurs colis, ajoute chaque numéro. Le numéro de commande AliExpress n'est pas un numéro de suivi, et Peek ne peut pas le suivre : si aucun transporteur ne le connaît, la page du colis affiche en général « On dirait un numéro de commande AliExpress. »
 
 Peek montre ce que publient les transporteurs. La protection acheteur, les litiges et les remboursements restent dans ton compte AliExpress.
 

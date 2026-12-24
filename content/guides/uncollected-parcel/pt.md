@@ -4,7 +4,7 @@ description: Quanto tempo tens para levantar uma encomenda nos CTT (5–15 dias)
 slug: quanto-tempo-tenho-para-levantar-encomenda
 picture: Um cacifo de encomendas com uma porta aberta e o Pip à espera lá dentro, e um calendário com os dois últimos dias assinalados.
 published: 2026-10-14
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 O prazo para levantar uma encomenda em Portugal depende do serviço e do local: nos [CTT](carrier:ctt) tens 10 dias úteis numa Loja ou Ponto CTT para Encomenda Postal (15 se vier do estrangeiro), 6 dias úteis em Correio Registado, 5 dias úteis em Encomenda Expresso nacional e 5 dias num cacifo Locky; na [InPost](carrier:inpost) são 5 dias seguidos nos envios nacionais, na GLS 10 dias úteis num GLS Point e na DPD 7 ou 10 dias úteis num Ponto Pickup (72 horas num locker). Vale sempre a data-limite do aviso, SMS ou e-mail — passada essa data, a encomenda volta ao remetente.
@@ -71,7 +71,7 @@ Se não consegues ir a tempo:
 
 Nos CTT, a nova entrega ou o levantamento noutra Loja CTT pedem-se até 3 dias úteis depois da data do aviso, e numa encomenda custam 3,40 € (outra loja) ou 4,15 € (nova entrega, na mesma morada ou noutra), mais IVA. Não deixes para o fim: passados esses 3 dias úteis, já não podes pedir.
 
-Num cacifo, o prazo é curto: 5 dias num Locky ou num Locker da InPost, só 72 horas num locker da DPD. Um aviso que te escape pode custar-te a encomenda. O [Peek](/) pode mandar-te uma notificação quando o seguimento diz que a encomenda está à tua espera, e outra quando é devolvida ao remetente: a opção «Passos importantes» avisa das duas, a opção «Só a entrega» de nenhuma. Mas não mexe no prazo: isso só a transportadora ou a loja podem fazer.
+Num cacifo, o prazo é curto: 5 dias num Locky ou num Locker da InPost, só 72 horas num locker da DPD. Um aviso que te escape pode custar-te a encomenda. O [Peek](/) pode mandar-te uma notificação quando o seguimento diz que a encomenda está à tua espera, e outra quando é devolvida ao remetente: a opção «Passos importantes» avisa das duas, a opção «Só a entrega» de nenhuma. Quando a transportadora indica o último dia, «Passos importantes» lembra-te na véspera. Mas o Peek não mexe no prazo: isso só a transportadora ou a loja podem fazer.
 
 ## Se não levantar a encomenda, tenho direito a reembolso?
 

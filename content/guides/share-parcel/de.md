@@ -42,6 +42,7 @@ Sie braucht kein Konto: Der Link öffnet die Seite des Pakets mit dem Hinweis �
 | Status, voraussichtliche Ankunft, Paketdienst, Karte und Sendungsverlauf | Einen Abholcode, eine PIN, wer für das Paket unterschrieben hat, eine Hausnummer, die Postleitzahl oder Telefonziffern, die du angegeben hast, oder Name und Adresse des Empfängers. Eine Zustellung heißt für sie nur „Zugestellt“. Auch nicht deine private Notiz zum Paket oder ihre Fotos und PDFs |
 | Die Sendungsnummer, wenn „Ganze Nummer zeigen“ an ist | Sonst nur ihre letzten Zeichen, etwa „••• 0899“, auch im Wortlaut der Scans des Paketdienstes |
 | Den Namen des Pakets, wenn „Namen zeigen“ an ist | Sonst keinen Namen, den du ihm gegeben hast |
+| Den Shop, wenn „Shop zeigen“ an ist | Sonst nicht, aus welchem Shop es kommt |
 
 Ein Name, den du zeigst, steckt im Link selbst, hinter dem #, deshalb speichert Peek ihn nicht. Die Vorschau des Links in einer Chat-App zeigt Status, Paketdienst und voraussichtliche Ankunft, nie die Nummer, einen Namen oder einen Ort. Suchmaschinen nehmen Paket-Links nie in ihren Index auf.
 
@@ -67,7 +68,7 @@ Das sieht die andere Person:
 
 Vor der Zustellung zeigt die Seite keinen Absender, kein Gewicht, keine Größe, keine Abholstelle, keine Sendungsnummer (egal, was der Schalter für die Nummer sagt), keine Statuszeile des Paketdienstes und keinen Link zu seiner Website. Bei einem Paket aus dem Ausland werden die Scans im Herkunftsland zu einer einzigen Zeile, „Hat den Absender verlassen“, mit diesem Land und ohne Stadt; innerhalb eines Landes gilt das nur für die Scans, mit denen der Paketdienst es annimmt. Einfuhrabgaben bleiben sichtbar, weil meist der Empfänger an der Tür zahlt: siehe [Paket beim Zoll](guide:customs).
 
-Die beschenkte Person kann Benachrichtigungen über die Glocke auf der Karte des Geschenks einschalten; vor der Ankunft verraten sie nicht, wo es ist. Bis zur Zustellung kann sie ein Geschenk weder in einem Konto behalten noch in den Apps verfolgen. Deine eigene Seite zeigt das ganze Paket, mit einer kleinen Markierung „Geschenk“.
+Auf peektracker.com kann die beschenkte Person Benachrichtigungen über die Glocke auf der Karte des Geschenks einschalten; vor der Ankunft verraten sie nicht, wo es ist. Bis zur Zustellung kann sie ein Geschenk weder in einem Konto behalten noch in den Apps verfolgen. Deine eigene Seite zeigt das ganze Paket, mit einer kleinen Markierung „Geschenk“.
 
 ## Bekommt die Person, mit der ich teile, Benachrichtigungen?
 

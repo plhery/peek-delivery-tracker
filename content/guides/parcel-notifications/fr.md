@@ -69,7 +69,7 @@ Dans le navigateur intégré d'une autre app, comme celui d'Instagram ou de TikT
 
 Oui, avec un compte. Sur la page « Notifications », sous « Par e-mail », active « Un e-mail quand un colis arrive » : « Un court e-mail quand un colis est prêt à être retiré, la veille du dernier jour de retrait et quand il est livré », envoyé à l'adresse avec laquelle tu te connectes. « Voir un exemple » en montre un, et un [exemple d'e-mail](https://peektracker.com/email/example?lang=fr) est aussi en ligne.
 
-Il reste désactivé tant que tu ne l'actives pas, et ne couvre jamais les scans antérieurs ni un colis déjà livré au moment où il a rejoint ton compte. L'objet commence par « Livré : », « Prêt à être retiré : », « Demain, dernier jour de retrait : » ou « Retiré : », suivi du nom du colis, et chaque e-mail a un bouton « Voir son trajet ». Si tu n'as jamais choisi, un colis livré te le propose une fois : « Un e-mail quand le prochain arrive ? »
+Il reste désactivé tant que tu ne l'actives pas, et ne couvre jamais les scans antérieurs ni un colis déjà livré au moment où il a rejoint ton compte. L'objet commence par « Livré : », « Prêt à être retiré : », « Demain, dernier jour de retrait : » ou « Retiré : », suivi du nom du colis, et chaque e-mail a un bouton « Voir son trajet ». Si tes notifications t'envoient déjà le rappel la veille du dernier jour, tu ne le reçois pas aussi par e-mail. Si tu n'as jamais choisi, un colis livré te le propose une fois : « Un e-mail quand le prochain arrive ? »
 
 ## Comment désactiver les notifications ?
 

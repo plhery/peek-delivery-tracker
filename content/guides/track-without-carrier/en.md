@@ -22,7 +22,7 @@ The apps read a pasted text the same way: the + button opens "Add a parcel", wit
 
 Yes. Peek works the carrier out from the number, or asks the carriers it could belong to.
 
-A number whose shape proves its carrier, such as a UPS number starting `1Z`, names it at once: the carrier line says "Detected carrier". Otherwise Peek asks the likeliest carriers five at a time, bringing forward those that serve your country, while the line says "Checking tracking services…". Only an answer about a recent parcel counts, because carriers reuse old numbers. See [tracking number formats](guide:tracking-number-formats) for the shapes, and [universal parcel tracking](guide:universal-tracker) for how trackers work.
+A number whose shape proves its carrier, such as a UPS number starting `1Z`, names it at once: the carrier line says "Detected carrier". Otherwise Peek asks the likeliest carriers five at a time, bringing forward those that serve your country, while the line says "Checking tracking services…". Only an answer about a recent parcel counts, because carriers reuse old numbers. See [tracking number formats](guide:tracking-number-formats) for the shapes, and [universal parcel tracking](guide:universal-tracker) for how trackers work. If no carrier knows the number yet, the parcel's page asks "Do you know who delivers it?" and offers up to three likely carriers, then "Another carrier".
 
 Without an account, the website looks up a few parcels a day for each network, then says "No lookups left for today", with "Sign in" to keep going.
 
@@ -67,7 +67,7 @@ Because what you entered isn't a tracking number, and Peek says where to find th
 | Shopee | The order date and 8 letters and digits | The order's shipping information |
 | Mercado Libre | 16 digits starting 20000 | **My purchases**, its shipping section |
 
-Six digits on their own get "That looks like a pickup code", since such a code "usually opens a parcel locker or collects a parcel at a pickup point" (see [parcel lockers](guide:parcel-lockers)). A placeholder such as `123456789` gets "This doesn’t look like a real tracking number." An Amazon tracking number, such as one starting TBA, is added only when Amazon Shipping's public tracking confirms it; otherwise Peek offers "Open my Amazon orders".
+Order numbers of some other shops, such as AliExpress and Douglas, are looked up first: once no carrier knows one, the parcel's page says "This looks like an order number from AliExpress." Six digits on their own get "That looks like a pickup code", since such a code "usually opens a parcel locker or collects a parcel at a pickup point" (see [parcel lockers](guide:parcel-lockers)). A placeholder such as `123456789` gets "This doesn’t look like a real tracking number." An Amazon tracking number, such as one starting TBA, is added only when Amazon Shipping's public tracking confirms it; otherwise Peek offers "Open my Amazon orders".
 
 ## What if Peek says the check digit doesn't add up?
 

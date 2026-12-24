@@ -9,7 +9,7 @@ updated: 2026-12-25
 
 O Peek para Android está no [Google Play](https://play.google.com/store/apps/details?id=com.plhery.peekdeliverytracker) e no [F-Droid](https://f-droid.org/packages/com.plhery.peekdeliverytracker/), e também no repositório F-Droid do próprio Peek e no GitHub. Precisa do Android 12 ou posterior, não pede conta e acrescenta um widget «Encomendas» ao ecrã principal e «Adicionar ao Peek» ao menu de partilha.
 
-Segue encomendas de mais de 5500 transportadoras: cola um número de seguimento, a ligação de uma transportadora ou um e-mail de envio inteiro, e o [Peek](/) descobre a transportadora e mostra o percurso num mapa. É grátis, sem compras integradas nem anúncios. Para um iPhone, iPad ou Mac, vê [o Peek para iPhone, iPad e Mac](guide:iphone-app).
+Segue encomendas de mais de 5500 transportadoras: cola um número de seguimento, a ligação de uma transportadora ou um e-mail de envio inteiro, e o [Peek](/) descobre a transportadora e mostra o percurso num mapa. Se um texto tiver vários números de seguimento, o Peek adiciona até 10 encomendas de uma vez. É grátis, sem compras integradas nem anúncios. Para um iPhone, iPad ou Mac, vê [o Peek para iPhone, iPad e Mac](guide:iphone-app).
 
 ## O Peek está no Google Play?
 
@@ -55,7 +55,7 @@ Podes. Cola um número de seguimento no primeiro ecrã e o Peek segue-o, listado
 
 O Peek esquece uma encomenda procurada 30 dias depois da entrega; a app guarda então a última resposta, marcada «Já não é atualizada», até a apagares. «Definições» › «Neste dispositivo» › «Esquecer todas» esquece-as todas de uma vez. As cópias de segurança do próprio telemóvel guardam as encomendas que ele segue e as preferências do Peek.
 
-Uma conta acrescenta a mesma lista em todos os teus dispositivos e em peektracker.com, os Amigos, os e-mails de entrega e «Adicionar encomendas por e-mail» ([como adicionar encomendas por e-mail](guide:add-parcels-by-email)). Inicia sessão com «Continuar com o Google», «Iniciar sessão com e-mail» ou «Continuar com a Apple», que passa pelo site do Peek. «Explorar a demonstração», no ecrã de início de sessão, também não precisa de conta. [Usar o Peek sem conta](guide:account-or-guest) compara as duas opções.
+Uma conta acrescenta a mesma lista em todos os teus dispositivos e em peektracker.com, os Amigos, os e-mails de entrega e «Adicionar encomendas por e-mail» ([como adicionar encomendas por e-mail](guide:add-parcels-by-email)). Inicia sessão com «Continuar com o Google», «Iniciar sessão com e-mail» ou «Continuar com a Apple», que passa pelo site do Peek. Com sessão iniciada, «Definições» › «Entregas» › «Assistentes» liga o Peek a um assistente de IA: vê [o guia dos assistentes](guide:ai-assistants). «Explorar a demonstração», no ecrã de início de sessão, não precisa de conta. [Usar o Peek sem conta](guide:account-or-guest) compara as duas opções.
 
 ## Como adiciono o widget do Peek ao ecrã principal?
 

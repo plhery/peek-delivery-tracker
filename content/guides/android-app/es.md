@@ -9,7 +9,7 @@ updated: 2026-12-25
 
 Peek para Android está en [Google Play](https://play.google.com/store/apps/details?id=com.plhery.peekdeliverytracker) y [F-Droid](https://f-droid.org/packages/com.plhery.peekdeliverytracker/), y también en el repositorio de F-Droid del propio Peek y en GitHub. Necesita Android 12 o posterior, no pide cuenta y añade un widget «Paquetes» a tu pantalla de inicio y «Añadir a Peek» a tu menú de compartir.
 
-Sigue paquetes de más de 5500 transportistas: pega un número de seguimiento, el enlace de un transportista o un correo de envío entero, y [Peek](/) encuentra el transportista y muestra el trayecto en un mapa. Es gratis, sin compras dentro de la app ni anuncios. Para un iPhone, un iPad o un Mac, mira [Peek para iPhone, iPad y Mac](guide:iphone-app).
+Sigue paquetes de más de 5500 transportistas: pega un número de seguimiento, el enlace de un transportista o un correo de envío entero, y [Peek](/) encuentra el transportista y muestra el trayecto en un mapa. Si un texto trae varios números de seguimiento, Peek añade hasta 10 paquetes a la vez. Es gratis, sin compras dentro de la app ni anuncios. Para un iPhone, un iPad o un Mac, mira [Peek para iPhone, iPad y Mac](guide:iphone-app).
 
 ## ¿Está Peek en Google Play?
 
@@ -55,7 +55,7 @@ Sí. Pega un número de seguimiento en la primera pantalla y Peek lo sigue, y el
 
 Peek olvida un paquete buscado 30 días después de la entrega; la app guarda entonces su última respuesta, marcada «Ya no se actualiza», hasta que lo borres. «Ajustes» › «En este dispositivo» › «Olvidar todos» los olvida todos de una vez. Las copias de seguridad del propio móvil guardan los paquetes que sigue y las preferencias de Peek.
 
-Una cuenta añade la misma lista en todos tus dispositivos y en peektracker.com, Amigos, los correos de entrega y «Añadir paquetes por correo» ([cómo añadir paquetes por correo](guide:add-parcels-by-email)). Inicia sesión con «Continuar con Google», con «Acceder con correo» o con «Continuar con Apple», que pasa por la web de Peek. «Explorar la demo», en la pantalla para iniciar sesión, tampoco necesita cuenta. [Usar Peek sin cuenta](guide:account-or-guest) compara las dos opciones.
+Una cuenta añade la misma lista en todos tus dispositivos y en peektracker.com, Amigos, los correos de entrega y «Añadir paquetes por correo» ([cómo añadir paquetes por correo](guide:add-parcels-by-email)). Inicia sesión con «Continuar con Google», con «Acceder con correo» o con «Continuar con Apple», que pasa por la web de Peek. Con la sesión iniciada, «Ajustes» › «Entregas» › «Asistentes» conecta Peek con un asistente de IA: mira [la guía de los asistentes](guide:ai-assistants). «Explorar la demo», en la pantalla para iniciar sesión, no necesita cuenta. [Usar Peek sin cuenta](guide:account-or-guest) compara las dos opciones.
 
 ## ¿Cómo añado el widget de Peek a la pantalla de inicio?
 

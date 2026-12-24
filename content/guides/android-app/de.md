@@ -9,7 +9,7 @@ updated: 2026-12-25
 
 Peek für Android gibt es bei [Google Play](https://play.google.com/store/apps/details?id=com.plhery.peekdeliverytracker) und [F-Droid](https://f-droid.org/packages/com.plhery.peekdeliverytracker/), außerdem in Peeks eigener F-Droid-Paketquelle und auf GitHub. Es braucht Android 12 oder neuer und kein Konto, und es bringt ein Widget „Pakete“ auf deinen Startbildschirm und „Zu Peek hinzufügen“ in dein Teilen-Menü.
 
-Es verfolgt Pakete von mehr als 5.500 Paketdiensten: Füge eine Sendungsnummer, einen Link vom Paketdienst oder eine ganze Versandmail ein, und [Peek](/) findet den Paketdienst und zeigt die Reise auf einer Karte. Es ist kostenlos, ohne In-App-Käufe und ohne Werbung. Für iPhone, iPad oder Mac siehe [Peek für iPhone, iPad und Mac](guide:iphone-app).
+Es verfolgt Pakete von mehr als 5.500 Paketdiensten: Füge eine Sendungsnummer, einen Link vom Paketdienst oder eine ganze Versandmail ein, und [Peek](/) findet den Paketdienst und zeigt die Reise auf einer Karte. Aus einem Text mit mehreren Sendungsnummern fügt Peek bis zu 10 Pakete auf einmal hinzu. Es ist kostenlos, ohne In-App-Käufe und ohne Werbung. Für iPhone, iPad oder Mac siehe [Peek für iPhone, iPad und Mac](guide:iphone-app).
 
 ## Gibt es Peek bei Google Play?
 
@@ -55,7 +55,7 @@ Ja. Füge auf dem ersten Bildschirm eine Sendungsnummer ein, und Peek verfolgt s
 
 Ein Paket, das du nachgeschlagen hast, vergisst Peek 30 Tage nach der Zustellung; die App behält dann seine letzte Antwort, markiert mit „Nicht mehr aktualisiert“, bis du es löschst. „Einstellungen“ › „Auf diesem Gerät“ › „Alle vergessen“ vergisst alle auf einmal. Die eigenen Backups des Handys enthalten die Pakete, die es verfolgt, und Peeks Präferenzen.
 
-Ein Konto bringt dieselbe Liste auf jedem Gerät und auf peektracker.com, dazu Freunde, Liefer-E-Mails und „Pakete per E-Mail hinzufügen“ ([Pakete aus deinen E-Mails verfolgen](guide:add-parcels-by-email)). Melde dich mit „Mit Google fortfahren“, „Mit E-Mail anmelden“ oder „Mit Apple fortfahren“ an; die Anmeldung mit Apple läuft über Peeks Website. Auch „Demo erkunden“ auf dem Anmeldebildschirm braucht kein Konto. [Peek ohne Konto nutzen](guide:account-or-guest) vergleicht beides.
+Ein Konto bringt dieselbe Liste auf jedem Gerät und auf peektracker.com, dazu Freunde, Liefer-E-Mails und „Pakete per E-Mail hinzufügen“ ([Pakete aus deinen E-Mails verfolgen](guide:add-parcels-by-email)). Melde dich mit „Mit Google fortfahren“, „Mit E-Mail anmelden“ oder „Mit Apple fortfahren“ an; die Anmeldung mit Apple läuft über Peeks Website. Angemeldet verbindest du Peek unter „Einstellungen“ › „Sendungen“ › „Assistenten“ mit einem KI-Assistenten: siehe [den Ratgeber zu Assistenten](guide:ai-assistants). „Demo erkunden“ auf dem Anmeldebildschirm braucht kein Konto. [Peek ohne Konto nutzen](guide:account-or-guest) vergleicht beides.
 
 ## Wie lege ich das Peek-Widget auf meinen Startbildschirm?
 

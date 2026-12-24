@@ -9,7 +9,7 @@ updated: 2026-12-25
 
 Peek for Android is on [Google Play](https://play.google.com/store/apps/details?id=com.plhery.peekdeliverytracker) and [F-Droid](https://f-droid.org/packages/com.plhery.peekdeliverytracker/), and also in Peek's own F-Droid repository and on GitHub. It needs Android 12 or later and no account, and it adds a "Parcels" widget to your home screen and "Add to Peek" to your share sheet.
 
-It follows parcels from more than 5,500 carriers: paste a tracking number, a carrier's link or a whole shipping email, and [Peek](/) finds the carrier and shows the journey on a map. It's free, with no in-app purchases and no ads. For an iPhone, iPad or Mac, see [Peek for iPhone, iPad and Mac](guide:iphone-app).
+It follows parcels from more than 5,500 carriers: paste a tracking number, a carrier's link or a whole shipping email, and [Peek](/) finds the carrier and shows the journey on a map. From a text with several tracking numbers, it adds up to 10 parcels at once. It's free, with no in-app purchases and no ads. For an iPhone, iPad or Mac, see [Peek for iPhone, iPad and Mac](guide:iphone-app).
 
 ## Is Peek on Google Play?
 
@@ -55,7 +55,7 @@ Yes. Paste a tracking number on the first screen and Peek tracks it, listed on t
 
 Peek forgets a parcel you looked up 30 days after delivery; the app then keeps its last answer, marked "No longer updated", until you delete it. "Settings" › "On this device" › "Forget all" forgets them all at once. The phone's own backups carry the parcels it follows and Peek's preferences.
 
-An account adds the same list on every device and on peektracker.com, Friends, delivery emails and "Add parcels by email" ([adding parcels by email](guide:add-parcels-by-email)). Sign in with "Continue with Google", "Sign in with email" or "Continue with Apple", which goes through Peek's website. "Explore the demo", on the Sign in screen, needs no account either. [Using Peek without an account](guide:account-or-guest) compares the two.
+An account adds the same list on every device and on peektracker.com, Friends, delivery emails and "Add parcels by email" ([adding parcels by email](guide:add-parcels-by-email)). Sign in with "Continue with Google", "Sign in with email" or "Continue with Apple", which goes through Peek's website. Once signed in, "Settings" › "Deliveries" › "Assistants" connects Peek to an AI assistant: see [the assistants guide](guide:ai-assistants). "Explore the demo", on the Sign in screen, needs no account. [Using Peek without an account](guide:account-or-guest) compares the two.
 
 ## How do I add the Peek widget to my home screen?
 

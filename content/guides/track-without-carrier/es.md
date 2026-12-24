@@ -22,7 +22,7 @@ Las apps leen un texto pegado de la misma forma: el botón + abre «Añadir un p
 
 Sí. Peek deduce el transportista a partir del número, o pregunta a los transportistas a los que podría pertenecer.
 
-Un número cuya forma demuestra de qué transportista es, como un número de UPS que empieza por `1Z`, lo nombra al instante: la línea del transportista dice «Transportista detectado». Si no, Peek pregunta a los transportistas más probables, de cinco en cinco, adelantando a los que dan servicio en tu país, mientras la línea dice «Comprobando servicios de seguimiento…». Solo cuenta una respuesta sobre un paquete reciente, porque los transportistas reutilizan números antiguos. Las formas de cada número están en [los formatos de número de seguimiento](guide:tracking-number-formats), y cómo funcionan los localizadores, en [el seguimiento universal de paquetes](guide:universal-tracker).
+Un número cuya forma demuestra de qué transportista es, como un número de UPS que empieza por `1Z`, lo nombra al instante: la línea del transportista dice «Transportista detectado». Si no, Peek pregunta a los transportistas más probables, de cinco en cinco, adelantando a los que dan servicio en tu país, mientras la línea dice «Comprobando servicios de seguimiento…». Solo cuenta una respuesta sobre un paquete reciente, porque los transportistas reutilizan números antiguos. Las formas de cada número están en [los formatos de número de seguimiento](guide:tracking-number-formats), y cómo funcionan los localizadores, en [el seguimiento universal de paquetes](guide:universal-tracker). Si ningún transportista conoce aún el número, la página del paquete pregunta «¿Sabes quién lo entrega?» y propone hasta tres transportistas probables, y luego «Otro transportista».
 
 Sin cuenta, la web busca unos pocos paquetes al día por cada red, y luego dice «No quedan búsquedas por hoy», con «Iniciar sesión» para seguir.
 
@@ -67,7 +67,7 @@ Porque lo que has escrito no es un número de seguimiento, y Peek te dice dónde
 | Shopee | La fecha del pedido y 8 letras y cifras | La información de envío del pedido |
 | Mercado Libre | 16 cifras que empiezan por 20000 | **Mis compras**, en su sección de envío |
 
-Seis cifras solas reciben «Parece un código de recogida», porque un código así «suele abrir una taquilla o servir para recoger un paquete en un punto de recogida» (mira [los paquetes en taquilla](guide:parcel-lockers)). Un número de relleno como `123456789` recibe «Esto no parece un número de seguimiento real.» Un número de seguimiento de Amazon, como uno que empieza por TBA, solo se añade cuando el seguimiento público de Amazon Shipping lo confirma; si no, Peek te ofrece «Abrir mis pedidos de Amazon».
+Los números de pedido de algunas otras tiendas, como AliExpress y Douglas, primero se buscan: si ningún transportista conoce uno, la página del paquete dice «Parece un número de pedido de AliExpress.» Seis cifras solas reciben «Parece un código de recogida», porque un código así «suele abrir una taquilla o servir para recoger un paquete en un punto de recogida» (mira [los paquetes en taquilla](guide:parcel-lockers)). Un número de relleno como `123456789` recibe «Esto no parece un número de seguimiento real.» Un número de seguimiento de Amazon, como uno que empieza por TBA, solo se añade cuando el seguimiento público de Amazon Shipping lo confirma; si no, Peek te ofrece «Abrir mis pedidos de Amazon».
 
 ## ¿Y si Peek dice que el dígito de control no cuadra?
 

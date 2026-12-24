@@ -98,7 +98,7 @@ Este já te pede alguma coisa: [não estava ninguém para receber a encomenda](g
 
 ## Encomenda para levantar: onde está e quando posso ir?
 
-Está numa Loja CTT, num Ponto CTT, num Agente Payshop, num cacifo ou no ponto de recolha de outra transportadora, [até ao fim do prazo](guide:uncollected-parcel) da tabela acima. Nos CTT, o seguimento mostra `No ponto de entrega`; a InPost escreve `Colocada no Locker ou Ponto Pack` e, perto do fim, `Último aviso: falta pouco para a recolha`. Na UPS, `Delivered to UPS Access Point™` quer dizer que está pronta para a levantares lá.
+Está numa Loja CTT, num Ponto CTT, num Agente Payshop, num cacifo ou no ponto de recolha de outra transportadora, [até ao fim do prazo](guide:uncollected-parcel) da tabela acima. Nos CTT, o seguimento mostra `No ponto de entrega`; a InPost escreve `Colocada no Locker ou Ponto Pack` e, perto do fim, `Último aviso: falta pouco para a recolha`. Na UPS, `Delivered to UPS Access Point™` quer dizer que está pronta para a levantares lá. Quando a transportadora indica o último dia para levantar, o Peek mostra-o com o estado.
 
 Espera pelo aviso antes de ir: os CTT pedem-te que confirmes primeiro que o envio já está disponível. O SMS ou e-mail dos CTT só chega quando o envio já está à tua espera, e diz o local e a data-limite; um aviso em papel indica a partir de que dia e hora podes levantar. A InPost avisa por e-mail ou SMS quando a encomenda chega ao ponto, e a DPD manda um SMS quando chega ao ponto Pickup e outro 2 dias antes de o prazo acabar.
 
@@ -127,6 +127,8 @@ As razões que as transportadoras dão: não foi levantada a tempo, não foi pos
 - **CTT, alfândega:** se o desalfandegamento não ficar concluído em 20 dias desde a chegada a Portugal, a encomenda volta ao remetente «sem possibilidade de retrocesso».
 - **InPost:** `Devolução em curso` aparece quando o prazo de levantamento passou ou não foi possível entregar; se precisares de reorganizar a entrega, a InPost pede-te que a contactes.
 - **GLS:** depois de uma segunda tentativa falhada, devolve ao expedidor ao fim de 10 dias úteis de armazenagem. Se recusares uma encomenda com a embalagem danificada, volta ao armazém e a GLS informa o expedidor.
+
+O Peek mostra «Devolução em curso» enquanto a encomenda volta para trás e depois «Devolvida ao remetente». Com as transportadoras que nunca comunicam a chegada, o Peek mostra «Enviada de volta» desde o início.
 
 Não contes travá-la a meio. Os CTT mandam-te falar com o remetente para ver se há reenvio ou reembolso.
 

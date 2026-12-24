@@ -9,7 +9,7 @@ updated: 2026-12-25
 
 Peek for iPhone, iPad and Mac is a free app that tracks parcels from more than 5,500 carriers, with no account needed. Add its "Parcels" widget to your Home Screen, send tracking links to it with "Add to Peek" in the share sheet, or scan the barcode on the label with your iPhone or iPad.
 
-Paste a tracking number, a carrier's link or a whole shipping email, and [Peek](/) finds the carrier and shows the journey on a map. There are no in-app purchases and no ads.
+Paste a tracking number, a carrier's link or a whole shipping email, and [Peek](/) finds the carrier and shows the journey on a map. From a text with several tracking numbers, it adds up to 10 parcels at once. There are no in-app purchases and no ads.
 
 :::steps
 - Get the app | On your iPhone or iPad, open [peektracker.com/app](https://peektracker.com/app): it leads to "Peek: Parcel Delivery Tracker" on the App Store.
@@ -31,6 +31,7 @@ Get it from the [App Store](https://apps.apple.com/app/id6823615370); on a compu
 | --- | --- |
 | Notifications | "Settings" › "Deliveries" › "Notifications", with or without an account; see [parcel delivery notifications](guide:parcel-notifications) |
 | Add parcels by email | "Settings" › "Deliveries" › "Add parcels by email", with an account; see [adding parcels by email](guide:add-parcels-by-email) |
+| Language | "Settings" › "Preferences" › "Language": English, German, French, Italian, Spanish, Portuguese, Brazilian Portuguese, Polish, Russian, Ukrainian or Simplified Chinese |
 | Dark mode | "Settings" › "Preferences" › "Appearance", then "Dark" |
 | Peek AI | "Settings" › "Preferences" › "Peek AI"; see [Peek AI's delivery estimate](guide:peek-ai) |
 | AI assistants | "Settings" › "Deliveries" › "Assistants", with an account; see [the assistants guide](guide:ai-assistants) |

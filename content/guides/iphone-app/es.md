@@ -9,7 +9,7 @@ updated: 2026-12-25
 
 Peek para iPhone, iPad y Mac es una app gratuita que sigue paquetes de más de 5500 transportistas, sin necesidad de cuenta. Añade su widget «Paquetes» a la pantalla de inicio, envíale enlaces de seguimiento con «Añadir a Peek» desde el menú de compartir o escanea el código de barras de la etiqueta con tu iPhone o iPad.
 
-Pega un número de seguimiento, el enlace de un transportista o un correo de envío entero, y [Peek](/) encuentra el transportista y muestra el trayecto en un mapa. No tiene compras dentro de la app ni anuncios.
+Pega un número de seguimiento, el enlace de un transportista o un correo de envío entero, y [Peek](/) encuentra el transportista y muestra el trayecto en un mapa. Si un texto trae varios números de seguimiento, Peek añade hasta 10 paquetes a la vez. No tiene compras dentro de la app ni anuncios.
 
 :::steps
 - Descarga la app | En tu iPhone o iPad, abre [peektracker.com/app](https://peektracker.com/app): te lleva a «Peek: seguimiento de paquetes» en el App Store.
@@ -31,6 +31,7 @@ Descárgala del [App Store](https://apps.apple.com/app/id6823615370); en un orde
 | --- | --- |
 | Notificaciones | «Ajustes» › «Entregas» › «Notificaciones», con o sin cuenta; mira [las notificaciones de entrega de paquetes](guide:parcel-notifications) |
 | Añadir paquetes por correo | «Ajustes» › «Entregas» › «Añadir paquetes por correo», con una cuenta; mira [cómo añadir paquetes por correo](guide:add-parcels-by-email) |
+| Idioma | «Ajustes» › «Preferencias» › «Idioma»: inglés, alemán, francés, italiano, español, portugués, portugués de Brasil, polaco, ruso, ucraniano o chino simplificado |
 | Modo oscuro | «Ajustes» › «Preferencias» › «Apariencia» y luego «Oscuro» |
 | Peek IA | «Ajustes» › «Preferencias» › «Peek IA»; mira [la estimación de Peek IA](guide:peek-ai) |
 | Asistentes de IA | «Ajustes» › «Entregas» › «Asistentes», con una cuenta; mira [la guía de los asistentes](guide:ai-assistants) |

@@ -42,6 +42,7 @@ Não precisa de conta: a ligação abre a página da encomenda, com a indicaçã
 | O estado, a data prevista, a transportadora, o mapa e o histórico de seguimento | Um código de levantamento, um PIN, quem assinou a receção, um número de porta, o código postal ou os dígitos do telefone que indicaste, nem o nome ou a morada do destinatário. Uma entrega diz apenas «Entregue». Nem a tua nota privada sobre a encomenda, nem as fotos e PDF dela |
 | O número de seguimento, se «Mostrar o número completo» estiver ligado | Caso contrário, só os últimos caracteres, como «••• 0899», mesmo no texto das leituras da transportadora |
 | O nome da encomenda, se «Mostrar o nome» estiver ligado | Caso contrário, nenhum nome que lhe tenhas dado |
+| A loja, se «Mostrar a loja» estiver ligado | Caso contrário, de que loja vem |
 
 O nome, se o mostrares, viaja na própria ligação, depois do #, por isso o Peek não o guarda. A pré-visualização da ligação numa app de mensagens mostra o estado, a transportadora e a data prevista, nunca o número, um nome ou um lugar. Os motores de busca nunca indexam as ligações de encomendas.
 
@@ -67,7 +68,7 @@ Isto é o que a outra pessoa vê:
 
 Antes da entrega, a página não mostra remetente, peso, tamanho, ponto de levantamento, número de seguimento (diga o que disser o interruptor do número), linha de estado da transportadora nem ligação para o site dela. Numa encomenda que vem do estrangeiro, as leituras no país de origem passam a ser uma só linha, «Saiu do remetente», com esse país e sem localidade; dentro do mesmo país, só passam a essa linha as leituras em que a transportadora a recebe. As taxas de importação continuam à vista, porque normalmente é o destinatário que paga à porta: vê [encomenda retida na alfândega](guide:customs).
 
-O destinatário pode ligar as notificações no sino do cartão do presente; elas não dizem onde está antes de chegar. Não pode guardar um presente numa conta nem segui-lo nas apps até ser entregue. A tua própria página mostra a encomenda completa, com uma pequena marca «Presente».
+Em peektracker.com, o destinatário pode ligar as notificações no sino do cartão do presente; elas não dizem onde está antes de chegar. Não pode guardar um presente numa conta nem segui-lo nas apps até ser entregue. A tua própria página mostra a encomenda completa, com uma pequena marca «Presente».
 
 ## A pessoa com quem partilho pode receber notificações?
 

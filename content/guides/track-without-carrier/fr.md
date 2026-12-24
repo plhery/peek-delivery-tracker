@@ -22,7 +22,7 @@ Les apps lisent un texte collé de la même façon : le bouton + ouvre « Ajoute
 
 Oui. Peek déduit le transporteur du numéro, ou interroge les transporteurs auxquels il pourrait appartenir.
 
-Un numéro dont le format prouve son transporteur, comme un numéro UPS qui commence par `1Z`, le désigne tout de suite : la ligne du transporteur affiche « Transporteur détecté ». Sinon, Peek interroge les transporteurs les plus probables, cinq à la fois, en faisant passer d'abord ceux qui desservent ton pays, pendant que la ligne affiche « Vérification des services de suivi… ». Seule compte la réponse sur un colis récent, car les transporteurs réutilisent les anciens numéros. Les formats sont expliqués dans [les formats de numéros de suivi](guide:tracking-number-formats), et le fonctionnement des trackers dans [le suivi de colis universel](guide:universal-tracker).
+Un numéro dont le format prouve son transporteur, comme un numéro UPS qui commence par `1Z`, le désigne tout de suite : la ligne du transporteur affiche « Transporteur détecté ». Sinon, Peek interroge les transporteurs les plus probables, cinq à la fois, en faisant passer d'abord ceux qui desservent ton pays, pendant que la ligne affiche « Vérification des services de suivi… ». Seule compte la réponse sur un colis récent, car les transporteurs réutilisent les anciens numéros. Les formats sont expliqués dans [les formats de numéros de suivi](guide:tracking-number-formats), et le fonctionnement des trackers dans [le suivi de colis universel](guide:universal-tracker). Si aucun transporteur ne connaît encore le numéro, la page du colis demande « Sais-tu qui le livre ? » et propose jusqu'à trois transporteurs probables, puis « Autre transporteur ».
 
 Sans compte, le site recherche quelques colis par jour pour chaque réseau, puis affiche « Plus aucune recherche possible aujourd’hui », avec « Se connecter » pour continuer.
 
@@ -67,7 +67,7 @@ Parce que ce que tu as saisi n'est pas un numéro de suivi, et Peek te dit où t
 | Shopee | La date de la commande et 8 lettres et chiffres | Les informations de livraison de la commande |
 | Mercado Libre | 16 chiffres commençant par 20000 | L'achat dans tes achats, sa partie livraison |
 
-Six chiffres seuls reçoivent « On dirait un code de retrait », car un tel code « ouvre généralement une consigne ou sert à retirer un colis en point de retrait » (voir [les consignes à colis](guide:parcel-lockers)). Un numéro fictif comme `123456789` reçoit « Ce numéro ne ressemble pas à un vrai numéro de suivi. » Un numéro de suivi Amazon, par exemple un numéro qui commence par TBA, n'est ajouté que si le suivi public d'Amazon Shipping le confirme ; sinon, Peek propose « Voir mes commandes Amazon ».
+Les numéros de commande de certaines autres boutiques, comme AliExpress et Douglas, sont d'abord recherchés : si aucun transporteur n'en connaît un, la page du colis affiche « On dirait un numéro de commande AliExpress. » Six chiffres seuls reçoivent « On dirait un code de retrait », car un tel code « ouvre généralement une consigne ou sert à retirer un colis en point de retrait » (voir [les consignes à colis](guide:parcel-lockers)). Un numéro fictif comme `123456789` reçoit « Ce numéro ne ressemble pas à un vrai numéro de suivi. » Un numéro de suivi Amazon, par exemple un numéro qui commence par TBA, n'est ajouté que si le suivi public d'Amazon Shipping le confirme ; sinon, Peek propose « Voir mes commandes Amazon ».
 
 ## Que faire si Peek dit que le chiffre de contrôle ne correspond pas ?
 

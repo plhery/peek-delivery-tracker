@@ -62,6 +62,8 @@ Yes. A self-hosted Peek is one long-running container, holding the web app, the 
 - **SMTP**, if email sign-in or the delivery email is on;
 - **a host that keeps a container running.** Serverless hosting won't work: the worker must stay alive.
 
+The published image, `ghcr.io/plhery/delivery-tracker`, saves building your own; its `weekly` tag moves on Mondays. The scraper's licence covers your Peek too: it may only run for noncommercial purposes. The iPhone, iPad, Mac and Android apps can use your server: enter its address in "Settings" › "Account & data" › "Advanced" › "Server".
+
 Web push, iPhone notifications (an Apple team and an APNs key) and Android notifications (Firebase) are optional. So are assistants: they connect wherever `CANONICAL_ORIGIN` is set, unless `ASSISTANTS=off`; otherwise `/mcp` and `/oauth` aren't there. `PERSONAL_TOKENS=on` turns on personal tokens for your scripts, made through the API. [docs/SELF-HOSTING.md](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/SELF-HOSTING.md) has the steps, from the database and sign-in to upgrades and backups, and [docs/DEPLOYMENT.md](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md) the optional parts and moving hosts.
 
 ### Run it on your computer first

@@ -4,7 +4,7 @@ description: Wo AliExpress deine Sendungsnummer zeigt, wer in Deutschland, Öste
 slug: aliexpress-sendungsverfolgung
 picture: Ein Paketanhänger mit Countdown-Uhr, darüber ein Flugzeug, und Pip, der mit einem Handy an der Tür wartet.
 published: 2026-10-17
-updated: 2026-11-20
+updated: 2026-12-25
 ---
 
 Öffne bei AliExpress „Meine Bestellungen“, such die Bestellung und klick auf „Bestellung verfolgen“. Oder gib die Nummer bei Cainiao ein, der Logistiksparte der Alibaba Group, auf die die Hilfe von AliExpress verweist. Die letzte Etappe übernimmt ein Paketdienst in deinem Land. In den Bestelldetails läuft außerdem ein Countdown, die Frist deines Käuferschutzes: Kommt das Paket nicht, eröffne vor ihrem Ablauf einen Streitfall, und bestätige den Erhalt erst, wenn du das Paket in den Händen hältst.
@@ -107,7 +107,7 @@ Eine Postnummer wie `RR000000005CN` geht an [China Post](carrier:china-post). Wi
 
 Nennt der erste Paketdienst den Partner vor Ort, der übernimmt, behält Peek den ersten Verlauf, folgt dem Partner, sobald dessen Tracking neue Schritte zeigt, und zeigt auf der Karte Namen und Nummer des Partners. Gibt dir der Paketdienst vor Ort eine eigene Nummer, füg auch diese hinzu: Nummern wie `RR000000005DE` (DHL) oder dieselbe Form mit `AT` (Österreichische Post) oder `CH` (Schweizerische Post) am Ende, 18 Ziffern ab `99` (Schweizerische Post) und 20 Ziffern ab `00340434` (DHL) ordnet Peek sofort dem richtigen Paketdienst zu.
 
-Kommt die Bestellung in mehreren Paketen, füg jede Nummer hinzu. Die AliExpress-Bestellnummer ist keine Sendungsnummer, Peek kann sie nicht verfolgen.
+Kommt die Bestellung in mehreren Paketen, füg jede Nummer hinzu. Die AliExpress-Bestellnummer ist keine Sendungsnummer, Peek kann sie nicht verfolgen: Kennt sie kein Paketdienst, steht auf der Seite des Pakets meist „Das sieht nach einer Bestellnummer von AliExpress aus.“
 
 Peek zeigt, was die Paketdienste veröffentlichen. Käuferschutz, Streitfälle und Erstattungen bleiben in deinem AliExpress-Konto.
 

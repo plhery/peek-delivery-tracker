@@ -136,7 +136,7 @@ Jeśli płaciłeś kartą lub gotówką, za produkt nieużywany w oryginalnym op
 
 ## Czy mogę śledzić paczkę z IKEA w Peek?
 
-Tak, paczki GLS i InPost: wklej numer przesyłki do [Peek](/). Numery InPostu z `8YDR` i 9 cyframi Peek rozpoznaje po samym kształcie. 24 cyfry InPostu mają też inni przewoźnicy, więc Peek pyta prawdopodobnych i pokazuje tego, który zna numer. Jeśli zna go kilku, wybierz swojego; jeśli pokaże złego, naciśnij „Zmień” i wybierz InPost. Przy GLS, także przy numerze GLS Truck ID ze zwrotu, wklej numer; jeśli Peek nie wskaże GLS Poland, naciśnij „Zmień” i wybierz GLS Poland. Gdy zamówienie przyszło w kilku paczkach, dodaj każdy numer.
+Tak, paczki GLS i InPost: wklej numer przesyłki do [Peek](/). Numery InPostu z `8YDR` i 9 cyframi Peek rozpoznaje po samym kształcie. 24 cyfry InPostu mają też inni przewoźnicy, więc Peek pyta prawdopodobnych i pokazuje tego, który zna numer. Jeśli zna go kilku, wybierz swojego; jeśli pokaże złego, naciśnij „Zmień” i wybierz InPost. Przy GLS, także przy numerze GLS Truck ID ze zwrotu, wklej numer; jeśli Peek nie wskaże GLS Poland, naciśnij „Zmień” i wybierz GLS Poland. Gdy zamówienie przyszło w kilku paczkach, dodaj każdy numer. Numer zamówienia IKEA nie jest numerem przesyłki: wklej go na peektracker.com, a jeśli żaden przewoźnik go nie zna, strona paczki zwykle mówi „To wygląda na numer zamówienia IKEA.”
 
 Dostawę firmą transportową śledzisz w „Śledź i zarządzaj swoim zamówieniem” i dzięki telefonowi kierowcy.
 

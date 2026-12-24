@@ -69,7 +69,7 @@ Nel browser interno di un'altra app, come quello di Instagram o di TikTok, non c
 
 Sì, con un account. Nella pagina «Notifiche», in «Via e-mail», attiva «Un’e-mail quando arriva un pacco»: «Una breve e-mail quando un pacco è pronto per il ritiro, il giorno prima della scadenza per ritirarlo e quando viene consegnato», inviata all'indirizzo con cui accedi. «Vedi un esempio» ne mostra una, e l'[e-mail di esempio](https://peektracker.com/email/example?lang=it) si trova anche online.
 
-È disattivata finché non la attivi, e non copre mai le scansioni precedenti né un pacco già consegnato quando è entrato nel tuo account. L'oggetto è «Consegnato:», «Pronto per il ritiro:», «Domani ultimo giorno per il ritiro:» o «Ritirato:» seguito dal nome del pacco, e ogni e-mail ha un pulsante «Vedi il suo viaggio». Se non hai mai scelto, un pacco consegnato te la propone una volta: «Un’e-mail quando arriva il prossimo?»
+È disattivata finché non la attivi, e non copre mai le scansioni precedenti né un pacco già consegnato quando è entrato nel tuo account. L'oggetto è «Consegnato:», «Pronto per il ritiro:», «Domani ultimo giorno per il ritiro:» o «Ritirato:» seguito dal nome del pacco, e ogni e-mail ha un pulsante «Vedi il suo viaggio». Se il promemoria prima della scadenza ti arriva già come notifica, non arriva anche via e-mail. Se non hai mai scelto, un pacco consegnato te la propone una volta: «Un’e-mail quando arriva il prossimo?»
 
 ## Come disattivo le notifiche?
 

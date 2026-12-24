@@ -4,7 +4,7 @@ description: Nieodebrana paczka z paczkomatu, punktu lub poczty: terminy (Poczta
 slug: paczka-nie-odebrana
 picture: Automat paczkowy z jedną otwartą skrytką, w której czeka Pip, i kalendarz z zakreślonymi dwoma ostatnimi dniami.
 published: 2026-10-14
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Nieodebrana paczka z automatu, punktu odbioru lub poczty wraca do nadawcy po upływie terminu z SMS-a, e-maila albo awizo. Czas na odbiór zależy od przewoźnika: najdłużej czeka przesyłka polecona w Poczcie Polskiej (14 dni od dnia po pierwszym awizo), a najkrócej paczka w automacie — w Allegro One Box 2 dni kalendarzowe, w DPD Pickup i DHL BOX 24/7 2 dni robocze, a w Pocztex AUTOMAT 72 godziny. Pamiętaj, że samo nieodebranie paczki nie zastępuje odstąpienia od umowy: złóż sklepowi oświadczenie, aby otrzymać zwrot pieniędzy.
@@ -22,9 +22,9 @@ Wraca do nadawcy. Zwykle odwozi ją ta sama firma, która ją przywiozła.
 - shop | Nadawca | Decyduje, czy oddać ci pieniądze, czy wysłać paczkę jeszcze raz.
 :::
 
-- **[InPost](carrier:inpost):** gdy paczka wraca, peektracker.com pokazuje „Zwrot w toku”, a gdy jest już u nadawcy, „Zwrócona nadawcy” (statusy InPost są po polsku, gdy korzystasz z Peek po polsku).
+- **[InPost](carrier:inpost):** gdy paczka wraca, Peek pokazuje „Zwrot w toku”, a gdy jest już u nadawcy, „Zwrócona nadawcy” (statusy InPost są po polsku, gdy korzystasz z Peek po polsku).
 - **[Poczta Polska](carrier:poczta-polska)** zwraca nadawcy przesyłkę poleconą, której nikt nie odebrał w ciągu 14 dni. Nieodebraną paczkę Pocztex zwraca nadawcy na jego koszt.
-- **[DPD](carrier:dpd-pl)** po terminie odsyła paczkę z punktu albo automatu DPD Pickup do nadawcy. W Peek zobaczysz wtedy `Zwrot przesyłki` (albo `Parcel return`, gdy Peek pobiera historię tej paczki po angielsku), z etapem „Zwrócona nadawcy”.
+- **[DPD](carrier:dpd-pl)** po terminie odsyła paczkę z punktu albo automatu DPD Pickup do nadawcy. W Peek zobaczysz wtedy `Zwrot przesyłki` (albo `Parcel return`, gdy Peek pobiera historię tej paczki po angielsku), z etapem „Odesłana do nadawcy”.
 - **[Allegro One](carrier:allegro-one)** i inni przewoźnicy z programu Allegro Delivery odsyłają paczkę do sprzedającego.
 
 Przewoźnik nie wyśle ci jej drugi raz sam z siebie: o ponownej wysyłce albo zwrocie pieniędzy decyduje sklep. Gdy paczka jest już w drodze powrotnej, poradnik [paczka wraca do nadawcy](guide:returned-to-sender) opisuje tę drogę i to, o co poprosić sprzedawcę.
@@ -59,7 +59,7 @@ Albo przy zamówieniu wybrano automat lub punkt odbioru, albo kurier czy listono
 
 U InPost Peek pokaże wtedy status o paczce gotowej do odbioru, a u DPD `Przyjęcie przesyłki do punktu Pickup` (albo `Parcel collected by pickup point`), w obu przypadkach z etapem „Do odbioru”. Co znaczą poszczególne statusy, wyjaśnia poradnik [statusy przesyłek](guide:tracking-statuses). Awizo, kod odbioru i to, kto może odebrać paczkę za ciebie, opisuje poradnik [awizo i nieudane doręczenie](guide:missed-delivery). Jeśli trzeba coś dopłacić, poradnik [o cle i opłatach przy odbiorze](guide:customs) wyjaśnia, kto i za co chce pieniędzy.
 
-[Peek](/) może wysłać ci powiadomienie, gdy śledzenie pokaże, że paczka czeka na odbiór, i drugie, gdy paczka wraca do nadawcy: ustawienie „Ważne etapy” zgłasza jedno i drugie, „Tylko doręczenie” żadnego z nich. Terminu nie przedłuży: to może zrobić tylko przewoźnik albo sklep.
+[Peek](/) może wysłać ci powiadomienie, gdy śledzenie pokaże, że paczka czeka na odbiór, i drugie, gdy paczka wraca do nadawcy: ustawienie „Ważne etapy” zgłasza jedno i drugie, „Tylko doręczenie” żadnego z nich. Gdy przewoźnik podaje ostatni dzień odbioru, „Ważne etapy” przypominają o nim dzień wcześniej. Terminu Peek nie przedłuży: to może zrobić tylko przewoźnik albo sklep.
 
 ## Jak przedłużyć termin odbioru paczki?
 

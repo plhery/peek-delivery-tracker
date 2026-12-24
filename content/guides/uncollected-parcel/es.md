@@ -4,7 +4,7 @@ description: Paquete no recogido en Correos (15 días), InPost (5 días), GLS, C
 slug: paquete-no-recogido
 picture: Un locker de paquetes con una puerta abierta y Pip esperando dentro, y un calendario con los dos últimos días rodeados.
 published: 2026-10-14
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Si no recoges un paquete a tiempo en una oficina, punto de recogida o locker, vuelve al remitente. El plazo depende del transportista —15 días en oficina de Correos (5 en Citypaq), 5 días naturales en InPost (envíos nacionales), 7 días naturales en Correos Express (desde que llega al Punto Correos) y en GLS (desde el primer intento), 5 en los Puntos Collectt y las taquillas Locky de CTT Express y 3 en Amazon Locker—, aunque siempre manda la fecha de tu aviso, SMS o email. Si cambias de idea tras comprar en una tienda en España, debes comunicar el desistimiento para recibir el reembolso.
@@ -60,7 +60,7 @@ Casi siempre porque la entrega no salió bien: no había nadie en casa y el repa
 
 El seguimiento dirá entonces algo como `A disposición del destinatario` en Correos, `Depositado en Parcel Shop` en GLS o `Disponible en Punto Collectt Express` en CTT Express, y [estados de un envío](guide:tracking-statuses) explica cada uno. El aviso, el DNI que tienes que llevar y cómo autorizar a otra persona están en [intento de entrega ausente](guide:missed-delivery). Si hay algo que pagar, [aduanas](guide:customs) explica quién lo pide y por qué.
 
-[Peek](/) puede mandarte una notificación cuando el seguimiento diga que el paquete está listo para recoger, también con el ajuste «Pasos importantes» (con «Solo la entrega», no). Eso sí, no puede ampliar el plazo: eso solo lo pueden hacer el transportista o la tienda.
+[Peek](/) puede mandarte una notificación cuando el seguimiento diga que el paquete está listo para recoger, también con el ajuste «Pasos importantes» (con «Solo la entrega», no). Si el transportista indica el último día, «Pasos importantes» te lo recuerda la víspera. Eso sí, Peek no puede ampliar el plazo: eso solo lo pueden hacer el transportista o la tienda.
 
 ## ¿Qué hacer si no puedes recoger el paquete a tiempo?
 

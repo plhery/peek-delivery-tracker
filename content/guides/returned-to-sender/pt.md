@@ -4,7 +4,7 @@ description: Encomenda devolvida ao remetente (CTT, InPost, GLS): o que signific
 slug: encomenda-devolvida-ao-remetente
 picture: Uma carrinha com uma encomenda com um carimbo redondo de devolução volta para uma loja ao longo de uma seta curva, e o Pip fica a vê-la partir.
 published: 2026-10-14
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 «Devolvida ao remetente» (ou «devolução ao remetente») quer dizer que a transportadora, por exemplo os CTT, a InPost ou a GLS, não conseguiu entregar a encomenda e está a devolvê-la a quem a enviou — por causa da morada, de uma recusa, de um prazo de levantamento que passou ou de um desalfandegamento por concluir. Depois de a devolução começar, os CTT dizem que não é possível cancelá-la. Escreve já à loja e diz-lhe, por escrito, se queres que volte a enviar a encomenda ou que te devolva o dinheiro.
@@ -99,7 +99,7 @@ A encomenda faz quase o mesmo caminho de volta, e o seguimento corre ao contrár
 
 O [Peek](/) pode enviar-te uma notificação quando uma encomenda é devolvida, com a opção «Passos importantes», para saberes logo quando dá meia-volta. Mas não a consegue travar.
 
-Quando a transportadora regista a devolução, a página da encomenda em peektracker.com mostra «Devolução em curso» e «De regresso desde» com a data. Uma nota diz-te o que fazer, por exemplo «InPost está a devolvê-la ao remetente. Contacta o remetente para um reembolso ou uma nova entrega.» Quando o remetente já tem a encomenda de volta, o Peek mostra «Devolvida ao remetente» (nos CTT, com `Devolvido`), e na tua lista ela passa para «Devolvidas». Algumas transportadoras nunca comunicam este último passo: com elas, peektracker.com mostra «Enviada de volta» desde o início. O Peek pede o seguimento da InPost em inglês, por isso a `Devolução em curso` da InPost aparece no Peek com linhas como `On the way back to the Sender`.
+Quando a transportadora regista a devolução, a página da encomenda no Peek mostra «Devolução em curso» e «De regresso desde» com a data. Uma nota diz-te o que fazer, por exemplo «InPost está a devolvê-la ao remetente. Contacta o remetente para um reembolso ou uma nova entrega.» Quando o remetente já tem a encomenda de volta, o Peek mostra «Devolvida ao remetente» (nos CTT, com `Devolvido`), e na tua lista ela passa para «Devolvidas». Algumas transportadoras nunca comunicam este último passo: com elas, o Peek mostra «Enviada de volta» desde o início. O Peek pede o seguimento da InPost em inglês, por isso a `Devolução em curso` da InPost aparece no Peek com linhas como `On the way back to the Sender`.
 
 ## Quanto tempo demora uma encomenda devolvida ao remetente ou ao exterior?
 

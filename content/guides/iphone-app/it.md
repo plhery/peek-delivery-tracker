@@ -9,7 +9,7 @@ updated: 2026-12-25
 
 Peek per iPhone, iPad e Mac è un'app gratuita che traccia i pacchi di oltre 5.500 corrieri, senza bisogno di un account. Aggiungi il suo widget «Pacchi» alla schermata Home, mandale i link di tracking con «Aggiungi a Peek» dal menu di condivisione, oppure scansiona il codice a barre sull'etichetta con l'iPhone o l'iPad.
 
-Incolla un codice tracking, il link di un corriere o un'intera e-mail di spedizione, e [Peek](/) trova il corriere e mostra il viaggio su una mappa. Niente acquisti in-app e niente pubblicità.
+Incolla un codice tracking, il link di un corriere o un'intera e-mail di spedizione, e [Peek](/) trova il corriere e mostra il viaggio su una mappa. Da un testo con più codici tracking, Peek aggiunge fino a 10 pacchi in una volta. Niente acquisti in-app e niente pubblicità.
 
 :::steps
 - Scarica l'app | Sul tuo iPhone o iPad, apri [peektracker.com/app](https://peektracker.com/app): ti porta a «Peek: tracciamento pacchi» sull'App Store.
@@ -31,6 +31,7 @@ Scaricala dall'[App Store](https://apps.apple.com/app/id6823615370); su un compu
 | --- | --- |
 | Notifiche | «Impostazioni» › «Consegne» › «Notifiche», con o senza account; vedi [le notifiche di consegna](guide:parcel-notifications) |
 | Aggiungere pacchi via e-mail | «Impostazioni» › «Consegne» › «Aggiungi pacchi via e-mail», con un account; vedi [tracciare i pacchi dalle tue e-mail](guide:add-parcels-by-email) |
+| Lingua | «Impostazioni» › «Preferenze» › «Lingua»: inglese, tedesco, francese, italiano, spagnolo, portoghese, portoghese brasiliano, polacco, russo, ucraino o cinese semplificato |
 | Modalità scura | «Impostazioni» › «Preferenze» › «Aspetto», poi «Scuro» |
 | Peek IA | «Impostazioni» › «Preferenze» › «Peek IA»; vedi [la stima di consegna di Peek IA](guide:peek-ai) |
 | Assistenti IA | «Impostazioni» › «Consegne» › «Assistenti», con un account; vedi [la guida agli assistenti](guide:ai-assistants) |

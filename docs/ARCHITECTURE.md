@@ -1678,7 +1678,10 @@ number, which no carrier tracks.
   delivery or a return: it is served under the scan (`relay_of`), or under the row that scan is
   itself shown under as another carrier's copy, the scan being the carrier's or the one of the
   answer stored when the parcel was added, before its carrier was known, so the headline stays on the scan, and it
-  announces nothing (`src/server/stageNotices.ts`). A scan its adapter leaves in no
+  announces nothing (`src/server/stageNotices.ts`). A problem its carrier tells again at that place in no more
+  than the opening words of the scan that told it, nothing else having happened since (GLS keeps a parcel that needs
+  address details, then writes every day only that it stores it), goes under that scan too, so the page
+  quotes what the carrier waits for; it still announces itself. A scan its adapter leaves in no
   stage, or pending (AliExpress's last-mile notice), whose code or wording the carrier's map notes keeps the
   stage of the scan before it (Royal Mail's retention seconds after a customs hold) is such a notice: the sync gives it the stage of
   the scan dated before it and marks it one (`kept_stage`, `keptNotices`), so it goes under that

@@ -10,6 +10,11 @@
  * but for one stored as a notice its carrier's map says keeps the stage (`kept_stage`, keptNotices).
  * Such a notice after a delivery or a return, stored pending (`scanStages`), goes under that scan too. A scan that tells
  * of a return (`return_state`) is news in any stage.
+ *
+ * So is a problem told again in the opening words of the scan that told it (`restated`): GLS writes "The parcel is stored
+ * in the parcel center. It cannot be delivered as further address information is needed.", then the first sentence alone
+ * for as long as it keeps the parcel. The page quotes what the carrier waits for, which only the first scan says. The
+ * alerts don't read the words, so such a scan still announces itself.
  */
 import { currentScan, laterAtOneInstant } from '../lib/stages';
 import { returnState } from './returnState';
@@ -22,6 +27,8 @@ export type NoticeScan = {
   kept?: boolean;
   /** Says that a return starts or was called off (returnInProgress.ts). */
   tellsReturn?: boolean;
+  /** The scan's words and place as a reader tells them apart (`readWords`), where the caller folds a problem told again. */
+  words?: string; place?: string;
 };
 
 /**
@@ -42,12 +49,33 @@ export function noticeScan(event: JsonObject): NoticeScan {
     id: String(event.id), source: scanSource(event.provider_event_id, event.universal_provider), stage: String(event.stage ?? ''),
     stageSource: typeof event.stage_source === 'string' ? event.stage_source : null, at: Date.parse(String(event.occurred_at)),
     ...(keptStage(event.kept_stage) ? { kept: true } : {}), ...(returnState(event) ? { tellsReturn: true } : {}),
+    words: readWords(event.description), place: readWords(event.location),
   };
 }
 
 /** Whether a row's `kept_stage`, as JSON or as text, marks it a notice. */
 export function keptStage(value: unknown): boolean {
   return value === true || value === 'true';
+}
+
+/** Whether `words` are no more than the opening of `fuller`: its first sentence, or its first words. */
+function opens(words: string, fuller: string): boolean {
+  const opening = words.replace(/[\s\p{P}]+$/u, '');
+  return opening !== '' && fuller.length > words.length && fuller.startsWith(opening) && !/^[\p{L}\p{N}]/u.test(fuller.slice(opening.length));
+}
+
+/**
+ * The scan whose problem `scan` tells again, at its place and in no more than its opening words (`opens`), with nothing
+ * but problems told since, by any source. A scan of another stage between the two makes the second news: the parcel
+ * moved, and is held once more.
+ */
+function restated(scan: NoticeScan, ordered: readonly NoticeScan[]): NoticeScan | undefined {
+  const { words, place } = scan;
+  if (words === undefined || scan.stage !== 'exception' || scan.tellsReturn) return undefined;
+  const before = ordered.filter((other) => other.at < scan.at && other.stage !== 'pending' && other.source !== 'app').reverse();
+  const moved = before.findIndex((other) => other.stage !== 'exception');
+  return (moved < 0 ? before : before.slice(0, moved))
+    .find((other) => other.source === scan.source && other.place === place && other.words !== undefined && opens(words, other.words));
 }
 
 /**
@@ -62,7 +90,13 @@ export function stageNotices(scans: readonly NoticeScan[], paired: ReadonlySet<s
   const ordered = scans.filter((scan) => Number.isFinite(scan.at)).sort((a, b) => a.at - b.at || a.id.localeCompare(b.id));
   const notices = new Map<string, string>();
   for (const notice of ordered) {
-    if (notice.stageSource !== 'none' || notice.tellsReturn || notice.source === '' || notice.source === 'app' || paired.has(notice.id)
+    if (notice.source === '' || notice.source === 'app' || paired.has(notice.id)) continue;
+    const first = restated(notice, ordered);
+    if (first) {
+      notices.set(notice.id, notices.get(first.id) ?? first.id);
+      continue;
+    }
+    if (notice.stageSource !== 'none' || notice.tellsReturn
       || (NOT_NOTICES.has(notice.stage) && !notice.kept)) continue;
     let lead: NoticeScan | undefined;
     for (const scan of ordered) {

@@ -3,7 +3,9 @@ import { dirname, join, relative } from 'node:path';
 import { expect, it } from 'vitest';
 
 const ROOT = join(__dirname, '..');
-const ENTRIES = ['app/layout.tsx', 'src/server/LandingPage.tsx'];
+const LANDING = ['app/layout.tsx', 'src/server/LandingPage.tsx'];
+/** The guides' and the carriers' own pages, which the server draws. */
+const READING_PAGES = ['app/layout.tsx', 'src/server/guidePages.tsx', 'src/server/carrierPages.tsx'];
 const STATIC_IMPORT = /^\s*(?:import|export)\s+(?!type\b)(?:[^'";]*?\s+from\s+)?['"]([^'"]+)['"]/gm;
 const USE_CLIENT = /^\s*(?:\/\*[\s\S]*?\*\/\s*|\/\/[^\n]*\n\s*)*['"]use client['"]/;
 /** The one file of the scraper that is not its catalog: the scans' wording. */
@@ -20,13 +22,13 @@ function resolve(from: string, specifier: string): string | null {
 }
 
 /**
- * Every way the landing's first scripts reach what `reaches` picks out: the modules the browser runs at the start, from
+ * Every way a page's first scripts reach what `reaches` picks out: the modules the browser runs at the start, from
  * the first one marked for the client, followed through their static imports. A fetched one (`import()`) comes later.
  */
-function startupPaths(reaches: (specifier: string, file: string | null) => boolean): string[] {
+function startupPaths(entries: readonly string[], reaches: (specifier: string, file: string | null) => boolean): string[] {
   const reached: string[] = [];
   const seen = new Set<string>();
-  const queue = ENTRIES.map((entry) => ({ file: join(ROOT, entry), client: false, path: [entry] }));
+  const queue = entries.map((entry) => ({ file: join(ROOT, entry), client: false, path: [entry] }));
   for (let next = queue.shift(); next; next = queue.shift()) {
     const { file, path } = next;
     const text = readFileSync(file, 'utf8');
@@ -43,9 +45,14 @@ function startupPaths(reaches: (specifier: string, file: string | null) => boole
 }
 
 it('starts the landing without the carrier catalog, which its field and screens fetch once the page is live', () => {
-  expect(startupPaths((specifier) => specifier.startsWith('universal-parcel-scraper') && specifier !== NOT_THE_CATALOG)).toEqual([]);
+  expect(startupPaths(LANDING, (specifier) => specifier.startsWith('universal-parcel-scraper') && specifier !== NOT_THE_CATALOG)).toEqual([]);
 });
 
 it('starts the landing without every language\'s guide links: its page hands it those of its language', () => {
-  expect(startupPaths((_, file) => file === join(ROOT, 'src/generated/guides.ts'))).toEqual([]);
+  expect(startupPaths(LANDING, (_, file) => file === join(ROOT, 'src/generated/guides.ts'))).toEqual([]);
+});
+
+it('starts a guide and a carrier\'s page without the catalog and the list of every carrier\'s page: the number checker fetches them', () => {
+  expect(startupPaths(READING_PAGES, (specifier, file) => file === join(ROOT, 'src/generated/carriers.ts') || file === join(ROOT, 'src/generated/guides.ts')
+    || (specifier.startsWith('universal-parcel-scraper') && specifier !== NOT_THE_CATALOG))).toEqual([]);
 });

@@ -2,8 +2,6 @@
 
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { CarrierSwatch } from '../carriers/CarrierIndex';
-import { carrierPath } from '../carriers/paths';
-import { CARRIER_LINKS } from '../generated/carriers';
 import { trackAction } from '../lib/analytics';
 import { carrierHandoffLanding, writeCarrierHandoff } from '../lib/carrierHandoff';
 import type { Locale } from '../lib/locale';
@@ -31,7 +29,8 @@ export interface CheckerWords {
 }
 
 type Reader = typeof import('./numberReading');
-// The carrier data is large and the page is read without it: it is fetched once, when the reader starts typing.
+// The carrier data and the list of every carrier's page are large, and the page is read without them: they are fetched
+// once, when the reader starts typing.
 let reader: Promise<Reader> | null = null;
 const loadReader = () => (reader ??= import('./numberReading'));
 
@@ -64,9 +63,9 @@ export function NumberChecker({ locale, words, carrier }: { locale: Locale; word
   useEffect(() => {
     if (!text.trim()) return;
     let current = true;
-    loadReader().then(({ checkNumber }) => { if (current) setCheck(checkNumber(text)); }, () => undefined);
+    loadReader().then(({ checkNumber }) => { if (current) setCheck(checkNumber(text, locale)); }, () => undefined);
     return () => { current = false; };
-  }, [text]);
+  }, [text, locale]);
 
   function track(event: FormEvent) {
     event.preventDefault();
@@ -101,12 +100,12 @@ export function NumberChecker({ locale, words, carrier }: { locale: Locale; word
       {!shown ? <p className="carrier-tracker__note">{words.hint}</p>
         : shown.order ? <p><strong>{words.order[shown.order].title}</strong> {words.order[shown.order].body}</p>
           : !shown.numbers.length ? <p>{words.none}</p>
-            : <ul>{shown.numbers.map((number) => <li key={number.number}><Verdict number={number} locale={locale} words={words} /></li>)}</ul>}
+            : <ul>{shown.numbers.map((number) => <li key={number.number}><Verdict number={number} words={words} /></li>)}</ul>}
     </div>
   </form>;
 }
 
-function Verdict({ number, locale, words }: { number: CheckedNumber; locale: Locale; words: CheckerWords }) {
+function Verdict({ number, words }: { number: CheckedNumber; words: CheckerWords }) {
   const [before, after] = words.suggest.split('{{number}}');
   return <>
     <code>{number.number}</code>
@@ -115,7 +114,7 @@ function Verdict({ number, locale, words }: { number: CheckedNumber; locale: Loc
         : <>
           <p className="number-checker__carriers">
             <span>{number.certain ? words.certain : words.maybe}</span>
-            {number.carriers.map((carrier) => <Carrier key={carrier.id} carrier={carrier} locale={locale} />)}
+            {number.carriers.map((carrier) => <Carrier key={carrier.id} carrier={carrier} />)}
           </p>
           {!number.certain && <p className="carrier-tracker__note">{words.maybeNote}</p>}
         </>}
@@ -123,9 +122,8 @@ function Verdict({ number, locale, words }: { number: CheckedNumber; locale: Loc
 }
 
 /** A carrier by its colour, leading to its page where the guide's language has one. */
-function Carrier({ carrier, locale }: { carrier: ShapeCarrier; locale: Locale }) {
-  const page = CARRIER_LINKS[locale].find((link) => link.catalog === carrier.id);
-  const name = <><CarrierSwatch color={page?.color ?? carrier.color ?? 'transparent'} />{page?.name ?? carrier.name}</>;
-  return page ? <a className="number-checker__carrier" href={carrierPath(locale, page.slug)}>{name}</a>
+function Carrier({ carrier }: { carrier: ShapeCarrier }) {
+  const name = <><CarrierSwatch color={carrier.color ?? 'transparent'} />{carrier.name}</>;
+  return carrier.page ? <a className="number-checker__carrier" href={carrier.page}>{name}</a>
     : <span className="number-checker__carrier">{name}</span>;
 }

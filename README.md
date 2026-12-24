@@ -141,7 +141,7 @@ team.
 The [iPhone guide](ios/README.md) covers connecting it to a server, signing it for a real
 phone, notifications and widgets.
 
-**Android.** A native Kotlin and Compose app, [on Google Play](https://play.google.com/store/apps/details?id=com.plhery.peekdeliverytracker) and [on F-Droid](https://f-droid.org/packages/com.plhery.peekdeliverytracker/). F-Droid's build has none of Google's libraries and is signed with Peek's own key, as in [Peek's F-Droid repository](https://raw.githubusercontent.com/plhery/peek-delivery-tracker/fdroid/repo?fingerprint=2BA268AF2C76EFB2C262DA7CA8499284B7CC7D0F76DCBE47A8ABA5703067F1A7) and on [GitHub Releases](https://github.com/plhery/peek-delivery-tracker/releases), which get each version first; an installation from one updates from the others.
+**Android.** A native Kotlin and Compose app, [on Google Play](https://play.google.com/store/apps/details?id=com.plhery.peekdeliverytracker) and [on F-Droid](https://f-droid.org/packages/com.plhery.peekdeliverytracker/). F-Droid's build has none of Google's libraries, so no barcode scanner, and is signed with Peek's own key, as in [Peek's F-Droid repository](https://raw.githubusercontent.com/plhery/peek-delivery-tracker/fdroid/repo?fingerprint=2BA268AF2C76EFB2C262DA7CA8499284B7CC7D0F76DCBE47A8ABA5703067F1A7) and on [GitHub Releases](https://github.com/plhery/peek-delivery-tracker/releases), which get each version first; an installation from one updates from the others.
 To add the repository, open the F-Droid app, go to Settings → Repositories → +, and paste
 the whole address, `?fingerprint=…` included:
 

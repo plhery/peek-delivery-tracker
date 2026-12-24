@@ -2,7 +2,7 @@ import 'server-only';
 import { hrefLanguage, SUPPORTED_LOCALES, type Locale } from '../lib/locale';
 import { siteTitle, wordsIn } from './sitePreview';
 import { androidTestOpen } from '../lib/androidTest';
-import { androidStoreApp, appStoreApp, siteAlternateNames, siteName, sourceUrl } from './siteSettings';
+import { androidStoreApp, appStoreApp, microsoftStoreId, siteAlternateNames, siteName, sourceUrl } from './siteSettings';
 
 /**
  * Who makes the site, as schema.org data: one node that the landing, the guides and
@@ -23,8 +23,8 @@ export function peekOrganization(origin: URL) {
 /**
  * What the landing tells search engines, as schema.org data: the site with its
  * names, the web application at this address, described as the page describes
- * it, free, on the web and, where the site has an app on the App Store or one
- * open to everyone on Google Play, on iOS or Android, and who makes them. No rating, no count, nothing a reader could not check.
+ * it, free, on the web and, where the site has an app in their stores, on iOS,
+ * macOS, Android (once open to everyone on Google Play) and Windows, and who makes them. No rating, no count, nothing a reader could not check.
  */
 export function landingStructuredData({ origin, url, locale }: {
   /** The origin the site's addresses are written on. */
@@ -55,7 +55,7 @@ export function landingStructuredData({ origin, url, locale }: {
         description: t('preview.landing.description'),
         applicationCategory: 'UtilitiesApplication',
         // Android once its app is open to everyone on Google Play, not during its closed test.
-        operatingSystem: ['Web', appStoreApp() && 'iOS', android && !androidTestOpen(android) && 'Android'].filter(Boolean).join(', '),
+        operatingSystem: ['Web', appStoreApp() && 'iOS, macOS', android && !androidTestOpen(android) && 'Android', microsoftStoreId() && 'Windows'].filter(Boolean).join(', '),
         inLanguage: hrefLanguage(locale),
         isAccessibleForFree: true,
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },

@@ -248,7 +248,7 @@ describe('public product metadata', () => {
       },
       {
         '@type': 'WebApplication', name: 'Peek', alternateName: 'Peek — Universal Parcel Tracker', url: 'https://delivery.example.test/',
-        description: LANDING_DESCRIPTION, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web, iOS', inLanguage: 'en', isAccessibleForFree: true,
+        description: LANDING_DESCRIPTION, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web, iOS, macOS, Windows', inLanguage: 'en', isAccessibleForFree: true,
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
       },
       {

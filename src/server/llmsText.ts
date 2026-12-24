@@ -1,11 +1,16 @@
 import 'server-only';
 import { assistantsPath } from '../assistants/paths';
+import { carrierPath } from '../carriers/paths';
+import { guidePath } from '../guides/paths';
+import { androidTestOpen, fdroidLink, googlePlayLink } from '../lib/androidTest';
 import { assistantsConfigured } from './assistants/settings';
-import { siteName } from './siteSettings';
+import { guidePagesOn } from './guideSettings';
+import { androidStoreApp, appStoreApp, microsoftStoreId, siteName } from './siteSettings';
 
 /**
- * The site's `/llms.txt` (llmstxt.org): what it is and, where assistants can connect, their way in. Its lookups ask
- * browsers for a check that automated ones fail, so an agent reads here that an assistant connects without one.
+ * The site's `/llms.txt` (llmstxt.org): what it is, where assistants can connect, their way in, and the guides, carrier
+ * pages and apps it has. Its lookups ask browsers for a check that automated ones fail, so an agent reads here that an
+ * assistant connects without one.
  */
 export function llmsText(origin: URL, env: NodeJS.ProcessEnv = process.env): string {
   const name = siteName(env);
@@ -28,5 +33,24 @@ export function llmsText(origin: URL, env: NodeJS.ProcessEnv = process.env): str
       `- MCP server: ${assistants.resource} (Streamable HTTP, OAuth sign-in)`,
     );
   }
+  const pages = pageLines(origin, env);
+  if (pages.length) lines.push('', '## Pages', '', ...pages);
   return `${lines.join('\n')}\n`;
+}
+
+/** The site's lists of guides and carrier pages, and its apps in the stores, each where the site has it. */
+function pageLines(origin: URL, env: NodeJS.ProcessEnv): string[] {
+  const appStore = appStoreApp(env);
+  const android = androidStoreApp(env);
+  const fdroid = fdroidLink(android);
+  const windows = microsoftStoreId(env);
+  return [
+    ...guidePagesOn(env) ? [
+      `- [Guides](${new URL(guidePath('en'), origin).href}): what tracking statuses mean, customs, delays, missed deliveries and returns`,
+      `- [Carriers](${new URL(carrierPath('en'), origin).href}): each carrier's tracking numbers, statuses and contacts`,
+    ] : [],
+    ...appStore ? [`- [iPhone, iPad and Mac app](https://apps.apple.com/app/id${appStore.id})`] : [],
+    ...android && !androidTestOpen(android) ? [`- [Android app](${googlePlayLink(android)})${fdroid ? `, also [on F-Droid](${fdroid})` : ''}`] : [],
+    ...windows ? [`- [Windows app](https://apps.microsoft.com/detail/${windows})`] : [],
+  ];
 }

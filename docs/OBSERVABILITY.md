@@ -562,7 +562,8 @@ it only sometimes. Wording no map knows stays open until reviewed by hand, or un
 Every check of a parcel records its wording again, and a followed parcel is checked at least
 weekly. A carrier's wording that no check has shown for 8 days is on no followed parcel,
 typically because a scraper release composes that carrier's wording otherwise. The replay
-closes its row as `expired`, and a later sighting reopens it. Wording a universal provider
+closes its row as `expired`, and a later sighting reopens it. As its words can name a person, the sync audit's
+clean-up deletes it 14 days later, and a sighting after that records it as new. Wording a universal provider
 relays (carrier `unknown`) is the provider's own and stays open.
 
 The review lists the open wording seen in its window. Until a row expires, the review leaves out

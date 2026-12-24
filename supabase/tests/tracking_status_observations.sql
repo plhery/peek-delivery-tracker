@@ -259,6 +259,26 @@ begin
       from public.tracking_status_observations as observation where observation.observation_key = inpost_key) then
     raise exception 'an expired wording seen again stayed closed';
   end if;
+
+  -- The audit's clean-up deletes an expired wording 14 days later, and no other one, however long ago it closed.
+  update public.tracking_status_observations as observation
+  set reviewed_at = now() - interval '13 days', resolution = 'expired'
+  where observation.observation_key = inpost_key;
+  update public.tracking_status_observations as observation
+  set reviewed_at = now() - interval '1 year', resolution = 'mapped'
+  where observation.observation_key = ctt_key;
+  perform public.maintain_tracking_sync_audit();
+  if (select count(*) from public.tracking_status_observations) <> 2 then
+    raise exception 'the clean-up deleted a wording expired 13 days ago, or a mapped one';
+  end if;
+  update public.tracking_status_observations as observation
+  set reviewed_at = now() - interval '15 days'
+  where observation.observation_key = inpost_key;
+  perform public.maintain_tracking_sync_audit();
+  if exists (select 1 from public.tracking_status_observations as observation where observation.observation_key = inpost_key)
+    or not exists (select 1 from public.tracking_status_observations as observation where observation.observation_key = ctt_key) then
+    raise exception 'the clean-up did not delete the expired wording alone';
+  end if;
 end;
 $$;
 

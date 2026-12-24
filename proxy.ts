@@ -7,11 +7,11 @@ import { carrierPageLanguage, carrierPathLanguage } from './src/carriers/paths';
 import { guideIdDestination, namesNoGuide } from './src/guides/guideLookup';
 import { guidePathLanguage } from './src/guides/paths';
 import { APPEARANCE_BOOTSTRAP } from './src/lib/appearanceConfig';
-import { ENTRY_HINT_BOOTSTRAP } from './src/lib/entryHintConfig';
 import { isPageOnlyLanguage, LOCALE_COOKIE, PAGE_LANGUAGE_HEADER, pathLanguage } from './src/lib/locale';
 import { MAIL_LINK_BOOTSTRAP } from './src/lib/mailLinkConfig';
 import { PHONE_APP_PATH, phoneAppDestination, phoneAppSource } from './src/lib/phoneApp';
 import { LEGAL_PAGE_PATHS } from './src/lib/site';
+import { PREPAINT_BOOTSTRAP } from './src/peek/earlyRead';
 import { TRACK_PATH, trackPathMeant, trackPathNumber } from './src/peek/trackAddress';
 import { assistantsConfigured } from './src/server/assistants/settings';
 import { guidePagesOn } from './src/server/guideSettings';
@@ -23,8 +23,8 @@ import { webMcpOriginTrialToken } from './src/server/webMcp';
 // The app and the static documents (the privacy notice, the terms, the help page and the accessibility page, where the
 // site serves them) use this exact, fixed prepaint script.
 const appearanceScriptHash = createHash('sha256').update(APPEARANCE_BOOTSTRAP).digest('base64');
-// The app's second prepaint script: who is about to see the landing.
-const entryHintScriptHash = createHash('sha256').update(ENTRY_HINT_BOOTSTRAP).digest('base64');
+// The app's second prepaint script: who is about to see the landing, and the first request of a parcel's address.
+const prepaintScriptHash = createHash('sha256').update(PREPAINT_BOOTSTRAP).digest('base64');
 // The static documents' own script: it writes their scrambled addresses back.
 const mailLinkScriptHash = createHash('sha256').update(MAIL_LINK_BOOTSTRAP).digest('base64');
 
@@ -82,7 +82,7 @@ export function proxy(request: NextRequest) {
     img-src 'self' blob: data:;
     manifest-src 'self';
     object-src 'none';
-    script-src 'self' 'nonce-${nonce}' 'sha256-${appearanceScriptHash}' 'sha256-${entryHintScriptHash}' 'sha256-${mailLinkScriptHash}' 'strict-dynamic'${isDevelopment ? " 'unsafe-eval'" : ''};
+    script-src 'self' 'nonce-${nonce}' 'sha256-${appearanceScriptHash}' 'sha256-${prepaintScriptHash}' 'sha256-${mailLinkScriptHash}' 'strict-dynamic'${isDevelopment ? " 'unsafe-eval'" : ''};
     style-src 'self' 'unsafe-inline';
     style-src-attr 'unsafe-inline';
     style-src-elem 'self' ${isDevelopment ? "'unsafe-inline'" : `'nonce-${nonce}'`};

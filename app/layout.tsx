@@ -3,10 +3,10 @@ import type { ReactNode } from 'react';
 import '../src/styles.css';
 import { APPEARANCE_BOOTSTRAP } from '../src/lib/appearanceConfig';
 import { smartAppBanner } from '../src/lib/appStore';
-import { ENTRY_HINT_BOOTSTRAP } from '../src/lib/entryHintConfig';
 import { ERROR_REPORTS_META } from '../src/lib/errorReportsConfig';
 import { documentLanguage, manifestPath } from '../src/lib/locale';
 import { SiteProvider } from '../src/SiteContext';
+import { PREPAINT_BOOTSTRAP } from '../src/peek/earlyRead';
 import { appStoreRating } from '../src/server/appStoreRating';
 import { appStoreHeldBack, bannerApp } from '../src/server/appStoreRelease';
 import { peekAiOffered } from '../src/server/peekAi';
@@ -70,8 +70,9 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     <html lang={documentLanguage(await requestPageLanguage())} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: APPEARANCE_BOOTSTRAP }} />
-        {/* Tells the stylesheet, before anything is painted, who is about to see the landing. */}
-        <script dangerouslySetInnerHTML={{ __html: ENTRY_HINT_BOOTSTRAP }} />
+        {/* Tells the stylesheet, before anything is painted, who is about to see the landing, and asks for the parcel of
+            a parcel's own address (earlyRead.ts). */}
+        <script dangerouslySetInnerHTML={{ __html: PREPAINT_BOOTSTRAP }} />
         {/* An iPhone would make links of the phone numbers it reads in a page, and of tracking numbers that look like
             one, before React starts: the page would no longer be the one React expects, and be drawn again from nothing.
             Here rather than in the metadata, which can follow the text. */}

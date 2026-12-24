@@ -1525,6 +1525,12 @@ only keeps "Sign in" out of sight for a browser that holds a sign-in. The map an
 sample parcels of the landing load when their sections come near; a visitor with parcels
 on the device gets the map at once, for the routes on their cards.
 
+At a parcel's address, `/p/<id>`, the same script asks the API for the parcel while the
+page's code is still on its way ([`earlyRead.ts`](../src/peek/earlyRead.ts)). It is the
+request the page itself would make first, with nothing added, and the page takes its
+answer once. For a parcel this device already keeps, or a page opened out of sight,
+the page asks by itself.
+
 Below the field the landing answers a visitor's next questions, a section each
 (`src/peek/landing/`). Three depend on the site's settings ([DEPLOYMENT.md](DEPLOYMENT.md)):
 the iPhone app's rating shows where the site states one, its reviews

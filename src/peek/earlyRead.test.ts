@@ -1,0 +1,93 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import fixtures from '../../contracts/fixtures/delivery-api.json';
+import { ENTRY_HINT_BOOTSTRAP } from '../lib/entryHintConfig';
+import { EARLY_READ_BOOTSTRAP, PREPAINT_BOOTSTRAP, takeEarlyRead } from './earlyRead';
+import { PARCEL_LINK_ID_ALPHABET } from './linkModel';
+import { createApiLinks } from './links';
+import { RECENTS_STORAGE_KEY } from './recents';
+
+const ID = 'k7Qm2xHd9RtW';
+const viewer = fixtures.publicParcel;
+const answer = (body: unknown = viewer, status = 200) => new Response(JSON.stringify(body), { status });
+const early = vi.fn<typeof fetch>();
+/** Runs the script as the page does, before its code is here. */
+const open = (path = `/p/${ID}`) => { history.replaceState(null, '', path); new Function(EARLY_READ_BOOTSTRAP)(); };
+
+beforeEach(() => { early.mockReset().mockImplementation(async () => answer()); vi.stubGlobal('fetch', early); });
+afterEach(() => {
+  vi.unstubAllGlobals(); vi.useRealTimers(); vi.restoreAllMocks();
+  localStorage.clear(); history.replaceState(null, '', '/'); delete window.peekEarlyRead;
+});
+
+describe('the parcel request that starts before the page’s code', () => {
+  it('is the very request the page makes first, and the page makes no second one', async () => {
+    const own = vi.fn<typeof fetch>(async () => answer());
+    await createApiLinks(own).readParcelLink(ID, { tellStopped: true });
+    open();
+    const plain = ([path, init]: Parameters<typeof fetch>) => ({ path, ...init, signal: init?.signal instanceof AbortSignal });
+    expect(early).toHaveBeenCalledTimes(1);
+    expect(plain(early.mock.calls[0])).toEqual(plain(own.mock.calls[0]));
+
+    own.mockClear();
+    const links = createApiLinks(own);
+    await expect(links.readParcelLink(ID, { tellStopped: true })).resolves.toMatchObject({ parcel: { carrier: 'dpd' } });
+    expect(own).not.toHaveBeenCalled();
+    // Its answer serves once: the page's next reads are its own.
+    await links.readParcelLink(ID);
+    expect(own).toHaveBeenCalledTimes(1);
+  });
+
+  it('reads a refusal as the page’s own request would', async () => {
+    early.mockImplementation(async () => answer({ error: 'Parcel unavailable', code: 'parcel_unavailable' }, 404));
+    open();
+    const own = vi.fn<typeof fetch>();
+    await expect(createApiLinks(own).readParcelLink(ID)).resolves.toBe('unavailable');
+    expect(own).not.toHaveBeenCalled();
+  });
+
+  it('leaves the page to ask itself after no answer, for another parcel, with more to say, or once it is old', async () => {
+    const own = vi.fn<typeof fetch>(async () => answer());
+    const links = createApiLinks(own);
+    early.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    open();
+    await links.readParcelLink(ID);
+    expect(own).toHaveBeenCalledTimes(1);
+    open();
+    await links.readParcelLink('n4Tz8wKc3YpB');
+    expect(own).toHaveBeenCalledTimes(2);
+    open();
+    await links.readParcelLink(ID, { key: 'A'.repeat(43) });
+    await links.readParcelLink(ID, { hidden: true });
+    expect(own).toHaveBeenCalledTimes(4);
+    vi.useFakeTimers({ toFake: ['Date'] });
+    open();
+    vi.setSystemTime(Date.now() + 21_000);
+    await expect(takeEarlyRead(ID)).resolves.toBeNull();
+  });
+
+  it('asks only at a parcel’s address', () => {
+    for (const path of ['/', '/p/sample', `/p/${ID}/edit`, `/i/${ID}`, '/p/k7Qm2xHd9Rt0', '/p/k7Qm2xHd9RtWW']) open(path);
+    expect(early).not.toHaveBeenCalled();
+    expect(window.peekEarlyRead).toBeUndefined();
+    // Every character a link's id can have, twelve at a time.
+    for (const symbol of PARCEL_LINK_ID_ALPHABET) open(`/p/${symbol.repeat(12)}`);
+    expect(early).toHaveBeenCalledTimes(PARCEL_LINK_ID_ALPHABET.length);
+  });
+
+  it('leaves a parcel this device keeps, and a page out of sight, to the page', () => {
+    localStorage.setItem(RECENTS_STORAGE_KEY, JSON.stringify([{ id: ID }]));
+    open();
+    localStorage.clear();
+    vi.spyOn(document, 'hidden', 'get').mockReturnValue(true);
+    open();
+    expect(early).not.toHaveBeenCalled();
+  });
+
+  it('runs in the page’s one script, after the landing’s mark, and breaks neither where the browser has no such request', () => {
+    expect(PREPAINT_BOOTSTRAP).toBe(ENTRY_HINT_BOOTSTRAP + EARLY_READ_BOOTSTRAP);
+    vi.spyOn(AbortSignal, 'timeout').mockImplementation(() => { throw new TypeError('not a function'); });
+    history.replaceState(null, '', `/p/${ID}`);
+    expect(() => new Function(PREPAINT_BOOTSTRAP)()).not.toThrow();
+    expect(early).not.toHaveBeenCalled();
+  });
+});

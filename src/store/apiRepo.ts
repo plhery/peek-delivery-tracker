@@ -1,7 +1,8 @@
 import { storedPostcodeCountry } from '../lib/postcodeStored';
 import { withDeliveryMark } from '../lib/markedDelivery';
 import { CHECK_GIVE_UP_MS, CHECK_QUEUED_MS, REFRESH_FOLLOW_MS, REFRESH_HOLD_MS } from '../lib/parcelCheckTimes';
-import { ApiAuthenticationError, authenticatedFetch, CLIENT_INPUTS, type ApiAuth } from '../lib/apiClient';
+import { ApiAuthenticationError, authenticatedFetch, type ApiAuth } from '../lib/apiClient';
+import { CLIENT_INPUTS } from '../lib/clientInputs';
 import { NoteFileError, uploadProblem, withoutFile } from '../lib/parcelNote';
 import { announceOrders } from '../lib/parcelOrdersApi';
 import { announcedMaintenance, deviceOnline, ServerDownError, serverDown, unanswered } from '../lib/maintenance';

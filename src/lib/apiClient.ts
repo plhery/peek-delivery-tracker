@@ -1,5 +1,6 @@
 import type { ApiErrorResponse } from '../generated/apiContract';
 import { apiAnalyticsEvent, trackAction } from './analytics';
+import { CLIENT_INPUTS } from './clientInputs';
 
 export class ApiAuthenticationError extends Error {
   constructor() {
@@ -22,12 +23,6 @@ export class ApiRecentSignInError extends Error {
 const RECENT_SIGN_IN: NonNullable<ApiErrorResponse['code']> = 'recent_sign_in';
 
 /** The server's 401 for an action that needs a recent sign-in, which keeps the session. The body stays to be read. */
-/**
- * What this client can ask a reader for beyond the delivery postcode, named to the server in `X-Peek-Inputs`: phone
- * digits, and who delivers a parcel nobody answered for. The server suggests one only to the clients that name it.
- */
-export const CLIENT_INPUTS = 'phoneDigits, carrierQuestion';
-
 async function asksForRecentSignIn(response: Response): Promise<boolean> {
   if (response.status !== 401) return false;
   try {

@@ -333,7 +333,7 @@ struct FirstOpenView: View {
         .accessibilitySortPriority(FirstOpenReading.picture)
         .overlay(alignment: .top) {
             VStack(spacing: FirstOpenHeroLayout.pingGap) {
-                masthead
+                FirstOpenMasthead(keysFree: keysFree, openSettings: openSettingsWindow)
                     .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { heroMasthead = $0 }
                 if let ping = FirstOpenJourney.ping(step: step, localizer: localizer) {
                     FirstOpenPing(detail: ping, identity: identity)
@@ -412,7 +412,7 @@ struct FirstOpenView: View {
             .ignoresSafeArea(edges: [.bottom, .horizontal])
 
             VStack(spacing: 0) {
-                masthead
+                FirstOpenMasthead(keysFree: keysFree, openSettings: openSettingsWindow)
                     .padding(.horizontal, 28)
                     .padding(.top, top + 10)
                 VStack(spacing: 0) {
@@ -430,24 +430,7 @@ struct FirstOpenView: View {
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
                         .padding(.top, 10)
-                    Group {
-                        if store.tracksWithoutAccount {
-                            // On one line while the field keeps room for a number; one under the other at large type.
-                            ViewThatFits(in: .horizontal) {
-                                HStack(spacing: 12) {
-                                    field(large: true).frame(minWidth: 320)
-                                    pasteButton(large: true).fixedSize()
-                                }
-                                VStack(spacing: 12) {
-                                    field(large: true)
-                                    pasteButton(large: true)
-                                }
-                            }
-                        } else {
-                            demoButton(large: true).frame(maxWidth: 420)
-                        }
-                    }
-                    .padding(.top, 30)
+                    FirstOpenAnswer(large: true, onAdd: onAdd).padding(.top, 30)
                     waysRow.padding(.top, 18)
                 }
                 .accessibilityElement(children: .contain)
@@ -530,15 +513,8 @@ struct FirstOpenView: View {
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.top, 8)
-                if store.tracksWithoutAccount {
-                    VStack(spacing: 10) {
-                        field(large: false)
-                        pasteButton(large: false)
-                    }
-                    .padding(.top, roomy ? 20 : 14)
-                } else {
-                    demoButton(large: false).padding(.top, 20)
-                }
+                FirstOpenAnswer(large: false, onAdd: onAdd)
+                    .padding(.top, roomy || !store.tracksWithoutAccount ? 20 : 14)
                 waysRow.padding(.top, roomy ? 16 : 12)
             }
             .accessibilityElement(children: .contain)
@@ -550,8 +526,133 @@ struct FirstOpenView: View {
         .frame(maxWidth: 560)
     }
 
+    /// Add's other ways, as Add shows them under its button (`AddWays`): what Peek adds by itself, where the server
+    /// offers it. A guest's Emails and ChatGPT sign in first. Never in the demo.
+    private var shownWays: [AddWay] {
+        store.isDemo ? [] : ways.shown(store: store, session: session, shopImport: shopImport)
+    }
+
+    /// "or let Peek add them" and the chips, where there are any; one under the other at the largest text sizes.
+    @ViewBuilder private var waysRow: some View {
+        let shown = shownWays
+        if !shown.isEmpty {
+            AddWaysRow(ways: shown, stacks: dynamicTypeSize.isAccessibilitySize, onPress: onWay)
+                .transition(.opacity)
+        }
+    }
+
+    /// Nothing stands over the screen: no sheet, no parcel link and not the sample's page.
+    private var keysFree: Bool { !covered && links.route == nil && !showingSample }
+
+    private func openSettingsWindow() {
+        #if os(macOS)
+        DeliveryAnalytics.shared.action("welcome-settings-open")
+        openSettings()
+        #else
+        // ⌘, reaches the button under a sheet of the screen as well: it waits for it.
+        guard !PlatformApplication.shared.windowCovered else { return }
+        DeliveryAnalytics.shared.action("welcome-settings-open")
+        showSettings()
+        #endif
+    }
+
+    private func status(_ parcel: Parcel) -> String {
+        [localizer.parcelStatus(parcel), localizer.parcelExpectedDay(parcel)].compactMap { $0 }.joined(separator: " · ")
+    }
+
+    /// The picture opens on the parcel's own page, picked up.
+    private func openSample() {
+        sample = FirstOpenJourney.delivered(localizer: localizer)
+        showingSample = true
+    }
+}
+
+/// The app's name, Settings, and the way back into an account. The parts of the first open are views of their own rather
+/// than properties of it: the types of one large view nest so deep that naming them took nearly all of the stack.
+private struct FirstOpenMasthead: View {
+    /// Nothing stands over the screen: no sheet, no parcel link and not the sample's page.
+    let keysFree: Bool
+    let openSettings: () -> Void
+    @EnvironmentObject private var session: SessionStore
+    @EnvironmentObject private var localizer: Localizer
+
+    var body: some View {
+        HStack {
+            PeekLockup().clearOfWindowControls()
+            Spacer()
+            HStack(spacing: 8) {
+                settingsButton
+                Button(localizer.text("arrival.signInTitle")) { session.showSignIn() }
+                    .drawnButton()
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(Brand.ink)
+                    .padding(.horizontal, 14)
+                    .frame(minHeight: 44)
+                    .background(Brand.paper.opacity(0.55), in: RoundedRectangle(cornerRadius: 12))
+                    .accessibilityIdentifier("welcome.signIn")
+            }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilitySortPriority(FirstOpenReading.masthead)
+    }
+
+    /// A gear on Sign in's paper: Settings before following anything, Import from shops with them. ⌘, presses it while
+    /// nothing stands over the screen, as it does the account's button. Counted as the screen shows
+    /// (`welcome-settings-shown`) and as it is pressed (`welcome-settings-open`).
+    private var settingsButton: some View {
+        Button(action: openSettings) {
+            Image(systemName: "gearshape")
+                .font(.body.weight(.medium))
+                .foregroundStyle(Brand.ink)
+                .frame(width: 44, height: 44)
+                .background(Brand.paper.opacity(0.55), in: RoundedRectangle(cornerRadius: 12))
+                .contentShape(RoundedRectangle(cornerRadius: 12))
+        }
+        .drawnButton()
+        #if os(iOS)
+        .keyboardShortcut(keysFree ? MenuKey.account : nil)
+        .focusedSceneValue(\.accountMenu, MenuBar.shown && keysFree ? AccountMenu(open: openSettings) : nil)
+        #endif
+        .accessibilityLabel(localizer.text("settings.title"))
+        .accessibilityIdentifier("welcome.settings")
+    }
+}
+
+/// What answers the question: the field and Paste and track, or the demo in a build without a server. `large` is an
+/// iPad's, on one line.
+private struct FirstOpenAnswer: View {
+    let large: Bool
+    let onAdd: (FirstParcelRequest) -> Void
+    @EnvironmentObject private var session: SessionStore
+    @EnvironmentObject private var store: ParcelStore
+    @EnvironmentObject private var localizer: Localizer
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    var body: some View {
+        if !store.tracksWithoutAccount {
+            demoButton.frame(maxWidth: large ? 420 : nil)
+        } else if large {
+            // On one line while the field keeps room for a number; one under the other at large type.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 12) {
+                    field.frame(minWidth: 320)
+                    pasteButton.fixedSize()
+                }
+                VStack(spacing: 12) {
+                    field
+                    pasteButton
+                }
+            }
+        } else {
+            VStack(spacing: 10) {
+                field
+                pasteButton
+            }
+        }
+    }
+
     /// It reads as the field it leads to: the sheet that takes a number, a link or a whole message.
-    private func field(large: Bool) -> some View {
+    private var field: some View {
         HStack(spacing: 6) {
             Button { onAdd(.type) } label: {
                 // A long placeholder takes a second line rather than being cut off, and at the largest text sizes as
@@ -585,7 +686,7 @@ struct FirstOpenView: View {
         .overlay { RoundedRectangle(cornerRadius: large ? 20 : 18, style: .continuous).strokeBorder(Brand.separator.opacity(0.3), lineWidth: 1) }
     }
 
-    private func pasteButton(large: Bool) -> some View {
+    private var pasteButton: some View {
         Button { paste() } label: {
             FirstParcelPrimaryLabel(title: localizer.text("landing.pasteAndTrack"), symbol: "doc.on.clipboard", large: large)
         }
@@ -593,95 +694,13 @@ struct FirstOpenView: View {
         .accessibilityIdentifier("welcome.paste")
     }
 
-    /// Add's other ways, as Add shows them under its button (`AddWays`): what Peek adds by itself, where the server
-    /// offers it. A guest's Emails and ChatGPT sign in first. Never in the demo.
-    private var shownWays: [AddWay] {
-        store.isDemo ? [] : ways.shown(store: store, session: session, shopImport: shopImport)
-    }
-
-    /// "or let Peek add them" and the chips, where there are any; one under the other at the largest text sizes.
-    @ViewBuilder private var waysRow: some View {
-        let shown = shownWays
-        if !shown.isEmpty {
-            AddWaysRow(ways: shown, stacks: dynamicTypeSize.isAccessibilitySize, onPress: onWay)
-                .transition(.opacity)
-        }
-    }
-
     /// A build without a server has only its demo to show.
-    private func demoButton(large: Bool) -> some View {
+    private var demoButton: some View {
         Button { session.enterDemo() } label: {
             FirstParcelPrimaryLabel(title: localizer.text("welcome.demo"), symbol: nil, large: large)
         }
         .buttonStyle(TactileButtonStyle())
         .accessibilityIdentifier("welcome.demo")
-    }
-
-    /// The app's name, Settings, and the way back into an account.
-    private var masthead: some View {
-        HStack {
-            PeekLockup().clearOfWindowControls()
-            Spacer()
-            HStack(spacing: 8) {
-                settingsButton
-                Button(localizer.text("arrival.signInTitle")) { session.showSignIn() }
-                    .drawnButton()
-                    .font(.subheadline.weight(.medium))
-                    .foregroundStyle(Brand.ink)
-                    .padding(.horizontal, 14)
-                    .frame(minHeight: 44)
-                    .background(Brand.paper.opacity(0.55), in: RoundedRectangle(cornerRadius: 12))
-                    .accessibilityIdentifier("welcome.signIn")
-            }
-        }
-        .accessibilityElement(children: .contain)
-        .accessibilitySortPriority(FirstOpenReading.masthead)
-    }
-
-    /// A gear on Sign in's paper: Settings before following anything, Import from shops with them. ⌘, presses it while
-    /// nothing stands over the screen, as it does the account's button. Counted as the screen shows
-    /// (`welcome-settings-shown`) and as it is pressed (`welcome-settings-open`).
-    private var settingsButton: some View {
-        Button(action: openSettingsWindow) {
-            Image(systemName: "gearshape")
-                .font(.body.weight(.medium))
-                .foregroundStyle(Brand.ink)
-                .frame(width: 44, height: 44)
-                .background(Brand.paper.opacity(0.55), in: RoundedRectangle(cornerRadius: 12))
-                .contentShape(RoundedRectangle(cornerRadius: 12))
-        }
-        .drawnButton()
-        #if os(iOS)
-        .keyboardShortcut(keysFree ? MenuKey.account : nil)
-        .focusedSceneValue(\.accountMenu, MenuBar.shown && keysFree ? AccountMenu(open: openSettingsWindow) : nil)
-        #endif
-        .accessibilityLabel(localizer.text("settings.title"))
-        .accessibilityIdentifier("welcome.settings")
-    }
-
-    /// Nothing stands over the screen: no sheet, no parcel link and not the sample's page.
-    private var keysFree: Bool { !covered && links.route == nil && !showingSample }
-
-    private func openSettingsWindow() {
-        #if os(macOS)
-        DeliveryAnalytics.shared.action("welcome-settings-open")
-        openSettings()
-        #else
-        // ⌘, reaches the button under a sheet of the screen as well: it waits for it.
-        guard !PlatformApplication.shared.windowCovered else { return }
-        DeliveryAnalytics.shared.action("welcome-settings-open")
-        showSettings()
-        #endif
-    }
-
-    private func status(_ parcel: Parcel) -> String {
-        [localizer.parcelStatus(parcel), localizer.parcelExpectedDay(parcel)].compactMap { $0 }.joined(separator: " · ")
-    }
-
-    /// The picture opens on the parcel's own page, picked up.
-    private func openSample() {
-        sample = FirstOpenJourney.delivered(localizer: localizer)
-        showingSample = true
     }
 
     private func paste() {

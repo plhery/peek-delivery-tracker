@@ -8099,6 +8099,42 @@ extension ParcelLogicTests {
         XCTAssertEqual(fleet(), rolled)
     }
 
+    /// An iPad's first open leaves room on the main thread's stack. As one large view it took nearly all of it in a debug
+    /// build, whose tests then ended without a word: a new part of the screen is a view of its own.
+    @MainActor func testTheFirstOpenLeavesRoomOnTheStack() async throws {
+        let localizer = Localizer()
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let suite = "first-open-stack-\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let configuration = AppConfiguration(mode: .api, apiBaseURL: URL(string: "https://render.test")!,
+                                             supabaseURL: URL(string: "https://render.test"), supabasePublishableKey: "render",
+                                             googleAuthEnabled: false, appleAuthEnabled: false, emailOTPEnabled: true,
+                                             appGroupIdentifier: "render.test")
+        let session = SessionStore(configuration: configuration, defaults: defaults, persistence: MemorySessionPersistence())
+        await session.bootstrap()
+        XCTAssertTrue(session.isGuest)
+        let host = UIHostingController(rootView: FirstOpenView(covered: false) { _ in }
+            .environmentObject(session)
+            .environmentObject(ParcelStore(configuration: configuration, session: session, localizer: localizer,
+                                           device: DeviceParcels(client: nil, storage: RenderTestStorage())))
+            .environmentObject(localizer)
+            .environmentObject(ParcelLinkStore(defaults: defaults, configuration: configuration)))
+        let window = UIWindow(windowScene: scene)
+        let container = UIViewController()
+        window.rootViewController = container
+        container.addChild(host)
+        host.view.frame = CGRect(x: 0, y: 0, width: 1032, height: 1376)
+        container.view.addSubview(host.view)
+        host.didMove(toParent: container)
+        window.isHidden = false
+        defer { window.isHidden = true }
+        let depth = mainStackDepth { host.view.layoutIfNeeded() }
+        // It draws, and in less than 900 of the thread's 1,024 KB.
+        XCTAssertGreaterThan(depth, 200 * 1024)
+        XCTAssertLessThan(depth, 900 * 1024)
+    }
+
     func testTheWelcomePictureGrowsByWhatItsWordsOutgrow() {
         // At the usual text size it keeps the height the screen leaves it, and the route its place.
         let usual = FirstOpenHeroLayout(fits: 446, top: 62, masthead: 44, caption: 108)
@@ -9588,6 +9624,20 @@ extension XCTestCase {
         let was = get()
         set(true)
         return { set(was) }
+    }
+
+    /// How much of the main thread's stack is taken where `work` goes deepest, in bytes.
+    @MainActor func mainStackDepth(_ work: () -> Void) -> Int {
+        let top = UInt(bitPattern: pthread_get_stackaddr_np(pthread_self()))
+        let end = top - UInt(pthread_get_stacksize_np(pthread_self()))
+        var mark = 0
+        let here = withUnsafeMutablePointer(to: &mark) { UInt(bitPattern: $0) }
+        // Nothing uses the stack past this call: it is wiped, and the farthest word written since is the deepest.
+        memset(UnsafeMutableRawPointer(bitPattern: end), 0, Int(here - 64 * 1024 - end))
+        work()
+        var word = end
+        while word < here, UnsafePointer<UInt>(bitPattern: word)?.pointee == 0 { word += UInt(MemoryLayout<UInt>.stride) }
+        return Int(top - word)
     }
 
     /// What a screen reader finds in `view`, in order.

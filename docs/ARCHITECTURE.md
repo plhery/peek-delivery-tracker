@@ -777,8 +777,8 @@ Key server modules:
     for following to help. Only the past counts, in the languages of the Gmail filter
     (`inboundEmail/delivered.ts`), as does a carrier's word that the reader collected it: a delivery to
     come, one that failed and one to a pickup point are read as on the way. Those words count in the language the subject says
-    delivered in, and a pickup network's name (Packstation, Amazon Hub) in any, so a shop
-    whose name is another language's word for a pickup point is just a name. A parcel it
+    delivered in, and the names of pickup networks and points (Packstation, Amazon Hub,
+    point de retrait) in any, so a shop called "Oficina" is just a name in a German subject. A parcel it
     names that the account follows is named as above.
   - A followed parcel an email names is checked at once, as a refresh is, since the email can
     tell of news before the schedule does. A carrier's word of a delivery always checks it;
@@ -1180,8 +1180,9 @@ Key server modules:
     own ([served.ts](../src/server/shopImport/served.ts)). The server's own fields stay
     the server's: a reading never changes them. Shops word a parcel's arrival in a locker or
     at a pickup point as a delivery ("Delivered to Amazon Locker"): it reads as ready for
-    pickup where the page says the parcel waits, where the words name a pickup network, and
-    where a check had it waiting afterwards.
+    pickup where the page says the parcel waits, where the words name a pickup network or
+    point, and where a check had it waiting afterwards. A page that says it was collected
+    ends it, whatever its newest update names.
   - A parcel's return is kept apart from its scans too (`packages.shop_return`: when each step
     was first read, in the shop's words), whoever follows the parcel, so it notifies nothing.
     It is served as `shop.returned` and as rows after the others: the parcel says "Return in

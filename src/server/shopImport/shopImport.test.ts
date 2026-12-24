@@ -246,8 +246,23 @@ describe('a reading', () => {
         update('2026-12-12T09:00:00+01:00', 'Collected from Amazon Locker', { stage: 'delivered' }))).toEqual(['delivered', 'ready_for_pickup', 'delivered']);
     });
 
+    it.each(['Livré au point de collecte Amazon', 'Livré dans un point relais', 'Zugestellt an Amazon Abholstation', 'Am Abholort zugestellt',
+      'Consegnato al punto di ritiro Amazon', 'Entregado en el punto de recogida de Amazon', 'Entregue no ponto de recolha', 'Entregue no ponto de retirada', 'Bezorgd bij een afhaalpunt',
+      'Dostarczono do punktu odbioru', 'Levererat till utlämningsställe'])('keeps "%s" a wait too, by the pickup point it names', (words) => {
+      expect(stages('DELIVERED', update('2026-12-11T11:28:00+01:00', words, { stage: 'delivered' }))).toEqual(['ready_for_pickup', 'ready_for_pickup']);
+    });
+
+    it('ends one its page says was collected, though its newest update is still the drop-off', () => {
+      const dropOff = update('2026-12-11T11:28:00+01:00', 'Livré au point de collecte Amazon', { stage: 'delivered' });
+      expect(stages('PICKED_UP', update('2026-12-11T10:17:00+01:00', 'En cours de livraison', { stage: 'out_for_delivery' }), dropOff))
+        .toEqual(['delivered', 'out_for_delivery', 'delivered']);
+      expect(stages('PICKED_UP', update('2026-12-11T11:28:00+01:00', 'Available for pickup', { stage: 'ready_for_pickup' }))[0]).toBe('delivered');
+      expect(stages('DELIVERED', dropOff, update('2026-12-12T09:00:00+01:00', 'Récupéré par le client', { stage: 'delivered' })))
+        .toEqual(['delivered', 'ready_for_pickup', 'delivered']);
+    });
+
     it.each(['Delivered near the front door or porch', 'Livré dans la boite aux lettres', 'Return started: drop it off at an Amazon Locker',
-      'Retiré par le client au locker'])('leaves "%s" as it was read', (words) => {
+      'Retiré par le client au locker', 'Recogido por el cliente en el punto de recogida'])('leaves "%s" as it was read', (words) => {
       expect(stages('DELIVERED', update('2026-12-11T11:28:00+01:00', words, { stage: 'delivered' }))).toEqual(['delivered', 'delivered']);
     });
   });

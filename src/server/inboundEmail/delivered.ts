@@ -14,8 +14,8 @@ import 'server-only';
  * carrier may thank the reader for collecting it ("Thanks for collecting your parcel") or name the collection as done
  * ("Retrait effectué: colis de …").
  *
- * Those other words are read in the language the subject says "delivered" in, and the pickup networks' names in any: a
- * shop called "Oficina" or "Collection" in a German subject is no pickup point.
+ * Those other words are read in the language the subject says "delivered" in, and the names of pickup networks and
+ * points in any: a shop called "Oficina" or "Collection" in a German subject is no pickup point.
  */
 
 interface Wording {
@@ -54,42 +54,42 @@ const WORDINGS: Record<string, Wording> = {
     done: String.raw`zugestellt|geliefert|ausgeliefert|zustellung\s+erfolgt|zustellung\s+erfolgreich|abgelegt|liegt\s+am\s+(?:gew[üu]nschten\s+|vereinbarten\s+)?ablageort`,
     before: String.raw`wird|werden|wirst|würde|soll|sollte|sollen|kann|konnte|könnte|können|nicht|kein|keine|nie|bald|voraussichtlich|morgen|kostenlos|schnell|${AN_DEN_BOTEN}`,
     after: String.raw`werden|in\s+\d+\p{L}*|innerhalb|zwischen|morgen|bis|${AN_DEN_BOTEN}`,
-    pickup: String.raw`filiale|postfiliale|abholstation|paketstation|abholung|abholpunkt|paketbox`,
+    pickup: String.raw`filiale|postfiliale|paketstation|abholung|paketbox`,
     transit: String.raw`unterwegs|versandt|verschickt|versendet|in\s+zustellung|auf\s+dem\s+weg|bestellbestätigung|bestellung\s+bestätigt|kommt\s+(?:heute|morgen)`,
   },
   fr: {
     done: String.raw`livrée?s?|distribuée?s?|(?:livraison|distribution)\s+(?:effectu[ée]e|r[ée]ussie)|retrait\s+effectu[ée]e?`,
     before: String.raw`sera|seront|serait|va|vont|être|pas|jamais|doit|doivent|devrait|peut|pourra|bientôt|prochainement`,
     after: String.raw`en\s+\d+\p{L}*|sous\s+\d+\p{L}*|demain|entre|d['’]ici|gratuitement|offerte?|(?:au|à\s+(?:la|notre|votre))\s+(?:transporteur|coursier|poste)|(?:à|chez)\s+${CARRIERS}`,
-    pickup: String.raw`relais|point\s+(?:de\s+)?retrait|consigne|bureau\s+de\s+poste|casier|point\s+colis`,
+    pickup: String.raw`relais|consigne|bureau\s+de\s+poste|casier|point\s+colis`,
     transit: String.raw`expédiée?s?|en\s+cours\s+de\s+livraison|en\s+cours\s+d['’]acheminement|en\s+route|en\s+chemin|commande\s+confirmée|confirmation\s+de\s+(?:votre\s+)?commande|arrive(?:nt)?\s+(?:aujourd['’]hui|demain)|arrivera|arriveront`,
   },
   it: {
     done: String.raw`consegnat[oaie]|recapitat[oaie]|(?:consegna|distribuzione)\s+effettuata`,
     before: String.raw`sarà|saranno|verrà|verranno|viene|vengono|non|essere|può|potrebbe|deve|dovrebbe|presto|domani`,
     after: String.raw`in\s+\d+\p{L}*|entro|tra|fra|domani|gratis|gratuitamente|al\s+(?:nostro\s+)?(?:corriere|vettore|trasportatore)|allo\s+spedizioniere|a(?:lle)?\s+${CARRIERS}`,
-    pickup: String.raw`punto\s+(?:di\s+)?ritiro|ufficio\s+postale|punto\s+poste|edicola|tabaccheria`,
+    pickup: String.raw`ufficio\s+postale|punto\s+poste|edicola|tabaccheria`,
     transit: String.raw`spedit[oaie]|in\s+consegna|in\s+transito|in\s+viaggio|ordine\s+confermato|conferma\s+(?:dell['’]\s*|d['’]\s*)ordine|arriva(?:no)?\s+(?:oggi|domani)|arriverà|arriveranno|in\s+arrivo`,
   },
   es: {
     done: String.raw`entregad[oa]s?|entrega\s+(?:realizada|efectuada|completada)`,
     before: String.raw`será|serán|sería|va|van|ser|siendo|no|puede|podrá|debe|debería|pronto|mañana`,
     after: String.raw`en\s+\d+\p{L}*|entre|mañana|gratis|antes|a(?:l|\s+la|\s+nuestr[oa])\s+(?:transportista|repartidor|mensajer[oa]|mensajería|courier|(?:agencia|empresa)\s+de\s+(?:transportes?|mensajería))|a\s+${CARRIERS}`,
-    pickup: String.raw`punto\s+(?:de\s+)?recogida|punto\s+pack|oficina|taquilla|consigna`,
+    pickup: String.raw`punto\s+pack|oficina|taquilla|consigna`,
     transit: String.raw`enviad[oa]s?|en\s+reparto|en\s+camino|en\s+tránsito|pedido\s+confirmado|confirmación\s+(?:de(?:l)?\s+)?pedido|llega(?:n)?\s+(?:hoy|mañana)|llegará|llegarán`,
   },
   pt: {
     done: String.raw`entregues?|entrega\s+(?:efetuada|realizada|conclu[íi]da)`,
     before: String.raw`será|serão|seria|vai|vão|ser|sendo|não|pode|poderá|deve|deverá|breve|amanhã`,
     after: String.raw`em\s+\d+\p{L}*|entre|amanhã|grátis|até|(?:à|ao|aos)\s+(?:noss[oa]\s+)?(?:transportadora?|estafeta|courier|empresa\s+de\s+transportes?|${CARRIERS})`,
-    pickup: String.raw`ponto\s+(?:de\s+)?(?:recolha|retirada)|cacifo|loja|ag[eê]ncia`,
+    pickup: String.raw`cacifo|loja|ag[eê]ncia`,
     transit: String.raw`enviad[oa]s?|expedid[oa]s?|em\s+trânsito|a\s+caminho|em\s+distribuição|saiu\s+para\s+entrega|pedido\s+confirmado|chega(?:m)?\s+(?:hoje|amanhã)|chegará|chegarão`,
   },
   nl: {
     done: String.raw`bezorgd|geleverd|afgeleverd`,
     before: String.raw`wordt|worden|zal|zullen|zou|kan|kon|konden|moet|niet|geen|nooit|binnenkort|morgen|gratis|${AAN_DE_BEZORGER}`,
     after: String.raw`worden|wordt|in\s+\d+\p{L}*|binnen|tussen|morgen|${AAN_DE_BEZORGER}`,
-    pickup: String.raw`afhaalpunt|servicepunt|pakketpunt|ophaalpunt|postnl-punt|pakketautomaat`,
+    pickup: String.raw`servicepunt|pakketpunt|postnl-punt|pakketautomaat`,
     transit: String.raw`verzonden|onderweg|verstuurd|bestelling\s+bevestigd|orderbevestiging`,
   },
   pl: {
@@ -116,10 +116,12 @@ const WORDINGS: Record<string, Wording> = {
 };
 
 /**
- * Pickup networks' names and the words for them that every language borrows: "in die Packstation", "au locker",
- * "en el punto pick-up", "do Paczkomatu".
+ * Pickup networks' names and the words for them that every language borrows ("in die Packstation", "au locker", "en el
+ * punto pick-up", "do Paczkomatu"), and each language's own word for a pickup point, which means nothing else in another.
  */
-const PICKUP_NAMES = String.raw`pick[ -]?up|lockers?|parcel\s?shop|paketshop|packstation|access\s+point|service\s?point|amazon\s+hub|hub\s+counter|relay|fermopoint|citypaq|payshop|paczkoma\p{L}*`;
+const PICKUP_NAMES = String.raw`pick[ -]?up|lockers?|parcel\s?shop|paketshop|packstation|access\s+point|service\s?point|amazon\s+hub|hub\s+counter|relay|fermopoint|citypaq|payshop|paczkoma\p{L}*`
+  + String.raw`|abhol(?:station|punkt|ort)|points?\s+(?:de\s+)?(?:retrait|collecte|relais)|punto\s+(?:di\s+)?ritiro|punto\s+(?:de\s+)?recogida`
+  + String.raw`|ponto\s+(?:de\s+)?(?:recolha|retirada|coleta)|(?:afhaal|ophaal)(?:punt|locatie)|punk(?:t|tu|cie)\s+odbioru|(?:utlämnings|upphämtnings)(?:ställe|plats)`;
 
 /** Chinese writes no spaces: "已签收" and "派送成功" say it arrived, and nothing before them in their part may say otherwise. */
 const CHINESE = {
@@ -133,7 +135,7 @@ const CHINESE = {
 const words = (list: string) => new RegExp(String.raw`(?<![\p{L}\p{N}])(?:${list})(?![\p{L}\p{N}])`, 'iu');
 const PICKUP_NAMED = words(PICKUP_NAMES);
 
-/** Whether a text in any language names a pickup network or its lockers (`PICKUP_NAMES`): "Zugestellt an Amazon Locker". */
+/** Whether a text in any language names a pickup network, its lockers or a pickup point (`PICKUP_NAMES`): "Zugestellt an Amazon Locker". */
 export const namesPickupNetwork = (text: string): boolean => PICKUP_NAMED.test(text);
 
 const READ = Object.values(WORDINGS).map((wording) => ({

@@ -84,7 +84,7 @@ Oficjalne kanały podane na `elta.gr` i `elta-courier.gr`:
 
 ## Śledzenie przesyłek ELTA w Peek
 
-Dla numeru zakończonego na `GR` z poprawną cyfrą kontrolną [Peek](/) od razu odpytuje ELTA (oraz [Chronopost](carrier:chronopost)) i wyświetla „ELTA Hellenic Post ma tę przesyłkę.”, gdy ELTA zna kod, albo „Jeszcze nie znaleziono u: … Peek będzie sprawdzać dalej po dodaniu.”. Przy błędnej cyfrze kontrolnej (`RR482910570GR`) ELTA nie jest odpytywana, a ręczny wybór informuje, że przewoźnik „nie wydaje takich numerów”: sprawdź numer u nadawcy. Niemiecki 12-cyfrowy kod wpisany sam trafia do innych firm — użyj „Zmień” (lub „Zmień przewoźnika”) albo wklej link ze strony `elta.gr` lub `elta-courier.gr` („Wykryty przewoźnik”).
+Numer zakończony na `GR` z poprawną cyfrą kontrolną [Peek](/) prawie zawsze od razu przypisuje do ELTA; tylko przy kilku prefiksach, na przykład zaczynających się od `U`, najpierw pyta ELTA. Przy błędnej cyfrze kontrolnej (`RR482910570GR`) ELTA nie jest odpytywana, a ręczny wybór informuje, że przewoźnik „nie wydaje takich numerów”: sprawdź numer u nadawcy. Niemiecki 12-cyfrowy kod wpisany sam trafia do innych firm — użyj „Zmień” (lub „Zmień przewoźnika”) albo wklej link ze strony `elta.gr` lub `elta-courier.gr` („Wykryty przewoźnik”).
 
 Zagraniczną przesyłkę pocztową Peek śledzi najpierw u poczty nadania; gdy wskaże ona Grecję jako kraj docelowy (albo nie poda celu, a jesteś w Grecji), Peek odpytuje pod tym samym numerem również ELTA i przełącza na nią po pojawieniu się nowego skanu, zachowując wcześniejszą historię (możesz też od razu wybrać ELTA przez „Zmień”).
 

@@ -3,7 +3,7 @@ title: Ukrposhta tracking: Ukraine Post numbers and statuses
 description: Track a Ukrposhta (Ukraine Post) parcel in English: 13-digit and UA number formats, status meanings, customs and branch pickup, UK/international hand-offs.
 slug: ukrposhta-tracking
 published: 2026-10-13
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Ukrposhta (Укрпошта) is Ukraine's national post. Track a parcel in English by pasting the number in the box above, on track.ukrposhta.ua, or in the Ukrposhta app: 13 digits within Ukraine, or two letters, nine digits and two letters to or from abroad (`UA` when posted in Ukraine). For parcels moving to or from abroad, Peek can also follow the hand-off with the partner post under the same international number.
@@ -63,7 +63,7 @@ As read on track.ukrposhta.ua on 15 December 2026, Ukrposhta gives the email ukr
 
 ## Tracking Ukrposhta with Peek
 
-For 13 digits with Ukrposhta's check digit, [Peek](/) asks Ukrposhta alongside other carriers whose 13-digit shapes fit, and shows Ukrposhta, marked "has this parcel", when only Ukrposhta knows it; if another carrier knows it too, you choose between them. A 13-digit number with a wrong check digit isn't offered to Ukrposhta: pick Ukrposhta with "Change". A number starting C, E, L or R and ending `UA` is named as Ukrposhta's straight away ("Detected carrier") when its check digit is valid; for a valid one starting with another letter, Peek asks Ukrposhta and [Chronopost](carrier:chronopost), and if neither knows it yet, keeps checking after you add it. A track.ukrposhta.ua link with the number in it always names Ukrposhta.
+For 13 digits with Ukrposhta's check digit, [Peek](/) asks Ukrposhta alongside other carriers whose 13-digit shapes fit, and shows Ukrposhta, marked "has this parcel", when only Ukrposhta knows it; if another carrier knows it too, you choose between them. A 13-digit number with a wrong check digit isn't offered to Ukrposhta: pick Ukrposhta with "Change". A number starting C, E, L or R and ending `UA` is named as Ukrposhta's straight away ("Detected carrier") when its check digit is valid; for a valid one starting with another letter, Peek asks Ukrposhta, and if Ukrposhta doesn't know it yet, keeps checking after you add it. A track.ukrposhta.ua link with the number in it always names Ukrposhta.
 
 A number from another country's post isn't offered to Ukrposhta. When the item is heading to Ukraine, Peek can follow it to Ukrposhta, or you can pick "Ukrposhta" with "Change".
 

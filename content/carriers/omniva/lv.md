@@ -100,7 +100,7 @@ Zvanot turi pa rokai sūtījuma numuru. Par pašu pasūtījumu jautā veikalam.
 
 Numuru, kas sākas ar `JJEE` (abās formās), [Peek](/) uzreiz piesaista Omniva. Der arī mana.omniva.lv izsekošanas saites (`/track/` un numurs). Pasta indekss nav vajadzīgs.
 
-Arī numuru, kas beidzas ar `EE`, sākas ar C, R, E vai L (bet ne CR, CV vai RO) un kam ir pareizs kontrolcipars, Peek pēc formas uzreiz piesaista Omniva. Ja burti ir citi, Peek uzreiz jautā Omniva un [Chronopost](carrier:chronopost), vai tiem ir šāds sūtījums. Ja Omniva to atrod, redzēsi „Omniva has this parcel.“; ja vēl ne, pievienoto sūtījumu Peek meklēs arī turpmāk, aizvien retāk. Par numuru ar nepareizu kontrolciparu Peek Omniva neprasa un to neizseko arī tad, ja Omniva izvēlies pats: pārbaudi, vai numurā nav kļūdas.
+Arī numuru, kas beidzas ar `EE`, sākas ar C, R, E vai L (bet ne CR, CV vai RO) un kam ir pareizs kontrolcipars, Peek pēc formas uzreiz piesaista Omniva. Ja burti ir citi, Peek uzreiz jautā Omniva, vai tai ir šāds sūtījums. Ja Omniva to atrod, redzēsi „Omniva has this parcel.“; ja vēl ne, pievienoto sūtījumu Peek meklēs arī turpmāk, aizvien retāk. Par numuru ar nepareizu kontrolciparu Peek Omniva neprasa un to neizseko arī tad, ja Omniva izvēlies pats: pārbaudi, vai numurā nav kļūdas.
 
 Sūtījumu ar citas valsts pasta numuru Peek izsekos pie Omniva, ja izvēlēsies Omniva ar „Change“ (jau pievienotam sūtījumam – ar „Change carrier“) vai ielīmēsi Omniva izsekošanas saiti. Ja šāds sūtījums ceļo uz Latviju, piegādes posmu Peek pats meklē tikai pie Latvijas Pasta, ne pie Omniva.
 

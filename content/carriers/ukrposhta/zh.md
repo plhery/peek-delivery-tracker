@@ -63,7 +63,7 @@ Ukrposhta 的邮箱为 `ukrposhta@ukrposhta.ua`；其[客服中心页面](https:
 
 ## 使用 Peek 跟踪 Ukrposhta 包裹
 
-对于符合 Ukrposhta 校验位的 13 位数字单号，[Peek](/) 会向 Ukrposhta 发起查询（若同时符合 iMile 等其他快递公司的格式，也会一并询问），当仅 Ukrposhta 查有记录时显示“Ukrposhta 有这个包裹的记录。”如果另一家快递公司也查得到，则由你自行选择。校验位不正确的 13 位数字不会归到 Ukrposhta，可在添加时点击“更换”手动选择 Ukrposhta。以 `C`、`E`、`L` 或 `R` 开头、以 `UA` 结尾且校验位有效的单号会直接识别为 Ukrposhta；校验位有效但以其他字母开头的 `UA` 单号，Peek 会同时查询 Ukrposhta 和 [Chronopost](carrier:chronopost)，若暂均无记录，则在添加后继续查询。粘贴含单号的 track.ukrposhta.ua 链接也会直接识别为 Ukrposhta。
+对于符合 Ukrposhta 校验位的 13 位数字单号，[Peek](/) 会向 Ukrposhta 发起查询（若同时符合 iMile 等其他快递公司的格式，也会一并询问），当仅 Ukrposhta 查有记录时显示“Ukrposhta 有这个包裹的记录。”如果另一家快递公司也查得到，则由你自行选择。校验位不正确的 13 位数字不会归到 Ukrposhta，可在添加时点击“更换”手动选择 Ukrposhta。以 `C`、`E`、`L` 或 `R` 开头、以 `UA` 结尾且校验位有效的单号会直接识别为 Ukrposhta；校验位有效但以其他字母开头的 `UA` 单号，Peek 会查询 Ukrposhta，若暂无记录，则在添加后继续查询。粘贴含单号的 track.ukrposhta.ua 链接也会直接识别为 Ukrposhta。
 
 其他国家邮政的单号不会直接分配给 Ukrposhta。当包裹发往乌克兰时，Peek 可以接着在 Ukrposhta 跟踪，你也可以点击“更换”手动选择“Ukrposhta”。
 

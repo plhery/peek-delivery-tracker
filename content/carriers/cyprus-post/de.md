@@ -59,7 +59,7 @@ Bewegt sich das Tracking nicht mehr, lies [Sendungsverfolgung aktualisiert sich 
 
 ## Sendungen von Cyprus Post mit Peek verfolgen
 
-Bei einer Postnummer auf `CY` mit gültiger Prüfziffer fragt [Peek](/) Cyprus Post und [Chronopost](carrier:chronopost) gleichzeitig ab und zeigt „Cyprus Post hat dieses Paket.“, sobald Cyprus Post sie kennt, oder „Bei … noch nicht gefunden. Peek prüft nach dem Hinzufügen weiter.“. Bei falscher Prüfziffer fragt Peek Cyprus Post gar nicht an, selbst wenn du den Dienst über „Ändern“ wählst: prüfe die Nummer beim Absender. Ein Link von cypruspost.post funktioniert, sofern er die Nummer enthält.
+Eine Postnummer auf `CY`, die mit C, E, L oder R beginnt und deren Prüfziffer stimmt, ordnet [Peek](/) sofort Cyprus Post zu; bei fast allen anderen Buchstaben fragt es Cyprus Post und prüft nach dem Hinzufügen weiter, falls die Nummer dort noch fehlt. Bei falscher Prüfziffer fragt Peek Cyprus Post gar nicht an, selbst wenn du den Dienst über „Ändern“ wählst: prüfe die Nummer beim Absender. Ein Link von cypruspost.post funktioniert, sofern er die Nummer enthält.
 
 Bei Sendungen aus dem Ausland fragt Peek nach Möglichkeit zuerst die ausgebende Post – etwa [ELTA](carrier:elta) für `…GR` – oder Tracking-Dienste. Der Tracker von Cyprus Post nimmt diese Nummern ebenfalls an: wähle „Cyprus Post“ über „Ändern“. Peek probiert Cyprus Post auch selbstständig aus, wenn die ausländische Post Zypern als Ziel nennt oder du die Nummer ohne Zielangabe aus Zypern hinzufügst, und wechselt, sobald Cyprus Post mindestens ebenso aktuelle Scans hat. Peek fragt Cyprus Post nur für 13-stellige Nummern an. Unsicher beim Paketdienst? Füge die Nummer trotzdem ein: Peek unterstützt über 5.500 Paketdienste.
 

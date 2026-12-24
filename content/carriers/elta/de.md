@@ -84,7 +84,7 @@ Offizielle Kanäle laut `elta.gr` und `elta-courier.gr`:
 
 ## ELTA-Pakete mit Peek verfolgen
 
-Bei einer `GR`-Nummer mit gültiger Prüfziffer fragt [Peek](/) sofort ELTA (und [Chronopost](carrier:chronopost)) ab und zeigt „ELTA Hellenic Post hat dieses Paket.“, sobald ELTA die Nummer kennt, oder „Bei … noch nicht gefunden. Peek prüft nach dem Hinzufügen weiter.“. Mit falscher Prüfziffer (`RR482910570GR`) wird ELTA nicht abgefragt und manuelles Auswählen meldet, dass der Dienst „vergibt keine Nummern wie diese“: Prüfe die Nummer beim Absender. Ein 12-stelliger Code aus Deutschland wird allein getippt anderen Paketdiensten zugeordnet – wähle ELTA über „Ändern“ (bzw. „Paketdienst ändern“) oder füge einen Link von `elta.gr` oder `elta-courier.gr` ein („Erkannter Paketdienst“).
+Eine `GR`-Nummer mit gültiger Prüfziffer ordnet [Peek](/) fast immer sofort ELTA zu; nur bei wenigen Präfixen, etwa mit `U` am Anfang, fragt es zuerst bei ELTA nach. Mit falscher Prüfziffer (`RR482910570GR`) wird ELTA nicht abgefragt und manuelles Auswählen meldet, dass der Dienst „vergibt keine Nummern wie diese“: Prüfe die Nummer beim Absender. Ein 12-stelliger Code aus Deutschland wird allein getippt anderen Paketdiensten zugeordnet – wähle ELTA über „Ändern“ (bzw. „Paketdienst ändern“) oder füge einen Link von `elta.gr` oder `elta-courier.gr` ein („Erkannter Paketdienst“).
 
 Eine Postsendung aus dem Ausland verfolgt Peek zuerst bei der Aufgabepost; nennt diese Griechenland als Ziel (oder kein Ziel, während du in Griechenland bist), fragt Peek mit derselben Nummer auch ELTA ab und wechselt dorthin, sobald ein aktueller Scan vorliegt, wobei der frühere Verlauf erhalten bleibt (über „Ändern“ kannst du sofort zu ELTA wechseln).
 

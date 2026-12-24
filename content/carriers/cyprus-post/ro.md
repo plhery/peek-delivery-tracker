@@ -59,7 +59,7 @@ Dacă urmărirea s-a oprit, vezi [urmărire care nu se actualizează](guide:trac
 
 ## Urmărirea coletelor Cyprus Post cu Peek
 
-Pentru un număr poștal internațional terminat în `CY` cu cifră de control corectă, [Peek](/) verifică Cyprus Post și [Chronopost](carrier:chronopost) și afișează „Cyprus Post has this parcel.” când Cyprus Post cunoaște numărul, sau „Not found at … yet. Peek will keep checking after you add it.” Cu o cifră de control greșită, Peek nu interoghează Cyprus Post nici dacă o alegi cu „Change”: verifică numărul cu expeditorul. Un link cypruspost.post funcționează atunci când conține numărul.
+Dacă un număr poștal internațional terminat în `CY` cu cifră de control corectă începe cu C, E, L sau R, [Peek](/) recunoaște imediat Cyprus Post; la aproape toate celelalte litere întreabă Cyprus Post și, dacă nu îl cunoaște încă, continuă să verifice după ce îl adaugi. Cu o cifră de control greșită, Peek nu interoghează Cyprus Post nici dacă o alegi cu „Change”: verifică numărul cu expeditorul. Un link cypruspost.post funcționează atunci când conține numărul.
 
 Pentru o trimitere expediată din străinătate, Peek interoghează mai întâi poșta care a emis codul acolo unde poate — cum ar fi [ELTA](carrier:elta) pentru `…GR` — sau servicii de urmărire. Sistemul Cyprus Post acceptă și aceste numere: alege „Cyprus Post” prin „Change”. Peek încearcă singur Cyprus Post atunci când poșta străină indică destinația Cipru sau, dacă nu precizează destinația, când îl adaugi din Cipru, și comută de îndată ce Cyprus Post are scanări la fel de recente ca poșta străină. Peek întreabă Cyprus Post doar despre numere de 13 caractere. Nu ești sigur de curier? Lipește numărul oricum: Peek urmărește peste 5.500 de curieri.
 

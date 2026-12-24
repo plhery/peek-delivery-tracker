@@ -59,7 +59,7 @@ Se il tracciamento è fermo, consulta [tracciamento che non si aggiorna](guide:t
 
 ## Tracciare spedizioni Cyprus Post con Peek
 
-Per un numero postale che termina con `CY` e cifra di controllo valida, [Peek](/) interroga insieme Cyprus Post e [Chronopost](carrier:chronopost), mostrando «Cyprus Post ha questo pacco.» quando Cyprus Post lo conosce, oppure «Non ancora trovato presso… Peek continuerà a controllare dopo l’aggiunta.». Con una cifra di controllo errata Peek non interroga Cyprus Post neppure selezionandolo con «Cambia»: verifica il numero con il mittente. Un link di cypruspost.post funziona quando contiene il numero.
+Se un numero postale che termina con `CY` inizia con C, E, L o R e ha una cifra di controllo valida, [Peek](/) lo assegna subito a Cyprus Post; con quasi tutte le altre lettere interroga Cyprus Post e, se non lo conosce ancora, continua a controllare dopo l’aggiunta. Con una cifra di controllo errata Peek non interroga Cyprus Post neppure selezionandolo con «Cambia»: verifica il numero con il mittente. Un link di cypruspost.post funziona quando contiene il numero.
 
 Per gli invii spediti dall'estero, Peek interroga prima la posta emittente quando supportata — come [ELTA](carrier:elta) per `…GR` — oppure i servizi di tracciamento. Anche Cyprus Post accetta questi numeri: seleziona «Cyprus Post» con «Cambia». Peek prova Cyprus Post automaticamente se la posta estera indica Cipro come destinazione o, in assenza di destinazione, quando lo aggiungi da Cipro, passando a Cyprus Post appena registra scansioni recenti almeno quanto quelle estere. Peek interroga Cyprus Post solo su codici a 13 caratteri. Non sei sicuro del corriere? Incolla comunque il numero: Peek segue oltre 5.500 corrieri.
 

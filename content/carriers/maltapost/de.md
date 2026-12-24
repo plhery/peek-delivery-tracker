@@ -77,7 +77,7 @@ Auf MaltaPosts Kundenservice-Seite stehen diese Kanäle:
 
 ## MaltaPost-Sendungen mit Peek verfolgen
 
-Bei einer Nummer mit Endung `MT` und gültiger Prüfziffer fragt [Peek](/) sofort MaltaPost und [Chronopost](carrier:chronopost) ab und meldet „MaltaPost hat dieses Paket.“, wenn MaltaPost es kennt, oder „Bei … noch nicht gefunden. Peek prüft nach dem Hinzufügen weiter.“. Bei 5 Buchstaben, 9 Ziffern und `MT` fragt Peek nur MaltaPost ab. Bei falscher Prüfziffer wird MaltaPost nicht abgefragt und auch manuelles Wählen hilft nicht (Peek meldet „vergibt keine Nummern wie diese“): Prüf die Nummer beim Absender. Ein Tracking-Link von `maltapost.com` mit `barcode=` ordnet jede Nummer MaltaPost zu.
+Bei einer Nummer mit Endung `MT` und gültiger Prüfziffer fragt [Peek](/) sofort MaltaPost ab und meldet „MaltaPost hat dieses Paket.“, wenn MaltaPost es kennt, oder „Bei … noch nicht gefunden. Peek prüft nach dem Hinzufügen weiter.“. Bei 5 Buchstaben, 9 Ziffern und `MT` fragt Peek nur MaltaPost ab. Bei falscher Prüfziffer wird MaltaPost nicht abgefragt und auch manuelles Wählen hilft nicht (Peek meldet „vergibt keine Nummern wie diese“): Prüf die Nummer beim Absender. Ein Tracking-Link von `maltapost.com` mit `barcode=` ordnet jede Nummer MaltaPost zu.
 
 Eine ausländische Nummer verfolgt Peek zuerst bei der absendenden Post. Nennt diese Malta als Ziel (oder kein Ziel, während du auf Malta bist), fragt Peek auch MaltaPost mit derselben Nummer ab und wechselt bei einem frischen Scan dorthin, während der bisherige Verlauf erhalten bleibt. MaltaPost akzeptiert solche Nummern inklusive SendOn-Barcodes: Für sofortige Abfrage bei MaltaPost wählst du sie über „Ändern“ (Peek verfolgt über 5500 Paketdienste) oder fügst einen maltapost.com-Link ein.
 

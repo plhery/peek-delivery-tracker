@@ -59,7 +59,7 @@ Jeśli śledzenie stanęło, sprawdź [gdy śledzenie się nie aktualizuje](guid
 
 ## Śledzenie przesyłek Cyprus Post w Peek
 
-Dla numeru pocztowego kończącego się na `CY` z poprawną cyfrą kontrolną [Peek](/) pyta jednocześnie Cyprus Post i [Chronopost](carrier:chronopost), pokazując „Cyprus Post ma tę przesyłkę.”, gdy Cyprus Post ją zna, albo „Jeszcze nie znaleziono u: …. Peek będzie sprawdzać dalej po dodaniu.”. Przy błędnej cyfrze kontrolnej Peek nie pyta Cyprus Post nawet po wybraniu jej przez „Zmień”: sprawdź numer u nadawcy. Link z cypruspost.post działa, gdy zawiera numer.
+Jeśli numer pocztowy kończący się na `CY` z poprawną cyfrą kontrolną zaczyna się od C, E, L lub R, [Peek](/) od razu przypisuje go do Cyprus Post; przy prawie wszystkich innych literach pyta Cyprus Post, a jeśli ta jeszcze go nie zna, sprawdza dalej po dodaniu. Przy błędnej cyfrze kontrolnej Peek nie pyta Cyprus Post nawet po wybraniu jej przez „Zmień”: sprawdź numer u nadawcy. Link z cypruspost.post działa, gdy zawiera numer.
 
 Dla przesyłki nadanej za granicą Peek pyta najpierw pocztę wystawiającą numer, jeśli to możliwe — np. [ELTA](carrier:elta) dla `…GR` — albo usługi śledzenia. Wyszukiwarka Cyprus Post również przyjmuje takie numery: wybierz „Cyprus Post” przyciskiem „Zmień”. Peek sprawdza Cyprus Post automatycznie, gdy poczta zagraniczna wskaże Cypr jako kraj docelowy albo — bez podanego kraju docelowego — gdy dodajesz numer z Cypru, i przełącza się, gdy Cyprus Post ma skany co najmniej tak świeże jak poczta zagraniczna. Peek pyta Cyprus Post tylko o numery 13-znakowe. Nie masz pewności co do przewoźnika? Wklej numer mimo to: Peek obsługuje ponad 5500 przewoźników.
 

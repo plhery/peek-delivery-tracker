@@ -3,7 +3,7 @@ title: ELTA Hellenic Post volgen: GR-nummers, statussen & hulp
 description: Volg een ELTA Hellenic Post- of ELTA Courier-pakket uit Griekenland: GR-nummers, betekenis van statussen, PostBox-kluisjes, EU-douane en contactnummers.
 slug: elta-hellenic-post-pakket-volgen
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 ELTA Hellenic Post (ΕΛΤΑ) is het nationale postbedrijf van Griekenland, waar ook ELTA Courier nu deel van uitmaakt. Volg een zending op de [Engelse trackingpagina van ELTA](https://www.elta.gr/en/track), die tot vijf nummers tegelijk accepteert (één per regel), of plak het nummer in het vak hierboven. Een pakket van ELTA Courier kun je ook opzoeken op de [zoekpagina van elta-courier.gr](https://www.elta-courier.gr/search), die meerdere vouchernummers onder elkaar ondersteunt. Het nummer krijg je van de afzender: op het verzendbewijs, de koeriersvoucher of in het bericht van de webshop. Kort samengevat: de tabel hieronder legt elke status uit; een niet-bezorgd pakket wacht op het postkantoor of de koerierswinkel uit de tracking (binnenlandse pakketten volgens de termijn op het bericht of de sms, ingeklaarde pakketten 20 dagen vanaf het bericht); en de klantenservice van ELTA is bereikbaar op 800-11-82000 (vaste lijn in Griekenland), 212-0000-800 (mobiel) en +30 212-0000-800 vanuit het buitenland.
@@ -86,7 +86,7 @@ De kanalen van ELTA op elta.gr en elta-courier.gr:
 
 ## ELTA pakketten volgen met Peek
 
-Voor een nummer op `GR` met geldig controlecijfer vraagt [Peek](/) direct ELTA (en [Chronopost](carrier:chronopost)) en toont "ELTA Hellenic Post has this parcel." wanneer ELTA het kent, of "Not found at … yet. Peek will keep checking after you add it." Met een fout controlecijfer wordt ELTA niet gevraagd en helpt handmatig kiezen niet (Peek meldt "doesn’t issue numbers like this one"): controleer het nummer bij de afzender. Een handmatig ingevoerde 12-cijferige Duitse code gaat naar andere vervoerders, nooit naar ELTA: gebruik "Change" of plak een ELTA-link. Links van elta.gr en elta-courier.gr herkennen ELTA altijd.
+Een nummer op `GR` met geldig controlecijfer wijst [Peek](/) bijna altijd direct aan ELTA toe; alleen bij enkele voorvoegsels, zoals die met `U`, vraagt het eerst bij ELTA na. Met een fout controlecijfer wordt ELTA niet gevraagd en helpt handmatig kiezen niet (Peek meldt "doesn’t issue numbers like this one"): controleer het nummer bij de afzender. Een handmatig ingevoerde 12-cijferige Duitse code gaat naar andere vervoerders, nooit naar ELTA: gebruik "Change" of plak een ELTA-link. Links van elta.gr en elta-courier.gr herkennen ELTA altijd.
 
 Een pakket uit het buitenland wordt eerst bij de buitenlandse post gevolgd. Zodra die aangeeft dat het naar Griekenland gaat (of geen land noemt terwijl je vanuit Griekenland volgt), vraagt Peek ook ELTA met hetzelfde nummer en schakelt over zodra ELTA een nieuwe scan heeft, met behoud van de eerdere geschiedenis. Om direct bij ELTA te volgen kies je "ELTA Hellenic Post" via "Change".
 

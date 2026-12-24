@@ -3,7 +3,7 @@ title: Spåra Matkahuolto-paket: statusar, hämtning och kundtjänst
 description: Spåra ditt Matkahuolto-paket: var du hittar försändelsekoden, vad statusarna betyder, hur länge paketet väntar på dig och hur du når Matkahuoltos kundtjänst.
 slug: matkahuolto-spara-paket
 published: 2026-10-26
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Matkahuolto kör paket till serviceställen, paketautomater och hem till dörren i hela Finland. Du spårar paketet i [Matkahuoltos uppföljning](https://www.matkahuolto.fi/uppfoljning) eller i appen Paketit med försändelsekoden, eller så klistrar du in koden i fältet ovanför.
@@ -102,7 +102,7 @@ Enligt Matkahuoltos svenska sidor:
 
 ## Spåra Matkahuolto-paket med Peek
 
-[Peek](/) frågar Matkahuolto, Posti och [Chronopost](carrier:chronopost) om en `MH…FI`-kod och bara Matkahuolto om en `MA`-kod. Känner bara Matkahuolto till koden ser du "Matkahuolto has this parcel." Känner också Posti till den väljer du själv. Känner ingen till den ännu ser du "Not found at … yet. Peek will keep checking after you add it."
+[Peek](/) frågar Matkahuolto och Posti om en `MH…FI`-kod och bara Matkahuolto om en `MA`-kod. Känner bara Matkahuolto till koden ser du "Matkahuolto has this parcel." Känner också Posti till den väljer du själv. Känner ingen till den ännu ser du "Not found at … yet. Peek will keep checking after you add it."
 
 För en SSCC-kod på 18 eller 20 siffror med Finlands `64` eller Sveriges `73` efter den första siffran (efter `00` och en siffra i den långa formen) frågar Peek Matkahuolto och andra transportörer som koden passar. Känner också [Posti](carrier:posti) (`64`) eller [Bring](carrier:bring) (`73`) till koden väljer Peek den, och känner till exempel [PostNord](carrier:postnord) också till den väljer du själv. Om andra koder frågar Peek inte Matkahuolto. Klistra in koden ändå: Peek följer fler än 5 500 transportörer, och du byter till Matkahuolto med "Change". En länk från Matkahuoltos uppföljning med `parcelNumber=` lägger Peek hos Matkahuolto.
 

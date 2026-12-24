@@ -59,7 +59,7 @@ Si el seguimiento se ha parado, consulta [cuando el seguimiento no se actualiza]
 
 ## Seguir envíos de Cyprus Post con Peek
 
-Para un número postal acabado en `CY` con dígito de control válido, [Peek](/) pregunta a la vez a Cyprus Post y a [Chronopost](carrier:chronopost), mostrando «Cyprus Post tiene este paquete.» cuando Cyprus Post lo conoce, o «Aún no aparece en… Peek seguirá comprobando cuando lo añadas.». Con dígito de control erróneo Peek no consulta a Cyprus Post ni eligiéndolo con «Cambiar»: revisa el número con el remitente. Un enlace de cypruspost.post sirve si incluye el número.
+Si un número postal acabado en `CY` con dígito de control válido empieza por C, E, L o R, [Peek](/) lo asigna al instante a Cyprus Post; con casi todas las demás letras pregunta a Cyprus Post y, si aún no lo conoce, sigue comprobando cuando lo añadas. Con dígito de control erróneo Peek no consulta a Cyprus Post ni eligiéndolo con «Cambiar»: revisa el número con el remitente. Un enlace de cypruspost.post sirve si incluye el número.
 
 En envíos despachados en el extranjero, Peek consulta primero al correo emisor cuando es posible —como [ELTA](carrier:elta) para `…GR`— o a servicios de seguimiento. El rastreador de Cyprus Post también acepta esos códigos: elige «Cyprus Post» con «Cambiar». Peek prueba Cyprus Post por sí solo cuando el correo extranjero indica destino Chipre o, sin destino indicado, cuando añades el envío desde Chipre, y cambia en cuanto Cyprus Post tiene escaneos tan recientes como el correo extranjero. Peek solo consulta a Cyprus Post para números de 13 caracteres. ¿Dudas del transportista? Pega el número igual: Peek sigue más de 5500 transportistas.
 

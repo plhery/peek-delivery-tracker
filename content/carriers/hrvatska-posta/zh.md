@@ -90,7 +90,7 @@ posta.hr 公布的联系方式：
 
 ## 用 Peek 跟踪 Hrvatska pošta 包裹
 
-对于以 C、E、L 或 R 开头、以 `HR` 结尾且校验位正确的邮政单号，[Peek](/) 会立刻识别为 Hrvatska pošta。对于其他以 `HR` 结尾的有效单号（如 `UA…HR` 或 `VV…HR`），Peek 会立即询问 Hrvatska pošta（及 [Chronopost](carrier:chronopost)），查到后显示“Hrvatska pošta 有这个包裹的记录。”，未查到则显示“……暂未找到。添加后 Peek 会继续查询。”校验位不对时 Peek 不会查询 Hrvatska pošta，手动指定也无效（会提示 Hrvatska pošta “不使用这种格式的单号”）：请向寄件人核对单号。带有单号的 posiljka.posta.hr 查询链接或 posta.hr 追踪链接总能直接识别为 Hrvatska pošta；其他条码手动输入时不会识别为 Hrvatska pošta，请点“更换”选择。
+对于以 C、E、L 或 R 开头、以 `HR` 结尾且校验位正确的邮政单号，[Peek](/) 会立刻识别为 Hrvatska pošta。对于其他以 `HR` 结尾的有效单号（如 `UA…HR` 或 `VV…HR`），Peek 会立即询问 Hrvatska pošta，查到后显示“Hrvatska pošta 有这个包裹的记录。”，未查到则显示“……暂未找到。添加后 Peek 会继续查询。”校验位不对时 Peek 不会查询 Hrvatska pošta，手动指定也无效（会提示 Hrvatska pošta “不使用这种格式的单号”）：请向寄件人核对单号。带有单号的 posiljka.posta.hr 查询链接或 posta.hr 追踪链接总能直接识别为 Hrvatska pošta；其他条码手动输入时不会识别为 Hrvatska pošta，请点“更换”选择。
 
 来自海外的邮件先在寄出国邮政跟进。当寄出国邮政显示目的地为克罗地亚（或未写明目的地而你在克罗地亚查询）时，Peek 也会用同一单号询问 Hrvatska pošta，并在出现新扫描后切换过去，同时保留前期记录。若想一开始就在 Hrvatska pošta 查询，点“更换”选择“Hrvatska pošta”即可。
 

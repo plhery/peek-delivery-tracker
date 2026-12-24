@@ -3,7 +3,7 @@ title: ELTA Hellenic Post praćenje: GR brojevi, statusi i kontakt
 description: Pratite ELTA Hellenic Post ili ELTA Courier pošiljku u Grčkoj: GR format broja, značenje statusa, PostBox paketomati, carina EU i kontakt telefoni.
 slug: elta-hellenic-post-pracenje-posiljke
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 ELTA Hellenic Post (ΕΛΤΑ) je nacionalna pošta Grčke, a ELTA Courier je sada deo nje. Pratite pošiljku na [engleskoj stranici za praćenje ELTA](https://www.elta.gr/en/track), koja prima do pet brojeva odjednom (jedan po redu), ili nalepite broj u polje iznad. Pošiljku ELTA Couriera možete proveriti i na [pretrazi elta-courier.gr](https://www.elta-courier.gr/search), koja prima više brojeva vaučera, po jedan u redu. Broj dobijate od pošiljaoca: na potvrdi o slanju, kurirskom vaučeru ili u poruci prodavnice. Ukratko: tabela ispod objašnjava svaku liniju; paket koji ELTA nije mogla da uruči čeka u pošti ili kurirskoj poslovnici navedenoj u praćenju (domaći paket koliko piše na obaveštenju ili SMS-u, ocarinjena pošiljka 20 dana od obaveštenja); a pozivni centar ELTA je 800-11-82000 sa fiksnog u Grčkoj, 212-0000-800 sa mobilnog i +30 212-0000-800 iz inostranstva.
@@ -86,7 +86,7 @@ Kanali ELTA navedeni na elta.gr i elta-courier.gr:
 
 ## Praćenje ELTA pošiljaka pomoću Peeka
 
-Za broj koji se završava na `GR` sa ispravnom kontrolnom cifrom, [Peek](/) istovremeno pita ELTA (i [Chronopost](carrier:chronopost)) i prikazuje „ELTA Hellenic Post has this parcel.“ kada ELTA zna broj, ili „Not found at … yet. Peek will keep checking after you add it.“ Sa pogrešnom kontrolnom cifrom ELTA se ne pita i ručni izbor ne pomaže (Peek kaže da „doesn’t issue numbers like this one“): proverite broj sa pošiljaocem. 12-cifreni broj iz Nemačke ukucan ručno ide drugim prevoznicima, nikad ELTA: koristite „Change“ ili nalepite ELTA link. Linkovi sa elta.gr i pretrage elta-courier.gr uvek biraju ELTA.
+Broj koji se završava na `GR` sa ispravnom kontrolnom cifrom [Peek](/) skoro uvek odmah pripisuje pošti ELTA; samo kod nekoliko prefiksa, na primer onih na `U`, prvo pita poštu ELTA. Sa pogrešnom kontrolnom cifrom ELTA se ne pita i ručni izbor ne pomaže (Peek kaže da „doesn’t issue numbers like this one“): proverite broj sa pošiljaocem. 12-cifreni broj iz Nemačke ukucan ručno ide drugim prevoznicima, nikad ELTA: koristite „Change“ ili nalepite ELTA link. Linkovi sa elta.gr i pretrage elta-courier.gr uvek biraju ELTA.
 
 Pošiljka iz inostranstva prvo se prati kod strane pošte. Kad ta pošta javi da pošiljka ide u Grčku (ili ne navede odredište, a pratite je iz Grčke), Peek istim brojem pita i ELTA i prelazi na nju čim se pojavi sveže skeniranje, zadržavajući raniju istoriju. Da biste je odmah pratili kod ELTA, izaberite „ELTA Hellenic Post“ preko „Change“.
 

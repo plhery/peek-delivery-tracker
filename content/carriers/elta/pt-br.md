@@ -3,7 +3,7 @@ title: Rastreamento ELTA Hellenic Post: status, PostBox e contato
 description: Rastreie encomendas da ELTA Hellenic Post e ELTA Courier na Grécia: códigos GR, significado dos status, armários PostBox, alfândega da UE e contatos.
 slug: rastreamento-elta-hellenic-post
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 A ELTA Hellenic Post (ΕΛΤΑ) é o serviço postal nacional da Grécia, e a ELTA Courier agora faz parte dela. Rastreie uma encomenda na [página em inglês da ELTA](https://www.elta.gr/en/track), que aceita até cinco códigos por vez (um por linha), ou cole o código na caixa acima. Um envio da ELTA Courier também pode ser consultado na [busca da elta-courier.gr](https://www.elta-courier.gr/search), que aceita vários números de comprovante (voucher), um por linha. O código vem do remetente: no recibo de postagem, no voucher ou na mensagem da loja. Em resumo: a tabela abaixo explica cada status; um pacote que a ELTA não conseguiu entregar aguarda na agência postal ou loja courier indicada no rastreamento (encomendas domésticas pelo prazo do aviso ou SMS; itens desembaraçados na alfândega por 20 dias a partir do aviso); e a central telefônica da ELTA atende pelo 800-11-82000 (telefone fixo na Grécia), 212-0000-800 (celular) e +30 212-0000-800 do exterior.
@@ -86,7 +86,7 @@ Canais oficiais listados em elta.gr e elta-courier.gr:
 
 ## Rastreando encomendas da ELTA com o Peek
 
-Para um código terminado em `GR` com dígito verificador válido, o [Peek](/) consulta a ELTA (e a [Chronopost](carrier:chronopost)) ao mesmo tempo e mostra "ELTA Hellenic Post está com esta encomenda." quando a ELTA reconhece o número, ou "Ainda não encontrada em …. O Peek continua verificando depois que você adicionar." Com dígito verificador errado a ELTA não é consultada, e escolher manualmente não ajuda (o Peek indica que ela "não emite códigos como este"): confira o código com o remetente. Um código de 12 dígitos da Alemanha digitado vai para outras transportadoras, nunca para a ELTA: use "Trocar" ou cole um link da ELTA. Links do rastreador da elta.gr e da busca da elta-courier.gr sempre identificam a ELTA.
+O [Peek](/) quase sempre atribui na hora à ELTA um código terminado em `GR` com dígito verificador válido; só com alguns prefixos, como os que começam com `U`, consulta antes a ELTA. Com dígito verificador errado a ELTA não é consultada, e escolher manualmente não ajuda (o Peek indica que ela "não emite códigos como este"): confira o código com o remetente. Um código de 12 dígitos da Alemanha digitado vai para outras transportadoras, nunca para a ELTA: use "Trocar" ou cole um link da ELTA. Links do rastreador da elta.gr e da busca da elta-courier.gr sempre identificam a ELTA.
 
 Uma encomenda vinda do exterior é acompanhada primeiro nos correios de origem. Quando esses correios informam que o destino é a Grécia (ou não indicam destino e você rastreia da Grécia), o Peek também consulta a ELTA com o mesmo código e passa para ela assim que surgir uma leitura mais recente, mantendo o histórico anterior. Para acompanhar direto na ELTA, escolha "ELTA Hellenic Post" em "Trocar".
 

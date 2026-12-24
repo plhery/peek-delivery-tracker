@@ -77,7 +77,7 @@ Kanały podane na stronie obsługi klienta MaltaPost:
 
 ## Śledzenie przesyłek MaltaPost w Peek
 
-Dla numeru zakończonego na `MT` z poprawną cyfrą kontrolną [Peek](/) natychmiast odpytuje MaltaPost i [Chronopost](carrier:chronopost) i wyświetla „MaltaPost ma tę przesyłkę.”, gdy MaltaPost ją zna, albo „Jeszcze nie znaleziono u: … Peek będzie sprawdzać dalej po dodaniu.”. Kod z 5 liter, 9 cyfr i `MT` Peek sprawdza tylko w MaltaPost. Przy błędnej cyfrze kontrolnej MaltaPost nie jest pytana i ręczny wybór również nie pomaga (Peek informuje „nie wydaje takich numerów”) — sprawdź numer u nadawcy. Link śledzenia `maltapost.com` z parametrem `barcode=` zawsze wskazuje MaltaPost dla dowolnego numeru.
+Dla numeru zakończonego na `MT` z poprawną cyfrą kontrolną [Peek](/) natychmiast odpytuje MaltaPost i wyświetla „MaltaPost ma tę przesyłkę.”, gdy MaltaPost ją zna, albo „Jeszcze nie znaleziono u: … Peek będzie sprawdzać dalej po dodaniu.”. Kod z 5 liter, 9 cyfr i `MT` Peek sprawdza tylko w MaltaPost. Przy błędnej cyfrze kontrolnej MaltaPost nie jest pytana i ręczny wybór również nie pomaga (Peek informuje „nie wydaje takich numerów”) — sprawdź numer u nadawcy. Link śledzenia `maltapost.com` z parametrem `barcode=` zawsze wskazuje MaltaPost dla dowolnego numeru.
 
 Numer z zagranicy Peek śledzi najpierw w poczcie nadania. Gdy tamta poczta poda Maltę jako cel (albo nie wskaże kraju, a Ty śledzisz z Malty), Peek pyta też MaltaPost tym samym numerem i przełącza się na nią po pojawieniu się świeżego skanu, zachowując wcześniejszą historię. Wyszukiwanie MaltaPost przyjmuje takie numery, łącznie z kodami SendOn: aby śledzić od razu w MaltaPost, wybierz „MaltaPost” przez „Zmień” (Peek śledzi ponad 5500 przewoźników) lub wklej link maltapost.com.
 

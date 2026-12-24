@@ -3,7 +3,7 @@ title: Matkahuolto tracking: statuses, pickup points and contact
 description: Track a Matkahuolto parcel in Finland with your shipment ID: English tracking statuses, pickup codes, 5-day pickup time, lockers and phone support.
 slug: matkahuolto-tracking
 published: 2026-10-13
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Matkahuolto is a Finnish parcel carrier with parcel points and lockers across Finland, including some K-markets and R-kiosks. Track your parcel in English on matkahuolto.fi/tracking or in the Paketit app using the shipment ID (lähetystunnus) from the shop's shipping email or Matkahuolto's SMS, or paste it in the box above. Below: what Matkahuolto's English statuses mean, how pickup codes and the 5-day storage limit work, and who to contact if tracking stops.
@@ -83,7 +83,7 @@ As listed on Matkahuolto's English pages:
 
 ## Tracking a Matkahuolto parcel with Peek
 
-[Peek](/) asks Matkahuolto, Posti and [Chronopost](carrier:chronopost) about an `MH…FI` number and says "Matkahuolto has this parcel." when only Matkahuolto knows it; if Posti knows it too, you choose. An `MA` number goes to Matkahuolto alone. For an 18 or 20-digit barcode with Finland's `64` or Sweden's `73` after its first digit (after `00` and one digit in the 20-digit form), Peek asks Matkahuolto too, along with the other carriers it fits, and names Matkahuolto when only Matkahuolto knows it. If [Posti](carrier:posti) knows a `64` code too, or [Bring](carrier:bring) a `73` code, Peek names that carrier: pick Matkahuolto with "Change". If another carrier, such as [PostNord](carrier:postnord), knows it too, you choose. Other barcodes aren't offered to Matkahuolto, so pick it with "Change". A matkahuolto.fi tracking link with `parcelNumber=` files any number under Matkahuolto, but Peek can ask Matkahuolto only about its own `MH…FI` and `MA` codes and about postal numbers and SSCC barcodes with a valid check digit: any other number fails.
+[Peek](/) asks Matkahuolto and Posti about an `MH…FI` number and says "Matkahuolto has this parcel." when only Matkahuolto knows it; if Posti knows it too, you choose. An `MA` number goes to Matkahuolto alone. For an 18 or 20-digit barcode with Finland's `64` or Sweden's `73` after its first digit (after `00` and one digit in the 20-digit form), Peek asks Matkahuolto too, along with the other carriers it fits, and names Matkahuolto when only Matkahuolto knows it. If [Posti](carrier:posti) knows a `64` code too, or [Bring](carrier:bring) a `73` code, Peek names that carrier: pick Matkahuolto with "Change". If another carrier, such as [PostNord](carrier:postnord), knows it too, you choose. Other barcodes aren't offered to Matkahuolto, so pick it with "Change". A matkahuolto.fi tracking link with `parcelNumber=` files any number under Matkahuolto, but Peek can ask Matkahuolto only about its own `MH…FI` and `MA` codes and about postal numbers and SSCC barcodes with a valid check digit: any other number fails.
 
 Matkahuolto's scans carry no time zone: Peek reads each on the clock of its town (Finnish time in Finland; a row with no place on a neighbouring row's, else Finnish time) and lists Matkahuolto's own history. Peek can show the pickup point or locker with its town and street, and can notify you of "Every scan", "Important steps" or "Delivery only".
 

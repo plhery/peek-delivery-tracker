@@ -84,7 +84,7 @@ Canali ufficiali indicati su `elta.gr` ed `elta-courier.gr`:
 
 ## Tracciare i pacchi ELTA con Peek
 
-Per un codice che termina in `GR` con cifra di controllo valida, [Peek](/) interroga subito ELTA (e [Chronopost](carrier:chronopost)) mostrando «ELTA Hellenic Post ha questo pacco.» quando ELTA lo conosce, oppure «Non ancora trovato presso … Peek continuerà a controllare dopo l’aggiunta.». Con cifra di controllo errata (`RR482910570GR`) ELTA non viene interrogata e sceglierla a mano segnala che «non emette numeri come questo»: verifica il codice col mittente. Un codice tedesco a 12 cifre digitato da solo viene proposto ad altri corrieri: usa «Cambia» (o «Cambia corriere») oppure incolla un link di `elta.gr` o `elta-courier.gr` («Corriere rilevato»).
+[Peek](/) assegna quasi sempre subito a ELTA un codice che termina in `GR` con cifra di controllo valida; solo per pochi prefissi, come quelli che iniziano con `U`, interroga prima ELTA. Con cifra di controllo errata (`RR482910570GR`) ELTA non viene interrogata e sceglierla a mano segnala che «non emette numeri come questo»: verifica il codice col mittente. Un codice tedesco a 12 cifre digitato da solo viene proposto ad altri corrieri: usa «Cambia» (o «Cambia corriere») oppure incolla un link di `elta.gr` o `elta-courier.gr` («Corriere rilevato»).
 
 Un invio dall'estero viene seguito anzitutto presso le poste d'origine; quando queste indicano la Grecia come destinazione (o non indicano destinazione e ti trovi in Grecia), Peek interroga anche ELTA con lo stesso numero e passa lì appena compare una scansione recente, mantenendo la cronologia precedente (o scegli subito ELTA con «Cambia»).
 

@@ -87,7 +87,7 @@ Kot navaja posta.si:
 
 ## Sledenje pošiljk Pošte Slovenije s Peekom
 
-[Peek](/) številko, ki se začne s črko C, E, L ali R in ima na koncu `SI`, takoj pripiše Pošti Slovenije, če je kontrolna števka pravilna. Za druge številke s `SI` na koncu, na primer vrednostno pismo `VA…SI`, Peek takoj vpraša Pošto Slovenije in [Chronopost](carrier:chronopost), ali pošiljko poznata, nato pa izpiše »Pošta Slovenije has this parcel.« ali »Not found at … yet. Peek will keep checking after you add it.« Pri napačni kontrolni števki Pošte Slovenije ne vpraša: preverite, ali ste številko pravilno prepisali. Povezavo moja.posta.si/tracking s številko lahko prilepite tudi v celoti; Peek jo vedno pripiše Pošti Slovenije.
+[Peek](/) številko, ki se začne s črko C, E, L ali R in ima na koncu `SI`, takoj pripiše Pošti Slovenije, če je kontrolna števka pravilna. Za druge številke s `SI` na koncu, na primer vrednostno pismo `VA…SI`, Peek takoj vpraša Pošto Slovenije, ali pošiljko pozna, nato pa izpiše »Pošta Slovenije has this parcel.« ali »Not found at … yet. Peek will keep checking after you add it.« Pri napačni kontrolni števki Pošte Slovenije ne vpraša: preverite, ali ste številko pravilno prepisali. Povezavo moja.posta.si/tracking s številko lahko prilepite tudi v celoti; Peek jo vedno pripiše Pošti Slovenije.
 
 Pošiljko iz tujine Peek najprej spremlja pri tuji pošti. Če ta kot namembno državo navede Slovenijo ali je sploh ne navede, vi pa pošiljko dodate iz Slovenije, Peek isto številko preveri še pri Pošti Slovenije. Ko ta pokaže korak, ki ni starejši od zadnjega koraka tuje pošte, Peek pošiljko naprej spremlja pri njej, zgodovina tuje pošte pa ostane. Pošto Slovenije lahko pod »Change« izberete tudi sami, saj njeno iskanje sprejme vsako poštno številko te oblike.
 

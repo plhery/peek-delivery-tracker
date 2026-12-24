@@ -3,7 +3,7 @@ title: ELTA Hellenic Post sledování zásilek: stavy, výdej, kontakt
 description: Sledování zásilky ELTA Hellenic Post a ELTA Courier v Řecku: číslo GR, význam anglických stavů, boxy PostBox, celní řízení, reklamace a kontakty.
 slug: elta-hellenic-post-sledovani-zasilek
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 ELTA Hellenic Post (ΕΛΤΑ) je řecká národní pošta a ELTA Courier je dnes její součástí. Zásilku sledujete na [anglické sledovací stránce ELTA](https://www.elta.gr/en/track), která přijímá až pět čísel najednou (každé na samostatný řádek), nebo vložením čísla do pole výše. Balík ELTA Courier lze vyhledat i ve [vyhledávači na elta-courier.gr](https://www.elta-courier.gr/search), který rovněž přijme více čísel přepravních dokladů pod sebou. Číslo získáte od odesílatele: z podacího lístku, kurýrního dokladu nebo ze zprávy obchodu. Ve zkratce: tabulka níže vysvětluje jednotlivé stavy; nedoručená zásilka čeká na poště nebo v kurýrní pobočce uvedené ve sledování (vnitrostátní balík po dobu uvedenou na oznámení či v SMS, zásilka po celním řízení 20 dní od oznámení); call centrum ELTA funguje na číslech 800-11-82000 z řecké pevné linky, 212-0000-800 z mobilu a +30 212-0000-800 ze zahraničí.
@@ -86,7 +86,7 @@ Kontaktní kanály ELTA podle stránek elta.gr a elta-courier.gr. Sledovací web
 
 ## Sledování zásilek ELTA v Peeku
 
-U čísla končícího na `GR` s platnou kontrolní číslicí se [Peek](/) hned dotáže ELTA (i [Chronopostu](carrier:chronopost)) a zobrazí „ELTA Hellenic Post has this parcel.“, jakmile ELTA číslo zná, nebo „Not found at … yet. Peek will keep checking after you add it.“ Při chybné kontrolní číslici se ELTA nedotazuje a ruční volba nepomůže (Peek napíše, že „doesn’t issue numbers like this one“): ověřte číslo u odesílatele. Ručně zadaný 12místný kód z Německa směřuje k jiným dopravcům, nikoli k ELTA: použijte „Change“ nebo vložte přímý odkaz ELTA. Odkazy ze sledování elta.gr a vyhledávače elta-courier.gr vždy určí ELTA.
+Číslo končící na `GR` s platnou kontrolní číslicí [Peek](/) téměř vždy rovnou přiřadí ELTA; jen u několika předpon, třeba těch na `U`, číslo nejdřív ověří u ELTA. Při chybné kontrolní číslici se ELTA nedotazuje a ruční volba nepomůže (Peek napíše, že „doesn’t issue numbers like this one“): ověřte číslo u odesílatele. Ručně zadaný 12místný kód z Německa směřuje k jiným dopravcům, nikoli k ELTA: použijte „Change“ nebo vložte přímý odkaz ELTA. Odkazy ze sledování elta.gr a vyhledávače elta-courier.gr vždy určí ELTA.
 
 Zásilka ze zahraničí se nejprve sleduje u odesílající zahraniční pošty. Jakmile tato pošta uvede Řecko jako cíl (nebo cíl neuvede a nacházíte se v Řecku), Peek se stejným číslem dotáže také ELTA a přepne na ni po objevení novějšího skenu; dřívější historie zůstane zachována. Chcete-li ji sledovat u ELTA hned, vyberte přes „Change“ možnost „ELTA Hellenic Post“.
 

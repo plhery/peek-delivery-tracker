@@ -3,7 +3,7 @@ title: Matkahuollon seuranta: lähetystunnus, nouto ja tilat
 description: Seuraa Matkahuollon pakettia: mistä löydät lähetystunnuksen, mitä seurannan tilat tarkoittavat, kauanko paketti odottaa noutoa ja miten tavoitat Matkahuollon.
 slug: matkahuolto-seuranta
 published: 2026-10-26
-updated: 2026-10-26
+updated: 2026-12-25
 ---
 
 Matkahuolto kuljettaa paketteja pakettipisteisiin, pakettiautomaatteihin ja kotiovelle eri puolilla Suomea. Pakettia seuraat [Matkahuollon seurannassa](https://www.matkahuolto.fi/seuranta) tai Matkahuolto Paketit -sovelluksessa lähetystunnuksella, tai voit liittää tunnuksen yllä olevaan kenttään.
@@ -90,7 +90,7 @@ Matkahuollon sivuilla:
 
 ## Matkahuollon paketin seuranta Peekillä
 
-[Peek](/) kysyy `MH…FI`-tunnuksesta Matkahuollolta, Postilta ja [Chronopostilta](carrier:chronopost) ja `MA`-tunnuksesta vain Matkahuollolta. Jos vain Matkahuolto tuntee tunnuksen, näet tekstin "Matkahuolto has this parcel." Jos myös Posti tuntee sen, valitset itse. Jos kukaan ei vielä tunne sitä, näet tekstin "Not found at … yet. Peek will keep checking after you add it."
+[Peek](/) kysyy `MH…FI`-tunnuksesta Matkahuollolta ja Postilta, `MA`-tunnuksesta vain Matkahuollolta. Jos vain Matkahuolto tuntee tunnuksen, näet tekstin "Matkahuolto has this parcel." Jos myös Posti tuntee sen, valitset itse. Jos kukaan ei vielä tunne sitä, näet tekstin "Not found at … yet. Peek will keep checking after you add it."
 
 SSCC-viivakoodista Peek kysyy Matkahuollolta, jos ensimmäisen numeron jälkeen (20-numeroisessa koodissa `00`:n ja yhden numeron jälkeen) tulee Suomen `64` tai Ruotsin `73`, ja samalla muilta yhtiöiltä, joiden muotoon koodi sopii. Jos vain Matkahuolto tuntee koodin, Peek nimeää Matkahuollon. Jos myös [Posti](carrier:posti) tuntee `64`-koodin tai Bring `73`-koodin, Peek nimeää tämän yhtiön: valitse silloin Matkahuolto painikkeella "Change". Jos koodin tuntee Matkahuollon lisäksi jokin muu yhtiö, esimerkiksi [PostNord](carrier:postnord), valitset itse. Muista viivakoodeista Peek ei kysy Matkahuollolta. Liitä koodi silti, sillä Peek seuraa yli 5 500 kuljetusyhtiötä, ja valitse Matkahuolto painikkeella "Change". Matkahuollon seurannan linkki, jossa on `parcelNumber=`, vie Matkahuollolle minkä tahansa tunnuksen, mutta Matkahuollolta Peek osaa hakea vain sen omia `MH…FI`- ja `MA`-tunnuksia sekä postitunnuksia ja SSCC-koodeja, joiden tarkistusnumero on oikein. Muilla tunnuksilla haku ei onnistu.
 

@@ -3,7 +3,7 @@ title: 希腊邮政 ELTA 物流查询：单号、状态与 PostBox 自提柜
 description: 查询希腊邮政 ELTA 与 ELTA Courier 包裹：13 位 GR 单号、英文状态说明、PostBox 自提柜、欧盟关税与客服电话。
 slug: xila-youzheng-elta-wuliu-chaxun
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 ELTA Hellenic Post（ΕΛΤΑ，希腊邮政）是希腊的国家邮政机构，ELTA Courier 现已并入其中。你可以在 [ELTA 英文查询页面](https://www.elta.gr/en/track)一次查询最多 5 个单号（每行一个），或在上方输入框中粘贴单号查询。ELTA Courier 快递包裹也可以在 [elta-courier.gr 搜索页面](https://www.elta-courier.gr/search)按多张运单号（voucher，每行一个）查询。单号由寄件人提供，见于邮寄收据、快递凭证或网店发货通知。简而言之：下表对照了各条英文状态含义；未能派送的包裹会在物流记录显示的邮局或快递门店暂存（希腊境内包裹按通知单或短信期限保管，清关件自通知起保管 20 天）；ELTA 客服中心电话为希腊固话 800-11-82000、手机 212-0000-800、境外 +30 212-0000-800。
@@ -86,7 +86,7 @@ ELTA 希腊境内包裹可送货上门、投递至 ELTA 门店（通过短信或
 
 ## 使用 Peek 追踪 ELTA 包裹
 
-对于以 `GR` 结尾且校验位正确的单号，[Peek](/) 会同时查询 ELTA（及 [Chronopost](carrier:chronopost)）；当 ELTA 查到记录时显示“ELTA Hellenic Post 有这个包裹的记录。”，否则显示“……暂未找到。添加后 Peek 会继续查询。”若校验位错误，Peek 不会向 ELTA 查询，即使手动选择也会提示该承运商“不使用这种格式的单号”，请向寄件人核对单号。手动输入来自德国的 12 位纯数字单号会匹配到其他承运商而不会自动匹配 ELTA，此时请点“更换”选择 ELTA 或直接粘贴 ELTA 网站的查询链接。来自 elta.gr 或 elta-courier.gr 的查询链接始终直接识别为 ELTA。
+以 `GR` 结尾且校验位正确的单号，[Peek](/) 几乎都会直接识别为 ELTA；只有少数前缀（如以 `U` 开头的）会先向 ELTA 查询。若校验位错误，Peek 不会向 ELTA 查询，即使手动选择也会提示该承运商“不使用这种格式的单号”，请向寄件人核对单号。手动输入来自德国的 12 位纯数字单号会匹配到其他承运商而不会自动匹配 ELTA，此时请点“更换”选择 ELTA 或直接粘贴 ELTA 网站的查询链接。来自 elta.gr 或 elta-courier.gr 的查询链接始终直接识别为 ELTA。
 
 从境外寄来的包裹会先在原寄出地邮政追踪。当原邮政显示目的地为希腊（或未写明目的地而你在希腊查询）时，Peek 会自动用同一单号向 ELTA 查询，并在 ELTA 出现不早于原邮政最新扫描的记录后切换至 ELTA，同时保留先前历史。如需立即切换至 ELTA，可在“更换”中选择“ELTA Hellenic Post”。
 

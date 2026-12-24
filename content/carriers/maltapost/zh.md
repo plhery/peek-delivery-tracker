@@ -77,7 +77,7 @@ MaltaPost 客户服务页面公布的联系渠道：
 
 ## 使用 Peek 追踪 MaltaPost 邮件
 
-输入校验位有效的 `MT` 结尾单号时，[Peek](/) 会同时询问 MaltaPost 与 [Chronopost](carrier:chronopost)，查到后显示“MaltaPost 有这个包裹的记录。”，暂未查到则显示“…… 暂未找到。添加后 Peek 会继续查询。”若为五位字母、九位数字加 `MT` 的格式，Peek 仅询问 MaltaPost。校验位有误时 Peek 不会向 MaltaPost 查询，手动指定也无效（会提示其“不使用这种格式的单号”），请与寄件人核对单号。任何带 `barcode=` 参数的 maltapost.com 追踪链接都会直接归为 MaltaPost。
+输入校验位有效的 `MT` 结尾单号时，[Peek](/) 会询问 MaltaPost，查到后显示“MaltaPost 有这个包裹的记录。”，暂未查到则显示“…… 暂未找到。添加后 Peek 会继续查询。”若为五位字母、九位数字加 `MT` 的格式，Peek 仅询问 MaltaPost。校验位有误时 Peek 不会向 MaltaPost 查询，手动指定也无效（会提示其“不使用这种格式的单号”），请与寄件人核对单号。任何带 `barcode=` 参数的 maltapost.com 追踪链接都会直接归为 MaltaPost。
 
 境外来件默认先在原寄国邮政追踪。当原寄国邮政显示发往马耳他（或未标明目的地而你身处马耳他）时，Peek 也会用同一单号向 MaltaPost 查询，并在出现更新扫描后切换至 MaltaPost 继续追踪，同时保留前期历史轨迹。MaltaPost 接口支持此类境外单号及 SendOn 条码：若想直接从 MaltaPost 开始追踪，点击“更换”选择“MaltaPost”，或直接粘贴 maltapost.com 链接即可。
 

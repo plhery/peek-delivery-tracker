@@ -77,7 +77,7 @@ Stranica korisničke podrške MaltaPosta navodi:
 
 ## Praćenje MaltaPost pošiljki u Peeku
 
-Za broj koji se završava na `MT` sa ispravnom kontrolnom cifrom, [Peek](/) istovremeno pita MaltaPost i [Chronopost](carrier:chronopost) i prikazuje „MaltaPost has this parcel.“ kada MaltaPost poznaje broj, ili „Not found at … yet. Peek will keep checking after you add it.“ Za pet slova, devet cifara i `MT`, Peek pita samo MaltaPost. Sa pogrešnom kontrolnom cifrom MaltaPost se ne pita, a ručni izbor ne pomaže (Peek javlja da „doesn’t issue numbers like this one“): proverite broj kod pošiljaoca. Link za praćenje sa maltapost.com koji sadrži `barcode=` uvek bira MaltaPost, bez obzira na broj.
+Za broj koji se završava na `MT` sa ispravnom kontrolnom cifrom, [Peek](/) odmah pita MaltaPost i prikazuje „MaltaPost has this parcel.“ kada MaltaPost poznaje broj, ili „Not found at … yet. Peek will keep checking after you add it.“ Za pet slova, devet cifara i `MT`, Peek pita samo MaltaPost. Sa pogrešnom kontrolnom cifrom MaltaPost se ne pita, a ručni izbor ne pomaže (Peek javlja da „doesn’t issue numbers like this one“): proverite broj kod pošiljaoca. Link za praćenje sa maltapost.com koji sadrži `barcode=` uvek bira MaltaPost, bez obzira na broj.
 
 Peek pošiljku iz inostranstva prvo prati kod njene polazne pošte. Kada ta pošta navede Maltu kao odredište (ili ne navede odredište dok ste na Malti), Peek istim brojem pita i MaltaPost i prelazi na njega čim se pojavi novo skeniranje; ranija istorija ostaje. Pretraga MaltaPosta prihvata takve brojeve, uključujući SendOn barkodove: da biste ih odmah pratili kod MaltaPosta, izaberite „MaltaPost“ putem „Change“ ili nalepite link sa maltapost.com.
 

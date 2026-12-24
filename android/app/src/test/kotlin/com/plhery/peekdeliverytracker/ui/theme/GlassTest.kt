@@ -15,9 +15,13 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -25,6 +29,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.ViewRootForTest
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.captureToImage
@@ -287,6 +292,38 @@ class GlassTest {
         assertRgb(listOf(ceiling, ceiling, 0), bitmap.getPixel(222, 222), 2)
     }
 
+    /**
+     * Android 12 goes on showing the old blur when something behind the glass moves in its own layer, as a list's rows
+     * do when it scrolls, unless the glass is drawn again. The glass here is in its own layer, so its draws are its own.
+     */
+    @Test
+    @Config(sdk = [31])
+    fun onAndroid12TheGlassIsDrawnAgainWhenWhatLiesBehindMoves() {
+        var moved by mutableFloatStateOf(0f)
+        var draws = 0
+        compose.setContent {
+            PeekTheme(dark = false, highContrast = false, reduceMotion = true, reduceTransparency = false, carrierIdentities = null) {
+                val source = rememberMaterialBackdrop()
+                Box(Modifier.testTag(SHOT).size(200.dp)) {
+                    Box(Modifier.fillMaxSize().materialBackdrop(source)) {
+                        Box(Modifier.size(60.dp).graphicsLayer { translationY = moved }.background(Color.Black))
+                    }
+                    Box(Modifier.graphicsLayer().drawBehind { draws++ }) { GlassSurface(CircleShape, Modifier.size(100.dp), source) {} }
+                }
+            }
+        }
+        repeat(4) { frame() }
+        draws = 0
+        repeat(2) { frame() }
+        assertEquals("With nothing moving, the glass rests", 0, draws)
+        for (step in 1..3) {
+            draws = 0
+            compose.runOnUiThread { moved = step * 40f }
+            repeat(2) { frame() }
+            assertTrue("Not drawn again at step $step", draws > 0)
+        }
+    }
+
     @Test
     fun theLightLineAddsAsMuchInDark() {
         // A mid grey keeps the line short of white in light too: CoreAnimation sets its amount the same in both.
@@ -389,19 +426,24 @@ class GlassTest {
                 }
             }
         }
-        val view = (compose.onRoot().fetchSemanticsNode().root as ViewRootForTest).view
         var previous: Bitmap? = null
         repeat(6) {
-            compose.runOnUiThread {
-                view.rootView.invalidate()
-                view.invalidate()
-            }
-            compose.waitForIdle()
-            val bitmap = compose.onNodeWithTag(SHOT).captureToImage().asAndroidBitmap()
+            val bitmap = frame()
             if (previous?.sameAs(bitmap) == true) return bitmap
             previous = bitmap
         }
         error("Two captures in a row never agreed")
+    }
+
+    /** The window drawn again and captured: Robolectric draws it only then. */
+    private fun frame(): Bitmap {
+        val view = (compose.onRoot().fetchSemanticsNode().root as ViewRootForTest).view
+        compose.runOnUiThread {
+            view.rootView.invalidate()
+            view.invalidate()
+        }
+        compose.waitForIdle()
+        return compose.onNodeWithTag(SHOT).captureToImage().asAndroidBitmap()
     }
 
     @Test

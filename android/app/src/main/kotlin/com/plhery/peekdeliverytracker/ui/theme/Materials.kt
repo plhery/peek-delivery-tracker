@@ -249,7 +249,7 @@ fun MaterialSurface(
             val style = remember(recipe, colors.background) {
                 hazeStyle(recipe.androidBlurRadius, recipe.colorMatrix, recipe.over(colors.background), colors.background)
             }
-            // Only what lies within the shape is blurred, its edge pixels held at the edge. Haze 2.0.1's wider capture
+            // Only what lies within the shape is blurred, its edge pixels held at the edge. Haze's wider capture
             // (expandLayerBounds) drew the blur shifted by its margin in Robolectric's renderer.
             Box(fill.hazeBlur(backdrop.input, style, expandLayerBounds = false))
         }

@@ -48,6 +48,7 @@ import com.plhery.peekdeliverytracker.platform.MemoryCookieJar
 import com.plhery.peekdeliverytracker.platform.PeekHttp
 import com.plhery.peekdeliverytracker.platform.PreferencesDefaults
 import com.plhery.peekdeliverytracker.platform.PushTokens
+import com.plhery.peekdeliverytracker.platform.SignInTabActivity
 import com.plhery.peekdeliverytracker.ui.deliveries.ContainerDeliveries
 import com.plhery.peekdeliverytracker.ui.deliveries.ContainerParcelLinks
 import com.plhery.peekdeliverytracker.ui.theme.CarrierIdentities
@@ -56,6 +57,7 @@ import java.util.UUID
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -83,6 +85,7 @@ import org.junit.Assert.fail
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Robolectric
 import org.robolectric.Shadows.shadowOf
 
 /** The stores the app starts with, against a server on this machine. */
@@ -520,6 +523,67 @@ class AppContainerTest {
             assertTrue(app.session.state !is AuthenticationState.SignedIn)
         } finally {
             KeystoreSecretStore.of(context, "com.plhery.PeekDeliveryTracker.auth").delete()
+            Security.removeProvider("AndroidKeyStore")
+        }
+    }
+
+    /**
+     * The app's process ended while the sign-in's page was open in the browser: the address that comes back opens the
+     * next one, whose stores, once made, finish the sign-in with what the first kept.
+     */
+    @Test
+    fun aBrowserSignInWhoseProcessEndedIsFinishedByTheNextOnesStores() {
+        Security.addProvider(FakeAndroidKeyStore())
+        val kept = KeystoreSecretStore.of(context, "com.plhery.PeekDeliveryTracker.webSignIn")
+        val traded = mutableListOf<JSONObject>()
+        val user = AuthUser(UUID(0, 9), email = "reader@example.com", isAnonymous = false)
+        val answers = Interceptor { chain ->
+            val request = chain.request()
+            val (code, body) = if (request.url.encodedPath == "/auth/v1/token") {
+                synchronized(traded) { traded += JSONObject(Buffer().also { request.body!!.writeTo(it) }.readUtf8()) }
+                200 to JsonEncoder.deliveryTracker.encode(
+                    AuthSession.serializer(),
+                    AuthSession(
+                        accessToken = "synthetic-access", tokenType = "bearer", expiresIn = 3600,
+                        expiresAt = AppClock.now().epochSecond + 3600, refreshToken = "synthetic-refresh", user = user,
+                    ),
+                ).decodeToString()
+            } else {
+                404 to "{}"
+            }
+            Response.Builder().request(request).protocol(Protocol.HTTP_1_1).code(code).message("").body(body.toResponseBody()).build()
+        }
+        val app = context as PeekApplication
+        val before = MainScope()
+        try {
+            val server = "https://peek.example.test"
+            val configuration = AppConfiguration(
+                mode = AppConfiguration.Mode.Api, apiBaseUrl = server, supabaseUrl = server,
+                supabasePublishableKey = "synthetic-publishable-key", googleAuthEnabled = true, appleAuthEnabled = false,
+                emailOtpEnabled = true, appGroupIdentifier = "group.test.peek",
+            )
+            val http = PeekHttp.client(MemoryCookieJar()).newBuilder().addInterceptor(answers).build()
+            // The process that asked: its call waits for good, as a process that ended gives nothing back.
+            val asked = AppContainer(context, configuration, http, scope = before, webAuthentication = { _, _ -> awaitCancellation() })
+            before.launch { asked.session.signInWithGoogle() }
+            idleUntil("the page") { kept.load() != null }
+
+            // The next one, which the address starts, before its stores are made.
+            Robolectric.buildActivity(SignInTabActivity::class.java, Intent().setData("peekdeliverytracker://auth-callback?code=synthetic".toUri())).create()
+            app.makeStores = { AppContainer(it, configuration, http, scope = MainScope()).also { made -> container = made } }
+            app.makeContainer()
+            idleUntil("the sign-in") { container?.session?.state is AuthenticationState.SignedIn }
+            assertEquals(user.id, container!!.session.user?.id)
+            val trade = synchronized(traded) { traded.single() }
+            assertEquals("synthetic", trade.getString("auth_code"))
+            assertTrue(trade.getString("code_verifier").isNotEmpty())
+            assertNull(kept.load())
+            assertNull(app.waitingSignIn)
+        } finally {
+            before.cancel()
+            app.makeStores = { AppContainer.make(it) }
+            KeystoreSecretStore.of(context, "com.plhery.PeekDeliveryTracker.auth").delete()
+            kept.delete()
             Security.removeProvider("AndroidKeyStore")
         }
     }

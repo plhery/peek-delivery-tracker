@@ -19,6 +19,7 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -74,7 +75,7 @@ internal val AuthenticationState.unlockable: Boolean
 
 /**
  * The unlock sheet asked for over the window ([UnlockSheetHost]): one for the process ([process]), so a window made
- * again keeps it up. What the guest was doing stays under it as it was (Add and what it holds, Settings, a link's sheet,
+ * again keeps it up, as does one that comes back after Android ended the app. What the guest was doing stays under it as it was (Add and what it holds, Settings, a link's sheet,
  * the friends tab), so closing it goes back there and signing in carries on there.
  */
 @Stable
@@ -117,9 +118,14 @@ class UnlockRequests {
  */
 @Composable
 internal fun UnlockSheetHost(requests: UnlockRequests, state: AuthenticationState, session: SessionStore, work: CoroutineScope) {
+    // Kept with the window too: a guest reading the code's email comes back to the sheet, the code's field in it, though
+    // Android ended the app meanwhile.
+    var kept by rememberSaveable { mutableStateOf<UnlockReason?>(null) }
+    remember(requests) { if (requests.reason == null) kept?.let(requests::ask) }
     val reason = requests.reason
+    SideEffect { kept = reason }
     LaunchedEffect(requests, reason != null, state) {
-        if (reason != null && !state.unlockable) requests.end()
+        if (reason != null && state != AuthenticationState.Loading && !state.unlockable) requests.end()
     }
     var shown by remember { mutableStateOf(reason) }
     if (reason != null) shown = reason

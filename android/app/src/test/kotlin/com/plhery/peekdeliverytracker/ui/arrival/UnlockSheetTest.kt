@@ -26,6 +26,7 @@ import com.plhery.peekdeliverytracker.core.DeviceLookupsSpent
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.SessionStore
 import com.plhery.peekdeliverytracker.ui.PHONE
+import com.plhery.peekdeliverytracker.ui.Recreation
 import com.plhery.peekdeliverytracker.ui.RootHost
 import com.plhery.peekdeliverytracker.ui.talkBackStops
 import com.plhery.peekdeliverytracker.ui.deliveries.ACCOUNT_BUTTON
@@ -252,6 +253,48 @@ class UnlockSheetTest {
         assertFalse(exists(UNLOCK_SHEET))
         assertTrue(exists(TAB_BAR))
         assertFalse(exists(SIGN_IN))
+    }
+
+    /**
+     * The guest gone to read the code's email, the app ended by Android meanwhile: the sheet comes back on the code's
+     * field, for the address it went to, and the code signs in. Closed before, it doesn't come back.
+     */
+    @Test
+    fun theAppEndedWhileTheEmailIsReadComesBackToTheCode() {
+        compose.waitsForMaps()
+        val recreation = Recreation(compose)
+        // A process that starts afresh has no sheet asked for, and reads who is signed in anew.
+        source = FakeDeliveries(DemoCards.parcels(AppLanguage.En), AuthenticationState.Welcome).apply { isGuest = true }
+        recreation.setContent {
+            val scope = rememberCoroutineScope()
+            session = remember { signInSession(scope, signInConfiguration(), service).also { it.showWelcome() } }
+            RootHost(session = session, source = source)
+        }
+        compose.waitForIdle()
+        ask(UnlockReason.Email)
+        node(EMAIL_FIELD).performTextInput(READER_EMAIL)
+        node(EMAIL_SEND).performClick()
+        compose.waitForIdle()
+
+        fun processEnded() {
+            recreation.recreate(parceled = true) {
+                source = FakeDeliveries(DemoCards.parcels(AppLanguage.En), AuthenticationState.Welcome).apply { isGuest = true }
+            }
+            compose.mainClock.autoAdvance = true
+            compose.waitForIdle()
+        }
+        processEnded()
+        assertEquals(UnlockReason.Email, source.unlock.reason)
+        node(CODE_FIELD).performTextInput(READER_CODE)
+        node(CODE_VERIFY).performClick()
+        compose.waitForIdle()
+        assertEquals("""{"email":"reader@example.com","token":"123456","type":"email"}""", service.body("verify"))
+        assertTrue(session.state is AuthenticationState.SignedIn)
+        assertFalse(exists(UNLOCK_SHEET))
+
+        processEnded()
+        assertNull(source.unlock.reason)
+        assertFalse(exists(UNLOCK_SHEET))
     }
 
     /** Closing it would leave the check to sign in behind the guest's back: it stays until the check ends. */

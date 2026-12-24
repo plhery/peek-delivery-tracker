@@ -33,9 +33,10 @@ import kotlinx.coroutines.withContext
  * iPhone's session does (`prefersEphemeralWebBrowserSession = false`). No browser to open the page in, or no window on
  * screen to open it from, ends the call as an invalid response, as a session that can't `start()` does; so does a
  * second call while one is under way, as the iPhone starts no second session over the first. Each window registers as
- * it is made ([attach]), and the page opens over the one that came to the top last ([cameToTop]).
+ * it is made ([attach]), and the page opens over the one that came to the top last ([cameToTop]). An address that comes
+ * back with no call waiting, as after the app's process ended under the tab, goes to [returned].
  */
-class CustomTabSignIn : WebAuthenticating {
+class CustomTabSignIn(private val returned: (address: String) -> Unit = {}) : WebAuthenticating {
     private class Call(val id: String, val answer: CompletableDeferred<String>)
 
     /** The windows on hand, the one that came to the top last at the end. */
@@ -80,8 +81,10 @@ class CustomTabSignIn : WebAuthenticating {
     /** The call under way, which an address that comes back is for; null while none waits ([SignInCallbackActivity]). */
     internal val waiting: String? get() = call?.id
 
-    /** The call `id` ends on the address the sign-in page sent the browser to. */
-    internal fun answered(id: String, address: String) = end(id) { complete(address) }
+    /** The call `id` ends on the address the sign-in page sent the browser to; [returned] has it where no call waits. */
+    internal fun answered(id: String?, address: String) {
+        if (call == null) returned(address) else if (id != null) end(id) { complete(address) }
+    }
 
     /** The call `id`'s tab closed without the address: `.canceledLogin`. */
     internal fun closed(id: String) = end(id) { completeExceptionally(AuthenticationError.OauthCancelled()) }
@@ -121,7 +124,8 @@ private fun Uri.isSignInCallback(scheme: String): Boolean =
  * button). Made again after a turn, or after the process ended under the tab, it doesn't open the page again; the Auth
  * Tab's answer comes to the window made again. Closed for good under the tab (a notification opened clears the task
  * above the app's window), it ends the call as cancelled too. Brought forward with no call (a way back that came after
- * its call ended), it ends nothing and goes, closing the tab above it.
+ * its call ended, or after the process that waited did), it hands the address over all the same and goes, closing the
+ * tab above it.
  */
 class SignInTabActivity : ComponentActivity() {
     private val signIn: CustomTabSignIn get() = (application as PeekApplication).signInTab
@@ -154,8 +158,11 @@ class SignInTabActivity : ComponentActivity() {
         inAuthTab = savedInstanceState?.getBoolean(IN_AUTH_TAB) ?: false
         // Made by the callback itself, when no window of the call's was left to bring forward.
         take(intent)
-        // Made by a way back that came with no call waiting: nothing to end.
-        if (call == null) finish()
+        // Made by a way back that came with no call waiting: it only hands the address over.
+        if (call == null) {
+            address?.let { signIn.answered(null, it) }
+            finish()
+        }
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -165,7 +172,9 @@ class SignInTabActivity : ComponentActivity() {
 
     private fun take(intent: Intent) {
         val address = intent.dataString ?: return
-        if (intent.getStringExtra(CALL) == call) this.address = address
+        // A way back that names no call came with none waiting: this window's, where the process ended under its tab.
+        val answered = intent.getStringExtra(CALL)
+        if (answered == null || answered == call) this.address = address
     }
 
     override fun onResume() {
@@ -258,7 +267,7 @@ class SignInTabActivity : ComponentActivity() {
         /**
          * The call's window brought back to the top with the address the sign-in ended on, the tab above it closed
          * (`FLAG_ACTIVITY_CLEAR_TOP`), in the app's task wherever the browser sent the address from; with no `call`
-         * when none waits, which ends nothing and still closes the tab.
+         * when none waits, which still closes the tab.
          */
         fun answering(context: Context, address: Uri, call: String?): Intent =
             Intent(context, SignInTabActivity::class.java).setData(address).apply { if (call != null) putExtra(CALL, call) }.addFlags(
@@ -271,7 +280,7 @@ class SignInTabActivity : ComponentActivity() {
  * Where the sign-in page sends a Custom Tab back (`OAuthFlow.callbackUrl`, ASWebAuthenticationSession's
  * `callbackURLScheme`; an Auth Tab takes it itself): it brings the call's window ([SignInTabActivity]) forward with the
  * address, which closes the tab above it, and closes, showing nothing and leaving nothing in Recents. An address that
- * comes while no call waits ends nothing, but still closes the tab, and none is a link the app opens or counts.
+ * comes while no call waits closes the tab all the same, and none is a link the app opens or counts.
  */
 class SignInCallbackActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {

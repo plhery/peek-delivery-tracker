@@ -12,6 +12,7 @@ import kotlin.coroutines.CoroutineContext
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.async
 import kotlinx.coroutines.currentCoroutineContext
@@ -19,6 +20,7 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.DeserializationStrategy
 import kotlinx.serialization.KSerializer
@@ -96,6 +98,23 @@ data class AuthSession(
         "AuthSession(accessToken=<redacted>, tokenType=$tokenType, expiresIn=$expiresIn, expiresAt=$expiresAt, " +
             "refreshToken=<redacted>, user=$user)"
 }
+
+/** A sign-in in the browser under way, as it is kept while its page is open ([SessionStore.finishSignIn]). */
+@Serializable
+private data class WebSignIn(
+    /** The event its end is counted as. */
+    val event: String,
+    /** The PKCE verifier its code is traded with. */
+    val verifier: String,
+    /** When its page opened, in seconds since 1970. */
+    val startedAt: Long,
+) {
+    /** The verifier never goes in a log. */
+    override fun toString(): String = "WebSignIn(event=$event, verifier=<redacted>, startedAt=$startedAt)"
+}
+
+/** How long after its page opened a sign-in in the browser can still be finished: the auth service keeps its side for less. */
+private const val WEB_SIGN_IN_SECONDS = 600L
 
 private const val SECONDS_FROM_1970_TO_2001 = 978_307_200.0
 
@@ -206,7 +225,8 @@ class PassthroughSignal {
  *   the sign-in screen shows as no error.
  * - No browser to open it in (`ActivityNotFoundException`): throw `AuthenticationError.InvalidResponse`, as Swift
  *   does when the session cannot start.
- * - One call at a time: an address arriving with no call under way, or a second one, is dropped.
+ * - One call at a time: a second one is dropped. An address arriving with no call under way ends one the app's process
+ *   ended under, which `SessionStore.finishSignIn` finishes; else it is dropped too.
  * - A call whose coroutine is cancelled ends in a CancellationException; the tab may stay open, as the iPhone's
  *   session outlives its task.
  */
@@ -284,6 +304,8 @@ class SessionStore(
     private val now: () -> Instant = AppClock::now,
     /** `SecRandomCopyBytes`: that many random bytes, for the PKCE verifier and the Apple nonce. */
     private val random: (count: Int) -> ByteArray = ::secureRandomBytes,
+    /** Where a sign-in in the browser is kept while its page is open, for [finishSignIn]; null keeps none. */
+    private val webSignIns: SessionPersistence? = null,
 ) : DeliveryApiClient.Session {
     private val keychain = persistence
 
@@ -446,23 +468,50 @@ class SessionStore(
 
     suspend fun signInWithGoogle() {
         analytics("sign-in-google", DeliveryAnalytics.Outcome.Started)
-        countingTheEnd("sign-in-google") { signInWithOAuth(provider = "google") }
+        countingTheEnd("sign-in-google") { signInWithOAuth(provider = "google", event = "sign-in-google") }
     }
 
     suspend fun signInWithOidc() {
         if (!configuration.authenticationConfigured || !configuration.oidcAuthEnabled) throw AuthenticationError.NotConfigured()
         analytics("sign-in-oidc", DeliveryAnalytics.Outcome.Started)
-        countingTheEnd("sign-in-oidc") { signInWithOAuth(provider = configuration.oidcProvider) }
+        countingTheEnd("sign-in-oidc") { signInWithOAuth(provider = configuration.oidcProvider, event = "sign-in-oidc") }
     }
 
-    private suspend fun signInWithOAuth(provider: String) {
+    private suspend fun signInWithOAuth(provider: String, event: String) {
         val generation = generation
         val base = configuration.supabaseUrl ?: throw AuthenticationError.NotConfigured()
         val verifier = randomVerifier()
         val challenge = codeChallenge(verifier)
         val authorizationUrl = OAuthFlow.authorizationUrl(baseUrl = base, provider = provider, codeChallenge = challenge)
             ?: throw AuthenticationError.InvalidResponse()
-        val callback = webAuthentication.authenticate(authorizationUrl, OAuthFlow.callbackScheme)
+        webSignIns?.let { quietly { it.save(JsonEncoder.deliveryTracker.encode(WebSignIn.serializer(), WebSignIn(event, verifier, now().epochSecond))) } }
+        val callback = try {
+            webAuthentication.authenticate(authorizationUrl, OAuthFlow.callbackScheme)
+        } finally {
+            webSignIns?.let { quietly { it.delete() } }
+        }
+        openSession(callback, verifier, generation)
+    }
+
+    /**
+     * Ends the sign-in whose page sent the browser to [address] after the app's process had ended under it, and the call
+     * that waited with it: a phone short of memory ends the app while the browser is in front. The code opens the session
+     * with the verifier kept while the page was open, once, and counts as the call would have. An address with no sign-in
+     * kept, or one kept past [WEB_SIGN_IN_SECONDS], ends nothing; one another app made up opens nothing, as its code isn't
+     * the verifier's. Nothing waits for its error: the sign-in is on screen again, to try once more.
+     */
+    suspend fun finishSignIn(address: String) {
+        val kept = webSignIns ?: return
+        val pending = withContext(Dispatchers.IO) { quietly { kept.load() }.also { quietly { kept.delete() } } }?.let {
+            quietly { decodeSwiftKeys(WebSignIn.serializer(), it) }
+        } ?: return
+        stateFlow.first { it != AuthenticationState.Loading }
+        if (user != null || now().epochSecond - pending.startedAt !in 0..WEB_SIGN_IN_SECONDS) return
+        tryQuietly { countingTheEnd(pending.event) { openSession(address, pending.verifier, generation) } }
+    }
+
+    /** The session for the code the sign-in page's way back [callback] carries, traded with the verifier it was asked with. */
+    private suspend fun openSession(callback: String, verifier: String, generation: UUID) {
         if (OAuthFlow.declined(from = callback)) throw AuthenticationError.OauthCancelled()
         val code = OAuthFlow.authorizationCode(from = callback) ?: throw AuthenticationError.InvalidResponse()
         val result = authRequest(
@@ -510,7 +559,7 @@ class SessionStore(
      */
     private suspend fun signInWithAppleOnTheWeb() {
         analytics("sign-in-apple", DeliveryAnalytics.Outcome.Started)
-        countingTheEnd("sign-in-apple") { signInWithOAuth(provider = "apple") }
+        countingTheEnd("sign-in-apple") { signInWithOAuth(provider = "apple", event = "sign-in-apple") }
     }
 
     /**

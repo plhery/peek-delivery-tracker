@@ -106,4 +106,5 @@ internal fun testSessionStore(
     analytics: (String, DeliveryAnalytics.Outcome?) -> Unit = { _, _ -> },
     now: () -> Instant = Instant::now,
     random: (Int) -> ByteArray = { count -> ByteArray(count).also { SecureRandom().nextBytes(it) } },
-): SessionStore = SessionStore(configuration, defaults, persistence, transport, appleSignIn, webAuthentication, scope, analytics, now, random)
+    webSignIns: SessionPersistence? = null,
+): SessionStore = SessionStore(configuration, defaults, persistence, transport, appleSignIn, webAuthentication, scope, analytics, now, random, webSignIns)

@@ -73,6 +73,11 @@ open class PeekApplication : Application(), Configuration.Provider {
     /** A parcel's link that came before the stores were made, which opens once they are. */
     private var waitingLink: ParcelLinkRoute? = null
 
+    /** The address a web sign-in ended on before the stores were made, which they finish once they are ([signInReturned]). */
+    @VisibleForTesting
+    internal var waitingSignIn: String? = null
+        private set
+
     /** A friend's invitation that came before the stores were made, which shows once they are. */
     private var waitingInvitation: String? = null
 
@@ -105,7 +110,7 @@ open class PeekApplication : Application(), Configuration.Provider {
      * Web sign-in (ASWebAuthenticationSession), opened over the window in front, which each window registers with as
      * it is made ([MainActivity]), and which its callback hands the address back to ([CustomTabSignIn]).
      */
-    internal val signInTab by lazy { CustomTabSignIn() }
+    internal val signInTab by lazy { CustomTabSignIn(returned = ::signInReturned) }
 
     /**
      * The notifications posted from a push ([AppNotifications]), on whatever thread it comes: whether the app is on
@@ -189,6 +194,8 @@ open class PeekApplication : Application(), Configuration.Provider {
             container.start(foreground.lifecycle, catalog)
             waitingLink?.let(container.links::open)
             waitingLink = null
+            waitingSignIn?.let(container::signInReturned)
+            waitingSignIn = null
             waitingInvitation?.let(container.invitation::open)
             waitingInvitation = null
             repeat(waitingOpens) { container.linkOpened() }
@@ -201,6 +208,15 @@ open class PeekApplication : Application(), Configuration.Provider {
             waitingFunctionOpens.clear()
             containerState.value = container
         }
+    }
+
+    /**
+     * Web sign-in's way back with no call waiting for it: the process that opened its page ended under the browser, and
+     * this one's stores finish the sign-in ([AppContainer.signInReturned]), once they are made. On the main thread.
+     */
+    private fun signInReturned(address: String) {
+        val container = container.value
+        if (container != null) container.signInReturned(address) else waitingSignIn = address
     }
 
     /** A switch of servers under way ([switchServer]): one at a time. */

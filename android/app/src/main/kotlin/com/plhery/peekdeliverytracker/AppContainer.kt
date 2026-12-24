@@ -271,7 +271,13 @@ class AppContainer(
         webAuthentication = webAuthentication,
         scope = scope,
         analytics = analytics::action,
+        webSignIns = KeystoreSecretStore.of(context, "com.plhery.PeekDeliveryTracker.webSignIn" + suffix),
     )
+
+    /** The address a web sign-in ended on after the process that waited for it had ended ([SessionStore.finishSignIn]). */
+    fun signInReturned(address: String) {
+        scope.launch { session.finishSignIn(address) }
+    }
 
     /** `NativeTurnstilePresenter.shared`: the browser check's sheet, in a WebView, over whichever window is in front. */
     val turnstile = TurnstileSheet(WebViewTurnstilePages)

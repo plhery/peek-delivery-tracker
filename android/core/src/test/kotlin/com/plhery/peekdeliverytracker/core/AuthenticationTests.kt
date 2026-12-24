@@ -10,6 +10,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
@@ -78,8 +81,10 @@ class AuthenticationTests {
         web: WebAuthenticating = WebAuthenticating { url, _ -> throw AssertionError("Unexpected browser sign-in at $url") },
         analytics: (String, DeliveryAnalytics.Outcome?) -> Unit = { _, _ -> },
         clock: () -> Instant = { now },
+        webSignIns: SessionPersistence? = null,
     ) = testSessionStore(
         configuration, backgroundScope, persistence, transport, apple, defaults, web, analytics, now = clock, random = { bytes0To47.copyOf(it) },
+        webSignIns = webSignIns,
     )
 
     private fun saved(text: String) = MemorySessionPersistence().apply { data = text.toByteArray() }
@@ -190,6 +195,68 @@ class AuthenticationTests {
         assertEquals("https://auth.example.test/auth/v1/token?grant_type=pkce", request.url)
         assertEquals(json("""{"auth_code":"c1","code_verifier":"$verifier0To47"}"""), request.jsonBody())
         assertEquals(UUID.fromString(userId), session.user?.id)
+    }
+
+    /**
+     * The app's process ending while the browser is in front: the next one finishes the sign-in with the verifier kept
+     * while the page was open, once, and counts its end. Without the process ending, nothing stays kept.
+     */
+    @Test
+    fun aBrowserSignInIsFinishedByTheNextProcessWithTheVerifierKept() = runTest {
+        val address = "peekdeliverytracker://auth-callback?code=c1"
+        val kept = MemorySessionPersistence()
+        // The process ends under the page: its call never gives anything back.
+        val asked = store(RecordingTransport { throw AssertionError("Unexpected request") }, web = { _, _ -> awaitCancellation() }, webSignIns = kept)
+        val call = launch { asked.signInWithGoogle() }
+        runCurrent()
+        val pending = checkNotNull(kept.data)
+        call.cancelAndJoin()
+        assertNull("A call that ends keeps nothing", kept.data)
+
+        val events = mutableListOf<String>()
+        fun next(answer: HttpResponse = jsonResponse(200, sessionAnswer), later: Long = 60): Pair<SessionStore, RecordingTransport> {
+            kept.data = pending
+            events.clear()
+            val transport = RecordingTransport { answer }
+            return store(
+                transport, clock = { now.plusSeconds(later) }, webSignIns = kept,
+                analytics = { event, outcome -> events += listOfNotNull(event, outcome?.name).joinToString(" ") },
+            ) to transport
+        }
+
+        val (session, transport) = next()
+        // It waits for the launch to read what is saved.
+        val finish = launch { session.finishSignIn(address) }
+        session.bootstrap()
+        finish.join()
+        val request = transport.requests.single()
+        assertEquals("https://auth.example.test/auth/v1/token?grant_type=pkce", request.url)
+        assertEquals(json("""{"auth_code":"c1","code_verifier":"$verifier0To47"}"""), request.jsonBody())
+        assertEquals(UUID.fromString(userId), session.user?.id)
+        assertEquals(listOf("sign-in-complete Success", "sign-in-google Success"), events)
+        assertNull(kept.data)
+        session.finishSignIn(address)
+        assertEquals("Once", 1, transport.requests.size)
+
+        // Declined on the page, or refused by the auth service: nobody is signed in, and it counts as it would have.
+        val (declined, unasked) = next()
+        declined.bootstrap()
+        declined.finishSignIn("peekdeliverytracker://auth-callback?error=access_denied")
+        assertEquals(emptyList<HttpRequest>(), unasked.requests)
+        assertEquals(listOf("sign-in-google Cancelled"), events)
+        val (refused, _) = next(jsonResponse(400, """{"error":"invalid_grant","error_description":"Bad code"}"""))
+        refused.bootstrap()
+        refused.finishSignIn(address)
+        assertNull(refused.user)
+        assertEquals(listOf("sign-in-google Error"), events)
+
+        // Too late, or with no sign-in kept: nothing is sent.
+        val (late, silent) = next(later = 601)
+        late.bootstrap()
+        late.finishSignIn(address)
+        assertEquals(emptyList<HttpRequest>(), silent.requests)
+        assertEquals(emptyList<String>(), events)
+        assertNull(kept.data)
     }
 
     @Test

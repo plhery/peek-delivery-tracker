@@ -5,6 +5,7 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.ActivityInfo
 import android.net.Uri
+import android.os.Bundle
 import android.os.Looper
 import androidx.activity.ComponentActivity
 import androidx.browser.auth.AuthTabIntent
@@ -276,9 +277,47 @@ class CustomTabSignInTest {
     }
 
     /**
-     * An address that isn't the callback's is dropped. One that comes while no call waits (the process ended under the
-     * tab) still brings a window of the sign-in's forward, with no call, which closes the tab over it; made by it, that
-     * window goes at once, ending nothing.
+     * The process ended under a Custom Tab, and no call waits any more: the window made again, which has opened its page,
+     * is brought forward with the address, or a window is made by it where none is left. Either hands it over for the
+     * stores to finish the sign-in, and goes.
+     */
+    @Test
+    fun anAddressThatComesAfterTheProcessEndedUnderACustomTabIsHandedOver() {
+        val call = call()
+        val tab = tab()
+        val saved = Bundle()
+        tab.pause().stop().saveInstanceState(saved)
+        call.cancel()
+        idle()
+        assertNull(app.waitingSignIn)
+        // Android makes the window again only as the address comes to it (Robolectric's `recreate` resumes it first).
+        val again = Robolectric.buildActivity(SignInTabActivity::class.java, tab.get().intent)
+            .create(saved).start().restoreInstanceState(saved).newIntent(checkNotNull(callback())).resume()
+        assertEquals(CALLBACK, app.waitingSignIn)
+        assertTrue(again.get().isFinishing)
+        assertNull("The page isn't opened again", shadowOf(again.get()).nextStartedActivity)
+    }
+
+    /** The process ended under an Auth Tab: its answer comes to the window made again, which hands the address over. */
+    @Test
+    fun anAuthTabsAddressAfterTheProcessEndedIsHandedOver() {
+        browser(authTab = true)
+        val call = call()
+        val (tab, page) = authTab()
+        tab.pause().stop()
+        call.cancel()
+        idle()
+        tab.recreate()
+        assertNull(app.waitingSignIn)
+        tab.answered(page, AuthTabIntent.RESULT_OK, CALLBACK)
+        assertEquals(CALLBACK, app.waitingSignIn)
+        assertTrue(tab.get().isFinishing)
+    }
+
+    /**
+     * An address that isn't the callback's is dropped. One that comes while no call waits still brings a window of the
+     * sign-in's forward, with no call, which closes the tab over it; made by it, that window hands the address over and
+     * goes at once.
      */
     @Test
     fun aCallbackWithNoCallWaitingEndsNothingAndGoes() {
@@ -288,6 +327,7 @@ class CustomTabSignInTest {
         assertEquals(flags, stray.flags and flags)
         val made = Robolectric.buildActivity(SignInTabActivity::class.java, stray).create()
         assertTrue("Gone at once", made.get().isFinishing)
+        assertEquals(CALLBACK, app.waitingSignIn)
         assertNull(shadowOf(made.get()).nextStartedActivity)
 
         val call = call()

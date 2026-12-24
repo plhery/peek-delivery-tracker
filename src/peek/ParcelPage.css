@@ -1,6 +1,6 @@
 /* The parcel page. The card and everything that speaks for the parcel take the carrier's colours. */
 .peekp {
-  --tone: light-dark(var(--carrier-ink-light, #657060), var(--carrier-ink-dark, #c2baaa));
+  --tone: light-dark(var(--carrier-ink-light, #5f6a5a), var(--carrier-ink-dark, #c2baaa));
   --tone-surface: light-dark(var(--carrier-surface-light, #eceee7), var(--carrier-surface-dark, #322f28));
   --carrier-brand: light-dark(var(--carrier-brand-light, #20251e), var(--carrier-brand-dark, #faf6eb));
   min-height: 100dvh; padding-bottom: max(28px, env(safe-area-inset-bottom));
@@ -48,7 +48,7 @@
 .peekp-card__name { margin: 0 0 4px; font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
 .peekp-card__detail { margin: 8px 0 0; color: var(--tone); font-size: 15px; font-weight: 500; line-height: 1.35; }
 .peekp-card__detail--muted { color: var(--ink-soft-on-tint); font-weight: 400; }
-.peekp-card__note { display: block; margin: 6px 0 0; color: var(--tone); font-size: 12px; line-height: 1.45; opacity: .9; overflow-wrap: anywhere; }
+.peekp-card__note { display: block; margin: 6px 0 0; color: var(--tone); font-size: 12px; line-height: 1.45; opacity: max(.9, var(--unfaded)); overflow-wrap: anywhere; }
 .peekp-card__check { margin: 6px 0 0; color: var(--tone); font-size: 12px; line-height: 1.45; }
 .peekp-card__check--failed { color: var(--orange-text); }
 .peekp-card__flag { position: relative; display: flex; align-items: center; gap: 6px; width: fit-content; max-width: 100%; margin: 12px 0 0; padding: 5px 10px 5px 8px; border-radius: 12px; background: color-mix(in srgb, var(--paper) 72%, transparent); color: var(--orange-text); font-size: 12px; font-weight: 500; line-height: 1.4; }

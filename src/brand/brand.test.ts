@@ -93,6 +93,19 @@ describe('carrier brand', () => {
     }
   });
 
+  it('keeps the soft ink of the page itself at 4.5:1 or more, and its hints whole in light', () => {
+    const [light, ...darks] = readFileSync('public/theme.css', 'utf8').split(/^\s*color-scheme: /m).slice(1);
+    for (const look of [light, ...darks]) {
+      const token = (name: string) => look.match(new RegExp(`--${name}: (#[\\da-f]{3,6});`))![1];
+      for (const ground of ['canvas', 'control', 'yellow-soft']) expect(contrast(token('ink-soft'), token(ground)), ground).toBeGreaterThanOrEqual(4.5);
+      // On an app's offer inside a warning, the line has an ink of its own in light.
+      const offer = look === light ? readFileSync('src/components/AppOffer.css', 'utf8').match(/small \{ color: light-dark\((#[\da-f]{6})/)![1] : token('ink-soft');
+      expect(contrast(offer, token('orange-soft'))).toBeGreaterThanOrEqual(4.5);
+      // What `max(…, var(--unfaded))` leaves of the hints' ink: all of it in light, the rule's own share in dark.
+      expect(look).toContain(`--unfaded: ${look === light ? 1 : 0};`);
+    }
+  });
+
   it('lights up the outline of a dark truck on its dark card, as the examples the native apps also check', () => {
     for (const [truck, surface, edge, expected] of paletteSource.litEdgeExamples) expect(litEdge(truck, surface, edge)).toBe(expected);
     let lit = 0;

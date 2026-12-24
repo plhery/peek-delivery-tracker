@@ -174,7 +174,7 @@ button .carrier-mark__truck { width: 27px; height: 18px; flex-shrink: 0; stroke:
 .parcel-card__notice--calm { color: var(--ink-soft); }
 .parcel-card__error { background: var(--orange-soft); margin: 6px 0 0; padding: 12px; border-radius: 12px; }
 .parcel-card--hero { padding: 21px; border-radius: 24px; min-height: 200px; gap: 0; }
-.parcel-card__next-label { font-size: 9px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--tone); opacity: .75; flex-shrink: 0; }
+.parcel-card__next-label { font-size: 9px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--tone); opacity: max(.75, var(--unfaded)); flex-shrink: 0; }
 .parcel-card__hero-main { display: flex; align-items: center; gap: 16px; justify-content: space-between; min-height: 65px; margin: 25px 0 20px; }
 .parcel-card--hero .parcel-card__label { font-size: 24px; letter-spacing: -.65px; flex: 1; min-width: 0; }
 .parcel-card__summary { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; color: var(--tone); }
@@ -252,7 +252,7 @@ button .carrier-mark__truck { width: 27px; height: 18px; flex-shrink: 0; stroke:
 .parcel-view__search > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .parcel-view__search svg { flex-shrink: 0; width: 17px; height: 17px; stroke: var(--ink-soft); fill: none; stroke-width: 1.6; stroke-linecap: round; }
 .parcel-view__search input { width: 100%; min-width: 0; min-height: 44px; background: transparent; border: 0; padding: 10px 8px; font-size: 16px; }
-.parcel-view__search input::placeholder { color: var(--ink-soft); opacity: .8; }
+.parcel-view__search input::placeholder { color: var(--ink-soft); opacity: max(.8, var(--unfaded)); }
 .parcel-view__search:focus-within { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 24%, transparent); }
 .parcel-view__search input:focus { outline: none; }
 .parcel-view__meta { display: flex; align-items: center; gap: 10px; margin-top: 10px; animation: search-part .22s ease-out both; }
@@ -286,7 +286,7 @@ button .carrier-mark__truck { width: 27px; height: 18px; flex-shrink: 0; stroke:
 .field__label { display: flex; align-items: center; gap: 6px; min-height: 28px; font-size: 13px; font-weight: 600; }
 .field__label small { font-weight: 400; color: var(--ink-soft); font-size: 11px; }
 .field__input, .auth-flow__form input, .notification-preferences__times input { min-width: 0; width: 100%; min-height: 54px; padding: 14px 15px; border-radius: 16px; border: 1px solid var(--line); background: var(--paper); font-size: 16px; transition: border-color .2s, box-shadow .2s; }
-.field__input::placeholder, .auth-flow__form input::placeholder { color: var(--ink-soft); opacity: .72; }
+.field__input::placeholder, .auth-flow__form input::placeholder { color: var(--ink-soft); opacity: max(.72, var(--unfaded)); }
 .field__input:focus, .auth-flow__form input:focus { outline: none; border-color: var(--ochre); box-shadow: 0 0 0 3px color-mix(in srgb, var(--yellow) 20%, transparent); }
 .field__input--tracking { resize: vertical; min-height: 102px; font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--yellow-soft); border-color: color-mix(in srgb, var(--ochre) 20%, transparent); }
 .field__input--postcode { text-transform: uppercase; }

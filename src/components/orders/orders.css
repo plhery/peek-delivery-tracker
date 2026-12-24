@@ -26,7 +26,7 @@
 /* 16px: a smaller field makes an iPhone zoom into the page. */
 .order-number__input { flex: 1; min-width: 0; min-height: 40px; padding: 0; border: 0; background: none; color: var(--ink); font-size: 16px; outline: none; }
 .order-number__row[data-typed] .order-number__input { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; letter-spacing: -.2px; }
-.order-number__input::placeholder { color: var(--ink-soft); opacity: .8; }
+.order-number__input::placeholder { color: var(--ink-soft); opacity: max(.8, var(--unfaded)); }
 .order-number__action { flex: none; display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 6px 13px 6px 11px; border-radius: 11px; background: var(--yellow); color: var(--on-yellow); font-size: 13px; font-weight: 600; transition: scale .18s; }
 .order-number__action:active:not(:disabled) { scale: .975; }
 .order-number__action:disabled { opacity: .6; }

@@ -76,7 +76,7 @@ a.door-pill::after { content: ''; position: absolute; inset: -6px 0; }
 .door-field textarea { display: block; width: 100%; max-height: 138px; margin: 0; border: 0; outline: none; background: transparent; resize: none; overflow-y: auto; }
 /* The browser's own placeholder cannot end in an ellipsis in a multi-line field: it keeps its one line, unseen, under ours. */
 .door-field textarea::placeholder { color: transparent; white-space: nowrap; overflow: hidden; }
-.door-field__placeholder { display: none; position: absolute; inset: 0; overflow: hidden; color: var(--ink-soft); opacity: .72; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
+.door-field__placeholder { display: none; position: absolute; inset: 0; overflow: hidden; color: var(--ink-soft); opacity: max(.72, var(--unfaded)); white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
 .door-field textarea:placeholder-shown + .door-field__placeholder { display: block; }
 /* A number is set like the label it was read from. 16px keeps iPhone from zooming into the field. */
 .door-field textarea[data-number], .door-field__number, .door-input__field { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .2px; }
@@ -174,7 +174,7 @@ a.door-pill::after { content: ''; position: absolute; inset: -6px 0; }
 .door-input label small { color: var(--ink-soft); font-size: 11px; font-weight: 400; }
 .door-input__field { width: 100%; min-width: 0; min-height: 54px; padding: 6px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); font-size: 16px; transition: border-color .2s, box-shadow .2s; }
 .door-input__field--postcode { text-transform: uppercase; }
-.door-input__field::placeholder { color: var(--ink-soft); opacity: .72; }
+.door-input__field::placeholder { color: var(--ink-soft); opacity: max(.72, var(--unfaded)); }
 .door-input__field:focus { outline: none; border-color: var(--ochre); box-shadow: 0 0 0 3px color-mix(in srgb, var(--yellow) 22%, transparent); }
 .door-input__field[aria-invalid] { border-color: var(--orange); }
 .door-input .door-aside, .door-input .door-message { margin-top: 0; }

@@ -8,7 +8,7 @@
 .carrier-picker__search:focus-within { box-shadow: 0 0 0 2px color-mix(in srgb, var(--ochre) 55%, transparent); }
 .carrier-picker__search > svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
 .carrier-picker__search input { flex: 1; min-width: 0; padding: 10px 0; border: 0; background: transparent; color: var(--ink); font-size: 16px; outline: none; }
-.carrier-picker__search input::placeholder { color: var(--ink-soft); opacity: .85; }
+.carrier-picker__search input::placeholder { color: var(--ink-soft); opacity: max(.85, var(--unfaded)); }
 .carrier-picker__search input::-webkit-search-cancel-button { appearance: none; }
 .carrier-picker__clear { display: grid; place-items: center; width: 32px; height: 32px; margin-right: -6px; padding: 0; border-radius: 50%; background: transparent; color: var(--ink-soft); }
 .carrier-picker__clear svg { width: 16px; height: 16px; }

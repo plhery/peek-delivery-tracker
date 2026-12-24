@@ -74,12 +74,12 @@ rastrear,rastreamento,entrega,entregas,objeto,pedido,frete,envio,código,correio
 ## What's new
 
 ```text
-• Cole mais de dez códigos de rastreamento de uma vez sem perder nenhum: o Peek lista os dez primeiros e deixa o resto no campo.
-• Os códigos de rastreamento que você compartilha com o Peek um após o outro agora são todos mantidos, e você adiciona um de cada vez. Se um dos códigos adicionados juntos for recusado, o Peek diz qual.
-• Quando você adiciona uma encomenda, o primeiro resultado do rastreamento agora aparece um pouco mais rápido. Enquanto a primeira consulta espera a vez, o Peek avisa que ainda está consultando, em vez de dizer que a transportadora não respondeu.
-• Quando uma encomenda troca de transportadora mais de uma vez, o cartão agora mostra qual delas realmente faz a entrega.
-• Menos alarmes falsos: uma encomenda que você marcou como entregue não mostra mais “Não foi possível obter a última atualização”, e o código postal de nove dígitos de um endereço dos EUA em um texto colado não é mais confundido com o código de rastreamento de outra encomenda.
-• O Peek reconhece melhor os códigos de rastreamento em textos colados.
-• Quando um número parece ser de um pedido da IKEA, o Peek agora avisa e diz onde encontrar o código de rastreamento: no e-mail de envio ou na página do pedido.
-• Os textos do app foram revisados em seus onze idiomas.
+• O campo da primeira tela agora sempre abre “Adicionar encomenda”, mesmo depois que você sai da demonstração ou escolhe “Esquecer todas” a partir de “Passaporte” ou “Amigos”.
+• No iPad, os botões “Entrar” e “Configurações” da primeira tela agora respondem em qualquer ponto em que você tocar.
+• Muito mais atualizações do rastreamento agora aparecem no seu idioma: as mensagens comuns que o Peek conhece quase dobraram.
+• Quando uma transportadora não encontra uma encomenda com os dígitos de telefone que você informou, o Peek agora diz qual é a transportadora e permite alterar os dígitos ali mesmo.
+• O link para o site da transportadora agora abre a página certa para mais transportadoras, como Yanwen, BRT e Correo Argentino.
+• Se o iOS fechar o Peek enquanto você busca o código de acesso no e-mail, você volta para a etapa em que deve digitá-lo. E, se a sua sessão tiver expirado, a tela de login avisa você.
+• Uma parte do número de pedido de uma loja não é mais confundida com um código de rastreamento.
+• Nas Configurações, tocar em qualquer ponto de uma linha como “Idioma” agora abre o menu dela, e o VoiceOver diz se uma alteração foi salva.
 ```

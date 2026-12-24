@@ -76,12 +76,12 @@ suivre,paquet,commande,poste,courrier,envoi,tracking,tracker,relais,lettre,numé
 ## What's new
 
 ```text
-• Colle plus de dix numéros de suivi d’un coup sans en perdre un seul : Peek liste les dix premiers et garde les autres dans le champ.
-• Les numéros de suivi que tu partages avec Peek les uns après les autres sont désormais tous conservés : tu les ajoutes un par un. Et si l’un des numéros que tu ajoutes ensemble est refusé, Peek te dit lequel.
-• Quand tu ajoutes un colis, le premier résultat de suivi s’affiche désormais un peu plus vite. Tant que la première vérification attend son tour, Peek indique qu’elle est toujours en cours, au lieu de dire que le transporteur n’a pas répondu.
-• Quand un colis change de transporteur plus d’une fois, Peek indique désormais celui qui le livre vraiment.
-• Moins de fausses alertes : un colis que tu as marqué comme livré n’affiche plus « Dernière mise à jour indisponible », et le code postal à neuf chiffres d’une adresse américaine dans un texte collé n’est plus pris pour le numéro de suivi d’un autre colis.
-• Peek reconnaît mieux les numéros de suivi dans les textes collés.
-• Quand un numéro ressemble à un numéro de commande IKEA, Peek te le signale désormais et t’indique où trouver le numéro de suivi : dans l’e-mail d’expédition ou sur la page de la commande.
-• Les textes de l’app ont été relus dans ses onze langues.
+• Le champ du premier écran ouvre désormais toujours « Ajouter un colis », même si tu as quitté la démo ou choisi « Tout oublier » depuis « Passeport » ou « Amis ».
+• Sur iPad, les boutons « Se connecter » et « Réglages » du premier écran réagissent désormais quel que soit l’endroit où tu les touches.
+• Beaucoup plus de mises à jour du suivi s’affichent dans ta langue : Peek connaît presque deux fois plus de messages courants qu’avant.
+• Quand un transporteur ne trouve pas un colis avec les chiffres de téléphone que tu as donnés, Peek indique désormais le nom du transporteur et te permet de modifier les chiffres au même endroit.
+• Le lien vers le site du transporteur ouvre désormais la bonne page pour davantage de transporteurs, comme Yanwen, BRT et Correo Argentino.
+• Si iOS ferme Peek pendant que tu vas chercher ton code de connexion dans tes e-mails, tu reviens à l’étape où tu dois le saisir. Et si ta session a expiré, l’écran de connexion te le dit.
+• Une partie du numéro de commande d’une boutique n’est plus prise pour un numéro de suivi.
+• Dans les Réglages, toucher n’importe quel endroit d’une ligne comme « Langue » ouvre désormais son menu, et VoiceOver dit si une modification a été enregistrée.
 ```

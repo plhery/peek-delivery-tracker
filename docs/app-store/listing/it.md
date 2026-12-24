@@ -74,12 +74,12 @@ pacco,spedizione,spedizioni,tracking,traccia,tracciare,consegna,segui,ordine,pos
 ## What's new
 
 ```text
-• Incolla più di dieci numeri di tracciamento in una volta sola senza perderne nessuno: Peek elenca i primi dieci e lascia gli altri nel campo.
-• I numeri di tracciamento che condividi con Peek uno dopo l’altro ora vengono conservati tutti: li aggiungi uno alla volta. E se uno dei numeri che aggiungi insieme viene rifiutato, Peek ti dice quale.
-• Quando aggiungi un pacco, il primo risultato del tracciamento ora arriva un po’ prima. Finché il primo controllo aspetta il suo turno, Peek indica che è ancora in corso, invece di dire che il corriere non ha risposto.
-• Quando un pacco cambia corriere più di una volta, ora la sua scheda indica quello che lo consegna davvero.
-• Meno falsi allarmi: un pacco che hai segnato come consegnato non mostra più «Ultimo aggiornamento non disponibile», e il codice postale a nove cifre di un indirizzo statunitense in un testo incollato non viene più scambiato per il numero di tracciamento di un altro pacco.
-• Peek riconosce meglio i numeri di tracciamento nei testi incollati.
-• Quando un numero sembra quello di un ordine IKEA, ora Peek te lo dice e ti indica dove trovare il numero di tracciamento: nell’e-mail di spedizione o nella pagina dell’ordine.
-• I testi dell’app sono stati revisionati in tutte e undici le lingue.
+• Il campo della prima schermata ora apre sempre «Aggiungi un pacco», anche se esci dalla demo o scegli «Dimentica tutti» da «Passaporto» o «Amici».
+• Su iPad, i pulsanti «Accedi» e «Impostazioni» della prima schermata ora rispondono in qualunque punto li tocchi.
+• Molti più aggiornamenti del tracciamento ora compaiono nella tua lingua: i messaggi comuni che Peek conosce sono quasi raddoppiati.
+• Quando un corriere non trova un pacco con le cifre di telefono che hai indicato, Peek ora dice qual è il corriere e ti permette di modificare le cifre direttamente lì.
+• Il link al sito del corriere ora apre la pagina giusta per altri corrieri, come Yanwen, BRT e Correo Argentino.
+• Se iOS chiude Peek mentre cerchi il codice di accesso nelle e-mail, torni al passaggio in cui devi inserirlo. E se la sessione è scaduta, la schermata di accesso te lo dice.
+• Una parte del numero d’ordine di un negozio non viene più scambiata per un numero di tracciamento.
+• In Impostazioni, toccare un punto qualsiasi di una riga come «Lingua» ora apre il suo menu, e VoiceOver dice se una modifica è stata salvata.
 ```

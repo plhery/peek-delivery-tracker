@@ -26,7 +26,8 @@
  * the place), or one of them names no place and neither is a universal
  * provider's (AliExpress's hand-over to Spring GDS beside Spring GDS's
  * acceptance, DPD's notice of the sender's hand-over beside YunExpress's
- * scan). A carrier that
+ * scan), or both name the same country alone, in its code or its name (La
+ * Poste's posting at "DE" and DHL's scan in "Germany"). A carrier that
  * keeps minutes tells the other's scan on that minute's first second: such a
  * row and the other carrier's row within that minute, with seconds, are one
  * scan in any stage too (Poczta Polska's posting and DHL's or bpost's first
@@ -236,14 +237,16 @@ function sameRows(scans: readonly Scan[], earlier: string): Map<string, string> 
 
 /**
  * Whether two scans at one second are one: places that do not conflict and, when the second is a minute's first,
- * sharing a word, telling the same words, or one naming no place when neither is a universal provider's.
+ * sharing a word, telling the same words, or, when neither is a universal provider's, one naming no place or both the
+ * same country alone.
  */
 function sameSecond(copy: Scan, scan: Scan): boolean {
   const second = (at: number) => Math.floor(at / SECOND_MS);
   if (second(copy.at) !== second(scan.at) || placesConflict(copy.words, scan.words)) return false;
   return second(copy.at) % 60 !== 0 || copy.words.some((word) => scan.words.includes(word))
     || (told(copy.text) !== '' && told(copy.text) === told(scan.text))
-    || ((!copy.placed || !scan.placed) && ![copy.source, scan.source].includes(UNIVERSAL_SOURCE));
+    || ((!copy.placed || !scan.placed || (copy.country !== null && copy.country === scan.country))
+      && ![copy.source, scan.source].includes(UNIVERSAL_SOURCE));
 }
 
 /**

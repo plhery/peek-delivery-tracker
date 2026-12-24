@@ -147,6 +147,26 @@ describe('relayCopies', () => {
     ]))).toEqual(new Map());
   });
 
+  it('pairs two carriers\' rows on a minute\'s first second in any stage when both name the same country alone', () => {
+    const placed = (id: string, source: string, stage: string, location: string) =>
+      ({ ...scan(id, source, stage, '2026-11-16T17:05:00Z'), location });
+    const parcel = (tracking_events: object[]) => ({
+      carrier: 'dhl', carrier_data: { original_carrier: 'dhl', active_tracking_carrier: 'la-poste' }, tracking_events,
+    });
+    // La Poste tells DHL's scan at the origin centre as the posting, with the country's code for its name.
+    expect(relayCopies(parcel([
+      placed('origin', 'dhl', 'in_transit', 'Germany'),
+      placed('posted', 'la-poste', 'accepted', 'DE'),
+    ]))).toEqual(new Map([['origin', 'posted']]));
+    // Another country, a town beside the country, and a universal provider's row are scans of their own.
+    for (const [source, location] of [['la-poste', 'FR'], ['la-poste', 'Example Town, DE'], ['unknown', 'DE']] as const) {
+      expect(relayCopies(parcel([
+        placed('origin', 'dhl', 'in_transit', 'Germany'),
+        placed('other', source, 'accepted', location),
+      ]))).toEqual(new Map());
+    }
+  });
+
   it('pairs a third carrier\'s row with the new carrier\'s at the same second and stage, beside the earlier carrier\'s copy', () => {
     const placed = (id: string, source: string, stage: string, at: string, location?: string) => ({ ...scan(id, source, stage, at), location });
     // EMS carries on a Parcelforce parcel, and Australia Post tells EMS's scans too.

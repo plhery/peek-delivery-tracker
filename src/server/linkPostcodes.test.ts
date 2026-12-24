@@ -49,6 +49,13 @@ describe('asking a carrier about the postcode a lookup adds', () => {
     expect(await checkLinkPostcode('dhl', number, '99999')).toEqual({ outcome: 'refused', retryAfterMs: 90_000 });
   });
 
+  it('reads an answer that says the postcode was not accepted as a refusal', async () => {
+    tracked.mockResolvedValueOnce({ status: 'in_transit', summary_only: true, dpd_postcode_verified: false, events: [] } as never);
+    expect(await checkLinkPostcode('dhl', number, '99999')).toEqual({ outcome: 'refused' });
+    tracked.mockResolvedValueOnce({ status: 'in_transit', dpd_postcode_verified: true, events: [] } as never);
+    expect(await checkLinkPostcode('dhl', number, '99999')).toEqual({ outcome: 'accepted' });
+  });
+
   it('says nothing about the postcode when the carrier could not be asked', async () => {
     tracked.mockRejectedValueOnce(new ChallengeError('DHL', 'DHL rejected the tracking session'));
     expect(await checkLinkPostcode('dhl', number, '99999')).toEqual({ outcome: 'unavailable' });

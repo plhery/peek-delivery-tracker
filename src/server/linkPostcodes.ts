@@ -42,8 +42,9 @@ function reasonOf(error: unknown): string | undefined {
  * A carrier that asks for the input again, finds it invalid or no longer finds
  * the parcel refused the postcode, and so does a portal that finds nothing
  * with it (PostNL's domestic tracker answers a wrong postcode as an unknown
- * barcode); any other failure says nothing about it. A postcode from abroad
- * goes with its country.
+ * barcode); any other failure says nothing about it. So did one that answers
+ * all the same with what it shows anyone, saying the postcode was not accepted
+ * (DPD, GLS). A postcode from abroad goes with its country.
  */
 export async function checkLinkPostcode(
   carrier: string,
@@ -55,7 +56,7 @@ export async function checkLinkPostcode(
   const adapters = registry ??= createAdapterRegistry();
   if (!adapters.for(carrier)) return { outcome: 'unavailable' };
   try {
-    await trackCarrier(carrier, carrierLookupInput(trackingNumber, null, postcode, country), {
+    const result = await trackCarrier(carrier, carrierLookupInput(trackingNumber, null, postcode, country), {
       registry: adapters,
       // Never asked: the carrier has an adapter of its own.
       universal: universal ??= new UniversalTracker(),
@@ -63,7 +64,7 @@ export async function checkLinkPostcode(
       budgetMs: CHECK_BUDGET_MS,
       signal,
     });
-    return { outcome: 'accepted' };
+    return result.dpd_postcode_verified === false ? { outcome: 'refused' } : { outcome: 'accepted' };
   } catch (error) {
     signal?.throwIfAborted();
     const kind = carrierErrorKind(error);

@@ -1121,8 +1121,9 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   carrier answers drops the request, and with no source serving the parcel the sync error asks
   instead. Either way the parcel is checked daily once nothing has answered for it for a day.
   A postcode stored for it that it refuses, asking for it again or finding it invalid, or
-  finding no parcel with it while the parcel is past its label, is flagged to the owner as DPD's
-  own refusal is, until the carrier answers or the owner changes the postcode (`routing.postcode_refused`).
+  finding no parcel with it while the parcel is past its label, or answering with only the status it
+  shows anyone (GLS), is flagged to the owner as DPD's own refusal is, until the carrier answers or
+  the owner changes the postcode (`routing.postcode_refused`).
   Its first refusal in a row of the postcode it answered with for the number is a passing one: it is
   asked again in 15 minutes and nothing is flagged. A second in a row is flagged.
   A miss of the carrier the parcel was handed to, or its wish for a postcode, flags nothing.

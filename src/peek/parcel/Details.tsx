@@ -192,7 +192,7 @@ export function NoteCard({ note }: { note: Note }) {
  * says when Peek last asked the carrier. The carrier's own page is linked
  * below the number, and again in the note of a carrier whose site is down.
  */
-export function Notes({ view, stage, flag, trouble, carrier, outage, onAddHouseNumber, onMarkDelivered }: {
+export function Notes({ view, stage, flag, trouble, carrier, outage, onAddHouseNumber, onUpdateDetails, onMarkDelivered }: {
   view: ParcelLinkView;
   stage: Stage | null;
   flag: ParcelAttention | null;
@@ -203,6 +203,8 @@ export function Notes({ view, stage, flag, trouble, carrier, outage, onAddHouseN
   outage?: CarrierTrouble;
   /** The parcel's own carrier needs the house number of the delivery address: its owner adds it at the front door. */
   onAddHouseNumber?: () => void;
+  /** The parcel's own carrier asks for a detail it takes, or refuses the one given: its owner gives it at the front door. */
+  onUpdateDetails?: () => void;
   /** The reader's own parcel, not marked yet: the quiet note offers to mark it as delivered. */
   onMarkDelivered?: () => void;
 }) {
@@ -241,7 +243,8 @@ export function Notes({ view, stage, flag, trouble, carrier, outage, onAddHouseN
     const awaited = awaitedCarrier(parcel);
     notes.push({ id: 'sync', icon: <Glyph name="info" />,
       body: awaited ? t('detail.waitingForCarrier', { carrier: carrierInfo(awaited, locale).name })
-        : trackingFailureMessage(parcel.syncError, t, carrierHasWebsite(activeTrackingCarrierId(parcel))) });
+        : trackingFailureMessage(parcel.syncError, t, carrierHasWebsite(activeTrackingCarrierId(parcel))),
+      ...onUpdateDetails ? { action: { label: t('detail.updateTrackingDetails'), run: onUpdateDetails } } : {} });
   }
   const quiet = quietShown ? quietNote(parcel, carrier, t, locale) : null;
   if (quiet) notes.push(onMarkDelivered ? { ...quiet, action: { label: t('link.quietHaveIt'), run: onMarkDelivered } } : quiet);

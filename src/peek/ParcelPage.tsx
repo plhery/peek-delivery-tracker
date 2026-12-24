@@ -24,7 +24,7 @@ import { useRoundOverShown } from '../lib/roundOverShown';
 import { useWrittenAheadShown } from '../lib/writtenAheadShown';
 import { carrierBrand } from '../lib/carrierBrand';
 import { carrierTrouble, carrierTroubleWords, linksBesideTrouble } from '../lib/carrierTrouble';
-import { activeTrackingCarrierId, addressForm, carrierInfo, deliveringCarrierId, deliveryLineKey, displayedCarrierId, formatTrackingNumber, normalizeTrackingNumber, scheduledDelivery, tracksAutomatically, writtenDelivery } from '../lib/carriers';
+import { activeTrackingCarrierId, addressForm, carrierInfo, carrierRequirements, deliveringCarrierId, deliveryLineKey, displayedCarrierId, formatTrackingNumber, normalizeTrackingNumber, scheduledDelivery, tracksAutomatically, writtenDelivery } from '../lib/carriers';
 import { writeCarrierHandoff } from '../lib/carrierHandoff';
 import { LANDING_PATH } from '../lib/experience';
 import { numberToCheck, REFUSED_NUMBER, stoppedWaiting } from '../lib/messages';
@@ -567,6 +567,11 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
   const requested = key ? postcodeRequest(parcel, asked && {
     carrier: asked.carrier, ask: !link.inputNeeded ? 'suggested' : asked.carrier === parcel.carrier ? 'own' : 'other',
   }) : null;
+  // Or its own carrier asks for a detail it takes, or refuses the one given (J&T's phone digits): the front door opens
+  // on its field, as an account's page opens the carrier change. A postcode asked for has its own prompt.
+  const detailAsked = !!key && !frozen && !houseNumberAsked && !requested && !!parcel.trackingNumber
+    && (parcel.syncError === 'carrier:input_required' || parcel.syncError === 'carrier:invalid_input')
+    && displayed.id === parcel.carrier && carrierRequirements(parcel.carrier, parcel.trackingNumber).length > 0;
   const [addingPostcode, setAddingPostcode] = useState(false);
 
   const final = !!stage && isFinal(stage);
@@ -766,6 +771,7 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
         <AndroidTestRow />
         {carrierKnown && <Notes view={view} stage={stage} flag={flag} trouble={failing} carrier={displayed} outage={outage}
           onAddHouseNumber={houseNumberAsked ? () => chooseCarrier(parcel.carrier) : undefined}
+          onUpdateDetails={detailAsked ? () => chooseCarrier(parcel.carrier) : undefined}
           onMarkDelivered={canMark && !marked ? () => markFrom('parcel-mark-delivered-quiet', true) : undefined} />}
         {waitingAt && <PickupPointCard point={waitingAt} />}
         {notable && <GuestNote linkId={linkId} name={name ?? t('common.parcel')} text={state.note ?? ''}

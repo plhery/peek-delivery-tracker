@@ -1897,6 +1897,10 @@ export class TrackingRouter {
           keepAnswer(value.earlierCarrierId, value.earlierResult);
         }
         keepAnswer(value.sourceCarrierId, value.result);
+        // The parcel's own carrier refused the postcode and gave the status it shows anyone (GLS): its owner is told,
+        // whichever source's scans this check keeps.
+        if (carrier === declared && value.sourceCarrierId === carrier && postcode && value.result.summary_only === true
+          && value.result.dpd_postcode_verified === false) state.postcode_refused = { carrier };
         // Estimate fields the adapter does not read yet that this answer fills: the review keeps
         // the number, so a capture of the reply can teach the adapter their shape, and each scalar
         // value, so a countdown filled only in the last minutes before delivery can be learnt.

@@ -2263,6 +2263,26 @@ describe('persistent tracking routing', () => {
         else expect(routing).not.toHaveProperty('postcode_refused');
       }
     });
+    it('tells the owner when the filed carrier gives its status alone because it refused the postcode', async () => {
+      const filed = parcel({ carrier: 'gls-de', tracking_number: '990000000006', dpd_postcode: '10115' });
+      const summary = { ...directValue('gls-de'), result: { status: 'in_transit', current_stage: 'in_transit', last_update: null,
+        summary_only: true, dpd_postcode_verified: false, events: [] } };
+      // No other source has the parcel: the status stands, with the carrier's own word on the postcode.
+      const alone = setup();
+      alone.direct.mockResolvedValue(summary);
+      alone.universal.mockRejectedValue(new NotFoundError('Provider'));
+      const kept = await alone.router.fetch(filed, false);
+      expect(kept.result).toMatchObject({ status: 'in_transit', dpd_postcode_verified: false });
+      expect(kept.result.routing).not.toHaveProperty('postcode_refused');
+      // Another source's scans replace the status, and the owner is still told.
+      const other = setup();
+      other.direct.mockResolvedValue(summary);
+      expect((await other.router.fetch(filed, false)).result.routing).toMatchObject({ postcode_refused: { carrier: 'gls-de' } });
+      // Without a postcode nothing was refused.
+      const none = setup();
+      none.direct.mockResolvedValue({ ...summary, result: { ...summary.result, dpd_postcode_verified: undefined } });
+      expect((await none.router.fetch({ ...filed, dpd_postcode: null }, false)).result.routing).not.toHaveProperty('postcode_refused');
+    });
     it('does not read DPD losing a moving parcel\'s number as a refusal of the postcode stored for it', async () => {
       // DPD finds a parcel by its number alone; the postcode only shows more of it.
       const moving = parcel({ carrier: 'dpd', tracking_number: '06080000000001', dpd_postcode: '8000', current_stage: 'in_transit' });

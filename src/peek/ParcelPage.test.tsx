@@ -1531,6 +1531,31 @@ describe('ParcelPage actions', () => {
     expect(screen.queryByText(words)).toBeNull();
   });
 
+  it('lets the owner give the phone digits again when the parcel’s own carrier refused them or got none, through the front door, and no one else', async () => {
+    for (const syncError of ['carrier:input_required', 'carrier:invalid_input'] as const) {
+      const asking = testView({ parcel: { carrier: 'j-and-t-cn', trackingNumber: 'JT0805136742918', syncStatus: 'error', syncError } });
+      rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: asking });
+      mocks.read.mockResolvedValue(asking);
+      const { unmount } = open();
+      await userEvent.click(await screen.findByRole('button', { name: 'Update tracking details' }));
+      expect(takeCarrierHandoff()).toEqual({ text: 'JT0805136742918', pick: true, link: LINK_ID, carrier: 'j-and-t-cn' });
+      unmount();
+      // Someone the link was shared with is told that the check needs more, and offered nothing.
+      window.localStorage.clear();
+      const shared = open();
+      await waitFor(() => expect(document.querySelector('.peekp-notes')).not.toBeNull());
+      expect(screen.queryByRole('button', { name: 'Update tracking details' })).toBeNull();
+      shared.unmount();
+    }
+    // A carrier that takes no detail for the number has nothing to be given.
+    const none = testView({ parcel: { carrier: 'swiss-post', trackingNumber: '990000000000000001', syncStatus: 'error', syncError: 'carrier:input_required' } });
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: none });
+    mocks.read.mockResolvedValue(none);
+    open();
+    expect(await screen.findByText(/More information is needed/)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Update tracking details' })).toBeNull();
+  });
+
   it('asks the owner for another postcode once the parcel’s own carrier refused its own, starting from the one this device keeps', async () => {
     onTestFinished(() => window.localStorage.clear());
     const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');

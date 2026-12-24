@@ -3274,6 +3274,7 @@ class CarrierCatalog private constructor(
 
         /** A percent escape however often its link was encoded again inside another one: "%3D", "%253D". */
         private const val nestedEscape = "%(?:25)*[0-9A-F]{2}"
+        private val beforeOrder = Regex("^[^A-Za-z0-9]")
 
         /**
          * Whether a number read out of a text or a link is only a part of a shop's order number there (`partOfOrder` in
@@ -3285,7 +3286,8 @@ class CarrierCatalog private constructor(
             val plain = blanking(nestedEscape, text, caseInsensitive = true)
             return orderNumbers.any { order ->
                 matchesIn(plain, order.pattern, caseInsensitive = true).any { written ->
-                    val whole = normalize(written)
+                    // A pattern takes the character before the number too, a link's "=" for one.
+                    val whole = normalize(written.replace(beforeOrder, ""))
                     whole.length > part.length && part in whole
                 }
             }

@@ -445,7 +445,8 @@ const NESTED_ESCAPE = /%(?:25)*[0-9A-F]{2}/gi;
 function partOfOrder(text: string, number: string): boolean {
   const part = normalizeTrackingNumber(number), plain = text.replace(NESTED_ESCAPE, ' ');
   return EVERY_ORDER_NUMBER.some((order) => (plain.match(order) ?? []).some((written) => {
-    const whole = normalizeTrackingNumber(written);
+    // A pattern takes the character before the number too, a link's "=" for one.
+    const whole = normalizeTrackingNumber(written.replace(/^[^A-Z0-9]/i, ''));
     return whole.length > part.length && whole.includes(part);
   }));
 }

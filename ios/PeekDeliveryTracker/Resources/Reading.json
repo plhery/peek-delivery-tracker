@@ -787,6 +787,19 @@
       "carrier": "ups"
     },
     {
+      "text": "https://www.gls-pakete.de/sendungsverfolgung?trackingNumber=251015WE1ANOP9",
+      "shop": null,
+      "number": "251015WE1ANOP9",
+      "carrier": "gls-de",
+      "why": "A carrier's link names its number whole, whatever shop's order it looks like."
+    },
+    {
+      "text": "https://www.gls-pakete.de/sendungsverfolgung?trackingNumber=302-4571983-2294617",
+      "shop": null,
+      "number": "302-4571983-2294617",
+      "carrier": "gls-de"
+    },
+    {
       "text": "Your parcel 8701234-1234567 is on its way",
       "shop": null,
       "number": "8701234-1234567",

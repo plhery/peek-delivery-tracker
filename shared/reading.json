@@ -184,6 +184,8 @@
     { "text": "https://www.amazon.fr/gp/css/order?orderID=D01-8701234-1234567", "shop": "amazon", "number": "" },
     { "text": "https://www.amazon.fr/gp/r.html?U=https%253A%252F%252Fwww.amazon.fr%252Forder%253ForderID%253D402-8701234-1234567", "shop": null, "number": "" },
     { "text": "https://www.amazon.fr/order?orderID=D01-8701234-1234567 1ZDEMO202600000001", "shop": null, "number": "1ZDEMO202600000001", "carrier": "ups" },
+    { "text": "https://www.gls-pakete.de/sendungsverfolgung?trackingNumber=251015WE1ANOP9", "shop": null, "number": "251015WE1ANOP9", "carrier": "gls-de", "why": "A carrier's link names its number whole, whatever shop's order it looks like." },
+    { "text": "https://www.gls-pakete.de/sendungsverfolgung?trackingNumber=302-4571983-2294617", "shop": null, "number": "302-4571983-2294617", "carrier": "gls-de" },
     { "text": "Your parcel 8701234-1234567 is on its way", "shop": null, "number": "8701234-1234567", "carrier": "la-poste" },
     { "text": "30245719832294617", "shop": null },
     { "text": "Order 302-4571983-2294617, tracking 1ZDEMO202600000001", "shop": null, "carrier": "ups", "why": "A real number beside the order number wins." },

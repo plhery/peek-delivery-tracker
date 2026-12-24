@@ -3905,7 +3905,8 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         let part = normalize(number), plain = blanking(nestedEscapePattern, in: text, caseInsensitive: true)
         return orderNumbers.contains { order in
             matches(in: plain, pattern: order.pattern, caseInsensitive: true).contains { written in
-                let whole = normalize(written)
+                // A pattern takes the character before the number too, a link's "=" for one.
+                let whole = normalize(replacing("^[^A-Za-z0-9]", in: written, with: "", caseInsensitive: false))
                 return whole.count > part.count && whole.contains(part)
             }
         }

@@ -685,10 +685,11 @@ export function AddParcelSheet({
       return;
     }
     if (!settledSeveral && severalNumbers(trackingInputValue, dialling).length) {
-      // Pressed before typing rested: the numbers of a text that names several are offered now, and go as offered.
+      // Pressed before typing rested: the numbers of a text that names several are offered now, and go as offered. A
+      // browser ignores a form sent again while its submit event still runs.
       const form = e.currentTarget;
       flushSync(() => setSettledTrackingInput(trackingInputValue));
-      form.requestSubmit();
+      setTimeout(() => form.requestSubmit());
       return;
     }
     if (waitForShop) {

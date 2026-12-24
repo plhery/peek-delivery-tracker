@@ -124,6 +124,22 @@ test('adds a parcel from tracking text', async ({ page }) => {
   await expect(burst).toHaveCount(0);
 });
 
+test('adds two numbers with one press, the second typed just before it', async ({ page }) => {
+  // The form is sent again once the numbers are offered: a browser ignores that while the first press is still being handled.
+  const cards = page.locator('.parcel-card-swipe');
+  const before = await cards.count();
+  await page.getByRole('button', { name: 'Add a parcel' }).click();
+  const sheet = page.getByRole('dialog', { name: 'Add a parcel' });
+  const field = sheet.getByLabel('Tracking number or link');
+  await field.fill('1ZDEMO202600000001');
+  await expect(sheet.getByText('UPS', { exact: true })).toBeVisible();
+  await field.press('Shift+Enter');
+  await page.keyboard.insertText('LF123436785DE');
+  await sheet.getByRole('button', { name: /^Add (?:parcel|2 parcels)$/ }).click();
+  await expect(sheet).toBeHidden();
+  await expect(cards).toHaveCount(before + 2);
+});
+
 test('accepts a Swiss postcode for GLS and leaves unknown carriers to detection', async ({ page }) => {
   await page.getByRole('button', { name: 'Add a parcel' }).click();
   const sheet = page.getByRole('dialog', { name: 'Add a parcel' });

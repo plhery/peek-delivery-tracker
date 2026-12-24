@@ -299,6 +299,18 @@ describe('a delivery round that is over', () => {
   });
 });
 
+describe('a parcel gone quiet', () => {
+  it('names the day of the notice its carrier dated after the scan', () => {
+    const t = (key: Parameters<typeof translateMessage>[1], values?: Record<string, string | number>) => translateMessage('en', key, values, en);
+    const now = Date.parse('2026-12-11T08:00:00Z');
+    const scan = { ...parcel('ok', 'in_transit').events[0]!, occurredAt: '2026-11-19T12:00:00Z' };
+    const quiet: ParcelWithEvents = { ...parcel('ok', 'in_transit'), events: [scan] };
+    expect(attentionLabel('stalled', quiet, t, 'en-GB', now)).toBe('No tracking update since Thu 19 Nov');
+    const told = { ...quiet, latestNotice: 'event-2', events: [scan, { ...scan, id: 'event-2', occurredAt: '2026-11-23T12:00:00Z', relayOf: scan.id }] };
+    expect(attentionLabel('stalled', told, t, 'en-GB', now)).toBe('No tracking update since Mon 23 Nov');
+  });
+});
+
 describe('a timeline its carrier wrote in advance', () => {
   const t = (key: Parameters<typeof translateMessage>[1], values?: Record<string, string | number>) => translateMessage('en', key, values, en);
   const now = Date.parse('2026-12-11T08:00:00Z');

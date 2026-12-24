@@ -202,6 +202,7 @@ function packageParcel(row: ApiPackageRow): ParcelWithEvents {
     ...(row.pickup_deadline ? { pickupDeadline: row.pickup_deadline } : {}),
     ...(row.return_scan ? { returnScan: row.return_scan } : {}),
     ...(row.sent_back ? { sentBack: true } : {}),
+    ...(row.latest_notice ? { latestNotice: row.latest_notice } : {}),
     ...(row.delivery_round_ends_at ? { deliveryRoundEndsAt: row.delivery_round_ends_at } : {}),
     ...(row.delivery_round_over_at ? { deliveryRoundOverAt: row.delivery_round_over_at } : {}),
     ...(row.peek_ai ? { peekAi: row.peek_ai } : {}),

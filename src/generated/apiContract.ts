@@ -164654,6 +164654,7 @@ export interface ApiPackageRow {
   "expected_delivery_passed"?: string;
   "pickup_deadline"?: string;
   "return_scan"?: string;
+  "latest_notice"?: string;
   "sent_back"?: boolean;
   "delivery_round_ends_at"?: string;
   "delivery_round_over_at"?: string;
@@ -165243,6 +165244,7 @@ export interface ApiPublicPackage {
   "expected_delivery_passed"?: string;
   "pickup_deadline"?: string;
   "return_scan"?: string;
+  "latest_notice"?: string;
   "sent_back"?: boolean;
   "delivery_round_ends_at"?: string;
   "delivery_round_over_at"?: string;

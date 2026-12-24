@@ -1839,6 +1839,13 @@ class ParcelLogicTests {
         // A scan its carrier dated by its day alone names that day.
         val dayOnly = makeParcel(id, events = listOf(event(id, TrackingStage.InTransit, "2026-10-11T22:00:00Z").copy(day = "2026-10-12")))
         assertEquals("No tracking update since Mon 12 Oct", ParcelAttention.Stalled.label(dayOnly, english, now))
+        // A notice its carrier dated after the scan is the latest update; the headline stays the scan's.
+        val notice = event(id, TrackingStage.InTransit, at(2026, 11, 14)).copy(relayOf = stalled.trackingEvents[1].id)
+        val told = stalled.copy(trackingEvents = stalled.trackingEvents + notice, latestNotice = notice.id)
+        assertEquals(ParcelAttention.Stalled, told.attention(now))
+        assertEquals("No tracking update since Sat 14 Nov", ParcelAttention.Stalled.label(told, english, now))
+        assertNull(told.attention(now.minusSeconds(2 * 86_400)))
+        assertEquals(stalled.trackingEvents[1].id, told.currentEvent?.id)
         // Any other flag keeps its words.
         assertEquals(english.text("attention.customs"), ParcelAttention.Customs.label(stalled, english, now))
     }

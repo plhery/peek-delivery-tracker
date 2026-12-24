@@ -11,8 +11,9 @@
  * Such a notice after a delivery or a return, stored pending (`scanStages`), goes under that scan too. A scan that tells
  * of a return (`return_state`) is news in any stage.
  */
+import { currentScan, laterAtOneInstant } from '../lib/stages';
 import { returnState } from './returnState';
-import { scanSource } from './scanRepeats';
+import { readWords, scanSource } from './scanRepeats';
 import type { JsonObject } from './types';
 
 export type NoticeScan = {
@@ -75,4 +76,32 @@ export function stageNotices(scans: readonly NoticeScan[], paired: ReadonlySet<s
     if (lead && (lead.stage === notice.stage || (notice.stage === 'pending' && ENDS.has(lead.stage)))) notices.set(notice.id, lead.id);
   }
   return notices;
+}
+
+/** Served scans newest first, those of one instant as `laterAtOneInstant` orders them. */
+export function newestFirst(left: JsonObject, right: JsonObject): number {
+  return (Date.parse(String(right.occurred_at)) || 0) - (Date.parse(String(left.occurred_at)) || 0)
+    || laterAtOneInstant({ stage: left.stage, tie: left.tie_order }, { stage: right.stage, tie: right.tie_order });
+}
+
+/**
+ * The id of the newest row its source dated after the scan the apps head the parcel with (`latest_notice`), or null
+ * without one: a notice in that scan's stage, a row stored pending, or a label or an acceptance told after the parcel
+ * moved on. The headline stays the scan's, and the apps count the days without an update from this row: a carrier that
+ * wrote two days ago that a flight is late has not been silent since the scan before. Peek's own rows are none, nor is
+ * a status seen at a check with no time of its own, another carrier's copy of a scan (`copies`, by id), nor a row in the
+ * words and place of one its source told before: UPS writes the same warehouse scan every night a parcel sits.
+ * `under` holds each row the apps show under another, by id.
+ */
+export function latestNotice(events: readonly JsonObject[], under: ReadonlySet<string>, copies: ReadonlySet<string>): string | null {
+  const sorted = [...events].sort(newestFirst);
+  const current = currentScan(sorted.filter((event) => event.stage !== 'pending' && !under.has(String(event.id))));
+  if (!current) return null;
+  const time = (event: JsonObject) => Date.parse(String(event.occurred_at));
+  const said = (event: JsonObject) => JSON.stringify([scanSource(event.provider_event_id, event.universal_provider),
+    readWords(event.description), readWords(event.location)]);
+  const notice = sorted.find((event) => time(event) > time(current) && event.observed !== true && !copies.has(String(event.id))
+    && !['', 'app'].includes(scanSource(event.provider_event_id, event.universal_provider))
+    && !events.some((other) => other !== event && time(other) < time(event) && said(other) === said(event)));
+  return notice ? String(notice.id) : null;
 }

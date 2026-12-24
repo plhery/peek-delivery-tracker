@@ -1665,7 +1665,9 @@ number, which no carrier tracks.
   the scan dated before it and marks it one (`kept_stage`, `keptNotices`), so it goes under that
   scan in transit too, where no stage of its own tells it from news that the parcel moves, and
   after a delivery or a return, where it is stored pending (RAM's proof of delivery captured hours
-  later), and the apps' days without news count from that scan. A scan
+  later). The apps' days without news count from the newest row the scan's carrier dated after it, such as a notice that
+  a flight is late (`latest_notice`): not from Peek's own rows, a status seen without a time, another carrier's copy of a
+  scan, nor words its carrier told before at that place. A scan
   the carrier dated by its day alone, or on a wall clock in no zone, is served with that
   `day`: the apps list it under that day, a dot in the time's place, and the delivery email names that day. The apps show
   every other scan's time on the reader's clock, and a line under the history names that zone as the language names it

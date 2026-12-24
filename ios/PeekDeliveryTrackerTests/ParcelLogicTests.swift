@@ -2452,7 +2452,7 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertEqual(localizer.text("timeline.predicted.hide"), "Hide them")
     }
 
-    // As src/peek/ParcelPage.test.tsx: a flag that went quiet names the day of its current scan.
+    // As src/peek/ParcelPage.test.tsx: a flag that went quiet names the day of its current scan, or of a later notice.
     @MainActor func testTheStaleFlagNamesTheDayOfTheCurrentScan() throws {
         let localizer = Localizer(systemUses24HourTime: { true })
         let originalLanguage = localizer.language
@@ -2463,6 +2463,16 @@ final class ParcelLogicTests: XCTestCase {
         let parcel = makeParcel(id: id, events: [event(id, .accepted, "2026-10-09T12:00:00Z"), event(id, .inTransit, "2026-10-12T12:00:00Z")])
         XCTAssertEqual(parcel.notice(now: now), .stalled)
         XCTAssertEqual(ParcelAttention.stalled.text(for: parcel, localizer, now: now), "No tracking update since Mon 12 Oct")
+        // A notice its carrier dated after the scan is the latest update; the headline stays the scan's.
+        var told = parcel
+        let notice = event(id, .inTransit, "2026-11-16T12:00:00Z")
+        told.trackingEvents.append(notice)
+        told.latestNotice = notice.id
+        told.trackingEvents[2].relayOf = parcel.trackingEvents[1].id
+        XCTAssertEqual(told.notice(now: now), .stalled)
+        XCTAssertEqual(ParcelAttention.stalled.text(for: told, localizer, now: now), "No tracking update since Mon 16 Nov")
+        XCTAssertNil(told.attention(now: DateParser.date("2026-11-18T12:00:00Z")!))
+        XCTAssertEqual(told.currentEvent?.id, parcel.trackingEvents[1].id)
         // Its year when it is another year's and more than 31 days back.
         let lastYear = makeParcel(id: id, events: [event(id, .inTransit, "2025-12-29T12:00:00Z")])
         XCTAssertEqual(ParcelAttention.stalled.text(for: lastYear, localizer, now: now), "No tracking update since Mon 29 Dec 2025")

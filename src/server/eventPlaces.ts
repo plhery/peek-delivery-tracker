@@ -5,15 +5,16 @@ import { currentScan, EVENT_STAGE_ORDER, laterAtOneInstant, tieOrder } from '../
 import { recordPeekAiServed, recordPlaceCountryImplausible } from './metrics';
 import { captureOperationalError } from './observability';
 import { CARRIER_DEFINITIONS, classifyWording, RECIPIENT_ACTIONS, recipientAction, type CarrierId } from 'universal-parcel-scraper';
-import { scanTemplate, scanWords, trackingLocationCountries, trackingPlace } from 'universal-parcel-scraper/app';
+import { scanWords, trackingLocationCountries, trackingPlace } from 'universal-parcel-scraper/app';
 import { placesForEvents, type EventPoint } from 'universal-parcel-scraper/places';
 import { clockDay, placesApart, placeWithin, placeWords, scanDay, UNWORDED_STEP } from './eventIdentity';
 import { DIRECT_HISTORY, heldRows, providerCopies, providerCopyScans, toldLater } from './providerCopies';
 import { outdatedTimetable } from './forwarderTimetable';
 import { copyTellsProblem, currentCarrier, languageTwins, providerTwins, relayCopies } from './relayCopies';
 import { otherLanguages, scanLanguage } from './scanLanguage';
-import { repeatFolds, scanSource, wordingTwins } from './scanRepeats';
-import { noticeScan, stageNotices } from './stageNotices';
+import { lineLeads, repeatFolds, scanSource, wordingTwins } from './scanRepeats';
+import { servedTemplate, STORED_WORDS } from './scanTemplates';
+import { latestNotice, newestFirst, noticeScan, stageNotices } from './stageNotices';
 import { servedCarrierOutage, servedCarrierRefusal } from './carrierOutages';
 import { COLLECT_BY, shownLastDay } from './collectBy';
 import { passedEstimateDay } from './passedEstimate';
@@ -46,7 +47,7 @@ let reported = false;
  * gave no words for is served without Peek's stand-in, so the apps name its
  * stage. A scan in which the carrier asks
  * the recipient to act names what (`recipient_action`, see `scanAction`), and a common scan the template that words
- * it in every language (`template`, see `servedTemplate`): the template of the row whose words it is served in (`words`),
+ * it in every language (`template`, scanTemplates.ts): the template of the row whose words it is served in (`words`),
  * its own or another row's of the same scan.
  */
 function served(event: JsonObject, relayOf?: string, firstOfRun?: string, words: JsonObject = event): JsonObject {
@@ -70,23 +71,6 @@ function served(event: JsonObject, relayOf?: string, firstOfRun?: string, words:
   if (tieOrder(rest.tie_order) < 0) delete rest.tie_order;
   if (rest.timed_position !== true) delete rest.timed_position;
   return action ? { ...rest, recipient_action: action } : rest;
-}
-
-/**
- * The template of a carrier's scan whose status record names one for its code or words (`scanTemplate`), with the
- * language of those words: the apps show the template's text to a reader of another language. Peek's own rows and the
- * rows of no known carrier take none, and a universal provider's copy of the carrier's scan is read by its words
- * alone, since its code is the provider's.
- */
-function servedTemplate(event: JsonObject): JsonObject | undefined {
-  const source = typeof event.provider_event_id === 'string' ? event.provider_event_id.split(':')[0]! : '';
-  const description = typeof event.description === 'string' ? event.description : '';
-  if (['', 'app', 'unknown'].includes(source) || !description || description === UNWORDED_STEP) return undefined;
-  const relayed = typeof event.universal_provider === 'string' && event.universal_provider !== '';
-  const providerCode = !relayed && typeof event.provider_code === 'string' ? event.provider_code : null;
-  const template = scanTemplate(source, { providerCode, description })
-    ?? (typeof event[STORED_WORDS] === 'string' ? scanTemplate(source, { providerCode, description: event[STORED_WORDS] }) : undefined);
-  return template ? { id: template.id, language: template.language } : undefined;
 }
 
 /**
@@ -166,12 +150,6 @@ const SERVICE_DATA = ['add_recognition_pending', DIRECT_HISTORY, 'delivery_probe
  * `written_ahead_events`).
  */
 const SERVED_APART = ['planned', 'written_ahead'];
-
-/** Served scans newest first, those of one instant as `laterAtOneInstant` orders them. */
-function newestFirst(left: JsonObject, right: JsonObject): number {
-  return (Date.parse(String(right.occurred_at)) || 0) - (Date.parse(String(left.occurred_at)) || 0)
-    || laterAtOneInstant({ stage: left.stage, tie: left.tie_order }, { stage: right.stage, tie: right.tie_order });
-}
 
 /**
  * A package row without the carrier data that only the service reads (`SERVICE_DATA`), and with what the card says of
@@ -275,9 +253,6 @@ const PASSED_BY: ReadonlySet<string> = new Set(['accepted', 'in_transit', 'custo
 function storedAhead(event: JsonObject): boolean {
   return storedAheadOf(event, event.stored_at);
 }
-
-/** The words a scan was stored with, beside the plainer ones it is shown in (`plainlyWorded`). The API returns none of them. */
-const STORED_WORDS = 'stored_words';
 
 /**
  * A scan in the words its carrier's answer would have today (`scanWords`): one stored before the scraper read its wording
@@ -702,7 +677,8 @@ function placeLenders(row: JsonObject): Map<string, JsonObject[]> {
  * (`written_ahead_by`, `servedWrittenAhead`), with the steps it wrote whose time has passed (`written_ahead_events`,
  * `servedWrittenSteps`) and, once the delivery it wrote passed long ago with no real scan since, when Peek stopped
  * checking the parcel on schedule (`checks_stopped_at`, `writtenDeliveryChecksStop`). `news_at` dates the parcel's latest scan as Peek stored it (`newsAt`), and `checked_at` when Peek
- * last heard from its carrier (checkedAt.ts). A parcel whose carrier's
+ * last heard from its carrier (checkedAt.ts). `latest_notice` names the newest row its carrier dated after the scan
+ * the apps head it with (stageNotices.ts). A parcel whose carrier's
  * site is down says so (`carrier_outage`, carrierOutages.ts, without the link it was given where `storedLink` is false), one whose expected day passed up to a week ago names
  * it (`expected_delivery_passed`, passedEstimate.ts), one out for delivery says when that round and its day are over
  * (`delivery_round_ends_at`, `delivery_round_over_at`, deliveryRound.ts), one waiting at a pickup point names the last
@@ -983,6 +959,13 @@ function placedEvents(row: JsonObject): JsonObject {
   const apart = new Set([...relays.keys(), ...relays.values()]);
   const { leads: repeats, starts } = repeatFolds(events, apart, heldRows(stored));
   const notices = noticeLeads(events, relays, repeats);
+  // Two of the rows left that read as one line are shown as the newer, with what each has under it.
+  const headed = new Set([...relays.keys(), ...repeats.keys(), ...notices.keys()]);
+  const lines = lineLeads(events.filter((event) => !headed.has(String(event.id))).sort(newestFirst), heldRows(stored));
+  for (const [id, lead] of lines) if (starts.has(id) && !starts.has(lead)) starts.set(lead, starts.get(id)!);
+  const under = new Set([...headed, ...lines.keys()]);
+  const latest = latestNotice(events, under, new Set(relays.keys()));
+  row = latest ? { ...row, latest_notice: latest } : row;
   const byId = new Map(events.map((event) => [String(event.id), event]));
   // The apps show a relay row's words under the other row unless they are that row's: in the same words spelt
   // otherwise, it is served in the other row's spelling, so they are shown once. So is an earlier carrier's copy whose
@@ -1021,13 +1004,14 @@ function placedEvents(row: JsonObject): JsonObject {
     below.set(id, words);
     if (!below.has(lead)) below.set(lead, words);
   }
-  const handed = handedOverAcceptances(events, new Set([...relays.keys(), ...notices.keys(), ...repeats.keys()]));
+  const handed = handedOverAcceptances(events, under);
   const shown = (event: JsonObject) => {
     const relayOf = relays.get(String(event.id));
     const staged = handed.has(String(event.id)) ? { ...event, stage: 'in_transit' } : event;
     const words = below.get(String(event.id)) ?? wordedBy(event, relayOf ? byId.get(relayOf) : undefined);
+    const lead = relayOf ?? notices.get(String(event.id)) ?? repeats.get(String(event.id));
     return served(words === event ? staged : { ...staged, description: words.description },
-      relayOf ?? notices.get(String(event.id)) ?? repeats.get(String(event.id)), starts.get(String(event.id)), words);
+      lines.get(lead ?? String(event.id)) ?? lead, starts.get(String(event.id)), words);
   };
   const carrierData = isRecord(row.carrier_data) ? row.carrier_data : {};
   const located = withPlaceBelow(events, relays);

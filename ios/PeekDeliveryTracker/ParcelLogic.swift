@@ -296,6 +296,16 @@ extension Parcel {
         LatestEventCache.shared.latest(of: self)
     }
 
+    /// The row the days without an update count from: the current scan, or the newest its carrier dated after it, such as
+    /// a notice that a flight is late (`latestNotice`), which leaves the headline on the scan.
+    var latestUpdate: TrackingEvent? {
+        guard let current = currentEvent, let latestNotice,
+              let notice = trackingEvents.first(where: { $0.id == latestNotice }),
+              let told = DateParser.date(notice.occurredAt), let scanned = DateParser.date(current.occurredAt),
+              told > scanned else { return currentEvent }
+        return notice
+    }
+
     var currentStage: TrackingStage? { currentEvent?.stage }
     /// Where a parcel waiting for collection waits, for its status line.
     var pickupPlace: String? { currentStage == .readyForPickup ? PickupPoint(carrierData?.pickupPoint)?.name : nil }
@@ -565,7 +575,7 @@ extension Parcel {
         if syncStatus == .error && awaitedCarrier == nil { return .syncError }
         if let event = currentEvent,
            [.registered, .accepted, .inTransit].contains(event.stage),
-           let update = DateParser.date(event.occurredAt),
+           let update = latestUpdate.flatMap({ DateParser.date($0.occurredAt) }),
            now.timeIntervalSince(update) >= 4 * 86_400 {
             return .stalled
         }
@@ -1105,8 +1115,8 @@ enum ParcelAttention: String, Sendable {
 
     var localizationKey: String { self == .returning ? "stage.returning" : "attention.\(rawValue)" }
 
-    /// What a card's flag says of `parcel`. One that went quiet names the day of its current scan ("No tracking update
-    /// since Mon 12 Oct"), so a parcel silent for a month doesn't read as four days; one out for delivery on a round that is
+    /// What a card's flag says of `parcel`. One that went quiet names the day of its latest update ("No tracking update
+    /// since Mon 12 Oct", `Parcel.latestUpdate`), so a parcel silent for a month doesn't read as four days; one out for delivery on a round that is
     /// over, that no delivery was recorded yet; one whose carrier wrote its route ahead, the carrier's plan for the step
     /// that route reaches and its day, not a scan (`Parcel.writtenAheadStep`), adding that Peek stopped checking once it
     /// did (`Parcel.checksStoppedAt`), or, with no such step and nothing confirmed past the registration, that it is
@@ -1117,7 +1127,7 @@ enum ParcelAttention: String, Sendable {
         if self == .stalled || self == .notAnnounced, let line = localizer.writtenAheadFlag(for: parcel, now: now) { return line }
         // A round that is over names its day in the status line: the flag says only what is missing.
         if self == .stalled, parcel.currentEvent?.stage == .outForDelivery { return localizer.text("attention.noDeliveryYet") }
-        guard self == .stalled, let latest = parcel.currentEvent?.displayDate else {
+        guard self == .stalled, let latest = parcel.latestUpdate?.displayDate else {
             return localizer.text(self == .returning && parcel.wasSentBack ? Parcel.sentBackKey : localizationKey)
         }
         return localizer.text("attention.stalledSince", ["date": localizer.shortDate(latest, now: now)])

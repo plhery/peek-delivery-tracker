@@ -119,6 +119,17 @@ describe('parcel priority', () => {
     expect(parcelAttention({ ...parcel('error'), syncStatus: 'error' }, NOW)).toBe('sync_error');
   });
 
+  it('counts the days without an update from a notice its carrier dated after the scan', () => {
+    const silent = parcel('silent', 'in_transit', '2026-07-30T08:00:00Z');
+    const notice = (occurredAt: string) => ({ ...silent, latestNotice: 'event-notice', events: [...silent.events,
+      { ...silent.events[0]!, id: 'event-notice', description: 'Example notice of a later flight', occurredAt, relayOf: 'event-silent' }] });
+    expect(parcelAttention(notice('2026-08-03T08:00:00Z'), NOW)).toBeNull();
+    expect(parcelAttention(notice('2026-07-31T08:00:00Z'), NOW)).toBe('stalled');
+    // As from a server before it, or an old copy without the row.
+    expect(parcelAttention({ ...notice('2026-08-03T08:00:00Z'), latestNotice: undefined }, NOW)).toBe('stalled');
+    expect(parcelAttention({ ...silent, latestNotice: 'event-notice' }, NOW)).toBe('stalled');
+  });
+
   it('flags a parcel out for delivery once its round is over on the parcel\'s clock, whatever the device\'s', () => {
     // Out at 07:10 in Sydney on the 6th, which the server ends at Sydney's midnight; still the 5th on a European device.
     const out = { ...parcel('out', 'out_for_delivery', '2026-08-05T21:10:00Z'), deliveryRoundEndsAt: '2026-08-07T00:00:00+10:00' };

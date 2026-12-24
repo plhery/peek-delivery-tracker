@@ -339,6 +339,19 @@ val Parcel.currentEvent: TrackingEvent? get() = markedStep ?: carrierEvent
 /** The carrier's own step the parcel stands at, its owner's delivered mark aside: what is about the carrier's scans reads it. */
 val Parcel.carrierEvent: TrackingEvent? get() = LatestEventCache.latest(this)
 
+/**
+ * The row the days without an update count from: the current scan, or the newest its carrier dated after it, such as a
+ * notice that a flight is late ([Parcel.latestNotice]), which leaves the headline on the scan.
+ */
+val Parcel.latestUpdate: TrackingEvent?
+    get() {
+        val current = currentEvent ?: return null
+        val notice = latestNotice?.let { id -> trackingEvents.firstOrNull { it.id == id } } ?: return current
+        val told = DateParser.date(notice.occurredAt) ?: return current
+        val scanned = DateParser.date(current.occurredAt) ?: return current
+        return if (told > scanned) notice else current
+    }
+
 val Parcel.currentStage: TrackingStage? get() = currentEvent?.stage
 
 /** Where a parcel waiting for collection waits, for its status line. */
@@ -625,7 +638,7 @@ fun Parcel.attention(now: Instant = AppClock.now()): ParcelAttention? {
     if (syncStatus == SyncStatus.Error && awaitedCarrier == null) return ParcelAttention.SyncError
     val event = currentEvent
     if (event != null && event.stage in listOf(TrackingStage.Registered, TrackingStage.Accepted, TrackingStage.InTransit)) {
-        val update = DateParser.date(event.occurredAt)
+        val update = latestUpdate?.let { DateParser.date(it.occurredAt) }
         if (update != null && now.timeIntervalSince(update) >= 4 * 86_400) return ParcelAttention.Stalled
     }
     // Out for delivery on a day that has ended on the parcel's clock, with no scan since: that round is over.
@@ -1202,7 +1215,7 @@ enum class ParcelAttention(val rawValue: String) {
     val localizationKey: String get() = if (this == Returning) "stage.returning" else "attention.$rawValue"
 
     /**
-     * What `parcel`'s flag says (`attentionLabel`). One that went quiet names the day of its current scan as a short
+     * What `parcel`'s flag says (`attentionLabel`). One that went quiet names the day of its latest update ([latestUpdate]) as a short
      * date ([Localizer.shortDate]): "No tracking update since Mon 12 Oct", so a parcel silent for a month doesn't read
      * as four days; one out for delivery on a round that is over, that no delivery was recorded yet; one whose carrier
      * wrote its route ahead, the carrier's plan past the scans, its stage and day, as no scan ([writtenAheadStep],
@@ -1214,7 +1227,7 @@ enum class ParcelAttention(val rawValue: String) {
         if (this == Stalled || this == NotAnnounced) localizer.writtenAheadFlagText(parcel, now)?.let { return it }
         // A round that is over names its day in the status line: the flag says only what is missing.
         if (this == Stalled && parcel.currentEvent?.stage == TrackingStage.OutForDelivery) return localizer.text("attention.noDeliveryYet")
-        val latest = if (this == Stalled) parcel.currentEvent?.displayDate else null
+        val latest = if (this == Stalled) parcel.latestUpdate?.displayDate else null
         if (latest == null) return localizer.text(if (this == Returning && parcel.wasSentBack) SENT_BACK_KEY else localizationKey)
         return localizer.text("attention.stalledSince", mapOf("date" to localizer.shortDate(latest, now)))
     }

@@ -18,12 +18,20 @@
  * `relay_of` its id (eventPlaces.ts), and only the run's first scan announces
  * (push.ts): a copy stored later announces nothing, even stamped before it. A scan La Poste lists twice at one
  * instant, in two wordings, is shown once (`wordingTwins`). A delivery round a carrier's answer lists several times at
- * one instant, each time with another delivery window in its words, is a run too (`oneRound`).
+ * one instant, each time with another delivery window in its words, is a run too (`oneRound`). Two rows of one minute
+ * and place that read alike, a scan told under two codes or in two languages, are one line whatever lies between them
+ * (`oneLine`): the newest is shown, and the first announces.
  */
-import { REDATED_DEPARTURE_WITHIN_MS, redatedDeparture } from './eventIdentity';
+import { stepRank } from '../lib/stages';
+import { REDATED_DEPARTURE_WITHIN_MS, redatedDeparture, UNWORDED_STEP } from './eventIdentity';
+import { servedTemplate } from './scanTemplates';
 import { isRecord, type JsonObject } from './types';
 
-export type RepeatScan = { id: string; source: string; stage: string; description: string; location: string; at: number; held?: boolean };
+export type RepeatScan = {
+  id: string; source: string; stage: string; description: string; location: string; at: number; held?: boolean;
+  /** The common scan it is (`servedTemplate`), which a reader of another language than its words' reads in theirs. */
+  template?: string;
+};
 
 /** A run takes a scan in other words or another place than its first's up to an hour after the first. */
 const RUN_MS = 60 * 60 * 1_000;
@@ -38,10 +46,12 @@ export function scanSource(providerEventId: unknown, universalProvider: unknown)
 }
 
 function repeatScan(event: JsonObject, held: ReadonlySet<string>): RepeatScan {
+  const template = servedTemplate(event)?.id;
   return {
     id: String(event.id), source: scanSource(event.provider_event_id, event.universal_provider),
     stage: String(event.stage ?? ''), description: String(event.description ?? '').trim(),
     location: typeof event.location === 'string' ? event.location.trim() : '', at: Date.parse(String(event.occurred_at)),
+    ...(template ? { template } : {}),
     ...(typeof event.provider_event_id === 'string' && held.has(event.provider_event_id) ? { held: true } : {}),
   };
 }
@@ -84,8 +94,28 @@ const opening = (description: unknown) => readWords(description).split(/\s*(?:[,
 const oneRound = (first: RepeatScan, scan: RepeatScan) => first.stage === 'out_for_delivery' && scan.stage === first.stage
   && scan.at === first.at && opening(scan.description) !== '' && opening(scan.description) === opening(first.description);
 
+const minuteOf = (scan: RepeatScan) => Math.floor(scan.at / 60_000);
+
+/** Two rows in the same words; a step without any is shown by its stage's name. */
+const sameWords = (first: RepeatScan, scan: RepeatScan) => !['', UNWORDED_STEP].includes(first.description)
+  && readWords(scan.description) === readWords(first.description);
+
+/**
+ * Two rows of one minute and place that read as one line. In one stage: in the same words, or as one common scan that
+ * the carrier tells under two codes (YWE's arrival, Anjun's clearance) or in two languages, which a reader of a third
+ * reads twice in the same words; the apps keep the one's own words under the other's. In two stages: in the same words
+ * up to transit, with no step back (Royal Mail's acceptance, seconds later its sort).
+ */
+const oneLine = (first: RepeatScan, scan: RepeatScan) => minuteOf(scan) === minuteOf(first)
+  && readWords(scan.location) === readWords(first.location)
+  && (scan.stage === first.stage ? sameWords(first, scan) || (first.template !== undefined && scan.template === first.template)
+    : sameWords(first, scan) && stepRank(first.stage) <= stepRank(scan.stage) && stepRank(scan.stage) <= stepRank('in_transit'));
+
 /** How much a round's words tell, so the row on top of its run is the one that names its window; 0 for any other scan. */
 const roundWords = (scan: RepeatScan) => scan.stage === 'out_for_delivery' ? readWords(scan.description).split(' ').length : 0;
+
+/** The order a run takes its scans in. */
+const oldestFirst = (a: RepeatScan, b: RepeatScan) => a.at - b.at || roundWords(a) - roundWords(b) || a.id.localeCompare(b.id);
 
 /**
  * Peek's own rows repeat nothing. At one instant, La Poste's two wordings of a scan are its words too, in whichever
@@ -105,8 +135,7 @@ const repeats = (first: RepeatScan, scan: RepeatScan) => first.source !== '' && 
  * wordings go from the shortest to the fullest.
  */
 export function repeatRuns(scans: readonly RepeatScan[], apart: ReadonlySet<string> = new Set()): string[][] {
-  const ordered = scans.filter((scan) => Number.isFinite(scan.at)).sort((a, b) => a.at - b.at || roundWords(a) - roundWords(b)
-    || a.id.localeCompare(b.id));
+  const ordered = scans.filter((scan) => Number.isFinite(scan.at)).sort(oldestFirst);
   const runs: string[][] = [];
   const close = (run: RepeatScan[]) => { if (run.length > 1) runs.push(run.map(({ id }) => id)); };
   let open: RepeatScan[][] = [];
@@ -130,6 +159,22 @@ export function repeatRuns(scans: readonly RepeatScan[], apart: ReadonlySet<stri
   }
   open.forEach(close);
   return runs;
+}
+
+/**
+ * The rows of `scans`, in time order, that read as one line (`oneLine`), two or more to a line. Neither Peek's own rows
+ * nor two sources' are one line.
+ */
+function sameLines(scans: readonly RepeatScan[]): RepeatScan[][] {
+  const minutes = new Map<number, RepeatScan[][]>();
+  for (const scan of scans) {
+    if (scan.source === '' || scan.source === 'app' || !Number.isFinite(scan.at)) continue;
+    const lines = minutes.get(minuteOf(scan)) ?? [];
+    const line = lines.find((rows) => rows.some((row) => sameSource(row, scan) && oneLine(row, scan)));
+    if (line) line.push(scan);
+    else minutes.set(minuteOf(scan), [...lines, [scan]]);
+  }
+  return [...minutes.values()].flat().filter((line) => line.length > 1);
 }
 
 /**
@@ -160,11 +205,23 @@ export function repeatFolds(
  * stamped earlier repeats the scan already told.
  */
 export function repeatedScans(scans: readonly RepeatScan[], fresh?: ReadonlySet<string>): string[] {
-  return repeatRuns(scans).flatMap((run) => fresh && run.some((id) => !fresh.has(id)) ? run.filter((id) => fresh.has(id)) : run.slice(1));
+  const lines = sameLines([...scans].sort(oldestFirst)).map((line) => line.map(({ id }) => id));
+  return [...new Set([...repeatRuns(scans), ...lines]
+    .flatMap((run) => fresh && run.some((id) => !fresh.has(id)) ? run.filter((id) => fresh.has(id)) : run.slice(1)))];
+}
+
+/**
+ * Each row the timeline would show in the words of a newer one of its source, minute and place (`oneLine`), with the
+ * newest's id: YWE tells one arrival under two codes, five seconds apart, and each may head its own copies. `events` are
+ * the rows the apps show, newest first; `held` as in `repeatFolds`.
+ */
+export function lineLeads(events: readonly JsonObject[], held: ReadonlySet<string> = new Set()): Map<string, string> {
+  return new Map(sameLines(events.map((event) => repeatScan(event, held)).reverse())
+    .flatMap((line) => line.slice(0, -1).map(({ id }): [string, string] => [id, line.at(-1)!.id])));
 }
 
 /** A row's words as a reader tells them apart. */
-function readWords(description: unknown): string {
+export function readWords(description: unknown): string {
   return String(description ?? '').normalize('NFC').toLocaleLowerCase('fr').replace(/\s+/g, ' ').trim();
 }
 

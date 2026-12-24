@@ -141,6 +141,16 @@ export function currentEvent(events: TrackingEvent[], returnHeld = false): Track
     ? scans.find((scan) => scan.stage === 'returned') ?? current : current;
 }
 
+/**
+ * The row the days without an update count from: the current scan, or the newest its carrier dated after it, such as a
+ * notice that a flight is late (`latestNotice`), which leaves the headline on the scan.
+ */
+export function latestUpdate(parcel: ParcelWithEvents): TrackingEvent | null {
+  const current = currentEvent(parcel.events, parcel.returnHeld);
+  const notice = parcel.latestNotice ? parcel.events.find((event) => event.id === parcel.latestNotice) : undefined;
+  return current && notice && Date.parse(notice.occurredAt) > Date.parse(current.occurredAt) ? notice : current;
+}
+
 /** The stage a parcel is at: its current scan's, and none before its first scan. */
 export function parcelStage(parcel: ParcelWithEvents): Stage | null {
   const current = currentEvent(parcel.events, parcel.returnHeld);

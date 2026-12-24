@@ -124,6 +124,11 @@ export interface Parcel {
    */
   sentBack?: boolean;
   /**
+   * The newest row its carrier dated after the scan that heads the parcel, such as a notice (`latest_notice`,
+   * stageNotices.ts): the days without an update count from it (`latestUpdate`, stages.ts).
+   */
+  latestNotice?: string;
+  /**
    * While the newest scan is out for delivery: when that round is over, the end of the scan's day on the parcel's clock,
    * days later for a carrier whose rounds last days (`delivery_round_ends_at`, deliveryRound.ts). Past it, the parcel has
    * had no tracking update since (`parcelAttention`).

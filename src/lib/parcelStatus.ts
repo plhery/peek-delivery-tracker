@@ -1,7 +1,7 @@
 import { isoDay, localizedCalendarDate, scanDate } from './format';
 import { estimateDay, localizedDatePhrase, localizedDeliveryDate, numberToCheck, stageLabel, type MessageKey, type Translate } from './messages';
 import type { CarrierId, ParcelWithEvents, PlannedEvent } from '../types';
-import { currentEvent, returnInProgress, stageMeta, wasSentBack } from './stages';
+import { currentEvent, latestUpdate, returnInProgress, stageMeta, wasSentBack } from './stages';
 import { activeTrackingCarrierId, carrierInfo, tracksAutomatically } from './carriers';
 import type { ParcelAttention } from './parcelPriority';
 
@@ -202,8 +202,8 @@ function writtenStepDay(step: PlannedEvent, languageTag: string, now: number): s
 }
 
 /**
- * What a parcel's flag says. One that went quiet names the day of its latest scan, so a parcel silent for a month
- * doesn't read as four days.
+ * What a parcel's flag says. One that went quiet names the day of its latest update (`latestUpdate`), so a parcel silent
+ * for a month doesn't read as four days.
  */
 export function attentionLabel(flag: ParcelAttention, parcel: ParcelWithEvents, t: Translate, languageTag: string, now = Date.now()): string {
   // A carrier that wrote its route ahead: the flag names how far that route goes, as no real scan, or, with no written step
@@ -217,7 +217,8 @@ export function attentionLabel(flag: ParcelAttention, parcel: ParcelWithEvents, 
   // A round that is over names its day in the status line: the flag says only what is missing.
   if (current?.stage === 'out_for_delivery') return t('attention.noDeliveryYet');
   if (flag === 'returning' && wasSentBack(parcel)) return t('stage.sent_back');
-  const latest = current ? scanDate(current) : null;
+  const update = flag === 'stalled' ? latestUpdate(parcel) : null;
+  const latest = update && scanDate(update);
   if (!latest) return t(ATTENTION_LABELS[flag]);
   return t('attention.stalledSince', { date: localizedCalendarDate(latest.date, languageTag, now) });
 }

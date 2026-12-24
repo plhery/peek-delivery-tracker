@@ -15,6 +15,7 @@ import { recordProviderHourlyLimit, type SyncQueue } from './metrics';
 import { captureOperationalError } from './observability';
 import { SCOPES, type Scope } from './assistants/settings';
 import { scanSource } from './scanRepeats';
+import { servedTemplate } from './scanTemplates';
 import type { PeekAiCallRecord, PeekAiCase, PeekAiEstimate } from './peekAi';
 import { DIRECT_HISTORY, heldRows } from './providerCopies';
 import { providerLimit } from './providerPolicy';
@@ -508,7 +509,7 @@ export type DeliveryEmailOutcome = 'sent' | 'failed' | 'skipped';
 /** One of a package's newest scans, with its words and its source (`scanSource`). */
 /** A stored scan as push reads it; `held`: a universal row its carrier's answer took over (`heldRows`), that carrier's scan; `parcelCarrier`: the parcel's own. */
 export type RecentScan = Pick<TrackingEvent, 'id' | 'stage' | 'location' | 'occurredAt' | 'description' | 'tieOrder' | 'timedPosition'>
-  & { source: string; stageSource?: string; kept?: boolean; storedAt?: string; held?: boolean; returnState?: ReturnState; parcelCarrier?: string };
+  & { source: string; stageSource?: string; kept?: boolean; storedAt?: string; held?: boolean; returnState?: ReturnState; parcelCarrier?: string; template?: string };
 
 /** A connected assistant or personal token of an account, as its owner sees it in Settings. */
 export interface AssistantGrant {
@@ -1054,12 +1055,13 @@ export class SupabaseClient {
     const [held, found] = await Promise.all([this.heldScans(ids), Promise.all(ids.map(async (packageId) => [packageId, rows(await this.request(
       `/rest/v1/tracking_events?${query([
         ['package_id', `eq.${packageId}`],
-        ['select', 'id,stage,location,occurred_at,created_at,description,provider_event_id,universal_provider:raw_data->>universal_provider,stage_source:raw_data->>stage_source,kept_stage:raw_data->kept_stage,return_state:raw_data->>return_state,tie_order:raw_data->tie_order,timed_position:raw_data->timed_position,parcel:packages(carrier)'],
+        ['select', 'id,stage,location,occurred_at,created_at,description,provider_event_id,universal_provider:raw_data->>universal_provider,stage_source:raw_data->>stage_source,kept_stage:raw_data->kept_stage,return_state:raw_data->>return_state,tie_order:raw_data->tie_order,timed_position:raw_data->timed_position,provider_code:raw_data->>provider_code,parcel:packages(carrier)'],
         ['order', 'occurred_at.desc'],
         ['limit', '60'],
       ])}`))] as const))]);
-    return new Map(found.map(([packageId, events]) => [packageId, events.flatMap(({ id, stage, location, occurred_at, created_at, description, provider_event_id, universal_provider, stage_source, kept_stage, return_state, tie_order, timed_position, parcel }) =>
-      typeof id === 'string' && typeof occurred_at === 'string' ? [{
+    return new Map(found.map(([packageId, events]) => [packageId, events.flatMap(({ id, stage, location, occurred_at, created_at, description, provider_event_id, universal_provider, stage_source, kept_stage, return_state, tie_order, timed_position, provider_code, parcel }) => {
+      const template = servedTemplate({ provider_event_id, universal_provider, provider_code, description });
+      return typeof id === 'string' && typeof occurred_at === 'string' ? [{
         id, stage: stage as TrackingEvent['stage'], occurredAt: occurred_at, ...(typeof location === 'string' ? { location } : {}),
         ...(typeof created_at === 'string' ? { storedAt: created_at } : {}),
         description: typeof description === 'string' ? description.trim() : '', source: scanSource(provider_event_id, universal_provider),
@@ -1069,7 +1071,9 @@ export class SupabaseClient {
         ...(timed_position === true ? { timedPosition: true } : {}),
         ...(isRecord(parcel) && typeof parcel.carrier === 'string' ? { parcelCarrier: parcel.carrier } : {}),
         ...(typeof provider_event_id === 'string' && held.get(packageId)?.has(provider_event_id) ? { held: true } : {}),
-      }] : [])]));
+        ...(template ? { template: template.id } : {}),
+      }] : [];
+    })]));
   }
 
   /** The universal rows each package's carrier answer holds (`heldRows`), for the packages that hold any. */

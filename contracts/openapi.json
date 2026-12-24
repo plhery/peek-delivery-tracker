@@ -170102,7 +170102,7 @@
           "relay_of": {
             "type": "string",
             "format": "uuid",
-            "description": "Set on a scan shown under another, with that scan's id. One scan of a relay pair, a scan of the carrier the parcel was handed over from that repeats a scan of another source (at the same stage within a minute, or in any stage at the same second, or to the minute when one of the two keeps no seconds): set on the copy, or on the scan it repeats when only the copy has a location or only the copy tells a problem. Or a carrier's repeat of its own scan, in the same stage, words and place right after it, within an hour of the first or, nothing coming between, any time later in the very stage, words and place of the first (not for out_for_delivery or failed_attempt, where each is a new round): set on each but the newest. Apps show the scan with relay_of under the other rather than as a step of its own, and keep its words visible when they differ, since it may be a scan of its own."
+            "description": "Set on a scan shown under another, with that scan's id. One scan of a relay pair, a scan of the carrier the parcel was handed over from that repeats a scan of another source (at the same stage within a minute, or in any stage at the same second, or to the minute when one of the two keeps no seconds): set on the copy, or on the scan it repeats when only the copy has a location or only the copy tells a problem. Or a carrier's repeat of its own scan, in the same stage, words and place right after it, within an hour of the first or, nothing coming between, any time later in the very stage, words and place of the first (not for out_for_delivery or failed_attempt, where each is a new round): set on each but the newest. Or a row of one source, minute and place with another that reads alike, in the same words or as the same template: set on the older. Apps show the scan with relay_of under the other rather than as a step of its own, and keep its words visible when they differ, since it may be a scan of its own."
           },
           "first_of_run": {
             "type": "string",
@@ -170586,6 +170586,11 @@
             "type": "string",
             "format": "uuid",
             "description": "The id of the scan that started the parcel's return, while it is on its way back to its sender and its carrier hasn't said it is back, whatever the stage of its newest scan; absent otherwise, and once the return is called off or the parcel goes out again. The apps say \"Return in progress\" in place of the stage's name, unless the parcel is at `returned` already: some carriers never announce the arrival at the sender, so that stage then dates the return's start."
+          },
+          "latest_notice": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The id of the newest row its source dated after the scan the apps head the parcel with, when there is one: a notice in that scan's stage (served under it, see relay_of), a row in no stage, or a label or acceptance told after the parcel moved on. The apps count the days without an update from it (\"No tracking update since\" its day), while the headline stays the scan's. Not Peek's own rows, a status seen without a time, another source's copy of a scan, nor words the source told before at the same place."
           },
           "sent_back": {
             "type": "boolean",
@@ -173391,6 +173396,11 @@
             "type": "string",
             "format": "uuid",
             "description": "The id of the scan that started the parcel's return, while it is on its way back to its sender and its carrier hasn't said it is back, whatever the stage of its newest scan; absent otherwise, and once the return is called off or the parcel goes out again. The apps say \"Return in progress\" in place of the stage's name, unless the parcel is at `returned` already: some carriers never announce the arrival at the sender, so that stage then dates the return's start. Not on a wrapped gift."
+          },
+          "latest_notice": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The id of the newest row its source dated after the scan the apps head the parcel with, when there is one: a notice in that scan's stage (served under it, see relay_of), a row in no stage, or a label or acceptance told after the parcel moved on. The apps count the days without an update from it (\"No tracking update since\" its day), while the headline stays the scan's. Not Peek's own rows, a status seen without a time, another source's copy of a scan, nor words the source told before at the same place. Not on a wrapped gift."
           },
           "sent_back": {
             "type": "boolean",

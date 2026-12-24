@@ -1,5 +1,5 @@
 import { generatedScans } from './generatedTrack';
-import { currentEvent, currentStage, returnInProgress } from './stages';
+import { currentEvent, currentStage, latestUpdate, returnInProgress } from './stages';
 import { awaitedCarrier, parcelIsUnannounced } from './parcelStatus';
 import type { ParcelWithEvents, RecipientAction } from '../types';
 
@@ -55,7 +55,8 @@ export function parcelAttention(
   // A parcel with no scans whose carrier could not be reached says it waits for that carrier.
   if (parcel.syncStatus === 'error' && !awaitedCarrier(parcel)) return 'sync_error';
 
-  const latestTime = current ? new Date(current.occurredAt).getTime() : NaN;
+  const latest = latestUpdate(parcel);
+  const latestTime = latest ? new Date(latest.occurredAt).getTime() : NaN;
   if (
     Number.isFinite(latestTime)
     && ['registered', 'accepted', 'in_transit'].includes(current?.stage ?? '')

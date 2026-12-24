@@ -23,9 +23,8 @@ import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.paneTitle
-import androidx.compose.ui.semantics.semantics
 import com.plhery.peekdeliverytracker.ui.deliveries.OverlayLayer
+import com.plhery.peekdeliverytracker.ui.pane
 import com.plhery.peekdeliverytracker.ui.tabs.LocalTabOverlay
 import com.plhery.peekdeliverytracker.ui.tabs.LocalWindowOverlay
 import com.plhery.peekdeliverytracker.ui.theme.Motion
@@ -124,7 +123,7 @@ private fun CoverLayer(
                 .testTag(COVER_PANEL)
                 .then(modifier)
                 .background(colors.background)
-                .semantics { this.paneTitle = paneTitle }
+                .pane(paneTitle)
                 // What lies under the cover takes no touches while it is up, nor anything in it on its way down.
                 .pointerInput(Unit) { detectTapGestures { } }
                 .then(if (leaving) Untouchable else Modifier)

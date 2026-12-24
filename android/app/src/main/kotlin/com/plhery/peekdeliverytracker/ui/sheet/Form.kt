@@ -115,7 +115,7 @@ import kotlinx.coroutines.launch
  * (`ToolbarItem(placement: .confirmationAction)`, semibold) and, where there is one, the [cancellation] on another at
  * its leading end (`.cancellationAction`), over the form, which scrolls under the bar and fades out under it once it
  * has. A button that is off ([confirmEnabled], [cancelEnabled]) is greyed and takes no tap. TalkBack reads the title as
- * a heading, and goes there first ([titleFocus]).
+ * a heading.
  */
 @Composable
 internal fun SheetPage(
@@ -123,7 +123,6 @@ internal fun SheetPage(
     confirmation: String,
     onConfirm: () -> Unit,
     modifier: Modifier = Modifier,
-    titleFocus: AccessibilityFocus? = null,
     confirmTag: String? = null,
     confirmEnabled: Boolean = true,
     cancellation: String? = null,
@@ -161,7 +160,7 @@ internal fun SheetPage(
         // reader's, as UIKit's inline title and bar buttons do.
         ProvideDynamicTypeSize(DynamicTypeSize.Large) {
             FormBar(
-                title, titleFocus, Modifier.fillMaxWidth().padding(top = barTop).height(BAR_ROW),
+                title, Modifier.fillMaxWidth().padding(top = barTop).height(BAR_ROW),
                 confirmation = { BarButton(confirmation, onConfirm, backdrop, FontWeight.SemiBold, confirmEnabled, confirmTag) },
                 cancellation = cancellation?.let { { BarButton(it, onCancel, backdrop, FontWeight.Normal, cancelEnabled, cancelTag) } },
             )
@@ -177,7 +176,6 @@ internal fun SheetPage(
 @Composable
 internal fun FormBar(
     title: String,
-    titleFocus: AccessibilityFocus?,
     modifier: Modifier,
     confirmation: @Composable () -> Unit,
     cancellation: (@Composable () -> Unit)?,
@@ -187,9 +185,7 @@ internal fun FormBar(
         content = {
             Text(
                 title,
-                Modifier
-                    .then(if (titleFocus != null) Modifier.accessibilityFocus(titleFocus) else Modifier)
-                    .semantics { heading() },
+                Modifier.semantics { heading() },
                 color = PeekTheme.colors.label,
                 style = PeekTheme.type.headline,
                 maxLines = 1,

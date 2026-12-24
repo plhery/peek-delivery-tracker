@@ -43,8 +43,6 @@ import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.paneTitle
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
@@ -55,6 +53,7 @@ import com.plhery.peekdeliverytracker.core.MapPath
 import com.plhery.peekdeliverytracker.core.Rect as MapRect
 import com.plhery.peekdeliverytracker.ui.deliveries.OverlayLayer
 import com.plhery.peekdeliverytracker.ui.draw.toComposePath
+import com.plhery.peekdeliverytracker.ui.pane
 import com.plhery.peekdeliverytracker.ui.tabs.LocalTabOverlay
 import com.plhery.peekdeliverytracker.ui.theme.LocalMaterialBackdrop
 import com.plhery.peekdeliverytracker.ui.theme.MaterialBackdrop
@@ -197,7 +196,7 @@ private fun PopoverLayer(
                 .dropShadow(shape, POPOVER_SHADOW)
                 .clip(shape)
                 .pointerInput(Unit) { detectTapGestures { } }
-                .semantics { this.paneTitle = paneTitle }
+                .pane(paneTitle)
                 // While a menu is open over it, TalkBack reaches only the menu.
                 .then(if (menus.content != null) Modifier.clearAndSetSemantics {} else Modifier)
                 .underMenu(menus),

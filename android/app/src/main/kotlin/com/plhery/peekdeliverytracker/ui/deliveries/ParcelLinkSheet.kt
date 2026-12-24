@@ -538,7 +538,7 @@ private fun LinkSheetPage(
             FormScrollEdge(barHeight, scrolled)
             ProvideDynamicTypeSize(DynamicTypeSize.Large) {
                 FormBar(
-                    title, null, Modifier.fillMaxWidth().padding(top = insets.barTop).height(BAR_ROW),
+                    title, Modifier.fillMaxWidth().padding(top = insets.barTop).height(BAR_ROW),
                     confirmation = { BarButton(localized("common.close"), close, backdrop, FontWeight.SemiBold, closeEnabled, LINK_CLOSE) },
                     cancellation = null,
                 )

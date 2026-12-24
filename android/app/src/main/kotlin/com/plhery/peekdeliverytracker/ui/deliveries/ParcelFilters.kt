@@ -1,7 +1,6 @@
 package com.plhery.peekdeliverytracker.ui.deliveries
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
@@ -12,7 +11,6 @@ import com.plhery.peekdeliverytracker.core.CarrierCatalog
 import com.plhery.peekdeliverytracker.core.ParcelSort
 import com.plhery.peekdeliverytracker.core.ParcelStatusFilter
 import com.plhery.peekdeliverytracker.core.api.CarrierId
-import com.plhery.peekdeliverytracker.ui.AccessibilityFocus
 import com.plhery.peekdeliverytracker.ui.LocalLanguage
 import com.plhery.peekdeliverytracker.ui.sheet.FormButtonRow
 import com.plhery.peekdeliverytracker.ui.sheet.FormCheckRow
@@ -69,7 +67,7 @@ internal fun FiltersHost(state: DeliveriesState) {
  * `ParcelFilterView`: the status, an inline picker of every status; the carrier, a menu of all carriers and those of
  * the parcels, the one chosen among them though its parcels have gone; the sort, an inline picker of every order; and
  * Clear filters, in red, which puts the three back and leaves the query. "Sort & filter" in the bar, and Done, which
- * closes it. TalkBack starts at the title.
+ * closes it.
  */
 @Composable
 private fun ParcelFilterView(state: DeliveriesState, close: () -> Unit, modifier: Modifier = Modifier) {
@@ -79,14 +77,11 @@ private fun ParcelFilterView(state: DeliveriesState, close: () -> Unit, modifier
         identities?.displayName(carrier, language) ?: CarrierCatalog.shared.info(carrier, language).displayName
     }
     val carriers = remember(state.parcels, state.carrierFilter, identities, language) { state.availableCarriers(name) }
-    val titleFocus = remember { AccessibilityFocus() }
-    LaunchedEffect(Unit) { titleFocus.request() }
     SheetPage(
         title = localized("view.sortFilter"),
         confirmation = localized("native.done"),
         onConfirm = close,
         modifier = modifier,
-        titleFocus = titleFocus,
         confirmTag = FILTERS_DONE,
     ) {
         val status = localized("view.status")

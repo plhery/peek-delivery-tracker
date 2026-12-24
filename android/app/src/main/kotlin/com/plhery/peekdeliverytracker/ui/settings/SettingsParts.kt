@@ -645,8 +645,9 @@ private fun AppearanceMiniature(option: AppAppearance) {
 
 /**
  * AccountView's `account` (C-S40): the account's initial in a tile of 37 with 12-point corners, caption semibold, its
- * letter growing no further than at the first accessibility size; 11 from the address in subheadline medium, which can
- * be selected and copied, or "app.demo", over "account.signedIn" in caption secondary, but in the demo.
+ * letter growing no further than at the first accessibility size and not read by TalkBack; 11 from the address in
+ * subheadline medium, which can be selected and copied, or "app.demo", over "account.signedIn" in caption secondary, but
+ * in the demo.
  */
 @Composable
 internal fun AccountRow(email: String?, demo: Boolean) {
@@ -658,7 +659,10 @@ internal fun AccountRow(email: String?, demo: Boolean) {
         horizontalArrangement = Arrangement.spacedBy(11.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.size(37.dp).background(colors.resolve(TILE), ContinuousRoundedShape(12.dp)), contentAlignment = Alignment.Center) {
+        Box(
+            Modifier.size(37.dp).background(colors.resolve(TILE), ContinuousRoundedShape(12.dp)).clearAndSetSemantics {},
+            contentAlignment = Alignment.Center,
+        ) {
             ProvideDynamicTypeSize(PeekTheme.dynamicTypeSize.capped(DynamicTypeSize.Accessibility1)) {
                 Text(initial, color = colors.resolve(TILE_LETTER), style = PeekTheme.type.style(IosTextStyle.Caption, FontWeight.SemiBold).sfLines())
             }

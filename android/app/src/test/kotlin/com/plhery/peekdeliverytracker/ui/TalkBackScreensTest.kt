@@ -273,7 +273,6 @@ class TalkBackScreensTest {
                 "Drag handle",
                 "Close [button]",
                 "Settings [heading]",
-                "R",
                 "reader@example.com",
                 "Signed in as",
                 "DELIVERIES [heading]",

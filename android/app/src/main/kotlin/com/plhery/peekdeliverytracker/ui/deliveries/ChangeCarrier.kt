@@ -375,8 +375,6 @@ private fun ChangeCarrierForm(
     val parcel = change.parcel
     val catalog = change.catalog
     val error = state.source.pageWork.failure(request.id)
-    val titleFocus = remember { AccessibilityFocus() }
-    LaunchedEffect(Unit) { titleFocus.request() }
     // `.task(id: refusalQuestion)`: asked again, the last question's answer is dropped.
     val question = change.refusalQuestion(state.source.isDemo)
     var refusedQuestion by remember { mutableStateOf<NumberRefusalRequest?>(null) }
@@ -389,7 +387,6 @@ private fun ChangeCarrierForm(
         title = localized("detail.changeCarrier"),
         confirmation = localized(if (saving) "detail.changingCarrier" else "detail.saveCarrier"),
         onConfirm = { state.saveCarrier(request, change) },
-        titleFocus = titleFocus,
         confirmTag = CHANGE_CARRIER_SAVE,
         confirmEnabled = change.canSave && !saving,
         cancellation = localized("common.cancel"),

@@ -36,6 +36,9 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.core.view.ViewCompat
 import androidx.lifecycle.compose.LifecycleStartEffect
+import com.plhery.peekdeliverytracker.ui.all
+import com.plhery.peekdeliverytracker.ui.read
+import com.plhery.peekdeliverytracker.ui.readAgain
 
 /**
  * One of the window's floors to a hardware keyboard: the screen, a layer over it, or a menu over that. All are drawn in
@@ -51,6 +54,9 @@ internal class FocusFloor {
 
     /** What had the focus here when something came to stand over it, for it to come back to. */
     var left: SemanticsNode? = null
+
+    /** What had TalkBack's here then, for it to come back to as well. */
+    var read: SemanticsNode? = null
 
     /** Takes the back Escape asks for where the layer itself no longer does, on its way out ([KeepsEscape]). */
     val stop = object : OnBackPressedCallback(false) {
@@ -130,8 +136,9 @@ private fun FloorEdge(edge: FocusFloor.Edge) = Spacer(
 /**
  * Makes this `floor`. While another stands over it ([above], read as a key comes), a hardware keyboard reaches only that
  * one, as UIKit keeps to a modal's: Tab and the arrows go into it, whether the focus was here, nowhere or at its end,
- * and Return and Space press nothing here. Once it has gone, the focus comes back to what had it here. What asks for the
- * focus itself (a field, with the on-screen keyboard) has it, and a finger changes nothing.
+ * and Return and Space press nothing here. Once it has gone, the focus comes back to what had it here, and TalkBack's
+ * too, as VoiceOver's does. What asks for the focus itself (a field, with the on-screen keyboard) has it, and a finger
+ * changes nothing.
  */
 @Composable
 internal fun Modifier.focusFloor(floor: FocusFloor, above: () -> FocusFloor?): Modifier {
@@ -141,10 +148,14 @@ internal fun Modifier.focusFloor(floor: FocusFloor, above: () -> FocusFloor?): M
     val under = above() != null
     // Found as what stands over it is composed: from then on what is under it is out of the semantics ([focused]).
     val focused = remember(floor, under) { if (under && mode.inputMode == InputMode.Keyboard) view.focused() else null }
+    val reading = remember(floor, under) { if (under) view.read() else null }
     LaunchedEffect(floor, under) {
         val left = floor.left?.takeIf { it.layoutInfo.isAttached }
+        val read = floor.read
         floor.left = focused
+        floor.read = reading
         if (!under && mode.inputMode == InputMode.Keyboard) left?.config?.getOrNull(SemanticsActions.RequestFocus)?.action?.invoke()
+        if (!under && read != null) view.readAgain(read)
     }
     return focusRequester(floor.requester)
         .focusProperties {
@@ -165,13 +176,8 @@ internal fun Modifier.focusFloor(floor: FocusFloor, above: () -> FocusFloor?): M
 
 /** What has the focus in the window; null for nothing. */
 private fun View.focused(): SemanticsNode? = Snapshot.withoutReadObservation {
-    val queue = ArrayDeque(listOfNotNull((this as? RootForTest)?.semanticsOwner?.unmergedRootSemanticsNode))
-    while (queue.isNotEmpty()) {
-        val node = queue.removeFirst()
-        if (node.config.getOrNull(SemanticsProperties.Focused) == true) return@withoutReadObservation node
-        queue.addAll(node.children)
-    }
-    null
+    (this as? RootForTest)?.semanticsOwner?.unmergedRootSemanticsNode?.all()
+        ?.firstOrNull { it.config.getOrNull(SemanticsProperties.Focused) == true }
 }
 
 /**

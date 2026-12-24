@@ -79,9 +79,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
-import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.role
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
@@ -97,6 +95,7 @@ import com.plhery.peekdeliverytracker.ui.draw.Lamplight
 import com.plhery.peekdeliverytracker.ui.draw.SHEET_EDGE_OPACITY
 import com.plhery.peekdeliverytracker.ui.draw.UnevenContinuousRoundedShape
 import com.plhery.peekdeliverytracker.ui.draw.sheetEdgePath
+import com.plhery.peekdeliverytracker.ui.pane
 import com.plhery.peekdeliverytracker.ui.tabs.EscapeGoesBack
 import com.plhery.peekdeliverytracker.ui.tabs.FocusFloor
 import com.plhery.peekdeliverytracker.ui.tabs.FocusFloorBox
@@ -720,7 +719,7 @@ private fun SheetLayer(
         val hidden = if (menus.content != null) Modifier.clearAndSetSemantics {} else Modifier
         val grabberTap by rememberUpdatedState(if (showsGrabber) toggle else null)
         val sheetModifier = Modifier
-            .semantics { this.paneTitle = paneTitle }
+            .pane(paneTitle)
             .onFocusChanged { focused = it.hasFocus }
             .nestedScroll(connection)
             .draggable(drag, Orientation.Vertical, onDragStopped = { settle(it) })

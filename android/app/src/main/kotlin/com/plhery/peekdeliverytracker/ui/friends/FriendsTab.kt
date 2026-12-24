@@ -1024,7 +1024,7 @@ internal fun PanelPage(
         FormScrollEdge(barHeight) { scroll.value.toFloat() }
         ProvideDynamicTypeSize(DynamicTypeSize.Large) {
             FormBar(
-                title, null, Modifier.fillMaxWidth().padding(top = barTop).height(BAR_ROW),
+                title, Modifier.fillMaxWidth().padding(top = barTop).height(BAR_ROW),
                 confirmation = { BarButton(localized("common.close"), close, backdrop, FontWeight.SemiBold, closeEnabled, FRIENDS_CLOSE) },
                 cancellation = null,
             )

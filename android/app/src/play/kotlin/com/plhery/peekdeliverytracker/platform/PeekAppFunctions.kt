@@ -18,6 +18,7 @@ import com.plhery.peekdeliverytracker.PeekApplication
 import com.plhery.peekdeliverytracker.core.AppClock
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.CarrierCatalog
+import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.ParcelOrganizer
 import com.plhery.peekdeliverytracker.core.ParcelSort
 import com.plhery.peekdeliverytracker.core.ParcelStatusFilter
@@ -27,7 +28,10 @@ import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import com.plhery.peekdeliverytracker.core.attention
 import com.plhery.peekdeliverytracker.core.currentEvent
 import com.plhery.peekdeliverytracker.core.displayedCarrier
+import com.plhery.peekdeliverytracker.core.hasCarrierUpdate
 import com.plhery.peekdeliverytracker.core.isArchived
+import com.plhery.peekdeliverytracker.core.isMarked
+import com.plhery.peekdeliverytracker.core.localizationKey
 import com.plhery.peekdeliverytracker.core.pickupPlace
 import com.plhery.peekdeliverytracker.core.sortedEvents
 import com.plhery.peekdeliverytracker.core.wasSentBack
@@ -83,7 +87,7 @@ abstract class PeekAppFunctions : AppFunctionService() {
             // The list's search, but for the reader's notes, which an assistant gets nothing of.
             val unnoted = parcels(stores).map { it.copy(note = null, files = null) }
             val matching = ParcelOrganizer.visible(unnoted, query, filter, null, sort, now)
-            ParcelList(matching.take(if (limit == 0) LISTED else limit).map { summary(it) }, matching.size)
+            ParcelList(matching.take(if (limit == 0) LISTED else limit).map { summary(it, stores.localizer) }, matching.size)
         }
 
     /**
@@ -95,7 +99,7 @@ abstract class PeekAppFunctions : AppFunctionService() {
     @AppFunctionDeclaration(isDescribedByKDoc = true)
     suspend fun getParcel(parcelId: String): ParcelDetails = call(GET_PARCEL) { stores ->
         val parcel = parcel(stores, parcelId)
-        ParcelDetails(summary(parcel), parcel.sortedEvents.take(MOST_SCANS).map(::scan))
+        ParcelDetails(summary(parcel, stores.localizer), parcel.sortedEvents.take(MOST_SCANS).map { scan(it, stores.localizer) })
     }
 
     /**
@@ -187,15 +191,17 @@ abstract class PeekAppFunctions : AppFunctionService() {
         private const val READING = 8_000L
 
         /** `parcel` as a function gives it, without its note, its sender or what the reader gave its carrier. */
-        internal fun summary(parcel: Parcel): ParcelSummary {
+        internal fun summary(parcel: Parcel, localizer: Localizer): ParcelSummary {
             val latest = parcel.currentEvent
+            // Before its carrier's first scan, the parcel's own line says more than its stage's name.
+            val said = if (parcel.hasCarrierUpdate) latest?.let { words(it, localizer) } else latest?.description?.ifEmpty { null } ?: parcel.lastStatusText
             return ParcelSummary(
                 id = parcel.id.toString(),
                 name = parcel.label.ifBlank { null },
                 carrier = CarrierCatalog.shared.info(parcel.displayedCarrier).displayName,
                 trackingNumber = parcel.trackingNumber,
                 status = (latest?.stage ?: TrackingStage.Pending).rawValue,
-                statusText = latest?.description ?: parcel.lastStatusText,
+                statusText = said?.ifEmpty { null },
                 needsAttention = parcel.attention()?.rawValue,
                 sentBack = parcel.wasSentBack,
                 expectedDelivery = parcel.expectedDelivery,
@@ -207,7 +213,16 @@ abstract class PeekAppFunctions : AppFunctionService() {
             )
         }
 
-        internal fun scan(event: TrackingEvent) = ParcelScan(event.day ?: event.occurredAt, event.stage.rawValue, event.description, event.location)
+        internal fun scan(event: TrackingEvent, localizer: Localizer) =
+            ParcelScan(event.day ?: event.occurredAt, event.stage.rawValue, words(event, localizer), event.location)
+
+        /**
+         * What a step says, as Peek's assistant tools on the server and the website's page tools word it: its carrier's
+         * words, or, for one without any, who marked the delivery or the step's stage.
+         */
+        private fun words(event: TrackingEvent, localizer: Localizer): String = event.description.ifEmpty {
+            if (event.isMarked) "Marked as delivered by the user" else localizer.text(event.stage.localizationKey)
+        }
 
         /** The window opened on `link`, counted as `function`'s page. */
         private fun screen(context: Context, link: Uri, function: String) = PeekScreen(
@@ -252,7 +267,7 @@ data class ParcelSummary(
      * customs, failed_attempt, ready_for_pickup, returned or exception.
      */
     val status: String,
-    /** Its latest scan as the carrier words it. */
+    /** Its latest scan as the carrier words it, or its status's name; "Marked as delivered by the user" when they did. */
     val statusText: String?,
     /**
      * Why it needs the user, if it does: returning (on its way back to its sender), sync_error, failed_attempt,
@@ -295,7 +310,7 @@ data class ParcelScan(
     val time: String,
     /** Where the parcel stood after it, as ParcelSummary's status words it. */
     val status: String,
-    /** The scan as the carrier words it. */
+    /** The scan as the carrier words it, or its status's name; "Marked as delivered by the user" when they did. */
     val description: String,
     /** Where it happened, if the carrier says. */
     val location: String?,

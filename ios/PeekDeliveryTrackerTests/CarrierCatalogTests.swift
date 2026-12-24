@@ -1965,6 +1965,26 @@ final class CarrierCatalogTests: XCTestCase {
         XCTAssertEqual(parsed.source, .link)
     }
 
+    /// Numbers white space parts are no single number, nor is one with the date or the phone number beside it.
+    func testJoinsNoTwoNumbersNorANumberAndTheDateOrPhoneBesideIt() {
+        for (text, number) in [
+            ("384756102938 384756102949", ""), ("384756102938\n384756102949", ""), ("5555666677 and 7777888899", ""),
+            ("Tracking 384756102938 384756102949", "384756102938"),
+            ("1234567899 04.12.2026", "1234567899"), ("2026-12-04 1234567899", "1234567899"),
+            ("Tracking 1234 5678 9012 04.12.2026", "1234 5678 9012"), ("Tracking 384756102938\nTel 0800 123 4567", "384756102938"),
+            // One number in groups stays whole, over a line break too.
+            ("1111 2222 3333 4444", "1111 2222 3333 4444"), ("1111 2222\n3333 4444", "1111 2222\n3333 4444"),
+        ] {
+            XCTAssertEqual(catalog.parse(text).trackingNumber, number, text)
+        }
+    }
+
+    /// Egypt Post's domestic numbers keep the letter O before their eight digits; another post's O among nine is a zero.
+    func testReadsNoZeroInEgyptPostsLetters() {
+        XCTAssertEqual(CarrierCatalog.normalize("ENO00000005EG"), "ENO00000005EG")
+        XCTAssertEqual(CarrierCatalog.normalize("EEO00000005EG"), "EE000000005EG")
+    }
+
     func testFormattingAndS10Checksum() {
         XCTAssertEqual(CarrierCatalog.format("993412345678901234"), "99.34.123456.78901234")
         XCTAssertTrue(CarrierCatalog.isValidS10("RA999999987CH"))

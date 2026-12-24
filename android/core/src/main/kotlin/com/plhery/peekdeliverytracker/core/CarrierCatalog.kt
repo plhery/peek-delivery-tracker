@@ -823,9 +823,7 @@ class CarrierCatalog private constructor(
                     (standsInLink(link, match.trackingNumber) && !hostName.matches(match.trackingNumber))
                 if (match.trackingNumber.isNotEmpty() && stands) keep(match)
             }
-            val prose = withoutLabelsOrder(
-                blanking(percentEscape, blanking(linkPattern, withoutAccounts(line), caseInsensitive = true), caseInsensitive = true),
-            )
+            val prose = blanking(percentEscape, lineWords(line), caseInsensitive = true)
             val candidates = mutableListOf<Candidate>()
             for (shape in candidatePatterns) {
                 for (hit in hits(prose, shape.pattern, shape.caseInsensitive)) {
@@ -936,7 +934,7 @@ class CarrierCatalog private constructor(
      * next number is read as the first one is, with its label put right before it.
      */
     private fun listedNumbers(line: String): List<TrackingInputMatch> {
-        var prose = withoutOrders(blanking(linkPattern, withoutAccounts(line), caseInsensitive = true))
+        var prose = withoutOrders(lineWords(line))
         val listed = mutableListOf<TrackingInputMatch>()
         repeat(MOST_LABELS_PER_LINE) {
             var labelled = labelledTrackingNumber(prose) ?: return listed
@@ -1230,19 +1228,41 @@ class CarrierCatalog private constructor(
     /**
      * Detection narrowed to the carriers a label names, as the shared engine does (`namedDetection`): the candidates
      * narrow to them, and the one the number fits, or the one its shape prefers, is named. A number whose shape is
-     * surely another carrier's keeps that carrier.
+     * surely another carrier's keeps that carrier. One that fits none of their rules can fit a shape one of them gives
+     * only beside its name, as Airmee's six letters and digits: the name then names that carrier.
      */
     private fun namedDetection(number: String, carriers: List<CarrierId>): TrackingInputMatch {
         val detected = detect(number, inText = true)
         fun match(carrier: CarrierId, confidence: CarrierMatch.Confidence, candidates: List<CarrierId>) =
             TrackingInputMatch(number, carrier, confidence, candidates, trackingUrl = null, source = TrackingInputMatch.Source.Text)
-        val fits = detected.candidates.filter { it in carriers }
-        if (detected.confidence != CarrierMatch.Confidence.Low || fits.isEmpty()) {
+        if (detected.confidence == CarrierMatch.Confidence.High || carriers.isEmpty()) {
             return match(detected.carrier, detected.confidence, detected.candidates)
+        }
+        val fits = detected.candidates.filter { it in carriers }
+        if (fits.isEmpty()) {
+            val shaped = namedOnlyCarriers(number, carriers)
+            return when (shaped.size) {
+                0 -> match(detected.carrier, detected.confidence, detected.candidates)
+                1 -> match(shaped.single(), CarrierMatch.Confidence.High, shaped)
+                else -> match(CarrierId.Unknown, CarrierMatch.Confidence.Low, shaped)
+            }
         }
         val named = fits.singleOrNull() ?: detected.preferred.filter { it in fits }.singleOrNull()
             ?: return match(detected.carrier, detected.confidence, fits)
         return match(named, CarrierMatch.Confidence.High, listOf(named) + fits.filter { it != named })
+    }
+
+    /** The carriers among [carriers] that give a number of this shape only beside their name (`namedOnlyCarriers`). */
+    private fun namedOnlyCarriers(raw: String, carriers: List<CarrierId>): List<CarrierId> {
+        val number = normalize(raw)
+        val printed = raw.trimmingWhitespacesAndNewlines().uppercase()
+        return carriers.filter { carrier ->
+            definitions[carrier]?.namedOnlyRules.orEmpty().any { rule ->
+                matches(number, rule.pattern) &&
+                    (rule.rawPattern?.let { matches(printed, it) } ?: true) &&
+                    (rule.checksum?.let { checksumPasses(it, number) == true } ?: true)
+            }
+        }
     }
 
     /** Each catalog name's key and the carriers it names, as the shared engine builds them (`CARRIERS_BY_NAME`). */
@@ -1343,10 +1363,14 @@ class CarrierCatalog private constructor(
     private fun carriersNamedAfter(text: String): List<CarrierId> =
         carriersNamedFirst(capture(text, namedAfterPattern, caseInsensitive = true)?.split(' ', '\t')?.filter { it.isNotEmpty() }.orEmpty())
 
-    /** Whether a number's shape fits one of the carriers a name stands for (`fitsNamedCarrier`). */
+    /**
+     * Whether a number's shape fits one of the carriers a name stands for, by its rules or by a shape it gives only
+     * beside its name (`fitsNamedCarrier`).
+     */
     private fun fitsNamedCarrier(number: String, carriers: List<CarrierId>): Boolean {
         val detected = detect(number, inText = true)
-        return (listOf(detected.carrier) + detected.candidates).any { it in carriers }
+        return (listOf(detected.carrier) + detected.candidates).any { it in carriers } ||
+            namedOnlyCarriers(number, carriers).isNotEmpty()
     }
 
     /** What detection makes of a number beside the carriers a name stands for; null when its shape fits none of them. */
@@ -1513,6 +1537,29 @@ class CarrierCatalog private constructor(
     }
 
     /**
+     * The numbers of an entry that white space parts, when it holds several or a date or a phone's number beside one, or
+     * null when it can be one number in groups, as the shared engine parts them (`numbersApart`). Those are short: two of
+     * ten characters or more are two numbers. Two of eight, or one of ten beside other digits, are parted only where no
+     * carrier's shape fits them together.
+     */
+    private fun numbersApart(entry: String): List<String>? {
+        val groups = entry.splitOnWhitespace().filter { matches(it, "[0-9]") }
+        if (groups.size < 2) return null
+        val confidence = detect(entry).confidence
+        if (confidence == CarrierMatch.Confidence.High) return null
+        val undated = groups.filterNot(::isDateToken)
+        if (undated.isNotEmpty() && undated.size < groups.size) {
+            val rest = undated.joinToString(" ")
+            return numbersApart(rest) ?: listOf(rest)
+        }
+        val whole = groups.filter { normalize(it).length >= 8 && valid(it) }
+        val long = whole.filter { matches(it, "^[A-Za-z0-9]{10,}$") }
+        val fitsNone = confidence == CarrierMatch.Confidence.None
+        if (long.size > 1 || (whole.size > 1 && fitsNone)) return whole
+        return long.takeIf { it.isNotEmpty() && fitsNone && detect(it.first()).confidence != CarrierMatch.Confidence.None }
+    }
+
+    /**
      * The number a short entry holds whole, groups a label prints apart included, as in
      * "1Z 999 AA1 01 2345 6784", as the shared engine reads it (`numberEnteredWhole`). A word offering a
      * second number leaves it unread, and a label word before the digits is no part of it, unless a carrier
@@ -1537,6 +1584,9 @@ class CarrierCatalog private constructor(
         if (entry != null && !claimed && !matches(input.dropLast(entry.length), otherNumberPattern, caseInsensitive = true)) {
             val labelled = numberAndWords(entry)
             if (isDateToken(foundationReplacing(labelled.number, "\\s+", "."))) return null
+            numbersApart(labelled.number)?.let { apart ->
+                return apart.singleOrNull()?.let { makeMatch(it, TrackingInputMatch.Source.Text) }
+            }
             if (valid(labelled.number) && !holdsWord(entry) && !readsAsHostName(labelled.number)) {
                 return numberBesideName(entry) ?: numberOfNamed(labelled.number, labelled.carriers)
                     ?: makeMatch(labelled.number, TrackingInputMatch.Source.Text)
@@ -1554,6 +1604,9 @@ class CarrierCatalog private constructor(
         // A carrier's name vouches for the number before it, whatever the words' length.
         val whole = if (parts.carriers.isEmpty()) input else parts.number
         if (!valid(whole) || (!claimed && holdsWord(whole))) return null
+        numbersApart(whole)?.let { apart ->
+            return apart.singleOrNull()?.let { makeMatch(it, TrackingInputMatch.Source.Text) }
+        }
         return numberOfNamed(parts.number, parts.carriers)
             ?: makeMatch(parts.number, if (parts.words.isEmpty()) TrackingInputMatch.Source.Number else TrackingInputMatch.Source.Text)
     }
@@ -1568,12 +1621,12 @@ class CarrierCatalog private constructor(
     private fun uncertainNumber(text: String): TrackingInputMatch? {
         val candidates = LinkedHashMap<String, Pair<String, Boolean>>()
         for (line in text.split("\n")) {
-            val prose = withoutLabelsOrder(withoutOrders(blanking(linkPattern, withoutAccounts(line), caseInsensitive = true)))
+            val prose = withoutOrders(lineWords(line))
             val introduced = numberWords?.let { matches(prose, it, caseInsensitive = true) } ?: false
             for (shape in candidatePatterns) {
                 for (hit in hits(prose, shape.pattern, shape.caseInsensitive)) {
                     val number = hit.text.trimmingWhitespacesAndNewlines()
-                    if (!matches(number, "[0-9]") || followsOtherLabel(prose, hit.start)) continue
+                    if (!matches(number, "[0-9]") || matches(number, OPENING_DATE) || followsOtherLabel(prose, hit.start)) continue
                     if (detect(number, inText = true).confidence != CarrierMatch.Confidence.Low) continue
                     val normalized = normalize(number)
                     candidates[normalized] = number to (introduced || candidates[normalized]?.second == true)
@@ -2334,7 +2387,8 @@ class CarrierCatalog private constructor(
             if (matches(compact, "^[A-OQ-Z]0[0-9]{9}[A-Z]{2}$") && hasS10CheckDigit(compact.substring(2, 11))) {
                 return compact.substring(0, 1) + "O" + compact.substring(2)
             }
-            if (!matches(compact, "^[A-Z]{2}[0-9O]{9}[A-Z]{2}$") || 'O' !in compact.substring(2, 11)) return compact
+            // Egypt Post's domestic numbers are ENO, eight digits and EG: their O stays, whatever check digit a zero would hold.
+            if (!matches(compact, "^(?!ENO[0-9]{8}EG$)[A-Z]{2}[0-9O]{9}[A-Z]{2}$") || 'O' !in compact.substring(2, 11)) return compact
             val digits = compact.substring(2, 11).replace('O', '0')
             return if (hasS10CheckDigit(digits)) compact.substring(0, 2) + digits + compact.substring(11) else compact
         }
@@ -2930,6 +2984,36 @@ class CarrierCatalog private constructor(
 
         /** A line without its bank accounts ([withoutBankAccounts]) and US states with their ZIP+4, no part of a parcel's number. */
         private fun withoutAccounts(line: String): String = blanking(US_STATE_ZIP, withoutBankAccounts(line))
+
+        /**
+         * An underscore at a word's edge, as a mail app's plain text marks a link's words ("_1234567890[https://…]") or
+         * italics ("_Sendungsnummer:_"): no part of the number it touches. One inside a word ("VIR_TR") stays
+         * (`EDGE_UNDERSCORE` in src/peek/lookup/reading.ts).
+         */
+        private const val EDGE_UNDERSCORE = "(?<![\\p{L}\\p{N}_])_+(?=[\\p{L}\\p{N}])|(?<=[\\p{L}\\p{N}])_+(?![\\p{L}\\p{N}_])"
+
+        /**
+         * A shipping date's label and its eight digits: some of its words also introduce a parcel's number
+         * (`SHIPPING_DATE` in src/peek/lookup/reading.ts).
+         */
+        private const val SHIPPING_DATE =
+            "\\b(?:date\\s+d['’]envoi|fecha\\s+de\\s+env[ií]o|shipping\\s+date|ship\\s+date)\\s*[:：-]?\\s*[0-9]{8}\\b"
+
+        /**
+         * A line's words, as the shared reader reads them: without its links, the underscores that mark its words' edges,
+         * the order a tracking number's label names, its accounts ([withoutAccounts]) and its shipping date.
+         */
+        private fun lineWords(line: String): String {
+            val words = blanking(EDGE_UNDERSCORE, blanking(linkPattern, line, caseInsensitive = true))
+            return blanking(SHIPPING_DATE, withoutAccounts(withoutLabelsOrder(words)), caseInsensitive = true)
+        }
+
+        /**
+         * A date that opens a candidate, or is all of it: "2026-09-30 23" of "2026-09-30 23:59" (`OPENING_DATE` in
+         * src/peek/lookup/reading.ts).
+         */
+        private const val OPENING_DATE =
+            "^(?:[0-9]{1,2}([./-])[0-9]{1,2}\\1[0-9]{4}|[0-9]{4}([./-])[0-9]{1,2}\\2[0-9]{1,2})(?=\\s|$)"
 
         /** Letters a scanner or a tired eye reads where a label prints a digit, and the other way around. */
         private val digitForLetter: Map<String, String> by lazy { characters(readingRules?.lookalikes?.digitForLetter) }

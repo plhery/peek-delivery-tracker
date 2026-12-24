@@ -516,6 +516,9 @@ export function numbersInText(text: string): NumberInText[] {
  */
 const IN_TEXT = { inText: true } as const;
 
+/** A date that opens a candidate, or is all of it: "2026-09-30 23" of "2026-09-30 23:59". */
+const OPENING_DATE = /^(?:\d{1,2}([./-])\d{1,2}\1\d{4}|\d{4}([./-])\d{1,2}\2\d{1,2})(?=\s|$)/;
+
 /** Words that introduce a tracking number in the door's languages. */
 const NUMBER_WORDS = new RegExp(rules.numberWords, 'i');
 
@@ -535,7 +538,7 @@ function uncertainNumberInText(text: string): TrackingInputMatch | null {
     for (const pattern of TRACKING_CANDIDATE_PATTERNS) {
       for (const hit of prose.matchAll(new RegExp(pattern.source, pattern.flags))) {
         const candidate = hit[0].trim();
-        if (!/\d/.test(candidate) || followsOtherLabel(prose, hit.index)) continue;
+        if (!/\d/.test(candidate) || OPENING_DATE.test(candidate) || followsOtherLabel(prose, hit.index)) continue;
         const detection = detectCarrierMatch(candidate, IN_TEXT);
         if (detection.confidence !== 'low') continue;
         const normalized = normalizeTrackingNumber(candidate);

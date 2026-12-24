@@ -1748,6 +1748,28 @@ class CarrierCatalogTests {
         assertEquals(TrackingInputMatch.Source.Link, parsed.source)
     }
 
+    /** Numbers white space parts are no single number, nor is one with the date or the phone number beside it. */
+    @Test
+    fun joinsNoTwoNumbersNorANumberAndTheDateOrPhoneBesideIt() {
+        for ((text, number) in listOf(
+            "384756102938 384756102949" to "", "384756102938\n384756102949" to "", "5555666677 and 7777888899" to "",
+            "Tracking 384756102938 384756102949" to "384756102938",
+            "1234567899 04.12.2026" to "1234567899", "2026-12-04 1234567899" to "1234567899",
+            "Tracking 1234 5678 9012 04.12.2026" to "1234 5678 9012", "Tracking 384756102938\nTel 0800 123 4567" to "384756102938",
+            // One number in groups stays whole, over a line break too.
+            "1111 2222 3333 4444" to "1111 2222 3333 4444", "1111 2222\n3333 4444" to "1111 2222\n3333 4444",
+        )) {
+            assertEquals(text, number, catalog.parse(text).trackingNumber)
+        }
+    }
+
+    /** Egypt Post's domestic numbers keep the letter O before their eight digits; another post's O among nine is a zero. */
+    @Test
+    fun readsNoZeroInEgyptPostsLetters() {
+        assertEquals("ENO00000005EG", CarrierCatalog.normalize("ENO00000005EG"))
+        assertEquals("EE000000005EG", CarrierCatalog.normalize("EEO00000005EG"))
+    }
+
     @Test
     fun formattingAndS10Checksum() {
         assertEquals("99.34.123456.78901234", CarrierCatalog.format("993412345678901234"))

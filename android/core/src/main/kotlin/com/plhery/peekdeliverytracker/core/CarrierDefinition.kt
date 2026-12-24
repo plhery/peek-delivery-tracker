@@ -195,6 +195,8 @@ data class CarrierDefinition(
     val hidesDestinationLeg: String? = null,
     val linkRules: List<LinkRule>,
     val detectionRules: List<DetectionRule>,
+    /** Short codes valid only where a text names the carrier beside them: detection never reads them. */
+    val namedOnlyRules: List<DetectionRule>? = null,
 ) {
     @Serializable
     data class Tracking(

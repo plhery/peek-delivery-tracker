@@ -345,6 +345,25 @@
       ]
     },
     {
+      "text": "_1ZDEMO202600000001[https://shop.example/_t/c/A1B2]\n_1ZDEMO202600000029[https://shop.example/_t/c/A1B3]",
+      "numbers": [
+        {
+          "number": "1ZDEMO202600000001",
+          "carrier": "ups"
+        },
+        {
+          "number": "1ZDEMO202600000029",
+          "carrier": "ups"
+        }
+      ],
+      "why": "An underscore at a word's edge is a mail app's mark of a link's words, no part of the number."
+    },
+    {
+      "text": "ref 1ZDEMO202600000001_A1\nref 1ZDEMO202600000029_A1",
+      "numbers": [],
+      "why": "An underscore inside a word joins it."
+    },
+    {
       "text": "Tracking number: 1234567899, order 9987654321",
       "numbers": [],
       "why": "A word before the next number says it is another kind."
@@ -901,6 +920,35 @@
       "text": "Order 261025ABCD1234\nTracking 1234567899",
       "shop": null,
       "number": "1234567899"
+    },
+    {
+      "text": "Delivered 2026-09-30 14:05\nRef 1234567899",
+      "shop": null,
+      "number": "1234567899",
+      "why": "A date and its hour are no number."
+    },
+    {
+      "text": "Ship date: 20261113 10:30",
+      "shop": null,
+      "number": ""
+    },
+    {
+      "text": "Leipzig, DE 24.12.2026 10:30\n1ZDEMO202600000001",
+      "shop": null,
+      "number": "1ZDEMO202600000001",
+      "why": "A country's code and the date after it are no Amazon number."
+    },
+    {
+      "text": "IBAN: DE89 3704 0044 0532 0130 00\nSendungsnummer: 00340434161094042557",
+      "shop": null,
+      "number": "00340434161094042557",
+      "why": "Nor are the first twelve characters of a bank account."
+    },
+    {
+      "text": "Tracking 01234567890128\nTel 0800 123 4567",
+      "shop": null,
+      "number": "01234567890128",
+      "why": "Nor does the phone number of the next line belong to the number."
     },
     {
       "text": "123456",

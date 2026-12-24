@@ -328,10 +328,12 @@ struct CarrierDefinition: Codable, Sendable {
     var hidesDestinationLeg: String? = nil
     let linkRules: [LinkRule]
     let detectionRules: [DetectionRule]
+    /// Short codes valid only where a text names the carrier beside them: detection never reads them.
+    var namedOnlyRules: [DetectionRule]? = nil
 
     enum CodingKeys: String, CodingKey {
         case displayName, displayNames, aliases, countries, trackingSiteName, color, selectable, timezone, tracking
-        case linkRules, detectionRules, hidesDestinationLeg
+        case linkRules, detectionRules, namedOnlyRules, hidesDestinationLeg
         case trackingURLTemplate = "trackingUrlTemplate"
         case postcodeTrackingURLTemplate = "postcodeTrackingUrlTemplate"
         case trackingSearchURL = "trackingSearchUrl"
@@ -1477,11 +1479,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
                     keep(match)
                 }
             }
-            let prose = Self.withoutLabelsOrder(Self.blanking(
-                Self.percentEscapePattern,
-                in: Self.blanking(Self.linkPattern, in: Self.withoutAccounts(line), caseInsensitive: true),
-                caseInsensitive: true
-            ))
+            let prose = Self.blanking(Self.percentEscapePattern, in: Self.lineWords(line), caseInsensitive: true)
             var candidates: [(range: NSRange, number: String)] = []
             for shape in Self.candidatePatterns {
                 for hit in Self.hits(in: prose, pattern: shape.pattern, caseInsensitive: shape.caseInsensitive) {
@@ -1621,7 +1619,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// prove no carrier, or `numbers(in:)` has them; the label says they are all parcels' as it does of one alone. A
     /// list's next number is read as the first one is, with its label put right before it.
     private func listedNumbers(_ line: String) -> [TrackingInputMatch] {
-        var prose = Self.withoutOrders(Self.blanking(Self.linkPattern, in: Self.withoutAccounts(line), caseInsensitive: true)) as NSString
+        var prose = Self.withoutOrders(Self.lineWords(line)) as NSString
         var listed: [TrackingInputMatch] = []
         for _ in 0..<Self.mostLabelsPerLine {
             guard var labelled = labelledTrackingNumber(prose as String),
@@ -1953,19 +1951,38 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
 
     /// Detection narrowed to the carriers a label names, as the shared engine does (`namedDetection`): the candidates
     /// narrow to them, and the one the number fits, or the one its shape prefers, is named. A number whose shape is
-    /// surely another carrier's keeps that carrier.
+    /// surely another carrier's keeps that carrier. One that fits none of their rules can fit a shape one of them gives
+    /// only beside its name, as Airmee's six letters and digits: the name then names that carrier.
     private func namedDetection(_ number: String, carriers: [CarrierID]) -> TrackingInputMatch {
         let detected = detect(number, inText: true)
         func match(_ carrier: CarrierID, _ confidence: CarrierMatch.Confidence, _ candidates: [CarrierID]) -> TrackingInputMatch {
             TrackingInputMatch(trackingNumber: number, carrier: carrier, confidence: confidence, candidates: candidates, trackingURL: nil, source: .text)
         }
+        guard detected.confidence != .high, !carriers.isEmpty else { return match(detected.carrier, detected.confidence, detected.candidates) }
         let fits = detected.candidates.filter { carriers.contains($0) }
-        guard detected.confidence == .low, !fits.isEmpty else { return match(detected.carrier, detected.confidence, detected.candidates) }
+        if fits.isEmpty {
+            let shaped = namedOnlyCarriers(number, carriers)
+            if shaped.count == 1 { return match(shaped[0], .high, shaped) }
+            return shaped.isEmpty ? match(detected.carrier, detected.confidence, detected.candidates) : match(.unknown, .low, shaped)
+        }
         let preferred = detected.preferred.filter { fits.contains($0) }
         guard let named = fits.count == 1 ? fits[0] : preferred.count == 1 ? preferred[0] : nil else {
             return match(detected.carrier, detected.confidence, fits)
         }
         return match(named, .high, [named] + fits.filter { $0 != named })
+    }
+
+    /// The carriers among `carriers` that give a number of this shape only beside their name (`namedOnlyCarriers`).
+    private func namedOnlyCarriers(_ raw: String, _ carriers: [CarrierID]) -> [CarrierID] {
+        let number = Self.normalize(raw)
+        let printed = raw.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
+        return carriers.filter { carrier in
+            (definitions[carrier]?.namedOnlyRules ?? []).contains { rule in
+                Self.matches(number, pattern: rule.pattern)
+                    && (rule.rawPattern.map { Self.matches(printed, pattern: $0) } ?? true)
+                    && (rule.checksum.map { Self.checksumPasses($0, number) == true } ?? true)
+            }
+        }
     }
 
     /// Each catalog name's key and the carriers it names, as the shared engine builds them (`CARRIERS_BY_NAME`).
@@ -2073,10 +2090,12 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         return carriersNamedFirst(name.split(whereSeparator: { $0 == " " || $0 == "\t" }).map(String.init))
     }
 
-    /// Whether a number's shape fits one of the carriers a name stands for (`fitsNamedCarrier`).
+    /// Whether a number's shape fits one of the carriers a name stands for, by its rules or by a shape it gives only
+    /// beside its name (`fitsNamedCarrier`).
     private func fitsNamedCarrier(_ number: String, _ carriers: [CarrierID]) -> Bool {
         let detected = detect(number, inText: true)
         return ([detected.carrier] + detected.candidates).contains { carriers.contains($0) }
+            || !namedOnlyCarriers(number, carriers).isEmpty
     }
 
     /// What detection makes of a number beside the carriers a name stands for; nil when its shape fits none of them.
@@ -2255,6 +2274,27 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         return !carriers.isEmpty || said ? (number, words, carriers) : (entry, "", [])
     }
 
+    /// The numbers of an entry that white space parts, when it holds several or a date or a phone's number beside one, or
+    /// nil when it can be one number in groups, as the shared engine parts them (`numbersApart`). Those are short: two of
+    /// ten characters or more are two numbers. Two of eight, or one of ten beside other digits, are parted only where no
+    /// carrier's shape fits them together.
+    private func numbersApart(_ entry: String) -> [String]? {
+        let groups = Self.words(entry).filter { Self.matches($0, pattern: "[0-9]") }
+        guard groups.count > 1 else { return nil }
+        let confidence = detect(entry).confidence
+        guard confidence != .high else { return nil }
+        let undated = groups.filter { !Self.isDateToken($0) }
+        if !undated.isEmpty, undated.count < groups.count {
+            let rest = undated.joined(separator: " ")
+            return numbersApart(rest) ?? [rest]
+        }
+        let whole = groups.filter { Self.normalize($0).count >= 8 && valid($0) }
+        let long = whole.filter { Self.matches($0, pattern: "^[A-Za-z0-9]{10,}$") }
+        if long.count > 1 || (whole.count > 1 && confidence == .none) { return whole }
+        guard let first = long.first, confidence == .none, detect(first).confidence != .none else { return nil }
+        return long
+    }
+
     /// The number a short entry holds whole, groups a label prints apart included, as in
     /// "1Z 999 AA1 01 2345 6784", as the shared engine reads it (`numberEnteredWhole`). A word offering
     /// a second number leaves it unread, and a label word before the digits is no part of it, unless a
@@ -2278,6 +2318,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
            !Self.matches(String(input.utf16.dropLast(entry.utf16.count)) ?? "", pattern: Self.otherNumberPattern, caseInsensitive: true) {
             let labelled = numberAndWords(entry)
             if Self.isDateToken(labelled.number.replacingOccurrences(of: "\\s+", with: ".", options: .regularExpression)) { return nil }
+            if let apart = numbersApart(labelled.number) { return apart.count == 1 ? makeMatch(apart[0], source: .text) : nil }
             if valid(labelled.number), !Self.holdsWord(entry), !Self.readsAsHostName(labelled.number) {
                 return numberBesideName(entry) ?? numberOfNamed(labelled.number, labelled.carriers) ?? makeMatch(labelled.number, source: .text)
             }
@@ -2294,6 +2335,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         // A carrier's name vouches for the number before it, whatever the words' length.
         let whole = parts.carriers.isEmpty ? input : parts.number
         guard valid(whole), claimed || !Self.holdsWord(whole) else { return nil }
+        if let apart = numbersApart(whole) { return apart.count == 1 ? makeMatch(apart[0], source: .text) : nil }
         return numberOfNamed(parts.number, parts.carriers) ?? makeMatch(parts.number, source: parts.words.isEmpty ? .number : .text)
     }
 
@@ -2353,14 +2395,13 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     private func uncertainNumber(in text: String) -> TrackingInputMatch? {
         var candidates: [String: (number: String, introduced: Bool)] = [:]
         for line in text.components(separatedBy: "\n") {
-            let prose = Self.withoutLabelsOrder(
-                Self.withoutOrders(Self.blanking(Self.linkPattern, in: Self.withoutAccounts(line), caseInsensitive: true))
-            )
+            let prose = Self.withoutOrders(Self.lineWords(line))
             let introduced = Self.numberWords.map { Self.matches(prose, pattern: $0, caseInsensitive: true) } ?? false
             for shape in Self.candidatePatterns {
                 for hit in Self.hits(in: prose, pattern: shape.pattern, caseInsensitive: shape.caseInsensitive) {
                     let number = hit.text.trimmingCharacters(in: .whitespacesAndNewlines)
-                    guard Self.matches(number, pattern: "[0-9]"), !Self.followsOtherLabel(prose, at: hit.range.location) else { continue }
+                    guard Self.matches(number, pattern: "[0-9]"), !Self.matches(number, pattern: Self.openingDatePattern),
+                          !Self.followsOtherLabel(prose, at: hit.range.location) else { continue }
                     guard detect(number, inText: true).confidence == .low else { continue }
                     let normalized = Self.normalize(number)
                     candidates[normalized] = (number, introduced || candidates[normalized]?.introduced == true)
@@ -2793,7 +2834,8 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         if matches(compact, pattern: "^[A-OQ-Z]0[0-9]{9}[A-Z]{2}$"), hasS10CheckDigit(compact.dropFirst(2).prefix(9)) {
             return String(compact.prefix(1)) + "O" + String(compact.dropFirst(2))
         }
-        guard matches(compact, pattern: "^[A-Z]{2}[0-9O]{9}[A-Z]{2}$") else { return compact }
+        // Egypt Post's domestic numbers are ENO, eight digits and EG: their O stays, whatever check digit a zero would hold.
+        guard matches(compact, pattern: "^(?!ENO[0-9]{8}EG$)[A-Z]{2}[0-9O]{9}[A-Z]{2}$") else { return compact }
         let serial = compact.dropFirst(2).prefix(9)
         guard serial.contains("O") else { return compact }
         let digits = serial.replacingOccurrences(of: "O", with: "0")
@@ -3457,6 +3499,29 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     private static func withoutAccounts(_ line: String) -> String {
         blanking(usStateZipPattern, in: withoutBankAccounts(line))
     }
+
+    /// An underscore at a word's edge, as a mail app's plain text marks a link's words ("_1234567890[https://…]") or
+    /// italics ("_Sendungsnummer:_"): no part of the number it touches. One inside a word ("VIR_TR") stays
+    /// (`EDGE_UNDERSCORE` in src/peek/lookup/reading.ts).
+    private static let edgeUnderscorePattern =
+        "(?<![\\p{L}\\p{N}_])_+(?=[\\p{L}\\p{N}])|(?<=[\\p{L}\\p{N}])_+(?![\\p{L}\\p{N}_])"
+
+    /// A shipping date's label and its eight digits: some of its words also introduce a parcel's number (`SHIPPING_DATE` in
+    /// src/peek/lookup/reading.ts).
+    private static let shippingDatePattern =
+        "\\b(?:date\\s+d['’]envoi|fecha\\s+de\\s+env[ií]o|shipping\\s+date|ship\\s+date)\\s*[:：-]?\\s*[0-9]{8}\\b"
+
+    /// A line's words, as the shared reader reads them: without its links, the underscores that mark its words' edges, the
+    /// order a tracking number's label names, its accounts (`withoutAccounts`) and its shipping date.
+    private static func lineWords(_ line: String) -> String {
+        let words = blanking(edgeUnderscorePattern, in: blanking(linkPattern, in: line, caseInsensitive: true))
+        return blanking(shippingDatePattern, in: withoutAccounts(withoutLabelsOrder(words)), caseInsensitive: true)
+    }
+
+    /// A date that opens a candidate, or is all of it: "2026-09-30 23" of "2026-09-30 23:59" (`OPENING_DATE` in
+    /// src/peek/lookup/reading.ts).
+    private static let openingDatePattern =
+        "^(?:[0-9]{1,2}([./-])[0-9]{1,2}\\1[0-9]{4}|[0-9]{4}([./-])[0-9]{1,2}\\2[0-9]{1,2})(?=\\s|$)"
 
     /// A host name, which a link's words may put after a tracking word ("clicktracking-ab1.email-example.com", a mailing
     /// tool's click domain): names joined by dots, the last of letters alone. A carrier's number written with dots ends in

@@ -16,11 +16,14 @@ import {
   usedCarrierIds,
 } from './carrierPicker';
 import { countryName } from 'universal-parcel-scraper/app';
+import { carrierPages } from 'universal-parcel-scraper/pages';
+import { CARD_CARRIERS } from '../generated/cardCarriers';
+import { carrierPages as commonCarrierPages } from './carrierPages';
 import type { CarrierId } from '../types';
 
 const countryNames = (code: string) => [countryName(code, 'en-CH')];
 const search = (query: string, preferred: CarrierId[] = []) =>
-  searchCarriers(query, SELECTABLE_CARRIERS, { languageTag: 'en-CH', countryNames, preferred: new Set(preferred) });
+  searchCarriers(query, SELECTABLE_CARRIERS, { languageTag: 'en-CH', countryNames, preferred: new Set(preferred), pages: carrierPages });
 const names = (query: string, preferred?: CarrierId[]) => search(query, preferred).map((result) => result.carrier.name);
 
 describe('carrier search', () => {
@@ -79,6 +82,16 @@ describe('carrier search', () => {
     // A site of no carrier finds none by its address, and a name with a dot is still a name.
     expect(ids('shop.example.test/orders/1')).toEqual([]);
     expect(names('st. ').length).toBeGreaterThan(0);
+  });
+
+  it('finds a carrier without a page on Peek by its site once every carrier\'s pages are here', () => {
+    const { id, host } = SELECTABLE_CARRIERS.filter((carrier) => !Object.hasOwn(CARD_CARRIERS, carrier.id) && !carrier.trackingUrl)
+      .map((carrier) => ({ id: carrier.id, host: URL.parse(carrierPages(carrier.id).helpUrl ?? '')?.hostname }))
+      .find((carrier) => carrier.host)!;
+    const found = (pages: typeof carrierPages) => searchCarriers(`https://${host}/`, SELECTABLE_CARRIERS, { languageTag: 'en-CH', countryNames, pages })
+      .map(({ carrier }) => carrier.id);
+    expect(found(commonCarrierPages)).not.toContain(id);
+    expect(found(carrierPages)).toContain(id);
   });
 
   it('finds nothing for text no carrier has', () => {

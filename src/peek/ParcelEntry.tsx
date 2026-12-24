@@ -1,8 +1,11 @@
-import { useCallback, useContext, useEffect } from 'react';
+import { useCallback, useContext, useEffect, useState } from 'react';
 import { ParcelIllustration } from '../components/Icon';
 import { maintenanceText } from '../components/MaintenanceStrip';
 import { useI18n } from '../i18n';
 import { trackScreen } from '../lib/analytics';
+import { activeTrackingCarrierId, CatalogNeeded, displayedCarrierId } from '../lib/carrierAnswers';
+import { useCarrierPages } from '../lib/carrierPagesCode';
+import type { CarrierId, ParcelWithEvents } from '../types';
 import { parcelLinkErrorKey, type ParcelLinkView } from './links';
 import { EarlyParcel } from './parcel/EarlyParcel';
 import { Gone, Leave, Shell } from './parcel/Frame';
@@ -35,6 +38,15 @@ export function ParcelEntry({ over = false, ...page }: {
   return whole ? <whole.OverDoor linkId={page.linkId}><Page {...page} /></whole.OverDoor> : null;
 }
 
+/** The carriers whose own search and help pages the parcel's page links (Details.tsx, EstimatesNote.tsx, feedbackModel.ts). */
+function linkedCarriers(parcel: ParcelWithEvents): (CarrierId | undefined)[] {
+  try { return [displayedCarrierId(parcel), activeTrackingCarrierId(parcel), parcel.writtenAheadBy]; } catch (reason) {
+    // The whole page brings the catalog, which can tell.
+    if (reason instanceof CatalogNeeded) return [];
+    throw reason;
+  }
+}
+
 function Page({ linkId, entrance = 'direct', initial }: {
   linkId: string;
   entrance?: 'reveal' | 'direct';
@@ -44,6 +56,8 @@ function Page({ linkId, entrance = 'direct', initial }: {
   const session = usePeekSession();
   const state = useParcelLink(linkId, initial);
   const whole = parcelCode.useCode(false);
+  const [linkless, setLinkless] = useState(false);
+  const linked = useCarrierPages(state.view ? linkedCarriers(state.view.parcel) : [], useCallback(() => setLinkless(true), []));
   const signedIn = session.account === 'signed-in';
   const sample = linkId === SAMPLE_LINK_ID;
   useEffect(() => { trackScreen('parcel-link', sample ? 'demo' : signedIn ? 'account' : 'anonymous'); }, [sample, signedIn]);
@@ -68,6 +82,6 @@ function Page({ linkId, entrance = 'direct', initial }: {
     </div>
   </Shell>;
   if (!state.view) return waiting;
-  return whole ? <whole.ParcelPage linkId={linkId} entrance={entrance} state={state} view={state.view} onHome={home} />
+  return whole && (linked || linkless) ? <whole.ParcelPage linkId={linkId} entrance={entrance} state={state} view={state.view} onHome={home} />
     : <EarlyParcel linkId={linkId} state={state} view={state.view} onHome={home} waiting={waiting} />;
 }

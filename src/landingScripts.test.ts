@@ -61,9 +61,15 @@ it('starts a guide and a carrier\'s page without the catalog and the list of eve
 });
 
 it('starts a parcel\'s page with its card alone: the catalog, and all that stands around the card, come after it', () => {
-  const later = ['src/lib/carriers.ts', 'src/peek/ParcelScreens.ts', 'src/peek/ParcelPage.tsx', 'src/components/ParcelMap.tsx'].map((file) => join(ROOT, file));
+  const later = ['src/lib/carriers.ts', 'src/peek/ParcelScreens.ts', 'src/peek/ParcelPage.tsx', 'src/components/ParcelMap.tsx', 'src/lib/carrierPages.ts'].map((file) => join(ROOT, file));
   expect(startupPaths(PARCEL_PAGE, (specifier, file) => (!!file && later.includes(file))
     || (specifier.startsWith('universal-parcel-scraper') && specifier !== NOT_THE_CATALOG))).toEqual([]);
+});
+
+it('brings a parcel\'s page without every carrier\'s search and help pages, which it fetches for the few that need them (carrierPagesCode.ts)', () => {
+  const pages = (entry: string) => startupPaths([entry], (specifier) => specifier === 'universal-parcel-scraper/pages', false);
+  for (const entry of ['src/peek/ParcelScreens.ts', 'src/peek/lookup/doorWorks.ts', 'src/AccountApplication.tsx']) expect(pages(entry)).toEqual([]);
+  expect(pages('src/AccountScreens.ts')).not.toEqual([]);
 });
 
 /** The source files a folder holds, its tests aside. */

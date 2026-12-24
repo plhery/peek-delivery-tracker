@@ -1,12 +1,15 @@
+import * as pages from 'universal-parcel-scraper/pages';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { withoutPages } from '../../test/carrierHelp';
 import { LINK_ID, testParcel } from '../../test/parcelLinks';
 import { forgetAllLinkNotes, forgetLinkNote, linkNote, noteLink } from '../deviceNotes';
+import { everyCarrierPages } from '../../lib/carrierPagesCode';
 import { carrierInfo } from '../../lib/carriers';
 import { asksOnReturn, feedbackMemory, heldBack, missingStep, sameUpdate, scanIdentity, updateIdentity } from './feedbackModel';
 import { FEEDBACK_STORAGE_KEY, linkFeedbackNotes, parcelFeedbackNotes } from './feedbackNotes';
 
 // GZYL stands for a carrier that writes its route ahead and has no help page, whatever the catalog gives it.
-vi.mock('universal-parcel-scraper/pages', async (original) => (await import('../../test/carrierHelp')).withoutPages(await original(), { helpUrl: ['gzyl'] }));
+everyCarrierPages.provide(withoutPages(pages, { helpUrl: ['gzyl'] }));
 
 const NOW = Date.parse('2026-10-08T12:00:00.000Z');
 const hoursAgo = (hours: number) => new Date(NOW - hours * 3_600_000).toISOString();

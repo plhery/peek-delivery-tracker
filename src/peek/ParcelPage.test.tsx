@@ -1,5 +1,6 @@
 import { act, cleanup, render, screen, waitFor, within } from '@testing-library/react';
-import { carrierPages } from 'universal-parcel-scraper/pages';
+import * as pages from 'universal-parcel-scraper/pages';
+import { withoutPages } from '../test/carrierHelp';
 import '../test/parcelCode';
 import { renderOnPeek } from '../test/site';
 import userEvent from '@testing-library/user-event';
@@ -10,6 +11,8 @@ import { I18nProvider } from '../i18n';
 import { takeCarrierHandoff } from '../lib/carrierHandoff';
 import { saveDevicePostcode } from '../lib/devicePostcode';
 import { POSTCODES_STORAGE_KEY } from '../lib/postcodeMemory';
+import { carrierPages } from '../lib/carrierPages';
+import { everyCarrierPages } from '../lib/carrierPagesCode';
 import { carrierInfo } from '../lib/carriers';
 import { CHATGPT_VISIT_STORAGE_KEY, forgetSentCode, noteSentCode } from '../lib/codeFirst';
 import { localizedCalendarDate } from '../lib/format';
@@ -29,8 +32,7 @@ import { resetPeekAiDoubtShown } from '../lib/peekAiDoubtShown';
 
 // GZYL stands for a carrier that writes its route ahead and has no help page, YunExpress for one with none and Ciblex for
 // one with no page to type a number in, whatever the catalog gives them.
-vi.mock('universal-parcel-scraper/pages', async (original) => (await import('../test/carrierHelp'))
-  .withoutPages(await original(), { helpUrl: ['gzyl', 'yunexpress'], trackingSearchUrl: ['ciblex'] }));
+everyCarrierPages.provide(withoutPages(pages, { helpUrl: ['gzyl', 'yunexpress'], trackingSearchUrl: ['ciblex'] }));
 
 const mocks = vi.hoisted(() => ({ read: vi.fn(), forget: vi.fn(), addPostcode: vi.fn(), changeCarrier: vi.fn() }));
 vi.mock('./links', async (original) => ({

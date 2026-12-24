@@ -1613,7 +1613,9 @@ the rest at once, which takes the card over at the same place and in the same wo
 rest: until then the card's carriers come from a short list of those with a page on Peek
 ([`carrierAnswers.ts`](../src/lib/carrierAnswers.ts), written by `npm run guides`), and a card that needs
 more than the start holds waits for the whole page
-([`EarlyParcel.tsx`](../src/peek/parcel/EarlyParcel.tsx)). Every page
+([`EarlyParcel.tsx`](../src/peek/parcel/EarlyParcel.tsx)). The page links the search and help pages of the carriers with
+a page on Peek from a short list too, and fetches every carrier's for any other one, before it takes over
+([`carrierPagesCode.ts`](../src/lib/carrierPagesCode.ts)). Every page
 of the app loads all the stylesheets, in one order, from [`cascade.ts`](../src/cascade.ts)
 alone: a screen that imported one as well would split them into more files on every page. A
 guide is drawn by the server alone, with the site's base styles and its own

@@ -8,6 +8,8 @@ import {
   searchCarriers,
   type CarrierSearchResult,
 } from '../lib/carrierPicker';
+import { carrierPages } from '../lib/carrierPages';
+import { everyCarrierPages } from '../lib/carrierPagesCode';
 import { useSheetDialog } from '../lib/modal';
 import { countryName } from 'universal-parcel-scraper/app';
 import type { CarrierId } from '../types';
@@ -26,6 +28,8 @@ export interface CarrierPickerTag {
 }
 
 type Choice = CarrierId | 'auto';
+
+const withoutPages = () => undefined;
 
 interface CarrierOption {
   id: string;
@@ -162,12 +166,15 @@ export function CarrierPickerSheet({
     [countryNameLists, languageTag],
   );
 
+  // The address of a carrier's site finds the carrier by its pages; until they are here, by those of the common ones.
+  const pages = everyCarrierPages.useCode(true, withoutPages)?.carrierPages ?? carrierPages;
   const trimmed = query.trim();
   const results = useMemo(() => trimmed ? searchCarriers(trimmed, carriers, {
     languageTag,
     countryNames,
     preferred: new Set(openingSections[0]?.carriers ?? []),
-  }) : null, [trimmed, carriers, languageTag, countryNames, openingSections]);
+    pages,
+  }) : null, [trimmed, carriers, languageTag, countryNames, openingSections, pages]);
 
   // The rows, built once for each list so that a row keeps its props from one batch to the next.
   const offersAuto = Boolean(auto);

@@ -1,5 +1,4 @@
 import { Fragment, useEffect, useState, type ReactNode } from 'react';
-import { carrierPages } from 'universal-parcel-scraper/pages';
 import { Icon } from '../../components/Icon';
 import { trackingFailureMessage, useI18n, type MessageKey } from '../../i18n';
 import { AMAZON_HISTORY_EXPIRED } from '../../lib/amazon';
@@ -11,6 +10,7 @@ import { trackAction } from '../../lib/analytics';
 import { useHouseNumberShown } from '../../lib/houseNumberAsk';
 import { importChargesLine } from '../../lib/importCharges';
 import { formatDimensions, formatWeight } from '../../lib/units';
+import { carrierPages } from '../../lib/carrierPages';
 import { carrierHasWebsite } from '../../lib/carrierWebsite';
 import { carrierTroubleWords, type CarrierTrouble } from '../../lib/carrierTrouble';
 import {

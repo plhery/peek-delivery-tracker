@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { useI18n } from '../i18n';
 import { trackAction } from '../lib/analytics';
+import { everyCarrierPages } from '../lib/carrierPagesCode';
 import { catalogCode } from '../lib/catalogCode';
 import { whenIdle } from '../lib/idle';
 import { modelContext } from '../lib/modelContext';
@@ -36,13 +37,16 @@ export function PeekRoot({ session, serverLinkId = null }: {
   // A parcel's address fetches the parcel page's code at once, and starts with the page's first part. The door fetches it
   // once it is live, after its own code: by the time a lookup answers, its page is ready.
   const screens = parcelCode.useCode(linkId !== null);
-  useEffect(() => whenIdle(() => { void afterDoor(parcelCode.load).catch(() => undefined); }), []);
   const [revealed, setRevealed] = useState<{ id: string; view: ParcelLinkView } | null>(null);
   // The reveal belongs to one arrival: coming back to the page later opens it like any link.
   if (revealed && revealed.id !== linkId) setRevealed(null);
   // Once the door has shown it stays, under any page opened afterwards. A parcel's own address opens without it.
   const [door, setDoor] = useState(linkId === null);
   if (linkId === null && !door) setDoor(true);
+  // A number typed at the door may be any carrier's, whose own pages the parcel's page links.
+  useEffect(() => whenIdle(() => {
+    void afterDoor(parcelCode.load).then(() => door ? everyCarrierPages.load() : undefined).catch(() => undefined);
+  }), [door]);
   // A lookup or the sample is done with once its page shows: the door starts over underneath.
   const [visit, setVisit] = useState(0);
 

@@ -1,5 +1,5 @@
 import type { ApiParcelFeedbackPageSaid, ApiParcelFeedbackReason, ApiParcelFeedbackRequest } from '../../generated/apiContract';
-import { carrierPages } from 'universal-parcel-scraper/pages';
+import { carrierPages } from '../../lib/carrierPages';
 import {
   activeTrackingCarrierId,
   carrierInfo,

@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { McpServer, type CallToolResult, type ToolAnnotations } from '@modelcontextprotocol/server';
 import { DateTime, IANAZone } from 'luxon';
 import { normalizeDeliveryPostcode } from 'universal-parcel-scraper';
+import { carrierPages } from 'universal-parcel-scraper/pages';
 import { z } from 'zod';
 import en from '../../../shared/locales/en.json';
 import { MOST_SHOP_NAME_LENGTH, shopName } from '../../lib/shops';
@@ -397,6 +398,7 @@ export function findCarriers(search: string, trackingNumber: string) {
       languageTag: 'en',
       countryNames: (code) => [regionNames.of(code) ?? code],
       preferred: new Set(fitting),
+      pages: carrierPages,
     }).map(({ carrier, alias }) => ({ id: carrier.id, alias }))
     : fitting.map((id) => ({ id }));
   return { total: found.length, carriers: found.slice(0, MOST_CARRIERS).map(({ id, alias }) => carrierChoice(id, number, fits, alias)) };

@@ -1,6 +1,6 @@
 import { useI18n } from '../i18n';
-import { carrierPages } from 'universal-parcel-scraper/pages';
 import { trackAction } from '../lib/analytics';
+import { carrierPages } from '../lib/carrierPages';
 import { carrierInfo, localizedCarrierUrl } from '../lib/carriers';
 import type { CarrierId } from '../types';
 import { Filled } from './Filled';

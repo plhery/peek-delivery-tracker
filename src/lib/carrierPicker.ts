@@ -3,7 +3,7 @@
  * countries, the A–Z sections, the carriers someone used before, and what the
  * Add sheet's carrier check has found so far. `CarrierPicker.swift` mirrors it.
  */
-import { carrierPages } from 'universal-parcel-scraper/pages';
+import type { CarrierPages } from 'universal-parcel-scraper/pages';
 import type { ApiCarrierDetectionResponse } from '../generated/apiContract';
 import type { Translate } from '../i18n';
 import type { CarrierId } from '../types';
@@ -133,19 +133,21 @@ function collator(languageTag: string): Intl.Collator {
 const ADDRESS = /^(?:https?:\/\/)?((?:[\p{L}\p{N}-]+\.)+\p{L}{2,})(?::\d+)?(?:[/?#]\S*)?$/iu;
 const bareHost = (host: string) => host.toLowerCase().replace(/^www\./, '');
 
-const hostsOf = new WeakMap<readonly CarrierInfo[], ReadonlyMap<CarrierId, readonly string[]>>();
+type PagesOf = (id: CarrierId) => CarrierPages;
+const hostsOf = new WeakMap<readonly CarrierInfo[], { pages: PagesOf; hosts: ReadonlyMap<CarrierId, readonly string[]> }>();
 
 /** The hosts of each carrier's own pages: its tracking page, the page to type a number in and its help page. */
-function carrierHosts(carriers: readonly CarrierInfo[]): ReadonlyMap<CarrierId, readonly string[]> {
-  let hosts = hostsOf.get(carriers);
+function carrierHosts(carriers: readonly CarrierInfo[], carrierPages: PagesOf): ReadonlyMap<CarrierId, readonly string[]> {
+  const kept = hostsOf.get(carriers);
+  let hosts = kept?.pages === carrierPages ? kept.hosts : undefined;
   if (!hosts) {
     hosts = new Map(carriers.map((carrier) => {
       const { trackingSearchUrl, helpUrl } = carrierPages(carrier.id);
-      const pages = [trackingSearchUrl, helpUrl];
-      try { pages.push(carrier.trackingUrl?.('1')); } catch { /* A page that takes other numbers only. */ }
-      return [carrier.id, [...new Set(pages.flatMap((page) => page && URL.canParse(page) ? [bareHost(new URL(page).hostname)] : []))]];
+      const own = [trackingSearchUrl, helpUrl];
+      try { own.push(carrier.trackingUrl?.('1')); } catch { /* A page that takes other numbers only. */ }
+      return [carrier.id, [...new Set(own.flatMap((page) => page && URL.canParse(page) ? [bareHost(new URL(page).hostname)] : []))]];
     }));
-    hostsOf.set(carriers, hosts);
+    hostsOf.set(carriers, { pages: carrierPages, hosts });
   }
   return hosts;
 }
@@ -154,11 +156,11 @@ function carrierHosts(carriers: readonly CarrierInfo[]): ReadonlyMap<CarrierId, 
  * The carriers whose site a pasted address is on: the one a tracking page's address names, then the ones with a page
  * on that very host, then on another of the same site ("dpd.de" for "tracking.dpd.de").
  */
-function carriersAtAddress(query: string, carriers: readonly CarrierInfo[]): CarrierSearchResult[] {
+function carriersAtAddress(query: string, carriers: readonly CarrierInfo[], pages: PagesOf): CarrierSearchResult[] {
   const host = bareHost(ADDRESS.exec(query)?.[1] ?? '');
   if (!host) return [];
   const linked = parseTrackingInput(query).carrier;
-  const hosts = carrierHosts(carriers);
+  const hosts = carrierHosts(carriers, pages);
   return carriers.flatMap((carrier) => {
     if (carrier.id === linked) return [{ carrier, score: -2 }];
     const own = hosts.get(carrier.id) ?? [];
@@ -181,6 +183,8 @@ export function searchCarriers(
     /** Every name a country is searched by, such as its local and English names. */
     countryNames: (code: string) => readonly string[];
     preferred?: ReadonlySet<CarrierId>;
+    /** The carriers' own pages, which tell whose site an address is. */
+    pages: PagesOf;
   },
 ): CarrierSearchResult[] {
   const compare = collator(options.languageTag);
@@ -191,7 +195,7 @@ export function searchCarriers(
     compact: Array.from(text).filter((character) => LETTER_OR_DIGIT.test(character)).join(''),
     length: Array.from(text).length,
   };
-  const located = carriersAtAddress(query.trim(), carriers);
+  const located = carriersAtAddress(query.trim(), carriers, options.pages);
   if (located.length) return located.sort((left, right) => left.score - right.score || compare.compare(left.carrier.name, right.carrier.name));
   return carriers
     .flatMap((carrier) => {

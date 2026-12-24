@@ -1,16 +1,19 @@
 import { render, screen, within } from '@testing-library/react';
-import { carrierPages } from 'universal-parcel-scraper/pages';
+import * as pages from 'universal-parcel-scraper/pages';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, onTestFinished, vi } from 'vitest';
 import { ParcelDetail } from './ParcelDetail';
 import * as analytics from '../lib/analytics';
+import { carrierPages } from '../lib/carrierPages';
+import { everyCarrierPages } from '../lib/carrierPagesCode';
 import { carrierInfo, parcelTrackingLinks } from '../lib/carriers';
 import { resetDeliveryFactsShown } from '../lib/deliveryFactsShown';
+import { withoutPages } from '../test/carrierHelp';
 import type { ParcelWithEvents } from '../types';
 
 // GZYL stands for a carrier that writes its route ahead and has no help page, YunExpress for one with none, whatever the
 // catalog gives them.
-vi.mock('universal-parcel-scraper/pages', async (original) => (await import('../test/carrierHelp')).withoutPages(await original(), { helpUrl: ['gzyl', 'yunexpress'] }));
+everyCarrierPages.provide(withoutPages(pages, { helpUrl: ['gzyl', 'yunexpress'] }));
 
 const parcel: ParcelWithEvents = { id: 'parcel', carrier: 'heppner', trackingNumber: '12345678', label: 'Books', createdAt: '2026-09-10T12:00:00Z', syncStatus: 'ok', events: [] };
 function show(values: Partial<ParcelWithEvents> = {}, onChangeCarrier = vi.fn()) {

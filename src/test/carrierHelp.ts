@@ -4,8 +4,8 @@ type Page = keyof ReturnType<typeof Pages.carrierPages>;
 
 /**
  * The scraper's carrier pages with these carriers' pages of each kind taken away (`helpUrl`, `trackingSearchUrl`), for
- * tests of a carrier that has none: whether a live carrier has one is the scraper catalog's to change. Use it in
- * `vi.mock('universal-parcel-scraper/pages', …)`.
+ * tests of a carrier that has none: whether a live carrier has one is the scraper catalog's to change. Hand it
+ * to `everyCarrierPages.provide`.
  */
 export function withoutPages(pages: typeof Pages, removed: Partial<Record<Page, readonly string[]>>): typeof Pages {
   return {

@@ -87,6 +87,7 @@ env:
     src/generated/carriers.ts
     src/generated/landingCarriers.ts
     src/generated/cardCarriers.ts
+    src/generated/commonCarrierPages.ts
 
 jobs:
   # A scheduled run, one a CI run on main started, or the timer's backup in

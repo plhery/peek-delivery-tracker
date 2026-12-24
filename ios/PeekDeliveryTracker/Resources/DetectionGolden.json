@@ -121181,9 +121181,6 @@
     "confidence": "low",
     "candidates": [
       "globalexp"
-    ],
-    "asked": [
-      "globalexp"
     ]
   },
   {
@@ -126818,9 +126815,6 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "globalexp"
-    ],
-    "asked": [
       "globalexp"
     ]
   },

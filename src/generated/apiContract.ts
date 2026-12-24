@@ -154,6 +154,16 @@ export const CARRIER_CAPABILITIES = {
           "type": "url",
           "placeholder": "https://trackandtrace.planzergroup.com/shared/…",
           "help": "Paste the complete shared link, including its accessKey."
+        },
+        {
+          "field": "trackingUrl",
+          "validator": "planzerDeliveryUrl",
+          "whenTrackingNumber": "^(?!99990\\d{8}$)\\d{4,22}$",
+          "optional": true,
+          "label": "Planzer tracking link",
+          "type": "url",
+          "placeholder": "https://tracking.app.planzer.ch/delivery/info?…",
+          "help": "The tracking link in Planzer's email adds the address of the shop the parcel waits at, or of its delivery."
         }
       ],
       "recognitionRank": 255,
@@ -175,6 +185,9 @@ export const CARRIER_CAPABILITIES = {
         ],
         "params": [
           "deliveryNumber"
+        ],
+        "capabilityParams": [
+          "t"
         ]
       }
     ],
@@ -3339,7 +3352,7 @@ export const CARRIER_CAPABILITIES = {
         "domains": [
           "www.mrw.es"
         ],
-        "pathPattern": "^/seguimiento_envios/MRW_resultados_consultas\\.asp$",
+        "pathPattern": "^/(?:seguimiento_envios/MRW_resultados_consultas|seguimiento/track)\\.asp$",
         "params": [
           "envio"
         ]
@@ -3355,7 +3368,7 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       }
     ],
-    "trackingUrlTemplate": "https://www.mrw.es/seguimiento",
+    "trackingUrlTemplate": "https://www.mrw.es/seguimiento/track.asp?envio={trackingNumber}",
     "countries": [
       "ES",
       "PT"
@@ -3631,7 +3644,9 @@ export const CARRIER_CAPABILITIES = {
         ],
         "pathPattern": "^/(?:$|vas/sped_)",
         "params": [
-          "brtCode"
+          "brtCode",
+          "Nspediz",
+          "ChiSono"
         ]
       },
       {
@@ -4735,7 +4750,14 @@ export const CARRIER_CAPABILITIES = {
       "recognitionRank": 600,
       "recognitionServedCountriesOnly": true
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "delhivery.com"
+        ],
+        "path": "^/track(?:-v2)?/package/([^/?#]+)/?$"
+      }
+    ],
     "detectionRules": [
       {
         "pattern": "^[1-9]\\d{11,12}[0-6]$",
@@ -4743,7 +4765,7 @@ export const CARRIER_CAPABILITIES = {
         "servedCountryLookupsOnly": true
       }
     ],
-    "trackingUrlTemplate": "https://www.delhivery.com/tracking",
+    "trackingUrlTemplate": "https://www.delhivery.com/track-v2/package/{trackingNumber}",
     "countries": [
       "IN"
     ],
@@ -5237,6 +5259,14 @@ export const CARRIER_CAPABILITIES = {
           "number01",
           "no01"
         ]
+      },
+      {
+        "domains": [
+          "jizen.kuronekoyamato.co.jp"
+        ],
+        "params": [
+          "id"
+        ]
       }
     ],
     "detectionRules": [
@@ -5246,7 +5276,7 @@ export const CARRIER_CAPABILITIES = {
         "checksum": "mod7"
       }
     ],
-    "trackingUrlTemplate": "https://toi.kuronekoyamato.co.jp/cgi-bin/tneko",
+    "trackingUrlTemplate": "https://jizen.kuronekoyamato.co.jp/jizen/servlet/crjz.b.NQ0010?id={trackingNumber}",
     "countries": [
       "JP"
     ],
@@ -6124,7 +6154,7 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       }
     ],
-    "trackingUrlTemplate": "https://track.yw56.com.cn/en/index",
+    "trackingUrlTemplate": "https://track.yw56.com.cn/en/querydel?nums={trackingNumber}",
     "countries": [
       "CN"
     ],
@@ -6885,7 +6915,7 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "speedpak"
     },
-    "trackingUrlTemplate": "https://www.orangeconnex.com/tracking",
+    "trackingUrlTemplate": "https://www.orangeconnex.com/tracking?language=en&trackingnumber={trackingNumber}",
     "linkRules": [
       {
         "domains": [
@@ -8074,7 +8104,7 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "dsv",
       "recognitionRank": 436
     },
-    "trackingUrlTemplate": "https://mydsv.com/track-shipment?query={trackingNumber}",
+    "trackingUrlTemplate": "https://www.dsv.com/mydsv/tracking-public?refNumber={trackingNumber}",
     "linkRules": [
       {
         "domains": [
@@ -8112,7 +8142,7 @@ export const CARRIER_CAPABILITIES = {
         "preferred": true
       }
     ],
-    "trackingSearchUrl": "https://mydsv.com/track-shipment",
+    "trackingSearchUrl": "https://www.dsv.com/mydsv/tracking-public",
     "helpUrl": "https://www.dsv.com/en/support/help-and-contact"
   },
   "dx": {
@@ -9465,7 +9495,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://sameday.ro/status-colet/",
-    "helpUrl": "https://sameday.ro/contact/"
+    "helpUrl": "https://sameday.ro/contact/",
+    "trackingUrlTemplate": "https://sameday.ro/status-colet/?awb={trackingNumber}"
   },
   "speedy": {
     "displayName": "Speedy",
@@ -19032,7 +19063,7 @@ export const CARRIER_CAPABILITIES = {
           "nrg-tk.pro"
         ],
         "pathPattern": "^/client/tracking/?$",
-        "fragment": "^(\\d{3,4}-?\\d{7}|\\d{7})$"
+        "fragment": "^(\\d{3,4}-?\\d{7}R?|\\d{7}R?)$"
       }
     ],
     "detectionRules": [],
@@ -23761,7 +23792,6 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "pullman-cargo",
       "recognitionRank": 638
     },
-    "trackingUrlTemplate": "https://pullmancargo.cl/seguimiento/{trackingNumber}",
     "linkRules": [
       {
         "domains": [
@@ -23771,7 +23801,7 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://pullmancargo.cl/seguimiento"
+    "noOfficialPage": "down"
   },
   "tealca": {
     "displayName": "Tealca",
@@ -67206,8 +67236,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "trackingSearchUrl": "https://www.shivaicl.net/track.html",
-    "helpUrl": "https://www.shivaicl.net/contact.html"
+    "noOfficialPage": "down"
   },
   "usea-express": {
     "displayName": "USEA EXPRESS",
@@ -67342,8 +67371,7 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       }
     ],
-    "trackingSearchUrl": "https://starintlship.top/waybill-tracking/",
-    "trackingUrlTemplate": "https://starintlship.top/waybill-tracking/?action=track&tracknumbers={trackingNumber}"
+    "noOfficialPage": "down"
   },
   "jetspeed": {
     "displayName": "JETSPEED",
@@ -78165,10 +78193,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Hong_Kong",
     "tracking": {
       "mode": "automatic",
-      "adapter": "globalexp",
-      "recognitionRank": 88
+      "adapter": "universal"
     },
-    "trackingUrlTemplate": "https://www.global-express168.com/search_kuai_di/search/orderid/{trackingNumber}",
     "linkRules": [
       {
         "domains": [
@@ -78183,7 +78209,7 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       }
     ],
-    "trackingSearchUrl": "https://www.global-express168.com/cms/c/orders"
+    "noOfficialPage": "down"
   },
   "guisnel": {
     "displayName": "Guisnel",
@@ -96486,9 +96512,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/New_York",
     "tracking": {
       "mode": "automatic",
-      "adapter": "american-expediting"
+      "adapter": "universal"
     },
-    "trackingUrlTemplate": "https://amexpediting.dsapp.io/customer/{trackingNumber}",
     "linkRules": [
       {
         "domains": [
@@ -96498,7 +96523,7 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://amexpediting.dsapp.io/customer"
+    "noOfficialPage": "down"
   },
   "atl-courier": {
     "displayName": "ATL Courier",

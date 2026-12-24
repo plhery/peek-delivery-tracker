@@ -189,6 +189,28 @@ describe('Add given several numbers', () => {
     expect(onAdd.mock.calls.map(([{ trackingNumber }]) => trackingNumber)).toEqual([UPS, POST, POST, POST, PLAIN]);
   });
 
+  it('stays open while it saves, to say what was refused', async () => {
+    let answer!: () => void;
+    const held = new Promise<void>((done) => { answer = done; });
+    const onAdd = vi.fn(async ({ trackingNumber }: { trackingNumber: string }) => {
+      if (trackingNumber === UPS) return { id: trackingNumber };
+      await held;
+      throw Object.assign(new Error('Today’s tracking allowance is used up'), { status: 429, scope: 'daily' });
+    });
+    const { onClose, user } = sheet({ onAdd });
+    await user.click(screen.getByRole('button', { name: 'Add 2 parcels' }));
+    await waitFor(() => expect(onAdd).toHaveBeenCalledTimes(2));
+    expect(screen.getByRole('button', { name: 'Close' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Cancel' })).toBeDisabled();
+    await user.keyboard('{Escape}');
+    await user.click(document.querySelector('.sheet-backdrop')!);
+    expect(onClose).not.toHaveBeenCalled();
+    answer();
+    expect((await screen.findByRole('alert')).textContent).toMatch(/^Added 1 of 2\. ./);
+    await user.click(screen.getByRole('button', { name: 'Close' }));
+    expect(onClose).toHaveBeenCalledOnce();
+  });
+
   it('names no number for what would refuse them all', async () => {
     const onAdd = vi.fn(async () => { throw Object.assign(new Error('Today’s tracking allowance is used up'), { status: 429, scope: 'daily' }); });
     const { user } = sheet({ onAdd });

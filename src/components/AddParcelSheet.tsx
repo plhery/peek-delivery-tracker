@@ -169,10 +169,11 @@ export function AddParcelSheet({
     mounted.current = true;
     return () => { mounted.current = false; };
   }, []);
+  // It stays open while it saves, as in the apps: what was refused is said in it.
   const [dialog, onClose] = useSheetDialog<HTMLDivElement>(true, () => {
     onDismissed();
     if (saved.current) onAdded?.(saved.current);
-  }, trackingInput);
+  }, trackingInput, saving);
 
   // Once, as the sheet opens: the browser may first ask to let Peek read the clipboard, and a refusal says so where a
   // failed paste does.
@@ -684,6 +685,7 @@ export function AddParcelSheet({
             type="button"
             className="sheet__close"
             aria-label={t('common.close')}
+            disabled={saving}
             onClick={onClose}
           >
             <Icon name="close" />
@@ -964,6 +966,7 @@ export function AddParcelSheet({
             <button
               type="button"
               className="text-button add-parcel-cancel"
+              disabled={saving}
               onClick={onClose}
             >
               {t('common.cancel')}
@@ -984,7 +987,7 @@ export function AddParcelSheet({
                   : order ? t('order.addNumber') : t('app.addParcel')}
             </button>
           </div>
-          {onWay && !order && !waitForShop && <AddWays signedIn onOpen={onWay} />}
+          {onWay && !order && !waitForShop && <AddWays signedIn onOpen={(way) => { if (!saving) onWay(way); }} />}
         </form>
       </div>
     </div>,

@@ -1,6 +1,6 @@
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { trackAction } from '../lib/analytics';
 import { lookupCarrier } from '../lib/carrierDetection';
 import { carrierInfo, formatTrackingNumber } from '../lib/carriers';
@@ -235,6 +235,46 @@ describe('Add given several numbers', () => {
     await user.click(screen.getByRole('button', { name: 'Add parcel' }));
     await waitFor(() => expect(onAdded).toHaveBeenCalledExactlyOnceWith(POST));
     expect(onAdd.mock.calls.map(([{ trackingNumber }]) => trackingNumber)).toEqual([UPS, POST, POST]);
+  });
+
+  describe('pressed before typing rested', () => {
+    const type = (text: string) => fireEvent.change(screen.getByRole('textbox', { name: /tracking number or link/i }), { target: { value: text } });
+
+    it('adds the number typed first too, each as offered', async () => {
+      const { onAdd, onClose } = sheet({ initialTrackingInput: '' });
+      type(UPS);
+      type(`${UPS}\n${POST}`);
+      fireEvent.click(screen.getByRole('button', { name: 'Add parcel' }));
+      await waitFor(() => expect(onClose).toHaveBeenCalledOnce());
+      expect(onAdd.mock.calls.map(([{ trackingNumber, carrier }]) => [trackingNumber, carrier])).toEqual([[UPS, 'ups'], [POST, 'dhl']]);
+      expect(counted()).toEqual([['add-several-shown'], ['add-several-add', 'success', undefined, 'all']]);
+    });
+
+    it('leaves the carrier picked for the first with it', async () => {
+      const { onAdd, onClose, user } = sheet({ initialTrackingInput: PLAIN });
+      await pickCarrier(user, screen.getByRole('button', { name: /(Change|Choose)$/ }), 'UPS');
+      type(`${PLAIN}\n${POST}`);
+      fireEvent.click(screen.getByRole('button', { name: 'Add parcel' }));
+      await waitFor(() => expect(onClose).toHaveBeenCalledOnce());
+      expect(onAdd.mock.calls.map(([{ trackingNumber, carrier }]) => [trackingNumber, carrier])).toEqual([[PLAIN, 'ups'], [POST, 'dhl']]);
+    });
+  });
+
+  it('brings what stopped it into view, and gives the keyboard back to Add', async () => {
+    // A browser takes the focus from a button that goes off; jsdom leaves it there.
+    const onAdd = vi.fn(async () => {
+      (document.activeElement as HTMLElement).blur();
+      throw Object.assign(new Error('refused'), { status: 422 });
+    });
+    const { user } = sheet({ onAdd });
+    const rect = vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
+      return (this.getAttribute('role') === 'alert' ? { top: 1040, bottom: 1145 } : { top: 60, bottom: 660 }) as DOMRect;
+    });
+    onTestFinished(() => rect.mockRestore());
+    await user.click(screen.getByRole('button', { name: /^Add \d parcels$/ }));
+    const list = (await screen.findByRole('alert')).parentElement!;
+    expect(list.scrollTop).toBe(1145 + 4 - 660);
+    await waitFor(() => expect(screen.getByRole('button', { name: /^Add \d parcels$/ })).toHaveFocus());
   });
 
   describe('more than it offers at once', () => {

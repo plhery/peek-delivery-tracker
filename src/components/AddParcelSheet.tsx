@@ -5,7 +5,7 @@ import { isDemoBuild } from '../lib/buildMode';
 import { pasteAdvice, pasteClipboard } from '../lib/clipboard';
 import { refusesNumber, userErrorMessage } from '../lib/userMessages';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FocusEvent, type FormEvent } from 'react';
-import { createPortal } from 'react-dom';
+import { createPortal, flushSync } from 'react-dom';
 import {
   addressForm,
   carrierInfo,
@@ -59,14 +59,17 @@ import { SeveralNumbers, type SeveralStanding } from './SeveralNumbers';
 import { useShopLinkReading } from './shopLink/useShopLinkReading';
 
 /** Scroll only the sheet's field list, never the page under the fixed sheet. */
-function revealFocusedField(list: HTMLElement | null) {
-  const field = document.activeElement;
-  if (!list || !(field instanceof HTMLElement) || !list.contains(field)) return;
+function reveal(list: HTMLElement | null, element: Element | null) {
+  if (!list || !element || !list.contains(element)) return;
   const focusRing = 4;
   const visible = list.getBoundingClientRect();
-  const target = field.getBoundingClientRect();
+  const target = element.getBoundingClientRect();
   if (target.bottom + focusRing > visible.bottom) list.scrollTop += target.bottom + focusRing - visible.bottom;
   else if (target.top - focusRing < visible.top) list.scrollTop -= visible.top - target.top + focusRing;
+}
+
+function revealFocusedField(list: HTMLElement | null) {
+  reveal(list, document.activeElement);
 }
 
 function isTextField(element: unknown): element is HTMLInputElement | HTMLTextAreaElement {
@@ -167,6 +170,8 @@ export function AddParcelSheet({
   const pastingTrackingInput = useRef(false);
   const backdrop = useRef<HTMLDivElement>(null);
   const fields = useRef<HTMLDivElement>(null);
+  const failure = useRef<HTMLParagraphElement>(null);
+  const addButton = useRef<HTMLButtonElement>(null);
   const refocusing = useRef(false);
   const saved = useRef<string | null>(null);
   const mounted = useRef(true);
@@ -214,6 +219,18 @@ export function AddParcelSheet({
       viewport.removeEventListener('scroll', update);
     };
   }, []);
+
+  // Below a long list of numbers, what stopped Add would stand out of sight.
+  useEffect(() => { if (error) reveal(fields.current, failure.current); }, [error]);
+
+  // Add is off while it saves, which takes the focus from it: where the sheet stays open, the keyboard goes on from there.
+  const wasSaving = useRef(false);
+  useEffect(() => {
+    const ended = wasSaving.current && !saving;
+    wasSaving.current = saving;
+    if (!ended || (document.activeElement && document.activeElement !== document.body)) return;
+    (addButton.current?.disabled ? dialog.current : addButton.current)?.focus({ preventScroll: true });
+  }, [saving, dialog]);
 
   // One line fits a number; grow for pasted links and shipping messages.
   useLayoutEffect(() => {
@@ -650,7 +667,7 @@ export function AddParcelSheet({
     }
   }
 
-  async function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (keepingOrder && onKeepOrder) {
       // With neither a number nor a name there is nothing to add: the button is off, and Enter does nothing.
@@ -665,6 +682,13 @@ export function AddParcelSheet({
       } finally {
         if (mounted.current) setSaving(false);
       }
+      return;
+    }
+    if (!settledSeveral && severalNumbers(trackingInputValue, dialling).length) {
+      // Pressed before typing rested: the numbers of a text that names several are offered now, and go as offered.
+      const form = e.currentTarget;
+      flushSync(() => setSettledTrackingInput(trackingInputValue));
+      form.requestSubmit();
       return;
     }
     if (waitForShop) {
@@ -997,7 +1021,7 @@ export function AddParcelSheet({
               />
             </div>
             {error && (
-              <p className="sheet__error" role="alert">
+              <p ref={failure} className="sheet__error" role="alert">
                 <span>{error}</span>
                 {existingParcelId && onOpenParcel && (
                   <>{' '}
@@ -1026,6 +1050,7 @@ export function AddParcelSheet({
               {t('common.cancel')}
             </button>
             <button
+              ref={addButton}
               type="submit"
               className="button button--primary"
               disabled={keepingOrder ? saving || !label.trim() : waitForShop ? saving : together ? saving || !pickedNumbers.length : (

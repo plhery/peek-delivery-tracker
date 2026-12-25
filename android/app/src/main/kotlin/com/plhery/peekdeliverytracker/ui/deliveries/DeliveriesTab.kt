@@ -181,8 +181,12 @@ fun DeliveriesTab(
     val reader = rememberForLaunch(source.launch, remember { source.session.value.identity })
     LaunchedEffect(state) {
         source.session.collect { now ->
-            if (now.identity == reader.value) return@collect
-            reader.value = now.identity
+            // None while the session is read, as after the process ended: the list is still the same reader's.
+            val identity = now.identity ?: return@collect
+            if (identity == reader.value) return@collect
+            val changed = reader.value != null
+            reader.value = identity
+            if (changed) state.readerChanged()
             if (now == AuthenticationState.Welcome) state.leftByReader()
         }
     }

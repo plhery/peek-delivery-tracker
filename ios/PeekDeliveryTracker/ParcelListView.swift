@@ -328,6 +328,12 @@ private struct ListNarrowing: Equatable {
     let sort: ParcelSort
 }
 
+/// Whose deliveries the list shows: an account's, the demo's or this device's own.
+private struct ListReader: Equatable {
+    let user: UUID?
+    let demo: Bool
+}
+
 private struct DeliveryListView: View {
     let isSelected: Bool
     /// What the first screen asked for; this list owns the sheet that adds a parcel.
@@ -517,6 +523,11 @@ private struct DeliveryListView: View {
                 guard guest, let shown = navigation.shown, !store.parcels.contains(where: { $0.id == shown }) else { return }
                 navigation = DeliveriesNavigation()
                 stackTurn += 1
+            }
+            // A search or a filter was for the deliveries that went: those that come start whole, as the web's do.
+            .onChange(of: ListReader(user: session.user?.id, demo: session.isDemo)) { _, _ in
+                clearFilters(quietly: true)
+                closeSearch()
             }
     }
 

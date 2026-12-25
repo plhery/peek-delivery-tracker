@@ -46,6 +46,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.core.AuthUser
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.ParcelMenuItem
+import com.plhery.peekdeliverytracker.core.ParcelStatusFilter
 import com.plhery.peekdeliverytracker.core.DeliveriesArrangement
 import com.plhery.peekdeliverytracker.ui.PHONE
 import com.plhery.peekdeliverytracker.ui.Recreation
@@ -652,5 +653,37 @@ class DeliveriesTabTest {
         compose.waitForIdle()
         compose.onNodeWithTag(SEARCH_FIELD).assertIsFocused()
         assertTrue(deliveries.searchFocused)
+    }
+
+    /** Another reader's deliveries come whole; the same reader's keep their search while the session is read again. */
+    @Test
+    fun aSearchAndAFilterGoWithTheReaderTheyWereFor() {
+        fun reader(id: Long) = AuthenticationState.SignedIn(AuthUser(UUID(0, id)))
+        val source = FakeDeliveries(DemoCards.parcels(), reader(11))
+        compose.setContent {
+            CompositionLocalProvider(LocalDeliveriesState provides { deliveries = it }) { RootHost(state = reader(11), source = source) }
+        }
+        fun search() {
+            compose.runOnUiThread { deliveries.openSearch(); deliveries.query = "train"; deliveries.statusFilter = ParcelStatusFilter.Active }
+            compose.waitForIdle()
+        }
+        fun become(state: AuthenticationState) {
+            compose.runOnUiThread { source.session.value = state }
+            compose.waitForIdle()
+        }
+        compose.waitForIdle()
+        search()
+        become(AuthenticationState.Loading)
+        become(reader(11))
+        assertEquals("train", deliveries.query)
+        assertTrue(deliveries.showingSearch)
+
+        for (next in listOf(reader(12), AuthenticationState.Welcome, AuthenticationState.Demo)) {
+            become(next)
+            assertEquals("", deliveries.query)
+            assertEquals(ParcelStatusFilter.All, deliveries.statusFilter)
+            assertFalse(deliveries.showingSearch)
+            search()
+        }
     }
 }

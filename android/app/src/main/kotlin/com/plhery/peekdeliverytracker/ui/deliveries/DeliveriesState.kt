@@ -997,6 +997,12 @@ internal class DeliveriesState(
         openPageAfterSignIn()
     }
 
+    /** A search or a filter was for the deliveries that went: those that come start whole, as the iPhone's and the web's do. */
+    fun readerChanged() {
+        clearFilters(quietly = true)
+        if (showingSearch) closeSearch()
+    }
+
     /**
      * The demo or an account was left for this device's own parcels: a page open on one that isn't among them would say
      * that it is gone (`navigation = DeliveriesNavigation()`). One a link just opened among them stays.

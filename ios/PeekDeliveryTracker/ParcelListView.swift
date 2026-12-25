@@ -387,8 +387,11 @@ private struct DeliveryListView: View {
     @State private var pageCovered = false
     /// How often a page was made to give up what it had open over it (`putAway`): the page starts again.
     @State private var pageTurn = 0
-    /// Which of the list's stacks this is: a new one takes its place when its reader has changed under an open page.
+    /// Which of the list's stacks this is: a new one takes its place when its reader has changed under an open page, or
+    /// when a page never came (`open`).
     @State private var stackTurn = 0
+    /// When a card last opened its page.
+    @State private var openedAt: Date?
     /// The sample parcel, while its page is open from the empty deliveries.
     @State private var sample: Parcel?
     @State private var query = ""
@@ -953,7 +956,7 @@ private struct DeliveryListView: View {
     /// Opens the page of an order or a shop wait, as a parcel's opens.
     private func open(_ id: UUID, as page: PendingPage) {
         pendingPages[id] = page
-        navigation.open(id)
+        open(id)
     }
 
     /// Back from an order's or a wait's page: beside the list, to the first card; over it, to the list.
@@ -986,8 +989,14 @@ private struct DeliveryListView: View {
             .environment(\.keyboardInFront, keyboardFree && !searchFocused)
     }
 
-    /// Opens a parcel from its card: over the list, or beside it in place of the one shown there.
-    private func open(_ parcelID: UUID) { navigation.open(parcelID) }
+    /// Opens a parcel from its card: over the list, or beside it in place of the one shown there. A busy device can lose
+    /// a page on its way in: the list then stays up with that page as the open one, and the card would do nothing. Pressed
+    /// again after a moment, it gets a new stack, with the page on it. A second press within that moment is a double tap.
+    private func open(_ parcelID: UUID) {
+        if windowArrangement == .stacked, navigation.chosen == parcelID, let openedAt, openedAt.timeIntervalSinceNow < -1 { stackTurn += 1 }
+        openedAt = .now
+        navigation.open(parcelID)
+    }
 
     /// Shows a parcel asked for from outside the list, from a notification, a link or the widget: on the
     /// deliveries, with nothing left over them.

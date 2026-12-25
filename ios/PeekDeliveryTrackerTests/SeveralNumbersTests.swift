@@ -545,7 +545,7 @@ import XCTest
             // On an iPad the page stands beside the list.
             if UIDevice.current.userInterfaceIdiom != .pad {
                 let names = opened.store.parcels.compactMap(\.label.nonEmpty)
-                // Pressed again where a slow Mac was still drawing the list.
+                // Pressed again where a slow Mac was still drawing the list, or lost the page on its way in.
                 for _ in 0..<10 where self.pagesDeep < 2 {
                     try await press { self.onScreen { card in names.contains { card.contains($0) } } }
                     try await Task.sleep(for: .seconds(1))

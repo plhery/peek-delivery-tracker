@@ -1727,6 +1727,11 @@ number, which no carrier tracks.
   after a delivery or a return, where it is stored pending (RAM's proof of delivery captured hours
   later). So is a label its carrier tells again in the same words once the parcel is in transit (JRT's "The electronic
   cargo information has been received"), unless it names a place no scan before it named.
+  A notice in transit that is the first to name a place (as Peek shows it) keeps a line of its own on the page, and the
+  notices after it go under that line: a depot where Royal Mail held the parcel would be lost otherwise, as the apps show
+  a notice's words without its place. Not where an office writes wherever the parcel is, of its data, papers, customs file
+  or messages, nor while that line would head the page, as a notice can name a place ahead of the parcel; and it
+  announces nothing either (`noticesElsewhere` in `src/server/eventPlaces.ts`).
   The apps' days without news count from the newest row the scan's carrier dated after it, such as a notice that
   a flight is late (`latest_notice`): not from Peek's own rows, a status seen without a time, another carrier's copy of a
   scan, nor words its carrier told before at that place. A scan

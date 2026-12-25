@@ -8,7 +8,8 @@
  * it announces nothing, at the check that brings it or a later one (push.ts). A scan in transit is
  * none of them, as one no rule reads is in transit in `none` too, and news that the parcel moves,
  * but for one stored as a notice its carrier's map says keeps the stage, or as a label told again (`kept_stage`,
- * keptNotices).
+ * keptNotices). One that names a place the page would not name otherwise keeps a line of its own there
+ * (`noticesElsewhere`, eventPlaces.ts), and announces nothing either.
  * Such a notice after a delivery or a return, stored pending (`scanStages`), goes under that scan too. A scan that tells
  * of a return (`return_state`) is news in any stage.
  *

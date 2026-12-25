@@ -14,7 +14,7 @@ import { DIRECT_HISTORY, heldRows, providerCopies, providerCopyScans, toldLater 
 import { outdatedTimetable } from './forwarderTimetable';
 import { copyTellsProblem, currentCarrier, languageTwins, providerTwins, relayCopies } from './relayCopies';
 import { otherLanguages, scanLanguage } from './scanLanguage';
-import { lineLeads, repeatFolds, scanSource, wordingTwins } from './scanRepeats';
+import { lineLeads, readWords, repeatFolds, scanSource, wordingTwins } from './scanRepeats';
 import { servedTemplate, STORED_WORDS } from './scanTemplates';
 import { latestNotice, newestFirst, noticeScan, stageNotices } from './stageNotices';
 import { servedCarrierOutage, servedCarrierRefusal } from './carrierOutages';
@@ -678,13 +678,67 @@ function handedOverAcceptances(events: readonly JsonObject[], under: ReadonlySet
  * but its source's notices after it go under its step: a notice the evening after a failed delivery whose row is
  * shown under the delivery partner's own goes under that step, not under the attempt of the day before. A notice its
  * carrier sent twice is the newest of a run whose earlier row is shown under it (`repeats`): it heads that step itself.
+ * One that tells of a place no other line does (`elsewhere`, see `noticesElsewhere`) is a scan with a line of its own,
+ * and the notices after it go under it.
  */
 function noticeLeads(events: readonly JsonObject[], relays: ReadonlyMap<string, string>,
-  repeats: ReadonlyMap<string, string>): Map<string, string> {
+  repeats: ReadonlyMap<string, string>, elsewhere: ReadonlySet<string> = new Set()): Map<string, string> {
   const paired = new Set([...relays.keys(), ...relays.values()]);
-  const notices = stageNotices(events.map(noticeScan), paired);
+  const notices = stageNotices(events.map(noticeScan)
+    .map((scan) => elsewhere.has(scan.id) ? { ...scan, stageSource: null, kept: false } : scan), paired);
   return new Map([...notices].map(([notice, scan]) => [notice, relays.get(scan) ?? repeats.get(scan) ?? scan] as const)
     .filter(([notice, lead]) => notice !== lead));
+}
+
+/**
+ * Common scans (scanTemplates.ts) an office tells wherever the parcel is: its data, its papers and customs file, its
+ * charges, what was written to or asked by its recipient, and a collection that found no parcel to take.
+ */
+const OFFICE_TEMPLATES: ReadonlySet<string> = new Set(['shipment_info_received', 'awaiting_delivery_company', 'shipment_data_received',
+  'order_confirmed', 'shipment_data_updated', 'tracking_number_changed', 'label_created', 'sender_preparing', 'awaiting_sender',
+  'awaiting_carrier_pickup', 'collection_failed', 'customs_data_sent', 'customs_data_approved', 'customs_status_updated', 'duties_due',
+  'duties_paid', 'local_carrier_notified', 'recipient_notified', 'recipient_asked', 'delivery_address_changed',
+  'delivery_preference_set', 'redelivery_booked']);
+
+/**
+ * The same in words no template has: a label or a manifest made, the shipment's data sent, a message to the recipient,
+ * the instructions they gave, and customs in the languages DHL Express writes its customs notices in, which name an
+ * office on the way ahead.
+ */
+const OFFICE_WORDS = /\b(?:label|manifest|(?:shipment|parcel|order) (?:data|details)|delivery instructions?|inform|notif|e-?mail|sms)|custom|douan|aduan|alf[aâ]ndeg|dogan|zoll/iu;
+
+/** Whether a place says nothing `line` doesn't, as both are shown: the same words, the same town, or the country of its place. */
+function toldAt(line: JsonObject, at: ScanPlace['place'], scan: JsonObject, place: NonNullable<ScanPlace['place']>): boolean {
+  return readWords(line.location) === readWords(scan.location)
+    || (at?.country === place.country && (place.precision === 'country' || at.name === place.name));
+}
+
+/**
+ * The notices in transit that keep a line of their own, by id: the first to tell of a place the timeline would not name
+ * otherwise. The apps show a notice's words under its scan and not its place, so the depot where Royal Mail kept a
+ * parcel or the town DPD's lorry passed would be lost. Only a place the map has counts: carriers also name a department
+ * ("Service d'avisage") or an operation centre there, and an office tells of data, papers and messages wherever the
+ * parcel is (`OFFICE_TEMPLATES`, `OFFICE_WORDS`). It changes what the page lists alone: the alerts read `stageNotices`
+ * themselves, and a notice whose line would head the page stays under its scan until a later scan heads it, as it can
+ * name a place ahead of the parcel ("Console not arrived", at the hub that waits for it). `under` holds the rows shown
+ * under another, `notices` each notice with its lead, `places` each row's place.
+ */
+function noticesElsewhere(events: readonly JsonObject[], under: ReadonlySet<string>, notices: ReadonlyMap<string, string>,
+  places: readonly ScanPlace[]): Set<string> {
+  const placeOf = new Map(events.map((event, index) => [event, places[index]!.place]));
+  const lines = events.filter((event) => !under.has(String(event.id)) && !notices.has(String(event.id)));
+  const head = (listed: readonly JsonObject[]) => currentScan(listed.filter((event) => event.stage !== 'pending').sort(newestFirst));
+  const elsewhere = new Set<string>();
+  for (const notice of [...events].sort(newestFirst).reverse()) {
+    const place = placeOf.get(notice);
+    if (!place || notice.stage !== 'in_transit' || !notices.has(String(notice.id))) continue;
+    const template = servedTemplate(notice)?.id;
+    if ((template && OFFICE_TEMPLATES.has(template)) || OFFICE_WORDS.test(String(notice.description ?? ''))) continue;
+    if (lines.some((line) => toldAt(line, placeOf.get(line) ?? null, notice, place)) || head([...lines, notice]) !== head(lines)) continue;
+    lines.push(notice);
+    elsewhere.add(String(notice.id));
+  }
+  return elsewhere;
 }
 
 /**
@@ -1088,7 +1142,11 @@ function placedEvents(row: JsonObject, events: readonly JsonObject[], copyScans:
   const relays = relayLeads(events, pairs, current);
   const apart = new Set([...relays.keys(), ...relays.values()]);
   const { leads: repeats, starts } = repeatFolds(events, apart, heldRows(stored));
-  const notices = noticeLeads(events, relays, repeats);
+  const located = withPlaceBelow(events, relays);
+  const places = scanPlaces(stored, row, located, relays, copyScans);
+  const folded = noticeLeads(events, relays, repeats);
+  const elsewhere = places ? noticesElsewhere(events, new Set([...relays.keys(), ...repeats.keys()]), folded, places) : new Set<string>();
+  const notices = elsewhere.size ? noticeLeads(events, relays, repeats, elsewhere) : folded;
   // Two of the rows left that read as one line are shown as the newer, with what each has under it.
   const headed = new Set([...relays.keys(), ...repeats.keys(), ...notices.keys()]);
   const lines = lineLeads(events.filter((event) => !headed.has(String(event.id))).sort(newestFirst), heldRows(stored));
@@ -1143,10 +1201,34 @@ function placedEvents(row: JsonObject, events: readonly JsonObject[], copyScans:
     return served(words === event ? staged : { ...staged, description: words.description },
       lines.get(lead ?? String(event.id)) ?? lead, starts.get(String(event.id)), words);
   };
+  // A map is a nice extra: the parcel still loads without one.
+  if (!places) {
+    const plain = { ...row, tracking_events: events.map(shown) };
+    unplaced.add(plain);
+    return plain;
+  }
+  return {
+    ...row,
+    tracking_events: events.map((event, index) => {
+      const { place, written } = places[index]!;
+      return { ...shown(event), ...located[index] !== event ? { location: located[index]!.location } : {}, place, ...written ? { written_place: written } : {} };
+    }),
+  };
+}
+
+/** Where a scan was, as it is served: its place, or null, and the country or town its words don't write (`writtenPlaces`). */
+type ScanPlace = { place: ReturnType<typeof placesForEvents>[number]; written: ReturnType<typeof writtenPlaces>[number] | null };
+
+/**
+ * The place of each scan of a row (`events`, the rows its timeline shows as `withPlaceBelow` leaves them), in their
+ * order, or null when they could not be placed. `relays` are its relay rows, `copyScans` its provider copies.
+ */
+function scanPlaces(stored: JsonObject, row: JsonObject, events: readonly JsonObject[], relays: ReadonlyMap<string, string>,
+  copyScans: ReadonlyMap<string, ReadonlySet<string>>): ScanPlace[] | null {
   const carrierData = isRecord(row.carrier_data) ? row.carrier_data : {};
-  const located = withPlaceBelow(events, relays);
+  const byId = new Map(events.map((event) => [String(event.id), event]));
   try {
-    const ordered = [...located].sort((a, b) => String(a.occurred_at).localeCompare(String(b.occurred_at))
+    const ordered = [...events].sort((a, b) => String(a.occurred_at).localeCompare(String(b.occurred_at))
       || laterAtOneInstant({ stage: b.stage, tie: b.tie_order }, { stage: a.stage, tie: a.tie_order }));
     const destination = typeof carrierData.destination_country === 'string' ? carrierData.destination_country : null;
     const carriers = [carrierData.active_tracking_carrier, row.carrier].filter((carrier): carrier is string => typeof carrier === 'string');
@@ -1185,20 +1267,10 @@ function placedEvents(row: JsonObject, events: readonly JsonObject[], copyScans:
       ordered.map((event) => typeof event.occurred_at === 'string' ? event.occurred_at : null),
       (index) => countImplausible(row, ordered[index]!));
     const byEvent = new Map(ordered.map((event, index) => [event, { place: places[index] ?? null, written: written[index] }]));
-    return {
-      ...row,
-      tracking_events: events.map((event, index) => {
-        const where = located[index]!;
-        const { place, written: words } = byEvent.get(where) ?? { place: null, written: null };
-        return { ...shown(event), ...where !== event ? { location: where.location } : {}, place, ...words ? { written_place: words } : {} };
-      }),
-    };
+    return events.map((event) => byEvent.get(event) ?? { place: null, written: null });
   } catch (error) {
-    // A map is a nice extra: the parcel still loads without one.
     if (!reported) captureOperationalError(error, { component: 'api', operation: 'locate_event_places' });
     reported = true;
-    const plain = { ...row, tracking_events: events.map(shown) };
-    unplaced.add(plain);
-    return plain;
+    return null;
   }
 }

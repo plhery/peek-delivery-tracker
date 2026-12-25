@@ -31,7 +31,7 @@ Paacki leht võtab teekonna kokku nelja sammuga (tellimuse andmed saadud, Paacki
 | Peekis | Mida see sulle tähendab |
 | --- | --- |
 | `Shipment information received` | Pood on saatnud Paackile sinu tellimuse andmed. Paackil pole pakki veel käes. |
-| `Shipment collected` | Paacki esimene skannimine pakist tema jaotuskeskuses. |
+| `Shipment accepted` | Paacki esimene skannimine pakist tema jaotuskeskuses. |
 | `In transit` | Pakk on Paacki käes; see pole veel kulleriga teel. |
 | `Courier assigned` | Tarnimiseks on määratud kuller. See ilmub uuesti enne iga uut katset. |
 | `Out for delivery` | Kulleri käes, näidatud ajavahemikus. |

@@ -26,7 +26,7 @@ Queste sono le scansioni che Peek mostra per un pacco Amazon Shipping, nell'ordi
 | Scansione | Cosa significa per te |
 | --- | --- |
 | `Dati della spedizione ricevuti` | Il negozio ha creato l'etichetta. Amazon non ha ancora il pacco. |
-| `Spedizione presa in carico` | Amazon lo ha ritirato dal negozio. |
+| `Ritirato dal corriere` | Amazon lo ha ritirato dal negozio. |
 | `Arrived at sorting center`, `Departed facility` | È arrivato in un centro di smistamento o ne è ripartito. |
 | `Arrived at delivery center` | È nel deposito che consegna nella tua zona. |
 | `In consegna` | È in viaggio verso di te. Un `Departed facility` subito dopo è il furgone che lascia il deposito. |

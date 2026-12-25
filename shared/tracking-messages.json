@@ -117,11 +117,11 @@
       "variables": {}
     },
     "Shipment collected": {
-      "key": "event.carrier.accepted",
+      "key": "event.carrier.pickedUp",
       "variables": {}
     },
     "Shipment picked up": {
-      "key": "event.carrier.accepted",
+      "key": "event.carrier.pickedUp",
       "variables": {}
     },
     "Shipment accepted": {

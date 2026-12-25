@@ -27,7 +27,7 @@ Estes são os eventos que o Peek mostra em uma encomenda da Amazon Shipping, na 
 | Evento | O que significa para você |
 | --- | --- |
 | `Informações de envio recebidas` | A loja criou a etiqueta. A Amazon ainda não está com a encomenda. |
-| `Encomenda coletada` | A Amazon retirou a encomenda na loja. |
+| `Coletada pela transportadora` | A Amazon retirou a encomenda na loja. |
 | `Arrived at sorting center`, `Departed facility` | Chegou a um centro de triagem ou saiu dele. |
 | `Arrived at delivery center` | Está na base que entrega na sua região. |
 | `Saiu para entrega` | Está a caminho. Um `Departed facility` logo depois é a van saindo da base. |

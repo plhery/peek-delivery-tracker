@@ -31,7 +31,7 @@ A Paack oldala négy lépésben foglalja össze az utat (rendelési adatok megé
 | A Peekben | Mit jelent számodra |
 | --- | --- |
 | `Shipment information received` | A webáruház elküldte a Paacknek a rendelésed adatait. A csomag még nincs a Paacknél. |
-| `Shipment collected` | A Paack első szkennelése a csomagról az elosztóközpontjában. |
+| `Shipment accepted` | A Paack első szkennelése a csomagról az elosztóközpontjában. |
 | `In transit` | A csomag a Paacknél van; még nincs kiszállítás alatt. |
 | `Courier assigned` | Futárt rendeltek a kézbesítéshez. Minden új kézbesítési kísérlet előtt újra megjelenik. |
 | `Out for delivery` | A futárnál van, a megjelenített idősávban érkezik. |

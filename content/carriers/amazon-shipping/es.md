@@ -27,7 +27,7 @@ Estos son los escaneos que Peek muestra en un paquete de Amazon Shipping, en el 
 | Escaneo | Qué significa para ti |
 | --- | --- |
 | `Información del envío recibida` | La tienda ha creado la etiqueta. Amazon aún no tiene el paquete. |
-| `Envío admitido` | Amazon lo ha recogido en la tienda. |
+| `Recogido por el transportista` | Amazon lo ha recogido en la tienda. |
 | `Arrived at sorting center`, `Departed facility` | Ha llegado a un centro de clasificación o ha salido de él. |
 | `Arrived at delivery center` | Está en la estación que reparte en tu zona. |
 | `En reparto` | Va de camino a tu casa. Si justo después aparece `Departed facility`, es la furgoneta que sale de la estación. |

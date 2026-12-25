@@ -1184,6 +1184,7 @@
   "detail.importChargesAskNumber": "Pour payer en ligne, demande le numéro de suivi à la personne qui a partagé ce colis.",
   "detail.importChargesPay": "Payer en ligne sur le site de {{carrier}}",
   "event.carrier.accepted": "Colis pris en charge",
+  "event.carrier.pickedUp": "Colis récupéré par le transporteur",
   "event.carrier.appointment": "Rendez-vous de livraison modifié",
   "event.carrier.attempt": "Tentative de livraison infructueuse",
   "event.carrier.cancelled": "Livraison annulée",

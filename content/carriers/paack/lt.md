@@ -31,7 +31,7 @@ Paack puslapis apibendrina kelionę keturiais žingsniais (užsakymo duomenys ga
 | Peek | Ką tai reiškia jums |
 | --- | --- |
 | `Shipment information received` | Parduotuvė išsiuntė Paack jūsų užsakymo duomenis. Paack dar neturi siuntos. |
-| `Shipment collected` | Pirmasis Paack siuntos nuskaitymas jos skirstymo centre. |
+| `Shipment accepted` | Pirmasis Paack siuntos nuskaitymas jos skirstymo centre. |
 | `In transit` | Siunta yra pas Paack; ji dar neišvežta pristatyti. |
 | `Courier assigned` | Pristatymui priskirtas kurjeris. Šis įrašas grįžta prieš kiekvieną naują bandymą. |
 | `Out for delivery` | Pas kurjerį, rodomame laiko lange. |

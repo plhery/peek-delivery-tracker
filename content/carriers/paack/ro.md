@@ -31,7 +31,7 @@ Pagina Paack rezumă traseul în patru pași (datele comenzii primite, la centru
 | În Peek | Ce înseamnă pentru tine |
 | --- | --- |
 | `Shipment information received` | Magazinul a trimis către Paack datele comenzii tale. Paack nu are încă coletul. |
-| `Shipment collected` | Prima scanare a coletului de către Paack, la centrul său de distribuție. |
+| `Shipment accepted` | Prima scanare a coletului de către Paack, la centrul său de distribuție. |
 | `In transit` | Paack îl are; nu a ieșit încă la livrare. |
 | `Courier assigned` | A fost alocat un curier pentru livrare. Reapare înaintea fiecărei noi încercări. |
 | `Out for delivery` | La curier, în intervalul orar afișat. |

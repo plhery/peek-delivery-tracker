@@ -31,7 +31,7 @@ Paackova stranica sažima put u četiri koraka (podaci o porudžbini primljeni, 
 | U Peeku | Šta to znači za vas |
 | --- | --- |
 | `Shipment information received` | Prodavnica je poslala Paacku podatke vaše porudžbine. Paack još nema paket. |
-| `Shipment collected` | Prvo skeniranje paketa u Paackovom distributivnom centru. |
+| `Shipment accepted` | Prvo skeniranje paketa u Paackovom distributivnom centru. |
 | `In transit` | Paack ga ima; još nije izašao na dostavu. |
 | `Courier assigned` | Kurir je dodeljen za dostavu. Ponovo se pojavljuje pre svakog novog pokušaja. |
 | `Out for delivery` | Kod kurira, u prikazanom vremenskom terminu. |

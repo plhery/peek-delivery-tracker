@@ -43,7 +43,7 @@ Peek, lui, affiche chaque étape avec ses propres mots :
 | Dans Peek | Ce que ça veut dire pour toi |
 | --- | --- |
 | `Informations d’expédition reçues` | La boutique a transmis ta commande à Paack, qui n'a pas encore le colis. |
-| `Colis pris en charge` | Premier scan du colis par Paack, dans son centre de distribution. |
+| `Pris en charge par le transporteur` | Premier scan du colis par Paack, dans son centre de distribution. |
 | `En transit` | Paack a le colis, qui n'est pas encore parti en livraison. |
 | `Courier assigned` | Un livreur est affecté à ta livraison. La ligne revient avant chaque nouvelle tentative. |
 | `En livraison` | Le livreur l'a : il passe dans le créneau affiché. |

@@ -27,7 +27,7 @@ Voici les scans que Peek affiche pour un colis Amazon Shipping, dans l'ordre hab
 | Scan | Ce que ça veut dire pour toi |
 | --- | --- |
 | `Informations d’expédition reçues` | La boutique a créé l'étiquette. Amazon n'a pas encore le colis. |
-| `Colis pris en charge` | Amazon l'a récupéré auprès de la boutique. |
+| `Récupéré par le transporteur` | Amazon l'a récupéré auprès de la boutique. |
 | `Arrived at sorting center`, `Departed facility` | Il est arrivé dans un centre de tri ou en est reparti. |
 | `Arrived at delivery center` | Il est à l'agence qui livre chez toi. |
 | `En livraison` | Il est en route vers chez toi. Un `Departed facility` juste après, c'est la camionnette qui quitte l'agence. |

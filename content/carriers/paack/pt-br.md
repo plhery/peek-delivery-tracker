@@ -31,7 +31,7 @@ A página da Paack resume a viagem em quatro etapas (dados do pedido recebidos, 
 | No Peek | O que significa para você |
 | --- | --- |
 | `Informações de envio recebidas` | A loja enviou os dados do pedido à Paack. A Paack ainda não está com o pacote. |
-| `Encomenda coletada` | Primeira leitura do pacote pela Paack, em seu centro de distribuição. |
+| `Recebida pela transportadora` | Primeira leitura do pacote pela Paack, em seu centro de distribuição. |
 | `Em trânsito` | A Paack já está com o pacote, mas ele ainda não saiu para entrega. |
 | `Courier assigned` | Um entregador foi designado para a entrega. Volta a aparecer antes de cada nova tentativa. |
 | `Saiu para entrega` | Com o entregador, na janela de horário exibida. |

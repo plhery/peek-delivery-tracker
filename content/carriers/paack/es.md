@@ -32,7 +32,7 @@ La página de Paack resume el recorrido en cuatro pasos (datos del pedido recibi
 | En Peek | Qué significa para ti |
 | --- | --- |
 | `Información del envío recibida` | La tienda ha mandado a Paack los datos de tu pedido. Paack todavía no tiene el paquete. |
-| `Envío admitido` | Paack ha escaneado el paquete por primera vez, en su centro de distribución. |
+| `Admitido por el transportista` | Paack ha escaneado el paquete por primera vez, en su centro de distribución. |
 | `En tránsito` | Paack lo tiene, pero aún no ha salido a reparto. |
 | `Courier assigned` | Ya hay un repartidor asignado a tu entrega. Vuelve a aparecer antes de cada nuevo intento. |
 | `En reparto` | Va con el repartidor, en la franja indicada. |

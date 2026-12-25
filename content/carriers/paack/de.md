@@ -32,7 +32,7 @@ Paacks Sendungsverfolgung fasst den Weg in vier Hauptschritten zusammen (Bestell
 | Anzeige in Peek | Was das für dich bedeutet |
 | --- | --- |
 | `Sendungsdaten erhalten` | Der Shop hat deine Bestelldaten an Paack übermittelt; das Paket selbst ist noch nicht bei Paack. |
-| `Sendung übernommen` | Erster Scan des Pakets im Verteilzentrum von Paack. |
+| `Beim Paketdienst eingegangen` | Erster Scan des Pakets im Verteilzentrum von Paack. |
 | `Unterwegs` | Paack hat die Sendung im Netz, sie ist aber noch nicht in der Zustelltour. |
 | `Courier assigned` | Ein Fahrer wurde für die Tour eingeteilt. Die Meldung erscheint vor jedem neuen Zustellversuch erneut. |
 | `In Zustellung` | Das Paket ist beim Fahrer und kommt im angezeigten Zeitfenster. |

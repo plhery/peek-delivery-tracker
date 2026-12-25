@@ -31,7 +31,7 @@ Paacks side oppsummerer reisen i fire trinn (ordreopplysninger mottatt, ved Paac
 | I Peek | Hva det betyr for deg |
 | --- | --- |
 | `Shipment information received` | Butikken har sendt ordreopplysningene dine til Paack. Paack har ikke pakken ennå. |
-| `Shipment collected` | Paacks første skanning av pakken, ved distribusjonssenteret. |
+| `Shipment accepted` | Paacks første skanning av pakken, ved distribusjonssenteret. |
 | `In transit` | Paack har den; den er ikke ute til levering ennå. |
 | `Courier assigned` | En budfører er tildelt for å levere den. Den kommer tilbake før hvert nytt forsøk. |
 | `Out for delivery` | Med budet, i det viste tidsvinduet. |

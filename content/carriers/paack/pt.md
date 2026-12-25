@@ -29,7 +29,7 @@ A página da Paack resume o percurso em quatro passos (dados do pedido recebidos
 | No Peek | O que quer dizer para ti |
 | --- | --- |
 | `Dados da encomenda recebidos` | A loja enviou os dados da encomenda à Paack, que ainda não tem a encomenda. |
-| `Encomenda recolhida` | Primeira leitura da encomenda pela Paack, no centro de distribuição. |
+| `Aceite pela transportadora` | Primeira leitura da encomenda pela Paack, no centro de distribuição. |
 | `Em trânsito` | A Paack tem a encomenda, que ainda não saiu para entrega. |
 | `Courier assigned` | Já há um estafeta atribuído à tua entrega. Volta a aparecer antes de cada nova tentativa. |
 | `Em distribuição` | Está com o estafeta, que passa na janela indicada. |

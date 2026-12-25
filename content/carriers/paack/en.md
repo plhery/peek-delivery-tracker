@@ -31,7 +31,7 @@ Paack's page sums up the journey in four steps (order details received, at Paack
 | In Peek | What it means for you |
 | --- | --- |
 | `Shipment information received` | The shop has sent Paack your order's details. Paack doesn't have the parcel yet. |
-| `Shipment collected` | Paack's first scan of the parcel, at its distribution centre. |
+| `Shipment accepted` | Paack's first scan of the parcel, at its distribution centre. |
 | `In transit` | Paack has it; it isn't out for delivery yet. |
 | `Courier assigned` | A courier has been assigned to deliver it. It comes back before each new attempt. |
 | `Out for delivery` | With the courier, in the slot shown. |

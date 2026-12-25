@@ -32,7 +32,7 @@ Paack riassume il percorso in quattro tappe (dati ricevuti, centro di distribuzi
 | Stato su Peek | Cosa significa per te |
 | --- | --- |
 | `Dati della spedizione ricevuti` | Il negozio ha inviato i dati dell'ordine a Paack, che non ha ancora il pacco. |
-| `Spedizione presa in carico` | Prima scansione del pacco nel centro di distribuzione Paack. |
+| `Preso in carico dal corriere` | Prima scansione del pacco nel centro di distribuzione Paack. |
 | `In transito` | Il pacco è nella rete Paack, non ancora uscito in consegna. |
 | `Courier assigned` | Corriere assegnato alla consegna; ricompare prima di ogni nuovo tentativo. |
 | `In consegna` | Sul mezzo del corriere per la consegna nella fascia oraria indicata. |

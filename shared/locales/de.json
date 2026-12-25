@@ -1184,6 +1184,7 @@
   "detail.importChargesAskNumber": "Um online zu bezahlen, frag die Person, die dieses Paket geteilt hat, nach der Sendungsnummer.",
   "detail.importChargesPay": "Online bei {{carrier}} bezahlen",
   "event.carrier.accepted": "Sendung übernommen",
+  "event.carrier.pickedUp": "Sendung vom Paketdienst abgeholt",
   "event.carrier.appointment": "Liefertermin aktualisiert",
   "event.carrier.attempt": "Zustellversuch fehlgeschlagen",
   "event.carrier.cancelled": "Lieferung storniert",

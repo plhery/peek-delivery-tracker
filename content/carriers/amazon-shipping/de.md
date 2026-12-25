@@ -28,7 +28,7 @@ Diese Scans zeigt Peek bei einem Paket von Amazon Shipping, in der üblichen Rei
 | Scan | Was das für dich heißt |
 | --- | --- |
 | `Sendungsdaten erhalten` | Der Shop hat das Etikett erstellt. Amazon hat das Paket noch nicht. |
-| `Sendung übernommen` | Amazon hat es beim Shop abgeholt. |
+| `Vom Paketdienst abgeholt` | Amazon hat es beim Shop abgeholt. |
 | `Arrived at sorting center`, `Departed facility` | Es ist in einem Sortierzentrum angekommen oder hat es wieder verlassen. |
 | `Arrived at delivery center` | Es ist in der Station, die bei dir zustellt. |
 | `In Zustellung` | Es ist auf dem Weg zu dir. Ein `Departed facility` direkt danach ist der Lieferwagen, der die Station verlässt. |

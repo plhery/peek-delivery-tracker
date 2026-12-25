@@ -28,7 +28,7 @@ Te skany Peek pokazuje przy przesyłce Amazon Shipping, w zwykłej kolejności. 
 | Skan | Co to znaczy dla ciebie |
 | --- | --- |
 | `Otrzymano dane przesyłki` | Sklep utworzył etykietę. Amazon nie ma jeszcze paczki. |
-| `Przesyłka przyjęta przez przewoźnika` | Amazon odebrał ją od sklepu. |
+| `Kurier odebrał przesyłkę` | Amazon odebrał ją od sklepu. |
 | `Arrived at sorting center`, `Departed facility` | Dotarła do sortowni albo z niej wyjechała. |
 | `Arrived at delivery center` | Jest w oddziale, który doręcza w twojej okolicy. |
 | `W doręczeniu` | Jedzie do ciebie. `Departed facility` tuż po tym skanie to furgonetka wyjeżdżająca z oddziału. |

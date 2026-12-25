@@ -31,7 +31,7 @@ Stránka Paack zhŕňa cestu do štyroch krokov (údaje objednávky prijaté, v 
 | V Peeku | Čo to znamená pre vás |
 | --- | --- |
 | `Shipment information received` | Obchod odoslal Paacku údaje vašej objednávky. Paack balík ešte nemá. |
-| `Shipment collected` | Prvý sken balíka v distribučnom centre Paacku. |
+| `Shipment accepted` | Prvý sken balíka v distribučnom centre Paacku. |
 | `In transit` | Paack ho má; ešte nie je v rozvoze. |
 | `Courier assigned` | Na doručenie bol pridelený kuriér. Objaví sa znova pred každým novým pokusom. |
 | `Out for delivery` | U kuriéra, v zobrazenom časovom okne. |

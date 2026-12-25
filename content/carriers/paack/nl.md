@@ -31,7 +31,7 @@ De pagina van Paack vat het traject samen in vier stappen (bestelgegevens ontvan
 | In Peek | Wat het voor jou betekent |
 | --- | --- |
 | `Shipment information received` | De winkel heeft de gegevens van je bestelling naar Paack gestuurd. Paack heeft het pakket nog niet. |
-| `Shipment collected` | De eerste scan van het pakket door Paack, in het distributiecentrum. |
+| `Shipment accepted` | De eerste scan van het pakket door Paack, in het distributiecentrum. |
 | `In transit` | Paack heeft het pakket; het is nog niet uit voor bezorging. |
 | `Courier assigned` | Er is een koerier toegewezen voor de bezorging. Deze melding keert terug vóór elke nieuwe poging. |
 | `Out for delivery` | Onderweg met de koerier, in het getoonde tijdvak. |

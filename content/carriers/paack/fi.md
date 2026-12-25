@@ -31,7 +31,7 @@ Paackin sivu tiivistää matkan neljään vaiheeseen (tilaustiedot vastaanotettu
 | Peekissä | Mitä se tarkoittaa sinulle |
 | --- | --- |
 | `Shipment information received` | Kauppa on lähettänyt tilauksesi tiedot Paackille. Paketti ei ole vielä Paackilla. |
-| `Shipment collected` | Paackin ensimmäinen skannaus paketista jakelukeskuksessaan. |
+| `Shipment accepted` | Paackin ensimmäinen skannaus paketista jakelukeskuksessaan. |
 | `In transit` | Paketti on Paackilla, mutta se ei ole vielä jakelussa. |
 | `Courier assigned` | Kuriiri on nimetty toimittamaan paketin. Rivi ilmestyy uudelleen ennen jokaista uutta yritystä. |
 | `Out for delivery` | Kuriirin mukana näytetyssä aikaikkunassa. |

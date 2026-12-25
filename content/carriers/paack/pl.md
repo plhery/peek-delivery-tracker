@@ -32,7 +32,7 @@ Strona Paack podsumowuje drogę paczki w czterech głównych krokach (otrzymano 
 | Status w Peek | Co oznacza dla ciebie |
 | --- | --- |
 | `Otrzymano dane przesyłki` | Sklep przesłał dane twojego zamówienia do Paack, ale przewoźnik nie ma jeszcze paczki. |
-| `Przesyłka przyjęta przez przewoźnika` | Pierwszy skan fizycznej paczki w centrum dystrybucyjnym Paack. |
+| `Przyjęta przez przewoźnika` | Pierwszy skan fizycznej paczki w centrum dystrybucyjnym Paack. |
 | `W transporcie` | Paczka jest w sieci Paack, ale nie wyjechała jeszcze do doręczenia. |
 | `Courier assigned` | Do doręczenia przypisano kuriera. Wpis pojawia się ponownie przed każdą kolejną próbą. |
 | `W doręczeniu` | Kurier ma paczkę w aucie i doręczy ją w podanym przedziale godzinowym. |

@@ -31,7 +31,7 @@ Paack lapa apkopo ceļu četros soļos (pasūtījuma dati saņemti, Paack izplat
 | Peek | Ko tas nozīmē jums |
 | --- | --- |
 | `Shipment information received` | Veikals nosūtījis Paack jūsu pasūtījuma datus. Paack pakas vēl nav. |
-| `Shipment collected` | Paack pirmais pakas skenējums tās izplatīšanas centrā. |
+| `Shipment accepted` | Paack pirmais pakas skenējums tās izplatīšanas centrā. |
 | `In transit` | Paka ir pie Paack; tā vēl nav nodota piegādei. |
 | `Courier assigned` | Piegādei norīkots kurjers. Tas atkal parādās pirms katra jauna mēģinājuma. |
 | `Out for delivery` | Pie kurjera, norādītajā laika logā. |

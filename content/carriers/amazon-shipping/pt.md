@@ -28,7 +28,7 @@ Estas são as leituras que o Peek mostra numa encomenda da Amazon Shipping, pela
 | Leitura | O que significa para ti |
 | --- | --- |
 | `Dados da encomenda recebidos` | A loja criou a etiqueta. A Amazon ainda não tem a encomenda. |
-| `Encomenda recolhida` | A Amazon foi buscá-la à loja. |
+| `Recolhida pela transportadora` | A Amazon foi buscá-la à loja. |
 | `Arrived at sorting center`, `Departed facility` | Chegou a um centro de triagem ou saiu de lá. |
 | `Arrived at delivery center` | Está no centro que entrega na tua zona. |
 | `Em distribuição` | Vai a caminho. Um `Departed facility` logo a seguir é a carrinha a sair do centro. |

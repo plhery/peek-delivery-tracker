@@ -28,7 +28,7 @@ These are the scans Peek shows for an Amazon Shipping parcel, in the order they 
 | Scan | What it means for you |
 | --- | --- |
 | `Shipment information received` | The shop has made the label. Amazon doesn't have the parcel yet. |
-| `Shipment collected` | Amazon has collected it from the shop. |
+| `Shipment picked up` | Amazon has collected it from the shop. |
 | `Arrived at sorting center`, `Departed facility` | It's moving through Amazon's network. |
 | `Arrived at delivery center` | It has reached the station that delivers in your area. |
 | `Out for delivery` | It's on its way to you. A `Departed facility` just after it is the van leaving the station. |

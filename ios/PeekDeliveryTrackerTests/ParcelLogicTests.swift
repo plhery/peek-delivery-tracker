@@ -501,6 +501,37 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertNil(released.attention(now: now))
     }
 
+    // As the web's page (parcelCard.ts).
+    func testASharedLinksCardFlagsCustomsAMissedDeliveryAndAProblem() throws {
+        let now = try XCTUnwrap(DateParser.date("2026-08-09T12:00:00Z"))
+        let id = UUID()
+        func parcel(_ stage: TrackingStage, _ action: RecipientAction? = nil, at date: String = "2026-08-09T08:00:00Z") -> Parcel {
+            var scan = event(id, stage, date)
+            scan.recipientAction = action
+            return makeParcel(id: id, events: [scan])
+        }
+        for (stage, action, flag) in [
+            (TrackingStage.customs, nil, ParcelAttention.customs), (.customs, .taxID, .customsTaxID), (.customs, .duties, .customsDuties),
+            (.customs, .documents, .customsDocuments), (.failedAttempt, nil, .failedAttempt), (.exception, nil, .exception),
+        ] as [(TrackingStage, RecipientAction?, ParcelAttention)] {
+            var held = parcel(stage, action)
+            XCTAssertEqual(held.sharedFlag(now: now), flag)
+            held.syncStatus = .error
+            XCTAssertEqual(held.sharedFlag(now: now), flag)
+            // The carrier's site down is said in place of customs, not of what waits on the reader.
+            held.carrierOutage = CarrierOutage(carrier: held.carrier, since: "2026-08-09T06:00:00Z")
+            XCTAssertEqual(held.sharedFlag(now: now), flag == .customs ? nil : flag)
+        }
+        // The card says each of these in its status or in a line of its own.
+        for (stage, date) in [(TrackingStage.inTransit, "2026-08-09T08:00:00Z"), (.inTransit, "2026-08-01T08:00:00Z"),
+                              (.readyForPickup, "2026-08-09T08:00:00Z"), (.delivered, "2026-08-09T08:00:00Z")] {
+            XCTAssertNil(parcel(stage, at: date).sharedFlag(now: now))
+        }
+        var returning = parcel(.exception)
+        returning.returnScan = returning.trackingEvents[0].id
+        XCTAssertNil(returning.sharedFlag(now: now))
+    }
+
     // As src/lib/deliveryRequest.test.ts.
     @MainActor
     func testACarrierThatWaitsForTheRightAddressFlagsTheParcelAndQuotesTheScanThatAsks() throws {
@@ -522,6 +553,7 @@ final class ParcelLogicTests: XCTestCase {
         parcel.deliveryRequest = request
         XCTAssertEqual(parcel.openRequest(now: now), request)
         XCTAssertEqual(parcel.attention(now: now), .address)
+        XCTAssertEqual(parcel.sharedFlag(now: now), .address)
         XCTAssertEqual(parcel.notice(now: now)?.text(for: parcel, localizer, now: now), "The address is wrong or incomplete")
         XCTAssertNotNil(parcel.carrierWaits)
         XCTAssertEqual(parcel.carrierWords, "Address incorrect", "The scan that asks, not the later one that heads the parcel")

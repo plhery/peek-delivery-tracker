@@ -612,9 +612,10 @@ private struct SharedParcelCard: View {
                             .accessibilityHidden(true)
                             .accessibilityIdentifier("link.check")
                     }
-                    // What its carrier waits for, which the note under the card says who can give.
-                    if parcel.openRequest() != nil {
-                        ParcelFlag(text: localizer.text(ParcelAttention.address.localizationKey), symbol: "exclamationmark.triangle")
+                    // Customs, a missed delivery or a problem, and what its carrier waits for, which the notes under the card
+                    // explain.
+                    if let flag = parcel.sharedFlag() {
+                        ParcelFlag(text: localizer.text(flag.localizationKey), symbol: "exclamationmark.triangle")
                     }
                     // A carrier that wrote its route ahead past the scans: its plan, the step that route reaches and its day,
                     // not a scan; with no such step and nothing confirmed past the order's registration, that the timeline

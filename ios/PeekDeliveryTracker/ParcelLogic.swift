@@ -518,6 +518,18 @@ extension Parcel {
             .description.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty
     }
 
+    /// What the card of a shared link flags, as the web's page does: what customs or the carrier waits for, a missed delivery,
+    /// a problem, or customs, unless the carrier's site is down or refuses every check, which the card says in its place.
+    /// Every other thing to say of the parcel has its own line there.
+    func sharedFlag(now: Date = Date()) -> ParcelAttention? {
+        guard !numberToCheck, let reason = attention(now: now) else { return nil }
+        return switch reason {
+        case .customsTaxID, .customsDuties, .customsDocuments, .address, .failedAttempt, .exception: reason
+        case .customs: shownCarrierTrouble == nil ? reason : nil
+        case .returning, .syncError, .readyForPickup, .generated, .stalled, .notAnnounced: nil
+        }
+    }
+
     /// The carrier's own page to pay the parcel's import charges on, while they are owed. It names the parcel's number, so
     /// it shows only where the number does.
     var paymentPage: ImportCharges.PaymentPage? {

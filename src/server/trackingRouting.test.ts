@@ -1161,10 +1161,10 @@ describe('persistent tracking routing', () => {
   it.each(['saved', 'discovered'])('shows a %s earlier leg handing the parcel to its carrier without swapping', async (hint) => {
     const number = 'CNPRT90000000000000000017';
     const { router, direct, universal } = setup();
-    // A customs agent that names no partner hands the parcel on under the same number. AliExpress, which detection
-    // names as the number's origin, does not know it.
+    // A customs agent that names no partner hands the parcel on under the same number. AliExpress and CACESA, which
+    // detection names as the number's origins, do not know it.
     direct.mockImplementation(async (_parcel, carrier) => {
-      if (carrier === 'ecoscooting' || carrier === 'aliexpress') throw new NotFoundError(carrier);
+      if (['ecoscooting', 'aliexpress', 'cacesa'].includes(carrier)) throw new NotFoundError(carrier);
       return { ...directValue(carrier), result: { ...history(), delivery_tracking_number: number } };
     });
     universal.mockResolvedValue({ ...history('2026-09-10T10:00:00Z'), discovered_carrier: 'ups' });

@@ -549,8 +549,10 @@ its failure's backoff. Every other origin detection names is asked after Cainiao
 360Lion is one: its parcels to Colombia and Mexico carry J&T Express's `JTC` and `JMX` waybills, and its
 tracker follows some of them from the legs J&T does not show. So is SXW Express for Aramex New
 Zealand's `MX` labels: Aramex does not know the parcels SXW brings from China before their customs
-clearance. 4PX is one for the `LF` and `LT` items it sends through Singapore Post, and Lingdong
-International for some of Australia Post's articles. These origins are asked beside the filed
+clearance. 4PX is one for the `LF` and `LT` items it sends through Singapore Post and for its parcels DHL,
+Royal Mail and Poczta Polska deliver, ePost Global for some of USPS's items, MailAmericas for some of
+Emirates Post's, CACESA for Ecoscooting's references and Lingdong International for some of Australia
+Post's articles. The scraper's `core/catalog/origins.ts` lists them. These origins are asked beside the filed
 carrier's label alone too, and that carrier stays filed: Australia Post can show its label for weeks
 while Lingdong follows the parcel to it.
 

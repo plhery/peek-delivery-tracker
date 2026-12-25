@@ -410,30 +410,31 @@ share the parcel as a gift, as described below.
 Your device keeps a key that shows it made the lookup; the service stores only
 a hash of that key. Anyone who has the link can see the parcel's status and
 history, with the tracking number masked to its last characters. Only the
-device holding the key sees the full number, can forget the parcel, and can
-keep it after signing in. The postcode, tracking link or phone digits you
-entered are never shown through a link; the device holding the key alone sees
-the postcode the parcel was given, and whether its carrier refused it.
+device holding the key sees the full number and the details about the
+recipient, can forget the parcel, and can keep it after signing in. The
+postcode, tracking link or phone digits you entered are never shown through a
+link; the device holding the key alone sees the postcode the parcel was given,
+and whether its carrier refused it.
 
 Your browser, or the iPhone or Android app, keeps a list of the parcels you
 followed or opened this way: each link, its key if this device made the lookup,
 what you added to the parcel, such as its name, its shop, your note and its
-photos and PDFs, whether you archived it, and the last tracking history it
-showed, so the parcel is still there offline. It also keeps your orders that
-have no tracking number yet. A note and its files reach the service only when
+photos and PDFs, whether you archived it, and what its page last showed, so the
+parcel is still there offline. It also keeps your orders that have no tracking
+number yet. A note and its files reach the service only when
 you keep the parcel in your account. The iPhone and Android apps also note
 whether you gave a postcode or phone digits with a lookup, never what they
 were, so they don't ask again. The list stays on the device until the parcel is
 forgotten or kept in an account. In the browser and the iPhone and Android
 apps, a parcel it looked up stays in the list after the service forgets the
-lookup, marked as no longer updated, with its last tracking history and without
+lookup, marked as no longer updated, with what its page last showed and without
 its key, until you remove it or clear the site's or the app's data. To open the
 list on another phone or computer, the browser makes a link, or a code to scan,
 that carries it after its `#`: each parcel's link and key, with details such as
 its name and shop, and your orders, but not your notes and their files.
 Browsers don't send that part to Peek: the other device reads it and removes it
-from its address bar. Anyone given the link can follow those parcels and forget
-them.
+from its address bar. Anyone given the link can open those parcels as you do, and
+forget them.
 
 Apart from that list, the device keeps the last five postcodes you entered for
 these lookups, each with the carrier it was for, so the next parcel's postcode
@@ -454,7 +455,8 @@ about, per day under a keyed hash of the network address and the date. The
 address itself is not stored, and the counters are deleted after seven days.
 
 The same number looked up by several people, with the same carrier and details,
-is stored once; each lookup has its own link.
+is stored once; each lookup has its own link. Anyone who looks up the number
+sees what its carrier gives for it, as you do.
 
 A lookup is forgotten 30 days after the parcel is delivered or returned, or 90
 days after its last news (a scan, or the link being opened), or at once when

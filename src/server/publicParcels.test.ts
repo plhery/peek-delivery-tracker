@@ -352,26 +352,32 @@ describe('what a link shows', () => {
       ...Object.keys(contract.components.schemas.PackageRow.properties.carrier_data.properties),
       'delivery_probe', 'swiss_post_probe', 'upu_history', 'direct_local_history',
       'international_tracking_number', 'pickup_code', 'last_update', 'events',
-    ].map((key) => [key, ['carrier_answered', 'swiss_post_ready', 'dpd_postcode_verified', 'delivery_announced', 'delivery_unlisted', 'return_held'].includes(key) ? true
+    ].map((key) => [key, ['carrier_answered', 'swiss_post_ready', 'dpd_postcode_verified', 'delivery_announced', 'delivery_unlisted', 'return_held',
+      'signed_by_recipient'].includes(key) ? true
       : key === 'weight_kg' ? 2 : key === 'import_charges' ? { currency: 'EUR', customs: 23.41 }
         : key === 'routing' ? { confirmed_postcode: '9999', likely_carrier: { carrier: 'brt', since: '2026-10-02T08:00:00Z', at: 1 },
           configured_carrier: 'brt', failures: { brt: { kind: 'verification', at: '2026-10-02T08:00:00Z', message: 'Challenge 9999' } } }
           : `stored ${key}`]));
-    const shown = (link: Record<string, unknown>) => publicParcelResponse({
+    const delivery = { id: 'end', package_id: 'parcel', stage: 'delivered', description: 'Delivered', location: null,
+      occurred_at: '2026-10-05T08:00:00+00:00', provider_event_id: 'unknown:end', point: null };
+    const shown = (link: Record<string, unknown>, events: JsonObject[] = []) => publicParcelResponse({
       link: { id: 'k7Qm2xHd9RtW', created_at: '2026-10-02T08:00:00Z', forget_at: null, ...link },
       package: { id: 'parcel', tracking_number: 'TESTPARCEL983456', carrier: 'unknown', sync_status: 'ok',
-        created_at: '2026-10-02T08:00:00Z', carrier_data: stored, tracking_events: [],
+        created_at: '2026-10-02T08:00:00Z', carrier_data: stored, tracking_events: events,
         // What its owner chose about alerts, and when the parcel joined an account, is the owner's alone.
         notifications_muted: true, email_muted: true, owned_since: '2026-10-01T08:00:00Z' },
     }, alerts).package;
 
-    expect(Object.keys(shown({ owner: true }).carrier_data).sort()).toEqual(listed);
+    // Who took the parcel and where it was addressed to, once it is delivered; who it is for at any time. The owner's alone.
+    const onceDelivered = ['receiver_address', 'signed_by', 'signed_by_recipient'];
+    expect(Object.keys(shown({ owner: true }, [delivery]).carrier_data).sort()).toEqual(listed);
+    expect(Object.keys(shown({ owner: true }).carrier_data).sort()).toEqual(listed.filter((key) => !onceDelivered.includes(key)));
+    const forViewers = listed.filter((key) => !key.endsWith('_tracking_number') && !['sender_name', 'receiver_name', ...onceDelivered].includes(key));
     // Of the routing state, only the carrier the number's own format points to, and only what it says.
     expect(shown({ owner: false }).carrier_data.likely_carrier).toEqual({ carrier: 'brt', since: '2026-10-02T08:00:00Z' });
     expect(JSON.stringify(shown({ owner: true }))).not.toContain('9999');
-    expect(Object.keys(shown({ owner: false }).carrier_data).sort())
-      .toEqual(listed.filter((key) => !key.endsWith('_tracking_number') && key !== 'sender_name'));
-    for (const hidden of ['routing', 'receiver_name', 'receiver_address', 'signed_by', 'signed_by_recipient', 'original_tracking_url', 'original_package_id',
+    for (const events of [[], [delivery]]) expect(Object.keys(shown({ owner: false }, events).carrier_data).sort()).toEqual(forViewers);
+    for (const hidden of ['routing', 'original_tracking_url', 'original_package_id',
       'dpd_postcode_verified', 'delivery_probe', 'upu_history', 'pickup_code']) {
       expect(listed).not.toContain(hidden);
     }
@@ -383,9 +389,42 @@ describe('what a link shows', () => {
       expect(JSON.stringify(shown(link))).not.toMatch(/email_muted|owned_since/);
     }
     // A gift on its way keeps back the sender, what describes the contents and where the parcel waits, not what it costs to import.
-    expect(Object.keys(shown({ owner: false, gift: true, show_number: true }).carrier_data).sort()).toEqual(listed.filter((key) => (
-      !key.endsWith('_tracking_number') && !['sender_name', 'pickup_point', 'dimensions_text', 'weight_kg'].includes(key)
-    )));
+    expect(Object.keys(shown({ owner: false, gift: true, show_number: true }).carrier_data).sort())
+      .toEqual(forViewers.filter((key) => !['pickup_point', 'dimensions_text', 'weight_kg'].includes(key)));
+  });
+
+  it('gives who a parcel is for, who took it and where it was addressed to to its owner alone, and says nothing of them to anyone else', () => {
+    const details = { receiver_name: 'Rosa Example', receiver_address: '7 Example Lane\nExample Town', signed_by: 'S. Example' };
+    const shown = (link: JsonObject, stages: string[], data: JsonObject = {}, more: JsonObject = {}) => publicParcelResponse({
+      link: { id: 'k7Qm2xHd9RtW', created_at: '2026-10-02T08:00:00Z', forget_at: null, ...link },
+      package: { id: 'parcel', tracking_number: 'TESTPARCEL983456', carrier: 'dhl', sync_status: 'ok', created_at: '2026-10-02T08:00:00Z',
+        carrier_data: { ...details, ...data }, tracking_events: stages.map((stage, index) => ({ id: `scan-${index}`, package_id: 'parcel', stage,
+          description: `Scan ${index}`, location: null, occurred_at: `2026-10-0${index + 3}T08:00:00+00:00`, provider_event_id: `dhl:${index}`, point: null })),
+        ...more },
+    }, alerts);
+    const recipient = (answer: ReturnType<typeof shown>) => Object.fromEntries(Object.entries(answer.package.carrier_data)
+      .filter(([key]) => /^(?:receiver|signed)/.test(key)));
+    const moving = ['accepted', 'in_transit'];
+    const arrived = [...moving, 'delivered'];
+    expect(recipient(shown({ owner: true }, arrived))).toEqual(details);
+    expect(recipient(shown({ owner: true }, arrived, { signed_by: undefined, signed_by_recipient: true })))
+      .toEqual({ receiver_name: details.receiver_name, receiver_address: details.receiver_address, signed_by_recipient: true });
+    // As on an account's page: on its way, waiting to be collected or on its way back, who it is for and no more.
+    for (const stages of [[], moving, [...moving, 'ready_for_pickup'], [...moving, 'returned']]) {
+      expect(recipient(shown({ owner: true }, stages))).toEqual({ receiver_name: details.receiver_name });
+    }
+    // The stage is the one the page shows: a stored one that says otherwise opens nothing.
+    expect(recipient(shown({ owner: true }, moving, {}, { current_stage: 'delivered' }))).toEqual({ receiver_name: details.receiver_name });
+    // A viewer, of a lookup's link, a shared one, a gift's or one stopped: the answer of a parcel whose carrier told nothing, to the letter.
+    const nothing = { receiver_name: undefined, receiver_address: undefined, signed_by: undefined };
+    for (const link of [{}, { owner: false }, { owner: 'yes' }, { owner: 1 }, { shared: true, show_number: true }, { gift: true }, { gift: true, show_number: true, shared: true }, { stopped: true }]) {
+      for (const stages of [[], moving, arrived]) {
+        for (const taken of [{}, { signed_by: undefined, signed_by_recipient: true }]) {
+          expect(shown(link, stages, taken)).toEqual(shown(link, stages, nothing));
+          expect(JSON.stringify(shown(link, stages, taken))).not.toMatch(/Rosa|S\. Example|Example Lane|receiver|signed/);
+        }
+      }
+    }
   });
 
   it('says of every link whether it is a gift, whether it is shared and how to turn alerts on', () => {
@@ -853,7 +892,8 @@ describe('what a link shows', () => {
       link: { id: 'k7Qm2xHd9RtW', owner: true, created_at: '2026-10-02T08:00:00Z' },
       package: { id: 'parcel', tracking_number: 'TESTPARCEL983456', carrier: 'unknown', sync_status: 'ok',
         created_at: '2026-10-02T08:00:00Z', tracking_events: null,
-        carrier_data: { sender_name: { name: 'nested' }, weight_kg: '2 kg', carrier_answered: 'yes', pickup_point: '', destination_country: 'CH' } },
+        carrier_data: { sender_name: { name: 'nested' }, receiver_name: ['nested'], weight_kg: '2 kg', carrier_answered: 'yes', pickup_point: '',
+          destination_country: 'CH' } },
     }, alerts).package;
     expect(shown).toEqual({ destination_country: 'CH' });
   });
@@ -1131,6 +1171,9 @@ describe('a gift on its way', () => {
     expect(viewed).toMatchObject({ status: 'shown', wrappedGift: true });
     expect(JSON.stringify(viewed)).not.toMatch(/Hamburg|Leipzig|Example Shop|Sneakers|TESTGIFT23406789/);
 
+    const recipient = { receiver_name: 'Rosa Example', receiver_address: '7 Example Lane', signed_by: 'S. Example' };
+    read.mockResolvedValue(stored([{ ...crossing()[0], stage: 'delivered', description: 'Delivered' }], { current_stage: 'delivered', carrier_data: recipient }));
+    expect(JSON.stringify(await viewerParcel(client, 'k7Qm2xHd9RtW'))).not.toMatch(/Rosa|S\. Example|Example Lane|receiver|signed/);
     read.mockResolvedValue(stored(crossing(), { current_stage: 'delivered' }));
     expect(await viewerParcel(client, 'k7Qm2xHd9RtW')).toMatchObject({ status: 'shown', wrappedGift: false });
     read.mockResolvedValue('stopped');

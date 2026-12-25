@@ -4,6 +4,7 @@ import { createHash, createHmac, randomBytes } from 'node:crypto';
 import { locatePlace } from 'universal-parcel-scraper/places';
 import type {
   ApiCarrierId,
+  ApiPackageRow,
   ApiEventPlace,
   ApiDeliveryRequest,
   ApiPickupHours,
@@ -23,7 +24,8 @@ import type {
 import { carrierRequirements } from '../lib/carriers';
 import { paymentPage } from '../lib/importCharges';
 import { storedPostcodeCountry } from '../lib/postcodeStored';
-import { laterAtOneInstant, tieOrder } from '../lib/stages';
+import { laterAtOneInstant, parcelStage, tieOrder } from '../lib/stages';
+import { toParcel } from '../store/apiRepo';
 import { clientNetwork, clientSite, json } from './api';
 import { appleAppIds } from './appleAppLinks';
 import { appFollowsLinks } from './appStoreRelease';
@@ -340,8 +342,9 @@ const amount = (value: unknown): value is number => typeof value === 'number' &&
 /**
  * The stored carrier details a link may show, each with the type it must
  * have. Everything else stays on the server: routing state and its saved
- * postcodes and private links, probes, the recipient's name, the original
- * leg's private link, internal ids and raw histories.
+ * postcodes and private links, probes, the original leg's private link,
+ * internal ids and raw histories, and from anyone but the owner whatever the
+ * carrier tells of the recipient (SHOWN_TO_OWNER).
  */
 const SHOWN_CARRIER_DATA: Record<string, (value: unknown) => boolean> = {
   active_tracking_carrier: text,
@@ -377,6 +380,17 @@ const SHOWN_WITH_NUMBER: Record<string, (value: unknown) => boolean> = {
   original_tracking_number: text,
   delivery_tracking_number: text,
   canonical_tracking_number: text,
+};
+/**
+ * What the carrier tells of the recipient, for the parcel's owner alone, as an account reads it of its own parcels. Nothing
+ * in anyone else's answer says that there is more to read.
+ */
+const SHOWN_TO_OWNER: Record<string, (value: unknown) => boolean> = { receiver_name: text };
+/** And, once the parcel is delivered, where it was addressed to and who took it (`withReceivedBy`). */
+const SHOWN_TO_OWNER_ONCE_DELIVERED: Record<string, (value: unknown) => boolean> = {
+  receiver_address: text,
+  signed_by: text,
+  signed_by_recipient: flag,
 };
 
 /**
@@ -441,15 +455,27 @@ function shownCarrierUnanswered(routing: unknown): true | undefined {
   return isRecord(failure) && UNANSWERED_KINDS.has(String(failure.kind)) ? true : undefined;
 }
 
-/** The carrier details written in words, which can name a number. */
+/**
+ * The carrier's details of the recipient that this reader is shown: its owner's alone, by the stage the page shows
+ * (`served`). Of the stored details, which can be of any type here, the stage depends on `return_held` alone.
+ */
+function recipientDetails(served: JsonObject, owner: boolean): Record<string, (value: unknown) => boolean> {
+  if (!owner) return {};
+  const held = isRecord(served.carrier_data) && served.carrier_data.return_held === true;
+  const shown = toParcel({ ...served, carrier_data: held ? { return_held: true } : {} } as unknown as ApiPackageRow);
+  return parcelStage(shown) === 'delivered' ? { ...SHOWN_TO_OWNER, ...SHOWN_TO_OWNER_ONCE_DELIVERED } : SHOWN_TO_OWNER;
+}
+
+/** The carrier details written in words, which can name a number, and those of the recipient this reader is shown (`recipient`). */
 function publicCarrierData(
   value: unknown, numberShown: boolean, senderShown: boolean, wrapped: boolean, told: (text: string) => string,
+  recipient: Record<string, (value: unknown) => boolean>,
 ): ApiPublicPackage['carrier_data'] {
   // A member of the import charges a later scraper release adds stays on the server too.
   const stored: Record<string, unknown> = isRecord(value)
     ? { ...value, import_charges: shownImportCharges(value.import_charges, numberShown), likely_carrier: shownLikelyCarrier(value.routing),
       carrier_unanswered: shownCarrierUnanswered(value.routing) } : {};
-  const shown = numberShown ? { ...SHOWN_CARRIER_DATA, ...SHOWN_WITH_NUMBER } : SHOWN_CARRIER_DATA;
+  const shown = { ...SHOWN_CARRIER_DATA, ...numberShown ? SHOWN_WITH_NUMBER : {}, ...recipient };
   return Object.fromEntries(Object.entries(shown)
     .filter(([key, valid]) => valid(stored[key]) && (!wrapped || SHOWN_IN_GIFT.has(key)) && (senderShown || key !== 'sender_name'))
     .map(([key]) => [key, WORDED_CARRIER_DATA.includes(key) ? told(String(stored[key])) : stored[key]]));
@@ -663,7 +689,8 @@ export function isWrappedGift({ link, package: row }: StoredParcelLink): boolean
  * a delivery reads "Delivered", a scan that names who signed, the recipient,
  * the courier, a code that collects the parcel or the number of its door keeps
  * its stage without its words, and a place or status line that does is left
- * out (`viewerScan`), nor the town it is addressed to (`destination_place`),
+ * out (`viewerScan`), nor who the carrier says it is for, where, and who took it
+ * (`recipientDetails`), nor the town it is addressed to (`destination_place`),
  * nor a sender who can be a private person (`senderMayBePrivate`), nor the shop's
  * site a guest's app imported it from (`shop`). A parcel only the phone
  * follows shows the phone's readings as its scans, masked alike.
@@ -809,7 +836,7 @@ export function publicParcelResponse(
       // A stored link is always a private credential (Planzer, Dachser, a Freightways sender's account), and a postcode is the recipient's.
       tracking_url: null,
       dpd_postcode: null,
-      carrier_data: publicCarrierData(carrierData, numberShown, owner || !senderMayBePrivate(row), wrapped, told),
+      carrier_data: publicCarrierData(carrierData, numberShown, owner || !senderMayBePrivate(row), wrapped, told, recipientDetails(row, owner)),
       archived_at: null,
       notifications_muted: false,
       tracking_events: wrapped ? giftEvents(viewed, destination) : viewed,

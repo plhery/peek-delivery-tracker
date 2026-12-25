@@ -27,6 +27,7 @@ import { SAMPLE_LINK_ID } from './sample';
 import { PeekSessionProvider, type PeekSession } from './session';
 import { servingGuides } from '../test/guidePages';
 import { resetShownToday } from '../lib/shownToday';
+import { resetDeliveryFactsShown } from '../lib/deliveryFactsShown';
 
 // GZYL stands for a carrier that writes its route ahead and has no help page, YunExpress for one with none and Ciblex for
 // one with no page to type a number in, whatever the catalog gives them.
@@ -1257,6 +1258,38 @@ describe('ParcelPage stages and troubles', () => {
     expect(screen.getByText('Weight').nextElementSibling).toHaveTextContent('1.2 kg');
     expect(screen.getByText('Dimensions').nextElementSibling).toHaveTextContent('30 × 20 × 10 cm');
     expect(screen.getByText('Pickup point').nextElementSibling).toHaveTextContent('Example Kiosk');
+  });
+
+  it('tells its owner alone who the parcel is for, and once delivered who took it and where it was addressed to, counting the last two', async () => {
+    resetDeliveryFactsShown();
+    const tracked = vi.spyOn(await import('../lib/analytics'), 'trackAction');
+    onTestFinished(() => tracked.mockRestore());
+    const counts = () => ['parcel-received-by-shown', 'parcel-delivery-address-shown']
+      .map((action) => tracked.mock.calls.filter(([name]) => name === action).length);
+    const told = { receiverName: 'Alex Example', receiverAddress: '1 Sample Street\n9999 Sampletown', signedBy: 'N. Example' };
+    const delivered = [...journey, scan('delivered', 2)];
+    const listed = () => [...document.querySelectorAll('.peekp-facts dt')].map((term) => [term.textContent, term.nextElementSibling!.textContent]);
+    await shown(view(journey, told));
+    expect(listed()).toEqual([['Recipient', 'Alex Example']]);
+    expect(counts()).toEqual([0, 0]);
+    cleanup();
+
+    await shown(view(delivered, told));
+    expect(listed()).toEqual([['Received by', 'N. Example'], ['Recipient', 'Alex Example'], ['Delivery address', '1 Sample Street\n9999 Sampletown']]);
+    expect(counts()).toEqual([1, 1]);
+    cleanup();
+
+    // The carrier says the recipient took it, without a name.
+    await shown(view(delivered, { id: 'another', signedByRecipient: true }));
+    expect(listed()).toEqual([['Received by', 'Recipient']]);
+    expect(counts()).toEqual([2, 1]);
+    cleanup();
+
+    // The server sends a viewer none of it; the page wouldn't show it either.
+    await shown(view(delivered, { ...told, id: 'a third' }, false));
+    expect(listed()).toEqual([]);
+    expect(document.body).not.toHaveTextContent(/Alex Example|N\. Example|Sample Street|Recipient|Received by|Delivery address/);
+    expect(counts()).toEqual([2, 1]);
   });
 
   it('weighs and measures the parcel in pounds and inches for a browser in the United States, never rewriting the carrier’s scans', async () => {

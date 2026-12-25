@@ -643,7 +643,7 @@ export function ParcelPage({ linkId, entrance, standing = false, state, view, on
         {/* One invitation at a time: the passport's, on the day a parcel from abroad arrives, else the account's. */}
         {visitorCanKeep && !teaser && <AccountRow carrier={displayed} onSignIn={signInToKeep} />}
         {!wrapped && <NumberSection view={view} links={links} onVisit={(link) => feedback.visited(link.name)} />}
-        <ShipmentFacts parcel={parcel} stage={stage} />
+        <ShipmentFacts parcel={parcel} stage={stage} owner={owner} />
         {carrierKnown && (automatic || moving) && <section className="peekp-journal">
           <TrackingJournal events={wrapped ? collapseGiftRows(parcel.events) : parcel.events} planned={wrapped ? undefined : parcel.plannedEvents}
             written={wrapped ? undefined : parcel.writtenAheadEvents} writtenAheadBy={wrapped || !parcel.writtenAheadBy ? undefined : carrierInfo(parcel.writtenAheadBy, locale).name} planOpen={writtenOnly || !!writtenStep} syncing={checking} fold

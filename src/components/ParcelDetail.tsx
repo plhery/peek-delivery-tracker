@@ -7,7 +7,7 @@ import { SameParcelNotice } from './SameParcelNotice';
 import { ShopStoppedNotice } from './ShopStoppedNotice';
 import { trackAction } from '../lib/analytics';
 import { useCollectByShown } from '../lib/collectByShown';
-import { useDeliveryFactsShown } from '../lib/deliveryFactsShown';
+import { deliveryFacts, useDeliveryFactsShown } from '../lib/deliveryFactsShown';
 import { useHouseNumberShown } from '../lib/houseNumberAsk';
 import { useDigitsAskShown } from '../lib/phoneDigitsAsk';
 import { useLongWaitShown, useRefusalShown, useReturningShown } from '../lib/returningShown';
@@ -378,9 +378,7 @@ export function ParcelDetail({
   const [notificationError, setNotificationError] = useState<string | null>(null);
   const [switchingCarrier, setSwitchingCarrier] = useState(false);
   const delivered = current?.stage === 'delivered';
-  // Once delivered, who the carrier says took the parcel, and where it was addressed to.
-  const receivedBy = delivered ? parcel.signedBy ?? (parcel.signedByRecipient ? t('detail.recipient') : undefined) : undefined;
-  const deliveryAddress = delivered ? parcel.receiverAddress : undefined;
+  const { receivedBy, deliveryAddress } = deliveryFacts(parcel, delivered, t);
   useDeliveryFactsShown(parcel.id, { receivedBy: Boolean(receivedBy), deliveryAddress: Boolean(deliveryAddress) });
   const importCharges = importChargesLine(parcel.importCharges, delivered, t, languageTag);
   const payment = importCharges && !parcel.archivedAt && !(current && isFinal(current.stage)) ? paymentPage(parcel.importCharges) : null;

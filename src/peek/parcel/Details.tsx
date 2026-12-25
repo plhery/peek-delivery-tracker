@@ -9,6 +9,7 @@ import { numberToCheck, type Translate } from '../../lib/messages';
 import { trackAction, type DeliveryRequestReason } from '../../lib/analytics';
 import { useHouseNumberShown } from '../../lib/houseNumberAsk';
 import { askingScan, deliveryRequestLine, openDeliveryRequest } from '../../lib/deliveryRequest';
+import { deliveryFacts, useDeliveryFactsShown } from '../../lib/deliveryFactsShown';
 import { useDeliveryRequestShown, usePaymentPageShown } from '../../lib/deliveryRequestShown';
 import { importChargesLine, paymentPage } from '../../lib/importCharges';
 import { formatDimensions, formatWeight } from '../../lib/units';
@@ -298,9 +299,10 @@ export function Notes({ view, stage, flag, trouble, carrier, outage, prompted, o
 /**
  * What the carrier told about the shipment itself. Charges that can be paid
  * online send a reader without the number, which the carrier asks for, to
- * whoever shared the parcel.
+ * whoever shared the parcel. Who it is for, who took it and where it was
+ * addressed to are its owner's alone, as on an account's page.
  */
-export function ShipmentFacts({ parcel, stage }: { parcel: ParcelWithEvents; stage: Stage | null }) {
+export function ShipmentFacts({ parcel, stage, owner }: { parcel: ParcelWithEvents; stage: Stage | null; owner: boolean }) {
   const { t, locale, languageTag, weightUnit } = useI18n();
   const sender = parcel.senderName?.trim();
   // While the parcel waits, its pickup point has a card of its own.
@@ -310,12 +312,19 @@ export function ShipmentFacts({ parcel, stage }: { parcel: ParcelWithEvents; sta
   const charges = importChargesLine(parcel.importCharges, stage === 'delivered', t, languageTag);
   const payment = charges && !isFinal(stage ?? 'pending') && parcel.trackingNumber ? paymentPage(parcel.importCharges) : null;
   usePaymentPageShown(parcel.id, !!payment);
-  if (!sender && !charges && !pickup && !weight && !parcel.dimensionsText) return null;
+  const recipient = owner ? parcel.receiverName : undefined;
+  const { receivedBy, deliveryAddress } = deliveryFacts(parcel, owner && stage === 'delivered', t);
+  useDeliveryFactsShown(parcel.id, { receivedBy: !!receivedBy, deliveryAddress: !!deliveryAddress });
+  const listed = charges || pickup || receivedBy || recipient || deliveryAddress || weight || parcel.dimensionsText;
+  if (!sender && !listed) return null;
   return <div className="peekp-facts">
     {sender && <p>{t('parcel.sender', { sender })}</p>}
-    {(charges || pickup || weight || parcel.dimensionsText) && <dl>
+    {listed && <dl>
       {charges && <div><dt>{t('detail.importCharges')}</dt><dd>{charges.text}</dd></div>}
       {pickup && <div><dt>{t(stage === 'delivered' ? 'detail.collectedAt' : 'detail.pickupPoint')}</dt><dd>{pickup}</dd></div>}
+      {receivedBy && <div><dt>{t('detail.receivedBy')}</dt><dd>{receivedBy}</dd></div>}
+      {recipient && <div><dt>{t('detail.recipient')}</dt><dd>{recipient}</dd></div>}
+      {deliveryAddress && <div><dt>{t('detail.deliveryAddress')}</dt><dd>{deliveryAddress}</dd></div>}
       {weight && <div><dt>{t('detail.weight')}</dt><dd>{weight}</dd></div>}
       {parcel.dimensionsText && <div><dt>{t('detail.dimensions')}</dt><dd>{formatDimensions(parcel.dimensionsText, weightUnit, languageTag)}</dd></div>}
     </dl>}

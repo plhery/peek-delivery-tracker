@@ -150,9 +150,11 @@ function remove(id = linkId, key?: string, ip = nextIp()) {
 
 /**
  * Nothing private, in any spelling, anywhere in an answer. The owner of a lookup reads the postcode its carrier was
- * given in the link's `postcode` alone, as they gave it.
+ * given in the link's `postcode` alone, as they gave it, and who the carrier says the parcel is for: here on its way,
+ * neither its address nor who took it.
  */
 function expectNothingPrivate(text: string, { owner = false }: { owner?: boolean } = {}) {
+  if (owner) text = text.replace(',"receiver_name":"Private Recipient"', '');
   for (const secret of ['SECRET', ...owner ? [] : [postcode], 'Private', 'PIN-4711', 'TESTPROBE', 'routing', 'candidate_probes',
     'receiver_name', 'receiver_address', 'signed_by', 'original_package_id', 'tracking_generation', 'provider_event_id', 'private-identity',
     'A name that stays', 'user_id', 'one_off', '"point"', keyHash, ownerKey]) {
@@ -646,6 +648,7 @@ describe('reading a parcel link', () => {
       dpd_postcode: null,
       carrier_data: {
         sender_name: 'Example Shop',
+        receiver_name: 'Private Recipient',
         weight_kg: 1.2,
         dimensions_text: '30 × 20 × 10 cm',
         pickup_point: 'Example Kiosk\nExample Street 1',
@@ -677,6 +680,19 @@ describe('reading a parcel link', () => {
         written_place: { name: 'Zürich' },
       }],
     });
+  });
+
+  it('tells whoever reads a delivered parcel\'s link without its key nothing of who it was for, where, or who took it', async () => {
+    const delivered = { current_stage: 'delivered', tracking_events: [{ id: '51000000-0000-4000-a000-000000000003', package_id: packageId, stage: 'delivered',
+      description: 'Delivered', location: 'Zürich', occurred_at: '2026-10-02T08:00:00+00:00', provider_event_id: 'planzer:end' }] };
+    find({ owner: true }, delivered);
+    expect((await (await open(linkId, ownerKey)).json()).package.carrier_data).toMatchObject({ receiver_name: 'Private Recipient',
+      receiver_address: 'Private Street 7\n9999 Sampletown', signed_by: 'Private Signatory' });
+    // The page as the owner copied its address, an alert's or an e-mail's link, a crawler's visit: none has the key.
+    for (const link of [{}, { shared: true, show_number: true }, { gift: true }, { gift: true, show_number: true }]) {
+      find(link, delivered);
+      for (const key of [undefined, 'B'.repeat(43)]) expectNothingPrivate(await (await open(linkId, key)).text());
+    }
   });
 
   it.each([[undefined], ['not-a-key'], ['B'.repeat(43)]])('masks the number for a viewer (key %s)', async (key) => {

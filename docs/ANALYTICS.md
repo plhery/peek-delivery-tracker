@@ -136,8 +136,9 @@ are virtual names, never real URLs.
   the "Written in advance" table splits them by line and adds the "is this right?" answers to what the session did next.
   A delivered parcel's page counts `parcel-received-by-shown` as it names who took the parcel ("Received by") and
   `parcel-delivery-address-shown` as it says where it was addressed to ("Delivery address"), each once per parcel and
-  day, on the web and in both apps. The usage dashboard's "Received by and Delivery address" table counts them per
-  platform, beside the sessions that then said the parcel never came.
+  day, on the web and in both apps, a guest's own parcel on its link's page. The usage dashboard's "Received by and
+  Delivery address" table counts them per platform and page (a link's or the account's), beside the sessions that then
+  said the parcel never came.
   A parcel checked with its carrier as the app opens (its status words shimmer) counts `parcel-checking-shown`
   once per check as it shows, and once as it ends: `parcel-checking-news`, `parcel-checking-no-news`, or
   `parcel-checking-no-answer` when the carrier didn't answer in time; a link's page counts the same events for the

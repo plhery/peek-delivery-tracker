@@ -166687,6 +166687,10 @@ export interface ApiPublicPackage {
   "swiss_post_ready"?: boolean;
   "expected_delivery_from"?: string;
   "pickup_point"?: string;
+  "receiver_name"?: string;
+  "receiver_address"?: string;
+  "signed_by"?: string;
+  "signed_by_recipient"?: boolean;
   "dimensions_text"?: string;
   "weight_kg"?: number;
   "import_charges"?: ApiImportCharges;

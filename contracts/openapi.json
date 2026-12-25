@@ -175126,6 +175126,22 @@
               "pickup_point": {
                 "type": "string"
               },
+              "receiver_name": {
+                "type": "string",
+                "description": "Who the parcel is for, as its carrier gives it. For the link's owner only (`role`)."
+              },
+              "receiver_address": {
+                "type": "string",
+                "description": "Where the parcel was addressed to, as `PackageRow` gives it. For the link's owner only, once it is delivered."
+              },
+              "signed_by": {
+                "type": "string",
+                "description": "Who took the delivery, as `PackageRow` gives it. For the link's owner only, once it is delivered."
+              },
+              "signed_by_recipient": {
+                "type": "boolean",
+                "description": "The carrier says the recipient took the delivery in person, without a name (`signed_by`). For the link's owner only, once it is delivered."
+              },
               "dimensions_text": {
                 "type": "string"
               },

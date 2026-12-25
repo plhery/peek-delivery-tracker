@@ -13793,6 +13793,10 @@ struct PublicPackageCarrierData: Codable, Equatable, Hashable, Sendable {
     var swissPostReady: Bool? = nil
     var expectedDeliveryFrom: String? = nil
     var pickupPoint: String? = nil
+    var receiverName: String? = nil
+    var receiverAddress: String? = nil
+    var signedBy: String? = nil
+    var signedByRecipient: Bool? = nil
     var dimensionsText: String? = nil
     var weightKg: Double? = nil
     var importCharges: ImportCharges? = nil

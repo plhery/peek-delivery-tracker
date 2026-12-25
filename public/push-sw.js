@@ -32,16 +32,21 @@ function deviceClockBody(payload, use24HourTime) {
   // English writes AM and PM in capitals, as the service does (localizedClockTime in src/lib/format.ts).
   const time = use24HourTime ? `${two(scanned.getHours())}:${two(scanned.getMinutes())}`
     : locale.startsWith('en') ? twelveHour().toUpperCase() : twelveHour();
-  const date = day.format(scanned);
+  // The first of a month as French and Brazilian Portuguese say it (firstOfMonth in src/lib/format.ts).
+  const first = locale.startsWith('fr') ? '1er' : locale === 'pt-BR' ? '1º' : '1';
+  const date = day.format(scanned).replace(/^1(?= )/, first);
   // Into the sentence alone: the end of the first line, after the parcel's name and its " · " (notificationBody in
   // src/server/push.ts), or the whole line without a name. The name and the place under it read as written, as in the apps.
   const body = today ? sameDay : otherDay;
   const lineEnd = body.includes('\n') ? body.indexOf('\n') : body.length;
   const named = body.slice(0, lineEnd).lastIndexOf(' · ');
   const start = named < 0 ? 0 : named + ' · '.length;
-  // German's "Uhr" goes with the 24-hour clock alone (withClockTime in src/lib/messages.ts).
+  // German's "Uhr" goes with the 24-hour clock alone, and the word before an hour suits it: "a la 1:10", "об 11:05",
+  // "已于下午1:10" (withClockTime, LITTLE_WORDS and chineseSpaces in src/lib/messages.ts).
   const sentence = body.slice(start, lineEnd).replaceAll(use24HourTime ? '{{time}}' : /\{\{time\}\}(?: Uhr)?/g, () => time)
-    .replaceAll('{{date}}', () => date);
+    .replaceAll('{{date}}', () => date)
+    .replace(/ las(?= 0?1:)/, ' la').replace(/ às(?= 0?1:)/, ' à').replace(/ alle (?=1:)/, ' all’').replace(/ о(?= 11:)/, ' об')
+    .replace(/(\p{Script=Han}) (?=[上下]午)/u, '$1');
   return body.slice(0, start) + sentence + body.slice(lineEnd);
 }
 

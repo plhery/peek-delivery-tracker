@@ -13,6 +13,7 @@ import { trackAction, type VerificationReason } from '../../lib/analytics';
 import { onIPad } from '../../lib/appStore';
 import { carrierBrand } from '../../lib/carrierBrand';
 import { carrierInfo, carrierTrackingHintKey, formatTrackingNumber, requirementHelpKey, tracksAutomatically, typedRequirementValue } from '../../lib/carriers';
+import { sentences } from '../../lib/format';
 import { useHouseNumberShown } from '../../lib/houseNumberAsk';
 import { useNumberRefusal } from '../../lib/numberRefusal';
 import { devicePostcode, saveDevicePostcode } from '../../lib/devicePostcode';
@@ -108,7 +109,7 @@ export function LookupFeedback({ lookup, pointer, onUnlock, onPickCarrier, onSug
   const trouble = state.trouble && state.trouble.kind !== 'validation' ? state.trouble.kind : null;
   const failedCheck = state.trouble?.kind === 'verification' ? state.trouble.reason : undefined;
 
-  const typoMessage = typo && `${t('door.typo.check')} ${t(typo.suggestion ? 'door.typo.letter' : 'door.typo.compare')}`;
+  const typoMessage = typo && sentences(t('door.typo.check'), t(typo.suggestion ? 'door.typo.letter' : 'door.typo.compare'));
   // What sending raised is said at once.
   const say = (words: string) => <p id="door-message" className="door-message" role={state.raised ? 'alert' : undefined}>{words}</p>;
 

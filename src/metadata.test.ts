@@ -29,6 +29,7 @@ import { carrierPath } from './carriers/paths';
 import { CARRIER_LINKS, CARRIER_LOCALES } from './generated/carriers';
 import { GUIDE_LINKS } from './generated/guides';
 import { guidePath } from './guides/paths';
+import { sentences } from './lib/format';
 import { ADDRESS_LANGUAGES, documentLanguage, GUIDE_LANGUAGES, hrefLanguage, hrefLanguages, PAGE_LANGUAGES, SUPPORTED_LOCALES, type GuideLanguage, type PageLanguage } from './lib/locale';
 import { UPSTREAM_SOURCE } from './lib/source';
 import { appStoreLookupDone, resetAppStoreRelease } from './server/appStoreRelease';
@@ -184,7 +185,7 @@ describe('public product metadata', () => {
   it.each(ADDRESS_LANGUAGES)('writes the landing at /%s in that language, whatever the browser prefers, and names that address', async (language) => {
     request.language = 'en-GB,en;q=0.9';
     const words = messagesFor(language);
-    const title = `Peek — ${words['peek.title']} ${words['preview.landing.tagline']}`;
+    const title = `Peek — ${sentences(words['peek.title'], words['preview.landing.tagline'])}`;
     const description = words['preview.landing.description'];
     const address = `https://delivery.example.test/${language}`;
     const { default: LanguageLandingPage, generateMetadata: languageMetadata } = await languagePage(language);
@@ -403,7 +404,7 @@ describe('public product metadata', () => {
       const file = `og${locale === 'en' ? '' : `-${locale}`}.png`;
       const digest = createHash('sha256').update(readFileSync(`public/${file}`)).digest('hex').slice(0, 8);
       const metadata = await generateMetadata();
-      expect(metadata.title).toBe(`Peek — ${words['peek.title']} ${words['preview.landing.tagline']}`);
+      expect(metadata.title).toBe(`Peek — ${sentences(words['peek.title'], words['preview.landing.tagline'])}`);
       expect(metadata.description).toBe(words['preview.landing.description']);
       // Long enough to say what Peek does, short enough for a search result to show most of it.
       expect([...words['preview.landing.description']].length).toBeLessThanOrEqual(205);

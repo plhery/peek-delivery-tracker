@@ -1,4 +1,5 @@
 import { useI18n } from '../i18n';
+import { sentences } from '../lib/format';
 import { SHOP_STOPPED_BANNER_KEYS, SHOP_STOPPED_REASON_KEYS, shopStopped, stoppedSites, useShopStoppedShown, type StoppedSite } from '../lib/shopStopped';
 import { parcelShopName } from '../lib/shops';
 import type { ParcelWithEvents } from '../types';
@@ -50,7 +51,7 @@ function ShopStoppedBanner({ stopped }: { stopped: StoppedSite }) {
   return <div className="shop-stopped-banner" role="note" data-shop-stopped={reason}>
     <span className="shop-stopped-banner__icon" aria-hidden="true"><Glyph name="warning" /></span>
     <p>
-      <strong>{t(SHOP_STOPPED_BANNER_KEYS[reason], { site })} {t(count === 1 ? 'shopImport.stopped.count.one' : 'shopImport.stopped.count.many', { count })}</strong>
+      <strong>{sentences(t(SHOP_STOPPED_BANNER_KEYS[reason], { site }), t(count === 1 ? 'shopImport.stopped.count.one' : 'shopImport.stopped.count.many', { count }))}</strong>
       <span>{t('parcel.shopStopped.web', { site })}</span>
     </p>
   </div>;

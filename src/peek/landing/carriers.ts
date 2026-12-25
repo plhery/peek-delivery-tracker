@@ -1,5 +1,6 @@
 import { LANDING_CARRIERS, type LandingCarrierId } from '../../generated/landingCarriers';
 import type { CarrierInfo } from '../../lib/carriers';
+import { nameList } from '../../lib/format';
 import { catalogLanguage, tagLocale } from '../../lib/locale';
 
 export type { LandingCarrierId };
@@ -22,5 +23,5 @@ export function landingCarrier(id: LandingCarrierId, locale?: string): LandingCa
 export function landingCarrierList(
   ids: readonly LandingCarrierId[], locale: string, languageTag: string, type: 'conjunction' | 'disjunction' = 'conjunction',
 ): string {
-  return new Intl.ListFormat(languageTag, { type }).format(ids.map((id) => landingCarrier(id, locale).name));
+  return nameList(ids.map((id) => landingCarrier(id, locale).name), languageTag, type);
 }

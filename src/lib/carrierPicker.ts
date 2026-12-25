@@ -9,6 +9,7 @@ import type { Translate } from '../i18n';
 import type { CarrierId } from '../types';
 import { carrierInfo, notTrackingNumber, parseTrackingInput, recognitionAskedCarriers, type CarrierDetection, type CarrierInfo } from './carriers';
 import { deviceRegion } from './postcodeExample';
+import { nameList } from './format';
 
 const LETTER_OR_DIGIT = /[\p{L}\p{N}]/u;
 
@@ -300,7 +301,7 @@ export function carrierCheck({ applies, settled, answer, failed = false }: {
 export function carrierNameList(
   ids: readonly CarrierId[], locale: string, languageTag: string, type: 'conjunction' | 'disjunction' = 'conjunction',
 ): string {
-  return new Intl.ListFormat(languageTag, { type }).format(ids.map((id) => carrierInfo(id, locale).name));
+  return nameList(ids.map((id) => carrierInfo(id, locale).name), languageTag, type);
 }
 
 /** The carrier a number's shape names with certainty. An unknown postal carrier is not one. */

@@ -1,6 +1,7 @@
 import type { ApiDeliveryRequest } from '../generated/apiContract';
 import type { ParcelWithEvents } from '../types';
 import { carrierInfo } from './carrierAnswers';
+import { sentences } from './format';
 import type { Translate } from './messages';
 import { currentEvent, isFinal, returnInProgress } from './stages';
 
@@ -30,5 +31,5 @@ export function deliveryRequestLine({ who, carrier: id, until }: ApiDeliveryRequ
     ? t(until ? 'request.addressToday' : 'request.address', { carrier })
     : carrier ? t('request.contact', { carrier }) : t('request.contactAny');
   // Readers have written their address to Peek: it reaches nobody there.
-  return `${line} ${t('request.notHere')}`;
+  return sentences(line, t('request.notHere'));
 }

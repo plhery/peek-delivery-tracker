@@ -46,7 +46,7 @@ import {
   localizedScanAge,
   useI18n,
 } from '../i18n';
-import { dayAndTime, localizedCalendarDate, localizedClockTime } from '../lib/format';
+import { localizedCalendarDate, localizedCalendarDateTime } from '../lib/format';
 import { estimateDay, estimateDays, namelessParcel, numberToCheck, REFUSED_NUMBER, stoppedWaiting } from '../lib/messages';
 import { useDateTitle } from '../lib/dateTitle';
 import { formatDimensions, formatWeight } from '../lib/units';
@@ -1118,7 +1118,7 @@ export function ParcelDetail({
         <div className="detail__freshness">
           <div className="detail__freshness-times">
             {rechecking === 'failed' && <span className="detail__no-answer">{t('check.noAnswer', { carrier: displayedCarrier.name })}</span>}
-            {parcel.nextCheckAt && !parcel.archivedAt && <span>{t('detail.nextCheckAfter', { date: dayAndTime(new Date(parcel.nextCheckAt).toLocaleDateString(languageTag), localizedClockTime(new Date(parcel.nextCheckAt), languageTag, use24HourTime), languageTag) })}</span>}
+            {parcel.nextCheckAt && !parcel.archivedAt && <span>{t('detail.nextCheckAfter', { date: localizedCalendarDateTime(new Date(parcel.nextCheckAt), languageTag, use24HourTime) })}</span>}
             {lastChecked && <span>{t('detail.lastChecked', { date: lastChecked })}</span>}
             {lastUpdate && <span>{t('detail.lastUpdate', { date: lastUpdate })}</span>}
           </div>

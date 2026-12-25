@@ -29,11 +29,52 @@ const countRules: Partial<Record<Locale, Intl.PluralRules>> = {
 };
 
 /**
- * French drops the e of "de" and "que" before a value that starts with a vowel: "En attente d’Amazon", "qu’UPS". A y
- * before a vowel is a consonant ("de Yodel"), and an h is left alone, as most names keep it aspirated.
+ * The little words a language writes otherwise before some values. French drops the e of "de" and "que" before a vowel:
+ * "En attente d’Amazon", "qu’UPS"; a y before a vowel is a consonant ("de Yodel"), and an h is left alone, as most names
+ * keep it aspirated. Italian writes "ad" before an a ("Annunciato ad Amazon"), and Ukrainian "об" before eleven ("об
+ * 11:05"). One o'clock is singular: "a la 1:10", "à 1:10", and Italian's "all’1:10", which keeps "alle 01:10".
  */
-export const FRENCH_ELISION = /(?<!\p{L})([dD]|[qQ]u)e \{\{(\w+)\}\}/gu;
-export const FRENCH_VOWEL_START = /^(?:[aeiouàâäéèêëîïôöùûüœæ]|y(?![aeiouàâäéèêëîïôöùûü]))/iu;
+const LITTLE_WORDS: Partial<Record<Locale, readonly { word: RegExp; before: RegExp; written: string }[]>> = {
+  fr: [{ word: /(?<!\p{L})([dD]|[qQ]u)e \{\{(\w+)\}\}/gu, before: /^(?:[aeiouàâäéèêëîïôöùûüœæ]|y(?![aeiouàâäéèêëîïôöùûü]))/iu, written: '’' }],
+  it: [
+    { word: /(?<![\p{L}’])([aA]) \{\{(\w+)\}\}/gu, before: /^[aàáâäå]/iu, written: 'd ' },
+    { word: /(?<!\p{L})((?:al|dal|del)?l)e \{\{(\w+)\}\}/gu, before: /^1:/u, written: '’' },
+  ],
+  es: [{ word: /(?<!\p{L})(la)s \{\{(\w+)\}\}/gu, before: /^0?1:/u, written: ' ' }],
+  pt: [{ word: /(?<!\p{L})([àa]|da)s \{\{(\w+)\}\}/gu, before: /^0?1:/u, written: ' ' }],
+  'pt-br': [{ word: /(?<!\p{L})([àa]|da)s \{\{(\w+)\}\}/gu, before: /^0?1:/u, written: ' ' }],
+  uk: [{ word: /(?<!\p{L})([оО]) \{\{(\w+)\}\}/gu, before: /^11(?!\d)/u, written: 'б ' }],
+};
+
+/**
+ * Chinese sets a space between its characters and Latin letters or digits, and none between two characters, whatever
+ * the value: "预计今天 07:00 送达", "预计明天送达", "由 DHL 派送", "由顺丰派送".
+ */
+function chineseSpaces(message: string, values: Record<string, string | number>): string {
+  const meets = (name: string, edge: RegExp) => name in values && edge.test(String(values[name]));
+  return message
+    .replace(/(?<=\p{Script=Han}) (?=\{\{(\w+)\}\})/gu, (space, name: string) => meets(name, /^\p{Script=Han}/u) ? '' : space)
+    .replace(/\{\{(\w+)\}\}( ?)(?=\p{Script=Han})/gu, (whole, name: string, space: string) =>
+      space ? meets(name, /\p{Script=Han}$/u) ? `{{${name}}}` : whole : meets(name, /[\p{Script=Latin}\d]$/u) ? `${whole} ` : whole);
+}
+
+/**
+ * A message with its values written in, its little words suited to them. A value with a full stop of its own ends the
+ * sentence with it: "a la 1:10 p. m.", not "p. m..".
+ */
+function filled(locale: Locale, message: string, values: Record<string, string | number>): string {
+  for (const { word, before, written } of LITTLE_WORDS[locale] ?? []) {
+    message = message.replace(word, (whole, head: string, name: string) =>
+      name in values && before.test(String(values[name])) ? `${head}${written}{{${name}}}` : whole);
+  }
+  if (locale === 'zh') message = chineseSpaces(message, values);
+  for (const [name, value] of Object.entries(values)) {
+    const text = String(value);
+    if (text.endsWith('.')) message = message.replaceAll(`{{${name}}}.`, () => text);
+    message = message.replaceAll(`{{${name}}}`, () => text);
+  }
+  return message;
+}
 
 /** One message of a language, with its count form and its variables filled in. */
 export function translateMessage(
@@ -47,15 +88,8 @@ export function translateMessage(
   const category = typeof count === 'number' && rules ? rules.select(count) : count === 1 ? 'one' : 'other';
   const baseKey = key.replace(/\.(one|few|many)$/, '');
   const pluralKey = `${baseKey}.${category}` as MessageKey;
-  let message: string = category !== 'other' && pluralKey in messages ? messages[pluralKey] : messages[key] ?? key;
-  if (locale === 'fr' && variables) {
-    message = message.replace(FRENCH_ELISION, (whole, head: string, name: string) =>
-      name in variables && FRENCH_VOWEL_START.test(String(variables[name])) ? `${head}’{{${name}}}` : whole);
-  }
-  for (const [name, value] of Object.entries(variables ?? {})) {
-    message = message.replaceAll(`{{${name}}}`, () => String(value));
-  }
-  return message;
+  const message = category !== 'other' && pluralKey in messages ? messages[pluralKey] : messages[key] ?? key;
+  return variables ? filled(locale, message, variables) : message;
 }
 
 /** What a question calls a parcel without a name: "Permanently delete parcel?". German writes the noun with its capital there too. */
@@ -126,8 +160,8 @@ export function deliveryWallClock(value: string, languageTag: string, use24HourT
  * 2:32 PM". The push code of the apps (`DeviceClock.swift`, `AppNotifications.kt`) and the browser (`push-sw.js`)
  * writes its times the same way.
  */
-export function withClockTime(sentence: string, time: string, use24HourTime: boolean): string {
-  return sentence.replace(use24HourTime ? '{{time}}' : /\{\{time\}\}(?: Uhr)?/, () => time);
+export function withClockTime(locale: Locale, sentence: string, time: string, use24HourTime: boolean): string {
+  return filled(locale, use24HourTime ? sentence : sentence.replace('{{time}} Uhr', '{{time}}'), { time });
 }
 
 export function localizedExpectedDelivery(

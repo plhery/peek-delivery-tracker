@@ -2,6 +2,7 @@ import 'server-only';
 
 import { DateTime } from 'luxon';
 import { activeTrackingCarrierId, carrierInfo, deliveringCarrierId, displayedCarrierId, type CarrierInfo } from '../../lib/carriers';
+import { dayAndTime } from '../../lib/format';
 import { documentLanguage, isLocale, type Locale } from '../../lib/locale';
 import { languageTags, translateMessage, withClockTime, type Translate } from '../../lib/messages';
 import { collectByWords } from '../../lib/parcelStatus';
@@ -39,9 +40,9 @@ function webAddress(value: string, name: string): URL {
 /** When the parcel arrived, as the card's corner writes it: the sentence's own day, and the same clock. */
 function cornerTime(when: DeliveredWhen, t: Translate, languageTag: string): string | null {
   switch (when.kind) {
-    case 'today': return `${capitalized(t('time.today'), languageTag)}, ${when.time}`;
-    case 'yesterday': return `${capitalized(t('time.yesterday'), languageTag)}, ${when.time}`;
-    case 'date': return `${when.date}, ${when.time}`;
+    case 'today': return dayAndTime(capitalized(t('time.today'), languageTag), when.time, languageTag);
+    case 'yesterday': return dayAndTime(capitalized(t('time.yesterday'), languageTag), when.time, languageTag);
+    case 'date': return dayAndTime(when.date, when.time, languageTag);
     case 'day': return when.date;
     default: return null;
   }
@@ -132,7 +133,7 @@ async function emailContent(input: DeliveryEmailInput, draw = drawCard): Promise
     // Whoever collected it, the carrier did not bring it: its sentence names nobody.
     sentence: lastDay ? t(deliverer ? 'email.lastDay.by' : 'email.lastDay.line', {
       carrier: deliverer?.name ?? '', date: notificationDay(lastDay, locale),
-    }) : withClockTime(t(scanned === 'collected' || !deliverer ? `email.${scanned}.line.${when.kind}` : `email.${scanned}.by.${when.kind}`, {
+    }) : withClockTime(locale, t(scanned === 'collected' || !deliverer ? `email.${scanned}.line.${when.kind}` : `email.${scanned}.by.${when.kind}`, {
       carrier: deliverer?.name ?? '', time: '{{time}}', date: 'date' in when ? when.date : '',
     }), 'time' in when ? when.time : '', use24HourTime),
     collectBy: collectBy && capitalized(collectBy, languageTag),

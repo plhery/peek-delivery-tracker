@@ -1,4 +1,5 @@
 import type { Translate } from '../../i18n';
+import { dayAndTime } from '../../lib/format';
 import { deliveryWallClock } from '../../lib/messages';
 import type { EventPlace, ParcelWithEvents, Stage } from '../../types';
 
@@ -48,7 +49,7 @@ export function appJourneyHold(step: number): number {
 /** The alert that lands with a scan worth one, its hours on the reader's clock. */
 export function appJourneyPing(step: number, { t, languageTag, use24HourTime }: { t: Translate; languageTag: string; use24HourTime: boolean }): string | null {
   const clock = (value: string) => deliveryWallClock(value, languageTag, use24HourTime);
-  if (step === 4) return `${t('stage.out_for_delivery')} · ${t('time.today')}, ${clock('13:00')}–${clock('17:00')}`;
+  if (step === 4) return `${t('stage.out_for_delivery')} · ${dayAndTime(t('time.today'), `${clock('13:00')}–${clock('17:00')}`, languageTag)}`;
   if (step === 5) return `${t('stage.delivered')} · Kiosk im Hauptbahnhof, ${clock('18:05')}`;
   return null;
 }

@@ -1,4 +1,4 @@
-import { localizedCalendarDate } from '../lib/format';
+import { ended, localizedCalendarDate, sentences } from '../lib/format';
 import { trackAction } from '../lib/analytics';
 import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { useI18n } from '../i18n';
@@ -132,7 +132,7 @@ export function Passport({ news, loading }: { news: PassportNews; loading: boole
     t(STAMP_COPY[stamp.key].explanation),
     stamp.earned ? stamp.earnedAt !== null && `${earnedLine(stamp)} · ${stamp.label || t('common.parcel')}` : stampProgress(stamp, t),
   ].filter(Boolean).join('\n');
-  const timingExplanation = `${t(stats.durationSampleCount === 1 ? 'passport.timedJourneys.one' : 'passport.timedJourneys.many', { count: stats.durationSampleCount })}. ${t('passport.timingExplanation')}`;
+  const timingExplanation = sentences(ended(t(stats.durationSampleCount === 1 ? 'passport.timedJourneys.one' : 'passport.timedJourneys.many', { count: stats.durationSampleCount }), languageTag), t('passport.timingExplanation'));
   if (loading) return <div className="passport-loading" role="status" aria-label={t('app.loadingParcels')}><div className="skeleton" /><div className="skeleton" /></div>;
 
   const stampsPage = <>

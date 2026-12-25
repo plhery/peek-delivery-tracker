@@ -1,9 +1,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   dateShowsYear,
+  ended,
+  firstOfMonth,
   localizedCalendarDate,
   localizedCalendarDateTime,
   localizedFullDate,
+  nameList,
+  sentences,
   formatDate,
   formatDateTime,
   formatExpectedDelivery,
@@ -98,6 +102,17 @@ describe('readable localized calendar dates', () => {
     expect(localizedCalendarDate(date, locale, new Date(2027, 8, 12).getTime())).toBe(`${expected} 2026`);
   });
 
+  it('writes the first of a month as the language says it', () => {
+    const first = new Date(2027, 0, 1, 14, 5);
+    const written = (tag: string) => localizedCalendarDate(first, tag, first.getTime());
+    expect([written('fr-CH'), written('pt-BR'), written('pt-PT'), written('it-CH'), written('de-CH')])
+      .toEqual(['ven 1er janv', 'sex 1º jan', 'sex 1 jan', 'ven 1 gen', 'Fr 1. Jan']);
+    expect(localizedCalendarDate(new Date(2027, 0, 11), 'fr-CH', first.getTime())).toBe('lun 11 janv');
+    expect(localizedFullDate(first, 'fr-FR')).toBe('vendredi 1er janvier 2027');
+    expect(firstOfMonth('1 janvier 2027', 'fr-CH')).toBe('1er janvier 2027');
+    expect(firstOfMonth('21 janvier 2027', 'fr-CH')).toBe('21 janvier 2027');
+  });
+
   it('writes Chinese dates with their own characters, and runs the time on after a space', () => {
     const date = new Date(2026, 8, 12, 14, 5);
     expect(localizedCalendarDate(date, 'zh-CN', date.getTime())).toBe('9月12日周六');
@@ -110,6 +125,28 @@ describe('readable localized calendar dates', () => {
     const short = (locale: string, now = date.getTime()) => localizedCalendarDate(date, locale, now, { weekday: false });
     expect([short('en-GB'), short('de-DE'), short('fr-FR'), short('ru-RU'), short('zh-CN')]).toEqual(['12 Sep', '12. Sept', '12 sept', '12 сент', '9月12日']);
     expect(short('en-GB', new Date(2027, 8, 12).getTime())).toBe('12 Sep 2026');
+  });
+});
+
+describe('sentences and names in a row', () => {
+  it('sets a space between two sentences, and none after a Chinese one', () => {
+    expect(sentences('Ask DHL or the shop.', 'Peek can’t pass an address on.')).toBe('Ask DHL or the shop. Peek can’t pass an address on.');
+    expect(sentences('请联系 DHL 或商家。', 'Peek 无法转交地址。')).toBe('请联系 DHL 或商家。Peek 无法转交地址。');
+    expect(sentences(null, 'Peek can’t pass an address on.')).toBe('Peek can’t pass an address on.');
+  });
+
+  it('ends a line with the full stop of its language, once', () => {
+    expect(ended('Today, 13:00–17:00', 'en-GB')).toBe('Today, 13:00–17:00.');
+    expect(ended('No date yet…', 'en-GB')).toBe('No date yet…');
+    expect(ended('今天 13:00–17:00', 'zh-CN')).toBe('今天 13:00–17:00。');
+    expect(ended('还没有日期。', 'zh-CN')).toBe('还没有日期。');
+  });
+
+  it('lists names, a Chinese "and" set off from Latin ones', () => {
+    expect(nameList(['DHL', 'UPS', 'DPD'], 'en-GB')).toBe('DHL, UPS and DPD');
+    expect(nameList(['DHL', 'Evri'], 'de-DE', 'disjunction')).toBe('DHL oder Evri');
+    expect(nameList(['DHL', 'UPS', 'DPD'], 'zh-CN')).toBe('DHL、UPS 和 DPD');
+    expect(nameList(['顺丰速运', 'DHL'], 'zh-CN', 'disjunction')).toBe('顺丰速运或 DHL');
   });
 });
 

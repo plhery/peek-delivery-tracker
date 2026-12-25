@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { translate } from '../../i18n';
 import de from '../../../shared/locales/de.json';
+import zh from '../../../shared/locales/zh.json';
 import type { Translate } from '../../lib/messages';
 import { testParcel } from '../../test/parcelLinks';
 import type { ParcelWithEvents, Stage } from '../../types';
@@ -26,6 +27,7 @@ const at = (day: number, hour: number, minute = 0) => new Date(2026, 9, day, hou
 const t: Translate = (key, variables) => translate('en', key, variables);
 const wording = { t, languageTag: 'en-CH', now: NOW };
 const german = { t: ((key, variables) => translate('de', key, variables, de)) as Translate, languageTag: 'de-CH', now: NOW };
+const chinese = { t: ((key, variables) => translate('zh', key, variables, zh)) as Translate, languageTag: 'zh-CN', now: NOW };
 
 function parcel(stages: [Stage, string][], overrides: Partial<ParcelWithEvents> = {}): ParcelWithEvents {
   return {
@@ -48,6 +50,15 @@ describe('what the card says under the headline', () => {
     expect(parcelDetail(window, german)).toBe('Bis Di 6. Okt');
     expect(parcelDetail(window, wording, true, true)).toBe('Today – Tue 6 Oct');
     expect(parcelDetail(moving({ expectedDeliveryFrom: '2026-10-05', expectedDelivery: '2026-10-06' }), wording)).toBe('Expected: Mon 5 Oct – Tue 6 Oct');
+  });
+
+  it('joins its lines as Chinese does, without the commas and full stops of other languages', () => {
+    const today = moving({ expectedDelivery: '2026-10-02 13:00-17:00' });
+    expect(parcelDetail(today, chinese)).toBe('今天 13:00–17:00');
+    expect(parcelTabTitle({ parcel: today }, chinese)).toBe('运输中 · 13:00–17:00');
+    expect(parcelPreviewText(today, 'DHL', chinese).description).toBe('今天 13:00–17:00。在 Peek 上跟踪它。');
+    expect(parcelDetail(parcel([['delivered', at(1, 14, 12)]]), chinese)).toBe('昨天 14:12');
+    expect(momentLabel(at(1, 14, 12), chinese)).toBe('昨天 14:12');
   });
 
   it('gives the carrier’s day while it has only the label as it gives any other', () => {
@@ -127,6 +138,7 @@ describe('what the card says under the headline', () => {
     expect(forgetDate(new Date(2026, 9, 30, 12).toISOString(), 'de-CH')).toBe('30. Okt');
     expect(forgetDate(new Date(2026, 9, 30, 12).toISOString(), 'ru-RU')).toBe('30 окт');
     expect(forgetDate(new Date(2026, 9, 30, 12).toISOString(), 'zh-CN')).toBe('10月30日');
+    expect(forgetDate(new Date(2026, 9, 1, 12).toISOString(), 'fr-CH')).toBe('1er oct');
     expect(forgetDate(null, 'en-CH')).toBeNull();
     expect(forgetDate('never', 'en-CH')).toBeNull();
   });

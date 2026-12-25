@@ -1,5 +1,6 @@
 import 'server-only';
 import { carrierInfo, displayedCarrierId, type CarrierInfo } from '../lib/carriers';
+import { sentences } from '../lib/format';
 import type { Locale } from '../lib/locale';
 import { languageTags, translateMessage, type Translate } from '../lib/messages';
 import { parcelHasCarrierUpdate } from '../lib/parcelStatus';
@@ -58,7 +59,7 @@ function samplePreview(locale: Locale, now: number): ParcelLinkPreview {
     ...parcelPreviewText(parcel, carrier.name, wording),
     // The page's title and description say what it is, not what the made-up parcel does.
     title: `${t('app.title')} — ${note}`,
-    description: `${t('sample.yours.title')} ${t('sample.yours.body')}`,
+    description: sentences(t('sample.yours.title'), t('sample.yours.body')),
     carrier,
     steps: stage ? stageMeta(stage).progress + 1 : 0,
     note,

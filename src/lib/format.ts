@@ -156,6 +156,15 @@ export function dateShowsYear(date: Date, now: number = Date.now()): boolean {
   return Math.abs(day(date) - day(today)) / 86_400_000 > NEAR_DAYS;
 }
 
+/** How a language writes the first of a month, where a bare "1" reads as a mistake: "1er janvier", "1º de janeiro". */
+const FIRST_OF_MONTH: Record<string, string> = { fr: '1er', 'pt-BR': '1º' };
+
+/** A day and its month as Intl writes them ("1 janvier 2027"), with the first of the month as the language says it. */
+export function firstOfMonth(written: string, languageTag: string): string {
+  const first = FIRST_OF_MONTH[languageTag] ?? FIRST_OF_MONTH[new Intl.Locale(languageTag).language];
+  return first ? written.replace(/(?<!\d)1(?= \p{L})/u, first) : written;
+}
+
 /**
  * Compact calendar dates with explicit weekdays and months: "Sat 12 Sep", "Sa 12. Sept", "sam 12 sept", and the year
  * after them when it is needed (`dateShowsYear`): "Sat 12 Sep 2025". Names keep the language's own case, since the date
@@ -171,12 +180,33 @@ export function localizedCalendarDate(date: Date, languageTag: string, now: numb
   const index = (type: Intl.DateTimeFormatPartTypes) => parts.findIndex((entry) => entry.type === type);
   const part = (type: Intl.DateTimeFormatPartTypes) => parts[index(type)]!.value.replaceAll('.', '');
   const dayPeriod = parts[index('day') + 1]?.value.startsWith('.') ? '.' : '';
-  return `${weekday ? `${part('weekday')} ` : ''}${part('day')}${dayPeriod} ${part('month')}${withYear ? ` ${date.getFullYear()}` : ''}`;
+  const day = firstOfMonth(`${part('day')}${dayPeriod} ${part('month')}`, languageTag);
+  return `${weekday ? `${part('weekday')} ` : ''}${day}${withYear ? ` ${date.getFullYear()}` : ''}`;
 }
 
 /** A day and a time on it: "tomorrow, 09:00–12:00". Chinese runs them together with a space: "明天 09:00–12:00". */
 export function dayAndTime(day: string, time: string, languageTag: string): string {
   return new Intl.Locale(languageTag).language === 'zh' ? `${day} ${time}` : `${day}, ${time}`;
+}
+
+/** Sentences one after another. Chinese sets no space after its own full stop or question mark. */
+export function sentences(...parts: readonly (string | null | undefined)[]): string {
+  return parts.filter(Boolean).join(' ').replace(/(?<=[。？！]) /g, '');
+}
+
+/** A line as a sentence, with the full stop of its language unless it ends one already. */
+export function ended(line: string, languageTag: string): string {
+  return /[.!?…。！？]$/.test(line) ? line : `${line}${languageTag.startsWith('zh') ? '。' : '.'}`;
+}
+
+/** Names as a list in the reader's language: "DHL, UPS and DPD". Chinese sets its "and" and "or" off from Latin names. */
+export function nameList(names: readonly string[], languageTag: string, type: 'conjunction' | 'disjunction' = 'conjunction'): string {
+  return new Intl.ListFormat(languageTag, { type }).formatToParts(names).map(({ type: part, value }, index, all) => {
+    if (part === 'element' || !/^\p{Script=Han}$/u.test(value)) return value;
+    const before = /[\p{Script=Latin}\d]$/u.test(all[index - 1]?.value ?? '');
+    const after = /^[\p{Script=Latin}\d]/u.test(all[index + 1]?.value ?? '');
+    return `${before ? ' ' : ''}${value}${after ? ' ' : ''}`;
+  }).join('');
 }
 
 /**
@@ -203,7 +233,7 @@ export function localizedCalendarDateTime(date: Date, languageTag: string, use24
  * 2024, 14:32", "2024年11月28日星期四 14:32".
  */
 export function localizedFullDate(date: Date, languageTag: string, time?: { use24HourTime: boolean }): string {
-  const day = new Intl.DateTimeFormat(languageTag, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(date);
+  const day = firstOfMonth(new Intl.DateTimeFormat(languageTag, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(date), languageTag);
   return time ? dayAndTime(day, localizedClockTime(date, languageTag, time.use24HourTime), languageTag) : day;
 }
 

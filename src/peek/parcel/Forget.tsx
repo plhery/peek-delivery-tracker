@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { Icon } from '../../components/Icon';
 import { useI18n, type MessageKey } from '../../i18n';
 import { trackAction } from '../../lib/analytics';
+import { sentences } from '../../lib/format';
 import { useQuestionDialog } from '../../lib/modal';
 import { useSite } from '../../SiteContext';
 import { LandingIcon } from '../landing/glyphs';
@@ -89,7 +90,7 @@ export function ForgetDialog({ onForget, onCancel, arrived }: {
   return <dialog ref={dialog} className="delete-parcel-dialog" aria-labelledby="peekp-forget-title" aria-describedby="peekp-forget-body"
     onCancel={(event) => { event.preventDefault(); if (!working) onCancel(); }}>
     <h2 id="peekp-forget-title">{t(arrived ? 'alerts.have.title' : 'link.forget.title')}</h2>
-    <p id="peekp-forget-body">{arrived ? [arrived.forgetLine, t('alerts.have.body')].filter(Boolean).join(' ') : t('link.forget.body')}</p>
+    <p id="peekp-forget-body">{arrived ? sentences(arrived.forgetLine, t('alerts.have.body')) : t('link.forget.body')}</p>
     {error && <p className="sheet__error" role="alert">{t(error)}</p>}
     <div className="delete-parcel-dialog__actions">
       <button type="button" className="button button--secondary" onClick={onCancel} disabled={working} ref={cancel}>{t(arrived ? 'alerts.have.keep' : 'common.cancel')}</button>

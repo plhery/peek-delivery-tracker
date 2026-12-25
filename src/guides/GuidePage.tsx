@@ -1,5 +1,6 @@
 import type { GuideLink } from '../generated/guides';
 import { documentLanguage, languagePath, type GuideLanguage, type Locale, type PageLanguage } from '../lib/locale';
+import { firstOfMonth } from '../lib/format';
 import { languageTags, type Translate } from '../lib/messages';
 import { GuideBody } from './GuideBody';
 import type { CheckerWords } from './NumberChecker';
@@ -11,10 +12,10 @@ import { guidePath } from './paths';
 /** Words a reader gets through in a minute. */
 const READING_PACE = 220;
 
-/** A day as its language writes it. French writes the first of a month "1er", which Intl does not. */
+/** A day as its language writes it. */
 function day(iso: string, locale: Locale): string {
-  return new Intl.DateTimeFormat(languageTags[locale], { dateStyle: 'long', timeZone: 'UTC' }).formatToParts(new Date(`${iso}T00:00:00Z`))
-    .map(({ type, value }) => (locale === 'fr' && type === 'day' && value === '1' ? '1er' : value)).join('');
+  const written = new Intl.DateTimeFormat(languageTags[locale], { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
+  return firstOfMonth(written, languageTags[locale]);
 }
 
 /** When a page's facts were last checked, and how long it takes to read. */

@@ -78,6 +78,8 @@ describe('deliveryEmailContent', () => {
     // German's "Uhr" goes with the 24-hour clock alone.
     expect(sentence((await deliveryEmailContent(input({ locale: 'de', clock: '24' }))).text)).toContain(' um 14:12 Uhr ');
     expect(sentence((await deliveryEmailContent(input({ locale: 'de', clock: '12' }))).text)).toMatch(/ um 2:12\sPM zugestellt\.$/);
+    // Spanish ends its hour with a full stop, which ends the sentence too.
+    expect(sentence((await deliveryEmailContent(input({ locale: 'es', clock: '12' }))).text)).toMatch(/ hoy a las 2:12\sp\.\sm\.$/);
     await deliveryEmailContent(input({ clock: '24', distance: 'km' }));
     expect(cardInput()).toMatchObject({ when: 'Today, 14:12', distanceUnit: 'km' });
     await deliveryEmailContent(input({ clock: null, distance: null }));

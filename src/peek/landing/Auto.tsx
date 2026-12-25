@@ -11,6 +11,7 @@ import type { LandingPart } from '../../lib/analytics';
 import { androidAppLink } from '../../lib/androidTest';
 import { appStoreLink } from '../../lib/appStore';
 import { shopPlatformBrand } from '../../lib/carrierBrand';
+import { nameList } from '../../lib/format';
 import { SHOPS, type ShopId } from '../../lib/shops';
 import type { StoreApp } from '../../lib/storeApps';
 import { useAppStore, useSite } from '../../SiteContext';
@@ -208,7 +209,7 @@ export function Auto() {
       {assistants && <Way part="auto-assistant" picture={<ChatPicture />} icon={<PeekAiSparkle />} title={t('landing.auto.assistant.title')}
         body={t('landing.auto.assistant.body')} links={[{ href: assistantsPath(locale), label: t('landing.auto.assistant.more') }]} />}
       {shops.length > 0 && <Way part="auto-shops" picture={<ShopsPicture shops={shops} />} icon={<Icon name="storefront" />} title={t('landing.auto.shops.title')}
-        body={t('landing.auto.shops.body', { shops: new Intl.ListFormat(languageTag, { type: 'disjunction' }).format(shops.map((shop) => SHOPS[shop])) })} links={apps} />}
+        body={t('landing.auto.shops.body', { shops: nameList(shops.map((shop) => SHOPS[shop]), languageTag, 'disjunction') })} links={apps} />}
     </div>
   </section>;
 }

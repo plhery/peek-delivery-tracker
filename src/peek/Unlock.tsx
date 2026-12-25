@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { Icon } from '../components/Icon';
 import { SignInScreen } from '../components/SignInScreen';
 import { useI18n, type MessageKey } from '../i18n';
+import { sentences } from '../lib/format';
 import { useSheetDialog } from '../lib/modal';
 import { signInsFor } from '../lib/signInWish';
 import type { SignInMethods } from './session';
@@ -28,7 +29,7 @@ export function UnlockSheet({ reason, methods, before, onClose }: {
   const { t } = useI18n();
   const close = useRef<HTMLButtonElement>(null);
   const [dialog, dismiss] = useSheetDialog<HTMLDivElement>(true, onClose, close);
-  const what = `${t(REASONS[reason])} ${t('unlock.comes')}`;
+  const what = sentences(t(REASONS[reason]), t('unlock.comes'));
 
   return createPortal(<div className="sheet-backdrop" onClick={dismiss}>
     <div ref={dialog} className="sheet peek-unlock" role="dialog" aria-modal="true" aria-labelledby="peek-unlock-title" tabIndex={-1} onClick={(event) => event.stopPropagation()}>

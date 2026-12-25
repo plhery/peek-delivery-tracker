@@ -9,6 +9,7 @@ import { everyCarrierPages } from '../lib/carrierPagesCode';
 import { carrierInfo, parcelTrackingLinks } from '../lib/carriers';
 import { resetDeliveryFactsShown } from '../lib/deliveryFactsShown';
 import { resetDeliveryRequestShown } from '../lib/deliveryRequestShown';
+import { localizedCalendarDateTime } from '../lib/format';
 import { withoutPages } from '../test/carrierHelp';
 import type { ParcelWithEvents } from '../types';
 
@@ -551,6 +552,15 @@ describe('shipment details', () => {
     // A server from before checked_at: the last check.
     show({ lastSyncedAt: minutesAgo(2) });
     expect(screen.getByText('Last checked: 2 min ago')).toBeInTheDocument();
+  });
+
+  it('writes the next check’s day as the rest of the page writes its days', () => {
+    const next = new Date();
+    next.setDate(next.getDate() + 1);
+    next.setHours(18, 0, 0, 0);
+    show({ lastSyncedAt: new Date().toISOString(), nextCheckAt: next.toISOString() });
+    expect(screen.getByText(`Next check after ${localizedCalendarDateTime(next, 'en-GB', true)}`)).toBeInTheDocument();
+    expect(localizedCalendarDateTime(next, 'en-GB', true)).toMatch(/^[A-Z][a-z]{2} \d{1,2} [A-Z][a-z]{2,3}(?: \d{4})?, 18:00$/);
   });
 
   it('says when the parcel’s own carrier found no parcel with its postcode, and opens the editor to change it', async () => {

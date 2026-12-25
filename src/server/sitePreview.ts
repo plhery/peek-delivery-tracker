@@ -1,4 +1,5 @@
 import 'server-only';
+import { sentences } from '../lib/format';
 import type { Locale } from '../lib/locale';
 import { translateMessage, type Translate } from '../lib/messages';
 import { peekPicturePath } from '../lib/peekPicture';
@@ -22,7 +23,7 @@ export function siteTitle(t: Translate): string {
 
 /** The landing's title: the question it answers, then what Peek is, in the words someone searching for one types. */
 export function landingTitle(t: Translate): string {
-  return `${t('app.title')} — ${t('peek.title')} ${t('preview.landing.tagline')}`;
+  return `${t('app.title')} — ${sentences(t('peek.title'), t('preview.landing.tagline'))}`;
 }
 
 /** Peek's own picture in a language, as a preview links it. */

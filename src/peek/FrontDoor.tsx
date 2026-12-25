@@ -13,6 +13,7 @@ import { clearSharedParcelInput, readSharedParcel } from '../lib/shareTarget';
 import { carrierBrand } from '../lib/carrierBrand';
 import { catalogCode } from '../lib/catalogCode';
 import { pasteClipboard } from '../lib/clipboard';
+import { sentences } from '../lib/format';
 import { whenIdle } from '../lib/idle';
 import { focusClickedButton } from '../lib/modal';
 import { useTabTitle } from '../lib/tabTitle';
@@ -241,7 +242,7 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
 
   // The tab asks the page's question, in the reader's language. Whatever follows the landing is the app again;
   // a page over the door names the tab itself.
-  useTabTitle(covered ? null : `${t('app.title')} — ${t('peek.title')} ${t('preview.landing.tagline')}`, `${t('app.title')} — ${t('app.tagline')}`);
+  useTabTitle(covered ? null : `${t('app.title')} — ${sentences(t('peek.title'), t('preview.landing.tagline'))}`, `${t('app.title')} — ${t('app.tagline')}`);
 
   // The field is the browser's own until what reads it is here: what was typed meanwhile is read once, and tracked if
   // Enter was pressed.

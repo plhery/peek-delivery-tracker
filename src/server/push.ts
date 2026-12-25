@@ -13,7 +13,7 @@ import webpush from 'web-push';
 import { countryName, trackingPlace } from 'universal-parcel-scraper/app';
 import { locatePlace } from 'universal-parcel-scraper/places';
 import { CARRIER_CAPABILITIES, type ApiParcelAlertPreset } from '../generated/apiContract';
-import { dayAndTime } from '../lib/format';
+import { dayAndTime, firstOfMonth } from '../lib/format';
 import { catalogLanguage, tagLocale, type Locale } from '../lib/locale';
 import { deliveryWallClock, languageTags, translateMessage, withClockTime } from '../lib/messages';
 import { collectByWords } from '../lib/parcelStatus';
@@ -117,7 +117,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     title_back: 'Wieder beim Absender',
     body_update: 'tippe, um zu sehen, was sich getan hat',
     body_pending: 'wartet auf den ersten Scan des Paketdienstes',
-    body_registered: 'der Paketdienst hat es noch nicht',
+    body_registered: 'der Paketdienst hat das Paket noch nicht',
     body_accepted: 'und los geht’s',
     body_in_transit: 'wieder ein Stück näher',
     body_customs: '{{site}} behält es im Auge',
@@ -209,7 +209,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     title_back: 'Tornato al mittente',
     body_update: 'tocca per vedere cos’è cambiato',
     body_pending: 'in attesa della prima scansione del corriere',
-    body_registered: 'il corriere non ce l’ha ancora',
+    body_registered: 'il corriere non ha ancora il pacco',
     body_accepted: 'si parte',
     body_in_transit: 'un passo più vicino',
     body_customs: '{{site}} lo tiene d’occhio',
@@ -276,11 +276,11 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     eta_date: 'llega el {{date}}',
     eta_changed_day: 'ahora llega {{date}}',
     eta_changed_date: 'ahora llega el {{date}}',
-    eta_by_day: 'llega para {{date}}',
-    eta_by_date: 'llega para el {{date}}',
+    eta_by_day: 'llega a más tardar {{date}}',
+    eta_by_date: 'llega a más tardar el {{date}}',
     eta_window: 'llega entre el {{from}} y el {{to}}',
-    eta_changed_by_day: 'ahora llega para {{date}}',
-    eta_changed_by_date: 'ahora llega para el {{date}}',
+    eta_changed_by_day: 'ahora llega a más tardar {{date}}',
+    eta_changed_by_date: 'ahora llega a más tardar el {{date}}',
     eta_changed_window: 'ahora llega entre el {{from}} y el {{to}}',
   },
   pt: {
@@ -301,7 +301,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     title_back: 'Regressou ao remetente',
     body_update: 'toca para ver as novidades',
     body_pending: 'à espera do primeiro registo da transportadora',
-    body_registered: 'a transportadora ainda não a tem',
+    body_registered: 'a transportadora ainda não tem a encomenda',
     body_accepted: 'a viagem começou',
     body_in_transit: 'um passo mais perto',
     body_customs: 'o {{site}} está de olho nela',
@@ -460,10 +460,10 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     eta_date: 'прибудет {{date}}',
     eta_changed_day: 'теперь прибудет {{date}}',
     eta_changed_date: 'теперь прибудет {{date}}',
-    eta_by_day: 'прибудет до {{date}}',
+    eta_by_day: 'прибудет до {{date}} включительно',
     eta_by_date: 'прибудет до {{date}}',
     eta_window: 'прибудет с {{from}} по {{to}}',
-    eta_changed_by_day: 'теперь прибудет до {{date}}',
+    eta_changed_by_day: 'теперь прибудет до {{date}} включительно',
     eta_changed_by_date: 'теперь прибудет до {{date}}',
     eta_changed_window: 'теперь прибудет с {{from}} по {{to}}',
   },
@@ -488,7 +488,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     body_registered: 'служба доставки ще не отримала посилку',
     body_accepted: 'вирушила в дорогу',
     body_in_transit: 'ще на крок ближче',
-    body_customs: '{{site}} стежить за нею',
+    body_customs: '{{site}} стежить за ситуацією',
     body_exception: 'служба доставки повідомила про проблему. Натисніть, щоб дізнатися, що робити.',
     body_out_for_delivery: 'майже на місці',
     body_ready_for_pickup: 'чекає в пункті видачі',
@@ -506,10 +506,10 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     eta_date: 'прибуде {{date}}',
     eta_changed_day: 'тепер прибуде {{date}}',
     eta_changed_date: 'тепер прибуде {{date}}',
-    eta_by_day: 'прибуде до {{date}}',
+    eta_by_day: 'прибуде до {{date}} включно',
     eta_by_date: 'прибуде до {{date}}',
     eta_window: 'прибуде з {{from}} по {{to}}',
-    eta_changed_by_day: 'тепер прибуде до {{date}}',
+    eta_changed_by_day: 'тепер прибуде до {{date}} включно',
     eta_changed_by_date: 'тепер прибуде до {{date}}',
     eta_changed_window: 'тепер прибуде з {{from}} по {{to}}',
   },
@@ -545,18 +545,18 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     body_returned: '快递公司已将它退回',
     body_back: '退回已完成',
     delivered_time: '已于 {{time}} 送达',
-    delivered_date: '已于 {{date}} {{time}} 送达',
+    delivered_date: '已于{{date}} {{time}} 送达',
     collected_time: '已于 {{time}} 取件',
-    collected_date: '已于 {{date}} {{time}} 取件',
+    collected_date: '已于{{date}} {{time}} 取件',
     eta_day: '预计送达：{{date}}',
     eta_date: '预计送达：{{date}}',
     eta_changed_day: '预计送达改为：{{date}}',
     eta_changed_date: '预计送达改为：{{date}}',
     eta_by_day: '预计最晚{{date}}送达',
-    eta_by_date: '预计{{date}}前送达',
+    eta_by_date: '预计最晚{{date}}送达',
     eta_window: '预计{{from}}至{{to}}送达',
     eta_changed_by_day: '预计送达改为：最晚{{date}}',
-    eta_changed_by_date: '预计送达改为：{{date}}前',
+    eta_changed_by_date: '预计送达改为：最晚{{date}}',
     eta_changed_window: '预计送达改为：{{from}}至{{to}}',
   },
 };
@@ -707,14 +707,9 @@ function appWord(locale: Locale, key: string): string | undefined {
   return Object.hasOwn(messages, key) ? messages[key] : undefined;
 }
 
-/** How a language writes the first of a month where a bare "1" reads as a mistake. */
-const FIRST_OF_MONTH: Partial<Record<Locale, string>> = { fr: '1er', 'pt-br': '1º' };
-
 /** A day of the year as a sentence names it: "9 October", without the year. */
 export function notificationDay(day: DateTime, locale: Locale): string {
-  const written = day.setLocale(languageTags[locale]).toLocaleString({ day: 'numeric', month: 'long' });
-  const first = FIRST_OF_MONTH[locale];
-  return first ? written.replace(/^1(?= )/, first) : written;
+  return firstOfMonth(day.setLocale(languageTags[locale]).toLocaleString({ day: 'numeric', month: 'long' }), languageTags[locale]);
 }
 
 interface ExpectedDelivery {
@@ -849,7 +844,7 @@ function deliveredMessage(row: JsonObject, locale: Locale, now: number, use24Hou
 
   const sameDay = delivered.toISODate() === current.toISODate();
   const template = sameDay ? sentences.time : sentences.date;
-  return withClockTime(template, deliveryWallClock(delivered.toFormat('HH:mm'), languageTags[locale], use24HourTime), use24HourTime)
+  return withClockTime(locale, template, deliveryWallClock(delivered.toFormat('HH:mm'), languageTags[locale], use24HourTime), use24HourTime)
     .replace('{{date}}', notificationDay(delivered, locale));
 }
 

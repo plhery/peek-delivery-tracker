@@ -1,4 +1,4 @@
-import { localizedClockTime, scanDate } from '../../lib/format';
+import { dayAndTime, ended, firstOfMonth, localizedClockTime, scanDate, sentences } from '../../lib/format';
 import {
   deliveryWindowOpen,
   localizedDeliveryDate,
@@ -52,7 +52,7 @@ export function momentLabel(at: string | Pick<TrackingEvent, 'occurredAt' | 'day
   const { date, timed } = when;
   if (!timed) return localizedDeliveryDate(date, t, languageTag, now);
   return sameDay(date, new Date(now)) ? localizedClockTime(date, languageTag, use24HourTime)
-    : `${localizedDeliveryDate(date, t, languageTag, now)}, ${localizedClockTime(date, languageTag, use24HourTime)}`;
+    : dayAndTime(localizedDeliveryDate(date, t, languageTag, now), localizedClockTime(date, languageTag, use24HourTime), languageTag);
 }
 
 /**
@@ -98,7 +98,7 @@ export function parcelDetail(parcel: ParcelWithEvents, wording: Wording, clockTi
   if (stage === 'delivered' || stage === 'returned') {
     if (!dated) return null;
     const day = capitalized(localizedDeliveryDate(dated, t, languageTag, now), languageTag);
-    return clockTime && when?.timed ? `${day}, ${localizedClockTime(dated, languageTag, use24HourTime)}` : day;
+    return clockTime && when?.timed ? dayAndTime(day, localizedClockTime(dated, languageTag, use24HourTime), languageTag) : day;
   }
   const estimate = parcelDeliveryEstimate(parcel, now);
   if (estimate) return estimateLine(parcel, estimate, wording, wholeWindow);
@@ -140,7 +140,7 @@ export function forgetDate(forgetAt: string | null, languageTag: string): string
   const part = (type: Intl.DateTimeFormatPartTypes) => parts[index(type)]!.value.replaceAll('.', '');
   // German writes "30. Okt"; names keep the language's own case.
   const dayPeriod = parts[index('day') + 1]?.value.startsWith('.') ? '.' : '';
-  return `${part('day')}${dayPeriod} ${part('month')}`;
+  return firstOfMonth(`${part('day')}${dayPeriod} ${part('month')}`, languageTag);
 }
 
 export interface Freshness {
@@ -200,7 +200,7 @@ function shortEstimate(parcel: ParcelWithEvents, wording: Wording): string | nul
   const estimate = parcelDeliveryEstimate(parcel, now);
   if (!estimate) return null;
   const text = localizedDeliveryEstimate(parcel.expectedDeliveryFrom, estimate, t, languageTag, now, use24HourTime);
-  const today = `${t('time.today')}, `;
+  const today = dayAndTime(t('time.today'), '', languageTag);
   // A day says it is expected: after the stage, a bare one reads as the day the parcel came.
   return text.startsWith(today) ? text.slice(today.length) : t('parcel.expectedDay', { date: text });
 }
@@ -237,7 +237,7 @@ export function parcelPreviewText(parcel: ParcelWithEvents, carrierName: string,
     headline,
     detail,
     title: `${headline} · ${carrierName}`,
-    description: detail ? `${detail}${/[.!?…]$/.test(detail) ? '' : '.'} ${follow}` : follow,
+    description: detail ? sentences(ended(detail, wording.languageTag), follow) : follow,
   };
 }
 
@@ -267,5 +267,5 @@ export function giftPreviewText(parcel: ParcelWithEvents, wording: Wording): { t
   const headline = wording.t('share.gift.headline');
   const detail = giftArrival(parcel, wording);
   const follow = wording.t('link.preview.follow');
-  return { headline, detail, title: headline, description: detail ? `${detail}${/[.!?…]$/.test(detail) ? '' : '.'} ${follow}` : follow };
+  return { headline, detail, title: headline, description: detail ? sentences(ended(detail, wording.languageTag), follow) : follow };
 }

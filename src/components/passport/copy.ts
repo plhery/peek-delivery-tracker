@@ -1,4 +1,4 @@
-import { dateShowsYear } from '../../lib/format';
+import { dateShowsYear, firstOfMonth } from '../../lib/format';
 import type { StampKey, StampProgress } from '../../lib/passport';
 import type { MessageKey, Translate } from '../../i18n';
 
@@ -28,12 +28,12 @@ export const STAMP_COPY: Record<StampKey, { title: MessageKey; explanation: Mess
 /** The day a stamp was earned, as it is written under it: "12 Aug", with the year when it is not this one's. */
 export function stampDay(at: number, languageTag: string, now = Date.now()): string {
   const date = new Date(at);
-  return new Intl.DateTimeFormat(languageTag, { day: 'numeric', month: 'short', ...(dateShowsYear(date, now) && { year: 'numeric' }) }).format(date);
+  return firstOfMonth(new Intl.DateTimeFormat(languageTag, { day: 'numeric', month: 'short', ...(dateShowsYear(date, now) && { year: 'numeric' }) }).format(date), languageTag);
 }
 
 /** The day in full, for the stamp's details and a screen reader: "12 August 2026". */
 export function stampFullDay(at: number, languageTag: string): string {
-  return new Intl.DateTimeFormat(languageTag, { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(at));
+  return firstOfMonth(new Intl.DateTimeFormat(languageTag, { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(at)), languageTag);
 }
 
 /** How far an unearned stamp has come: "3 of 5", or "Not yet" for one a single parcel earns. */

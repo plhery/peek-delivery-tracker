@@ -11,7 +11,8 @@
  * that carrier's home clock. A scan's stage is read again from
  * what its source's status map says of its code and wording (`statusMapAnswer`): a stage the map
  * now gives otherwise, a notice the map says keeps the stage it had, which takes the stage its
- * adapter gave the source's scan before it and is stored as the sync stores it (`scanStages`:
+ * adapter gave the source's scan before it, or a universal provider's that of the parcel's newest scan before it
+ * (`stageBeforeNotice`), and is stored as the sync stores it (`scanStages`:
  * pending after the delivery round, and marked one where its stage stays), and, where the map knows neither, the wording rules for a
  * scan its adapter gave no stage. A scan its adapter gave the stage of the scan before it, with no
  * source of its own, keeps it whatever the map says of its code. A registration dated over a minute after the answer's
@@ -174,6 +175,7 @@ const VALID_STAGES = new Set<string>(STAGES);
 /** Stages past the label, as the sync's `rereadStage` counts progress. */
 const PROGRESS_STAGES = new Set<string>(STAGES.filter((stage) => stage !== 'pending' && stage !== 'registered'));
 const HELD_STAGES = new Set(['delivered', 'returned', 'exception']);
+const FINAL_STAGES = new Set(['delivered', 'returned']);
 /** The stages of a parcel on its way, which the sync keeps over an acceptance (`stageToSave`, trackingSync.ts). */
 const ON_THE_WAY = new Set(['in_transit', 'customs', 'out_for_delivery', 'failed_attempt', 'ready_for_pickup']);
 
@@ -397,6 +399,19 @@ function replayedClocks(parcel: StoredParcel, source: string, ordered: StoredSca
   });
 }
 
+/**
+ * The stage a universal provider's notice keeps where the newest scan before it is another source's, null where it is
+ * the provider's own: the sync stores none of the provider's copies of the carrier's scans, so the scan its answer
+ * listed before the notice can be stored as the carrier's alone.
+ */
+function stageBeforeNotice(parcel: StoredParcel, ordered: readonly StoredScan[], notice: StoredScan): string | null {
+  if (!text(notice.raw[UNIVERSAL_PROVIDER])) return null;
+  const at = Date.parse(notice.occurredAt);
+  const before = parcel.events.filter((scan) => scan.stage !== 'pending' && !['app', 'shop'].includes(sourceOf(scan)) && Date.parse(scan.occurredAt) < at)
+    .reduce<StoredScan | null>((newest, scan) => (newest && Date.parse(newest.occurredAt) >= Date.parse(scan.occurredAt) ? newest : scan), null);
+  return before && !ordered.includes(before) ? before.stage : null;
+}
+
 function replayedStages(parcel: StoredParcel, source: string, ordered: StoredScan[]): StageChange[] {
   // What the adapter would give each scan, as the sync reads the answer: its stage and how it came by it.
   const scans: JsonObject[] = [];
@@ -427,8 +442,11 @@ function replayedStages(parcel: StoredParcel, source: string, ordered: StoredSca
     } else if (answer.kind === 'intentional_gap' && KEEPS_STAGE.test(answer.note)) {
       // A notice stored as one kept the stage its adapter saw before it, which the stored rows may not show; pending is
       // no stage kept (keptNotices). One whose order among the scans of its instant is not known keeps the stage it has.
-      if (!(declared && declared !== 'pending' && scan.raw.stage_source === 'none') && !unordered(scan)) {
-        [given, reason] = [{ stage: previous ?? 'registered', stage_source: 'none' }, 'notice'];
+      // After another source's delivery or return it keeps the stage it has too: it is no second one.
+      const before: string | null = stageBeforeNotice(parcel, ordered, scan) ?? previous;
+      if (!(declared && declared !== 'pending' && scan.raw.stage_source === 'none') && !unordered(scan)
+        && !(before !== previous && FINAL_STAGES.has(String(before)))) {
+        [given, reason] = [{ stage: before ?? 'registered', stage_source: 'none' }, 'notice'];
       }
     } else if (answer.kind === 'unknown' && !declared && wording.source !== 'none') {
       reason = 'wording';

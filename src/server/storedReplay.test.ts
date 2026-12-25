@@ -48,6 +48,23 @@ describe('stored scan replay', () => {
     expect(changes).toEqual([expect.objectContaining({ row: 'read', from: 'in_transit', to: 'registered', reason: 'notice', stageSource: 'none' })]);
   });
 
+  it("gives a provider's notice the stage of the carrier's scan before it, as the provider's copy of that scan is not stored", () => {
+    const relayed = { universal_provider: 'Track123', stage_source: 'none' };
+    const replayed = (...events: StoredScan[]) => replayParcel(parcel(
+      scan('data', 'dpd-fr', '2026-10-18T10:00:00Z', 'registered', 'Fixture data scan', { stage: 'registered' }),
+      ...events, scan('notice', 'unknown', '2026-10-20T08:00:00Z', 'pending', 'Your collection request has been registered', relayed),
+    )).filter((change) => change.row === 'notice');
+    const waiting = scan('waiting', 'dpd-fr', '2026-10-19T10:00:00Z', 'ready_for_pickup', 'Fixture waiting scan', { stage: 'ready_for_pickup' });
+    const told = scan('told', 'unknown', '2026-10-18T12:00:00Z', 'accepted', 'Fixture accepted scan', { ...relayed, stage: 'accepted' });
+
+    expect(replayed(waiting)).toEqual([expect.objectContaining({ from: 'pending', to: 'ready_for_pickup', reason: 'notice', stageSource: 'none' })]);
+    // The provider's own older row doesn't hide the carrier's newer one, and its newer one stands.
+    expect(replayed(told, waiting)).toEqual([expect.objectContaining({ to: 'ready_for_pickup' })]);
+    expect(replayed(waiting, { ...told, occurredAt: '2026-10-19T12:00:00Z' })).toEqual([expect.objectContaining({ to: 'accepted' })]);
+    // After the carrier's delivery it is no second delivery: it stays as it is.
+    expect(replayed(waiting, scan('done', 'dpd-fr', '2026-10-19T14:00:00Z', 'delivered', 'Fixture delivered scan', { stage: 'delivered' }))).toEqual([]);
+  });
+
   it('reads a notice the map says moves nothing as one that keeps the stage of the scan before it', () => {
     // SZCTC's record of the parcel's data: no scan, so it moves nothing; stored in transit by a release before Peek read it so.
     const changes = replayParcel(parcel(

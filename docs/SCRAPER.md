@@ -288,7 +288,8 @@ provider's copy, the one the row names or else the parcel's own, outranks the wo
 map, as the provider's reading does. A scan its adapter gave the stage of the scan
 before it, with no source of its own (Chronopost's RB), keeps it. The scan before is the one its source listed
 before it (`tie_order`) among scans of one instant; where the stored rows cannot tell, such a scan or notice keeps
-its stage. A registration dated over a minute after the
+its stage. A universal provider's notice takes the stage of the parcel's newest scan before it, the carrier's
+included, as the provider's copies of the carrier's scans are not stored. A registration dated over a minute after the
 answer's first movement (a partner's label) is in transit, as the scraper reads each answer; one the sync
 stored, or whose source answered, since Peek ran a release that reads it so keeps that answer's reading by
 design, as the carrier may no longer list the movement before it and the next check would undo the change; one

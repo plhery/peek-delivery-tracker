@@ -3217,6 +3217,7 @@ describe('persistent tracking routing', () => {
     expect(universal).toHaveBeenCalledWith('Ship24', 'TEST1234', expect.any(Number), '8000', null, null);
   });
   it('gives universal providers the parcel carrier\'s zone for scans without a trustworthy one', async () => {
+    fixedPlan('Ship24', '17TRACK');
     const { router, direct, universal } = setup(); direct.mockRejectedValue(new Error('carrier down'));
     await router.fetch(parcel({ carrier: 'dpd' }), false);
     expect(universal).toHaveBeenCalledWith('Ship24', 'TEST1234', expect.any(Number), null, 'Europe/Zurich', 'dpd');

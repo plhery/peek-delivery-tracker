@@ -256,7 +256,7 @@ end;
 $$;
 
 -- What each provider had for a carrier's parcels: each parcel once, a miss only where another provider had history.
-insert into public.tracking_provider_health(provider) values ('ParcelsApp'), ('Ship24'), ('UPU') on conflict do nothing;
+insert into public.tracking_provider_health(provider) values ('Postal Ninja'), ('Ship24'), ('UPU') on conflict do nothing;
 insert into public.packages(id, user_id, tracking_number, carrier, current_stage, sync_status, carrier_data) values
   ('96000000-0000-0000-0000-000000000011', '10000000-0000-0000-0000-000000000001', 'COVERAGE0001', 'purolator', 'in_transit', 'ok', '{}'),
   ('96000000-0000-0000-0000-000000000012', '10000000-0000-0000-0000-000000000001', 'COVERAGE0002', 'purolator', 'in_transit', 'ok', '{}'),
@@ -265,23 +265,23 @@ insert into public.packages(id, user_id, tracking_number, carrier, current_stage
   ('96000000-0000-0000-0000-000000000014', '10000000-0000-0000-0000-000000000001', 'COVERAGE0004', 'unknown', 'in_transit', 'ok', '{}'),
   ('96000000-0000-0000-0000-000000000015', '10000000-0000-0000-0000-000000000001', 'COVERAGE0005', 'purolator', 'in_transit', 'ok', '{}');
 insert into public.tracking_sync_attempts (package_id, trigger, configured_carrier, outcome, current_step, started_at, completed_at, lookups) values
-  -- Ship24 had nothing for a parcel ParcelsApp knew, at two checks: one parcel each.
-  ('96000000-0000-0000-0000-000000000011', 'scheduled', 'purolator', 'updated', 'complete', now() - interval '2 days', now(), '{"purolator":"error","Ship24":"no_history","ParcelsApp":"success"}'),
-  ('96000000-0000-0000-0000-000000000011', 'scheduled', 'purolator', 'unchanged', 'complete', now() - interval '1 day', now(), '{"purolator":"error","Ship24":"not_found","ParcelsApp":"success"}'),
+  -- Ship24 had nothing for a parcel Postal Ninja knew, at two checks: one parcel each.
+  ('96000000-0000-0000-0000-000000000011', 'scheduled', 'purolator', 'updated', 'complete', now() - interval '2 days', now(), '{"purolator":"error","Ship24":"no_history","Postal Ninja":"success"}'),
+  ('96000000-0000-0000-0000-000000000011', 'scheduled', 'purolator', 'unchanged', 'complete', now() - interval '1 day', now(), '{"purolator":"error","Ship24":"not_found","Postal Ninja":"success"}'),
   -- Only the carrier answered: no provider had the parcel, which says nothing of either.
-  ('96000000-0000-0000-0000-000000000012', 'scheduled', 'purolator', 'unchanged', 'complete', now() - interval '2 days', now(), '{"purolator":"success","Ship24":"no_history","ParcelsApp":"not_found"}'),
+  ('96000000-0000-0000-0000-000000000012', 'scheduled', 'purolator', 'unchanged', 'complete', now() - interval '2 days', now(), '{"purolator":"success","Ship24":"no_history","Postal Ninja":"not_found"}'),
   -- Only UPU's postal feed had the parcel: no aggregator missed it.
-  ('96000000-0000-0000-0000-000000000015', 'scheduled', 'purolator', 'updated', 'complete', now() - interval '1 day', now(), '{"Ship24":"no_history","ParcelsApp":"not_found","UPU":"success"}'),
+  ('96000000-0000-0000-0000-000000000015', 'scheduled', 'purolator', 'updated', 'complete', now() - interval '1 day', now(), '{"Ship24":"no_history","Postal Ninja":"not_found","UPU":"success"}'),
   -- A provider that failed did not miss the parcel.
-  ('96000000-0000-0000-0000-000000000012', 'scheduled', 'purolator', 'updated', 'complete', now() - interval '1 day', now(), '{"Ship24":"success","ParcelsApp":"error"}'),
+  ('96000000-0000-0000-0000-000000000012', 'scheduled', 'purolator', 'updated', 'complete', now() - interval '1 day', now(), '{"Ship24":"success","Postal Ninja":"error"}'),
   -- Before the period, under a delivery leg's number, and filed under no carrier.
-  ('96000000-0000-0000-0000-000000000012', 'scheduled', 'purolator', 'updated', 'complete', now() - interval '9 days', now() - interval '9 days', '{"Ship24":"no_history","ParcelsApp":"success"}'),
-  ('96000000-0000-0000-0000-000000000013', 'scheduled', 'purolator', 'updated', 'complete', now() - interval '1 day', now(), '{"Ship24":"success","ParcelsApp":"no_history"}'),
-  ('96000000-0000-0000-0000-000000000014', 'scheduled', 'unknown', 'updated', 'complete', now() - interval '1 day', now(), '{"Ship24":"success","ParcelsApp":"no_history"}');
+  ('96000000-0000-0000-0000-000000000012', 'scheduled', 'purolator', 'updated', 'complete', now() - interval '9 days', now() - interval '9 days', '{"Ship24":"no_history","Postal Ninja":"success"}'),
+  ('96000000-0000-0000-0000-000000000013', 'scheduled', 'purolator', 'updated', 'complete', now() - interval '1 day', now(), '{"Ship24":"success","Postal Ninja":"no_history"}'),
+  ('96000000-0000-0000-0000-000000000014', 'scheduled', 'unknown', 'updated', 'complete', now() - interval '1 day', now(), '{"Ship24":"success","Postal Ninja":"no_history"}');
 do $$
 declare counted jsonb := public.provider_coverage(7);
 begin
-  if counted -> 'purolator' is distinct from '{"ParcelsApp":{"history":1,"missed":0},"Ship24":{"history":1,"missed":1},"UPU":{"history":1,"missed":0}}'::jsonb then
+  if counted -> 'purolator' is distinct from '{"Postal Ninja":{"history":1,"missed":0},"Ship24":{"history":1,"missed":1},"UPU":{"history":1,"missed":0}}'::jsonb then
     raise exception 'Provider coverage miscounted: %', counted -> 'purolator';
   end if;
   if counted ? 'unknown' then raise exception 'Parcels filed under no carrier were counted'; end if;

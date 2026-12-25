@@ -123,9 +123,10 @@ select pg_temp.scan('TESTQD0038', 'tipsa', 10, 3);
 select pg_temp.scan('TESTQD0041', 'usps', 10, 12);
 select pg_temp.scan('TESTQD0042', 'usps', 10, 10 + 5 / 60.0);
 select pg_temp.scan('TESTQD0043', 'usps', 10, 12, p_raw => jsonb_build_object('retimed_from', pg_temp.at(9)));
--- dhl: words without a stage; a notice its map leaves without one; the same step stored twice, then once without its place; a move without a place; one with.
+-- dhl: words without a stage; a notice its map leaves without one, and a scan its adapter keeps in an earlier stage; the same step stored twice, then once without its place; a move without a place; one with.
 select pg_temp.scan('TESTQD0051', 'dhl', 10, 9, p_raw => '{"stage_source": "none"}');
 select pg_temp.scan('TESTQD0055', 'dhl', 10, 9, p_raw => '{"stage_source": "none", "kept_stage": true}');
+select pg_temp.scan('TESTQD0055', 'dhl', 10, 8, 'failed_attempt', p_raw => '{"stage_source": "none", "stage": "failed_attempt"}');
 select pg_temp.scan('TESTQD0052', 'dhl', 10, 9);
 select pg_temp.scan('TESTQD0052', 'dhl', 11, 9, p_words => ' On its  WAY', p_place => null);
 select pg_temp.scan('TESTQD0053', 'dhl', 10, 9, p_place => null);
@@ -184,7 +185,7 @@ select pg_temp.expect('17TRACK', 'late', '1/2', 'A provider''s answer is found b
 select pg_temp.expect('Ship24', 'late', 'none', 'Another provider''s scans are no history of this one');
 select pg_temp.expect('tipsa', 'late', 'none', 'The check that brings a scan is no answer without it, however long it took');
 select pg_temp.expect('usps', 'ahead', '1/3', 'Ten minutes are allowed, and a scan re-dated since was not ahead when it was stored');
-select pg_temp.expect('dhl', 'no_stage', '1/5', 'Words without a stage, a notice aside');
+select pg_temp.expect('dhl', 'no_stage', '1/5', 'Words without a stage, a notice and a stage kept by the adapter aside');
 select pg_temp.expect('dhl', 'twice', '1/5', 'The same words at the same minute, a missing place aside');
 select pg_temp.expect('dhl', 'no_place', '1/3', 'A place on one of the day''s scans is enough, and a scan without a stage is no move');
 select pg_temp.expect('ParcelsApp', 'ahead', '0/1', 'A provider''s scans are its own');

@@ -627,23 +627,73 @@ function generatedSwiftCarrierIdentifier(schema) {
   return lines;
 }
 
-function generatedSwiftStruct(schemaName, swiftName, schema) {
+/** A property's declaration, without its default: a boxed struct computes its properties, and gives the defaults in its init. */
+const swiftDeclaration = (property) => `${property.name}: ${property.type}${property.optional ? '?' : ''}`;
+const swiftDefault = (property) => (property.specialEmptyArray ? ' = []' : property.optional ? ' = nil' : '');
+
+/**
+ * `boxed`: the struct holds its fields by reference and takes a copy of them for a change, so that it still behaves as a
+ * value. Every card, button and menu of a list keeps its parcel, whose fields take over a kilobyte: a reference takes 8
+ * bytes, copies in one step, and is equal to itself without a look at its fields.
+ */
+function generatedSwiftStruct(schemaName, swiftName, schema, { boxed = false } = {}) {
   const required = new Set(schema.required ?? []);
   const properties = Object.entries(schema.properties ?? {}).map(([name, value]) =>
     swiftProperty(schemaName, name, value, required.has(name)));
   const conformances = ['Codable', 'Equatable', 'Hashable', 'Sendable'];
-  if (properties.some((property) => property.name === 'id')) conformances.push('Identifiable');
-  const lines = [`struct ${swiftName}: ${conformances.join(', ')} {`];
-  for (const property of properties) {
-    const defaultValue = property.specialEmptyArray ? ' = []' : property.optional ? ' = nil' : '';
-    lines.push(`    var ${property.name}: ${property.type}${property.optional ? '?' : ''}${defaultValue}`);
-  }
+  const identifiable = properties.some((property) => property.name === 'id') ? ['Identifiable'] : [];
+  const stored = [];
+  for (const property of properties) stored.push(`    var ${swiftDeclaration(property)}${swiftDefault(property)}`);
   if (properties.some((property) => property.lenient || property.name !== swiftDecodedKey(property.jsonName))) {
-    lines.push('', '    private enum CodingKeys: String, CodingKey {');
-    properties.forEach((property) => lines.push(swiftCodingKey(property)));
-    lines.push('    }');
+    stored.push('', `    ${boxed ? 'fileprivate' : 'private'} enum CodingKeys: String, CodingKey {`);
+    properties.forEach((property) => stored.push(swiftCodingKey(property)));
+    stored.push('    }');
   }
-  lines.push('}');
+  if (!boxed) {
+    return { lines: [`struct ${swiftName}: ${[...conformances, ...identifiable].join(', ')} {`, ...stored, '}'], properties };
+  }
+  const lines = [
+    `/// Its fields are held by reference and copied for a change (\`boxed\` in scripts/generate-api-contract.mjs).`,
+    `struct ${swiftName}: ${[...conformances, ...identifiable].join(', ')} {`,
+    '    private var box: Box',
+    '',
+    `    private final class Box: Sendable {`,
+    `        let fields: ${swiftName}Fields`,
+    `        init(_ fields: ${swiftName}Fields) { self.fields = fields }`,
+    '    }',
+    '',
+    '    init(',
+    properties.map((property) => `        ${swiftDeclaration(property)}${swiftDefault(property)}`).join(',\n'),
+    '    ) {',
+    `        box = Box(${swiftName}Fields(`,
+    properties.map((property) => `            ${property.name}: ${property.name}`).join(',\n'),
+    '        ))',
+    '    }',
+    '',
+    `    init(from decoder: Decoder) throws { box = Box(try ${swiftName}Fields(from: decoder)) }`,
+    '    func encode(to encoder: Encoder) throws { try box.fields.encode(to: encoder) }',
+    '',
+    `    static func == (left: ${swiftName}, right: ${swiftName}) -> Bool { left.box === right.box || left.box.fields == right.box.fields }`,
+    '    func hash(into hasher: inout Hasher) { hasher.combine(box.fields) }',
+    '',
+    `    private mutating func change(_ change: (inout ${swiftName}Fields) -> Void) {`,
+    '        var fields = box.fields',
+    '        change(&fields)',
+    '        box = Box(fields)',
+    '    }',
+    '',
+    ...properties.flatMap((property) => [
+      `    var ${swiftDeclaration(property)} {`,
+      `        get { box.fields.${property.name} }`,
+      `        set { change { $0.${property.name} = newValue } }`,
+      '    }',
+    ]),
+    '}',
+    '',
+    `private struct ${swiftName}Fields: ${conformances.join(', ')} {`,
+    ...stored,
+    '}',
+  ];
   return { lines, properties };
 }
 
@@ -691,7 +741,7 @@ function generatedSwift() {
         : generatedSwiftEnum(schemaName, swiftName, schema);
       lines.push(...generated, '');
     } else if (schema.type === 'object' && schema.properties) {
-      const generated = generatedSwiftStruct(schemaName, swiftName, schema);
+      const generated = generatedSwiftStruct(schemaName, swiftName, schema, { boxed: schemaName === 'PackageRow' });
       lines.push(...generated.lines, '');
       if (schemaName === 'PackageRow') parcelProperties = generated.properties;
       else if (generated.properties.some((property) => property.lenient)) lenientDecoders.push(generatedSwiftDecoder(swiftName, generated.properties));
@@ -709,7 +759,7 @@ function generatedSwift() {
     }
   }
   if (!parcelProperties) throw new Error('PackageRow is required to generate the native Parcel model');
-  lines.push(...generatedSwiftDecoder('Parcel', parcelProperties), '');
+  lines.push(...generatedSwiftDecoder('ParcelFields', parcelProperties), '');
   for (const decoder of lenientDecoders) lines.push(...decoder, '');
   return `${lines.join('\n').trim()}\n`;
 }

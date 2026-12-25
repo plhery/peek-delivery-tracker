@@ -2110,6 +2110,49 @@ final class ParcelLogicTests: XCTestCase {
         }
     }
 
+    /// A parcel's fields are held by reference, yet it is a value: a copy changed on its own, and equal to one with the
+    /// same fields, whichever it was made from.
+    func testAChangedCopyOfAParcelLeavesTheOther() throws {
+        let id = UUID()
+        let parcel = makeParcel(id: id, events: [event(id, .inTransit, "2026-08-02T10:00:00Z")])
+        XCTAssertLessThanOrEqual(MemoryLayout<Parcel>.size, MemoryLayout<UnsafeRawPointer>.size)
+        var copy = parcel
+        copy.label = "Another name"
+        copy.trackingEvents.append(event(id, .delivered, "2026-08-03T10:00:00Z"))
+        XCTAssertEqual(parcel.label, "Test parcel")
+        XCTAssertEqual(parcel.trackingEvents.map(\.stage), [.inTransit])
+        XCTAssertEqual(copy.trackingEvents.map(\.stage), [.inTransit, .delivered])
+        XCTAssertNotEqual(copy, parcel)
+        copy.label = parcel.label
+        copy.trackingEvents = parcel.trackingEvents
+        XCTAssertEqual(copy, parcel)
+        XCTAssertEqual(copy.hashValue, parcel.hashValue)
+        let read = try JSONDecoder.deliveryTracker.decode(Parcel.self, from: JSONEncoder.deliveryTracker.encode(parcel))
+        XCTAssertEqual(read, parcel)
+    }
+
+    /// A read keeps the parcels it left as they were, and the scans of one that changed around them; what it says is the same.
+    @MainActor
+    func testAReadKeepsTheParcelsItLeftAsTheyWere() throws {
+        let ids = (0..<4).map { _ in UUID() }
+        let held = ids.prefix(3).map { makeParcel(id: $0, events: [event($0, .inTransit, "2026-08-02T10:00:00Z")]) }
+        var read = try JSONDecoder.deliveryTracker.decode([Parcel].self, from: JSONEncoder.deliveryTracker.encode(held))
+        read[1].checkedAt = "2026-08-02T12:00:00Z"
+        read[2].trackingEvents.append(event(ids[2], .delivered, "2026-08-03T10:00:00Z"))
+        read = [makeParcel(id: ids[3])] + read
+        func place(_ parcel: Parcel) -> UnsafeRawPointer { unsafeBitCast(parcel, to: UnsafeRawPointer.self) }
+        func scans(_ parcel: Parcel) -> UnsafeRawPointer? { parcel.trackingEvents.withUnsafeBytes(\.baseAddress) }
+        XCTAssertNotEqual(place(read[1]), place(held[0]))
+
+        let kept = ParcelStore.keeping(held, in: read)
+        XCTAssertEqual(kept, read)
+        XCTAssertEqual(place(kept[1]), place(held[0]))
+        XCTAssertEqual(kept[2].checkedAt, "2026-08-02T12:00:00Z")
+        XCTAssertEqual(scans(kept[2]), scans(held[1]))
+        XCTAssertEqual(place(kept[3]), place(read[3]))
+        XCTAssertTrue(ParcelStore.keeping(held, in: []).isEmpty)
+    }
+
     func testParcelStatusLookupPerformance() {
         let parcels = (0..<30).map { index in
             let id = UUID()

@@ -102,12 +102,29 @@ test('reads Peek AI leniently in Swift, so an estimate it cannot read leaves out
   const { root, run } = generateWith(t, []);
   assert.equal(run.status, 0, run.stderr);
   const swift = readFileSync(path.join(root, 'ios', 'PeekDeliveryTracker', 'GeneratedAPIContract.swift'), 'utf8');
-  for (const name of ['Parcel', 'PublicPackage']) {
+  for (const name of ['ParcelFields', 'PublicPackage']) {
     const decoder = swift.match(new RegExp(`extension ${name} \\{\\n    init\\(from decoder: Decoder\\) throws \\{[\\s\\S]*?\\n    \\}`))?.[0];
     assert.ok(decoder, name);
     assert.match(decoder, /peekAi = try\? values\.decodeIfPresent\(PeekAi\.self, forKey: \.peekAi\)/);
     assert.match(decoder, /syncStatus = try values\.decode\(SyncStatus\.self, forKey: \.syncStatus\)/);
   }
+});
+
+test('holds a Swift parcel\'s fields by reference, each read and changed through the parcel', (t) => {
+  const { root, run } = generateWith(t, []);
+  assert.equal(run.status, 0, run.stderr);
+  const swift = readFileSync(path.join(root, 'ios', 'PeekDeliveryTracker', 'GeneratedAPIContract.swift'), 'utf8');
+  const { properties } = JSON.parse(readFileSync(fileURLToPath(new URL('../contracts/openapi.json', import.meta.url)), 'utf8'))
+    .components.schemas.PackageRow;
+  const parcel = swift.slice(swift.indexOf('struct Parcel: '), swift.indexOf('private struct ParcelFields: '));
+  const stored = swift.slice(swift.indexOf('private struct ParcelFields: '), swift.indexOf('fileprivate enum CodingKeys', swift.indexOf('private struct ParcelFields: ')));
+  // One stored field, the reference; each of the contract's is a computed one over it.
+  assert.deepEqual(parcel.match(/^ {4}(private )?(var|let) \w+: [^{\n]*$/gm), ['    private var box: Box']);
+  assert.equal(parcel.match(/^ {8}get \{ box\.fields\.\w+ \}\n {8}set \{ change \{ \$0\.\w+ = newValue \} \}$/gm).length, Object.keys(properties).length);
+  assert.equal(stored.match(/^ {4}var /gm).length, Object.keys(properties).length);
+  // Made as before: a field that may be missing can be left out, any other can't.
+  assert.match(parcel, /^ {8}trackingNumber: String,$/m);
+  assert.match(parcel, /^ {8}note: String\? = nil,$/m);
 });
 
 test('reads a parcel\'s Peek AI leniently in Kotlin, so that a value added later drops only Peek AI', (t) => {

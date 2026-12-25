@@ -11435,7 +11435,342 @@ struct TokenPeekAi: Codable, Equatable, Hashable, Sendable {
     var likelySure: Double? = nil
 }
 
+/// Its fields are held by reference and copied for a change (`boxed` in scripts/generate-api-contract.mjs).
 struct Parcel: Codable, Equatable, Hashable, Sendable, Identifiable {
+    private var box: Box
+
+    private final class Box: Sendable {
+        let fields: ParcelFields
+        init(_ fields: ParcelFields) { self.fields = fields }
+    }
+
+    init(
+        id: UUID,
+        trackingNumber: String,
+        label: String,
+        note: String? = nil,
+        files: [PackageFile]? = nil,
+        emailNote: EmailNote? = nil,
+        toVerify: Bool? = nil,
+        carrier: CarrierID,
+        createdAt: String,
+        expectedDelivery: String? = nil,
+        expectedDeliveryPassed: String? = nil,
+        pickupDeadline: String? = nil,
+        deliveryRequest: DeliveryRequest? = nil,
+        returnScan: UUID? = nil,
+        latestNotice: UUID? = nil,
+        sentBack: Bool? = nil,
+        deliveryRoundEndsAt: String? = nil,
+        deliveryRoundOverAt: String? = nil,
+        peekAi: PeekAi? = nil,
+        lastStatusText: String? = nil,
+        lastSyncedAt: String? = nil,
+        checkedAt: String? = nil,
+        checkingSince: String? = nil,
+        checkingReason: CheckingReason? = nil,
+        checkingQueued: Bool? = nil,
+        syncStatus: SyncStatus,
+        syncError: String? = nil,
+        trackingURL: String? = nil,
+        dpdPostcode: String? = nil,
+        phoneDigits: String? = nil,
+        carrierData: CarrierData? = nil,
+        archivedAt: String? = nil,
+        markedDeliveredAt: String? = nil,
+        notificationsMuted: Bool,
+        trackingEvents: [TrackingEvent] = [],
+        plannedEvents: [PlannedTrackingEvent]? = nil,
+        writtenAheadBy: CarrierID? = nil,
+        writtenAheadEvents: [PlannedTrackingEvent]? = nil,
+        checksStoppedAt: String? = nil,
+        carrierOutage: CarrierOutage? = nil,
+        carrierRefusal: CarrierRefusal? = nil,
+        destinationPlace: EventPlace? = nil,
+        usualPlace: EventPlace? = nil,
+        emailMuted: Bool? = nil,
+        newsAt: String? = nil,
+        seenAt: String? = nil,
+        shop: ParcelShop? = nil,
+        fromShop: FromShop? = nil,
+        shopPage: Bool? = nil,
+        shopStage: OrderStage? = nil,
+        shopStageAt: String? = nil
+    ) {
+        box = Box(ParcelFields(
+            id: id,
+            trackingNumber: trackingNumber,
+            label: label,
+            note: note,
+            files: files,
+            emailNote: emailNote,
+            toVerify: toVerify,
+            carrier: carrier,
+            createdAt: createdAt,
+            expectedDelivery: expectedDelivery,
+            expectedDeliveryPassed: expectedDeliveryPassed,
+            pickupDeadline: pickupDeadline,
+            deliveryRequest: deliveryRequest,
+            returnScan: returnScan,
+            latestNotice: latestNotice,
+            sentBack: sentBack,
+            deliveryRoundEndsAt: deliveryRoundEndsAt,
+            deliveryRoundOverAt: deliveryRoundOverAt,
+            peekAi: peekAi,
+            lastStatusText: lastStatusText,
+            lastSyncedAt: lastSyncedAt,
+            checkedAt: checkedAt,
+            checkingSince: checkingSince,
+            checkingReason: checkingReason,
+            checkingQueued: checkingQueued,
+            syncStatus: syncStatus,
+            syncError: syncError,
+            trackingURL: trackingURL,
+            dpdPostcode: dpdPostcode,
+            phoneDigits: phoneDigits,
+            carrierData: carrierData,
+            archivedAt: archivedAt,
+            markedDeliveredAt: markedDeliveredAt,
+            notificationsMuted: notificationsMuted,
+            trackingEvents: trackingEvents,
+            plannedEvents: plannedEvents,
+            writtenAheadBy: writtenAheadBy,
+            writtenAheadEvents: writtenAheadEvents,
+            checksStoppedAt: checksStoppedAt,
+            carrierOutage: carrierOutage,
+            carrierRefusal: carrierRefusal,
+            destinationPlace: destinationPlace,
+            usualPlace: usualPlace,
+            emailMuted: emailMuted,
+            newsAt: newsAt,
+            seenAt: seenAt,
+            shop: shop,
+            fromShop: fromShop,
+            shopPage: shopPage,
+            shopStage: shopStage,
+            shopStageAt: shopStageAt
+        ))
+    }
+
+    init(from decoder: Decoder) throws { box = Box(try ParcelFields(from: decoder)) }
+    func encode(to encoder: Encoder) throws { try box.fields.encode(to: encoder) }
+
+    static func == (left: Parcel, right: Parcel) -> Bool { left.box === right.box || left.box.fields == right.box.fields }
+    func hash(into hasher: inout Hasher) { hasher.combine(box.fields) }
+
+    private mutating func change(_ change: (inout ParcelFields) -> Void) {
+        var fields = box.fields
+        change(&fields)
+        box = Box(fields)
+    }
+
+    var id: UUID {
+        get { box.fields.id }
+        set { change { $0.id = newValue } }
+    }
+    var trackingNumber: String {
+        get { box.fields.trackingNumber }
+        set { change { $0.trackingNumber = newValue } }
+    }
+    var label: String {
+        get { box.fields.label }
+        set { change { $0.label = newValue } }
+    }
+    var note: String? {
+        get { box.fields.note }
+        set { change { $0.note = newValue } }
+    }
+    var files: [PackageFile]? {
+        get { box.fields.files }
+        set { change { $0.files = newValue } }
+    }
+    var emailNote: EmailNote? {
+        get { box.fields.emailNote }
+        set { change { $0.emailNote = newValue } }
+    }
+    var toVerify: Bool? {
+        get { box.fields.toVerify }
+        set { change { $0.toVerify = newValue } }
+    }
+    var carrier: CarrierID {
+        get { box.fields.carrier }
+        set { change { $0.carrier = newValue } }
+    }
+    var createdAt: String {
+        get { box.fields.createdAt }
+        set { change { $0.createdAt = newValue } }
+    }
+    var expectedDelivery: String? {
+        get { box.fields.expectedDelivery }
+        set { change { $0.expectedDelivery = newValue } }
+    }
+    var expectedDeliveryPassed: String? {
+        get { box.fields.expectedDeliveryPassed }
+        set { change { $0.expectedDeliveryPassed = newValue } }
+    }
+    var pickupDeadline: String? {
+        get { box.fields.pickupDeadline }
+        set { change { $0.pickupDeadline = newValue } }
+    }
+    var deliveryRequest: DeliveryRequest? {
+        get { box.fields.deliveryRequest }
+        set { change { $0.deliveryRequest = newValue } }
+    }
+    var returnScan: UUID? {
+        get { box.fields.returnScan }
+        set { change { $0.returnScan = newValue } }
+    }
+    var latestNotice: UUID? {
+        get { box.fields.latestNotice }
+        set { change { $0.latestNotice = newValue } }
+    }
+    var sentBack: Bool? {
+        get { box.fields.sentBack }
+        set { change { $0.sentBack = newValue } }
+    }
+    var deliveryRoundEndsAt: String? {
+        get { box.fields.deliveryRoundEndsAt }
+        set { change { $0.deliveryRoundEndsAt = newValue } }
+    }
+    var deliveryRoundOverAt: String? {
+        get { box.fields.deliveryRoundOverAt }
+        set { change { $0.deliveryRoundOverAt = newValue } }
+    }
+    var peekAi: PeekAi? {
+        get { box.fields.peekAi }
+        set { change { $0.peekAi = newValue } }
+    }
+    var lastStatusText: String? {
+        get { box.fields.lastStatusText }
+        set { change { $0.lastStatusText = newValue } }
+    }
+    var lastSyncedAt: String? {
+        get { box.fields.lastSyncedAt }
+        set { change { $0.lastSyncedAt = newValue } }
+    }
+    var checkedAt: String? {
+        get { box.fields.checkedAt }
+        set { change { $0.checkedAt = newValue } }
+    }
+    var checkingSince: String? {
+        get { box.fields.checkingSince }
+        set { change { $0.checkingSince = newValue } }
+    }
+    var checkingReason: CheckingReason? {
+        get { box.fields.checkingReason }
+        set { change { $0.checkingReason = newValue } }
+    }
+    var checkingQueued: Bool? {
+        get { box.fields.checkingQueued }
+        set { change { $0.checkingQueued = newValue } }
+    }
+    var syncStatus: SyncStatus {
+        get { box.fields.syncStatus }
+        set { change { $0.syncStatus = newValue } }
+    }
+    var syncError: String? {
+        get { box.fields.syncError }
+        set { change { $0.syncError = newValue } }
+    }
+    var trackingURL: String? {
+        get { box.fields.trackingURL }
+        set { change { $0.trackingURL = newValue } }
+    }
+    var dpdPostcode: String? {
+        get { box.fields.dpdPostcode }
+        set { change { $0.dpdPostcode = newValue } }
+    }
+    var phoneDigits: String? {
+        get { box.fields.phoneDigits }
+        set { change { $0.phoneDigits = newValue } }
+    }
+    var carrierData: CarrierData? {
+        get { box.fields.carrierData }
+        set { change { $0.carrierData = newValue } }
+    }
+    var archivedAt: String? {
+        get { box.fields.archivedAt }
+        set { change { $0.archivedAt = newValue } }
+    }
+    var markedDeliveredAt: String? {
+        get { box.fields.markedDeliveredAt }
+        set { change { $0.markedDeliveredAt = newValue } }
+    }
+    var notificationsMuted: Bool {
+        get { box.fields.notificationsMuted }
+        set { change { $0.notificationsMuted = newValue } }
+    }
+    var trackingEvents: [TrackingEvent] {
+        get { box.fields.trackingEvents }
+        set { change { $0.trackingEvents = newValue } }
+    }
+    var plannedEvents: [PlannedTrackingEvent]? {
+        get { box.fields.plannedEvents }
+        set { change { $0.plannedEvents = newValue } }
+    }
+    var writtenAheadBy: CarrierID? {
+        get { box.fields.writtenAheadBy }
+        set { change { $0.writtenAheadBy = newValue } }
+    }
+    var writtenAheadEvents: [PlannedTrackingEvent]? {
+        get { box.fields.writtenAheadEvents }
+        set { change { $0.writtenAheadEvents = newValue } }
+    }
+    var checksStoppedAt: String? {
+        get { box.fields.checksStoppedAt }
+        set { change { $0.checksStoppedAt = newValue } }
+    }
+    var carrierOutage: CarrierOutage? {
+        get { box.fields.carrierOutage }
+        set { change { $0.carrierOutage = newValue } }
+    }
+    var carrierRefusal: CarrierRefusal? {
+        get { box.fields.carrierRefusal }
+        set { change { $0.carrierRefusal = newValue } }
+    }
+    var destinationPlace: EventPlace? {
+        get { box.fields.destinationPlace }
+        set { change { $0.destinationPlace = newValue } }
+    }
+    var usualPlace: EventPlace? {
+        get { box.fields.usualPlace }
+        set { change { $0.usualPlace = newValue } }
+    }
+    var emailMuted: Bool? {
+        get { box.fields.emailMuted }
+        set { change { $0.emailMuted = newValue } }
+    }
+    var newsAt: String? {
+        get { box.fields.newsAt }
+        set { change { $0.newsAt = newValue } }
+    }
+    var seenAt: String? {
+        get { box.fields.seenAt }
+        set { change { $0.seenAt = newValue } }
+    }
+    var shop: ParcelShop? {
+        get { box.fields.shop }
+        set { change { $0.shop = newValue } }
+    }
+    var fromShop: FromShop? {
+        get { box.fields.fromShop }
+        set { change { $0.fromShop = newValue } }
+    }
+    var shopPage: Bool? {
+        get { box.fields.shopPage }
+        set { change { $0.shopPage = newValue } }
+    }
+    var shopStage: OrderStage? {
+        get { box.fields.shopStage }
+        set { change { $0.shopStage = newValue } }
+    }
+    var shopStageAt: String? {
+        get { box.fields.shopStageAt }
+        set { change { $0.shopStageAt = newValue } }
+    }
+}
+
+private struct ParcelFields: Codable, Equatable, Hashable, Sendable {
     var id: UUID
     var trackingNumber: String
     var label: String
@@ -11488,7 +11823,7 @@ struct Parcel: Codable, Equatable, Hashable, Sendable, Identifiable {
     var shopStage: OrderStage? = nil
     var shopStageAt: String? = nil
 
-    private enum CodingKeys: String, CodingKey {
+    fileprivate enum CodingKeys: String, CodingKey {
         case id
         case trackingNumber
         case label
@@ -13620,7 +13955,7 @@ enum ProviderInputNeededField: String, Codable, CaseIterable, Hashable, Sendable
     var id: String { rawValue }
 }
 
-extension Parcel {
+extension ParcelFields {
     init(from decoder: Decoder) throws {
         let values = try decoder.container(keyedBy: CodingKeys.self)
         id = try values.decode(UUID.self, forKey: .id)

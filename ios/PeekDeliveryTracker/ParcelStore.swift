@@ -657,6 +657,21 @@ final class ParcelStore: ObservableObject {
         }
     }
 
+    /// The list as read, a parcel that is as it was being the one the app has (`Parcel` holds its fields by reference),
+    /// and the scans of one that changed around them being the array the app has: the cards and what is worked out from
+    /// the scans then know them at once for the same, without comparing every scan.
+    static func keeping(_ held: [Parcel], in read: [Parcel]) -> [Parcel] {
+        let known = Dictionary(held.map { ($0.id, $0) }) { first, _ in first }
+        return read.map { parcel in
+            guard let held = known[parcel.id] else { return parcel }
+            if held == parcel { return held }
+            guard held.trackingEvents == parcel.trackingEvents else { return parcel }
+            var parcel = parcel
+            parcel.trackingEvents = held.trackingEvents
+            return parcel
+        }
+    }
+
     func refreshDeliverySurfaces() {
         publishDeliveryWidget()
     }
@@ -1062,7 +1077,7 @@ final class ParcelStore: ObservableObject {
             showingSavedParcels = false
             heard(read.notice)
             observeChecks(read.packages)
-            let next = seenAsHere(read.packages)
+            let next = Self.keeping(parcels, in: seenAsHere(read.packages))
             let changed = next != parcels
             if changed {
                 parcels = next

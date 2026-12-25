@@ -32,8 +32,8 @@ function catalogAnswer(guidePages: boolean): CatalogAnswer {
   const pages = guidePages ? { carrierPages } : {};
   const answer: CatalogAnswer = {
     // The catalog's fingerprint also covers whether the site serves its guides and carriers' pages, and those pages, so
-    // an app that kept the catalog learns of a change in any of them.
-    etag: `"${createHash('sha256').update(JSON.stringify({ guidePages, carriers, ...pages })).digest('hex')}"`,
+    // an app that kept the catalog learns of a change in any of them. Weak, as it names the brotli and the plain body alike.
+    etag: `W/"${createHash('sha256').update(JSON.stringify({ guidePages, carriers, ...pages })).digest('hex')}"`,
     body: Buffer.from(JSON.stringify({ version: `sha256-${digest}`, guidePages, ...pages, 'x-carriers': carriers })),
   };
   answers.set(guidePages, answer);
@@ -59,10 +59,11 @@ const readsBrotli = (request: Request) => /(?:^|,)\s*br\s*(?:;\s*q=(?!0(?:\.0*)?
 export const GET = apiRoute(
   async ({ request }) => {
     const { etag, body, packed } = catalogAnswer(guidePagesOn());
-    const headers = { 'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400', ETag: etag };
+    // On the 304 too: a shared cache that refreshed its copy without `Vary` would hand its brotli to every caller.
+    const headers = { 'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400', ETag: etag, Vary: 'Accept-Encoding' };
     if (holdsAnswer(request, etag)) return new Response(null, { status: 304, headers });
     if (packed && readsBrotli(request)) {
-      return new Response(packed, { headers: { ...headers, 'Content-Type': 'application/x-brotli', 'X-Packed-Type': 'application/json', Vary: 'Accept-Encoding' } });
+      return new Response(packed, { headers: { ...headers, 'Content-Type': 'application/x-brotli', 'X-Packed-Type': 'application/json' } });
     }
     return new Response(body, { headers: { ...headers, 'Content-Type': 'application/json' } });
   },

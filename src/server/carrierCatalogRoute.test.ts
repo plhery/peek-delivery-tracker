@@ -21,7 +21,8 @@ describe('public carrier catalog route', () => {
     expect(response.headers.get('cache-control')).toContain('max-age=300');
     expect(response.headers.get('cache-control')).not.toContain('no-store');
     const etag = response.headers.get('etag');
-    expect(etag).toMatch(/^"[0-9a-f]{64}"$/);
+    expect(etag).toMatch(/^W\/"[0-9a-f]{64}"$/);
+    expect(response.headers.get('vary')).toBe('Accept-Encoding');
     const body = await response.json() as {
       version: string;
       guidePages: boolean;
@@ -40,15 +41,17 @@ describe('public carrier catalog route', () => {
     expect([...new Set(fields)].sort()).toEqual(['dpdPostcode', 'phoneDigits', 'trackingUrl']);
     expect(body['x-carriers'].dpd?.tracking.requirements?.map((requirement) => requirement.field)).toEqual(['dpdPostcode']);
 
-    const cached = await GET(
-      new NextRequest('https://delivery.example/api/carriers', {
-        headers: { 'If-None-Match': `W/${etag}` },
-      }),
-      context,
-    );
-    expect(cached.status).toBe(304);
-    expect(cached.headers.get('etag')).toBe(etag);
-    await expect(cached.text()).resolves.toBe('');
+    // Weak or not: a catalog kept from a server whose tag was strong still counts.
+    for (const sent of [etag!, etag!.slice(2)]) {
+      const cached = await GET(
+        new NextRequest('https://delivery.example/api/carriers', { headers: { 'If-None-Match': sent } }),
+        context,
+      );
+      expect(cached.status).toBe(304);
+      expect(cached.headers.get('etag')).toBe(etag);
+      expect(cached.headers.get('vary')).toBe('Accept-Encoding');
+      await expect(cached.text()).resolves.toBe('');
+    }
   });
 
   it('says whether the site serves its guides, and changes its fingerprint with it', async () => {

@@ -122,12 +122,13 @@ export const KEEPS_STAGE = new RegExp([
  * Whether a scan its adapter kept in transit with no source of its own is a label told again: an earlier scan of the
  * answer has its words, and its place, if it names one, has been told too. JRT and Colissimo write the parcel's data
  * received once more on the way, which would head the parcel as its newest news. In a new place, or in words the answer
- * has not told, it says something and stays a line of its own.
+ * has not told, it says something and stays a line of its own. So does one the answer lists twice at one instant, which
+ * is one row.
  */
 function toldAgain(scans: readonly JsonObject[], times: readonly number[], index: number): boolean {
   const scan = scans[index];
   if (scan.stage !== 'in_transit' || scan.stage_source !== 'none') return false;
-  const earlier = scans.filter((_, other) => times[other] < times[index] || (times[other] === times[index] && other > index));
+  const earlier = scans.filter((_, other) => times[other] < times[index]);
   const told = (key: 'description' | 'location') => earlier.some((other) => readWords(other[key]) === readWords(scan[key]));
   return told('description') && (readWords(scan.location) === '' || told('location'));
 }

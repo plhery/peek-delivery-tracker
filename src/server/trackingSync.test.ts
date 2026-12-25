@@ -419,6 +419,8 @@ describe('tracking event normalization', () => {
     expect(marked(label('2026-09-12T06:00:00Z'), moved)[0]).toEqual(['in_transit', undefined]);
     expect(marked(label('2026-09-12T06:00:00Z', { description: 'Fixture step' }), moved,
       { ...first, description: 'Fixture step' })[0]).toEqual(['in_transit', undefined]);
+    // One listed twice at its instant is one row, told once.
+    expect(marked(label('2026-09-12T06:00:00Z'), label('2026-09-12T06:00:00Z'), moved)).toEqual([['in_transit', undefined], ['in_transit', undefined]]);
     // One its adapter stages itself is the carrier's step.
     expect(marked(label('2026-09-12T06:00:00Z', { stage_source: 'carrier_map' }), moved, first)[0]).toEqual(['in_transit', undefined]);
   });

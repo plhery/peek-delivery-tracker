@@ -44,7 +44,7 @@ fun Localizer.deliveryRequestLine(request: DeliveryRequest, catalog: CarrierCata
         else -> text(if (request.until == null) "request.address" else "request.addressToday", mapOf("carrier" to name))
     }
     // Readers have written their address to Peek: it reaches nobody there.
-    return "$line ${text("request.notHere")}"
+    return LittleWords.sentences(line, text("request.notHere"))
 }
 
 /**

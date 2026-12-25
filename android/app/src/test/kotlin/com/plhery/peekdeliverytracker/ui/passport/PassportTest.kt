@@ -413,6 +413,10 @@ class PassportTest {
         assertEquals("10 Mar", stampDay(Instant.parse("2026-03-10T09:24:00Z"), AppLanguage.En, now, zurich))
         assertEquals("3 Dec 2025", stampDay(Instant.parse("2025-12-03T10:00:00Z"), AppLanguage.En, now, zurich))
         assertEquals("8 November 2026", stampFullDay(Instant.parse("2026-11-08T12:00:00Z"), AppLanguage.En, zurich))
+        // The first of a month as the language says it.
+        assertEquals("1er janv.", stampDay(Instant.parse("2026-01-01T10:00:00Z"), AppLanguage.Fr, now, zurich))
+        assertEquals("1er janvier 2026", stampFullDay(Instant.parse("2026-01-01T10:00:00Z"), AppLanguage.Fr, zurich))
+        assertEquals("1º de janeiro de 2026", stampFullDay(Instant.parse("2026-01-01T10:00:00Z"), AppLanguage.PtBr, zurich))
     }
 
     @Test

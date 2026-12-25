@@ -46,6 +46,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.AuthenticationState
+import com.plhery.peekdeliverytracker.core.LittleWords
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.PassportBook
 import com.plhery.peekdeliverytracker.core.PassportData
@@ -123,11 +124,11 @@ internal fun formatted(at: Instant, skeleton: String, language: AppLanguage, zon
 
 /** `stampDay`: the day a stamp was earned, as it is written under it: "12 Aug", with the year when it isn't this one's. */
 internal fun stampDay(at: Instant, language: AppLanguage, now: Instant, zone: ZoneId = ZoneId.systemDefault()): String =
-    formatted(at, if (showsYear(at, now, zone)) "yMMMd" else "MMMd", language, zone)
+    LittleWords.firstOfMonth(formatted(at, if (showsYear(at, now, zone)) "yMMMd" else "MMMd", language, zone), language.rawValue)
 
 /** `stampFullDay`: the day in full, for the stamp's details and TalkBack: "12 August 2026". */
 internal fun stampFullDay(at: Instant, language: AppLanguage, zone: ZoneId = ZoneId.systemDefault()): String =
-    formatted(at, "yMMMMd", language, zone)
+    LittleWords.firstOfMonth(formatted(at, "yMMMMd", language, zone), language.rawValue)
 
 /** `stampProgress`: how far an unearned stamp has come, "3 of 5", or "Not yet" for one a single parcel earns. */
 internal fun stampProgress(stamp: StampProgress, localizer: Localizer): String =

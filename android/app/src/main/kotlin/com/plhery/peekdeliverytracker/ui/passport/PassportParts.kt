@@ -52,6 +52,7 @@ import androidx.compose.ui.unit.dp
 import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.CarrierCatalog
 import com.plhery.peekdeliverytracker.core.FoundationDurations
+import com.plhery.peekdeliverytracker.core.LittleWords
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.PassportBook
 import com.plhery.peekdeliverytracker.core.PassportNumbersRecord
@@ -94,7 +95,7 @@ internal fun passportDuration(seconds: Double, localizer: Localizer, full: Boole
 /** `expansionValue(_:explanation:)`: collapsed, or expanded and what the popover says. */
 internal fun expansionValue(expanded: Boolean, explanation: String, localizer: Localizer): String {
     val state = expansionState(expanded, localizer)
-    return if (expanded) "$state. $explanation" else state
+    return if (expanded) LittleWords.sentences(LittleWords.ended(state, localizer.language.rawValue), explanation) else state
 }
 
 private fun expansionState(expanded: Boolean, localizer: Localizer): String =
@@ -431,7 +432,8 @@ internal fun PassportNumbers(state: PassportState, book: PassportBook, moved: Ma
                 val count = stats.durationSampleCount
                 val journeys = localizer.text(if (count == 1) "passport.timedJourneys.one" else "passport.timedJourneys.many", mapOf("count" to count))
                 TimeCard(
-                    state, PassportSelection.AVERAGE, PASSPORT_AVERAGE, localizer.text("passport.average"), average, "$journeys. $timing",
+                    state, PassportSelection.AVERAGE, PASSPORT_AVERAGE, localizer.text("passport.average"), average,
+                    LittleWords.sentences(LittleWords.ended(journeys, localizer.language.rawValue), timing),
                     moved[PassportNumbersRecord.AVERAGE]?.toDoubleOrNull(), delay,
                 )
                 val title = fastest.label.ifEmpty { localizer.text("common.parcel") }

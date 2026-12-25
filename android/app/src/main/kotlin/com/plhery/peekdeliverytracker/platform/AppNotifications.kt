@@ -21,6 +21,7 @@ import com.plhery.peekdeliverytracker.core.AppClock
 import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.ClockPreference
 import com.plhery.peekdeliverytracker.core.DeviceParcelFiles
+import com.plhery.peekdeliverytracker.core.LittleWords
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.NativeRoute
 import java.time.Instant
@@ -274,13 +275,14 @@ class AppNotifications(
             if (scanned.isAfter(now)) return alternate
             val local = scanned.atZone(zone)
             val locale = data["date_locale"]?.let(Locale::forLanguageTag)?.takeIf { it.language.isNotEmpty() } ?: Locale.getDefault()
+            val language = AppLanguage.fromTag(locale.toLanguageTag()) ?: AppLanguage.En
             val time = if (use24HourTime) "%02d:%02d".format(Locale.ROOT, local.hour, local.minute)
-                else Localizer(AppLanguage.fromTag(locale.toLanguageTag()) ?: AppLanguage.En, clockPreference = ClockPreference.TwelveHour).clockTime(scanned, zone)
+                else Localizer(language, clockPreference = ClockPreference.TwelveHour).clockTime(scanned, zone)
             val day = android.icu.text.DateFormat.getInstanceForSkeleton("dMMMM", locale).apply {
                 timeZone = android.icu.util.TimeZone.getTimeZone(zone.id)
             }.format(Date.from(scanned))
             val today = local.toLocalDate() == now.atZone(zone).toLocalDate()
-            return fill(if (today) sameDay else otherDay, time, day, use24HourTime)
+            return fill(if (today) sameDay else otherDay, time, LittleWords.firstOfMonth(day, language.rawValue), language, use24HourTime)
         }
 
         /**
@@ -307,12 +309,12 @@ class AppNotifications(
          * on the line under it read as they were written, even with `{{time}}` in them. German's "Uhr" goes with the
          * 24-hour clock alone (`withClockTime` in src/lib/messages.ts).
          */
-        private fun fill(body: String, time: String, date: String, use24HourTime: Boolean): String {
+        private fun fill(body: String, time: String, date: String, language: AppLanguage, use24HourTime: Boolean): String {
             val lineEnd = body.indexOf('\n').takeIf { it >= 0 } ?: body.length
             val start = body.substring(0, lineEnd).lastIndexOf(" · ").takeIf { it >= 0 }?.plus(" · ".length) ?: 0
-            val sentence = body.substring(start, lineEnd).replace(if (use24HourTime) "{{time}}" else "{{time}} Uhr", time)
-                .replace("{{time}}", time).replace("{{date}}", date)
-            return body.substring(0, start) + sentence + body.substring(lineEnd)
+            val sentence = body.substring(start, lineEnd).let { if (use24HourTime) it else it.replace("{{time}} Uhr", "{{time}}") }
+            return body.substring(0, start) +
+                LittleWords.filled(sentence, mapOf("time" to time, "date" to date), language.rawValue) + body.substring(lineEnd)
         }
     }
 }

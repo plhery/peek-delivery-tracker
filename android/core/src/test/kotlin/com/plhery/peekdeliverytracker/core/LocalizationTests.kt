@@ -19,6 +19,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.Instant
+import java.time.LocalDateTime
 import java.time.ZoneId
 import java.util.UUID
 
@@ -32,9 +33,74 @@ class LocalizationTests {
         for (carrier in listOf("La Poste", "Yodel", "Hermes", "4PX")) {
             assertEquals("En attente de $carrier", french.text("status.waitingFor", mapOf("carrier" to carrier)))
         }
-        assertEquals("D’{{a}}, ce qu’{{b}} dit", Localizer.frenchElided("De {{a}}, ce que {{b}} dit", mapOf("a" to "UPS", "b" to "InPost")))
-        assertEquals("Le monde {{a}}", Localizer.frenchElided("Le monde {{a}}", mapOf("a" to "Amazon")))
+        assertEquals("D’UPS, ce qu’InPost dit", LittleWords.filled("De {{a}}, ce que {{b}} dit", mapOf("a" to "UPS", "b" to "InPost"), "fr"))
+        assertEquals("Le monde Amazon", LittleWords.filled("Le monde {{a}}", mapOf("a" to "Amazon"), "fr"))
         assertEquals("Waiting for Amazon", Localizer(AppLanguage.En).text("status.waitingFor", mapOf("carrier" to "Amazon")))
+    }
+
+    /** The cases of src/i18n.test.tsx, "the little words before a value". */
+    @Test
+    fun theLittleWordsSuitTheValueAfterThem() {
+        fun written(language: String, message: String, value: String) = LittleWords.filled(message, mapOf("value" to value), language)
+        assertEquals("Annunciato ad Amazon", written("it", "Annunciato a {{value}}", "Amazon"))
+        assertEquals("Annunciato a Evri", written("it", "Annunciato a {{value}}", "Evri"))
+        assertEquals("Vista Amazon", written("it", "Vista {{value}}", "Amazon"))
+        assertEquals("Доставлено об 11:05", written("uk", "Доставлено о {{value}}", "11:05"))
+        assertEquals("Доставлено о 10:05", written("uk", "Доставлено о {{value}}", "10:05"))
+        assertEquals("Доставлено о 1:05 пп", written("uk", "Доставлено о {{value}}", "1:05 пп"))
+        assertEquals("Entregado a la 1:10 p. m.", written("es", "Entregado a las {{value}}", "1:10 p. m."))
+        assertEquals("Entregado a las 13:10", written("es", "Entregado a las {{value}}", "13:10"))
+        assertEquals("después de la 01:10", written("es", "después de las {{value}}", "01:10"))
+        assertEquals("Entregue à 01:10", written("pt", "Entregue às {{value}}", "01:10"))
+        assertEquals("desde a 1:10 PM, depois da 1:10 PM", written("pt-br", "desde as {{value}}, depois das {{value}}", "1:10 PM"))
+        assertEquals("Mostrar as 12 atualizações", written("pt", "Mostrar as {{value}} atualizações", "12"))
+        assertEquals("Consegnato all’1:10 PM", written("it", "Consegnato alle {{value}}", "1:10 PM"))
+        assertEquals("entro l’1:10 PM, dall’1:10 PM", written("it", "entro le {{value}}, dalle {{value}}", "1:10 PM"))
+        assertEquals("Consegnato alle 01:10", written("it", "Consegnato alle {{value}}", "01:10"))
+        // Chinese spaces a sentence by what stands in it.
+        assertEquals("预计今天 07:00 送达", written("zh", "预计{{value}}送达", "今天 07:00"))
+        assertEquals("预计12月27日周日送达", written("zh", "预计{{value}}送达", "12月27日周日"))
+        assertEquals("已于 14:09 签收", written("zh", "已于 {{value}} 签收", "14:09"))
+        assertEquals("已于下午2:09 签收", written("zh", "已于 {{value}} 签收", "下午2:09"))
+        assertEquals("由 DHL 派送", written("zh", "由 {{value}} 派送", "DHL"))
+        assertEquals("由顺丰速运派送", written("zh", "由 {{value}} 派送", "顺丰速运"))
+        // A value with a full stop of its own ends the sentence with it.
+        assertEquals("Se entregó ayer a las 2:10 p. m.", written("es", "Se entregó ayer a las {{value}}.", "2:10 p. m."))
+        assertEquals("Se entregó ayer a las 14:10.", written("es", "Se entregó ayer a las {{value}}.", "14:10"))
+        assertEquals("Vicino ad Aosta", Localizer(AppLanguage.It).text("map.usualPlace", mapOf("place" to "Aosta")))
+        assertEquals("Vicino ad Aosta", ExtensionLocalizer("it").text("map.usualPlace", mapOf("place" to "Aosta")))
+    }
+
+    /** As src/lib/format.test.ts. */
+    @Test
+    fun theFirstOfAMonthIsWrittenAsTheLanguageSaysIt() {
+        assertEquals("1er janvier 2027", LittleWords.firstOfMonth("1 janvier 2027", "fr"))
+        assertEquals("vendredi 1er janvier 2027", LittleWords.firstOfMonth("vendredi 1 janvier 2027", "fr"))
+        assertEquals("21 janvier 2027", LittleWords.firstOfMonth("21 janvier 2027", "fr"))
+        assertEquals("1º de janeiro de 2027", LittleWords.firstOfMonth("1 de janeiro de 2027", "pt-br"))
+        assertEquals("1 de janeiro de 2027", LittleWords.firstOfMonth("1 de janeiro de 2027", "pt"))
+        val first = LocalDateTime.of(2027, 1, 1, 14, 5).atZone(ZoneId.systemDefault()).toInstant()
+        assertEquals("ven 1er janv", Localizer(AppLanguage.Fr).shortDate(first, now = first))
+        assertEquals("sex 1º jan", Localizer(AppLanguage.PtBr).shortDate(first, now = first))
+        assertEquals("ven 1 gen", Localizer(AppLanguage.It).shortDate(first, now = first))
+        assertEquals("Fr 1. Jan", Localizer(AppLanguage.De).shortDate(first, now = first))
+    }
+
+    /** As src/lib/format.test.ts. */
+    @Test
+    fun sentencesAndNamesInARow() {
+        assertEquals("Ask DHL or the shop. Peek can’t pass an address on.", LittleWords.sentences("Ask DHL or the shop.", "Peek can’t pass an address on."))
+        assertEquals("请联系 DHL 或商家。Peek 无法转交地址。", LittleWords.sentences("请联系 DHL 或商家。", "Peek 无法转交地址。"))
+        assertEquals("Peek can’t pass an address on.", LittleWords.sentences(null, "Peek can’t pass an address on."))
+        assertEquals("Today, 13:00–17:00.", LittleWords.ended("Today, 13:00–17:00", "en"))
+        assertEquals("No date yet…", LittleWords.ended("No date yet…", "en"))
+        assertEquals("今天 13:00–17:00。", LittleWords.ended("今天 13:00–17:00", "zh"))
+        assertEquals("还没有日期。", LittleWords.ended("还没有日期。", "zh"))
+        val chinese = AppLanguage.Zh.locale
+        assertEquals("DHL、UPS 和 DPD", LittleWords.nameList(listOf("DHL", "UPS", "DPD"), chinese))
+        assertEquals("DHL 和顺丰速运", LittleWords.nameList(listOf("DHL", "顺丰速运"), chinese))
+        assertEquals("DHL und Evri", LittleWords.nameList(listOf("DHL", "Evri"), AppLanguage.De.locale))
+        assertEquals("DHL", LittleWords.nameList(listOf("DHL"), chinese))
     }
 
     @Test

@@ -483,7 +483,7 @@ data class ParcelAddition(
 
     /** The carriers' names as a list in the app's language (`ListFormatter`). */
     fun carrierNames(carriers: List<CarrierId>, localizer: Localizer): String =
-        Icu.lists.join(carriers.map { catalog.info(it, localizer.language).displayName }, localizer.language.locale)
+        LittleWords.nameList(carriers.map { catalog.info(it, localizer.language).displayName }, localizer.language.locale)
 
     /** `text` after `country`'s name in the app's language (`add.line.country`), with where the name stands. */
     private fun countrySentence(text: String, country: String, localizer: Localizer): CountrySentence {

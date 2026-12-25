@@ -33,6 +33,9 @@ class ExtensionLocalizer(
             ?: key
     }
 
+    /** `text(_:_:)`: a text with its values, as the app's [Localizer] fills it. */
+    fun text(key: String, values: Map<String, String>): String = LittleWords.filled(text(key), values, languageCode)
+
     companion object {
         /** The copy the app bundles, the app's [Localizer]'s, which reads it once. */
         val bundledDictionaries: Map<String, Map<String, String>> get() = Localizer.dictionaries

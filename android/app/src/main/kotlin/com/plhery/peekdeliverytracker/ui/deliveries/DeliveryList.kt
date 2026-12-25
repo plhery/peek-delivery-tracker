@@ -99,6 +99,7 @@ import com.plhery.peekdeliverytracker.core.CarrierRefusalShown
 import com.plhery.peekdeliverytracker.core.CollectByShown
 import com.plhery.peekdeliverytracker.core.DeliveriesArrangement
 import com.plhery.peekdeliverytracker.core.ExperimentalPalette
+import com.plhery.peekdeliverytracker.core.LittleWords
 import com.plhery.peekdeliverytracker.core.ReturningShown
 import com.plhery.peekdeliverytracker.core.SentBackShown
 import com.plhery.peekdeliverytracker.core.ShopStoppedBanner
@@ -856,7 +857,7 @@ private fun ListNotice(state: DeliveriesState, notice: ListItem.Notice) {
     NoticeBanner(
         symbol = "wifi.exclamationmark",
         title = localized(if (notice.authenticationRequired) "app.signInNeeded" else "app.trackingBreak"),
-        message = if (notice.cached) "${notice.message} ${localized("app.cachedData")}" else notice.message,
+        message = if (notice.cached) LittleWords.sentences(notice.message, localized("app.cachedData")) else notice.message,
         modifier = Modifier.testTag(LIST_NOTICE),
         tint = PeekTheme.colors.warning,
         actionTitle = localized(if (notice.authenticationRequired) "app.signInAgain" else "app.tryAgain"),

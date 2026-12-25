@@ -28,6 +28,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.plhery.peekdeliverytracker.core.AuthenticationState
+import com.plhery.peekdeliverytracker.core.LittleWords
 import com.plhery.peekdeliverytracker.core.SessionStore
 import com.plhery.peekdeliverytracker.ui.deliveries.localized
 import com.plhery.peekdeliverytracker.ui.deliveries.plainDisabled
@@ -157,7 +158,7 @@ private fun UnlockSheet(reason: UnlockReason, session: SessionStore, work: Corou
     val flow = rememberSignInFlow(session, work)
     val working = flow.working
     SideEffect { requests.working = working }
-    val line = listOfNotNull(reason.key?.let { localized(it) }, localized("unlock.comes")).joinToString(" ")
+    val line = LittleWords.sentences(reason.key?.let { localized(it) }, localized("unlock.comes"))
     val bottom = sheetBottomInset()
     KeyboardScrollColumn(Modifier.fillMaxSize().ground(colors.background), bottom = bottom, dismissesKeyboard = true) {
         Column(

@@ -14,9 +14,9 @@ import com.plhery.peekdeliverytracker.core.api.TrackingStage
  */
 fun ParcelRoute(parcel: Parcel, atlas: WorldAtlas, language: AppLanguage): ParcelRoute {
     val name = { code: String -> TrackingLocation.countryName(code, language) }
-    val near = ExtensionLocalizer(language.rawValue).text("map.usualPlace")
+    val copy = ExtensionLocalizer(language.rawValue)
     val destination = if (parcel.lookStage == TrackingStage.Returned) null else parcel.destinationPlace?.let { RoutePlace(it) }
-        ?: parcel.usualPlace?.let { RoutePlace(it, estimate = near.replace("{{place}}", it.name)) }
+        ?: parcel.usualPlace?.let { RoutePlace(it, estimate = copy.text("map.usualPlace", mapOf("place" to it.name))) }
         ?: parcel.carrierData?.destinationCountry?.let { code ->
             atlas.label(code)?.let { RoutePlace.country(code, name = name(code), at = it) }
         }

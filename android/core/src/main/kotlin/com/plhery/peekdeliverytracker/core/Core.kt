@@ -393,17 +393,9 @@ class Localizer(
             ?.let { variantKey.dropLast(it.length + 1) } ?: variantKey
         val pluralKey = "$baseKey.$category"
         val selectedKey = if (category != "other" && messages[canonical(pluralKey)] != null) pluralKey else variantKey
-        var result = messages[canonical(selectedKey)] ?: dictionaries["en"]?.get(canonical(selectedKey)) ?: variantKey
-        if (language.rawValue == "fr") result = frenchElided(result, variables)
-        for ((name, value) in variables) {
-            result = result.replace("{{$name}}", description(value))
-        }
-        return result
+        val message = messages[canonical(selectedKey)] ?: dictionaries["en"]?.get(canonical(selectedKey)) ?: variantKey
+        return LittleWords.filled(message, variables.mapValues { description(it.value) }, language.rawValue)
     }
-
-    /** `Localizer.frenchElided` on the iPhone. */
-    private fun frenchElided(message: String, variables: Map<String, Any>): String =
-        Companion.frenchElided(message, variables.mapValues { description(it.value) })
 
     /** `CustomStringConvertible.description`: a Double as Swift writes it ("1e+16", "100000000.0"). */
     private fun description(value: Any): String = if (value is Double) value.swiftDescription() else value.toString()
@@ -673,7 +665,8 @@ class Localizer(
         val month = format.months[fields.month - 1].replace(".", "")
         val withYear = showsYear(date, now)
         if (language == AppLanguage.Zh) return (if (withYear) "${fields.yearOfEra}年" else "") + "$month${fields.dayOfMonth}日$name"
-        return (if (weekday) "$name " else "") + "${fields.dayOfMonth}${format.dayPeriod} $month" + if (withYear) " ${fields.yearOfEra}" else ""
+        val day = LittleWords.firstOfMonth("${fields.dayOfMonth}${format.dayPeriod} $month", language.rawValue)
+        return (if (weekday) "$name " else "") + day + if (withYear) " ${fields.yearOfEra}" else ""
     }
 
     /**
@@ -705,7 +698,7 @@ class Localizer(
     fun abbreviatedDateTime(date: Instant): String {
         val format = FormatData.language(language)
         val datePattern = format.dateTime.substringBeforeLast(if (language == AppLanguage.En) "h:mm" else "H:mm")
-        return foundationPattern(datePattern, fields(date), format) + clockTime(date)
+        return LittleWords.firstOfMonth(foundationPattern(datePattern, fields(date), format), language.rawValue) + clockTime(date)
     }
 
     fun dateTime(value: String, now: Instant = AppClock.now()): String {
@@ -1029,20 +1022,6 @@ class Localizer(
     companion object {
         /** How many days after its expected day the parcel's page still says when the parcel was expected. */
         private const val PASSED_ESTIMATE_DAYS = 7L
-
-        private val frenchVowelStart = Regex("^(?:[aeiouàâäéèêëîïôöùûüœæ]|y(?![aeiouàâäéèêëîïôöùûü]))", RegexOption.IGNORE_CASE)
-
-        /**
-         * `frenchElided(_:_:)`: French drops the e of "de" and "que" before a value that starts with a vowel, as the web
-         * does: "En attente d’Amazon", "qu’UPS". A y before a vowel is a consonant ("de Yodel"), and an h is left alone.
-         */
-        internal fun frenchElided(message: String, values: Map<String, String>): String =
-            values.entries.fold(message) { result, (name, value) ->
-                if (!frenchVowelStart.containsMatchIn(value)) return@fold result
-                val placeholder = "{{$name}}"
-                Regex("(?<!\\p{L})([dD]|[qQ]u)e " + Regex.escape(placeholder))
-                    .replace(result) { "${it.groupValues[1]}’$placeholder" }
-            }
 
         /**
          * `countForm(_:in:)`: the form a count takes, as the web picks it (`translateMessage`): a whole count in Polish,

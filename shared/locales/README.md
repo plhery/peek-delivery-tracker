@@ -49,8 +49,8 @@ carrier: the page says when it last checked.
 **French elision.** Copy writes *de {{carrier}}* and *que {{name}}*: the web and both apps write
 *d’* and *qu’* when the value starts with a vowel (*En attente d’Amazon*), never before an *h*.
 
-**Other little words.** Copy writes the usual form and the web suits it to the value: Italian *a
-{{carrier}}* (*ad Amazon*) and *alle {{time}}* (*all’1:10*), Spanish *a las {{time}}* (*a la 1:10*),
+**Other little words.** Copy writes the usual form and the web and both apps suit it to the value:
+Italian *a {{carrier}}* (*ad Amazon*) and *alle {{time}}* (*all’1:10*), Spanish *a las {{time}}* (*a la 1:10*),
 Portuguese *às {{time}}* (*à 1:10*), Ukrainian *о {{time}}* (*об 11:05*).
 
 **Counts.** A key's `.one`, `.few` and `.many` forms are picked from `count` by the language's

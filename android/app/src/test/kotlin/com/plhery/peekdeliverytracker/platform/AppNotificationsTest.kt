@@ -147,6 +147,29 @@ class AppNotificationsTest {
         assertEquals(written, posted("$parcel").extras.getCharSequence(Notification.EXTRA_TEXT).toString())
     }
 
+    /** The cases of src/server/push.test.ts: 01:10 in Zurich on 1 September, and Ukrainian's eleven. */
+    @Test
+    fun aDeliverysLittleWordsSuitTheTimeAndTheDay() {
+        fun told(tag: String, sentence: String, otherDay: Boolean = false, use24HourTime: Boolean = true, scan: String = "2026-08-31T23:10:00.000Z"): String? {
+            val push = mapOf(
+                "scan_at" to scan, "body_same_day" to "Books · $sentence", "body_other_day" to "Books · $sentence", "date_locale" to tag,
+            )
+            val now = Instant.parse(if (otherDay) "2026-09-10T12:00:00Z" else scan).plusSeconds(3600)
+            return AppNotifications.deviceClockBody(push, now, ZoneId.of("Europe/Zurich"), use24HourTime)?.replace(Regex("[\u00A0\u202F]"), " ")
+        }
+        assertEquals("Books · entregado a la 01:10", told("es-ES", "entregado a las {{time}}"))
+        assertEquals("Books · entregado a la 1:10 a. m.", told("es-ES", "entregado a las {{time}}", use24HourTime = false))
+        assertEquals("Books · entregue à 01:10", told("pt-PT", "entregue às {{time}}"))
+        assertEquals("Books · consegnato alle 01:10", told("it-CH", "consegnato alle {{time}}"))
+        assertEquals("Books · consegnato all’1:10 AM", told("it-CH", "consegnato alle {{time}}", use24HourTime = false))
+        assertEquals("Books · livré le 1er septembre à 01:10", told("fr-CH", "livré le {{date}} à {{time}}", otherDay = true))
+        assertEquals("Books · entregue em 1º de setembro à 01:10", told("pt-BR", "entregue em {{date}} às {{time}}", otherDay = true))
+        assertEquals("Books · 已于 01:10 送达", told("zh-CN", "已于 {{time}} 送达"))
+        assertEquals("Books · 已于上午1:10 送达", told("zh-CN", "已于 {{time}} 送达", use24HourTime = false))
+        assertEquals("Books · 已于9月1日 01:10 送达", told("zh-CN", "已于{{date}} {{time}} 送达", otherDay = true))
+        assertEquals("Books · доставлено об 11:05", told("uk-UA", "доставлено о {{time}}", scan = "2026-09-07T09:05:00.000Z"))
+    }
+
     /** The time and the day go into the sentence alone: a parcel's name and its place read as they were written. */
     @Test
     fun aDeliveryTimeLeavesTheParcelsNameAndPlaceAsTheyWereWritten() {

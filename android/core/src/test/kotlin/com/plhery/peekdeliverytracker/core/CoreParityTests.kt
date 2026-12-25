@@ -247,7 +247,7 @@ class CoreParityTests {
                 "5月4日周一", "пн 4 трав",
             ),
             "2026-03-01T12:00:00Z" to listOf(
-                "Sun 1 Mar", "So 1. März", "dim 1 mars", "dom 1 mar", "dom 1 mar", "domingo 1 mar", "dom 1 mar", "niedz 1 mar",
+                "Sun 1 Mar", "So 1. März", "dim 1er mars", "dom 1 mar", "dom 1 mar", "domingo 1 mar", "dom 1º mar", "niedz 1 mar",
                 "вс 1 марта", "3月1日周日", "нд 1 бер",
             ),
             "2026-06-17T12:00:00Z" to listOf(
@@ -280,12 +280,12 @@ class CoreParityTests {
                 "3/05/2026, 09:45", "3 de mai. de 2026, 09:45", "3 maj 2026 o 09:45", "3 мая 2026\u202Fг., 09:45", "2026年5月3日 09:45", "3 трав. 2026\u202Fр., 09:45",
             ),
             at(9, 1, 0, 0) to listOf(
-                "Sep 1, 2026 at 00:00", "1. Sept. 2026, 00:00", "1 sept. 2026 à 00:00", "1 set 2026, 00:00", "1 sept 2026, 00:00",
-                "1/09/2026, 00:00", "1 de set. de 2026, 00:00", "1 wrz 2026 o 00:00", "1 сент. 2026\u202Fг., 00:00", "2026年9月1日 00:00", "1 вер. 2026\u202Fр., 00:00",
+                "Sep 1, 2026 at 00:00", "1. Sept. 2026, 00:00", "1er sept. 2026 à 00:00", "1 set 2026, 00:00", "1 sept 2026, 00:00",
+                "1/09/2026, 00:00", "1º de set. de 2026, 00:00", "1 wrz 2026 o 00:00", "1 сент. 2026\u202Fг., 00:00", "2026年9月1日 00:00", "1 вер. 2026\u202Fр., 00:00",
             ),
             at(3, 1, 12, 30) to listOf(
-                "Mar 1, 2026 at 12:30", "1. März 2026, 12:30", "1 mars 2026 à 12:30", "1 mar 2026, 12:30", "1 mar 2026, 12:30",
-                "1/03/2026, 12:30", "1 de mar. de 2026, 12:30", "1 mar 2026 o 12:30", "1 марта 2026\u202Fг., 12:30", "2026年3月1日 12:30", "1 бер. 2026\u202Fр., 12:30",
+                "Mar 1, 2026 at 12:30", "1. März 2026, 12:30", "1er mars 2026 à 12:30", "1 mar 2026, 12:30", "1 mar 2026, 12:30",
+                "1/03/2026, 12:30", "1º de mar. de 2026, 12:30", "1 mar 2026 o 12:30", "1 марта 2026\u202Fг., 12:30", "2026年3月1日 12:30", "1 бер. 2026\u202Fр., 12:30",
             ),
         )
         for ((date, texts) in expected) {
@@ -495,7 +495,7 @@ class CoreParityTests {
         val expected = mapOf(
             AppLanguage.En to listOf("Thu 4 Oct", "Fri 15 Oct", "Thu 29 Feb", "Sat 1 Jan", "Tue 20 Dec", "Sun 20 Sep", "Sun 1 Mar"),
             AppLanguage.De to listOf("Do 4. Okt", "Fr 15. Okt", "Do 29. Feb", "Sa 1. Jan", "Di 20. Dez", "So 20. Sept", "So 1. März"),
-            AppLanguage.Fr to listOf("jeu 4 oct", "ven 15 oct", "jeu 29 févr", "sam 1 janv", "mar 20 déc", "dim 20 sept", "dim 1 mars"),
+            AppLanguage.Fr to listOf("jeu 4 oct", "ven 15 oct", "jeu 29 févr", "sam 1er janv", "mar 20 déc", "dim 20 sept", "dim 1er mars"),
             AppLanguage.It to listOf("gio 4 ott", "ven 15 ott", "gio 29 feb", "sab 1 gen", "mar 20 dic", "dom 20 set", "dom 1 mar"),
             AppLanguage.Es to listOf("jue 4 oct", "vie 15 oct", "jue 29 feb", "sáb 1 ene", "mar 20 dic", "dom 20 sept", "dom 1 mar"),
             AppLanguage.Pt to listOf(

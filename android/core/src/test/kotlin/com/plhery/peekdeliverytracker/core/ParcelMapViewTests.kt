@@ -49,6 +49,8 @@ class ParcelMapViewTests {
         assertEquals("Near Bern", destination.estimate)
         assertEquals(listOf("Near Bern", "Near Bern"), listOf(destination.name(sites = false), destination.name(sites = true)))
         assertEquals("Près de Bern", ParcelRoute(usual, atlas, AppLanguage.Fr).destination!!.estimate)
+        val aarau = usual.copy(usualPlace = bern.copy(name = "Aarau"))
+        assertEquals("Près d’Aarau", ParcelRoute(aarau, atlas, AppLanguage.Fr).destination!!.estimate)
         // The town it is addressed to comes before it.
         val zurich = EventPlace(latitude = 47.367, longitude = 8.55, precision = EventPlacePrecision.City, country = "CH", name = "Zürich")
         val addressed = ParcelRoute(usual.copy(destinationPlace = zurich), atlas, AppLanguage.En).destination!!

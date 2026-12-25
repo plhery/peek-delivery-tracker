@@ -1942,6 +1942,8 @@ number, which no carrier tracks.
 - **A lookup without an account** stores the number once per carrier and inputs, with one
   link per lookup. A link is forgotten 30 days after the parcel is delivered or returned,
   after 90 days without news (a scan, or the link being opened), or when its owner asks.
+  A delivery Peek learns of later than that, at the reader's own visit ([ROUTING.md](ROUTING.md)), shows for
+  an hour first.
   A return held on the schedule (`return_held`, [ROUTING.md](ROUTING.md)) counts as on its
   way: its link keeps the 90 days, its alerts stay on, and the link says so, so a device's
   list reads it again as often as a parcel on its way rather than twice a day.

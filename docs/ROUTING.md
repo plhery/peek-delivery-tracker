@@ -1391,6 +1391,10 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   `TRACKING_METERED_CARRIERS` is never asked. A history whose first scan came more than 30 days after the
   parcel was added is another parcel's under a reused number and is set aside, and so is an answer without a
   dated scan, which does not say whose parcel it is; any other files the parcel as a probe's answer would.
+  Not a delivery or return over 30 days old of a lookup without an account, which Peek would forget before its
+  reader saw it: the parcel stays unfiled and notes the carrier (`routing.awaits_reader`). The reader's next visit
+  is due a check at once, which asks that carrier alone, once its minimum interval has passed, and files the parcel.
+  A visit it does not answer leaves it to one a day later. Once an account claims the lookup, any check asks it.
 
 ## Handoffs (two carriers)
 

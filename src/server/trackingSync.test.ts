@@ -6931,6 +6931,54 @@ describe('TrackingSyncService', () => {
     expect(adapter.fetch).toHaveBeenCalledOnce();
   });
 
+  it("leaves a lookup's old delivery found by a release to its reader, whose visit shows it", async () => {
+    const lookup = { id: 'late', carrier: 'unknown', tracking_number: '1Z999AA10123456784', current_stage: 'pending', user_id: null, one_off: true,
+      created_at: '2026-08-01T10:00:00Z', last_synced_at: '2026-08-20T10:00:00Z', sync_status: 'waiting', archived_at: null,
+      carrier_data: { routing: { version: 1, configured_carrier: 'unknown', failures: {} } } };
+    const scans = [{ time: '2026-08-04T10:00:00Z', description: 'Delivered', stage: 'delivered' },
+      { time: '2026-08-02T10:00:00Z', description: 'Departed from Facility', stage: 'in_transit' }];
+    let at = '2026-09-09T10:00:00Z';
+    const check = async (parcel: JsonObject, trigger: 'release' | 'opened' | 'scheduled', failure?: Error, knower?: string) => {
+      const client = { ...fakeClient([parcel]), acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: '' }),
+        finishTrackingProvider: vi.fn().mockResolvedValue(undefined) };
+      const adapter = { fetch: vi.fn().mockResolvedValue({ status: 'delivered', current_stage: 'delivered', last_update: scans[0].time, events: scans }),
+        fetchUniversal: vi.fn(), recognize: vi.fn(async (carrier: string) => carrier === knower ? { known: true, finished: true, lastActivityAt: scans[0].time } : { known: false }) };
+      if (failure) client.insertEvents.mockRejectedValue(failure);
+      const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => new Date(at));
+      const summary = await service.syncPackage(parcel, { trigger });
+      expect(adapter.fetchUniversal).not.toHaveBeenCalled();
+      const values = Object.assign({}, ...client.updatePackage.mock.calls.map(([, given]) => given)) as JsonObject;
+      return { asked: adapter.fetch.mock.calls.map(([carrier]) => carrier), checked: summary.checked, stored: client.insertEvents.mock.calls.flat(2).length > 0,
+        parcel: { ...parcel, last_synced_at: at, ...values } as JsonObject };
+    };
+    const released = await check(lookup, 'release');
+    expect(released).toMatchObject({ asked: ['ups'], stored: false, parcel: { carrier: 'unknown', current_stage: 'pending' } });
+    // Its link opened minutes later: due at once, though the parcel was just checked.
+    at = '2026-09-09T10:05:00Z';
+    expect(isOpenedParcelSyncDue(released.parcel, new Date(at))).toBe(true);
+    // A visit whose check fails on our side leaves the next to a day later, however often the open page looks.
+    const failed = await check({ ...released.parcel }, 'opened', new Error('connection lost'));
+    expect(failed).toMatchObject({ asked: ['ups'], parcel: { carrier: 'unknown', current_stage: 'pending' } });
+    expect(isOpenedParcelSyncDue(failed.parcel, new Date('2026-09-09T10:06:00Z'))).toBe(false);
+    expect(isOpenedParcelSyncDue(failed.parcel, new Date('2026-09-10T10:05:00Z'))).toBe(true);
+    const opened = await check(released.parcel, 'opened');
+    expect(opened).toMatchObject({ asked: ['ups'], checked: 1, stored: true, parcel: { carrier: 'ups', current_stage: 'delivered' } });
+    expect(isOpenedParcelSyncDue(opened.parcel, new Date(at))).toBe(false);
+    // An account that claims the lookup before that visit has it filed at its next check, whoever asked for it. No rule
+    // names this number's carrier: only the release's answer says who to ask.
+    at = '2026-09-09T10:00:00Z';
+    const waiting = await check({ ...lookup, tracking_number: '06080000000002', carrier_data: { routing: { version: 1, configured_carrier: 'unknown', failures: {},
+      recognizers: scraper.recognitionCandidates('06080000000002').map(({ carrier }) => carrier).filter((carrier) => carrier !== 'seur') } } }, 'release', undefined, 'seur');
+    expect(waiting).toMatchObject({ asked: ['seur'], stored: false, parcel: { carrier: 'unknown', carrier_data: { routing: { late_asks: ['seur'] } } } });
+    at = '2026-09-09T12:05:00Z';
+    await expect(check({ ...waiting.parcel, user_id: 'reader', one_off: false }, 'scheduled', undefined, 'seur')).resolves
+      .toMatchObject({ asked: ['seur'], stored: true, parcel: { carrier: 'seur', current_stage: 'delivered' } });
+    // An account keeps its parcels: the release files it there.
+    at = '2026-09-09T10:00:00Z';
+    await expect(check({ ...lookup, user_id: 'reader', one_off: false }, 'release')).resolves
+      .toMatchObject({ stored: true, parcel: { carrier: 'ups', current_stage: 'delivered' } });
+  });
+
   it('notes in the routing whether the lookups of the last check opened a browser', async () => {
     const client = { ...fakeClient(),
       acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: '2026-09-10T12:01:30Z' }),

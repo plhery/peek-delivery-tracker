@@ -2535,6 +2535,47 @@ describe('persistent tracking routing', () => {
         expect(mark.mock.calls.filter(([, verdict]) => verdict === 'older_answer')).toEqual(filed ? [] : [['seur', 'older_answer']]);
       });
 
+      describe('of a lookup without an account, which Peek forgets 30 days after its delivery', () => {
+        const delivered = (stamp: string): RoutedResult => ({ ...directValue('seur'), result: { status: 'delivered', current_stage: 'delivered', last_update: stamp,
+          events: [{ time: stamp, description: 'Delivered', stage: 'delivered' }] } });
+        const check = async (unread: boolean, stamp: string, routing: JsonObject = {}) => {
+          const test = setup(time, { lateAsks: new Set(['seur']), unread });
+          test.recognize.mockResolvedValue({ known: true, finished: true, lastActivityAt: stamp });
+          test.direct.mockResolvedValue(delivered(stamp));
+          const value = await test.router.fetch(old(routing), false).catch((error: RoutingDeferred) => {
+            if (!(error instanceof RoutingDeferred)) throw error;
+            return error;
+          });
+          return value instanceof RoutingDeferred ? { filed: undefined, routing: value.routing }
+            : { filed: value.correction?.carrier, routing: value.result.routing as JsonObject };
+        };
+
+        it('leaves an old delivery to its reader, whose visit asks that carrier again at once', async () => {
+          const { filed, routing } = await check(true, '2026-08-03T11:00:00Z');
+          expect(filed).toBeUndefined();
+          expect(routing).toMatchObject({ late_asks: ['seur'], awaits_reader: { seur: time.toISOString() } });
+          // It answered: nothing makes the visit wait.
+          expect(routing.failures).not.toHaveProperty('seur');
+          expect(routing.candidate_probes ?? {}).not.toHaveProperty('seur');
+          await expect(check(false, '2026-08-03T11:00:00Z', routing)).resolves.toMatchObject({ filed: 'seur' });
+        });
+
+        it('files a delivery the lookup still has days for', async () => {
+          await expect(check(true, '2026-08-25T11:00:00Z')).resolves.toMatchObject({ filed: 'seur' });
+        });
+
+        it('still owes the reader an answer after a visit the carrier did not answer, and no more once it lost the parcel', async () => {
+          const waiting = { late_asks: ['seur'], awaits_reader: { seur: '2026-09-09T12:00:00.000Z' } };
+          const visit = async (answer: () => Promise<{ known: boolean }>) => {
+            const { router, recognize } = setup(time, { lateAsks: new Set(['seur']) });
+            recognize.mockImplementation(answer);
+            return await router.fetch(old(waiting), false).then(() => null, (failed: RoutingDeferred) => failed.routing.awaits_reader);
+          };
+          await expect(visit(async () => { throw new Error('socket hang up'); })).resolves.toEqual(waiting.awaits_reader);
+          await expect(visit(async () => ({ known: false }))).resolves.toEqual({});
+        });
+      });
+
       it('leaves it unfiled when the history began after the month: another parcel has the number now', async () => {
         const { router, direct, recognize } = setup(time, { lateAsks: new Set(['seur']) });
         recognize.mockImplementation(knows('seur'));

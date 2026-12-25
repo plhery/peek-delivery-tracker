@@ -228,8 +228,8 @@ begin
     target_package := (answer#>>'{package,id}')::uuid;
     update public.packages set current_stage = scenario.stage where id = target_package;
     update public.tracking_events set occurred_at = now() - interval '200 days' where package_id = target_package;
-    insert into public.tracking_events (package_id, provider_event_id, stage, description, occurred_at)
-    values (target_package, 'test:latest', scenario.stage, 'Synthetic scan', now() - scenario.scanned);
+    insert into public.tracking_events (package_id, provider_event_id, stage, description, occurred_at, created_at)
+    values (target_package, 'test:latest', scenario.stage, 'Synthetic scan', now() - scenario.scanned, now() - scenario.scanned);
     update public.parcel_links
     set created_at = now() - scenario.looked_up, last_opened_at = now() - scenario.opened
     where id = link_id;
@@ -284,6 +284,24 @@ begin
   end if;
   if public.forget_expired_parcel_links() <> '{"links":0,"packages":0,"stopped":0,"alerts":0}' then
     raise exception 'A second purge found more to forget';
+  end if;
+
+  -- A delivery Peek only learnt of now, when its reader opened the link, shows for an hour before the link goes.
+  link_id := public.create_one_off_parcel('ONEOFFLATE01', 'unknown', null, null, key_a)#>>'{link,id}';
+  select package_id into target_package from public.parcel_links where id = link_id;
+  update public.packages set current_stage = 'delivered' where id = target_package;
+  update public.tracking_events set occurred_at = now() - interval '200 days' where package_id = target_package;
+  update public.parcel_links set created_at = now() - interval '60 days' where id = link_id;
+  insert into public.tracking_events (package_id, provider_event_id, stage, description, occurred_at)
+  values (target_package, 'test:late', 'delivered', 'Synthetic delivery', now() - interval '45 days');
+  perform public.forget_expired_parcel_links();
+  if (public.public_parcel(link_id, key_a, true)#>>'{link,forget_at}')::timestamptz is distinct from now() + interval '1 hour' then
+    raise exception 'A late delivery was forgotten before its reader saw it';
+  end if;
+  update public.tracking_events set created_at = now() - interval '61 minutes' where package_id = target_package;
+  if public.public_parcel(link_id, key_a, true) is not null
+      or public.forget_expired_parcel_links() <> '{"links":1,"packages":1,"stopped":0,"alerts":0}' then
+    raise exception 'A late delivery was kept past its hour';
   end if;
   delete from public.packages where tracking_number like 'ONEOFFEXPIRE%';
 end;

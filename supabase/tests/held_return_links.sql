@@ -18,8 +18,8 @@ begin
   -- the newest two days ago. The first is a held return, the second a return the carrier states.
   update public.parcel_links set created_at = now() - interval '45 days', last_opened_at = now() - interval '1 hour'
   where package_id in (held, ended);
-  insert into public.tracking_events (package_id, stage, description, occurred_at, provider_event_id)
-  select package_id, stage, 'Scan', now() - age, 'unknown:' || package_id || ':' || age
+  insert into public.tracking_events (package_id, stage, description, occurred_at, created_at, provider_event_id)
+  select package_id, stage, 'Scan', now() - age, now() - age, 'unknown:' || package_id || ':' || age
   from (values ('returned', interval '40 days'), ('in_transit', interval '20 days'), ('in_transit', interval '2 days')) as scan(stage, age)
   cross join (values (held), (ended)) as parcel(package_id);
   update public.packages set current_stage = 'returned', carrier_data = '{"return_held": true}' where id in (held, fresh);

@@ -233,6 +233,30 @@ export async function lateCarriers(parcel: JsonObject, now = Date.now(),
 }
 
 /**
+ * The carriers a lookup's reader is owed an answer of: each told a release's check, while nobody was reading, a delivery
+ * the lookup would have been forgotten for (`routing.awaits_reader`). A visit asks them alone, once their turn has come. So
+ * does any check once an account has claimed the lookup: the account keeps the parcel.
+ */
+export function carriersForReader(parcel: JsonObject, now = Date.now()): string[] {
+  const awaits = routingState(parcel).awaits_reader;
+  if (!awaits || !lateUnfiled(parcel, now)) return [];
+  return Object.entries(awaits).filter(([carrier, from]) => directCarrier(carrier) && Date.parse(from) <= now).map(([carrier]) => carrier);
+}
+
+/** The parcel's data once a visit asks those carriers: a carrier that gives no answer now is asked again at a visit a day on. */
+export function askedForReader(parcel: JsonObject, carriers: readonly string[], now = Date.now()): JsonObject {
+  const routing = routingState(parcel);
+  const next = new Date(now + 86_400_000).toISOString();
+  return { ...(isRecord(parcel.carrier_data) ? parcel.carrier_data : {}),
+    routing: { ...routing, awaits_reader: { ...routing.awaits_reader, ...Object.fromEntries(carriers.map((carrier) => [carrier, next])) } } };
+}
+
+/** Whether the parcel is a lookup without an account, which Peek forgets 30 days after its delivery. */
+export function unownedLookup(parcel: JsonObject): boolean {
+  return parcel.one_off === true && parcel.user_id == null;
+}
+
+/**
  * The delivery partner the scraper's rules now hand an open parcel over to, read from its last answer, when the parcel
  * never asked it: a release that brings a handoff (Algérie Poste for the parcels other posts send to Algeria) reaches the
  * parcels nobody checks any more, whose own check would ask it. Null for a delivered or returned parcel, one handed over

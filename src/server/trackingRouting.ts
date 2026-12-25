@@ -302,6 +302,11 @@ export interface RoutingState extends JsonObject {
    * in, once each (`lateCarriers` in redetection.ts).
    */
   late_asks?: string[];
+  /**
+   * For a lookup without an account: the carriers that told a release's check a delivery old enough for the lookup to be
+   * forgotten at once, and from when its reader's next visit asks each again (`carriersForReader` in redetection.ts).
+   */
+  awaits_reader?: Record<string, string>;
   /** The last check that ran a lookup opened a browser: its own or the browser service. */
   browser_check?: true;
   /**
@@ -911,6 +916,17 @@ function beganLater(addedAt: unknown, ...results: (CarrierResult | undefined)[])
     .map((time) => Date.parse(eventTimestamp(time) ?? '')).filter(Number.isFinite));
   return Number.isFinite(oldest) && oldest > millis(addedAt) + CANDIDATE_PROBE_WINDOW;
 }
+/**
+ * Whether a lookup without an account would be forgotten as soon as it is filed with this answer: 30 days after its
+ * delivery or return, as public.parcel_link_forget_at counts them. The lookup itself is older than that.
+ */
+function forgottenOnceFiled(result: CarrierResult, now: Date): boolean {
+  const stage = resultStage(result);
+  if (stage !== 'delivered' && stage !== 'returned') return false;
+  const ended = Math.max(0, ...(result.events ?? []).filter((event) => event.stage === stage)
+    .map((event) => Date.parse(eventTimestamp(event.time ?? event.local_time) ?? '')).filter((time) => time <= now.getTime()));
+  return ended + 30 * DAY <= now.getTime();
+}
 /** The furthest a local clock runs ahead of UTC. */
 const WALL_CLOCK_AHEAD = 14 * HOUR;
 /**
@@ -1184,6 +1200,8 @@ export class TrackingRouter {
      * redetection.ts). It asks no other carrier and no provider.
      */
     lateAsks?: ReadonlySet<string>;
+    /** The parcel is a lookup without an account that nobody is reading: a delivery it would be forgotten for waits (`awaits_reader`). */
+    unread?: boolean;
     /**
      * The turn of a check the parcel's own carrier's pacing deferred until `free`, as epoch milliseconds: a run apart
      * from the other checks that carrier deferred (pacedTurns.ts). Without it, `free`.
@@ -1761,6 +1779,8 @@ export class TrackingRouter {
     const late = this.options.lateAsks;
     // Those whose lookup gave a parcel that began after this one's month: knowing the number, they know another parcel.
     const laterParcels = new Set<string>();
+    // Those whose delivery waits for the lookup's reader: they gave their answer, so neither a miss nor a failure counts.
+    const forReader = new Set<string>();
     const noteAsk = (carrier: string) => {
       if (late?.has(carrier)) state.late_asks = [...new Set([...state.late_asks ?? [], carrier])];
       if (carrier === declared || !minimumInterval(carrier)) return;
@@ -1946,6 +1966,14 @@ export class TrackingRouter {
           markLookup(carrier, 'set_aside_undated');
           throw new NoHistoryError(carrier, `${carrier} returned no dated scan for this number`);
         }
+        // Filed now, a lookup delivered so long ago would be forgotten before its reader saw it.
+        if (late && this.options.unread && forgottenOnceFiled(value.result, now())) {
+          markLookup(carrier, 'set_aside_for_reader');
+          forReader.add(carrier);
+          noteAsk(carrier);
+          state.awaits_reader = { ...state.awaits_reader, [carrier]: iso(Math.max(now().getTime(), askableAt(carrier))) };
+          return null;
+        }
         // An answer names the rows it holds back as written ahead beside the scans it keeps, as a
         // failure does: a provider asked after it shows its copies of them as scans.
         const keepAnswer = (source: string, answer: CarrierResult) => {
@@ -2117,6 +2145,7 @@ export class TrackingRouter {
         const failure = fail(carrier, error);
         const empty = (failure.kind === 'not_found' && !failure.passing) || failure.kind === 'no_history';
         if (empty) emptyDirect.add(carrier);
+        if (empty) delete state.awaits_reader?.[carrier];
         holdBack(carrier, writtenAheadClocks(error));
         // A carrier finding no history for the number lists what it still plans, or nothing.
         const plan = plannedStepsOf(error, carrierTimezone(carrier) ?? 'UTC', now().getTime());
@@ -2571,13 +2600,14 @@ export class TrackingRouter {
       const counted = new Set<string>();
       for (const carrier of new Set(outcomes.map((outcome) => outcome.carrier))) {
         // Our own pacing refused the read before any request: the carrier was not asked, so no miss counts.
-        if (refused.has(carrier)) continue;
+        if (refused.has(carrier) || forReader.has(carrier)) continue;
         counted.add(carrier);
         const count = Math.min(20, (state.candidate_probes?.[carrier]?.count ?? 0) + 1);
         const longest = count > EARLY_ASKS && carrier !== guessed ? DAY : 6 * HOUR;
         // Known only on a recent answer: an older parcel sharing the number (FAN Courier reuses its AWBs) is not this one.
         const known = !laterParcels.has(carrier) && outcomes.some((outcome) => outcome.carrier === carrier && settledFor(parcel.created_at, [outcome], now()).carrier === carrier);
         const answered = outcomes.some((outcome) => outcome.carrier === carrier && outcome.status !== 'failed');
+        if (answered && !known) delete state.awaits_reader?.[carrier];
         const missed = answered && !known && !pointsTo(carrier, count);
         const previous = state.candidate_probes?.[carrier];
         // The misses in a row it answered asked with the same, this one included.

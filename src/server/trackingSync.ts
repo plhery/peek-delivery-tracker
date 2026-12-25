@@ -73,7 +73,7 @@ import { isRecord, type JsonObject } from './types';
 import { UniversalTracker } from 'universal-parcel-scraper/node';
 import { UNIVERSAL_SOURCES, universalPlan, type UniversalSource } from 'universal-parcel-scraper';
 import { catalogRules, clearConfirmation, detectionExpects, directCarrier, earlierParcelRows, FRESHNESS_WINDOW_MS, hasRoutingProgress, minimumInterval, quietUntil, rereadStage, RoutingDeferred, routingFailure, routingState, TrackingRouter, usable, withoutEarlierParcel, type RoutedResult, type RoutingState } from './trackingRouting';
-import { lateCarriers, lateUnfiled, newDeliveryPartner, REDETECTION_WINDOW_MS, rerouteAskable } from './redetection';
+import { askedForReader, carriersForReader, lateCarriers, lateUnfiled, newDeliveryPartner, REDETECTION_WINDOW_MS, rerouteAskable, unownedLookup } from './redetection';
 import { upuHistory } from './upuHistory';
 import { ALERTED_UNSEEN_MS, NUMBER_UNKNOWN_AFTER_MS, sparseLookupRecheck, unansweredProbeTurn, UNSEEN_HOURLY_MS, unseenFor, unseenIntervalHours, unseenRecheckDue } from './unseenLookup';
 import { COLLECT_BY, lastDayKept } from './collectBy';
@@ -1671,13 +1671,15 @@ async function measureOverdue(
  * schedule's cadence for the parcel has come round, including for a lookup
  * that left the schedule because nobody has seen its number, which someone
  * looking gets daily rather than weekly. Reading a link never checks a carrier
- * more often than that, however often it is polled.
+ * more often than that, however often it is polled. A lookup whose delivery waited for
+ * its reader is due at once (`carriersForReader`).
  */
 export function isOpenedParcelSyncDue(parcel: JsonObject, now: Date): boolean {
   const open = !['delivered', 'returned'].includes(String(parcel.current_stage))
     || parcel.last_status_text === 'TO_BE_DELIVERED' || unconfirmedDelivery(parcel, now) || returnHeld(parcel)
     || followedReturn(parcel, now) || followedDelivery(parcel, now);
-  return open && parcel.archived_at == null && isScheduledTrackingSyncDue(parcel, now, { opened: true });
+  return open && parcel.archived_at == null
+    && (carriersForReader(parcel, now.getTime()).length > 0 || isScheduledTrackingSyncDue(parcel, now, { opened: true }));
 }
 
 export interface TrackingAdapter {
@@ -3061,7 +3063,8 @@ export class TrackingSyncService {
     }
     const userId = typeof parcel.user_id === 'string' ? parcel.user_id : null;
     // A refresh by hand waits for the last check to be 2 minutes old, every other check for the persisted cooldown.
-    const due = context.trigger === 'refresh' ? isRefreshDue(parcel, this.now()) : isTrackingSyncDue(parcel, this.now());
+    const due = context.trigger === 'refresh' ? isRefreshDue(parcel, this.now()) : isTrackingSyncDue(parcel, this.now())
+      || (context.trigger === 'opened' && carriersForReader(parcel, this.now().getTime()).length > 0);
     // A check of the same number under way, such as the scheduled run's: this one waits for it and takes its answers
     // rather than asking again. One of the same parcel stands in for this one, which only waits for it to end.
     const joined = due ? this.#holds.holder(numberKey(parcel)) : undefined;
@@ -3669,6 +3672,12 @@ export class TrackingSyncService {
     // refuse: the check deletes them first and routes the parcel as if it never had them.
     const earlier = unsupported ? null : earlierParcelRows(parcel);
     if (earlier) Object.assign(parcel, withoutEarlierParcel(parcel), { sync_status: 'syncing', sync_error: null });
+    // What waited for the lookup's reader is asked now that they are here, or have the parcel in their account. Its next
+    // turn is saved before the asking, so a check that fails or is cut short does not have their open page queue another
+    // each time it looks.
+    const read = context.trigger === 'opened' || context.trigger === 'refresh' || !unownedLookup(parcel);
+    const owed = !unsupported && read ? carriersForReader(parcel, now.getTime()) : [];
+    if (owed.length) parcel.carrier_data = askedForReader(parcel, owed, now.getTime());
     const previousStage = String(parcel.current_stage ?? 'pending');
     const addition = isRecord(parcel.carrier_data) && parcel.carrier_data.add_recognition_pending === true;
     let consumeAddition = addition;
@@ -3782,7 +3791,7 @@ export class TrackingSyncService {
       await audit.step('selected', async () => {
         await persist({ sync_status: 'syncing', sync_error: null, ...(earlier ? {
           current_stage: parcel.current_stage, last_status_text: null, expected_delivery: null, carrier_data: parcel.carrier_data,
-        } : {}) }, [], [], earlier ?? []);
+        } : owed.length ? { carrier_data: parcel.carrier_data } : {}) }, [], [], earlier ?? []);
       }, () => ({ automatic: true, ...(earlier ? { earlier_parcel_rows: earlier.length } : {}) }));
 
       operation = 'fetch';
@@ -3824,8 +3833,10 @@ export class TrackingSyncService {
         && (unseenRecheckDue(subject, now) !== undefined || sparseLookupRecheck(subject, now));
       const unseen = unseenFor(subject, now);
       // A release's check of a parcel past recognition's month asks the carriers it never asked, and nobody else.
-      const lateAsks = context.trigger === 'release' && lateUnfiled(subject, now.getTime())
-        ? new Set(await lateCarriers(subject, now.getTime())) : undefined;
+      // So does a check of the carriers whose delivery waited for the reader.
+      const release = context.trigger === 'release';
+      const lateAsks = release && lateUnfiled(subject, now.getTime())
+        ? new Set([...owed, ...await lateCarriers(subject, now.getTime())]) : owed.length ? new Set(owed) : undefined;
       // What the providers had for each carrier's parcels orders them: read hourly, and no check waits for the read.
       void loadProviderCoverage(this.client, now.getTime());
       // Only a check someone asked for, or a lookup's, skips the scheduled cadence: a release's re-check keeps it.
@@ -3848,7 +3859,7 @@ export class TrackingSyncService {
               if (end) audit.noteRested(carrier);
               return end;
             } } : {}),
-            ...(lateAsks ? { lateAsks } : {}),
+            ...(lateAsks ? { lateAsks, unread: release && unownedLookup(subject) } : {}),
             // The checks a carrier's own pacing deferred come back a run apart (pacedTurns.ts).
             pacedTurn: (carrier: string, free: number) => pacedTurns.take(carrier, subjectNumber, free, this.now().getTime()),
             ...(unseen !== null ? { hourlyUntil: now.getTime() - unseen + UNSEEN_HOURLY_MS } : {}),

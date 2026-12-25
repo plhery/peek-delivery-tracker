@@ -14,11 +14,11 @@ import ru from '../../shared/locales/ru.json';
 import uk from '../../shared/locales/uk.json';
 import zh from '../../shared/locales/zh.json';
 
-const MESSAGES: Record<Exclude<Locale, 'en'>, Messages> = { de, fr, it, es, pt, 'pt-br': ptBr, pl, ru, zh, uk };
+const MESSAGES: Record<Locale, Messages> = { en, de, fr, it, es, pt, 'pt-br': ptBr, pl, ru, zh, uk };
 
 /** The messages of a language, for what the server writes itself: a link preview's title and image. */
 export function messagesFor(locale: Locale): Messages {
-  return locale === 'en' ? en : MESSAGES[locale];
+  return MESSAGES[locale];
 }
 
 /**
@@ -51,17 +51,10 @@ export async function namedLocale(named: unknown): Promise<Locale> {
   return isLocale(named) ? named : requestLocale();
 }
 
-/** A language with its messages, as a page hands them to the client; English ships with the client already. */
-export function languageFor(locale: Locale): { initialLocale: Locale; initialMessages?: Messages } {
-  return locale === 'en' ? { initialLocale: locale } : { initialLocale: locale, initialMessages: MESSAGES[locale] };
-}
-
-/** The request's language with its messages. */
-export async function requestLanguage(): Promise<{ initialLocale: Locale; initialMessages?: Messages }> {
-  return languageFor(await requestLocale());
-}
-
-/** The request's language with the words of `FeedbackScreen` alone: the 404 page goes with every page Next sends. */
+/**
+ * The request's language with the words of `FeedbackScreen` alone: the 404 page goes with every page Next sends. The
+ * screen has the English ones itself.
+ */
 export async function requestFeedbackLanguage(): Promise<{ initialLocale: Locale; initialWords?: Partial<Messages> }> {
   const locale = await requestLocale();
   if (locale === 'en') return { initialLocale: locale };

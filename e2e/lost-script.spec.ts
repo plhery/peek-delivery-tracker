@@ -32,7 +32,10 @@ async function appScript(page: Page): Promise<string> {
  */
 async function lose(page: Page, script: string, gone: () => boolean) {
   const others = new Set<unknown>();
-  page.on('request', (request) => { if (CHUNK.test(new URL(request.url()).pathname) && !request.url().endsWith(script)) others.add(request); });
+  page.on('request', (request) => {
+    const { pathname } = new URL(request.url());
+    if (CHUNK.test(pathname) && pathname !== script) others.add(request);
+  });
   page.on('requestfinished', (request) => { others.delete(request); });
   page.on('requestfailed', (request) => { others.delete(request); });
   await page.route((url) => url.pathname === script, async (route) => {
@@ -42,8 +45,17 @@ async function lose(page: Page, script: string, gone: () => boolean) {
   });
 }
 
-test('a page that lost a script to a deployment reloads by itself', async ({ page }) => {
-  const script = await appScript(page);
+/** The file with the words of the page's language, which it names for React as well (src/PageWords.tsx). */
+async function wordsScript(page: Page): Promise<string> {
+  const html = await (await page.request.get('/')).text();
+  for (const src of new Set([...html.matchAll(/\/_next\/static\/chunks\/[^"\\]+?\.js/g)].map(([found]) => found))) {
+    if ((await (await page.request.get(src)).text()).includes('Where’s my parcel?')) return src;
+  }
+  throw new Error('The page names no file with its words');
+}
+
+for (const [lost, find] of [['a script', appScript], ['its words', wordsScript]] as const) test(`a page that lost ${lost} to a deployment reloads by itself`, async ({ page }) => {
+  const script = await find(page);
   let documents = 0;
   page.on('request', (request) => { if (request.isNavigationRequest() && request.frame() === page.mainFrame()) documents += 1; });
   await lose(page, script, () => documents === 1);
@@ -54,8 +66,19 @@ test('a page that lost a script to a deployment reloads by itself', async ({ pag
   expect(documents).toBe(2);
 });
 
-test('where the reload brings no script either, the error screen’s button reloads the page', async ({ page }) => {
-  const script = await appScript(page);
+test('words that come when asked for again need no reload', async ({ page }) => {
+  const script = await wordsScript(page);
+  let documents = 0;
+  page.on('request', (request) => { if (request.isNavigationRequest() && request.frame() === page.mainFrame()) documents += 1; });
+  await page.route((url) => url.pathname === script, (route) => new URL(route.request().url()).search ? route.continue()
+    : route.fulfill({ status: 404, contentType: 'text/plain; charset=utf-8', body: 'Not Found' }));
+  await page.goto('/', { waitUntil: 'commit' });
+  await alive(page);
+  expect(documents).toBe(1);
+});
+
+for (const [lost, find] of [['script', appScript], ['words', wordsScript]] as const) test(`where the reload brings no ${lost} either, the error screen’s button reloads the page`, async ({ page }) => {
+  const script = await find(page);
   let gone = true;
   let documents = 0;
   page.on('request', (request) => { if (request.isNavigationRequest() && request.frame() === page.mainFrame()) documents += 1; });

@@ -4,7 +4,7 @@ import { AccountClientApplication } from '../../src/AccountClientApplication';
 import { translateMessage } from '../../src/lib/messages';
 import { emailConfigured } from '../../src/server/email/config';
 import { appGuideLinks } from '../../src/server/guideLinks';
-import { messagesFor, requestLanguage, requestLocale } from '../../src/server/requestLocale';
+import { messagesFor, requestLocale } from '../../src/server/requestLocale';
 
 /**
  * The demo says what it is, in the reader's language: its banner's name, and where its parcels stay.
@@ -23,6 +23,6 @@ export async function generateMetadata(): Promise<Metadata> {
 /** The demo deliveries, for anyone: nothing here needs an account or leaves the device. */
 export default async function DemoPage() {
   await connection();
-  const words = await requestLanguage();
-  return <AccountClientApplication demoRoute deliveryEmails={emailConfigured()} {...words} initialGuides={appGuideLinks(words.initialLocale)} />;
+  const locale = await requestLocale();
+  return <AccountClientApplication demoRoute deliveryEmails={emailConfigured()} initialLocale={locale} initialGuides={appGuideLinks(locale)} />;
 }

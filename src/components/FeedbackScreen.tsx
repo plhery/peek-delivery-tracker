@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from 'react';
 import { AppearanceProvider } from '../lib/appearance';
+import { ENGLISH_FEEDBACK_WORDS } from '../lib/feedbackWords';
 import { I18nProvider, LanguageControl, type Locale, type MessageKey, type Messages, useI18n } from '../i18n';
 import { ParcelArt } from './Pip';
 import { PeekLockup } from './PeekMark';
@@ -19,8 +20,8 @@ function onConnectivity(notify: () => void): () => void {
 const useOnline = () => useSyncExternalStore(onConnectivity, () => navigator.onLine, () => false);
 
 type FeedbackProps = { title: MessageKey; description: MessageKey; retry?: () => void };
-/** `initialWords` holds every word the screen can show in the page's language (`FEEDBACK_WORDS`): a message added below goes there too. */
-export function FeedbackScreen({ initialLocale, initialWords, ...props }: FeedbackProps & { initialLocale?: Locale; initialWords?: Partial<Messages> }) {
+/** `initialWords` holds every word the screen can show in the page's language (`FEEDBACK_WORDS`): a message added below goes there too. None means English. */
+export function FeedbackScreen({ initialLocale, initialWords = ENGLISH_FEEDBACK_WORDS, ...props }: FeedbackProps & { initialLocale?: Locale; initialWords?: Partial<Messages> }) {
   return <I18nProvider initialLocale={initialLocale} initialWords={initialWords}><AppearanceProvider><FeedbackContent {...props} /></AppearanceProvider></I18nProvider>;
 }
 function FeedbackContent({ title, description, retry }: FeedbackProps) {

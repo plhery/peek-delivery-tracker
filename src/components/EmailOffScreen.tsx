@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useSyncExternalStore } from 'react';
-import { I18nProvider, LanguageControl, type Locale, type MessageKey, type Messages, useI18n } from '../i18n';
+import { LanguageControl, type MessageKey, useI18n } from '../i18n';
 import { startAnalytics } from '../lib/analytics';
 import { AppearanceProvider } from '../lib/appearance';
 import { DeliveryEmailLinkError, deliveryEmailToken, switchDeliveryEmail } from '../lib/deliveryEmail';
@@ -29,15 +29,8 @@ function subscribeToAddress(notify: () => void) {
  * link's token names the account. The page asks first and sends nothing until
  * its button is pressed, because mail scanners open the links of a message.
  */
-export function EmailOffScreen({ initialLocale, initialMessages, emailLocale }: {
-  initialLocale?: Locale;
-  initialMessages?: Messages;
-  /** The language of the email the link came from, which its address names: it wins over one this browser saved. */
-  emailLocale?: Locale;
-}) {
-  return <I18nProvider initialLocale={initialLocale} initialMessages={initialMessages} addressLocale={emailLocale}>
-    <AppearanceProvider><EmailOff /></AppearanceProvider>
-  </I18nProvider>;
+export function EmailOffScreen() {
+  return <AppearanceProvider><EmailOff /></AppearanceProvider>;
 }
 
 function EmailOff() {

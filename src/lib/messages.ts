@@ -47,7 +47,7 @@ export function translateMessage(
   const category = typeof count === 'number' && rules ? rules.select(count) : count === 1 ? 'one' : 'other';
   const baseKey = key.replace(/\.(one|few|many)$/, '');
   const pluralKey = `${baseKey}.${category}` as MessageKey;
-  let message: string = category !== 'other' && pluralKey in messages ? messages[pluralKey] : messages[key];
+  let message: string = category !== 'other' && pluralKey in messages ? messages[pluralKey] : messages[key] ?? key;
   if (locale === 'fr' && variables) {
     message = message.replace(FRENCH_ELISION, (whole, head: string, name: string) =>
       name in variables && FRENCH_VOWEL_START.test(String(variables[name])) ? `${head}’{{${name}}}` : whole);

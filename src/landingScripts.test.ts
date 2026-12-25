@@ -53,6 +53,12 @@ it('starts the landing without every language\'s guide links: its page hands it 
   expect(startupPaths(LANDING, (_, file) => file === join(ROOT, 'src/generated/guides.ts'))).toEqual([]);
 });
 
+it('starts every page without the words of any language: a page names its own language\'s file (PageWords.tsx)', () => {
+  const pages = readdirSync(join(ROOT, 'app'), { recursive: true, encoding: 'utf8' }).filter((file) => /(?:^|\/)(?:page|layout|error|not-found)\.tsx$/.test(file)).map((file) => join('app', file));
+  expect(pages.length).toBeGreaterThan(20);
+  expect(startupPaths(pages, (_, file) => !!file?.startsWith(join(ROOT, 'shared/locales')))).toEqual([]);
+});
+
 it('starts a guide and a carrier\'s page without the catalog and the list of every carrier\'s page: the number checker fetches them', () => {
   expect(startupPaths(READING_PAGES, (specifier, file) => file === join(ROOT, 'src/generated/carriers.ts') || file === join(ROOT, 'src/generated/guides.ts')
     || specifier.startsWith('universal-parcel-scraper'))).toEqual([]);

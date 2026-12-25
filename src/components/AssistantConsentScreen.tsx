@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { AuthProvider, useAuth } from '../auth/AuthContext';
 import { siteAuthConfig } from '../auth/siteAuth';
 import type { ApiAssistantScope } from '../generated/apiContract';
-import { I18nProvider, LanguageControl, type Locale, type MessageKey, type Messages, useI18n } from '../i18n';
+import { LanguageControl, type MessageKey, useI18n } from '../i18n';
 import { ApiAuthenticationError, ApiRecentSignInError } from '../lib/apiClient';
 import { AppearanceProvider } from '../lib/appearance';
 import { answerAssistantConsent, AssistantRequestError } from '../lib/assistants';
@@ -43,9 +43,7 @@ const SCOPE_WORDS: Record<ApiAssistantScope, MessageKey> = {
  * `/oauth/authorize?…`. They sign in here if they need to, see who asks and for what, and allow or refuse. Nothing is
  * granted until Allow is pressed.
  */
-export function AssistantConsentScreen({ initialLocale, initialMessages, request, query, busy = false, reviewAccount = null }: {
-  initialLocale?: Locale;
-  initialMessages?: Messages;
+export function AssistantConsentScreen({ request, query, busy = false, reviewAccount = null }: {
   /** Null when Peek can't take the request: an unknown client or answer address, or a request it doesn't support. */
   request: ConsentRequest | null;
   /** The request as the assistant sent it, with the answer address the page shows, which the answer repeats. */
@@ -59,11 +57,9 @@ export function AssistantConsentScreen({ initialLocale, initialMessages, request
   reviewAccount?: string | null;
 }) {
   const { auth } = useSite();
-  return <I18nProvider initialLocale={initialLocale} initialMessages={initialMessages}>
-    <AppearanceProvider>
-      <AuthProvider config={auth ?? siteAuthConfig}><Consent request={request} query={query} busy={busy} reviewAccount={reviewAccount} /></AuthProvider>
-    </AppearanceProvider>
-  </I18nProvider>;
+  return <AppearanceProvider>
+    <AuthProvider config={auth ?? siteAuthConfig}><Consent request={request} query={query} busy={busy} reviewAccount={reviewAccount} /></AuthProvider>
+  </AppearanceProvider>;
 }
 
 function Card({ children }: { children: ReactNode }) {

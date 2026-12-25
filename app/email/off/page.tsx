@@ -3,7 +3,8 @@ import { connection } from 'next/server';
 import { EmailOffScreen } from '../../../src/components/EmailOffScreen';
 import { isLocale } from '../../../src/lib/locale';
 import { translateMessage } from '../../../src/lib/messages';
-import { languageFor, messagesFor, namedLocale } from '../../../src/server/requestLocale';
+import { PageWords } from '../../../src/PageWords';
+import { messagesFor, namedLocale } from '../../../src/server/requestLocale';
 
 interface Props {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
@@ -30,5 +31,6 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 export default async function EmailOffPage({ searchParams }: Props) {
   await connection();
   const { lang } = await searchParams;
-  return <EmailOffScreen {...languageFor(await namedLocale(lang))} emailLocale={isLocale(lang) ? lang : undefined} />;
+  // The email's language, which the address names, wins over one this browser saved.
+  return <PageWords locale={await namedLocale(lang)} addressLocale={isLocale(lang) ? lang : undefined}><EmailOffScreen /></PageWords>;
 }

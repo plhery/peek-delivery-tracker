@@ -1,6 +1,9 @@
 import '@testing-library/jest-dom/vitest';
-import { afterEach } from 'vitest';
+import { afterEach, vi } from 'vitest';
 import { cleanup, configure } from '@testing-library/react';
+
+// A page has the words of its language before it draws (`PageWords`). Here that is English, unless a test says otherwise.
+vi.mock('../lib/wordsInHand', async () => ({ wordsInHand: new Map([['en', (await import('../../shared/locales/en.json')).default]]) }));
 
 class MemoryStorage implements Storage {
   #values = new Map<string, string>();

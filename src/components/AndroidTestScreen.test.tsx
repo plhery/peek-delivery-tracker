@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import fr from '../../shared/locales/fr.json';
 import { guideAddresses } from '../guides/guideAddresses';
+import { I18nProvider } from '../i18n';
 import { ANDROID_TEST_STORAGE_KEY } from '../lib/androidTest';
 import { SiteProvider } from '../SiteContext';
 import { AndroidTestScreen } from './AndroidTestScreen';
@@ -122,12 +123,12 @@ describe('the steps page', () => {
     const { unmount } = renderOnPeek(<AndroidTestScreen guide={guideAddresses('android-app')} />);
     expect(screen.getByRole('link', { name: /^Peek for Android/ })).toHaveAttribute('href', '/guides/parcel-tracker-app-android');
     unmount();
-    renderOnPeek(<AndroidTestScreen guide={guideAddresses('android-app')} initialLocale="fr" initialMessages={fr} />);
+    renderOnPeek(<I18nProvider initialLocale="fr" initialMessages={fr}><AndroidTestScreen guide={guideAddresses('android-app')} /></I18nProvider>);
     expect(screen.getByRole('link', { name: /^Peek pour Android/ })).toHaveAttribute('href', '/fr/guides/application-suivi-colis-android');
   });
 
   it('speaks the visitor’s language', () => {
-    renderOnPeek(<AndroidTestScreen initialLocale="fr" initialMessages={fr} />);
+    renderOnPeek(<I18nProvider initialLocale="fr" initialMessages={fr}><AndroidTestScreen /></I18nProvider>);
     expect(screen.getByRole('heading', { level: 1, name: fr['androidTest.page.title'] })).toBeVisible();
     expect(within(steps()[1]).getByRole('button')).toHaveTextContent(fr['androidTest.step.locked']);
   });

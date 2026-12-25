@@ -6,9 +6,10 @@ import { PhoneAppScreen } from '../../src/components/PhoneAppScreen';
 import { guideAddresses } from '../../src/guides/guideAddresses';
 import { translateMessage } from '../../src/lib/messages';
 import { iPhoneAppDestination, namesIPhoneOrIPad, phoneAppSource } from '../../src/lib/phoneApp';
+import { PageWords } from '../../src/PageWords';
 import { appStoreHeldBack } from '../../src/server/appStoreRelease';
 import { guidePagesOn } from '../../src/server/guideSettings';
-import { messagesFor, requestLanguage, requestLocale } from '../../src/server/requestLocale';
+import { messagesFor, requestLocale } from '../../src/server/requestLocale';
 import { appStoreApp } from '../../src/server/siteSettings';
 
 /** An address for the code to scan only: never indexed. */
@@ -34,5 +35,5 @@ export default async function PhoneAppPage({ searchParams }: { searchParams: Pro
   const source = phoneAppSource((await searchParams).utm_source);
   if (namesIPhoneOrIPad((await headers()).get('user-agent') ?? '')) redirect(iPhoneAppDestination(app, appStoreHeldBack(), source));
   const guides = guidePagesOn() ? { iphone: guideAddresses('iphone-app'), android: guideAddresses('android-app') } : undefined;
-  return <PhoneAppScreen source={source} guides={guides} {...await requestLanguage()} />;
+  return <PageWords locale={await requestLocale()}><PhoneAppScreen source={source} guides={guides} /></PageWords>;
 }

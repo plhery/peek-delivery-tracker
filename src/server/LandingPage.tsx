@@ -6,7 +6,7 @@ import { emailConfigured } from './email/config';
 import { appGuideLinks } from './guideLinks';
 import { landingAddress } from './landingMetadata';
 import { jsonForScript, landingStructuredData } from './landingStructuredData';
-import { languageFor, requestLanguage } from './requestLocale';
+import { requestLocale } from './requestLocale';
 import { siteOrigin } from './requestOrigin';
 
 /**
@@ -22,12 +22,12 @@ export async function LandingPage({ language, landingRoute = false, movedTo }: {
   movedTo?: string;
 }) {
   await connection();
-  const words = language ? languageFor(language) : await requestLanguage();
+  const locale = language ?? await requestLocale();
   const origin = await siteOrigin();
-  const data = landingStructuredData({ origin, url: landingAddress(origin, language ?? 'en'), locale: words.initialLocale });
+  const data = landingStructuredData({ origin, url: landingAddress(origin, language ?? 'en'), locale });
   return <>
     {/* Data, not a script: the browser runs nothing of it, so the page's script policy does not apply. */}
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonForScript(data) }} />
-    <DoorClientApplication landingRoute={landingRoute} movedTo={movedTo} deliveryEmails={emailConfigured()} {...words} initialGuides={appGuideLinks(words.initialLocale)} />
+    <DoorClientApplication landingRoute={landingRoute} movedTo={movedTo} deliveryEmails={emailConfigured()} initialLocale={locale} initialGuides={appGuideLinks(locale)} />
   </>;
 }

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { holdsSignIn } from '../auth/savedSignIn';
 import type { GuideAddresses } from '../guides/guideAddresses';
 import { GuideTitleLink } from '../guides/GuideTitleLink';
-import { I18nProvider, LanguageControl, type Locale, type MessageKey, type Messages, useI18n } from '../i18n';
+import { LanguageControl, type MessageKey, useI18n } from '../i18n';
 import { startAnalytics, trackAction, trackScreen } from '../lib/analytics';
 import {
   androidTestLinks, androidTestOpen, fdroidLink, googlePlayLink, neverAndroidTest, noteAndroidTestStep, readAndroidTestNote, subscribeAndroidTest,
@@ -39,10 +39,8 @@ const nothing = () => null;
  * the site gives a way: its page in F-Droid's catalog, counted as the landing's apps are, its F-Droid repository, whose
  * address is copied, or its releases; then the app's guide, in the reader's language or the nearest one it is written in.
  */
-export function AndroidTestScreen({ guide, initialLocale, initialMessages }: { guide?: GuideAddresses; initialLocale?: Locale; initialMessages?: Messages }) {
-  return <I18nProvider initialLocale={initialLocale} initialMessages={initialMessages}>
-    <AppearanceProvider><AndroidTest guide={guide} /></AppearanceProvider>
-  </I18nProvider>;
+export function AndroidTestScreen({ guide }: { guide?: GuideAddresses }) {
+  return <AppearanceProvider><AndroidTest guide={guide} /></AppearanceProvider>;
 }
 
 function AndroidTest({ guide }: { guide?: GuideAddresses }) {

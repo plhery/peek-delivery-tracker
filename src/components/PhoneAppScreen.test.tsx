@@ -7,6 +7,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import de from '../../shared/locales/de.json';
 import ru from '../../shared/locales/ru.json';
 import { guideAddresses } from '../guides/guideAddresses';
+import { I18nProvider } from '../i18n';
 import { PhoneAppScreen } from './PhoneAppScreen';
 
 const mocks = vi.hoisted(() => ({ track: vi.fn(), screen: vi.fn(), start: vi.fn(async () => undefined), iPad: vi.fn(() => false) }));
@@ -46,11 +47,11 @@ describe('the page of the code for both phones', () => {
     expect(screen.getByRole('link', { name: /^Peek for Android/ })).not.toHaveAttribute('hreflang');
     unmount();
 
-    const { unmount: away } = renderOnPeek(<PhoneAppScreen guides={guides} initialLocale="de" initialMessages={de} />);
+    const { unmount: away } = renderOnPeek(<I18nProvider initialLocale="de" initialMessages={de}><PhoneAppScreen guides={guides} /></I18nProvider>);
     expect(screen.getByRole('link', { name: /^Peek für iPhone/ })).toHaveAttribute('href', '/de/guides/sendungsverfolgung-app-iphone');
     away();
     // No guide is written in Russian: the English one, which the link names.
-    renderOnPeek(<PhoneAppScreen guides={guides} initialLocale="ru" initialMessages={ru} />);
+    renderOnPeek(<I18nProvider initialLocale="ru" initialMessages={ru}><PhoneAppScreen guides={guides} /></I18nProvider>);
     expect(screen.getByRole('link', { name: /^Peek for Android/ })).toHaveAttribute('hreflang', 'en');
   });
 

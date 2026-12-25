@@ -5,7 +5,7 @@ import { APPEARANCE_BOOTSTRAP } from '../src/lib/appearanceConfig';
 import { smartAppBanner } from '../src/lib/appStore';
 import { ERROR_REPORTS_META } from '../src/lib/errorReportsConfig';
 import { documentLanguage, manifestPath } from '../src/lib/locale';
-import { SiteProvider } from '../src/SiteContext';
+import { SiteProvider } from '../src/EveryPage';
 import { PREPAINT_BOOTSTRAP } from '../src/peek/earlyRead';
 import { appStoreRating } from '../src/server/appStoreRating';
 import { appStoreHeldBack, bannerApp } from '../src/server/appStoreRelease';

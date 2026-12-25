@@ -553,7 +553,8 @@ install, and the browser tries again at its next check. A page that asks for a s
 server does not have reloads by itself, at most once a minute: for the code of a screen fetched as it
 opens (`src/lib/laterCode.ts`), for a language file, and for a script the page itself
 names, which React would otherwise answer with the error screen
-(`src/components/ErrorScreen.tsx`). Where it may not reload again, the error screen's
+(`src/components/ErrorScreen.tsx`). A page that lost its words asks for them
+at another address first, as Safari hands the page a reload brings the same 404 (`src/PageWords.tsx`). Where it may not reload again, the error screen's
 button reloads the page. Umami counts these reloads and screens (`code-reload`,
 `code-error-shown`, [ANALYTICS.md](ANALYTICS.md)).
 

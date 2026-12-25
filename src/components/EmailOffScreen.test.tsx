@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import de from '../../shared/locales/de.json';
+import { I18nProvider } from '../i18n';
 import { EmailOffScreen } from './EmailOffScreen';
 
 const mocks = vi.hoisted(() => ({ start: vi.fn(), track: vi.fn() }));
@@ -150,7 +151,7 @@ describe('the page a delivery email’s opt-out link opens', () => {
 
   it('speaks the reader’s language', () => {
     window.history.replaceState(null, '', `/email/off#t=${TOKEN}`);
-    render(<EmailOffScreen initialLocale="de" initialMessages={de} />);
+    render(<I18nProvider initialLocale="de" initialMessages={de}><EmailOffScreen /></I18nProvider>);
     expect(title()).toHaveTextContent('Zustell-E-Mails ausschalten?');
     expect(button('Ausschalten')).toBeEnabled();
     expect(screen.getByRole('link', { name: 'Peek öffnen' })).toBeVisible();
@@ -159,13 +160,13 @@ describe('the page a delivery email’s opt-out link opens', () => {
   it('speaks the language of the email it came from over one this browser saved, and saves none', () => {
     window.localStorage.setItem('deliveryTrackerLocale', 'en');
     window.history.replaceState(null, '', `/email/off?lang=de#t=${TOKEN}`);
-    const view = render(<EmailOffScreen initialLocale="de" initialMessages={de} emailLocale="de" />);
+    const view = render(<I18nProvider initialLocale="de" initialMessages={de} addressLocale="de"><EmailOffScreen /></I18nProvider>);
     expect(title()).toHaveTextContent('Zustell-E-Mails ausschalten?');
     expect(window.localStorage.getItem('deliveryTrackerLocale')).toBe('en');
     view.unmount();
     // An older email's link names no language: the browser's own choice speaks.
     window.history.replaceState(null, '', `/email/off#t=${TOKEN}`);
-    render(<EmailOffScreen initialLocale="de" initialMessages={de} />);
+    render(<I18nProvider initialLocale="de" initialMessages={de}><EmailOffScreen /></I18nProvider>);
     expect(title()).toHaveTextContent('Turn off delivery emails?');
   });
 

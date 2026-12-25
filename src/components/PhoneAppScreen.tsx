@@ -4,7 +4,7 @@ import { useEffect, useSyncExternalStore } from 'react';
 import { holdsSignIn } from '../auth/savedSignIn';
 import type { GuideAddresses } from '../guides/guideAddresses';
 import { GuideTitleLink } from '../guides/GuideTitleLink';
-import { I18nProvider, LanguageControl, type Locale, type Messages, useI18n } from '../i18n';
+import { LanguageControl, useI18n } from '../i18n';
 import { startAnalytics, trackAction, trackScreen } from '../lib/analytics';
 import { AppearanceProvider } from '../lib/appearance';
 import { onIPad } from '../lib/appStore';
@@ -23,17 +23,13 @@ import './PhoneAppScreen.css';
  * or to the home page while the site holds the iPhone app back.
  * Under the apps, their guides, in the reader's language or the nearest one they are written in.
  */
-export function PhoneAppScreen({ source, guides, initialLocale, initialMessages }: {
+export function PhoneAppScreen({ source, guides }: {
   /** The `utm_source` the address came with, passed on to the app's link. */
   source?: string;
   /** The guides to the iPhone and the Android app. */
   guides?: { iphone: GuideAddresses; android: GuideAddresses };
-  initialLocale?: Locale;
-  initialMessages?: Messages;
 }) {
-  return <I18nProvider initialLocale={initialLocale} initialMessages={initialMessages}>
-    <AppearanceProvider><PhoneApp source={source} guides={guides} /></AppearanceProvider>
-  </I18nProvider>;
+  return <AppearanceProvider><PhoneApp source={source} guides={guides} /></AppearanceProvider>;
 }
 
 /** Whether the browser is an iPad does not change while the page is open. */

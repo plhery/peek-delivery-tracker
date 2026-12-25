@@ -5,8 +5,9 @@ import { AndroidTestScreen } from '../../src/components/AndroidTestScreen';
 import { guideAddresses } from '../../src/guides/guideAddresses';
 import { androidTestOpen } from '../../src/lib/androidTest';
 import { translateMessage } from '../../src/lib/messages';
+import { PageWords } from '../../src/PageWords';
 import { guidePagesOn } from '../../src/server/guideSettings';
-import { messagesFor, requestLanguage, requestLocale } from '../../src/server/requestLocale';
+import { messagesFor, requestLocale } from '../../src/server/requestLocale';
 import { androidStoreApp } from '../../src/server/siteSettings';
 
 /** Never indexed: the Android guide is the page search engines show. */
@@ -27,5 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function AndroidTestPage() {
   await connection();
   if (!androidStoreApp()) notFound();
-  return <AndroidTestScreen guide={guidePagesOn() ? guideAddresses('android-app') : undefined} {...await requestLanguage()} />;
+  return <PageWords locale={await requestLocale()}>
+    <AndroidTestScreen guide={guidePagesOn() ? guideAddresses('android-app') : undefined} />
+  </PageWords>;
 }

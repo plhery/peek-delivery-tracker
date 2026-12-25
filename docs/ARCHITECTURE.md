@@ -1611,8 +1611,13 @@ share a slow connection. Until it is here, Paste and Track wait, and what is typ
 the field, to be read when it comes, and tracked then if Enter was pressed. Nor does a page
 of the app come with every language's guide links: its server hands it those of the page's language and English's
 ([`guideLinks.ts`](../src/server/guideLinks.ts)), and a switch to another language waits for the rest as it waits
-for that language's words ([`GuideLinks.tsx`](../src/guides/GuideLinks.tsx)). A test keeps the catalog and every
-language's guide links out of the landing's first scripts ([`landingScripts.test.ts`](../src/landingScripts.test.ts)).
+for that language's words ([`GuideLinks.tsx`](../src/guides/GuideLinks.tsx)). Each language's words are a file of their
+own, which a page names beside its scripts for the language the server wrote it in: the browser keeps it for the next
+page, and the page comes alive once it is there ([`PageWords.tsx`](../src/PageWords.tsx)). Only the error screen has its
+few words with it, in English ([`feedbackWords.ts`](../src/lib/feedbackWords.ts)). The layout brings that screen, which
+stands ready behind every page, and with it what the pages are made of too, so that none carries it twice
+([`EveryPage.tsx`](../src/EveryPage.tsx)). A test keeps the catalog, every
+language's words and guide links out of the landing's first scripts ([`landingScripts.test.ts`](../src/landingScripts.test.ts)).
 The sign-in SDK comes with the page to a browser that holds a sign-in or returns from one,
 and to anyone else once the page is idle or a sign-in starts
 ([`AuthContext.tsx`](../src/auth/AuthContext.tsx)). A browser the script marked asks for

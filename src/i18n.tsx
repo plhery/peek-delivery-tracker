@@ -17,6 +17,7 @@ import {
   browserDistanceUnit, browserWeightUnit, CLOCK_STORAGE_KEY, clockPreference, distancePreference, localeUses24HourTime, weightFromDistance, weightPreference,
   type ClockPreference, type DistancePreference, type WeightPreference, type WeightUnit,
 } from './lib/units';
+import { wordsInHand } from './lib/wordsInHand';
 import type { DistanceUnit } from './components/map/route';
 
 export { detectLocale, SUPPORTED_LOCALES, type Locale };
@@ -52,8 +53,6 @@ function savedWeight(): WeightPreference {
   return carried;
 }
 
-import en from '../shared/locales/en.json';
-
 /** The clock choice where the push worker reads it (public/push-sw.js), which follows the browser when it finds none. */
 async function savePushClockPreference(clock: ClockPreference) {
   try {
@@ -62,9 +61,9 @@ async function savePushClockPreference(clock: ClockPreference) {
   } catch { /* Without it, notifications follow the browser's clock. */ }
 }
 
-// English ships with the app. The server sends the page's own language with
-// the page, and the others load only when someone chooses them.
-const loaders: Record<Exclude<Locale, 'en'>, () => Promise<{ default: Messages }>> = {
+// The page comes with its own language (`PageWords`); the others load only when someone chooses them.
+const loaders: Record<Locale, () => Promise<{ default: Messages }>> = {
+  en: () => import('../shared/locales/en.json'),
   de: () => import('../shared/locales/de.json'),
   fr: () => import('../shared/locales/fr.json'),
   it: () => import('../shared/locales/it.json'),
@@ -76,13 +75,12 @@ const loaders: Record<Exclude<Locale, 'en'>, () => Promise<{ default: Messages }
   zh: () => import('../shared/locales/zh.json'),
   uk: () => import('../shared/locales/uk.json'),
 };
-const dictionaries = new Map<Locale, Messages>([['en', en]]);
 
 export async function loadMessages(locale: Locale): Promise<Messages> {
-  const loaded = dictionaries.get(locale);
+  const loaded = wordsInHand.get(locale);
   if (loaded) return loaded;
-  const messages = (await loaders[locale as Exclude<Locale, 'en'>]()).default;
-  dictionaries.set(locale, messages);
+  const messages = (await loaders[locale]()).default;
+  wordsInHand.set(locale, messages);
   return messages;
 }
 
@@ -108,12 +106,15 @@ interface I18nValue {
   t: Translate;
 }
 
-/** Translates with a loaded language; an unloaded one falls back to English. */
+/** No language's words: a message reads as its key. */
+const NO_WORDS = {} as Messages;
+
+/** Translates with a loaded language; an unloaded one falls back to English, where the page has it. */
 export function translate(
   locale: Locale,
   key: MessageKey,
   variables?: Record<string, string | number>,
-  messages: Messages = dictionaries.get(locale) ?? en,
+  messages: Messages = wordsInHand.get(locale) ?? wordsInHand.get('en') ?? NO_WORDS,
 ) {
   return translateMessage(locale, key, variables, messages);
 }
@@ -184,16 +185,16 @@ export function I18nProvider({ children, initialLocale, initialMessages, initial
    */
   along?: (locale: Locale) => Promise<unknown> | null;
 }) {
-  // The server renders the language it expects the browser to choose and sends
-  // its messages with the page, so hydration starts from the same text. A
+  // The server renders the language it expects the browser to choose and has the
+  // page fetch its messages, so hydration starts from the same text. A
   // different saved choice that is already loaded replaces it before the
   // first paint after hydration. At a language address the address decides:
   // a saved choice does not replace it, and the visit saves nothing.
   const [language, setLanguage] = useState(() => {
     const locale = initialLocale ?? 'en';
-    if (initialMessages) dictionaries.set(locale, initialMessages);
-    const messages = dictionaries.get(locale) ?? initialWords as Messages | undefined;
-    return messages ? { locale, messages } : { locale: 'en' as Locale, messages: en };
+    if (initialMessages) wordsInHand.set(locale, initialMessages);
+    const messages = wordsInHand.get(locale) ?? initialWords as Messages | undefined;
+    return messages ? { locale, messages } : { locale: 'en' as Locale, messages: wordsInHand.get('en') ?? NO_WORDS };
   });
   const requested = useRef(language.locale);
   // The server writes 24 hours and kilometres, as it cannot know the browser; the browser's own clock and units, and
@@ -260,7 +261,7 @@ export function I18nProvider({ children, initialLocale, initialMessages, initial
 
   const show = useCallback((next: Locale) => {
     requested.current = next;
-    const loaded = dictionaries.get(next) ?? (next === initialLocale ? initialWords as Messages | undefined : undefined);
+    const loaded = wordsInHand.get(next) ?? (next === (initialLocale ?? 'en') ? initialWords as Messages | undefined : undefined);
     const more = along?.(next) ?? null;
     if (loaded && !more) {
       setLanguage((current) => current.locale === next ? current : { locale: next, messages: loaded });

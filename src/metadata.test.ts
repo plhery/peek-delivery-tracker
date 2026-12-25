@@ -201,7 +201,7 @@ describe('public product metadata', () => {
     // The page itself: German words at the German address, shown to someone signed in too.
     const { text, application } = await structuredData(LanguageLandingPage());
     expect(JSON.parse(text)['@graph'][1]).toMatchObject({ url: address, inLanguage: hrefLanguage(language), description });
-    expect(application.props).toMatchObject({ landingRoute: true, initialLocale: language, initialMessages: words });
+    expect(application.props).toMatchObject({ landingRoute: true, initialLocale: language });
   });
 
   it('names every language’s address, and `/` for a reader of none, at each of the landing’s addresses', async () => {

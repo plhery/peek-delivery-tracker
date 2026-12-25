@@ -10,7 +10,7 @@ vi.mock('next/headers', () => ({
   }),
 }));
 
-const { languageFor, namedLocale, requestFeedbackLanguage, requestLanguage, requestLocale, requestPageLanguage } = await import('./requestLocale');
+const { namedLocale, requestFeedbackLanguage, requestLocale, requestPageLanguage } = await import('./requestLocale');
 
 afterEach(() => {
   request.cookie = undefined;
@@ -42,16 +42,6 @@ it('falls back to English without language headers', async () => {
   await expect(requestLocale()).resolves.toBe('en');
 });
 
-it('sends messages only for languages the client does not ship', async () => {
-  request.acceptLanguage = 'en-GB';
-  await expect(requestLanguage()).resolves.toEqual({ initialLocale: 'en' });
-
-  request.acceptLanguage = 'pl-PL';
-  const polish = await requestLanguage();
-  expect(polish.initialLocale).toBe('pl');
-  expect(polish.initialMessages?.['app.emptyTitle']).toBe((await import('../../shared/locales/pl.json')).default['app.emptyTitle']);
-});
-
 it('sends the 404 page the words it can show and no others, in the request’s language', async () => {
   request.acceptLanguage = 'pl-PL';
   const polish = (await import('../../shared/locales/pl.json')).default;
@@ -63,15 +53,6 @@ it('sends the 404 page the words it can show and no others, in the request’s l
 
   request.acceptLanguage = 'en-GB';
   await expect(requestFeedbackLanguage()).resolves.toEqual({ initialLocale: 'en' });
-});
-
-it('hands a page the messages of a language it names itself, whatever the request prefers', async () => {
-  request.acceptLanguage = 'en-GB';
-  request.cookie = 'fr';
-  const german = languageFor('de');
-  expect(german.initialLocale).toBe('de');
-  expect(german.initialMessages?.['peek.title']).toBe('Wo ist mein Paket?');
-  expect(languageFor('en')).toEqual({ initialLocale: 'en' });
 });
 
 it('speaks the language an address names, whatever the request prefers, and the request’s for one it does not know', async () => {

@@ -6,7 +6,7 @@ import { openedCard } from '../../../src/server/openedParcel';
 import { parcelLinkMetadata } from '../../../src/server/parcelLinkMetadata';
 import { isParcelLinkId } from '../../../src/server/publicParcels';
 import { appGuideLinks } from '../../../src/server/guideLinks';
-import { requestLanguage } from '../../../src/server/requestLocale';
+import { requestLocale } from '../../../src/server/requestLocale';
 
 /** The link's preview: its status and carrier, read as a viewer and without opening the link. */
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
@@ -22,8 +22,8 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 export default async function ParcelLinkPage({ params }: { params: Promise<{ id: string }> }) {
   await connection();
   const { id } = await params;
-  const words = await requestLanguage();
+  const locale = await requestLocale();
   // A malformed id is not echoed into the page; the browser reads its own address and shows the link as unavailable.
-  const card = await openedCard(id, words.initialLocale);
-  return <ParcelClientApplication sentCard={card} parcelLinkId={isParcelLinkId(id) ? id : 'unavailable'} deliveryEmails={emailConfigured()} {...words} initialGuides={appGuideLinks(words.initialLocale)} />;
+  const card = await openedCard(id, locale);
+  return <ParcelClientApplication sentCard={card} parcelLinkId={isParcelLinkId(id) ? id : 'unavailable'} deliveryEmails={emailConfigured()} initialLocale={locale} initialGuides={appGuideLinks(locale)} />;
 }

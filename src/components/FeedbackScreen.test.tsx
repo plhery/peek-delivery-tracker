@@ -2,7 +2,8 @@ import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import de from '../../shared/locales/de.json';
-import { FEEDBACK_WORDS } from '../lib/feedbackWords';
+import en from '../../shared/locales/en.json';
+import { ENGLISH_FEEDBACK_WORDS, FEEDBACK_WORDS } from '../lib/feedbackWords';
 import { SUPPORTED_LOCALES, type Locale } from '../lib/locale';
 import { messagesFor } from '../server/requestLocale';
 import type { MessageKey, Messages } from '../i18n';
@@ -38,6 +39,24 @@ it.each(SUPPORTED_LOCALES.filter((locale) => locale !== 'en'))('says all of its 
       cleanup();
     }
   }
+});
+
+it('has its English words itself, for a page that failed before any language was there', async () => {
+  expect(ENGLISH_FEEDBACK_WORDS).toEqual(Object.fromEntries(Object.keys(ENGLISH_FEEDBACK_WORDS).map((key) => [key, en[key as MessageKey]])));
+  for (const locale of SUPPORTED_LOCALES) expect(ENGLISH_FEEDBACK_WORDS).toHaveProperty([`language.${locale}`]);
+  vi.doMock('../lib/wordsInHand', () => ({ wordsInHand: new Map() }));
+  const reload = vi.fn();
+  vi.stubGlobal('location', { ...window.location, reload });
+  const { FeedbackScreen } = await import('./FeedbackScreen');
+  const { container } = render(<FeedbackScreen title="web.errorTitle" description="web.errorDescription" retry={vi.fn()} />);
+  expect(container.querySelector('h1')).toHaveTextContent(en['web.errorTitle']);
+  expect(container.querySelector('.auth-card__intro')).toHaveTextContent(en['web.errorDescription']);
+  expect(container.querySelector('.button')).toHaveTextContent(en['app.tryAgain']);
+  expect(container.querySelector('.peek-lockup__tagline')).toHaveTextContent(en['app.tagline']);
+  expect(screen.getAllByRole('option').map((option) => option.textContent)).toEqual(SUPPORTED_LOCALES.map((other) => en[`language.${other}`]));
+  expect(screen.getByLabelText(en['language.label'])).toHaveValue('en');
+  expect(reload).not.toHaveBeenCalled();
+  vi.unstubAllGlobals();
 });
 
 it('changes to another language and back, and keeps its few words to itself', async () => {

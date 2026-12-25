@@ -13,7 +13,7 @@ it('is not found on a site without an Android app, and names the app once its cl
   const { default: page, generateMetadata } = await import('../../app/android/page');
   await expect(page()).rejects.toThrow(/NEXT_HTTP_ERROR_FALLBACK;404/);
   vi.stubEnv('ANDROID_APP_PACKAGE', PEEK_ENV.ANDROID_APP_PACKAGE);
-  expect((await page()).props).toMatchObject({ initialLocale: 'de' });
+  expect((await page()).props).toMatchObject({ locale: 'de' });
   expect(await generateMetadata()).toEqual({ title: 'Peek — Peek für Android', robots: { index: false, follow: false } });
 });
 
@@ -21,6 +21,6 @@ it('draws the steps in the request’s language while the test is open, and is n
   stubPeekEnv();
   const { default: page, generateMetadata } = await import('../../app/android/page');
   const element = await page();
-  expect(element.props).toMatchObject({ initialLocale: 'de' });
+  expect(element.props).toMatchObject({ locale: 'de' });
   expect(await generateMetadata()).toEqual({ title: 'Peek — Teste Peek für Android', robots: { index: false, follow: false } });
 });

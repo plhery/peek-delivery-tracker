@@ -11,7 +11,7 @@ import { ApiApplication } from './ApiApplication';
 import { AuthProvider } from './auth/AuthContext';
 import { siteAuthConfig as authConfig } from './auth/siteAuth';
 import { GuideLinksProvider, guideLinksFor, type GuideLinkSets } from './guides/GuideLinks';
-import { I18nProvider, useI18n, type Locale, type Messages } from './i18n';
+import { useI18n, type Locale } from './i18n';
 import { isDemoBuild } from './lib/buildMode';
 import { useFollowLanguage } from './lib/followLanguage';
 import { enableAppBadgeClearing } from './lib/pushNotifications';
@@ -26,6 +26,7 @@ import { usePendingInvitation } from './lib/friendInvites';
 import { parcelCode } from './peek/parcelCode';
 import { doorCode } from './peek/lookup/doorCode';
 import { demoLinksCode } from './peek/links';
+import { PageWords } from './PageWords';
 import { PeekRoot } from './peek/PeekRoot';
 import { useSite } from './SiteContext';
 import { useLandingRoute, useParcelLinkRoute } from './peek/route';
@@ -44,8 +45,8 @@ interface ApplicationProps {
   landingRoute?: boolean;
   /** The server has mail settings: it emails accounts when a parcel is delivered. */
   deliveryEmails?: boolean;
-  initialLocale?: Locale;
-  initialMessages?: Messages;
+  /** The language the server wrote the page in. */
+  initialLocale: Locale;
   /**
    * The guides' links in the page's language and English (`appGuideLinks`), none on a site that serves no guides: the
    * page fetches every language's only when the reader switches to another.
@@ -61,7 +62,7 @@ export function ClientApplication({ movedTo, ...props }: ApplicationProps & {
   return movedTo ? <MovedHost to={movedTo}><Application {...props} /></MovedHost> : <Application {...props} />;
 }
 
-function Application({ invitationRoute = false, parcelLinkId = null, demoRoute = false, landingRoute = false, deliveryEmails = false, initialLocale, initialMessages, initialGuides }: ApplicationProps) {
+function Application({ invitationRoute = false, parcelLinkId = null, demoRoute = false, landingRoute = false, deliveryEmails = false, initialLocale, initialGuides }: ApplicationProps) {
   // A browser that will open on the account's screens, or on its own parcels, comes alive with their code in hand:
   // the parcels' screens, the door that reads their numbers, the carrier catalog they are read with and, in a build
   // without an API, the demo's links that answer for them.
@@ -95,7 +96,7 @@ function Application({ invitationRoute = false, parcelLinkId = null, demoRoute =
   }, [legalPages]);
 
   return (
-    <I18nProvider initialLocale={initialLocale} initialMessages={initialMessages} along={guidesAlong}>
+    <PageWords locale={initialLocale} along={guidesAlong}>
       <GuideLinksProvider links={initialGuides}>
       <AlertLanguage />
       <AppearanceProvider>
@@ -106,7 +107,7 @@ function Application({ invitationRoute = false, parcelLinkId = null, demoRoute =
       )}
       </AppearanceProvider>
       </GuideLinksProvider>
-    </I18nProvider>
+    </PageWords>
   );
 }
 

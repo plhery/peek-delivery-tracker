@@ -27,6 +27,17 @@ export async function precompress(directory) {
   return names.length;
 }
 
+/**
+ * Removes the build's lists of the files each route needs (`*.nft.json`) under `directory`. Only the build reads them,
+ * to gather this folder, and each route's names tens of thousands of files: they were a third of the image. Returns how
+ * many it removed.
+ */
+export async function dropTraces(directory) {
+  const names = (await readdir(directory, { recursive: true })).filter((name) => name.endsWith('.nft.json'));
+  await Promise.all(names.map((name) => rm(join(directory, name))));
+  return names.length;
+}
+
 async function main() {
   const root = resolve(import.meta.dirname, '..');
   const standalone = resolve(root, '.next/standalone');
@@ -44,8 +55,9 @@ async function main() {
   // The preload, and the archive of earlier builds' static files it keeps (STATIC_ARCHIVE_DIR).
   for (const name of ['precompressed-static.mjs', 'static-archive.mjs']) await cp(resolve(root, 'scripts', name), resolve(standalone, name));
   const compressed = await precompress(resolve(standaloneNext, 'static'));
+  const dropped = await dropTraces(resolve(standaloneNext, 'server'));
 
-  console.log(`Prepared the self-contained Next.js server (${compressed} scripts and stylesheets compressed with Brotli).`);
+  console.log(`Prepared the self-contained Next.js server (${compressed} scripts and stylesheets compressed with Brotli, ${dropped} lists of the build left out).`);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();

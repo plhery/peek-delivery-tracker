@@ -14,7 +14,7 @@ import { DIRECT_HISTORY, heldRows, providerCopies, providerCopyScans, toldLater 
 import { outdatedTimetable } from './forwarderTimetable';
 import { copyTellsProblem, currentCarrier, languageTwins, providerTwins, relayCopies } from './relayCopies';
 import { otherLanguages, scanLanguage } from './scanLanguage';
-import { announcementLeads, lineLeads, readWords, repeatFolds, scanSource, wordingTwins } from './scanRepeats';
+import { laterLeads, lineLeads, readWords, repeatFolds, scanSource, wordingTwins } from './scanRepeats';
 import { servedTemplate, STORED_WORDS } from './scanTemplates';
 import { latestNotice, newestFirst, noticeScan, stageNotices } from './stageNotices';
 import { servedCarrierOutage, servedCarrierRefusal } from './carrierOutages';
@@ -932,7 +932,7 @@ function peekAi(row: JsonObject, served: JsonObject, counted: boolean): PeekAiCa
  * dates last, so older history filled in later is no news. A row the timeline shows under another (`under`, by id:
  * a relay copy, a carrier's repeat or its notice) tells that row's step, and so does a provider's copy the timeline
  * leaves out once the carrier tells the scan itself (`copied`, by the scan's id): the step counts from when the first
- * of them was stored. An announcement shown under a later one is a step of its own (`Timeline`). Of the steps at the
+ * of them was stored. One shown under a later scan of its own (`laterLeads`) is a step too. Of the steps at the
  * latest moment, one in a stage none stored before it is in, or in other words from the same source, is a scan of its
  * own and news when it arrives; another source's copy of one is not. Peek's own rows are no scans.
  */
@@ -1093,7 +1093,7 @@ interface Timeline {
   shown: JsonObject[];
   /** The row with those scans placed and worded as they are served (`placedEvents`). */
   placed: JsonObject;
-  /** The rows that tell another's step, with its id: those shown under another, but announcements under a later one. */
+  /** The rows that tell another's step, with its id: those shown under another, but one each was news of its own (`laterLeads`). */
   steps: ReadonlyMap<string, string>;
   /** When its latest scan was first stored (`newsAt`). */
   news: string | null;
@@ -1180,9 +1180,9 @@ function placedEvents(row: JsonObject, events: readonly JsonObject[], copyScans:
     const line = lines.get(lead ?? String(id)) ?? lead;
     return line ? [[String(id), line]] : [];
   }));
-  // The announcements left of a parcel nobody has yet are shown as the newest, whoever tells them.
-  const announced = announcementLeads(events.filter((event) => !steps.has(String(event.id))).sort(newestFirst), stored.carrier);
-  const under = new Set([...steps.keys(), ...announced.keys()]);
+  // Of the rows left, the announcements of a parcel nobody has yet are shown as the newest, whoever tells them, and a scan as the one its carrier moves it on with.
+  const later = laterLeads(events.filter((event) => !steps.has(String(event.id))).sort(newestFirst), heldRows(stored), stored.carrier);
+  const under = new Set([...steps.keys(), ...later.keys()]);
   const latest = latestNotice(events, under, new Set(relays.keys()));
   row = latest ? { ...row, latest_notice: latest } : row;
   const byId = new Map(events.map((event) => [String(event.id), event]));
@@ -1231,7 +1231,7 @@ function placedEvents(row: JsonObject, events: readonly JsonObject[], copyScans:
     const staged = handed.has(String(event.id)) ? { ...event, stage: 'in_transit' } : event;
     const words = below.get(String(event.id)) ?? wordedBy(event, relayOf ? byId.get(relayOf) : undefined);
     return served(words === event ? staged : { ...staged, description: words.description }, stored.carrier,
-      announced.get(step ?? String(event.id)) ?? step, starts.get(String(event.id)), words);
+      later.get(step ?? String(event.id)) ?? step, starts.get(String(event.id)), words);
   };
   // A map is a nice extra: the parcel still loads without one.
   if (!places) {

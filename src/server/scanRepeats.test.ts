@@ -129,3 +129,30 @@ describe('a parcel announced more than once before anyone has it', () => {
     expect(repeatedScans([scan('booked', 'dhl', '2026-12-20T14:15:00Z'), scan('told', 'dhl', '2026-12-20T14:20:00Z')])).toEqual([]);
   });
 });
+
+describe('a scan told as one common scan in two stages', () => {
+  // iMile's own words: both are the common "Arrived at facility".
+  const imile = (id: string, time: string, stage: string, words: string, extra: JsonObject = {}): Row => [id, time, stage, words, { provider_event_id: `imile:${id}`, ...extra }];
+  const received = imile('received', '10:15:40', 'accepted', 'Your order has been received.');
+  const arrived = imile('arrived', '10:16:10', 'in_transit', 'Your order has arrived at Example Center');
+
+  it('shows the first under the one that moves the parcel on within the minute after it', () => {
+    expect(under([received, arrived])).toEqual({ received: 'arrived', arrived: null });
+  });
+
+  it('keeps two that are apart, step back, go past transit or come from two sources', () => {
+    expect(under([received, imile('arrived', '10:16:50', 'in_transit', 'Your order has arrived at Example Center')])).toEqual({ received: null, arrived: null });
+    expect(under([received, [...arrived.slice(0, 4), { ...arrived[4], location: 'Other Depot' }] as unknown as Row])).toEqual({ received: null, arrived: null });
+    expect(under([imile('arrived', '10:15:40', 'in_transit', 'Your order has arrived at Example Center'), imile('received', '10:16:10', 'accepted', 'Your order has been received.')]))
+      .toEqual({ arrived: null, received: null });
+    expect(under([received, imile('arrived', '10:16:10', 'out_for_delivery', 'Your order has arrived at Example Center')])).toEqual({ received: null, arrived: null });
+    expect(under([received, ['between', '10:15:55', 'in_transit', 'Example words no rule reads', { provider_event_id: 'imile:between' }], arrived]))
+      .toEqual({ received: null, between: null, arrived: null });
+  });
+
+  it('announces both', () => {
+    const scan = (id: string, stage: string, at: string): RepeatScan => ({ id, source: 'imile', stage, description: id, location: '',
+      at: Date.parse(`2026-12-20T${at}Z`), template: 'arrived_facility' });
+    expect(repeatedScans([scan('received', 'accepted', '10:15:10'), scan('arrived', 'in_transit', '10:15:40')])).toEqual([]);
+  });
+});

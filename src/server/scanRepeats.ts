@@ -21,7 +21,7 @@
  * one instant, each time with another delivery window in its words, is a run too (`oneRound`). Two rows of one minute
  * and place that read alike, a scan told under two codes or in two languages, are one line whatever lies between them
  * (`oneLine`): the newest is shown, and the first announces. So are a parcel's announcements before anyone has it, from
- * any source (`announcementLeads`), each of which announces.
+ * any source, and a common scan the next moves on seconds later (`laterLeads`), each of which announces.
  */
 import { stepRank } from '../lib/stages';
 import { REDATED_DEPARTURE_WITHIN_MS, redatedDeparture, UNWORDED_STEP } from './eventIdentity';
@@ -101,6 +101,9 @@ const minuteOf = (scan: RepeatScan) => Math.floor(scan.at / 60_000);
 const sameWords = (first: RepeatScan, scan: RepeatScan) => !['', UNWORDED_STEP].includes(first.description)
   && readWords(scan.description) === readWords(first.description);
 
+/** No step back, up to transit. */
+const onward = (first: RepeatScan, scan: RepeatScan) => stepRank(first.stage) <= stepRank(scan.stage) && stepRank(scan.stage) <= stepRank('in_transit');
+
 /**
  * Two rows of one minute and place that read as one line. In one stage: in the same words, or as one common scan that
  * the carrier tells under two codes (YWE's arrival, Anjun's clearance) or in two languages, which a reader of a third
@@ -110,7 +113,7 @@ const sameWords = (first: RepeatScan, scan: RepeatScan) => !['', UNWORDED_STEP].
 const oneLine = (first: RepeatScan, scan: RepeatScan) => minuteOf(scan) === minuteOf(first)
   && readWords(scan.location) === readWords(first.location)
   && (scan.stage === first.stage ? sameWords(first, scan) || (first.template !== undefined && scan.template === first.template)
-    : sameWords(first, scan) && stepRank(first.stage) <= stepRank(scan.stage) && stepRank(scan.stage) <= stepRank('in_transit'));
+    : sameWords(first, scan) && onward(first, scan));
 
 /** How much a round's words tell, so the row on top of its run is the one that names its window; 0 for any other scan. */
 const roundWords = (scan: RepeatScan) => scan.stage === 'out_for_delivery' ? readWords(scan.description).split(' ').length : 0;
@@ -239,14 +242,30 @@ function announcements(scans: readonly RepeatScan[]): RepeatScan[][] {
 }
 
 /**
- * Each row shown under a newer one that tells the parcel's announcement again (`announcements`), with the newest's id.
- * Unlike a repeat's, each such row was news as it came: it announces (`repeatedScans` leaves it), and the line keeps
- * the newest's time. `events` are the rows the apps show, newest first, without those `lineLeads` puts under another.
+ * A scan its source tells as one common scan in two stages within a minute, at one place and no step back: iMile
+ * receives a parcel, and says half a minute later that it arrived at that centre.
  */
-export function announcementLeads(events: readonly JsonObject[], parcelCarrier?: unknown): Map<string, string> {
-  const scans = events.map((event) => repeatScan(event, new Set(), parcelCarrier)).reverse()
+const oneArrival = (first: RepeatScan, scan: RepeatScan) => scan.stage !== first.stage && scan.at - first.at <= 60_000
+  && first.template !== undefined && scan.template === first.template && sameSource(first, scan)
+  && readWords(scan.location) === readWords(first.location) && onward(first, scan);
+
+/**
+ * Each row shown under a newer one that tells the same common scan, with that one's id: an announcement told again
+ * (`announcements`), or a scan the next moves on (`oneArrival`). Unlike a repeat's, each such row was news as it came:
+ * it announces (`repeatedScans` leaves it), and the line keeps the newest's time. `events` are the rows the apps show,
+ * newest first, without those `lineLeads` puts under another; `held` as in `repeatFolds`.
+ */
+export function laterLeads(events: readonly JsonObject[], held: ReadonlySet<string> = new Set(), parcelCarrier?: unknown): Map<string, string> {
+  const scans = events.map((event) => repeatScan(event, held, parcelCarrier)).reverse()
     .filter((scan) => scan.source !== '' && scan.source !== 'app' && Number.isFinite(scan.at));
-  return new Map(announcements(scans).flatMap((line) => line.slice(0, -1).map(({ id }): [string, string] => [id, line.at(-1)!.id])));
+  const leads = new Map<string, string>();
+  scans.forEach((scan, index) => {
+    const next = scans[index + 1];
+    if (next && oneArrival(scan, next)) leads.set(scan.id, next.id);
+  });
+  for (const line of announcements(scans)) for (const { id } of line.slice(0, -1)) leads.set(id, line.at(-1)!.id);
+  const top = (id: string): string => leads.has(id) ? top(leads.get(id)!) : id;
+  return new Map([...leads.keys()].map((id) => [id, top(id)]));
 }
 
 /** A row's words as a reader tells them apart. */

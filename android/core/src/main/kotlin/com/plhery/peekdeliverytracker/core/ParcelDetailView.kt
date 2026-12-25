@@ -221,11 +221,25 @@ fun Localizer.journalWording(event: TrackingEvent, sentBack: Boolean = false): S
         eventDescription(event.description.nonEmpty ?: text(stage), event.template)
     }
 
-/** The words of a row's copies (`relayed`), once each, and only those that differ from the scan's. */
-fun Localizer.relayedWordings(entry: JournalEntry, sentBack: Boolean = false): List<String> {
+/**
+ * The words of the rows under a scan (`relayedWordings`), once each, and only those that differ from the scan's. One told on
+ * another day than the scan, in the phone's zone, says that day ([Localizer.shortDate]): a carrier's notices stand under
+ * the scan the parcel was left at, and the newest of them can be days younger.
+ */
+fun Localizer.relayedWordings(entry: JournalEntry, sentBack: Boolean = false, now: Instant = AppClock.now()): List<String> {
     // A Swift Set of strings: canonically equivalent words are the same words.
     val seen = hashSetOf(journalWording(entry.event, sentBack).nfc())
-    return entry.relays.map { journalWording(it, sentBack) }.filter { seen.add(it.nfc()) }
+    val zone = ZoneId.systemDefault()
+    val day = entry.event.displayDate?.atZone(zone)?.toLocalDate()
+    return entry.relays.mapNotNull { row ->
+        val words = journalWording(row, sentBack)
+        val told = row.displayDate
+        when {
+            !seen.add(words.nfc()) -> null
+            told == null || told.atZone(zone).toLocalDate() == day -> words
+            else -> "$words · ${shortDate(told, now)}"
+        }
+    }
 }
 
 /**

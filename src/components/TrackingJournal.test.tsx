@@ -264,6 +264,25 @@ describe('TrackingJournal', () => {
     expect(rows[0]).toHaveAttribute('aria-current', 'step');
   });
 
+  it('says the day of a line told on another day than the scan it stands under', () => {
+    const notice = (id: string, occurredAt: string, description: string, extra: Partial<TrackingEvent> = {}) =>
+      ({ ...event(id, occurredAt, description), relayOf: 'customs', ...extra });
+    const { container } = render(<TrackingJournal events={[
+      notice('rebooked', '2024-09-08T11:20:00', 'New delivery day agreed'),
+      // The same notice told earlier too: the newest telling's day.
+      notice('asked', '2024-09-06T10:00:00', 'We need more details'),
+      notice('asked-before', '2024-09-05T10:00:00', 'We need more details'),
+      // Told at no known time, it has a day all the same.
+      notice('paid', '2024-09-04T00:00:00', 'Duties paid', { day: '2024-09-04' }),
+      // On the scan's own day the heading says it.
+      notice('papers', '2024-09-03T19:30:00', 'Papers checked'),
+      { ...event('customs', '2024-09-03T09:00:00', 'Held at customs'), stage: 'customs' },
+    ]} />);
+    expect([...container.querySelectorAll('.tracking-journal__relay')].map(line => line.textContent)).toEqual([
+      'New delivery day agreed · Sun 8 Sep 2024', 'We need more details · Fri 6 Sep 2024', 'Duties paid · Wed 4 Sep 2024', 'Papers checked',
+    ]);
+  });
+
   it('shows a carrier\'s run of the very same update as its newest scan, saying since when', () => {
     const sits = (id: string, occurredAt: string, extra: Partial<TrackingEvent> = {}) => ({ ...event(id, occurredAt, 'In transit', 'SAMPLE HUB'), ...extra });
     const { container } = render(<TrackingJournal events={[

@@ -276,6 +276,34 @@ class ParcelDetailViewTests {
         assertEquals(listOf("Sent back"), localizer.relayedWordings(JournalEntry(scan, listOf(back)), sentBack = true))
     }
 
+    @Test
+    fun aLineToldOnAnotherDayThanItsScanSaysThatDay() {
+        val localizer = Localizer(AppLanguage.En)
+        val row = { words: String, date: LocalDate, hour: Int, day: String? -> scan(at(date, hour), description = words, day = day) }
+        val held = row("Held at customs", LocalDate.of(2026, 10, 20), 9, null)
+        val lines = localizer.relayedWordings(
+            JournalEntry(
+                held,
+                listOf(
+                    row("New delivery day agreed", LocalDate.of(2026, 10, 25), 11, null),
+                    // The same notice told earlier too: the newest telling's day.
+                    row("We need more details", LocalDate.of(2026, 10, 23), 10, null),
+                    row("We need more details", LocalDate.of(2026, 10, 22), 10, null),
+                    // Told at no known time, it has a day all the same.
+                    row("Duties paid", LocalDate.of(2026, 10, 21), 0, "2026-10-21"),
+                    // On the scan's own day the heading says it.
+                    row("Papers checked", LocalDate.of(2026, 10, 20), 19, null),
+                    row("Held at customs", LocalDate.of(2026, 10, 19), 9, null),
+                ),
+            ),
+            now = now,
+        )
+        assertEquals(
+            listOf("New delivery day agreed · Sun 25 Oct", "We need more details · Fri 23 Oct", "Duties paid · Wed 21 Oct", "Papers checked"),
+            lines,
+        )
+    }
+
     /** Under a carrier's run of the very same update, since when: its first scan's time on the row's day, else its day. */
     @Test
     fun aRunOfTheSameUpdateSaysSinceWhenTheParcelSat() {

@@ -1570,6 +1570,32 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertNil(localizer.sameSince(newest, runStart: nil))
     }
 
+    @MainActor func testALineToldOnAnotherDayThanItsScanSaysThatDay() {
+        let localizer = Localizer()
+        let originalLanguage = localizer.language
+        defer { localizer.language = originalLanguage }
+        localizer.language = .en
+        let packageID = UUID()
+        let row = { (words: String, at: String, day: String?) in
+            TrackingEvent(id: UUID(), packageID: packageID, stage: .customs, description: words, occurredAt: at, day: day)
+        }
+        let scan = row("Held at customs", "2024-09-03T12:00:00Z", nil)
+        let lines = localizer.relayedWordings(scan, relays: [
+            row("New delivery day agreed", "2024-09-08T12:00:00Z", nil),
+            // The same notice told earlier too: the newest telling's day.
+            row("We need more details", "2024-09-06T12:00:00Z", nil),
+            row("We need more details", "2024-09-05T12:00:00Z", nil),
+            // Told at no known time, it has a day all the same.
+            row("Duties paid", "2024-09-04T00:00:00Z", "2024-09-04"),
+            // On the scan's own day the heading says it.
+            row("Papers checked", "2024-09-03T12:30:00Z", nil),
+            row("Held at customs", "2024-09-02T12:00:00Z", nil),
+        ])
+        let day = { (day: String) in localizer.shortDate(DateParser.deliveryDate(day)!) }
+        XCTAssertEqual(lines, ["New delivery day agreed · \(day("2024-09-08"))", "We need more details · \(day("2024-09-06"))",
+                               "Duties paid · \(day("2024-09-04"))", "Papers checked"])
+    }
+
     func testCurrentEventIsTheScanTheJournalShowsNotTheLineUnderIt() throws {
         let packageID = UUID()
         let scan = UUID(uuidString: "00000000-0000-4000-8000-000000000001")!

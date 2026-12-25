@@ -72,6 +72,13 @@ export function TrackingJournal({ events: allEvents, planned = [], written = [],
     if (!end || !sameDay(start.date, end.date)) return t('timeline.sameSince.day', { day: localizedCalendarDate(start.date, languageTag, now.getTime()) });
     return start.timed ? t('timeline.sameSince.time', { time: localizedClockTime(start.date, languageTag, use24HourTime) }) : null;
   };
+  // A line under a scan told on another day than it says that day: a carrier's notices stand under the scan the parcel
+  // was left at, and the newest of them can be days younger.
+  const relayLine = (row: TrackingEvent, event: TrackingEvent) => {
+    const [told, at] = [scanDate(row), scanDate(event)];
+    const words = wording(row);
+    return !told || (at && sameDay(told.date, at.date)) ? words : `${words} · ${localizedCalendarDate(told.date, languageTag, now.getTime())}`;
+  };
   const zone = useReaderTimeZone(languageTag);
   // The times are the reader's, wherever the carrier scanned: one quiet line says so under the history.
   const timed = events.some((event) => scanDate(event)?.timed) || predicted.some((step) => scanDate(step)?.timed);
@@ -95,8 +102,8 @@ export function TrackingJournal({ events: allEvents, planned = [], written = [],
       const isCurrent = event.id === current?.id;
       // A copy's words stay in sight, in case it was a scan of its own; words composed another way are the same words.
       const seen = new Set([wording(event).normalize('NFC')]);
-      const relayed = (relays.get(event.id) ?? []).map(wording).filter(line => {
-        const words = line.normalize('NFC');
+      const relayed = (relays.get(event.id) ?? []).filter(row => {
+        const words = wording(row).normalize('NFC');
         if (seen.has(words)) return false;
         seen.add(words);
         return true;
@@ -108,7 +115,7 @@ export function TrackingJournal({ events: allEvents, planned = [], written = [],
           : <time dateTime={when ? event.occurredAt : undefined} title={dateTitle(when)}>{when ? localizedClockTime(when.date, languageTag, use24HourTime) : '—'}</time>}
         <div><p>{syncing && isCurrent && event.stage === 'pending' ? t('timeline.syncing') : wording(event)}</p>
           {event.location?.trim() && <EventPlace location={event.location} placed={event.place} written={event.writtenPlace} />}
-          {relayed.map(line => <p key={line} className="tracking-journal__relay">{line}</p>)}
+          {relayed.map(row => <p key={row.id} className="tracking-journal__relay">{relayLine(row, event)}</p>)}
           {since && <p className="tracking-journal__relay">{since}</p>}
         </div>
       </li>;

@@ -2773,7 +2773,7 @@ private struct JournalEventRow: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(syncing && isCurrent && event.stage == .pending
                      ? localizer.text("timeline.syncing")
-                     : wording(event))
+                     : localizer.journalWording(event, sentBack: sentBack))
                     .font(.footnote)
                     .fixedSize(horizontal: false, vertical: true)
                 if let location = event.location?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty {
@@ -2781,7 +2781,7 @@ private struct JournalEventRow: View {
                         .font(.caption2).foregroundStyle(Brand.secondaryText)
                 }
                 // A copy's words stay in sight, in case it was a scan of its own.
-                ForEach(relayed, id: \.self) { line in
+                ForEach(localizer.relayedWordings(event, relays: relays, sentBack: sentBack), id: \.self) { line in
                     Text(line)
                         .font(.caption2).foregroundStyle(Brand.secondaryText)
                         .fixedSize(horizontal: false, vertical: true)
@@ -2803,21 +2803,28 @@ private struct JournalEventRow: View {
         guard let date = DateParser.date(event.occurredAt) else { return "—" }
         return localizer.clockTime(date)
     }
-
-    private func wording(_ event: TrackingEvent) -> String {
-        // The delivery its owner marked reads as theirs, not as a carrier's words.
-        if event.isMarked { return localizer.text("parcel.markedByYou") }
-        return localizer.eventWording(event, sentBack: sentBack)
-    }
-
-    /// The copies' words, once each, when they differ from the scan's.
-    private var relayed: [String] {
-        var seen: Set<String> = [wording(event)]
-        return relays.map(wording).filter { seen.insert($0).inserted }
-    }
 }
 
 extension Localizer {
+    /// A scan's words in the journal. The delivery its owner marked reads as theirs, not as a carrier's words.
+    func journalWording(_ event: TrackingEvent, sentBack: Bool = false) -> String {
+        event.isMarked ? text("parcel.markedByYou") : eventWording(event, sentBack: sentBack)
+    }
+
+    /// The words of the rows under a scan, once each, when they differ from the scan's. One told on another day than the
+    /// scan says that day: a carrier's notices stand under the scan the parcel was left at, and the newest of them can be
+    /// days younger.
+    func relayedWordings(_ event: TrackingEvent, relays: [TrackingEvent], sentBack: Bool = false) -> [String] {
+        var seen: Set<String> = [journalWording(event, sentBack: sentBack)]
+        return relays.compactMap { row in
+            let words = journalWording(row, sentBack: sentBack)
+            guard seen.insert(words).inserted else { return nil }
+            guard let told = row.displayDate else { return words }
+            if let date = event.displayDate, Calendar.current.isDate(told, inSameDayAs: date) { return words }
+            return "\(words) · \(shortDate(told))"
+        }
+    }
+
     /// Under a carrier's run of the very same update, since when the parcel sat: the run's first scan's time when that
     /// was on this scan's day, its day otherwise. Nil when the row is no such run, or its first scan is dated by this
     /// scan's day alone, which heads the row already.

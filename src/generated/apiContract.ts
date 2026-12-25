@@ -946,6 +946,10 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       },
       {
+        "pattern": "^AU[A-Z]{3}\\d{9}$",
+        "confidence": "low"
+      },
+      {
         "pattern": "^EEUS\\d{9}[A-Z]{2}\\d$",
         "confidence": "low"
       },
@@ -1769,6 +1773,10 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^NX\\d{9}FR$",
         "confidence": "low"
+      },
+      {
+        "pattern": "^MP\\d{9}FR$",
+        "confidence": "low"
       }
     ],
     "aliases": [
@@ -2579,7 +2587,7 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [
       {
-        "pattern": "^(?![A-TV-Z][A-Z]\\d{9}GR$)(?![CLR][A-Z]\\d{9}DE$)(?!U[A-TV-Z]\\d{9}DE$)(?!(?:[CELR][A-Z]|F[TZ]|UC)\\d{9}TW$)(?![CEL][A-Z]\\d{9}AU$)(?![CELR][A-Z]\\d{9}SK$)(?![CELR][A-Z]\\d{9}AL$)(?!(?:[CELR][A-Z]|P[EMX])\\d{9}RS$)(?![CELR][A-Z]\\d{9}UA$)(?![CELR][A-Z]\\d{9}RU$)(?![ACEGLPRU][A-Z]\\d{9}KZ$)(?![CELR][A-Z]\\d{9}SI$)(?![CELR][A-Z]\\d{9}HR$)(?![CELR][A-Z]\\d{9}LV$)(?!(?:[CE][A-Z]|HC)\\d{9}LT$)(?![CELR][A-Z]\\d{9}AE$)(?!(?:C[A-UW-Z]|[ELR][A-Z])\\d{9}PL$)(?!(?:C[A-QS-UW-Z]|R[A-NP-Z]|[EL][A-Z])\\d{9}EE$)(?!AS\\d{9}US$)(?!(?:C[A-DF-UW-Z]|[ELRU][A-Z])\\d{9}US$)(?![CELR][A-Z]\\d{9}IT$)(?!Z[AC]\\d{9}IT$)(?![CELR][A-Z]\\d{9}TR$)(?![CELR][A-Z]\\d{9}CZ$)(?![CELR][A-Z]\\d{9}BG$)(?![CELR][A-Z]\\d{9}CY$)(?![CEHLMRS][A-Z]\\d{9}AR$)(?![CELR][A-Z]\\d{9}RO$)(?![CELR][A-Z]\\d{9}AM$)(?!(?:PZ|XR|XT|XU|XW|XY))[A-Z]{2}\\d{9}(?!CA$|CH$|FR$|IN$|NL$|GB$|IE$|BE$|PT$|NZ$|SG$|JP$|KR$|TH$|HK$|MY$|CN$|NO$|BR$|ES$|SE$|DK$|AT$|MH$|CL$)(?:A[D-GILMOQ-UWXZ]|B[ABD-JL-OQ-TVWYZ]|C[ACDF-IK-ORU-Z]|D[EJKMOZ]|E[CEGHR-T]|F[I-KMOR]|G[ABD-IL-NP-UWY]|H[KMNRTU]|I[DEL-OQ-T]|J[EMOP]|K[EG-IMNPRWYZ]|L[A-CIKR-VY]|M[AC-HK-Z]|N[ACE-GILOPRUZ]|OM|P[AE-HK-NR-TWY]|QA|R[EOSUW]|S[A-EG-OR-TVX-Z]|T[CDF-HJ-ORTVWZ]|U[AGMSYZ]|V[ACEGINU]|W[FS]|Y[ET]|Z[AMW])$",
+        "pattern": "^(?![A-TV-Z][A-Z]\\d{9}GR$)(?![CLR][A-Z]\\d{9}DE$)(?!U[A-TV-Z]\\d{9}DE$)(?!(?:[CELR][A-Z]|F[TZ]|UC)\\d{9}TW$)(?![CEL][A-Z]\\d{9}AU$)(?![CELR][A-Z]\\d{9}SK$)(?![CELR][A-Z]\\d{9}AL$)(?!(?:[CELR][A-Z]|P[EMX])\\d{9}RS$)(?![CELR][A-Z]\\d{9}UA$)(?![CELR][A-Z]\\d{9}RU$)(?![ACEGLPRU][A-Z]\\d{9}KZ$)(?![CELR][A-Z]\\d{9}SI$)(?![CELR][A-Z]\\d{9}HR$)(?![CELR][A-Z]\\d{9}LV$)(?!(?:[CE][A-Z]|HC)\\d{9}LT$)(?![CELR][A-Z]\\d{9}AE$)(?!(?:C[A-UW-Z]|[ELR][A-Z])\\d{9}PL$)(?!(?:C[A-QS-UW-Z]|R[A-NP-Z]|[EL][A-Z])\\d{9}EE$)(?!AS\\d{9}US$)(?!BZ\\d{9}US$)(?!(?:C[A-DF-UW-Z]|[ELRU][A-Z])\\d{9}US$)(?![CELR][A-Z]\\d{9}IT$)(?!Z[AC]\\d{9}IT$)(?![CELR][A-Z]\\d{9}TR$)(?![CELR][A-Z]\\d{9}CZ$)(?![CELR][A-Z]\\d{9}BG$)(?![CELR][A-Z]\\d{9}CY$)(?![CEHLMRS][A-Z]\\d{9}AR$)(?![CELR][A-Z]\\d{9}RO$)(?![CELR][A-Z]\\d{9}AM$)(?!(?:PZ|XR|XT|XU|XW|XY))[A-Z]{2}\\d{9}(?!CA$|CH$|FR$|IN$|NL$|GB$|IE$|BE$|PT$|NZ$|SG$|JP$|KR$|TH$|HK$|MY$|CN$|NO$|BR$|ES$|SE$|DK$|AT$|MH$|CL$)(?:A[D-GILMOQ-UWXZ]|B[ABD-JL-OQ-TVWYZ]|C[ACDF-IK-ORU-Z]|D[EJKMOZ]|E[CEGHR-T]|F[I-KMOR]|G[ABD-IL-NP-UWY]|H[KMNRTU]|I[DEL-OQ-T]|J[EMOP]|K[EG-IMNPRWYZ]|L[A-CIKR-VY]|M[AC-HK-Z]|N[ACE-GILOPRUZ]|OM|P[AE-HK-NR-TWY]|QA|R[EOSUW]|S[A-EG-OR-TVX-Z]|T[CDF-HJ-ORTVWZ]|U[AGMSYZ]|V[ACEGINU]|W[FS]|Y[ET]|Z[AMW])$",
         "confidence": "high",
         "checksum": "s10"
       }
@@ -5811,6 +5819,11 @@ export const CARRIER_CAPABILITIES = {
         "checksum": "s10-serial"
       },
       {
+        "pattern": "^BZ\\d{9}US$",
+        "confidence": "low",
+        "checksum": "s10"
+      },
+      {
         "pattern": "^98\\d{11}$",
         "confidence": "low",
         "servedCountriesOnly": true
@@ -6357,7 +6370,6 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "PH",
       "ID",
-      "MY",
       "TH",
       "VN"
     ],
@@ -6874,6 +6886,10 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^BAIN[A-Z]\\d{15}$",
+        "confidence": "low"
+      },
+      {
+        "pattern": "^ESIG\\d{14}$",
         "confidence": "low"
       },
       {
@@ -112099,7 +112115,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^EYT\\d{10}HGW$",
+        "confidence": "high"
+      }
+    ],
     "trackingSearchUrl": "http://fjq.kingtrans.net/WebTrack"
   },
   "jasing-express": {
@@ -133812,11 +133833,18 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Australia/Brisbane",
     "tracking": {
       "mode": "automatic",
-      "adapter": "one-express-au"
+      "adapter": "one-express-au",
+      "recognitionRank": 118
     },
     "linkRules": [],
-    "detectionRules": [],
-    "trackingSearchUrl": "https://www.one-express.cn/app/Index/track"
+    "detectionRules": [
+      {
+        "pattern": "^DG\\d{12}$",
+        "confidence": "low"
+      }
+    ],
+    "trackingSearchUrl": "https://www.one-express.cn/app/Index/track",
+    "helpUrl": "https://www.one-express.cn/index.php/web/Index/newdetail/id/4"
   },
   "onix-cargo": {
     "displayName": "Onix Cargo",
@@ -159450,6 +159478,57 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "helpUrl": "https://support.spaceshipapp.com/en/tracking-your-shipments"
+  },
+  "j-and-t-my": {
+    "displayName": "J&T Express Malaysia",
+    "aliases": [
+      "J&T Express (MY)",
+      "J&T Express MY",
+      "J&T Malaysia",
+      "J&T (MY)"
+    ],
+    "countries": [
+      "MY"
+    ],
+    "color": "#e60000",
+    "selectable": true,
+    "timezone": "Asia/Kuala_Lumpur",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "j-and-t-my",
+      "browserRecognitionRank": 268,
+      "browserRecognitionPattern": "^680\\d{12}$"
+    },
+    "trackingUrlTemplate": "https://www.jtexpress.my/tracking/{trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "jtexpress.my"
+        ],
+        "path": "^/tracking/([^/?#]+)/?$"
+      },
+      {
+        "domains": [
+          "jtexpress.my"
+        ],
+        "pathPattern": "^/track\\.php$",
+        "params": [
+          "awbs"
+        ]
+      }
+    ],
+    "detectionRules": [
+      {
+        "pattern": "^680\\d{12}$",
+        "confidence": "low"
+      },
+      {
+        "pattern": "^63\\d{10}$",
+        "confidence": "low"
+      }
+    ],
+    "trackingSearchUrl": "https://www.jtexpress.my/tracking",
+    "helpUrl": "https://www.jtexpress.my/faq"
   }
 } as const;
 
@@ -165055,7 +165134,8 @@ export const CARRIER_IDS = [
   "junhe",
   "amazon-in",
   "go21",
-  "spaceship"
+  "spaceship",
+  "j-and-t-my"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

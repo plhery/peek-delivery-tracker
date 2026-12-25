@@ -78542,6 +78542,59 @@
     ]
   },
   {
+    "input": "632204350376",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "sf-express",
+      "mondial-relay",
+      "colis-prive",
+      "mrw",
+      "brt",
+      "sto",
+      "zto",
+      "j-and-t",
+      "chilexpress",
+      "interrapidisimo",
+      "j-and-t-my",
+      "lbc-express",
+      "paquetexpress",
+      "sending"
+    ],
+    "preferred": [
+      "sf-express"
+    ],
+    "asked": [
+      "brt",
+      "colis-prive"
+    ]
+  },
+  {
+    "input": "632206827468",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "mondial-relay",
+      "colis-prive",
+      "mrw",
+      "brt",
+      "sf-express",
+      "sto",
+      "zto",
+      "j-and-t",
+      "chilexpress",
+      "interrapidisimo",
+      "j-and-t-my",
+      "lbc-express",
+      "paquetexpress",
+      "sending"
+    ],
+    "asked": [
+      "brt",
+      "colis-prive"
+    ]
+  },
+  {
     "input": "632437537911500122716494",
     "carrier": "unknown",
     "confidence": "low",
@@ -81654,6 +81707,29 @@
     ],
     "asked": [
       "fedex-pl"
+    ]
+  },
+  {
+    "input": "680999999999997",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dpd",
+      "chronopost",
+      "brt",
+      "yunda",
+      "dpd-at",
+      "dpd-de",
+      "dpd-pt",
+      "dpd-uk",
+      "j-and-t-my",
+      "ozon-logistics"
+    ],
+    "asked": [
+      "dpd",
+      "dpd-de",
+      "chronopost",
+      "brt"
     ]
   },
   {
@@ -106241,6 +106317,17 @@
     "candidates": []
   },
   {
+    "input": "AUQZX999999980",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl-ecommerce"
+    ],
+    "asked": [
+      "dhl-ecommerce"
+    ]
+  },
+  {
     "input": "AUS000000",
     "carrier": "unknown",
     "confidence": "none",
@@ -108633,6 +108720,23 @@
     "carrier": "unknown",
     "confidence": "none",
     "candidates": []
+  },
+  {
+    "input": "BZ999999995US",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "usps",
+      "chronopost",
+      "china-post"
+    ],
+    "preferred": [
+      "usps"
+    ],
+    "asked": [
+      "china-post",
+      "chronopost"
+    ]
   },
   {
     "input": "C00HHA0294471274",
@@ -114218,6 +114322,17 @@
     ]
   },
   {
+    "input": "DG999999999980",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "one-express-au"
+    ],
+    "asked": [
+      "one-express-au"
+    ]
+  },
+  {
     "input": "DGFS261029790233",
     "carrier": "unknown",
     "confidence": "low",
@@ -117802,8 +117917,13 @@
   {
     "input": "ESIG50011000560695",
     "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "confidence": "low",
+    "candidates": [
+      "intelcom"
+    ],
+    "asked": [
+      "intelcom"
+    ]
   },
   {
     "input": "ESNGO21003105609",
@@ -118197,10 +118317,28 @@
     ]
   },
   {
+    "input": "EYT5042430739HGW",
+    "carrier": "huiganwu-supply-chain",
+    "confidence": "high",
+    "candidates": [
+      "huiganwu-supply-chain"
+    ]
+  },
+  {
+    "input": "EYT6011304943HGW",
+    "carrier": "huiganwu-supply-chain",
+    "confidence": "high",
+    "candidates": [
+      "huiganwu-supply-chain"
+    ]
+  },
+  {
     "input": "EYT6111136951HGW",
-    "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "carrier": "huiganwu-supply-chain",
+    "confidence": "high",
+    "candidates": [
+      "huiganwu-supply-chain"
+    ]
   },
   {
     "input": "EYT9999999980HZ",
@@ -132128,6 +132266,17 @@
       "colis-prive",
       "aramex-au",
       "aramex-nz"
+    ]
+  },
+  {
+    "input": "MP999999998FR",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "chronopost"
+    ],
+    "asked": [
+      "chronopost"
     ]
   },
   {

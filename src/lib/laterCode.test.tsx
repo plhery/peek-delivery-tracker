@@ -128,6 +128,17 @@ describe('laterCode', () => {
     expect(fetchCode).toHaveBeenCalledTimes(1);
   });
 
+  it('leaves the page alone when the code comes after nothing wants it any more', async () => {
+    const { fetchCode, calls } = deferred();
+    const code = laterCode(fetchCode, () => false);
+    render(<Reader code={code} wanted />).unmount();
+    // A test's page can be gone by then, `window` with it.
+    const removed = vi.spyOn(window, 'removeEventListener');
+    await act(async () => { calls[0].resolve({ name: 'late' }); });
+    expect(code.read()).toEqual({ name: 'late' });
+    expect(removed.mock.calls.filter(([type]) => type === 'online')).toEqual([]);
+  });
+
   it('holds back a page that can\'t be drawn without it, asking for it as `useCode` does', async () => {
     vi.useFakeTimers();
     const { fetchCode, calls } = deferred();

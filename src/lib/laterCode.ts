@@ -100,6 +100,7 @@ export function laterCode<Code>(fetchCode: () => Promise<Code>, expected: () => 
       });
     };
     function stop() {
+      if (stopped) return;
       stopped = true;
       clearTimeout(timer);
       window.removeEventListener('online', attempt);

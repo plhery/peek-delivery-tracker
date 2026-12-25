@@ -273,10 +273,16 @@ describe('TrackingJournal', () => {
       // A run within one day says the time it started.
       { ...event('sorted', '2024-09-06T08:15:00', 'Sorted'), relayOf: 'sorted-again' },
       { ...event('sorted-again', '2024-09-06T13:00:00', 'Sorted'), firstOfRun: 'sorted' },
+      // One that started on the same day at no known time says nothing: the day heads the row already.
+      { ...event('held', '2024-09-07T00:00:00', 'On hold'), day: '2024-09-07', relayOf: 'held-again' },
+      { ...event('held-again', '2024-09-07T13:00:00', 'On hold'), firstOfRun: 'held' },
+      // Started on another day, at no known time, it says that day.
+      { ...event('left', '2024-09-08T00:00:00', 'Left'), day: '2024-09-08', relayOf: 'left-again' },
+      { ...event('left-again', '2024-09-09T13:00:00', 'Left'), firstOfRun: 'left' },
     ]} />);
-    expect(screen.getByText('2 updates')).toBeInTheDocument();
+    expect(screen.getByText('4 updates')).toBeInTheDocument();
     expect([...container.querySelectorAll('.tracking-journal__relay')].map(line => line.textContent))
-      .toEqual(['Same update since 08:15', 'Same update since Tue 3 Sep 2024']);
+      .toEqual(['Same update since Sun 8 Sep 2024', 'Same update since 08:15', 'Same update since Tue 3 Sep 2024']);
   });
 
   it('lists a scan dated by its day alone under that day, with no time', () => {

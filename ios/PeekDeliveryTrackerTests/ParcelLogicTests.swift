@@ -1498,6 +1498,27 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertEqual(parcel.journalEntries.first?.runStart?.id, first)
     }
 
+    @MainActor func testARunOfTheSameUpdateSaysSinceWhenUnlessItStartedOnTheRowsOwnDayAtNoKnownTime() {
+        let localizer = Localizer()
+        let originalLanguage = localizer.language
+        defer { localizer.language = originalLanguage }
+        localizer.language = .en
+        let packageID = UUID()
+        let scan = { (at: String, day: String?) in
+            TrackingEvent(id: UUID(), packageID: packageID, stage: .inTransit, description: "In transit", occurredAt: at, day: day)
+        }
+        let newest = scan("2024-09-05T12:00:00Z", nil)
+        let timed = scan("2024-09-05T10:05:00Z", nil)
+        let started = localizer.clockTime(DateParser.date(timed.occurredAt)!)
+        XCTAssertEqual(localizer.sameSince(newest, runStart: timed), "Same update since \(started)")
+        let earlier = "Same update since \(localizer.shortDate(DateParser.deliveryDate("2024-09-03")!))"
+        XCTAssertEqual(localizer.sameSince(newest, runStart: scan("2024-09-03T10:05:00Z", nil)), earlier)
+        XCTAssertEqual(localizer.sameSince(newest, runStart: scan("2024-09-03T10:05:00Z", "2024-09-03")), earlier)
+        // The row's own day, at no known time: that day heads the row already.
+        XCTAssertNil(localizer.sameSince(newest, runStart: scan("2024-09-05T10:05:00Z", "2024-09-05")))
+        XCTAssertNil(localizer.sameSince(newest, runStart: nil))
+    }
+
     func testCurrentEventIsTheScanTheJournalShowsNotTheLineUnderIt() throws {
         let packageID = UUID()
         let scan = UUID(uuidString: "00000000-0000-4000-8000-000000000001")!

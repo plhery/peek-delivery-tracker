@@ -2786,8 +2786,8 @@ private struct JournalEventRow: View {
                         .font(.caption2).foregroundStyle(Brand.secondaryText)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                if let sameSince {
-                    Text(sameSince)
+                if let since = localizer.sameSince(event, runStart: runStart) {
+                    Text(since)
                         .font(.caption2).foregroundStyle(Brand.secondaryText)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -2810,20 +2810,23 @@ private struct JournalEventRow: View {
         return localizer.eventWording(event, sentBack: sentBack)
     }
 
-    /// Under a carrier's run of the very same update, since when the parcel sat: the run's first scan's time when that
-    /// was on this scan's day, its day otherwise.
-    private var sameSince: String? {
-        guard let start = runStart?.displayDate else { return nil }
-        if runStart?.showsTime == true, let end = event.displayDate, Calendar.current.isDate(start, inSameDayAs: end) {
-            return localizer.text("timeline.sameSince.time", ["time": localizer.clockTime(start)])
-        }
-        return localizer.text("timeline.sameSince.day", ["day": localizer.shortDate(start)])
-    }
-
     /// The copies' words, once each, when they differ from the scan's.
     private var relayed: [String] {
         var seen: Set<String> = [wording(event)]
         return relays.map(wording).filter { seen.insert($0).inserted }
+    }
+}
+
+extension Localizer {
+    /// Under a carrier's run of the very same update, since when the parcel sat: the run's first scan's time when that
+    /// was on this scan's day, its day otherwise. Nil when the row is no such run, or its first scan is dated by this
+    /// scan's day alone, which heads the row already.
+    func sameSince(_ event: TrackingEvent, runStart: TrackingEvent?) -> String? {
+        guard let runStart, let start = runStart.displayDate else { return nil }
+        guard let end = event.displayDate, Calendar.current.isDate(start, inSameDayAs: end) else {
+            return text("timeline.sameSince.day", ["day": shortDate(start)])
+        }
+        return runStart.showsTime ? text("timeline.sameSince.time", ["time": clockTime(start)]) : nil
     }
 }
 

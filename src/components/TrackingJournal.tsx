@@ -63,15 +63,14 @@ export function TrackingJournal({ events: allEvents, planned = [], written = [],
       : localizedCalendarDate(date, languageTag, now.getTime());
   const updates = (count: number) => t(count === 1 ? 'detail.updateCount.one' : 'detail.updateCount.many', { count });
   // A carrier's run of the very same update shows as its newest scan, saying since when the parcel sat: the first
-  // scan's time when that was on the newest's day, its day otherwise.
+  // scan's time when that was on the newest's day, its day otherwise. A first scan dated by that day alone has neither to say.
   const sameSince = (event: TrackingEvent) => {
     const first = event.firstOfRun ? relays.get(event.id)?.find((row) => row.id === event.firstOfRun) : undefined;
     const start = first && scanDate(first);
     if (!start) return null;
     const end = scanDate(event);
-    return start.timed && end && sameDay(start.date, end.date)
-      ? t('timeline.sameSince.time', { time: localizedClockTime(start.date, languageTag, use24HourTime) })
-      : t('timeline.sameSince.day', { day: localizedCalendarDate(start.date, languageTag, now.getTime()) });
+    if (!end || !sameDay(start.date, end.date)) return t('timeline.sameSince.day', { day: localizedCalendarDate(start.date, languageTag, now.getTime()) });
+    return start.timed ? t('timeline.sameSince.time', { time: localizedClockTime(start.date, languageTag, use24HourTime) }) : null;
   };
   const zone = useReaderTimeZone(languageTag);
   // The times are the reader's, wherever the carrier scanned: one quiet line says so under the history.

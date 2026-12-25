@@ -163,6 +163,13 @@ export function browserDeclinesTracking(): boolean {
   } catch { return false; }
 }
 /**
+ * A crawl through full browsers that don't say a program drives them, whose thousands of one-page visits a day all give
+ * a screen no monitor has, 1280 × 1200.
+ */
+function crawlerScreen(): boolean {
+  return window.screen.width === 1280 && window.screen.height === 1200;
+}
+/**
  * Nothing is counted for a reader who asked not to be, nor for a browser driven by a program
  * (a headless crawler, a test run): it is no visitor. This decides only what is counted; the
  * page reads and draws the same for everyone.
@@ -170,7 +177,7 @@ export function browserDeclinesTracking(): boolean {
 export function optedOut() {
   try {
     return !analyticsEnabled() || browserDeclinesTracking()
-      || navigator.webdriver === true
+      || navigator.webdriver === true || crawlerScreen()
       || localStorage.getItem('umami.disabled') === '1';
   } catch { return true; }
 }

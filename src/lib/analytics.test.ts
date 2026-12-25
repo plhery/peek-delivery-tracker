@@ -133,6 +133,18 @@ describe('safe analytics collection', () => {
     expect(requests).toEqual([]);
   });
 
+  it('leaves out the crawl with a screen no monitor has, and no other screen', async () => {
+    vi.stubGlobal('screen', { width: 1280, height: 1200 });
+    const a = await import('./analytics');
+    expect(a.optedOut()).toBe(true);
+    a.trackScreen('carriers/en'); await a.startAnalytics({ open: false }); await settle();
+    expect(requests).toEqual([]);
+    for (const [width, height] of [[1280, 1024], [1280, 800], [1200, 1280], [1920, 1200]]) {
+      vi.stubGlobal('screen', { width, height });
+      expect(a.optedOut()).toBe(false);
+    }
+  });
+
   it.each([null, { ...config, hostname: 'some-other-host.example' }, { ...config, endpoint: 'http://unsafe.example/api/send' }])('fails closed for disabled or mismatched configuration', async (value) => {
     vi.stubGlobal('fetch', vi.fn(async () => Response.json(value)));
     const a = await import('./analytics'); a.trackScreen('welcome'); await a.startAnalytics();

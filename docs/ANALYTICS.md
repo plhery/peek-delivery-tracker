@@ -465,7 +465,8 @@ when it is another site (or an Android app), and the landing address's `utm_sour
 referrer is that assistant's site, so Umami lists it under referrers and its AI channel.
 
 The web sends nothing under DNT, GPC or `umami.disabled=1`, nor from a browser driven by
-automation (`navigator.webdriver`), such as a headless crawler, which still gets the same
+automation (`navigator.webdriver`), such as a headless crawler, nor from one whose screen is
+1280 × 1200, which no monitor has and a crawl through full browsers gives; both still get the same
 page. A stored `sdt.analytics.enabled` of `false` (web `localStorage`, the apps' preferences)
 also turns collection off, and on the web deletes the counting id. Neither the website nor the
 apps set it. Retention is described in the public privacy notice.

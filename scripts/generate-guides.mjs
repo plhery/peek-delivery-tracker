@@ -47,6 +47,25 @@ const markdownOf = (nodes) => nodes.map((node) => node.type === 'text' ? node.te
  */
 const GLUED_ITEM = /[.!?:;)»”"\]]-[ \t]+\S|\S[ \t]+[-*+][ \t]+\*\*[^*]+\*\*|[.!?:;)»”"]\d{1,2}\.[ \t]+\*\*/;
 
+/** The pages read so far, by where each stands: the checks read them all again for one page that changed. */
+const read = new Map();
+/** A page's text, parsed and checked for what a guide and a carrier's page share. */
+function pageAt(file, where, kind, language) {
+  const source = readFileSync(file, 'utf8');
+  const known = read.get(where);
+  if (known?.source === source) return known.page;
+  const page = searchable((kind === 'guide' ? parseGuide : parseCarrierText)(source, where), where, kind, language);
+  read.set(where, { source, page });
+  return page;
+}
+
+const counted = new WeakMap();
+/** How many words a page has, counted once. */
+function wordsOf({ blocks }) {
+  if (!counted.has(blocks)) counted.set(blocks, wordCount(blocks));
+  return counted.get(blocks);
+}
+
 /** What a guide and a carrier's page share: a title and a description a search result shows whole, and its sources last. */
 function searchable(text, where, kind, language) {
   for (const run of inlineRuns(text.blocks)) {
@@ -110,9 +129,9 @@ function checkPictures(text, where, id, directory = picturesRoot) {
 
 /** A translation as long as its English page, give or take: shorter or longer, a part is missing or doubled. */
 function translated(text, english, where, kind, longer = false) {
-  const ratio = wordCount(text.blocks) / wordCount(english.blocks);
+  const ratio = wordsOf(text) / wordsOf(english);
   if (ratio < LIMITS.translated[0] || (ratio > LIMITS.translated[1] && !longer)) {
-    throw new Error(`${where} has ${wordCount(text.blocks)} words where the English ${kind} has ${wordCount(english.blocks)}: a part is missing or doubled`);
+    throw new Error(`${where} has ${wordsOf(text)} words where the English ${kind} has ${wordsOf(english)}: a part is missing or doubled`);
   }
 }
 
@@ -135,7 +154,7 @@ export function readGuides(directory = contentRoot, carriers = readCarrierIndex(
       const file = path.join(directory, id, `${locale}.md`);
       const where = `content/guides/${id}/${locale}.md`;
       if (!existsSync(file)) throw new Error(`${where} is missing: a guide is written in every language`);
-      const guide = searchable(parseGuide(readFileSync(file, 'utf8'), where), where, 'guide', locale);
+      const guide = pageAt(file, where, 'guide', locale);
       checkPictures(guide, where, id, pictures);
       for (const linked of linkedGuides(guide.blocks)) {
         if (linked === id || !ids.includes(linked)) throw new Error(`${where}: "guide:${linked}" leads nowhere`);
@@ -152,7 +171,7 @@ export function readGuides(directory = contentRoot, carriers = readCarrierIndex(
       return [locale, guide];
     }));
     const english = languages.en;
-    const words = wordCount(english.blocks);
+    const words = wordsOf(english);
     if (words < LIMITS.words) throw new Error(`content/guides/${id}/en.md has ${words} words; a guide worth finding has at least ${LIMITS.words}`);
     for (const locale of GUIDE_LANGUAGES) {
       const where = `content/guides/${id}/${locale}.md`;
@@ -270,7 +289,7 @@ export function readCarriers(directory = carriersRoot, guides = JSON.parse(readF
   const carriers = index.map((carrier) => {
     const pages = Object.fromEntries(carrier.languages.map((locale) => {
       const where = `content/carriers/${carrier.id}/${locale}.md`;
-      const page = searchable(parseCarrierText(readFileSync(path.join(directory, carrier.id, `${locale}.md`), 'utf8'), where), where, 'carrier page', locale);
+      const page = pageAt(path.join(directory, carrier.id, `${locale}.md`), where, 'carrier page', locale);
       checkPictures(page, where, carrier.id);
       const asked = questions(page.blocks);
       const [fewest, most] = LIMITS.questions;
@@ -291,7 +310,7 @@ export function readCarriers(directory = carriersRoot, guides = JSON.parse(readF
       }
       return [locale, page];
     }));
-    const words = wordCount(pages.en.blocks);
+    const words = wordsOf(pages.en);
     if (words < LIMITS.words) throw new Error(`content/carriers/${carrier.id}/en.md has ${words} words; a page worth finding has at least ${LIMITS.words}`);
     const named = NAMES_UNTRANSLATED.has(carrier.id) ? undefined : untranslatedScans(readFileSync(path.join(directory, carrier.id, 'en.md'), 'utf8'));
     if (named) throw new Error(`content/carriers/${carrier.id}/en.md says which scans Peek leaves in the carrier's words, which scraper releases change: leave the sentence out, in every language ("${named}")`);

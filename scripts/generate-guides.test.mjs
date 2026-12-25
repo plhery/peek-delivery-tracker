@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { cpSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, lstatSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,11 +17,22 @@ const carrierContent = fileURLToPath(new URL('../content/carriers', import.meta.
 const carriersGenerated = fileURLToPath(new URL('../src/generated/carriers.ts', import.meta.url));
 const carrierLocalesGenerated = fileURLToPath(new URL('../src/generated/carrierLocales.ts', import.meta.url));
 
+/** The files read so far. Whatever changes a file, or puts another in its place, moves its number or its change time. */
+const read = new Map();
+function dataOf(file) {
+  const { ino, ctimeNs } = lstatSync(file, { bigint: true });
+  const known = read.get(file);
+  if (known?.ino === ino && known.ctimeNs === ctimeNs) return known.data;
+  const data = readFileSync(file);
+  read.set(file, { ino, ctimeNs, data });
+  return data;
+}
+
 /** Every folder and file under a folder, by its path there: a file with its content, a folder with null. */
 function contents(root, folder = root, found = new Map()) {
   for (const entry of readdirSync(folder, { withFileTypes: true })) {
     const file = path.join(folder, entry.name);
-    found.set(path.relative(root, file), entry.isDirectory() ? null : readFileSync(file));
+    found.set(path.relative(root, file), entry.isDirectory() ? null : dataOf(file));
     if (entry.isDirectory()) contents(root, file, found);
   }
   return found;

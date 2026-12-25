@@ -270,6 +270,37 @@ describe('what a link shows', () => {
     }
   });
 
+  it('shows a scan its carrier dated by the day alone, or a check alone saw, without a time nobody gave', () => {
+    const scan = { id: 'scan', package_id: 'parcel', stage: 'in_transit', description: 'Sorted', location: null, provider_event_id: 'ceska-posta:1', point: null };
+    const shown = (event: JsonObject) => publicParcelResponse({
+      link: { id: 'k7Qm2xHd9RtW', created_at: '2026-12-02T08:00:00Z', forget_at: null },
+      package: { id: 'parcel', tracking_number: 'TESTPARCEL983456', carrier: 'ceska-posta', sync_status: 'ok', created_at: '2026-12-02T08:00:00Z',
+        carrier_data: {}, tracking_events: [{ ...scan, ...event }] },
+    }, alerts).package.tracking_events[0]!;
+    expect(shown({ occurred_at: '2026-12-01T23:00:00+00:00', time: '2026-12-02' })).toMatchObject({ day: '2026-12-02' });
+    expect(shown({ occurred_at: '2026-12-02T09:14:00+00:00', observed: true })).toMatchObject({ observed: true });
+    const timed = shown({ occurred_at: '2026-12-02T09:14:00+00:00', time: '2026-12-02T10:14:00+01:00' });
+    expect(timed).not.toHaveProperty('day');
+    expect(timed).not.toHaveProperty('observed');
+  });
+
+  it('says how each place reads, as an account is told, and nothing of a place it hides or a gift on its way', () => {
+    const scan = (id: string, stage: string, location: string, day: string) => ({ id, package_id: 'parcel', stage, description: 'Sorted', location,
+      occurred_at: `2026-12-${day}T08:00:00+00:00`, provider_event_id: `shouwu:${id}`, point: null });
+    const read = (link: JsonObject, scans: JsonObject[], data: JsonObject = {}) => publicParcelResponse({
+      link: { id: 'k7Qm2xHd9RtW', created_at: '2026-12-02T08:00:00Z', forget_at: null, ...link },
+      package: { id: 'parcel', tracking_number: 'TESTPARCEL983456', carrier: 'shouwu', sync_status: 'ok', created_at: '2026-12-02T08:00:00Z',
+        current_stage: 'in_transit', carrier_data: { destination_country: 'NL', ...data }, tracking_events: scans },
+    }, alerts).package.tracking_events.map((event) => event.written_place);
+    // Shanghai and Amsterdam's airport by their codes: neither St Helena nor three letters.
+    expect(read({}, [scan('here', 'in_transit', 'AMS', '09'), scan('there', 'in_transit', 'SH', '07')]))
+      .toEqual([expect.objectContaining({ country: 'NL', name: 'Amsterdam' }), expect.objectContaining({ country: 'CN', name: 'Shanghai' })]);
+    expect(read({}, [scan('door', 'in_transit', '12 Example Street, Example Town', '09')], { receiver_address: '12 Example Street\nExample Town' }))
+      .toEqual([undefined]);
+    expect(read({ gift: true, shared: true }, [scan('here', 'in_transit', 'AMS', '09'), scan('there', 'accepted', 'Shenzhen, CN', '07')]))
+      .toEqual([undefined, undefined]);
+  });
+
   it('publishes exactly the carrier details the contract lists', () => {
     const schema = contract.components.schemas.PublicPackage;
     const listed = Object.keys(schema.properties.carrier_data.properties).sort();

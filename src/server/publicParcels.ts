@@ -686,7 +686,13 @@ export function publicParcelResponse(
     description: told(String(event.description ?? '')),
     location: toldText(event.location),
     occurred_at: String(event.occurred_at),
+    // The day of a scan its carrier dated without a time, or that a check alone saw: without it a clock nobody gave shows.
+    ...(typeof event.day === 'string' ? { day: event.day } : {}),
+    ...(event.observed === true ? { observed: true } : {}),
     place: (isRecord(event.place) ? event.place : null) as ApiTrackingEventRow['place'],
+    // How the place's words read, as an account is told ("SH" on a line from China is Shanghai, not St Helena); a gift on its way says less.
+    ...(!wrapped && isRecord(event.written_place) && typeof event.location === 'string' && told(event.location) === event.location
+      ? { written_place: event.written_place as unknown as ApiTrackingEventRow['written_place'] } : {}),
     ...(typeof event.relay_of === 'string' ? { relay_of: event.relay_of } : {}),
     ...(typeof event.first_of_run === 'string' ? { first_of_run: event.first_of_run } : {}),
     ...(typeof event.recipient_action === 'string' ? { recipient_action: event.recipient_action as ApiTrackingEventRow['recipient_action'] } : {}),

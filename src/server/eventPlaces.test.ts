@@ -209,6 +209,25 @@ describe('withEventPlaces', () => {
     ]);
   });
 
+  it('names a place written as a code alone by the town it was placed in, and leaves one it placed in no town as written', () => {
+    const row = {
+      id: 'parcel',
+      carrier: 'shouwu',
+      carrier_data: { destination_country: 'NL' },
+      tracking_events: [
+        event('1', 'SH', '2026-12-07T09:00:00+00:00'),
+        event('2', 'AMS', '2026-12-09T12:00:00+00:00'),
+        event('3', 'NL', '2026-12-10T07:00:00+00:00'),
+      ],
+    };
+    const served = withEventPlaces(row) as { tracking_events: Record<string, unknown>[] };
+    expect(served.tracking_events.map((scan) => scan.written_place)).toEqual([
+      expect.objectContaining({ country: 'CN', name: 'Shanghai' }),
+      expect.objectContaining({ country: 'NL', name: 'Amsterdam' }),
+      expect.objectContaining({ country: 'NL', name: '' }),
+    ]);
+  });
+
   it('counts once, by the carrier whose words they are, a scan naming a country the parcel could not have reached', () => {
     const counted = vi.mocked(metrics.recordPlaceCountryImplausible);
     counted.mockClear();

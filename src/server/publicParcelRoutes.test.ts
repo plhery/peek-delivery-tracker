@@ -647,6 +647,7 @@ describe('reading a parcel link', () => {
         location: 'Zürich',
         occurred_at: '2026-10-01T10:00:00+00:00',
         place: expect.objectContaining({ country: 'CH', name: 'Zürich' }),
+        written_place: { name: 'Zürich' },
       }],
     });
   });

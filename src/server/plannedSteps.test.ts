@@ -301,6 +301,11 @@ describe('withEventPlaces', () => {
     expect(withEventPlaces(row())).not.toHaveProperty('written_ahead_by');
     expect(withEventPlaces(row({ tracking_number: '123456789', carrier_data: { routing: { version: 1,
       ...ahead({ gzyl: ['2026-11-03T08:00:00+08:00'] }, '123456789') } } }))).not.toHaveProperty('written_ahead_by');
+    // Nor once delivered, also in an account's read, which names the parcel's stage `saved_stage`.
+    const delivered = row({ carrier_data: { routing: { version: 1, ...ahead({ gzyl: ['2026-11-03T08:00:00+08:00'] }) } } });
+    delete delivered.current_stage;
+    expect(withEventPlaces({ ...delivered, current_stage: 'delivered' })).not.toHaveProperty('written_ahead_by');
+    expect(withEventPlaces({ ...delivered, saved_stage: 'delivered' })).not.toHaveProperty('written_ahead_by');
   });
 
   it('serves no plan for a delivered parcel, nor for a placeholder number', () => {

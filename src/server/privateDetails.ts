@@ -28,6 +28,8 @@ interface Scan {
   description: string;
   location: string | null;
   place?: unknown;
+  /** How the place's words read. */
+  written_place?: unknown;
   /** The common scan a carrier's words are, whose words a reader of another language reads instead of the description. */
   template?: unknown;
   /** The scan it is shown under, as another carrier's copy of it. */
@@ -209,11 +211,11 @@ export function viewerScan<T extends Scan>(scan: T, values: readonly string[] = 
   const shown = scan.location === null ? null : viewerPlace(scan.location, scan.place ?? null, values);
   const moved = shown !== null && shown.location !== scan.location;
   if (description === scan.description && !moved) return scan;
-  return {
-    ...(description !== scan.description && (description === '' || scan.stage === 'delivered') ? withoutTemplate(scan) : scan),
-    description,
-    ...(moved ? { location: shown.location, ...('place' in scan ? { place: shown.place } : {}) } : {}),
-  };
+  const kept = description !== scan.description && (description === '' || scan.stage === 'delivered') ? withoutTemplate(scan) : scan;
+  const read = { ...kept, description, ...(moved ? { location: shown.location, ...('place' in scan ? { place: shown.place } : {}) } : {}) };
+  // How the place's words read goes with them.
+  if (moved) delete read.written_place;
+  return read;
 }
 
 /**

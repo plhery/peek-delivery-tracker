@@ -8,7 +8,7 @@ import { recordPeekAiServed, recordPlaceCountryImplausible } from './metrics';
 import { captureOperationalError } from './observability';
 import { CARRIER_DEFINITIONS, classifyWording, RECIPIENT_ACTIONS, recipientAction, type CarrierId } from 'universal-parcel-scraper';
 import { scanWords, trackingLocationCountries, trackingPlace } from 'universal-parcel-scraper/app';
-import { placesForEvents, type EventPoint } from 'universal-parcel-scraper/places';
+import { placesForEvents, type EventPlace, type EventPoint } from 'universal-parcel-scraper/places';
 import { clockDay, placesApart, placeWithin, placeWords, scanDay, UNWORDED_STEP } from './eventIdentity';
 import { DIRECT_HISTORY, heldRows, providerCopies, providerCopyScans, toldLater } from './providerCopies';
 import { outdatedTimetable } from './forwarderTimetable';
@@ -813,7 +813,8 @@ export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, de
   delete told.saved_stage;
   if (!marked) delete told.marked_delivered_at;
   const served = news || checked ? { ...told, ...news ? { news_at: news } : {}, ...checked ? { checked_at: checked } : {} } : told;
-  const answered = withoutPlaceholderAnswers(row);
+  // With the parcel's stage, which an account's read names `saved_stage`: a carrier's plan ends with its delivery there too.
+  const answered: JsonObject = { ...withoutPlaceholderAnswers(row), current_stage: savedStage(row) };
   const ahead = servedWrittenAhead(answered);
   const written = ahead ? placedSteps(row, servedWrittenSteps(answered, shown)) : [];
   const stopped = ahead ? writtenDeliveryChecksStop(answered, shown) : null;
@@ -1043,6 +1044,15 @@ function writtenPlaces(locations: readonly (string | null)[], placed: readonly (
   });
 }
 
+/** A place written as a code alone, as an airport's ("AMS") or a Chinese province's or city's ("SH"). */
+const CODE_ALONE = /^[A-Z]{2,3}$/;
+
+/** How a location's words read (`writtenPlaces`), a code alone by the town it was placed in: "AMS" is Amsterdam. */
+function placedCodeName(location: unknown, place: EventPlace | null, written: JsonObject): JsonObject {
+  return place?.precision === 'city' && typeof location === 'string' && CODE_ALONE.test(location.trim())
+    ? { ...written, country: place.country, name: place.name } : written;
+}
+
 const countedImplausible = new Set<string>();
 const COUNTED_IMPLAUSIBLE = 50_000;
 
@@ -1267,7 +1277,10 @@ function scanPlaces(stored: JsonObject, row: JsonObject, events: readonly JsonOb
       places.map((place) => place?.country), parcelCountries(destination, carriers),
       ordered.map((event) => typeof event.occurred_at === 'string' ? event.occurred_at : null),
       (index) => countImplausible(row, ordered[index]!));
-    const byEvent = new Map(ordered.map((event, index) => [event, { place: places[index] ?? null, written: written[index] }]));
+    const byEvent = new Map(ordered.map((event, index) => {
+      const place = places[index] ?? null;
+      return [event, { place, written: written[index] && placedCodeName(event.location, place, written[index]) }];
+    }));
     return events.map((event) => byEvent.get(event) ?? { place: null, written: null });
   } catch (error) {
     if (!reported) captureOperationalError(error, { component: 'api', operation: 'locate_event_places' });

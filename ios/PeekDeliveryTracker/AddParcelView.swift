@@ -1258,6 +1258,9 @@ struct AddParcelView: View {
     /// The numbers of several to add.
     private var picked: [NumberInText] { choice.picked(of: several) }
 
+    /// The numbers past those offered, when none of these is left to add: Add's button goes on with them.
+    private var pastNonePicked: String { picked.isEmpty ? textPast : "" }
+
     /// The one left of several, added as if it were typed alone.
     private var alone: NumberInText? {
         let picked = picked
@@ -1655,7 +1658,7 @@ struct AddParcelView: View {
     }
 
     private var canSave: Bool {
-        if picked.count > 1 { return true }
+        if picked.count > 1 || !pastNonePicked.isEmpty { return true }
         guard !accountRequired, !pickupCode, !placeholderNumber, !parsed.trackingNumber.isEmpty else { return false }
         if let number = lookupTrackingNumber, verifiedCarrier?.trackingNumber != number { return false }
         for requirement in requirements {
@@ -1941,6 +1944,7 @@ struct AddParcelView: View {
 
     private func save() {
         guard canSave, !saving else { return }
+        guard pastNonePicked.isEmpty else { return goOn(with: pastNonePicked, added: nil) }
         focusedField = nil
         saving = true
         errorMessage = nil

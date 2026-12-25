@@ -1066,11 +1066,13 @@ private class AddActions(
 
     /**
      * `save()`, or `addTogether()` where several numbers are picked: saving from before the field gives up the focus, as
-     * `saving = true` goes with `focusedField = nil`.
+     * `saving = true` goes with `focusedField = nil`. With none left to add of those offered, the field goes on to the
+     * numbers past them.
      */
     fun save() {
         val addition = current()
         if (!addition.canSave || saving) return
+        if (addition.pastNonePicked.isNotEmpty()) return goOn(addition.pastNonePicked)
         // The field left to save settles nothing ([left]); what Add then shows follows the save.
         saving = true
         focusManager.clearFocus()

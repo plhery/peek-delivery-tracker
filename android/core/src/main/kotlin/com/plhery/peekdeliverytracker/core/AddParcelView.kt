@@ -231,6 +231,9 @@ data class ParcelAddition(
     /** The numbers of several to add. */
     val picked: List<NumberInText> get() = choice.picked(several)
 
+    /** The numbers past those offered, when none of these is left to add: Add's button goes on with them. */
+    val pastNonePicked: String get() = if (picked.isEmpty()) textPast else ""
+
     /** The one left of several, added as if it were typed alone. */
     val alone: NumberInText? get() = if (addingTogether) null else picked.singleOrNull()
 
@@ -738,7 +741,7 @@ data class ParcelAddition(
 
     val canSave: Boolean
         get() {
-            if (picked.size > 1) return true
+            if (picked.size > 1 || pastNonePicked.isNotEmpty()) return true
             if (accountRequired || pickupCode || placeholderNumber || parsed.trackingNumber.isEmpty()) return false
             val lookup = lookupTrackingNumber
             if (lookup != null && verifiedCarrier?.trackingNumber != lookup) return false

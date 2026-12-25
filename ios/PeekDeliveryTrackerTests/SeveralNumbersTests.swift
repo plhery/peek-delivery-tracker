@@ -217,6 +217,24 @@ import XCTest
         XCTAssertEqual(add.added, [add.ids[many[0]], add.ids[many[10]]])
     }
 
+    /// The ten offered followed already, as those of a list pasted once more: the button goes on with the numbers past them.
+    func testTheNumbersPastTheMostOfferedAreReachedWhereTheTenAreFollowed() async throws {
+        let many = [Self.ups] + (1...11).map { "0000000000\(1040 + $0)" }
+        let add = try await open(many.prefix(10).joined(separator: "\n"))
+        try await press("Add 10 parcels")
+        try await wait("Add stayed open") { add.closed }
+
+        let again = try await open(many.joined(separator: "\n"), over: add)
+        try await wait("The ten can be picked") { self.element(ending: Self.ups)?.accessibilityValue == self.localizer.text("add.alreadyExists") }
+        try await press("Add parcel")
+        try await wait("The rest isn't offered") { self.element("Add 2 parcels") != nil }
+        XCTAssertFalse(again.closed)
+        XCTAssertTrue(again.sent.isEmpty)
+        try await press("Add 2 parcels")
+        try await wait("Add stayed open") { again.closed }
+        XCTAssertEqual(again.sent.map(\.number), Array(many.suffix(2)))
+    }
+
     func testTheDaysLimitKeepsTheNumbersPastTheMostOffered() async throws {
         let many = [Self.ups] + (1...11).map { "0000000000\(1040 + $0)" }
         let add = try await open(many.joined(separator: "\n"))

@@ -376,6 +376,21 @@ class ParcelAdditionTests {
         assertEquals(emptyList<NumberInText>(), none.picked)
         assertFalse(none.canSave)
         assertFalse(none.notFound)
+        assertEquals("", none.pastNonePicked)
+    }
+
+    /** The ten offered followed already or left out: the button goes on with the numbers past them. */
+    @Test
+    fun theNumbersPastThoseOfferedAreReachedWithNoneOfThesePicked() {
+        val many = (1040..1051).map { "0000000000$it" }
+        val form = addition(many.joinToString("\n"))
+        assertEquals("", form.pastNonePicked)
+        for (none in listOf(SeveralChoice(held = many.take(10).toSet()), SeveralChoice(many.take(10).associateWith { false }))) {
+            val held = form.copy(choice = none)
+            assertEquals(many.drop(10).joinToString("\n"), held.pastNonePicked)
+            assertTrue(held.canSave)
+        }
+        assertEquals("", form.copy(choice = SeveralChoice(held = many.take(9).toSet())).pastNonePicked)
     }
 
     @Test

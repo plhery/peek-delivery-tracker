@@ -1250,6 +1250,22 @@ class AddParcelTest {
         assertEquals(listOf("more" to DeliveryAnalytics.Outcome.Success, "all" to DeliveryAnalytics.Outcome.Success), countedTogether())
     }
 
+    /** The ten offered followed already, as those of a list pasted once more: the button goes on with the numbers past them. */
+    @Test
+    fun theNumbersPastTheMostOfferedAreReachedWhereTheTenAreFollowed() {
+        val many = listOf(ups) + (1..11).map { "0000000000${1040 + it}" }
+        show(list = many.take(10).map { lamp.copy(id = UUID.randomUUID(), trackingNumber = it) })
+        open()
+        type(many.joinToString("\n"))
+        assertEquals(text("app.addParcel"), description(ADD_SAVE))
+        save()
+        assertEquals(emptyList<String>(), source.additions.map { it.trackingNumber })
+        assertEquals(text("link.bring.add.many", mapOf("count" to 2)), description(ADD_SAVE))
+        save()
+        assertClosed()
+        assertEquals(many.drop(10), source.additions.map { it.trackingNumber })
+    }
+
     @Test
     fun aNumberLeftOutIsNotAddedAndTheOneLeftGoesAsIfTypedAlone() {
         show()

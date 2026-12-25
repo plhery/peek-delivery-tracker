@@ -105,8 +105,8 @@ jobs:
     needs: changes
     if: needs.changes.outputs.android == 'true'
     runs-on: macos-26
-    # The tests alone take 30 to 44 minutes on GitHub's macOS runner.
-    timeout-minutes: 60
+    # The job takes 45 to 55 minutes on GitHub's macOS runner.
+    timeout-minutes: 80
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       # The Java 21 of the macOS image. actions/setup-java has Temurin 21 at hand on the Linux images, but on this one

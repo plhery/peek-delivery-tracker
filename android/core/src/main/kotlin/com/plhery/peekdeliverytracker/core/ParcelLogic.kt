@@ -670,6 +670,25 @@ fun Parcel.attention(now: Instant = AppClock.now()): ParcelAttention? {
 }
 
 /**
+ * What the card of a shared link flags (`sharedFlag`), as the web's page does: what customs or the carrier waits for, a
+ * missed delivery, a problem, or customs, unless the carrier's site is down or refuses every check, which the card says in
+ * its place. Every other thing to say of the parcel has its own line there.
+ */
+fun Parcel.sharedFlag(now: Instant = AppClock.now()): ParcelAttention? {
+    if (numberToCheck) return null
+    val reason = attention(now) ?: return null
+    return when (reason) {
+        ParcelAttention.CustomsTaxId, ParcelAttention.CustomsDuties, ParcelAttention.CustomsDocuments, ParcelAttention.Address,
+        ParcelAttention.FailedAttempt, ParcelAttention.Exception,
+        -> reason
+        ParcelAttention.Customs -> reason.takeIf { shownCarrierTrouble == null }
+        ParcelAttention.Returning, ParcelAttention.SyncError, ParcelAttention.ReadyForPickup, ParcelAttention.Generated,
+        ParcelAttention.Stalled, ParcelAttention.NotAnnounced,
+        -> null
+    }
+}
+
+/**
  * When the parcel's delivery round ends: the end of its out-for-delivery scan's day on the carrier's clock, as the server
  * gives it ([Parcel.deliveryRoundEndsAt]). Without it, the end of that scan's day: a scan dated by its day alone starts
  * that day at `occurredAt` in the carrier's zone, a timed one is read on the phone's calendar.

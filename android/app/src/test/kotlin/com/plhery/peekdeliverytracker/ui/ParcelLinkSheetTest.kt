@@ -26,6 +26,7 @@ import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
@@ -117,6 +118,7 @@ import com.plhery.peekdeliverytracker.ui.deliveries.LINK_CHECKS_STOPPED
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_CLOSE
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_DETAIL
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_FAILED
+import com.plhery.peekdeliverytracker.ui.deliveries.LINK_FLAG
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_FOLLOW
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_GIFT_CARD
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_GIFT_NOTE
@@ -847,11 +849,13 @@ class ParcelLinkSheetTest {
         }
         open()
         assertFalse(exists(LINK_CARRIER_SAYS))
+        assertFalse(exists(LINK_FLAG))
         for ((stage, words) in listOf(TrackingStage.FailedAttempt to "Nobody was home", TrackingStage.Exception to "The address is incomplete")) {
             close()
             answer = viewer.last(stage, words)
             open()
             assertTrue("$stage", exists(LINK_CARRIER_SAYS))
+            assertFlag("attention.${stage.rawValue}")
             assertTrue(shows(text("link.carrierSays", dpd)))
             assertTrue(shows("“$words”"))
         }
@@ -859,7 +863,30 @@ class ParcelLinkSheetTest {
         open(giftId)
         assertTrue(exists(LINK_GIFT_CARD))
         assertFalse(exists(LINK_CARRIER_SAYS))
+        assertFalse(exists(LINK_FLAG))
         assertFalse(shows("“Nobody was home”"))
+    }
+
+    /** The card of the link flags its parcel with the words of `key`. */
+    private fun assertFlag(key: String) {
+        compose.onNodeWithTag(LINK_FLAG, useUnmergedTree = true).assert(hasAnyDescendant(hasText(text(key))))
+    }
+
+    // As src/peek/parcel/parcelCard.ts.
+    @Test
+    fun aLinksCardFlagsCustomsUnlessItSaysTheCarriersSiteIsDown() {
+        val viewer = LinkFixtures.viewer()
+        val held = viewer.parcel.copy(trackingEvents = listOf(viewer.parcel.trackingEvents.first().copy(stage = TrackingStage.Customs)))
+        val outage = CarrierOutage(carrier = CarrierId.Dpd, since = "2026-11-19T12:20:41Z", trackingUrl = "https://example.com/track")
+        show(FakeParcelLinks().apply {
+            read = { id, _ -> viewer.copy(link = viewer.link.copy(id = id), parcel = if (id == giftId) held.copy(carrierOutage = outage) else held) }
+        })
+        open()
+        assertFlag("attention.customs")
+        assertFalse(exists(LINK_CARRIER_SAYS))
+        open(giftId)
+        assertTrue(shows(text("parcel.carrierOutage", mapOf("carrier" to CarrierCatalog.shared.info(CarrierId.Dpd, AppLanguage.En).displayName))))
+        assertFalse(exists(LINK_FLAG))
     }
 
     // As src/peek/ParcelPage.test.tsx: whoever has the link reads who can correct the address; its owner alone gets the page.
@@ -885,6 +912,7 @@ class ParcelLinkSheetTest {
         val line = "You can correct it at La Poste / Colissimo. Peek can’t pass an address on."
         open()
         assertTrue(exists(LINK_REQUEST))
+        assertFlag("attention.address")
         assertTrue(shows(line))
         assertTrue(shows("“Incorrect address”"))
         assertFalse(exists(REQUEST_LINK))

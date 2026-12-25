@@ -144,6 +144,7 @@ import com.plhery.peekdeliverytracker.core.returnInProgress
 import com.plhery.peekdeliverytracker.core.returnShop
 import com.plhery.peekdeliverytracker.core.scheduledDelivery
 import com.plhery.peekdeliverytracker.core.parcelPeekAiDoubt
+import com.plhery.peekdeliverytracker.core.sharedFlag
 import com.plhery.peekdeliverytracker.core.sharedParcelDetail
 import com.plhery.peekdeliverytracker.core.sharedReturnLines
 import com.plhery.peekdeliverytracker.core.shownCarrierTrouble
@@ -1181,6 +1182,11 @@ private fun SharedParcelCard(
                             color = if (check == ParcelCheck.Failed) colors.warning else ink, style = type.caption.sfLines(), textAlign = textAlign,
                         )
                     }
+                    // Customs, a missed delivery or a problem, and what its carrier waits for, which the notes under the card
+                    // explain.
+                    parcel.sharedFlag(now())?.let {
+                        ParcelFlag(localizer.text(it.localizationKey), "exclamationmark.triangle", Modifier.testTag(LINK_FLAG))
+                    }
                     val sender = parcel.carrierData?.senderName?.ifEmpty { null }
                     val pickedUpAt = if (parcel.currentStage == TrackingStage.Delivered) PickupPoint(parcel.carrierData?.pickupPoint)?.name else null
                     if (sender != null || pickedUpAt != null || deliveryLine != null) {
@@ -1760,6 +1766,7 @@ const val LINK_WRITTEN_AHEAD = "parcelLink.writtenAhead"
 const val LINK_CHECKS_STOPPED = "parcelLink.checksStopped"
 const val LINK_STATUS = "parcelLink.status"
 const val LINK_CHECK = "parcelLink.check"
+const val LINK_FLAG = "parcelLink.flag"
 const val LINK_DETAIL = "parcelLink.detail"
 const val LINK_REFRESH = "parcelLink.refresh"
 const val LINK_NOTE = "parcelLink.note"

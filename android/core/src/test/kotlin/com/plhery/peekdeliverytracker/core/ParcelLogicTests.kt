@@ -466,6 +466,40 @@ class ParcelLogicTests {
         assertNull(released.attention(now))
     }
 
+    // As the web's page (parcelCard.ts).
+    @Test
+    fun aSharedLinksCardFlagsCustomsAMissedDeliveryAndAProblem() {
+        val now = DateParser.date("2026-08-09T12:00:00Z")!!
+        val id = UUID.randomUUID()
+        fun parcel(stage: TrackingStage, action: RecipientAction? = null, at: String = "2026-08-09T08:00:00Z") =
+            makeParcel(id = id, events = listOf(event(id, stage, at).copy(recipientAction = action)))
+        for ((stage, action, flag) in listOf(
+            Triple(TrackingStage.Customs, null, ParcelAttention.Customs),
+            Triple(TrackingStage.Customs, RecipientAction.TaxId, ParcelAttention.CustomsTaxId),
+            Triple(TrackingStage.Customs, RecipientAction.Duties, ParcelAttention.CustomsDuties),
+            Triple(TrackingStage.Customs, RecipientAction.Documents, ParcelAttention.CustomsDocuments),
+            Triple(TrackingStage.FailedAttempt, null, ParcelAttention.FailedAttempt),
+            Triple(TrackingStage.Exception, null, ParcelAttention.Exception),
+        )) {
+            val held = parcel(stage, action)
+            assertEquals(flag, held.sharedFlag(now))
+            val failed = held.copy(syncStatus = SyncStatus.Error)
+            assertEquals(flag, failed.sharedFlag(now))
+            // The carrier's site down is said in place of customs, not of what waits on the reader.
+            val down = failed.copy(carrierOutage = CarrierOutage(held.carrier, since = "2026-08-09T06:00:00Z"))
+            assertEquals(flag.takeIf { it != ParcelAttention.Customs }, down.sharedFlag(now))
+        }
+        // The card says each of these in its status or in a line of its own.
+        for ((stage, date) in listOf(
+            TrackingStage.InTransit to "2026-08-09T08:00:00Z", TrackingStage.InTransit to "2026-08-01T08:00:00Z",
+            TrackingStage.ReadyForPickup to "2026-08-09T08:00:00Z", TrackingStage.Delivered to "2026-08-09T08:00:00Z",
+        )) {
+            assertNull("$stage at $date", parcel(stage, at = date).sharedFlag(now))
+        }
+        val problem = parcel(TrackingStage.Exception)
+        assertNull(problem.copy(returnScan = problem.trackingEvents.first().id).sharedFlag(now))
+    }
+
     @Test
     fun senderMetadataDecodesWithoutRequiringItOnOlderResponses() {
         val sender = ApiJson.decodeFromString(CarrierData.serializer(), """{"sender_name":"Example sender"}""")

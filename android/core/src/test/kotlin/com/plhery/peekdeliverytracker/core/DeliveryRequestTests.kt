@@ -96,6 +96,7 @@ class DeliveryRequestTests {
         val english = Localizer(AppLanguage.En)
         assertEquals(ParcelAttention.Address, asked().attention(now))
         assertEquals(ParcelAttention.Address, asked().notice(now))
+        assertEquals(ParcelAttention.Address, asked().sharedFlag(now))
         assertEquals("The address is wrong or incomplete", ParcelAttention.Address.label(asked(), english, now))
         assertEquals(ParcelAttention.Address, asked().copy(trackingEvents = listOf(failed)).attention(now))
         assertNull(asked().copy(archivedAt = "2026-10-01T11:00:00Z").attention(now))

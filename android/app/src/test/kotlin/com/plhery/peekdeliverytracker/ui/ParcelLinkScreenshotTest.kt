@@ -23,6 +23,7 @@ import com.plhery.peekdeliverytracker.core.ParcelLinkRoute
 import com.plhery.peekdeliverytracker.core.ParcelLinkStopped
 import com.plhery.peekdeliverytracker.core.api.GiftWords
 import com.plhery.peekdeliverytracker.core.api.PublicParcelResponse
+import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import com.plhery.peekdeliverytracker.ui.deliveries.CAPTURED
 import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_QUESTION
 import com.plhery.peekdeliverytracker.ui.deliveries.FakeParcelLinks
@@ -213,6 +214,24 @@ class ParcelLinkScreenshotTest {
         show({ LinkFixtures.keepable() })
         compose.screenshot("link_plain_signed_out_phone_light")
     }
+
+    /** After a missed delivery: the card flags it, and what the carrier says stands under it. */
+    @Test
+    fun aMissedDelivery() {
+        show({ LinkFixtures.keepable().last(TrackingStage.FailedAttempt, "Nobody was home") })
+        compose.screenshot("link_missed_phone_light")
+    }
+
+    /** Held in customs, over a route in dark: the flag on the card's ground. */
+    @Test
+    fun heldInCustomsInDark() {
+        show({ LinkFixtures.routed().last(TrackingStage.Customs, "Held by customs") }, dark = true)
+        compose.screenshot("link_customs_route_phone_dark")
+    }
+
+    /** The parcel with its newest scan at `stage`, in `words`. */
+    private fun PublicParcelResponse.last(stage: TrackingStage, words: String): PublicParcelResponse =
+        copy(parcel = parcel.copy(trackingEvents = listOf(parcel.trackingEvents.first().copy(stage = stage, description = words)) + parcel.trackingEvents.drop(1)))
 
     /**
      * Checked with its carrier as the link opened, and still at it 11 s later: its words shimmer (the band stands in the

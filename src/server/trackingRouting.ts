@@ -28,6 +28,7 @@ import { withoutDisputedDelivery } from './disputedDelivery';
 import { plannedClocks } from './futureScans';
 import { atWrittenClock, plannedStepsOf, type PlannedStep } from './plannedSteps';
 import { eventTimestamp, latestResultTime, resultTimezone } from 'universal-parcel-scraper/app';
+import { placesForEvents } from 'universal-parcel-scraper/places';
 import type { Recognition, TrackingContext } from 'universal-parcel-scraper/node';
 import { isoTime, MAX_RECOGNITIONS, recognitionCandidates, recognizeAll, settleRecognition, type RecognitionCandidate, type RecognitionOutcome } from 'universal-parcel-scraper';
 import { BROWSER_RECOGNITION_BUDGET_MS, browserRecognitionWorkBudget, BrowserRecognitionBusy, MAX_BROWSER_RECOGNITIONS } from './browserRecognition';
@@ -1028,6 +1029,40 @@ export function foreignHistory(result: CarrierResult, carrier: string, addedAt: 
   const newest = newestScan([result]);
   return newest > 0 && newest < millis(addedAt) - OTHER_CARRIER_GAP;
 }
+/** Overseas territories by the country whose post serves them: a scan in San Juan names either. */
+const MAINLAND = new Map(Object.entries({ US: 'PR GU VI AS MP', FR: 'GP MQ GF RE YT PM BL MF NC PF WF', GB: 'GG JE IM GI', CN: 'HK MO',
+  NL: 'AW CW SX BQ', DK: 'GL FO', FI: 'AX' }).flatMap(([land, territories]) => territories.split(' ').map((territory) => [territory, land])));
+const mainland = (country: string) => MAINLAND.get(country) ?? country;
+/**
+ * The countries of a history that may be a stranger's: delivered or returned three months before the parcel was added,
+ * under digits alone, which several carriers give one parcel each. Those of its scans, where they can be placed, and
+ * the one it was going to. None for any other history, nor for one that tells neither where it ended nor where it was
+ * going: scans that stop at the sender's border may be the reader's own parcel, whose delivery names no place.
+ */
+export function oldDeliveryCountries(result: CarrierResult, addedAt: unknown, number: string): string[] {
+  if (!/^\d+$/.test(number) || !finished(result)) return [];
+  const newest = newestScan([result]);
+  if (!newest || newest >= millis(addedAt) - OLD_LABEL_GAP) return [];
+  const destination = typeof result.destination_country === 'string' ? result.destination_country.toUpperCase() : null;
+  const at = (event: NonNullable<CarrierResult['events']>[number]) => Date.parse(eventTimestamp(event.time ?? event.local_time) ?? '') || 0;
+  const scans = [...result.events ?? []].sort((first, second) => at(first) - at(second));
+  const places = placesForEvents(scans.map((event) => event.location), { destinationCountry: destination,
+    carriers: typeof result.discovered_carrier === 'string' ? [result.discovered_carrier] : [] });
+  if (!destination && !scans.some(({ stage }, index) => (stage === 'delivered' || stage === 'returned') && places[index])) return [];
+  return [...new Set([...(destination ? [destination] : []), ...places.flatMap((place) => place ? [place.country] : [])])];
+}
+/** Whether an old delivery that touched these countries (`oldDeliveryCountries`) never touched the reader's. */
+export function endedElsewhere(countries: readonly string[], country: string | null): boolean {
+  return country !== null && countries.length > 0 && !countries.some((touched) => mainland(touched) === mainland(country));
+}
+/**
+ * Whether a universal's history for a parcel filed under no carrier is a stranger's old delivery (`oldDeliveryCountries`)
+ * that never touched the country of the reader's lookup: FedEx delivered twelve digits in Tennessee a year and a half
+ * before a reader in Finland typed them. One that touches it may be the reader's own, looked up again.
+ */
+export function deliveredElsewhere(result: CarrierResult, addedAt: unknown, number: string, country: string | null): boolean {
+  return country !== null && endedElsewhere(oldDeliveryCountries(result, addedAt, number), country);
+}
 /** A row Peek writes itself (`app:` source), such as "Tracking added". */
 const ownRow = (row: JsonObject) => String(row.provider_event_id ?? '').startsWith('app:');
 /** The stored rows of a parcel, all but Peek's own, read as one answer: null when they were not loaded, when there is none, or for a handoff. */
@@ -1452,7 +1487,10 @@ export class TrackingRouter {
       && !parcel.dpd_postcode && !metadata.universal_input && String(parcel.current_stage ?? 'pending') === 'pending') {
       for (const source of sources) {
         const result = this.options.takePrefetchedUniversal?.(source, universalNumber, null);
-        if (result && usable(result)) { prefetchedUniversal.set(source, result); break; }
+        // A stranger's old delivery names no carrier for this number, and keeps none from being asked.
+        if (result && usable(result) && !deliveredElsewhere(result, parcel.created_at, universalNumber, countryHint)) {
+          prefetchedUniversal.set(source, result); break;
+        }
       }
     }
     // Sparse postal fallback must never become sticky, including saved state.
@@ -2801,6 +2839,7 @@ export class TrackingRouter {
     };
     const anotherParcels = (result: CarrierResult) =>
       foreignHistory(result, universalCarrier, parcel.created_at, universalNumber, parcel[STORED_EVENT_IDENTITIES])
+      || (universalCarrier === 'unknown' && deliveredElsewhere(result, parcel.created_at, universalNumber, countryHint))
       || (universalNumber === number && finishedBeforeLabel(result, result.discovered_carrier));
     const attemptedUniversal = new Set<UniversalSource>();
     // Providers another check still held, or that had been sent their lookups for the hour, when this one had to move

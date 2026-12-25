@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { UpstreamHttpError } from 'universal-parcel-scraper/node';
-import { directCarrier, earlierParcelRows, foreignHistory, givenAgainRows, minimumInterval, opensBrowser, lastResort, recheckSources, recognitionAsk, recognizers, RoutingDeferred, routingState, storedRouting, suggestedInput, TrackingRouter, withoutEarlierParcel, type RoutedResult } from './trackingRouting';
+import { deliveredElsewhere, directCarrier, earlierParcelRows, foreignHistory, givenAgainRows, minimumInterval, opensBrowser, lastResort, recheckSources, recognitionAsk, recognizers, RoutingDeferred, routingState, storedRouting, suggestedInput, TrackingRouter, withoutEarlierParcel, type RoutedResult } from './trackingRouting';
 import { AUTOMATIC_CARRIER_IDS, carrierAdapter } from './carriers';
 import { refusesNumber } from './numberRefusal';
 import { STORED_EVENT_IDENTITIES } from './supabase';
@@ -4534,6 +4534,46 @@ describe('persistent tracking routing', () => {
       expect(foreignHistory(moving, 'unknown', '2026-09-01T00:00:00Z', '8540000012')).toBe(false);
     });
   });
+  describe('a universal\'s old delivery in another country, for digits no carrier recognized', () => {
+    // Twelve digits a carrier delivered in the US in January, typed by a reader elsewhere in September. The number and
+    // clocks are invented.
+    const delivered = (extra: Partial<CarrierResult> = {}): CarrierResult => ({ status: 'delivered', current_stage: 'delivered',
+      last_update: '2026-01-15T15:00:00Z', reported_carriers: ['FedEx'], discovered_carrier: 'fedex',
+      events: [{ time: '2026-01-15T15:00:00Z', location: 'Nashville, TN, US', description: 'Delivered', stage: 'delivered' },
+        { time: '2026-01-13T09:00:00Z', location: 'Charleston, SC, US', description: 'Picked up', stage: 'accepted' }], ...extra });
+    const added = (country: string | undefined, extra: JsonObject = {}) => parcel({ carrier: 'unknown', tracking_number: '123456789012',
+      created_at: '2026-09-01T00:00:00Z', carrier_data: country ? { lookup_country_hint: country } : {}, ...extra });
+
+    it('is no history: the carrier it names is not asked, and the next provider is', async () => {
+      fixedPlan('Ship24', '17TRACK');
+      const { router, direct, universal } = setup();
+      universal.mockResolvedValueOnce(delivered());
+      universal.mockResolvedValueOnce(history());
+      const result = await router.fetch(added('FI'), false);
+      expect(direct.mock.calls.map(([, carrier]) => carrier)).not.toContain('fedex');
+      expect(universal.mock.calls.map(([source]) => source)).toEqual(['Ship24', '17TRACK']);
+      expect(result.result).toMatchObject({ tracking_provider: '17TRACK' });
+      expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('foreign_history_rejected', expect.objectContaining({ provider: 'Ship24' }));
+    });
+
+    it('may be the reader\'s own in every other case', () => {
+      const elsewhere = (result: CarrierResult, { at = '2026-09-01T00:00:00Z', number = '123456789012', country = 'FI' as string | null } = {}) =>
+        deliveredElsewhere(result, at, number, country);
+      expect(elsewhere(delivered())).toBe(true);
+      expect(elsewhere(delivered(), { country: 'US' })).toBe(false);
+      expect(elsewhere(delivered(), { country: null })).toBe(false);
+      expect(elsewhere(delivered({ destination_country: 'FI' }))).toBe(false);
+      expect(elsewhere(delivered(), { at: '2026-04-10T00:00:00Z' })).toBe(false);
+      expect(elsewhere(delivered(), { number: 'AB123456789012' })).toBe(false);
+      expect(elsewhere(delivered({ events: [{ time: '2026-01-15T15:00:00Z', description: 'Delivered', stage: 'delivered' }] }))).toBe(false);
+      // The delivery names no place: the scans before it may have stopped at the sender's border.
+      expect(elsewhere(delivered({ events: [{ time: '2026-01-15T15:00:00Z', description: 'Delivered', stage: 'delivered' }, delivered().events![1]] }))).toBe(false);
+      expect(elsewhere(delivered({ destination_country: 'US', events: [{ time: '2026-01-15T15:00:00Z', description: 'Delivered', stage: 'delivered' }] }))).toBe(true);
+      // San Juan is Puerto Rico's and the United States'.
+      expect(elsewhere(delivered(), { country: 'PR' })).toBe(false);
+      expect(elsewhere(delivered({ status: 'in_transit', current_stage: 'in_transit', events: delivered().events!.slice(1) }))).toBe(false);
+    });
+  });
   describe('a universal\'s delivery that names no carrier', () => {
     // The carrier's own scan, a week after the delivery a provider matched the number to.
     const own = { provider_event_id: 'happy-post:delay', occurred_at: '2026-09-08T10:00:00Z', stage: 'in_transit', description: 'Delayed' };
@@ -5681,6 +5721,22 @@ describe('universal preflight and recipient input', () => {
     expect(value.direct).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ carrier: 'dhl-express' }), 'dhl-express');
     expect(next.sourceCarrierId).toBe('dhl-express');
     expect(next.result.routing).not.toHaveProperty('carrier_named_at');
+  });
+  it('does not let a stranger\'s old delivery from the Add preflight keep the carriers that fit the number from being asked', async () => {
+    // Another carrier delivered these digits in Nashville long before a reader in Finland typed them; FedEx knows them now.
+    const old = new Date(time.getTime() - 300 * 24 * 60 * 60_000).toISOString();
+    const served = async (country: string) => {
+      const value = setup();
+      value.router.options.takePrefetchedUniversal = vi.fn((source): CarrierResult | undefined => source === 'Ship24' ? { status: 'delivered', current_stage: 'delivered', last_update: old,
+        discovered_carrier: 'usps', reported_carriers: ['USPS'], events: [{ time: old, location: 'Nashville, TN, US', description: 'Delivered', stage: 'delivered' }] } : undefined);
+      value.recognizeBrowser.mockResolvedValue({ known: true, lastActivityAt: time.toISOString() });
+      value.direct.mockImplementation(async (_parcel, carrier) => directValue(carrier));
+      const { result, sourceCarrierId } = await value.router.fetch(parcel({ tracking_number: '000000000011', created_at: time.toISOString(),
+        carrier_data: { lookup_country_hint: country } }), false);
+      return sourceCarrierId === 'unknown' ? result.tracking_provider : sourceCarrierId;
+    };
+    expect(await served('FI')).toBe('fedex');
+    expect(await served('US')).toBe('Ship24');
   });
   it('asks the carriers an all-digit number fits before taking the Add preflight\'s history, and only one that agrees serves it', async () => {
     const fedexNumber = '000000000011';

@@ -3,7 +3,7 @@ import { AsyncLocalStorage } from 'node:async_hooks';
 import { carrierErrorKind, retryAfterMsOf, normalizeCarrierResult, universalPlan, type CarrierResult, type UniversalSource } from 'universal-parcel-scraper';
 import { UniversalTracker, type AdapterEnvironment, type StepRecorder } from 'universal-parcel-scraper/node';
 import { hostAdapterEnvironment } from './adapterRegistry';
-import { answeredWithoutHistory, askingCarrier, foreignHistory, plausibleInputRequest, servedInputRequest, type ProviderHealth } from './trackingRouting';
+import { answeredWithoutHistory, askingCarrier, endedElsewhere, foreignHistory, oldDeliveryCountries, plausibleInputRequest, servedInputRequest, type ProviderHealth } from './trackingRouting';
 import type { ApiCarrierId } from '../generated/apiContract';
 import { providerCarrier } from './providerCarrier';
 import { refusesNumber } from './numberRefusal';
@@ -19,8 +19,11 @@ const CUT_MARGIN_MS = 100;
 const TTL_MS = 5 * 60_000;
 const MAX_ENTRIES = 500;
 interface PreflightAnswer { providers: PreflightOutcome[]; trackingFound?: boolean; carrier?: ApiCarrierId }
-/** An answer as kept for every reader who adds the number: an `input_required` outcome also holds the carrier it names. */
-type KeptOutcome = PreflightOutcome & { asking?: string };
+/**
+ * An answer as kept for every reader who adds the number: an `input_required` outcome also holds the carrier it names, and
+ * a history that ended long ago the countries it touched (`oldDeliveryCountries`).
+ */
+type KeptOutcome = PreflightOutcome & { asking?: string; endedIn?: string[] };
 type KeptAnswer = Omit<PreflightAnswer, 'providers'> & { providers: KeptOutcome[] };
 interface State {
   histories: Map<string, { at: number; result: CarrierResult }>;
@@ -101,7 +104,8 @@ async function lookup(number: string, health: ProviderHealth, signal: AbortSigna
       // A carrier whose adapter refuses the number does not identify it, as on a sync.
       const named = providerCarrier(result, number);
       identities.add(named && await refusesNumber(named, number) ? undefined : named);
-      return { provider, outcome: 'history' };
+      const endedIn = oldDeliveryCountries(result, new Date().toISOString(), number);
+      return { provider, outcome: 'history', ...(endedIn.length ? { endedIn } : {}) };
     } catch (error) {
       // Cancelled because nobody waits any more: not the provider's failure.
       if (signal.aborted) { kind = 'unanswered'; return { provider, outcome: 'unavailable' }; }
@@ -140,10 +144,15 @@ async function lookup(number: string, health: ProviderHealth, signal: AbortSigna
     ...(carrier ? { carrier } : {}) };
 }
 
-/** The answer for a reader in `country`: a postcode request of a carrier that does not serve it is no history (servedInputRequest). */
-function answerIn(country: string | null, { providers, ...rest }: KeptAnswer): PreflightAnswer {
-  return { ...rest, providers: providers.map(({ provider, outcome, asking }) => ({ provider,
-    outcome: outcome === 'input_required' && !servedInputRequest(asking, country) ? 'no_history' : outcome })) };
+/**
+ * The answer for a reader in `country`: a postcode request of a carrier that does not serve it is no history
+ * (servedInputRequest), and neither is an old delivery that never touched it, which names no carrier (endedElsewhere).
+ */
+function answerIn(country: string | null, { providers: kept, carrier }: KeptAnswer): PreflightAnswer {
+  const providers = kept.map(({ provider, outcome, asking, endedIn }): PreflightOutcome => ({ provider,
+    outcome: (outcome === 'input_required' && !servedInputRequest(asking, country))
+      || (outcome === 'history' && endedElsewhere(endedIn ?? [], country)) ? 'no_history' : outcome }));
+  return { providers, ...(providers.some(({ outcome }) => outcome === 'history') ? { trackingFound: true, ...(carrier ? { carrier } : {}) } : {}) };
 }
 
 /** Bounded anonymous checks, shared by concurrent Add requests and reused by the first sync. */

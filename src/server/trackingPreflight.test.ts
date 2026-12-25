@@ -53,6 +53,17 @@ it('takes a stranger\'s delivery a provider matched to a short number as no hist
   expect(await preflightTracking('1234024', health())).toEqual({ providers: [{ provider: 'Ship24', outcome: 'no_history' }] });
   expect(takePreflightHistory('Ship24', '1234024', null)).toBeUndefined();
 });
+it('takes an old delivery in other countries than the reader\'s as no history, for that reader alone', async () => {
+  vi.useFakeTimers({ now: new Date('2026-10-20T17:48:00Z'), toFake: ['Date'] });
+  const lookup = vi.spyOn(UniversalTracker.prototype, 'fetchSource').mockResolvedValue({ status: 'delivered', reported_carriers: ['USPS'],
+    discovered_carrier: 'usps', events: [{ time: '2026-03-02T12:00:00Z', location: 'Nashville, TN, US', description: 'Delivered', stage: 'delivered' }] });
+  const service = health();
+  expect(await preflightTracking('1234500045', service, undefined, 'FI')).toEqual({ providers: [{ provider: 'Ship24', outcome: 'no_history' }] });
+  for (const country of ['US', null]) {
+    expect(await preflightTracking('1234500045', service, undefined, country)).toMatchObject({ trackingFound: true, providers: [{ provider: 'Ship24', outcome: 'history' }] });
+  }
+  expect(lookup).toHaveBeenCalledOnce();
+});
 it('keeps input requirements actionable without opening the provider circuit', async () => {
   vi.spyOn(UniversalTracker.prototype, 'fetchSource').mockRejectedValue(new InputRequiredError('Ship24', 'postcode'));
   const service = health();

@@ -176,7 +176,7 @@ do $$
 begin
   insert into metrics.provider_requests_daily (day, provider, purpose, requests, with_history, without_history, failed, with_news)
   values ((now() at time zone 'UTC')::date, 'Gone', 'unseen', 5, 0, 5, 0, 0);
-  update metrics.goals_daily set as_of = now() - interval '11 minutes' where day = (now() at time zone 'UTC')::date;
+  update metrics.goals_daily set as_of = now() - interval '61 minutes' where day = (now() at time zone 'UTC')::date;
   perform public.record_usage_metrics();
   if exists (select 1 from metrics.provider_requests_daily
       where day = (now() at time zone 'UTC')::date and provider = 'Gone') then

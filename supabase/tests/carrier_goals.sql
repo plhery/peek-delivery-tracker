@@ -212,26 +212,57 @@ begin
 end;
 $$;
 
--- A pass records today's goals at most every ten minutes.
+-- A pass records today's goals at most every hour.
 do $$
 declare
   first_as_of timestamptz;
 begin
-  update metrics.goals_daily set as_of = now() - interval '11 minutes' where day = (now() at time zone 'UTC')::date;
+  update metrics.goals_daily set as_of = now() - interval '61 minutes' where day = (now() at time zone 'UTC')::date;
   perform public.record_usage_metrics();
   first_as_of := (select as_of from metrics.goals_daily where day = (now() at time zone 'UTC')::date);
   if first_as_of <> now() then
-    raise exception 'Goals recorded 11 minutes ago were not recorded again';
+    raise exception 'Goals recorded 61 minutes ago were not recorded again';
   end if;
-  update metrics.goals_daily set checks = 999999 where day = (now() at time zone 'UTC')::date;
+  update metrics.goals_daily set checks = 999999, as_of = now() - interval '59 minutes' where day = (now() at time zone 'UTC')::date;
   perform public.record_usage_metrics();
   if (select checks from metrics.goals_daily where day = (now() at time zone 'UTC')::date) <> 999999 then
-    raise exception 'Goals just recorded were recorded again';
+    raise exception 'Goals recorded 59 minutes ago were recorded again';
   end if;
   if (select as_of from metrics.goals_daily where day = (now() at time zone 'UTC')::date - 1)
       <> (now() at time zone 'UTC')::date::timestamp at time zone 'UTC' then
     raise exception 'Yesterday''s goals were not counted as of its end';
   end if;
+end;
+$$;
+
+-- A parcel delivered today was unfinished as of yesterday's end, and is not today.
+do $$
+declare
+  today constant date := (now() at time zone 'UTC')::date;
+  before integer[];
+  counted integer[];
+begin
+  perform metrics.record_goals(today - 1);
+  perform metrics.record_goals(today);
+  before := (select array_agg(parcels order by day) from metrics.goals_daily where day between today - 1 and today);
+  insert into public.packages (id, user_id, one_off, tracking_number, carrier, current_stage, sync_status, created_at, last_synced_at, carrier_data)
+  values ('f4000000-0000-4000-8000-00000000001d', null, true, 'GOALS0020', 'la-poste', 'delivered', 'ok',
+    now() - interval '3 days', now(), '{}');
+  insert into public.tracking_sync_attempts (id, package_id, trigger, configured_carrier, source_carrier, outcome, selected_stage, started_at, completed_at)
+  values
+    ('f4000000-0000-4000-8000-0000000001d1', 'f4000000-0000-4000-8000-00000000001d', 'scheduled', 'la-poste', 'la-poste',
+      'updated', 'in_transit', now() - interval '2 days', now() - interval '2 days'),
+    ('f4000000-0000-4000-8000-0000000001d2', 'f4000000-0000-4000-8000-00000000001d', 'scheduled', 'la-poste', 'la-poste',
+      'updated', 'delivered', greatest(today::timestamp at time zone 'UTC', now() - interval '1 minute'), now());
+  perform metrics.record_goals(today - 1);
+  perform metrics.record_goals(today);
+  counted := (select array_agg(parcels order by day) from metrics.goals_daily where day between today - 1 and today);
+  if counted is distinct from array[before[1] + 1, before[2]] then
+    raise exception 'A parcel delivered today was counted % after %', counted, before;
+  end if;
+  delete from public.packages where id = 'f4000000-0000-4000-8000-00000000001d';
+  perform metrics.record_goals(today - 1);
+  perform metrics.record_goals(today);
 end;
 $$;
 

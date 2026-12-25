@@ -3969,7 +3969,7 @@ export class SupabaseServiceClient extends SupabaseClient {
   }
 
   /**
-   * Rewrites today's counts for the usage dashboard, and the additions of the day before. Every ten minutes, and for the
+   * Rewrites today's counts for the usage dashboard, and the additions of the day before. Once an hour, and for the
    * day before at the first call of a day, it also rewrites the provider, carrier health and goal counts, which take
    * seconds and more than the usual 20 s on a busy evening: the database finishes them either way.
    */

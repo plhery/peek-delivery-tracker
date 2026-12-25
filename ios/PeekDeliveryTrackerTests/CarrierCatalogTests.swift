@@ -4107,6 +4107,28 @@ extension CarrierCatalogTests {
         XCTAssertEqual(drifted, [])
     }
 
+    /// A postal item's number typed with one digit twice, or with a letter of its country typed as the digit it looks
+    /// like, reads as printed; a carrier's own ten digits between letters, and what no single slip explains, stay.
+    func testASlipInAPostalItemsNumberReadsAsPrinted() {
+        for typed in ["RR1123456785DE", "RR1233456785DE", "RR1234567855DE", "rr 112 345 678 5 de"] {
+            XCTAssertEqual(CarrierCatalog.normalize(typed), "RR123456785DE")
+        }
+        for (typed, printed) in [
+            ("NN1123456785BR", "NN123456785BR"), ("RS123456785I1", "RS123456785IL"), ("RS123456785N0", "RS123456785NO"),
+            ("RS123456785P1", "RS123456785PL"),
+        ] {
+            XCTAssertEqual(CarrierCatalog.normalize(typed), printed)
+        }
+        XCTAssertEqual(catalog.detect("CP1233456785AT"), catalog.detect("CP123456785AT"))
+        for number in [
+            "RR1234567890DE", "RR1123456780DE", "YL1123456785YQ", "HW1123456785SZ", "RR1123456785QQ", "RR1123456785EU",
+            "RS123456780I1", "RS1234567851L", "RS123456785N1", "RS123456785DE",
+            "AT1123456785TH", "RD1123456785HM", "ES1123456785CA", "VH1123456785US", "AT9999999980TH",
+        ] {
+            XCTAssertEqual(CarrierCatalog.normalize(number), number)
+        }
+    }
+
     /// An Australia Post label's linear barcode reads as its article ID, as Australia Post's label metadata example
     /// lays it out; a failing check digit leaves it as typed.
     func testAnAustraliaPostLabelBarcodeReadsAsItsArticleId() {

@@ -2521,7 +2521,9 @@ class CarrierCatalog private constructor(
          * a zero typed for a JS Express waybill's second letter reads as the letter O. A letter O in a UPS 1Z number
          * reads as a zero when the number fails its check digit as typed and holds it with the zero. In the S10 shape,
          * a letter O among the nine digits is a zero, and a zero typed for the second letter, any first letter but P,
-         * is the letter O, each when the nine digits then hold their check digit. */
+         * is the letter O, each when the nine digits then hold their check digit; one of its digits typed twice, or its
+         * country's second letter typed as the digit it looks like, reads as the item printed, unless a carrier issues
+         * the number as typed ([slipRead]). */
         fun normalize(raw: String): String {
             val value = raw.uppercase()
             val entered = CatalogExpressions.replacing(separatorPattern, value, "") ?: return value
@@ -2563,7 +2565,7 @@ class CarrierCatalog private constructor(
             if (matches(compact, "^TYZR[A-Z]O[0-9]{8}YQ$")) return compact.substring(0, 5) + "00" + compact.substring(6)
             if (matches(compact, "^T[IV]ZRB00[0-9]{8}YQ$")) return "TYZRB" + compact.substring(5)
             if (matches(compact, "^4PX[0-9]{13}C$") && hasGs1CheckDigitInDigits(compact)) return compact + "N"
-            (withLettersRight(compact) ?: withCodeOnce(compact))?.let { return it }
+            (withLettersRight(compact) ?: withCodeOnce(compact) ?: slipRead(compact))?.let { return it }
             if (matches(compact, "^YWE[0-9OJ]{14}$") && compact.substring(3).any { it == 'O' || it == 'J' }) {
                 return "YWE" + compact.substring(3).replace('O', '0').replace('J', '1')
             }
@@ -2684,6 +2686,51 @@ class CarrierCatalog private constructor(
             return null
         }
 
+        private val countryCodes: Set<String> by lazy { countries.toSet() }
+
+        /** The letters a country's code can end in, by the digit each looks like. */
+        private val lookalikeLetters = mapOf('0' to listOf("O"), '1' to listOf("I", "L"))
+
+        /** A postal item's number as printed, when it was typed with one of its digits twice in a row (ten digits), or
+         * with its country's second letter typed as the digit it looks like (I1 for IL, N0 for NO): one reading alone
+         * holds the S10 check digit and ends in a country's code. The first letters are those the UPU gives postal
+         * items; Correios uses the whole alphabet. The shared engine's s10Slips.ts reads the same. */
+        private fun withoutSlip(number: String): String? {
+            if (!matches(number, "^(?:[ACELRUV][A-Z]|[A-Z]{2}(?=[0-9]+BR$))[0-9]{9,10}[A-Z][A-Z0-9]$")) return null
+            val service = number.take(2)
+            val digits = number.substring(2, number.length - 2)
+            val country = number.takeLast(2)
+            val readings = if (digits.length == 10) {
+                if (country !in countryCodes) return null
+                doubledDigitReadings(digits).filter { hasS10CheckDigit(it) }.map { service + it + country }
+            } else {
+                val letters = lookalikeLetters[country.last()]
+                if (letters == null || !hasS10CheckDigit(digits)) return null
+                letters.map { country.take(1) + it }.filter { it in countryCodes }.map { service + digits + it }
+            }
+            return readings.singleOrNull()
+        }
+
+        /** The bundled catalog's rules, as the shared engine reads its own. */
+        private val bundledRules: List<CarrierDefinition.DetectionRule> by lazy {
+            bundledDefinitions().values.flatMap { it.detectionRules }
+        }
+
+        /** Whether a carrier's own rule takes the number as typed. A rule that takes it with other first letters too, as
+         * E24 Metro's fourteen hexadecimal characters do, doesn't say whose it is. */
+        private fun carriersOwn(number: String): Boolean {
+            val relettered = (if (number.startsWith("AB")) "BA" else "AB") + number.substring(2)
+            fun fits(rule: CarrierDefinition.DetectionRule, number: String) =
+                matches(number, rule.pattern) && rule.rawPattern.let { it == null || matches(number, it) }
+            return bundledRules.any { rule ->
+                fits(rule, number) && rule.checksum.let { it == null || checksumPasses(it, number) == true } && !fits(rule, relettered)
+            }
+        }
+
+        /** A postal item's number without the slip it was typed with, unless a carrier issues it as typed, as THHY does
+         * AT, ten digits and TH. */
+        private fun slipRead(number: String): String? = withoutSlip(number)?.takeUnless { carriersOwn(number) }
+
         /** The number once, when [typed] is a number of ten to forty capitals and digits pasted twice: in a row, or
          * into itself, its start before the whole number and its end after it, when the number once has three different
          * characters or more and is a checked shape whose check digit holds. Not one character repeated, nor what a
@@ -2703,9 +2750,7 @@ class CarrierCatalog private constructor(
         /** The catalog's rules with a check digit and a shape of their own, unlike a bare run of digits that only its
          * check digit backs: the bundled catalog's, as the shared engine reads its own. */
         private val checkedShapeRules: List<CarrierDefinition.DetectionRule> by lazy {
-            bundledDefinitions().values.flatMap { definition ->
-                definition.detectionRules.filter { it.checksum != null && !matches(it.pattern, BARE_DIGITS_RULE) }
-            }
+            bundledRules.filter { it.checksum != null && !matches(it.pattern, BARE_DIGITS_RULE) }
         }
 
         private val checkingShape = ThreadLocal.withInitial { false }

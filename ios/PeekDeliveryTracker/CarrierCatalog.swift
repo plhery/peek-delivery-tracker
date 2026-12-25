@@ -2968,7 +2968,9 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// Brazil BR number; a zero typed for a JS Express waybill's second letter reads as the letter O. A letter O
     /// in a UPS 1Z number reads as a zero when the number fails its check digit as typed and holds it with the
     /// zero. In the S10 shape, a letter O among the nine digits is a zero, and a zero typed for the second
-    /// letter, any first letter but P, is the letter O, each when the nine digits then hold their check digit.
+    /// letter, any first letter but P, is the letter O, each when the nine digits then hold their check digit; one of
+    /// its digits typed twice, or its country's second letter typed as the digit it looks like, reads as the item
+    /// printed, unless a carrier issues the number as typed (`slipRead`).
     static func normalize(_ raw: String) -> String {
         // A check that normalizes the number it is given reads it whole while a checked shape is sought.
         if isCheckingShape { return normalized(raw) }
@@ -3042,7 +3044,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         if matches(compact, pattern: "^TYZR[A-Z]O[0-9]{8}YQ$") { return String(compact.prefix(5)) + "00" + compact.dropFirst(6) }
         if matches(compact, pattern: "^T[IV]ZRB00[0-9]{8}YQ$") { return "TYZRB" + compact.dropFirst(5) }
         if matches(compact, pattern: "^4PX[0-9]{13}C$"), hasGs1CheckDigitInDigits(compact) { return compact + "N" }
-        if let lettersRight = withLettersRight(compact) ?? withCodeOnce(compact) { return lettersRight }
+        if let lettersRight = withLettersRight(compact) ?? withCodeOnce(compact) ?? slipRead(compact) { return lettersRight }
         if matches(compact, pattern: "^YWE[0-9OJ]{14}$") {
             let digits = compact.dropFirst(3)
             if digits.contains("O") || digits.contains("J") {
@@ -3180,6 +3182,50 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         return nil
     }
 
+    private static let countryCodes = Set(countries)
+    /// The letters a country's code can end in, by the digit each looks like.
+    private static let lookalikeLetters: [Character: [String]] = ["0": ["O"], "1": ["I", "L"]]
+
+    /// A postal item's number as printed, when it was typed with one of its digits twice in a row (ten digits), or
+    /// with its country's second letter typed as the digit it looks like (I1 for IL, N0 for NO): one reading alone
+    /// holds the S10 check digit and ends in a country's code. The first letters are those the UPU gives postal
+    /// items; Correios uses the whole alphabet. The shared engine's s10Slips.ts reads the same.
+    private static func withoutSlip(_ number: String) -> String? {
+        guard matches(number, pattern: "^(?:[ACELRUV][A-Z]|[A-Z]{2}(?=[0-9]+BR$))[0-9]{9,10}[A-Z][A-Z0-9]$") else { return nil }
+        let service = String(number.prefix(2)), digits = String(number.dropFirst(2).dropLast(2)), country = String(number.suffix(2))
+        let readings: [String]
+        if digits.count == 10 {
+            guard countryCodes.contains(country) else { return nil }
+            readings = doubledDigitReadings(digits).filter { hasS10CheckDigit($0[...]) }.map { service + $0 + country }
+        } else {
+            guard let typed = country.last, let letters = lookalikeLetters[typed], hasS10CheckDigit(digits[...]) else { return nil }
+            readings = letters.map { String(country.prefix(1)) + $0 }.filter(countryCodes.contains).map { service + digits + $0 }
+        }
+        return readings.count == 1 ? readings[0] : nil
+    }
+
+    /// The bundled catalog's rules, as the shared engine reads its own.
+    private static let bundledRules: [CarrierDefinition.DetectionRule] = bundledDefinitions(in: .main).values.flatMap(\.detectionRules)
+
+    /// Whether a carrier's own rule takes the number as typed. A rule that takes it with other first letters too, as
+    /// E24 Metro's fourteen hexadecimal characters do, doesn't say whose it is.
+    private static func carriersOwn(_ number: String) -> Bool {
+        let relettered = (number.hasPrefix("AB") ? "BA" : "AB") + number.dropFirst(2)
+        let fits = { (rule: CarrierDefinition.DetectionRule, number: String) in
+            matches(number, pattern: rule.pattern) && rule.rawPattern.map { matches(number, pattern: $0) } != false
+        }
+        return bundledRules.contains { rule in
+            fits(rule, number) && rule.checksum.map { checksumPasses($0, number) == true } != false && !fits(rule, relettered)
+        }
+    }
+
+    /// A postal item's number without the slip it was typed with, unless a carrier issues it as typed, as THHY does AT,
+    /// ten digits and TH.
+    private static func slipRead(_ number: String) -> String? {
+        guard let read = withoutSlip(number), !carriersOwn(number) else { return nil }
+        return read
+    }
+
     /// The number once, when `typed` is a number of ten to forty capitals and digits pasted twice: in a row,
     /// or into itself, its start before the whole number and its end after it, when the number once has three
     /// different characters or more and is a checked shape whose check digit holds. Not one character repeated,
@@ -3201,10 +3247,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
 
     /// The catalog's rules with a check digit and a shape of their own, unlike a bare run of digits that only
     /// its check digit backs: the bundled catalog's, as the shared engine reads its own.
-    private static let checkedShapeRules: [CarrierDefinition.DetectionRule] = bundledDefinitions(in: .main).values
-        .flatMap { definition in
-            definition.detectionRules.filter { $0.checksum != nil && !matches($0.pattern, pattern: bareDigitsRule) }
-        }
+    private static let checkedShapeRules = bundledRules.filter { $0.checksum != nil && !matches($0.pattern, pattern: bareDigitsRule) }
 
     private static let checkingShapeKey = "CarrierCatalog.checkingShape"
 

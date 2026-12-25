@@ -4617,6 +4617,27 @@ describe('TrackingSyncService', () => {
     expect(round.values.current_stage).toBe('out_for_delivery');
   });
 
+  it('saves no stage from a provider\'s copy of the carrier\'s scan, which the page leaves out', async () => {
+    const scan = { time: '2026-11-11T07:08:33Z', description: 'Synthetic departure', stage: 'in_transit' };
+    const answer: CarrierResult = { status: 'in_transit', current_stage: 'in_transit', last_status_text: scan.description, last_update: scan.time,
+      routing: { confirmed_carrier: 'dpd' },
+      events: [scan, { time: '2026-11-10T04:20:00Z', description: 'Synthetic arrival', stage: 'in_transit' }] };
+    // The provider read the departure two hours late and as a problem, before the carrier answered.
+    const copy = { id: 'copy', provider_event_id: 'unknown:synthetic-copy', universal_provider: 'ship24', occurred_at: '2026-11-11T09:08:33.000Z',
+      time: '2026-11-11T09:08:33Z', stage: 'exception', description: 'Synthetic delay', created_at: '2026-11-11T09:30:00Z' };
+    const parcel: JsonObject = { id: 'copied', carrier: 'dpd', tracking_number: '06080000000003', current_stage: 'in_transit',
+      carrier_data: { routing: { confirmed_carrier: 'dpd' } }, [STORED_EVENT_IDENTITIES]: [copy] };
+    const client = fakeClient([parcel]);
+    await new TrackingSyncService(client as unknown as SupabaseServiceClient, { fetch: vi.fn().mockResolvedValue(answer) }, null,
+      () => new Date('2026-11-11T12:00:00Z')).syncPackage(parcel, { trigger: 'scheduled' });
+    const values = client.updatePackage.mock.calls.at(-1)![1] as JsonObject;
+    const written = client.insertEvents.mock.calls.flatMap(([rows]) => rows as JsonObject[]);
+    const rows = [copy, ...written.map((event, index) => ({ ...event, ...(event.raw_data as JsonObject), id: `own-${index}` }))];
+    const page = withEventPlaces({ ...parcel, carrier_data: values.carrier_data, saved_stage: values.current_stage, tracking_events: rows });
+    expect((page.tracking_events as JsonObject[]).map((event) => event.stage)).toEqual(['in_transit', 'in_transit']);
+    expect(values.current_stage).toBe('in_transit');
+  });
+
   it('words the summary as the current scan of the stage the parcel keeps while the answer\'s summary names only scans before it', () => {
     const now = new Date('2026-11-13T08:00:00Z');
     const rows = (...scans: [string, string, string][]) => scans.map(([stage, occurred_at, description]) => ({ stage, occurred_at, description }));

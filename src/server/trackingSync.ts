@@ -83,7 +83,7 @@ import { withExpectedYear } from './expectedYear';
 import { aheadOfCheck, datedAfterCheck, insteadOfAheadLine, scanKey, storedAheadOfCheck, withoutAheadWatermark, withoutFutureSummary } from './futureScans';
 import { directHistoryNumber, directLocalHistory, directLocalSnapshotIsOlder, hasUnresolvedDirectCurrent, localClockCarrier } from './directLocalHistory';
 import { carrierMovedAt, DELIVERY_FOLLOWED_MS, eventStage, keptNotices, RETURN_FOLLOWED_MS, scanStages, showsDelivery, UNCONFIRMED_DELIVERY_MS } from './disputedDelivery';
-import { DIRECT_HISTORY, directHistory, heldRows } from './providerCopies';
+import { DIRECT_HISTORY, directHistory, heldRows, providerCopies } from './providerCopies';
 import { currentCarrier, earlierCarrier } from './relayCopies';
 import { remembered } from './remembered';
 import { RETURN_STATE, returnState } from './returnState';
@@ -2497,6 +2497,15 @@ export function stageShown(stage: string, rows: readonly JsonObject[], now: Date
 }
 
 /**
+ * The rows the parcel's page reads once saved with `carrierData`: without a universal provider's copies of its carrier's
+ * scans (`providerCopies`), whose stage the page never shows.
+ */
+function withoutProviderCopies(rows: readonly JsonObject[], carrierData: JsonObject): JsonObject[] {
+  const copied = providerCopies({ carrier_data: carrierData, tracking_events: rows.map((row) => ({ ...row, id: row.provider_event_id })) });
+  return rows.filter((row) => !copied.has(String(row.provider_event_id)));
+}
+
+/**
  * The stage a parcel on its way is saved in once its newest scan, as the apps read it (`currentScan`), has passed the
  * summary: a summary can trail its own scans (GLS's progress bar in transit beside the scan that holds the parcel), or
  * be one leg's beside the other's later scans (a delivery partner still at customs once the origin's scans left it).
@@ -4583,10 +4592,11 @@ export class TrackingSyncService {
           const swappedBehind = fetched.correction && !events.some((event) => event.stage === previousStage
             || (stageRank(previousStage) >= 0 && stageRank(String(event.stage)) >= stageRank(previousStage)));
           const kept = swappedBehind ? selectedStage : stageToSave(heldStage(parcel, previousStage, rows), selectedStage);
-          values.current_stage = newestScanStage(stageShown(kept, rows, now, stored), parcel, { text: values.last_status_text,
-            lastUpdate: eventTimestamp(result.last_update, resultTimezone(sourceCarrierId, result)), earlier: carrierData.original_carrier }, rows, now, stored);
+          const shown = withoutProviderCopies(rows, carrierData);
+          values.current_stage = newestScanStage(stageShown(kept, shown, now, stored), parcel, { text: values.last_status_text,
+            lastUpdate: eventTimestamp(result.last_update, resultTimezone(sourceCarrierId, result)), earlier: carrierData.original_carrier }, shown, now, stored);
           const shownText = values.current_stage !== selectedStage
-            ? shownScanText(values.last_status_text, String(values.current_stage), rows, now, stored) : null;
+            ? shownScanText(values.last_status_text, String(values.current_stage), shown, now, stored) : null;
           if (shownText) values.last_status_text = shownText;
           // Only the check that brings such a scan, dated after the stored progress, flags it: not the
           // later checks that repeat it, nor an answer that only lacks the later scans.

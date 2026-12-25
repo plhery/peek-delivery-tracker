@@ -37,8 +37,9 @@ const taglines: Record<string, string> = {
   pl: 'Uniwersalne śledzenie przesyłek', ru: 'Универсальный трекер посылок и отправлений', zh: '一站式快递包裹跟踪',
   uk: 'Універсальний трекер посилок і відправлень',
 };
-/** The landing's title in a language: the question it answers, then what Peek is. */
-const titleIn = (language: string) => `Peek — ${language === 'en' ? 'Where’s my parcel?' : questions[language]} ${taglines[language]}`;
+/** The landing's title in a language: the question it answers, then what Peek is. Chinese sets no space between two sentences. */
+const titleIn = (language: string) =>
+  `Peek — ${language === 'en' ? 'Where’s my parcel?' : questions[language]}${language === 'zh' ? '' : ' '}${taglines[language]}`;
 /** The landing in every language as its addresses name them: each language's address, and `/` for a reader of none. */
 const everyLanguage = (origin: string, root = `${origin}/`) => [
   ['en', root], ...languages.map((language) => [hrefLanguage(language), `${origin}/${language}`]), ['x-default', root],

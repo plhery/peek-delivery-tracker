@@ -64,7 +64,8 @@ class ParcelMapScreenshotTest {
 
     /**
      * The demo's parcel named `name`, by default its first with both views, its map opened, with the system's bars
-     * `top` and `bottom` tall.
+     * `top` and `bottom` tall. The clock is paused from the tap that opens the map ([advanceWithMaps]): Pip bobs and
+     * glitters there, and a clock that runs while a picture is being made shows him later on a slower machine.
      */
     private fun openMap(dark: Boolean = false, top: Int = 62, bottom: Int = 24, name: String? = null) {
         val atlas = runBlocking { WorldAtlases.load().await() }!!
@@ -93,14 +94,15 @@ class ParcelMapScreenshotTest {
         compose.waitForIdle()
         compose.openCard(parcel.label)
         compose.mainClock.advanceTimeBy(1_000)
+        compose.mainClock.autoAdvance = false
         compose.onNodeWithTag(PAGE_GLOBE).performClick()
-        compose.mainClock.advanceTimeBy(2_000)
+        compose.advanceWithMaps(2_000)
     }
 
     /** Chooses the view named `name`, and lets the map land there. */
     private fun choose(name: String) {
         compose.onNode(hasText(name) and hasClickAction()).performClick()
-        compose.mainClock.advanceTimeBy(2_000)
+        compose.advanceWithMaps(2_000)
     }
 
     @Test
@@ -129,11 +131,9 @@ class ParcelMapScreenshotTest {
     fun onItsWayAcrossTheWorld() {
         openMap(name = "Matcha ritual")
         choose("Journey")
-        compose.mainClock.autoAdvance = false
         compose.onNode(hasText("Nearby") and hasClickAction()).performClick()
         compose.advanceWithMaps(48 * 16)
         compose.screenshot("map_flight_world_light")
-        compose.mainClock.autoAdvance = true
     }
 
     /** Turned by a finger: neither view selected, and Pip where he stood. */
@@ -144,7 +144,7 @@ class ParcelMapScreenshotTest {
         compose.onNodeWithTag(MAP_COVER_MAP).performTouchInput {
             swipe(Offset(centerX, height * 0.3f), Offset(centerX - 160f, height * 0.3f + 80f), durationMillis = 300)
         }
-        compose.mainClock.advanceTimeBy(1_000)
+        compose.advanceWithMaps(1_000)
         compose.everyTileDrawn { drawn }
         compose.screenshot("map_dragged_dark")
     }
@@ -169,7 +169,7 @@ class ParcelMapScreenshotTest {
                 val to = from * by.toFloat()
                 pinch(middle - Offset(from / 2, 0f), middle - Offset(to / 2, 0f), middle + Offset(from / 2, 0f), middle + Offset(to / 2, 0f), 300)
             }
-            compose.mainClock.advanceTimeBy(1_000)
+            compose.advanceWithMaps(1_000)
         }
         val span = compose.everyTileDrawn { drawn }
         assertEquals("$span km", kilometres, span, kilometres * 0.03)

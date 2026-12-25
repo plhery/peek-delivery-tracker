@@ -12,7 +12,7 @@ import {
   readJsonBody,
   readJsonObject,
 } from './api';
-import { SupabaseAuthError, SupabaseAuthenticator } from './auth';
+import { SupabaseAuthError, SupabaseAuthenticator, SupabaseAuthUnavailableError } from './auth';
 import { fetchBounded, parseJsonBytes } from 'universal-parcel-scraper/node';
 import { RateLimiter } from './rateLimit';
 import {
@@ -509,12 +509,77 @@ describe('authentication validation', () => {
 
     const lasting = token({ sub: userId, exp: now / 1_000 + 3_600 });
     await auth.validate(lasting);
-    now += 59_000;
+    now += 29_000;
     await auth.validate(lasting);
     expect(fetcher).toHaveBeenCalledTimes(3);
-    now += 2_000;
-    await auth.validate(lasting);
+    now += 32_000;
+    let answered = false;
+    let answer: (response: Response) => void = () => {};
+    fetcher.mockReturnValueOnce(new Promise((resolve) => { answer = resolve; }));
+    const late = auth.validate(lasting).then(() => { answered = true; });
     expect(fetcher).toHaveBeenCalledTimes(4);
+    await new Promise((resolve) => { setTimeout(resolve); });
+    expect(answered).toBe(false);
+    answer(Response.json({ id: userId }));
+    await late;
+  });
+
+  it('asks again behind the requests of an answer older than half a minute', async () => {
+    let now = Date.parse('2026-11-08T10:00:00Z');
+    const fetcher = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json({ id: userId, email: 'owner@example.com' }));
+    const auth = new SupabaseAuthenticator('https://supabase.example', 'public-key', { clock: () => now });
+    const settled = () => new Promise((resolve) => { setTimeout(resolve); });
+    const polled = token({ sub: userId, exp: now / 1_000 + 3_600 });
+    await auth.validate(polled);
+
+    // Auth is slow to answer: the requests of the meantime are served, and ask once.
+    now += 31_000;
+    let answer: (response: Response) => void = () => {};
+    fetcher.mockReturnValueOnce(new Promise((resolve) => { answer = resolve; }));
+    await expect(auth.validate(polled)).resolves.toMatchObject({ email: 'owner@example.com' });
+    await expect(auth.validate(polled)).resolves.toMatchObject({ email: 'owner@example.com' });
+    expect(fetcher).toHaveBeenCalledTimes(2);
+    answer(Response.json({ id: userId, email: 'renamed@example.com' }));
+    await settled();
+    now += 29_000;
+    await expect(auth.validate(polled)).resolves.toMatchObject({ email: 'renamed@example.com' });
+    expect(fetcher).toHaveBeenCalledTimes(2);
+
+    // Auth down: the answer holds for the rest of its minute, and no longer.
+    fetcher.mockImplementation(async () => { throw new TypeError('fetch failed'); });
+    now += 30_000;
+    await expect(auth.validate(polled)).resolves.toMatchObject({ email: 'renamed@example.com' });
+    await settled();
+    now += 2_000;
+    await expect(auth.validate(polled)).rejects.toBeInstanceOf(SupabaseAuthUnavailableError);
+
+    // A session ended since is refused from the next request on.
+    fetcher.mockImplementation(async () => Response.json({ id: userId }));
+    await auth.validate(polled);
+    now += 31_000;
+    fetcher.mockImplementation(async () => Response.json({ msg: 'session not found' }, { status: 403 }));
+    await auth.validate(polled);
+    await settled();
+    await expect(auth.validate(polled)).rejects.toBeInstanceOf(SupabaseAuthError);
+  });
+
+  it('asks Auth once for the requests an app sends together, and afresh when told to', async () => {
+    const now = Date.parse('2026-11-08T10:00:00Z');
+    const fetcher = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json({ id: userId, email: 'owner@example.com' }));
+    const auth = new SupabaseAuthenticator('https://supabase.example', 'public-key', { clock: () => now });
+    const opening = token({ sub: userId, exp: now / 1_000 + 3_600 });
+    const other = token({ sub: userId, exp: now / 1_000 + 3_601 });
+    const users = await Promise.all([auth.validate(opening), auth.validate(opening), auth.validate(opening), auth.validate(other)]);
+    expect(users.map(({ id }) => id)).toEqual([userId, userId, userId, userId]);
+    expect(fetcher).toHaveBeenCalledTimes(2);
+    await Promise.all([auth.validate(opening, false), auth.validate(opening, false)]);
+    expect(fetcher).toHaveBeenCalledTimes(4);
+
+    fetcher.mockImplementation(async () => Response.json({ msg: 'invalid JWT' }, { status: 401 }));
+    const refused = token({ sub: userId, exp: now / 1_000 + 3_602 });
+    const answers = await Promise.allSettled([auth.validate(refused), auth.validate(refused)]);
+    expect(answers.every((answer) => answer.status === 'rejected' && answer.reason instanceof SupabaseAuthError)).toBe(true);
+    expect(fetcher).toHaveBeenCalledTimes(5);
   });
 
   it('asks Auth every time about a token without a usable expiry', async () => {

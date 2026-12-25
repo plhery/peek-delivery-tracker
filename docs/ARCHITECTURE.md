@@ -42,7 +42,8 @@ Next.js route handlers --- user token ---> PostgREST + Postgres RLS
 Key server modules:
 
 - `auth.ts` validates the bearer token with Auth and builds a PostgREST client carrying
-  the user's JWT. It keeps Auth's answer until the token expires, a minute at most.
+  the user's JWT. It keeps Auth's answer until the token expires, a minute at most, and
+  asks again behind a request that finds it half a minute old.
   `api.ts` adds logging, per-account rate limits and the checks on requests without
   sign-in.
 - `publicParcels.ts` decides what a parcel link shows, to a gift's viewer too, hashes owner

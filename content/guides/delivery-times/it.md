@@ -4,7 +4,7 @@ description: Orari di consegna di Poste Italiane, BRT, GLS e Amazon: se il sabat
 slug: a-che-ora-consegna-il-corriere
 picture: Un orologio che segna le otto di sera sotto una falce di luna, un calendario con i fine settimana evidenziati, un furgone a fari accesi e Pip che guarda da una finestra.
 published: 2026-10-14
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Poste Italiane, BRT e GLS non pubblicano un orario fisso di consegna, ma puoi ricevere pacchi fino a sera tardi: fino alle 21:00 con la «Consegna di Sera» di Poste Delivery Business Express e il «Recapito serale» della Posta svizzera, fino alle 22:00 con la consegna in giornata di Amazon. Il sabato non conta come giorno lavorativo per Poste Delivery Express e Standard né per BRT; di sabato consegnano i servizi scelti dal mittente (come Poste Delivery Business Express con «Consegna di Sabato» o GLS SaturdayExpressService), la Posta svizzera con un supplemento e Amazon, che è anche l'unico di questa guida a consegnare la domenica.
@@ -82,7 +82,7 @@ Perché il tuo indirizzo non è l'unica tappa. `In consegna` vuol dire che il pa
 :::journey
 - warehouse | Deposito | Smistato e caricato sul furgone.
 - truck | In consegna | Dalla prima all'ultima fermata, tutto il giorno.
-- home | Casa tua | A qualsiasi ora, fino all'orario più tardo del corriere.
+- home | Casa tua | A qualsiasi ora, fino all'ultimo orario del corriere.
 :::
 
 Gli orari più tardi sono normali: Amazon fino alle 22:00 con la consegna in giornata, Poste Delivery Business Express con «Consegna di Sera» fino alle 21:00, la Posta con il «Recapito serale» fino alle 21.00. Un corriere che suona alle 20:45 sta facendo una giornata normale. Cosa vuol dire ogni stato lungo il percorso lo trovi negli [stati della spedizione](guide:tracking-statuses).
@@ -94,7 +94,7 @@ A volte il giro non si chiude. DHL, in Germania, cita il corriere che si ammala 
 Chiamare la sera stessa serve a poco: DHL, per esempio, dice che i suoi corrieri non si possono contattare direttamente, e il prossimo tentativo di solito è il giorno lavorativo dopo.
 
 :::steps
-- Guarda l'ora | Prima dell'orario più tardo del corriere, il ritardo è normale.
+- Guarda l'ora | Prima dell'ultimo orario del corriere, il ritardo è normale.
 - Leggi il tracking | Cerca una fascia oraria, le fermate rimaste o un avviso di mancata consegna.
 - Aspetta un giorno lavorativo | Dai una possibilità al giro successivo.
 - Poi chiedi | Scrivi al venditore o al corriere, passati i tempi di attesa che indica.
@@ -104,7 +104,7 @@ Per Poste Delivery Standard, Poste Italiane prevede la consegna in 5 giorni lavo
 
 Se BRT non ti ha trovato, il tracking scrive `Destin.Assente:LASCIATO AVVISO` («Tentativo di consegna» su Peek), e sul tagliando trovi il BRTcode per fissare un'altra consegna. Hai trovato un avviso perché non eri in casa? Leggi [mancata consegna pacco](guide:missed-delivery). Nessuna nuova scansione da giorni? Leggi [perché il tracking non si aggiorna](guide:tracking-not-updating).
 
-Quando un pacco è in consegna con un corriere che Peek legge direttamente, viene ricontrollato fino a ogni 2 minuti, o ogni 5 minuti quando il controllo deve aprire un browser (il giorno stesso, solo mentre lo hai aperto o hai le notifiche attive, dalle 6.00 ora locale e, se il corriere indica una fascia oraria, non prima di mezz'ora dal suo inizio, e finché risponde il tracking del corriere stesso), e puoi impostare le notifiche su «Solo la consegna»: così smetti di aggiornare la pagina. Quando rispondono servizi di tracciamento come 17TRACK, Peek lo controlla quel giorno fino a ogni 15 minuti, solo mentre lo hai aperto o hai le notifiche attive, e alcuni corrieri hanno un intervallo più lungo (per esempio ogni ora per Royal Mail e per GLS in Germania, ogni 30 minuti per PostNL e USPS). Se la consegna passa a un altro corriere, Peek segue il ritmo di quello che consegna il pacco.
+Quando un pacco è in consegna con un corriere che Peek legge direttamente, viene ricontrollato fino a ogni 2 minuti, o ogni 5 minuti quando il controllo deve aprire un browser (il giorno stesso, dalle 6.00 ora locale o, se il corriere indica una fascia oraria, da mezz'ora prima che inizi, solo mentre lo hai aperto o hai le notifiche attive e finché risponde il tracking del corriere stesso), e puoi impostare le notifiche su «Solo la consegna»: così smetti di aggiornare la pagina. Quando rispondono servizi di tracciamento come 17TRACK, Peek lo controlla quel giorno fino a ogni 15 minuti, solo mentre lo hai aperto o hai le notifiche attive, e alcuni corrieri hanno un intervallo più lungo (per esempio ogni ora per Royal Mail e per GLS in Germania, ogni 30 minuti per PostNL e USPS). Se la consegna passa a un altro corriere, Peek segue il ritmo di quello che consegna il pacco.
 
 Se il corriere non indica un orario per un pacco in consegna, [Peek IA](guide:peek-ai) può darne uno quando ha un indizio forte, per esempio «probabilmente entro le 16:00»: la maggior parte dei pacchi di quel corriere seguiti da Peek era arrivata entro quell'ora.
 
@@ -119,7 +119,7 @@ E i festivi non contano nei tempi di consegna: una stima in «giorni lavorativi�
 Sì, se lo fai arrivare in un locker o in un negozio:
 
 - **BRT** ha oltre 12.400 BRT-fermopoint, tra edicole, tabaccherie, cartolerie e locker, alcuni con orari estesi anche nel fine settimana. Con il BRTcode puoi scegliere un fermopoint anche dopo la spedizione.
-- **La Posta** in Ticino ti fa spostare un pacco su uno sportello automatico My Post 24 gratis, ma solo finché il pacco è in viaggio: dopo un avviso di mancata consegna costa CHF 8.00 dal lunedì al venerdì, CHF 15.00 il sabato o al mattino presto. Si usa 24 ore su 24, ma solo per i pacchi della Posta: quelli di DHL, DPD, FedEx o UPS non ci arrivano.
+- **La Posta** in Ticino ti fa inoltrare gratis un pacco a uno sportello automatico My Post 24, ma solo finché è in viaggio: dopo un invito di ritiro costa CHF 8.00 dal lunedì al venerdì, CHF 15.00 il sabato o al mattino presto. Si usa 24 ore su 24, ma solo per i pacchi della Posta: quelli di DHL, DPD, FedEx o UPS non ci arrivano.
 - **GLS**, se il mittente lo prevede, tiene il pacco in sede: le sedi sono aperte dal lunedì al venerdì dalle 8.30 alle 13.00 e dalle 14.30 alle 18.30, il sabato dalle 8.30 alle 12.00. Con Smart Delivery Service il pacco va in un punto di ritiro e ci resta 10 giorni in un GLS Point o in sede, 8 se il GLS Point è un locker.
 - **Poste Italiane** ti fa ritirare un Poste Delivery Business Express in giacenza all'ufficio postale anche il sabato, negli orari di apertura. Se il negozio lo prevede, puoi farti consegnare in uno degli oltre 18.000 Punto Poste, tra negozi e locker: al locker inserisci il PIN o scansioni il QR code che ricevi via SMS o e-mail.
 - **Amazon** ti fa scegliere un Amazon Locker quando ordini: all'arrivo del pacco ricevi un'e-mail con le istruzioni e le credenziali per il ritiro, e hai tre giorni. Poi il pacco torna ad Amazon, con il rimborso totale in automatico.
@@ -146,7 +146,7 @@ Attenzione: un locker che apri a ogni ora viene riempito solo nei giorni in cui 
 - [GLS Italy: Carta dei servizi postali](https://gls-group.com/IT/media/downloads/CARTA_DEI_SERVIZI_POSTALI_AGGIORNATAallegati_09.06.26_def.pdf) – National Express in 24 ore nella penisola e 48 ore in Sicilia, Calabria e Sardegna, 99% in 4 giorni lavorativi
 - [GLS Italy: Tempi di consegna](https://gls-group.com/IT/it/spedire-ricevere/info-utili-spedire/destinazioni-tempi/) – tempi indicativi per località o CAP
 - [La Posta: Invio singolo](https://www.post.ch/it/ricezione/gestire-un-invio/invio-singolo) – sabato CHF 3.80, recapito mattutino e serale, prezzi prima del primo tentativo
-- [La Posta: Invito di ritiro](https://www.post.ch/fr/reception/invitation-a-retirer) – réexpédition gratis solo mentre il pacco è in viaggio, CHF 8.00 dal lunedì al venerdì e CHF 15.00 il sabato o al mattino dopo l'avviso, secondo recapito sabato CHF 7.00
+- [La Posta: Invito di ritiro](https://www.post.ch/it/ricezione/invito-di-ritiro) – inoltro gratis solo mentre il pacco è in viaggio, CHF 8.00 dal lunedì al venerdì e CHF 15.00 il sabato o al mattino dopo l'invito, secondo recapito sabato CHF 7.00
 - [La Posta: Gestione permanente](https://www.post.ch/it/ricezione/gestire-un-invio/gestione-permanente) – sabato per tutti i pacchi, CHF 20.00 e 40.00
 - [La Posta: Monitorare gli invii](https://www.post.ch/it/ricezione/monitorare-gli-invii) – fascia di 40-120 minuti, tempo reale negli ultimi minuti
 - [La Posta: Aiuto e contatto, Ricezione](https://www.post.ch/it/aiuto-e-contatto/ricezione) – avviso il giorno prima, modifiche fino a mezzanotte, ricerca dopo due giorni

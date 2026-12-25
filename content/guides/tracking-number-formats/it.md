@@ -4,7 +4,7 @@ description: Dal formato del codice si risale spesso al corriere: prefissi, lung
 slug: corriere-dal-numero-di-tracking
 picture: Tre codici di tracking divisi in parti colorate, una lente sul codice paese CH e Pip che osserva incuriosito.
 published: 2026-10-09
-updated: 2026-11-16
+updated: 2026-12-26
 ---
 
 Spesso bastano le lettere e la lunghezza del numero di tracking per capire quale corriere ha il tuo pacco. `1Z` seguito da 16 lettere e cifre è UPS, 18 cifre che iniziano con `99` sono la [Posta svizzera](carrier:swiss-post), e un codice di 13 caratteri come `RR000000005CH` (due lettere, nove cifre, due lettere) di solito è di una posta nazionale, con il Paese che l'ha emesso nelle ultime due lettere. Il caso difficile sono i codici di sole cifre: 14 cifre, per esempio, possono essere di BRT come di DPD. In quei casi l'ultima parola spetta all'e-mail di spedizione, o a un tracker che prova tutti i corrieri possibili.
@@ -31,7 +31,7 @@ Ecco cosa dicono i corrieri, e lo standard postale, sui codici che incontri più
 
 | Corriere | Com'è fatto il codice |
 | --- | --- |
-| Poste Italiane | Poste lo chiama «codice spedizione», da scrivere senza spazi e senza trattino. Ha forme diverse: `RA` e 11 cifre, `1UW` o `3UW` e 10 lettere o cifre, `2IMA` e 10 cifre, `5P` e 11 lettere o cifre, cifre con una lettera in mezzo (codici in stile SDA), o il formato postale internazionale che finisce con `IT`. Con Poste Delivery Web è un codice di 13 caratteri, stampato in alto a destra sulla lettera di vettura |
+| Poste Italiane | Poste lo chiama «codice spedizione», da scrivere senza spazi e senza trattino. Ha formati diversi: `RA` e 11 cifre, `1UW` o `3UW` e 10 lettere o cifre, `2IMA` e 10 cifre, `5P` e 11 lettere o cifre, cifre con una lettera in mezzo (codici in stile SDA), o il formato postale internazionale che finisce con `IT`. Con Poste Delivery Web è un codice di 13 caratteri, stampato in alto a destra sulla lettera di vettura |
 | [BRT (ex Bartolini)](carrier:brt) | «BRTcode» di 14 o 19 cifre, oppure «numero di spedizione» di 12, 14 o 15 cifre |
 | [GLS Italia](carrier:gls-it) | spedizione nazionale: due lettere, o una lettera e una cifra, seguite da al massimo 9 cifre, come `AB123456789` o `A1 123456789`; spedizione internazionale: 11 cifre, una per collo. Il modulo di GLS prende anche l'ID Collo, senza gli zeri iniziali e senza «GLS» finale |
 | [InPost](carrier:inpost) | il modulo «Trova il tuo pacco» accetta 8, 10, 11, 13, 15, 22, 24 o 26 cifre, oppure due formati con lettere: `LM` + 9 cifre + `IT`, o 4 lettere + 15 cifre |
@@ -55,7 +55,7 @@ Ecco cosa dicono i corrieri, e lo standard postale, sui codici che incontri più
 Sono i prefissi che si cercano di più:
 
 - `1Z`: UPS, se seguono 16 lettere e cifre, l'ultima delle quali è una cifra di controllo.
-- `YT`: YunExpress, se seguono 16 cifre; il suo sito di tracking chiede proprio un numero che inizia con YT. Ma nei dati dei corrieri che usa Peek `YT` + 13 cifre è YTO Express, e `YT` + nove cifre + `GB` è un codice postale della Royal Mail britannica.
+- `YT`: YunExpress, se seguono 16 cifre; il suo sito di tracking chiede proprio un numero che inizia con YT. Ma nei dati dei corrieri che usa Peek `YT` + 13 cifre è YTO Express, e `YT` + nove cifre + `GB` è un numero postale della Royal Mail britannica.
 - `LP`: negli stessi dati, `LP` seguito da 14 cifre è probabilmente un codice AliExpress/Cainiao, e `LP` + 13 cifre + `CN` probabilmente un codice 4PX. Cainiao non descrive il formato sul suo sito, quindi prendilo solo come un indizio.
 - `5P`: negli stessi dati, `5P` seguito da 11 lettere e cifre è Poste Italiane. Il modulo di ricerca di Poste però non parla di questo formato.
 
@@ -111,13 +111,13 @@ La cifra di controllo serve a scovare gli errori di battitura. Per verificare un
 2. Dividi per 11 e sottrai il resto da 11.
 3. Se ottieni 10 la cifra è 0, se ottieni 11 è 5.
 
-Per `RR000000005CH` le otto cifre del numero di serie sono tutte 0: la somma è 0, che diviso per 11 dà resto 0, e 11 − 0 = 11, quindi la cifra è 5. Se un codice postale copiato a mano non supera la prova, cerca una cifra sbagliata o due cifre invertite. Attenzione però agli esempi nei moduli dei corrieri: molti, come `ZA123456789IT` di Poste, sono solo segnaposto e la prova non la superano.
+Per `RR000000005CH` le otto cifre del numero di serie sono tutte 0: la somma è 0, che diviso per 11 dà resto 0, e 11 − 0 = 11, quindi la cifra è 5. Se un numero postale copiato a mano non supera la prova, cerca una cifra sbagliata o due cifre invertite. Attenzione però agli esempi nei moduli dei corrieri: molti, come `ZA123456789IT` di Poste, sono solo segnaposto e la prova non la superano.
 
 ### Codice che inizia con UL o UU: di chi è?
 
-Se ha 13 caratteri e finisce con due lettere, per esempio `CN`, è un codice postale della serie `U`: merce spedita come lettera. Le ultime due lettere dicono quale posta l'ha emesso. Un codice più lungo che inizia con `UU` non è in questo formato: cerca il corriere nell'e-mail di spedizione.
+Se ha 13 caratteri e finisce con due lettere, per esempio `CN`, è un numero postale della serie `U`: merce spedita come lettera. Le ultime due lettere dicono quale posta l'ha emesso. Un codice più lungo che inizia con `UU` non è in questo formato: cerca il corriere nell'e-mail di spedizione.
 
-> Sulla posta dall'estero, un codice postale che inizia con `U` (da `UA` a `UZ`) non è fatto per essere seguito da te. L'UPU riserva quella serie alla merce spedita come lettera, senza un tracciamento rivolto al cliente, e le poste belghe bpost dicono chiaramente che un pacco così non si può seguire. Non contare sul fatto che prima o poi inizi ad aggiornarsi.
+> Nella posta dall'estero, un numero postale che inizia con `U` (da `UA` a `UZ`) non serve a seguire il pacco. L'UPU riserva quella serie alla merce spedita come lettera, senza un tracciamento rivolto al cliente, e le poste belghe bpost dicono chiaramente che un pacco così non si può seguire. Non contare sul fatto che prima o poi inizi ad aggiornarsi.
 
 ## Numeri che non sono il tuo codice di tracking
 

@@ -4,7 +4,7 @@ description: Qual é a transportadora da tua encomenda da Amazon em Portugal (Am
 slug: seguimento-encomenda-amazon
 picture: Um telemóvel mostra o progresso de uma encomenda, duas carrinhas passam uma encomenda de uma para a outra e o Pip observa.
 published: 2026-10-16
-updated: 2026-12-16
+updated: 2026-12-26
 ---
 
 Em Portugal compras na Amazon.es: para saberes qual é a transportadora da tua encomenda Amazon (como a CTT Express ou a própria Amazon) e o número de seguimento, abre «Mis pedidos» («Os meus pedidos») e clica em «Localiza tu paquete» («Acompanhar embalagem»). Copia o número para o [Peek](/) e segues a encomenda ao lado de todas as outras — funciona da mesma maneira em todos os sites da Amazon. Nas apps do Peek para iPhone, Android e Mac também podes importar os teus pedidos Amazon: o Peek encontra cada encomenda por ti.
@@ -16,12 +16,12 @@ A Amazon.es mostra estes nomes em espanhol. Entre parênteses, o nome que vês s
 :::steps
 - Abre «Mis pedidos» (Os meus pedidos) | No site, está em cima à direita. Na app da Amazon, toca no ícone da pessoa e depois em «Mis pedidos».
 - Seleciona «Localiza tu paquete» (Acompanhar embalagem) | O botão está ao lado de cada encomenda a caminho ou acabada de entregar. Se um pedido vier em várias encomendas, cada uma tem o seu.
-- Copia o número de seguimento | A transportadora aparece a negrito, a CTT Express por exemplo, e logo abaixo o número de seguimento dela.
+- Copia o número de seguimento | A transportadora aparece a negrito, a CTT Express por exemplo, e logo abaixo o número de seguimento dela (em português, a Amazon chama-lhe «número de referência»).
 - Cola-o no Peek | O Peek reconhece a transportadora e segue a encomenda.
 :::
 
 :::picture amazon-orders/orders-pt.webp 480x300
-«Mis pedidos» na Amazon.es: um pedido, com o botão «Localiza tu paquete» destacado ao lado. Um pedido de exemplo, não um verdadeiro.
+«Mis pedidos» na Amazon.es: um pedido, com o botão «Localiza tu paquete» destacado ao lado. É um pedido de exemplo, não é real.
 :::
 
 :::picture amazon-orders/track-pt.webp 480x300
@@ -80,21 +80,21 @@ Copia isto para o assistente:
 
 Inicia primeiro sessão no Peek nesse navegador: sem conta, o Peek só pesquisa algumas encomendas por dia.
 
-Em qualquer dos casos, o assistente só lê a Amazon. Se a Amazon te pedir para iniciar sessão, fá-lo tu nessa janela e depois volta a pedir-lhe.
+Em qualquer dos casos, o assistente só lê a Amazon. Se a Amazon te pedir para iniciar sessão, fá-lo tu nessa janela e depois repete o pedido ao assistente.
 
-Encomenda atrasada, ou dada como entregue mas não está lá? Lê [entregue mas não recebida](guide:delivered-not-received) e [encomendas perdidas](guide:lost-parcel).
+Encomenda atrasada, ou dada como entregue sem ter chegado? Lê [entregue mas não recebida](guide:delivered-not-received) e [encomendas perdidas](guide:lost-parcel).
 
 :::sources
 - [Ajuda da Amazon.es: Localizar un paquete](https://www.amazon.es/gp/help/customer/display.html?nodeId=GENAFPTNLHV7ZACW) e [em português](https://www.amazon.es/-/pt/gp/help/customer/display.html?nodeId=GENAFPTNLHV7ZACW) – Mis pedidos (Os meus pedidos), Localiza tu paquete (Acompanhar embalagem), os números de seguimento; a mesma página na amazon.com, .co.uk, .fr, .de, .it e .pl dá as palavras desses sites
 - [Ajuda da Amazon.es: Información de contacto del transportista](https://www.amazon.es/gp/help/customer/display.html?nodeId=GBPEXEXYULHB5WCH) e [em português](https://www.amazon.es/-/pt/gp/help/customer/display.html?nodeId=GBPEXEXYULHB5WCH) – o nome da transportadora e o número de seguimento em Localiza tu paquete, uma transportadora por encomenda
 - [Ajuda da Amazon.es: Información de seguimiento no disponible](https://www.amazon.es/gp/help/customer/display.html?nodeId=G6ZFEB9ZDU7QHMER) e [em português](https://www.amazon.es/-/pt/gp/help/customer/display.html?nodeId=G6ZFEB9ZDU7QHMER) – sem número enquanto a encomenda vai a caminho da transportadora
 - [Amazon Help: About Deliveries Shipped with Amazon (em inglês)](https://www.amazon.com/gp/help/customer/display.html?nodeId=GEW3XT9JEMBLTKRV) – pedidos que a própria Amazon entrega
-- [Ajuda da Amazon.es: Devolver un regalo](https://www.amazon.es/gp/help/customer/display.html?nodeId=GMTDJ6XPUMN7NWNB) – o número de pedido de 17 algarismos
+- [Ajuda da Amazon.es: Devolver un regalo](https://www.amazon.es/gp/help/customer/display.html?nodeId=GMTDJ6XPUMN7NWNB) e [em português](https://www.amazon.es/-/pt/gp/help/customer/display.html?nodeId=GMTDJ6XPUMN7NWNB) – o número de pedido de 17 algarismos
 - [About Amazon: How to track your packages (em inglês)](https://www.aboutamazon.com/news/retail/track-amazon-package) – os pedidos em cima à direita no site, o ícone da pessoa na app, Track package
-- [Claude Help Center: Get started with Claude in Chrome (em inglês)](https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome) – planos pagos do Claude, o painel lateral, o Claude in Chrome nos conectores de uma conversa
-- [ChatGPT: Browser extension (em inglês)](https://learn.chatgpt.com/docs/chrome-extension) – configurar a partir da app do ChatGPT para computador; lê os sites onde tens sessão iniciada e age neles a partir de uma conversa Work nessa app, e também usa plugins
-- [ChatGPT: Browser (em inglês)](https://learn.chatgpt.com/docs/browser) – o ChatGPT Work na web e no telemóvel usa um navegador na nuvem, separado do teu, e pede-te que inicies sessão num site nesse navegador, nos planos Plus e Pro
-- [ChatGPT: Meet dots (em inglês)](https://learn.chatgpt.com/docs/dots) – o navegador próprio de um dot na nuvem, o seu pedido de início de sessão, e que alguns sites bloqueiam navegadores na nuvem
+- [Claude Help Center: Comece com Claude no Chrome (em português do Brasil)](https://support.claude.com/pt/articles/12012173-comece-com-claude-no-chrome) – planos pagos do Claude, o painel lateral, o Claude in Chrome nos conectores de uma conversa
+- [ChatGPT: Extensão do navegador (em português do Brasil)](https://learn.chatgpt.com/pt-BR/docs/chrome-extension) – configurar a partir da app do ChatGPT para computador; lê os sites onde tens sessão iniciada e age neles a partir de uma conversa Work nessa app, e também usa plugins
+- [ChatGPT: Navegador (em português do Brasil)](https://learn.chatgpt.com/pt-BR/docs/browser) – o ChatGPT Work na web e no telemóvel usa um navegador na nuvem, separado do teu, e pede-te que inicies sessão num site nesse navegador, nos planos Plus e Pro
+- [ChatGPT: Conheça os dots (em português do Brasil)](https://learn.chatgpt.com/pt-BR/docs/dots) – o navegador próprio de um dot na nuvem, o seu pedido de início de sessão, e que alguns sites bloqueiam navegadores na nuvem
 - [Amazon.com: Conditions of Use (em inglês)](https://www.amazon.com/gp/help/customer/display.html?nodeId=GLSBYFE9MGKKQXXM) – a Amazon pode limitar, com medidas técnicas, a forma como um software que age por um cliente usa o seu site
 - [Peek: Ligar o Peek ao Claude, ao ChatGPT ou ao Gemini](https://peektracker.com/pt/assistants) – os passos do Peek para o Claude e o ChatGPT
 - [Peek no GitHub: as ferramentas dos assistentes](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/assistants/tools.ts) – o que o Peek diz a um assistente sobre a Amazon: Your Orders, Track package, «Delivery By», «Tracking ID», só ler

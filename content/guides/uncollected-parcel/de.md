@@ -4,12 +4,12 @@ description: Paket nicht abgeholt? Abholfristen bei DHL, Hermes, DPD und Post (3
 slug: paket-nicht-abgeholt
 picture: Eine Packstation mit einer offenen Tür, in deren Fach Pip wartet, und ein Kalender mit den letzten zwei Tagen eingekreist.
 published: 2026-10-14
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Holst du ein Paket nicht rechtzeitig aus Filiale, Paketshop oder Packstation ab, geht es nach der Abholfrist zurück an den Absender: bei DHL und Hermes meist nach 7 Werktagen, an Automaten wie DPD Paketstation, Hermes Box oder Amazon Locker nach 3 Tagen, bei der Österreichischen Post nach dem dritten Montag ab der Benachrichtigung, bei der Schweizerischen Post in der Regel nach 7 Tagen, bei Sendungen aus dem Ausland nach 15 (kostenlos verlängerbar). Es zählt das Datum auf deiner Benachrichtigung; danach fragst du den Shop nach Erstattung oder Neuversand.
 
-Kein Abholcode gekommen oder die Packstation war voll? Das steht unter [Packstation und Paketautomat](guide:parcel-lockers).
+Kein Abholcode gekommen oder die Packstation war voll? Was dann hilft, steht unter [Packstation und Paketautomat](guide:parcel-lockers).
 
 ## Was passiert, wenn ein Paket nicht abgeholt wird?
 
@@ -27,7 +27,7 @@ Es geht zurück an den Absender, nicht noch einmal zu dir.
 - **[Österreichische Post](carrier:austrian-post)**: Ist ein zurückgeschicktes Paket beim Absender angekommen, zeigt die Sendungsverfolgung `Sendung wurde zugestellt`. Gemeint ist dann die Zustellung an den Versender, nicht an dich.
 - **[Amazon](carrier:amazon-logistics)** schickt ein Paket, das du nicht rechtzeitig aus einem Amazon Locker holst, automatisch zurück und erstattet dir den Betrag (mehr dazu unten).
 
-Ob du die Ware doch noch bekommst, klärst du mit dem Shop, nicht mit dem Paketdienst. Ist das Paket schon unterwegs zurück, erklärt [Paket zurück an Absender](guide:returned-to-sender) den Rückweg und was du den Shop fragen solltest.
+Ob du die Ware doch noch bekommst, klärst du mit dem Shop, nicht mit dem Paketdienst. Ist das Paket schon auf dem Rückweg, erklärt [Paket zurück an Absender](guide:returned-to-sender) den Rückweg und was du den Shop fragen solltest.
 
 ## Wie lange liegt ein Paket bei DHL, Hermes, DPD und der Post?
 
@@ -39,7 +39,7 @@ Meist rund eine Woche, an manchen Automaten nur 3 Tage. Die Abholfristen der gro
 | Österreich | Post: ab dem Folgetag bis zum dritten darauffolgenden Montag (5 Werktage, wenn der Versandhändler das so festlegt); GLS-Depot: 4 Arbeitstage | – | – |
 | Schweiz | Post: in der Regel 7 Tage, 15 bei Sendungen aus dem Ausland, verlängerbar | – | My Post 24: 10 Tage |
 
-Auch wann die Frist beginnt, ist unterschiedlich. Bei DHL beginnt sie in der Filiale einen Werktag nach dem Zustellversuch, in der Packstation zählt der Tag mit, an dem das Paket eingelegt wurde. Hermes zählt ab dem Tag, an dem das Paket im PaketShop ankommt. Die Österreichische Post startet am Tag nach der Benachrichtigung und schreibt dir den letzten Abholtag gleich auf den Zettel.
+Auch wann die Frist beginnt, ist unterschiedlich. Bei DHL beginnt sie in der Filiale einen Werktag nach dem Zustellversuch, in der Packstation zählt der Tag mit, an dem das Paket eingelegt wurde. Hermes zählt ab dem Tag, an dem das Paket im PaketShop ankommt. Die Österreichische Post zählt ab dem Tag nach der Benachrichtigung und schreibt dir den letzten Abholtag gleich auf den Zettel.
 
 Manche Paketdienste widersprechen sich selbst. [DPD](carrier:dpd-de) spricht auf derselben Seite von „alle Tage außer gesetzliche Sonn- und Feiertage“ und von Kalendertagen. Eindeutig ist nur sein Beispiel: am Montag im Paketshop, abholen bis Montag der Folgewoche. Die DHL-Statusseite nennt auch für die Packstation 7 Werktage, die Packstation-Hilfe 7 Kalendertage, bei benachrichtigten Sendungen 9.
 
@@ -61,7 +61,7 @@ Meist, weil die Zustellung nicht geklappt hat. Bei DHL heißt das: Der Zusteller
 
 Steht auf der DHL-Karte eine andere Filiale als in der Sendungsverfolgung, zählt die Sendungsverfolgung: In Ausnahmefällen gibt der Zusteller das Paket woanders ab, und DHL zeigt dort den tatsächlichen Abgabeort, etwa eine Postfiliale, einen Paketshop oder eine Packstation.
 
-In der Sendungsverfolgung steht dann zum Beispiel `Die Sendung wird zur Abholung in die Filiale … gebracht.` (DHL) oder `Sendung abholbereit` (Österreichische Post). Was die einzelnen Status bedeuten, erklärt [Sendungsstatus verstehen](guide:tracking-statuses). Die Benachrichtigungskarte brauchst du nicht immer: Im DPD Paketshop reicht dein amtlicher Lichtbildausweis, und auch bei der Österreichischen Post holst du eine Sendung ohne gelben Zettel ab, wenn du einen gültigen mitbringst. Ab wann das geht, zeigt dein Post Account unter „Meine Sendungen“. Was auf der Karte steht und welchen Ausweis du brauchst, erklärt [Paket verpasst](guide:missed-delivery). Und wenn noch Zollgebühren offen sind, lies [Paket beim Zoll](guide:customs).
+In der Sendungsverfolgung steht dann zum Beispiel `Die Sendung wird zur Abholung in die Filiale … gebracht.` (DHL) oder `Sendung abholbereit` (Österreichische Post). Was die einzelnen Status bedeuten, erklärt [Sendungsstatus verstehen](guide:tracking-statuses). Die Benachrichtigungskarte brauchst du nicht immer: Im DPD Paketshop reicht dein amtlicher Lichtbildausweis, und auch bei der Österreichischen Post kannst du eine Sendung ohne gelben Zettel abholen, wenn du einen gültigen mitbringst. Ab wann das geht, zeigt dein Post Account unter „Meine Sendungen“. Was auf der Karte steht und welchen Ausweis du brauchst, erklärt [Paket verpasst](guide:missed-delivery). Und wenn noch Zollgebühren offen sind, lies [Paket beim Zoll](guide:customs).
 
 ## Kann ich die Abholfrist für mein Paket verlängern?
 
@@ -80,7 +80,7 @@ Schaffst du es anderswo nicht rechtzeitig, bleiben dir diese Wege:
 
 Die zweite Zustellung von DHL kommt meist 2 Werktage nach der Buchung, buch sie also früh. Bei der Schweizerischen Post ist die zweite Zustellung zum Deponieren oder an den Nachbarn kostenlos, auf die Etage kostet sie CHF 3.30, am Samstag CHF 7.–. Weiterleiten an einen My Post 24-Automaten, eine Filiale oder eine andere Adresse kostet von Montag bis Freitag CHF 8.–.
 
-An einer DPD Paketstation oder einem Amazon Locker hast du nur 3 Tage, da kann dich eine späte Nachricht das Paket kosten. [Peek](/) kann dir eine Mitteilung schicken, wenn die Sendungsverfolgung meldet, dass ein Paket zur Abholung bereitliegt: Auch die Einstellung „Wichtige Schritte“ meldet das, „Nur die Zustellung“ dagegen nicht. Nennt der Paketdienst den letzten Abholtag, erinnert dich „Wichtige Schritte“ am Tag davor. Die Frist verlängern kann Peek nicht, das können nur der Paketdienst oder der Shop.
+An einer DPD Paketstation oder einem Amazon Locker hast du nur 3 Tage, da kann dich eine späte Nachricht das Paket kosten. [Peek](/) kann dir eine Mitteilung schicken, wenn die Sendungsverfolgung meldet, dass ein Paket zur Abholung bereitliegt: Auch die Einstellung „Wichtige Schritte“ meldet das, „Nur die Zustellung“ dagegen nicht. Nennt der Paketdienst den letzten Abholtag, erinnert dich „Wichtige Schritte“ am Tag davor. Die Frist verlängern kann Peek nicht, das kann nur der Paketdienst oder der Shop.
 
 ## Paket nicht abgeholt: Bekomme ich mein Geld zurück?
 

@@ -4,7 +4,7 @@ description: Śledzenie przesyłki Allegro (Allegro Delivery, One Box, DPD, InPo
 slug: sledzenie-przesylki-allegro
 picture: Paczka w otwartej skrytce One Box, telefon z zamówieniem i Pip, który biegnie ją odebrać.
 published: 2026-10-17
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Śledzenie przesyłki Allegro – w tym Allegro Delivery, Allegro One Box, DPD, InPost, DHL, ORLEN Paczki i Poczty Polskiej – znajdziesz w zakładce „Moje przesyłki” oraz w szczegółach zakupu w „Moich zakupach”, razem z numerem i nazwą przewoźnika. W programie Allegro Delivery (obejmującym m.in. One Box, One Punkt, DPD, DHL i ORLEN Paczkę) za proces dostawy odpowiada Allegro. Gdy paczka nie dociera, piszesz do sprzedającego, zgłaszasz problem z zakupem, a jeśli to nie pomoże, Allegro może oddać ci pieniądze w ramach Allegro Ochrony Kupujących.
@@ -112,7 +112,7 @@ Termin minął, a paczki nie ma? Zrób tak:
 - Decyzja | Allegro rozpatruje wniosek w ciągu 30 dni roboczych od otrzymania kompletnego formularza.
 :::
 
-Allegro Ochrona Kupujących obejmuje zakupy na Allegro i Allegro Lokalnie. Oddaje do 20 000 zł, ale nie więcej niż cena towaru, a koszty dostawy zwraca tylko wtedy, gdy płaciłeś przez Allegro. Gdy produkt nie dotarł, wniosek złożysz nie wcześniej niż po 7 dniach, w innych sprawach po 14 dniach, i nie później niż 730 dni od zakupu. Ochrona nie obejmuje odbioru osobistego z zapłatą na miejscu ani towaru zniszczonego lub zgubionego w transporcie z winy przewoźnika. Jeśli dostaniesz też pieniądze od sprzedającego, rekompensatę oddajesz w 7 dni. Od decyzji Allegro możesz złożyć wniosek o ponowne rozpatrzenie.
+Allegro Ochrona Kupujących obejmuje zakupy na Allegro i Allegro Lokalnie. Oddaje do 20 000 zł, ale nie więcej niż cena towaru, a koszty dostawy zwraca tylko wtedy, gdy płaciłeś przez Allegro. Gdy produkt nie dotarł, wniosek złożysz nie wcześniej niż po 7 dniach, w innych sprawach po 14 dniach, i nie później niż 730 dni od zakupu. Ochrona nie obejmuje odbioru osobistego z zapłatą na miejscu ani towaru zniszczonego lub zgubionego w transporcie z winy przewoźnika. Jeśli dostaniesz też pieniądze od sprzedającego, rekompensatę oddajesz w 7 dni. Po decyzji Allegro możesz złożyć wniosek o ponowne rozpatrzenie sprawy.
 
 Śledzenie pokazuje, że paczka jest odebrana, a nie masz jej? Sprawdź, czy nie odebrał jej ktoś inny: domownik, sąsiad albo recepcja w firmie. Jeśli paczka dotrze, gdy zgłoszenie jest jeszcze otwarte, Allegro zamknie je automatycznie. Gdy problem wróci, możesz otworzyć je ponownie, do 2 lat od zakupu.
 
@@ -130,7 +130,7 @@ Wysyłka kurierem za granicę z allegro.pl nie działa w ramach Smart!, a jeśli
 
 Jako konsument masz co najmniej 14 dni, licząc od dnia po otrzymaniu paczki, żeby powiadomić sprzedającego o odstąpieniu od umowy, na przykład formularzem „zwróć zakup”. Gdy termin mija w sobotę albo w dzień ustawowo wolny od pracy, oświadczenie złożysz jeszcze w następny dzień roboczy. Po złożeniu oświadczenia masz kolejne 14 dni na odesłanie towaru. Zwrot jest darmowy ze Smart!, przy zwrocie konsumenckim z kodem zwrotu w Allegro Delivery i przy metodach Allegro Kurier24 i miniKurier24 InPost. Sprzedający oddaje ci cenę towaru i koszt dostawy (może to być koszt najtańszej dostawy z cennika) w ciągu 7 dni od doręczenia paczki zwrotnej, ale nie później niż 14 dni od otrzymania formularza zwrotu.
 
-Kupując od osoby prywatnej, nie masz prawa odstąpienia od umowy. Gdzie jest numer zwrotu i kiedy dostaniesz pieniądze: [zwrot i zwrot pieniędzy](guide:returns-tracking).
+Kupując od osoby prywatnej, nie masz prawa odstąpienia od umowy. Gdzie jest numer zwrotu i kiedy dostaniesz pieniądze: [śledzenie zwrotu](guide:returns-tracking).
 
 ## Czy mogę śledzić paczkę z Allegro w Peek?
 
@@ -139,7 +139,7 @@ Tak, numerem przesyłki. Skopiuj go z „Moich przesyłek” albo ze szczegół�
 - **Kilka paczek, kilka numerów.** Dodaj każdy: Peek śledzi każdą paczkę osobno.
 - **Numer zamówienia ani numer oferty nie wystarczą.** Peek potrzebuje numeru przesyłki.
 
-Gdy paczka czeka w One Boxie, Paczkomacie albo punkcie, Peek pokazuje etap „Do odbioru”. Peek sprawdza paczkę nawet co 2 minuty, gdy masz ją otwartą albo włączone powiadomienia i jest wydana do doręczenia u przewoźników, których czyta bezpośrednio (tego dnia, od 6:00 czasu lokalnego, a gdy przewoźnik podaje okno doręczenia, od pół godziny przed jego początkiem, i dopóki odpowiada własne śledzenie przewoźnika). Przez serwisy śledzenia przesyłek, takie jak 17TRACK, sprawdza ją w dniu doręczenia nawet co 15 minut, poza nim co godzinę (co 3 godziny, gdy najnowszy skan ma ponad dobę), a DHL eCommerce i GLS w Polsce – co godzinę. Gdy doręczenie przejmuje inny przewoźnik, Peek sprawdza paczkę w tempie tego, który ją doręcza.
+Gdy paczka czeka w One Boxie, Paczkomacie albo punkcie, Peek pokazuje etap „Do odbioru”. W dniu wydania do doręczenia, gdy masz paczkę otwartą w Peek albo włączone powiadomienia, Peek sprawdza ją nawet co 2 minuty u przewoźników, których śledzenie czyta bezpośrednio: od 6:00 czasu lokalnego, a gdy przewoźnik podaje okno doręczenia, od pół godziny przed jego początkiem, dopóki to śledzenie odpowiada. Przez serwisy śledzenia przesyłek, takie jak 17TRACK, sprawdza ją w dniu doręczenia nawet co 15 minut, poza nim co godzinę (co 3 godziny, gdy najnowszy skan ma ponad dobę), a DHL eCommerce i GLS w Polsce – co godzinę. Gdy doręczenie przejmuje inny przewoźnik, Peek sprawdza paczkę w tempie tego, który ją doręcza.
 
 Peek pokazuje to, co publikuje przewoźnik. Zgłoszenie problemu z zakupem, reklamacja, Allegro Ochrona Kupujących i zwroty zostają na Allegro.
 
@@ -162,8 +162,8 @@ Peek pokazuje to, co publikuje przewoźnik. Zgłoszenie problemu z zakupem, rekl
 - [Allegro: Czym jest Allegro Ochrona Kupujących – informacje dla sprzedających](https://help.allegro.com/pl/sell/a/czym-jest-allegro-ochrona-kupujacych-i-co-zrobic-gdy-moj-klient-ubiega-sie-o-rekompensate-rj9eVqwM8iz) – Allegro i Allegro Lokalnie
 - [Allegro: Allegro Kurier DPD z wysyłką z Polski za granicę – informacje dla sprzedających](https://help.allegro.com/pl/sell/a/allegro-kurier-dpd-z-wysylka-z-polski-za-granice-informacje-dla-sprzedajacych-D7aPvEKWGcD) – 23 kraje UE (bez Francji, Cypru i Malty), wyłączone wyspy i wysokie góry, bez Smart!, zwrot na koszt kupującego
 - [Allegro: Allegro Kurier DHL z wysyłką z Polski za granicę – informacje dla sprzedających](https://help.allegro.com/pl/sell/a/allegro-kurier-dhl-z-wysylka-z-polski-za-granice-informacje-dla-sprzedajacych-E7kb0G1lnf7) – 23 kraje UE, bez Smart!, zwrot na koszt kupującego
-- [Allegro: How to ship abroad with Allegro – information for sellers](https://help.allegro.com/en/sell/a/how-to-ship-abroad-with-allegro-g0lqGDMDrT4) – czasy przewozu do krajów UE, Irlandia w 4 dni robocze, Packeta do Czech w 2–3 dni robocze
-- [Allegro: Allegro Packeta delivery options – information for sellers](https://help.allegro.com/en/sell/c/allegro-packeta-delivery-options) – Packeta do Czech, Słowacji i na Węgry, allegro.cz, allegro.sk, allegro.hu
+- [Allegro: How to ship abroad with Allegro (po angielsku)](https://help.allegro.com/en/sell/a/how-to-ship-abroad-with-allegro-g0lqGDMDrT4) – czasy przewozu do krajów UE, Irlandia w 4 dni robocze, Packeta do Czech w 2–3 dni robocze
+- [Allegro: Metody dostawy Allegro Packeta – informacje dla sprzedających](https://help.allegro.com/pl/sell/c/metody-dostawy-allegro-packeta) – Packeta do Czech, Słowacji i na Węgry, allegro.cz, allegro.sk, allegro.hu
 - [Allegro: Program pilotażowy Allegro International Ukraina – informacje dla sprzedających](https://help.allegro.com/pl/sell/a/program-pilotazowy-allegro-international-ukraina-informacje-dla-sprzedajacych-q0bdxDbjxHd) – wybrani sprzedający, Nova Post, cło i VAT
 - [Allegro: Jak zmienić język, walutę i kraj dostawy na Allegro](https://help.allegro.com/pl/sell/a/jak-zmienic-jezyk-walute-i-kraj-dostawy-na-allegro-oAd1MRbMRS4) – Allegro po angielsku, sekcja Lokalizacja, oferty sprzedających wysyłających do kraju, waluta: ceny i metody płatności
 - [Allegro: Polityka zwrotów na Allegro – informacje dla sprzedających](https://help.allegro.com/pl/sell/a/polityka-zwrotow-na-allegro-informacje-dla-sprzedajacych-LR8WwMB31F8) – minimum 14 dni, 14 dni na odesłanie, darmowy zwrot, zwrot pieniędzy: cena towaru i koszt dostawy w 7 dni od doręczenia zwrotu, najpóźniej 14 dni od formularza

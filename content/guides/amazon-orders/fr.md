@@ -4,7 +4,7 @@ description: Suivi de commande Amazon : où trouver le transporteur et le numér
 slug: suivi-commande-amazon
 picture: Un téléphone affiche l'avancée d'une commande, deux camionnettes se passent un colis, et Pip regarde.
 published: 2026-10-16
-updated: 2026-12-16
+updated: 2026-12-26
 ---
 
 Pour le suivi d'une commande Amazon, ouvre **Vos commandes** puis **Suivre le colis** : Amazon y affiche le transporteur et le numéro de suivi de chaque colis, distinct du numéro de commande à 17 chiffres. Copie ce numéro dans [Peek](/) pour suivre ton colis Amazon avec tous les autres, sur tous les sites Amazon ; si Amazon livre lui-même (Amazon Logistics), le suivi reste parfois réservé à ton compte Amazon. Dans les apps Peek pour iPhone, Android et Mac, tu peux aussi importer tes commandes Amazon : Peek trouve chaque colis pour toi.
@@ -76,21 +76,21 @@ Copie ceci dans l'assistant :
 
 Connecte-toi d'abord à Peek dans ce navigateur : sans compte, Peek ne recherche que quelques colis par jour.
 
-Dans les deux cas, l'assistant ne fait que lire Amazon. Si Amazon te demande de te connecter, fais-le toi-même dans cette fenêtre, puis redemande-lui.
+Dans les deux cas, l'assistant ne fait que lire Amazon. Si Amazon te demande de te connecter, fais-le toi-même dans cette fenêtre, puis refais ta demande.
 
 Colis en retard, ou marqué livré mais introuvable ? Lis [livré mais pas reçu](guide:delivered-not-received) et [colis perdu](guide:lost-parcel).
 
 :::sources
 - [Amazon.fr : Suivre votre colis](https://www.amazon.fr/gp/help/customer/display.html?nodeId=GENAFPTNLHV7ZACW) – Vos commandes, Suivre le colis, les numéros de suivi ; la même page sur amazon.com, .co.uk, .de, .it, .es et .pl donne leurs mots
-- [Amazon.fr : Coordonnées des transporteurs](https://www.amazon.fr/gp/help/customer/display.html?nodeId=GBPEXEXYULHB5WCH) – le nom du transporteur et le numéro de suivi sous Suivre le colis, un transporteur par colis
+- [Amazon.fr : Coordonnées du transporteur](https://www.amazon.fr/gp/help/customer/display.html?nodeId=GBPEXEXYULHB5WCH) – le nom du transporteur et le numéro de suivi sous Suivre le colis, un transporteur par colis
 - [Amazon.fr : Informations de suivi manquantes](https://www.amazon.fr/gp/help/customer/display.html?nodeId=G6ZFEB9ZDU7QHMER) – pas de numéro tant que le colis n'a pas rejoint le transporteur
 - [Amazon.fr : Livraisons d'Amazon Logistics](https://www.amazon.fr/gp/help/customer/display.html?nodeId=GEW3XT9JEMBLTKRV) – les colis qu'Amazon livre lui-même, suivis dans Vos commandes
 - [Amazon Help : Return a Gift (en anglais)](https://www.amazon.com/gp/help/customer/display.html?nodeId=GMTDJ6XPUMN7NWNB) – le numéro de commande à 17 chiffres
 - [About Amazon : How to track your packages (en anglais)](https://www.aboutamazon.com/news/retail/track-amazon-package) – le menu des commandes en haut à droite, l'icône en forme de personne dans l'application, Track package
-- [Claude Help Center : Get started with Claude in Chrome (en anglais)](https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome) – les offres Claude payantes, le panneau latéral, Claude in Chrome dans les connecteurs d'une conversation
-- [ChatGPT : Browser extension (en anglais)](https://learn.chatgpt.com/docs/chrome-extension) – installée depuis l'application ChatGPT pour ordinateur ; lit les sites où tu es connecté et agit dessus depuis une conversation Work dans cette application, et utilise aussi les plugins
-- [ChatGPT : Browser (en anglais)](https://learn.chatgpt.com/docs/browser) – ChatGPT Work sur le web et sur téléphone utilise un navigateur dans le cloud, distinct du tien, et te demande de t'y connecter à un site, avec les offres Plus et Pro
-- [ChatGPT : Meet dots (en anglais)](https://learn.chatgpt.com/docs/dots) – le navigateur d'un dot dans le cloud, sa demande de connexion, et le fait que certains sites bloquent les navigateurs dans le cloud
+- [Claude Help Center : Commencer avec Claude dans Chrome](https://support.claude.com/fr/articles/12012173-commencer-avec-claude-dans-chrome) – les offres Claude payantes, le panneau latéral, Claude in Chrome dans les connecteurs d'une conversation
+- [ChatGPT : Extension de navigateur](https://learn.chatgpt.com/fr-FR/docs/chrome-extension) – installée depuis l'application ChatGPT pour ordinateur ; lit les sites où tu es connecté et agit dessus depuis une conversation Work dans cette application, et utilise aussi les plugins
+- [ChatGPT : Navigateur](https://learn.chatgpt.com/fr-FR/docs/browser) – ChatGPT Work sur le web et sur téléphone utilise un navigateur dans le cloud, distinct du tien, et te demande de t'y connecter à un site, avec les offres Plus et Pro
+- [ChatGPT : Découvrez les dots](https://learn.chatgpt.com/fr-FR/docs/dots) – le navigateur d'un dot dans le cloud, sa demande de connexion, et le fait que certains sites bloquent les navigateurs dans le cloud
 - [Amazon.com : Conditions of Use (en anglais)](https://www.amazon.com/gp/help/customer/display.html?nodeId=GLSBYFE9MGKKQXXM) – Amazon peut limiter, par des mesures techniques, l'usage de son site par un logiciel qui agit pour un client
 - [Peek : Connecter Peek à Claude, ChatGPT ou Gemini](https://peektracker.com/fr/assistants) – les étapes de Peek pour Claude et ChatGPT
 - [Peek sur GitHub : les outils des assistants](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/assistants/tools.ts) – ce que Peek dit à un assistant sur Amazon : Your Orders, Track package, « Delivery By », « Tracking ID », lecture seule

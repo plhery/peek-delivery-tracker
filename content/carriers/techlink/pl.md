@@ -3,18 +3,18 @@ title: Śledzenie Techlink: numery ZHPHD…ML, statusy i dostawa
 description: Śledź paczkę Techlink (智禾) z Chin: jak wygląda numer ZHPHD…ML, co znaczą skany po angielsku i chińsku, kto doręcza przesyłkę i co zrobić, gdy utknie.
 slug: sledzenie-techlink
 published: 2026-11-21
-updated: 2026-12-22
+updated: 2026-12-26
 ---
 
 Techlink (智禾国际物流, Zhihe International Logistics) to firma logistyczna z Shenzhen w Chinach kontynentalnych, wysyłająca paczki sprzedawców internetowych do Europy i Ameryki. Jej numery zaczynają się od `ZHPHD` i kończą na `ML`: wpisz swój kod na stronie śledzenia Techlink (`www.techlinksz.cn/trajectory`) albo wklej go w pole powyżej. Numer przekazuje sklep w szczegółach wysyłki zamówienia.
 
 ## Numer przesyłki Techlink: jak wygląda
 
-Techlink nie publikuje opisu formatu swoich numerów. Jego listy przewozowe liczą dokładnie 19 znaków: `ZHPHD`, sześć cyfr tworzących prawidłową datę (rok, miesiąc, dzień), sześć kolejnych cyfr oraz `ML`. Ze zmyślonymi cyframi:
+Techlink nie publikuje opisu formatu swoich numerów. Numer liczy dokładnie 19 znaków: `ZHPHD`, sześć cyfr tworzących prawidłową datę (rok, miesiąc, dzień), sześć kolejnych cyfr oraz `ML`. Ze zmyślonymi cyframi:
 
 | Numer | Co oznacza |
 | --- | --- |
-| `ZHPHD260315482910ML` | `ZHPHD`, sześciocyfrowa data, sześć cyfr i `ML`: list przewozowy Techlink. |
+| `ZHPHD260315482910ML` | `ZHPHD`, sześciocyfrowa data, sześć cyfr i `ML`: numer przesyłki Techlink. |
 | `ZHPHD261315482910ML` | Miesiąc `13` nie istnieje: to nie jest poprawny numer Techlink. Sprawdź, czy nie ma literówki. |
 | `RR482910576CN` | Dwie litery, dziewięć cyfr i `CN`: przesyłka pocztowa [China Post](carrier:china-post), a nie Techlink. |
 
@@ -47,15 +47,15 @@ Techlink nie publikuje słownika statusów, ale zapisuje każdy skan po angielsk
 | `In transit, it is currently in transit to the next facility` | W trasie między dwoma obiektami w kraju docelowym. | „W transporcie” |
 | `The parcel has been successfully picked up and is being prepared for transportation.` | Dla paczek do Australii: przejęcie po locie przez J&T Express Australia, po którym pojawiają się skany tranzytowe i dystrybucyjne J&T. | „W transporcie” |
 | `Parcel is out for delivery.` | Przekazany skan przewoźnika lokalnego: paczka została wydana kurierowi do doręczenia. | „W doręczeniu” |
-| `Parcel delivery failed [Wrong Address]. Parcel will be returned to the warehouse.` | Nieudana próba doręczenia u lokalnego kuriera (tutaj błędny adres; w nawiasach kwadratowych może widnieć inny powód) z powrotem do lokalnego magazynu. | „Próba doręczenia” |
+| `Parcel delivery failed [Wrong Address]. Parcel will be returned to the warehouse.` | Nieudana próba doręczenia (tutaj błędny adres; w nawiasach kwadratowych może widnieć inny powód). Paczka wraca do lokalnego magazynu. | „Próba doręczenia” |
 
 Dla nieznanego numeru strona Techlink wyświetla `查询不到轨迹` (nie znaleziono śledzenia), `未知 → 未知` (nieznane kraje) oraz `暂无最新轨迹` (brak najnowszego skanu).
 
 ## Kto doręcza paczki Techlink w kraju docelowym
 
-Techlink nie podaje nazw partnerów ostatniej mili. Strona główna opisuje linie od drzwi do drzwi: fracht lotniczy z Chin kontynentalnych, odprawę celną za granicą prowadzoną przez własną zagraniczną spółkę założoną w 2023 r. oraz doręczenie przez własne konta u przewoźników w kraju docelowym — bez wymieniania żadnego z nich na stronie ani w śledzeniu. W historiach odczytanych przez Peek we Włoszech paczki trafiały do [iMile](carrier:imile), którego wpisy zaczynają się nazwą centrum w nawiasach, np. `【Milan center】Parcel shipped to【VEN 07】.` W Australii po locie przesyłki przejmuje [J&T Express Australia](carrier:j-and-t-au) od wpisu `The parcel has been successfully picked up and is being prepared for transportation.` W Stanach Zjednoczonych Techlink przekazuje w części przesyłek skany [YWE](carrier:ywe), m.in. `Parcel departed from Facility.` i `Parcel received by local Facility.`, aż po `Parcel is out for delivery.` lub nieudaną próbę doręczenia.
+Techlink nie podaje, kto doręcza jego paczki. Strona główna opisuje linie od drzwi do drzwi: fracht lotniczy z Chin kontynentalnych, odprawę celną za granicą prowadzoną przez własną zagraniczną spółkę założoną w 2023 r. oraz doręczenie przez przewoźników w kraju docelowym, u których Techlink ma własne konta. Żadnego z nich nie wymienia ani na stronie, ani w śledzeniu. W historiach, które odczytał Peek, paczki we Włoszech trafiały do [iMile](carrier:imile), którego wpisy zaczynają się nazwą centrum w nawiasach, np. `【Milan center】Parcel shipped to【VEN 07】.` W Australii po locie przesyłki przejmuje [J&T Express Australia](carrier:j-and-t-au) od wpisu `The parcel has been successfully picked up and is being prepared for transportation.` W Stanach Zjednoczonych Techlink przekazuje w części przesyłek skany [YWE](carrier:ywe), m.in. `Parcel departed from Facility.` i `Parcel received by local Facility.`, aż po `Parcel is out for delivery.` lub nieudaną próbę doręczenia.
 
-Dane w systemie Techlink mogą zawierać numer nadany przez przewoźnika końcowego bez jego nazwy, a strona internetowa Techlink nie ma pola, w którym by go wyświetlała. Gdy ustalisz, kto doręcza paczkę na miejscu, to regulamin tej firmy określa próby doręczenia, awiza, punkty odbioru i czas przechowywania — Techlink własnych zasad nie publikuje.
+Dane w systemie Techlink mogą zawierać numer nadany przez przewoźnika końcowego bez jego nazwy, a strona internetowa Techlink nie ma pola, w którym by go wyświetlała. O próbach doręczenia, awizach, punktach odbioru i czasie przechowywania decyduje regulamin firmy, która doręcza paczkę — Techlink własnych zasad nie publikuje.
 
 Usługa ekspresowa od drzwi do drzwi Techlink występuje w wariancie DDP (cło opłacone) lub DDU (cło nieopłacone). Od opcji wybranej przez sprzedawcę zależy, czy przy odbiorze mogą pojawić się należności przywozowe: zobacz [paczka zatrzymana przez urząd celny](guide:customs).
 
@@ -67,7 +67,7 @@ Usługa ekspresowa od drzwi do drzwi Techlink występuje w wariancie DDP (cło o
 
 **Brak wyników.** Sprawdź kod u sprzedawcy: numer `ZHPHD…ML` ma dokładnie 19 znaków. Świeżo zarejestrowane zamówienie również może jeszcze nie zwracać wpisów.
 
-**Zagubiona, uszkodzona albo oznaczona jako doręczona, lecz nieodebrana.** Techlink nie udostępnia procedury reklamacyjnej dla odbiorców. Umowę z przewoźnikiem ma sprzedawca, więc o zwrot pieniędzy lub ponowną wysyłkę zwróć się do sklepu albo platformy zakupowej. Zobacz [zagubiona paczka](guide:lost-parcel), [dostarczona, ale nieodebrana](guide:delivered-not-received), a przy zamówieniach z Amazona [śledzenie zamówień Amazon](guide:amazon-orders).
+**Paczka zaginiona, uszkodzona albo doręczona, a jej nie ma.** Techlink nie udostępnia procedury reklamacyjnej dla odbiorców. Umowę z przewoźnikiem ma sprzedawca, więc o zwrot pieniędzy lub ponowną wysyłkę zwróć się do sklepu albo platformy zakupowej. Zobacz [zaginiona paczka](guide:lost-parcel), [paczka doręczona, a jej nie ma](guide:delivered-not-received), a przy zamówieniach z Amazona [śledzenie zamówień Amazon](guide:amazon-orders).
 
 ## Kontakt z Techlink i obsługa klienta
 
@@ -79,13 +79,13 @@ W sprawach dotyczących zamówienia pisz bezpośrednio do sprzedawcy, natomiast 
 
 [Peek](/) natychmiast rozpoznaje każdy numer `ZHPHD…ML` jako przesyłkę Techlink — żaden inny przewoźnik w katalogu nie używa tego układu — i wyświetla „Wykryty przewoźnik” z przyciskiem „Zmień”. Nie ma linku Techlink do wklejenia, ponieważ `www.techlinksz.cn/trajectory` nie umieszcza numeru w adresie strony.
 
-Peek odczytuje ten sam system śledzenia co strona Techlink i pokazuje aktualny status, każdy skan z krajem oraz kraj docelowy. Własne skany Techlink w Chinach kontynentalnych, początkowe zgłoszenie elektroniczne bez lokalizacji oraz skany zagraniczne zaczynające się nazwą centrum w nawiasach (`【…】`) są odczytywane według czasu pekińskiego; przekazywane skany J&T Express Australia dla paczek do Australii według czasu Sydney niezależnie od stanu magazynu; pozostałe zachowują lokalny zegar swojego kraju, a Peek przelicza godziny ze znaną strefą na strefę Twojego urządzenia — na `peektracker.com` oraz w aplikacjach na iPhone'a i Androida pod historią widnieje dopisek „Godziny w twojej strefie czasowej: …”. Techlink nie podaje przewidywanej daty doręczenia, wagi ani nazwy usługi.
+Peek odczytuje ten sam system śledzenia co strona Techlink i pokazuje aktualny status, każdy skan z krajem oraz kraj docelowy. Własne skany Techlink w Chinach kontynentalnych, początkowe zgłoszenie elektroniczne bez lokalizacji oraz skany zagraniczne zaczynające się nazwą centrum w nawiasach (`【…】`) są odczytywane według czasu pekińskiego; przekazywane skany J&T Express Australia dla paczek do Australii według czasu Sydney, w którymkolwiek stanie Australii leży oddział; pozostałe według czasu swojego kraju, a Peek przelicza godziny ze znaną strefą na strefę Twojego urządzenia — na `peektracker.com` oraz w aplikacjach na iPhone'a i Androida pod historią widnieje dopisek „Godziny w twojej strefie czasowej: …”. Techlink nie podaje przewidywanej daty doręczenia, wagi ani nazwy usługi.
 
-Dopóki Techlink nie zna numeru, Peek pokazuje „Oczekiwanie na przewoźnika Techlink”; jeśli odpowiedź oznacza brak zamówienia i po dwóch dniach żadne inne źródło nie odpowie, Peek o tym informuje i dodaje, że przesyłka z zagranicy może pojawić się dopiero po kilku dniach.
+Dopóki Techlink nie zna numeru, Peek pokazuje „Oczekiwanie na przewoźnika Techlink”; jeśli Techlink odpowiada, że go nie zna, a po dwóch dniach nie znajdzie go też żadne inne źródło, Peek o tym informuje i dodaje, że przesyłka z zagranicy może pojawić się dopiero po kilku dniach.
 
 Gdy rekord Techlink zawiera numer przewoźnika doręczającego, Peek sprawdza jego kształt: międzynarodowy numer pocztowy (dwie litery, dziewięć cyfr, dwie litery) wskazuje operatora pocztowego kraju docelowego, a format właściwy tylko jednemu przewoźnikowi w katalogu Peek wskazuje tę firmę. Jeśli Peek obsługuje bezpośrednie śledzenie takiego przewoźnika, odpytuje go i przełącza się na niego, gdy tylko pokaże postęp równie świeży jak w Techlink, zachowując kod `ZHPHD…ML` obok drugiego numeru. W przeciwnym razie pozostaje przy śledzeniu Techlink, które często kończy się po przylocie na lotnisko docelowe lub w tamtejszej sortowni.
 
-Gdy masz otwartą kartę przesyłki lub w dniu doręczenia przy włączonych powiadomieniach, Peek sprawdza aktualizacje nawet co 10 minut — a od godz. 6:00 czasu lokalnego w dniu wydania paczki do doręczenia nawet co 2 minuty, dopóki odpowiada własny system Techlink (przez zewnętrzne serwisy śledzenia same: co godzinę, co 3 godziny po spokojnym dniu i do co 15 minut w dniu doręczenia przy otwartej paczce lub włączonych alertach; po przekazaniu paczki Peek przejmuje rytm przewoźnika doręczającego) —; poza tym, a także po dwóch dniach bez zmian (lub 12 godzinach na etapie „Zarejestrowana” bądź „Przyjęta przez przewoźnika”), sprawdza co godzinę, a po siedmiu dniach bez nowości na etapie „Zarejestrowana” co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Powiadomienia ustawisz na „Każdy skan”, „Ważne etapy” albo „Tylko doręczenie”. Peek nie skontaktuje się za Ciebie z Techlink ani ze sprzedawcą.
+Gdy masz paczkę otwartą w Peek albo w dniu doręczenia przy włączonych powiadomieniach, Peek sprawdza śledzenie nawet co 10 minut, a w dniu wydania do doręczenia nawet co 2 minuty (od 6:00 czasu lokalnego, dopóki odpowiada śledzenie samego Techlink). Poza tym, a także po dwóch dniach bez nowości (po 12 godzinach na etapie „Zarejestrowana” albo „Przyjęta przez przewoźnika”), sprawdza co godzinę, a po siedmiu dniach bez nowości na etapie „Zarejestrowana” co 6 godzin. Przez same serwisy śledzenia przesyłek sprawdza co godzinę, po dniu bez nowości co 3 godziny, a w dniu wydania do doręczenia nawet co 15 minut. Gdy Peek przełączy się na przewoźnika doręczającego, sprawdza w rytmie właściwym dla niego. Gdy powiadomienia o przesyłce są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Powiadomienia ustawisz na „Każdy skan”, „Ważne etapy” albo „Tylko doręczenie”. Peek nie skontaktuje się za Ciebie z Techlink ani ze sprzedawcą.
 
 ## Najczęstsze pytania o śledzenie Techlink
 
@@ -95,7 +95,7 @@ Techlink to `智禾国际物流(深圳)有限公司` (Zhihe International Logist
 
 ### Co to jest numer śledzenia ZHPHD?
 
-19-znakowy list przewozowy Techlink złożony z prefiksu `ZHPHD`, sześciu cyfr daty, sześciu kolejnych cyfr oraz końcówki `ML`. Sprawdzisz go na `www.techlinksz.cn/trajectory` albo bezpośrednio w Peek.
+19-znakowy numer przesyłki Techlink złożony z prefiksu `ZHPHD`, sześciu cyfr daty, sześciu kolejnych cyfr oraz końcówki `ML`. Sprawdzisz go na `www.techlinksz.cn/trajectory` albo bezpośrednio w Peek.
 
 ### Kto doręcza paczki Techlink w moim kraju?
 
@@ -106,7 +106,7 @@ Lokalny przewoźnik, którego Techlink nie wymienia ani na swojej stronie, ani w
 W wielu przesyłkach własny system Techlink kończy wpisy na `Arrive at the destination airport` lub kilka kroków później w hubie bądź sortowni w kraju docelowym, a dalszą drogę widać wyłącznie u lokalnego doręczyciela. Poproś sprzedawcę o lokalny numer śledzenia i zgłoś się do niego, gdy minie deklarowany termin dostawy.
 
 :::sources
-- [Techlink: 智禾官网 (strona główna)](http://www.techlinksz.cn/) – nazwa spółki w Shenzhen, linie małych paczek do Europy i Ameryki, sprzedawcy na Amazonie, Walmarcie, TK i w sklepach własnych, ekspres od drzwi do drzwi DDU i DDP, zagraniczna spółka celna z 2023 r., konta doręczeniowe w krajach docelowych oraz niedziałający link kontaktowy
+- [Techlink: 智禾官网 (strona główna)](http://www.techlinksz.cn/) – nazwa spółki w Shenzhen, linie małych paczek do Europy i Ameryki, sprzedawcy na Amazonie, Walmarcie, TK i w sklepach własnych, ekspres od drzwi do drzwi DDU i DDP, zagraniczna spółka celna z 2023 r., własne konta u przewoźników w krajach docelowych oraz niedziałający link kontaktowy
 - [Techlink: 轨迹跟踪 (śledzenie)](http://www.techlinksz.cn/trajectory) – wyszukiwanie do 40 numerów po chińsku, kraje nadania i przeznaczenia, ikony statusu oraz komunikat dla nieznanego numeru
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – budowa numeru ZHPHD…ML, komunikaty po angielsku i chińsku, przekazywane skany iMile we Włoszech, J&T Express Australia w Australii i YWE w USA, strefy czasowe Pekinu i Sydney, przełączenie po drugim numerze oraz prezentacja w Peek
 :::

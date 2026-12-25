@@ -4,10 +4,10 @@ description: Correos no reparte paquetes los sábados (solo de lunes a viernes, 
 slug: a-que-hora-reparte-correos
 picture: Un reloj que marca las ocho de la tarde bajo una luna creciente, un calendario con los fines de semana marcados, una furgoneta con los faros encendidos y Pip mirando desde una ventana.
 published: 2026-10-14
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
-Correos no reparte paquetes los sábados ni publica horario de reparto: según sus condiciones de paquetería entrega de lunes a viernes (y con Paq Premium quien envía puede elegir franja hasta las 21:00). GLS reparte aproximadamente de 9:00 a 20:00 (los sábados antes de mediodía solo con ExpressSaturday, sin mención a domingos), CTT Express en general de 9:00 a 19:00 (sábados solo en Navidad), y Amazon llega hasta las 22:00 con «Entrega hoy» y también reparte fines de semana con Prime en determinados códigos postales.
+Correos no reparte paquetes los sábados ni publica horario de reparto: según sus condiciones de paquetería entrega de lunes a viernes (y con Paq Premium quien envía puede elegir franja hasta las 21:00). GLS reparte aproximadamente de 9:00 a 20:00 (los sábados, antes de mediodía y solo con ExpressSaturday; de los domingos no dice nada), CTT Express en general de 9:00 a 19:00 (sábados solo en Navidad), y Amazon llega hasta las 22:00 con «Entrega hoy» y también reparte fines de semana con Prime en determinados códigos postales.
 
 :::checker
 :::
@@ -46,7 +46,7 @@ Depende de la empresa y del servicio que pagó quien envía. Estos son los plazo
 | NACEX 19:00 H | Antes de las 19:00 del día laborable siguiente |
 | CTT Express | Con CTT e 24h, el día laborable siguiente a la recogida; con CTT e48h, antes de 48 horas |
 
-El plazo empieza a contar cuando la empresa recoge o admite el paquete, no cuando haces el pedido. En Correos, si quien envía lo deja en un punto de conveniencia de Correos o asociado, o en una Citypaq, el plazo no empieza hasta que el paquete se admite en la oficina, y si llega después de la hora límite del día, que depende de la provincia de origen, se suma un día. En los envíos con origen o destino en Canarias, Ceuta, Melilla o Andorra, Correos tampoco cuenta el tiempo de la tramitación aduanera.
+El plazo empieza a contar cuando la empresa recoge o admite el paquete, no cuando haces el pedido. En Correos, si quien envía lo deja en un punto de conveniencia de Correos o asociado, o en un Citypaq, el plazo no empieza hasta que el paquete se admite en la oficina, y si llega después de la hora límite del día, que depende de la provincia de origen, se suma un día. En los envíos con origen o destino en Canarias, Ceuta, Melilla o Andorra, Correos tampoco cuenta el tiempo de la tramitación aduanera.
 
 ## ¿Correos y GLS reparten paquetes los sábados y fines de semana?
 
@@ -68,7 +68,7 @@ La franja es el intervalo en el que la empresa calcula que llegará a tu casa, s
 
 Las demás no describen una franja en sus páginas de ayuda: cuenta con un día, no con una hora.
 
-Una franja es una estimación. GLS lo dice claro: la jornada del repartidor «puede variar en función del volumen de envíos o de la ruta de reparto del día». Moverla tampoco suele ser posible. En Correos Express, las opciones de Entrega flexible («gestionar envío») suelen estar abiertas mientras el envío está «en ruta a localidad de destino»; una vez en reparto, ya no puedes cambiarlas.
+Una franja es una estimación. GLS lo dice claro: la jornada del repartidor «puede variar en función del volumen de envíos o de la ruta de reparto del día». Moverla tampoco suele ser posible. En Correos Express, las opciones de Entrega flexible («gestionar envío») suelen estar disponibles mientras el envío está «en ruta a localidad de destino»; una vez en reparto, ya no puedes cambiarlas.
 
 Si quieres una hora fija, la paga quien envía. Con Paq Premium de Correos, quien lo lleva a la oficina elige entre cuatro franjas, de 9:00 a 12:00, de 12:00 a 15:00, de 15:00 a 18:00 o de 18:00 a 21:00, solo en capitales de provincia y en poblaciones con reparto de tarde; también puede fijar el día de entrega, y Correos guarda el envío hasta que toca llevarlo. La Entrega concertada de NACEX acuerda contigo una franja de al menos dos horas entre las 9:00 y las 19:00, con un suplemento de 9 € en las poblaciones con agencia NACEX y hasta 15 km a la redonda. Y con Amazon Fresh, en las zonas de Madrid, Barcelona, Valencia, Sevilla, Zaragoza y Guadalajara donde está disponible, la compra de supermercado llega el mismo día en la franja de dos horas que elijas tú. En [Peek](/) puedes añadir a tu calendario la franja que dé la empresa.
 
@@ -144,5 +144,5 @@ Eso sí: un locker que abres a cualquier hora solo se llena los días de reparto
 - [About Amazon España: Prime a mitad de precio para los jóvenes](https://www.aboutamazon.es/noticias/noticias-de-la-compania/amazon-prime-mitad-precio-los-jovenes) – entregas en fin de semana en determinados códigos postales
 - [About Amazon España: Amazon Lockers](https://www.aboutamazon.es/noticias/innovacion/amazon-lockers) – algunos lockers disponibles las 24 horas, siete días a la semana (2017)
 - [InPost: Atención al cliente, contacto y ayuda](https://www.inpost.es/contacta-con-nosotros) – reparto de lunes a viernes, sin festivos, Lockers 24 horas (leído el 14 de noviembre de 2026)
-- [DHL: ¿Qué significa el estado de mi envío?](https://www.dhl.de/de/privatkunden/hilfe-kundenservice/sendungsverfolgung/was-bedeutet-mein-sendungsstatus.html) – rutas sin terminar, sin contacto directo con el repartidor
+- [DHL Alemania: ¿Qué significa el estado de mi envío? (en alemán)](https://www.dhl.de/de/privatkunden/hilfe-kundenservice/sendungsverfolgung/was-bedeutet-mein-sendungsstatus.html) – rutas sin terminar, sin contacto directo con el repartidor
 :::

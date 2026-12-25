@@ -4,7 +4,7 @@ description: Horaires de livraison Colissimo (aucun horaire publié, e-mail 24 h
 slug: a-quelle-heure-livre-colissimo
 picture: Une horloge qui marque huit heures du soir sous un croissant de lune, un calendrier aux week-ends marqués, une camionnette phares allumés, et Pip qui regarde par la fenêtre.
 published: 2026-10-14
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 La Poste ne publie aucun horaire de livraison pour Colissimo, mais envoie un e-mail 24 h avant le passage ; Colissimo et Chronopost livrent aussi le samedi en métropole, Chronopost à une heure qui dépend de l'option choisie par l'expéditeur (par exemple avant 13 h avec Chrono 13, ou avant 10 h avec Chrono 10 selon le code postal). Colis Privé livre de 8 h à 19 h et GLS de 8 h à 18 h du lundi au vendredi ; en Belgique, bpost livre le samedi en point d'enlèvement ou distributeur (8 h à 17 h) et le dimanche à domicile (9 h à 19 h) quand la boutique a un accord.
@@ -60,7 +60,7 @@ Un créneau reste une estimation : bpost annonce que 95 % des colis arrivent dan
 
 Une heure précise, ça se paie. À La Poste suisse, la distribution matinale (du mardi au samedi, de 7 h à 9 h) coûte CHF 7.– et la distribution du soir (du lundi au vendredi, de 16 h 30 à 21 h) CHF 7.90. Sur [Peek](/), un créneau donné par le transporteur peut être ajouté à ton agenda.
 
-Pour les transporteurs français, Peek affiche ce que leur suivi annonce. Ceux de Colissimo, DPD France, GLS, Colis Privé et Mondial Relay lui donnent au mieux une date prévue, sans heure : même le créneau Predict de DPD France n'apparaît pas dans Peek. Chronopost peut donner un créneau de rendez-vous : le jour de la livraison, Peek commence alors ses vérifications rapprochées une demi-heure avant son début, au plus tôt à 6 h locales. Une fois le colis en livraison, Peek ne garde que des heures annoncées pour le jour même : une simple date disparaît, puisque le colis arrive aujourd'hui.
+Pour les transporteurs français, Peek affiche ce que leur suivi annonce. Colissimo, DPD France, GLS, Colis Privé et Mondial Relay lui donnent au mieux une date prévue, sans heure : même le créneau Predict de DPD France n'apparaît pas dans Peek. Chronopost peut donner un créneau de rendez-vous : le jour de la livraison, Peek commence alors ses vérifications rapprochées une demi-heure avant son début, au plus tôt à 6 h locales. Une fois le colis en livraison, Peek ne garde que des heures annoncées pour le jour même : une simple date disparaît, puisque le colis arrive aujourd'hui.
 
 ## Colis en cours de livraison : pourquoi toujours rien à 20 h ?
 
@@ -71,14 +71,14 @@ Chez Colissimo, Peek passe le colis « En livraison » dès le scan `Votre colis
 :::journey
 - warehouse | Dépôt | Trié et chargé dans la camionnette.
 - truck | En cours de livraison | Du premier au dernier arrêt, toute la journée.
-- home | Ta porte | À n'importe quelle heure, jusqu'à la dernière du transporteur.
+- home | Ta porte | À n'importe quelle heure, jusqu'à l'heure limite du transporteur.
 :::
 
-Les heures tardives sont normales : la distribution du soir de La Poste suisse va jusqu'à 21 h. Un colis livré à 20 h 30, c'est une journée normale. Pour le sens de chaque statut du suivi, lis [les étapes du suivi d'un colis](guide:tracking-statuses).
+Les heures tardives sont normales : la distribution du soir de La Poste suisse va jusqu'à 21 h. Un colis livré à 20 h 30, ça n'a rien d'anormal. Pour le sens de chaque statut du suivi, lis [les étapes du suivi d'un colis](guide:tracking-statuses).
 
 Chez Mondial Relay, `Colis en route vers le point de livraison` ne parle pas de chez toi quand le colis est à retirer en Point Relais : il roule vers le Point Relais.
 
-Parfois, la tournée n'est pas finie. DHL, en Allemagne, cite un livreur malade ou arrivé au bout de son temps de travail, une route fermée ou un accident. Le colis repart alors en général le jour ouvrable suivant, et le suivi le montre :
+Parfois, la tournée ne va pas jusqu'au bout. DHL, en Allemagne, cite un livreur malade ou arrivé au bout de son temps de travail, une route fermée ou un accident. Le colis repart alors en général le jour ouvrable suivant, et le suivi le montre :
 
 - **Chronopost :** le suivi peut afficher `Livraison reportée de 24h` : le dépôt garde le colis un jour sans tenter de le livrer, puis la livraison reprend d'elle-même.
 - **DHL :** en Allemagne, le message dit que la livraison n'a pas été possible aujourd'hui et qu'un nouvel essai aura lieu le jour ouvrable suivant.
@@ -88,7 +88,7 @@ Parfois, la tournée n'est pas finie. DHL, en Allemagne, cite un livreur malade 
 Appeler le soir même ne sert pas à grand-chose : DHL, par exemple, indique qu'on ne peut pas joindre ses livreurs directement, et le prochain passage a lieu en général le jour ouvrable suivant.
 
 :::steps
-- Regarde l'heure | Avant la dernière heure du transporteur, ce n'est pas encore un retard.
+- Regarde l'heure | Avant l'heure limite du transporteur, ce n'est pas encore un retard.
 - Lis le suivi | Cherche un créneau, une nouvelle date ou un avis de passage.
 - Attends un jour ouvrable | Laisse sa chance à la tournée suivante.
 - Puis demande | Contacte le vendeur ou le transporteur une fois son délai passé.
@@ -133,7 +133,7 @@ Un piège : une consigne ouverte jour et nuit n'est remplie que les jours de liv
 - [Colis Privé : J'ai eu un avis de passage](https://colisprive.fr/aide/jai-eu-un-avis-de-passage/) – relais proche, ou seconde présentation au choix (lu le 9 novembre 2026)
 - [GLS France : Aide à la réception](https://gls-group.com/FR/fr/recevoir-colis/aide/) – du lundi au vendredi de 8 h à 18 h, FlexDeliveryService, avis de passage et uni-track.fr, Relais GLS et ses horaires, 8 jours ouvrés (lu le 9 novembre 2026)
 - [Relais Colis : Date et heure de ma livraison à domicile](https://relaiscolis.com/faq/question/comment-connaitre-la-date-et-lheure-de-ma-livraison-a-domicile) – rendez-vous par e-mail ou par téléphone (lu le 9 novembre 2026)
-- [DPD France : Quand serai-je informé de mon créneau ?](https://www.dpd.com/fr/en/faq/quand-serai-je-informee-de-mon-creneau-horaire-de-livraison/) – date prévue dès la prise en charge, créneau le jour même, aucun créneau sans Predict
+- [DPD France : Quand serai-je informé de mon créneau ?](https://www.dpd.com/fr/fr/faq/quand-serai-je-informee-de-mon-creneau-horaire-de-livraison/) – date prévue dès la prise en charge, créneau le jour même, aucun créneau sans Predict
 - [DPD France : Livraison à domicile Predict](https://www.dpd.com/fr/fr/expedier-des-colis/domicile-predict/) – créneau, Pickup, voisin, autre date
 - [Mondial Relay Belgique : Jours de passage du livreur au Point Relais](https://www.mondialrelay.be/fr-be/faq/recevoir-un-colis/quels-sont-les-jours-ou-le-livreur-passe-au-point-relais-pour-y-deposer-les-colis/) – du mardi au samedi, ni dimanche, ni lundi, ni jours fériés
 - [Mondial Relay Belgique : Lockers](https://www.mondialrelay.be/fr-be/consignes-lockers/) – 24 heures sur 24 et 7 jours sur 7

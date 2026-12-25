@@ -1,6 +1,6 @@
 ---
 title: Tracking iMile: codici, stati e consegna in Italia
-description: Tracking iMile in Italia: com'è fatto il codice, cosa vogliono dire gli stati in inglese, quanti tentativi fa, come fare reclamo e il numero del servizio clienti.
+description: Tracking iMile in Italia: com'è fatto il codice, cosa vogliono dire gli stati, quanti tentativi fa, come fare reclamo e il numero del servizio clienti.
 slug: imile-tracking
 published: 2026-10-22
 updated: 2026-12-26
@@ -10,47 +10,47 @@ iMile è una società di consegne per l'e-commerce, fondata a Dubai nel 2017. Po
 
 ## Codice di tracking iMile: com'è fatto
 
-iMile non pubblica esempi di codice. Queste sono le forme che hanno i suoi pacchi, con cifre inventate:
+iMile non pubblica esempi di codice. Questi sono i formati che si vedono sui suoi pacchi, con cifre inventate:
 
 | Codice | Di chi è |
 | --- | --- |
 | `IM06010000000000` | IM, 0601 e dieci cifre: iMile. |
 | `IM00000000000000` | IM e 14 cifre: anche questo è iMile. |
 | `6010125000000` | 13 cifre che iniziano con 6, e le sei successive hanno la forma di una data (mese, giorno, anno): il numero di spedizione di iMile. |
-| `49000000000000` | 14 cifre che iniziano con 49: un formato che si trova sui pacchi iMile in Italia. Anche DPD, BRT e Chronopost usano 14 cifre, quindi la forma da sola non basta, ma Peek chiede anche a iMile. |
-| `3000000000000` | 13 cifre che iniziano con 3: spesso di iMile, ma anche FAN Courier e altri corrieri usano codici di 13 cifre che iniziano con 3. La forma da sola non basta: Peek chiede a iMile insieme a loro. |
-| `2000000000000` | Altri codici di 13 cifre: non corrispondono a nessuna forma di iMile. Li usano Delhivery, Yunda e Korea Post. |
+| `49000000000000` | 14 cifre che iniziano con 49: un formato che si trova sui pacchi iMile in Italia. Anche DPD, BRT e Chronopost usano 14 cifre, quindi il formato da solo non basta, ma Peek chiede anche a iMile. |
+| `3000000000000` | 13 cifre che iniziano con 3: spesso di iMile, ma anche FAN Courier e altri corrieri usano codici di 13 cifre che iniziano con 3. Il formato da solo non basta: Peek chiede a iMile insieme a loro. |
+| `2000000000000` | Altri codici di 13 cifre: non corrispondono a nessun formato di iMile. Li usano Delhivery, Yunda e Korea Post. |
 | `LP00000000000000` | Non è iMile ma [Cainiao](carrier:cainiao), il riferimento logistico di AliExpress. |
 
 Sulla pagina di tracciamento di iMile scrivi il codice sotto «TYPE YOUR ORDER NUMBER»; la cronologia compare sotto «ORDER STATUS». Se iMile non conosce il codice, il riquadro resta vuoto, senza messaggi di errore. Se il codice non lo trovi, leggi [dove trovare il codice di tracking](guide:find-tracking-number) e poi chiedilo al negozio.
 
 ## Stati del tracking iMile: cosa vogliono dire
 
-Le scansioni di iMile sono in inglese, così come le legge Peek. Tra le parentesi 【】 c'è il nome di un centro iMile o il codice di un aeroporto: sul tuo pacco vedrai altri luoghi. Le righe più comuni, nell'ordine in cui arrivano:
+Se usi Peek in italiano, trovi in italiano le scansioni più comuni (qui seguite dall'inglese di iMile); le altre restano in inglese. Tra le parentesi 【】 c'è il nome di un centro iMile o il codice di un aeroporto: sul tuo pacco vedrai altri luoghi. Le righe più comuni, nell'ordine in cui arrivano:
 
 | iMile scrive | Cosa vuol dire per te |
 | --- | --- |
-| `Order submitted, pending to receive.` | Il venditore ha creato la spedizione. iMile non ha ancora il pacco. |
-| `Your order has been picked up.` | iMile l'ha ritirato dal mittente. |
-| `【IST】The flight has taken off.` | È partito in aereo; il codice è l'aeroporto di partenza. |
-| `【RUH】Flight Arrived - Waiting for customs clearance.` | È atterrato e aspetta la dogana. |
-| `Clearance Processing` | La dogana lo sta controllando. |
-| `【Milan center】Your order has been received.` | È arrivato al primo centro iMile nel paese di destinazione (nell'esempio, Milano). |
-| `Your order has been shipped from 【Milan center】.` | È partito verso il centro successivo o la sede che consegna. |
+| `Ordine inviato, in attesa di ricezione.` (`Order submitted, pending to receive.`) | Il venditore ha creato la spedizione. iMile non ha ancora il pacco. |
+| `Il tuo ordine è stato ritirato.` (`Your order has been picked up.`) | iMile l'ha ritirato dal mittente. |
+| `Il volo è decollato.` (`【IST】The flight has taken off.`) | È partito in aereo; il codice è l'aeroporto di partenza. |
+| `Volo arrivato - In attesa di sdoganamento.` (`【RUH】Flight Arrived - Waiting for customs clearance.`) | È atterrato e aspetta la dogana. |
+| `In dogana` (`Clearance Processing`) | La dogana lo sta controllando. |
+| `Il tuo ordine è stato ricevuto presso …` (`【Milan center】Your order has been received.`) | È arrivato al primo centro iMile nel paese di destinazione (nell'esempio, Milano). |
+| `Il tuo ordine è stato spedito da …` (`Your order has been shipped from 【Milan center】.`) | È partito verso il centro successivo o la sede che consegna. |
 | `Parcel is currently being processed.` | È nella sede che consegna nella tua zona. |
-| `Our delivery associate is out for delivery.` | È in consegna oggi. |
-| `User not at home` | Il tentativo non è riuscito: è il motivo indicato dal corriere. |
-| `Delivery attempt finished,return to Local logistics company warehouse.` | Dopo il tentativo fallito, il pacco torna in sede. |
+| `Il nostro addetto alle consegne è fuori per la consegna e ti raggiungerà a breve.` (`Our delivery associate is out for delivery.`) | È in consegna oggi. |
+| `Utente non a casa` (`User not at home`) | Il tentativo non è riuscito: è il motivo indicato dal corriere. |
+| `Tentativo di consegna terminato, restituire al magazzino della società logistica locale.` (`Delivery attempt finished,return to Local logistics company warehouse.`) | Dopo il tentativo fallito, il pacco torna in sede. |
 | `The delivery method has been confirmed with the recipient as Self-Pickup.` | Dopo il tentativo fallito hai scelto di ritirare tu il pacco. Non si è ancora mosso. |
 | `The parcel has been delivered to …. Please collect your parcel promptly at … using your pickup code.` | Ti aspetta nel punto di ritiro indicato nella riga, all'indirizzo che riporta: ritiralo con il tuo codice. «Delivered» vuol dire consegnato a quel punto, non a te; Peek mostra «Pronto per il ritiro». |
 | `【Contact Error】need to return.` | Il corriere non è riuscito a contattarti e parte il reso. |
-| `Your order has been delivered successfully.` | Consegnato. |
-| `Order delivery failed, returning to sender.` | Sta tornando al mittente. |
-| `【Milan Transit Center】Shipment returned to origin.` | È di nuovo nelle mani del mittente. |
+| `Il tuo ordine è stato consegnato con successo.` (`Your order has been delivered successfully.`) | Consegnato. |
+| `Consegna del pacco non riuscita; verrà reso al mittente.` (`Order delivery failed, returning to sender.`) | Sta tornando al mittente. |
+| `Spedizione restituita all'origine.` (`【Milan Transit Center】Shipment returned to origin.`) | È di nuovo nelle mani del mittente. |
 
-Sui pacchi europei la prima riga compare come `Order Submited.`: l'errore di battitura è di iMile, come in `Your order has assigned delivery drvier.`, che indica il corriere assegnato prima che il furgone parta. `Shipment is scheduled to` seguito da una data tra parentesi quadre vuol dire che è stato fissato un giorno di consegna. `Scheduled Delivery`, tra un giro di consegna e la fine del tentativo o il giro successivo, riprogramma la consegna senza indicare il giorno: il pacco non si muove e Peek lascia lo stato com'era.
+Sui pacchi europei la prima riga in inglese è `Order Submited.`: l'errore di battitura è di iMile, come in `Your order has assigned delivery drvier.`, cioè il corriere è assegnato ma il furgone non è ancora partito. `La spedizione è prevista per il giorno` (`Shipment is scheduled to`) seguito da una data tra parentesi quadre vuol dire che è stato fissato un giorno di consegna. `Scheduled Delivery`, tra un giro di consegna e la fine del tentativo o il giro successivo, riprogramma la consegna senza indicare il giorno: il pacco non si muove e Peek lascia lo stato com'era.
 
-Altri motivi che il corriere può indicare, oltre a `User not at home`: `wrong address` (o, con il dettaglio di iMile tra parentesi, `Wrong Address(Insufficient address details)`: nell'indirizzo mancano dei dati), `switch off`, `Customer Wants to Change Location`, `Route not completed`, `Traffic, Strike, Bad weather`, una riga che inizia con «failed to schedule due to» e indica un motivo tra parentesi quadre, come «noanswer» (il corriere non è riuscito a concordare la consegna con te), e `The driver failed to deliver due to shop(building) closure, we will try to deliver again.` Anche `Lost order` può comparire come motivo durante un giro di consegna: da solo non vuol dire che il pacco sia perso, guarda le scansioni successive. Per i pacchi fermi in dogana c'è la [guida alla dogana](guide:customs).
+Altri motivi che il corriere può indicare, oltre a `Utente non a casa`: `wrong address`, indirizzo sbagliato (o, con il dettaglio di iMile tra parentesi, `Wrong Address(Insufficient address details)`: nell'indirizzo mancano dei dati), `switch off` (telefono spento), `Customer Wants to Change Location` (il cliente vuole un altro luogo), `Giro non ultimato` (`Route not completed`), `Traffico, Sciopero, Maltempo` (`Traffic, Strike, Bad weather`), una riga che inizia con «failed to schedule due to» e indica un motivo tra parentesi quadre, come «noanswer» (il corriere non è riuscito a concordare la consegna con te), e `The driver failed to deliver due to shop(building) closure, we will try to deliver again.` (negozio o edificio chiuso, riproveranno). Anche `Lost order` («ordine smarrito») può comparire come motivo durante un giro di consegna: da solo non vuol dire che il pacco sia perso, guarda le scansioni successive. Per i pacchi fermi in dogana c'è la [guida alla dogana](guide:customs).
 
 ## Consegna iMile in Italia: tentativi, giacenza e ritiro
 
@@ -58,11 +58,11 @@ Altri motivi che il corriere può indicare, oltre a `User not at home`: `wrong a
 
 **Tentativi.** La Carta prevede «di norma, fino a due tentativi di consegna, ove le circostanze operative lo consentano». Tra i casi che iMile gestisce elenca indirizzo incompleto, destinatario assente, consegna rifiutata e luogo di consegna non accessibile.
 
-**Tempi.** Per il 2026 iMile si dà come obiettivo il primo tentativo entro 2 giorni lavorativi dalla presa in carico per almeno il 99% dei pacchi nell'Italia continentale, ed entro 3 giorni lavorativi per almeno il 96% in Sicilia, Sardegna e altre aree che indica iMile. Sono obiettivi: la Carta dice che i tempi di consegna sono indicativi e non sono una garanzia.
+**Tempi.** Per il 2026 iMile si dà come obiettivo il primo tentativo entro 2 giorni lavorativi dalla presa in carico per almeno il 99% dei pacchi nell'Italia continentale, ed entro 3 giorni lavorativi per almeno il 96% in Sicilia, Sardegna e altre aree indicate da iMile. Sono obiettivi: la Carta dice che i tempi di consegna sono indicativi e non sono una garanzia.
 
 **Giacenza e ritiro.** iMile «non dispone di sportelli, punti vendita o altri locali aperti al pubblico», e la sede legale non è un punto di assistenza. La Carta non parla di punti di ritiro né di quanti giorni resta in giacenza un pacco non consegnato: dice solo che le spedizioni non consegnabili si gestiscono secondo le sue procedure operative. Il resto lo raccontano le scansioni: il motivo del corriere, il ritorno in sede e poi un nuovo giro, `【Contact Error】need to return.` oppure, se hai scelto di ritirarlo tu, una riga con il punto di ritiro dove ti aspetta (vedi sopra). Vedi anche [consegna fallita](guide:missed-delivery).
 
-**Avvisi e prova di consegna.** iMile manda notifiche via e-mail sullo stato della consegna «ove previste dal servizio» e raccoglie la prova di consegna «ove prevista»: firme, codici PIN o foto del luogo di consegna, secondo l'informativa sulla privacy. Sulla pagina di tracciamento c'è una vista della prova di consegna che ti chiede di confermare di essere la persona autorizzata.
+**Avvisi e prova di consegna.** iMile manda notifiche via e-mail sullo stato della consegna «ove previste dal servizio» e raccoglie la prova di consegna «ove prevista»: firme, codici PIN o foto del luogo di consegna, secondo l'informativa sulla privacy. Sulla pagina di tracciamento puoi aprire la prova di consegna, confermando di essere la persona autorizzata.
 
 **Niente pagamenti alla consegna.** La Carta dice che iMile non fa contrassegno e «non richiede ai destinatari alcun pagamento al momento della consegna». Tienilo a mente se ti arriva un SMS che chiede soldi per un pacco iMile: leggi la guida sugli [SMS truffa](guide:delivery-scam-texts).
 
@@ -72,11 +72,11 @@ Altri motivi che il corriere può indicare, oltre a `User not at home`: `wrong a
 
 ## Pacco iMile fermo, smarrito o restituito
 
-**Nessun tracking.** Finché c'è solo `Order submitted, pending to receive.`, il negozio ha creato l'etichetta ma forse non ha ancora consegnato il pacco. Chiedigli quando l'ha spedito.
+**Nessun tracking.** Finché c'è solo `Ordine inviato, in attesa di ricezione.`, il negozio ha creato l'etichetta ma forse non ha ancora consegnato il pacco. Chiedigli quando l'ha spedito.
 
 **Fermo da giorni.** I pacchi dalla Cina restano spesso senza novità tra il volo, la dogana e il primo centro in Italia. Lo spieghiamo in [pacchi dalla Cina](guide:tracking-from-china) e in [tracking che non si aggiorna](guide:tracking-not-updating).
 
-**Dogana e oneri.** Sugli acquisti online spediti da fuori UE, come dalla Cina, dal 1° novembre 2026 l'UE applica la tassa di gestione di 2 € per voce, a qualunque valore, oltre al dazio (3 € per voce sui pacchi fino a 150 €). iMile non dice come si pagano dazio, IVA e tassa sui suoi pacchi: se erano già compresi nel prezzo, lo sa il negozio. Cosa si paga e quando, nella [guida alla dogana](guide:customs).
+**Dogana e oneri.** Sugli acquisti online spediti da fuori UE, come dalla Cina, dal 1° novembre 2026 l'UE applica una tassa di gestione di 2 € per tipo di prodotto, qualunque sia il valore, oltre al dazio (3 € per tipo di prodotto sui pacchi fino a 150 €). iMile non dice come si pagano dazio, IVA e tassa sui suoi pacchi: se erano già compresi nel prezzo, lo sa il negozio. Cosa si paga e quando, nella [guida alla dogana](guide:customs).
 
 **Consegnato ma non ce l'hai.** Guarda la prova di consegna sulla pagina di iMile, controlla cassetta, portineria e vicini, poi scrivi a iMile e al negozio. Altri consigli in [pacco consegnato ma non ricevuto](guide:delivered-not-received).
 
@@ -84,7 +84,7 @@ Altri motivi che il corriere può indicare, oltre a `User not at home`: `wrong a
 
 **Conciliazione e AGCOM.** Se la risposta non ti soddisfa o non arriva entro 45 giorni, puoi chiedere la conciliazione: è gratuita, si fa con il modulo scaricabile dalla pagina Conciliazione di iMile e di norma si chiude entro 60 giorni. Se non porta a un accordo, puoi rivolgerti all'AGCOM entro 90 giorni dalla fine della conciliazione.
 
-**Rimborso.** Il contratto di trasporto è tra iMile e il negozio, quindi il rimborso o un nuovo invio chiedili al venditore. Vedi [pacco smarrito](guide:lost-parcel) e, dopo `Order delivery failed, returning to sender.`, [pacco restituito al mittente](guide:returned-to-sender).
+**Rimborso.** Il contratto di trasporto è tra iMile e il negozio, quindi il rimborso o un nuovo invio chiedili al venditore. Vedi [pacco smarrito](guide:lost-parcel) e, dopo `Consegna del pacco non riuscita; verrà reso al mittente.`, [pacco restituito al mittente](guide:returned-to-sender).
 
 ## iMile Italia: contatti e numero di telefono
 
@@ -100,17 +100,17 @@ La Carta dice che iMile aiuta gli utenti fragili ad accedere alle informazioni e
 
 ## Tracking iMile con Peek
 
-[Peek](/) riconosce subito i codici `IM0601…` come iMile. Per gli altri codici IM di 14 cifre, per quelli di 14 cifre che iniziano con 49 e per quelli di 13 cifre che iniziano con 6 o con 3, che usano anche altri corrieri, la forma da sola non basta: incollalo lo stesso, Peek segue più di 5.500 corrieri. Quando lo aggiungi, Peek chiede ai corrieri che usano codici così, compreso iMile per quelli che iniziano con 49 e per quelli che iniziano con 6 e hanno la forma di una data, e mostra «iMile ha questo pacco.» quando iMile lo conosce. Se nessuno risponde ancora o esce il corriere sbagliato, scegli iMile con «Cambia». Funzionano anche i link della pagina di tracciamento di imile.com (`/track?waybillNo=`).
+[Peek](/) riconosce subito i codici `IM0601…` come iMile. Per gli altri codici IM di 14 cifre, per quelli di 14 cifre che iniziano con 49 e per quelli di 13 cifre che iniziano con 6 o con 3, che usano anche altri corrieri, il formato da solo non basta: incollali lo stesso, Peek segue più di 5.500 corrieri. Quando lo aggiungi, Peek chiede ai corrieri che usano codici così, compreso iMile per quelli che iniziano con 49 e per quelli che iniziano con 6 e hanno la forma di una data, e mostra «iMile ha questo pacco.» quando iMile lo conosce. Se nessuno risponde ancora o esce il corriere sbagliato, scegli iMile con «Cambia». Funzionano anche i link della pagina di tracciamento di imile.com (`/track?waybillNo=`).
 
-Peek legge il tracking di iMile in inglese. Mostra lo stato, la cronologia con il centro o la città di ogni scansione su una mappa e il paese di destinazione, con gli orari letti sull'ora di quel paese e mostrati nel fuso orario del tuo dispositivo. Se il pacco lascia la Cina con Cainiao per conto di iMile, Peek aggiunge in testa le scansioni precedenti di Cainiao: ritiro, smistamento, esportazione, volo e importazione.
+Peek mostra lo stato, la cronologia con il centro o la città di ogni scansione su una mappa e il paese di destinazione, con gli orari letti come ora locale di quel paese e mostrati nel fuso orario del tuo dispositivo. Se il pacco lascia la Cina con Cainiao per conto di iMile, Peek aggiunge in testa le scansioni precedenti di Cainiao: ritiro, smistamento, esportazione, volo e importazione.
 
-Peek mostra come data prevista il giorno fissato dall'ultima riga `Shipment is scheduled to`, fino a un tentativo fallito, un problema, l'arrivo in un punto di ritiro, la consegna, un reso o una scansione successiva a quel giorno. A pacco aperto o nel giorno di consegna con notifiche attive, Peek controlla fino a ogni 10 minuti, fino a ogni 2 quando il pacco è in consegna (il giorno stesso, dalle 6.00 ora locale e finché risponde il tracking di iMile; quando rispondono solo i servizi di tracciamento, ogni ora, ogni 3 ore dopo un giorno senza novità e fino a ogni 15 minuti quel giorno); altrimenti ogni ora. Può avvisarti con «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Dopo due giorni senza novità, o dopo 12 ore se il pacco è ancora su «Etichetta creata» o «Preso in carico», Peek controlla solo una volta all'ora, e ogni 6 ore dopo sette giorni senza novità su «Etichetta creata». Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Non può contattare iMile o il negozio al posto tuo.
+Peek mostra come data prevista il giorno fissato dall'ultima riga `La spedizione è prevista per il giorno`, fino a un tentativo fallito, un problema, l'arrivo in un punto di ritiro, la consegna, un reso o una scansione successiva a quel giorno. Finché risponde il tracking di iMile, Peek controlla il pacco ogni ora, e fino a ogni 10 minuti mentre lo hai aperto o nel giorno di consegna con notifiche attive; il giorno in cui il pacco va in consegna, dalle 6.00 ora locale, quei 10 minuti diventano 2. Quando rispondono solo i servizi di tracciamento, controlla ogni ora, ogni 3 ore dopo un giorno senza novità e fino a ogni 15 minuti il giorno in cui il pacco va in consegna. Può avvisarti con «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Dopo due giorni senza novità, o dopo 12 ore se il pacco è ancora su «Etichetta creata» o «Preso in carico», Peek controlla solo una volta all'ora, e ogni 6 ore dopo sette giorni senza novità su «Etichetta creata». Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Non può contattare iMile o il negozio al posto tuo.
 
 ## Domande sul tracking iMile
 
 ### Dov'è il mio pacco iMile?
 
-L'ultima scansione dice a che punto è, e il centro tra parentesi 【】 dove si trova. Con `Our delivery associate is out for delivery.` dovrebbe arrivare oggi; se dopo compare un motivo del corriere, il tentativo non è riuscito.
+L'ultima scansione dice a che punto è, e il centro tra parentesi 【】 dove si trova. Con `Il nostro addetto alle consegne è fuori per la consegna e ti raggiungerà a breve.` dovrebbe arrivare oggi; se dopo compare un motivo del corriere, il tentativo non è riuscito.
 
 ### Chi consegna i pacchi iMile in Italia?
 
@@ -141,5 +141,5 @@ Scrivi a servizioclienti.it@imile.me, usa il modulo online o chiama lo 02 8126 0
 - [iMile: Track Your Shipment](https://www.imile.com/en/track) – pagina di tracciamento, riquadro vuoto, vista della prova di consegna
 - [iMile: iMile Chat](https://help.imile.com/) – assistente virtuale in italiano
 - [Commissione europea: EU Customs Reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – tassa di gestione di 2 € dal 1° novembre 2026, dazio di 3 € per voce fino a 150 €
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – forme dei codici, stati, cosa mostra Peek, righe di iMile nei tracking di Techlink e Shouwu
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – formati dei codici, stati, cosa mostra Peek, righe di iMile nei tracking di Techlink e Shouwu
 :::

@@ -3,14 +3,14 @@ title: Rastreo J&T Express México: guías JMX, teléfono y contacto
 description: Rastrea tu paquete en J&T Express México: número de guía JMX, últimos 4 dígitos del teléfono, estados, entrega Ocurre, reclamaciones en 30 días y contacto.
 slug: rastreo-jt-express-mexico
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
-J&T Express México (operada legalmente por *Conejo Corriendo, S. de R.L. de C.V.* en la Ciudad de México) es la división mexicana de la red internacional J&T Express fundada en 2015. En México transporta pedidos de comercio electrónico y envíos nacionales de hasta 30 kg, con hubs y centros de clasificación operando los 365 días del año y más de 150 Puntos de Venta, con entrega a domicilio o servicio *Ocurre* donde hay cobertura. Puedes consultar un paquete en la [página de rastreo de J&T Express México](https://www.jtexpress.mx/trajectoryQuery) o pegar el número de guía en el campo superior.
+J&T Express México (operada legalmente por *Conejo Corriendo, S. de R.L. de C.V.* en la Ciudad de México) es la división mexicana de la red internacional J&T Express fundada en 2015. En México transporta pedidos de comercio electrónico y envíos nacionales de hasta 30 kg, con hubs y centros de clasificación que operan los 365 días del año y más de 150 Puntos de Venta, con entrega a domicilio o servicio *Ocurre* donde hay cobertura. Puedes consultar un paquete en la [página de rastreo de J&T Express México](https://www.jtexpress.mx/trajectoryQuery) o pegar el número de guía en la casilla de arriba.
 
 ## Número de guía J&T Express México: formato JMX y verificación telefónica
 
-Tu número de guía aparece en el correo de envío de la tienda online, en el detalle del pedido del marketplace o en el comprobante de entrega en punto de venta. Las guías de J&T Express México tienen 15 caracteres: `JMX` seguido de 12 dígitos:
+Tu número de guía aparece en el correo de envío de la tienda en línea, en el detalle del pedido del marketplace o en el comprobante que recibiste al dejar el paquete en un Punto de Venta. Las guías de J&T Express México tienen 15 caracteres: `JMX` seguido de 12 dígitos:
 
 | Formato (inventado) | Qué es |
 | --- | --- |
@@ -43,7 +43,7 @@ Según las páginas de [Servicios](https://www.jtexpress.mx/service), [Productos
 
 ## Paquete J&T Express México retrasado, dañado o extraviado
 
-En compras por internet, el contrato con J&T Express México pertenece al vendedor, quien tramita reembolsos, reenvíos o cambios (la cláusula 3.4 indica que J&T no está obligado a aceptar instrucciones especiales una vez recibido el paquete).
+En compras por internet, el contrato con J&T Express México lo tiene el vendedor, quien tramita reembolsos, reenvíos o cambios (la cláusula 3.4 indica que J&T no está obligado a aceptar instrucciones especiales una vez recibido el paquete).
 
 **Daños visibles y plazo de 30 días para reclamar.** Conforme a la cláusula 9 de los [Términos y condiciones](https://www.jtexpress.mx/information/termsAndAgreement):
 
@@ -68,15 +68,15 @@ Canales publicados en los [Términos y condiciones](https://www.jtexpress.mx/inf
 
 ## Rastrear un paquete de J&T Express México en Peek
 
-[Peek](/) reconoce automáticamente las guías `JMX` de 15 caracteres (`JMX482917364058`, dígitos inventados) como J&T Express Mexico con alta confianza, además de enlaces pegados de `jtexpress.mx/trajectoryQuery?waybillNo=`. Si alguna vez necesitas elegirlo manualmente, pulsa «Cambiar» al añadir o «Cambiar transportista» en la pantalla del paquete (buscar «J&T Express México» o «JT Express Mexico» también lo encuentra).
+[Peek](/) reconoce automáticamente las guías `JMX` de 15 caracteres (`JMX482917364058`, dígitos inventados) como de J&T Express México, y también los enlaces pegados de `jtexpress.mx/trajectoryQuery?waybillNo=`. Si alguna vez necesitas elegirlo a mano, toca «Cambiar» al añadir el paquete o «Cambiar transportista» en su pantalla (lo encuentras buscando «J&T Express México» o «JT Express Mexico»).
 
-Peek muestra para J&T Express Mexico un campo opcional «Últimos 4 dígitos del número de teléfono», con la línea «J&T Express Mexico solo muestra los escaneos con los últimos 4 dígitos del teléfono del destinatario o del remitente. Se guardan con este paquete y solo se envían a J&T Express Mexico.» J&T rechaza los dígitos que no son los del paquete. Sin ellos, Peek sigue el paquete a través de servicios de seguimiento y, una vez que ha consultado, la página del paquete dice «J&T Express Mexico muestra los escaneos con los últimos 4 dígitos del teléfono del destinatario o del remitente.» con «Añadir los dígitos».
+Peek muestra para J&T Express México un campo opcional «Últimos 4 dígitos del número de teléfono», con la línea «J&T Express Mexico solo muestra los escaneos con los últimos 4 dígitos del teléfono del destinatario o del remitente. Se guardan con este paquete y solo se envían a J&T Express Mexico.» J&T rechaza los dígitos que no son los del paquete. Sin ellos, Peek sigue el paquete a través de servicios de seguimiento y, una vez que ha consultado, la página del paquete dice «J&T Express Mexico muestra los escaneos con los últimos 4 dígitos del teléfono del destinatario o del remitente.» con «Añadir los dígitos».
 
-Cuando J&T Express México responde, Peek pide los escaneos en inglés o chino si es el idioma de tu app, y en español en los demás casos. Muestra la etiqueta de J&T seguida de su frase, que puede incluir el nombre del repartidor, su teléfono o quién recibió el paquete, con el centro o la ciudad de cada escaneo y su hora en el reloj de tu dispositivo. También guarda la ciudad de destino y quién firmó. El rastreador de J&T no da fecha estimada de entrega ni peso.
+Cuando J&T Express México responde, Peek pide los escaneos en inglés o chino si es el idioma de tu app, y en español en los demás casos. Muestra la etiqueta de J&T seguida de su frase, que puede incluir el nombre del repartidor, su teléfono o quién recibió el paquete, con el centro o la ciudad de cada escaneo y su hora en la zona horaria de tu dispositivo. También guarda la ciudad de destino y quién firmó. El rastreador de J&T no da fecha estimada de entrega ni peso.
 
-Mientras tengas el paquete abierto en Peek, o el día de su entrega con las notificaciones activadas, Peek revisa hasta cada 10 minutos, y cada 2 minutos desde las 6:00, hora de Ciudad de México, el día en que J&T Express México marca el paquete en reparto, mientras el rastreador de J&T Express México responda. Si no, revisa cada hora. El día de entrega, tras unas horas sin novedades, Peek comprueba con menos frecuencia. Tras 12 horas solo en «Etiqueta creada» o «Admitido por el transportista», o dos días sin novedades, revisa cada hora sigas como sigas el paquete, y cada 6 horas tras siete días en «Etiqueta creada». Cuando el rastreador de J&T Express México no responde y Peek sigue el paquete solo a través de servicios de seguimiento, revisa cada hora, cada 3 horas tras un día sin novedades y hasta cada 15 minutos el día en que el paquete sale a reparto. Cuando las notificaciones del paquete están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto.
+Mientras tengas el paquete abierto en Peek, o el día de su entrega con las notificaciones activadas, Peek revisa hasta cada 10 minutos, y cada 2 minutos desde las 6:00, hora de Ciudad de México, el día en que J&T Express México marca el paquete en reparto, mientras el rastreador de J&T Express México responda. Si no, revisa cada hora. El día de entrega, tras unas horas sin novedades, Peek comprueba con menos frecuencia. Tras 12 horas solo en «Etiqueta creada» o «Admitido por el transportista», o dos días sin novedades, revisa cada hora aunque lo tengas abierto, y cada 6 horas tras siete días en «Etiqueta creada». Cuando el rastreador de J&T Express México no responde y Peek sigue el paquete solo a través de servicios de seguimiento, revisa cada hora, cada 3 horas tras un día sin novedades y hasta cada 15 minutos el día en que el paquete sale a reparto. Cuando las notificaciones del paquete están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto.
 
-Cuando el escaneo más reciente tiene cuatro días y el paquete sigue en «Etiqueta creada», «Admitido por el transportista» o «En tránsito», Peek lo marca con el día de ese escaneo, como «Sin novedades desde el lun 12 oct». La página del paquete dice entonces «Los paquetes suelen quedarse sin novedades en vuelos largos, en la aduana o el fin de semana.» Tras tres semanas sin un escaneo nuevo, dice «Nada nuevo desde hace más de tres semanas. Si el paquete aún no ha llegado, contacta con el vendedor.»
+Cuando el escaneo más reciente tiene cuatro días y el paquete sigue en «Etiqueta creada», «Admitido por el transportista» o «En tránsito», Peek lo marca con el día de ese escaneo, como «Sin novedades desde el lun 12 oct». En los dos últimos casos, la página del paquete dice además «Los paquetes suelen quedarse sin novedades en vuelos largos, en la aduana o el fin de semana.» Tras tres semanas sin un escaneo nuevo, dice «Nada nuevo desde hace más de tres semanas. Si el paquete aún no ha llegado, contacta con el vendedor.»
 
 Puedes elegir avisos para «Cada escaneo», «Pasos importantes» o «Solo la entrega». Peek únicamente sigue las actualizaciones y no cambia direcciones ni tramita reclamaciones ante J&T Express México por ti.
 
@@ -84,7 +84,7 @@ Puedes elegir avisos para «Cada escaneo», «Pasos importantes» o «Solo la en
 
 ### ¿Por qué J&T Express México pide los últimos 4 dígitos del teléfono?
 
-Para proteger la información del envío, J&T Express México exige los últimos 4 dígitos del teléfono del destinatario o del remitente asociado a la guía `JMX`. Introdúcelos en [jtexpress.mx/trajectoryQuery](https://www.jtexpress.mx/trajectoryQuery) o en Peek para ver el historial directo.
+Para proteger la información del envío, J&T Express México exige los últimos 4 dígitos del teléfono del destinatario o del remitente asociado a la guía `JMX`. Ingrésalos en [jtexpress.mx/trajectoryQuery](https://www.jtexpress.mx/trajectoryQuery) o en Peek para ver el historial de J&T.
 
 ### ¿Cómo es un número de guía de J&T Express México?
 

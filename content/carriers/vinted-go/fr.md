@@ -10,7 +10,7 @@ Vinted Go est le service de livraison de Vinted : il achemine les colis en consi
 
 ## Numéro de suivi Vinted Go : où le trouver
 
-Le numéro est dans la conversation de ta commande sur Vinted. Clique sur « Suivre le colis » : tu peux aussi ouvrir le lien vers la page de suivi du transporteur ou copier le numéro de suivi pour le coller ailleurs. Selon Vinted, il faut parfois jusqu'à 48 h pour que les informations de suivi apparaissent après l'envoi.
+Le numéro est dans la conversation de ta commande sur Vinted. Clique sur « Suivre le colis ». Tu peux aussi ouvrir le lien vers la page de suivi du transporteur ou copier le numéro de suivi pour le coller ailleurs. Selon Vinted, il faut parfois jusqu'à 48 h pour que les informations de suivi apparaissent après l'envoi.
 
 Vinted Go ne publie pas de format pour ses numéros. Voici les formes que connaît la liste de transporteurs de Peek :
 
@@ -18,8 +18,8 @@ Vinted Go ne publie pas de format pour ses numéros. Voici les formes que conna�
 | --- | --- |
 | `1700000000000001` | La forme d'un numéro Vinted Go : 16 chiffres qui commencent par 17 ou 18. DHL eCommerce, TNT et Evri utilisent aussi des numéros à 16 chiffres, Evri seulement si le dernier chiffre colle aussi avec son propre calcul de contrôle. |
 | `1700000000000002` | 16 chiffres dont le dernier ne colle pas avec le calcul de contrôle : ce n'est pas la forme d'un numéro Vinted Go. |
-| `VGS00000000000000` | `VGS` puis 13 ou 14 chiffres : un numéro auquel répond le suivi de Vinted Go, et lui seul. |
-| `ABC0UW0000000000` | 16 caractères : 3 lettres, un chiffre, `UW`, un chiffre, puis 9 lettres ou chiffres. Le suivi de Vinted Go répond aussi à ces codes. |
+| `VGS00000000000000` | `VGS` puis 13 ou 14 chiffres : un numéro que seul le suivi de Vinted Go reconnaît. |
+| `ABC0UW0000000000` | 16 caractères : 3 lettres, un chiffre, `UW`, un chiffre, puis 9 lettres ou chiffres. Le suivi de Vinted Go reconnaît aussi ces codes. |
 
 Deux choses à ne pas confondre :
 
@@ -30,21 +30,21 @@ Tu ne trouves pas le numéro du tout ? Voir [où trouver son numéro de suivi](g
 
 ## Vinted Go suivi colis : ce que veulent dire les statuts
 
-Le site de suivi de Vinted Go existe en sept langues, dont le français ; en Belgique, c'est le même site en français. En haut s'affiche la dernière étape avec son heure, puis la liste de toutes les étapes ; un bouton ouvre le détail des scans de chaque étape, dont certains nomment la ville du centre de tri. Dans l'ordre où ton colis les rencontre, avec le titre affiché par Peek :
+Le site de suivi de Vinted Go existe en sept langues, dont le français ; en Belgique, c'est le même site en français. En haut s'affiche la dernière étape avec son heure, puis la liste de toutes les étapes ; un bouton ouvre le détail des scans de chaque étape, dont certains nomment la ville du centre de tri. Les voici dans l'ordre, avec le titre que Peek affiche :
 
 | Vinted Go écrit | Ce que ça veut dire pour toi | Peek affiche |
 | --- | --- | --- |
 | `Bordereau d'envoi créé` | Le vendeur a créé l'étiquette. Vinted Go n'a pas encore le colis. | « Étiquette créée » |
 | `Le colis a été déposé en consigne` | Le vendeur l'a déposé (ou `Le colis a été déposé en point relais`). | « Pris en charge » |
 | `Colis expédié` | L'étape qui correspond à ce dépôt : Vinted Go a le colis. | « Pris en charge » |
-| `Colis en cours d'acheminement` | Il passe par les centres de tri, en route vers ton point. | « En transit » |
+| `Colis en cours d'acheminement` | Il passe par les centres de tri, en route vers ton relais. | « En transit » |
 | `Le colis est en chemin vers le/la consigne` | Il est en route vers la consigne que tu as choisie (ou `Le colis est en chemin vers le/la point relais`). | « En transit » |
 | `Le colis est prêt à être retiré en consigne` | Il t'attend (ou `Le colis est prêt à être retiré en point relais`). Ton code de retrait est en route. | « Prêt à être retiré » |
 | `Colis prêt à être récupéré` | Le nom de l'étape. Le délai de 7 jours pour le retirer commence. | « Prêt à être retiré » |
-| `Le colis a été retiré par le destinataire` | Le colis a été retiré au point. | « Livré » |
+| `Le colis a été retiré par le destinataire` | Il a été retiré, par toi ou par quelqu'un qui avait ton code. | « Livré » |
 | `Colis retiré par le destinataire` | La dernière étape : c'est le « livré » de Vinted Go. | « Livré » |
 | `Colis introuvable dans la consigne` | Le colis n'est pas dans son casier. Signale-le sur Vinted. | « À vérifier » |
-| `Colis en cours de retour vers l'expéditeur` | Il repart chez le vendeur, par exemple parce que personne ne l'a retiré en 7 jours. | En retour vers l’expéditeur |
+| `Colis en cours de retour vers l'expéditeur` | Il repart chez le vendeur, par exemple parce que personne ne l'a retiré en 7 jours. | « Retour en cours » |
 
 `Colis expédié` ne veut pas dire que le colis est près de chez toi : le vendeur l'a seulement remis à Vinted Go. Et chez Vinted Go, un colis n'est « livré » qu'une fois retiré, pas quand il arrive dans la consigne. Si ton code ne marche pas, la FAQ de Vinted Go conseille de vérifier si le suivi indique déjà `Le colis est prêt à être retiré en consigne`.
 
@@ -94,11 +94,11 @@ Vinted prévient que l'hameçonnage passe aussi par SMS. Transfère les e-mails 
 
 ## Suivre un colis Vinted Go avec Peek
 
-[Peek](/) lit directement le suivi de Vinted Go, sans compte ni code postal. Il affiche chaque scan avec son heure et la ville de chaque centre de tri, sous un titre à lui (« Prêt à être retiré », « Livré »). Tant que le colis t'attend, Peek nomme la consigne ou le point relais ; une fois le colis retiré, il indique où et à quelle heure. Les scans indiquent aussi quand le colis repart vers le vendeur.
+[Peek](/) lit directement le suivi de Vinted Go, sans compte ni code postal. Il affiche chaque scan avec son heure et la ville de chaque centre de tri, avec son propre titre (« Prêt à être retiré », « Livré »). Tant que le colis t'attend, Peek nomme la consigne ou le point relais ; une fois le colis retiré, il indique où et à quelle heure. Les scans indiquent aussi quand le colis repart vers le vendeur.
 
-Un numéro qui commence par `VGS`, Peek le reconnaît tout de suite comme Vinted Go. Si tu saisis seulement le numéro à 16 chiffres, Peek demande à Vinted Go et à DHL eCommerce (pour certains numéros, à d'autres transporteurs aussi) s'ils le connaissent, et retient Vinted Go si c'est lui qui le connaît ; si aucun ne le connaît, il demande en dernier à TNT. Pour un code `UW`, il interroge Vinted Go. Sinon, appuie sur « Changer » et choisis « Vinted Go », ou colle le lien de suivi vintedgo.com, avec ou sans la langue dedans : Vinted Go est reconnu tout de suite.
+Un numéro qui commence par `VGS`, Peek le reconnaît tout de suite comme Vinted Go. Si tu saisis seulement le numéro à 16 chiffres, Peek demande à Vinted Go et à DHL eCommerce (pour certains numéros, à d'autres transporteurs aussi) s'ils le connaissent, et retient Vinted Go si c'est lui qui le connaît ; si aucun ne le connaît, il demande en dernier à TNT. Pour un code `UW`, il interroge Vinted Go. Sinon, appuie sur « Changer » et choisis « Vinted Go », ou colle le lien de suivi vintedgo.com : Vinted Go est reconnu tout de suite.
 
-Tant que tu gardes le colis ouvert, ou le jour de sa livraison avec les notifications activées, le suivi est vérifié jusqu'à toutes les 10 minutes ; sinon, et dès que 48 heures passent sans nouveau scan (ou 12 heures si le colis en est encore à « Étiquette créée » ou à « Pris en charge »), toutes les heures, et toutes les 6 heures après sept jours sans nouvelle sur « Étiquette créée ». Tu peux recevoir des notifications : « Chaque scan », « Étapes importantes » ou « Livraison seulement ». Lorsque les notifications du colis sont désactivées et que personne n'a ouvert Peek ni son lien depuis une heure, Peek le vérifie toutes les 6 heures, même en cours de livraison. Si Vinted Go confie le colis à un autre réseau avec un nouveau numéro de suivi, Peek peut le suivre chez ce transporteur, s'il le lit directement. Quand les 13 derniers caractères d'un code de 16 caractères avec `UW` sont un code de colis de Poste Italiane, Peek interroge le suivi de Poste Italiane sur ces 13 caractères et y suit le colis dès que Poste Italiane a le scan le plus récent. Peek ne peut pas contacter Vinted ou Vinted Go, ni signaler un problème à ta place.
+Tant que tu gardes le colis ouvert, ou le jour de sa livraison avec les notifications activées, Peek vérifie le suivi jusqu'à toutes les 10 minutes ; sinon, toutes les heures. Après 48 heures sans nouveau scan (12 heures si le colis en est encore à « Étiquette créée » ou à « Pris en charge »), il passe à une fois par heure dans tous les cas, puis à une fois toutes les 6 heures après sept jours sans nouvelles à « Étiquette créée ». Tu peux recevoir des notifications : « Chaque scan », « Étapes importantes » ou « Livraison seulement ». Lorsque les notifications du colis sont désactivées et que personne n'a ouvert Peek ni son lien depuis une heure, Peek le vérifie toutes les 6 heures, même en cours de livraison. Si Vinted Go confie le colis à un autre réseau avec un nouveau numéro de suivi, Peek peut le suivre chez ce transporteur, s'il le lit directement. Quand les 13 derniers caractères d'un code de 16 caractères avec `UW` sont un code de colis de Poste Italiane, Peek interroge le suivi de Poste Italiane sur ces 13 caractères et y suit le colis dès que Poste Italiane a le scan le plus récent. Peek ne peut pas contacter Vinted ou Vinted Go, ni signaler un problème à ta place.
 
 ## Questions sur le suivi Vinted Go
 
@@ -112,20 +112,20 @@ Le colis est en transit vers ta consigne Vinted Go, mais n'est pas encore dépos
 
 ### Vinted Go existe-t-il au Luxembourg et quel est le délai ?
 
-Non : au Luxembourg, Vinted propose Mondial Relay, DPD, Shop2Shop by Chronopost et DHL Express. Ailleurs, les conditions de Vinted Go visent 3 à 6 jours ouvrés entre le dépôt et ton point, et Vinted Go demande d'attendre 25 jours ouvrés avant de considérer un colis comme manquant.
+Non : au Luxembourg, Vinted propose Mondial Relay, DPD, Shop2Shop by Chronopost et DHL Express. Ailleurs, les conditions de Vinted Go visent 3 à 6 jours ouvrés entre le dépôt et ton relais, et Vinted Go demande d'attendre 25 jours ouvrés avant de considérer un colis comme manquant.
 
 ### Quel est le numéro de téléphone de Vinted Go ?
 
 Uniquement pour l'aide aux consignes : +31 20 793 2587 en Belgique, ou via le bouton « ? » sur l'écran en France, Belgique, Pays-Bas et Espagne ; chat au Portugal. Pour tout problème de commande, passe par le support de Vinted.
 
-### Pourquoi mon suivi Vinted Go ne marche pas ou le point relais est fermé ?
+### Que faire si mon suivi Vinted Go ne marche pas ou si le point relais est fermé ?
 
-Le suivi peut mettre jusqu'à 48 h à apparaître après l'envoi, et Vinted Go ne le garde plus six mois après la création du bordereau. Si le point relais est fermé, repasse pendant ses horaires sur la carte de Vinted Go, dans les 7 jours.
+Le suivi peut mettre jusqu'à 48 h à apparaître après l'envoi, et Vinted Go ne l'affiche plus quand le bordereau a plus de six mois. Si le point relais est fermé, repasse dans les 7 jours, pendant ses heures d'ouverture (elles sont sur la carte de Vinted Go).
 
 :::sources
-- [Vinted Go : Foire aux questions](https://vintedgo.com/fr/faq?country=fr&region=europe) – code de retrait, code refusé, 7 jours, autre point proche, 25 jours ouvrés, 2 jours pour signaler, suivi sans mise à jour, téléphone de la consigne, dépôt, dimensions, e-mail de dépôt
+- [Vinted Go : Foire aux questions](https://vintedgo.com/fr/faq?country=fr&region=europe) – code de retrait, code refusé, relais fermé, 7 jours pour retirer, autre point proche, 25 jours ouvrés, 2 jours pour signaler, suivi sans mise à jour, téléphone de la consigne, dépôt, dimensions, e-mail de dépôt
 - [Vinted Go : Foire aux questions (Belgique)](https://vintedgo.com/fr/faq?country=be&region=europe) – téléphone des consignes en Belgique
-- [Vinted Go : Frequently Asked Questions](https://vintedgo.com/en/faq?country=fr&region=europe) – point relais fermé, 7 jours pour retirer
+
 - [Vinted Go : Conditions générales](https://vintedgo.com/fr/terms-and-conditions?country=fr&region=europe) – société, types de points, rappel après 3 jours, 7 jours calendaires, prolongation payante du délai de retrait, tentatives à domicile, 3 à 6 jours ouvrés, colis abîmé en consigne, réclamations via Vinted
 - [Vinted Go : Suivre ton colis](https://vintedgo.com/fr/tracking) – formulaire de suivi, langues du site, libellés des statuts, date limite de retrait, colis introuvable
 - [Vinted Go : Service de livraison, approuvé par des millions d'utilisateurs de Vinted](https://vintedgo.com/fr?country=fr&region=europe) – pays desservis, taille du réseau, Routes

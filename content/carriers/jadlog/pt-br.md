@@ -50,11 +50,11 @@ Nas compras online, quem tem contrato de frete com a Jadlog é o vendedor: reemb
 
 **Parada em `Order created` ou `COLETA SOLICITADA`.** Os dados da remessa foram gerados, mas o pacote ainda não entrou de fato na rede da Jadlog. Confirme com a loja se a coleta já ocorreu.
 
-**Sem atualização em `Em transferência`.** Viagens rodoviárias interestaduais, fins de semana e filas de triagem deixam o rastreio silencioso entre franquias. Veja o guia sobre [rastreio que não atualiza](guide:tracking-not-updating) (em português de Portugal).
+**Sem atualização em `Em transferência`.** Viagens rodoviárias interestaduais, fins de semana e filas de triagem deixam o rastreio parado entre franquias. Veja o guia sobre [rastreio que não atualiza](guide:tracking-not-updating) (em português de Portugal).
 
 **Consta `ENTREGUE`, mas não recebeu.** Pergunte antes a moradores, vizinhos e na portaria do prédio, e confira se o pedido foi enviado para um ponto Jadlog Pickup escolhido na compra. Se ninguém recebeu, avise a loja imediatamente para abrir acareação junto à transportadora. Veja [encomenda entregue mas não recebida](guide:delivered-not-received) (em português de Portugal).
 
-**Avaria, extravio ou devolução.** Guarde a embalagem externa, fotografe o dano e a etiqueta e acione o vendedor; confira [encomenda danificada](guide:damaged-parcel) e [encomenda perdida](guide:lost-parcel) e [devolvida ao remetente](guide:returned-to-sender) (ambos em português de Portugal).
+**Avaria, extravio ou devolução.** Guarde a embalagem externa, fotografe o dano e a etiqueta e acione o vendedor; confira [encomenda danificada](guide:damaged-parcel), [encomenda perdida](guide:lost-parcel) e [devolvida ao remetente](guide:returned-to-sender) (todos em português de Portugal).
 
 ## Contato da Jadlog e caminhos para resolver problemas
 
@@ -77,7 +77,7 @@ Com o pacote aberto na tela, ou no dia da entrega com as notificações ativadas
 
 Quando o registro mais recente tem quatro dias e a encomenda continua em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito", o Peek sinaliza com o dia desse registro, por exemplo "Sem atualizações desde seg 12 out". Depois de "Etiqueta criada", a página da encomenda também mostra "É comum uma encomenda ficar sem atualizações em voos longos, na alfândega ou no fim de semana." Depois de três semanas sem registro novo, aparece "Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, fale com o vendedor."
 
-Você escolhe os alertas em "Cada movimentação", "Etapas importantes" ou "Só a entrega". O Peek apenas acompanha o rastreamento e não agenda nova entrega nem entra em contato com franquias da Jadlog por você.
+Você escolhe as notificações: "Cada movimentação", "Etapas importantes" ou "Só a entrega". O Peek apenas acompanha o rastreamento e não agenda nova entrega nem entra em contato com franquias da Jadlog por você.
 
 ## Perguntas sobre o rastreio Jadlog
 

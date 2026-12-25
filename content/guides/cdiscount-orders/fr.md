@@ -4,7 +4,7 @@ description: Suivi commande Cdiscount en France et en Belgique : qui livre (Coli
 slug: suivi-commande-cdiscount
 picture: Une rangée de consignes à colis, une pile de cartons de toutes les tailles, et Pip qui sort la tête d'une consigne ouverte.
 published: 2026-10-17
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Ta commande Cdiscount se suit dans ton Espace client, rubrique « Mes commandes », et l'e-mail d'expédition nomme le transporteur. Ce que Cdiscount expédie part avec Colissimo, Chronopost, DPD, Mondial Relay ou Relais Colis, ou sur rendez-vous pour un gros colis. Un article vendu et expédié par un vendeur de la marketplace part avec le transporteur du vendeur, sous son propre numéro quand l'envoi est suivi.
@@ -87,11 +87,11 @@ Les prix des colis expédiés par Cdiscount, selon le montant de chaque colis :
 
 | Mode | Pour tous | Avec Cdiscount à volonté |
 | --- | --- | --- |
-| Standard à domicile | 4,99 € | 4,99 € sous 10 €, gratuit au-delà |
-| Standard en point retrait | 2,99 € sous 25 €, gratuit au-delà | Gratuit |
-| Express à domicile | 9,99 € | 9,99 € sous 10 €, 2,99 € de 10 à 25 €, gratuit au-delà |
-| Express en point retrait | 4,99 € sous 25 €, 3,99 € au-delà (4,99 € dans tous les cas sur la page des modes de livraison) | 4,99 € sous 10 €, gratuit au-delà |
-| Le soir même | 22,99 € | 22,99 € sous 10 €, 9,99 € au-delà |
+| Standard à domicile | 4,99 € | 4,99 € en dessous de 10 €, gratuit au-delà |
+| Standard en point retrait | 2,99 € en dessous de 25 €, gratuit au-delà | Gratuit |
+| Express à domicile | 9,99 € | 9,99 € en dessous de 10 €, 2,99 € de 10 à 25 €, gratuit au-delà |
+| Express en point retrait | 4,99 € en dessous de 25 €, 3,99 € au-delà (4,99 € dans tous les cas sur la page des modes de livraison) | 4,99 € en dessous de 10 €, gratuit au-delà |
+| Le soir même | 22,99 € | 22,99 € en dessous de 10 €, 9,99 € au-delà |
 
 Le seuil de gratuité vaut par colis, et une commande chez plusieurs vendeurs fait plusieurs colis. Un vendeur qui expédie lui-même fixe ses propres frais : ajoute l'article au panier pour voir ses modes et ses prix.
 
@@ -123,7 +123,7 @@ Cherche d'abord, puis signale. Dans cet ordre :
 - Remboursement ou nouvel article | Tant que ni toi ni une personne que tu as désignée n'avez pris le colis en main, le risque reste chez le vendeur. S'il reste introuvable, demande le remboursement ou un nouvel envoi.
 :::
 
-Qui contacter dépend de qui expédie :
+Ton interlocuteur dépend de qui a expédié le colis :
 
 | Sur ta commande | Pour la livraison | Pour le remboursement |
 | --- | --- | --- |
@@ -143,7 +143,7 @@ La loi te donne au moins 14 jours pour changer d'avis après un achat en ligne ;
 
 ## Peut-on suivre un colis Cdiscount dans Peek ?
 
-Oui, avec le numéro du transporteur : copie-le depuis « Suivre ma livraison » ou l'e-mail d'expédition et colle-le dans [Peek](/). Peek reconnaît à leur seule forme les numéros Colissimo d'un chiffre, une lettre et 11 chiffres, les numéros Chronopost en `XR`, `XT`, `XU`, `XW`, `XY` ou `PZ`, les numéros Relais Colis en `CC` et les numéros DPD France en `250` suivis de 12 chiffres. Pour un numéro C Chez Vous, Peek interroge C Chez Vous et le nomme dès que C Chez Vous connaît le numéro.
+Oui, avec le numéro du transporteur : copie-le depuis « Suivre ma livraison » ou l'e-mail d'expédition et colle-le dans [Peek](/). Peek reconnaît à leur seule forme les numéros Colissimo (un chiffre, une lettre et 11 chiffres), les numéros Chronopost en `XR`, `XT`, `XU`, `XW`, `XY` ou `PZ`, les numéros Relais Colis en `CC` et les numéros DPD France (`250` puis 12 chiffres). Pour un numéro C Chez Vous, Peek interroge C Chez Vous et le nomme dès que C Chez Vous connaît le numéro.
 
 Pour une forme partagée par plusieurs transporteurs, comme 14 chiffres chez DPD et Chronopost, Peek interroge les transporteurs probables et affiche celui qui connaît le numéro. Si plusieurs le connaissent, prends celui de l'e-mail d'expédition ; s'il en affiche un seul et que ce n'est pas le bon, appuie sur « Changer ». Avec 8, 10 ou 12 chiffres, Peek peut ne pas nommer Mondial Relay de lui-même : appuie alors sur « Changer » et choisis Mondial Relay.
 

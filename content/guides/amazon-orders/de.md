@@ -4,7 +4,7 @@ description: Amazon-Sendungsnummer finden unter „Meine Bestellungen“ und „
 slug: amazon-sendungsverfolgung
 picture: Ein Handy zeigt den Fortschritt einer Bestellung, zwei Lieferwagen reichen sich ein Paket weiter, und Pip schaut zu.
 published: 2026-10-16
-updated: 2026-12-16
+updated: 2026-12-26
 ---
 
 Die Amazon-Sendungsnummer steht nicht in den E-Mails von Amazon, sondern in deinem Konto unter „Meine Bestellungen“ und dann „Sendung verfolgen“ – direkt unter dem Namen des Paketdiensts. Die 17-stellige Bestellnummer ist keine Sendungsnummer. Kopier die Sendungsnummer einfach in [Peek](/), um dein Paket neben allen anderen zu verfolgen; liefert Amazon selbst (Amazon Logistics), zeigt die Bestellung vielleicht gar keine Nummer oder Amazons eigene: zwei Buchstaben für das Land und zehn Ziffern. In Peeks Apps für iPhone, Android und Mac kannst du deine Amazon-Bestellungen auch importieren: Peek findet jedes Paket für dich.
@@ -76,7 +76,7 @@ Kopier das in den Assistenten:
 
 Melde dich in diesem Browser vorher bei Peek an: Ohne Konto fragt Peek nur ein paar Pakete am Tag ab.
 
-So oder so schaut sich der Assistent Amazon nur an. Will Amazon, dass du dich anmeldest, mach das selbst in diesem Fenster und frag dann noch einmal.
+So oder so schaut sich der Assistent Amazon nur an. Will Amazon, dass du dich anmeldest, mach das selbst in diesem Fenster und schreib den Satz dann noch einmal.
 
 Paket zu spät oder als zugestellt markiert, aber nicht da? Lies [zugestellt, aber nicht erhalten](guide:delivered-not-received) und [Paket verloren](guide:lost-parcel).
 
@@ -87,14 +87,14 @@ Paket zu spät oder als zugestellt markiert, aber nicht da? Lies [zugestellt, ab
 - [Amazon.de-Hilfe: Lieferungen von Amazon Logistics](https://www.amazon.de/gp/help/customer/display.html?nodeId=GEW3XT9JEMBLTKRV) – Pakete, die Amazon selbst liefert, verfolgt unter „Meine Bestellungen“
 - [Amazon.de-Hilfe: Ein Geschenk zurückgeben](https://www.amazon.de/gp/help/customer/display.html?nodeId=GMTDJ6XPUMN7NWNB) – die 17-stellige Bestellnummer
 - [About Amazon: How to track your packages (auf Englisch)](https://www.aboutamazon.com/news/retail/track-amazon-package) – die Bestellungen oben rechts auf der Website, das Personensymbol in der App, Track package
-- [Claude Help Center: Get started with Claude in Chrome (auf Englisch)](https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome) – bezahlte Claude-Tarife, das Seitenfenster, Claude in Chrome unter den Konnektoren eines Chats
-- [ChatGPT: Browser extension (auf Englisch)](https://learn.chatgpt.com/docs/chrome-extension) – Einrichtung über die ChatGPT-Desktop-App; liest und bedient Websites, bei denen du angemeldet bist, aus einem Work-Chat dort, und nutzt auch Plugins
-- [ChatGPT: Browser (auf Englisch)](https://learn.chatgpt.com/docs/browser) – ChatGPT Work im Web und auf dem Handy nutzt einen Browser in der Cloud, getrennt von deinem, und bittet dich in den Tarifen Plus und Pro, dich dort bei einer Website anzumelden
-- [ChatGPT: Meet dots (auf Englisch)](https://learn.chatgpt.com/docs/dots) – der eigene Browser eines Dots in der Cloud, seine Anmeldeanfrage, und dass manche Websites Cloud-Browser blockieren
+- [Claude-Hilfe: Erste Schritte mit Claude in Chrome](https://support.claude.com/de/articles/12012173-erste-schritte-mit-claude-in-chrome) – bezahlte Claude-Tarife, das Seitenfenster, Claude in Chrome unter den Konnektoren eines Chats
+- [ChatGPT: Browsererweiterung](https://learn.chatgpt.com/de-DE/docs/chrome-extension) – Einrichtung über die ChatGPT-Desktop-App; liest und bedient Websites, bei denen du angemeldet bist, aus einem Work-Chat dort, und nutzt auch Plugins
+- [ChatGPT: Browser](https://learn.chatgpt.com/de-DE/docs/browser) – ChatGPT Work im Web und auf dem Handy nutzt einen Browser in der Cloud, getrennt von deinem, und bittet dich in den Tarifen Plus und Pro, dich dort bei einer Website anzumelden
+- [ChatGPT: Lerne dots kennen](https://learn.chatgpt.com/de-DE/docs/dots) – der eigene Browser eines Dots in der Cloud, seine Anmeldeanfrage, und dass manche Websites Cloud-Browser blockieren
 - [Amazon.com: Conditions of Use (auf Englisch)](https://www.amazon.com/gp/help/customer/display.html?nodeId=GLSBYFE9MGKKQXXM) – Amazon kann mit technischen Mitteln einschränken, wie Software, die für einen Kunden handelt, seine Website nutzt
 - [Peek: Peek mit Claude, ChatGPT oder Gemini verbinden](https://peektracker.com/de/assistants) – Peeks Schritte für Claude und ChatGPT
 - [Peek auf GitHub: die Tools für Assistenten](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/assistants/tools.ts) – was Peek einem Assistenten über Amazon sagt: Your Orders, Track package, „Delivery By“, „Tracking ID“, nur lesen
 - [Peek auf GitHub: deutsche Texte](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/de.json) – ohne Konto ein paar Abfragen am Tag
 - [Peek auf GitHub: Aus Shops importieren](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/SHOPS.md) – die Apps lesen die Bestellungen eines Shops auf seinen eigenen Seiten, auf dem Gerät
-- [Universal Parcel Scraper: Zustellerdaten](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers) – die Formen von Amazons eigenen Nummern
+- [Universal Parcel Scraper: Paketdienst-Daten](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers) – die Formen von Amazons eigenen Nummern
 :::

@@ -10,7 +10,7 @@ iMile ist ein Zustelldienst für den Onlinehandel, 2017 in Dubai gegründet. Er 
 
 ## iMile Sendungsnummer: so sieht sie aus
 
-iMile veröffentlicht keine Beispielnummer. Diese Formen tragen seine Pakete, mit erfundenen Ziffern:
+iMile veröffentlicht keine Beispielnummer. So sehen die Nummern auf seinen Paketen aus, mit erfundenen Ziffern:
 
 | Nummer | Wem sie gehört |
 | --- | --- |
@@ -54,12 +54,12 @@ Weitere Gründe, die der Fahrer eintragen kann, neben `User not at home`: `wrong
 
 ## iMile Zustellung in Deutschland, Österreich und der Schweiz
 
-**Wer zustellt.** iMile nennt für keines der drei Länder einen Partner. In Deutschland schreibt die Datenschutzerklärung der iMile Logistics Germany GmbH, dass sie Daten an „Subunternehmer für die Zustellung auf der letzten Meile, externe Lieferanten sowie Fahrer“ weitergibt. In Österreich gelten iMiles AGB für Leistungen der iMile Logistics Austria GmbH oder eines in ihrem Auftrag handelnden Dritten, und iMile darf Subunternehmer einsetzen. Die Schweiz steht nicht auf iMiles Liste der Bürostandorte; für sie nennt iMile weder Gesellschaft noch Kontakt noch Regeln. Auch iMiles Serviceseiten nennen kein deutschsprachiges Land: Der nationale Expressdienst deckt die Emirate, Saudi-Arabien, Mexiko, Brasilien und Malaysia ab, und der internationale Direktversand mit „Eigenes Letzte-Meile-Zustellteam“ nennt ab China kein europäisches Ziel.
+**Wer zustellt.** iMile nennt für keines der drei Länder einen Partner. In Deutschland schreibt die Datenschutzerklärung der iMile Logistics Germany GmbH, dass sie Daten an Subunternehmer für die letzte Meile, externe Dienstleister und Fahrer weitergibt. In Österreich gelten iMiles AGB für Leistungen der iMile Logistics Austria GmbH oder eines in ihrem Auftrag handelnden Dritten, und iMile darf Subunternehmer einsetzen. Die Schweiz steht nicht auf iMiles Liste der Bürostandorte; für sie nennt iMile weder Gesellschaft noch Kontakt noch Regeln. Auch iMiles Serviceseiten nennen kein deutschsprachiges Land: Der nationale Expressdienst deckt die Emirate, Saudi-Arabien, Mexiko, Brasilien und Malaysia ab, und der internationale Direktversand mit „Eigenes Letzte-Meile-Zustellteam“ nennt ab China kein europäisches Ziel.
 
 **Österreich: Zustellversuch und Abholstelle.** iMiles AGB gelten nur für Paketdienste in Österreich, und dort regeln sie es genau:
 
 - Scheitert die Zustellung, hinterlässt iMile eine schriftliche Benachrichtigung oder schickt dir eine Nachricht an deine E-Mail-Adresse, mit Datum des Versuchs und wo und wann du das Paket abholen kannst, oder mit Zeitpunkt eines zweiten Zustellversuchs.
-- Andere Personen an der Adresse dürfen das Paket annehmen, wenn es nur so geht und weder du noch der Shop diese Möglichkeit ausgeschlossen hat. Ein Nachbar kann es bekommen, wenn sonst niemand da ist und du nicht widersprochen hast. Als „Persönlich“ gekennzeichnete Sendungen gibt es nur gegen Ausweis an dich.
+- Andere Personen an der Adresse dürfen das Paket annehmen, wenn es nur so geht und weder du noch der Shop diese Möglichkeit ausgeschlossen hat. Ein Nachbar kann es bekommen, wenn sonst niemand da ist und du nicht widersprochen hast. Als „Persönlich“ gekennzeichnete Sendungen bekommst nur du selbst, gegen Ausweis.
 - Nach einem gescheiterten Versuch kommt das Paket in eine Abholstelle. iMile bemüht sich um eine Abholstelle in zumutbarer Entfernung, an der das Paket an mindestens 5 Werktagen pro Woche bereitliegt, mit mindestens 20 Stunden Öffnungszeit pro Woche. Die Benachrichtigung nennt Adresse und Abholfrist; das Paket liegt mindestens 7 Werktage bereit. Bring die Benachrichtigung und einen Ausweis mit; wer für dich abholt, braucht eine Vollmacht.
 - Holst du es nicht ab, gilt es als unzustellbar und geht zurück an den Absender.
 - Mitteilungen gehen an die E-Mail-Adresse, die für dich angegeben wurde, sonst per Post.
@@ -68,7 +68,7 @@ Weitere Gründe, die der Fahrer eintragen kann, neben `User not at home`: `wrong
 
 **Adresse ändern.** iMiles allgemeine FAQ, vor allem für die Emirate geschrieben, sagen: Kontaktiere den Kundenservice, bevor die Sendung die letzte Zustellphase erreicht, oder nutze den Online-Bot. Siehe auch [Lieferadresse ändern](guide:change-delivery-address).
 
-**Zustellnachweis.** Laut Datenschutzerklärung erfasst iMile „Unterschriften, PIN-Codes oder Fotografien des Zustellorts“. Auf der Tracking-Seite gibt es eine Ansicht des Zustellnachweises, bei der du bestätigen sollst, dass du berechtigt bist.
+**Zustellnachweis.** Laut Datenschutzerklärung erfasst iMile Unterschriften, PIN-Codes oder Fotos des Zustellorts. Auf der Tracking-Seite gibt es eine Ansicht des Zustellnachweises, bei der du bestätigen sollst, dass du berechtigt bist.
 
 ## iMile Paket hängt fest, verloren oder zurück
 
@@ -76,7 +76,7 @@ Weitere Gründe, die der Fahrer eintragen kann, neben `User not at home`: `wrong
 
 **Seit Tagen nichts Neues.** Pakete aus China sind zwischen Flug, Zoll und erstem Zentrum oft länger still. Mehr dazu in [Pakete aus China](guide:tracking-from-china) und [Sendungsverfolgung aktualisiert sich nicht](guide:tracking-not-updating).
 
-**Zoll und Gebühren.** Auf Online-Bestellungen von außerhalb der EU, etwa aus China, fallen seit 1. Juli 2026 bis 150 € Warenwert 3 € Zoll pro Warenart an, und seit 1. November 2026 erhebt die EU außerdem eine Bearbeitungsgebühr von 2 € pro Warenart, bei jedem Warenwert. In der Schweiz gilt beides nicht. Ob Steuer, Zoll und Gebühr schon im Preis waren, weiß der Shop; wie iMile offene Beträge einzieht, veröffentlicht iMile nicht. Was du wann zahlst, steht im [Zoll-Ratgeber](guide:customs).
+**Zoll und Gebühren.** Auf Online-Bestellungen von außerhalb der EU, etwa aus China, fallen seit 1. Juli 2026 bis 150 € Warenwert 3 € Zoll pro Warenart an, und seit 1. November 2026 erhebt die EU außerdem eine Bearbeitungsgebühr von 2 € pro Warenart, egal wie viel die Ware kostet. In der Schweiz gilt beides nicht. Ob Steuer, Zoll und Gebühr schon im Preis waren, weiß der Shop; wie iMile offene Beträge einzieht, veröffentlicht iMile nicht. Was du wann zahlst, steht im [Zoll-Ratgeber](guide:customs).
 
 **Zugestellt, aber nicht da.** Schau dir das Foto im Zustellnachweis auf iMiles Seite an, frag Nachbarn, dann schreib iMile und dem Shop. Mehr in [zugestellt, aber nicht erhalten](guide:delivered-not-received).
 
@@ -105,9 +105,9 @@ Bei Fragen zur Bestellung ist der Shop meist schneller: Er hat iMile beauftragt 
 
 [Peek](/) erkennt `IM0601…`-Nummern sofort als iMile. Bei anderen IM-Nummern mit 14 Ziffern, bei 14-stelligen Nummern mit 49 vorne und bei 13-stelligen Nummern mit 6 oder 3 vorne, die auch andere Paketdienste nutzen, reicht die Form allein nicht: Füg sie trotzdem ein, Peek verfolgt mehr als 5.500 Paketdienste. Beim Hinzufügen fragt Peek die Paketdienste mit solchen Nummern, bei Nummern mit 49 vorne und bei datumsförmigen Nummern mit 6 vorne auch iMile, und zeigt „iMile hat dieses Paket.“, wenn iMile sie kennt. Antwortet noch keiner oder landet sie beim falschen Dienst, wähl iMile mit „Ändern“. Links von iMiles Tracking-Seite (`/track?waybillNo=`) funktionieren auch.
 
-Peek fragt iMile auf Englisch ab. Es zeigt den Status, den Verlauf mit dem Zentrum oder Ort jedes Scans auf einer Karte und das Zielland, mit Uhrzeiten, die es nach der Uhr dieses Landes liest und in der Zeitzone deines Geräts zeigt. Bringt Cainiao das Paket für iMile aus China, setzt Peek Cainiaos frühere Scans davor: Abholung, Sortierung, Export, Flug und Import.
+Peek fragt iMile auf Englisch ab. Es zeigt den Status, den Verlauf mit dem Zentrum oder Ort jedes Scans auf einer Karte und das Zielland, mit Uhrzeiten, die es in der Ortszeit dieses Landes liest und in der Zeitzone deines Geräts zeigt. Bringt Cainiao das Paket für iMile aus China, setzt Peek Cainiaos frühere Scans davor: Abholung, Sortierung, Export, Flug und Import.
 
-Als voraussichtlichen Liefertag zeigt Peek den Tag aus der neuesten Zeile `Shipment is scheduled to`, bis ein Zustellversuch scheitert, ein Problem auftritt, das Paket an einer Abholstelle liegt, zugestellt oder zurückgeschickt wird oder ein Scan nach diesem Tag kommt. Solange du das Paket geöffnet hast oder am Zustelltag mit aktivierten Benachrichtigungen, prüft Peek bis zu alle 10 Minuten und bis zu alle 2 Minuten, sobald das Paket in Zustellung ist: an dem Tag, an dem iMile es in die Zustellung gibt, ab 6 Uhr Ortszeit und solange iMiles eigenes Tracking antwortet (über Tracking-Dienste allein stündlich, nach einem Tag ohne Neuigkeiten alle 3 Stunden und an diesem Tag bis zu alle 15 Minuten); sonst stündlich. Es benachrichtigt dich mit der Einstellung „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“. Kommt zwei Tage lang nichts Neues (solange das Paket noch „Etikett erstellt“ oder „Beim Paketdienst eingegangen“ zeigt, schon nach 12 Stunden), schaut Peek nur noch stündlich nach, und nach sieben Tagen ohne Neuigkeiten auf „Etikett erstellt“ alle 6 Stunden. iMile oder den Shop kann Peek nicht für dich kontaktieren. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist.
+Als voraussichtlichen Liefertag zeigt Peek den Tag aus der neuesten Zeile `Shipment is scheduled to`, bis ein Zustellversuch scheitert, ein Problem auftritt, das Paket an einer Abholstelle liegt, zugestellt oder zurückgeschickt wird oder ein Scan nach diesem Tag kommt. Solange du das Paket geöffnet hast oder am Zustelltag mit eingeschalteten Mitteilungen, prüft Peek bis zu alle 10 Minuten und bis zu alle 2 Minuten, sobald das Paket in Zustellung ist: an dem Tag, an dem iMile es in die Zustellung gibt, ab 6 Uhr Ortszeit und solange iMiles eigenes Tracking antwortet (über Tracking-Dienste allein stündlich, nach einem Tag ohne Neuigkeiten alle 3 Stunden und an diesem Tag bis zu alle 15 Minuten); sonst stündlich. Es benachrichtigt dich mit der Einstellung „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“. Kommt zwei Tage lang nichts Neues (solange das Paket noch „Etikett erstellt“ oder „Beim Paketdienst eingegangen“ zeigt, schon nach 12 Stunden), schaut Peek nur noch stündlich nach, und nach sieben Tagen ohne Neuigkeiten auf „Etikett erstellt“ alle 6 Stunden. iMile oder den Shop kann Peek nicht für dich kontaktieren. Sind die Mitteilungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist.
 
 ## Fragen zur iMile Sendungsverfolgung
 

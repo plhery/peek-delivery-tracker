@@ -3,10 +3,10 @@ title: TopYou seguimiento: número TYZR, estados y entrega en España
 description: Seguimiento TopYou (通邮) desde China: número TYZR…YQ de 17 caracteres, escaneos en inglés, quién reparte en España, aduanas UE (3 € y 2 €) y reclamaciones.
 slug: topyou-seguimiento
 published: 2026-11-03
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
-Para hacer el seguimiento de un paquete de TopYou (通邮, Tongyou, SZTY56 — 深圳市通邮物流科技（集团）股份有限公司, Shenzhen), pega tu número de 17 caracteres (`TYZR`, una letra, diez cifras y `YQ`, o con otra letra en lugar de la `R`) en la casilla de arriba. TopYou cubre el trayecto desde China hasta el vuelo y la aduana de destino y luego entrega el paquete a un transportista local en España (su web puede mostrar ese segundo número, y si es un número postal internacional Peek comprueba Correos). En la web de TopYou escríbelo siempre en mayúsculas.
+Para hacer el seguimiento de un paquete de TopYou (通邮, Tongyou, SZTY56 — 深圳市通邮物流科技（集团）股份有限公司, Shenzhen), pega tu número de 17 caracteres (`TYZR`, una letra, diez cifras y `YQ`, o con otra letra en lugar de la `R`) en la casilla de arriba. TopYou cubre el trayecto desde China hasta el vuelo y la aduana de destino y luego entrega el paquete a un transportista local en España (su web puede mostrar ese segundo número, y si es un número postal internacional Peek lo busca en Correos). En la web de TopYou escríbelo siempre en mayúsculas.
 
 ## Número de seguimiento de TopYou: cómo es
 
@@ -49,7 +49,7 @@ TopYou escribe sus escaneos en inglés. En el orden en que aparecen:
 | `Shipment completed the customs clearance process at destination` | Ya ha pasado la aduana y va camino de la empresa que lo entrega. | «En tránsito» |
 | `Shipment is out for delivery` | Pese a lo que dice, todavía no está en reparto: en Francia y en Italia marca el traspaso a GOFO, con su primer escaneo en un centro de clasificación, días antes de que el repartidor de GOFO salga con el paquete. | «En tránsito» |
 
-**Líneas que entrega el correo del país de destino.** En ellas, TopYou describe sus escaneos con otras palabras más, hasta la aduana de ese país:
+**Envíos que entrega el correo del país de destino.** En ellos, TopYou describe sus escaneos con otras palabras más, hasta la aduana de ese país:
 
 | TopYou escribe | Qué significa para ti | Peek muestra |
 | --- | --- | --- |
@@ -97,7 +97,7 @@ Peek lee la web de seguimiento de TopYou y muestra el estado, cada escaneo de To
 
 Cuando los datos de TopYou traen el número de la empresa que entrega, Peek lo prueba con el correo del país de destino (Correos, si va a España) si es un número postal internacional válido, o, si no lo es, con la única empresa a la que ese formato pertenece con seguridad, siempre que Peek lea el seguimiento propio de esa empresa. En cuanto esa empresa muestra un escaneo igual de reciente o más que el último de TopYou, Peek sigue el paquete allí y muestra los dos números, sin perder los escaneos de TopYou. Un número que Peek no puede atribuir a una sola empresa, como uno de solo 20 cifras, que usan varias, no se prueba: Peek se queda con la web de TopYou, que también puede mostrar los escaneos de la empresa que entrega.
 
-Peek consulta hasta una vez cada 10 minutos mientras tengas el paquete abierto, o el día de su entrega con las notificaciones activadas (si no, cada hora), y cada hora cuando TopYou deja de dar noticias: tras 12 horas sin un escaneo nuevo si el paquete sigue en «Etiqueta creada» o «Admitido por el transportista», o tras dos días en las demás fases, y cada 6 horas tras siete días sin novedades en «Etiqueta creada». El día del reparto, con el paquete «En reparto», consulta hasta una vez cada 2 minutos desde las 6:00, hora local, mientras responda el propio seguimiento de TopYou; a través de servicios de seguimiento, cada hora, cada 3 horas tras un día sin novedades y hasta cada 15 minutos ese día, mientras lo tengas abierto o con las notificaciones activadas. Si otra empresa toma el relevo para la entrega, Peek sigue el ritmo de la que reparte el paquete. Cuando las notificaciones del paquete están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto. Puede avisarte con «Cada escaneo», «Pasos importantes» o «Solo la entrega». Con «Pasos importantes», te avisa de la aduana de importación, como `Shipment started the customs clearance process at destination`, del reparto, como `The driver is out for delivery` de GOFO, y de la entrega, pero no del despacho de exportación en China, del vuelo, de `Departed from customs`, de `Shipment completed the customs clearance process at destination` ni de `Shipment is out for delivery`. Peek no puede contactar con TopYou ni con la tienda por ti.
+Peek consulta hasta una vez cada 10 minutos mientras tengas el paquete abierto, o el día de su entrega con las notificaciones activadas (si no, cada hora), y cada hora cuando TopYou deja de dar noticias: tras 12 horas sin un escaneo nuevo si el paquete sigue en «Etiqueta creada» o «Admitido por el transportista», o tras dos días en las demás fases, y cada 6 horas tras siete días sin novedades en «Etiqueta creada». El día del reparto, con el paquete «En reparto», consulta hasta una vez cada 2 minutos desde las 6:00, hora de Pekín, mientras responda el propio seguimiento de TopYou; a través de servicios de seguimiento, cada hora, cada 3 horas tras un día sin novedades y hasta cada 15 minutos ese día, mientras lo tengas abierto o con las notificaciones activadas. Si otra empresa toma el relevo para la entrega, Peek sigue el ritmo de la que reparte el paquete. Cuando las notificaciones del paquete están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto. Puede avisarte con «Cada escaneo», «Pasos importantes» o «Solo la entrega». Con «Pasos importantes», te avisa de la aduana de importación, como `Shipment started the customs clearance process at destination`, del reparto, como `The driver is out for delivery` de GOFO, y de la entrega, pero no del despacho de exportación en China, del vuelo, de `Departed from customs`, de `Shipment completed the customs clearance process at destination` ni de `Shipment is out for delivery`. Peek no puede contactar con TopYou ni con la tienda por ti.
 
 ## Preguntas sobre el seguimiento de TopYou
 
@@ -115,7 +115,7 @@ Los datos de TopYou pueden incluir el número del transportista local (`Lastmile
 
 ### ¿Cuánto se paga de aduanas en España por un paquete de TopYou?
 
-Desde el 1 de julio de 2026, los envíos online de hasta 150 € desde fuera de la UE llevan un arancel fijo de 3 € por categoría de artículos, y desde el 1 de noviembre de 2026 se añade una tasa de tramitación UE de 2 € por categoría (también por encima de 150 €), además del IVA. Si la tienda ya los cobró al pagar, el repartidor no debería volver a cobrarlos.
+Desde el 1 de julio de 2026, las compras por internet de hasta 150 € que llegan de fuera de la UE pagan un arancel fijo de 3 € por categoría de artículos, y desde el 1 de noviembre de 2026 se añade una tasa de tramitación de 2 € por categoría (también por encima de 150 €), además del IVA. Si la tienda ya te los cobró al comprar, el repartidor no debería volver a cobrarlos.
 
 ### ¿A quién reclamo si mi paquete de TopYou no llega o está parado?
 

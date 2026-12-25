@@ -10,7 +10,7 @@ Poczta Polska to państwowy operator pocztowy, a **Pocztex** to jej usługa kuri
 
 ## Numer przesyłki Poczty Polskiej: gdzie go znaleźć
 
-Wpisz go bez spacji i nawiasów. Śledzić można wszystkie przesyłki rejestrowane (z potwierdzeniem nadania) poza listem z wartością deklarowaną. List polecony pokaże tylko datę nadania i doręczenia, bez trasy.
+Wpisz go bez spacji i nawiasów. Śledzić można wszystkie przesyłki rejestrowane (z potwierdzeniem nadania) poza listem z zadeklarowaną wartością. List polecony pokaże tylko datę nadania i doręczenia, bez trasy.
 
 | Kształt (wymyślony) | Co to jest |
 | --- | --- |
@@ -23,13 +23,13 @@ Gdzie go szukać:
 
 - **Potwierdzenie nadania** ma nadawca: jeśli w mailu ze sklepu nie ma numeru, zapytaj sklep.
 - **Powiadomienie o paczce w punkcie lub automacie Pocztex** (SMS, czasem e-mail lub aplikacja) podaje numer przesyłki, nazwę i adres miejsca, termin odbioru i jednorazowy kod.
-- **Wiadomość po nieudanej próbie doręczenia** kuriera podaje numer, termin odbioru i adres placówki. Przy przesyłkach poleconych elektroniczne awizo podaje to samo, jeśli ty lub nadawca o nie prosiliście.
+- **Wiadomość po nieudanej próbie doręczenia** przez kuriera podaje numer, termin odbioru i adres placówki. Przy przesyłkach poleconych elektroniczne awizo podaje to samo, jeśli ty lub nadawca o nie poprosiliście.
 
 Gdy eMonitoring odpowiada `Podany numer przesyłki jest błędny`, sprawdź każdy znak i to, którego przewoźnika podał sklep. Nie masz numeru? Zobacz, [gdzie znaleźć numer przesyłki](guide:find-tracking-number).
 
 ## Statusy przesyłki Poczty Polskiej: co znaczą
 
-eMonitoring otwiera się po polsku i dla każdego kroku pokazuje nazwę zdarzenia, datę, godzinę i placówkę. Linie, które widzisz najczęściej, w kolejności, w jakiej spotyka je przesyłka:
+eMonitoring otwiera się po polsku i dla każdego kroku pokazuje nazwę zdarzenia, datę, godzinę i placówkę. Zdarzenia, które widzisz najczęściej, w kolejności, w jakiej się pojawiają:
 
 | Poczta Polska pisze | Co to znaczy dla ciebie |
 | --- | --- |
@@ -39,30 +39,30 @@ eMonitoring otwiera się po polsku i dla każdego kroku pokazuje nazwę zdarzeni
 | `Wysłano z Polski` | Wyjechała z Polski za granicę. |
 | `Przyjęta w Polsce` | Przesyłka z zagranicy dotarła do polskiego urzędu wymiany. |
 | `Obsługa celna` | Odprawa celna. |
-| `W doręczeniu` | Listonosz lub kurier wiezie ją do ciebie. W tym samym stanie Poczta Polska zapisuje też nieudaną próbę doręczenia: Peek odróżnia ją po kodzie zdarzenia i pokazuje wtedy „Próba doręczenia”. |
+| `W doręczeniu` | Listonosz lub kurier wiezie ją do ciebie. Pod tą samą nazwą Poczta Polska zapisuje też nieudaną próbę doręczenia: Peek odróżnia ją po kodzie zdarzenia i pokazuje wtedy „Próba doręczenia”. |
 | `Awizowana` | Nikogo nie było. Zostało awizo, a przesyłka trafia do placówki. |
 | `Oczekuje na odbiór` | Czeka na ciebie w placówce podanej w zdarzeniu. |
 | `Odebrana w urzędzie pocztowym` | Została odebrana w placówce. |
 | `Doręczona` | Doręczona. |
 | `Zwrócona` | Wraca do nadawcy. |
 
-`Awizowana powtórnie` to drugie awizo. `Przyjęta w kraju przeznaczenia` znaczy, że przesyłka wysłana z Polski dotarła do kraju odbiorcy. `Obsługa celna I` może się pojawić już po doręczeniu: księguje cło pobrane przy odbiorze. Poczta Polska zastrzega, że nazwy zdarzeń mogą się zmieniać.
+`Awizowana powtórnie` to drugie awizo. `Przyjęta w kraju przeznaczenia` znaczy, że przesyłka wysłana z Polski dotarła do kraju odbiorcy. `Obsługa celna I` może się pojawić już po doręczeniu: to rozliczenie cła pobranego przy odbiorze. Poczta Polska zastrzega, że nazwy zdarzeń mogą się zmieniać.
 
-Paczka Pocztex w punkcie pokazuje „doręczono”, a nie masz jej w rękach? Według FAQ Poczty Polskiej status ustawiono najpewniej przez pomyłkę: kurier zostawił paczkę w punkcie, a właściwy status to „dostarczono do punktu odbioru”. Zgłoś to w Contact Center (numery niżej).
+Paczka Pocztex wysłana do punktu ma status „doręczono”, a nie masz jej w rękach? Według FAQ Poczty Polskiej status ustawiono najpewniej przez pomyłkę: kurier zostawił paczkę w punkcie, a właściwy status to „dostarczono do punktu odbioru”. Zgłoś to w Contact Center (numery niżej).
 
 ## Przesyłka awizowana: placówka, punkt i automat Pocztex
 
-**Kurier Pocztex.** Kurier doręcza paczkę tobie, dorosłemu domownikowi albo osobie upoważnionej, za pokwitowaniem, którym może być jednorazowy kod. Gdy cię nie ma, a nadawca podał twój telefon lub e-mail (albo masz aplikację), dostajesz tylko SMS, e-mail lub powiadomienie w aplikacji; w innym razie kurier zostawia awizo w skrzynce. Drugą wiadomość dostajesz drugiego dnia po próbie. Paczka czeka w placówce 7 dni, licząc od dnia po awizo, potem wraca do nadawcy. Możesz też zadzwonić do kuriera (jeśli nadawca podał twój numer) i poprosić o zostawienie paczki tuż przy adresie, ale nie przy pobraniu, wartości deklarowanej, „do rąk własnych” ani gdy za przesyłkę płaci odbiorca. Za tak zostawioną paczkę Poczta Polska już nie odpowiada.
+**Kurier Pocztex.** Kurier doręcza paczkę tobie, dorosłemu domownikowi albo osobie upoważnionej, za pokwitowaniem, którym może być jednorazowy kod. Gdy cię nie ma, a nadawca podał twój telefon lub e-mail (albo masz aplikację), dostajesz tylko SMS, e-mail lub powiadomienie w aplikacji; w przeciwnym razie kurier zostawia awizo w skrzynce. Drugą wiadomość dostajesz drugiego dnia po próbie. Paczka czeka w placówce 7 dni, licząc od dnia po awizie, potem wraca do nadawcy. Możesz też zadzwonić do kuriera (jeśli nadawca podał twój numer) i poprosić o zostawienie paczki w miejscu tuż obok twojego adresu, ale nie przy pobraniu, zadeklarowanej wartości, „do rąk własnych” ani gdy za przesyłkę płaci odbiorca. Za tak zostawioną paczkę Poczta Polska już nie odpowiada.
 
-**Punkt i automat.** W punkcie Pocztex (PUNKT) wybranym przez nadawcę paczka czeka 7 dni w placówce albo 3 dni w sklepie partnerskim, takim jak Żabka, ABC, Lewiatan czy Delikatesy Centrum. Automat (AUTOMAT), na poczcie, stacji paliw, przy sklepach takich jak Biedronka czy na osiedlu, trzyma ją 72 godziny, z przypomnieniami po 24 i 48 godzinach. Otworzysz go numerem telefonu i kodem albo aplikacją Pocztex Mobile. Terminu nie da się przedłużyć, a paczki nie przeniesiesz do innego punktu, ale odbierze ją każdy, komu dasz kod.
+**Punkt i automat.** W punkcie Pocztex (PUNKT) wybranym przez nadawcę paczka czeka 7 dni w placówce albo 3 dni w sklepie partnerskim, takim jak Żabka, ABC, Lewiatan czy Delikatesy Centrum. W automacie (AUTOMAT) przy poczcie, na stacji paliw, przy sklepie takim jak Biedronka czy na osiedlu czeka 72 godziny, z przypomnieniami po 24 i 48 godzinach. Otworzysz go numerem telefonu i kodem albo aplikacją Pocztex Mobile. Terminu nie da się przedłużyć, a paczki nie przeniesiesz do innego punktu, ale odbierze ją każdy, komu dasz kod.
 
 **Listy polecone i paczki pocztowe.** Listonosz zostawia awizo w skrzynce albo wysyła awizo elektroniczne, jeśli o nie poproszono. Po 7 dniach przychodzi powtórne awizo, a po 14 dniach od dnia po pierwszym przesyłka wraca do nadawcy. Za opłatą możesz poprosić, w placówce albo na poczta-polska.pl, o przechowanie do 14 dni dłużej.
 
 ## Przesyłka nie dotarła, uszkodzona albo na cle
 
-Śledzenie Poczty Polskiej ma charakter informacyjny i nie może być podstawą roszczeń. Poczta Polska nie pisze, co robić, gdy status stoi w miejscu: zapytaj nadawcę i przeczytaj, [dlaczego status przesyłki się nie zmienia](guide:tracking-not-updating). Gdy przesyłka jest zarejestrowana, przyjęta albo w transporcie, a jej ostatni skan ma cztery dni lub więcej, Peek pokazuje na liście dzień ostatniego skanu, na przykład „Brak aktualizacji od pon 12 paź”, a na stronie paczki notkę „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.” z linkiem „Poproś przewoźnika Poczta Polska o pomoc” do strony kontaktowej Poczty Polskiej. Po trzech tygodniach bez nowego skanu notka brzmi: „Od ponad trzech tygodni nic nowego. Jeśli przesyłka wciąż nie dotarła, zapytaj sprzedawcę.”
+Śledzenie Poczty Polskiej ma charakter informacyjny i nie może być podstawą roszczeń. Poczta Polska nie pisze, co robić, gdy status stoi w miejscu: zapytaj nadawcę i przeczytaj, [dlaczego status przesyłki się nie zmienia](guide:tracking-not-updating). Gdy przesyłka jest zarejestrowana, przyjęta albo w transporcie, a od jej ostatniego skanu minęły co najmniej cztery dni, Peek pokazuje na liście dzień tego skanu, na przykład „Brak aktualizacji od pon 12 paź”. Gdy jest już przyjęta albo w transporcie, na jej stronie widzisz też notkę „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.” z linkiem „Poproś przewoźnika Poczta Polska o pomoc” do strony kontaktowej Poczty Polskiej. Po trzech tygodniach bez nowego skanu notka brzmi: „Od ponad trzech tygodni nic nowego. Jeśli przesyłka wciąż nie dotarła, zapytaj sprzedawcę.”
 
-**Kto składa reklamację.** Nadawca, a ty, gdy przesyłkę ci doręczono albo nadawca przekazał ci roszczenie. Złożysz ją przez formularz online na poczta-polska.pl (eReklamacje), na piśmie lub ustnie w każdej placówce.
+**Kto składa reklamację.** Nadawca, a ty, gdy przesyłkę ci doręczono albo nadawca przekazał ci prawo do reklamacji. Złożysz ją przez formularz online na poczta-polska.pl (eReklamacje), na piśmie lub ustnie w każdej placówce.
 
 **Terminy** dla przesyłek krajowych, według regulaminów Poczty Polskiej:
 
@@ -74,7 +74,7 @@ Paczka Pocztex w punkcie pokazuje „doręczono”, a nie masz jej w rękach? We
 
 Przesyłki zagraniczne: reklamacja w ciągu sześciu miesięcy od dnia po nadaniu. Za spóźnioną paczkę Pocztex Kurier przysługuje odszkodowanie do dwukrotności opłaty.
 
-**Cło.** Od 1 lipca 2026 przesyłki spoza UE warte do 150 EUR obciąża unijna opłata celna 3 EUR za każdy rodzaj towaru, pobierana przez Pocztę Polską; prezenty między osobami prywatnymi do 45 EUR są zwolnione. Doliczyć się może VAT (jeśli nie zapłaciłeś go przy zakupie) i opłata Poczty Polskiej za zgłoszenie celne: 20,00 zł, a 25,00 zł, gdy procedurę celną załatwiasz sam. Od 1 listopada 2026 dochodzi unijna opłata manipulacyjna: 2 EUR za każdą pozycję towarową; według Poczty Polskiej ponosi ją, tak jak cło, VAT i opłatę za obsługę celną, adresat. Płacisz przy doręczeniu lub przed odbiorem, a przesyłkę możesz też odrzucić. Przy przesyłkach do 150 EUR Poczta Polska ma ustawowe pełnomocnictwo do zgłoszenia celnego; od 150 do 1000 EUR musisz go jej udzielić w urzędzie pocztowym lub filii (nie w agencji), a jeśli nie zrobiłeś tego wcześniej, dostaniesz o tym list. Więcej w poradniku o [paczce zatrzymanej przez urząd celny](guide:customs).
+**Cło.** Od 1 lipca 2026 przesyłki spoza UE warte do 150 EUR obciąża unijna opłata celna 3 EUR za każdy rodzaj towaru, pobierana przez Pocztę Polską; prezenty między osobami prywatnymi do 45 EUR są zwolnione. Doliczyć się może VAT (jeśli nie zapłaciłeś go przy zakupie) i opłata Poczty Polskiej za zgłoszenie celne: 20,00 zł, a 25,00 zł, gdy procedurę celną załatwiasz sam. Od 1 listopada 2026 dochodzi unijna opłata manipulacyjna: 2 EUR za każdą pozycję towarową; według Poczty Polskiej ponosi ją, tak jak cło, VAT i opłatę za obsługę celną, adresat. Płacisz przy doręczeniu lub przed odbiorem, a przyjęcia przesyłki możesz też odmówić. Przy przesyłkach do 150 EUR Poczta Polska ma ustawowe pełnomocnictwo do zgłoszenia celnego; od 150 do 1000 EUR musisz go jej udzielić w urzędzie pocztowym lub filii (nie w agencji), a jeśli nie zrobiłeś tego wcześniej, dostaniesz o tym list. Więcej w poradniku o [paczce zatrzymanej przez urząd celny](guide:customs).
 
 ## Poczta Polska kontakt i infolinia
 
@@ -90,11 +90,11 @@ Według stron kontaktowych Poczty Polskiej i Pocztex:
 
 ## Śledzenie Poczty Polskiej w Peek
 
-[Peek](/) rozpoznaje od razu numery PX z poprawną cyfrą kontrolną oraz numery 20-cyfrowe w kształcie z tabeli i z poprawną cyfrą kontrolną. O numery 19-cyfrowe zaczynające się od `00` pyta tylko Pocztę Polską, dopisując cyfrę kontrolną tak jak jej strona. Poprawny numer międzynarodowy kończący się na PL, który zaczyna się od R, E, L albo C (poza CV), na przykład `RR`, `EE` czy `CP`, Peek od razu przypisuje Poczcie Polskiej. Inny poprawny numer z PL na końcu, na przykład od `VV`, pokazuje najpierw jako nieznanego przewoźnika pocztowego i pyta Pocztę Polską, a gdy ta zna numer, przypisuje go do niej. Numeru z błędną cyfrą kontrolną nie przypisuje żadnemu przewoźnikowi i szuka go w serwisach śledzenia przesyłek. Rozpoznaje też numer 18-cyfrowy z 5900773 po pierwszej cyfrze i poprawną cyfrą kontrolną: to kod z etykiety bez początkowych zer `00`, które Peek dopisuje sam. Linki z eMonitoringu z `numer=` też działają, a kodu pocztowego nie trzeba.
+[Peek](/) rozpoznaje od razu numery PX z poprawną cyfrą kontrolną oraz numery 20-cyfrowe w kształcie z tabeli i z poprawną cyfrą kontrolną. O numery 19-cyfrowe zaczynające się od `00` pyta tylko Pocztę Polską, dopisując cyfrę kontrolną tak jak jej strona. Poprawny numer międzynarodowy kończący się na PL, który zaczyna się od R, E, L albo C (poza CV), na przykład `RR`, `EE` czy `CP`, Peek od razu przypisuje Poczcie Polskiej. Inny poprawny numer z PL na końcu, na przykład od `VV`, pokazuje najpierw jako nieznanego przewoźnika pocztowego i pyta Pocztę Polską, a gdy ta zna numer, przypisuje go do niej. Numeru z błędną cyfrą kontrolną nie przypisuje od razu żadnemu przewoźnikowi: o numer PX pyta Pocztę Polską, innego szuka w serwisach śledzenia przesyłek. Rozpoznaje też numer 18-cyfrowy z 5900773 po pierwszej cyfrze i poprawną cyfrą kontrolną: to kod z etykiety bez początkowych zer `00`, które Peek dopisuje sam. Linki z eMonitoringu z `numer=` też działają, a kodu pocztowego nie trzeba.
 
-Pocztę Polską Peek pyta po polsku, gdy używasz go po polsku: jej zdarzenia zobaczysz wtedy pod jej polskimi nazwami, na przykład `W doręczeniu`, a w innym języku po angielsku, na przykład `Final delivery` czy `Ready for pick-up at the Post Office`. Angielskie `In delivery` oznacza wydanie do doręczenia albo nieudaną próbę doręczenia: Peek rozróżnia je po kodzie zdarzenia i pokazuje odpowiednio „W doręczeniu” albo „Próba doręczenia”. Inne angielskie nazwy z listy zdarzeń Poczty Polskiej Peek oznacza tak: `Attempted delivery - redirected` (z dosłaniem) i `Delivery at sender's request - delivery attempt` jako „Próba doręczenia”, `Unsuccessful (physical) delivery - lost` jako „Wymaga uwagi”, `Added to postal notice book - Item can be collected` i `Ready for pick up at the point` jako „Do odbioru”, `Delivered to the PO box`, `Delivery at sender's request - delivered` i `Collected at the delivery point` jako „Dostarczona”, `Returned to sender` i `Not collected at the delivery point` jako „Zwrócona nadawcy”, `Item arrived at the shipping point` jako „Przyjęta przez przewoźnika”, a `Item returned from import customs` jako „W urzędzie celnym”. Pokazuje każdą placówkę na mapie, wagę, kraj przeznaczenia i placówkę, w której przesyłka czeka. Planowanej daty dostawy Poczta Polska nie podaje. Skany przekazane z zagranicy nie mają strefy czasowej, więc Peek odczytuje je według zegara kraju, z którego pochodzą. Wszystkie godziny pokazuje w strefie czasowej twojego urządzenia; na peektracker.com i w aplikacji na iPhonie przypomina o tym linijka pod historią: „Godziny w twojej strefie czasowej: …”. Palet, przesyłek grupowych i nierejestrowanych nie da się śledzić.
+Pocztę Polską Peek pyta po polsku, gdy używasz go po polsku: jej zdarzenia zobaczysz wtedy pod jej polskimi nazwami, na przykład `W doręczeniu`, a w innym języku po angielsku, na przykład `Final delivery` czy `Ready for pick-up at the Post Office`. Angielskie `In delivery` oznacza wydanie do doręczenia albo nieudaną próbę doręczenia: Peek rozróżnia je po kodzie zdarzenia i pokazuje odpowiednio „W doręczeniu” albo „Próba doręczenia”. Inne angielskie nazwy z listy zdarzeń Poczty Polskiej Peek oznacza tak: `Delivery at sender's request - delivery attempt` jako „Próba doręczenia”, `Attempted delivery - redirected` (dosłanie po nieudanej próbie) jako „W transporcie”, `Unsuccessful (physical) delivery - lost` jako „Wymaga uwagi”, `Added to postal notice book - Item can be collected` i `Ready for pick up at the point` jako „Do odbioru”, `Delivered to the PO box`, `Delivery at sender's request - delivered` i `Collected at the delivery point` jako „Dostarczona”, `Returned to sender` i `Not collected at the delivery point` jako „Zwrot w toku”, `Item arrived at the shipping point` jako „Przyjęta przez przewoźnika”, a `Item returned from import customs` jako „W urzędzie celnym”. Pokazuje każdą placówkę na mapie, wagę, kraj przeznaczenia i placówkę, w której przesyłka czeka. Planowanej daty dostawy Poczta Polska nie podaje. Skany przekazane z zagranicy nie mają strefy czasowej, więc Peek odczytuje je według czasu kraju, z którego pochodzą. Wszystkie godziny pokazuje w strefie czasowej twojego urządzenia; na peektracker.com i w aplikacjach na iPhone'a i Androida przypomina o tym linijka pod historią: „Godziny w twojej strefie czasowej: …”. Palet, przesyłek grupowych i nierejestrowanych nie da się śledzić.
 
-Gdy masz przesyłkę otwartą albo w dniu doręczenia z włączonymi powiadomieniami, Peek sprawdza śledzenie nawet co 10 minut, a gdy przesyłka jest w doręczeniu, nawet co 2 minuty (w dniu wydania do doręczenia, od 6:00 czasu lokalnego i dopóki odpowiada własne śledzenie Poczty Polskiej); poza tym co godzinę. W dniu doręczenia po kilku godzinach bez nowości Peek sprawdza rzadziej. Może wysyłać powiadomienia o zmianie statusu. Jeśli przez dwa dni nie ma nowych informacji (albo przez 12 godzin, gdy przesyłka wciąż ma status „Zarejestrowana” lub „Przyjęta przez przewoźnika”), Peek sprawdza ją już tylko co godzinę, a po siedmiu dniach bez nowości w stanie „Zarejestrowana” — co 6 godzin. Gdy odpowiadają tylko serwisy śledzenia przesyłek, Peek sprawdza co godzinę, co 3 godziny, gdy najnowszy skan ma już dobę, i nawet co 15 minut w dniu wydania do doręczenia, gdy masz przesyłkę otwartą albo włączone powiadomienia. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Przy międzynarodowym numerze pocztowym paczki jadącej do Polski Peek może przejść na śledzenie w Poczcie Polskiej, gdy ta pokaże nowsze zdarzenia. Gdy doręczenie przejmuje inny przewoźnik, Peek sprawdza paczkę w tempie tego, który ją doręcza.
+Gdy masz przesyłkę otwartą w Peek albo w dniu doręczenia przy włączonych powiadomieniach, Peek sprawdza śledzenie nawet co 10 minut, a w dniu wydania do doręczenia nawet co 2 minuty (od 6:00 czasu lokalnego, dopóki odpowiada śledzenie samej Poczty Polskiej); poza tym co godzinę. W dniu doręczenia po kilku godzinach bez nowości Peek sprawdza rzadziej. Może wysyłać powiadomienia o zmianie statusu. Jeśli przez dwa dni nie ma nowych informacji (albo przez 12 godzin, gdy przesyłka wciąż ma status „Zarejestrowana” lub „Przyjęta przez przewoźnika”), Peek sprawdza ją już tylko co godzinę, a po siedmiu dniach bez nowości w stanie „Zarejestrowana” — co 6 godzin. Gdy odpowiadają tylko serwisy śledzenia przesyłek, Peek sprawdza co godzinę, co 3 godziny, gdy najnowszy skan ma już dobę, i nawet co 15 minut w dniu wydania do doręczenia, gdy masz przesyłkę otwartą w Peek albo włączone powiadomienia. Gdy powiadomienia o przesyłce są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Przy międzynarodowym numerze pocztowym paczki jadącej do Polski Peek może przejść na śledzenie w Poczcie Polskiej, gdy ta pokaże nowsze zdarzenia. Gdy doręczenie przejmuje inny przewoźnik, Peek sprawdza paczkę w tempie tego, który ją doręcza.
 
 ## Pytania o śledzenie Poczty Polskiej
 
@@ -108,7 +108,7 @@ Poczta Polska gwarantuje doręczenie paczki Pocztex Kurier do piątego dnia robo
 
 ### Ile dni czeka przesyłka awizowana lub w punkcie i automacie Pocztex?
 
-Listy polecone i paczki pocztowe czekają 14 dni od dnia po pierwszym awizo (po 7 dniach przychodzi powtórne awizo). Paczka Pocztex czeka 7 dni w placówce, 3 dni w sklepie partnerskim (np. Żabka, ABC, Lewiatan) albo 72 godziny w automacie Pocztex.
+Listy polecone i paczki pocztowe czekają 14 dni od dnia po pierwszym awizie (po 7 dniach przychodzi powtórne awizo). Paczka Pocztex czeka 7 dni w placówce, 3 dni w sklepie partnerskim (np. Żabka, ABC, Lewiatan) albo 72 godziny w automacie Pocztex.
 
 ### Czy mogę przekierować paczkę Pocztex jako odbiorca?
 
@@ -121,13 +121,13 @@ Przesyłkę zagraniczną sprawdzisz tym samym numerem w eMonitoringu (gdy po sta
 :::sources
 - [Poczta Polska: Śledź przesyłkę](https://www.poczta-polska.pl/sledzenie-przesylek/) – format numeru, zakres śledzenia, operatorzy zagraniczni, pełnomocnictwo do zgłoszenia celnego
 - [Poczta Polska: eMonitoring](https://emonitoring.poczta-polska.pl/) – przykłady, komunikat o błędnym numerze, charakter informacyjny, kontakt@, nazwy statusów
-- [Poczta Polska: eMonitoring (English)](https://emonitoring.poczta-polska.pl/?lang=en) – angielskie nazwy statusów
+- [Poczta Polska: eMonitoring (po angielsku)](https://emonitoring.poczta-polska.pl/?lang=en) – angielskie nazwy statusów
 - [Pocztex: Śledzenie przesyłek](https://www.pocztex.pl/sledzenie-przesylek/) – śledzenie Pocztex
 - [Poczta Polska: Regulamin usługi Pocztex](https://www.poczta-polska.pl/wp-content/uploads/2026/11/Regulamin-swiadczenia-uslugi-Pocztex-w-obrocie-krajowym-dla-klienta-detalicznego-obowiazuje-od-16.11.2026-r.pdf) – doręczenie, awizo, PUNKT i AUTOMAT, terminy, reklamacje, gwarancja, przekierowanie
 - [Poczta Polska: Regulamin usług powszechnych](https://www.poczta-polska.pl/wp-content/uploads/2026/12/Regulamin-swiadczenia-uslug-powszechnych-tekst-jednolity-01.08-31.12.2026.pdf) – awizo 7 i 14 dni, przechowanie, zaginięcie, reklamacje zagraniczne
 - [Poczta Polska: Lista zdarzeń dla przesyłki](https://www.poczta-polska.pl/wp-content/uploads/2025/02/PPSA_events_lists.pdf) – nazwy zdarzeń, które mogą się zmieniać, i stan każdego z nich (nieudana próba doręczenia w stanie „W doręczeniu”)
-- [Poczta Polska: FAQ odbioru w punkcie](https://odbiorwpunkcie.poczta-polska.pl/en/faq/) – sklepy partnerskie, automaty, brak przekierowania, „doręczono”, Contact Center
-- [Pocztex: FAQ](https://www.pocztex.pl/en/faq-en/) – powiadomienia, punkty, protokół szkody
+- [Poczta Polska: FAQ odbioru w punkcie](https://odbiorwpunkcie.poczta-polska.pl/faq/) – sklepy partnerskie, automaty, brak przekierowania, „doręczono”, Contact Center
+- [Pocztex: FAQ](https://www.pocztex.pl/faq/) – powiadomienia, punkty, protokół szkody
 - [Poczta Polska: eReklamacje, paczka pocztowa](https://ereklamacje.poczta-polska.pl/sub/reklamacje-krajowe/paczka-pocztowa) – kto i kiedy reklamuje, 30 dni
 - [Poczta Polska: Kontakt](https://www.poczta-polska.pl/kontakt/) – infolinia, godziny, formularz, wniosek reklamacyjny
 - [Pocztex: Kontakt](https://www.pocztex.pl/kontakt/) – infolinie Pocztex i godziny
@@ -136,7 +136,7 @@ Przesyłkę zagraniczną sprawdzisz tym samym numerem w eMonitoringu (gdy po sta
 - [Poczta Polska: Nowe przepisy Unii Europejskiej. Tak działa nowa opłata za przesyłki spoza UE](https://media.poczta-polska.pl/releases/nowe-przepisy-unii-europejskiej-tak-dziala-nowa-oplata-za-przesylki-spoza-ue) – 2 listopada 2026: opłata manipulacyjna 2 EUR za pozycję towarową, ponosi ją adresat, odczytane 10 listopada 2026
 - [Poczta Polska: Cennik opłat dodatkowych](https://www.poczta-polska.pl/wp-content/uploads/2025/04/cennik-oplat-dodatkowych.pdf) – opłaty za zgłoszenie celne
 - [Pocztex: Dla ciebie](https://www.pocztex.pl/) – Pocztex jako usługa kurierska Poczty Polskiej
-- [Poczta Polska: Poczta Polska SA Group](https://www.poczta-polska.pl/en/grupa-pp/poczta-polska/) – spółka państwowa
+- [Poczta Polska: Grupa PP](https://www.poczta-polska.pl/grupa-pp/poczta-polska/) – spółka Skarbu Państwa
 - [Pocztex Mobile w App Store](https://apps.apple.com/pl/app/pocztex-mobile/id1661761150) – aplikacja Poczty Polskiej
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – co Peek odczytuje i pokazuje
 :::

@@ -3,7 +3,7 @@ title: Amazon Logistics suivi : où suivre ton colis et que faire
 description: Suivi colis Amazon Logistics (numéro FR, BE ou TBA) : où suivre dans Vos commandes, différence avec Amazon Shipping, Amazon Locker (3 j) et service client.
 slug: amazon-logistics-suivi
 published: 2026-10-11
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 Un numéro Amazon Logistics en `FR` ne se suit en général que dans le compte Amazon qui a passé la commande : ouvre Vos commandes, ou, si quelqu'un d'autre a commandé, demande-lui de partager le suivi depuis l'app Amazon. Peek peut suivre ce lien.
@@ -38,12 +38,12 @@ Le statut d'Amazon, c'est le plus souvent un jour. Voici les mots de la page qu'
 | Amazon écrit | Ce que ça veut dire pour toi | Peek affiche |
 | --- | --- | --- |
 | `Livraison prévue demain`, `Arrive le jeudi` | Le colis est en route ou va bientôt partir. Le jour est une estimation et peut changer. | « En transit », ou « Étiquette créée » avant le départ |
-| `Livraison prévue aujourd'hui` | Il est attendu aujourd'hui. C'est seulement quand Peek affiche « En livraison » qu'Amazon l'a signalé chez le livreur. | « En transit », puis « En livraison » |
+| `Livraison prévue aujourd'hui` | Il est attendu aujourd'hui. D'après Amazon, le livreur ne l'a que quand Peek affiche « En livraison ». | « En transit », puis « En livraison » |
 | `Livré aujourd'hui` | Pour Amazon, le colis est livré. Tu n'as rien ? Lis [colis livré mais non reçu](guide:delivered-not-received). | « Livré » |
 | `Livré`, pour un colis envoyé dans un Locker ou un point de retrait | Il y est arrivé et t'attend. Va le chercher avant la date limite. | « Prêt à être retiré » |
 | Probablement livré (en anglais, `Likely delivered`) | Amazon ne peut plus suivre le colis et suppose seulement qu'il est arrivé. Si tu ne l'as pas, contacte Amazon. | La dernière étape connue |
 | `Date de livraison actuellement indisponible` | Le colis est en retard et Amazon n'a pas de nouvelle date. Contacte Amazon plutôt que d'attendre. | « À vérifier » |
-| Annulé (en anglais, `Cancelled`) | Le colis repart chez Amazon, par exemple parce qu'il a été refusé à la porte. | « À vérifier » |
+| Annulé (en anglais, `Cancelled`) | Le colis repart chez Amazon, par exemple parce qu'il a été refusé à la livraison. | « À vérifier » |
 
 Amazon écrit en général dans la langue de son site : sur amazon.de, `Ankunft heute` veut dire « Livraison prévue aujourd'hui ». Un lien partagé ne montre ni scans ni lieux, au mieux un créneau horaire, et cesse de marcher quelques semaines après la livraison.
 
@@ -86,7 +86,7 @@ Sinon, Peek affiche « Peek ne peut pas suivre ce numéro : Amazon n’affiche 
 
 ### Comment suivre un colis Amazon Logistics (numéro FR, BE ou TBA) ?
 
-Ouvre **Vos commandes** sur le site Amazon où tu as commandé (amazon.fr, amazon.com.be…) : par son numéro, Amazon Logistics n'affiche son suivi que dans ton compte (ou via un lien partagé depuis l'app Amazon, que Peek peut suivre). Tu peux aussi coller ton numéro `FR`, `BE` ou `TBA` ci-dessus : s'il passe par le suivi public d'[Amazon Shipping](carrier:amazon-shipping) (track.amazon.fr pour un numéro FR ou BE), Peek le suit directement ; sinon il t'envoie vers Vos commandes.
+Ouvre **Vos commandes** sur le site Amazon où tu as commandé (amazon.fr, amazon.com.be…) : Amazon Logistics n'affiche le suivi d'un numéro que dans ton compte (ou via un lien partagé depuis l'app Amazon, que Peek peut suivre). Tu peux aussi coller ton numéro `FR`, `BE` ou `TBA` ci-dessus : s'il passe par le suivi public d'[Amazon Shipping](carrier:amazon-shipping) (track.amazon.fr pour un numéro FR ou BE), Peek le suit directement ; sinon il t'envoie vers Vos commandes.
 
 ### Que veut dire un numéro de suivi TBC sur Amazon ?
 

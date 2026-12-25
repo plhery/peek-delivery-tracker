@@ -6,7 +6,7 @@ published: 2026-11-24
 updated: 2026-12-26
 ---
 
-极兔速递巴西（J&T Express Brazil）是 J&T Express 的巴西分支；J&T Express 是成立于 2015 年的快递物流网络，业务遍及多个国家，其发展历程页面点名了其中 13 个。在巴西，它通过 50 多个转运中心、1,600 多条区域干线以及 6,000 多个 Pontos J&T 合作寄件网点，覆盖全巴西全部 5,571 个市镇，承接电商包裹、个人寄件和跨境直邮。你可以在 [J&T Express Brazil 网站查询页](https://www.jtexpress.com.br/trajectoryQuery)查件，或直接把运单号粘贴到上方查询框。
+极兔速递巴西（J&T Express Brazil）是 J&T Express 的巴西分支；J&T Express 是成立于 2015 年的快递物流网络，业务遍及多个国家，其发展历程页面列出了其中 13 个。在巴西，它通过 50 多个转运中心、1,600 多条区域干线以及 6,000 多个 Pontos J&T 合作寄件网点，覆盖巴西全部 5,571 个市镇，承接电商包裹、个人寄件和跨境直邮。你可以在 [J&T Express Brazil 网站查询页](https://www.jtexpress.com.br/trajectoryQuery)查件，或直接把运单号粘贴到上方查询框。
 
 ## 极兔巴西运单号格式与查找方式
 
@@ -80,11 +80,11 @@ J&T Express Brazil 还提供接入巴西税务合规计划 *Programa Remessa Con
 
 ## 使用 Peek 跟踪极兔巴西包裹
 
-输入以 `8880`、`8881` 或 `99988` 开头的 15 位运单号时，[Peek](/) 会以高置信度自动识别为 J&T Express Brazil；同时也支持粘贴包含 `waybillNo=` 的 `jtexpress.com.br/trajectoryQuery` 或 `/mobile/expressTracking` 链接。Peek 只能就以 `888` 或 `99988` 开头的 15 位数字向 J&T Express Brazil 查询。如果这类单号被 Peek 猜成别家，可在添加时点击“更换”或在包裹页点击“更换快递公司”选择 J&T Express Brazil（搜索“J&T Express Brasil”或“J&T Brazil”也能找到）。其他格式的单号即使手动选择 J&T Express Brazil 也无济于事。
+输入以 `8880`、`8881` 或 `99988` 开头的 15 位运单号时，[Peek](/) 会直接识别为 J&T Express Brazil；同时也支持粘贴包含 `waybillNo=` 的 `jtexpress.com.br/trajectoryQuery` 或 `/mobile/expressTracking` 链接。Peek 只能用 `888` 或 `99988` 开头的 15 位数字向 J&T Express Brazil 查询。如果这类单号被 Peek 猜成别家，可在添加时点击“更换”或在包裹页点击“更换快递公司”选择 J&T Express Brazil（搜索“J&T Express Brasil”或“J&T Brazil”也能找到）。其他格式的单号即使手动选择 J&T Express Brazil 也无济于事。
 
-Peek 直接查询 J&T Express Brazil 网站访客跟踪接口，显示当前阶段（“已生成面单”、“已揽收”、“运输中”、“清关中”、“派送中”、“派送未成功”、“已签收”）、极兔的葡萄牙语扫描描述，以及按巴西本地时间（`America/Sao_Paulo`）解析并换算为你设备时区的时间戳。
+Peek 直接查询 J&T Express Brazil 网站，显示包裹状态（“已生成面单”、“已揽收”、“运输中”、“清关中”、“派送中”、“派送未成功”、“已签收”）和极兔的扫描记录：常见扫描显示为中文，其余保留葡萄牙语；时间按巴西利亚时间读取，换算成你设备所在的时区。
 
-Peek 最多每 30 分钟向 J&T Express Brazil 查询一次，在你打开包裹页面时，或在派送当天且开启了通知时也是如此；若查询失败则等待一小时再试。其余情况每小时检查一次。若停留在“已生成面单”或“已揽收”满 12 小时，或连续两天无新动态，不论如何跟踪都改为每小时检查一次；若在“已生成面单”停留满七天，则每 6 小时检查一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。Peek 不会为极兔巴西询问任何物流查询服务，所有更新均来自极兔自己的查询系统。
+Peek 最多每 30 分钟向 J&T Express Brazil 查询一次，在你打开包裹页面时，或在派送当天且开启了通知时也是如此；若查询失败则等待一小时再试。其余情况每小时检查一次。若停留在“已生成面单”或“已揽收”满 12 小时，或连续两天无新动态，则改为每小时检查一次；若在“已生成面单”停留满七天，则每 6 小时检查一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。Peek 不会通过第三方查询服务查询极兔巴西，所有更新均来自极兔自己的查询系统。
 
 当包裹停留在“已生成面单”、“已揽收”或“运输中”且最新一条扫描已过去四天时，Peek 会标出该扫描日期（例如“自10月12日周一起没有物流更新”）。离开“已生成面单”阶段后，页面还会提示“包裹在长途航班上、在海关或遇到周末时，常常暂时没有动静。”并附上指向极兔订单反馈表单的“向 J&T Express Brazil 寻求帮助”链接。如果超过三周仍无新扫描，则显示：“已超过三周没有新动态。如果还没收到，请联系卖家。”
 
@@ -109,16 +109,16 @@ J&T Express Brazil 运单号是以 `8880`、`8881` 或 `99988` 开头的 15 位�
 可拨打免费热线 `0800-055-0050`、发邮件至 `meajuda@jtexpress.com.br`（升级投诉发至 `escalations@jtexpress.com.br`），或提交[订单反馈表单](https://www.jtexpress.com.br/contactus/orderFeedback)。网购退款请同时联系卖家。
 
 :::sources
-- [J&T Express Brazil: Home](https://www.jtexpress.com.br/) – 覆盖全巴西 5,571 个市镇、6,000+ Pontos J&T、1,600+ 路线、50+ 转运中心、30 公斤/120 厘米/240 厘米限制、SAC 电话与邮箱
-- [J&T Express Brazil: Tracking](https://www.jtexpress.com.br/trajectoryQuery) – 运单查询及防范 WhatsApp/短信/第三方链接关税诈骗官方警示
-- [J&T Express Brazil: History](https://www.jtexpress.com.br/aboutus/history) – 成立于 2015 年，列举 13 个业务国家
-- [J&T Express Brazil: B2C Services](https://www.jtexpress.com.br/service/b2c) – 巴西电商物流服务
-- [J&T Express Brazil: C2C Personal Shipping](https://www.jtexpress.com.br/clients/c2c) – 个人寄件服务
-- [J&T Express Brazil: Cross-Border (CBT)](https://www.jtexpress.com.br/service/cbt) – 国际跨境运输与 Programa Remessa Conforme 清关
+- [J&T Express Brazil：首页](https://www.jtexpress.com.br/) – 覆盖全巴西 5,571 个市镇、6,000+ Pontos J&T、1,600+ 路线、50+ 转运中心、30 公斤/120 厘米/240 厘米限制、SAC 电话与邮箱
+- [J&T Express Brazil：运单查询](https://www.jtexpress.com.br/trajectoryQuery) – 运单查询及防范 WhatsApp/短信/第三方链接关税诈骗官方警示
+- [J&T Express Brazil：发展历程](https://www.jtexpress.com.br/aboutus/history) – 成立于 2015 年，列举 13 个业务国家
+- [J&T Express Brazil：B2C 电商物流](https://www.jtexpress.com.br/service/b2c) – 巴西电商物流服务
+- [J&T Express Brazil：C2C 个人寄件](https://www.jtexpress.com.br/clients/c2c) – 个人寄件服务
+- [J&T Express Brazil：跨境物流（CBT）](https://www.jtexpress.com.br/service/cbt) – 国际跨境运输与 Programa Remessa Conforme 清关
 - [J&T Express Brazil: Pontos J&T (PUDO)](https://www.jtexpress.com.br/joinUs/pudo) – 供寄件人交件的合作门店
-- [J&T Express Brazil: Order Feedback](https://www.jtexpress.com.br/contactus/orderFeedback) – 收件人反馈表单与联系方式
+- [J&T Express Brazil：订单反馈](https://www.jtexpress.com.br/contactus/orderFeedback) – 收件人反馈表单与联系方式
 - [J&T Express Brazil: Ouvidoria](https://www.jtexpress.com.br/contactus/supervise) – 监察渠道受理范围与客服区分
 - [Receita Federal: Programa Remessa Conforme](https://www.gov.br/receitafederal/pt-br/assuntos/aduana-e-comercio-exterior/manuais/remessas-postal-e-expressa/programa-remessa-conforme-o-que-e-como-funciona) – 认证与非认证商家的进口关税及 ICMS 规则
 - [Consumidor.gov.br](https://www.consumidor.gov.br/pages/conteudo/publico/1) – 公共消费者调解平台（10 天回复期、银牌/金牌 gov.br 账号）
-- [Universal Parcel Scraper: j-and-t-br](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/j-and-t-br) – `8880`、`8881` 与 `99988` 单号识别、查询链接规则、葡语状态映射、30 分钟刷新频率与帮助链接
+- [Universal Parcel Scraper: j-and-t-br](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/j-and-t-br) – `8880`、`8881` 与 `99988` 单号识别、查询链接规则、葡语状态、30 分钟查询间隔与帮助链接
 :::

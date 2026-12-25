@@ -4,7 +4,7 @@ description: Como saber qual é a transportadora pelo número de seguimento: for
 slug: como-saber-qual-e-a-transportadora
 picture: Três etiquetas de seguimento divididas em partes coloridas, uma lupa sobre o código de país CH e o Pip, curioso.
 published: 2026-10-09
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 As letras e o comprimento de um número de seguimento revelam muitas vezes qual é a transportadora: `1Z` + 16 caracteres é UPS, 13 caracteres no formato postal S10 levam duas letras, nove algarismos e o país no fim (`PT` nos CTT, `CN` na China Post), e 22 ou 25 algarismos apontam para os CTT ou a CTT Express. Já os números só com 8, 10, 12 ou 14 algarismos (como InPost, DHL Express, DPD ou SEUR) são partilhados entre várias empresas — escreve o teu código abaixo para ver a que transportadoras corresponde.
@@ -41,7 +41,7 @@ Eis o que as transportadoras, e a norma postal, dizem sobre os números que mais
 | [Mondial Relay](carrier:mondial-relay) | número de expedição de 8 algarismos; o site belga aceita também 10 e 12 algarismos, que nos dados de transportadoras que o Peek usa são um código da loja e o número de expedição, mais o número de ordem do volume nos de 12; o código de barras da etiqueta tem 26 algarismos; em Portugal, segue-se agora no inpost.pt |
 | DHL | [DHL Express](carrier:dhl-express): 10 algarismos, nunca letras |
 | [UPS](carrier:ups) | `1Z` + 16 letras e algarismos, 18 caracteres no total, como `1Z999AA10123456784`, um exemplo com um dígito de controlo UPS válido |
-| [Correos Express](carrier:correos-express) | a Correos Express não publica um formato; nos dados de transportadoras que o Peek usa, 16 algarismos (também DHL eCommerce, Canada Post, TNT e Evri UK) ou 23 algarismos, ambos terminados num dígito de controlo; com 000 nas posições 15 a 17, o Peek toma um número de 23 algarismos pela Australia Post |
+| [Correos Express](carrier:correos-express) | a Correos Express não publica um formato; nos dados de transportadoras que o Peek usa, 16 algarismos (também DHL eCommerce, Canada Post, TNT e Evri UK) ou 23 algarismos, ambos terminados num dígito de controlo; com 000 nas posições 15 a 17, o Peek toma um número de 23 algarismos por um da Australia Post |
 | [SEUR](carrier:seur) | nos dados de transportadoras que o Peek usa, costuma ter 14 ou 21 algarismos, e um código de 7 também funciona; os de 14 são partilhados com a DPD, a BRT e outras |
 | [MRW](carrier:mrw) | «Núm. expedição»; na etiqueta de exemplo da MRW, 12 algarismos por baixo do código de barras e, ao lado de «N.º Etiqueta», 5 algarismos, uma barra e 7 algarismos: tira a barra antes de o seguir. Cinco algarismos, uma letra e seis algarismos é uma forma vista em encomendas MRW, embora as páginas da MRW não a mostrem |
 | [NACEX](carrier:nacex) | a caixa de seguimento da NACEX mostra `0000/00000000`: quatro algarismos da agência de onde a encomenda partiu, uma barra e oito algarismos do «Nº expedição»; a NACEX não fixa o comprimento |
@@ -131,17 +131,17 @@ Uma encomenda que atravessa uma fronteira muda muitas vezes de mãos, e cada emp
 
 :::journey
 - shop | Vendedor | Imprime a etiqueta e o primeiro número
-- plane | Longo curso | Viaja com esse primeiro número
+- plane | Voo | Viaja com esse primeiro número
 - customs | Alfândega | Controlo no teu país
 - handover | Transportadora local | Pode pôr etiqueta e número próprios
 - home | A tua porta | As últimas leituras podem aparecer só no número novo
 :::
 
-- **Os envios postais** são o caso fácil: a UPU só permite um número S10 por envio, por isso costuma funcionar nos sites dos dois operadores postais.
+- **Os envios postais** são o caso fácil: a UPU só permite um número S10 por envio, por isso esse número costuma funcionar nos sites dos dois operadores postais.
 - **Nos envios que os CTT mandam para fora**, depois de saírem de Portugal o Seguir objeto só mostra o que os países de trânsito e de destino passam aos CTT, e essa informação pode chegar tarde ou nem chegar.
 - **Nos envios económicos do AliExpress**, a Cainiao diz que o seguimento acaba na entrega à transportadora local, e que o vendedor te pode dizer como contactar essa transportadora. Mais em [como seguir uma encomenda da China](guide:tracking-from-china).
 
-Um número que não dá resultados nem sempre está mal escrito. Os CTT dão duas razões: o número pode servir apenas para [fins aduaneiros](guide:customs), ou o envio pode ser entregue em Portugal por outra empresa. Em qualquer dos casos, dizem para contactares o remetente. Em peektracker.com, se nenhuma transportadora responder a um número `1Z` de 17 caracteres, menos um do que os da UPS, o Peek diz «Começa como um número de seguimento de UPS, mas falta-lhe um carácter: pode estar mal escrito. Compara-o com a tua mensagem de envio.» Se um número válido simplesmente ainda não se mexeu, lê [porque é que o tracking não atualiza](guide:tracking-not-updating).
+Um número que não dá resultados nem sempre está mal escrito. Os CTT dão duas razões: o número pode servir apenas para [fins aduaneiros](guide:customs), ou o envio pode ser entregue em Portugal por outra empresa. Em qualquer dos casos, dizem para contactares o remetente. Em peektracker.com, se nenhuma transportadora responder a um número `1Z` de 17 caracteres, menos um do que os da UPS, o Peek diz «Começa como um número de seguimento de UPS, mas falta-lhe um carácter: pode estar mal escrito. Compara-o com a tua mensagem de envio.» Se o número está certo mas ainda não mostra novidades, lê [porque é que o tracking não atualiza](guide:tracking-not-updating).
 
 :::sources
 - [UPU: S10 standard, Identification of postal items](https://www.upu.int/UPU/media/upu/files/postalSolutions/programmesAndServices/standards/S10-12.pdf) – o formato postal, as letras, o dígito de controlo, o código de país, o código acrescentado no destino
@@ -162,7 +162,7 @@ Um número que não dá resultados nem sempre está mal escrito. Os CTT dão dua
 - [NACEX Portugal: Seguimento](https://www.nacex.pt/irSeguimiento.do) – Agência e Nº expedição
 - [YunExpress: YunTrack](https://www.yuntrack.com/) – números que começam por YT
 - [Cainiao: Help centre](https://global.cainiao.com/helpDoc.htm) – sem seguimento depois da entrega à transportadora local nos envios económicos
-- [bpost: Puis-je suivre mon colis en ligne ?](https://www.bpost.be/fr/faq/puis-je-suivre-mon-colis-en-ligne) – os códigos começados por U não se podem seguir
+- [bpost: Can I follow my parcel online? (em inglês)](https://www.bpost.be/en/faq/can-i-follow-my-parcel-online) – os códigos começados por U não se podem seguir
 - [Mondial Relay Belgium: Suivi de colis](https://www.mondialrelay.be/fr-be/suivi-de-colis/) – 8, 10 ou 12 algarismos
 - [Universal Parcel Scraper: Mondial Relay](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/mondial-relay) – o número de expedição de 8 algarismos, o código da loja e o número de ordem do volume, o código de barras de 26 algarismos, o seguimento no inpost.pt
 - [InPost: Empresa de Encomendas InPost](https://www.inpost.pt/) – o mondialrelay.pt leva ao inpost.pt

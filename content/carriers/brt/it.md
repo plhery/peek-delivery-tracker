@@ -12,9 +12,9 @@ BRT (ex Bartolini, gruppo Geopost come DPD) dice di consegnare in Italia «gener
 
 Il BRTcode è negli SMS e nelle e-mail di presa in carico, sulla lettera di vettura BRT e sul tagliando di lasciato avviso. Nessun messaggio? Forse il mittente non ha dato i tuoi contatti a BRT: chiedi il numero al negozio, o guarda [dove altro può trovarsi il codice](guide:find-tracking-number).
 
-Le pagine di BRT indicano lunghezze diverse e il riquadro di brt.it accetta «12, 14, 15 o 19 cifre», quindi conta la forma (cifre inventate):
+Le pagine di BRT indicano lunghezze diverse e il riquadro di brt.it accetta «12, 14, 15 o 19 cifre», quindi guarda il formato (cifre inventate):
 
-| Forma | Che cos'è |
+| Formato | Che cos'è |
 | --- | --- |
 | `012345678912` | 12 cifre: il numero di spedizione, sulla lettera di vettura. |
 | `01234567891234` | 14 cifre: BRTcode o numero di spedizione, per la pagina dei codici di BRT. |
@@ -26,11 +26,11 @@ Non sono numeri di tracciamento il codice di sicurezza di 3 cifre, che serve a m
 
 Nessun risultato? Il numero può essere sbagliato, oppure la spedizione non è ancora nel sistema di BRT. La [Ricerca Avanzata](https://vas.brt.it/vas/sped_numspe_par.htm) di vas.brt.it copre 12 mesi, o 2 con l'ID collo cliente.
 
-Le stesse forme le usano altri corrieri: 14 cifre anche DPD in Svizzera, Germania e Regno Unito, 12 anche Mondial Relay, Colis Privé e altri. Controlla che il messaggio di spedizione nomini BRT, o leggi [come capire il corriere dal numero](guide:tracking-number-formats).
+Gli stessi formati li usano anche altri corrieri: 14 cifre anche DPD in Svizzera, Germania e Regno Unito, 12 anche Mondial Relay, Colis Privé e altri. Controlla che il messaggio di spedizione nomini BRT, o leggi [come capire il corriere dal numero](guide:tracking-number-formats).
 
 ## Stati del tracciamento BRT: cosa significano
 
-Il tracciamento su vas.brt.it si apre in italiano e si può passare a English, Français o Deutsch. Nessuna pagina di BRT elenca gli stati: qui sotto trovi le diciture della versione italiana e, accanto, quelle della versione inglese (per i locker, per le consegne all'estero e per la festa patronale, Peek conosce solo quelle inglesi); myBRT può usare parole diverse. Anche in inglese le colonne restano Data, Ora, Filiale ed Evento, e la filiale accanto a ogni stato è quella a cui chiedere informazioni. Le fasi che ogni pacco attraversa, con qualsiasi corriere, le trovi in [cosa vogliono dire gli stati della spedizione](guide:tracking-statuses). Nell'ultima colonna c'è lo stato che Peek mostra per il pacco.
+Il tracciamento su vas.brt.it si apre in italiano e si può passare a English, Français o Deutsch. Nessuna pagina di BRT elenca gli stati: qui sotto trovi le diciture della versione italiana e, accanto, quelle della versione inglese (per l'arrivo e il ritiro al locker, Peek conosce solo quelle inglesi); myBRT può usare parole diverse. Anche in inglese le colonne restano Data, Ora, Filiale ed Evento, e la filiale accanto a ogni stato è quella a cui chiedere informazioni. Le fasi che ogni pacco attraversa, con qualsiasi corriere, le trovi in [cosa vogliono dire gli stati della spedizione](guide:tracking-statuses). Nell'ultima colonna c'è lo stato che Peek mostra per il pacco.
 
 | Stato BRT | In inglese | Cosa vuol dire per te | Peek mostra |
 | --- | --- | --- | --- |
@@ -38,19 +38,19 @@ Il tracciamento su vas.brt.it si apre in italiano e si può passare a English, F
 | `RITIRATA` | `COLLECTED` | BRT ha ritirato il pacco dal mittente. | «Preso in carico» |
 | `PARTITA` | `DEPARTED` | È partito da una filiale o da un hub BRT. | «In transito» |
 | `ARRIVATA IN FILIALE` | `ARRIVED AT DEPOT` | È arrivato alla filiale indicata nella colonna Filiale. | «In transito» |
-| `IN CONSEGNA` | `FOR DELIVERY` | È con il corriere per la consegna. | «In consegna» |
+| `IN CONSEGNA` | `FOR DELIVERY` | Il corriere lo sta portando in consegna. | «In consegna» |
 | `Destin.Assente:LASCIATO AVVISO` | `NOTICE OF ATTEMPTED DELIVERY` | Il corriere non ha trovato nessuno e ha lasciato un avviso. | «Tentativo di consegna» |
 | `DESTINATAR.SCONOSC./INCOMPLETO` | `UNKNOWN/INCOMPLETE CONSIGNEE` | Non consegnato: destinatario o indirizzo non trovati. | «Tentativo di consegna» |
 | `MANIFESTAZIONE PUBBLICA` | `TURMOIL` | Una manifestazione lo blocca temporaneamente. | «Da controllare» |
-| – | `PATRONAL HOLIDAY` | Nella località di destinazione è la festa patronale: il pacco resta fermo per la giornata, prima di arrivare alla filiale che lo consegna, e non si tenta la consegna. | «In transito» |
+| `FESTIVITA' PATRONALE` | `PATRONAL HOLIDAY` | Nella località di destinazione è la festa patronale: il pacco resta fermo per la giornata, prima di arrivare alla filiale che lo consegna, e non si tenta la consegna. | «In transito» |
 | `CONSEGNATA` | `DELIVERED` | Consegnato. | «Consegnato» |
 | `ARRIVATA AL BRT-fermopoint` | `ARRIVED AT BRT-fermopoint` | Ti aspetta in un BRT-fermopoint. | «Pronto per il ritiro» |
 | `RITIRATA AL BRT-fermopoint` | `COLLECTED AT BRT-fermopoint` | Ritirato al BRT-fermopoint. | «Consegnato» |
 | – | `ARRIVED AT BRT LOCKER` | Ti aspetta in un locker BRT. | «Pronto per il ritiro» |
 | – | `COLLECTED AT BRT LOCKER` | Ritirato dal locker. | «Consegnato» |
-| – | `To collect at the parcel shop` | All'estero: il corriere che lo consegna l'ha lasciato in un suo punto di ritiro. | «Pronto per il ritiro» |
-| – | `ABSENT AFTER ATTEMPT.DELIVERY` | All'estero: il corriere che lo consegna non ha trovato nessuno; seguirà un nuovo passaggio o il reso al mittente. | «Tentativo di consegna» |
-| `RESO MITTENTE` | `RETURNED TO SENDER` | Sta tornando al mittente. | In viaggio di ritorno al mittente |
+| `DA RITIRARE AL PARCEL SHOP` | `To collect at the parcel shop` | All'estero: il corriere che lo consegna l'ha lasciato in un suo punto di ritiro. | «Pronto per il ritiro» |
+| `ASSENTE DOPO LASCIATO AVVISO` | `ABSENT AFTER ATTEMPT.DELIVERY` | All'estero: il corriere che lo consegna non ha trovato nessuno; seguirà un nuovo passaggio o il reso al mittente. | «Tentativo di consegna» |
+| `RESO MITTENTE` | `RETURNED TO SENDER` | Sta tornando al mittente. | «Restituzione in corso» |
 
 `RITIRATA` da sola è il ritiro dal mittente, non il tuo; se il pacco è arrivato dall'estero con Chronopost o DPD, è il passaggio a BRT e Peek mostra «In transito». Destinatario sconosciuto e indirizzo incompleto (in inglese `UNKNOWN/INCOMPLETE CONSIGNEE`: il «consignee» sei tu) sono tra i motivi per cui BRT mette un pacco in giacenza, e per correggere l'indirizzo serve il via libera del mittente. Un `CONSEGNATA` dopo `RESO MITTENTE` è il pacco tornato al mittente: Peek mostra «Restituito al mittente». Se la spedizione va all'estero sulla rete DPD, un riquadro DPD nel dettaglio dà accesso a Track e Tracing.
 
@@ -68,7 +68,7 @@ Con il link del messaggio di BRT, oppure nell'app myBRT o su mybrt.it con il BRT
 
 **Locker BRT.** Stanno in negozi, centri commerciali e distributori di carburante, e quelli all'aperto sono accessibili 24 ore su 24. Scansiona il QR Code ricevuto per e-mail o SMS, o digita il PIN Code di 8 cifre. Per uno schermo guasto o un cassetto vuoto c'è il modulo in fondo all'e-mail di ritiro.
 
-Un pacco sopra i 20 kg non va né in un BRT-fermopoint né in un locker, e il locker prende un solo collo, con il lato più lungo sotto i 50 cm. Per le condizioni di contratto di BRT, in un punto di ritiro non va nemmeno un pacco in contrassegno.
+Un pacco sopra i 20 kg non va né in un BRT-fermopoint né in un locker, e il locker prende un solo collo, con il lato più lungo sotto i 50 cm. Secondo le condizioni di contratto di BRT, in un punto di ritiro non va nemmeno un pacco in contrassegno.
 
 ## Pacco BRT in ritardo, smarrito o danneggiato
 
@@ -96,9 +96,9 @@ Il numero di Bologna (051) sui documenti BRT è la sede operativa, non il serviz
 
 [Peek](/) riconosce i numeri BRT di 12, 14 e 15 cifre e i codici `EOB`. Per gli `EOB` chiede solo a BRT; i numeri di 12, 14 e 15 cifre li usano anche altri corrieri, quindi chiede a BRT insieme a loro; se ti chiede di scegliere, prendi il corriere nominato nel messaggio di spedizione. Funzionano anche i link di vas.brt.it con `brtCode=`, non i BRTcode di 19 cifre né i link di mybrt.it.
 
-Se usi Peek in italiano, legge la versione italiana di BRT; alcune scansioni restano in inglese. Mostra anche il luogo di ogni scansione su una mappa e il peso, e può mandarti notifiche quando lo stato cambia. Quando BRT lo indica, mostra l’ultimo giorno utile per il ritiro. Peek mostra il giorno di consegna previsto che BRT dà per alcuni pacchi («Consegna stimata»); se manca, per un numero di 14 cifre può mostrare la previsione del tracking di DPD, che riconosce anche i numeri BRT, o quella di Chronopost se il pacco è arrivato in Italia con Chronopost. La previsione scompare quando il giorno previsto è passato, o prima se BRT consegna il pacco o lo rimanda al mittente, lo lascia in un punto di ritiro, tenta invano la consegna o segnala un problema. BRT dà a ogni scansione data e ora senza fuso orario: Peek le legge sull'ora italiana, o sull'ora locale di un deposito all'estero, e mostra la cronologia di BRT nel suo ordine.
+Se usi Peek in italiano, legge la versione italiana di BRT; alcune scansioni restano in inglese. Mostra anche il luogo di ogni scansione su una mappa e il peso, e può mandarti notifiche quando lo stato cambia. Quando BRT lo indica, mostra l’ultimo giorno utile per il ritiro. Peek mostra il giorno di consegna previsto che BRT dà per alcuni pacchi («Consegna stimata»); se manca, per un numero di 14 cifre può mostrare la previsione del tracking di DPD, che riconosce anche i numeri BRT, o quella di Chronopost se il pacco è arrivato in Italia con Chronopost. La previsione scompare quando il giorno previsto è passato, o prima se BRT consegna il pacco o lo rimanda al mittente, lo lascia in un punto di ritiro, tenta invano la consegna o segnala un problema. BRT dà a ogni scansione data e ora senza fuso orario: Peek le legge come ora italiana, o come ora locale del deposito se è all'estero, e mostra la cronologia di BRT nel suo ordine.
 
-A pacco aperto o nel giorno di consegna con notifiche attive, Peek controlla il pacco fino a ogni 10 minuti e fino a ogni 2 minuti il giorno in cui il pacco va in consegna, dalle 6.00 ora locale (se la previsione di DPD o di Chronopost indica una fascia oraria, da mezz'ora prima che inizi), finché risponde il tracking di BRT o di DPD (ogni 5 se deve aprire il tracking di DPD in un browser; quando rispondono solo i servizi di tracciamento, ogni ora, ogni 3 ore dopo un giorno senza novità e fino a ogni 15 minuti quel giorno); altrimenti ogni ora. Nel giorno della consegna, dopo qualche ora senza novità, Peek controlla meno spesso, a meno che non sia indicata una fascia oraria. Dopo due giorni senza novità, o dopo 12 ore se il pacco è ancora su «Etichetta creata» o «Preso in carico», Peek controlla solo una volta all'ora, e ogni 6 ore dopo sette giorni senza novità su «Etichetta creata». Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna.
+Finché risponde il tracking di BRT o di DPD, Peek controlla il pacco ogni ora, e fino a ogni 10 minuti mentre lo hai aperto o nel giorno di consegna con notifiche attive. Il giorno in cui il pacco va in consegna, dalle 6.00 ora locale (o da mezz'ora prima della fascia oraria, se la previsione di DPD o di Chronopost ne indica una), quei 10 minuti diventano 2, o 5 se deve aprire il tracking di DPD in un browser. Quando rispondono solo i servizi di tracciamento, controlla ogni ora, ogni 3 ore dopo un giorno senza novità e fino a ogni 15 minuti il giorno in cui il pacco va in consegna. Nel giorno della consegna, dopo qualche ora senza novità, Peek controlla meno spesso, a meno che non sia indicata una fascia oraria. Dopo due giorni senza novità, o dopo 12 ore se il pacco è ancora su «Etichetta creata» o «Preso in carico», Peek controlla solo una volta all'ora, e ogni 6 ore dopo sette giorni senza novità su «Etichetta creata». Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna.
 
 ## Domande sul tracking BRT
 

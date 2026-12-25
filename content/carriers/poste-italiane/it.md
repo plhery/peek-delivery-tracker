@@ -12,21 +12,21 @@ Sull'avviso di giacenza trovi il numero della raccomandata, da incollare qui sop
 
 ## Codice spedizione Poste Italiane: dove si trova e com'è fatto
 
-Poste lo chiama «codice spedizione». Sulla ricevuta o sulla lettera di vettura sta sotto il codice a barre: scrivilo senza spazi e senza trattino; vanno bene sia le maiuscole sia le minuscole. Per un ordine online guarda l'e-mail di spedizione del negozio o la pagina dell'ordine. Se il mittente l'ha attivato, con Scegli Tu Poste ti manda anche un'e-mail e/o un SMS con la data di consegna prevista e un link.
+Poste lo chiama «codice spedizione». Sulla ricevuta o sulla lettera di vettura sta sotto il codice a barre: scrivilo senza spazi e senza trattino; vanno bene sia le maiuscole sia le minuscole. Per un ordine online guarda l'e-mail di spedizione del negozio o la pagina dell'ordine. Se il mittente ha attivato Scegli Tu, Poste ti manda anche un'e-mail e/o un SMS con la data di consegna prevista e un link.
 
-I codici hanno forme diverse. Questi sono inventati:
+I codici hanno formati diversi. Questi sono inventati:
 
-| Forma (inventata) | Che cos'è |
+| Formato (inventato) | Che cos'è |
 | --- | --- |
 | `RA12345678901` | `RA` e 11 cifre. |
 | `3UW0000000000` | `1UW`, `3UW` o `8UW` e 10 lettere o cifre. |
 | `2IMA1234567890` | `2IMA` e 10 cifre. |
 | `5PA1234567890` | `5P` e 11 lettere o cifre. |
 | `123456A123456` | Cifre con una lettera in mezzo: codici in stile SDA. |
-| `000000000000` | 12 cifre: la forma degli esempi di Poste per raccomandate, assicurate, atti giudiziari e pacchi. |
+| `000000000000` | 12 cifre: il formato degli esempi di Poste per raccomandate, assicurate, atti giudiziari e pacchi. |
 | `RR000000005IT` | Un numero postale internazionale. |
 
-Molte forme non sono solo di Poste. Un codice `5P` fatto di sole cifre può essere anche un numero di La Poste (Colissimo), e i codici di 12 o 13 cifre li usano tanti corrieri: controlla quale corriere nomina l'e-mail del negozio. Per un pacco spedito dall'estero, poste.it mostra il tracciamento solo da quando Poste Italiane lo prende in carico in Italia.
+Molti formati non sono solo di Poste. Un codice `5P` fatto di sole cifre può essere anche un numero di La Poste (Colissimo), e i codici di 12 o 13 cifre li usano tanti corrieri: controlla quale corriere nomina l'e-mail del negozio. Per un pacco spedito dall'estero, poste.it mostra il tracciamento solo da quando Poste Italiane lo prende in carico in Italia.
 
 ## Cosa puoi seguire: raccomandate, posta prioritaria, Pacco Celere
 
@@ -57,7 +57,7 @@ Su poste.it ogni passaggio ha un'etichetta breve, spiegata nella «Legenda degli
 | `Resa al mittente` | Non è stato consegnato e torna al mittente, per esempio perché nessuno l'ha ritirato in tempo o l'indirizzo era sbagliato. |
 | `Tracciatura non disponibile` | La spedizione è troppo recente (riprova dopo qualche ora) o troppo vecchia: il tracciamento finisce dopo 2 mesi per i pacchi, dopo 24 per la posta. |
 
-Alcuni stati ingannano. `In consegna` può restare anche dopo la consegna, perché il sistema si sta ancora aggiornando, o quando il pacco ti aspetta già in un ufficio postale o in un Punto Poste. Dopo una consegna non riuscita il pacco torna `In transito`, e le tappe intermedie possono sembrare giri strani rispetto al percorso. La data di consegna prevista, dice Poste, è «meramente indicativa».
+Alcuni stati ingannano. `In consegna` può restare anche dopo la consegna, perché il sistema si sta ancora aggiornando, o quando il pacco ti aspetta già in un ufficio postale o in un Punto Poste. Dopo una consegna non riuscita il pacco torna `In transito`, e le tappe intermedie possono sembrare fuori percorso. La data di consegna prevista, dice Poste, è «meramente indicativa».
 
 ## Pacco Poste non consegnato: giacenza, ufficio postale e Punto Poste
 
@@ -65,13 +65,13 @@ Poste prevede 2 tentativi a domicilio, al piano strada. Dopo il primo il portale
 
 **Quanto tempo hai per ritirarlo.** La data giusta è sull'avviso o nell'SMS. Le pagine di Poste danno da 3 giorni lavorativi (locker) a 10 (ufficio postale), secondo il servizio scelto dal mittente; per Poste Delivery Web, per esempio, 10 in ufficio postale, 7 in un Punto Poste e 3 in un locker. La giacenza è gratuita, e alla fine il pacco torna al mittente.
 
-**In ufficio postale.** L'avviso dice dove e come ritirare. Entro la giacenza puoi prenotare un orario con il pulsante «Prenota» in Cerca Spedizioni o allo 06 4526 4526, attivo 24 ore su 24. Hai perso l'avviso? Il servizio clienti può mandarti un duplicato; senza, ritiri solo tu o chi ha una tua delega specifica. Chi ritira per te, con la tua delega, porta il suo documento più una copia del tuo.
+**In ufficio postale.** L'avviso dice dove e come ritirare. Durante la giacenza puoi prenotare un orario con il pulsante «Prenota» in Cerca Spedizioni o allo 06 4526 4526, attivo 24 ore su 24. Hai perso l'avviso? Il servizio clienti può mandarti un duplicato; senza, ritiri solo tu o chi ha una tua delega specifica. Chi ritira per te, con la tua delega, porta il suo documento più una copia del tuo.
 
 **Raccomandate.** Restano in giacenza 30 giorni dal giorno indicato sull'avviso (la Raccomandata 1, 15 giorni), poi tornano al mittente. Per delegare qualcuno usa la sezione apposita dell'avviso.
 
 **Punto Poste.** Sono attività commerciali come tabaccai e bar, più i locker, chioschi con schermo touch. Il punto lo scegli sul sito del negozio, al momento dell'ordine, e ritiri con il PIN che Poste ti manda via SMS o e-mail. Nei Punto Poste puoi delegare qualcuno solo per il ritiro con il PIN.
 
-**Cambiare la consegna.** Se il mittente ha attivato Scegli Tu, dal link puoi scegliere, una sola volta per spedizione, un altro giorno, un altro indirizzo in Italia, un ufficio postale o un Punto Poste, un vicino o il portiere, un luogo sicuro o il fermo del pacco mentre sei in vacanza. Con PostePlus, gratuito per chi vive in Italia e ha un account poste.it, ricevi notifiche e scegli indirizzo e giorni preferiti per i pacchi che il mittente ha abilitato.
+**Cambiare la consegna.** Se il mittente ha attivato Scegli Tu, dal link puoi scegliere, una sola volta per spedizione, un altro giorno, un altro indirizzo in Italia, un ufficio postale o un Punto Poste, un vicino o il portiere, un luogo sicuro o la giacenza quando sei in vacanza. Con PostePlus, gratuito per chi vive in Italia e ha un account poste.it, ricevi notifiche e scegli indirizzo e giorni preferiti per i pacchi che il mittente ha abilitato.
 
 **Pacchi da fuori UE.** Gli oneri d'importazione si pagano alla consegna o in ufficio postale, oppure prima, online, spendendo meno. La tariffa di sdoganamento di Poste per un bene commerciale è di 3,00 € fino a 22 €, 7,00 € fino a 150 € e 21,00 € oltre (online: 1,00 € fino a 150 €, 18,00 € oltre); dal 1° luglio 2026, secondo la Commissione europea, sulle spedizioni fino a 150 € si applica anche un dazio forfettario temporaneo di 3 € per voce doganale; dal 1° novembre 2026 sugli acquisti online si aggiunge la Tassa di Gestione dell'Unione, 2 € per voce doganale a prescindere dal valore. Poste Italiane avvisa che, a seguito di «criticità tecniche» nello sdoganamento delle spedizioni da Paesi extra-UE, si registrano «significativi rallentamenti nelle lavorazioni» e che «i tempi di completo riassorbimento dei ritardi non sono al momento stimabili». Vedi [pacco fermo in dogana](guide:customs).
 
@@ -100,19 +100,19 @@ Per la privacy, l'assistenza risponde solo all'intestatario della registrazione:
 
 ## Seguire un pacco Poste Italiane con Peek
 
-[Peek](/) riconosce subito Poste Italiane dai codici `RA`, `JF`, `EF`, `EG`, `GF`, `JG` o `LF` con 11 cifre; `1UW`, `3UW` o `8UW` con 10 lettere o cifre; `2IMA` con 10 cifre; `2IVC`, 4 cifre, una lettera o cifra e 5 cifre; `5P` con 11 lettere o cifre; `1P`, 2 cifre, una lettera e 8 cifre; `JJITA` con 13 lettere o cifre; `F`, 3 cifre, `D` e 8 cifre; e dai numeri postali di 13 caratteri che finiscono con `IT` e iniziano con `C`, `E`, `L` o `R` (con cifra di controllo valida) o `ZA`/`ZC`. Un codice `5P` di sole cifre che supera la cifra di controllo di [La Poste](carrier:la-poste) viene chiesto a entrambi i corrieri contemporaneamente: Peek nomina quello che lo conosce e, se lo conoscono entrambi, scegli tu. Gli altri numeri postali validi che finiscono con `IT` e i codici `IT` con prefisso `X` (esclusi i prefissi `XR`/`XT`/`XU`/`XW`/`XY` di Chronopost) vengono chiesti a Poste Italiane, che Peek nomina non appena li conosce. I codici di 6 cifre, una lettera e 6 cifre (in stile SDA, come `482917A365428`) e quelli con `D` + 5 cifre + una lettera + 6 cifre vengono chiesti solo a Poste Italiane; gli altri codici in stile SDA vengono chiesti a Poste Italiane insieme ad AliExpress / Cainiao o [Sengi Express](carrier:sengi-express).
+[Peek](/) riconosce subito Poste Italiane dai codici `RA`, `JF`, `EF`, `EG`, `GF`, `JG` o `LF` con 11 cifre; `1UW`, `3UW` o `8UW` con 10 lettere o cifre; `2IMA` con 10 cifre; `2IVC`, 4 cifre, una lettera o cifra e 5 cifre; `5P` con 11 lettere o cifre; `1P`, 2 cifre, una lettera e 8 cifre; `JJITA` con 13 lettere o cifre; `F`, 3 cifre, `D` e 8 cifre; e dai numeri postali di 13 caratteri che finiscono con `IT` e iniziano con `C`, `E`, `L` o `R` (con cifra di controllo valida) o `ZA`/`ZC`. Un codice `5P` di sole cifre che supera la cifra di controllo di [La Poste](carrier:la-poste) viene cercato contemporaneamente presso entrambi i corrieri: Peek nomina quello che lo conosce e, se lo conoscono entrambi, scegli tu. Gli altri numeri postali validi che finiscono con `IT` e i codici `IT` con prefisso `X` (esclusi i prefissi `XR`/`XT`/`XU`/`XW`/`XY` di Chronopost) vengono cercati presso Poste Italiane: se li conosce, Peek la nomina. I codici di 6 cifre, una lettera e 6 cifre (in stile SDA, come `482917A365428`) e quelli con `D` + 5 cifre + una lettera + 6 cifre vengono cercati solo presso Poste Italiane; gli altri codici in stile SDA presso Poste Italiane e presso AliExpress / Cainiao o [Sengi Express](carrier:sengi-express).
 
-I codici a 12 cifre che superano la cifra di controllo di Poste Italiane vengono chiesti a Poste Italiane e agli altri corrieri che usano quel formato, tra cui [BRT](carrier:brt) quando cerchi dall'Italia; se lo conosce solo Poste Italiane, Peek la nomina, e se lo conosce anche un altro corriere, scegli tu. Digitare un formato condiviso nel campo di questa pagina interroga subito anche Poste Italiane, oppure puoi scegliere Poste Italiane con «Cambia» o «Cambia corriere». Funzionano anche i link di tracciamento di poste.it e sda.it che contengono il codice.
+I codici a 12 cifre che superano la cifra di controllo di Poste Italiane vengono cercati presso Poste Italiane e gli altri corrieri che usano quel formato, tra cui [BRT](carrier:brt) quando cerchi dall'Italia; se lo conosce solo Poste Italiane, Peek la nomina, e se lo conosce anche un altro corriere, scegli tu. Se digiti un codice di formato condiviso nel campo di questa pagina, Peek interroga subito anche Poste Italiane; oppure puoi sceglierla con «Cambia» o «Cambia corriere». Funzionano anche i link di tracciamento di poste.it e sda.it che contengono il codice.
 
-Peek legge Poste Italiane direttamente (e ricorre a un browser quando serve), mostrando lo stato, le 20 scansioni più recenti con ufficio postale o città sulla mappa, il giorno previsto di consegna quando Poste lo indica e gli oneri di importazione quando Poste li riporta. Gli orari esatti appaiono nel tuo fuso orario; la cronologia termina con «Orari nel tuo fuso orario: …».
+Peek legge direttamente il tracciamento di Poste Italiane (e ricorre a un browser quando serve), mostrando lo stato, le 20 scansioni più recenti con ufficio postale o città sulla mappa, il giorno previsto di consegna quando Poste lo indica e gli oneri di importazione quando Poste li riporta. Gli orari esatti appaiono nel tuo fuso orario; la cronologia termina con «Orari nel tuo fuso orario: …».
 
-Quando Poste fornisce un indirizzo del destinatario, la sua città conclude il percorso sulla mappa per il proprietario del pacco (nascosta sui link condivisi); «Destinatario» compare solo se hai effettuato l'accesso a un account Peek, mai sui link condivisi né senza account. Un codice sconosciuto e uno troppo vecchio per essere tracciato compaiono entrambi come non trovati. Quando le scansioni di Poste mostrano un numero postale valido di 13 caratteri che finisce con `IT` (come `RR…IT`, `CW…IT` o `ZC…IT`) diretto all'estero, Peek lo controlla anche presso il corriere che consegna lì, come Royal Mail, USPS o DHL, e passa a quel corriere quando ha scansioni più recenti.
+Quando Poste fornisce un indirizzo del destinatario, il percorso sulla mappa finisce nella sua città per chi ha aggiunto il pacco (non sui link condivisi); «Destinatario» compare solo se hai effettuato l'accesso a un account Peek, mai sui link condivisi né senza account. Un codice sconosciuto e uno troppo vecchio per essere tracciato compaiono entrambi come non trovati. Quando le scansioni di Poste mostrano un numero postale valido di 13 caratteri che finisce con `IT` (come `RR…IT`, `CW…IT` o `ZC…IT`) diretto all'estero, Peek lo controlla anche presso il corriere che consegna lì, come Royal Mail, USPS o DHL, e passa a quel corriere quando ha scansioni più recenti.
 
 Finché il tracker di Poste Italiane risponde, Peek controlla ogni ora, e fino a ogni 30 minuti mentre hai il pacco aperto in Peek o nel giorno di consegna con notifiche attive; quei controlli passano a ogni 10 minuti dalle 6:00 ora italiana nel giorno in cui è in consegna. Dopo un controllo non riuscito attende un'ora. Solo tramite servizi di tracciamento, Peek controlla ogni ora, ogni 3 ore dopo una giornata tranquilla e fino a ogni 15 minuti nel giorno in cui è in consegna mentre lo hai aperto o con notifiche attive. Una volta che subentra un corriere all'estero, vale il suo ritmo.
 
 Dopo due giorni senza novità (12 ore mentre il pacco mostra ancora «Etichetta creata» o «Preso in carico»), Peek controlla ogni ora, e ogni 6 ore dopo sette giorni senza novità su «Etichetta creata». Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il suo link per un'ora, Peek controlla ogni 6 ore, anche quando è in consegna.
 
-Dopo 24 ore su «Etichetta creata» senza nulla di successivo, Peek mostra «Il mittente non l’ha ancora affidato a Poste Italiane.» Dopo quattro giorni senza nuove scansioni mentre il pacco resta su «Etichetta creata», «Preso in carico» o «In transito», Peek lo segnala e, oltre «Etichetta creata», mostra anche la nota «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.» con «Chiedi aiuto a Poste Italiane» (al centro assistenza in italiano di Poste Italiane; quando Peek segue un corriere che consegna all'estero, etichetta e link passano a quel corriere se dispone di una pagina di assistenza). Può inviarti notifiche per «Ogni scansione», «Passaggi importanti» o «Solo la consegna», e non può contattare Poste Italiane al posto tuo.
+Dopo 24 ore su «Etichetta creata» senza altri passaggi, Peek mostra «Il mittente non l’ha ancora affidato a Poste Italiane.» Dopo quattro giorni senza nuove scansioni mentre il pacco resta su «Etichetta creata», «Preso in carico» o «In transito», Peek lo segnala e, se il pacco ha già superato «Etichetta creata», mostra anche la nota «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.» con «Chiedi aiuto a Poste Italiane» (al centro assistenza in italiano di Poste Italiane; quando Peek segue un corriere che consegna all'estero, etichetta e link passano a quel corriere se dispone di una pagina di assistenza). Può inviarti notifiche per «Ogni scansione», «Passaggi importanti» o «Solo la consegna», e non può contattare Poste Italiane al posto tuo.
 
 ## Domande sul tracking Poste Italiane
 
@@ -122,7 +122,7 @@ Poste Italiane: `1UW` e `3UW`, seguiti da 10 lettere o cifre, sono codici spediz
 
 ### Cosa significa «disponibile per il ritiro dal giorno lavorativo successivo alla data indicata»?
 
-Il pacco o la raccomandata ti aspetta all'ufficio postale dell'avviso dal giorno lavorativo successivo alla data indicata. Giacenza gratuita: 30 giorni per raccomandate (15 per Raccomandata 1); con Poste Delivery Web, 10 giorni lavorativi in ufficio postale, 7 al Punto Poste e 3 al locker (Crono: 10 al Punto Poste).
+Il pacco o la raccomandata ti aspetta all'ufficio postale dell'avviso dal giorno lavorativo successivo alla data indicata. Giacenza gratuita: 30 giorni per le raccomandate (15 per la Raccomandata 1); con Poste Delivery Web, 10 giorni lavorativi in ufficio postale, 7 al Punto Poste e 3 al locker (Crono: 10 al Punto Poste).
 
 ### Come tracciare un Pacco Celere 3 o la posta prioritaria?
 
@@ -134,7 +134,7 @@ Chi spedisce con Poste Delivery Web trova il Codice Prenotazione Ritiro (`CP` pi
 
 ### Tempi di consegna e numero verde Poste Italiane?
 
-Indicativamente 4 giorni lavorativi per Crono, 1-2 per Crono Express e 1-4 oltre l'accettazione per Poste Delivery Express, sabato escluso: di norma Poste non consegna di sabato, salvo l'opzione a pagamento di Poste Delivery Business Express. Numero verde 803 160 da fisso o +39 06 4526 3160 da cellulare, lun-sab 8:00-20:00.
+Indicativamente 4 giorni lavorativi per Crono, 1-2 per Crono Express e 1-4 dopo l'accettazione per Poste Delivery Express, sabato escluso: di norma Poste non consegna di sabato, salvo l'opzione a pagamento di Poste Delivery Business Express. Numero verde 803 160 da fisso o +39 06 4526 3160 da cellulare, lun-sab 8:00-20:00.
 
 :::sources
 - [Poste Italiane: FAQ Spedizioni e consegne](https://www.poste.it/assistenza/faq-spedizioni-e-consegne/) – codice, Cerca Spedizioni, avviso, delega, prenotazione, pacchi dall'estero, raccomandate

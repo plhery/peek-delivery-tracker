@@ -4,10 +4,10 @@ description: ¿De qué empresa es tu número de seguimiento? Pégalo o reconóce
 slug: que-empresa-es-numero-de-seguimiento
 picture: Tres etiquetas con números de seguimiento divididos en colores, una lupa sobre el código de país CH y Pip, curioso.
 published: 2026-10-09
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
-Pega tu número de seguimiento en la casilla de abajo para saber qué empresa lleva tu paquete: Peek reconoce al transportista por su forma y con «Seguir tu paquete» ves su estado. Si aparece «Podría ser», varias empresas comparten ese formato y decide el correo de envío; si pegas un número de pedido de Amazon, Shein o Temu, Peek te indica dónde está el de seguimiento. A simple vista: `1Z` más 16 caracteres es UPS, cuatro cifras, una barra y ocho cifras es NACEX, y 13 caracteres con dos letras, nueve cifras y un código de país como `ES` o `PT` suelen ser un número postal (de Correos si acaba en `ES`). Los números que solo tienen 12, 14 o 22 cifras encajan con varias empresas.
+Pega tu número de seguimiento en la casilla de abajo para saber qué empresa lleva tu paquete: Peek reconoce al transportista por la forma del número y con «Seguir tu paquete» ves su estado. Si aparece «Podría ser», varias empresas comparten ese formato y decide el correo de envío; si pegas un número de pedido de Amazon, Shein o Temu, Peek te indica dónde está el de seguimiento. A simple vista: `1Z` más 16 caracteres es UPS, cuatro cifras, una barra y ocho cifras es NACEX, y 13 caracteres con dos letras, nueve cifras y un código de país como `ES` o `PT` suelen ser un número postal (de Correos si acaba en `ES`). Los números que solo tienen 12, 14 o 22 cifras encajan con varias empresas.
 
 :::checker
 :::
@@ -47,14 +47,14 @@ Esto es lo que dicen las empresas y la norma postal sobre los números que más 
 | [Paack](carrier:paack) | su seguimiento pide el número de pedido o el del código de barras de la etiqueta, junto con el código postal de entrega. Según esos datos, casi siempre es el número de pedido de la tienda o el código de barras, sin formato fijo, así que puede parecerse al número de otra empresa. Hay tres excepciones: `PK` y 18 cifras es de Paack (paquetes que entrega para Evri International), `5340` y 14 cifras apunta primero a Paack, y un número de paquete de SHEIN (`C` o `E`, una fecha de seis cifras y 8 cifras más) puede ser de Paack |
 | GOFO | según esos datos, `GFES` o `CIES` y 13 o 14 cifras es GOFO en España, y Peek lo reconoce al momento; con `GFFR` o `CIFR` es [GOFO France](carrier:gofo-fr) |
 | Amazon | en los datos de transportistas de Peek, `ES` seguido de 10 cifras o `TBA` seguido de 12; se explican más abajo |
-| [Vinted Go](carrier:vinted-go) | no publica formato; según esos datos, `VGS` y 13 o 14 cifras, o 16 cifras que empiezan por `17` o `18`, la última de control. Si tu paquete de Vinted va con otra empresa, lleva el número de esa empresa: mira el [seguimiento de envío Vinted](guide:vinted-orders) |
+| [Vinted Go](carrier:vinted-go) | no publica formato; según esos datos, `VGS` y 13 o 14 cifras, o 16 cifras que empiezan por `17` o `18`, la última de control. Si tu paquete de Vinted va con otra empresa, lleva el número de esa empresa: mira el [seguimiento de envíos de Vinted](guide:vinted-orders) |
 | [Sending](carrier:sending) | su buscador pide «el código de tu envío»; según esos datos, 12 cifras, la misma longitud que MRW, FedEx y otras |
 | [DHL eCommerce Iberia](carrier:dhl-ecommerce-es) (DHL Parcel) | según esos datos, 10 cifras, como DHL Express o GLS, o dos letras, 7 cifras y un `0` |
 | [UPS](carrier:ups) | `1Z` y 16 letras o cifras, 18 caracteres en total, como `1Z999AA10123456784`, un ejemplo con un dígito de control de UPS válido |
 | [FedEx](carrier:fedex) | según esos datos, 12 cifras, o 15, la última de control; las de 12 encajan también con MRW, Mondial Relay y Sending |
-| [DHL Express](carrier:dhl-express) | 10 cifras, nunca letras, según DHL Express en los Países Bajos |
+| [DHL Express](carrier:dhl-express) | 10 cifras, como algunos de DHL eCommerce, según DHL Express en España |
 | [4PX](carrier:4px) | `4PX`, 13 cifras y `CN`; 4PX no publica ningún número de ejemplo, y su web acepta de 5 a 50 letras y cifras. `LP`, 13 cifras y `CN` es probablemente de 4PX |
-| [Yanwen](carrier:yanwen) | Yanwen no publica ningún número de ejemplo; sus paquetes llevan `BYS` y 9 cifras, o dos letras, 9 cifras y `YP` (suele empezar por `UL` o `UK`). `YW`, tres letras y 12 cifras es su reparto propio en Estados Unidos |
+| [Yanwen](carrier:yanwen) | Yanwen no publica ningún número de ejemplo; sus paquetes llevan `BYS` y 9 cifras, o dos letras, 9 cifras y `YP` (suele empezar por `UL` o `UK`). `YW`, tres letras y 12 cifras es de su propio servicio de reparto en Estados Unidos |
 | AliExpress, [Cainiao](carrier:cainiao) | Cainiao no describe sus números; según esos datos, son de Cainiao `DOFR` o `CNFR`, 13 cifras y `HD`, y `CNG` o `AP` y 14 cifras. `LP` se explica justo abajo |
 | [YunExpress](carrier:yunexpress) | Yuntrack pide el número que empieza por `YT`, sin decir cuántas cifras lleva; según esos datos, `YT` y 16 cifras. `YT` y 13 cifras es YTO Express; `YT`, 9 cifras y `GB` es un envío postal de Royal Mail |
 | [China Post](carrier:china-post), EMS | el formato postal acabado en `CN`; los números EMS internacionales empiezan por `E` |
@@ -138,21 +138,21 @@ Un paquete que cruza una frontera suele cambiar de manos, y cada empresa puede i
 
 :::journey
 - shop | Vendedor | Imprime la etiqueta y el primer número
-- plane | Largo recorrido | Viaja con ese primer número
+- plane | Vuelo | Viaja con ese primer número
 - customs | Aduana | Control en tu país
 - handover | Transportista local | Puede añadir su propia etiqueta y su número
 - home | Tu casa | Los últimos movimientos pueden salir con el número nuevo
 :::
 
 - **Los envíos postales** son el caso fácil: la UPU solo permite un número S10 por envío, así que el mismo número suele funcionar en la web del correo de origen y en la de Correos.
-- **Amazon:** reparte la última milla desde sus estaciones logísticas con ayuda de sus proveedores de transporte.
+- **Amazon:** hace la última milla desde sus estaciones logísticas con ayuda de sus proveedores de transporte.
 - **Paack:** a los paquetes que le pasa Evri International les da un número propio, `PK` y 18 cifras, que Evri International también conoce. Su propio seguimiento pide el número y el código postal de entrega.
 - **AliExpress con envío económico:** Cainiao dice que el seguimiento termina al entregar el paquete al transportista local, y que el vendedor puede decirte cómo contactar con ese transportista. Más en [seguir un paquete que viene de China](guide:tracking-from-china).
 - **Aduana:** desde el 1 de noviembre de 2026, los pedidos de fuera de la UE pagan una tasa de tramitación de 2 € por tipo de producto. Lo normal es que la cobre la tienda al comprar; si no, el transportista puede pedírtela antes de entregar. Más en [paquete retenido en aduanas](guide:customs).
 
 ## ¿Por qué mi número de seguimiento no aparece o da error?
 
-Un número que no devuelve nada no siempre está mal escrito. Correos Express avisa de que un envío recién registrado puede tardar unas horas en mostrar información, y te pide comprobar que el número «corresponde a Correos Express». CTT, en Portugal, da otros dos motivos: el código solo existe para la [aduana](guide:customs), u otra empresa entrega el envío. En peektracker.com, si ningún transportista responde a un número `1Z` de 17 caracteres, uno menos que los de UPS, Peek muestra «Empieza como un número de seguimiento de UPS, pero le falta un carácter: puede que tenga una errata. Compáralo con tu mensaje de envío.» Si un número válido simplemente no se mueve todavía, lee [por qué el seguimiento no se actualiza](guide:tracking-not-updating).
+Un número que no da resultados no siempre está mal escrito. Correos Express avisa de que un envío recién registrado puede tardar unas horas en mostrar información, y te pide comprobar que el número «corresponde a Correos Express». CTT, en Portugal, da otros dos motivos: el código solo existe para la [aduana](guide:customs), u otra empresa entrega el envío. En peektracker.com, si ningún transportista responde a un número `1Z` de 17 caracteres, uno menos que los de UPS, Peek muestra «Empieza como un número de seguimiento de UPS, pero le falta un carácter: puede que tenga una errata. Compáralo con tu mensaje de envío.» Si un número válido simplemente no se mueve todavía, lee [por qué el seguimiento no se actualiza](guide:tracking-not-updating).
 
 :::sources
 - [UPU: norma S10, Identification of postal items](https://www.upu.int/UPU/media/upu/files/postalSolutions/programmesAndServices/standards/S10-12.pdf) – el formato postal, sus letras, el dígito de control, el código de país y el código de barras añadido en destino
@@ -173,15 +173,15 @@ Un número que no devuelve nada no siempre está mal escrito. Correos Express av
 - [Universal Parcel Scraper: Paack](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/paack) – número de pedido o código de barras con el código postal de entrega, sin formato fijo; `PK` y 18 cifras en los paquetes de Evri International, `5340` y 14 cifras, números de paquete de SHEIN
 - [About Amazon España: ¿Cómo llegan los paquetes de Amazon a su destino?](https://www.aboutamazon.es/noticias/inversiones-y-creacion-de-empleo/como-llegan-los-paquetes-de-amazon-a-su-destino) – estaciones logísticas y proveedores de transporte en la última milla
 - [Universal Parcel Scraper: UPS](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/ups) – los números 1Z y su dígito de control
-- [DHL Express Países Bajos: DHL Express or DHL eCommerce number](https://www.dhlexpress.nl/en/consumer/faq/express-account-zendingsnummer/my-shipment-number-dhl-express-or-dhl-ecommerce) – 10 cifras
-- [DHL: Sendungsverfolgung, Probleme und Lösungen](https://www.dhl.de/de/privatkunden/hilfe-kundenservice/sendungsverfolgung/probleme-loesungen.html) – el número de seguimiento no es un número de pedido
+- [DHL Express España: Información](https://areaclientes.dhl.es/SelfService/Information) – 10 cifras, DHL Express o DHL eCommerce
+- [DHL Alemania: Help with problems in shipment tracking (en inglés)](https://www.dhl.de/en/privatkunden/hilfe-kundenservice/sendungsverfolgung/probleme-loesungen.html) – el número de seguimiento no es un número de pedido
 - [YunExpress: YunTrack](https://www.yuntrack.com/) – página de seguimiento de YunExpress
 - [4PX: Plataforma de seguimiento global](https://track.4px.com/) – de 5 a 50 letras y cifras
 - [Yanwen: YW Tracking (en inglés)](https://track.yw56.com.cn/en/index) – web de seguimiento de Yanwen, sin número de ejemplo
 - [CTT Express: Localizador de envíos](https://www.cttexpress.com/localizador-de-envios/) – el código de envío
 - [Cainiao: centro de ayuda](https://global.cainiao.com/helpDoc.htm) – sin seguimiento tras la entrega al transportista local en el envío económico
-- [bpost: Puis-je suivre mon colis en ligne ?](https://www.bpost.be/fr/faq/puis-je-suivre-mon-colis-en-ligne) – los códigos que empiezan por U no se pueden seguir
-- [CTT: Encontrar o código de envio](https://www.ctt.pt/ajuda/particulares/seguir-ou-alterar-entrega/seguir/encontrar-o-codigo-de-envio) – 22 o 25 cifras, códigos PT de envíos salidos de España, códigos que no devuelven nada
+- [bpost: Can I follow my parcel online? (en inglés)](https://www.bpost.be/en/faq/can-i-follow-my-parcel-online) – los códigos que empiezan por U no se pueden seguir
+- [CTT: Encontrar o código de envio](https://www.ctt.pt/ajuda/particulares/seguir-ou-alterar-entrega/seguir/encontrar-o-codigo-de-envio) – 22 o 25 cifras, códigos PT de envíos salidos de España, códigos sin resultados
 - [Sending: Localiza tu envío](https://www.sending.es/localiza-tu-envio/) – «Introduce el código de tu envío», o tu referencia
 - [Comisión Europea: EU Customs Reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – tasa de tramitación de 2 € desde el 1 de noviembre de 2026
 - [Agencia Tributaria: Envíos por un valor de hasta 150 euros](https://sede.agenciatributaria.gob.es/Sede/aduanas/comercio-electronico-pipe-envios-particulares/compras-internet-envios-particulares/envios-valor-hasta-150-euros.html) – tasa de 2 € por categoría de artículos, que suele cobrar la plataforma al comprar o, si no, el transportista antes de entregar

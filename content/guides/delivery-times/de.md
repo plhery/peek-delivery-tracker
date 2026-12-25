@@ -4,10 +4,10 @@ description: DHL Lieferzeiten werktags (Mo–Sa, meist 1–2 Werktage, ohne fest
 slug: wann-liefert-dhl-uhrzeit-paketzustellung
 picture: Eine Uhr, die acht Uhr abends zeigt, unter einer Mondsichel, ein Kalender mit markierten Wochenenden, ein Lieferwagen mit eingeschalteten Scheinwerfern und Pip, der aus dem Fenster schaut.
 published: 2026-10-14
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
-DHL veröffentlicht keine feste Uhrzeit dafür, wie lange ausgeliefert wird: Inlandspakete in Deutschland kommen werktags (Montag bis Samstag außer an Feiertagen) in der Regel binnen 1 bis 2 Werktagen, und am Liefertag zeigt das Live-Tracking oft ein 90-Minuten-Zeitfenster. Hermes stellt montags bis samstags von 8 bis 20 Uhr zu, DPD nennt am Liefertag ein 2-Stunden-Fenster. Die Schweizerische Post und GLS Österreich liefern montags bis freitags (die Post in der Schweiz samstags nur gegen Aufpreis).
+DHL nennt keine Uhrzeit, bis zu der ausgeliefert wird: Inlandspakete in Deutschland kommen werktags (Montag bis Samstag außer an Feiertagen), in der Regel nach 1 bis 2 Werktagen, und am Liefertag zeigt das Live-Tracking oft ein 90-Minuten-Zeitfenster. Hermes stellt montags bis samstags von 8 bis 20 Uhr zu, DPD nennt am Liefertag ein 2-Stunden-Fenster. Die Schweizerische Post und GLS Österreich liefern montags bis freitags (die Post in der Schweiz samstags nur gegen Aufpreis).
 
 :::checker
 :::
@@ -48,7 +48,7 @@ Gezählt wird ab der Einlieferung beim Paketdienst, nicht ab deiner Bestellung. 
 
 ## Liefert DHL am Samstag und am Sonntag?
 
-**Samstag** ist in Deutschland ein normaler Arbeitstag: DHL zählt ihn zu den Werktagen, Hermes stellt montags bis samstags zu. Auch das Postgesetz schreibt für den Universaldienst eine Zustellung „werktäglich“ vor (§ 19 PostG).
+**Samstag** ist in Deutschland ein normaler Zustelltag: DHL zählt ihn zu den Werktagen, Hermes stellt montags bis samstags zu. Auch das Postgesetz schreibt für den Universaldienst eine Zustellung „werktäglich“ vor (§ 19 PostG).
 
 In Österreich und der Schweiz sieht es anders aus:
 
@@ -66,7 +66,7 @@ Das Zeitfenster ist die Spanne, in der der Paketdienst bei dir erwartet wird, be
 
 | Paketdienst | Zeitfenster | Wann |
 | --- | --- | --- |
-| DHL | 90 Minuten, oft ca. 15 Minuten vorher noch eine Nachricht | Am Liefertag in der Live-Sendungsverfolgung; mit Kundenkonto morgens per E-Mail oder Push |
+| DHL | 90 Minuten, oft ca. 15 Minuten vorher noch eine Nachricht | Am Liefertag im Live-Tracking; mit Kundenkonto morgens per E-Mail oder Push |
 | DPD | 2 Stunden, kurz vorher auf 30 Minuten genau | Am Liefertag im Live-Tracking, außer auf Inseln |
 | Hermes | 2 bis 4 Stunden, für über 90 Prozent höchstens 2; am Liefertag teils nur 30 Minuten | In der Regel am Vortag in der Sendungsverfolgung |
 | Schweizerische Post | Meist 40 bis 120 Minuten | Am Liefertag in „Meine Sendungen“, in immer mehr Gebieten |
@@ -86,7 +86,7 @@ Wahrscheinlich ja, denn deine Adresse ist nicht der einzige Stopp. `In Zustellun
 - home | Deine Tür | Irgendwann bis zur spätesten Uhrzeit des Paketdienstes.
 :::
 
-Hermes kann bis 20 Uhr klingeln und die Abendzustellung der Schweizerischen Post bis 21 Uhr. Ein Paket um 20.30 Uhr ist also nichts Ungewöhnliches. Was die einzelnen Meldungen bedeuten, erklärt [Sendungsstatus: Bedeutung aller Meldungen](guide:tracking-statuses).
+Hermes kann bis 20 Uhr klingeln und die Abendzustellung der Schweizerischen Post bis 21 Uhr. Ein Paket um 19.30 Uhr ist also nichts Ungewöhnliches. Was die einzelnen Meldungen bedeuten, erklärt [Sendungsstatus: Bedeutung aller Meldungen](guide:tracking-statuses).
 
 Manchmal wird eine Tour nicht fertig. DHL nennt als Gründe Krankheit des Zustellers, das Ende seiner Arbeitszeit, Straßensperrungen und Unfälle. Das Paket fährt dann meist am nächsten Werktag wieder los, und die Sendungsverfolgung sagt es:
 
@@ -98,9 +98,9 @@ Manchmal wird eine Tour nicht fertig. DHL nennt als Gründe Krankheit des Zustel
 Noch am selben Abend anzurufen bringt selten etwas: Den DHL-Zusteller erreichst du nicht direkt, und der nächste Versuch kommt meist am nächsten Werktag.
 
 :::steps
-- Uhrzeit prüfen | Vor der spätesten Uhrzeit des Paketdienstes ist spät noch normal.
+- Uhrzeit prüfen | Bis zur spätesten Uhrzeit des Paketdienstes ist alles noch normal.
 - Sendungsverfolgung lesen | Such nach einem Zeitfenster, den restlichen Stopps oder einer Benachrichtigung.
-- Einen Werktag warten | Gib der nächsten Tour ihre Chance.
+- Einen Werktag warten | Gib der nächsten Tour eine Chance.
 - Dann nachfragen | Melde dich beim Absender oder Paketdienst, wenn seine Wartezeit vorbei ist.
 :::
 
@@ -108,13 +108,13 @@ DHL stellt innerhalb Deutschlands in der Regel 1 bis 2 Werktage nach dem Versand
 
 Lag eine Benachrichtigung im Briefkasten, weil du nicht da warst? Dann hilft [Paket verpasst: Was tun?](guide:missed-delivery). Kommt tagelang kein neuer Scan, lies [Sendungsverfolgung aktualisiert sich nicht](guide:tracking-not-updating).
 
-Peek fragt bei Paketdiensten, die es direkt abruft, bis zu alle 2 Minuten nach, sobald ein Paket in Zustellung ist, oder alle 5 Minuten, wenn die Abfrage einen Browser öffnen muss (am Tag der Zustelltour, solange du das Paket geöffnet hast oder Mitteilungen eingeschaltet sind, ab 6:00 Uhr Ortszeit und bei einem Zeitfenster frühestens eine halbe Stunde vor dessen Beginn, und solange der Paketdienst selbst antwortet), und schickt dir mit der Einstellung „Nur die Zustellung“ eine Mitteilung, wenn es in Zustellung geht und wenn es ankommt. So musst du nicht ständig neu laden. Über Tracking-Dienste wie 17TRACK fragt Peek an diesem Tag bis zu alle 15 Minuten nach, solange du das Paket geöffnet hast oder Mitteilungen eingeschaltet sind, und einige Paketdienste setzen einen längeren Abstand (zum Beispiel stündlich bei Royal Mail und bei GLS in Deutschland, alle 30 Minuten bei PostNL und USPS). Übernimmt ein anderer Paketdienst die Zustellung, richtet sich Peek nach dem Takt dessen, der das Paket zustellt.
+Peek fragt bei Paketdiensten, die es direkt abruft, bis zu alle 2 Minuten nach, sobald ein Paket in Zustellung ist, oder alle 5 Minuten, wenn die Abfrage einen Browser öffnen muss (am Tag der Zustelltour, solange du das Paket geöffnet hast oder Mitteilungen eingeschaltet sind, ab 6:00 Uhr Ortszeit und bei einem Zeitfenster frühestens eine halbe Stunde vor dessen Beginn, und solange der Paketdienst selbst antwortet), und schickt dir mit der Einstellung „Nur die Zustellung“ eine Mitteilung, wenn es in Zustellung geht und wenn es ankommt. So musst du nicht ständig neu laden. Über Tracking-Dienste wie 17TRACK fragt Peek an diesem Tag bis zu alle 15 Minuten nach, solange du das Paket geöffnet hast oder Mitteilungen eingeschaltet sind, und bei einigen Paketdiensten ist der Abstand länger (zum Beispiel stündlich bei Royal Mail und bei GLS in Deutschland, alle 30 Minuten bei PostNL und USPS). Übernimmt ein anderer Paketdienst die Zustellung, richtet sich Peek nach dem Takt dessen, der das Paket zustellt.
 
-Nennt der Paketdienst für ein Paket in Zustellung keine Uhrzeit, gibt [Peek AI](guide:peek-ai) bei einem starken Hinweis manchmal eine an, etwa „wahrscheinlich bis 16:00“: Die meisten Pakete dieses Paketdienstes, die Peek verfolgt hat, waren bis dahin angekommen.
+Nennt der Paketdienst für ein Paket in Zustellung keine Uhrzeit, gibt [Peek AI](guide:peek-ai) manchmal eine an, wenn die Anhaltspunkte dafür reichen, etwa „wahrscheinlich bis 16:00“: Die meisten Pakete dieses Paketdienstes, die Peek verfolgt hat, waren bis dahin angekommen.
 
 ## Liefern Paketdienste an Feiertagen?
 
-Meistens nicht. Bei DHL zählen Feiertage nicht zu den Werktagen, und die Schweizerische Post stellt an Feiertagen keine Pakete zu. Weil viele Feiertage nur in einem Bundesland oder Kanton gelten, hängt es auch davon ab, wo du wohnst. DPD zum Beispiel stellt an bundesweiten Feiertagen in ganz Deutschland nichts zu. An regionalen Feiertagen fällt die Zustellung nur dort aus, wo sie gelten: an Heilige Drei Könige etwa in Baden-Württemberg, Bayern und Sachsen-Anhalt.
+Meistens nicht. Bei DHL zählen Feiertage nicht zu den Werktagen, und die Schweizerische Post stellt an Feiertagen keine Pakete zu. Weil viele Feiertage nur in einzelnen Bundesländern oder Kantonen gelten, hängt es auch davon ab, wo du wohnst. DPD zum Beispiel stellt an bundesweiten Feiertagen in ganz Deutschland nichts zu. An regionalen Feiertagen fällt die Zustellung nur dort aus, wo sie gelten: an Heilige Drei Könige etwa in Baden-Württemberg, Bayern und Sachsen-Anhalt.
 
 Feiertage zählen auch bei den Laufzeiten nicht mit: „2 Werktage“ überspringen sie. Die Fristen vor Weihnachten stehen in [Weihnachten: letzte Versandtermine](guide:christmas-posting-dates).
 
@@ -122,9 +122,9 @@ Feiertage zählen auch bei den Laufzeiten nicht mit: „2 Werktage“ übersprin
 
 Ja, wenn es an eine Packstation, eine Poststation oder einen Automaten geht:
 
-- DHL hat über 19.000 Packstationen und Poststationen. Dein Paket wartet dort „24/7“.
+- DHL hat über 19.000 Packstationen und Poststationen. Dein Paket holst du dort „unabhängig von Öffnungszeiten“ ab.
 - In Österreich holst du Pakete aus einer Poststation der Post rund um die Uhr ab.
-- An den My-Post-24-Automaten der Schweizerischen Post holst du Pakete rund um die Uhr ab. Ein Paket, das noch unterwegs ist, kannst du kostenlos dorthin umleiten. Nach einer Benachrichtigung kostet es CHF 8.–. Pakete von DHL, DPD, FedEx oder UPS gehen dort allerdings nicht.
+- An den My Post 24-Automaten der Schweizerischen Post holst du Pakete rund um die Uhr ab. Ein Paket, das noch unterwegs ist, kannst du kostenlos dorthin umleiten. Nach einer Abholungseinladung kostet es CHF 8.–. Pakete von DHL, DPD, FedEx oder UPS gehen dort allerdings nicht.
 
 Ein Haken bleibt: Eine Station, die du jederzeit öffnen kannst, wird nur an Zustelltagen befüllt. An Tagen ohne Zustellung, meist also sonntags, landet dort nichts Neues. Wie du ein Paket umleitest, das schon unterwegs ist, steht in [Lieferadresse ändern](guide:change-delivery-address).
 
@@ -132,7 +132,7 @@ Ein Haken bleibt: Eine Station, die du jederzeit öffnen kannst, wird nur an Zus
 - [DHL: Was bedeutet mein Sendungsstatus?](https://www.dhl.de/de/privatkunden/hilfe-kundenservice/sendungsverfolgung/was-bedeutet-mein-sendungsstatus.html) – Zustellfahrzeug, abgebrochene Touren, 1 bis 2 Tage, kein direkter Kontakt, Werktage Montag bis Samstag außer Feiertage (gelesen am 14. November 2026)
 - [DHL: Meine Sendung wurde noch nicht geliefert](https://www.dhl.de/de/privatkunden/hilfe-kundenservice/empfangen/zustellung/paket-nicht-geliefert.html) – 1 bis 2 Werktage, länger etwa in der Vorweihnachtszeit, mehr als 5 Werktage, Nachforschungsauftrag, Absender zuerst, Prognose (gelesen am 14. November 2026)
 - [DHL: Live-Tracking](https://www.dhl.de/de/privatkunden/pakete-empfangen/sendungen-verfolgen/live-tracking.html) – 90 Minuten, ca. 15 Minuten vorher, nicht für jedes Paket, nicht für DHL Päckchen und Sendungen an Filiale oder Packstation (gelesen am 14. November 2026)
-- [DHL: Packstation](https://www.dhl.de/de/privatkunden/pakete-empfangen/an-einem-abholort-empfangen/packstation.html) – über 19.000 Stationen, 24/7
+- [DHL: Packstation](https://www.dhl.de/de/privatkunden/pakete-empfangen/an-einem-abholort-empfangen/packstation.html) – über 19.000 Stationen, unabhängig von Öffnungszeiten
 - [Postgesetz: § 19 Zustellfrequenz](https://www.gesetze-im-internet.de/postg_2024/__19.html) – Zustellung werktäglich
 - [Postgesetz: § 18 Laufzeitvorgaben](https://www.gesetze-im-internet.de/postg_2024/__18.html) – Pakete im Inland: 95 Prozent am dritten, 99 Prozent am vierten Werktag nach der Einlieferung
 - [Deutsche Post: Warensendung](https://www.deutschepost.de/de/w/warensendung.html) – Regellaufzeit 4 Werktage, DHL Päckchen in der Regel 1 bis 2 Werktage
@@ -152,7 +152,7 @@ Ein Haken bleibt: Eine Station, die du jederzeit öffnen kannst, wird nur an Zus
 - [Schweizerische Post: PostPac Priority](https://www.post.ch/de/pakete-versenden/pakete-schweiz/postpac-priority) – nächster Werktag, Montag bis Freitag, Samstagzustellung CHF 3.80, keine Pakete sonntags und an Feiertagen
 - [Schweizerische Post: PostPac Economy](https://www.post.ch/de/pakete-versenden/pakete-schweiz/postpac-economy) – innerhalb von 2 Werktagen
 - [Schweizerische Post: Einmalig steuern](https://www.post.ch/de/empfangen/sendung-steuern/einmalig-steuern) – Samstag, Früh- und Abendzustellung, Preise, Umleiten, Mitternacht
-- [Schweizerische Post: Invitation à retirer (FR)](https://www.post.ch/fr/reception/invitation-a-retirer) – Umleiten nach Benachrichtigung CHF 8.00, Samstag oder früh CHF 15.00
+- [Schweizerische Post: Abholungseinladung](https://www.post.ch/de/empfangen/abholungseinladung) – Umleiten nach Benachrichtigung CHF 8.00, Samstag oder früh CHF 15.00
 - [Schweizerische Post: Dauerhaft steuern](https://www.post.ch/de/empfangen/sendung-steuern/dauerhaft-steuern) – Samstag CHF 20.– und CHF 40.–
 - [Schweizerische Post: Sendung verfolgen](https://www.post.ch/de/empfangen/sendung-verfolgen) – 40 bis 120 Minuten, early-Label
 - [Schweizerische Post: Hilfe zum Empfangen](https://www.post.ch/de/hilfe-und-kontakt/empfangen) – Benachrichtigung 18 bis 22 Uhr, Mitternacht, Kundendienst

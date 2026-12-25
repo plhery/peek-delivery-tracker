@@ -4,10 +4,10 @@ description: Paket geht zurück an Absender (DHL, Hermes, DPD, GLS, Post): Grün
 slug: paket-zurueck-an-absender
 picture: Ein Lieferwagen mit einem Paket mit rundem Rücksendestempel fährt einen gebogenen Pfeil entlang zurück zu einem Laden, und Pip schaut ihm nach.
 published: 2026-10-14
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
-„Zurück an Absender“ bedeutet, dass der Paketdienst dein Paket nicht zustellen konnte — meist wegen Adressfehler, verweigerter Annahme, abgelaufener Lagerfrist (bei DHL 7 Werktage in der Filiale und 7 Kalendertage in der Packstation, bei Hermes 7 Werktage, bei GLS 8 Arbeitstage im Paketshop, im Amazon Locker 3 Kalendertage) oder unbezahltem Zoll. Läuft die Rücksendung bei DHL einmal, lässt sie sich nicht mehr stoppen. Schreib dem Shop sofort schriftlich, ob er neu schicken oder erstatten soll: Annahmeverweigerung oder Nichtabholen gilt in Deutschland und Österreich nicht als Widerruf.
+„Zurück an Absender“ bedeutet, dass der Paketdienst dein Paket nicht zustellen konnte – meist wegen einer falschen Adresse, verweigerter Annahme, abgelaufener Lagerfrist (bei DHL 7 Werktage in der Filiale und 7 Kalendertage in der Packstation, bei Hermes 7 Werktage, bei GLS 8 Arbeitstage im Paketshop, im Amazon Locker 3 Kalendertage) oder unbezahltem Zoll. Läuft die Rücksendung bei DHL einmal, lässt sie sich nicht mehr stoppen. Schreib dem Shop sofort schriftlich, ob er neu schicken oder erstatten soll: Annahmeverweigerung oder Nichtabholen gilt in Deutschland und Österreich nicht als Widerruf.
 
 Du hast selbst etwas an einen Shop zurückgeschickt? Das ist ein anderer Weg: [Retoure und Erstattung verfolgen](guide:returns-tracking).
 
@@ -17,7 +17,7 @@ Der Grund steht meist im letzten Scan und auf dem Paket selbst. Der Absender erf
 
 | Grund | Was der Paketdienst schreibt |
 | --- | --- |
-| Adresse falsch oder unvollständig | [DHL](carrier:dhl): Adresse „nicht existent oder unvollständig“, etwa Straße, Hausnummer oder Postleitzahl falsch; [Hermes](carrier:hermes-de): Adresse „nicht auffindbar“, etwa bei einem Hinterhaus, einem Eingang an einer anderen Straße oder in einem Neubaugebiet; [Österreichische Post](carrier:austrian-post) `Rücksendung/Adressierungsfehler` |
+| Adresse falsch oder unvollständig | [DHL](carrier:dhl): „Eine falsche oder unvollständige Adresse“, etwa eine fehlende Hausnummer oder eine falsche Postleitzahl; [Hermes](carrier:hermes-de): Adresse „nicht auffindbar“, etwa bei einem Hinterhaus, einem Eingang an einer anderen Straße oder in einem Neubaugebiet; [Österreichische Post](carrier:austrian-post) `Rücksendung/Adressierungsfehler` |
 | Name nicht an Klingel oder Briefkasten | DHL: „Der Name auf der Klingel bzw. dem Briefkasten war nicht erkennbar.“ Bei der Schweizerischen Post reicht schon ein Briefkasten ohne Namen |
 | Empfänger unbekannt oder umgezogen | [Schweizerische Post](carrier:swiss-post) `Empfänger konnte unter angegebener Adresse nicht ermittelt werden`, `Weggezogen, Nachsendefrist abgelaufen` |
 | Nicht rechtzeitig abgeholt | DHL `Die Sendung wurde nicht abgeholt und wird zurückgesandt.`; Schweizerische Post `Nicht abgeholt`; Hermes schickt ein Paket nach 7 Werktagen im PaketShop zurück |
@@ -72,7 +72,7 @@ Meist ja, sobald das Paket beim Verkäufer ist. Die großen Plattformen haben ei
 - **eBay** erstattet über den eBay-Käuferschutz einen Artikel, der nicht angekommen ist, samt den ursprünglichen Versandkosten. Nicht gedeckt: eine falsche Adresse beim Kauf, eine verweigerte Annahme (außer der Verkäufer hat zu wenig frankiert) und Einfuhrabgaben, die du nicht bezahlt hast.
 - **Vinted** storniert die Bestellung, sobald es die Bestätigung hat, dass das Paket auf dem Rückweg zum Verkäufer ist, und erstattet „den vollständigen Betrag (einschließlich des Artikelpreises, der Versandkosten und der Vinted-Gebühren)“. Erhält der Verkäufer das Paket nicht innerhalb von 14 Werktagen oder markiert es nicht, startet die Erstattung von selbst. Ist nach 25 Werktagen noch kein Geld da, melde dich bei Vinted.
 
-Bei einem normalen Online-Shop entscheidet das Gesetz in deinem Land. In Deutschland und Österreich erstattet der Shop nach deinem Widerruf innerhalb von 14 Tagen den Preis samt Versandkosten bis zur Höhe der günstigsten Standardlieferung, darf aber warten, bis er die Ware zurückhat. Die Widerrufsfrist beginnt erst, wenn du die Ware erhalten hast: Bei einem Paket, das nie bei dir war, läuft sie also noch. In der Schweiz gibt es kein gesetzliches Widerrufsrecht für Online-Käufe, dort gelten die AGB des Shops. Was das Gesetz in jedem Land genau verlangt, steht in [Paket nicht abgeholt](guide:uncollected-parcel).
+Bei einem normalen Online-Shop entscheidet das Gesetz in deinem Land. In Deutschland und Österreich erstattet der Shop nach deinem Widerruf innerhalb von 14 Tagen den Preis samt Versandkosten bis zur Höhe der günstigsten Standardlieferung, darf aber warten, bis er die Ware zurückhat. Die Widerrufsfrist beginnt erst, wenn du die Ware erhalten hast: Bei einem Paket, das nie bei dir war, kannst du also noch widerrufen. In der Schweiz gibt es kein gesetzliches Widerrufsrecht für Online-Käufe, dort gelten die AGB des Shops. Was das Gesetz in jedem Land genau verlangt, steht in [Paket nicht abgeholt](guide:uncollected-parcel).
 
 > Annahme verweigern oder ein Paket liegen lassen ist kein Widerruf. In Deutschland und Österreich schreibst du dem Shop eine E-Mail, nimmst sein Widerrufsformular oder klickst auf „Vertrag widerrufen“, und du hebst eine Kopie auf. Erst diese Erklärung verpflichtet den Shop zur Erstattung.
 
@@ -80,7 +80,7 @@ Und solange du das Paket nicht hattest, trägt in Deutschland der Shop das Risik
 
 ## Wer zahlt die Rücksendekosten?
 
-Dem Paketdienst zahlt der Absender. Wie viel, hängt vom Dienst ab:
+Den Paketdienst bezahlt der Absender. Wie viel, hängt vom Dienst ab:
 
 - **DHL** berechnet Geschäftskunden 4,50 € Rücksendeentgelt pro unzustellbarem Paket, außer DHL hat die Unzustellbarkeit selbst zu vertreten. Für Rücksendungen aus dem Ausland nennt die Preisliste für Geschäftskunden je nach Zielland 10,00 € auf der Straße und 20,00 € per Luftfracht, zuzüglich Umsatzsteuer.
 - **DHL** schickt auch dir ein Paket zurück, wenn du selbst etwas verschickst und das Porto fehlt oder nicht reicht. Dafür berechnet DHL ein Nachentgelt.
@@ -123,7 +123,7 @@ In Deutschland wartet ein Paket so lange, bevor es zurückgeht:
 
 **Der Rückweg.** Keiner der Paketdienste, deren Seiten wir gelesen haben, nennt eine Laufzeit für Rücksendungen. Vinted schreibt: „Es kann bis zu 25 Werktage dauern, bis die zurückgeschickte Sendung beim Verkäufer ankommt.“
 
-Aus dem Ausland dauert es länger. Nach denselben Regeln liegt ein Paket zwei Wochen bis höchstens einen Monat zur Abholung bereit, ausnahmsweise zwei Monate. Dann geht es auf dem Weg mit der niedrigsten Priorität zurück, außer der Absender zahlt für Luftpost. Rechne damit, dass der Rückweg so lange dauert wie der Hinweg, oder länger.
+Aus dem Ausland dauert es länger. Nach denselben Regeln liegt ein Paket zwei Wochen bis höchstens einen Monat zur Abholung bereit, ausnahmsweise zwei Monate. Dann geht es mit der niedrigsten Priorität zurück, außer der Absender zahlt für Luftpost. Rechne damit, dass der Rückweg so lange dauert wie der Hinweg, oder länger.
 
 ## Kurze Antworten
 

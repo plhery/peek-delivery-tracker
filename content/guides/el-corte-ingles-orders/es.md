@@ -4,7 +4,7 @@ description: Dónde ver el estado de tu pedido de El Corte Inglés en «Mis comp
 slug: seguimiento-pedido-el-corte-ingles
 picture: Unos grandes almacenes con un toldo verde, una furgoneta de reparto en la puerta y Pip junto a una caja envuelta para regalo.
 published: 2026-10-17
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 En España, El Corte Inglés (elcorteingles.es) te envía el pedido a casa con una agencia de transporte, te lo lleva en el día en 54 ciudades o te lo guarda para que lo recojas gratis en uno de sus centros comerciales, o por 3 € en Supercor, Correos o Celeritas. El estado del pedido está en tu cuenta, en «Mis compras», y en el enlace del correo de confirmación, y El Corte Inglés te avisa cuando está en camino o listo para recoger. Lo que vende un vendedor externo del Marketplace lo envía el propio vendedor, con sus plazos.
@@ -30,7 +30,7 @@ Un producto del Marketplace es, según El Corte Inglés, un producto «vendido y
 - warehouse | El Corte Inglés o un vendedor externo | Te avisa cuando el pedido está en camino
 - truck | La agencia de transporte | Te escribe por correo o SMS
 - shop | Centro comercial, Supercor, Correos o Celeritas | Te avisan por correo cuando puedes recogerlo
-- home | Tú | En casa, o en el día en 54 ciudades
+- home | Tú | En casa; en 54 ciudades, también en el día
 :::
 
 ## ¿Dónde está el número de seguimiento de El Corte Inglés?
@@ -62,7 +62,7 @@ El plazo estimado de entrega aparece en el correo de confirmación, y los gastos
 - **Entrega en el día.** Llega el día y la hora que eliges, entre las 10:00 y las 22:00, de lunes a domingo. El Corte Inglés te informa del seguimiento por correo.
 - **Recogida en tienda o en un punto.** Espera el correo que dice que puedes ir a recogerlo.
 
-Si no acordaste una fecha, la ley de consumidores da a la tienda 30 días naturales como máximo desde el pedido para entregarlo. Si antes de comprar acordasteis que la fecha de entrega era esencial, puedes resolver el contrato en cuanto no se cumpla, sin darle un plazo más. Cuándo esperar sigue siendo normal: [por qué no se actualiza el seguimiento](guide:tracking-not-updating).
+Si no acordaste una fecha, la ley de consumidores da a la tienda 30 días naturales como máximo desde el pedido para entregarlo. Si antes de comprar acordasteis que la fecha de entrega era esencial, puedes resolver el contrato en cuanto no se cumpla, sin darle un plazo adicional. Hasta cuándo es normal esperar: [por qué no se actualiza el seguimiento](guide:tracking-not-updating).
 
 ## Opciones y gastos de envío de El Corte Inglés
 
@@ -82,7 +82,7 @@ Los gastos de envío estimados aparecen en la cesta antes de pagar. Estos son lo
 
 **Recogida en tienda.** Te avisan por correo cuando puedes ir a recogerlo. En un centro de El Corte Inglés, lo recoges en el «Punto de recogida de pedidos online» o en el departamento del producto; en Supercor, en cualquier caja. Solo tienes que enseñar el número de pedido o el código QR, que tienes en el correo y en la app. Otra persona puede recogerlo por ti con ese número o ese QR. En un centro comercial tienes 7 días naturales desde ese correo; si no lo recoges, el pedido vuelve al almacén y te devuelven el dinero. Con Click&Car, lo recoges gratis en una zona reservada del aparcamiento del centro, donde te lo meten en el maletero, y puedes juntar productos de todas las categorías con los del Supermercado.
 
-**El Corte Inglés Plus.** Es la tarifa plana de envíos: 35,90 € al año, o 4,90 € al mes según la ayuda de El Corte Inglés, con 30 días de prueba gratis. Con ella, el envío a domicilio es gratis desde 20 € (desde 100 € en el Supermercado), la recogida en Supercor o en Correos es gratis, la Entrega en el día es gratis desde 50 € y las devoluciones son gratis. Vale en la Península, Baleares y Canarias, pero no en Ceuta, Melilla ni en los envíos internacionales, y no cubre los productos de vendedores externos, las tarjetas regalo, las flores ni el Club de Vinos. Se renueva sola: la quitas en «Mi cuenta».
+**El Corte Inglés Plus.** Es la tarifa plana de envíos: 35,90 € al año, o 4,90 € al mes según la ayuda de El Corte Inglés, con 30 días de prueba gratis. Con ella, el envío a domicilio es gratis desde 20 € (desde 100 € en el Supermercado), la recogida en Supercor o en Correos es gratis, la Entrega en el día es gratis desde 50 € y las devoluciones son gratis. Vale en la Península, Baleares y Canarias, pero no en Ceuta, Melilla ni en los envíos internacionales, y no cubre los productos de vendedores externos, las tarjetas regalo, las flores ni el Club de Vinos. Se renueva sola: la cancelas en «Mi cuenta».
 
 **Ceuta, Melilla y otros países.** A Ceuta y Melilla el envío tiene sus propios precios, que indica la ficha del producto, y los productos voluminosos no llegan. Fuera de España, su ayuda sobre gastos de envío solo cita cinco países de la Unión Europea: Alemania, Francia, Bélgica, Países Bajos e Irlanda; para Portugal te manda a elcorteingles.pt. Los precios de envío no incluyen los aranceles: los paga en efectivo quien recibe el paquete. Más: [aduanas](guide:customs).
 
@@ -95,7 +95,7 @@ En este orden:
 - Busca y pregunta | Mira alrededor de la puerta y pregunta a quien estuviera en casa, a los vecinos y en la conserjería. En una recogida, comprueba en el correo en qué centro, tienda Supercor o punto te espera el pedido.
 - Contacta con El Corte Inglés | En el pedido, pulsa «¿Alguna duda con tu compra?» > «Habla con nosotros» para abrir el chat, de 7:00 a 23:00 todos los días, con la sesión iniciada. También puedes llamar gratis al 900 363 900 o escribir a clientes@elcorteingles.es con el número de pedido.
 - Reclamación | Si no se resuelve, reclama a El Corte Inglés por correo en clientes@elcorteingles.es o con una hoja de reclamaciones en uno de sus centros comerciales. Si no te convence la respuesta, El Corte Inglés está adherido a Confianza Online, donde reclamas gratis por una compra en línea de hace menos de un año, después de haber reclamado a la tienda. Es una mediación, y te piden una prueba de esa primera reclamación, como los correos que cruzaste con la tienda.
-- Reembolso o artículo nuevo | La ley de consumidores dice que el riesgo de pérdida es de la tienda hasta que el paquete llega a tus manos o a las de otra persona que hayas indicado y que no sea el transportista. Si no llega a tiempo, puedes darle un plazo más; si tampoco entonces, cancela el pedido y pide el reembolso, o pide que te lo vuelvan a enviar.
+- Reembolso o artículo nuevo | La ley de consumidores dice que el riesgo de pérdida es de la tienda hasta que el paquete llega a tus manos o a las de otra persona que hayas indicado y que no sea el transportista. Si no llega a tiempo, puedes darle un plazo adicional; si tampoco llega entonces, cancela el pedido y pide el reembolso, o pide que te lo vuelvan a enviar.
 :::
 
 Si al recibirlo ves el paquete dañado o manipulado a simple vista, El Corte Inglés te pide que lo rechaces en el momento de la entrega y que le informes lo antes posible: escribe a clientes@elcorteingles.es con el número de pedido o usa el chat. Si el artículo llega defectuoso o no es el que pediste, ve a «Mis compras», elige el pedido y pulsa «Gestiona tu compra» > «Devoluciones», con el motivo. Más: [paquete entregado pero no recibido](guide:delivered-not-received), [paquete perdido](guide:lost-parcel) y [paquete dañado](guide:damaged-parcel).
@@ -104,7 +104,7 @@ Si al recibirlo ves el paquete dañado o manipulado a simple vista, El Corte Ing
 
 El plazo cuenta desde que recibes el artículo y depende de lo que compras: 60 días naturales para moda, calzado y accesorios; 30 para muebles, menaje y textil del hogar; 15 para electrónica, electrodomésticos, perfumería, cosmética, juguetes y material deportivo; 14 para los productos del Marketplace. La ley de consumidores da al menos 14 días naturales para desistir de una compra a distancia y, si el pedido llega en varios paquetes, los cuenta desde que recibes el último.
 
-Puedes devolverlo gratis en cualquier centro comercial, con el QR de la app o el tique; en Supercor, si lo recogiste allí; en Correos o Celeritas por 3 €, si pesa hasta 3 kg y estás en la Península o Baleares; o con una recogida a domicilio desde «Mis compras», por 7,90 € hasta 15 kg o 30 € si pesa más. Con El Corte Inglés Plus, las devoluciones son gratis. Los productos de más de 15 kg y los del Marketplace solo se devuelven a domicilio, y si recogiste el pedido en tienda, lo devuelves en tienda.
+Puedes devolverlo gratis en cualquier centro comercial, con el QR de la app o el tique; en Supercor, si lo recogiste allí; en Correos o Celeritas por 3 €, si pesa hasta 3 kg y estás en la Península o Baleares; o con una recogida a domicilio desde «Mis compras», por 7,90 € hasta 15 kg o 30 € si pesa más. Con El Corte Inglés Plus, las devoluciones son gratis. Los productos de más de 15 kg y los del Marketplace solo se devuelven con recogida a domicilio, y si recogiste el pedido en tienda, lo devuelves en tienda.
 
 Si lo devuelves en tienda, te devuelven el dinero en el momento; si lo recoge un transportista o lo llevas a Correos o Celeritas, en 14 días desde la recogida, con el mismo método de pago. La ley obliga a la tienda a devolver también los gastos de envío, hasta el precio de la entrega ordinaria más barata, y le deja esperar a recibir el artículo o una prueba de que lo has devuelto, salvo que se haya ofrecido a recogerlo ella. Un artículo de la web de Portugal no se puede devolver en la Península. Dónde está el número de la devolución y cuándo llega el dinero: [seguimiento de devoluciones](guide:returns-tracking).
 
@@ -112,7 +112,7 @@ Si lo devuelves en tienda, te devuelven el dinero en el momento; si lo recoge un
 
 Sí, cuando tienes un número de transportista. Cópialo de los correos o SMS de la agencia de transporte, o de Correos, y pégalo en [Peek](/). Peek reconoce solo por la forma los números de Correos de arriba. Si una forma la usan varios transportistas, Peek pregunta a los transportistas probables y muestra el que conoce el número. Si lo conocen varios, elige el tuyo; si muestra el que no es, pulsa «Cambiar» y elige el que indica el correo. Peek no reconoce por la forma los números de Celeritas: pulsa «Cambiar» y elige Celeritas, o pega el enlace de seguimiento de Celeritas entero, y Peek saca de él el número y el transportista.
 
-Un artículo de un vendedor externo llega con el transportista que él elija: si el envío tiene seguimiento, Peek lo detecta entre más de 5500. Si un paquete cambia de transportista por el camino y el primero nombra al que lo coge, Peek conserva el historial desde el principio y sigue al nuevo, al ritmo del que reparte el paquete. El número de pedido de El Corte Inglés y el QR de una recogida no son números de seguimiento: Peek no puede seguirlos.
+Un artículo de un vendedor externo llega con el transportista que él elija: si el envío tiene seguimiento, Peek lo detecta entre más de 5500. Si un paquete cambia de transportista por el camino y el primero nombra al que lo coge, Peek conserva el historial desde el principio y sigue al nuevo. El número de pedido de El Corte Inglés y el QR de una recogida no son números de seguimiento: Peek no puede seguirlos.
 
 Peek muestra lo que publica el transportista. Las reclamaciones, los reembolsos y las devoluciones se quedan en tu cuenta de El Corte Inglés.
 

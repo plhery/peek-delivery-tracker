@@ -4,10 +4,10 @@ description: Co to znaczy „Przesyłka utworzona” w InPost? Przewoźnik nie m
 slug: statusy-przesylek-co-oznaczaja
 picture: Kręta trasa z odhaczonymi przystankami (etykieta z kodem kreskowym, magazyn, samolot), furgonetka na obecnym przystanku, dom jeszcze przed nią i pędzący Pip.
 published: 2026-10-09
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
-„Przesyłka utworzona” (na przykład w InPost) albo „przygotowana przez nadawcę” znaczy, że sklep wygenerował etykietę, ale przewoźnik nie ma jeszcze twojej paczki. Dopiero status nadania, na przykład „Odebrana od Nadawcy” w InPost, potwierdza, że paczka wyruszyła w drogę; „w trasie” albo „w tranzycie” znaczy, że jest między dwoma skanami w sieci przewoźnika, a „W doręczeniu” – że jedzie już z kurierem, zwykle tego samego dnia. Większość statusów niczego od ciebie nie wymaga: działać musisz dopiero przy awizo, oczekiwaniu na odbiór, opłatach celnych albo statusie „doręczona”, gdy paczki nie ma.
+„Przesyłka utworzona” (na przykład w InPost) albo „przygotowana przez nadawcę” znaczy, że sklep wygenerował etykietę, ale przewoźnik nie ma jeszcze twojej paczki. Dopiero status nadania, na przykład „Odebrana od Nadawcy” w InPost, potwierdza, że paczka wyruszyła w drogę; „w trasie” albo „w tranzycie” znaczy, że jest między dwoma skanami w sieci przewoźnika, a „W doręczeniu” – że jedzie już z kurierem, zwykle tego samego dnia. Większość statusów niczego od ciebie nie wymaga: działać musisz dopiero przy awizie, oczekiwaniu na odbiór, opłatach celnych albo statusie „doręczona”, gdy paczki nie ma.
 
 ## Przez jakie etapy przechodzi paczka?
 
@@ -74,7 +74,7 @@ Zwykle tak, ale przewoźnicy ujmują to różnie:
 
 Uwaga: `W doręczeniu.` pojawia się u InPost także wtedy, gdy kurier cię nie zastał: w opisie zobaczysz wtedy, że kolejna próba będzie w następnym dniu roboczym.
 
-[Peek](/) sprawdza paczkę nawet co 2 minuty w dniu doręczenia, albo co 5 minut, jeśli sprawdzenie wymaga otwarcia przeglądarki (gdy jest już wydana do doręczenia, a ty masz ją otwartą albo włączone powiadomienia, od 6:00 czasu lokalnego, a gdy przewoźnik podaje okno doręczenia, od pół godziny przed jego początkiem, i dopóki odpowiada własne śledzenie przewoźnika), a powiadomienia możesz ograniczyć do samego doręczenia (ustawienie „Tylko doręczenie”). Przez serwisy śledzenia przesyłek, takie jak 17TRACK, sprawdza tego dnia nawet co 15 minut, gdy masz paczkę otwartą albo włączone powiadomienia, a niektórzy przewoźnicy mają dłuższy odstęp (na przykład co godzinę Royal Mail i GLS w Niemczech, a co 30 minut PostNL i USPS). Gdy doręczenie przejmuje inny przewoźnik, Peek sprawdza paczkę w tempie tego, który ją doręcza.
+W dniu wydania do doręczenia, gdy masz paczkę otwartą w Peek albo włączone powiadomienia, [Peek](/) sprawdza ją nawet co 2 minuty, a jeśli musi do tego otworzyć przeglądarkę, co 5 minut: od 6:00 czasu lokalnego, a gdy przewoźnik podaje okno doręczenia, od pół godziny przed jego początkiem, dopóki odpowiada śledzenie samego przewoźnika. Przez serwisy śledzenia przesyłek, takie jak 17TRACK, sprawdza wtedy nawet co 15 minut, a u niektórych przewoźników rzadziej (na przykład co godzinę u Royal Mail i GLS w Niemczech, a co 30 minut u PostNL i USPS). Przy ustawieniu „Tylko doręczenie” dostaniesz powiadomienie tylko o wydaniu paczki do doręczenia i o jej dostarczeniu. Gdy doręczenie przejmuje inny przewoźnik, Peek sprawdza paczkę w tempie tego, który ją doręcza.
 
 ## Awizo i nieudana próba doręczenia: co teraz?
 
@@ -91,7 +91,7 @@ Tu musisz coś zrobić: [nikt nie odebrał paczki albo kurier nie mógł jej dor
 | --- | --- | --- |
 | DPD | W DPD Mobile albo na mojapaczka.dpd.com.pl: inna data (do 3 dni roboczych), adres, sąsiad, safeplace albo DPD Pickup | Punkt i automat DPD Pickup: 2 pełne dni robocze, bez przedłużenia |
 | Poczta Polska, kurier Pocztex | SMS, e-mail albo powiadomienie w aplikacji (bez tych danych awizo w skrzynce), przypomnienie drugiego dnia | 7 dni na poczcie, potem zwrot |
-| Poczta Polska, paczka pocztowa | Awizo w skrzynce; w miastach powyżej 100 000 mieszkańców paczkę odbierzesz od następnego dnia | 14 dni, licząc od dnia po zostawieniu awizo |
+| Poczta Polska, paczka pocztowa | Awizo w skrzynce; w miastach powyżej 100 000 mieszkańców paczkę odbierzesz od następnego dnia | 14 dni, licząc od dnia po zostawieniu awiza |
 | Pocztex PUNKT i AUTOMAT | – | Placówka pocztowa 7 dni, punkt w sklepie (np. Żabka) 3 dni, automat 72 godziny, bez przedłużenia |
 
 Przy paczce pocztowej cięższej niż 2 kg albo przesyłce z należnościami celnymi rozporządzenie pozwala Poczcie Polskiej od razu zostawić awizo, bez próby doręczenia do drzwi.
@@ -126,7 +126,7 @@ Inaczej jest, gdy chodzi o adres: jeśli jest zły, napisz od razu do sprzedawcy
 
 Przewoźnicy podają takie powody: paczka nieodebrana w terminie, odmowa przyjęcia, nieopłacone należności.
 
-Odmowa działa od razu: w Pocztex odmówiona paczka wraca do nadawcy niezwłocznie, a odmowa zapłaty należności za przesyłkę liczy się jak odmowa przyjęcia. Przy paczce spoza Unii Poczta Polska też przypomina, że możesz odmówić jej przyjęcia. Przesyłka nieodebrana z poczty w terminie [wraca do nadawcy](guide:returned-to-sender).
+Odmowa działa od razu: paczka Pocztex, której nie przyjmiesz, wraca do nadawcy niezwłocznie, a odmowa zapłaty należności za przesyłkę liczy się jak odmowa przyjęcia. Przy paczce spoza Unii Poczta Polska też przypomina, że możesz odmówić jej przyjęcia. Przesyłka nieodebrana z poczty w terminie [wraca do nadawcy](guide:returned-to-sender).
 
 Dopóki paczka wraca, Peek pokazuje „Zwrot w toku”, a potem „Zwrócona nadawcy”. Jeśli przewoźnik nigdy nie podaje, że dotarła do nadawcy, Peek od początku pokazuje „Odesłana do nadawcy”.
 

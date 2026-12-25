@@ -4,10 +4,10 @@ description: Nieodebrana paczka z paczkomatu, punktu lub poczty: terminy (Poczta
 slug: paczka-nie-odebrana
 picture: Automat paczkowy z jedną otwartą skrytką, w której czeka Pip, i kalendarz z zakreślonymi dwoma ostatnimi dniami.
 published: 2026-10-14
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
-Nieodebrana paczka z automatu, punktu odbioru lub poczty wraca do nadawcy po upływie terminu z SMS-a, e-maila albo awizo. Czas na odbiór zależy od przewoźnika: najdłużej czeka przesyłka polecona w Poczcie Polskiej (14 dni od dnia po pierwszym awizo), a najkrócej paczka w automacie — w Allegro One Box 2 dni kalendarzowe, w DPD Pickup i DHL BOX 24/7 2 dni robocze, a w Pocztex AUTOMAT 72 godziny. Pamiętaj, że samo nieodebranie paczki nie zastępuje odstąpienia od umowy: złóż sklepowi oświadczenie, aby otrzymać zwrot pieniędzy.
+Nieodebrana paczka z automatu, punktu odbioru lub poczty wraca do nadawcy po upływie terminu z SMS-a, e-maila albo awiza. Czas na odbiór zależy od przewoźnika: najdłużej czeka przesyłka polecona w Poczcie Polskiej (14 dni od dnia po pierwszym awizie), a najkrócej paczka w automacie — w Allegro One Box 2 dni kalendarzowe, w DPD Pickup i DHL BOX 24/7 2 dni robocze, a w Pocztex AUTOMAT 72 godziny. Pamiętaj, że samo nieodebranie paczki nie zastępuje odstąpienia od umowy: złóż sklepowi oświadczenie, aby otrzymać zwrot pieniędzy.
 
 Kod nie przyszedł albo automat był pełny? Zobacz [Paczkomat i automat paczkowy](guide:parcel-lockers).
 
@@ -33,10 +33,10 @@ Przewoźnik nie wyśle ci jej drugi raz sam z siebie: o ponownej wysyłce albo z
 
 W automacie krótko, na poczcie długo.
 
-| Przewoźnik | Poczta, po awizo | Punkt odbioru | Automat paczkowy |
+| Przewoźnik | Poczta, po awizie | Punkt odbioru | Automat paczkowy |
 | --- | --- | --- | --- |
-| Poczta Polska, przesyłka polecona i paczka pocztowa | 14 dni od dnia po pierwszym awizo (7 dni, powtórne awizo, kolejne 7) | – | – |
-| Poczta Polska, Pocztex | Kurier Pocztex: 7 dni w placówce od dnia po awizo | Pocztex PUNKT: placówka pocztowa 7 dni, inny punkt (np. Żabka) 3 dni | Pocztex AUTOMAT: 72 godziny |
+| Poczta Polska, przesyłka polecona i paczka pocztowa | 14 dni od dnia po pierwszym awizie (7 dni, powtórne awizo, kolejne 7) | – | – |
+| Poczta Polska, Pocztex | Kurier Pocztex: 7 dni w placówce od dnia po awizie | Pocztex PUNKT: placówka pocztowa 7 dni, inny punkt (np. Żabka) 3 dni | Pocztex AUTOMAT: 72 godziny |
 | DPD | – | DPD Pickup: 2 pełne dni robocze | DPD Pickup: 2 pełne dni robocze |
 | [DHL](carrier:dhl-ecommerce-pl) w programie Allegro Delivery | – | DHL POP: 2 dni robocze | DHL BOX 24/7: 2 dni robocze |
 | Allegro One | – | One Punkt: 2 dni robocze | One Box: 2 dni kalendarzowe |
@@ -72,7 +72,7 @@ Czy i jak przedłużysz czas w Paczkomacie InPost, sprawdź w aplikacji InPost M
 Jeśli i tak nie zdążysz:
 
 :::steps
-- Sprawdź termin | Jest w SMS-ie, e-mailu, aplikacji albo na awizo.
+- Sprawdź termin | Jest w SMS-ie, e-mailu, aplikacji albo na awizie.
 - Przedłuż, jeśli się da | Poczta Polska: płatne przechowywanie przesyłki poleconej.
 - Wyślij kogoś | Na poczcie odbierze ją twój pełnomocnik; przy automatach i punktach zasady zależą od firmy.
 - Napisz do sklepu | Przed terminem, jeśli już jej nie chcesz, a po terminie, jeśli ci umknął.
@@ -99,7 +99,7 @@ Decyduje o tym sklep, a przy zakupie od firmy także [ustawa o prawach konsument
 
 ### Czy powtórne awizo daje więcej czasu?
 
-Nie. Poczta Polska zostawia je dzień po upływie pierwszych 7 dni, ale przesyłka i tak wraca do nadawcy 14 dni od dnia po pierwszym awizo.
+Nie. Poczta Polska zostawia je dzień po upływie pierwszych 7 dni, ale przesyłka i tak wraca do nadawcy po 14 dniach, licząc od dnia po pierwszym awizie.
 
 ### Czy mogę odebrać paczkę po terminie?
 

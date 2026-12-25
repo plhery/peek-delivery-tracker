@@ -3,10 +3,10 @@ title: Allegro One śledzenie przesyłki: One Box, Punkt i Kurier
 description: Allegro One Kurier, One Box i One Punkt: kto dostarcza paczki (Allegro One, DPD, DHL, ORLEN Paczka), gdzie śledzić numer A0/AD0, czas odbioru i reklamacje.
 slug: allegro-one-sledzenie
 published: 2026-10-11
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
-Allegro One to własna sieć dostaw Allegro w ramach Allegro Delivery: automaty paczkowe Allegro One Box, punkty Allegro One Punkt i kurier Allegro One Kurier. Kto dostarcza paczkę? Do One Punktu wozi ją DPD, do One Boxa DPD, DHL albo ORLEN Paczka, a w wybranych miastach do automatów, punktów i pod drzwi także własny Allegro One Kurier. Paczkę śledzisz w „Moich przesyłkach” na allegro.pl, w aplikacji Allegro, na stronie Allegro Delivery albo po wklejeniu numeru w pole powyżej; z opcją „dostawa jutro” Allegro zapowiada doręczenie przez One Kuriera w najbliższym dniu roboczym albo w sobotę po dniu nadania, a gwarantuje je w ciągu 3 dni roboczych, a w wybranych miastach dostępna jest dostawa tego samego dnia do One Boxa z odbiorem 16:00–22:00.
+Allegro One to własna sieć dostaw Allegro w ramach Allegro Delivery: automaty paczkowe Allegro One Box, punkty Allegro One Punkt i kurier Allegro One Kurier. Kto dostarcza paczkę? Do One Punktu wozi ją DPD, do One Boxa DPD, DHL albo ORLEN Paczka, a w wybranych miastach do automatów, punktów i pod drzwi także własny Allegro One Kurier. Paczkę śledzisz w „Moich przesyłkach” na allegro.pl, w aplikacji Allegro, na stronie Allegro Delivery albo po wklejeniu numeru w pole powyżej. Z opcją „dostawa jutro” Allegro zapowiada doręczenie przez One Kuriera w najbliższym dniu roboczym albo w sobotę po dniu nadania, a gwarantuje je w ciągu 3 dni roboczych. W wybranych miastach jest też dostawa tego samego dnia do One Boxa, z odbiorem 16:00–22:00.
 
 ## Gdzie jest numer przesyłki Allegro One
 
@@ -27,11 +27,11 @@ Takie kształty numerów Peek może śledzić w Allegro One (numery wymyślone):
 
 Nie widzisz numeru? Dodaje go sprzedający, chyba że Allegro pobiera go automatycznie od przewoźnika zintegrowanego z Allegro. Więcej w poradniku [gdzie znaleźć numer przesyłki](guide:find-tracking-number).
 
-W Allegro Delivery paczki wożą też ORLEN Paczka, DHL i DPD. Takie paczki mają numer Allegro i śledzisz je w Allegro, a skany partnera przychodzą w tym samym brzmieniu. Paczka, którą sprzedający wysyła poza Allegro Delivery, na własnej umowie z przewoźnikiem, ma numer tego przewoźnika i śledzisz ją u niego, na przykład w [ORLEN Paczce](carrier:orlen-paczka) albo w [DPD Polska](carrier:dpd-pl). Gdy przewoźnik nie jest zintegrowany z Allegro, Allegro nie widzi statusów takiej paczki i śledzisz ją sam, na przykład na stronie przewoźnika.
+W Allegro Delivery paczki wożą też ORLEN Paczka, DHL i DPD. Takie paczki mają numer Allegro i śledzisz je w Allegro, a skany partnera opisują te same komunikaty. Paczka, którą sprzedający wysyła poza Allegro Delivery, na własnej umowie z przewoźnikiem, ma numer tego przewoźnika i śledzisz ją u niego, na przykład w [ORLEN Paczce](carrier:orlen-paczka) albo w [DPD Polska](carrier:dpd-pl). Gdy przewoźnik nie jest zintegrowany z Allegro, Allegro nie widzi statusów takiej paczki i śledzisz ją sam, na przykład na stronie przewoźnika.
 
 ## Statusy Allegro One: co znaczą
 
-Serwis śledzenia Allegro podaje komunikaty po polsku albo po angielsku. Gdy korzystasz z Peek po polsku, widzisz je po polsku; oto najczęstsze, w kolejności, w jakiej spotyka je paczka:
+Serwis śledzenia Allegro podaje komunikaty po polsku albo po angielsku. Gdy korzystasz z Peek po polsku, widzisz je po polsku; oto najczęstsze, w kolejności, w jakiej się pojawiają:
 
 | Allegro One pisze | Co to znaczy dla ciebie |
 | --- | --- |
@@ -50,7 +50,7 @@ Serwis śledzenia Allegro podaje komunikaty po polsku albo po angielsku. Gdy kor
 
 `Przesyłka została doręczona` pojawia się także wtedy, gdy sam odbierzesz paczkę z One Boxa albo z One Punktu: osobnego statusu „odebrana” nie ma.
 
-Kilka komunikatów brzmi groźniej, niż jest. `Przesyłka może zostać doręczona z opóźnieniem` i `Termin doręczenia przesyłki został ustalony z odbiorcą` to tylko informacje, paczka jedzie dalej. `Przesyłka została przekierowana do innego punktu` widzisz, gdy sam wybierzesz inny punkt. Po `Brak przesyłki`, a nawet po `Przesyłka została zagubiona`, mogą przyjść kolejne skany, które paczkę odnajdują.
+Kilka komunikatów brzmi groźniej, niż jest. `Przesyłka może zostać doręczona z opóźnieniem` i `Termin doręczenia przesyłki został ustalony z odbiorcą` to tylko informacje, paczka jedzie dalej. `Przesyłka została przekierowana do innego punktu` widzisz, gdy sam wybierzesz inny punkt. Po `Brak przesyłki`, a nawet po `Przesyłka została zagubiona`, mogą przyjść kolejne skany, bo paczka się znalazła.
 
 ## Odbiór z Allegro One Box i One Punkt, dostawa One Kurier
 
@@ -72,7 +72,7 @@ Kilka komunikatów brzmi groźniej, niż jest. `Przesyłka może zostać doręcz
 
 **Doręczona, a jej nie ma.** Sprawdź, czy paczki nie odebrał ktoś z domowników, sąsiad albo recepcja w firmie. Dalsze kroki w poradniku [paczka doręczona, a jej nie ma](guide:delivered-not-received).
 
-**Reklamacja.** Reklamacje dostawy przyjmuje Allegro jako operator Allegro Delivery: elektronicznie, po zalogowaniu na konto Allegro albo po potwierdzeniu danych przesyłki, lub w inny sposób przewidziany w Prawie pocztowym. Powodem może być zaginięcie, uszkodzenie, spóźnienie albo źle wykonana usługa. Paczka liczy się jako zaginiona, gdy w ciągu 30 dni od nadania nie została doręczona ani awizowana. Reklamację złożysz, gdy paczka do ciebie dotarła, albo gdy nie dotarła, a sprzedający przekazał ci prawo do reklamacji. Ukryte ubytki lub uszkodzenia zgłaszasz w ciągu 7 dni od przyjęcia paczki, w innych przypadkach masz do 12 miesięcy od nadania. Allegro odpowiada zwykle w ciągu 7 dni, najpóźniej w ciągu 30 dni.
+**Reklamacja.** Reklamacje dostawy przyjmuje Allegro jako operator Allegro Delivery: elektronicznie, po zalogowaniu na konto Allegro albo po potwierdzeniu danych przesyłki, lub w inny sposób przewidziany w Prawie pocztowym. Powodem może być zaginięcie, uszkodzenie, spóźnienie albo źle wykonana usługa. Paczkę uważa się za zaginioną, gdy w ciągu 30 dni od nadania nie została doręczona ani awizowana. Reklamację złożysz, gdy paczka do ciebie dotarła, albo gdy nie dotarła, a sprzedający przekazał ci prawo do reklamacji. Ukryte ubytki lub uszkodzenia zgłaszasz w ciągu 7 dni od przyjęcia paczki, w innych przypadkach masz do 12 miesięcy od nadania. Allegro odpowiada zwykle w ciągu 7 dni, najpóźniej w ciągu 30 dni.
 
 **Uszkodzona paczka.** Przy odbiorze możesz jej nie przyjąć, a wtedy wraca do nadawcy, albo przyjąć ją i spisać protokół szkody, który będzie podstawą reklamacji.
 
@@ -90,7 +90,7 @@ Obsługę klienta przy paczkach Allegro Delivery, także Allegro One, prowadzi A
 
 Peek odczytuje śledzenie Allegro po polsku, gdy korzystasz z Peek po polsku (stąd komunikaty jak w tabeli powyżej), a w każdym innym języku po angielsku. Pokazuje historię z dokładnymi godzinami i czas doręczenia, w strefie czasowej twojego urządzenia; na peektracker.com i w aplikacjach na iPhone'a i Androida historię zamyka wiersz „Godziny w twojej strefie czasowej:” z nazwą tej strefy. Allegro nie podaje miejsc, więc na mapie nie ma czego zaznaczyć; nie ma też nazwy One Boxa ani One Punktu, przewidywanej daty dostawy, wagi ani nadawcy.
 
-Gdy masz paczkę otwartą albo w dniu doręczenia z włączonymi powiadomieniami, Peek sprawdza śledzenie nawet co 10 minut, a gdy paczka jest w doręczeniu, nawet co 2 minuty (w dniu wydania do doręczenia, od 6:00 czasu lokalnego i dopóki odpowiada własne śledzenie Allegro One; przez same serwisy śledzenia przesyłek co godzinę, co 3 godziny po dniu bez nowości i nawet co 15 minut tego dnia); w przeciwnym razie co godzinę. W dniu doręczenia po kilku godzinach bez nowości Peek sprawdza rzadziej. Jeśli przez dwa dni nie ma nowych informacji (albo przez 12 godzin, gdy paczka wciąż ma status „Zarejestrowana” lub „Przyjęta przez przewoźnika”), Peek sprawdza ją już tylko co godzinę, a po siedmiu dniach bez nowości na etapie „Zarejestrowana” — co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Może cię powiadomić o każdym skanie, tylko o ważnych krokach albo tylko w dniu dostawy.
+Gdy masz paczkę otwartą w Peek albo w dniu doręczenia przy włączonych powiadomieniach, Peek sprawdza śledzenie nawet co 10 minut, a w dniu wydania do doręczenia nawet co 2 minuty (od 6:00 czasu polskiego, dopóki odpowiada śledzenie samego Allegro One); w przeciwnym razie co godzinę. Przez same serwisy śledzenia przesyłek sprawdza co godzinę, po dniu bez nowości co 3 godziny, a w dniu wydania do doręczenia nawet co 15 minut. W dniu doręczenia po kilku godzinach bez nowości Peek sprawdza rzadziej. Jeśli przez dwa dni nie ma nowych informacji (albo przez 12 godzin, gdy paczka wciąż ma status „Zarejestrowana” lub „Przyjęta przez przewoźnika”), Peek sprawdza ją już tylko co godzinę, a po siedmiu dniach bez nowości na etapie „Zarejestrowana” — co 6 godzin. Gdy powiadomienia o przesyłce są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Powiadomienia ustawisz na „Każdy skan”, „Ważne etapy” albo „Tylko doręczenie”.
 
 ## Pytania o śledzenie Allegro One
 
@@ -112,7 +112,7 @@ Do One Boxa i One Punktu trafiają paczki do 20 kg i do 64 × 41 × 38 cm. One K
 
 ### Co zrobić, gdy paczka Allegro One jest opóźniona lub zaginęła?
 
-Zgłoś „problem z zakupem” sprzedającemu: na pierwszą wiadomość ma 24 godziny, nie licząc sobót, niedziel i dni wolnych od pracy, a na rozwiązanie sprawy opóźnienia lub zaginięcia 7 dni. Reklamację dostawy składasz w Allegro, gdy paczka do ciebie dotarła albo gdy nie dotarła, a sprzedający przekazał ci prawo do reklamacji; paczka liczy się jako zaginiona, gdy w ciągu 30 dni od nadania nie została doręczona ani awizowana.
+Zgłoś „problem z zakupem” sprzedającemu: na pierwszą wiadomość ma 24 godziny, nie licząc sobót, niedziel i dni wolnych od pracy, a na rozwiązanie sprawy opóźnienia lub zaginięcia 7 dni. Reklamację dostawy składasz w Allegro, gdy paczka do ciebie dotarła albo gdy nie dotarła, a sprzedający przekazał ci prawo do reklamacji; paczkę uważa się za zaginioną, gdy w ciągu 30 dni od nadania nie została doręczona ani awizowana.
 
 :::sources
 - [Allegro: Program dostaw Allegro Delivery – informacje dla sprzedających](https://help.allegro.com/pl/sell/a/program-dostaw-allegro-delivery-informacje-dla-sprzedajacych-9gzevkzEGs1) – One Box, One Punkt, One Kurier w wybranych miastach, partnerzy, kto wozi paczki do One Punktu i One Boxa, dostawa tego samego dnia do One Boxa (odbiór 16:00–22:00), czas na odbiór, zaginięcie po 30 dniach, odpowiedź na reklamację zwykle w 7 dni, najpóźniej w 30, infolinia automatu, obsługa klienta, cena dostawy, wymiary

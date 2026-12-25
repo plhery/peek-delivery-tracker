@@ -4,7 +4,7 @@ description: A que horas passa o carteiro dos CTT? Sem hora fixa, mas o CTT Expr
 slug: a-que-horas-entrega-ctt
 picture: Um relógio a marcar as oito da noite sob uma lua em quarto crescente, um calendário com os fins de semana assinalados, uma carrinha de faróis acesos e o Pip a espreitar de uma janela.
 published: 2026-10-14
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Os CTT não publicam uma hora fixa para a passagem do carteiro, mas numa Encomenda Expresso as janelas vão das 8h00 às 22h00, e o CTT Now entrega todos os dias das 9h00 às 21h00. Ao sábado, os CTT entregam encomendas «até ao final do dia» (embora o sábado não conte como dia útil nos prazos do Expresso); ao domingo, só entregam nas áreas de maior densidade populacional e no CTT Now. Na DPD o sábado depende da opção contratada pelo remetente, enquanto a GLS e a InPost só distribuem de segunda a sexta.
@@ -45,7 +45,7 @@ Ou seja: um sábado ou um domingo dependem quase sempre do que o **remetente** c
 
 ## A que horas passa o carteiro dos CTT e como saber a janela horária?
 
-Só sabes a hora se a transportadora te disser uma janela, que é o intervalo em que conta chegar a tua casa, calculado a partir do percurso do dia. Normalmente não a escolhes: dizem-ta, quase sempre no próprio dia.
+Só sabes a hora se a transportadora te indicar uma janela, que é o intervalo em que conta chegar a tua casa, calculado a partir do percurso do dia. Normalmente não a escolhes: dizem-ta, quase sempre no próprio dia.
 
 | Transportadora | O que te dizem | Quando |
 | --- | --- | --- |
@@ -63,24 +63,24 @@ Se quiseres uma hora certa, quem a paga costuma ser a loja: a DPD entrega até �
 Porque a tua morada não é a única paragem. `Em entrega` (nos CTT) ou `Em distribuição` (na DPD e na GLS) quer dizer que a encomenda vai na carrinha de hoje, e a hora depende de seres a paragem 15 ou a 115 do percurso.
 
 :::journey
-- warehouse | Centro | Separada e posta na carrinha.
+- warehouse | Centro de distribuição | Separada e posta na carrinha.
 - truck | Em entrega | Da primeira paragem à última, o dia todo.
 - home | A tua porta | A qualquer hora, até ao limite da transportadora.
 :::
 
-As horas mais tardias normais são as 21h00 do CTT Now e as 22h00 da janela da noite dos CTT. Uma encomenda que chega às 20h45 é um dia normal. Para o que quer dizer cada estado pelo caminho, vê [estados da encomenda](guide:tracking-statuses).
+As horas mais tardias habituais são as 21h00 do CTT Now e as 22h00 da janela da noite dos CTT. Se te baterem à porta às 20h45, é um dia normal. Para o que quer dizer cada estado pelo caminho, vê [estados da encomenda](guide:tracking-statuses).
 
 Às vezes o percurso fica a meio: a DHL alemã fala de um estafeta que adoece ou chega ao limite de horas de trabalho, de estradas cortadas e de acidentes. A encomenda volta a sair, normalmente no dia útil seguinte, e o seguimento mostra-o:
 
 - **CTT:** `Entrega não conseguida`, com uma notificação na caixa do correio, por SMS ou por e-mail; ou `Em espera`, quando o envio aguarda instruções ou o dia agendado para a entrega.
-- **GLS:** primeiro tenta deixá-la com um vizinho. Se não houver um GLS Point perto ou se a encomenda for à cobrança, volta ao centro e a GLS tenta uma segunda entrega no dia útil seguinte. Senão, deixa um aviso de passagem e leva-a para o GLS Point mais próximo, onde tens 10 dias úteis para a levantar.
+- **GLS:** primeiro tenta deixá-la com um vizinho. Se não houver um GLS Point perto ou se a encomenda for à cobrança, volta ao centro de distribuição e a GLS tenta uma segunda entrega no dia útil seguinte. Senão, deixa um aviso de passagem e leva-a para o GLS Point mais próximo, onde tens 10 dias úteis para a levantar.
 
 ## Estava «em entrega» e não chegou: e agora?
 
 Ligar nessa noite raramente ajuda: a DHL alemã, por exemplo, diz que não podes contactar os estafetas diretamente, e a nova tentativa costuma ser no dia útil seguinte.
 
 :::steps
-- Vê a hora | Antes da hora limite da transportadora, tarde ainda é normal.
+- Vê a hora | Antes da hora limite da transportadora, chegar tarde ainda é normal.
 - Lê o seguimento | Procura uma janela, uma entrega não conseguida ou um aviso.
 - Espera um dia útil | Dá uma hipótese à volta seguinte.
 - Depois pergunta | Fala com a loja ou com a transportadora quando passar o prazo dela.
@@ -90,7 +90,7 @@ A InPost aceita uma reclamação por atraso quando passam mais de 5 dias desde a
 
 Deixaram um aviso porque não estavas em casa? Vê [encomenda não entregue](guide:missed-delivery). Há dias sem uma leitura nova? Vê [porque é que o tracking não atualiza](guide:tracking-not-updating).
 
-O Peek verifica até de 2 em 2 minutos quando a encomenda sai para entrega, nas transportadoras que lê diretamente, ou de 5 em 5 minutos quando a verificação tem de abrir um navegador (nesse dia, enquanto tens a encomenda aberta ou as notificações ativas, a partir das 6h00, hora local, e, se a transportadora der uma janela, no máximo meia hora antes de ela começar, e enquanto for o próprio seguimento da transportadora a responder), e pode enviar-te notificações com a opção «Só a entrega». Assim não tens de atualizar a página. Através de serviços de seguimento como o 17TRACK, nesse dia verifica até de 15 em 15 minutos, enquanto tens a encomenda aberta ou as notificações ativas, e algumas transportadoras fixam um intervalo maior (por exemplo, de hora a hora para a Royal Mail e para a GLS na Alemanha, e de 30 em 30 minutos para a PostNL e a USPS). Quando outra transportadora fica com a entrega, o Peek segue o ritmo da que entrega a encomenda.
+No dia em que a encomenda sai para entrega, a partir das 6h00, hora local, o Peek verifica até de 2 em 2 minutos nas transportadoras que lê diretamente, ou de 5 em 5 quando a verificação tem de abrir um navegador. Fá-lo enquanto tens a encomenda aberta ou as notificações ativas e é o próprio seguimento da transportadora a responder; se ela der uma janela, começa no máximo meia hora antes. Com a opção «Só a entrega», só te avisa quando a encomenda sai para entrega e quando chega. Assim não tens de atualizar a página. Através de serviços de seguimento como o 17TRACK, nesse dia verifica até de 15 em 15 minutos, enquanto tens a encomenda aberta ou as notificações ativas, e algumas transportadoras fixam um intervalo maior (por exemplo, de hora a hora para a Royal Mail e para a GLS na Alemanha, e de 30 em 30 minutos para a PostNL e a USPS). Quando outra transportadora fica com a entrega, o Peek segue o ritmo da que entrega a encomenda.
 
 Quando a transportadora não indica hora para uma encomenda em distribuição, o [Peek IA](guide:peek-ai) pode indicar uma se tiver uma pista forte, por exemplo «provavelmente até às 16:00»: a maioria das encomendas dessa transportadora que o Peek seguiu tinha chegado até essa hora.
 

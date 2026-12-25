@@ -4,7 +4,7 @@ description: Jaki to kurier po numerze przesyłki? PX i 10 cyfr to Poczta Polska
 slug: jaki-kurier-po-numerze-przesylki
 picture: Trzy etykiety z numerami przesyłek podzielonymi na kolorowe części, lupa na kodzie kraju CH i zaciekawiony Pip.
 published: 2026-10-09
-updated: 2026-11-27
+updated: 2026-12-26
 ---
 
 Jeśli zastanawiasz się, jaki to kurier, litery i długość numeru przesyłki często od razu to zdradzają. `PX` i 10 cyfr (np. `PX1234567890`) to [Poczta Polska](carrier:poczta-polska), `1Z` i 16 znaków to UPS, numer [InPost](carrier:inpost) ma zwykle 24 cyfry, a 13 znaków w układzie `RR000000005CH` (dwie litery, dziewięć cyfr, dwie litery) to zwykle numer pocztowy, w którym dwie ostatnie litery wskazują kraj poczty nadania. Najtrudniej jest z samymi cyframi: 10 albo 14 cyfr pasuje do kilku firm, więc rozstrzyga e-mail o wysyłce albo narzędzie, które sprawdzi numer u wszystkich pasujących przewoźników.
@@ -37,7 +37,7 @@ Oto, co przewoźnicy i standard pocztowy mówią o numerach, które w Polsce spo
 | Poczta Polska | kilka wariantów: `PX` i 10 cyfr (`PX1234567890`), 19 cyfr od `00` (`0015900773123456789`), 20 cyfr z `5900773` po trzech pierwszych albo format pocztowy z `PL` na końcu, zaczynający się np. od `RR`, `CP`, `VV` lub `EE`. W tej samej wyszukiwarce śledzisz też Pocztex |
 | [DPD](carrier:dpd-pl) | 14 znaków: w DPD Polska 13 cyfr i litera (`1234567890123A`) albo 14 cyfr zaczynających się od 13 (`13000000000000`). Wyszukiwarka DPD Polska przyjmuje też 9-znakowy kod nadania |
 | [DHL eCommerce Polska](carrier:dhl-ecommerce-pl) (paczki krajowe) | 11 cyfr, bez liter, według serwisu Mój DHL |
-| [DHL Express](carrier:dhl-express) | 10 cyfr, bez liter, według DHL Express w Holandii |
+| [DHL Express](carrier:dhl-express) | 10 cyfr, bez liter, według DHL Express |
 | GLS | numer paczki od nadawcy albo Track-ID z awiza; długości GLS nie podaje |
 | [Packeta](carrier:packeta) | litera `Z` i 10 cyfr, np. `Z1234567890`: „Numer śledzenia musi zaczynać się od litery 'Z' i składać się z 10 cyfr” |
 | [ORLEN Paczka](carrier:orlen-paczka) | 13 cyfr od `210` (`2100000000005`): tak wynika z danych przewoźników, z których korzysta Peek. Wyszukiwarka ORLEN Paczki przyjmuje też 7- albo 10-cyfrowy kod nadania |
@@ -99,7 +99,7 @@ W przesyłkach zagranicznych pierwsza litera mówi, co to za przesyłka. W obroc
 - `R`: list polecony
 - `L`: list ze śledzeniem
 - `V`: list wartościowy
-- `U`: towar wysłany jako list, bez śledzenia dla ciebie
+- `U`: towar wysłany jako list, bez śledzenia dla odbiorcy
 
 Poczta Polska podaje w swojej wyszukiwarce przykłady w tym formacie, zaczynające się od `RR`, `CP`, `VV` i `EE`, wszystkie z `PL` na końcu. To tylko wzory: opisanego niżej testu cyfry kontrolnej nie przechodzą.
 
@@ -115,7 +115,7 @@ W `RR000000005CH` wszystkie osiem cyfr numeru seryjnego to 0: suma wynosi 0, z d
 
 ### Numer przesyłki zaczyna się od UL albo UU: czyj to numer?
 
-Jeśli ma 13 znaków i kończy się dwiema literami, np. `CN`, to numer pocztowy z zakresu `U`: towar wysłany jako list. Dwie ostatnie litery mówią, poczta którego kraju go nadała. Dłuższy numer zaczynający się od `UU` nie ma tego formatu: przewoźnika sprawdź w e-mailu o wysyłce.
+Jeśli ma 13 znaków i kończy się dwiema literami, np. `CN`, to numer pocztowy z zakresu `U`: towar wysłany jako list. Dwie ostatnie litery mówią, którego kraju poczta nadała numer. Dłuższy numer zaczynający się od `UU` nie ma tego formatu: przewoźnika sprawdź w e-mailu o wysyłce.
 
 > Na przesyłce z zagranicy numer pocztowy zaczynający się od `U` (od `UA` do `UZ`) nie służy do śledzenia przez odbiorcę. UPU przeznacza ten zakres dla towarów wysyłanych jako listy, bez śledzenia dla klienta, a belgijska poczta bpost pisze wprost, że paczki z kodem kreskowym zaczynającym się od U nie da się śledzić. Nie licz na to, że śledzenie ruszy później.
 
@@ -152,7 +152,7 @@ Numer, który nic nie pokazuje, nie zawsze jest źle wpisany. Mój DHL wśród p
 - [Packeta: Śledzenie przesyłki](https://tracking.packeta.com/pl/) – litera Z i 10 cyfr
 - [4PX: Global Order Tracking](https://track.4px.com/) – od 5 do 50 liter i cyfr
 - [Mój DHL: Śledzenie przesyłek](https://mojdhl.pl/tracking) – 11 cyfr dla przesyłek krajowych DHL eCommerce Polska, powody braku informacji
-- [DHL Express Netherlands: DHL Express or DHL eCommerce number](https://www.dhlexpress.nl/en/consumer/faq/express-account-zendingsnummer/my-shipment-number-dhl-express-or-dhl-ecommerce) – 10 cyfr
+- [DHL Express: On Demand Delivery, Polska](https://delivery.dhl.com/prg/waybill.xhtml?ctrycode=PL) – numer listu przewozowego ma 10 cyfr
 - [DHL: Sendungsverfolgung, Probleme und Lösungen](https://www.dhl.de/de/privatkunden/hilfe-kundenservice/sendungsverfolgung/probleme-loesungen.html) – od 10 do 39 znaków w Niemczech
 - [Hermes: Sendungsverfolgung](https://www.myhermes.de/empfangen/sendungsverfolgung/) – od 14 do 20 znaków
 - [GLS Polska: FAQ](https://gls-group.com/PL/pl/faq/) – numer paczki od nadawcy, Track-ID na awizie
@@ -165,7 +165,7 @@ Numer, który nic nie pokazuje, nie zawsze jest źle wpisany. Mój DHL wśród p
 - [About Amazon Polska: Amazon.pl startuje w Polsce](https://www.aboutamazon.pl/wiadomosci/zakupy-na-amazon/amazon-pl-startuje-w-polsce) – śledzenie zamówień w aplikacji Amazon Shopping i w przeglądarce (2021)
 - [About Amazon Polska: Amazon unowocześnia dostawy w Europie](https://www.aboutamazon.pl/wiadomosci/miejsca-pracy-i-inwestycje/amazon-unowoczesnia-dostawy-w-europie) – własna sieć dostaw ostatniej mili Amazona w Europie
 - [Universal Parcel Scraper: UPS](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/ups) – numery 1Z i ich cyfra kontrolna
-- [Universal Parcel Scraper: carrier catalog](https://github.com/plhery/universal-parcel-scraper/blob/main/data/catalog.json) – PX, LP, TBA oraz PL i 10 cyfr, numery InPost (24 cyfry od `20`, `52`, `62`–`66`, `80` i `82`), numery Cainiao (`DOFR`, `CNFR`, `CNG`), a także YunExpress (`YT` i 16 cyfr) i YTO Express (`YT` i 13 cyfr), numery DPD Polska (13 cyfr i litera albo 14 cyfr od 13) 4PX (`4PX` i `LP`, 13 cyfr i `CN`), Yanwen (`BYS`, `YP` i `YW`), Poczty Polskiej (19 i 20 cyfr) oraz ORLEN Paczki (13 cyfr od `210`) w danych przewoźników, z których korzysta Peek; Meest (`ANS`, 13 cyfr i `UA`) i DHL (18 cyfr od `34043` oraz 20 cyfr od `00340433` do `00340435`), odczytane 14 listopada 2026
+- [Universal Parcel Scraper: carrier catalog](https://github.com/plhery/universal-parcel-scraper/blob/main/data/catalog.json) – PX, LP, TBA oraz PL i 10 cyfr, numery InPost (24 cyfry od `20`, `52`, `62`–`66`, `80` i `82`), numery Cainiao (`DOFR`, `CNFR`, `CNG`), a także YunExpress (`YT` i 16 cyfr) i YTO Express (`YT` i 13 cyfr), numery DPD Polska (13 cyfr i litera albo 14 cyfr od 13), 4PX (`4PX` i `LP`, 13 cyfr i `CN`), Yanwen (`BYS`, `YP` i `YW`), Poczty Polskiej (19 i 20 cyfr) oraz ORLEN Paczki (13 cyfr od `210`) w danych przewoźników, z których korzysta Peek; Meest (`ANS`, 13 cyfr i `UA`) i DHL (18 cyfr od `34043` oraz 20 cyfr od `00340433` do `00340435`), odczytane 14 listopada 2026
 - [YunExpress: YunTrack](https://www.yuntrack.com/) – numery od YT
 - [Cainiao: Help centre](https://global.cainiao.com/helpDoc.htm) – przy taniej wysyłce brak śledzenia po przekazaniu lokalnemu przewoźnikowi
 - [Cainiao: Guidance](https://global.cainiao.com/helpDoc.htm?slug=ofzig4) – numery Cainiao bez opisu formatu, tylko litery i cyfry

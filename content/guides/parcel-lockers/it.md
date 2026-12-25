@@ -2,21 +2,21 @@
 title: Pacco nel locker: codice di ritiro, tempi e problemi
 description: Codice di ritiro (PIN o QR), giorni di giacenza (3–8 giorni) e ritiro senza app nei locker InPost, Punto Poste, Amazon, BRT e GLS, e cosa fare se è pieno.
 slug: pacco-locker-codice-ritiro
-picture: Una fila di locker con uno sportello aperto, un telefono che mostra un codice e Pip che esce da una cassetta.
+picture: Una fila di locker con uno sportello aperto, un telefono che mostra un codice e Pip che esce da un cassetto.
 published: 2026-10-17
 updated: 2026-12-26
 ---
 
-Per ritirare un pacco in un locker ti serve il codice di ritiro (PIN o QR) che il corriere manda per SMS, e-mail o app solo quando il pacco è già nella cassetta, non il codice di tracciamento. I tempi di giacenza sono brevi: circa 3 giorni nei locker InPost, 3 giorni lavorativi nei Punto Poste Locker, 3 giorni negli Amazon Locker e 8 giorni nei Locker GLS; quasi tutti i locker si aprono anche senza app, ma scaduto il termine il pacco torna automaticamente al mittente.
+Per ritirare un pacco in un locker ti serve il codice di ritiro (PIN o QR) che il corriere manda per SMS, e-mail o app solo quando il pacco è già nel cassetto, non il codice di tracciamento. I tempi di giacenza sono brevi: circa 3 giorni nei locker InPost, 3 giorni lavorativi nei Punto Poste Locker, 3 giorni negli Amazon Locker e 8 giorni nei Locker GLS; quasi tutti i locker si aprono anche senza app, ma scaduto il termine il pacco torna automaticamente al mittente.
 
 ## Come funziona la consegna in un locker?
 
-Al pagamento scegli un locker al posto dell'indirizzo di casa. Il negozio affida il pacco al corriere, che lo porta fino alla cassetta e ti avvisa. Tu arrivi, digiti il codice o mostri il QR, e lo sportello si apre.
+Al pagamento scegli un locker al posto dell'indirizzo di casa. Il negozio affida il pacco al corriere, che lo mette in un cassetto e ti avvisa. Tu arrivi, digiti il codice o mostri il QR, e lo sportello si apre.
 
 :::journey
 - shop | Il negozio | Scegli il locker al pagamento, o dopo dal link del corriere
 - truck | Il corriere | Porta il pacco al locker che hai scelto
-- locker | Il locker | Il pacco entra in una cassetta: codice per SMS, e-mail o app
+- locker | Il locker | Il pacco entra in un cassetto: codice per SMS, e-mail o app
 - home | Tu | Apri con il codice o con l'app e lo porti via
 :::
 
@@ -44,7 +44,7 @@ Compri da privati? Per Subito vedi [ordini dell'usato](guide:second-hand-orders)
 
 ## Dove trovo il codice di ritiro, e se non arriva?
 
-Il codice di ritiro (PIN o QR) arriva direttamente dal corriere per SMS, e-mail o app solo quando il pacco è dentro la cassetta, mai prima: non è il codice di tracciamento (che per InPost ha 24 cifre). Se non lo vedi, controlla prima che il tracciamento indichi la consegna nel locker, poi cerca il nome del corriere anche nello spam.
+Il codice di ritiro (PIN o QR) arriva direttamente dal corriere per SMS, e-mail o app solo quando il pacco è nel cassetto, mai prima: non è il codice di tracciamento (che per InPost ha 24 cifre). Se non lo vedi, controlla prima che il tracciamento indichi la consegna nel locker, poi cerca il nome del corriere anche nello spam.
 
 Dove cercarlo:
 
@@ -82,11 +82,11 @@ Arrivi e il locker non funziona? Ogni rete ha il suo canale:
 - **Poste Italiane.** Il servizio clienti risponde all'803 160 (gratuito da rete fissa) e allo 06 4526 3160, dal lunedì al sabato, festivi esclusi, dalle 8 alle 20.
 - **BRT.** Se lo schermo non risponde, scrivi dal modulo di contatto in fondo all'e-mail di ritiro di BRT.
 
-Prima di uscire di casa, rileggi l'ultimo avviso e il tracciamento. Se l'indirizzo è diverso da quello che avevi scelto, il pacco ti aspetta lì. Se il tracciamento dice consegnato ma non hai nessun codice, cerca il nome di un locker nel dettaglio: se c'è, il pacco è nella cassetta. Se il pacco risulta ritirato e non sei stato tu, vedi [consegnato ma non ricevuto](guide:delivered-not-received).
+Prima di uscire di casa, rileggi l'ultimo avviso e il tracciamento. Se l'indirizzo è diverso da quello che avevi scelto, il pacco ti aspetta lì. Se il tracciamento dice consegnato ma non hai nessun codice, cerca il nome di un locker nel dettaglio: se c'è, il pacco è nel locker. Se il pacco risulta ritirato e non sei stato tu, vedi [consegnato ma non ricevuto](guide:delivered-not-received).
 
 ## Può ritirarlo un'altra persona, o posso farlo senza l'app?
 
-Sì a tutte e due: puoi girare il PIN o il QR a una persona di fiducia (con Poste solo il PIN per il ritiro standard), e ai locker InPost, Poste, Amazon e BRT apri lo sportello anche senza app usando lo schermo o il tastierino.
+Sì a tutte e due: puoi girare il PIN o il QR a una persona di fiducia (con Poste solo il PIN, e solo per il ritiro standard), e ai locker InPost, Poste, Amazon e BRT apri lo sportello anche senza app usando lo schermo o il tastierino.
 
 - **InPost.** Ritira solo chi ha il QR o il PIN: basta inoltrare l'e-mail o l'SMS con i codici. Senza app, al locker scegli «Ritira il pacco», poi avvicini il QR al lettore o digiti il tuo numero di telefono e il codice. L'app serve per aprire a distanza, stando entro circa 70 metri.
 - **Poste Italiane.** Puoi delegare qualcun altro, ma solo per il ritiro standard con il codice PIN. Al Locker inserisci il PIN o scansioni il QR ricevuto per SMS o e-mail; in un Punto Poste con personale dai il codice all'operatore.
@@ -101,9 +101,9 @@ Le parole cambiano da un corriere all'altro, ma i passaggi sono questi:
 
 :::steps
 - In viaggio verso il locker | Il corriere ha il pacco e lo porta al locker scelto. Il codice non c'è ancora.
-- Nel locker, codice inviato | Il pacco è in una cassetta. Ricevi PIN o QR con l'indirizzo e la scadenza.
+- Nel locker, codice inviato | Il pacco è in un cassetto. Ricevi PIN o QR con l'indirizzo e la scadenza.
 - Promemoria | Il corriere ti ricorda il pacco prima della scadenza: InPost lo fa per SMS ed e-mail.
-- Tempo scaduto | Il termine dell'avviso è passato: il corriere riprende il pacco dalla cassetta.
+- Tempo scaduto | Il termine dell'avviso è passato: il corriere riprende il pacco dal cassetto.
 - Torna a chi l'ha spedito | InPost lo rimanda in automatico e senza costi per te, Amazon lo riprende.
 :::
 
@@ -122,13 +122,13 @@ Il reso è un pacco come gli altri, con un suo codice: [tracciare un reso e il r
 
 Sì. In [Peek](/) incolli il codice di tracciamento del corriere, come per qualsiasi pacco. Quando il corriere mette il pacco nel locker, Peek mostra la fase «Pronto per il ritiro».
 
-Se il corriere indica il punto, la scheda del pacco lo mostra in Punto di ritiro, con Indicazioni, Mostra sulla mappa e Copia indirizzo. Dopo il ritiro c'è scritto «Ritirato presso» e il nome del posto. La maggior parte dei corrieri indica il punto solo mentre il pacco aspetta lì.
+Se il corriere indica il punto, la scheda del pacco lo mostra in «Punto di ritiro», con «Indicazioni», «Mostra sulla mappa» e «Copia indirizzo». Dopo il ritiro c'è scritto «Ritirato presso» e il nome del posto. La maggior parte dei corrieri indica il punto solo mentre il pacco aspetta lì.
 
 Le notifiche ti avvisano quando il pacco è pronto per il ritiro e, se il corriere indica fino a quando lo tiene, te lo ricordano il giorno prima della scadenza. C'è anche un'e-mail facoltativa, spenta finché non la attivi, che può fare lo stesso e ti avvisa quando il pacco è consegnato.
 
 Il codice per aprire il locker arriva dall'app, dall'SMS o dall'e-mail del corriere. Se incolli in Peek un codice di 6 cifre senza scegliere il corriere, Peek ti avvisa «Sembra un codice di ritiro» e ti chiede il codice di tracciamento, che trovi nell'e-mail di spedizione.
 
-Il codice di tracciamento InPost ha 24 cifre; le altre forme sono in [riconoscere il corriere dal codice](guide:tracking-number-formats).
+Il codice di tracciamento InPost ha 24 cifre; gli altri formati sono in [riconoscere il corriere dal codice](guide:tracking-number-formats).
 
 :::checker
 :::
@@ -147,5 +147,5 @@ Il codice di tracciamento InPost ha 24 cifre; le altre forme sono in [riconoscer
 - [BRT: Cosa devo fare se lo schermo del locker non funziona?](https://www.brt.it/it/faq/cosa-devo-fare-se-lo-schermo-del-locker-non-funziona/) – modulo in fondo all'e-mail di ritiro
 - [BRT: Posso scegliere un punto di ritiro?](https://www.brt.it/it/faq/posso-scegliere-un-punto-di-ritiro/) – scelta del punto dal tracciamento su MyBRT
 - [GLS: Smart Delivery Service](https://gls-group.com/IT/it/smartdeliveryservice/) – 8 giorni nel locker, 10 al GLS Point, avvisi per e-mail e SMS (letto il 14 novembre 2026)
-- [Universal Parcel Scraper: dati dei corrieri](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers) – forme dei codici
+- [Universal Parcel Scraper: dati dei corrieri](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers) – formati dei codici
 :::

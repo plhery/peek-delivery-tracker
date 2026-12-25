@@ -6,7 +6,7 @@ published: 2026-10-12
 updated: 2026-12-26
 ---
 
-A Ecoscooting entrega em Portugal e Espanha encomendas de plataformas internacionais e pertence à Cainiao, a empresa de logística do grupo Alibaba. Faz só a última parte do caminho, em casa ou num ponto de recolha: segue a encomenda no ecoscooting.com com o número dos e-mails da Ecoscooting, ou cola-o na caixa no topo desta página. Para contactar a Ecoscooting em Portugal (linha única para todo o país, incluindo Lisboa), liga para o +351 300 609 006 ou escreve para suportecliente@ecoscooting.com, de segunda a sexta das 9h00 às 18h00 e ao sábado e domingo das 9h00 às 13h00.
+A Ecoscooting entrega em Portugal e Espanha encomendas de plataformas internacionais e pertence à Cainiao, a empresa de logística do grupo Alibaba. Faz só a última parte do caminho, até tua casa ou até um ponto de recolha: segue a encomenda no ecoscooting.com com o número dos e-mails da Ecoscooting, ou cola-o na caixa no topo desta página. Para contactar a Ecoscooting em Portugal (linha única para todo o país, incluindo Lisboa), liga para o +351 300 609 006 ou escreve para suportecliente@ecoscooting.com, de segunda a sexta das 9h00 às 18h00 e ao sábado e domingo das 9h00 às 13h00.
 
 ## Número de rastreio Ecoscooting: onde o encontrar
 
@@ -26,7 +26,7 @@ Um número desconhecido ou antigo dá `Não foram encontrados dados`, com uma me
 
 ## Estados da encomenda Ecoscooting: o que querem dizer
 
-O ecoscooting.com mostra o seguimento em português, espanhol ou inglês, conforme o teu navegador, e tem um menu para mudar de língua. Cada leitura tem um título a negrito e uma linha por baixo; estas são as linhas da página portuguesa. O português da Ecoscooting mistura palavras do Brasil («remessa», «ponto de retirada», «coleta», «você»). Pela ordem em que a encomenda os encontra:
+O ecoscooting.com mostra o seguimento em português, espanhol ou inglês, conforme o teu navegador, e tem um menu para mudar de língua. Cada leitura tem um título a negrito e uma linha por baixo; estas são as linhas da página portuguesa. O português da Ecoscooting mistura palavras do Brasil («remessa», «ponto de retirada», «coleta», «você»). Pela ordem habitual:
 
 | A Ecoscooting escreve | O que quer dizer para ti |
 | --- | --- |
@@ -72,24 +72,24 @@ As páginas da Ecoscooting não falam de encomendas danificadas, prazos de recla
 
 ## Ecoscooting Portugal contacto: telefone, e-mail e chat
 
-Assim os listava a página portuguesa do ecoscooting.com a 14 de novembro de 2026:
+São estes os contactos da página portuguesa do ecoscooting.com, lidos a 14 de novembro de 2026:
 
 - **Telefone:** +351 300 609 006.
 - **E-mail:** suportecliente@ecoscooting.com.
 - **Horário:** segunda a sexta, das 9h00 às 18h00; sábado e domingo, das 9h00 às 13h00.
 - **Chat e formulário** («Ticket») na página de apoio ao cliente.
 
-A Ecoscooting não publica o preço das chamadas. A empresa é a Ecoscooting Delivery, S.L., com sede em San Fernando de Henares, perto de Madrid; o aviso legal dela dá outro número para dúvidas e reclamações, o 931 222 879, e as folhas oficiais de reclamação quando a lei o exige.
+A Ecoscooting não publica o preço das chamadas. A empresa é a Ecoscooting Delivery, S.L., com sede em San Fernando de Henares, perto de Madrid; o aviso legal dela dá outro número, espanhol, para dúvidas e reclamações, o +34 931 222 879, e as folhas oficiais de reclamação quando a lei o exige.
 
 ## Seguir encomendas Ecoscooting com o Peek
 
-O [Peek](/) reconhece logo como sendo da Ecoscooting um número CNPRT ou CNESP com 20 algarismos e a maioria das etiquetas espanholas de 18 algarismos que começam pelo código postal seguido de `0000`. Para um número de pacote da SHEIN (C ou E, uma data de seis algarismos e depois oito algarismos), que a [Paack](carrier:paack) também entrega em Espanha, o Peek pergunta à Ecoscooting se o conhece. Outro número de 18 algarismos também pode ser da bpost ou da GLS em Espanha. Se a Ecoscooting não aparecer, carrega em «Alterar transportadora» e escolhe-a, ou cola a ligação de seguimento do ecoscooting.com, que leva à Ecoscooting seja qual for o número.
+O [Peek](/) reconhece logo como sendo da Ecoscooting um número CNPRT ou CNESP com 20 algarismos e a maioria das etiquetas espanholas de 18 algarismos que começam pelo código postal seguido de `0000`. Para um número de pacote da SHEIN (C ou E, uma data de seis algarismos e depois oito algarismos), que a [Paack](carrier:paack) também entrega em Espanha, o Peek pergunta à Ecoscooting se o conhece. Outro número de 18 algarismos também pode ser da bpost ou da GLS em Espanha. Se a Ecoscooting não aparecer, carrega em «Alterar transportadora» e escolhe-a, ou cola a ligação de seguimento do ecoscooting.com: o Peek escolhe logo a Ecoscooting, seja qual for o número.
 
-Quando a Cainiao ou a CACESA dão um número CNPRT ou CNESP, ou uma etiqueta que o Peek reconhece como da Ecoscooting, a encomenda é acompanhada até à Ecoscooting; outro número de 18 algarismos só é acompanhado se a Cainiao ou a CACESA indicarem a Ecoscooting como transportadora.
+Quando a Cainiao ou a CACESA dão um número CNPRT ou CNESP, ou uma etiqueta que o Peek reconhece como da Ecoscooting, o Peek passa a segui-la na Ecoscooting; com outro número de 18 algarismos, só o faz se a Cainiao ou a CACESA indicarem a Ecoscooting como transportadora.
 
-O Peek mostra o estado, o histórico com as horas exatas da Ecoscooting mas sem locais, o peso, a hora da entrega e, quando a encomenda chega a um ponto de recolha, o nome e a morada do ponto, que ficam depois do levantamento. Não há data prevista de entrega. As horas aparecem no teu fuso horário, e tanto no peektracker.com como nas apps para iPhone e Android uma linha no fim do histórico lembra-o: «Horas no teu fuso horário: …». Quando o estafeta deixa a encomenda no ponto de recolha (`Delivered to PUDO`), o Peek ainda mostra «Em distribuição»: só passa a «Pronta para levantamento» quando o ponto a recebe. Espera mesmo assim pelo e-mail ou SMS com o PIN. Enquanto a encomenda está a caminho, o percurso no teu próprio mapa pode terminar na tua localidade; as ligações partilhadas não o mostram. A Ecoscooting nunca diz que um número não existe, por isso um número errado fica simplesmente sem atualizações.
+O Peek mostra o estado, o histórico com as horas exatas da Ecoscooting mas sem locais, o peso, a hora da entrega e, quando a encomenda chega a um ponto de recolha, o nome e a morada do ponto, que ficam depois do levantamento. Não há data prevista de entrega. As horas aparecem no teu fuso horário, e tanto no peektracker.com como nas apps para iPhone e Android uma linha no fim do histórico lembra-o: «Horas no teu fuso horário: …». Quando o estafeta deixa a encomenda no ponto de recolha (`Delivered to PUDO`), o Peek ainda mostra «Em distribuição»: só passa a «Pronta para levantamento» quando o ponto a recebe. Espera mesmo assim pelo e-mail ou SMS com o PIN. Enquanto a encomenda está a caminho, o percurso no teu próprio mapa pode terminar na tua localidade; as ligações partilhadas não o mostram. Se a Ecoscooting continuar sem encontrar o número dois dias depois da primeira resposta, o Peek avisa e lembra que uma encomenda do estrangeiro pode demorar dias a aparecer.
 
-Enquanto tens a encomenda aberta, ou no dia da entrega com as notificações ligadas, o Peek verifica até de 10 em 10 minutos, até de 2 em 2 quando a encomenda está em distribuição (nesse dia, a partir das 6h00 UTC, e enquanto for o próprio seguimento da Ecoscooting a responder; através de serviços de seguimento, de hora a hora, de 3 em 3 horas após um dia sem novidades, e até de 15 em 15 minutos nesse dia); caso contrário, de hora a hora. No dia da entrega, após algumas horas sem novidades, o Peek verifica com menos frequência. Pode enviar-te notificações de cada leitura, só dos passos importantes ou só no dia da entrega. Depois de dois dias sem novidades, ou de 12 horas se a encomenda ainda estiver em «Etiqueta criada» ou «Aceite pela transportadora», o Peek passa a consultar apenas uma vez por hora, e de 6 em 6 horas após sete dias sem novidades em «Etiqueta criada». Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-a de 6 em 6 horas, mesmo em distribuição.
+Enquanto tens a encomenda aberta, ou no dia da entrega com as notificações ligadas, o Peek verifica até de 10 em 10 minutos, e até de 2 em 2 quando está em distribuição, a partir das 6h00 UTC; caso contrário, de hora a hora. Se só os serviços de seguimento responderem, verifica de hora a hora, de 3 em 3 horas após um dia sem novidades e até de 15 em 15 minutos no dia da entrega. No dia da entrega, após algumas horas sem novidades, o Peek verifica com menos frequência. Pode enviar-te notificações de cada leitura, só dos passos importantes ou só no dia da entrega. Depois de dois dias sem novidades, ou de 12 horas se a encomenda ainda estiver em «Etiqueta criada» ou «Aceite pela transportadora», o Peek passa a consultar apenas uma vez por hora, e de 6 em 6 horas após sete dias sem novidades em «Etiqueta criada». Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-a de 6 em 6 horas, mesmo em distribuição.
 
 ## Perguntas sobre o rastreio Ecoscooting
 

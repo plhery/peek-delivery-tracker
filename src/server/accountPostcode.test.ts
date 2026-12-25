@@ -6,6 +6,7 @@ import {
   postcodeCleared, postcodeGiver, settingsPostcodeChosen, typedHandoffPostcode, wantsAccountPostcode,
   wantsHandoffPostcode,
 } from './accountPostcode';
+import { carrierRequirements } from '../lib/carriers';
 import type { JsonObject } from './types';
 
 const parcel = (values: JsonObject = {}): JsonObject => ({
@@ -55,6 +56,12 @@ describe('account postcode', () => {
     expect(askedPostcodeCarrier(asked)).toBe('gls-de');
     expect(askedPostcodeWrite(asked, devicePostcodes({ postcode: '10117', country: 'DE' })))
       .toMatchObject({ carrier: 'gls-de', dpd_postcode: '10117', carrier_data: { account_postcode: true } });
+  });
+
+  it('wants one for a carrier whose form asks for it, when its lookup without one shows less', () => {
+    const number = '123459999981';
+    expect(wantsAccountPostcode(parcel({ carrier: 'gls-de', tracking_number: number }), 'gls-de'))
+      .toBe(carrierRequirements('gls-de', number).some(({ showsMore }) => showsMore === true));
   });
 
   it('gives the latest postcode given the same carrier, else the latest the carrier takes', () => {

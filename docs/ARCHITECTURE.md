@@ -783,8 +783,8 @@ Key server modules:
     `inboundEmail/senders.test.ts` holds each golden's reading, the ladder's vetoes' too, and fails on an entry without one.
     An entry comes from the email checks: a code a reader added by hand after an email that gave nothing, or a
     parcel an email added that the reader deleted.
-  - A number whose carrier finds a parcel only with its delivery postcode (GLS Germany's, which tracks Belgium's GLS
-    parcels too) is added with the postcode the email gives (`inboundEmail/deliveryPostcode.ts`): its delivery
+  - A number whose carrier's own form asks for the delivery postcode (GLS Germany's, which tracks Belgium's GLS
+    parcels too, and shows little without it) is added with the postcode the email gives (`inboundEmail/deliveryPostcode.ts`): its delivery
     address's, under a label such as "Delivery address" or "Leveradres" or the recipient's heading beside the sender's
     ("Empfänger", as GLS prints it), or, in an email forwarded by hand, the one in
     the forwarder's signature above the forwarded part when it names its country ("(BE)", "Belgium", "B-1000"): a

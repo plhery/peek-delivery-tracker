@@ -65,6 +65,7 @@ import { RoyalBrowserPaused, withRoyalBrowserAdmission } from './royalBrowserAdm
 import { leftScheduleUnseen, unseenFor } from './unseenLookup';
 import { BudgetExceededError, IndeterminateError, InputRequiredError, InvalidInputError, NoHistoryError, NotFoundError, RateLimitedError, SchemaError } from 'universal-parcel-scraper';
 import * as scraper from 'universal-parcel-scraper';
+import { lookupPostcode } from '../test/lookupPostcode';
 import { doubled, s10 } from '../test/trackingNumbers';
 import { withEventPlaces } from './eventPlaces';
 import { rememberPreflightRecognition } from './preflightRecognition';
@@ -2028,6 +2029,7 @@ describe('TrackingSyncService', () => {
   });
 
   it('files an account parcel GLS asks the postcode for under GLS, with the postcode the account gave GLS', async () => {
+    lookupPostcode(true, 'gls-de');
     const parcel: JsonObject = { id: 'asked', user_id: 'owner', carrier: 'unknown', tracking_number: '123459999981',
       current_stage: 'pending', dpd_postcode: null, archived_at: null, carrier_data: {}, tracking_generation: 'generation' };
     const client = { ...fakeClient([parcel]),
@@ -5418,8 +5420,8 @@ describe('TrackingSyncService', () => {
     const report = vi.spyOn(observability, 'captureOperationalError').mockReturnValue(null);
     const adapter = { fetch: vi.fn().mockResolvedValue({ status: 'in_transit' }) };
     const parcels = [
-      // A GLS parcel number, which GLS requires the postcode for (a Track ID does not).
-      { id: 'origin', user_id: 'owner', carrier: 'gls-de', tracking_number: '12345678901', carrier_data: {} },
+      // With its postcode, so none of the account's is looked for.
+      { id: 'origin', user_id: 'owner', carrier: 'gls-de', tracking_number: '12345678901', dpd_postcode: '10115', carrier_data: {} },
       { id: 'local', user_id: 'owner', carrier: 'swiss-post', tracking_number: 'TEST0002', carrier_data: {} },
       { id: 'gone', user_id: 'owner', carrier: 'dpd-de', tracking_number: 'TEST0003' },
       { id: 'unrelated', user_id: 'owner', carrier: 'ctt', tracking_number: 'TEST0004' },
@@ -12733,7 +12735,7 @@ describe('TrackingSyncService', () => {
     vi.spyOn(console, 'log').mockImplementation(() => undefined);
     vi.spyOn(console, 'error').mockImplementation(() => undefined);
     const counted = vi.spyOn(metrics, 'recordTypoCandidate').mockImplementation(() => undefined);
-    const typed = doubled(`RR${s10('12345678')}FR`, 5);
+    const typed = doubled(`BE${s10('12345678')}FR`, 5);
     const client = fakeClient();
     const unsupported = new TrackingSyncService(client as unknown as SupabaseServiceClient, { fetch: vi.fn() });
     const added = { trigger: 'added' } as const;

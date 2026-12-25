@@ -27,7 +27,7 @@ import { resolveForEmail, shopLinkNumbers, withShopLinkNumbers, type ShopLinkRea
 import { followShopLinksSafely, keepShopWaits, waitableLinks } from './shopWaits';
 import { SupabaseError, type SupabaseServiceClient } from './supabase';
 import { keptByOwner, markToVerify, type ToVerify } from './toVerify';
-import { activeRequirements, requiredRequirements } from './carriers';
+import { activeRequirements } from './carriers';
 import type { DeliveryPostcode } from './inboundEmail/deliveryPostcode';
 import { routingState } from './trackingRouting';
 import { isRecord, type JsonObject } from './types';
@@ -604,9 +604,12 @@ export interface AddingOptions {
   shop?: string | null;
 }
 
-/** Whether the carrier finds a parcel with this number only with its delivery postcode, and needs nothing else. */
+/**
+ * Whether the carrier's own form asks for the delivery postcode beside this number, and for nothing else: it finds the
+ * parcel only with it, or shows little without it (GLS Germany).
+ */
 export function needsPostcodeOnly(carrier: string, number: string): boolean {
-  const required = requiredRequirements(carrier, number);
+  const required = activeRequirements(carrier, number).filter(({ optional }) => optional !== true);
   return required.length > 0 && required.every(({ field }) => field === 'postcode');
 }
 

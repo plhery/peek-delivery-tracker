@@ -1,6 +1,10 @@
-import { expect, it } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
 import type { CarrierResult } from 'universal-parcel-scraper';
+import { lookupPostcode } from '../test/lookupPostcode';
 import { namesBrandOf, providerCarrier } from './providerCarrier';
+
+vi.mock(import('universal-parcel-scraper'), async (importOriginal) => ({ ...await importOriginal() }));
+afterEach(() => vi.restoreAllMocks());
 
 const history: CarrierResult = { tracking_provider: 'Ship24', discovered_carrier: 'dhl-express',
   reported_carriers: ['DHL Express'], events: [{ time: '2026-09-10T11:00:00Z', stage: 'delivered', description: 'Delivered' }] };
@@ -55,6 +59,7 @@ it('uses the journey owner of several named carriers when the number points to i
 });
 
 it('keeps a carrier requiring recipient input unresolved', () => {
+  lookupPostcode(true, 'gls-ch');
   expect(providerCarrier({ ...history, discovered_carrier: 'gls-ch', reported_carriers: ['GLS Switzerland'] }, '12345678')).toBeUndefined();
 });
 
@@ -70,5 +75,6 @@ it('names the network of a brand the caller settled on, only for the brand\'s na
   // A name the catalog places itself is not left to the caller.
   expect(namesBrandOf({ ...gls, reported_carriers: ['GLS Switzerland'] }, 'gls-ch')).toBe(false);
   // Nor is a network whose lookup requires the postcode taken.
+  lookupPostcode(true, 'gls-de');
   expect(providerCarrier({ ...gls, discovered_carrier: 'gls-de' }, '12345678901', 'gls-de')).toBeUndefined();
 });

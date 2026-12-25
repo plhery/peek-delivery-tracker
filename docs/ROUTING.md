@@ -1053,8 +1053,8 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   the final cancelled caller also stops shared browser work. The answer lists
   the carriers asked (`asked`) and those that failed or ran out of time (`unanswered`), so
   the sheet can tell "not found yet" from "could not check". With automatic detection a
-  single answer selects the carrier, and its required inputs (the GLS postcode) appear
-  before saving; for a carrier picked by hand it only points out the one that has the
+  single answer selects the carrier, and the inputs its form asks for (the GLS postcode)
+  appear before saving; for a carrier picked by hand it only points out the one that has the
   parcel. Several answers ask the user to choose. Automatic detection stays a valid
   choice throughout, and the check never holds the Add button.
   When dedicated carriers cannot confirm the number, preflight also asks the fast universal
@@ -1195,7 +1195,7 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   asks the carrier with it as with one the owner typed. With none to
   give, the parcel page says the carrier shows more with the postcode and offers to add it.
   A parcel a carrier knows but shows only with the postcode, which its check asks the owner for
-  (`routing.input_needed`: GLS Germany's), filed under no carrier or under that one and saved
+  (`routing.input_needed`: PostNL's for a 3S barcode), filed under no carrier or under that one and saved
   without a postcode, link or phone digits, is filed under that carrier with the delivery postcode
   saved in Settings when it fits, otherwise the postcode the account last gave that same carrier,
   as the owner's answer would file it, once and marked the same way. Never another carrier's,
@@ -1973,7 +1973,7 @@ hourly review in [OBSERVABILITY.md](OBSERVABILITY.md).
 | `detected_carrier_confirmed` | The carrier detection names or lists first for the number and lookup country tracks a parcel filed as unknown or under another carrier, such as one added before a detection rule existed |
 | `candidate_probe_confirmed` | Carrier recognition found the carrier and it tracks the parcel |
 | `foreign_history_rejected` | A source returned an older parcel for the number (`provider` is the universal, or the carrier whose own adapter answered): one never delivered or returned, or, from a universal, another carrier's or a stranger's delivery for a short number or under only carriers that refuse the number by its check digit, a delivery the carrier's own stored scans moved on from, or a finished journey a month before the carrier's own first scan. With `category` `refused_number`, a universal's finished journey with a carrier whose adapter refuses the number, which names neither the filed carrier nor a country that carrier or the reader's lookup is in: a stranger's parcel. A journey still under way stands, as the leg before the filed carrier's |
-| `carrier_input_needed` | A recognized carrier needs the user's input (the GLS postcode, DHL's for a parcel it holds behind one, or the filed PostNL's for a 3S barcode sent within the Netherlands); the parcel asks for it |
+| `carrier_input_needed` | A recognized carrier needs the user's input (DHL's postcode for a parcel it holds behind one, or the filed PostNL's for a 3S barcode sent within the Netherlands); the parcel asks for it |
 | `direct_support_opportunity` | Signal: a carrier without an adapter of its own is tracked through a provider, a candidate for an adapter. Reported once per number |
 | `unread_delivery_estimate` | Signal: the carrier's adapter answered with a reply field it names in `unread_estimates`, one that holds a delivery estimate or slot it does not read yet. `subject` is the carrier and the field (`australia-post: timeWindow`); the number stays with the row for the adapters' review to capture the reply. When the scraper gives the field's value (`unread_estimate_values`) and it is a number, a boolean or a string of up to 64 characters, `samples` keeps it with the time a check first met it, each change, the newest 64 (Australia Post's minutes and stops away on the run, filled only in the last minutes before delivery) |
 | `carrier_coverage_discovered` | Signal: a provider named a carrier the catalog doesn't know |

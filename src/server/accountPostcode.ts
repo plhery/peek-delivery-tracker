@@ -38,7 +38,7 @@ export const ACCOUNT_POSTCODE = 'account_postcode';
 
 function showsMorePostcode(carrier: string, number: string): boolean {
   return Object.hasOwn(CARRIERS, carrier) && carrierRequirements(carrier as CarrierId, number)
-    .some(({ field, optional, showsMore }) => field === 'dpdPostcode' && optional === true && showsMore === true);
+    .some(({ field, showsMore }) => field === 'dpdPostcode' && showsMore === true);
 }
 
 /**

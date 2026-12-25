@@ -13,6 +13,7 @@ import { universalCarrierHints } from 'universal-parcel-scraper/app';
 import { BudgetExceededError, ChallengeError, IndeterminateError, InputRequiredError, InvalidInputError, NoHistoryError, NotFoundError, RateLimitedError, TransportError } from 'universal-parcel-scraper';
 import * as scraper from 'universal-parcel-scraper';
 import { recognitionAskedCarriers } from '../lib/carriers';
+import { lookupPostcode } from '../test/lookupPostcode';
 import { universalOnlyCarrier } from '../test/universalOnlyCarrier';
 import { healthStepRecorder, observeTrackingHealth, type HealthSample } from './trackingHealth';
 import { RoyalBrowserPaused } from './royalBrowserAdmission';
@@ -1592,6 +1593,7 @@ describe('persistent tracking routing', () => {
       expect(asked(first.recognize).length, 'several carriers share the shape').toBeGreaterThan(1);
       // A universal that named a carrier needing a postcode puts it first; one
       // needing nothing was already looked up by the correction step.
+      lookupPostcode(true, 'gls-de');
       const hinted = setup();
       await hinted.router.fetch(parcel({ tracking_number: '12345678901',
         carrier_data: { routing: state({ discovered_carrier: 'gls-de' }) } }), false);
@@ -2127,6 +2129,7 @@ describe('persistent tracking routing', () => {
       });
     });
     it('offers a carrier that needs the user\'s postcode instead of looking it up', async () => {
+      lookupPostcode(true, 'gls-ch', 'gls-de');
       const { router, direct, recognize } = setup();
       // Both GLS networks answer from the same overview: the more common one is offered.
       recognize.mockImplementation(knows('gls-ch', 'gls-de'));
@@ -2147,6 +2150,16 @@ describe('persistent tracking routing', () => {
       const forgotten = await later.router.fetch(parcel({ tracking_number: '12345678901', carrier_data: result.result }), false);
       expect(asked(later.recognize)).toContain('gls-de');
       expect(forgotten.result.routing).not.toHaveProperty('input_needed');
+    });
+    it('looks up without the postcode a carrier whose lookup runs without it, though its form asks for one', async () => {
+      lookupPostcode(false, 'gls-ch', 'gls-de');
+      const { router, direct, recognize } = setup();
+      recognize.mockImplementation(knows('gls-ch', 'gls-de'));
+      direct.mockResolvedValue(directValue('gls-de'));
+      const result = await router.fetch(parcel({ tracking_number: '12345678901' }), false);
+      expect(direct).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ tracking_number: '12345678901', dpd_postcode: null }), 'gls-de');
+      expect(result).toMatchObject({ correction: { carrier: 'gls-de', postcode: null } });
+      expect(result.result.routing).not.toHaveProperty('input_needed');
     });
     it('offers a carrier whose lookup finds the parcel behind the postcode it lists as optional', async () => {
       // DHL asks for a twelve-digit number's postcode only when several shipments share the number.
@@ -2184,6 +2197,7 @@ describe('persistent tracking routing', () => {
       const number = '12345678901';
       const check = async (hint: string | undefined, provider: CarrierResult) => {
         const { router, direct, recognize, universal } = setup();
+        lookupPostcode(true, 'gls-ch', 'gls-de');
         recognize.mockImplementation(knows('gls-at', 'gls-ch', 'gls-de'));
         direct.mockRejectedValue(new InputRequiredError('GLS', 'the recipient postcode', 'GLS detailed tracking requires the recipient postcode'));
         universal.mockResolvedValue(provider);

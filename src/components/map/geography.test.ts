@@ -1,6 +1,6 @@
-import { geoContains } from 'd3-geo';
+import { geoContains, geoDistance } from 'd3-geo';
 import { describe, expect, it } from 'vitest';
-import { cities, countryLabel, geography, loadWorld } from './geography';
+import { cities, countryLabel, geography, loadWorld, type Coordinate } from './geography';
 import world from './world.json';
 
 describe('geography', () => {
@@ -16,7 +16,9 @@ describe('geography', () => {
     expect(countryLabel('CH')).toEqual(switzerland.label);
     expect(countryLabel('XX')).toBeNull();
     // Each part carries a cap that holds all of it, so views can skip what they cannot see.
-    for (const part of coarse.land.slice(0, 20)) expect(part.radius).toBeGreaterThanOrEqual(0);
+    for (const { center, radius, shape: [coast] } of [...coarse.land, ...geography('fine').lakes]) {
+      expect(radius).toBeCloseTo(Math.max(...coast.map((point) => geoDistance(center, point as Coordinate))), 9);
+    }
     expect(geography('fine').borders.length).toBeGreaterThan(coarse.borders.length / 2);
     expect(geography('fine').lakes.length).toBeGreaterThan(0);
   });

@@ -1,5 +1,4 @@
 // The world's shapes, without React: the browser's maps and the pictures the server draws both read them here.
-import { geoDistance } from 'd3-geo';
 import type { MultiPolygon, Position } from 'geojson';
 
 export type Detail = 'coarse' | 'fine';
@@ -72,21 +71,26 @@ function decode(flat: readonly number[], precision: number): Position[] {
 }
 
 function part<T>(shape: T, points: readonly Position[]): Part<T> {
+  const units = new Float64Array(points.length * 3);
   let x = 0;
   let y = 0;
   let z = 0;
-  for (const [longitude, latitude] of points) {
+  points.forEach(([longitude, latitude], index) => {
     const lambda = longitude * Math.PI / 180;
     const phi = latitude * Math.PI / 180;
-    x += Math.cos(phi) * Math.cos(lambda);
-    y += Math.cos(phi) * Math.sin(lambda);
-    z += Math.sin(phi);
-  }
+    x += units[index * 3] = Math.cos(phi) * Math.cos(lambda);
+    y += units[index * 3 + 1] = Math.cos(phi) * Math.sin(lambda);
+    z += units[index * 3 + 2] = Math.sin(phi);
+  });
   const length = Math.hypot(x, y, z) || 1;
   const center: Coordinate = [Math.atan2(y, x) * 180 / Math.PI, Math.asin(z / length) * 180 / Math.PI];
-  let radius = 0;
-  for (const point of points) radius = Math.max(radius, geoDistance(center, point as Coordinate));
-  return { shape, center, radius };
+  // The furthest point, by the straight line to it: `geoDistance` for every point of the coasts takes a slow phone a
+  // tenth of a second.
+  let furthest = 0;
+  for (let at = 0; at < units.length; at += 3) {
+    furthest = Math.max(furthest, (units[at] - x / length) ** 2 + (units[at + 1] - y / length) ** 2 + (units[at + 2] - z / length) ** 2);
+  }
+  return { shape, center, radius: 2 * Math.asin(Math.min(1, Math.sqrt(furthest) / 2)) };
 }
 
 /** world.json stores shared arcs once, so neighbouring borders always line up. */

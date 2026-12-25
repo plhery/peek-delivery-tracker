@@ -23,7 +23,7 @@ import {
 import type { ParcelAttention } from '../../lib/parcelPriority';
 import { awaitedCarrier } from '../../lib/parcelStatus';
 import { returnShop } from '../../lib/shopReturn';
-import { awaitingHandover, currentEvent, heldReturn, isFinal, returnInProgress, returnStart } from '../../lib/stages';
+import { awaitingHandover, currentEvent, heldReturn, isFinal, returnInProgress, returnStart, returnTold } from '../../lib/stages';
 import { trackingLinkNote, trackingLinksByNumber, type CarrierPageLink } from '../../lib/trackingRows';
 import type { ApiDeliveryRequest } from '../../generated/apiContract';
 import type { CarrierId, ParcelWithEvents, Stage } from '../../types';
@@ -287,7 +287,7 @@ export function Notes({ view, stage, flag, trouble, carrier, outage, prompted, o
   if (quoted?.description.trim()) {
     notes.push({ id: 'says', icon: <Glyph name="info" />, title: t('link.carrierSays', { carrier: (returning && backTo) || scanCarrier(quoted, carrier, locale).name }), body: quoted.description.trim(), quoted: true, paper: true });
   }
-  if (backTo === null && (returning || stage === 'returned')) notes.push({ id: 'returned', icon: <Glyph name="back" />, body: t(returning || heldReturn(parcel, stage) ? 'link.returning' : 'link.returned', { carrier: carrier.name }), paper: true });
+  if (backTo === null && (returning || stage === 'returned')) notes.push({ id: 'returned', icon: <Glyph name="back" />, body: t(returning || heldReturn(parcel, stage) ? 'link.returning' : 'link.returned', { carrier: scanCarrier(returnTold(parcel), carrier, locale).name }), paper: true });
   if (!notes.length) return null;
 
   return <div className="peekp-notes">

@@ -536,6 +536,10 @@ extension Parcel {
     /// The carrier to name over `carrierWords`: the one whose they are, else the one the page names.
     func quotedCarrier(else named: CarrierID) -> CarrierID { quotedScan?.carrier ?? named }
 
+    /// The carrier that takes the parcel back: the one whose scan tells of its return, which started it while it is in
+    /// progress and heads the parcel after, where that scan names it, else the one the card shows.
+    var returningCarrier: CarrierID { (returnInProgress ? returnStart : currentEvent)?.carrier ?? displayedCarrier }
+
     /// What the card of a shared link flags, as the web's page does: what customs or the carrier waits for, a missed delivery,
     /// a problem, or customs, unless the carrier's site is down or refuses every check, which the card says in its place.
     /// Every other thing to say of the parcel has its own line there.

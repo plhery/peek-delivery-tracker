@@ -72,7 +72,7 @@ import {
   writtenAheadStep,
 } from '../lib/parcelStatus';
 import { returnShop } from '../lib/shopReturn';
-import { awaitingHandover, currentEvent, heldReturn, isFinal, lookStage, returnInProgress, returnStart, wasSentBack } from '../lib/stages';
+import { awaitingHandover, currentEvent, heldReturn, isFinal, lookStage, returnInProgress, returnStart, returnTold, wasSentBack } from '../lib/stages';
 import { parcelAttention } from '../lib/parcelPriority';
 import { isBackSwipe, type TouchPoint } from '../lib/swipe';
 import { useCardDialog } from '../lib/cardDialog';
@@ -252,14 +252,14 @@ export function ParcelDetail({
   const writtenOnly = writtenAheadOnly(parcel);
   const writtenStep = writtenAheadStep(parcel);
   useWrittenAheadShown(parcel.id, writtenStep ? 'step' : writtenOnly ? 'timeline' : null);
-  const stageNote = returning ? (parcel.archivedAt || returnShop(parcel) !== null ? null : t('link.returning', { carrier: displayedCarrier.name }))
+  const stageNote = returning ? (parcel.archivedAt || returnShop(parcel) !== null ? null : t('link.returning', { carrier: scanCarrier(returnTold(parcel), displayedCarrier, locale).name }))
     : writtenOnly || writtenStep ? (writtenDelivery(parcel, current?.stage) ? <EstimatesNote carrier={parcel.writtenAheadBy!} askOnly /> : null)
     : !parcel.archivedAt && writtenDelivery(parcel, current?.stage)
     ? <EstimatesNote carrier={parcel.writtenAheadBy!} />
     : !parcel.archivedAt && awaitingHandover(parcel.events)
     ? (parcel.writtenAheadBy ? null : t('parcel.awaitingHandover', { carrier: displayedCarrier.name }))
     : scheduledDelivery(parcel, current?.stage) ? <EstimatesNote carrier={displayedCarrier.id} />
-      : !parcel.archivedAt && heldReturn(parcel, current?.stage) ? t('parcel.returnUnderWay', { carrier: displayedCarrier.name }) : null;
+      : !parcel.archivedAt && heldReturn(parcel, current?.stage) ? t('parcel.returnUnderWay', { carrier: scanCarrier(returnTold(parcel), displayedCarrier, locale).name }) : null;
   const { placed, route } = useParcelRoute(parcel, languageTag);
   const [mapOpen, setMapOpen] = useState(false);
   // Recognition found the carrier, but it needs the postcode before it can track. Or the parcel's own carrier

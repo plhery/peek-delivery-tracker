@@ -101,6 +101,7 @@ import com.plhery.peekdeliverytracker.core.refusedPostcode
 import com.plhery.peekdeliverytracker.core.returnInProgress
 import com.plhery.peekdeliverytracker.core.returnShop
 import com.plhery.peekdeliverytracker.core.returnStart
+import com.plhery.peekdeliverytracker.core.returningCarrier
 import com.plhery.peekdeliverytracker.core.roundOver
 import com.plhery.peekdeliverytracker.core.scheduledDelivery
 import com.plhery.peekdeliverytracker.core.shopPageReason
@@ -589,7 +590,10 @@ internal fun LivePassCard(
             // sends the reader to the sender.
             if (!parcel.isArchived && !frozen && parcel.returnShop == null && (parcel.heldReturn || parcel.returnInProgress)) {
                 Text(
-                    localizer.text(if (parcel.returnInProgress) "link.returning" else "parcel.returnUnderWay", mapOf("carrier" to displayed)),
+                    localizer.text(
+                        if (parcel.returnInProgress) "link.returning" else "parcel.returnUnderWay",
+                        mapOf("carrier" to identities.displayName(parcel.returningCarrier, language)),
+                    ),
                     color = secondary,
                     style = type.caption.sfLines(),
                 )

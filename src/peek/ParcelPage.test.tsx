@@ -949,6 +949,21 @@ describe('ParcelPage stages and troubles', () => {
     expect(screen.getByRole('button', { name: /^Notify me/ })).toBeVisible();
   });
 
+  it('names the carrier that takes it back by the scan that tells of the return, under way, over and held', async () => {
+    const refused = scan('exception', 30, 'Refused by the recipient', { carrier: 'la-poste' });
+    await shown(view([...journey.slice(0, 2), refused, scan('in_transit', 2, 'Arrived at the terminal')], { returnScan: refused.id }));
+    expect(screen.getAllByRole('note').at(-1)).toHaveTextContent('La Poste / Colissimo is taking it back to the sender.');
+    cleanup();
+
+    const back = scan('returned', 3, 'Returned', { carrier: 'la-poste' });
+    await shown(view([...journey, back]));
+    expect(screen.getByRole('note')).toHaveTextContent('La Poste / Colissimo sent it back to the sender.');
+    cleanup();
+
+    await shown(view([...journey, back, scan('in_transit', 1)], { returnHeld: true }));
+    expect(within(card()).getByText('La Poste / Colissimo is still scanning it on its way back, so Peek keeps following it.')).toBeVisible();
+  });
+
   it('names the shop the reader sends a parcel back to, and says nothing of a carrier taking it back', async () => {
     const shop = { site: 'amazon.de', readAt: null, paused: null } as const;
     const started = scan('exception', 5, 'Return started');

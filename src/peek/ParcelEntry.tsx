@@ -46,11 +46,11 @@ export function ParcelEntry({ over = false, ...page }: {
   return whole ? <whole.OverDoor linkId={page.linkId}><Page {...page} /></whole.OverDoor> : null;
 }
 
-/** The carriers whose words the page quotes (Details.tsx): of a request's scan, of a return's, and of the scan on top while it waits on the reader. */
+/** The carriers whose words the page quotes, or that take the parcel back (Details.tsx): of a request's scan, of a return's, and of the scan on top while it waits on the reader. */
 function quotedCarriers({ events, returnHeld, returnScan, deliveryRequest }: ParcelWithEvents): (CarrierId | undefined)[] {
   const top = currentEvent(events, returnHeld);
-  const waits = top?.recipientAction || top?.stage === 'exception' || top?.stage === 'failed_attempt';
-  return events.filter(({ id }) => id === returnScan || id === deliveryRequest?.scan || (waits && id === top?.id)).map(({ carrier }) => carrier);
+  const named = top?.recipientAction || top?.stage === 'exception' || top?.stage === 'failed_attempt' || top?.stage === 'returned';
+  return events.filter(({ id }) => id === returnScan || id === deliveryRequest?.scan || (named && id === top?.id)).map(({ carrier }) => carrier);
 }
 
 /**

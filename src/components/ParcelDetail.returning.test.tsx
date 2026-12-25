@@ -38,6 +38,13 @@ describe('a parcel on its way back to its sender', () => {
     expect(screen.queryByText(/Needs attention/)).toBeNull();
   });
 
+  it('names the carrier whose scan started the return as the one that says so and takes it back', () => {
+    const events = parcel.events.map((event) => event.id === 'refused' ? { ...event, carrier: 'dpd-fr' as const } : event);
+    render(page({ events }));
+    expect(document.querySelector('.detail__carrier-says')).toHaveTextContent('What DPD France says');
+    expect(screen.getByText('DPD France is taking it back to the sender. Contact the sender about a refund or a new delivery.')).toBeInTheDocument();
+  });
+
   it('names the shop the reader sends it back to, and says neither who takes it back nor since when', () => {
     const shop = { site: 'amazon.fr', readAt: null, paused: null } as const;
     const sentBack = [scan('home', 'delivered', 'Delivered', 90), scan('refused', 'exception', 'Return started', 2)];

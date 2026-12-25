@@ -589,6 +589,13 @@ val Parcel.wasSentBack: Boolean get() = sentBack == true && (returnInProgress ||
 val Parcel.returnStart: TrackingEvent?
     get() = if (returnInProgress) trackingEvents.firstOrNull { it.id == returnScan } else null
 
+/**
+ * The carrier that takes the parcel back: the one whose scan tells of its return, which started it while it is in progress
+ * and heads the parcel after, where that scan names it ([TrackingEvent.carrier]), else the one the card shows.
+ */
+val Parcel.returningCarrier: CarrierId
+    get() = (if (returnInProgress) returnStart else currentEvent)?.carrier ?: displayedCarrier
+
 /** The stage a parcel takes its colours, its symbol and Pip's mood from: a return's from the day it starts. */
 val Parcel.lookStage: TrackingStage? get() = if (returnInProgress) TrackingStage.Returned else currentStage
 

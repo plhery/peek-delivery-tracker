@@ -665,7 +665,7 @@ private struct SharedParcelCard: View {
                     // A return the carrier still scans on its way back stays returned, and Peek keeps following it. Any
                     // return sends the reader to the sender.
                     if !gift {
-                        let carrier = catalog.info(for: parcel.displayedCarrier, language: localizer.language).displayName
+                        let carrier = catalog.info(for: parcel.returningCarrier, language: localizer.language).displayName
                         ForEach(localizer.sharedReturnLines(parcel, carrier: carrier), id: \.self) { line in
                             Text(line).font(.caption).foregroundStyle(Brand.secondaryText)
                         }

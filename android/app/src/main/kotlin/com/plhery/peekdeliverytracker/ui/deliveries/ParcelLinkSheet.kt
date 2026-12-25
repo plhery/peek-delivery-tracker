@@ -142,6 +142,7 @@ import com.plhery.peekdeliverytracker.core.quotedWords
 import com.plhery.peekdeliverytracker.core.reason
 import com.plhery.peekdeliverytracker.core.returnInProgress
 import com.plhery.peekdeliverytracker.core.returnShop
+import com.plhery.peekdeliverytracker.core.returningCarrier
 import com.plhery.peekdeliverytracker.core.scheduledDelivery
 import com.plhery.peekdeliverytracker.core.parcelPeekAiDoubt
 import com.plhery.peekdeliverytracker.core.sharedFlag
@@ -1235,7 +1236,7 @@ private fun SharedParcelCard(
                     // A return the carrier still scans on its way back stays returned, and Peek keeps following it. Any return
                     // sends the reader to the sender.
                     if (!gift) {
-                        for (line in localizer.sharedReturnLines(parcel, identities.displayName(parcel.displayedCarrier, language))) {
+                        for (line in localizer.sharedReturnLines(parcel, identities.displayName(parcel.returningCarrier, language))) {
                             Text(line, color = secondary, style = type.caption.sfLines(), textAlign = textAlign)
                         }
                     }

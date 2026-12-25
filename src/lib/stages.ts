@@ -340,6 +340,11 @@ export function returnStart(parcel: ParcelWithEvents): TrackingEvent | null {
   return returnInProgress(parcel) ? parcel.events.find((event) => event.id === parcel.returnScan) ?? null : null;
 }
 
+/** The scan that tells of a parcel's return, whose carrier takes it back: the one that started it while it is in progress, else the one on top. */
+export function returnTold(parcel: ParcelWithEvents): TrackingEvent | null {
+  return returnInProgress(parcel) ? returnStart(parcel) : currentEvent(parcel.events, parcel.returnHeld) ?? null;
+}
+
 /** The stage a parcel takes its colours and Pip's mood from: a return's from the day it starts. */
 export function lookStage(parcel: ParcelWithEvents): Stage | null {
   return returnInProgress(parcel) ? 'returned' : parcelStage(parcel);

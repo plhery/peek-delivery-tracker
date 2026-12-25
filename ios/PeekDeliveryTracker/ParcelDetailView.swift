@@ -756,7 +756,7 @@ struct ParcelDetailView: View {
                     // progress sends the reader to the sender.
                     if !parcel.isArchived, !frozen, parcel.returnShop == nil, parcel.heldReturn || parcel.returnInProgress {
                         Text(localizer.text(parcel.returnInProgress ? "link.returning" : "parcel.returnUnderWay",
-                                            ["carrier": catalog.info(for: parcel.displayedCarrier, language: localizer.language).displayName]))
+                                            ["carrier": catalog.info(for: parcel.returningCarrier, language: localizer.language).displayName]))
                             .font(.caption).foregroundStyle(Brand.secondaryText)
                             .fixedSize(horizontal: false, vertical: true)
                     }

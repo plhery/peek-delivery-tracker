@@ -1647,6 +1647,20 @@ class ParcelLogicTests {
         assertEquals(emptyList<String>(), localizer.sharedReturnLines(sent, "DHL"))
     }
 
+    /** As src/peek/ParcelPage.test.tsx: the scan that tells of a return names the carrier that takes the parcel back. */
+    @Test
+    fun aReturnIsTakenBackByTheCarrierWhoseScanTellsOfIt() {
+        val id = UUID.randomUUID()
+        val refused = event(id, TrackingStage.Exception, "2026-12-01T10:00:00Z")
+        val since = event(id, TrackingStage.InTransit, "2026-12-02T10:00:00Z")
+        val parcel = makeParcel(id, events = listOf(refused, since)).copy(returnScan = refused.id)
+        assertEquals(parcel.displayedCarrier, parcel.returningCarrier)
+        val named = parcel.copy(trackingEvents = listOf(refused.copy(carrier = CarrierId.HermesDe), since))
+        assertEquals(CarrierId.HermesDe, named.returningCarrier)
+        val back = event(id, TrackingStage.Returned, "2026-12-03T10:00:00Z").copy(carrier = CarrierId.LaPoste)
+        assertEquals(CarrierId.LaPoste, named.copy(trackingEvents = named.trackingEvents + back).returningCarrier)
+    }
+
     /** As src/lib/returningShown.ts: a card or a page saying a return is in progress counts once a day for each parcel. */
     @Test
     fun aReturnInProgressCountsOnceADay() {

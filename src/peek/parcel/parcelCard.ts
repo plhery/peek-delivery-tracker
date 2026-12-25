@@ -1,4 +1,4 @@
-import { carrierInfo, displayedCarrierId, formatTrackingNumber } from '../../lib/carrierAnswers';
+import { carrierInfo, displayedCarrierId, formatTrackingNumber, scanCarrier } from '../../lib/carrierAnswers';
 import { carrierTrouble, carrierTroubleWords } from '../../lib/carrierTrouble';
 import { deliveringCarrierId, deliveryLineKey, scheduledDelivery, writtenDelivery } from '../../lib/deliveringCarrier';
 import { openDeliveryRequest } from '../../lib/deliveryRequest';
@@ -9,7 +9,7 @@ import type { ParcelCheck } from '../../lib/parcelCheck';
 import {
   parcelHasCarrierUpdate, parcelIsUnannounced, parcelPassedEstimate, parcelRoundOver, writtenAheadLine, writtenAheadOnly, writtenAheadPlanLine, writtenAheadStep,
 } from '../../lib/parcelStatus';
-import { awaitingHandover, currentEvent, heldReturn, isFinal, returnInProgress } from '../../lib/stages';
+import { awaitingHandover, currentEvent, heldReturn, isFinal, returnInProgress, returnTold } from '../../lib/stages';
 import type { CarrierId } from '../../types';
 import { isWrappedGift, maskedNumber, type ParcelLinkView } from '../linkModel';
 import type { ParcelLinkState } from '../useParcelLink';
@@ -136,7 +136,7 @@ export function cardNotes(view: ParcelLinkView, card: ParcelCard, { checking, pr
   orderNote?: string | null;
 }, wording: PageWording): (string | EstimatesLine)[] {
   const { parcel } = view;
-  const { t, languageTag, now } = wording;
+  const { t, languageTag, locale, now } = wording;
   const { stage, wrapped, present, displayed, carrierKnown, placeholder, writtenOnly, writtenStep, flagSaysWritten, deliveryNote } = card;
   if (present) return deliveryNote ? [deliveryNote] : [];
   if (placeholder) return [trackingFailureMessage(parcel.syncError, t)];
@@ -163,7 +163,7 @@ export function cardNotes(view: ParcelLinkView, card: ParcelCard, { checking, pr
       : parcelIsUnannounced(parcel) && parcel.carrierUnanswered ? t('link.notAnswered', { carrier: displayed.name })
       : parcelIsUnannounced(parcel) || stage === 'registered' ? t('link.notScanned', { carrier: displayed.name })
         : scheduledDelivery(parcel, stage) ? { estimates: displayed.id }
-          : heldReturn(parcel, stage) ? t('parcel.returnUnderWay', { carrier: displayed.name }) : null,
+          : heldReturn(parcel, stage) ? t('parcel.returnUnderWay', { carrier: scanCarrier(returnTold(parcel), displayed, locale).name }) : null,
   ].filter((note) => !!note) as (string | EstimatesLine)[];
 }
 

@@ -14,8 +14,6 @@ const spelled = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, '');
  */
 const PROVIDERS = [...new Set<string>([...UNIVERSAL_SOURCES, ...BROWSER_SOURCES])];
 const KNOWN = new Set(PROVIDERS.map(spelled));
-/** Providers Peek never asks, whatever the setting names. The scans one gave before stay with their parcels. */
-const NOT_ASKED = new Set(['parcelsapp']);
 
 /**
  * Whether checks and the Add preflight may ask `provider`, a universal provider, under
@@ -29,11 +27,11 @@ export function providerAllowed(provider: string, setting: string | undefined): 
 }
 
 /**
- * The providers checks and the Add preflight ask, written as `setting` is: the ones it allows (`providerAllowed`)
- * except those Peek never asks (`NOT_ASKED`), `none` when that leaves nobody.
+ * The providers checks and the Add preflight ask, written as `setting` is: the ones it allows (`providerAllowed`),
+ * `none` when it allows nobody.
  */
 export function askedProviders(setting = process.env.TRACKING_UNIVERSAL_PROVIDERS): string {
-  return PROVIDERS.filter((provider) => !NOT_ASKED.has(spelled(provider)) && providerAllowed(provider, setting)).join(',') || 'none';
+  return PROVIDERS.filter((provider) => providerAllowed(provider, setting)).join(',') || 'none';
 }
 
 /** The names in `setting` that spell no provider, `none` aside, as written: each a provider the setting meant and turned off. */

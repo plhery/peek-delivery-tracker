@@ -31,10 +31,8 @@ describe('provider policy', () => {
       expect(askedProviders(setting)).toBe('none');
     }
   });
-  it('asks the providers the scraper has, and none that asked to be left out, whatever the setting names', () => {
+  it('asks every provider the scraper has while the setting is empty', () => {
     expect(askedProviders('')).toBe('Ship24,17TRACK,Track718,Ordertracker,UPU,Track123,Postal Ninja');
-    expect(askedProviders('ParcelsApp,Ship24')).toBe('Ship24');
-    expect(askedProviders('ParcelsApp')).toBe('none');
   });
 });
 

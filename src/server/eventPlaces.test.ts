@@ -1178,6 +1178,41 @@ describe('withEventPlaces', () => {
       .toBe('Shipment is out for delivery');
   });
 
+  it('keeps the words of a problem\'s copy that sends the recipient to a message the scan doesn\'t name', () => {
+    const scan = (id: string, source: string, occurredAt: string, description: string, stage: string) => ({
+      ...event(id, null, occurredAt), stage, description, provider_event_id: `${source}:${id}`,
+    });
+    const form = 'Delivery failed, type: Incorrect address. Please check GOFO emails for a form to update recipient details.';
+    const email = 'Your package has been back to the sorting center, type: Incorrect address. Please check the email sent by GOFO and '
+      + 'complete the information update form as soon as possible.';
+    const served = (withEventPlaces({
+      id: 'parcel', carrier: 'topyou', carrier_data: { original_carrier: 'topyou', active_tracking_carrier: 'gofo-it' },
+      tracking_events: [
+        scan('back', 'gofo-it', '2026-11-05T12:20:41+00:00', 'Il Suo pacco è stato riportato al centro di smistamento, tipo: Indirizzo errato', 'exception'),
+        scan('back-copy', 'topyou', '2026-11-05T12:20:41+00:00', email, 'exception'),
+        // A template words both rows of this one, and says nothing of the form.
+        scan('failed', 'gofo-it', '2026-11-04T16:25:17+00:00', 'Consegna fallita, tipo: Indirizzo errato', 'failed_attempt'),
+        scan('failed-copy', 'topyou', '2026-11-04T16:25:17+00:00', form, 'failed_attempt'),
+        // Nothing asked: one step, once.
+        scan('absent', 'gofo-it', '2026-11-03T16:25:18+00:00', 'Consegna fallita, tipo: Altro', 'failed_attempt'),
+        scan('absent-copy', 'topyou', '2026-11-03T16:25:18+00:00', 'Your parcel could not be handed over. We will arrange delivery again ASAP.', 'failed_attempt'),
+        // Told in Chinese, it is served in its copy's English, the form included.
+        scan('chinese', 'gofo-it', '2026-11-02T16:25:19+00:00', '派送失败，地址错误', 'failed_attempt'),
+        scan('chinese-copy', 'topyou', '2026-11-02T16:25:19+00:00', form, 'failed_attempt'),
+      ],
+    }) as { tracking_events: Record<string, unknown>[] }).tracking_events;
+    expect(served.map(({ id, relay_of, description, template }) => [id, relay_of, description, (template as { id: string } | undefined)?.id])).toEqual([
+      ['back', undefined, 'Il Suo pacco è stato riportato al centro di smistamento, tipo: Indirizzo errato', undefined],
+      ['back-copy', 'back', email, undefined],
+      ['failed', undefined, 'Consegna fallita, tipo: Indirizzo errato', 'wrong_address'],
+      ['failed-copy', 'failed', form, undefined],
+      ['absent', undefined, 'Consegna fallita, tipo: Altro', undefined],
+      ['absent-copy', 'absent', 'Consegna fallita, tipo: Altro', undefined],
+      ['chinese', undefined, form, undefined],
+      ['chinese-copy', 'chinese', form, undefined],
+    ]);
+  });
+
   it('serves an earlier carrier\'s copy telling a scan\'s stage within its minute in words that share none in the scan\'s words', () => {
     const scan = (id: string, source: string, occurredAt: string, description: string, stage = 'in_transit', extra: Record<string, unknown> = {}) => ({
       ...event(id, 'Lyon', occurredAt), stage, description, provider_event_id: `${source}:${id}`, ...extra,

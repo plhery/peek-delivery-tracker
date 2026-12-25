@@ -492,6 +492,21 @@ function toldAgain(copy: JsonObject, scan: JsonObject): boolean {
   return !shared || (copyWords.every((word) => told.includes(word)) && !sameWords(copy, scan));
 }
 
+/** Words that send the recipient to a message their carrier wrote to them: GOFO e-mails a form for the right address. */
+const NAMES_MESSAGE = /\be-?mails?\b/iu;
+
+/**
+ * Whether a copy of a problem sends the recipient to a message (`NAMES_MESSAGE`) the scan's words don't name: TopYou
+ * tells GOFO's "Indirizzo errato" with "Please check the email sent by GOFO and complete the information update form".
+ * It keeps its words, and no template in their place, as only they say what the carrier waits for. Not under a scan
+ * told in Chinese, which its copy in English words for the reader, the message included.
+ */
+function namesMessage(copy: JsonObject, scan: JsonObject): boolean {
+  if (scanLanguage(scan.description) === 'zh' && scanLanguage(copy.description) === 'en') return false;
+  const names = (row: JsonObject) => NAMES_MESSAGE.test(String(row.description ?? ''));
+  return ['exception', 'failed_attempt'].includes(String(copy.stage)) && names(copy) && !names(scan);
+}
+
 /**
  * Whether a row served under another (`relayOf`) tells that row's scan in another language, only as progress a stage
  * before it: within a minute, plainly in another language (`otherLanguages`), from a place not apart, in a routine
@@ -1206,9 +1221,11 @@ function placedEvents(row: JsonObject, events: readonly JsonObject[], copyScans:
   // whichever row is on top. Such a row takes the template of the row whose words it is served in too, so a reader of
   // another language reads both rows in the same words and the step once (YunExpress tells J&T Germany's English
   // scans in German at their second: the German reader read J&T's template in German and J&T's English words under it).
-  // A scan stored in Chinese and in English (`languageTwins`) is served in the English words on both rows.
+  // A scan stored in Chinese and in English (`languageTwins`) is served in the English words on both rows. A copy that
+  // alone names a message to the recipient (`namesMessage`) keeps its words.
+  const asking = new Set([...pairs].filter(([copy, scan]) => namesMessage(byId.get(copy)!, byId.get(scan)!)).map(([copy]) => copy));
   const retold = new Map([...pairs].map(([copy, scan]) => [byId.get(copy)!, byId.get(scan)!] as const)
-    .filter(([copy, scan]) => translated.has(String(copy.id)) || copyMisleads(copy, scan)
+    .filter(([copy]) => !asking.has(String(copy.id))).filter(([copy, scan]) => translated.has(String(copy.id)) || copyMisleads(copy, scan)
       || (toldAgain(copy, scan) && !copyTellsProblem(copy, scan)) || handOver(copy, scan, current))
     .map(([copy, scan]) => [String(copy.id), scan]));
   // A step told in Chinese and in English is served in the English words, whichever row is on top: more readers read them.
@@ -1248,8 +1265,10 @@ function placedEvents(row: JsonObject, events: readonly JsonObject[], copyScans:
     // A row in the words of the row it is shown under reads as that one, whatever its own stage, so the step shows once.
     const top = relayOf ? byId.get(relayOf) : undefined;
     const line = top && wordsOf(top, relays.get(relayOf!)).description === words.description ? top : event;
-    return served(words === event ? staged(event) : { ...staged(event), description: words.description }, stored.carrier,
+    const row = served(words === event ? staged(event) : { ...staged(event), description: words.description }, stored.carrier,
       later.get(step ?? String(event.id)) ?? step, starts.get(String(event.id)), { ...words, stage: staged(line).stage });
+    if (top && asking.has(String(event.id))) delete row.template;
+    return row;
   };
   // A map is a nice extra: the parcel still loads without one.
   if (!places) {

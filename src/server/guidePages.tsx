@@ -8,7 +8,7 @@ import { GuidePage } from '../guides/GuidePage';
 import { frenchSpacing } from '../guides/markdown';
 import { hrefLanguage, hrefLanguages, interfaceLanguage, isPageOnlyLanguage, PAGE_ONLY_LANGUAGES, SUPPORTED_LOCALES, type GuideLanguage, type Locale, type PageLanguage } from '../lib/locale';
 import type { Translate } from '../lib/messages';
-import { guide, guideAddresses, guideAlternates, guideLinkBySlug, guideLinks } from './guides';
+import { guide, guideAddresses, guideAlternates, guideLinkBySlug, guideLinks, guideSummaries } from './guides';
 import { guidePagesOn } from './guideSettings';
 import { landingAddress } from './landingMetadata';
 import { jsonForScript, peekOrganization } from './landingStructuredData';
@@ -80,7 +80,11 @@ export async function guideMetadata(locale: GuideLanguage, slug: string): Promis
   return pageMetadata(locale, (site) => guideAlternates(site, link.id), title, description, { published, updated });
 }
 
-const described = (locale: GuideLanguage) => guideLinks(locale).map((link) => ({ link, description: guide(locale, link.id).description }));
+/** The guides of a language, each with what it says of itself. */
+async function described(locale: GuideLanguage) {
+  const summaries = await guideSummaries(locale);
+  return guideLinks(locale).map((link) => ({ link, description: summaries.get(link.id)!.description }));
+}
 
 /** The guides of a language, all on one page, on a site that serves them. */
 export async function GuideIndexRoute({ locale }: { locale: GuideLanguage }) {
@@ -88,7 +92,7 @@ export async function GuideIndexRoute({ locale }: { locale: GuideLanguage }) {
   if (!guidePagesOn()) notFound();
   const t = guideWords(locale);
   return <GuideFrame locale={locale} t={t} addresses={guideAddresses()} languageNames={languageNames()} screen={`guides/${locale}`} site={siteSettings()}>
-    <GuideIndex locale={locale} t={t} guides={described(locale)} />
+    <GuideIndex locale={locale} t={t} guides={await described(locale)} />
   </GuideFrame>;
 }
 
@@ -110,7 +114,7 @@ export async function GuideRoute({ locale, slug }: { locale: GuideLanguage; slug
   const url = alternates[locale];
   const peek = peekOrganization(site);
   // The guides that follow this one in the list, around its end.
-  const others = described(locale).filter((other) => other.link.id !== link.id);
+  const others = (await described(locale)).filter((other) => other.link.id !== link.id);
   const next = [...others.slice(at), ...others.slice(0, at)].slice(0, READ_ON);
   const data = {
     '@context': 'https://schema.org',

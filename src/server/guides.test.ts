@@ -14,7 +14,7 @@ vi.mock('next/headers', () => ({
 // Outside a request there is nothing to wait for.
 vi.mock('next/server', async (original) => ({ ...await original<typeof import('next/server')>(), connection: async () => undefined }));
 
-const { guide, guideAddresses, guideAlternates, guideLinkBySlug, guideLinks, guideUpdated } = await import('./guides');
+const { guide, guideAddresses, guideAlternates, guideLinkBySlug, guideLinks, guideSummaries } = await import('./guides');
 const { GuideIndexRoute, GuideRoute, guideIndexMetadata, guideMetadata } = await import('./guidePages');
 const { frenchSpacing } = await import('../guides/markdown');
 
@@ -39,9 +39,13 @@ describe('the guides as the server reads them', () => {
     expect(guideLinkBySlug('en', 'no-such-guide')).toBeUndefined();
   });
 
-  it('dates each guide, for the sitemap, by its fields alone, as its text does', () => {
+  it('describes and dates each guide, for the lists and the sitemap, by its fields alone, as its text does', async () => {
     for (const locale of GUIDE_LANGUAGES) {
-      for (const { id } of guideLinks(locale)) expect(guideUpdated(locale, id)).toBe(guide(locale, id).updated);
+      const texts = guideLinks(locale).map(({ id }) => {
+        const { description, updated } = guide(locale, id);
+        return [id, { description, updated }];
+      });
+      expect(Object.fromEntries(await guideSummaries(locale))).toEqual(Object.fromEntries(texts));
     }
   });
 

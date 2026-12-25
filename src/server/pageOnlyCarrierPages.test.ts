@@ -38,11 +38,18 @@ vi.mock('../generated/carriers', async (original) => {
   fixture.neighbour = links.en.find(({ id }) => id !== host.id)!.id;
   return { ...generated, CARRIER_LINKS: { ...links, fi: [{ ...host, slug: 'lahetysten-seuranta', title: 'Lähetysten seuranta' }] } };
 });
+const isPage = (file: unknown) => String(file).endsWith(`/content/carriers/${fixture.id}/fi.md`);
 vi.mock('node:fs', async (original) => {
   const fs = await original<typeof import('node:fs')>();
   const readFileSync = ((file: Parameters<typeof fs.readFileSync>[0], ...rest: [never]) =>
-    (String(file).endsWith(`/content/carriers/${fixture.id}/fi.md`) ? page() : fs.readFileSync(file, ...rest))) as typeof fs.readFileSync;
+    (isPage(file) ? page() : fs.readFileSync(file, ...rest))) as typeof fs.readFileSync;
   return { ...fs, default: { ...fs, readFileSync }, readFileSync };
+});
+vi.mock('node:fs/promises', async (original) => {
+  const fs = await original<typeof import('node:fs/promises')>();
+  const written = { read: async (buffer: Buffer) => ({ buffer, bytesRead: buffer.write(page()) }), close: async () => undefined };
+  const open = (async (...asked: Parameters<typeof fs.open>) => (isPage(asked[0]) ? written : fs.open(...asked))) as typeof fs.open;
+  return { ...fs, default: { ...fs, open }, open };
 });
 
 const { CARRIER_LINKS, CARRIER_LOCALES } = await import('../generated/carriers');

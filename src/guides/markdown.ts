@@ -393,9 +393,14 @@ export function parseGuide(source: string, where = 'guide'): Guide {
   }, where, 'guide');
 }
 
-/** The day a guide or a carrier's page was last checked, read from its fields alone. */
-export function updatedDay(source: string, where = 'page'): string {
-  return frontMatter(source, FIELDS, where, 'page').value('updated');
+/** What a list says of a guide or a carrier's page: its description, set as its language sets it, and the day it was last checked. */
+export interface PageSummary { description: string; updated: string }
+
+/** A page's summary, read from its fields alone: `source` may stop anywhere after them. */
+export function pageSummary(source: string, language: string, where = 'page'): PageSummary {
+  const { value } = frontMatter(source, FIELDS, where, 'page');
+  const description = value('description');
+  return { description: language === 'fr' ? frenchSpacing(description) : description, updated: value('updated') };
 }
 
 /** A carrier's page: a guide's file without a picture. */

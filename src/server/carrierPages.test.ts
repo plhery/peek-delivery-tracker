@@ -2,10 +2,10 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { stubPeekEnv } from '../test/peekEnv';
-import type { CarrierText } from '../guides/markdown';
+import type { CarrierText, PageSummary } from '../guides/markdown';
 import en from '../../shared/locales/en.json';
 import fr from '../../shared/locales/fr.json';
-import { hrefLanguage, isLocale, SUPPORTED_LOCALES, type Locale, type PageLanguage } from '../lib/locale';
+import { hrefLanguage, isLocale, PAGE_LANGUAGES, SUPPORTED_LOCALES, type Locale, type PageLanguage } from '../lib/locale';
 
 const request = vi.hoisted(() => ({ host: 'peek.example' }));
 vi.mock('next/headers', () => ({
@@ -16,7 +16,7 @@ vi.mock('next/headers', () => ({
 vi.mock('next/server', async (original) => ({ ...await original<typeof import('next/server')>(), connection: async () => undefined }));
 
 const { hasCarrierPages } = await import('../carriers/paths');
-const { carrierAddresses, carrierAlternates, carrierLanguages, carrierLinkBySlug, carrierLinks, carrierText, carrierUpdated } = await import('./carrierTexts');
+const { carrierAddresses, carrierAlternates, carrierLanguages, carrierLinkBySlug, carrierLinks, carrierSummaries, carrierText } = await import('./carrierTexts');
 const { CarrierIndexRoute, CarrierRoute, carrierIndexMetadata, carrierMetadata } = await import('./carrierPages');
 const { frenchSpacing, questions } = await import('../guides/markdown');
 const { peekOrganization } = await import('./landingStructuredData');
@@ -42,7 +42,7 @@ const graph = (html: string) => JSON.parse(/<script type="application\/ld\+json"
  * passed its ten seconds; so these tests take one language each, and the second reuses what the first read.
  */
 const texts = new Map<string, CarrierText>();
-const textOf = (locale: Locale, id: string) => {
+const textOf = (locale: PageLanguage, id: string) => {
   const key = `${id}/${locale}`;
   if (!texts.has(key)) texts.set(key, carrierText(locale, id));
   return texts.get(key)!;
@@ -68,11 +68,15 @@ describe('the carriers’ pages as the server reads them', () => {
     }
   });
 
-  it.each(SUPPORTED_LOCALES)('dates each %s page, for the sitemap, by its fields alone, as its text does', (locale) => {
-    for (const { id } of carrierLinks(locale)) expect(carrierUpdated(locale, id)).toBe(textOf(locale, id).updated);
+  it.each(PAGE_LANGUAGES)('describes and dates each %s page, for the lists and the sitemap, by its fields alone, as its text does', async (locale) => {
+    const texts = carrierLinks(locale).map(({ id }): [string, PageSummary] => {
+      const { description, updated } = textOf(locale, id);
+      return [id, { description, updated }];
+    });
+    expect(Object.fromEntries(await carrierSummaries(locale))).toEqual(Object.fromEntries(texts));
   });
 
-  it('reads a page’s file every time while developing, so an edit shows, and once in production', () => {
+  it('reads a page’s file every time while developing, so an edit shows, and once for a page’s own readings in production', () => {
     expect(carrierText('en', first.id)).not.toBe(carrierText('en', first.id));
     vi.stubEnv('NODE_ENV', 'production');
     const kept = carrierText('en', first.id);

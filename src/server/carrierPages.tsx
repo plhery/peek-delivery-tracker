@@ -8,7 +8,7 @@ import { carrierPath, hasCarrierPages } from '../carriers/paths';
 import { GuideFrame } from '../guides/GuideFrame';
 import { plainBlocks, questions, statusHeading } from '../guides/markdown';
 import { guideLanguage, hrefLanguage, interfaceLanguage, type Locale, type PageLanguage } from '../lib/locale';
-import { carrierAddresses, carrierAlternates, carrierLinkBySlug, carrierLinks, carrierText } from './carrierTexts';
+import { carrierAddresses, carrierAlternates, carrierLinkBySlug, carrierLinks, carrierSummaries, carrierText } from './carrierTexts';
 import { guideWords, languageNames, pageMetadata } from './guidePages';
 import { guideLinks } from './guides';
 import { guidePagesOn } from './guideSettings';
@@ -38,7 +38,11 @@ export async function carrierMetadata(locale: PageLanguage, slug: string): Promi
   return pageMetadata(locale, (site) => carrierAlternates(site, link.id), title, description, { published, updated });
 }
 
-const described = (locale: PageLanguage) => carrierLinks(locale).map((link) => ({ link, description: carrierText(locale, link.id).description, language: locale }));
+/** The carriers with a page in a language, each with what its page says of itself. */
+async function described(locale: PageLanguage) {
+  const summaries = await carrierSummaries(locale);
+  return carrierLinks(locale).map((link) => ({ link, description: summaries.get(link.id)!.description, language: locale }));
+}
 
 /** The carriers with a page in a language, all on one page; the English ones until a carrier's page is written in it. */
 export async function CarrierIndexRoute({ locale }: { locale: Locale }) {
@@ -47,7 +51,7 @@ export async function CarrierIndexRoute({ locale }: { locale: Locale }) {
   const t = guideWords(locale);
   const addresses = { ...carrierAddresses(), [locale]: carrierPath(locale) };
   return <GuideFrame locale={locale} t={t} addresses={addresses} languageNames={languageNames()} screen={`carriers/${locale}`} site={siteSettings()}>
-    <CarrierIndex locale={locale} t={t} carriers={described(hasCarrierPages(locale) ? locale : 'en')} />
+    <CarrierIndex locale={locale} t={t} carriers={await described(hasCarrierPages(locale) ? locale : 'en')} />
   </GuideFrame>;
 }
 
@@ -94,8 +98,8 @@ export async function CarrierRoute({ locale, slug }: { locale: PageLanguage; slu
       },
     ],
   };
-  const own = described(locale);
-  const others = [...own, ...described(ui).filter((other) => !own.some(({ link: written }) => written.id === other.link.id))];
+  const own = await described(locale);
+  const others = [...own, ...(await described(ui)).filter((other) => !own.some(({ link: written }) => written.id === other.link.id))];
   return <GuideFrame locale={ui} language={locale} t={t} addresses={carrierAddresses(link.id)} languageNames={languageNames()} screen={`carriers/${locale}/${link.id}`} site={siteSettings()}>
     {/* Data, not a script: the browser runs nothing of it, so the page's script policy does not apply. */}
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonForScript(data) }} />

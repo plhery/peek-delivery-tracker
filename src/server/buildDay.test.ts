@@ -30,14 +30,14 @@ describe('the days the site shows', () => {
     vi.stubEnv('PEEK_BUILD_DAY', '2000-01-01');
     // The sitemap dates the guides and the carriers' pages, on a site that serves them.
     vi.stubEnv('GUIDE_PAGES', 'on');
-    const { carrierLinks, carrierText, carrierUpdated } = await import('./carrierTexts');
-    const { guide, guideLinks, guideUpdated } = await import('./guides');
+    const { carrierLinks, carrierSummaries, carrierText } = await import('./carrierTexts');
+    const { guide, guideLinks, guideSummaries } = await import('./guides');
     const [carrier] = carrierLinks('en');
     const [first] = guideLinks('en');
     expect(carrierText('en', carrier!.id)).toMatchObject({ published: '2000-01-01', updated: '2000-01-01' });
-    expect(carrierUpdated('en', carrier!.id)).toBe('2000-01-01');
+    expect((await carrierSummaries('en')).get(carrier!.id)?.updated).toBe('2000-01-01');
     expect(guide('en', first!.id)).toMatchObject({ published: '2000-01-01', updated: '2000-01-01' });
-    expect(guideUpdated('en', first!.id)).toBe('2000-01-01');
+    expect((await guideSummaries('en')).get(first!.id)?.updated).toBe('2000-01-01');
     const { default: sitemap } = await import('../../app/sitemap');
     const dated = (await sitemap()).flatMap(({ lastModified }) => (lastModified === undefined ? [] : [String(lastModified)]));
     expect(dated.length).toBeGreaterThan(0);

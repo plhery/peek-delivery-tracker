@@ -647,6 +647,8 @@ describe('reading a parcel link', () => {
         location: 'Zürich',
         occurred_at: '2026-10-01T10:00:00+00:00',
         place: expect.objectContaining({ country: 'CH', name: 'Zürich' }),
+        // The parcel was handed over to Swiss Post: its scan says it is Planzer's.
+        carrier: 'planzer',
         written_place: { name: 'Zürich' },
       }],
     });

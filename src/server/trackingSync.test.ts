@@ -7732,13 +7732,20 @@ describe('TrackingSyncService', () => {
     expect(values.carrier_data.obsolete).toBeUndefined();
   });
 
-  it('keeps where a parcel is going when a reply does not say, unless the router swapped carriers', async () => {
+  it('keeps where a parcel is going, its weight and its size when a reply does not say, unless the router swapped carriers', async () => {
+    const told = { destination_country: 'CH', weight_kg: 1.2, dimensions_text: '30 × 20 × 10 cm' };
     const client = fakeClient();
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient,
       { fetch: vi.fn().mockResolvedValue({ status: 'in_transit' }) }, null);
     await service.syncPackage({ id: 'destination', carrier: 'swiss-post', tracking_number: 'TEST1234',
-      carrier_data: { destination_country: 'CH' } });
-    expect(client.updatePackage.mock.calls.at(-1)![1].carrier_data.destination_country).toBe('CH');
+      carrier_data: told });
+    expect(client.updatePackage.mock.calls.at(-1)![1].carrier_data).toMatchObject(told);
+
+    const weighed = fakeClient();
+    await new TrackingSyncService(weighed as unknown as SupabaseServiceClient,
+      { fetch: vi.fn().mockResolvedValue({ status: 'in_transit', weight_kg: 1.4 }) }, null)
+      .syncPackage({ id: 'weighed', carrier: 'swiss-post', tracking_number: 'TEST1234', carrier_data: told });
+    expect(weighed.updatePackage.mock.calls.at(-1)![1].carrier_data).toMatchObject({ ...told, weight_kg: 1.4 });
 
     const swapped = fakeClient();
     const adapter = { fetch: vi.fn().mockRejectedValueOnce(new Error('wrong carrier')).mockResolvedValue({
@@ -7747,10 +7754,10 @@ describe('TrackingSyncService', () => {
     }), fetchUniversal: vi.fn() };
     await new TrackingSyncService(swapped as unknown as SupabaseServiceClient, adapter, null, () => new Date('2026-09-10T12:00:00Z'))
       .syncPackage({ id: 'swapped', carrier: 'dhl', tracking_number: '1Z999AA10123456784', current_stage: 'pending',
-        carrier_data: { destination_country: 'CH' } });
+        carrier_data: told });
     const saved = swapped.updatePackage.mock.calls.at(-1)![1];
     expect(saved.carrier).toBe('ups');
-    expect(saved.carrier_data.destination_country).toBeUndefined();
+    for (const key of Object.keys(told)) expect(saved.carrier_data[key]).toBeUndefined();
   });
 
   it('takes the destination from an older reply when the newer summary kept does not name one', async () => {
@@ -7814,7 +7821,7 @@ describe('TrackingSyncService', () => {
   it('hands a France-to-Finland parcel to Posti and reuses the verified delivery leg', async () => {
     const parcel = { id: 'finnish-handoff', carrier: 'la-poste', tracking_number: 'CW123456785FR' };
     const client = fakeClient();
-    const origin: CarrierResult = { status: 'in_transit', destination_country: 'FI', delivery_carrier: 'posti',
+    const origin: CarrierResult = { status: 'in_transit', destination_country: 'FI', weight_kg: 1.2, dimensions_text: '30 × 20 × 10 cm', delivery_carrier: 'posti',
       last_update: '2026-01-11T10:00:00Z', events: [{ time: '2026-01-11T10:00:00Z', description: 'In transport', stage: 'in_transit' }] };
     const delivery: CarrierResult = { status: 'in_transit', current_stage: 'ready_for_pickup',
       last_update: '2026-01-12T10:00:00Z', events: [{ time: '2026-01-12T10:00:00Z', description: 'Ready for pickup', stage: 'ready_for_pickup' }] };
@@ -7825,15 +7832,17 @@ describe('TrackingSyncService', () => {
     const values = client.updatePackage.mock.calls.at(-1)![1];
     expect(values).toMatchObject({ current_stage: 'ready_for_pickup', carrier_data: {
       active_tracking_carrier: 'posti', active_tracking_number: parcel.tracking_number, original_carrier: 'la-poste',
-      // Posti's answer names no destination: La Poste's stays, on this first check as on the next.
-      destination_country: 'FI',
+      // Posti's answer tells no destination, weight or size: La Poste's stay, on this first check as on the next.
+      destination_country: 'FI', weight_kg: 1.2, dimensions_text: '30 × 20 × 10 cm',
     } });
     expect(client.insertEvents.mock.calls[0][0].map((event: JsonObject) => String(event.provider_event_id).split(':')[0]))
       .toEqual(['la-poste', 'posti']);
     adapter.fetch.mockClear();
     await service.syncPackage({ ...parcel, ...values });
     expect(adapter.fetch).toHaveBeenCalledExactlyOnceWith('posti', parcel.tracking_number, null, null, null);
-    expect(client.updatePackage.mock.calls.at(-1)![1].carrier_data).toMatchObject({ original_carrier: 'la-poste', destination_country: 'FI' });
+    expect(client.updatePackage.mock.calls.at(-1)![1].carrier_data).toMatchObject({
+      original_carrier: 'la-poste', destination_country: 'FI', weight_kg: 1.2, dimensions_text: '30 × 20 × 10 cm',
+    });
   });
 
   it.each(['dpd-be', 'dpd-nl'])('sends the parcel\'s postcode to DPD Switzerland when %s hands it a Swiss delivery', async (carrier) => {

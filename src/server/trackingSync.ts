@@ -389,6 +389,17 @@ function closesParcel(answer: CarrierResult, activeCarrier: string, parcel: Json
   return (stage === 'delivered' || stage === 'returned') && parcel.current_stage !== stage;
 }
 
+/** What an earlier answer says of the parcel itself (where it is going, its weight and size) and the new one, as a carrier's that takes it over, does not. */
+function toldBefore(earlier: JsonObject | CarrierResult, now: CarrierResult): Pick<CarrierResult, 'destination_country' | 'weight_kg' | 'dimensions_text'> {
+  return {
+    ...(now.destination_country == null && typeof earlier.destination_country === 'string' && earlier.destination_country
+      ? { destination_country: earlier.destination_country } : {}),
+    ...(now.weight_kg == null && typeof earlier.weight_kg === 'number' ? { weight_kg: earlier.weight_kg } : {}),
+    ...(now.dimensions_text == null && typeof earlier.dimensions_text === 'string' && earlier.dimensions_text
+      ? { dimensions_text: earlier.dimensions_text } : {}),
+  };
+}
+
 /** What a handoff writes into carrier_data, which a parcel handed back to its earlier carrier leaves behind. */
 const HANDOVER_KEYS = new Set(['original_carrier', 'original_tracking_number', 'original_tracking_url', 'original_canonical_tracking_number',
   'active_tracking_carrier', 'active_tracking_number', 'handed_over_at', 'earlier_checked_at']);
@@ -4435,11 +4446,8 @@ export class TrackingSyncService {
       if (result.sender_name === undefined && typeof previousSender === 'string') {
         carrierData.sender_name = previousSender;
       }
-      // A provider taking over the summary may not know where the parcel is going; the carrier that said so still
-      // does. A carrier the router swapped to tracks another shipment, so it does not inherit the destination.
-      if (result.destination_country == null && typeof previousData.destination_country === 'string' && !fetched.correction) {
-        carrierData.destination_country = previousData.destination_country;
-      }
+      // A carrier the router swapped to tracks another shipment, so it inherits nothing of this one.
+      if (!fetched.correction) Object.assign(carrierData, toldBefore(previousData, result));
       if (handoff) {
         carrierData.active_tracking_carrier = sourceCarrierId;
         carrierData.swiss_post_ready = swissPostReady;
@@ -5272,8 +5280,7 @@ export class TrackingSyncService {
                 original_tracking_url: typeof parcel.tracking_url === 'string' ? parcel.tracking_url : null,
                 handed_over_at: this.now().toISOString(),
                 ...(delivery.sender_name === undefined && origin.sender_name ? { sender_name: origin.sender_name } : {}),
-                // The delivery carrier may not say where the parcel is going; the one that hands it over has.
-                ...(delivery.destination_country == null && origin.destination_country ? { destination_country: origin.destination_country } : {}),
+                ...toldBefore(origin, delivery),
               },
               sourceCarrierId: candidate.carrier, swissPostReady: candidate.carrier === 'swiss-post' ? true : null, handoffFallbackErrorType: null,
               // A provider's answer is no earlier carrier's: the rows it wrote stay as they are.

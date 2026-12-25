@@ -15,7 +15,8 @@ import { outdatedTimetable } from './forwarderTimetable';
 import { copyTellsProblem, currentCarrier, earlierCarrier, languageTwins, providerTwins, relayCopies } from './relayCopies';
 import { otherLanguages, scanLanguage } from './scanLanguage';
 import { laterLeads, lineLeads, readWords, repeatFolds, RUN_MS, scanSource, wordingTwins } from './scanRepeats';
-import { servedTemplate, STORED_WORDS } from './scanTemplates';
+import { servedTemplate, STORED_WORDS, templateInCountry } from './scanTemplates';
+import { inCountry } from './mainland';
 import { latestNotice, newestFirst, noticeScan, stageNotices } from './stageNotices';
 import { servedCarrierOutage, servedCarrierRefusal } from './carrierOutages';
 import { COLLECT_BY, shownLastDay } from './collectBy';
@@ -1279,11 +1280,21 @@ function placedEvents(row: JsonObject, events: readonly JsonObject[], copyScans:
     unplaced.add(plain);
     return { placed: plain, steps };
   }
+  const destination = isRecord(stored.carrier_data) && typeof stored.carrier_data.destination_country === 'string' ? stored.carrier_data.destination_country : null;
+  // Once a scan stood in the destination's country, an arrival elsewhere isn't on the way there: the parcel goes back, or its carrier named the wrong destination.
+  const there = destination === null ? undefined : events.filter((event, index) => event.stage !== 'pending' && event.stage !== 'registered'
+    && inCountry(places[index]!.place?.country, destination)).map((event) => String(event.occurred_at)).sort()[0];
+  const countries = new Map(events.map(({ id, occurred_at }, index) =>
+    [String(id), there !== undefined && String(occurred_at) > there ? undefined : places[index]!.place?.country]));
   return { steps, placed: {
     ...row,
     tracking_events: events.map((event, index) => {
       const { place, written } = places[index]!;
-      return { ...shown(event), ...located[index] !== event ? { location: located[index]!.location } : {}, place, ...written ? { written_place: written } : {} };
+      const line = shown(event) as JsonObject & { template?: { id: string } };
+      // A copy reads as the scan it is shown under, wherever each was.
+      const template = line.template && templateInCountry(line.template, countries.get(relays.get(String(event.id)) ?? String(event.id)), destination);
+      return { ...line, ...template ? { template } : {}, ...located[index] !== event ? { location: located[index]!.location } : {}, place,
+        ...written ? { written_place: written } : {} };
     }),
   } };
 }

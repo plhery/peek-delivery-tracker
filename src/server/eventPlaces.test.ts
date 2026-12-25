@@ -317,6 +317,42 @@ describe('withEventPlaces', () => {
     expect('recipient_action' in served[2]!).toBe(false);
   });
 
+  it('reads an arrival "in the destination country" as one on the way where the parcel only passes through', () => {
+    const served = (destination: string | undefined, location: string | null, description: string, stage = 'in_transit') => {
+      const row = { id: 'parcel', carrier: 'shouwu', carrier_data: destination ? { destination_country: destination } : {}, tracking_events: [
+        { ...event('origin', 'Shenzhen, CN', '2026-01-02T09:14:21+00:00'), provider_event_id: 'shouwu:origin', description: 'Example words' },
+        { ...event('arrival', location, '2026-01-04T07:31:46+00:00'), provider_event_id: 'shouwu:arrival', description, stage },
+      ] };
+      return (withEventPlaces(row) as { tracking_events: { id: string; description: string; template?: { id: string } }[] })
+        .tracking_events.find(({ id }) => id === 'arrival')!;
+    };
+    const country = 'Shipment arrived in the destination country';
+    const airport = 'Arrived at airport of Destination';
+    expect(served('FR', 'Amsterdam, NL', country)).toMatchObject({ description: country, template: { id: 'arrived_transit_country', language: 'en' } });
+    expect(served('FR', 'Amsterdam, NL', airport).template?.id).toBe('arrived_transit_airport');
+    // There, in a place or for a destination nobody named, and in a territory of the country, the words hold.
+    expect(served('NL', 'Amsterdam, NL', country).template?.id).toBe('arrived_destination_country');
+    expect(served('FR', null, country).template?.id).toBe('arrived_destination_country');
+    expect(served(undefined, 'Amsterdam, NL', country).template?.id).toBe('arrived_destination_country');
+    expect(served('PR', 'Miami, FL, US', airport).template?.id).toBe('arrived_destination_airport');
+    // A carrier's own code for a place, which is no country's, and the one many write for the United Kingdom.
+    expect(served('XM', 'Madeira, PT', country).template?.id).toBe('arrived_destination_country');
+    expect(served('UK', 'London, GB', country).template?.id).toBe('arrived_destination_country');
+    // No other step is touched.
+    expect(served('FR', 'Amsterdam, NL', 'Shipment completed the customs clearance process at destination').template?.id).toBe('import_customs_cleared');
+  });
+
+  it('keeps the words of an arrival elsewhere once the parcel stood in its destination\'s country: it goes back, or was never bound there', () => {
+    const scan = (id: string, day: string, location: string, description: string, stage = 'in_transit') => ({
+      ...event(id, location, `2026-01-${day}T09:00:00+00:00`), provider_event_id: `correios-br:${id}`, description, stage });
+    const back = scan('back', '20', 'Curitiba, PR, BR', 'Objeto recebido pelos Correios do Brasil');
+    const read = (...before: ReturnType<typeof scan>[]) => (withEventPlaces({ id: 'parcel', carrier: 'correios-br', carrier_data: { destination_country: 'DE' },
+      tracking_events: [...before, back] }) as { tracking_events: { id: string; template?: { id: string } }[] }).tracking_events.find(({ id }) => id === 'back')!.template?.id;
+    expect(read(scan('out', '02', 'Curitiba, PR, BR', 'Example words'), scan('there', '09', 'Berlin, DE', 'Example words'))).toBe('arrived_destination_country');
+    // Announced there, it hasn't been there.
+    expect(read(scan('told', '02', 'Berlin, DE', 'Example words', 'registered'))).toBe('arrived_transit_country');
+  });
+
   it('serves the template of a common scan its carrier worded, and none for a scan of another', () => {
     const scan = (id: string, source: string, description: string, extra: Record<string, unknown> = {}) => ({
       ...event(id, null, `2026-01-0${id}T09:00:00+00:00`), provider_event_id: `${source}:${id}`, description, ...extra,

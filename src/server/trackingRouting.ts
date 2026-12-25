@@ -34,6 +34,7 @@ import { isoTime, MAX_RECOGNITIONS, recognitionCandidates, recognizeAll, settleR
 import { BROWSER_RECOGNITION_BUDGET_MS, browserRecognitionWorkBudget, BrowserRecognitionBusy, MAX_BROWSER_RECOGNITIONS } from './browserRecognition';
 import { namesBrandOf, providerCarrier } from './providerCarrier';
 import { normalizedLookupCountry } from './lookupCountry';
+import { mainland } from './mainland';
 import manifest from '../../package.json';
 import { getRecognitionPriorities } from './recognitionRanking';
 import { guessedCarrier, likelyCarrier } from './likelyCarrier';
@@ -1029,10 +1030,6 @@ export function foreignHistory(result: CarrierResult, carrier: string, addedAt: 
   const newest = newestScan([result]);
   return newest > 0 && newest < millis(addedAt) - OTHER_CARRIER_GAP;
 }
-/** Overseas territories by the country whose post serves them: a scan in San Juan names either. */
-const MAINLAND = new Map(Object.entries({ US: 'PR GU VI AS MP', FR: 'GP MQ GF RE YT PM BL MF NC PF WF', GB: 'GG JE IM GI', CN: 'HK MO',
-  NL: 'AW CW SX BQ', DK: 'GL FO', FI: 'AX' }).flatMap(([land, territories]) => territories.split(' ').map((territory) => [territory, land])));
-const mainland = (country: string) => MAINLAND.get(country) ?? country;
 /**
  * The countries of a history that may be a stranger's: delivered or returned three months before the parcel was added,
  * under digits alone, which several carriers give one parcel each. Those of its scans, where they can be placed, and

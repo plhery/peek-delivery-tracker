@@ -1,5 +1,6 @@
 import { scanTemplate } from 'universal-parcel-scraper/app';
 import { UNWORDED_STEP } from './eventIdentity';
+import { inCountry } from './mainland';
 import { remembered } from './remembered';
 import type { JsonObject } from './types';
 
@@ -32,4 +33,18 @@ export function servedTemplate(event: JsonObject, parcelCarrier?: unknown): { id
   const template = templateOf(source, providerCode, description, stage)
     ?? (typeof event[STORED_WORDS] === 'string' ? templateOf(source, providerCode, event[STORED_WORDS], stage) : undefined);
   return template ? { id: template.id, language: template.language } : undefined;
+}
+
+/** What an arrival at the destination is in a country the parcel only passes through. */
+const ON_THE_WAY: Readonly<Record<string, string>> = {
+  arrived_destination_country: 'arrived_transit_country', arrived_destination_airport: 'arrived_transit_airport',
+};
+
+/**
+ * A served scan's template where the scan stood, in `country`. Forwarders call the airport a line flies to the destination's
+ * whatever country the parcel goes on to: such an arrival in another country than the parcel's `destination` is one on the way.
+ */
+export function templateInCountry<T extends { id: string }>(template: T, country: string | undefined, destination: string | null): T {
+  const passed = Object.hasOwn(ON_THE_WAY, template.id) ? ON_THE_WAY[template.id]! : undefined;
+  return passed && inCountry(country, destination) === false ? { ...template, id: passed } : template;
 }

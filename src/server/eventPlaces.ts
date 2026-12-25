@@ -287,15 +287,20 @@ function withoutStageAhead(event: JsonObject): JsonObject {
   return event.stage !== 'pending' && storedAhead(event) ? { ...event, stage: 'pending' } : event;
 }
 
+/** The stage the server keeps a stored row in: an account's read names it `saved_stage`, which the response leaves out. */
+function savedStage(row: JsonObject): unknown {
+  return row.saved_stage ?? row.current_stage;
+}
+
 /**
- * The parcel's stored stage (`current_stage`) on its newest scan when that scan has none (a status code its adapter
+ * The parcel's stored stage (`savedStage`) on its newest scan when that scan has none (a status code its adapter
  * doesn't map yet, as UPS's "receiver asked for another day" was) and the scans in a stage would tell another: the
  * summary of the answer that brought it gave the stage, and the apps would headline an older scan's. Not over a
  * delivery or a return, nor on a row stored ahead of its time (`storedAhead`), whose stage the server never takes.
  */
 function withStoredStage(row: JsonObject, shown: JsonObject[]): JsonObject[] {
-  const stored = typeof row.current_stage === 'string' && row.current_stage !== 'pending'
-    && EVENT_STAGE_ORDER.includes(row.current_stage) ? row.current_stage : null;
+  const saved = savedStage(row);
+  const stored = typeof saved === 'string' && saved !== 'pending' && EVENT_STAGE_ORDER.includes(saved) ? saved : null;
   if (!stored) return shown;
   const ordered = shown.filter((event) => !isOwnRow(event)).sort(newestFirst);
   const newest = ordered[0];
@@ -303,11 +308,6 @@ function withStoredStage(row: JsonObject, shown: JsonObject[]): JsonObject[] {
   const current = currentScan(ordered.filter((event) => event.stage !== 'pending'))?.stage;
   if (current === stored || current === 'delivered' || current === 'returned') return shown;
   return shown.map((event) => event === newest ? { ...event, stage: stored } : event);
-}
-
-/** The stage the server keeps a stored row in: an account's read names it `saved_stage`, which the response leaves out. */
-function savedStage(row: JsonObject): unknown {
-  return row.saved_stage ?? row.current_stage;
 }
 
 /**

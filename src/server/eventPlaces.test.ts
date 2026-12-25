@@ -498,9 +498,14 @@ describe('withEventPlaces', () => {
   it('heads with the stored stage when the newest scan has none and the scans in a stage tell another', () => {
     const scan = (id: string, stage: string, occurredAt: string, extra: object = {}) => ({ ...event(id, null, occurredAt), stage,
       provider_event_id: `ups:${id}`, stored_at: '2026-11-18T20:05:00+00:00', ...extra });
-    const stages = (current: string | null, events: object[]) => Object.fromEntries((withEventPlaces({ id: 'parcel', carrier: 'ups',
-      current_stage: current, tracking_events: events }) as { tracking_events: { id: string; stage: string }[] }).tracking_events
-      .map(({ id, stage }) => [id, stage]));
+    // An account's read names the stored stage `saved_stage`, a link's has it as `current_stage`: both show the same.
+    const stages = (current: string | null, events: object[]) => {
+      const [link, account] = ['current_stage', 'saved_stage'].map((name) => Object.fromEntries((withEventPlaces({ id: 'parcel', carrier: 'ups',
+        [name]: current, tracking_events: events }) as { tracking_events: { id: string; stage: string }[] }).tracking_events
+        .map(({ id, stage }) => [id, stage])));
+      expect(account).toEqual(link);
+      return link;
+    };
     // UPS's "receiver asked for another day", not mapped yet, after a problem: the answer's summary put the parcel in transit.
     const problem = scan('1', 'exception', '2026-11-18T18:50:00+00:00');
     const asked = scan('2', 'pending', '2026-11-18T20:00:00+00:00');

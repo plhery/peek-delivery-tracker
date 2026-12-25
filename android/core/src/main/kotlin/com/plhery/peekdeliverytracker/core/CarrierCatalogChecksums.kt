@@ -40,6 +40,7 @@ fun CarrierCatalog.Companion.checksumPasses(checksum: String, number: String): B
     "pos-laju" -> isValidPosLajuConsignment(number)
     "air-waybill" -> isValidAirWaybill(number)
     "saia" -> isValidSaiaPro(number)
+    "rl-carriers" -> isValidRlCarriersPro(number)
     "magyar-posta" -> isValidMagyarPostaNumber(number)
     "poste-italiane" -> isValidPosteItalianeRegisteredNumber(number)
     "frankier-id" -> isValidFrankierId(number)
@@ -161,6 +162,13 @@ fun CarrierCatalog.Companion.isValidSaiaPro(value: String): Boolean {
     val ten = value.take(10).toLongOrNull() ?: return false
     return ten % 7 == (value.last() - '0').toLong()
 }
+
+/**
+ * An R+L Carriers PRO: eight digits, then nine less the remainder of the eight divided by nine, which is never
+ * 0. The nine digits together divide by nine.
+ */
+fun CarrierCatalog.Companion.isValidRlCarriersPro(value: String): Boolean =
+    matches(value, "^[0-9]{8}[1-9]$") && value.toLong() % 9 == 0L
 
 /**
  * Magyar Posta's domestic numbers: `P`, a product letter, a three-character customer code, seven digits and

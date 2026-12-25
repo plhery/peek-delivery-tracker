@@ -4137,6 +4137,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         case "pos-laju": isValidPosLajuConsignment(number)
         case "air-waybill": isValidAirWaybill(number)
         case "saia": isValidSaiaPro(number)
+        case "rl-carriers": isValidRlCarriersPro(number)
         case "magyar-posta": isValidMagyarPostaNumber(number)
         case "poste-italiane": isValidPosteItalianeRegisteredNumber(number)
         case "frankier-id": isValidFrankierId(number)
@@ -4242,6 +4243,13 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         guard matches(value, pattern: "^[0-9]{10}0[0-6]$"),
               let ten = Int(value.prefix(10)), let check = value.last?.wholeNumberValue else { return false }
         return ten % 7 == check
+    }
+
+    /// An R+L Carriers PRO: eight digits, then nine less the remainder of the eight divided by nine, which
+    /// is never 0. The nine digits together divide by nine.
+    static func isValidRlCarriersPro(_ value: String) -> Bool {
+        guard matches(value, pattern: "^[0-9]{8}[1-9]$"), let pro = Int(value) else { return false }
+        return pro % 9 == 0
     }
 
     /// Magyar Posta's domestic numbers: `P`, a product letter, a three-character customer code,

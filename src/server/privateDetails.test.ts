@@ -143,6 +143,22 @@ describe('a scan as a viewer reads it', () => {
     expect(viewerStatusText('Sent to ann.example@example.com', 'in_transit')).toBe('Sent to …');
   });
 
+  it('knows an address whatever its script or its stars, and a mailbox anyone can open at a carrier\'s domain', () => {
+    const read = (words: string) => viewerScan(scan('failed_attempt', words)).description;
+    for (const address of ['a***e@g***l.com', 'ann.example@***.com', 'иван@example.ru', 'ann@exämple.de', 'andre\u0301.exemple@example.com', 'o’neil@example.com',
+      'info.ann@yandex.ru', 'an@yandex.ru', 'contact.ann@poste.it']) expect(read(`Sent to ${address} today`)).toBe('Sent to … today');
+  });
+
+  it('hides a private detail that holds an address or a phone number beside its words, as the scan does', () => {
+    for (const contact of ['(kim@example.com)', '010-0000-0000']) {
+      const details = { courier_name: `Kim Example ${contact}` };
+      const words = `Courier Kim Example ${contact} has your parcel`;
+      expect(viewerScan(scan('out_for_delivery', words), privateValues(details)).description).toBe('');
+      expect(viewerStatusText(words, 'out_for_delivery', privateValues(details))).toBeNull();
+      expect(unmarkedPrivateScans([{ provider_event_id: 'x:1', ...scan('out_for_delivery', words) }], lastingDetails(details)).words).toEqual(['x:1']);
+    }
+  });
+
   it('keeps a scan its carrier gave no words for, which the apps name by its stage', () => {
     const wordless = scan('out_for_delivery', '');
     expect(viewerScan(wordless, values)).toBe(wordless);

@@ -47,7 +47,9 @@ export function privateValues(carrierData: unknown): string[] {
     const value = carrierData[key];
     if (typeof value !== 'string') return [];
     const values = (key === 'receiver_address' ? streetLines(value) : [value]).map((part) => part.trim().toLocaleLowerCase());
-    return values.filter((part) => part.length >= 3 || (key !== 'receiver_address' && SHORT_NAME.test(part)));
+    // As the words a viewer reads hold them too, without a phone number or an e-mail address: "Kim Example (kim@example.com)".
+    return [...new Set(values.flatMap((part) => [part, withoutContacts(part)]))]
+      .filter((part) => part.length >= 3 || (key !== 'receiver_address' && SHORT_NAME.test(part)));
   });
 }
 
@@ -203,7 +205,7 @@ function withoutPhones(text: string): string {
 }
 
 /** An e-mail address in a scan's words, one whose name is partly hidden with stars too. */
-const EMAILS = /(?<name>[\p{Script=Latin}\d_*•][\p{Script=Latin}\d_.%+'*•-]*)[@＠](?<domain>[a-z\d-]+(?:\.[a-z\d-]+)+)/giu;
+const EMAILS = new RegExp(String.raw`(?<name>(?:${WORD_CHARACTER}|[_*•])(?:${WORD_CHARACTER}|[_.%+'’&*•-])*)[@＠](?<domain>(?:${WORD_CHARACTER}|[*•-])+(?:\.(?:${WORD_CHARACTER}|[*•-])+)+)`, 'giu');
 /** The name of a mailbox that a service reads: its work, or two letters, as "cs" and a firm's initials are. */
 const SERVICE_MAILBOX = new RegExp(String.raw`^[a-z]{2}$|servi[cç]|support|suporte|soporte|customer|custserv|kunden|client|contact|contato|kontakt|enquir|inquir|assist|atenci|atend`
   + String.raw`|(?:^|[._-])(?:infos?|help|helpdesk|hello|care|claims?|reclam\w*|sac|sav|bok|deliver(?:y|ies)|track(?:ing)?|parcels?|office|quer(?:y|ies)|sales|customs|import|dispatch|operations|ops|no-?reply)(?:$|[._\d-])`, 'i');
@@ -214,12 +216,15 @@ function heldDomain(host: string): string {
   return labels.slice(/^(?:com?|net|org|gov|gob|gouv|edu|ac|or|ne|go|in)$/.test(labels.at(-2) ?? '') && labels.at(-1)!.length === 2 ? -3 : -2).join('.');
 }
 
+/** Carriers' domains where anyone can have a mailbox. */
+const MAILBOX_GIVERS: ReadonlySet<string> = new Set(['yandex.ru', 'poste.it']);
+
 let carrierDomains: ReadonlySet<string> | null = null;
-/** The domains of the carriers' own pages in the catalog. None gives its readers mailboxes. */
+/** The domains of the carriers' own pages in the catalog, without the few that give anyone a mailbox. */
 function domainsOfCarriers(): ReadonlySet<string> {
   return carrierDomains ??= new Set(Object.values(CARRIER_DEFINITIONS).flatMap((carrier) => (
     [carrier.canaryUrl, carrier.trackingUrlTemplate, carrier.trackingSearchUrl, carrier.helpUrl]
-      .flatMap((url) => /^https?:\/\/([^/?#:]+)/.exec(url ?? '')?.[1] ?? []).map(heldDomain))));
+      .flatMap((url) => /^https?:\/\/([^/?#:]+)/.exec(url ?? '')?.[1] ?? []).map(heldDomain))).filter((domain) => !MAILBOX_GIVERS.has(domain)));
 }
 
 /**

@@ -146,8 +146,8 @@ it('can ask a browser-only candidate without an HTTP recognizer', async () => {
 });
 
 it('keeps a successful HTTP confirmation fast', async () => {
-  mocks.http.mockImplementation(async (carrier: string) => ({ known: carrier === 'colis-prive' }));
-  expect(await detectCarrier({ trackingNumber: '000000000012' })).toMatchObject({ carrier: 'colis-prive' });
+  mocks.http.mockImplementation(async (carrier: string) => ({ known: carrier === 'brt' }));
+  expect(await detectCarrier({ trackingNumber: '000000000012' })).toMatchObject({ carrier: 'brt' });
   expect(mocks.browser).not.toHaveBeenCalled();
 });
 

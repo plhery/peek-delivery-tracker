@@ -465,11 +465,12 @@ it('names Poczta Polska for a barcode under its own GS1 prefix', async () => {
   if (detectCarrierMatch(number).confidence !== 'high') expect(asked()).toContain('poczta-polska');
 });
 
-it('keeps unrelated BRT and Colis Privé answers ambiguous', async () => {
-  const number = '123456789040';
-  recognize.mockImplementation(knows('brt', 'colis-prive'));
+it('keeps unrelated Colis Privé and DHL eCommerce answers ambiguous', async () => {
+  // Twelve digits and a French postcode, which opens Colis Privé's page.
+  const number = '12345678901275001';
+  recognize.mockImplementation(knows('colis-prive', 'dhl-ecommerce'));
   expect(await (await request(number)).json()).toEqual({ trackingNumber: number, carrier: 'unknown',
-    recognized: ['brt', 'colis-prive'], asked: recognitionAskedCarriers(number) });
+    recognized: ['colis-prive', 'dhl-ecommerce'], asked: recognitionAskedCarriers(number) });
 });
 
 it.each(['06080000000076', '19999999999980', '12345678909', '1234567890', '12345678'])('asks the carriers the Add sheets name for %s, then the next five and the last resorts', async (number) => {

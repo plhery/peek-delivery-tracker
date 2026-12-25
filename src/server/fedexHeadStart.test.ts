@@ -73,9 +73,9 @@ it("settles on the first five's answer over FedEx's, as when FedEx was asked aft
 });
 
 it("stops FedEx's read once the first five settle the number, freeing its browser", async () => {
-  mocks.http.mockImplementation(async (carrier: string) => ({ known: carrier === 'colis-prive', lastActivityAt: new Date().toISOString() }));
+  mocks.http.mockImplementation(async (carrier: string) => ({ known: carrier === 'brt', lastActivityAt: new Date().toISOString() }));
   mocks.browser.mockImplementation((_carrier: string, _number: string, context: TrackingContext) => untilStopped(context));
-  expect(await detectCarrier({ trackingNumber: NUMBER })).toEqual({ trackingNumber: NUMBER, carrier: 'colis-prive', asked: firstFive() });
+  expect(await detectCarrier({ trackingNumber: NUMBER })).toEqual({ trackingNumber: NUMBER, carrier: 'brt', asked: firstFive() });
   const [[, , read]] = mocks.browser.mock.calls as [[string, string, TrackingContext]];
   expect(read.signal?.aborted).toBe(true);
   // Both browsers are free for the next check.
@@ -124,6 +124,6 @@ it("waits for the first five on the page of the carrier the number was typed on"
   await new Promise((resolve) => setTimeout(resolve, 0));
   expect(mocks.browser).not.toHaveBeenCalled();
   http.resolve({ known: false });
-  expect(await answer).toMatchObject({ carrier: 'fedex', asked: ['brt', 'colis-prive', 'fedex'] });
+  expect(await answer).toMatchObject({ carrier: 'fedex', asked: [...firstFive(), 'fedex'] });
   expect(logged()).not.toHaveProperty('fedex_head_start');
 });

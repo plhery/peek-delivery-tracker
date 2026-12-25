@@ -5,9 +5,10 @@ import { isRecord, type JsonObject } from './types';
  * Whether the carrier's first answer with scans for a parcel to verify (toVerify.ts) is the parcel its email named, or
  * another shipment under the same code. It contradicts the email when its newest scan is more than 30 days older than
  * the email, it was delivered before the email came, or, where both say, it goes to another country or postcode. Each
- * test that cannot tell, as when the email's own time is unknown or the carrier masks the address, says nothing: only
- * what the answer shows can contradict the email. Another sender's name does not: a marketplace's parcel comes from its
- * seller, and a shop's from the warehouse that packs for it. It confirms the parcel, and says so (`otherSender`).
+ * test that cannot tell, as when the email's own time is unknown, the carrier masks the address or a pickup point's may
+ * stand in its place, says nothing: only what the answer shows can contradict the email. Another sender's name does
+ * not: a marketplace's parcel comes from its seller, and a shop's from the warehouse that packs for it. It confirms the
+ * parcel, and says so (`otherSender`).
  */
 export type FirstAnswer =
   | { verdict: 'confirmed'; otherSender?: true }
@@ -99,7 +100,7 @@ export function firstAnswer(parcel: JsonObject, result: CarrierResult, events: r
     return { verdict: 'contradicted', reason: 'destination_country' };
   }
   if (typeof context.postcode === 'string' && context.postcode.trim() && typeof result.receiver_address === 'string'
-    && holdsPostcode(result.receiver_address, context.postcode) === false) {
+    && !result.pickup_point && holdsPostcode(result.receiver_address, context.postcode) === false) {
     return { verdict: 'contradicted', reason: 'destination_postcode' };
   }
   const otherSender = typeof context.shop === 'string' && typeof result.sender_name === 'string'

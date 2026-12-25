@@ -67,6 +67,12 @@ describe('the first answer for a parcel an email added from a doubtful code', ()
     expect(to('75***')).toEqual({ verdict: 'confirmed' });
   });
 
+  it('tells nothing by the address of a parcel sent to a pickup point, which may be the point\'s', () => {
+    expect(firstAnswer(marked({ postcode: '75011', country: 'FR' }), answer({
+      receiver_address: 'Example Relay\n12 Rue Example\n69002 Lyon', pickup_point: 'Example Relay, 12 Rue Example, 69002 Lyon',
+    }), [scan('2026-12-02T09:00:00Z')])).toEqual({ verdict: 'confirmed' });
+  });
+
   it('confirms a parcel another sender sends, as a marketplace\'s seller or a warehouse, and says so', () => {
     const scans = [scan('2026-12-02T09:00:00Z')];
     const from = (sender_name?: string | null) => firstAnswer(marked({ shop: 'Example Shop' }), answer({ sender_name }), scans);

@@ -984,7 +984,8 @@ interface Timeline {
 
 /**
  * The timelines last served, by the stored row each was read from, the one served last at the end. A list left open
- * asks for its parcels every 30 seconds, and working their timelines out takes longer than the rest of the request.
+ * asks for its parcels every 30 seconds, one opened again after hours finds most of them as they were, and working their
+ * timelines out takes longer than the rest of the request.
  * One for the process: Next compiles the routes and the background work into different module instances.
  */
 const keptKey = Symbol.for('peek.servedTimelines');
@@ -995,7 +996,7 @@ const kept = processState[keptKey] ??= { timelines: new Map(), scans: 0 };
 /** Scans kept in all, about a kilobyte each. */
 const KEPT_SCANS = 40_000;
 /** A timeline nobody asked for this long is let go, as is the one of a row that changed since. */
-const KEPT_MS = 15 * 60_000;
+const KEPT_MS = 12 * 60 * 60_000;
 /** Rows whose scans could not be placed: the next read tries again. */
 const unplaced = new WeakSet<JsonObject>();
 

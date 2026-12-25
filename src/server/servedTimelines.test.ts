@@ -82,14 +82,14 @@ it('tries again to place the scans it could not', () => {
   expect(events(withEventPlaces(parcel())).every(({ place }) => place)).toBe(true);
 });
 
-it('lets go of a timeline nobody asked for in a quarter of an hour, and keeps one that is asked for', () => {
+it('lets go of a timeline nobody asked for in half a day, and keeps one that is asked for', () => {
   withEventPlaces(parcel());
   const other = parcel({ id: 'p2' });
   withEventPlaces(other);
   expect(located).toHaveBeenCalledTimes(2);
-  vi.advanceTimersByTime(10 * 60_000);
+  vi.advanceTimersByTime(8 * 60 * 60_000);
   withEventPlaces(parcel());
-  vi.advanceTimersByTime(10 * 60_000);
+  vi.advanceTimersByTime(8 * 60 * 60_000);
   withEventPlaces(parcel());
   expect(located).toHaveBeenCalledTimes(2);
   withEventPlaces(other);

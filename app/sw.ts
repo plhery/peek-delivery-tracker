@@ -183,9 +183,17 @@ const fromThisBuild: SerwistPlugin = {
   },
 };
 
+/**
+ * What the worker keeps for later never holds up the page, whose own requests come first. Left alone, the browser puts
+ * a worker's before the page's scripts, and a tap on a slow phone waits for the whole app to be kept.
+ */
+const afterThePage: SerwistPlugin = {
+  requestWillFetch: async ({ request, event }) => (event?.type === 'install' ? new Request(request, { priority: 'low' }) : request),
+};
+
 const serwist: Serwist = new Serwist({
   precacheEntries,
-  precacheOptions: { plugins: [fromThisBuild] },
+  precacheOptions: { plugins: [fromThisBuild, afterThePage] },
   skipWaiting: true,
   clientsClaim: true,
   // The app shell comes from the precache, so a preload request would go unused.

@@ -68,7 +68,8 @@ const builtFiles = staticEntries
 for (const file of builtFiles) {
   if (!polyfills.has(file)) assert.ok(precaches(file), `${file} must be precached, whatever its size: the worker keeps a page only with every script and stylesheet it names`);
 }
-assert.match(workerSource, /precacheOptions: \{ plugins: \[fromThisBuild\] \}/, 'a page of another build, answered while a deployment starts, must not be kept beside this build’s scripts');
+assert.match(workerSource, /precacheOptions: \{ plugins: \[fromThisBuild, afterThePage\] \}/, 'a page of another build, answered while a deployment starts, must not be kept beside this build’s scripts');
+assert.match(worker, /["']install["']\s*\?\s*new Request\(\w+,\s*\{\s*priority:\s*["']low["']/, 'what the worker keeps for later must not come before what the page asks for');
 assert.doesNotMatch(worker, /\.map["']/, 'only Sentry reads the source maps: browsers must not download them');
 const entry = new Set(rootMainFiles.map((file) => `/_next/${file}`));
 const reporters = javascriptSources.filter(({ source }) => source.includes('"/api/errors"'));

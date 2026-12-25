@@ -538,10 +538,10 @@ that cannot take it skips that dispatch, and the scans wait for its next one. At
 a send in progress is recorded before the dispatch stops, then the lease is given up; a
 crashed holder's runs out.
 
-Open browsers keep their build. Assets are content-hashed and precached. The app switches
-to a new build by itself, in the background or after a few idle seconds, and never while
-something is open or being typed. It comes back to the same tab, parcel and scroll
-position.
+Open browsers keep their build. Assets are content-hashed and precached, after whatever the
+page itself asks for. The app switches to a new build by itself, in the background or after a
+few idle seconds, and never while something is open or being typed. It comes back to the same
+tab, parcel and scroll position.
 
 While the new container takes over, the two builds answer in turn for some seconds. Each
 serves the other's scripts from the volume they share ([Self-hosting](SELF-HOSTING.md)), and the old build's stay

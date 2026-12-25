@@ -106,6 +106,19 @@ select pg_temp.scan('TESTQD0031', 'jrt', 10, 3);
 select pg_temp.scan('TESTQD0032', 'jrt', 10, 8);
 select pg_temp.scan('TESTQD0033', 'jrt', 10, 0);
 select pg_temp.scan('TESTQD0034', 'jrt', 10, 3);
+-- Providers, whose rows all start with "unknown" and name them, asked at 09:30: 17TRACK's scans dated 03:00 and 08:00; the first ones Ship24 gives.
+select pg_temp.scan(number, 'gls-ch', -30, -31, p_raw => '{"universal_provider": "17TRACK"}', p_source => 'unknown')
+from unnest(array['TESTQD0035', 'TESTQD0036', 'TESTQD0037']) as number;
+select pg_temp.check_of(number, 'gls-ch', 9.5, '{"gls-ch": "error", "17TRACK": "success", "Ship24": "success"}', 'unchanged')
+from unnest(array['TESTQD0035', 'TESTQD0036', 'TESTQD0037']) as number;
+select pg_temp.scan('TESTQD0035', 'gls-ch', 10, 3, p_raw => '{"universal_provider": "17TRACK"}', p_source => 'unknown');
+select pg_temp.scan('TESTQD0036', 'gls-ch', 10, 8, p_raw => '{"universal_provider": "17TRACK"}', p_source => 'unknown');
+select pg_temp.scan('TESTQD0037', 'gls-ch', 10, 3, p_raw => '{"universal_provider": "Ship24"}', p_source => 'unknown');
+-- tipsa: a scan stored by a check that began three minutes before.
+select pg_temp.scan('TESTQD0038', 'tipsa', -30, -31);
+select pg_temp.check_of('TESTQD0038', 'tipsa', 9.95, '{"tipsa": "success"}');
+update public.tracking_sync_attempts set completed_at = pg_temp.at(10) + interval '1 second' where package_id = pg_temp.parcel('TESTQD0038', 'tipsa');
+select pg_temp.scan('TESTQD0038', 'tipsa', 10, 3);
 -- usps: a scan dated two hours after it was stored; one five minutes after; one its carrier re-dated two hours later since.
 select pg_temp.scan('TESTQD0041', 'usps', 10, 12);
 select pg_temp.scan('TESTQD0042', 'usps', 10, 10 + 5 / 60.0);
@@ -167,6 +180,9 @@ select pg_temp.expect('seur', 'failed', '0/3', 'A not found is no failure');
 select pg_temp.expect('seur', 'unanswered', '2/3', 'A not found from everyone answers nobody');
 select pg_temp.expect('ups', 'no_first_scan', '2/3', 'Peek''s own step is no scan, and a parcel has three days');
 select pg_temp.expect('jrt', 'late', '1/2', 'Late is over 6 hours before an answer without it; a day without a clock and a first history tell nothing');
+select pg_temp.expect('17TRACK', 'late', '1/2', 'A provider''s answer is found by its name');
+select pg_temp.expect('Ship24', 'late', 'none', 'Another provider''s scans are no history of this one');
+select pg_temp.expect('tipsa', 'late', 'none', 'The check that brings a scan is no answer without it, however long it took');
 select pg_temp.expect('usps', 'ahead', '1/3', 'Ten minutes are allowed, and a scan re-dated since was not ahead when it was stored');
 select pg_temp.expect('dhl', 'no_stage', '1/5', 'Words without a stage, a notice aside');
 select pg_temp.expect('dhl', 'twice', '1/5', 'The same words at the same minute, a missing place aside');

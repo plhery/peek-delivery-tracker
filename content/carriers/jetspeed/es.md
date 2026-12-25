@@ -3,7 +3,7 @@ title: Seguimiento JETSPEED: números JSD, estados y entrega
 description: Sigue un paquete de JETSPEED (捷速达) desde China: formato JSD, qué significan sus estados en inglés, aduana e IVA en España, entregas previstas y contacto.
 slug: seguimiento-jetspeed
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-26
 ---
 
 JETSPEED (捷速达国际快运有限公司, Jetspeed Express) es una empresa china de transporte internacional fundada en 2012. Mueve paquetes de comercio electrónico transfronterizo, mensajería internacional, carga aérea y marítima y envíos entre China continental y Hong Kong, con centros en Shenzhen y Shanghái. Para seguir tu envío, pega su número `JSD` de 15 caracteres en el recuadro de arriba o búscalo en [la página de seguimiento de JETSPEED](https://www.jetspeed-express.com/cms/c/orders), que está en chino, aunque su menú de idioma ofrece el español. Peek te enseña el historial en tu zona horaria y separa los escaneos reales de los pasos que JETSPEED escribe por adelantado.
@@ -94,7 +94,7 @@ La propia JETSPEED dice que para ver el seguimiento no hace falta llamar ni escr
 - **Un enlace de JETSPEED:** un enlace `jetspeed-express.com/search_kuai_di/search/orderid/…` también elige JETSPEED, sea cual sea el formato de la referencia.
 - **Otra referencia:** pégala igualmente, porque Peek sigue más de 5.500 transportistas. Para seguir con JETSPEED una referencia de 6 a 40 letras y cifras, pulsa «Cambiar» al añadir el paquete (o «Cambiar transportista» en uno ya añadido) y elige JETSPEED en «Todos los transportistas»; también lo encuentras buscando `Jetspeed Express` o `捷速达`.
 
-Peek lee directamente el rastreador de JETSPEED y muestra la etapa («Etiqueta creada», «Admitido por el transportista», «En tránsito» o «En aduanas»), cada línea en el inglés de JETSPEED, el lugar que nombra la línea o sus corchetes y el país de destino cuando lo indica la línea del centro de destino. Lee las horas en hora de China y te las muestra en tu zona horaria. JETSPEED no da fecha prevista de entrega, así que Peek tampoco. Peek no pasa el paquete a la empresa de reparto local por su cuenta, porque el rastreador no da su número: si la tienda te lo da, añádelo como otro paquete.
+Peek lee directamente el rastreador de JETSPEED y muestra la etapa («Etiqueta creada», «Admitido por el transportista», «En tránsito» o «En aduanas»), cada línea, el lugar que nombra la línea o sus corchetes y el país de destino cuando lo indica la línea del centro de destino. Lee las horas en hora de China y te las muestra en tu zona horaria. JETSPEED no da fecha prevista de entrega, así que Peek tampoco. Peek no pasa el paquete a la empresa de reparto local por su cuenta, porque el rastreador no da su número: si la tienda te lo da, añádelo como otro paquete.
 
 Cuando JETSPEED lista pasos con fecha futura en su reloj, Peek los retiene hasta su hora. Al principio del historial aparece «Otras webs pueden mostrar más pasos, pero solo son previsiones.» y, al pulsar «Verlos», cada paso en gris con su día («Previsto para lun 12 oct»), sin cambiar la etapa ni enviar avisos. En cuanto JETSPEED lista una línea de reparto o de entrega, la nota pasa a «La web de JETSPEED muestra todo el recorrido por adelantado, entrega incluida. Esos pasos no son escaneos reales.» y las que ya pasaron su hora salen como «Escrito por adelantado para …». Si es un `Delivered` y ningún escaneo dice que el paquete ha llegado, Peek pone bajo el estado: «JETSPEED muestra estimaciones, no escaneos reales. Si tienes alguna pregunta, contacta con el vendedor o con JETSPEED.»
 

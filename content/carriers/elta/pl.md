@@ -3,7 +3,7 @@ title: Śledzenie ELTA Hellenic Post: statusy, odbiór i kontakt
 description: Śledź przesyłkę ELTA Hellenic Post lub ELTA Courier w Grecji: numer GR, znaczenie angielskich statusów, automaty PostBox, odprawa celna i kontakt.
 slug: sledzenie-elta-hellenic-post
 published: 2026-11-21
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ELTA Hellenic Post (`ΕΛΤΑ`) to narodowy operator pocztowy Grecji, z którym połączono już firmę kurierską ELTA Courier. Sprawdź przesyłkę na [angielskiej stronie śledzenia ELTA](https://www.elta.gr/en/track), przyjmującej naraz do pięciu numerów (jeden w każdym wierszu), albo wklej kod w polu powyżej. Paczkę ELTA Courier wyszukasz też w [wyszukiwarce elta-courier.gr](https://www.elta-courier.gr/search) (wiele numerów listów przewozowych, po jednym w wierszu). Numer przekazuje nadawca na dowodzie nadania, liście kurierskim lub w wiadomości ze sklepu: poniższa tabela wyjaśnia każdy angielski status; niedoręczona przesyłka czeka w placówce pocztowej lub agencji kurierskiej wskazanej w historii (krajowa przez czas podany na awizie lub w SMS-ie, a po odprawie celnej 20 dni od zawiadomienia); natomiast infolinia ELTA działa pod numerami `800-11-82000` z greckich telefonów stacjonarnych, `212-0000-800` z komórkowych oraz `+30 212-0000-800` z zagranicy.
@@ -88,7 +88,7 @@ Numer zakończony na `GR` z poprawną cyfrą kontrolną [Peek](/) prawie zawsze 
 
 Zagraniczną przesyłkę pocztową Peek śledzi najpierw u poczty nadania; gdy wskaże ona Grecję jako kraj docelowy (albo nie poda celu, a jesteś w Grecji), Peek odpytuje pod tym samym numerem również ELTA i przełącza na nią po pojawieniu się nowego skanu, zachowując wcześniejszą historię (możesz też od razu wybrać ELTA przez „Zmień”).
 
-ELTA zwraca datę i godzinę bez strefy czasowej: Peek odczytuje je według zegara miejsca wskazanego w historii (czas grecki `Europe/Athens` dla historii w Grecji), przelicza na strefę twojego urządzenia („Godziny w twojej strefie czasowej: …”), pokazuje angielskie opisy ELTA oraz urząd lub agencję odbioru, bez przewidywanej daty dostawy ani wagi (ELTA ich nie podaje). Po czterech dniach w drodze bez zmian Peek pokazuje dzień ostatniego wpisu („Brak aktualizacji od pon 12 paź”). Sprawdza status nawet co 10 minut przy otwartej paczce lub w dniu dostawy z włączonymi powiadomieniami oraz nawet co 2 minuty od 6:00 (czasu greckiego) w dniu „W doręczeniu”; poza tym i po 12 godzinach na etapie „Zarejestrowana” / „Przyjęta przez przewoźnika” lub dwóch cichych dniach — co godzinę („Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”). W dniu dostawy po kilku godzinach bez nowości Peek sprawdza rzadziej.
+ELTA zwraca datę i godzinę bez strefy czasowej: Peek odczytuje je według zegara miejsca wskazanego w historii (czas grecki `Europe/Athens` dla historii w Grecji), przelicza na strefę twojego urządzenia („Godziny w twojej strefie czasowej: …”), pokazuje status oraz urząd lub agencję odbioru, bez przewidywanej daty dostawy ani wagi (ELTA ich nie podaje). Po czterech dniach w drodze bez zmian Peek pokazuje dzień ostatniego wpisu („Brak aktualizacji od pon 12 paź”). Sprawdza status nawet co 10 minut przy otwartej paczce lub w dniu dostawy z włączonymi powiadomieniami oraz nawet co 2 minuty od 6:00 (czasu greckiego) w dniu „W doręczeniu”; poza tym i po 12 godzinach na etapie „Zarejestrowana” / „Przyjęta przez przewoźnika” lub dwóch cichych dniach — co godzinę („Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”). W dniu dostawy po kilku godzinach bez nowości Peek sprawdza rzadziej.
 
 ## Najczęstsze pytania o śledzenie ELTA
 

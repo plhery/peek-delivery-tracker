@@ -26,20 +26,20 @@ Spacje nie mają znaczenia w Peek.
 
 ## Statusy śledzenia STO Express — wyjaśnienie
 
-Każdy skan w śledzeniu STO ma typ po chińsku, godzinę w czasie chińskim (UTC+8) oraz nazwę placówki STO. Peek pokazuje większość tych typów po angielsku:
+Każdy skan w śledzeniu STO ma typ po chińsku, godzinę w czasie chińskim (UTC+8) oraz nazwę placówki STO. Tak Peek pokazuje te typy:
 
 | Skan STO | W Peek | Status w Peek | Co to znaczy dla ciebie |
 | --- | --- | --- | --- |
-| `收件` | `Picked up` | Przyjęta przez przewoźnika | STO odebrało paczkę od nadawcy. |
-| `发件` | `Departed`, z `for` i następną placówką, jeśli STO ją podaje | W transporcie | Opuściła placówkę STO w drodze do kolejnej. |
-| `到件` | `Arrived` | W transporcie | Dotarła do sortowni lub oddziału. |
+| `收件` | „Kurier odebrał przesyłkę” | Przyjęta przez przewoźnika | STO odebrało paczkę od nadawcy. |
+| `发件` | „Opuściła oddział przewoźnika” lub „W drodze do kolejnego oddziału” | W transporcie | Opuściła placówkę STO w drodze do kolejnej. |
+| `到件` | „Dotarła do oddziału przewoźnika” | W transporcie | Dotarła do sortowni lub oddziału. |
 | `派件` | „W doręczeniu” | W doręczeniu | Kurier ma ją w trasie. |
-| `驿站代收` | `At a parcel station for collection` | Do odbioru | Punkt odbioru (`驿站`) przyjął ją dla ciebie. Odbierz ją. |
-| `柜机代收` | `In a parcel locker for collection` | Do odbioru | Czeka w automacie paczkowym. Odbierz ją. |
+| `驿站代收` | „Gotowa do odbioru” | Do odbioru | Punkt odbioru (`驿站`) przyjął ją dla ciebie. Odbierz ją. |
+| `柜机代收` | „Gotowa do odbioru w automacie paczkowym” | Do odbioru | Czeka w automacie paczkowym. Odbierz ją. |
 | `客户签收` | „Dostarczona” | Dostarczona | Ktoś pokwitował odbiór. STO zapisuje to także, gdy pokwituje punkt lub automat. |
 | `签收` | „Dostarczona” | Dostarczona | Pokwitowana. |
 
-Niektóre skany pozostają po chińsku. Typ wskazujący zwrot (`退回` lub `退件`) wyświetla się jako `Return to the sender started` („Wymaga uwagi”). Późniejsze skany doręczenia dotyczą drogi powrotnej: `Out for delivery back to the sender`, `In a parcel locker or station on its way back` oraz `Returned to the sender`.
+Niektóre skany pozostają po chińsku. Typ wskazujący zwrot (`退回` lub `退件`) wyświetla się jako `Return to the sender started` („Zwrot w toku”). Późniejsze skany doręczenia dotyczą drogi powrotnej: `Out for delivery back to the sender`, `In a parcel locker or station on its way back` oraz „Zwrócona do nadawcy”.
 
 **Wysłana do spedytora?** Wtedy `签收` oznacza, że magazyn spedytora pokwitował odbiór i część STO dobiegła końca. Dalej przesyłkę prowadzi numer spedytora.
 
@@ -107,7 +107,7 @@ STO nie zeskanowało jeszcze paczki, numer jest błędny albo przesyłka został
 
 ### Gdzie znaleźć kod odbioru paczki STO?
 
-W śledzeniu STO na `sto.cn`, przy punkcie lub automacie, w którym czeka paczka. Peek pokazuje `At a parcel station for collection` lub `In a parcel locker for collection`, gdy paczka na ciebie czeka.
+W śledzeniu STO na `sto.cn`, przy punkcie lub automacie, w którym czeka paczka. Peek pokazuje „Gotowa do odbioru” lub „Gotowa do odbioru w automacie paczkowym”, gdy paczka na ciebie czeka.
 
 ### Jak skontaktować się ze STO Express?
 

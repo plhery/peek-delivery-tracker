@@ -50,7 +50,7 @@ Peek 读取到的 iMile 扫描轨迹均为英文原文，其中带有中文方�
 
 欧洲段包裹还常见 `Order Submited.`（iMile 系统自带拼写），含义等同于首条预报记录；`Your order has assigned delivery drvier.` 表示已分配派送员但尚未出发。`Shipment is scheduled to` 后接方括号日期表示已预约派送日期；而夹在派送行程之间、不带日期的 `Scheduled Delivery` 仅代表重新排期，包裹并未移动，Peek 会维持原有阶段。
 
-除 `User not at home` 外，常见的派送失败原因还包括：`wrong address` 或 `Wrong Address(Insufficient address details)`（地址有误或信息不全）、`switch off`（电话关机）、`Customer Wants to Change Location`（收件人要求更改地址）、`Route not completed`（当日路线未派完）、`Traffic, Strike, Bad weather`（交通、罢工或恶劣天气）、以 `failed to schedule due to` 开头附原因（如 `noanswer`，无法预约派送），以及 `The driver failed to deliver due to shop(building) closure, we will try to deliver again.`（商铺或大楼关闭，将重新派送）。此外，`Lost order` 有时也会作为派送途中的司机异常原因出现，单凭这一条并不代表最终丢件，需留意后续扫描。
+除 `User not at home` 外，常见的派送失败原因还包括：`wrong address` 或 `Wrong Address(Insufficient address details)`（地址有误或信息不全）、`switch off`（电话关机）、`Customer Wants to Change Location`（收件人要求更改地址）、`Traffic, Strike, Bad weather`（交通、罢工或恶劣天气）、以 `failed to schedule due to` 开头附原因（如 `noanswer`，无法预约派送），以及 `The driver failed to deliver due to shop(building) closure, we will try to deliver again.`（商铺或大楼关闭，将重新派送）。此外，`Lost order` 有时也会作为派送途中的司机异常原因出现，单凭这一条并不代表最终丢件，需留意后续扫描。
 
 ## iMile 跨境网络与末端派送规则
 

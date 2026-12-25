@@ -3,7 +3,7 @@ title: Śledzenie Ekart: numery ID, statusy InscannedAtDH i RTO
 description: Śledź paczkę Ekart w Indiach: 14-znakowy format numeru ID, znaczenie kodów InscannedAtDH oraz RTO, próby doręczenia i śledzenie w Peek.
 slug: sledzenie-ekart
 published: 2026-11-21
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Ekart (znany także jako *eKart Logistics* oraz *Ekart Express*), według strony *About Us* działający od 2009 roku, prowadzony przez spółkę *Instakart Services Private Limited* z siedzibą w Bengaluru (stan Karnataka), to jeden z największych indyjskich przewoźników obsługujących handel internetowy. Odbiera zamówienia od sprzedawców, przesyła je przez sieć sortowni i doręcza w ponad 15 000 kodów PIN w Indiach. Wklej identyfikator śledzenia z wiadomości ze sklepu w polu powyżej albo wpisz go na [stronie Track Order w serwisie ekartlogistics.in](https://www.ekartlogistics.in/track-order).
@@ -42,9 +42,9 @@ Wyszukiwarka Ekart podaje przy każdym skanie datę, godzinę i miasto — czase
 | `undelivered_unattempted` | Trasa kurierska zakończyła się bez podjęcia próby doręczenia. | „Próba doręczenia” |
 | `Unsuccessful Unable to attempt delivery due to operational issues`, `Unsuccessful Undelivered. (Rescheduled to: …)` | Opisowe niedoręczenie po trasie; data po `Rescheduled to:` wskazuje dzień kolejnej próby (`Unsuccessful` dotyczące odbioru od nadawcy nie jest tak liczone). | „Próba doręczenia” |
 | `PickupCancel` | Odbiór od sprzedawcy anulowano zanim paczka trafiła do sieci Ekart. | „Wymaga uwagi” |
-| `ShipmentRtoConfirmed` | Potwierdzono zwrot do nadawcy (*Return to Origin*, RTO): paczka wraca do sprzedawcy. | „Wymaga uwagi” |
-| `Marked RTO: ORDER_REJECT` | Po nieudanych próbach przesyłkę oznaczono do zwrotu sprzedawcy wraz z powodem po dwukropku. | „Wymaga uwagi” |
-| `RtoExpected`, `RtoReceived`, `ReturnInscanned` | W drodze powrotnej do sprzedawcy. | „W transporcie” |
+| `ShipmentRtoConfirmed` | Potwierdzono zwrot do nadawcy (*Return to Origin*, RTO): paczka wraca do sprzedawcy. | „Zwrot w toku” |
+| `Marked RTO: ORDER_REJECT` | Po nieudanych próbach przesyłkę oznaczono do zwrotu sprzedawcy wraz z powodem po dwukropku. | „Zwrot w toku” |
+| `RtoExpected`, `RtoReceived`, `ReturnInscanned` | W drodze powrotnej do sprzedawcy. | „Zwrot w toku” |
 
 **Co oznacza RTO.** Peek odczytuje `ShipmentRtoConfirmed`, każdy wpis `Marked RTO` oraz każdy kod zaczynający się od `Rto` lub `Return` jako początek zwrotu do sprzedawcy: ten i wszystkie późniejsze skany należą do trasy powrotnej. Wówczas `InscannedAtDH` oznacza oddział sprzedawcy, a późniejsze `Delivered` potwierdza oddanie paczki sklepowi — Peek pokazuje wtedy „Zwrócona nadawcy” zamiast „Dostarczona” ([co oznaczają statusy śledzenia](guide:tracking-statuses)).
 

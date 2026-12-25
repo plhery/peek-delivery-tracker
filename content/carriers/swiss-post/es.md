@@ -3,7 +3,7 @@ title: Seguimiento Swiss Post: correo suizo y entrega en España
 description: Seguimiento Swiss Post (La Poste suiza): formato del número, estados explicados, entrega con Correos en España, aduanas, plazos, contacto y uso de Peek.
 slug: swiss-post-seguimiento
 published: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 Swiss Post (Die Post, La Poste, La Posta) es el correo nacional de Suiza y reparte también en Liechtenstein. Esta guía está pensada para quien espera en España un paquete desde Suiza, con un apartado más abajo para residentes en Suiza. Sigue tu envío gratis en [Track consignments de post.ch](https://www.post.ch/en/receiving-mail/track-consignments) (en alemán, francés, italiano o inglés) o pegando el código arriba; el número te lo da el remitente o la tienda.
@@ -21,7 +21,7 @@ Copia y pega el código: un dígito equivocado hace que parezca de otro transpor
 
 ## Estados de seguimiento de Swiss Post explicados
 
-En `post.ch` puedes ver los eventos en cuatro idiomas (y en inglés desde Peek en español). Los habituales, en orden:
+En `post.ch` puedes ver los eventos en cuatro idiomas. Los habituales, en orden:
 
 | Swiss Post muestra | Qué significa |
 | --- | --- |

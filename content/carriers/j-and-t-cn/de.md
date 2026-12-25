@@ -3,7 +3,7 @@ title: J&T Express China Sendungsverfolgung: JT-Nummern & Status
 description: Verfolge ein Paket von J&T Express China (极兔速递) in Festlandchina: JT-Nummern, Bedeutung von 已签收 und weiteren Status, letzte 4 Telefonziffern und Peek.
 slug: jt-express-china-sendungsverfolgung
 published: 2026-11-21
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 J&T Express China (`极兔速递`) ist das seit März 2020 aktive Netzwerk von J&T Express in Festlandchina. Eine Nummer von J&T China gehört meist zu einem Paket innerhalb Festlandchinas – etwa einer Online-Bestellung an eine Adresse vor Ort oder an das Lager eines Weiterleiters (*Forwarder*). Verfolge sie im [chinesischen J&T-Tracker](https://www.jtexpress.com.cn/service.html) oder oben im Suchfeld; J&T Chinas eigener Auslandstarif (*J&T International Standard Express*) fliegt ab Festlandchina nur sieben Länder in Südostasien an, sodass eine J&T-China-Nummer bei Bestellungen nach Europa oder Nordamerika lediglich den Vorlauf innerhalb Festlandchinas abdecken kann.
@@ -39,7 +39,7 @@ J&Ts Tracking-Seite verwendet diese Statusbezeichnungen, grob in der Reihenfolge
 | `已退回` | An den Absender zurückgeschickt, samt Rücksendezeit (`退回时间`). | „Zurück an Absender“ |
 | `已取消` | Storniert. | „Handlungsbedarf“ |
 
-Bei Störungen blendet J&Ts Tracker zusätzlich einen Ausnahmehinweis mit J&Ts Erläuterung ein. Peek zeigt diese chinesischen Originalbegriffe, sobald du die letzten vier Telefonziffern hinterlegst; ohne sie erscheinen die Meldungen der Tracking-Dienste.
+Bei Störungen blendet J&Ts Tracker zusätzlich einen Ausnahmehinweis mit J&Ts Erläuterung ein. Peek liest diese Schritte, sobald du die letzten vier Telefonziffern hinterlegst; ohne sie erscheinen die Meldungen der Tracking-Dienste.
 
 **An einen Weiterleiter geschickt?** Dann heißt `已签收`, dass dessen Lager in Festlandchina das Paket entgegengenommen hat – J&Ts Abschnitt ist damit beendet, weiter geht es mit der eigenen Nummer des Weiterleiters.
 
@@ -83,7 +83,7 @@ Da sich `JT` mit 13 Ziffern mit J&T Express in Südostasien überschneidet, kann
 - **Manuell gewählt.** Tippe auf „Ändern“ und wähle J&T Express China unter „Passt zu dieser Nummer“ oder per Suche nach `J&T` bzw. `极兔` unter „Alle Paketdienste“ (oder später über „Paketdienst ändern“, falls ein Paket unter J&T Express gelandet ist).
 - **Per Link.** Ein Link `jtexpress.com.cn/service.html?indexIpt=…` ordnet die Sendung sofort J&T Express China zu („Erkannter Paketdienst“).
 
-**Mit oder ohne letzte 4 Telefonziffern.** Trägst du sie unter „Letzte 4 Ziffern der Telefonnummer“ beim Hinzufügen oder über „Ziffern hinzufügen“ auf der Paketseite ein, speichert Peek sie nur zu diesem Paket, sendet sie ausschließlich an J&T und liest J&Ts eigenen Tracker aus (chinesische Statuswörter, Pekinger Zeit `UTC+8` umgerechnet in deine Zeitzone mit „Uhrzeiten in deiner Zeitzone: …“). Ohne Ziffern (oder bei Nichtübereinstimmung) fragt Peek nacheinander und in wechselnder Reihenfolge Ship24 und 17TRACK ab; „Website von J&T Express China öffnen“ wechselt dann zum antwortenden Dienst, und nennt dieser einen direkt unterstützten Endzusteller samt Nummer, folgt Peek dem Paket ab einem mindestens ebenso aktuellen Scan dort weiter.
+**Mit oder ohne letzte 4 Telefonziffern.** Trägst du sie unter „Letzte 4 Ziffern der Telefonnummer“ beim Hinzufügen oder über „Ziffern hinzufügen“ auf der Paketseite ein, speichert Peek sie nur zu diesem Paket, sendet sie ausschließlich an J&T und liest J&Ts eigenen Tracker aus (Pekinger Zeit `UTC+8` umgerechnet in deine Zeitzone mit „Uhrzeiten in deiner Zeitzone: …“). Ohne Ziffern (oder bei Nichtübereinstimmung) fragt Peek nacheinander und in wechselnder Reihenfolge Ship24 und 17TRACK ab; „Website von J&T Express China öffnen“ wechselt dann zum antwortenden Dienst, und nennt dieser einen direkt unterstützten Endzusteller samt Nummer, folgt Peek dem Paket ab einem mindestens ebenso aktuellen Scan dort weiter.
 
 **Prüftakt und Mitteilungen.** Antwortet J&Ts eigener Tracker, prüft Peek bis zu alle 10 Minuten bei geöffnetem Paket oder am Liefertag mit aktiven Mitteilungen sowie ab 6 Uhr Pekinger Zeit am Tag mit Status „In Zustellung“ bis zu alle 2 Minuten (sonst und nach zwei ruhigen Tagen bzw. 12 Stunden auf „Etikett erstellt“ / „Beim Paketdienst eingegangen“ stündlich). Am Zustelltag prüft Peek nach einigen Stunden ohne Neuigkeiten wieder seltener. Über Tracking-Dienste prüft Peek stündlich, alle 3 Stunden nach einem Tag ohne neuen Schritt und bis zu alle 15 Minuten am Zustelltag bei geöffnetem Paket oder aktiven Mitteilungen. In beiden Fällen prüft Peek nach sieben Tagen ohne Neuigkeiten auf „Etikett erstellt“ alle 6 Stunden. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Wähle bei möglicher Abholstellen-Hinterlegung (`已代收`) „Wichtige Schritte“ oder „Jeden Scan“ statt „Nur die Zustellung“. J&T, den Weiterleiter oder den Händler kontaktieren kann Peek nicht.
 

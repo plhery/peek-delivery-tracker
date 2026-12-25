@@ -83,7 +83,7 @@ If a dispute with a participating store or carrier goes unresolved, Brazilian co
 
 [Peek](/) names J&T Express Brazil straight away for a 15-digit waybill number starting `8880`, `8881` or `99988`, and also recognises pasted tracking links from jtexpress.com.br carrying the waybill number. Picked by hand, Peek accepts only a 15-digit number starting `888` or `99988`. If it guesses a different carrier for one of those, tap "Change" while adding or "Change carrier" on the parcel screen and choose J&T Express Brazil (searching for "J&T Express Brasil" or "J&T Brazil" finds it too); for a code of any other shape, choosing J&T Express Brazil doesn't help.
 
-Peek queries J&T Express Brazil's guest tracking directly and displays the current stage ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Delivery attempted", "Delivered", or "Needs attention" for J&T's problem scan), J&T's Portuguese scan descriptions and timestamps read on Brasília time and displayed in your device's time zone.
+Peek queries J&T Express Brazil's guest tracking directly and displays the current stage ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Delivery attempted", "Delivered", or "Needs attention" for J&T's problem scan), J&T's scan descriptions and timestamps read on Brasília time and displayed in your device's time zone.
 
 Peek checks J&T Express Brazil at most every 30 minutes while you have the parcel open in Peek or on its delivery day with notifications on, out for delivery too, and hourly otherwise; after a failed check it waits an hour. Peek asks no tracking services for J&T Express Brazil: every update comes from J&T's own tracker.
 

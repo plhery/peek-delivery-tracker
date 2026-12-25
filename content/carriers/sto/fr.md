@@ -26,20 +26,20 @@ Les espaces n’ont aucune importance dans Peek.
 
 ## Signification des statuts de suivi STO Express
 
-Chaque scan dans le suivi de STO comporte un type en chinois, une heure à l’heure de Chine (UTC+8) et le nom du site STO ayant effectué le scan. Peek affiche la plupart de ces types en anglais :
+Chaque scan dans le suivi de STO comporte un type en chinois, une heure à l’heure de Chine (UTC+8) et le nom du site STO ayant effectué le scan. Voici comment Peek affiche ces types :
 
 | Scan STO | Dans Peek | Statut dans Peek | Ce que ça veut dire pour toi |
 | --- | --- | --- | --- |
-| `收件` | `Picked up` | Pris en charge | STO a collecté le colis chez l’expéditeur. |
-| `发件` | `Departed`, suivi de `for` et du site suivant quand STO le nomme | En transit | A quitté un site STO pour le suivant. |
-| `到件` | `Arrived` | En transit | Arrivé dans un centre de tri ou une agence. |
+| `收件` | « Récupéré par le transporteur » | Pris en charge | STO a collecté le colis chez l’expéditeur. |
+| `发件` | « A quitté un site du transporteur », ou « En route vers le site suivant » quand STO le nomme | En transit | A quitté un site STO pour le suivant. |
+| `到件` | « Arrivé sur un site du transporteur » | En transit | Arrivé dans un centre de tri ou une agence. |
 | `派件` | « En livraison » | En livraison | Un livreur l’a pris en tournée. |
-| `驿站代收` | `At a parcel station for collection` | Prêt à être retiré | Un point relais (`驿站`) l’a réceptionné pour toi. Va le retirer. |
-| `柜机代收` | `In a parcel locker for collection` | Prêt à être retiré | Placé dans une consigne automatique. Va le retirer. |
+| `驿站代收` | « Prêt à être retiré » | Prêt à être retiré | Un point relais (`驿站`) l’a réceptionné pour toi. Va le retirer. |
+| `柜机代收` | « Prêt à être retiré dans un casier à colis » | Prêt à être retiré | Placé dans une consigne automatique. Va le retirer. |
 | `客户签收` | « Livré » | Livré | Quelqu’un a signé. STO enregistre aussi cela lorsqu’un point relais ou une consigne signe pour le colis. |
 | `签收` | « Livré » | Livré | Signé. |
 
-Certains scans restent en chinois. Un type mentionnant un retour (`退回` ou `退件`) apparaît comme `Return to the sender started` (« À vérifier »). Les scans de livraison qui suivent concernent le trajet retour : `Out for delivery back to the sender`, `In a parcel locker or station on its way back` et `Returned to the sender`.
+Certains scans restent en chinois. Un type mentionnant un retour (`退回` ou `退件`) apparaît comme `Return to the sender started` (« Retour en cours »). Les scans de livraison qui suivent concernent le trajet retour : `Out for delivery back to the sender`, `In a parcel locker or station on its way back` et « Retourné à l’expéditeur ».
 
 **Envoyé vers un transitaire ?** Dans ce cas, `签收` signifie que l’entrepôt du transitaire a signé pour réception et que la part de STO est terminée. Le numéro propre au transitaire prend ensuite le relais.
 

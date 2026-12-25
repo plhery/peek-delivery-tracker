@@ -3,7 +3,7 @@ title: E24 (Metro Supply Chain) Sendungsverfolgung & Kontakt
 description: Verfolge ein Paket von E24 (Metro Supply Chain) in Kanada: Sendungsreferenzen, Lieferdienste, Peek-Status, Paket-Hilfe und Hauptsitz Montreal.
 slug: e24metro-ca-sendungsverfolgung
 published: 2026-11-24
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 **E24** (*Metro E24*, *Metro E24 Solutions*) ist ein kanadischer Zustelldienst. Peek führt ihn auch unter dem Namen **Metro Supply Chain**, einem in Montreal ansässigen Kontraktlogistik-Unternehmen (3PL), dessen eigene Website den Namen E24 nicht verwendet ([metroscg.com](https://www.metroscg.com/)). Metro Supply Chain betreibt 190 Standorte von 6 Ländern aus mit 22,5 Millionen Quadratfuß Lagerfläche und führt jährlich 7 Millionen Zustellungen auf der letzten Meile in Nordamerika durch; zum Angebot gehören E-Commerce- und Direct-to-Consumer-Fulfillment, *White Glove Delivery*, *Last-Mile Delivery*, *Time Critical Logistics* und *Reverse Logistics*. Füge deine 14-stellige E24-Nummer oben ein, mit oder ohne Bindestrich; schlägt Peek E24 nicht vor, wähle **E24** selbst.
@@ -25,7 +25,7 @@ Laut [Metro Supply Chain](https://www.metroscg.com/):
 
 ## Was die E24-Trackingphasen bedeuten
 
-E24 veröffentlicht keine eigene Liste von Trackingstatus. Peek liest E24s eigenen Tracker aus – und Tracking-Dienste, wenn dieser nicht antwortet –, sodass die Scans deren Wortlaut tragen und Peek jedem Scan die dazu passende Phase zuordnet.
+E24 veröffentlicht keine eigene Liste von Trackingstatus. Peek liest E24s eigenen Tracker aus – und Tracking-Dienste, wenn dieser nicht antwortet – und ordnet jedem Scan die dazu passende Phase zu.
 
 ## E24-Paket verspätet, verpasst oder vermisst
 

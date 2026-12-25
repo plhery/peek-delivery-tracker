@@ -3,7 +3,7 @@ title: SpeedPAK śledzenie paczki: statusy, eBay i kto doręcza
 description: Śledź przesyłkę eBay SpeedPAK w Polsce: jak wygląda 28-znakowy numer ES/EE/EX, co oznaczają angielskie statusy, kto doręcza paczkę, cło i z kim pisać.
 slug: speedpak-sledzenie
 published: 2026-11-18
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 SpeedPAK to transgraniczna usługa wysyłkowa dla zamówień z eBay, prowadzona wspólnie z firmą logistyczną Orange Connex głównie dla paczek nadawanych z Chin. Numer przesyłki ma 28 znaków i zaczyna się od `ES`, `EE` lub `EX`: możesz wpisać go na stronie śledzenia Orange Connex ([orangeconnex.com/tracking](https://www.orangeconnex.com/tracking) albo [globalshipping.orangeconnex.de/tracking](https://globalshipping.orangeconnex.de/tracking), gdzie naraz sprawdzisz do 30 numerów) bądź wkleić od razu w pole powyżej. Przy zakupie na eBay numer znajdziesz w historii zakupów obok zamówionego przedmiotu; szczegóły znajdziesz też w naszym poradniku, [jak śledzić zamówienie z eBay](guide:ebay-orders).
@@ -39,7 +39,7 @@ Wyszukiwarka na `orangeconnex.com` działa po angielsku i po chińsku (na niemie
 | `Out for delivery` | W doręczeniu | Wydana kurierowi do doręczenia dzisiaj. |
 | `Delivered` / `Delivered. (…)` | Dostarczona | Doręczona (w nawiasie bywa podane miejsce pozostawienia paczki). |
 
-Kluczowym wpisem w historii jest wiersz przekazania w formie `LM Carrier: [przewoźnik] , LM tracking No.: [numer]` (lub jego chiński odpowiednik z `尾程供应商`): skrót *LM* oznacza *last mile*, czyli przewoźnika doręczającego w twoim kraju wraz z jego własnym numerem. Po tym wpisie SpeedPAK przekazuje komunikaty partnera w jego własnym brzmieniu – na przykład `The item is received by PostNL`, `Item is cleared by customs` i `Arrival at Delivery Post Office` (wszystkie trzy oznaczane w Peek jako „W transporcie”), po nieudanej próbie doręczenia `NOT DELIVERED - TO KEEP DURING THE PRESCRIBED TERM BECAUSE THE ADDRESSEE IS NOT AT HOME LEFT MESSAGE IN THE LETTERBOX` lub `Attempted Delivery: No access` („Próba doręczenia”), a gdy paczka czeka w placówce lub punkcie: `The item is being held, addressee being notified` albo `ITEM ARRIVED AT THE COLLECTION POINT WAITING FOR YOUR COLLECT` („Do odbioru”). Jeśli SpeedPAK prześle chiński opis `货物运输中`, Peek zamienia go na angielskie `In transit` („W transporcie”).
+Kluczowym wpisem w historii jest wiersz przekazania w formie `LM Carrier: [przewoźnik] , LM tracking No.: [numer]` (lub jego chiński odpowiednik z `尾程供应商`): skrót *LM* oznacza *last mile*, czyli przewoźnika doręczającego w twoim kraju wraz z jego własnym numerem. Po tym wpisie SpeedPAK przekazuje komunikaty partnera w jego własnym brzmieniu – na przykład `The item is received by PostNL`, `Item is cleared by customs` i `Arrival at Delivery Post Office` (wszystkie trzy oznaczane w Peek jako „W transporcie”), po nieudanej próbie doręczenia `NOT DELIVERED - TO KEEP DURING THE PRESCRIBED TERM BECAUSE THE ADDRESSEE IS NOT AT HOME LEFT MESSAGE IN THE LETTERBOX` lub `Attempted Delivery: No access` („Próba doręczenia”), a gdy paczka czeka w placówce lub punkcie: `The item is being held, addressee being notified` albo `ITEM ARRIVED AT THE COLLECTION POINT WAITING FOR YOUR COLLECT` („Do odbioru”). Jeśli SpeedPAK prześle chiński opis `货物运输中`, Peek pokazuje go jako „W drodze” („W transporcie”).
 
 Postój przez kilka dni na `Arrived at Destination Hub` albo na wpisie celnym nie jest niczym niezwykłym: Orange Connex uprzedza, że zależnie od miejsca przeznaczenia przewóz do najbliższego lokalnego centrum w regionie może zająć kilka dni.
 
@@ -86,7 +86,7 @@ Orange Connex nie publikuje nazwy jednego stałego przewoźnika dla Polski. Nazw
 
 ### Dlaczego strona śledzenia SpeedPAK otwiera się po chińsku?
 
-Wyszukiwarka na `orangeconnex.com` obsługuje tylko język angielski i chiński – link z twoim numerem może otworzyć się po chińsku, zależnie od języka przeglądarki i ostatniej wizyty, a strona otwarta bezpośrednio startuje po angielsku. Wystarczy przełączyć język w górnym menu strony albo wkleić numer w Peek, który pobiera opisy angielskie (i zamienia chiński status `货物运输中` na `In transit`).
+Wyszukiwarka na `orangeconnex.com` obsługuje tylko język angielski i chiński – link z twoim numerem może otworzyć się po chińsku, zależnie od języka przeglądarki i ostatniej wizyty, a strona otwarta bezpośrednio startuje po angielsku. Wystarczy przełączyć język w górnym menu strony albo wkleić numer w Peek, który pobiera opisy angielskie.
 
 ### Co zrobić, gdy śledzenie SpeedPAK nie zmienia się od tygodnia?
 

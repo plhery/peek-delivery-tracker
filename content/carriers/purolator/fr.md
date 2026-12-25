@@ -3,7 +3,7 @@ title: Purolator suivi : NIC, statuts et livraison manquée
 description: Suivi Purolator en français : où saisir ton NIC ou ta référence, sens des statuts, livraison manquée et cueillette, douanes Canada et service à la clientèle.
 slug: purolator-suivi
 published: 2026-10-15
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Purolator est un transporteur canadien de colis et de fret, détenu à 91 % par Postes Canada. Pour suivre un colis Purolator en français, entre son NIC (numéro d'identification du colis, ou PIN en anglais) ou la référence de suivi de l'expéditeur dans l'outil de repérage de [purolator.com](https://www.purolator.com/fr/), ou colle le NIC dans le champ ci-dessus. Ce numéro vient de l'expéditeur : pour une commande en ligne, il est dans le courriel de confirmation d'expédition de la boutique.
@@ -25,9 +25,9 @@ Un envoi peut aussi recevoir un nouveau NIC en route : l'historique affiche alor
 
 ## Statuts du suivi Purolator : ce qu'ils veulent dire
 
-Sur purolator.com en français, l'outil de repérage affiche les scans en français, sous un statut résumé comme `Livré`. Sur le site en anglais, les mêmes scans sont en anglais : c'est cette version que Peek affiche. Voici les deux, dans l'ordre où un colis les rencontre.
+Sur purolator.com en français, l'outil de repérage affiche les scans en français, sous un statut résumé comme `Livré`. Sur le site en anglais, les mêmes scans sont en anglais : c'est cette version que Peek lit. Voici les deux, dans l'ordre où un colis les rencontre.
 
-| Sur purolator.com/fr | En anglais (dans Peek) | Ce que ça veut dire pour toi |
+| Sur purolator.com/fr | En anglais | Ce que ça veut dire pour toi |
 | --- | --- | --- |
 | `L'expéditeur a créé l'étiquette` | `Shipper created a label` | L'expéditeur a fait l'étiquette. Purolator n'a pas encore le colis. |
 | `Informations de l'étiquette transmises par voie électronique` | `Label information electronically submitted` | Pareil : les données de l'étiquette sont chez Purolator, le colis non. |

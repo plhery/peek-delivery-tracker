@@ -86,7 +86,7 @@ Forza's site header shows Monday to Saturday, 7:00 to 19:00, Central America tim
 
 If Peek doesn't find it, press "Change" and pick Forza Delivery Express under "Fits this number", or under "All carriers" for a guía with nine digits (typing "Forza" finds it). On a parcel you've already added, use "Change carrier". If you pick Forza for a number that isn't FD and six to nine digits, Peek says Forza "doesn’t issue numbers like this one": check the number.
 
-Peek asks Forza's tracker with the guía alone: no phone number or postcode. It shows the status and each line with Forza's Spanish words and time. Forza's lines name no place.
+Peek asks Forza's tracker with the guía alone: no phone number or postcode. It shows the status and each line with its time. Forza's lines name no place.
 
 Forza's times name no time zone: Peek reads them on Guatemala's clock and shows them in your device's. Guatemala, El Salvador and Honduras share that clock (UTC−6, with no summer time), so a scan in any of the three shows at the right time.
 

@@ -90,7 +90,7 @@ DPD ne précise pas si ses conseillers parlent anglais ou français.
 
 Colle le numéro AWB à 11 chiffres dans [Peek](/). D'autres transporteurs partagent ce format, donc Peek interroge les plus probables selon ton pays (région de ton téléphone ou pays de connexion sur le web). Il interroge d'abord les autres transporteurs et les services de suivi, puis DPD Romania, et affiche « DPD Romania a ce colis. » quand DPD connaît le numéro. Si tu vois « pas encore trouvé · Peek continue de vérifier », appuie sur « Changer » et choisis DPD Romania (aussi référencé comme « DPD România », « DPD RO » ou « Dynamic Parcel Distribution »), ou utilise « Changer de transporteur » sur un colis déjà ajouté. Colle-le tout de même : Peek suit plus de 5 500 transporteurs. Les liens de tracking.dpd.ro ou services.dpd.ro/tracking avec `shipmentNumber=`, ainsi que dpdgroup.com/ro/ ou dpd.com/ro/ avec `parcelNumber=`, fonctionnent aussi.
 
-Peek demande à DPD son suivi en anglais et affiche le statut, l'historique dans les mots de DPD avec la ville (et le pays) de chaque scan, la date de livraison prévue pendant le trajet, avec le créneau quand le message Predict de DPD en donne un, et l'heure de livraison. DPD ne fournit ni poids ni expéditeur.
+Peek demande à DPD son suivi en anglais et affiche le statut, l'historique avec la ville (et le pays) de chaque scan, la date de livraison prévue pendant le trajet, avec le créneau quand le message Predict de DPD en donne un, et l'heure de livraison. DPD ne fournit ni poids ni expéditeur.
 
 Quand DPD remet un colis à ACS Courier pour le dernier tronçon (par exemple vers Chypre), il indique ACS et le numéro ACS. Si ce numéro comporte dix chiffres, comme les bordereaux ACS, Peek interroge ACS avec ce numéro et le suit dès qu'ACS affiche un scan au moins aussi récent que le dernier scan DPD. Jusque-là, ou pour un autre format, Peek suit DPD et la fiche indique déjà ACS avec son numéro.
 
@@ -108,7 +108,7 @@ Tant que le colis est ouvert dans Peek, ou le jour de sa livraison avec les noti
 
 ### Peut-on suivre un colis DPD Romania en anglais ?
 
-Oui. Le suivi de DPD dispose d'une version anglaise et Peek affiche les libellés anglais de DPD.
+Oui. Le suivi de DPD dispose d'une version anglaise.
 
 ### Quel est le numéro de téléphone de DPD Romania ?
 

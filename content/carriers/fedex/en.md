@@ -37,7 +37,7 @@ These are scan wordings Peek reads from FedEx, in FedEx's English, roughly in th
 | `Ready for pickup` | Ready for pickup | It's waiting for you at a pickup location. |
 | `Delivered` | Delivered | It's been delivered. |
 | `Shipment exception` | Needs attention | FedEx reports a problem with the shipment. |
-| `Returning to shipper` | Returned to sender | It's going back to the sender. |
+| `Returning to shipper` | Return in progress | It's going back to the sender. |
 
 Peek files `Delivery exception` with failed delivery attempts. The scans can say why: `Customer not available or business closed` means nobody could take the parcel, and `Local delivery restriction - Delivery not attempted` means a local restriction kept the driver from trying. When FedEx flags a parcel as delayed, Peek shows "Needs attention", except while the latest scan is `Package received after FedEx cutoff`: FedEx got the parcel after the day's cutoff, and it leaves on the next business day.
 

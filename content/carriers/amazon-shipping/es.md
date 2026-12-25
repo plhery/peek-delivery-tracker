@@ -3,7 +3,7 @@ title: Amazon Shipping seguimiento: número y qué hacer si no llega
 description: Sigue un paquete de Amazon Shipping enviado por otra tienda: cómo es el número de seguimiento, qué hacer si no llega o llega dañado y con quién hablar.
 slug: amazon-shipping-seguimiento
 published: 2026-10-12
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Amazon Shipping es Amazon repartiendo paquetes para otras empresas: un vendedor que no es Amazon puede enviarte el pedido por la red de Amazon. Lo sigues con su número en el seguimiento público de Amazon Shipping (track.amazon.es para los números españoles). Según ese seguimiento, es el vendedor quien comunica el envío a Amazon Shipping, tanto si pediste en Amazon.es como «en cualquier otra web». Los demás pedidos de Amazon.es se siguen en Mis pedidos.
@@ -22,16 +22,16 @@ Aquí está la trampa: Amazon Logistics, que reparte los pedidos de la propia Am
 
 ## Qué significan los estados de seguimiento de Amazon Shipping
 
-Estos son los escaneos que Peek muestra en un paquete de Amazon Shipping, en el orden habitual. Algunos se quedan en inglés:
+Estos son los escaneos que Peek muestra en un paquete de Amazon Shipping, en el orden habitual:
 
 | Escaneo | Qué significa para ti |
 | --- | --- |
 | `Información del envío recibida` | La tienda ha creado la etiqueta. Amazon aún no tiene el paquete. |
 | `Recogido por el transportista` | Amazon lo ha recogido en la tienda. |
-| `Arrived at sorting center`, `Departed facility` | Ha llegado a un centro de clasificación o ha salido de él. |
-| `Arrived at delivery center` | Está en la estación que reparte en tu zona. |
-| `En reparto` | Va de camino a tu casa. Si justo después aparece `Departed facility`, es la furgoneta que sale de la estación. |
-| `Entregado` | Ha llegado. A veces indica dónde: `Delivered to the letterbox`, por ejemplo, es en el buzón. |
+| `Llegada al centro de clasificación`, `Ha salido de una instalación del transportista` | Ha llegado a un centro de clasificación o ha salido de él. |
+| `Llegada al centro de reparto` | Está en la estación que reparte en tu zona. |
+| `En reparto` | Va de camino a tu casa. Si justo después aparece `Ha salido de una instalación del transportista`, es la furgoneta que sale de la estación. |
+| `Entregado` | Ha llegado. A veces indica dónde, por ejemplo `Entregado en el buzón`. |
 
 Cuando algo va mal:
 
@@ -40,7 +40,7 @@ Cuando algo va mal:
 | `Entrega retrasada` | Va con retraso. |
 | `Problema de entrega` | Amazon intentó entregarlo y no pudo. Dice que volverá a intentarlo. |
 | `Incidencia en el envío` | Hay un problema con la dirección, o el paquete se dañó, se rechazó, se canceló o se perdió. Pregunta a la tienda qué pasa ahora. |
-| `Undeliverable` | Amazon renuncia a esta entrega. Pide a la tienda otro envío o el reembolso. |
+| `Undeliverable` (en inglés) | Amazon renuncia a esta entrega. Pide a la tienda otro envío o el reembolso. |
 | `De vuelta al remitente` | Vuelve a la tienda o ya está allí, normalmente después de `Undeliverable`. |
 
 ## Paquete de Amazon Shipping no entregado o perdido: reclamación

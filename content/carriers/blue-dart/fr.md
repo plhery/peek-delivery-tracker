@@ -3,7 +3,7 @@ title: Suivi Blue Dart : numéros de lettre de transport et statuts
 description: Suivre un envoi Blue Dart : format du numéro à 11 chiffres, sens des statuts comme Shipment Further Connected et suivi avec Peek.
 slug: suivi-blue-dart
 published: 2026-11-22
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 Blue Dart est un transporteur indien : le catalogue de Peek le répertorie pour l'Inde et lit ses scans à l'heure indienne. Un envoi Blue Dart est identifié par un numéro de lettre de transport (*waybill*) à 11 chiffres fourni par l'expéditeur. Pour une commande en ligne, il peut figurer par exemple dans l'e-mail d'expédition de la boutique ou sur ta page de commande. Colle-le dans le champ ci-dessus ou saisis-le sur le suivi de Blue Dart sur bluedart.com. Ce qui suit repose sur ce que le code de Peek connaît du suivi de Blue Dart et sur les pages de Blue Dart.
@@ -35,7 +35,7 @@ Le suivi de Blue Dart affiche l'état actuel de l'envoi puis ses scans, du plus 
 | `Delivery Scheduled For Next Working Day` | Arrivé à l'agence de livraison, mais après l'heure limite du jour : il partira en tournée le jour ouvré suivant. | « En transit » |
 | `Shipment Out For Delivery` | En tournée de livraison. | « En livraison » |
 | `Cnee Refused Id/Otp Not Shared-Incorrect` | Non livré à la suite d'un refus du destinataire (*Cnee*, *consignee*) ou d'une pièce d'identité ou d'un code à usage unique (*OTP*) non communiqué ou incorrect. | « Tentative de livraison » |
-| `Delivery Delayed`, `Delay Caused Beyond Control` | La livraison a du retard ; le second libellé précise que la cause est indépendante de Blue Dart. | « À vérifier » |
+| `Delivery Delayed`, `Delay Caused Beyond Control` | La livraison a du retard ; le second libellé précise que la cause est indépendante de Blue Dart. | « En transit » |
 | `Shipment Delivered` | Livré. | « Livré » |
 | `Shipment Returned Back To Shipper` | L'envoi est retourné chez l'expéditeur. Blue Dart l'affiche comme statut final une fois le retour terminé. | « Retourné à l’expéditeur » |
 
@@ -65,7 +65,7 @@ Pour un remboursement ou un nouvel envoi, ton interlocuteur est la boutique : c'
 
 **Bloqué sur `Pickup Employee Is Out To P/U Shipment`.** Blue Dart n'a pas encore collecté l'envoi chez l'expéditeur. Demande à la boutique quand elle prévoit la remise.
 
-**`Delivery Delayed` ou `Delay Caused Beyond Control`.** Peek affiche « À vérifier ». Si rien ne bouge ensuite, contacte la boutique.
+**`Delivery Delayed` ou `Delay Caused Beyond Control`.** Peek garde « En transit ». Si rien ne bouge ensuite, contacte la boutique.
 
 **Aucune mise à jour depuis des jours.** Lorsqu'un envoi en cours n'a pas eu de nouveau scan depuis quatre jours, Peek le signale avec le jour de ce scan : « Aucune mise à jour depuis lun 12 oct ». Consulte [suivi qui ne bouge plus](guide:tracking-not-updating).
 
@@ -88,7 +88,7 @@ Colle le numéro de lettre de transport dans [Peek](/). Comme plusieurs transpor
 
 Si aucun transporteur ne connaît encore le numéro, ajoute-le tout de même ou choisis Blue Dart toi-même : Peek suit plus de 5 500 transporteurs. Peek ne place Blue Dart dans la liste automatique que lorsque la clé de contrôle est valide. Si la tienne ne l'est pas mais que tu es sûr du numéro, recherche Blue Dart dans la liste des transporteurs : Peek l'interroge quand même. Un lien de suivi bluedart.com contenant le numéro (`trackNo=`) fonctionne aussi : Peek en extrait le numéro et affiche immédiatement Blue Dart (« Transporteur détecté »).
 
-Classé sous Blue Dart, un envoi affiche « En attente de Blue Dart » jusqu'à son premier scan, ou « Numéro de suivi à vérifier » si Blue Dart ne connaît toujours pas le numéro après deux jours ; ajouté sans transporteur, il affiche « Aucun historique de suivi pour le moment ». Peek lit le suivi public de Blue Dart à partir du numéro seul, sans compte : l'état général donné par Blue Dart, puis chaque scan dans les mots de Blue Dart avec son lieu, lu à l'heure indienne. Il affiche la date de livraison estimée quand Blue Dart en donne une. Le lien « Ouvrir le site Blue Dart » sur la page du colis ouvre directement le numéro sur le suivi de Blue Dart.
+Classé sous Blue Dart, un envoi affiche « En attente de Blue Dart » jusqu'à son premier scan, ou « Numéro de suivi à vérifier » si Blue Dart ne connaît toujours pas le numéro après deux jours ; ajouté sans transporteur, il affiche « Aucun historique de suivi pour le moment ». Peek lit le suivi public de Blue Dart à partir du numéro seul, sans compte : l'état général donné par Blue Dart, puis chaque scan avec son lieu, lu à l'heure indienne. Il affiche la date de livraison estimée quand Blue Dart en donne une. Le lien « Ouvrir le site Blue Dart » sur la page du colis ouvre directement le numéro sur le suivi de Blue Dart.
 
 Quand tu gardes le colis ouvert à l'écran, ou le jour de la livraison avec les notifications activées, Peek vérifie jusqu'à toutes les 10 minutes — et jusqu'à toutes les 2 minutes à partir de 6 h (heure locale) le jour où Blue Dart passe l'envoi en livraison — tant que le suivi de Blue Dart répond. Le reste du temps, et après deux jours sans nouvelle (12 heures tant que l'envoi reste en « Étiquette créée » ou « Pris en charge »), Peek vérifie toutes les heures, et toutes les 6 heures après sept jours sans nouvelle sur « Étiquette créée ». Lorsque c'est un service de suivi qui suit l'envoi, Peek vérifie toutes les heures, jusqu'à toutes les 15 minutes le jour de la livraison tant que l'envoi est ouvert ou que les notifications sont activées, et toutes les 3 heures après une journée sans nouveau scan. Lorsque les notifications de l'envoi sont désactivées et que personne n'a ouvert Peek ni son lien depuis une heure, Peek le vérifie toutes les 6 heures, même en cours de livraison. Les notifications sont réglables sur « Chaque scan », « Étapes importantes » ou « Livraison seulement ».
 

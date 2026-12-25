@@ -3,7 +3,7 @@ title: Rastreamento GlobalPost: códigos GP e quem faz a entrega
 description: Rastreie encomendas da GlobalPost: formato dos códigos GP e SDC, significado das etapas de rastreamento, alfândega e quem faz a entrega no seu país.
 slug: globalpost-tracking
 published: 2026-11-26
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 A GlobalPost, parte do grupo Auctane, é um serviço de envios internacionais contratado por vendedores on-line por meio de plataformas como ShipStation e Stamps.com. A encomenda vai primeiro para um centro de expedição da GlobalPost, onde recebe a etiqueta internacional e a declaração aduaneira. Parceiros postais e transportadoras comerciais da GlobalPost assumem o trajeto a partir daí, e um correio ou transportadora no seu país realiza a entrega final. O vendedor fornece o código, normalmente iniciado por `GP`: cole-o na caixa acima. O rastreador próprio da GlobalPost fica em goglobalpost.com/tracking.
@@ -45,7 +45,7 @@ O rastreador da GlobalPost mostra as movimentações da mais recente para a mais
 | `Out for Delivery` | Na rota de entrega de hoje. | "Saiu para entrega" |
 | `Attempted Delivery` | A transportadora tentou entregar, mas ninguém pôde receber. | "Tentativa de entrega" |
 | `Exception, No Action Required` | Ocorrência na entrega local sem necessidade de ação da sua parte. | "Precisa de atenção" |
-| `Delayed, No Action Required` | Em atraso; nada a fazer do seu lado. | "Precisa de atenção" |
+| `Delayed, No Action Required` | Em atraso; nada a fazer do seu lado. | "Em trânsito" |
 | `Delivered` | Entregue. | "Entregue" |
 
 Uma linha pode terminar com um aviso da GlobalPost de que atualizações levam tempo: o texto anterior é o status real. O Peek interpreta outras descrições pelas regras gerais usadas em todas as transportadoras; frases desconhecidas aparecem como escritas.

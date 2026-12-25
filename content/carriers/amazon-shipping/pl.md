@@ -3,7 +3,7 @@ title: Amazon Shipping śledzenie: numer przesyłki, statusy i pomoc
 description: Śledź przesyłkę Amazon Shipping bez konta Amazon: jak wygląda numer PL lub TBA, która wyszukiwarka go zna oraz do kogo zgłosić opóźnienie lub zagubienie.
 slug: amazon-shipping-sledzenie
 published: 2026-11-18
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Paczkę nadaną przez Amazon Shipping sprawdzisz bez logowania na konto Amazon po numerze śledzenia w publicznej wyszukiwarce Amazon Shipping (na przykład `track.amazon.fr`) albo wklejając numer w pole powyżej. Amazon Shipping to usługa dostaw ostatniej mili, za pomocą której Amazon doręcza przesyłki wysyłane przez inne firmy do ich klientów — jak wyjaśnia publiczny tracker Amazon Shipping, zlecenie nadaje sprzedawca niezależnie od tego, czy kupiono towar na Amazonie, czy w innym sklepie internetowym. Zwykłe zamówienia realizowane bezpośrednio przez Amazon śledzi się na koncie w sekcji „Moje zamówienia”.
@@ -23,16 +23,16 @@ Haczyk polega na tym, że [Amazon Logistics](carrier:amazon-logistics), który r
 
 ## Co oznaczają statusy śledzenia Amazon Shipping
 
-Te skany Peek pokazuje przy przesyłce Amazon Shipping, w zwykłej kolejności. Część zostaje po angielsku:
+Te skany Peek pokazuje przy przesyłce Amazon Shipping, w zwykłej kolejności:
 
 | Skan | Co to znaczy dla ciebie |
 | --- | --- |
 | `Otrzymano dane przesyłki` | Sklep utworzył etykietę. Amazon nie ma jeszcze paczki. |
 | `Kurier odebrał przesyłkę` | Amazon odebrał ją od sklepu. |
-| `Arrived at sorting center`, `Departed facility` | Dotarła do sortowni albo z niej wyjechała. |
-| `Arrived at delivery center` | Jest w oddziale, który doręcza w twojej okolicy. |
-| `W doręczeniu` | Jedzie do ciebie. `Departed facility` tuż po tym skanie to furgonetka wyjeżdżająca z oddziału. |
-| `Dostarczona` | Jest na miejscu. Czasem widać gdzie: `Delivered to the letterbox` to na przykład skrzynka na listy. |
+| `Dotarła do sortowni`, `Opuściła oddział przewoźnika` | Dotarła do sortowni albo z niej wyjechała. |
+| `Dotarła do oddziału doręczającego` | Jest w oddziale, który doręcza w twojej okolicy. |
+| `W doręczeniu` | Jedzie do ciebie. `Opuściła oddział przewoźnika` tuż po tym skanie to furgonetka wyjeżdżająca z oddziału. |
+| `Dostarczona` | Jest na miejscu. Czasem widać gdzie: na przykład `Dostarczona do skrzynki pocztowej`. |
 
 Gdy coś idzie nie tak:
 

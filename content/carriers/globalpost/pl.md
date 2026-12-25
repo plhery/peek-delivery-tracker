@@ -3,7 +3,7 @@ title: Śledzenie GlobalPost: numery GP, statusy i doręczenie
 description: Śledź paczkę GlobalPost: jak wyglądają numery GP i SDC, co oznaczają angielskie statusy, czym różnią się usługi, cło w Polsce i śledzenie w Peek.
 slug: sledzenie-globalpost
 published: 2026-11-21
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 GlobalPost, część grupy Auctane, to międzynarodowa usługa wysyłkowa kupowana przez sprzedawców internetowych za pośrednictwem platform takich jak ShipStation oraz Stamps.com (GlobalPost obsługuje ponad 220 krajów i podaje ponad 60 milionów doręczonych przesyłek). Paczka trafia najpierw do centrum wysyłkowego GlobalPost, gdzie otrzymuje międzynarodową etykietę i dokumentację celną, a następnie partnerzy pocztowi i komercyjni przewożą ją za granicę do lokalnej poczty lub firmy kurierskiej w kraju docelowym. Sprzedawca przekazuje ci numer zaczynający się zazwyczaj od `GP` — wklej go w polu powyżej. Oficjalny tracker działa pod adresem `goglobalpost.com/tracking`; w katalogu Peek znajdziesz przewoźnika także pod nazwami `Go GlobalPost`, `GoGlobalPost`, `Global Post`, `Go Global Post` i `GlobalPost UK`.
@@ -45,7 +45,7 @@ Tracker GlobalPost wyświetla skany od najnowszego pod nagłówkami kolejnych dn
 | `Out for Delivery` | Wydana kurierowi do doręczenia w danym dniu. | „W doręczeniu” |
 | `Attempted Delivery` | Nieudana próba doręczenia. | „Próba doręczenia” |
 | `Exception, No Action Required` | Utrudnienie przy doręczeniu w kraju docelowym, które nie wymaga żadnego działania z twojej strony. | „Wymaga uwagi” |
-| `Delayed, No Action Required` | Opóźnienie w trasie niewymagające reakcji odbiorcy. | „Wymaga uwagi” |
+| `Delayed, No Action Required` | Opóźnienie w trasie niewymagające reakcji odbiorcy. | „W transporcie” |
 | `Delivered` | Doręczona (albo zwrócona do nadawcy — patrz niżej). | „Dostarczona” |
 
 Wpis może kończyć się uwagą GlobalPost, że aktualizacje mogą zająć trochę czasu: Peek odczytuje status przed tą uwagą, zachowując pełny opis, a wpis rejestracyjny dodany już po ruszeniu paczki nie cofa statusu. Pozostałe komunikaty przechodzą przez ogólne reguły Peek.

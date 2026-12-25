@@ -44,7 +44,7 @@ ECMS:n seuranta pyytää sinua ensin läpäisemään kuvatarkistuksen ("Security
 | `Shipment completed customs clearance process.` | Tuontitulli on päästänyt paketin läpi. | "In transit" |
 | `Shipment arrived at destination facility`, `Parcel at destination facility, ready for next step`, `Parcel Weight` | Kohdemaan toimipisteessä, jossa paketti punnitaan ja odottaa paikallista kuljetusyhtiötä. | "In transit" |
 | `Shipment is tendering to third party carrier for final delivery.` | ECMS luovuttaa paketin paikalliselle kuljetusyhtiölle, joka toimittaa sen. Tämän numero voi näkyä tästä eteenpäin. | "In transit" |
-| `Return to origin` | Ongelma kohdetoimipisteessä, ei aina palautus: Peekin koodissa olevassa historiassa paikallinen kuljetusyhtiö otti paketin seuraavana päivänä ja toimitus jatkui. | "Needs attention" |
+| `Return to origin` | Ongelma kohdetoimipisteessä, ei aina palautus: Peekin koodissa olevassa historiassa paikallinen kuljetusyhtiö otti paketin seuraavana päivänä ja toimitus jatkui. | "Return in progress" |
 | `Local carrier has accepted package for final delivery` | Paikallinen kuljetusyhtiö on vastaanottanut paketin. | "In transit" |
 | `Shipment is in Transit within the carrier‘s network`, `Parcel in transit during last mile delivery` | Liikkuu paikallisen kuljetusyhtiön verkostossa ECMS:n välittämänä. Jälkimmäinen rivi voi toistua myöhempinä päivinä. | "In transit" |
 | `Shipment is out for delivery.` | Jakelukierroksella. | "Out for delivery" |

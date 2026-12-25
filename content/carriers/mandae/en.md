@@ -23,7 +23,7 @@ Spaces, dashes and lower case don't matter when you paste the code into Peek.
 
 ## Mandaê / Rastreaê tracking statuses explained
 
-Rastreaê publishes short scan titles in Portuguese (`descricao`) together with an overall order state (`situacaoEncomenda`). Peek keeps Mandaê's original Portuguese wording and maps each scan or state to a standard stage:
+Rastreaê publishes short scan titles in Portuguese (`descricao`) together with an overall order state (`situacaoEncomenda`). Peek maps each scan or state to a standard stage:
 
 | Mandaê / Rastreaê shows | What it means for you | Peek shows |
 | --- | --- | --- |
@@ -37,7 +37,7 @@ Rastreaê publishes short scan titles in Portuguese (`descricao`) together with 
 | `Aguardando retirada` | Waiting for the recipient to collect the parcel. | "Ready for pickup" |
 | `Entrega realizada` / `Entregue` | Delivered to your address. | "Delivered" |
 | `Devolvida` / `Devolvida para remetente` | Returned back to the sender. | "Returned to sender" |
-| `Em devolução` / `Não coletada` / `Extraviada` / `Cancelada` / `Bloqueada` | Exception state — returning in progress, not collected, lost, cancelled or blocked. Contact the online store. | "Needs attention" |
+| `Em devolução` / `Não coletada` / `Extraviada` / `Cancelada` / `Bloqueada` | Exception state — returning in progress, not collected, lost, cancelled or blocked. Contact the online store. | "Needs attention" (`Em devolução`: "Return in progress") |
 
 Finished, pickup and exception order states (`Entregue`, `Aguardando retirada`, `Devolvida`, `Devolvida para remetente`, `Em devolução`, `Não coletada`, `Extraviada`, `Cancelada`, `Bloqueada`) take precedence even when no scan carries that stage; early states (`Nova`, `Aguardando postagem`, `Coletada`, `Enviada`) apply only when no scan maps to a stage, and generic states (`Pendente`, `Em Processamento`, `Expirada`) leave the stage to the scans.
 
@@ -69,7 +69,7 @@ As read on 28 November 2026, Mandaê's [website](https://www.mandae.com.br/) (`M
 - **A Rastreaê or Mandaê tracking link:** Paste a `rastreae.com.br/resultado/…` or `app.mandae.com.br/rastreamento/…` link into [Peek](/). Peek selects Mandaê straight away and extracts the tracking code automatically.
 - **A bare tracking code:** Paste your code (for example `MND48291736`, invented). Because Mandaê codes have no single fixed prefix, Peek asks no carrier about the code and does not assign Mandaê automatically ("Peek will look it up after you add it.") — tap "Change" (or "Change carrier" on the parcel screen) and select Mandaê.
 
-Peek queries Rastreaê directly in a browser session and displays the stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Ready for pickup", "Delivered", "Needs attention", "Returned to sender"), the original Portuguese scan titles with exact timestamps, the promised arrival date (`dataChegadaVendida`) while the parcel is still open, and Mandaê's canonical tracking code if you looked up the parcel using a partner carrier's code. To see which partner carrier received it, tap "Open the Mandaê website", which opens your parcel directly on `rastreae.com.br`.
+Peek queries Rastreaê directly in a browser session and displays the stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Ready for pickup", "Delivered", "Needs attention", "Returned to sender"), the scans with exact timestamps, the promised arrival date (`dataChegadaVendida`) while the parcel is still open, and Mandaê's canonical tracking code if you looked up the parcel using a partner carrier's code. To see which partner carrier received it, tap "Open the Mandaê website", which opens your parcel directly on `rastreae.com.br`.
 
 While Mandaê has no scans for your code yet, Peek shows "Waiting for Mandaê" and keeps checking; after two days not found, Peek shows "Check the tracking number". Because Mandaê lookups run through a browser session, Peek checks up to every 10 minutes while you have the parcel open or on delivery day with notifications on (every 5 minutes when out for delivery today from 06:00 on the carrier's clock, while Mandaê's own tracker answers), and hourly otherwise. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". Through tracking services alone, it checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." A shipment still on "Label created" gets neither note: Peek says "The sender hasn’t handed it to Mandaê yet."
 

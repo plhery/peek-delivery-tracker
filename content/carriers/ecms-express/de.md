@@ -28,7 +28,7 @@ Kein anderer Paketdienst in Peeks Katalog verwendet diese Muster. Leerzeichen un
 
 ## ECMS-Express-Tracking-Status erklärt
 
-Auf `ecmsglobal.com` verlangt der Tracker zunächst eine Bildprüfung (*Security verification*: *Enter the characters shown below to continue tracking.*), fasst die Sendung dann unter einem von acht Statusbegriffen zusammen (von *Shipment Information Received* bis *Delivered* oder *Exception*) und listet die Scans absteigend mit Datum, Uhrzeit und Ort auf. Peek zeigt jeden Scan im Wortlaut des ECMS-Datensatzes. In der Reihenfolge des Verlaufs:
+Auf `ecmsglobal.com` verlangt der Tracker zunächst eine Bildprüfung (*Security verification*: *Enter the characters shown below to continue tracking.*), fasst die Sendung dann unter einem von acht Statusbegriffen zusammen (von *Shipment Information Received* bis *Delivered* oder *Exception*) und listet die Scans absteigend mit Datum, Uhrzeit und Ort auf. In der Reihenfolge des Verlaufs:
 
 | ECMS-Eintrag | Was das für dein Paket bedeutet | Peek zeigt |
 | --- | --- | --- |
@@ -44,14 +44,14 @@ Auf `ecmsglobal.com` verlangt der Tracker zunächst eine Bildprüfung (*Security
 | `Shipment completed customs clearance process.` | Der Einfuhrzoll hat die Sendung freigegeben. | „Unterwegs“ |
 | `Shipment arrived at destination facility`, `Parcel at destination facility, ready for next step`, `Parcel Weight` | Im Zieldepot angekommen, gewogen und bereit für die Übergabe an den lokalen Zusteller. | „Unterwegs“ |
 | `Shipment is tendering to third party carrier for final delivery.` | ECMS übergibt das Paket an den lokalen Zusteller; ab hier kann dessen eigene Sendungsnummer erscheinen. | „Unterwegs“ |
-| `Return to origin` | Störungsmeldung im Zieldepot – nicht zwingend eine echte Rücksendung: In einem in Peeks Code hinterlegten Verlauf übernahm der lokale Zusteller das Paket am Folgetag und stellte es normal zu. | „Handlungsbedarf“ |
+| `Return to origin` | Störungsmeldung im Zieldepot – nicht zwingend eine echte Rücksendung: In einem in Peeks Code hinterlegten Verlauf übernahm der lokale Zusteller das Paket am Folgetag und stellte es normal zu. | „Rücksendung läuft“ |
 | `Local carrier has accepted package for final delivery` | Der lokale Zusteller hat das Paket übernommen. | „Unterwegs“ |
 | `Shipment is in Transit within the carrier‘s network`, `Parcel in transit during last mile delivery` | Weitertransport im Netz des lokalen Zustellers laut ECMS-Weiterleitung (die zweite Meldung kann an Folgetagen erneut auftauchen). | „Unterwegs“ |
 | `Shipment is out for delivery.` | Auf dem Zustellfahrzeug. | „In Zustellung“ |
 | `Available for pickup` | Der lokale Zusteller hält das Paket zur Abholung bereit. | „Abholbereit“ |
 | `Shipment delivered to customer` | Zugestellt. | „Zugestellt“ |
 
-**Chinesische Zeilen.** Manche Sendungsverläufe liefern diese Schritte auf Chinesisch; Peek zeigt den chinesischen Wortlaut und ordnet ihm dieselbe Stufe zu wie dem englischen Gegenstück: `发货预报已收到，正在等待货物到达我们的始发站仓库` („Etikett erstellt“), `干线航班起飞` und `干线航班已到达` („Unterwegs“), `货物已进入清关流程` („Beim Zoll“), `货物已清关放行`, `货物已到达目的站仓库` und `货物出库前往配送中心安排最终派送` („Unterwegs“).
+**Chinesische Zeilen.** Manche Sendungsverläufe liefern diese Schritte auf Chinesisch; Peek ordnet ihnen dieselbe Stufe zu wie dem englischen Gegenstück: `发货预报已收到，正在等待货物到达我们的始发站仓库` („Etikett erstellt“), `干线航班起飞` und `干线航班已到达` („Unterwegs“), `货物已进入清关流程` („Beim Zoll“), `货物已清关放行`, `货物已到达目的站仓库` und `货物出库前往配送中心安排最终派送` („Unterwegs“).
 
 **Uhrzeiten.** ECMS versieht eigene Scans mit der Ortszeit und dem UTC-Versatz der jeweiligen Station, und Peek übernimmt diesen Versatz unverändert. Weitergeleitete Scans des lokalen Zustellers tragen den Versatz null: Peek liest sie als UTC-Zeitpunkt, außer ein Scan dieses Partner-Feeds läge damit mehr als zehn Minuten nach dem Speicherzeitpunkt bei ECMS – dann behandelt Peek diese Angaben als Ortszeit des jeweiligen Ortes. Eine exakt auf Mitternacht gestempelte Flugzeile (`Flight departure`, `Flight arrival`) nennt nur den Flugtag und erscheint in Peek ohne Uhrzeit. Siehe auch [Paket aus China verfolgen](guide:tracking-from-china).
 

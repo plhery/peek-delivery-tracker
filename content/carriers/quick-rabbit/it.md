@@ -24,7 +24,7 @@ Un codice sconosciuto al sistema restituisce `Paquete no encontrado` («Pacco no
 
 La pagina di tracciamento Quick Rabbit si apre in spagnolo (sono disponibili anche inglese e cinese). Ecco le diciture spagnole, accompagnate dalla riga inglese e dallo stato mostrato da Peek, approssimativamente nell’ordine in cui compaiono:
 
-| Quick Rabbit indica | In Peek: riga, stato | Cosa significa per te |
+| Quick Rabbit indica | Riga in inglese, stato in Peek | Cosa significa per te |
 | --- | --- | --- |
 | `Documentado`, `Creado` | `Documented`, `Created`: Etichetta creata | Il negozio ha registrato il pacco. Quick Rabbit non lo ha ancora preso in carico. |
 | `Ingresó a Centro de Clasificación`, `Salió de Centro de Clasificación` | `Entered Sorting Center`, `Left Sorting Center`: In transito | Entrato e poi uscito dal centro di smistamento Quick Rabbit. |
@@ -43,7 +43,7 @@ La pagina di tracciamento Quick Rabbit si apre in spagnolo (sono disponibili anc
 | `Potencialmente perdido` | `Under investigation`: Da controllare | Quick Rabbit sta verificando dove si trovi il pacco. Potrebbe essere ancora in transito. |
 | `Paquete perdido`, `No localizado` | `Lost Package`, `Not located`: Da controllare | Smarrito, oppure non trovato dove dovrebbe essere. |
 | `Incidencia logística` | `Logistics incident`: Da controllare | Un problema di consegna. La nota di Quick Rabbit dice «Puede solicitar el reembolso» (puoi chiedere il rimborso) mentre il team esamina il caso. |
-| `Preparado para Devolución`, `Devolución tras intentos estándar`, `Devuelto al Remitente` | `Prepared for Return`, `Return after standard attempts`: In viaggio di ritorno al mittente; `Returned to Sender`: Restituito al mittente | In rientro verso il negozio, ad esempio dopo i tentativi previsti, poi tornato al mittente. |
+| `Preparado para Devolución`, `Devolución tras intentos estándar`, `Devuelto al Remitente` | `Prepared for Return`, `Return after standard attempts`: Restituzione in corso; `Returned to Sender`: Restituito al mittente | In rientro verso il negozio, ad esempio dopo i tentativi previsti, poi tornato al mittente. |
 
 Alcune righe sono soltanto annotazioni: `Cliente Solicitó Cambio de Dirección` (hai chiesto un cambio di indirizzo), `No Se Pudo Contactar al Cliente` (Quick Rabbit non è riuscito a contattarti), `Almacén - Esperando Gestión de Cliente` (trattenuto in magazzino in attesa che l’assistenza risolva un’anomalia). `Primer Intento de Entrega desde Almacén` segnala che un tentativo è stato pianificato, non il suo esito. Peek elenca queste righe senza cambiare lo stato del pacco.
 
@@ -80,7 +80,7 @@ Il modulo sulla pagina contatti è destinato alle aziende che richiedono un prev
 
 [Peek](/) riconosce un codice Quick Rabbit dalla sua forma: `PKG`, tre cifre, la data a otto cifre e nove cifre, oppure il codice più lungo `PKG…ES…`, maiuscolo o minuscolo e anche con spazi. Un riferimento `WT` di 16 cifre da solo non basta: Peek interroga Quick Rabbit e mostra «Quick Rabbit ha questo pacco.» quando conosce il numero; se non lo conosce, Peek consulta anche i servizi di tracciamento e continua a controllare dopo l’aggiunta del pacco. Per un riferimento di altro formato, incollalo comunque (Peek segue più di 5.500 corrieri), premi «Cambia» e seleziona Quick Rabbit. Per un riferimento, Peek mostra poi il codice `PKG` sotto «Quick Rabbit lo traccia con il numero». Funziona anche un link di tracciamento Quick Rabbit con `ref=`.
 
-Peek legge direttamente il tracker di Quick Rabbit: stato, cronologia nelle righe inglesi riportate sopra e ora di consegna, letti sull’ora di Madrid e mostrati nel fuso orario del tuo dispositivo. Quick Rabbit non indica luoghi, quindi non c’è mappa. Peek non passa il pacco a Citibox: i passaggi dell’armadietto sono le righe stesse di Quick Rabbit.
+Peek legge direttamente il tracker di Quick Rabbit: stato, cronologia e ora di consegna, letti sull’ora di Madrid e mostrati nel fuso orario del tuo dispositivo. Quick Rabbit non indica luoghi, quindi non c’è mappa. Peek non passa il pacco a Citibox: i passaggi dell’armadietto sono le righe stesse di Quick Rabbit.
 
 Mentre tieni il pacco aperto in Peek, oppure il giorno della consegna con le notifiche attive, Peek controlla fino a ogni 10 minuti, e fino a ogni 2 minuti dalle 6:00 ora di Madrid nel giorno in cui Quick Rabbit scansiona il pacco in consegna, finché il tracciamento di Quick Rabbit risponde (tramite i soli servizi di tracciamento, ogni ora, ogni 3 ore dopo un giorno senza novità e fino a ogni 15 minuti quel giorno); altrimenti ogni ora. Nel giorno della consegna, dopo qualche ora senza novità, Peek controlla meno spesso. Dopo due giorni senza novità (12 ore mentre il pacco mostra ancora «Etichetta creata» o «Preso in carico»), Peek controlla ogni ora, e dopo sette giorni senza novità su «Etichetta creata», ogni 6 ore. Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna.
 

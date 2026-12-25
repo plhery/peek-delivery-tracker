@@ -73,7 +73,7 @@ Za internet porudžbinu prvo kontaktirajte prodavnicu koja je ugovorila dostavu.
 
 13-cifreni broj sam po sebi ne pripada isključivo Correos de Chile. Ipak ga nalepite: Peek prati preko 5.500 prevoznika. Ako ga dodate bez prevoznika, Peek pita servise za praćenje („Checking tracking services…“) i druge 13-cifrene prevoznike poput Econt ili Ozon — ali nikad Correos de Chile. Pod Correos de Chile ga svrstava samo ako ga servis za praćenje navede kao jedinog prevoznika sa datiranim koracima. Zato, ako prodavnica kaže Correos de Chile, kliknite „Change“ i izaberite ga pod „Fits this number“ ili upotrebite „Change carrier“ za već dodati paket. Broj druge pošte, kao onaj sa `CN`, ne pripada Correos de Chile: ako ga ručno izaberete, Peek kaže da „doesn’t issue numbers like this one“.
 
-Zaveden pod Correos de Chile, paket prikazuje „Waiting for Correos de Chile“ do prvog koraka. Peek potom čita sistem Correos de Chile i prikazuje poznate redove na španskom sa nazivom pošte pod svojim fazama („Received by carrier“, „At customs“). Vremena Correos de Chile nemaju vremensku zonu: Peek ih čita po lokalnom satu navedene pošte ili okolnih koraka. Kad sistem Correos de Chile ne odgovori, Peek pita servise za praćenje (prvo 17TRACK) i prikazuje njihovu verziju.
+Zaveden pod Correos de Chile, paket prikazuje „Waiting for Correos de Chile“ do prvog koraka. Peek potom čita sistem Correos de Chile i prikazuje poznate redove sa nazivom pošte pod svojim fazama („Received by carrier“, „At customs“). Vremena Correos de Chile nemaju vremensku zonu: Peek ih čita po lokalnom satu navedene pošte ili okolnih koraka. Kad sistem Correos de Chile ne odgovori, Peek pita servise za praćenje (prvo 17TRACK) i prikazuje njihovu verziju.
 
 Kad pratite `CL` broj izvan Čilea, Peek istim brojem pita i poštu vaše zemlje: USPS iz SAD, Royal Mail iz UK (Parcelforce za brojeve na E), An Post iz Irske, Canada Post, Australia Post, NZ Post, [DHL](carrier:dhl) iz Nemačke, [La Poste](carrier:la-poste) iz Francuske, [Correos](carrier:correos-spain) iz Španije, [Correios](carrier:correios-br) iz Brazila i pošte ostalih zemalja EU (PostNL samo uz vaš poštanski broj), kao i Argentine i Perua. Prelazi na tu poštu čim pokaže korak najmanje jednako nov kao najnoviji kod Correos de Chile, uz čuvanje prethodne istorije. Iz Meksika ili Kine ne pita drugu poštu. Obrnuto, Peek ne može tražiti paket poslat u Čile pod brojem druge pošte na sistemu Correos de Chile, već ga prati kod pošte koja ga je numerisala.
 
@@ -83,7 +83,7 @@ Dok je paket otvoren u Peeku, ili na dan dostave sa uključenim obaveštenjima, 
 
 ### Kako da pratim paket Correos de Chile i razumem statuse?
 
-Nalepite broj u Peek iznad. Redovi ostaju na španskom, ali Peek svaki prepoznati sken svrstava u jasne faze, a gornja tabela objašnjava svaku formulaciju.
+Nalepite broj u Peek iznad. Peek svaki prepoznati sken svrstava u jasne faze, a gornja tabela objašnjava svaku formulaciju.
 
 ### Šta znači „ENVÍO EN PROCESO DE INTERNACIÓN AL PAÍS“ kod Correos de Chile?
 

@@ -37,7 +37,7 @@ O Rastreaê mostra títulos curtos em português (`descricao`) junto com a situa
 | `Aguardando retirada` | Disponível aguardando retirada pelo destinatário. | "Pronta para retirada" |
 | `Entrega realizada` / `Entregue` | Entregue no endereço informado. | "Entregue" |
 | `Devolvida` / `Devolvida para remetente` | Devolvida ao remetente (loja). | "Devolvida ao remetente" |
-| `Em devolução` / `Não coletada` / `Extraviada` / `Cancelada` / `Bloqueada` | Ocorrência na entrega — processo de devolução, não coletada, extraviada, cancelada ou bloqueada. Fale com a loja. | "Precisa de atenção" |
+| `Em devolução` / `Não coletada` / `Extraviada` / `Cancelada` / `Bloqueada` | Ocorrência na entrega — processo de devolução, não coletada, extraviada, cancelada ou bloqueada. Fale com a loja. | "Precisa de atenção" (`Em devolução`: "Devolução em andamento") |
 
 Situações finais, de retirada ou de ocorrência (`Entregue`, `Aguardando retirada`, `Devolvida`, `Devolvida para remetente`, `Em devolução`, `Não coletada`, `Extraviada`, `Cancelada`, `Bloqueada`) prevalecem mesmo quando nenhuma movimentação traz essa etapa; situações iniciais (`Nova`, `Aguardando postagem`, `Coletada`, `Enviada`) só definem a etapa quando nenhuma movimentação se encaixa em uma fase, e situações genéricas (`Pendente`, `Em Processamento`, `Expirada`) deixam a etapa para o histórico de movimentações.
 

@@ -3,7 +3,7 @@ title: Ekart pakket volgen: tracking-ID's, statussen en RTO
 description: Volg een Ekart Logistics-pakket in India: formaat van de 14-tekens tracking-ID, betekenis van InscannedAtDH, undelivered_attempted en RTO, en contact.
 slug: ekart-pakket-volgen
 published: 2026-12-05
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Volg een Ekart-pakket (eKart Logistics) in India door de 14-tekens tracking-ID (drie letters, `C`, `P` of `R` en tien cijfers — zoals `FMPP…`) in het vak hierboven te plakken of op ekartlogistics.in. Haal de tracking-ID (niet het bestelnummer van de winkel) uit het verzendbericht van de verkoper. Toont de tracking `InscannedAtDH`, dan is je pakket bij het bezorgcentrum voordat het op bezorging gaat; `ShipmentRtoConfirmed` of `Marked RTO` betekent dat het teruggaat naar de verkoper — neem eerst contact op met de winkel of marktplaats, want Ekart vermeldt geen telefoonnummer voor ontvangers.
@@ -42,9 +42,9 @@ De tracker van Ekart toont bij elke scan een datum, een tijd en een stad. Sommig
 | `undelivered_unattempted` | De bezorgrit eindigde zonder poging. | "Delivery attempted" |
 | `Unsuccessful` en een reden, zoals `Unsuccessful Unable to attempt delivery due to operational issues` of `Unsuccessful Undelivered. (Rescheduled to: …)` | De bezorgrit van die dag eindigde zonder levering, in woorden. Een datum na `Rescheduled to:` is de dag van de volgende poging. Een `Unsuccessful`-regel over ophalen wordt niet zo gelezen. | "Delivery attempted" |
 | `PickupCancel` | De ophaling is geannuleerd voordat het pakket het netwerk van Ekart binnenkwam. | "Needs attention" |
-| `ShipmentRtoConfirmed` | De retour naar de verkoper (RTO) is bevestigd: het pakket gaat terug. | "Needs attention" |
-| `Marked RTO: ORDER_REJECT` | In woorden, na bezorgritten zonder levering: het pakket is gemarkeerd voor retour naar de verkoper, met de reden na de dubbele punt. Latere regels zijn de terugweg. | "Needs attention" |
-| `RtoExpected`, `RtoReceived`, `ReturnInscanned` | Op weg terug naar de verkoper. | "In transit" |
+| `ShipmentRtoConfirmed` | De retour naar de verkoper (RTO) is bevestigd: het pakket gaat terug. | "Return in progress" |
+| `Marked RTO: ORDER_REJECT` | In woorden, na bezorgritten zonder levering: het pakket is gemarkeerd voor retour naar de verkoper, met de reden na de dubbele punt. Latere regels zijn de terugweg. | "Return in progress" |
+| `RtoExpected`, `RtoReceived`, `ReturnInscanned` | Op weg terug naar de verkoper. | "Return in progress" |
 
 **RTO.** Peek leest `ShipmentRtoConfirmed`, een regel met `Marked RTO` of elke regel waarvan de code begint met `Rto` of `Return` als het begin van de retour naar de verkoper: die regel en elke latere regel horen bij de terugweg. `InscannedAtDH` betekent dan de hub van de verkoper, niet de jouwe, en een latere `Delivered` betekent dat het pakket de verkoper bereikte: Peek toont het als "Returned to sender", niet "Delivered". Meer in [wat trackingstatussen betekenen](guide:tracking-statuses).
 

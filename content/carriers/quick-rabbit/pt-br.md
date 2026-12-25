@@ -22,28 +22,28 @@ Um código que o rastreador não reconhece exibe `Paquete no encontrado` ("Encom
 
 ## O que significam os status de rastreamento da Quick Rabbit
 
-A página de rastreamento da Quick Rabbit abre em espanhol (há também inglês e chinês). Estas são as linhas em espanhol, com a linha em inglês e o status mostrados pelo Peek, aproximadamente na ordem em que a encomenda passa por elas:
+A página de rastreamento da Quick Rabbit abre em espanhol (há também inglês e chinês). Estas são as linhas em espanhol, com a linha e o status mostrados pelo Peek, aproximadamente na ordem em que a encomenda passa por elas:
 
 | A Quick Rabbit diz | No Peek: linha e status | O que significa para você |
 | --- | --- | --- |
 | `Documentado`, `Creado` | `Documented`, `Created`: Etiqueta criada | A loja registrou a encomenda. A Quick Rabbit ainda não a recebeu. |
 | `Ingresó a Centro de Clasificación`, `Salió de Centro de Clasificación` | `Entered Sorting Center`, `Left Sorting Center`: Em trânsito | Entrada e saída no centro de triagem da Quick Rabbit. |
-| `Tránsito a almacén local`, `Recibido en Almacén`, `En Almacén Local` | `Transit to local warehouse`, `Received at Warehouse`, `Local Warehouse`: Em trânsito | A caminho do depósito local que atende sua região e chegada lá. |
+| `Tránsito a almacén local`, `Recibido en Almacén`, `En Almacén Local` | `Transit to local warehouse`, `Chegou a uma unidade da transportadora`, `Local Warehouse`: Em trânsito | A caminho do depósito local que atende sua região e chegada lá. |
 | `Listo para Asignación de Ruta` | `Ready for Route Assignment`: Em trânsito | Separada na caixa de entrega, aguardando atribuição à rota de um entregador. |
-| `Repartidor Tiene el Paquete`, `En Reparto` | `Driver Has Package`, `In Delivery`: Saiu para entrega | Está com o entregador em rota. |
-| `Entregado al Destinatario`, `Entregado a Vecino`, `Entregado al Portero`, `Entregado en Buzón`, `Entregado en Recepción`, `Entregado a Compañero de Piso` | `Delivered to Recipient`, `Delivered to Neighbor` etc.: Entregue | Entregue a você, a um vizinho, ao porteiro, na caixa de correio, na recepção ou a um colega de moradia. |
+| `Repartidor Tiene el Paquete`, `En Reparto` | Saiu para entrega | Está com o entregador em rota. |
+| `Entregado al Destinatario`, `Entregado a Vecino`, `Entregado al Portero`, `Entregado en Buzón`, `Entregado en Recepción`, `Entregado a Compañero de Piso` | `Entregue`, `Delivered to Neighbor` etc.: Entregue | Entregue a você, a um vizinho, ao porteiro, na caixa de correio, na recepção ou a um colega de moradia. |
 | `Entrega Citibox Iniciada` | `Citibox Delivery Initiated`: Saiu para entrega | O entregador está levando o pacote a um armário Citibox. |
 | `Depositado en Citibox` | `Deposited in Citibox`: Pronta para retirada | Está no armário, aguardando você. |
 | `Retirado de Citibox` | `Retrieved from Citibox`: Entregue | Você retirou o pacote do armário. |
 | `Almacenamiento Citibox Expirado` | `Citibox Storage Expired`: Precisa de atenção | O tempo de guarda no armário venceu. |
 | `En Camino a Punto de Recogida`, depois `En Punto de Recogida` ou `Listo para Recoger` | `En Route to Pickup Store` (Em trânsito), depois `At Pickup Store` ou `Ready for Pickup`: Pronta para retirada | A caminho do ponto de retirada e, depois, aguardando lá. |
-| `Destinatario Ausente`, `Primera Ausencia`, `Segunda Ausencia`, `Tiempo Insuficiente`, `Fuera de Horario` | `Recipient Absent`, `First Absence`, `Second Absence`, `Insufficient Time`, `Outside Delivery Hours`: Tentativa de entrega | Não havia ninguém em casa, ou o entregador ficou sem tempo ou chegou fora do horário de serviço. |
+| `Destinatario Ausente`, `Primera Ausencia`, `Segunda Ausencia`, `Tiempo Insuficiente`, `Fuera de Horario` | `Tentativa de entrega: destinatário ausente`, `First Absence`, `Second Absence`, `Insufficient Time`, `Outside Delivery Hours`: Tentativa de entrega | Não havia ninguém em casa, ou o entregador ficou sem tempo ou chegou fora do horário de serviço. |
 | `Dirección Incorrecta`, `Dirección Incompleta`, `Destinatario Desconocido` | `Incorrect Address`, `Incomplete Address`, `Unknown Recipient`: Tentativa de entrega | O entregador não conseguiu entregar no endereço: corrija-o (veja abaixo). |
 | `Entrega Rechazada` | `Delivery Rejected`: Tentativa de entrega | A encomenda foi recusada na entrega. |
 | `Potencialmente perdido` | `Under investigation`: Precisa de atenção | A Quick Rabbit está verificando onde está o pacote. Ele ainda pode estar em trânsito. |
 | `Paquete perdido`, `No localizado` | `Lost Package`, `Not located`: Precisa de atenção | Extraviado ou não encontrado onde deveria estar. |
 | `Incidencia logística` | `Logistics incident`: Precisa de atenção | Problema na entrega. A nota da Quick Rabbit diz "Puede solicitar el reembolso" (você pode pedir reembolso) enquanto a equipe analisa o caso. |
-| `Preparado para Devolución`, `Devolución tras intentos estándar`, `Devuelto al Remitente` | `Prepared for Return`, `Return after standard attempts`: A caminho de volta ao remetente; `Returned to Sender`: Devolvida ao remetente | Voltando para a loja, por exemplo após as tentativas padrão, e depois entregue de volta lá. |
+| `Preparado para Devolución`, `Devolución tras intentos estándar`, `Devuelto al Remitente` | `Prepared for Return`, `Return after standard attempts`: Devolução em andamento; depois, Devolvida ao remetente | Voltando para a loja, por exemplo após as tentativas padrão, e depois entregue de volta lá. |
 
 Algumas linhas são apenas observações: `Cliente Solicitó Cambio de Dirección` (você pediu mudança de endereço), `No Se Pudo Contactar al Cliente` (a Quick Rabbit não conseguiu contato com você), `Almacén - Esperando Gestión de Cliente` (retida no depósito até o atendimento resolver uma ocorrência). `Primer Intento de Entrega desde Almacén` informa que uma tentativa foi agendada, não o resultado. O Peek lista essas linhas sem alterar o status da encomenda.
 
@@ -80,7 +80,7 @@ O formulário da página de contato é destinado a empresas solicitando orçamen
 
 O [Peek](/) reconhece códigos da Quick Rabbit pelo formato: `PKG`, três dígitos, data de oito dígitos e nove dígitos, ou o código longo `PKG…ES…`, em maiúsculas ou minúsculas e com ou sem espaços. Uma referência `WT` de 16 dígitos não basta sozinha: o Peek consulta a Quick Rabbit e mostra "Quick Rabbit está com esta encomenda." quando ela a reconhece; se não, consulta também serviços de rastreamento e continua verificando depois que você adicionar. Para referências em outro formato, cole mesmo assim (o Peek acompanha mais de 5.500 transportadoras), toque em "Trocar" e selecione Quick Rabbit. Para uma referência, o Peek mostra o código `PKG` em "Quick Rabbit rastreia com o código". Links de rastreamento da Quick Rabbit com `ref=` também funcionam.
 
-O Peek lê o próprio rastreador da Quick Rabbit: mostra o status, o histórico nas linhas em inglês acima e o horário da entrega, lido no horário de Madri e convertido para o fuso do seu dispositivo. A Quick Rabbit não informa nomes de locais, então não há mapa. O Peek não transfere a encomenda para a Citibox: as etapas do armário são linhas da própria Quick Rabbit.
+O Peek lê o próprio rastreador da Quick Rabbit: mostra o status, o histórico e o horário da entrega, lido no horário de Madri e convertido para o fuso do seu dispositivo. A Quick Rabbit não informa nomes de locais, então não há mapa. O Peek não transfere a encomenda para a Citibox: as etapas do armário são linhas da própria Quick Rabbit.
 
 Enquanto a encomenda estiver aberta no Peek, ou no dia da entrega com as notificações ativadas, o Peek consulta até a cada 10 minutos, e até a cada 2 minutos a partir das 6h no horário de Madri no dia em que a Quick Rabbit registra saída para entrega, enquanto o próprio rastreador da Quick Rabbit responder (só por serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos nesse dia); fora isso, a cada hora. No dia da entrega, após algumas horas sem novidades, o Peek verifica com menos frequência. Após dois dias sem novidades (12 horas enquanto ainda mostrar "Etiqueta criada" ou "Recebida pela transportadora"), verifica a cada hora, e a cada 6 horas após sete dias em "Etiqueta criada" sem novidades. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega.
 

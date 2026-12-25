@@ -80,7 +80,7 @@ Kol laikote siuntą atidarytą arba jos pristatymo dieną su įjungtais praneši
 
 ### Kaip sekti GOFO Italy siuntą pagal GFIT arba CIIT numerį?
 
-Įklijuokite savo `GFIT` arba `CIIT` numerį (13 arba 14 skaitmenų) į laukelį viršuje arba įveskite jį adresu gofo.com. Peek rodo pristatymo etapą, išsaugodamas itališkas GOFO skenavimo eilutes — pavyzdžiui, `Il corriere è fuori per la consegna` reiškia, kad siunta išvežta pristatyti su kurjeriu.
+Įklijuokite savo `GFIT` arba `CIIT` numerį (13 arba 14 skaitmenų) į laukelį viršuje arba įveskite jį adresu gofo.com. Peek rodo pristatymo etapą ir kiekvieną skenavimą. GOFO eilutė `Il corriere è fuori per la consegna` reiškia, kad siunta išvežta pristatyti su kurjeriu.
 
 ### Ar GOFO Express Italy yra tas pats kaip CIRRO Parcel Italy?
 

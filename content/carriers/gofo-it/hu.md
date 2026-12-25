@@ -80,7 +80,7 @@ Amíg nyitva tartja a csomagot, illetve a kézbesítés napján bekapcsolt érte
 
 ### Hogyan követhetek egy GOFO Italy csomagot GFIT vagy CIIT számmal?
 
-Illessze be `GFIT` vagy `CIIT` számát (13 vagy 14 számjegy) a fenti mezőbe, vagy írja be a gofo.com oldalon. A Peek megmutatja a kézbesítés szakaszát, miközben megtartja a GOFO olasz beolvasási sorait — például az `Il corriere è fuori per la consegna` azt jelenti, hogy a csomag a futárnál van.
+Illessze be `GFIT` vagy `CIIT` számát (13 vagy 14 számjegy) a fenti mezőbe, vagy írja be a gofo.com oldalon. A Peek megmutatja a kézbesítés szakaszát és minden beolvasást. A GOFO-nál az `Il corriere è fuori per la consegna` azt jelenti, hogy a csomag a futárnál van.
 
 ### A GOFO Express Italy ugyanaz, mint a CIRRO Parcel Italy?
 

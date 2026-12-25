@@ -3,7 +3,7 @@ title: Colis Privé pakket volgen: statussen, afhaalpunt en contact
 description: Volg je Colis Privé-pakket in België met het nummer van 12 tekens en je postcode: wat elke status betekent, hoelang een afhaalpunt het bewaart en wie je contacteert.
 slug: colis-prive-pakket-volgen
 published: 2026-10-26
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 Colis Privé is een Franse pakketbezorger voor webshops. In België en Luxemburg levert Colis Privé BeLux sinds 2021 aan huis en in afhaalpunten. Je volgt je pakket op [colisprive.be](https://colisprive.be/nl/) met het pakketnummer van 12 tekens én de postcode van het leveringsadres, of je plakt ze in het veld hierboven. Colis Privé en Paack gaan voortaan samen verder onder het merk [Paack](carrier:paack), dat vanaf januari 2027 geleidelijk wordt ingevoerd.
@@ -30,7 +30,7 @@ Op colisprive.be zie je de stappen in het Nederlands, zoals “in voorbereiding�
 
 Peek leest de tracking in het Frans, één regel per stap, met de dag maar zonder uur. Deze regels kan je tegenkomen, ongeveer in deze volgorde:
 
-| Peek toont (Frans) | Wat het voor jou betekent |
+| Regel (Frans) | Wat het voor jou betekent |
 | --- | --- |
 | `en cours de préparation par l'expéditeur` | De webshop maakt je pakket nog klaar. |
 | `arrivé chez le partenaire d'expédition` | Een transportpartner heeft je pakket en brengt het naar Colis Privé. |

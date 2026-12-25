@@ -25,7 +25,7 @@ Fourteen digits followed by a letter (`48291736405826B`) is the number DPD label
 
 ## What DPD France's tracking statuses mean
 
-These are DPD's French wordings, the ones Peek shows. trace.dpd.fr also has an English version, whose progress bar reads `Handed to DPD`, `In transit`, `At parcel delivery center`, `Out for delivery` and `Delivered`. Some steps may be worded differently.
+These are DPD's French wordings. trace.dpd.fr also has an English version, whose progress bar reads `Handed to DPD`, `In transit`, `At parcel delivery center`, `Out for delivery` and `Delivered`. Some steps may be worded differently.
 
 | DPD's status | What it means for you |
 | --- | --- |

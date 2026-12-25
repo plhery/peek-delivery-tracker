@@ -3,7 +3,7 @@ title: Tracciamento DPD Paesi Bassi: stati, consegna e contatti
 description: Traccia un pacco DPD nei Paesi Bassi: codice a 14 cifre, significato degli stati, giorni di consegna, Parcel Point, pacchi mancanti e assistenza.
 slug: tracciamento-dpd-paesi-bassi
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 DPD Paesi Bassi è DPD (Nederland) B.V., la società DPD che consegna i pacchi nei Paesi Bassi. Puoi tracciare un pacco con il codice di 14 cifre ricevuto via e-mail da DPD: sul Track & Trace di `dpd.nl`, nell’app myDPD oppure nella casella qui sopra.
@@ -24,7 +24,7 @@ Le 14 cifre non sono esclusive di DPD Paesi Bassi: le usano anche le filiali DPD
 
 Peek legge i passaggi DPD in inglese. Nell’ordine abituale:
 
-| Stato (come lo mostra Peek) | Cosa significa per te |
+| Stato di DPD | Cosa significa per te |
 | --- | --- |
 | `Order created` | Il mittente ha creato l’etichetta e inviato i dati a DPD. DPD non ha ancora il pacco. |
 | `Parcel handed to DPD` | DPD ha preso in carico il pacco. |
@@ -33,7 +33,7 @@ Peek legge i passaggi DPD in inglese. Nell’ordine abituale:
 | `Parcel out for delivery` | Con l’autista oggi. |
 | `Unsuccessful delivery attempt` | Il corriere non è riuscito a consegnare. Vedi «Assente in casa» sotto. |
 | `Ready for collection` | Ti aspetta in un Parcel Point o in un locker. |
-| `Consegnato` | Consegnato. Non c’è? Vedi sotto. |
+| `Delivered` | Consegnato. Non c’è? Vedi sotto. |
 | `Return to sender` | Il pacco sta tornando al mittente. |
 | `Other tracking update` | Un messaggio DPD senza passaggio dedicato. Il pacco rimane al passaggio precedente. |
 

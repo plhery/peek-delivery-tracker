@@ -27,7 +27,7 @@ Un detalle clave: el buscador de us.meest.com, ca.meest.com y uk.meest.com solo 
 
 ## Qué significan los estados de seguimiento de Meest
 
-t.meest-group.com muestra los pasos solo en ucraniano; el cuadro de seguimiento de las webs de Meest en EE. UU., Canadá y Reino Unido abre en inglés. Estas son las frases en inglés que también envía el rastreador de Meest y muestra Peek, en el orden habitual:
+t.meest-group.com muestra los pasos solo en ucraniano; el cuadro de seguimiento de las webs de Meest en EE. UU., Canadá y Reino Unido abre en inglés. Estas son las frases en inglés que también envía el rastreador de Meest, en el orden habitual:
 
 | Meest indica | Qué significa para ti |
 | --- | --- |

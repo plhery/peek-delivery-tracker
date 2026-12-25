@@ -86,7 +86,7 @@ Nagłówek strony Forza podaje godziny od poniedziałku do soboty 7:00–19:00 (
 
 Jeśli Peek jeszcze jej nie znajdzie, kliknij „Zmień” i wybierz Forza Delivery Express pod „Pasują do numeru” albo pod „Wszyscy przewoźnicy” dla guíi 9-cyfrowej (wyszukanie „Forza” ją znajduje). W już dodanej paczce użyj „Zmień przewoźnika”. Jeśli wybierzesz Forza dla numeru innego niż `FD` i sześć do dziewięciu cyfr, Peek poinformuje, że Forza „nie wydaje takich numerów” — sprawdź numer.
 
-Peek pyta stronę Forza samą guíą — bez telefonu i bez kodu pocztowego. Pokazuje status oraz każdą linię po hiszpańsku wraz z godziną. Wpisy Forza nie podają miejscowości.
+Peek pyta stronę Forza samą guíą — bez telefonu i bez kodu pocztowego. Pokazuje status oraz każdą linię wraz z godziną. Wpisy Forza nie podają miejscowości.
 
 Godziny Forza nie mają strefy czasowej: Peek czyta je w czasie gwatemalskim i wyświetla w strefie twojego urządzenia. Gwatemala, Salwador i Honduras dzielą ten sam czas (UTC−6, bez zmiany na czas letni), więc skany ze wszystkich trzech krajów mają właściwą godzinę.
 

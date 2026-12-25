@@ -3,7 +3,7 @@ title: 印度 Ekart 快递查询：14 位单号、状态与 RTO 退件说明
 description: 查询印度 Ekart Logistics 包裹：14 位运单号前缀与格式、InscannedAtDH 与 RTO 退件等状态中文解读及客服渠道。
 slug: ekart-yindu-kuaidi-chaxun
 published: 2026-11-24
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Ekart（又称 eKart Logistics）是印度一家快递公司，负责向卖家揽收电商订单，经旗下分拨枢纽转运并派送至收件人手中。运单号（tracking ID）由卖家或网店提供：请在发货通知里查找或向卖家索取，然后粘贴到上方输入框即可查询；Ekart 的查询页在 ekartlogistics.in。
@@ -42,9 +42,9 @@ Ekart 查件页为每次扫描列出日期、时间与城市。部分记录是�
 | `undelivered_unattempted` | 当日派送班次结束，但未实际尝试投递。 | 派送未成功 |
 | `Unsuccessful` + 原因（如 `Unsuccessful Unable to attempt delivery due to operational issues` 或 `Unsuccessful Undelivered. (Rescheduled to: …)`） | 当日派送未送达的文字说明；`Rescheduled to:` 后面的日期为下次计划派送日。涉及卖家揽收失败的 `Unsuccessful` 不按此归类。 | 派送未成功 |
 | `PickupCancel` | 揽收在包裹进入 Ekart 网络前已取消。 | 需要留意 |
-| `ShipmentRtoConfirmed` | 已确认退回寄件人（RTO，Return to Origin），包裹正准备退回卖家。 | 需要留意 |
-| `Marked RTO: ORDER_REJECT` | 多次派送未成功后的文字标记，包裹被标注退回卖家，冒号后为原因；后续记录均为退件回程。 | 需要留意 |
-| `RtoExpected`、`RtoReceived`、`ReturnInscanned` | 正在退回卖家途中。 | 运输中 |
+| `ShipmentRtoConfirmed` | 已确认退回寄件人（RTO，Return to Origin），包裹正准备退回卖家。 | 退回中 |
+| `Marked RTO: ORDER_REJECT` | 多次派送未成功后的文字标记，包裹被标注退回卖家，冒号后为原因；后续记录均为退件回程。 | 退回中 |
+| `RtoExpected`、`RtoReceived`、`ReturnInscanned` | 正在退回卖家途中。 | 退回中 |
 
 **关于 RTO 退件：** 一旦出现 `ShipmentRtoConfirmed`、`Marked RTO` 或任何以 `Rto`、`Return` 开头的状态码，Peek 就会判定包裹已进入退回寄件人流程，此后所有轨迹均属回程：此时再出现 `InscannedAtDH` 指的是卖家所在地的派送枢纽而非你的，后续出现 `Delivered` 也表示已退还卖家，因此 Peek 会显示为“已退回寄件人”而非“已签收”。详见[物流状态说明](guide:tracking-statuses)（英文）。
 
@@ -82,7 +82,7 @@ Ekart 的网站并未向收件人公布客服电话或邮箱；其常见问题�
 
 也可以直接粘贴 Ekart 查件链接（ekartlogistics.com 路径含 shipmenttrack 与运单号），无论前缀是什么字母，Peek 都会提取单号并归为 Ekart。如果卖家发来的是 shiprocket.co 查件链接，也可以粘贴，但 Peek 会通过 [Shiprocket](carrier:shiprocket) 查询页而不是 Ekart 的查询页跟进。若为非“4 位字母 + 10 位数字”的单号强行选定 Ekart，界面会提示“不使用这种格式的单号”。
 
-归入 Ekart 的包裹在首次扫描前会显示“等待 Ekart 更新”；若 Ekart 首次回复查无此号满两天仍无记录，Peek 会说明这一点，并提示境外包裹可能要过几天才会显示。未指定快递公司添加的包裹则显示“暂无物流记录”。Peek 无需账号或手机号即可读取 Ekart 自己的轨迹，按时间倒序、去重保留原文措辞与状态码、精确时间及城市名。所有时间均换算为你设备的本地时区（在 peektracker.com 及 iPhone、Android 应用中，物流历史底部注明“时间按你所在的时区显示：”及你的时区名称）。在途期间还会展示 Ekart 给出的预计送达日期，签收或进入退件后则不再显示。
+归入 Ekart 的包裹在首次扫描前会显示“等待 Ekart 更新”；若 Ekart 首次回复查无此号满两天仍无记录，Peek 会说明这一点，并提示境外包裹可能要过几天才会显示。未指定快递公司添加的包裹则显示“暂无物流记录”。Peek 无需账号或手机号即可读取 Ekart 自己的轨迹，按时间倒序、去重展示每条记录及其精确时间和城市名。所有时间均换算为你设备的本地时区（在 peektracker.com 及 iPhone、Android 应用中，物流历史底部注明“时间按你所在的时区显示：”及你的时区名称）。在途期间还会展示 Ekart 给出的预计送达日期，签收或进入退件后则不再显示。
 
 当你打开包裹页面或在派送当天开启提醒时，Peek 最高每 10 分钟检查一次；在 Ekart 扫描包裹进入派送的当天，只要 Ekart 自己的查询系统正常响应，自印度时间早上 6 点起最高每 2 分钟检查一次；仅通过物流查询服务时，每小时检查一次，静默一天后每 3 小时一次，派送当天在打开包裹页面或开启通知时最高每 15 分钟检查一次；其余情况每小时一次。派送当天如果连续几小时没有新动态，Peek 会降低检查频率。连续两天无新动态（或在“已生成面单”、“已揽收”状态下满 12 小时），改为每小时检查一次；停留在“已生成面单”七天无新动态后，改为每 6 小时检查一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。可以设置“每次扫描”、“重要环节”或“仅派送当天”提醒。Peek 无法代你联系 Ekart 或商家。
 

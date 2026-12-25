@@ -3,7 +3,7 @@ title: Rastreamento Ekart Índia: códigos, status e RTO explicados
 description: Rastreie encomendas da Ekart na Índia: formato do código de rastreamento, significados de InscannedAtDH e RTO, entregas não realizadas e o que fazer.
 slug: rastreamento-ekart
 published: 2026-11-24
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A Ekart (também chamada eKart Logistics) é uma transportadora indiana que coleta pedidos online com os vendedores, movimenta os volumes por seus centros de triagem e realiza a entrega final. O vendedor ou a loja fornece o código de rastreamento (*tracking ID*): procure-o na mensagem de envio ou solicite à loja e cole na caixa acima. O rastreador oficial da Ekart fica em ekartlogistics.in.
@@ -42,9 +42,9 @@ O rastreador da Ekart lista cada movimentação com data, hora e cidade. Algumas
 | `undelivered_unattempted` | A rota do dia terminou sem tentativa de entrega. | "Tentativa de entrega" |
 | `Unsuccessful` + motivo (como `Unsuccessful Unable to attempt delivery due to operational issues` ou `Unsuccessful Undelivered. (Rescheduled to: …)`) | A rota terminou sem entrega, por extenso; a data após `Rescheduled to:` é o dia previsto da próxima tentativa. Linhas `Unsuccessful` ligadas à coleta não entram aqui. | "Tentativa de entrega" |
 | `PickupCancel` | A coleta foi cancelada antes de o volume entrar na rede Ekart. | "Precisa de atenção" |
-| `ShipmentRtoConfirmed` | Retorno ao remetente (RTO) confirmado: o pacote está voltando. | "Precisa de atenção" |
-| `Marked RTO: ORDER_REJECT` | Após rotas sem entrega, marcado para voltar ao vendedor, com o motivo após os dois-pontos; linhas seguintes são do retorno. | "Precisa de atenção" |
-| `RtoExpected`, `RtoReceived`, `ReturnInscanned` | A caminho de volta para o vendedor. | "Em trânsito" |
+| `ShipmentRtoConfirmed` | Retorno ao remetente (RTO) confirmado: o pacote está voltando. | "Devolução em andamento" |
+| `Marked RTO: ORDER_REJECT` | Após rotas sem entrega, marcado para voltar ao vendedor, com o motivo após os dois-pontos; linhas seguintes são do retorno. | "Devolução em andamento" |
+| `RtoExpected`, `RtoReceived`, `ReturnInscanned` | A caminho de volta para o vendedor. | "Devolução em andamento" |
 
 **RTO.** O Peek interpreta `ShipmentRtoConfirmed`, `Marked RTO` ou qualquer código iniciado por `Rto` ou `Return` como início do retorno ao remetente: dali em diante cada linha pertence à devolução. `InscannedAtDH` passa a indicar o hub do vendedor, não o seu, e um `Delivered` posterior significa que voltou ao vendedor — exibido no Peek como "Devolvida ao remetente", não "Entregue". Veja mais em [o que significam os status de rastreamento](guide:tracking-statuses).
 
@@ -82,7 +82,7 @@ Cole o código de rastreamento no [Peek](/). Com um dos grupos de letras acima s
 
 Links de rastreamento da Ekart (ekartlogistics.com com `shipmenttrack` e o código) também funcionam e identificam Ekart quaisquer que sejam as letras iniciais. Se o vendedor mandou um link de shiprocket.co, você pode colar também, mas o Peek acompanhará pela página da [Shiprocket](carrier:shiprocket), não pela Ekart. Selecionar Ekart manualmente para qualquer formato diferente de quatro letras e dez dígitos exibe "não emite códigos como este".
 
-Enquanto aguarda a primeira leitura da Ekart, o pacote mostra "Aguardando Ekart". Dois dias após a Ekart responder pela primeira vez que não conhece o número, o Peek avisa e acrescenta que uma encomenda do exterior pode levar dias para aparecer. Um pacote adicionado sem transportadora exibe "Ainda sem histórico de rastreamento". O Peek lê o rastreador da própria Ekart sem conta nem telefone: cada linha nas palavras da Ekart (incluindo códigos), com horário exato e cidade, da mais recente à mais antiga e sem duplicatas. Os horários aparecem no fuso do seu dispositivo; em peektracker.com e nos apps de iPhone e Android, o histórico termina com "Horários no seu fuso horário:" e o nome do fuso. A data prevista de entrega da Ekart aparece enquanto o pacote vai até você e some após entrega ou retorno.
+Enquanto aguarda a primeira leitura da Ekart, o pacote mostra "Aguardando Ekart". Dois dias após a Ekart responder pela primeira vez que não conhece o número, o Peek avisa e acrescenta que uma encomenda do exterior pode levar dias para aparecer. Um pacote adicionado sem transportadora exibe "Ainda sem histórico de rastreamento". O Peek lê o rastreador da própria Ekart sem conta nem telefone: cada linha (incluindo códigos), com horário exato e cidade, da mais recente à mais antiga e sem duplicatas. Os horários aparecem no fuso do seu dispositivo; em peektracker.com e nos apps de iPhone e Android, o histórico termina com "Horários no seu fuso horário:" e o nome do fuso. A data prevista de entrega da Ekart aparece enquanto o pacote vai até você e some após entrega ou retorno.
 
 Enquanto o pacote está aberto no Peek, ou no dia da entrega com alertas ligados, o Peek verifica até a cada 10 minutos; no dia em que a Ekart registra saída para entrega, enquanto o rastreador da própria Ekart responde, a cada 2 minutos a partir das 6h da Índia (só por serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos nesse dia, enquanto o pacote estiver aberto ou com alertas ligados); fora disso, de hora em hora. No dia da entrega, após algumas horas sem novidades, o Peek verifica com menos frequência. Após dois dias sem novidades (ou 12 horas ainda em "Etiqueta criada" ou "Recebida pela transportadora"), verifica de hora em hora, e a cada 6 horas após sete dias sem novidades em "Etiqueta criada". Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega. Alertas: "Cada movimentação", "Etapas importantes" ou "Só a entrega". O Peek não pode falar com a Ekart nem com a loja por você.
 

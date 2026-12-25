@@ -3,7 +3,7 @@ title: J&T Express China követés: 极兔速递 számok, állapotok, kapcsolat
 description: Kövesd a J&T Express China (极兔速递) csomagot: hogyan néz ki egy JT szám, mit jelent a 已签收 és más állapotok, hol várnak a csomagok és kapcsolat.
 slug: jt-express-china-csomagkovetes
 published: 2026-11-29
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A J&T Express China (极兔速递) a J&T Express kínai hálózata, amely 2020 márciusa óta működik. Egy J&T China-szám általában Kínán belüli csomaghoz tartozik, gyakran online rendeléshez, amely feléd, egy ismerősödhöz vagy egy szállítmányozó raktárába tart. Kövesd a [J&T nyomkövetőjén](https://www.jtexpress.com.cn/service.html), amely kínai nyelvű, vagy a fenti mezőben. A J&T China saját nemzetközi szolgáltatása csak hét délkelet-ázsiai országba repül. Máshol, például az Egyesült Államokban vagy az Egyesült Királyságban, egy J&T China-szám csak a csomag Kínán belüli útját fedheti le, például egy szállítmányozóig.
@@ -89,7 +89,7 @@ A forma alapján a Peek nem tudja eldönteni, hogy egy JT-szám a J&T China vagy
 - **Általad választva.** Koppints a „Change” gombra és válaszd a J&T Express Chinát a „Fits this number” alatt, vagy keress rá a J&T vagy 极兔 névre az „All carriers” alatt. Már hozzáadott csomagnál használd a „Change carrier” opciót. Tedd ugyanezt, ha a Peek valaha J&T Express alá sorol egy J&T China csomagot.
 - **Egy hivatkozás.** Illessz be egy J&T China nyomkövetési linket (jtexpress.com.cn `indexIpt=` paraméterrel és a számmal), és a Peek azonnal J&T Express China alá teszi a csomagot („Detected carrier”).
 
-**Honnan származnak a lépések.** A J&T nyomkövetője csak a címzett vagy a feladó telefonszámának utolsó négy számjegyével mutatja a csomagot. Miután a J&T Express China a csomag fuvarozója, írd be őket a „Last 4 digits of the phone number” mezőbe a csomag hozzáadásakor vagy fuvarozóváltáskor, vagy koppints az „Add the digits” gombra a csomag oldalán: a Peek ekkor a J&T nyomkövetőjét olvassa, és a lépéseket a J&T kínai szavaival mutatja. A Peek a csomagnál tárolja a számjegyeket, és csak a J&T-nek küldi el őket. Nélkülük a Peek inkább nyomkövető szolgáltatásokat kérdez — Ship24 és 17TRACK, változó sorrendben —, és az első csomagot ismerő szolgáltatás állapotát és előzményeit jeleníti meg annak szavaival. Ezek eltérhetnek a fenti kínai J&T állapotoktól, és elmaradhatnak a J&T saját nyomkövetője mögött.
+**Honnan származnak a lépések.** A J&T nyomkövetője csak a címzett vagy a feladó telefonszámának utolsó négy számjegyével mutatja a csomagot. Miután a J&T Express China a csomag fuvarozója, írd be őket a „Last 4 digits of the phone number” mezőbe a csomag hozzáadásakor vagy fuvarozóváltáskor, vagy koppints az „Add the digits” gombra a csomag oldalán: a Peek ekkor a J&T nyomkövetőjét olvassa, és annak lépéseit mutatja. A Peek a csomagnál tárolja a számjegyeket, és csak a J&T-nek küldi el őket. Nélkülük a Peek inkább nyomkövető szolgáltatásokat kérdez — Ship24 és 17TRACK, változó sorrendben —, és az első csomagot ismerő szolgáltatás állapotát és előzményeit jeleníti meg annak szavaival. Ezek eltérhetnek a fenti kínai J&T állapotoktól, és elmaradhatnak a J&T saját nyomkövetője mögött.
 
 **A hivatkozás a csomag oldalán.** Amíg egyetlen szolgáltatásnál sincs meg a csomag, az „Open the J&T Express China website” megnyitja a számot a J&T nyomkövetőjén. Amint valamelyik szolgáltatásnál megvan, a link azt a szolgáltatást nyitja meg helyette, például „Open the Ship24 website”.
 

@@ -31,7 +31,7 @@ DTDC 按印度标准时间（`Asia/Kolkata`，UTC+5:30）记录里程碑状态�
 | `In Transit`、`On The Way`、`At Processing Centre`、`At Destination`、`Reattempt Initiated`、`Arrived at ...`、`Dispatched from ...` | 正在 DTDC 分拣枢纽间转运、已抵目的地中心或已安排再次派送。 | “运输中” |
 | `Out For Delivery` | 已交由本地派送伙伴，今日安排上门派送。 | “派送中” |
 | `Undelivered` | 派送尝试未能完成（如收件人不在或地址有误）。 | “派送未成功” |
-| `RTO Booked`、`Return Approval awaited`、`Return Initiated` / `Return - Initiated` | 已触发退回始发地（Return To Origin，RTO），准备退回寄件人。 | “需要留意” |
+| `RTO Booked`、`Return Approval awaited`、`Return Initiated` / `Return - Initiated` | 已触发退回始发地（Return To Origin，RTO），准备退回寄件人。 | “需要留意”（`Return Initiated`、`Return - Initiated`：“退回中”） |
 | `Delivered`（正向派送段） | 已签收送达给收件人。 | “已签收” |
 | `Delivered`（位于 `RTO` 退件段） | 已退回并交还给原寄件人。 | “已退回寄件人” |
 
@@ -69,7 +69,7 @@ DTDC 服务页面未公布派送尝试次数或保管天数；派送未成功显
 
 [Peek](/) 会以高置信度自动识别 `N` + 8 位数字（`N48291736`，虚构）以及 `7D` / `7X` + 9 位数字（`7D482917364`、`7X482917364`）为 DTDC，也能识别粘贴的带 `trackingId=` 或 `awb=` 参数的 `dtdc.com` 链接。对于以其他字母开头的 9 位或 11 位字母数字单号，可在添加时点击“更换”或在包裹页点击“更换快递公司”手动选择 DTDC。
 
-Peek 通过两步直连方式查询 DTDC——先请求 MyDTDC 匿名接口，必要时回退读取 `dtdc.com` 查询页。页面展示对应阶段（“已生成面单”、“已揽收”、“运输中”、“派送中”、“派送未成功”、“需要留意”、“已退回寄件人”、“已签收”）、DTDC 扫描原文、枢纽或网点位置，并将印度标准时间（`Asia/Kolkata`）换算为你的设备本地时间。尤为重要的是，当 DTDC 将 `RTO` 退件段标为 `Delivered` 时，Peek 会显示“已退回寄件人”，而不是“已签收”。只有在回退读取 `dtdc.com` 页面且该页面给出预计送达日期时，Peek 才会显示该日期。DTDC 查询系统不提供自提点信息。
+Peek 通过两步直连方式查询 DTDC——先请求 MyDTDC 匿名接口，必要时回退读取 `dtdc.com` 查询页。页面展示对应阶段（“已生成面单”、“已揽收”、“运输中”、“派送中”、“派送未成功”、“需要留意”、“已退回寄件人”、“已签收”）、每条扫描、枢纽或网点位置，并将印度标准时间（`Asia/Kolkata`）换算为你的设备本地时间。尤为重要的是，当 DTDC 将 `RTO` 退件段标为 `Delivered` 时，Peek 会显示“已退回寄件人”，而不是“已签收”。只有在回退读取 `dtdc.com` 页面且该页面给出预计送达日期时，Peek 才会显示该日期。DTDC 查询系统不提供自提点信息。
 
 当你正在 Peek 中查看该包裹，或派送当天已开启通知时，Peek 最多每 10 分钟检查一次；在 DTDC 显示 `Out For Delivery` 的当天，只要 DTDC 自己的查件系统正常响应，自印度时间早上 6 点起每 2 分钟检查一次。其余情况下每小时检查一次。若在“已生成面单”或“已揽收”停留超过 12 小时，或连续两天无新动态，改为每小时一次；在“已生成面单”停留满 7 天改为每 6 小时一次。当 DTDC 查询无响应、Peek 仅通过物流查询服务跟踪时，会每小时查询一次，静默一天后每 3 小时一次，派送当天最多每 15 分钟一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。
 

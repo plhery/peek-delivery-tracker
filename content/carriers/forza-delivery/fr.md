@@ -86,7 +86,7 @@ L’en-tête du site Forza affiche du lundi au samedi, de 7 h à 19 h (heure d�
 
 Si Peek ne le trouve pas encore, appuie sur « Changer » et choisis Forza Delivery Express sous « Correspond à ce numéro », ou sous « Tous les transporteurs » pour une guía à neuf chiffres (taper « Forza » le trouve). Sur un colis déjà ajouté, utilise « Changer de transporteur ». Si tu choisis Forza pour un numéro qui n’est pas `FD` suivi de six à neuf chiffres, Peek indique que Forza « n’émet pas de numéros comme celui-ci » : vérifie le numéro.
 
-Peek interroge le suivi Forza avec la seule guía : ni numéro de téléphone ni code postal. Il affiche le statut et chaque ligne avec les mots espagnols de Forza et l’heure. Les lignes de Forza ne nomment aucun lieu.
+Peek interroge le suivi Forza avec la seule guía : ni numéro de téléphone ni code postal. Il affiche le statut et chaque ligne avec son heure. Les lignes de Forza ne nomment aucun lieu.
 
 Les heures de Forza ne portent pas de fuseau horaire : Peek les lit sur l’heure du Guatemala et les convertit dans le fuseau de ton appareil. Le Guatemala, le Salvador et le Honduras partagent le même fuseau (UTC−6, sans heure d’été), donc tout scan dans l’un des trois pays s’affiche à la bonne heure.
 

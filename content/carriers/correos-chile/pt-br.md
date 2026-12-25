@@ -3,7 +3,7 @@ title: Rastreamento Correos de Chile: códigos CL, status e IVA
 description: Rastreie encomendas Correos de Chile: formatos CL e 13 dígitos, status em espanhol explicados, IVA de 19% e alfândega no Chile e consulta no exterior.
 slug: correos-chile-tracking
 published: 2026-11-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A Correos de Chile é o serviço postal nacional do Chile. A alfândega chilena informa que compras online enviadas ao Chile pelo correio entram via Correos de Chile, enquanto empresas de courier trazem os demais envios. O rastreador próprio da Correos de Chile fica em www.correos.cl/seguimiento-en-linea. Ou cole o número na caixa acima: esta página explica cada etapa. Comprou online? O número está no e-mail de envio da loja ou na página do seu pedido.
@@ -73,7 +73,7 @@ O [Peek](/) reconhece duas letras, nove dígitos e `CL` como Correos de Chile qu
 
 Um número de 13 dígitos não identifica a Correos de Chile apenas pelo formato. Cole mesmo assim: o Peek acompanha mais de 5.500 transportadoras. Sem transportadora definida, o Peek consulta serviços de rastreamento ("Consultando serviços de rastreamento…") e outras transportadoras de 13 dígitos como Econt ou Ozon — mas nunca a Correos de Chile. Ele vincula à Correos de Chile somente se um serviço indicar exclusivamente ela com etapas datadas. Portanto, se a loja informar Correos de Chile, toque em "Trocar" e escolha em "Compatível com este código", ou use "Trocar transportadora" em um pacote já adicionado. Um código emitido por outro correio (como terminado em `CN`) não pertence à Correos de Chile: ao escolhê-la para ele, o Peek informa que ela "não emite códigos como este".
 
-Vinculada à Correos de Chile, a encomenda mostra "Aguardando Correos de Chile" até a primeira etapa. Depois, o Peek consulta diretamente o rastreador da Correos de Chile e mostra as linhas conhecidas em espanhol com a agência sob suas próprias etapas ("Recebida pela transportadora", "Na alfândega" etc.), sem data estimada de entrega. Os horários da Correos de Chile não trazem fuso horário: o Peek interpreta no horário local da agência indicada ou das etapas vizinhas. Se o rastreador não responder, consulta serviços de rastreamento (começando por 17TRACK) e exibe o texto deles.
+Vinculada à Correos de Chile, a encomenda mostra "Aguardando Correos de Chile" até a primeira etapa. Depois, o Peek consulta diretamente o rastreador da Correos de Chile e mostra as linhas conhecidas com a agência sob suas próprias etapas ("Recebida pela transportadora", "Na alfândega" etc.), sem data estimada de entrega. Os horários da Correos de Chile não trazem fuso horário: o Peek interpreta no horário local da agência indicada ou das etapas vizinhas. Se o rastreador não responder, consulta serviços de rastreamento (começando por 17TRACK) e exibe o texto deles.
 
 Ao rastrear um código `CL` fora do Chile, o Peek consulta também o correio do seu país com o mesmo código: USPS nos EUA, Royal Mail no Reino Unido (Parcelforce para códigos iniciados em `E`), An Post na Irlanda, Canada Post, Australia Post, NZ Post, [DHL](carrier:dhl) na Alemanha, [La Poste](carrier:la-poste) na França, [Correos](carrier:correos-spain) na Espanha, [Correios](carrier:correios-br) no Brasil e os correios dos demais países da UE (PostNL só com o seu código postal), Argentina e Peru, entre outros. Ele alterna para esse correio assim que surgir etapa tão recente quanto a última da Correos de Chile, preservando o histórico anterior. Do México ou da China não consulta outro correio. No sentido inverso, o Peek não consulta na Correos de Chile uma encomenda enviada ao Chile sob código de outro correio: segue acompanhando pelo correio emissor.
 
@@ -83,7 +83,7 @@ Enquanto o pacote estiver aberto no Peek, ou no dia da entrega com notificaçõe
 
 ### Como acompanhar uma encomenda da Correos de Chile sem falar espanhol?
 
-Cole o número no Peek. As etapas mantêm o texto em espanhol, mas o Peek classifica as linhas conhecidas em etapas claras em português e a tabela acima explica cada uma.
+Cole o número no Peek. O Peek classifica as linhas conhecidas em etapas claras em português e a tabela acima explica cada uma.
 
 ### O que significa "ENVÍO EN PROCESO DE INTERNACIÓN AL PAÍS"?
 

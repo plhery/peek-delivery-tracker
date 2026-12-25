@@ -25,7 +25,7 @@ Quattordici cifre seguite da una lettera (`48291736405826B`) sono il numero come
 
 ## Cosa significano gli stati di tracciamento DPD France
 
-Queste sono le diciture francesi originali mostrate anche da Peek. trace.dpd.fr offre inoltre una versione inglese (`Handed to DPD`, `In transit`, `At parcel delivery center`, `Out for delivery`, `Delivered`).
+Queste sono le diciture francesi originali. trace.dpd.fr offre inoltre una versione inglese (`Handed to DPD`, `In transit`, `At parcel delivery center`, `Out for delivery`, `Delivered`).
 
 | Stato DPD | Cosa significa per te |
 | --- | --- |

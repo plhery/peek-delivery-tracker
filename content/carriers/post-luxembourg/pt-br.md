@@ -3,7 +3,7 @@ title: Rastreamento POST Luxembourg: códigos LU, status e PackUp
 description: Rastreie uma encomenda ou carta registrada da POST Luxembourg: formato LU, significado dos status, PackUp, avisos, taxas alfandegárias e telefone.
 slug: post-luxembourg-tracking
 published: 2026-11-27
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A POST Luxembourg é o serviço postal nacional de Luxemburgo, que também opera uma rede de telecomunicações e um banco. Rastreie uma encomenda ou envio registrado na página [Track and Trace](https://www.post.lu/en/particuliers/colis-courrier/track-and-trace) (trackandtrace.lu também redireciona para lá), no aplicativo POST Parcel & Mail ou colando o código na caixa acima. O número é fornecido pelo remetente e vem impresso no comprovante de postagem.
@@ -32,7 +32,7 @@ A loja não enviou o código? Veja [onde encontrar um código de rastreamento](g
 
 ## O que significam os status da POST Luxembourg
 
-Os status da POST seguem os [nomes internacionais de eventos postais da UPU](guide:tracking-statuses), em inglês, mostrados aqui conforme o Peek os exibe. Cada leitura informa a data sem horário, às vezes indicando a agência ou centro de triagem. Na ordem em que um objeto passa por eles:
+Os status da POST seguem os [nomes internacionais de eventos postais da UPU](guide:tracking-statuses), em inglês. Cada leitura informa a data sem horário, às vezes indicando a agência ou centro de triagem. Na ordem em que um objeto passa por eles:
 
 | Status da POST Luxembourg | O que significa para você |
 | --- | --- |
@@ -92,7 +92,7 @@ Para um código terminado em `LU` com dígito verificador válido, o [Peek](/) c
 
 Encomendas vindas do exterior ficam com o correio estrangeiro, mas a consulta da POST aceita o código: escolha "POST Luxembourg" em "Trocar" ou cole um link post.lu. O Peek também consulta a POST sozinho quando o correio estrangeiro a menciona ou quando um código postal válido indica Luxemburgo como destino (ou não informa país e o Peek detecta você em Luxemburgo), migrando para a POST — e preservando o histórico anterior — assim que houver leitura datada pelo menos tão recente quanto a última do correio de origem.
 
-As leituras da POST informam apenas a data, sem hora: o Peek lista o histórico agrupado por dia na ordem da POST, mantendo o inglês da POST. Não há data prevista, ponto de retirada nem peso.
+As leituras da POST informam apenas a data, sem hora: o Peek lista o histórico agrupado por dia na ordem da POST. Não há data prevista, ponto de retirada nem peso.
 
 Com a encomenda aberta no Peek, ou no dia da entrega com notificações ligadas, o Peek consulta a cada 10 minutos no máximo, e a cada 2 minutos a partir das 6h (horário de Luxemburgo) no dia em que aparece `Item out for delivery`, enquanto o rastreador da POST responder (só por serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos nesse dia). Nos demais casos, e após dois dias sem novidade (12 horas em "Etiqueta criada" ou "Recebida pela transportadora"), verifica de hora em hora, e a cada 6 horas após sete dias em "Etiqueta criada". Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega.
 

@@ -23,7 +23,7 @@ Antwortet DPD `Não encontrámos resultados para …` („wir haben keine Ergebn
 
 ## Bedeutung der DPD-Portugal-Sendungsstatus
 
-Das Tracking von DPD öffnet auf Portugiesisch und bietet auch Englisch und Französisch. Peek zeigt die portugiesischen Texte an. In der Reihenfolge, in der sie meist erscheinen:
+Das Tracking von DPD öffnet auf Portugiesisch und bietet auch Englisch und Französisch. Die portugiesischen Texte in der Reihenfolge, in der sie meist erscheinen:
 
 | DPD schreibt | Was es für dich bedeutet |
 | --- | --- |

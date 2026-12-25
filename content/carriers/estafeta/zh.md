@@ -31,7 +31,7 @@ Estafeta 追踪页面会显示西班牙语状态说明，并附带扫描城市�
 | `Recibido por estafeta` | Estafeta 已在营业网点或揽收时接收实物包裹。 | “已揽收” |
 | `En tránsito`、`[City] Llegada a centro Operativo plaza Destino`、`Pendiente programacion para salida a ruta` | 包裹正在 Estafeta 全国分拨枢纽流转、已抵达目的地城市运营中心，或正排队安排出车路线。 | “运输中” |
 | `En proceso de entrega a domicilio` | 包裹已装上当地 Estafeta 派送车，预计今日送货上门。 | “派送中” |
-| `CARGA DEMORADA POR BLOQUEO O ACCIDENTE EXTERNO EN VIA FEDERAL` | 公路货运因联邦公路外部封路或交通事故出现延误。 | “需要留意” |
+| `CARGA DEMORADA POR BLOQUEO O ACCIDENTE EXTERNO EN VIA FEDERAL` | 公路货运因联邦公路外部封路或交通事故出现延误。 | “运输中” |
 | `Entregado` | 包裹已送达收件人或在网点完成自提。 | “已签收” |
 
 ## Estafeta 派送时间、两次尝试与 10 天网点寄存
@@ -65,7 +65,7 @@ Estafeta 追踪页面会显示西班牙语状态说明，并附带扫描城市�
 
 [Peek](/) 可高置信度自动识别带字母的 22 位 Estafeta 运单号（`482917364058E704829173` 与 `4829173640580D48291736`，虚构），也能识别粘贴的包含 `wayBill=` 的 `cs.estafeta.com` 追踪链接。对于 10 位追踪码（`4829173640`）或 22 位纯数字运单号（`4829173640582917364058`），你在墨西哥跟踪时，Peek 会询问 Estafeta。Estafeta 确认后，Peek 会显示“Estafeta 有这个包裹的记录。”你也可以在添加包裹时点“更换”，或在包裹页面点“更换快递公司”，自己选择 Estafeta。
 
-Peek 直接读取 Estafeta 的查件系统，显示包裹所处阶段（“已生成面单”、“已揽收”、“运输中”、“派送中”、“需要留意”、“已签收”）以及带有城市或枢纽名称的西班牙语扫描说明。Estafeta 给出的扫描时间不带时区：Peek 按扫描所在城市的时区确定时间，并按你设备的时钟显示。如果你输入的是 10 位追踪码，Peek 会在“Estafeta 记录的单号为”下方显示完整的 22 位运单号；只生成了面单的运单，在首次扫描前会显示 Estafeta 的登记提示。
+Peek 直接读取 Estafeta 的查件系统，显示包裹所处阶段（“已生成面单”、“已揽收”、“运输中”、“派送中”、“需要留意”、“已签收”）以及带有城市或枢纽名称的每条扫描。Estafeta 给出的扫描时间不带时区：Peek 按扫描所在城市的时区确定时间，并按你设备的时钟显示。如果你输入的是 10 位追踪码，Peek 会在“Estafeta 记录的单号为”下方显示完整的 22 位运单号；只生成了面单的运单，在首次扫描前会显示 Estafeta 的登记提示。
 
 当你在 Peek 中打开包裹页面，或在派送当日开着通知时，Peek 最多每 10 分钟检查一次；在 Estafeta 显示 `En proceso de entrega a domicilio` 的当天，只要 Estafeta 自己的查件系统正常响应，自最新扫描所在城市当地时间早上 6 点起每 2 分钟检查一次。其余情况下每小时检查一次。若包裹停留在“已生成面单”或“已揽收”超过 12 小时，或连续两天没有新动态，改为每小时检查一次；在“已生成面单”停留超过七天后，每 6 小时检查一次。当 Estafeta 的查件系统没有响应、Peek 只能通过物流查询服务跟踪时，每小时检查一次，静默一天后每 3 小时一次，派送当天最多每 15 分钟一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。
 

@@ -3,7 +3,7 @@ title: J&T Express China jälgimine: 极兔速递 numbrid ja staatused
 description: Jälgi J&T Express China (极兔速递) pakki: milline on JT number, mida tähendavad 已签收 ja teised staatused, kus pakid ootavad ja kontakt.
 slug: jt-express-china-paki-jalgimine
 published: 2026-11-29
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 J&T Express China (极兔速递) on J&T Expressi võrgustik Hiinas, mis tegutseb alates 2020. aasta märtsist. J&T China number kuulub tavaliselt Hiina-sisesele pakile, sageli veebitellimusele teel sinuni, tuttavani või edasisaatja lattu. Jälgi seda [J&T jälgimislehel](https://www.jtexpress.com.cn/service.html), mis on hiina keeles, või ülalolevas kastis. J&T China enda rahvusvaheline teenus lendab ainult seitsmesse Kagu-Aasia riiki. Mujal, näiteks USA-s või Ühendkuningriigis, võib J&T China number katta ainult paki teekonda Hiina sees, näiteks edasisaatjani.
@@ -89,7 +89,7 @@ Ainuüksi kuju ei ütle Peekile, kas JT number kuulub J&T Chinale või Kagu-Aasi
 - **Sinu valitud.** Puuduta „Change“ ja vali J&T Express China jaotisest „Fits this number“, või otsi J&T või 极兔 jaotisest „All carriers“. Juba lisatud pakil kasuta valikut „Change carrier“. Tee sama, kui Peek peaks J&T China paki kunagi J&T Expressi alla panema.
 - **Link.** Kleebi J&T China jälgimislink (jtexpress.com.cn parameetriga `indexIpt=` ja numbriga) ning Peek paneb paki kohe J&T Express China alla („Detected carrier“).
 
-**Kust sammud tulevad.** J&T jälgija näitab pakki ainult saaja või saatja telefoninumbri nelja viimase numbriga. Kui paki vedaja on J&T Express China, sisesta need väljale „Last 4 digits of the phone number“ paki lisamisel või vedaja muutmisel, või puuduta paki lehel „Add the digits“: Peek loeb siis J&T jälgijat ja näitab samme J&T hiinakeelsete sõnadega. Peek hoiab numbreid paki juures ja saadab neid ainult J&T-le. Ilma nendeta küsib Peek hoopis jälgimisteenustelt — Ship24 ja 17TRACK vahelduvas järjekorras — ning näitab esimese paki leidnud teenuse staatust ja ajalugu selle teenuse sõnadega. Need ei pruugi kattuda J&T ülaltoodud hiinakeelsete staatustega ja võivad J&T enda jälgijast maas olla.
+**Kust sammud tulevad.** J&T jälgija näitab pakki ainult saaja või saatja telefoninumbri nelja viimase numbriga. Kui paki vedaja on J&T Express China, sisesta need väljale „Last 4 digits of the phone number“ paki lisamisel või vedaja muutmisel, või puuduta paki lehel „Add the digits“: Peek loeb siis J&T jälgijat ja näitab selle samme. Peek hoiab numbreid paki juures ja saadab neid ainult J&T-le. Ilma nendeta küsib Peek hoopis jälgimisteenustelt — Ship24 ja 17TRACK vahelduvas järjekorras — ning näitab esimese paki leidnud teenuse staatust ja ajalugu selle teenuse sõnadega. Need ei pruugi kattuda J&T ülaltoodud hiinakeelsete staatustega ja võivad J&T enda jälgijast maas olla.
 
 **Link paki lehel.** Kuni ühelgi teenusel pakki pole, avab „Open the J&T Express China website“ numbri J&T jälgijas. Kui mõnel teenusel see on, avab link hoopis selle teenuse, näiteks „Open the Ship24 website“.
 

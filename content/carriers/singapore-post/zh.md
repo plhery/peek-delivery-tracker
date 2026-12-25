@@ -42,7 +42,7 @@ SingPost 查询系统按时间倒序列出扫描记录，附带日期、时间�
 | `Item delivered to letterbox` | 已投递至你的信箱。 |
 | `Delivered`、`Item Delivered to Doorstep` | 已送达（后者为送至门前）。 |
 
-其他记录在 Peek 中按 SingPost 原文展示。当 SingPost 查询系统查无记录时会提示“We're unable to find details for this tracking number.”：可能是刚寄出、所选服务不含追踪，或单号属于其他承运商。更多见[物流状态含义](guide:tracking-statuses)（英文）。
+当 SingPost 查询系统查无记录时会提示“We're unable to find details for this tracking number.”：可能是刚寄出、所选服务不含追踪，或单号属于其他承运商。更多见[物流状态含义](guide:tracking-statuses)（英文）。
 
 ## 寄往欧洲的新加坡邮政包裹：末端派送与清关
 
@@ -91,7 +91,7 @@ SingPost 官方渠道：
 
 `CNSGS` 单号仅凭形态不足以确定属于新加坡邮政，因此 Peek 会先查询：“正在查询物流服务…”，追踪服务在新加坡邮政查到时显示“Singapore Post 有这个包裹的记录。”尚未查到时，添加后仍会继续查询，包裹页会询问“你知道是哪家快递公司在运送吗？”，Singapore Post 排在第一位。
 
-Peek 会按 SingPost 英文原文显示每条扫描及地点，并将上表文案归入对应阶段（如“运输中”或“清关中”）。Speedpost 扫描不带时区，Peek 按地点或前后扫描的时区读取（到达目的国后按目的国时区），无法判定时按新加坡时间读取。
+Peek 会显示每条扫描及地点，并将上表文案归入对应阶段（如“运输中”或“清关中”）。Speedpost 扫描不带时区，Peek 按地点或前后扫描的时区读取（到达目的国后按目的国时区），无法判定时按新加坡时间读取。
 
 当 SingPost 标明目的国，或未标明目的国而你在新加坡境外查询时，Peek 也会用同一 `SG` 单号询问目的国邮政：德国 [DHL](carrier:dhl)、法国 [La Poste](carrier:la-poste)、意大利 [Poste Italiane](carrier:poste-italiane)、西班牙 [Correos](carrier:correos-spain)、[PostNL](carrier:postnl)（需要收件邮编）、[bpost](carrier:bpost)、[Austrian Post](carrier:austrian-post)、[Swiss Post](carrier:swiss-post)、[Poczta Polska](carrier:poczta-polska)、葡萄牙 [CTT](carrier:ctt)、瑞典和丹麦 [PostNord](carrier:postnord)、[Royal Mail](carrier:royal-mail)、An Post、[USPS](carrier:usps)、[Canada Post](carrier:canada-post) 及 [Australia Post](carrier:australia-post)。对方出现新扫描后 Peek 就切换跟进，并保留 SingPost 的历史记录。反过来，仅凭目的地为新加坡，Peek 不会询问新加坡邮政：只有当运送包裹的承运商（如 Janio）指名由 SingPost 派送时才会询问。
 

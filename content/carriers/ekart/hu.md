@@ -3,7 +3,7 @@ title: Ekart csomagkövetés: azonosítók, státuszok és RTO
 description: Kövesd az Ekart Logistics csomagodat Indiában: 14 karakteres azonosító formátum, InscannedAtDH, undelivered_attempted és RTO jelentése, kapcsolat.
 slug: ekart-csomagkovetes
 published: 2026-12-05
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Kövesd nyomon az Ekart (eKart Logistics) csomagodat Indiában a 14 karakteres nyomkövetési azonosító (három betű, `C`, `P` vagy `R`, majd tíz számjegy — például `FMPP…`) a fenti mezőbe illesztésével vagy az ekartlogistics.in oldalon. Használd az eladó feladási üzenetében lévő nyomkövetési azonosítót (nem az áruház rendelésszámát). Ha a követés `InscannedAtDH` státuszt mutat, a csomagod a kézbesítési központban van a kiszállítás előtt; a `ShipmentRtoConfirmed` vagy `Marked RTO` visszaküldést jelent az eladónak — először az áruházzal vagy piactérrel vedd fel a kapcsolatot, mivel az Ekart nem közöl telefonszámot címzetteknek.
@@ -42,9 +42,9 @@ Az Ekart követője minden szkenneléshez dátumot, időpontot és várost sorol
 | `undelivered_unattempted` | A kiszállítási kör kézbesítési kísérlet nélkül zárult. | "Delivery attempted" |
 | `Unsuccessful` és egy ok, például `Unsuccessful Unable to attempt delivery due to operational issues` vagy `Unsuccessful Undelivered. (Rescheduled to: …)` | A napi kiszállítási kör kézbesítés nélkül ért véget, szavakkal leírva. A `Rescheduled to:` utáni dátum a következő kísérlet napja. A felvételre vonatkozó `Unsuccessful` sort nem így értelmezi. | "Delivery attempted" |
 | `PickupCancel` | A felvételt még azelőtt törölték, hogy a csomag az Ekart hálózatába került volna. | "Needs attention" |
-| `ShipmentRtoConfirmed` | A visszaküldés az eladónak (RTO) megerősítve: a csomag megy vissza. | "Needs attention" |
-| `Marked RTO: ORDER_REJECT` | Szavakkal, sikertelen kiszállítási körök után: a csomag visszaküldésre van jelölve az eladónak, a kettőspont után az okkal. A későbbi sorok a visszautat mutatják. | "Needs attention" |
-| `RtoExpected`, `RtoReceived`, `ReturnInscanned` | Úton vissza az eladóhoz. | "In transit" |
+| `ShipmentRtoConfirmed` | A visszaküldés az eladónak (RTO) megerősítve: a csomag megy vissza. | "Return in progress" |
+| `Marked RTO: ORDER_REJECT` | Szavakkal, sikertelen kiszállítási körök után: a csomag visszaküldésre van jelölve az eladónak, a kettőspont után az okkal. A későbbi sorok a visszautat mutatják. | "Return in progress" |
+| `RtoExpected`, `RtoReceived`, `ReturnInscanned` | Úton vissza az eladóhoz. | "Return in progress" |
 
 **RTO.** A Peek a `ShipmentRtoConfirmed` sort, bármely `Marked RTO` sort, illetve minden `Rto` vagy `Return` kezdetű kódú sort az eladóhoz történő visszaküldés kezdeteként értelmez: az a sor és minden későbbi a visszautat jelzi. Az `InscannedAtDH` ilyenkor az eladó központját jelenti, nem a tiédet, egy későbbi `Delivered` pedig azt, hogy a csomag visszaért az eladóhoz: a Peek ilyenkor "Returned to sender" jelzést mutat, nem "Delivered"-et. Bővebben: [mit jelentenek a nyomkövetési státuszok](guide:tracking-statuses).
 

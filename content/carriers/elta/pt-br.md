@@ -3,7 +3,7 @@ title: Rastreamento ELTA Hellenic Post: status, PostBox e contato
 description: Rastreie encomendas da ELTA Hellenic Post e ELTA Courier na Grécia: códigos GR, significado dos status, armários PostBox, alfândega da UE e contatos.
 slug: rastreamento-elta-hellenic-post
 published: 2026-11-27
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A ELTA Hellenic Post (ΕΛΤΑ) é o serviço postal nacional da Grécia, e a ELTA Courier agora faz parte dela. Rastreie uma encomenda na [página em inglês da ELTA](https://www.elta.gr/en/track), que aceita até cinco códigos por vez (um por linha), ou cole o código na caixa acima. Um envio da ELTA Courier também pode ser consultado na [busca da elta-courier.gr](https://www.elta-courier.gr/search), que aceita vários números de comprovante (voucher), um por linha. O código vem do remetente: no recibo de postagem, no voucher ou na mensagem da loja. Em resumo: a tabela abaixo explica cada status; um pacote que a ELTA não conseguiu entregar aguarda na agência postal ou loja courier indicada no rastreamento (encomendas domésticas pelo prazo do aviso ou SMS; itens desembaraçados na alfândega por 20 dias a partir do aviso); e a central telefônica da ELTA atende pelo 800-11-82000 (telefone fixo na Grécia), 212-0000-800 (celular) e +30 212-0000-800 do exterior.
@@ -90,7 +90,7 @@ O [Peek](/) quase sempre atribui na hora à ELTA um código terminado em `GR` co
 
 Uma encomenda vinda do exterior é acompanhada primeiro nos correios de origem. Quando esses correios informam que o destino é a Grécia (ou não indicam destino e você rastreia da Grécia), o Peek também consulta a ELTA com o mesmo código e passa para ela assim que surgir uma leitura mais recente, mantendo o histórico anterior. Para acompanhar direto na ELTA, escolha "ELTA Hellenic Post" em "Trocar".
 
-A ELTA fornece data e hora de cada leitura sem fuso horário: o Peek lê pelo horário do local indicado (horário da Grécia para eventos na Grécia) e lista o histórico próprio da ELTA com os textos em inglês. Os horários aparecem no fuso do seu dispositivo; no peektracker.com e nos apps de iPhone e Android, o histórico termina com "Horários no seu fuso horário:" seguido do nome do fuso. O Peek pode mostrar a agência postal ou loja courier onde o pacote aguarda e avisar você quando o status mudar. A ELTA não informa dia previsto de entrega nem peso.
+A ELTA fornece data e hora de cada leitura sem fuso horário: o Peek lê pelo horário do local indicado (horário da Grécia para eventos na Grécia) e lista o histórico próprio da ELTA. Os horários aparecem no fuso do seu dispositivo; no peektracker.com e nos apps de iPhone e Android, o histórico termina com "Horários no seu fuso horário:" seguido do nome do fuso. O Peek pode mostrar a agência postal ou loja courier onde o pacote aguarda e avisar você quando o status mudar. A ELTA não informa dia previsto de entrega nem peso.
 
 ## Perguntas sobre o rastreamento da ELTA
 

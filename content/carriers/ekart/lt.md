@@ -3,7 +3,7 @@ title: Ekart sekimas: ID formatai, būsenos ir RTO paaiškinimas
 description: Sekite Ekart Logistics siuntą Indijoje: 14 simbolių ID formatas, ką reiškia InscannedAtDH, undelivered_attempted ir RTO, ir į ką kreiptis.
 slug: ekart-siuntos-sekimas
 published: 2026-12-05
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Sekite Ekart (eKart Logistics) siuntą Indijoje įklijuodami jos 14 simbolių sekimo ID (trys raidės, `C`, `P` arba `R` ir dešimt skaitmenų — pavyzdžiui `FMPP…`) į laukelį viršuje arba ekartlogistics.in. Naudokite sekimo ID (ne parduotuvės užsakymo numerį) iš pardavėjo išsiuntimo pranešimo. Jei sekimas rodo `InscannedAtDH`, jūsų siunta yra pristatymo centre prieš išvežiojimą; `ShipmentRtoConfirmed` arba `Marked RTO` reiškia grąžinimą pardavėjui — pirmiausia susisiekite su parduotuve arba prekyviete, nes Ekart nenurodo telefono numerio gavėjams.
@@ -42,9 +42,9 @@ Ekart sekimo sistema kiekvienam nuskaitymui pateikia datą, laiką ir miestą. K
 | `undelivered_unattempted` | Pristatymo maršrutas baigėsi be bandymo. | "Delivery attempted" |
 | `Unsuccessful` ir priežastis, pavyzdžiui `Unsuccessful Unable to attempt delivery due to operational issues` arba `Unsuccessful Undelivered. (Rescheduled to: …)` | Dienos pristatymo maršrutas baigėsi nepristačius, nurodyta žodžiais. Data po `Rescheduled to:` yra kito bandymo diena. Eilutė `Unsuccessful` dėl paėmimo taip neskaitoma. | "Delivery attempted" |
 | `PickupCancel` | Paėmimas atšauktas siuntai dar nepatekus į Ekart tinklą. | "Needs attention" |
-| `ShipmentRtoConfirmed` | Grąžinimas pardavėjui (RTO) patvirtintas: siunta keliauja atgal. | "Needs attention" |
-| `Marked RTO: ORDER_REJECT` | Žodžiais, po nesėkmingų pristatymo maršrutų: siunta pažymėta grąžinti pardavėjui, o priežastis nurodyta po dvitaškio. Vėlesnės eilutės rodo kelionę atgal. | "Needs attention" |
-| `RtoExpected`, `RtoReceived`, `ReturnInscanned` | Pakeliui atgal pas pardavėją. | "In transit" |
+| `ShipmentRtoConfirmed` | Grąžinimas pardavėjui (RTO) patvirtintas: siunta keliauja atgal. | "Return in progress" |
+| `Marked RTO: ORDER_REJECT` | Žodžiais, po nesėkmingų pristatymo maršrutų: siunta pažymėta grąžinti pardavėjui, o priežastis nurodyta po dvitaškio. Vėlesnės eilutės rodo kelionę atgal. | "Return in progress" |
+| `RtoExpected`, `RtoReceived`, `ReturnInscanned` | Pakeliui atgal pas pardavėją. | "Return in progress" |
 
 **RTO.** Peek traktuoja `ShipmentRtoConfirmed`, eilutę su `Marked RTO` arba bet kurią eilutę, kurios kodas prasideda `Rto` ar `Return`, kaip grąžinimo pardavėjui pradžią: ta ir kiekviena vėlesnė eilutė reiškia kelią atgal. `InscannedAtDH` tada reiškia pardavėjo centrą, ne jūsų, o vėlesnis `Delivered` reiškia, kad siunta pasiekė pardavėją: Peek rodo ją kaip "Returned to sender", o ne "Delivered". Daugiau žr. [ką reiškia sekimo būsenos](guide:tracking-statuses).
 

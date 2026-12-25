@@ -28,7 +28,7 @@ Nenhuma outra transportadora do catálogo do Peek usa esses formatos. Espaços e
 
 ## Status do rastreamento ECMS Express explicados
 
-O rastreador da ECMS pede primeiro uma verificação por imagem ("Security verification"). Depois resume o envio em um de oito rótulos — de Shipment Information Received a Delivered ou Exception — e lista as movimentações da mais recente à mais antiga, com data, hora e local. O Peek mostra cada evento com o texto original da ECMS. Na ordem em que o pacote os recebe:
+O rastreador da ECMS pede primeiro uma verificação por imagem ("Security verification"). Depois resume o envio em um de oito rótulos — de Shipment Information Received a Delivered ou Exception — e lista as movimentações da mais recente à mais antiga, com data, hora e local. Na ordem em que o pacote os recebe:
 
 | A ECMS mostra | O que significa para você | O Peek mostra |
 | --- | --- | --- |
@@ -44,7 +44,7 @@ O rastreador da ECMS pede primeiro uma verificação por imagem ("Security verif
 | `Shipment completed customs clearance process.` | A alfândega de importação liberou o pacote. | "Em trânsito" |
 | `Shipment arrived at destination facility`, `Parcel at destination facility, ready for next step`, `Parcel Weight` | Na unidade do país de destino, onde é pesado e aguarda a transportadora local. | "Em trânsito" |
 | `Shipment is tendering to third party carrier for final delivery.` | A ECMS está repassando o pacote à transportadora local. O número dela pode aparecer a partir daqui. | "Em trânsito" |
-| `Return to origin` | Um problema na unidade de destino, nem sempre devolução real: em um histórico no código do Peek, a transportadora local coletou no dia seguinte e a entrega seguiu. | "Precisa de atenção" |
+| `Return to origin` | Um problema na unidade de destino, nem sempre devolução real: em um histórico no código do Peek, a transportadora local coletou no dia seguinte e a entrega seguiu. | "Devolução em andamento" |
 | `Local carrier has accepted package for final delivery` | A transportadora local recebeu o pacote. | "Em trânsito" |
 | `Shipment is in Transit within the carrier‘s network`, `Parcel in transit during last mile delivery` | Circulando pela rede da transportadora local, conforme repassado pela ECMS. A segunda frase pode se repetir nos dias seguintes. | "Em trânsito" |
 | `Shipment is out for delivery.` | Na rota de entrega. | "Saiu para entrega" |

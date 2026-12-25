@@ -3,7 +3,7 @@ title: GlobalPost 物流查询：GP 运单号、状态与末端派送公司
 description: 查询 GlobalPost 国际包裹：GP 与 SDC 运单号格式、物流状态含义、不同服务清关规则、各国末端派送伙伴及联系 GlobalPost 客服。
 slug: globalpost-tracking
 published: 2026-11-26
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 GlobalPost 隶属 Auctane 集团，是面向网店卖家的跨境物流服务，卖家通常通过 ShipStation 或 Stamps.com 等平台下单。包裹会先发往 GlobalPost 发货中心，由其贴上国际面单并制作报关单，随后交由 GlobalPost 合作的邮政或商业快递公司运往海外，最终由你所在国家的邮政或快递公司投递上门。卖家提供的单号通常以 `GP` 开头：直接粘贴到上方输入框即可查询，GlobalPost 自己的查件页面在 goglobalpost.com/tracking。
@@ -45,7 +45,7 @@ GlobalPost 查询页按最新扫描置顶排列，每条包含时间、说明及
 | `Out for Delivery` | 已安排今日派送。 | “派送中” |
 | `Attempted Delivery` | 派送公司尝试派送但无人签收。 | “派送未成功” |
 | `Exception, No Action Required` | 目的地派送遇到异常，但无需你采取任何操作。 | “需要留意” |
-| `Delayed, No Action Required` | 出现延误，无需你采取操作。 | “需要留意” |
+| `Delayed, No Action Required` | 出现延误，无需你采取操作。 | “运输中” |
 | `Delivered` | 已签收送达。 | “已签收” |
 
 部分记录末尾会附带 GlobalPost 关于更新可能延迟的提示语，真正的状态是提示语前面的文字。其余未列出的描述由 Peek 按通用规则解析，无法识别的则原样展示。

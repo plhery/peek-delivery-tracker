@@ -25,7 +25,7 @@ No Peek, letras minúsculas, espaços e traços não interferem.
 
 ## Status de rastreamento da 17FEIA explicados
 
-O rastreamento da 17FEIA associa à maioria das linhas um rótulo curto em chinês e uma frase de texto, do mais novo para o mais antigo. O Peek mostra o texto em inglês e identifica a etapa pelo rótulo. As etapas próprias da 17FEIA costumam aparecer nesta ordem:
+O rastreamento da 17FEIA associa à maioria das linhas um rótulo curto em chinês e uma frase de texto, do mais novo para o mais antigo. O Peek identifica a etapa pelo rótulo. As etapas próprias da 17FEIA costumam aparecer nesta ordem:
 
 | A 17FEIA mostra | O que significa | O Peek exibe |
 | --- | --- | --- |
@@ -87,7 +87,7 @@ O [Peek](/) reconhece a 17FEIA de imediato em códigos `FEI…YQ` ("Transportado
 
 Se tiver outro número, como o da transportadora local, cole-o mesmo assim: o Peek acompanha mais de 5.500 transportadoras. Quando o formato cabe em várias empresas sem certeza, exibe "Consultando serviços de rastreamento…" enquanto verifica; se não casar com nenhum padrão, busca assim que você adiciona. Para escolher manualmente, toque em "Trocar" e busque por 17FEIA, Feia ou 一起飞, ou use "Trocar transportadora" num pacote já adicionado. O Peek consulta a 17FEIA somente para códigos formados por `FEI`, duas letras, dez dígitos e duas letras; em qualquer outro formato, informa que a 17FEIA "não emite códigos como este".
 
-O Peek exibe o status, cada linha no inglês da 17FEIA com o local quando informado e o país de destino. As etapas de armazém são lidas no horário de Pequim e as da transportadora final no horário local daquela cidade, todas convertidas para o fuso do seu dispositivo. Como voo e alfândega não trazem local, o Peek adota o fuso das linhas vizinhas (Pequim até a chegada do voo; depois o da transportadora entregadora se a 17FEIA repassar suas leituras, senão o do seu país), podendo haver pequena diferença de horas. A 17FEIA não informa data prevista, nome do serviço, remetente/destinatário nem comprovante de entrega.
+O Peek exibe o status, cada linha com o local quando informado e o país de destino. As etapas de armazém são lidas no horário de Pequim e as da transportadora final no horário local daquela cidade, todas convertidas para o fuso do seu dispositivo. Como voo e alfândega não trazem local, o Peek adota o fuso das linhas vizinhas (Pequim até a chegada do voo; depois o da transportadora entregadora se a 17FEIA repassar suas leituras, senão o do seu país), podendo haver pequena diferença de horas. A 17FEIA não informa data prevista, nome do serviço, remetente/destinatário nem comprovante de entrega.
 
 Quando a 17FEIA indica DPD Germany, DHL ou FedEx com código compatível, o cartão exibe isso ("Entrega por DPD Germany", por exemplo) e lista o novo código após o da 17FEIA (ou "Anunciada a …, ainda não recebida" enquanto o parceiro só recebeu o aviso). Assim que esse parceiro mostra leitura tão recente quanto ou mais nova que a última da 17FEIA, o Peek segue a encomenda ali mantendo o histórico da 17FEIA. Se o site da 17FEIA estiver indisponível, o Peek consulta serviços de rastreamento e mostra o histórico no texto deles.
 

@@ -3,7 +3,7 @@ title: Tracciamento TNT: Connote a 9 cifre, stati e consegna
 description: Segui una spedizione internazionale TNT su tnt.com: Connote a 9 cifre, stati in inglese, mancata consegna, dogana in Italia e Svizzera, reclami e contatti.
 slug: tracciamento-tnt
 published: 2026-11-18
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 TNT trasporta colli, documenti e pallet in tutto il mondo grazie anche alla propria rete stradale europea. Sul sito italiano `tnt.com`, FedEx Express e TNT si presentano oggi come un gruppo integrato: in Italia il servizio fa capo a FedEx Express Italy S.r.l. (Peschiera Borromeo, MI), mentre negli Stati Uniti e in Canada le pagine locali di TNT spiegano che lì TNT opera ormai come [FedEx](carrier:fedex). Una spedizione internazionale TNT viaggia con un numero di spedizione a 9 cifre (chiamato anche *Connote* o lettera di vettura internazionale): puoi seguirla nella [pagina Tracking di tnt.com](https://www.tnt.com/express/it_it/site/shipping-tools/tracking.html), tramite numero di spedizione o riferimento cliente, oppure incollarla nel campo qui sopra. Per un pacco nazionale spedito all'interno dell'Italia con due lettere e otto cifre, consulta invece [TNT Italy](carrier:tnt-it).
@@ -27,7 +27,7 @@ TNT gestisce oltre 2 milioni di spedizioni internazionali al mese, perciò i cod
 
 Peek legge il tracciamento internazionale di `tnt.com` in inglese. Queste sono le diciture di TNT, con la fase che mostra Peek:
 
-| Messaggio TNT in Peek (`tnt.com`) | Fase in Peek | Cosa significa per te |
+| Messaggio TNT (`tnt.com`) | Fase in Peek | Cosa significa per te |
 | --- | --- | --- |
 | `Shipment collected from collection address` | Preso in carico | Il corriere TNT ha ritirato il collo presso il mittente. |
 | `Shipment now at the depot nearest to collection address` | In transito | Il pacco si trova nella filiale TNT più vicina al luogo di partenza. |
@@ -41,8 +41,8 @@ Peek legge il tracciamento internazionale di `tnt.com` in inglese. Queste sono l
 | `Receiver not home. We've left them a message and we're waiting for them to get in contact` | Tentativo di consegna | Destinatario assente: l'autista ha lasciato un avviso e TNT attende un tuo contatto. |
 | `Shipment delivered in good condition` | Consegnato | Consegnato in buone condizioni. |
 | `Shipment partially delivered. Recovery actions underway` | Da controllare | È arrivata solo una parte dei colli; TNT sta rintracciando il resto. |
-| `Delay due to routing error. We're working hard to deliver on time.` | Da controllare | Errore di instradamento; TNT lavora per rispettare la consegna prevista. |
-| `Delay due to routing error. Recovery actions underway` | Da controllare | Instradamento errato in fase di correzione. |
+| `Delay due to routing error. We're working hard to deliver on time.` | In transito | Errore di instradamento; TNT lavora per rispettare la consegna prevista. |
+| `Delay due to routing error. Recovery actions underway` | In transito | Instradamento errato in fase di correzione. |
 | `Returned to sender as agreed` | Restituito al mittente | Spedizione in rientro al mittente come concordato. |
 
 La pagina di tracking di `tnt.com` indica anche la data di consegna prevista e, a consegna avvenuta, il nome di chi ha firmato la ricevuta. Se uno stato non ti è chiaro, il Servizio Clienti TNT può verificarlo per te; vedi anche [cosa significano gli stati di tracciamento](guide:tracking-statuses).

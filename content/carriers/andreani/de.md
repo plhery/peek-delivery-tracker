@@ -43,7 +43,7 @@ Das Tracking von Andreani gruppiert seine Zeilen unter spanischen Überschriften
 
 Die Filialen und Städte in dieser Tabelle sind nur Beispiele: Deine Zeilen nennen die Stationen deiner Sendung. `C.a.b.a.` steht für die Stadt Buenos Aires (*Ciudad Autónoma de Buenos Aires*).
 
-Peek zeigt jede Zeile im spanischen Wortlaut von Andreani unter einer deutschen Statusstufe von Peek. Eine Zeile, die Peek noch nicht kennt, übernimmt die Stufe ihrer Überschrift: Jede Zeile unter `En camino` erscheint als „Unterwegs“. Ausweisnummern entfernt Peek aus dem Text. Mehr dazu in [was Tracking-Status bedeuten](guide:tracking-statuses).
+Peek zeigt jede Zeile unter einer deutschen Statusstufe von Peek. Eine Zeile, die Peek noch nicht kennt, übernimmt die Stufe ihrer Überschrift: Jede Zeile unter `En camino` erscheint als „Unterwegs“. Ausweisnummern entfernt Peek aus dem Text. Mehr dazu in [was Tracking-Status bedeuten](guide:tracking-statuses).
 
 ## Wie Andreani in Argentinien zustellt
 
@@ -89,7 +89,7 @@ An einer 15-stelligen Nummer allein erkennt [Peek](/) Andreani nicht. Füge sie 
 
 **Jede andere Nummer.** Wähle Andreani selbst: Tippe auf „Ändern“ und suche Andreani unter „Alle Paketdienste“ oder über die Suche. Bei Nummern ab `36000`, `31000` oder `30000` steht es auch unter „Passt zu dieser Nummer“. Bei einem bereits gespeicherten Paket nutze „Paketdienst ändern“. Für Andreani akzeptiert Peek 6 bis 30 Buchstaben und Ziffern mit mindestens einer Ziffer; bei allem anderen meldet die Zeile, dass Andreani „vergibt keine Nummern wie diese“.
 
-**Was Peek zeigt.** Peek fragt direkt Andreanis eigenes Tracking ab, denselben Abruf wie die Tracking-Seite von Andreani. Für jede Zeile siehst du den spanischen Text, die Stufe (Tabelle oben), die Filiale und die Uhrzeit. Andreanis Zeiten laufen auf argentinischer Zeit, die eine einzige Zeitzone ohne Sommerzeit hat; Peek rechnet sie in deine Geräte-Zeitzone um. Peek zeigt den spätesten Liefertag, wenn Andreani einen zusagt, und bei einem Paket, das in einer Filiale liegt, die Filiale und den letzten Abholtag.
+**Was Peek zeigt.** Peek fragt direkt Andreanis eigenes Tracking ab, denselben Abruf wie die Tracking-Seite von Andreani. Für jede Zeile siehst du die Stufe (Tabelle oben), die Filiale und die Uhrzeit. Andreanis Zeiten laufen auf argentinischer Zeit, die eine einzige Zeitzone ohne Sommerzeit hat; Peek rechnet sie in deine Geräte-Zeitzone um. Peek zeigt den spätesten Liefertag, wenn Andreani einen zusagt, und bei einem Paket, das in einer Filiale liegt, die Filiale und den letzten Abholtag.
 
 **Wenn Andreani nicht antwortet.** Dann fragt Peek Tracking-Dienste an und zeigt deren Meldungen in ihrem eigenen Wortlaut. Eine Übergabe von Andreani an einen anderen Paketdienst kennt Peek nicht und verfolgt das Paket bis zum Schluss bei Andreani.
 

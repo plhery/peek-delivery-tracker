@@ -3,7 +3,7 @@ title: Amazon Shipping 快递查询：单号、问题与求助
 description: 查询其他商家通过 Amazon Shipping 寄出的包裹：UK/FR/TBA 单号格式、与 Amazon Logistics 区别、未收到处理与求助渠道。
 slug: amazon-shipping-tracking
 published: 2026-11-24
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Amazon Shipping 是亚马逊面向其他企业提供的包裹派送服务，因此亚马逊以外的卖家也可以通过亚马逊网络寄出你的订单。你可以凭运单号在 Amazon Shipping 公开查询页面（英国单号前往 track.amazon.co.uk）查件；该页面注明无论你是在 Amazon.co.uk 还是其他任何网站下单，货件都由卖家创建。其他亚马逊订单则在“我的订单（Your Orders）”中跟进。
@@ -28,10 +28,10 @@ Peek 会将以下格式识别为亚马逊运单号：
 | --- | --- |
 | `已收到快件信息` | 商家已生成面单，亚马逊还没有收到包裹。 |
 | `快递员已揽收` | 亚马逊已从商家处取件。 |
-| `Arrived at sorting center`、`Departed facility` | 包裹到达或离开分拣中心。 |
-| `Arrived at delivery center` | 包裹已到负责你所在地区的配送站。 |
-| `派送中` | 包裹正送往你处。紧接着出现的 `Departed facility` 表示送货车已离开配送站。 |
-| `已签收` | 包裹已送达。有时会注明位置，例如 `Delivered to the letterbox` 表示放入信箱。 |
+| `已到达分拣中心`、`已离开快递处理中心` | 包裹到达或离开分拣中心。 |
+| `已到达派送网点` | 包裹已到负责你所在地区的配送站。 |
+| `派送中` | 包裹正送往你处。紧接着出现的 `已离开快递处理中心` 表示送货车已离开配送站。 |
+| `已签收` | 包裹已送达。有时会注明位置，例如 `已投递至信箱`。 |
 
 遇到问题时：
 

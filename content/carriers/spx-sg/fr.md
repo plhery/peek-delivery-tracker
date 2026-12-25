@@ -90,7 +90,7 @@ Pour une commande Shopee, passe par l'assistance Shopee. Pour un autre site marc
 
 Ajouté sans transporteur, un colis affiche « Aucun historique de suivi pour le moment » pendant que Peek interroge les services de suivi. Si l'un d'eux identifie SPX Express Singapore seul avec des étapes datées, Peek classe le colis sous SPX.
 
-**Ce que Peek affiche.** Le statut, chaque ligne dans les mots de SPX, et le lieu des scans dans les entrepôts, ports et centres de tri. SPX fournit l'horaire exact de chaque scan, que Peek affiche dans ton fuseau horaire (« Heures dans ton fuseau horaire : »). Peek conserve aussi quelques étapes masquées sur la page SPX, comme le dédouanement à l'importation et un retour en cours. SPX ne communiquant ni date prévue, ni poids, ni point de retrait, Peek n'en affiche pas.
+**Ce que Peek affiche.** Le statut, chaque ligne, et le lieu des scans dans les entrepôts, ports et centres de tri. SPX fournit l'horaire exact de chaque scan, que Peek affiche dans ton fuseau horaire (« Heures dans ton fuseau horaire : »). Peek conserve aussi quelques étapes masquées sur la page SPX, comme le dédouanement à l'importation et un retour en cours. SPX ne communiquant ni date prévue, ni poids, ni point de retrait, Peek n'en affiche pas.
 
 **De Janio à SPX.** Lorsque le suivi d'un colis Janio désigne SPX avec un numéro SPX Singapore, la carte affiche « Livraison par SPX Express Singapore » et Peek interroge aussi SPX. Tant que SPX n'a reçu que l'annonce sans scan propre, la carte indique « Annoncé à SPX Express Singapore, pas encore reçu ». Dès que SPX publie un scan au moins aussi récent que le dernier de Janio, Peek suit le colis chez SPX tout en gardant l'historique Janio.
 

@@ -3,7 +3,7 @@ title: Ekart izsekošana: ID formāti, statusi un RTO skaidrojums
 description: Izsekojiet Ekart Logistics paku Indijā: 14 rakstzīmju ID formāts, ko nozīmē InscannedAtDH, undelivered_attempted un RTO, un kontakti.
 slug: ekart-sutijuma-sekosana
 published: 2026-12-05
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Izsekojiet Ekart (eKart Logistics) paku Indijā, ielīmējot tās 14 rakstzīmju izsekošanas ID (trīs burti, `C`, `P` vai `R` un desmit cipari — piemēram, `FMPP…`) augstāk esošajā laukā vai ekartlogistics.in. Paņemiet izsekošanas ID (nevis veikala pasūtījuma numuru) no pārdevēja nosūtīšanas ziņojuma. Ja izsekošana rāda `InscannedAtDH`, jūsu paka ir piegādes centrā pirms izbraukšanas; `ShipmentRtoConfirmed` vai `Marked RTO` nozīmē atgriešanu pārdevējam — vispirms sazinieties ar veikalu vai tirdzniecības platformu, jo Ekart nenorāda tālruņa numuru saņēmējiem.
@@ -42,9 +42,9 @@ Ekart izsekotājs katram skenējumam uzrāda datumu, laiku un pilsētu. Dažas r
 | `undelivered_unattempted` | Piegādes maršruts beidzās bez mēģinājuma. | "Delivery attempted" |
 | `Unsuccessful` un iemesls, piemēram, `Unsuccessful Unable to attempt delivery due to operational issues` vai `Unsuccessful Undelivered. (Rescheduled to: …)` | Dienas piegādes maršruts beidzās bez piegādes, izteikts vārdos. Datums aiz `Rescheduled to:` ir nākamā mēģinājuma diena. Rindiņa `Unsuccessful` par savākšanu tā netiek lasīta. | "Delivery attempted" |
 | `PickupCancel` | Savākšana tika atcelta, pirms paka nonāca Ekart tīklā. | "Needs attention" |
-| `ShipmentRtoConfirmed` | Atgriešana pārdevējam (RTO) ir apstiprināta: paka dodas atpakaļ. | "Needs attention" |
-| `Marked RTO: ORDER_REJECT` | Vārdos, pēc piegādes maršrutiem bez piegādes: paka atzīmēta atgriešanai pārdevējam ar iemeslu aiz kola. Turpmākās rindiņas ir atpakaļceļš. | "Needs attention" |
-| `RtoExpected`, `RtoReceived`, `ReturnInscanned` | Ceļā atpakaļ pie pārdevēja. | "In transit" |
+| `ShipmentRtoConfirmed` | Atgriešana pārdevējam (RTO) ir apstiprināta: paka dodas atpakaļ. | "Return in progress" |
+| `Marked RTO: ORDER_REJECT` | Vārdos, pēc piegādes maršrutiem bez piegādes: paka atzīmēta atgriešanai pārdevējam ar iemeslu aiz kola. Turpmākās rindiņas ir atpakaļceļš. | "Return in progress" |
+| `RtoExpected`, `RtoReceived`, `ReturnInscanned` | Ceļā atpakaļ pie pārdevēja. | "Return in progress" |
 
 **RTO.** Peek lasa `ShipmentRtoConfirmed`, rindiņu ar `Marked RTO` vai jebkuru rindiņu, kuras kods sākas ar `Rto` vai `Return`, kā atgriešanas pārdevējam sākumu: šī un katra nākamā rindiņa attiecas uz atpakaļceļu. `InscannedAtDH` tad nozīmē pārdevēja centru, nevis jūsu, un vēlāks `Delivered` nozīmē, ka paka sasniedza pārdevēju: Peek to rāda kā "Returned to sender", nevis "Delivered". Vairāk sadaļā [ko nozīmē izsekošanas statusi](guide:tracking-statuses).
 

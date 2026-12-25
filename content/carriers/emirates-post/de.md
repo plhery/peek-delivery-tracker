@@ -3,7 +3,7 @@ title: Emirates Post Sendungsverfolgung: AE-Nummern und Status
 description: Emirates Post Sendung aus oder in den VAE verfolgen: AE-Format, Bedeutung der Status, EU-Zoll und Übergabe an die Post im Zielland.
 slug: emirates-post-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Emirates Post (بريد الإمارات) ist die Post der Vereinigten Arabischen Emirate; in Peeks Katalog steht sie auch als Emirates Post Group. Ihre Postnummern enden auf `AE`, und ihr Tracking nennt bei den meisten Schritten den Ort – sowohl in den VAE als auch bei Auslandssendungen im Zielland. Füge die Nummer oben ein oder rufe das eigene Tracking unter emiratespost.ae auf. Da Peek die Website von Emirates Post für diese Seite nicht abrufen konnte, beruhen die folgenden Angaben auf dem, was Peeks Code über dieses Tracking weiß.
@@ -43,7 +43,7 @@ Das Tracking von Emirates Post versieht jeden Schritt mit Datum, Uhrzeit und mei
 | `Out for delivery` | In Zustellung. | „In Zustellung“ |
 | `Delivered` | Zugestellt. | „Zugestellt“ |
 
-Jeden anderen Schritt ordnet Peek anhand seines Wortlauts ein und zeigt ihn im Text von Emirates Post. Mehr unter [Bedeutung von Tracking-Status](guide:tracking-statuses).
+Jeden anderen Schritt ordnet Peek anhand seines Wortlauts ein. Mehr unter [Bedeutung von Tracking-Status](guide:tracking-statuses).
 
 ## Emirates Post Sendungen ins Ausland: Zustellung und Zoll
 

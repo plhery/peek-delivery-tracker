@@ -3,7 +3,7 @@ title: GlobalPost paki jälgimine: GP numbrid ja kes tarnib
 description: Jälgi GlobalPost (GP…US/GB või SDC) pakki: miks Economy peatub pärast tolli, kohalikud partnerid, tarneajad, kadunud pakid ja klienditugi.
 slug: globalpost-paki-jalgimine
 published: 2026-12-05
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 Jälgi GlobalPost pakki (Auctane'i osa, mida kasutavad ShipStationi ja Stamps.com-i müüjad), kleepides selle `GP` numbri (`GP`, neli teenusetähte, kümme numbrit ja `US` või `GB` — või vanema `SDC` + 15-numbrilise sildi) ülalolevasse kasti või lehele goglobalpost.com/tracking. GlobalPost töötleb pakke oma saatmiskeskustes ja annab lõpptarne üle kohalikule postile või kullerile (kuvatud jälgijas jaotise "Final Mile Tracking By" all); GlobalPost Economy puhul lõpeb jälgimine tavaliselt pärast imporditolli. Kui pakk pole saabunud 30 päeva jooksul alates saatmisest, võta esmalt ühendust müüjaga.
@@ -45,7 +45,7 @@ GlobalPosti jälgija loetleb skannimised uusimast alates, igaühe koos kellaaja,
 | `Out for Delivery` | Tänasel tarneringil. | "Out for delivery" |
 | `Attempted Delivery` | Tarneettevõte proovis kohale toimetada; keegi ei saanud seda vastu võtta. | "Delivery attempted" |
 | `Exception, No Action Required` | Probleem tarnel sinu riigis, mille pärast sa ei pea midagi tegema. | "Needs attention" |
-| `Delayed, No Action Required` | Hilineb; sinu poolt ei ole vaja midagi teha. | "Needs attention" |
+| `Delayed, No Action Required` | Hilineb; sinu poolt ei ole vaja midagi teha. | "In transit" |
 | `Delivered` | Kohale toimetatud. | "Delivered" |
 
 Rida võib lõppeda GlobalPosti märkusega, et jälgimisuuendused võivad aega võtta: sõnastus enne seda on staatus. Iga muud rida loeb Peek selle sõnastuse järgi reeglitega, mida ta kasutab iga vedaja puhul; tundmatu rida kuvatakse nii, nagu see on kirjutatud.

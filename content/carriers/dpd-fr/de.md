@@ -25,7 +25,7 @@ Vierzehn Ziffern plus Buchstabe (`48291736405826B`) stehen so auf DPD-Etiketten,
 
 ## Was die französischen Status von DPD France bedeuten
 
-Dies sind die französischen Originaltexte von DPD France, die auch Peek anzeigt. trace.dpd.fr hat zudem eine englische Ansicht (`Handed to DPD`, `In transit`, `At parcel delivery center`, `Out for delivery`, `Delivered`).
+Dies sind die französischen Originaltexte von DPD France. trace.dpd.fr hat zudem eine englische Ansicht (`Handed to DPD`, `In transit`, `At parcel delivery center`, `Out for delivery`, `Delivered`).
 
 | DPD-Status | Bedeutung für dich |
 | --- | --- |

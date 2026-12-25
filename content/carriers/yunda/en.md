@@ -3,7 +3,7 @@ title: Yunda Express tracking: waybill codes, statuses & 95546
 description: Track a Yunda Express (韵达快递) domestic China parcel: 13- and 15-digit waybills, Chinese scan stages, return-leg tracking and Shanghai 95546 customer support.
 slug: yunda-tracking
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 **Yunda Express** (*Shanghai Yunda Freight Co., Ltd.*, Chinese *韵达快递* / *韵达速递* / *上海韵达货运有限公司*) is one of China's largest nationwide express parcel networks, headquartered in Qingpu District, Shanghai ([yundaex.com](https://www.yundaex.com/cn/index.php)). Yunda runs express delivery, including e-commerce and international express, alongside warehousing, freight (*韵达快运*), cold chain and supply-chain services. You can check a domestic waybill on [web.yundaex.com/infoInquiry](https://web.yundaex.com/infoInquiry) or paste your 13- or 15-digit Yunda waybill number into the box above.
@@ -27,8 +27,8 @@ Yunda's consumer tracker assigns five standard Chinese status labels to domestic
 | --- | --- | --- |
 | `已揽件` | Parcel collected and scanned by the origin Yunda courier or outlet. | "Received by carrier" |
 | `运输中` | Moving between Yunda sorting hubs and transfer centres across Chinese provinces and cities. | "In transit" |
-| `派送中` | Out for delivery with the local Yunda courier (or out for return delivery back to the sender if a return scan occurred). | "Out for delivery" |
-| `待取件` | Dropped off at a local pickup station, Cainiao post or parcel locker waiting for collection (or waiting for sender collection on a return leg). | "Ready for pickup" |
+| `派送中` | Out for delivery with the local Yunda courier (or out for return delivery back to the sender if a return scan occurred). | "Out for delivery", or "Return in progress" on a return leg |
+| `待取件` | Dropped off at a local pickup station, Cainiao post or parcel locker waiting for collection (or waiting for sender collection on a return leg). | "Ready for pickup", or "Return in progress" on a return leg |
 | `已签收` | Signed for or collected by the recipient (or by the consolidation warehouse when forwarding overseas). | "Delivered" |
 | `已签收` after an explicit return scan (`退回件扫描` / signed by sender) | Returned back and signed for by the original shipper rather than the buyer. | "Returned to sender" |
 

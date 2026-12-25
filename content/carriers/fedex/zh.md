@@ -38,7 +38,7 @@ updated: 2026-12-26
 | `Ready for pickup` | “待取件” | 包裹在取件点等你去取。 |
 | `Delivered` | “已签收” | 包裹已送达。 |
 | `Shipment exception` | “需要留意” | FedEx 报告这票货出了问题。 |
-| `Returning to shipper` | “已退回寄件人” | 包裹正在退回寄件人。 |
+| `Returning to shipper` | “退回中” | 包裹正在退回寄件人。 |
 
 `Delivery exception` 在 Peek 里算作“派送未成功”。扫描记录里可能会写明原因：`Customer not available or business closed` 是没人收件或收件公司已关门，`Local delivery restriction - Delivery not attempted` 是受当地限制，快递员没有派送。FedEx 把包裹标为延误时，Peek 显示“需要留意”；只有最新一条记录是 `Package received after FedEx cutoff` 时例外：这表示 FedEx 过了当天的截止时间才收到包裹，包裹要下一个工作日才发出。
 

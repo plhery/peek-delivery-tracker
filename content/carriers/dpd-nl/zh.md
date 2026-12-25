@@ -3,7 +3,7 @@ title: DPD 荷兰（DPD Netherlands）物流查询：状态、自提点与客服
 description: 查询荷兰 DPD 包裹：14 位包裹号查找方法、英文物流状态含义、派送时段与改派、Parcel Point 与 5 天快递柜保管及客服电话。
 slug: dpd-netherlands-tracking
 published: 2026-11-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 DPD 荷兰（DPD Netherlands，即 DPD (Nederland) B.V.）是 DPD 在荷兰境内负责派送包裹的公司。你可以凭 DPD 邮件中的 14 位包裹号在 dpd.nl 的 Track & Trace 页面、myDPD 应用中查件，或直接将单号粘贴到上方输入框。
@@ -24,7 +24,7 @@ DPD 网站查询页也支持输入参考号（如司机留下的未在家通知�
 
 Peek 以英文读取 DPD 的各步骤。以下按包裹通常经过的顺序列出：
 
-| 状态（Peek 展示原文） | 对你的含义 |
+| 状态（DPD 原文） | 对你的含义 |
 | --- | --- |
 | `Order created` | 寄件人已生成面单并将信息传给 DPD，DPD 尚未拿到实物包裹。 |
 | `Parcel handed to DPD` | DPD 已收到包裹。 |

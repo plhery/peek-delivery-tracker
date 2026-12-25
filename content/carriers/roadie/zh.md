@@ -87,7 +87,7 @@ Roadie 追踪页按最新时间倒序排列各步骤，每步附带时间，配�
 
 在 [Peek](/) 中粘贴上述任一格式的 `1R` 单号（`1R` 加 14 位数字/字母 a–f，或 `1R` 加 26 位字母/数字），Peek 会立即识别为 Roadie。来自 track.roadie.com 的链接（`/id/…`、`/track/…`、`/track?tracking_number=…`，含前置合作商名称的链接）同样直接识别。
 
-Peek 读取 Roadie 自己的追踪页并按上表原文展示步骤，同时可显示司机进度（例如 `Driver at pickup` 或 `Driver approaching delivery`）；一旦司机接近或到达你的地址，状态会切换为“派送中”。由于 Roadie 节点不提供地点，地图不会标注位置。在 Roadie 收录单号前，Peek 会显示“等待 Roadie 更新”；在 Roadie 回复查无此单满两天后，Peek 会提示你核对单号。若 Roadie 的追踪页没有响应，Peek 会改向综合追踪服务查询并按首个查到结果的服务原文展示。
+Peek 读取 Roadie 自己的追踪页并展示上表步骤，同时可显示司机进度（例如 `Driver at pickup` 或 `Driver approaching delivery`）；一旦司机接近或到达你的地址，状态会切换为“派送中”。由于 Roadie 节点不提供地点，地图不会标注位置。在 Roadie 收录单号前，Peek 会显示“等待 Roadie 更新”；在 Roadie 回复查无此单满两天后，Peek 会提示你核对单号。若 Roadie 的追踪页没有响应，Peek 会改向综合追踪服务查询并按首个查到结果的服务原文展示。
 
 要查看送达照片及邮编锁后的其他内容，点击包裹页上的“打开 Roadie 官网”即可直接进入 Roadie 的追踪页解锁查看。若当前轨迹来自综合追踪服务，该链接会指向对应服务页面（如“打开 Ship24 官网”），查看送达照片请自行打开 track.roadie.com。
 

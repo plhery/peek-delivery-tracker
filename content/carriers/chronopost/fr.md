@@ -40,7 +40,7 @@ Dans l'ordre où ton colis les rencontre :
 | `Colis mis à disposition au point de retrait` | Prêt à être retiré | Il t'attend au point de retrait : tu peux aller le chercher. |
 | `Colis remis au destinataire au point de retrait` | Livré | Tu l'as retiré au point de retrait. |
 | `Colis en attente d'informations complémentaires de votre part` | À vérifier | Chronopost attend une information de toi : passe par ses canaux (plus bas), pas par un lien reçu par SMS. |
-| `Colis en retour expéditeur` | À vérifier | Il repart vers la boutique. |
+| `Colis en retour expéditeur` | Retour en cours | Il repart vers la boutique. |
 | `Livraison effectuée` | Livré | Livré. |
 
 `Livraison reportée de 24h` fait souvent peur, mais le colis n'est pas perdu : l'agence le garde une journée (erreur de tri, adresse à vérifier, entreprise fermée) puis reprend la livraison. `Colis retardé à l'agence de distribution` et `Colis retardé durant l'acheminement` sont aussi de simples retards : le colis repart de lui-même. `Destinataire informé par SMS ou mail` et `Instruction de livraison reçue` notent seulement un message envoyé ou ta demande : le colis n'a pas bougé. Un statut `Livraison effectuée` qui suit `Colis en retour expéditeur` veut dire que le colis est revenu chez la boutique.

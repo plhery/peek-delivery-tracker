@@ -22,7 +22,7 @@ Las 12 cifras también las usan [MRW](carrier:mrw), [Mondial Relay](carrier:mond
 
 ## Estados del seguimiento de FedEx: qué significa «Delivery exception»
 
-Peek lee los escaneos de FedEx en inglés, tal como los escribe FedEx, y encima muestra el estado en español. Estos son los principales, más o menos en el orden en que los encuentra un paquete:
+Peek lee los escaneos de FedEx en inglés, tal como los escribe FedEx, y muestra el estado en español. Estos son los principales, más o menos en el orden en que los encuentra un paquete:
 
 | FedEx escribe | Peek muestra | Qué significa para ti |
 | --- | --- | --- |
@@ -36,7 +36,7 @@ Peek lee los escaneos de FedEx en inglés, tal como los escribe FedEx, y encima 
 | `Ready for pickup` | Listo para recoger | Te espera en un punto de recogida. |
 | `Delivered` | Entregado | Está entregado. |
 | `Shipment exception` | Requiere atención | FedEx informa de un problema con el envío. |
-| `Returning to shipper` | Devuelto al remitente | Vuelve al remitente. |
+| `Returning to shipper` | Devolución en curso | Vuelve al remitente. |
 
 Cuando FedEx marca un paquete como retrasado, Peek muestra «Requiere atención», salvo si el último escaneo es `Package received after FedEx cutoff`: FedEx lo recibió después de la hora de corte del día y sale el siguiente día hábil.
 

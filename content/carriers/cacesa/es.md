@@ -3,7 +3,7 @@ title: CACESA seguimiento: aduanas, estados y quién entrega
 description: Seguimiento de CACESA (Cacesa Postal) en España y Portugal: número de envío, estados de aduanas (canal verde/naranja/rojo), cómo pagar tasas y atc@cacesa.com.
 slug: cacesa-seguimiento
 published: 2026-10-12
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 CACESA (Compañía Auxiliar al Cargo Express, conocida también como Cacesa Postal) es el agente de aduanas de Madrid que despacha los pedidos online llegados de China a España y Portugal antes de pasarlos a la empresa de reparto local — CACESA no entrega paquetes a domicilio. Para seguir tu envío, pega en la casilla de arriba el número que te dio la tienda o introdúcelo en el localizador de cacesa.com.
@@ -87,7 +87,7 @@ Según cacesa.com:
 
 Ningún formato de número es de CACESA, así que [Peek](/) nunca nombra a CACESA solo por el número. Añade el número y elige CACESA con «Cambiar», o pega un enlace del localizador de cacesa.com (`/es/seguimiento` o `/en/tracking` con `busqueda=`), que nombra a CACESA sea cual sea el número. Un número CNESP o CNPRT nombra a Ecoscooting al momento.
 
-Peek muestra los textos de CACESA en inglés, tal como los escribe: el primero es `Electronic notification of shipment received`. Lee las horas del historial en hora de Madrid y las muestra en la zona horaria de tu dispositivo. Una línea de entregado sale como entregado. `Start Custom clearance Process` aparece como paso de aduanas y `Customs cleared-Green channel` como que el paquete sigue su camino, pero Peek no muestra cuánto pagar ni permite pagarlo. CACESA no da lugares, así que no hay nada que marcar en el mapa; tampoco da fecha prevista, peso, remitente ni destinatario.
+Peek lee las horas del historial en hora de Madrid y las muestra en la zona horaria de tu dispositivo. Una línea de entregado sale como entregado. `Start Custom clearance Process` aparece como paso de aduanas y `Customs cleared-Green channel` como que el paquete sigue su camino, pero Peek no muestra cuánto pagar ni permite pagarlo. CACESA no da lugares, así que no hay nada que marcar en el mapa; tampoco da fecha prevista, peso, remitente ni destinatario.
 
 CACESA no nombra a la empresa de reparto, y el paquete sigue con el mismo número. Peek solo puede seguirlo si ese número es claramente de otra empresa: Ecoscooting para CNESP y CNPRT, [Correos](carrier:correos-spain) para un número propio de Correos, para un número postal el correo del país en que Peek te sitúa (la región de tu móvil o, en la web, el país desde el que te conectas), como Correos en España o CTT en Portugal, o [CTT Express](carrier:ctt-express) para sus propios números. Con un número CNES o LP, el seguimiento acaba en CACESA. Mientras tengas el paquete abierto, o el día de la entrega con las notificaciones activadas, Peek consulta hasta una vez cada 10 minutos (si no, una vez por hora) y puede enviarte una notificación cuando cambia el estado. Tras dos días sin novedades, o tras 12 horas si el paquete sigue en «Etiqueta creada» o «Admitido por el transportista», Peek pasa a consultar una vez por hora, y cada 6 horas tras siete días sin novedades en «Etiqueta creada». Cuando las notificaciones del paquete están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto.
 

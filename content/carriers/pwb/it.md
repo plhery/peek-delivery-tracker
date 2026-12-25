@@ -6,7 +6,7 @@ published: 2026-12-06
 updated: 2026-12-26
 ---
 
-PWB (深圳市派万邦科技物流有限公司, Shenzhen Paiwanbang Technology Logistics) è una società di logistica di Shenzhen, in Cina, che spedisce all'estero per chi vende online: spedizioni e-commerce transfrontaliere, spedizioni espresso internazionali, trasporto aereo e marittimo, servizi di magazzino in tutto il mondo e soluzioni per chi vende su Amazon. Il suo numero di tracciamento ha 14 caratteri, `PWB`, nove cifre e `CN`: incollalo nel riquadro qui sopra, oppure cercalo nella casella 包裹追踪 (tracciamento pacchi) del sito di PWB, pwbpost.com, che accetta più numeri, uno per riga. Peek legge direttamente il tracker di PWB, ti mostra le righe come le scrive PWB, in inglese, in cinese o in tutte e due le lingue, e converte gli orari di Pechino nel tuo fuso orario.
+PWB (深圳市派万邦科技物流有限公司, Shenzhen Paiwanbang Technology Logistics) è una società di logistica di Shenzhen, in Cina, che spedisce all'estero per chi vende online: spedizioni e-commerce transfrontaliere, spedizioni espresso internazionali, trasporto aereo e marittimo, servizi di magazzino in tutto il mondo e soluzioni per chi vende su Amazon. Il suo numero di tracciamento ha 14 caratteri, `PWB`, nove cifre e `CN`: incollalo nel riquadro qui sopra, oppure cercalo nella casella 包裹追踪 (tracciamento pacchi) del sito di PWB, pwbpost.com, che accetta più numeri, uno per riga. Peek legge direttamente il tracker di PWB e converte gli orari di Pechino nel tuo fuso orario.
 
 ## Numero di tracciamento PWB: com'è fatto
 

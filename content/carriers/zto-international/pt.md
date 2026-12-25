@@ -3,7 +3,7 @@ title: Seguimento ZTO International: números 771, estados e ajuda
 description: Acompanha uma encomenda ZTO International (ZTO Global) para o Sudeste Asiático ou China: código 771, significado dos estados, entrega, alfândega e contactos.
 slug: seguimento-zto-international
 published: 2026-11-22
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 A ZTO International (中通国际), que em inglês se apresenta como ZTO Global Logistics, é o braço internacional da transportadora expresso chinesa ZTO Express. Transporta encomendas nos dois sentidos: da China para o Sudeste Asiático, onde gere empresas de entrega próprias, e dos seus armazéns no estrangeiro para a China. Podes acompanhar uma encomenda no [rastreador móvel da ZTO](https://m.ztoglobal.com/?path=Search&lang=en) ou na caixa acima. Normalmente o mesmo número segue a encomenda até à porta.
@@ -21,7 +21,7 @@ O formato por si só não prova que é da ZTO International: a ZTO Express, a DP
 
 ## Significado dos estados de seguimento da ZTO International
 
-Cada registo tem uma linha em chinês e, normalmente, uma em inglês, que o Peek apresenta.
+Cada registo tem uma linha em chinês e, normalmente, uma em inglês, que o Peek lê.
 
 **Encomendas a sair da China.** As linhas após a alfândega de exportação são da rede da ZTO no Camboja:
 

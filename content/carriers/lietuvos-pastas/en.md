@@ -100,7 +100,7 @@ After two days without news (12 hours while the parcel still shows "Label create
 
 After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to Lietuvos paštas yet." After four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it, and past "Label created" it also shows the note "Parcels often go quiet on long flights, at customs or over a weekend." with "Get help from Lietuvos paštas" (to post.lt's contact page, in Lithuanian). Once Peek follows the parcel at the delivering post, the label and link switch to that post when it has a help page.
 
-Peek reads the service behind lpexpress.lt/track in English and can notify you when the status changes. It shows each step on a map with its town, sorting centre or country, customs steps, the time it was delivered and the locker or post office where the parcel waits, with its town. Lietuvos paštas's own steps are read on Vilnius time and a step from abroad on that country's clock, and all are shown in your device's time zone. A return shows "Needs attention", then "Returned to sender" once it's back.
+Peek reads the service behind lpexpress.lt/track in English and can notify you when the status changes. It shows each step on a map with its town, sorting centre or country, customs steps, the time it was delivered and the locker or post office where the parcel waits, with its town. Lietuvos paštas's own steps are read on Vilnius time and a step from abroad on that country's clock, and all are shown in your device's time zone. A return shows "Return in progress", then "Returned to sender" once it's back.
 
 ## Questions about Lithuania Post tracking
 

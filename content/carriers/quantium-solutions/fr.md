@@ -100,7 +100,7 @@ Pour une commande en ligne, adresse-toi d’abord à la boutique : c’est elle 
 
 Un lien vers le suivi de Quantium contenant `trackno=` fonctionne aussi : Peek en extrait le numéro et identifie Quantium Solutions immédiatement.
 
-Peek affiche le statut de Quantium, chaque ligne dans les mots de Quantium (tableau ci-dessus), le pays de destination, ainsi que le nom du destinataire (sous « Destinataire »). Quantium ne donnant ni lieu pour chaque ligne, ni date de livraison prévue, ni poids, ni preuve de livraison, Peek n’en affiche pas. « Ouvrir le site Quantium Solutions » ouvre ton numéro sur le suivi Quantium.
+Peek affiche le statut de Quantium, chaque ligne (tableau ci-dessus), le pays de destination, ainsi que le nom du destinataire (sous « Destinataire »). Quantium ne donnant ni lieu pour chaque ligne, ni date de livraison prévue, ni poids, ni preuve de livraison, Peek n’en affiche pas. « Ouvrir le site Quantium Solutions » ouvre ton numéro sur le suivi Quantium.
 
 Les heures de Quantium ne portant pas de fuseau horaire, Peek les lit sur l’horloge du pays de destination pour un envoi vers Singapour, la Malaisie, la Thaïlande ou l’Australie (heure de Sydney pour l’Australie) ; vers un autre pays, à l’heure de Singapour jusqu’à la ligne d’arrivée (`Shipment arrived at destination port: Arrive Destination`), puis à l’heure du pays de destination (un seul fuseau par pays, celui de New York pour les États-Unis). Il affiche chaque horaire dans ton fuseau horaire (« Heures dans ton fuseau horaire : » suivi de son nom), si bien qu’une ligne scannée dans un autre pays peut être décalée de quelques heures.
 

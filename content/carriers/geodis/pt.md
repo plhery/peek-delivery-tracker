@@ -3,7 +3,7 @@ title: Rastreio GEODIS: número 1G, estados, entrega e contacto
 description: Segue a tua encomenda GEODIS: formato do código 1G, o que significam os estados em francês, alterar data de entrega, levantamento em agência e contacto.
 slug: geodis-rastreio
 published: 2026-11-17
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A GEODIS é um grupo francês de transporte e logística que desde 2008 pertence a 100 % aos caminhos de ferro públicos franceses SNCF. A sua rede de encomendas e paletes (*Distribution & Express*) faz entregas em França e por estrada na Europa. Como destinatário, podes seguir um envio sem conta no espaço de destinatários (*Espace destinataire*) em [espace-client.geodis.com/services/destinataires/](https://espace-client.geodis.com/services/destinataires/) com o teu código `1G` de 12 caracteres, ou colá-lo na caixa de pesquisa acima. O portal *Mon espace GEODIS*, pelo contrário, destina-se a clientes expedidores com conta.
@@ -27,7 +27,7 @@ A pesquisa geral em [geodis.com](https://geodis.com/track-your-shipment) localiz
 
 O *Espace destinataire* abre em francês e permite mudar para inglês, espanhol ou italiano (não tem versão em português). Mostra quatro etapas principais com a atual destacada e, quando existem leituras datadas, o histórico (*Historique d'acheminement*) com o centro da GEODIS onde ocorreu cada leitura. Alguns envios mostram apenas as quatro etapas.
 
-Como o Peek lê a versão francesa da GEODIS, verás os textos originais em francês (à esquerda), aqui acompanhados dos nomes em inglês das quatro etapas principais:
+O Peek lê a versão francesa da GEODIS (à esquerda), aqui acompanhada dos nomes em inglês das quatro etapas principais:
 
 | Na GEODIS (francês) | Site inglês da GEODIS | O que significa para ti |
 | --- | --- | --- |
@@ -88,7 +88,7 @@ A GEODIS não publica um número de telefone para destinatários de encomendas. 
 
 Cola o teu código `1G` no [Peek](/) e a GEODIS é reconhecida de imediato. Também aceita ligações de `espace-client.geodis.com/services/destinataires/` (`noSuivi=`, `trackingNumber=` ou `#/.../suivi/...`), ligações de `espace-client.france-express.com/#/.../suivi/...` e a ligação curta `edesti.com/1G…` ou o texto completo do SMS com um número `1G`. O número de 14 algarismos não é seguido como GEODIS no Peek; usa o código `1G`.
 
-O Peek lê o seguimento francês da GEODIS, mostra os textos originais em francês (`Livraison effectuée` surge como «Entregue») e coloca no mapa o centro de cada leitura. Converte a hora de Paris para o fuso horário do teu dispositivo (no fim do histórico aparece «Horas no teu fuso horário: …») e apresenta a data prevista de entrega, o remetente e o peso. Uma tentativa falhada, problema, devolução ou levantamento em agência na última leitura prevalece sobre a etapa geral; quando só existem etapas sem data, o Peek usa a hora em que viu a etapa pela primeira vez. Após 12 meses, o envio surge como não encontrado.
+O Peek lê o seguimento francês da GEODIS e coloca no mapa o centro de cada leitura. Converte a hora de Paris para o fuso horário do teu dispositivo (no fim do histórico aparece «Horas no teu fuso horário: …») e apresenta a data prevista de entrega, o remetente e o peso. Uma tentativa falhada, problema, devolução ou levantamento em agência na última leitura prevalece sobre a etapa geral; quando só existem etapas sem data, o Peek usa a hora em que viu a etapa pela primeira vez. Após 12 meses, o envio surge como não encontrado.
 
 Enquanto tens a encomenda aberta, ou no dia da entrega com as notificações ativas, o Peek verifica até a cada 10 minutos, ou até a cada 2 minutos desde as 6:00 locais no dia em que a GEODIS a regista em distribuição e o seu sistema responde diretamente (quando só respondem serviços de seguimento, de hora a hora, a cada 3 horas após um dia sem leituras e até a cada 15 minutos nesse dia); nos restantes casos, de hora a hora. No dia da entrega, após algumas horas sem novidades, o Peek verifica com menos frequência. Após dois dias sem leituras ou 12 horas em «Etiqueta criada» ou «Aceite pela transportadora», verifica de hora a hora, e de 6 em 6 horas após sete dias sem novidades em «Etiqueta criada». Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-a de 6 em 6 horas, mesmo em distribuição. Podes escolher alertas para «Todos os registos», «Passos importantes» ou «Só a entrega». Para alterar a marcação de entrega, usa o *Espace destinataire*.
 

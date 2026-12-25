@@ -44,7 +44,7 @@ ECMS izsekotājs vispirms lūdz iziet attēla pārbaudi („Security verificatio
 | `Shipment completed customs clearance process.` | Importa muita to izlaidusi. | „In transit“ |
 | `Shipment arrived at destination facility`, `Parcel at destination facility, ready for next step`, `Parcel Weight` | Galamērķa valsts centrā, kur sūtījumu nosver un tas gaida vietējo pārvadātāju. | „In transit“ |
 | `Shipment is tendering to third party carrier for final delivery.` | ECMS nodod sūtījumu vietējam pārvadātājam, kas to piegādās. No šī brīža var parādīties tā numurs. | „In transit“ |
-| `Return to origin` | Problēma galamērķa centrā, ne vienmēr atgriešana: vēsturē, ko glabā Peek kods, vietējais pārvadātājs nākamajā dienā paņēma sūtījumu un piegāde turpinājās. | „Needs attention“ |
+| `Return to origin` | Problēma galamērķa centrā, ne vienmēr atgriešana: vēsturē, ko glabā Peek kods, vietējais pārvadātājs nākamajā dienā paņēma sūtījumu un piegāde turpinājās. | „Return in progress“ |
 | `Local carrier has accepted package for final delivery` | Vietējais pārvadātājs pieņēmis sūtījumu. | „In transit“ |
 | `Shipment is in Transit within the carrier‘s network`, `Parcel in transit during last mile delivery` | Virzās pa vietējā pārvadātāja tīklu, kā to pārsūta ECMS. Otrā rinda var atkārtoties nākamajās dienās. | „In transit“ |
 | `Shipment is out for delivery.` | Piegādes maršrutā. | „Out for delivery“ |

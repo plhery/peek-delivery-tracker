@@ -3,7 +3,7 @@ title: Urmărire GlobalPost: numere GP și cine livrează
 description: Urmărește un colet GlobalPost (GP…US/GB sau SDC): de ce Economy se oprește după vamă, parteneri locali, termene de livrare, colete pierdute și suport.
 slug: globalpost-urmarire-colet
 published: 2026-12-05
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 Urmărește un colet GlobalPost (parte din Auctane, folosit de vânzătorii de pe ShipStation și Stamps.com) lipind numărul său `GP` (`GP`, patru litere pentru serviciu, zece cifre și `US` sau `GB` — sau o etichetă mai veche `SDC` + 15 cifre) în caseta de mai sus sau pe goglobalpost.com/tracking. GlobalPost procesează coletele în centrele sale de expediere și predă livrarea finală unei poște locale sau unui curier (afișat sub "Final Mile Tracking By" în sistemul său de urmărire); la GlobalPost Economy, urmărirea se oprește de regulă după vama de import. Dacă un colet nu a sosit în termen de 30 de zile de la expediere, contactează mai întâi vânzătorul.
@@ -45,7 +45,7 @@ Sistemul de urmărire GlobalPost afișează scanările de la cea mai nouă la ce
 | `Out for Delivery` | Pe ruta de livrare de astăzi. | "Out for delivery" |
 | `Attempted Delivery` | Compania de livrare a încercat; nimeni nu a putut să îl preia. | "Delivery attempted" |
 | `Exception, No Action Required` | O problemă la livrarea în țara ta pentru care nu trebuie să faci nimic. | "Needs attention" |
-| `Delayed, No Action Required` | Cu întârziere; nu ai nimic de făcut din partea ta. | "Needs attention" |
+| `Delayed, No Action Required` | Cu întârziere; nu ai nimic de făcut din partea ta. | "In transit" |
 | `Delivered` | Livrat. | "Delivered" |
 
 O linie se poate termina cu nota GlobalPost că actualizările de urmărire pot dura: textul dinaintea ei este statusul. Peek citește orice altă linie după formulare, cu regulile pe care le folosește pentru fiecare curier; o linie pe care nu o cunoaște este afișată așa cum este scrisă.

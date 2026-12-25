@@ -36,7 +36,7 @@ Estas são as leituras em inglês que o Peek interpreta da FedEx, na ordem aprox
 | `Ready for pickup` | "Pronta para retirada" | Disponível para coleta em ponto de retirada. |
 | `Delivered` | "Entregue" | Entregue ao destinatário. |
 | `Shipment exception` | "Precisa de atenção" | A FedEx registrou uma ocorrência na remessa. |
-| `Returning to shipper` | "Devolvida ao remetente" | Retornando ao remetente. |
+| `Returning to shipper` | "Devolução em andamento" | Retornando ao remetente. |
 
 O Peek classifica `Delivery exception` entre as tentativas falhas: `Customer not available or business closed` indica ausência ou estabelecimento fechado, e `Local delivery restriction - Delivery not attempted` indica restrição local que impediu a tentativa. Quando a FedEx sinaliza atraso, o Peek exibe "Precisa de atenção", exceto se a leitura mais recente for `Package received after FedEx cutoff` (recebido após o horário de corte do dia, seguindo no próximo dia útil).
 

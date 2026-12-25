@@ -3,7 +3,7 @@ title: Amazon Shipping tracking: dov'è il pacco e chi contattare
 description: Amazon Shipping: com'è fatto l'ID di tracciamento, quale tracker lo conosce e chi contattare se il pacco non arriva, arriva danneggiato o risulta consegnato.
 slug: amazon-shipping-tracking
 published: 2026-10-12
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Amazon Shipping è Amazon che consegna pacchi per conto di altri venditori: un venditore che non è Amazon può spedirti l'ordine con la rete di Amazon. Lo segui con il suo ID di tracciamento sul tracker pubblico di Amazon Shipping (track.amazon.it per i numeri italiani). Secondo quel tracker, è il venditore ad affidare la spedizione ad Amazon Shipping, che tu abbia acquistato «su Amazon.it o qualsiasi altro sito web». Gli altri ordini di Amazon.it si seguono da I miei ordini.
@@ -21,16 +21,16 @@ Attenzione: Amazon Logistics, che consegna gli ordini fatti su Amazon, usa esatt
 
 ## Cosa significano gli stati del tracking Amazon Shipping
 
-Queste sono le scansioni che Peek mostra per un pacco Amazon Shipping, nell'ordine abituale. Alcune restano in inglese:
+Queste sono le scansioni che Peek mostra per un pacco Amazon Shipping, nell'ordine abituale:
 
 | Scansione | Cosa significa per te |
 | --- | --- |
 | `Dati della spedizione ricevuti` | Il negozio ha creato l'etichetta. Amazon non ha ancora il pacco. |
 | `Ritirato dal corriere` | Amazon lo ha ritirato dal negozio. |
-| `Arrived at sorting center`, `Departed facility` | È arrivato in un centro di smistamento o ne è ripartito. |
-| `Arrived at delivery center` | È nel deposito che consegna nella tua zona. |
-| `In consegna` | È in viaggio verso di te. Un `Departed facility` subito dopo è il furgone che lascia il deposito. |
-| `Consegnato` | È arrivato. A volte c'è il posto: `Delivered to the letterbox`, per esempio, è nella cassetta delle lettere. |
+| `Arrivato al centro di smistamento`, `Ha lasciato una sede del corriere` | È arrivato in un centro di smistamento o ne è ripartito. |
+| `Arrivato alla filiale di consegna` | È nel deposito che consegna nella tua zona. |
+| `In consegna` | È in viaggio verso di te. Un `Ha lasciato una sede del corriere` subito dopo è il furgone che lascia il deposito. |
+| `Consegnato` | È arrivato. A volte c'è il posto: `Consegnato nella cassetta postale`, per esempio. |
 
 Quando qualcosa va storto:
 

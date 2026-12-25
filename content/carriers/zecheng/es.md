@@ -3,7 +3,7 @@ title: Seguimiento Zecheng: números ZCGJ, estados y contacto
 description: Sigue un paquete de Zecheng International Logistics (择诚国际物流) desde China: formato ZCGJ…CN, qué significan sus estados, aduana e IVA en España y contacto.
 slug: seguimiento-zecheng
 published: 2026-12-06
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Zecheng International Logistics (深圳市择诚国际物流有限公司, 择诚国际物流) es una empresa de logística para el comercio electrónico transfronterizo fundada en 2021 en Shenzhen (China). Dice llegar a más de 200 países y regiones con líneas directas de paquetería, vuelos chárter a Estados Unidos, Reino Unido, Canadá, Alemania y Australia, almacén en Shenzhen y carga aérea y marítima. Para seguir tu envío, pega su número `ZCGJ…CN` de 16 caracteres, o un enlace `api.zecwl.com/index/tracknumber/track`, en el recuadro de arriba, o búscalo en [el rastreador de Zecheng](https://api.zecwl.com/index/tracknumber/track), que solo muestra envíos de los últimos dos meses. Peek te enseña el historial en tu zona horaria.
@@ -87,7 +87,7 @@ Zecheng es el proveedor logístico de la tienda, no tuyo: con una compra online,
 - **Un enlace de Zecheng:** un enlace `api.zecwl.com/index/tracknumber/track?nos=…` elige Zecheng al momento.
 - **Otra referencia:** pégala igualmente, porque Peek sigue más de 5.500 transportistas. Para seguir con Zecheng una referencia de 8 a 40 letras y cifras, pulsa «Cambiar» al añadir el paquete (o «Cambiar transportista» en uno ya añadido) y elige Zecheng International Logistics en «Todos los transportistas»; también lo encuentras buscando `择诚国际物流` o `ZHECHENG`.
 
-Peek lee directamente el rastreador de Zecheng y muestra la etapa («Etiqueta creada», «Admitido por el transportista», «En tránsito», «En aduanas» o «Entregado»), cada línea en el inglés de Zecheng, sin repeticiones y de la más reciente a la más antigua, y el país de destino cuando el rastreador lo da (Zecheng lo escribe en chino y Peek lo convierte en país). Zecheng no da fecha prevista de entrega, peso ni la empresa que reparte en destino, así que Peek tampoco. «Abrir la web de Zecheng International Logistics» abre tu envío en el rastreador de Zecheng.
+Peek lee directamente el rastreador de Zecheng y muestra la etapa («Etiqueta creada», «Admitido por el transportista», «En tránsito», «En aduanas» o «Entregado»), cada línea, sin repeticiones y de la más reciente a la más antigua, y el país de destino cuando el rastreador lo da (Zecheng lo escribe en chino y Peek lo convierte en país). Zecheng no da fecha prevista de entrega, peso ni la empresa que reparte en destino, así que Peek tampoco. «Abrir la web de Zecheng International Logistics» abre tu envío en el rastreador de Zecheng.
 
 Si Zecheng aún no conoce un número `ZCGJ…CN` y lo añades igualmente, la página del paquete pregunta «¿Sabes quién lo entrega?», con Zecheng International Logistics en primer lugar, y Peek sigue consultando a Zecheng. Pasada una semana, la página añade «Sigue sin aparecer después de una semana: comprueba el número con el remitente.» Un paquete que ya tienes con Zecheng como transportista muestra en cambio «Esperando a Zecheng International Logistics»; si tras dos días Zecheng sigue sin reconocer el número y ningún servicio de seguimiento lo encuentra, Peek pone «Revisa el número de seguimiento» y añade que un paquete del extranjero puede tardar días en aparecer.
 

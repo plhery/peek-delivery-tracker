@@ -80,7 +80,7 @@ Kamēr turat paku atvērtu vai tās piegādes dienā ar ieslēgtiem paziņojumie
 
 ### Kā izsekot GOFO Italy paku ar GFIT vai CIIT numuru?
 
-Ielīmējiet savu `GFIT` vai `CIIT` numuru (13 vai 14 cipari) augstāk esošajā laukā vai ievadiet to vietnē gofo.com. Peek rāda piegādes posmu, vienlaikus saglabājot GOFO itāļu skenēšanas rindas — piemēram, `Il corriere è fuori per la consegna` nozīmē, ka paka ir piegādē pie kurjera.
+Ielīmējiet savu `GFIT` vai `CIIT` numuru (13 vai 14 cipari) augstāk esošajā laukā vai ievadiet to vietnē gofo.com. Peek rāda piegādes posmu un katru skenējumu. GOFO rinda `Il corriere è fuori per la consegna` nozīmē, ka paka ir piegādē pie kurjera.
 
 ### Vai GOFO Express Italy ir tas pats kas CIRRO Parcel Italy?
 

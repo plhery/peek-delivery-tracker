@@ -3,7 +3,7 @@ title: Seguimiento Emirates Post: números AE y estados
 description: Sigue un envío de Emirates Post desde o dentro de los EAU: formato AE, estados explicados, aduanas UE y paso al correo de tu país.
 slug: seguimiento-emirates-post
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Emirates Post (بريد الإمارات) es el servicio postal de los Emiratos Árabes Unidos; el catálogo de Peek también lo conoce como Emirates Post Group. Sus números postales terminan en `AE` y su rastreador indica el lugar de la mayoría de los pasos, tanto en los EAU como, en envíos internacionales, en el país de destino. Pega el número en el recuadro superior o búscalo en el rastreador de Emirates Post en emiratespost.ae. Peek no ha podido consultar la web de Emirates Post para esta página, así que lo que sigue recoge lo que el código de Peek conoce de su rastreador.
@@ -43,7 +43,7 @@ El rastreador de Emirates Post incluye fecha, hora y casi siempre un lugar en ca
 | `Out for delivery` | En reparto. | «En reparto» |
 | `Delivered` | Entregado. | «Entregado» |
 
-Peek interpreta cualquier otro paso por su texto y lo muestra con las palabras de Emirates Post. Más en [qué significan los estados de seguimiento](guide:tracking-statuses).
+Peek interpreta cualquier otro paso por su texto. Más en [qué significan los estados de seguimiento](guide:tracking-statuses).
 
 ## Envíos de Emirates Post al extranjero: entrega y aduanas
 

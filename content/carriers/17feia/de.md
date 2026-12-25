@@ -25,7 +25,7 @@ In Peek spielen Kleinbuchstaben, Leerzeichen und Bindestriche keine Rolle.
 
 ## 17FEIA-Statusmeldungen erklärt
 
-Der Datensatz von 17FEIA versieht die meisten Einträge mit einem kurzen chinesischen Etikett und einer Textzeile, die neueste zuerst. Peek zeigt den englischen Text und liest die Stufe aus dem chinesischen Etikett. Die eigenen Zeilen von 17FEIA in typischer Reihenfolge:
+Der Datensatz von 17FEIA versieht die meisten Einträge mit einem kurzen chinesischen Etikett und einer Textzeile, die neueste zuerst. Peek liest die Stufe aus dem chinesischen Etikett. Die eigenen Zeilen von 17FEIA in typischer Reihenfolge:
 
 | Meldung von 17FEIA | Was das für dich bedeutet | Peek zeigt |
 | --- | --- | --- |
@@ -88,7 +88,7 @@ Auf [17feia.com](https://www.17feia.com/) stehen (Stand: 23. Dezember 2026) die 
 
 Jede andere Nummer, etwa die des lokalen Zustellers, kannst du ebenso einfügen: Peek verfolgt über 5500 Paketdienste. Passt das Format zu mehreren Diensten ohne Eindeutigkeit, zeigt Peek „Tracking-Dienste werden geprüft…“, während es nachfragt; passt es zu keinem, prüft Peek die Nummer nach dem Hinzufügen. Um den Dienst selbst zu wählen, tippe auf „Ändern“ und suche nach `17FEIA`, `Feia` oder `一起飞`, oder nutze „Paketdienst ändern“ bei einem bereits hinzugefügten Paket. Peek fragt 17FEIA nur nach Nummern aus `FEI`, zwei Buchstaben, zehn Ziffern und zwei Buchstaben: Bei jedem anderen Format meldet die Zeile, 17FEIA „vergibt keine Nummern wie diese“.
 
-Peek zeigt den Status, die Zeilen im Englisch von 17FEIA samt Ort (wo angegeben) und das Zielland. Lagerschritte liest es nach Pekinger Zeit und weitergeleitete Scans aus Ländern mit einer Zeitzone (oder einzelnen US-Bundesstaaten mit einer Zeitzone) nach deren Ortszeit, umgerechnet in die Zeitzone deines Geräts. Flug- und Zollzeilen nennen keinen Ort: Peek liest sie auf der Uhr der Zeilen daneben, nach Pekinger Zeit, bis eine Zeile die Ankunft des Flugs meldet, danach nach der Uhr des ausliefernden Paketdienstes, wenn 17FEIA dessen Scans weitergibt, sonst nach der deines Landes. Diese Zeiten können ein paar Stunden abweichen. 17FEIA liefert weder Liefertermin noch Servicenamen, Absender- oder Empfängerdaten oder Zustellnachweis.
+Peek zeigt den Status, jede Zeile samt Ort (wo angegeben) und das Zielland. Lagerschritte liest es nach Pekinger Zeit und weitergeleitete Scans aus Ländern mit einer Zeitzone (oder einzelnen US-Bundesstaaten mit einer Zeitzone) nach deren Ortszeit, umgerechnet in die Zeitzone deines Geräts. Flug- und Zollzeilen nennen keinen Ort: Peek liest sie auf der Uhr der Zeilen daneben, nach Pekinger Zeit, bis eine Zeile die Ankunft des Flugs meldet, danach nach der Uhr des ausliefernden Paketdienstes, wenn 17FEIA dessen Scans weitergibt, sonst nach der deines Landes. Diese Zeiten können ein paar Stunden abweichen. 17FEIA liefert weder Liefertermin noch Servicenamen, Absender- oder Empfängerdaten oder Zustellnachweis.
 
 Nennt 17FEIA DPD Germany, DHL oder FedEx mit einer Nummer im Format dieses Paketdienstes, zeigt die Paketkarte das an (etwa „Zustellung durch DPD Germany“) und führt diese Nummer hinter der von 17FEIA auf. Solange dieser Paketdienst nur die Ankündigung ohne eigenen Scan hat, steht dort „Bei … angekündigt, noch nicht eingetroffen“. Sobald er einen Scan zeigt, der mindestens so aktuell ist wie der letzte von 17FEIA, verfolgt Peek das Paket dort weiter und behält den 17FEIA-Verlauf. Ist der 17FEIA-Tracker nicht erreichbar, fragt Peek stattdessen Tracking-Dienste ab und zeigt deren Verlauf in deren Worten.
 

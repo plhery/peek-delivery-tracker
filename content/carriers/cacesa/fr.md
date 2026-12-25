@@ -3,7 +3,7 @@ title: Suivi CACESA : douane, statuts et transporteur final
 description: Suis un colis CACESA vers l’Espagne ou le Portugal : quel numéro utiliser, que veulent dire les statuts, droits de douane, livraison et contact CACESA.
 slug: suivi-cacesa
 published: 2026-11-22
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 CACESA (Compañía Auxiliar al Cargo Express, S.A.) est un représentant en douane basé à Madrid qui dédouane des colis d’achats en ligne expédiés de Chine vers l’Espagne et le Portugal. L’entreprise réceptionne les envois dans plusieurs aéroports, effectue les formalités douanières puis remet les colis au transporteur chargé de la livraison finale. CACESA n’effectue aucune livraison elle-même. Tu peux suivre un colis sur la [page de suivi de CACESA](https://www.cacesa.com/en/tracking) avec le numéro d’envoi communiqué par la boutique, ou coller ce numéro dans le champ ci-dessus.
@@ -89,7 +89,7 @@ CACESA ne dispose ni de site en portugais ni de bureau au Portugal ; les mêmes 
 
 [Peek](/) suit plus de 5 500 transporteurs, mais aucun format de numéro n’appartient en propre à CACESA : Peek ne la sélectionne donc jamais automatiquement à partir du numéro. Ajoute ton numéro puis choisis CACESA avec « Changer », ou colle directement un lien de suivi cacesa.com (`/en/tracking` ou `/es/seguimiento` avec `busqueda=`), ce qui attribue immédiatement CACESA à n’importe quel numéro. Les codes `CNESP` et `CNPRT` détectent automatiquement [Ecoscooting](carrier:ecoscooting).
 
-Peek affiche les libellés anglais fournis par CACESA, en interprétant les horaires sur l’heure de Madrid et en les affichant dans ton fuseau horaire (l’historique se termine par « Heures dans ton fuseau horaire : » suivi de son nom). Un événement de livraison apparaît comme livré, `Start Custom clearance Process` comme une étape douanière et le passage en circuit vert comme la poursuite de l’acheminement ; Peek n’affiche toutefois aucun montant de droits et ne permet pas de les payer. Comme CACESA ne transmet aucun lieu, il n’y a pas de point à afficher sur la carte, ni de date de livraison estimée, de poids, d’expéditeur ou de destinataire.
+Peek affiche les libellés fournis par CACESA, en interprétant les horaires sur l’heure de Madrid et en les affichant dans ton fuseau horaire (l’historique se termine par « Heures dans ton fuseau horaire : » suivi de son nom). Un événement de livraison apparaît comme livré, `Start Custom clearance Process` comme une étape douanière et le passage en circuit vert comme la poursuite de l’acheminement ; Peek n’affiche toutefois aucun montant de droits et ne permet pas de les payer. Comme CACESA ne transmet aucun lieu, il n’y a pas de point à afficher sur la carte, ni de date de livraison estimée, de poids, d’expéditeur ou de destinataire.
 
 CACESA ne nommant pas le transporteur final, le colis poursuit sa route sous le même numéro. Peek ne peut prendre le relais que lorsque ce numéro correspond clairement au format d’un autre transporteur : [Ecoscooting](carrier:ecoscooting) pour `CNESP` et `CNPRT`, pour un numéro postal, la poste du pays où Peek te situe (région du téléphone, ou pays de connexion sur peektracker.com), comme [Correos](carrier:correos-spain) en Espagne ou [CTT](carrier:ctt) au Portugal, ou [CTT Express](carrier:ctt-express) pour ses propres références. Les numéros `CNES` et `LP` ne sont pas transférés.
 

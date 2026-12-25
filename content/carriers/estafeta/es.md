@@ -31,7 +31,7 @@ Estafeta muestra descripciones en español junto con la plaza o centro operativo
 | `Recibido por estafeta` | Estafeta recibió físicamente el paquete en sucursal o recolección. | «Admitido por el transportista» |
 | `En tránsito`, `[Ciudad] Llegada a centro Operativo plaza Destino`, `Pendiente programacion para salida a ruta` | En traslado por la red nacional, recibido en el centro operativo de tu plaza o programado para salir a ruta. | «En tránsito» |
 | `En proceso de entrega a domicilio` | El paquete ya va a bordo de la unidad local para entregarse hoy. | «En reparto» |
-| `CARGA DEMORADA POR BLOQUEO O ACCIDENTE EXTERNO EN VIA FEDERAL` | Retraso por bloqueo o accidente externo en carretera federal. | «Requiere atención» |
+| `CARGA DEMORADA POR BLOQUEO O ACCIDENTE EXTERNO EN VIA FEDERAL` | Retraso por bloqueo o accidente externo en carretera federal. | «En tránsito» |
 | `Entregado` | Entregado en domicilio o recogido en sucursal. | «Entregado» |
 
 ## Horarios de entrega, 2 intentos y 10 días en sucursal

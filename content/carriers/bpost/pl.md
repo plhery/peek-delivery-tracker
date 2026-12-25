@@ -29,7 +29,7 @@ Kod zaczynający się od `U` (`UA…BE`) służy wyłącznie do odprawy celnej: 
 
 ## Statusy Track & Trace bpost i ich znaczenie
 
-Serwis Track & Trace bpost działa tylko po angielsku, francusku, niderlandzku i niemiecku, a dla zwykłych paczek wymaga kodu pocztowego odbiorcy. Peek odpytuje bpost bezpośrednio bez kodu pocztowego i wyświetla angielskie wpisy:
+Serwis Track & Trace bpost działa tylko po angielsku, francusku, niderlandzku i niemiecku, a dla zwykłych paczek wymaga kodu pocztowego odbiorcy. Peek odpytuje bpost bezpośrednio bez kodu pocztowego i otrzymuje angielskie wpisy:
 
 | Komunikat bpost | Co to dla ciebie oznacza |
 | --- | --- |

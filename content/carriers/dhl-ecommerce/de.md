@@ -26,7 +26,7 @@ Verwechslungsgefahr: 16 Ziffern können auch zu TNT, Evri, Canada Post oder Corr
 
 ## DHL eCommerce Tracking: was die Status bedeuten
 
-Webtrack zeigt oben einen kurzen Gesamtstatus (`En Route`, `Delivered`, `Exception`…) und darunter den Verlauf („Tracking History“) mit Scans in Großbuchstaben. Standardmäßig ist die Seite auf Englisch, und Peek zeigt die Scans ebenfalls auf Englisch. Die häufigsten, in der Reihenfolge, in der ein Paket sie erreicht:
+Webtrack zeigt oben einen kurzen Gesamtstatus (`En Route`, `Delivered`, `Exception`…) und darunter den Verlauf („Tracking History“) mit Scans in Großbuchstaben. Standardmäßig ist die Seite auf Englisch. Die häufigsten, in der Reihenfolge, in der ein Paket sie erreicht:
 
 | DHL eCommerce schreibt | Was es für dich heißt |
 | --- | --- |

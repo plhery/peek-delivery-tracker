@@ -3,7 +3,7 @@ title: Slovak Parcel Service（SPS）追踪：状态、Balíkovo 自提柜与客
 description: 追踪斯洛伐克 SPS（Slovak Parcel Service）包裹：703 单号格式、斯洛伐克语状态含义、Balíkovo 自提柜、理赔及客服电话。
 slug: slovak-parcel-service-tracking
 published: 2026-11-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Slovak Parcel Service（简称 SPS）是一家斯洛伐克本土快递公司，自 2002 年起隶属[奥地利邮政（Austrian Post）](carrier:austrian-post)，在斯洛伐克全境为网购商家派送包裹，支持送货上门、Balíkovo 自提柜或合作门店自提。你的追踪单号位于商家的发货通知邮件或 SPS 的短信/邮件中：可在 sps-sro.sk 输入查询，或粘贴到上方输入框中。
@@ -84,7 +84,7 @@ SPS 追踪页面（sps-sro.sk，支持斯洛伐克语和英语）列出每次扫
 
 [Peek](/) 识别 SPS 的单号格式（`703` 开头的 14 位数字），但该长度与 DPD、SEUR、BRT、[Hermes Germany](carrier:hermes-de) 等共享。在斯洛伐克地区，Peek 会优先询问 SPS；在其他国家，SPS 排在同长度承运商较后顺位，因此在添加单号或首次查询时不会询问它，包裹首月内的后续检查可能会查到它。如果其他承运商认领了该单号或暂未匹配，请点击“更换”并选择“Slovak Parcel Service”（搜索“SPS”即可）。请输入 14 位单号，16 位面单条码无法识别为 SPS。粘贴带 `shipment_id=` 的 sps-sro.sk 链接无论单号格式如何都会直接指定 SPS，而 mysps.sk 链接则不会。
 
-SPS 的扫描时间不带时区：Peek 按斯洛伐克时间解析并展示 SPS 自己的历史记录，包括状态、扫描网点及重量，扫描文本保持 SPS 斯洛伐克语原文，`Doručenie` 算作已签收。没有预计送达日期；存入 Balíkovo 自提柜时显示 `Uložený v balíkomate` 及 SPS 附带的地点信息。
+SPS 的扫描时间不带时区：Peek 按斯洛伐克时间解析并展示 SPS 自己的历史记录，包括状态、扫描网点及重量，`Doručenie` 算作已签收。没有预计送达日期；存入 Balíkovo 自提柜（`Uložený v balíkomate`）时显示 SPS 附带的地点信息。
 
 当你在 Peek 中打开包裹页面，或在派送当日开启通知时，Peek 最多每 10 分钟检查一次；在包裹进入 `Doručovací hárok` 派送清单当天，只要 SPS 自己的追踪系统有响应，便从斯洛伐克时间早上 6 点起最多每 2 分钟检查一次（仅通过物流查询服务时，每小时一次，静默一天后每 3 小时一次，派送当天最高每 15 分钟一次）。其余时间，以及连续两天没有新动态后（包裹仍显示“已生成面单”或“已揽收”时为 12 小时），Peek 改为每小时检查一次；显示“已生成面单”满七天后每 6 小时检查一次。派送当天如果连续几小时没有新动态，Peek 会降低检查频率。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。
 

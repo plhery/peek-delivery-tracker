@@ -26,20 +26,20 @@ Espaços não fazem diferença no Peek.
 
 ## Status de rastreamento da STO Express explicados
 
-Cada leitura no rastreamento da STO traz um tipo em chinês, um horário no fuso da China (UTC+8) e a unidade da STO que fez o registro. O Peek traduz estes tipos para o inglês na descrição da etapa e aplica os status abaixo:
+Cada leitura no rastreamento da STO traz um tipo em chinês, um horário no fuso da China (UTC+8) e a unidade da STO que fez o registro. O Peek mostra estes tipos assim:
 
 | Leitura da STO | No Peek | Status no Peek | O que significa para você |
 | --- | --- | --- | --- |
-| `收件` | "Picked up" | Recebida pela transportadora | A STO coletou a encomenda com o remetente. |
-| `发件` | "Departed", com "for" e a próxima unidade quando informada | Em trânsito | Saiu de uma unidade da STO rumo à próxima. |
-| `到件` | "Arrived" | Em trânsito | Chegou a um centro de triagem ou a uma unidade. |
-| `派件` | "Out for delivery" | Saiu para entrega | Está com um entregador em rota. |
-| `驿站代收` | "At a parcel station for collection" | Pronta para retirada | Um posto de encomendas (`驿站`) recebeu o pacote por você. Vá retirar. |
-| `柜机代收` | "In a parcel locker for collection" | Pronta para retirada | Está em um armário de encomendas. Vá retirar. |
-| `客户签收` | "Delivered" | Entregue | Alguém assinou o recebimento. A STO também registra isso quando um posto ou armário assina pela encomenda. |
-| `签收` | "Delivered" | Entregue | Assinada / entregue. |
+| `收件` | "Coletada pela transportadora" | Recebida pela transportadora | A STO coletou a encomenda com o remetente. |
+| `发件` | "Saiu de uma unidade da transportadora", ou "A caminho da próxima unidade" quando informada | Em trânsito | Saiu de uma unidade da STO rumo à próxima. |
+| `到件` | "Chegou a uma unidade da transportadora" | Em trânsito | Chegou a um centro de triagem ou a uma unidade. |
+| `派件` | "Saiu para entrega" | Saiu para entrega | Está com um entregador em rota. |
+| `驿站代收` | "Pronta para retirada" | Pronta para retirada | Um posto de encomendas (`驿站`) recebeu o pacote por você. Vá retirar. |
+| `柜机代收` | "Pronta para retirada em um locker" | Pronta para retirada | Está em um armário de encomendas. Vá retirar. |
+| `客户签收` | "Entregue" | Entregue | Alguém assinou o recebimento. A STO também registra isso quando um posto ou armário assina pela encomenda. |
+| `签收` | "Entregue" | Entregue | Assinada / entregue. |
 
-Algumas leituras ficam em chinês. Um tipo que indique devolução (`退回` ou `退件`) aparece como "Return to the sender started" (Precisa de atenção). As movimentações posteriores mostram a viagem de volta: "Out for delivery back to the sender", "In a parcel locker or station on its way back" e "Returned to the sender".
+Algumas leituras ficam em chinês. Um tipo que indique devolução (`退回` ou `退件`) aparece como "Return to the sender started" (Devolução em andamento). As movimentações posteriores mostram a viagem de volta: "Out for delivery back to the sender", "In a parcel locker or station on its way back" e "Devolvida ao remetente".
 
 **Enviada para um agente de cargas?** Então `签收` significa que o armazém do agente de cargas assinou o recebimento, encerrando a parte da STO. A partir daí vale o código próprio do agente de cargas.
 
@@ -107,7 +107,7 @@ A STO ainda não registrou o pacote, o código está incorreto ou a encomenda fo
 
 ### Onde fica o código de retirada da minha encomenda STO?
 
-No próprio rastreamento da STO em sto.cn, junto do posto ou armário que guarda o pacote. O Peek mostra "At a parcel station for collection" ou "In a parcel locker for collection" quando a encomenda fica pronta para retirada.
+No próprio rastreamento da STO em sto.cn, junto do posto ou armário que guarda o pacote. O Peek mostra "Pronta para retirada" quando a encomenda espera por você.
 
 ### Como entrar em contato com a STO Express?
 

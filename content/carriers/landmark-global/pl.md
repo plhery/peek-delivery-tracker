@@ -76,7 +76,7 @@ Ogólna strona kontaktowa Landmark (`landmarkglobal.com/eu/pl/contact/`) służy
 
 [Peek](/) natychmiast rozpoznaje numery `LTN` (z końcówką `N1` lub bez niej) oraz linki z `track.landmarkglobal.com` i `landmarkglobal.com` zawierające `search=` lub `trck=`. Jeśli wpisujesz sam numer zamówienia albo paczki ze sklepu, kliknij „Zmień” i wybierz Landmark Global.
 
-Peek pobiera dane z angielskiej strony Landmark: widzisz aktualny status, angielskie skany na mapie, kraj przeznaczenia oraz przewoźnika doręczającego wraz z jego numerem.
+Peek pobiera dane z angielskiej strony Landmark: widzisz aktualny status, skany na mapie, kraj przeznaczenia oraz przewoźnika doręczającego wraz z jego numerem.
 
 Gdy partner końcowy jest bezpośrednio obsługiwany przez Peek (np. [Poczta Polska](carrier:poczta-polska), [InPost](carrier:inpost), [DPD Polska](carrier:dpd-pl), [bpost](carrier:bpost), [Evri](carrier:evri) lub [UPS](carrier:ups)), karta paczki może przełączyć się na „Doręcza: …” po pojawieniu się nowszych zdarzeń u tego przewoźnika (nie dzieje się tak dla każdej przesyłki). Peek odpytuje o zmiany **do co 10 minut** — a w dniu doręczenia od 6:00 **do co 2 minuty** (**do co 15 minut** przez serwisy uniwersalne) — z powiadomieniami „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. W dniu doręczenia po kilku godzinach bez nowości Peek sprawdza rzadziej. Po dwóch dniach ciszy (lub 12 godzinach na etapie „Zarejestrowana” / „Przyjęta przez przewoźnika”) sprawdza status raz na godzinę. Peek nie kontaktuje się z Landmark ani ze sklepem w twoim imieniu.
 

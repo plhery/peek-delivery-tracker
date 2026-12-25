@@ -3,7 +3,7 @@ title: GlobalPost tracking: GP numbers and who delivers
 description: Track a GlobalPost parcel (GP…US/GB or SDC): why Economy tracking stops after customs, local delivery partners, transit times, lost parcels and support.
 slug: globalpost-tracking
 published: 2026-11-02
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 Track a GlobalPost parcel (part of Auctane, used by ShipStation and Stamps.com sellers) by pasting its `GP` number (`GP`, four service letters, ten digits and `US` or `GB` — or an older `SDC` + 15-digit label) in the box above or at goglobalpost.com/tracking. GlobalPost processes parcels at its shipping centres and hands final delivery to a local post or courier (shown under "Final Mile Tracking By" on its tracker); on GlobalPost Economy, tracking normally ends after import customs. If a parcel hasn't arrived within 30 days of shipping, contact the seller first.
@@ -45,7 +45,7 @@ GlobalPost's tracker lists the scans newest first, each with a time, a wording a
 | `Out for Delivery` | On today's delivery round. | "Out for delivery" |
 | `Attempted Delivery` | The delivery company tried; nobody could take it. | "Delivery attempted" |
 | `Exception, No Action Required` | A problem on the delivery in your country that you don't need to act on. | "Needs attention" |
-| `Delayed, No Action Required` | Running late; nothing to do on your side. | "Needs attention" |
+| `Delayed, No Action Required` | Running late; nothing to do on your side. | "In transit" |
 | `Delivered` | Delivered. | "Delivered" |
 
 A line can end with GlobalPost's note that tracking updates may take time: the wording before it is the status. Peek reads any other line by its wording, with the rules it uses for every carrier; a line it doesn't know shows as written.

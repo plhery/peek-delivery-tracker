@@ -3,7 +3,7 @@ title: Tracciamento ZTO International: numeri 771, stati e contatti
 description: Traccia un pacco ZTO International (ZTO Global) verso il Sud-est asiatico o la Cina: codice 771, significato degli stati, consegna, dogana e assistenza.
 slug: tracciamento-zto-international
 published: 2026-11-22
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 ZTO International (中通国际), che in inglese si presenta come ZTO Global Logistics, è la divisione internazionale del corriere espresso cinese ZTO Express. Trasporta pacchi in entrambe le direzioni: dalla Cina al Sud-est asiatico, dove gestisce proprie società di consegna, e dai propri magazzini esteri verso la Cina. Puoi tracciare un pacco sul [tracker mobile di ZTO](https://m.ztoglobal.com/?path=Search&lang=en) o nella casella qui sopra. Di solito lo stesso codice segue il pacco fino a casa.
@@ -21,7 +21,7 @@ La forma da sola non dimostra che si tratti di ZTO International: anche ZTO Expr
 
 ## Significato degli stati di tracciamento ZTO International
 
-Ogni scansione ha una riga in cinese e, di solito, una in inglese, che Peek mostra.
+Ogni scansione ha una riga in cinese e, di solito, una in inglese.
 
 **Pacchi in partenza dalla Cina.** Le righe dopo la dogana di esportazione appartengono alla rete ZTO in Cambogia:
 

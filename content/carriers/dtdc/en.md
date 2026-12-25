@@ -31,7 +31,7 @@ DTDC posts milestone labels and hub movement lines (such as `Arrived at DELHI`, 
 | `In Transit`, `On The Way`, `At Processing Centre`, `At Destination`, `Reattempt Initiated`, `Arrived at ...`, `Dispatched from ...` | Moving between DTDC sorting hubs, arriving at the destination centre or queued for redelivery. | "In transit" |
 | `Out For Delivery` | Loaded with the local delivery partner for doorstep delivery today. | "Out for delivery" |
 | `Undelivered` | Delivery attempt could not be completed (for example recipient unavailable or address issue). | "Delivery attempted" |
-| `RTO Booked`, `Return Approval awaited`, `Return Initiated` / `Return - Initiated` | Return-to-origin (RTO) triggered to send the parcel back to the shipper. | "Needs attention" |
+| `RTO Booked`, `Return Approval awaited`, `Return Initiated` / `Return - Initiated` | Return-to-origin (RTO) triggered to send the parcel back to the shipper. | "Needs attention" (`Return Initiated`, `Return - Initiated`: "Return in progress") |
 | `Delivered` (forward leg) | Delivered to the recipient. | "Delivered" |
 | `Delivered` (on an `RTO` leg) | Returned and delivered back to the original shipper. | "Returned to sender" |
 

@@ -34,7 +34,7 @@ Espaços, hífens e letras minúsculas não interferem ao colar no Peek. Se falt
 
 ## O que significam os status de rastreamento da MailAmericas
 
-A MailAmericas marca cada movimentação com um código de etapa e número (como `WH-1`, `AD-2` ou `LM-2`), um título de trecho e uma descrição. O Peek converte esses códigos para as suas etapas padrão e mantém a descrição original em inglês da MailAmericas:
+A MailAmericas marca cada movimentação com um código de etapa e número (como `WH-1`, `AD-2` ou `LM-2`), um título de trecho e uma descrição. O Peek converte esses códigos para as suas etapas padrão:
 
 | Código da MailAmericas | O que acontece com a encomenda | O Peek mostra |
 | --- | --- | --- |

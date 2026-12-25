@@ -27,7 +27,7 @@ Un piège fréquent : le champ de suivi de us.meest.com, ca.meest.com et uk.mees
 
 ## Statuts de suivi Meest et leur signification
 
-t.meest-group.com affiche les étapes uniquement en ukrainien ; le module de suivi des sites américain, canadien et britannique de Meest s’ouvre en anglais. Voici les libellés anglais que renvoie aussi le suivi Meest et que Peek affiche, dans l’ordre habituel :
+t.meest-group.com affiche les étapes uniquement en ukrainien ; le module de suivi des sites américain, canadien et britannique de Meest s’ouvre en anglais. Voici les libellés anglais que renvoie aussi le suivi Meest, dans l’ordre habituel :
 
 | Ce que dit Meest | Ce que cela signifie pour toi |
 | --- | --- |

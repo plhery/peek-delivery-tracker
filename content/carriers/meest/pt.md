@@ -27,7 +27,7 @@ Um detalhe importante: a caixa de pesquisa em us.meest.com, ca.meest.com e uk.me
 
 ## O que significam os estados de seguimento da Meest
 
-t.meest-group.com mostra as etapas apenas em ucraniano; a caixa de seguimento dos sites Meest dos EUA, Canadá e Reino Unido abre em inglês. Estas são as expressões em inglês enviadas pelo seguimento da Meest e mostradas pelo Peek, pela ordem habitual:
+t.meest-group.com mostra as etapas apenas em ucraniano; a caixa de seguimento dos sites Meest dos EUA, Canadá e Reino Unido abre em inglês. Estas são as expressões em inglês enviadas pelo seguimento da Meest, pela ordem habitual:
 
 | A Meest indica | O que significa para ti |
 | --- | --- |

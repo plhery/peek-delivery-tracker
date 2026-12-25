@@ -3,7 +3,7 @@ title: Tracciamento GlobalPost: numeri GP, stati e consegna
 description: Traccia un pacco GlobalPost: formato dei codici GP e SDC, significato degli stati in inglese, servizi, dogana in Italia e Svizzera e uso di Peek.
 slug: tracciamento-globalpost
 published: 2026-11-21
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 GlobalPost, parte del gruppo Auctane, è un servizio di spedizione internazionale acquistato dai venditori online tramite piattaforme come ShipStation e Stamps.com (oltre 220 Paesi raggiunti e più di 60 milioni di spedizioni consegnate secondo il sito di GlobalPost). Il pacco raggiunge prima uno dei centri di spedizione GlobalPost, dove riceve l'etichetta internazionale e la documentazione doganale, poi partner postali e commerciali lo trasportano all'estero fino alle poste o al corriere che consegna nel Paese d'arrivo. Il venditore ti comunica il numero, che di solito inizia con `GP`: incollalo nel riquadro qui sopra. Il tracker ufficiale è su `goglobalpost.com/tracking`; nel catalogo di Peek trovi GlobalPost anche cercando `Go GlobalPost`, `GoGlobalPost`, `Global Post`, `Go Global Post` o `GlobalPost UK`.
@@ -45,7 +45,7 @@ Il tracker di GlobalPost elenca le scansioni dalla più recente alla più vecchi
 | `Out for Delivery` | In uscita per la consegna odierna. | «In consegna» |
 | `Attempted Delivery` | Tentativo di recapito non riuscito. | «Tentativo di consegna» |
 | `Exception, No Action Required` | Imprevisto sulla consegna nel Paese d'arrivo che non richiede azioni da parte tua. | «Da controllare» |
-| `Delayed, No Action Required` | Ritardo segnalato senza azioni richieste dal destinatario. | «Da controllare» |
+| `Delayed, No Action Required` | Ritardo segnalato senza azioni richieste dal destinatario. | «In transito» |
 | `Delivered` | Consegnato (oppure restituito al mittente: vedi sotto). | «Consegnato» |
 
 Una riga può chiudersi con la nota di GlobalPost secondo cui gli aggiornamenti richiedono tempo: Peek valuta lo stato che la precede mantenendo l'intero testo, e una registrazione elencata dopo la partenza non fa arretrare lo stato. Le altre voci passano per le regole condivise di Peek.

@@ -3,7 +3,7 @@ title: Chronopost seguimiento: paquete desde Francia y estados
 description: Seguimiento de Chronopost desde Francia a España: formato del código, estados en francés traducidos, relación con SEUR y DPD, puntos Pickup y atención al cliente.
 slug: chronopost-seguimiento
 published: 2026-11-14
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Chronopost es el servicio de paquetería urgente del grupo francés La Poste dentro de Geopost (el mismo grupo de DPD y [SEUR](carrier:seur)) y, según La Poste Groupe, envía paquetes desde Francia a 230 países. Pega tu código en la casilla de arriba o consúltalo en chronopost.fr para ver qué significa cada estado en francés, qué ocurre al llegar a España y cómo actuar si hay retraso o incidencia.
@@ -42,7 +42,7 @@ Chronopost muestra sus estados en francés. En el orden habitual de un paquete:
 | `Colis mis à disposition au point de retrait` | Listo en un punto de recogida o taquilla. | «Listo para recoger» |
 | `Colis remis au destinataire au point de retrait` | Recogido en el punto. | «Entregado» |
 | `Colis en attente d'informations complémentaires de votre part` | Falta un dato tuyo: usa los canales oficiales, nunca enlaces de SMS dudosos. | «Requiere atención» |
-| `Colis en retour expéditeur` | Vuelve al remitente. | «Requiere atención» |
+| `Colis en retour expéditeur` | Vuelve al remitente. | «Devolución en curso» |
 | `Livraison effectuée` | Entregado. | «Entregado» |
 
 `Livraison reportée de 24h` (dirección por comprobar, error de clasificación o local cerrado) no indica pérdida. `Destinataire informé par SMS ou mail` e `Instruction de livraison reçue` solo registran un aviso o tu instrucción, sin movimiento físico. Un `Livraison effectuée` tras `Colis en retour expéditeur` indica entrega de vuelta a la tienda: Peek muestra «Devuelto al remitente». Más en [estados de un envío](guide:tracking-statuses).

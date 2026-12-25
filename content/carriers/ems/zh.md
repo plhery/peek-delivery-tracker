@@ -3,7 +3,7 @@ title: EMS 国际快递查询：E 开头 S10 单号、状态与各国邮政
 description: 查询国际 EMS 特快专递包裹：13 位 E 开头万国邮联 S10 单号格式、清关与派送状态含义、延误处理及各国邮政客服目录。
 slug: ems-guoji-kuaidi-chaxun
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-26
 ---
 
 **EMS**（*Express Mail Service*，国际特快专递）是用于寄递文件和商品的国际邮政特快服务。**万国邮政联盟（UPU）**设立了 **EMS 合作组织（EMS Cooperative）**（[ems.post](https://www.ems.post/en)）推动该项业务，截至 2026 年 6 月共有 179 个成员。EMS 本身不运营飞机或派送车队，而是连接世界各地的指定国家邮政运营商——例如[日本邮政（Japan Post）](carrier:japan-post)、[中国邮政（China Post）](carrier:china-post)、[韩国邮政（Korea Post）](carrier:korea-post)、[USPS](carrier:usps)、[Royal Mail](carrier:royal-mail)、[La Poste](carrier:la-poste)、[Poste Italiane](carrier:poste-italiane) 和 [Australia Post](carrier:australia-post)——使跨国特快件能够使用统一的 13 位标准编号流转。你可以在全球 EMS 查询网站 [items.ems.post](https://items.ems.post/) 查询邮件，或将 EMS 单号粘贴到上方输入框中。
@@ -31,7 +31,7 @@ EMS 合作组织在 [items.ems.post](https://items.ems.post/) 提供的公共查
 | `Released from export customs and security` | 已通过出口查验，准备发运出境。 | “运输中” |
 | `Export cancelled` | 出口发运在离境前被取消或退回；请联系寄件人。 | “需要留意” |
 | `Arrived at destination import office`, `Departed from destination import office` | 已抵达目的地国家国际互换局，或已离开互换局进入国内分拣。 | “运输中” |
-| `Held at destination import office`, `Presented to import customs` | 暂留边境互换局或已提交目的地进口海关。 | “清关中” |
+| `Held at destination import office`, `Presented to import customs` | 暂留边境互换局或已提交目的地进口海关。 | “清关中”（`Held at destination import office`：“运输中”） |
 | `Released from import customs` | 已通过目的地清关并交由本国邮政网络。 | “运输中” |
 | `Arrived at sorting center`, `Arrived at post office` | 正在目的地邮政国内枢纽转运，或已到达本地投递邮局。 | “运输中” |
 | `Out for delivery` | 已由本地邮递员或 EMS 派送员带出进行最终派送。 | “派送中” |
@@ -66,7 +66,7 @@ EMS 合作组织在 [items.ems.post](https://items.ems.post/) 提供的公共查
 
 在 [Peek](/) 输入以 `E` 开头的 13 位 S10 单号（如虚构示例 `EA482917367JP` 或 `EE739184627CN`）时，Peek 通常会优先按末尾两位国家代码交由寄出地邮政运营商查询（例如[日本邮政（Japan Post）](carrier:japan-post)或[中国邮政（China Post）](carrier:china-post)），因为 EMS 本身没有独立的自动识别规则。若想改查全球 **EMS** 合作组织查询页，请在添加时点“更换”或在包裹页面点“更换快递公司”选择 **EMS**（搜索“Express Mail Service”或“EMS Post”也可找到）。粘贴 `items.ems.post/api/publicTracking/track?itemId=` 查询链接时，Peek 会直接识别为 EMS。
 
-在校验该单号确为 `E` 开头且校验位有效的 S10 编码后，Peek 会直连读取 `items.ems.post`，并显示阶段（“已揽收”、“运输中”、“清关中”、“派送中”、“派送未成功”、“需要留意”、“已退回寄件人”、“已签收”）、EMS 英文文案和经办邮局。EMS 提供的扫描时间不带时区：Peek 会按经办邮局所在时区标注时间（如 `TOKYO INTERNATIONAL` 按东京时间，`ROISSY CDG` 按巴黎时间），无地点的扫描则沿用相邻扫描的时区，并全部换算为你设备的本地时间显示。EMS 查询表不提供预计送达日期、重量、签收人姓名或单独的送达时间。
+在校验该单号确为 `E` 开头且校验位有效的 S10 编码后，Peek 会直连读取 `items.ems.post`，并显示阶段（“已揽收”、“运输中”、“清关中”、“派送中”、“派送未成功”、“需要留意”、“已退回寄件人”、“已签收”）、每条扫描和经办邮局。EMS 提供的扫描时间不带时区：Peek 会按经办邮局所在时区标注时间（如 `TOKYO INTERNATIONAL` 按东京时间，`ROISSY CDG` 按巴黎时间），无地点的扫描则沿用相邻扫描的时区，并全部换算为你设备的本地时间显示。EMS 查询表不提供预计送达日期、重量、签收人姓名或单独的送达时间。
 
 当你打开 Peek 中的包裹页面，或在派送当天开启通知时，Peek 最高每 10 分钟查询一次；在 EMS 显示 `Out for delivery` 当天，自最新扫描地点时间早上 6 点起，只要 EMS 查询页正常响应，Peek 每 2 分钟查询一次。其他时间每小时查询一次。停留在“已生成面单”或“已揽收”满 12 小时，或两天没有任何新动态后，改为每小时查询一次；停留在“已生成面单”满七天后改为每 6 小时查询一次。当 EMS 查询页无响应而 Peek 仅通过第三方物流查询服务追踪时，每小时查询一次，满一天无新扫描后每 3 小时一次，派送当天最高每 15 分钟查询一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。
 

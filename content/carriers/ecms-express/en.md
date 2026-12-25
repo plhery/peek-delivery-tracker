@@ -44,7 +44,7 @@ ECMS's tracker first asks you to pass a picture check ("Security verification").
 | `Shipment completed customs clearance process.` | Import customs have let it through. | "In transit" |
 | `Shipment arrived at destination facility`, `Parcel at destination facility, ready for next step`, `Parcel Weight` | At the facility in the destination country, where it's weighed and waits for the local carrier. | "In transit" |
 | `Shipment is tendering to third party carrier for final delivery.` | ECMS is handing the parcel to the local carrier that delivers it. Its number may show from now on. | "In transit" |
-| `Return to origin` | A problem at the destination facility, not always a return: in the history Peek's code holds, the local carrier took the parcel the next day and the delivery went on. | "Needs attention" |
+| `Return to origin` | A problem at the destination facility, not always a return: in the history Peek's code holds, the local carrier took the parcel the next day and the delivery went on. | "Return in progress" |
 | `Local carrier has accepted package for final delivery` | The local carrier has the parcel. | "In transit" |
 | `Shipment is in Transit within the carrier‘s network`, `Parcel in transit during last mile delivery` | Moving through the local carrier's network, as ECMS passes it on. The second can come back on later days. | "In transit" |
 | `Shipment is out for delivery.` | On the delivery run. | "Out for delivery" |

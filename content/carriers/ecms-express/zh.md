@@ -42,7 +42,7 @@ Peek 目录中没有其他承运商使用这些 16 位规则；粘贴时无需�
 | `Shipment completed customs clearance process.` | 目的国进口海关已放行。 | 「运输中」 |
 | `Shipment arrived at destination facility`、`Parcel at destination facility, ready for next step`、`Parcel Weight` | 到达目的国操作中心称重，等待移交当地尾程快递。 | 「运输中」 |
 | `Shipment is tendering to third party carrier for final delivery.` | 易客满正在将包裹移交第三方尾程快递商，此时往往会出现尾程单号。 | 「运输中」 |
-| `Return to origin` | 目的国操作中心出现异常（未必真退回：历史记录中常有次日仍被尾程提走继续派送的情况）。 | 「需要留意」 |
+| `Return to origin` | 目的国操作中心出现异常（未必真退回：历史记录中常有次日仍被尾程提走继续派送的情况）。 | 「退回中」 |
 | `Local carrier has accepted package for final delivery` | 当地尾程快递已正式接收包裹。 | 「运输中」 |
 | `Shipment is in Transit within the carrier‘s network`、`Parcel in transit during last mile delivery` | 正在当地尾程快递网络中转运（后者可能连续多日重复）。 | 「运输中」 |
 | `Shipment is out for delivery.` | 尾程快递员正在外出派送。 | 「派送中」 |

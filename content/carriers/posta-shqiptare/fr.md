@@ -95,7 +95,7 @@ Un numéro terminé par `AL` qui commence par une autre lettre, comme U ou V, n'
 
 Un colis entrant en Albanie sous le numéro d'une autre poste est classé sous cette poste, et Peek n'interroge pas Posta Shqiptare d'office à son sujet. Pour le suivre sur le suivi de Posta Shqiptare, ouvre le colis et choisis « Changer de transporteur », puis Posta Shqiptare : Peek conserve l'historique pendant la vérification.
 
-Peek affiche chaque ligne dans le libellé de Posta Shqiptare, et un scan à l'étranger avec le nom du pays en anglais. Posta Shqiptare ne donne pas de date de livraison prévue. Peek lit les lignes propres à Posta Shqiptare à l'heure d'Albanie, et déduit l'horloge des lignes étrangères du lieu cité ou des scans voisins.
+Peek affiche un scan à l'étranger avec le nom du pays en anglais. Posta Shqiptare ne donne pas de date de livraison prévue. Peek lit les lignes propres à Posta Shqiptare à l'heure d'Albanie, et déduit l'horloge des lignes étrangères du lieu cité ou des scans voisins.
 
 Lorsque tu suis depuis un autre pays, Peek interroge aussi la poste de ton pays avec le même numéro `AL` : USPS, Royal Mail ([Parcelforce](carrier:parcelforce) pour un numéro commençant par E), An Post, Canada Post, Australia Post, NZ Post, [DHL](carrier:dhl) en Allemagne, [Poste Italiane](carrier:poste-italiane), [ELTA](carrier:elta) en Grèce et d'autres. Il bascule vers cette poste dès qu'elle affiche un scan au moins aussi récent que le dernier de Posta Shqiptare, en gardant l'historique de Posta Shqiptare. Depuis le Kosovo, le Monténégro ou la Turquie, il n'interroge aucune autre poste.
 

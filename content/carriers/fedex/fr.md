@@ -22,7 +22,7 @@ Attention aux numéros qui se ressemblent : 12 chiffres, c'est aussi la longueur
 
 ## Statuts du suivi FedEx : « Delivery exception » et les autres
 
-Peek lit les scans de FedEx en anglais, tels que FedEx les écrit, et affiche au-dessus l'étape en français. Voici les principaux, à peu près dans l'ordre où un colis les rencontre :
+Peek lit les scans de FedEx en anglais et affiche l'étape en français. Voici les principaux, à peu près dans l'ordre où un colis les rencontre :
 
 | FedEx écrit | Peek affiche | Ce que ça veut dire pour toi |
 | --- | --- | --- |
@@ -36,7 +36,7 @@ Peek lit les scans de FedEx en anglais, tels que FedEx les écrit, et affiche au
 | `Ready for pickup` | Prêt à être retiré | Il t'attend dans un point de retrait. |
 | `Delivered` | Livré | Il a été livré. |
 | `Shipment exception` | À vérifier | FedEx signale un problème avec l'envoi. |
-| `Returning to shipper` | Retourné à l’expéditeur | Il repart chez l'expéditeur. |
+| `Returning to shipper` | Retour en cours | Il repart chez l'expéditeur. |
 
 Quand FedEx marque un colis comme retardé, Peek affiche « À vérifier », sauf si le dernier scan est `Package received after FedEx cutoff` : FedEx a reçu le colis après l'heure limite du jour, et il part le jour ouvrable suivant.
 

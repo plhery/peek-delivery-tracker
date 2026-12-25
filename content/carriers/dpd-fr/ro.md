@@ -25,7 +25,7 @@ Paisprezece cifre urmate de o literă (`48291736405826B`) sunt numărul așa cum
 
 ## Ce înseamnă statusurile de urmărire DPD France
 
-Acestea sunt formulările în franceză ale DPD, cele pe care le afișează Peek. trace.dpd.fr are și o versiune în engleză, a cărei bară de progres afișează `Handed to DPD`, `In transit`, `At parcel delivery center`, `Out for delivery` și `Delivered`. Unele etape pot fi formulate diferit.
+Acestea sunt formulările în franceză ale DPD. trace.dpd.fr are și o versiune în engleză, a cărei bară de progres afișează `Handed to DPD`, `In transit`, `At parcel delivery center`, `Out for delivery` și `Delivered`. Unele etape pot fi formulate diferit.
 
 | Status DPD | Ce înseamnă pentru tine |
 | --- | --- |

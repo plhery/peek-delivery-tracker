@@ -3,7 +3,7 @@ title: GlobalPost-sporing: GP-numre og hvem der leverer
 description: Spor en GlobalPost-pakke (GP…US/GB eller SDC): hvorfor Economy stopper efter told, lokale leveringspartnere, leveringstider, bortkomne pakker og support.
 slug: globalpost-sporing
 published: 2026-12-05
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 Spor en pakke fra GlobalPost (en del af Auctane, brugt af sælgere på ShipStation og Stamps.com) ved at indsætte dens `GP`-nummer (`GP`, fire tjenestebogstaver, ti cifre og `US` eller `GB` — eller en ældre etiket med `SDC` + 15 cifre) i feltet ovenfor eller på goglobalpost.com/tracking. GlobalPost behandler pakker på sine forsendelsescentre og overdrager slutleveringen til et lokalt postvæsen eller en kurer (vist under "Final Mile Tracking By" på sporingen); med GlobalPost Economy slutter sporingen normalt efter importtolden. Hvis en pakke ikke er ankommet inden for 30 dage fra afsendelse, kontakt sælgeren først.
@@ -45,7 +45,7 @@ GlobalPosts sporing lister scanningerne nyeste først, hver med et tidspunkt, en
 | `Out for Delivery` | Med på dagens leveringsrute. | "Out for delivery" |
 | `Attempted Delivery` | Leveringsfirmaet forsøgte; ingen kunne tage imod den. | "Delivery attempted" |
 | `Exception, No Action Required` | Et problem ved leveringen i dit land, som du ikke behøver at handle på. | "Needs attention" |
-| `Delayed, No Action Required` | Forsinket; intet at gøre fra din side. | "Needs attention" |
+| `Delayed, No Action Required` | Forsinket; intet at gøre fra din side. | "In transit" |
 | `Delivered` | Leveret. | "Delivered" |
 
 En linje kan slutte med GlobalPosts note om, at sporingsopdateringer kan tage tid: ordlyden før den er statussen. Peek læser enhver anden linje ud fra ordlyden med de regler, den bruger til alle fragtfirmaer; en linje, den ikke kender, vises som skrevet.

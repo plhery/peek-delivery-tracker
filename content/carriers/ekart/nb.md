@@ -3,7 +3,7 @@ title: Ekart sporing: sporings-ID, statuser og RTO forklart
 description: Spor en Ekart Logistics-pakke i India: 14-tegns sporings-ID, hva InscannedAtDH, undelivered_attempted og RTO betyr, og hvem du kontakter.
 slug: ekart-sporing
 published: 2026-12-05
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Spor en Ekart-pakke (eKart Logistics) i India ved å lime inn den 14-tegns sporings-ID-en (tre bokstaver, `C`, `P` eller `R` og ti sifre — som `FMPP…`) i feltet over eller på ekartlogistics.in. Hent sporings-ID-en (ikke butikkens ordrenummer) fra selgerens sendingsmelding. Viser sporingen `InscannedAtDH`, er pakken din på utleveringssenteret før utkjøring; `ShipmentRtoConfirmed` eller `Marked RTO` betyr at den går i retur til selgeren — kontakt butikken eller markedsplassen først, siden Ekart ikke oppgir telefonnummer for mottakere.
@@ -42,9 +42,9 @@ Ekarts sporing viser hver skanning med dato, klokkeslett og by. Noen linjer stå
 | `undelivered_unattempted` | Leveringsrunden endte uten et forsøk. | "Delivery attempted" |
 | `Unsuccessful` og en årsak, som `Unsuccessful Unable to attempt delivery due to operational issues` eller `Unsuccessful Undelivered. (Rescheduled to: …)` | Dagens leveringsrunde endte uten levering, i ord. En dato etter `Rescheduled to:` er dagen for neste forsøk. En `Unsuccessful`-linje om henting leses ikke på denne måten. | "Delivery attempted" |
 | `PickupCancel` | Hentingen ble avbestilt før pakken kom inn i Ekarts nettverk. | "Needs attention" |
-| `ShipmentRtoConfirmed` | Returen til selgeren (RTO) er bekreftet: pakken går tilbake. | "Needs attention" |
-| `Marked RTO: ORDER_REJECT` | I ord, etter leveringsrunder uten levering: pakken er merket for retur til selgeren, med årsaken etter kolonet. Senere linjer gjelder returen. | "Needs attention" |
-| `RtoExpected`, `RtoReceived`, `ReturnInscanned` | På vei tilbake til selgeren. | "In transit" |
+| `ShipmentRtoConfirmed` | Returen til selgeren (RTO) er bekreftet: pakken går tilbake. | "Return in progress" |
+| `Marked RTO: ORDER_REJECT` | I ord, etter leveringsrunder uten levering: pakken er merket for retur til selgeren, med årsaken etter kolonet. Senere linjer gjelder returen. | "Return in progress" |
+| `RtoExpected`, `RtoReceived`, `ReturnInscanned` | På vei tilbake til selgeren. | "Return in progress" |
 
 **RTO.** Peek leser `ShipmentRtoConfirmed`, en `Marked RTO`-linje eller enhver linje med en kode som starter på `Rto` eller `Return` som starten på returen til selgeren: den linjen og hver senere linje gjelder veien tilbake. `InscannedAtDH` betyr da selgerens knutepunkt, ikke ditt, og en senere `Delivered` betyr at pakken nådde selgeren: Peek viser den som "Returned to sender", ikke "Delivered". Mer i [hva sporingsstatuser betyr](guide:tracking-statuses).
 

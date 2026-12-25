@@ -3,7 +3,7 @@ title: Rastreamento FAR International: códigos FAR…YQ e status
 description: Rastreie encomendas FAR International (泛远国际) da China: formato FAR…YQ, significado dos status, quem entrega no destino, alfândega e contato.
 slug: rastreamento-far-international
 published: 2026-11-25
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A FAR International (泛远国际, FAR International Logistics) é uma empresa de logística internacional sediada em Hangzhou, na China, fundada em 2004. Lojas online e marketplaces contratam a empresa para despachar pacotes ao exterior. A FAR coleta e inspeciona as encomendas na China, enquanto seus parceiros cuidam do transporte internacional, do desembaraço aduaneiro e da entrega final com uma transportadora no seu país. Rastreie o código na página em inglês [Track and Trace da FAR](https://www.far800.com/en/logistics) ou cole-o na caixa acima. O código vem da loja, nos detalhes de envio do pedido.
@@ -25,7 +25,7 @@ Letras minúsculas, espaços e hifens não fazem diferença no Peek. O rastreado
 
 ## Status de rastreamento da FAR International explicados
 
-As linhas de armazém e voo da FAR aparecem em chinês seguido de inglês, como `仓库收到包裹 Arrived at Warehouse`: o Peek mantém a parte em inglês. Etapas posteriores podem vir apenas em inglês ou apenas em chinês. Cada linha traz horário e local, e o rastreador da FAR inclui uma coluna de fuso horário. Estas são as linhas mais vistas, na ordem em que a encomenda costuma passar por elas:
+As linhas de armazém e voo da FAR aparecem em chinês seguido de inglês, como `仓库收到包裹 Arrived at Warehouse`: o Peek lê a parte em inglês. Etapas posteriores podem vir apenas em inglês ou apenas em chinês. Cada linha traz horário e local, e o rastreador da FAR inclui uma coluna de fuso horário. Estas são as linhas mais vistas, na ordem em que a encomenda costuma passar por elas:
 
 | A FAR mostra | O que significa para você | O Peek exibe |
 | --- | --- | --- |

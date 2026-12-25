@@ -3,7 +3,7 @@ title: GlobalPost spårning: GP-nummer och vem som levererar
 description: Spåra ett GlobalPost-paket (GP…US/GB eller SDC): varför Economy slutar efter tullen, lokala leveranspartners, leveranstider, försvunna paket och support.
 slug: globalpost-spara-paket
 published: 2026-12-05
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 Spåra ett paket från GlobalPost (en del av Auctane, som används av säljare via ShipStation och Stamps.com) genom att klistra in dess `GP`-nummer (`GP`, fyra tjänstebokstäver, tio siffror och `US` eller `GB` — eller en äldre etikett med `SDC` + 15 siffror) i rutan ovan eller på goglobalpost.com/tracking. GlobalPost behandlar paket vid sina fraktcentraler och överlämnar slutleveransen till en lokal posttjänst eller kurir (visas under "Final Mile Tracking By" på spårningen); med GlobalPost Economy slutar spårningen normalt efter importtullen. Om ett paket inte har kommit inom 30 dagar från avsändningen, kontakta säljaren först.
@@ -45,7 +45,7 @@ GlobalPosts spårning listar skanningarna nyast först, var och en med en tid, e
 | `Out for Delivery` | Ute på dagens leveransrunda. | "Out for delivery" |
 | `Attempted Delivery` | Leveransföretaget försökte; ingen kunde ta emot det. | "Delivery attempted" |
 | `Exception, No Action Required` | Ett problem med leveransen i ditt land som du inte behöver agera på. | "Needs attention" |
-| `Delayed, No Action Required` | Försenat; inget att göra från din sida. | "Needs attention" |
+| `Delayed, No Action Required` | Försenat; inget att göra från din sida. | "In transit" |
 | `Delivered` | Levererat. | "Delivered" |
 
 En rad kan sluta med GlobalPosts notis om att spårningsuppdateringar kan ta tid: formuleringen före den är statusen. Peek läser alla andra rader utifrån formuleringen med de regler som används för varje fraktbolag; en rad som den inte känner igen visas som den är skriven.

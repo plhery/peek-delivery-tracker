@@ -112,7 +112,7 @@ After 24 hours at "Label created" with nothing past it, Peek says "The sender ha
 
 ### Can I track an Austrian Post parcel in English?
 
-Yes. `post.at` has an English version, and switching the tracking page to EN displays Austrian Post's status descriptions in English. Peek shows Austrian Post's wordings in German, as its tracking gives them, with a stage of its own such as "At customs".
+Yes. `post.at` has an English version, and switching the tracking page to EN displays Austrian Post's status descriptions in English. In Peek, some scans stay in German, each under a stage of Peek's own such as "At customs".
 
 ### Why is my Austrian Post tracking number not working?
 

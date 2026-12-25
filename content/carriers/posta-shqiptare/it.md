@@ -95,7 +95,7 @@ Un codice che termina in `AL` iniziando con un'altra lettera, come U o V, non vi
 
 Un pacco in arrivo in Albania con il codice di un altro servizio postale viene assegnato a quest'ultimo, e Peek non interroga Posta Shqiptare da solo. Per seguirlo sul tracker di Posta Shqiptare apri il pacco, scegli «Cambia corriere» e seleziona Posta Shqiptare: Peek mantiene la cronologia durante il controllo.
 
-Peek mostra ogni riga nel testo di Posta Shqiptare e le scansioni estere con il nome del paese in inglese. Non mostra una data di consegna prevista, poiché Posta Shqiptare non ne fornisce. Legge le righe di Posta Shqiptare sull'ora albanese e ricava il fuso delle righe estere dal luogo indicato o dalle scansioni vicine.
+Peek mostra le scansioni estere con il nome del paese in inglese. Non mostra una data di consegna prevista, poiché Posta Shqiptare non ne fornisce. Legge le righe di Posta Shqiptare sull'ora albanese e ricava il fuso delle righe estere dal luogo indicato o dalle scansioni vicine.
 
 Quando tracci da un altro paese, Peek interroga con lo stesso codice `AL` anche le poste del tuo paese: USPS, Royal Mail ([Parcelforce](carrier:parcelforce) se inizia con E), An Post, Canada Post, Australia Post, NZ Post, [DHL](carrier:dhl) in Germania, [Poste Italiane](carrier:poste-italiane), [ELTA](carrier:elta) in Grecia e altri. Passa a quelle poste non appena mostrano una scansione almeno recente quanto l'ultima di Posta Shqiptare, conservando la cronologia di Posta Shqiptare. Da Kosovo, Montenegro o Turchia non interroga altre poste.
 

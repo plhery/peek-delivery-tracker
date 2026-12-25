@@ -32,14 +32,14 @@ Cada registro no rastreio da YTO tem um nome curto em chinês, um horário da Ch
 
 | Registro da YTO | No Peek | O que aconteceu |
 | --- | --- | --- |
-| `揽收扫描` | `Picked up` | A YTO coletou o pacote com o remetente. |
-| `业务员收件` | `Picked up` | O próprio entregador da YTO fez a coleta. |
-| `装件入车扫描` | `Loaded for transport` | Carregado num veículo rumo à próxima parada. |
-| `下车扫描` | `Unloaded at a sorting centre` | Descarregado num centro de triagem ou numa filial. |
-| `快件城市信息` | "Em trânsito" | Atualização da cidade por onde o pacote passa. |
+| `揽收扫描` | "Coletada pela transportadora" | A YTO coletou o pacote com o remetente. |
+| `业务员收件` | "Coletada pela transportadora" | O próprio entregador da YTO fez a coleta. |
+| `装件入车扫描` | "Carregada em um veículo" | Carregado num veículo rumo à próxima parada. |
+| `下车扫描` | "Chegou ao centro de triagem" | Descarregado num centro de triagem ou numa filial. |
+| `快件城市信息` | "A caminho" | Atualização da cidade por onde o pacote passa. |
 | `冬运会安检` | `Security check` | Inspeção de segurança do pacote na rede da YTO, por causa de um evento de esportes de inverno; depois, ele segue viagem. |
 | `派件扫描` | "Saiu para entrega" | O pacote está com o entregador, a caminho do endereço. |
-| `入柜\|入库` | `In a parcel locker or pickup station` | Colocado num armário inteligente ou registrado num posto de retirada. |
+| `入柜\|入库` | "Pronta para retirada" | Colocado num armário inteligente ou registrado num posto de retirada. |
 | `小件员取出` | `Taken out of the locker by the courier` | O entregador tirou o pacote do armário ou do posto. |
 | `PDA正常签收扫描` | "Entregue" | Entrega com assinatura (`签收`), registrada no aparelho portátil do entregador. |
 | `退回件扫描` | `Return to the sender started` | Começou a devolução ao remetente. |
@@ -108,7 +108,7 @@ A YTO não informa horários nem idiomas desses números. O site também tem um 
 
 Com `YT` e 13 dígitos, ou `YTG` e 12 dígitos, o [Peek](/) já indica a YTO Express como transportadora ("Transportadora detectada"). Um código `D` ou `G` com 11 dígitos, por outro lado, também pode ser da Colis Privé, e só pelo formato o Peek não sabe de qual das duas ele é. Cole assim mesmo: o Peek acompanha mais de 5.500 transportadoras e consulta os serviços de rastreamento ("Consultando serviços de rastreamento…"). Se a YTO Express não aparecer, toque em "Trocar" e escolha a YTO Express em "Compatível com este código", ou use "Trocar transportadora" na encomenda. A consulta da YTO no Peek também aceita códigos da YTO em outros formatos: para esses, escolha YTO Express em "Todas as transportadoras". Um link do yto.net.cn com `mailNo=` ou `waybillNo=` e o código também indica a YTO.
 
-O Peek lê o rastreio doméstico da YTO, na China, e não o da YTO International. Ele mostra o status, os registros que a YTO devolve, com a cidade da filial ou do posto de cada um (ou o nome em chinês, quando o Peek não consegue localizá-lo), e a hora da entrega. Os horários são lidos no fuso da China e mostrados no fuso do seu aparelho: um registro feito às 20h15 em Pequim aparece às 20h15 em Hong Kong ou em Singapura, que têm o mesmo fuso, e às 9h15 no horário de Brasília. Registros repetidos aparecem uma vez só. Logo depois de `退回件扫描`, o status passa a "Precisa de atenção", e o Peek mostra a volta, em inglês, como `Out for delivery back to the sender` e `In a parcel locker or station on its way back`. Quando o remetente recebe o pacote, aparece `Returned to the sender`, com o status "Devolvida ao remetente".
+O Peek lê o rastreio doméstico da YTO, na China, e não o da YTO International. Ele mostra o status, os registros que a YTO devolve, com a cidade da filial ou do posto de cada um (ou o nome em chinês, quando o Peek não consegue localizá-lo), e a hora da entrega. Os horários são lidos no fuso da China e mostrados no fuso do seu aparelho: um registro feito às 20h15 em Pequim aparece às 20h15 em Hong Kong ou em Singapura, que têm o mesmo fuso, e às 9h15 no horário de Brasília. Registros repetidos aparecem uma vez só. Logo depois de `退回件扫描`, o status passa a "Devolução em andamento", e o Peek mostra a volta, em inglês, como `Out for delivery back to the sender` e `In a parcel locker or station on its way back`. Quando o remetente recebe o pacote, aparece "Devolvida ao remetente".
 
 A YTO não dá data prevista de entrega. A YTO responde a qualquer código num formato válido, então a falta de registros não prova que o código está errado: o Peek mostra no peektracker.com "Aguardando YTO Express" e continua consultando. Se, dois dias depois, a YTO ainda não tiver nenhum registro do código e nenhuma outra fonte tiver respondido por ele, o Peek avisa e acrescenta que uma encomenda do exterior pode levar dias para aparecer. Em uma conta Peek, o código só volta a ser verificado 3 e 7 dias depois de adicionado, e deixa de ser verificado após 14 dias, a menos que a encomenda seja atualizada manualmente ou o link dela seja aberto.
 

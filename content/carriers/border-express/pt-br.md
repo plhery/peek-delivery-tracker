@@ -36,7 +36,7 @@ O rastreador da Border Express mostra uma barra de progresso e uma lista de etap
 | `Partially Delivered - Final` | A entrega foi encerrada: a remessa foi fechada com os volumes que chegaram. Se faltar algo, fale com o remetente. | "Entregue" |
 | `Delivered` | Entregue. | "Entregue" |
 
-O Peek mantém as etapas no texto original em inglês da Border Express, com o status resumido acima delas. Qualquer etapa fora desta tabela aparece como escrita, e o Peek interpreta o status pelo texto sempre que possível.
+O Peek mostra as etapas com o status resumido acima delas. Qualquer etapa fora desta tabela aparece como escrita, e o Peek interpreta o status pelo texto sempre que possível.
 
 ## Entrega Border Express na Austrália
 

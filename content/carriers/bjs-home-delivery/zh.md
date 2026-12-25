@@ -3,7 +3,7 @@ title: BJS Home Delivery 英国大件派送追踪：B 单号与 3 小时时段
 description: 追踪英国 BJS Home Delivery 两人大件家具家电派送：B 单号格式、追踪页状态、3 小时派送时段、入户规定及 01922 645 650。
 slug: bjs-home-delivery-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-26
 ---
 
 BJS Home Delivery（法定名称 *BJS Distribution Limited*，总部位于西米德兰兹郡韦兹伯里）是一家家族经营的英国专业两人大件送货上门承运商，十余年来一直为英国主流实体及线上家具、家电、灯具、镜子与健身器材零售商提供配送服务。除附带 3 小时派送时间窗的标准两人入户摆放服务外，BJS 还提供 *BJS Extra*（专业组装与安装）、包装清理回收及旧家具回收服务。你可在 [BJS 追踪门户](https://track.bjshomedelivery.com/)查看实时状态、派送时段与地图更新，或将托运参考号粘贴到上方输入框中。
@@ -66,7 +66,7 @@ BJS 通过分步进度条追踪两人大件订单，从商家放行直至团队�
 
 [Peek](/) 会自动将粘贴的 `track.bjshomedelivery.com` 链接（含 `parcel-id=`、`OrderReference=` 或 `order-number=`）及 `bjshomedelivery.com/?parcel-id=` 链接识别为 BJS Home Delivery。当你粘贴 `B` + 11 位数字参考号（`B4829173-6405` 或 `B48291736405`，数字为虚构）时，Peek 会优先询问 BJS Home Delivery（若从法国发起查询则优先询问 [Colis Privé](carrier:colis-prive)），BJS 确认后即显示“BJS Home Delivery 有这个包裹的记录。”你也可在添加时点击“更换”或在包裹页面点击“更换快递公司”（搜索“BJS Distribution”或“BJS Two-Man Home Delivery”同样可找到）。
 
-Peek 直接读取 BJS 迷你追踪接口，展示订单当前状态及附带的日期（如有），映射为阶段（“已生成面单”、“已揽收”、“运输中”、“派送中”、“派送未成功”、“需要留意”、“已签收”）并保留 BJS 状态原文。由于 BJS 不返回具体时刻，Peek 还会向追踪服务查询带时间戳的历史记录。3 小时派送时段、车辆定位、进度条、预约操作和个人详情仅保留在 BJS 自己的追踪页上：请前往 [track.bjshomedelivery.com](https://track.bjshomedelivery.com/) 查看时段与车辆地图。
+Peek 直接读取 BJS 迷你追踪接口，展示订单当前状态及附带的日期（如有），映射为阶段（“已生成面单”、“已揽收”、“运输中”、“派送中”、“派送未成功”、“需要留意”、“已签收”）。由于 BJS 不返回具体时刻，Peek 还会向追踪服务查询带时间戳的历史记录。3 小时派送时段、车辆定位、进度条、预约操作和个人详情仅保留在 BJS 自己的追踪页上：请前往 [track.bjshomedelivery.com](https://track.bjshomedelivery.com/) 查看时段与车辆地图。
 
 当你在 Peek 中打开包裹页面，或在派送当日开启通知时，Peek 最多每 10 分钟检查一次；在 BJS 显示 `En Route` 当天，只要 BJS 自己的追踪系统有响应，会从英国时间早上 6 点起每 2 分钟检查一次。其余情况下每小时检查一次。若包裹停留在“已生成面单”或“已揽收”超过 12 小时，或连续两天没有新动态，改为每小时检查一次；若停留在“已生成面单”超过七天，则每 6 小时检查一次。当BJS 追踪系统无响应、Peek 仅通过追踪服务跟进时，每小时检查一次，静默一天后每 3 小时一次，派送当天最多每 15 分钟一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。
 

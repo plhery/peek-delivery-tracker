@@ -3,7 +3,7 @@ title: BUFFALO 国际物流单号查询：BUFZA 轨迹、南非清关与客服
 description: 查询 BUFFALO 国际物流中国至南非专线包裹：BUFZA…YQ 单号格式、南非海关增值税与关税节点、周一至周六派送时段及客服邮箱。
 slug: buffalo-ex-nanfei-chaxun
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-26
 ---
 
 **BUFFALO**（*BUFFALO International Logistics*，常称 *Buffaloex* 或 *Buffalo Express*）是一家自 2017 年 4 月开始运营的中国至非洲跨境电商物流承运商（[buffaloex.com](https://www.buffaloex.com/)）。公司总部位于上海，非洲分公司设在南非约翰内斯堡，拥有 35,000 平方米综合仓储（含 6,500 平方米保税仓）和 300 辆自营配送车。BUFFALO 网站介绍其系统已与南非海关及银行系统直连，并在中国至南非跨境电商小包市场份额位居第一。你可以在 [buffaloex.com/tracks.html](https://www.buffaloex.com/tracks.html) 查询快件，也可以直接把 `BUFZA` 单号粘贴到上方查询框中。
@@ -28,8 +28,8 @@ BUFFALO 联系页面注明，以 `BUFEX-` 开头的订单号归属南非端 ZA-B
 | `Order Confirmed` | 订单已创建，包裹仍在卖家手中或发往 BUFFALO 中国仓库途中。 | “已生成面单” |
 | `Enter Warehouse` | 包裹已抵达 BUFFALO 中国集运仓库。 | “已揽收” |
 | `Out of Warehouse`、`Air Shipping`、`International Shipping` | 已从 BUFFALO 中国仓库出库，经空运或海运发往南非。 | “运输中” |
-| `Clearance`、`At Destination`、`Arrival at South Africa customs`、`Customs VAT and duty can be paid now, please pay in time`、`Tax Paid`、`Clearance finished` | 正在办理中国出口清关等待起飞，或处于南非进口清关阶段；放行前须缴纳进口增值税与关税。 | “清关中” |
-| `Inbound`、`AIR DC Received the parcel`、`BUFFALO Airport Warehouse received`、`Transit the parcel from AIRDC to JHBDC`、`JHB DC Received the parcel`、`Dispatching`、`WAYBILL IMPORTED`、`Transit to thirdparty Express`、`RETURNS` | 已完成清关，正在 BUFFALO 机场仓（`AIR DC`）与约翰内斯堡分拨中心（`JHB DC`）之间流转、转交南非第三方快递，或在两轮派送间隙退回分拨仓。 | “运输中” |
+| `Clearance`、`At Destination`、`Arrival at South Africa customs`、`Customs VAT and duty can be paid now, please pay in time`、`Tax Paid`、`Clearance finished` | 正在办理中国出口清关等待起飞，或处于南非进口清关阶段；放行前须缴纳进口增值税与关税。 | “清关中”（`Clearance finished`：“运输中”） |
+| `Inbound`、`AIR DC Received the parcel`、`BUFFALO Airport Warehouse received`、`Transit the parcel from AIRDC to JHBDC`、`JHB DC Received the parcel`、`Dispatching`、`WAYBILL IMPORTED`、`Transit to thirdparty Express`、`RETURNS` | 已完成清关，正在 BUFFALO 机场仓（`AIR DC`）与约翰内斯堡分拨中心（`JHB DC`）之间流转、转交南非第三方快递，或在两轮派送间隙退回分拨仓。 | “运输中”（`RETURNS`：“派送未成功”） |
 | `Driver Pick the Order`、`SCAN VEHICLE DEPARTURE` | 已由 BUFFALO 或当地合作快递司机装车，今天正在派送。 | “派送中” |
 | `Returned to BUFFALO warehouse[...]` | 本地快递投递失败后已退回方括号所指的 BUFFALO 仓库，请按 BUFFALO 发送的短信或邮件处理，或联系客服。 | “需要留意” |
 | `Client Received` | 已送达收件地址或在自提柜台签收领取。 | “已签收” |
@@ -63,7 +63,7 @@ BUFFALO 联系页面注明，以 `BUFEX-` 开头的订单号归属南非端 ZA-B
 
 在 [Peek](/) 输入 17 位 `BUFZA…YQ` 单号（例如虚构单号 `BUFZA6482917305YQ` 或 `BUFZA4SK73918BUYQ`）时，BUFFALO 是唯一匹配候选，Peek 会自动识别；同时也能直接识别粘贴的 `buffaloex.com/tracks.html?order=`、`buffaloex.com/track.html?order=` 和 `buffaloex.com/express/record?order=` 追踪链接。如需手动选择，可在添加时点击“更换”或在包裹页点击“更换快递公司”（搜索“Buffaloex”、“Buffalo Express”或“BUFFALO International”均可找到）。
 
-Peek 目前没有 BUFFALO 直连查询接口，而是通过第三方聚合追踪服务跟进 BUFFALO 包裹，并按 BUFFALO 专属状态规则解析扫描文本——因此傍晚的 `RETURNS` 会保持“运输中”，`SCAN VEHICLE DEPARTURE` 显示“派送中”，`Returned to BUFFALO warehouse[...]` 显示“需要留意”——同时呈现每条扫描对应的阶段（“已生成面单”、“已揽收”、“运输中”、“清关中”、“派送中”、“需要留意”、“已签收”）。
+Peek 目前没有 BUFFALO 直连查询接口，而是通过第三方聚合追踪服务跟进 BUFFALO 包裹，并按 BUFFALO 专属状态规则解析扫描文本——因此傍晚的 `RETURNS` 显示“派送未成功”，`SCAN VEHICLE DEPARTURE` 显示“派送中”，`Returned to BUFFALO warehouse[...]` 显示“需要留意”——同时呈现每条扫描对应的阶段（“已生成面单”、“已揽收”、“运输中”、“清关中”、“派送中”、“需要留意”、“已签收”）。
 
 在通过聚合追踪服务跟进期间，Peek 每小时检查一次；超过一天无新扫描后降为每 3 小时检查一次；在包裹“派送中”当天，在你打开包裹页面或开启提醒时最高每 15 分钟检查一次。停在“已生成面单”七天无新动态后，改为每 6 小时检查一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。
 

@@ -26,7 +26,7 @@ Um LTN com 7 ou 10 dígitos, ou com terminação diferente de N1, não segue os 
 
 ## Status de rastreamento da Landmark Global explicados
 
-O site de rastreamento da Landmark tem um menu de idiomas, mas o Peek lê a página em inglês, portanto estes são os textos exibidos pelo Peek. Em outro idioma, a página da Landmark pode redigir uma etapa de modo diferente, e as movimentações do parceiro mantêm o texto do próprio parceiro. Na ordem em que a encomenda passa por eles:
+O site de rastreamento da Landmark tem um menu de idiomas, mas o Peek lê a página em inglês, portanto estes são os textos lidos pelo Peek. Em outro idioma, a página da Landmark pode redigir uma etapa de modo diferente, e as movimentações do parceiro mantêm o texto do próprio parceiro. Na ordem em que a encomenda passa por eles:
 
 | A Landmark diz | O que significa para você |
 | --- | --- |

@@ -3,7 +3,7 @@ title: Tracciamento GEODIS: numero 1G, stati e contatti
 description: Traccia una spedizione GEODIS: dove trovare il numero 1G, cosa significano gli stati in francese, come cambiare data o ritirare in filiale e contatti.
 slug: geodis-tracciamento
 published: 2026-11-17
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 GEODIS è un gruppo francese di trasporto e logistica controllato al 100% dalle ferrovie pubbliche francesi SNCF dal 2008. La sua rete di pacchi e pallet (*Distribution & Express*) consegna ordini in Francia e su strada in Europa. Come destinatario segui una spedizione senza account nello spazio destinatari (*Espace destinataire*) su [espace-client.geodis.com/services/destinataires/](https://espace-client.geodis.com/services/destinataires/) con il numero `1G` da 12 caratteri, oppure incollandolo qui sopra. Il portale *Mon espace GEODIS*, invece, è riservato ai clienti mittenti registrati.
@@ -27,7 +27,7 @@ La pagina [Traccia la tua spedizione su geodis.com](https://geodis.com/it-it/tra
 
 L'*Espace destinataire* si apre in francese e passa in italiano (*Traccia la mia spedizione*), inglese o spagnolo. Mostra quattro tappe con quella attuale evidenziata e, quando esistono scansioni datate, lo storico (*Historique d'acheminement* / *Storico delle spedizioni*) con la sede GEODIS di ogni evento. Alcune spedizioni mostrano solo le quattro tappe.
 
-Poiché Peek legge la versione francese di GEODIS, vedrai i testi originali in francese (prima colonna), affiancati dall'etichetta inglese delle quattro tappe principali:
+Ecco i testi originali in francese (prima colonna), affiancati dall'etichetta inglese delle quattro tappe principali:
 
 | GEODIS (francese) | Sito inglese di GEODIS | Cosa significa per te |
 | --- | --- | --- |
@@ -88,7 +88,7 @@ GEODIS non pubblica un telefono per i destinatari dei pacchi. Canali disponibili
 
 Incolla il codice `1G` su [Peek](/) per riconoscere subito GEODIS. Funzionano anche i link a `espace-client.geodis.com/services/destinataires/` (`noSuivi=`, `trackingNumber=` o `#/.../suivi/...`), a `espace-client.france-express.com/#/.../suivi/...` e il link `edesti.com/1G…` o l'SMS completo con un codice `1G`. Il numero a 14 cifre non viene tracciato come GEODIS da Peek; usa il codice `1G`.
 
-Peek legge il tracciamento francese di GEODIS, mostra i testi in francese (`Livraison effectuée` appare come «Consegnato») e segna sulla mappa la sede di ogni scansione. Converte l'ora di Parigi nel fuso del tuo dispositivo e mostra data prevista, mittente e peso. Un tentativo fallito, problema, reso o ritiro nell'ultima scansione prevale sulla tappa; se ci sono solo tappe senza data, Peek registra l'ora del primo rilevamento. Oltre i 12 mesi la spedizione risulta non trovata.
+Peek legge il tracciamento francese di GEODIS, mostra `Livraison effectuée` come «Consegnato» e segna sulla mappa la sede di ogni scansione. Converte l'ora di Parigi nel fuso del tuo dispositivo e mostra data prevista, mittente e peso. Un tentativo fallito, problema, reso o ritiro nell'ultima scansione prevale sulla tappa; se ci sono solo tappe senza data, Peek registra l'ora del primo rilevamento. Oltre i 12 mesi la spedizione risulta non trovata.
 
 Mentre hai il pacco aperto sullo schermo, o nel giorno della consegna con le notifiche attive, Peek controlla fino a ogni 10 minuti, e fino a ogni 2 minuti dalle 6:00 ora locale quando è in consegna e risponde il sistema GEODIS; altrimenti ogni ora, come pure dopo due giorni senza scansioni o dopo 12 ore su «Etichetta creata» o «Preso in carico», e ogni 6 ore dopo sette giorni senza novità su «Etichetta creata». Nel giorno della consegna, dopo qualche ora senza novità, Peek controlla meno spesso. Se rispondono solo i servizi di tracciamento, controlla ogni ora, ogni 3 ore dopo un giorno senza scansioni e fino a ogni 15 minuti il giorno di consegna, mentre hai il pacco aperto o le notifiche attive. Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Per le notifiche scegli tra «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Per spostare la consegna usa l'*Espace destinataire*.
 

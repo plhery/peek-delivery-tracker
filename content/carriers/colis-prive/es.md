@@ -3,7 +3,7 @@ title: Seguimiento Colis Privé: estados franceses y qué hacer
 description: Sigue un paquete Colis Privé en Francia, Bélgica o Luxemburgo: número de 12 caracteres, código postal, estados en francés y contacto.
 slug: seguimiento-colis-prive
 published: 2026-11-22
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 Colis Privé es una empresa francesa de paquetería para tiendas online que entrega en Francia, Bélgica y Luxemburgo a domicilio, en puntos de recogida y, en Francia, en taquillas. Sigue un paquete con su número de 12 caracteres y el código postal de entrega en [colisprive.fr](https://colisprive.fr/en/) para Francia o [colisprive.be](https://colisprive.be/en/) para Bélgica y Luxemburgo. El número llega en el correo de envío de la tienda o en avisos de Colis Privé. El 16 de octubre de 2026 Colis Privé anunció que se une con [Paack](carrier:paack) bajo una sola marca, Paack, con implantación gradual desde enero de 2027.
@@ -73,7 +73,7 @@ Datos publicados en las páginas de Colis Privé:
 
 [Peek](/) sigue a más de 5500 transportistas y necesita el número de 12 caracteres y el código postal de entrega. Escribe el número y elige Colis Privé: aparece un campo para el código postal —cinco cifras en Francia, cuatro en Bélgica o `L` y cuatro cifras en Luxemburgo—. O escribe número seguido de código postal: `KL4829173648 75001` (Francia), `KL4829173648 B1000` (Bélgica) o `KL4829173648 L4829` (Luxemburgo), todos inventados. Manteniendo `B` o `L`, Peek identifica Colis Privé por sí solo. Los enlaces de `colisprive.com` o `colisprive.fr` también sirven.
 
-Peek muestra el estado, el historial en francés (con fecha sin hora) y la fecha prevista de entrega; solo a ti te muestra también el nombre del destinatario (en «Destinatario»).
+Peek muestra el estado, el historial (con fecha sin hora) y la fecha prevista de entrega; solo a ti te muestra también el nombre del destinatario (en «Destinatario»).
 
 Mientras tengas el paquete abierto en Peek —o el día de entrega con notificaciones activadas— Peek consulta directamente a Colis Privé hasta cada 10 minutos. Como los escaneos llevan fecha sin hora, las comprobaciones rápidas de «En reparto» hasta cada 2 minutos se activan solo el día del reparto desde las 6:00 hora francesa, mientras el rastreador de Colis Privé responda (solo a través de servicios de seguimiento, cada hora, cada 3 horas tras un día sin novedades y hasta cada 15 minutos ese día); fuera de ese caso y tras dos días sin novedades (12 horas si sigue en «Etiqueta creada» o «Admitido por el transportista»), comprueba cada hora; tras siete días sin novedades en «Etiqueta creada», cada 6 horas. Cuando las notificaciones del paquete están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto. Para notificaciones, elige «Cada escaneo», «Pasos importantes» o «Solo la entrega». Tras cuatro días sin escaneos en un paquete en «Etiqueta creada», «Admitido por el transportista» o «En tránsito», Peek muestra la fecha del último escaneo («Sin novedades desde el …») y avisa «Los paquetes suelen quedarse sin novedades en vuelos largos, en la aduana o el fin de semana.», con el enlace «Pide ayuda a Colis Privé» hacia su ayuda. Peek no puede presentar reclamaciones ni contactar con Colis Privé por ti.
 

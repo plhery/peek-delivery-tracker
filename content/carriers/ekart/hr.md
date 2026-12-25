@@ -3,7 +3,7 @@ title: Ekart praćenje pošiljke: ID brojevi, statusi i RTO
 description: Pratite Ekart Logistics paket u Indiji: format 14-znakovnog ID-a, što znače InscannedAtDH, undelivered_attempted i RTO, te kome se obratiti.
 slug: ekart-pracenje-posiljke
 published: 2026-12-05
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Pratite Ekart (eKart Logistics) paket u Indiji tako da zalijepite njegov 14-znakovni ID za praćenje (tri slova, `C`, `P` ili `R` i deset znamenki — poput `FMPP…`) u gornje polje ili na ekartlogistics.in. Uzmite ID za praćenje (ne broj narudžbe trgovine) iz poruke prodavatelja o slanju. Ako praćenje pokazuje `InscannedAtDH`, vaš je paket u dostavnom centru prije izlaska na dostavu; `ShipmentRtoConfirmed` ili `Marked RTO` znači povrat prodavatelju — najprije se javite trgovini ili platformi, jer Ekart ne navodi telefonski broj za primatelje.
@@ -42,9 +42,9 @@ Ekartovo praćenje navodi svako skeniranje s datumom, vremenom i gradom. Neki su
 | `undelivered_unattempted` | Ruta dostave završila je bez pokušaja. | "Delivery attempted" |
 | `Unsuccessful` i razlog, poput `Unsuccessful Unable to attempt delivery due to operational issues` ili `Unsuccessful Undelivered. (Rescheduled to: …)` | Dnevna ruta dostave završila je bez isporuke, opisano riječima. Datum nakon `Rescheduled to:` dan je sljedećeg pokušaja. Redak `Unsuccessful` o preuzimanju ne tumači se tako. | "Delivery attempted" |
 | `PickupCancel` | Preuzimanje je otkazano prije nego što je paket ušao u Ekartovu mrežu. | "Needs attention" |
-| `ShipmentRtoConfirmed` | Povrat prodavatelju (RTO) je potvrđen: paket ide natrag. | "Needs attention" |
-| `Marked RTO: ORDER_REJECT` | Riječima, nakon ruta bez isporuke: paket je označen za povrat prodavatelju s razlogom nakon dvotočke. Kasniji redci prikazuju povratak. | "Needs attention" |
-| `RtoExpected`, `RtoReceived`, `ReturnInscanned` | Na putu natrag prema prodavatelju. | "In transit" |
+| `ShipmentRtoConfirmed` | Povrat prodavatelju (RTO) je potvrđen: paket ide natrag. | "Return in progress" |
+| `Marked RTO: ORDER_REJECT` | Riječima, nakon ruta bez isporuke: paket je označen za povrat prodavatelju s razlogom nakon dvotočke. Kasniji redci prikazuju povratak. | "Return in progress" |
+| `RtoExpected`, `RtoReceived`, `ReturnInscanned` | Na putu natrag prema prodavatelju. | "Return in progress" |
 
 **RTO.** Peek tumači `ShipmentRtoConfirmed`, redak `Marked RTO` ili svaki redak čiji kod počinje s `Rto` ili `Return` kao početak povrata prodavatelju: taj i svaki kasniji redak odnose se na povratak. `InscannedAtDH` tada znači čvorište prodavatelja, a ne vaše, dok kasniji `Delivered` znači da je paket stigao prodavatelju: Peek ga prikazuje kao "Returned to sender", a ne "Delivered". Više u [što znače statusi praćenja](guide:tracking-statuses).
 

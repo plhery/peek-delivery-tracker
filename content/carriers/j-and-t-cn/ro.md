@@ -3,7 +3,7 @@ title: J&T Express China urmărire: 极兔速递 numere, statusuri, contact
 description: Urmărește un colet J&T Express China (极兔速递): cum arată un număr JT, ce înseamnă 已签收 și alte statusuri, unde așteaptă coletele și contact.
 slug: jt-express-china-urmarire-colet
 published: 2026-11-29
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 J&T Express China (极兔速递) este rețeaua J&T Express din China, activă din martie 2020. Un număr J&T China aparține de obicei unui colet din interiorul Chinei, adesea o comandă online pe drum spre tine, un cunoscut sau depozitul unui serviciu de redirecționare. Urmărește-l pe [pagina de urmărire J&T](https://www.jtexpress.com.cn/service.html), care este în chineză, sau în caseta de mai sus. Serviciul internațional propriu al J&T China zboară doar către șapte țări din Asia de Sud-Est. În alte părți, cum ar fi SUA sau Regatul Unit, un număr J&T China poate acoperi doar traseul coletului din interiorul Chinei, de exemplu până la un serviciu de redirecționare.
@@ -89,7 +89,7 @@ Forma singură nu îi spune lui Peek că un număr JT aparține J&T China și nu
 - **Ales de tine.** Atinge „Change” și alege J&T Express China sub „Fits this number”, sau caută J&T ori 极兔 sub „All carriers”. La un colet pe care l-ai adăugat deja, folosește „Change carrier”. Fă la fel dacă Peek pune vreodată un colet J&T China sub J&T Express.
 - **Un link.** Lipește un link de urmărire J&T China (jtexpress.com.cn cu `indexIpt=` și numărul), iar Peek încadrează imediat coletul la J&T Express China („Detected carrier”).
 
-**De unde vin pașii.** Sistemul de urmărire J&T arată un colet numai cu ultimele patru cifre ale telefonului destinatarului sau expeditorului. Odată ce J&T Express China este transportatorul coletului, tastează-le sub „Last 4 digits of the phone number” când adaugi coletul sau îi schimbi transportatorul, ori atinge „Add the digits” pe pagina coletului: Peek citește atunci sistemul J&T și arată pașii în cuvintele chinezești ale J&T. Peek păstrează cifrele la colet și le trimite doar către J&T. Fără ele, Peek întreabă în schimb servicii de urmărire — Ship24 și 17TRACK, într-o ordine variabilă — și arată statusul și istoricul primului care are coletul, în cuvintele acelui serviciu. Acestea pot să nu corespundă cu statusurile chinezești J&T de mai sus și pot rămâne în urma propriului sistem J&T.
+**De unde vin pașii.** Sistemul de urmărire J&T arată un colet numai cu ultimele patru cifre ale telefonului destinatarului sau expeditorului. Odată ce J&T Express China este transportatorul coletului, tastează-le sub „Last 4 digits of the phone number” când adaugi coletul sau îi schimbi transportatorul, ori atinge „Add the digits” pe pagina coletului: Peek citește atunci sistemul J&T și arată pașii din el. Peek păstrează cifrele la colet și le trimite doar către J&T. Fără ele, Peek întreabă în schimb servicii de urmărire — Ship24 și 17TRACK, într-o ordine variabilă — și arată statusul și istoricul primului care are coletul, în cuvintele acelui serviciu. Acestea pot să nu corespundă cu statusurile chinezești J&T de mai sus și pot rămâne în urma propriului sistem J&T.
 
 **Linkul de pe pagina coletului.** Până când un serviciu are coletul, „Open the J&T Express China website” deschide numărul pe sistemul de urmărire J&T. Odată ce un serviciu îl are, linkul deschide acel serviciu în schimb, de exemplu „Open the Ship24 website”.
 

@@ -80,7 +80,7 @@ CouriersPlease 联系渠道：
 
 对于符合上述 `CP` 格式的单号，[Peek](/) 会立刻识别为 CouriersPlease。couriersplease.com.au/tools-track 上带 `no=` 或 `trackingCode=` 的链接也能直接粘贴。无需账号、邮编或手机号。不以 `CP` 开头的 CouriersPlease 单号不会被自动识别为 CouriersPlease：请粘贴查询链接，或在添加时点“更换”选择 CouriersPlease，或在已添加的包裹上点“更换快递公司”。此后 Peek 接受任意 8 至 30 位且至少含一位数字的字母数字组合，覆盖货件标签、预付券以及部分寄件人打印的 SSCC 码。
 
-Peek 直接读取 CouriersPlease 官网查询数据，按 CouriersPlease 原文展示每条扫描的时间与所在州，并在 CouriersPlease 扫描包裹后显示 Delivery ETA，直至签收或退回。
+Peek 直接读取 CouriersPlease 官网查询数据，展示每条扫描的时间与所在州，并在 CouriersPlease 扫描包裹后显示 Delivery ETA，直至签收或退回。
 
 当你打开 Peek 中的包裹页面，或在派送当天开启通知时，Peek 最高每 10 分钟查询一次；在 CouriersPlease 扫描出 `Onboard for delivery` 的当天，自 CouriersPlease 最新扫描所在州当地时间早上 6 点起，只要 CouriersPlease 官网查询页正常响应，Peek 每 2 分钟查询一次。其他时间每小时查询一次。停留在“已生成面单”或“已揽收”满 12 小时，或两天没有任何新动态后，每小时查询一次；停留在“已生成面单”满七天后每 6 小时查询一次。当 CouriersPlease 官网查询页无响应而 Peek 仅通过第三方物流查询服务追踪时，每小时查询一次，满一天无新扫描后每 3 小时一次，派送当天最高每 15 分钟查询一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。
 

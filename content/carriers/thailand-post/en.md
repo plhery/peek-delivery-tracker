@@ -32,7 +32,7 @@ Thailand Post's tracker pairs UPU-aligned numeric `statusID` codes with English 
 | `57` `Contact recipient` | Delivery officer attempted to call the recipient (non-movement activity; keeps the parcel's current stage). | Keeps prior stage |
 | `32` `Item arrival at collection point for pick-up (by recipient)` | Deposited at a Thailand Post parcel locker or collection point ready for pickup. | "Ready for pickup" |
 | `34` `Scheduled for further delivery attempt today` / `Item held, addressee notified` (group 4) | Delivery attempt unsuccessful (for example addressee absent or customs/COD charges due). | "Delivery attempted" |
-| `28` `Return to the origin post office` | Exception flagged and item routing back toward the origin post office. | "Needs attention" |
+| `28` `Return to the origin post office` | Exception flagged and item routing back toward the origin post office. | "Return in progress" |
 | `35/L` `The sender received the returned item` | Returned parcel handed back to the original sender. | "Returned to sender" |
 | `35/S` `Final delivery` | Delivered to the recipient (may be followed by `36` `Successfully transfer money to seller` on COD orders, which does not alter the delivery time). | "Delivered" |
 

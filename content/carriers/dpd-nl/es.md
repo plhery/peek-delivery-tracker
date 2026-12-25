@@ -3,7 +3,7 @@ title: Seguimiento DPD Países Bajos: estados, entrega y contacto
 description: Rastrea un paquete de DPD en Países Bajos: número de 14 dígitos, qué significan los estados, días de entrega, Parcel Points y atención al cliente.
 slug: seguimiento-dpd-paises-bajos
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 DPD Países Bajos es DPD (Nederland) B.V., la filial de DPD que entrega paquetes en los Países Bajos. Puedes seguir un envío con el número de paquete de 14 dígitos del correo electrónico de DPD: en el Track & Trace de `dpd.nl`, en la app myDPD o en la casilla de arriba.
@@ -24,7 +24,7 @@ Los 14 dígitos no son exclusivos de DPD Países Bajos: otras filiales de DPD ta
 
 Peek lee los pasos de DPD en inglés. En su orden habitual:
 
-| Estado (como lo muestra Peek) | Qué significa para ti |
+| Texto de DPD | Qué significa para ti |
 | --- | --- |
 | `Order created` | El remitente creó la etiqueta y envió los datos a DPD. DPD aún no tiene el paquete. |
 | `Parcel handed to DPD` | DPD tiene el paquete. |
@@ -33,7 +33,7 @@ Peek lee los pasos de DPD en inglés. En su orden habitual:
 | `Parcel out for delivery` | Con el repartidor hoy. |
 | `Unsuccessful delivery attempt` | El repartidor no pudo entregarlo. Ver «Ausente en casa» abajo. |
 | `Ready for collection` | Esperándote en un Parcel Point o una taquilla. |
-| `Entregado` | Entregado. ¿No está? Ver abajo. |
+| `Delivered` | Entregado. ¿No está? Ver abajo. |
 | `Return to sender` | El paquete vuelve al remitente. |
 | `Other tracking update` | Un mensaje de DPD sin paso propio. El paquete permanece en su paso anterior. |
 

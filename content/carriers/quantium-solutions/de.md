@@ -100,7 +100,7 @@ Bei einer Online-Bestellung wende dich zuerst an den Shop: Er hat die Lieferung 
 
 Ein Link zum Quantium-Tracker mit `trackno=` funktioniert ebenfalls: Peek übernimmt die Nummer und nennt Quantium Solutions sofort.
 
-Peek zeigt Quantiums Status, jede Zeile im Wortlaut von Quantium (Tabelle oben), das Zielland sowie Empfängername (unter „Empfänger“). Da Quantium keine Orte pro Scan, keinen voraussichtlichen Liefertermin, kein Gewicht und keinen Zustellnachweis liefert, zeigt Peek davon nichts an. „Website von Quantium Solutions öffnen“ öffnet deine Nummer im Quantium-Tracker.
+Peek zeigt Quantiums Status, jede Zeile (Tabelle oben), das Zielland sowie Empfängername (unter „Empfänger“). Da Quantium keine Orte pro Scan, keinen voraussichtlichen Liefertermin, kein Gewicht und keinen Zustellnachweis liefert, zeigt Peek davon nichts an. „Website von Quantium Solutions öffnen“ öffnet deine Nummer im Quantium-Tracker.
 
 Weil Quantiums Zeiten keine Zeitzone tragen, liest Peek sie bei Sendungen nach Singapur, Malaysia, Thailand oder Australien auf der Uhr des Ziellands (für Australien Sydney-Zeit); bei anderen Zielländern in Singapur-Zeit bis zur Ankunftszeile (`Shipment arrived at destination port: Arrive Destination`), danach in der Zeit des Ziellands (eine Zeitzone pro Land, für die USA New Yorker Zeit). Peek zeigt jede Uhrzeit in deiner Geräte-Zeitzone („Uhrzeiten in deiner Zeitzone:“), sodass ein Scan aus einem anderen Land einige Stunden abweichen kann.
 

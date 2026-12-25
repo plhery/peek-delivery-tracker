@@ -45,7 +45,7 @@ USPS 轨迹均以英文发布，包裹通常会依次出现以下常见状态：
 | `Available for Pickup` | 无法上门投递，请自下一个工作日起前往邮局自提。 |
 | `Alert` | 出现异常延误，例如恶劣天气或其他突发情况。 |
 
-注意：`Available for Pickup` 并非可改约派送的选项，USPS 明确规定该状态不可预约重派，收件人须携带带照片的有效身份证件前往领取；`Notice Left (No Secure Location Available)` 与签收通知单类似，也不会自动重派。出现 `Insufficient Address` 或 `No Such Number` 说明地址不全或无此门牌，包裹将退回寄件人。对于发往海外的国际邮件，`Attempted Delivery Abroad` 表示目的国邮政投递失败（Peek 显示“派送未成功”）；`Held at Delivery Depot/Delivery Office` 表示当地邮局暂存待取；`Payment of charges - Item being held, addressee being notified` 表示目的国邮政因待缴进口税费暂扣并通知收件人（Peek 显示“清关中”）。
+注意：`Available for Pickup` 并非可改约派送的选项，USPS 明确规定该状态不可预约重派，收件人须携带带照片的有效身份证件前往领取；`Notice Left (No Secure Location Available)` 与签收通知单类似，也不会自动重派。出现 `Insufficient Address` 或 `No Such Number` 说明地址不全或无此门牌，包裹将退回寄件人。对于发往海外的国际邮件，`Attempted Delivery Abroad` 表示目的国邮政投递失败（Peek 显示“派送未成功”）；`Held at Delivery Depot/Delivery Office` 表示邮件已在当地投递局，常见于首次派送之前；若派送未成功，会留在该局等你领取；`Payment of charges - Item being held, addressee being notified` 表示目的国邮政因待缴进口税费暂扣并通知收件人（Peek 显示“清关中”）。
 
 ## 错过派送：免费二次派送、邮局自提与智能快递柜
 

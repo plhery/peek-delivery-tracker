@@ -43,7 +43,7 @@ Andreani's tracker groups its lines under headings, in Spanish. The four Peek kn
 
 The branches and towns in this table are only examples: your lines name the branches on your parcel's route. `C.a.b.a.` is the City of Buenos Aires (Ciudad Autónoma de Buenos Aires).
 
-Peek shows each line in Andreani's Spanish words, under one of its own English stages. A line Peek doesn't know yet takes the stage of the heading it sits under: any line under `En camino` shows as "In transit". More in [what tracking statuses mean](guide:tracking-statuses).
+Peek shows each line under one of its own stages. A line Peek doesn't know yet takes the stage of the heading it sits under: any line under `En camino` shows as "In transit". More in [what tracking statuses mean](guide:tracking-statuses).
 
 ## How Andreani delivers in Argentina
 
@@ -89,7 +89,7 @@ A 15-digit number doesn't tell [Peek](/) by its shape alone that it's Andreani's
 
 **Any other number.** Pick Andreani yourself: tap "Change", then find Andreani under "All carriers" or with the search. For a number starting with 36000, 31000 or 30000, it is also under "Fits this number". On a parcel you've already added, use "Change carrier". Peek's Andreani lookup takes 6 to 30 letters and digits, with at least one digit. For anything else, the line under the number says Andreani "doesn’t issue numbers like this one".
 
-**What Peek shows.** Peek reads Andreani's own tracker, the same lookup Andreani's tracking page makes. For each line it shows Andreani's Spanish words, its stage (table above), the branch, and the time. Andreani's times are on Argentina's clock, which has one time zone and no daylight saving time. Peek shows them in your device's time zone. Andreani's tracker also shows the sender's name, the driver's name, remarks, a map position and a progress bar. Peek leaves all of these out. It shows the latest delivery day Andreani promises, when it gives one, and, for a parcel held at a branch, the branch and the last day to collect.
+**What Peek shows.** Peek reads Andreani's own tracker, the same lookup Andreani's tracking page makes. For each line it shows the stage (table above), the branch and the time. Andreani's times are on Argentina's clock, which has one time zone and no daylight saving time. Peek shows them in your device's time zone. Andreani's tracker also shows the sender's name, the driver's name, remarks, a map position and a progress bar. Peek leaves all of these out. It shows the latest delivery day Andreani promises, when it gives one, and, for a parcel held at a branch, the branch and the last day to collect.
 
 **When Andreani doesn't answer.** Peek asks tracking services instead and shows their copy in their own words. Peek knows no hand-over from Andreani to another carrier, so it follows the parcel with Andreani to the end.
 

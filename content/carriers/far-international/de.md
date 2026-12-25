@@ -3,7 +3,7 @@ title: FAR International Sendungsverfolgung: Status und Kontakt
 description: Verfolge ein FAR-International-Paket (泛远国际) aus China: FAR…YQ-Format, Bedeutung der Status, letzter Zusteller, EU-Zoll und Kontaktmöglichkeiten.
 slug: far-international-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 FAR International (泛远国际, FAR International Logistics) ist ein 2004 gegründetes Logistikunternehmen für grenzüberschreitenden Versand in Hangzhou, China. Online-Shops und Marktplätze nutzen es für Auslandssendungen: FAR holt und prüft die Pakete in China, während Partner den Transport ins Ausland, die Verzollung und die Zustellung vor Ort übernehmen. Verfolge die Nummer auf [FARs englischer Track-and-Trace-Seite](https://www.far800.com/en/logistics) oder füge sie oben ein. Die Nummer erhältst du vom Shop in den Versandinfos deiner Bestellung.
@@ -25,7 +25,7 @@ Kleinbuchstaben, Leerzeichen und Bindestriche spielen in Peek keine Rolle. FARs 
 
 ## FAR International Tracking-Status erklärt
 
-Lager- und Flugscans von FAR verbinden oft Chinesisch mit Englisch, etwa `仓库收到包裹 Arrived at Warehouse`: Peek behält das Englische. Spätere Zeilen stehen teils nur auf Englisch oder Chinesisch. Jede Zeile nennt Uhrzeit und Ort, und FARs Seite hat eine Spalte für die Zeitzone. Die häufigsten Meldungen der Reihe nach:
+Lager- und Flugscans von FAR verbinden oft Chinesisch mit Englisch, etwa `仓库收到包裹 Arrived at Warehouse`. Spätere Zeilen stehen teils nur auf Englisch oder Chinesisch. Jede Zeile nennt Uhrzeit und Ort, und FARs Seite hat eine Spalte für die Zeitzone. Die häufigsten Meldungen der Reihe nach:
 
 | FAR-Meldung | Was sie für dich bedeutet | Anzeige in Peek |
 | --- | --- | --- |

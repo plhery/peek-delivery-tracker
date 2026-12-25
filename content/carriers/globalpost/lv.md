@@ -3,7 +3,7 @@ title: GlobalPost izsekošana: GP numuri un kas piegādā
 description: Izsekojiet GlobalPost (GP…US/GB vai SDC) paku: kāpēc Economy apstājas pēc muitas, vietējie partneri, piegādes laiki, pazudušas pakas un atbalsts.
 slug: globalpost-sutijuma-sekosana
 published: 2026-12-05
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 Izsekojiet GlobalPost paku (daļa no Auctane, ko izmanto ShipStation un Stamps.com pārdevēji), ielīmējot tās `GP` numuru (`GP`, četri pakalpojuma burti, desmit cipari un `US` vai `GB` — vai vecāku etiķeti `SDC` + 15 cipari) augstāk redzamajā laukā vai vietnē goglobalpost.com/tracking. GlobalPost apstrādā pakas savos nosūtīšanas centros un nodod galīgo piegādi vietējam pastam vai kurjeram (norādīts sadaļā "Final Mile Tracking By" tā izsekotājā); GlobalPost Economy izsekošana parasti beidzas pēc importa muitas. Ja paka nav pienākusi 30 dienu laikā kopš nosūtīšanas, vispirms sazinieties ar pārdevēju.
@@ -45,7 +45,7 @@ GlobalPost izsekotājs uzskaita skenējumus no jaunākā, katru ar laiku, formul
 | `Out for Delivery` | Šodienas piegādes maršrutā. | "Out for delivery" |
 | `Attempted Delivery` | Piegādes uzņēmums mēģināja; neviens nevarēja to saņemt. | "Delivery attempted" |
 | `Exception, No Action Required` | Problēma piegādē jūsu valstī, kurai jums nav jārīkojas. | "Needs attention" |
-| `Delayed, No Action Required` | Kavējas; no jūsu puses nekas nav jādara. | "Needs attention" |
+| `Delayed, No Action Required` | Kavējas; no jūsu puses nekas nav jādara. | "In transit" |
 | `Delivered` | Piegādāta. | "Delivered" |
 
 Rinda var beigties ar GlobalPost piezīmi, ka izsekošanas atjauninājumi var prasīt laiku: teksts pirms tās ir statuss. Jebkuru citu rindu Peek lasa pēc tās teksta ar noteikumiem, ko izmanto ikvienam pārvadātājam; nepazīstama rinda tiek parādīta tā, kā rakstīta.

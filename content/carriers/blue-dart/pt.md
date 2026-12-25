@@ -3,7 +3,7 @@ title: Seguimento Blue Dart: números waybill e estados explicados
 description: Segue um envio da Blue Dart: formato do número de 11 dígitos, o que significa Shipment Further Connected e seguimento com o Peek.
 slug: seguimento-blue-dart
 published: 2026-11-22
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 A Blue Dart é uma transportadora indiana: o catálogo do Peek lista-a para a Índia e lê os seus registos segundo a hora da Índia. Um envio Blue Dart usa um número de guia (*waybill*) de 11 algarismos fornecido pelo remetente. Numa compra online pode aparecer, por exemplo, no e-mail de envio da loja ou na página da encomenda. Cola-o na caixa acima ou escreve-o no seguimento em bluedart.com. O que se segue vem do que o código do Peek conhece do seguimento da Blue Dart e das páginas da própria Blue Dart.
@@ -35,7 +35,7 @@ O seguimento da Blue Dart mostra o estado atual do envio e abaixo os registos, d
 | `Delivery Scheduled For Next Working Day` | Na estação de entrega, mas depois da hora limite do dia: segue na volta do dia útil seguinte. | «Em trânsito» |
 | `Shipment Out For Delivery` | Em distribuição. | «Em distribuição» |
 | `Cnee Refused Id/Otp Not Shared-Incorrect` | Não entregue devido a recusa do destinatário (*Cnee*, *consignee*) ou porque o documento de identificação ou código único (*OTP*) não foi fornecido ou estava errado. | «Tentativa de entrega» |
-| `Delivery Delayed`, `Delay Caused Beyond Control` | A entrega está atrasada; a segunda linha atribui a causa a fatores fora do controlo da Blue Dart. | «Precisa de atenção» |
+| `Delivery Delayed`, `Delay Caused Beyond Control` | A entrega está atrasada; a segunda linha atribui a causa a fatores fora do controlo da Blue Dart. | «Em trânsito» |
 | `Shipment Delivered` | Entregue. | «Entregue» |
 | `Shipment Returned Back To Shipper` | O envio regressou ao remetente. A Blue Dart apresenta-o como estado final assim que a devolução termina. | «Devolvida ao remetente» |
 
@@ -65,7 +65,7 @@ Para um reembolso ou novo envio, fala com a loja: foi ela quem contratou a Blue 
 
 **Parado em `Pickup Employee Is Out To P/U Shipment`.** A Blue Dart ainda não recolheu o envio no remetente. Pergunta à loja quando será entregue à transportadora.
 
-**`Delivery Delayed` ou `Delay Caused Beyond Control`.** O Peek mostra «Precisa de atenção». Se nada mudar depois, fala com a loja.
+**`Delivery Delayed` ou `Delay Caused Beyond Control`.** O Peek mantém «Em trânsito». Se nada mudar depois, fala com a loja.
 
 **Dias sem atualizações.** Quando um envio a caminho fica quatro dias sem novo registo, o Peek assinala-o com o dia desse registo: «Sem atualizações desde seg 12 out». Vê [porque é que o seguimento para de atualizar](guide:tracking-not-updating).
 
@@ -88,7 +88,7 @@ Cola a guia no [Peek](/). Como várias transportadoras usam 11 algarismos, o Pee
 
 Se nenhuma transportadora conhecer ainda o número, adiciona-o mesmo assim ou escolhe Blue Dart tu mesmo: o Peek segue mais de 5500 transportadoras. O Peek só sugere a Blue Dart quando o dígito de controlo bate certo. Se o teu não bater mas tiveres a certeza do número, procura Blue Dart na lista de transportadoras: o Peek consulta-a na mesma. Uma ligação de seguimento de bluedart.com com a guia (`trackNo=`) também funciona: o Peek extrai o número e identifica logo a Blue Dart («Transportadora detetada»).
 
-Associado à Blue Dart, um envio mostra «À espera de Blue Dart» até ao primeiro registo, ou «Verifica o número de seguimento» se ao fim de dois dias a Blue Dart ainda não conhecer o número; adicionado sem transportadora, «Ainda sem histórico de seguimento». O Peek lê o seguimento público da Blue Dart apenas com a guia, sem conta: o estado geral e cada registo nas palavras da Blue Dart com o respetivo local, lido na hora da Índia. Mostra a data prevista de entrega quando a Blue Dart a indica. A ligação «Abrir o site de Blue Dart» na página da encomenda abre a guia no seguimento da Blue Dart.
+Associado à Blue Dart, um envio mostra «À espera de Blue Dart» até ao primeiro registo, ou «Verifica o número de seguimento» se ao fim de dois dias a Blue Dart ainda não conhecer o número; adicionado sem transportadora, «Ainda sem histórico de seguimento». O Peek lê o seguimento público da Blue Dart apenas com a guia, sem conta: o estado geral e cada registo com o respetivo local, lido na hora da Índia. Mostra a data prevista de entrega quando a Blue Dart a indica. A ligação «Abrir o site de Blue Dart» na página da encomenda abre a guia no seguimento da Blue Dart.
 
 Enquanto tens a encomenda aberta no ecrã, ou no dia da entrega com as notificações ativas, o Peek verifica até de 10 em 10 minutos — e até de 2 em 2 minutos a partir das 6:00 (hora local) no dia em que a Blue Dart a coloca em distribuição — enquanto o seguimento próprio da Blue Dart responder. Fora disso, e após dois dias sem novidades (12 horas enquanto continuar em «Etiqueta criada» ou «Aceite pela transportadora»), verifica de hora a hora, e de 6 em 6 horas após sete dias sem novidades em «Etiqueta criada». Enquanto um serviço de seguimento acompanhar o envio, o Peek verifica de hora a hora, até de 15 em 15 minutos no dia da distribuição enquanto o tens aberto ou com notificações ativas, e de 3 em 3 horas após um dia sem novo registo. Quando as notificações do envio estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-o de 6 em 6 horas, mesmo em distribuição. Pode notificar-te de «Todos os registos», «Passos importantes» ou «Só a entrega».
 

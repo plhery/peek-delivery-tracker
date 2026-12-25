@@ -47,7 +47,7 @@ PasarEX 在其追踪页面中将各条扫描按大类分组（`COMMENTS`、`IN C
 
 将你的单号或 `tracking.pasarex.com/?awb=...` 链接粘贴到 [Peek](/)（它跟踪 5,500 多家快递公司）。粘贴 `AMZPSR` 单号或链接会直接交给 PasarEX 查询。对于其他单号，Peek 不会自行向 PasarEX 查询：它可能会询问同格式的其他承运商，再查询追踪服务（显示“正在查询物流服务…”），只有当某个追踪服务指明 PasarEX、没有指明其他承运商，并附有带日期的步骤时，才会把包裹归为 PasarEX。因此请点击“更换”并选择 PasarEX，或在已添加的包裹页面使用“更换快递公司”。
 
-由于 PasarEX 的追踪页面每次查询都需要勾选 reCAPTCHA 验证，Peek 通过开源的 [universal-parcel-scraper PasarEX 适配器](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/pasarex)配合浏览器辅助组件进行读取。Peek 会提取每条扫描的原文、城市与时间，并按时间倒序排列（而非按 PasarEX 的分组标题）。PasarEX 返回的当地时间不带偏移量：Peek 按所在城市时区解析（迈阿密用纽约时间，波哥大、麦德林和卡利用波哥大时间，圣地亚哥、巴拿马和巴巴多斯按当地时区），无城市名的扫描沿用相邻记录时区，其余默认波哥大时间，并全部以你设备的本地时钟展示。PasarEX 追踪器不提供预计送达日期、重量或签收证明。
+由于 PasarEX 的追踪页面每次查询都需要勾选 reCAPTCHA 验证，Peek 通过开源的 [universal-parcel-scraper PasarEX 适配器](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/pasarex)配合浏览器辅助组件进行读取。Peek 会提取每条扫描及其城市与时间，并按时间倒序排列（而非按 PasarEX 的分组标题）。PasarEX 返回的当地时间不带偏移量：Peek 按所在城市时区解析（迈阿密用纽约时间，波哥大、麦德林和卡利用波哥大时间，圣地亚哥、巴拿马和巴巴多斯按当地时区），无城市名的扫描沿用相邻记录时区，其余默认波哥大时间，并全部以你设备的本地时钟展示。PasarEX 追踪器不提供预计送达日期、重量或签收证明。
 
 Peek 将 PasarEX 的扫描说明映射为清晰阶段：**已生成面单**（实物到达前的清单接收）、**运输中**（从进口拼箱到达、清关放行、入库到陆运中转；PasarEX 从清单直接跳至进口拼箱到达，不单独显示**已揽收**）、**清关中**（正在海关站点清关）、**派送中**（出发执行本地最终派送）以及**已签收**（最终签收）。
 

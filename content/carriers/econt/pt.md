@@ -18,7 +18,7 @@ Treze algarismos também são usados por outras transportadoras — como DPD Fra
 
 ## O que significam os estados de seguimento da Econt
 
-O site `econt.com` abre em búlgaro (`Проследи пратка`) com opção para inglês (`Track a shipment`). Estas são as descrições em inglês que o Peek apresenta, pela ordem habitual do percurso:
+O site `econt.com` abre em búlgaro (`Проследи пратка`) com opção para inglês (`Track a shipment`). Estas são as descrições em inglês, pela ordem habitual do percurso:
 
 | Estado da Econt | O que significa para ti | O Peek mostra |
 | --- | --- | --- |
@@ -77,7 +77,7 @@ As horas são lidas no fuso de Sófia (`Europe/Sofia`, `UTC+2` no inverno e `UTC
 
 ### Posso ver o seguimento da Econt sem saber búlgaro?
 
-Sim: o Peek apresenta as leituras da Econt com os textos em inglês da tabela acima e traduz o estado geral para português. O site `econt.com` também tem versão inglesa em `Track a shipment`.
+Sim: o Peek traduz o estado geral para português. O site `econt.com` também tem versão inglesa em `Track a shipment`.
 
 ### Quanto tempo demora uma entrega da Econt na Bulgária?
 

@@ -23,7 +23,7 @@ Si DPD responde `Não encontrámos resultados para …` («no encontramos result
 
 ## Qué significan los estados de seguimiento de DPD Portugal
 
-El seguimiento de DPD se abre en portugués y dispone también de versiones en inglés y francés. Peek muestra los textos en portugués. En el orden en que suele pasar un envío:
+El seguimiento de DPD se abre en portugués y dispone también de versiones en inglés y francés. Estos son los textos en portugués, en el orden en que suele pasar un envío:
 
 | DPD muestra | Qué significa para ti |
 | --- | --- |

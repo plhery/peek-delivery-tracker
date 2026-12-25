@@ -44,7 +44,7 @@ Az ECMS követőoldala először egy képes ellenőrzés („Security verificati
 | `Shipment completed customs clearance process.` | Az importvám átengedte a csomagot. | „In transit” |
 | `Shipment arrived at destination facility`, `Parcel at destination facility, ready for next step`, `Parcel Weight` | A célországban lévő telephelyen, ahol lemérik és a helyi futárszolgálatra vár. | „In transit” |
 | `Shipment is tendering to third party carrier for final delivery.` | Az ECMS átadja a csomagot a kézbesítést végző helyi futárszolgálatnak. Innentől megjelenhet annak saját száma is. | „In transit” |
-| `Return to origin` | Probléma a célállomási telephelyen, nem feltétlenül visszaküldés: a Peek kódjában szereplő történetben a helyi futárszolgálat másnap átvette a csomagot, és a kézbesítés folytatódott. | „Needs attention” |
+| `Return to origin` | Probléma a célállomási telephelyen, nem feltétlenül visszaküldés: a Peek kódjában szereplő történetben a helyi futárszolgálat másnap átvette a csomagot, és a kézbesítés folytatódott. | „Return in progress” |
 | `Local carrier has accepted package for final delivery` | A helyi futárszolgálat átvette a csomagot. | „In transit” |
 | `Shipment is in Transit within the carrier‘s network`, `Parcel in transit during last mile delivery` | Úton a helyi futárszolgálat hálózatában, az ECMS továbbítása szerint. A második sor későbbi napokon is visszatérhet. | „In transit” |
 | `Shipment is out for delivery.` | Kiszállítás alatt. | „Out for delivery” |

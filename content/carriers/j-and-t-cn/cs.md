@@ -3,7 +3,7 @@ title: J&T Express China sledování: 极兔速递 čísla, stavy a kontakt
 description: Sledujte balík J&T Express China (极兔速递): jak vypadá číslo JT, co znamená 已签收 a další stavy, kde zásilky čekají a jak kontaktovat J&T.
 slug: jt-express-china-sledovani-zasilek
 published: 2026-11-29
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 J&T Express China (极兔速递) je síť společnosti J&T Express v Číně, která funguje od března 2020. Číslo J&T China obvykle patří zásilce uvnitř Číny, často internetové objednávce na cestě k vám, ke známému nebo do skladu přeposílací služby. Sledujte ji na [sledovací stránce J&T](https://www.jtexpress.com.cn/service.html), která je v čínštině, nebo v poli výše. Vlastní mezinárodní služba J&T China létá jen do sedmi zemí jihovýchodní Asie. Jinde, například v USA nebo ve Spojeném království, může číslo J&T China pokrývat jen cestu balíku uvnitř Číny, třeba k přeposílací službě.
@@ -89,7 +89,7 @@ Samotný tvar Peeku neřekne, že číslo JT patří J&T China a nikoli J&T Expr
 - **Vybráno vámi.** Klepněte na „Change“ a vyberte J&T Express China pod „Fits this number“, nebo vyhledejte J&T či 极兔 pod „All carriers“. U balíku, který jste už přidali, použijte „Change carrier“. Totéž udělejte, pokud Peek někdy zařadí balík J&T China pod J&T Express.
 - **Odkaz.** Vložte sledovací odkaz J&T China (jtexpress.com.cn s `indexIpt=` a číslem) a Peek zásilku okamžitě zařadí pod J&T Express China („Detected carrier“).
 
-**Odkud kroky pocházejí.** Sledování J&T zobrazí balík jen s posledními čtyřmi číslicemi telefonu příjemce nebo odesílatele. Jakmile je dopravcem zásilky J&T Express China, zadejte je pod „Last 4 digits of the phone number“ při přidávání zásilky či změně dopravce, nebo klepněte na „Add the digits“ na stránce zásilky: Peek pak čte sledování J&T a zobrazuje kroky v čínských slovech J&T. Peek si číslice uloží u balíku a posílá je výhradně J&T. Bez nich se Peek místo toho ptá sledovacích služeb — Ship24 a 17TRACK v proměnlivém pořadí — a zobrazuje stav a historii první z nich, která zásilku má, slovy té služby. Nemusí se shodovat s čínskými stavy J&T výše a mohou mít zpoždění za vlastním sledováním J&T.
+**Odkud kroky pocházejí.** Sledování J&T zobrazí balík jen s posledními čtyřmi číslicemi telefonu příjemce nebo odesílatele. Jakmile je dopravcem zásilky J&T Express China, zadejte je pod „Last 4 digits of the phone number“ při přidávání zásilky či změně dopravce, nebo klepněte na „Add the digits“ na stránce zásilky: Peek pak čte sledování J&T a zobrazuje jeho kroky. Peek si číslice uloží u balíku a posílá je výhradně J&T. Bez nich se Peek místo toho ptá sledovacích služeb — Ship24 a 17TRACK v proměnlivém pořadí — a zobrazuje stav a historii první z nich, která zásilku má, slovy té služby. Nemusí se shodovat s čínskými stavy J&T výše a mohou mít zpoždění za vlastním sledováním J&T.
 
 **Odkaz na stránce zásilky.** Dokud zásilku nemá žádná služba, „Open the J&T Express China website“ otevře číslo na sledování J&T. Jakmile ji některá služba má, odkaz otevře místo toho ji, například „Open the Ship24 website“.
 

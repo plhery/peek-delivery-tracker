@@ -3,7 +3,7 @@ title: Śledzenie Yunda Express: chińskie numery, statusy i 95546
 description: Śledź krajową paczkę Yunda Express (韵达快递) w Chinach: 13- i 15-cyfrowe numery, chińskie statusy, wykrywanie zwrotów i wsparcie 95546 w Szanghaju.
 slug: sledzenie-yunda
 published: 2026-11-24
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 **Yunda Express** (*Shanghai Yunda Freight Co., Ltd.*, po chińsku *韵达快递* / *韵达速递* / *上海韵达货运有限公司*) to jedna z największych ogólnokrajowych sieci kurierskich w Chinach z siedzibą w dzielnicy Qingpu w Szanghaju ([yundaex.com](https://www.yundaex.com/cn/index.php)). Yunda świadczy doręczenia ekspresowe, w tym e-commerce i przesyłki międzynarodowe, obok magazynowania, frachtu (*韵达快运*), łańcucha chłodniczego oraz usług logistyki dostaw. Krajowy list przewozowy sprawdzisz na [web.yundaex.com/infoInquiry](https://web.yundaex.com/infoInquiry) albo wklejając swój 13- lub 15-cyfrowy numer Yunda w pole powyżej.
@@ -27,8 +27,8 @@ Tracker Yunda przypisuje krajowym etapom pięć standardowych chińskich etykiet
 | --- | --- | --- |
 | `已揽件` | Paczka odebrana i zeskanowana przez kuriera lub placówkę nadawczą Yunda. | „Przyjęta przez przewoźnika” |
 | `运输中` | W trasie między sortowniami i centrami przeładunkowymi Yunda w chińskich prowincjach i miastach. | „W transporcie” |
-| `派送中` | W doręczeniu z lokalnym kurierem Yunda (lub w doręczeniu zwrotnym do nadawcy po skanie zwrotu). | „W doręczeniu” |
-| `待取件` | Zostawiona w lokalnym punkcie odbioru, punkcie Cainiao lub automacie paczkowym (albo oczekuje na odbiór przez nadawcę przy zwrocie). | „Do odbioru” |
+| `派送中` | W doręczeniu z lokalnym kurierem Yunda (lub w doręczeniu zwrotnym do nadawcy po skanie zwrotu). | „W doręczeniu”, przy zwrocie „Zwrot w toku” |
+| `待取件` | Zostawiona w lokalnym punkcie odbioru, punkcie Cainiao lub automacie paczkowym (albo oczekuje na odbiór przez nadawcę przy zwrocie). | „Do odbioru”, przy zwrocie „Zwrot w toku” |
 | `已签收` | Podpisana lub odebrana przez odbiorcę (albo przez magazyn konsolidacyjny przy wysyłce za granicę). | „Dostarczona” |
 | `已签收` po wyraźnym skanie zwrotu (`退回件扫描` / podpis nadawcy) | Zwrócona i pokwitowana przez pierwotnego nadawcę zamiast kupującego. | „Zwrócona nadawcy” |
 
@@ -59,7 +59,7 @@ Oficjalne dane opublikowane na [Yunda Contact Us](https://www.yundaex.com/cn/abo
 
 Gdy wpiszesz 13- lub 15-cyfrowy numer (`3148291736054` albo `437391846205819`, wymyślone) w pole na tej stronie, Peek pyta Yunda. Gdzie indziej tylko przy 15 cyfrach, a poza Chinami zaczynających się od `3` lub `4`. W przeciwnym razie kliknij „Zmień” podczas dodawania lub „Zmień przewoźnika” na ekranie paczki — Yunda Express figuruje w sekcji „Pasują do numeru” (wyszukanie „Yunda” lub „uda International” również ją znajduje) — albo wklej link `web.yundaex.com/infoInquiry?...&homeWaybill=` w [Peek](/), który od razu rozpoznaje go jako Yunda.
 
-Peek czyta tracker Yunda i pokazuje etap („Przyjęta przez przewoźnika”, „W transporcie”, „W doręczeniu”, „Do odbioru”, „Zwrócona nadawcy”, „Dostarczona”), angielską treść skanu, miasto lub dzielnicę podaną na początku skanu oraz godzinę doręczenia. Yunda podaje czasy według czasu pekińskiego, a Peek wyświetla je w czasie Twojego urządzenia. Przy zwrocie skany wskazują powrót do nadawcy. Gdy paczka jest w drodze, Twoja własna mapa może kończyć trasę w miejscowości odbiorcy; udostępnione linki tego nie pokazują. Tracker Yunda nie podaje szacowanego dnia doręczenia.
+Peek czyta tracker Yunda i pokazuje etap („Przyjęta przez przewoźnika”, „W transporcie”, „W doręczeniu”, „Do odbioru”, „Zwrócona nadawcy”, „Dostarczona”), każdy skan, miasto lub dzielnicę podaną na początku skanu oraz godzinę doręczenia. Yunda podaje czasy według czasu pekińskiego, a Peek wyświetla je w czasie Twojego urządzenia. Przy zwrocie skany wskazują powrót do nadawcy. Gdy paczka jest w drodze, Twoja własna mapa może kończyć trasę w miejscowości odbiorcy; udostępnione linki tego nie pokazują. Tracker Yunda nie podaje szacowanego dnia doręczenia.
 
 Gdy masz przesyłkę otwartą w Peek albo w dniu doręczenia przy włączonych powiadomieniach, Peek sprawdza status nawet co 10 minut; w dniu, gdy Yunda pokazuje `派送中`, co 2 minuty od godz. 6:00 czasu pekińskiego, dopóki tracker Yunda odpowiada. W pozostałym czasie Peek sprawdza co godzinę. W dniu doręczenia po kilku godzinach bez nowości Peek sprawdza rzadziej. Po 12 godzinach wyłącznie na etapie „Zarejestrowana” lub „Przyjęta przez przewoźnika” albo po dwóch dniach bez zmian sprawdza co godzinę, a po siedmiu dniach na „Zarejestrowana” — co 6 godzin. Gdy tracker Yunda nie odpowiada i Peek śledzi przesyłkę wyłącznie przez usługi śledzące, sprawdza co godzinę, co 3 godziny po spokojnym dniu i nawet co 15 minut w dniu, w którym przesyłka jest w doręczeniu, dopóki masz ją otwartą lub włączone powiadomienia. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu.
 

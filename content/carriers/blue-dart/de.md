@@ -3,7 +3,7 @@ title: Blue Dart Sendungsverfolgung: Nummern und Status erklärt
 description: Sendung von Blue Dart verfolgen: 11-stellige Waybill-Nummer, Bedeutung von Meldungen wie Shipment Further Connected und Tracking mit Peek.
 slug: blue-dart-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 Blue Dart ist ein indischer Kurierdienst: Der Katalog von Peek führt ihn für Indien und liest seine Scans nach indischer Ortszeit. Eine Blue-Dart-Sendung hat eine 11-stellige Frachtbriefnummer (*Waybill*), die du vom Absender bekommst. Bei einer Online-Bestellung steht sie zum Beispiel in der Versandmail des Shops oder auf der Bestellseite. Füge sie oben ins Feld ein oder gib sie im Tracking auf bluedart.com ein. Die Angaben hier stammen aus dem, was der Code von Peek über das Blue-Dart-Tracking weiß, und von den Seiten von Blue Dart selbst.
@@ -35,7 +35,7 @@ Blue Darts Tracker zeigt den aktuellen Status der Sendung und darunter die Scans
 | `Delivery Scheduled For Next Working Day` | Im zustellenden Depot eingetroffen, aber nach dem täglichen Annahmeschluss: geht am nächsten Werktag in die Zustellung. | „Unterwegs“ |
 | `Shipment Out For Delivery` | Auf der Zustelltour. | „In Zustellung“ |
 | `Cnee Refused Id/Otp Not Shared-Incorrect` | Nicht zugestellt wegen Annahmeverweigerung durch den Empfänger (*Cnee*, *consignee*) oder weil Ausweis beziehungsweise Einmalcode (*OTP*) nicht genannt wurden oder falsch waren. | „Zustellversuch“ |
-| `Delivery Delayed`, `Delay Caused Beyond Control` | Die Zustellung verspätet sich; der zweite Text nennt Gründe außerhalb des Einflusses von Blue Dart. | „Handlungsbedarf“ |
+| `Delivery Delayed`, `Delay Caused Beyond Control` | Die Zustellung verspätet sich; der zweite Text nennt Gründe außerhalb des Einflusses von Blue Dart. | „Unterwegs“ |
 | `Shipment Delivered` | Zugestellt. | „Zugestellt“ |
 | `Shipment Returned Back To Shipper` | Die Sendung ist wieder beim Absender. Blue Dart zeigt das als Sendungsstatus an, sobald die Rücksendung abgeschlossen ist. | „Zurück an Absender“ |
 
@@ -65,7 +65,7 @@ Für eine Erstattung oder Ersatzlieferung ist der Shop dein Ansprechpartner: Er 
 
 **Steht auf `Pickup Employee Is Out To P/U Shipment`.** Blue Dart hat die Sendung noch nicht beim Absender abgeholt. Frage den Shop nach dem Übergabetermin.
 
-**`Delivery Delayed` oder `Delay Caused Beyond Control`.** Peek zeigt „Handlungsbedarf“. Bewegt sich danach nichts mehr, kontaktiere den Shop.
+**`Delivery Delayed` oder `Delay Caused Beyond Control`.** Peek bleibt bei „Unterwegs“. Bewegt sich danach nichts mehr, kontaktiere den Shop.
 
 **Tagelang kein Update.** Wenn eine Sendung unterwegs vier Tage lang keinen neuen Scan erhält, kennzeichnet Peek sie mit dem Tag dieses Scans: „Keine Aktualisierung seit Mo 12. Okt“. Siehe [wenn sich das Tracking nicht aktualisiert](guide:tracking-not-updating).
 
@@ -88,7 +88,7 @@ Füge die Waybill-Nummer in [Peek](/) ein. Da mehrere Paketdienste 11 Ziffern nu
 
 Kennt noch kein Paketdienst die Nummer, füge sie trotzdem hinzu oder wähle Blue Dart direkt aus: Peek verfolgt mehr als 5500 Paketdienste. Peek listet Blue Dart automatisch nur bei gültiger Prüfziffer. Stimmt sie nicht, du bist aber sicher, suche Blue Dart in der Paketdienstliste: Peek fragt trotzdem nach. Ein Tracking-Link von bluedart.com mit der Waybill (`trackNo=`) funktioniert ebenfalls: Peek liest die Nummer aus und erkennt Blue Dart sofort („Erkannter Paketdienst“).
 
-Unter Blue Dart angelegt, zeigt eine Sendung bis zum ersten Scan „Warten auf Blue Dart“ oder „Sendungsnummer prüfen“, wenn Blue Dart die Nummer nach zwei Tagen noch nicht kennt; ohne Paketdienst hinzugefügt „Noch kein Sendungsverlauf“. Peek liest den öffentlichen Tracker von Blue Dart allein über die Waybill, ohne Konto: den Gesamtstatus und jeden Scan im Wortlaut von Blue Dart samt Ort, gelesen nach indischer Ortszeit. Ein voraussichtliches Lieferdatum zeigt Peek, wenn Blue Dart eines nennt. Der Link „Website von Blue Dart öffnen“ auf der Paketseite öffnet die Waybill direkt im Blue-Dart-Tracker.
+Unter Blue Dart angelegt, zeigt eine Sendung bis zum ersten Scan „Warten auf Blue Dart“ oder „Sendungsnummer prüfen“, wenn Blue Dart die Nummer nach zwei Tagen noch nicht kennt; ohne Paketdienst hinzugefügt „Noch kein Sendungsverlauf“. Peek liest den öffentlichen Tracker von Blue Dart allein über die Waybill, ohne Konto: den Gesamtstatus und jeden Scan samt Ort, gelesen nach indischer Ortszeit. Ein voraussichtliches Lieferdatum zeigt Peek, wenn Blue Dart eines nennt. Der Link „Website von Blue Dart öffnen“ auf der Paketseite öffnet die Waybill direkt im Blue-Dart-Tracker.
 
 Solange du das Paket auf dem Bildschirm geöffnet hast, oder am Liefertag mit aktivierten Benachrichtigungen, prüft Peek bis zu alle 10 Minuten – und ab 6:00 Uhr Ortszeit am Tag, an dem Blue Dart die Sendung in Zustellung scannt, bis zu alle 2 Minuten –, solange der eigene Tracker von Blue Dart antwortet. Ansonsten sowie nach zwei Tagen ohne Neuigkeiten (nach 12 Stunden, solange die Sendung auf „Etikett erstellt“ oder „Beim Paketdienst eingegangen“ steht) prüft Peek stündlich, und nach sieben Tagen ohne Neuigkeiten auf „Etikett erstellt“ alle 6 Stunden. Solange ein Tracking-Dienst die Sendung führt, prüft Peek stündlich, am Zustelltag bis zu alle 15 Minuten (solange sie geöffnet ist oder Benachrichtigungen aktiv sind), und alle 3 Stunden nach einem Tag ohne neuen Scan. Sind die Benachrichtigungen für die Sendung aus und hat seit einer Stunde niemand Peek oder den Link zur Sendung geöffnet, prüft Peek sie alle 6 Stunden, auch wenn sie in Zustellung ist. Benachrichtigungen gibt es für „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“.
 

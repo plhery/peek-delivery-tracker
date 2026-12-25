@@ -3,7 +3,7 @@ title: Rastreamento Slovak Parcel Service (SPS): status e Balíkovo
 description: Rastreie encomendas SPS na Eslováquia: códigos 703, status em eslovaco, armários Balíkovo, entregas não realizadas, pedidos de indenização e telefone da SPS.
 slug: slovak-parcel-service-tracking
 published: 2026-11-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A Slovak Parcel Service (SPS) é uma transportadora eslovaca pertencente à [Austrian Post](carrier:austrian-post) desde 2002, que entrega encomendas de lojas em toda a Eslováquia na sua porta, em um armário Balíkovo ou em lojas parceiras. Seu número de rastreamento está no e-mail de envio da loja ou no SMS/e-mail da SPS: digite-o em sps-sro.sk ou cole na caixa acima.
@@ -84,7 +84,7 @@ Segundo sps-sro.sk:
 
 O [Peek](/) conhece o formato da SPS — 14 dígitos começando por `703` — mas ele é compartilhado com DPD, SEUR, BRT, [Hermes Germany](carrier:hermes-de) e outras. Na Eslováquia, o Peek pergunta primeiro à SPS. Em outros países a SPS fica perto do fim da lista de compatíveis, então o Peek não a consulta ao adicionar nem na primeira verificação, podendo alcançá-la em checagens posteriores no primeiro mês. Se outra transportadora reivindicar o número ou nenhuma aparecer, toque em "Trocar" e selecione "Slovak Parcel Service" (buscar "SPS" encontra). Digite os 14 dígitos: o código de 16 dígitos da etiqueta não identifica a SPS. Um link sps-sro.sk com `shipment_id=` identifica a SPS independentemente do número; links mysps.sk não.
 
-Os horários da SPS não incluem fuso horário: o Peek interpreta no horário da Eslováquia e lista o histórico da própria SPS. Exibe status, depósito de cada leitura e peso, mantendo os textos em eslovaco originais; `Doručenie` conta como entregue. Não há data prevista de entrega; depósito em armário Balíkovo aparece como `Uložený v balíkomate` com o local informado pela SPS.
+Os horários da SPS não incluem fuso horário: o Peek interpreta no horário da Eslováquia e lista o histórico da própria SPS. Exibe status, depósito de cada leitura e peso; `Doručenie` conta como entregue. Não há data prevista de entrega; depósito em armário Balíkovo (`Uložený v balíkomate`) aparece com o local informado pela SPS.
 
 Enquanto você mantém a encomenda aberta no Peek, ou no dia da entrega com notificações ativadas, o Peek consulta até a cada 10 minutos, e até a cada 2 minutos a partir das 6h (horário eslovaco) no dia em que o pacote entra em `Doručovací hárok` enquanto o rastreador próprio responder (só por serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos nesse dia). Nos demais casos, e após dois dias sem novidades (12 horas em "Etiqueta criada" ou "Recebida pela transportadora"), consulta de hora em hora, e a cada 6 horas depois de sete dias em "Etiqueta criada". No dia da entrega, após algumas horas sem novidades, o Peek verifica com menos frequência. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega.
 

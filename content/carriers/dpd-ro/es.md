@@ -90,7 +90,7 @@ DPD no indica si su personal atiende en inglés o español.
 
 Pega el AWB de 11 dígitos en [Peek](/). Otros transportistas comparten ese formato, por lo que Peek pregunta a los más probables según tu país (región del teléfono o país de conexión en la web). Pregunta primero a los otros transportistas y a servicios de seguimiento, luego a DPD Romania, y muestra «DPD Romania tiene este paquete.» cuando DPD conoce el número. Si ves «aún no encontrado · Peek seguirá comprobando», pulsa «Cambiar» y elige DPD Romania (también listado como «DPD România», «DPD RO» o «Dynamic Parcel Distribution»), o usa «Cambiar transportista» si ya lo añadiste. Pégalo igualmente: Peek sigue más de 5500 transportistas. También sirven los enlaces de tracking.dpd.ro o services.dpd.ro/tracking con `shipmentNumber=`, así como dpdgroup.com/ro/ o dpd.com/ro/ con `parcelNumber=`.
 
-Peek pide a DPD su seguimiento en inglés y muestra el estado, el historial con el texto de DPD y la ciudad (y país) de cada escaneo, la fecha prevista mientras viaja, con la franja horaria cuando el mensaje Predict de DPD la da, y la hora de entrega. DPD no facilita peso ni remitente.
+Peek pide a DPD su seguimiento en inglés y muestra el estado, el historial con la ciudad (y país) de cada escaneo, la fecha prevista mientras viaja, con la franja horaria cuando el mensaje Predict de DPD la da, y la hora de entrega. DPD no facilita peso ni remitente.
 
 Cuando DPD entrega un paquete a ACS Courier para el tramo final (por ejemplo hacia Chipre), nombra a ACS y su número. Si ese número tiene diez dígitos como los vales de ACS, Peek consulta a ACS y cambia a seguirlo en cuanto muestra un escaneo igual de reciente. Hasta entonces, o con otro formato, sigue a DPD y la ficha ya muestra a ACS y su número.
 
@@ -108,7 +108,7 @@ Mientras el paquete está abierto en Peek, o el día de la entrega con las notif
 
 ### ¿Puedo seguir un paquete de DPD Romania en inglés?
 
-Sí. El rastreador de DPD tiene versión en inglés y Peek muestra los textos ingleses de DPD.
+Sí. El rastreador de DPD tiene versión en inglés.
 
 ### ¿Cuál es el teléfono de DPD Romania?
 

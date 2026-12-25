@@ -23,7 +23,7 @@ If DPD answers `Não encontrámos resultados para …` ("we found no results for
 
 ## What DPD Portugal's tracking statuses mean
 
-DPD's tracker opens in Portuguese, with English and French versions. Peek shows its Portuguese wordings. In the order a parcel usually meets them:
+DPD's tracker opens in Portuguese, with English and French versions. These are its Portuguese wordings, in the order a parcel usually meets them:
 
 | DPD writes | What it means for you |
 | --- | --- |

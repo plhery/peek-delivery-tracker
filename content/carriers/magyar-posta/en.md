@@ -27,7 +27,7 @@ A `P` + letter + 11 digits number also fits a shape Peek checks with [La Poste](
 
 ## Magyar Posta tracking statuses in English
 
-posta.hu's tracker opens in Hungarian; the flags in the top right corner switch it to English or German. Peek shows the Hungarian wording, listed here in the order a parcel meets it:
+posta.hu's tracker opens in Hungarian; the flags in the top right corner switch it to English or German. These are the Hungarian wordings, in the order a parcel meets them:
 
 | Magyar Posta's status | What it means for you |
 | --- | --- |

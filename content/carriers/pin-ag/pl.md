@@ -3,7 +3,7 @@ title: Śledzenie PIN AG: listy polecone, paczki i odbiór w bazie
 description: Śledź list lub paczkę PIN AG w Niemczech: które przesyłki mają śledzenie, co oznaczają niemieckie statusy, odbiór z oddziału i kontakt z PIN.
 slug: sledzenie-pin-ag
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 PIN AG to firma pocztowa z Berlina, niezależna od Deutsche Post, zatrudniająca około 1300 osób. Doręcza listy, listy polecone (Einschreiben), paczki oraz zamówienia z Amazon, medimops i rebuy. Tylko część tych przesyłek ma śledzenie. Przesyłkę sprawdzisz na [stronie śledzenia PIN AG](https://sendungsverfolgung.pin-ag.de/) (Sendungsverfolgung) lub po wklejeniu numeru w pole powyżej. Numer pochodzi od nadawcy: sklep podaje go w e-mailu o wysyłce, a w przypadku listu poleconego zapytaj nadawcę.
@@ -89,7 +89,7 @@ Wklej numer do [Peek](/), z nawiasami lub bez: Peek automatycznie łączy ostatn
 - **13 cyfr.** Po samej długości Peek nie rozpozna PIN. Wklej numer mimo wszystko: Peek obsługuje ponad 5500 przewoźników. Kliknij „Zmień” i wybierz PIN AG (wpisz PIN). W już dodanej paczce użyj „Zmień przewoźnika”.
 - **Link do strony śledzenia PIN** z twoim numerem od razu wskazuje PIN AG („Wykryty przewoźnik”).
 
-**Co pokazuje Peek.** Status PIN i każdy etap z godziną w niemieckim brzmieniu PIN oraz w czasie niemieckim. `Sortierzentrum`, `Zustelldepot` oraz komunikat bez dalszych aktualizacji widnieją jako „W transporcie”, `In Zustellung` jako „W doręczeniu”, `Zugestellt` jako „Dostarczona”, a `Unzustellbar` jako „Wymaga uwagi”. Przesyłka czekająca w oddziale (strona PIN podaje wtedy adres i godziny otwarcia oddziału) pojawia się jako „Do odbioru” niezależnie od etapu wskazywanego przez PIN. PIN nie podaje miejsc skanów, przewidywanej daty dostawy, wagi ani podpisu odbiorcy. Przycisk „Otwórz stronę przewoźnika PIN AG” otwiera numer bezpośrednio na stronie PIN. Zwykły list nie ma śledzenia w PIN, więc Peek również go nie wyśledzi.
+**Co pokazuje Peek.** Status PIN i każdy etap z godziną w czasie niemieckim. `Sortierzentrum`, `Zustelldepot` oraz komunikat bez dalszych aktualizacji widnieją jako „W transporcie”, `In Zustellung` jako „W doręczeniu”, `Zugestellt` jako „Dostarczona”, a `Unzustellbar` jako „Wymaga uwagi”. Przesyłka czekająca w oddziale (strona PIN podaje wtedy adres i godziny otwarcia oddziału) pojawia się jako „Do odbioru” niezależnie od etapu wskazywanego przez PIN. PIN nie podaje miejsc skanów, przewidywanej daty dostawy, wagi ani podpisu odbiorcy. Przycisk „Otwórz stronę przewoźnika PIN AG” otwiera numer bezpośrednio na stronie PIN. Zwykły list nie ma śledzenia w PIN, więc Peek również go nie wyśledzi.
 
 Dopóki masz przesyłkę otwartą w Peek albo w dniu doręczenia przy włączonych powiadomieniach, Peek sprawdza ją nawet co 10 minut, a od 6:00 czasu niemieckiego w dniu zeskanowania jej przez PIN do doręczenia nawet co 2 minuty, dopóki własny system PIN odpowiada (wyłącznie przez serwisy śledzące co godzinę, co 3 godziny po dniu bez nowości i do co 15 minut w tym dniu). Po dwóch dniach bez wieści (po 12 godzinach, gdy przesyłka nadal ma status „Zarejestrowana” lub „Przyjęta przez przewoźnika”) Peek sprawdza co godzinę, a jeśli przez siedem dni pozostaje na etapie „Zarejestrowana” — co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu.
 

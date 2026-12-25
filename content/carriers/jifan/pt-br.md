@@ -95,7 +95,7 @@ O [Peek](/) identifica a Jifan imediatamente a partir de um código JFGJ…CN ("
 
 Se o vendedor passou qualquer outro código, cole-o mesmo assim: o Peek acompanha mais de 5.500 transportadoras. Quando o formato não identifica uma transportadora, o Peek consulta serviços de rastreamento ao adicionar ou logo depois. Se eles não indicarem a transportadora, toque em "Trocar" e escolha a empresa informada pelo vendedor, ou use "Trocar transportadora" em uma encomenda já adicionada. O Peek consulta o rastreador da Jifan apenas para códigos JFGJ: ao escolher Jifan para outro formato, a linha da transportadora avisa que a Jifan "não emite códigos como este".
 
-O Peek lê a encomenda no rastreador da Jifan: o status, cada linha no inglês original do rastreador e o país de destino. Quando uma linha nos EUA começa com cidade e estado, o Peek usa ambos como local da movimentação. Cada horário é interpretado no horário de Pequim e exibido no fuso horário do seu aparelho; em peektracker.com e nos aplicativos iPhone e Android, o histórico termina com "Horários no seu fuso horário:" seguido do nome do fuso.
+O Peek lê a encomenda no rastreador da Jifan: o status, cada linha e o país de destino. Quando uma linha nos EUA começa com cidade e estado, o Peek usa ambos como local da movimentação. Cada horário é interpretado no horário de Pequim e exibido no fuso horário do seu aparelho; em peektracker.com e nos aplicativos iPhone e Android, o histórico termina com "Horários no seu fuso horário:" seguido do nome do fuso.
 
 O status do Peek acompanha a linha mais recente que ele compreende, recorrendo ao status resumido (`运输途中`) apenas quando não reconhece nenhuma linha. Uma linha desconhecida é interpretada pelas suas palavras.
 

@@ -80,7 +80,7 @@ Dok imate paket otvoren ili na dan njegove dostave sa uključenim obaveštenjima
 
 ### Kako pratiti paket GOFO Italy sa brojem GFIT ili CIIT?
 
-Nalepite svoj broj `GFIT` ili `CIIT` (13 ili 14 cifara) u polje iznad ili ga unesite na gofo.com. Peek prikazuje fazu dostave zadržavajući italijanske redove skeniranja GOFO-a — na primer, `Il corriere è fuori per la consegna` znači na dostavi sa kurirom.
+Nalepite svoj broj `GFIT` ili `CIIT` (13 ili 14 cifara) u polje iznad ili ga unesite na gofo.com. Peek prikazuje fazu dostave i svako skeniranje. Kod GOFO-a `Il corriere è fuori per la consegna` znači na dostavi sa kurirom.
 
 ### Da li je GOFO Express Italy isto što i CIRRO Parcel Italy?
 

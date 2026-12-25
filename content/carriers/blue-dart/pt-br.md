@@ -3,7 +3,7 @@ title: Rastreamento Blue Dart: código de 11 dígitos e status
 description: Rastreie uma remessa Blue Dart na Índia: formato do código de 11 dígitos, significado de Shipment Further Connected e outros status, e acompanhamento no Peek.
 slug: rastreamento-blue-dart
 published: 2026-11-26
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 A Blue Dart é uma transportadora indiana: o catálogo do Peek a lista para a Índia e lê suas movimentações no horário da Índia. Uma remessa Blue Dart usa um número de conhecimento (waybill) de 11 dígitos fornecido pelo remetente — em compras online, ele pode constar no e-mail de envio ou na página do pedido da loja. Cole-o no campo acima ou consulte no próprio rastreador da Blue Dart em bluedart.com. As informações abaixo vêm do que o código do Peek conhece do rastreador da Blue Dart e das páginas da própria empresa.
@@ -35,7 +35,7 @@ O rastreador da Blue Dart exibe o status atual da remessa e, abaixo, as moviment
 | `Delivery Scheduled For Next Working Day` | Na unidade entregadora, mas após o horário de corte do dia: sairá na rota do próximo dia útil. | "Em trânsito" |
 | `Shipment Out For Delivery` | Em rota de entrega. | "Saiu para entrega" |
 | `Cnee Refused Id/Otp Not Shared-Incorrect` | Não entregue por recusa do destinatário (consignee) ou porque documento de identidade ou código único (OTP) não foi informado ou estava incorreto. | "Tentativa de entrega" |
-| `Delivery Delayed`, `Delay Caused Beyond Control` | A entrega está atrasada; a segunda linha atribui o atraso a causas fora do controle da Blue Dart. | "Precisa de atenção" |
+| `Delivery Delayed`, `Delay Caused Beyond Control` | A entrega está atrasada; a segunda linha atribui o atraso a causas fora do controle da Blue Dart. | "Em trânsito" |
 | `Shipment Delivered` | Entregue. | "Entregue" |
 | `Shipment Returned Back To Shipper` | A remessa voltou ao remetente. A Blue Dart mostra esse status quando a devolução é concluída. | "Devolvida ao remetente" |
 
@@ -65,7 +65,7 @@ Para reembolso ou reenvio, seu contato é a loja: foi ela quem contratou a Blue 
 
 **Parada em `Pickup Employee Is Out To P/U Shipment`.** A Blue Dart ainda não coletou a remessa com o remetente. Pergunte à loja quando fará a entrega à transportadora.
 
-**`Delivery Delayed` ou `Delay Caused Beyond Control`.** O Peek mostra "Precisa de atenção". Se nada mudar depois, fale com a loja.
+**`Delivery Delayed` ou `Delay Caused Beyond Control`.** O Peek mantém "Em trânsito". Se nada mudar depois, fale com a loja.
 
 **Dias sem atualização.** Quando uma remessa ainda em trânsito fica quatro dias sem nova leitura, o Peek destaca o dia da última movimentação: "Sem atualizações desde seg 12 out". Veja [por que o rastreamento para de atualizar](guide:tracking-not-updating).
 
@@ -88,7 +88,7 @@ Cole o código no [Peek](/). Várias transportadoras usam 11 dígitos, então, s
 
 Se nenhuma transportadora reconhecer o código ainda, adicione mesmo assim ou escolha Blue Dart manualmente: o Peek acompanha mais de 5.500 transportadoras. O Peek lista Blue Dart nas sugestões somente quando o dígito verificador confere. Se o seu não conferir mas você tiver certeza do número, busque Blue Dart na lista completa: o Peek consulta mesmo assim. Um link de rastreamento de bluedart.com com `trackNo=` também funciona: o Peek extrai o código e identifica Blue Dart imediatamente ("Transportadora detectada").
 
-Classificada em Blue Dart, a remessa mostra "Aguardando Blue Dart" até a primeira leitura, ou "Confira o código de rastreamento" se a Blue Dart continuar sem reconhecer o código após dois dias; adicionada sem transportadora, mostra "Ainda sem histórico de rastreamento". O Peek consulta o rastreador público da Blue Dart apenas pelo código, sem conta: mostra o status dado pela Blue Dart e cada leitura nas palavras dela com o local, lido no horário da Índia. Exibe a data prevista de entrega quando a Blue Dart informa uma. O link "Abrir o site de Blue Dart", na página da encomenda, abre o código no rastreador da Blue Dart.
+Classificada em Blue Dart, a remessa mostra "Aguardando Blue Dart" até a primeira leitura, ou "Confira o código de rastreamento" se a Blue Dart continuar sem reconhecer o código após dois dias; adicionada sem transportadora, mostra "Ainda sem histórico de rastreamento". O Peek consulta o rastreador público da Blue Dart apenas pelo código, sem conta: mostra o status dado pela Blue Dart e cada leitura com o local, lido no horário da Índia. Exibe a data prevista de entrega quando a Blue Dart informa uma. O link "Abrir o site de Blue Dart", na página da encomenda, abre o código no rastreador da Blue Dart.
 
 Enquanto você mantiver a remessa aberta, ou no dia da entrega com as notificações ativadas, e o próprio rastreador da Blue Dart responder, o Peek consulta até a cada 10 minutos, e até a cada 2 minutos a partir das 6h no horário local no dia em que a Blue Dart registra a saída para entrega; fora isso, a cada hora. Após dois dias sem novidades (12 horas enquanto a remessa ainda mostrar "Etiqueta criada" ou "Recebida pela transportadora"), o Peek verifica a cada hora, e a cada 6 horas após sete dias sem novidades em "Etiqueta criada". Quando apenas os serviços de rastreamento respondem, ele verifica a cada hora, a cada 3 horas quando a leitura mais recente tem um dia e até a cada 15 minutos no dia em que a remessa sai para entrega enquanto você a mantiver aberta ou com notificações ativadas. Quando as notificações do envio estão desativadas e ninguém abriu o Peek nem o link dele na última hora, o Peek o verifica a cada 6 horas, mesmo quando saiu para entrega. Alertas: "Cada movimentação", "Etapas importantes" ou "Só a entrega".
 

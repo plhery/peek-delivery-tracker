@@ -100,7 +100,7 @@ W sprawie zamówienia internetowego zapytaj najpierw sklep: to on zamówił prze
 
 Link do trackera Quantium z parametrem `trackno=` też działa: Peek pobiera z niego numer i od razu wskazuje Quantium Solutions.
 
-Peek pokazuje status Quantium, każdy wpis słowami Quantium (tabela wyżej), kraj docelowy, a także nazwisko odbiorcy (w polu „Odbiorca”). Quantium nie udostępnia lokalizacji przy wpisach, przewidywanej daty dostawy, wagi ani potwierdzenia odbioru, więc Peek ich nie wyświetla. „Otwórz stronę przewoźnika Quantium Solutions” otwiera numer w trackerze Quantium.
+Peek pokazuje status Quantium, każdy wpis (tabela wyżej), kraj docelowy, a także nazwisko odbiorcy (w polu „Odbiorca”). Quantium nie udostępnia lokalizacji przy wpisach, przewidywanej daty dostawy, wagi ani potwierdzenia odbioru, więc Peek ich nie wyświetla. „Otwórz stronę przewoźnika Quantium Solutions” otwiera numer w trackerze Quantium.
 
 Ponieważ godziny Quantium nie zawierają strefy czasowej, Peek odczytuje je na zegarze kraju docelowego przy paczkach do Singapuru, Malezji, Tajlandii lub Australii (czas Sydney dla Australii); przy innych krajach docelowych w czasie singapurskim do wpisu o przybyciu (`Shipment arrived at destination port: Arrive Destination`), a potem w czasie kraju docelowego (jedna strefa na kraj, dla USA czas nowojorski). Wyświetla każdą godzinę w strefie twojego urządzenia („Godziny w twojej strefie czasowej:”), więc skan z innego kraju może odbiegać o kilka godzin.
 

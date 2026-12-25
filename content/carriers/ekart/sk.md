@@ -3,7 +3,7 @@ title: Sledovanie Ekart: ID zásielky, stavy a vysvetlenie RTO
 description: Sledujte zásielku Ekart Logistics v Indii: formát 14-znakového ID, čo znamenajú InscannedAtDH, undelivered_attempted a RTO, a koho kontaktovať.
 slug: ekart-sledovanie-zasielky
 published: 2026-12-05
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Sledujte zásielku Ekart (eKart Logistics) v Indii vložením jej 14-znakového sledovacieho ID (tri písmená, `C`, `P` alebo `R` a desať číslic — napríklad `FMPP…`) do poľa vyššie alebo na ekartlogistics.in. Použite sledovacie ID (nie číslo objednávky obchodu) zo správy predajcu o odoslaní. Ak sledovanie zobrazuje `InscannedAtDH`, váš balík je na doručovacom uzle pred výjazdom; `ShipmentRtoConfirmed` alebo `Marked RTO` znamená návrat k predajcovi — najprv kontaktujte obchod alebo trhovisko, pretože Ekart neuvádza telefónne číslo pre príjemcov.
@@ -42,9 +42,9 @@ Sledovanie Ekart uvádza pri každom skene dátum, čas a mesto. Niektoré riadk
 | `undelivered_unattempted` | Rozvozová trasa sa skončila bez pokusu. | "Delivery attempted" |
 | `Unsuccessful` a dôvod, ako `Unsuccessful Unable to attempt delivery due to operational issues` alebo `Unsuccessful Undelivered. (Rescheduled to: …)` | Denný rozvoz sa skončil bez doručenia, vyjadrený slovami. Dátum za `Rescheduled to:` je deň ďalšieho pokusu. Riadok `Unsuccessful` týkajúci sa zvozu sa takto nečíta. | "Delivery attempted" |
 | `PickupCancel` | Zvoz bol zrušený skôr, než balík vstúpil do siete Ekartu. | "Needs attention" |
-| `ShipmentRtoConfirmed` | Návrat k predajcovi (RTO) je potvrdený: balík ide späť. | "Needs attention" |
-| `Marked RTO: ORDER_REJECT` | Slovami, po rozvozoch bez doručenia: balík je označený na vrátenie predajcovi s dôvodom za dvojbodkou. Neskoršie riadky opisujú cestu späť. | "Needs attention" |
-| `RtoExpected`, `RtoReceived`, `ReturnInscanned` | Na ceste späť k predajcovi. | "In transit" |
+| `ShipmentRtoConfirmed` | Návrat k predajcovi (RTO) je potvrdený: balík ide späť. | "Return in progress" |
+| `Marked RTO: ORDER_REJECT` | Slovami, po rozvozoch bez doručenia: balík je označený na vrátenie predajcovi s dôvodom za dvojbodkou. Neskoršie riadky opisujú cestu späť. | "Return in progress" |
+| `RtoExpected`, `RtoReceived`, `ReturnInscanned` | Na ceste späť k predajcovi. | "Return in progress" |
 
 **RTO.** Peek číta `ShipmentRtoConfirmed`, riadok `Marked RTO` alebo akýkoľvek riadok s kódom začínajúcim na `Rto` či `Return` ako začiatok návratu k predajcovi: tento aj každý neskorší riadok patrí k ceste späť. `InscannedAtDH` vtedy znamená uzol predajcu, nie váš, a neskoršie `Delivered` znamená, že balík dorazil k predajcovi: Peek ho zobrazí ako "Returned to sender", nie "Delivered". Viac v [čo znamenajú stavy sledovania](guide:tracking-statuses).
 

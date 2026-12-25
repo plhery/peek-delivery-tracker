@@ -25,7 +25,7 @@ Czternaście cyfr z literą na końcu (`48291736405826B`) to numer w postaci z e
 
 ## Co oznaczają statusy śledzenia DPD France
 
-Poniżej francuskie komunikaty, które wyświetla także Peek. trace.dpd.fr ma również wersję angielską (`Handed to DPD`, `In transit`, `At parcel delivery center`, `Out for delivery`, `Delivered`).
+Poniżej francuskie komunikaty. trace.dpd.fr ma również wersję angielską (`Handed to DPD`, `In transit`, `At parcel delivery center`, `Out for delivery`, `Delivered`).
 
 | Status DPD | Co oznacza dla ciebie |
 | --- | --- |

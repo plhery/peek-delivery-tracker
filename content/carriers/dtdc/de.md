@@ -31,7 +31,7 @@ DTDC veröffentlicht Meilensteine und Hub-Scans (z. B. `Arrived at DELHI`, `Disp
 | `In Transit`, `On The Way`, `At Processing Centre`, `At Destination`, `Reattempt Initiated`, `Arrived at ...`, `Dispatched from ...` | Unterwegs zwischen DTDC-Sortierzentren, im Zielzentrum angekommen oder für erneuten Versuch eingeplant. | „Unterwegs“ |
 | `Out For Delivery` | Heute beim lokalen Zustellpartner auf Tour. | „In Zustellung“ |
 | `Undelivered` | Zustellversuch konnte nicht abgeschlossen werden (z. B. Empfänger abwesend oder Adressproblem). | „Zustellversuch“ |
-| `RTO Booked`, `Return Approval awaited`, `Return Initiated` / `Return - Initiated` | Rücksendung an den Absender (RTO) ausgelöst. | „Handlungsbedarf“ |
+| `RTO Booked`, `Return Approval awaited`, `Return Initiated` / `Return - Initiated` | Rücksendung an den Absender (RTO) ausgelöst. | „Handlungsbedarf“ (`Return Initiated`, `Return - Initiated`: „Rücksendung läuft“) |
 | `Delivered` (Hinweg) | An den Empfänger zugestellt. | „Zugestellt“ |
 | `Delivered` (auf einem `RTO`-Abschnitt) | Zurückgesendet und wieder beim ursprünglichen Absender abgeliefert. | „Zurück an Absender“ |
 

@@ -3,7 +3,7 @@ title: GlobalPost Sendungsverfolgung: GP-Nummern, Status & Zoll
 description: Verfolge dein GlobalPost-Paket: Aufbau von GP- und SDC-Nummern, Bedeutung der englischen Statusmeldungen, Tarife, Zoll und Zustellung mit Peek.
 slug: globalpost-sendungsverfolgung
 published: 2026-11-21
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 GlobalPost gehört zu Auctane und ist ein internationaler Versandservice, den Online-Händler über Plattformen wie ShipStation und Stamps.com buchen (über 220 belieferte Länder und mehr als 60 Millionen zugestellte Sendungen laut Website). Das Paket geht zuerst an ein Versandzentrum von GlobalPost, wo das internationale Etikett und die Zollpapiere angebracht werden; anschließend übernehmen Post- und Logistikpartner den Weitertransport, bis die Post oder ein Paketdienst im Zielland zustellt. Der Verkäufer gibt dir die Sendungsnummer, die meist mit `GP` beginnt: Füge sie oben ins Suchfeld ein. Den eigenen Tracker findest du unter `goglobalpost.com/tracking`; in Peeks Katalog lässt sich GlobalPost auch unter `Go GlobalPost`, `GoGlobalPost`, `Global Post`, `Go Global Post` oder `GlobalPost UK` auswählen.
@@ -45,7 +45,7 @@ Der Tracker von GlobalPost listet die Scans absteigend unter Tagesüberschriften
 | `Out for Delivery` | Heute auf der Zustelltour. | „In Zustellung“ |
 | `Attempted Delivery` | Zustellversuch fehlgeschlagen; niemand konnte annehmen. | „Zustellversuch“ |
 | `Exception, No Action Required` | Störung bei der Zustellung im Zielland, bei der du nichts unternehmen musst. | „Handlungsbedarf“ |
-| `Delayed, No Action Required` | Verzögerung ohne Handlungsbedarf auf deiner Seite. | „Handlungsbedarf“ |
+| `Delayed, No Action Required` | Verzögerung ohne Handlungsbedarf auf deiner Seite. | „Unterwegs“ |
 | `Delivered` | Zugestellt (oder zurück beim Absender – siehe unten). | „Zugestellt“ |
 
 Eine Zeile kann mit dem Hinweis von GlobalPost enden, dass Tracking-Updates Zeit brauchen können: Peek wertet den Statuswortlaut davor aus und behält den ganzen Text; ein nachträglicher Registrierungseintrag stuft ein bereits bewegtes Paket nicht zurück. Andere Texte liest Peek nach seinen allgemeinen Wortlaut-Regeln.

@@ -31,7 +31,7 @@ DTDC publie des étapes et mouvements de hub (comme `Arrived at DELHI`, `Dispatc
 | `In Transit`, `On The Way`, `At Processing Centre`, `At Destination`, `Reattempt Initiated`, `Arrived at ...`, `Dispatched from ...` | En transit entre les centres de tri DTDC, arrivé au centre de destination ou programmé pour une nouvelle tentative. | « En transit » |
 | `Out For Delivery` | Confié au livreur local pour une livraison à domicile aujourd’hui. | « En livraison » |
 | `Undelivered` | Tentative de livraison non aboutie (par exemple destinataire absent ou problème d’adresse). | « Tentative de livraison » |
-| `RTO Booked`, `Return Approval awaited`, `Return Initiated` / `Return - Initiated` | Retour à l’origine (RTO) déclenché pour renvoyer le colis à l’expéditeur. | « À vérifier » |
+| `RTO Booked`, `Return Approval awaited`, `Return Initiated` / `Return - Initiated` | Retour à l’origine (RTO) déclenché pour renvoyer le colis à l’expéditeur. | «À vérifier» (`Return Initiated`, `Return - Initiated` : «Retour en cours») |
 | `Delivered` (trajet aller) | Livré au destinataire. | « Livré » |
 | `Delivered` (sur un trajet `RTO`) | Retourné et remis à l’expéditeur d’origine. | « Retourné à l’expéditeur » |
 

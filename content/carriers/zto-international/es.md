@@ -21,7 +21,7 @@ El formato por sí solo no garantiza que sea de ZTO International: ZTO Express, 
 
 ## Qué significan los estados de seguimiento de ZTO International
 
-Cada escaneo lleva una línea en chino y, casi siempre, una en inglés, que es la que muestra Peek.
+Cada escaneo lleva una línea en chino y, casi siempre, una en inglés, que es la que lee Peek.
 
 **Paquetes que salen de China.** Las líneas posteriores a la aduana de exportación corresponden a la red de ZTO en Camboya:
 

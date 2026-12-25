@@ -45,7 +45,7 @@ Aquí van los estados en inglés, tal como los escribe USPS en usps.com: primero
 | `Notice Left (No Secure Location Available)` | El cartero no vio un sitio seguro y se lo llevó a la oficina. Tampoco hay segundo intento automático. |
 | `Available for Pickup` | No se puede entregar: recógelo en tu oficina de correos desde el siguiente día hábil, con identificación con foto. Para este estado no se puede pedir un reintento. |
 | `Attempted Delivery Abroad` | En un envío internacional: el correo del país de destino intentó entregarlo y no pudo. Sus escaneos siguientes dicen cómo sigue. Peek muestra «Intento de entrega». |
-| `Held at Delivery Depot/Delivery Office` | En un envío internacional: el correo del país de destino lo guarda en su oficina para que lo recojas. Aparece pocos minutos después de que llegue allí. |
+| `Held at Delivery Depot/Delivery Office` | En un envío internacional: está en la oficina de reparto del país de destino, a menudo antes del primer reparto. Tras un intento de entrega fallido, espera allí a que lo recojas. |
 | `Payment of charges - Item being held, addressee being notified` | En un envío internacional: el correo del país de destino lo retiene hasta que pagues los cargos de importación, y te avisa. Peek muestra «En aduanas». |
 | `Insufficient Address` o `No Such Number` | A la dirección le falta algo o está mal: el paquete vuelve al remitente. |
 | `Alert` | Un retraso, por ejemplo por el tiempo u otro imprevisto. Mira los avisos de servicio de USPS. |

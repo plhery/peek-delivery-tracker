@@ -86,7 +86,7 @@ O [Peek](/) não consegue identificar a Forza apenas pela guía `FD`. Cola-a na 
 
 Se o Peek ainda não a encontrar, prime «Alterar» e escolhe Forza Delivery Express em «Corresponde a este número», ou em «Todas as transportadoras» para uma guía de nove dígitos (pesquisar «Forza» encontra-a). Numa encomenda já adicionada, usa «Alterar transportadora». Se escolheres Forza para um número que não seja `FD` e seis a nove dígitos, o Peek diz que a Forza «não emite números como este»: confirma o número.
 
-O Peek consulta o seguimento da Forza só com a guía, sem telefone nem código postal. Mostra o estado e cada linha com as palavras espanholas da Forza e a hora. As linhas da Forza não indicam local.
+O Peek consulta o seguimento da Forza só com a guía, sem telefone nem código postal. Mostra o estado e cada linha com a hora. As linhas da Forza não indicam local.
 
 As horas da Forza não incluem fuso horário: o Peek lê-as pela hora da Guatemala e apresenta-as no fuso do teu dispositivo. Guatemala, El Salvador e Honduras partilham esse fuso (UTC−6, sem hora de verão), pelo que qualquer registo nos três países aparece à hora certa.
 

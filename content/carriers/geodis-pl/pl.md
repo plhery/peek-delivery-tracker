@@ -27,7 +27,7 @@ Wpisz numer w pole „Wpisz numer przesyłki” i kliknij „Szukaj”. Gdy stro
 
 Strefa Klienta działa po polsku i po angielsku. Po wyszukaniu widzisz najpierw podsumowanie: status, kraj dostawy, terminale, daty, listę towarów oraz kod pocztowy i miejscowość dostawy. Link przy podsumowaniu otwiera historię skanów, każdy z godziną i lokalizacją terminala. Peek czyta wersję angielską, dlatego w tabeli są oba brzmienia, w kolejności, w jakiej zwykle spotyka je przesyłka:
 
-| Strona GEODIS po polsku | W Peek (po angielsku) | Co to znaczy dla ciebie |
+| Strona GEODIS po polsku | Po angielsku | Co to znaczy dla ciebie |
 | --- | --- | --- |
 | `Odebrana od nadawcy` | `Received from the sender` | GEODIS odebrał przesyłkę od nadawcy. |
 | `wejście do terminala od kierowcy` | `Inbound Scan From Driver to Terminal` | Kierowca przywiózł ją do terminala: po odbiorze do terminala nadania, a po `wydanie do dostawy` do terminala dostawy, na koniec kursu. Jeśli wcześniej nie ma `odbiorca nieobecny` ani `Niedostarczona (SMS)`, w tym kursie nie było próby doręczenia: przesyłka czeka na następny. |

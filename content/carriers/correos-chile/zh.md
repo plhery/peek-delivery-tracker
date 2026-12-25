@@ -73,7 +73,7 @@ Correos de Chile 追踪页以西班牙语大写字母倒序列出各条扫描，
 
 13 位纯数字无法仅靠长度确定属于 Correos de Chile，但仍可直接粘贴（Peek 跟踪 5,500 多家快递公司）。若未指定承运商，Peek 会询问追踪服务（“正在查询物流服务…”）以及 Econt 或 Ozon 等 13 位承运商，但从不询问 Correos de Chile；只有在追踪服务唯一指明 Correos de Chile 且附带日期步骤时，才会将包裹归入 Correos de Chile。因此若商家写明 Correos de Chile，请点击“更换”并在“符合这个单号”下选择它，或在已添加的包裹页使用“更换快递公司”。其他国家邮政签发的单号（如 `CN` 结尾）不属于 Correos de Chile，若你为它选择 Correos de Chile，Peek 会提示它“不使用这种格式的单号”。
 
-归入 Correos de Chile 后，首条扫描前会显示“等待 Correos de Chile 更新”。随后 Peek 直接读取 Correos de Chile 追踪器，以西班牙语原文及邮局名称展示已识别的扫描，并归入 Peek 自己的阶段（如“已揽收”或“清关中”）。由于时间不带时区，Peek 按扫描邮局所在当地时钟或相邻步骤时区解析。Correos de Chile 的追踪系统无响应时，Peek 会改为查询追踪服务（优先 17TRACK）并按其原文展示。
+归入 Correos de Chile 后，首条扫描前会显示“等待 Correos de Chile 更新”。随后 Peek 直接读取 Correos de Chile 追踪器，展示已识别的扫描及邮局名称，并归入 Peek 自己的阶段（如“已揽收”或“清关中”）。由于时间不带时区，Peek 按扫描邮局所在当地时钟或相邻步骤时区解析。Correos de Chile 的追踪系统无响应时，Peek 会改为查询追踪服务（优先 17TRACK）并按其原文展示。
 
 在智利境外追踪 `CL` 单号时，Peek 还会用同一单号同步询问收件国邮政：美国 USPS、英国 Royal Mail（`E` 开头为 Parcelforce）、爱尔兰 An Post、Canada Post、Australia Post、NZ Post、德国 [DHL](carrier:dhl)、法国 [La Poste](carrier:la-poste)、西班牙 [Correos](carrier:correos-spain)、巴西 [Correios](carrier:correios-br) 以及其他所有欧盟国家邮政（PostNL 需要收件邮编）、阿根廷和秘鲁等。一旦当地邮政出现不早于 Correos de Chile 最新扫描的记录，Peek 即切换并保留智利段历史。从墨西哥或中国查询时不询问其他邮政。反之，对于持他国单号寄往智利的包裹，Peek 无法在 Correos de Chile 的追踪系统上查询，会继续通过发件国邮政跟进。
 

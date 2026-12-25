@@ -95,7 +95,7 @@ Ett nummer som slutar på `AL` och börjar på en annan bokstav, som U eller V, 
 
 Ett paket på väg till Albanien under en annan posts nummer läggs under den posten, och Peek frågar inte Posta Shqiptare själv. För att följa det hos Posta Shqiptare öppnar du paketet och väljer "Change carrier" och sedan Posta Shqiptare: Peek behåller historiken under tiden.
 
-Peek visar varje rad med Posta Shqiptares text och utlandsskanningar med landets namn på engelska. Ingen förväntad leveransdag visas eftersom Posta Shqiptare inte ger någon. Peek läser Posta Shqiptares egna rader i albansk tid och beräknar tidszonen för utlandsrader utifrån platsen eller närliggande skanningar.
+Peek visar utlandsskanningar med landets namn på engelska. Ingen förväntad leveransdag visas eftersom Posta Shqiptare inte ger någon. Peek läser Posta Shqiptares egna rader i albansk tid och beräknar tidszonen för utlandsrader utifrån platsen eller närliggande skanningar.
 
 När du spårar från ett annat land frågar Peek också ditt lands post med samma `AL`-nummer: USPS, Royal Mail ([Parcelforce](carrier:parcelforce) för nummer på E), An Post, Canada Post, Australia Post, NZ Post, [DHL](carrier:dhl) i Tyskland, [Poste Italiane](carrier:poste-italiane), [ELTA](carrier:elta) i Grekland med flera. Den byter till den posten så snart den visar en skanning som är minst lika ny som Posta Shqiptares senaste, och behåller historiken. Från Kosovo, Montenegro eller Turkiet frågar den ingen annan post.
 

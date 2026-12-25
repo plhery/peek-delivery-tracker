@@ -25,7 +25,7 @@ DPD 查件系统也接受投递通知单编号（*avis de passage*）或 Predict
 
 ## DPD France 法语物流状态中文解读
 
-以下为 DPD 的法语原文状态，也是 Peek 直接展示的文本。trace.dpd.fr 另提供英文版页面，其进度条显示 `Handed to DPD`、`In transit`、`At parcel delivery center`、`Out for delivery` 和 `Delivered`，个别步骤措辞可能有所不同。
+以下为 DPD 的法语原文状态。trace.dpd.fr 另提供英文版页面，其进度条显示 `Handed to DPD`、`In transit`、`At parcel delivery center`、`Out for delivery` 和 `Delivered`，个别步骤措辞可能有所不同。
 
 | DPD 状态原文 | 中文含义 |
 | --- | --- |

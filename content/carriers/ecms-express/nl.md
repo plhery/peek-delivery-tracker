@@ -44,7 +44,7 @@ De tracker van ECMS vraagt je eerst een afbeeldingscontrole te doorlopen ("Secur
 | `Shipment completed customs clearance process.` | De invoerdouane heeft het pakket vrijgegeven. | "In transit" |
 | `Shipment arrived at destination facility`, `Parcel at destination facility, ready for next step`, `Parcel Weight` | Op de locatie in het bestemmingsland, waar het wordt gewogen en wacht op de lokale vervoerder. | "In transit" |
 | `Shipment is tendering to third party carrier for final delivery.` | ECMS draagt het pakket over aan de lokale vervoerder die het bezorgt. Vanaf nu kan het nummer van die vervoerder verschijnen. | "In transit" |
-| `Return to origin` | Een probleem op de bestemming, niet altijd een retour: in de geschiedenis in de code van Peek nam de lokale vervoerder het pakket de volgende dag over en ging de bezorging gewoon door. | "Needs attention" |
+| `Return to origin` | Een probleem op de bestemming, niet altijd een retour: in de geschiedenis in de code van Peek nam de lokale vervoerder het pakket de volgende dag over en ging de bezorging gewoon door. | "Return in progress" |
 | `Local carrier has accepted package for final delivery` | De lokale vervoerder heeft het pakket ontvangen. | "In transit" |
 | `Shipment is in Transit within the carrier‘s network`, `Parcel in transit during last mile delivery` | Onderweg in het netwerk van de lokale vervoerder, zoals ECMS dat doorgeeft. De tweede melding kan op latere dagen terugkomen. | "In transit" |
 | `Shipment is out for delivery.` | Onderweg met de bezorger. | "Out for delivery" |

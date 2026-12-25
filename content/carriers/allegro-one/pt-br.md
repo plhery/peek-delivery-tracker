@@ -3,7 +3,7 @@ title: Rastreamento Allegro One: One Box, One Punkt e One Kurier
 description: Rastreie encomendas Allegro One na Polônia: onde achar o código, significado dos status, códigos e prazos do One Box, atrasos, reclamações e contato.
 slug: rastreamento-allegro-one
 published: 2026-11-24
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A Allegro One é a rede própria de entregas do marketplace polonês Allegro: armários de encomendas Allegro One Box, pontos de retirada Allegro One Punkt e entrega domiciliar Allegro One Kurier, todos integrados ao Allegro Delivery. Rastreie uma encomenda na Allegro em "Moje przesyłki" (Minhas encomendas), na página de rastreamento da Allegro ou colando o código na caixa acima. O número aparece nos detalhes da sua compra, no aplicativo e no e-mail enviado pela Allegro assim que o código é registrado.
@@ -84,7 +84,7 @@ A Allegro cuida do atendimento ao cliente de todas as encomendas do Allegro Deli
 
 O [Peek](/) identifica a Allegro One de imediato para códigos `A0` ou `AD` com 8 letras ou dígitos e para o padrão `AD0` de 17 caracteres. Para códigos `ALE` com 12 dígitos, selecione Allegro One em "Trocar".
 
-Ele consulta o rastreamento da Allegro em inglês (ou em polonês se você usar o Peek em polonês) e mostra os textos como escritos, com o histórico e o horário da entrega. A Allegro não informa cidades ou locais, então não há pontos no mapa; também não informa nome do ponto de retirada, previsão de entrega, peso ou remetente.
+Ele consulta o rastreamento da Allegro em inglês (ou em polonês se você usar o Peek em polonês) e mostra o histórico e o horário da entrega. A Allegro não informa cidades ou locais, então não há pontos no mapa; também não informa nome do ponto de retirada, previsão de entrega, peso ou remetente.
 
 Enquanto você mantém o pacote aberto, ou no dia da entrega com alertas ligados, verifica até a cada 10 minutos — ou a cada 2 minutos a partir das 6h (horário local) do dia em que a Allegro One registra a saída para entrega — enquanto o rastreador da própria Allegro One responde (só por meio de serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos nesse dia, enquanto o pacote estiver aberto ou com alertas ligados); nos demais horários, de hora em hora. No dia da entrega, após algumas horas sem novidades, o Peek verifica com menos frequência. Pode notificar em cada leitura, só em etapas importantes ou só no dia da entrega. Após dois dias sem novidades (12 horas enquanto ainda mostra "Etiqueta criada" ou "Recebida pela transportadora"), o Peek verifica de hora em hora, e a cada 6 horas após sete dias sem novidades em "Etiqueta criada". Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega.
 

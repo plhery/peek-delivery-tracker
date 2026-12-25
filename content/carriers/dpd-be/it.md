@@ -3,7 +3,7 @@ title: Tracking DPD Belgium: stati, consegna e contatti
 description: Traccia un pacco DPD in Belgio: numero a 14 cifre, stati DPD, giorni di consegna, Pickup Parcelshop, dogana e numero telefonico.
 slug: tracking-dpd-belgium
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 DPD Belgium è DPD (Belgium) N.V., la società DPD che consegna i pacchi in Belgio. Traccia una spedizione con il numero pacco a 14 cifre su Track & Trace di dpd.com/be, nell'app myDPD oppure nel box qui sopra.
@@ -24,7 +24,7 @@ Quattordici cifre non identificano solo DPD Belgium: le usano anche [DPD Germany
 
 Peek legge le tappe di DPD in inglese. Nell'ordine consueto di un pacco:
 
-| Stato (come mostrato da Peek) | Cosa vuol dire per te |
+| Stato di DPD | Cosa vuol dire per te |
 | --- | --- |
 | `Order created` | Il mittente ha creato l'etichetta e inviato i dati a DPD. DPD non ha ancora il pacco. |
 | `Parcel handed to DPD` | Il pacco è stato affidato a DPD. |
@@ -99,7 +99,7 @@ Se vedi «non ancora trovato · Peek continua a controllare», premi «Cambia» 
 
 Incolla solo le 14 cifre: con un carattere extra in fondo, il controllo automatico esclude DPD Belgium. Funziona anche un link myDPD da www.dpdgroup.com/be/ o dpd.com/be/ con `parcelNumber=`, che imposta subito DPD Belgium.
 
-Peek mostra lo stato DPD, le tappe nelle diciture della tabella sopra, il giorno di consegna previsto e l'orario di consegna. Poiché interroga DPD senza codice postale, DPD restituisce un riepilogo breve; Peek consulta perciò anche servizi di tracciamento e ne mostra la cronologia più ricca quando disponibile.
+Peek mostra lo stato DPD, le tappe della tabella sopra, il giorno di consegna previsto e l'orario di consegna. Poiché interroga DPD senza codice postale, DPD restituisce un riepilogo breve; Peek consulta perciò anche servizi di tracciamento e ne mostra la cronologia più ricca quando disponibile.
 
 Talvolta DPD Belgium affida un pacco a un'altra società DPD: [DPD Germany](carrier:dpd-de), DPD France, [DPD UK](carrier:dpd-uk), [DPD Ireland](carrier:dpd-ie), [DPD Poland](carrier:dpd-pl), [DPD Portugal](carrier:dpd-pt), [DPD Austria](carrier:dpd-at), [DPD Switzerland](carrier:dpd-ch), [SEUR](carrier:seur) in Spagna o [BRT](carrier:brt) in Italia. Appena DPD segnala il pacco in un deposito di consegna di uno di questi Paesi o oltre, Peek interroga quell'azienda con lo stesso numero e la segue appena mostra una scansione altrettanto recente. Fino ad allora segue DPD Belgium e la scheda indica già il corriere che consegna.
 

@@ -3,7 +3,7 @@ title: Colis Privé Sendungsverfolgung: französische Status erklärt
 description: Colis-Privé-Paket in Frankreich, Belgien oder Luxemburg verfolgen: 12-stellige Nummer, Postleitzahl, französische Status und Kontakt.
 slug: colis-prive-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 Colis Privé ist ein französischer Paketdienst für Online-Shops, der in Frankreich, Belgien und Luxemburg an Haustüren, Abholstellen und in Frankreich auch an Paketstationen liefert. Verfolge ein Paket mit seiner 12-stelligen Nummer und der Lieferpostleitzahl auf [colisprive.fr](https://colisprive.fr/en/) für Frankreich oder [colisprive.be](https://colisprive.be/en/) für Belgien und Luxemburg. Die Nummer steht in der Versandmail des Shops oder in Nachrichten von Colis Privé. Am 16. Oktober 2026 gab Colis Privé bekannt, sich mit [Paack](carrier:paack) ab Januar 2027 schrittweise unter der gemeinsamen Marke Paack zusammenzuschließen.
@@ -73,7 +73,7 @@ Kontaktdaten laut den Seiten von Colis Privé:
 
 [Peek](/) verfolgt über 5.500 Paketdienste und benötigt für Colis Privé die 12-stellige Nummer sowie die Lieferpostleitzahl. Gib die Nummer ein und wähle Colis Privé: Dann erscheint das Postleitzahlfeld — fünf Ziffern in Frankreich, vier in Belgien oder `L` plus vier Ziffern in Luxemburg. Oder tippe Nummer und Postleitzahl zusammen ein: `KL4829173648 75001` (Frankreich), `KL4829173648 B1000` (Belgien) oder `KL4829173648 L4829` (Luxemburg), alle erfunden. Mit `B` oder `L` erkennt Peek Colis Privé direkt selbst. Links von `colisprive.com` oder `colisprive.fr` funktionieren ebenfalls.
 
-Peek zeigt Status, den französischen Verlauf (mit Datum ohne Uhrzeit) sowie das erwartete Lieferdatum; nur dir zeigt es auch den Namen des Empfängers (unter „Empfänger“).
+Peek zeigt Status, den Verlauf (mit Datum ohne Uhrzeit) sowie das erwartete Lieferdatum; nur dir zeigt es auch den Namen des Empfängers (unter „Empfänger“).
 
 Solange das Paket in Peek geöffnet ist — oder am Liefertag bei aktiven Benachrichtigungen — fragt Peek Colis Privé direkt bis zu alle 10 Minuten ab. Da Scans von Colis Privé nur ein Datum ohne Uhrzeit tragen, laufen die schnelleren Prüfungen bei „In Zustellung“ bis zu alle 2 Minuten nur am Zustelltag ab 6:00 Uhr französischer Zeit, solange der Tracker von Colis Privé antwortet (über Tracking-Dienste allein stündlich, nach einem Tag ohne Neuigkeiten alle 3 Stunden und an diesem Tag bis zu alle 15 Minuten); sonst sowie nach zwei ruhigen Tagen (12 Stunden, solange „Etikett erstellt“ oder „Beim Paketdienst eingegangen“ gilt) stündlich; nach sieben Tagen ohne Neuigkeiten bei „Etikett erstellt“ alle 6 Stunden. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Für Benachrichtigungen wählst du „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“. Nach vier Tagen ohne Scan bei einem Paket auf „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“, zeigt Peek das Datum des letzten Scans („Keine Aktualisierung seit …“) samt „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket.“ und dem Link „Hol dir Hilfe bei Colis Privé“ zur Hilfeseite. Peek kann weder reklamieren noch Colis Privé für dich kontaktieren.
 

@@ -3,7 +3,7 @@ title: Amazon Shipping Sendungsverfolgung: Nummer und Hilfe
 description: Amazon-Shipping-Paket verfolgen: wie die Tracking-ID aussieht, welcher Tracker sie kennt und an wen du dich wendest, wenn das Paket nicht ankommt.
 slug: amazon-shipping-sendungsverfolgung
 published: 2026-10-12
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Ein Paket von Amazon Shipping verfolgst du ohne Amazon-Konto mit seiner Tracking-ID auf Amazons öffentlichem Amazon-Shipping-Tracker, etwa track.amazon.fr. Laut diesem Tracker erstellt der Verkäufer die Sendung mit Amazon Shipping, ob du bei Amazon oder in einem anderen Onlineshop bestellt hast. Andere Amazon-Bestellungen verfolgst du unter „Meine Bestellungen“.
@@ -23,16 +23,16 @@ Der Haken: Amazon Logistics, das Amazons eigene Bestellungen ausliefert, nutzt g
 
 ## Was der Amazon-Shipping-Sendungsstatus bedeutet
 
-Diese Scans zeigt Peek bei einem Paket von Amazon Shipping, in der üblichen Reihenfolge. Einige bleiben auf Englisch:
+Diese Scans zeigt Peek bei einem Paket von Amazon Shipping, in der üblichen Reihenfolge:
 
 | Scan | Was das für dich heißt |
 | --- | --- |
 | `Sendungsdaten erhalten` | Der Shop hat das Etikett erstellt. Amazon hat das Paket noch nicht. |
 | `Vom Paketdienst abgeholt` | Amazon hat es beim Shop abgeholt. |
-| `Arrived at sorting center`, `Departed facility` | Es ist in einem Sortierzentrum angekommen oder hat es wieder verlassen. |
-| `Arrived at delivery center` | Es ist in der Station, die bei dir zustellt. |
-| `In Zustellung` | Es ist auf dem Weg zu dir. Ein `Departed facility` direkt danach ist der Lieferwagen, der die Station verlässt. |
-| `Zugestellt` | Es ist da. Manchmal steht der Ort dabei, etwa `Delivered to the letterbox` für den Briefkasten. |
+| `Im Sortierzentrum angekommen`, `Hat das Paketzentrum verlassen` | Es ist in einem Sortierzentrum angekommen oder hat es wieder verlassen. |
+| `Im Zustelldepot angekommen` | Es ist in der Station, die bei dir zustellt. |
+| `In Zustellung` | Es ist auf dem Weg zu dir. Ein `Hat das Paketzentrum verlassen` direkt danach ist der Lieferwagen, der die Station verlässt. |
+| `Zugestellt` | Es ist da. Manchmal steht der Ort dabei, etwa `In den Briefkasten zugestellt`. |
 
 Wenn etwas nicht klappt:
 

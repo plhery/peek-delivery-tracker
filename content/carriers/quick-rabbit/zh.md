@@ -22,28 +22,28 @@ Quick Rabbit 将其称为物流追踪码（`código de seguimiento`）。它有�
 
 ## Quick Rabbit 物流状态含义
 
-Quick Rabbit 查询页默认以西班牙语打开（也有英语和中文版）。以下是其西班牙语原文，附带 Peek 显示的英文行和阶段，大致按流转顺序排列：
+Quick Rabbit 查询页默认以西班牙语打开（也有英语和中文版）。以下是其西班牙语原文，附带 Peek 显示的行文和阶段，大致按流转顺序排列：
 
 | Quick Rabbit 原文 | Peek 显示（行文、状态） | 对你的含义 |
 | --- | --- | --- |
 | `Documentado`、`Creado` | `Documented`、`Created`：已生成面单 | 商家已登记包裹，Quick Rabbit 尚未收到实物。 |
 | `Ingresó a Centro de Clasificación`、`Salió de Centro de Clasificación` | `Entered Sorting Center`、`Left Sorting Center`：运输中 | 进出 Quick Rabbit 分拣中心。 |
-| `Tránsito a almacén local`、`Recibido en Almacén`、`En Almacén Local` | `Transit to local warehouse`、`Received at Warehouse`、`Local Warehouse`：运输中 | 发往并到达负责你所在区域的本地仓库。 |
+| `Tránsito a almacén local`、`Recibido en Almacén`、`En Almacén Local` | `Transit to local warehouse`、`已到达快递处理中心`、`Local Warehouse`：运输中 | 发往并到达负责你所在区域的本地仓库。 |
 | `Listo para Asignación de Ruta` | `Ready for Route Assignment`：运输中 | 已进入派送箱，等待分配到快递员路线。 |
-| `Repartidor Tiene el Paquete`、`En Reparto` | `Driver Has Package`、`In Delivery`：派送中 | 快递员已拿到包裹并正在派送。 |
-| `Entregado al Destinatario`、`Entregado a Vecino`、`Entregado al Portero`、`Entregado en Buzón`、`Entregado en Recepción`、`Entregado a Compañero de Piso` | `Delivered to Recipient`、`Delivered to Neighbor` 等：已签收 | 已交付给你本人、邻居、门卫、信箱、前台或室友。 |
+| `Repartidor Tiene el Paquete`、`En Reparto` | `派送中` | 快递员已拿到包裹并正在派送。 |
+| `Entregado al Destinatario`、`Entregado a Vecino`、`Entregado al Portero`、`Entregado en Buzón`、`Entregado en Recepción`、`Entregado a Compañero de Piso` | `已签收`、`Delivered to Neighbor` 等：已签收 | 已交付给你本人、邻居、门卫、信箱、前台或室友。 |
 | `Entrega Citibox Iniciada` | `Citibox Delivery Initiated`：派送中 | 快递员正送往 Citibox 快递柜。 |
 | `Depositado en Citibox` | `Deposited in Citibox`：待取件 | 已放入快递柜等你领取。 |
 | `Retirado de Citibox` | `Retrieved from Citibox`：已签收 | 你已从快递柜取走。 |
 | `Almacenamiento Citibox Expirado` | `Citibox Storage Expired`：需要留意 | 快递柜保管时间已到期。 |
 | `En Camino a Punto de Recogida`，之后 `En Punto de Recogida` 或 `Listo para Recoger` | `En Route to Pickup Store`（运输中），之后 `At Pickup Store` 或 `Ready for Pickup`：待取件 | 正在发往自提点，随后到达自提点待取。 |
-| `Destinatario Ausente`、`Primera Ausencia`、`Segunda Ausencia`、`Tiempo Insuficiente`、`Fuera de Horario` | `Recipient Absent`、`First Absence`、`Second Absence`、`Insufficient Time`、`Outside Delivery Hours`：派送未成功 | 家中无人，或快递员时间不够/超出服务时段。 |
+| `Destinatario Ausente`、`Primera Ausencia`、`Segunda Ausencia`、`Tiempo Insuficiente`、`Fuera de Horario` | `派送未成功：收件人不在`、`First Absence`、`Second Absence`、`Insufficient Time`、`Outside Delivery Hours`：派送未成功 | 家中无人，或快递员时间不够/超出服务时段。 |
 | `Dirección Incorrecta`、`Dirección Incompleta`、`Destinatario Desconocido` | `Incorrect Address`、`Incomplete Address`、`Unknown Recipient`：派送未成功 | 地址无法投递，请按下方步骤修改地址。 |
 | `Entrega Rechazada` | `Delivery Rejected`：派送未成功 | 上门时包裹被拒收。 |
 | `Potencialmente perdido` | `Under investigation`：需要留意 | Quick Rabbit 正在核查包裹位置，可能仍在途中。 |
 | `Paquete perdido`、`No localizado` | `Lost Package`、`Not located`：需要留意 | 丢失，或不在应有位置。 |
 | `Incidencia logística` | `Logistics incident`：需要留意 | 派送异常。Quick Rabbit 备注写明“Puede solicitar el reembolso”（你可以申请退款），同时其团队会复核该件。 |
-| `Preparado para Devolución`、`Devolución tras intentos estándar`、`Devuelto al Remitente` | `Prepared for Return`、`Return after standard attempts`：正在退回寄件人；`Returned to Sender`：已退回寄件人 | 例如经过标准派送尝试后退回商家，直至退达商家。 |
+| `Preparado para Devolución`、`Devolución tras intentos estándar`、`Devuelto al Remitente` | `Prepared for Return`、`Return after standard attempts`：正在退回寄件人；`已退回寄件人` | 例如经过标准派送尝试后退回商家，直至退达商家。 |
 
 部分记录仅作备注：`Cliente Solicitó Cambio de Dirección`（你申请了改址）、`No Se Pudo Contactar al Cliente`（Quick Rabbit 联系不上你）、`Almacén - Esperando Gestión de Cliente`（留在仓库等待客服处理异常）。`Primer Intento de Entrega desde Almacén` 仅表示排定了尝试，不代表结果。Peek 会列出这些记录，但不会改变包裹状态。
 
@@ -80,7 +80,7 @@ Quick Rabbit 表示其服务覆盖西班牙全部 50 个省，其网站服务页
 
 [Peek](/) 会按形态直接识别 Quick Rabbit 单号：`PKG` 加三位数字、八位日期和九位数字，或更长的 `PKG…ES…` 编码（不区分大小写，允许空格）。16 位 `WT` 参考号仅凭形态无法唯一确定：Peek 会询问 Quick Rabbit，查到时显示“Quick Rabbit 有这个包裹的记录。”查不到时还会询问物流查询服务，并在你添加后继续查询。其他格式的参考号也照样可以粘贴（Peek 跟踪 5,500 多家快递公司），点“更换”选择 Quick Rabbit 即可。对于参考号，Peek 会在“Quick Rabbit 记录的单号为”下显示对应的 `PKG` 编码。带 `ref=` 的 Quick Rabbit 查询链接同样可用。
 
-Peek 读取 Quick Rabbit 自己的查件系统：展示状态、上表英文历史记录及签收时间（按马德里时间读取，换算为你设备的时区）。Quick Rabbit 不提供地点名称，因此不显示地图。Peek 不会将包裹转交 Citibox：快递柜步骤来自 Quick Rabbit 自身记录。
+Peek 读取 Quick Rabbit 自己的查件系统：展示状态、上表历史记录及签收时间（按马德里时间读取，换算为你设备的时区）。Quick Rabbit 不提供地点名称，因此不显示地图。Peek 不会将包裹转交 Citibox：快递柜步骤来自 Quick Rabbit 自身记录。
 
 当你打开包裹页，或在派送当天开启通知时，Peek 最多每 10 分钟查询一次；在 Quick Rabbit 扫描包裹进入派送的当天，只要 Quick Rabbit 自己的查件系统正常响应，自马德里时间早上 6 点起最多每 2 分钟查询一次（仅通过物流查询服务时，每小时一次，静默一天后每 3 小时一次，派送当天最高每 15 分钟一次）；其余时间每小时一次。派送当天如果连续几小时没有新动态，Peek 会降低检查频率。连续两天无新动态（在“已生成面单”或“已揽收”状态下为 12 小时）后改为每小时一次，在“已生成面单”下连续七天无新动态后改为每 6 小时一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。
 

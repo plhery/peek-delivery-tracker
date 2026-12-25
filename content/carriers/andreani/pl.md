@@ -43,7 +43,7 @@ Nie możesz znaleźć numeru? Zobacz [jak znaleźć numer śledzenia](guide:find
 
 Oddziały i miasta w tabeli to tylko przykłady: w twojej historii zobaczysz punkty z własnej trasy. `C.a.b.a.` oznacza miasto Buenos Aires (*Ciudad Autónoma de Buenos Aires*).
 
-Peek pokazuje każdy wpis w oryginalnych hiszpańskich słowach Andreani, pod polskim etapem Peek. Wpis, którego Peek jeszcze nie zna, przejmuje etap nagłówka: każdy wpis pod `En camino` wyświetla się jako „W transporcie”. Peek usuwa z treści wpisów numery dokumentów tożsamości. Więcej w poradniku [co oznaczają statusy przesyłek](guide:tracking-statuses).
+Peek pokazuje każdy wpis pod polskim etapem Peek. Wpis, którego Peek jeszcze nie zna, przejmuje etap nagłówka: każdy wpis pod `En camino` wyświetla się jako „W transporcie”. Peek usuwa z treści wpisów numery dokumentów tożsamości. Więcej w poradniku [co oznaczają statusy przesyłek](guide:tracking-statuses).
 
 ## Jak Andreani doręcza w Argentynie
 
@@ -89,7 +89,7 @@ Po samych 15 cyfrach [Peek](/) nie rozpoznaje jednoznacznie Andreani. Wklej nume
 
 **Każdy inny numer.** Wybierz Andreani ręcznie: kliknij „Zmień”, a następnie znajdź Andreani w sekcji „Wszyscy przewoźnicy” lub przez wyszukiwarkę. Dla numerów zaczynających się od `36000`, `31000` lub `30000` pojawia się również w „Pasują do numeru”. Na dodanej już paczce użyj „Zmień przewoźnika”. Dla Andreani Peek przyjmuje od 6 do 30 liter i cyfr z co najmniej jedną cyfrą; dla innych ciągów informuje, że Andreani „nie wydaje takich numerów”.
 
-**Co pokazuje Peek.** Peek odczytuje bezpośrednio śledzenie Andreani — to samo zapytanie co strona Andreani. Dla każdego zdarzenia pokazuje hiszpański opis Andreani, etap (tabela wyżej), oddział i godzinę. Czasy Andreani podawane są w czasie Argentyny, który ma jedną strefę czasową bez czasu letniego; Peek przelicza je na strefę twojego urządzenia. Pokazuje najpóźniejszy dzień doręczenia obiecany przez Andreani, jeśli jest podany, a dla paczki czekającej w oddziale ten oddział i ostatni dzień odbioru.
+**Co pokazuje Peek.** Peek odczytuje bezpośrednio śledzenie Andreani — to samo zapytanie co strona Andreani. Dla każdego zdarzenia pokazuje etap (tabela wyżej), oddział i godzinę. Czasy Andreani podawane są w czasie Argentyny, który ma jedną strefę czasową bez czasu letniego; Peek przelicza je na strefę twojego urządzenia. Pokazuje najpóźniejszy dzień doręczenia obiecany przez Andreani, jeśli jest podany, a dla paczki czekającej w oddziale ten oddział i ostatni dzień odbioru.
 
 **Gdy Andreani nie odpowiada.** Peek pyta wtedy usługi śledzenia i pokazuje ich wpisy w ich własnym brzmieniu. Peek nie zna przekazań z Andreani do innego przewoźnika, więc śledzi paczkę w Andreani do końca.
 

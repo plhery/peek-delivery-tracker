@@ -28,7 +28,7 @@ Uwaga na długość: pole śledzenia na stronach krajowych meest.com i jego pols
 
 ## Meest śledzenie przesyłki: co znaczą statusy
 
-t.meest-group.com to strona po ukraińsku, ale każdy etap ma tam też wersję angielską, i to angielskie komunikaty pokazuje Peek. Pole śledzenia Meest ma przełącznik „Język statusu” z polskim, tyle że polskie statusy to dosłowne tłumaczenia z angielskiego, czasem mylące. Najczęstsze etapy, w kolejności, w jakiej spotyka je paczka:
+t.meest-group.com to strona po ukraińsku, ale każdy etap ma tam też wersję angielską. Pole śledzenia Meest ma przełącznik „Język statusu” z polskim, tyle że polskie statusy to dosłowne tłumaczenia z angielskiego, czasem mylące. Najczęstsze etapy, w kolejności, w jakiej spotyka je paczka:
 
 | Meest pisze | Co to znaczy dla ciebie |
 | --- | --- |

@@ -79,7 +79,7 @@ La pagina generale Contact di Landmark accetta solo richieste commerciali B2B e 
 
 [Peek](/) riconosce subito ogni codice `LTN` (con o senza `N1`) e legge anche i link di `track.landmarkglobal.com` o `landmarkglobal.com` contenenti `search=` o `trck=`. Se inserisci solo il riferimento d'ordine o di collo del negozio, premi «Cambia» e scegli Landmark Global.
 
-Peek interroga la pagina inglese di Landmark: vedi lo stato, le scansioni in inglese sulla mappa, il Paese di destinazione e il corriere finale con il suo numero. Non c'è una data di consegna prevista.
+Peek interroga la pagina inglese di Landmark: vedi lo stato, le scansioni sulla mappa, il Paese di destinazione e il corriere finale con il suo numero. Non c'è una data di consegna prevista.
 
 Quando il partner finale è supportato direttamente da Peek (come [Poste Italiane](carrier:poste-italiane), [bpost](carrier:bpost), [Evri](carrier:evri) o [UPS](carrier:ups)), la scheda può passare a «Consegna con …» non appena quel corriere pubblica scansioni più recenti (non avviene per ogni pacco). Finché risponde Landmark, Peek controlla **fino a ogni 10 minuti** — o **fino a ogni 2 minuti** dalle 6:00 del giorno di consegna (**fino a ogni 15 minuti** tramite i servizi universali) — con notifiche «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Nel giorno della consegna, dopo qualche ora senza novità, Peek controlla meno spesso. Dopo due giorni senza novità (o 12 ore su «Etichetta creata» o «Preso in carico»), controlla ogni ora. Peek non può contattare Landmark né il venditore per te.
 

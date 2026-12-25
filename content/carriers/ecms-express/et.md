@@ -44,7 +44,7 @@ ECMS-i jälgija palub sul esmalt läbida pildikontrolli („Security verificatio
 | `Shipment completed customs clearance process.` | Imporditoll lasi selle läbi. | „In transit“ |
 | `Shipment arrived at destination facility`, `Parcel at destination facility, ready for next step`, `Parcel Weight` | Sihtriigi keskuses, kus see kaalutakse ja ootab kohalikku vedajat. | „In transit“ |
 | `Shipment is tendering to third party carrier for final delivery.` | ECMS annab paki üle kohalikule vedajale, kes selle kohale toimetab. Alates sellest võib ilmuda tema number. | „In transit“ |
-| `Return to origin` | Probleem sihtkeskuses, mitte alati tagastus: Peeki koodis olevas ajaloos võttis kohalik vedaja paki järgmisel päeval üle ja tarne jätkus. | „Needs attention“ |
+| `Return to origin` | Probleem sihtkeskuses, mitte alati tagastus: Peeki koodis olevas ajaloos võttis kohalik vedaja paki järgmisel päeval üle ja tarne jätkus. | „Return in progress“ |
 | `Local carrier has accepted package for final delivery` | Kohalik vedaja on paki vastu võtnud. | „In transit“ |
 | `Shipment is in Transit within the carrier‘s network`, `Parcel in transit during last mile delivery` | Liigub kohaliku vedaja võrgustikus, nagu ECMS seda edasi annab. Teine rida võib hilisematel päevadel korduda. | „In transit“ |
 | `Shipment is out for delivery.` | Kättetoimetamisringil. | „Out for delivery“ |

@@ -80,7 +80,7 @@ Cât timp ai coletul deschis sau în ziua livrării cu notificările pornite, Pe
 
 ### Cum urmăresc un colet GOFO Italy cu un număr GFIT sau CIIT?
 
-Lipește numărul tău `GFIT` sau `CIIT` (13 sau 14 cifre) în caseta de mai sus sau introdu-l pe gofo.com. Peek arată etapa livrării păstrând liniile italiene de scanare ale GOFO — de exemplu, `Il corriere è fuori per la consegna` înseamnă în curs de livrare cu curierul.
+Lipește numărul tău `GFIT` sau `CIIT` (13 sau 14 cifre) în caseta de mai sus sau introdu-l pe gofo.com. Peek arată etapa livrării și fiecare scanare. La GOFO, `Il corriere è fuori per la consegna` înseamnă în curs de livrare cu curierul.
 
 ### Este GOFO Express Italy același lucru cu CIRRO Parcel Italy?
 

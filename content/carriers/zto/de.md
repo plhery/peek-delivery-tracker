@@ -3,7 +3,7 @@ title: ZTO Express Sendungsverfolgung: 中通快递-Nummer und Status
 description: ZTO-Express-Paket (中通快递) in China verfolgen: Aufbau der Sendungsnummern, Bedeutung von 已签收 und weiteren Status, Paketstationen, Laufzeiten und Kontakt.
 slug: zto-express-sendungsverfolgung
 published: 2026-11-21
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ZTO Express (`中通快递`, Zhongtong) ist ein chinesischer Expressdienst, der am 8. Mai 2002 in **Shanghai** gegründet wurde und 2025 insgesamt 38,52 Milliarden Pakete beförderte. Eine Sendungsnummer von ZTO Express gehört normalerweise zu einem Paket innerhalb **Festlandchinas** – häufig einer Online-Bestellung (seit 2008 transportiert ZTO Taobao-Pakete) auf dem Weg zu einer Adresse in China oder zum Sammellager eines Weiterleiters. Du kannst die Sendung auf dem [chinesischen Tracker von ZTO](https://www.zto.com/check) oder oben im Suchfeld verfolgen. Auslandssendungen der Gruppe laufen über ZTO International (`中通国际`) mit eigenen `771`-Nummern unter `ztoglobal.com`.
@@ -26,16 +26,16 @@ Leerzeichen stören in Peek nicht. Der eigene Tracker von ZTO nimmt bis zu 10 Nu
 
 ## Statusmeldungen von ZTO Express erklärt
 
-Jeder Scan trägt bei ZTO eine kurze chinesische Phasenbezeichnung, die Peek auf Englisch anzeigt, zwei davon auf Deutsch:
+Jeder Scan trägt bei ZTO eine kurze chinesische Phasenbezeichnung:
 
 | ZTO meldet | Peek zeigt | Peek-Status | Was das für dein Paket bedeutet |
 | --- | --- | --- | --- |
-| `已取件` | `Collected` | „Beim Paketdienst eingegangen“ | Ein ZTO-Kurier hat die Sendung beim Absender abgeholt. |
-| `已收件` | `Received` | „Beim Paketdienst eingegangen“ | Eine ZTO-Niederlassung hat das Paket entgegengenommen. |
+| `已取件` | `Vom Paketdienst abgeholt` | „Beim Paketdienst eingegangen“ | Ein ZTO-Kurier hat die Sendung beim Absender abgeholt. |
+| `已收件` | `Beim Paketdienst eingegangen` | „Beim Paketdienst eingegangen“ | Eine ZTO-Niederlassung hat das Paket entgegengenommen. |
 | `运输中` | `Unterwegs` | „Unterwegs“ | Unterwegs zwischen Sortierzentren und Niederlassungen von ZTO. |
 | `派件中` | `In Zustellung` | „In Zustellung“ | Ein ZTO-Zusteller hat das Paket auf seiner Tour dabei. |
-| `已代收` | `Held at a collection point for the recipient` | „Abholbereit“ | Eine Abholstelle wie eine Paketstation bewahrt das Paket zur Abholung auf. |
-| `已签收` | `Signed for` | „Zugestellt“ | Jemand hat quittiert (`签收`): du selbst, eine vertretungsberechtigte Person oder das Empfängerlager. |
+| `已代收` | `Abholbereit im Paketshop` | „Abholbereit“ | Eine Abholstelle wie eine Paketstation bewahrt das Paket zur Abholung auf. |
+| `已签收` | `Zugestellt` | „Zugestellt“ | Jemand hat quittiert (`签收`): du selbst, eine vertretungsberechtigte Person oder das Empfängerlager. |
 | `异常通知` | `Exception notice` | „Handlungsbedarf“ | ZTO meldet eine Störung. Peek zeigt nur die Kurzbezeichnung; der vollständige Satz steht im ZTO-Tracker. |
 
 Manche Scans bleiben auf Chinesisch. Mehr zu Versandphasen unter [Was Tracking-Status bedeuten](guide:tracking-statuses).
@@ -104,7 +104,7 @@ Als unverbindliche Richtwerte nennt ZTOs FAQ in der Regel Zustellung am nächste
 
 ### Was bedeutet „已签收“ im ZTO-Tracking?
 
-Quittiert empfangen: Peek zeigt `Signed for` und den Status „Zugestellt“. Unterschrieben haben kannst du, eine Empfangsstelle oder das Lager eines Weiterleiters. Davon zu unterscheiden ist `已代收` („Abholbereit“): Das Paket wartet in einer Station oder Annahmestelle auf deine Abholung.
+Quittiert empfangen: Peek zeigt den Status „Zugestellt“. Unterschrieben haben kannst du, eine Empfangsstelle oder das Lager eines Weiterleiters. Davon zu unterscheiden ist `已代收` („Abholbereit“): Das Paket wartet in einer Station oder Annahmestelle auf deine Abholung.
 
 ### Wie lautet die Telefonnummer von ZTO Express?
 

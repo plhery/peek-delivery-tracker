@@ -28,7 +28,7 @@ Ningún otro operador del catálogo de Peek usa estos formatos. Los espacios y l
 
 ## Estados de seguimiento de ECMS Express explicados
 
-En `ecmsglobal.com`, el localizador pide primero superar un control visual (*Security verification*: *Enter the characters shown below to continue tracking.*), resume el paquete con una de ocho etiquetas (desde *Shipment Information Received* hasta *Delivered* o *Exception*) y enumera los escaneos del más reciente al más antiguo con fecha, hora y lugar. Peek muestra cada evento con las palabras del registro de ECMS. Por orden de aparición:
+En `ecmsglobal.com`, el localizador pide primero superar un control visual (*Security verification*: *Enter the characters shown below to continue tracking.*), resume el paquete con una de ocho etiquetas (desde *Shipment Information Received* hasta *Delivered* o *Exception*) y enumera los escaneos del más reciente al más antiguo con fecha, hora y lugar. Por orden de aparición:
 
 | Registro de ECMS | Qué significa para tu envío | Peek muestra |
 | --- | --- | --- |
@@ -44,7 +44,7 @@ En `ecmsglobal.com`, el localizador pide primero superar un control visual (*Sec
 | `Shipment completed customs clearance process.` | La aduana de importación ha autorizado la salida del paquete. | «En tránsito» |
 | `Shipment arrived at destination facility`, `Parcel at destination facility, ready for next step`, `Parcel Weight` | En la instalación de destino, donde se pesa y aguarda al transportista local. | «En tránsito» |
 | `Shipment is tendering to third party carrier for final delivery.` | ECMS está entregando el paquete al transportista local encargado del reparto final; su código puede mostrarse a partir de aquí. | «En tránsito» |
-| `Return to origin` | Incidencia anotada en la planta de destino, no siempre una devolución definitiva: en un historial recogido por el código de Peek, el transportista local aceptó el paquete al día siguiente y completó la entrega. | «Requiere atención» |
+| `Return to origin` | Incidencia anotada en la planta de destino, no siempre una devolución definitiva: en un historial recogido por el código de Peek, el transportista local aceptó el paquete al día siguiente y completó la entrega. | «Devolución en curso» |
 | `Local carrier has accepted package for final delivery` | El transportista local ya tiene el paquete. | «En tránsito» |
 | `Shipment is in Transit within the carrier‘s network`, `Parcel in transit during last mile delivery` | Movimiento por la red del operador local retransmitido por ECMS (la segunda línea puede repetirse en días sucesivos). | «En tránsito» |
 | `Shipment is out for delivery.` | En reparto hacia tu dirección. | «En reparto» |

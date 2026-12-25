@@ -18,7 +18,7 @@ Tredici cifre sono usate anche da altri corrieri — tra cui DPD France, Ukrposh
 
 ## Cosa significano gli stati di tracciamento Econt
 
-Il sito `econt.com` si apre in bulgaro (`Проследи пратка`) con selettore per l'inglese (`Track a shipment`). Ecco le diciture inglesi delle scansioni mostrate da Peek, nell'ordine tipico del trasporto:
+Il sito `econt.com` si apre in bulgaro (`Проследи пратка`) con selettore per l'inglese (`Track a shipment`). Ecco le diciture inglesi delle scansioni, nell'ordine tipico del trasporto:
 
 | Stato Econt | Cosa significa per il tuo pacco | Peek mostra |
 | --- | --- | --- |
@@ -77,7 +77,7 @@ Gli orari sono letti sul fuso di Sofia (`Europe/Sofia`, `UTC+2` d'inverno e `UTC
 
 ### Posso seguire una spedizione Econt senza conoscere il bulgaro?
 
-Sì: Peek mostra le scansioni Econt con le diciture inglesi della tabella qui sopra e traduce lo stato generale in italiano. Anche `econt.com` ha una versione inglese sotto `Track a shipment`.
+Sì: Peek traduce lo stato generale in italiano. Anche `econt.com` ha una versione inglese sotto `Track a shipment`.
 
 ### Quanto impiega Econt a consegnare in Bulgaria?
 

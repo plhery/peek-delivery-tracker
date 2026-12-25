@@ -23,7 +23,7 @@ Se DPD risponde `Não encontrámos resultados para …` («non abbiamo trovato r
 
 ## Cosa significano gli stati di tracciamento di DPD Portugal
 
-Il tracking di DPD si apre in portoghese e offre anche una versione inglese e una francese. Peek mostra le diciture portoghesi. Nell'ordine in cui compaiono di solito:
+Il tracking di DPD si apre in portoghese e offre anche una versione inglese e una francese. Ecco le diciture portoghesi, nell'ordine in cui compaiono di solito:
 
 | DPD scrive | Cosa significa per te |
 | --- | --- |

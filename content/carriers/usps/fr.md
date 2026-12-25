@@ -33,7 +33,7 @@ USPS rédige son suivi en anglais. Ces libellés, expliqués dans l’aide d’U
 | --- | --- | --- |
 | `Merchant Order Receipt Notification` | Avis électronique de la boutique confirmant ta commande, avant tout scan d’USPS. | « Étiquette créée » |
 | `Shipping Label Created, USPS Awaiting Item` | Étiquette créée par l’expéditeur, colis pas encore remis à USPS. Vois avec la boutique. | « Étiquette créée » |
-| `Picked Up by Shipping Partner, USPS Awaiting Item` | Un partenaire détient le colis et va le remettre à USPS ; la date prévue apparaît après réception par USPS. | « Étiquette créée » |
+| `Picked Up by Shipping Partner, USPS Awaiting Item` | Un partenaire détient le colis et va le remettre à USPS ; la date prévue apparaît après réception par USPS. | « Pris en charge » |
 | `USPS in Possession of Item` | USPS a reçu ou collecté le colis. Rien à faire. | « Pris en charge » |
 | `Arrived at USPS Facility` | En tri ou en route vers le bureau distributeur ; peut se répéter au même endroit ou sur plusieurs jours. | « En transit » |
 | `Arrived at Post Office` | Au bureau distributeur, préparé pour la tournée d’aujourd’hui ou du prochain jour ouvré postal. | « En transit » |
@@ -45,7 +45,7 @@ USPS rédige son suivi en anglais. Ces libellés, expliqués dans l’aide d’U
 | `Available for Pickup` | À retirer au bureau de poste dès le prochain jour ouvré. | « Prêt à être retiré » |
 | `Alert` | Retard lié à la météo ou à un autre incident. | « À vérifier » |
 
-Avec `Available for Pickup`, aucune nouvelle livraison ne se réserve selon USPS : retrait au guichet avec pièce d’identité avec photo. `Notice Left (No Secure Location Available)` indique l’absence d’endroit sûr et le retour au bureau, sans second passage automatique. `Insufficient Address` et `No Such Number` signifient un retour à l’expéditeur, qui doit réexpédier à ses frais (« Tentative de livraison » dans Peek). À l’international, `Attempted Delivery Abroad` signale un échec de remise par la poste locale (« Tentative de livraison »), `Held at Delivery Depot/Delivery Office` un dépôt au bureau local affiché quelques minutes après l’arrivée (« Prêt à être retiré »), et `Payment of charges - Item being held, addressee being notified` une retenue jusqu’au règlement des frais d’importation par le destinataire averti (« À la douane »).
+Avec `Available for Pickup`, aucune nouvelle livraison ne se réserve selon USPS : retrait au guichet avec pièce d’identité avec photo. `Notice Left (No Secure Location Available)` indique l’absence d’endroit sûr et le retour au bureau, sans second passage automatique. `Insufficient Address` et `No Such Number` signifient un retour à l’expéditeur, qui doit réexpédier à ses frais (« Tentative de livraison » dans Peek). À l’international, `Attempted Delivery Abroad` signale un échec de remise par la poste locale (« Tentative de livraison »), `Held at Delivery Depot/Delivery Office` l’arrivée au bureau de distribution local, souvent avant la première tournée (« En transit », puis « Prêt à être retiré » après une tentative de livraison), et `Payment of charges - Item being held, addressee being notified` une retenue jusqu’au règlement des frais d’importation par le destinataire averti (« À la douane »).
 
 Chaque scan est horodaté à l’heure locale du lieu où il a eu lieu.
 

@@ -3,7 +3,7 @@ title: CACESA Sendungsverfolgung: Zoll, Status und Zustellung
 description: Verfolge ein CACESA-Paket nach Spanien oder Portugal: welche Nummer gilt, was die Status bedeuten, Zollzahlung, wer zustellt und Kontakt zu CACESA.
 slug: cacesa-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 CACESA (Compañía Auxiliar al Cargo Express, S.A.) ist ein Zollagent mit Sitz in Madrid für Online-Bestellungen aus China nach Spanien und Portugal: Das Unternehmen nimmt die Sendungen an mehreren Flughäfen entgegen, erledigt die Zollabfertigung und übergibt sie an den Zustelldienst. CACESA liefert selbst keine Pakete aus. Verfolge eine Sendung auf der [Tracking-Seite von CACESA](https://www.cacesa.com/en/tracking) mit der Sendungsnummer aus dem Shop oder füge die Nummer oben in das Feld ein.
@@ -89,7 +89,7 @@ CACESA hat weder eine portugiesische Website noch ein Büro in Portugal; für Sp
 
 [Peek](/) verfolgt über 5500 Paketdienste, ordnet aber kein Nummernformat direkt CACESA zu. Füge deine Nummer ein und wähle CACESA über „Ändern“, oder füge einen cacesa.com-Tracking-Link ein (`/en/tracking` oder `/es/seguimiento` mit `busqueda=`), womit jede Nummer direkt CACESA zugeordnet wird. `CNESP`- und `CNPRT`-Nummern erkennen sofort [Ecoscooting](carrier:ecoscooting).
 
-Peek zeigt die englischen Statustexte von CACESA unverändert an, liest die Zeiten in Madrider Ortszeit und rechnet sie in deine Zeitzone um (am Ende des Verlaufs steht „Uhrzeiten in deiner Zeitzone:“ mit ihrem Namen). Ein Zustell-Eintrag erscheint als zugestellt, `Start Custom clearance Process` als Zollschritt und die Freigabe im grünen Kanal als Weitertransport; Zollbeträge zeigt Peek nicht an und Zahlungen sind darüber nicht möglich. Da CACESA keine Orte übermittelt, gibt es keine Kartenpunkte, ebenso wenig Lieferprognose, Gewicht, Absender oder Empfänger.
+Peek liest die Zeiten von CACESA in Madrider Ortszeit und rechnet sie in deine Zeitzone um (am Ende des Verlaufs steht „Uhrzeiten in deiner Zeitzone:“ mit ihrem Namen). Ein Zustell-Eintrag erscheint als zugestellt, `Start Custom clearance Process` als Zollschritt und die Freigabe im grünen Kanal als Weitertransport; Zollbeträge zeigt Peek nicht an und Zahlungen sind darüber nicht möglich. Da CACESA keine Orte übermittelt, gibt es keine Kartenpunkte, ebenso wenig Lieferprognose, Gewicht, Absender oder Empfänger.
 
 Weil CACESA den Zustelldienst nicht nennt, läuft das Paket unter derselben Nummer weiter. Peek kann es nur weiterverfolgen, wenn diese Nummer eindeutig zu einem anderen Paketdienst passt: [Ecoscooting](carrier:ecoscooting) für `CNESP` und `CNPRT`, für eine Postnummer die Post des Landes, in dem Peek dich verortet (Region des Telefons oder Land der Verbindung auf peektracker.com), etwa [Correos](carrier:correos-spain) in Spanien oder [CTT](carrier:ctt) in Portugal, oder [CTT Express](carrier:ctt-express) für eigene Nummern. `CNES`- und `LP`-Nummern werden nicht weitergereicht.
 

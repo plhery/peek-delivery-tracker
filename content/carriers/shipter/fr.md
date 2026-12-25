@@ -3,7 +3,7 @@ title: Suivi Shipter : numéros H3 de Corée du Sud et statuts
 description: Suis un colis aérien international Shipter (H3 Networks) depuis la Corée du Sud : formats H3...KR, relais locaux, statuts et liens de suivi.
 slug: suivi-shipter
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-26
 ---
 
 Shipter, exploité par **H3 NETWORKS Co., Ltd.** en Corée du Sud, expédie des colis B2B et B2C depuis la Corée vers plus de **100 pays** via plus de 40 filières logistiques, sur un réseau aérien reliant plus de 25 aéroports chaque semaine ([shipter.kr](https://www.shipter.kr/)). Son offre B2B couvre le transport, la douane et l’entreposage ; son offre B2C couvre la livraison à l’étranger, le dédouanement et le dernier kilomètre. Amazon Korea l’a retenu comme partenaire logistique officiel dans son réseau SPN (*Service Provider Network*), l’entreprise est enregistrée comme transporteur sur eBay, Kogan et Allegro, son suivi est relié à AfterShip et 17TRACK et elle opère aussi comme partenaire d’envois d’influenceurs.
@@ -52,7 +52,7 @@ Shipter expédie les colis par avion depuis la Corée du Sud puis les remet à u
 
 Colle ton numéro `H3...KR`, ou un lien `shipter.kr/tracking/...` ou `shiptertracking.com/trackingResult/...`, dans Peek. Pour un numéro de 11 ou 12 caractères, Peek interroge uniquement Shipter. Il affiche « Shipter a ce colis. » dès que Shipter répond. Si Peek attribue un autre transporteur, appuie sur « Changer » lors de l’ajout ou « Changer de transporteur » sur la fiche du colis, puis choisis Shipter.
 
-Peek lit le suivi Shipter via l’[adaptateur Shipter open source de universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/shipter) et réessaie après une erreur réseau. Il affiche le libellé anglais de chaque scan avec le dépôt ou le lieu nommé, ainsi que l’heure de livraison. Shipter transmet ses horaires avec un décalage GMT et Peek les affiche à l’heure de ton appareil ; une heure sans décalage reste affichée telle que Shipter la fournit.
+Peek lit le suivi Shipter via l’[adaptateur Shipter open source de universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/shipter) et réessaie après une erreur réseau. Il affiche chaque scan avec le dépôt ou le lieu nommé, ainsi que l’heure de livraison. Shipter transmet ses horaires avec un décalage GMT et Peek les affiche à l’heure de ton appareil ; une heure sans décalage reste affichée telle que Shipter la fournit.
 
 Peek traduit les scans Shipter en étapes claires : « Étiquette créée » pour la pré-annonce avant enlèvement, « Pris en charge » dès que Shipter scanne le colis en Corée, « En transit » pour le départ du vol, l’arrivée à l’aéroport, le dédouanement et les transferts locaux, « En livraison » quand le livreur local entame sa tournée, et « Livré » à la fin. Les avis tardifs du partenaire local (`Shipping information received` et `Your parcel will be entrusted to last mile...`) restent dans l’historique sans faire reculer le colis d’étape.
 

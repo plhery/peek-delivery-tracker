@@ -28,7 +28,7 @@ Nessun altro corriere nel catalogo di Peek adotta questi schemi. Spazi e minusco
 
 ## Stati del tracciamento ECMS Express spiegati
 
-Su `ecmsglobal.com` il tracker chiede prima di superare una verifica visiva (*Security verification*: *Enter the characters shown below to continue tracking.*), poi riassume la spedizione con una di otto etichette (da *Shipment Information Received* a *Delivered* o *Exception*) ed elenca le scansioni dalla più recente alla più vecchia con data, ora e luogo. Peek mostra ogni scansione con le parole registrate nella scheda di ECMS. Nell'ordine del percorso:
+Su `ecmsglobal.com` il tracker chiede prima di superare una verifica visiva (*Security verification*: *Enter the characters shown below to continue tracking.*), poi riassume la spedizione con una di otto etichette (da *Shipment Information Received* a *Delivered* o *Exception*) ed elenca le scansioni dalla più recente alla più vecchia con data, ora e luogo. Nell'ordine del percorso:
 
 | Scheda ECMS | Cosa significa per te | Peek mostra |
 | --- | --- | --- |
@@ -44,7 +44,7 @@ Su `ecmsglobal.com` il tracker chiede prima di superare una verifica visiva (*Se
 | `Shipment completed customs clearance process.` | Lo sdoganamento d'importazione è concluso; il pacco prosegue. | «In transito» |
 | `Shipment arrived at destination facility`, `Parcel at destination facility, ready for next step`, `Parcel Weight` | Arrivato al centro nel Paese di destinazione, pesato e in attesa del corriere locale. | «In transito» |
 | `Shipment is tendering to third party carrier for final delivery.` | ECMS sta affidando il pacco al corriere locale per il recapito finale; da qui può comparire il suo codice. | «In transito» |
-| `Return to origin` | Anomalia registrata al centro di destinazione, non sempre un vero reso: in uno storico conservato dal codice di Peek, il corriere locale ha preso in carico il pacco il giorno seguente portando a termine la consegna. | «Da controllare» |
+| `Return to origin` | Anomalia registrata al centro di destinazione, non sempre un vero reso: in uno storico conservato dal codice di Peek, il corriere locale ha preso in carico il pacco il giorno seguente portando a termine la consegna. | «Restituzione in corso» |
 | `Local carrier has accepted package for final delivery` | Il corriere locale ha preso in carico il pacco. | «In transito» |
 | `Shipment is in Transit within the carrier‘s network`, `Parcel in transit during last mile delivery` | Avanzamento nella rete del corriere locale ritrasmesso da ECMS (la seconda voce può ripetersi nei giorni successivi). | «In transito» |
 | `Shipment is out for delivery.` | In uscita per la consegna. | «In consegna» |

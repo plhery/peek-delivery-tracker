@@ -24,7 +24,7 @@ Un code inconnu du suivi renvoie `Paquete no encontrado` (« Colis introuvable �
 
 La page de suivi Quick Rabbit s’ouvre en espagnol (l’anglais et le chinois sont également disponibles). Voici ses libellés espagnols, avec la ligne anglaise et le statut affiché par Peek pour chacun, à peu près dans l’ordre où un colis les traverse :
 
-| Ce qu’indique Quick Rabbit | Dans Peek : ligne, statut | Ce que cela signifie pour vous |
+| Ce qu’indique Quick Rabbit | Ligne en anglais, statut dans Peek | Ce que cela signifie pour vous |
 | --- | --- | --- |
 | `Documentado`, `Creado` | `Documented`, `Created` : Étiquette créée | La boutique a enregistré le colis. Quick Rabbit ne l’a pas encore en main. |
 | `Ingresó a Centro de Clasificación`, `Salió de Centro de Clasificación` | `Entered Sorting Center`, `Left Sorting Center` : En transit | Entré puis sorti du centre de tri Quick Rabbit. |
@@ -43,7 +43,7 @@ La page de suivi Quick Rabbit s’ouvre en espagnol (l’anglais et le chinois s
 | `Potencialmente perdido` | `Under investigation` : À vérifier | Quick Rabbit vérifie où se trouve le colis. Il peut toujours être en cours d’acheminement. |
 | `Paquete perdido`, `No localizado` | `Lost Package`, `Not located` : À vérifier | Perdu, ou introuvable à l’endroit prévu. |
 | `Incidencia logística` | `Logistics incident` : À vérifier | Un incident de livraison. La note de Quick Rabbit indique « Puede solicitar el reembolso » (vous pouvez demander un remboursement) pendant que son équipe examine le dossier. |
-| `Preparado para Devolución`, `Devolución tras intentos estándar`, `Devuelto al Remitente` | `Prepared for Return`, `Return after standard attempts` : En retour vers l’expéditeur ; `Returned to Sender` : Retourné à l’expéditeur | En retour vers la boutique, par exemple après les tentatives prévues, puis revenu chez l’expéditeur. |
+| `Preparado para Devolución`, `Devolución tras intentos estándar`, `Devuelto al Remitente` | `Prepared for Return`, `Return after standard attempts` : Retour en cours ; `Returned to Sender` : Retourné à l’expéditeur | En retour vers la boutique, par exemple après les tentatives prévues, puis revenu chez l’expéditeur. |
 
 Certaines lignes se contentent de consigner un événement : `Cliente Solicitó Cambio de Dirección` (vous avez demandé un changement d’adresse), `No Se Pudo Contactar al Cliente` (Quick Rabbit n’a pas réussi à vous joindre), `Almacén - Esperando Gestión de Cliente` (retenu à l’entrepôt en attendant que le service client règle un incident). `Primer Intento de Entrega desde Almacén` indique qu’une tentative a été programmée, pas son résultat. Peek affiche ces lignes sans modifier le statut du colis.
 
@@ -80,7 +80,7 @@ Le formulaire de la page de contact est réservé aux professionnels demandant u
 
 [Peek](/) reconnaît un numéro Quick Rabbit à sa forme : `PKG`, trois chiffres, la date à huit chiffres et neuf chiffres, ou le code plus long `PKG…ES…`, en majuscules ou minuscules, espaces acceptés. Une référence `WT` de 16 chiffres ne suffit pas à elle seule : Peek interroge Quick Rabbit et affiche « Quick Rabbit a ce colis. » lorsqu’il reconnaît le numéro ; sinon, Peek consulte aussi des services de suivi et continue de vérifier après l’ajout du colis. Pour une référence d’un autre format, collez-la tout de même (Peek suit plus de 5 500 transporteurs), appuyez sur « Changer » et sélectionnez Quick Rabbit. Pour une référence, Peek affiche ensuite le code `PKG` sous « Quick Rabbit le suit sous le numéro ». Un lien de suivi Quick Rabbit contenant `ref=` fonctionne également.
 
-Peek lit directement le suivi de Quick Rabbit : le statut, l’historique dans les libellés anglais ci-dessus et l’heure de livraison, interprétés à l’heure de Madrid et affichés dans le fuseau horaire de votre appareil. Quick Rabbit n’indiquant pas de lieux, il n’y a pas de carte. Peek ne transfère pas le colis à Citibox : les étapes en consigne proviennent des propres lignes de Quick Rabbit.
+Peek lit directement le suivi de Quick Rabbit : le statut, l’historique et l’heure de livraison, interprétés à l’heure de Madrid et affichés dans le fuseau horaire de votre appareil. Quick Rabbit n’indiquant pas de lieux, il n’y a pas de carte. Peek ne transfère pas le colis à Citibox : les étapes en consigne proviennent des propres lignes de Quick Rabbit.
 
 Tant que le colis est ouvert dans Peek, ou le jour de sa livraison si les notifications sont activées, Peek vérifie le suivi jusqu’à toutes les 10 minutes, et jusqu’à toutes les 2 minutes à partir de 6 h (heure de Madrid) le jour où Quick Rabbit scanne le colis en cours de livraison, tant que le suivi de Quick Rabbit répond (via les services de suivi seuls, toutes les heures, toutes les 3 heures après un jour sans nouvelle et jusqu’à toutes les 15 minutes ce jour-là) ; sinon toutes les heures. Le jour de la livraison, après quelques heures sans nouvelles, Peek vérifie moins souvent. Après deux jours sans nouvelles (12 heures tant que le colis affiche encore « Étiquette créée » ou « Pris en charge »), Peek vérifie toutes les heures, et après sept jours sans nouvelles à l’étape « Étiquette créée », toutes les 6 heures. Lorsque les notifications du colis sont désactivées et que personne n'a ouvert Peek ni son lien depuis une heure, Peek le vérifie toutes les 6 heures, même en cours de livraison.
 

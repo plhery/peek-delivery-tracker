@@ -21,7 +21,7 @@ Le format seul ne prouve pas que le colis appartient à ZTO International : ZTO 
 
 ## Signification des statuts de suivi ZTO International
 
-Chaque scan comporte une ligne en chinois et, la plupart du temps, une ligne en anglais, que Peek affiche.
+Chaque scan comporte une ligne en chinois et, la plupart du temps, une ligne en anglais.
 
 **Colis au départ de Chine.** Les lignes après la douane d’exportation correspondent au réseau de ZTO au Cambodge :
 

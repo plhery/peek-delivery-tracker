@@ -26,16 +26,16 @@ Espaços não interferem no Peek. O rastreador oficial da ZTO aceita até 10 có
 
 ## Status de rastreamento da ZTO Express explicados
 
-Cada movimentação traz uma etapa curta em chinês. O Peek mostra essa etapa em inglês, exceto duas, que mostra em português:
+Cada movimentação traz uma etapa curta em chinês:
 
 | A ZTO mostra | O Peek exibe | Etapa no Peek | O que significa |
 | --- | --- | --- | --- |
-| `已取件` | "Collected" | Recebida pela transportadora | Um entregador da ZTO coletou o pacote com o remetente. |
-| `已收件` | "Received" | Recebida pela transportadora | Uma unidade da ZTO deu entrada na encomenda. |
-| `运输中` | "Em trânsito" | Em trânsito | Em deslocamento entre hubs e filiais da ZTO. |
+| `已取件` | "Coletada pela transportadora" | Recebida pela transportadora | Um entregador da ZTO coletou o pacote com o remetente. |
+| `已收件` | "Recebida pela transportadora" | Recebida pela transportadora | Uma unidade da ZTO deu entrada na encomenda. |
+| `运输中` | "A caminho" | Em trânsito | Em deslocamento entre hubs e filiais da ZTO. |
 | `派件中` | "Saiu para entrega" | Saiu para entrega | O entregador está com o pacote em rota. |
-| `已代收` | "Held at a collection point for the recipient" | Pronta para retirada | Um ponto de coleta, como uma estação de encomendas, guardou o pacote para você retirar. |
-| `已签收` | "Signed for" | Entregue | Alguém assinou o recebimento (`签收`): você, um representante ou o galpão de destino. |
+| `已代收` | "Disponível em um ponto de retirada" | Pronta para retirada | Um ponto de coleta, como uma estação de encomendas, guardou o pacote para você retirar. |
+| `已签收` | "Entregue" | Entregue | Alguém assinou o recebimento (`签收`): você, um representante ou o galpão de destino. |
 | `异常通知` | "Exception notice" | Precisa de atenção | A ZTO registrou uma ocorrência. O Peek exibe só a etapa; o próprio rastreador da ZTO traz o texto completo. |
 
 Algumas leituras ficam em chinês.
@@ -102,7 +102,7 @@ Em condições normais, no dia seguinte dentro da mesma província e entre Jiang
 
 ### O que significa 已签收 no rastreamento da ZTO?
 
-Significa assinado/entregue: no Peek aparece como "Signed for", na etapa "Entregue". Você, alguém em seu nome ou o galpão de um redirecionador assinou o recebimento. Já `已代收` é diferente: indica que um ponto de coleta, como uma estação de encomendas, guardou o pacote para retirada.
+Significa assinado/entregue: no Peek aparece como "Entregue". Você, alguém em seu nome ou o galpão de um redirecionador assinou o recebimento. Já `已代收` é diferente: indica que um ponto de coleta, como uma estação de encomendas, guardou o pacote para retirada.
 
 ### Qual é o telefone da ZTO Express?
 

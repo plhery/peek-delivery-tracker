@@ -3,7 +3,7 @@ title: Swiss Post śledzenie przesyłek: paczki ze Szwajcarii
 description: Śledzenie przesyłek Swiss Post (poczta szwajcarska): format numeru, znaczenie statusów, doręczenie w Polsce, cło i VAT ze Szwajcarii, kontakt oraz Peek.
 slug: poczta-szwajcarska-sledzenie
 published: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 Swiss Post (Die Post po niemiecku, La Poste po francusku, La Posta po włosku) to narodowy operator pocztowy Szwajcarii obsługujący także Liechtenstein. Ten poradnik przygotowaliśmy przede wszystkim dla osób czekających w Polsce na przesyłkę ze Szwajcarii; niżej omawiamy też zasady odbioru na terenie Szwajcarii. Status sprawdzisz bezpłatnie na stronie [Track consignments w serwisie post.ch](https://www.post.ch/en/receiving-mail/track-consignments) (po angielsku, niemiecku, francusku lub włosku) albo wklejając numer w pole powyżej. Numer przesyłki przekazuje nadawca lub sklep internetowy w potwierdzeniu wysyłki.
@@ -21,7 +21,7 @@ Numer najlepiej skopiować zamiast przepisywać ręcznie – jedna błędna, bra
 
 ## Statusy Swiss Post: co oznaczają po polsku
 
-Na stronie `post.ch` zdarzenia wyświetlają się w wybranym języku (angielskim, niemieckim, francuskim lub włoskim; w Peek po polsku zobaczysz wersję angielską). Najważniejsze angielskie komunikaty w typowej kolejności:
+Na stronie `post.ch` zdarzenia wyświetlają się w wybranym języku (angielskim, niemieckim, francuskim lub włoskim). Najważniejsze angielskie komunikaty w typowej kolejności:
 
 | Komunikat Swiss Post | Co oznacza dla ciebie |
 | --- | --- |

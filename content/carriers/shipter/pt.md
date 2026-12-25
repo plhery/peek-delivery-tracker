@@ -3,7 +3,7 @@ title: Rastreio Shipter: números H3 da Coreia do Sul e estados
 description: Acompanha encomendas aéreas internacionais Shipter (H3 Networks) da Coreia do Sul: códigos H3...KR, entregas locais, estados e ligações.
 slug: rastreio-shipter
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-26
 ---
 
 A Shipter, operada pela **H3 NETWORKS Co., Ltd.** na Coreia do Sul, expede encomendas B2B e B2C a partir da Coreia para mais de **100 países** através de mais de 40 canais logísticos, numa rede aérea que liga mais de 25 aeroportos todas as semanas ([shipter.kr](https://www.shipter.kr/)). O seu serviço B2B cobre transporte, alfândega e armazenagem; o serviço B2C cobre entrega no estrangeiro, alfândega e última milha. A Amazon Korea escolheu-a como parceira logística oficial na sua rede SPN (*Service Provider Network*), está registada como transportadora no eBay, Kogan e Allegro, o seu rastreio está ligado à AfterShip e à 17TRACK e atua ainda como parceira de envios para influenciadores.
@@ -52,7 +52,7 @@ A Shipter envia as encomendas por via aérea a partir da Coreia do Sul e entrega
 
 Cola o teu código `H3...KR`, ou uma ligação `shipter.kr/tracking/...` ou `shiptertracking.com/trackingResult/...`, no Peek. Para um código de 11 ou 12 caracteres, o Peek consulta apenas a Shipter. Mostra «Shipter tem esta encomenda.» assim que a Shipter responde. Se o Peek indicar outra transportadora, toca em «Alterar» ao adicionar ou em «Alterar transportadora» na página da encomenda e escolhe Shipter.
 
-O Peek lê o rastreio da Shipter através do [adaptador Shipter em código aberto no universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/shipter) e volta a tentar em caso de erro de rede. Mostra o texto em inglês de cada registo com o depósito ou local indicado e a hora de entrega. A Shipter indica as horas com desfasamento GMT e o Peek apresenta-as na hora do teu dispositivo; uma hora sem desfasamento é apresentada tal como a Shipter a fornece.
+O Peek lê o rastreio da Shipter através do [adaptador Shipter em código aberto no universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/shipter) e volta a tentar em caso de erro de rede. Mostra cada registo com o depósito ou local indicado e a hora de entrega. A Shipter indica as horas com desfasamento GMT e o Peek apresenta-as na hora do teu dispositivo; uma hora sem desfasamento é apresentada tal como a Shipter a fornece.
 
 O Peek traduz os registos da Shipter em etapas claras: «Etiqueta criada» para o pré-aviso antes da recolha, «Aceite pela transportadora» assim que a Shipter regista a encomenda na Coreia, «Em trânsito» para partida de voo, chegada ao aeroporto, libertação aduaneira e transferências locais, «Em distribuição» quando o estafeta local inicia a rota e «Entregue» na conclusão. Avisos tardios do parceiro local (`Shipping information received` e `Your parcel will be entrusted to last mile...`) ficam no histórico sem fazer recuar a encomenda.
 

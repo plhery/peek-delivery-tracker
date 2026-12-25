@@ -30,12 +30,12 @@ Chaque scan comporte un court intitulé d'étape en chinois :
 
 | ZTO écrit | Peek affiche | Étape dans Peek | Ce que cela signifie pour votre colis |
 | --- | --- | --- | --- |
-| `已取件` | `Collected` | « Pris en charge » | Un coursier ZTO a récupéré le colis chez l'expéditeur. |
-| `已收件` | `Received` | « Pris en charge » | Une agence ZTO a enregistré le colis. |
+| `已取件` | `Récupéré par le transporteur` | « Pris en charge » | Un coursier ZTO a récupéré le colis chez l'expéditeur. |
+| `已收件` | `Pris en charge par le transporteur` | « Pris en charge » | Une agence ZTO a enregistré le colis. |
 | `运输中` | `En transit` | « En transit » | En cours d'acheminement entre les centres de tri et agences ZTO. |
 | `派件中` | `En livraison` | « En livraison » | Un livreur ZTO a le colis en tournée. |
-| `已代收` | `Held at a collection point for the recipient` | « Prêt à être retiré » | Un point de retrait (comme une station de quartier) garde le colis pour vous. |
-| `已签收` | `Signed for` | « Livré » | Quelqu'un a réceptionné le colis (`签收`) : vous, un tiers pour vous ou l'entrepôt destinataire. |
+| `已代收` | `Prêt à être retiré en point relais` | « Prêt à être retiré » | Un point de retrait (comme une station de quartier) garde le colis pour vous. |
+| `已签收` | `Livré` | « Livré » | Quelqu'un a réceptionné le colis (`签收`) : vous, un tiers pour vous ou l'entrepôt destinataire. |
 | `异常通知` | `Exception notice` | « À vérifier » | ZTO a signalé une anomalie. Peek n'affiche que le nom de l'étape ; le traceur de ZTO contient la phrase complète. |
 
 Certains scans restent en chinois. Plus de repères dans [que signifient les statuts de suivi](guide:tracking-statuses).
@@ -104,7 +104,7 @@ D'après la FAQ de ZTO (délais indicatifs), un colis arrive en général le len
 
 ### Que veulent dire « 已签收 » et « 已代收 » sur le suivi ZTO ?
 
-« 已签收 » signifie réceptionné contre signature (`Signed for`, étape « Livré » dans Peek) : vous, un proche, l'accueil ou l'entrepôt du transitaire en Chine a signé. « 已代收 » (`Held at a collection point for the recipient`, étape « Prêt à être retiré ») indique que le colis attend dans une station ou un point de retrait.
+« 已签收 » signifie réceptionné contre signature (étape « Livré » dans Peek) : vous, un proche, l'accueil ou l'entrepôt du transitaire en Chine a signé. « 已代收 » (étape « Prêt à être retiré ») indique que le colis attend dans une station ou un point de retrait.
 
 ### Comment contacter ZTO Express et que faire sans code de consigne ?
 

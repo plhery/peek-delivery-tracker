@@ -3,7 +3,7 @@ title: Tracciamento Shipter: codici H3 dalla Corea del Sud
 description: Traccia pacchi aerei internazionali Shipter (H3 Networks) dalla Corea del Sud: numeri H3...KR, consegne locali, stati e link di tracciamento.
 slug: tracciamento-shipter
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-26
 ---
 
 Shipter, gestito da **H3 NETWORKS Co., Ltd.** in Corea del Sud, spedisce pacchi B2B e B2C dalla Corea verso oltre **100 paesi** attraverso più di 40 canali logistici, su una rete aerea che collega oltre 25 aeroporti ogni settimana ([shipter.kr](https://www.shipter.kr/)). Il servizio B2B copre trasporto, dogana e magazzinaggio; quello B2C copre consegna all’estero, dogana e ultimo miglio. Amazon Korea lo ha scelto come partner logistico ufficiale nella propria rete SPN (*Service Provider Network*), è registrato come corriere su eBay, Kogan e Allegro, il suo tracciamento è collegato a AfterShip e 17TRACK e opera anche come partner per spedizioni destinate a influencer.
@@ -52,7 +52,7 @@ Shipter spedisce i pacchi via aerea dalla Corea del Sud e li affida a un corrier
 
 Incolla il codice `H3...KR` oppure un link `shipter.kr/tracking/...` o `shiptertracking.com/trackingResult/...` in Peek. Per un codice di 11 o 12 caratteri, Peek interroga solo Shipter. Mostra «Shipter ha questo pacco.» appena Shipter risponde. Se Peek indica un altro corriere, tocca «Cambia» mentre aggiungi il pacco oppure «Cambia corriere» nella sua pagina e seleziona Shipter.
 
-Peek legge il tracciamento Shipter tramite l’[adattatore open source Shipter di universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/shipter) e riprova in caso di errore di rete. Mostra il testo inglese di ogni scansione con il deposito o il luogo indicato e l’orario di consegna. Shipter fornisce gli orari con offset GMT e Peek li mostra con l’ora del tuo dispositivo; un orario senza offset resta come indicato da Shipter.
+Peek legge il tracciamento Shipter tramite l’[adattatore open source Shipter di universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/shipter) e riprova in caso di errore di rete. Mostra ogni scansione con il deposito o il luogo indicato e l’orario di consegna. Shipter fornisce gli orari con offset GMT e Peek li mostra con l’ora del tuo dispositivo; un orario senza offset resta come indicato da Shipter.
 
 Peek traduce le scansioni Shipter in fasi chiare: «Etichetta creata» per il preavviso prima del ritiro, «Preso in carico» appena Shipter scansiona il pacco in Corea, «In transito» per partenza del volo, arrivo in aeroporto, sdoganamento e passaggi nei centri locali, «In consegna» quando il corriere locale parte per la consegna e «Consegnato» a consegna avvenuta. Gli avvisi tardivi dell’ultimo miglio (`Shipping information received` e `Your parcel will be entrusted to last mile...`) restano nella cronologia senza far retrocedere lo stato.
 

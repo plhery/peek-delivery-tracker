@@ -100,7 +100,7 @@ O [Peek](/) não reconhece um número Quantium apenas pelo formato. Cole-o mesmo
 
 Um link do rastreador da Quantium com `trackno=` também funciona: o Peek extrai o número e escolhe Quantium Solutions na hora.
 
-O Peek mostra a etapa, cada linha nas palavras da Quantium conforme a tabela acima e o país de destino. Como a Quantium não fornece local por linha, data prevista, peso ou comprovante de entrega, o Peek não mostra nenhum deles. "Abrir o site de Quantium Solutions" abre o número no rastreador da Quantium.
+O Peek mostra a etapa, cada linha e o país de destino. Como a Quantium não fornece local por linha, data prevista, peso ou comprovante de entrega, o Peek não mostra nenhum deles. "Abrir o site de Quantium Solutions" abre o número no rastreador da Quantium.
 
 Como os horários não trazem fuso, o Peek os interpreta no relógio do destino para envios a Singapura, Malásia, Tailândia ou Austrália (horário de Sydney); para outros países, usa o horário de Singapura até a linha de chegada (`Shipment arrived at destination port: Arrive Destination`) e depois o fuso do país de destino (um fuso por país, como Nova York para os EUA), convertendo tudo para o fuso do seu dispositivo — o que pode gerar diferença de algumas horas.
 

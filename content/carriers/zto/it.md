@@ -26,16 +26,16 @@ Gli spazi non contano quando incolli il codice su Peek. Il portale di ZTO accett
 
 ## Significato degli stati di tracciamento ZTO Express
 
-Ogni scansione porta un breve nome di fase in cinese, che Peek traduce in inglese, tranne due, che mostra in italiano:
+Ogni scansione porta un breve nome di fase in cinese:
 
 | ZTO scrive | Peek mostra | Stato su Peek | Cosa significa per il tuo pacco |
 | --- | --- | --- | --- |
-| `已取件` | `Collected` | «Preso in carico» | Un corriere ZTO ha ritirato il pacco dal mittente. |
-| `已收件` | `Received` | «Preso in carico» | Una filiale ZTO ha preso in carico il pacco. |
+| `已取件` | `Ritirato dal corriere` | «Preso in carico» | Un corriere ZTO ha ritirato il pacco dal mittente. |
+| `已收件` | `Preso in carico dal corriere` | «Preso in carico» | Una filiale ZTO ha preso in carico il pacco. |
 | `运输中` | `In transito` | «In transito» | In viaggio tra gli hub di smistamento e le filiali ZTO. |
 | `派件中` | `In consegna` | «In consegna» | Un addetto ZTO ha il pacco nel giro di consegna. |
-| `已代收` | `Held at a collection point for the recipient` | «Pronto per il ritiro» | Un punto di raccolta (come una stazione pacchi) custodisce il collo per il ritiro. |
-| `已签收` | `Signed for` | «Consegnato» | Qualcuno ha firmato la ricezione (`签收`): tu, un delegato o il magazzino destinatario. |
+| `已代收` | `Disponibile in un punto di ritiro` | «Pronto per il ritiro» | Un punto di raccolta (come una stazione pacchi) custodisce il collo per il ritiro. |
+| `已签收` | `Consegnato` | «Consegnato» | Qualcuno ha firmato la ricezione (`签收`): tu, un delegato o il magazzino destinatario. |
 | `异常通知` | `Exception notice` | «Da controllare» | ZTO ha registrato un imprevisto. Peek mostra solo la fase; la frase completa è sul tracker di ZTO. |
 
 Alcune scansioni restano in cinese. Approfondisci in [cosa significano gli stati di tracciamento](guide:tracking-statuses).
@@ -104,7 +104,7 @@ Secondo le FAQ di ZTO (tempi indicativi), di norma la consegna avviene il giorno
 
 ### Cosa significa «已签收» sul tracciamento ZTO?
 
-Firmato alla consegna: Peek mostra `Signed for` con stato «Consegnato». Può aver firmato il destinatario, un delegato, la portineria o il magazzino di uno spedizioniere. `已代收` è diverso («Pronto per il ritiro»): una stazione o punto di raccolta custodisce il pacco in attesa del tuo ritiro.
+Firmato alla consegna: Peek mostra «Consegnato». Può aver firmato il destinatario, un delegato, la portineria o il magazzino di uno spedizioniere. `已代收` è diverso («Pronto per il ritiro»): una stazione o punto di raccolta custodisce il pacco in attesa del tuo ritiro.
 
 ### Qual è il numero di telefono di ZTO Express?
 

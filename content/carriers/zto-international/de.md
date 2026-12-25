@@ -3,7 +3,7 @@ title: ZTO International Sendungsverfolgung: 771-Nummer & Status
 description: ZTO International (ZTO Global) Paket verfolgen nach Südostasien oder China: 771-Nummer, Status-Erklärung, Zustellung, Zoll und Kontaktnummern.
 slug: zto-international-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 ZTO International (中通国际), auf Englisch auch ZTO Global Logistics genannt, ist die internationale Sparte des chinesischen Expressdienstes ZTO Express. Das Unternehmen befördert Pakete in beide Richtungen: aus China nach Südostasien, wo es eigene Zustellgesellschaften betreibt, sowie aus Auslandslagern nach China. Du verfolgst ein Paket über [das mobile Tracking von ZTO](https://m.ztoglobal.com/?path=Search&lang=en) oder direkt im Feld oben. Meist bleibt dieselbe Sendungsnummer bis zur Haustür gültig.
@@ -21,7 +21,7 @@ Die Form allein beweist noch nicht, dass ZTO International zuständig ist: Auch 
 
 ## ZTO International Tracking-Status erklärt
 
-Jeder Scan hat eine chinesische und meistens auch eine englische Zeile, die Peek anzeigt.
+Jeder Scan hat eine chinesische und meistens auch eine englische Zeile.
 
 **Pakete aus China.** Die Einträge nach dem chinesischen Ausfuhrzoll stammen aus dem ZTO-Netz in Kambodscha:
 

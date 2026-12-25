@@ -3,7 +3,7 @@ title: Canpar suivi : numéro, avis de livraison et SMARTSpot
 description: Suivre un colis Canpar Express : où trouver le numéro de repérage, ce que disent les statuts, l'avis de livraison, les SMARTSpots, les réclamations et qui appeler.
 slug: canpar-suivi
 published: 2026-10-27
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Canpar Express est un transporteur canadien de petits colis, propriété de TFI International. Pour suivre ton colis, entre son numéro de repérage dans l'outil Repérer un colis de [canpar.com](https://www.canpar.com/fr/tracking/track.htm) ou colle-le dans le champ ci-dessus. Ce numéro vient de la boutique : il est dans son courriel d'expédition ou sur ta page de commande, et il est imprimé sur l'étiquette du colis.
@@ -25,9 +25,9 @@ Aucun résultat ? Selon Canpar, l'expéditeur a sans doute créé l'étiquette s
 
 ## Statuts du suivi Canpar : ce qu'ils veulent dire
 
-Sur canpar.com/fr, Repérer un colis affiche les scans en français. Peek lit la version anglaise et l'affiche telle quelle, même sur ta page en français : voici donc les libellés anglais de Canpar, dans l'ordre habituel.
+Sur canpar.com/fr, Repérer un colis affiche les scans en français. Peek lit la version anglaise : voici donc les libellés anglais de Canpar, dans l'ordre habituel.
 
-| Statut de Canpar (en anglais, dans Peek) | Ce que ça veut dire pour toi |
+| Statut de Canpar (en anglais) | Ce que ça veut dire pour toi |
 | --- | --- |
 | `Picked Up and On the Move!` | Canpar a pris le colis chez l'expéditeur. |
 | `Sorting It Out-Stay Tuned!` | Il est trié dans un terminal Canpar. |
@@ -95,7 +95,7 @@ Garde ton code à barres ou le numéro W de ton avis sous la main.
 
 [Peek](/) reconnaît Canpar dès que tu colles un code à barres complet, une lettre et 21 chiffres, ou un lien canpar.com qui le contient. Pour un code à barres plus court, un numéro d'avis (W) ou une étiquette de ramassage ou de retour, choisis Canpar avec « Changer » : Peek les suit aussi et, pour un code court, te demande le code postal de destination si Canpar en a besoin. Il ne suit pas les références de l'expéditeur : cherche-les dans Repérer un colis.
 
-Peek affiche le statut dans l'anglais de Canpar, chaque scan avec sa ville et sa province sur une carte, ainsi que la date de livraison prévue. Un colis au SMARTSpot apparaît comme « Prêt à être retiré ». Un colis confié à un livreur partenaire reste « En transit » : Peek ne suit pas ce partenaire. Il ne peut ni réacheminer le colis ni joindre Canpar pour toi.
+Peek affiche le statut, chaque scan avec sa ville et sa province sur une carte, ainsi que la date de livraison prévue. Un colis au SMARTSpot apparaît comme « Prêt à être retiré ». Un colis confié à un livreur partenaire reste « En transit » : Peek ne suit pas ce partenaire. Il ne peut ni réacheminer le colis ni joindre Canpar pour toi.
 
 Les heures des scans de Canpar n'ont pas de fuseau horaire : Peek lit chacune à l'heure du lieu du scan.
 

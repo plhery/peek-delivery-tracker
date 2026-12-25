@@ -3,7 +3,7 @@ title: Chronopost śledzenie paczki: z Francji do Polski i statusy
 description: Śledzenie paczki Chronopost z Francji do Polski: jak wygląda numer przesyłki, co oznaczają francuskie statusy, doręczenie przez DPD Polska i kontakt.
 slug: chronopost-sledzenie-paczki
 published: 2026-11-17
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Chronopost to francuski kurier ekspresowy należący do grupy La Poste i będący częścią Geopost – tej samej sieci paczkowej, do której należy w Polsce [DPD Polska](carrier:dpd-pl). Paczkę nadesłaną z francuskiego sklepu, z Vinted czy z leboncoin sprawdzisz na stronie chronopost.fr albo tutaj: wklej numer przesyłki w pole powyżej.
@@ -41,7 +41,7 @@ Chronopost opisuje przesyłkę po francusku. Najczęstsze wpisy w kolejności, w
 | `Colis non livré : client absent` | Partner zagraniczny nie zastał cię pod adresem. | „Próba doręczenia” |
 | `Colis mis à disposition au point de retrait` | Czeka na ciebie w punkcie odbioru lub automacie. | „Do odbioru” |
 | `Colis remis au destinataire au point de retrait` | Odebrana w punkcie odbioru. | „Dostarczona” |
-| `Colis en retour expéditeur` | Wraca do nadawcy. | „Wymaga uwagi” |
+| `Colis en retour expéditeur` | Wraca do nadawcy. | „Zwrot w toku” |
 | `Livraison effectuée` | Paczka doręczona. | „Dostarczona” |
 
 Wpis `Livraison reportée de 24h` (np. po omyłkowym skierowaniu, podczas weryfikacji adresu albo gdy firma odbiorcy jest zamknięta) nie oznacza zagubienia przesyłki. Komunikaty `Destinataire informé par SMS ou mail` oraz `Instruction de livraison reçue` odnotowują jedynie wysłane powiadomienie lub twoją dyspozycję – paczka nie zmieniła miejsca, więc etap w Peek pozostaje ten sam. Jeżeli po `Colis en retour expéditeur` pojawi się `Livraison effectuée`, przesyłkę odebrał z powrotem nadawca, a nie ty: Peek oznacza wtedy paczkę jako „Zwrócona nadawcy”. Zobacz też [co oznaczają statusy przesyłek](guide:tracking-statuses).

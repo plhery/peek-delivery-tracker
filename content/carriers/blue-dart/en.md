@@ -3,7 +3,7 @@ title: Blue Dart tracking: waybill numbers and statuses explained
 description: Track a Blue Dart India parcel by 11-digit waybill: what Shipment Further Connected and Cnee Refused Id/Otp mean, ICC Worldwide hand-offs and Peek setup.
 slug: blue-dart-tracking
 published: 2026-11-02
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 Blue Dart is an Indian courier whose shipments are tracked by an 11-digit waybill number (the last digit is a check digit) from your sender's shipping email or order page. Paste the waybill in the box above (or enter it on bluedart.com) to check India-time scans such as `Shipment Further Connected` or `Shipment Out For Delivery`. What follows comes from what Peek's tracking code reads from Blue Dart's public tracker, and from Blue Dart's own pages.
@@ -35,7 +35,7 @@ Blue Dart's tracker shows the shipment's current status, then its scans, newest 
 | `Delivery Scheduled For Next Working Day` | At the office that delivers it, but after that day's cut-off: it goes out on the next working day's round. | "In transit" |
 | `Shipment Out For Delivery` | On the delivery round. | "Out for delivery" |
 | `Cnee Refused Id/Otp Not Shared-Incorrect` | Not delivered, because of a refusal by the consignee (you) or an ID or one-time code (OTP) not shared or incorrect. | "Delivery attempted" |
-| `Delivery Delayed`, `Delay Caused Beyond Control` | The delivery is running late; the second line puts the cause beyond Blue Dart's control. | "Needs attention" |
+| `Delivery Delayed`, `Delay Caused Beyond Control` | The delivery is running late; the second line puts the cause beyond Blue Dart's control. | "In transit" |
 | `Shipment Delivered` | Delivered. | "Delivered" |
 | `Shipment Returned Back To Shipper` | The shipment is back with the sender. Blue Dart gives it as the shipment's status once the return is done. | "Returned to sender" |
 
@@ -65,7 +65,7 @@ For a refund or a new shipment, the shop is your contact: it booked Blue Dart.
 
 **Stuck on `Pickup Employee Is Out To P/U Shipment`.** Blue Dart hasn't collected the shipment from the sender yet. Ask the shop when it hands it over.
 
-**`Delivery Delayed` or `Delay Caused Beyond Control`.** Peek shows "Needs attention". If nothing moves after them, ask the shop.
+**`Delivery Delayed` or `Delay Caused Beyond Control`.** Peek keeps "In transit". If nothing moves after them, ask the shop.
 
 **No update for days.** When a shipment still on its way has had no new scan for four days, Peek flags it with the day of that scan: "No tracking update since Mon 12 Oct". See [why tracking stops updating](guide:tracking-not-updating).
 

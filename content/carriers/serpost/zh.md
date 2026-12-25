@@ -3,7 +3,7 @@ title: 秘鲁邮政（Serpost）物流查询：S10 单号、海关状态与客�
 description: 查询秘鲁邮政（Serpost）包裹：了解 13 位 S10 PE 单号、SUNAT 海关清关状态、邮局自提、索赔期限以及利马客服热线。
 slug: serpost-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-26
 ---
 
 **秘鲁邮政（Serpost**，全称 *Servicios Postales del Perú S.A.*）是秘鲁交通通信部（MTC）下属的国有国家邮政运营商（[gob.pe/serpost](https://www.gob.pe/serpost)）。它负责秘鲁全境的国内信函与包裹业务，同时承运国际出境服务（包括 EMS 和 *Exporta Fácil*）以及从海外寄往秘鲁的万国邮政联盟（UPU）入境邮件。你可以在 Serpost 的在线追踪页 [serpost.com.pe/Cliente/SegumientoLinea](https://www.serpost.com.pe/Cliente/SegumientoLinea) 查询秘鲁寄出或发往秘鲁的国际 S10 邮政单号，或直接将 13 位单号粘贴到上方输入框。
@@ -65,7 +65,7 @@ Serpost 的西班牙语节点描述会写明执行扫描的具体秘鲁邮局管
 
 在 [Peek](/) 中输入 13 位秘鲁 S10 单号（如虚构示例 `RR482917367PE` 或 `EE739184627PE`）后，Peek 会校验 S10 校验位并依次询问 Serpost 和 Chronopost。若要追踪发往秘鲁的境外 S10 单号或手动切换为 Serpost，请在添加时点击“更换”或在包裹页面点击“更换快递公司”选择 **Serpost**（搜索 “SERPOST”、“Peru Post” 或 “Servicios Postales del Perú” 同样可找到）。一旦 Serpost 返回轨迹，Peek 会显示“Serpost 有这个包裹的记录。”
 
-Peek 读取 Serpost 的追踪页，展示对应阶段（“已揽收”、“运输中”、“清关中”、“派送中”、“待取件”、“派送未成功”、“已签收”）、去掉网点 WhatsApp 邀请语后的 Serpost 西班牙语原文、邮局名称以及送达时间。当 Serpost 附带秘鲁境内邮局地图坐标时，Peek 会将该扫描标注在地图上；一旦进入派送中、待取件或已送达，Peek 会将秘鲁设为目的地。Serpost 按利马时间记录扫描，Peek 据此解析并换算为你设备的本地时钟。Serpost 追踪页不提供预计送达日、重量或签收人姓名。
+Peek 读取 Serpost 的追踪页，展示对应阶段（“已揽收”、“运输中”、“清关中”、“派送中”、“待取件”、“派送未成功”、“已签收”）、每条扫描及邮局名称以及送达时间。当 Serpost 附带秘鲁境内邮局地图坐标时，Peek 会将该扫描标注在地图上；一旦进入派送中、待取件或已送达，Peek 会将秘鲁设为目的地。Serpost 按利马时间记录扫描，Peek 据此解析并换算为你设备的本地时钟。Serpost 追踪页不提供预计送达日、重量或签收人姓名。
 
 当你在 Peek 中打开包裹页面，或在派送当日开启通知时，Peek 最多每 10 分钟检查一次；在 Serpost 显示 `ENVÍO EN PROCESO DE DISTRIBUCIÓN` 当天，只要 Serpost 的追踪器有响应，会从利马时间早上 6 点起每 2 分钟检查一次。其余情况下每小时检查一次。若包裹停留在“已生成面单”或“已揽收”超过 12 小时，或连续两天没有新动态，改为每小时检查一次；若停留在“已生成面单”超过七天，则每 6 小时检查一次。当 Serpost 的追踪器无响应、Peek 仅通过追踪服务跟进时，每小时检查一次，静默一天后每 3 小时一次，派送当天最多每 15 分钟一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。
 

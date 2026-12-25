@@ -25,7 +25,7 @@ In Peek minuscole, spazi e trattini non fanno differenza.
 
 ## Stati del tracking 17FEIA spiegati
 
-Il record di 17FEIA abbina alla maggior parte delle righe una breve etichetta in cinese e una frase di testo, dalla più recente alla più vecchia. Peek mostra il testo inglese e ricava la fase dall'etichetta cinese. Ecco le righe proprie di 17FEIA nell'ordine consueto:
+Il record di 17FEIA abbina alla maggior parte delle righe una breve etichetta in cinese e una frase di testo, dalla più recente alla più vecchia. Peek ricava la fase dall'etichetta cinese. Ecco le righe proprie di 17FEIA nell'ordine consueto:
 
 | Cosa dice 17FEIA | Cosa significa per te | Peek mostra |
 | --- | --- | --- |
@@ -88,7 +88,7 @@ Su [17feia.com](https://www.17feia.com/), 17FEIA indica (al 23 dicembre 2026) il
 
 Per qualsiasi altro codice, come quello del corriere finale, incollalo lo stesso: Peek traccia oltre 5.500 corrieri. Quando il formato corrisponde a più corrieri senza certezza, Peek mostra «Verifica dei servizi di tracciamento…» mentre interroga le sue fonti; se non corrisponde ad alcuno, lo cerca appena lo aggiungi. Per impostare tu il corriere, tocca «Cambia» e cerca `17FEIA`, `Feia` o `一起飞`, oppure usa «Cambia corriere» su un pacco già salvato. Peek interroga 17FEIA solo per codici composti da `FEI`, due lettere, dieci cifre e due lettere: per un altro formato segnala che 17FEIA «non emette numeri come questo».
 
-Peek mostra lo stato, le righe nell'inglese di 17FEIA con il luogo se indicato, e il Paese di destinazione. Legge i passaggi di magazzino sull'ora di Pechino e le scansioni inoltrate con un Paese a fuso unico (o uno Stato USA a fuso unico) sull'ora locale del luogo, convertendoli nel fuso del tuo dispositivo. Le righe di volo e di dogana non indicano un luogo: Peek usa l'ora delle righe vicine, quella di Pechino finché una riga non segnala l'arrivo del volo, poi quella del corriere che consegna se 17FEIA ne inoltra le scansioni, altrimenti quella del tuo Paese. Questi orari possono essere sfasati di qualche ora. 17FEIA non fornisce data prevista di consegna, nome del servizio, dati di mittente o destinatario né prova di consegna.
+Peek mostra lo stato, le righe con il luogo se indicato, e il Paese di destinazione. Legge i passaggi di magazzino sull'ora di Pechino e le scansioni inoltrate con un Paese a fuso unico (o uno Stato USA a fuso unico) sull'ora locale del luogo, convertendoli nel fuso del tuo dispositivo. Le righe di volo e di dogana non indicano un luogo: Peek usa l'ora delle righe vicine, quella di Pechino finché una riga non segnala l'arrivo del volo, poi quella del corriere che consegna se 17FEIA ne inoltra le scansioni, altrimenti quella del tuo Paese. Questi orari possono essere sfasati di qualche ora. 17FEIA non fornisce data prevista di consegna, nome del servizio, dati di mittente o destinatario né prova di consegna.
 
 Quando 17FEIA indica DPD Germany, DHL o FedEx con un codice del formato di quel corriere, la scheda del pacco lo mostra (ad esempio «Consegna con DPD Germany») e riporta quel numero sotto quello di 17FEIA. Finché quel corriere ha solo l'annuncio senza una scansione propria, la scheda indica «Annunciato a …, non ancora ricevuto». Appena quel corriere registra una scansione almeno recente quanto l'ultima di 17FEIA, Peek segue il pacco lì mantenendo la cronologia di 17FEIA. Se il portale di 17FEIA non è raggiungibile, Peek interroga i servizi di tracciamento e mostra la loro cronologia nelle loro parole.
 

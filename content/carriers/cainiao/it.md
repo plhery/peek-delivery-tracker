@@ -3,7 +3,7 @@ title: Cainiao tracking: numero, stati e pacco che non arriva
 description: Tracking Cainiao per i pacchi AliExpress: quale numero usare, cosa vogliono dire gli stati in inglese e a chi scrivere se il pacco non arriva in Italia.
 slug: cainiao-tracking
 published: 2026-10-11
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Cainiao è il gruppo logistico di Alibaba: spedisce all'estero i pacchi dei venditori di piattaforme come AliExpress. Il suo sito di tracciamento, [global.cainiao.com](https://global.cainiao.com/), segue solo i pacchi Cainiao e AliExpress: inserisci lì il numero, oppure incollalo nel box qui sopra. Su AliExpress parti da «My Orders»: trova l'ordine e clicca «Tracking».
@@ -26,7 +26,7 @@ Se il sito non trova niente, Cainiao ti chiede prima di tutto di controllare che
 
 ## Cainiao tracking: cosa significano gli stati
 
-Il sito di Cainiao si apre in inglese, a meno che tu non scelga un'altra lingua con il pulsante in alto a destra. In italiano i testi della pagina sono tradotti solo in parte, 46 su 88, e quelli che mancano restano in inglese; le guide del centro assistenza esistono solo in inglese, francese e cinese. Non è chiaro se Cainiao traduca anche le singole scansioni. Peek chiede a Cainiao la versione inglese, quindi su Peek la cronologia è in inglese: qui sotto le righe principali come le scrive Cainiao in inglese, nell'ordine in cui le incontra un pacco.
+Il sito di Cainiao si apre in inglese, a meno che tu non scelga un'altra lingua con il pulsante in alto a destra. In italiano i testi della pagina sono tradotti solo in parte, 46 su 88, e quelli che mancano restano in inglese; le guide del centro assistenza esistono solo in inglese, francese e cinese. Non è chiaro se Cainiao traduca anche le singole scansioni. Peek chiede a Cainiao la versione inglese: qui sotto le righe principali come le scrive Cainiao in inglese, nell'ordine in cui le incontra un pacco.
 
 | Riga del tracking | Cosa vuol dire per te |
 | --- | --- |

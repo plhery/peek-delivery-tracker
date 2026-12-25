@@ -3,7 +3,7 @@ title: Packeta śledzenie: numer Z, statusy i punkty odbioru
 description: Śledzenie Packeta (Zásilkovna) w Polsce: numer Z + 10 cyfr, statusy, 7 dni w punkcie (przedłużenie SMS do 21 dni), Z-BOX, telefon +48 334 457 020 i reklamacje.
 slug: packeta-sledzenie
 published: 2026-10-11
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Aby sprawdzić, gdzie jest paczka Packeta (czeska grupa Zásilkovna, w Polsce Packeta Poland; dostawy do 33 krajów), wklej numer zaczynający się od `Z` i 10 cyfr w pole powyżej albo na [tracking.packeta.com/pl/](https://tracking.packeta.com/pl/). Numer dostaniesz w e-mailu lub SMS-ie po nadaniu przez sklep (nie myl go z kodem odbioru, który przychodzi dopiero po dostawie do punktu). Według packeta.pl paczka czeka w punkcie odbioru 7 dni (przed świętami może krócej), a SMS-em przedłużysz ten czas za darmo do 21 dni kalendarzowych. Infolinia Packeta Poland działa pod numerem `+48 334 457 020` (pon.–pt. 8–17).
@@ -23,7 +23,7 @@ Według polskiej strony śledzenia numer jest w e-mailu, który Packeta do ciebi
 
 ## Packeta tracking: co znaczą statusy
 
-Stronę tracking.packeta.com przełączysz na polski, ale zdania o przebiegu paczki są tu po angielsku, bo tak pokazuje je Peek. Oto najczęstsze, w kolejności, w jakiej spotyka je paczka; „…” oznacza fragment dłuższego zdania:
+Stronę tracking.packeta.com przełączysz na polski, ale zdania o przebiegu paczki są tu po angielsku. Oto najczęstsze, w kolejności, w jakiej spotyka je paczka; „…” oznacza fragment dłuższego zdania:
 
 | Packeta pisze | Co to znaczy dla ciebie |
 | --- | --- |

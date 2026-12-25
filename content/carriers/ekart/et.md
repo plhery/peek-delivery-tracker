@@ -3,7 +3,7 @@ title: Ekart jälgimine: koodid, staatused ja RTO selgitus
 description: Jälgi Ekart Logisticsi pakki Indias: 14-kohalise ID vorming, mida tähendavad InscannedAtDH, undelivered_attempted ja RTO, ning kellega ühendust võtta.
 slug: ekart-paki-jalgimine
 published: 2026-12-05
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Jälgi Ekarti (eKart Logistics) pakki Indias, kleepides selle 14-kohalise jälgimis-ID (kolm tähte, `C`, `P` või `R` ning kümme numbrit — näiteks `FMPP…`) ülalolevasse kasti või aadressil ekartlogistics.in. Võta jälgimis-ID (mitte poe tellimuse number) müüja saatmisteatest. Kui jälgimine näitab `InscannedAtDH`, on su pakk enne väljasaatmist jaotuskeskuses; `ShipmentRtoConfirmed` või `Marked RTO` tähendab tagastamist müüjale — võta esmalt ühendust poe või kauplemisplatvormiga, kuna Ekart ei avalda saajatele telefoninumbrit.
@@ -42,9 +42,9 @@ Ekarti jälgimine esitab iga skannimise juures kuupäeva, kellaaja ja linna. Mõ
 | `undelivered_unattempted` | Tarnering lõppes ilma katseta. | "Delivery attempted" |
 | `Unsuccessful` ja põhjus, nagu `Unsuccessful Unable to attempt delivery due to operational issues` või `Unsuccessful Undelivered. (Rescheduled to: …)` | Päeva tarnering lõppes kohaletoimetamiseta, sõnadega kirjeldatult. Kuupäev pärast `Rescheduled to:` on järgmise katse päev. Pealekorje kohta käivat `Unsuccessful` rida nii ei tõlgendata. | "Delivery attempted" |
 | `PickupCancel` | Pealekorje tühistati enne, kui pakk Ekarti võrku jõudis. | "Needs attention" |
-| `ShipmentRtoConfirmed` | Tagastamine müüjale (RTO) on kinnitatud: pakk läheb tagasi. | "Needs attention" |
-| `Marked RTO: ORDER_REJECT` | Sõnadega, pärast tulemusteta tarneringe: pakk on märgitud müüjale tagastamiseks, põhjus kooloni järel. Hilisemad read kirjeldavad tagasiteed. | "Needs attention" |
-| `RtoExpected`, `RtoReceived`, `ReturnInscanned` | Teel tagasi müüja juurde. | "In transit" |
+| `ShipmentRtoConfirmed` | Tagastamine müüjale (RTO) on kinnitatud: pakk läheb tagasi. | "Return in progress" |
+| `Marked RTO: ORDER_REJECT` | Sõnadega, pärast tulemusteta tarneringe: pakk on märgitud müüjale tagastamiseks, põhjus kooloni järel. Hilisemad read kirjeldavad tagasiteed. | "Return in progress" |
+| `RtoExpected`, `RtoReceived`, `ReturnInscanned` | Teel tagasi müüja juurde. | "Return in progress" |
 
 **RTO.** Peek loeb sündmuse `ShipmentRtoConfirmed`, rea `Marked RTO` või iga rea, mille kood algab `Rto` või `Return`, müüjale tagastamise alguseks: see ja kõik järgmised read käivad tagasitee kohta. `InscannedAtDH` tähendab siis müüja keskust, mitte sinu oma, ning hilisem `Delivered` tähendab, et pakk jõudis müüjani: Peek näitab seda kui "Returned to sender", mitte "Delivered". Lähemalt juhendis [mida jälgimisstaatused tähendavad](guide:tracking-statuses).
 

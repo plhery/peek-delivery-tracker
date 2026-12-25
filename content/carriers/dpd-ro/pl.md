@@ -90,7 +90,7 @@ DPD nie podaje, czy obsługa telefoniczna rozmawia po angielsku lub polsku.
 
 Wklej 11-cyfrowy numer AWB w [Peek](/). Ten format współdzielą inni przewoźnicy, więc Peek pyta najbardziej prawdopodobnych według twojego kraju (regionu telefonu lub kraju połączenia w sieci). Pyta najpierw innych przewoźników i usługi śledzenia, potem DPD Romania, i pokazuje „DPD Romania ma tę przesyłkę.”, gdy DPD zna numer. Jeśli zobaczysz „jeszcze nie znaleziono · Peek sprawdza dalej”, naciśnij „Zmień” i wybierz DPD Romania (znajdziesz też pod „DPD România”, „DPD RO” lub „Dynamic Parcel Distribution”) albo użyj „Zmień przewoźnika” dla dodanej paczki. Wklej numer mimo wszystko: Peek śledzi ponad 5500 przewoźników. Działają też linki z tracking.dpd.ro i services.dpd.ro/tracking z `shipmentNumber=` oraz z dpdgroup.com/ro/ i dpd.com/ro/ z `parcelNumber=`.
 
-Peek pobiera od DPD wersję angielską i pokazuje status, historię w słowach DPD z miastem (i krajem) każdego skanu, przewidywaną datę doręczenia w trasie, z przedziałem godzin, gdy podaje go wiadomość Predict od DPD, oraz godzinę dostawy. DPD nie przekazuje wagi ani nadawcy.
+Peek pobiera od DPD wersję angielską i pokazuje status, historię z miastem (i krajem) każdego skanu, przewidywaną datę doręczenia w trasie, z przedziałem godzin, gdy podaje go wiadomość Predict od DPD, oraz godzinę dostawy. DPD nie przekazuje wagi ani nadawcy.
 
 Gdy DPD przekazuje paczkę do ACS Courier na ostatni odcinek (np. na Cypr), podaje ACS i jej numer. Jeśli numer ma dziesięć cyfr jak numery ACS, Peek pyta ACS i przełącza śledzenie, gdy ACS pokaże co najmniej równie świeży skan. Do tego czasu lub przy innym formacie śledzi DPD, a karta już wskazuje ACS wraz z numerem.
 
@@ -108,7 +108,7 @@ Gdy paczka jest otwarta w Peek albo w dniu doręczenia przy włączonych powiado
 
 ### Czy mogę śledzić paczkę DPD Romania po angielsku?
 
-Tak. Strona śledzenia DPD ma wersję angielską, a Peek wyświetla angielskie komunikaty DPD.
+Tak. Strona śledzenia DPD ma wersję angielską.
 
 ### Jaki jest numer telefonu do DPD Romania?
 

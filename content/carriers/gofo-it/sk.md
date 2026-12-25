@@ -80,7 +80,7 @@ Kým máte balík otvorený alebo v deň jeho doručenia so zapnutými oznámeni
 
 ### Ako sledovať balík GOFO Italy pomocou čísla GFIT alebo CIIT?
 
-Vložte svoje číslo `GFIT` alebo `CIIT` (13 alebo 14 číslic) do poľa vyššie alebo ho zadajte na gofo.com. Peek zobrazuje fázu doručenia a zároveň zachováva talianske skenovacie riadky GOFO — napríklad `Il corriere è fuori per la consegna` znamená na rozvoze s kuriérom.
+Vložte svoje číslo `GFIT` alebo `CIIT` (13 alebo 14 číslic) do poľa vyššie alebo ho zadajte na gofo.com. Peek zobrazuje fázu doručenia a každý sken. Pri GOFO `Il corriere è fuori per la consegna` znamená na rozvoze s kuriérom.
 
 ### Je GOFO Express Italy to isté ako CIRRO Parcel Italy?
 

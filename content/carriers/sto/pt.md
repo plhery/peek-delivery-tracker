@@ -26,20 +26,20 @@ Os espaços não importam no Peek.
 
 ## Estados de seguimento da STO Express explicados
 
-Cada registo no seguimento da STO inclui um tipo em chinês, uma hora na hora da China (UTC+8) e a instalação STO que fez a leitura. O Peek mostra a maioria destes tipos em inglês:
+Cada registo no seguimento da STO inclui um tipo em chinês, uma hora na hora da China (UTC+8) e a instalação STO que fez a leitura. O Peek mostra estes tipos assim:
 
 | Registo STO | No Peek | Estado no Peek | O que significa para ti |
 | --- | --- | --- | --- |
-| `收件` | `Picked up` | Aceite pela transportadora | A STO recolheu a encomenda ao remetente. |
-| `发件` | `Departed`, com `for` e a instalação seguinte quando a STO a indica | Em trânsito | Saiu de uma instalação STO rumo à seguinte. |
-| `到件` | `Arrived` | Em trânsito | Chegou a um centro de triagem ou agência. |
+| `收件` | «Recolhida pela transportadora» | Aceite pela transportadora | A STO recolheu a encomenda ao remetente. |
+| `发件` | «Saiu de uma instalação da transportadora», ou «A caminho da instalação seguinte» quando a STO a indica | Em trânsito | Saiu de uma instalação STO rumo à seguinte. |
+| `到件` | «Chegou a uma instalação da transportadora» | Em trânsito | Chegou a um centro de triagem ou agência. |
 | `派件` | «Em distribuição» | Em distribuição | Um estafeta está na rota com ela. |
-| `驿站代收` | `At a parcel station for collection` | Pronta para levantamento | Uma estação de encomendas (`驿站`) recebeu-a por ti. Vai levantá-la. |
-| `柜机代收` | `In a parcel locker for collection` | Pronta para levantamento | Está num cacifo automático. Vai levantá-la. |
+| `驿站代收` | «Pronta para levantamento» | Pronta para levantamento | Uma estação de encomendas (`驿站`) recebeu-a por ti. Vai levantá-la. |
+| `柜机代收` | «Pronta para levantamento num cacifo» | Pronta para levantamento | Está num cacifo automático. Vai levantá-la. |
 | `客户签收` | «Entregue» | Entregue | Alguém assinou. A STO também regista isto quando uma estação ou cacifo assina pela encomenda. |
 | `签收` | «Entregue» | Entregue | Assinada. |
 
-Algumas leituras ficam em chinês. Um tipo que mencione devolução (`退回` ou `退件`) aparece como `Return to the sender started` («Precisa de atenção»). Os registos de entrega seguintes correspondem ao regresso: `Out for delivery back to the sender`, `In a parcel locker or station on its way back` e `Returned to the sender`.
+Algumas leituras ficam em chinês. Um tipo que mencione devolução (`退回` ou `退件`) aparece como `Return to the sender started` («Devolução em curso»). Os registos de entrega seguintes correspondem ao regresso: `Out for delivery back to the sender`, `In a parcel locker or station on its way back` e «Devolvida ao remetente».
 
 **Enviada para um transitário?** Então `签收` significa que o armazém do transitário assinou a receção e a parte da STO terminou. A partir daí entra o número próprio do transitário.
 
@@ -107,7 +107,7 @@ A STO ainda não leu a encomenda, o número está errado ou o envio tem mais de 
 
 ### Onde está o código de levantamento da minha encomenda STO?
 
-No seguimento próprio da STO em `sto.cn`, com a estação ou o cacifo que guarda a encomenda. O Peek mostra `At a parcel station for collection` ou `In a parcel locker for collection` quando a encomenda está à tua espera.
+No seguimento próprio da STO em `sto.cn`, com a estação ou o cacifo que guarda a encomenda. O Peek mostra «Pronta para levantamento» quando a encomenda está à tua espera.
 
 ### Como contactar a STO Express?
 

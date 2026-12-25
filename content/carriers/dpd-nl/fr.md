@@ -3,7 +3,7 @@ title: Suivi DPD Pays-Bas : statuts, livraison et contact
 description: Suivi d’un colis DPD aux Pays-Bas : numéro à 14 chiffres, sens des statuts, jours de livraison, Parcel Points, colis manquant et service client.
 slug: suivi-dpd-pays-bas
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 DPD Pays-Bas correspond à DPD (Nederland) B.V., la société DPD qui livre les colis aux Pays-Bas. Suis un colis avec le numéro de colis à 14 chiffres reçu par e-mail de DPD : sur le Track & Trace de `dpd.nl`, dans l’application myDPD ou dans la case ci-dessus.
@@ -24,7 +24,7 @@ Ce format à 14 chiffres n’est pas propre à DPD Pays-Bas : les filiales DPD d
 
 Peek lit les étapes de DPD en anglais. Dans l’ordre habituel :
 
-| Statut (tel qu’affiché dans Peek) | Ce que ça veut dire pour toi |
+| Statut de DPD | Ce que ça veut dire pour toi |
 | --- | --- |
 | `Order created` | L’expéditeur a créé l’étiquette et transmis les données à DPD. DPD n’a pas encore le colis. |
 | `Parcel handed to DPD` | DPD a pris le colis en charge. |
@@ -33,7 +33,7 @@ Peek lit les étapes de DPD en anglais. Dans l’ordre habituel :
 | `Parcel out for delivery` | Chez le chauffeur aujourd’hui. |
 | `Unsuccessful delivery attempt` | Le chauffeur n’a pas pu livrer. Voir « En cas d’absence » ci-dessous. |
 | `Ready for collection` | T’attend dans un Parcel Point ou une consigne. |
-| `Livré` | Livré. Introuvable ? Voir ci-dessous. |
+| `Delivered` | Livré. Introuvable ? Voir ci-dessous. |
 | `Return to sender` | Le colis retourne à l’expéditeur. |
 | `Other tracking update` | Un message DPD sans étape propre. Le colis reste à son étape précédente. |
 

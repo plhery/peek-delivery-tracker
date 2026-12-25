@@ -3,7 +3,7 @@ title: Śledzenie DPD Holandia: statusy, doręczenie i kontakt
 description: Śledź przesyłkę DPD w Holandii: 14-cyfrowy numer paczki, znaczenie statusów, dni dostaw, punkty Parcel Point, zaginione paczki i kontakt z DPD.
 slug: sledzenie-dpd-holandia
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 DPD Holandia to DPD (Nederland) B.V., spółka DPD doręczająca paczki w Holandii. Przesyłkę sprawdzisz 14-cyfrowym numerem paczki z e-maila od DPD: w narzędziu Track & Trace na `dpd.nl`, w aplikacji myDPD lub w polu powyżej.
@@ -24,7 +24,7 @@ Czternaście cyfr nie należy wyłącznie do DPD Holandia: korzystają z niego r
 
 Peek odczytuje etapy DPD po angielsku. W typowej kolejności:
 
-| Status (jak pokazuje Peek) | Co to znaczy dla ciebie |
+| Tekst DPD | Co to znaczy dla ciebie |
 | --- | --- |
 | `Order created` | Nadawca utworzył etykietę i przesłał dane do DPD. DPD jeszcze nie ma paczki. |
 | `Parcel handed to DPD` | DPD przyjęło przesyłkę. |
@@ -33,7 +33,7 @@ Peek odczytuje etapy DPD po angielsku. W typowej kolejności:
 | `Parcel out for delivery` | Dziś u kuriera. |
 | `Unsuccessful delivery attempt` | Kurier nie zdołał doręczyć. Zobacz „Nieobecność w domu” niżej. |
 | `Ready for collection` | Czeka na ciebie w punkcie Parcel Point lub automacie. |
-| `Dostarczona` | Doręczona. Brak paczki? Zobacz niżej. |
+| `Delivered` | Doręczona. Brak paczki? Zobacz niżej. |
 | `Return to sender` | Paczka wraca do nadawcy. |
 | `Other tracking update` | Komunikat DPD bez osobnego etapu. Paczka pozostaje na dotychczasowym etapie. |
 

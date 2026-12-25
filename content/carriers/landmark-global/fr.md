@@ -86,7 +86,7 @@ La page « Contact » générale de Landmark sert aux demandes commerciales : le
 
 [Peek](/) reconnaît tout de suite un LTN. Un lien de track.landmarkglobal.com ou de landmarkglobal.com contenant `search=` ou `trck=` marche aussi, même avec une référence de la boutique dedans. Pour une référence de commande ou de colis tapée seule, choisis Landmark Global avec « Changer ».
 
-Peek lit la page anglaise de Landmark : certains scans restent en anglais, et ceux du livreur dans ses mots. Il affiche le statut, le lieu de chaque étape, le pays de destination et le livreur avec son numéro. Un colis renvoyé apparaît comme retourné.
+Peek lit la page anglaise de Landmark : certains scans restent en anglais. Il affiche le statut, le lieu de chaque étape, le pays de destination et le livreur avec son numéro. Un colis renvoyé apparaît comme retourné.
 
 Landmark écrit l'heure de chaque scan à l'heure du centre des États-Unis : Peek la lit ainsi, affiche l'historique de Landmark et montre les heures dans le fuseau horaire de ton appareil.
 

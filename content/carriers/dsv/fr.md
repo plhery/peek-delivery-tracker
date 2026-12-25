@@ -98,7 +98,7 @@ Pour la plupart des autres formats, Peek n'interroge pas DSV de lui-même. Colle
 
 Peek interroge d'abord myDSV. Un ancien numéro routier ou code-barres de colis DB Schenker inconnu de myDSV est transmis au suivi Schenker, que Peek lit uniquement pour les envois routiers : pour un envoi aérien ou maritime présent uniquement dans ce dernier, utilise « Track Schenker shipment » sur dsv.com.
 
-Peek affiche le statut, chaque étape dans la formulation de DSV avec sa ville et son pays, ainsi que le jour de livraison prévu. DSV donne l'heure locale de chaque scan sans fuseau horaire : Peek déduit le fuseau à partir du lieu (ville, port, code aéroport) ou des scans voisins, sinon à l'heure de Copenhague, ce qui peut parfois être inexact. Le nom du destinataire, quand DSV le donne, n'apparaît que pour toi, sous « Destinataire », et la ville de l'adresse de livraison peut terminer le trajet de ta propre carte pendant que l'envoi est en route ; les liens partagés n'affichent ni l'un ni l'autre.
+Peek affiche le statut, chaque étape avec sa ville et son pays, ainsi que le jour de livraison prévu. DSV donne l'heure locale de chaque scan sans fuseau horaire : Peek déduit le fuseau à partir du lieu (ville, port, code aéroport) ou des scans voisins, sinon à l'heure de Copenhague, ce qui peut parfois être inexact. Le nom du destinataire, quand DSV le donne, n'apparaît que pour toi, sous « Destinataire », et la ville de l'adresse de livraison peut terminer le trajet de ta propre carte pendant que l'envoi est en route ; les liens partagés n'affichent ni l'un ni l'autre.
 
 Si Early Bird, un transporteur suédois, confie ton colis à DSV ou DB Schenker, Peek indique DSV comme transporteur livreur et le suit dès que DSV publie des scans plus récents.
 

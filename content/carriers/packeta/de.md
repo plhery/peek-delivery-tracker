@@ -3,7 +3,7 @@ title: Packeta Sendungsverfolgung: Z-Nummer, Status und Abholung
 description: Packeta-Paket in Deutschland verfolgen: wie die Z-Nummer aussieht, was die Status heißen, wie lange der Pick-Up Point dein Paket aufhebt und wen du fragst.
 slug: packeta-sendungsverfolgung
 published: 2026-10-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Packeta bringt Bestellungen aus Online-Shops an Abholstellen oder direkt an deine Adresse. Dahinter steht die Packeta Group, die 2010 in Tschechien als Zásilkovna begann und heute unter anderem in der Slowakei, Ungarn, Polen und Rumänien tätig ist. In Deutschland ist das die Packeta eCommerce GmbH in Leipzig. Dein Paket verfolgst du in [Packetas Sendungsverfolgung](https://tracking.packeta.com/de/), in der Packeta-App oder oben im Feld. Die Sendungsnummer besteht aus einem `Z` und zehn Ziffern. Sie steht in der E-Mail oder SMS von Packeta und in der App.
@@ -22,7 +22,7 @@ Der **Abholcode** ist etwas anderes. Packeta schickt ihn per SMS und E-Mail, sob
 
 ## Packeta-Status erklärt
 
-Peek fragt Packeta auf Englisch ab und zeigt die Schritte so, wie Packeta sie schreibt. Hier stehen sie in der Reihenfolge, in der ein Paket sie meist durchläuft; „…“ markiert einen Ausschnitt aus einem längeren Satz.
+Peek fragt Packeta auf Englisch ab. Hier stehen die Schritte in der Reihenfolge, in der ein Paket sie meist durchläuft; „…“ markiert einen Ausschnitt aus einem längeren Satz.
 
 | Packeta schreibt | Was es für dich heißt |
 | --- | --- |
@@ -39,7 +39,7 @@ Peek fragt Packeta auf Englisch ab und zeigt die Schritte so, wie Packeta sie sc
 | `…investigating the status of the parcel…` | Etwas ist schiefgelaufen, Packeta forscht nach. |
 | `We have returned the parcel back to the sender.` | Es ist wieder beim Absender. |
 
-Dazu zeigt Peek Packetas Gesamtstatus, ebenfalls auf Englisch: `The package has been delivered` heißt abgeholt oder zugestellt, `Return (on the way back)` auf dem Rückweg zum Absender und `Returned to sender` wieder beim Absender. Der Übergabesatz kann die Sendungsverfolgung des Partners verlinken; dort siehst du die Zustellung genauer.
+Dazu kommt Packetas Gesamtstatus: `The package has been delivered` heißt abgeholt oder zugestellt, `Return (on the way back)` auf dem Rückweg zum Absender und `Returned to sender` wieder beim Absender. Der Übergabesatz kann die Sendungsverfolgung des Partners verlinken; dort siehst du die Zustellung genauer.
 
 Am letzten Abholtag zeigt Packetas Sendungsverfolgung den Hinweis „Letzter Tag, um dein Paket abzuholen.“ und den Button „Lagerfrist verlängern“. Lässt sich die Frist nicht mehr verlängern, steht dort „Dein Paket wartet nur noch heute auf dich!“. Am nächsten Tag geht es zurück an den Absender.
 
@@ -101,7 +101,7 @@ So stand es am 26. Oktober 2026 auf packeta.de:
 
 [Peek](/) erkennt ein `Z` mit zehn Ziffern sofort als Packeta. Zehn Ziffern ohne `Z` nutzen auch andere Paketdienste. Füg sie trotzdem ein: Peek verfolgt mehr als 5.500 Paketdienste und fragt bei dieser Form auch Packeta, wenn die erste Ziffer keine 0 ist und du die Ziffern am Stück oder mit Leerzeichen als 3-4-3 schreibst. Kennt Packeta die Nummer, siehst du „Packeta hat dieses Paket.“ Sonst wählst du Packeta mit „Ändern“ selbst aus. Am einfachsten setzt du das `Z` davor. Auch Links von tracking.packeta.com und packeta.com-Links mit `id=` kannst du einfügen. Eine Postleitzahl braucht es nicht.
 
-Peek zeigt den Status, die neuesten 20 Scans im Wortlaut von Packeta, den Shop als Absender, den Zeitpunkt der Zustellung und, wenn das Paket an einen Pick-Up Point geht, dessen Adresse. Wartet es dort, steht es auf „Abholbereit“, auch am letzten Tag. Nennt ein Scan ein Depot oder eine Abholstelle, zeigt Peek sie als Ort. Einen voraussichtlichen Liefertag gibt Packeta nicht heraus.
+Peek zeigt den Status, die neuesten 20 Scans, den Shop als Absender, den Zeitpunkt der Zustellung und, wenn das Paket an einen Pick-Up Point geht, dessen Adresse. Wartet es dort, steht es auf „Abholbereit“, auch am letzten Tag. Nennt ein Scan ein Depot oder eine Abholstelle, zeigt Peek sie als Ort. Einen voraussichtlichen Liefertag gibt Packeta nicht heraus.
 
 Verlinkt der Übergabesatz die Sendungsverfolgung eines Partners, den Peek kennt, etwa [DHL](carrier:dhl), [Hermes](carrier:hermes-de), [DPD](carrier:dpd-de) oder [GLS](carrier:gls-de), nennt Peek diesen Partner als Zusteller. Kann Peek ihn selbst abfragen, folgt es dem Paket dorthin, sobald der Partner neue Scans zeigt; Packetas Verlauf bleibt erhalten. Solange du das Paket geöffnet hast oder am Zustelltag mit aktivierten Mitteilungen, prüft Peek Packeta bis zu alle 10 Minuten, und ab 6:00 Uhr Prager Zeit am Tag der Zustellung bis zu alle 2 Minuten, solange Packetas eigener Tracker antwortet (über Tracking-Dienste allein stündlich, nach einem Tag ohne Neuigkeiten alle 3 Stunden und an diesem Tag bis zu alle 15 Minuten); sonst stündlich. Am Zustelltag prüft Peek nach einigen Stunden ohne Neuigkeiten wieder seltener. Übernimmt ein anderer Paketdienst die Zustellung, folgt Peek dessen Takt. Auf Wunsch schickt es dir Mitteilungen: „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“. Kommt zwei Tage lang nichts Neues (solange das Paket noch „Etikett erstellt“ oder „Beim Paketdienst eingegangen“ zeigt, schon nach 12 Stunden), schaut Peek nur noch stündlich nach, und nach sieben Tagen ohne Neuigkeiten bei „Etikett erstellt“ alle 6 Stunden. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Packeta oder den Shop kontaktiert Peek nicht für dich.
 

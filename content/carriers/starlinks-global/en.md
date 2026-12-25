@@ -3,7 +3,7 @@ title: Starlinks Global tracking: 20-char numbers and handoffs
 description: Track a Starlinks Global parcel by 20-character number or starlinks.app link: scan meanings, last-mile courier handoffs, customs and UK contact details.
 slug: starlinks-global-tracking
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-26
 ---
 
 Track a **Starlinks Global** parcel by pasting its 20-character tracking number — or a `starlinks.app/track/...` link — in the box above. Operated by **Starlinks Global Limited** (registered in England and Wales, Warrington, Cheshire), Starlinks Global is a UK cross-border and domestic e-commerce carrier delivering to more than 200 countries through integrated local final-mile partners. You can check a parcel directly on [starlinks.app/track](https://starlinks.app/track) (linked from [starlinks-global.com](https://starlinks-global.com/)) or follow it in [Peek](/) alongside any supported final-mile handoff.
@@ -31,7 +31,7 @@ Starlinks Global harmonises scans from its origin hubs and its local final-mile 
 | `Processed at Carrier Origin Hub` / `Prepared for Export` | Sorted and prepared for international dispatch from the origin hub. | "In transit" |
 | `Despatched to Destination` / `Linehaul Export to Destination` | On the international linehaul leg toward the destination country. | "In transit" |
 | `Arrived at Destination Hub` / `Received in Destination Country` | Landed and scanned in the destination country. | "In transit" |
-| `In customs` / `Customs cleared` / `Customs Clearance - Complete` | Undergoing or completing destination import customs clearance. | "At customs" |
+| `In customs` / `Customs cleared` / `Customs Clearance - Complete` | Undergoing or completing destination import customs clearance. | "At customs" (`Customs cleared`, `Customs Clearance - Complete`: "In transit") |
 | `Received by carrier` / `Received by Final Mile Carrier` / `In Transit, with delivery partner` | Handed over to the local final-mile carrier in the destination country. | "In transit" |
 | `Out for Delivery` | Out with the local courier for delivery today. | "Out for delivery" |
 | `Delivery Attempted` | The courier tried to deliver the parcel and could not complete handover. | "Delivery attempted" |

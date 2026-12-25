@@ -3,7 +3,7 @@ title: Seguimento GlobalPost: números GP, estados e entrega
 description: Segue uma encomenda GlobalPost: formato dos códigos GP e SDC, significado dos estados em inglês, serviços, alfândega em Portugal e uso do Peek.
 slug: seguimento-globalpost
 published: 2026-11-21
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 A GlobalPost, integrada no grupo Auctane, é um serviço de expedição internacional contratado por vendedores online através de plataformas como a ShipStation e a Stamps.com (a GlobalPost envia para mais de 220 países e afirma ter entregue mais de 60 milhões de remessas). A encomenda segue primeiro para um centro de expedição da GlobalPost, onde recebe a etiqueta internacional e a documentação aduaneira, sendo depois encaminhada por parceiros postais e comerciais até aos correios ou transportadora que entrega no destino. O vendedor indica-te o número, que começa habitualmente por `GP`: cola-o na caixa acima. O localizador oficial está em `goglobalpost.com/tracking`; no catálogo do Peek também encontras a GlobalPost pesquisando `Go GlobalPost`, `GoGlobalPost`, `Global Post`, `Go Global Post` ou `GlobalPost UK`.
@@ -45,7 +45,7 @@ O localizador da GlobalPost lista as leituras da mais recente para a mais antiga
 | `Out for Delivery` | Em distribuição hoje. | «Em distribuição» |
 | `Attempted Delivery` | Tentativa de entrega sem sucesso. | «Tentativa de entrega» |
 | `Exception, No Action Required` | Imprevisto na entrega no país de chegada que não exige ação da tua parte. | «Precisa de atenção» |
-| `Delayed, No Action Required` | Atraso registado sem que precises de fazer nada. | «Precisa de atenção» |
+| `Delayed, No Action Required` | Atraso registado sem que precises de fazer nada. | «Em trânsito» |
 | `Delivered` | Entregue (ou devolvida ao remetente: vê abaixo). | «Entregue» |
 
 Uma linha pode terminar com a nota da GlobalPost de que as atualizações podem demorar: o Peek classifica o estado anterior mantendo o texto completo, e um registo listado depois de o pacote avançar não faz recuar o estado. Outras frases são lidas pelas regras gerais do Peek.

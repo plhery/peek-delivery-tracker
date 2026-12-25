@@ -43,7 +43,7 @@ O rastreador da Andreani agrupa as linhas sob títulos em espanhol. Os quatro qu
 
 As agências e cidades na tabela são apenas exemplos: suas linhas trarão as agências da rota da sua encomenda. `C.a.b.a.` é a Cidade Autônoma de Buenos Aires (Ciudad Autónoma de Buenos Aires).
 
-O Peek mostra cada linha no espanhol original da Andreani, sob uma das etapas em português do Peek. Uma linha que o Peek ainda não conhece herda a etapa do título em que aparece: qualquer linha sob `En camino` aparece como "Em trânsito". Veja mais em [significado dos status de rastreamento](guide:tracking-statuses).
+O Peek mostra cada linha sob uma das etapas em português do Peek. Uma linha que o Peek ainda não conhece herda a etapa do título em que aparece: qualquer linha sob `En camino` aparece como "Em trânsito". Veja mais em [significado dos status de rastreamento](guide:tracking-statuses).
 
 ## Como a Andreani entrega na Argentina
 
@@ -89,7 +89,7 @@ Um código de 15 dígitos sozinho não basta para o [Peek](/) ter certeza de que
 
 **Qualquer outro código.** Selecione Andreani manualmente: toque em "Trocar" e procure Andreani em "Todas as transportadoras" ou pela busca. Para códigos iniciados por 36000, 31000 ou 30000, ela também aparece em "Compatível com este código". Em uma encomenda já adicionada, use "Trocar transportadora". A consulta da Andreani no Peek aceita de 6 a 30 letras e dígitos, com pelo menos um dígito. Fora disso, a linha abaixo do código avisa que a Andreani "não emite códigos como este".
 
-**O que o Peek mostra.** O Peek lê o próprio rastreador da Andreani, usando a mesma consulta feita pela página de rastreamento dela. Em cada linha exibe o texto em espanhol da Andreani, a etapa (tabela acima), a agência e o horário. Os horários da Andreani seguem o fuso horário da Argentina, único em todo o país e sem horário de verão; o Peek os converte para o fuso do seu dispositivo. Mostra também a data-limite de entrega prometida pela Andreani, quando há, e, para um pacote que espera em uma agência, a agência e o último dia para retirar.
+**O que o Peek mostra.** O Peek lê o próprio rastreador da Andreani, usando a mesma consulta feita pela página de rastreamento dela. Em cada linha exibe a etapa (tabela acima), a agência e o horário. Os horários da Andreani seguem o fuso horário da Argentina, único em todo o país e sem horário de verão; o Peek os converte para o fuso do seu dispositivo. Mostra também a data-limite de entrega prometida pela Andreani, quando há, e, para um pacote que espera em uma agência, a agência e o último dia para retirar.
 
 **Quando a Andreani não responde.** O Peek consulta serviços de rastreamento e mostra a cópia deles nas palavras deles. O Peek não registra transferência da Andreani para outra transportadora, então acompanha a encomenda na Andreani até o fim.
 
@@ -115,7 +115,7 @@ A loja pode ainda não ter entregue o pacote à transportadora, ou a Andreani po
 
 ### Como entender o rastreamento da Andreani em português?
 
-Cole o código no Peek. As frases da Andreani continuam em espanhol, mas o Peek agrupa cada uma em etapas em português, e a tabela acima explica o significado delas.
+Cole o código no Peek. O Peek agrupa cada frase em etapas em português, e a tabela acima explica o significado delas.
 
 :::sources
 - [Universal Parcel Scraper: Andreani](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/andreani) – nomes e países, formato de 15 dígitos, outras referências, links de andreani.com, consulta ao rastreador, frases e títulos em espanhol e suas etapas, remoção de números de documento, fuso horário da Argentina, o que o rastreador exibe e o Peek omite, data de entrega prometida, agência e último dia para retirar

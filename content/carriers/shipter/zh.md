@@ -3,7 +3,7 @@ title: Shipter 物流查询：韩国 H3 出口单号与追踪状态说明
 description: 查询韩国 Shipter（H3 Networks）国际空运包裹：了解 H3…KR 单号格式、各国末端交接、物流状态含义以及追踪链接用法。
 slug: shipter-tracking
 published: 2026-11-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Shipter 由韩国 **H3 NETWORKS Co., Ltd.** 运营，依托 40 余条物流渠道及每周连接 25 座以上机场的航空网络，将 B2B 与 B2C 包裹从韩国寄往超过 **100 个国家**（[shipter.kr](https://www.shipter.kr/)）。其 B2B 服务涵盖运输、清关与仓储，B2C 服务涵盖海外运输、清关与末端派送。它是亚马逊韩国官方 SPN（服务商网络）物流伙伴，同时在 eBay、Kogan 和 Allegro 注册为承运商，追踪数据已接入 AfterShip 与 17TRACK，并承接网红寄样（influencer seeding）物流。
@@ -52,7 +52,7 @@ Shipter 负责将包裹从韩国空运出境，并在目的国移交当地快递
 
 将 `H3...KR` 单号，或 `shipter.kr/tracking/...`、`shiptertracking.com/trackingResult/...` 链接直接粘贴到 Peek 中。Peek 只询问 Shipter。Shipter 一旦返回结果，Peek 即显示“Shipter 有这个包裹的记录。”若 Peek 识别为其他承运商，可在添加时点“更换”或在详情页点“更换快递公司”改选 Shipter。
 
-Peek 通过开源的 [universal-parcel-scraper Shipter 适配器](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/shipter) 读取 Shipter 轨迹，遇到网络错误会重试。界面会显示每条英文扫描原文、站点或地点名称以及送达时间；Shipter 附带 GMT 时区偏移的记录会换算为你设备的本地时间，无偏移的则按原时间展示。
+Peek 通过开源的 [universal-parcel-scraper Shipter 适配器](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/shipter) 读取 Shipter 轨迹，遇到网络错误会重试。界面会显示每条扫描、站点或地点名称以及送达时间；Shipter 附带 GMT 时区偏移的记录会换算为你设备的本地时间，无偏移的则按原时间展示。
 
 Peek 将 Shipter 节点映射为清晰阶段：**已生成面单**（揽收前预报）、**已揽收**（Shipter 在韩国完成收货扫描）、**运输中**（航班起飞、机场抵达、清关放行及当地快递枢纽转运）、**派送中**（当地快递开始派送）和**已签收**（妥投）。滞后回传的末端预报提示（`Shipping information received` 与 `Your parcel will be entrusted to last mile...`）会保留在时间线中，但不会让状态回退。
 

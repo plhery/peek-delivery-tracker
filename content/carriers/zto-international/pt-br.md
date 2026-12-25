@@ -21,7 +21,7 @@ O formato sozinho não garante que seja ZTO International: ZTO Express, DPD e ou
 
 ## Significado dos status da ZTO International
 
-Cada leitura traz uma linha em chinês e, normalmente, uma linha em inglês, que é a exibida pelo Peek.
+Cada leitura traz uma linha em chinês e, normalmente, uma linha em inglês, que é a lida pelo Peek.
 
 **Encomendas saindo da China.** As linhas após a alfândega de exportação pertencem à rede da ZTO no Camboja:
 

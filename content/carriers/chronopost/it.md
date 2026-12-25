@@ -3,7 +3,7 @@ title: Chronopost tracking: pacco dalla Francia, stati e ritiro
 description: Segui un pacco Chronopost dalla Francia in Italia: com'è fatto il numero, cosa significano gli stati in francese, punti Pickup, problemi e contatti.
 slug: chronopost-tracking
 published: 2026-11-14
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Chronopost è il corriere espresso francese del gruppo La Poste e fa parte di Geopost, la divisione pacchi a cui appartengono anche DPD e [BRT](carrier:brt). Questa guida è pensata per chi aspetta in Italia o nella Svizzera italiana una spedizione partita dalla Francia con Chronopost, per esempio da un negozio online, con una parte dedicata ai punti di ritiro in Francia. Segui il pacco su chronopost.fr o incolla il codice qui sopra. Anche laposte.fr risponde ai numeri Chronopost, ma può omettere scansioni e riferimenti presenti su Chronopost.
@@ -42,7 +42,7 @@ Chronopost scrive gli stati in francese. Nell'ordine abituale della spedizione:
 | `Colis mis à disposition au point de retrait` | Ti aspetta in un punto di ritiro o locker. | «Pronto per il ritiro» |
 | `Colis remis au destinataire au point de retrait` | Ritirato al punto di ritiro. | «Consegnato» |
 | `Colis en attente d'informations complémentaires de votre part` | Serve un'informazione tua: usa i canali ufficiali, mai link da SMS dubbi. | «Da controllare» |
-| `Colis en retour expéditeur` | Sta tornando al mittente. | «Da controllare» |
+| `Colis en retour expéditeur` | Sta tornando al mittente. | «Restituzione in corso» |
 | `Livraison effectuée` | Consegnato. | «Consegnato» |
 
 `Livraison reportée de 24h` (verifica indirizzo, errore di smistamento o chiusura) non significa pacco perso. `Destinataire informé par SMS ou mail` e `Instruction de livraison reçue` segnano solo un avviso o una tua istruzione. Un `Livraison effectuée` dopo `Colis en retour expéditeur` indica il rientro dal venditore («Restituito al mittente» su Peek). Approfondisci in [stati di una spedizione](guide:tracking-statuses).

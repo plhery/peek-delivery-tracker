@@ -32,14 +32,14 @@ Każdy skan w danych YTO zawiera krótki opis po chińsku, godzinę według czas
 
 | Skan w YTO | W Peek | Co się wydarzyło |
 | --- | --- | --- |
-| `揽收扫描` | `Picked up` | Odebrana od nadawcy. |
-| `业务员收件` | `Picked up` | Przyjęta bezpośrednio od nadawcy przez kuriera YTO. |
-| `装件入车扫描` | `Loaded for transport` | Załadowana do pojazdu na dalszą trasę. |
-| `下车扫描` | `Unloaded at a sorting centre` | Rozładowana w sortowni lub oddziale. |
+| `揽收扫描` | „Kurier odebrał przesyłkę” | Odebrana od nadawcy. |
+| `业务员收件` | „Kurier odebrał przesyłkę” | Przyjęta bezpośrednio od nadawcy przez kuriera YTO. |
+| `装件入车扫描` | „Załadowana do pojazdu” | Załadowana do pojazdu na dalszą trasę. |
+| `下车扫描` | „Dotarła do sortowni” | Rozładowana w sortowni lub oddziale. |
 | `快件城市信息` | „W transporcie” | Odnotowanie miasta mijanego po drodze. |
 | `冬运会安检` | `Security check` | Kontrola bezpieczeństwa w sieci YTO związana z zimowym wydarzeniem sportowym; następnie paczka jedzie dalej. |
 | `派件扫描` | „W doręczeniu” | Przekazana kurierowi do doręczenia. |
-| `入柜\|入库` | `In a parcel locker or pickup station` | Umieszczona w automacie paczkowym lub przyjęta w punkcie odbioru. |
+| `入柜\|入库` | „Gotowa do odbioru” | Umieszczona w automacie paczkowym lub przyjęta w punkcie odbioru. |
 | `小件员取出` | `Taken out of the locker by the courier` | Kurier ponownie wyjął paczkę z automatu lub punktu. |
 | `PDA正常签收扫描` | „Dostarczona” | Wydana za pokwitowaniem (`签收`), zapisanym na terminalu kuriera. |
 | `退回件扫描` | `Return to the sender started` | Rozpoczął się zwrot do nadawcy. |
@@ -96,7 +96,7 @@ YTO nie podaje godzin pracy ani obsługiwanych języków dla tych numerów. Na c
 
 [Peek](/) od razu rozpoznaje YTO Express po literach `YT` i 13 cyfrach lub `YTG` i 12 cyfrach. Kod złożony z `D` lub `G` oraz 11 cyfr pasuje natomiast również do Colis Privé, więc sam układ znaków nie przesądza o przewoźniku. Mimo to wklej numer: Peek obsługuje ponad 5500 przewoźników i odpytuje usługi śledzenia („Sprawdzanie usług śledzenia…”). Jeśli YTO Express nie ustawi się sam, kliknij „Zmień” i wskaż go w sekcji „Pasują do numeru” albo użyj opcji „Zmień przewoźnika” na karcie dodanej już przesyłki. Moduł YTO w Peek odczytuje także listy przewozowe YTO w innych formatach po wybraniu YTO Express z listy „Wszyscy przewoźnicy”. Link z domeny `yto.net.cn` zawierający `mailNo=` lub `waybillNo=` wraz z numerem również od razu przypisuje paczkę do YTO.
 
-Peek odczytuje krajowe chińskie śledzenie YTO, a nie system YTO International: pokazuje status, skany zwrócone przez YTO wraz z miastem oddziału lub stacji (albo ich chińską nazwą, gdy nie da się jej przypisać do miasta) oraz godzinę doręczenia. Czasy są odczytywane według czasu chińskiego (`UTC+8`: `20:00` w Pekinie to w Polsce `13:00` CET zimą i `14:00` CEST w czasie letnim) i przeliczane na strefę czasową twojego urządzenia; na peektracker.com i w aplikacjach na iPhone’a i Androida historia kończy się dopiskiem „Godziny w twojej strefie czasowej:” z jej nazwą. Powtórzone skany wyświetlają się tylko raz. Tuż po `退回件扫描` status zmienia się na „Wymaga uwagi”, a etapy drogi powrotnej Peek pokazuje po angielsku jako `Out for delivery back to the sender` i `In a parcel locker or station on its way back`, natomiast podpis nadawcy jako `Returned to the sender` ze statusem „Zwrócona nadawcy”.
+Peek odczytuje krajowe chińskie śledzenie YTO, a nie system YTO International: pokazuje status, skany zwrócone przez YTO wraz z miastem oddziału lub stacji (albo ich chińską nazwą, gdy nie da się jej przypisać do miasta) oraz godzinę doręczenia. Czasy są odczytywane według czasu chińskiego (`UTC+8`: `20:00` w Pekinie to w Polsce `13:00` CET zimą i `14:00` CEST w czasie letnim) i przeliczane na strefę czasową twojego urządzenia; na peektracker.com i w aplikacjach na iPhone’a i Androida historia kończy się dopiskiem „Godziny w twojej strefie czasowej:” z jej nazwą. Powtórzone skany wyświetlają się tylko raz. Tuż po `退回件扫描` status zmienia się na „Zwrot w toku”, a etapy drogi powrotnej Peek pokazuje po angielsku jako `Out for delivery back to the sender` i `In a parcel locker or station on its way back`, natomiast podpis nadawcy jako „Zwrócona do nadawcy” ze statusem „Zwrócona nadawcy”.
 
 YTO nie udostępnia przewidywanej daty dostawy. Ponieważ YTO odpowiada na każdy poprawny składniowo numer, brak skanów nie dowodzi literówki: Peek wyświetla „Oczekiwanie na przewoźnika YTO Express” i sprawdza dalej. Jeżeli po dwóch dniach przesyłka zapisana pod YTO nadal nie jest znana YTO i żadne inne źródło nie odpowiedziało, Peek o tym informuje i dodaje, że przesyłka z zagranicy może pojawić się dopiero po kilku dniach. Na koncie Peek numer jest potem sprawdzany ponownie tylko 3 i 7 dni po dodaniu, a po 14 dniach już nie, chyba że przesyłka zostanie odświeżona lub ktoś otworzy jej link.
 

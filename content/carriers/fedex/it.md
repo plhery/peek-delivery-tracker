@@ -22,7 +22,7 @@ Attenzione ai numeri simili: 12 cifre le usano anche [BRT](carrier:brt), DPD Fra
 
 ## Stati del tracking FedEx: cosa significa «Delivery exception»
 
-Peek legge le scansioni di FedEx in inglese, come le scrive FedEx, e sopra mostra lo stato in italiano. Ecco le principali, più o meno nell'ordine in cui un pacco le incontra:
+Peek legge le scansioni di FedEx in inglese e mostra lo stato in italiano. Ecco le principali, più o meno nell'ordine in cui un pacco le incontra:
 
 | FedEx scrive | Peek mostra | Cosa vuol dire per te |
 | --- | --- | --- |
@@ -36,7 +36,7 @@ Peek legge le scansioni di FedEx in inglese, come le scrive FedEx, e sopra mostr
 | `Ready for pickup` | Pronto per il ritiro | Ti aspetta in un punto di ritiro. |
 | `Delivered` | Consegnato | È stato consegnato. |
 | `Shipment exception` | Da controllare | FedEx segnala un problema con la spedizione. |
-| `Returning to shipper` | Restituito al mittente | Torna al mittente. |
+| `Returning to shipper` | Restituzione in corso | Torna al mittente. |
 
 Quando FedEx segna un pacco come in ritardo, Peek mostra «Da controllare», tranne se l'ultima scansione è `Package received after FedEx cutoff`: FedEx ha ricevuto il pacco dopo l'orario limite del giorno, e il pacco parte il giorno lavorativo successivo.
 

@@ -3,7 +3,7 @@ title: GlobalPost csomagkövetés: GP számok és ki kézbesít
 description: Kövesd GlobalPost (GP…US/GB vagy SDC) csomagodat: miért áll meg az Economy a vám után, helyi partnerek, szállítási idők, elveszett csomagok és támogatás.
 slug: globalpost-csomagkovetes
 published: 2026-12-05
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 Kövesd GlobalPost csomagodat (az Auctane része, amelyet a ShipStation és a Stamps.com eladói használnak) a `GP` szám (`GP`, négy szolgáltatási betű, tíz számjegy és `US` vagy `GB` — vagy egy régebbi `SDC` + 15 jegyű címke) beillesztésével a fenti mezőbe vagy a goglobalpost.com/tracking oldalon. A GlobalPost a feladási központjaiban dolgozza fel a csomagokat, és a végső kézbesítést helyi postának vagy futárnak adja át (a követőben a "Final Mile Tracking By" alatt látható); a GlobalPost Economy szolgáltatásnál a követés rendszerint az importvámkezelés után véget ér. Ha egy csomag a feladástól számított 30 napon belül nem érkezett meg, először az eladóval vedd fel a kapcsolatot.
@@ -45,7 +45,7 @@ A GlobalPost követője a legújabb szkennelésektől visszafelé listázza az e
 | `Out for Delivery` | A mai kézbesítési körön van. | "Out for delivery" |
 | `Attempted Delivery` | A kézbesítő cég megkísérelte a kézbesítést; senki nem tudta átvenni. | "Delivery attempted" |
 | `Exception, No Action Required` | Kézbesítési probléma az országodban, amely miatt nincs teendőd. | "Needs attention" |
-| `Delayed, No Action Required` | Késik; a te részedről nincs semmi teendő. | "Needs attention" |
+| `Delayed, No Action Required` | Késik; a te részedről nincs semmi teendő. | "In transit" |
 | `Delivered` | Kézbesítve. | "Delivered" |
 
 Egy sor végződhet a GlobalPost megjegyzésével, miszerint a követési frissítések időbe telhetnek: az előtte álló szöveg maga a státusz. Minden más sort a Peek a szövege alapján olvas a minden fuvarozóra használt szabályokkal; az ismeretlen sor úgy jelenik meg, ahogyan leírták.

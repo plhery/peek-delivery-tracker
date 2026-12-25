@@ -3,7 +3,7 @@ title: Rastreamento DPD Países Baixos: status, entregas e contato
 description: Rastreie encomendas da DPD nos Países Baixos: código de 14 dígitos, significado dos status, dias de entrega, Parcel Points, extravios e telefone.
 slug: dpd-netherlands-tracking
 published: 2026-11-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A DPD Países Baixos (DPD Netherlands, *DPD (Nederland) B.V.*) é a empresa da DPD responsável pelas entregas nos Países Baixos. Rastreie com o número de encomenda de 14 dígitos enviado por e-mail pela DPD: no Track & Trace em dpd.nl, no app myDPD ou na caixa acima.
@@ -24,7 +24,7 @@ Códigos de 14 dígitos não são exclusivos da DPD Países Baixos: outras empre
 
 O Peek lê as etapas da DPD em inglês. Na ordem em que a encomenda costuma passar por elas:
 
-| Status (como o Peek exibe) | O que significa para você |
+| Texto da DPD | O que significa para você |
 | --- | --- |
 | `Order created` | O remetente gerou a etiqueta e enviou os dados à DPD; a DPD ainda não está com o volume. |
 | `Parcel handed to DPD` | A DPD recebeu a encomenda. |

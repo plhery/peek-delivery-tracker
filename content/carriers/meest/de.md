@@ -27,7 +27,7 @@ Eine häufige Falle: Das Tracking-Feld auf us.meest.com, ca.meest.com und uk.mee
 
 ## Meest Statusmeldungen einfach erklärt
 
-t.meest-group.com zeigt die Schritte nur auf Ukrainisch an; die Tracking-Box auf den US-, Kanada- und UK-Seiten von Meest öffnet auf Englisch. Hier sind die englischen Texte, die Meest liefert und Peek anzeigt, in der üblichen Reihenfolge:
+t.meest-group.com zeigt die Schritte nur auf Ukrainisch an; die Tracking-Box auf den US-, Kanada- und UK-Seiten von Meest öffnet auf Englisch. Hier sind die englischen Texte, die Meest liefert, in der üblichen Reihenfolge:
 
 | Meest meldet | Bedeutung für dich |
 | --- | --- |

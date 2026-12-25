@@ -44,7 +44,7 @@ Sledovanie ECMS vás najprv požiada o absolvovanie obrázkového overenia („S
 | `Shipment completed customs clearance process.` | Dovozná colnica zásielku prepustila. | „In transit“ |
 | `Shipment arrived at destination facility`, `Parcel at destination facility, ready for next step`, `Parcel Weight` | V stredisku v cieľovej krajine, kde balík odvážia a kde čaká na miestneho dopravcu. | „In transit“ |
 | `Shipment is tendering to third party carrier for final delivery.` | ECMS odovzdáva balík miestnemu dopravcovi, ktorý ho doručí. Odteraz sa môže zobraziť jeho číslo. | „In transit“ |
-| `Return to origin` | Problém v cieľovom stredisku, nie vždy vrátenie: v histórii uloženej v kóde Peek miestny dopravca balík nasledujúci deň prevzal a doručenie pokračovalo. | „Needs attention“ |
+| `Return to origin` | Problém v cieľovom stredisku, nie vždy vrátenie: v histórii uloženej v kóde Peek miestny dopravca balík nasledujúci deň prevzal a doručenie pokračovalo. | „Return in progress“ |
 | `Local carrier has accepted package for final delivery` | Miestny dopravca balík prevzal. | „In transit“ |
 | `Shipment is in Transit within the carrier‘s network`, `Parcel in transit during last mile delivery` | Pohyb sieťou miestneho dopravcu v podaní ECMS. Druhý riadok sa môže v ďalších dňoch vrátiť. | „In transit“ |
 | `Shipment is out for delivery.` | Na rozvozovej trase. | „Out for delivery“ |

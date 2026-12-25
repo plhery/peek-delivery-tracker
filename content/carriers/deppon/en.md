@@ -24,7 +24,7 @@ Spaces, dashes and lower case don't matter when you paste the number into Peek.
 
 ## Deppon tracking statuses explained
 
-Deppon's tracker returns Chinese scan descriptions alongside operation codes (such as `SENT_SCAN`). Peek reads Deppon directly, keeps the Chinese scan text and maps each scan to a standard stage:
+Deppon's tracker returns Chinese scan descriptions alongside operation codes (such as `SENT_SCAN`). Peek reads Deppon directly and maps each scan to a standard stage:
 
 | Deppon shows | What it means for you | Peek shows |
 | --- | --- | --- |
@@ -65,7 +65,7 @@ As read on 18 December 2026, Deppon's [homepage](https://www.deppon.com/) and [O
 - **A `DPK` waybill:** Paste your 15-character code (for example `DPK482917360514`, invented) into [Peek](/). Peek shows "Detected carrier" for Deppon straight away and queries Deppon directly.
 - **Another 8–20 character Deppon waybill:** Paste it into Peek, tap "Change" (or "Change carrier" once added) and choose **Deppon** (searching `德邦` or `Deppon Express` also finds it). Peek can track 8 to 20 letters and digits at Deppon; for any other number it says "Deppon doesn’t issue numbers like this one". A link from any site that carries a `DPK` number fills that number in; a link to any other Deppon waybill doesn't, so paste that number alone.
 
-Peek queries Deppon directly and shows the stage ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Delivered"), newest-first Chinese scan events, and the expected delivery date when Deppon gives a forecast. While Deppon's own tracker answers, the parcel's page offers "Open the Deppon website" under the number; Peek has no "Get help from Deppon" link.
+Peek queries Deppon directly and shows the stage ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Delivered"), newest-first scan events, and the expected delivery date when Deppon gives a forecast. While Deppon's own tracker answers, the parcel's page offers "Open the Deppon website" under the number; Peek has no "Get help from Deppon" link.
 
 While Deppon has no scans for your waybill yet, Peek shows "Waiting for Deppon". If Deppon still doesn't know the number two days later and nothing else answers for it, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to Deppon yet."
 

@@ -90,7 +90,7 @@ W sprawach zamówień Shopee kontaktuj się przez Shopee. W innych sklepach zapy
 
 Przesyłka dodana bez przewoźnika pokazuje „Brak historii śledzenia”, gdy Peek pyta usługi śledzenia. Jeśli jedna z nich wskaże wyłącznie SPX Express Singapore z datowanymi wpisami, Peek przypisze ją do SPX.
 
-**Co pokazuje Peek.** Status, każdy wpis słowami SPX oraz lokalizację przy skanach w magazynach, portach i sortowniach. SPX podaje dokładny czas skanu, więc Peek wyświetla go w twojej strefie czasowej („Godziny w twojej strefie czasowej:”). Peek zachowuje też kilka etapów ukrywanych na stronie SPX, jak odprawę importową czy zwrot w drodze. SPX nie podaje planowanej daty dostawy, wagi ani punktu odbioru, więc Peek ich nie wyświetla.
+**Co pokazuje Peek.** Status, każdy wpis oraz lokalizację przy skanach w magazynach, portach i sortowniach. SPX podaje dokładny czas skanu, więc Peek wyświetla go w twojej strefie czasowej („Godziny w twojej strefie czasowej:”). Peek zachowuje też kilka etapów ukrywanych na stronie SPX, jak odprawę importową czy zwrot w drodze. SPX nie podaje planowanej daty dostawy, wagi ani punktu odbioru, więc Peek ich nie wyświetla.
 
 **Od Janio do SPX.** Gdy śledzenie paczki Janio wymienia SPX z singapurskim numerem SPX, karta pokazuje „Doręcza: SPX Express Singapore”, a Peek pyta także SPX. Dopóki SPX ma wyłącznie zapowiedź bez własnego skanu, wyświetla się „Zgłoszona przewoźnikowi SPX Express Singapore, jeszcze nieprzyjęta”. Gdy tylko SPX doda skan nie starszy od ostatniego z Janio, Peek śledzi paczkę w SPX i zachowuje historię z Janio.
 

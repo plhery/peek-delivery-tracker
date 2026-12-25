@@ -3,7 +3,7 @@ title: J&T Express China izsekošana: 极兔速递 numuri, statusi, kontakti
 description: Sekojiet J&T Express China (极兔速递) sūtījumam: kā izskatās JT numurs, ko nozīmē 已签收 un citi statusi, kur sūtījumi gaida un kontakti.
 slug: jt-express-china-sutijuma-izsekosana
 published: 2026-11-29
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 J&T Express China (极兔速递) ir J&T Express tīkls Ķīnā, kas darbojas kopš 2020. gada marta. J&T China numurs parasti pieder sūtījumam Ķīnas iekšienē — bieži interneta pasūtījumam ceļā pie jums, paziņas vai uz starpnieka noliktavu. Sekojiet tam [J&T izsekošanas lapā](https://www.jtexpress.com.cn/service.html), kas ir ķīniešu valodā, vai laukā augstāk. J&T China paša starptautiskais pakalpojums lido tikai uz septiņām valstīm Dienvidaustrumāzijā. Citur, piemēram, ASV vai Apvienotajā Karalistē, J&T China numurs var aptvert tikai sūtījuma ceļu Ķīnas iekšienē, piemēram, līdz starpniekam.
@@ -89,7 +89,7 @@ Pēc formas vien Peek nevar pateikt, ka JT numurs pieder J&T China, nevis J&T Ex
 - **Jūsu izvēlēts.** Pieskarieties „Change“ un izvēlieties J&T Express China zem „Fits this number“, vai meklējiet J&T vai 极兔 zem „All carriers“. Jau pievienotam sūtījumam izmantojiet „Change carrier“. Dariet to pašu, ja Peek kādreiz ieliek J&T China sūtījumu zem J&T Express.
 - **Saite.** Ielīmējiet J&T China izsekošanas saiti (jtexpress.com.cn ar `indexIpt=` un numuru), un Peek uzreiz ieliek sūtījumu zem J&T Express China („Detected carrier“).
 
-**No kurienes nāk soļi.** J&T izsekotājs rāda sūtījumu tikai ar saņēmēja vai nosūtītāja tālruņa pēdējiem četriem cipariem. Kad J&T Express China ir sūtījuma pārvadātājs, ierakstiet tos zem „Last 4 digits of the phone number“, pievienojot sūtījumu vai mainot pārvadātāju, vai pieskarieties „Add the digits“ sūtījuma lapā: tad Peek nolasa J&T izsekotāju un rāda soļus J&T ķīniešu vārdos. Peek glabā ciparus pie sūtījuma un sūta tos tikai J&T. Bez tiem Peek jautā izsekošanas servisiem — Ship24 un 17TRACK mainīgā secībā — un rāda pirmā servisa, kuram sūtījums ir, statusu un vēsturi tā vārdos. Tie var neatbilst J&T ķīniešu statusiem augstāk un var atpalikt no paša J&T izsekotāja.
+**No kurienes nāk soļi.** J&T izsekotājs rāda sūtījumu tikai ar saņēmēja vai nosūtītāja tālruņa pēdējiem četriem cipariem. Kad J&T Express China ir sūtījuma pārvadātājs, ierakstiet tos zem „Last 4 digits of the phone number“, pievienojot sūtījumu vai mainot pārvadātāju, vai pieskarieties „Add the digits“ sūtījuma lapā: tad Peek nolasa J&T izsekotāju un rāda tā soļus. Peek glabā ciparus pie sūtījuma un sūta tos tikai J&T. Bez tiem Peek jautā izsekošanas servisiem — Ship24 un 17TRACK mainīgā secībā — un rāda pirmā servisa, kuram sūtījums ir, statusu un vēsturi tā vārdos. Tie var neatbilst J&T ķīniešu statusiem augstāk un var atpalikt no paša J&T izsekotāja.
 
 **Saite sūtījuma lapā.** Kamēr nevienam servisam sūtījuma nav, „Open the J&T Express China website“ atver numuru J&T izsekotājā. Tiklīdz servisam tas ir, saite tā vietā atver šo servisu, piemēram, „Open the Ship24 website“.
 

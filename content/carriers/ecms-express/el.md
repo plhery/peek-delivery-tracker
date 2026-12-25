@@ -44,7 +44,7 @@ updated: 2026-12-26
 | `Shipment completed customs clearance process.` | Το τελωνείο εισαγωγής το αποδέσμευσε. | «In transit» |
 | `Shipment arrived at destination facility`, `Parcel at destination facility, ready for next step`, `Parcel Weight` | Στην εγκατάσταση στη χώρα προορισμού, όπου ζυγίζεται και περιμένει τον τοπικό μεταφορέα. | «In transit» |
 | `Shipment is tendering to third party carrier for final delivery.` | Η ECMS παραδίδει το δέμα στον τοπικό μεταφορέα που το διανέμει. Ο αριθμός του μπορεί να εμφανιστεί από εδώ και πέρα. | «In transit» |
-| `Return to origin` | Πρόβλημα στην εγκατάσταση προορισμού, όχι πάντα επιστροφή: στο ιστορικό που διατηρεί ο κώδικας του Peek, ο τοπικός μεταφορέας παρέλαβε το δέμα την επόμενη ημέρα και η παράδοση συνεχίστηκε. | «Needs attention» |
+| `Return to origin` | Πρόβλημα στην εγκατάσταση προορισμού, όχι πάντα επιστροφή: στο ιστορικό που διατηρεί ο κώδικας του Peek, ο τοπικός μεταφορέας παρέλαβε το δέμα την επόμενη ημέρα και η παράδοση συνεχίστηκε. | «Return in progress» |
 | `Local carrier has accepted package for final delivery` | Ο τοπικός μεταφορέας παρέλαβε το δέμα. | «In transit» |
 | `Shipment is in Transit within the carrier‘s network`, `Parcel in transit during last mile delivery` | Κινείται στο δίκτυο του τοπικού μεταφορέα, όπως το αναμεταδίδει η ECMS. Η δεύτερη γραμμή μπορεί να επανεμφανιστεί σε επόμενες ημέρες. | «In transit» |
 | `Shipment is out for delivery.` | Σε διαδρομή παράδοσης. | «Out for delivery» |

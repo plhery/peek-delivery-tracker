@@ -3,7 +3,7 @@ title: J&T Express China paketin seuranta: 极兔速递 numerot ja tilat
 description: Seuraa J&T Express China (极兔速递) -pakettia: miltä JT-numero näyttää, mitä 已签收 ja muut tilat tarkoittavat, missä paketit odottavat ja yhteystiedot.
 slug: jt-express-china-paketin-seuranta
 published: 2026-11-29
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 J&T Express China (极兔速递) on J&T Expressin verkosto Kiinassa, ja se on toiminut maaliskuusta 2020 lähtien. J&T China -numero kuuluu yleensä Kiinan sisäiselle paketille, usein verkkotilaukselle matkalla sinulle, ystävälle tai huolitsijan varastolle. Seuraa sitä [J&T:n seurantasivulla](https://www.jtexpress.com.cn/service.html), joka on kiinaksi, tai yllä olevassa ruudussa. J&T Chinan oma kansainvälinen palvelu lentää vain seitsemään Kaakkois-Aasian maahan. Muualla, kuten Yhdysvalloissa tai Isossa-Britanniassa, J&T China -numero saattaa kattaa vain paketin matkan Kiinan sisällä, esimerkiksi huolitsijalle.
@@ -89,7 +89,7 @@ Pelkän muodon perusteella Peek ei voi tietää, kuuluuko JT-numero J&T Chinalle
 - **Itse valittu.** Napauta "Change" ja valitse J&T Express China kohdasta "Fits this number", tai hae J&T tai 极兔 kohdasta "All carriers". Jo lisäämässäsi paketissa käytä "Change carrier". Tee samoin, jos Peek joskus kirjaa J&T China -paketin J&T Expressin alle.
 - **Linkki.** Liitä J&T Chinan seurantalinkki (jtexpress.com.cn, jossa `indexIpt=` ja numero), niin Peek kirjaa paketin heti J&T Express Chinan alle ("Detected carrier").
 
-**Mistä vaiheet tulevat.** J&T:n seuranta näyttää paketin vain vastaanottajan tai lähettäjän puhelinnumeron neljällä viimeisellä numerolla. Kun J&T Express China on paketin kuljetusyhtiö, kirjoita ne kohtaan "Last 4 digits of the phone number" pakettia lisätessäsi tai kuljetusyhtiötä vaihtaessasi, tai napauta "Add the digits" paketin sivulla: tällöin Peek lukee J&T:n seurantaa ja näyttää vaiheet J&T:n kiinankielisinä teksteinä. Peek säilyttää numerot paketin yhteydessä ja lähettää ne vain J&T:lle. Ilman niitä Peek kysyy sen sijaan seurantapalveluilta — Ship24 ja 17TRACK vaihtelevassa järjestyksessä — ja näyttää ensimmäisen paketin tuntevan palvelun tilan ja historian kyseisen palvelun sanoin. Ne eivät välttämättä vastaa J&T:n yllä olevia kiinankielisiä tiloja ja voivat olla J&T:n omaa seurantaa jäljessä.
+**Mistä vaiheet tulevat.** J&T:n seuranta näyttää paketin vain vastaanottajan tai lähettäjän puhelinnumeron neljällä viimeisellä numerolla. Kun J&T Express China on paketin kuljetusyhtiö, kirjoita ne kohtaan "Last 4 digits of the phone number" pakettia lisätessäsi tai kuljetusyhtiötä vaihtaessasi, tai napauta "Add the digits" paketin sivulla: tällöin Peek lukee J&T:n seurantaa ja näyttää sen vaiheet. Peek säilyttää numerot paketin yhteydessä ja lähettää ne vain J&T:lle. Ilman niitä Peek kysyy sen sijaan seurantapalveluilta — Ship24 ja 17TRACK vaihtelevassa järjestyksessä — ja näyttää ensimmäisen paketin tuntevan palvelun tilan ja historian kyseisen palvelun sanoin. Ne eivät välttämättä vastaa J&T:n yllä olevia kiinankielisiä tiloja ja voivat olla J&T:n omaa seurantaa jäljessä.
 
 **Linkki paketin sivulla.** Kunnes jollakin palvelulla on paketti, "Open the J&T Express China website" avaa numeron J&T:n seurannassa. Kun palvelulla on se, linkki avaa sen sijaan kyseisen palvelun, kuten "Open the Ship24 website".
 

@@ -3,7 +3,7 @@ title: TNT seguimiento: número de envío, estados y entrega
 description: Seguimiento de TNT en España: dónde está el número de envío de 9 cifras, qué significan los estados, entregas fallidas, aduanas, reclamaciones y teléfono.
 slug: tnt-seguimiento
 published: 2026-10-27
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 TNT transporta paquetes, documentos y carga por todo el mundo, con su propia red por carretera en toda Europa. Hoy forma parte de FedEx, pero sus envíos se siguen en tnt.com. Cada envío tiene un número de 9 cifras, que TNT llama número de envío o de albarán. Búscalo en el [Track & Trace de tnt.com](https://www.tnt.com/express/es_es/site/herramientas-envio/seguimiento.html), que también acepta la referencia del remitente, o pega el número en la casilla de arriba.
@@ -25,9 +25,9 @@ TNT mueve más de dos millones de envíos al mes, así que sus números de ocho 
 
 ## Estados del seguimiento de TNT: qué significan
 
-Peek consulta tnt.com en inglés. Por eso, en el historial de Peek ves las líneas de TNT en inglés, tal como salen abajo, y encima el estado con las palabras de Peek: «En tránsito», «En reparto», «Intento de entrega», «Entregado»… En tnt.com, el texto sale en el idioma de la página. Los más habituales, más o menos en orden:
+Peek consulta tnt.com en inglés. Encima del historial ves el estado con las palabras de Peek: «En tránsito», «En reparto», «Intento de entrega», «Entregado»… En tnt.com, el texto sale en el idioma de la página. Los más habituales, más o menos en orden:
 
-| En Peek (tnt.com en inglés) | Qué significa para ti |
+| tnt.com en inglés | Qué significa para ti |
 | --- | --- |
 | `Shipment collected from collection address` | TNT ha recogido el envío en la dirección del remitente. |
 | `Shipment in transit` | Viaja por la red de TNT. |

@@ -44,7 +44,7 @@ Pagina de urmărire ECMS îți cere mai întâi să treci o verificare prin imag
 | `Shipment completed customs clearance process.` | Vama de import l-a eliberat. | „In transit” |
 | `Shipment arrived at destination facility`, `Parcel at destination facility, ready for next step`, `Parcel Weight` | La centrul din țara de destinație, unde este cântărit și așteaptă curierul local. | „In transit” |
 | `Shipment is tendering to third party carrier for final delivery.` | ECMS predă coletul curierului local care îl livrează. De acum poate apărea numărul acestuia. | „In transit” |
-| `Return to origin` | O problemă la centrul de destinație, nu întotdeauna un retur: în istoricul păstrat în codul Peek, curierul local a preluat coletul a doua zi și livrarea a continuat. | „Needs attention” |
+| `Return to origin` | O problemă la centrul de destinație, nu întotdeauna un retur: în istoricul păstrat în codul Peek, curierul local a preluat coletul a doua zi și livrarea a continuat. | „Return in progress” |
 | `Local carrier has accepted package for final delivery` | Curierul local a preluat coletul. | „In transit” |
 | `Shipment is in Transit within the carrier‘s network`, `Parcel in transit during last mile delivery` | În tranzit prin rețeaua curierului local, așa cum transmite ECMS. A doua linie poate reapărea în zilele următoare. | „In transit” |
 | `Shipment is out for delivery.` | În curs de livrare. | „Out for delivery” |

@@ -32,7 +32,7 @@ Alguns formatos são partilhados: `5P` seguido de onze algarismos válidos na Co
 
 ## Estados Poste Italiane em italiano
 
-Cada leitura mostra uma frase italiana da *Legenda degli stati di spedizione*, apresentada tal e qual pelo Peek:
+Cada leitura mostra uma frase italiana da *Legenda degli stati di spedizione*:
 
 | O que diz a Poste Italiane | Significado |
 | --- | --- |

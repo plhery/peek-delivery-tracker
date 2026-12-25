@@ -3,7 +3,7 @@ title: Tracciamento Yunda Express: codici, stati e 95546
 description: Traccia un pacco Yunda Express (韵达快递) in Cina: codici da 13 e 15 cifre, stati cinesi, gestione resi e supporto clienti 95546 a Shanghai.
 slug: tracciamento-yunda
 published: 2026-11-24
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 **Yunda Express** (*Shanghai Yunda Freight Co., Ltd.*, in cinese *韵达快递* / *韵达速递* / *上海韵达货运有限公司*) è una delle principali reti nazionali di spedizioni espresse in Cina, con sede nel distretto di Qingpu a Shanghai ([yundaex.com](https://www.yundaex.com/cn/index.php)). Yunda offre spedizioni espresse, tra cui e-commerce ed espresso internazionale, oltre a magazzinaggio, trasporto merci (*韵达快运*), catena del freddo e servizi di supply chain. Puoi verificare una lettera di vettura nazionale su [web.yundaex.com/infoInquiry](https://web.yundaex.com/infoInquiry) oppure incollare il codice Yunda da 13 o 15 cifre nel riquadro qui sopra.
@@ -27,8 +27,8 @@ Il tracker consumer di Yunda associa cinque etichette standard cinesi alle tappe
 | --- | --- | --- |
 | `已揽件` | Pacco ritirato e scansionato dal corriere o dalla filiale Yunda di origine. | «Preso in carico» |
 | `运输中` | In viaggio tra hub di smistamento e centri di transito Yunda in province e città cinesi. | «In transito» |
-| `派送中` | In consegna con il corriere locale Yunda (oppure in consegna di rientro al mittente dopo una scansione di reso). | «In consegna» |
-| `待取件` | Depositato presso un punto di ritiro locale, un punto Cainiao o un locker in attesa di ritiro (o in attesa del mittente in caso di reso). | «Pronto per il ritiro» |
+| `派送中` | In consegna con il corriere locale Yunda (oppure in consegna di rientro al mittente dopo una scansione di reso). | «In consegna», o «Restituzione in corso» in caso di reso |
+| `待取件` | Depositato presso un punto di ritiro locale, un punto Cainiao o un locker in attesa di ritiro (o in attesa del mittente in caso di reso). | «Pronto per il ritiro», o «Restituzione in corso» in caso di reso |
 | `已签收` | Firmato o ritirato dal destinatario (o dal magazzino di consolidamento in caso di inoltro all’estero). | «Consegnato» |
 | `已签收` dopo una scansione esplicita di reso (`退回件扫描` / firmato dal mittente) | Restituito e firmato dal mittente originario anziché dall’acquirente. | «Restituito al mittente» |
 
@@ -59,7 +59,7 @@ Recapiti ufficiali pubblicati su [Yunda Contact Us](https://www.yundaex.com/cn/a
 
 Se inserisci un numero di 13 o 15 cifre (`3148291736054` o `437391846205819`, inventati) nel riquadro di questa pagina, Peek interroga Yunda. Altrove solo con 15 cifre, e fuori dalla Cina solo se iniziano con `3` o `4`. Altrimenti tocca «Cambia» mentre aggiungi il pacco o «Cambia corriere» nella sua schermata, dove Yunda Express appare sotto «Compatibili con questo numero» (anche cercando «Yunda» o «uda International»), oppure incolla un link `web.yundaex.com/infoInquiry?...&homeWaybill=` in [Peek](/), che lo riconosce come Yunda.
 
-Peek legge il tracker Yunda e mostra la fase («Preso in carico», «In transito», «In consegna», «Pronto per il ritiro», «Restituito al mittente», «Consegnato»), il testo della scansione in inglese, la città o il distretto indicato all’inizio del testo e l’orario di consegna. Yunda fornisce gli orari sull’ora di Pechino e Peek li mostra con l’ora del tuo dispositivo. Su un reso le scansioni indicano il rientro verso il mittente. Mentre il pacco è in viaggio, la tua mappa può terminare il percorso nella città del destinatario; i link condivisi non lo mostrano. Il tracker Yunda non fornisce una data stimata di consegna.
+Peek legge il tracker Yunda e mostra la fase («Preso in carico», «In transito», «In consegna», «Pronto per il ritiro», «Restituito al mittente», «Consegnato»), il testo della scansione, la città o il distretto indicato all’inizio del testo e l’orario di consegna. Yunda fornisce gli orari sull’ora di Pechino e Peek li mostra con l’ora del tuo dispositivo. Su un reso le scansioni indicano il rientro verso il mittente. Mentre il pacco è in viaggio, la tua mappa può terminare il percorso nella città del destinatario; i link condivisi non lo mostrano. Il tracker Yunda non fornisce una data stimata di consegna.
 
 Mentre tieni il pacco aperto in Peek, o il giorno della consegna con le notifiche attive, Peek controlla fino a ogni 10 minuti; nel giorno in cui Yunda mostra `派送中`, ogni 2 minuti dalle 6:00 ora di Pechino finché il tracker Yunda risponde. Altrimenti Peek controlla ogni ora. Nel giorno della consegna, dopo qualche ora senza novità, Peek controlla meno spesso. Dopo 12 ore con solo «Etichetta creata» o «Preso in carico», o dopo due giorni senza novità, controlla ogni ora, e ogni 6 ore dopo sette giorni su «Etichetta creata». Quando il tracker di Yunda non risponde e Peek segue il pacco solo tramite servizi di tracciamento, controlla ogni ora, ogni 3 ore dopo una giornata ferma e fino a ogni 15 minuti nel giorno in cui il pacco è in consegna, mentre hai il pacco aperto o le notifiche attive. Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna.
 

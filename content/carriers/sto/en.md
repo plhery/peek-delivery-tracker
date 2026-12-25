@@ -39,7 +39,7 @@ Each scan in STO's tracking has a type in Chinese, a time on China's clock (UTC+
 | `客户签收` | "Delivered" | Delivered | Someone signed for it. STO also records this when a station or locker signs for the parcel. |
 | `签收` | "Delivered" | Delivered | Signed for. |
 
-Some scans stay in Chinese. A scan type that names a return (`退回` or `退件`) shows as "Return to the sender started" (Needs attention). Delivery scans after it are the trip back: "Out for delivery back to the sender", "In a parcel locker or station on its way back" and "Returned to the sender".
+Some scans stay in Chinese. A scan type that names a return (`退回` or `退件`) shows as "Return to the sender started" (Return in progress). Delivery scans after it are the trip back: "Out for delivery back to the sender", "In a parcel locker or station on its way back" and "Returned to the sender".
 
 **Sent to a forwarder?** Then `签收` means the forwarder's warehouse signed for it, and STO's part is over. The forwarder's own number takes over from there.
 

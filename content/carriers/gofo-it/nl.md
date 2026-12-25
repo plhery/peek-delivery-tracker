@@ -80,7 +80,7 @@ Zolang je het pakket open hebt staan, of op de bezorgdag met meldingen aan, lees
 
 ### Hoe volg ik een GOFO Italy-pakket met een GFIT- of CIIT-nummer?
 
-Plak je `GFIT`- of `CIIT`-nummer (13 of 14 cijfers) in het vak hierboven of vul het in op gofo.com. Peek toont de bezorgfase terwijl de Italiaanse scanregels van GOFO behouden blijven — zo betekent `Il corriere è fuori per la consegna` dat het pakket onderweg is met de bezorger.
+Plak je `GFIT`- of `CIIT`-nummer (13 of 14 cijfers) in het vak hierboven of vul het in op gofo.com. Peek toont de bezorgfase en elke scan. Bij GOFO betekent `Il corriere è fuori per la consegna` dat het pakket onderweg is met de bezorger.
 
 ### Is GOFO Express Italy hetzelfde als CIRRO Parcel Italy?
 

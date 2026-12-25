@@ -69,7 +69,7 @@ Bel of mail GOFO voor bezorgvragen (POD, herbezorging binnen 14 dagen, adreswijz
 
 Plak je `GFNL`- of `CINL`-nummer in [Peek](/). Verschijnt GOFO Netherlands niet vanzelf, kies het dan via "Change" bij het toevoegen (of later via "Change carrier").
 
-Peek toont de Engelse fase, de Nederlandse scanregels in jouw tijdzone, het tijdstip van bezorging en, als GOFO die geeft, een verwachte bezorgdatum. Voor bezorgfoto's: "Open the GOFO Netherlands website" opent je pakket op `gofo.com`, waar je ze ziet. Een adres wijzigen of een nieuwe bezorging regelen kan alleen bij GOFO.
+Peek toont de Engelse fase, elke scan in jouw tijdzone, het tijdstip van bezorging en, als GOFO die geeft, een verwachte bezorgdatum. Voor bezorgfoto's: "Open the GOFO Netherlands website" opent je pakket op `gofo.com`, waar je ze ziet. Een adres wijzigen of een nieuwe bezorging regelen kan alleen bij GOFO.
 
 ## Veelgestelde vragen over GOFO Nederland
 

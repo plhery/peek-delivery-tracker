@@ -3,7 +3,7 @@ title: Sledování GlobalPost: čísla GP a kdo doručuje
 description: Sledujte balík GlobalPost (GP…US/GB nebo SDC): proč Economy končí po celnici, místní doručovací partneři, dodací lhůty, ztracené balíky a podpora.
 slug: globalpost-sledovani-zasilky
 published: 2026-12-05
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 Sledujte balík GlobalPost (součást Auctane, využívaná prodejci přes ShipStation a Stamps.com) vložením jeho čísla `GP` (`GP`, čtyři písmena služby, deset číslic a `US` nebo `GB` — nebo staršího štítku `SDC` + 15 číslic) do pole výše nebo na goglobalpost.com/tracking. GlobalPost zpracovává balíky ve svých odesílacích centrech a předává konečné doručení místní poště nebo kurýrovi (uvedenému v sledování pod "Final Mile Tracking By"); u služby GlobalPost Economy sledování obvykle končí po dovozním celním řízení. Pokud balík nedorazil do 30 dnů od odeslání, kontaktujte nejprve prodejce.
@@ -45,7 +45,7 @@ Sledování GlobalPost uvádí skeny od nejnovějšího, každý s časem, texte
 | `Out for Delivery` | Na dnešní doručovací trase. | "Out for delivery" |
 | `Attempted Delivery` | Doručující společnost se pokusila doručit; nikdo ho nemohl převzít. | "Delivery attempted" |
 | `Exception, No Action Required` | Problém s doručením ve vaší zemi, u kterého nemusíte nic dělat. | "Needs attention" |
-| `Delayed, No Action Required` | Zpoždění; z vaší strany není potřeba nic dělat. | "Needs attention" |
+| `Delayed, No Action Required` | Zpoždění; z vaší strany není potřeba nic dělat. | "In transit" |
 | `Delivered` | Doručeno. | "Delivered" |
 
 Řádek může končit poznámkou GlobalPost, že aktualizace sledování mohou nějakou dobu trvat: text před ní je stav. Jakýkoli jiný řádek čte Peek podle jeho textu s pravidly, která používá pro každého dopravce; řádek, který nezná, se zobrazí tak, jak je napsán.

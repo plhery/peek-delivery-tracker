@@ -94,7 +94,7 @@ Az elérhetőségek a foxpost.hu oldalon:
 
 A [Peek](/) a `CLFOX` kezdetű számról rögtön tudja, hogy Foxpost-csomag. A `66639` kezdetű házhoz szállítási számnál (10–20 számjegy) először a Foxpostot kérdezi meg, az azonos hosszúságú számokat használó más szállítókkal együtt, és amint a Foxpost ismeri a számot, Foxpost-csomagként követi. Amíg egyikük sem ismeri, a csomag oldalán a „Do you know who delivers it?” kérdés áll, első helyen a Foxposttal, és a Peek tovább figyeli. A Foxpostot a „Change” gombbal is kiválaszthatod. Beillesztheted a foxpost.hu Csomagkövetés linkjét is a `code=` résszel: ebből a Peek a számtól függetlenül tudja, hogy Foxpostról van szó. A `Z` kezdetű számot a Peek a [Packetánál](carrier:packeta) követi.
 
-A Peek a Foxpost teljes előzményét mutatja, a lépéseket pedig magyarul, ahogy a Foxpost írja őket, akármilyen nyelven használod a Peeket. Az időpontokat budapesti idő szerint értelmezi, és az eszközöd időzónájában jeleníti meg. Látod a feladót (többnyire a webshopot) és azt az automatát vagy átvevőhelyet, ahová a csomag tart, vagy ahol vár. Várható kézbesítési napot és súlyt a Foxpost nem ad. Ha változik a státusz, a Peek értesítést küldhet. A Foxposttal vagy a webshoppal helyetted nem tud kapcsolatba lépni.
+A Peek a Foxpost teljes előzményét mutatja. Az időpontokat budapesti idő szerint értelmezi, és az eszközöd időzónájában jeleníti meg. Látod a feladót (többnyire a webshopot) és azt az automatát vagy átvevőhelyet, ahová a csomag tart, vagy ahol vár. Várható kézbesítési napot és súlyt a Foxpost nem ad. Ha változik a státusz, a Peek értesítést küldhet. A Foxposttal vagy a webshoppal helyetted nem tud kapcsolatba lépni.
 
 ## Gyakori kérdések a Foxpost-csomagkövetésről
 

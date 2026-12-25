@@ -34,7 +34,7 @@ Los espacios, guiones y minúsculas no importan al pegar en Peek. Si falta un d�
 
 ## Qué significan los estados de seguimiento de MailAmericas
 
-MailAmericas identifica cada escaneo con un código de tramo y número (como `WH-1`, `AD-2` o `LM-2`), un encabezado de etapa y una línea descriptiva. Peek traduce esos códigos a sus etapas estándar y conserva el texto en inglés de MailAmericas:
+MailAmericas identifica cada escaneo con un código de tramo y número (como `WH-1`, `AD-2` o `LM-2`), un encabezado de etapa y una línea descriptiva. Peek traduce esos códigos a sus etapas estándar:
 
 | Código de MailAmericas | Qué ocurre con tu paquete | Peek muestra |
 | --- | --- | --- |

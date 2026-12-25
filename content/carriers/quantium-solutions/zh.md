@@ -100,7 +100,7 @@ Quantium 的联系渠道如下：
 
 带有 `trackno=` 的 Quantium 查询页链接也可直接粘贴，Peek 会提取单号并立即识别为 Quantium Solutions。
 
-Peek 展示 Quantium 当前阶段、上表所示原话轨迹和目的国。由于 Quantium 不提供单条扫描地点、预计送达日期、重量或签收证明，Peek 均不显示。“打开 Quantium Solutions 官网”会在 Quantium 的查询页打开该单号。
+Peek 展示 Quantium 当前阶段、每条扫描和目的国。由于 Quantium 不提供单条扫描地点、预计送达日期、重量或签收证明，Peek 均不显示。“打开 Quantium Solutions 官网”会在 Quantium 的查询页打开该单号。
 
 因 Quantium 时间不含时区，发往新加坡、马来西亚、泰国或澳大利亚（澳大利亚按悉尼时间）的包裹，Peek 按目的国时钟解读全部时间；发往其他国家时，在抵达目的国口岸（`Shipment arrived at destination port: Arrive Destination`）之前按新加坡时间解读，之后按目的国时间（每国单一时区，美国按纽约时间）解读，并全部换算为你设备本地时区，因此跨国扫描可能存在数小时误差。
 

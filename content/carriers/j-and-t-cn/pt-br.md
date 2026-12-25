@@ -3,7 +3,7 @@ title: Rastreamento J&T Express China (极兔速递): códigos e status
 description: Rastreie encomendas J&T Express China (极兔速递): formato JT, significado de 已签收 e outros status em chinês, entrega e contato.
 slug: rastreamento-jt-express-china
 published: 2026-11-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A J&T Express China (极兔速递) é a rede da J&T Express na China, em operação desde março de 2020. Um código da J&T China geralmente pertence a uma encomenda dentro da China — muitas vezes um pedido online indo até você, um amigo ou o armazém de uma redirecionadora. Rastreie no [rastreador da J&T](https://www.jtexpress.com.cn/service.html), em chinês, ou na caixa acima. O serviço internacional próprio da J&T China voa apenas para sete países do Sudeste Asiático; em outros países, como EUA ou Reino Unido, um código da J&T China pode cobrir somente o trajeto dentro da China, por exemplo até uma redirecionadora.
@@ -89,7 +89,7 @@ Só pelo formato o Peek não distingue se um código JT é da J&T China ou da J&
 - **Escolhida por você.** Toque em "Trocar" e selecione J&T Express China em "Compatível com este código", ou busque J&T ou 极兔 em "Todas as transportadoras". Em pacotes já salvos, use "Trocar transportadora" — inclusive se o Peek tiver salvo sob J&T Express.
 - **Por link.** Cole um link da J&T China (jtexpress.com.cn com `indexIpt=` e o código) e o Peek identifica J&T Express China na hora ("Transportadora detectada").
 
-**De onde vêm as etapas.** O rastreador da J&T só exibe o envio com os últimos quatro dígitos do telefone do destinatário ou do remetente. Definida a J&T Express China, digite-os em "Últimos 4 dígitos do número de telefone" ao adicionar ou trocar a transportadora, ou toque em "Adicionar os dígitos" na página do pacote: o Peek passa a ler o próprio rastreador da J&T e mostra as etapas nos textos chineses originais. Os dígitos ficam salvos com a encomenda e vão apenas para a J&T. Sem eles, o Peek consulta Ship24 e 17TRACK em ordem variável e exibe o histórico do primeiro que encontrar, no texto daquele serviço — que pode diferir dos status em chinês acima e atrasar frente ao rastreador da J&T.
+**De onde vêm as etapas.** O rastreador da J&T só exibe o envio com os últimos quatro dígitos do telefone do destinatário ou do remetente. Definida a J&T Express China, digite-os em "Últimos 4 dígitos do número de telefone" ao adicionar ou trocar a transportadora, ou toque em "Adicionar os dígitos" na página do pacote: o Peek passa a ler o próprio rastreador da J&T e mostra as etapas. Os dígitos ficam salvos com a encomenda e vão apenas para a J&T. Sem eles, o Peek consulta Ship24 e 17TRACK em ordem variável e exibe o histórico do primeiro que encontrar, no texto daquele serviço — que pode diferir dos status em chinês acima e atrasar frente ao rastreador da J&T.
 
 **Link na página do pacote.** Até um serviço localizar o pacote, "Abrir o site de J&T Express China" abre o código no rastreador da J&T. Quando um serviço o encontra, o link passa a abrir esse serviço, como "Abrir o site de Ship24".
 

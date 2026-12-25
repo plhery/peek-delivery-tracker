@@ -3,7 +3,7 @@ title: Ekart εντοπισμός: κωδικοί, καταστάσεις και
 description: Εντοπίστε δέμα Ekart Logistics στην Ινδία: μορφή ID 14 χαρακτήρων, τι σημαίνουν InscannedAtDH, undelivered_attempted και RTO, και επικοινωνία.
 slug: ekart-entopismos-dematos
 published: 2026-12-05
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Εντοπίστε ένα δέμα Ekart (eKart Logistics) στην Ινδία επικολλώντας το ID εντοπισμού 14 χαρακτήρων (τρία γράμματα, `C`, `P` ή `R` και δέκα ψηφία — όπως `FMPP…`) στο παραπάνω πεδίο ή στο ekartlogistics.in. Πάρτε το ID εντοπισμού (όχι τον αριθμό παραγγελίας του καταστήματος) από το μήνυμα αποστολής του πωλητή. Αν ο εντοπισμός δείχνει `InscannedAtDH`, το δέμα σας βρίσκεται στον κόμβο παράδοσης πριν βγει για διανομή· `ShipmentRtoConfirmed` ή `Marked RTO` σημαίνει επιστροφή στον πωλητή — επικοινωνήστε πρώτα με το κατάστημα ή την πλατφόρμα, καθώς η Ekart δεν δημοσιεύει τηλέφωνο για παραλήπτες.
@@ -42,9 +42,9 @@ updated: 2026-12-25
 | `undelivered_unattempted` | Το δρομολόγιο διανομής ολοκληρώθηκε χωρίς απόπειρα. | "Delivery attempted" |
 | `Unsuccessful` και αιτία, όπως `Unsuccessful Unable to attempt delivery due to operational issues` ή `Unsuccessful Undelivered. (Rescheduled to: …)` | Το δρομολόγιο διανομής της ημέρας έληξε χωρίς παράδοση, με λόγια. Η ημερομηνία μετά το `Rescheduled to:` είναι η ημέρα της επόμενης προσπάθειας. Μια γραμμή `Unsuccessful` για παραλαβή από πωλητή δεν διαβάζεται έτσι. | "Delivery attempted" |
 | `PickupCancel` | Η παραλαβή ακυρώθηκε πριν το δέμα εισέλθει στο δίκτυο της Ekart. | "Needs attention" |
-| `ShipmentRtoConfirmed` | Η επιστροφή στον πωλητή (RTO) επιβεβαιώθηκε: το δέμα γυρίζει πίσω. | "Needs attention" |
-| `Marked RTO: ORDER_REJECT` | Με λόγια, μετά από δρομολόγια χωρίς παράδοση: το δέμα σημειώθηκε για επιστροφή στον πωλητή, με την αιτία μετά την άνω-κάτω τελεία. Οι επόμενες γραμμές αφορούν την επιστροφή. | "Needs attention" |
-| `RtoExpected`, `RtoReceived`, `ReturnInscanned` | Καθ’ οδόν πίσω στον πωλητή. | "In transit" |
+| `ShipmentRtoConfirmed` | Η επιστροφή στον πωλητή (RTO) επιβεβαιώθηκε: το δέμα γυρίζει πίσω. | "Return in progress" |
+| `Marked RTO: ORDER_REJECT` | Με λόγια, μετά από δρομολόγια χωρίς παράδοση: το δέμα σημειώθηκε για επιστροφή στον πωλητή, με την αιτία μετά την άνω-κάτω τελεία. Οι επόμενες γραμμές αφορούν την επιστροφή. | "Return in progress" |
+| `RtoExpected`, `RtoReceived`, `ReturnInscanned` | Καθ’ οδόν πίσω στον πωλητή. | "Return in progress" |
 
 **RTO.** Το Peek διαβάζει το `ShipmentRtoConfirmed`, μια γραμμή `Marked RTO` ή οποιαδήποτε γραμμή με κωδικό που αρχίζει από `Rto` ή `Return` ως αρχή της επιστροφής στον πωλητή: αυτή η γραμμή και κάθε επόμενη αφορούν την επιστροφή. Το `InscannedAtDH` τότε σημαίνει τον κόμβο του πωλητή, όχι τον δικό σας, και ένα μεταγενέστερο `Delivered` σημαίνει ότι το δέμα έφτασε στον πωλητή: το Peek το δείχνει ως "Returned to sender", όχι "Delivered". Περισσότερα στο [τι σημαίνουν οι καταστάσεις εντοπισμού](guide:tracking-statuses).
 

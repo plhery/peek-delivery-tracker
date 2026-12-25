@@ -3,7 +3,7 @@ title: TNT śledzenie przesyłki: numer, statusy i doręczenie
 description: Śledzenie przesyłki TNT w Polsce: gdzie jest 9-cyfrowy numer, co znaczą statusy, awizo i ponowne doręczenie, cło, reklamacje i infolinia TNT.
 slug: tnt-sledzenie-przesylki
 published: 2026-10-27
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 TNT przewozi paczki, dokumenty i palety za granicę, a w Polsce także przesyłki krajowe. Dziś należy do FedEx, ale przesyłki TNT nadal śledzisz na tnt.com. Potrzebny ci 9-cyfrowy numer przesyłki, nazywany też numerem listu przewozowego. Wpisz go na stronie [„Śledź przesyłkę” na tnt.com](https://www.tnt.com/express/pl_pl/site/shipping-tools/tracking.html) albo wklej w pole powyżej. Na tnt.com przesyłkę znajdziesz też po numerze referencyjnym.
@@ -21,9 +21,9 @@ TNT podaje, że numer przesyłki jest w e-mailu potwierdzającym wysyłkę i w m
 
 ## Statusy przesyłki TNT: co znaczą
 
-Peek pobiera śledzenie z tnt.com w wersji angielskiej. W historii przesyłki widzisz więc wpisy TNT po angielsku (pierwsza kolumna), a etap przesyłki Peek nazywa po polsku (druga kolumna). Na tnt.com treść wpisów zależy od wersji językowej strony, więc na polskiej może brzmieć inaczej. Najczęstsze wpisy, mniej więcej w kolejności, w jakiej się pojawiają:
+Peek pobiera śledzenie z tnt.com w wersji angielskiej. Etap przesyłki Peek nazywa po polsku (druga kolumna). Na tnt.com treść wpisów zależy od wersji językowej strony, więc na polskiej może brzmieć inaczej. Najczęstsze wpisy, mniej więcej w kolejności, w jakiej się pojawiają:
 
-| W Peek (tnt.com po angielsku) | Etap w Peek | Co to znaczy dla ciebie |
+| Wpis TNT (po angielsku) | Etap w Peek | Co to znaczy dla ciebie |
 | --- | --- | --- |
 | `Shipment collected from collection address` | Przyjęta przez przewoźnika | Kurier TNT odebrał przesyłkę od nadawcy. |
 | `Shipment now at the depot nearest to collection address` | W transporcie | Jest w oddziale TNT najbliżej nadawcy. |
@@ -37,8 +37,8 @@ Peek pobiera śledzenie z tnt.com w wersji angielskiej. W historii przesyłki wi
 | `Receiver not home. We've left them a message and we're waiting for them to get in contact` | Próba doręczenia | Kurier cię nie zastał, zostawił wiadomość i TNT czeka, aż się odezwiesz. |
 | `Shipment delivered in good condition` | Dostarczona | Doręczona w dobrym stanie. |
 | `Shipment partially delivered. Recovery actions underway` | Wymaga uwagi | Dotarła tylko część przesyłki, a TNT szuka reszty. |
-| `Delay due to routing error. We're working hard to deliver on time.` | Wymaga uwagi | Pojechała złą trasą. TNT stara się doręczyć ją na czas. |
-| `Delay due to routing error. Recovery actions underway` | Wymaga uwagi | Pojechała złą trasą, a TNT kieruje ją z powrotem na właściwą. |
+| `Delay due to routing error. We're working hard to deliver on time.` | W transporcie | Pojechała złą trasą. TNT stara się doręczyć ją na czas. |
+| `Delay due to routing error. Recovery actions underway` | W transporcie | Pojechała złą trasą, a TNT kieruje ją z powrotem na właściwą. |
 | `Returned to sender as agreed` | Zwrócona nadawcy | Wraca do nadawcy zgodnie z ustaleniami. |
 
 Na tnt.com widzisz też, kiedy TNT spodziewa się doręczenia, a po doręczeniu, kto pokwitował odbiór. Jeśli status jest dla ciebie niejasny, strona śledzenia odsyła do Działu Obsługi Klienta TNT.

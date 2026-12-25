@@ -81,7 +81,7 @@ Landmark 的通用联系页面仅受理商务咨询，发往该处的查件请�
 
 对于 LTN 单号，[Peek](/) 会立刻识别为 Landmark Global。粘贴来自 track.landmarkglobal.com 或 landmarkglobal.com（带 `search=` 或 `trck=` 参数）的链接也能直接识别，即使里面填的是商家参考号。如果只输入商家的订单或包裹参考号，请点“更换”手动选择 Landmark Global。
 
-Peek 读取的是 Landmark 英文页面，部分扫描会保留英文，合作方扫描保留各自原文。Peek 会展示状态、每个环节的地点、目的国以及末端派送合作方与对应单号，但不显示预计送达日期。
+Peek 读取的是 Landmark 英文页面，部分扫描会保留英文。Peek 会展示状态、每个环节的地点、目的国以及末端派送合作方与对应单号，但不显示预计送达日期。
 
 Landmark 所有扫描时间均按美国中部时间记录。Peek 会按此读取并列出 Landmark 自身历史，再换算为你所在的时区显示。
 

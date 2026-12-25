@@ -3,7 +3,7 @@ title: J&T Express China spor pakke: 极兔速递 numre, status og kontakt
 description: Spor en pakke fra J&T Express China (极兔速递): hvordan et JT-nummer ser ud, hvad 已签收 og andre statusser betyder, hvor pakker venter og kontakt.
 slug: jt-express-china-spor-pakke
 published: 2026-11-29
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 J&T Express China (极兔速递) er J&T Express' netværk i Kina, i drift siden marts 2020. Et J&T China-nummer tilhører normalt en pakke inde i Kina, ofte en onlineordre på vej til dig, en ven eller en speditørs lager. Spor den på [J&T's sporingsside](https://www.jtexpress.com.cn/service.html), som er på kinesisk, eller i feltet ovenfor. J&T Chinas egen internationale tjeneste flyver kun til syv lande i Sydøstasien. Andre steder, såsom i USA eller Storbritannien, dækker et J&T China-nummer måske kun pakkens tur i Kina, for eksempel til en speditør.
@@ -89,7 +89,7 @@ Formen alene fortæller ikke Peek, at et JT-nummer tilhører J&T China frem for 
 - **Valgt af dig.** Tryk på "Change" og vælg J&T Express China under "Fits this number", eller søg efter J&T eller 极兔 under "All carriers". På en pakke, du allerede har tilføjet, bruger du "Change carrier". Gør det samme, hvis Peek nogensinde lægger en J&T China-pakke under J&T Express.
 - **Et link.** Indsæt et sporingslink fra J&T China (jtexpress.com.cn med `indexIpt=` og nummeret), så lægger Peek straks pakken under J&T Express China ("Detected carrier").
 
-**Hvor trinnene kommer fra.** J&T's sporing viser kun en pakke med de sidste fire cifre i modtagerens eller afsenderens telefonnummer. Når J&T Express China er pakkens transportør, indtaster du dem under "Last 4 digits of the phone number", når du tilføjer pakken eller skifter transportør, eller trykker på "Add the digits" på pakkens side: så læser Peek J&T's sporing og viser trinnene med J&T's kinesiske ord. Peek gemmer cifrene ved pakken og sender dem kun til J&T. Uden dem spørger Peek i stedet sporingstjenester — Ship24 og 17TRACK i skiftende rækkefølge — og viser status og historik fra den første, der har pakken, med den tjenestes ord. De svarer måske ikke til J&T's kinesiske statusser ovenfor og kan være bagud i forhold til J&T's egen sporing.
+**Hvor trinnene kommer fra.** J&T's sporing viser kun en pakke med de sidste fire cifre i modtagerens eller afsenderens telefonnummer. Når J&T Express China er pakkens transportør, indtaster du dem under "Last 4 digits of the phone number", når du tilføjer pakken eller skifter transportør, eller trykker på "Add the digits" på pakkens side: så læser Peek J&T's sporing og viser trinnene derfra. Peek gemmer cifrene ved pakken og sender dem kun til J&T. Uden dem spørger Peek i stedet sporingstjenester — Ship24 og 17TRACK i skiftende rækkefølge — og viser status og historik fra den første, der har pakken, med den tjenestes ord. De svarer måske ikke til J&T's kinesiske statusser ovenfor og kan være bagud i forhold til J&T's egen sporing.
 
 **Linket på pakkens side.** Indtil en tjeneste har pakken, åbner "Open the J&T Express China website" nummeret på J&T's sporing. Når en tjeneste har den, åbner linket i stedet den tjeneste, såsom "Open the Ship24 website".
 

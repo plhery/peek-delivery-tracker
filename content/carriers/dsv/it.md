@@ -98,7 +98,7 @@ Con la maggior parte degli altri formati Peek non interroga DSV da solo. Incolla
 
 Peek interroga prima myDSV. Un ex codice stradale o barcode DB Schenker ignoto a myDSV passa al portale Schenker, che Peek legge solo per spedizioni su strada: per spedizioni aeree o marittime presenti solo lì usa «Track Schenker shipment» su dsv.com.
 
-Peek mostra lo stato, ogni tappa nella dicitura DSV con città e Paese e il giorno di consegna previsto. DSV riporta l'ora locale senza fuso orario: Peek ricava il fuso dal luogo (città, porto o codice aeroporto) o dalle scansioni vicine, altrimenti usa l'ora di Copenaghen, quindi talvolta può essere impreciso. Il nome del destinatario, quando DSV lo indica, lo vedi solo tu, sotto «Destinatario», e la città dell'indirizzo di consegna può chiudere il percorso della tua mappa mentre la spedizione è in viaggio; i link condivisi non mostrano né l'uno né l'altra.
+Peek mostra lo stato, ogni tappa con città e Paese e il giorno di consegna previsto. DSV riporta l'ora locale senza fuso orario: Peek ricava il fuso dal luogo (città, porto o codice aeroporto) o dalle scansioni vicine, altrimenti usa l'ora di Copenaghen, quindi talvolta può essere impreciso. Il nome del destinatario, quando DSV lo indica, lo vedi solo tu, sotto «Destinatario», e la città dell'indirizzo di consegna può chiudere il percorso della tua mappa mentre la spedizione è in viaggio; i link condivisi non mostrano né l'uno né l'altra.
 
 Se il corriere svedese Early Bird affida il pacco a DSV o DB Schenker, Peek indica DSV come corriere incaricato e lo segue appena DSV pubblica scansioni più recenti.
 

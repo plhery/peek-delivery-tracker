@@ -3,7 +3,7 @@ title: Suivi GlobalPost : numéros GP, statuts et livraison
 description: Suis un colis GlobalPost : format des numéros GP et SDC, sens des étapes en anglais, services Economy à Plus, douane et suivi du transporteur final avec Peek.
 slug: suivi-globalpost
 published: 2026-11-21
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 GlobalPost, filiale du groupe Auctane, est un service d'expédition internationale proposé aux vendeurs en ligne sur des plateformes comme ShipStation et Stamps.com (plus de 220 pays desservis et plus de 60 millions d'envois livrés selon le site de GlobalPost). Le colis passe d'abord par un centre d'expédition GlobalPost, où l'étiquette internationale et les documents douaniers sont apposés, puis des partenaires postaux et commerciaux assurent le trajet jusqu'à la poste ou au transporteur local qui te livre. Le vendeur te communique le numéro, qui commence généralement par `GP` : colle-le dans le champ ci-dessus. Le traceur officiel se trouve sur `goglobalpost.com/tracking` ; dans le catalogue de Peek, chercher `Go GlobalPost`, `GoGlobalPost`, `Global Post`, `Go Global Post` ou `GlobalPost UK` trouve aussi GlobalPost.
@@ -45,7 +45,7 @@ Le traceur de GlobalPost présente les scans du plus récent au plus ancien, reg
 | `Out for Delivery` | En tournée de livraison aujourd'hui. | « En livraison » |
 | `Attempted Delivery` | Tentative de remise infructueuse. | « Tentative de livraison » |
 | `Exception, No Action Required` | Incident de livraison dans le pays d'arrivée ne nécessitant aucune démarche de ta part. | « À vérifier » |
-| `Delayed, No Action Required` | Retard annoncé sans action requise de ton côté. | « À vérifier » |
+| `Delayed, No Action Required` | Retard annoncé sans action requise de ton côté. | « En transit » |
 | `Delivered` | Colis livré (ou retourné à l'expéditeur : voir ci-dessous). | « Livré » |
 
 Une ligne peut se terminer par une mention de GlobalPost signalant que les mises à jour prennent parfois du temps : Peek lit le statut qui précède tout en conservant le texte complet, et une ligne d'enregistrement apparue après la mise en route ne fait pas reculer le statut. Les autres libellés suivent les règles générales de Peek.

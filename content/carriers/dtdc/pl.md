@@ -31,7 +31,7 @@ DTDC publikuje etapy i ruchy między węzłami (np. `Arrived at DELHI`, `Dispatc
 | `In Transit`, `On The Way`, `At Processing Centre`, `At Destination`, `Reattempt Initiated`, `Arrived at ...`, `Dispatched from ...` | W drodze między sortowniami DTDC, dotarła do centrum docelowego lub została zaplanowana do ponownej próby. | „W transporcie” |
 | `Out For Delivery` | Przekazana lokalnemu kurierowi do doręczenia pod drzwi jeszcze dziś. | „W doręczeniu” |
 | `Undelivered` | Próba doręczenia nie powiodła się (np. nieobecność odbiorcy lub problem z adresem). | „Próba doręczenia” |
-| `RTO Booked`, `Return Approval awaited`, `Return Initiated` / `Return - Initiated` | Uruchomiono zwrot do nadawcy (RTO). | „Wymaga uwagi” |
+| `RTO Booked`, `Return Approval awaited`, `Return Initiated` / `Return - Initiated` | Uruchomiono zwrot do nadawcy (RTO). | „Wymaga uwagi” (`Return Initiated`, `Return - Initiated`: „Zwrot w toku”) |
 | `Delivered` (odcinek do odbiorcy) | Doręczona odbiorcy. | „Dostarczona” |
 | `Delivered` (na etapie `RTO`) | Zwrócona i oddana pierwotnemu nadawcy. | „Zwrócona nadawcy” |
 

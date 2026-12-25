@@ -3,7 +3,7 @@ title: Yunda Express Sendungsverfolgung: Nummern, Status & 95546
 description: Verfolge ein Yunda-Express-Paket (韵达快递) in China: 13- und 15-stellige Nummern, chinesische Status, Rücksendung und Support 95546 in Shanghai.
 slug: yunda-sendungsverfolgung
 published: 2026-11-24
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 **Yunda Express** (*Shanghai Yunda Freight Co., Ltd.*, chinesisch *韵达快递* / *韵达速递* / *上海韵达货运有限公司*) ist eines der größten landesweiten Express-Paketnetze Chinas mit Sitz im Bezirk Qingpu in Shanghai ([yundaex.com](https://www.yundaex.com/cn/index.php)). Yunda betreibt Expresszustellung einschließlich E-Commerce und internationalem Express sowie Lagerhaltung, Fracht (*韵达快运*), Kühlkette und Lieferkettendienste. Du kannst eine Inlandsnummer auf [web.yundaex.com/infoInquiry](https://web.yundaex.com/infoInquiry) prüfen oder deine 13- oder 15-stellige Yunda-Sendungsnummer oben einfügen.
@@ -27,8 +27,8 @@ Der Tracker von Yunda vergibt fünf standardisierte chinesische Statusbezeichnun
 | --- | --- | --- |
 | `已揽件` | Paket vom zuständigen Yunda-Kurier oder der Annahmestelle übernommen und gescannt. | „Beim Paketdienst eingegangen“ |
 | `运输中` | Unterwegs zwischen Yunda-Sortierzentren und Umschlagplätzen in chinesischen Provinzen und Städten. | „Unterwegs“ |
-| `派送中` | Mit dem örtlichen Yunda-Zusteller in Auslieferung (oder nach einem Rücksende-Scan auf dem Weg zurück zum Absender). | „In Zustellung“ |
-| `待取件` | In einer Abholstation, einem Cainiao-Postpunkt oder Paketfach zur Abholung hinterlegt (bzw. zur Abholung durch den Absender bei einer Rücksendung). | „Abholbereit“ |
+| `派送中` | Mit dem örtlichen Yunda-Zusteller in Auslieferung (oder nach einem Rücksende-Scan auf dem Weg zurück zum Absender). | „In Zustellung“, bei einer Rücksendung „Rücksendung läuft“ |
+| `待取件` | In einer Abholstation, einem Cainiao-Postpunkt oder Paketfach zur Abholung hinterlegt (bzw. zur Abholung durch den Absender bei einer Rücksendung). | „Abholbereit“, bei einer Rücksendung „Rücksendung läuft“ |
 | `已签收` | Vom Empfänger (oder beim Weiterversand ins Ausland vom Sammellager) angenommen bzw. abgeholt. | „Zugestellt“ |
 | `已签收` nach ausdrücklichem Rücksende-Scan (`退回件扫描` / vom Absender quittiert) | Zurückgeschickt und vom ursprünglichen Absender statt vom Käufer quittiert. | „Zurück an Absender“ |
 
@@ -59,7 +59,7 @@ Offizielle Kontaktdaten laut [Yunda Contact Us](https://www.yundaex.com/cn/about
 
 Gibst du eine 13- oder 15-stellige Nummer (`3148291736054` oder `437391846205819`, erfunden) im Feld auf dieser Seite ein, fragt Peek Yunda ab. Anderswo fragt es nur bei 15 Ziffern, außerhalb Chinas nur mit `3` oder `4` am Anfang. Sonst tippe beim Hinzufügen auf „Ändern“ oder auf der Paketseite auf „Paketdienst ändern“ — dort steht Yunda Express unter „Passt zu dieser Nummer“ (auch „Yunda“ oder „uda International“ findet es) — oder füge einen Link `web.yundaex.com/infoInquiry?...&homeWaybill=` in [Peek](/) ein, der direkt als Yunda erkannt wird.
 
-Peek liest Yundas Tracker und zeigt die Stufe („Beim Paketdienst eingegangen“, „Unterwegs“, „In Zustellung“, „Abholbereit“, „Zurück an Absender“, „Zugestellt“), den englisch übersetzten Scan-Wortlaut, die am Anfang des Scans genannte Stadt oder den Bezirk sowie die Zustellzeit. Yunda liefert seine Scans nach Pekinger Zeit und Peek zeigt sie in der Uhrzeit deines Geräts an. Bei einer Rücksendung vermerken die Scans, dass das Paket zum Absender zurückgeht. Solange das Paket unterwegs ist, kann deine eigene Karte die Route im Zielort enden lassen; geteilte Links zeigen das nicht. Ein geschätztes Lieferdatum nennt Yundas Tracker nicht.
+Peek liest Yundas Tracker und zeigt die Stufe („Beim Paketdienst eingegangen“, „Unterwegs“, „In Zustellung“, „Abholbereit“, „Zurück an Absender“, „Zugestellt“), jeden Scan, die am Anfang des Scans genannte Stadt oder den Bezirk sowie die Zustellzeit. Yunda liefert seine Scans nach Pekinger Zeit und Peek zeigt sie in der Uhrzeit deines Geräts an. Bei einer Rücksendung vermerken die Scans, dass das Paket zum Absender zurückgeht. Solange das Paket unterwegs ist, kann deine eigene Karte die Route im Zielort enden lassen; geteilte Links zeigen das nicht. Ein geschätztes Lieferdatum nennt Yundas Tracker nicht.
 
 Solange du das Paket in Peek geöffnet hast oder am Zustelltag Benachrichtigungen aktiviert sind, fragt Peek bis zu alle 10 Minuten nach; an dem Tag, an dem Yunda `派送中` meldet, ab 6 Uhr Pekinger Zeit alle 2 Minuten, solange der Yunda-Tracker antwortet. Andernfalls prüft Peek stündlich. Am Zustelltag prüft Peek nach einigen Stunden ohne Neuigkeiten wieder seltener. Nach 12 Stunden mit lediglich „Etikett erstellt“ oder „Beim Paketdienst eingegangen“ oder nach zwei Tagen ohne Neuigkeiten prüft Peek stündlich, und nach sieben Tagen auf „Etikett erstellt“ alle 6 Stunden. Antwortet der Yunda-Tracker nicht und Peek verfolgt das Paket allein über Tracking-Dienste, prüft Peek stündlich, nach einem ruhigen Tag alle 3 Stunden und an dem Tag, an dem das Paket in Zustellung ist, bis zu alle 15 Minuten, solange du die Sendung geöffnet hast oder Benachrichtigungen aktiviert sind. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist.
 

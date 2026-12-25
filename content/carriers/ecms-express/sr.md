@@ -44,7 +44,7 @@ Sistem za praćenje ECMS-a najpre traži da prođete slikovnu proveru („Securi
 | `Shipment completed customs clearance process.` | Uvozna carina ga je pustila dalje. | „In transit” |
 | `Shipment arrived at destination facility`, `Parcel at destination facility, ready for next step`, `Parcel Weight` | U objektu u zemlji odredišta, gde se meri i čeka lokalnog prevoznika. | „In transit” |
 | `Shipment is tendering to third party carrier for final delivery.` | ECMS predaje paket lokalnom prevozniku koji ga dostavlja. Od sada se može pojaviti njegov broj. | „In transit” |
-| `Return to origin` | Problem u odredišnom centru, ne uvek povraćaj: u istoriji sačuvanoj u kodu Peek-a lokalni prevoznik je sutradan preuzeo paket i dostava se nastavila. | „Needs attention” |
+| `Return to origin` | Problem u odredišnom centru, ne uvek povraćaj: u istoriji sačuvanoj u kodu Peek-a lokalni prevoznik je sutradan preuzeo paket i dostava se nastavila. | „Return in progress” |
 | `Local carrier has accepted package for final delivery` | Lokalni prevoznik je preuzeo paket. | „In transit” |
 | `Shipment is in Transit within the carrier‘s network`, `Parcel in transit during last mile delivery` | Kretanje mrežom lokalnog prevoznika, kako prosleđuje ECMS. Drugi red može da se ponovi narednih dana. | „In transit” |
 | `Shipment is out for delivery.` | Na dostavnoj ruti. | „Out for delivery” |

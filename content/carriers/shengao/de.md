@@ -3,7 +3,7 @@ title: SHENGAO Sendungsverfolgung: SA…GJ-Nummern und Hilfe
 description: Verfolge ein SHENGAO-Paket (盛傲) aus Shenzhen: SA…GJ-Format, Statusbedeutungen, EU-Zoll, Lieferpartner und Verbraucherrechte in der EU.
 slug: shengao-sendungsverfolgung
 published: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-26
 ---
 
 **SHENGAO** (`深圳市盛傲国际物流有限公司`, Shenzhen Shengao International Logistics Co., Ltd.) ist ein chinesischer Spediteur in Shenzhen für internationale Luft- und Seefracht, Zollabfertigung, Transit, Lagerung und grenzüberschreitende E-Commerce-Paketlinien (darunter US-Linien und internationales ETK). Füge deine 14-stellige `SA…GJ`-Nummer oben ein, um dein Paket mit [Peek](/) zu verfolgen, oder suche sie auf der chinesischen Website `shengaoguojiwuliu.com`. Noch keine Nummer? Siehe [Sendungsnummer finden](guide:find-tracking-number).
@@ -27,7 +27,7 @@ Der Onlineshop schickt dir die Nummer in der Versandmail oder zeigt sie bei dein
 
 ## Was die SHENGAO-Statusmeldungen bedeuten
 
-Das Tracking von SHENGAO mischt chinesische Zeilen aus dem Lager in Shenzhen mit englischen zu Flug, Zoll und Zustellung. Bekannte chinesische Zeilen zeigt Peek auf Englisch:
+Das Tracking von SHENGAO mischt chinesische Zeilen aus dem Lager in Shenzhen mit englischen zu Flug, Zoll und Zustellung. Bekannte chinesische Zeilen ordnet Peek einer Stufe zu:
 
 | SHENGAO zeigt | Bedeutung | Anzeige in Peek |
 | --- | --- | --- |

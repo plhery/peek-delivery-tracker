@@ -3,7 +3,7 @@ title: Ruska pošta (Почта России) praćenje: RU i 80 brojevi
 description: Pratite paket Ruske pošte (Почта России, Russian Post) do Srbije: RU i 80 brojevi, značenje ruskih statusa, predaja Pošti Srbije, carina, PDV i preuzimanje.
 slug: ruska-posta-pracenje-posiljke
 published: 2026-12-06
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Ruska pošta (Почта России, Pochta Rossii, pochta.ru, na engleskom Russian Post) nacionalna je poštanska služba Rusije: prenosi pakete unutar Rusije, iz Rusije u inostranstvo i iz inostranstva u Rusiju. Nalepite broj koji Vam je dao pošiljalac ili prodavnica u polje iznad: `RU` broj ili 14 cifara koje počinju sa `80` za paket poslat Ruskom poštom, odnosno broj prevoznika pošiljaoca za paket poslat u Rusiju. Peek čita praćenje Ruske pošte na engleskom i paket koji ide u Srbiju može dalje da prati kod [Pošte Srbije](carrier:posta-srbije).
@@ -54,7 +54,7 @@ Za sve ostale pakete Peek čita sopstveno praćenje Ruske pošte, koje mu daje k
 | `Passed registration in …` | Pošta odredišne zemlje, na primer Srbije, primila ga je u svojoj izmeničnoj pošti, pre carine te zemlje. | "In transit" |
 | `Available for pickup at the Post Office` | Čeka Vas u pošti. | "Ready for pickup" |
 | `Handed over for temporary storage` | Predat na privremeno čuvanje. | "Needs attention" |
-| `Returned to the sender` | Vraća se pošiljaocu. | "Needs attention" |
+| `Returned to the sender` | Vraća se pošiljaocu. | "Return in progress" |
 
 ## Paket iz Rusije u Srbiju: ko ga uručuje
 

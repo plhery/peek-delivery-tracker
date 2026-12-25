@@ -18,7 +18,7 @@ Ce format à 13 chiffres est aussi employé par d'autres transporteurs — notam
 
 ## Signification des statuts de suivi Econt
 
-Le site `econt.com` s'ouvre par défaut en bulgare (`Проследи пратка`) avec un basculement vers l'anglais (`Track a shipment`). Voici les libellés d'événements en anglais tels que Peek les affiche, dans l'ordre habituel d'un acheminement :
+Le site `econt.com` s'ouvre par défaut en bulgare (`Проследи пратка`) avec un basculement vers l'anglais (`Track a shipment`). Voici les libellés d'événements en anglais, dans l'ordre habituel d'un acheminement :
 
 | Statut Econt | Ce que cela signifie | Peek affiche |
 | --- | --- | --- |
@@ -77,7 +77,7 @@ Les heures sont lues sur le fuseau de Sofia (`Europe/Sofia`, `UTC+2` en hiver et
 
 ### Puis-je consulter le suivi Econt sans lire le bulgare ?
 
-Oui : Peek affiche les étapes d'Econt avec leurs intitulés anglais du tableau ci-dessus et traduit l'état général du colis en français. Le site `econt.com` dispose aussi d'une version anglaise sous `Track a shipment`.
+Oui : Peek traduit l'état général du colis en français. Le site `econt.com` dispose aussi d'une version anglaise sous `Track a shipment`.
 
 ### Quels sont les délais de livraison d'Econt en Bulgarie ?
 

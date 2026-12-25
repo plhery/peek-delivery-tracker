@@ -3,7 +3,7 @@ title: DPD Szwajcaria śledzenie: status paczki, Pickup i kontakt
 description: Śledź przesyłkę DPD Szwajcaria (DPD Switzerland): 14-cyfrowy numer od 060, statusy w myDPD, punkty DPD Pickup w soboty, odprawa celna i telefon.
 slug: dpd-szwajcaria-sledzenie
 published: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 DPD Szwajcaria to spółka **DPD (Schweiz) AG** z siedzibą w Buchs ZH, należąca do sieci Geopost i dysponująca ponad 1000 punktów **DPD Pickup Location** na terenie Szwajcarii. Swoją paczkę sprawdzisz, wpisując 14-cyfrowy numer przesyłki w portalu [myDPD](https://www.dpdgroup.com/ch/mydpd/?lang=de) albo wklejając go w polu powyżej. Numer przychodzi zazwyczaj e-mailem ze sklepu, a po nieudanej próbie doręczenia znajdziesz go również na awizie wrzuconym do skrzynki pocztowej.
@@ -21,7 +21,7 @@ Kod zaczynający się od `P00` na awizie **nie** jest numerem paczki — to nume
 
 ## Co oznaczają statusy śledzenia DPD Szwajcaria
 
-Szwajcarski portal myDPD działa po angielsku, niemiecku, francusku i włosku (nie ma wersji polskiej). Poniżej znajdziesz angielskie komunikaty z myDPD — te same, które wyświetla Peek — w typowej kolejności na trasie przesyłki:
+Szwajcarski portal myDPD działa po angielsku, niemiecku, francusku i włosku (nie ma wersji polskiej). Poniżej znajdziesz angielskie komunikaty z myDPD w typowej kolejności na trasie przesyłki:
 
 | Status w DPD Szwajcaria | Co oznacza dla ciebie |
 | --- | --- |

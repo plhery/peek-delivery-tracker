@@ -44,7 +44,7 @@ ECMS sin sporing ber deg først om å løse en bildekontroll («Security verific
 | `Shipment completed customs clearance process.` | Importtollen har sluppet den gjennom. | «In transit» |
 | `Shipment arrived at destination facility`, `Parcel at destination facility, ready for next step`, `Parcel Weight` | På anlegget i mottakerlandet, der den veies og venter på den lokale transportøren. | «In transit» |
 | `Shipment is tendering to third party carrier for final delivery.` | ECMS overlater pakken til den lokale transportøren som leverer den. Nummeret dens kan dukke opp fra nå av. | «In transit» |
-| `Return to origin` | Et problem på mottakeranlegget, ikke alltid en retur: i historikken i koden til Peek tok den lokale transportøren imot pakken neste dag og leveringen fortsatte. | «Needs attention» |
+| `Return to origin` | Et problem på mottakeranlegget, ikke alltid en retur: i historikken i koden til Peek tok den lokale transportøren imot pakken neste dag og leveringen fortsatte. | «Return in progress» |
 | `Local carrier has accepted package for final delivery` | Den lokale transportøren har tatt imot pakken. | «In transit» |
 | `Shipment is in Transit within the carrier‘s network`, `Parcel in transit during last mile delivery` | Underveis i nettverket til den lokale transportøren, slik ECMS videresender det. Den andre linjen kan komme igjen senere dager. | «In transit» |
 | `Shipment is out for delivery.` | Ute på leveringsrunden. | «Out for delivery» |

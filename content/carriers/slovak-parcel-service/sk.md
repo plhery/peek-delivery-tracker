@@ -25,7 +25,7 @@ Ak sps-sro.sk číslo nenájde, napíše „Zásielku sa nám nepodarilo nájsť
 
 ## Čo znamenajú stavy zásielky
 
-Na sps-sro.sk aj v Peeku sú kroky po slovensky, tak ako ich zapisuje SPS. Tu sú tie najčastejšie, v obvyklom poradí:
+SPS zapisuje kroky po slovensky. Tu sú tie najčastejšie, v obvyklom poradí:
 
 | Stav SPS | Čo to znamená pre vás |
 | --- | --- |
@@ -109,7 +109,7 @@ Kontakty podľa sps-sro.sk:
 
 [Peek](/) pozná tvar čísla SPS, 14 číslic so 703 na začiatku, rovnaký tvar však majú aj čísla DPD, Hermesu a ďalších prepravcov. Vložte ho aj tak: Peek sleduje viac ako 5 500 prepravcov. Ak Peek otvoríte na Slovensku, spýta sa najprv SPS. Keď SPS zásielku pozná, Peek napíše „Slovak Parcel Service has this parcel.“ Mimo Slovenska je SPS v poradí medzi poslednými a pri pridaní sa jej Peek nespýta, preto ju tam vyberte sami. To isté urobte, keď zásielku nenájde nikto alebo ju ohlási iný prepravca: kliknite na „Change“ a vyberte „Slovak Parcel Service“ (vo vyhľadávaní stačí napísať SPS). Zadajte 14 číslic: 16-miestny kód zo štítka Peek so SPS nespojí, kým ju nevyberiete ručne. Odkaz na sledovanie zo sps-sro.sk so `shipment_id=` Peek priradí SPS vždy, odkaz z mysps.sk nie.
 
-Peek ukáže kroky po slovensky, ako ich píše SPS, pri krokoch stredisko SPS a hmotnosť balíka; `Doručenie` berie ako doručené. Predpokladaný dátum doručenia od SPS nedostáva.
+Peek ukáže kroky so strediskom SPS a hmotnosť balíka; `Doručenie` berie ako doručené. Predpokladaný dátum doručenia od SPS nedostáva.
 
 Kým máte zásielku otvorenú v Peeku alebo v deň doručenia so zapnutými upozorneniami, Peek ju kontroluje najviac každých 10 minút a v deň, keď je na doručovacom hárku (`Doručovací hárok`), od 6:00 slovenského času najviac každé 2 minúty, kým odpovedá vlastné sledovanie SPS (len cez sledovacie služby každú hodinu, po dni ticha každé 3 hodiny a v ten deň až každých 15 minút). Inak, a ak dva dni nepribudne nič nové (alebo 12 hodín, kým má zásielka stav „Label created“ alebo „Received by carrier“), kontroluje ju raz za hodinu a po siedmich dňoch v stave „Label created“ raz za 6 hodín. V deň doručenia Peek po niekoľkých hodinách bez správ kontroluje menej často. Keď má balík vypnuté oznámenia a nikto za poslednú hodinu neotvoril Peek ani odkaz balíka, Peek ho kontroluje každých 6 hodín, aj keď je balík v rozvoze.
 

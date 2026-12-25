@@ -26,20 +26,20 @@ Leerzeichen spielen in Peek keine Rolle.
 
 ## STO Express Tracking-Status erklärt
 
-Jeder Scan im STO-Tracking trägt einen Typ auf Chinesisch, eine Uhrzeit in chinesischer Zeit (UTC+8) und den scannenden STO-Standort. Peek zeigt die meisten dieser Typen auf Englisch:
+Jeder Scan im STO-Tracking trägt einen Typ auf Chinesisch, eine Uhrzeit in chinesischer Zeit (UTC+8) und den scannenden STO-Standort. So zeigt Peek diese Typen:
 
 | STO-Scan | In Peek | Peek-Status | Was das für dich bedeutet |
 | --- | --- | --- | --- |
-| `收件` | `Picked up` | Beim Paketdienst eingegangen | STO hat das Paket beim Absender abgeholt. |
-| `发件` | `Departed`, mit `for` und nächster Station, sofern von STO genannt | Unterwegs | Hat einen STO-Standort Richtung nächstem verlassen. |
-| `到件` | `Arrived` | Unterwegs | In einem Sortierzentrum oder einer Filiale eingetroffen. |
+| `收件` | „Vom Paketdienst abgeholt“ | Beim Paketdienst eingegangen | STO hat das Paket beim Absender abgeholt. |
+| `发件` | „Hat das Paketzentrum verlassen“ oder „Unterwegs zum nächsten Standort“ | Unterwegs | Hat einen STO-Standort Richtung nächstem verlassen. |
+| `到件` | „In einem Paketzentrum angekommen“ | Unterwegs | In einem Sortierzentrum oder einer Filiale eingetroffen. |
 | `派件` | „In Zustellung“ | In Zustellung | Ein Kurier ist damit auf Tour. |
-| `驿站代收` | `At a parcel station for collection` | Abholbereit | Eine Paketstation (`驿站`) hat es für dich angenommen. Hole es ab. |
-| `柜机代收` | `In a parcel locker for collection` | Abholbereit | Liegt in einer Packstation. Hole es ab. |
+| `驿站代收` | „Abholbereit“ | Abholbereit | Eine Paketstation (`驿站`) hat es für dich angenommen. Hole es ab. |
+| `柜机代收` | „Abholbereit am Paketautomaten“ | Abholbereit | Liegt in einer Packstation. Hole es ab. |
 | `客户签收` | „Zugestellt“ | Zugestellt | Jemand hat unterschrieben. STO trägt das auch ein, wenn eine Station oder ein Locker unterschreibt. |
 | `签收` | „Zugestellt“ | Zugestellt | Unterschrieben. |
 
-Manche Scans bleiben auf Chinesisch. Ein Scantyp mit Rücksendung (`退回` oder `退件`) erscheint als `Return to the sender started` („Handlungsbedarf“). Spätere Zustellscans bilden den Rückweg ab: `Out for delivery back to the sender`, `In a parcel locker or station on its way back` und `Returned to the sender`.
+Manche Scans bleiben auf Chinesisch. Ein Scantyp mit Rücksendung (`退回` oder `退件`) erscheint als `Return to the sender started` („Rücksendung läuft“). Spätere Zustellscans bilden den Rückweg ab: `Out for delivery back to the sender`, `In a parcel locker or station on its way back` und „An den Absender zurückgegeben“.
 
 **An einen Weiterleiter geschickt?** Dann bedeutet `签收`, dass das Lager des Weiterleiters unterschrieben hat und STOs Abschnitt beendet ist. Danach übernimmt die eigene Nummer des Weiterleiters.
 
@@ -107,7 +107,7 @@ STO hat das Paket noch nicht gescannt, die Nummer ist falsch oder der Versand li
 
 ### Wo finde ich den Abholcode für mein STO-Paket?
 
-Im eigenen STO-Tracking auf `sto.cn`, bei der Station oder dem Locker, wo das Paket liegt. Peek zeigt `At a parcel station for collection` oder `In a parcel locker for collection`, sobald das Paket auf dich wartet.
+Im eigenen STO-Tracking auf `sto.cn`, bei der Station oder dem Locker, wo das Paket liegt. Peek zeigt „Abholbereit“ oder „Abholbereit am Paketautomaten“, sobald das Paket auf dich wartet.
 
 ### Wie erreiche ich STO Express?
 

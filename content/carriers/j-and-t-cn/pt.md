@@ -3,7 +3,7 @@ title: Seguimento J&T Express China: números JT, estados e ajuda
 description: Segue uma encomenda J&T Express China (极兔速递) na China continental: formato JT, significado de 已签收 e dos outros estados, últimos 4 dígitos do telefone e Peek.
 slug: seguimento-jt-express-china
 published: 2026-11-21
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A J&T Express China (`极兔速递`) é a rede na China continental do grupo J&T Express, em atividade desde março de 2020. Um número da J&T China pertence normalmente a uma encomenda a circular dentro da China continental, como uma compra online enviada para uma morada local ou para o armazém de um transitário (*forwarder*). Segue-o no [localizador em chinês da J&T](https://www.jtexpress.com.cn/service.html) ou na caixa acima; o serviço internacional próprio da J&T China (*J&T International Standard Express*) voa a partir da China continental apenas para sete países do Sudeste Asiático, pelo que numa encomenda para a Europa ou América um código J&T China pode cobrir apenas o percurso interno na China continental até ao transitário.
@@ -39,7 +39,7 @@ O localizador da J&T apresenta estes estados, aproximadamente por esta ordem:
 | `已退回` | Devolvida ao remetente, com hora de devolução (`退回时间`). | «Devolvida ao remetente» |
 | `已取消` | Cancelada. | «Precisa de atenção» |
 
-Quando algo corre mal, o localizador da J&T pode mostrar também um aviso de problema logístico com a explicação da J&T. O Peek mostra estes termos em chinês assim que indicas os últimos quatro dígitos do telefone; até lá, mostra o que dizem os serviços de seguimento.
+Quando algo corre mal, o localizador da J&T pode mostrar também um aviso de problema logístico com a explicação da J&T. O Peek mostra estas etapas assim que indicas os últimos quatro dígitos do telefone; até lá, mostra o que dizem os serviços de seguimento.
 
 **Enviada para um transitário?** Então `已签收` significa que o armazém desse transitário na China continental assinou a receção e a parte da J&T terminou: acompanha o resto da viagem com o número próprio do transitário.
 

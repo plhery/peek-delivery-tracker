@@ -3,7 +3,7 @@ title: GlobalPost praćenje: GP brojevi i tko dostavlja
 description: Pratite GlobalPost (GP…US/GB ili SDC) paket: zašto Economy staje nakon carine, lokalni partneri, rokovi dostave, izgubljeni paketi i podrška.
 slug: globalpost-pracenje-posiljke
 published: 2026-12-05
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 Pratite paket GlobalPosta (dio Auctanea, koji koriste prodavatelji na ShipStationu i Stamps.comu) tako da zalijepite njegov `GP` broj (`GP`, četiri slova usluge, deset znamenki i `US` ili `GB` — ili stariju naljepnicu `SDC` + 15 znamenki) u polje iznad ili na goglobalpost.com/tracking. GlobalPost obrađuje pakete u svojim otpremnim centrima i predaje završnu dostavu lokalnoj pošti ili kuriru (prikazanom pod "Final Mile Tracking By" u alatu za praćenje); kod usluge GlobalPost Economy praćenje obično završava nakon uvozne carine. Ako paket nije stigao u roku od 30 dana od slanja, najprije kontaktirajte prodavatelja.
@@ -45,7 +45,7 @@ Alat za praćenje GlobalPosta navodi skeniranja od najnovijeg, svako s vremenom,
 | `Out for Delivery` | Na današnjoj ruti dostave. | "Out for delivery" |
 | `Attempted Delivery` | Dostavna tvrtka je pokušala; nitko ga nije mogao preuzeti. | "Delivery attempted" |
 | `Exception, No Action Required` | Problem pri dostavi u vašoj zemlji zbog kojeg ne morate ništa poduzeti. | "Needs attention" |
-| `Delayed, No Action Required` | Kasni; s vaše strane nema potrebe ništa učiniti. | "Needs attention" |
+| `Delayed, No Action Required` | Kasni; s vaše strane nema potrebe ništa učiniti. | "In transit" |
 | `Delivered` | Dostavljeno. | "Delivered" |
 
 Redak može završiti napomenom GlobalPosta da ažuriranja praćenja mogu potrajati: tekst prije nje jest status. Svaki drugi redak Peek čita po njegovu tekstu pravilima koja koristi za svakog prijevoznika; redak koji ne poznaje prikazuje se kako je napisan.

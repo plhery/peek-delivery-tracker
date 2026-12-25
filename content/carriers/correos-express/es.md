@@ -40,7 +40,7 @@ El buscador muestra el historial en tres columnas, «Fechas/hora», «Población
 | `ENTREGADO EN PUNTO DE CONVENIENCIA` | Sin explicación oficial: ha llegado a tu punto de recogida, pero aún no está listo. |
 | `DISPONIBLE EN PUNTO DE CONVENIENCIA` | Listo para recoger con tu PIN. |
 | `ENTREGADO` | Entregado a ti o a una persona autorizada. |
-| `DEVUELTO` | Devuelto al remitente. |
+| `DEVUELTO` | Enviado de vuelta. |
 
 Correos Express no explica `EN DESTINO`, `NUEVO REPARTO`, `ENTREGADO EN PUNTO DE CONVENIENCIA` ni `DEVUELTO`. Para esos, la tabla da el sentido literal; `NUEVO REPARTO` y `ENTREGADO EN PUNTO DE CONVENIENCIA` son lecturas, no explicaciones oficiales. Tampoco explica otros dos que puedes ver, `ADMITIDO EN OFICINA DE CORREOS` y `EN ALMACÉN`.
 

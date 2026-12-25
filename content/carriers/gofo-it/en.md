@@ -84,7 +84,7 @@ When a parcel stays at "Label created" for 24 hours, Peek shows "The sender hasn
 
 ### How do I track a GOFO Italy parcel with a GFIT or CIIT number?
 
-Paste your `GFIT` or `CIIT` number (13 or 14 digits) in the box above or enter it on gofo.com. Peek shows the delivery stage while keeping GOFO's Italian scan lines—for example, `Il corriere è fuori per la consegna` means out with the courier.
+Paste your `GFIT` or `CIIT` number (13 or 14 digits) in the box above or enter it on gofo.com. Peek shows the delivery stage and each scan. GOFO's `Il corriere è fuori per la consegna` means out with the courier.
 
 ### Is GOFO Express Italy the same as CIRRO Parcel Italy?
 

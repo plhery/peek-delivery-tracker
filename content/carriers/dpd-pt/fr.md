@@ -3,7 +3,7 @@ title: Suivi DPD Portugal : statuts, points Pickup et contact
 description: Suivre un colis DPD Portugal : numéro à 14 chiffres, statuts portugais, Predict, points Pickup et consignes, réclamations et contacts.
 slug: dpd-portugal-suivi
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 DPD Portugal est le transporteur de colis de Geopost au Portugal, le même groupe que [Chronopost](carrier:chronopost) et [SEUR](carrier:seur). Il livre au Portugal continental, à Madère et aux Açores. Pour suivre ton colis, saisis son numéro à 14 chiffres sur le [Track & Trace](https://tracking.dpd.pt/fr) de DPD ou colle-le dans la case ci-dessus.
@@ -23,7 +23,7 @@ Si DPD répond `Não encontrámos resultados para …` (« nous n'avons trouvé 
 
 ## Signification des statuts DPD Portugal
 
-Le suivi de DPD s'ouvre en portugais et propose aussi des versions anglaise et française. Peek affiche ses libellés portugais. Dans l'ordre où un colis les rencontre habituellement :
+Le suivi de DPD s'ouvre en portugais et propose aussi des versions anglaise et française. Voici ses libellés portugais, dans l'ordre où un colis les rencontre habituellement :
 
 | Ce qu'écrit DPD | Ce que ça veut dire pour toi |
 | --- | --- |

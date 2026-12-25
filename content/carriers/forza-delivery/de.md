@@ -86,7 +86,7 @@ In der Kopfzeile der Website nennt Forza Montag bis Samstag von 7:00 bis 19:00 U
 
 Findet Peek das Paket noch nicht, tippe auf „Ändern“ und wähle Forza Delivery Express unter „Passt zu dieser Nummer“ – oder unter „Alle Paketdienste“ bei einer neunstelligen Guía (die Suche nach „Forza“ findet ihn). Bei einem bereits hinzugefügten Paket nutze „Paketdienst ändern“. Wählst du Forza für eine Nummer, die nicht aus `FD` und sechs bis neun Ziffern besteht, meldet Peek, Forza „vergibt keine Nummern wie diese“: prüfe die Nummer.
 
-Peek fragt den Forza-Tracker allein mit der Guía ab – ohne Telefonnummer oder Postleitzahl. Angezeigt werden Status und jede Zeile mit den spanischen Texten von Forza und Uhrzeit. Forza nennt in den Zeilen keine Orte.
+Peek fragt den Forza-Tracker allein mit der Guía ab – ohne Telefonnummer oder Postleitzahl. Angezeigt werden Status und jede Zeile mit Uhrzeit. Forza nennt in den Zeilen keine Orte.
 
 Die Zeiten von Forza tragen keine Zeitzone: Peek liest sie nach guatemaltekischer Zeit und zeigt sie in der Zeitzone deines Geräts. Guatemala, El Salvador und Honduras teilen dieselbe Zeit (UTC−6, ohne Sommerzeit), sodass Scans aus allen drei Ländern zur richtigen Uhrzeit erscheinen.
 

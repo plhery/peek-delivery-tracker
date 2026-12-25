@@ -44,7 +44,7 @@ ECMS sekimo įrankis pirmiausia paprašo atlikti paveikslėlio patikrą („Secu
 | `Shipment completed customs clearance process.` | Importo muitinė ją praleido. | „In transit“ |
 | `Shipment arrived at destination facility`, `Parcel at destination facility, ready for next step`, `Parcel Weight` | Paskirties šalies centre, kur siunta pasveriama ir laukia vietinio vežėjo. | „In transit“ |
 | `Shipment is tendering to third party carrier for final delivery.` | ECMS perduoda siuntą vietiniam vežėjui, kuris ją pristatys. Nuo šiol gali būti rodomas jo numeris. | „In transit“ |
-| `Return to origin` | Problema paskirties centre, nebūtinai grąžinimas: Peek kode saugomoje istorijoje vietinis vežėjas kitą dieną paėmė siuntą ir pristatymas tęsėsi. | „Needs attention“ |
+| `Return to origin` | Problema paskirties centre, nebūtinai grąžinimas: Peek kode saugomoje istorijoje vietinis vežėjas kitą dieną paėmė siuntą ir pristatymas tęsėsi. | „Return in progress“ |
 | `Local carrier has accepted package for final delivery` | Vietinis vežėjas priėmė siuntą. | „In transit“ |
 | `Shipment is in Transit within the carrier‘s network`, `Parcel in transit during last mile delivery` | Juda vietinio vežėjo tinkle, kaip perduoda ECMS. Antroji eilutė gali pasikartoti vėlesnėmis dienomis. | „In transit“ |
 | `Shipment is out for delivery.` | Pristatymo maršrute. | „Out for delivery“ |

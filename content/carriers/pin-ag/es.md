@@ -3,7 +3,7 @@ title: Seguimiento PIN AG: cartas certificadas, paquetes y retiro
 description: Sigue una carta o paquete de PIN AG en Alemania: qué envíos tienen seguimiento, qué significan sus estados en alemán, recogida en depósito y contacto.
 slug: seguimiento-pin-ag
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 PIN AG es una empresa postal de Berlín, independiente de Deutsche Post, con unos 1.300 empleados. Reparte cartas, cartas certificadas (Einschreiben), paquetes y pedidos de Amazon, medimops y rebuy. Solo una parte de estos envíos dispone de seguimiento. Consulta un envío en la [página de seguimiento de PIN AG](https://sendungsverfolgung.pin-ag.de/) (Sendungsverfolgung) o pega el número en el cuadro de arriba. El código procede del remitente: una tienda lo incluye en su correo de envío y, en una carta certificada, hay que pedírselo a quien la mandó.
@@ -89,7 +89,7 @@ Pega el número en [Peek](/), con o sin paréntesis: Peek une automáticamente u
 - **13 dígitos.** Peek no puede identificar PIN solo por esta longitud. Pégalo igualmente: Peek sigue a más de 5.500 transportistas. Pulsa «Cambiar» y elige PIN AG (escribe PIN). En un envío ya añadido, usa «Cambiar transportista».
 - **Un enlace a la página de seguimiento de PIN** con tu número identifica PIN AG al instante («Transportista detectado»).
 
-**Qué muestra Peek.** El estado de PIN y cada paso con su hora, en el alemán original de PIN y en hora alemana. `Sortierzentrum`, `Zustelldepot` y el aviso sin más actualizaciones aparecen como «En tránsito», `In Zustellung` como «En reparto», `Zugestellt` como «Entregado» y `Unzustellbar` como «Requiere atención». Un envío que espera en depósito (la página de PIN muestra entonces dirección y horario del depósito) aparece como «Listo para recoger», sin importar el paso en que lo coloque PIN. PIN no ofrece lugares de escaneo, fecha estimada de entrega, peso ni firmante. «Abrir la web de PIN AG» abre tu número en la página de PIN. Como las cartas ordinarias no tienen seguimiento en PIN, Peek tampoco puede seguirlas.
+**Qué muestra Peek.** El estado de PIN y cada paso con su hora, en hora alemana. `Sortierzentrum`, `Zustelldepot` y el aviso sin más actualizaciones aparecen como «En tránsito», `In Zustellung` como «En reparto», `Zugestellt` como «Entregado» y `Unzustellbar` como «Requiere atención». Un envío que espera en depósito (la página de PIN muestra entonces dirección y horario del depósito) aparece como «Listo para recoger», sin importar el paso en que lo coloque PIN. PIN no ofrece lugares de escaneo, fecha estimada de entrega, peso ni firmante. «Abrir la web de PIN AG» abre tu número en la página de PIN. Como las cartas ordinarias no tienen seguimiento en PIN, Peek tampoco puede seguirlas.
 
 Mientras tengas el envío abierto en Peek, o el día de entrega si las notificaciones están activadas, Peek comprueba hasta cada 10 minutos, y a partir de las 6:00 (hora alemana) del día en que PIN escanea el envío en reparto hasta cada 2 minutos mientras el rastreador propio de PIN responda (solo a través de servicios de seguimiento, cada hora, cada 3 horas tras un día sin novedades y hasta cada 15 minutos ese día). Después de dos días sin novedades (12 horas mientras siga en «Etiqueta creada» o «Admitido por el transportista»), Peek comprueba cada hora; y si permanece siete días en «Etiqueta creada», cada 6 horas. Cuando las notificaciones del envío están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto.
 

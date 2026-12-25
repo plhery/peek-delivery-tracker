@@ -3,7 +3,7 @@ title: J&T Express China sekimas: 极兔速递 numeriai, būsenos, kontaktai
 description: Sekite J&T Express China (极兔速递) siuntą: kaip atrodo JT numeris, ką reiškia 已签收 ir kitos būsenos, kur siuntos laukia ir kontaktai.
 slug: jt-express-china-siuntu-sekimas
 published: 2026-11-29
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 „J&T Express China“ (极兔速递) yra „J&T Express“ tinklas Kinijoje, veikiantis nuo 2020 m. kovo mėn. „J&T China“ numeris paprastai priklauso siuntai Kinijos viduje — dažnai internetiniam užsakymui pakeliui pas jus, pas pažįstamą arba į tarpininko sandėlį. Sekite jį [J&T sekimo puslapyje](https://www.jtexpress.com.cn/service.html), kuris yra kinų kalba, arba laukelyje aukščiau. Pati „J&T China“ tarptautinė paslauga skraido tik į septynias Pietryčių Azijos šalis. Kitur, pavyzdžiui, JAV ar JK, „J&T China“ numeris gali apimti tik siuntos kelią Kinijos viduje, pavyzdžiui, iki tarpininko.
@@ -89,7 +89,7 @@ Vien pagal formatą Peek negali žinoti, kad JT numeris priklauso „J&T China�
 - **Pasirinkta jūsų.** Bakstelėkite „Change“ ir pasirinkite „J&T Express China“ skiltyje „Fits this number“, arba ieškokite J&T ar 极兔 skiltyje „All carriers“. Jau pridėtoje siuntoje naudokite „Change carrier“. Padarykite tą patį, jei Peek kada nors priskirtų „J&T China“ siuntą „J&T Express“.
 - **Nuoroda.** Įklijuokite „J&T China“ sekimo nuorodą (jtexpress.com.cn su `indexIpt=` ir numeriu), ir Peek iškart priskirs siuntą „J&T Express China“ („Detected carrier“).
 
-**Iš kur ateina žingsniai.** J&T sekiklis parodo siuntą tik su paskutiniais keturiais gavėjo arba siuntėjo telefono skaitmenimis. Kai siuntos vežėjas yra „J&T Express China“, įveskite juos po „Last 4 digits of the phone number“ pridėdami siuntą ar keisdami vežėją, arba bakstelėkite „Add the digits“ siuntos puslapyje: tada Peek skaito J&T sekiklį ir rodo žingsnius J&T kiniškais žodžiais. Peek saugo skaitmenis prie siuntos ir siunčia juos tik J&T. Be jų Peek klausia sekimo paslaugų — „Ship24“ ir „17TRACK“, kintančia tvarka — ir rodo pirmosios siuntą turinčios paslaugos būseną ir istoriją jos žodžiais. Jie gali neatitikti aukščiau išvardytų J&T kiniškų būsenų ir atsilikti nuo paties J&T sekiklio.
+**Iš kur ateina žingsniai.** J&T sekiklis parodo siuntą tik su paskutiniais keturiais gavėjo arba siuntėjo telefono skaitmenimis. Kai siuntos vežėjas yra „J&T Express China“, įveskite juos po „Last 4 digits of the phone number“ pridėdami siuntą ar keisdami vežėją, arba bakstelėkite „Add the digits“ siuntos puslapyje: tada Peek skaito J&T sekiklį ir rodo jo žingsnius. Peek saugo skaitmenis prie siuntos ir siunčia juos tik J&T. Be jų Peek klausia sekimo paslaugų — „Ship24“ ir „17TRACK“, kintančia tvarka — ir rodo pirmosios siuntą turinčios paslaugos būseną ir istoriją jos žodžiais. Jie gali neatitikti aukščiau išvardytų J&T kiniškų būsenų ir atsilikti nuo paties J&T sekiklio.
 
 **Nuoroda siuntos puslapyje.** Kol nė viena paslauga neturi siuntos, „Open the J&T Express China website“ atidaro numerį J&T sekiklyje. Kai tik paslauga ją turi, nuoroda atidaro tą paslaugą, pavyzdžiui, „Open the Ship24 website“.
 

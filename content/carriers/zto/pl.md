@@ -26,16 +26,16 @@ Spacje nie mają znaczenia przy wklejaniu do Peek. Oficjalny tracker ZTO przyjmu
 
 ## Statusy śledzenia ZTO Express i ich znaczenie
 
-Każdy skan ma krótką chińską nazwę etapu, którą Peek pokazuje po angielsku, a dwie z nich po polsku:
+Każdy skan ma krótką chińską nazwę etapu:
 
 | ZTO podaje | Peek wyświetla | Etap w Peek | Co to oznacza dla twojej paczki |
 | --- | --- | --- | --- |
-| `已取件` | `Collected` | „Przyjęta przez przewoźnika” | Kurier ZTO odebrał przesyłkę od nadawcy. |
-| `已收件` | `Received` | „Przyjęta przez przewoźnika” | Placówka ZTO przyjęła paczkę do systemu. |
+| `已取件` | `Kurier odebrał przesyłkę` | „Przyjęta przez przewoźnika” | Kurier ZTO odebrał przesyłkę od nadawcy. |
+| `已收件` | `Przyjęta przez przewoźnika` | „Przyjęta przez przewoźnika” | Placówka ZTO przyjęła paczkę do systemu. |
 | `运输中` | `W transporcie` | „W transporcie” | W drodze między sortowniami a oddziałami ZTO. |
 | `派件中` | `W doręczeniu` | „W doręczeniu” | Kurier ZTO zabrał paczkę w trasę doręczeń. |
-| `已代收` | `Held at a collection point for the recipient` | „Do odbioru” | Punkt odbioru (np. stacja paczkowa) przechowuje przesyłkę do odebrania. |
-| `已签收` | `Signed for` | „Dostarczona” | Ktoś pokwitował odbiór (`签收`): ty, osoba upoważniona lub magazyn docelowy. |
+| `已代收` | `Gotowa do odbioru w punkcie` | „Do odbioru” | Punkt odbioru (np. stacja paczkowa) przechowuje przesyłkę do odebrania. |
+| `已签收` | `Dostarczona` | „Dostarczona” | Ktoś pokwitował odbiór (`签收`): ty, osoba upoważniona lub magazyn docelowy. |
 | `异常通知` | `Exception notice` | „Wymaga uwagi” | ZTO odnotowało utrudnienie. Peek pokazuje samą nazwę etapu; pełny opis znajduje się w trackerze ZTO. |
 
 Niektóre skany pozostają po chińsku. Więcej o ogólnych etapach w poradniku [co oznaczają statusy śledzenia](guide:tracking-statuses).
@@ -104,7 +104,7 @@ Według FAQ ZTO (czasy orientacyjne) przesyłki wewnątrz jednej prowincji oraz 
 
 ### Co oznacza status „已签收” w śledzeniu ZTO?
 
-Odebrano za pokwitowaniem: Peek pokazuje `Signed for` i etap „Dostarczona”. Podpisać mógł odbiorca, inna osoba w jego imieniu, recepcja budynku albo magazyn spedytora. Inne znaczenie ma `已代收` („Do odbioru”): paczka czeka na ciebie w punkcie odbioru lub stacji paczkowej.
+Odebrano za pokwitowaniem: Peek pokazuje etap „Dostarczona”. Podpisać mógł odbiorca, inna osoba w jego imieniu, recepcja budynku albo magazyn spedytora. Inne znaczenie ma `已代收` („Do odbioru”): paczka czeka na ciebie w punkcie odbioru lub stacji paczkowej.
 
 ### Jaki jest numer telefonu do ZTO Express?
 

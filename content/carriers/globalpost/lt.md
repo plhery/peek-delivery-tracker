@@ -3,7 +3,7 @@ title: GlobalPost sekimas: GP numeriai ir kas pristato
 description: Sekite GlobalPost (GP…US/GB arba SDC) siuntą: kodėl Economy sustoja po muitinės, vietiniai partneriai, pristatymo laikas, dingusios siuntos ir pagalba.
 slug: globalpost-siuntos-sekimas
 published: 2026-12-05
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 Sekite GlobalPost siuntą (Auctane dalis, kurią naudoja ShipStation ir Stamps.com pardavėjai) įklijuodami jos `GP` numerį (`GP`, keturios paslaugos raidės, dešimt skaitmenų ir `US` arba `GB` — arba senesnę etiketę `SDC` + 15 skaitmenų) į laukelį viršuje arba svetainėje goglobalpost.com/tracking. GlobalPost apdoroja siuntas savo siuntimo centruose ir galutinį pristatymą perduoda vietiniam paštui arba kurjeriui (rodomam sekime po "Final Mile Tracking By"); naudojant GlobalPost Economy, sekimas paprastai baigiasi po importo muitinės. Jei siunta neatvyko per 30 dienų nuo išsiuntimo, pirmiausia susisiekite su pardavėju.
@@ -45,7 +45,7 @@ GlobalPost sekimo sistema pateikia nuskaitymus nuo naujausio, kiekvieną su laik
 | `Out for Delivery` | Šiandienos pristatymo maršrute. | "Out for delivery" |
 | `Attempted Delivery` | Pristatanti įmonė bandė pristatyti; niekas negalėjo jos priimti. | "Delivery attempted" |
 | `Exception, No Action Required` | Pristatymo problema jūsų šalyje, dėl kurios jums nereikia nieko daryti. | "Needs attention" |
-| `Delayed, No Action Required` | Vėluoja; iš jūsų pusės nieko nereikia daryti. | "Needs attention" |
+| `Delayed, No Action Required` | Vėluoja; iš jūsų pusės nieko nereikia daryti. | "In transit" |
 | `Delivered` | Pristatyta. | "Delivered" |
 
 Eilutė gali baigtis GlobalPost pastaba, kad sekimo atnaujinimai gali užtrukti: tekstas prieš ją yra būsena. Bet kurią kitą eilutę Peek skaito pagal jos tekstą pagal taisykles, taikomas kiekvienam vežėjui; nežinoma eilutė rodoma taip, kaip parašyta.

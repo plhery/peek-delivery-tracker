@@ -3,7 +3,7 @@ title: Ekart seuranta: seurantatunnukset, tilat ja RTO
 description: Seuraa Ekart Logistics -pakettia Intiassa: 14-merkkisen tunnuksen muoto, InscannedAtDH, undelivered_attempted ja RTO sekä yhteydenotto.
 slug: ekart-paketin-seuranta
 published: 2026-12-05
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Seuraa Ekart-pakettia (eKart Logistics) Intiassa liittämällä sen 14-merkkisen seurantatunnuksen (kolme kirjainta, `C`, `P` tai `R` sekä kymmenen numeroa — esimerkiksi `FMPP…`) yllä olevaan kenttään tai osoitteeseen ekartlogistics.in. Ota seurantatunnus (älä kaupan tilausnumeroa) myyjän lähetysviestistä. Jos seuranta näyttää `InscannedAtDH`, pakettisi on jakelukeskuksessa ennen jakeluun lähtöä; `ShipmentRtoConfirmed` tai `Marked RTO` tarkoittaa palautusta myyjälle — ota ensin yhteyttä kauppaan tai kauppapaikkaan, sillä Ekart ei ilmoita vastaanottajille puhelinnumeroa.
@@ -42,9 +42,9 @@ Ekartin seuranta listaa jokaisen skannauksen päivämäärän, ajan ja kaupungin
 | `undelivered_unattempted` | Jakelukierros päättyi ilman toimitusyritystä. | "Delivery attempted" |
 | `Unsuccessful` ja syy, kuten `Unsuccessful Unable to attempt delivery due to operational issues` tai `Unsuccessful Undelivered. (Rescheduled to: …)` | Päivän jakelukierros päättyi ilman toimitusta, sanallisesti ilmaistuna. Päivämäärä kohdan `Rescheduled to:` jälkeen on seuraavan yrityksen päivä. Noutoon liittyvää `Unsuccessful`-riviä ei tulkita näin. | "Delivery attempted" |
 | `PickupCancel` | Nouto peruttiin ennen kuin paketti päätyi Ekartin verkostoon. | "Needs attention" |
-| `ShipmentRtoConfirmed` | Palautus myyjälle (RTO) on vahvistettu: paketti on matkalla takaisin. | "Needs attention" |
-| `Marked RTO: ORDER_REJECT` | Sanallisesti, tuloksettomien jakelukierrosten jälkeen: paketti on merkitty palautettavaksi myyjälle, ja syy näkyy kaksoispisteen jälkeen. Myöhemmät rivit koskevat paluumatkaa. | "Needs attention" |
-| `RtoExpected`, `RtoReceived`, `ReturnInscanned` | Matkalla takaisin myyjälle. | "In transit" |
+| `ShipmentRtoConfirmed` | Palautus myyjälle (RTO) on vahvistettu: paketti on matkalla takaisin. | "Return in progress" |
+| `Marked RTO: ORDER_REJECT` | Sanallisesti, tuloksettomien jakelukierrosten jälkeen: paketti on merkitty palautettavaksi myyjälle, ja syy näkyy kaksoispisteen jälkeen. Myöhemmät rivit koskevat paluumatkaa. | "Return in progress" |
+| `RtoExpected`, `RtoReceived`, `ReturnInscanned` | Matkalla takaisin myyjälle. | "Return in progress" |
 
 **RTO.** Peek tulkitsee merkinnän `ShipmentRtoConfirmed`, `Marked RTO` -rivin tai minkä tahansa rivin, jonka koodi alkaa `Rto` tai `Return`, palautuksen aluksi myyjälle: tuo rivi ja kaikki myöhemmät rivit koskevat paluumatkaa. `InscannedAtDH` tarkoittaa silloin myyjän keskusta, ei sinun, ja myöhempi `Delivered` tarkoittaa, että paketti saapui myyjälle: Peek näyttää sen tilana "Returned to sender", ei "Delivered". Lisää oppaassa [mitä seurantatilat tarkoittavat](guide:tracking-statuses).
 

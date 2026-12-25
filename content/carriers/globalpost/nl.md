@@ -3,7 +3,7 @@ title: GlobalPost pakket volgen: GP-nummers en wie bezorgt
 description: Volg een GlobalPost-pakket (GP…US/GB of SDC): waarom Economy stopt na de douane, lokale bezorgpartners, levertijden, verloren pakketten en support.
 slug: globalpost-pakket-volgen
 published: 2026-12-05
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 Volg een GlobalPost-pakket (onderdeel van Auctane, gebruikt door verkopers via ShipStation en Stamps.com) door het `GP`-nummer (`GP`, vier serviceletters, tien cijfers en `US` of `GB` — of een ouder `SDC` + 15-cijferig label) in het vak hierboven of op goglobalpost.com/tracking te plakken. GlobalPost verwerkt pakketten in zijn verzendcentra en draagt de eindbezorging over aan een lokale postdienst of koerier (vermeld onder "Final Mile Tracking By" op de tracker); bij GlobalPost Economy stopt de tracking normaal gesproken na de invoerdouane. Als een pakket binnen 30 dagen na verzending niet is aangekomen, neem dan eerst contact op met de verkoper.
@@ -45,7 +45,7 @@ De tracker van GlobalPost toont de scans nieuwste eerst, elk met een tijd, een f
 | `Out for Delivery` | Mee op de bezorgronde van vandaag. | "Out for delivery" |
 | `Attempted Delivery` | Het bezorgbedrijf heeft een poging gedaan; niemand kon het aannemen. | "Delivery attempted" |
 | `Exception, No Action Required` | Een probleem bij de bezorging in jouw land waarvoor je niets hoeft te doen. | "Needs attention" |
-| `Delayed, No Action Required` | Loopt vertraging op; niets te doen aan jouw kant. | "Needs attention" |
+| `Delayed, No Action Required` | Loopt vertraging op; niets te doen aan jouw kant. | "In transit" |
 | `Delivered` | Bezorgd. | "Delivered" |
 
 Een regel kan eindigen met de opmerking van GlobalPost dat trackingupdates tijd kunnen kosten: de formulering ervoor is de status. Peek leest elke andere regel op basis van de tekst met de regels die het voor elke vervoerder gebruikt; een regel die het niet kent wordt getoond zoals geschreven.

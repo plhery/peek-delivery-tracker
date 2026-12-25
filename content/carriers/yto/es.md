@@ -32,14 +32,14 @@ Cada lectura de los datos de seguimiento de YTO incluye un nombre breve en chino
 
 | Escaneo de YTO | En Peek | Qué ha ocurrido |
 | --- | --- | --- |
-| `揽收扫描` | `Picked up` | Recogido al remitente. |
-| `业务员收件` | `Picked up` | Recogido en mano al remitente por un repartidor de YTO. |
-| `装件入车扫描` | `Loaded for transport` | Cargado en un vehículo rumbo a la siguiente escala. |
-| `下车扫描` | `Unloaded at a sorting centre` | Descargado en un centro de clasificación o sucursal. |
-| `快件城市信息` | «En tránsito» | Paso registrado por una ciudad durante el trayecto. |
+| `揽收扫描` | «Recogido por el transportista» | Recogido al remitente. |
+| `业务员收件` | «Recogido por el transportista» | Recogido en mano al remitente por un repartidor de YTO. |
+| `装件入车扫描` | «Cargado en un vehículo» | Cargado en un vehículo rumbo a la siguiente escala. |
+| `下车扫描` | «Llegada al centro de clasificación» | Descargado en un centro de clasificación o sucursal. |
+| `快件城市信息` | «En camino» | Paso registrado por una ciudad durante el trayecto. |
 | `冬运会安检` | `Security check` | Control de seguridad del paquete en la red de YTO con motivo de un evento de deportes de invierno; después continúa en ruta. |
 | `派件扫描` | «En reparto» | Entregado al repartidor para salir a reparto. |
-| `入柜\|入库` | `In a parcel locker or pickup station` | Depositado en una taquilla inteligente o registrado en un punto de recogida. |
+| `入柜\|入库` | «Listo para recoger» | Depositado en una taquilla inteligente o registrado en un punto de recogida. |
 | `小件员取出` | `Taken out of the locker by the courier` | El repartidor ha vuelto a sacar el paquete de la taquilla o estación. |
 | `PDA正常签收扫描` | «Entregado» | Entregado con firma (`签收`), anotado en el terminal portátil del repartidor. |
 | `退回件扫描` | `Return to the sender started` | Se ha iniciado la devolución al remitente. |
@@ -96,7 +96,7 @@ YTO no detalla horarios ni idiomas de atención para ninguno de ellos. Su web cu
 
 [Peek](/) identifica a YTO Express al instante cuando el código empieza por `YT` seguido de 13 cifras o por `YTG` seguido de 12 cifras. En cambio, un código `D` o `G` con 11 cifras también encaja con Colis Privé, por lo que Peek no puede distinguirlos solo por su forma. Pégalo igualmente: Peek sigue a más de 5.500 transportistas y consulta los servicios de seguimiento («Comprobando servicios de seguimiento…»). Si no sale YTO Express, toca «Cambiar» y elígelo bajo «Encaja con este número», o usa «Cambiar transportista» dentro del paquete. La consulta de YTO en Peek admite asimismo albaranes de YTO con otros formatos: para ellos, selecciona YTO Express en «Todos los transportistas». Un enlace de `yto.net.cn` que lleve `mailNo=` o `waybillNo=` con el código también apunta directamente a YTO.
 
-Peek lee el seguimiento doméstico de YTO en China, no el de YTO International. Muestra el estado actual, los escaneos devueltos por YTO con la localidad de la sucursal o estación de cada uno (o su nombre en chino cuando Peek no puede situarlo) y la hora de entrega. Las marcas se leen en el huso de China (`UTC+8`: las `20:00` en Pekín equivalen en la España peninsular y Baleares a las `13:00` en invierno y a las `14:00` en verano, una hora menos en Canarias) y se muestran en la zona horaria de tu dispositivo; en peektracker.com y en las apps para iPhone y Android el historial cierra con «Horas en tu zona horaria:» seguido de su nombre. Los escaneos repetidos se muestran una sola vez. Justo tras `退回件扫描`, el estado pasa a «Requiere atención» y Peek enseña el viaje de regreso en inglés como `Out for delivery back to the sender` e `In a parcel locker or station on its way back`, y la firma del remitente como `Returned to the sender` bajo el estado «Devuelto al remitente».
+Peek lee el seguimiento doméstico de YTO en China, no el de YTO International. Muestra el estado actual, los escaneos devueltos por YTO con la localidad de la sucursal o estación de cada uno (o su nombre en chino cuando Peek no puede situarlo) y la hora de entrega. Las marcas se leen en el huso de China (`UTC+8`: las `20:00` en Pekín equivalen en la España peninsular y Baleares a las `13:00` en invierno y a las `14:00` en verano, una hora menos en Canarias) y se muestran en la zona horaria de tu dispositivo; en peektracker.com y en las apps para iPhone y Android el historial cierra con «Horas en tu zona horaria:» seguido de su nombre. Los escaneos repetidos se muestran una sola vez. Justo tras `退回件扫描`, el estado pasa a «Devolución en curso» y Peek enseña el viaje de regreso en inglés como `Out for delivery back to the sender` e `In a parcel locker or station on its way back`, y la firma del remitente como «Devuelto al remitente».
 
 YTO no facilita fecha estimada de entrega. Como YTO responde ante cualquier código con formato válido, que aún no haya lecturas no demuestra un fallo: Peek muestra «Esperando a YTO Express» y sigue comprobando. Si un envío guardado bajo YTO continúa sin rastro en YTO dos días después y ninguna otra fuente ha respondido por él, Peek lo indica y añade que un paquete del extranjero puede tardar días en aparecer. En una cuenta de Peek, el número solo se vuelve a comprobar 3 y 7 días después de añadirlo, y deja de comprobarse a los 14 días, salvo que se actualice el paquete manualmente o se abra su enlace.
 

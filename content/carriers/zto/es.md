@@ -26,16 +26,16 @@ Los espacios no importan al pegarlo en Peek. El buscador propio de ZTO admite ha
 
 ## Qué significan los estados de seguimiento de ZTO Express
 
-Cada evento lleva un nombre breve de etapa en chino que Peek muestra en inglés, salvo dos, que muestra en español:
+Cada evento lleva un nombre breve de etapa en chino:
 
 | ZTO dice | Peek muestra | Estado en Peek | Qué significa para tu paquete |
 | --- | --- | --- | --- |
-| `已取件` | `Collected` | «Admitido por el transportista» | Un mensajero de ZTO lo ha recogido en origen. |
-| `已收件` | `Received` | «Admitido por el transportista» | Una delegación de ZTO ha recepcionado el paquete. |
-| `运输中` | `En tránsito` | «En tránsito» | En camino entre centros de clasificación y delegaciones de ZTO. |
+| `已取件` | `Recogido por el transportista` | «Admitido por el transportista» | Un mensajero de ZTO lo ha recogido en origen. |
+| `已收件` | `Admitido por el transportista` | «Admitido por el transportista» | Una delegación de ZTO ha recepcionado el paquete. |
+| `运输中` | `En camino` | «En tránsito» | En camino entre centros de clasificación y delegaciones de ZTO. |
 | `派件中` | `En reparto` | «En reparto» | Un repartidor de ZTO lo lleva en su ruta de entrega. |
-| `已代收` | `Held at a collection point for the recipient` | «Listo para recoger» | Un punto de recogida (como una estación de paquetería) lo guarda para que vayas a buscarlo. |
-| `已签收` | `Signed for` | «Entregado» | Alguien ha firmado la recepción (`签收`): tú, otra persona en tu nombre o el almacén de destino. |
+| `已代收` | `Disponible en un punto de recogida` | «Listo para recoger» | Un punto de recogida (como una estación de paquetería) lo guarda para que vayas a buscarlo. |
+| `已签收` | `Entregado` | «Entregado» | Alguien ha firmado la recepción (`签收`): tú, otra persona en tu nombre o el almacén de destino. |
 | `异常通知` | `Exception notice` | «Requiere atención» | ZTO ha anotado un problema. Peek muestra solo la etapa; el buscador de ZTO incluye el texto completo. |
 
 Algunos escaneos se quedan en chino. Más información en [qué significan los estados de seguimiento](guide:tracking-statuses).
@@ -104,7 +104,7 @@ Según el FAQ de ZTO (plazos orientativos), suele tardar un día dentro de la mi
 
 ### ¿Qué significa «已签收» en el seguimiento de ZTO?
 
-Firmado en recepción: Peek muestra `Signed for` y estado «Entregado». Pudo firmar el destinatario, otra persona autorizada, conserjería o el almacén de un transitario. `已代收` es distinto («Listo para recoger»): una estación o punto de recogida guarda el paquete para que pases a retirarlo.
+Firmado en recepción: Peek muestra «Entregado». Pudo firmar el destinatario, otra persona autorizada, conserjería o el almacén de un transitario. `已代收` es distinto («Listo para recoger»): una estación o punto de recogida guarda el paquete para que pases a retirarlo.
 
 ### ¿Cuál es el teléfono de ZTO Express?
 

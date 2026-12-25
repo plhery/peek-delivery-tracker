@@ -3,7 +3,7 @@ title: Rastreamento Sameday: AWB, easybox e status explicados
 description: Rastreie um pacote Sameday na Romênia ou Bulgária com seu AWB: significados dos status em inglês, prazos easybox, entregas perdidas e atendimento telefônico.
 slug: rastreamento-sameday
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-26
 ---
 
 A Sameday é uma transportadora romena que também opera na Bulgária, com sua própria rede de armários easybox e pontos SAMEDAY points. Rastreie uma encomenda com o número AWB (do SMS, e-mail da Sameday ou do aplicativo SAMEDAY App) em sameday.ro, em "Check AWB" em sameday.bg ou no campo acima. Abaixo: o que significam os status em inglês da Sameday, prazos de retirada e regras de PIN do easybox, reagendamento de entrega perdida e telefones de atendimento.
@@ -71,7 +71,7 @@ Canais da Sameday:
 
 O [Peek](/) reconhece o formato AWB da Sameday e consulta a rede romena da Sameday e depois a búlgara para verificar se conhecem o código: você verá "Sameday está com esta encomenda." ou "ainda não encontrada · o Peek continua verificando". Alguns AWBs de 17 caracteres também são consultados na Colis Privé; alguns de 16 caracteres são tentados no Royal Mail apenas se a Sameday não os confirmar. Um número de volume é oferecido à Sameday quando seu AWB tem 9 dígitos; caso contrário, escolha "Sameday" em "Trocar". De qualquer forma, a Sameday responde com seu AWB, exibido como "Sameday rastreia com o código". Um link de rastreamento de sameday.ro ou sameday.bg contendo o AWB também funciona.
 
-O Peek mostra o status, o histórico com condado e país de cada leitura no mapa e o horário da entrega, nas redações em inglês da Sameday. Não há dia previsto de entrega nem nome do easybox ou ponto.
+O Peek mostra o status, o histórico com condado e país de cada leitura no mapa e o horário da entrega. Não há dia previsto de entrega nem nome do easybox ou ponto.
 
 Enquanto você está com a encomenda aberta no Peek, ou no dia da entrega com as notificações ativadas, o Peek verifica até a cada 10 minutos; no dia em que a Sameday escaneia o pacote como saiu para entrega, a partir das 6h no horário da Romênia e da Bulgária, a cada 2 minutos enquanto o próprio rastreador da Sameday responder. Caso contrário, verifica de hora em hora. Depois de 12 horas apenas em "Etiqueta criada" ou "Recebida pela transportadora", ou dois dias sem novidades, verifica de hora em hora, e a cada 6 horas após sete dias em "Etiqueta criada". Se o rastreador da Sameday não responder e o Peek precisar usar serviços de rastreamento, verifica de hora em hora, a cada 3 horas após passar um dia sem nova leitura e, no dia em que sai para entrega, até a cada 15 minutos enquanto a encomenda estiver aberta no Peek ou com notificações ativadas. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega.
 

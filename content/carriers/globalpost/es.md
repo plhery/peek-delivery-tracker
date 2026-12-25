@@ -3,7 +3,7 @@ title: Seguimiento GlobalPost: números GP, estados y entrega
 description: Rastrea un paquete de GlobalPost: formato de los códigos GP y SDC, qué significan sus estados en inglés, tarifas, aduanas en España y seguimiento con Peek.
 slug: seguimiento-globalpost
 published: 2026-11-21
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 GlobalPost, parte del grupo Auctane, es un servicio de envíos internacionales que las tiendas online contratan en plataformas como ShipStation y Stamps.com (GlobalPost llega a más de 220 países y declara haber entregado más de 60 millones de envíos). El paquete pasa primero por un centro de expedición de GlobalPost, donde le colocan la etiqueta internacional y la declaración aduanera; a partir de ahí lo transportan operadores postales y comerciales asociados hasta que un servicio postal o de mensajería local lo entrega en destino. El vendedor te facilita el código, que suele empezar por `GP`: pégalo en el recuadro superior. El localizador propio está en `goglobalpost.com/tracking`; en el catálogo de Peek también aparece buscando `Go GlobalPost`, `GoGlobalPost`, `Global Post`, `Go Global Post` o `GlobalPost UK`.
@@ -45,7 +45,7 @@ El rastreador de GlobalPost ordena los escaneos del más reciente al más antigu
 | `Out for Delivery` | En el reparto del día. | «En reparto» |
 | `Attempted Delivery` | Se intentó entregar sin que nadie pudiera recogerlo. | «Intento de entrega» |
 | `Exception, No Action Required` | Incidencia durante el reparto en destino que no requiere gestión por tu parte. | «Requiere atención» |
-| `Delayed, No Action Required` | Retraso comunicado sin que tengas que hacer nada. | «Requiere atención» |
+| `Delayed, No Action Required` | Retraso comunicado sin que tengas que hacer nada. | «En tránsito» |
 | `Delivered` | Entregado (o devuelto al remitente: ver abajo). | «Entregado» |
 
 Algunas líneas añaden al final un aviso de GlobalPost indicando que las actualizaciones pueden tardar: Peek clasifica el estado que va delante manteniendo la frase entera, y un registro posterior a la puesta en marcha no hace retroceder el estado. Cualquier otro texto se lee con las reglas comunes de Peek.

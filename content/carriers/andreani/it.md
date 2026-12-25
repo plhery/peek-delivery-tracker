@@ -43,7 +43,7 @@ Il tracciamento Andreani raggruppa le righe sotto titoli in spagnolo. I quattro 
 
 Le filiali e città in tabella sono solo esempi: le tue righe indicano quelle del tuo percorso. `C.a.b.a.` è la Città Autonoma di Buenos Aires (*Ciudad Autónoma de Buenos Aires*).
 
-Peek mostra ogni riga nelle parole spagnole di Andreani, sotto una fase Peek in italiano. Una riga che Peek ancora non conosce eredita la fase del titolo sotto cui compare: ogni riga sotto `En camino` figura come «In transito». Altri dettagli in [cosa significano gli stati di tracciamento](guide:tracking-statuses).
+Peek mostra ogni riga sotto una fase Peek in italiano. Una riga che Peek ancora non conosce eredita la fase del titolo sotto cui compare: ogni riga sotto `En camino` figura come «In transito». Altri dettagli in [cosa significano gli stati di tracciamento](guide:tracking-statuses).
 
 ## Come consegna Andreani in Argentina
 
@@ -89,7 +89,7 @@ Un numero di 15 cifre da solo non dice a [Peek](/) che si tratta di Andreani. In
 
 **Qualsiasi altro numero.** Scegli Andreani manualmente: tocca «Cambia», poi trova Andreani sotto «Tutti i corrieri» o con la ricerca. Per un numero che inizia con `36000`, `31000` o `30000`, appare anche in «Compatibili con questo numero». Su un pacco già aggiunto, usa «Cambia corriere». Per Andreani, Peek accetta da 6 a 30 lettere e cifre con almeno una cifra; per altri formati indica che Andreani «non emette numeri come questo».
 
-**Cosa mostra Peek.** Peek legge il tracciamento di Andreani direttamente, la stessa interrogazione fatta dalla pagina di Andreani. Per ogni riga mostra il testo spagnolo di Andreani, la fase (tabella sopra), la filiale e l’ora. Gli orari di Andreani seguono l’ora argentina, con un solo fuso orario e senza ora legale; Peek li mostra nel fuso orario del tuo dispositivo. Mostra l’ultimo giorno di consegna promesso da Andreani, quando c’è, e, per un pacco fermo in filiale, la filiale e l’ultimo giorno per il ritiro.
+**Cosa mostra Peek.** Peek legge il tracciamento di Andreani direttamente, la stessa interrogazione fatta dalla pagina di Andreani. Per ogni riga mostra la fase (tabella sopra), la filiale e l’ora. Gli orari di Andreani seguono l’ora argentina, con un solo fuso orario e senza ora legale; Peek li mostra nel fuso orario del tuo dispositivo. Mostra l’ultimo giorno di consegna promesso da Andreani, quando c’è, e, per un pacco fermo in filiale, la filiale e l’ultimo giorno per il ritiro.
 
 **Quando Andreani non risponde.** Peek interroga invece i servizi di tracciamento, mostrando le loro righe nel loro testo originale. Peek non conosce passaggi da Andreani a un altro corriere, quindi segue il pacco con Andreani fino alla fine.
 

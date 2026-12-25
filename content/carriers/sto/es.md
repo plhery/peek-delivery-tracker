@@ -26,20 +26,20 @@ Los espacios no importan en Peek.
 
 ## Estados de seguimiento de STO Express explicados
 
-Cada escaneo del seguimiento de STO incluye un tipo en chino, una hora en hora de China (UTC+8) y la instalación de STO que lo registró. Peek muestra la mayoría de estos tipos en inglés:
+Cada escaneo del seguimiento de STO incluye un tipo en chino, una hora en hora de China (UTC+8) y la instalación de STO que lo registró. Peek muestra estos tipos así:
 
 | Escaneo de STO | En Peek | Estado en Peek | Qué significa para ti |
 | --- | --- | --- | --- |
-| `收件` | `Picked up` | Admitido por el transportista | STO recogió el paquete al remitente. |
-| `发件` | `Departed`, con `for` y el siguiente centro cuando STO lo nombra | En tránsito | Salió de una instalación de STO rumbo a la siguiente. |
-| `到件` | `Arrived` | En tránsito | Llegó a un centro de clasificación o delegación. |
+| `收件` | «Recogido por el transportista» | Admitido por el transportista | STO recogió el paquete al remitente. |
+| `发件` | «Ha salido de una instalación del transportista», o «En camino a la siguiente instalación» cuando STO la nombra | En tránsito | Salió de una instalación de STO rumbo a la siguiente. |
+| `到件` | «Llegada a una instalación del transportista» | En tránsito | Llegó a un centro de clasificación o delegación. |
 | `派件` | «En reparto» | En reparto | Un mensajero lo lleva en ruta. |
-| `驿站代收` | `At a parcel station for collection` | Listo para recoger | Una estación de paquetería (`驿站`) lo recibió por ti. Ve a recogerlo. |
-| `柜机代收` | `In a parcel locker for collection` | Listo para recoger | Está en una taquilla automática. Ve a recogerlo. |
+| `驿站代收` | «Listo para recoger» | Listo para recoger | Una estación de paquetería (`驿站`) lo recibió por ti. Ve a recogerlo. |
+| `柜机代收` | «Listo para recoger en un locker» | Listo para recoger | Está en una taquilla automática. Ve a recogerlo. |
 | `客户签收` | «Entregado» | Entregado | Alguien firmó la recepción. STO también registra esto cuando firma una estación o taquilla. |
 | `签收` | «Entregado» | Entregado | Firmado. |
 
-Algunos escaneos se quedan en chino. Un tipo que indique devolución (`退回` o `退件`) aparece como `Return to the sender started` («Requiere atención»). Los escaneos de entrega posteriores corresponden al viaje de vuelta: `Out for delivery back to the sender`, `In a parcel locker or station on its way back` y `Returned to the sender`.
+Algunos escaneos se quedan en chino. Un tipo que indique devolución (`退回` o `退件`) aparece como `Return to the sender started` («Devolución en curso»). Los escaneos de entrega posteriores corresponden al viaje de vuelta: `Out for delivery back to the sender`, `In a parcel locker or station on its way back` y «Devuelto al remitente».
 
 **¿Enviado a un transitario?** Entonces `签收` significa que el almacén del transitario firmó la recepción y el tramo de STO terminó. A partir de ahí toma el relevo el número del transitario.
 
@@ -107,7 +107,7 @@ STO aún no ha escaneado el paquete, el número es erróneo o el envío tiene m�
 
 ### ¿Dónde está el código de recogida de mi paquete STO?
 
-En el seguimiento propio de STO en `sto.cn`, con la estación o taquilla que guarda el paquete. Peek muestra `At a parcel station for collection` o `In a parcel locker for collection` cuando el paquete te espera.
+En el seguimiento propio de STO en `sto.cn`, con la estación o taquilla que guarda el paquete. Peek muestra «Listo para recoger» cuando el paquete te espera.
 
 ### ¿Cómo contacto con STO Express?
 

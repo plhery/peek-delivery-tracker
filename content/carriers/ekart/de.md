@@ -3,7 +3,7 @@ title: Ekart Sendungsverfolgung: Tracking-ID, Status & RTO erklärt
 description: Verfolge ein Ekart-Paket in Indien: Aufbau der 14-stelligen Tracking-ID, Bedeutung von InscannedAtDH und RTO, Zustellversuche und Peek.
 slug: ekart-sendungsverfolgung
 published: 2026-11-21
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Ekart (auch *eKart Logistics* und *Ekart Express*), laut *About Us* 2009 gestartet und betrieben von der *Instakart Services Private Limited* mit Sitz in Bengaluru (Karnataka), ist einer der größten indischen E-Commerce-Paketdienste. Er holt Online-Bestellungen beim Händler ab, leitet sie über seine Sortierzentren weiter und stellt in über 15.000 PIN-Code-Gebieten in Indien zu. Kopiere die Tracking-ID aus der Versandnachricht des Shops oben in das Feld oder gib sie auf der [Track-Order-Seite von ekartlogistics.in](https://www.ekartlogistics.in/track-order) ein.
@@ -42,9 +42,9 @@ Ekarts Tracker nennt zu jedem Scan Datum, Uhrzeit und Stadt – teils als englis
 | `undelivered_unattempted` | Die Tagestour endete ohne Zustellversuch. | „Zustellversuch“ |
 | `Unsuccessful Unable to attempt delivery due to operational issues`, `Unsuccessful Undelivered. (Rescheduled to: …)` | Ausgeschriebene Fehlzustellung; das Datum hinter `Rescheduled to:` nennt den geplanten nächsten Versuch (ein `Unsuccessful` zur Abholung zählt nicht als Zustellversuch). | „Zustellversuch“ |
 | `PickupCancel` | Die Abholung beim Verkäufer wurde storniert, bevor das Paket ins Netz gelangte. | „Handlungsbedarf“ |
-| `ShipmentRtoConfirmed` | Rücksendung an den Verkäufer (*Return to Origin*, RTO) bestätigt: Das Paket geht zurück. | „Handlungsbedarf“ |
-| `Marked RTO: ORDER_REJECT` | Nach erfolglosen Touren mit Grund hinter dem Doppelpunkt als Rückläufer zum Händler markiert. | „Handlungsbedarf“ |
-| `RtoExpected`, `RtoReceived`, `ReturnInscanned` | Auf dem Rückweg zum Verkäufer. | „Unterwegs“ |
+| `ShipmentRtoConfirmed` | Rücksendung an den Verkäufer (*Return to Origin*, RTO) bestätigt: Das Paket geht zurück. | „Rücksendung läuft“ |
+| `Marked RTO: ORDER_REJECT` | Nach erfolglosen Touren mit Grund hinter dem Doppelpunkt als Rückläufer zum Händler markiert. | „Rücksendung läuft“ |
+| `RtoExpected`, `RtoReceived`, `ReturnInscanned` | Auf dem Rückweg zum Verkäufer. | „Rücksendung läuft“ |
 
 **Was RTO bedeutet.** `ShipmentRtoConfirmed`, jede `Marked RTO`-Zeile sowie Codes mit `Rto` oder `Return` am Anfang leiten in Peek den Rückweg zum Händler ein: Ab dieser Zeile steht `InscannedAtDH` für das Zustellzentrum des Verkäufers, und ein späteres `Delivered` zeigt die Rückgabe an den Händler – Peek meldet dann „Zurück an Absender“ statt „Zugestellt“ ([Tracking-Status verstehen](guide:tracking-statuses)).
 
@@ -74,7 +74,7 @@ In der FAQ auf `ekartlogistics.in` verweist Ekart einliefernde Händler auf das 
 
 Füge die Tracking-ID in [Peek](/) ein: Mit einer der 17 Buchstabengruppen plus `C`, `P` oder `R` und zehn Ziffern erkennt Peek Ekart sofort („Erkannter Paketdienst“). Bei anderen Anfangsbuchstaben (`ABCP4829105736`) zeigt Peek „Tracking-Dienste werden geprüft…“ und fragt Ekarts Tracker ab – liegt ein Scan vor, erscheint „Ekart hat dieses Paket.“ (falls noch keiner vorliegt, wähle Ekart über „Ändern“ unter „Passt zu dieser Nummer“). Auch ein `ekartlogistics.com`-Link mit `shipmenttrack/` ordnet die Sendung sofort Ekart zu; ein `shiprocket.co`-Link wird hingegen bei Shiprocket verfolgt. Für alles außer vier Buchstaben und zehn Ziffern meldet Peek bei manueller Wahl, dass Ekart „vergibt keine Nummern wie diese“.
 
-Unter Ekart zeigt ein Paket vor dem ersten Scan „Warten auf Ekart“ (ohne zugewiesenen Dienst „Noch kein Sendungsverlauf“). Zwei Tage nachdem Ekart erstmals meldete, die Nummer nicht zu kennen, weist Peek darauf hin und ergänzt, dass es bei einem Paket aus dem Ausland Tage dauern kann, bis es auftaucht. Peek liest Ekarts Tracker ohne Konto oder Telefonnummer aus: jede Zeile im Originalwortlaut samt Stadt und exakter Uhrzeit in deiner Gerätezeitzone („Uhrzeiten in deiner Zeitzone: …“), ohne Dubletten, sowie Ekarts voraussichtliches Lieferdatum, solange das Paket regulär zu dir unterwegs ist (ausgeblendet nach Zustellung, Storno oder RTO).
+Unter Ekart zeigt ein Paket vor dem ersten Scan „Warten auf Ekart“ (ohne zugewiesenen Dienst „Noch kein Sendungsverlauf“). Zwei Tage nachdem Ekart erstmals meldete, die Nummer nicht zu kennen, weist Peek darauf hin und ergänzt, dass es bei einem Paket aus dem Ausland Tage dauern kann, bis es auftaucht. Peek liest Ekarts Tracker ohne Konto oder Telefonnummer aus: jede Zeile samt Stadt und exakter Uhrzeit in deiner Gerätezeitzone („Uhrzeiten in deiner Zeitzone: …“), ohne Dubletten, sowie Ekarts voraussichtliches Lieferdatum, solange das Paket regulär zu dir unterwegs ist (ausgeblendet nach Zustellung, Storno oder RTO).
 
 Solange Ekarts Tracker antwortet, prüft Peek bei geöffnetem Paket oder am Liefertag mit aktiven Mitteilungen bis zu alle 10 Minuten sowie ab 6 Uhr indischer Zeit am Tag mit Scan `Out For Delivery` bis zu alle 2 Minuten (über Tracking-Dienste allein stündlich, nach einem Tag ohne Neuigkeiten alle 3 Stunden und an diesem Tag bis zu alle 15 Minuten bei geöffnetem Paket oder aktiven Mitteilungen); sonst und nach 12 Stunden auf „Etikett erstellt“ / „Beim Paketdienst eingegangen“ bzw. zwei ruhigen Tagen stündlich, und nach sieben Tagen ohne Neuigkeiten auf „Etikett erstellt“ alle 6 Stunden. Am Liefertag prüft Peek nach einigen Stunden ohne Neuigkeiten wieder seltener. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Benachrichtigungen: „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“. Ekart oder den Shop kontaktieren kann Peek nicht.
 

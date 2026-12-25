@@ -35,8 +35,8 @@ Passport's scans are in English, combining Passport's origin/export scans with u
 | `Customs cleared` / `Destination customs. released` / `Destination customs. hand over to last mile provider` | Cleared customs and moving to the domestic carrier. | "In transit" |
 | `Received from prior carrier` / `Received in destination office. received by last mile provider` / `Delivery office. received at branch` | Handed to the local carrier (such as [Intelcom / Dragonfly](carrier:intelcom) or a destination post) on its way to the delivery branch. | "In transit" |
 | `Parcel received by UniUni` / `Your parcel has been assigned to a delivery driver` / `Parcel scanned at FleetOptics terminal` | Relayed destination-carrier transit scans ([UniUni](carrier:uniuni) or FleetOptics). | "In transit" |
-| `Your parcel is in the air and is heading your way.` / `Touchdown! your parcel has landed.` / `Your parcel’s left the transfer country and is back on the move.` | Flight and transfer scans relayed from Parcel Right. | "In transit" |
-| `Driver started route` / `Your parcel’s on its way to you, almost there!` | Out on the local courier's delivery round (FleetOptics or Parcel Right). | "Out for delivery" |
+| `Your parcel is in the air and is heading your way.` / `Touchdown! your parcel has landed.` / `Your parcel’s left the transfer country and is back on the move.` / `Your parcel’s on its way to you, almost there!` | Flight and transfer scans relayed from Parcel Right. | "In transit" |
+| `Driver started route` | Out on the local courier's delivery round (FleetOptics). | "Out for delivery" |
 | `Delivery delay` | Local round ended without delivery; waits for a later round. | "In transit" |
 | `Delivered` | Delivered by the local carrier. | "Delivered" |
 

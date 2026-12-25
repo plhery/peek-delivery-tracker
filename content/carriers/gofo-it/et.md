@@ -80,7 +80,7 @@ Kuni hoiad pakki lahti või selle tarnepäeval sisselülitatud teavitustega, loe
 
 ### Kuidas jälgida GOFO Italy pakki GFIT- või CIIT-numbriga?
 
-Kleebi oma `GFIT`- või `CIIT`-number (13 või 14 numbrit) ülalolevasse kasti või sisesta see lehel gofo.com. Peek näitab tarneetappi, säilitades GOFO itaaliakeelsed skaneerimisread — näiteks `Il corriere è fuori per la consegna` tähendab kulleriga kohaletoimetamisel.
+Kleebi oma `GFIT`- või `CIIT`-number (13 või 14 numbrit) ülalolevasse kasti või sisesta see lehel gofo.com. Peek näitab tarneetappi ja iga skaneeringut. GOFO `Il corriere è fuori per la consegna` tähendab kulleriga kohaletoimetamisel.
 
 ### Kas GOFO Express Italy on sama mis CIRRO Parcel Italy?
 

@@ -3,7 +3,7 @@ title: Onlog Express 巴西快递追踪：AA 单号、状态与圣保罗客服
 description: 追踪巴西 Onlog Express 包裹：12 位 AA 单号格式、葡语分拨状态含义、防诈骗收费警告及圣保罗客服电话与邮箱。
 slug: onlog-express-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-26
 ---
 
 **Onlog Express**（*Onlog Franqueadora*）是一家总部位于巴西圣保罗的包裹派送与物流网络，拥有超过 20 年物流合作经验，已在巴西全境派送超过 1,800 万件包裹（[onlogexpress.com.br](https://onlogexpress.com.br/)）。Onlog 将电商商家与企业对接至覆盖巴西全国的派送运营商，提供从极速分钟达与当日达（*Entrega em Minutos*、*Entrega no Dia*）到优先件（*Expresso D1*）、经济件（*Econômico D2*）以及仓储履约和国际货运在内的多级服务，并在 [conecta.log.br/rastreio.php](https://conecta.log.br/rastreio.php) 提供按包裹单号或巴西税号 CPF/CNPJ 公开查询的入口。你可在该页面查询，或直接将 12 位 `AA` 单号粘贴到上方输入框中。
@@ -61,7 +61,7 @@ Onlog Express 以葡萄牙语发布从建单揽收到分拨中心中转及收件
 
 当你输入 12 位 `AA` 单号（`AA4829173605` 或 `AA7391846208`，均为虚构）时，[Peek](/) 会依次询问 [Colis Privé](carrier:colis-prive)、[Aramex Australia](carrier:aramex-au) 与 [Aramex New Zealand](carrier:aramex-nz)，随后查询追踪服务，再通过浏览器打开 Onlog Express 追踪器查询；Onlog 确认后即显示“Onlog Express 有这个包裹的记录。”Peek 也会直接将粘贴的 `onlog.app.br/rastreio/AA...` 链接识别为 Onlog。如需手动指定 Onlog，可在添加时点击“更换”，或在包裹页面点击“更换快递公司”（搜索“ONLOG”或“Onlog Franqueadora”同样可找到）。
 
-Peek 通过浏览器读取 Onlog 追踪页面，展示阶段（“已生成面单”、“已揽收”、“运输中”、“派送中”、“已签收”）、葡萄牙语扫描文案及扫描地点。Onlog 提供的扫描时间精确到分钟但不带时区偏移：Peek 按扫描地所在时区解析（圣保罗按圣保罗时间，马瑙斯按马瑙斯时间），无地点的扫描沿用相邻记录时区，其余默认圣保罗时间，并全部以你的设备时钟呈现。Onlog 追踪页面不提供预计送达日期、重量、事件代码或送达时间。
+Peek 通过浏览器读取 Onlog 追踪页面，展示阶段（“已生成面单”、“已揽收”、“运输中”、“派送中”、“已签收”）、每条扫描及其地点。Onlog 提供的扫描时间精确到分钟但不带时区偏移：Peek 按扫描地所在时区解析（圣保罗按圣保罗时间，马瑙斯按马瑙斯时间），无地点的扫描沿用相邻记录时区，其余默认圣保罗时间，并全部以你的设备时钟呈现。Onlog 追踪页面不提供预计送达日期、重量、事件代码或送达时间。
 
 当你在 Peek 中打开包裹页面，或在派送当日开启通知时，Peek 最多每 30 分钟检查一次（这是 Onlog 允许的两次查询之间的最短间隔，查询失败后则隔一小时再查），派送当天不做每 2 分钟一次的检查。其余情况下每小时检查一次。若包裹停留在“已生成面单”或“已揽收”超过 12 小时，或连续两天没有新动态，改为每小时检查一次；若停留在“已生成面单”超过七天，则每 6 小时检查一次。当 Onlog 的追踪页面无响应、Peek 仅通过追踪服务跟进时，每小时检查一次，静默一天后每 3 小时一次，派送当天最多每 30 分钟一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。
 

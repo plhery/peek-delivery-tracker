@@ -3,7 +3,7 @@ title: Rastreamento Packeta (Zásilkovna): códigos Z e pontos
 description: Rastreie encomendas da Packeta (Zásilkovna): formato do código Z, status explicados, prazo em pontos e Z-BOX, danos e telefones de atendimento.
 slug: rastreamento-packeta
 published: 2026-11-24
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A Packeta é a marca do grupo por trás da Zásilkovna, seu nome na República Tcheca, com envios para 33 países. Você pode rastrear um volume na [página de rastreamento da Packeta](https://tracking.packeta.com/en/), no aplicativo Packeta ou na caixa acima. O código consiste em `Z` seguido de dez dígitos e aparece no e-mail, no SMS ou no app da Packeta.
@@ -82,7 +82,7 @@ Canais oficiais da Packeta por país:
 
 O [Peek](/) identifica `Z` seguido de dez dígitos como Packeta na hora. Dez dígitos sem o `Z` combinam com várias transportadoras, então o Peek consulta essas transportadoras (incluindo a Packeta se o primeiro dígito não for 0 e o número vier contínuo ou em blocos 3-4-3) e indica quem reconhece o pacote; você também pode selecionar Packeta em "Trocar". Links de tracking.packeta.com e links de packeta.com com `id=` funcionam; links de zasilkovna.cz funcionam apenas se trouxerem o código `Z`. Não exige código postal.
 
-O Peek consulta a Packeta em inglês e mantém o texto original: status geral, as 20 leituras mais recentes, loja remetente, horário da entrega e endereço do ponto de retirada ou Z-BOX quando destinado a um deles (nenhum em entrega domiciliar ou devolução).
+O Peek consulta a Packeta em inglês e mostra o status geral, as 20 leituras mais recentes, loja remetente, horário da entrega e endereço do ponto de retirada ou Z-BOX quando destinado a um deles (nenhum em entrega domiciliar ou devolução).
 
 Leituras com nome de depósito ou ponto exibem o local, e as que citam uma cidade entram no mapa. A Packeta não fornece previsão de entrega. Os horários são lidos no fuso de Praga e convertidos para o fuso do seu dispositivo (leituras de depósitos na Romênia podem ficar defasadas em uma hora). Quando uma leitura traz link de uma transportadora parceira conhecida pelo Peek, ele indica esse parceiro como entregador e, quando consegue consultar esse parceiro, passa a acompanhar o pacote nele assim que surge uma atualização nova. Enquanto o pacote estiver aberto, ou no dia da entrega com alertas ligados, o Peek verifica a Packeta até a cada 10 minutos, e até a cada 2 minutos a partir das 6h no horário de Praga no dia em que sair para entrega enquanto o próprio rastreador da Packeta responder (só por serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos nesse dia); nos demais casos, de hora em hora. No dia da entrega, após algumas horas sem novidades, o Peek verifica com menos frequência. Quando outra transportadora assume a entrega, o Peek segue o ritmo dela. Ele avisa mudanças. Após dois dias sem novidades (ou 12 horas ainda em "Etiqueta criada" ou "Recebida pela transportadora"), verifica de hora em hora, e a cada 6 horas após sete dias sem novidades em "Etiqueta criada". Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega.
 

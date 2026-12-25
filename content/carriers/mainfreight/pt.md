@@ -112,7 +112,7 @@ Nenhum outro número indica Mainfreight automaticamente ao Peek. Cola-o na mesma
 
 O Peek não precisa de conta nem de código postal. Se a pesquisa da Mainfreight não encontrar 11 dígitos, o Peek testa em simultâneo os serviços da Nova Zelândia, Austrália e Estados Unidos; se mais de um conhecer o número, o Peek não consegue distinguir qual é o teu envio. Num house bill, master bill ou referência do remetente, o Peek apresenta o código principal sob «Mainfreight segue a encomenda com o número».
 
-O Peek mostra o estado, cada passo no texto da Mainfreight com local e o peso nas tuas unidades quando indicado. «Abrir o site de Mainfreight» abre o número no rastreio da Mainfreight. Quando esse rastreio não responde ou não é legível, o Peek consulta [serviços de seguimento](guide:universal-tracker) e mostra o histórico nas palavras deles.
+O Peek mostra o estado, cada passo com local e o peso nas tuas unidades quando indicado. «Abrir o site de Mainfreight» abre o número no rastreio da Mainfreight. Quando esse rastreio não responde ou não é legível, o Peek consulta [serviços de seguimento](guide:universal-tracker) e mostra o histórico nas palavras deles.
 
 Os passos rodoviários com indicação de fuso horário da Nova Zelândia, Austrália ou EUA (`NZDT`, `AEST`, `PST`, etc.) fornecem a hora exata. Os restantes não têm fuso: o Peek lê-os na hora do local ou dos passos vizinhos quando a conhece, ou então na hora da Nova Zelândia (é o caso do transporte europeu e dos marcos aéreos e marítimos, cuja hora pode então desviar-se várias horas), e converte-os para o teu fuso horário (o histórico termina com «Horas no teu fuso horário:» seguido do nome).
 

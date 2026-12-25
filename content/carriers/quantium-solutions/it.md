@@ -100,7 +100,7 @@ Per un ordine online rivolgiti prima al negozio: ha prenotato la spedizione ed �
 
 Anche un link al tracker Quantium con `trackno=` funziona: Peek legge il codice e identifica subito Quantium Solutions.
 
-Peek mostra lo stato Quantium, ogni riga nelle parole di Quantium (tabella sopra), il paese di destinazione, oltre al nome del destinatario (sotto «Destinatario»). Quantium non fornisce luoghi per riga, data prevista di consegna, peso né prova di consegna, quindi Peek non li mostra. «Apri il sito Quantium Solutions» apre il codice sul tracker Quantium.
+Peek mostra lo stato Quantium, ogni riga (tabella sopra), il paese di destinazione, oltre al nome del destinatario (sotto «Destinatario»). Quantium non fornisce luoghi per riga, data prevista di consegna, peso né prova di consegna, quindi Peek non li mostra. «Apri il sito Quantium Solutions» apre il codice sul tracker Quantium.
 
 Poiché gli orari di Quantium non hanno fuso orario, Peek li legge sull’orologio della destinazione per pacchi verso Singapore, Malesia, Thailandia o Australia (ora di Sydney per l’Australia); verso altri paesi, in ora di Singapore fino alla riga d’arrivo (`Shipment arrived at destination port: Arrive Destination`), poi nell’ora del paese di destinazione (un solo fuso per paese, quello di New York per gli Stati Uniti). Li converte poi nel fuso del tuo dispositivo («Orari nel tuo fuso orario:»), per cui una riga scansionata in un altro paese può risultare spostata di qualche ora.
 

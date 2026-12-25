@@ -77,7 +77,7 @@ Econt 在其[客户服务中心页面](https://www.econt.com/en/client-center)�
 
 ### 可以用英文查看 Econt 物流吗？
 
-在 Peek 里可以：Peek 会用上表的英文标签展示 Econt 扫描。econt.com 也提供英文版和“Track a shipment”查询页。
+可以。econt.com 提供英文版和“Track a shipment”查询页。
 
 ### Econt 派送需要多久？
 

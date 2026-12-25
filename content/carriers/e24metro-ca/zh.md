@@ -3,7 +3,7 @@ title: E24（Metro Supply Chain）快递追踪：加拿大末端派送与客服
 description: 追踪加拿大 E24（Metro Supply Chain）包裹：了解追踪编号、如何在 Peek 中选择 E24、怎样获得配送协助，以及蒙特利尔总部的联系方式。
 slug: e24metro-ca-tracking
 published: 2026-11-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 **E24**（*Metro E24*、*Metro E24 Solutions*）是一家加拿大派送承运商。Peek 同时将其归列在 **Metro Supply Chain** 的名称下——这是一家总部位于蒙特利尔的第三方物流（3PL）公司，不过其网站本身并未使用“E24”这一名称（[metroscg.com](https://www.metroscg.com/)）。Metro Supply Chain 在 6 个国家运营 190 处网点，拥有 2,250 万平方英尺仓储面积，每年在北美完成 700 万次末端派送；其业务涵盖电商与直面消费者（DTC）履约、白手套配送（White Glove Delivery）、末端派送（Last-Mile Delivery）、时效关键物流（Time Critical Logistics）以及逆向物流（Reverse Logistics）。将你的 14 位 E24 单号粘贴到上方输入框，带不带连字符都可以；如果 Peek 没有提示 E24，请自行选择。
@@ -25,7 +25,7 @@ E24 的追踪系统接受由 `0`–`9` 和 `A`–`F` 组成的 14 位单号，�
 
 ## E24 追踪阶段含义
 
-E24 未公开发布其专属物流状态列表。Peek 会读取 E24 自己的追踪系统，在其无响应时再通过追踪服务跟进，因此各条扫描沿用对应来源的措辞，Peek 会根据扫描措辞为其匹配对应的追踪阶段。
+E24 未公开发布其专属物流状态列表。Peek 会读取 E24 自己的追踪系统，在其无响应时再通过追踪服务跟进，并根据扫描措辞匹配对应的追踪阶段。
 
 ## E24 包裹延误、派送未成功或遗失
 

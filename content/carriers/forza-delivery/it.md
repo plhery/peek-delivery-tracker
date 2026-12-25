@@ -86,7 +86,7 @@ L’intestazione del sito Forza indica dal lunedì al sabato, dalle 7:00 alle 19
 
 Se Peek non lo trova ancora, premi «Cambia» e scegli Forza Delivery Express in «Compatibili con questo numero», oppure in «Tutti i corrieri» per una guía a nove cifre (cercare «Forza» lo trova). Su un pacco già aggiunto usa «Cambia corriere». Se scegli Forza per un codice che non è `FD` e sei fino a nove cifre, Peek segnala che Forza «non emette numeri come questo»: controlla il codice.
 
-Peek interroga il tracker Forza con la sola guía, senza numero di telefono né codice postale. Mostra lo stato e ogni riga con il testo spagnolo di Forza e l’orario. Le righe di Forza non indicano luoghi.
+Peek interroga il tracker Forza con la sola guía, senza numero di telefono né codice postale. Mostra lo stato e ogni riga con l’orario. Le righe di Forza non indicano luoghi.
 
 Gli orari di Forza non portano fuso orario: Peek li legge sull’ora del Guatemala e li mostra nel fuso del tuo dispositivo. Guatemala, El Salvador e Honduras condividono lo stesso orario (UTC−6, senza ora legale), quindi ogni scansione nei tre paesi compare all’ora corretta.
 

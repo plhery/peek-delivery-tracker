@@ -3,7 +3,7 @@ title: Rastreamento Amazon Shipping: códigos, problemas e ajuda
 description: Rastreie um pacote da Amazon Shipping enviado por outra loja: como é o código de rastreamento, o que fazer se ele não chegar e quem contatar.
 slug: rastreamento-amazon-shipping
 published: 2026-11-24
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A Amazon Shipping é o serviço da Amazon que entrega encomendas para outras empresas, permitindo que um vendedor que não é a Amazon envie seu pedido pela rede da Amazon. Você pode rastrear com o código no rastreador público da Amazon Shipping (track.amazon.co.uk para códigos do Reino Unido), que explica que o vendedor cria a remessa quer você tenha comprado na Amazon.co.uk ou em qualquer outro site. Demais pedidos da própria Amazon são acompanhados em Seus Pedidos (Your Orders).
@@ -22,16 +22,16 @@ O detalhe: a Amazon Logistics, que entrega os pedidos da própria Amazon, usa ex
 
 ## O que significam os status de rastreamento da Amazon Shipping
 
-Estes são os eventos que o Peek mostra em uma encomenda da Amazon Shipping, na ordem habitual. Alguns ficam em inglês:
+Estes são os eventos que o Peek mostra em uma encomenda da Amazon Shipping, na ordem habitual:
 
 | Evento | O que significa para você |
 | --- | --- |
 | `Informações de envio recebidas` | A loja criou a etiqueta. A Amazon ainda não está com a encomenda. |
 | `Coletada pela transportadora` | A Amazon retirou a encomenda na loja. |
-| `Arrived at sorting center`, `Departed facility` | Chegou a um centro de triagem ou saiu dele. |
-| `Arrived at delivery center` | Está na base que entrega na sua região. |
-| `Saiu para entrega` | Está a caminho. Um `Departed facility` logo depois é a van saindo da base. |
-| `Entregue` | Chegou. Às vezes aparece o lugar: `Delivered to the letterbox`, por exemplo, é na caixa de correio. |
+| `Chegou ao centro de triagem`, `Saiu de uma unidade da transportadora` | Chegou a um centro de triagem ou saiu dele. |
+| `Chegou à unidade de entrega` | Está na base que entrega na sua região. |
+| `Saiu para entrega` | Está a caminho. Um `Saiu de uma unidade da transportadora` logo depois é a van saindo da base. |
+| `Entregue` | Chegou. Às vezes aparece o lugar, por exemplo `Entregue na caixa de correio`. |
 
 Quando algo dá errado:
 
@@ -40,7 +40,7 @@ Quando algo dá errado:
 | `Entrega atrasada` | Está atrasada. |
 | `Problema na entrega` | A Amazon tentou entregar e não conseguiu. Ela diz que vai tentar de novo. |
 | `Problema com a encomenda` | Há um problema com o endereço, ou a encomenda foi danificada, recusada, cancelada ou perdida. Pergunte à loja o que acontece agora. |
-| `Undeliverable` | A Amazon desistiu desta entrega. Peça à loja um novo envio ou o reembolso. |
+| `Undeliverable` (em inglês) | A Amazon desistiu desta entrega. Peça à loja um novo envio ou o reembolso. |
 | `Em devolução ao remetente` | Está voltando para a loja ou já chegou lá, em geral depois de `Undeliverable`. |
 
 ## Pacote Amazon Shipping não entregue, desaparecido ou extraviado

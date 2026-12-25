@@ -100,7 +100,7 @@ En un pedido online, pregunta primero a la tienda: contrató el envío y es clie
 
 Un enlace al rastreador de Quantium con `trackno=` también sirve: Peek toma el número y nombra a Quantium Solutions al instante.
 
-Peek muestra el estado de Quantium, cada línea en las palabras de Quantium (tabla anterior), el país de destino, así como el nombre del destinatario (bajo «Destinatario»). Quantium no aporta ubicaciones por línea, fecha estimada de entrega, peso ni comprobante de entrega, por lo que Peek no los muestra. «Abrir la web de Quantium Solutions» abre el número en el rastreador de Quantium.
+Peek muestra el estado de Quantium, cada línea, el país de destino, así como el nombre del destinatario (bajo «Destinatario»). Quantium no aporta ubicaciones por línea, fecha estimada de entrega, peso ni comprobante de entrega, por lo que Peek no los muestra. «Abrir la web de Quantium Solutions» abre el número en el rastreador de Quantium.
 
 Como las horas de Quantium no llevan zona horaria, Peek las lee en el reloj del país de destino para envíos a Singapur, Malasia, Tailandia o Australia (hora de Sídney para Australia); para otros destinos, en hora de Singapur hasta la línea de llegada (`Shipment arrived at destination port: Arrive Destination`) y después en la hora del país de destino (una sola zona por país: la de Nueva York para Estados Unidos). Muestra cada hora en la zona horaria de tu dispositivo («Horas en tu zona horaria:»), de modo que una línea escaneada en otro país puede variar unas horas.
 

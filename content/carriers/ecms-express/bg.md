@@ -44,7 +44,7 @@ ECMS Express (易客满, също ECMS Global) е международна ек�
 | `Shipment completed customs clearance process.` | Вносната митница я е освободила. | „In transit“ |
 | `Shipment arrived at destination facility`, `Parcel at destination facility, ready for next step`, `Parcel Weight` | В обекта в страната на местоназначение, където се претегля и чака местния куриер. | „In transit“ |
 | `Shipment is tendering to third party carrier for final delivery.` | ECMS предава пратката на местния куриер, който я доставя. Неговият номер може да се появи оттук нататък. | „In transit“ |
-| `Return to origin` | Проблем в обекта на местоназначение, не винаги връщане: в историята, съхранявана в кода на Peek, местният куриер е взел пратката на следващия ден и доставката е продължила. | „Needs attention“ |
+| `Return to origin` | Проблем в обекта на местоназначение, не винаги връщане: в историята, съхранявана в кода на Peek, местният куриер е взел пратката на следващия ден и доставката е продължила. | „Return in progress“ |
 | `Local carrier has accepted package for final delivery` | Местният куриер има пратката. | „In transit“ |
 | `Shipment is in Transit within the carrier‘s network`, `Parcel in transit during last mile delivery` | Движи се в мрежата на местния куриер, както ECMS го предава. Второто може да се повтори в следващи дни. | „In transit“ |
 | `Shipment is out for delivery.` | На маршрут за доставка. | „Out for delivery“ |

@@ -3,7 +3,7 @@ title: Śledzenie DPD Portugal: statusy, punkty Pickup i kontakt
 description: Śledź paczkę DPD Portugal: 14-cyfrowy numer, portugalskie statusy, Predict, punkty Pickup i automaty paczkowe, reklamacje oraz kontakt.
 slug: sledzenie-dpd-portugal
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 DPD Portugal to portugalski przewoźnik paczek z grupy Geopost, do której należą także [Chronopost](carrier:chronopost) i [SEUR](carrier:seur). Doręcza przesyłki w Portugalii kontynentalnej, na Maderze i na Azorach. Paczkę sprawdzisz po 14-cyfrowym numerze w systemie [Track & Trace](https://tracking.dpd.pt/pt) DPD albo wklejając numer w pole powyżej.
@@ -23,7 +23,7 @@ Jeśli DPD odpowiada `Não encontrámos resultados para …` („nie znaleziono 
 
 ## Znaczenie statusów śledzenia DPD Portugal
 
-Śledzenie DPD otwiera się po portugalsku, ale ma też wersję angielską i francuską. Peek pokazuje oryginalne komunikaty portugalskie. W kolejności, w jakiej zwykle pojawiają się podczas drogi paczki:
+Śledzenie DPD otwiera się po portugalsku, ale ma też wersję angielską i francuską. Komunikaty portugalskie w kolejności, w jakiej zwykle pojawiają się podczas drogi paczki:
 
 | DPD pisze | Co to oznacza dla Ciebie |
 | --- | --- |

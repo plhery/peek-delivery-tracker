@@ -3,7 +3,7 @@ title: Śledzenie Colis Privé: francuskie statusy i co zrobić
 description: Śledzenie paczki Colis Privé we Francji, Belgii i Luksemburgu: 12-znakowy numer, kod pocztowy, tłumaczenie statusów z francuskiego i kontakt.
 slug: sledzenie-colis-prive
 published: 2026-11-22
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 Colis Privé to francuska firma kurierska dla sklepów internetowych, doręczająca we Francji, Belgii i Luksemburgu pod adres, do punktów odbioru, a we Francji także do automatów paczkowych. Paczkę śledzisz 12-znakowym numerem wraz z kodem pocztowym doręczenia na [colisprive.fr](https://colisprive.fr/en/) dla Francji lub [colisprive.be](https://colisprive.be/en/) dla Belgii i Luksemburga. Numer znajdziesz w e-mailu wysyłkowym sklepu lub w powiadomieniach Colis Privé. 16 października 2026 r. Colis Privé ogłosiło połączenie z [Paack](carrier:paack) pod wspólną marką Paack, wdrażaną stopniowo od stycznia 2027 r.
@@ -73,7 +73,7 @@ Dane ze stron Colis Privé:
 
 [Peek](/) obsługuje ponad 5500 przewoźników i wymaga 12-znakowego numeru oraz kodu pocztowego doręczenia. Wpisz numer i wybierz Colis Privé: pojawi się pole kodu pocztowego — pięć cyfr we Francji, cztery w Belgii albo `L` i cztery cyfry w Luksemburgu. Możesz też wpisać numer z kodem pocztowym: `KL4829173648 75001` (Francja), `KL4829173648 B1000` (Belgia) lub `KL4829173648 L4829` (Luksemburg) — wszystkie przykłady są wymyślone. Z literą `B` lub `L` Peek sam rozpozna Colis Privé. Działają też linki z `colisprive.com` i `colisprive.fr`.
 
-Peek pokazuje status, francuską historię (z datą bez godziny) oraz przewidywaną dostawę; tylko tobie pokazuje też imię i nazwisko odbiorcy (w polu „Odbiorca”).
+Peek pokazuje status, historię (z datą bez godziny) oraz przewidywaną dostawę; tylko tobie pokazuje też imię i nazwisko odbiorcy (w polu „Odbiorca”).
 
 Gdy masz przesyłkę otwartą w Peek — albo w dniu dostawy przy włączonych powiadomieniach — Peek pyta bezpośrednio Colis Privé nawet co 10 minut. Ponieważ skany mają wyłącznie datę bez godziny, szybsze sprawdzenia przy statusie „W doręczeniu” (nawet co 2 minuty) działają tylko w dniu doręczenia od 6:00 czasu francuskiego, dopóki tracker Colis Privé odpowiada (przez same usługi śledzenia co godzinę, co 3 godziny po dniu bez nowości i do co 15 minut tego dnia); w pozostałym czasie oraz po dwóch dniach bez zmian (12 godzinach, gdy przesyłka nadal ma status „Zarejestrowana” lub „Przyjęta przez przewoźnika”) sprawdza co godzinę; po siedmiu dniach bez zmian przy statusie „Zarejestrowana” co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Dla powiadomień wybierz „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. Po czterech dniach bez nowego skanu przy statusie „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie”, Peek pokazuje datę ostatniego skanu („Brak aktualizacji od …”) i komunikat „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.” z linkiem „Poproś przewoźnika Colis Privé o pomoc” do pomocy. Peek nie może składać reklamacji ani kontaktować się z Colis Privé w twoim imieniu.
 

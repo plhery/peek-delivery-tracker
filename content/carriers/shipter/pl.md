@@ -3,7 +3,7 @@ title: Śledzenie Shipter: koreańskie numery H3 i statusy
 description: Śledź międzynarodowe paczki lotnicze Shipter (H3 Networks) z Korei Południowej: numery H3...KR, przekazania lokalne, statusy i linki śledzenia.
 slug: sledzenie-shipter
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-26
 ---
 
 Shipter, prowadzony przez **H3 NETWORKS Co., Ltd.** w Korei Południowej, wysyła paczki B2B i B2C z Korei do ponad **100 krajów** przez ponad 40 kanałów logistycznych w sieci lotniczej łączącej co tydzień przeszło 25 lotnisk ([shipter.kr](https://www.shipter.kr/)). Usługa B2B obejmuje transport, odprawę celną i magazynowanie, a B2C — doręczenia zagraniczne, odprawę celną i ostatnią milę. Amazon Korea wybrał firmę jako oficjalnego partnera logistycznego w swojej sieci SPN (*Service Provider Network*); Shipter jest zarejestrowany jako przewoźnik w eBay, Kogan i Allegro, jego śledzenie współpracuje z AfterShip i 17TRACK, a dodatkowo obsługuje wysyłki dla twórców i influencerów.
@@ -52,7 +52,7 @@ Shipter wysyła paczki drogą lotniczą z Korei Południowej, po czym przekazuje
 
 Wklej w Peek swój numer `H3...KR` albo link `shipter.kr/tracking/...` lub `shiptertracking.com/trackingResult/...`. Dla numeru 11- lub 12-znakowego Peek pyta wyłącznie Shipter. Gdy Shipter odpowie, pojawia się „Shipter ma tę przesyłkę.” Jeśli Peek wskaże innego przewoźnika, kliknij „Zmień” przy dodawaniu paczki lub „Zmień przewoźnika” na jej ekranie i wybierz Shipter.
 
-Peek pobiera dane Shipter przez otwarty [adapter Shipter z universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/shipter) i ponawia próbę po błędzie sieciowym. Wyświetla angielski tekst każdego skanu z podanym oddziałem lub miejscem oraz godzinę doręczenia. Shipter podaje czasy z przesunięciem GMT, a Peek wyświetla je w czasie Twojego urządzenia; czas bez przesunięcia wyświetlany jest tak, jak podaje go Shipter.
+Peek pobiera dane Shipter przez otwarty [adapter Shipter z universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/shipter) i ponawia próbę po błędzie sieciowym. Wyświetla każdy skan z podanym oddziałem lub miejscem oraz godzinę doręczenia. Shipter podaje czasy z przesunięciem GMT, a Peek wyświetla je w czasie Twojego urządzenia; czas bez przesunięcia wyświetlany jest tak, jak podaje go Shipter.
 
 Peek przekłada skany Shipter na przejrzyste etapy: „Zarejestrowana” dla danych przed odbiorem, „Przyjęta przez przewoźnika” po skanie Shipter w Korei, „W transporcie” dla wylotu, przylotu, zwolnienia celnego i przeładunków u lokalnego kuriera, „W doręczeniu” po wyjściu lokalnego kuriera na trasę oraz „Dostarczona” po doręczeniu. Późne komunikaty wstępne od partnera ostatniej mili (`Shipping information received` i `Your parcel will be entrusted to last mile...`) zostają na osi czasu, nie cofając przesyłki.
 

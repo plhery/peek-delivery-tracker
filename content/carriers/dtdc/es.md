@@ -31,7 +31,7 @@ DTDC publica hitos y movimientos de centros (como `Arrived at DELHI`, `Dispatche
 | `In Transit`, `On The Way`, `At Processing Centre`, `At Destination`, `Reattempt Initiated`, `Arrived at ...`, `Dispatched from ...` | En camino entre centros de clasificación de DTDC, llegado al centro de destino o en cola para nuevo intento. | «En tránsito» |
 | `Out For Delivery` | En manos del repartidor local para la entrega a domicilio de hoy. | «En reparto» |
 | `Undelivered` | No se pudo completar el intento de entrega (por ejemplo ausencia o problema de dirección). | «Intento de entrega» |
-| `RTO Booked`, `Return Approval awaited`, `Return Initiated` / `Return - Initiated` | Activada la devolución al origen (RTO) para enviar el paquete de vuelta al remitente. | «Requiere atención» |
+| `RTO Booked`, `Return Approval awaited`, `Return Initiated` / `Return - Initiated` | Activada la devolución al origen (RTO) para enviar el paquete de vuelta al remitente. | «Requiere atención» (`Return Initiated`, `Return - Initiated`: «Devolución en curso») |
 | `Delivered` (tramo de ida) | Entregado al destinatario. | «Entregado» |
 | `Delivered` (en un tramo `RTO`) | Devuelto y entregado de nuevo al remitente original. | «Devuelto al remitente» |
 

@@ -32,14 +32,14 @@ Jeder Scan in YTOs Tracking-Daten besteht aus einer kurzen chinesischen Bezeichn
 
 | Scan bei YTO | In Peek | Was passiert ist |
 | --- | --- | --- |
-| `揽收扫描` | `Picked up` | Beim Absender abgeholt. |
-| `业务员收件` | `Picked up` | Persönlich durch einen YTO-Zusteller beim Absender entgegengenommen. |
-| `装件入车扫描` | `Loaded for transport` | Für die Weiterfahrt in ein Fahrzeug verladen. |
-| `下车扫描` | `Unloaded at a sorting centre` | In einem Sortierzentrum oder einer Niederlassung ausgeladen. |
+| `揽收扫描` | „Vom Paketdienst abgeholt“ | Beim Absender abgeholt. |
+| `业务员收件` | „Vom Paketdienst abgeholt“ | Persönlich durch einen YTO-Zusteller beim Absender entgegengenommen. |
+| `装件入车扫描` | „Auf ein Fahrzeug verladen“ | Für die Weiterfahrt in ein Fahrzeug verladen. |
+| `下车扫描` | „Im Sortierzentrum angekommen“ | In einem Sortierzentrum oder einer Niederlassung ausgeladen. |
 | `快件城市信息` | „Unterwegs“ | Ortsmeldung einer durchlaufenen Stadt auf der Strecke. |
 | `冬运会安检` | `Security check` | Sicherheitskontrolle des Pakets im YTO-Netz anlässlich einer Wintersportveranstaltung; danach geht es weiter. |
 | `派件扫描` | „In Zustellung“ | Dem Zusteller für die Auslieferung übergeben. |
-| `入柜\|入库` | `In a parcel locker or pickup station` | In ein Paketfach gelegt oder in einer Abholstation eingebucht. |
+| `入柜\|入库` | „Abholbereit“ | In ein Paketfach gelegt oder in einer Abholstation eingebucht. |
 | `小件员取出` | `Taken out of the locker by the courier` | Der Zusteller hat das Paket wieder aus dem Fach oder der Station entnommen. |
 | `PDA正常签收扫描` | „Zugestellt“ | Gegen Empfangsbestätigung (`签收`) übergeben, erfasst auf dem Handgerät des Zustellers. |
 | `退回件扫描` | `Return to the sender started` | Die Rücksendung an den Absender hat begonnen. |
@@ -96,7 +96,7 @@ Servicezeiten oder Sprachen gibt YTO dafür nicht an. Auf der Website gibt es zu
 
 [Peek](/) erkennt YTO Express sofort anhand von `YT` und 13 Ziffern oder `YTG` und 12 Ziffern. Ein `D`- oder `G`-Code mit 11 Ziffern passt hingegen auch zu Colis Privé, sodass Peek allein aus der Form keine sichere Zuordnung treffen kann. Füge ihn dennoch ein: Peek verfolgt über 5.500 Paketdienste und prüft die Tracking-Dienste („Tracking-Dienste werden geprüft…“). Erscheint YTO Express nicht automatisch, tippe auf „Ändern“ und wähle ihn unter „Passt zu dieser Nummer“ aus, oder nutze „Paketdienst ändern“ beim Paket. Peeks YTO-Abfrage verarbeitet auch YTO-Frachtbriefe in anderen Formaten – wähle dafür YTO Express unter „Alle Paketdienste“. Ein Link von `yto.net.cn` mit `mailNo=` oder `waybillNo=` samt Nummer ordnet das Paket ebenfalls YTO zu.
 
-Peek liest YTOs Inlands-Tracking in China aus, nicht das von YTO International. Angezeigt werden der Status, die von YTO gemeldeten Scans mit der Stadt der jeweiligen Niederlassung oder Station (oder ihrem chinesischen Namen, falls Peek sie nicht verorten kann) sowie die Zustellzeit. Uhrzeiten werden nach chinesischer Zeit (`UTC+8`: `20:00` Uhr in Peking entspricht in Deutschland, Österreich und der Schweiz im Winter `13:00` Uhr MEZ und im Sommer `14:00` Uhr MESZ) gelesen und in deiner Geräte-Zeitzone ausgegeben; auf peektracker.com und in den Apps für iPhone und Android endet der Verlauf mit „Uhrzeiten in deiner Zeitzone:“ und deren Namen. Wiederholte Scans erscheinen nur einmal. Unmittelbar nach `退回件扫描` wechselt der Status auf „Handlungsbedarf“, und Peek zeigt den Rückweg auf Englisch als `Out for delivery back to the sender` und `In a parcel locker or station on its way back` sowie die Unterschrift des Absenders als `Returned to the sender` mit dem Status „Zurück an Absender“.
+Peek liest YTOs Inlands-Tracking in China aus, nicht das von YTO International. Angezeigt werden der Status, die von YTO gemeldeten Scans mit der Stadt der jeweiligen Niederlassung oder Station (oder ihrem chinesischen Namen, falls Peek sie nicht verorten kann) sowie die Zustellzeit. Uhrzeiten werden nach chinesischer Zeit (`UTC+8`: `20:00` Uhr in Peking entspricht in Deutschland, Österreich und der Schweiz im Winter `13:00` Uhr MEZ und im Sommer `14:00` Uhr MESZ) gelesen und in deiner Geräte-Zeitzone ausgegeben; auf peektracker.com und in den Apps für iPhone und Android endet der Verlauf mit „Uhrzeiten in deiner Zeitzone:“ und deren Namen. Wiederholte Scans erscheinen nur einmal. Unmittelbar nach `退回件扫描` wechselt der Status auf „Rücksendung läuft“, und Peek zeigt den Rückweg auf Englisch als `Out for delivery back to the sender` und `In a parcel locker or station on its way back` sowie die Unterschrift des Absenders als „An den Absender zurückgegeben“ mit dem Status „Zurück an Absender“.
 
 YTO nennt kein voraussichtliches Lieferdatum. Da YTO jede formal gültige Nummer beantwortet, beweist das Fehlen von Scans keinen Tippfehler: Peek zeigt „Warten auf YTO Express“ und prüft weiter. Kennt YTO ein unter YTO geführtes Paket auch nach zwei Tagen noch nicht und hat keine andere Quelle geantwortet, weist Peek darauf hin und ergänzt, dass es bei einem Paket aus dem Ausland Tage dauern kann, bis es auftaucht. In einem Peek-Konto wird die Nummer danach nur noch 3 und 7 Tage nach dem Hinzufügen erneut geprüft und nach 14 Tagen gar nicht mehr, es sei denn, das Paket wird manuell aktualisiert oder sein Link geöffnet.
 

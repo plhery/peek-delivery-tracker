@@ -3,7 +3,7 @@ title: DPD Niederlande Sendungsverfolgung: Status & Kontakt
 description: DPD Paket in den Niederlanden verfolgen: 14-stellige Paketnummer, Status-Erklärung, Liefertage, Parcel Points, fehlende Pakete und Telefonnummer.
 slug: dpd-niederlande-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 DPD Niederlande ist DPD (Nederland) B.V., die DPD-Gesellschaft, die Pakete in den Niederlanden zustellt. Du verfolgst ein Paket mit der 14-stelligen Paketnummer aus der E-Mail von DPD: über Track & Trace auf `dpd.nl`, in der myDPD-App oder im Feld oben.
@@ -24,7 +24,7 @@ Vierzehn Ziffern gehören nicht nur zu DPD Niederlande. Auch andere DPD-Landesge
 
 Peek liest die Schritte von DPD auf Englisch aus. In typischer Reihenfolge:
 
-| Status (wie Peek ihn anzeigt) | Was das für dich bedeutet |
+| Text von DPD | Was das für dich bedeutet |
 | --- | --- |
 | `Order created` | Der Absender hat das Etikett erstellt und die Daten an DPD übermittelt. DPD hat das Paket noch nicht. |
 | `Parcel handed to DPD` | DPD hat das Paket übernommen. |
@@ -33,7 +33,7 @@ Peek liest die Schritte von DPD auf Englisch aus. In typischer Reihenfolge:
 | `Parcel out for delivery` | Heute beim Fahrer auf Tour. |
 | `Unsuccessful delivery attempt` | Der Fahrer konnte nicht zustellen. Siehe „Nicht zu Hause“ unten. |
 | `Ready for collection` | Wartet in einem Parcel Point oder einem Locker auf dich. |
-| `Zugestellt` | Zugestellt. Nicht da? Siehe unten. |
+| `Delivered` | Zugestellt. Nicht da? Siehe unten. |
 | `Return to sender` | Das Paket geht zurück an den Absender. |
 | `Other tracking update` | Eine Meldung von DPD ohne eigenen Schritt. Das Paket bleibt auf dem vorherigen Schritt. |
 

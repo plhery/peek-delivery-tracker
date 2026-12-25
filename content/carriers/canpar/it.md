@@ -3,7 +3,7 @@ title: Tracciamento Canpar: numeri, stati e mancate consegne
 description: Traccia un pacco Canpar Express in Canada: formato del codice a barre, stati, ritiro SMARTSpot, mancate consegne e contatti.
 slug: tracciamento-canpar
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Canpar Express è un corriere canadese di proprietà di TFI International che consegna in tutto il Canada. Traccia un pacco con il suo codice a barre su [canpar.com](https://www.canpar.com/en/tracking/track.htm) oppure incollandolo nel campo qui sopra. Il negozio ti invia quel numero nell’e-mail di spedizione o sulla pagina dell’ordine, ed è stampato sull’etichetta del pacco.
@@ -86,7 +86,7 @@ Tieni pronto il codice a barre o il numero W.
 
 [Peek](/) identifica Canpar appena incolli un numero completo di 22 caratteri o un link canpar.com che lo contiene. Per un codice a barre più corto, un numero di avviso W o un tag di ritiro o reso, seleziona Canpar con «Cambia»: Peek li segue comunque e chiede il codice postale di destinazione quando Canpar ne ha bisogno per un codice più corto («Canpar trova alcuni numeri di tracciamento più corti solo con il codice postale di consegna.»). Non traccia riferimenti del mittente: cercali direttamente su canpar.com.
 
-Mostra lo stato nelle parole inglesi di Canpar e il giorno previsto di consegna. Un pacco in SMARTSpot appare pronto per il ritiro. Il passaggio a un partner locale appare in transito e il partner non viene seguito.
+Mostra lo stato e il giorno previsto di consegna. Un pacco in SMARTSpot appare pronto per il ritiro. Il passaggio a un partner locale appare in transito e il partner non viene seguito.
 
 Gli orari delle scansioni Canpar non riportano il fuso orario: Peek li interpreta sull’ora locale del luogo di scansione e mostra la cronologia su mappa. Mentre tieni il pacco aperto in Peek, oppure nel giorno della consegna con le notifiche attive, Peek controlla fino a ogni 10 minuti — e ogni 2 minuti dalle 6:00 ora locale nel giorno in cui Canpar scansiona `Out for Delivery-Almost There!`, finché il tracciamento diretto di Canpar risponde (solo tramite i servizi di tracciamento, ogni ora, ogni 3 ore dopo un giorno senza novità e fino a ogni 15 minuti quel giorno). Nel giorno della consegna, dopo qualche ora senza novità, Peek controlla meno spesso. Dopo due giorni senza novità (12 ore finché resta su «Etichetta creata» o «Preso in carico»), controlla ogni ora, e ogni 6 ore dopo sette giorni su «Etichetta creata». Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Se un pacco fermo su «Etichetta creata», «Preso in carico» o «In transito» resta quattro giorni senza nuove scansioni, Peek mostra «Nessun aggiornamento da quattro giorni» (o «Nessun aggiornamento da…» con la data), «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.» e il link «Chiedi aiuto a Canpar». Può avvisarti con «Ogni scansione», «Passaggi importanti» o «Solo la consegna».
 

@@ -3,7 +3,7 @@ title: Amazon Shipping suivi : numéro de suivi et colis non reçu
 description: Suivre un colis Amazon Shipping : à quoi ressemble le numéro de suivi, quel site le connaît et qui contacter si le colis n'arrive pas ou arrive abîmé.
 slug: amazon-shipping-suivi
 published: 2026-10-12
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Un colis Amazon Shipping se suit sans compte Amazon, avec son numéro de suivi, sur le site de suivi public d'Amazon Shipping, track.amazon.fr. D'après ce site, c'est le vendeur qui crée l'envoi avec Amazon Shipping, que tu aies commandé « sur Amazon.fr ou tout autre site internet » ; les autres commandes Amazon se suivent dans « Vos commandes ».
@@ -22,16 +22,16 @@ Le piège : Amazon Logistics, qui livre les commandes passées sur Amazon, utili
 
 ## Que signifient les statuts de suivi Amazon Shipping ?
 
-Voici les scans que Peek affiche pour un colis Amazon Shipping, dans l'ordre habituel. Certains restent en anglais :
+Voici les scans que Peek affiche pour un colis Amazon Shipping, dans l'ordre habituel :
 
 | Scan | Ce que ça veut dire pour toi |
 | --- | --- |
 | `Informations d’expédition reçues` | La boutique a créé l'étiquette. Amazon n'a pas encore le colis. |
 | `Récupéré par le transporteur` | Amazon l'a récupéré auprès de la boutique. |
-| `Arrived at sorting center`, `Departed facility` | Il est arrivé dans un centre de tri ou en est reparti. |
-| `Arrived at delivery center` | Il est à l'agence qui livre chez toi. |
-| `En livraison` | Il est en route vers chez toi. Un `Departed facility` juste après, c'est la camionnette qui quitte l'agence. |
-| `Livré` | Il est arrivé, parfois avec l'endroit : `Delivered to the letterbox`, par exemple, c'est dans la boîte aux lettres. |
+| `Arrivé au centre de tri`, `A quitté un site du transporteur` | Il est arrivé dans un centre de tri ou en est reparti. |
+| `Arrivé à l’agence de livraison` | Il est à l'agence qui livre chez toi. |
+| `En livraison` | Il est en route vers chez toi. Un `A quitté un site du transporteur` juste après, c'est la camionnette qui quitte l'agence. |
+| `Livré` | Il est arrivé, parfois avec l'endroit : `Livré dans la boîte aux lettres`, par exemple. |
 
 Quand quelque chose coince :
 

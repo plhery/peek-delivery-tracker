@@ -31,7 +31,7 @@ A DTDC registra marcos e passagens por centros de triagem (como `Arrived at DELH
 | `In Transit`, `On The Way`, `At Processing Centre`, `At Destination`, `Reattempt Initiated`, `Arrived at ...`, `Dispatched from ...` | Circulando entre hubs de triagem da DTDC, chegando ao centro de destino ou agendada para nova tentativa. | "Em trânsito" |
 | `Out For Delivery` | Saiu com o entregador local para entrega hoje. | "Saiu para entrega" |
 | `Undelivered` | Tentativa de entrega não concluída (por exemplo, destinatário ausente ou problema no endereço). | "Tentativa de entrega" |
-| `RTO Booked`, `Return Approval awaited`, `Return Initiated` / `Return - Initiated` | Devolução à origem (RTO) acionada para enviar o pacote de volta ao remetente. | "Precisa de atenção" |
+| `RTO Booked`, `Return Approval awaited`, `Return Initiated` / `Return - Initiated` | Devolução à origem (RTO) acionada para enviar o pacote de volta ao remetente. | "Precisa de atenção" (`Return Initiated`, `Return - Initiated`: "Devolução em andamento") |
 | `Delivered` (trecho normal) | Entregue ao destinatário. | "Entregue" |
 | `Delivered` (em trecho `RTO`) | Devolvida e entregue de volta ao remetente original. | "Devolvida ao remetente" |
 

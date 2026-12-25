@@ -112,7 +112,7 @@ Z Nowej Zelandii, Australii lub USA Peek przy 11 cyfrach pyta Mainfreight już w
 
 Peek nie wymaga konta ani kodu pocztowego. Jeśli wyszukiwanie Mainfreight nie znajdzie 11 cyfr, Peek próbuje jednocześnie jego serwisów w Nowej Zelandii, Australii i USA; jeśli kilka z nich zna ten numer, Peek nie potrafi ustalić, który ładunek jest Twój. Dla house bill, master bill lub referencji nadawcy Peek wyświetla główny numer z dopiskiem „Mainfreight śledzi przesyłkę pod numerem”.
 
-Peek pokazuje status, każdy etap w brzmieniu Mainfreight z miejscem oraz wagę w Twoich jednostkach, jeśli jest dostępna. „Otwórz stronę przewoźnika Mainfreight” otwiera numer w systemie Mainfreight. Gdy system jest niedostępny lub nieczytelny, Peek korzysta z [usług śledzenia](guide:universal-tracker) i pokazuje ich historię w ich brzmieniu.
+Peek pokazuje status, każdy etap z miejscem oraz wagę w Twoich jednostkach, jeśli jest dostępna. „Otwórz stronę przewoźnika Mainfreight” otwiera numer w systemie Mainfreight. Gdy system jest niedostępny lub nieczytelny, Peek korzysta z [usług śledzenia](guide:universal-tracker) i pokazuje ich historię w ich brzmieniu.
 
 Etapy drogowe z oznaczeniem strefy Nowej Zelandii, Australii lub USA (`NZDT`, `AEST`, `PST` itp.) podają dokładną godzinę. Pozostałe nie mają strefy: Peek odczytuje je w czasie miejsca lub sąsiednich kroków, gdy go zna, a inaczej w czasie Nowej Zelandii (tak jest w europejskim transporcie drogowym i na etapach lotniczych i morskich, których godzina może wtedy odbiegać o kilka godzin), i przelicza na Twoją strefę (historia kończy się dopiskiem „Godziny w twojej strefie czasowej:” z jej nazwą).
 

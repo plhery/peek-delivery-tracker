@@ -3,7 +3,7 @@ title: Ekart tracking: tracking IDs, statuses and RTO explained
 description: Track an Ekart Logistics parcel in India: 14-character tracking ID format, what InscannedAtDH, undelivered_attempted and RTO mean, and who to contact.
 slug: ekart-tracking
 published: 2026-11-02
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Track an Ekart (eKart Logistics) parcel in India by pasting its 14-character tracking ID (three letters, `C`, `P` or `R`, and ten digits — such as `FMPP…`) in the box above or on ekartlogistics.in. Get the tracking ID (not the store's order number) from the seller's shipping message. If tracking shows `InscannedAtDH`, your parcel is at the delivery hub before going out; `ShipmentRtoConfirmed` or `Marked RTO` means it is returning to the seller — contact the shop or marketplace first, as Ekart lists no recipient phone number.
@@ -42,9 +42,9 @@ Ekart's tracker lists each scan with a date, a time and a city. Some lines are p
 | `undelivered_unattempted` | The delivery run ended without an attempt. | "Delivery attempted" |
 | `Unsuccessful` and a reason, such as `Unsuccessful Unable to attempt delivery due to operational issues` or `Unsuccessful Undelivered. (Rescheduled to: …)` | The day's delivery run ended without delivering, in words. A date after `Rescheduled to:` is the day of the next try. An `Unsuccessful` line about a pickup isn't read this way. | "Delivery attempted" |
 | `PickupCancel` | The pickup was cancelled before the parcel entered Ekart's network. | "Needs attention" |
-| `ShipmentRtoConfirmed` | The return to the seller (RTO) is confirmed: the parcel is going back. | "Needs attention" |
-| `Marked RTO: ORDER_REJECT` | In words, after delivery runs that didn't deliver: the parcel is marked to go back to the seller, with the reason after the colon. Later lines are on the way back. | "Needs attention" |
-| `RtoExpected`, `RtoReceived`, `ReturnInscanned` | On its way back to the seller. | "In transit" |
+| `ShipmentRtoConfirmed` | The return to the seller (RTO) is confirmed: the parcel is going back. | "Return in progress" |
+| `Marked RTO: ORDER_REJECT` | In words, after delivery runs that didn't deliver: the parcel is marked to go back to the seller, with the reason after the colon. Later lines are on the way back. | "Return in progress" |
+| `RtoExpected`, `RtoReceived`, `ReturnInscanned` | On its way back to the seller. | "Return in progress" |
 
 **RTO.** Peek reads `ShipmentRtoConfirmed`, a `Marked RTO` line, or any line whose code starts with `Rto` or `Return`, as the start of the return to the seller: that line and every later one are on the way back. `InscannedAtDH` then means the seller's hub, not yours, and a later `Delivered` means the parcel reached the seller: Peek shows it as "Returned to sender", not "Delivered". More in [what tracking statuses mean](guide:tracking-statuses).
 

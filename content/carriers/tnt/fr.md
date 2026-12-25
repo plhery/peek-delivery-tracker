@@ -27,9 +27,9 @@ Sans bon de transport, cherche sur tnt.fr avec la référence interne, en ajouta
 
 **Envoi national (16 chiffres).** Le Suivi colis de tnt.fr montre une frise d'étapes, puis les « Etapes de votre expédition », avec la date, l'heure et le lieu de chaque ligne. Peek affiche ces lignes telles quelles, en français. Au tout début, tu peux voir `Colis chez l'expéditeur` : l'envoi est créé, mais TNT n'a pas encore le colis.
 
-**Envoi international (9 chiffres).** Peek lit ces envois sur tnt.com en anglais : il affiche donc les lignes de TNT en anglais, même avec l'app en français. Sur tnt.com, elles suivent la langue de la page. Les plus courantes, telles que Peek les montre :
+**Envoi international (9 chiffres).** Peek lit ces envois sur tnt.com en anglais. Sur tnt.com, les lignes suivent la langue de la page. Les plus courantes :
 
-| Dans Peek (tnt.com en anglais) | Ce que ça veut dire pour toi |
+| Sur tnt.com en anglais | Ce que ça veut dire pour toi |
 | --- | --- |
 | `Shipment collected from collection address` | TNT a enlevé le colis chez l'expéditeur. |
 | `Shipment in transit` | Il avance dans le réseau TNT. |

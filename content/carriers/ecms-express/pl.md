@@ -28,7 +28,7 @@ Numery ECMS liczą zawsze dokładnie 16 znaków: `EC`, `ES`, `AP` lub `AX`, po n
 
 ## Statusy śledzenia ECMS Express — co oznaczają
 
-Na stronie `ecmsglobal.com` tracker najpierw prosi o przejście zabezpieczenia obrazkowego (*Security verification*: *Enter the characters shown below to continue tracking.*), następnie podsumowuje przesyłkę jednym z ośmiu haseł (od *Shipment Information Received* po *Delivered* lub *Exception*) i wypisuje skany od najnowszego z datą, godziną i miejscem. Peek wyświetla każdy skan w brzmieniu zapisanym w rekordzie ECMS. W kolejności przebiegu trasy:
+Na stronie `ecmsglobal.com` tracker najpierw prosi o przejście zabezpieczenia obrazkowego (*Security verification*: *Enter the characters shown below to continue tracking.*), następnie podsumowuje przesyłkę jednym z ośmiu haseł (od *Shipment Information Received* po *Delivered* lub *Exception*) i wypisuje skany od najnowszego z datą, godziną i miejscem. W kolejności przebiegu trasy:
 
 | Zapis w ECMS | Co to oznacza dla ciebie | Peek pokazuje |
 | --- | --- | --- |
@@ -44,14 +44,14 @@ Na stronie `ecmsglobal.com` tracker najpierw prosi o przejście zabezpieczenia o
 | `Shipment completed customs clearance process.` | Odprawa celna importowa zakończona; paczka rusza dalej. | „W transporcie” |
 | `Shipment arrived at destination facility`, `Parcel at destination facility, ready for next step`, `Parcel Weight` | Paczka jest w sortowni docelowej, została zważona i czeka na wydanie lokalnemu kurierowi. | „W transporcie” |
 | `Shipment is tendering to third party carrier for final delivery.` | ECMS przekazuje paczkę lokalnemu przewoźnikowi do doręczenia końcowego; od tego momentu może być widoczny jego własny numer. | „W transporcie” |
-| `Return to origin` | Zgłoszenie problemu w sortowni docelowej, które nie zawsze oznacza faktyczny zwrot: w historii zapisanej w kodzie Peek lokalny przewoźnik przejął paczkę następnego dnia i normalnie ją doręczył. | „Wymaga uwagi” |
+| `Return to origin` | Zgłoszenie problemu w sortowni docelowej, które nie zawsze oznacza faktyczny zwrot: w historii zapisanej w kodzie Peek lokalny przewoźnik przejął paczkę następnego dnia i normalnie ją doręczył. | „Zwrot w toku” |
 | `Local carrier has accepted package for final delivery` | Lokalny przewoźnik przyjął paczkę do doręczenia. | „W transporcie” |
 | `Shipment is in Transit within the carrier‘s network`, `Parcel in transit during last mile delivery` | Przemieszczanie w sieci lokalnego przewoźnika przekazywane przez ECMS (drugi komunikat może powtarzać się w kolejnych dniach). | „W transporcie” |
 | `Shipment is out for delivery.` | Kurier wyjechał z paczką do doręczenia. | „W doręczeniu” |
 | `Available for pickup` | Lokalny przewoźnik przechowuje paczkę do odbioru w punkcie. | „Do odbioru” |
 | `Shipment delivered to customer` | Przesyłka doręczona. | „Dostarczona” |
 
-**Wpisy po chińsku.** Część rekordów podaje te kroki po chińsku; Peek wyświetla chiński tekst i przypisuje mu ten sam etap co angielskiemu odpowiednikowi: `发货预报已收到，正在等待货物到达我们的始发站仓库` („Zarejestrowana”), `干线航班起飞` i `干线航班已到达` („W transporcie”), `货物已进入清关流程` („W urzędzie celnym”), `货物已清关放行`, `货物已到达目的站仓库` oraz `货物出库前往配送中心安排最终派送` („W transporcie”).
+**Wpisy po chińsku.** Część rekordów podaje te kroki po chińsku; Peek przypisuje im ten sam etap co angielskim odpowiednikom: `发货预报已收到，正在等待货物到达我们的始发站仓库` („Zarejestrowana”), `干线航班起飞` i `干线航班已到达` („W transporcie”), `货物已进入清关流程` („W urzędzie celnym”), `货物已清关放行`, `货物已到达目的站仓库` oraz `货物出库前往配送中心安排最终派送` („W transporcie”).
 
 **Godziny.** ECMS zapisuje własne skany z czasem lokalnym i przesunięciem UTC stacji, która je wykonała, a Peek zachowuje to przesunięcie. Przekazywane skany lokalnego przewoźnika mają przesunięcie równe zero: Peek odczytuje je w UTC, chyba że skan z takiego źródła wypadłby wtedy ponad dziesięć minut po dacie zapisania go w systemie ECMS — wówczas Peek traktuje godziny z tego źródła jako czas lokalny ustalany na podstawie miejsca. Wiersz lotu (`Flight departure`, `Flight arrival`) z godziną dokładnie o północy podaje wyłącznie dzień lotu i wyświetla się w Peek bez godziny. Zobacz też [śledzenie paczki z Chin](guide:tracking-from-china).
 

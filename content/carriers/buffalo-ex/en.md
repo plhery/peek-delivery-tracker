@@ -3,7 +3,7 @@ title: BUFFALO tracking: BUFZA codes, South Africa customs & help
 description: Track a BUFFALO parcel from China to South Africa: BUFZA...YQ numbers, SARS customs VAT & duty statuses, Mon–Sat delivery hours, delays and support contacts.
 slug: buffalo-ex-tracking
 published: 2026-11-23
-updated: 2026-11-27
+updated: 2026-12-26
 ---
 
 **BUFFALO** (*BUFFALO International Logistics*, often called *Buffaloex* or *Buffalo Express*) is a China-to-Africa cross-border e-commerce carrier operating since April 2017 ([buffaloex.com](https://www.buffaloex.com/)), headquartered in Shanghai with its African branch in Johannesburg. Paste your 17-character `BUFZA...YQ` number into the box above or look it up on [buffaloex.com/tracks.html](https://www.buffaloex.com/tracks.html) to follow China warehousing, air freight, South African customs VAT/duty scans and local delivery. BUFFALO runs 35,000 square metres of integrated warehouses (including a 6,500 m² bonded warehouse) and 300 vehicles, integrates with South African customs and banking systems, and reports holding the top market share in China-to-South Africa e-commerce small parcels.
@@ -28,8 +28,8 @@ According to [BUFFALO Support](https://www.buffaloex.com/support.html) and BUFFA
 | `Order Confirmed` | Order created while the parcel is still with the supplier on its way to BUFFALO's China warehouse. | "Label created" |
 | `Enter Warehouse` | The parcel reached BUFFALO's warehouse in China. | "Received by carrier" |
 | `Out of Warehouse`, `Air Shipping`, `International Shipping` | Departed BUFFALO's China warehouse and dispatched to South Africa by air or sea freight. | "In transit" |
-| `Clearance`, `At Destination`, `Arrival at South Africa customs`, `Customs VAT and duty can be paid now, please pay in time`, `Tax Paid`, `Clearance finished` | Export clearance in China while the parcel waits for its flight, or South African import customs; import VAT and duty are due before release. | "At customs" |
-| `Inbound`, `AIR DC Received the parcel`, `BUFFALO Airport Warehouse received`, `Transit the parcel from AIRDC to JHBDC`, `JHB DC Received the parcel`, `Dispatching`, `WAYBILL IMPORTED`, `Transit to thirdparty Express`, `RETURNS` | Cleared customs and moving through BUFFALO's Airport (`AIR DC`) and Johannesburg (`JHB DC`) depots, handed to a third-party South African courier or returned to the depot between delivery rounds. | "In transit" |
+| `Clearance`, `At Destination`, `Arrival at South Africa customs`, `Customs VAT and duty can be paid now, please pay in time`, `Tax Paid`, `Clearance finished` | Export clearance in China while the parcel waits for its flight, or South African import customs; import VAT and duty are due before release. | "At customs" (`Clearance finished`: "In transit") |
+| `Inbound`, `AIR DC Received the parcel`, `BUFFALO Airport Warehouse received`, `Transit the parcel from AIRDC to JHBDC`, `JHB DC Received the parcel`, `Dispatching`, `WAYBILL IMPORTED`, `Transit to thirdparty Express`, `RETURNS` | Cleared customs and moving through BUFFALO's Airport (`AIR DC`) and Johannesburg (`JHB DC`) depots, handed to a third-party South African courier or returned to the depot between delivery rounds. | "In transit" (`RETURNS`: "Delivery attempted") |
 | `Driver Pick the Order`, `SCAN VEHICLE DEPARTURE` | Loaded with a BUFFALO or local courier driver for delivery today. | "Out for delivery" |
 | `Returned to BUFFALO warehouse[...]` | Taken back by the BUFFALO depot in the brackets after the local courier's failed delivery; follow the SMS or email BUFFALO sends, or contact customer service. | "Needs attention" |
 | `Client Received` | Delivered to your address or collected at a counter. | "Delivered" |
@@ -63,7 +63,7 @@ Official contact details published on [BUFFALO Contact Us](https://www.buffaloex
 
 [Peek](/) detects BUFFALO automatically as the sole candidate when you enter a 17-character `BUFZA...YQ` code (`BUFZA6482917305YQ` or `BUFZA4SK73918BUYQ`, invented), and also recognises pasted `buffaloex.com/tracks.html?order=`, `buffaloex.com/track.html?order=` and `buffaloex.com/express/record?order=` tracking links directly. If you ever need to select BUFFALO manually, tap "Change" while adding or "Change carrier" on the parcel screen (searching "Buffaloex", "Buffalo Express" or "BUFFALO International" finds it too).
 
-Peek has no direct BUFFALO lookup and follows BUFFALO parcels through tracking services. It reads their scans with BUFFALO's own wording rules, so an evening `RETURNS` stays "In transit", `SCAN VEHICLE DEPARTURE` shows "Out for delivery" and `Returned to BUFFALO warehouse[...]` shows "Needs attention", and it shows each scan with its stage ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Needs attention", "Delivered").
+Peek has no direct BUFFALO lookup and follows BUFFALO parcels through tracking services. It reads their scans with BUFFALO's own wording rules, so `SCAN VEHICLE DEPARTURE` shows "Out for delivery", an evening `RETURNS` "Delivery attempted" and `Returned to BUFFALO warehouse[...]` shows "Needs attention", and it shows each scan with its stage ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Needs attention", "Delivered").
 
 While Peek follows the parcel through tracking services, it checks hourly, every 3 hours once a day passes without a new scan, and up to every 15 minutes on the day the parcel is out for delivery, while you have it open or notifications are on. After seven days without news at "Label created", it checks every 6 hours. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 

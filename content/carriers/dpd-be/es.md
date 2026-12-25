@@ -3,7 +3,7 @@ title: Seguimiento DPD Belgium: estados, entrega y contacto
 description: Sigue un paquete de DPD en Bélgica: número de 14 dígitos, estados DPD, días de reparto, tiendas Pickup, aduanas y teléfono.
 slug: seguimiento-dpd-belgium
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 DPD Belgium es DPD (Belgium) N.V., la empresa de DPD que reparte paquetes en Bélgica. Sigue un envío con su número de paquete de 14 dígitos en Track & Trace de dpd.com/be, en la app myDPD o en el recuadro superior.
@@ -24,7 +24,7 @@ Catorce dígitos no son exclusivos de DPD Belgium. También los usan otras filia
 
 Peek lee las etapas de DPD en inglés. En el orden habitual de un paquete:
 
-| Estado (como lo muestra Peek) | Qué significa para ti |
+| Texto de DPD | Qué significa para ti |
 | --- | --- |
 | `Order created` | El remitente creó la etiqueta y mandó los datos a DPD. DPD aún no tiene el paquete. |
 | `Parcel handed to DPD` | DPD ya tiene el paquete. |

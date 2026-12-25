@@ -3,7 +3,7 @@ title: Rastreio Yunda Express: códigos, status chineses e 95546
 description: Rastreie encomendas domésticas Yunda Express (韵达快递) na China: códigos de 13 e 15 dígitos, etapas chinesas, devoluções e central 95546.
 slug: yunda-tracking
 published: 2026-11-27
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A **Yunda Express** (*Shanghai Yunda Freight Co., Ltd.*, em chinês *韵达快递* / *韵达速递* / *上海韵达货运有限公司*) é uma das maiores redes nacionais de encomendas expressas da China, com sede no distrito de Qingpu, em Xangai ([yundaex.com](https://www.yundaex.com/cn/index.php)). A Yunda opera entregas expressas — incluindo e-commerce e expresso internacional — além de armazenagem, frete (*韵达快运*), cadeia fria e serviços de cadeia de suprimentos. Você pode consultar um código doméstico em [web.yundaex.com/infoInquiry](https://web.yundaex.com/infoInquiry) ou colar seu código Yunda de 13 ou 15 dígitos na caixa acima.
@@ -27,8 +27,8 @@ O rastreador da Yunda atribui cinco rótulos padrão em chinês às etapas domé
 | --- | --- | --- |
 | `已揽件` | Pacote coletado e escaneado pelo entregador ou unidade Yunda de origem. | "Recebida pela transportadora" |
 | `运输中` | Em trânsito entre centros de triagem e transferência da Yunda pelas províncias e cidades chinesas. | "Em trânsito" |
-| `派送中` | Saiu para entrega com o entregador local da Yunda (ou em rota de devolução ao remetente se houve leitura de retorno). | "Saiu para entrega" |
-| `待取件` | Depositada em ponto de retirada, posto Cainiao ou armário inteligente aguardando coleta (ou aguardando retirada pelo remetente na devolução). | "Pronta para retirada" |
+| `派送中` | Saiu para entrega com o entregador local da Yunda (ou em rota de devolução ao remetente se houve leitura de retorno). | "Saiu para entrega", ou "Devolução em andamento" em uma devolução |
+| `待取件` | Depositada em ponto de retirada, posto Cainiao ou armário inteligente aguardando coleta (ou aguardando retirada pelo remetente na devolução). | "Pronta para retirada", ou "Devolução em andamento" em uma devolução |
 | `已签收` | Recebida ou retirada pelo destinatário (ou pelo armazém consolidador no envio ao exterior). | "Entregue" |
 | `已签收` após leitura explícita de devolução (`退回件扫描` / assinado pelo remetente) | Devolvida e assinada pelo remetente original em vez do comprador. | "Devolvida ao remetente" |
 
@@ -59,7 +59,7 @@ Contatos oficiais publicados em [Yunda Contact Us](https://www.yundaex.com/cn/ab
 
 Se você digitar um número de 13 ou 15 dígitos (`3148291736054` ou `437391846205819`, inventados) na caixa desta página, o Peek consulta a Yunda. No resto do Peek, só com 15 dígitos, e fora da China só se começarem com `3` ou `4`. Se não, toque em "Trocar" ao adicionar ou "Trocar transportadora" na tela do pacote, onde Yunda Express aparece em "Compatível com este código" (pesquisar "Yunda" ou "uda International" também encontra), ou cole um link `web.yundaex.com/infoInquiry?...&homeWaybill=` no [Peek](/), que identifica a Yunda na hora.
 
-O Peek lê o rastreador da Yunda e mostra a etapa ("Recebida pela transportadora", "Em trânsito", "Saiu para entrega", "Pronta para retirada", "Devolvida ao remetente", "Entregue"), o texto da leitura em inglês, a cidade ou distrito citado no início da mensagem e o horário da entrega. Os horários da Yunda seguem o fuso de Pequim e o Peek os converte para o fuso do seu dispositivo. Em devoluções, as mensagens indicam retorno ao remetente. Durante o trajeto, seu mapa privado pode indicar a cidade do destinatário; links compartilhados não a exibem. A Yunda não informa data prevista de entrega.
+O Peek lê o rastreador da Yunda e mostra a etapa ("Recebida pela transportadora", "Em trânsito", "Saiu para entrega", "Pronta para retirada", "Devolvida ao remetente", "Entregue"), o texto da leitura, a cidade ou distrito citado no início da mensagem e o horário da entrega. Os horários da Yunda seguem o fuso de Pequim e o Peek os converte para o fuso do seu dispositivo. Em devoluções, as mensagens indicam retorno ao remetente. Durante o trajeto, seu mapa privado pode indicar a cidade do destinatário; links compartilhados não a exibem. A Yunda não informa data prevista de entrega.
 
 Enquanto o pacote estiver aberto no Peek, ou no dia da entrega com notificações ligadas, o Peek consulta até a cada 10 minutos; no dia em que a Yunda exibir `派送中`, a cada 2 minutos a partir das 6h de Pequim, enquanto o rastreador da Yunda responder. Nos demais casos, verifica de hora em hora. No dia da entrega, após algumas horas sem novidades, o Peek verifica com menos frequência. Após 12 horas apenas em "Etiqueta criada" ou "Recebida pela transportadora", ou dois dias sem novidades, consulta a cada hora, e a cada 6 horas após sete dias em "Etiqueta criada". Quando a Yunda não responde e o Peek acompanha por serviços de rastreamento, consulta de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos no dia da saída para entrega. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega.
 

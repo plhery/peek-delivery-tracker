@@ -3,7 +3,7 @@ title: Seguimento Ekart: códigos ID, estados InscannedAtDH e RTO
 description: Segue uma encomenda Ekart na Índia: formato do ID de 14 caracteres, significado de InscannedAtDH e RTO, tentativas de entrega e seguimento Peek.
 slug: seguimento-ekart
 published: 2026-11-21
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A Ekart (também conhecida como *eKart Logistics* e *Ekart Express*), lançada em 2009 segundo a página *About Us* e operada pela *Instakart Services Private Limited*, com sede em Bengaluru (Karnataka), é uma das maiores transportadoras indianas de comércio eletrónico. Recolhe encomendas online junto do vendedor, encaminha-as pelos seus centros de triagem e entrega em mais de 15 000 códigos PIN na Índia. Cola o ID de seguimento enviado pela loja na caixa acima ou introdu-lo na [página Track Order de ekartlogistics.in](https://www.ekartlogistics.in/track-order).
@@ -42,9 +42,9 @@ O localizador da Ekart apresenta cada leitura com data, hora e cidade — umas v
 | `undelivered_unattempted` | O giro do dia terminou sem tentativa de entrega. | «Tentativa de entrega» |
 | `Unsuccessful Unable to attempt delivery due to operational issues`, `Unsuccessful Undelivered. (Rescheduled to: …)` | Entrega não conseguida descrita por extenso; a data após `Rescheduled to:` indica a próxima tentativa prevista (um `Unsuccessful` de recolha não é lido assim). | «Tentativa de entrega» |
 | `PickupCancel` | A recolha no vendedor foi cancelada antes de a encomenda entrar na rede da Ekart. | «Precisa de atenção» |
-| `ShipmentRtoConfirmed` | Devolução à origem (*Return to Origin*, RTO) confirmada: a encomenda regressa ao vendedor. | «Precisa de atenção» |
-| `Marked RTO: ORDER_REJECT` | Após voltas sem entrega, a encomenda foi marcada para regressar ao vendedor com o motivo após os dois pontos. | «Precisa de atenção» |
-| `RtoExpected`, `RtoReceived`, `ReturnInscanned` | Em viagem de regresso ao vendedor. | «Em trânsito» |
+| `ShipmentRtoConfirmed` | Devolução à origem (*Return to Origin*, RTO) confirmada: a encomenda regressa ao vendedor. | «Devolução em curso» |
+| `Marked RTO: ORDER_REJECT` | Após voltas sem entrega, a encomenda foi marcada para regressar ao vendedor com o motivo após os dois pontos. | «Devolução em curso» |
+| `RtoExpected`, `RtoReceived`, `ReturnInscanned` | Em viagem de regresso ao vendedor. | «Devolução em curso» |
 
 **O que é RTO.** O Peek lê `ShipmentRtoConfirmed`, qualquer linha `Marked RTO` ou qualquer código iniciado por `Rto` ou `Return` como o início da devolução ao vendedor: essa linha e todas as seguintes fazem parte do regresso. A partir daí, `InscannedAtDH` refere-se ao centro do vendedor e um `Delivered` posterior significa que o volume chegou ao comerciante: o Peek mostra «Devolvida ao remetente» em vez de «Entregue» ([o que significam os estados de seguimento](guide:tracking-statuses)).
 

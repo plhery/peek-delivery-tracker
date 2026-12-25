@@ -22,28 +22,28 @@ Kod nieznany systemowi zwraca komunikat `Paquete no encontrado` („Nie znalezio
 
 ## Co oznaczają statusy śledzenia Quick Rabbit
 
-Strona śledzenia Quick Rabbit otwiera się po hiszpańsku (dostępny jest też język angielski i chiński). Poniżej znajdują się komunikaty hiszpańskie wraz z wierszem angielskim i statusem w Peek, mniej więcej w kolejności pojawiania się:
+Strona śledzenia Quick Rabbit otwiera się po hiszpańsku (dostępny jest też język angielski i chiński). Poniżej znajdują się komunikaty hiszpańskie wraz z wierszem i statusem w Peek, mniej więcej w kolejności pojawiania się:
 
 | Komunikat Quick Rabbit | W Peek: wiersz, status | Co oznacza dla Ciebie |
 | --- | --- | --- |
 | `Documentado`, `Creado` | `Documented`, `Created`: Zarejestrowana | Sklep zarejestrował przesyłkę. Quick Rabbit jeszcze jej nie ma. |
 | `Ingresó a Centro de Clasificación`, `Salió de Centro de Clasificación` | `Entered Sorting Center`, `Left Sorting Center`: W transporcie | Paczka trafiła do sortowni Quick Rabbit i ją opuściła. |
-| `Tránsito a almacén local`, `Recibido en Almacén`, `En Almacén Local` | `Transit to local warehouse`, `Received at Warehouse`, `Local Warehouse`: W transporcie | W drodze do lokalnego magazynu obsługującego Twój rejon, a potem już w nim. |
+| `Tránsito a almacén local`, `Recibido en Almacén`, `En Almacén Local` | `Transit to local warehouse`, `Dotarła do oddziału przewoźnika`, `Local Warehouse`: W transporcie | W drodze do lokalnego magazynu obsługującego Twój rejon, a potem już w nim. |
 | `Listo para Asignación de Ruta` | `Ready for Route Assignment`: W transporcie | W pojemniku wysyłkowym, czeka na przydzielenie do trasy kuriera. |
-| `Repartidor Tiene el Paquete`, `En Reparto` | `Driver Has Package`, `In Delivery`: W doręczeniu | Kurier ma paczkę i jest na trasie. |
-| `Entregado al Destinatario`, `Entregado a Vecino`, `Entregado al Portero`, `Entregado en Buzón`, `Entregado en Recepción`, `Entregado a Compañero de Piso` | `Delivered to Recipient`, `Delivered to Neighbor` itd.: Dostarczona | Doręczona Tobie, sąsiadowi, portierowi, do skrzynki na listy, na recepcję albo współlokatorowi. |
+| `Repartidor Tiene el Paquete`, `En Reparto` | `Wydana do doręczenia`: W doręczeniu | Kurier ma paczkę i jest na trasie. |
+| `Entregado al Destinatario`, `Entregado a Vecino`, `Entregado al Portero`, `Entregado en Buzón`, `Entregado en Recepción`, `Entregado a Compañero de Piso` | `Dostarczona`, `Delivered to Neighbor` itd.: Dostarczona | Doręczona Tobie, sąsiadowi, portierowi, do skrzynki na listy, na recepcję albo współlokatorowi. |
 | `Entrega Citibox Iniciada` | `Citibox Delivery Initiated`: W doręczeniu | Kurier wiezie paczkę do skrytki Citibox. |
 | `Depositado en Citibox` | `Deposited in Citibox`: Do odbioru | Paczka leży w skrytce i czeka na Ciebie. |
 | `Retirado de Citibox` | `Retrieved from Citibox`: Dostarczona | Wyjęta ze skrytki. |
 | `Almacenamiento Citibox Expirado` | `Citibox Storage Expired`: Wymaga uwagi | Upłynął czas przechowywania w skrytce. |
 | `En Camino a Punto de Recogida`, potem `En Punto de Recogida` lub `Listo para Recoger` | `En Route to Pickup Store` (W transporcie), potem `At Pickup Store` lub `Ready for Pickup`: Do odbioru | W drodze do punktu odbioru, a następnie gotowa do odebrania na miejscu. |
-| `Destinatario Ausente`, `Primera Ausencia`, `Segunda Ausencia`, `Tiempo Insuficiente`, `Fuera de Horario` | `Recipient Absent`, `First Absence`, `Second Absence`, `Insufficient Time`, `Outside Delivery Hours`: Próba doręczenia | Nikogo nie było, zabrakło czasu albo kurier przyjechał poza godzinami doręczeń. |
+| `Destinatario Ausente`, `Primera Ausencia`, `Segunda Ausencia`, `Tiempo Insuficiente`, `Fuera de Horario` | `Próba doręczenia: adresat nieobecny`, `First Absence`, `Second Absence`, `Insufficient Time`, `Outside Delivery Hours`: Próba doręczenia | Nikogo nie było, zabrakło czasu albo kurier przyjechał poza godzinami doręczeń. |
 | `Dirección Incorrecta`, `Dirección Incompleta`, `Destinatario Desconocido` | `Incorrect Address`, `Incomplete Address`, `Unknown Recipient`: Próba doręczenia | Kurier nie mógł doręczyć pod podany adres: popraw go (patrz niżej). |
 | `Entrega Rechazada` | `Delivery Rejected`: Próba doręczenia | Odmówiono przyjęcia paczki przy drzwiach. |
 | `Potencialmente perdido` | `Under investigation`: Wymaga uwagi | Quick Rabbit sprawdza, gdzie jest paczka. Nadal może być w drodze. |
 | `Paquete perdido`, `No localizado` | `Lost Package`, `Not located`: Wymaga uwagi | Zaginiona lub nieznaleziona tam, gdzie powinna być. |
 | `Incidencia logística` | `Logistics incident`: Wymaga uwagi | Problem z dostawą. Notatka Quick Rabbit mówi „Puede solicitar el reembolso” (możesz poprosić o zwrot pieniędzy), podczas gdy zespół sprawdza sprawę. |
-| `Preparado para Devolución`, `Devolución tras intentos estándar`, `Devuelto al Remitente` | `Prepared for Return`, `Return after standard attempts`: W drodze powrotnej do nadawcy; `Returned to Sender`: Zwrócona nadawcy | Wraca do sklepu, np. po standardowych próbach doręczenia, a potem dotarła z powrotem do nadawcy. |
+| `Preparado para Devolución`, `Devolución tras intentos estándar`, `Devuelto al Remitente` | `Prepared for Return`, `Return after standard attempts`: W drodze powrotnej do nadawcy; `Zwrócona do nadawcy`: Zwrócona nadawcy | Wraca do sklepu, np. po standardowych próbach doręczenia, a potem dotarła z powrotem do nadawcy. |
 
 Część wpisów ma charakter wyłącznie informacyjny: `Cliente Solicitó Cambio de Dirección` (poprosiłeś o zmianę adresu), `No Se Pudo Contactar al Cliente` (Quick Rabbit nie mógł się z Tobą skontaktować), `Almacén - Esperando Gestión de Cliente` (zatrzymana w magazynie do czasu wyjaśnienia zdarzenia przez obsługę klienta). `Primer Intento de Entrega desde Almacén` mówi tylko o zaplanowaniu próby, nie o jej wyniku. Peek wyświetla te wpisy bez zmiany etapu przesyłki.
 
@@ -80,7 +80,7 @@ Formularz na stronie kontaktowej służy firmom pytającym o wycenę.
 
 [Peek](/) rozpoznaje numer Quick Rabbit po formacie: `PKG`, trzy cyfry, ośmiocyfrowa data i dziewięć cyfr albo dłuższy kod `PKG…ES…`, bez względu na wielkość liter czy spacje. Szesnastocyfrowy numer referencyjny `WT` sam w sobie nie wystarcza: Peek pyta Quick Rabbit i wyświetla „Quick Rabbit ma tę przesyłkę.”, gdy przewoźnik zna ten numer; jeśli nie, Peek pyta także usługi śledzenia i sprawdza dalej po dodaniu przesyłki. Numer referencyjny w innym formacie również możesz wkleić (Peek obsługuje ponad 5 500 przewoźników), nacisnąć „Zmień” i wybrać Quick Rabbit. Przy numerze referencyjnym Peek pokaże potem właściwy kod `PKG` pod opisem „Quick Rabbit śledzi przesyłkę pod numerem”. Działa także link śledzenia Quick Rabbit z parametrem `ref=`.
 
-Peek odczytuje bezpośrednio system śledzenia Quick Rabbit: status, historię w powyższych angielskich wpisach i godzinę doręczenia, liczone według czasu madryckiego i wyświetlane w strefie czasowej Twojego urządzenia. Quick Rabbit nie podaje nazw miejscowości, więc nie ma mapy. Peek nie przekazuje przesyłki do Citibox: etapy skrytkowe pochodzą z własnych wpisów Quick Rabbit.
+Peek odczytuje bezpośrednio system śledzenia Quick Rabbit: status, historię w powyższych wpisach i godzinę doręczenia, liczone według czasu madryckiego i wyświetlane w strefie czasowej Twojego urządzenia. Quick Rabbit nie podaje nazw miejscowości, więc nie ma mapy. Peek nie przekazuje przesyłki do Citibox: etapy skrytkowe pochodzą z własnych wpisów Quick Rabbit.
 
 Gdy masz przesyłkę otwartą w Peek albo w dniu doręczenia przy włączonych powiadomieniach, Peek sprawdza status do co 10 minut, a od 6:00 czasu madryckiego nawet co 2 minuty w dniu, w którym Quick Rabbit zeskanuje paczkę jako w doręczeniu, dopóki działa śledzenie Quick Rabbit (przez same usługi śledzenia co godzinę, co 3 godziny po dniu bez nowości i do co 15 minut tego dnia), a poza tym co godzinę. W dniu doręczenia po kilku godzinach bez nowości Peek sprawdza rzadziej. Po dwóch dniach bez nowych danych (po 12 godzinach, gdy przesyłka wciąż ma status „Zarejestrowana” lub „Przyjęta przez przewoźnika”) Peek sprawdza co godzinę, a po siedmiu dniach bez nowości przy statusie „Zarejestrowana” — co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu.
 

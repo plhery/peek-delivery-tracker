@@ -3,7 +3,7 @@ title: Chronopost Sendungsverfolgung: Paket aus Frankreich, Status
 description: Chronopost-Sendungsverfolgung für Pakete aus Frankreich: Nummernformate, französische Status übersetzt, DPD-Übergabe in Deutschland, Pickup-Fristen und Kontakt.
 slug: chronopost-sendungsverfolgung
 published: 2026-11-04
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Chronopost ist der Express-Paketdienst der französischen La Poste Groupe innerhalb von Geopost (zu der auch DPD gehört) und liefert laut La Poste Groupe in 230 Länder; nach Deutschland stellt DPD zu, wenn Chronopost für das Paket eine DPD-Paketnummer nennt. Füge deine Sendungsnummer oben ins Feld ein oder prüfe sie auf chronopost.fr, um die französischen Statusmeldungen und den zuständigen Zusteller zu sehen.
@@ -41,7 +41,7 @@ Chronopost schreibt seine Meldungen auf Französisch. Rechts steht die Stufe, di
 | `Colis non livré : client absent` | Der zustellende Partner hat dich nicht angetroffen. | „Zustellversuch“ |
 | `Colis mis à disposition au point de retrait` | Es liegt an einer Abholstelle für dich bereit. | „Abholbereit“ |
 | `Colis remis au destinataire au point de retrait` | Du hast es an der Abholstelle abgeholt. | „Zugestellt“ |
-| `Colis en retour expéditeur` | Es geht zurück an den Shop. | „Handlungsbedarf“ |
+| `Colis en retour expéditeur` | Es geht zurück an den Shop. | „Rücksendung läuft“ |
 | `Livraison effectuée` | Das Paket ist zugestellt. | „Zugestellt“ |
 
 `Livraison reportée de 24h` (etwa nach einer Fehlleitung, zur Prüfung der Adresse oder weil ein Betrieb geschlossen hat) heißt nicht, dass das Paket verloren ist. `Destinataire informé par SMS ou mail` und `Instruction de livraison reçue` halten nur eine Benachrichtigung an dich oder deine Anweisung fest: Das Paket hat sich nicht bewegt, und Peeks Stufe bleibt, wie sie war. Folgt `Livraison effectuée` auf `Colis en retour expéditeur`, ist das Paket wieder beim Shop, nicht bei dir: Peek zeigt dann „Zurück an Absender“, auch wenn die Zeile im Verlauf „Zugestellt“ heißt. Mehr in [Sendungsstatus erklärt](guide:tracking-statuses).

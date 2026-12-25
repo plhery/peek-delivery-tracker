@@ -3,7 +3,7 @@ title: Urmărire Ekart: coduri, statusuri și RTO explicate
 description: Urmărește un colet Ekart Logistics în India: format ID de 14 caractere, ce înseamnă InscannedAtDH, undelivered_attempted și RTO și contact.
 slug: ekart-urmarire-colet
 published: 2026-12-05
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Urmărește un colet Ekart (eKart Logistics) în India lipind ID-ul de urmărire de 14 caractere (trei litere, `C`, `P` sau `R` și zece cifre — precum `FMPP…`) în caseta de mai sus sau pe ekartlogistics.in. Folosește ID-ul de urmărire (nu numărul de comandă al magazinului) din mesajul de expediere al vânzătorului. Dacă urmărirea arată `InscannedAtDH`, coletul tău este la hubul de livrare înainte să iasă pe traseu; `ShipmentRtoConfirmed` sau `Marked RTO` înseamnă retur la vânzător — contactează mai întâi magazinul sau platforma, deoarece Ekart nu publică un număr de telefon pentru destinatari.
@@ -42,9 +42,9 @@ Sistemul Ekart listează fiecare scanare cu dată, oră și oraș. Unele linii s
 | `undelivered_unattempted` | Cursa de livrare s-a încheiat fără o încercare. | "Delivery attempted" |
 | `Unsuccessful` și un motiv, precum `Unsuccessful Unable to attempt delivery due to operational issues` sau `Unsuccessful Undelivered. (Rescheduled to: …)` | Cursa de livrare a zilei s-a încheiat fără livrare, exprimat în cuvinte. O dată după `Rescheduled to:` este ziua următoarei încercări. O linie `Unsuccessful` despre ridicare nu este citită astfel. | "Delivery attempted" |
 | `PickupCancel` | Ridicarea a fost anulată înainte ca coletul să intre în rețeaua Ekart. | "Needs attention" |
-| `ShipmentRtoConfirmed` | Returul către vânzător (RTO) este confirmat: coletul se întoarce. | "Needs attention" |
-| `Marked RTO: ORDER_REJECT` | În cuvinte, după curse fără livrare: coletul este marcat pentru retur la vânzător, cu motivul după două puncte. Liniile următoare arată drumul înapoi. | "Needs attention" |
-| `RtoExpected`, `RtoReceived`, `ReturnInscanned` | Pe drum înapoi către vânzător. | "In transit" |
+| `ShipmentRtoConfirmed` | Returul către vânzător (RTO) este confirmat: coletul se întoarce. | "Return in progress" |
+| `Marked RTO: ORDER_REJECT` | În cuvinte, după curse fără livrare: coletul este marcat pentru retur la vânzător, cu motivul după două puncte. Liniile următoare arată drumul înapoi. | "Return in progress" |
+| `RtoExpected`, `RtoReceived`, `ReturnInscanned` | Pe drum înapoi către vânzător. | "Return in progress" |
 
 **RTO.** Peek citește `ShipmentRtoConfirmed`, o linie `Marked RTO` sau orice linie al cărei cod începe cu `Rto` ori `Return` drept începutul returului la vânzător: acea linie și fiecare linie ulterioară sunt pe drumul de întoarcere. `InscannedAtDH` înseamnă atunci hubul vânzătorului, nu al tău, iar un `Delivered` ulterior înseamnă că coletul a ajuns la vânzător: Peek îl afișează ca "Returned to sender", nu "Delivered". Mai multe în [ce înseamnă statusurile de urmărire](guide:tracking-statuses).
 

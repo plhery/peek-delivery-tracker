@@ -20,7 +20,7 @@ Diez cifras encajan también con otros transportistas, como [DHL eCommerce Iberi
 
 ## Estados de GLS: qué significa cada uno
 
-El seguimiento de GLS sale en español o en inglés, según el idioma que elijas. Estos son sus textos en inglés, los que verás en Peek, en el orden en que suele encontrarlos un paquete, con el nombre que les da la ayuda de GLS en español cuando lo hay:
+El seguimiento de GLS sale en español o en inglés, según el idioma que elijas. Estos son sus textos en inglés, en el orden en que suele encontrarlos un paquete, con el nombre que les da la ayuda de GLS en español cuando lo hay:
 
 | GLS dice (en inglés) | Qué significa para ti |
 | --- | --- |

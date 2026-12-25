@@ -26,7 +26,7 @@ Ha az „Érvénytelen küldeményazonosító” üzenetet kapja, ellenőrizze, 
 
 ## Mit jelentenek a Magyar Posta státuszai?
 
-Peek a Magyar Posta saját, magyar nyelvű státuszait mutatja. A gyakoribbak nagyjából abban a sorrendben, ahogy a csomag útja során előkerülnek:
+A Magyar Posta gyakoribb státuszai nagyjából abban a sorrendben, ahogy a csomag útja során előkerülnek:
 
 | A Magyar Posta státusza | Mit jelent Önnek? |
 | --- | --- |

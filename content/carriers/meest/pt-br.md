@@ -27,7 +27,7 @@ Atenção: a caixa de busca em us.meest.com, ca.meest.com e uk.meest.com aceita 
 
 ## Status de rastreamento da Meest e o que significam
 
-t.meest-group.com exibe as etapas apenas em ucraniano; a caixa de rastreamento dos sites da Meest nos EUA, Canadá e Reino Unido abre em inglês. Estes são os textos em inglês também enviados pelo rastreador da Meest e exibidos pelo Peek, na ordem em que a encomenda passa por eles:
+t.meest-group.com exibe as etapas apenas em ucraniano; a caixa de rastreamento dos sites da Meest nos EUA, Canadá e Reino Unido abre em inglês. Estes são os textos em inglês também enviados pelo rastreador da Meest, na ordem em que a encomenda passa por eles:
 
 | A Meest diz | O que significa para você |
 | --- | --- |

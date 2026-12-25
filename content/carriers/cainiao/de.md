@@ -3,7 +3,7 @@ title: Cainiao Sendungsverfolgung: Nummern, Status und Kontakt
 description: AliExpress-Paket mit Cainiao verfolgen: welche Nummern dazugehören, was die englischen Status bedeuten und wen du in Deutschland, Österreich und der Schweiz fragst.
 slug: cainiao-sendungsverfolgung
 published: 2026-10-11
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Cainiao ist die Logistiksparte der Alibaba-Gruppe und verschickt Pakete über Grenzen hinweg, für Händler auf Plattformen wie AliExpress. Seine Tracking-Seite [global.cainiao.com](https://global.cainiao.com/) verfolgt nur Cainiao- und AliExpress-Pakete: Gib die Nummer dort ein oder füg sie oben ins Feld ein. Bei AliExpress steht sie in der Bestellung, laut AliExpress-Hilfe unter „My Orders“ und dann „Tracking“.
@@ -25,7 +25,7 @@ Cainiaos Sendungsverfolgung kennt noch andere Formen, etwa AP mit 14 Ziffern. Wo
 
 ## Cainiao Sendungsverfolgung: was die Status bedeuten
 
-Die Tracking-Seite lässt sich über den Sprachknopf oben rechts auf Deutsch umstellen, doch die Übersetzung ist lückenhaft: Nur 46 der 88 Texte sind übersetzt, der Rest erscheint auf Englisch, und manche Beschriftungen sind schlicht falsch übersetzt. Ob Cainiao auch die einzelnen Scans übersetzt, ließ sich nicht prüfen. Hier stehen sie so, wie Cainiao sie auf Englisch schreibt (so zeigt sie auch Peek), ungefähr in der Reihenfolge, in der ein Paket sie erreicht:
+Die Tracking-Seite lässt sich über den Sprachknopf oben rechts auf Deutsch umstellen, doch die Übersetzung ist lückenhaft: Nur 46 der 88 Texte sind übersetzt, der Rest erscheint auf Englisch, und manche Beschriftungen sind schlicht falsch übersetzt. Ob Cainiao auch die einzelnen Scans übersetzt, ließ sich nicht prüfen. Hier stehen sie so, wie Cainiao sie auf Englisch schreibt, ungefähr in der Reihenfolge, in der ein Paket sie erreicht:
 
 | Cainiao schreibt | Was es für dich heißt |
 | --- | --- |
@@ -83,7 +83,7 @@ Die Nummern auf Cainiaos chinesischer Seite sind für Kunden in China und für H
 
 Manchmal gibt dir AliExpress schon die Nummer des Paketdiensts vor Ort, etwa eine SDA-Nummer für ein Paket nach Italien, während Cainiao das Paket noch hat. Bei einigen dieser Formen fragt Peek Cainiao neben diesem Paketdienst ab. Kennen beide die Nummer, legt Peek das Paket unter „AliExpress / Cainiao“ ab, wo die Scans von vor der Grenze stehen, und fragt für die letzte Meile auch den Paketdienst vor Ort: Seine Scans kommen in den Verlauf, sobald er das Paket meldet.
 
-Solange du das Paket geöffnet hast oder am Zustelltag mit aktivierten Mitteilungen, schaut es bis zu alle 30 Minuten nach, auch während der Zustellung (nach einer fehlgeschlagenen Abfrage erst nach einer Stunde); sonst stündlich. Es zeigt jeden Scan auf einer Karte und kann dir Mitteilungen schicken, für jeden Scan, nur für wichtige Schritte oder nur am Liefertag. Übernimmt ein anderer Paketdienst die Zustellung, richtet sich Peek nach dem Takt dessen, der das Paket zustellt. Kommt zwei Tage lang nichts Neues (solange das Paket noch „Etikett erstellt“ oder „Beim Paketdienst eingegangen“ zeigt, schon nach 12 Stunden), schaut Peek nur noch stündlich nach, und nach sieben Tagen ohne Neuigkeiten auf „Etikett erstellt“ alle 6 Stunden. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Du siehst Status und Verlauf auf Englisch, den Ort eines Scans, wenn Cainiao einen nennt, die voraussichtliche Zustellung als Zeitfenster von Tagen, wenn Cainiao eines angibt, die Zustellzeit und die Nummer des Paketdiensts vor Ort, wenn Cainiao sie veröffentlicht. Cainiao kontaktieren oder etwas reklamieren kann es nicht für dich.
+Solange du das Paket geöffnet hast oder am Zustelltag mit aktivierten Mitteilungen, schaut es bis zu alle 30 Minuten nach, auch während der Zustellung (nach einer fehlgeschlagenen Abfrage erst nach einer Stunde); sonst stündlich. Es zeigt jeden Scan auf einer Karte und kann dir Mitteilungen schicken, für jeden Scan, nur für wichtige Schritte oder nur am Liefertag. Übernimmt ein anderer Paketdienst die Zustellung, richtet sich Peek nach dem Takt dessen, der das Paket zustellt. Kommt zwei Tage lang nichts Neues (solange das Paket noch „Etikett erstellt“ oder „Beim Paketdienst eingegangen“ zeigt, schon nach 12 Stunden), schaut Peek nur noch stündlich nach, und nach sieben Tagen ohne Neuigkeiten auf „Etikett erstellt“ alle 6 Stunden. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Du siehst Status und Verlauf, den Ort eines Scans, wenn Cainiao einen nennt, die voraussichtliche Zustellung als Zeitfenster von Tagen, wenn Cainiao eines angibt, die Zustellzeit und die Nummer des Paketdiensts vor Ort, wenn Cainiao sie veröffentlicht. Cainiao kontaktieren oder etwas reklamieren kann es nicht für dich.
 
 ## Fragen zur Cainiao Sendungsverfolgung
 

@@ -3,7 +3,7 @@ title: Suivi E24 (Metro Supply Chain) : colis au Canada et aide
 description: Suis un colis E24 (Metro Supply Chain) au Canada : références de suivi, services de livraison, étapes Peek, assistance colis et siège à Montréal.
 slug: suivi-e24metro-ca
 published: 2026-11-24
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 **E24** (*Metro E24*, *Metro E24 Solutions*) est un transporteur canadien de livraison. Peek le répertorie également sous les noms de **Metro Supply Chain**, une entreprise de logistique tierce partie (3PL) basée à Montréal dont le site propre n’emploie pas le nom E24 ([metroscg.com](https://www.metroscg.com/)). Metro Supply Chain exploite 190 sites depuis 6 pays, dispose de 22,5 millions de pieds carrés d’entrepôts et réalise 7 millions de livraisons du dernier kilomètre par an en Amérique du Nord ; ses services couvrent le traitement e-commerce et direct-to-consumer, *White Glove Delivery*, *Last-Mile Delivery*, *Time Critical Logistics* et *Reverse Logistics*. Colle ton numéro E24 à 14 caractères ci-dessus, avec ou sans tiret ; si Peek ne propose pas E24, sélectionne-le toi-même.
@@ -25,7 +25,7 @@ D’après [Metro Supply Chain](https://www.metroscg.com/) :
 
 ## Ce que signifient les étapes de suivi E24
 
-E24 ne publie pas de liste de ses statuts de suivi. Peek lit le propre suivi d’E24, et des services de suivi lorsqu’il ne répond pas ; les scans conservent donc leurs libellés, et Peek attribue à chaque scan l’étape qui y correspond.
+E24 ne publie pas de liste de ses statuts de suivi. Peek lit le propre suivi d’E24, et des services de suivi lorsqu’il ne répond pas, et attribue à chaque scan l’étape qui y correspond.
 
 ## Colis E24 retardé, manqué ou introuvable
 

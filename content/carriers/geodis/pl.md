@@ -3,7 +3,7 @@ title: Śledzenie przesyłek GEODIS: numer 1G, statusy i kontakt
 description: Jak śledzić przesyłkę GEODIS z numerem 1G (a kiedy wybrać GEODIS Polska): co oznaczają francuskie statusy, zmiana terminu dostawy, odbiór i kontakt.
 slug: geodis-sledzenie
 published: 2026-11-17
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 GEODIS to francuska grupa transportowo-logistyczna, od 2008 roku należąca w 100% do państwowych kolei francuskich SNCF. Ten przewodnik dotyczy francuskiej i europejskiej sieci paczkowo-paletowej GEODIS (*Distribution & Express*), w której numery śledzenia zaczynają się od `1G`: taką przesyłkę sprawdzisz bez logowania w strefie odbiorcy (*Espace destinataire*) pod adresem [espace-client.geodis.com/services/destinataires/](https://espace-client.geodis.com/services/destinataires/) albo wklejając numer w pole powyżej. Jeśli natomiast twój numer zaczyna się od `PL` i 16 cyfr (dawny Pekaes, Strefa Klienta), przejdź do przewodnika [GEODIS Polska](carrier:geodis-pl). Portal *Mon espace GEODIS* służy nadawcom posiadającym konto.
@@ -28,7 +28,7 @@ Ogólna wyszukiwarka [Śledź swoją przesyłkę na geodis.com](https://geodis.c
 
 *Espace destinataire* otwiera się po francusku i pozwala przełączyć język na angielski, hiszpański lub włoski (polskiej wersji językowej nie ma). Pokazuje czteroetapową oś czasu z podświetlonym bieżącym krokiem oraz – gdy dostępne są datowane skany – historię transportu (*Historique d'acheminement*) wraz z oddziałem GEODIS każdego skanu. Niektóre przesyłki wyświetlają wyłącznie samą oś czasu.
 
-Ponieważ Peek pobiera francuską wersję śledzenia GEODIS, w historii zobaczysz oryginalne opisy po francusku (pierwsza kolumna); obok podajemy angielskie nazwy czterech głównych kroków na stronie GEODIS:
+Peek pobiera francuską wersję śledzenia GEODIS (pierwsza kolumna); obok podajemy angielskie nazwy czterech głównych kroków na stronie GEODIS:
 
 | GEODIS (francuski) | Wersja angielska GEODIS | Co to dla ciebie znaczy |
 | --- | --- | --- |
@@ -89,7 +89,7 @@ Dla odbiorców przesyłek `1G` GEODIS nie publikuje numeru telefonu (numery tele
 
 Wklej numer `1G` w [Peek](/), a Peek od razu rozpozna GEODIS, bo żaden inny przewoźnik nie używa tego prefiksu. Peek przyjmuje także linki do `espace-client.geodis.com/services/destinataires/` (z `noSuivi=`, `trackingNumber=` lub `#/.../suivi/...`), linki do `espace-client.france-express.com/#/.../suivi/...` oraz link `edesti.com/1G…` lub pełną treść SMS-a od GEODIS zawierającą numer `1G`. 14-cyfrowego numeru przesyłki Peek nie śledzi jako GEODIS; użyj kodu `1G` (natomiast numery `PL` z 16 cyframi Peek kieruje do [GEODIS Polska](carrier:geodis-pl)).
 
-Peek odczytuje francuskie śledzenie GEODIS, wyświetla oryginalne francuskie opisy (przy czym `Livraison effectuée` pokazuje jako „Dostarczona”) i zaznacza na mapie oddział GEODIS każdego skanu. Godziny odczytuje według czasu paryskiego i przelicza na strefę czasową twojego urządzenia, pokazując też przewidywaną datę doręczenia, nadawcę i wagę. Jeśli najnowszy skan informuje o nieudanej próbie doręczenia, problemie, zwrocie lub gotowości do odbioru, ma on pierwszeństwo przed krokiem na osi czasu; gdy GEODIS zwraca same kroki bez datowanych skanów, Peek zapisuje czas pierwszego odczytu danego statusu. Przesyłki starsze niż 12 miesięcy traktuje jako nieznalezione.
+Peek odczytuje francuskie śledzenie GEODIS, wyświetla każdy etap i zaznacza na mapie oddział GEODIS każdego skanu. Godziny odczytuje według czasu paryskiego i przelicza na strefę czasową twojego urządzenia, pokazując też przewidywaną datę doręczenia, nadawcę i wagę. Jeśli najnowszy skan informuje o nieudanej próbie doręczenia, problemie, zwrocie lub gotowości do odbioru, ma on pierwszeństwo przed krokiem na osi czasu; gdy GEODIS zwraca same kroki bez datowanych skanów, Peek zapisuje czas pierwszego odczytu danego statusu. Przesyłki starsze niż 12 miesięcy traktuje jako nieznalezione.
 
 Gdy masz przesyłkę otwartą na ekranie albo w dniu doręczenia przy włączonych powiadomieniach, Peek sprawdza status do każdych 10 minut, a do każdych 2 minut od 6:00 czasu lokalnego, gdy paczka jest w doręczeniu i odpowiada własny system GEODIS; w pozostałym czasie co godzinę – tak samo po dwóch dniach bez nowego skanu lub po 12 godzinach na etapie „Zarejestrowana” bądź „Przyjęta przez przewoźnika”, a po siedmiu dniach bez nowości na etapie „Zarejestrowana” co 6 godzin. W dniu doręczenia po kilku godzinach bez nowości Peek sprawdza rzadziej. Gdy odpowiadają wyłącznie zewnętrzne serwisy śledzące, sprawdza co godzinę, co 3 godziny po dobie bez nowego skanu i do każdych 15 minut w dniu dostawy, o ile masz przesyłkę otwartą lub włączone powiadomienia. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Powiadomienia możesz ustawić na „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. Peek nie zmienia terminu dostawy – zrobisz to w *Espace destinataire*.
 

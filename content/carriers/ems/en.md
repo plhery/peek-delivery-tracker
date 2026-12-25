@@ -3,7 +3,7 @@ title: EMS tracking: S10 item numbers, statuses & postal help
 description: Track an international EMS (Express Mail Service) parcel: 13-character E-prefix S10 numbers, UPU customs and delivery scan meanings, delays and local post help.
 slug: ems-tracking
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-26
 ---
 
 **EMS** (*Express Mail Service*) is the international postal express service for documents and merchandise. The **Universal Postal Union (UPU)** created the **EMS Cooperative** ([ems.post](https://www.ems.post/en)) to develop it; the Cooperative counted 179 members in June 2026. Rather than operating its own aircraft or vans, EMS connects designated national postal operators worldwide — such as [Japan Post](carrier:japan-post), [China Post](carrier:china-post), [Korea Post](carrier:korea-post), [USPS](carrier:usps), [Royal Mail](carrier:royal-mail), [La Poste](carrier:la-poste), [Poste Italiane](carrier:poste-italiane) and [Australia Post](carrier:australia-post) — so express documents and merchandise move under one standardized 13-character identifier. You can look up an item on the global EMS tracker at [items.ems.post](https://items.ems.post/) or paste your EMS item number into the box above.
@@ -31,7 +31,7 @@ The EMS Cooperative public tracking table at [items.ems.post](https://items.ems.
 | `Released from export customs and security` | Cleared export screening and ready for international dispatch. | "In transit" |
 | `Export cancelled` | Export dispatch was cancelled or returned prior to leaving the origin country; contact the sender. | "Needs attention" |
 | `Arrived at destination import office`, `Departed from destination import office` | Landed in the destination country's international exchange centre or left it for domestic sorting. | "In transit" |
-| `Held at destination import office`, `Presented to import customs` | Held at the border exchange office or presented to destination import customs. | "At customs" |
+| `Held at destination import office`, `Presented to import customs` | Held at the border exchange office or presented to destination import customs. | "At customs" (`Held at destination import office`: "In transit") |
 | `Released from import customs` | Cleared destination customs and handed to the domestic postal network. | "In transit" |
 | `Arrived at sorting center`, `Arrived at post office` | Moving through the destination post's domestic hubs or reached the local delivery post office. | "In transit" |
 | `Out for delivery` | Out with the local postal carrier or EMS courier for final delivery. | "Out for delivery" |

@@ -21,7 +21,7 @@ Sam format nie przesądza jeszcze o ZTO International: 14-cyfrowych numerów uż
 
 ## Co oznaczają statusy śledzenia ZTO International
 
-Każdy skan ma wiersz po chińsku i zazwyczaj wersję angielską, którą wyświetla Peek.
+Każdy skan ma wiersz po chińsku i zazwyczaj wersję angielską.
 
 **Przesyłki z Chin.** Wpisy po odprawie eksportowej pochodzą z sieci ZTO w Kambodży:
 

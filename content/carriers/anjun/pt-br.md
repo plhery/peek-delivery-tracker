@@ -34,7 +34,7 @@ Nas compras vindas da China, o rastreamento costuma começar com mensagens em in
 | `Objeto saiu para entrega ao destinatário` | O entregador saiu com o pacote para entrega hoje no seu endereço. | "Saiu para entrega" |
 | `A entrega falhou` (por exemplo `Cliente ausente` ou `Endereço fora da rota`) | A entrega não pôde ser concluída naquele dia (ausência no local ou endereço fora de rota). | "Tentativa de entrega" |
 | `A entrega falhou: Pacote não pertence à Base` | Erro de triagem: o pacote foi enviado para a base errada e será redirecionado internamente. | "Em trânsito" |
-| `O pacote está a caminho do centro de trânsito para devolução.` | O pacote voltou a um centro de trânsito depois de entregas sem sucesso. Ele ainda pode sair para entrega de novo. | "Precisa de atenção" |
+| `O pacote está a caminho do centro de trânsito para devolução.` | O pacote voltou a um centro de trânsito depois de entregas sem sucesso. Ele ainda pode sair para entrega de novo. | "Devolução em andamento" |
 | `O pacote foi assinado`, `Objeto entregue ao destinatário` | Entrega registrada como concluída. | "Entregue" |
 
 Atenção: `Objeto chegou ao ponto de entrega` indica que o pacote chegou à base operacional de entregas da Anjun na sua região — e não a uma loja para você retirar. Aguarde `Objeto saiu para entrega ao destinatário`.

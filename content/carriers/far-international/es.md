@@ -3,7 +3,7 @@ title: Seguimiento FAR International: números, estados y contacto
 description: Seguimiento de FAR International (泛远国际) desde China: código FAR…YQ, significado de cada estado, número de última milla, aduanas UE (3 € y 2 €) y contacto.
 slug: seguimiento-far-international
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 FAR International (泛远国际, FAR International Logistics), fundada en 2004 en Hangzhou (China), gestiona envíos transfronterizos para tiendas online y marketplaces como Temu, TikTok y SHEIN: recoge e inspecciona los paquetes en China y confía el vuelo, las aduanas y el reparto final a operadores locales. Pega tu código `FAR…YQ` en el cuadro de arriba o consúltalo en la [página Track and Trace de FAR](https://www.far800.com/en/logistics) para seguir cada etapa y ver el número de última milla.
@@ -25,7 +25,7 @@ En Peek las minúsculas, espacios y guiones no importan. El buscador de FAR requ
 
 ## Estados de seguimiento de FAR International explicados
 
-Los registros de almacén y vuelo de FAR suelen venir en chino seguido de inglés, como `仓库收到包裹 Arrived at Warehouse`: Peek conserva la parte inglesa. Los pasos posteriores pueden aparecer solo en inglés o solo en chino. Cada línea incluye hora y lugar, y el tracker de FAR tiene una columna de zona horaria. Los estados habituales, en orden:
+Los registros de almacén y vuelo de FAR suelen venir en chino seguido de inglés, como `仓库收到包裹 Arrived at Warehouse`: Peek lee la parte inglesa. Los pasos posteriores pueden aparecer solo en inglés o solo en chino. Cada línea incluye hora y lugar, y el tracker de FAR tiene una columna de zona horaria. Los estados habituales, en orden:
 
 | Qué dice FAR | Qué significa para ti | Qué muestra Peek |
 | --- | --- | --- |

@@ -3,7 +3,7 @@ title: Jumppoint 国际快递查询：JP 单号、香港跨境时效与客服
 description: 查询 Jumppoint International Express 香港跨境国际包裹：JP 14 位单号规则、空运清关轨迹、东南亚与欧美时效及 WhatsApp 客服。
 slug: jumppoint-international-chaxun
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-26
 ---
 
 **Jumppoint International Express** 是香港电商物流科技公司 **Jumppoint Logistics Technologies Limited**（2020 年创立于香港，其网站 [jumppoint.io/en/home](https://www.jumppoint.io/en/home)）旗下的跨境国际包裹部门。依托自研路由平台 *jumppoint.ai*，Jumppoint 将香港发出的跨境电商包裹运往东南亚、台湾地区、欧盟、美国和加拿大等全球 125 个以上城市与地区。国际快件使用专属追踪门户 [int-tracking.jumppoint.io](https://int-tracking.jumppoint.io/)（与 Jumppoint 香港本地快递查询系统分开），你也可以直接将 `JP` 单号粘贴到上方查询框中。
@@ -63,7 +63,7 @@ Jumppoint 国际查询系统返回中英文双语里程碑标签，而不使用�
 
 在 [Peek](/) 输入 14 位 `JP` 国际单号（如虚构示例 `JPHK4829173605` 或 `JPUS7391846208`）时，Jumppoint International Express 是唯一匹配候选，Peek 会自动查询并在返回记录后显示“Jumppoint International Express 有这个包裹的记录。”；Peek 也能直接识别粘贴的 `int-tracking.jumppoint.io/?q=` 追踪链接。如需手动选择，可在添加时点击“更换”或在包裹页点击“更换快递公司”（搜索“Jumppoint International”或“Jumppoint國際快遞”均可找到）。
 
-Peek 读取 Jumppoint 国际追踪接口后，会展示对应阶段（“已生成面单”、“已揽收”、“运输中”、“派送中”、“已签收”，以及当扫描文案指向其他阶段时的对应状态）和英文扫描标签。Jumppoint 每条扫描均附带 UTC 时区偏移，Peek 会自动换算为你设备的本地时间。Jumppoint 国际查询接口不提供扫描地点，也不提供预计送达日期、重量、签收人姓名或目的国本地快递单号。
+Peek 读取 Jumppoint 国际追踪接口后，会展示对应阶段（“已生成面单”、“已揽收”、“运输中”、“派送中”、“已签收”，以及当扫描文案指向其他阶段时的对应状态）和每条扫描。Jumppoint 每条扫描均附带 UTC 时区偏移，Peek 会自动换算为你设备的本地时间。Jumppoint 国际查询接口不提供扫描地点，也不提供预计送达日期、重量、签收人姓名或目的国本地快递单号。
 
 在打开包裹页面或预计派送当天开启提醒时，只要 Jumppoint 网站追踪接口正常响应，Peek 最高每 10 分钟检查一次；在 Jumppoint 扫出 `Out For Last Mile Delivery` 的当天，自最新扫描所在地早上 6 点起每 5 分钟检查一次（每次查询都需打开浏览器）；其余时间每小时检查一次。若停留在“已生成面单”或“已揽收”满 12 小时，或连续两天无新动态，会转为每小时检查一次；停留在“已生成面单”满七天后降为每 6 小时一次。当 Jumppoint 网站无响应、Peek 仅通过第三方追踪服务跟进时，Peek 每小时检查一次，静默满一天后改为每 3 小时一次，在派送当天打开页面或开启提醒时最高每 15 分钟检查一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。
 

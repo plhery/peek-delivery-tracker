@@ -80,7 +80,7 @@ Kun pidät paketin auki tai sen toimituspäivänä ilmoitusten ollessa päällä
 
 ### Miten seuraan GOFO Italy -pakettia GFIT- tai CIIT-numerolla?
 
-Liitä `GFIT`- tai `CIIT`-numerosi (13 tai 14 numeroa) yllä olevaan kenttään tai syötä se osoitteessa gofo.com. Peek näyttää toimitusvaiheen säilyttäen GOFO:n italiankieliset skannausrivit — esimerkiksi `Il corriere è fuori per la consegna` tarkoittaa, että paketti on jakelussa kuriirin mukana.
+Liitä `GFIT`- tai `CIIT`-numerosi (13 tai 14 numeroa) yllä olevaan kenttään tai syötä se osoitteessa gofo.com. Peek näyttää toimitusvaiheen ja jokaisen skannauksen. GOFO:n `Il corriere è fuori per la consegna` tarkoittaa, että paketti on jakelussa kuriirin mukana.
 
 ### Onko GOFO Express Italy sama kuin CIRRO Parcel Italy?
 

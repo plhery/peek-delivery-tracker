@@ -26,20 +26,20 @@ Gli spazi non contano in Peek.
 
 ## Stati di tracciamento STO Express spiegati
 
-Ogni scansione nel tracciamento STO ha un tipo in cinese, un orario sull’ora cinese (UTC+8) e la sede STO che l’ha registrata. Peek mostra la maggior parte di questi tipi in inglese:
+Ogni scansione nel tracciamento STO ha un tipo in cinese, un orario sull’ora cinese (UTC+8) e la sede STO che l’ha registrata. Ecco come Peek mostra questi tipi:
 
 | Scansione STO | In Peek | Stato in Peek | Cosa significa per te |
 | --- | --- | --- | --- |
-| `收件` | `Picked up` | Preso in carico | STO ha ritirato il pacco dal mittente. |
-| `发件` | `Departed`, seguito da `for` e dal centro successivo quando STO lo indica | In transito | Ha lasciato una sede STO verso la successiva. |
-| `到件` | `Arrived` | In transito | Arrivato a un centro di smistamento o filiale. |
+| `收件` | «Ritirato dal corriere» | Preso in carico | STO ha ritirato il pacco dal mittente. |
+| `发件` | «Ha lasciato una sede del corriere», o «In viaggio verso la sede successiva» quando STO la indica | In transito | Ha lasciato una sede STO verso la successiva. |
+| `到件` | «Arrivato in una sede del corriere» | In transito | Arrivato a un centro di smistamento o filiale. |
 | `派件` | «In consegna» | In consegna | Un corriere lo ha in consegna. |
-| `驿站代收` | `At a parcel station for collection` | Pronto per il ritiro | Una stazione pacchi (`驿站`) lo ha preso in custodia per te. Vai a ritirarlo. |
-| `柜机代收` | `In a parcel locker for collection` | Pronto per il ritiro | Si trova in un locker automatico. Vai a ritirarlo. |
+| `驿站代收` | «Pronto per il ritiro» | Pronto per il ritiro | Una stazione pacchi (`驿站`) lo ha preso in custodia per te. Vai a ritirarlo. |
+| `柜机代收` | «Pronto per il ritiro in un locker» | Pronto per il ritiro | Si trova in un locker automatico. Vai a ritirarlo. |
 | `客户签收` | «Consegnato» | Consegnato | Qualcuno ha firmato. STO registra questo stato anche quando firma una stazione o un locker. |
 | `签收` | «Consegnato» | Consegnato | Firmato. |
 
-Alcune scansioni restano in cinese. Un tipo che indica un reso (`退回` o `退件`) appare come `Return to the sender started` («Da controllare»). Le scansioni di consegna successive riguardano il rientro: `Out for delivery back to the sender`, `In a parcel locker or station on its way back` e `Returned to the sender`.
+Alcune scansioni restano in cinese. Un tipo che indica un reso (`退回` o `退件`) appare come `Return to the sender started` («Restituzione in corso»). Le scansioni di consegna successive riguardano il rientro: `Out for delivery back to the sender`, `In a parcel locker or station on its way back` e «Restituito al mittente».
 
 **Inviato a uno spedizioniere?** Allora `签收` significa che il magazzino dello spedizioniere ha firmato per ricezione e il tratto di STO è concluso. Da lì subentra il codice dello spedizioniere.
 

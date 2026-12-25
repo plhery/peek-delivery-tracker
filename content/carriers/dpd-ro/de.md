@@ -90,7 +90,7 @@ DPD gibt nicht an, ob Mitarbeitende Englisch oder Deutsch sprechen.
 
 Füge die 11-stellige AWB in [Peek](/) ein. Da weitere Paketdienste dieses Format nutzen, fragt Peek nach deinem Land (Geräteregion oder im Web dein Verbindungsland) die wahrscheinlichen ab. Es fragt zuerst die anderen Paketdienste und Tracking-Dienste, dann DPD Romania, und zeigt „DPD Romania hat dieses Paket.“, sobald DPD die Nummer kennt. Siehst du „noch nicht gefunden · Peek prüft weiter“, tippe auf „Ändern“ und wähle DPD Romania (auch „DPD România“, „DPD RO“ oder „Dynamic Parcel Distribution“), oder nutze „Paketdienst ändern“ bei einem gespeicherten Paket. Füge sie in jedem Fall ein: Peek verfolgt über 5500 Paketdienste. Links von tracking.dpd.ro oder services.dpd.ro/tracking mit `shipmentNumber=` sowie dpdgroup.com/ro/ oder dpd.com/ro/ mit `parcelNumber=` funktionieren ebenfalls.
 
-Peek ruft DPDs englisches Tracking ab und zeigt den Status, den Verlauf in DPDs Wortlaut mit Ort (und Land) jedes Scans, das erwartete Lieferdatum unterwegs, mit dem Zeitfenster, wenn DPDs Predict-Nachricht eines nennt, sowie die Zustellzeit. Gewicht und Absender liefert DPD nicht.
+Peek ruft DPDs englisches Tracking ab und zeigt den Status, den Verlauf mit Ort (und Land) jedes Scans, das erwartete Lieferdatum unterwegs, mit dem Zeitfenster, wenn DPDs Predict-Nachricht eines nennt, sowie die Zustellzeit. Gewicht und Absender liefert DPD nicht.
 
 Übergibt DPD ein Paket für die letzte Meile an ACS Courier (z. B. nach Zypern), nennt es ACS und die ACS-Nummer. Hat diese Nummer zehn Ziffern wie ACS-Belege, fragt Peek mit ihr bei ACS nach und wechselt zu ACS, sobald ein mindestens ebenso aktueller Scan vorliegt. Bis dahin oder bei anderem Format folgt Peek DPD, und die Karte nennt ACS samt Nummer bereits.
 
@@ -108,7 +108,7 @@ Solange das Paket in Peek geöffnet ist, oder an seinem Zustelltag mit aktiven B
 
 ### Kann ich ein DPD-Romania-Paket auf Englisch verfolgen?
 
-Ja. Der DPD-Tracker hat eine englische Oberfläche, und Peek zeigt DPDs englische Wortlaute.
+Ja. Der DPD-Tracker hat eine englische Oberfläche.
 
 ### Wie lautet die Telefonnummer von DPD Romania?
 

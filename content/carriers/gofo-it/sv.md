@@ -80,7 +80,7 @@ Medan du har paketet öppet, eller på leveransdagen med aviseringar på, läser
 
 ### Hur spårar jag ett GOFO Italy-paket med ett GFIT- eller CIIT-nummer?
 
-Klistra in ditt `GFIT`- eller `CIIT`-nummer (13 eller 14 siffror) i rutan ovan eller ange det på gofo.com. Peek visar leveranssteget samtidigt som GOFO:s italienska skanningsrader bevaras — till exempel betyder `Il corriere è fuori per la consegna` ute med kuriren.
+Klistra in ditt `GFIT`- eller `CIIT`-nummer (13 eller 14 siffror) i rutan ovan eller ange det på gofo.com. Peek visar leveranssteget och varje skanning. Hos GOFO betyder `Il corriere è fuori per la consegna` ute med kuriren.
 
 ### Är GOFO Express Italy samma sak som CIRRO Parcel Italy?
 

@@ -76,7 +76,7 @@ O formulário geral de contacto comercial da Landmark destina-se apenas a empres
 
 O [Peek](/) reconhece imediatamente qualquer código `LTN` (com ou sem `N1`) e também aceita links de `track.landmarkglobal.com` ou `landmarkglobal.com` com `search=` ou `trck=`. Se introduzires apenas a referência de encomenda ou de volume da loja, carrega em «Alterar» e escolhe Landmark Global.
 
-O Peek lê a página inglesa da Landmark: mostra o estado atual, os eventos em inglês no mapa, o país de destino e o parceiro de entrega com o respetivo código. Não existe data prevista de entrega.
+O Peek lê a página inglesa da Landmark: mostra o estado atual, os eventos no mapa, o país de destino e o parceiro de entrega com o respetivo código. Não existe data prevista de entrega.
 
 Quando o parceiro final é seguido diretamente pelo Peek (como [bpost](carrier:bpost), [CTT](carrier:ctt), [Evri](carrier:evri) ou [UPS](carrier:ups)), a ficha passa a indicar «Entrega: …» com ligação direta assim que esse operador publica passos mais recentes (nem todos os envios mudam automaticamente). O Peek verifica **até a cada 10 minutos** — ou **até a cada 2 minutos** a partir das 6h no dia de distribuição (**até a cada 15 minutos** via serviços universais) — com alertas «Todos os registos», «Passos importantes» ou «Só a entrega», passando a consultas de hora a hora após dois dias sem novidades ou 12 horas em «Etiqueta criada» / «Aceite pela transportadora». No dia da entrega, após algumas horas sem novidades, o Peek verifica com menos frequência. O Peek não contacta a Landmark nem a loja por ti.
 

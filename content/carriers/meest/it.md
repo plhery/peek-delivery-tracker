@@ -27,7 +27,7 @@ Attenzione a un limite tecnico: il campo di ricerca su us.meest.com, ca.meest.co
 
 ## Cosa significano gli stati di tracciamento Meest
 
-t.meest-group.com mostra gli aggiornamenti solo in ucraino; il riquadro di ricerca dei siti Meest USA, Canada e Regno Unito si apre in inglese. Ecco le diciture inglesi inviate da Meest e mostrate da Peek, nell’ordine abituale:
+t.meest-group.com mostra gli aggiornamenti solo in ucraino; il riquadro di ricerca dei siti Meest USA, Canada e Regno Unito si apre in inglese. Ecco le diciture inglesi inviate da Meest, nell’ordine abituale:
 
 | Meest indica | Cosa significa per te |
 | --- | --- |

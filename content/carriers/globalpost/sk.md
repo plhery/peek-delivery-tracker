@@ -3,7 +3,7 @@ title: Sledovanie GlobalPost: čísla GP a kto doručuje
 description: Sledujte balík GlobalPost (GP…US/GB alebo SDC): prečo Economy končí po colnici, miestni partneri, dodacie lehoty, stratené balíky a podpora.
 slug: globalpost-sledovanie-zasielky
 published: 2026-12-05
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 Sledujte balík GlobalPost (súčasť Auctane, používaná predajcami cez ShipStation a Stamps.com) vložením jeho čísla `GP` (`GP`, štyri písmená služby, desať číslic a `US` alebo `GB` — alebo staršieho štítku `SDC` + 15 číslic) do poľa vyššie alebo na goglobalpost.com/tracking. GlobalPost spracúva balíky vo svojich odosielacích centrách a odovzdáva konečné doručenie miestnej pošte alebo kuriérovi (uvedenému v sledovaní pod "Final Mile Tracking By"); pri službe GlobalPost Economy sledovanie zvyčajne končí po dovoznom colnom konaní. Ak balík nedorazil do 30 dní od odoslania, kontaktujte najprv predajcu.
@@ -45,7 +45,7 @@ Sledovanie GlobalPost uvádza skeny od najnovšieho, každý s časom, textom a 
 | `Out for Delivery` | Na dnešnej doručovacej trase. | "Out for delivery" |
 | `Attempted Delivery` | Doručujúca spoločnosť sa pokúsila doručiť; nikto ho nemohol prevziať. | "Delivery attempted" |
 | `Exception, No Action Required` | Problém pri doručení vo vašej krajine, pri ktorom nemusíte nič robiť. | "Needs attention" |
-| `Delayed, No Action Required` | Meškanie; z vašej strany netreba nič robiť. | "Needs attention" |
+| `Delayed, No Action Required` | Meškanie; z vašej strany netreba nič robiť. | "In transit" |
 | `Delivered` | Doručené. | "Delivered" |
 
 Riadok sa môže končiť poznámkou GlobalPost, že aktualizácie sledovania môžu chvíľu trvať: text pred ňou je stav. Akýkoľvek iný riadok číta Peek podľa jeho textu s pravidlami, ktoré používa pre každého dopravcu; riadok, ktorý nepozná, sa zobrazí tak, ako je napísaný.

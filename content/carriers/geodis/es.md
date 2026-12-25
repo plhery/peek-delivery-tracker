@@ -3,7 +3,7 @@ title: Seguimiento GEODIS: número 1G, estados y contacto
 description: Sigue tu envío GEODIS: dónde está el número 1G, qué significan los estados en francés, cómo cambiar la fecha de entrega, recogida en agencia y contacto.
 slug: geodis-seguimiento
 published: 2026-11-17
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 GEODIS es un grupo francés de transporte y logística que desde 2008 pertenece al 100 % a los ferrocarriles públicos franceses SNCF. Su red de paquetería y paletería (*Distribution & Express*) reparte pedidos en Francia y por carretera en Europa. Como destinatario puedes consultar un envío sin cuenta en el espacio de destinatarios (*Espace destinataire*) en [espace-client.geodis.com/services/destinataires/](https://espace-client.geodis.com/services/destinataires/) con tu código `1G` de 12 caracteres, o pegarlo arriba en el buscador. El portal *Mon espace GEODIS*, en cambio, es para clientes remitentes con cuenta.
@@ -27,7 +27,7 @@ El buscador general de [geodis.com](https://geodis.com/track-your-shipment) loca
 
 El *Espace destinataire* se abre en francés y cambia a español (*Seguimiento de mi envío*), inglés o italiano. Muestra cuatro etapas con la actual resaltada y, cuando hay lecturas fechadas, el historial (*Historique d'acheminement* / *Historia de envíos*) con el centro de GEODIS de cada escaneo. Algunos envíos solo muestran las cuatro etapas.
 
-Como Peek lee la versión francesa de GEODIS, verás los textos originales en francés (izquierda), junto al nombre inglés de las cuatro etapas principales:
+Peek lee la versión francesa de GEODIS. Estos son los textos en francés (izquierda), junto al nombre inglés de las cuatro etapas principales:
 
 | En GEODIS (francés) | Web inglesa de GEODIS | Qué significa para ti |
 | --- | --- | --- |
@@ -88,7 +88,7 @@ GEODIS no publica teléfono para destinatarios de paquetes. Canales disponibles:
 
 Pega tu código `1G` en [Peek](/) y reconocerá a GEODIS al instante. También admite enlaces de `espace-client.geodis.com/services/destinataires/` (`noSuivi=`, `trackingNumber=` o `#/.../suivi/...`), enlaces de `espace-client.france-express.com/#/.../suivi/...` y el enlace `edesti.com/1G…` o el SMS completo con un número `1G`. El número de 14 cifras no se rastrea como GEODIS en Peek; usa el `1G`.
 
-Peek lee el seguimiento francés de GEODIS, muestra sus textos en francés (`Livraison effectuée` aparece como «Entregado») y ubica en el mapa el centro de cada escaneo. Convierte la hora de París a la zona de tu dispositivo y muestra fecha prevista, remitente y peso. Un intento fallido, incidencia, devolución o recogida en el último escaneo prima sobre la etapa; si solo hay etapas sin fecha, Peek usa la hora del primer hallazgo. Tras 12 meses el envío consta como no encontrado.
+Peek lee el seguimiento francés de GEODIS, muestra los escaneos y ubica en el mapa el centro de cada uno. Convierte la hora de París a la zona de tu dispositivo y muestra fecha prevista, remitente y peso. Un intento fallido, incidencia, devolución o recogida en el último escaneo prima sobre la etapa; si solo hay etapas sin fecha, Peek usa la hora del primer hallazgo. Tras 12 meses el envío consta como no encontrado.
 
 Mientras tienes el paquete abierto, o el día de entrega con las notificaciones activadas, Peek comprueba hasta cada 10 minutos, y hasta cada 2 minutos desde las 6:00 local cuando está en reparto y responde el sistema de GEODIS; si no, cada hora, igual que tras dos días sin escaneos o tras 12 horas en «Etiqueta creada» o «Admitido por el transportista», y cada 6 horas tras siete días sin novedades en «Etiqueta creada». El día de entrega, tras unas horas sin novedades, Peek comprueba con menos frecuencia. Cuando solo responden servicios de seguimiento, consulta cada hora, cada 3 horas tras un día sin escaneos y hasta cada 15 minutos el día de reparto mientras tienes el paquete abierto o las notificaciones activadas. Cuando las notificaciones del paquete están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto. Elige avisos para «Cada escaneo», «Pasos importantes» o «Solo la entrega». Para cambiar la cita usa el *Espace destinataire*.
 

@@ -3,7 +3,7 @@ title: Ekart проследяване: ID номера, статуси и RTO
 description: Проследете пратка Ekart Logistics в Индия: формат на 14-символния ID, какво означават InscannedAtDH, undelivered_attempted и RTO, и контакт.
 slug: ekart-prosledyavane-na-pratka
 published: 2026-12-05
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Проследете пратка Ekart (eKart Logistics) в Индия, като поставите 14-символния ѝ ID за проследяване (три букви, `C`, `P` или `R` и десет цифри — например `FMPP…`) в полето по-горе или на ekartlogistics.in. Вземете ID за проследяване (не номера на поръчката от магазина) от съобщението на продавача за изпращане. Ако проследяването показва `InscannedAtDH`, пратката ви е в центъра за доставка преди разнос; `ShipmentRtoConfirmed` или `Marked RTO` означава връщане към продавача — свържете се първо с магазина или платформата, тъй като Ekart не публикува телефон за получатели.
@@ -42,9 +42,9 @@ updated: 2026-12-25
 | `undelivered_unattempted` | Маршрутът за доставка приключи без опит. | "Delivery attempted" |
 | `Unsuccessful` и причина, като `Unsuccessful Unable to attempt delivery due to operational issues` или `Unsuccessful Undelivered. (Rescheduled to: …)` | Дневният маршрут за доставка приключи без връчване, описано с думи. Дата след `Rescheduled to:` е денят на следващия опит. Ред `Unsuccessful` за вземане от продавач не се тълкува така. | "Delivery attempted" |
 | `PickupCancel` | Вземането беше отменено преди пратката да влезе в мрежата на Ekart. | "Needs attention" |
-| `ShipmentRtoConfirmed` | Връщането към продавача (RTO) е потвърдено: пратката се връща. | "Needs attention" |
-| `Marked RTO: ORDER_REJECT` | С думи, след неуспешни маршрути за доставка: пратката е отбелязана за връщане към продавача с причината след двоеточието. Следващите редове са за обратния път. | "Needs attention" |
-| `RtoExpected`, `RtoReceived`, `ReturnInscanned` | На път обратно към продавача. | "In transit" |
+| `ShipmentRtoConfirmed` | Връщането към продавача (RTO) е потвърдено: пратката се връща. | "Return in progress" |
+| `Marked RTO: ORDER_REJECT` | С думи, след неуспешни маршрути за доставка: пратката е отбелязана за връщане към продавача с причината след двоеточието. Следващите редове са за обратния път. | "Return in progress" |
+| `RtoExpected`, `RtoReceived`, `ReturnInscanned` | На път обратно към продавача. | "Return in progress" |
 
 **RTO.** Peek чете `ShipmentRtoConfirmed`, ред с `Marked RTO` или всеки ред, чийто код започва с `Rto` или `Return`, като начало на връщането към продавача: този ред и всеки следващ са за обратния път. `InscannedAtDH` тогава означава хъба на продавача, не вашия, а по-късно `Delivered` означава, че пратката е стигнала при продавача: Peek я показва като "Returned to sender", не "Delivered". Повече в [какво означават статусите за проследяване](guide:tracking-statuses).
 

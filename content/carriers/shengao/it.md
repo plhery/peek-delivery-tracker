@@ -3,10 +3,10 @@ title: Tracciamento SHENGAO: numeri SA…GJ, stati e consegna
 description: Traccia un pacco SHENGAO (盛傲) da Shenzhen: com'è fatto il numero SA…GJ, cosa vogliono dire gli stati, chi consegna in Italia, dogana e uso di Peek.
 slug: tracciamento-shengao
 published: 2026-12-06
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
-SHENGAO (深圳市盛傲国际物流有限公司, Shenzhen Shengao International Logistics) è uno spedizioniere di Shenzhen, in Cina, che porta all'estero le merci per conto dei suoi clienti: esportazione via aerea e via mare, sdoganamento, transito e magazzino, più linee dedicate ai piccoli pacchi dei venditori online. Il suo numero di tracciamento ha 14 caratteri, `SA`, dieci cifre e `GJ`: incollalo nel riquadro qui sopra, oppure cercalo nella casella 快递查询 (ricerca spedizioni) del sito di SHENGAO, shengaoguojiwuliu.com. Peek legge direttamente il tracker di SHENGAO, mostra in inglese le righe cinesi che conosce e converte gli orari di Pechino nel tuo fuso orario.
+SHENGAO (深圳市盛傲国际物流有限公司, Shenzhen Shengao International Logistics) è uno spedizioniere di Shenzhen, in Cina, che porta all'estero le merci per conto dei suoi clienti: esportazione via aerea e via mare, sdoganamento, transito e magazzino, più linee dedicate ai piccoli pacchi dei venditori online. Il suo numero di tracciamento ha 14 caratteri, `SA`, dieci cifre e `GJ`: incollalo nel riquadro qui sopra, oppure cercalo nella casella 快递查询 (ricerca spedizioni) del sito di SHENGAO, shengaoguojiwuliu.com. Peek legge direttamente il tracker di SHENGAO e converte gli orari di Pechino nel tuo fuso orario.
 
 ## Numero di tracciamento SHENGAO: com'è fatto
 

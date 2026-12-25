@@ -3,7 +3,7 @@ title: TNT rastreio: carta de porte, estados e entrega
 description: Rastreio TNT em Portugal: onde está a carta de porte de 9 dígitos, o que quer dizer cada estado, entregas falhadas, alfândega, reclamações e contactos.
 slug: tnt-rastreio
 published: 2026-10-23
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 A TNT entrega encomendas, documentos e paletes para empresas e particulares em todo o mundo, com uma rede rodoviária própria pela Europa. O site da TNT Portugal apresenta hoje a «FedEx Express e TNT» como «unidas». Cada envio tem uma carta de porte de 9 dígitos, a que a TNT também chama número de envio. Para saberes onde está a encomenda, introduz esse número no [Localizador de envios](https://www.tnt.com/express/pt_pt/site/shipping-tools/tracking.html) do tnt.com (ou o número de referência do remetente), ou cola-o na caixa no topo desta página.
@@ -22,7 +22,7 @@ A TNT processa mais de dois milhões de envios por mês, por isso os números de
 
 ## Estados do rastreio TNT: o que quer dizer cada um
 
-O Peek lê o rastreio do tnt.com em inglês, por isso mostra os estados com estas palavras, mesmo com a app em português. Pela ordem em que a encomenda costuma passar por eles:
+O Peek lê o rastreio do tnt.com em inglês. Estes são os estados, pela ordem em que a encomenda costuma passar por eles:
 
 | A TNT escreve | O que quer dizer para ti |
 | --- | --- |

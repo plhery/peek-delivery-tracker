@@ -90,7 +90,7 @@ DPD 未说明客服人员是否提供英语服务。
 
 将 11 位运单号粘贴到 [Peek](/)。由于多家快递公司共用此格式，Peek 会根据你所在的国家（手机地区设置或网页访问所在地区）优先询问最可能的快递公司。Peek 会先询问其他快递公司及追踪服务，再查询 DPD Romania，查到后即显示“DPD Romania 有这个包裹的记录。”如果看到“暂未找到 · Peek 会继续查询”，请点“更换”选择 DPD Romania，或对已添加的包裹使用“更换快递公司”。照样粘贴即可：Peek 跟踪 5,500 多家快递公司。带有 `shipmentNumber=` 的 tracking.dpd.ro 或 services.dpd.ro/tracking 链接，以及带有 `parcelNumber=` 的 dpd.com/ro/ 或 dpdgroup.com/ro/ 链接也可直接粘贴。
 
-Peek 向 DPD 请求英文物流信息，展示包裹阶段、采用 DPD 原文的轨迹及每次扫描的城镇（和国家）、运输途中显示的预计派送日期（若 DPD 的 Predict 消息提供了时间段也会一并显示）以及送达时间。DPD 本身不提供重量或寄件人信息。
+Peek 向 DPD 请求英文物流信息，展示包裹阶段、轨迹及每次扫描的城镇（和国家）、运输途中显示的预计派送日期（若 DPD 的 Predict 消息提供了时间段也会一并显示）以及送达时间。DPD 本身不提供重量或寄件人信息。
 
 当 DPD 将末端派送交接给 [ACS Courier](carrier:acs-courier)（例如发往塞浦路斯）时，DPD 会给出 ACS 名称和 ACS 单号。若该单号为 10 位数字（即 ACS 凭证号格式），Peek 会向 ACS 查询，并在 ACS 出现不早于 DPD 最新记录的扫描后改由 ACS 继续追踪；在此之前或单号格式不同时，Peek 继续追踪 DPD，但包裹卡片上已会标明 ACS 及其单号。
 
@@ -108,7 +108,7 @@ DPD 网点保管 7 个自然日，Parcel Shop 保管 5 个自然日，自提柜�
 
 ### 可以用英文查询 DPD Romania 包裹吗？
 
-可以。DPD 的查询页提供英文版本，Peek 也会直接展示 DPD 的英文状态措辞。
+可以。DPD 的查询页提供英文版本。
 
 ### DPD Romania 的客服电话是多少？
 

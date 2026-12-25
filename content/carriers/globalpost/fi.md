@@ -3,7 +3,7 @@ title: GlobalPost paketin seuranta: GP-numerot ja jakelu
 description: Seuraa GlobalPost-pakettia (GP…US/GB tai SDC): miksi Economy pysähtyy tullin jälkeen, paikalliset jakelukumppanit, toimitusajat, kadonneet paketit ja tuki.
 slug: globalpost-paketin-seuranta
 published: 2026-12-05
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 Seuraa GlobalPost-pakettia (osa Auctanea, jota ShipStation- ja Stamps.com-myyjät käyttävät) liittämällä sen `GP`-numero (`GP`, neljä palvelukirjainta, kymmenen numeroa ja `US` tai `GB` — tai vanhempi `SDC` + 15-numeroinen osoitekortti) yllä olevaan kenttään tai sivulle goglobalpost.com/tracking. GlobalPost käsittelee paketit lähetyskeskuksissaan ja luovuttaa loppujakelun paikalliselle postille tai kuriirille (näkyy seurannassa kohdassa "Final Mile Tracking By"); GlobalPost Economy -palvelussa seuranta päättyy yleensä tuontitullauksen jälkeen. Jos paketti ei ole saapunut 30 päivän kuluessa lähettämisestä, ota ensin yhteyttä myyjään.
@@ -45,7 +45,7 @@ GlobalPostin seuranta listaa skannaukset uusin ensin, jokaisen kellonajalla, tek
 | `Out for Delivery` | Tämän päivän jakelukierroksella. | "Out for delivery" |
 | `Attempted Delivery` | Jakeluyhtiö yritti toimitusta; kukaan ei voinut ottaa sitä vastaan. | "Delivery attempted" |
 | `Exception, No Action Required` | Ongelma jakelussa maassasi, joka ei vaadi sinulta toimia. | "Needs attention" |
-| `Delayed, No Action Required` | Myöhässä; sinun ei tarvitse tehdä mitään. | "Needs attention" |
+| `Delayed, No Action Required` | Myöhässä; sinun ei tarvitse tehdä mitään. | "In transit" |
 | `Delivered` | Toimitettu. | "Delivered" |
 
 Rivi voi päättyä GlobalPostin huomautukseen, että seurantapäivitykset voivat viedä aikaa: teksti ennen sitä on tila. Peek lukee kaikki muut rivit niiden sanamuodosta samoilla säännöillä kuin kaikilla kuljetusyhtiöillä; tuntematon rivi näytetään sellaisenaan.

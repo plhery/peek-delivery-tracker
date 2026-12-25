@@ -112,6 +112,9 @@ Key server modules:
   says ([providerCopies.ts](../src/server/providerCopies.ts)): a copy of that scan alone,
   at its minute first, then the nearest, in a country the parcel is going to, its carriers
   deliver in or its other scans show. The scan keeps its own text and every other scan its place.
+  The server keeps the timelines it served last, by the stored row's content, and works one out
+  again when anything of the row changed. What reads the clock, an outage or Peek AI goes in
+  `withEventPlaces`, at every request, never in `readTimeline`.
   Lines between recorded stops are solid; approximate areas have dotted markers.
   On the web the route is drawn as one stroke, from its first place to the parcel's, and
   the way still to go shows once the stroke has arrived. The way still to go leads to the

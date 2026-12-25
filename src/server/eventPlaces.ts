@@ -1,5 +1,6 @@
 import 'server-only';
 
+import { hash } from 'node:crypto';
 import { SCHEDULED_DELIVERIES } from '../lib/carriers';
 import { currentScan, EVENT_STAGE_ORDER, keptEnd, laterAtOneInstant, tieOrder } from '../lib/stages';
 import { recordPeekAiServed, recordPlaceCountryImplausible } from './metrics';
@@ -724,7 +725,7 @@ function placeLenders(row: JsonObject, copyScans: ReadonlyMap<string, ReadonlySe
 export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, destination: withDestination = false, storedLink = true }:
   { peekAi?: boolean | 'uncounted'; destination?: boolean; storedLink?: boolean } = {}): JsonObject {
   row = withReceivedBy(withShopReading(row));
-  const { shown, placed, news } = readTimeline(row);
+  const { shown, placed, news } = timelineOf(row);
   const checked = checkedAt(row);
   const marked = servedMark(row, shown);
   const told: JsonObject = 'marked_delivered_at' in placed || 'saved_stage' in placed ? { ...placed } : placed;
@@ -968,7 +969,7 @@ function countImplausible(row: JsonObject, event: JsonObject): void {
 
 /** Each of a stored parcel's rows its timeline shows as a line under another row, with that row's id. */
 export function rowsShownUnder(row: JsonObject): Map<string, string> {
-  return shownUnder(readTimeline(row).placed);
+  return shownUnder(timelineOf(row).placed);
 }
 
 /** What a stored row's own scans say, whenever it is read: nothing here reads the clock, an outage or Peek AI. */
@@ -979,6 +980,52 @@ interface Timeline {
   placed: JsonObject;
   /** When its latest scan was first stored (`newsAt`). */
   news: string | null;
+}
+
+/**
+ * The timelines last served, by the stored row each was read from, the one served last at the end. A list left open
+ * asks for its parcels every 30 seconds, and working their timelines out takes longer than the rest of the request.
+ * One for the process: Next compiles the routes and the background work into different module instances.
+ */
+const keptKey = Symbol.for('peek.servedTimelines');
+const processState = globalThis as typeof globalThis & { [keptKey]?: { timelines: Map<string, Timeline & { servedAt: number }>; scans: number } };
+// `next dev` reads this module again when the code changes: what the old code made of a row goes.
+if (process.env.NODE_ENV === 'development') delete processState[keptKey];
+const kept = processState[keptKey] ??= { timelines: new Map(), scans: 0 };
+/** Scans kept in all, about a kilobyte each. */
+const KEPT_SCANS = 40_000;
+/** A timeline nobody asked for this long is let go, as is the one of a row that changed since. */
+const KEPT_MS = 15 * 60_000;
+/** Rows whose scans could not be placed: the next read tries again. */
+const unplaced = new WeakSet<JsonObject>();
+
+/** The timeline of a stored row, worked out again only when anything of the row changed. */
+function timelineOf(row: JsonObject): Timeline {
+  if (!Array.isArray(row.tracking_events) || !row.tracking_events.length) return readTimeline(row);
+  const key = hash('sha256', JSON.stringify(row), 'base64');
+  const now = performance.now();
+  const known = kept.timelines.get(key);
+  const timeline = known ?? readTimeline(row);
+  if (known) forget(key, known);
+  if (!unplaced.has(timeline.placed)) {
+    kept.timelines.set(key, { ...timeline, servedAt: now });
+    kept.scans += scansOf(timeline);
+  }
+  for (const [oldest, last] of kept.timelines) {
+    if (kept.scans <= KEPT_SCANS && last.servedAt > now - KEPT_MS) break;
+    forget(oldest, last);
+  }
+  // The caller's own rows: what one read does to them changes no other.
+  const { placed, shown, news } = timeline;
+  return { news, shown: [...shown], placed: { ...placed, tracking_events: (placed.tracking_events as JsonObject[]).map((event) => ({ ...event })) } };
+}
+
+/** What a timeline takes of `KEPT_SCANS`: a parcel with no scan to show takes room too. */
+const scansOf = ({ shown }: Timeline) => shown.length + 1;
+
+function forget(key: string, timeline: Timeline): void {
+  kept.timelines.delete(key);
+  kept.scans -= scansOf(timeline);
 }
 
 function readTimeline(row: JsonObject): Timeline {
@@ -1110,6 +1157,8 @@ function placedEvents(row: JsonObject, events: readonly JsonObject[], copyScans:
     // A map is a nice extra: the parcel still loads without one.
     if (!reported) captureOperationalError(error, { component: 'api', operation: 'locate_event_places' });
     reported = true;
-    return { ...row, tracking_events: events.map(shown) };
+    const plain = { ...row, tracking_events: events.map(shown) };
+    unplaced.add(plain);
+    return plain;
   }
 }

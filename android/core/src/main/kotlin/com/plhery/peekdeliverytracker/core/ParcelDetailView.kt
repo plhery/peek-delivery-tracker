@@ -231,17 +231,18 @@ fun Localizer.relayedWordings(entry: JournalEntry, sentBack: Boolean = false): L
 /**
  * Under a carrier's run of the very same update (`JournalEventRow.sameSince`), since when the parcel sat: the run's
  * first scan's time when that was on this scan's day in the phone's zone, else its short date, as the days' headings
- * write it. None when the row is no such run, or its first scan isn't among its copies.
+ * write it. None when the row is no such run, its first scan isn't among its copies, or is dated by this scan's day
+ * alone, which heads the row already.
  */
 fun Localizer.sameSince(entry: JournalEntry, now: Instant = AppClock.now()): String? {
     val start = entry.runStart ?: return null
     val began = start.displayDate ?: return null
     val zone = ZoneId.systemDefault()
     val end = entry.event.displayDate
-    if (start.showsTime && end != null && began.atZone(zone).toLocalDate() == end.atZone(zone).toLocalDate()) {
-        return text("timeline.sameSince.time", mapOf("time" to clockTime(began)))
+    if (end == null || began.atZone(zone).toLocalDate() != end.atZone(zone).toLocalDate()) {
+        return text("timeline.sameSince.day", mapOf("day" to shortDate(began, now)))
     }
-    return text("timeline.sameSince.day", mapOf("day" to shortDate(began, now)))
+    return if (start.showsTime) text("timeline.sameSince.time", mapOf("time" to clockTime(began))) else null
 }
 
 /** Where the journal says a scan was: its location trimmed, and none when nothing is left. */

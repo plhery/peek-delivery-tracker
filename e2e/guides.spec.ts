@@ -181,8 +181,9 @@ test('the number formats guide names a number’s carrier as it is typed, and tr
 
   await field.fill('1ZDEMO202600000001');
   await field.press('Enter');
-  // The landing takes it as if pasted, and the carrier being certain, opens its parcel.
-  await expect(page).toHaveURL(/\/p\/[2-9A-HJ-NP-Za-km-z]{12}$/);
+  // The landing takes it as if pasted, and the carrier being certain, opens its parcel: a page to load and a lookup,
+  // which a slow machine does not end in the five seconds of an expectation.
+  await page.waitForURL(/\/p\/[2-9A-HJ-NP-Za-km-z]{12}$/);
   expect(seen).toContain(`${baseURL}/home`);
   expect(seen.filter((address) => address.includes('1ZDEMO') || address.includes('YT123') || address.includes('12345'))).toEqual([]);
 });

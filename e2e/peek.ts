@@ -22,6 +22,14 @@ export async function track(page: Page, text: string, words: { field?: string; t
 }
 
 /**
+ * Waits until the page's service worker is installed, for a test about to leave a page it has only just opened: left
+ * while it registers the worker, WebKit reports that as errors of the page. The development server has no worker.
+ */
+export async function workerReady(page: Page) {
+  if (process.env.CI || process.env.PLAYWRIGHT_PRODUCTION) await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));
+}
+
+/**
  * Lets a test read what the page copies. Chromium grants a test its
  * clipboard; WebKit has no such permission, so there the clipboard is stood in
  * for by one that keeps what the page hands it.

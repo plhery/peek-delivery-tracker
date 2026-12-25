@@ -163,11 +163,12 @@ test('Pip opens his box on the map when the parcel arrives, and the paper comes 
 });
 
 test('a tap on the card that has just arrived opens that parcel', async ({ page }) => {
-  await demo(page);
+  await demo(page, true);
   await check(page);
   const next = page.locator('.delivery-next [data-parcel-id="tea"]');
   await expect(next).toHaveAttribute('data-arrived', '');
-  // The card gives a little under the news and leaves within a second: the tap does not wait for it to hold still.
+  // The card gives a little under the news: the tap does not wait for it to hold still. It leaves within a second, so
+  // a finger that came down with the news keeps it there until the tap.
   await next.locator('.parcel-card').click({ force: true });
   await expect(page.getByRole('dialog', { name: 'Tea', exact: true })).toBeVisible();
   // Under its page the list has settled, with no flight to see.

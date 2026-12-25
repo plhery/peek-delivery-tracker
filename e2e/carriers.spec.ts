@@ -178,8 +178,9 @@ test('the tracker takes a number to the landing, which looks it up at once, and 
 
   await page.getByRole('textbox', { name: `Track a ${carrier.name} parcel` }).fill(`  ${NUMBER} `);
   await button.click();
-  // The landing opens, takes the number as if pasted, and the carrier being certain, opens its parcel.
-  await expect(page).toHaveURL(parcelAddress);
+  // The landing opens, takes the number as if pasted, and the carrier being certain, opens its parcel: a page to load
+  // and a lookup, which a slow machine does not end in the five seconds of an expectation.
+  await page.waitForURL(parcelAddress);
   await expect(page.getByText(NUMBER, { exact: true }).first()).toBeVisible();
   expect(seen).toContain(`${baseURL}/home`);
   expect(seen.filter((address) => address.includes(NUMBER) || address.includes('1ZDEMO'))).toEqual([]);

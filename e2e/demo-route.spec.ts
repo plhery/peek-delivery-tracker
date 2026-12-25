@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { workerReady } from './peek';
 
 const errors = new WeakMap<Page, string[]>();
 test.beforeEach(async ({ page }) => {
@@ -41,6 +42,7 @@ test('opens the demo at its own address, keeps it there across a reload, and lea
 test('shows the demo at its address without changing what `/` opens', async ({ page }) => {
   await page.goto('/demo');
   await expect(page.locator('.demo-banner')).toBeVisible();
+  await workerReady(page);
   // Nothing is remembered for the address: the front door is still what `/` opens.
   await page.goto('/');
   await expect(frontDoor(page)).toBeVisible();

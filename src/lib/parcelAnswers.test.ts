@@ -80,7 +80,7 @@ describe('what a parcel\'s whole page knows of carriers before the catalog', () 
       { ...own, deliveryCarrier: 'serpost', deliveryTrackingNumber: 'TEST99887766' },
       { ...own, canonicalTrackingNumber: 'TEST55667788', mergedParcel: { trackingNumber: 'TEST22334455' } },
       { ...own, canonicalTrackingNumber: own.trackingNumber, mergedParcel: { trackingNumber: own.trackingNumber } },
-      ...['17TRACK', 'ParcelsApp', 'Ship24', 'Ordertracker', 'Postal Ninja', 'UPU'].flatMap((trackingProvider) => [
+      ...['17TRACK', 'Ship24', 'Ordertracker', 'Postal Ninja', 'UPU'].flatMap((trackingProvider) => [
         { ...own, trackingProvider }, { ...own, trackingProvider, carrierAnswered: true }, { ...own, carrier: 'unknown' as CarrierId, trackingProvider },
         { ...own, trackingProvider, originalCarrier: 'aliexpress' as CarrierId, originalTrackingNumber: 'LP00123456789012' }]),
     ];

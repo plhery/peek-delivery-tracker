@@ -2997,7 +2997,7 @@ final class DeviceParcelTests: XCTestCase {
     /// empty. The session's saved sign-in is `persistence`'s, for a relaunch to reopen.
     private func signingIn(_ links: [String], into account: AccountRoom, storage: Memory = Memory(), calls: Calls = Calls(),
                            archived: Set<String> = [], muted: Set<String> = [], notes: [String: String] = [:],
-                           noteFiles: LocalNoteFiles? = nil)
+                           noteFiles: LocalNoteFiles? = nil, client: DeviceParcelClient? = nil)
         throws -> (store: ParcelStore, session: SessionStore, device: DeviceParcels, persistence: PostcodeTestSessionPersistence) {
         let user = AuthUser(id: UUID(), email: "test@example.com", isAnonymous: false)
         let signedIn = try JSONEncoder.deliveryTracker.encode(AuthSession(
@@ -3024,7 +3024,7 @@ final class DeviceParcelTests: XCTestCase {
             entry.note = notes[link]
             return entry
         }
-        let device = DeviceParcels(client: client(calls), storage: storage, noteFiles: noteFiles ?? self.noteFiles())
+        let device = DeviceParcels(client: client ?? self.client(calls), storage: storage, noteFiles: noteFiles ?? self.noteFiles())
         let persistence = PostcodeTestSessionPersistence()
         let session = SessionStore(configuration: PostcodeTestURLProtocol.configuration, persistence: persistence,
                                    transport: PostcodeTestURLProtocol.shared)
@@ -3053,6 +3053,83 @@ final class DeviceParcelTests: XCTestCase {
         // Nothing waits any more: the next load tells nothing.
         await store.load(showSpinner: false)
         XCTAssertEqual(calls.all, ["forget 22222222222D"])
+    }
+
+    /// The app comes to the front while a guest's parcels move into the account: the list asked for then may lack them,
+    /// and the launch asks for it again once they have moved, whatever became of that one.
+    func testAListAskedForWhileAGuestsParcelsMoveIntoTheAccountIsAskedForAgain() async throws {
+        let account = AccountRoom(1)
+        let (store, session, device, _) = try signingIn(["22222222222A"], into: account)
+        defer { session.forceSignOut() }
+        try await session.verifyCode(email: "test@example.com", code: "123456")
+        let moved = Parcel(shared: package(UUID(), number: "TESTPARCEL123000"))
+        let list = try JSONEncoder.deliveryTracker.encode(PackageListResponse(packages: [moved]))
+        let answers = try XCTUnwrap(PostcodeTestURLProtocol.handler)
+        let lists = Calls()
+        PostcodeTestURLProtocol.handler = { request in
+            guard request.httpMethod == "GET", request.url?.path == "/api/packages" else { return answers(request) }
+            lists.add("list after \(account.claims.count) claims")
+            return (200, list)
+        }
+        PostcodeTestURLProtocol.held = { request in
+            guard request.httpMethod == "GET", request.url?.path == "/api/packages", lists.all.isEmpty else { return false }
+            lists.add("list after \(account.claims.count) claims")
+            return true
+        }
+        let claim = LateAnswer()
+        PostcodeTestURLProtocol.later = { request, answer in
+            guard request.url?.path == "/api/packages/claim" else { return false }
+            claim.hold(answer)
+            return true
+        }
+        defer { PostcodeTestURLProtocol.held = nil; PostcodeTestURLProtocol.later = nil }
+
+        let launch = Task { await store.start() }
+        defer { launch.cancel() }
+        await eventually("the claim was sent") { claim.isHeld }
+        store.setActive(true)
+        await eventually("the list was asked for") { lists.all.count == 1 }
+        claim.give()
+        await eventually("the moved parcel shows") { store.parcels.map(\.id) == [moved.id] }
+        XCTAssertEqual(lists.all, ["list after 0 claims", "list after 1 claims"])
+        XCTAssertTrue(device.isEmpty)
+    }
+
+    /// An answer that waits for the test to give it.
+    private final class LateAnswer: @unchecked Sendable {
+        private let lock = NSLock()
+        private var answer: (() -> Void)?
+        var isHeld: Bool { lock.withLock { answer != nil } }
+        func hold(_ answer: @escaping () -> Void) { lock.withLock { self.answer = answer } }
+        func give() { lock.withLock { answer }?() }
+    }
+
+    /// An account without parcels, opened while the service is still told of a link forgotten here: the read of the list
+    /// is over then, and the launch, which asks for itself, leaves no spinner behind.
+    func testNoSpinnerStaysOnAnEmptyAccountWhileAForgottenLinkIsTold() async throws {
+        let gate = AlertGate()
+        var telling = client(Calls())
+        telling.forget = { linkID, _ in await gate.pass(linkID) }
+        let storage = Memory()
+        storage.forgetting = ["22222222222D": key]
+        let (store, session, _, _) = try signingIn([], into: AccountRoom(0), storage: storage, client: telling)
+        defer { session.forceSignOut() }
+        try await session.verifyCode(email: "test@example.com", code: "123456")
+        let answers = try XCTUnwrap(PostcodeTestURLProtocol.handler)
+        let lists = Calls()
+        PostcodeTestURLProtocol.handler = { request in
+            if request.httpMethod == "GET", request.url?.path == "/api/packages" { lists.add("list") }
+            return answers(request)
+        }
+
+        store.setActive(true)
+        await gate.arrived("22222222222D")
+        let launch = Task { await store.start() }
+        defer { launch.cancel() }
+        await eventually("the launch asked for the list") { lists.all.count == 2 }
+        await gate.release("22222222222D")
+        await eventually("the spinner went") { !store.loading }
+        XCTAssertNotNil(store.listReadAt)
     }
 
     func testClosingNotificationsBeforeTheirSettingsArriveSaysNothingWentWrong() async throws {
@@ -5905,6 +5982,8 @@ private final class PostcodeTestURLProtocol: URLProtocol {
     nonisolated(unsafe) static var handler: ((URLRequest) -> (Int, Data))?
     /// True for a request that gets no answer, which only cancelling it ends.
     nonisolated(unsafe) static var held: ((URLRequest) -> Bool)?
+    /// True for a request answered once the test calls what this is given.
+    nonisolated(unsafe) static var later: ((URLRequest, @escaping () -> Void) -> Bool)?
 
     @MainActor static var configuration: AppConfiguration {
         AppConfiguration(mode: .api, apiBaseURL: URL(string: "https://postcodes.test")!, supabaseURL: URL(string: "https://postcodes.test")!,
@@ -5940,6 +6019,10 @@ private final class PostcodeTestURLProtocol: URLProtocol {
     override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
     override func startLoading() {
         if Self.held?(request) == true { return }
+        if Self.later?(request, { self.answer() }) == true { return }
+        answer()
+    }
+    private func answer() {
         let (status, data) = Self.handler?(request) ?? (500, Data())
         client?.urlProtocol(self, didReceive: HTTPURLResponse(url: request.url!, statusCode: status, httpVersion: nil,
                                                               headerFields: ["Content-Type": "application/json"])!, cacheStoragePolicy: .notAllowed)

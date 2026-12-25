@@ -5561,6 +5561,168 @@ final class SessionIsolationTests: XCTestCase {
         await relaunchedStore.load()
         XCTAssertEqual(relaunchedStore.parcels.first?.label, "Updated label")
     }
+    /// The account's list as a test server gives it, with the ETag that names it where it gives one: how often it was
+    /// asked for, and with which tag.
+    private final class ListServer: @unchecked Sendable {
+        private let lock = NSLock()
+        private var list: Data
+        private var tag: String?
+        private var asked: [String?] = []
+        /// How long the list takes to come.
+        let delay: TimeInterval
+
+        init(_ parcels: [Parcel], tag: String? = nil, delay: TimeInterval = 0) throws {
+            list = try JSONEncoder.deliveryTracker.encode(PackageListResponse(packages: parcels))
+            self.tag = tag
+            self.delay = delay
+        }
+
+        var tagsAsked: [String?] { lock.withLock { asked } }
+
+        func serve(_ parcels: [Parcel], tag: String?) throws {
+            let next = try JSONEncoder.deliveryTracker.encode(PackageListResponse(packages: parcels))
+            lock.withLock { list = next; self.tag = tag }
+            SessionTestURLProtocol.headers = tag.map { ["ETag": $0] } ?? [:]
+        }
+
+        func start() {
+            SessionTestURLProtocol.headers = lock.withLock { tag }.map { ["ETag": $0] } ?? [:]
+            SessionTestURLProtocol.handler = { [self] request, complete in
+                guard request.url?.path == "/api/packages", request.httpMethod == "GET" else {
+                    return complete(.success((404, Data("{}".utf8))))
+                }
+                let sent = request.value(forHTTPHeaderField: "If-None-Match")
+                let answer: (Int, Data) = lock.withLock {
+                    asked.append(sent)
+                    return sent != nil && sent == tag ? (304, Data()) : (200, list)
+                }
+                guard delay > 0 else { return complete(.success(answer)) }
+                nonisolated(unsafe) let done = complete
+                DispatchQueue.global().asyncAfter(deadline: .now() + delay) { done(.success(answer)) }
+            }
+        }
+    }
+
+    @MainActor private func quietStore(_ session: SessionStore, _ transport: URLSession) -> ParcelStore {
+        ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport,
+                    deviceNotifications: DeviceNotificationAccess(status: { .denied }, request: {}, register: {}, token: { nil }))
+    }
+
+    /// The launch and the app coming to the front both ask for the list, at about the same moment: one request serves
+    /// both. A return asks again, whatever became of a request on its way as the app left.
+    @MainActor func testALaunchAsksForTheListOnce() async throws {
+        let transport = transport()
+        defer { transport.invalidateAndCancel(); SessionTestURLProtocol.headers = [:] }
+        let persistence = MemorySessionPersistence()
+        let session = SessionStore(configuration: configuration, persistence: persistence, transport: transport)
+        try await authorize(session)
+        let relaunched = SessionStore(configuration: configuration, persistence: persistence, transport: transport)
+        defer { relaunched.forceSignOut() }
+        let server = try ListServer([parcel()], delay: 0.4)
+        server.start()
+        await relaunched.bootstrap()
+        let store = quietStore(relaunched, transport)
+        store.setActive(true)
+        await store.start()
+        XCTAssertEqual(store.parcels.count, 1)
+        XCTAssertFalse(store.loading)
+        try await Task.sleep(for: .milliseconds(500))
+        XCTAssertEqual(server.tagsAsked.count, 1)
+
+        store.setActive(false)
+        store.setActive(true)
+        await waitUntil { server.tagsAsked.count == 2 }
+        // Gone and back before that one's answer: the return asks for itself.
+        store.setActive(false)
+        store.setActive(true)
+        await waitUntil { server.tagsAsked.count == 3 }
+        XCTAssertEqual(server.tagsAsked.count, 3)
+    }
+
+    /// Someone else signs in while the last one's opening read is on its way: the list is asked for again, for them, and
+    /// the last one's parcels never show.
+    @MainActor func testASignInDoesNotShareTheLastAccountsOpeningRead() async throws {
+        let transport = transport()
+        defer { transport.invalidateAndCancel(); SessionTestURLProtocol.headers = [:] }
+        let session = SessionStore(configuration: configuration, persistence: MemorySessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        try await authorize(session)
+        let store = quietStore(session, transport)
+        let theirs = parcel(), mine = parcel()
+        let first = try ListServer([theirs], tag: "W/\"first\"", delay: 0.4)
+        first.start()
+        let opening = Task { await store.start() }
+        await waitUntil { first.tagsAsked.count == 1 }
+
+        try await authorize(session)
+        var shown = Set<UUID>()
+        let watching = store.$parcels.sink { shown.formUnion($0.map(\.id)) }
+        defer { watching.cancel() }
+        let second = try ListServer([mine], tag: "W/\"second\"")
+        second.start()
+        await store.start()
+        await opening.value
+        try await Task.sleep(for: .milliseconds(500))
+        XCTAssertEqual(second.tagsAsked, [nil], "A tag of the last account's list says nothing of this one's")
+        XCTAssertEqual(store.parcels.map(\.id), [mine.id])
+        XCTAssertEqual(shown, [mine.id])
+    }
+
+    /// An unchanged list comes back as a 304: the app keeps the one it has, and says when it was read, which draws the
+    /// days and the "2 hours ago" again.
+    @MainActor func testAnUnchangedListIsAskedForWithItsTagAndLeavesTheOneShown() async throws {
+        let transport = transport()
+        defer { transport.invalidateAndCancel(); SessionTestURLProtocol.headers = [:] }
+        let session = SessionStore(configuration: configuration, persistence: MemorySessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        try await authorize(session)
+        let store = store(session, transport)
+        var parcel = parcel()
+        let server = try ListServer([parcel], tag: "W/\"v1\"")
+        server.start()
+        await store.load()
+        let readAt = try XCTUnwrap(store.listReadAt)
+        var drawn = 0
+        let drawing = store.objectWillChange.sink { drawn += 1 }
+        defer { drawing.cancel() }
+
+        await store.load()
+        XCTAssertEqual(server.tagsAsked, [nil, "W/\"v1\""])
+        XCTAssertEqual(store.parcels, [parcel])
+        XCTAssertGreaterThan(try XCTUnwrap(store.listReadAt), readAt)
+        XCTAssertEqual(drawn, 1)
+
+        parcel.label = "Its new name"
+        try server.serve([parcel], tag: "W/\"v2\"")
+        await store.load()
+        XCTAssertEqual(store.parcels, [parcel])
+        await store.load()
+        XCTAssertEqual(server.tagsAsked, [nil, "W/\"v1\"", "W/\"v1\"", "W/\"v2\""])
+        XCTAssertEqual(store.parcels, [parcel])
+
+        // Another start of the app has the saved list, not its tag.
+        let relaunched = self.store(session, transport)
+        await relaunched.load()
+        XCTAssertEqual(server.tagsAsked.last, .some(nil))
+        XCTAssertEqual(relaunched.parcels, [parcel])
+    }
+
+    /// A server that names no list, as an older one, is asked and read as ever.
+    @MainActor func testAServerWithoutTagsAnswersInFullEachTime() async throws {
+        let transport = transport()
+        defer { transport.invalidateAndCancel(); SessionTestURLProtocol.headers = [:] }
+        let session = SessionStore(configuration: configuration, persistence: MemorySessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        try await authorize(session)
+        let store = store(session, transport)
+        let parcel = parcel()
+        let server = try ListServer([parcel])
+        server.start()
+        for _ in 0..<3 { await store.load() }
+        XCTAssertEqual(server.tagsAsked, [nil, nil, nil])
+        XCTAssertEqual(store.parcels, [parcel])
+    }
+
     @MainActor func testOfflineAndServerErrorPreserveExpiredRefreshableSession() async throws {
         for serverError in [false, true] {
             let transport = transport()

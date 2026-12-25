@@ -17,6 +17,14 @@ enum ParcelLookupCountry {
     }
 }
 
+/// What the server answered when asked for the account's list.
+enum PackageListAnswer: Sendable {
+    /// 304: the list is the one the tag sent was given with, checks and notice included.
+    case unchanged
+    /// The list, and the tag that names it, sent back with the next request; none from a server that gives none.
+    case list(PackageListResponse, tag: String?)
+}
+
 enum DeliveryAPIError: LocalizedError {
     case authenticationExpired
     case duplicateTracking(UUID)
@@ -351,12 +359,21 @@ final class DeliveryAPIClient {
 
     /// `hidden`: read with no window on screen, as the menu bar reads it, so the service doesn't count it as a look.
     func listPackages(hidden: Bool = false) async throws -> [Parcel] {
-        try await packageList(hidden: hidden).packages
+        guard case .list(let read, _) = try await packageList(hidden: hidden) else { throw DeliveryAPIError.invalidResponse }
+        return read.packages
     }
 
-    /// The account's list, with the notice the server sets at its top, if any (`AppNotices`).
-    func packageList(hidden: Bool = false) async throws -> PackageListResponse {
-        try await request("/api/packages?includeArchived=true\(hidden ? "&hidden=true" : "")")
+    /// The account's list, with the notice the server sets at its top, if any (`AppNotices`). `tag`, the last answer's
+    /// ETag, makes a list that is as it was a 304, without a body. A server that gives no ETag answers in full each time.
+    func packageList(hidden: Bool = false, tag: String? = nil) async throws -> PackageListAnswer {
+        let (data, response) = try await rawRequest("/api/packages?includeArchived=true\(hidden ? "&hidden=true" : "")",
+                                                    headers: tag.map { [Self.ifNoneMatch: $0] } ?? [:])
+        if response.statusCode == 304 { return .unchanged }
+        do {
+            return .list(try await Self.decode(PackageListResponse.self, from: data), tag: response.value(forHTTPHeaderField: "ETag"))
+        } catch {
+            throw DeliveryAPIError.invalidResponse
+        }
     }
 
     /// `typedNumber`: the number as typed, from `CarrierDetectionRequest.typedNumber(_:for:)`. `lookupCountry`: a country

@@ -238,7 +238,9 @@ final class FriendsActivityStore: ObservableObject {
         do {
             let next = try await DeliveryAPIClient(configuration: .current, session: session).friendsActivity()
             guard current == generation, !Task.isCancelled else { return }
-            updates = next.updates.filter { !dismissed.contains($0.friendID) }
+            let news = next.updates.filter { !dismissed.contains($0.friendID) }
+            // Asked every 30 seconds and mostly the same: nothing is drawn again for it.
+            if updates != news { updates = news }
         } catch { /* Keep an existing notice on transient network failures. */ }
     }
 

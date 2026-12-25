@@ -75,6 +75,8 @@ final class ParcelStore: ObservableObject {
     var appNoticeDefaults: UserDefaults = .standard
     /// When the list shown was last read from the server: saved beside the account's saved list, and a guest's
     /// parcels' last answer. Nil when this device never read it.
+    ///
+    /// Set at each read, of an unchanged list too: that draws the days and the "2 hours ago" again as time goes by.
     @Published private(set) var listReadAt: Date?
     /// What each of the account's parcels shows while a check its opening or a refresh by hand brought forward runs
     /// (`ParcelChecks`): only those that show something.
@@ -221,6 +223,23 @@ final class ParcelStore: ObservableObject {
     /// When a notification last had each link's parcel read (`readNotifiedLink`).
     private var notifiedReads: [String: Date] = [:]
     private var cacheOwnerID: UUID?
+    /// The last list the server gave, with the ETag that names it: asked with it, an unchanged list comes back without
+    /// its parcels, and is this one. In memory only, and never for another sign-in.
+    private struct ListAnswer {
+        let generation: UUID
+        let tag: String
+        let read: PackageListResponse
+    }
+    private var lastList: ListAnswer?
+    /// The read of the list as the app opens (`openList`), while it is on its way.
+    private struct OpeningRead {
+        let id: UUID
+        let generation: UUID
+        let revision: Int
+        let began: ContinuousClock.Instant
+        let task: Task<Void, Never>
+    }
+    private var openingRead: OpeningRead?
     private var mutationRevision = 0
     private var loadSequence = 0
     /// The `seen_at` the account's parcels were last marked with on this device, until a read of the list brings one
@@ -380,6 +399,8 @@ final class ParcelStore: ObservableObject {
         notificationInvitationDismissed = NotificationInvitationPreference.isDismissed(for: session.user?.id)
         mutationRevision += 1
         loadSequence += 1
+        lastList = nil
+        openingRead = nil
         holdingDeliverySurfaces = reopening
         cacheCurrent = false
         let saved = reopening ? session.user.flatMap { cache.load(userID: $0.id) } : nil
@@ -714,12 +735,15 @@ final class ParcelStore: ObservableObject {
             if let account = session.user?.id, let left = ShopImportHandover.move(to: account, defaults: shopImportDefaults) {
                 for site in left.sites { Task { await forgetShopData(account: left.guest, site: site) } }
             }
+            let moving = !device.claims.isEmpty
             await claimDeviceParcels()
+            // A list asked for before they had all moved into the account may lack some.
+            if moving { openingRead = nil }
             await bringDeviceOrdersAlong()
         }
         guard (try? session.checkGeneration(generation)) != nil else { return }
         if !isDemo { Task { await loadShopWaits() }; Task { await loadOrders() } }
-        await load(showSpinner: true)
+        await openList(showSpinner: true)
         guard (try? session.checkGeneration(generation)) != nil else { return }
         await refreshNotificationState()
         guard (try? session.checkGeneration(generation)) != nil else { return }
@@ -734,6 +758,8 @@ final class ParcelStore: ObservableObject {
     func setActive(_ active: Bool, onScreen: Bool? = nil) {
         let returning = active && !isActive
         isActive = active
+        // A request on its way as the app leaves the front may never be answered: the return asks again.
+        if !active { openingRead = nil }
         let shown = onScreen ?? active
         let back = shown && !self.onScreen
         self.onScreen = shown
@@ -754,7 +780,7 @@ final class ParcelStore: ObservableObject {
         if active && session.isAuthenticated {
             Task {
                 await refreshNotificationState()
-                await load(showSpinner: false)
+                await openList(showSpinner: false)
             }
             // The launch loads the preferences itself. A return reads them again: the email
             // can be switched off outside the app, from a link in an email.
@@ -777,9 +803,34 @@ final class ParcelStore: ObservableObject {
         guard !retired else { return }
         if isGuest { await loadDeviceParcels(hidden: hidden); return }
         await loadAccountParcels(showSpinner: showSpinner, hidden: hidden)
-        // The links forgotten on this iPhone before the service could be told reach it as a guest's refresh sends them,
-        // rather than wait for a sign-out with their parcels and pushes.
+        await tellForgotten()
+    }
+
+    /// The links forgotten on this iPhone before the service could be told reach it as a guest's refresh sends them,
+    /// rather than wait for a sign-out with their parcels and pushes.
+    private func tellForgotten() async {
         if session.isAuthenticated && !isDemo { await device.tellForgotten() }
+    }
+
+    /// Reads the account's list as the app opens. A launch and the app coming to the front each ask for it, at about the
+    /// same moment: the second waits for the first one's read, rather than ask for the same list again.
+    private func openList(showSpinner: Bool) async {
+        guard !retired else { return }
+        // One begun long before may be a launch's in the background, held with the app: it may never be answered.
+        if let reading = openingRead, reading.generation == session.generation, reading.revision == mutationRevision,
+           reading.began.duration(to: .now) < .seconds(5) {
+            if showSpinner && parcels.isEmpty && !loading { loading = true }
+            await reading.task.value
+        } else {
+            let id = UUID()
+            let task = Task {
+                await loadAccountParcels(showSpinner: showSpinner)
+                if openingRead?.id == id { openingRead = nil }
+            }
+            openingRead = OpeningRead(id: id, generation: session.generation, revision: mutationRevision, began: .now, task: task)
+            await task.value
+        }
+        await tellForgotten()
     }
 
     /// Two notifications about one link this close together have its parcel read once: one shown over the app, then
@@ -2654,7 +2705,17 @@ final class ParcelStore: ObservableObject {
     /// The demo's list has no notice.
     private func list(hidden: Bool = false) async throws -> PackageListResponse {
         if isDemo { return PackageListResponse(packages: demo.list()) }
-        return try await api.packageList(hidden: hidden)
+        let generation = session.generation
+        let last = lastList.flatMap { $0.generation == generation ? $0 : nil }
+        switch try await api.packageList(hidden: hidden, tag: last?.tag) {
+        case .unchanged:
+            guard let last else { throw DeliveryAPIError.invalidResponse }
+            return last.read
+        case .list(var read, let tag):
+            read.packages = Self.keeping(parcels, in: read.packages)
+            if generation == session.generation { lastList = tag.map { ListAnswer(generation: generation, tag: $0, read: read) } }
+            return read
+        }
     }
 
     /// Takes in what a read of the account's list says of its checks (`ParcelChecks`), and waits for their next moment.

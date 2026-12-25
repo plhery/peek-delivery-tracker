@@ -5637,6 +5637,41 @@ final class SessionIsolationTests: XCTestCase {
         session.forceSignOut()
     }
 
+    /// Sign in closed while its code is on the way: the next launch doesn't open it again, though the code was sent.
+    @MainActor func testASignInClosedWhileItsCodeIsSentIsNotOpenedAgain() async throws {
+        let transport = transport()
+        defer { transport.invalidateAndCancel() }
+        let suite = "CodeTests.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let session = SessionStore(configuration: configuration, defaults: defaults, persistence: MemorySessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+
+        respond(Data("{}".utf8))
+        try await session.sendCode(to: "test@example.com", unlock: UnlockReason.email.rawValue, language: .en)
+        XCTAssertEqual(session.awaitedCode?.email, "test@example.com")
+        XCTAssertEqual(session.awaitedCode?.unlock, UnlockReason.email.rawValue)
+
+        let asked = expectation(description: "the code is asked for")
+        var answer: (() -> Void)?
+        SessionTestURLProtocol.handler = { _, complete in
+            answer = { complete(.success((200, Data("{}".utf8)))) }
+            asked.fulfill()
+        }
+        let sending = Task { try await session.sendCode(to: "test@example.com", language: .en) }
+        await fulfillment(of: [asked], timeout: 5)
+        XCTAssertNotNil(session.awaitedCode)
+        session.forgetAwaitedCode()
+        answer?()
+        try await sending.value
+        XCTAssertNil(session.awaitedCode)
+
+        // A code that couldn't be sent is not waited for.
+        offline()
+        do { try await session.sendCode(to: "test@example.com", language: .en); XCTFail("Sent offline") } catch { }
+        XCTAssertNil(session.awaitedCode)
+    }
+
     /// The server down, then the iPhone offline: the list says the one that holds now, never both.
     @MainActor func testGoingOfflineTakesTheServerDownNoticeAway() async throws {
         let transport = transport()

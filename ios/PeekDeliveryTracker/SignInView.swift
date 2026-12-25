@@ -804,8 +804,7 @@ struct SignInView: View {
             errorView
             Button {
                 run {
-                    try await session.sendCode(to: email.cleanedEmail, language: localizer.language)
-                    session.awaitCode(sentTo: email.cleanedEmail, unlock: unlock?.rawValue)
+                    try await session.sendCode(to: email.cleanedEmail, unlock: unlock?.rawValue, language: localizer.language)
                     step = .code
                 }
             } label: {

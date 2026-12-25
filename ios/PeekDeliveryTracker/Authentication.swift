@@ -237,17 +237,27 @@ final class SessionStore: ObservableObject {
         state = .welcome
     }
 
-    func sendCode(to email: String, language: AppLanguage) async throws {
+    /// Emails a sign-in code. The form waits for it (`awaitCode`) from the moment it is asked for: a form closed while
+    /// the code is on its way has forgotten it, and its answer then brings nothing back.
+    func sendCode(to email: String, unlock: String? = nil, language: AppLanguage) async throws {
         var analyticsSucceeded = false
         analytics("sign-in-code-send", .started)
         defer { analytics("sign-in-code-send", analyticsSucceeded ? .success : .error) }
         let body = ["email": email, "create_user": true, "data": ["locale": language.rawValue]] as [String: Any]
-        _ = try await authRequest(
-            path: "otp",
-            method: "POST",
-            jsonObject: body,
-            response: EmptyAuthResponse.self
-        )
+        awaitCode(sentTo: email, unlock: unlock)
+        let awaited = awaitedCode
+        do {
+            _ = try await authRequest(
+                path: "otp",
+                method: "POST",
+                jsonObject: body,
+                response: EmptyAuthResponse.self
+            )
+        } catch {
+            // Not one asked for since, by a form opened again.
+            if awaitedCode == awaited { forgetAwaitedCode() }
+            throw error
+        }
         analyticsSucceeded = true
     }
 

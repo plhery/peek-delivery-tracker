@@ -1,6 +1,7 @@
 import { classifyStage, inferStage, resultStage, type CarrierResult } from 'universal-parcel-scraper';
 import { eventTimestamp, resultTimezone, statusMapAnswer } from 'universal-parcel-scraper/app';
 import { STAGES } from '../generated/apiContract';
+import { readWords } from './scanRepeats';
 import { isRecord, type JsonObject } from './types';
 
 /**
@@ -118,6 +119,20 @@ export const KEEPS_STAGE = new RegExp([
 ].join('|'), 'i');
 
 /**
+ * Whether a scan its adapter kept in transit with no source of its own is a label told again: an earlier scan of the
+ * answer has its words, and its place, if it names one, has been told too. JRT and Colissimo write the parcel's data
+ * received once more on the way, which would head the parcel as its newest news. In a new place, or in words the answer
+ * has not told, it says something and stays a line of its own.
+ */
+function toldAgain(scans: readonly JsonObject[], times: readonly number[], index: number): boolean {
+  const scan = scans[index];
+  if (scan.stage !== 'in_transit' || scan.stage_source !== 'none') return false;
+  const earlier = scans.filter((_, other) => times[other] < times[index] || (times[other] === times[index] && other > index));
+  const told = (key: 'description' | 'location') => earlier.some((other) => readWords(other[key]) === readWords(scan[key]));
+  return told('description') && (readWords(scan.location) === '' || told('location'));
+}
+
+/**
  * The scans of one carrier's answer, a notice its adapter gave no stage of its own given the stage of the scan
  * dated before it, with no source of its own, as an adapter that keeps it gives it (DPD France's acceptance
  * notice): the carrier's map leaves its code or wording without a stage, noting that it keeps the stage of the scan
@@ -125,13 +140,16 @@ export const KEEPS_STAGE = new RegExp([
  * news that the parcel moves. A notice dated first takes registered. Oldest first; of two scans at one instant, the
  * one listed after is older, as carriers list theirs newest first. Every scan the map reads so, whoever kept its
  * stage, is marked `kept_stage`: in transit too, where no stage of its own tells it from a scan no rule reads, the
- * apps then show it under the scan before it (stageNotices.ts). The stored replay restages stored rows alike.
+ * apps then show it under the scan before it (stageNotices.ts). The stored replay restages stored rows alike. A label
+ * told again on the way (`toldAgain`), which the map reads as registered, is marked too, by the check alone.
  */
 export function keptNotices(carrier: string, scans: readonly JsonObject[], instants: readonly (string | null)[]): JsonObject[] {
-  const marked = scans.map((scan) => {
+  const times = instants.map((instant) => Date.parse(instant ?? ''));
+  const marked = scans.map((scan, index) => {
     const answer = statusMapAnswer({ carrier, providerCode: typeof scan.provider_code === 'string' ? scan.provider_code : null,
       description: String(scan.description ?? '') });
-    return answer.kind === 'intentional_gap' && KEEPS_STAGE.test(answer.note);
+    return answer.kind === 'intentional_gap' ? KEEPS_STAGE.test(answer.note)
+      : answer.kind === 'mapped' && answer.stage === 'registered' && toldAgain(scans, times, index);
   });
   if (!marked.includes(true)) return [...scans];
   // An adapter that kept the stage itself leaves the scan as it gave it, marked. Pending is no stage kept: AliExpress
@@ -140,7 +158,6 @@ export function keptNotices(carrier: string, scans: readonly JsonObject[], insta
     && !(VALID_STAGES.has(String(scan.stage ?? '')) && scan.stage !== 'pending' && scan.stage_source === 'none'));
   if (!notices.includes(true)) return scans.map((scan, index) => marked[index] ? { ...scan, kept_stage: true } : scan);
   const read = scanStages(scans, instants);
-  const times = instants.map((instant) => Date.parse(instant ?? ''));
   const order = scans.map((_, index) => index).filter((index) => Number.isFinite(times[index]))
     .sort((a, b) => times[a] - times[b] || b - a);
   const kept = [...scans];

@@ -1725,7 +1725,9 @@ number, which no carrier tracks.
   the scan dated before it and marks it one (`kept_stage`, `keptNotices`), so it goes under that
   scan in transit too, where no stage of its own tells it from news that the parcel moves, and
   after a delivery or a return, where it is stored pending (RAM's proof of delivery captured hours
-  later). The apps' days without news count from the newest row the scan's carrier dated after it, such as a notice that
+  later). So is a label its carrier tells again in the same words once the parcel is in transit (JRT's "The electronic
+  cargo information has been received"), unless it names a place no scan before it named.
+  The apps' days without news count from the newest row the scan's carrier dated after it, such as a notice that
   a flight is late (`latest_notice`): not from Peek's own rows, a status seen without a time, another carrier's copy of a
   scan, nor words its carrier told before at that place. A scan
   the carrier dated by its day alone, or on a wall clock in no zone, is served with that

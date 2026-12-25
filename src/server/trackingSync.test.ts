@@ -397,6 +397,32 @@ describe('tracking event normalization', () => {
       .map((row) => (row.raw_data as JsonObject).kept_stage)).toEqual([undefined]);
   });
 
+  it('marks a label told again on the way as a notice, unless it names a new place or was not told before', () => {
+    // JRT's record of the parcel's data, which its adapter keeps in transit when it comes again (synthetic scans).
+    const label = (time: string, extra: JsonObject = {}) => ({ time, description: 'The electronic cargo information has been received',
+      stage: 'in_transit', stage_source: 'none', ...extra });
+    const first = label('2026-09-10T06:00:00Z', { stage: 'registered', stage_source: 'carrier_map' });
+    const moved = { time: '2026-09-11T06:00:00Z', description: 'Fixture departure', location: 'Shenzhen', stage: 'in_transit', stage_source: 'carrier_map' };
+    const marked = (...events: JsonObject[]) => buildEvents({ id: 'package-1', carrier: 'jrt' }, { status: 'in_transit', events }, 'jrt')
+      .map((row) => [row.stage, (row.raw_data as JsonObject).kept_stage]);
+    expect(marked(label('2026-09-12T06:00:00Z'), moved, first)).toEqual([['in_transit', true], ['in_transit', undefined], ['registered', undefined]]);
+    // The apps head the parcel with the departure, and show the label's words under it.
+    const rows = buildEvents({ id: 'package-1', carrier: 'jrt' }, { status: 'in_transit', events: [label('2026-09-12T06:00:00Z'), moved, first] }, 'jrt')
+      .map((row, index) => ({ ...row, id: ['again', 'moved', 'first'][index], stage_source: (row.raw_data as JsonObject).stage_source,
+        kept_stage: (row.raw_data as JsonObject).kept_stage }));
+    const served = (withEventPlaces({ id: 'package-1', carrier: 'jrt', tracking_events: rows }) as { tracking_events: JsonObject[] }).tracking_events;
+    expect(Object.fromEntries(served.map(({ id, relay_of }) => [id, relay_of ?? null]))).toEqual({ again: 'moved', moved: null, first: null });
+    // At a place an earlier scan named, too; at a new one it is news.
+    expect(marked(label('2026-09-12T06:00:00Z', { location: 'Shenzhen' }), moved, first)[0]).toEqual(['in_transit', true]);
+    expect(marked(label('2026-09-12T06:00:00Z', { location: 'Madrid' }), moved, first)[0]).toEqual(['in_transit', undefined]);
+    // A label the answer had not told yet has words of its own, and so has a step kept in transit that is no label.
+    expect(marked(label('2026-09-12T06:00:00Z'), moved)[0]).toEqual(['in_transit', undefined]);
+    expect(marked(label('2026-09-12T06:00:00Z', { description: 'Fixture step' }), moved,
+      { ...first, description: 'Fixture step' })[0]).toEqual(['in_transit', undefined]);
+    // One its adapter stages itself is the carrier's step.
+    expect(marked(label('2026-09-12T06:00:00Z', { stage_source: 'carrier_map' }), moved, first)[0]).toEqual(['in_transit', undefined]);
+  });
+
   it('dates scans a carrier gives by their day alone at that day, in its order, with no observed row', () => {
     // NACEX heads its history with calendar days and gives no clock (synthetic scans).
     const rows = buildEvents({ id: 'package-1', carrier: 'nacex', current_stage: 'in_transit' }, {

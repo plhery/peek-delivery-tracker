@@ -155,7 +155,7 @@ const heldLookups = new AsyncLocalStorage<{ carrier: string; records: { record: 
  * Why Peek recorded a successful lookup as one without history (`no_history`): the carrier's answer
  * held nothing (`empty_answer`), was set aside (`set_aside_` and the router's reason, such as
  * `set_aside_local_clock`), was an earlier parcel's under a reused number (`older_parcel`), or showed
- * no movement within recognition's 60 days (`older_answer`). A set-aside answer that gave the carrier's
+ * no movement within recognition's 60 days or since the parcel was added (`older_answer`). A set-aside answer that gave the carrier's
  * status alone (`summary_only`) is counted as its own outcome, `summary_only`.
  */
 export type LookupVerdict = 'empty_answer' | `set_aside_${string}` | typeof SUMMARY_ONLY | 'older_parcel' | 'older_answer';
@@ -170,7 +170,7 @@ const VERDICT_MESSAGES: Record<string, string> = {
   empty_answer: 'The carrier answered with an empty result',
   summary_only: 'The carrier answered with its status alone, which Peek set aside',
   older_parcel: 'The carrier answered with an older parcel for this number',
-  older_answer: 'The carrier answered with no movement in recognition\'s 60 days',
+  older_answer: 'The carrier answered with no movement in recognition\'s 60 days or since the parcel was added',
 };
 
 /** A check's successful lookups, held back until it ends, with the verdict Peek gave each answer. */

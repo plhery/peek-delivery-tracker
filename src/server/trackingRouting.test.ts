@@ -2512,6 +2512,29 @@ describe('persistent tracking routing', () => {
           result: { routing: { late_asks: ['seur'] } } });
       });
 
+      it.each([
+        // Added on 1 August and delivered over 30 days before this check: a delivery after the adding is the parcel's own.
+        ['delivered after it was added', { lastActivityAt: '2026-08-03T11:00:00Z' }, true],
+        ['delivered after it was added, on a local clock', { lastActivityAt: null, lastActivityLocal: '2026-08-03T11:00:00' }, true],
+        // One from before is a reused number's earlier parcel, as is one whose local clock may be from before.
+        ['delivered before it was added', { lastActivityAt: '2026-07-31T23:00:00Z' }, false],
+        ['delivered on a local clock that may be from before it was added', { lastActivityAt: null, lastActivityLocal: '2026-08-01T11:00:00' }, false],
+      ])('ages a recognition by the day the parcel was added: %s', async (_case, activity, filed) => {
+        const mark = vi.spyOn(stepRecorder, 'markLookup');
+        const { router, direct, recognize } = setup(time, { lateAsks: new Set(['seur']) });
+        recognize.mockResolvedValue({ known: true, finished: true, ...activity });
+        const stamp = activity.lastActivityAt ?? `${activity.lastActivityLocal}Z`;
+        direct.mockResolvedValue({ ...directValue('seur'), result: { status: 'delivered', current_stage: 'delivered', last_update: stamp,
+          events: [{ time: stamp, description: 'Delivered', stage: 'delivered' }] } });
+        const checked = await router.fetch(old(), false).then((value) => value.correction?.carrier, (error: RoutingDeferred) => {
+          if (!(error instanceof RoutingDeferred)) throw error;
+          return undefined;
+        });
+        expect(checked).toBe(filed ? 'seur' : undefined);
+        expect(direct).toHaveBeenCalledTimes(filed ? 1 : 0);
+        expect(mark.mock.calls.filter(([, verdict]) => verdict === 'older_answer')).toEqual(filed ? [] : [['seur', 'older_answer']]);
+      });
+
       it('leaves it unfiled when the history began after the month: another parcel has the number now', async () => {
         const { router, direct, recognize } = setup(time, { lateAsks: new Set(['seur']) });
         recognize.mockImplementation(knows('seur'));
@@ -2519,7 +2542,18 @@ describe('persistent tracking routing', () => {
         const failed = await router.fetch(old(), false).then(() => null, (error: RoutingDeferred) => error);
         expect(failed!.routing).toMatchObject({ late_asks: ['seur'], candidate_probes: { seur: { count: 1 } } });
         expect(failed!.routing).not.toHaveProperty('confirmed_carrier');
+        expect((failed!.routing.candidate_probes as JsonObject).seur).not.toHaveProperty('known');
         expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('foreign_history_rejected', expect.objectContaining({ provider: 'seur', category: 'later_parcel' }));
+      });
+
+      it('does not count a carrier as knowing the number for a parcel that began after the month and is long over', async () => {
+        const { router, direct, recognize } = setup(time, { lateAsks: new Set(['seur']) });
+        recognize.mockResolvedValue({ known: true, finished: true, lastActivityAt: '2026-07-20T11:00:00Z' });
+        direct.mockResolvedValue({ ...directValue('seur'), result: { status: 'delivered', current_stage: 'delivered', last_update: '2026-07-20T11:00:00Z',
+          events: [{ time: '2026-07-10T11:00:00Z', description: 'In transit', stage: 'in_transit' }, { time: '2026-07-20T11:00:00Z', description: 'Delivered', stage: 'delivered' }] } });
+        const failed = await router.fetch({ ...old(), created_at: '2026-06-01T00:00:00Z' }, false).then(() => null, (error: RoutingDeferred) => error);
+        // "Do you know who delivers it?" would name it first (carrierQuestion.ts).
+        expect((failed!.routing.candidate_probes as JsonObject).seur).not.toHaveProperty('known');
       });
 
       it('leaves it unfiled when the answer dates nothing: it does not say whose parcel it is', async () => {

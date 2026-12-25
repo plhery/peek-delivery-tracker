@@ -1236,8 +1236,8 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   When the number points to one carrier, `routing.likely_carrier` names it once that carrier
   was asked without saying it knows the number (recognition's answer, or a not-found or
   no-history answer to the check), with `since` from the first such check. Knowing only an
-  older parcel with the number, one whose last movement is past recognition's 60 days, is not
-  knowing it. A number points to
+  older parcel with the number, one whose last movement is from before the parcel was added and
+  past recognition's 60 days (30 for a delivered or returned one), is not knowing it. A number points to
   a carrier when it has that carrier's own format (detection lists that carrier alone, through
   a rule naming at least two characters outright, so no bare run of digits), or when detection
   prefers that carrier alone through a preferred rule naming at least two characters outright,

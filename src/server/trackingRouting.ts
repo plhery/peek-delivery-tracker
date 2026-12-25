@@ -28,7 +28,7 @@ import { plannedClocks } from './futureScans';
 import { atWrittenClock, plannedStepsOf, type PlannedStep } from './plannedSteps';
 import { eventTimestamp, latestResultTime, resultTimezone } from 'universal-parcel-scraper/app';
 import type { Recognition, TrackingContext } from 'universal-parcel-scraper/node';
-import { MAX_RECOGNITIONS, recognitionCandidates, recognizeAll, settleRecognition, type RecognitionCandidate } from 'universal-parcel-scraper';
+import { isoTime, MAX_RECOGNITIONS, recognitionCandidates, recognizeAll, settleRecognition, type RecognitionCandidate, type RecognitionOutcome } from 'universal-parcel-scraper';
 import { BROWSER_RECOGNITION_BUDGET_MS, browserRecognitionWorkBudget, BrowserRecognitionBusy, MAX_BROWSER_RECOGNITIONS } from './browserRecognition';
 import { namesBrandOf, providerCarrier } from './providerCarrier';
 import { normalizedLookupCountry } from './lookupCountry';
@@ -911,6 +911,22 @@ function beganLater(addedAt: unknown, ...results: (CarrierResult | undefined)[])
     .map((time) => Date.parse(eventTimestamp(time) ?? '')).filter(Number.isFinite));
   return Number.isFinite(oldest) && oldest > millis(addedAt) + CANDIDATE_PROBE_WINDOW;
 }
+/** The furthest a local clock runs ahead of UTC. */
+const WALL_CLOCK_AHEAD = 14 * HOUR;
+/**
+ * The carrier recognition settles on for a parcel. An answer whose newest scan came after the parcel was added is that
+ * parcel's, however long ago it ended: it is not aged as a reused number's earlier parcel is, whose scans all came
+ * before. A time on a local clock came after once it did in every zone.
+ */
+function settledFor(addedAt: unknown, outcomes: readonly RecognitionOutcome[], now: Date) {
+  const added = millis(addedAt);
+  const movedSince = ({ lastActivityAt, lastActivityLocal }: RecognitionOutcome) => {
+    const at = Date.parse(lastActivityAt ?? '');
+    const wall = isoTime(lastActivityLocal, 'UTC')?.timestamp ?? Number.NaN;
+    return (Number.isFinite(at) ? at : wall - WALL_CLOCK_AHEAD) >= added;
+  };
+  return settleRecognition(added ? outcomes.map((outcome) => movedSince(outcome) ? { ...outcome, lastActivityAt: now.toISOString() } : outcome) : outcomes, now);
+}
 /** The countries the catalog places a carrier in; none for one it places in no country. */
 const countriesOf = (carrier: string): readonly string[] =>
   (CARRIER_DEFINITIONS as Record<string, { countries?: readonly string[] } | undefined>)[carrier]?.countries ?? [];
@@ -1743,6 +1759,8 @@ export class TrackingRouter {
     const askedNow = new Set<string>();
     const pacedOut = (carrier: string) => !askedNow.has(carrier) && askableAt(carrier) > now().getTime();
     const late = this.options.lateAsks;
+    // Those whose lookup gave a parcel that began after this one's month: knowing the number, they know another parcel.
+    const laterParcels = new Set<string>();
     const noteAsk = (carrier: string) => {
       if (late?.has(carrier)) state.late_asks = [...new Set([...state.late_asks ?? [], carrier])];
       if (carrier === declared || !minimumInterval(carrier)) return;
@@ -1919,6 +1937,7 @@ export class TrackingRouter {
         if (late && beganLater(parcel.created_at, value.result, value.earlierResult)) {
           report('foreign_history_rejected', carrier, 'later_parcel');
           markLookup(carrier, 'set_aside_later_parcel');
+          laterParcels.add(carrier);
           throw new NoHistoryError(carrier, `${carrier} returned a later parcel for this number`);
         }
         // An answer without a date does not say whose parcel it is, months later: Jadlog knows most nine-digit numbers.
@@ -2422,7 +2441,7 @@ export class TrackingRouter {
       };
       const outcomes = due.length ? await recognizeAll(due, ask,
         next.length || outside.length ? Math.floor(RECOGNITION_BUDGET_MS / 2) : RECOGNITION_BUDGET_MS, signal) : [];
-      const missed = () => { const found = settleRecognition(outcomes, now()); return !found.carrier && !found.choices.length; };
+      const missed = () => { const found = settledFor(parcel.created_at, outcomes, now()); return !found.carrier && !found.choices.length; };
       const remaining = Math.floor(recognitionDeadline - performance.now());
       if (next.length && missed() && remaining > 0) {
         outcomes.push(...await recognizeAll(next, ask, remaining, signal));
@@ -2455,12 +2474,12 @@ export class TrackingRouter {
       }
       for (const outcome of outcomes) if (!refused.has(outcome.carrier)) noteAsk(outcome.carrier);
       signal?.throwIfAborted();
-      recognized = settleRecognition(outcomes, now()).carrier;
+      recognized = settledFor(parcel.created_at, outcomes, now()).carrier;
       // A carrier that knows only an older shipment with the number answered without history for this parcel.
       // Each carrier asked shows in the check's trail by its best answer, from known down to failed.
       const verdicts = new Map<string, number>();
       for (const outcome of outcomes) {
-        const older = outcome.status === 'known' && settleRecognition([outcome], now()).carrier !== outcome.carrier;
+        const older = outcome.status === 'known' && settledFor(parcel.created_at, [outcome], now()).carrier !== outcome.carrier;
         if (older) markLookup(outcome.carrier, 'older_answer');
         const rank = RECOGNITION_VERDICTS.indexOf(older ? 'no_history' : outcome.status);
         verdicts.set(outcome.carrier, Math.max(rank, verdicts.get(outcome.carrier) ?? -1));
@@ -2481,7 +2500,7 @@ export class TrackingRouter {
         return probesFirst && typeof theirs === 'string' && typeof ours === 'string' && theirs.trim().toUpperCase() !== ours.trim().toUpperCase();
       };
       for (const outcome of outcomes) {
-        if (outcome.needsInput || settleRecognition([outcome], now()).carrier !== outcome.carrier) continue;
+        if (outcome.needsInput || settledFor(parcel.created_at, [outcome], now()).carrier !== outcome.carrier) continue;
         if (preflightNamed && preflightNamed !== outcome.carrier) continue;
         const failure = state.failures[outcome.carrier];
         const retry = state.direct_retry_at;
@@ -2519,13 +2538,13 @@ export class TrackingRouter {
         ?? (heldDirect.has(outcome.carrier) ? activeRequirements(outcome.carrier, number)[0]?.field ?? null : null) }))
         .filter((outcome) => outcome.needsInput && outcome.needsInput !== 'phoneDigits' && appAsksInput(outcome.needsInput)
           && !needsUnaskedInput(outcome.carrier, number));
-      const needing = settleRecognition(asking, now()).carrier;
+      const needing = settledFor(parcel.created_at, asking, now()).carrier;
       const field = asking.find((outcome) => outcome.carrier === needing)?.needsInput;
       if (needing && field) {
         if (state.input_needed?.carrier !== needing) report('carrier_input_needed', needing);
         state.input_needed = { carrier: needing, field: appInputField(field) };
       } else if (outcomes.some((outcome) => outcome.carrier === state.input_needed?.carrier && outcome.status !== 'failed'
-        && !(unsettledDirect.has(outcome.carrier) && settleRecognition([outcome], now()).carrier === outcome.carrier))) {
+        && !(unsettledDirect.has(outcome.carrier) && settledFor(parcel.created_at, [outcome], now()).carrier === outcome.carrier))) {
         // Asked again, it no longer knows the number (or only an old parcel with it), or
         // tracks it without the input. A lookup that failed on the way leaves the request.
         delete state.input_needed;
@@ -2557,7 +2576,7 @@ export class TrackingRouter {
         const count = Math.min(20, (state.candidate_probes?.[carrier]?.count ?? 0) + 1);
         const longest = count > EARLY_ASKS && carrier !== guessed ? DAY : 6 * HOUR;
         // Known only on a recent answer: an older parcel sharing the number (FAN Courier reuses its AWBs) is not this one.
-        const known = outcomes.some((outcome) => outcome.carrier === carrier && settleRecognition([outcome], now()).carrier === carrier);
+        const known = !laterParcels.has(carrier) && outcomes.some((outcome) => outcome.carrier === carrier && settledFor(parcel.created_at, [outcome], now()).carrier === carrier);
         const answered = outcomes.some((outcome) => outcome.carrier === carrier && outcome.status !== 'failed');
         const missed = answered && !known && !pointsTo(carrier, count);
         const previous = state.candidate_probes?.[carrier];

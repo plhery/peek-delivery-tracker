@@ -948,7 +948,7 @@ Key JSON events:
   carrier that refuses the number, or `set_aside_elsewhere` for a carrier's parcel going to another country than the
   Add preflight's answer says, `set_aside_later_parcel` for one that began more than a month after the
   parcel was added, or `set_aside_undated` for one without a dated scan at a `late` check), a reused number's earlier parcel (`older_parcel`), a provider's included, or a
-  recognition that knows the number only with no movement in 60 days (`older_answer`). One set aside that gave the
+  recognition that knows the number only with no movement in 60 days (30 once delivered or returned) or since the parcel was added (`older_answer`). One set aside that gave the
   carrier's status alone (a `summary_only` result) is `summary_only` instead, reason `summary_only`, in health too,
   which Postgres leaves out of the outage rate as it does `not_found`. A check holds its
   successful lookups until it ends, or until the same carrier's next step or lookup, so an answer set aside and taken

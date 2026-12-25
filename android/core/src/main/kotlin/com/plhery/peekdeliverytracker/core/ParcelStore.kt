@@ -16,6 +16,7 @@ import com.plhery.peekdeliverytracker.core.api.NotificationPreferences
 import com.plhery.peekdeliverytracker.core.api.NotificationPreferencesClock
 import com.plhery.peekdeliverytracker.core.api.NotificationPreferencesDistance
 import com.plhery.peekdeliverytracker.core.api.PackageFile
+import com.plhery.peekdeliverytracker.core.api.PackageListResponse
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.ParcelAlertPreset
 import com.plhery.peekdeliverytracker.core.api.ParcelOrder
@@ -39,6 +40,7 @@ import kotlin.math.pow
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.currentCoroutineContext
@@ -584,6 +586,17 @@ class ParcelStore(
     private val notifiedReads = mutableMapOf<String, Instant>()
     private val identityObservation: AutoCloseable
     private var cacheOwnerId: UUID? = null
+
+    /**
+     * The last list the server gave, with the ETag that names it: asked with it, an unchanged list comes back without its
+     * parcels, and is this one. In memory only, and never for another sign-in.
+     */
+    private class ListAnswer(val generation: UUID, val tag: String, val read: PackageListResponse)
+    private var lastList: ListAnswer? = null
+
+    /** The read of the list as the app opens ([openList]), while it is on its way. */
+    private class OpeningRead(val generation: UUID, val revision: Int, val began: Instant, val read: Job)
+    private var openingRead: OpeningRead? = null
     private var mutationRevision = 0
     private var loadSequence = 0
 
@@ -669,6 +682,8 @@ class ParcelStore(
         notificationInvitationDismissed = invitationDismissed()
         mutationRevision += 1
         loadSequence += 1
+        lastList = null
+        openingRead = null
         holdingDeliverySurfaces = reopening
         cacheCurrent = false
         val saved = if (reopening) session.user?.let { cache.load(it.id) } else null
@@ -828,12 +843,15 @@ class ParcelStore(
             return
         }
         if (!isDemo) {
+            val moving = device.claims.isNotEmpty()
             claimDeviceParcels()
+            // A list asked for before they had all moved into the account may lack some.
+            if (moving) openingRead = null
             if (!stillCurrent(generation)) return
             session.user?.let { user -> orders?.bringAlong(OrdersOwner.Account(user.id)) { session.generation == generation } }
         }
         if (!stillCurrent(generation)) return
-        load(showSpinner = true)
+        openList(showSpinner = true)
         // The files of the notes brought along, and those that could not go last time, follow the list, which reads
         // them again once some have arrived.
         if (!isDemo && device.noteFiles?.sending?.isNotEmpty() == true) {
@@ -854,6 +872,8 @@ class ParcelStore(
     fun setActive(active: Boolean) {
         val returning = active && !appActive
         appActive = active
+        // A request on its way as the app leaves the front may never be answered: the return asks again.
+        if (!active) openingRead = null
         // A request left without an answer as the app went away is asked again on its return, as a new one.
         if (returning && serverDown == null) recheck = Recheck.Idle
         // A parcel whose first answer may have come meanwhile is asked about soon again, not at the list's pace.
@@ -861,7 +881,7 @@ class ParcelStore(
         if (active && session.isAuthenticated) {
             scope.launch {
                 refreshNotificationState()
-                load(showSpinner = false)
+                openList(showSpinner = false)
             }
             // The launch loads the preferences itself. A return reads them again: the email can be switched off
             // outside the app, from a link in an email.
@@ -881,9 +901,7 @@ class ParcelStore(
             return
         }
         loadAccountParcels(showSpinner)
-        // What was forgotten on this phone before signing in, while the service couldn't be told, is told now rather
-        // than at the sign-out's first refresh.
-        if (session.isAuthenticated && !isDemo) tryQuietly { device.tellForgotten() }
+        tellForgotten()
     }
 
     /**
@@ -901,6 +919,39 @@ class ParcelStore(
         if (last != null && !at.isBefore(last) && at.isBefore(last.plusSeconds(NOTIFIED_READ_GAP))) return
         notifiedReads[linkId] = at
         loadDeviceParcels(only = id, hidden = !opened && !appActive)
+    }
+
+    /**
+     * Reads the account's list as the app opens. A launch and the app coming to the front each ask for it, at about the
+     * same moment: the second waits for the first one's read, rather than ask for the same list again.
+     */
+    private suspend fun openList(showSpinner: Boolean) {
+        // One begun long before may be a launch's in the background, held with the app: it may never be answered.
+        val reading = openingRead?.takeIf {
+            it.generation == session.generation && it.revision == mutationRevision && now().timeIntervalSince(it.began) in 0.0..5.0
+        }
+        if (reading != null) {
+            if (showSpinner && parcels.isEmpty() && !loading) loading = true
+            reading.read.join()
+        } else {
+            // In the store's own scope: a launch cut short takes no read away from the one that waits for it.
+            val read = scope.launch(start = CoroutineStart.LAZY) {
+                loadAccountParcels(showSpinner)
+                if (openingRead?.read === coroutineContext[Job]) openingRead = null
+            }
+            openingRead = OpeningRead(session.generation, mutationRevision, now(), read)
+            read.start()
+            read.join()
+        }
+        tellForgotten()
+    }
+
+    /**
+     * What was forgotten on this phone before signing in, while the service couldn't be told, is told now rather than at
+     * the sign-out's first refresh.
+     */
+    private suspend fun tellForgotten() {
+        if (session.isAuthenticated && !isDemo) tryQuietly { device.tellForgotten() }
     }
 
     /** Reads the account's list and says how the read ended, so a refresh compares parcels only with a list it read. */
@@ -2540,7 +2591,14 @@ class ParcelStore(
 
     private suspend fun list(): List<Parcel> {
         if (isDemo) return demo.list()
-        val read = api.readPackageList()
+        val generation = session.generation
+        val last = lastList?.takeIf { it.generation == generation }
+        val read = when (val answer = api.readPackageList(last?.tag)) {
+            PackageListAnswer.Unchanged -> last?.read ?: throw DeliveryApiError.InvalidResponse()
+            is PackageListAnswer.Read -> answer.value.copy(packages = keeping(parcels, answer.value.packages)).also { read ->
+                if (generation == session.generation) lastList = answer.tag?.let { ListAnswer(generation, it, read) }
+            }
+        }
         val queued = read.packages.filter { it.checkingQueued == true }.map { it.id }.toSet()
         val (waiting, running) = read.checking.orEmpty().partition { it.packageId in queued }
         if (waiting.isNotEmpty()) followChecks(waiting.map { it.jobId }, ParcelChecks.QUEUED_FOR, fromStart = true)

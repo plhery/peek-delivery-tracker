@@ -2807,6 +2807,7 @@ class DeviceParcelTests {
         noteFiles: DeviceNoteFiles? = null,
         adds: (HttpRequest) -> HttpResponse = { jsonResponse(404) },
         changes: (HttpRequest) -> HttpResponse = { jsonResponse(404) },
+        forget: (suspend (String) -> Unit)? = null,
         uploads: (HttpRequest) -> HttpResponse = { jsonResponse(404) },
     ): SigningIn {
         val user = AuthUser(id = UUID.randomUUID(), email = "test@example.com", isAnonymous = false)
@@ -2844,7 +2845,8 @@ class DeviceParcelTests {
         }
         storage.pendingForgets = pendingForgets
         val calls = Calls()
-        return SigningIn(transport, device(client(calls), storage, scope, noteFiles = noteFiles), MemoryDefaults(), MemorySessionPersistence(), storage, calls)
+        val service = client(calls).let { client -> forget?.let { client.replacing(forget = { linkId, _ -> it(linkId) }) } ?: client }
+        return SigningIn(transport, device(service, storage, scope, noteFiles = noteFiles), MemoryDefaults(), MemorySessionPersistence(), storage, calls)
     }
 
     /** Whether the request adds a number: to an order, or on its own. */
@@ -3151,6 +3153,85 @@ class DeviceParcelTests {
             phone.calls.all,
         )
         assertEquals(emptyMap<String, String>(), phone.storage.pendingForgets)
+        session.forceSignOut()
+    }
+
+    /**
+     * The app comes to the front while a guest's parcels move into the account: the list asked for then may lack them,
+     * and the launch asks for it again once they have moved, whatever became of that one.
+     */
+    @Test
+    fun aListAskedForWhileAGuestsParcelsMoveIntoTheAccountIsAskedForAgain() = runTest {
+        val account = AccountRoom(1)
+        val phone = signingIn(listOf("22222222222A"), account, backgroundScope)
+        val session = phone.session(backgroundScope)
+        session.showWelcome()
+        val store = phone.store(session, backgroundScope)
+        session.verifyCode(email = "test@example.com", code = "123456")
+        val moved = Parcel(shared = pkg(UUID.randomUUID(), number = "TESTPARCEL123000"))
+        val answers = phone.transport.handler
+        val claiming = CompletableDeferred<Unit>()
+        val firstList = CompletableDeferred<Unit>()
+        val lists = mutableListOf<Int>()
+        phone.transport.handler = { request ->
+            when (request.method to request.path) {
+                "GET" to "/api/packages" -> {
+                    lists += account.claims.size
+                    val kept = if (account.claims.isEmpty()) emptyList() else listOf(moved)
+                    if (lists.size == 1) firstList.await()
+                    jsonResponse(200, JsonEncoder.deliveryTracker.encode(PackageListResponse.serializer(), PackageListResponse(kept)).decodeToString())
+                }
+                "POST" to "/api/packages/claim" -> {
+                    claiming.await()
+                    answers(request)
+                }
+                else -> answers(request)
+            }
+        }
+
+        backgroundScope.launch { store.start() }
+        runCurrent()
+        assertEquals(emptyList<Int>(), lists)
+        store.setActive(true)
+        runCurrent()
+        assertEquals(listOf(0), lists)
+        claiming.complete(Unit)
+        runCurrent()
+        assertEquals(listOf(0, 1), lists)
+        assertEquals(listOf(moved.id), store.parcels.map { it.id })
+        // The first one's answer, without it, comes last and changes nothing.
+        firstList.complete(Unit)
+        runCurrent()
+        assertEquals(listOf(moved.id), store.parcels.map { it.id })
+        assertTrue(phone.device.isEmpty)
+        session.forceSignOut()
+    }
+
+    /**
+     * An account without parcels, opened while the service is still told of a link forgotten here: the read of the list is
+     * over then, and the launch, which asks for itself, leaves no spinner behind.
+     */
+    @Test
+    fun noSpinnerStaysOnAnEmptyAccountWhileAForgottenLinkIsTold() = runTest {
+        val telling = CompletableDeferred<Unit>()
+        val phone = signingIn(
+            emptyList(), AccountRoom(0), backgroundScope, pendingForgets = mapOf("22222222222D" to key), forget = { telling.await() },
+        )
+        val session = phone.session(backgroundScope)
+        session.showWelcome()
+        val store = phone.store(session, backgroundScope)
+        session.verifyCode(email = "test@example.com", code = "123456")
+
+        store.setActive(true)
+        runCurrent()
+        assertNotNull(store.listReadAt)
+        backgroundScope.launch { store.start() }
+        runCurrent()
+        assertFalse(store.loading)
+        telling.complete(Unit)
+        runCurrent()
+        assertFalse(store.loading)
+        assertEquals(2, phone.transport.requests.count { it.method == "GET" && it.path == "/api/packages" })
         session.forceSignOut()
     }
 

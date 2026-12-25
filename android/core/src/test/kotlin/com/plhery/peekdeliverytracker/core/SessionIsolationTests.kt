@@ -1761,6 +1761,120 @@ class SessionIsolationTests {
         }
     }
 
+    /**
+     * The launch and the app coming to the front both ask for the list, at about the same moment: one request serves
+     * both. A return asks again, whatever became of a request on its way as the app left.
+     */
+    @Test
+    fun aLaunchAsksForTheListOnce() = runTest {
+        val transport = RecordingTransport()
+        val session = sessionStore(transport)
+        authorize(session, transport)
+        val store = store(session, transport)
+        val server = ListServer(listOf(parcel())).also { it.answers = CompletableDeferred() }
+        server.serve(transport)
+        store.setActive(true)
+        val launch = async { store.start() }
+        runCurrent()
+        assertEquals(1, server.tagsAsked.size)
+        server.answers.complete(Unit)
+        launch.await()
+        assertEquals(1, server.tagsAsked.size)
+        assertEquals(server.parcels.map { it.id }, store.parcels.map { it.id })
+        assertFalse(store.loading)
+
+        server.answers = CompletableDeferred()
+        store.setActive(false)
+        store.setActive(true)
+        runCurrent()
+        assertEquals(2, server.tagsAsked.size)
+        // Gone and back before that one's answer: the return asks for itself.
+        store.setActive(false)
+        store.setActive(true)
+        runCurrent()
+        assertEquals(3, server.tagsAsked.size)
+        server.answers.complete(Unit)
+    }
+
+    /**
+     * Someone else signs in while the last one's opening read is on its way: the list is asked for again, for them, and
+     * the last one's parcels never show.
+     */
+    @Test
+    fun aSignInDoesNotShareTheLastAccountsOpeningRead() = runTest {
+        val transport = RecordingTransport()
+        val session = sessionStore(transport)
+        authorize(session, transport)
+        val store = store(session, transport)
+        val first = ListServer(listOf(parcel()), tag = "W/\"first\"").also { it.answers = CompletableDeferred() }
+        first.serve(transport)
+        val opening = async { store.start() }
+        runCurrent()
+        assertEquals(1, first.tagsAsked.size)
+
+        authorize(session, transport)
+        val shown = mutableSetOf<UUID>()
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { store.parcelsFlow.collect { list -> shown += list.map { it.id } } }
+        val second = ListServer(listOf(parcel()), tag = "W/\"second\"")
+        second.serve(transport)
+        store.start()
+        first.answers.complete(Unit)
+        opening.await()
+        runCurrent()
+        // A tag of the last account's list says nothing of this one's.
+        assertEquals(listOf<String?>(null), second.tagsAsked)
+        assertEquals(second.parcels.map { it.id }, store.parcels.map { it.id })
+        assertEquals(second.parcels.map { it.id }.toSet(), shown)
+    }
+
+    /** An unchanged list comes back as a 304: the app keeps the one it has, and says when it was read. */
+    @Test
+    fun anUnchangedListIsAskedForWithItsTagAndLeavesTheOneShown() = runTest {
+        val transport = RecordingTransport()
+        val session = sessionStore(transport)
+        authorize(session, transport)
+        var clock = now
+        val store = testParcelStore(configuration, session, transport, backgroundScope, defaults, cacheFiles, now = { clock })
+        val server = ListServer(listOf(parcel()), tag = "W/\"v1\"")
+        server.serve(transport)
+        store.load()
+        val shown = store.parcels
+        clock = clock.plusSeconds(30)
+        store.load()
+        assertEquals(listOf(null, "W/\"v1\""), server.tagsAsked)
+        assertSame(shown, store.parcels)
+        assertEquals(clock, store.listReadAt)
+        assertTrue(store.listIsWhole)
+
+        server.parcels = listOf(server.parcels.single().copy(label = "Its new name"))
+        server.tag = "W/\"v2\""
+        store.load()
+        assertEquals("Its new name", store.parcels.single().label)
+        store.load()
+        assertEquals(listOf(null, "W/\"v1\"", "W/\"v1\"", "W/\"v2\""), server.tagsAsked)
+        assertEquals("Its new name", store.parcels.single().label)
+
+        // Another start of the app has the saved list, not its tag.
+        val relaunched = store(session, transport)
+        relaunched.load()
+        assertNull(server.tagsAsked.last())
+        assertEquals(store.parcels, relaunched.parcels)
+    }
+
+    /** A server that names no list, as an older one, is asked and read as ever. */
+    @Test
+    fun aServerWithoutTagsAnswersInFullEachTime() = runTest {
+        val transport = RecordingTransport()
+        val session = sessionStore(transport)
+        authorize(session, transport)
+        val store = store(session, transport)
+        val server = ListServer(listOf(parcel()))
+        server.serve(transport)
+        repeat(3) { store.load() }
+        assertEquals(listOf<String?>(null, null, null), server.tagsAsked)
+        assertEquals(server.parcels.map { it.id }, store.parcels.map { it.id })
+    }
+
     /** A read keeps the parcels it left as they were, and the scans of one that changed around them. */
     @Test
     fun aReadKeepsTheParcelsItLeftAsTheyWere() = runTest {

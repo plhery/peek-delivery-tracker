@@ -192,6 +192,15 @@ private const val UPLOAD_TIMEOUT = 120.0
 /** The request header that sends back an answer's ETag, so that an unchanged answer comes back as a bodiless 304. */
 private const val IF_NONE_MATCH = "If-None-Match"
 
+/** What the server answered when asked for the account's list. */
+sealed interface PackageListAnswer {
+    /** 304: the list is the one the tag sent was given with, checks and notice included. */
+    data object Unchanged : PackageListAnswer
+
+    /** The list, and the tag that names it, sent back with the next request; none from a server that gives none. */
+    data class Read(val value: PackageListResponse, val tag: String?) : PackageListAnswer
+}
+
 /** The server refused a note's file, with its status and the code that says why. */
 private class FileRefused(val status: Int, val code: ErrorResponseCode?) : Exception("The file was refused ($status)")
 
@@ -454,15 +463,25 @@ class DeliveryApiClient(
     }
 
     /** The account's parcels, with the notice the server sets for this app ([AppNotices]). */
-    suspend fun listPackages(): List<Parcel> = readPackageList().packages
+    suspend fun listPackages(): List<Parcel> =
+        (readPackageList() as? PackageListAnswer.Read)?.value?.packages ?: throw DeliveryApiError.InvalidResponse()
 
-    /** [listPackages], with the checks the account's opening brought forward (`checking`, [ParcelChecks]). */
-    suspend fun readPackageList(): PackageListResponse {
+    /**
+     * [listPackages], with the checks the account's opening brought forward (`checking`, [ParcelChecks]). [tag], the last
+     * answer's ETag, makes a list that is as it was a 304, without a body. A server that gives no ETag answers in full
+     * each time.
+     */
+    suspend fun readPackageList(tag: String? = null): PackageListAnswer {
         val app = notices?.header
-        val headers = if (app == null) emptyMap() else mapOf(AppNotices.HEADER_NAME to app)
-        val response = decodeAnswer(PackageListResponse.serializer(), rawRequest("/api/packages?includeArchived=true", headers = headers).body)
+        val headers = buildMap {
+            if (app != null) put(AppNotices.HEADER_NAME, app)
+            if (tag != null) put(IF_NONE_MATCH, tag)
+        }
+        val answer = rawRequest("/api/packages?includeArchived=true", headers = headers)
+        if (answer.statusCode == 304) return PackageListAnswer.Unchanged
+        val response = decodeAnswer(PackageListResponse.serializer(), answer.body)
         if (app != null) notices?.heard(response.notice)
-        return response
+        return PackageListAnswer.Read(response, answer.header("ETag"))
     }
 
     /** `typed`: the number as typed, which goes beside it when it differs ([typedTrackingNumber]). */

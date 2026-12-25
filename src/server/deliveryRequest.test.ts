@@ -60,6 +60,19 @@ describe('who can give the carrier the right address', () => {
       .toEqual({ kind: 'address', scan: 'asks', who: 'sender', carrier: 'royal-mail' });
   });
 
+  it('is the GLS of the country the parcel is bound for, and none where that country has none', () => {
+    const bound = (destination?: string, carrier = 'gls-de') => request(row(carrier, [onItsWay(),
+      scan(0, 'exception', 'The parcel is stored in the parcel center. It cannot be delivered as further address information is needed.', 'Sampleville', { id: 'asks' })],
+    { carrier_data: { active_tracking_carrier: carrier, ...destination ? { destination_country: destination } : {} } }));
+    expect(bound('ES')).toEqual({ kind: 'address', scan: 'asks', who: 'contact', carrier: 'gls-es' });
+    expect(bound('DE')).toEqual({ kind: 'address', scan: 'asks', who: 'contact', carrier: 'gls-de' });
+    // A GLS that serves its neighbour too.
+    expect(bound('PT', 'gls-es')).toEqual({ kind: 'address', scan: 'asks', who: 'contact', carrier: 'gls-es' });
+    expect(bound('LI')).toEqual({ kind: 'address', scan: 'asks', who: 'contact', carrier: 'gls-ch' });
+    expect(bound('BE')).toEqual({ kind: 'address', scan: 'asks', who: 'contact' });
+    expect(bound()).toEqual({ kind: 'address', scan: 'asks', who: 'contact', carrier: 'gls-de' });
+  });
+
   it('is the recipient for as long as the carrier\'s own page says, then its customer service or the shop', () => {
     const who = (carrier: string, moment: string) => {
       vi.setSystemTime(new Date(moment));

@@ -1,7 +1,7 @@
 import 'server-only';
 
 import { DateTime } from 'luxon';
-import { isAddressProblem, isRequestAnswered } from 'universal-parcel-scraper';
+import { CARRIER_DEFINITIONS, isAddressProblem, isRequestAnswered } from 'universal-parcel-scraper';
 import { inChinaAlone } from '../lib/carrierAnswers';
 import { deliveringCarrierId, displayedCarrierId } from '../lib/carriers';
 import { currentEvent, isFinal, sortEventsDesc, withRelays } from '../lib/stages';
@@ -132,10 +132,22 @@ function askingScan(events: readonly TrackingEvent[], says: ReadonlyMap<string, 
   return null;
 }
 
+/**
+ * GLS has a company of its own in each country, and the one a parcel is bound for delivers it, while the one that took it
+ * in goes on tracking it: GLS Germany's help page serves nobody whose parcel GLS Spain holds. A company can serve a
+ * neighbour too, as GLS Spain does Portugal and Andorra. None for a country whose GLS is in no catalog.
+ */
+function glsOf(country: string): CarrierId | null {
+  return GLS_COMPANIES.find((id) => (CARRIER_DEFINITIONS[id].countries as readonly string[] | undefined)?.includes(country)) ?? null;
+}
+const GLS_COMPANIES = (Object.keys(CARRIER_DEFINITIONS) as CarrierId[]).filter((id) => id.startsWith('gls-'));
+
 /** Who delivers the parcel, for its reader to turn to: none for a line that only sends it off or passes scans on. */
 function carrierToAsk(parcel: ParcelWithEvents): CarrierId | null {
   const carrier = deliveringCarrierId(parcel) ?? displayedCarrierId(parcel);
-  const abroad = !!parcel.destinationCountry && parcel.destinationCountry !== 'CN';
+  const destination = parcel.destinationCountry;
+  if (carrier.startsWith('gls-') && destination) return glsOf(destination);
+  const abroad = !!destination && destination !== 'CN';
   return carrier === 'unknown' || PASSES_ON.has(carrier) || (abroad && inChinaAlone(carrier)) ? null : carrier;
 }
 

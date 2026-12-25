@@ -421,15 +421,21 @@ function retryAfterMilliseconds(value: string | null): number {
   return Number.isFinite(milliseconds) ? Math.max(0, milliseconds) : 0;
 }
 
-async function apiRequest<T>(path: string, auth: ApiAuth | undefined, init?: RequestInit): Promise<T> {
+/** The last answer to a question asked again and again, by the tag the server gave it: unchanged, it isn't sent again. */
+interface HeldAnswer<T> { tag?: string; payload?: T }
+
+async function apiRequest<T>(path: string, auth: ApiAuth | undefined, init?: RequestInit, held?: HeldAnswer<T>): Promise<T> {
+  // A read answered meanwhile may replace what is held: "unchanged" is about the answer this one named.
+  const named = { ...held };
   let response: Response;
   try {
-    response = await authenticatedFetch(path, auth, init);
+    response = await authenticatedFetch(path, auth, named.tag ? { ...init, headers: { 'If-None-Match': named.tag } } : init);
   } catch (error) {
     // No answer while the device is online, or no new token from a sign-in server that is down: the server is down.
     if (unanswered(error) && deviceOnline() && !init?.signal?.aborted) throw new ServerDownError(0, null, { cause: error });
     throw error;
   }
+  if (response.status === 304 && named.payload !== undefined) return named.payload;
   const payload = (await response.json().catch(() => null)) as (
     T & { error?: string; packageId?: string; scope?: string }
   ) | null;
@@ -451,6 +457,7 @@ async function apiRequest<T>(path: string, auth: ApiAuth | undefined, init?: Req
     );
   }
   if (payload === null) throw new Error('The delivery service returned an empty response');
+  if (held) Object.assign(held, { tag: response.headers?.get('ETag') ?? undefined, payload });
   return payload;
 }
 
@@ -477,6 +484,8 @@ export function createApiRepo(
   let revision = 0;
   let listSequence = 0;
   let newestRead: Promise<ParcelWithEvents[]> | null = null;
+  /** The list is read every half a minute, and most reads find nothing new. */
+  const heldList: HeldAnswer<ApiPackageListResponse> = {};
   // An unchanged poll returns the same array, so the screen does not re-render.
   let latest: { serialized: string; parcels: ParcelWithEvents[] } | null = null;
   const cacheKey = auth ? `${API_CACHE_KEY}.${auth.userId}` : API_CACHE_KEY;
@@ -489,12 +498,12 @@ export function createApiRepo(
   }
 
   /** `overtakes`: whether a change makes the reads of the list already on their way too old to show. */
-  async function request<T>(path: string, requestAuth: ApiAuth | undefined, init?: RequestInit, overtakes = true): Promise<T> {
+  async function request<T>(path: string, requestAuth: ApiAuth | undefined, init?: RequestInit, overtakes = true, held?: HeldAnswer<T>): Promise<T> {
     // Capture this lifecycle: StrictMode may subscribe again before an old response arrives.
     const signal = AbortSignal.any([lifecycle.signal, ...(init?.signal ? [init.signal] : []),
       ...(auth?.signal ? [auth.signal] : [])]);
     signal.throwIfAborted();
-    const value = await apiRequest<T>(path, requestAuth, { ...init, signal });
+    const value = await apiRequest<T>(path, requestAuth, { ...init, signal }, held);
     signal.throwIfAborted();
     if (overtakes && init?.method && init.method !== 'GET') {
       changed();
@@ -657,7 +666,7 @@ export function createApiRepo(
     // A read while the page is out of sight, after a notification, does not count as the account's apps open.
     const payload = await request<ApiPackageListResponse>(
       `/api/packages?includeArchived=true${typeof document === 'undefined' || document.visibilityState === 'visible' ? '' : '&hidden=true'}`,
-      auth,
+      auth, undefined, true, heldList,
     );
     signal.throwIfAborted();
     auth?.signal?.throwIfAborted();

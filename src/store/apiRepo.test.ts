@@ -210,6 +210,70 @@ describe('createApiRepo', () => {
     await expect(reopened.list()).resolves.toBe(cached);
   });
 
+  it('says which list it holds, and shows it again when the server answers that nothing changed', async () => {
+    vi.setSystemTime(new Date('2026-11-15T10:00:00Z'));
+    const tagged = (body: unknown, tag: string) => response(body, true, 200, new Headers({ ETag: tag }));
+    const unchanged = () => ({ ...response(null, false, 304), json: vi.fn().mockRejectedValue(new SyntaxError('Unexpected end of JSON input')) });
+    const checking = [{ packageId: packageRow.id, jobId: 'job-1' }];
+    const listed: unknown[] = [tagged({ packages: [packageRow], checking }, 'W/"first"'), unchanged(), tagged({ packages: [{ ...packageRow, label: 'Coat' }] }, 'W/"second"'), unchanged()];
+    const fetch = vi.fn<(path: string, init?: RequestInit) => Promise<unknown>>((path) => Promise.resolve(path.startsWith('/api/packages') ? listed.shift() : response({ jobs: [] })));
+    vi.stubGlobal('fetch', fetch);
+    const sent = () => fetch.mock.calls.filter(([path]) => path.startsWith('/api/packages')).map(([, init]) => new Headers(init?.headers).get('If-None-Match'));
+    const followed = () => fetch.mock.calls.filter(([path]) => path.startsWith('/api/sync/jobs')).length;
+    const repo = createApiRepo();
+    try {
+      const first = await repo.list();
+      await vi.advanceTimersByTimeAsync(2_000);
+      expect(followed()).toBe(1);
+      vi.setSystemTime(new Date('2026-11-15T10:01:00Z'));
+
+      await expect(repo.list()).resolves.toBe(first);
+
+      // The list is as fresh as this read, and the checks it names are followed again, as when it is sent whole.
+      expect(repo.cachedAt!()).toBe('2026-11-15T10:01:00.000Z');
+      await vi.advanceTimersByTimeAsync(2_000);
+      expect(followed()).toBe(2);
+      const third = await repo.list();
+      expect(third.map(({ label }) => label)).toEqual(['Coat']);
+      await expect(repo.list()).resolves.toBe(third);
+      expect(sent()).toEqual([null, 'W/"first"', 'W/"first"', 'W/"second"']);
+    } finally {
+      window.localStorage.removeItem(API_CACHE_KEY);
+      window.localStorage.removeItem(`${API_CACHE_KEY}.at`);
+    }
+  });
+
+  it('archived then restored: a late read of the time between does not come back with an unchanged list', async () => {
+    const waiting: { tag: string | null; answer: (value: unknown) => void }[] = [];
+    vi.stubGlobal('fetch', vi.fn((path: string, init?: RequestInit) => path.startsWith('/api/packages?')
+      ? new Promise((answer) => waiting.push({ tag: new Headers(init?.headers).get('If-None-Match'), answer }))
+      : Promise.resolve(response(path.endsWith('/restore') ? packageRow : { ok: true }))));
+    const tagged = (body: unknown, tag: string) => response(body, true, 200, new Headers({ ETag: tag }));
+    const repo = createApiRepo();
+    try {
+      const first = repo.list();
+      await vi.advanceTimersByTimeAsync(0);
+      waiting[0].answer(tagged({ packages: [packageRow] }, 'W/"in"'));
+      expect((await first)[0].archivedAt).toBeUndefined();
+
+      await repo.remove(packageRow.id);
+      const between = expect(repo.list()).rejects.toMatchObject({ name: 'AbortError' });
+      await vi.advanceTimersByTimeAsync(0);
+      await repo.restore!(packageRow.id);
+      const last = repo.list();
+      await vi.advanceTimersByTimeAsync(0);
+      expect(waiting.map(({ tag }) => tag)).toEqual([null, 'W/"in"', 'W/"in"']);
+
+      waiting[1].answer(tagged({ packages: [{ ...packageRow, archived_at: '2026-11-15T10:00:00+00:00' }] }, 'W/"archived"'));
+      await between;
+      waiting[2].answer(response(null, false, 304));
+      expect((await last)[0].archivedAt).toBeUndefined();
+    } finally {
+      window.localStorage.removeItem(API_CACHE_KEY);
+      window.localStorage.removeItem(`${API_CACHE_KEY}.at`);
+    }
+  });
+
   it('refreshes at once when a push reports new server state', async () => {
     const worker = new EventTarget();
     Object.defineProperty(navigator, 'serviceWorker', { configurable: true, value: worker });

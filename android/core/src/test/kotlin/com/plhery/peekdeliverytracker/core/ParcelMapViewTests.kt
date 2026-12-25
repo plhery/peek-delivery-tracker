@@ -57,6 +57,12 @@ class ParcelMapViewTests {
     }
 
     @Test
+    fun aReturnedParcelNoLongerHeadsForTheCountryItWasSentTo() {
+        val sent = parcel("CH")
+        assertNull(ParcelRoute(sent.copy(trackingEvents = sent.trackingEvents.map { it.copy(stage = TrackingStage.Returned) }), atlas, AppLanguage.En).destination)
+    }
+
+    @Test
     fun routeWithoutADestinationOrAnUnknownCountryEndsAtItsLastScan() {
         assertNull(ParcelRoute(parcel(null), atlas, AppLanguage.En).destination)
         assertNull(ParcelRoute(parcel("XX"), atlas, AppLanguage.En).destination)

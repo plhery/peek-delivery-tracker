@@ -225,9 +225,11 @@ class ParcelRoute(places: List<RoutePlace?>, deliveries: Int = 0, destination: R
             val reached = current.place.id == destination.id ||
                 (destination.isCountry && current.place.country == destination.country) ||
                 current.place.point.kilometres(destination.point) < 15
-            // A delivery no scan places happened in the destination country, not at the last stop seen there.
-            val arrived = reached && (deliveries == 0 || located)
-            remaining = if (arrived) null else destination
+            // A placed delivery ends the route, whatever country the parcel was said to go to. One no scan places happened
+            // in that country, or in the one its scan names, not at the last stop seen there.
+            val arrived = if (deliveries > 0) located else reached
+            val elsewhere = if (deliveries > 0) newest.firstOrNull { it.country != destination.country } else null
+            remaining = if (arrived) null else elsewhere ?: destination
         }
         val points = stops.map { it.place.point } + listOfNotNull(remaining?.point)
         val extent = GeoPoint.extent(points) * GeoPoint.EARTH_KILOMETRES

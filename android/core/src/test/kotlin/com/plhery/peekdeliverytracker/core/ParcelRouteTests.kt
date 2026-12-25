@@ -211,6 +211,31 @@ class ParcelRouteTests {
     }
 
     @Test
+    fun theRouteEndsWhereTheParcelWasDeliveredOrGivenBackWhateverItsDestination() {
+        val slovakia = RoutePlace.country("SK", name = "Slovakia", at = GeoPoint(19.5, 48.7))
+        val italy = RoutePlace.country("IT", name = "Italy", at = GeoPoint(12.6, 42.8))
+        val milan = city("Milan", "IT", 9.19, 45.46)
+        val delivered = ParcelRoute(listOf(leipzig, milan, milan), deliveries = 1, destination = slovakia)
+        assertEquals(milan, delivered.current?.place)
+        assertTrue(delivered.latestLocated)
+        assertNull(delivered.destination)
+        assertNull(delivered.remainingKilometres)
+        assertEquals(listOf("DE", "IT"), delivered.countries)
+        // Before the delivery, and where no scan places it, the country is all that says where the parcel goes.
+        assertEquals(slovakia, ParcelRoute(listOf(leipzig, milan), destination = slovakia).destination)
+        assertEquals(slovakia, ParcelRoute(listOf(leipzig, milan, null), deliveries = 1, destination = slovakia).destination)
+        // A delivery told for the whole of Italy was there, not at the hub in Milan nor in Slovakia.
+        val countrywide = ParcelRoute(listOf(leipzig, milan, italy), deliveries = 1, destination = slovakia)
+        assertEquals(milan, countrywide.current?.place)
+        assertFalse(countrywide.latestLocated)
+        assertEquals(italy, countrywide.destination)
+        // Refused in Milan and handed back to its sender in Leipzig: the route ends there, not at the first delivery.
+        val back = ParcelRoute(listOf(leipzig, milan, milan, leipzig), deliveries = 1, destination = slovakia)
+        assertEquals(leipzig, back.current?.place)
+        assertNull(back.destination)
+    }
+
+    @Test
     fun theRemainingLegLastsUntilArrival() {
         val travelling = ParcelRoute(listOf(kyoto, leipzig), destination = switzerland)
         assertEquals(switzerland, travelling.destination)

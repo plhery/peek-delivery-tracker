@@ -2375,6 +2375,31 @@ describe('the MCP endpoint', () => {
     expect(enqueue).not.toHaveBeenCalled();
   });
 
+  it('keeps the private link of the parcel\'s own carrier, and gives a tracking service the postcode it asks for beside it', async () => {
+    const link = 'https://tracking.app.planzer.ch/delivery/info?deliveryNumber=49361725&t=synthetic-token-0';
+    const base = stored(20, 'in_transit', { trackingNumber: '528170049361725' });
+    const parcel = { ...base, carrier: 'planzer', tracking_url: link, dpd_postcode: null };
+    ownParcel(parcel);
+    const change = vi.spyOn(service, 'changeAccountPackageCarrier').mockResolvedValue(true);
+    vi.spyOn(service, 'enqueueSyncJob').mockResolvedValue({ row: { id: '8e000000-0000-4000-a000-000000000004' }, queued: true } as Awaited<ReturnType<typeof service.enqueueSyncJob>>);
+    const secret = connect(['parcels:read', 'parcels:edit']);
+
+    expect((await call(secret, 'change_carrier', { parcel: parcel.id, carrier: 'planzer' })).result!.structuredContent)
+      .toMatchObject({ carrierId: 'planzer', checking: false });
+    expect(change).not.toHaveBeenCalled();
+
+    const give = vi.spyOn(service, 'setAccountProviderPostcode').mockResolvedValue(true);
+    const asked = { ...parcel, carrier_data: { ...base.carrier_data, routing: { provider_input_needed: { provider: 'Ship24', field: 'dpdPostcode' } } } };
+    ownParcel(asked);
+    expect((await call(secret, 'change_carrier', { parcel: parcel.id, carrier: 'planzer', postcode: '8001' })).result!.structuredContent)
+      .toMatchObject({ carrierId: 'planzer', postcodeFor: 'Ship24' });
+    expect(give).toHaveBeenCalledExactlyOnceWith(userId, parcel.id, '8001');
+
+    // The link is one carrier's own: another carrier is given none.
+    await call(secret, 'change_carrier', { parcel: parcel.id, carrier: 'swiss-post' });
+    expect(change).toHaveBeenCalledExactlyOnceWith(userId, parcel.id, 'swiss-post', null, null, null);
+  });
+
   it('gives a tracking service the postcode it asks for where the app\'s "Add postcode" saves it, and checks the parcel again', async () => {
     const base = stored(19, 'pending', { trackingNumber: 'RR471035825CH' });
     const asked = { ...base, carrier: 'swiss-post', dpd_postcode: null, sync_status: 'waiting', tracking_events: [],

@@ -1754,7 +1754,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     const id = String(row.id);
     const number = row.tracking_number;
     // A carrier that takes a postcode or phone digits keeps the ones the parcel has, as the edit sheet shows them filled
-    // in, and a postcode kept, or given again, keeps the country it was given with.
+    // in, and a postcode kept, or given again, keeps the country it was given with. The parcel's own carrier keeps its link.
     const takes = new Set(carrierRequirements(carrier as CarrierId, number).map((requirement) => requirement.field));
     // A tracking service's ask for the postcode, answered as the app's "Add postcode" answers it: under the parcel's own
     // carrier, when that carrier takes no postcode itself, the postcode is kept for the tracking services alone.
@@ -1769,7 +1769,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     try {
       values = packageCarrierValues({
         carrier,
-        trackingUrl: trackingLink ?? '',
+        trackingUrl: trackingLink ?? (carrier === row.carrier ? nullableText(row.tracking_url) ?? '' : ''),
         dpdPostcode: keptPostcode,
         dpdPostcodeCountry: forProvider ? '' : postcodeCountry ?? keptCountry,
         phoneDigits: phoneDigits ?? (carrier === row.carrier && takes.has('phoneDigits') ? nullableText(row.phone_digits) ?? '' : ''),

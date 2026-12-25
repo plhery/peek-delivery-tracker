@@ -2791,6 +2791,32 @@ final class CarrierCatalogTests: XCTestCase {
         XCTAssertFalse(FileManager.default.fileExists(atPath: otherCache.path))
     }
 
+    /// The whole catalog is read, checked and kept off the main thread, which goes on drawing meanwhile.
+    @MainActor
+    func testANewCatalogIsReadWhileTheMainThreadGoesOn() async throws {
+        var whole = try XCTUnwrap(JSONSerialization.jsonObject(with: Self.bundledCatalogData) as? [String: Any])
+        whole["guidePages"] = true
+        let served = try JSONSerialization.data(withJSONObject: whole)
+        let answered = AnswerMark()
+        let catalog = try CarrierCatalog(data: Self.bundledCatalogData, loader: { request in
+            answered.set()
+            return (served, Self.response(for: request, status: 200))
+        })
+        var turns = 0
+        let drawing = Task { @MainActor in
+            while !Task.isCancelled {
+                if answered.isSet, !catalog.guidePages { turns += 1 }
+                await Task.yield()
+            }
+        }
+        let result = await catalog.refresh(from: URL(string: "https://delivery.example")!, force: true)
+        drawing.cancel()
+        XCTAssertEqual(result, .updated)
+        XCTAssertTrue(catalog.guidePages)
+        // Read on the main thread, the answer leaves it a turn or two at most.
+        XCTAssertGreaterThan(turns, 20)
+    }
+
     @MainActor
     func testRefreshedDefinitionsReplaceRememberedDetections() async throws {
         let catalog = try CarrierCatalog(
@@ -4189,4 +4215,13 @@ enum CarrierPage: String {
     case tracking = "trackingUrlTemplate"
     case search = "trackingSearchUrl"
     case help = "helpUrl"
+}
+
+/// Whether the server has answered, set from the request's thread and read on the main one.
+private final class AnswerMark: @unchecked Sendable {
+    private let lock = NSLock()
+    private var answered = false
+
+    var isSet: Bool { lock.withLock { answered } }
+    func set() { lock.withLock { answered = true } }
 }

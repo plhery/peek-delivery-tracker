@@ -825,24 +825,15 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             guard response.statusCode == 200,
                   data.count <= Self.maximumResponseBytes else { return .failed }
 
-            var contract = try JSONDecoder().decode(Contract.self, from: data)
-            // A carrier this build cannot read keeps the definition it has; the others refresh.
-            for key in contract.unreadable {
-                contract.carriers[key] = definitions[CarrierID(rawValue: key)]
-            }
-            // A server older than the forms says nothing of them: each carrier keeps those it has.
-            if !contract.carriers.values.contains(where: { $0.trackingURLForms != nil }) {
-                for key in contract.carriers.keys {
-                    contract.carriers[key]?.trackingURLForms = definitions[CarrierID(rawValue: key)]?.trackingURLForms
-                }
-            }
-            let refreshed = try Self.validatedDefinitions(contract)
             let etag = response.value(forHTTPHeaderField: "ETag")
-            definitions = refreshed
-            guidePages = contract.guidePages
-            carrierPages = contract.carrierPages
+            let answer = try await Self.answer(data, etag: etag, over: definitions)
+            // Or while the answer was read.
+            guard target == cacheURL else { return .skipped }
+            definitions = answer.definitions
+            guidePages = answer.guidePages
+            carrierPages = answer.carrierPages
             cachedETag = etag
-            saveCache(contract: contract, etag: etag)
+            if let target, let record = answer.record { await Self.save(record, at: target) }
             return .updated
         } catch {
             return .failed
@@ -4858,17 +4849,43 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         return definitions
     }
 
-    private func saveCache(contract: Contract, etag: String?) {
-        guard let cacheURL,
-              let data = try? JSONEncoder().encode(CacheRecord(etag: etag, contract: contract)) else {
-            return
+    /// What a server answered, ready for use, with the file that keeps it.
+    private struct Answer: Sendable {
+        let definitions: [CarrierID: CarrierDefinition]
+        let guidePages: Bool
+        let carrierPages: [String: CarrierSitePage]
+        let record: Data?
+    }
+
+    /// Reads and checks a server's answer over the carriers the app has (`held`). The catalog holds thousands of
+    /// carriers: this work is off the main thread, which would stop drawing for it.
+    @concurrent
+    private nonisolated static func answer(
+        _ data: Data, etag: String?, over held: [CarrierID: CarrierDefinition]
+    ) async throws -> Answer {
+        var contract = try JSONDecoder().decode(Contract.self, from: data)
+        // A carrier this build cannot read keeps the definition it has; the others refresh.
+        for key in contract.unreadable {
+            contract.carriers[key] = held[CarrierID(rawValue: key)]
         }
-        let directory = cacheURL.deletingLastPathComponent()
-        try? FileManager.default.createDirectory(
-            at: directory,
-            withIntermediateDirectories: true
+        // A server older than the forms says nothing of them: each carrier keeps those it has.
+        if !contract.carriers.values.contains(where: { $0.trackingURLForms != nil }) {
+            for key in contract.carriers.keys {
+                contract.carriers[key]?.trackingURLForms = held[CarrierID(rawValue: key)]?.trackingURLForms
+            }
+        }
+        return Answer(
+            definitions: try validatedDefinitions(contract),
+            guidePages: contract.guidePages,
+            carrierPages: contract.carrierPages,
+            record: try? JSONEncoder().encode(CacheRecord(etag: etag, contract: contract))
         )
-        try? data.write(to: cacheURL, options: .atomic)
+    }
+
+    @concurrent
+    private nonisolated static func save(_ record: Data, at url: URL) async {
+        try? FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try? record.write(to: url, options: .atomic)
     }
 
     /// The cache is re-encoded from the decoded structs, so a file written by a build

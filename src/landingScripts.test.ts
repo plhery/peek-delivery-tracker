@@ -21,6 +21,18 @@ function resolve(from: string, specifier: string): string | null {
   return null;
 }
 
+/** What a file says, read once for all the pages that reach it. */
+interface Source { client: boolean; imports: { specifier: string; file: string | null }[] }
+const read = new Map<string, Source>();
+function source(file: string): Source {
+  let known = read.get(file);
+  if (!known) {
+    const text = readFileSync(file, 'utf8');
+    read.set(file, known = { client: USE_CLIENT.test(text), imports: [...text.matchAll(STATIC_IMPORT)].map(([, specifier]) => ({ specifier: specifier!, file: resolve(file, specifier!) })) });
+  }
+  return known;
+}
+
 /**
  * Every way a page's first scripts reach what `reaches` picks out: the modules the browser runs at the start, from
  * the first one marked for the client, followed through their static imports. A fetched one (`import()`) comes later.
@@ -32,12 +44,11 @@ function startupPaths(entries: readonly string[], reaches: (specifier: string, f
   const queue = entries.map((entry) => ({ file: join(ROOT, entry), client: false, path: [entry] }));
   for (let next = queue.shift(); next; next = queue.shift()) {
     const { file, path } = next;
-    const text = readFileSync(file, 'utf8');
-    const client = next.client || !inBrowser || USE_CLIENT.test(text);
+    const { client: marked, imports } = source(file);
+    const client = next.client || !inBrowser || marked;
     if (seen.has(`${client}:${file}`)) continue;
     seen.add(`${client}:${file}`);
-    for (const [, specifier] of text.matchAll(STATIC_IMPORT)) {
-      const imported = resolve(file, specifier);
+    for (const { specifier, file: imported } of imports) {
       if (client && reaches(specifier, imported)) reached.push([...path, specifier].join(' → '));
       if (imported && /\.(tsx?|m?js)$/.test(imported)) queue.push({ file: imported, client, path: [...path, relative(ROOT, imported)] });
     }
@@ -109,4 +120,4 @@ it('has the catalog answer every question about a carrier (carrierAnswers.ts) bu
   // Only a browser draws the deliveries, the parcel's whole page and the landing's sample list, whose three carriers are on the light list.
   expect(without(false)).toEqual(['src/AccountApplication.tsx', 'src/peek/ParcelScreens.ts', 'src/peek/landing/SampleList.tsx']);
   expect(without(true)).toEqual(['app/p/[id]/page.tsx', 'app/sample/page.tsx']);
-}, 60_000);
+});

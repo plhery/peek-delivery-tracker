@@ -27,7 +27,7 @@ describe('a problem told again in the opening words of the scan that told it', (
     expect(under(...rows)).toEqual({ arrival: null, held: null, 'day-one': 'held', 'day-two': 'held' });
     const parcel = served(...rows);
     expect(currentEvent(parcel.events)?.description).toBe(HELD);
-    expect(parcelAttention(parcel)).toBe('exception');
+    expect([parcelAttention(parcel), parcel.deliveryRequest?.scan]).toEqual(['address', 'held']);
     // The reminder is an update of its carrier's all the same.
     expect(latestUpdate(parcel)?.id).toBe('day-one');
   });

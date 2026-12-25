@@ -120,6 +120,10 @@ describe('a parcel\'s page before the carrier catalog', () => {
     const { name } = carrierInfo(carrier);
     expect(screen.getByText(`Contact ${name} or the shop. Peek can’t pass an address on.`)).toBeVisible();
     expect(screen.getByRole('link', { name: `Get help from ${name}` })).toHaveAttribute('href', carrierPages(carrier).helpUrl);
+    // Its owner's page fetches what it may ask with next: still arriving, that would bring the next test's page the catalog.
+    mocks.bringParts();
+    const { catalogParts } = await import('./parcelCode');
+    await waitFor(() => expect(catalogParts.read()).toBeDefined(), WAIT);
   });
 
   it('keeps the card the server sent until the whole page stands', async () => {

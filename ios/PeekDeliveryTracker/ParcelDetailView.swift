@@ -446,12 +446,15 @@ struct ParcelDetailView: View {
                             deliveryLine,
                             shop.map { localizer.text("parcel.fromShop", ["shop": $0.name]) },
                         ].compactMap { $0 }.joined(separator: ". ")
-                        Button { carrierEditor = CarrierEditorRequest() } label: { marks }
-                            .buttonStyle(.plain)
-                            .accessibilityLabel(label)
-                            // Voice Control answers to the carrier names the marks show, as well as to the label.
-                            .accessibilityInputLabels([branding.name, delivery?.name, label].compactMap { $0 })
-                            .layoutPriority(1)
+                        Button { carrierEditor = CarrierEditorRequest() } label: {
+                            // A finger's height, and all of it: beside a letter, the tap would open the map behind.
+                            marks.contentShape(Rectangle().inset(by: -13))
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(label)
+                        // Voice Control answers to the carrier names the marks show, as well as to the label.
+                        .accessibilityInputLabels([branding.name, delivery?.name, label].compactMap { $0 })
+                        .layoutPriority(1)
                     } else {
                         marks.layoutPriority(1)
                     }

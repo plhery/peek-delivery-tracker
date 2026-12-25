@@ -758,11 +758,13 @@ class CarrierCatalog private constructor(
 
     /**
      * The number Add reads out of a text, as the front door reads it (`readText` in src/peek/lookup/reading.ts):
-     * the parser's, or else the one number a message introduces though its shape proves no carrier.
+     * the parser's, whole where the text prints it in two halves that a carrier claims together, or else the one number a
+     * message introduces though its shape proves no carrier.
      */
     fun read(raw: String): TrackingInputMatch = memos.readings.getOrPut(raw) {
         val parsed = parsedBesideOrders(raw)
-        if (parsed.trackingNumber.isNotEmpty()) parsed else uncertainNumber(raw) ?: parsed
+        if (parsed.trackingNumber.isEmpty()) uncertainNumber(raw) ?: parsed
+        else wholeOfHalves(raw, emptyList())?.singleOrNull()?.match ?: parsed
     }
 
     /**
@@ -832,7 +834,8 @@ class CarrierCatalog private constructor(
      * the next line. A number after a tax or company-number label ("VAT: BE0123456789") or inside a bank account's
      * IBAN is a business's, which Amazon's shape also fits, and one after an order's label is the shop's order number
      * unless its check digit proves it the carrier's ("Track your order: 1Z999AA10123456784"). A text that names no two
-     * so gives those one of its tracking labels lists (`withListedNumbers`).
+     * so gives those one of its tracking labels lists (`withListedNumbers`), and two that can be one number's halves come
+     * with the whole ([wholeOfHalves]).
      */
     fun numbers(raw: String): List<NumberInText> = memos.numbersRead.getOrPut(raw) {
         val found = mutableListOf<NumberInText>()
@@ -870,13 +873,15 @@ class CarrierCatalog private constructor(
         }
         found.removeAll { nonTrackingShape(it.normalized, this) is NonTrackingShape.Order || matches(it.match.trackingNumber, pageNamePattern) }
         if (found.size < 2) raw.split("\n").flatMap(::listedNumbers).forEach(::keep)
-        if (found.size > 1) found else emptyList()
+        val numbers = found.takeIf { it.size > 1 }.orEmpty()
+        (wholeOfHalves(raw, numbers) ?: numbers).takeIf { it.size > 1 }.orEmpty()
     }
 
     /**
      * The parcels' numbers a text pasted in Add names, when there are several (`severalNumbers` in
-     * src/lib/severalNumbers.ts): a list of numbers, or those a message names ([numbers]). One that Add adds only with
-     * more, or never, is left out: Amazon's own, a pickup code, a placeholder or a phone's as it is dialled in [country].
+     * src/lib/severalNumbers.ts): a list of numbers, or those a message names ([numbers]), or one printed in two halves
+     * and those halves. One that Add adds only with more, or never, is left out: Amazon's own, a pickup code, a placeholder
+     * or a phone's as it is dialled in [country].
      */
     fun severalNumbers(raw: String, country: String?): List<NumberInText> = memos.severalRead.getOrPut("${country.orEmpty()}\n$raw") {
         val every = everyNumber(raw, country)
@@ -884,11 +889,13 @@ class CarrierCatalog private constructor(
     }
 
     /** Every parcel's number a text names, once each, past the most Add offers at once too. */
-    private fun everyNumber(raw: String, country: String?): List<NumberInText> =
-        (listOfNumbers(raw) ?: linkedNumbersOnce(numbers(raw))).filter { number ->
+    private fun everyNumber(raw: String, country: String?): List<NumberInText> {
+        val numbers = listOfNumbers(raw) ?: linkedNumbersOnce(numbers(raw))
+        return (wholeOfHalves(raw, numbers) ?: numbers).filter { number ->
             !isAmazonTrackingNumber(number.normalized) && !requiresAmazonAccount(number.match.carrier) &&
                 !isPickupCode(number.normalized) && !isPlaceholderNumber(number.normalized) && !isPhoneNumber(number.normalized, country)
         }.distinctBy { it.normalized }
+    }
 
     /**
      * What stays in Add's field once the numbers it offered are added (`textPastOffered` in src/lib/severalNumbers.ts):
@@ -1057,6 +1064,38 @@ class CarrierCatalog private constructor(
     private fun partedBySpace(groups: List<String>): Boolean = groups.take(2).all { each ->
         each.length >= SHORTEST_BETWEEN_SPACES && detect(each, inText = true).confidence != CarrierMatch.Confidence.None
     } && (2..groups.size).all { detect(groups.take(it).joinToString(" ")).confidence != CarrierMatch.Confidence.High }
+
+    /** Whether a rule with a check digit names one of the carriers a number fits. */
+    private fun checkDigitHolds(number: String): Boolean {
+        val match = detect(number)
+        return (listOf(match.carrier) + match.candidates).any { it != CarrierId.Unknown && checksumRule(match, it, normalize(number)) != null }
+    }
+
+    /**
+     * The numbers of a text that prints one, or two of one length, as two groups side by side ("384756102938
+     * 384756102949"), when the groups joined fit a carrier (`wholeOfHalves` in src/peek/lookup/reading.ts): the whole
+     * number alone where a carrier claims it with certainty, unless one claims a half so and no check digit settles it;
+     * else the whole and the halves in [numbers], for the reader to choose. Check digits tell which reading is the
+     * likelier, and the halves come first only where theirs hold and the whole's does not. Null for any other text, for a
+     * number pasted twice, and for two certain numbers.
+     */
+    private fun wholeOfHalves(raw: String, numbers: List<NumberInText>): List<NumberInText>? {
+        val printed = matchesIn(raw, HALVES, caseInsensitive = true).map { it to words(it).map(String::uppercase) }
+            .filter { (_, halves) -> halves.size == 2 && halves[0].length == halves[1].length && halves[0] != halves[1] }
+        if (printed.isEmpty()) return null
+        val named = if (numbers.size > 1) numbers else listOf(parsedBesideOrders(raw).let { NumberInText(normalize(it.trackingNumber), it) })
+        val (joined, groups) = printed.firstOrNull { (_, halves) -> halves.take(named.size) == named.map { it.normalized } } ?: return null
+        val alone = numberAlone(joined)?.takeIf { it.match.confidence != CarrierMatch.Confidence.None } ?: return null
+        val certain = groups.count { detect(it).confidence == CarrierMatch.Confidence.High }
+        if (certain == 2) return null
+        val whole = alone.copy(match = alone.match.copy(source = named[0].match.source))
+        val one = checkDigitHolds(whole.normalized)
+        if (whole.match.confidence == CarrierMatch.Confidence.High && (one || certain == 0)) return listOf(whole)
+        val two = !one && named.size > 1 && named.all { checkDigitHolds(it.normalized) }
+        val halves = named.map { it.copy(either = NumberInText.Either(not = listOf(whole.normalized), likely = two)) }
+        val both = whole.copy(either = NumberInText.Either(not = named.map { it.normalized }, likely = one))
+        return if (two) halves + both else listOf(both) + halves
+    }
 
     private fun parseTrimmed(input: String): TrackingInputMatch {
         // Runs a link held in mixed letter cases, and a redirect's own values, which the text read after the links skips too.
@@ -2307,6 +2346,11 @@ class CarrierCatalog private constructor(
 
         /** The shortest part of a text's number that a link may name its parcel by. */
         private const val SHORTEST_LINKED_PART = 8
+
+        /** One of two groups of one length that can be a number's halves, as long as a parcel's number can be too. */
+        private const val HALF = "(?=[A-Z0-9]*[0-9])[A-Z0-9]{10,17}"
+        /** Two such groups side by side, and no third. */
+        private const val HALVES = "(?<![\\p{L}0-9]|[0-9][.\\-])$HALF[^\\S\\r\\n]+$HALF(?![\\p{L}0-9]|[.\\-][0-9]|[^\\S\\r\\n]+$HALF)"
 
         /** A date as a carrier prints one: "14.11.2026", "2026-11-14". */
         private const val PRINTED_DATE = "^(?:[0-9]{1,2}([./-])[0-9]{1,2}\\1[0-9]{2,4}|[0-9]{4}([./-])[0-9]{1,2}\\2[0-9]{1,2})$"

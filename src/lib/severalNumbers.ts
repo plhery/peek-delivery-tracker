@@ -1,4 +1,6 @@
-import { certainNumbers, linkedNumbersOnce, numberAlone, SHORTEST_BETWEEN_SPACES, withListedNumbers, type NumberInText } from '../peek/lookup/reading';
+import {
+  certainNumbers, linkedNumbersOnce, numberAlone, SHORTEST_BETWEEN_SPACES, wholeOfHalves, withListedNumbers, type NumberInText,
+} from '../peek/lookup/reading';
 import type { CarrierFrom, CarrierId, NewParcelInput } from '../types';
 import { isAmazonTrackingNumber, requiresAmazonAccount } from './amazon';
 import { carrierRequirements, isPickupCode, normalizeTrackingNumber, notTrackingNumber, readTrackingInput, requirementSatisfied, standInLink } from './carriers';
@@ -25,7 +27,8 @@ function listed(text: string): NumberInText[] | null {
 /** Every parcel's number a text names, once each, past the most Add offers at once too. */
 function everyNumber(text: string, country: string | null): NumberInText[] {
   if (!text.trim()) return [];
-  const each = new Map((listed(text) ?? linkedNumbersOnce(withListedNumbers(certainNumbers(text), text)))
+  const numbers = listed(text) ?? linkedNumbersOnce(withListedNumbers(certainNumbers(text), text));
+  const each = new Map((wholeOfHalves(text, numbers) ?? numbers)
     .filter(({ normalized, match }) => !isAmazonTrackingNumber(normalized) && !requiresAmazonAccount(match.carrier)
       && !isPickupCode(normalized) && !notTrackingNumber(normalized, country))
     .map((number) => [number.normalized, number]));
@@ -34,11 +37,31 @@ function everyNumber(text: string, country: string | null): NumberInText[] {
 
 /**
  * The parcels' numbers a text pasted in Add names, when there are several: a list of numbers, or those a message names,
- * read as an email's, or that one of its tracking labels lists. One that Add adds only with more, or never, is left out: Amazon's own, a pickup code, a phone's.
+ * read as an email's, or that one of its tracking labels lists, or one printed in two halves and those halves. One that
+ * Add adds only with more, or never, is left out: Amazon's own, a pickup code, a phone's.
  */
 export function severalNumbers(text: string, country: string | null): NumberInText[] {
   const every = everyNumber(text, country);
   return every.length > 1 ? every.slice(0, MOST_NUMBERS) : [];
+}
+
+/** What Add reads as one number, whole where the text prints it in two halves that a carrier claims together. */
+export function readNumber(text: string): ReturnType<typeof readTrackingInput> {
+  const [whole, ...halves] = wholeOfHalves(text, []) ?? [];
+  return whole && !halves.length ? whole.match : readTrackingInput(text);
+}
+
+/** What the reader ticked (`true`) and left out among the numbers Add offers, by normalized number. */
+export type SeveralChoices = ReadonlyMap<string, boolean>;
+
+/** Whether a number is ticked: all are at first, but a whole number and its halves only where they are the likelier. */
+export const isPicked = ({ normalized, either }: NumberInText, choices: SeveralChoices): boolean => choices.get(normalized) ?? either?.likely ?? true;
+
+/** The reader's choices once they tick a number or leave it out: a whole number ticked leaves out its halves, and a half the whole. */
+export function withChoice(choices: SeveralChoices, { normalized, either }: NumberInText, picked: boolean): SeveralChoices {
+  const next = new Map(choices);
+  if (picked) either?.not.forEach((other) => next.set(other, false));
+  return next.set(normalized, picked);
 }
 
 /**
@@ -57,7 +80,7 @@ export function textPastOffered(text: string, country: string | null): string {
   const namesTheOthers = (rest: string) => {
     const named = everyNumber(rest, country).map(({ normalized }) => normalized);
     // One alone is read as if typed.
-    if (!named.length) named.push(normalizeTrackingNumber(readTrackingInput(rest).trackingNumber));
+    if (!named.length) named.push(normalizeTrackingNumber(readNumber(rest).trackingNumber));
     return left.every(({ normalized }, index) => named[index] === normalized)
       && !offered.some(({ normalized }) => named.includes(normalized));
   };

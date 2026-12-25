@@ -381,7 +381,16 @@ data class NumberInText(
     /** The number without spaces, dots or dashes: what makes two spellings the same number. */
     val normalized: String,
     val match: TrackingInputMatch,
-)
+    /** Set on a number printed in two halves and on each half, where the text can mean one parcel or two (`wholeOfHalves`). */
+    val either: Either? = null,
+) {
+    data class Either(
+        /** The numbers it can't be added with: the halves of the whole one, or the whole of a half. */
+        val not: List<String>,
+        /** Whether check digits make it the likelier reading. */
+        val likely: Boolean,
+    )
+}
 
 /** A postal number whose check digit doesn't add up, which Add asks about as the front door does. */
 data class CheckDigitTrouble(

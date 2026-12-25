@@ -8,32 +8,38 @@ import com.plhery.peekdeliverytracker.core.api.Parcel
 
 /**
  * What becomes of each number of a text that names several parcels, by its normalized number: it is added, unless the
- * reader left it out ([leftOut]), Peek follows it already ([held]), or this Add added it before a later one failed
- * ([added]). One that was refused ([refused]) stays picked, and a new try leaves it for last.
+ * reader left it out ([choices], `true` for one they picked), Peek follows it already ([held]), or this Add added it
+ * before a later one failed ([added]). A number printed in two halves goes whole or as its halves, and is picked at first
+ * only where it is the likelier reading. One that was refused ([refused]) stays picked, and a new try leaves it for last.
  */
 data class SeveralChoice(
-    val leftOut: Set<String> = emptySet(),
+    val choices: Map<String, Boolean> = emptyMap(),
     val held: Set<String> = emptySet(),
     val added: Set<String> = emptySet(),
     val refused: Set<String> = emptySet(),
 ) {
     enum class Standing { Picked, LeftOut, Held, Added }
 
-    fun standing(number: String): Standing = when (number) {
-        in added -> Standing.Added
-        in held -> Standing.Held
-        in leftOut -> Standing.LeftOut
-        else -> Standing.Picked
+    fun standing(number: NumberInText): Standing = when {
+        number.normalized in added -> Standing.Added
+        number.normalized in held -> Standing.Held
+        choices[number.normalized] ?: number.either?.likely ?: true -> Standing.Picked
+        else -> Standing.LeftOut
     }
 
     /** The numbers the button adds, in the order written, one refused before after the others. */
     fun picked(numbers: List<NumberInText>): List<NumberInText> =
-        numbers.filter { standing(it.normalized) == Standing.Picked }.sortedBy { it.normalized in refused }
+        numbers.filter { standing(it) == Standing.Picked }.sortedBy { it.normalized in refused }
 
     /** How many of [numbers] this Add added. */
     fun addedCount(numbers: List<NumberInText>): Int = numbers.count { it.normalized in added }
 
-    fun toggling(number: String): SeveralChoice = copy(leftOut = if (number in leftOut) leftOut - number else leftOut + number)
+    /** Picks a number or leaves it out: a whole number picked leaves out its halves, and a half the whole. */
+    fun toggling(number: NumberInText): SeveralChoice {
+        val picking = standing(number) == Standing.LeftOut
+        val others = if (picking) number.either?.not.orEmpty() else emptyList()
+        return copy(choices = choices + others.associateWith { false } + (number.normalized to picking))
+    }
 
     fun holding(numbers: Collection<String>): SeveralChoice = if (numbers.isEmpty()) this else copy(held = held + numbers)
 

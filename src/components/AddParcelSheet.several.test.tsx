@@ -120,6 +120,22 @@ describe('Add given several numbers', () => {
     expect(screen.getByRole('button', { name: 'Add 2 parcels' })).toBeEnabled();
   });
 
+  it('asks which it is of a number printed in two halves, and adds the whole one or the halves, never both', async () => {
+    const { onAdd, user } = sheet({ initialTrackingInput: 'Tracking number: 384756102938 384756102949' });
+    const [whole, first, second] = within(screen.getByRole('group', { name: '3 tracking numbers in this text' })).getAllByRole('checkbox');
+    for (const box of [whole, first, second]) expect(box).not.toBeChecked();
+    expect(screen.getByRole('button', { name: 'Add parcel' })).toBeDisabled();
+    await user.click(first!);
+    await user.click(second!);
+    expect(screen.getByRole('button', { name: 'Add 2 parcels' })).toBeEnabled();
+    await user.click(whole!);
+    expect(first).not.toBeChecked();
+    expect(second).not.toBeChecked();
+    await user.click(screen.getByRole('button', { name: 'Add parcel' }));
+    await waitFor(() => expect(onAdd).toHaveBeenCalledOnce());
+    expect(onAdd.mock.calls[0]![0].trackingNumber.replace(/\s/g, '')).toBe('384756102938384756102949');
+  });
+
   it('says which one is followed already, and offers the other', () => {
     sheet({ heldNumbers: new Map([[UPS, 'held']]) });
     const row = screen.getByRole('checkbox', { name: /You’re already tracking this parcel\.$/ });

@@ -369,7 +369,7 @@ struct TrackingInputMatch: Equatable, Sendable {
     let confidence: CarrierMatch.Confidence
     let candidates: [CarrierID]
     let trackingURL: String?
-    let source: Source
+    var source: Source
     /// An ID of letters alone that no carrier's rule claims, which Add takes as typed (`readTrackingInput`).
     var unrecognized = false
     /// The delivery postcode the carrier's own link holds beside the number, in capitals: private, as the number is.
@@ -457,6 +457,16 @@ struct NumberInText: Equatable, Sendable {
     /// The number without spaces, dots or dashes: what makes two spellings the same number.
     let normalized: String
     let match: TrackingInputMatch
+    /// Set on a number printed in two halves and on each half, where the text can mean one parcel or two
+    /// (`wholeOfHalves(in:_:)`).
+    var either: Either?
+
+    struct Either: Equatable, Sendable {
+        /// The numbers it can't be added with: the halves of the whole one, or the whole of a half.
+        let not: [String]
+        /// Whether check digits make it the likelier reading.
+        let likely: Bool
+    }
 }
 
 /// A postal number whose check digit doesn't add up, which Add asks about as the front door does.
@@ -1419,11 +1429,18 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     }
 
     /// The number Add reads out of a text, as the front door reads it (`readText` in src/peek/lookup/reading.ts):
-    /// the parser's, or else the one number a message introduces though its shape proves no carrier.
+    /// the parser's, whole where the text prints it in two halves that a carrier claims together, or else the one number a
+    /// message introduces though its shape proves no carrier.
     func read(_ raw: String) -> TrackingInputMatch {
         if let memo = readings.object(forKey: raw as NSString) { return memo.value }
         let parsed = parsedBesideOrders(raw)
-        let match = parsed.trackingNumber.isEmpty ? uncertainNumber(in: raw) ?? parsed : parsed
+        let match: TrackingInputMatch
+        if parsed.trackingNumber.isEmpty {
+            match = uncertainNumber(in: raw) ?? parsed
+        } else {
+            let numbers = wholeOfHalves(in: raw, []) ?? []
+            match = numbers.count == 1 ? numbers[0].match : parsed
+        }
         readings.setObject(Memo(match), forKey: raw as NSString)
         return match
     }
@@ -1488,7 +1505,8 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// A number after a tax or company-number label ("VAT: BE0123456789") or inside a bank account's IBAN is a business's,
     /// which Amazon's shape also fits, one after an order's label is the shop's order number unless its check digit proves
     /// it the carrier's ("Track your order: 1Z999AA10123456784"), and one after a phone's label ("T: 0421/38475926") is the
-    /// phone's. A text that names no two so gives those one of its tracking labels lists (`withListedNumbers`).
+    /// phone's. A text that names no two so gives those one of its tracking labels lists (`withListedNumbers`), and two that
+    /// can be one number's halves come with the whole (`wholeOfHalves(in:_:)`).
     func numbers(in raw: String) -> [NumberInText] {
         if let memo = numbersRead.object(forKey: raw as NSString) { return memo.value }
         var found: [NumberInText] = []
@@ -1532,7 +1550,8 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             return Self.matches(number.match.trackingNumber, pattern: Self.pageNamePattern)
         }
         if found.count < 2 { raw.components(separatedBy: "\n").flatMap(listedNumbers).forEach(keep) }
-        let numbers = found.count > 1 ? found : []
+        var numbers = found.count > 1 ? found : []
+        if let halved = wholeOfHalves(in: raw, numbers) { numbers = halved.count > 1 ? halved : [] }
         numbersRead.setObject(Memo(numbers), forKey: raw as NSString)
         return numbers
     }
@@ -1545,9 +1564,9 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     private static let shortestLinkedPart = 8
 
     /// The parcels' numbers a text pasted in Add names, when there are several (`severalNumbers` in
-    /// src/lib/severalNumbers.ts): a list of numbers, or those a message names (`numbers(in:)`). One that Add adds only
-    /// with more, or never, is left out: Amazon's own, a pickup code, a placeholder or a phone's as it is dialled in
-    /// `country`.
+    /// src/lib/severalNumbers.ts): a list of numbers, or those a message names (`numbers(in:)`), or one printed in two
+    /// halves and those halves. One that Add adds only with more, or never, is left out: Amazon's own, a pickup code, a
+    /// placeholder or a phone's as it is dialled in `country`.
     func severalNumbers(in raw: String, country: String? = ParcelLookupCountry.hint()) -> [NumberInText] {
         let key = "\(country ?? "")\n\(raw)" as NSString
         if let memo = severalRead.object(forKey: key) { return memo.value }
@@ -1560,7 +1579,8 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// Every parcel's number a text names, once each, past the most Add offers at once too.
     private func everyNumber(in raw: String, country: String?) -> [NumberInText] {
         var each: [NumberInText] = []
-        for number in listOfNumbers(raw) ?? Self.linkedNumbersOnce(numbers(in: raw)) {
+        let numbers = listOfNumbers(raw) ?? Self.linkedNumbersOnce(numbers(in: raw))
+        for number in wholeOfHalves(in: raw, numbers) ?? numbers {
             guard !isAmazonTrackingNumber(number.normalized), !requiresAmazonAccount(number.match.carrier),
                   !Self.isPickupCode(number.normalized), !Self.isPlaceholderNumber(number.normalized),
                   !isPhoneNumber(number.normalized, country: country),
@@ -1721,6 +1741,54 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         groups.prefix(2).allSatisfy { each in
             each.utf16.count >= Self.shortestBetweenSpaces && detect(each, inText: true).confidence != .none
         } && groups.indices.dropFirst().allSatisfy { detect(groups[...$0].joined(separator: " ")).confidence != .high }
+    }
+
+    /// One of two groups of one length that can be a number's halves, as long as a parcel's number can be too.
+    private static let halfPattern = "(?=[A-Z0-9]*[0-9])[A-Z0-9]{10,17}"
+    /// Two such groups side by side, and no third.
+    private static let halvesPattern = "(?<![\\p{L}0-9]|[0-9][.\\-])\(halfPattern)[^\\S\\r\\n]+\(halfPattern)"
+        + "(?![\\p{L}0-9]|[.\\-][0-9]|[^\\S\\r\\n]+\(halfPattern))"
+
+    /// Whether a rule with a check digit names one of the carriers a number fits.
+    private func checkDigitHolds(_ number: String) -> Bool {
+        let match = detect(number)
+        return ([match.carrier] + match.candidates).contains {
+            $0 != .unknown && checksumRule(match, carrier: $0, number: Self.normalize(number)) != nil
+        }
+    }
+
+    /// The numbers of a text that prints one, or two of one length, as two groups side by side ("384756102938
+    /// 384756102949"), when the groups joined fit a carrier (`wholeOfHalves` in src/peek/lookup/reading.ts): the whole
+    /// number alone where a carrier claims it with certainty, unless one claims a half so and no check digit settles it;
+    /// else the whole and the halves in `numbers`, for the reader to choose. Check digits tell which reading is the
+    /// likelier, and the halves come first only where theirs hold and the whole's does not. Nil for any other text, for a
+    /// number pasted twice, and for two certain numbers.
+    private func wholeOfHalves(in raw: String, _ numbers: [NumberInText]) -> [NumberInText]? {
+        let printed: [(text: String, halves: [String])] = Self.matches(in: raw, pattern: Self.halvesPattern, caseInsensitive: true)
+            .compactMap { (text: String) -> (text: String, halves: [String])? in
+                let halves = Self.words(text.uppercased())
+                guard halves.count == 2, halves[0].count == halves[1].count, halves[0] != halves[1] else { return nil }
+                return (text, halves)
+            }
+        guard !printed.isEmpty else { return nil }
+        var named = numbers
+        if named.count < 2 {
+            let read = parsedBesideOrders(raw)
+            named = [NumberInText(normalized: Self.normalize(read.trackingNumber), match: read)]
+        }
+        let read = named.map(\.normalized)
+        guard let hit = printed.first(where: { $0.halves.starts(with: read) }),
+              var match = numberAlone(hit.text)?.match, match.confidence != .none else { return nil }
+        let certain = hit.halves.count { detect($0).confidence == .high }
+        guard certain < 2 else { return nil }
+        match.source = named[0].match.source
+        let whole = Self.normalize(hit.text)
+        let one = checkDigitHolds(whole)
+        if match.confidence == .high, one || certain == 0 { return [NumberInText(normalized: whole, match: match)] }
+        let two = !one && named.count > 1 && named.allSatisfy { checkDigitHolds($0.normalized) }
+        let halves = named.map { NumberInText(normalized: $0.normalized, match: $0.match, either: .init(not: [whole], likely: two)) }
+        let joined = NumberInText(normalized: whole, match: match, either: .init(not: read, likely: one))
+        return two ? halves + [joined] : [joined] + halves
     }
 
     /// How much of a text parts a label's number from the next one it gives ("1234567899, 9987654321"), in UTF-16 units,

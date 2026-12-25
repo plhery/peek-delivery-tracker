@@ -45,17 +45,34 @@ import XCTest
     func testEachNumberIsPickedUntilLeftOutHeldOrAdded() {
         let numbers = CarrierCatalog.shared.severalNumbers(in: Self.message)
         XCTAssertEqual(numbers.map(\.normalized), [Self.ups, Self.post])
+        let ups = numbers[0], post = numbers[1]
         var choice = SeveralChoice()
         XCTAssertEqual(choice.picked(of: numbers), numbers)
-        choice.toggle(Self.ups)
-        XCTAssertEqual(choice.standing(of: Self.ups), .leftOut)
+        choice.toggle(ups)
+        XCTAssertEqual(choice.standing(of: ups), .leftOut)
         XCTAssertEqual(choice.picked(of: numbers).map(\.normalized), [Self.post])
-        choice.toggle(Self.ups)
+        choice.toggle(ups)
         XCTAssertEqual(choice.picked(of: numbers), numbers)
         choice.hold([Self.ups])
-        XCTAssertEqual(choice.standing(of: Self.ups), .held)
+        XCTAssertEqual(choice.standing(of: ups), .held)
         choice.add(Self.post)
-        XCTAssertEqual(choice.standing(of: Self.post), .added)
+        XCTAssertEqual(choice.standing(of: post), .added)
+        XCTAssertEqual(choice.picked(of: numbers), [])
+    }
+
+    func testANumberPrintedInTwoHalvesGoesWholeOrAsItsHalves() {
+        let numbers = CarrierCatalog.shared.severalNumbers(in: "384756102938 384756102949")
+        XCTAssertEqual(numbers.map(\.normalized), ["384756102938384756102949", "384756102938", "384756102949"])
+        var choice = SeveralChoice()
+        XCTAssertEqual(choice.picked(of: numbers), [])
+        choice.toggle(numbers[1])
+        choice.toggle(numbers[2])
+        XCTAssertEqual(choice.picked(of: numbers), Array(numbers[1...]))
+        choice.toggle(numbers[0])
+        XCTAssertEqual(choice.picked(of: numbers), [numbers[0]])
+        choice.toggle(numbers[2])
+        XCTAssertEqual(choice.picked(of: numbers), [numbers[2]])
+        choice.toggle(numbers[2])
         XCTAssertEqual(choice.picked(of: numbers), [])
     }
 
@@ -63,7 +80,7 @@ import XCTest
         let numbers = CarrierCatalog.shared.severalNumbers(in: Self.message)
         var choice = SeveralChoice()
         choice.refuse(Self.ups)
-        XCTAssertEqual(choice.standing(of: Self.ups), .picked)
+        XCTAssertEqual(choice.standing(of: numbers[0]), .picked)
         XCTAssertEqual(choice.picked(of: numbers).map(\.normalized), [Self.post, Self.ups])
         XCTAssertTrue(DeliveryAPIError.service("This is a placeholder, not a real tracking number").refusesNumber)
         for error in [DeliveryAPIError.service("This account has reached its parcel limit"), .service("Parcel name must be 80 characters or fewer"),

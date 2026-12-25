@@ -382,6 +382,10 @@
       "text": "Tracking number: 384756102938 384756102949",
       "numbers": [
         {
+          "number": "384756102938384756102949",
+          "carrier": "unknown"
+        },
+        {
           "number": "384756102938",
           "carrier": "unknown"
         },
@@ -390,7 +394,89 @@
           "carrier": "unknown"
         }
       ],
-      "why": "A space alone parts a label's numbers when each is longer than the groups a number is printed in."
+      "ticked": [],
+      "why": "Two groups that together fit a carrier can be one number in two halves: the whole one comes first, and none is ticked for the reader."
+    },
+    {
+      "text": "384756102938 384756102949",
+      "numbers": [],
+      "add": [
+        {
+          "number": "384756102938384756102949",
+          "carrier": "unknown"
+        },
+        {
+          "number": "384756102938",
+          "carrier": "unknown"
+        },
+        {
+          "number": "384756102949",
+          "carrier": "unknown"
+        }
+      ],
+      "ticked": []
+    },
+    {
+      "text": "Tracking number: 0038475610 0938475611",
+      "numbers": [
+        {
+          "number": "00384756100938475611",
+          "carrier": "unknown"
+        },
+        {
+          "number": "0038475610",
+          "carrier": "unknown"
+        },
+        {
+          "number": "0938475611",
+          "carrier": "unknown"
+        }
+      ],
+      "ticked": [
+        "00384756100938475611"
+      ],
+      "why": "The whole one is ticked where its check digit holds."
+    },
+    {
+      "text": "Tracking number: 3847561023 2938475610",
+      "numbers": [
+        {
+          "number": "3847561023",
+          "carrier": "unknown"
+        },
+        {
+          "number": "2938475610",
+          "carrier": "unknown"
+        },
+        {
+          "number": "38475610232938475610",
+          "carrier": "unknown"
+        }
+      ],
+      "ticked": [
+        "3847561023",
+        "2938475610"
+      ],
+      "why": "And the two halves, ahead of it, where only theirs hold."
+    },
+    {
+      "text": "Tracking number: 384756102938 384756102938",
+      "numbers": [],
+      "why": "A number pasted twice is one."
+    },
+    {
+      "text": "Tracking number: 384756102938475 384756102938486",
+      "numbers": [
+        {
+          "number": "384756102938475",
+          "carrier": "unknown"
+        },
+        {
+          "number": "384756102938486",
+          "carrier": "unknown"
+        }
+      ],
+      "why": "A space alone parts a label's numbers when each is longer than the groups a number is printed in and no carrier's are as long as both."
     },
     {
       "text": "Paketnummer: 01538729460317 01538729460324  01538729460331",
@@ -431,8 +517,18 @@
     },
     {
       "text": "Tracking number: 3847561029 0421384759",
-      "numbers": [],
-      "why": "A phone's opens with a 0, after a space as after a comma."
+      "numbers": [
+        {
+          "number": "38475610290421384759",
+          "carrier": "unknown"
+        },
+        {
+          "number": "3847561029",
+          "carrier": "unknown"
+        }
+      ],
+      "ticked": [],
+      "why": "A phone's opens with a 0, after a space as after a comma, so the second group is no number of its own."
     },
     {
       "text": "Tracking number: 1234567899\nParcel number: 9987654321",
@@ -1019,6 +1115,13 @@
       "shop": null,
       "number": "1234567899",
       "why": "A number in a link is the link's, not the message's."
+    },
+    {
+      "text": "Tracking number: H100384756 1029384700",
+      "shop": null,
+      "number": "H100384756 1029384700",
+      "carrier": "hermes-de",
+      "why": "A number printed in two halves is read whole where a carrier claims it so."
     },
     {
       "text": "Call us on 1234567899 or 9987654321, any day.",

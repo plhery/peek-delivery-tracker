@@ -21,6 +21,13 @@ export interface NumberInText {
   /** The number without spaces, dots or dashes: what makes two spellings the same number. */
   normalized: string;
   match: TrackingInputMatch;
+  /** Set on a number printed in two halves and on each half, where the text can mean one parcel or two (`wholeOfHalves`). */
+  either?: {
+    /** The numbers it can't be added with: the halves of the whole one, or the whole of a half. */
+    not: string[];
+    /** Whether check digits make it the likelier reading. */
+    likely: boolean;
+  };
 }
 
 /** What the field's text holds. */
@@ -728,6 +735,45 @@ export function withListedNumbers(certain: NumberInText[], text: string): Number
   return [...new Map([...certain, ...listedNumbersInText(text)].map((number) => [number.normalized, number])).values()];
 }
 
+/** One of two groups a number may be printed in: ten characters or more, a digit among them. */
+const HALF = String.raw`(?=[A-Z\d]*\d)[A-Z\d]{10,17}`;
+/** Two such groups with only a space between them, and no third one after them. */
+const HALVES = new RegExp(String.raw`(?<![\p{L}\d]|\d[.\-])(${HALF})[^\S\r\n]+(${HALF})(?![\p{L}\d]|[.\-]\d|[^\S\r\n]+${HALF})`, 'giu');
+
+/** Whether a number's check digit adds up for a carrier its shape fits. */
+function checkDigitHolds(number: string): boolean {
+  const detection = detectCarrierMatch(number);
+  return [detection.carrier, ...detection.candidates]
+    .some((carrier) => carrier !== 'unknown' && checksumRule(detection, carrier as CarrierId, normalizeTrackingNumber(number)) !== null);
+}
+
+/**
+ * The numbers of a text that prints one, or two of one length, as two groups side by side ("384756102938
+ * 384756102949"), when the groups joined fit a carrier: the whole number alone where a carrier claims it with
+ * certainty, unless one claims a half so and no check digit settles it; else the whole and the halves in `numbers`, for
+ * the reader to choose. Check digits tell which reading is the likelier, and the halves come first only where theirs
+ * hold and the whole's does not. Null for any other text, for a number pasted twice, and for two certain numbers.
+ */
+export function wholeOfHalves(text: string, numbers: readonly NumberInText[]): NumberInText[] | null {
+  const hits = [...text.matchAll(HALVES)].map(([printed, first, second]) => ({ printed, halves: [first!.toUpperCase(), second!.toUpperCase()] }))
+    .filter(({ halves: [first, second] }) => first!.length === second!.length && first !== second);
+  if (!hits.length) return null;
+  const read = numbers.length > 1 ? NOTHING : parse(text);
+  const named = numbers.length > 1 ? numbers : [{ normalized: normalizeTrackingNumber(read.trackingNumber), match: read }];
+  const hit = hits.find(({ halves }) => named.length <= halves.length && named.every(({ normalized }, index) => normalized === halves[index]));
+  const whole = hit && numberAlone(hit.printed);
+  if (!whole || whole.match.confidence === 'none') return null;
+  const certain = hit.halves.filter((half) => detectCarrierMatch(half!).confidence === 'high').length;
+  if (certain === 2) return null;
+  whole.match.source = named[0]!.match.source;
+  const one = checkDigitHolds(whole.normalized);
+  if (whole.match.confidence === 'high' && (one || !certain)) return [whole];
+  const two = !one && named.length > 1 && named.every(({ normalized }) => checkDigitHolds(normalized));
+  const halves = named.map((half) => ({ ...half, either: { not: [whole.normalized], likely: two } }));
+  whole.either = { not: halves.map(({ normalized }) => normalized), likely: one };
+  return two ? [...halves, whole] : [whole, ...halves];
+}
+
 /** A code a tracking or parcel label stands right before, whatever its length and shape (`labelledCodesInText`). */
 export interface LabelledCode {
   normalized: string;
@@ -946,8 +992,10 @@ export function readText(text: string): Reading {
   const known = read.get(text);
   if (known) return known;
   const parsed = parse(text);
-  const match = parsed.trackingNumber ? parsed : uncertainNumberInText(text) ?? parsed;
-  const numbers = withListedNumbers(numbersInText(text), text);
+  const named = withListedNumbers(numbersInText(text), text);
+  const numbers = wholeOfHalves(text, named) ?? named;
+  const match = numbers !== named && numbers.length === 1 ? numbers[0]!.match
+    : parsed.trackingNumber ? parsed : uncertainNumberInText(text) ?? parsed;
   const order = match.confidence === 'high' ? null : orderShop(match.trackingNumber || text);
   const reading: Reading = { match, numbers: numbers.length > 1 ? numbers : [], order };
   if (read.size >= 16) read.delete(read.keys().next().value!);

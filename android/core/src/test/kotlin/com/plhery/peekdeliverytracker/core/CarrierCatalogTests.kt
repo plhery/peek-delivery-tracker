@@ -3161,9 +3161,11 @@ class CarrierCatalogTests {
         for (example in file.past) assertEquals(example.text, example.left, catalog.textPastOffered(example.text, example.country))
     }
 
-    /** [add]: what Add offers, where it isn't the same. */
+    /** [add]: what Add offers, where it isn't the same; [ticked]: those picked at first, where not all are. */
     @Serializable
-    private data class SeveralExample(val text: String, val country: String? = null, val numbers: List<ListedNumber>, val add: List<ListedNumber>? = null)
+    private data class SeveralExample(
+        val text: String, val country: String? = null, val numbers: List<ListedNumber>, val add: List<ListedNumber>? = null, val ticked: List<String>? = null,
+    )
 
     @Serializable
     private data class SeveralExamples(val several: List<SeveralExample>)
@@ -3181,7 +3183,9 @@ class CarrierCatalogTests {
             val shown = Json.encodeToString(String.serializer(), example.text)
             val named = { numbers: List<NumberInText> -> numbers.map { ListedNumber(number = it.normalized, carrier = it.match.carrier.rawValue) } }
             assertEquals(shown, example.numbers, named(listed))
-            assertEquals(shown, example.add ?: example.numbers, named(catalog.severalNumbers(example.text, example.country)))
+            val offered = catalog.severalNumbers(example.text, example.country)
+            assertEquals(shown, example.add ?: example.numbers, named(offered))
+            assertEquals(shown, example.ticked ?: offered.map { it.normalized }, SeveralChoice().picked(offered).map { it.normalized })
             // Only one label's own list vouches for a number whose shape proves no carrier.
             assertTrue(shown, listed.all { it.match.confidence == CarrierMatch.Confidence.High || it.match.carrier == CarrierId.Unknown })
         }

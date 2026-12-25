@@ -16,27 +16,41 @@ class SeveralNumbersTests {
     fun eachNumberIsPickedUntilLeftOutHeldOrAdded() {
         val numbers = catalog.severalNumbers(message, null)
         assertEquals(listOf(UPS, POST), numbers.map { it.normalized })
+        val (ups, post) = numbers
         var choice = SeveralChoice()
         assertEquals(numbers, choice.picked(numbers))
-        choice = choice.toggling(UPS)
-        assertEquals(SeveralChoice.Standing.LeftOut, choice.standing(UPS))
+        choice = choice.toggling(ups)
+        assertEquals(SeveralChoice.Standing.LeftOut, choice.standing(ups))
         assertEquals(listOf(POST), choice.picked(numbers).map { it.normalized })
-        choice = choice.toggling(UPS)
+        choice = choice.toggling(ups)
         assertEquals(numbers, choice.picked(numbers))
         choice = choice.holding(listOf(UPS))
-        assertEquals(SeveralChoice.Standing.Held, choice.standing(UPS))
+        assertEquals(SeveralChoice.Standing.Held, choice.standing(ups))
         choice = choice.adding(POST)
-        assertEquals(SeveralChoice.Standing.Added, choice.standing(POST))
+        assertEquals(SeveralChoice.Standing.Added, choice.standing(post))
         assertEquals(emptyList<NumberInText>(), choice.picked(numbers))
         // Those of a text read before don't count for this one.
         assertEquals(1, choice.adding(PLAIN).addedCount(numbers))
     }
 
     @Test
+    fun aNumberPrintedInTwoHalvesGoesWholeOrAsItsHalves() {
+        val numbers = catalog.severalNumbers("384756102938 384756102949", null)
+        assertEquals(listOf("384756102938384756102949", "384756102938", "384756102949"), numbers.map { it.normalized })
+        val (whole, first, second) = numbers
+        assertEquals(emptyList<NumberInText>(), SeveralChoice().picked(numbers))
+        val halves = SeveralChoice().toggling(first).toggling(second)
+        assertEquals(listOf(first, second), halves.picked(numbers))
+        assertEquals(listOf(whole), halves.toggling(whole).picked(numbers))
+        assertEquals(listOf(second), halves.toggling(whole).toggling(second).picked(numbers))
+        assertEquals(emptyList<NumberInText>(), halves.toggling(whole).toggling(whole).picked(numbers))
+    }
+
+    @Test
     fun oneRefusedStaysPickedAndGoesLast() {
         val numbers = catalog.severalNumbers(message, null)
         val choice = SeveralChoice().refusing(UPS)
-        assertEquals(SeveralChoice.Standing.Picked, choice.standing(UPS))
+        assertEquals(SeveralChoice.Standing.Picked, choice.standing(numbers[0]))
         assertEquals(listOf(POST, UPS), choice.picked(numbers).map { it.normalized })
         assertTrue(DeliveryApiError.Service("This is a placeholder, not a real tracking number").refusesNumber)
         for (error in listOf(

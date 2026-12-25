@@ -18,7 +18,6 @@ import {
   normalizeTrackingNumber,
   notTrackingNumber,
   phoneDigitsCandidate,
-  readTrackingInput,
   requirementSatisfied,
   standInLink,
   tracksAutomatically,
@@ -48,7 +47,7 @@ import { useTypingPause } from '../lib/typingPause';
 import { FoundNumber } from '../peek/lookup/FoundNumber';
 import { lookupCarrier } from '../lib/carrierDetection';
 import { useNumberRefusal } from '../lib/numberRefusal';
-import { oneOfSeveral, severalNumbers, textPastOffered } from '../lib/severalNumbers';
+import { isPicked, oneOfSeveral, readNumber, severalNumbers, textPastOffered, withChoice, type SeveralChoices } from '../lib/severalNumbers';
 import { countHouseNumberGiven, useHouseNumberShown } from '../lib/houseNumberAsk';
 import { useHouseNumberCheck } from '../lib/houseNumberCheck';
 import type { ApiAuth } from '../lib/apiClient';
@@ -153,7 +152,7 @@ export function AddParcelSheet({
   // number), never on each keystroke. It never holds the Add button: after
   // saving, the first sync asks the same carriers again.
   const [recognitionNumber, setRecognitionNumber] = useState(() =>
-    normalizeTrackingNumber(readTrackingInput(initialTrackingInput).trackingNumber));
+    normalizeTrackingNumber(readNumber(initialTrackingInput).trackingNumber));
   // Each answer and failure is for a number as asked from a country.
   const [recognition, setRecognition] = useState<{ country: string | null; answer: ApiCarrierDetectionResponse }>();
   const [recognitionFailure, setRecognitionFailure] = useState<{ number: string; country: string | null }>();
@@ -246,7 +245,7 @@ export function AddParcelSheet({
   // A text that names several parcels offers them all, each to leave out; one left alone is added as if typed.
   const settledSeveral = useMemo(() => severalNumbers(settledTrackingInput, dialling).length > 0, [settledTrackingInput, dialling]);
   const several = useMemo(() => settledSeveral ? severalNumbers(trackingInputValue, dialling) : [], [settledSeveral, trackingInputValue, dialling]);
-  const [leftOut, setLeftOut] = useState<ReadonlySet<string>>(new Set());
+  const [severalChoices, setSeveralChoices] = useState<SeveralChoices>(new Map());
   /** Those a try has added already, or found followed. */
   const [tried, setTried] = useState<ReadonlyMap<string, SeveralStanding>>(new Map());
   /** Those refused, which a new try leaves for last. */
@@ -259,7 +258,7 @@ export function AddParcelSheet({
   const orderTaken = useRef(false);
   // One added a moment ago is in the reader's parcels too by now.
   const standing = (number: string) => tried.get(number) ?? (heldNumbers?.has(number) ? 'held' : undefined);
-  const pickedNumbers = several.filter(({ normalized }) => !leftOut.has(normalized) && !standing(normalized))
+  const pickedNumbers = several.filter((number) => isPicked(number, severalChoices) && !standing(number.normalized))
     .sort((a, b) => Number(refusedNumbers.has(a.normalized)) - Number(refusedNumbers.has(b.normalized)));
   const alone = pickedNumbers.length === 1 ? pickedNumbers[0] : undefined;
   const together = several.length > 0 && !alone;
@@ -273,14 +272,14 @@ export function AddParcelSheet({
     trackAction('add-several-shown');
   }, [severalShown]);
 
-  const parsedTracking: ReturnType<typeof readTrackingInput> = alone?.match ?? readTrackingInput(together ? '' : trackingInputValue);
+  const parsedTracking: ReturnType<typeof readNumber> = alone?.match ?? readNumber(together ? '' : trackingInputValue);
   const trackingNumber = parsedTracking.trackingNumber;
   // Half-typed input is not a mistake: the notice and the carrier picker wait
   // for a pause or a paste, then stay put while editing continues.
-  const settledTrackingNumber = alone?.match.trackingNumber ?? readTrackingInput(settledTrackingInput).trackingNumber;
+  const settledTrackingNumber = alone?.match.trackingNumber ?? readNumber(settledTrackingInput).trackingNumber;
   // A shop's tracking-page link names its parcel through the shop's platform, or says it hasn't shipped yet.
   const shopLink = useShopLinkReading(settledTrackingInput, Boolean(settledTrackingNumber), apiAuth, (filled, carrier) => {
-    const number = normalizeTrackingNumber(readTrackingInput(filled).trackingNumber);
+    const number = normalizeTrackingNumber(readNumber(filled).trackingNumber);
     setTrackingInputValue(filled);
     setSettledTrackingInput(filled);
     setRecognitionNumber(number);
@@ -591,7 +590,7 @@ export function AddParcelSheet({
     const { text } = pasted;
     setTrackingInputValue(text);
     setSettledTrackingInput(text);
-    setRecognitionNumber(normalizeTrackingNumber(readTrackingInput(text).trackingNumber));
+    setRecognitionNumber(normalizeTrackingNumber(readNumber(text).trackingNumber));
     if (keepingOrder) setError(null);
     forgetExistingParcel();
   }
@@ -600,7 +599,7 @@ export function AddParcelSheet({
   function goOnWith(text: string) {
     setTrackingInputValue(text);
     setSettledTrackingInput(text);
-    setRecognitionNumber(normalizeTrackingNumber(readTrackingInput(text).trackingNumber));
+    setRecognitionNumber(normalizeTrackingNumber(readNumber(text).trackingNumber));
     setChosenCarrier({ carrier: 'auto' });
     setTypedUrl('');
     setSaving(false);
@@ -815,7 +814,7 @@ export function AddParcelSheet({
                     if (keepingOrder) setError(null);
                     if (pastingTrackingInput.current) {
                       setSettledTrackingInput(e.target.value);
-                      setRecognitionNumber(normalizeTrackingNumber(readTrackingInput(e.target.value).trackingNumber));
+                      setRecognitionNumber(normalizeTrackingNumber(readNumber(e.target.value).trackingNumber));
                     }
                     pastingTrackingInput.current = false;
                     forgetExistingParcel();
@@ -836,15 +835,11 @@ export function AddParcelSheet({
                 {placeholderNotice && <div className="add-parcel-notice"><p>{t('tracking.failure.placeholderNumber')}</p></div>}
                 {several.length > 0 && <p className="sr-only">{t('door.several.title.many', { count: several.length })}</p>}
               </div>
-              {several.length > 0 && <SeveralNumbers numbers={several} standing={standing} leftOut={leftOut} disabled={saving}
+              {several.length > 0 && <SeveralNumbers numbers={several} standing={standing} choices={severalChoices} disabled={saving}
                 carrierGiven={(number) => givenAlone.get(number)?.carrier}
                 onChange={(number, checked) => {
                   keepWhatWasGiven();
-                  setLeftOut((current) => {
-                    const next = new Set(current);
-                    if (checked) next.delete(number); else next.add(number);
-                    return next;
-                  });
+                  setSeveralChoices((current) => withChoice(current, number, checked));
                 }} />}
               {several.length > 0 && <p className="sr-only" role="status">{heldText === trackingInputValue && !pickedNumbers.length ? t('add.several.held') : ''}</p>}
               {!trackingNumber && !together && <ShopLinkNotice reading={shopLink.reading} signedIn={Boolean(apiAuth)} />}

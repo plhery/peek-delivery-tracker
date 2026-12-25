@@ -1,25 +1,27 @@
 import SwiftUI
 
-/// What becomes of each number of a text that names several parcels, by its normalized number: it is added, unless the
-/// reader left it out, Peek follows it already, or this Add added it before a later one failed.
+/// What becomes of each number of a text that names several parcels: it is added, unless the reader left it out, Peek
+/// follows it already, or this Add added it before a later one failed. A number printed in two halves goes whole or as its
+/// halves, and is picked at first only where it is the likelier reading.
 struct SeveralChoice: Equatable {
     enum Standing { case picked, leftOut, held, added }
 
-    private(set) var leftOut: Set<String> = []
+    /// What the reader picked (`true`) and left out, by normalized number.
+    private(set) var choices: [String: Bool] = [:]
     private(set) var held: Set<String> = []
     private(set) var added: Set<String> = []
     /// Those refused, which a new try leaves for last.
     private(set) var refused: Set<String> = []
 
-    func standing(of number: String) -> Standing {
-        if added.contains(number) { return .added }
-        if held.contains(number) { return .held }
-        return leftOut.contains(number) ? .leftOut : .picked
+    func standing(of number: NumberInText) -> Standing {
+        if added.contains(number.normalized) { return .added }
+        if held.contains(number.normalized) { return .held }
+        return choices[number.normalized] ?? number.either?.likely ?? true ? .picked : .leftOut
     }
 
     /// The numbers the button adds, in the order written, one refused before after the others.
     func picked(of numbers: [NumberInText]) -> [NumberInText] {
-        let picked = numbers.filter { standing(of: $0.normalized) == .picked }
+        let picked = numbers.filter { standing(of: $0) == .picked }
         return picked.filter { !refused.contains($0.normalized) } + picked.filter { refused.contains($0.normalized) }
     }
 
@@ -28,8 +30,11 @@ struct SeveralChoice: Equatable {
         numbers.count { added.contains($0.normalized) }
     }
 
-    mutating func toggle(_ number: String) {
-        if leftOut.remove(number) == nil { leftOut.insert(number) }
+    /// Picks a number or leaves it out: a whole number picked leaves out its halves, and a half the whole.
+    mutating func toggle(_ number: NumberInText) {
+        let picking = standing(of: number) == .leftOut
+        if picking { number.either?.not.forEach { choices[$0] = false } }
+        choices[number.normalized] = picking
     }
 
     mutating func hold(_ numbers: some Sequence<String>) { held.formUnion(numbers) }
@@ -49,12 +54,13 @@ extension DeliveryAPIError {
     }
 }
 
-/// The numbers of a text that names several parcels, all to be added unless the reader leaves one out. One Peek follows
-/// already, or that Add has just added, says so and can't be picked (the web's `SeveralNumbers.tsx`).
+/// The numbers of a text that names several parcels, all to be added unless the reader leaves one out, but a number printed
+/// in two halves goes whole or as its halves. One Peek follows already, or that Add has just added, says so and can't be
+/// picked (the web's `SeveralNumbers.tsx`).
 struct SeveralNumbersList: View {
     let numbers: [NumberInText]
     let choice: SeveralChoice
-    let toggle: (String) -> Void
+    let toggle: (NumberInText) -> Void
     /// Offered to a guest, whose account keeps them together; none for someone signed in.
     let signIn: (() -> Void)?
 
@@ -67,7 +73,7 @@ struct SeveralNumbersList: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
             ForEach(numbers, id: \.normalized) { number in
-                SeveralNumberRow(number: number, standing: choice.standing(of: number.normalized)) { toggle(number.normalized) }
+                SeveralNumberRow(number: number, standing: choice.standing(of: number)) { toggle(number) }
             }
             if let signIn { question(signIn) }
         }

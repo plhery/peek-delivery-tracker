@@ -1769,7 +1769,7 @@ struct AddParcelView: View {
     }
 
     /// Leaves one of several numbers out, or takes it back: the keyboard leaves the list and the button in view.
-    private func toggle(_ number: String) {
+    private func toggle(_ number: NumberInText) {
         withAnimation(reduceMotion ? nil : .snappy(duration: 0.2)) { choice.toggle(number) }
         focusedField = nil
         carrierOverride = nil

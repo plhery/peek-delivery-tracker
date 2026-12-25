@@ -3510,6 +3510,8 @@ extension CarrierCatalogTests {
             let numbers: [Number]
             /// What Add offers, where it isn't the same.
             let add: [Number]?
+            /// Those ticked at first, where not all are.
+            let ticked: [String]?
         }
         struct File: Decodable {
             let several: [Example]
@@ -3520,8 +3522,10 @@ extension CarrierCatalogTests {
         for example in file.several {
             let listed = catalog.numbers(in: example.text)
             XCTAssertEqual(listed.map(Number.init), example.numbers, String(reflecting: example.text))
-            XCTAssertEqual(catalog.severalNumbers(in: example.text, country: example.country).map(Number.init),
-                           example.add ?? example.numbers, String(reflecting: example.text))
+            let offered = catalog.severalNumbers(in: example.text, country: example.country)
+            XCTAssertEqual(offered.map(Number.init), example.add ?? example.numbers, String(reflecting: example.text))
+            XCTAssertEqual(SeveralChoice().picked(of: offered).map(\.normalized), example.ticked ?? offered.map(\.normalized),
+                           String(reflecting: example.text))
             // Only one label's own list vouches for a number whose shape proves no carrier.
             XCTAssertTrue(listed.allSatisfy { $0.match.confidence == .high || $0.match.carrier == .unknown }, String(reflecting: example.text))
         }

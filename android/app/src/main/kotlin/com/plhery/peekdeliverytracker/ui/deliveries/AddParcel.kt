@@ -299,7 +299,7 @@ internal fun AddParcelHost(state: DeliveriesState) {
 internal class AddForm(
     label: String,
     trackingInput: String,
-    leftOut: Set<String>,
+    choices: Map<String, Boolean>,
     carrierOverride: CarrierId?,
     asTyped: String?,
     recognition: CarrierRecognition,
@@ -329,8 +329,8 @@ internal class AddForm(
     var label by mutableStateOf(label)
     var trackingInput by mutableStateOf(trackingInput)
 
-    /** Those of several numbers the reader left out, normalized ([SeveralChoice.leftOut]). */
-    var leftOut by mutableStateOf(leftOut)
+    /** Those of several numbers the reader picked and left out, normalized ([SeveralChoice.choices]). */
+    var choices by mutableStateOf(choices)
     var carrierOverride by mutableStateOf(carrierOverride)
     var asTyped by mutableStateOf(asTyped)
     var recognition by mutableStateOf(recognition)
@@ -405,7 +405,7 @@ internal class AddForm(
         demo: Boolean, catalog: CarrierCatalog, region: String?, lookupCountry: String?,
         choice: SeveralChoice = SeveralChoice(), addingTogether: Boolean = false,
     ) = ParcelAddition(
-        trackingInput, choice.copy(leftOut = leftOut), carrierOverride, asTyped, recognition, refusedQuestion, verifiedCarrier, trackingUrl,
+        trackingInput, choice.copy(choices = choices), carrierOverride, asTyped, recognition, refusedQuestion, verifiedCarrier, trackingUrl,
         phoneDigits = phoneDigits, demo = demo, catalog = catalog, region = region, deviceLookupCountry = lookupCountry,
         pickedCountry = pickedCountry, addressInput = addressInput, addingTogether = addingTogether,
     ).withPostcode(postcodes, postcodeFills)
@@ -420,7 +420,7 @@ internal class AddForm(
     companion object {
         /** Add as it opens, with `draft` in its field, settled at once, and the name shared with it (`init(draft:)`). */
         fun start(draft: String?, catalog: CarrierCatalog, label: String = "", country: String? = null) = AddForm(
-            label = label, trackingInput = draft.orEmpty(), leftOut = emptySet(), carrierOverride = null, asTyped = null,
+            label = label, trackingInput = draft.orEmpty(), choices = emptyMap(), carrierOverride = null, asTyped = null,
             recognition = CarrierRecognition(draft?.let { ParcelAddition.trackingNumber(it, catalog, country) }), refusedQuestion = null,
             verifiedCarrier = null, lookedUp = null, trackingUrl = "", postcodes = CarrierPostcodes(),
             postcodeFills = emptyMap(), lookupAttempt = 0, showingPicker = false,
@@ -432,7 +432,7 @@ internal class AddForm(
             save = {
                 val recognition = it.recognition
                 listOf(
-                    it.label, it.trackingInput, it.leftOut.toList(), it.carrierOverride?.rawValue.orEmpty(), it.asTyped.orEmpty(),
+                    it.label, it.trackingInput, it.choices.map { (number, picked) -> if (picked) "+$number" else number }, it.carrierOverride?.rawValue.orEmpty(), it.asTyped.orEmpty(),
                     recognition.settledNumber ?: NONE, it.trackingUrl, it.postcodes.kept, it.postcodes.keptCountries,
                     PostcodeFill.kept(it.postcodeFills), it.lookupAttempt, it.showingPicker, it.didFocus,
                     it.pasteFailed, it.preparedFor?.rawValue ?: NONE, recognition.failedNumber ?: NONE,
@@ -455,7 +455,7 @@ internal class AddForm(
                 fun kept(index: Int) = (it[index] as String).takeIf { value -> value != NONE }
                 fun texts(index: Int) = (it[index] as? List<*>).orEmpty().map { value -> value as String }
                 AddForm(
-                    it[0] as String, it[1] as String, texts(2).toSet(), text(3)?.let(::CarrierId), text(4),
+                    it[0] as String, it[1] as String, texts(2).associate { number -> number.removePrefix("+") to number.startsWith("+") }, text(3)?.let(::CarrierId), text(4),
                     CarrierRecognition(
                         kept(5), kept(16)?.let(ParcelAddition::answer), kept(15), if (it.size > 24) kept(24) else null,
                         if (it.size > 25) kept(25) else null,
@@ -950,7 +950,7 @@ private class AddActions(
         motion.duration = if (reduceMotion) null else FILL_MOTION
         clearErrors()
         if (state.order(request) == null || label.isNotEmpty()) form.label = label
-        form.leftOut = emptySet()
+        form.choices = emptyMap()
         state.source.pageWork.startSeveral(request.id)
         form.asTyped = null
         form.pickedCountry = null
@@ -1006,7 +1006,7 @@ private class AddActions(
     /** `toggle(_:)`: one of several numbers left out, or taken back, the keyboard leaving the list and the button in view. */
     fun toggle(number: NumberInText) {
         motion.duration = if (reduceMotion) null else CHOOSE_MOTION
-        form.leftOut = SeveralChoice(form.leftOut).toggling(number.normalized).leftOut
+        form.choices = SeveralChoice(form.choices).toggling(number).choices
         focusManager.clearFocus()
         form.carrierOverride = null
         clearErrors()
@@ -1854,7 +1854,7 @@ private fun NumberChoice(state: DeliveriesState, addition: ParcelAddition, actio
             color = colors.ink,
             style = type.style(IosTextStyle.Subheadline, FontWeight.SemiBold).sfLines(),
         )
-        for (number in several) NumberRow(addition.catalog, number, addition.choice.standing(number.normalized)) { actions.toggle(number) }
+        for (number in several) NumberRow(addition.catalog, number, addition.choice.standing(number)) { actions.toggle(number) }
         // Someone signed in keeps them together already.
         if (state.source.isGuest) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp), itemVerticalAlignment = Alignment.CenterVertically) {

@@ -1403,6 +1403,28 @@ class AddParcelTest {
         assertEquals(1, source.actions.count { it == "add-several-shown" })
     }
 
+    /** Whole or as its halves, never both, also through a window made again. */
+    @Test
+    fun aNumberPrintedInTwoHalvesIsAddedAsTheReaderSaysItIs() {
+        val recreation = Recreation(compose)
+        show(recreation = recreation) { addedId = null }
+        open()
+        val halves = listOf("384756102938", "384756102949")
+        val whole = halves.joinToString("")
+        type("Tracking number: ${halves.joinToString(" ")}")
+        for (number in halves + whole) node(numberRowTag(number)).assertIsOff()
+        node(ADD_SAVE).assertIsNotEnabled()
+        halves.forEach(::tick)
+        assertEquals(text("link.bring.add.many", mapOf("count" to 2)), description(ADD_SAVE))
+        tick(whole)
+        recreation.recreate()
+        settle()
+        node(numberRowTag(whole)).assertIsOn()
+        for (number in halves) node(numberRowTag(number)).assertIsOff()
+        save()
+        assertEquals(listOf(whole), source.additions.map { CarrierCatalog.normalize(it.trackingNumber) })
+    }
+
     /** The unlock sheet comes over Add, which keeps the numbers for after; "Not now" and Escape go back to them. */
     @Test
     fun aGuestWithSeveralNumbersIsOfferedToSignInOverAdd() {

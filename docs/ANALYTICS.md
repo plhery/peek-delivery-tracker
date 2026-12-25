@@ -180,7 +180,8 @@ are virtual names, never real URLs.
 - **Several numbers in Add**: a text pasted in Add that names several parcels offers them all, each to leave out, on
   the web and in both apps, and counts `add-several-shown`, once per text on the web and once per opening in the apps.
   Adding them counts `add-several-add` (`success` or `error`), with `all`, `some` or `one` of them as `reason`, or `more`
-  where the text names more than Add offers at once and the others stay in the field.
+  where the text names more than Add offers at once and the others stay in the field. A number printed in two halves is
+  offered whole beside its halves: the whole one counts `one`, the two halves `some`.
 - **A number shared while Add is open for an order**: the apps ask which parcel it is for, which counts
   `add-order-ask-shown`, and the answer `add-order-ask-answer`, with `order` or `parcel` (another one) as `reason`.
 - **Links to a number** (`/track#<number>`, `/track/<number>`): the number put in the front door's field (`spot`

@@ -363,7 +363,7 @@ class ParcelAdditionTests {
         assertEquals("", ParcelAddition.trackingNumber(text, catalog))
 
         // The one left alone is read as if it had been pasted alone, and stays so while the text still names both.
-        val alone = form.copy(choice = SeveralChoice(leftOut = setOf(first)))
+        val alone = form.copy(choice = SeveralChoice(mapOf(first to false)))
         assertEquals(second, alone.alone?.normalized)
         assertEquals(second, alone.normalizedNumber)
         assertEquals(CarrierId.Ups, alone.resolvedCarrier)
@@ -372,7 +372,7 @@ class ParcelAdditionTests {
         assertEquals(first, alone.typing("UPS $first").normalizedNumber)
 
         // None left: Add waits, without saying that nothing was found.
-        val none = form.copy(choice = SeveralChoice(leftOut = setOf(first, second)))
+        val none = form.copy(choice = SeveralChoice(mapOf(first to false, second to false)))
         assertEquals(emptyList<NumberInText>(), none.picked)
         assertFalse(none.canSave)
         assertFalse(none.notFound)

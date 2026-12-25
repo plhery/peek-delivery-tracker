@@ -120,6 +120,29 @@ describe('a scan as a viewer reads it', () => {
     expect(viewerStatusText('Out for delivery, 010-0000-0000', 'out_for_delivery')).toBe('Out for delivery');
   });
 
+  it('leaves a person\'s e-mail address out of a scan\'s words, never the one a carrier asks its reader to write to', () => {
+    const read = (words: string) => viewerScan(scan('failed_attempt', words)).description;
+    for (const [words, shown] of [
+      ['A code was sent to ann.example@example.com.', 'A code was sent to ….'],
+      ['Notificado a a***e@example.com hoy', 'Notificado a … hoy'],
+      ['请联系：10000000＠example.com', '请联系：…'],
+      ['Envoyé à andré.exemple@example.com', 'Envoyé à …'],
+      // A shop's mailbox, a service's name at a domain of no carrier, and a person's at a carrier's.
+      ['Please contact support@example.com', 'Please contact …'],
+      ['Ask ann.example@evri.com', 'Ask …'],
+      ['Ask service@evri.com.example.com', 'Ask …'],
+    ]) expect(read(words!)).toBe(shown);
+    for (const words of [
+      'An attempt was made to deliver your package-consignee closed (please e-mail SS@straightship.com to make arrangement)',
+      'Por favor contacte info@delnext.com', 'Contact GOFO at cs@mail.gofo.com', 'Write to amazon.delivery@ewe.com.au.',
+      'Corner shop @ Example Street', 'Contact their details: /@example.com',
+    ]) expect(read(words)).toBe(words);
+    // An address alone says nothing, and a place that is one names nobody's town.
+    expect(viewerScan(scan('failed_attempt', 'ann.example@example.com'))).toEqual(scan('failed_attempt', ''));
+    expect(viewerLocation('ann.example@example.com, Example Town')).toBeNull();
+    expect(viewerStatusText('Sent to ann.example@example.com', 'in_transit')).toBe('Sent to …');
+  });
+
   it('keeps a scan its carrier gave no words for, which the apps name by its stage', () => {
     const wordless = scan('out_for_delivery', '');
     expect(viewerScan(wordless, values)).toBe(wordless);

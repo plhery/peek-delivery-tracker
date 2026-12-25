@@ -1,5 +1,5 @@
 import 'server-only';
-import { hasPrivateDeliveryDetails, inferStage } from 'universal-parcel-scraper';
+import { CARRIER_DEFINITIONS, hasPrivateDeliveryDetails, inferStage } from 'universal-parcel-scraper';
 import { scanWords, senderMayBePrivate as namesPeople, trackingPlace } from 'universal-parcel-scraper/app';
 import { locatePlace } from 'universal-parcel-scraper/places';
 import { isRecord, type JsonObject } from './types';
@@ -137,7 +137,7 @@ export function markedTexts(storedScans: unknown, told: (text: string) => string
     const location = typeof scan.location === 'string' ? scan.location : null;
     return [
       ...scan[PRIVATE_WORDS] === true && typeof scan.description === 'string'
-        ? [scan.description, scanWords(scan.description, stage, location)].map((words) => withoutPhones(told(words))) : [],
+        ? [scan.description, scanWords(scan.description, stage, location)].map((words) => withoutContacts(told(words))) : [],
       ...scan[PRIVATE_PLACE] === true && location !== null ? [told(location)] : [],
     ];
   }).map((text) => text.trim().toLocaleLowerCase()).filter(Boolean);
@@ -160,7 +160,7 @@ function owedMarks(scan: JsonObject, marks: unknown, details: readonly LastingDe
   const holds = (text: string) => details.some(({ value, handedOver }) => (!handedOver || HANDED_OVER.has(stage))
     && holdsValue(text.toLocaleLowerCase(), value));
   return {
-    ...borne[PRIVATE_WORDS] !== true && typeof scan.description === 'string' && holds(withoutPhones(scanWords(scan.description, stage, location)))
+    ...borne[PRIVATE_WORDS] !== true && typeof scan.description === 'string' && holds(withoutContacts(scanWords(scan.description, stage, location)))
       ? { [PRIVATE_WORDS]: true } : {},
     ...borne[PRIVATE_PLACE] !== true && location !== null && holds(location) ? { [PRIVATE_PLACE]: true } : {},
   };
@@ -202,9 +202,45 @@ function withoutPhones(text: string): string {
   return cut === text ? text : cut.replace(/\s*[(（【]\s*[)）】]/g, '').replace(/\s+(?=[.,，。])/g, '').trim();
 }
 
-/** A carrier's words as a viewer reads them: without a phone number, which alone is no reason to lose them, and none (`''`) when they name the recipient or such a detail. */
+/** An e-mail address in a scan's words, one whose name is partly hidden with stars too. */
+const EMAILS = /(?<name>[\p{Script=Latin}\d_*•][\p{Script=Latin}\d_.%+'*•-]*)[@＠](?<domain>[a-z\d-]+(?:\.[a-z\d-]+)+)/giu;
+/** The name of a mailbox that a service reads: its work, or two letters, as "cs" and a firm's initials are. */
+const SERVICE_MAILBOX = new RegExp(String.raw`^[a-z]{2}$|servi[cç]|support|suporte|soporte|customer|custserv|kunden|client|contact|contato|kontakt|enquir|inquir|assist|atenci|atend`
+  + String.raw`|(?:^|[._-])(?:infos?|help|helpdesk|hello|care|claims?|reclam\w*|sac|sav|bok|deliver(?:y|ies)|track(?:ing)?|parcels?|office|quer(?:y|ies)|sales|customs|import|dispatch|operations|ops|no-?reply)(?:$|[._\d-])`, 'i');
+
+/** The domain a firm holds: "example.com" of "mail.example.com", "example.co.uk" of "track.example.co.uk". */
+function heldDomain(host: string): string {
+  const labels = host.toLowerCase().split('.');
+  return labels.slice(/^(?:com?|net|org|gov|gob|gouv|edu|ac|or|ne|go|in)$/.test(labels.at(-2) ?? '') && labels.at(-1)!.length === 2 ? -3 : -2).join('.');
+}
+
+let carrierDomains: ReadonlySet<string> | null = null;
+/** The domains of the carriers' own pages in the catalog. None gives its readers mailboxes. */
+function domainsOfCarriers(): ReadonlySet<string> {
+  return carrierDomains ??= new Set(Object.values(CARRIER_DEFINITIONS).flatMap((carrier) => (
+    [carrier.canaryUrl, carrier.trackingUrlTemplate, carrier.trackingSearchUrl, carrier.helpUrl]
+      .flatMap((url) => /^https?:\/\/([^/?#:]+)/.exec(url ?? '')?.[1] ?? []).map(heldDomain))));
+}
+
+/**
+ * Words without the e-mail address of a person. One stays that a carrier asks its reader to write to: a service's
+ * mailbox at the domain of a carrier's own page. Any other can be the recipient's, the sender's or the courier's.
+ */
+function withoutPersonalEmails(text: string): string {
+  if (!/[@＠]/.test(text)) return text;
+  const cut = text.replace(EMAILS, (address: string, name: string, domain: string) => (
+    SERVICE_MAILBOX.test(name) && domainsOfCarriers().has(heldDomain(domain)) ? address : '…'));
+  return cut === text || /[\p{L}\d]/u.test(cut) ? cut : '';
+}
+
+/** Words without what they give to reach a person by: a phone number, and an e-mail address that is no carrier's. */
+function withoutContacts(text: string): string {
+  return withoutPhones(withoutPersonalEmails(text));
+}
+
+/** A carrier's words as a viewer reads them: without a phone number or a person's e-mail address, which alone are no reason to lose them, and none (`''`) when they name the recipient or such a detail. */
 function viewerWords(text: string, values: readonly string[]): string {
-  const words = withoutPhones(text);
+  const words = withoutContacts(text);
   return hasPrivateDeliveryDetails(text) || namesRecipient(words, values) ? '' : words;
 }
 
@@ -255,10 +291,10 @@ function withoutStreetPostcode(location: string, place: unknown): ViewerPlace {
 
 /**
  * Where a scan was made as a viewer reads it: nothing for a place that names the recipient or such a detail
- * (`namesRecipient`), and any other without the postcode of the recipient's street (`withoutStreetPostcode`).
+ * (`namesRecipient`) or a person's e-mail address, and any other without the postcode of the recipient's street (`withoutStreetPostcode`).
  */
 function viewerPlace(location: string, place: unknown, values: readonly string[]): ViewerPlace {
-  return namesRecipient(location, values) ? { location: null, place: null } : withoutStreetPostcode(location, place);
+  return namesRecipient(location, values) || withoutPersonalEmails(location) !== location ? { location: null, place: null } : withoutStreetPostcode(location, place);
 }
 
 /** A place's words alone as a viewer reads them (`viewerPlace`), for an alert. */
@@ -280,7 +316,7 @@ export function withoutTemplate<T extends { template?: unknown }>(scan: T): T {
  * to its sender (`tellsReturnHandover`), or whose words were a phone number alone, keeps its moment and stage and loses
  * its words (`''`): the apps name it by its stage, as a scan its carrier gave no words for. The common scan the replaced
  * words were (`template`) goes with them. One that gives a phone number beside other words, as a courier's, loses the
- * number (`withoutPhones`). A place that names such a detail goes, with the point it was found at, and any other loses
+ * number, and a person's e-mail address reads "…" (`withoutContacts`). A place that names such a detail goes, with the point it was found at, and any other loses
  * the postcode that leads to the recipient's street and names the town (`withoutStreetPostcode`). The owner reads every
  * scan as the carrier wrote it.
  */
@@ -320,7 +356,7 @@ export function redactedScans<T extends Scan>(scans: readonly T[], stageWords: (
   });
 }
 
-/** A carrier's status line as a viewer reads it: none for a parcel handed to its recipient or back to its sender, or one that names the recipient; without a phone number. */
+/** A carrier's status line as a viewer reads it: none for a parcel handed to its recipient or back to its sender, or one that names the recipient; without a phone number or a person's e-mail address. */
 export function viewerStatusText(text: string | null, stage: unknown, values: readonly string[] = []): string | null {
   return text === null || stage === 'delivered' || tellsReturnHandover(text, stage) ? null : viewerWords(text, values) || null;
 }

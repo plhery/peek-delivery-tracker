@@ -295,9 +295,9 @@ describe('tracking support evidence', () => {
   });
 
   it('keeps successful provider tracking from verifying a direct fix', () => {
-    expect(trackingSupportEvidence(parcel, { ...progress, tracking_provider: 'ParcelsApp' }, 'unknown', 'updated', false))
-      .toEqual({ support_lookup_number: number, support_provider: 'ParcelsApp', support_direct_progress: false, support_settled: false });
-    expect(trackingSupportEvidence(parcel, { ...progress, tracking_provider: 'ParcelsApp' }, 'ups', 'updated', false)
+    expect(trackingSupportEvidence(parcel, { ...progress, tracking_provider: 'Ship24' }, 'unknown', 'updated', false))
+      .toEqual({ support_lookup_number: number, support_provider: 'Ship24', support_direct_progress: false, support_settled: false });
+    expect(trackingSupportEvidence(parcel, { ...progress, tracking_provider: 'Ship24' }, 'ups', 'updated', false)
       .support_direct_progress).toBe(false);
   });
 

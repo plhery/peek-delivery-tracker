@@ -118,7 +118,7 @@ describe('a DPD Group parcel handed over to DPD Germany', () => {
       if (carrier === 'dpd-de') throw new Error('socket hang up');
       return answer(scans);
     });
-    adapter.fetchUniversal.mockResolvedValue({ ...answer([scans[2]!]), tracking_provider: 'ParcelsApp' });
+    adapter.fetchUniversal.mockResolvedValue({ ...answer([scans[2]!]), tracking_provider: 'Ship24' });
     await sync('2026-12-15T15:05:00Z');
     expect(adapter.fetchUniversal).toHaveBeenCalled();
     expect(sources(rows).filter((source) => source === 'dpd-group')).toEqual([]);

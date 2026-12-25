@@ -133,7 +133,7 @@ describe('tracking support audit persistence', () => {
     await audit.start();
     await audit.observeFetch(async () => {
       reportTrackingLookup('janio', 'error', 'rate_limited');
-      reportTrackingLookup('ParcelsApp', 'success');
+      reportTrackingLookup('Ordertracker', 'success');
     });
     audit.filed('janio', null);
     await audit.finish({ outcome: 'updated', sourceCarrier: 'unknown', evaluateHealth: false });
@@ -159,7 +159,7 @@ describe('tracking support audit persistence', () => {
     await audit.start();
     await audit.observeFetch(async () => {
       reportTrackingLookup('uzbekistan-post', lookup, { error: 'transport', paced: 'self_paced', input_required: 'phone_required' }[lookup as string]);
-      reportTrackingLookup('ParcelsApp', 'success');
+      reportTrackingLookup('Ordertracker', 'success');
     });
     audit.filed('uzbekistan-post', answeredBy);
     await audit.finish({ outcome: 'updated', sourceCarrier: answeredBy ?? 'unknown', evaluateHealth: false });
@@ -181,7 +181,7 @@ describe('tracking support audit persistence', () => {
     await audit.finish({
       outcome: 'updated', sourceCarrier: 'unknown',
       supportEvidence: trackingSupportEvidence({ tracking_number: number }, {
-        status: 'in_transit', current_stage: 'in_transit', last_update: '2026-09-10T11:00:00Z', tracking_provider: 'ParcelsApp',
+        status: 'in_transit', current_stage: 'in_transit', last_update: '2026-09-10T11:00:00Z', tracking_provider: 'Ordertracker',
       }, 'unknown', 'updated', false),
     });
     expect(request).toHaveBeenNthCalledWith(1, '/rest/v1/tracking_sync_attempts', {
@@ -194,7 +194,7 @@ describe('tracking support audit persistence', () => {
       method: 'POST', body: expect.objectContaining({
         p_attempt_id: audit.attemptId, p_values: expect.objectContaining({ outcome: 'updated', source_carrier: 'unknown' }),
         p_steps: [expect.objectContaining({ details: {
-          outcome: 'updated', support_lookup_number: number, support_provider: 'ParcelsApp', support_direct_progress: false,
+          outcome: 'updated', support_lookup_number: number, support_provider: 'Ordertracker', support_direct_progress: false,
           support_settled: false,
         } })],
       }),
@@ -366,15 +366,15 @@ describe('the lookups of a check', () => {
       'synthetic-package', 'TEST1234', 'nacex', 'pending', { trigger: 'added' });
     await audit.observeFetch(async () => {
       reportTrackingLookup('nacex', 'invalid_input');
-      reportTrackingLookup('parcelsapp', 'success');
+      reportTrackingLookup('ordertracker', 'success');
       // A success stays: a later lookup of the same provider in the check failing does not hide it.
-      reportTrackingLookup('parcelsapp', 'error');
+      reportTrackingLookup('ordertracker', 'error');
     });
     reportTrackingLookup('dhl', 'success');
     await audit.finish({ outcome: 'error', sourceCarrier: 'nacex',
       providerFailures: { nacex: { kind: 'schema', count: 1, user_error: 'carrier:invalid_input' } } });
     expect(client.completeSyncAttempt).toHaveBeenLastCalledWith(audit.attemptId,
-      expect.objectContaining({ outcome: 'refused', lookups: { nacex: 'invalid_input', parcelsapp: 'success' } }), expect.any(Array));
+      expect.objectContaining({ outcome: 'refused', lookups: { nacex: 'invalid_input', ordertracker: 'success' } }), expect.any(Array));
     // A check that asked nobody says so; shutdown keeps what the interrupted one asked.
     const unasked = new TrackingSyncAudit(client as unknown as SupabaseServiceClient,
       'synthetic-package', 'TEST1234', 'nacex', 'pending', { trigger: 'added' });
@@ -426,9 +426,9 @@ describe('the lookups of a check', () => {
       reportTrackingStep('api', 'acs-courier', 'not_found');
       reportTrackingRecognition('acs-courier', 'unknown');
       reportTrackingRecognition('dhl-express', 'unknown');
-      reportTrackingStep('api', 'ParcelsApp', 'ok');
+      reportTrackingStep('api', 'Ordertracker', 'ok');
     });
-    expect(audit.lookupTrail).toBe('acs-courier api:not_found; dhl-express recognize:unknown; ParcelsApp api:ok');
+    expect(audit.lookupTrail).toBe('acs-courier api:not_found; dhl-express recognize:unknown; Ordertracker api:ok');
   });
 
   it('keep at most 32 carriers and providers, each name bounded', async () => {
@@ -472,7 +472,7 @@ describe('a check whose carrier declined its verification on purpose', () => {
   const lookup = (carrier: string, outcome: StepOutcome, error: Error) => healthStepRecorder.lookup({ carrier, finalStep: 'trawl', outcome,
     errorType: error.name, durationMs: 1, attempts: 1, error });
   const declined = () => new ChallengeError('JD Logistics', 'The verification stayed unread', { reason: 'verification_unreadable' });
-  const unknown = () => new NotFoundError('ParcelsApp');
+  const unknown = () => new NotFoundError('Ordertracker');
   const check = async (database: ReturnType<typeof client>, lookups: () => void, failures: JsonObject) => {
     const audit = new TrackingSyncAudit(database as unknown as SupabaseServiceClient,
       'synthetic-package', 'TEST1234', 'jd-logistics', 'in_transit', { trigger: 'scheduled' });
@@ -485,11 +485,11 @@ describe('a check whose carrier declined its verification on purpose', () => {
   it('records its lookups but no refresh, in that check and in those its cooldown defers', async () => {
     const database = client();
     const failures = { 'jd-logistics': { kind: 'verification', count: 1, user_error: 'carrier:challenge', abstained: true },
-      ParcelsApp: { kind: 'not_found', count: 1 } };
-    const samples = await check(database, () => { lookup('jd-logistics', 'challenge', declined()); lookup('ParcelsApp', 'not_found', unknown()); }, failures);
+      Ordertracker: { kind: 'not_found', count: 1 } };
+    const samples = await check(database, () => { lookup('jd-logistics', 'challenge', declined()); lookup('Ordertracker', 'not_found', unknown()); }, failures);
     expect(samples.map(({ kind, subject, healthy }) => [kind, subject, healthy]))
-      .toEqual([['provider', 'jd-logistics', false], ['provider', 'ParcelsApp', true]]);
-    const deferred = await check(database, () => lookup('ParcelsApp', 'not_found', unknown()), failures);
+      .toEqual([['provider', 'jd-logistics', false], ['provider', 'Ordertracker', true]]);
+    const deferred = await check(database, () => lookup('Ordertracker', 'not_found', unknown()), failures);
     expect(deferred.map(({ kind }) => kind)).toEqual(['provider']);
     // A cooldown that asked nobody records nothing, as before.
     database.recordTrackingHealth.mockClear();
@@ -503,10 +503,10 @@ describe('a check whose carrier declined its verification on purpose', () => {
     const refresh = (samples: { kind: string; healthy: boolean }[]) => samples.find((sample) => sample.kind === 'refresh');
     expect(refresh(await check(database, () => lookup('jd-logistics', 'challenge', new ChallengeError('JD Logistics')), blocked)))
       .toMatchObject({ healthy: false });
-    expect(refresh(await check(database, () => lookup('ParcelsApp', 'not_found', unknown()), blocked))).toMatchObject({ healthy: false });
+    expect(refresh(await check(database, () => lookup('Ordertracker', 'not_found', unknown()), blocked))).toMatchObject({ healthy: false });
     expect(refresh(await check(database, () => {
       lookup('jd-logistics', 'challenge', declined());
-      lookup('ParcelsApp', 'transport', new TransportError('ParcelsApp'));
+      lookup('Ordertracker', 'transport', new TransportError('Ordertracker'));
     }, blocked))).toMatchObject({ healthy: false });
   });
 });
@@ -554,8 +554,8 @@ describe('a check counted apart from failed refreshes', () => {
       .toMatchObject({ healthy: true, details: { category: 'rate_limit_wait' } });
     // A source failing otherwise, then or in this check, is a failed refresh.
     expect(await check({ aliexpress: { kind: 'rate_limited', count: 1 }, '17TRACK': { kind: 'transport', count: 1 } })).toMatchObject({ healthy: false });
-    expect(await check({ 'spring-gds': { kind: 'rate_limited', count: 1 } }, () => healthStepRecorder.lookup({ carrier: 'ParcelsApp',
-      finalStep: 'direct', outcome: 'transport', errorType: 'TransportError', durationMs: 1, attempts: 1, error: new TransportError('ParcelsApp') })))
+    expect(await check({ 'spring-gds': { kind: 'rate_limited', count: 1 } }, () => healthStepRecorder.lookup({ carrier: 'Ordertracker',
+      finalStep: 'direct', outcome: 'transport', errorType: 'TransportError', durationMs: 1, attempts: 1, error: new TransportError('Ordertracker') })))
       .toMatchObject({ healthy: false });
   });
 
@@ -564,14 +564,14 @@ describe('a check counted apart from failed refreshes', () => {
     const audit = new TrackingSyncAudit(database as unknown as SupabaseServiceClient,
       'synthetic-package', 'TEST1234', 'estafeta', 'exception', { trigger: 'scheduled' }, new Date());
     // The carrier waits out an earlier check's failure: this one asks only a provider, which has no history.
-    await audit.observeFetch(async () => reportTrackingLookup('ParcelsApp', 'no_history'));
+    await audit.observeFetch(async () => reportTrackingLookup('Ordertracker', 'no_history'));
     audit.record('fetch', 'failed', 100, {}, deferred);
     await audit.finish({ outcome: 'error', sourceCarrier: 'estafeta', error: deferred,
-      providerFailures: { estafeta: { kind: 'transport', count: 3 }, ParcelsApp: { kind: 'no_history', count: 1 } } });
+      providerFailures: { estafeta: { kind: 'transport', count: 3 }, Ordertracker: { kind: 'no_history', count: 1 } } });
     const sample = refresh(database);
     expect(sample).toMatchObject({ subject: 'estafeta', healthy: false,
-      details: { error_type: 'RoutingDeferredError', provider_failures: 'estafeta:transport,ParcelsApp:no_history' } });
-    expect(sample).toMatchObject({ details: { lookups: 'ParcelsApp:no_history' } });
+      details: { error_type: 'RoutingDeferredError', provider_failures: 'estafeta:transport,Ordertracker:no_history' } });
+    expect(sample).toMatchObject({ details: { lookups: 'Ordertracker:no_history' } });
   });
 
   it('counts a carrier that dropped a parcel a week after its newest scan as answering, while other sources answer too', async () => {
@@ -667,16 +667,16 @@ describe('a check whose carrier wants the phone\'s last digits', () => {
     await audit.observeFetch(async () => {
       reportTrackingLookup('jd-logistics', 'input_required', 'phone_required');
       healthStepRecorder.lookup(digits);
-      healthStepRecorder.lookup({ carrier: 'ParcelsApp', finalStep: 'api', outcome: 'transport', errorType: 'TransportError', durationMs: 1, attempts: 1 });
+      healthStepRecorder.lookup({ carrier: 'Ordertracker', finalStep: 'api', outcome: 'transport', errorType: 'TransportError', durationMs: 1, attempts: 1 });
     });
     expect(audit.lookupOutcome('jd-logistics')).toBe('input_required');
     expect(audit.lookupReason('jd-logistics')).toBe('phone_required');
     audit.record('fetch', 'failed', 1, {});
     await audit.finish({ outcome: 'error', sourceCarrier: null, providerFailures: {
-      'jd-logistics': { kind: 'transport', count: 1, phone_asked: true }, ParcelsApp: { kind: 'transport', count: 1 } } });
+      'jd-logistics': { kind: 'transport', count: 1, phone_asked: true }, Ordertracker: { kind: 'transport', count: 1 } } });
     // The adapter repeats the demand for a day without a request: as an answer it would hide an outage.
     expect(samples().map(({ kind, subject, healthy }) => [kind, subject, healthy]))
-      .toEqual([['provider', 'ParcelsApp', false], ['refresh', 'jd-logistics', true]]);
+      .toEqual([['provider', 'Ordertracker', false], ['refresh', 'jd-logistics', true]]);
     expect(samples()[1]).toMatchObject({ details: { category: 'input_required' } });
     expect(client.completeSyncAttempt.mock.lastCall![1]).toMatchObject({ outcome: 'refused', lookups: { 'jd-logistics': 'input_required' } });
   });

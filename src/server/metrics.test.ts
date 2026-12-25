@@ -272,14 +272,12 @@ describe('prometheus carrier metrics', () => {
     metrics.recordRoutingSignal('direct_support_opportunity', 'unknown', 'example-post');
     metrics.recordSyncAnomaly('dpd', 'progress_disappeared');
     metrics.recordHealthIncident('provider', '17TRACK', 'recovered');
-    metrics.recordProviderBudgetSpent('ParcelsApp');
     const text = await scraped();
     expect(text).toContain('tracking_routing_signal_total{signal="carrier_coverage_discovered",carrier="unknown",subject="uncatalogued"} 1');
     expect(text).toContain('tracking_routing_signal_total{signal="direct_support_opportunity",carrier="unknown",subject="example-post"} 1');
     expect(text).not.toContain('Example Parcel Co');
     expect(text).toContain('tracking_sync_anomaly_total{carrier="dpd",anomaly="progress_disappeared"} 1');
     expect(text).toContain('tracking_health_incident_total{kind="provider",subject="17TRACK",state="recovered"} 1');
-    expect(text).toContain('tracking_provider_budget_spent_total{provider="ParcelsApp"} 1');
   });
 
   it('counts an account\'s push batches by app and the transport they went by', async () => {
@@ -568,13 +566,13 @@ describe('prometheus carrier metrics', () => {
   });
 
   it('counts provider postcode requests by provider and step', async () => {
-    metrics.recordProviderInput('ParcelsApp', 'asked');
-    metrics.recordProviderInput('ParcelsApp', 'supplied');
-    metrics.recordProviderInput('ParcelsApp', 'history');
+    metrics.recordProviderInput('17TRACK', 'asked');
+    metrics.recordProviderInput('17TRACK', 'supplied');
+    metrics.recordProviderInput('17TRACK', 'history');
     const text = await scraped();
-    expect(text).toContain('provider_input_total{provider="ParcelsApp",step="asked"} 1');
-    expect(text).toContain('provider_input_total{provider="ParcelsApp",step="supplied"} 1');
-    expect(text).toContain('provider_input_total{provider="ParcelsApp",step="history"} 1');
+    expect(text).toContain('provider_input_total{provider="17TRACK",step="asked"} 1');
+    expect(text).toContain('provider_input_total{provider="17TRACK",step="supplied"} 1');
+    expect(text).toContain('provider_input_total{provider="17TRACK",step="history"} 1');
   });
 
   it('counts checksum rejections by carrier and detection rule only', async () => {

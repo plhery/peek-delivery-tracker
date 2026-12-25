@@ -66,7 +66,7 @@ describe('ChangeCarrierSheet', () => {
     const open = (trackingNumber: string) => {
       vi.stubGlobal('fetch', vi.fn(async () => Response.json({ refused: false })));
       const onChange = vi.fn().mockResolvedValue(undefined);
-      render(<ChangeCarrierSheet parcel={{ ...parcel, carrier: 'trans-o-flex', trackingNumber, providerInputNeeded: { provider: 'ParcelsApp', field: 'dpdPostcode' } }}
+      render(<ChangeCarrierSheet parcel={{ ...parcel, carrier: 'trans-o-flex', trackingNumber, providerInputNeeded: { provider: 'Ship24', field: 'dpdPostcode' } }}
         onChange={onChange} onClose={vi.fn()} />);
       return { onChange, save: screen.getByRole('button', { name: 'Save carrier' }),
         postcode: screen.getByRole('textbox', { name: /^Delivery postcode/ }), houseNumber: screen.getByRole('textbox', { name: /^House number/ }) };
@@ -79,7 +79,7 @@ describe('ChangeCarrierSheet', () => {
       const alone = open(REF);
       expect(alone.postcode).toBeRequired();
       expect(alone.houseNumber).not.toBeRequired();
-      expect(screen.getByText('ParcelsApp needs the delivery postcode to look up this parcel.')).toBeInTheDocument();
+      expect(screen.getByText('Ship24 needs the delivery postcode to look up this parcel.')).toBeInTheDocument();
       await user.type(alone.postcode, '10115');
       expect(alone.houseNumber).not.toBeRequired();
       await user.click(alone.save);
@@ -137,7 +137,7 @@ describe('ChangeCarrierSheet', () => {
         const onChange = vi.fn().mockResolvedValueOnce(undefined).mockRejectedValueOnce(new Error('no answer'));
         const onClose = vi.fn();
         const sheet = (values: Partial<ParcelWithEvents>) => <ChangeCarrierSheet onChange={onChange} onClose={onClose}
-          parcel={{ ...parcel, carrier: 'trans-o-flex', trackingNumber: REF, providerInputNeeded: { provider: 'ParcelsApp', field: 'dpdPostcode' }, ...values }} />;
+          parcel={{ ...parcel, carrier: 'trans-o-flex', trackingNumber: REF, providerInputNeeded: { provider: 'Ship24', field: 'dpdPostcode' }, ...values }} />;
         const { rerender } = render(sheet({}));
         await user.type(screen.getByRole('textbox', { name: /^Delivery postcode/ }), '10115');
         await user.type(screen.getByRole('textbox', { name: /^House number/ }), '12a');
@@ -177,7 +177,7 @@ describe('ChangeCarrierSheet', () => {
       const onClose = vi.fn();
       const sheet = (providerInputNeeded?: ParcelWithEvents['providerInputNeeded']) => <ChangeCarrierSheet onClose={onClose}
         parcel={{ ...parcel, carrier: 'dhl-express', providerInputNeeded }} onChange={vi.fn().mockRejectedValue(new Error('no answer'))} />;
-      const { rerender } = render(sheet({ provider: 'ParcelsApp', field: 'dpdPostcode' }));
+      const { rerender } = render(sheet({ provider: 'Ship24', field: 'dpdPostcode' }));
       await user.type(screen.getByRole('textbox', { name: /postcode/i }), '10115');
       await user.click(screen.getByRole('button', { name: 'Save carrier' }));
       expect(screen.getByRole('alert')).toBeInTheDocument();
@@ -281,7 +281,7 @@ describe('ChangeCarrierSheet', () => {
     vi.stubGlobal('fetch', vi.fn(async () => Response.json({ refused: false })));
     const onChange = vi.fn().mockResolvedValue(undefined);
     const user = userEvent.setup();
-    const asked = { ...parcel, providerInputNeeded: { provider: 'ParcelsApp', field: 'dpdPostcode' as const } };
+    const asked = { ...parcel, providerInputNeeded: { provider: 'Ship24', field: 'dpdPostcode' as const } };
     const { unmount } = render(<ChangeCarrierSheet parcel={{ ...asked, carrier: 'spring-gds', trackingNumber: '3SABCD826405193' }}
       onChange={onChange} onClose={vi.fn()} />);
     const sheet = screen.getByRole('dialog', { name: 'Change carrier' });
@@ -289,7 +289,7 @@ describe('ChangeCarrierSheet', () => {
     const [field] = within(sheet).getAllByRole('textbox');
     expect(within(sheet).getAllByRole('textbox')).toHaveLength(1);
     expect(field).toBeRequired();
-    expect(within(sheet).getByText('ParcelsApp needs the delivery postcode to look up this parcel.')).toBeInTheDocument();
+    expect(within(sheet).getByText('Ship24 needs the delivery postcode to look up this parcel.')).toBeInTheDocument();
     await user.type(field, '1234 AB');
     await user.click(within(sheet).getByRole('button', { name: 'Save carrier' }));
     expect(onChange).toHaveBeenCalledWith(expect.objectContaining({ carrier: 'spring-gds', dpdPostcode: '1234 AB', providerPostcode: undefined }));
@@ -308,12 +308,12 @@ describe('ChangeCarrierSheet', () => {
     const onChange = vi.fn().mockResolvedValue(undefined);
     const user = userEvent.setup();
     render(<ChangeCarrierSheet parcel={{ ...parcel, carrier: 'spring-gds', trackingNumber: '3SABCD826405193', dpdPostcode: '1234 AB',
-      providerInputNeeded: { provider: 'ParcelsApp', field: 'dpdPostcode', refusedPostcode: '1234 AB' } }} onChange={onChange} onClose={vi.fn()} />);
+      providerInputNeeded: { provider: 'Ship24', field: 'dpdPostcode', refusedPostcode: '1234 AB' } }} onChange={onChange} onClose={vi.fn()} />);
     const sheet = screen.getByRole('dialog', { name: 'Change carrier' });
     const field = within(sheet).getByRole('textbox', { name: /^Delivery postcode/ });
     expect(field).toHaveValue('1234 AB');
     expect(field).toBeRequired();
-    expect(within(sheet).getByText('ParcelsApp didn’t find this parcel with postcode 1234 AB.')).toBeInTheDocument();
+    expect(within(sheet).getByText('Ship24 didn’t find this parcel with postcode 1234 AB.')).toBeInTheDocument();
     // The same postcode again changes nothing.
     expect(within(sheet).getByRole('button', { name: 'Save carrier' })).toBeDisabled();
     await user.clear(field);
@@ -498,7 +498,7 @@ describe('ChangeCarrierSheet', () => {
       vi.stubGlobal('fetch', vi.fn(async () => Response.json({ refused: false })));
       const onChange = vi.fn().mockResolvedValue(undefined);
       const user = userEvent.setup();
-      const asked = { ...parcel, providerInputNeeded: { provider: 'ParcelsApp', field: 'dpdPostcode' as const } };
+      const asked = { ...parcel, providerInputNeeded: { provider: 'Ship24', field: 'dpdPostcode' as const } };
       const postcodes = [{ carrier: 'spring-gds' as const, postcode: '1234 AB', country: 'NL' }];
       // PostNL's field, required while the provider asks, starts from it.
       const { unmount } = render(<ChangeCarrierSheet parcel={{ ...asked, carrier: 'spring-gds', trackingNumber: '3SABCD826405193' }}

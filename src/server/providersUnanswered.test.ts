@@ -65,7 +65,7 @@ async function check(failure: (source: string) => Error, data?: JsonObject) {
 const outages: Record<string, (source: string) => Error> = {
   'Track718 busy': (source) => new IndeterminateError(source, `${source} is temporarily busy`),
   'Track123 guest refused': (source) => new IndeterminateError(source, 'The guest tracking request was refused', { reason: 'guest_refused' }),
-  'ParcelsApp carrier lookup failed': (source) => new IndeterminateError(source, "ParcelsApp's carrier lookup failed: timeout", { reason: 'carrier_unavailable' }),
+  'Ordertracker carrier lookup failed': (source) => new IndeterminateError(source, "Ordertracker's carrier lookup failed: timeout", { reason: 'carrier_unavailable' }),
   '17TRACK USPS quota': (source) => new IndeterminateError(source, '17TRACK has spent its USPS lookups for this address', { reason: 'usps_quota' }),
 };
 
@@ -87,7 +87,7 @@ describe('"no new scans" only for sources that answered', () => {
   });
   it('does not say no new scans when each provider fails in its own words', async () => {
     const own: Record<string, (source: string) => Error> = {
-      ParcelsApp: outages['ParcelsApp carrier lookup failed']!,
+      Ordertracker: outages['Ordertracker carrier lookup failed']!,
       Ship24: (source) => new IndeterminateError(source, 'Ship24 has not queried the carriers for the shipment yet'),
       '17TRACK': outages['17TRACK USPS quota']!,
     };

@@ -882,7 +882,7 @@ class DeviceParcelTests {
         val storage = Memory()
         val calls = Calls()
         val asking = { linkId: String ->
-            link(linkId).copy(providerInputNeeded = ParcelLinkProviderInputNeeded("parcelsapp", ParcelLinkProviderInputNeededField.DpdPostcode))
+            link(linkId).copy(providerInputNeeded = ParcelLinkProviderInputNeeded("17track", ParcelLinkProviderInputNeededField.DpdPostcode))
         }
         val device = device(
             client(
@@ -894,7 +894,7 @@ class DeviceParcelTests {
         )
         device.add(CreatePackageRequest(trackingNumber = "TESTPARCEL123789", label = "", carrier = CarrierId.Dhl))
         assertEquals(
-            ProviderInputNeeded("parcelsapp", ProviderInputNeededField.DpdPostcode), device.list().single().carrierData?.routing?.providerInputNeeded,
+            ProviderInputNeeded("17track", ProviderInputNeededField.DpdPostcode), device.list().single().carrierData?.routing?.providerInputNeeded,
         )
         assertEquals("provider", device.list().single().postcodeAsk)
 
@@ -910,7 +910,7 @@ class DeviceParcelTests {
         val id = UUID.randomUUID()
         val address = DeliveryAddress(postcode = "10115", houseNumber = "12a")
         val asking = { linkId: String ->
-            link(linkId).copy(providerInputNeeded = ParcelLinkProviderInputNeeded("parcelsapp", ParcelLinkProviderInputNeededField.DpdPostcode))
+            link(linkId).copy(providerInputNeeded = ParcelLinkProviderInputNeeded("17track", ParcelLinkProviderInputNeededField.DpdPostcode))
         }
         val requests = mutableListOf<ParcelLinkCarrierRequest>()
         val calls = Calls()
@@ -1503,7 +1503,7 @@ class DeviceParcelTests {
         val storage = Memory()
         storage.keys = mapOf("22222222222A" to key)
         val asking = PublicParcelResponse(
-            link = link("22222222222A").copy(providerInputNeeded = ParcelLinkProviderInputNeeded("parcelsapp", ParcelLinkProviderInputNeededField.DpdPostcode)),
+            link = link("22222222222A").copy(providerInputNeeded = ParcelLinkProviderInputNeeded("17track", ParcelLinkProviderInputNeededField.DpdPostcode)),
             parcel = pkg(id),
         )
         storage.parcels = listOf(parcel("22222222222A", "Moon lamp", id).copy(parcel = Parcel(shared = asking.parcel, link = asking.link)))

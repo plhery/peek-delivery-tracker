@@ -43,7 +43,7 @@ const relayed: CarrierResult = { status: 'in_transit', current_stage: 'in_transi
   last_update: scan.time, events: [scan] };
 
 async function check(parcel: JsonObject, at: string, rows: JsonObject[] = []): Promise<JsonObject> {
-  vi.spyOn(scraper, 'universalPlan').mockReturnValue({ sources: ['ParcelsApp'], carrier: null, tier: () => 'unknown', rank: () => 0 });
+  vi.spyOn(scraper, 'universalPlan').mockReturnValue({ sources: ['Ship24'], carrier: null, tier: () => 'unknown', rank: () => 0 });
   const db = client();
   const adapter = { fetch: vi.fn(async () => { throw new Error('down'); }), fetchUniversal: vi.fn().mockResolvedValue(relayed) };
   await new TrackingSyncService(db as unknown as SupabaseServiceClient, adapter, null, () => new Date(at))

@@ -135,7 +135,7 @@ function parcelSummary(parcel: ParcelWithEvents, showPeekAi: boolean, now = Date
 
 /**
  * The delivery postcode a parcel's lookup asks for, as the parcel's page in the app asks for it, for an assistant to ask
- * the user and answer with change_carrier: a tracking service's when the parcel's carrier had no news of it (ParcelsApp's
+ * the user and answer with change_carrier: a tracking service's when the parcel's carrier had no news of it (a provider's
  * for a new Swiss Post parcel), else the carrier's own when it needs the postcode to find the parcel or refused the one
  * given. It never holds the postcode, not even a refused one.
  */

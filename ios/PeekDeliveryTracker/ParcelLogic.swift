@@ -131,7 +131,7 @@ extension Parcel {
         return dpdPostcode?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty
     }
 
-    /// The parcel's own postcode a tracking provider was sent and asked for one all the same (ParcelsApp's request),
+    /// The parcel's own postcode a tracking provider was sent and asked for one all the same (17TRACK's request),
     /// which its owner is asked to check; nil once they have changed it, until the next check answers.
     var providerRefusedPostcode: String? {
         let trimmed = { (value: String?) in value?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty }

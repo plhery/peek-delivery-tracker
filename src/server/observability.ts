@@ -576,7 +576,7 @@ function applyUpstreamHttpContext(scope: Sentry.Scope, metadata: OperationalErro
  * that it has no history for the number yet is an answer about the parcel.
  */
 function warnsOf(code: string, category: string | undefined): boolean {
-  return code === 'transport_fallback' || code === 'provider_blocked' || code === 'provider_budget_spent' || (code === 'provider_failed' && category !== 'no_history');
+  return code === 'transport_fallback' || code === 'provider_blocked' || (code === 'provider_failed' && category !== 'no_history');
 }
 
 /**

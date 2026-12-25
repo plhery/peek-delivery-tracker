@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { TrackingRouter } from './trackingRouting';
+import { askedProviders } from './providerPolicy';
 import { NotFoundError, ChallengeError } from 'universal-parcel-scraper';
 import * as observability from './observability';
 
@@ -12,7 +13,7 @@ function setup() {
   const direct = vi.fn().mockRejectedValue(new NotFoundError('direct'));
   const universal = vi.fn().mockResolvedValue(history);
   const health = { acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease' }), finishTrackingProvider: vi.fn() };
-  return { direct, universal, health, router: new TrackingRouter({ direct, universal, health, now: () => now }) };
+  return { direct, universal, health, router: new TrackingRouter({ direct, universal, health, now: () => now, providers: askedProviders() }) };
 }
 const parcel = (routing = {}) => ({ carrier: 'china-post', tracking_number: number,
   carrier_data: { routing: { version: 1, configured_carrier: 'china-post', ...routing } } });
@@ -53,7 +54,7 @@ describe('China Post provider priority', () => {
     });
     await router.fetch(parcel({ discovery_cursor: 2, preferred_provider: 'Ship24' }), false);
     expect(health.acquireTrackingProvider.mock.calls[0]).toEqual(['17TRACK', false]);
-    expect(universal.mock.calls.map(([source]) => source)).toEqual(['Ship24', 'ParcelsApp', 'UPU']);
+    expect(universal.mock.calls.map(([source]) => source)).toEqual(['Ship24', 'UPU']);
   });
 
   it('leaves a selected EMS carrier on its direct adapter', async () => {

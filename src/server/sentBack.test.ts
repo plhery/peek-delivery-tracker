@@ -58,11 +58,11 @@ describe('what a carrier\'s word on a return is worth', () => {
   });
 
   it('reads a universal provider\'s row as the carrier it names, else the parcel\'s', () => {
-    expect(word(START, 'unknown/ParcelsApp', 'returned', undefined, SILENT)).toBe('sent_back');
-    expect(word(START, 'unknown/ParcelsApp')).toBeNull();
+    expect(word(START, 'unknown/Ship24', 'returned', undefined, SILENT)).toBe('sent_back');
+    expect(word(START, 'unknown/Ship24')).toBeNull();
     expect(word(START, `${SILENT}/17TRACK`)).toBe('sent_back');
     // The scraper's own words for the delivery that ends a provider's copy of a return.
-    expect(word('Returned to the sender', 'unknown/ParcelsApp', 'returned', undefined, SILENT)).toBe('with_sender');
+    expect(word('Returned to the sender', 'unknown/Ship24', 'returned', undefined, SILENT)).toBe('with_sender');
     expect(word('Returned to the sender', SILENT)).toBe('sent_back');
   });
 });
@@ -183,7 +183,7 @@ describe('what a notification says of it', () => {
     expect(await told(sent)).toMatchObject(SENT_BACK);
     expect(await told(refused)).toMatchObject(SENT_BACK);
     expect(await told([...sent, ['in_transit', 'On its way']], 2)).toMatchObject(SENT_BACK);
-    expect(await told([...way, ['returned', START, { by: 'unknown', provider: 'ParcelsApp' }]])).toMatchObject(SENT_BACK);
+    expect(await told([...way, ['returned', START, { by: 'unknown', provider: 'Ship24' }]])).toMatchObject(SENT_BACK);
   });
 
   it('says it once, whichever way its carrier says it again', async () => {

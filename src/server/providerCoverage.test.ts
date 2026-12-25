@@ -4,7 +4,7 @@ import * as observability from './observability';
 
 const NOW = Date.parse('2026-11-19T18:00:00Z');
 const HOUR = 60 * 60_000;
-const counts = (history: number) => new Map([['usps', { ParcelsApp: { history, missed: 0 }, Ship24: { history: 1, missed: 27 } }]]);
+const counts = (history: number) => new Map([['usps', { Ordertracker: { history, missed: 0 }, Ship24: { history: 1, missed: 27 } }]]);
 const client = (history = 12) => ({ providerCoverage: vi.fn(async () => counts(history)) });
 
 afterEach(() => {
@@ -17,12 +17,12 @@ describe('provider coverage', () => {
     expect(observedCoverage('usps')).toBeUndefined();
     const first = client();
     await loadProviderCoverage(first, NOW);
-    expect(observedCoverage('usps')).toEqual({ ParcelsApp: { history: 12, missed: 0 }, Ship24: { history: 1, missed: 27 } });
+    expect(observedCoverage('usps')).toEqual({ Ordertracker: { history: 12, missed: 0 }, Ship24: { history: 1, missed: 27 } });
     expect(observedCoverage('fedex')).toBeUndefined();
     await loadProviderCoverage(first, NOW + HOUR - 1);
     expect(first.providerCoverage).toHaveBeenCalledTimes(1);
     await loadProviderCoverage(client(40), NOW + HOUR);
-    expect(observedCoverage('usps')?.ParcelsApp).toEqual({ history: 40, missed: 0 });
+    expect(observedCoverage('usps')?.Ordertracker).toEqual({ history: 40, missed: 0 });
   });
 
   it('keeps no check waiting: the counts read last stand while the next are read', async () => {
@@ -34,10 +34,10 @@ describe('provider coverage', () => {
     void loadProviderCoverage(slow, NOW + HOUR + 1);
     await Promise.resolve();
     expect(slow.providerCoverage).toHaveBeenCalledTimes(1);
-    expect(observedCoverage('usps')?.ParcelsApp).toEqual({ history: 12, missed: 0 });
+    expect(observedCoverage('usps')?.Ordertracker).toEqual({ history: 12, missed: 0 });
     answer(counts(40));
     await reading;
-    expect(observedCoverage('usps')?.ParcelsApp).toEqual({ history: 40, missed: 0 });
+    expect(observedCoverage('usps')?.Ordertracker).toEqual({ history: 40, missed: 0 });
   });
 
   it('keeps the counts a day when they cannot be read again, asking again five minutes after a failure', async () => {

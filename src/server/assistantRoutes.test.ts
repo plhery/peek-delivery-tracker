@@ -574,14 +574,14 @@ describe('the MCP endpoint', () => {
       const base = stored(index, 'pending');
       return { ...base, carrier, dpd_postcode: postcode, sync_status: 'waiting', tracking_events: [], carrier_data: { ...base.carrier_data, routing } };
     };
-    // A new Swiss Post parcel its carrier has no news of yet, which ParcelsApp needs the postcode to look up.
-    const swiss = { ...asking(1, 'swiss-post', { provider_input_needed: { provider: 'ParcelsApp', field: 'dpdPostcode' } }), tracking_number: 'RR471035825CH' };
-    // One whose own postcode ParcelsApp was given and found nothing with.
-    const refused = asking(2, 'dpd-de', { provider_input_needed: { provider: 'ParcelsApp', field: 'dpdPostcode', refused_postcode: POSTCODE } }, POSTCODE);
+    // A new Swiss Post parcel its carrier has no news of yet, which Ship24 needs the postcode to look up.
+    const swiss = { ...asking(1, 'swiss-post', { provider_input_needed: { provider: 'Ship24', field: 'dpdPostcode' } }), tracking_number: 'RR471035825CH' };
+    // One whose own postcode Ship24 was given and found nothing with.
+    const refused = asking(2, 'dpd-de', { provider_input_needed: { provider: 'Ship24', field: 'dpdPostcode', refused_postcode: POSTCODE } }, POSTCODE);
     // One under no carrier whose number DPD recognised and can't look up without the postcode.
     const recognised = asking(3, 'unknown', { input_needed: { carrier: 'dpd-de', field: 'dpdPostcode' } });
     // An archived one is asked about no more, as on its page.
-    const archived = { ...asking(4, 'swiss-post', { provider_input_needed: { provider: 'ParcelsApp', field: 'dpdPostcode' } }), archived_at: ago(2) };
+    const archived = { ...asking(4, 'swiss-post', { provider_input_needed: { provider: 'Ship24', field: 'dpdPostcode' } }), archived_at: ago(2) };
     const moving = stored(5, 'in_transit');
     vi.spyOn(service, 'listAccountPackages').mockResolvedValue([swiss, refused, recognised, archived, moving]);
     const secret = connect(['parcels:read']);
@@ -590,11 +590,11 @@ describe('the MCP endpoint', () => {
     const listed = (answer: RpcAnswer) => answer.result!.structuredContent!.parcels as Array<Record<string, unknown>>;
     const of = (row: { id: string }) => listed(all).find((parcel) => parcel.id === row.id);
     expect(of(swiss)).toMatchObject({ needsAttention: 'postcode_needed', postcodeAsk: {
-      askedBy: 'ParcelsApp',
+      askedBy: 'Ship24',
       carrierId: 'swiss-post',
-      says: 'ParcelsApp needs the delivery postcode to look up this parcel. Ask the user for it and send it to change_carrier with carrier "swiss-post".',
+      says: 'Ship24 needs the delivery postcode to look up this parcel. Ask the user for it and send it to change_carrier with carrier "swiss-post".',
     } });
-    expect(of(refused)).toMatchObject({ needsAttention: 'postcode_refused', postcodeAsk: { askedBy: 'ParcelsApp', carrierId: 'dpd-de', refused: true } });
+    expect(of(refused)).toMatchObject({ needsAttention: 'postcode_refused', postcodeAsk: { askedBy: 'Ship24', carrierId: 'dpd-de', refused: true } });
     expect(of(recognised)).toMatchObject({ needsAttention: 'postcode_needed', postcodeAsk: { askedBy: 'DPD Germany', carrierId: 'dpd-de' } });
     expect(of(archived)).not.toHaveProperty('postcodeAsk');
     expect(of(moving)).toMatchObject({ needsAttention: null });
@@ -605,7 +605,7 @@ describe('the MCP endpoint', () => {
 
     ownParcel(swiss);
     const one = await call(secret, 'get_parcel', { parcel: 'RR471035825CH' });
-    expect(one.result!.structuredContent).toMatchObject({ needsAttention: 'postcode_needed', postcodeAsk: { askedBy: 'ParcelsApp', carrierId: 'swiss-post' } });
+    expect(one.result!.structuredContent).toMatchObject({ needsAttention: 'postcode_needed', postcodeAsk: { askedBy: 'Ship24', carrierId: 'swiss-post' } });
     for (const text of [JSON.stringify(all), JSON.stringify(attention), JSON.stringify(one)]) {
       expect(text).not.toContain(POSTCODE);
       expect(text).not.toContain(RECEIVER);
@@ -2360,7 +2360,7 @@ describe('the MCP endpoint', () => {
   it('gives a tracking service the postcode it asks for where the app\'s "Add postcode" saves it, and checks the parcel again', async () => {
     const base = stored(19, 'pending', { trackingNumber: 'RR471035825CH' });
     const asked = { ...base, carrier: 'swiss-post', dpd_postcode: null, sync_status: 'waiting', tracking_events: [],
-      carrier_data: { ...base.carrier_data, routing: { provider_input_needed: { provider: 'ParcelsApp', field: 'dpdPostcode' } } } };
+      carrier_data: { ...base.carrier_data, routing: { provider_input_needed: { provider: 'Ship24', field: 'dpdPostcode' } } } };
     ownParcel(asked);
     const give = vi.spyOn(service, 'setAccountProviderPostcode').mockResolvedValue(true);
     const change = vi.spyOn(service, 'changeAccountPackageCarrier').mockResolvedValue(true);
@@ -2368,7 +2368,7 @@ describe('the MCP endpoint', () => {
     const secret = connect(['parcels:read', 'parcels:edit']);
 
     const given = await call(secret, 'change_carrier', { parcel: asked.id, carrier: 'swiss-post', postcode: ' 8001 ' });
-    expect(given.result!.structuredContent).toEqual({ id: asked.id, carrier: 'Swiss Post', carrierId: 'swiss-post', postcodeFor: 'ParcelsApp', checking: true });
+    expect(given.result!.structuredContent).toEqual({ id: asked.id, carrier: 'Swiss Post', carrierId: 'swiss-post', postcodeFor: 'Ship24', checking: true });
     expect(JSON.stringify(given)).not.toContain('8001');
     expect(give).toHaveBeenCalledExactlyOnceWith(userId, asked.id, '8001');
     expect(enqueue).toHaveBeenCalledExactlyOnceWith({ userId, packageId: asked.id, reason: 'changed' });
@@ -2389,7 +2389,7 @@ describe('the MCP endpoint', () => {
     const unknown = { ...asked, carrier: 'unknown' };
     ownParcel(unknown);
     expect((await call(secret, 'change_carrier', { parcel: asked.id, carrier: 'unknown', postcode: '8001' })).result!.structuredContent)
-      .toMatchObject({ carrierId: 'unknown', postcodeFor: 'ParcelsApp' });
+      .toMatchObject({ carrierId: 'unknown', postcodeFor: 'Ship24' });
     expect(give).toHaveBeenCalledTimes(3);
     expect(change).not.toHaveBeenCalled();
 

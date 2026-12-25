@@ -540,16 +540,16 @@ describe('shipment details', () => {
 
   it('asks again to check the postcode a provider was sent and asked for one all the same, in the carrier’s field', async () => {
     const view = show({ carrier: 'spring-gds', trackingNumber: '3SABCD826405193', dpdPostcode: '1234 AB',
-      providerInputNeeded: { provider: 'ParcelsApp', field: 'dpdPostcode', refusedPostcode: '1234 AB' } });
-    expect(screen.getByText('ParcelsApp didn’t find this parcel with postcode 1234 AB.')).toBeInTheDocument();
+      providerInputNeeded: { provider: 'Ship24', field: 'dpdPostcode', refusedPostcode: '1234 AB' } });
+    expect(screen.getByText('Ship24 didn’t find this parcel with postcode 1234 AB.')).toBeInTheDocument();
     expect(screen.queryByText(/needs the delivery postcode/)).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Edit postcode' }));
     const sheet = screen.getByRole('dialog', { name: 'Change carrier' });
     expect(within(sheet).getByRole('textbox', { name: /^Delivery postcode/ })).toHaveValue('1234 AB');
     view.unmount();
     // A request the parcel held no postcode for asks for one.
-    show({ carrier: 'spring-gds', trackingNumber: '3SABCD826405193', providerInputNeeded: { provider: 'ParcelsApp', field: 'dpdPostcode' } });
-    expect(screen.getByText('ParcelsApp needs the delivery postcode to look up this parcel.')).toBeInTheDocument();
+    show({ carrier: 'spring-gds', trackingNumber: '3SABCD826405193', providerInputNeeded: { provider: 'Ship24', field: 'dpdPostcode' } });
+    expect(screen.getByText('Ship24 needs the delivery postcode to look up this parcel.')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Add postcode' })).toBeInTheDocument();
   });
 

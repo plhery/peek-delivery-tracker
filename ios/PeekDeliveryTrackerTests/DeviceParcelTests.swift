@@ -573,7 +573,7 @@ final class DeviceParcelTests: XCTestCase {
         let id = UUID()
         let calls = Calls()
         var asking = link("22222222222A")
-        asking.providerInputNeeded = ParcelLinkProviderInputNeeded(provider: "parcelsapp", field: .dpdPostcode)
+        asking.providerInputNeeded = ParcelLinkProviderInputNeeded(provider: "17track", field: .dpdPostcode)
         let found = package(id)
         let filed = PublicParcelResponse(link: link("22222222222A"), package: found)
         let device = DeviceParcels(client: client(
@@ -583,7 +583,7 @@ final class DeviceParcelTests: XCTestCase {
         ), storage: Memory(), postcodes: PostcodeMemory(defaults: defaults))
         _ = try await device.add(CreatePackageRequest(trackingNumber: "TESTPARCEL123789", label: "", carrier: .dhl))
         XCTAssertEqual(device.list().first?.carrierData?.routing?.providerInputNeeded,
-                       ProviderInputNeeded(provider: "parcelsapp", field: .dpdPostcode))
+                       ProviderInputNeeded(provider: "17track", field: .dpdPostcode))
         XCTAssertEqual(device.list().first?.postcodeAsk, "provider")
 
         _ = try await device.changeCarrier(id: id, carrier: .dhl, trackingURL: nil, dpdPostcode: nil, providerPostcode: " 75002 ")
@@ -705,7 +705,7 @@ final class DeviceParcelTests: XCTestCase {
     func testAReadOnItsWayAsAPostcodeIsGivenLeavesItGiven() async throws {
         let id = UUID()
         var asking = link("22222222222A")
-        asking.providerInputNeeded = ParcelLinkProviderInputNeeded(provider: "parcelsapp", field: .dpdPostcode)
+        asking.providerInputNeeded = ParcelLinkProviderInputNeeded(provider: "17track", field: .dpdPostcode)
         let before = PublicParcelResponse(link: asking, package: package(id, carrier: .dhl))
         let filed = PublicParcelResponse(link: link("22222222222A"), package: package(id, carrier: .dhl))
         let storage = Memory()

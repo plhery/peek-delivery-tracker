@@ -229,7 +229,6 @@ final class CarrierCatalogTests: XCTestCase {
             createdAt: "2026-09-10T12:00:00Z", syncStatus: .ok, notificationsMuted: false)
         let providers = [
             ("17TRACK", "https://t.17track.net/fr#nums=TEST1234"),
-            ("ParcelsApp", "https://parcelsapp.com/fr/tracking/TEST1234"),
             ("Ship24", "https://www.ship24.com/tracking?p=TEST1234"),
             ("UPU", "https://globaltracktrace.ptc.post/gtt.web/Search.aspx"),
             ("Postal Ninja", "https://postal.ninja/en/track"),
@@ -705,7 +704,7 @@ final class CarrierCatalogTests: XCTestCase {
         XCTAssertEqual(recognition.status(for: number, applies: true), .failed(asked))
         // Tracking services that answered give the status, whatever the carriers said.
         recognition.answer = CarrierDetectionResponse(trackingNumber: number, carrier: .unknown, asked: asked, providers: [
-            TrackingProviderCheck(provider: "Ship24", outcome: .noHistory), TrackingProviderCheck(provider: "ParcelsApp", outcome: .unavailable),
+            TrackingProviderCheck(provider: "Ship24", outcome: .noHistory), TrackingProviderCheck(provider: "17TRACK", outcome: .unavailable),
         ])
         XCTAssertEqual(recognition.status(for: number, applies: true), .notFound(asked, services: true))
         recognition.answer = CarrierDetectionResponse(trackingNumber: number, carrier: .unknown, asked: asked, unanswered: [.glsDe],
@@ -1054,7 +1053,7 @@ final class CarrierCatalogTests: XCTestCase {
     func testAmazonLogisticsReplacesSavedFallbackLinks() throws {
         var parcel = Parcel(id: UUID(), trackingNumber: "FR3000000001", label: "Example", carrier: .unknown,
             createdAt: "2026-09-10T12:00:00Z", syncStatus: .error, notificationsMuted: false)
-        parcel.carrierData = CarrierData(trackingProvider: "ParcelsApp")
+        parcel.carrierData = CarrierData(trackingProvider: "17TRACK")
         parcel.trackingURL = "https://track.amazon.fr/tracking/FR3000000001"
         XCTAssertEqual(parcel.activeTrackingCarrier, .amazonLogistics)
         let link = try XCTUnwrap(catalog.trackingLinks(for: parcel, language: .fr).first)
@@ -1713,7 +1712,7 @@ final class CarrierCatalogTests: XCTestCase {
 
     func testAProvidersPostcodeRequestTakesTheCarriersOwnPostcodeField() throws {
         func parcel(_ carrier: CarrierID, _ number: String, asked: Bool = true) -> Parcel {
-            let routing = CarrierDataRouting(providerInputNeeded: ProviderInputNeeded(provider: "ParcelsApp", field: .dpdPostcode))
+            let routing = CarrierDataRouting(providerInputNeeded: ProviderInputNeeded(provider: "17TRACK", field: .dpdPostcode))
             return Parcel(id: UUID(), trackingNumber: number, label: "", carrier: carrier, createdAt: "2026-10-01T08:00:00Z",
                           syncStatus: .ok, carrierData: asked ? CarrierData(routing: routing) : nil, notificationsMuted: false)
         }
@@ -1729,7 +1728,7 @@ final class CarrierCatalogTests: XCTestCase {
         XCTAssertEqual(fields.map(\.field), [.dpdPostcode])
         XCTAssertTrue(fields[0].isOptional)
         let inField = try XCTUnwrap(request(postNL))
-        XCTAssertEqual(inField.provider, "ParcelsApp")
+        XCTAssertEqual(inField.provider, "17TRACK")
         XCTAssertTrue(inField.inCarrierField)
         let required = try XCTUnwrap(inField.requiring(fields).first { $0.field == .dpdPostcode })
         XCTAssertFalse(required.isOptional)
@@ -1759,7 +1758,7 @@ final class CarrierCatalogTests: XCTestCase {
     @MainActor
     func testAProvidersRequestNamesTheParcelsPostcodeItAskedForOneWithAllTheSame() throws {
         func parcel(postcode: String?, refused: String?) -> Parcel {
-            let needed = ProviderInputNeeded(provider: "ParcelsApp", field: .dpdPostcode, refusedPostcode: refused)
+            let needed = ProviderInputNeeded(provider: "17TRACK", field: .dpdPostcode, refusedPostcode: refused)
             return Parcel(id: UUID(), trackingNumber: "3SABCD826405193", label: "", carrier: .springGDS, createdAt: "2026-10-01T08:00:00Z",
                           syncStatus: .waiting, dpdPostcode: postcode,
                           carrierData: CarrierData(routing: CarrierDataRouting(providerInputNeeded: needed)), notificationsMuted: false)
@@ -1783,8 +1782,8 @@ final class CarrierCatalogTests: XCTestCase {
         let originalLanguage = localizer.language
         defer { localizer.language = originalLanguage }
         localizer.language = .en
-        XCTAssertEqual(localizer.providerRequest("ParcelsApp", refused: "1234 AB"), "ParcelsApp didn’t find this parcel with postcode 1234 AB.")
-        XCTAssertEqual(localizer.providerRequest("ParcelsApp", refused: nil), "ParcelsApp needs the delivery postcode to look up this parcel.")
+        XCTAssertEqual(localizer.providerRequest("17TRACK", refused: "1234 AB"), "17TRACK didn’t find this parcel with postcode 1234 AB.")
+        XCTAssertEqual(localizer.providerRequest("17TRACK", refused: nil), "17TRACK needs the delivery postcode to look up this parcel.")
         XCTAssertEqual(localizer.text(refused.displayStatus.key), "Not found with your postcode")
     }
 
@@ -1889,7 +1888,7 @@ final class CarrierCatalogTests: XCTestCase {
     /// A tracking service that asks for the postcode of a parcel whose carrier takes it with a house number: the postcode is
     /// required, the house number left to the reader, and the postcode goes to the service apart from the carrier's link.
     func testAProvidersPostcodeRequestLeavesTheHouseNumberBesideItOptional() throws {
-        let routing = CarrierDataRouting(providerInputNeeded: ProviderInputNeeded(provider: "ParcelsApp", field: .dpdPostcode))
+        let routing = CarrierDataRouting(providerInputNeeded: ProviderInputNeeded(provider: "17TRACK", field: .dpdPostcode))
         let parcel = Parcel(id: UUID(), trackingNumber: Self.transOFlexReference, label: "", carrier: .transOFlex, createdAt: "2026-10-01T08:00:00Z",
                             syncStatus: .ok, carrierData: CarrierData(routing: routing), notificationsMuted: false)
         let form = try XCTUnwrap(catalog.addressForm(for: .transOFlex, trackingNumber: parcel.trackingNumber, link: nil, typed: TypedAddress(postcode: "10115")))
@@ -1942,18 +1941,18 @@ final class CarrierCatalogTests: XCTestCase {
         }
         parcel.carrier = .unknown
         parcel.trackingNumber = "ZZ12345678900"
-        parcel.trackingURL = "https://parcelsapp.com/fr/tracking/ZZ12345678900"
+        parcel.trackingURL = "https://t.17track.net/fr#nums=ZZ12345678900"
         // Brazilian Portuguese reads the catalog's Portuguese; Russian and Chinese their own name where it has one, else its
         // English, and its English site.
         let names = catalog.info(for: .unknown).displayNames
         let cases: [(AppLanguage, String, String)] = [
-            (.es, "Transportista desconocido", "es"), (.pt, "Transportadora desconhecida", "pt"), (.pl, "Nieznany przewoźnik", "en"),
+            (.es, "Transportista desconocido", "es"), (.pt, "Transportadora desconhecida", "pt"), (.pl, "Nieznany przewoźnik", "pl"),
             (.ptBR, "Transportadora desconhecida", "pt"), (.ru, names?["ru"] ?? "Unknown carrier", "en"), (.zh, names?["zh"] ?? "Unknown carrier", "en"),
         ]
         for (language, name, site) in cases {
             XCTAssertEqual(catalog.info(for: .unknown, language: language).displayName, name)
             let url = try XCTUnwrap(catalog.trackingLinks(for: parcel, language: language).first).url
-            XCTAssertEqual(url.absoluteString, "https://parcelsapp.com/\(site)/tracking/ZZ12345678900")
+            XCTAssertEqual(url.absoluteString, "https://t.17track.net/\(site)#nums=ZZ12345678900")
         }
     }
 

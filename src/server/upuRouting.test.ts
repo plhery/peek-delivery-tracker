@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { TrackingRouter } from './trackingRouting';
+import { askedProviders } from './providerPolicy';
 import { NotFoundError } from 'universal-parcel-scraper';
 import * as observability from './observability';
 
@@ -15,7 +16,7 @@ function setup() {
   });
   const direct = vi.fn().mockRejectedValue(new NotFoundError('direct'));
   const health = { acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease' }), finishTrackingProvider: vi.fn() };
-  return { universal, health, router: new TrackingRouter({ universal, direct, health, now: () => now }) };
+  return { universal, health, router: new TrackingRouter({ universal, direct, health, now: () => now, providers: askedProviders() }) };
 }
 afterEach(() => vi.restoreAllMocks());
 
@@ -27,7 +28,7 @@ describe('UPU fallback routing', () => {
     } } }, true);
     const calls = universal.mock.calls.map(([source]) => source);
     expect(calls.at(-1)).toBe('UPU');
-    expect(new Set(calls)).toEqual(new Set(['Ship24', 'ParcelsApp', '17TRACK', 'UPU']));
+    expect(new Set(calls)).toEqual(new Set(['Ship24', '17TRACK', 'UPU']));
     expect(value.result.routing).toMatchObject({ preferred_provider: undefined, last_event_at: undefined });
     expect(universal.mock.calls.at(-1)?.[2]).toBeLessThanOrEqual(8000);
   });
@@ -35,14 +36,14 @@ describe('UPU fallback routing', () => {
   it('keeps richer affinity and retries it first when its cooldown expires', async () => {
     const { router, universal } = setup();
     const parcel = { carrier: 'unknown', tracking_number: number, carrier_data: { routing: {
-      version: 1, configured_carrier: 'unknown', preferred_provider: 'ParcelsApp', last_event_at: '2026-09-20T12:00:00Z',
+      version: 1, configured_carrier: 'unknown', preferred_provider: '17TRACK', last_event_at: '2026-09-20T12:00:00Z',
     } } };
     const fallback = await router.fetch(parcel, false);
-    expect(fallback.result.routing).toMatchObject({ preferred_provider: 'ParcelsApp', last_event_at: '2026-09-20T12:00:00Z' });
+    expect(fallback.result.routing).toMatchObject({ preferred_provider: '17TRACK', last_event_at: '2026-09-20T12:00:00Z' });
     universal.mockClear().mockResolvedValue(history);
     const retry = new TrackingRouter({ ...router.options, now: () => new Date('2026-09-23T12:00:00Z') });
     await retry.fetch({ ...parcel, carrier_data: fallback.result }, false);
-    expect(universal.mock.calls.map(([source]) => source)).toEqual(['ParcelsApp']);
+    expect(universal.mock.calls.map(([source]) => source)).toEqual(['17TRACK']);
   });
 
   it('never uses UPU as a shadow comparison for a successful richer provider', async () => {
@@ -59,9 +60,7 @@ describe('UPU fallback routing', () => {
   it.each(['19999999999980', 'EB000000006CN'])('skips UPU and its lease for ineligible %s', async (tracking_number) => {
     const { router, health, universal } = setup();
     await expect(router.fetch({ carrier: 'unknown', tracking_number }, false)).rejects.toThrow();
-    // The two HTTP providers share the numbers, so which leads depends on the number.
-    expect(universal.mock.calls.map(([source]) => source).sort()).toEqual(['17TRACK', 'ParcelsApp', 'Ship24']);
-    expect(universal.mock.calls.at(-1)![0]).toBe('17TRACK');
+    expect(universal.mock.calls.map(([source]) => source)).toEqual(['Ship24', '17TRACK']);
     expect(health.acquireTrackingProvider.mock.calls.map(([source]) => source)).not.toContain('UPU');
   });
 });

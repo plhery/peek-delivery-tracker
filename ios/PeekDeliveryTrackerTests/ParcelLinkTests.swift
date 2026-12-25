@@ -167,7 +167,7 @@ final class ParcelLinkTests: XCTestCase {
             "active_tracking_number": "990000000000000001",
             "original_carrier": "asendia",
             "original_tracking_number": "TESTPARCEL654321",
-            "tracking_provider": "ParcelsApp",
+            "tracking_provider": "17TRACK",
             "carrier_answered": true,
             "auto_changed_from": "unknown",
             "auto_changed_to": "asendia",
@@ -208,7 +208,7 @@ final class ParcelLinkTests: XCTestCase {
         XCTAssertEqual(parcel.activeTrackingCarrier, .swissPost)
         XCTAssertEqual(parcel.displayedCarrier, CarrierID(rawValue: "asendia"))
         XCTAssertEqual(parcel.trackingNumbers.map(\.number), ["990000000000000001", "TESTPARCEL654321"])
-        XCTAssertEqual(data.trackingProvider, "ParcelsApp")
+        XCTAssertEqual(data.trackingProvider, "17TRACK")
         XCTAssertEqual(data.carrierAnswered, true)
         XCTAssertEqual(data.autoChangedFrom, .unknown)
         XCTAssertEqual(data.autoChangedTo, CarrierID(rawValue: "asendia"))
@@ -1026,7 +1026,7 @@ final class ParcelLinkTests: XCTestCase {
     /// The postcode's own route answers no ask an address goes with: it moves the link, as any other change.
     func testAnAddressIsNoAnswerToAPostcodesAsk() throws {
         var parcel = Parcel(shared: try fixture().publicLookup.package)
-        parcel.carrierData = CarrierData(routing: CarrierDataRouting(providerInputNeeded: ProviderInputNeeded(provider: "ParcelsApp", field: .dpdPostcode)))
+        parcel.carrierData = CarrierData(routing: CarrierDataRouting(providerInputNeeded: ProviderInputNeeded(provider: "17TRACK", field: .dpdPostcode)))
         XCTAssertEqual(parcel.linkPostcodeAnswer(carrier: parcel.carrier, trackingURL: nil, dpdPostcode: nil, phoneDigits: nil,
                                                  providerPostcode: "10115")?.ask, "provider")
         XCTAssertNil(parcel.linkPostcodeAnswer(carrier: parcel.carrier, trackingURL: nil, deliveryAddress: DeliveryAddress(postcode: "10115", houseNumber: "12a"),

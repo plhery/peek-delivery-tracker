@@ -132,7 +132,7 @@ struct GivenPostcode: Codable, Hashable, Sendable {
     }
 }
 
-/// A tracking provider's request for the delivery postcode (ParcelsApp's, say), as the change-carrier editor takes
+/// A tracking provider's request for the delivery postcode (17TRACK's, say), as the change-carrier editor takes
 /// it while the parcel keeps its carrier.
 struct ProviderPostcodeRequest: Equatable {
     /// The provider asking.
@@ -2660,7 +2660,6 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         let raw: String
         switch provider {
         case "17TRACK": raw = "https://t.17track.net/en#nums=\(number)"
-        case "ParcelsApp": raw = "https://parcelsapp.com/en/tracking/\(number)"
         case "Ship24": raw = "https://www.ship24.com/tracking?p=\(number)"
         case "UPU": raw = "https://globaltracktrace.ptc.post/gtt.web/Search.aspx"
         // Public entry point, without guessing a private/session-specific URL.
@@ -2806,11 +2805,9 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             let siteLanguage = [AppLanguage.en, .de, .fr, .it].contains(language) ? language : .en
             items.append(URLQueryItem(name: "lang", value: siteLanguage.rawValue))
             components.queryItems = items
-        } else if components.host == "t.17track.net" || components.host == "parcelsapp.com" {
-            // Parcels has no Polish page; 17TRACK has every catalog language.
-            let siteLanguage = components.host == "parcelsapp.com" && language == .pl ? AppLanguage.en : language
+        } else if components.host == "t.17track.net" {
             components.path = components.path.replacingOccurrences(
-                of: "^/[a-z]{2}(?=/|$)", with: "/\(siteLanguage.rawValue)", options: .regularExpression
+                of: "^/[a-z]{2}(?=/|$)", with: "/\(language.rawValue)", options: .regularExpression
             )
         }
         return components.url

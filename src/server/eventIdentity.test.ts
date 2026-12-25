@@ -7,7 +7,7 @@ import { datedObservations, filledPlaceholders, handedOverTwins, heldPastFirstSt
 // A universal scan names its provider, as the sync's do.
 const scan = (id: string, occurredAt: string, description = 'Scan', stage?: string) => ({
   package_id: 'package-1', provider_event_id: id, occurred_at: occurredAt, description, ...(stage ? { stage } : {}),
-  ...(id.startsWith('unknown:') ? { raw_data: { universal_provider: 'ParcelsApp' } } : {}),
+  ...(id.startsWith('unknown:') ? { raw_data: { universal_provider: 'Ordertracker' } } : {}),
 });
 const row = (id: string, occurredAt: string, description?: string, stage?: string) => ({
   provider_event_id: id, occurred_at: occurredAt,
@@ -360,11 +360,11 @@ describe('a wall-clock take-over past when the row was first stored', () => {
 });
 
 describe('a carrier\'s scan that takes over a provider\'s row past when the row was first stored', () => {
-  // ParcelsApp gave USPS's label at its UTC instant; USPS's own label row, read on the facility's clock, has its wall clock.
+  // Ordertracker gave USPS's label at its UTC instant; USPS's own label row, read on the facility's clock, has its wall clock.
   const description = 'Shipping Label Created, USPS Awaiting Item';
   const location = 'EXAMPLE CITY, TX 75000';
   const copy = { provider_event_id: 'unknown:label', occurred_at: '2026-11-08T15:50:00+00:00', stage: 'registered', description, location,
-    raw_data: { universal_provider: 'ParcelsApp', time: '2026-11-08T15:50:00.000Z' }, created_at: '2026-11-08T21:04:00Z' };
+    raw_data: { universal_provider: 'Ordertracker', time: '2026-11-08T15:50:00.000Z' }, created_at: '2026-11-08T21:04:00Z' };
   const own = { package_id: 'package-1', provider_event_id: 'usps:label', occurred_at: '2026-11-08T21:50:00.000Z', stage: 'registered',
     description, location, raw_data: { time: '2026-11-08T15:50:00-06:00', local_time: '2026-11-08T15:50:00', time_zone_basis: 'carrier' } };
   const takeOver = (stored: JsonObject) => {
@@ -392,10 +392,10 @@ describe('a carrier\'s scan that takes over a provider\'s row past when the row 
     expect(heldPastFirstStored([own], [], new Map([['usps:label', 'unknown:label']]))).toEqual(new Map());
   });
 
-  // ParcelsApp's copy of FedEx's "On the way", stored while FedEx's lookup failed; FedEx lists only its latest
+  // Ordertracker's copy of FedEx's "On the way", stored while FedEx's lookup failed; FedEx lists only its latest
   // "On the way", 13 h on at the same place, on another wall clock.
   const onTheWay = { provider_event_id: 'unknown:copy', occurred_at: '2026-10-28T09:15:00+00:00', stage: 'in_transit',
-    description: 'On the way', location: 'EXAMPLE CITY, TN', universal_provider: 'ParcelsApp', created_at: '2026-10-28T09:40:00Z' };
+    description: 'On the way', location: 'EXAMPLE CITY, TN', universal_provider: 'Ordertracker', created_at: '2026-10-28T09:40:00Z' };
   const next = { package_id: 'package-1', provider_event_id: 'fedex:next', occurred_at: '2026-10-28T22:15:00.000Z', stage: 'in_transit',
     description: 'On the way', location: 'EXAMPLE CITY, TN', raw_data: { time: '2026-10-28T17:15:00-05:00' } };
 
@@ -850,8 +850,8 @@ describe('rows stored with a place the source now names with a part more or less
       .toEqual([['dhl:none', 'dhl:country']]);
     expect(pairs(requalifiedPlaces([{ ...scan, location: '  example  town , EX ' }], [saved])))
       .toEqual([['correios-br:town-state', 'correios-br:town']]);
-    const parcelsApp = { raw_data: { universal_provider: 'ParcelsApp' } };
-    expect(pairs(requalifiedPlaces([{ ...scan, ...parcelsApp, provider_event_id: 'unknown:town-state' }], [{ ...saved, ...parcelsApp, provider_event_id: 'unknown:town' }])))
+    const ordertracker = { raw_data: { universal_provider: 'Ordertracker' } };
+    expect(pairs(requalifiedPlaces([{ ...scan, ...ordertracker, provider_event_id: 'unknown:town-state' }], [{ ...saved, ...ordertracker, provider_event_id: 'unknown:town' }])))
       .toEqual([['unknown:town-state', 'unknown:town']]);
   });
 
@@ -934,9 +934,9 @@ describe('rows stored with the HTML an adapter left in their words', () => {
 describe('a universal provider row to the minute of a scan its provider now gives to the second', () => {
   // An answer listed one scan twice in a minute and the minute's copy was kept; a release keeps the second's now.
   const saved = { provider_event_id: 'unknown:minute', occurred_at: '2026-10-28T09:14:00+00:00', stage: 'in_transit',
-    description: 'Departed from sorting center', location: '', universal_provider: 'ParcelsApp' };
+    description: 'Departed from sorting center', location: '', universal_provider: 'Ordertracker' };
   const scan = { provider_event_id: 'unknown:second', occurred_at: '2026-10-28T09:14:37.000Z', stage: 'in_transit',
-    description: 'Departed from sorting center', location: 'Example Town', raw_data: { universal_provider: 'ParcelsApp' } };
+    description: 'Departed from sorting center', location: 'Example Town', raw_data: { universal_provider: 'Ordertracker' } };
 
   it('lets the scan to the second take the row over, its place the same or added', () => {
     expect(pairs(restatedMinutes([scan], [saved]))).toEqual([['unknown:second', 'unknown:minute']]);
@@ -965,8 +965,8 @@ describe('a universal provider row to the minute of a scan its provider now give
   });
 
   it('leaves a scan stored under its own identity, a row the batch carries, and two alike rows or scans alone', () => {
-    expect(restatedMinutes([scan], [saved, { ...scan, universal_provider: 'ParcelsApp' }]).size).toBe(0);
-    expect(restatedMinutes([scan, { ...saved, raw_data: { universal_provider: 'ParcelsApp' } }], [saved]).size).toBe(0);
+    expect(restatedMinutes([scan], [saved, { ...scan, universal_provider: 'Ordertracker' }]).size).toBe(0);
+    expect(restatedMinutes([scan, { ...saved, raw_data: { universal_provider: 'Ordertracker' } }], [saved]).size).toBe(0);
     expect(restatedMinutes([scan], [saved, { ...saved, provider_event_id: 'unknown:minute-again' }]).size).toBe(0);
     expect(restatedMinutes([scan, { ...scan, provider_event_id: 'unknown:second-again', occurred_at: '2026-10-28T09:14:52.000Z' }], [saved]).size).toBe(0);
   });
@@ -1166,7 +1166,7 @@ describe('a scan a release reads on another clock', () => {
   it('takes over the carrier\'s row stored before the parcel had its carrier, and leaves a provider\'s copy', () => {
     const unnamed = { ...beijing, provider_event_id: 'unknown:beijing' };
     expect([...rezonedScans([town], [unnamed], 'huaya-express')]).toEqual([['huaya-express:town', 'unknown:beijing']]);
-    expect(rezonedScans([town], [{ ...unnamed, universal_provider: 'ParcelsApp' }], 'huaya-express').size).toBe(0);
+    expect(rezonedScans([town], [{ ...unnamed, universal_provider: 'Ordertracker' }], 'huaya-express').size).toBe(0);
     expect(rezonedScans([town], [{ ...unnamed, description: 'Departed facility' }], 'huaya-express').size).toBe(0);
   });
 
@@ -1485,7 +1485,7 @@ describe('scans a carrier and a universal provider both report', () => {
   });
 
   it('reads wording followed by its place after a comma as the same wording', () => {
-    // 17TRACK's label on the scan's own offset; ParcelsApp's on its wall clock as UTC, five hours on, its place in its words.
+    // 17TRACK's label on the scan's own offset; Ordertracker's on its wall clock as UTC, five hours on, its place in its words.
     const stored = [{ ...row('unknown:label', '2026-01-02T02:39:00+00:00', 'Shipping Label Created', 'registered'),
       location: 'EXAMPLE TOWN, ST 00000' }];
     const skipped = (description: string, location?: string) => sharedScans([{
@@ -1531,7 +1531,7 @@ describe('scans a carrier and a universal provider both report', () => {
   });
 
   it('matches the same wording dated to the second the other scan falls in', () => {
-    // Nova Poshta keeps milliseconds; ParcelsApp's copy of its scan keeps whole seconds.
+    // Nova Poshta keeps milliseconds; Ordertracker's copy of its scan keeps whole seconds.
     const copy = row('unknown:customs', '2026-01-07T03:15:23+00:00', 'Placed at the customs terminal', 'customs');
     const own = sharedScans([scan('nova-poshta:customs', '2026-01-07T03:15:23.164Z', 'Placed at the customs terminal', 'customs')], [copy]);
     expect(pairs(own.reused)).toEqual([['nova-poshta:customs', 'unknown:customs']]);
@@ -1592,7 +1592,7 @@ describe('scans a carrier and a universal provider both report', () => {
     expect(matched(copy('2026-01-03T13:41:00Z', 'Delivered', 'in_transit'))).toBe(0);
     expect(matched(copy('2026-01-03T13:41:00Z', 'Delivered', 'delivered', 'Ship24'))).toBe(0);
     expect(matched(copy('2026-01-03T13:41:00Z'), [ship24,
-      named(row('unknown:parcelsapp', '2026-01-03T13:40:30+00:00', 'Delivered', 'delivered'), 'ParcelsApp')])).toBe(0);
+      named(row('unknown:ordertracker', '2026-01-03T13:40:30+00:00', 'Delivered', 'delivered'), 'Ordertracker')])).toBe(0);
     // A carrier's scan is not a provider's row of it.
     expect(matched(copy('2026-01-03T13:41:00Z'), [row('dhl:delivered', '2026-01-03T13:40:01+00:00', 'Delivered', 'delivered')]))
       .toBe(0);
@@ -1800,7 +1800,7 @@ describe('scans a carrier and a universal provider both report', () => {
   });
 
   it('matches a provider\'s copy to the minute that names the carrier\'s place in another language, whichever arrives first', () => {
-    // Poczta Polska keeps seconds and words its scans in Polish; ParcelsApp keeps the minute and translates both.
+    // Poczta Polska keeps seconds and words its scans in Polish; Ordertracker keeps the minute and translates both.
     const own = { ...row('poczta-polska:sent', '2026-10-24T00:58:46+00:00', 'Wysłano z Polski', 'in_transit'), location: 'Sortownia Warszawa' };
     const copy = { ...scan('unknown:sent', '2026-10-24T00:58:00Z', 'Sending the package from Poland', 'in_transit'), location: 'Warsaw Sorting Centre' };
     expect(pairs(sharedScans([copy], [own]).skipped)).toEqual([['unknown:sent', 'poczta-polska:sent']]);
@@ -1812,7 +1812,7 @@ describe('scans a carrier and a universal provider both report', () => {
   });
 
   it('matches other wording in the second the other scan falls in, one of them to the whole second, whichever arrives first', () => {
-    // CTT Express keeps milliseconds; ParcelsApp keeps the whole second and words the scan its own way, unclassified.
+    // CTT Express keeps milliseconds; Ordertracker keeps the whole second and words the scan its own way, unclassified.
     const at = { location: 'Example Customs Centre' };
     const own = row('ctt-express:waiting', '2026-01-21T08:20:57.063+00:00', 'Pendiente de recepción en CTT Express', 'registered');
     const copy = { ...scan('unknown:waiting', '2026-01-21T08:20:57Z', 'Waiting for entry at CTT. The shipment details were received.', 'pending'), ...at };
@@ -1855,7 +1855,7 @@ describe('scans a carrier and a universal provider both report', () => {
   });
 
   it('leaves out a provider\'s copy to the minute of the one carrier scan in that minute, answered in the same check', () => {
-    // ParcelsApp's "Departed country of origin" of 23:11, beside Royal Mail's "Item Leaving the UK" of 23:11:14 in the same answer.
+    // Ordertracker's "Departed country of origin" of 23:11, beside Royal Mail's "Item Leaving the UK" of 23:11:14 in the same answer.
     const own = scan('royal-mail:left', '2026-10-05T23:11:14Z', 'Item Leaving the UK', 'in_transit');
     const stored = row('royal-mail:left', '2026-10-05T23:11:14+00:00', 'Item Leaving the UK', 'in_transit');
     const copy = scan('unknown:departed', '2026-10-05T23:11:00Z', 'Departed country of origin', 'in_transit');
@@ -1878,18 +1878,18 @@ describe('scans a carrier and a universal provider both report', () => {
   });
 
   it('meets a scan or row dated by its day alone at its own instant only, not in its minute or second', () => {
-    // FedEx dates its pickup by the day, a second after 17TRACK's label of that minute; ParcelsApp dates its copy alike.
+    // FedEx dates its pickup by the day, a second after 17TRACK's label of that minute; Ordertracker dates its copy alike.
     const pickup = { ...scan('fedex:pickup', '2026-10-30T19:12:01Z', 'Picked up', 'accepted'), raw_data: { time: '2026-10-30' } };
     const label = { ...row('unknown:label', '2026-10-30T19:12:00+00:00', 'Shipment information sent to FedEx', 'registered'),
       raw_data: { universal_provider: '17TRACK' } };
     const copy = { ...row('unknown:pickup', '2026-10-30T19:12:01+00:00', 'Picked up', 'accepted'),
-      raw_data: { universal_provider: 'ParcelsApp', time: '2026-10-30' } };
+      raw_data: { universal_provider: 'Ordertracker', time: '2026-10-30' } };
     expect(sharedScans([pickup], [label]).reused.size).toBe(0);
     expect(sharedScans([pickup], [{ ...label, description: 'Picked up', stage: 'accepted' }]).reused.size).toBe(0);
     expect(pairs(sharedScans([pickup], [label, copy]).reused)).toEqual([['fedex:pickup', 'unknown:pickup']]);
     // Nor does a provider's scan so dated meet a carrier's row in its minute, or one so dated a copy in its minute.
     const late = { ...scan('unknown:transit', '2026-10-25T01:00:01Z', 'In transit to next facility', 'in_transit'),
-      raw_data: { universal_provider: 'ParcelsApp', time: '2026-10-24' } };
+      raw_data: { universal_provider: 'Ordertracker', time: '2026-10-24' } };
     const facility = { ...row('usps:arrived', '2026-10-25T01:00:00+00:00', 'Arrived at USPS regional facility', 'in_transit'), location: 'Example, CO' };
     expect(sharedScans([late], [facility]).skipped.size).toBe(0);
     expect(sharedScans([scan('unknown:label', '2026-10-30T19:12:00Z', 'Shipment information sent to FedEx', 'registered')],
@@ -1907,7 +1907,7 @@ describe('scans a carrier and a universal provider both report', () => {
       raw_data: { local_time: '2026-12-05', ...(provider ? { universal_provider: provider } : {}) } });
     const round = told('colis-prive:round', 0, 'Votre colis est en cours de livraison', 'out_for_delivery');
     const signed = told('colis-prive:delivered', 1, 'Votre colis a été livré', 'delivered');
-    const delivery = told('unknown:delivered', 0, 'Delivered', 'delivered', 'ParcelsApp');
+    const delivery = told('unknown:delivered', 0, 'Delivered', 'delivered', 'Ordertracker');
 
     it('keeps a delivery beside the round that starts the same day', () => {
       const first = sharedScans([delivery], [round]);
@@ -1945,12 +1945,12 @@ describe('scans a carrier and a universal provider both report', () => {
 
     it('is no copy of a scan with a clock, whose seconds only keep the order of the day', () => {
       const clocked = scan('colis-prive:sorted', '2026-12-05T04:00:01Z', 'Colis trié', 'in_transit');
-      expect(sharedScans([told('unknown:arrived', 1, 'Arrived', 'in_transit', 'ParcelsApp')], [clocked]).skipped.size).toBe(0);
+      expect(sharedScans([told('unknown:arrived', 1, 'Arrived', 'in_transit', 'Ordertracker')], [clocked]).skipped.size).toBe(0);
     });
   });
 
   describe('several rows in other wording in the scan\'s minute or second', () => {
-    // ParcelsApp dates two Chronopost scans to the minute and adds the reason to one; Chronopost dates both to the second.
+    // Ordertracker dates two Chronopost scans to the minute and adds the reason to one; Chronopost dates both to the second.
     const hub = { location: 'Example Hub' };
     const moving = "Colis en cours d'acheminement";
     const delayed = "Colis retardé durant l'acheminement";
@@ -1982,7 +1982,7 @@ describe('scans a carrier and a universal provider both report', () => {
       expect(pairs(sharedScans(scans, fewer).reused)).toEqual([['chronopost:moving', 'unknown:moving']]);
     });
 
-    // ParcelsApp gives two Austrian Post scans of one minute in English, dated to that minute.
+    // Ordertracker gives two Austrian Post scans of one minute in English, dated to that minute.
     const tied = (id: string, description: string, order: number, stage = 'in_transit') => {
       const copy = scan(id, '2026-01-24T05:18:00.000Z', description, stage);
       return { ...copy, raw_data: { ...copy.raw_data, tie_order: order } };
@@ -2093,7 +2093,7 @@ describe('scans a carrier and a universal provider both report', () => {
     expect(sharedScans([scan('dpd:b', instant, 'Delivered')], [row('unknown:a', instant, 'Delivered')],
       new Map([['dpd:a', 'unknown:a']])).reused.size).toBe(0);
     const observed = { ...scan('unknown:observed', instant, 'Delivered'),
-      raw_data: { universal_provider: 'ParcelsApp', observed_without_provider_timestamp: true } };
+      raw_data: { universal_provider: 'Ordertracker', observed_without_provider_timestamp: true } };
     expect(sharedScans([observed], [row('gofo:delivered', instant, 'Delivered')]).skipped.size).toBe(0);
     expect(sharedScans([scan('unknown:a', instant, 'Delivered')], []).skipped.size).toBe(0);
   });
@@ -2226,7 +2226,7 @@ describe('every copy at a carrier scan\'s instant', () => {
     // Speedaf: one provider's three readings of one scan; the one in the same stage is taken over.
     const at = '2026-01-14T09:19:55.000Z';
     const three = sharedScans([scan('speedaf:received', at, 'Received in【Site】', 'in_transit')], [
-      named(row('unknown:leaving', at, 'Leaving customs', 'pending'), 'ParcelsApp'),
+      named(row('unknown:leaving', at, 'Leaving customs', 'pending'), 'Ordertracker'),
       row('unknown:local', at, 'Received by local delivery company', 'in_transit'),
       row('unknown:site', at, 'Received in Site', 'in_transit'),
     ]);
@@ -2302,7 +2302,7 @@ describe('every copy at a carrier scan\'s instant', () => {
     // two of the carrier's rows, the second copy stays.
     expect(skipped([inCapitals])).toEqual(['unknown:capitals']);
     expect(skipped([inWords, { ...inCapitals, stage: 'in_transit' }])).toEqual(['unknown:words']);
-    expect(skipped([inWords, named(inCapitals, 'ParcelsApp')])).toEqual(['unknown:words']);
+    expect(skipped([inWords, named(inCapitals, 'Ordertracker')])).toEqual(['unknown:words']);
     expect(skipped([inWords, inCapitals], [posted, placed(row('poste-italiane:sorted', told, 'In lavorazione', 'accepted'), 'Favara (AG), IT')]))
       .toEqual(['unknown:words']);
   });
@@ -2312,7 +2312,7 @@ describe('every copy at a carrier scan\'s instant', () => {
     // it out, beside its own wording of the scan in the next minute (synthetic places and times).
     const copy = (id: string, at: string, description: string, location: string, extra: JsonObject = {}) => ({
       provider_event_id: `unknown:${id}`, occurred_at: at, stage: 'in_transit', description, location,
-      raw_data: { universal_provider: 'ParcelsApp', time: at }, ...extra,
+      raw_data: { universal_provider: 'Ordertracker', time: at }, ...extra,
     });
     const coded = { provider_event_id: 'unknown:coded', occurred_at: '2026-11-21T13:36:45+00:00', stage: 'in_transit',
       description: 'Departed from sort facility', location: 'Example Region, EX',
@@ -2335,20 +2335,20 @@ describe('every copy at a carrier scan\'s instant', () => {
     // In another stage, from another provider, or beside another of the carrier's scans, it stays.
     const absorbed = (events: JsonObject[], rows: JsonObject[]) => sharedScans(events, rows).absorbed.size;
     expect(absorbed([scanned], [stored[0]!, { ...stored[1]!, stage: 'in_transit' }])).toBe(0);
-    expect(absorbed([scanned], [stored[0]!, named(stored[1]!, 'ParcelsApp')])).toBe(0);
+    expect(absorbed([scanned], [stored[0]!, named(stored[1]!, 'Ordertracker')])).toBe(0);
     expect(absorbed([scanned, placed(scan('poste-italiane:sorted', told, 'In lavorazione', 'accepted'), 'Favara (AG), IT')], stored))
       .toBe(0);
   });
 
   it('folds a copy dated to a minute that holds several of the carriers\' steps by its words alone', () => {
     // Russian Post dispatches a parcel in two scans of one minute, to the second; HayPost, the next carrier, relays the
-    // bagging to the minute under a row it took over; ParcelsApp tells the departure to the minute at the exchange office.
+    // bagging to the minute under a row it took over; Ordertracker tells the departure to the minute at the exchange office.
     const minute = '2026-11-16T06:00:00';
     const prepared = placed(row('russian-post:prepared', `${minute.slice(0, -2)}22+00:00`, 'Prepared for shipment', 'in_transit'), 'Moscow PCI');
     const released = placed(row('russian-post:released', `${minute.slice(0, -2)}23+00:00`, 'Released from the country', 'in_transit'), 'Moscow PCI');
     const bagged = placed(row('unknown:bagged', `${minute}+00:00`, 'Insert item into bag (Otb)', 'in_transit'), 'Moscow');
-    const departed = named(placed(scan('unknown:departed', `${minute}Z`, 'Departed country of origin', 'in_transit'), 'RUMRVA'), 'ParcelsApp');
-    const bagCopy = named(placed(scan('unknown:bag-copy', `${minute}Z`, 'Insert item into bag (Otb)', 'in_transit'), 'Moscow'), 'ParcelsApp');
+    const departed = named(placed(scan('unknown:departed', `${minute}Z`, 'Departed country of origin', 'in_transit'), 'RUMRVA'), 'Ordertracker');
+    const bagCopy = named(placed(scan('unknown:bag-copy', `${minute}Z`, 'Insert item into bag (Otb)', 'in_transit'), 'Moscow'), 'Ordertracker');
     const stored = [prepared, released, bagged];
     // The copy in the relay's words is the same step; the departure, alone or beside it, may be Russian Post's other step.
     expect(pairs(sharedScans([bagCopy, departed], stored).skipped)).toEqual([['unknown:bag-copy', 'unknown:bagged']]);
@@ -2392,7 +2392,7 @@ describe('every copy at a carrier scan\'s instant', () => {
 
 describe('rows only a universal provider wrote', () => {
   // A provider first read a warehouse's clock as UTC, eight hours late; a scraper fix reads it on the warehouse's own.
-  const named = <T extends object>(value: T, provider = 'ParcelsApp') => ({ ...value, universal_provider: provider });
+  const named = <T extends object>(value: T, provider = 'Ordertracker') => ({ ...value, universal_provider: provider });
   const late = named(row('unknown:sorted', '2026-01-03T21:15:42+00:00', 'Arrived at sorting center'));
   const sorted = scan('unknown:sorted', '2026-01-03T13:15:42Z', 'Arrived at sorting center');
 
@@ -2411,7 +2411,7 @@ describe('rows only a universal provider wrote', () => {
   });
 
   it('leaves the provider\'s next scan a zone shift away, past when its own row was first stored, a scan of its own', () => {
-    // ParcelsApp lists only a carrier's latest "In Transit": the next, 13 h on, replaced the first after Peek stored it.
+    // Ordertracker lists only a carrier's latest "In Transit": the next, 13 h on, replaced the first after Peek stored it.
     const first = { ...named(row('unknown:first', '2026-11-04T11:07:00+00:00', 'In Transit', 'in_transit')), location: 'Example Town, TX, US' };
     const next = { ...scan('unknown:next', '2026-11-05T00:07:00Z', 'In Transit', 'in_transit'), location: 'Example Town, TX, US' };
     const storedAt = (createdAt: string | undefined) => [{ ...first, created_at: createdAt }];
@@ -2424,7 +2424,7 @@ describe('rows only a universal provider wrote', () => {
   });
 
   it('tells two towns of one state apart, so the provider\'s scan at the next one a zone shift away is a scan of its own', () => {
-    // ParcelsApp's FedEx "In Transit" at Sierra Blanca, then at Hankamer 13 h on: the state they share names neither town.
+    // Ordertracker's FedEx "In Transit" at Sierra Blanca, then at Hankamer 13 h on: the state they share names neither town.
     const first = { ...named(row('unknown:first', '2026-11-04T11:07:00+00:00', 'In Transit', 'in_transit')), location: 'Sierra Blanca, TX, US' };
     const next = { ...scan('unknown:next', '2026-11-05T00:07:00Z', 'In Transit', 'in_transit'), location: 'Hankamer, TX, US' };
     expect(placesConflict(placeWords(first), placeWords(next))).toBe(true);
@@ -2472,7 +2472,7 @@ describe('rows only a universal provider wrote', () => {
     expect(moved.skipped.size).toBe(0);
     expect([...moved.shifted]).toEqual(['unknown:departed']);
     expect(withIdentities([corrected], moved.reused, [departed])).toMatchObject([
-      { provider_event_id: 'unknown:departed-late', occurred_at: '2026-01-03T18:30:10Z', raw_data: { universal_provider: 'ParcelsApp' } },
+      { provider_event_id: 'unknown:departed-late', occurred_at: '2026-01-03T18:30:10Z', raw_data: { universal_provider: 'Ordertracker' } },
     ]);
     // A copy to the minute is no clock fix, and an unnamed row stays where it is.
     const minuted = sharedScans([scan('unknown:departed', '2026-01-04T02:30:00Z', 'Departed from sorting center')], [departed]);
@@ -2482,7 +2482,7 @@ describe('rows only a universal provider wrote', () => {
   });
 
   it('lets a scan a fix now classifies take over the row its provider alone wrote unclassified, at its instant', () => {
-    // A Russian Post delivery through ParcelsApp, stored pending before the scraper read its words as a delivery.
+    // A Russian Post delivery through Ordertracker, stored pending before the scraper read its words as a delivery.
     const at = '2026-01-05T00:19:54+00:00';
     const place = { location: 'EXAMPLE TOWN' };
     const pending = named({ ...row('unknown:handed', at, 'Handed to the addressee by the postman', 'pending'), ...place });
@@ -2548,7 +2548,7 @@ describe('rows only a universal provider wrote', () => {
     const stored = [late, row('unknown:taken', '2026-01-03T16:00:00+00:00', 'Sorted')];
     const persisted = withIdentities(scans, new Map([['unknown:copy', 'unknown:taken']]), stored);
     expect(persisted.map((event) => [event.provider_event_id, (event.raw_data as Record<string, unknown>).universal_provider])).toEqual([
-      ['unknown:sorted', 'ParcelsApp'], ['unknown:new', 'ParcelsApp'], ['unknown:taken', undefined],
+      ['unknown:sorted', 'Ordertracker'], ['unknown:new', 'Ordertracker'], ['unknown:taken', undefined],
     ]);
   });
 });
@@ -2557,9 +2557,9 @@ describe('a provider\'s copy a whole number of hours from the carrier\'s row', (
   // UPS dates its scans to the second; a provider kept the minute of its customs scan, read 11 h late.
   const place = { location: 'Louisville, KY, US', stage: 'customs', raw_data: { provider_code: 'XC' } };
   const own = { ...row('ups:customs', '2026-01-04T12:09:15+00:00', 'Clearing agency'), ...place };
-  const copy = { ...row('unknown:customs', '2026-01-04T23:09:00+00:00', 'Clearing agency'), ...place, universal_provider: 'ParcelsApp' };
+  const copy = { ...row('unknown:customs', '2026-01-04T23:09:00+00:00', 'Clearing agency'), ...place, universal_provider: 'Ordertracker' };
   const ownScan = { ...scan('ups:customs', '2026-01-04T12:09:15Z', 'Clearing agency'), ...place };
-  const read = (id: string, at: string) => ({ ...scan(id, at, 'Clearing agency'), ...place, universal_provider: 'ParcelsApp' });
+  const read = (id: string, at: string) => ({ ...scan(id, at, 'Clearing agency'), ...place, universal_provider: 'Ordertracker' });
 
   it('goes with any check, and its provider\'s copy at that time stays out', () => {
     expect([...sharedScans([ownScan], [own, copy]).absorbed]).toEqual(['unknown:customs']);
@@ -2715,7 +2715,7 @@ describe('a provider\'s copies on a carrier\'s wall clocks under another offset'
     ({ ...row(`aliexpress:${id}`, at, description, 'in_transit'), raw_data: { time }, ...values });
   const copy = (id: string, time: string, description: string, values: JsonObject = {}) => ({
     ...row(`unknown:${id}`, time.replace('.000Z', '+00:00'), description, 'in_transit'), location: 'Usa, Example City',
-    raw_data: { universal_provider: 'ParcelsApp', time }, ...values,
+    raw_data: { universal_provider: 'Ordertracker', time }, ...values,
   });
   const carrier = [
     own('sorted', '2026-10-22T22:49:00+00:00', '2026-10-22T18:49:00-04:00', '[USA,Example City] Arrived at sorting center'),
@@ -2751,7 +2751,7 @@ describe('a provider\'s copies on a carrier\'s wall clocks under another offset'
   it('stay when one copy alone shows the clock in other wording, or another stage, minute or place', () => {
     expect(left([...carrier, sorted])).toEqual([]);
     expect(left([...carrier, sorted, { ...relabelled, stage: 'delivered' }])).toEqual([]);
-    expect(left([...carrier, sorted, { ...relabelled, raw_data: { universal_provider: 'ParcelsApp', time: '2026-10-22T22:10:00.000Z' },
+    expect(left([...carrier, sorted, { ...relabelled, raw_data: { universal_provider: 'Ordertracker', time: '2026-10-22T22:10:00.000Z' },
       occurred_at: '2026-10-22T22:10:00+00:00' }])).toEqual([]);
     expect(left([{ ...carrier[0]!, location: 'Example City' }, carrier[1]!, carrier[2]!, { ...sorted, location: 'Usa, Elsewhere' }, relabelled]))
       .toEqual([]);
@@ -2760,7 +2760,7 @@ describe('a provider\'s copies on a carrier\'s wall clocks under another offset'
       .toEqual([]);
     expect(left([...carrier, relabelled, { ...sorted, raw_data: { time: '2026-10-22T18:49:00.000Z' } }])).toEqual([]);
     // A copy at the carrier's own instant shows no other clock.
-    expect(left([...carrier, sorted, { ...relabelled, raw_data: { universal_provider: 'ParcelsApp', time: '2026-10-22T22:09:00-04:00' },
+    expect(left([...carrier, sorted, { ...relabelled, raw_data: { universal_provider: 'Ordertracker', time: '2026-10-22T22:09:00-04:00' },
       occurred_at: '2026-10-23T02:09:00+00:00' }])).toEqual([]);
   });
 });
@@ -2769,7 +2769,7 @@ describe('a provider\'s scans on a clock whole hours off another provider\'s', (
   // One provider dated a post's scans right; the other read the post's summer time as London's, an hour late, in words of its own.
   const theirs = (id: string, at: string, description: string, values: JsonObject = {}) => ({
     ...row(`unknown:early-${id}`, at, description, 'in_transit'), location: 'United Kingdom',
-    raw_data: { universal_provider: 'ParcelsApp' }, ...values,
+    raw_data: { universal_provider: 'Ordertracker' }, ...values,
   });
   const ours = (id: string, at: string, description: string, values: JsonObject = {}) => ({
     ...scan(`unknown:late-${id}`, at, description, 'in_transit'), raw_data: { universal_provider: '17TRACK' }, ...values,
@@ -2802,7 +2802,7 @@ describe('a provider\'s scans on a clock whole hours off another provider\'s', (
   });
 
   it('stay out when the provider that came first read the clock right, whichever provider it is', () => {
-    // China Post's scans as 17TRACK dated them, and ParcelsApp's copies in whole minutes on China's wall clock read as UTC.
+    // China Post's scans as 17TRACK dated them, and Ordertracker's copies in whole minutes on China's wall clock read as UTC.
     const china = [
       { ...theirs('posted', '2026-10-10T07:55:49+00:00', 'Posted', { stage: 'accepted' }), raw_data: { universal_provider: '17TRACK' } },
       { ...theirs('sorting', '2026-10-10T11:55:37+00:00', 'Sorted, ready to leave'), raw_data: { universal_provider: '17TRACK' } },
@@ -2836,7 +2836,7 @@ describe('a provider\'s scans on a clock whole hours off another provider\'s', (
     // New York's wall clock read as UTC: 4 h early in summer time, 5 h after 1 November.
     const right = (id: string, at: string, description: string) =>
       ({ ...theirs(id, at, description), location: 'Example City, NY', raw_data: { universal_provider: '17TRACK' } });
-    const utc = (id: string, at: string, description: string) => ({ ...ours(id, at, description), raw_data: { universal_provider: 'ParcelsApp' } });
+    const utc = (id: string, at: string, description: string) => ({ ...ours(id, at, description), raw_data: { universal_provider: 'Ordertracker' } });
     const rows = [right('a', '2026-10-30T14:21:00+00:00', 'Arrived at facility'), right('b', '2026-10-30T18:42:00+00:00', 'Departed facility'),
       right('c', '2026-11-02T15:13:00+00:00', 'Arrived at hub'), right('d', '2026-11-02T20:07:00+00:00', 'Left hub')];
     const copies = [utc('a', '2026-10-30T10:21:00Z', 'ARRIVED AT USPS FACILITY'), utc('b', '2026-10-30T14:42:00Z', 'DEPARTED USPS FACILITY'),
@@ -2887,7 +2887,7 @@ describe('a stage change the sync saw without a time', () => {
 
   it('takes the row over only for a scan new to the parcel, from its source or dating a provider\'s sighting', () => {
     // A provider's copy of a carrier's sighting would leave the carrier's row holding the provider's clock.
-    expect(dating([dated({ provider_event_id: 'unknown:registered', raw_data: { universal_provider: 'ParcelsApp' } })]))
+    expect(dating([dated({ provider_event_id: 'unknown:registered', raw_data: { universal_provider: 'Ordertracker' } })]))
       .toEqual([['dpd-uk:observed', 'absorbed']]);
     expect(dating([dated()], [{ ...sighting, provider_event_id: 'unknown:observed' }])).toEqual([['unknown:observed', 'dpd-uk:registered']]);
     // Stored already, or holding another row.
@@ -2940,7 +2940,7 @@ describe('a stage change the sync saw without a time', () => {
     // Another source's answer, or another universal provider's.
     expect(left([reworded({ provider_event_id: 'dpd:registered' })])).toBe(0);
     expect(left([reworded({ provider_event_id: 'unknown:registered', universal_provider: 'Ship24' })],
-      [{ ...sighting, provider_event_id: 'unknown:observed', universal_provider: 'ParcelsApp' }])).toBe(0);
+      [{ ...sighting, provider_event_id: 'unknown:observed', universal_provider: 'Ordertracker' }])).toBe(0);
     // Another code.
     expect(left([reworded({ provider_code: '02' })], [{ ...sighting, provider_code: '01' }])).toBe(0);
   });
@@ -2958,15 +2958,15 @@ describe('a stage change the sync saw without a time', () => {
 });
 
 describe('a provider\'s copy dated by its day alone', () => {
-  // UPS times its shipping partner's step; ParcelsApp dates its copy by the day and adds the place to its words.
+  // UPS times its shipping partner's step; Ordertracker dates its copy by the day and adds the place to its words.
   const timed = (values: JsonObject = {}) => ({ ...scan('ups:departed', '2026-11-06T15:43:00Z', 'Departed Shipping Partner Facility', 'in_transit'),
     location: 'Example Town, CA', raw_data: { time: '2026-11-06T07:43:00-08:00' }, ...values });
   const kept = (values: JsonObject = {}) => ({ ...row('ups:departed', '2026-11-06T15:43:00+00:00', 'Departed Shipping Partner Facility', 'in_transit'),
     location: 'Example Town, CA', time: '2026-11-06T07:43:00-08:00', ...values });
   const copy = (values: JsonObject = {}) => ({ ...scan('unknown:departed', '2026-11-06T00:00:00Z', 'Departed Shipping Partner Facility, Example Town, CA', 'in_transit'),
-    location: 'Example Town, CA', raw_data: { universal_provider: 'ParcelsApp', time: '2026-11-06' }, ...values });
+    location: 'Example Town, CA', raw_data: { universal_provider: 'Ordertracker', time: '2026-11-06' }, ...values });
   const copied = (values: JsonObject = {}) => ({ ...row('unknown:departed', '2026-11-06T00:00:00+00:00', 'Departed Shipping Partner Facility, Example Town, CA', 'in_transit'),
-    location: 'Example Town, CA', time: '2026-11-06', universal_provider: 'ParcelsApp', ...values });
+    location: 'Example Town, CA', time: '2026-11-06', universal_provider: 'Ordertracker', ...values });
   const none = { reused: new Map<string, string>(), skipped: new Map<string, string>() };
   const found = (events: JsonObject[], stored: JsonObject[], matches: Parameters<typeof datedObservations>[2] = none) => {
     const dated = datedObservations(events, stored, matches);
@@ -3033,7 +3033,7 @@ describe('a provider\'s copy dated by its day alone', () => {
     expect(left([timed({ provider_event_id: 'unknown:timed', raw_data: { universal_provider: 'Ship24', time: '2026-11-06T07:43:00-08:00' } })],
       [copied()])).toBe(0);
     // Nor does a copy with a clock take the carrier's row, or a carrier's own day row the rule of a provider's copy.
-    expect(left([copy({ raw_data: { universal_provider: 'ParcelsApp', time: '2026-11-06T07:43:00-08:00' } })], [kept()])).toBe(0);
+    expect(left([copy({ raw_data: { universal_provider: 'Ordertracker', time: '2026-11-06T07:43:00-08:00' } })], [kept()])).toBe(0);
     expect(left([timed()], [copied({ provider_event_id: 'usps:departed', universal_provider: undefined })])).toBe(0);
   });
 
@@ -3048,14 +3048,14 @@ describe('a provider\'s copy dated by its day alone', () => {
   });
 
   describe('of a pick-up the carrier scanned that day, stored while the parcel had no carrier', () => {
-    // DPD scans the pick-up and the depot's sorting minutes apart; ParcelsApp's copy names neither place nor time.
+    // DPD scans the pick-up and the depot's sorting minutes apart; Ordertracker's copy names neither place nor time.
     const dpd = (id: string, at: string, time: string, stage: string) => ({
       ...row(`dpd-nl:${id}`, at, `DPD scan ${id}`, stage), location: 'Example Depot', time,
     });
     const day = [dpd('pickup', '2026-11-30T12:54:24+00:00', '2026-11-30T13:54:24+01:00', 'accepted'),
       dpd('sorted', '2026-11-30T13:01:24+00:00', '2026-11-30T14:01:24+01:00', 'in_transit')];
     const pickup = (values: JsonObject = {}) => ({ ...row('unknown:pickup', '2026-11-29T23:00:00+00:00', 'Picked up by the driver', 'accepted'),
-      location: null, local_time: '2026-11-30', universal_provider: 'ParcelsApp', ...values });
+      location: null, local_time: '2026-11-30', universal_provider: 'Ordertracker', ...values });
 
     it('goes when the carrier scanned its step or a later one on the way', () => {
       expect(found([], [pickup(), ...day]).absorbed).toEqual(['unknown:pickup']);
@@ -3203,11 +3203,11 @@ describe('newest-event times set by copies read in the wrong zone', () => {
 describe('a provider\'s copies a carrier\'s answer cannot tell from its own scans', () => {
   const at = (iso: string) => Date.parse(iso);
   const checked = at('2026-01-05T12:00:00Z');
-  // Swiss Post's scan at a London office of exchange, and ParcelsApp's copy of it, its wall clock read as UTC in winter time.
+  // Swiss Post's scan at a London office of exchange, and Ordertracker's copy of it, its wall clock read as UTC in winter time.
   const office = { ...row('swiss-post:export', '2026-01-04T10:05:00+00:00', 'Departure from the office of exchange', 'in_transit'),
     location: 'LON E ET BEA' };
   const copy = { ...row('unknown:export', '2026-01-04T11:05:00+00:00', 'Dispatched from the country of origin', 'in_transit'),
-    location: 'LONDON BPI', universal_provider: 'ParcelsApp', created_at: '2026-01-04T12:00:00+00:00' };
+    location: 'LONDON BPI', universal_provider: 'Ordertracker', created_at: '2026-01-04T12:00:00+00:00' };
   const misdated = (scans: JsonObject[], stored: JsonObject[], checkedAt = checked) => Object.fromEntries(misdatedCopies(scans, stored, checkedAt));
 
   it('counts a copy whole hours late, in any wording, at the carrier\'s scan', () => {
@@ -3233,7 +3233,7 @@ describe('a provider\'s copies a carrier\'s answer cannot tell from its own scan
   });
 
   it('reads no zone into a copy a carrier\'s scan in its own minute dates', () => {
-    // UPS's notice and ParcelsApp's unclassified copy of it, to the minute, 12 h after UPS's arrival at the same place.
+    // UPS's notice and Ordertracker's unclassified copy of it, to the minute, 12 h after UPS's arrival at the same place.
     const arrived = { ...row('ups:arrived', '2026-01-04T05:01:00+00:00', 'Arrived at Facility', 'in_transit'), location: 'Hubtown' };
     const notice = { ...row('ups:notice', '2026-01-04T17:01:45+00:00', 'The receiver name is incorrect', 'in_transit'), location: 'Hubtown' };
     const relayed = { ...scan('unknown:notice', '2026-01-04T17:01:00Z', 'The receiver name is incorrect'), location: 'Hubtown' };

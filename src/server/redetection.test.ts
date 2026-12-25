@@ -8,7 +8,7 @@ import type { JsonObject } from './types';
 const routing = { version: 1, configured_carrier: 'unknown', failures: {}, probe_cursor: 0, discovery_cursor: 0, rules: 'older' };
 const parcel = (values: JsonObject, data: JsonObject = {}): JsonObject => ({
   carrier: 'unknown', tracking_number: '1Z999AA10123456784', current_stage: 'in_transit', ...values,
-  carrier_data: { tracking_provider: 'ParcelsApp', ...data, routing: { ...routing, ...data.routing as JsonObject } },
+  carrier_data: { tracking_provider: 'Ship24', ...data, routing: { ...routing, ...data.routing as JsonObject } },
 });
 
 it('points an unknown parcel to the carrier its number is now detected as', () => {

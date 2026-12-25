@@ -309,7 +309,7 @@ describe('withEventPlaces', () => {
         scan('1', 'js-express', 'Item has been collected'),
         scan('2', 'ups', 'Scan noted at Facility 7', { provider_code: 'AR' }),
         // A universal provider's copy is read by its words alone: the code is the provider's.
-        scan('3', 'ups', 'Scan noted at Facility 7', { provider_code: 'AR', universal_provider: 'ParcelsApp' }),
+        scan('3', 'ups', 'Scan noted at Facility 7', { provider_code: 'AR', universal_provider: 'Ordertracker' }),
         // Peek's own row, which carrier scans leave unserved.
         scan('4', 'app', 'Tracking added'),
         scan('5', 'unknown', 'Item has been collected'),
@@ -730,32 +730,32 @@ describe('withEventPlaces', () => {
     const row = {
       id: 'parcel', carrier: 'china-post', carrier_data: {}, tracking_events: [
         // One names the country, the other the town in it: the town's row is the step.
-        copy('posted', 'ParcelsApp', 'accepted', '2026-10-27T12:14:00Z', 'China', 'Posted'),
+        copy('posted', 'Ordertracker', 'accepted', '2026-10-27T12:14:00Z', 'China', 'Posted'),
         copy('posted-late', 'Ship24', 'accepted', '2026-10-27T12:14:00Z', 'Shenzhen, China', 'Item accepted'),
         // The same place: the row stored first is the step.
         copy('sorted', '17TRACK', 'in_transit', '2026-10-27T15:00:00Z', 'Shenzhen', 'Sorted'),
-        copy('sorted-late', 'ParcelsApp', 'in_transit', '2026-10-27T15:00:00Z', 'Shenzhen', 'Sorted'),
-        // A copy to the minute of the one row of that minute to the second: ParcelsApp's minute of 17TRACK's second.
+        copy('sorted-late', 'Ordertracker', 'in_transit', '2026-10-27T15:00:00Z', 'Shenzhen', 'Sorted'),
+        // A copy to the minute of the one row of that minute to the second: Ordertracker's minute of 17TRACK's second.
         copy('cleared', '17TRACK', 'in_transit', '2026-10-27T16:32:56Z', 'Shenzhen', 'Released'),
-        copy('cleared-late', 'ParcelsApp', 'in_transit', '2026-10-27T16:32:00Z', 'Shenzhen', 'Export cleared'),
+        copy('cleared-late', 'Ordertracker', 'in_transit', '2026-10-27T16:32:00Z', 'Shenzhen', 'Export cleared'),
         // Two towns, two stages, a minute apart, two seconds of one minute, or a provider's two rows of that instant:
         // each its own step.
         copy('left', '17TRACK', 'in_transit', '2026-10-27T18:00:00Z', 'Shenzhen', 'Departed'),
-        copy('left-late', 'ParcelsApp', 'in_transit', '2026-10-27T18:00:00Z', 'Guangzhou', 'Departed'),
+        copy('left-late', 'Ordertracker', 'in_transit', '2026-10-27T18:00:00Z', 'Guangzhou', 'Departed'),
         copy('export', '17TRACK', 'customs', '2026-10-27T19:00:00Z', 'Shenzhen', 'Export'),
-        copy('export-late', 'ParcelsApp', 'in_transit', '2026-10-27T19:00:00Z', 'Shenzhen', 'Export'),
+        copy('export-late', 'Ordertracker', 'in_transit', '2026-10-27T19:00:00Z', 'Shenzhen', 'Export'),
         copy('flown', '17TRACK', 'in_transit', '2026-10-27T20:00:00Z', 'Shenzhen', 'Flown'),
-        copy('flown-late', 'ParcelsApp', 'in_transit', '2026-10-27T20:01:00Z', 'Shenzhen', 'Flown'),
+        copy('flown-late', 'Ordertracker', 'in_transit', '2026-10-27T20:01:00Z', 'Shenzhen', 'Flown'),
         copy('hub', '17TRACK', 'in_transit', '2026-10-27T20:30:07Z', 'Shenzhen', 'At the hub'),
-        copy('hub-late', 'ParcelsApp', 'in_transit', '2026-10-27T20:30:00Z', 'Shenzhen', 'At the hub'),
+        copy('hub-late', 'Ordertracker', 'in_transit', '2026-10-27T20:30:00Z', 'Shenzhen', 'At the hub'),
         copy('hub-other', 'Ship24', 'in_transit', '2026-10-27T20:30:45Z', 'Shenzhen', 'Left the hub'),
         // A provider's two rows of one minute leave each instant its own group: the rows of one instant still pair.
         copy('bagged', '17TRACK', 'in_transit', '2026-10-27T20:40:00Z', 'Shenzhen', 'Bagged'),
-        copy('bagged-late', 'ParcelsApp', 'in_transit', '2026-10-27T20:40:00Z', 'Shenzhen', 'Bagged'),
+        copy('bagged-late', 'Ordertracker', 'in_transit', '2026-10-27T20:40:00Z', 'Shenzhen', 'Bagged'),
         copy('scanned', '17TRACK', 'in_transit', '2026-10-27T20:40:20Z', 'Shenzhen', 'Scanned'),
         copy('landed', '17TRACK', 'in_transit', '2026-10-27T21:00:00Z', 'Shenzhen', 'Landed'),
-        copy('landed-late', 'ParcelsApp', 'in_transit', '2026-10-27T21:00:00Z', 'Shenzhen', 'Landed'),
-        copy('unloaded-late', 'ParcelsApp', 'in_transit', '2026-10-27T21:00:00Z', 'Shenzhen', 'Unloaded'),
+        copy('landed-late', 'Ordertracker', 'in_transit', '2026-10-27T21:00:00Z', 'Shenzhen', 'Landed'),
+        copy('unloaded-late', 'Ordertracker', 'in_transit', '2026-10-27T21:00:00Z', 'Shenzhen', 'Unloaded'),
       ],
     };
     const served = (withEventPlaces(row) as { tracking_events: Record<string, unknown>[] }).tracking_events;
@@ -820,19 +820,19 @@ describe('withEventPlaces', () => {
       tracking_events }) as { tracking_events: Record<string, unknown>[] }).tracking_events
       .map(({ id, relay_of, description }) => [id, [relay_of ?? null, description]]));
     expect(serve([
-      // 17TRACK's Chinese and ParcelsApp's English of one scan, beside ParcelsApp's row there in no plain language: the
+      // 17TRACK's Chinese and Ordertracker's English of one scan, beside Ordertracker's row there in no plain language: the
       // Chinese row goes under the English one, in its words.
       row('arrived-zh', 'unknown/17TRACK', 'in_transit', '2026-12-01T08:00:00Z', null, '快件已到达转运中心'),
-      row('arrived-en', 'unknown/ParcelsApp', 'in_transit', '2026-12-01T08:00:00Z', 'Shenzhen, China', 'Arrived at the transit center'),
-      row('arrived-hub', 'unknown/ParcelsApp', 'in_transit', '2026-12-01T08:00:00Z', null, 'Hub scan'),
+      row('arrived-en', 'unknown/Ordertracker', 'in_transit', '2026-12-01T08:00:00Z', 'Shenzhen, China', 'Arrived at the transit center'),
+      row('arrived-hub', 'unknown/Ordertracker', 'in_transit', '2026-12-01T08:00:00Z', null, 'Hub scan'),
       // Two Chinese rows of one instant, rows of one language, or rows a few seconds apart: each its own step.
       row('sorted-zh', 'unknown/17TRACK', 'in_transit', '2026-12-01T09:00:00Z', null, '快件已分拣'),
       row('weighed-zh', 'unknown/17TRACK', 'in_transit', '2026-12-01T09:00:00Z', null, '快件已称重'),
-      row('sorted-en', 'unknown/ParcelsApp', 'in_transit', '2026-12-01T09:00:00Z', null, 'Parcel sorted at the facility'),
+      row('sorted-en', 'unknown/Ordertracker', 'in_transit', '2026-12-01T09:00:00Z', null, 'Parcel sorted at the facility'),
       row('loaded-en', 'unknown/17TRACK', 'in_transit', '2026-12-01T09:30:00Z', null, 'Loaded onto the vehicle'),
       row('left-en', 'unknown/17TRACK', 'in_transit', '2026-12-01T09:30:00Z', null, 'Departed from the facility'),
       row('flown-zh', 'unknown/17TRACK', 'in_transit', '2026-12-01T10:00:10Z', null, '航班已起飞'),
-      row('flown-en', 'unknown/ParcelsApp', 'in_transit', '2026-12-01T10:00:30Z', null, 'The flight has departed'),
+      row('flown-en', 'unknown/Ordertracker', 'in_transit', '2026-12-01T10:00:30Z', null, 'The flight has departed'),
     ])).toEqual({
       'arrived-zh': ['arrived-en', 'Arrived at the transit center'], 'arrived-en': [null, 'Arrived at the transit center'],
       'arrived-hub': [null, 'Hub scan'],
@@ -857,8 +857,8 @@ describe('withEventPlaces', () => {
     });
     // One source that told a scan in Chinese, and in English at a later check, tells it once.
     expect(serve([
-      { ...row('cleared-zh', 'unknown/ParcelsApp', 'customs', '2026-12-04T08:40:00Z', null, '清关开始'), stored_at: '2026-12-04T09:00:00Z' },
-      { ...row('cleared-en', 'unknown/ParcelsApp', 'customs', '2026-12-04T08:40:00Z', 'Netherlands', 'Customs clearance begins'),
+      { ...row('cleared-zh', 'unknown/Ordertracker', 'customs', '2026-12-04T08:40:00Z', null, '清关开始'), stored_at: '2026-12-04T09:00:00Z' },
+      { ...row('cleared-en', 'unknown/Ordertracker', 'customs', '2026-12-04T08:40:00Z', 'Netherlands', 'Customs clearance begins'),
         stored_at: '2026-12-04T15:00:00Z' },
     ])).toEqual({
       'cleared-zh': ['cleared-en', 'Customs clearance begins'], 'cleared-en': [null, 'Customs clearance begins'],
@@ -867,7 +867,7 @@ describe('withEventPlaces', () => {
     // reads in the English words.
     expect(serve([
       row('landed-zh', 'unknown/17TRACK', 'in_transit', '2026-12-03T08:00:00Z', 'Shenzhen, China', '航班已到达'),
-      row('landed-en', 'unknown/ParcelsApp', 'in_transit', '2026-12-03T08:00:00Z', 'China', 'The flight has arrived'),
+      row('landed-en', 'unknown/Ordertracker', 'in_transit', '2026-12-03T08:00:00Z', 'China', 'The flight has arrived'),
     ])).toEqual({
       'landed-zh': [null, 'The flight has arrived'], 'landed-en': ['landed-zh', 'The flight has arrived'],
     });
@@ -978,7 +978,7 @@ describe('withEventPlaces', () => {
     const scan = (id: string, source: string, occurredAt: string, location: string, extra: Record<string, unknown> = {}) => ({
       ...event(id, location, occurredAt), stage: 'in_transit', description: `Fixture ${id}`, provider_event_id: `${source}:${id}`, ...extra,
     });
-    const universal = { universal_provider: 'ParcelsApp' };
+    const universal = { universal_provider: 'Ordertracker' };
     const served = (row: Record<string, unknown>) => Object.fromEntries((withEventPlaces(row) as { tracking_events: Record<string, unknown>[] })
       .tracking_events.map(({ id, relay_of }) => [id, relay_of ?? null]));
     expect(served({
@@ -1384,10 +1384,10 @@ describe('withEventPlaces', () => {
     });
     expect(serve([depot, taken, scan('round', 'hermes-de', '2026-12-05T10:17:02Z', 'out_for_delivery')]).stages.taken).toBe('in_transit');
     // So after a universal provider's row on the way, which tells a leg Hermes does not.
-    expect(serve([announced, scan('told', 'unknown', '2026-12-04T00:56:47Z', 'in_transit', { universal_provider: 'ParcelsApp' }), taken]))
+    expect(serve([announced, scan('told', 'unknown', '2026-12-04T00:56:47Z', 'in_transit', { universal_provider: 'Ordertracker' }), taken]))
       .toEqual({ stages: { announced: 'registered', told: 'in_transit', taken: 'in_transit' }, current: 'taken' });
     // Its copy of Hermes's own scan, which it reads on the way, is left out, and comes before nothing.
-    const copy = scan('copy', 'unknown', '2026-12-04T12:06:00Z', 'in_transit', { universal_provider: 'ParcelsApp', description: 'Fixture taken' });
+    const copy = scan('copy', 'unknown', '2026-12-04T12:06:00Z', 'in_transit', { universal_provider: 'Ordertracker', description: 'Fixture taken' });
     expect(serve([announced, copy, taken], { routing: { confirmed_carrier: 'hermes-de' } }))
       .toEqual({ stages: { announced: 'registered', taken: 'accepted' }, current: 'taken' });
     // Not after customs, whose stage the parcel keeps, nor after Hermes's own scan on the way: that acceptance only
@@ -1612,7 +1612,7 @@ describe('withEventPlaces', () => {
         // Other opening words, another place, another source or another stage: their own rows.
         scan('loaded', '2026-12-15T13:10:00Z', 'Loaded on the van'),
         scan('elsewhere', '2026-12-15T13:10:00Z', 'Out for Delivery, Van 2', { location: 'OTHER TOWN, US' }),
-        scan('relayed', '2026-12-15T13:10:00Z', 'Out for Delivery, Today', { provider_event_id: 'unknown:relayed', universal_provider: 'ParcelsApp' }),
+        scan('relayed', '2026-12-15T13:10:00Z', 'Out for Delivery, Today', { provider_event_id: 'unknown:relayed', universal_provider: 'Ordertracker' }),
         scan('failed', '2026-12-15T18:00:00Z', 'No access', { stage: 'failed_attempt' }),
         // A second round of the day is news.
         scan('second', '2026-12-15T19:00:00Z', 'Out for Delivery'),
@@ -1762,7 +1762,7 @@ describe('withEventPlaces', () => {
         scan('accepted-post', 'australia-post'),
         scan('accepted-copy', 'parcelforce', { occurred_at: '2026-11-13T13:13:33Z', location: 'Example Town' }),
         scan('accepted-provider', 'unknown', {
-          occurred_at: '2026-11-13T13:13:33Z', location: 'Example Town', description: 'Fixture accepted-copy', universal_provider: 'ParcelsApp',
+          occurred_at: '2026-11-13T13:13:33Z', location: 'Example Town', description: 'Fixture accepted-copy', universal_provider: 'Ordertracker',
         }),
       ],
     };
@@ -1785,8 +1785,8 @@ describe('withEventPlaces', () => {
         scan('departed', 'ctt', '2026-10-20T10:00:30+00:00'),
         scan('relay', 'royal-mail', '2026-10-20T10:00:00+00:00'),
         // The provider's copy at the carrier's minute would be the relay's closer pair.
-        scan('copy', 'unknown', '2026-10-20T10:00:00+00:00', { universal_provider: 'ParcelsApp', description: 'Item departed' }),
-        scan('accepted', 'unknown', '2026-10-19T08:00:00+00:00', { universal_provider: 'ParcelsApp', stage: 'accepted' }),
+        scan('copy', 'unknown', '2026-10-20T10:00:00+00:00', { universal_provider: 'Ordertracker', description: 'Item departed' }),
+        scan('accepted', 'unknown', '2026-10-19T08:00:00+00:00', { universal_provider: 'Ordertracker', stage: 'accepted' }),
       ],
     };
     const served = withEventPlaces(row) as { carrier_data: Record<string, unknown>; tracking_events: Record<string, unknown>[] };
@@ -1811,11 +1811,11 @@ describe('withEventPlaces', () => {
       tracking_events: [
         scan('posted', 'correos-chile', '2026-09-11T13:43:00+00:00', 'SANTIAGO'),
         scan('arrived', 'correos-chile', '2026-09-29T11:05:00+00:00', 'OFICINA INTERNACIONAL'),
-        // 17TRACK at the scan's minute, ParcelsApp three hours early: the copy at the minute places it.
+        // 17TRACK at the scan's minute, Ordertracker three hours early: the copy at the minute places it.
         scan('arrived-copy', 'unknown', '2026-09-29T11:05:14+00:00', 'Curitiba', { universal_provider: '17TRACK' }),
-        scan('arrived-early', 'unknown', '2026-09-29T08:05:00+00:00', 'Sao Paulo, Brazil', { universal_provider: 'ParcelsApp' }),
+        scan('arrived-early', 'unknown', '2026-09-29T08:05:00+00:00', 'Sao Paulo, Brazil', { universal_provider: 'Ordertracker' }),
         // A copy never moves a scan the carrier placed itself.
-        scan('posted-copy', 'unknown', '2026-09-11T13:43:00+00:00', 'Valparaiso', { universal_provider: 'ParcelsApp', stage: 'accepted' }),
+        scan('posted-copy', 'unknown', '2026-09-11T13:43:00+00:00', 'Valparaiso', { universal_provider: 'Ordertracker', stage: 'accepted' }),
       ],
     };
     const located = (parcel: typeof row) => Object.fromEntries((withEventPlaces(parcel) as { tracking_events: Record<string, unknown>[] })
@@ -1830,10 +1830,10 @@ describe('withEventPlaces', () => {
     expect(located({ ...row, carrier_data: { routing: { confirmed_carrier: 'correos-chile' } } as typeof row.carrier_data }))
       .toEqual({ posted: ['SANTIAGO', 'Santiago'], arrived: ['OFICINA INTERNACIONAL', null] });
     // Nor does one that dates it hours later: it names where its source read the scan.
-    const later = scan('arrived-later', 'unknown', '2026-09-29T15:25:00+00:00', 'Curitiba', { universal_provider: 'ParcelsApp' });
+    const later = scan('arrived-later', 'unknown', '2026-09-29T15:25:00+00:00', 'Curitiba', { universal_provider: 'Ordertracker' });
     const read = { ...row, tracking_events: [...row.tracking_events.slice(0, 2), later, ...['10', '11', '12'].flatMap((day) => [
       scan(`c${day}`, 'correos-chile', `2026-09-${day}T10:00:00+00:00`, 'SANTIAGO'),
-      scan(`u${day}`, 'unknown', `2026-09-${day}T14:25:00+00:00`, 'Curitiba', { universal_provider: 'ParcelsApp' }),
+      scan(`u${day}`, 'unknown', `2026-09-${day}T14:25:00+00:00`, 'Curitiba', { universal_provider: 'Ordertracker' }),
     ])] };
     expect(located(read)).toEqual({
       posted: ['SANTIAGO', 'Santiago'], arrived: ['OFICINA INTERNACIONAL', null],

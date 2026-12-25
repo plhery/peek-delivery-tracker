@@ -77,14 +77,14 @@ describe('a provider without history for a number nothing has answered for', () 
     const health = { acquireTrackingProvider: vi.fn(async () => ({ token: 'lease', retry_at: now.toISOString() })),
       finishTrackingProvider: vi.fn().mockResolvedValue(undefined) };
     const router = new TrackingRouter({ direct: vi.fn(), universal, health, now: () => now });
-    const failures = count ? { ParcelsApp: { count, kind: 'transport', retry_at: '2026-09-10T11:00:00Z' } } : {};
+    const failures = count ? { Ship24: { count, kind: 'transport', retry_at: '2026-09-10T11:00:00Z' } } : {};
     const outcome = await router.fetch({ id: 'fresh', carrier: '247express', tracking_number: 'TEST1234', current_stage: 'pending',
       carrier_data: { routing: { version: 1, configured_carrier: '247express', failures, probe_cursor: 0, discovery_cursor: 0 } } }, true)
       .catch((error: unknown) => error);
     expect(outcome).toBeInstanceOf(RoutingDeferred);
-    const parcelsApp = (outcome as RoutingDeferred).routing.failures.ParcelsApp!;
-    expect(parcelsApp.kind).toBe('no_history');
-    expect((Date.parse(parcelsApp.retry_at) - now.getTime()) / HOUR, 'hours ParcelsApp waits').toBeLessThanOrEqual(0.75);
+    const ship24 = (outcome as RoutingDeferred).routing.failures.Ship24!;
+    expect(ship24.kind).toBe('no_history');
+    expect((Date.parse(ship24.retry_at) - now.getTime()) / HOUR, 'hours Ship24 waits').toBeLessThanOrEqual(0.75);
   });
 
   it('shows within 6 h a first scan made 18 h after the parcel was added, when the providers alone track its carrier', async () => {

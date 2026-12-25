@@ -53,7 +53,7 @@
  * - A universal provider copies a carrier's scans while the carrier's own
  *   lookup is down, sometimes only to the minute, sometimes in a zone it
  *   misread (Ship24 keeps GOFO's Pacific offset on Eastern clocks), sometimes
- *   in its own wording as well (ParcelsApp put Paack's scans two hours early). A universal copy of a stored scan is
+ *   in its own wording as well (a provider put Paack's scans two hours early). A universal copy of a stored scan is
  *   left out of the batch, and a carrier's scan takes over the universal copy
  *   stored while it was down (`sharedScans`). The other copies at its instant
  *   are absorbed: the sync deletes them, and leaves out a provider's later
@@ -66,7 +66,7 @@
  * - A universal copy stored a zone away from a carrier's row of the scan,
  *   before a fix read the provider's clock right, goes with any check
  *   (`sharedScans`). So does one that shows the carrier scan's wall clock
- *   under another offset (ParcelsApp's UTC for Maersk eCommerce's US
+ *   under another offset (a provider's UTC for Maersk eCommerce's US
  *   clocks), which the carrier's scan takes over when it is new.
  * - A stage change the sync stored at the time it saw it goes once a scan
  *   dates it, a scan new to the parcel taking its row over, and a new one a
@@ -384,7 +384,7 @@ const FIRST_STORED_SKEW_MS = 5 * 60 * 1_000;
  * under such an offset is read under the wrong one (USPS reads a label's wall clock in UTC or on
  * Pacific time depending on when it is read), and a carrier's later scan in the row's words is
  * the next one (DHL Express lists only a facility's latest "Processed at"), as is a provider's
- * later scan a zone shift from its own row (ParcelsApp lists only FedEx's latest "On the way").
+ * later scan a zone shift from its own row (one lists only FedEx's latest "On the way").
  */
 function pastFirstStored(scan: JsonObject, row: JsonObject): boolean {
   const first = Date.parse(String(row.created_at ?? ''));
@@ -395,7 +395,7 @@ function pastFirstStored(scan: JsonObject, row: JsonObject): boolean {
 /**
  * `held` with each take-over in `reused` whose scan is past when its row was first stored
  * (`pastFirstStored`), whichever rule matched them: nothing is scanned after Peek stored it, so the
- * scan's clock is the misread one and the row keeps its time (ParcelsApp's USPS label at its UTC
+ * scan's clock is the misread one and the row keeps its time (a provider's USPS label at its UTC
  * instant, which USPS's own label row read on the facility's clock would move later). The take-overs
  * of a carrier re-dating its scan (`retimedScans`) are left out of `reused`: they move on purpose.
  * So does a row whose clock says more than the scan's day (`clockedThatDay`): BRT's page dates by its day the round
@@ -856,7 +856,7 @@ function dayAlone(row: JsonObject): boolean {
 
 /**
  * The same wording, or one with a further sentence after it (GOFO's support
- * line) or before it (ParcelsApp's heading for an Ecoscooting scan), or a
+ * line) or before it (a provider's heading for an Ecoscooting scan), or a
  * detail after an arrow (17TRACK's "Arrived at USPS Facility -> Your item…").
  */
 function sameWording(left: string, right: string): boolean {
@@ -870,7 +870,7 @@ function sameWording(left: string, right: string): boolean {
 
 /**
  * Two rows in the same wording (`sameWording`), once the place one of them adds after a comma is left out:
- * ParcelsApp's "Shipping Label Created, Example Town, ST 00000" is 17TRACK's bare label at that place.
+ * a provider's "Shipping Label Created, Example Town, ST 00000" is 17TRACK's bare label at that place.
  */
 function sameWords(left: JsonObject, right: JsonObject): boolean {
   const [first, second] = [wordingOf(left), wordingOf(right)];
@@ -881,7 +881,7 @@ function sameWords(left: JsonObject, right: JsonObject): boolean {
 
 /**
  * Whether one wording opens with every word of the other, whatever the punctuation:
- * ParcelsApp's "Colis retardé durant l'acheminement. Livraison reportée…" and
+ * a provider's "Colis retardé durant l'acheminement. Livraison reportée…" and
  * Chronopost's "Colis retardé durant l'acheminement".
  */
 function opensAlike(left: JsonObject, right: JsonObject): boolean {
@@ -899,7 +899,7 @@ function openingAlike(scan: JsonObject, rows: readonly JsonObject[]): JsonObject
 
 /**
  * Two times of one second or minute, one of them that whole second or minute:
- * a source that keeps only seconds (ParcelsApp's copy of Nova Poshta's
+ * a source that keeps only seconds (a relay's copy of Nova Poshta's
  * milliseconds) or only minutes.
  */
 function sameTruncated(left: number, right: number): boolean {
@@ -1052,7 +1052,7 @@ export function placeWithin(row: JsonObject, other: JsonObject): boolean {
 
 /**
  * Two scans' places that conflict (`placesConflict`), unless the gazetteer finds both in one
- * town: ParcelsApp's English for Poczta Polska's "Sortownia Warszawa" names no other place.
+ * town: a provider's English for Poczta Polska's "Sortownia Warszawa" names no other place.
  */
 export function placesApart(row: JsonObject, other: JsonObject): boolean {
   if (!placesConflict(placeWords(row), placeWords(other))) return false;
@@ -1062,7 +1062,7 @@ export function placesApart(row: JsonObject, other: JsonObject): boolean {
 
 /**
  * A provider's copy that shows a carrier's scan on the scan's wall clock under another offset, to
- * the minute, in any wording (ParcelsApp gave Maersk eCommerce's US scans their wall clock as UTC,
+ * the minute, in any wording (one gave Maersk eCommerce's US scans their wall clock as UTC,
  * in words and places of its own), with stages and codes that agree and places that do not conflict.
  */
 function readsWallClock(copy: JsonObject, scan: JsonObject): boolean {
@@ -1177,7 +1177,7 @@ function learnedShift(
  * The shift most of a provider's scans show from another provider's rows that are alike, in whole
  * quarter hours up to 14 h (`zoneShift`), as `learnedShift` reads it, more instants than meet a row
  * at their own. One of the two reads the parcel's clock in another zone, in wording and places of its
- * own: 17TRACK read a Dutch post's summer time as London's, ParcelsApp China Post's as UTC. Null when
+ * own: 17TRACK read a Dutch post's summer time as London's, another provider China Post's as UTC. Null when
  * no shift stands out.
  */
 function providerShift(scans: readonly JsonObject[], rows: readonly JsonObject[]): LearnedShift | null {
@@ -1554,7 +1554,7 @@ function addsToWording(longer: string, shorter: string): boolean {
  * provider's copy and a carrier's scan meet, one to the minute and the other
  * to the second, or both in one second, one of them to the whole second, in
  * any stage and from no conflicting place (FedEx's own wording of a scan a
- * provider copied, 17TRACK's seconds on Shiprocket's minutes, ParcelsApp's
+ * provider copied, 17TRACK's seconds on Shiprocket's minutes, a provider's
  * whole second of CTT Express's milliseconds); a universal row that names no
  * provider is a carrier's there for a provider's copy (FedEx's scans a
  * universal lookup gave in FedEx's codes). The `relaying` carrier, the one
@@ -1570,10 +1570,10 @@ function addsToWording(longer: string, shorter: string): boolean {
  * (`sameOfDay`). Of
  * several rows in other wording there, the one whose wording opens with every
  * word of the scan's, or the scan's with every word of its, is the match
- * (ParcelsApp dates two Chronopost scans to one minute, and adds the reason
+ * (one dates two Chronopost scans to one minute, and adds the reason
  * after "Colis retardé durant l'acheminement"). When none does, as many new
  * scans of one source (and provider) as such rows pair with them from the
- * oldest, if each pair's stages agree (ParcelsApp's English copies of two
+ * oldest, if each pair's stages agree (the English copies of two
  * Austrian Post scans of one minute). Failing that, a provider's copy matches
  * another provider's row in the same wording, in a stage that agrees and from
  * no conflicting place, one of them a whole minute and the other less than a
@@ -1582,7 +1582,7 @@ function addsToWording(longer: string, shorter: string): boolean {
  * whole number of quarter hours up to 14 h away: the same scan read in the
  * wrong zone, a copy compared to the minute of a carrier's scan in whole
  * minutes (17TRACK's seconds on USPS's minute). Wording followed by its place after a comma is the same
- * wording in each of these (ParcelsApp's USPS label, 17TRACK's bare one). Failing that, a carrier's row for a universal scan, or a
+ * wording in each of these (a provider's USPS label, 17TRACK's bare one). Failing that, a carrier's row for a universal scan, or a
  * universal row for a carrier's scan, at least an hour away matches in any
  * wording when the stages agree and the time has seconds other than zero: a provider whose clock is
  * off by a zone's offset from UTC. Times to the minute fall whole quarter
@@ -1605,11 +1605,11 @@ function addsToWording(longer: string, shorter: string): boolean {
  * is stored at another instant is left out too: a carrier's scan has taken that row over and corrected
  * its time. So is one whose own row a carrier's scan took over at its instant in other words or at
  * another place, so the row keeps the carrier's words instead of switching with each source that
- * answers (ParcelsApp's copies of FedEx's scans while FedEx's own lookup is challenged).
+ * answers (a relay's copies of FedEx's scans while FedEx's own lookup is challenged).
  *
  * At each instant of the batch's classified carrier scans, every other
  * universal row from no conflicting place copies one of them, in whatever
- * stage it reads it: a provider that reads a scan twice (Speedaf's ParcelsApp
+ * stage it reads it: a provider that reads a scan twice (one of Speedaf's in two
  * rows), two providers that each copied it (InPost), or one that reads it as
  * another stage (17TRACK's exception for UPS's out for delivery). A scan
  * that matched no row takes one over, in its own stage when one is, and the
@@ -1731,7 +1731,7 @@ export function sharedScans(
     && (readers.has(providerOf(copy)) || opensAlike(copy, scan));
   /**
    * The rows another source wrote in a scan's minute that may hold it in other wording, and any stage: a
-   * provider's copy and a carrier's scan, one of them to the minute, or both in one second (ParcelsApp's whole
+   * provider's copy and a carrier's scan, one of them to the minute, or both in one second (a provider's whole
    * second of CTT Express's milliseconds), with no row at the scan's own instant. A universal row that names
    * no provider is a carrier's for a provider's copy (FedEx's scans a universal lookup gave in FedEx's codes). An
    * earlier carrier's relay of a delivery scan (India Post's to the minute, Nova Poshta's) is no such pair.
@@ -1760,7 +1760,7 @@ export function sharedScans(
   /**
    * Of several such rows in none of the scans' words, the one in the scan's place when the new scans of its
    * source (and provider) that the same rows could hold are as many, both taken from the oldest, and the stages
-   * of each pair agree: ParcelsApp's English copies of two Austrian Post scans of one minute, dated to that minute.
+   * of each pair agree: the English copies of two Austrian Post scans of one minute, dated to that minute.
    */
   const candidatesByEvent = new Map(pending.map(event => [event, restagedOf(event)]));
   const peersByGroup = new Map<string, JsonObject[]>();
@@ -1804,7 +1804,7 @@ export function sharedScans(
         && !dayAlone(row) && nextMinute(at, instantOf(row)) && !shown.has(instantOf(row)) && sameWords(row, event)
         && stagesAgree(stageOf(row), stageOf(event)) && !placesApart(event, row));
     // A scan of the provider's own row dated past when the row was first stored is its next scan, not the row on a
-    // corrected clock: ParcelsApp lists only FedEx's latest "On the way", 13 h after the one it replaced. So is a
+    // corrected clock: one provider lists only FedEx's latest "On the way", 13 h after the one it replaced. So is a
     // carrier's scan past when a provider's copy was stored, unless one shows the other's wall clock under another
     // offset (USPS's label, read on UTC or on Pacific time): no provider copies a scan before it happens.
     const apart = occupied.has(at) ? [] : eligible.filter((row) => !shown.has(instantOf(row)) && !placesApart(event, row)
@@ -1844,7 +1844,7 @@ export function sharedScans(
     // Either way round: a copy that states the offset of the carrier's scan it meets, or the scan of a stored copy's.
     const restated = offset && (sourceOf(id) === UNIVERSAL ? restates(scan, row) : sourceOf(rowId) === UNIVERSAL && restates(row, scan));
     // The provider's own row of a scan it gave in words no release classified then, which a fix now reads as a stage
-    // (ParcelsApp's Russian Post delivery): the row takes it rather than staying pending beside the parcel's stage.
+    // (a relayed Russian Post delivery): the row takes it rather than staying pending beside the parcel's stage.
     const classified = instantOf(scan) === instantOf(row) && followsClock(row, scan) && stageOf(row) === 'pending'
       && !['', 'pending'].includes(stageOf(scan)) && !placesApart(scan, row);
     // A carrier's scan takes the provider's copy over, on its own clock, unless the copy in its minute or second tells more.
@@ -1928,7 +1928,7 @@ export function sharedScans(
   }
   // A provider's copy to the whole minute of the one scan a carrier holds or answers in that minute, in a stage that
   // agrees, from no conflicting place and with no row at the copy's own instant, repeats that scan when no other copy
-  // of the provider's meets it: ParcelsApp's "Departed country of origin" of 23:11 beside Royal Mail's "Item Leaving the
+  // of the provider's meets it: a "Departed country of origin" of 23:11 beside Royal Mail's "Item Leaving the
   // UK" of 23:11:14 in the check that answered both, where the batch shows the carrier's row and so pairs it with no
   // copy above. An earlier carrier's relay is no such scan.
   const minuteScans = [...new Map([...held, ...events.filter((event) => heldByCarrier(event) && !observedOnly(event))]
@@ -2002,7 +2002,7 @@ export function sharedScans(
   }
   // A provider's copy of a carrier's row stored before a fix read the provider's clock right goes,
   // and the provider's copies at that time stay out: one a whole number of hours away in the same
-  // wording and place (ParcelsApp's copy of UPS's customs scan, 11 h late), or one at the shift in
+  // wording and place (a copy of UPS's customs scan, 11 h late), or one at the shift in
   // whole quarter hours that most of the provider's copies of the parcel show, two at least, in
   // any wording or stage at the carrier row's place (17TRACK's copies of Shiprocket's scans, India's
   // clock read as US Eastern). Failing both, one on a carrier row's wall clock under another offset
@@ -2234,7 +2234,7 @@ function withoutPostcode(place: string): string {
 /**
  * Whether a universal provider's copy dated by its day alone tells a carrier's timed scan: the
  * same stage, the scan's place or that place without its postcode, codes that agree, the scan's
- * words (`sameWording`) or those words followed by the copy's place (ParcelsApp's "Departed
+ * words (`sameWording`) or those words followed by the copy's place (a provider's "Departed
  * Shipping Partner Facility, Example Town, CA"), and the scan's instant on the copy's day, on the
  * clock the scan states or on its carrier's home clock, where the sync starts a carrier's day.
  */
@@ -2380,7 +2380,7 @@ export function datedObservations(
     const scan = matching.length === 1 ? identity(matching[0]!) : '';
     if (scan && claims.get(scan) === 1 && !dated.reused.has(scan)) dated.reused.set(scan, identity(row));
   }
-  // A universal provider's copy dated by its day alone (ParcelsApp's of a shipping partner's step under UPS, Ship24's
+  // A universal provider's copy dated by its day alone (one of a shipping partner's step under UPS, Ship24's
   // of ECMS's flights) is the carrier's own scan of that step with its time, from the batch or stored: the copy tells
   // that one scan, and the scan no other copy of the provider's. A scan new to the parcel takes the copy's row over,
   // as it takes over a copy at its instant (`sharedScans`); a copy of a scan the carrier holds already goes, or stays
@@ -2413,7 +2413,7 @@ export function datedObservations(
       && !matches.absorbed?.has(id)) dated.reused.set(scan, id);
     else dated.absorbed.add(id);
   }
-  // A copy dated by its day alone that tells none of those scans in its words (ParcelsApp's "picked up by the driver" for
+  // A copy dated by its day alone that tells none of those scans in its words (a "picked up by the driver" for
   // DPD's own pick-up scan, stored while the parcel had no carrier) would stand at the start of its day, before the scans
   // that hold its step (`coveredOnDay`). It goes, or stays out of the batch.
   // So does a copy that tells two of the carrier's scans, or one another of the provider's copies tells too.
@@ -2498,7 +2498,7 @@ const SIGHTING_LEEWAY_MS = 5 * MINUTE_MS;
 /**
  * Whether two places are named with no word in common, where a word may also
  * shorten another to its first letters (Swiss Post's "LON E ET BEA" office is
- * ParcelsApp's "LONDON BPI").
+ * a provider's "LONDON BPI").
  */
 function placesDiffer(left: readonly string[], right: readonly string[]): boolean {
   const shortens = (short: string, long: string) => short.length >= 3 && long.startsWith(short);
@@ -2512,7 +2512,7 @@ function placesDiffer(left: readonly string[], right: readonly string[]): boolea
  * copy of a carrier's scan the sync could not tell from it (other wording, a
  * clock to the minute) counts at the scan's instant: one later in the scan's
  * minute (17TRACK adds seconds to USPS's minute), or a whole number of hours
- * up to 14 h later, the scan read in another zone (ParcelsApp reads a London
+ * up to 14 h later, the scan read in another zone (a provider reads a London
  * office's wall clock as UTC), with stages that agree and from no other place,
  * unless such a scan falls in the copy's own minute, or the same provider
  * copied that scan in its own minute. The latest such scan

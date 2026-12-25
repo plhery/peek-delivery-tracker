@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ChallengeError, InvalidInputError, RateLimitedError } from 'universal-parcel-scraper';
 import * as scraper from 'universal-parcel-scraper';
 import { UpstreamHttpError } from 'universal-parcel-scraper/node';
+import { askedProviders } from './providerPolicy';
 import { catalogRules, quietUntil, RoutingDeferred, routingState, TrackingRouter } from './trackingRouting';
 import type { JsonObject } from './types';
 import * as metrics from './metrics';
@@ -26,7 +27,7 @@ function setup(time = '2026-09-10T11:00:00.000Z') {
     acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: time }),
     finishTrackingProvider: vi.fn().mockResolvedValue(undefined),
   };
-  const router = () => new TrackingRouter({ direct, universal, health, now: () => now });
+  const router = () => new TrackingRouter({ direct, universal, health, now: () => now, providers: askedProviders() });
   return { direct, universal, health, router, advance: (ms: number) => { now = new Date(now.getTime() + ms); } };
 }
 async function missed(router: TrackingRouter, snapshot: JsonObject, scheduled = false): Promise<RoutingDeferred> {
@@ -35,13 +36,13 @@ async function missed(router: TrackingRouter, snapshot: JsonObject, scheduled = 
   throw new Error('Expected every source to fail');
 }
 afterEach(() => vi.restoreAllMocks());
-// These checks count La Poste and the providers its evidence named before Ordertracker joined them, whatever
-// release the app runs.
+// These checks count La Poste and the providers its evidence names: Ordertracker, 17TRACK and Ship24, whatever release
+// the app runs.
 beforeEach(() => {
   const plan = scraper.universalPlan;
   vi.spyOn(scraper, 'universalPlan').mockImplementation((options) => {
     const planned = plan(options);
-    return { ...planned, sources: planned.sources.filter((source) => String(source) !== 'Ordertracker') };
+    return { ...planned, sources: planned.sources.filter((source) => ['Ordertracker', '17TRACK', 'Ship24', 'Track123', 'Postal Ninja'].includes(source)) };
   });
 });
 
@@ -81,7 +82,7 @@ it.each([
 
 it.each([0, 1, 2])('leaves a streak of %s unchanged when no source is contacted', async (streak) => {
   const run = setup();
-  const failures = Object.fromEntries(['la-poste', 'ParcelsApp', 'Ship24', '17TRACK'].map(source => [source,
+  const failures = Object.fromEntries(['la-poste', 'Ordertracker', 'Ship24', '17TRACK'].map(source => [source,
     { count: 1, kind: 'transport', retry_at: '2026-09-10T13:00:00Z' }]));
   expect(await missed(run.router(), parcel({ consecutive_failures: streak, failures })))
     .toMatchObject({ stale: streak >= 2, attempted: 0, routing: { consecutive_failures: streak } });
@@ -256,7 +257,7 @@ describe('the carrier that answers for a parcel failing in passing', () => {
   it.each([
     ['a refresh by hand', {}, false],
     ['a parcel out for delivery', { current_stage: 'out_for_delivery' }, true],
-    ['a parcel a provider answers for', { carrier_data: { tracking_provider: 'ParcelsApp' } }, true],
+    ['a parcel a provider answers for', { carrier_data: { tracking_provider: 'Ordertracker' } }, true],
   ])('asks the providers at once on %s', async (_name, values, scheduled) => {
     const run = setup('2026-09-10T10:20:00.000Z');
     await missed(run.router(), answered({}, values), scheduled);
@@ -275,7 +276,7 @@ describe('the carrier that answers for a parcel failing in passing', () => {
 describe('a check every source sits out', () => {
   const waiting = (turns: Record<string, string>, kind = 'no_history') => Object.fromEntries(Object.entries(turns)
     .map(([source, retry]) => [source, { count: 3, kind, retry_at: retry }]));
-  const turns = { 'la-poste': '2026-09-10T15:00:00Z', ParcelsApp: '2026-09-10T17:00:00Z', Ship24: '2026-09-11T11:00:00Z', '17TRACK': '2026-09-10T14:30:00Z' };
+  const turns = { 'la-poste': '2026-09-10T15:00:00Z', Ordertracker: '2026-09-10T17:00:00Z', Ship24: '2026-09-11T11:00:00Z', '17TRACK': '2026-09-10T14:30:00Z' };
 
   it('holds the scheduled checks until the earliest turn, a day at most', async () => {
     const run = setup();
@@ -304,7 +305,7 @@ describe('a check every source sits out', () => {
   ])('counts the filed carrier\'s turn after %s, and no provider waiting for a postcode the parcel lacks', async (_, carrier: JsonObject) => {
     const run = setup();
     const failures = { ...waiting({ Ship24: '2026-09-10T16:00:00Z', '17TRACK': '2026-09-10T16:00:00Z' }),
-      ...waiting({ ParcelsApp: '2026-09-10T10:00:00Z' }, 'input_required'), ...carrier.failures as JsonObject };
+      ...waiting({ Ordertracker: '2026-09-10T10:00:00Z' }, 'input_required'), ...carrier.failures as JsonObject };
     const held = await missed(run.router(), parcel({ rules: catalogRules(), ...carrier, failures }), true);
     expect(held).toMatchObject({ attempted: 0, routing: { quiet_until: '2026-09-10T13:00:00.000Z' } });
     expect(run.direct).not.toHaveBeenCalled();
@@ -336,12 +337,12 @@ describe('a check every source sits out', () => {
     // A FedEx parcel no source has answered for two days: FedEx's own lookup cannot place the
     // number and every provider waits after finding nothing. Releases come between the checks.
     const run = setup();
-    const router = new TrackingRouter({ direct: run.direct, universal: run.universal, health: run.health,
+    const router = new TrackingRouter({ direct: run.direct, universal: run.universal, health: run.health, providers: askedProviders(),
       now: () => new Date('2026-09-10T11:00:00.000Z'), enablePostalNinja: true, enableTrack123: true });
     const failures = {
       fedex: { count: 12, kind: 'transport', user_error: 'carrier:indeterminate', retry_at: '2026-09-10T15:00:00Z' },
-      ...Object.fromEntries(Object.entries({ ParcelsApp: '2026-09-10T15:00:00Z', Track123: '2026-09-10T14:00:00Z',
-        '17TRACK': '2026-09-10T16:00:00Z', 'Postal Ninja': '2026-09-10T16:00:00Z', Ordertracker: '2026-09-10T16:00:00Z' })
+      ...Object.fromEntries(Object.entries({ Ordertracker: '2026-09-10T15:00:00Z', Track123: '2026-09-10T14:00:00Z',
+        '17TRACK': '2026-09-10T16:00:00Z', 'Postal Ninja': '2026-09-10T16:00:00Z' })
         .map(([source, retry]) => [source, { count: 12, kind: 'no_history', retry_at: retry }])),
       Ship24: { count: 3, kind: 'not_found', retry_at: '2026-09-11T09:00:00Z' },
     };
@@ -361,7 +362,7 @@ it.each([
   ['the number alone', {}, {}, [1, 2, 4, 24, 24]],
   ['the number with a postcode', { dpd_postcode: '75001' }, {}, [1, 2, 4, 6, 6]],
   // Its first refusal after five checks that found nothing waits as long as a sixth failure in a row.
-  ['the number after finding nothing for it', {}, { failures: { ParcelsApp: { count: 5, kind: 'no_history', retry_at: '2026-09-10T11:00:00Z' } } },
+  ['the number after finding nothing for it', {}, { failures: { Ship24: { count: 5, kind: 'no_history', retry_at: '2026-09-10T11:00:00Z' } } },
     [6, 24]],
 ])('backs a provider off to a day after it refused %s again', async (_, input: JsonObject, earlier: JsonObject, hours) => {
   const run = setup();
@@ -373,7 +374,7 @@ it.each([
     const snapshot = { ...parcel({ configured_carrier: 'unknown', last_success_at: undefined, ...routing }), carrier: 'unknown',
       current_stage: 'pending', ...input };
     routing = (await missed(run.router(), snapshot)).routing;
-    const failure = (routing.failures as Record<string, { kind: string; retry_at: string }>).ParcelsApp!;
+    const failure = (routing.failures as Record<string, { kind: string; retry_at: string }>).Ship24!;
     expect(failure.kind).toBe('invalid_input');
     const wait = Date.parse(failure.retry_at) - at;
     waits.push(wait / HOUR);
@@ -529,7 +530,7 @@ describe('a new parcel whose own carrier refuses its first ask with a 429', () =
     expect(at(refreshed.routing)).toBeGreaterThanOrEqual(at(first.routing));
     run.advance(at(refreshed.routing) - FIRST - 5 * 60_000);
     const restEnd = at(refreshed.routing) + 2 * 60_000;
-    const resting = new TrackingRouter({ direct: run.direct, universal: run.universal, health: run.health,
+    const resting = new TrackingRouter({ direct: run.direct, universal: run.universal, health: run.health, providers: askedProviders(),
       now: () => new Date(at(refreshed.routing)), restsUntil: () => restEnd });
     const rested = await missed(resting, later(refreshed.routing), true);
     expect(run.direct).toHaveBeenCalledOnce();
@@ -560,11 +561,11 @@ describe('a refresh by hand of a parcel its carrier does not know yet', () => {
     last_synced_at: success, created_at: '2026-09-09T10:00:00.000Z',
     carrier_data: { routing: { version: 1, configured_carrier: carrier, rules: catalogRules(), consecutive_failures: 4,
       failures: { [carrier]: { count: 4, kind: 'not_found', retry_at: HELD, ...failure },
-        ...Object.fromEntries(['ParcelsApp', 'Ship24', '17TRACK', 'Track123', 'Postal Ninja'].map((source) => [source,
+        ...Object.fromEntries(['Ordertracker', 'Ship24', '17TRACK', 'Track123', 'Postal Ninja'].map((source) => [source,
           { count: 1, kind: 'not_found', retry_at: '2026-09-11T10:00:00.000Z' }])) } } },
   });
   const refresh = (run: ReturnType<typeof setup>, refreshed = true) => new TrackingRouter({
-    direct: run.direct, universal: run.universal, health: run.health, now: () => new Date('2026-09-10T11:00:00.000Z'), refreshed });
+    direct: run.direct, universal: run.universal, health: run.health, providers: askedProviders(), now: () => new Date('2026-09-10T11:00:00.000Z'), refreshed });
   const kept = (error: RoutingDeferred) => error.routing.failures['la-poste'];
 
   // DHL's lookup can open a browser, La Poste's never does.

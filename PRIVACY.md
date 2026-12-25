@@ -1,6 +1,6 @@
 # Peek privacy notice
 
-Effective: 24 December 2026
+Effective: 25 December 2026
 
 Peek follows parcels, on the web and in its iPhone and Android apps. This
 notice says what the official service at peektracker.com processes to do that.
@@ -225,11 +225,11 @@ signals there as on the website.
 To get a parcel's history, the service sends its tracking number to the
 carrier. When needed, it also asks other carriers the number could belong to, a
 carrier that takes the parcel over on its way, and universal tracking services
-such as ParcelsApp, Ship24, 17TRACK and the Universal Postal Union. The
+such as Ship24, 17TRACK and the Universal Postal Union. The
 carriers and services it can ask are listed in the open-source
 [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper).
-A postcode or private link you supply goes to the carrier it is for; ParcelsApp
-and 17TRACK also receive the postcode, and 17TRACK the parcel's carrier. In an
+A postcode or private link you supply goes to the carrier it is for; 17TRACK
+also receives the postcode and the parcel's carrier. In an
 account, when a check finds that an open parcel saved without a postcode is with
 a carrier that shows more with one, such as DPD, the service gives it, once, the
 delivery postcode you saved in Settings when that carrier takes it, otherwise the

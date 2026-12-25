@@ -175562,7 +175562,7 @@
         "properties": {
           "askedBy": {
             "type": "string",
-            "description": "Who asks: a tracking service, such as ParcelsApp, or a carrier's name."
+            "description": "Who asks: a tracking service, such as 17TRACK, or a carrier's name."
           },
           "carrierId": {
             "type": "string",
@@ -175570,7 +175570,7 @@
           },
           "says": {
             "type": "string",
-            "description": "What is asked and how to answer, in English, such as \"ParcelsApp needs the delivery postcode to look up this parcel.\""
+            "description": "What is asked and how to answer, in English, such as \"17TRACK needs the delivery postcode to look up this parcel.\""
           },
           "refused": {
             "type": "boolean",

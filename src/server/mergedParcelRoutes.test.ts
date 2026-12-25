@@ -108,7 +108,7 @@ it('changes the carrier of the parcel a stale id was merged into, and checks tha
 
   // A provider's input goes to the kept parcel too.
   vi.mocked(SupabaseUserClient.prototype.getPackage).mockResolvedValue({ ...kept, carrier: 'unknown',
-    carrier_data: { original_package_id: staleId, routing: { version: 1, provider_input_needed: { provider: 'ParcelsApp', field: 'dpdPostcode' } } } });
+    carrier_data: { original_package_id: staleId, routing: { version: 1, provider_input_needed: { provider: 'Ship24', field: 'dpdPostcode' } } } });
   const supplied = vi.spyOn(SupabaseUserClient.prototype, 'setProviderPostcode').mockResolvedValue(true);
   vi.spyOn(metrics, 'recordProviderInput').mockImplementation(() => undefined);
   expect((await call(changeCarrier, 'PATCH', { carrier: 'unknown', providerPostcode: '8000' }, staleId, '/carrier')).status).toBe(200);

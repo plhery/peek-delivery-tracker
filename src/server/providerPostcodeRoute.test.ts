@@ -7,7 +7,7 @@ import * as metrics from './metrics';
 vi.mock('./background', () => ({ wakeSyncWorker: vi.fn() }));
 const id = '55000000-0000-4000-a000-000000000002';
 const parcel = { id, tracking_number: '1234560891', carrier: 'unknown', tracking_url: null, dpd_postcode: null, archived_at: null,
-  carrier_data: { routing: { version: 1, provider_input_needed: { provider: 'ParcelsApp', field: 'dpdPostcode' } } } };
+  carrier_data: { routing: { version: 1, provider_input_needed: { provider: 'Ship24', field: 'dpdPostcode' } } } };
 const patch = (body: object) => PATCH(new NextRequest(`https://delivery.example/api/packages/${id}/carrier`, {
   method: 'PATCH', headers: { Authorization: 'Bearer synthetic-token', 'Content-Type': 'application/json' }, body: JSON.stringify(body),
 }), { params: Promise.resolve({ id }) });
@@ -22,7 +22,7 @@ beforeEach(() => {
   vi.spyOn(metrics, 'recordProviderInput').mockImplementation(() => undefined);
 });
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllEnvs(); });
-it.each(['ParcelsApp', '17TRACK'])('saves normalized %s input through the owner RPC and queues a fresh check without resetting the carrier', async provider => {
+it.each(['Ship24', '17TRACK'])('saves normalized %s input through the owner RPC and queues a fresh check without resetting the carrier', async provider => {
   vi.mocked(SupabaseUserClient.prototype.getPackage).mockResolvedValue({ ...parcel,
     carrier_data: { routing: { version: 1, provider_input_needed: { provider, field: 'dpdPostcode' } } } });
   expect((await patch({ carrier: 'unknown', providerPostcode: 'm5v 3l9' })).status).toBe(200);

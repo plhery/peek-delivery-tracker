@@ -380,8 +380,8 @@ it.each(['web', 'native'] as const)('records a provider\'s copy the timeline lea
   });
   const scans = [
     stored('sorted', 'posti', 'in_transit', '2026-10-08T13:20:00Z', '2026-10-08T13:30:00Z'),
-    stored('copy', 'unknown', 'in_transit', '2026-10-08T14:20:00Z', '2026-10-08T15:25:00Z', { universal_provider: 'ParcelsApp' }),
-    stored('out', 'unknown', 'out_for_delivery', '2026-10-08T15:20:00Z', '2026-10-08T15:25:00Z', { universal_provider: 'ParcelsApp' }),
+    stored('copy', 'unknown', 'in_transit', '2026-10-08T14:20:00Z', '2026-10-08T15:25:00Z', { universal_provider: 'Ordertracker' }),
+    stored('out', 'unknown', 'out_for_delivery', '2026-10-08T15:20:00Z', '2026-10-08T15:25:00Z', { universal_provider: 'Ordertracker' }),
   ];
   const copies = vi.mocked(client.providerCopyScans).mockResolvedValue([{
     id: 'pkg', carrier_data: { routing: { confirmed_carrier: 'posti' } }, tracking_events: scans,
@@ -784,9 +784,9 @@ it.each(['web', 'native'] as const)('announces two providers\' rows of one scan 
   vi.spyOn(client, 'updatePushSubscription').mockResolvedValue();
   vi.spyOn(client, 'updateNativePushDevice').mockResolvedValue();
   vi.spyOn(client, 'packageJoinTimes').mockResolvedValue(new Map([['pkg', '2026-11-01T08:00:00Z']]));
-  // Synthetic rows: ParcelsApp gives to the minute the scan 17TRACK gives to the second, each in its own check.
+  // Synthetic rows: Ordertracker gives to the minute the scan 17TRACK gives to the second, each in its own check.
   const scans = [
-    { id: 'minute', provider: 'ParcelsApp', occurredAt: '2026-11-05T12:02:00Z', created: '2026-11-05T12:05:00Z' },
+    { id: 'minute', provider: 'Ordertracker', occurredAt: '2026-11-05T12:02:00Z', created: '2026-11-05T12:05:00Z' },
     { id: 'second', provider: '17TRACK', occurredAt: '2026-11-05T12:02:26Z', created: '2026-11-05T12:20:00Z' },
     { id: 'next', provider: '17TRACK', occurredAt: '2026-11-05T12:10:00Z', created: '2026-11-05T12:20:00Z' },
   ] as const;

@@ -131,7 +131,7 @@
       "noDataState": "OK",
       "execErrState": "KeepLast",
       "summary": "A universal tracker refused the server five times or more in the last hour.",
-      "description": "tracking_provider_refused_total counts ParcelsApp's refused guest lookups (guest_refused), 17TRACK's verifications and rate limits (challenge, rate_limited) and blocks found (blocked). Each refusal already halves the provider's hourly limit for six hours (src/server/providerPolicy.ts), so refusals that go on mean the limit is still too high for it, or the provider changed. The dashboard's Universal providers row shows them by provider and reason, beside the requests against each allowance; lower the provider's limit rather than route around the refusal."
+      "description": "tracking_provider_refused_total counts 17TRACK's verifications and rate limits (challenge, rate_limited) and blocks found (blocked). Each refusal already halves the provider's hourly limit for six hours (src/server/providerPolicy.ts), so refusals that go on mean the limit is still too high for it, or the provider changed. The dashboard's Universal providers row shows them by provider and reason, beside the requests against each allowance; lower the provider's limit rather than route around the refusal."
     },
     {
       "uid": "peek-estimates-unread",

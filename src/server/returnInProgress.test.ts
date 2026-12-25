@@ -297,7 +297,7 @@ describe('what a notification says of a return', () => {
     vi.spyOn(client, 'providerCopyScans').mockResolvedValue([]);
     expect((await toAccount(told))?.title).toBe('Return in progress');
     asCopy({ id: 'p1', carrier: 'swiss-post', carrier_data: { routing: { confirmed_carrier: 'swiss-post' } },
-      tracking_events: [event(2, 'exception', 'swiss-post'), { ...event(3, 'failed_attempt', 'unknown'), description: 'Fixture scan 2', universal_provider: 'parcelsapp' }] });
+      tracking_events: [event(2, 'exception', 'swiss-post'), { ...event(3, 'failed_attempt', 'unknown'), description: 'Fixture scan 2', universal_provider: 'ship24' }] });
     expect(await toAccount(told)).toBeNull();
   });
 

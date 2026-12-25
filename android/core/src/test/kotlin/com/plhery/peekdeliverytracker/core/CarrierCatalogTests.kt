@@ -330,7 +330,6 @@ class CarrierCatalogTests {
         var parcel = parcel("TEST1234", "Test", CarrierId.Dhl, "2026-09-10T12:00:00Z")
         val providers = listOf(
             "17TRACK" to "https://t.17track.net/fr#nums=TEST1234",
-            "ParcelsApp" to "https://parcelsapp.com/fr/tracking/TEST1234",
             "Ship24" to "https://www.ship24.com/tracking?p=TEST1234",
             "UPU" to "https://globaltracktrace.ptc.post/gtt.web/Search.aspx",
             "Postal Ninja" to "https://postal.ninja/en/track",
@@ -918,7 +917,7 @@ class CarrierCatalogTests {
                 trackingNumber = number, carrier = CarrierId.Unknown, asked = asked,
                 providers = listOf(
                     TrackingProviderCheck(provider = "Ship24", outcome = TrackingProviderCheckOutcome.NoHistory),
-                    TrackingProviderCheck(provider = "ParcelsApp", outcome = TrackingProviderCheckOutcome.Unavailable),
+                    TrackingProviderCheck(provider = "17TRACK", outcome = TrackingProviderCheckOutcome.Unavailable),
                 ),
             ),
         )
@@ -1166,7 +1165,7 @@ class CarrierCatalogTests {
     @Test
     fun amazonLogisticsReplacesSavedFallbackLinks() {
         var parcel = parcel("FR3000000001", "Example", CarrierId.Unknown, "2026-09-10T12:00:00Z", syncStatus = SyncStatus.Error)
-        parcel = parcel.copy(carrierData = CarrierData(trackingProvider = "ParcelsApp"))
+        parcel = parcel.copy(carrierData = CarrierData(trackingProvider = "17TRACK"))
         parcel = parcel.copy(trackingUrl = "https://track.amazon.fr/tracking/FR3000000001")
         assertEquals(CarrierId.AmazonLogistics, parcel.activeTrackingCarrier)
         val link = catalog.trackingLinks(parcel, AppLanguage.Fr).first()
@@ -1728,7 +1727,7 @@ class CarrierCatalogTests {
         parcel = parcel.copy(
             carrier = CarrierId.Unknown,
             trackingNumber = "ZZ12345678900",
-            trackingUrl = "https://parcelsapp.com/fr/tracking/ZZ12345678900",
+            trackingUrl = "https://t.17track.net/fr#nums=ZZ12345678900",
         )
         // Brazilian Portuguese reads the catalog's Portuguese; Russian and Chinese their own name where it has one, else its
         // English, and its English site.
@@ -1736,14 +1735,14 @@ class CarrierCatalogTests {
         for ((language, name, site) in listOf(
             Triple(AppLanguage.Es, "Transportista desconocido", "es"),
             Triple(AppLanguage.Pt, "Transportadora desconhecida", "pt"),
-            Triple(AppLanguage.Pl, "Nieznany przewoźnik", "en"),
+            Triple(AppLanguage.Pl, "Nieznany przewoźnik", "pl"),
             Triple(AppLanguage.PtBr, "Transportadora desconhecida", "pt"),
             Triple(AppLanguage.Ru, names?.get("ru") ?: "Unknown carrier", "en"),
             Triple(AppLanguage.Zh, names?.get("zh") ?: "Unknown carrier", "en"),
         )) {
             assertEquals(name, catalog.info(CarrierId.Unknown, language = language).displayName)
             val url = catalog.trackingLinks(parcel, language).first().url
-            assertEquals("https://parcelsapp.com/$site/tracking/ZZ12345678900", url)
+            assertEquals("https://t.17track.net/$site#nums=ZZ12345678900", url)
         }
     }
 

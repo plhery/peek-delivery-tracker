@@ -9,43 +9,43 @@
  * wrote, at the minute of one of the carrier's scans, in that scan's stage
  * within 15 minutes or a whole number of hours up to 14 h away, within an hour
  * in the scan's words, alone or followed by the copy's place, or so worded up
- * to three hours before it at its place (ParcelsApp dates a USPS departure at
+ * to three hours before it at its place (one dates a USPS departure at
  * the time USPS first gave it, before USPS moved the departure on), up to a
  * day before a USPS departure, which USPS re-dates that far, at the minute the
  * carrier first gave a scan it re-dated since (`retimed_from`), in its stage
  * (17TRACK keeps a USPS departure at its first time, hours away), or in any stage
  * and words whole hours away to the second when that second is not a minute's
- * first (ParcelsApp reads ECMS's Japanese scans an hour off). A copy only
+ * first (a provider reads ECMS's Japanese scans an hour off). A copy only
  * whole hours from the carrier's scans shows the provider read them a zone
  * away, so its provider's other rows of that minute are copies too, in any
  * stage (Swiss Post dates a London office's scans on Swiss time, and
- * ParcelsApp tells the departure twice). So is the provider's twin of a copy,
- * in its words, place and stage whole hours from it (ParcelsApp tells a
+ * a provider tells the departure twice). So is the provider's twin of a copy,
+ * in its words, place and stage whole hours from it (one tells a
  * Chilean posting on the right clock and again on Chile's wall clock read as
  * UTC), and its row whole hours from a carrier's scan, in any stage and at
  * any place, by the shift another of its copies shows (17TRACK's export-unit
  * scan, read as information received, beside its departure three hours early;
- * ParcelsApp's airport scans by the shift of its copy at a delivery depot);
+ * a provider's airport scans by the shift of its copy at a delivery depot);
  * the provider's other rows of their minute are copies too. A carrier's
  * scan dated by its day, on a wall clock in no zone (YunExpress's), has no
  * instant to compare: a copy whose time shows that wall clock whole quarter
  * hours away up to 14 h, in its words and stage (or none), or at its second
  * when that is not a minute's first, is left out, and so is a copy at the wall
- * clock read as UTC, to the second, in its stage (ParcelsApp's reworded
+ * clock read as UTC, to the second, in its stage (a provider's reworded
  * MailAmericas scans). Of a scan dated by its day alone, with no time of day,
  * a copy in its words and stage (or none) at the start of that day on the
  * copy's own wall clock is left out: the provider knew the day alone too
  * (Track123's copy of FedEx's pickup). The other way round, a provider's rows
  * dated by their day alone, in a stage the carrier scanned that day with a time
  * of day, are copies when the carrier's scans of that stage that day are as
- * many or more (ParcelsApp gives Japan Post's posting and export steps their
+ * many or more (one gives Japan Post's posting and export steps their
  * day alone). A provider can also date a scan when it reached its source, hours
  * after the carrier did: its row in the scan's stage and words, with or without
  * the comment the carrier adds to them in brackets, up to a day later (three
  * days for a customs step, two for a problem, 12 hours for a delivery round, as
  * the next day's is another one) is that scan's copy, one to one, when no other
  * row of the provider tells the scan and neither place denies it, or whatever
- * the places once the provider tells three of the parcel's scans so (ParcelsApp
+ * the places once the provider tells three of the parcel's scans so (one
  * dates SkyPostal's scans at the hub that sent them on). A provider's step the
  * carrier never shows, such as another leg's scans, stays.
  * Push leaves the copies unannounced too (push.ts).
@@ -178,7 +178,7 @@ function dayAlone(event: JsonObject): string | null {
 /**
  * Whether `copy` tells a scan its carrier dated by its day alone, in its words and stage (or none), by that day alone
  * or at its start on the copy's own wall clock: the provider knew the day alone too (Track123's copy of FedEx's
- * pickup, ParcelsApp's of USPS's label).
+ * pickup, a provider's of USPS's label).
  */
 function startsScanDay(copy: JsonObject, scan: JsonObject): boolean {
   const day = dayAlone(scan);
@@ -210,7 +210,7 @@ function inScanWords(copy: JsonObject, scan: JsonObject): boolean {
   return scan.stage === 'registered' || scanWords(copy, scan);
 }
 
-/** Whether `copy` names `scan`'s place, as the scan does or without what follows it (ParcelsApp leaves out USPS's postcode). */
+/** Whether `copy` names `scan`'s place, as the scan does or without what follows it (a provider leaves out USPS's postcode). */
 function atScanPlace(copy: JsonObject, scan: JsonObject): boolean {
   const [named, own] = [place(copy), place(scan)];
   return named !== '' && (own === named || own.startsWith(`${named} `));
@@ -356,7 +356,7 @@ export function providerCopyScans(row: JsonObject): Map<string, Set<string>> {
     if (providerOnly(event) && repeated && !copied.has(String(event.id))) copied.set(String(event.id), repeated);
   }
   // A provider's rows dated by their day alone repeat the carrier's scans with a time of day in their stage that day
-  // when those are as many or more: the provider gave the carrier's steps their day alone (ParcelsApp's copies of
+  // when those are as many or more: the provider gave the carrier's steps their day alone (as in copies of
   // Japan Post's posting and export steps). Its row in a stage the carrier did not scan that day stays.
   const scannedOn = new Map<string, JsonObject[]>();
   for (const scan of own) {

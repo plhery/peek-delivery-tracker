@@ -26,13 +26,11 @@ import type { AdapterRegistry, Recognition, TrackingContext } from 'universal-pa
 import { trackCarrier } from 'universal-parcel-scraper/node';
 import { airportTimeZone, carrierHomeZone, dateLocalClocks, locatePlace, placeTimeZone } from 'universal-parcel-scraper/places';
 import type { StepRecord, StepRecorder } from 'universal-parcel-scraper/node';
-import { createAdapterRegistry, universalAdapterEnvironment } from './adapterRegistry';
-import { stoppable, stoppableEnvironment, withinSignal } from './stoppedLookup';
+import { createAdapterRegistry, hostAdapterEnvironment } from './adapterRegistry';
 import { amazonAccountMessage } from './amazonGuide';
 import { normalizedLookupCountry } from './lookupCountry';
 import { preflightInputNeeded, takePreflightHistory } from './trackingPreflight';
 import { loadProviderCoverage, observedCoverage } from './providerCoverage';
-import { providerMisses } from './providerMisses';
 import { providerRefusals } from './providerRefusals';
 import { refusesNumber } from './numberRefusal';
 import { recognizeBrowser, takeBrowserHistory } from './browserRecognition';
@@ -55,7 +53,7 @@ import {
 import type { DeliveryEmailService } from './email/deliveryEmails';
 import { PushDispatchError, type CompositePushNotificationService, type PushChannel, type PushSummary } from './push';
 import { LIST_REFRESH_PRIORITY, READER_SYNC_REASONS, REDETECTION_PAGE, SCHEDULED_SYNC_PRIORITY, STORED_EVENT_IDENTITIES, SupabaseError, SyncJobLeaseLost, type SupabaseServiceClient, type Waiting } from './supabase';
-import { providerAllowed } from './providerPolicy';
+import { askedProviders, providerAllowed } from './providerPolicy';
 import { personalIdNumber } from './cpfNumbers';
 import { CheckHolds, type CheckHold } from './checkHolds';
 import { clockDay, datedObservations, dayScanFirstRead, newestScanDay, filledPlaceholders, handedOverTwins, heldPastFirstStored, misdatedCopies, placelessScans, providerEventId, requalifiedPlaces, restatedIdentities, restatedMinutes, retimedScans, rewordedScans, rezonedScans, sameDayScans, sameInstantIdentities, scanDay, sharedNetworkCopies, sharedScans, storedTwins, strippedMarkup, relayedScans, supersededSnapshots, UNIVERSAL_PROVIDER, unnamedRowCarrier, UNWORDED_STEP, withHeldClocks, withIdentities, withoutCopyDrift, withStatedClocks } from './eventIdentity';
@@ -914,7 +912,7 @@ function lastActivity(parcel: JsonObject): number | null {
 
 /**
  * Whether the summary a parcel shows came from its carrier's own adapter, not
- * from a universal provider (17TRACK, ParcelsApp and the like): those mark
+ * from a universal provider (17TRACK, Ship24 and the like): those mark
  * their answers with `tracking_provider`, and the next answer replaces it.
  */
 function answeredByCarrier(parcel: JsonObject): boolean {
@@ -1205,13 +1203,14 @@ function checkKeys(parcel: JsonObject, background: boolean): string[] {
     carriers: [carrier], trackingNumber: number, background, observed: observedCoverage(carrier),
     enableTrack123: true, enablePostalNinja: process.env.TRACKING_ENABLE_POSTAL_NINJA === 'true',
   }).sources;
-  const provider = [routing.preferred_provider, data.tracking_provider].find((value) => typeof value === 'string' && value !== '')
-    ?? plan?.[0];
+  const asked = askedProviders();
+  const allowed = plan?.filter((source) => providerAllowed(source, asked));
+  const provider = [routing.preferred_provider, data.tracking_provider].find((value) => typeof value === 'string' && value !== ''
+    && providerAllowed(value, asked)) ?? allowed?.[0];
   // With an explicit allowlist the router can rotate among eligible sources. Hold them
   // across the whole provider-only check, including any fallback it may need.
-  const setting = process.env.TRACKING_UNIVERSAL_PROVIDERS;
-  const reserved = setting?.trim() && plan ? plan.filter((source) => providerAllowed(source, setting))
-    : typeof provider === 'string' && providerAllowed(provider, setting) ? [provider] : [];
+  const reserved = process.env.TRACKING_UNIVERSAL_PROVIDERS?.trim() && allowed ? allowed
+    : typeof provider === 'string' ? [provider] : [];
   // A parcel handed over to another carrier, or whose earlier leg answered last, asks that carrier too.
   const active = typeof data.active_tracking_carrier === 'string' && directCarrier(data.active_tracking_carrier)
     ? data.active_tracking_carrier : undefined;
@@ -1690,8 +1689,7 @@ export function isOpenedParcelSyncDue(parcel: JsonObject, now: Date): boolean {
 }
 
 export interface TrackingAdapter {
-  /** `stop` ends the call, once another provider answered first. */
-  fetchUniversal?(source: UniversalSource, trackingNumber: string, timeoutMs: number, dpdPostcode?: string | null, timezone?: string | null, carrier?: string | null, stop?: AbortSignal): Promise<CarrierResult>;
+  fetchUniversal?(source: UniversalSource, trackingNumber: string, timeoutMs: number, dpdPostcode?: string | null, timezone?: string | null, carrier?: string | null): Promise<CarrierResult>;
   /** A carrier's cheap check of whether it knows a number (carrier.json `tracking.recognition`). */
   recognize?(carrierId: string, trackingNumber: string, context?: TrackingContext): Promise<Recognition>;
   recognizeBrowser?(carrierId: string, trackingNumber: string, context?: TrackingContext, previousError?: unknown): Promise<Recognition>;
@@ -1723,15 +1721,14 @@ export const CARRIER_LOOKUP_BUDGET_MS: Readonly<Partial<Record<string, number>>>
 
 export class CarrierTrackingAdapter implements TrackingAdapter {
   constructor(
-    readonly universal = new UniversalTracker({ environment: stoppableEnvironment(universalAdapterEnvironment()), providers: ['Track123', ...UNIVERSAL_SOURCES] }),
+    readonly universal = new UniversalTracker({ environment: hostAdapterEnvironment(), providers: ['Track123', ...UNIVERSAL_SOURCES] }),
     readonly registry: AdapterRegistry = createAdapterRegistry(),
     readonly recorder: StepRecorder = hostStepRecorder(),
   ) {}
 
-  async fetchUniversal(source: UniversalSource, trackingNumber: string, timeoutMs: number, dpdPostcode?: string | null, timezone?: string | null, carrier?: string | null, stop?: AbortSignal): Promise<CarrierResult> {
-    // No country hint: providers are sent no country. The timeout bounds the call, and `stop` ends it.
-    const call = () => this.universal.fetchSource(source, trackingNumber, timeoutMs, dpdPostcode ?? null, timezone ?? null, stop, null, carrier ?? null);
-    return stop ? withinSignal(stoppable(stop, call), stop) : call();
+  async fetchUniversal(source: UniversalSource, trackingNumber: string, timeoutMs: number, dpdPostcode?: string | null, timezone?: string | null, carrier?: string | null): Promise<CarrierResult> {
+    // No signal or country hint: the timeout bounds the call, and providers are sent no country.
+    return this.universal.fetchSource(source, trackingNumber, timeoutMs, dpdPostcode ?? null, timezone ?? null, undefined, null, carrier ?? null);
   }
 
   async recognize(carrierId: string, trackingNumber: string, context?: TrackingContext): Promise<Recognition> {
@@ -2557,7 +2554,7 @@ export function shownScanText(summary: unknown, stage: string, rows: readonly Js
  * already moved (Poczta Polska's posting scan in the minute 4PX hands the parcel over). So does
  * the parcel's own carrier after another carrier's scans held the stage (Swiss Post's posting
  * scan once AliExpress's leg left the transit country), a universal provider's rows of no named
- * carrier among them (Evri's acceptance after the earlier leg ParcelsApp told). That is no step back. One the
+ * carrier among them (Evri's acceptance after the earlier leg a provider told). That is no step back. One the
  * partner's own rows had passed before its newest announcement or acceptance is, as is one on a
  * parcel loaded without its rows. The partner's scans after it are its leg going on, as when its
  * first answer brings its acceptance and the next receipt (Royal Mail after JS Express).
@@ -3847,11 +3844,11 @@ export class TrackingSyncService {
             handoff: (candidate, carrier, origin) => this.fetchResult(withSavedProbe(candidate), carrier, checks, askedFor(context),
               lookupCountry, keep, origin),
             failedAtPartner: (error) => partnerErrors.has(error),
-            universal: (source, number, timeout, postcode, timezone, carrier, ...stop) => once(universalLookupKey(source, number, postcode, timezone, carrier),
-              () => this.adapter.fetchUniversal!(source, number, timeout, postcode, timezone, carrier, ...stop)),
+            universal: (source, number, timeout, postcode, timezone, carrier) => once(universalLookupKey(source, number, postcode, timezone, carrier),
+              () => this.adapter.fetchUniversal!(source, number, timeout, postcode, timezone, carrier)),
             ...(checks ? { reusedUniversal: (source: UniversalSource, number: string, postcode: string | null, timezone: string | null, carrier: string | null) =>
               checks.reuse<CarrierResult>(universalLookupKey(source, number, postcode, timezone, carrier)) } : {}),
-            health: this.client, now: this.now, refusals: providerRefusals, misses: providerMisses, observed: observedCoverage,
+            health: this.client, now: this.now, refusals: providerRefusals, observed: observedCoverage,
             askedElsewhere: probeAsked, onAsk: (carrier: string) => { routerAsks.set(carrier, this.now().getTime()); },
             // Only a scheduled check leaves a carrier resting from a spell of refusals: a release's re-check reads it.
             ...(scheduledCheck(context) ? { restsUntil: (carrier: string) => {
@@ -3876,7 +3873,7 @@ export class TrackingSyncService {
               once(recognitionKey('browser', carrier, number), () => this.adapter.recognizeBrowser!(carrier, number, context, previousError)) } : {}),
             enablePostalNinja: process.env.TRACKING_ENABLE_POSTAL_NINJA === 'true',
             enableTrack123: true,
-            providers: process.env.TRACKING_UNIVERSAL_PROVIDERS,
+            providers: askedProviders(),
             refreshed: context.trigger === 'refresh',
           }).fetch(subject, !askedFor(context), context.signal, addition, sparse)
           : await this.fetchResult(subject, carrierId, checks, askedFor(context), lookupCountry, keep));
@@ -3995,8 +3992,8 @@ export class TrackingSyncService {
           result: Object.fromEntries(Object.entries(fetched.result).filter(([key]) => !HANDED_OVER_FROM.includes(key))) as CarrierResult };
       }
       ({ result, sourceCarrierId } = fetched);
-      // A universal provider keeps a scan it can't place on its wall clock alone (`local_time`), as Ship24 and ParcelsApp
-      // do most of a history for a number filed under no carrier: such a scan is dated on the zone the scraper deduces,
+      // A universal provider keeps a scan it can't place on its wall clock alone (`local_time`), as Ship24
+      // does most of a history for a number filed under no carrier: such a scan is dated on the zone the scraper deduces,
       // as a carrier's own answer is and as the stored-scan replay dates the provider's rows, or the check kept only the
       // scans the provider dated and saw the newest stage without a time. UPU's local clocks are its milestones.
       if (typeof result!.tracking_provider === 'string' && result!.tracking_provider !== 'UPU') {
@@ -4226,10 +4223,10 @@ export class TrackingSyncService {
         && !anomalies.includes('progress_disappeared')) anomalies = [...anomalies, 'progress_disappeared'];
       const carrierWithoutProgress = anomalies.includes('progress_disappeared') && carrierAnswer;
       const fewerStoredScans = carrierWithoutProgress && leftOut && listsFewer(events, latest(ownRows));
-      // Progress that only other sources' rows show (ParcelsApp's copies of an origin leg GOFO never
+      // Progress that only other sources' rows show (a provider's copies of an origin leg GOFO never
       // lists) is none the carrier takes back: the stored progress stays and the check answered, with
       // no signal. So does a label of its own however new (Swiss Post's pre-advice of a parcel AliExpress's
-      // scans show in transit), even one stored as another source's copy read further on (ParcelsApp's
+      // scans show in transit), even one stored as another source's copy read further on (a provider's
       // copies of Spring's pre-advice, read in transit after the origin leg): it announces the parcel and
       // moves nothing back. A newer scan in no stage, or a stored scan read in an earlier stage other than
       // the label, still makes progress disappear.
@@ -4318,7 +4315,7 @@ export class TrackingSyncService {
       // it: a scraper release re-read the scan that set it (Ekart's undelivered attempt, once read as delivered, or
       // SPX Brazil's announced return, once read as the return), and the parcel takes the answer's stage. A later
       // scan of another stage leaves it. Only the source that wrote a row reads it again: another source's copy of
-      // the scan is no re-read (ParcelsApp's copy of 17TRACK's DHL delivery, in words no rule reads). A provider's row
+      // the scan is no re-read (a provider's copy of 17TRACK's DHL delivery, in words no rule reads). A provider's row
       // the carrier's answer took over (`heldRows`) is the carrier's scan.
       const takenOver = heldRows(parcel);
       const wroteRow = (row: JsonObject) => typeof answeredBy === 'string'
@@ -4381,7 +4378,7 @@ export class TrackingSyncService {
       const earlierEnd = earlierId !== null && ['delivered', 'returned'].includes(selectedStage ?? '')
         && !EARLY_STAGES.includes(previousStage) && stored.some((row) => row.stage === selectedStage
           && String(row.provider_event_id).startsWith(`${earlierId}:`) && Date.parse(String(row.occurred_at)) > previousEventTime);
-      // A provider whose newest scan is on a wall clock in no zone gives its summary no time (ParcelsApp's delivery, listed
+      // A provider whose newest scan is on a wall clock in no zone gives its summary no time (a delivery, listed
       // on JS Express's clock and again on CTT Express's): its newest dated scan proves the summary, as it sets the watermark.
       const provenAt = Number.isFinite(returnedEventTime) ? returnedEventTime : withoutCopyDrift(
         latestResultTime(result, sourceCarrierId), events, stored, matches, { misdated });
@@ -4784,7 +4781,7 @@ export class TrackingSyncService {
       // that repeats the copy. The log line names the row: the one a copy repeats, or the copy's own.
       // USPS's "Shipping Label Created" is a mailer's label on UTC, which the scraper reads it on by
       // design; a provider or an older row on the facility's clock is hours off, and none to fix. So
-      // is ParcelsApp's copy of it, "Shipping Label Created, USPS Awaiting Item" with the place after it.
+      // is a provider's copy of it, "Shipping Label Created, USPS Awaiting Item" with the place after it.
       const uspsParcel = carrierId === 'usps' || sourceCarrierId === 'usps';
       const mailerLabel = (id: string) => (uspsParcel || id.startsWith('usps:'))
         && [...persistedEvents, ...stored].some((row) => String(row.provider_event_id) === id
@@ -5443,8 +5440,8 @@ export function restagedNews(
   });
 }
 
-/** The providers whose answer may file an unknown parcel under a carrier: the list in `apply_tracking_sync`, which refuses another's. */
-export const IDENTIFYING_PROVIDERS = new Set(['Ship24', 'ParcelsApp', '17TRACK', 'Postal Ninja']);
+/** The providers whose answer may file an unknown parcel under a carrier, each in the list of `apply_tracking_sync`, which refuses another's. */
+export const IDENTIFYING_PROVIDERS = new Set(['Ship24', '17TRACK', 'Postal Ninja']);
 
 /**
  * Whether a correction files an unknown parcel under the carrier a provider names, as the

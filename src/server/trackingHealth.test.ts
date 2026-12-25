@@ -368,8 +368,8 @@ describe('tracking health evidence', () => {
     expect(healthMessage({ subject: 'royal-mail', kind: 'refresh', state: 'open', attempts: 6, failures: 4, window_hours: 1,
       consecutive_failures: true }).title).toBe('Shipment refreshes repeatedly failing: royal-mail (4/6 in 1h; 3 checks in a row failed for two parcels, or for one while no other answered)');
     // A provider refusing every lookup while a breaker lets about one probe an hour through.
-    expect(healthMessage({ subject: 'ParcelsApp', kind: 'provider', state: 'open', attempts: 24, failures: 4, window_hours: 24,
-      consecutive_failures: true }).title).toBe('Provider lookups repeatedly failing: ParcelsApp (4/24 in 24h; every lookup failed since its last answer, 4 or more over 2 hours or more, for two parcels or more)');
+    expect(healthMessage({ subject: 'Ordertracker', kind: 'provider', state: 'open', attempts: 24, failures: 4, window_hours: 24,
+      consecutive_failures: true }).title).toBe('Provider lookups repeatedly failing: Ordertracker (4/24 in 24h; every lookup failed since its last answer, 4 or more over 2 hours or more, for two parcels or more)');
     expect(healthMessage({ subject: 'dpd-fr', kind: 'direct', state: 'closed', reason: 'bypassed' })).toMatchObject({
       title: 'Direct tracking closed: dpd-fr answers through another step', nextSteps: expect.stringContaining('has not run for six hours') });
     expect(healthMessage({ subject: 'correios-br', kind: 'direct', state: 'closed', reason: 'rescued' })).toMatchObject({
@@ -468,7 +468,7 @@ it('gives a failed refresh the anomaly and each provider\'s failure kind as evid
     recordTrackingHealth: vi.fn().mockResolvedValue([]), ackTrackingHealth: vi.fn() };
   const audit = () => new TrackingSyncAudit(client as unknown as SupabaseServiceClient,
     'synthetic-package', 'TEST1234', 'inpost', 'in_transit', { trigger: 'scheduled' });
-  const failures = { ParcelsApp: { kind: 'no_history', count: 2, retry_at: '2026-01-01T00:00:00Z' },
+  const failures = { Ordertracker: { kind: 'no_history', count: 2, retry_at: '2026-01-01T00:00:00Z' },
     Ship24: { kind: 'transport', count: 1, retry_at: '2026-01-01T00:00:00Z' }, broken: null };
   const refreshSample = () => (client.recordTrackingHealth.mock.lastCall![2] as JsonObject[])
     .find((sample) => sample.kind === 'refresh')!;
@@ -477,7 +477,7 @@ it('gives a failed refresh the anomaly and each provider\'s failure kind as evid
     errorType: 'ProgressDisappeared', providerFailures: failures });
   expect(client.completeSyncAttempt).toHaveBeenLastCalledWith(expect.any(String), expect.objectContaining({ error_type: 'ProgressDisappeared' }), expect.any(Array));
   expect(refreshSample()).toMatchObject({ healthy: false, details: {
-    error_type: 'ProgressDisappeared', anomaly_codes: 'progress_disappeared,provider_clock_offset', provider_failures: 'ParcelsApp:no_history,Ship24:transport',
+    error_type: 'ProgressDisappeared', anomaly_codes: 'progress_disappeared,provider_clock_offset', provider_failures: 'Ordertracker:no_history,Ship24:transport',
   } });
   const deferred = Object.assign(new Error('every provider failed'), { name: 'RoutingDeferredError' });
   await audit().finish({ outcome: 'error', error: deferred, providerFailures: { 'la-poste': { kind: 'verification' } } });

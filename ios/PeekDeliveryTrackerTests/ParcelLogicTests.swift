@@ -952,7 +952,7 @@ final class ParcelLogicTests: XCTestCase {
         needed.carrierData?.routing?.inputNeeded = CarrierInputNeeded(carrier: .glsCh, field: .dpdPostcode)
         XCTAssertNil(needed.carrierAsk)
         var provider = parcel
-        provider.carrierData?.routing?.providerInputNeeded = ProviderInputNeeded(provider: "ParcelsApp", field: .dpdPostcode)
+        provider.carrierData?.routing?.providerInputNeeded = ProviderInputNeeded(provider: "17TRACK", field: .dpdPostcode)
         XCTAssertNil(provider.carrierAsk)
 
         // A week after it was added, its reader is asked to check the number.

@@ -518,7 +518,7 @@
           "editorMode": "code",
           "rawQuery": true,
           "format": "time_series",
-          "rawSql": "select (day::timestamp at time zone 'UTC') as time,\n  coalesce(sum(requests) filter (where provider = 'ParcelsApp'), 0) as \"ParcelsApp\",\n  coalesce(sum(requests) filter (where provider = '17TRACK'), 0) as \"17TRACK\",\n  coalesce(sum(requests) filter (where provider = 'Ship24'), 0) as \"Ship24\",\n  coalesce(sum(requests) filter (where provider = 'Postal Ninja'), 0) as \"Postal Ninja\",\n  coalesce(sum(requests) filter (where provider = 'Track123'), 0) as \"Track123\",\n  coalesce(sum(requests) filter (where provider = 'Ordertracker'), 0) as \"Ordertracker\",\n  coalesce(sum(requests) filter (where provider not in ('ParcelsApp', '17TRACK', 'Ship24', 'Postal Ninja', 'Track123', 'Ordertracker')), 0) as \"Other providers\"\nfrom metrics.provider_requests_daily\nwhere $__timeFilter(day) and day < (now() at time zone 'UTC')::date\ngroup by day\norder by 1"
+          "rawSql": "select (day::timestamp at time zone 'UTC') as time,\n  coalesce(sum(requests) filter (where provider = '17TRACK'), 0) as \"17TRACK\",\n  coalesce(sum(requests) filter (where provider = 'Ship24'), 0) as \"Ship24\",\n  coalesce(sum(requests) filter (where provider = 'Postal Ninja'), 0) as \"Postal Ninja\",\n  coalesce(sum(requests) filter (where provider = 'Track123'), 0) as \"Track123\",\n  coalesce(sum(requests) filter (where provider = 'Ordertracker'), 0) as \"Ordertracker\",\n  coalesce(sum(requests) filter (where provider not in ('17TRACK', 'Ship24', 'Postal Ninja', 'Track123', 'Ordertracker')), 0) as \"Other providers\"\nfrom metrics.provider_requests_daily\nwhere $__timeFilter(day) and day < (now() at time zone 'UTC')::date\ngroup by day\norder by 1"
         }
       ],
       "fieldConfig": {
@@ -543,10 +543,6 @@
           }
         },
         "overrides": [
-          {
-            "matcher": {"id": "byName", "options": "ParcelsApp"},
-            "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "#d95926"}}]
-          },
           {
             "matcher": {"id": "byName", "options": "17TRACK"},
             "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "#9085e9"}}]
@@ -675,7 +671,7 @@
           "editorMode": "code",
           "rawQuery": true,
           "format": "table",
-          "rawSql": "with days as (\n  select nullif(count(distinct day), 0) as days from metrics.provider_requests_daily\n  where $__timeFilter(day) and day < (now() at time zone 'UTC')::date\n)\nselect request.provider,\n  round(sum(request.requests)::numeric / days.days) as requests_a_day,\n  100.0 * sum(request.with_history) / nullif(sum(request.requests), 0) as with_history,\n  100.0 * sum(request.without_history) / nullif(sum(request.requests), 0) as without_history,\n  100.0 * sum(request.failed) / nullif(sum(request.requests), 0) as failed,\n  100.0 * sum(request.with_news) / nullif(sum(request.requests), 0) as with_news,\n  max(answered.parcels) as parcels_now\nfrom metrics.provider_requests_daily as request\ncross join days\nleft join (\n  select provider.name, provider.parcels\n  from (select * from metrics.goals_daily order by day desc limit 1) as goals\n  cross join lateral (values ('ParcelsApp', goals.parcels_parcelsapp), ('17TRACK', goals.parcels_17track),\n    ('Ship24', goals.parcels_ship24), ('Postal Ninja', goals.parcels_postal_ninja), ('UPU', goals.parcels_upu),\n    ('Track123', goals.parcels_track123), ('Track718', goals.parcels_track718)) as provider (name, parcels)\n) as answered on answered.name = request.provider\nwhere $__timeFilter(request.day) and request.day < (now() at time zone 'UTC')::date\ngroup by request.provider, days.days\norder by 2 desc, 1"
+          "rawSql": "with days as (\n  select nullif(count(distinct day), 0) as days from metrics.provider_requests_daily\n  where $__timeFilter(day) and day < (now() at time zone 'UTC')::date\n)\nselect request.provider,\n  round(sum(request.requests)::numeric / days.days) as requests_a_day,\n  100.0 * sum(request.with_history) / nullif(sum(request.requests), 0) as with_history,\n  100.0 * sum(request.without_history) / nullif(sum(request.requests), 0) as without_history,\n  100.0 * sum(request.failed) / nullif(sum(request.requests), 0) as failed,\n  100.0 * sum(request.with_news) / nullif(sum(request.requests), 0) as with_news,\n  max(answered.parcels) as parcels_now\nfrom metrics.provider_requests_daily as request\ncross join days\nleft join (\n  select provider.name, provider.parcels\n  from (select * from metrics.goals_daily order by day desc limit 1) as goals\n  cross join lateral (values ('17TRACK', goals.parcels_17track),\n    ('Ship24', goals.parcels_ship24), ('Postal Ninja', goals.parcels_postal_ninja), ('UPU', goals.parcels_upu),\n    ('Track123', goals.parcels_track123), ('Track718', goals.parcels_track718)) as provider (name, parcels)\n) as answered on answered.name = request.provider\nwhere $__timeFilter(request.day) and request.day < (now() at time zone 'UTC')::date\ngroup by request.provider, days.days\norder by 2 desc, 1"
         }
       ],
       "fieldConfig": {
@@ -801,7 +797,7 @@
           "editorMode": "code",
           "rawQuery": true,
           "format": "time_series",
-          "rawSql": "select (day::timestamp at time zone 'UTC') as time,\n  parcels_own_adapter as \"Own carrier's adapter\",\n  parcels_other_adapter as \"Another carrier's adapter\",\n  parcels_parcelsapp as \"ParcelsApp\",\n  parcels_17track as \"17TRACK\",\n  parcels_ship24 as \"Ship24\",\n  parcels_postal_ninja as \"Postal Ninja\",\n  parcels_track123 as \"Track123\",\n  parcels_upu + parcels_track718 + parcels_other_provider as \"Other providers\"\nfrom metrics.goals_daily\nwhere $__timeFilter(day)\norder by 1"
+          "rawSql": "select (day::timestamp at time zone 'UTC') as time,\n  parcels_own_adapter as \"Own carrier's adapter\",\n  parcels_other_adapter as \"Another carrier's adapter\",\n  parcels_17track as \"17TRACK\",\n  parcels_ship24 as \"Ship24\",\n  parcels_postal_ninja as \"Postal Ninja\",\n  parcels_track123 as \"Track123\",\n  parcels_upu + parcels_track718 + parcels_parcelsapp + parcels_other_provider as \"Other providers\"\nfrom metrics.goals_daily\nwhere $__timeFilter(day)\norder by 1"
         }
       ],
       "fieldConfig": {
@@ -829,10 +825,6 @@
           {
             "matcher": {"id": "byName", "options": "Another carrier's adapter"},
             "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "#199e70"}}]
-          },
-          {
-            "matcher": {"id": "byName", "options": "ParcelsApp"},
-            "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "#d95926"}}]
           },
           {
             "matcher": {"id": "byName", "options": "17TRACK"},
@@ -947,10 +939,6 @@
         },
         "overrides": [
           {
-            "matcher": {"id": "byName", "options": "ParcelsApp"},
-            "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "#d95926"}}]
-          },
-          {
             "matcher": {"id": "byName", "options": "17TRACK"},
             "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "#9085e9"}}]
           },
@@ -1016,10 +1004,6 @@
           "color": {"mode": "fixed", "fixedColor": "#3987e5"}
         },
         "overrides": [
-          {
-            "matcher": {"id": "byName", "options": "ParcelsApp"},
-            "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "#d95926"}}]
-          },
           {
             "matcher": {"id": "byName", "options": "17TRACK"},
             "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "#9085e9"}}]
@@ -1172,7 +1156,7 @@
       "type": "timeseries",
       "id": 115,
       "title": "Provider requests against their hourly allowance",
-      "description": "Each universal provider's requests in the last hour (carrier_lookup_total, our own pacing aside), drawn solid, beside the hourly limit its latest lease stated (tracking_provider_hourly_limit), drawn dashed: ParcelsApp's grows with its datacenter pool, and a provider's halves for six hours after it refuses the server (src/server/providerPolicy.ts). The allowance holds half an hour of the limit, so a quiet provider can go over its line for an hour. A limit shows no value until a deploy's first lease of the provider.",
+      "description": "Each universal provider's requests in the last hour (carrier_lookup_total, our own pacing aside), drawn solid, beside the hourly limit its latest lease stated (tracking_provider_hourly_limit), drawn dashed: a provider's halves for six hours after it refuses the server (src/server/providerPolicy.ts). The allowance holds half an hour of the limit, so a quiet provider can go over its line for an hour. A limit shows no value until a deploy's first lease of the provider.",
       "datasource": {"type": "prometheus", "uid": "${datasource}"},
       "gridPos": {"x": 12, "y": 57, "w": 12, "h": 8},
       "interval": "1h",
@@ -1180,14 +1164,14 @@
         {
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
           "refId": "A",
-          "expr": "sum by (carrier) (increase(carrier_lookup_total{carrier=~\"ParcelsApp|17TRACK|Ship24|Ordertracker|Postal Ninja|Track123\", outcome!=\"paced\"}[1h]))",
+          "expr": "sum by (carrier) (increase(carrier_lookup_total{carrier=~\"17TRACK|Ship24|Ordertracker|Postal Ninja|Track123\", outcome!=\"paced\"}[1h]))",
           "legendFormat": "{{carrier}}",
           "range": true
         },
         {
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
           "refId": "B",
-          "expr": "max by (provider) (tracking_provider_hourly_limit{provider=~\"ParcelsApp|17TRACK|Ship24|Ordertracker|Postal Ninja|Track123\"})",
+          "expr": "max by (provider) (tracking_provider_hourly_limit{provider=~\"17TRACK|Ship24|Ordertracker|Postal Ninja|Track123\"})",
           "legendFormat": "{{provider}} limit",
           "range": true
         }
@@ -1201,10 +1185,6 @@
           "color": {"mode": "fixed", "fixedColor": "#3987e5"}
         },
         "overrides": [
-          {
-            "matcher": {"id": "byRegexp", "options": "^ParcelsApp( limit)?$"},
-            "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "#d95926"}}]
-          },
           {
             "matcher": {"id": "byRegexp", "options": "^17TRACK( limit)?$"},
             "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "#9085e9"}}]
@@ -1236,7 +1216,7 @@
       "type": "timeseries",
       "id": 116,
       "title": "Provider refusals and lookups their allowance turned away, hourly",
-      "description": "Each hour, the answers in which a universal provider refused the server (tracking_provider_refused_total): guest_refused (ParcelsApp on the server's own route), challenge or rate_limited (17TRACK), each halving its limit for six hours, and blocked, a provider found refusing whatever it is asked. Beside them, the lookups a provider's hourly allowance turned away (tracking_provider_limited_total): the check or the Add asked the next provider. Five refusals in an hour fire Peek tracker refusing. The counters restart with each deploy.",
+      "description": "Each hour, the answers in which a universal provider refused the server (tracking_provider_refused_total): challenge or rate_limited (17TRACK), each halving its limit for six hours, and blocked, a provider found refusing whatever it is asked. Beside them, the lookups a provider's hourly allowance turned away (tracking_provider_limited_total): the check or the Add asked the next provider. Five refusals in an hour fire Peek tracker refusing. The counters restart with each deploy.",
       "datasource": {"type": "prometheus", "uid": "${datasource}"},
       "gridPos": {"x": 0, "y": 65, "w": 12, "h": 8},
       "interval": "1h",
@@ -1266,10 +1246,6 @@
           "color": {"mode": "fixed", "fixedColor": "#3987e5"}
         },
         "overrides": [
-          {
-            "matcher": {"id": "byRegexp", "options": "^ParcelsApp "},
-            "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "#d95926"}}]
-          },
           {
             "matcher": {"id": "byRegexp", "options": "^17TRACK "},
             "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "#9085e9"}}]
@@ -1336,7 +1312,7 @@
       "title": "New parcels their carrier refused at the first check, per day",
       "description": "Each UTC day, the parcels whose own carrier met their first check with a 429 while nothing else had them, by carrier and outcome (first_check_refusals_total). due: the parcel is asked again as the carrier's wait ends, 15 minutes or what the carrier named. The others say what that check gave: scans, no_scans, refused (another 429, and the parcel keeps its usual cadence), or sooner when someone asked for a check first. The counters restart with each deploy.",
       "datasource": {"type": "prometheus", "uid": "${datasource}"},
-      "gridPos": {"x": 0, "y": 73, "w": 12, "h": 8},
+      "gridPos": {"x": 0, "y": 73, "w": 24, "h": 8},
       "interval": "1d",
       "targets": [
         {
@@ -1344,39 +1320,6 @@
           "refId": "A",
           "expr": "sum by (carrier, outcome) (increase(first_check_refusals_total[1d]))",
           "legendFormat": "{{carrier}} ({{outcome}})",
-          "range": true
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "unit": "short",
-          "decimals": 0,
-          "min": 0,
-          "noValue": "None",
-          "custom": {"drawStyle": "bars", "lineWidth": 1, "fillOpacity": 80, "showPoints": "never", "axisSoftMin": 0, "barAlignment": -1, "stacking": {"mode": "normal", "group": "A"}},
-          "color": {"mode": "palette-classic"}
-        },
-        "overrides": []
-      },
-      "options": {
-        "legend": {"showLegend": true, "displayMode": "list", "placement": "bottom"},
-        "tooltip": {"mode": "multi", "sort": "desc"}
-      }
-    },
-    {
-      "type": "timeseries",
-      "id": 123,
-      "title": "17TRACK asked beside a slow ParcelsApp, per day",
-      "description": "Each UTC day, the first checks in which ParcelsApp had not answered for 5 s, so 17TRACK was asked beside it (tracking_provider_beside_total). won: 17TRACK's answer served the check. lost: ParcelsApp's did, and 17TRACK's lookup was spent for nothing. neither: both had nothing. unasked: 17TRACK had no lookup to give beyond its reserve. Won, lost and neither together are the lookups 17TRACK was sent this way. The counters restart with each deploy.",
-      "datasource": {"type": "prometheus", "uid": "${datasource}"},
-      "gridPos": {"x": 12, "y": 73, "w": 12, "h": 8},
-      "interval": "1d",
-      "targets": [
-        {
-          "datasource": {"type": "prometheus", "uid": "${datasource}"},
-          "refId": "A",
-          "expr": "sum by (outcome) (increase(tracking_provider_beside_total[1d]))",
-          "legendFormat": "{{outcome}}",
           "range": true
         }
       ],

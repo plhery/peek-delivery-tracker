@@ -63,7 +63,7 @@ describe('parcelDisplayStatus', () => {
 
   it('says a provider did not find the parcel with the postcode its owner gave, rather than asking for one', () => {
     for (const carrier of ['swiss-post', 'unknown'] as const) {
-      const asked = { ...parcel('waiting'), carrier, dpdPostcode: '75011', providerInputNeeded: { provider: 'ParcelsApp', field: 'dpdPostcode' as const } };
+      const asked = { ...parcel('waiting'), carrier, dpdPostcode: '75011', providerInputNeeded: { provider: 'Ship24', field: 'dpdPostcode' as const } };
       expect(parcelDisplayStatusKey(asked)).toBe('status.inputNeeded');
       expect(parcelDisplayStatus(asked)).toEqual({ label: en['status.inputNeeded'], tone: 'warn', syncing: false });
       const refused = { ...asked, providerInputNeeded: { ...asked.providerInputNeeded, refusedPostcode: '75011' } };

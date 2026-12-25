@@ -616,7 +616,7 @@ const BEFORE_MOVING: ReadonlySet<unknown> = new Set(['pending', 'registered', 'a
  * The acceptances served in transit: a carrier taking over a parcel, its first scan past an announcement, after a scan
  * in transit on a step of its own of another named carrier that was carrying it (PostNord's acceptance after JS
  * Express's scans on the way, Hermes's after Packeta's) or of a universal provider, which tells a leg the carrier does
- * not (La Poste's acceptance after ParcelsApp's scans on the way): the timeline leaves out a provider's copies of the
+ * not (La Poste's acceptance after a provider's scans on the way): the timeline leaves out a provider's copies of the
  * carrier's own scans, and the carrier's own scan on the way before its acceptance keeps it as it is. It is the
  * hand-over on the way, as the scraper reads a provider's later acceptance; in its own stage the apps would headline
  * the older scan before it until the new carrier scanned again. Not after customs, whose stage the parcel keeps, nor a
@@ -658,7 +658,7 @@ function noticeLeads(events: readonly JsonObject[], relays: ReadonlyMap<string, 
 /**
  * The left-out provider copies that can place each carrier scan they repeat, best first: a copy that says where it
  * was and repeats that scan alone, at the scan's minute before one a zone or a few minutes away, then the nearest.
- * Correos Chile names its own office ("OFICINA INTERNACIONAL") where 17TRACK and ParcelsApp name the town. A copy that
+ * Correos Chile names its own office ("OFICINA INTERNACIONAL") where providers name the town. A copy that
  * dates the scan later places none: it names where its source read the scan.
  */
 function placeLenders(row: JsonObject): Map<string, JsonObject[]> {

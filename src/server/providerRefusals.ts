@@ -11,7 +11,7 @@ export const BEHIND_BLOCK_MS = 24 * 60 * 60_000;
  * Universal providers that answer a bare "no history" for numbers they tracked (an answer with a reason, or a
  * "not found", reads what they hold for the number and is no refusal). One such answer can be
  * the provider losing one parcel; two numbers within REFUSAL_WINDOW_MS mean it refuses this server
- * whatever it is asked, as ParcelsApp does for hours to an address it blocks. After a block, one
+ * whatever it is asked, for hours when it blocks an address. After a block, one
  * refusal within REFUSAL_WINDOW_MS of the pause ending finds it still in place. The numbers behind a
  * block count toward no other for BEHIND_BLOCK_MS: one may be a number the provider lost, whose own
  * retry at the end of every pause would otherwise find the provider blocked again for every parcel.

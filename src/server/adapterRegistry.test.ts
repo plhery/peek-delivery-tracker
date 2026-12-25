@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { HostTrawlClient, hostAdapterEnvironment, universalAdapterEnvironment } from './adapterRegistry';
+import { HostTrawlClient, hostAdapterEnvironment } from './adapterRegistry';
 import { withTrackingAttempt } from './observability';
 
 describe('browser route configuration', () => {
@@ -75,16 +75,4 @@ it('gives Temu\'s shared pages the last datacenter address, unless set', () => {
   expect(hostAdapterEnvironment({ TRACKING_DATACENTER_PROXY_URLS: pool, TEMU_ORDER_BROWSER_PROXY_URL: 'http://own.test:3128' })
     .env.TEMU_ORDER_BROWSER_PROXY_URL).toBe('http://own.test:3128');
   expect(hostAdapterEnvironment({}).env.TEMU_ORDER_BROWSER_PROXY_URL).toBeUndefined();
-});
-
-it('hands the universal providers the datacenter pool, once for the process, and the carriers none', () => {
-  const env = { TRACKING_DATACENTER_PROXY_URLS: 'http://fixture:example@datacenter.test:8080' };
-  const pool = universalAdapterEnvironment(env).egressPools?.datacenter;
-  expect(pool?.map((egress) => egress.id)).toEqual(['datacenter-1']);
-  // The id names neither the address nor the login.
-  expect(JSON.stringify(pool?.map((egress) => egress.id))).not.toMatch(/fixture|datacenter\.test/);
-  expect(universalAdapterEnvironment(env).egressPools?.datacenter).toBe(pool);
-  expect(hostAdapterEnvironment(env).egressPools).toBeUndefined();
-  expect(universalAdapterEnvironment({}).egressPools).toBeUndefined();
-  expect(universalAdapterEnvironment({ TRACKING_DATACENTER_PROXY_URLS: ' ' }).egressPools).toBeUndefined();
 });

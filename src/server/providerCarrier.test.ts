@@ -43,7 +43,7 @@ it('reads one named carrier with the number, as the library does', () => {
 });
 
 it('uses the journey owner of several named carriers when the number points to it alone', () => {
-  const journey = { ...history, tracking_provider: 'ParcelsApp', discovered_carrier: 'mayiyinfu',
+  const journey = { ...history, tracking_provider: 'Ordertracker', discovered_carrier: 'mayiyinfu',
     reported_carriers: ['DHLink', 'Mayiyinfu', 'Deutsche Post - DHL Paket', 'DHL Parcel Spain'] };
   expect(providerCarrier(journey, 'MY1234567890US')).toBe('mayiyinfu');
   // The provider settled on another leg, or the number fits several carriers' rules.

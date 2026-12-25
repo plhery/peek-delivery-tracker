@@ -185,8 +185,8 @@ describe('sentryStepRecorder', () => {
   });
 
   it('tells the running check whom its lookup asked and how it ended', () => {
-    hostStepRecorder().lookup({ carrier: 'parcelsapp', finalStep: 'direct', outcome: 'not_found', errorType: 'NotFoundError', durationMs: 1, attempts: 1 });
-    expect(observability.reportTrackingLookup).toHaveBeenLastCalledWith('parcelsapp', 'not_found', undefined);
+    hostStepRecorder().lookup({ carrier: 'ship24', finalStep: 'direct', outcome: 'not_found', errorType: 'NotFoundError', durationMs: 1, attempts: 1 });
+    expect(observability.reportTrackingLookup).toHaveBeenLastCalledWith('ship24', 'not_found', undefined);
     hostStepRecorder().lookup({ carrier: 'dhl', finalStep: 'direct', outcome: 'ok', errorType: null, durationMs: 1, attempts: 1 });
     expect(observability.reportTrackingLookup).toHaveBeenLastCalledWith('dhl', 'success', undefined);
   });

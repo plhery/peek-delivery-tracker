@@ -61,7 +61,7 @@ describe('automatic unknown-carrier lookup', () => {
     // Without an account nothing is asked: automatic detection is simply the default.
     expect(carrierLine(/^Detect automatically Change$/)).toBeInTheDocument();
     expect(screen.queryByRole('option', { name: '17TRACK' })).not.toBeInTheDocument();
-    expect(screen.queryByRole('option', { name: 'ParcelsApp' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('option', { name: 'Ship24' })).not.toBeInTheDocument();
     await user.click(button);
     expect(onAdd).toHaveBeenCalledWith(expect.objectContaining({ trackingNumber: number, carrier: 'unknown', carrierFrom: 'none' }));
   });

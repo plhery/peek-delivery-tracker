@@ -33,7 +33,7 @@ function storedPackage(overrides: JsonObject = {}): JsonObject {
     tracking_url: 'https://tracking.example/shared/SECRET-CAPABILITY',
     dpd_postcode: '9999',
     carrier_data: {
-      tracking_provider: 'ParcelsApp',
+      tracking_provider: 'Ship24',
       active_tracking_carrier: 'swiss-post',
       receiver_name: 'Private Recipient',
       pickup_code: 'PIN-4711',
@@ -88,7 +88,7 @@ describe('what the service held when an answer arrived', () => {
     const shown = shownParcel(storedPackage());
     expect(shown).toEqual({
       stage: 'in_transit', status: 'In transit', sync_status: 'ok', sync_error: null, last_synced_at: '2026-10-02T09:00:00+00:00',
-      checked_at: '2026-10-02T09:00:00+00:00', expected_delivery: '2026-10-03', provider: 'ParcelsApp', active_carrier: 'swiss-post', delivery_carrier: null,
+      checked_at: '2026-10-02T09:00:00+00:00', expected_delivery: '2026-10-03', provider: 'Ship24', active_carrier: 'swiss-post', delivery_carrier: null,
       event_count: 2,
       events: [
         { stage: 'in_transit', description: 'Sorted', location: 'Zürich', occurred_at: '2026-10-01T10:00:00+00:00' },
@@ -120,7 +120,7 @@ describe('what the service held when an answer arrived', () => {
       status: null, expected_delivery: null, sync_status: 'error', sync_error: 'carrier:placeholder_number', provider: null, active_carrier: null,
       event_count: 1,
     });
-    expect(JSON.stringify(shown)).not.toMatch(/In transit|Sorted|Zürich|ParcelsApp/);
+    expect(JSON.stringify(shown)).not.toMatch(/In transit|Sorted|Zürich|Ship24/);
   });
 
   it('names the carrier the page said writes the timeline in advance, without the rows it held back', () => {

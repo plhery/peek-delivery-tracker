@@ -158,14 +158,14 @@ describe('createApiRepo', () => {
 
   it('names the postcode a provider asked for one with while it is still the parcel’s', async () => {
     const asked = (postcode: string | null, refused?: string) => ({ ...packageRow, dpd_postcode: postcode, carrier_data: { ...packageRow.carrier_data,
-      routing: { provider_input_needed: { provider: 'ParcelsApp', field: 'dpdPostcode', ...(refused ? { refused_postcode: refused } : {}) } } } });
+      routing: { provider_input_needed: { provider: 'Ordertracker', field: 'dpdPostcode', ...(refused ? { refused_postcode: refused } : {}) } } } });
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(response({ packages: [asked('1234 AB', '1234 AB'), asked('1234 AC', '1234 AB'), asked(null)] })));
     const parcels = await createApiRepo().list();
     expect(parcels.map((parcel) => parcel.providerInputNeeded)).toEqual([
-      { provider: 'ParcelsApp', field: 'dpdPostcode', refusedPostcode: '1234 AB' },
+      { provider: 'Ordertracker', field: 'dpdPostcode', refusedPostcode: '1234 AB' },
       // Changed since: the next check answers.
-      { provider: 'ParcelsApp', field: 'dpdPostcode' },
-      { provider: 'ParcelsApp', field: 'dpdPostcode' },
+      { provider: 'Ordertracker', field: 'dpdPostcode' },
+      { provider: 'Ordertracker', field: 'dpdPostcode' },
     ]);
   });
 

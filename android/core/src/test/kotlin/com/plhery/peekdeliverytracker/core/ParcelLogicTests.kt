@@ -791,7 +791,7 @@ class ParcelLogicTests {
         val scanned = parcel.copy(trackingEvents = parcel.trackingEvents + event(packageId, TrackingStage.InTransit, "2026-08-10T10:00:00Z"))
         assertNull(scanned.carrierAsk)
         assertNull(routed { it.copy(inputNeeded = CarrierInputNeeded(CarrierId.GlsCh, CarrierInputNeededField.DpdPostcode)) }.carrierAsk)
-        assertNull(routed { it.copy(providerInputNeeded = ProviderInputNeeded("ParcelsApp", ProviderInputNeededField.DpdPostcode)) }.carrierAsk)
+        assertNull(routed { it.copy(providerInputNeeded = ProviderInputNeeded("17TRACK", ProviderInputNeededField.DpdPostcode)) }.carrierAsk)
 
         // A week after it was added, its reader is asked to check the number.
         val week = DateParser.date(parcel.createdAt)!!.plusSeconds(Parcel.unfoundWeek.toLong())

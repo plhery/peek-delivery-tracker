@@ -16,12 +16,10 @@ import { isCarrierFeedName, isKnownCarrierName, statusMapAnswer } from 'universa
 import { brandCarrierIds, carrierBrand, carrierIdFromName, universalCarrierHints } from 'universal-parcel-scraper/app';
 import { errorType, raiseProviderBlock, reportRoutingEvent, reportTrackingRecognition, type UnreadEstimateValue } from './observability';
 import { markLookup, unmarkLookups } from './stepRecorder';
-import { recordChecksumRejection, recordFirstRefusal, recordProviderBeside, recordProviderBudgetSpent, recordProviderInput, recordProviderLimited, recordProviderRefused, recordRateLimitAwaited, recordRestDeferred } from './metrics';
+import { recordChecksumRejection, recordFirstRefusal, recordProviderInput, recordProviderLimited, recordProviderRefused, recordRateLimitAwaited, recordRestDeferred } from './metrics';
 import { CarrierError, carrierErrorKind, CARRIER_DEFINITIONS, deliveryHandoff, IndeterminateError, InputRequiredError, NoHistoryError, RateLimitedError, retryAfterMsOf, withoutWrittenAhead, writtenAheadClocks } from 'universal-parcel-scraper';
 import { BLOCK_PAUSE_MS, type ProviderRefusals } from './providerRefusals';
-import type { ProviderMisses } from './providerMisses';
 import { providerAllowed, providerRefused } from './providerPolicy';
-import { StoppedLookup } from './stoppedLookup';
 import { proxyTunnelStatus } from './trackingProxy';
 import { personalIdNumber } from './cpfNumbers';
 import { captureDirectLocalHistory, directHistoryNumber, directLocalHistory, hasUnresolvedDirectCurrent, hasUnresolvedDirectHistory } from './directLocalHistory';
@@ -490,13 +488,6 @@ const UNIVERSAL_SPACING_MS = 15 * 60_000;
  */
 const OWN_TURN_GRACE_MS = UNIVERSAL_SPACING_MS;
 /**
- * The providers a number filed under no carrier is asked first: the two whose answers named the carrier that then
- * tracked such numbers most often, and that between them held most of the numbers any provider named. The others are
- * asked once the parcel is a day old (FIRST_ROUND_MS).
- */
-const FIRST_ROUND: readonly UniversalSource[] = ['ParcelsApp', '17TRACK'];
-const FIRST_ROUND_MS = DAY;
-/**
  * A number filed under no carrier that nothing has answered for by 3 days after the parcel was added
  * (NAMING_SLOW_AFTER_MS) is rarely named later by a provider: a check nobody asked for then asks one provider about
  * it once every 3 days from the last check that asked one (NAMING_SPACING_MS), not on each of its checks. A check
@@ -506,20 +497,10 @@ const NAMING_SLOW_AFTER_MS = 3 * DAY;
 const NAMING_SPACING_MS = 3 * DAY;
 /**
  * Beside the filed carrier's label alone, a round asks two providers rather than all of them, these two first: the ones
- * whose history most often brought news there, mostly the legs before the carrier's own. In the six weeks to
- * 5 December 2026, 53 of the 4,162 checks that asked providers beside a label brought news: ParcelsApp's history in 27
- * (of the 3,223 checks that asked it), 17TRACK's in 13 (of 3,565), Ship24's in 8 (of 2,713), Postal Ninja's in 5 (of
- * 1,439), Track123's, Ordertracker's and UPU's in none (of 526, 283 and 241). Asking all of them cost about 3,700
- * lookups a week, 15% of all, for under 1% that brought news.
+ * whose history most often brought news there, mostly the legs before the carrier's own. About 1 round in 100 brings
+ * any, so asking every provider costs far more lookups than it is worth.
  */
-const LABEL_ROUND: readonly UniversalSource[] = ['ParcelsApp', '17TRACK'];
-/**
- * A parcel's first check, which someone waits for, asks the second of these providers beside the first once that one
- * has not answered for this long, the wait for its lease included, when the second comes later in the order anyway and
- * its history for the carrier is as full. The first answer with progress serves the check and ends the other's call.
- */
-const BESIDE: Readonly<Partial<Record<UniversalSource, UniversalSource>>> = { ParcelsApp: '17TRACK' };
-const BESIDE_AFTER_MS = 5_000;
+const LABEL_ROUND: readonly UniversalSource[] = ['17TRACK', 'Ship24'];
 const millis =(value: unknown): number => typeof value === 'string' && Number.isFinite(Date.parse(value)) ? Date.parse(value) : 0;
 const iso = (value: number): string => new Date(value).toISOString();
 /**
@@ -640,7 +621,7 @@ export function routingFailure(error: unknown): { kind: RoutingFailureKind; retr
   return { kind: error instanceof TypeError || error instanceof RangeError || error instanceof SyntaxError ? 'schema' : 'transport', retryAfterMs: 0 };
 }
 /**
- * An adapter's own verdict that it holds no history for the number (17TRACK code 400, ParcelsApp NO_DATA,
+ * An adapter's own verdict that it holds no history for the number (17TRACK code 400,
  * Postal Ninja's empty lookup, a national post's miss) describes the number. A provider's other inconclusive
  * answers (busy, a guest request refused, a quota spent, the carrier it asks unavailable), like an HTTP 5xx,
  * describe the provider: it did not answer.
@@ -726,15 +707,15 @@ export function suggestedInput(parcel: JsonObject, state: RoutingState): Routing
  * `ordered`, the check's own order; it contacts one of them at most. The first carrier its
  * detection names or lists with coverage evidence gives those that had history for it, fuller
  * first. A number pointing to no such carrier, or to one no provider had history for, gets
- * the HTTP providers the Add preflight asks, ParcelsApp and Ship24, in the check's order:
- * the browser-service ones cost more, and nothing points to them.
+ * the HTTP provider the Add preflight asks, Ship24: the browser-service ones cost more, and
+ * nothing points to them.
  */
 export function recheckSources(number: string, ordered: readonly UniversalSource[], enablePostalNinja?: boolean): UniversalSource[] {
   const detected = detectCarrierMatch(number);
   const plan = universalPlan({ carriers: detected.confidence === 'high' ? [detected.carrier] : detected.candidates,
     trackingNumber: number, enablePostalNinja });
   const covered = plan.carrier ? plan.sources.filter((source) => ordered.includes(source) && ['full', 'partial'].includes(plan.tier(source))) : [];
-  return covered.length ? covered : ordered.filter((source) => source === 'ParcelsApp' || source === 'Ship24');
+  return covered.length ? covered : ordered.filter((source) => source === 'Ship24');
 }
 /** A parcel carrier's own zone, when its catalog names one. */
 function carrierZone(carrier: string): string | null {
@@ -780,7 +761,7 @@ export function hasRoutingProgress(result: CarrierResult): boolean {
 /**
  * The saved stage as today's scraper reads the scans the parcel keeps, for the progress an answer
  * must show. A row only a universal provider wrote is staged by its wording, which a scraper fix
- * can re-read as an earlier stage (ParcelsApp's relay of ePost Global's "in transit to the
+ * can re-read as an earlier stage (a provider's relay of ePost Global's "in transit to the
  * processing center" is its label). Once no row reads past registration, neither does the parcel:
  * an answer without progress takes nothing back. A row at a clock a carrier now holds back as
  * written ahead of it (`routing.written_ahead`, by default the parcel's own) is no scan either: a
@@ -872,7 +853,7 @@ const SHORT_NUMBER_GAP = 7 * DAY;
 /**
  * Shipping platforms a shop books other carriers through. A provider can name one beside the
  * parcel's carrier, or in its place, but no catalog entry or adapter of its own could track it.
- * Wish Post is Wish's: ParcelsApp names it between HuaHan and Cainiao on a HuaHan waybill. ShipBob is a
+ * Wish Post is Wish's: a provider names it between HuaHan and Cainiao on a HuaHan waybill. ShipBob is a
  * fulfilment company that books USPS and others for the shops it ships for. CoolRunner sells shops
  * Bring, DAO, GLS and PostNord labels in Denmark.
  */
@@ -950,7 +931,7 @@ function deliveryBehindOwnScans(result: CarrierResult, carrier: string, stored: 
 /**
  * Whether an answer that reached a delivery or return ended a month before the carrier's own first stored
  * scan: a parcel is not delivered or returned before its carrier first scans it, whatever carrier the answer
- * names, so it is the reused number's earlier parcel (DPD Romania's, which ParcelsApp names as DPD Romania).
+ * names, so it is the reused number's earlier parcel (DPD Romania's, which a provider names as DPD Romania).
  * A history that only starts early stands, as a seller's label that waits for the parcel, and the month leaves a
  * provider's delivery that the carrier's scans contradict within weeks to the stage rules.
  */
@@ -1151,15 +1132,14 @@ export class TrackingRouter {
     /** Whether a `direct` lookup failed at the carrier the parcel was handed to, not at the one it names. */
     failedAtPartner?: (error: unknown) => boolean;
     // postcode is the parcel's stored delivery postcode, if the user supplied
-    // one; ParcelsApp submits it with its direct lookup.
+    // one, for a provider that submits it with its lookup (17TRACK).
     // timezone is the parcel carrier's catalog zone; when that is UTC, the zone
     // of the carrier confirmed for the same number, else null.
     // carrier is the catalog carrier a direct lookup confirmed for the number,
     // else the one it is filed under (a delivery leg's own for its number),
     // null when unknown: 17TRACK asks about it when its own detection misses.
     // A hint, never proof of the carrier.
-    // `stop` ends the call, which then rejects with a `StoppedLookup`: another provider answered first.
-    universal: (source: UniversalSource, number: string, timeoutMs: number, postcode: string | null, timezone: string | null, carrier: string | null, stop?: AbortSignal) => Promise<CarrierResult>;
+    universal: (source: UniversalSource, number: string, timeoutMs: number, postcode: string | null, timezone: string | null, carrier: string | null) => Promise<CarrierResult>;
     health: ProviderHealth;
     preflightInputNeeded?: (number: string, country: string | null) => { provider: string; field: 'dpdPostcode' } | undefined;
     takePrefetchedUniversal?: (source: UniversalSource, number: string, postcode: string | null) => CarrierResult | undefined;
@@ -1215,8 +1195,6 @@ export class TrackingRouter {
     hourlyUntil?: number;
     /** Universal providers' "no history" answers for numbers they tracked, across checks; without it, no block is found. */
     refusals?: ProviderRefusals;
-    /** Universal providers' answers without history, across checks; without it, no provider's budget is spent. */
-    misses?: ProviderMisses;
     now?: () => Date;
     /** Waits out a provider's spacing; tests replace the timer. */
     wait?: (ms: number, signal?: AbortSignal) => Promise<unknown>;
@@ -1508,7 +1486,7 @@ export class TrackingRouter {
       const addedAt = millis(parcel.created_at);
       const unrecognizedFirstDay = universalSource && (kind === 'no_history' || kind === 'not_found') && declared === 'unknown'
         && unrecognizedTrackingNumber(number) && !state.last_success_at && !state.last_event_at
-        && typeof parcel.created_at === 'string' && now().getTime() < addedAt + FIRST_ROUND_MS;
+        && typeof parcel.created_at === 'string' && now().getTime() < addedAt + DAY;
       const abstained = kind === 'verification' && ABSTAINED_REASONS.has(carrierErrorReason(error) ?? '');
       const wrongNumber = kind === 'invalid_input' && carrierErrorReason(error) === 'wrong_number';
       const holder = universalSource ? undefined
@@ -1522,7 +1500,7 @@ export class TrackingRouter {
         ...(listed ? { listed: true as const } : {}), ...(withheld ? { withheld: true as const } : {}),
         ...(phoneAsked ? { phone_asked: true as const } : {}), ...(passing ? { passing: true as const } : {}),
         ...(refused_since ? { refused_since } : {}),
-        retry_at: iso(unrecognizedFirstDay ? Math.max(retryAt, addedAt + FIRST_ROUND_MS)
+        retry_at: iso(unrecognizedFirstDay ? Math.max(retryAt, addedAt + DAY)
           : unseen ? Math.max(now().getTime() + retryAfterMs, beforeHourlyEnd(retryAt)) : retryAt) };
       if (provider === askedEarly && previous && kind !== 'input_required' && kind !== 'invalid_input') {
         nothingEarly = true;
@@ -1828,8 +1806,8 @@ export class TrackingRouter {
     };
     // A candidate whose newest scan is older than the parcel's newest is no
     // fresher source, unless the provider's copies of the candidate's own
-    // scans set that watermark on a misread clock (ParcelsApp reads 4PX's and
-    // Evri's local times as UTC). `provider` is the answer of this check. An
+    // scans set that watermark on a misread clock (4PX's and Evri's local
+    // times read as UTC). `provider` is the answer of this check. An
     // answer without a date is neither older nor newer.
     const olderThanParcel = (value: RoutedResult, provider?: CarrierResult) => {
       const watermark = millis(state.last_event_at);
@@ -2620,24 +2598,12 @@ export class TrackingRouter {
     // equally full: one that had less is not asked before one that had more. Postal Ninja, Track718 (last in Juxi's
     // plan: a browser read that rarely holds a parcel the others lack) and UPU keep their place after the others.
     const rotation: UniversalSource[] = richerSources.filter((source) => source !== 'Postal Ninja' && source !== 'Track718');
-    // A parcel filed under no carrier asks Postal Ninja only once ParcelsApp and 17TRACK have both found nothing for the
+    // A parcel filed under no carrier asks Postal Ninja only once 17TRACK and Ship24 have both found nothing for the
     // number in the same check: it rarely knows a number they don't, and its lookups are slow. Its turn comes with theirs.
-    // One of them the check can't ask while its service pauses (a cooldown or rate limit, its hourly lookups or its
-    // budget of answers without history spent) holds it back no longer: Postal Ninja stands in for it. One that tracks
-    // the parcel is asked as usual.
+    // One of them the check can't ask while its service pauses (a cooldown or rate limit, or its hourly lookups spent)
+    // holds it back no longer: Postal Ninja stands in for it. One that tracks the parcel is asked as usual.
     const ninjaAfter = declared === 'unknown' && preferred !== 'Postal Ninja'
-      ? (['ParcelsApp', '17TRACK'] as const).filter((other) => sources.includes(other)) : [];
-    // A number filed under no carrier, which no provider has named, is asked of the first round's two providers
-    // (FIRST_ROUND) for a day after the parcel was added; the others from then on, when those two have found nothing
-    // (one that has history answers first). The provider the scraper puts first for the number's shape, one that
-    // tracks the parcel, and an answer the Add preflight already got are not held back. Nor are the others in a check
-    // where one of the two can't be asked while its service pauses or while it waits for a postcode the parcel lacks:
-    // they stand in for it. A setting that leaves out either of the two asks every provider as before.
-    const roundEnds = millis(parcel.created_at) + FIRST_ROUND_MS;
-    const firstRound = declared === 'unknown' && !plan.carrier && universalNumber === number && now().getTime() < roundEnds
-      && FIRST_ROUND.every((source) => sources.includes(source));
-    const laterRound = (source: UniversalSource) => firstRound && !FIRST_ROUND.includes(source) && source !== priority
-      && source !== preferred;
+      ? (['17TRACK', 'Ship24'] as const).filter((other) => sources.includes(other)) : [];
     // A number filed under no carrier that nothing has answered for, 3 days after the parcel was added: a check nobody
     // asked for asks one provider about it, as a recheck does (recheckSources), once every 3 days (NAMING_SPACING_MS).
     const nameless = declared === 'unknown' && universalNumber === number && !state.confirmed_carrier && !state.discovered_carrier
@@ -2649,19 +2615,18 @@ export class TrackingRouter {
     const namingTurn = () => namingSpaced ? millis(state.naming_asked_at) + NAMING_SPACING_MS : 0;
     const namingRests = slowNaming && namingTurn() > now().getTime();
     // Beside the filed carrier's label alone, a round makes two lookups (LABEL_ROUND): the provider the scraper puts
-    // first for the number's shape and the one that tracks the parcel come first, then ParcelsApp and 17TRACK. Another
+    // first for the number's shape and the one that tracks the parcel come first, then 17TRACK and Ship24. Another
     // provider stands in only for one of these the check could not ask: its wait for the number, its service's pause, a
     // postcode it waits for, or a setting or the carrier's plan that leaves it out.
     const besideLabel = Boolean(partialDirect?.label);
     const labelHeld = (source: UniversalSource) => besideLabel && !LABEL_ROUND.includes(source) && source !== priority
       && source !== preferred;
-    const asksLater = (source: UniversalSource) => laterRound(source) || labelHeld(source);
     const offset = state.discovery_cursor % Math.max(1, rotation.length);
     const turned = [...rotation.slice(offset), ...rotation.slice(0, offset)].sort((a, b) => plan.rank(a) - plan.rank(b));
     const listed = [...new Set<UniversalSource>([...(priority ? [priority] : []), ...fuller, ...(preferred ? [preferred] : []), ...turned, ...sources])];
-    // The first round's providers, and those a round beside a label asks first, come before those held back, so a check
-    // knows whether they could be asked.
-    const everyProvider = [...listed.filter((source) => !asksLater(source)), ...listed.filter(asksLater)];
+    // The providers a round beside a label asks first come before those held back, so a check knows whether they could be
+    // asked.
+    const everyProvider = [...listed.filter((source) => !labelHeld(source)), ...listed.filter(labelHeld)];
     const ordered = sparse || slowNaming ? recheckSources(universalNumber, everyProvider, this.options.enablePostalNinja) : everyProvider;
     // When a scheduled check starting from the state this check leaves could first ask anyone, as
     // epoch milliseconds: the carrier asked first, and those detection and discovery point to,
@@ -2677,7 +2642,7 @@ export class TrackingRouter {
         && (carrier === declared || (state.confirmed_carrier === carrier && state.confirmed_number === number)
           || !requiredRequirements(carrier, number).length);
       const turns = everyProvider.filter((source) => !awaitsInput(source) && !(source === 'Postal Ninja' && ninjaAfter.length))
-        .map((source) => Math.max(millis(state.failures[source]?.retry_at), laterRound(source) ? roundEnds : 0, namingTurn()));
+        .map((source) => Math.max(millis(state.failures[source]?.retry_at), namingTurn()));
       const own = asks(filed) ? Math.max(millis(state.failures[filed]?.retry_at), state.preferred_provider && !servedBy ? millis(state.direct_retry_at) : 0,
         askableAt(filed)) : null;
       if (own !== null) turns.push(own);
@@ -2712,15 +2677,11 @@ export class TrackingRouter {
     const askedCarrier = (state.confirmed_carrier && state.confirmed_number === universalNumber ? state.confirmed_carrier : null)
       ?? (universalCarrier === 'unknown' ? null : universalCarrier);
     // A provider's answer without the rows a carrier holds back: those it wrote ahead, and those not due yet
-    // (`plannedClocks`), for a parcel of a carrier that enters scans at their planned time or from ParcelsApp,
-    // which dates some carriers' scans hours ahead on any parcel (its clock read in the wrong zone). Each
-    // ParcelsApp hold is logged, as the row reaches no `future_event_timestamp` once it is due.
-    const dueOnly = (result: CarrierResult, source: string | undefined) => {
+    // (`plannedClocks`), for a parcel of a carrier that enters scans at their planned time.
+    const dueOnly = (result: CarrierResult) => {
       const planned = [declared, universalCarrier, metadata.active_tracking_carrier, askedCarrier, state.discovered_carrier]
         .some((carrier) => typeof carrier === 'string' && carrier !== 'unknown' && this.options.plannedScans?.(carrier) === true);
-      const ahead = planned || source === 'ParcelsApp' ? plannedClocks(result, now()) : [];
-      if (!planned && ahead.length > 0) report('provider_scans_held', String(source));
-      return withoutWrittenAhead(result, [...heldBack(), ...ahead]);
+      return withoutWrittenAhead(result, [...heldBack(), ...(planned ? plannedClocks(result, now()) : [])]);
     };
     // A provider's finished journey with a carrier that refuses the number as one it does not issue, which names neither
     // the carrier the parcel is filed under nor a country that carrier or the reader's lookup is in, is a stranger's
@@ -2748,8 +2709,7 @@ export class TrackingRouter {
     const heldUntil = new Map<UniversalSource, number>();
     // Providers that answered without history for this number in this check.
     const answeredEmpty: UniversalSource[] = [];
-    // Providers this check couldn't ask while their service paused: their cooldown, their hourly lookups or their budget of
-    // answers without history spent.
+    // Providers this check couldn't ask while their service paused: their cooldown, or their hourly lookups spent.
     const paused = new Set<UniversalSource>();
     const pausing = (source: UniversalSource) => paused.has(source)
       || (state.failures[source]?.kind === 'rate_limited' && millis(state.failures[source]?.retry_at) > now().getTime());
@@ -2757,11 +2717,8 @@ export class TrackingRouter {
     // the check asks the next providers meanwhile and comes back for the answer.
     const reading = new Map<UniversalSource, number>();
     // `patient`: asked for as long as the provider's patience, because others are left to ask and it reads on after
-    // the call. `again`: the second ask of a provider left reading. `racer`: one of two asked side by side
-    // (`askBeside`); once stopped it leaves nothing behind, and the `second`, asked ahead of its turn, leaves the
-    // reserve of the provider's allowance and keeps its turn when no lease comes.
-    type Racer = { stop: AbortSignal; second: boolean; asked: boolean };
-    const universal = async (source: UniversalSource, visit?: 'patient' | 'again', racer?: Racer): Promise<RoutedResult | null> => {
+    // the call. `again`: the second ask of a provider left reading.
+    const universal = async (source: UniversalSource, visit?: 'patient' | 'again'): Promise<RoutedResult | null> => {
       signal?.throwIfAborted();
       if (late) return null;
       // Node's AbortSignal.timeout requires integer milliseconds.
@@ -2769,14 +2726,13 @@ export class TrackingRouter {
       if ((visit !== 'again' && attemptedUniversal.has(source)) || remaining <= 5_000 || millis(state.failures[source]?.retry_at) > now().getTime()
         || (scheduled && awaitsInput(source)) || ((sparse || slowNaming) && attempts > 0) || namingRests) return null;
       if (source === 'Postal Ninja' && ninjaAfter.some((other) => !answeredEmpty.includes(other) && !pausing(other))) return null;
-      if (laterRound(source) && !prefetchedUniversal.has(source) && !FIRST_ROUND.some((first) => pausing(first) || awaitsInput(first))) return null;
       if (besideLabel && attempts >= LABEL_ROUND.length) return null;
       attemptedUniversal.add(source);
       // Asked now: what is recorded for it is what this ask finds.
       if (visit === 'again') heldUntil.delete(source);
       const prefetched = prefetchedUniversal.get(source) ?? this.options.takePrefetchedUniversal?.(source, universalNumber, providerPostcode);
       if (prefetched) {
-        const result = dueOnly(normalizeCarrierResult(prefetched), source);
+        const result = dueOnly(normalizeCarrierResult(prefetched));
         if (result && usable(result) && !anotherParcels(result)
           && !await strangersHistory(result)) {
           delete state.failures[source];
@@ -2785,14 +2741,8 @@ export class TrackingRouter {
       }
       const reused = this.options.reusedUniversal?.(source, universalNumber, providerPostcode, zone, askedCarrier);
       const tracked = state.preferred_provider === source && state.preferred_number === universalNumber;
-      // A check nobody asked for leaves a provider that spent its budget of answers without history
-      // (providerMisses.ts) to the numbers it tracked: it asks the next provider, as after a cooldown.
-      if (!reused && scheduled && !tracked && this.options.misses?.spent(source, now().getTime())) {
-        paused.add(source);
-        report('provider_budget_held', source); return null;
-      }
       const acquire = async () => {
-        try { return await this.options.health.acquireTrackingProvider(source, scheduled || racer?.second === true); }
+        try { return await this.options.health.acquireTrackingProvider(source, scheduled); }
         catch {
           report('health_store_unavailable', source, 'transport');
           state.failures[source] = { count: 0, kind: 'transport', retry_at: iso(now().getTime() + 15 * 60_000) };
@@ -2801,11 +2751,7 @@ export class TrackingRouter {
       };
       let token: string | null = null;
       if (!reused) {
-        const wait = this.options.wait ?? ((ms, abort) => sleep(ms, undefined, { signal: abort }));
-        const pause = async (ms: number) => {
-          try { await wait(ms, racer ? AbortSignal.any([racer.stop, ...(signal ? [signal] : [])]) : signal); }
-          catch (error) { if (signal?.aborted || !racer?.stop.aborted) throw error; }
-        };
+        const pause = this.options.wait ?? ((ms, abort) => sleep(ms, undefined, { signal: abort }));
         const since = performance.now();
         let waited = 0;
         // A wait is taken only when the call still keeps its full lookup budget after it: for a second ask, the
@@ -2816,7 +2762,7 @@ export class TrackingRouter {
         const keepsBudget = (ms: number) =>
           universalDeadline - Math.max(performance.now(), since + waited) - Math.max(0, ms) - 5_000 >= needed;
         let lease = await acquire();
-        for (let round = 0; lease && !lease.token && !lease.limited && !racer?.stop.aborted && millis(lease.retry_at); ) {
+        for (let round = 0; lease && !lease.token && !lease.limited && millis(lease.retry_at); ) {
           const wait = millis(lease.retry_at) - now().getTime();
           if (lease.held) {
             // Another check calls the provider, or spaces it after its call: this one waits its turn, asking again
@@ -2824,26 +2770,20 @@ export class TrackingRouter {
             const step = wait > PACING_WAIT_MS ? HELD_POLL_MS : Math.max(250, wait);
             if (!keepsBudget(step)) break;
             if (waited === 0) report('provider_paced', source);
-            await pause(step);
+            await pause(step, signal);
             waited += step;
           } else {
             // Spacing after another check frees the provider within seconds: wait
             // when the call keeps its full lookup budget. A cooldown is not waited for.
             if (round >= PACING_ROUNDS || wait > PACING_WAIT_MS || !keepsBudget(wait)) break;
             report('provider_paced', source);
-            await pause(Math.max(250, wait));
+            await pause(Math.max(250, wait), signal);
             waited += Math.max(250, wait);
             round++;
           }
-          if (racer?.stop.aborted) break;
           lease = await acquire();
         }
         if (!lease) return null; // Fail closed: do not flood upstreams when coordination is down.
-        if (racer?.stop.aborted) {
-          if (lease.token) await this.options.health.finishTrackingProvider(source, lease.token, 'unanswered', 0, 0).catch(() => undefined);
-          return null;
-        }
-        if (!lease.token && racer?.second) { attemptedUniversal.delete(source); return null; }
         if (!lease.token && (lease.held || lease.limited)) {
           // Still another check's when the wait would cut into its budget, or sent its lookups for the hour
           // (providerPolicy.ts): the check moves on to the next provider, and this one keeps no rest.
@@ -2858,7 +2798,6 @@ export class TrackingRouter {
         token = lease.token;
       }
       attempts++;
-      if (racer) racer.asked = true;
       if (nameless && !reused) state.naming_asked_at = iso(now().getTime());
       const before = performance.now();
       let kind: RoutingFailureKind | null = null;
@@ -2866,7 +2805,7 @@ export class TrackingRouter {
       let answered = false;
       // The number is behind a block the provider is still found in: this parcel waits, the provider does not rest.
       let behindBlock = false;
-      // Left while it reads the carriers for the number, or once another provider answered: neither an answer nor a failure.
+      // Left while it reads the carriers for the number: neither an answer nor a failure.
       let left = false;
       // Still fetching the carrier's history for the number when the call ended (17TRACK's code 100, Track718's
       // unfinished Juxi read): the parcel waits as after a failure, the provider does not rest. Counted as its failure,
@@ -2875,10 +2814,9 @@ export class TrackingRouter {
       try {
         const answer = await (reused ?? this.options.universal(source, universalNumber,
           Math.max(1, Math.min(visit === 'patient' ? universalSourcePatience(source) : universalSourceBudget(source),
-            Math.floor(universalDeadline - performance.now()) - 5_000)), providerPostcode, zone, askedCarrier,
-          ...(racer ? [racer.stop] as const : [])));
+            Math.floor(universalDeadline - performance.now()) - 5_000)), providerPostcode, zone, askedCarrier));
         answered = true;
-        const result = dueOnly(normalizeCarrierResult(answer), source);
+        const result = dueOnly(normalizeCarrierResult(answer));
         if (!result) throw new NoHistoryError(source, `${source} relays only rows the carrier holds back or not due yet`);
         if (!usable(result)) throw new TypeError('No usable universal progress');
         // An answer about another parcel is recorded as one without history: the provider does not know this one.
@@ -2897,8 +2835,6 @@ export class TrackingRouter {
         delete state.failures[source];
         return { result: { ...result, tracking_provider: source }, sourceCarrierId: 'unknown', swissPostReady: null, handoffFallbackErrorType: null };
       } catch (caught) {
-        // The other provider answered first, in this check or in another copy's that shares the call.
-        if (racer?.stop.aborted || caught instanceof StoppedLookup) { left = true; return null; }
         // A provider that refuses this server is asked less for a while (providerPolicy.ts).
         if (token !== null) providerRefused(source, caught);
         pending = carrierErrorReason(caught) === 'lookup_pending';
@@ -2937,11 +2873,6 @@ export class TrackingRouter {
         const failure = fail(source, error, true);
         kind = failure.kind;
         if (kind === 'not_found' || kind === 'no_history') answeredEmpty.push(source);
-        // The provider's own answer without history counts against its budget; a reused one counted for the check that asked.
-        if (token && !answered && (kind === 'not_found' || kind === 'no_history') && this.options.misses?.missed(source, now().getTime())) {
-          report('provider_budget_spent', source, kind);
-          recordProviderBudgetSpent(source);
-        }
         // The provider rests as long as its own answer (or its block's pause) says, not as long as this parcel waits
         // for it: a parcel's wait doubles with its own failures, up to 6 h.
         retryAfterMs = routingFailure(error).retryAfterMs;
@@ -2977,74 +2908,36 @@ export class TrackingRouter {
     let selected: { value: RoutedResult; source: UniversalSource } | undefined;
     // The most scans a provider held beside the carrier's partial answer or label.
     let fullest = 0;
-    // What a provider's answer gives the check, or undefined when it asks on.
-    const serves = (source: UniversalSource, value: RoutedResult | null): typeof selected => {
+    // A check someone waits for leaves a provider that reads on after its call (Ordertracker) once its patience is
+    // over, asks the providers after it, and comes back for its answer when none of them had progress.
+    const visits: Array<{ source: UniversalSource; again?: true }> = ordered.map((source) => ({ source }));
+    for (const [index, { source, again }] of visits.entries()) {
+      const visit = again ? 'again' : !scheduled && index < visits.length - 1 ? 'patient' : undefined;
+      const value = await universal(source, visit).catch((error: unknown) => {
+        // A later cooldown cannot erase an answer already available to preserve.
+        if (thinAnswer && error instanceof RoutingDeferred) return null;
+        throw error;
+      });
+      if (!value) {
+        if (visit === 'patient' && reading.has(source)) visits.push({ source, again: true });
+        continue;
+      }
       // A newly preferred fallback must not hide progress already held by another source.
-      if (!value || (source === 'Track123' && latest(value) < millis(state.last_event_at))) return undefined;
+      if (source === 'Track123' && latest(value) < millis(state.last_event_at)) continue;
       // The carrier's partial answer stands unless this history is fuller and not behind it.
       if (partialDirect) {
         const filled = fillPartialAnswer(declared, number, partialDirect.value.result, value.result);
-        if (!filled) return undefined;
+        if (!filled) continue;
         value.result = filled;
         fullest = Math.max(fullest, scanCount(filled));
       }
       // Beside the carrier's label, only progress serves the parcel.
       if ((needsProgress || partialDirect?.label) && !hasRoutingProgress(value.result)) {
         if (!partialDirect) thinAnswer ??= { value, source };
-        return undefined;
+        continue;
       }
-      return { value, source };
-    };
-    const ask = async (source: UniversalSource, visit?: 'patient' | 'again', racer?: Racer) => {
-      const value = await universal(source, visit, racer).catch((error: unknown) => {
-        // A later cooldown cannot erase an answer already available to preserve.
-        if (thinAnswer && error instanceof RoutingDeferred) return null;
-        throw error;
-      });
-      return serves(source, value);
-    };
-    // Two providers side by side, the second once the first is slow (BESIDE): the check takes the first answer with
-    // progress. One without waits for the other's, and serves the check when that has none either.
-    const askBeside = async (source: UniversalSource, second: UniversalSource, visit?: 'patient'): Promise<typeof selected> => {
-      const stop = new AbortController();
-      const beside: Racer = { stop: stop.signal, second: true, asked: false };
-      const first = ask(source, visit, { stop: stop.signal, second: false, asked: false });
-      let timer: ReturnType<typeof setTimeout> | undefined;
-      const slow = await Promise.race([first.then(() => false, () => false),
-        new Promise<boolean>((resolve) => { timer = setTimeout(() => resolve(true), BESIDE_AFTER_MS); })]);
-      clearTimeout(timer);
-      if (!slow) return await first;
-      const both = [first, ask(second, undefined, beside)];
-      let served: typeof selected;
-      try {
-        served = await new Promise((resolve, reject) => {
-          let waiting = both.length;
-          let label: typeof selected;
-          for (const asked of both) asked.then((answer) => {
-            label ??= answer;
-            if (answer && hasRoutingProgress(answer.value.result)) resolve(answer);
-            else if (--waiting === 0) resolve(label);
-          }, reject);
-        });
-        return served;
-      } finally {
-        stop.abort(new StoppedLookup());
-        await Promise.allSettled(both);
-        const outcome = !beside.asked ? 'unasked' : !served ? 'neither' : served.source === second ? 'won' : 'lost';
-        recordProviderBeside(second, outcome);
-        report('provider_beside', second, outcome);
-      }
-    };
-    // A check someone waits for leaves a provider that reads on after its call (Ordertracker) once its patience is
-    // over, asks the providers after it, and comes back for its answer when none of them had progress.
-    const visits: Array<{ source: UniversalSource; again?: true }> = ordered.map((source) => ({ source }));
-    for (const [index, { source, again }] of visits.entries()) {
-      const visit = !scheduled && index < visits.length - 1 ? 'patient' : undefined;
-      const second = addition && !scheduled && !again ? BESIDE[source] : undefined;
-      selected = second && plan.rank(second) <= plan.rank(source) && visits.slice(index + 1).some((later) => later.source === second)
-        ? await askBeside(source, second, visit) : await ask(source, again ? 'again' : visit);
-      if (selected) break;
-      if (!again && visit === 'patient' && reading.has(source)) visits.push({ source, again: true });
+      selected = { value, source };
+      break;
     }
     const withoutProgress = !selected && Boolean(thinAnswer);
     selected ??= thinAnswer;
@@ -3125,7 +3018,7 @@ export class TrackingRouter {
         state.last_event_at = watermark;
         if (direct) return persistResult(direct, state.discovered_carrier);
         // The provider's copies of rows the carrier holds back are no scans.
-        const scans = dueOnly(value.result, typeof value.result.tracking_provider === 'string' ? value.result.tracking_provider : undefined);
+        const scans = dueOnly(value.result);
         if (!scans) return defer();
         value = { ...value, result: scans };
       }

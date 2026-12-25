@@ -47,8 +47,8 @@ describe('the last day saved with a check', () => {
   });
 
   it('stays while a universal provider answers for the carrier in the same wait', () => {
-    expect(kept({ tracking_provider: 'parcelsapp' }, 'ready_for_pickup')).toBe('2026-12-28');
-    expect(kept({ tracking_provider: 'parcelsapp' }, 'ready_for_pickup', { ...saved, current_stage: 'in_transit' })).toBeNull();
+    expect(kept({ tracking_provider: 'ship24' }, 'ready_for_pickup')).toBe('2026-12-28');
+    expect(kept({ tracking_provider: 'ship24' }, 'ready_for_pickup', { ...saved, current_stage: 'in_transit' })).toBeNull();
   });
 
   it('stays once the parcel left the point, collected or on its way back', () => {
@@ -60,7 +60,7 @@ describe('the last day saved with a check', () => {
   });
 
   it('does not follow the parcel to another carrier', () => {
-    expect(kept({ tracking_provider: 'parcelsapp' }, 'ready_for_pickup', saved, 'dhl')).toBeNull();
+    expect(kept({ tracking_provider: 'ship24' }, 'ready_for_pickup', saved, 'dhl')).toBeNull();
     expect(kept({ active_tracking_carrier: 'dhl' }, 'delivered')).toBeNull();
   });
 });

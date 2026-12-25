@@ -71,7 +71,7 @@ it('retains original exceptions, provider causes, and SDK diagnostic context', a
   expect(initObservability()).toBe(true);
   const error = new UniversalTrackingError([
     { source: '17TRACK', reason: 'history unavailable', error: new Error('17TRACK returned HTTP 429') },
-    { source: 'ParcelsApp', reason: 'history unavailable', error: new Error('ParcelsApp identity missing') },
+    { source: 'Ship24', reason: 'history unavailable', error: new Error('Ship24 identity missing') },
   ]);
 
   let operationalEventId: string | null = null;
@@ -101,7 +101,7 @@ it('retains original exceptions, provider causes, and SDK diagnostic context', a
   expect(captured.events).toHaveLength(2);
   const operational = captured.events.find((event) => event.event_id === operationalEventId)!;
   expect(operational.exception?.values?.map((value) => value.value)).toEqual(expect.arrayContaining([
-    error.message, '17TRACK returned HTTP 429', 'ParcelsApp identity missing',
+    error.message, '17TRACK returned HTTP 429', 'Ship24 identity missing',
   ]));
   expect(operational.contexts?.UniversalTrackingError).toHaveProperty('failures');
   expect(operational.tags).toMatchObject({
@@ -157,10 +157,10 @@ it('retains original exceptions, provider causes, and SDK diagnostic context', a
     provider: '17TRACK', error_type: 'UpstreamHttpError', error_message: expect.stringContaining('429'), upstream_status: 429 });
   warn.mockRestore();
   const log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
-  reportRoutingEvent('fresher_provider_found', { carrier: 'dhl', provider: 'ParcelsApp', trackingNumber: 'TEST-first' });
+  reportRoutingEvent('fresher_provider_found', { carrier: 'dhl', provider: 'Ship24', trackingNumber: 'TEST-first' });
   // The router has already adopted the fresher provider: the log line is the record of it.
   expect(JSON.parse(String(log.mock.calls.at(-1)?.[0]))).toMatchObject({ event: 'tracking_routing', decision: 'fresher_provider_found',
-    carrier: 'dhl', provider: 'ParcelsApp' });
+    carrier: 'dhl', provider: 'Ship24' });
   log.mockRestore();
   // Routing signals go to the check that reported them, for the review queues, and stay out of Sentry.
   const signals: RoutingSignal[] = [];
@@ -194,25 +194,21 @@ it('retains original exceptions, provider causes, and SDK diagnostic context', a
   // With an exception attached, Sentry titles the issue after its top frame, not the message.
   expect(storeDown.exception).toBeUndefined();
   expect(storeDown.breadcrumbs).toEqual(expect.arrayContaining([
-    expect.objectContaining({ category: 'tracking-routing', message: 'fresher_provider_found', data: { provider: 'ParcelsApp' } }),
+    expect.objectContaining({ category: 'tracking-routing', message: 'fresher_provider_found', data: { provider: 'Ship24' } }),
     expect.objectContaining({ category: 'tracking-routing', message: 'carrier_auto_swapped', data: { provider: 'gls' } }),
     expect.objectContaining({ category: 'tracking-routing', message: 'carrier_coverage_discovered', data: { provider: 'Example Parcel Co' } }),
   ]));
 
   // A provider refusing this server whatever it is asked is a log line; raised, it is an issue per provider.
-  reportRoutingEvent('provider_blocked', { carrier: 'unknown', provider: 'ParcelsApp', category: 'rate_limited', trackingNumber: 'TEST-first' });
+  reportRoutingEvent('provider_blocked', { carrier: 'unknown', provider: 'Ship24', category: 'rate_limited', trackingNumber: 'TEST-first' });
   await flushObservability();
   expect(captured.events.some((event) => event.message === 'Tracking routing: provider_blocked')).toBe(false);
-  raiseProviderBlock({ carrier: 'unknown', provider: 'ParcelsApp', trackingNumber: 'TEST-first' });
+  raiseProviderBlock({ carrier: 'unknown', provider: 'Ship24', trackingNumber: 'TEST-first' });
   await flushObservability();
   const blocked = captured.events.find((event) => event.message === 'Tracking routing: provider_blocked')!;
   expect(blocked.level).toBe('warning');
-  expect(blocked.tags).toMatchObject({ component: 'tracking-routing', operation: 'provider_blocked', provider: 'ParcelsApp', failure_category: 'rate_limited' });
-  expect(blocked.fingerprint).toEqual(['delivery-tracker', 'tracking-routing', 'provider_blocked', 'ParcelsApp', 'rate_limited']);
-  // A provider's spent budget of answers without history is the budget at work: a log line and a count, no issue.
-  reportRoutingEvent('provider_budget_spent', { carrier: 'unknown', provider: 'ParcelsApp', category: 'no_history' });
-  await flushObservability();
-  expect(captured.events.some((event) => event.message === 'Tracking routing: provider_budget_spent')).toBe(false);
+  expect(blocked.tags).toMatchObject({ component: 'tracking-routing', operation: 'provider_blocked', provider: 'Ship24', failure_category: 'rate_limited' });
+  expect(blocked.fingerprint).toEqual(['delivery-tracker', 'tracking-routing', 'provider_blocked', 'Ship24', 'rate_limited']);
   const refusedBody = '<h1>Access Denied</h1><p>Reference #18.test.123; parcel 8U00000000000</p>';
   const fetcher = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => new Response(refusedBody, {
     status: 403, headers: { 'content-type': 'text/html', 'x-request-id': 'example-request-id',

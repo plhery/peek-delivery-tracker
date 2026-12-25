@@ -188,7 +188,7 @@ class ParcelLinkTests {
                 "active_tracking_number": "990000000000000001",
                 "original_carrier": "asendia",
                 "original_tracking_number": "TESTPARCEL654321",
-                "tracking_provider": "ParcelsApp",
+                "tracking_provider": "17TRACK",
                 "carrier_answered": true,
                 "auto_changed_from": "unknown",
                 "auto_changed_to": "asendia",
@@ -229,7 +229,7 @@ class ParcelLinkTests {
         assertEquals(CarrierId.SwissPost, parcel.activeTrackingCarrier)
         assertEquals(CarrierId("asendia"), parcel.displayedCarrier)
         assertEquals(listOf("990000000000000001", "TESTPARCEL654321"), parcel.trackingNumbers.map { it.number })
-        assertEquals("ParcelsApp", data.trackingProvider)
+        assertEquals("17TRACK", data.trackingProvider)
         assertEquals(true, data.carrierAnswered)
         assertEquals(CarrierId.Unknown, data.autoChangedFrom)
         assertEquals(CarrierId("asendia"), data.autoChangedTo)

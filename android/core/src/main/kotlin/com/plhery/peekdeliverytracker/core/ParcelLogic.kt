@@ -159,7 +159,7 @@ val Parcel.linkPostcode: String?
     }
 
 /**
- * The parcel's own postcode a tracking provider was sent and asked for one all the same (ParcelsApp's request), which
+ * The parcel's own postcode a tracking provider was sent and asked for one all the same (17TRACK's request), which
  * its owner is asked to check; null once they have changed it, until the next check answers.
  */
 val Parcel.providerRefusedPostcode: String?

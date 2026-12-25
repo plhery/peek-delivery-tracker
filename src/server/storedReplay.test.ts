@@ -137,19 +137,19 @@ describe('stored scan replay', () => {
   });
 
   it("reads a universal provider's copy with the wording rules scoped to the carrier behind it, the parcel's own when it names none", () => {
-    // The scraper reads BUFFALO's "IN TRIP" as ParcelsApp relays it as out for delivery, a rule no map holds.
-    const copy = (id: string, stage: string, raw: JsonObject) => scan(id, 'unknown', '2026-11-02T10:00:00Z', stage, 'IN TRIP',
-      { universal_provider: 'ParcelsApp', stage, stage_source: 'none', ...raw });
-    const buffalo = (...events: StoredScan[]): StoredParcel => ({ ...parcel(...events), carriers: ['buffalo-ex'] });
+    // The scraper reads Poste Italiane's "Processing at warehouse" as Ship24 relays it as in transit, a rule no map holds.
+    const copy = (id: string, stage: string, raw: JsonObject) => scan(id, 'unknown', '2026-11-02T10:00:00Z', stage, 'Processing at warehouse',
+      { universal_provider: 'Ship24', stage, stage_source: 'none', ...raw });
+    const italian = (...events: StoredScan[]): StoredParcel => ({ ...parcel(...events), carriers: ['poste-italiane'] });
 
-    expect(replayParcel(buffalo(copy('trip', 'pending', {})))).toEqual([expect.objectContaining({
-      row: 'trip', source: 'unknown', from: 'pending', to: 'out_for_delivery', reason: 'scoped', stageSource: 'wording:provider',
+    expect(replayParcel(italian(copy('depot', 'pending', {})))).toEqual([expect.objectContaining({
+      row: 'depot', source: 'unknown', from: 'pending', to: 'in_transit', reason: 'scoped', stageSource: 'wording:provider',
     })]);
     // Another provider, another carrier's parcel, a handed-over parcel's, or a row that has the stage already.
-    expect(replayParcel(buffalo(copy('trip', 'pending', { universal_provider: '17TRACK' })))).toEqual([]);
-    expect(replayParcel({ ...parcel(copy('trip', 'pending', {})), carriers: ['usps'] })).toEqual([]);
-    expect(replayParcel({ ...parcel(copy('trip', 'pending', {})), carriers: ['buffalo-ex', 'usps'] })).toEqual([]);
-    expect(replayParcel(buffalo(copy('trip', 'out_for_delivery', { stage_source: 'wording:provider' })))).toEqual([]);
+    expect(replayParcel(italian(copy('depot', 'pending', { universal_provider: '17TRACK' })))).toEqual([]);
+    expect(replayParcel({ ...parcel(copy('depot', 'pending', {})), carriers: ['usps'] })).toEqual([]);
+    expect(replayParcel({ ...parcel(copy('depot', 'pending', {})), carriers: ['poste-italiane', 'usps'] })).toEqual([]);
+    expect(replayParcel(italian(copy('depot', 'in_transit', { stage_source: 'wording:provider' })))).toEqual([]);
   });
 
   it('stores a notice after the delivery round as the sync does, pending', () => {
@@ -305,7 +305,7 @@ describe('stored scan replay', () => {
   it("deletes a universal provider's copy to the minute of its row to the second, which takes the copy's place", () => {
     // An answer listed one scan twice in a minute, and both copies were stored (synthetic wording and places).
     const copy = (id: string, time: string, location: string | null, raw: JsonObject = {}): StoredScan => ({
-      ...scan(id, 'unknown', time, 'in_transit', 'Departed from sorting center', { time, universal_provider: 'ParcelsApp', stage: 'in_transit', ...raw }),
+      ...scan(id, 'unknown', time, 'in_transit', 'Departed from sorting center', { time, universal_provider: 'Ship24', stage: 'in_transit', ...raw }),
       providerEventId: providerEventId('unknown', time, location ?? '', 'Departed from sorting center'), location,
     });
     const minute = copy('minute', '2026-10-28T09:14:00Z', 'Example Town');
@@ -313,7 +313,7 @@ describe('stored scan replay', () => {
     const changes = replayParcel(parcel(second, minute));
 
     expect(changes).toEqual([expect.objectContaining({
-      kind: 'copy', row: 'minute', from: '2026-10-28T09:14:00.000Z', to: 'second', provider: 'ParcelsApp', location: 'Example Town',
+      kind: 'copy', row: 'minute', from: '2026-10-28T09:14:00.000Z', to: 'second', provider: 'Ship24', location: 'Example Town',
       previousProviderEventId: minute.providerEventId, keptProviderEventId: second.providerEventId,
       providerEventId: providerEventId('unknown', '2026-10-28T09:14:37Z', 'Example Town', 'Departed from sorting center'), clash: false,
     })]);
@@ -344,7 +344,7 @@ describe('stored scan replay', () => {
 
   it('prints every row and parcel it changes, as they stand, before its first change: its own backup', () => {
     const copy = (id: string, time: string, location: string | null): StoredScan => ({
-      ...scan(id, 'unknown', time, 'in_transit', 'Departed from sorting center', { time, universal_provider: 'ParcelsApp', stage: 'in_transit' }),
+      ...scan(id, 'unknown', time, 'in_transit', 'Departed from sorting center', { time, universal_provider: 'Ship24', stage: 'in_transit' }),
       providerEventId: providerEventId('unknown', time, location ?? '', 'Departed from sorting center'), location,
     });
     const label = scan('label', 'gofo', '2026-10-19T10:00:00Z', 'in_transit', 'Shipping Label Created', { provider_code: '100', stage: 'in_transit' });
@@ -380,7 +380,7 @@ describe('stored scan replay', () => {
 
   it("leaves rows to the minute another provider, another minute, wording or stage, or two rows to the second share", () => {
     const at = (id: string, time: string, raw: JsonObject = {}, description = 'Departed from sorting center', stage = 'in_transit') =>
-      scan(id, 'unknown', time, stage, description, { time, universal_provider: 'ParcelsApp', stage, ...raw });
+      scan(id, 'unknown', time, stage, description, { time, universal_provider: 'Ship24', stage, ...raw });
     const minute = at('minute', '2026-10-28T09:14:00Z');
     const copies = (...scans: StoredScan[]) => replayParcel(parcel(...scans)).filter((change) => change.kind === 'copy');
     for (const second of [
@@ -641,10 +641,10 @@ describe('stored scan replay', () => {
   });
 
   it('checks a delivery only a universal provider\'s row shows daily for a while, as the sync does', () => {
-    // The carrier was down and ParcelsApp relayed its newest scan; a release now reads that row as delivered.
+    // The carrier was down and Ship24 relayed its newest scan; a release now reads that row as delivered.
     const own = scan('sorted', 'dpd-pl', '2026-09-08T14:00:00Z', 'in_transit', 'Sorted', { provider_code: 'T1', stage: 'in_transit' });
     const relayed: StoredScan = { ...scan('relay', 'unknown', '2026-09-09T09:00:00Z', 'in_transit', 'Parcel handed over to recipient',
-      { universal_provider: 'ParcelsApp', stage: 'in_transit' }) };
+      { universal_provider: 'Ship24', stage: 'in_transit' }) };
     const reread = { kind: 'stage', parcel: 'parcel-1', row: 'relay', source: 'unknown', open: true, from: 'in_transit', to: 'delivered',
       code: 'D1', reason: 'mapped', declared: 'delivered', stageSource: 'carrier_map', read: { description: '', raw: {} } } as const;
     const moved = followedScans([{ ...parcel(own, relayed), stage: 'in_transit' }], [reread]);

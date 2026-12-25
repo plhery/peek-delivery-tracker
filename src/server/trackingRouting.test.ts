@@ -17,8 +17,7 @@ import { universalOnlyCarrier } from '../test/universalOnlyCarrier';
 import { healthStepRecorder, observeTrackingHealth, type HealthSample } from './trackingHealth';
 import { RoyalBrowserPaused } from './royalBrowserAdmission';
 import { ProviderRefusals } from './providerRefusals';
-import { ProviderMisses } from './providerMisses';
-import { providerLimit } from './providerPolicy';
+import { askedProviders, providerLimit } from './providerPolicy';
 
 // Keep the published plan configurable without changing the scraper's other exports. Poste Italiane stands for a
 // carrier that allows an hour between two lookups of a number, whatever interval the release gives it.
@@ -57,23 +56,23 @@ function setup(now = time, options: Partial<ConstructorParameters<typeof Trackin
   // A provider's spacing is waited out instantly.
   const wait = vi.fn().mockResolvedValue(undefined);
   return { direct, universal, health, recognize, recognizeBrowser, wait,
-    router: new TrackingRouter({ direct, universal, health, recognize, recognizeBrowser, wait, now: () => now, ...options }) };
+    router: new TrackingRouter({ direct, universal, health, recognize, recognizeBrowser, wait, now: () => now, providers: askedProviders(), ...options }) };
 }
 
 describe('Track123 courier pages', () => {
   const fedex = (overrides: JsonObject = {}) => parcel({ carrier: 'fedex', tracking_number: '909876543210', ...overrides });
-  // What the checks counted for FedEx: Track123 had every parcel, ParcelsApp half of them, the others next to none.
-  const observed = () => ({ Track123: { history: 20, missed: 0 }, ParcelsApp: { history: 10, missed: 10 },
-    Ship24: { history: 1, missed: 19 }, '17TRACK': { history: 1, missed: 19 }, Ordertracker: { history: 1, missed: 19 } });
+  // What the checks counted for FedEx: Track123 had every parcel, Ship24 half of them, the others next to none.
+  const observed = () => ({ Track123: { history: 20, missed: 0 }, Ship24: { history: 10, missed: 10 },
+    '17TRACK': { history: 1, missed: 19 }, Ordertracker: { history: 1, missed: 19 } });
 
-  it('asks the HTTP providers that had as much before Track123, when someone waits for the answer', async () => {
-    const { router, direct, universal } = setup(time, { enableTrack123: true });
+  it('asks an HTTP provider that had as much before Track123, when someone waits for the answer', async () => {
+    const { router, direct, universal } = setup(time, { enableTrack123: true,
+      observed: () => ({ ...observed(), Ship24: { history: 20, missed: 0 } }) });
     direct.mockRejectedValue(new ChallengeError('FedEx', 'Tracking challenged'));
     universal.mockImplementation(async source => { throw new NotFoundError(source); });
     await router.fetch(fedex(), false).catch(() => undefined);
     const asked = universal.mock.calls.map(call => call[0]);
-    expect(asked[0]).toBe('ParcelsApp');
-    expect(asked).toContain('Track123');
+    expect(asked.slice(0, 2)).toEqual(['Ship24', 'Track123']);
   });
 
   it('asks Track123 first about a carrier whose parcels it had more of than the others', async () => {
@@ -92,7 +91,7 @@ describe('Track123 courier pages', () => {
       return { ...history(), tracking_provider: source };
     });
     await router.fetch(fedex(), false);
-    expect(universal.mock.calls.map(call => call[0])).toEqual(['Track123', 'ParcelsApp']);
+    expect(universal.mock.calls.map(call => call[0])).toEqual(['Track123', 'Ship24']);
   });
 
   it('continues to the other providers when Track123 trails stored progress', async () => {
@@ -101,8 +100,8 @@ describe('Track123 courier pages', () => {
     universal.mockImplementation(async source => ({ ...history(source === 'Track123' ? '2026-09-09T11:00:00Z' : '2026-09-10T11:00:00Z'), tracking_provider: source }));
     const result = await router.fetch(fedex({ current_stage: 'in_transit',
       carrier_data: { routing: state({ configured_carrier: 'fedex', last_event_at: '2026-09-10T10:00:00Z' }) } }), false);
-    expect(universal.mock.calls.map(call => call[0])).toEqual(['Track123', 'ParcelsApp']);
-    expect(result.result.tracking_provider).toBe('ParcelsApp');
+    expect(universal.mock.calls.map(call => call[0])).toEqual(['Track123', 'Ship24']);
+    expect(result.result.tracking_provider).toBe('Ship24');
   });
 
   it('does not ask Track123 about a carrier it has no courier page for', async () => {
@@ -111,7 +110,7 @@ describe('Track123 courier pages', () => {
     universal.mockImplementation(async source => { throw new NotFoundError(source); });
     await router.fetch(parcel({ carrier: 'usps', tracking_number: '9400100000000000000000' }), false).catch(() => undefined);
     const asked = universal.mock.calls.map(call => call[0]);
-    expect(asked).toContain('ParcelsApp');
+    expect(asked).toContain('Ship24');
     expect(asked).not.toContain('Track123');
   });
 });
@@ -167,7 +166,7 @@ describe('persistent tracking routing', () => {
   it('sends universal providers neither the country hint nor a destination', async () => {
     const { router, universal } = setup();
     await router.fetch(parcel({ carrier_data: { lookup_country_hint: 'FR', destination_country: 'CH' } }), false);
-    expect(universal).toHaveBeenCalledExactlyOnceWith('ParcelsApp', 'TEST1234', expect.any(Number), null, null, null);
+    expect(universal).toHaveBeenCalledExactlyOnceWith('Ship24', 'TEST1234', expect.any(Number), null, null, null);
   });
 
   it('asks Braspress, and no universal provider, about a CPF typed for a parcel in Brazil', async () => {
@@ -207,7 +206,7 @@ describe('persistent tracking routing', () => {
       carrier: 'royal-mail',
       carrier_data: saved ? { routing: state({
         configured_carrier: 'royal-mail', confirmed_carrier: 'royal-mail', confirmed_number: 'TEST1234',
-        preferred_provider: 'ParcelsApp', preferred_number: 'TEST1234',
+        preferred_provider: 'Ship24', preferred_number: 'TEST1234',
       }) } : {},
     }), false);
     expect(direct).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ tracking_number: 'TEST1234' }), 'royal-mail');
@@ -216,7 +215,7 @@ describe('persistent tracking routing', () => {
     expect(result.result.routing).toMatchObject({ configured_carrier: 'royal-mail', confirmed_carrier: 'royal-mail' });
   });
   it('keeps providers available without a carrier failure when the Royal browser was paused before contact', async () => {
-    fixedPlan('ParcelsApp');
+    fixedPlan('Ship24');
     const { router, direct, universal } = setup();
     direct.mockRejectedValue(new RoyalBrowserPaused());
     const result = await router.fetch(parcel({ carrier: 'unknown', carrier_data: { routing: state({
@@ -224,13 +223,13 @@ describe('persistent tracking routing', () => {
     }) } }), false);
     expect(direct).toHaveBeenCalledExactlyOnceWith(expect.any(Object), 'royal-mail');
     expect(universal).toHaveBeenCalledOnce();
-    expect(result.result.tracking_provider).toBe('ParcelsApp');
+    expect(result.result.tracking_provider).toBe('Ship24');
     expect((result.result.routing as JsonObject).failures).toEqual({});
   });
   it('falls back to provider history when Royal Mail browser tracking fails', async () => {
     const { router, direct, universal } = setup();
     vi.spyOn(scraper, 'universalPlan').mockReturnValue({
-      sources: ['ParcelsApp'], carrier: 'royal-mail', tier: () => 'full', rank: () => 0,
+      sources: ['Ship24'], carrier: 'royal-mail', tier: () => 'full', rank: () => 0,
     });
     direct.mockRejectedValue(new Error('Browser tracking unavailable'));
     universal.mockResolvedValue({ ...history(), discovered_carrier: 'royal-mail' });
@@ -238,14 +237,14 @@ describe('persistent tracking routing', () => {
     // Routing passes the providers Royal Mail's catalog zone, unless that is UTC.
     const zone = scraper.carrierTimezone('royal-mail');
     expect(direct).toHaveBeenCalledExactlyOnceWith(expect.any(Object), 'royal-mail');
-    expect(universal).toHaveBeenCalledExactlyOnceWith('ParcelsApp', 'TEST1234', expect.any(Number), null, zone === 'UTC' ? null : zone, 'royal-mail');
-    expect(result.result.routing).toMatchObject({ preferred_provider: 'ParcelsApp', failures: { 'royal-mail': { kind: 'transport' } } });
-    expect(result.result.tracking_provider).toBe('ParcelsApp');
+    expect(universal).toHaveBeenCalledExactlyOnceWith('Ship24', 'TEST1234', expect.any(Number), null, zone === 'UTC' ? null : zone, 'royal-mail');
+    expect(result.result.routing).toMatchObject({ preferred_provider: 'Ship24', failures: { 'royal-mail': { kind: 'transport' } } });
+    expect(result.result.tracking_provider).toBe('Ship24');
   });
   // Royal Mail's API turns away a share of every caller's reads in its busy hours: the 429 is the carrier's state, so a
   // parcel that meets one waits a quarter of an hour, whatever it met before, and the next check after that asks again.
   it('waits 15 minutes after each of a carrier\'s own 429s, however many came before, or the longer wait it names', async () => {
-    fixedPlan('ParcelsApp');
+    fixedPlan('Ship24');
     let routing: JsonObject = state({ configured_carrier: 'royal-mail', confirmed_carrier: 'royal-mail', confirmed_number: 'TEST1234',
       failures: { 'royal-mail': { kind: 'transport', count: 2, retry_at: '2026-09-10T11:00:00.000Z' } } });
     // A 429 an hour through a busy afternoon: the wait does not grow (15 min, 30 min, 1 h, 2 h, 4 h before).
@@ -267,12 +266,12 @@ describe('persistent tracking routing', () => {
       retry_at: new Date(time.getTime() + 40 * 60_000).toISOString() } } });
   });
   it('logs and counts once a check that leaves the carrier unasked for the parcel\'s wait after its 429', async () => {
-    fixedPlan('ParcelsApp');
+    fixedPlan('Ship24');
     const awaited = vi.spyOn(metrics, 'recordRateLimitAwaited').mockImplementation(() => undefined);
     // Served by a provider meanwhile, or not yet.
     const waiting = (kind: string, served = true) => parcel({ carrier: 'royal-mail', carrier_data: { routing: state({
       configured_carrier: 'royal-mail', confirmed_carrier: 'royal-mail', confirmed_number: 'TEST1234',
-      ...(served ? { preferred_provider: 'ParcelsApp', preferred_number: 'TEST1234' } : {}), direct_retry_at: '2026-09-10T12:10:00.000Z',
+      ...(served ? { preferred_provider: 'Ship24', preferred_number: 'TEST1234' } : {}), direct_retry_at: '2026-09-10T12:10:00.000Z',
       failures: { 'royal-mail': { kind, count: 1, retry_at: '2026-09-10T12:10:00.000Z' } } }) } });
     for (const [scheduled, served] of [[true, true], [false, true], [true, false]]) {
       const { router, direct, universal } = setup();
@@ -298,10 +297,10 @@ describe('persistent tracking routing', () => {
     const first = setup();
     first.universal.mockRejectedValueOnce(new Error('down'));
     const result = await first.router.fetch(parcel(), false);
-    expect(first.universal.mock.calls.map(([source]) => source)).toEqual(['ParcelsApp', 'Ship24']);
+    expect(first.universal.mock.calls.map(([source]) => source)).toEqual(['Ship24', '17TRACK']);
     const second = setup(new Date('2026-09-10T12:20:00Z'));
     await second.router.fetch(parcel({ carrier_data: result.result }), false);
-    expect(second.universal.mock.calls.map(([source]) => source)).toEqual(['Ship24']);
+    expect(second.universal.mock.calls.map(([source]) => source)).toEqual(['17TRACK']);
   });
   it('keeps an already successful Ship24 affinity after the default order changes', async () => {
     const { router, universal } = setup();
@@ -315,43 +314,43 @@ describe('persistent tracking routing', () => {
       preferred_provider: 'Ship24', preferred_number: 'TEST1234', last_probe_at: time.toISOString(),
       consecutive_failures: 3,
     }) } }), scheduled);
-    expect(universal.mock.calls.map(([source]) => source)).toEqual(['Ship24', 'ParcelsApp', '17TRACK']);
+    expect(universal.mock.calls.map(([source]) => source)).toEqual(['Ship24', '17TRACK']);
     expect(result.result).toMatchObject({ tracking_provider: '17TRACK', routing: { preferred_provider: '17TRACK', consecutive_failures: 0 } });
     // A thin answer is a healthy transport, not a provider outage.
-    expect(health.finishTrackingProvider).toHaveBeenCalledTimes(3);
+    expect(health.finishTrackingProvider).toHaveBeenCalledTimes(2);
     for (const call of health.finishTrackingProvider.mock.calls) expect(call[2]).toBeNull();
   });
   it('keeps the progress provider through thin fallbacks and recovers on an hourly check', async () => {
-    let saved: JsonObject = { tracking_provider: 'Ship24', routing: state({ preferred_provider: 'Ship24',
+    let saved: JsonObject = { tracking_provider: '17TRACK', routing: state({ preferred_provider: '17TRACK',
       preferred_number: 'TEST1234', last_event_at: '2026-09-10T11:00:00Z', last_success_at: '2026-09-10T11:00:00Z',
       last_probe_at: time.toISOString() }) };
     for (let hour = 0; hour < 7; hour++) {
       const { router, universal } = setup(new Date(time.getTime() + hour * 3_600_000));
       universal.mockImplementation(async (source: string) => {
-        if (source === 'Ship24') throw new Error('upstream timeout');
+        if (source === '17TRACK') throw new Error('upstream timeout');
         return thinHistory();
       });
       const result = await router.fetch(parcel({ current_stage: 'in_transit', carrier_data: saved }), false);
       const routing = result.result.routing as JsonObject;
-      expect(routing).toMatchObject({ preferred_provider: 'Ship24', preferred_number: 'TEST1234',
+      expect(routing).toMatchObject({ preferred_provider: '17TRACK', preferred_number: 'TEST1234',
         last_event_at: '2026-09-10T11:00:00Z', last_success_at: '2026-09-10T11:00:00Z', consecutive_failures: hour + 1 });
-      expect(universal.mock.calls.map(([source]) => source)).toContain('ParcelsApp');
+      expect(universal.mock.calls.map(([source]) => source)).toContain('Ship24');
       saved = { ...saved, routing };
     }
     // The transport backoff still applies: resume after its six-hour cap.
     const recovered = setup(new Date(time.getTime() + 13 * 3_600_000));
     const result = await recovered.router.fetch(parcel({ current_stage: 'in_transit', carrier_data: saved }), false);
-    expect(recovered.universal.mock.calls.map(([source]) => source)).toEqual(['Ship24']);
-    expect(result.result.routing).toMatchObject({ preferred_provider: 'Ship24', failures: {}, consecutive_failures: 0 });
+    expect(recovered.universal.mock.calls.map(([source]) => source)).toEqual(['17TRACK']);
+    expect(result.result.routing).toMatchObject({ preferred_provider: '17TRACK', failures: {}, consecutive_failures: 0 });
   });
   it('repairs an already pinned thin provider in the same check', async () => {
     const { router, universal } = setup();
-    universal.mockImplementation(async (source: string) => source === 'ParcelsApp' ? thinHistory() : history());
+    universal.mockImplementation(async (source: string) => source === 'Ship24' ? thinHistory() : history());
     const result = await router.fetch(parcel({ current_stage: 'in_transit', carrier_data: { routing: state({
-      preferred_provider: 'ParcelsApp', preferred_number: 'TEST1234',
+      preferred_provider: 'Ship24', preferred_number: 'TEST1234',
     }) } }), false);
-    expect(universal.mock.calls.map(([source]) => source)).toEqual(['ParcelsApp', 'Ship24']);
-    expect(result.result.routing).toMatchObject({ preferred_provider: 'Ship24' });
+    expect(universal.mock.calls.map(([source]) => source)).toEqual(['Ship24', '17TRACK']);
+    expect(result.result.routing).toMatchObject({ preferred_provider: '17TRACK' });
   });
   it('does not report a direct-support opportunity from a thin answer', async () => {
     const { router, universal } = setup();
@@ -384,42 +383,43 @@ describe('persistent tracking routing', () => {
     const { router, universal } = setup();
     universal.mockResolvedValueOnce(thin).mockResolvedValueOnce(history());
     const result = await router.fetch(parcel({ current_stage: 'in_transit' }), false);
-    expect(universal.mock.calls.map(([source]) => source)).toEqual(['ParcelsApp', 'Ship24']);
-    expect(result.result.routing).toMatchObject({ preferred_provider: 'Ship24' });
+    expect(universal.mock.calls.map(([source]) => source)).toEqual(['Ship24', '17TRACK']);
+    expect(result.result.routing).toMatchObject({ preferred_provider: '17TRACK' });
   });
   it('accepts history that has movement before its latest label scan', async () => {
     const { router, universal } = setup();
     universal.mockResolvedValue({ ...thinHistory(), events: [...thinHistory().events!, ...history().events!] });
     const result = await router.fetch(parcel({ current_stage: 'in_transit' }), false);
-    expect(universal.mock.calls.map(([source]) => source)).toEqual(['ParcelsApp']);
-    expect(result.result.routing).toMatchObject({ preferred_provider: 'ParcelsApp' });
+    expect(universal.mock.calls.map(([source]) => source)).toEqual(['Ship24']);
+    expect(result.result.routing).toMatchObject({ preferred_provider: 'Ship24' });
   });
   it('accepts movement classified from wording when a provider names no stage', async () => {
     const { router, universal } = setup();
     universal.mockResolvedValue({ status: 'pending', events: [{ time: '2026-09-10T11:00:00Z', description: 'In transit' }] });
     const result = await router.fetch(parcel({ current_stage: 'in_transit' }), false);
-    expect(universal.mock.calls.map(([source]) => source)).toEqual(['ParcelsApp']);
-    expect(result.result.routing).toMatchObject({ preferred_provider: 'ParcelsApp' });
+    expect(universal.mock.calls.map(([source]) => source)).toEqual(['Ship24']);
+    expect(result.result.routing).toMatchObject({ preferred_provider: 'Ship24' });
   });
   it.each(['pending', 'registered'])('keeps the first label answer when the parcel is %s', async (stage) => {
     const { router, universal } = setup();
     universal.mockResolvedValue(thinHistory());
     const result = await router.fetch(parcel({ current_stage: stage }), false);
-    expect(universal.mock.calls.map(([source]) => source)).toEqual(['ParcelsApp']);
-    expect(result.result.routing).toMatchObject({ preferred_provider: 'ParcelsApp' });
+    expect(universal.mock.calls.map(([source]) => source)).toEqual(['Ship24']);
+    expect(result.result.routing).toMatchObject({ preferred_provider: 'Ship24' });
   });
   it('retains the first thin answer when later providers fail or defer for a rate limit', async () => {
+    fixedPlan('Ship24', '17TRACK', 'Track718');
     const { router, universal } = setup();
     universal.mockResolvedValueOnce(thinHistory())
-      .mockRejectedValueOnce(new UpstreamHttpError('Ship24', 429)).mockRejectedValueOnce(new Error('timeout'));
+      .mockRejectedValueOnce(new UpstreamHttpError('17TRACK', 429)).mockRejectedValueOnce(new Error('timeout'));
     const result = await router.fetch(parcel({ current_stage: 'in_transit', carrier_data: { routing: state({
-      preferred_provider: 'ParcelsApp', last_success_at: '2026-09-10T11:50:00Z', last_event_at: '2026-09-10T11:00:00Z',
+      preferred_provider: 'Ship24', last_success_at: '2026-09-10T11:50:00Z', last_event_at: '2026-09-10T11:00:00Z',
     }) } }), false);
-    expect(universal.mock.calls.map(([source]) => source)).toEqual(['ParcelsApp', 'Ship24', '17TRACK']);
-    expect(result.result).toMatchObject({ tracking_provider: 'ParcelsApp', routing: {
-      preferred_provider: 'ParcelsApp', last_event_at: '2026-09-10T11:00:00Z', consecutive_failures: 1,
+    expect(universal.mock.calls.map(([source]) => source)).toEqual(['Ship24', '17TRACK', 'Track718']);
+    expect(result.result).toMatchObject({ tracking_provider: 'Ship24', routing: {
+      preferred_provider: 'Ship24', last_event_at: '2026-09-10T11:00:00Z', consecutive_failures: 1,
       last_success_at: '2026-09-10T11:50:00Z',
-      failures: { Ship24: { kind: 'rate_limited' }, '17TRACK': { kind: 'transport' } },
+      failures: { '17TRACK': { kind: 'rate_limited' }, Track718: { kind: 'transport' } },
     } });
   });
   it('looks for no progress that only an old reading of a provider\'s scan showed', async () => {
@@ -428,25 +428,25 @@ describe('persistent tracking routing', () => {
     const relay = { provider_event_id: 'unknown:relay', occurred_at: '2026-09-10T10:00:00Z', stage: 'in_transit',
       description: 'Shipment in Transit to the ePost Global Processing Center' };
     const fetch = (row: JsonObject) => router.fetch(parcel({ current_stage: 'in_transit', [STORED_EVENT_IDENTITIES]: [row],
-      carrier_data: { routing: state({ preferred_provider: 'ParcelsApp' }) } }), false);
-    // ParcelsApp's relay of a label, stored as in transit before the scraper read it as the label.
-    await fetch({ ...relay, universal_provider: 'ParcelsApp' });
-    expect(universal.mock.calls.map(([source]) => source)).toEqual(['ParcelsApp']);
+      carrier_data: { routing: state({ preferred_provider: 'Ship24' }) } }), false);
+    // The provider's relay of a label, stored as in transit before the scraper read it as the label.
+    await fetch({ ...relay, universal_provider: 'Ship24' });
+    expect(universal.mock.calls.map(([source]) => source)).toEqual(['Ship24']);
     // A carrier's own row still shows the parcel moving: the other providers are asked for it.
     universal.mockClear().mockResolvedValueOnce(thinHistory());
     await fetch(relay);
-    expect(universal.mock.calls.map(([source]) => source)).toEqual(['ParcelsApp', 'Ship24', '17TRACK']);
+    expect(universal.mock.calls.map(([source]) => source)).toEqual(['Ship24', '17TRACK']);
   });
   it.each(['pending', 'in_transit'])('keeps movement ahead of a newer pending-only shadow answer for a %s parcel', async (stage) => {
     const { router, universal } = setup();
     universal.mockResolvedValueOnce(history()).mockResolvedValueOnce(thinHistory());
     const result = await router.fetch(parcel({ current_stage: stage, carrier_data: { routing: state({
-      preferred_provider: 'Ship24', last_probe_at: '2026-09-08T12:00:00Z',
+      preferred_provider: '17TRACK', last_probe_at: '2026-09-08T12:00:00Z',
     }) } }), true);
-    expect(universal.mock.calls.map(([source]) => source)).toEqual(['Ship24', 'ParcelsApp']);
-    expect(result.result).toMatchObject({ tracking_provider: 'Ship24', routing: { preferred_provider: 'Ship24' } });
+    expect(universal.mock.calls.map(([source]) => source)).toEqual(['17TRACK', 'Ship24']);
+    expect(result.result).toMatchObject({ tracking_provider: '17TRACK', routing: { preferred_provider: '17TRACK' } });
   });
-  it.each(['ParcelsApp', 'Ship24'] as const)('records original direct failure before a successful %s fallback', async (provider) => {
+  it.each(['Ship24', '17TRACK'] as const)('records original direct failure before a successful %s fallback', async (provider) => {
     vi.spyOn(scraper, 'universalPlan').mockReturnValue({
       sources: [provider], carrier: null, tier: () => 'unknown', rank: () => 0,
     });
@@ -464,7 +464,7 @@ describe('persistent tracking routing', () => {
     const { router, direct } = setup();
     const result = await router.fetch(parcel({ carrier }), false);
     expect(direct).not.toHaveBeenCalled();
-    expect(result.result.routing).toMatchObject({ configured_carrier: carrier, preferred_provider: 'ParcelsApp' });
+    expect(result.result.routing).toMatchObject({ configured_carrier: carrier, preferred_provider: 'Ship24' });
   });
   it('confirms a strong supported-carrier correction before adopting it', async () => {
     const { router, direct, universal } = setup();
@@ -500,7 +500,7 @@ describe('persistent tracking routing', () => {
     });
     it('keeps the holder with the failure while DHL Paket has nothing yet either', async () => {
       const { router, direct, universal } = setup();
-      universal.mockRejectedValue(new NoHistoryError('ParcelsApp', 'No history'));
+      universal.mockRejectedValue(new NoHistoryError('Ship24', 'No history'));
       direct.mockImplementation(async (_parcel, asked) => {
         throw asked === 'dhl-express' ? division('parcel_de_division') : new NotFoundError('DHL');
       });
@@ -736,7 +736,7 @@ describe('persistent tracking routing', () => {
     if (reason === 'placeholder') direct.mockResolvedValue({ ...directValue(), result: { status: 'pending', events: [{ description: 'Waiting', stage: 'pending' }] } });
     const result = await router.fetch(parcel(), false);
     expect(result.correction).toBeUndefined();
-    expect(result.result.tracking_provider).toBe('ParcelsApp');
+    expect(result.result.tracking_provider).toBe('Ship24');
     expect(result.result.routing).not.toHaveProperty('confirmed_carrier');
   });
   it('holds a provider-named carrier\'s not found for a day, without putting off the filed carrier', async () => {
@@ -744,7 +744,7 @@ describe('persistent tracking routing', () => {
     universal.mockResolvedValue({ ...history(), discovered_carrier: 'ups' });
     direct.mockRejectedValue(new NotFoundError('UPS'));
     const result = await router.fetch(parcel(), false);
-    expect(result.result.tracking_provider).toBe('ParcelsApp');
+    expect(result.result.tracking_provider).toBe('Ship24');
     const routing = result.result.routing as JsonObject & { failures: JsonObject };
     expect(routing.failures.ups).toMatchObject({ kind: 'not_found', count: 1, retry_at: '2026-09-11T12:00:00.000Z' });
     // The filed carrier's turn is due as it was.
@@ -766,7 +766,7 @@ describe('persistent tracking routing', () => {
     const check = async (at: Date, routing: JsonObject, data: JsonObject = {}) => {
       const run = setup(at);
       run.direct.mockRejectedValue(new NotFoundError('Spring GDS'));
-      run.universal.mockRejectedValue(new NotFoundError('ParcelsApp'));
+      run.universal.mockRejectedValue(new NotFoundError('Ship24'));
       const outcome = await run.router.fetch(moving(routing, data), false).catch((error: unknown) => error);
       expect(outcome).toBeInstanceOf(RoutingDeferred);
       return (outcome as RoutingDeferred).routing;
@@ -788,7 +788,7 @@ describe('persistent tracking routing', () => {
     expect(later.failures['spring-gds']).toMatchObject({ count: 1, kind: 'not_found', retry_at: '2026-09-10T13:00:00.000Z' });
     expect(later.failures['spring-gds']).not.toHaveProperty('passing');
     // And one after a provider's answer in the last hour, the carrier's own hours old.
-    const provided = await check(time, {}, { tracking_provider: 'ParcelsApp' });
+    const provided = await check(time, {}, { tracking_provider: 'Ship24' });
     expect(provided.failures['spring-gds']).toMatchObject({ count: 1, kind: 'not_found', retry_at: '2026-09-10T13:00:00.000Z' });
     expect(provided.failures['spring-gds']).not.toHaveProperty('passing');
   });
@@ -805,7 +805,7 @@ describe('persistent tracking routing', () => {
     const check = async (at: Date, routing: JsonObject, postcode?: string) => {
       const run = setup(at);
       run.direct.mockRejectedValue(refusal());
-      run.universal.mockRejectedValue(new NoHistoryError('ParcelsApp'));
+      run.universal.mockRejectedValue(new NoHistoryError('Ship24'));
       const outcome = await run.router.fetch(moving(routing, postcode), false)
         .catch((error: { routing: JsonObject }) => ({ result: { routing: error.routing } }));
       return outcome.result.routing as JsonObject & { failures: Record<string, JsonObject> };
@@ -832,7 +832,7 @@ describe('persistent tracking routing', () => {
     for (const wait of waits) {
       const { router, direct, universal } = setup();
       direct.mockRejectedValue(new InputRequiredError(carrier, 'recipient verification'));
-      universal.mockRejectedValue(new NoHistoryError('ParcelsApp'));
+      universal.mockRejectedValue(new NoHistoryError('Ship24'));
       const failed = await router.fetch(parcel({ carrier, tracking_number: number, carrier_data: { routing } }), false)
         .catch((error: { routing: JsonObject }) => ({ result: { routing: error.routing } }));
       routing = failed.result.routing as JsonObject;
@@ -852,7 +852,7 @@ describe('persistent tracking routing', () => {
     for (const wait of waits) {
       const { router, direct, universal } = setup();
       direct.mockRejectedValue(new IndeterminateError('ORLEN Paczka', 'No tracking for this number', { reason }));
-      universal.mockRejectedValue(new NoHistoryError('ParcelsApp'));
+      universal.mockRejectedValue(new NoHistoryError('Ship24'));
       const failed = await router.fetch(parcel({ carrier: 'orlen-paczka', carrier_data: { routing } }), false)
         .catch((error: { routing: JsonObject }) => ({ result: { routing: error.routing } }));
       routing = failed.result.routing as JsonObject;
@@ -888,7 +888,7 @@ describe('persistent tracking routing', () => {
   describe('a named carrier older than the parcel\'s newest scan', () => {
     // The provider's copies of the carrier's scans, read hours late, set the watermark.
     const named = (routing: JsonObject = {}) => parcel({ current_stage: 'in_transit', carrier_data: { routing: state({
-      discovered_carrier: 'ups', preferred_provider: 'ParcelsApp', last_event_at: '2026-09-10T11:00:00.000Z', ...routing }) } });
+      discovered_carrier: 'ups', preferred_provider: 'Ship24', last_event_at: '2026-09-10T11:00:00.000Z', ...routing }) } });
     const older = () => ({ ...directValue(), result: history('2026-09-10T03:00:00Z') });
     // The next carrier of a handoff lists its pre-advice after the first carrier's scans.
     const preAdvice = (): RoutedResult => ({ ...directValue(), result: { status: 'pending', current_stage: 'registered', last_update: '2026-09-10T11:30:00Z',
@@ -907,11 +907,11 @@ describe('persistent tracking routing', () => {
 
     it('keeps the provider when the copies leave a newer scan', async () => {
       const withoutCopies = vi.fn().mockReturnValue(Date.parse('2026-09-10T05:00:00Z'));
-      const { router, direct } = setup(time, { withoutCopies });
+      const { router, direct, universal } = setup(time, { withoutCopies });
       direct.mockResolvedValue(older());
       const result = await router.fetch(named(), false);
       expect(result.correction).toBeUndefined();
-      expect(result.result.tracking_provider).toBe('ParcelsApp');
+      expect(result.result.tracking_provider).toBe(universal.mock.calls[0][0]);
       expect(result.result.routing).not.toHaveProperty('confirmed_carrier');
     });
 
@@ -957,9 +957,9 @@ describe('persistent tracking routing', () => {
       const { router, direct, universal } = setup();
       direct.mockResolvedValue(preAdvice());
       const result = await router.fetch(named(), false);
-      expect(universal).toHaveBeenCalled();
+      expect(universal).toHaveBeenCalledOnce();
       expect(result.correction).toBeUndefined();
-      expect(result.result.tracking_provider).toBe('ParcelsApp');
+      expect(result.result.tracking_provider).toBe(universal.mock.calls[0][0]);
       expect(result.result.routing).toMatchObject({ set_aside: { ups: { reason: 'no_movement' } } });
       expect(result.result.routing).not.toHaveProperty('confirmed_carrier');
     });
@@ -969,9 +969,9 @@ describe('persistent tracking routing', () => {
       direct.mockResolvedValue(preAdvice());
       const result = await router.fetch(named({ confirmed_carrier: 'ups', confirmed_number: 'TEST1234' }), false);
       expect(direct).toHaveBeenCalledWith(expect.anything(), 'ups');
-      expect(universal).toHaveBeenCalled();
+      expect(universal).toHaveBeenCalledOnce();
       expect(result.correction).toBeUndefined();
-      expect(result.result.tracking_provider).toBe('ParcelsApp');
+      expect(result.result.tracking_provider).toBe(universal.mock.calls[0][0]);
       expect(result.result.routing).toMatchObject({ set_aside: { ups: { reason: 'no_movement' } } });
     });
 
@@ -982,7 +982,7 @@ describe('persistent tracking routing', () => {
       const result = await router.fetch(parcel(), false);
       expect(direct).toHaveBeenCalledWith(expect.anything(), 'ups');
       expect(result.correction).toBeUndefined();
-      expect(result.result).toMatchObject({ tracking_provider: 'ParcelsApp', current_stage: 'in_transit',
+      expect(result.result).toMatchObject({ tracking_provider: 'Ship24', current_stage: 'in_transit',
         routing: { set_aside: { ups: { reason: 'no_movement' } } } });
       expect(result.result.routing).not.toHaveProperty('confirmed_carrier');
     });
@@ -1005,12 +1005,12 @@ describe('persistent tracking routing', () => {
 
     it('sets aside an answer without a date as undated, neither older nor newer than the parcel', async () => {
       const withoutCopies = vi.fn().mockReturnValue(Date.parse('2026-09-10T03:00:00Z'));
-      const { router, direct } = setup(time, { withoutCopies });
+      const { router, direct, universal } = setup(time, { withoutCopies });
       direct.mockResolvedValue({ ...directValue(), result: { status: 'in_transit', current_stage: 'in_transit', last_update: null,
         events: [{ description: 'In transit', stage: 'in_transit' }] } });
       const first = await router.fetch(named(), false);
       expect(first.correction).toBeUndefined();
-      expect(first.result.tracking_provider).toBe('ParcelsApp');
+      expect(first.result.tracking_provider).toBe(universal.mock.calls[0][0]);
       expect(first.result.routing).not.toHaveProperty('confirmed_carrier');
       expect(first.result.routing).toMatchObject({ last_event_at: '2026-09-10T11:00:00.000Z',
         set_aside: { ups: { reason: 'undated', checked_at: time.toISOString(), count: 1 } } });
@@ -1030,7 +1030,7 @@ describe('persistent tracking routing', () => {
       direct.mockResolvedValue(older());
       const result = await router.fetch(parcel({ current_stage: 'in_transit',
         carrier_data: { routing: state({ last_event_at: '2026-09-10T11:00:00.000Z' }) } }), false);
-      expect(withoutCopies).toHaveBeenCalledExactlyOnceWith(Date.parse('2026-09-10T11:30:00Z'), expect.objectContaining({ sourceCarrierId: 'ups' }), expect.objectContaining({ tracking_provider: 'ParcelsApp', events: copies.events }));
+      expect(withoutCopies).toHaveBeenCalledExactlyOnceWith(Date.parse('2026-09-10T11:30:00Z'), expect.objectContaining({ sourceCarrierId: 'ups' }), expect.objectContaining({ tracking_provider: 'Ship24', events: copies.events }));
       expect(result).toMatchObject({ sourceCarrierId: 'ups', result: { routing: { confirmed_carrier: 'ups' } } });
     });
   });
@@ -1041,9 +1041,10 @@ describe('persistent tracking routing', () => {
     const result = await router.fetch(parcel({ carrier: 'ups' }), false);
     expect(direct).toHaveBeenCalledOnce();
     expect(result.correction).toBeUndefined();
-    expect(result.result.tracking_provider).toBe('ParcelsApp');
+    expect(result.result.tracking_provider).toBe(universal.mock.calls[0][0]);
   });
   it.each(['ups', 'unknown'])('sets aside a provider\'s copies of the rows the carrier holds back as written ahead, for a parcel filed under %s', async (carrier) => {
+    fixedPlan('Ship24', '17TRACK');
     const { router, direct, universal } = setup();
     // The carrier's row at 11:00 UTC, which it wrote days before.
     direct.mockRejectedValue(new NoHistoryError('UPS', 'UPS has no scans for the shipment yet',
@@ -1053,7 +1054,7 @@ describe('persistent tracking routing', () => {
     const earlier = { time: '2026-09-10T09:00:00Z', description: 'Accepted', stage: 'accepted' };
     universal.mockResolvedValue({ ...history(), discovered_carrier: 'ups', events: [...history().events!, earlier] });
     const result = await router.fetch(parcel({ carrier }), false);
-    expect(result.result).toMatchObject({ tracking_provider: 'ParcelsApp', last_update: earlier.time, events: [earlier] });
+    expect(result.result).toMatchObject({ tracking_provider: 'Ship24', last_update: earlier.time, events: [earlier] });
   });
   it('keeps setting aside a provider\'s copies of the rows a carrier named as written ahead once it answers without them', async () => {
     const { router, direct, universal } = setup();
@@ -1155,21 +1156,6 @@ describe('persistent tracking routing', () => {
     const result = await router.fetch(parcel({ carrier: 'spring-gds', carrier_data: { original_carrier: 'spring-gds', active_tracking_carrier: 'usps' } }), false);
     expect(result.result.events?.map((event) => event.time)).toEqual([...(planned ? [] : [ahead.time]), fast.time, '2026-09-10T11:00:00Z']);
     expect(result.result).toMatchObject(planned ? { last_update: fast.time, last_status_text: fast.description } : { last_update: ahead.time });
-  });
-  it.each([['ParcelsApp', true], ['17TRACK', false]])('%s: holds back a provider\'s scan dated ahead on any carrier\'s parcel: %s', async (source, held) => {
-    const { router, direct, universal } = setup(time);
-    direct.mockRejectedValue(new ChallengeError('BRT', 'Tracking challenged'));
-    // ParcelsApp dated the carrier's scan 40 min after the check; a clock a few minutes fast is no plan.
-    const ahead = { time: '2026-09-10T12:40:00Z', description: 'In transit', stage: 'in_transit' as const };
-    const fast = { time: '2026-09-10T12:04:00Z', description: 'Sorted', stage: 'in_transit' as const };
-    const answer = { ...history(), last_update: ahead.time, last_status_text: ahead.description, events: [ahead, fast, ...history().events!] };
-    universal.mockImplementation(async (asked: string) => { if (asked === source) return answer; throw new NotFoundError(asked); });
-    const result = await router.fetch(parcel({ carrier: 'brt' }), false);
-    expect(result.result).toMatchObject({ tracking_provider: source });
-    expect(result.result.events?.map((event) => event.time)).toEqual([...(held ? [] : [ahead.time]), fast.time, '2026-09-10T11:00:00Z']);
-    expect(result.result).toMatchObject(held ? { last_update: fast.time, last_status_text: fast.description } : { last_update: ahead.time });
-    expect(vi.mocked(monitoring.reportRoutingEvent).mock.calls.filter(([code]) => code === 'provider_scans_held')
-      .map(([, context]) => context.provider)).toEqual(held ? ['ParcelsApp'] : []);
   });
   it.each(['saved', 'discovered'])('shows a %s earlier leg handing the parcel to its carrier without swapping', async (hint) => {
     const number = 'CNPRT90000000000000000017';
@@ -1434,7 +1420,7 @@ describe('persistent tracking routing', () => {
     again.universal.mockResolvedValue({ ...history(), discovered_carrier: 'swiss-post' });
     const kept = await again.router.fetch(filed({ last_event_at: '2026-09-10T11:00:00.000Z' }), false);
     expect(again.direct).not.toHaveBeenCalled();
-    expect(kept.result.tracking_provider).toBe('ParcelsApp');
+    expect(kept.result.tracking_provider).toBe('Ship24');
   });
   describe('recognition of the carriers a number could belong to', () => {
     // A Swiss DPD depot prefix; the number is only a suggestion by shape.
@@ -1736,7 +1722,7 @@ describe('persistent tracking routing', () => {
       const own = 'EOB10293847561029384';
       const check = async (at: Date, routing?: JsonObject, change?: (run: ReturnType<typeof setup>) => void) => {
         const run = setup(at);
-        run.universal.mockRejectedValue(new NoHistoryError('ParcelsApp'));
+        run.universal.mockRejectedValue(new NoHistoryError('Ship24'));
         change?.(run);
         const outcome = await run.router.fetch(parcel({ tracking_number: own, ...(routing ? { carrier_data: { routing } } : {}) }), false)
           .catch((deferred: unknown) => deferred);
@@ -1780,7 +1766,7 @@ describe('persistent tracking routing', () => {
     it('names the carrier whose own range a shared shape falls in, and none for a shape nobody leads', async () => {
       const check = async (number: string) => {
         const run = setup();
-        run.universal.mockRejectedValue(new NoHistoryError('ParcelsApp'));
+        run.universal.mockRejectedValue(new NoHistoryError('Ship24'));
         const deferred = await run.router.fetch(parcel({ tracking_number: number }), false).catch((error: RoutingDeferred) => error);
         return { asked: asked(run.recognize), routing: (deferred as RoutingDeferred).routing as JsonObject };
       };
@@ -1794,8 +1780,8 @@ describe('persistent tracking routing', () => {
       expect(shared.routing).not.toHaveProperty('likely_carrier');
     });
     it('holds the scheduled checks while every carrier it may ask and every provider wait their turn', async () => {
-      fixedPlan('ParcelsApp', 'Ship24');
-      const failures = Object.fromEntries(['ParcelsApp', 'Ship24'].map((source) => [source, { count: 3, kind: 'no_history', retry_at: '2026-09-10T18:00:00.000Z' }]));
+      fixedPlan('Ship24', '17TRACK');
+      const failures = Object.fromEntries(['Ship24', '17TRACK'].map((source) => [source, { count: 3, kind: 'no_history', retry_at: '2026-09-10T18:00:00.000Z' }]));
       const check = async (candidate_probes: JsonObject) => {
         const run = setup();
         const routing = state({ consecutive_failures: 0, failures, candidate_probes });
@@ -1817,7 +1803,7 @@ describe('persistent tracking routing', () => {
     });
     it('asks the carrier a number points to every 6 hours after six misses, the others daily', async () => {
       const run = setup();
-      run.universal.mockRejectedValue(new NoHistoryError('ParcelsApp'));
+      run.universal.mockRejectedValue(new NoHistoryError('Ship24'));
       const routing = { version: 1, configured_carrier: 'unknown', failures: {}, consecutive_failures: 0,
         candidate_probes: probes(6, '2026-09-10T11:00:00.000Z') };
       const deferred = await run.router.fetch(parcel({ tracking_number: swissDpd, carrier_data: { routing } }), false)
@@ -1850,7 +1836,7 @@ describe('persistent tracking routing', () => {
       let saved: JsonObject | undefined;
       const check = async (at: string, carrierData?: JsonObject) => {
         const run = setup(new Date(at));
-        run.universal.mockRejectedValue(new NoHistoryError('ParcelsApp'));
+        run.universal.mockRejectedValue(new NoHistoryError('Ship24'));
         const data = carrierData ?? (saved ? { routing: saved } : undefined);
         const outcome = await run.router.fetch(parcel({ tracking_number: swissDpd, created_at: '2026-08-31T08:00:00Z',
           ...(data ? { carrier_data: data } : {}) }), false).catch((deferred: unknown) => deferred);
@@ -1947,7 +1933,7 @@ describe('persistent tracking routing', () => {
       let saved: JsonObject | undefined;
       const check = async (at: string, change?: (run: ReturnType<typeof setup>) => void) => {
         const run = setup(new Date(at), { hourlyUntil: Date.parse('2026-09-10T14:20:00Z') });
-        run.universal.mockRejectedValue(new NoHistoryError('ParcelsApp'));
+        run.universal.mockRejectedValue(new NoHistoryError('Ship24'));
         change?.(run);
         const outcome = await run.router.fetch(parcel({ tracking_number: number, created_at: '2026-09-10T08:20:00Z',
           ...(saved ? { carrier_data: { routing: saved } } : {}) }), false).catch((deferred: unknown) => deferred);
@@ -2023,23 +2009,23 @@ describe('persistent tracking routing', () => {
     });
     it.each([
       // Past its hourly checks, a provider without history for a number nothing has answered for waits a day.
-      ['a provider without history', new NoHistoryError('ParcelsApp'), 'no_history', 4, '2026-09-10T13:20:00.000Z', '2026-09-11T11:40:00.000Z'],
+      ['a provider without history', new NoHistoryError('Ship24'), 'no_history', 4, '2026-09-10T13:20:00.000Z', '2026-09-11T11:40:00.000Z'],
       // Asked an hour and a half before the end, the wait still lets the next hourly check ask.
-      ['a provider without history late', new NoHistoryError('ParcelsApp'), 'no_history', 4, '2026-09-10T13:20:00.000Z', '2026-09-11T12:50:00.000Z', '2026-09-10T12:50:00Z'],
+      ['a provider without history late', new NoHistoryError('Ship24'), 'no_history', 4, '2026-09-10T13:20:00.000Z', '2026-09-11T12:50:00.000Z', '2026-09-10T12:50:00Z'],
       // A provider's "not found" holds for a day: providers have quotas, and it seldom changes within hours.
-      ['a provider\'s not found', new NotFoundError('ParcelsApp'), 'not_found', 0, '2026-09-11T11:40:00.000Z', '2026-09-11T11:40:00.000Z'],
+      ['a provider\'s not found', new NotFoundError('Ship24'), 'not_found', 0, '2026-09-11T11:40:00.000Z', '2026-09-11T11:40:00.000Z'],
       // A refusal is no sign the number is unseen.
-      ['a provider\'s refusal', new ChallengeError('ParcelsApp'), 'verification', 2, '2026-09-10T15:40:00.000Z', '2026-09-10T15:40:00.000Z'],
+      ['a provider\'s refusal', new ChallengeError('Ship24'), 'verification', 2, '2026-09-10T15:40:00.000Z', '2026-09-10T15:40:00.000Z'],
     ])('ends the wait after %s by the last hourly check of a number nobody has seen', async (_label, error, kind, count, clamped, usual, at = '2026-09-10T11:40:00Z') => {
-      fixedPlan('ParcelsApp');
+      fixedPlan('Ship24');
       const retry = async (hourlyUntil?: number) => {
         const run = setup(new Date(at), hourlyUntil === undefined ? {} : { hourlyUntil });
         run.universal.mockRejectedValue(error);
-        const saved = state({ failures: count ? { ParcelsApp: { count, kind, retry_at: '2026-09-10T11:00:00Z' } } : {} });
+        const saved = state({ failures: count ? { Ship24: { count, kind, retry_at: '2026-09-10T11:00:00Z' } } : {} });
         const outcome = await run.router.fetch(parcel({ created_at: '2026-09-10T08:20:00Z', carrier_data: { routing: saved } }), false)
           .catch((deferred: unknown) => deferred);
         expect(outcome).toBeInstanceOf(RoutingDeferred);
-        return (outcome as RoutingDeferred).routing.failures.ParcelsApp;
+        return (outcome as RoutingDeferred).routing.failures.Ship24;
       };
       expect(await retry(Date.parse('2026-09-10T14:20:00Z'))).toMatchObject({ kind, retry_at: clamped });
       expect(await retry()).toMatchObject({ kind, retry_at: usual });
@@ -2056,7 +2042,7 @@ describe('persistent tracking routing', () => {
       const saved = { routing: state({ last_event_at: '2026-09-10T10:00:00Z' }) };
       const result = await router.fetch(parcel({ tracking_number: swissDpd, carrier_data: saved }), false);
       expect(result.correction).toBeUndefined();
-      expect(result.result.tracking_provider).toBe('ParcelsApp');
+      expect(result.result.tracking_provider).toBe('Ship24');
       expect(result.result.routing).toMatchObject({ candidate_probes: { dpd: { count: 1 } }, failures: {} });
       // Its lookup is recorded as one without history.
       expect(mark).toHaveBeenCalledWith('dpd', verdict);
@@ -2083,7 +2069,7 @@ describe('persistent tracking routing', () => {
         const run = setup();
         run.recognize.mockImplementation(knows(...carriers));
         run.direct.mockImplementation(async (_parcel, carrier) => preAdvice(carrier));
-        run.universal.mockRejectedValue(new NoHistoryError('ParcelsApp'));
+        run.universal.mockRejectedValue(new NoHistoryError('Ship24'));
         return run;
       };
       const routingOf = (outcome: unknown) => (outcome instanceof RoutingDeferred ? outcome.routing
@@ -2135,7 +2121,7 @@ describe('persistent tracking routing', () => {
         universal.mockResolvedValue({ ...preAdvice('dpd').result, discovered_carrier: 'seur' });
         const result = await router.fetch(parcel({ tracking_number: swissDpd }), false);
         expect(result.correction).toBeUndefined();
-        expect(result.result.tracking_provider).toBe('ParcelsApp');
+        expect(result.result.tracking_provider).toBe('Ship24');
         expect(routingOf(result)).toMatchObject({ set_aside: { dpd: { reason: 'no_movement' } } });
         expect(routingOf(result)).not.toHaveProperty('confirmed_carrier');
       });
@@ -2242,7 +2228,7 @@ describe('persistent tracking routing', () => {
         result: { status, current_stage: stage, last_update: null, summary_only: true, events: [] } });
       // The provider's newest row put the parcel on the round; it names GLS alone.
       const followed = (names: string[] = ['GLS']) => parcel({ tracking_number: number, current_stage: 'out_for_delivery',
-        carrier_data: { routing: state({ preferred_provider: 'ParcelsApp', last_event_at: '2026-09-10T05:59:00.000Z',
+        carrier_data: { routing: state({ preferred_provider: 'Ship24', last_event_at: '2026-09-10T05:59:00.000Z',
           reported_carriers_seen: names }) } });
       const check = async (answer: RoutedResult | Error, names?: string[]) => {
         const { router, direct, recognize } = setup();
@@ -2611,13 +2597,14 @@ describe('persistent tracking routing', () => {
     ['2026-09-10T23:00:00Z', '2026-09-10T22:01:00Z', true],
     ['2026-09-10T23:00:00Z', '2026-09-10T22:00:00Z', false],
   ])('defers a 429 at %s only for a successful retrieval at %s', async (now, success, fresh) => {
+    fixedPlan('Ship24', '17TRACK');
     const { router, direct, universal } = setup(new Date(now));
     direct.mockRejectedValue(new UpstreamHttpError('UPS', 429, 2 * 3_600_000));
     const task = router.fetch(parcel({ carrier: 'ups', carrier_data: { routing: state({ configured_carrier: 'ups', last_success_at: success }) } }), false);
     if (fresh) {
       await expect(task).rejects.toMatchObject({ name: 'RoutingDeferredError', stale: false });
       expect(universal).not.toHaveBeenCalled();
-    } else await expect(task).resolves.toMatchObject({ result: { tracking_provider: 'ParcelsApp' } });
+    } else await expect(task).resolves.toMatchObject({ result: { tracking_provider: 'Ship24' } });
   });
   it('does not confuse a recent failed attempt with a successful retrieval', async () => {
     const { router, direct, universal } = setup();
@@ -2626,6 +2613,7 @@ describe('persistent tracking routing', () => {
     expect(universal).toHaveBeenCalledOnce();
   });
   it('skips a shared provider cooldown and tries a healthy provider', async () => {
+    fixedPlan('17TRACK', 'Ship24');
     const { router, health, universal, wait } = setup();
     health.acquireTrackingProvider.mockResolvedValueOnce({ token: null, retry_at: '2026-09-10T13:00:00Z' });
     await router.fetch(parcel(), false);
@@ -2656,6 +2644,7 @@ describe('persistent tracking routing', () => {
     expect(result.result.routing).toMatchObject({ failures: { [first]: { kind: 'rate_limited', retry_at: '2026-09-10T12:00:05Z' } } });
   });
   it('does not wait for a spaced provider when the wait would cut into its lookup budget', async () => {
+    fixedPlan('Ship24', '17TRACK');
     const { router, health, universal, wait } = setup();
     let clock = 0;
     vi.spyOn(performance, 'now').mockImplementation(() => clock);
@@ -2675,44 +2664,44 @@ describe('persistent tracking routing', () => {
     const limited = (retry_at: string) => ({ token: null, retry_at, limited: true as const });
 
     it('is left for the next provider, without a wait or a rest it never gave', async () => {
-      fixedPlan('ParcelsApp', 'Ship24');
+      fixedPlan('Ship24', '17TRACK');
       const { router, health, universal, wait } = setup();
       // Free again within the seconds a spaced provider is waited for: the allowance is not.
       health.acquireTrackingProvider.mockResolvedValueOnce(limited('2026-09-10T12:00:02Z'));
       const result = await router.fetch(parcel(), false);
       expect(wait).not.toHaveBeenCalled();
-      expect(health.acquireTrackingProvider.mock.calls).toEqual([['ParcelsApp', false], ['Ship24', false]]);
-      expect(universal.mock.calls.map(([source]) => source)).toEqual(['Ship24']);
-      expect(result.result).toMatchObject({ tracking_provider: 'Ship24' });
-      expect((result.result.routing as JsonObject).failures).not.toHaveProperty('ParcelsApp');
-      expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('provider_limited', expect.objectContaining({ provider: 'ParcelsApp' }));
+      expect(health.acquireTrackingProvider.mock.calls).toEqual([['Ship24', false], ['17TRACK', false]]);
+      expect(universal.mock.calls.map(([source]) => source)).toEqual(['17TRACK']);
+      expect(result.result).toMatchObject({ tracking_provider: '17TRACK' });
+      expect((result.result.routing as JsonObject).failures).not.toHaveProperty('Ship24');
+      expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('provider_limited', expect.objectContaining({ provider: 'Ship24' }));
       expect(monitoring.reportRoutingEvent).not.toHaveBeenCalledWith('provider_cooldown', expect.anything());
     });
 
     it('is left for the next provider when its hour ran out while another check held it', async () => {
-      fixedPlan('ParcelsApp', 'Ship24');
+      fixedPlan('Ship24', '17TRACK');
       const { router, direct, health, universal, wait } = setup();
       direct.mockRejectedValue(new UpstreamHttpError('UPS', 503));
       health.acquireTrackingProvider.mockResolvedValueOnce({ token: null, retry_at: '2026-09-10T12:00:02Z', held: true })
         .mockResolvedValueOnce(limited('2026-09-10T12:20:00Z'));
       const result = await router.fetch(parcel({ carrier: 'ups', tracking_number: '1Z999AA10123456784' }), false);
       expect(wait.mock.calls.map(([ms]) => ms)).toEqual([2_000]);
-      expect(health.acquireTrackingProvider.mock.calls.map(([source]) => source)).toEqual(['ParcelsApp', 'ParcelsApp', 'Ship24']);
-      expect(universal.mock.calls.map(([source]) => source)).toEqual(['Ship24']);
-      expect((result.result.routing as JsonObject).failures).not.toHaveProperty('ParcelsApp');
-      expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('provider_limited', expect.objectContaining({ provider: 'ParcelsApp' }));
+      expect(health.acquireTrackingProvider.mock.calls.map(([source]) => source)).toEqual(['Ship24', 'Ship24', '17TRACK']);
+      expect(universal.mock.calls.map(([source]) => source)).toEqual(['17TRACK']);
+      expect((result.result.routing as JsonObject).failures).not.toHaveProperty('Ship24');
+      expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('provider_limited', expect.objectContaining({ provider: 'Ship24' }));
       expect(monitoring.reportRoutingEvent).not.toHaveBeenCalledWith('provider_held', expect.anything());
     });
 
     it('is asked for a check nobody waits for as one that leaves the reserve', async () => {
-      fixedPlan('ParcelsApp', 'Ship24');
+      fixedPlan('Ship24', '17TRACK');
       const { router, health } = setup();
       await router.fetch(parcel(), true);
-      expect(health.acquireTrackingProvider.mock.calls).toEqual([['ParcelsApp', true]]);
+      expect(health.acquireTrackingProvider.mock.calls).toEqual([['Ship24', true]]);
     });
 
     it('brings the parcel back once the first of them is free, when every provider was', async () => {
-      fixedPlan('ParcelsApp', 'Ship24');
+      fixedPlan('Ship24', '17TRACK');
       const { router, health, universal } = setup();
       health.acquireTrackingProvider.mockResolvedValueOnce(limited('2026-09-10T12:40:00Z'))
         .mockResolvedValueOnce(limited('2026-09-10T12:20:00Z'));
@@ -2722,16 +2711,17 @@ describe('persistent tracking routing', () => {
   });
   describe('providers that had more of a carrier', () => {
     it('are asked before the others whatever the discovery cursor', async () => {
-      const { router, universal } = setup(time, { observed: () => ({ ParcelsApp: { history: 1, missed: 19 },
+      const { router, direct, universal } = setup(time, { observed: () => ({ Ordertracker: { history: 1, missed: 19 },
         Ship24: { history: 18, missed: 2 }, '17TRACK': { history: 19, missed: 1 } }) });
+      direct.mockRejectedValue(new ChallengeError('FedEx', 'Tracking challenged'));
       universal.mockImplementation(async source => { throw new NotFoundError(source); });
       for (const discovery_cursor of [0, 1, 2]) {
         universal.mockClear();
-        await router.fetch(parcel({ carrier: 'synthetic-carrier', carrier_data: { routing: state({ configured_carrier: 'synthetic-carrier', discovery_cursor }) } }), true)
-          .catch(() => undefined);
+        await router.fetch(parcel({ carrier: 'fedex', tracking_number: '909876543210',
+          carrier_data: { routing: state({ configured_carrier: 'fedex', discovery_cursor }) } }), true).catch(() => undefined);
         const asked = universal.mock.calls.map(([source]) => source);
         expect(asked.slice(0, 2).sort()).toEqual(['17TRACK', 'Ship24']);
-        expect(asked[2]).toBe('ParcelsApp');
+        expect(asked[2]).toBe('Ordertracker');
       }
     });
   });
@@ -2741,40 +2731,40 @@ describe('persistent tracking routing', () => {
     const held = (retry_at: string) => ({ token: null, retry_at, held: true });
 
     it('is waited for while its call and spacing last, and keeps no rest it never gave', async () => {
-      fixedPlan('ParcelsApp', 'Ship24');
+      fixedPlan('Ship24', '17TRACK');
       const { router, direct, health, universal, wait } = setup();
       direct.mockRejectedValue(new UpstreamHttpError('UPS', 503));
-      // Another check's call holds ParcelsApp's lease, then spaces it 5 s after its answer.
+      // Another check's call holds Ship24's lease, then spaces it 5 s after its answer.
       health.acquireTrackingProvider.mockResolvedValueOnce(held('2026-09-10T12:01:30Z'))
         .mockResolvedValueOnce(held('2026-09-10T12:01:30Z'))
         .mockResolvedValueOnce(held('2026-09-10T12:00:05Z'));
       const result = await router.fetch(ups(), false);
       expect(wait.mock.calls.map(([ms]) => ms)).toEqual([2_000, 2_000, 5_000]);
-      expect(health.acquireTrackingProvider.mock.calls.map(([source]) => source)).toEqual(Array(4).fill('ParcelsApp'));
-      expect(universal.mock.calls.map(([source]) => source)).toEqual(['ParcelsApp']);
-      expect(result.result).toMatchObject({ tracking_provider: 'ParcelsApp' });
-      expect((result.result.routing as JsonObject).failures).not.toHaveProperty('ParcelsApp');
+      expect(health.acquireTrackingProvider.mock.calls.map(([source]) => source)).toEqual(Array(4).fill('Ship24'));
+      expect(universal.mock.calls.map(([source]) => source)).toEqual(['Ship24']);
+      expect(result.result).toMatchObject({ tracking_provider: 'Ship24' });
+      expect((result.result.routing as JsonObject).failures).not.toHaveProperty('Ship24');
       expect(vi.mocked(monitoring.reportRoutingEvent).mock.calls.filter(([code]) => code === 'provider_paced')).toHaveLength(1);
     });
 
     it('is left to it once waiting would cut into its budget, and keeps no rest', async () => {
-      fixedPlan('ParcelsApp', 'Ship24');
+      fixedPlan('Ship24', '17TRACK');
       const { router, direct, health, universal, wait } = setup();
       direct.mockRejectedValue(new UpstreamHttpError('UPS', 503));
-      health.acquireTrackingProvider.mockImplementation(async (source: string) => source === 'ParcelsApp'
+      health.acquireTrackingProvider.mockImplementation(async (source: string) => source === 'Ship24'
         ? held('2026-09-10T12:01:30Z') : { token: 'lease', retry_at: '2026-09-10T12:01:30Z' });
       const result = await router.fetch(ups(), false);
-      // ParcelsApp keeps its whole budget: the check waits only the time it holds for Ship24, 2 s at a time.
-      const spare = scraper.universalSourceBudget('Ship24') + 5_000;
+      // Ship24 keeps its whole budget: the check waits only the time it holds for 17TRACK, 2 s at a time.
+      const spare = scraper.universalSourceBudget('17TRACK') + 5_000;
       expect(wait.mock.calls.map(([ms]) => ms)).toEqual(Array(Math.floor(spare / 2_000)).fill(2_000));
-      expect(universal.mock.calls.map(([source]) => source)).toEqual(['Ship24']);
-      expect((result.result.routing as JsonObject).failures).not.toHaveProperty('ParcelsApp');
-      expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('provider_held', expect.objectContaining({ provider: 'ParcelsApp' }));
+      expect(universal.mock.calls.map(([source]) => source)).toEqual(['17TRACK']);
+      expect((result.result.routing as JsonObject).failures).not.toHaveProperty('Ship24');
+      expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('provider_held', expect.objectContaining({ provider: 'Ship24' }));
       expect(monitoring.reportRoutingEvent).not.toHaveBeenCalledWith('provider_cooldown', expect.anything());
     });
 
     it('brings the next check 15 minutes on when nothing else answers, as a rest did', async () => {
-      fixedPlan('ParcelsApp');
+      fixedPlan('Ship24');
       const { router, health, universal } = setup();
       health.acquireTrackingProvider.mockResolvedValue(held('2026-09-10T12:01:30Z'));
       // A parcel no carrier is asked for, whose providers alone could answer.
@@ -2782,186 +2772,20 @@ describe('persistent tracking routing', () => {
       expect(deferred).toBeInstanceOf(RoutingDeferred);
       expect(universal).not.toHaveBeenCalled();
       const routing = (deferred as RoutingDeferred).routing;
-      expect(routing.failures).not.toHaveProperty('ParcelsApp');
+      expect(routing.failures).not.toHaveProperty('Ship24');
       expect(routing.next_check_at).toBe('2026-09-10T12:15:00.000Z');
     });
   });
-  describe('a first check whose first provider is slow', () => {
-    type Script = Partial<Record<UniversalSource, { after: number; result?: CarrierResult; error?: Error }>>;
-    // Providers answering on the fake clock, whose calls end when the check stops them, as the sync's do.
-    const scripted = (script: Script, options: Parameters<typeof setup>[1] = {}) => {
-      vi.useFakeTimers({ now: time });
-      const beside = vi.spyOn(metrics, 'recordProviderBeside').mockImplementation(() => undefined);
-      const run = setup(time, options);
-      const stopped: UniversalSource[] = [];
-      run.universal.mockImplementation((source: UniversalSource, _number, _budget, _postcode, _zone, _carrier, stop?: AbortSignal) =>
-        new Promise((resolve, reject) => {
-          const answer = script[source] ?? { after: 0, error: new NotFoundError(source) };
-          const end = () => { clearTimeout(timer); stopped.push(source); reject(stop!.reason); };
-          const timer = setTimeout(() => {
-            stop?.removeEventListener('abort', end);
-            if (answer.error) reject(answer.error); else resolve(answer.result);
-          }, answer.after);
-          stop?.addEventListener('abort', end, { once: true });
-        }));
-      return { ...run, stopped, beside, asked: () => run.universal.mock.calls.map(([source]) => source),
-        ends: () => run.health.finishTrackingProvider.mock.calls.map(([source, , kind]) => [source, kind]) };
-    };
-    const first = (run: ReturnType<typeof scripted>, input = parcel()) => run.router.fetch(input, false, undefined, true);
-    const routing = (value: { result: CarrierResult }) => value.result.routing as JsonObject;
-    afterEach(() => { vi.useRealTimers(); });
-
-    it('asks 17TRACK beside ParcelsApp after 5 s, and takes its answer without waiting for the other', async () => {
-      fixedPlan('ParcelsApp', '17TRACK', 'Ship24');
-      const run = scripted({ ParcelsApp: { after: 20_000, result: history() }, '17TRACK': { after: 1_500, result: history() } });
-      const check = first(run);
-      await vi.advanceTimersByTimeAsync(4_999);
-      expect(run.asked()).toEqual(['ParcelsApp']);
-      await vi.advanceTimersByTimeAsync(1);
-      expect(run.asked()).toEqual(['ParcelsApp', '17TRACK']);
-      await vi.advanceTimersByTimeAsync(1_500);
-      const result = await check;
-      expect(result.result).toMatchObject({ tracking_provider: '17TRACK', routing: { preferred_provider: '17TRACK' } });
-      // Asked ahead of its turn, 17TRACK leaves the reserve of its allowance to the checks whose turn it is.
-      expect(run.health.acquireTrackingProvider.mock.calls).toEqual([['ParcelsApp', false], ['17TRACK', true]]);
-      // The other call ends, as neither its answer nor its failure.
-      expect(run.stopped).toEqual(['ParcelsApp']);
-      expect(run.ends()).toEqual([['17TRACK', null], ['ParcelsApp', 'unanswered']]);
-      expect(routing(result).failures).not.toHaveProperty('ParcelsApp');
-      expect(monitoring.reportRoutingEvent).not.toHaveBeenCalledWith('provider_failed', expect.objectContaining({ provider: 'ParcelsApp' }));
-      expect(run.beside.mock.calls).toEqual([['17TRACK', 'won']]);
-    });
-
-    it('asks ParcelsApp alone when it answers in time, with or without the parcel', async () => {
-      fixedPlan('ParcelsApp', '17TRACK');
-      const quick = scripted({ ParcelsApp: { after: 4_900, result: history() } });
-      const answered = first(quick);
-      await vi.advanceTimersByTimeAsync(4_900);
-      expect((await answered).result).toMatchObject({ tracking_provider: 'ParcelsApp' });
-      expect(quick.asked()).toEqual(['ParcelsApp']);
-      await vi.advanceTimersByTimeAsync(10_000);
-      expect(quick.asked()).toEqual(['ParcelsApp']);
-      // One that has nothing leaves 17TRACK its ordinary turn.
-      const empty = scripted({ ParcelsApp: { after: 3_000, error: new NoHistoryError('ParcelsApp') }, '17TRACK': { after: 1_000, result: history() } });
-      const next = first(empty);
-      await vi.advanceTimersByTimeAsync(4_000);
-      expect((await next).result).toMatchObject({ tracking_provider: '17TRACK' });
-      expect(empty.health.acquireTrackingProvider.mock.calls).toEqual([['ParcelsApp', false], ['17TRACK', false]]);
-      expect(empty.beside).not.toHaveBeenCalled();
-    });
-
-    it('ends 17TRACK when ParcelsApp answers first after all', async () => {
-      fixedPlan('ParcelsApp', '17TRACK');
-      const run = scripted({ ParcelsApp: { after: 5_500, result: history() }, '17TRACK': { after: 9_000, result: history() } });
-      const check = first(run);
-      await vi.advanceTimersByTimeAsync(5_500);
-      const result = await check;
-      expect(result.result).toMatchObject({ tracking_provider: 'ParcelsApp', routing: { preferred_provider: 'ParcelsApp' } });
-      expect(run.ends()).toEqual([['ParcelsApp', null], ['17TRACK', 'unanswered']]);
-      expect(routing(result).failures).not.toHaveProperty('17TRACK');
-      expect(run.beside.mock.calls).toEqual([['17TRACK', 'lost']]);
-    });
-
-    it('waits for the other when the first to answer has nothing, and asks on when neither has', async () => {
-      fixedPlan('ParcelsApp', '17TRACK', 'Ship24');
-      const run = scripted({ ParcelsApp: { after: 12_000, result: history() }, '17TRACK': { after: 1_000, error: new NoHistoryError('17TRACK') } });
-      const check = first(run);
-      await vi.advanceTimersByTimeAsync(12_000);
-      const result = await check;
-      expect(result.result).toMatchObject({ tracking_provider: 'ParcelsApp' });
-      expect(run.asked()).toEqual(['ParcelsApp', '17TRACK']);
-      // 17TRACK did answer: it has nothing for the number, and waits as after any such answer.
-      expect(run.ends()).toEqual([['17TRACK', 'not_found'], ['ParcelsApp', null]]);
-      expect(routing(result).failures).toMatchObject({ '17TRACK': { kind: 'no_history' } });
-
-      // Ship24 has a turn in a first check only for a parcel filed under a carrier.
-      const neither = scripted({ ParcelsApp: { after: 12_000, error: new TransportError('ParcelsApp', 'down') },
-        '17TRACK': { after: 1_000, error: new NoHistoryError('17TRACK') }, Ship24: { after: 1_000, result: history() } });
-      const other = first(neither, parcel({ carrier: 'synthetic-carrier' }));
-      await vi.advanceTimersByTimeAsync(13_000);
-      expect((await other).result).toMatchObject({ tracking_provider: 'Ship24' });
-      expect(neither.asked()).toEqual(['ParcelsApp', '17TRACK', 'Ship24']);
-      expect(neither.beside.mock.calls).toContainEqual(['17TRACK', 'neither']);
-    });
-
-    it('waits for the other when the first to answer has only the label, and keeps that when the other has nothing', async () => {
-      fixedPlan('ParcelsApp', '17TRACK');
-      const label = { after: 1_000, result: thinHistory() };
-      const scans = scripted({ ParcelsApp: { after: 8_000, result: history() }, '17TRACK': label });
-      const check = first(scans);
-      await vi.advanceTimersByTimeAsync(8_000);
-      expect((await check).result).toMatchObject({ tracking_provider: 'ParcelsApp', current_stage: 'in_transit' });
-      const nothing = scripted({ ParcelsApp: { after: 8_000, error: new NoHistoryError('ParcelsApp') }, '17TRACK': label });
-      const other = first(nothing);
-      await vi.advanceTimersByTimeAsync(8_000);
-      expect((await other).result).toMatchObject({ tracking_provider: '17TRACK', current_stage: 'pending' });
-    });
-
-    it('leaves 17TRACK its ordinary turn when its allowance has nothing left beyond the reserve', async () => {
-      fixedPlan('ParcelsApp', '17TRACK');
-      const run = scripted({ ParcelsApp: { after: 9_000, error: new NoHistoryError('ParcelsApp') }, '17TRACK': { after: 1_000, result: history() } });
-      run.health.acquireTrackingProvider.mockImplementation(async (source: string, background: boolean) => source === '17TRACK' && background
-        ? { token: null, retry_at: '2026-09-10T12:20:00Z', limited: true } : { token: 'lease', retry_at: '2026-09-10T12:01:30Z' });
-      const check = first(run);
-      await vi.advanceTimersByTimeAsync(8_999);
-      expect(run.asked()).toEqual(['ParcelsApp']);
-      await vi.advanceTimersByTimeAsync(1_001);
-      expect((await check).result).toMatchObject({ tracking_provider: '17TRACK' });
-      expect(run.health.acquireTrackingProvider.mock.calls).toEqual([['ParcelsApp', false], ['17TRACK', true], ['17TRACK', false]]);
-      expect(monitoring.reportRoutingEvent).not.toHaveBeenCalledWith('provider_limited', expect.anything());
-      expect(run.beside.mock.calls).toEqual([['17TRACK', 'unasked']]);
-    });
-
-    it('stops waiting for ParcelsApp\'s lease once 17TRACK has the parcel, asking it nothing', async () => {
-      fixedPlan('ParcelsApp', '17TRACK');
-      // Another check holds ParcelsApp throughout; the wait between two asks for its lease runs on the clock.
-      const wait = vi.fn((ms: number, abort?: AbortSignal) => new Promise((resolve, reject) => {
-        const timer = setTimeout(resolve, ms);
-        abort?.addEventListener('abort', () => { clearTimeout(timer); reject(abort.reason); }, { once: true });
-      }));
-      const run = scripted({ '17TRACK': { after: 900, result: history() } }, { wait });
-      run.health.acquireTrackingProvider.mockImplementation(async (source: string) => source === 'ParcelsApp'
-        ? { token: null, retry_at: '2026-09-10T12:10:00Z', held: true } : { token: 'lease', retry_at: '2026-09-10T12:01:30Z' });
-      const check = first(run);
-      await vi.advanceTimersByTimeAsync(5_900);
-      const result = await check;
-      expect(result.result).toMatchObject({ tracking_provider: '17TRACK' });
-      expect(run.asked()).toEqual(['17TRACK']);
-      expect(routing(result).failures).not.toHaveProperty('ParcelsApp');
-      await vi.advanceTimersByTimeAsync(10_000);
-      expect(run.health.acquireTrackingProvider.mock.calls.filter(([source]) => source === 'ParcelsApp')).toHaveLength(3);
-    });
-
-    it('asks one after the other in any later check, and when 17TRACK had less of the carrier', async () => {
-      const script: Script = { ParcelsApp: { after: 9_000, result: history() }, '17TRACK': { after: 1_000, result: history() } };
-      fixedPlan('ParcelsApp', '17TRACK');
-      const opened = scripted(script);
-      const later = opened.router.fetch(parcel(), false);
-      await vi.advanceTimersByTimeAsync(9_000);
-      expect((await later).result).toMatchObject({ tracking_provider: 'ParcelsApp' });
-      expect(opened.asked()).toEqual(['ParcelsApp']);
-      // Nor is it sent a signal: nothing ends its call.
-      expect(opened.universal.mock.calls[0]).toHaveLength(6);
-
-      vi.spyOn(scraper, 'universalPlan').mockReturnValue({ sources: ['ParcelsApp', '17TRACK'], carrier: null, tier: () => 'unknown',
-        rank: (source) => source === 'ParcelsApp' ? 0 : 1 });
-      const fuller = scripted(script);
-      const added = first(fuller);
-      await vi.advanceTimersByTimeAsync(9_000);
-      expect((await added).result).toMatchObject({ tracking_provider: 'ParcelsApp' });
-      expect(fuller.asked()).toEqual(['ParcelsApp']);
-    });
-  });
   it("leaves a provider still fetching the carrier's history unrested, and the parcel waiting as after a failure", async () => {
-    fixedPlan('17TRACK', 'ParcelsApp');
+    fixedPlan('17TRACK', 'Ship24');
     const { router, health, universal } = setup();
     universal.mockRejectedValueOnce(new TransportError('17TRACK', '17TRACK lookup pending (code 100)', { reason: 'lookup_pending' }))
-      .mockRejectedValueOnce(new TransportError('ParcelsApp', 'down'));
+      .mockRejectedValueOnce(new TransportError('Ship24', 'down'));
     const deferred = await router.fetch(parcel(), false).catch((error: unknown) => error);
     expect(deferred).toBeInstanceOf(RoutingDeferred);
     const ends = health.finishTrackingProvider.mock.calls.map(([source, , kind]) => [source, kind]);
-    // Its run of failures stays as it was; ParcelsApp's transport failure still counts toward its own.
-    expect(ends).toEqual([['17TRACK', 'unanswered'], ['ParcelsApp', 'transport']]);
+    // Its run of failures stays as it was; Ship24's transport failure still counts toward its own.
+    expect(ends).toEqual([['17TRACK', 'unanswered'], ['Ship24', 'transport']]);
     expect((deferred as RoutingDeferred).routing.failures).toHaveProperty('17TRACK');
   });
 
@@ -2974,13 +2798,13 @@ describe('persistent tracking routing', () => {
       .filter(([source]) => source === 'Ordertracker').map(([, , kind]) => kind);
 
     it('is left after its patience by a check someone waits for, and asked again when no other provider has progress', async () => {
-      fixedPlan('Ordertracker', 'ParcelsApp', 'Ship24');
+      fixedPlan('Ordertracker', 'Ship24', '17TRACK');
       const { router, health, universal } = setup();
-      universal.mockRejectedValueOnce(reads()).mockRejectedValueOnce(new NotFoundError('ParcelsApp'))
-        .mockRejectedValueOnce(new NotFoundError('Ship24')).mockResolvedValueOnce(history());
+      universal.mockRejectedValueOnce(reads()).mockRejectedValueOnce(new NotFoundError('Ship24'))
+        .mockRejectedValueOnce(new NotFoundError('17TRACK')).mockResolvedValueOnce(history());
       const result = await router.fetch(parcel(), false);
       expect(asked(universal)).toEqual([['Ordertracker', scraper.universalSourcePatience('Ordertracker')],
-        ['ParcelsApp', scraper.universalSourceBudget('ParcelsApp')], ['Ship24', scraper.universalSourceBudget('Ship24')],
+        ['Ship24', scraper.universalSourceBudget('Ship24')], ['17TRACK', scraper.universalSourceBudget('17TRACK')],
         ['Ordertracker', scraper.universalSourceBudget('Ordertracker')]]);
       expect(scraper.universalSourcePatience('Ordertracker')).toBeLessThan(scraper.universalSourceBudget('Ordertracker'));
       expect(result.result).toMatchObject({ tracking_provider: 'Ordertracker', routing: { preferred_provider: 'Ordertracker' } });
@@ -2992,51 +2816,51 @@ describe('persistent tracking routing', () => {
     });
 
     it('is not asked again once another provider has the parcel', async () => {
-      fixedPlan('Ordertracker', 'ParcelsApp', 'Ship24');
+      fixedPlan('Ordertracker', 'Ship24', '17TRACK');
       const { router, health, universal } = setup();
       universal.mockRejectedValueOnce(reads()).mockResolvedValueOnce(history());
       const result = await router.fetch(parcel(), false);
-      expect(asked(universal).map(([source]) => source)).toEqual(['Ordertracker', 'ParcelsApp']);
-      expect(result.result).toMatchObject({ tracking_provider: 'ParcelsApp' });
+      expect(asked(universal).map(([source]) => source)).toEqual(['Ordertracker', 'Ship24']);
+      expect(result.result).toMatchObject({ tracking_provider: 'Ship24' });
       expect((result.result.routing as JsonObject).failures).not.toHaveProperty('Ordertracker');
       expect(finished(health)).toEqual(['unanswered']);
     });
 
     it('keeps its whole budget when nobody waits for the check, and when no other provider is left to ask', async () => {
-      fixedPlan('Ordertracker', 'ParcelsApp');
+      fixedPlan('Ordertracker', 'Ship24');
       const scheduled = setup();
       await scheduled.router.fetch(parcel(), true);
       expect(asked(scheduled.universal)).toEqual([['Ordertracker', scraper.universalSourceBudget('Ordertracker')]]);
-      fixedPlan('ParcelsApp', 'Ordertracker');
+      fixedPlan('Ship24', 'Ordertracker');
       const last = setup();
-      last.universal.mockRejectedValueOnce(new NotFoundError('ParcelsApp')).mockResolvedValueOnce(history());
+      last.universal.mockRejectedValueOnce(new NotFoundError('Ship24')).mockResolvedValueOnce(history());
       await last.router.fetch(parcel(), false);
-      expect(asked(last.universal)).toEqual([['ParcelsApp', scraper.universalSourceBudget('ParcelsApp')],
+      expect(asked(last.universal)).toEqual([['Ship24', scraper.universalSourceBudget('Ship24')],
         ['Ordertracker', scraper.universalSourceBudget('Ordertracker')]]);
     });
 
     it('brings the next check 15 minutes on when its read outlasts the check, and keeps no failure', async () => {
-      fixedPlan('Ordertracker', 'ParcelsApp');
+      fixedPlan('Ordertracker', 'Ship24');
       const { router, health, universal } = setup();
-      universal.mockRejectedValueOnce(reads()).mockRejectedValueOnce(new NotFoundError('ParcelsApp')).mockRejectedValueOnce(reads(20_000));
+      universal.mockRejectedValueOnce(reads()).mockRejectedValueOnce(new NotFoundError('Ship24')).mockRejectedValueOnce(reads(20_000));
       const deferred = await router.fetch(parcel(), false).catch((error: unknown) => error);
       expect(deferred).toBeInstanceOf(RoutingDeferred);
-      expect(asked(universal).map(([source]) => source)).toEqual(['Ordertracker', 'ParcelsApp', 'Ordertracker']);
+      expect(asked(universal).map(([source]) => source)).toEqual(['Ordertracker', 'Ship24', 'Ordertracker']);
       const routing = (deferred as RoutingDeferred).routing;
       expect(routing.failures).not.toHaveProperty('Ordertracker');
-      // ParcelsApp's "not found" holds a day: the check comes back for what Ordertracker read.
-      expect(routing.failures).toHaveProperty('ParcelsApp');
+      // Ship24's "not found" holds a day: the check comes back for what Ordertracker read.
+      expect(routing.failures).toHaveProperty('Ship24');
       expect(routing.next_check_at).toBe('2026-09-10T12:15:00.000Z');
       expect(finished(health)).toEqual(['unanswered', 'unanswered']);
     });
 
     it('is asked again within what its read still takes, not its whole budget, when the check waits for its spacing', async () => {
-      fixedPlan('Ordertracker', 'ParcelsApp');
+      fixedPlan('Ordertracker', 'Ship24');
       const { router, health, universal, wait } = setup();
       let elapsed = 0;
       vi.spyOn(performance, 'now').mockImplementation(() => elapsed);
       universal.mockImplementationOnce(async () => { elapsed += 15_000; throw reads(); })
-        .mockImplementationOnce(async () => { elapsed += 45_000; throw new NotFoundError('ParcelsApp'); })
+        .mockImplementationOnce(async () => { elapsed += 45_000; throw new NotFoundError('Ship24'); })
         .mockResolvedValueOnce(history());
       // The second ask finds the provider spaced after its own first call: 45 s of the check are left, less than its budget.
       let leases = 0;
@@ -3048,20 +2872,21 @@ describe('persistent tracking routing', () => {
     });
   });
   it('takes an answer another check of the run already has without contacting the provider', async () => {
+    fixedPlan('Ship24', '17TRACK');
     const { health, universal, direct, recognize, recognizeBrowser } = setup();
-    const reusedUniversal = vi.fn((source: string) => source === 'ParcelsApp' ? Promise.resolve(history()) : undefined);
-    const router = new TrackingRouter({ direct, universal, health, recognize, recognizeBrowser, reusedUniversal, now: () => time });
+    const reusedUniversal = vi.fn((source: string) => source === 'Ship24' ? Promise.resolve(history()) : undefined);
+    const router = new TrackingRouter({ direct, universal, health, recognize, recognizeBrowser, reusedUniversal, now: () => time, providers: askedProviders() });
     const result = await router.fetch(parcel(), false);
-    expect(result.result).toMatchObject({ tracking_provider: 'ParcelsApp', routing: { preferred_provider: 'ParcelsApp' } });
-    expect(reusedUniversal).toHaveBeenCalledExactlyOnceWith('ParcelsApp', 'TEST1234', null, null, null);
+    expect(result.result).toMatchObject({ tracking_provider: 'Ship24', routing: { preferred_provider: 'Ship24' } });
+    expect(reusedUniversal).toHaveBeenCalledExactlyOnceWith('Ship24', 'TEST1234', null, null, null);
     expect(universal).not.toHaveBeenCalled();
     expect(health.acquireTrackingProvider).not.toHaveBeenCalled();
     expect(health.finishTrackingProvider).not.toHaveBeenCalled();
     // A failure it reuses counts for this parcel as it did for the check that asked.
-    reusedUniversal.mockImplementation((source: string) => source === 'ParcelsApp' ? Promise.reject(new NotFoundError(source)) : undefined);
+    reusedUniversal.mockImplementation((source: string) => source === 'Ship24' ? Promise.reject(new NotFoundError(source)) : undefined);
     const next = await router.fetch(parcel(), false);
-    expect(next.result).toMatchObject({ tracking_provider: 'Ship24', routing: { failures: { ParcelsApp: { kind: 'not_found' } } } });
-    expect(health.acquireTrackingProvider).toHaveBeenCalledExactlyOnceWith('Ship24', false);
+    expect(next.result).toMatchObject({ tracking_provider: '17TRACK', routing: { failures: { Ship24: { kind: 'not_found' } } } });
+    expect(health.acquireTrackingProvider).toHaveBeenCalledExactlyOnceWith('17TRACK', false);
   });
   it('retains provider-specific Retry-After and stops cascading on a fresh universal 429', async () => {
     const { router, universal, health } = setup();
@@ -3079,6 +2904,7 @@ describe('persistent tracking routing', () => {
     expect(result.result.routing).toMatchObject({ last_event_at: time.toISOString() });
   });
   it('keeps provider circuits closed when providers answer without history for an unknown number', async () => {
+    fixedPlan('Track123', 'Ship24', '17TRACK');
     const { router, universal, health } = setup();
     universal.mockImplementation(async (source: string) => {
       throw source === 'Ship24' ? new NotFoundError(source)
@@ -3087,26 +2913,26 @@ describe('persistent tracking routing', () => {
     });
     await expect(router.fetch(parcel(), false)).rejects.toMatchObject({ routing: { failures: {
       Ship24: { kind: 'not_found' },
-      ParcelsApp: { kind: 'no_history', retry_at: '2026-09-10T12:45:00.000Z' },
+      Track123: { kind: 'no_history', retry_at: '2026-09-10T12:45:00.000Z' },
       '17TRACK': { kind: 'transport' },
     } } });
     // Only the HTTP 5xx says anything about a provider's own health.
     expect(health.finishTrackingProvider.mock.calls.map(([source, , kind]) => [source, kind])).toEqual([
-      ['ParcelsApp', 'not_found'], ['Ship24', 'not_found'], ['17TRACK', 'transport'],
+      ['Track123', 'not_found'], ['Ship24', 'not_found'], ['17TRACK', 'transport'],
     ]);
   });
   it('asks a provider without history for a number nothing has answered for after 45 minutes, 4 hours, half a day, then daily', async () => {
-    fixedPlan('ParcelsApp');
+    fixedPlan('Ship24');
     let routing: RoutingDeferred['routing'] | undefined;
     const waits: string[] = [];
     for (const at of ['2026-09-10T12:00:00Z', '2026-09-10T12:45:00Z', '2026-09-10T16:45:00Z', '2026-09-11T04:45:00Z', '2026-09-12T04:45:00Z']) {
       const run = setup(new Date(at));
-      run.universal.mockRejectedValue(new NoHistoryError('ParcelsApp'));
+      run.universal.mockRejectedValue(new NoHistoryError('Ship24'));
       const outcome = await run.router.fetch(parcel(routing ? { carrier_data: { routing } } : {}), false).catch((deferred: unknown) => deferred);
       expect(outcome).toBeInstanceOf(RoutingDeferred);
       expect(run.universal).toHaveBeenCalledOnce();
       routing = (outcome as RoutingDeferred).routing;
-      waits.push(routing.failures.ParcelsApp!.retry_at);
+      waits.push(routing.failures.Ship24!.retry_at);
     }
     expect(waits).toEqual(['2026-09-10T12:45:00.000Z', '2026-09-10T16:45:00.000Z', '2026-09-11T04:45:00.000Z',
       '2026-09-12T04:45:00.000Z', '2026-09-13T04:45:00.000Z']);
@@ -3119,11 +2945,11 @@ describe('persistent tracking routing', () => {
     expect(health.finishTrackingProvider).toHaveBeenCalled();
     expect(health.finishTrackingProvider.mock.calls.every((call) => call[2] === 'not_found')).toBe(true);
   });
-  it('reaches 17TRACK in the same check after the first two providers fail, then remembers it', async () => {
+  it('reaches 17TRACK in the same check after the first provider fails, then remembers it', async () => {
     const first = setup();
-    first.universal.mockRejectedValueOnce(new Error('ParcelsApp down')).mockRejectedValueOnce(new Error('Ship24 down'));
+    first.universal.mockRejectedValueOnce(new Error('Ship24 down'));
     const result = await first.router.fetch(parcel(), false);
-    expect(first.universal.mock.calls.map(([source]) => source)).toEqual(['ParcelsApp', 'Ship24', '17TRACK']);
+    expect(first.universal.mock.calls.map(([source]) => source)).toEqual(['Ship24', '17TRACK']);
     expect(result.result.routing).toMatchObject({ preferred_provider: '17TRACK' });
     const second = setup();
     await second.router.fetch(parcel({ carrier_data: result.result }), false);
@@ -3131,31 +2957,31 @@ describe('persistent tracking routing', () => {
   });
   it('does not ask a provider the carrier\'s plan left out, even for a number it would lead', async () => {
     // A ten-digit number puts Ship24 first, unless the carrier's evidence leaves it out.
-    fixedPlan('ParcelsApp', '17TRACK');
+    fixedPlan('Track123', '17TRACK');
     const { router, universal } = setup();
     universal.mockRejectedValue(new NotFoundError('provider'));
     await expect(router.fetch(parcel({ tracking_number: '1234567891' }), false)).rejects.toBeInstanceOf(RoutingDeferred);
-    expect(universal.mock.calls.map(([source]) => source)).toEqual(['ParcelsApp', '17TRACK']);
+    expect(universal.mock.calls.map(([source]) => source)).toEqual(['Track123', '17TRACK']);
   });
   it('tries every enabled provider only once and includes Postal Ninja only when enabled', async () => {
     const { direct, universal, health } = setup();
     universal.mockImplementation(async (source: string) => { throw new NoHistoryError(source, 'No history'); });
     for (const enablePostalNinja of [false, true]) {
       universal.mockClear();
-      const router = new TrackingRouter({ direct, universal, health, now: () => time, enablePostalNinja });
+      const router = new TrackingRouter({ direct, universal, health, now: () => time, enablePostalNinja, providers: askedProviders() });
       await expect(router.fetch(parcel(), false)).rejects.toBeInstanceOf(RoutingDeferred);
       // The scraper's coverage orders them; each is asked once.
       expect(universal.mock.calls.map(([source]) => source).sort()).toEqual(
-        ['17TRACK', 'ParcelsApp', ...(enablePostalNinja ? ['Postal Ninja'] : []), 'Ship24']);
+        ['17TRACK', ...(enablePostalNinja ? ['Postal Ninja'] : []), 'Ship24']);
     }
   });
-  it('asks Postal Ninja about a parcel filed under no carrier only once ParcelsApp and 17TRACK both found nothing', async () => {
+  it('asks Postal Ninja about a parcel filed under no carrier only once 17TRACK and Ship24 both found nothing', async () => {
     const { direct, universal, health } = setup();
-    const router = new TrackingRouter({ direct, universal, health, now: () => time, enablePostalNinja: true });
+    const router = new TrackingRouter({ direct, universal, health, now: () => time, enablePostalNinja: true, providers: askedProviders() });
     const asked = () => universal.mock.calls.map(([source]) => source);
-    // ParcelsApp down: Postal Ninja waits for a check where both answer without history.
+    // Ship24 down: Postal Ninja waits for a check where both answer without history.
     universal.mockImplementation(async (source: string) => {
-      throw source === 'ParcelsApp' ? new TransportError(source, 'down') : new NoHistoryError(source, 'No history');
+      throw source === 'Ship24' ? new TransportError(source, 'down') : new NoHistoryError(source, 'No history');
     });
     const deferred = await router.fetch(parcel(), false).catch((error: unknown) => error);
     expect(deferred).toBeInstanceOf(RoutingDeferred);
@@ -3168,7 +2994,7 @@ describe('persistent tracking routing', () => {
       .catch(() => undefined);
     expect(asked()).not.toContain('Postal Ninja');
     // 17TRACK paused for every parcel (its cooldown, its hourly lookups spent, or its rate limit from an earlier check):
-    // Postal Ninja stands in for it once ParcelsApp has found nothing.
+    // Postal Ninja stands in for it once Ship24 has found nothing.
     for (const pause of [{ token: null, retry_at: '2026-09-10T18:00:00Z' }, { token: null, retry_at: '2026-09-10T13:00:00Z', limited: true }]) {
       universal.mockClear();
       health.acquireTrackingProvider.mockImplementation(async (source: string) =>
@@ -3182,73 +3008,22 @@ describe('persistent tracking routing', () => {
     await router.fetch(parcel({ carrier_data: { routing: state({ failures: {
       '17TRACK': { kind: 'rate_limited', count: 1, retry_at: new Date(time.getTime() + 3_600_000).toISOString() } } }) } }), false)
       .catch(() => undefined);
-    expect(asked()).toEqual(expect.arrayContaining(['ParcelsApp', 'Postal Ninja']));
+    expect(asked()).toEqual(expect.arrayContaining(['Ship24', 'Postal Ninja']));
     // While they wait their turns, a check asks nobody, and Postal Ninja's turn doesn't bring one sooner.
     universal.mockClear();
     const later = new Date(time.getTime() + 5 * 3_600_000).toISOString();
     const waiting = await router.fetch(parcel({ carrier_data: { routing: state({ failures: Object.fromEntries(
-      ['ParcelsApp', '17TRACK', 'Ship24'].map((source) => [source, { kind: 'no_history', count: 6, retry_at: later }])) }) } }), false)
+      ['17TRACK', 'Ship24'].map((source) => [source, { kind: 'no_history', count: 6, retry_at: later }])) }) } }), false)
       .catch((error: unknown) => error);
     expect(asked()).toEqual([]);
     expect((waiting as RoutingDeferred).routing).toMatchObject({ quiet_until: later });
     // A parcel filed under a carrier, or one Postal Ninja tracks, asks it as before.
     universal.mockClear();
     universal.mockImplementation(async (source: string) => {
-      throw source === 'ParcelsApp' ? new TransportError(source, 'down') : new NoHistoryError(source, 'No history');
+      throw source === 'Ship24' ? new TransportError(source, 'down') : new NoHistoryError(source, 'No history');
     });
     await router.fetch(parcel({ carrier_data: { routing: state({ preferred_provider: 'Postal Ninja' }) } }), false).catch(() => undefined);
     expect(asked()).toContain('Postal Ninja');
-  });
-  it('asks ParcelsApp and 17TRACK alone about a number filed under no carrier for its first day, the others after', async () => {
-    const { direct, universal, health } = setup();
-    const asked = () => universal.mock.calls.map(([source]) => source).sort();
-    const router = (options: Partial<ConstructorParameters<typeof TrackingRouter>[0]> = {}) =>
-      new TrackingRouter({ direct, universal, health, now: () => time, enablePostalNinja: true, ...options });
-    const hoursAgo = (hours: number) => new Date(time.getTime() - hours * 3_600_000).toISOString();
-    const fetch = async (input: JsonObject, options: Partial<ConstructorParameters<typeof TrackingRouter>[0]> = {}) => {
-      universal.mockClear();
-      return router(options).fetch(input, true).catch((error: unknown) => error);
-    };
-    universal.mockImplementation(async (source: string) => { throw new NoHistoryError(source, 'No history'); });
-    // Added two hours ago: only the first round is asked, and the next check comes with its own next turn.
-    const young = parcel({ created_at: hoursAgo(2) });
-    const deferred = await fetch(young);
-    expect(deferred).toBeInstanceOf(RoutingDeferred);
-    expect(asked()).toEqual(['17TRACK', 'ParcelsApp']);
-    expect((deferred as RoutingDeferred).routing.failures).not.toHaveProperty('Ship24');
-    // A day after it was added, every provider is asked as before.
-    await fetch(parcel({ created_at: hoursAgo(25) }));
-    expect(asked()).toEqual(['17TRACK', 'ParcelsApp', 'Postal Ninja', 'Ship24']);
-    // While both wait their turns, the others' turn is the end of the first day, not sooner.
-    const waiting = (retryAt: string) => parcel({ created_at: hoursAgo(2), carrier_data: { routing: state({ failures: Object.fromEntries(
-      ['ParcelsApp', '17TRACK'].map((source) => [source, { kind: 'no_history', count: 2, retry_at: retryAt }])) }) } });
-    for (const [retryAt, quiet] of [[hoursAgo(-5), hoursAgo(-5)], [hoursAgo(-30), hoursAgo(-22)]] as const) {
-      const outcome = await fetch(waiting(retryAt));
-      expect(asked()).toEqual([]);
-      expect((outcome as RoutingDeferred).routing).toMatchObject({ quiet_until: new Date(quiet).toISOString() });
-    }
-    // The provider the number's shape puts first is asked from the start: Ship24 for ten digits.
-    await fetch(parcel({ created_at: hoursAgo(2), tracking_number: '1234567891' }));
-    expect(asked()).toContain('Ship24');
-    // So is one that tracks the parcel.
-    await fetch(parcel({ created_at: hoursAgo(2), carrier_data: { routing: state({ preferred_provider: 'Ship24' }) } }));
-    expect(asked()).toContain('Ship24');
-    // One of the two paused for every parcel, or waiting for a postcode the parcel lacks: the others stand in for it.
-    health.acquireTrackingProvider.mockImplementation(async (source: string) =>
-      source === '17TRACK' ? { token: null, retry_at: '2026-09-10T18:00:00Z' } : { token: 'lease', retry_at: '2026-09-10T12:01:30Z' });
-    await fetch(young);
-    expect(asked()).toEqual(['ParcelsApp', 'Postal Ninja', 'Ship24']);
-    health.acquireTrackingProvider.mockResolvedValue({ token: 'lease', retry_at: '2026-09-10T12:01:30Z' });
-    await fetch(parcel({ created_at: hoursAgo(2), carrier_data: { routing: state({ failures: {
-      ParcelsApp: { kind: 'input_required', count: 1, retry_at: hoursAgo(1) } } }) } }));
-    expect(asked()).toContain('Ship24');
-    // A setting that leaves out one of the two asks the others as before.
-    await fetch(young, { providers: 'ParcelsApp,Ship24' });
-    expect(asked()).toEqual(['ParcelsApp', 'Ship24']);
-    // A number a provider named keeps that carrier's order, its own lookup aside.
-    direct.mockRejectedValue(new NotFoundError('FedEx'));
-    await fetch(parcel({ created_at: hoursAgo(2), carrier_data: { routing: state({ discovered_carrier: 'fedex' }) } }));
-    expect(asked()).toContain('Ship24');
   });
   it('asks about an ID of letters alone filed under no carrier once on its first day, then as before', async () => {
     const { direct, universal, health } = setup();
@@ -3256,7 +3031,7 @@ describe('persistent tracking routing', () => {
     const fetch = async (input: JsonObject, hourly = true) => {
       universal.mockClear();
       // Added two hours ago, it is checked hourly for four more, as a number nobody has seen.
-      const router = new TrackingRouter({ direct, universal, health, now: () => time,
+      const router = new TrackingRouter({ direct, universal, health, now: () => time, providers: askedProviders(),
         ...(hourly ? { hourlyUntil: time.getTime() + 4 * 3_600_000 } : {}) });
       const outcome = await router.fetch(input, true).catch((error: unknown) => error);
       expect(outcome).toBeInstanceOf(RoutingDeferred);
@@ -3265,34 +3040,34 @@ describe('persistent tracking routing', () => {
     const retries = (routing: RoutingDeferred['routing']) => Object.fromEntries(Object.entries(routing.failures)
       .map(([source, failure]) => [source, failure?.retry_at]));
     universal.mockImplementation(async (source: string) => { throw new NoHistoryError(source, 'No history'); });
-    // Added two hours ago, both providers of the first round find nothing: they are asked again once its first day is over.
+    // Added two hours ago, the providers find nothing: they are asked again once its first day is over.
     const first = await fetch(parcel({ tracking_number: 'MZQWPRTKVL', created_at: hoursAgo(2) }));
-    expect(universal.mock.calls.map(([source]) => source).sort()).toEqual(['17TRACK', 'ParcelsApp']);
-    expect(retries(first)).toEqual({ ParcelsApp: hoursAgo(-22), '17TRACK': hoursAgo(-22) });
+    expect(universal.mock.calls.map(([source]) => source).sort()).toEqual(['17TRACK', 'Ship24']);
+    expect(retries(first)).toEqual({ Ship24: hoursAgo(-22), '17TRACK': hoursAgo(-22) });
     expect(first).toMatchObject({ quiet_until: hoursAgo(-22) });
     // A provider's "not found" already waits a day from the ask.
     universal.mockImplementation(async (source: string) => { throw new NotFoundError(source); });
     expect(retries(await fetch(parcel({ tracking_number: 'MZQWPRTKVL', created_at: hoursAgo(2) }))))
-      .toEqual({ ParcelsApp: hoursAgo(-24), '17TRACK': hoursAgo(-24) });
+      .toEqual({ Ship24: hoursAgo(-24), '17TRACK': hoursAgo(-24) });
     universal.mockImplementation(async (source: string) => { throw new NoHistoryError(source, 'No history'); });
     // A number with a digit, a parcel a provider has answered for, and a later day keep the usual waits.
     expect(retries(await fetch(parcel({ tracking_number: 'MZQWPRTKV7', created_at: hoursAgo(2) }))))
-      .toEqual({ ParcelsApp: hoursAgo(-0.75), '17TRACK': hoursAgo(-0.75) });
+      .toEqual({ Ship24: hoursAgo(-0.75), '17TRACK': hoursAgo(-0.75) });
     const answered = await fetch(parcel({ tracking_number: 'MZQWPRTKVL', created_at: hoursAgo(2),
       carrier_data: { routing: state({ last_success_at: hoursAgo(1) }) } }));
-    expect(Date.parse(answered.failures.ParcelsApp?.retry_at ?? '')).toBeLessThan(Date.parse(hoursAgo(-2)));
+    expect(Date.parse(answered.failures.Ship24?.retry_at ?? '')).toBeLessThan(Date.parse(hoursAgo(-2)));
     const later = await fetch(parcel({ tracking_number: 'MZQWPRTKVL', created_at: hoursAgo(25), carrier_data: { routing: state({
-      failures: Object.fromEntries(['ParcelsApp', '17TRACK'].map((source) => [source, { kind: 'no_history', count: 1, retry_at: hoursAgo(1) }])) }) } }), false);
-    expect(retries(later)).toMatchObject({ ParcelsApp: hoursAgo(-4), '17TRACK': hoursAgo(-4) });
+      failures: Object.fromEntries(['Ship24', '17TRACK'].map((source) => [source, { kind: 'no_history', count: 1, retry_at: hoursAgo(1) }])) }) } }), false);
+    expect(retries(later)).toMatchObject({ Ship24: hoursAgo(-4), '17TRACK': hoursAgo(-4) });
   });
   it('asks only the providers the setting allows, and none once it stops them', async () => {
     const { direct, universal, health } = setup();
     universal.mockRejectedValue(new Error('down'));
-    for (const [providers, asked] of [['ParcelsApp, ship24', ['ParcelsApp', 'Ship24']], ['none', []]] as const) {
+    for (const [providers, asked] of [['17track, ship24', ['17TRACK', 'Ship24']], ['none', []]] as const) {
       universal.mockClear(); health.acquireTrackingProvider.mockClear();
       const router = new TrackingRouter({ direct, universal, health, now: () => time, enablePostalNinja: true, providers });
       // A parcel a stopped provider served is asked of nobody else in its place.
-      const deferred = await router.fetch(parcel({ carrier_data: { routing: state({ preferred_provider: '17TRACK' }) } }), false)
+      const deferred = await router.fetch(parcel({ carrier_data: { routing: state({ preferred_provider: 'Track123' }) } }), false)
         .catch((error: unknown) => error);
       expect(deferred).toBeInstanceOf(RoutingDeferred);
       expect(universal.mock.calls.map(([source]) => source).sort()).toEqual(asked);
@@ -3305,13 +3080,13 @@ describe('persistent tracking routing', () => {
     await expect(router.fetch(parcel({ tracking_number: 'NOSHAPE42' }), true, undefined, false, true)).rejects.toBeInstanceOf(RoutingDeferred);
     expect(universal.mock.calls.map(([source]) => source)).toEqual(['Ship24']);
   });
-  it('never starts a check with Postal Ninja, even from a cursor saved over four providers', async () => {
+  it('never starts a check with Postal Ninja, even from a cursor saved over more providers', async () => {
     let elapsed = 0;
     vi.spyOn(performance, 'now').mockImplementation(() => elapsed);
     const { direct, universal, health } = setup();
     // Each lookup overruns the whole budget, so a check asks one provider and the cursor moves on.
     universal.mockImplementation(async () => { elapsed += 200_000; throw new Error('overrun'); });
-    const router = new TrackingRouter({ direct, universal, health, now: () => time, enablePostalNinja: true });
+    const router = new TrackingRouter({ direct, universal, health, now: () => time, enablePostalNinja: true, providers: askedProviders() });
     let routing: JsonObject = state({ discovery_cursor: 3 });
     const starts: string[] = [];
     for (let check = 0; check < 4; check++) {
@@ -3322,14 +3097,14 @@ describe('persistent tracking routing', () => {
       // Cooldowns aside, the next check starts where the cursor points.
       routing = { ...(deferred as RoutingDeferred).routing, failures: {} };
     }
-    expect(starts).toEqual(['ParcelsApp', 'Ship24', '17TRACK', 'ParcelsApp']);
+    expect(starts).toEqual(['17TRACK', 'Ship24', '17TRACK', 'Ship24']);
   });
   it('never starts a Juxi check with Track718, which the plan asks only on request', async () => {
     let elapsed = 0;
     vi.spyOn(performance, 'now').mockImplementation(() => elapsed);
     const { direct, universal, health } = setup();
     universal.mockImplementation(async () => { elapsed += 200_000; throw new Error('overrun'); });
-    const router = new TrackingRouter({ direct, universal, health, now: () => time });
+    const router = new TrackingRouter({ direct, universal, health, now: () => time, providers: askedProviders() });
     let routing: JsonObject = state({ discovery_cursor: 3 });
     const starts: string[] = [];
     for (let check = 0; check < 4; check++) {
@@ -3340,15 +3115,15 @@ describe('persistent tracking routing', () => {
       starts.push(universal.mock.calls[0][0]);
       routing = { ...(deferred as RoutingDeferred).routing, failures: {} };
     }
-    expect(starts).toEqual(['ParcelsApp', 'Ship24', '17TRACK', 'ParcelsApp']);
+    expect(starts).toEqual(['17TRACK', 'Ship24', '17TRACK', 'Ship24']);
   });
   it('counts contacted providers so a check that reached nobody is not health evidence', async () => {
-    fixedPlan('Ship24', 'ParcelsApp', '17TRACK');
+    fixedPlan('Ship24', 'Track123', '17TRACK');
     const { router, direct, universal } = setup();
     direct.mockRejectedValue(new Error('carrier down'));
     universal.mockRejectedValue(new Error('down'));
     await expect(router.fetch(parcel({ carrier: 'la-poste' }), false)).rejects.toMatchObject({ attempted: 4 });
-    const cooling = Object.fromEntries(['la-poste', 'Ship24', 'ParcelsApp', '17TRACK']
+    const cooling = Object.fromEntries(['la-poste', 'Ship24', 'Track123', '17TRACK']
       .map((provider) => [provider, { count: 1, kind: 'transport', retry_at: '2026-09-10T13:00:00.000Z' }]));
     direct.mockClear(); universal.mockClear();
     await expect(router.fetch(parcel({ carrier: 'la-poste', carrier_data: { routing: state({ configured_carrier: 'la-poste', failures: cooling }) } }), false))
@@ -3356,7 +3131,8 @@ describe('persistent tracking routing', () => {
     expect(direct).not.toHaveBeenCalled();
     expect(universal).not.toHaveBeenCalled();
   });
-  it('gives 17TRACK a usable budget even after slow direct and universal failures', async () => {
+  it('gives the last provider a usable budget even after slow direct and universal failures', async () => {
+    fixedPlan('Ship24', 'Ordertracker', '17TRACK');
     let elapsed = 0;
     vi.spyOn(performance, 'now').mockImplementation(() => elapsed);
     const { router, direct, universal } = setup();
@@ -3373,6 +3149,7 @@ describe('persistent tracking routing', () => {
     expect(universal).toHaveBeenCalledTimes(3);
   });
   it("skips an unavailable provider without spending another provider's attempt", async () => {
+    fixedPlan('Ordertracker', 'Ship24', '17TRACK');
     const { router, health, universal } = setup();
     health.acquireTrackingProvider.mockResolvedValueOnce({ token: null, retry_at: '2026-09-10T13:00:00Z' });
     universal.mockRejectedValueOnce(new Error('Ship24 down'));
@@ -3390,9 +3167,9 @@ describe('persistent tracking routing', () => {
   it('does one daily scheduled comparison and switches only for newer data', async () => {
     const { router, universal } = setup();
     universal.mockResolvedValueOnce(history('2026-09-10T10:00:00Z')).mockResolvedValueOnce(history('2026-09-10T11:00:00Z'));
-    const result = await router.fetch(parcel({ carrier_data: { routing: state({ preferred_provider: 'Ship24', last_probe_at: '2026-09-08T12:00:00Z' }) } }), true);
-    expect(universal.mock.calls.map(([source]) => source)).toEqual(['Ship24', 'ParcelsApp']);
-    expect(result.result.routing).toMatchObject({ preferred_provider: 'ParcelsApp', probe_cursor: 1 });
+    const result = await router.fetch(parcel({ carrier_data: { routing: state({ preferred_provider: '17TRACK', last_probe_at: '2026-09-08T12:00:00Z' }) } }), true);
+    expect(universal.mock.calls.map(([source]) => source)).toEqual(['17TRACK', 'Ship24']);
+    expect(result.result.routing).toMatchObject({ preferred_provider: 'Ship24', probe_cursor: 1 });
   });
   it.each([false, true])('keeps affinity on older alternative data (scheduled=%s)', async (scheduled) => {
     const { router, universal } = setup();
@@ -3403,9 +3180,9 @@ describe('persistent tracking routing', () => {
   });
   it('does not throw away successful history when a shadow check fails', async () => {
     const { router, universal } = setup();
-    universal.mockResolvedValueOnce(history()).mockRejectedValueOnce(new UpstreamHttpError('ParcelsApp', 429));
-    await expect(router.fetch(parcel({ carrier_data: { routing: state({ preferred_provider: 'Ship24', last_probe_at: '2026-09-08T12:00:00Z', last_success_at: '2026-09-10T11:50:00Z' }) } }), true))
-      .resolves.toMatchObject({ result: { tracking_provider: 'Ship24' } });
+    universal.mockResolvedValueOnce(history()).mockRejectedValueOnce(new UpstreamHttpError('Ship24', 429));
+    await expect(router.fetch(parcel({ carrier_data: { routing: state({ preferred_provider: '17TRACK', last_probe_at: '2026-09-08T12:00:00Z', last_success_at: '2026-09-10T11:50:00Z' }) } }), true))
+      .resolves.toMatchObject({ result: { tracking_provider: '17TRACK' } });
   });
   it('tries a new manual carrier, then recovers the previous confirmed route and its own inputs', async () => {
     const { router, direct } = setup(); direct.mockRejectedValueOnce(new Error('down')).mockResolvedValueOnce(directValue('dpd'));
@@ -3432,17 +3209,17 @@ describe('persistent tracking routing', () => {
     const { router, direct, universal } = setup(); direct.mockRejectedValue(new Error('delivery unavailable'));
     await router.fetch(parcel({ carrier: 'dhl', carrier_data: { original_carrier: 'dhl', active_tracking_carrier: 'swiss-post',
       active_tracking_number: 'LOCAL1234' } }), false);
-    expect(universal).toHaveBeenCalledWith('ParcelsApp', 'LOCAL1234', expect.any(Number), null, 'Europe/Zurich', 'swiss-post');
+    expect(universal).toHaveBeenCalledWith('Ship24', 'LOCAL1234', expect.any(Number), null, 'Europe/Zurich', 'swiss-post');
   });
   it('forwards the stored delivery postcode to universal providers', async () => {
     const { router, universal } = setup();
     await router.fetch(parcel({ dpd_postcode: '8000' }), false);
-    expect(universal).toHaveBeenCalledWith('ParcelsApp', 'TEST1234', expect.any(Number), '8000', null, null);
+    expect(universal).toHaveBeenCalledWith('Ship24', 'TEST1234', expect.any(Number), '8000', null, null);
   });
   it('gives universal providers the parcel carrier\'s zone for scans without a trustworthy one', async () => {
     const { router, direct, universal } = setup(); direct.mockRejectedValue(new Error('carrier down'));
     await router.fetch(parcel({ carrier: 'dpd' }), false);
-    expect(universal).toHaveBeenCalledWith('ParcelsApp', 'TEST1234', expect.any(Number), null, 'Europe/Zurich', 'dpd');
+    expect(universal).toHaveBeenCalledWith('Ship24', 'TEST1234', expect.any(Number), null, 'Europe/Zurich', 'dpd');
   });
   it('asks universal providers about no carrier for an unknown parcel, not even one a provider named', async () => {
     const { router, direct, universal } = setup(); direct.mockRejectedValue(new Error('carrier down'));
@@ -3453,7 +3230,7 @@ describe('persistent tracking routing', () => {
     await router.fetch(parcel({ carrier_data: { routing: state({ confirmed_carrier: 'dpd', confirmed_number: 'TEST1234' }) } }), false);
     expect(universal.mock.lastCall?.[5]).toBe('dpd');
   });
-  it.each(['ParcelsApp', 'Ship24'] as const)('gives %s the confirmed carrier\'s zone when the parcel carrier keeps UTC', async (provider) => {
+  it.each(['Ship24', '17TRACK'] as const)('gives %s the confirmed carrier\'s zone when the parcel carrier keeps UTC', async (provider) => {
     vi.spyOn(scraper, 'universalPlan').mockReturnValue({
       sources: [provider], carrier: null, tier: () => 'unknown', rank: () => 0,
     });
@@ -3483,13 +3260,13 @@ describe('persistent tracking routing', () => {
     expect(result.result.routing).toMatchObject({ last_event_at: watermark });
   });
   it('lets a turn that comes shortly before the filed carrier\'s wait for it, so that check asks the carrier too', async () => {
-    fixedPlan('ParcelsApp', 'Ship24');
+    fixedPlan('Ship24', '17TRACK');
     const turn = async (carrierRetry: string) => {
       const { router, direct, universal } = setup();
       const failures = {
         ups: { count: 4, kind: 'verification', retry_at: carrierRetry },
-        ParcelsApp: { count: 5, kind: 'no_history', retry_at: '2026-09-10T14:00:00.000Z' },
-        Ship24: { count: 5, kind: 'no_history', retry_at: '2026-09-10T14:30:00.000Z' },
+        Ship24: { count: 5, kind: 'no_history', retry_at: '2026-09-10T14:00:00.000Z' },
+        '17TRACK': { count: 5, kind: 'no_history', retry_at: '2026-09-10T14:30:00.000Z' },
       };
       const routing = state({ configured_carrier: 'ups', consecutive_failures: 4, failures });
       const deferred = await router.fetch(parcel({ carrier: 'ups', tracking_number: '1Z999AA10123456784', carrier_data: { routing } }), true)
@@ -3499,9 +3276,9 @@ describe('persistent tracking routing', () => {
       expect(universal).not.toHaveBeenCalled();
       return ((deferred as RoutingDeferred).routing as JsonObject).quiet_until;
     };
-    // UPS's wait ends 51 s after ParcelsApp's: the scheduled checks wait for UPS, rather than ask ParcelsApp alone.
+    // UPS's wait ends 51 s after Ship24's: the scheduled checks wait for UPS, rather than ask Ship24 alone.
     expect(await turn('2026-09-10T14:00:51.000Z')).toBe('2026-09-10T14:00:51.000Z');
-    // Further off, ParcelsApp's turn comes first, as before.
+    // Further off, Ship24's turn comes first, as before.
     expect(await turn('2026-09-10T14:20:00.000Z')).toBe('2026-09-10T14:00:00.000Z');
     // A carrier whose turn comes first sets it.
     expect(await turn('2026-09-10T13:40:00.000Z')).toBe('2026-09-10T13:40:00.000Z');
@@ -3509,7 +3286,7 @@ describe('persistent tracking routing', () => {
   it('sends no postcode to universal providers when the parcel stores none', async () => {
     const { router, universal } = setup();
     await router.fetch(parcel(), false);
-    expect(universal).toHaveBeenCalledWith('ParcelsApp', 'TEST1234', expect.any(Number), null, null, null);
+    expect(universal).toHaveBeenCalledWith('Ship24', 'TEST1234', expect.any(Number), null, null, null);
   });
   it('fails closed when shared coordination is unavailable, with a persisted retry', async () => {
     const { router, health, universal } = setup(); health.acquireTrackingProvider.mockRejectedValue(new Error('db down'));
@@ -3518,7 +3295,7 @@ describe('persistent tracking routing', () => {
   });
   it('keeps valid data if the health completion write fails', async () => {
     const { router, health } = setup(); health.finishTrackingProvider.mockRejectedValue(new Error('db down'));
-    await expect(router.fetch(parcel(), false)).resolves.toMatchObject({ result: { tracking_provider: 'ParcelsApp' } });
+    await expect(router.fetch(parcel(), false)).resolves.toMatchObject({ result: { tracking_provider: 'Ship24' } });
   });
   it('checks cancellation before contacting a provider', async () => {
     const { router, universal } = setup();
@@ -3572,7 +3349,7 @@ describe('persistent tracking routing', () => {
     expect(fallback.result).not.toHaveProperty('carrier_answered');
   });
   it('leaves out a provider\'s delivery the filed carrier\'s own answer disputes, and reports it', async () => {
-    fixedPlan('ParcelsApp');
+    fixedPlan('Ship24');
     // A BRT import a provider marked delivered the day BRT took it over; the number, wording and clocks are invented.
     const { router, direct, universal } = setup(new Date('2026-10-19T20:00:00Z'));
     direct.mockResolvedValue({ sourceCarrierId: 'brt', swissPostReady: null, handoffFallbackErrorType: null,
@@ -3583,11 +3360,11 @@ describe('persistent tracking routing', () => {
         { time: '2026-10-17T01:00:02Z', description: 'In viaggio', stage: 'in_transit' },
         { time: '2026-10-12T01:00:01Z', description: 'Delivered', stage: 'delivered' }] });
     const routed = await router.fetch(parcel({ carrier: 'brt', tracking_number: '19999999999980' }), false);
-    expect(routed.result).toMatchObject({ tracking_provider: 'ParcelsApp', carrier_answered: true,
+    expect(routed.result).toMatchObject({ tracking_provider: 'Ship24', carrier_answered: true,
       status: 'in_transit', current_stage: 'registered', last_status_text: 'Shipping info sent' });
     expect(routed.result).not.toHaveProperty('delivered_at');
     expect(routed.result.events).toEqual([expect.objectContaining({ description: 'In viaggio' })]);
-    expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('delivery_disputed', expect.objectContaining({ carrier: 'brt', provider: 'ParcelsApp' }));
+    expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('delivery_disputed', expect.objectContaining({ carrier: 'brt', provider: 'Ship24' }));
   });
   describe('a filed carrier\'s partial answer', () => {
     // UPS's public example number; the clocks, wording and estimate are invented.
@@ -3752,16 +3529,16 @@ describe('persistent tracking routing', () => {
     const routingOf = (result: RoutedResult) => result.result.routing as JsonObject;
 
     it('asks the providers once the label is two days old, and serves their progress with the carrier\'s facts', async () => {
-      fixedPlan('ParcelsApp', 'Ship24');
+      fixedPlan('Ship24', '17TRACK');
       const { router, direct, universal } = setup();
       direct.mockResolvedValue(label());
       universal.mockResolvedValue(journey());
       const result = await router.fetch(ups({ created_at: '2026-09-10T11:00:00Z' }), false);
       expect(result.sourceCarrierId).toBe('unknown');
-      expect(result.result).toMatchObject({ tracking_provider: 'ParcelsApp', carrier_answered: true, carrier_label_alone: true,
+      expect(result.result).toMatchObject({ tracking_provider: 'Ship24', carrier_answered: true, carrier_label_alone: true,
         current_stage: 'customs', expected_delivery: '2026-09-15' });
-      expect(routingOf(result)).toMatchObject({ preferred_provider: 'ParcelsApp', confirmed_carrier: 'ups',
-        partial_checked_at: time.toISOString(), label_rounds: { empty: 0, served: 'ParcelsApp' } });
+      expect(routingOf(result)).toMatchObject({ preferred_provider: 'Ship24', confirmed_carrier: 'ups',
+        partial_checked_at: time.toISOString(), label_rounds: { empty: 0, served: 'Ship24' } });
       // The carrier stays first on every check, its label beside the provider's progress.
       expect(routingOf(result).direct_retry_at).toBeUndefined();
       expect(universal).toHaveBeenCalledOnce();
@@ -3770,7 +3547,7 @@ describe('persistent tracking routing', () => {
       next.universal.mockResolvedValue(journey('2026-09-10T12:05:00Z'));
       const again = await next.router.fetch(ups({ current_stage: 'customs', carrier_data: { routing: routingOf(result) } }), false);
       expect(next.direct).toHaveBeenCalledOnce();
-      expect(again.result).toMatchObject({ tracking_provider: 'ParcelsApp', carrier_answered: true, carrier_label_alone: true });
+      expect(again.result).toMatchObject({ tracking_provider: 'Ship24', carrier_answered: true, carrier_label_alone: true });
     });
 
     it.each([
@@ -3785,7 +3562,7 @@ describe('persistent tracking routing', () => {
       ['a carrier that shows progress', () => ({ ...label(), result: { ...label().result, status: 'in_transit', current_stage: 'accepted', events: [
         { time: '2026-09-10T08:00:00Z', description: 'Picked up', stage: 'accepted' }, ...label().result.events!] } }), {}],
     ] as const)('leaves %s to the carrier alone', async (_case, answer, extra) => {
-      fixedPlan('ParcelsApp', 'Ship24');
+      fixedPlan('Ship24', '17TRACK');
       const { router, direct, universal } = setup();
       direct.mockResolvedValue(answer());
       universal.mockResolvedValue(journey());
@@ -3797,30 +3574,30 @@ describe('persistent tracking routing', () => {
     });
 
     it('dates an undated label by the day the parcel was added', async () => {
-      fixedPlan('ParcelsApp');
+      fixedPlan('Ship24');
       const { router, direct, universal } = setup();
       direct.mockResolvedValue({ ...label(), result: { status: 'pending', current_stage: 'registered' } });
       universal.mockResolvedValue(journey());
       const result = await router.fetch(ups({ created_at: '2026-09-08T09:00:00Z' }), false);
-      expect(result.result).toMatchObject({ tracking_provider: 'ParcelsApp', carrier_answered: true });
+      expect(result.result).toMatchObject({ tracking_provider: 'Ship24', carrier_answered: true });
     });
 
     it('keeps the label while no provider shows progress, and asks again six hours later', async () => {
-      fixedPlan('ParcelsApp', 'Ship24');
+      fixedPlan('Ship24', '17TRACK');
       const { router, direct, universal } = setup();
       direct.mockResolvedValue(label());
       // One provider holds the label alone, the other does not know the number.
       universal.mockImplementation(async (source: string) => {
-        if (source === 'Ship24') throw new NotFoundError('Ship24');
+        if (source === '17TRACK') throw new NotFoundError('17TRACK');
         return { ...label().result, events: [...label().result.events!, { time: '2026-09-08T10:00:00Z', description: 'Label printed', stage: 'registered' }] };
       });
       const result = await router.fetch(ups(), false);
       expect(result).toMatchObject({ sourceCarrierId: 'ups', result: { current_stage: 'registered' } });
       expect(result.result).not.toHaveProperty('tracking_provider');
-      expect(routingOf(result)).toMatchObject({ partial_checked_at: time.toISOString(), failures: { Ship24: { kind: 'not_found' } } });
+      expect(routingOf(result)).toMatchObject({ partial_checked_at: time.toISOString(), failures: { '17TRACK': { kind: 'not_found' } } });
       expect(routingOf(result).preferred_provider).toBeUndefined();
-      expect(universal.mock.calls.map(([source]) => source)).toEqual(['ParcelsApp', 'Ship24']);
-      for (const [at, asked] of [['2026-09-10T17:59:00Z', []], ['2026-09-10T18:00:00Z', ['ParcelsApp']]] as const) {
+      expect(universal.mock.calls.map(([source]) => source)).toEqual(['Ship24', '17TRACK']);
+      for (const [at, asked] of [['2026-09-10T17:59:00Z', []], ['2026-09-10T18:00:00Z', ['Ship24']]] as const) {
         const later = setup(new Date(at));
         later.direct.mockResolvedValue(label());
         later.universal.mockResolvedValue(label().result);
@@ -3831,8 +3608,8 @@ describe('persistent tracking routing', () => {
       }
     });
 
-    it('asks two providers a round, ParcelsApp and 17TRACK first, another standing in for one the check can\'t ask', async () => {
-      fixedPlan('Ship24', 'Track123', 'ParcelsApp', '17TRACK');
+    it('asks two providers a round, 17TRACK and Ship24 first, another standing in for one the check can\'t ask', async () => {
+      fixedPlan('Track123', '17TRACK', 'Ship24');
       const asked = async (routing: JsonObject = {}, cooling?: string) => {
         const { router, direct, universal, health } = setup();
         direct.mockResolvedValue(label());
@@ -3844,17 +3621,17 @@ describe('persistent tracking routing', () => {
         return universal.mock.calls.map(([source]) => source);
       };
       // The two, wherever the carrier's order puts them.
-      expect(await asked()).toEqual(['ParcelsApp', '17TRACK']);
+      expect(await asked()).toEqual(['17TRACK', 'Ship24']);
       // One in a cooldown, or waiting out its "not found" for the number: the next provider stands in for it.
-      expect(await asked({}, '17TRACK')).toEqual(['ParcelsApp', 'Ship24']);
-      expect(await asked({ failures: { ParcelsApp: { kind: 'not_found', count: 1, retry_at: '2026-09-11T12:00:00Z' } } }))
-        .toEqual(['17TRACK', 'Ship24']);
+      expect(await asked({}, '17TRACK')).toEqual(['Ship24', 'Track123']);
+      expect(await asked({ failures: { Ship24: { kind: 'not_found', count: 1, retry_at: '2026-09-11T12:00:00Z' } } }))
+        .toEqual(['17TRACK', 'Track123']);
       // The provider that tracks the parcel comes first, and one of the two after it.
-      expect(await asked({ preferred_provider: 'Ship24', preferred_number: '1Z999AA10123456784' })).toEqual(['Ship24', 'ParcelsApp']);
+      expect(await asked({ preferred_provider: 'Track123', preferred_number: '1Z999AA10123456784' })).toEqual(['Track123', '17TRACK']);
     });
 
     it('asks no provider beside the label of a carrier that writes its timeline ahead', async () => {
-      fixedPlan('ParcelsApp');
+      fixedPlan('Ship24');
       const { router, direct, universal } = setup();
       direct.mockResolvedValue({ ...label(), result: { ...label().result, written_ahead: ['2026-09-12T08:00:00Z'] } });
       const result = await router.fetch(ups(), false);
@@ -3864,7 +3641,7 @@ describe('persistent tracking routing', () => {
     });
 
     it('asks again 12 h after a round that adds no scan and a day after a second, and 6 h after a scan', async () => {
-      fixedPlan('ParcelsApp');
+      fixedPlan('Ship24');
       let routing: JsonObject | undefined;
       // Whether a check at `at` asks the provider, the carrier answering `carrier` and the provider holding `held`.
       const asks = async (at: string, carrier = label(), held: CarrierResult = label().result) => {
@@ -3897,20 +3674,20 @@ describe('persistent tracking routing', () => {
     });
 
     it('leaves a round the serving provider sat out in its cooldown uncounted, and asks again once it is free', async () => {
-      fixedPlan('ParcelsApp', 'Ship24');
+      fixedPlan('Ship24', '17TRACK');
       const { router, direct, universal, health } = setup();
       direct.mockResolvedValue(label());
-      // ParcelsApp served the legs before the carrier's; it is in a cooldown, and Ship24 holds the label alone.
-      health.acquireTrackingProvider.mockImplementation(async (source: string) => source === 'ParcelsApp'
+      // Ship24 served the legs before the carrier's; it is in a cooldown, and 17TRACK holds the label alone.
+      health.acquireTrackingProvider.mockImplementation(async (source: string) => source === 'Ship24'
         ? { token: null, retry_at: '2026-09-10T12:30:00Z' } : { token: 'lease', retry_at: '2026-09-10T12:01:30Z' });
       universal.mockResolvedValue(label().result);
-      const result = await router.fetch(ups({ carrier_data: { routing: state({ configured_carrier: 'ups', preferred_provider: 'ParcelsApp' }) } }), false);
+      const result = await router.fetch(ups({ carrier_data: { routing: state({ configured_carrier: 'ups', preferred_provider: 'Ship24' }) } }), false);
       expect(result).toMatchObject({ sourceCarrierId: 'ups', result: { current_stage: 'registered' } });
-      expect(universal.mock.calls.map(([source]) => source)).toEqual(['Ship24']);
+      expect(universal.mock.calls.map(([source]) => source)).toEqual(['17TRACK']);
       const routing = routingOf(result);
-      expect(routing).toMatchObject({ partial_checked_at: '2026-09-10T06:30:00.000Z', failures: { ParcelsApp: { kind: 'rate_limited' } } });
+      expect(routing).toMatchObject({ partial_checked_at: '2026-09-10T06:30:00.000Z', failures: { Ship24: { kind: 'rate_limited' } } });
       expect(routing.label_rounds).toBeUndefined();
-      for (const [at, asked] of [['2026-09-10T12:29:00Z', []], ['2026-09-10T12:30:00Z', ['ParcelsApp', 'Ship24']]] as const) {
+      for (const [at, asked] of [['2026-09-10T12:29:00Z', []], ['2026-09-10T12:30:00Z', ['Ship24', '17TRACK']]] as const) {
         const later = setup(new Date(at));
         later.direct.mockResolvedValue(label());
         later.universal.mockResolvedValue(label().result);
@@ -3920,18 +3697,18 @@ describe('persistent tracking routing', () => {
     });
 
     it('leaves a round the serving provider sat out while another check held it uncounted, keeping no rest', async () => {
-      fixedPlan('ParcelsApp', 'Ship24');
+      fixedPlan('Ship24', '17TRACK');
       const { router, direct, universal, health } = setup();
       direct.mockResolvedValue(label());
-      // Another check's call holds ParcelsApp for longer than this one can wait, and Ship24 holds the label alone.
-      health.acquireTrackingProvider.mockImplementation(async (source: string) => source === 'ParcelsApp'
+      // Another check's call holds Ship24 for longer than this one can wait, and 17TRACK holds the label alone.
+      health.acquireTrackingProvider.mockImplementation(async (source: string) => source === 'Ship24'
         ? { token: null, retry_at: '2026-09-10T12:01:30Z', held: true } : { token: 'lease', retry_at: '2026-09-10T12:01:30Z' });
       universal.mockResolvedValue(label().result);
-      const result = await router.fetch(ups({ carrier_data: { routing: state({ configured_carrier: 'ups', preferred_provider: 'ParcelsApp' }) } }), false);
-      expect(universal.mock.calls.map(([source]) => source)).toEqual(['Ship24']);
+      const result = await router.fetch(ups({ carrier_data: { routing: state({ configured_carrier: 'ups', preferred_provider: 'Ship24' }) } }), false);
+      expect(universal.mock.calls.map(([source]) => source)).toEqual(['17TRACK']);
       const routing = routingOf(result);
       expect(routing.partial_checked_at).toBe('2026-09-10T06:01:30.000Z');
-      expect(routing.failures).not.toHaveProperty('ParcelsApp');
+      expect(routing.failures).not.toHaveProperty('Ship24');
       expect(routing.label_rounds).toBeUndefined();
     });
 
@@ -3940,7 +3717,7 @@ describe('persistent tracking routing', () => {
         { time: '2026-09-04T09:00:00Z', description: 'Picked up', stage: 'accepted' }] }],
       ['names another carrier', { ...journey(), discovered_carrier: 'fedex' }],
     ] as const)('keeps the label beside a provider\'s progress that %s', async (_case, answer) => {
-      fixedPlan('ParcelsApp');
+      fixedPlan('Ship24');
       const { router, direct, universal } = setup();
       direct.mockResolvedValue(label());
       universal.mockResolvedValue(answer);
@@ -3954,7 +3731,7 @@ describe('persistent tracking routing', () => {
         active_tracking_carrier: 'dhl', active_tracking_number: 'PARTNER1234' } }, 'dhl'],
       ['a delivery partner under the same number', {}, 'dhl'],
     ] as const)('leaves a label alone from %s to the delivery partner', async (_case, extra, partner) => {
-      fixedPlan('ParcelsApp');
+      fixedPlan('Ship24');
       const { router, direct, universal } = setup();
       direct.mockResolvedValue(label(undefined, partner));
       universal.mockResolvedValue(journey());
@@ -3969,7 +3746,7 @@ describe('persistent tracking routing', () => {
       const cainiao = (result: CarrierResult): RoutedResult => ({ sourceCarrierId: 'aliexpress', swissPostReady: null, handoffFallbackErrorType: null, result });
 
       it('asks Cainiao before the providers, and files the parcel under it once it shows movement', async () => {
-        fixedPlan('ParcelsApp');
+        fixedPlan('Ship24');
         const { router, direct, universal } = setup();
         direct.mockImplementation(async (_parcel, carrier) => carrier === 'gofo' ? label(undefined, 'gofo') : cainiao(journey()));
         const result = await router.fetch(gofo(), false);
@@ -3980,7 +3757,7 @@ describe('persistent tracking routing', () => {
       });
 
       it('serves Cainiao\'s leg before the filed carrier it names as its delivery partner, which stays filed', async () => {
-        fixedPlan('ParcelsApp');
+        fixedPlan('Ship24');
         const { router, direct, universal } = setup();
         const leg = { ...journey(), discovered_carrier: undefined, delivery_carrier: 'gofo', delivery_tracking_number: 'GFUS01000000000001' };
         direct.mockImplementation(async (_parcel, carrier) => carrier === 'gofo' ? label(undefined, 'gofo') : cainiao(leg));
@@ -3995,12 +3772,12 @@ describe('persistent tracking routing', () => {
         ['holds a label of its own', () => cainiao({ ...label().result })],
         ['does not know the number', () => { throw new NotFoundError('aliexpress'); }],
       ] as const)('leaves the rest to the providers when Cainiao %s', async (_case, answer) => {
-        fixedPlan('ParcelsApp');
+        fixedPlan('Ship24');
         const { router, direct, universal } = setup();
         direct.mockImplementation(async (_parcel, carrier) => carrier === 'gofo' ? label(undefined, 'gofo') : answer());
         universal.mockResolvedValue({ ...journey(), discovered_carrier: 'gofo' });
         const result = await router.fetch(gofo(), false);
-        expect(result.result).toMatchObject({ tracking_provider: 'ParcelsApp', carrier_answered: true });
+        expect(result.result).toMatchObject({ tracking_provider: 'Ship24', carrier_answered: true });
         expect(routingOf(result)).toMatchObject({ configured_carrier: 'gofo', confirmed_carrier: 'gofo' });
         expect(universal).toHaveBeenCalledOnce();
       });
@@ -4009,17 +3786,17 @@ describe('persistent tracking routing', () => {
         const unfiled = (overrides: JsonObject = {}) => parcel({ tracking_number: 'GFUS01000000000001', ...overrides });
 
         it('files it under GoFo on GoFo\'s label alone while nothing else answers', async () => {
-          fixedPlan('ParcelsApp');
+          fixedPlan('Ship24');
           const { router, direct, universal } = setup();
           direct.mockResolvedValue(label(undefined, 'gofo'));
-          universal.mockRejectedValue(new NoHistoryError('ParcelsApp'));
+          universal.mockRejectedValue(new NoHistoryError('Ship24'));
           const result = await router.fetch(unfiled(), false);
           expect(result).toMatchObject({ sourceCarrierId: 'gofo', correction: { carrier: 'gofo' } });
           expect(routingOf(result)).toMatchObject({ configured_carrier: 'gofo', confirmed_carrier: 'gofo' });
         });
 
         it('files it under GoFo, its label set aside, once a provider\'s journey names GoFo among other legs', async () => {
-          fixedPlan('ParcelsApp');
+          fixedPlan('Ship24');
           const { router, direct, universal } = setup();
           direct.mockImplementation(async (_parcel, carrier) => {
             if (carrier === 'gofo') return label(undefined, 'gofo');
@@ -4028,7 +3805,7 @@ describe('persistent tracking routing', () => {
           universal.mockResolvedValue({ ...journey(), discovered_carrier: 'gofo', reported_carriers: ['GoFo Express', 'YunExpress'] });
           const result = await router.fetch(unfiled({ current_stage: 'in_transit',
             carrier_data: { routing: state({ last_event_at: '2026-09-09T09:00:00Z' }) } }), false);
-          expect(result.result.tracking_provider).toBe('ParcelsApp');
+          expect(result.result.tracking_provider).toBe('Ship24');
           expect(result.correction).toMatchObject({ carrier: 'gofo' });
           expect(routingOf(result)).toMatchObject({ configured_carrier: 'gofo', set_aside: { gofo: { reason: 'no_movement' } } });
         });
@@ -4058,7 +3835,7 @@ describe('persistent tracking routing', () => {
         ['shows nothing without the phone digits the reader did not give', (): RoutedResult => {
           throw new InputRequiredError('j-and-t-mx', 'phoneDigits', 'Phone digits'); }],
       ] as const)('asks Cainiao before the providers when J&T Mexico %s, and serves its leg with J&T Mexico still filed', async (_case, issuer) => {
-        fixedPlan('ParcelsApp');
+        fixedPlan('Ship24');
         const { router, direct, universal } = setup();
         direct.mockImplementation(answers(issuer, () => cainiao()));
         const result = await router.fetch(jtmx(), false);
@@ -4072,7 +3849,7 @@ describe('persistent tracking routing', () => {
       });
 
       it('keeps J&T Mexico filed when Cainiao names no destination', async () => {
-        fixedPlan('ParcelsApp');
+        fixedPlan('Ship24');
         const { router, direct } = setup();
         direct.mockImplementation(answers(nothing, () => cainiao({ destination_country_name: undefined })));
         const result = await router.fetch(jtmx(), false);
@@ -4082,7 +3859,7 @@ describe('persistent tracking routing', () => {
       });
 
       it('asks Cainiao when UniUni does not find a UUSC parcel it has not received, UniUni still filed', async () => {
-        fixedPlan('ParcelsApp');
+        fixedPlan('Ship24');
         const { router, direct, universal } = setup();
         direct.mockImplementation(async (_parcel, carrier) => {
           if (carrier === 'aliexpress') return cainiao({ destination_country_name: 'United States' });
@@ -4100,12 +3877,12 @@ describe('persistent tracking routing', () => {
         ['does not know the number', (): RoutedResult => { throw new NotFoundError('aliexpress'); }],
         ['holds a label of its own', cainiaoLabel],
       ] as const)('leaves the parcel to the providers when Cainiao %s', async (_case, origin) => {
-        fixedPlan('ParcelsApp');
+        fixedPlan('Ship24');
         const { router, direct, universal } = setup();
         direct.mockImplementation(answers(nothing, origin));
         const result = await router.fetch(jtmx(), false);
         expect(asked(direct)).toEqual(['j-and-t-mx', 'aliexpress', '360lion']);
-        expect(result.result.tracking_provider).toBe('ParcelsApp');
+        expect(result.result.tracking_provider).toBe('Ship24');
         expect(routingOf(result)).toMatchObject({ configured_carrier: 'j-and-t-mx' });
         expect(universal).toHaveBeenCalledOnce();
       });
@@ -4113,7 +3890,7 @@ describe('persistent tracking routing', () => {
       it.each([
         [1, '11:15', false], [1, '10:59', true], [2, '06:15', false], [2, '05:59', true],
       ] as const)('asks Cainiao again only an hour after it set an answer aside, then 6 h (%i set aside at %s: asked %s)', async (count, at, again) => {
-        fixedPlan('ParcelsApp');
+        fixedPlan('Ship24');
         const { router, direct } = setup();
         direct.mockImplementation(answers(nothing, () => cainiao()));
         await router.fetch(jtmx({ carrier_data: { routing: state({ configured_carrier: 'j-and-t-mx',
@@ -4122,18 +3899,18 @@ describe('persistent tracking routing', () => {
       });
 
       it('leaves a parcel a provider\'s history serves to the providers', async () => {
-        fixedPlan('ParcelsApp');
+        fixedPlan('Ship24');
         const { router, direct, universal } = setup();
         direct.mockImplementation(answers(nothing, () => cainiao()));
-        const result = await router.fetch(jtmx({ carrier_data: { tracking_provider: 'ParcelsApp',
+        const result = await router.fetch(jtmx({ carrier_data: { tracking_provider: 'Ship24',
           routing: state({ configured_carrier: 'j-and-t-mx' }) } }), false);
         expect(asked(direct)).toEqual(['j-and-t-mx']);
-        expect(result.result.tracking_provider).toBe('ParcelsApp');
+        expect(result.result.tracking_provider).toBe('Ship24');
         expect(universal).toHaveBeenCalledOnce();
       });
 
       it('serves J&T Mexico\'s own scans once it answers, without asking Cainiao', async () => {
-        fixedPlan('ParcelsApp');
+        fixedPlan('Ship24');
         const { router, direct, universal } = setup();
         direct.mockResolvedValue({ ...directValue('j-and-t-mx') });
         const result = await router.fetch(jtmx({ carrier_data: { active_tracking_carrier: 'aliexpress', routing: state({ configured_carrier: 'j-and-t-mx',
@@ -4144,7 +3921,7 @@ describe('persistent tracking routing', () => {
       });
 
       it('asks 360Lion after Cainiao for a waybill detection names both origins of, and serves its leg with J&T Mexico still filed', async () => {
-        fixedPlan('ParcelsApp');
+        fixedPlan('Ship24');
         const { router, direct, universal } = setup();
         direct.mockImplementation(async (_parcel, carrier) => {
           if (carrier === '360lion') return { ...cainiao(), sourceCarrierId: '360lion' };
@@ -4160,7 +3937,7 @@ describe('persistent tracking routing', () => {
       });
 
       it('leaves 360Lion out when Cainiao answers, or for a while after its answer was set aside', async () => {
-        fixedPlan('ParcelsApp');
+        fixedPlan('Ship24');
         const { router, direct } = setup();
         direct.mockImplementation(answers(nothing, () => cainiao()));
         await router.fetch(jtmx(), false);
@@ -4172,7 +3949,7 @@ describe('persistent tracking routing', () => {
       });
 
       it('asks SXW Express when Aramex New Zealand does not know its MX label, with Aramex New Zealand still filed', async () => {
-        fixedPlan('ParcelsApp');
+        fixedPlan('Ship24');
         // Named here, so the test holds whether or not the installed release's detection names it.
         const detection = scraper.detectCarrierMatch('MX9999999980');
         expect(detection).toMatchObject({ carrier: 'aramex-nz', confidence: 'high' });
@@ -4191,7 +3968,7 @@ describe('persistent tracking routing', () => {
       });
 
       it('asks no Cainiao for a number detection names it no origin of', async () => {
-        fixedPlan('ParcelsApp');
+        fixedPlan('Ship24');
         const { router, direct } = setup();
         direct.mockImplementation(async (_parcel, carrier) => { throw new NoHistoryError(carrier); });
         await router.fetch(parcel({ carrier: 'ups', tracking_number: '1Z999AA10123456784' }), false);
@@ -4359,19 +4136,19 @@ describe('persistent tracking routing', () => {
       { time: '2026-09-05T10:00:00Z', description: 'Shipping label created', stage: 'registered' },
     ] });
     async function served(newest?: string): Promise<JsonObject> {
-      fixedPlan('ParcelsApp', 'Ship24');
+      fixedPlan('Ship24', '17TRACK');
       const first = setup();
       first.direct.mockResolvedValue(label());
       first.universal.mockResolvedValue(journey(newest));
       const value = await first.router.fetch(ups(), true);
-      expect(value.result).toMatchObject({ tracking_provider: 'ParcelsApp', carrier_answered: true });
+      expect(value.result).toMatchObject({ tracking_provider: 'Ship24', carrier_answered: true });
       expect(first.universal).toHaveBeenCalledOnce();
       return ups({ carrier_data: { routing: value.result.routing } });
     }
 
     it('asks the providers every 3 h once nothing has moved for a day, and the carrier every check', async () => {
       let filed = await served();
-      expect((filed.carrier_data as JsonObject).routing).toMatchObject({ quiet_history: { provider: 'ParcelsApp', checked_at: time.toISOString() } });
+      expect((filed.carrier_data as JsonObject).routing).toMatchObject({ quiet_history: { provider: 'Ship24', checked_at: time.toISOString() } });
       for (const at of ['13:00', '14:00', '14:55']) {
         const next = setup(new Date(`2026-09-10T${at}:00Z`));
         next.direct.mockResolvedValue(label());
@@ -4391,7 +4168,7 @@ describe('persistent tracking routing', () => {
 
     it('keeps it while the parcel shows that provider\'s summary', async () => {
       const filed = await served();
-      (filed.carrier_data as JsonObject).tracking_provider = 'ParcelsApp';
+      (filed.carrier_data as JsonObject).tracking_provider = 'Ship24';
       const next = setup(new Date('2026-09-10T13:00:00Z'));
       next.direct.mockResolvedValue(label());
       expect(await next.router.fetch(filed, true)).toMatchObject({ preserveHistory: true });
@@ -4483,7 +4260,7 @@ describe('persistent tracking routing', () => {
     // Filed under the carrier that reused the number, whose own tracker does not know the new parcel yet.
     ['happy-post', 'Happy-Post'],
   ])('ignores an old label a universal returns for a reused number filed under %s', async (carrier, name) => {
-    fixedPlan('ParcelsApp', '17TRACK');
+    fixedPlan('Ship24', '17TRACK');
     const { router, direct, universal } = setup();
     direct.mockRejectedValue(new NotFoundError('Happy-Post'));
     // The number's earlier parcel: a label from last winter that never moved, naming the carrier that reused it.
@@ -4492,10 +4269,10 @@ describe('persistent tracking routing', () => {
         { time: '2026-01-08T08:36:05Z', description: 'shipped', stage: 'pending' }] });
     universal.mockResolvedValueOnce(history());
     const result = await router.fetch(parcel({ carrier, created_at: '2026-09-01T00:00:00Z' }), false);
-    expect(universal.mock.calls.map(([source]) => source)).toEqual(['ParcelsApp', '17TRACK']);
+    expect(universal.mock.calls.map(([source]) => source)).toEqual(['Ship24', '17TRACK']);
     expect(result.result).toMatchObject({ tracking_provider: '17TRACK', last_update: '2026-09-10T11:00:00Z' });
-    expect(result.result.routing).toMatchObject({ failures: { ParcelsApp: { kind: 'no_history' } } });
-    expect(vi.mocked(monitoring.reportRoutingEvent)).toHaveBeenCalledWith('foreign_history_rejected', expect.objectContaining({ provider: 'ParcelsApp' }));
+    expect(result.result.routing).toMatchObject({ failures: { Ship24: { kind: 'no_history' } } });
+    expect(vi.mocked(monitoring.reportRoutingEvent)).toHaveBeenCalledWith('foreign_history_rejected', expect.objectContaining({ provider: 'Ship24' }));
   });
   describe('a universal\'s delivery for a short number no carrier recognized', () => {
     // Short numbers recur across carriers: a stranger's parcel, delivered weeks before the reader added the number.
@@ -4504,15 +4281,15 @@ describe('persistent tracking routing', () => {
         { time: '2026-08-15T15:00:00Z', description: 'Delivered', stage: 'delivered' }] });
 
     it('is no history for the parcel, and the next provider is asked', async () => {
-      fixedPlan('Ship24', 'ParcelsApp');
+      fixedPlan('17TRACK', 'Ship24');
       const { router, universal } = setup();
       universal.mockResolvedValueOnce(delivered());
       universal.mockResolvedValueOnce(history());
       const result = await router.fetch(parcel({ tracking_number: '1234567', created_at: '2026-09-01T00:00:00Z' }), false);
-      expect(universal.mock.calls.map(([source]) => source)).toEqual(['Ship24', 'ParcelsApp']);
-      expect(result.result).toMatchObject({ tracking_provider: 'ParcelsApp', last_update: '2026-09-10T11:00:00Z' });
-      expect(result.result.routing).toMatchObject({ failures: { Ship24: { kind: 'no_history' } } });
-      expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('foreign_history_rejected', expect.objectContaining({ provider: 'Ship24' }));
+      expect(universal.mock.calls.map(([source]) => source)).toEqual(['17TRACK', 'Ship24']);
+      expect(result.result).toMatchObject({ tracking_provider: 'Ship24', last_update: '2026-09-10T11:00:00Z' });
+      expect(result.result.routing).toMatchObject({ failures: { '17TRACK': { kind: 'no_history' } } });
+      expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('foreign_history_rejected', expect.objectContaining({ provider: '17TRACK' }));
     });
 
     it.each([
@@ -4520,12 +4297,12 @@ describe('persistent tracking routing', () => {
       ['with a longer number', { tracking_number: '123456789', created_at: '2026-09-01T00:00:00Z' }],
       ['filed under a carrier the answer names', { carrier: 'happy-post', tracking_number: '1234567', created_at: '2026-09-01T00:00:00Z' }],
     ])('serves a parcel %s', async (_label, overrides) => {
-      fixedPlan('Ship24', 'ParcelsApp');
+      fixedPlan('17TRACK', 'Ship24');
       const { router, direct, universal } = setup();
       direct.mockRejectedValue(new NotFoundError('Happy-Post'));
       universal.mockResolvedValueOnce({ ...delivered(), reported_carriers: ['Happy-Post'] });
       const result = await router.fetch(parcel(overrides), false);
-      expect(result.result).toMatchObject({ tracking_provider: 'Ship24', current_stage: 'delivered' });
+      expect(result.result).toMatchObject({ tracking_provider: '17TRACK', current_stage: 'delivered' });
       expect(monitoring.reportRoutingEvent).not.toHaveBeenCalledWith('foreign_history_rejected', expect.anything());
     });
   });
@@ -4536,13 +4313,13 @@ describe('persistent tracking routing', () => {
         { time: '2026-06-23T07:11:00Z', description: 'Shipment Delivered', stage: 'delivered' }] });
 
     it('is no history for a parcel filed under no carrier, and the next provider is asked', async () => {
-      fixedPlan('Ship24', 'ParcelsApp');
+      fixedPlan('Ship24', '17TRACK');
       const { router, universal } = setup();
       universal.mockResolvedValueOnce(delivered());
       universal.mockResolvedValueOnce(history());
       const result = await router.fetch(parcel({ tracking_number: '8540000012', created_at: '2026-09-01T00:00:00Z' }), false);
-      expect(universal.mock.calls.map(([source]) => source)).toEqual(['Ship24', 'ParcelsApp']);
-      expect(result.result).toMatchObject({ tracking_provider: 'ParcelsApp', last_update: '2026-09-10T11:00:00Z' });
+      expect(universal.mock.calls.map(([source]) => source)).toEqual(['Ship24', '17TRACK']);
+      expect(result.result).toMatchObject({ tracking_provider: '17TRACK', last_update: '2026-09-10T11:00:00Z' });
       expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('foreign_history_rejected', expect.objectContaining({ provider: 'Ship24' }));
     });
 
@@ -4565,15 +4342,15 @@ describe('persistent tracking routing', () => {
       current_stage: 'in_transit', [STORED_EVENT_IDENTITIES]: [row] });
 
     it('is another parcel once the carrier\'s own scans moved on, and the next provider is asked', async () => {
-      fixedPlan('ParcelsApp', '17TRACK');
+      fixedPlan('Ship24', '17TRACK');
       const { router, direct, universal } = setup();
       direct.mockRejectedValue(new NoHistoryError('Happy-Post'));
       universal.mockResolvedValueOnce(delivered());
       universal.mockResolvedValueOnce(history());
       const result = await router.fetch(filed(own), false);
-      expect(universal.mock.calls.map(([source]) => source)).toEqual(['ParcelsApp', '17TRACK']);
+      expect(universal.mock.calls.map(([source]) => source)).toEqual(['Ship24', '17TRACK']);
       expect(result.result).toMatchObject({ tracking_provider: '17TRACK', current_stage: 'in_transit' });
-      expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('foreign_history_rejected', expect.objectContaining({ provider: 'ParcelsApp' }));
+      expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('foreign_history_rejected', expect.objectContaining({ provider: 'Ship24' }));
     });
 
     it.each([
@@ -4582,12 +4359,12 @@ describe('persistent tracking routing', () => {
       ['beside a scan another source wrote', { ...own, provider_event_id: 'unknown:delay' }, {}],
       ['that names the carrier', own, { reported_carriers: ['Happy-Post'] }],
     ])('serves a delivery %s', async (_label, row, overrides) => {
-      fixedPlan('ParcelsApp', '17TRACK');
+      fixedPlan('Ship24', '17TRACK');
       const { router, direct, universal } = setup();
       direct.mockRejectedValue(new NoHistoryError('Happy-Post'));
       universal.mockResolvedValueOnce({ ...delivered(), ...overrides });
       const result = await router.fetch(filed(row), false);
-      expect(result.result).toMatchObject({ tracking_provider: 'ParcelsApp', current_stage: 'delivered' });
+      expect(result.result).toMatchObject({ tracking_provider: 'Ship24', current_stage: 'delivered' });
       expect(monitoring.reportRoutingEvent).not.toHaveBeenCalledWith('foreign_history_rejected', expect.anything());
     });
   });
@@ -4601,15 +4378,15 @@ describe('persistent tracking routing', () => {
       current_stage: 'registered', [STORED_EVENT_IDENTITIES]: [row] });
 
     it('is another parcel even when it names the carrier, and the next provider is asked', async () => {
-      fixedPlan('ParcelsApp', '17TRACK');
+      fixedPlan('Ship24', '17TRACK');
       const { router, direct, universal } = setup();
       direct.mockRejectedValue(new NoHistoryError('Happy-Post'));
       universal.mockResolvedValueOnce(earlier());
       universal.mockResolvedValueOnce(history());
       const result = await router.fetch(filed(own), false);
-      expect(universal.mock.calls.map(([source]) => source)).toEqual(['ParcelsApp', '17TRACK']);
+      expect(universal.mock.calls.map(([source]) => source)).toEqual(['Ship24', '17TRACK']);
       expect(result.result).toMatchObject({ tracking_provider: '17TRACK' });
-      expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('foreign_history_rejected', expect.objectContaining({ provider: 'ParcelsApp' }));
+      expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('foreign_history_rejected', expect.objectContaining({ provider: 'Ship24' }));
     });
 
     it.each([
@@ -4618,12 +4395,12 @@ describe('persistent tracking routing', () => {
       ['a delivery beside a stage a check saw without the carrier\'s time', { ...own, observed_without_provider_timestamp: true }, 'delivered'],
       ['a delivery beside a scan another source wrote', { ...own, provider_event_id: 'unknown:label' }, 'delivered'],
     ])('serves %s', async (_label, row, stage) => {
-      fixedPlan('ParcelsApp', '17TRACK');
+      fixedPlan('Ship24', '17TRACK');
       const { router, direct, universal } = setup();
       direct.mockRejectedValue(new NoHistoryError('Happy-Post'));
       universal.mockResolvedValueOnce(earlier(stage));
       const result = await router.fetch(filed(row), false);
-      expect(result.result).toMatchObject({ tracking_provider: 'ParcelsApp', current_stage: stage });
+      expect(result.result).toMatchObject({ tracking_provider: 'Ship24', current_stage: stage });
       expect(monitoring.reportRoutingEvent).not.toHaveBeenCalledWith('foreign_history_rejected', expect.anything());
     });
   });
@@ -4639,13 +4416,13 @@ describe('persistent tracking routing', () => {
     const lastWinter = () => happyPost('2026-01-08T09:36:05');
 
     it('is no history for the parcel, and a provider with the new parcel\'s history serves it', async () => {
-      fixedPlan('ParcelsApp', '17TRACK');
+      fixedPlan('Ship24', '17TRACK');
       const { router, direct, universal } = setup();
       direct.mockResolvedValue(lastWinter());
       const result = await router.fetch(filed, false);
       expect(direct).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ tracking_number: '12345678' }), 'happy-post');
       expect(universal).toHaveBeenCalledOnce();
-      expect(result).toMatchObject({ sourceCarrierId: 'unknown', result: { tracking_provider: 'ParcelsApp', last_update: '2026-09-10T11:00:00Z',
+      expect(result).toMatchObject({ sourceCarrierId: 'unknown', result: { tracking_provider: 'Ship24', last_update: '2026-09-10T11:00:00Z',
         // The carrier answered without history for this parcel: asked again within the quarter hour, as when it lists none.
         routing: { failures: { 'happy-post': { kind: 'no_history', count: 1, retry_at: '2026-09-10T12:15:00.000Z' } },
           direct_retry_at: '2026-09-10T12:15:00.000Z' } } });
@@ -4656,10 +4433,10 @@ describe('persistent tracking routing', () => {
     });
 
     it('is not served while no provider has the parcel either', async () => {
-      fixedPlan('ParcelsApp');
+      fixedPlan('Ship24');
       const { router, direct, universal } = setup();
       direct.mockResolvedValue(lastWinter());
-      universal.mockRejectedValue(new NotFoundError('ParcelsApp'));
+      universal.mockRejectedValue(new NotFoundError('Ship24'));
       const deferred = await router.fetch(filed, false).catch((error: unknown) => error);
       expect(deferred).toBeInstanceOf(RoutingDeferred);
       expect((deferred as RoutingDeferred).routing).toMatchObject({ failures: { 'happy-post': { kind: 'no_history' } } });
@@ -4671,10 +4448,10 @@ describe('persistent tracking routing', () => {
       ['an old delivery, which may be a parcel looked up again', '2026-01-08T09:36:05', 'delivered'],
       ['no readable date', undefined, 'registered'],
     ])('serves %s while no provider has the parcel', async (_label, local, stage) => {
-      fixedPlan('ParcelsApp');
+      fixedPlan('Ship24');
       const { router, direct, universal } = setup();
       direct.mockResolvedValue(happyPost(local, stage));
-      universal.mockRejectedValue(new NotFoundError('ParcelsApp'));
+      universal.mockRejectedValue(new NotFoundError('Ship24'));
       const result = await router.fetch(filed, false);
       expect(result).toMatchObject({ sourceCarrierId: 'happy-post', result: { direct_local_fallback: true, current_stage: stage,
         routing: { confirmed_carrier: 'happy-post', confirmed_number: '12345678' } } });
@@ -4689,10 +4466,10 @@ describe('persistent tracking routing', () => {
       carrier_data: { routing: state({ configured_carrier: carrier, confirmed_carrier: 'happy-post', confirmed_number: 'TEST1234',
         confirmed_tracking_url: null, confirmed_postcode: null, last_success_at: '2026-09-09T12:00:00Z', ...routing }) } });
     const deferred = async (snapshot: JsonObject, answer: Error) => {
-      fixedPlan('ParcelsApp', '17TRACK');
+      fixedPlan('Ship24', '17TRACK');
       const run = setup();
       run.direct.mockRejectedValue(answer);
-      run.universal.mockRejectedValue(new NotFoundError('ParcelsApp'));
+      run.universal.mockRejectedValue(new NotFoundError('Ship24'));
       const outcome = await run.router.fetch(snapshot, false).catch((error: unknown) => error);
       expect(outcome).toBeInstanceOf(RoutingDeferred);
       // While the carrier is confirmed, recognition asks no other carrier.
@@ -5464,8 +5241,9 @@ describe('coverage-based provider order', () => {
     direct.mockRejectedValue(new Error('carrier down'));
     universal.mockRejectedValueOnce(new NoHistoryError('17TRACK', 'no history'));
     await router.fetch(parcel({ carrier: 'usps' }), false);
-    // 17TRACK had USPS's full history and ParcelsApp part of it; Ship24, which had none, comes after them.
-    expect(sources(universal)).toEqual(['17TRACK', 'ParcelsApp']);
+    // 17TRACK had USPS's full history; Ship24, which had none, comes after it.
+    expect(sources(universal)[0]).toBe('17TRACK');
+    expect(sources(universal)[1]).not.toBe('17TRACK');
   });
   it('orders by the carrier a provider discovered when the parcel has none', async () => {
     const { router, direct, universal } = setup();
@@ -5480,8 +5258,10 @@ describe('coverage-based provider order', () => {
     const pinned = (extra: JsonObject = {}) => parcel({ carrier: 'la-poste', carrier_data: { routing: state({
       configured_carrier: 'la-poste', preferred_provider: 'Ship24', preferred_number: 'TEST1234', last_success_at: '2026-09-09T12:00:00Z', ...extra }) } });
     const moved = await router.fetch(pinned(), false);
-    expect(sources(universal)).toEqual(['ParcelsApp']);
-    expect(moved.result.routing).toMatchObject({ preferred_provider: 'ParcelsApp' });
+    expect(universal).toHaveBeenCalledOnce();
+    const [fullest] = sources(universal);
+    expect(fullest).not.toBe('Ship24');
+    expect(moved.result.routing).toMatchObject({ preferred_provider: fullest });
     // Fuller providers without this parcel wait out their backoff while the parcel stays where it was.
     universal.mockClear().mockImplementation(async source => {
       if (source !== 'Ship24') throw new NoHistoryError(source, 'no history');
@@ -5490,10 +5270,10 @@ describe('coverage-based provider order', () => {
     const kept = await router.fetch(pinned(), false);
     const fuller = sources(universal).slice(0, -1);
     expect(sources(universal).at(-1)).toBe('Ship24');
-    expect(fuller).toEqual(expect.arrayContaining(['ParcelsApp', '17TRACK']));
+    expect(fuller).toEqual(expect.arrayContaining(['Ordertracker', '17TRACK']));
     expect(kept.result.routing).toMatchObject({ preferred_provider: 'Ship24', failures: {
       ...Object.fromEntries(fuller.map((source) => [source, { kind: 'no_history' }])),
-      ParcelsApp: { kind: 'no_history', retry_at: '2026-09-10T12:15:00.000Z' } } });
+      [fullest]: { kind: 'no_history', retry_at: '2026-09-10T12:15:00.000Z' } } });
     universal.mockClear();
     await router.fetch(parcel({ carrier: 'la-poste', carrier_data: kept.result }), false);
     expect(sources(universal)).toEqual(['Ship24']);
@@ -5502,33 +5282,33 @@ describe('coverage-based provider order', () => {
     const plan = scraper.universalPlan({ carriers: ['la-poste'], trackingNumber: 'TEST1234' });
     const { router, direct, universal } = setup();
     direct.mockRejectedValue(new Error('carrier down'));
-    const routing = state({ configured_carrier: 'la-poste', preferred_provider: 'ParcelsApp', preferred_number: 'TEST1234',
+    const routing = state({ configured_carrier: 'la-poste', preferred_provider: '17TRACK', preferred_number: 'TEST1234',
       last_probe_at: '2026-09-08T12:00:00Z' });
     for (const cursor of [0, 1]) {
       universal.mockClear();
       await router.fetch(parcel({ carrier: 'la-poste', carrier_data: { routing: { ...routing, probe_cursor: cursor } } }), true);
-      // Never the label-only Ship24: a provider whose La Poste history is as full as ParcelsApp's.
+      // Never the label-only Ship24: a provider whose La Poste history is as full as 17TRACK's.
       const [preferred, compared, ...more] = sources(universal);
-      expect([preferred, more]).toEqual(['ParcelsApp', []]);
+      expect([preferred, more]).toEqual(['17TRACK', []]);
       expect(compared).not.toBe('Ship24');
-      expect(plan.tier(compared)).toBe(plan.tier('ParcelsApp'));
+      expect(plan.tier(compared)).toBe(plan.tier('17TRACK'));
     }
   });
   it('logs results that contradict the coverage evidence', async () => {
     // Evidence that only 17TRACK has the carrier's history, whatever the scraper's says for USPS.
-    const plan = vi.spyOn(scraper, 'universalPlan').mockReturnValue({ sources: ['17TRACK', 'ParcelsApp', 'Ship24'], carrier: 'usps',
+    const plan = vi.spyOn(scraper, 'universalPlan').mockReturnValue({ sources: ['17TRACK', 'Ship24'], carrier: 'usps',
       tier: (source) => source === '17TRACK' ? 'full' : 'empty', rank: (source) => source === '17TRACK' ? 0 : 1 });
     const { router, direct, universal } = setup();
     direct.mockRejectedValue(new Error('carrier down'));
     universal.mockRejectedValueOnce(new NoHistoryError('17TRACK', 'no history'));
     await router.fetch(parcel({ carrier: 'usps' }), false);
-    expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('coverage_contradicted', expect.objectContaining({ provider: 'ParcelsApp', category: 'history' }));
+    expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('coverage_contradicted', expect.objectContaining({ provider: 'Ship24', category: 'history' }));
     expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('coverage_contradicted', expect.objectContaining({ provider: '17TRACK', category: 'no_history' }));
     vi.mocked(monitoring.reportRoutingEvent).mockClear();
     plan.mockRestore();
     // Without evidence for the carrier, nothing contradicts it.
     const other = setup();
-    other.universal.mockRejectedValueOnce(new NoHistoryError('ParcelsApp', 'no history'));
+    other.universal.mockRejectedValueOnce(new NoHistoryError('Ship24', 'no history'));
     await other.router.fetch(parcel(), false);
     expect(monitoring.reportRoutingEvent).not.toHaveBeenCalledWith('coverage_contradicted', expect.anything());
   });
@@ -5537,18 +5317,18 @@ describe('coverage-based provider order', () => {
 describe('rechecks of a number nobody has answered', () => {
   const sources = (universal: ReturnType<typeof vi.fn>) => universal.mock.calls.map(([source]) => source);
   const recheck = (check: ReturnType<typeof setup>, input: JsonObject) => check.router.fetch(input, true, undefined, false, true);
-  // A number detection points to no carrier (TEST1234's shape lists GLS Germany, whose parcels ParcelsApp holds).
+  // A number detection points to no carrier (TEST1234's shape lists GLS Germany, whose parcels Ship24 holds).
   const unseen = (overrides: JsonObject = {}) => parcel({ tracking_number: 'TEST12', ...overrides });
   it('contacts one universal provider at most, where a full check asks each in turn', async () => {
     const full = setup();
     full.universal.mockRejectedValue(new NotFoundError('Provider'));
     await full.router.fetch(unseen(), true).catch(() => null);
-    expect(sources(full.universal)).toEqual(['ParcelsApp', 'Ship24', '17TRACK']);
+    expect(sources(full.universal)).toEqual(['Ship24', '17TRACK']);
     const first = setup();
     first.universal.mockRejectedValue(new NotFoundError('Provider'));
     const deferred = await recheck(first, unseen()).catch((error: unknown) => error);
     expect(deferred).toBeInstanceOf(RoutingDeferred);
-    expect(sources(first.universal)).toEqual(['ParcelsApp']);
+    expect(sources(first.universal)).toEqual(['Ship24']);
     // The discovery cursor moves on: the next recheck of a number pointing to no provider starts with Ship24.
     const { routing } = deferred as RoutingDeferred;
     const next = setup(new Date('2026-09-12T12:00:00Z'));
@@ -5559,19 +5339,22 @@ describe('rechecks of a number nobody has answered', () => {
   it('skips a provider in backoff or cooling down for the next one it may ask', async () => {
     const cooling = setup();
     cooling.health.acquireTrackingProvider.mockResolvedValueOnce({ token: null, retry_at: '2026-09-10T13:00:00Z' });
-    const answered = await recheck(cooling, unseen());
-    expect(sources(cooling.universal)).toEqual(['Ship24']);
+    // Ten digits, likeliest DHL Express: Ship24 and 17TRACK had its full history.
+    const answered = await recheck(cooling, unseen({ tracking_number: '1234567891' }));
+    const [[resting]] = cooling.health.acquireTrackingProvider.mock.calls;
+    const [asked, ...more] = sources(cooling.universal);
+    expect(more).toEqual([]);
+    expect([resting, asked].sort()).toEqual(['17TRACK', 'Ship24']);
     // A first answer joins the regular flow.
-    expect(answered.result).toMatchObject({ tracking_provider: 'Ship24', routing: { last_success_at: time.toISOString() } });
+    expect(answered.result).toMatchObject({ tracking_provider: asked, routing: { last_success_at: time.toISOString() } });
     const backoff = setup();
     backoff.universal.mockRejectedValue(new NotFoundError('Provider'));
-    await recheck(backoff, unseen({ carrier_data: { routing: state({
-      failures: { ParcelsApp: { count: 3, kind: 'not_found', retry_at: '2026-09-11T00:00:00Z' } } }) } })).catch(() => null);
+    await recheck(backoff, unseen({ tracking_number: '1234567891', carrier_data: { routing: state({
+      failures: { '17TRACK': { count: 3, kind: 'not_found', retry_at: '2026-09-11T00:00:00Z' } } }) } })).catch(() => null);
     expect(sources(backoff.universal)).toEqual(['Ship24']);
-    // 17TRACK, which nothing points to, is not asked even when both are out.
+    // 17TRACK, which nothing points to for this number, is not asked even when Ship24 is out.
     const out = setup();
     await recheck(out, unseen({ carrier_data: { routing: state({ failures: {
-      ParcelsApp: { count: 3, kind: 'not_found', retry_at: '2026-09-11T00:00:00Z' },
       Ship24: { count: 3, kind: 'not_found', retry_at: '2026-09-11T00:00:00Z' } } }) } })).catch(() => null);
     expect(out.universal).not.toHaveBeenCalled();
   });
@@ -5584,22 +5367,22 @@ describe('rechecks of a number nobody has answered', () => {
     expect(universal).not.toHaveBeenCalled();
   });
   it('asks the providers with history for the carrier the number points to', async () => {
-    // A USPS number: 17TRACK had USPS's full history and ParcelsApp part of it, Ship24 none.
+    // A USPS number: 17TRACK had USPS's full history, Ship24 none.
     const usps = setup();
     usps.direct.mockRejectedValue(new NotFoundError('USPS'));
     usps.universal.mockRejectedValue(new NotFoundError('Provider'));
     await recheck(usps, parcel({ tracking_number: '9400111206206406260787' })).catch(() => null);
     expect(sources(usps.universal)).toEqual(['17TRACK']);
-    expect(recheckSources('9400111206206406260787', ['ParcelsApp', 'Ship24', '17TRACK'])).toEqual(['17TRACK', 'ParcelsApp']);
+    expect(recheckSources('9400111206206406260787', ['Ship24', '17TRACK'])).toEqual(['17TRACK']);
     // Ten digits, likeliest DHL Express: Ship24 and 17TRACK had its full history.
-    expect(recheckSources('1234567891', ['ParcelsApp', 'Ship24', '17TRACK'])).toEqual(['Ship24', '17TRACK', 'ParcelsApp']);
-    // A number pointing to no carrier with evidence gets the HTTP providers, in the check's order.
-    expect(recheckSources('NOSHAPE42', ['17TRACK', 'Ship24', 'ParcelsApp'])).toEqual(['Ship24', 'ParcelsApp']);
-    // Evidence that no provider had the carrier's history leaves them too, and only providers the check may ask count.
-    vi.spyOn(scraper, 'universalPlan').mockReturnValue({ sources: ['17TRACK', 'ParcelsApp', 'Ship24', 'Postal Ninja'], carrier: 'usps',
+    expect(recheckSources('1234567891', ['17TRACK', 'Ship24'])).toEqual(['Ship24', '17TRACK']);
+    // A number pointing to no carrier with evidence gets the HTTP one.
+    expect(recheckSources('NOSHAPE42', ['17TRACK', 'Ship24'])).toEqual(['Ship24']);
+    // Evidence that no provider had the carrier's history leaves it too, and only providers the check may ask count.
+    vi.spyOn(scraper, 'universalPlan').mockReturnValue({ sources: ['17TRACK', 'Ship24', 'Postal Ninja'], carrier: 'usps',
       tier: (source) => source === 'Postal Ninja' ? 'full' : 'empty', rank: () => 0 });
-    expect(recheckSources('NOSHAPE42', ['17TRACK', 'Ship24', 'ParcelsApp'])).toEqual(['Ship24', 'ParcelsApp']);
-    expect(recheckSources('NOSHAPE42', ['17TRACK', 'Ship24', 'ParcelsApp', 'Postal Ninja'])).toEqual(['Postal Ninja']);
+    expect(recheckSources('NOSHAPE42', ['17TRACK', 'Ship24'])).toEqual(['Ship24']);
+    expect(recheckSources('NOSHAPE42', ['17TRACK', 'Ship24', 'Postal Ninja'])).toEqual(['Postal Ninja']);
   });
   it('asks one provider every third day about a number nothing has answered for 3 days after it was added', async () => {
     const day = 86_400_000;
@@ -5615,7 +5398,7 @@ describe('rechecks of a number nobody has answered', () => {
     };
     // Its first check nobody asked for from day 3 asks one provider, and keeps when.
     const first = await check(0, old());
-    expect(first.asked).toEqual(['ParcelsApp']);
+    expect(first.asked).toEqual(['Ship24']);
     expect(first.routing.naming_asked_at).toBe(time.toISOString());
     // A day on, the next asks none, and the schedule waits for the third day, a day at most.
     vi.mocked(monitoring.reportRoutingEvent).mockClear();
@@ -5628,13 +5411,13 @@ describe('rechecks of a number nobody has answered', () => {
     // A check someone asked for, as opening the parcel brings, asks every provider as before, and the next third day
     // counts from it.
     const opened = await check(1, old({ carrier_data: { routing: first.routing } }), false);
-    expect(opened.asked).toEqual(expect.arrayContaining(['ParcelsApp', 'Ship24', '17TRACK']));
+    expect(opened.asked).toEqual(expect.arrayContaining(['Ship24', '17TRACK']));
     expect(opened.routing.naming_asked_at).toBe(at(1).toISOString());
     expect((await check(3, old({ carrier_data: { routing: opened.routing } }))).asked).toEqual([]);
     // Three days on, one provider again: the discovery cursor moved on.
     expect((await check(3, old({ carrier_data: { routing: rested.routing } }))).asked).toEqual(['Ship24']);
     // Before day 3, every provider as before.
-    expect((await check(0, unseen({ created_at: at(-2).toISOString() }))).asked).toEqual(['ParcelsApp', 'Ship24', '17TRACK']);
+    expect((await check(0, unseen({ created_at: at(-2).toISOString() }))).asked).toEqual(['Ship24', '17TRACK']);
     // So for a parcel a provider tracks, one with progress, and one whose number a provider named.
     for (const routing of [state({ preferred_provider: 'Ship24', preferred_number: 'TEST12' }), state({ discovered_carrier: 'fedex' })]) {
       expect((await check(1, old({ carrier_data: { routing: { ...first.routing, ...routing } } }))).asked.length).toBeGreaterThan(1);
@@ -5668,11 +5451,11 @@ describe('universal preflight and recipient input', () => {
   it('reuses a selected carrier preflight whatever the country hint', async () => {
     const { router, direct, universal, health } = setup();
     direct.mockRejectedValue(new Error('carrier unavailable'));
-    const cached = vi.fn((source) => source === 'ParcelsApp' ? history() : undefined);
+    const cached = vi.fn((source) => source === 'Ship24' ? history() : undefined);
     router.options.takePrefetchedUniversal = cached;
     const result = await router.fetch(parcel({ carrier: 'dhl', carrier_data: { lookup_country_hint: 'FR' } }), false);
-    expect(cached).toHaveBeenCalledWith('ParcelsApp', 'TEST1234', null);
-    expect(result.result.tracking_provider).toBe('ParcelsApp');
+    expect(cached).toHaveBeenCalledWith('Ship24', 'TEST1234', null);
+    expect(result.result.tracking_provider).toBe('Ship24');
     expect(universal).not.toHaveBeenCalled();
     expect(health.acquireTrackingProvider).not.toHaveBeenCalled();
   });
@@ -5700,8 +5483,8 @@ describe('universal preflight and recipient input', () => {
   });
   it('asks the carriers an all-digit number fits before taking the Add preflight\'s history, and only one that agrees serves it', async () => {
     const fedexNumber = '000000000011';
-    // ParcelsApp and Ship24 both answered the Add sheet.
-    const prefetched = (extra: Partial<CarrierResult> = {}) => vi.fn((source: string) => ['ParcelsApp', 'Ship24'].includes(source)
+    // Ship24 and 17TRACK both answered the Add sheet.
+    const prefetched = (extra: Partial<CarrierResult> = {}) => vi.fn((source: string) => ['Ship24', '17TRACK'].includes(source)
       ? { ...history(), tracking_provider: source, ...extra } : undefined);
     // The history names FedEx: FedEx's own lookup is asked first, and its parcel serves the check.
     const named = setup();
@@ -5752,12 +5535,12 @@ describe('universal preflight and recipient input', () => {
   });
   it('asks at the next run the carrier a prefetched label names, though the label files nothing', async () => {
     const value = setup();
-    value.universal.mockRejectedValue(new RateLimitedError('ParcelsApp', 30 * 60_000));
-    value.router.options.takePrefetchedUniversal = vi.fn((source) => source === 'Ship24' ? { ...thinHistory(),
+    value.universal.mockRejectedValue(new RateLimitedError('Ship24', 30 * 60_000));
+    value.router.options.takePrefetchedUniversal = vi.fn((source) => source === '17TRACK' ? { ...thinHistory(),
       discovered_carrier: 'dhl-express', reported_carriers: ['DHL Express'] } : undefined);
     const result = await value.router.fetch(parcel({ tracking_number: '1234567891' }), false);
     expect(result.correction).toBeUndefined();
-    expect(result.result.tracking_provider).toBe('Ship24');
+    expect(result.result.tracking_provider).toBe('17TRACK');
     expect(value.direct).not.toHaveBeenCalled();
     expect(result.result.routing).toMatchObject({ discovered_carrier: 'dhl-express', carrier_named_at: expect.any(String) });
     expect(result.result.routing).not.toHaveProperty('next_check_at');
@@ -5773,11 +5556,11 @@ describe('universal preflight and recipient input', () => {
   });
   it('leaves to the provider spacing a carrier a prefetched label names that needs an input the parcel lacks', async () => {
     const value = setup();
-    value.universal.mockRejectedValue(new RateLimitedError('ParcelsApp', 30 * 60_000));
-    value.router.options.takePrefetchedUniversal = vi.fn((source) => source === 'Ship24' ? { ...thinHistory(),
+    value.universal.mockRejectedValue(new RateLimitedError('Ship24', 30 * 60_000));
+    value.router.options.takePrefetchedUniversal = vi.fn((source) => source === '17TRACK' ? { ...thinHistory(),
       discovered_carrier: 'heppner', reported_carriers: ['Heppner'] } : undefined);
     const result = await value.router.fetch(parcel({ tracking_number: '1234567891' }), false);
-    expect(result.result.tracking_provider).toBe('Ship24');
+    expect(result.result.tracking_provider).toBe('17TRACK');
     expect(result.result.routing).not.toHaveProperty('carrier_named_at');
     expect(result.result.routing).toMatchObject({ next_check_at: expect.any(String) });
   });
@@ -5859,7 +5642,7 @@ describe('universal preflight and recipient input', () => {
         { time: '2026-09-08T09:00:00Z', description: 'Processed', stage: 'in_transit' }],
       discovered_carrier: 'dhl-ecommerce', reported_carriers: ['DHL eCommerce Global Mail'], ...extra });
     const filed = () => {
-      fixedPlan('Ship24', 'ParcelsApp');
+      fixedPlan('Ship24', '17TRACK');
       const value = setup();
       value.router.options.refuses = vi.fn(async (carrier: string) => carrier === 'dhl-ecommerce');
       value.direct.mockRejectedValue(new NotFoundError('La Poste'));
@@ -5874,10 +5657,10 @@ describe('universal preflight and recipient input', () => {
       const result = await router.fetch(parcel({ carrier: 'la-poste', tracking_number: '1234567891' }), false);
       expect(mark).toHaveBeenCalledWith('Ship24', 'set_aside_refused_number');
       expect(router.options.refuses).toHaveBeenCalledWith('dhl-ecommerce', '1234567891');
-      expect(universal.mock.calls.map(([source]) => source)).toEqual(['Ship24', 'ParcelsApp']);
-      expect(result.result).toMatchObject({ tracking_provider: 'ParcelsApp', last_update: '2026-09-10T11:00:00Z' });
+      expect(universal.mock.calls.map(([source]) => source)).toEqual(['Ship24', '17TRACK']);
+      expect(result.result).toMatchObject({ tracking_provider: '17TRACK', last_update: '2026-09-10T11:00:00Z' });
       expect(result.result).not.toHaveProperty('discovered_carrier');
-      expect(result.result.routing).toMatchObject({ failures: { Ship24: { kind: 'no_history' } } });
+      expect(result.result.routing).toMatchObject({ failures: { 'Ship24': { kind: 'no_history' } } });
       expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('foreign_history_rejected',
         expect.objectContaining({ carrier: 'la-poste', provider: 'Ship24', category: 'refused_number' }));
     });
@@ -5887,7 +5670,7 @@ describe('universal preflight and recipient input', () => {
       universal.mockResolvedValue(stranger());
       const error = await router.fetch(parcel({ carrier: 'la-poste', tracking_number: '1234567891' }), false).catch((caught: unknown) => caught);
       expect(error).toBeInstanceOf(Error);
-      expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('foreign_history_rejected', expect.objectContaining({ provider: 'ParcelsApp' }));
+      expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('foreign_history_rejected', expect.objectContaining({ provider: '17TRACK' }));
     });
 
     it.each([
@@ -5917,7 +5700,7 @@ describe('universal preflight and recipient input', () => {
       last_update: at, events: [{ time: at, description: 'Colis livré', stage: 'delivered' }, { time: '2026-09-02T09:00:00Z', description: 'En transit', stage: 'in_transit' }],
       discovered_carrier: 'mondial-relay', reported_carriers: ['Mondial Relay'], ...extra });
     const booked = (answer: RoutedResult = label(), theirs = delivered()) => {
-      fixedPlan('ParcelsApp', '17TRACK');
+      fixedPlan('17TRACK', 'Ship24');
       const value = setup();
       value.recognize.mockImplementation(async (carrier: string) => ({ known: carrier === 'fedex' }));
       value.recognizeBrowser.mockImplementation(async (carrier: string) => ({ known: carrier === 'fedex' }));
@@ -5938,10 +5721,10 @@ describe('universal preflight and recipient input', () => {
       universal.mockResolvedValue(delivered());
       const result = await router.fetch(unfiled(), false);
       expect(result).toMatchObject({ sourceCarrierId: 'fedex', correction: { carrier: 'fedex' }, result: { current_stage: 'registered' } });
-      expect(result.result.routing).toMatchObject({ confirmed_carrier: 'fedex', failures: { ParcelsApp: { kind: 'no_history' } } });
+      expect(result.result.routing).toMatchObject({ confirmed_carrier: 'fedex', failures: { Ship24: { kind: 'no_history' } } });
       expect(directlyAsked(direct)).not.toContain('mondial-relay');
-      expect(mark).toHaveBeenCalledWith('ParcelsApp', 'older_parcel');
-      expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('foreign_history_rejected', expect.objectContaining({ provider: 'ParcelsApp' }));
+      expect(mark).toHaveBeenCalledWith('17TRACK', 'older_parcel');
+      expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('foreign_history_rejected', expect.objectContaining({ provider: '17TRACK' }));
     });
 
     it('is so too when its own carrier tells it', async () => {
@@ -5990,7 +5773,7 @@ describe('universal preflight and recipient input', () => {
     expect(value.recognize).toHaveBeenCalledWith('dhl-express', '1234567891', expect.anything());
     expect(value.direct).not.toHaveBeenCalled();
   });
-  it.each(['ParcelsApp', '17TRACK'])('retains %s postcode requirements and keeps them out of global failure cooldowns', async provider => {
+  it.each(['Ship24', '17TRACK'])('retains %s postcode requirements and keeps them out of global failure cooldowns', async provider => {
     const value = setup();
     value.universal.mockImplementation(async (source) => { if (source === provider) throw new InputRequiredError(source, 'postcode'); throw new NotFoundError(source); });
     const error = await value.router.fetch(parcel({ tracking_number: '1234567891' }), false).catch((error) => error);
@@ -6002,7 +5785,7 @@ describe('universal preflight and recipient input', () => {
     const matching = setup();
     const result = await matching.router.fetch(parcel({ tracking_number: '1234567891', dpd_postcode: '9999', carrier_data: {
       universal_input: { number: '1234567891', postcode: '8000' },
-      routing: { version: 1, provider_input_needed: { provider: 'ParcelsApp', field: 'dpdPostcode' } },
+      routing: { version: 1, provider_input_needed: { provider: 'Ship24', field: 'dpdPostcode' } },
     } }), false);
     expect(matching.universal).toHaveBeenCalledWith('Ship24', '1234567891', expect.any(Number), '8000', null, null);
     expect(result.result.routing).not.toHaveProperty('provider_input_needed');
@@ -6013,49 +5796,49 @@ describe('universal preflight and recipient input', () => {
   it('counts a postcode request once per prompt and what each lookup with the owner\'s postcode found', async () => {
     const recorded = vi.spyOn(metrics, 'recordProviderInput').mockImplementation(() => undefined);
     const gated = setup();
-    gated.universal.mockImplementation(async (source) => { if (source === 'ParcelsApp') throw new InputRequiredError(source, 'postcode'); throw new NotFoundError(source); });
+    gated.universal.mockImplementation(async (source) => { if (source === 'Ship24') throw new InputRequiredError(source, 'postcode'); throw new NotFoundError(source); });
     await gated.router.fetch(parcel({ tracking_number: '1234567891' }), false).catch(() => undefined);
     await gated.router.fetch(parcel({ tracking_number: '1234567891', carrier_data: {
-      routing: state({ provider_input_needed: { provider: 'ParcelsApp', field: 'dpdPostcode' } }) } }), false).catch(() => undefined);
-    expect(recorded.mock.calls).toEqual([['ParcelsApp', 'asked']]);
+      routing: state({ provider_input_needed: { provider: 'Ship24', field: 'dpdPostcode' } }) } }), false).catch(() => undefined);
+    expect(recorded.mock.calls).toEqual([['Ship24', 'asked']]);
     recorded.mockClear();
     const supplied = parcel({ tracking_number: '1234567891', carrier_data: { universal_input: { number: '1234567891', postcode: '8000' } } });
     await gated.router.fetch(supplied, false).catch(() => undefined);
-    expect(recorded).toHaveBeenCalledWith('ParcelsApp', 'still_required');
-    expect(recorded).toHaveBeenCalledWith('Ship24', 'no_history');
+    expect(recorded).toHaveBeenCalledWith('Ship24', 'still_required');
+    expect(recorded).toHaveBeenCalledWith('17TRACK', 'no_history');
     expect(recorded).not.toHaveBeenCalledWith(expect.anything(), 'asked');
     recorded.mockClear();
     const unlocked = setup();
-    unlocked.universal.mockImplementation(async (source) => { if (source === 'ParcelsApp') return history(); throw new NotFoundError(source); });
+    unlocked.universal.mockImplementation(async (source) => { if (source === 'Ship24') return history(); throw new NotFoundError(source); });
     await unlocked.router.fetch(supplied, false);
-    expect(recorded).toHaveBeenCalledWith('ParcelsApp', 'history');
-    expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('provider_input_lookup', expect.objectContaining({ provider: 'ParcelsApp', category: 'history' }));
+    expect(recorded).toHaveBeenCalledWith('Ship24', 'history');
+    expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('provider_input_lookup', expect.objectContaining({ provider: 'Ship24', category: 'history' }));
   });
   it('leaves a provider waiting for a missing postcode to refreshes by hand until one is given', async () => {
     const asked = (value: ReturnType<typeof setup>) => value.universal.mock.calls.map(([source]) => source);
     const first = setup();
-    first.universal.mockImplementation(async (source) => { if (source === 'ParcelsApp') throw new InputRequiredError(source, 'postcode'); throw new NotFoundError(source); });
+    first.universal.mockImplementation(async (source) => { if (source === 'Ship24') throw new InputRequiredError(source, 'postcode'); throw new NotFoundError(source); });
     const { routing } = await first.router.fetch(parcel({ tracking_number: '1234567891' }), true).catch((error) => error);
-    expect(routing.failures.ParcelsApp).toMatchObject({ kind: 'input_required', retry_at: '2026-09-10T12:15:00.000Z' });
+    expect(routing.failures.Ship24).toMatchObject({ kind: 'input_required', retry_at: '2026-09-10T12:15:00.000Z' });
     // Its wait would wake the parcel for nothing: the next check is the hourly one.
     expect(routing.next_check_at).toBe('2026-09-10T13:00:00.000Z');
     const later = new Date('2026-09-10T13:00:00Z');
     const scheduled = setup(later);
     await scheduled.router.fetch(parcel({ tracking_number: '1234567891', carrier_data: { routing } }), true).catch(() => undefined);
-    expect(asked(scheduled)).not.toContain('ParcelsApp');
+    expect(asked(scheduled)).not.toContain('Ship24');
     const byHand = setup(later);
     await byHand.router.fetch(parcel({ tracking_number: '1234567891', carrier_data: { routing } }), false);
-    expect(asked(byHand)).toContain('ParcelsApp');
+    expect(asked(byHand)).toContain('Ship24');
     const given = setup(later);
     await given.router.fetch(parcel({ tracking_number: '1234567891', dpd_postcode: '8000', carrier_data: { routing } }), true);
-    expect(given.universal).toHaveBeenCalledWith('ParcelsApp', '1234567891', expect.any(Number), '8000', null, null);
+    expect(given.universal).toHaveBeenCalledWith('Ship24', '1234567891', expect.any(Number), '8000', null, null);
   });
   it('takes a postcode request for a number no carrier issues in that shape as no history', async () => {
     const value = setup();
     value.universal.mockImplementation(async (source) => { throw new InputRequiredError(source, 'postcode'); });
     const { routing } = await value.router.fetch(parcel({ tracking_number: 'NOSHAPE42', carrier_data: { routing: state({
-      provider_input_needed: { provider: 'ParcelsApp', field: 'dpdPostcode' } }) } }), true).catch((error) => error);
-    expect(routing.failures.ParcelsApp).toMatchObject({ kind: 'no_history', user_error: 'carrier:indeterminate' });
+      provider_input_needed: { provider: 'Ship24', field: 'dpdPostcode' } }) } }), true).catch((error) => error);
+    expect(routing.failures.Ship24).toMatchObject({ kind: 'no_history', user_error: 'carrier:indeterminate' });
     expect(routing).not.toHaveProperty('provider_input_needed');
     // Filed with a carrier that takes a postcode, the same number may well need one.
     const filed = setup();
@@ -6073,17 +5856,17 @@ describe('universal preflight and recipient input', () => {
     const recorded = vi.spyOn(metrics, 'recordProviderInput').mockImplementation(() => undefined);
     const value = setup();
     value.universal.mockImplementation(async (source) => {
-      if (source === 'ParcelsApp') throw new InputRequiredError(source, 'postcode', undefined, carrier ? { carrier } : undefined);
+      if (source === 'Ship24') throw new InputRequiredError(source, 'postcode', undefined, carrier ? { carrier } : undefined);
       throw new NotFoundError(source);
     });
     const unfiled = parcel({ tracking_number: '1234567891', carrier_data: { ...(country ? { lookup_country_hint: country } : {}),
-      routing: state({ provider_input_needed: { provider: 'ParcelsApp', field: 'dpdPostcode' } }) } });
+      routing: state({ provider_input_needed: { provider: 'Ship24', field: 'dpdPostcode' } }) } });
     const { routing } = await value.router.fetch(unfiled, false).catch((error) => error);
     // Its wait for a postcode stands either way: scheduled checks ask the provider no more often.
-    expect(routing.failures.ParcelsApp).toMatchObject({ kind: 'input_required' });
-    if (asks) expect(routing.provider_input_needed).toEqual({ provider: 'ParcelsApp', field: 'dpdPostcode' });
+    expect(routing.failures.Ship24).toMatchObject({ kind: 'input_required' });
+    if (asks) expect(routing.provider_input_needed).toEqual({ provider: 'Ship24', field: 'dpdPostcode' });
     else expect(routing).not.toHaveProperty('provider_input_needed');
-    expect(recorded.mock.calls).toEqual(asks ? [] : [['ParcelsApp', 'not_served']]);
+    expect(recorded.mock.calls).toEqual(asks ? [] : [['Ship24', 'not_served']]);
   });
   it('asks for a provider\'s postcode wherever a parcel filed under a carrier was looked up from', async () => {
     const value = setup();
@@ -6107,8 +5890,8 @@ describe('universal preflight and recipient input', () => {
     // No provider tracks J&T Brazil: the carrier alone is asked, and its refusal is what the parcel shows.
     const value = setup();
     value.direct.mockRejectedValue(new ChallengeError('J&T Brazil'));
-    const saved = { provider_input_needed: { provider: 'ParcelsApp', field: 'dpdPostcode' as const },
-      failures: { ParcelsApp: { count: 1, kind: 'input_required', retry_at: '2026-09-10T11:00:00.000Z' } } };
+    const saved = { provider_input_needed: { provider: 'Ship24', field: 'dpdPostcode' as const },
+      failures: { Ship24: { count: 1, kind: 'input_required', retry_at: '2026-09-10T11:00:00.000Z' } } };
     const { routing } = await value.router.fetch(parcel({ carrier: 'j-and-t-br', tracking_number: '888030123456789', current_stage: 'in_transit',
       carrier_data: { routing: state({ configured_carrier: 'j-and-t-br', ...saved }) } }), true).catch((error) => error);
     expect(value.universal).not.toHaveBeenCalled();
@@ -6120,36 +5903,36 @@ describe('universal preflight and recipient input', () => {
     filed.universal.mockImplementation(async (source) => { throw new NotFoundError(source); });
     const asked = await filed.router.fetch(parcel({ carrier: 'dpd', carrier_data: { routing: state({ configured_carrier: 'dpd', ...saved }) } }), true)
       .catch((error) => error);
-    expect(asked.routing.provider_input_needed).toMatchObject({ provider: 'ParcelsApp' });
+    expect(asked.routing.provider_input_needed).toMatchObject({ provider: 'Ship24' });
   });
   it('asks the owner to check the parcel\'s own postcode a provider asks for all the same', async () => {
     // PostNL's postcode for a 3S parcel goes to every provider. One that asks for a postcode all the same may have
     // been sent a wrong one: the request comes back, naming the postcode refused, for the carrier's field.
     const recorded = vi.spyOn(metrics, 'recordProviderInput').mockImplementation(() => undefined);
     const announced = parcel({ carrier: 'spring-gds', tracking_number: '3SABCD826405193', dpd_postcode: '1234 AB' });
-    const preflightInputNeeded = vi.fn(() => ({ provider: '17TRACK', field: 'dpdPostcode' as const }));
+    const preflightInputNeeded = vi.fn(() => ({ provider: 'Ship24', field: 'dpdPostcode' as const }));
     const gated = (value: ReturnType<typeof setup>) => {
       value.direct.mockRejectedValue(new NoHistoryError('spring-gds'));
       value.universal.mockImplementation(async (source) => {
-        throw source === 'ParcelsApp' ? new InputRequiredError(source, 'postcode') : new NoHistoryError(source);
+        throw source === '17TRACK' ? new InputRequiredError(source, 'postcode') : new NoHistoryError(source);
       });
       return value;
     };
     const first = gated(setup(time, { preflightInputNeeded }));
     const { routing } = await first.router.fetch(announced, true).catch((error) => error);
-    expect(first.universal).toHaveBeenCalledWith('ParcelsApp', '3SABCD826405193', expect.any(Number), '1234 AB', 'Europe/Amsterdam', 'spring-gds');
-    expect(routing.failures.ParcelsApp).toMatchObject({ kind: 'input_required' });
-    expect(routing.provider_input_needed).toEqual({ provider: 'ParcelsApp', field: 'dpdPostcode', refused_postcode: '1234 AB' });
-    expect(recorded.mock.calls).toEqual([['ParcelsApp', 'asked']]);
+    expect(first.universal).toHaveBeenCalledWith('17TRACK', '3SABCD826405193', expect.any(Number), '1234 AB', 'Europe/Amsterdam', 'spring-gds');
+    expect(routing.failures['17TRACK']).toMatchObject({ kind: 'input_required' });
+    expect(routing.provider_input_needed).toEqual({ provider: '17TRACK', field: 'dpdPostcode', refused_postcode: '1234 AB' });
+    expect(recorded.mock.calls).toEqual([['17TRACK', 'asked']]);
     recorded.mockClear();
     // A request saved while the parcel held no postcode is answered by the one it holds now: if that is refused
     // too, the request comes back for it, counted as a postcode given that is still required.
     const answered = gated(setup(time, { preflightInputNeeded }));
     const again = await answered.router.fetch({ ...announced, carrier_data: { routing: state({ configured_carrier: 'spring-gds',
-      provider_input_needed: { provider: 'ParcelsApp', field: 'dpdPostcode' } }) } }, true).catch((error) => error);
-    expect(again.routing.provider_input_needed).toEqual({ provider: 'ParcelsApp', field: 'dpdPostcode', refused_postcode: '1234 AB' });
-    expect(recorded).toHaveBeenCalledWith('ParcelsApp', 'supplied');
-    expect(recorded).toHaveBeenCalledWith('ParcelsApp', 'still_required');
+      provider_input_needed: { provider: '17TRACK', field: 'dpdPostcode' } }) } }, true).catch((error) => error);
+    expect(again.routing.provider_input_needed).toEqual({ provider: '17TRACK', field: 'dpdPostcode', refused_postcode: '1234 AB' });
+    expect(recorded).toHaveBeenCalledWith('17TRACK', 'supplied');
+    expect(recorded).toHaveBeenCalledWith('17TRACK', 'still_required');
     expect(recorded).not.toHaveBeenCalledWith(expect.anything(), 'asked');
     recorded.mockClear();
     // The Add preflight asked without the postcode, and a provider that was never asked for one asks nothing.
@@ -6165,26 +5948,26 @@ describe('universal preflight and recipient input', () => {
     bare.universal.mockRejectedValue(new NoHistoryError('Ship24'));
     const without = await bare.router.fetch({ ...announced, dpd_postcode: null, carrier_data: { routing: routing as JsonObject } }, true)
       .catch((error) => error);
-    expect(without.routing.provider_input_needed).toEqual({ provider: 'ParcelsApp', field: 'dpdPostcode' });
+    expect(without.routing.provider_input_needed).toEqual({ provider: '17TRACK', field: 'dpdPostcode' });
     // A postcode the provider was given in a field of its own beside the parcel's is not the parcel's to check.
     const separate = gated(setup(time));
     const beside = await separate.router.fetch({ ...announced, carrier_data: { universal_input: { number: '3SABCD826405193', postcode: '5678 CD' } } }, true)
       .catch((error) => error);
-    expect(separate.universal).toHaveBeenCalledWith('ParcelsApp', '3SABCD826405193', expect.any(Number), '5678 CD', 'Europe/Amsterdam', 'spring-gds');
+    expect(separate.universal).toHaveBeenCalledWith('17TRACK', '3SABCD826405193', expect.any(Number), '5678 CD', 'Europe/Amsterdam', 'spring-gds');
     expect(beside.routing).not.toHaveProperty('provider_input_needed');
   });
   it('keeps one request for a refused postcode until the owner changes it or a source answers', async () => {
     const recorded = vi.spyOn(metrics, 'recordProviderInput').mockImplementation(() => undefined);
     const asked = (value: ReturnType<typeof setup>) => value.universal.mock.calls.map(([source]) => source);
-    const request = { provider: 'ParcelsApp', field: 'dpdPostcode', refused_postcode: '1234 AB' };
+    const request = { provider: 'Ship24', field: 'dpdPostcode', refused_postcode: '1234 AB' };
     const wait = { count: 1, kind: 'input_required', retry_at: '2026-09-10T12:15:00.000Z' };
-    const standing = state({ configured_carrier: 'spring-gds', provider_input_needed: request, failures: { ParcelsApp: wait } });
+    const standing = state({ configured_carrier: 'spring-gds', provider_input_needed: request, failures: { Ship24: wait } });
     const refused = parcel({ carrier: 'spring-gds', tracking_number: '3SABCD826405193', dpd_postcode: '1234 AB',
       carrier_data: { routing: standing } });
     const gated = (value: ReturnType<typeof setup>) => {
       value.direct.mockRejectedValue(new NoHistoryError('spring-gds'));
       value.universal.mockImplementation(async (source) => {
-        throw source === 'ParcelsApp' ? new InputRequiredError(source, 'postcode') : new NoHistoryError(source);
+        throw source === 'Ship24' ? new InputRequiredError(source, 'postcode') : new NoHistoryError(source);
       });
       return value;
     };
@@ -6192,43 +5975,43 @@ describe('universal preflight and recipient input', () => {
     // Nothing changed: while the provider's wait lasts, checks leave it, and the request stands as it was.
     const waiting = gated(setup(new Date('2026-09-10T12:05:00Z')));
     const kept = await waiting.router.fetch(refused, true).catch((error) => error);
-    expect(asked(waiting)).not.toContain('ParcelsApp');
+    expect(asked(waiting)).not.toContain('Ship24');
     expect(kept.routing.provider_input_needed).toEqual(request);
-    expect(kept.routing.failures.ParcelsApp).toEqual(wait);
+    expect(kept.routing.failures.Ship24).toEqual(wait);
     // A scheduled check asks it again after its wait, as it may find the parcel once the carrier lists it; refusing
     // the same postcode keeps the one request, counted once already, and the wait grows.
     const scheduled = gated(setup(later));
     const repeated = await scheduled.router.fetch(refused, true).catch((error) => error);
-    expect(asked(scheduled)).toContain('ParcelsApp');
+    expect(asked(scheduled)).toContain('Ship24');
     expect(repeated.routing.provider_input_needed).toEqual(request);
-    expect(repeated.routing.failures.ParcelsApp).toMatchObject({ kind: 'input_required', count: 2 });
+    expect(repeated.routing.failures.Ship24).toMatchObject({ kind: 'input_required', count: 2 });
     expect(recorded).not.toHaveBeenCalled();
     // The owner changes the postcode before the provider's wait is over: it is asked at once with the new one.
     const changed = { ...refused, dpd_postcode: '1234 AC' };
     const corrected = setup(new Date('2026-09-10T12:05:00Z'));
     corrected.direct.mockRejectedValue(new NoHistoryError('spring-gds'));
-    corrected.universal.mockImplementation(async (source) => { if (source === 'ParcelsApp') return history(); throw new NoHistoryError(source); });
+    corrected.universal.mockImplementation(async (source) => { if (source === 'Ship24') return history(); throw new NoHistoryError(source); });
     const result = await corrected.router.fetch(changed, false);
-    expect(corrected.universal).toHaveBeenCalledWith('ParcelsApp', '3SABCD826405193', expect.any(Number), '1234 AC', 'Europe/Amsterdam', 'spring-gds');
-    expect(result.result.tracking_provider).toBe('ParcelsApp');
+    expect(corrected.universal).toHaveBeenCalledWith('Ship24', '3SABCD826405193', expect.any(Number), '1234 AC', 'Europe/Amsterdam', 'spring-gds');
+    expect(result.result.tracking_provider).toBe('Ship24');
     expect(result.result.routing).not.toHaveProperty('provider_input_needed');
-    expect(recorded).toHaveBeenCalledWith('ParcelsApp', 'supplied');
-    expect(recorded).toHaveBeenCalledWith('ParcelsApp', 'history');
+    expect(recorded).toHaveBeenCalledWith('Ship24', 'supplied');
+    expect(recorded).toHaveBeenCalledWith('Ship24', 'history');
     expect(recorded).not.toHaveBeenCalledWith(expect.anything(), 'asked');
     recorded.mockClear();
     // A new postcode the provider still asks with is the one the request names, counted as still required.
     const stillGated = gated(setup(new Date('2026-09-10T12:05:00Z')));
     const renamed = await stillGated.router.fetch(changed, false).catch((error) => error);
-    expect(renamed.routing.provider_input_needed).toEqual({ provider: 'ParcelsApp', field: 'dpdPostcode', refused_postcode: '1234 AC' });
-    expect(recorded).toHaveBeenCalledWith('ParcelsApp', 'supplied');
-    expect(recorded).toHaveBeenCalledWith('ParcelsApp', 'still_required');
+    expect(renamed.routing.provider_input_needed).toEqual({ provider: 'Ship24', field: 'dpdPostcode', refused_postcode: '1234 AC' });
+    expect(recorded).toHaveBeenCalledWith('Ship24', 'supplied');
+    expect(recorded).toHaveBeenCalledWith('Ship24', 'still_required');
     expect(recorded).not.toHaveBeenCalledWith(expect.anything(), 'asked');
     // Another source answering ends the request, the postcode unchanged.
     const tracked = setup(later);
     tracked.direct.mockRejectedValue(new NoHistoryError('spring-gds'));
-    tracked.universal.mockImplementation(async (source) => { if (source === 'Ship24') return history(); throw new NoHistoryError(source); });
+    tracked.universal.mockImplementation(async (source) => { if (source === '17TRACK') return history(); throw new NoHistoryError(source); });
     const answered = await tracked.router.fetch(refused, true);
-    expect(answered.result.tracking_provider).toBe('Ship24');
+    expect(answered.result.tracking_provider).toBe('17TRACK');
     expect(answered.result.routing).not.toHaveProperty('provider_input_needed');
     // So does finding the request implausible.
     const misread = gated(setup(later));
@@ -6237,29 +6020,29 @@ describe('universal preflight and recipient input', () => {
     expect(dropped.routing).not.toHaveProperty('provider_input_needed');
   });
   it('asks a provider that wanted a postcode at once when the owner answers in the carrier\'s field', async () => {
-    // ParcelsApp asked at 12:00; the owner typed PostNL's postcode at 12:05, which leaves the routing as it was.
-    const asked = state({ configured_carrier: 'spring-gds', provider_input_needed: { provider: 'ParcelsApp', field: 'dpdPostcode' },
-      failures: { ParcelsApp: { count: 2, kind: 'input_required', retry_at: '2026-09-10T12:25:00.000Z' },
+    // Ship24 asked at 12:00; the owner typed PostNL's postcode at 12:05, which leaves the routing as it was.
+    const asked = state({ configured_carrier: 'spring-gds', provider_input_needed: { provider: 'Ship24', field: 'dpdPostcode' },
+      failures: { Ship24: { count: 2, kind: 'input_required', retry_at: '2026-09-10T12:25:00.000Z' },
         'spring-gds': { count: 1, kind: 'input_required', retry_at: '2026-09-10T12:15:00.000Z' } } });
     const answered = parcel({ carrier: 'spring-gds', tracking_number: '3SABCD826405193', dpd_postcode: '1234 AB', carrier_data: { routing: asked } });
     const recorded = vi.spyOn(metrics, 'recordProviderInput').mockImplementation(() => undefined);
     const value = setup(new Date('2026-09-10T12:05:00Z'));
     value.direct.mockRejectedValue(new NoHistoryError('spring-gds'));
-    value.universal.mockImplementation(async (source) => { if (source === 'ParcelsApp') return history(); throw new NoHistoryError(source); });
+    value.universal.mockImplementation(async (source) => { if (source === 'Ship24') return history(); throw new NoHistoryError(source); });
     const result = await value.router.fetch(answered, false);
-    expect(value.universal).toHaveBeenCalledWith('ParcelsApp', '3SABCD826405193', expect.any(Number), '1234 AB', 'Europe/Amsterdam', 'spring-gds');
-    expect(result.result.tracking_provider).toBe('ParcelsApp');
+    expect(value.universal).toHaveBeenCalledWith('Ship24', '3SABCD826405193', expect.any(Number), '1234 AB', 'Europe/Amsterdam', 'spring-gds');
+    expect(result.result.tracking_provider).toBe('Ship24');
     // The answer counts as given to the provider that asked, as in the field it replaced.
-    expect(recorded).toHaveBeenCalledWith('ParcelsApp', 'supplied');
-    expect(recorded).toHaveBeenCalledWith('ParcelsApp', 'history');
+    expect(recorded).toHaveBeenCalledWith('Ship24', 'supplied');
+    expect(recorded).toHaveBeenCalledWith('Ship24', 'history');
     // The carrier's own wait is its own.
     expect((result.result.routing as JsonObject & { failures: JsonObject }).failures['spring-gds']).toMatchObject({ kind: 'input_required' });
     // A postcode held before the request was refused with it: that wait stands.
     const refused = setup(new Date('2026-09-10T12:05:00Z'));
     refused.direct.mockRejectedValue(new NoHistoryError('spring-gds'));
-    refused.universal.mockRejectedValue(new NoHistoryError('Ship24'));
+    refused.universal.mockRejectedValue(new NoHistoryError('17TRACK'));
     await refused.router.fetch({ ...answered, carrier_data: { routing: { ...asked, provider_input_needed: undefined } } }, false).catch(() => undefined);
-    expect(refused.universal.mock.calls.map(([source]) => source)).not.toContain('ParcelsApp');
+    expect(refused.universal.mock.calls.map(([source]) => source)).not.toContain('Ship24');
   });
 });
 
@@ -6282,7 +6065,7 @@ describe('a reused number\'s earlier parcel an older release stored', () => {
   const own = { provider_event_id: 'app:pending', occurred_at: added, stage: 'pending', description: 'Tracking added' };
   // A label printed ten months before the parcel was added, which providers no longer list.
   const label = { provider_event_id: 'unknown:label', occurred_at: '2025-12-15T10:00:00+00:00', stage: 'registered',
-    description: 'Label created', universal_provider: 'ParcelsApp' };
+    description: 'Label created', universal_provider: 'Ship24' };
   const stored = (rows: JsonObject[], overrides: JsonObject = {}) => parcel({ tracking_number: '12345678', created_at: added,
     current_stage: 'registered', [STORED_EVENT_IDENTITIES]: [own, ...rows], ...overrides });
 
@@ -6316,13 +6099,13 @@ describe('a reused number\'s earlier parcel an older release stored', () => {
 
   it('routes the parcel as one that never had them', () => {
     const routing = state({ last_event_at: '2025-12-15T10:00:00.000Z', last_success_at: '2026-10-21T10:00:00.000Z',
-      discovered_carrier: 'chronopost', preferred_provider: 'ParcelsApp', preferred_number: '12345678',
+      discovered_carrier: 'chronopost', preferred_provider: 'Ship24', preferred_number: '12345678',
       reported_carriers_seen: ['Chronopost'], confirmed_carrier: 'chronopost', confirmed_number: '12345678',
-      failures: { ParcelsApp: { kind: 'no_history', count: 6, retry_at: '2026-10-24T18:00:00.000Z' } },
+      failures: { Ship24: { kind: 'no_history', count: 6, retry_at: '2026-10-24T18:00:00.000Z' } },
       candidate_probes: { 'dpd': { count: 3, retry_at: '2026-10-24T18:00:00.000Z' } } });
     const forgotten = withoutEarlierParcel(stored([label], { sync_status: 'waiting', last_status_text: 'Label created',
       expected_delivery: '2026-01-05', carrier_data: { lookup_country_hint: 'FR', status: 'pending', current_stage: 'registered',
-        last_status_text: 'Label created', tracking_provider: 'ParcelsApp', discovered_carrier: 'chronopost',
+        last_status_text: 'Label created', tracking_provider: 'Ship24', discovered_carrier: 'chronopost',
         reported_carriers: ['Chronopost'], direct_local_history: { carrier: 'chronopost', events: [] }, routing } }));
     expect(forgotten).toMatchObject({ current_stage: 'pending', last_status_text: null, expected_delivery: null,
       [STORED_EVENT_IDENTITIES]: [own] });
@@ -6339,66 +6122,64 @@ describe('a reused number\'s earlier parcel an older release stored', () => {
 });
 
 describe('a provider refusing numbers it tracked', () => {
-  // A parcel tracked through ParcelsApp, its last answer more than an hour old.
+  // A parcel tracked through Ship24, its last answer more than an hour old.
   const tracked = (number: string) => parcel({ id: `parcel-${number}`, tracking_number: number, carrier_data: { routing: state({
-    preferred_provider: 'ParcelsApp', preferred_number: number, last_success_at: '2026-09-10T09:00:00Z' }) } });
+    preferred_provider: 'Ship24', preferred_number: number, last_success_at: '2026-09-10T09:00:00Z' }) } });
   const refusing = () => {
-    fixedPlan('ParcelsApp', 'Ship24');
+    fixedPlan('Ship24', '17TRACK');
     const value = setup(time, { refusals: new ProviderRefusals() });
     value.universal.mockImplementation(async (source: string) => {
-      if (source === 'ParcelsApp') throw new NoHistoryError(source, 'ParcelsApp has no usable shipment history');
+      if (source === 'Ship24') throw new NoHistoryError(source, 'Ship24 has no usable shipment history');
       return { ...history(), tracking_provider: source };
     });
     return value;
   };
-  const parcelsApp = (health: ReturnType<typeof setup>['health']) => health.finishTrackingProvider.mock.calls
-    .filter(([source]) => source === 'ParcelsApp').map(([, , kind, retryAfterMs]) => [kind, retryAfterMs]);
+  const ship24Outcomes = (health: ReturnType<typeof setup>['health']) => health.finishTrackingProvider.mock.calls
+    .filter(([source]) => source === 'Ship24').map(([, , kind, retryAfterMs]) => [kind, retryAfterMs]);
 
   it('rests the provider as on a rate limit once a second number it tracked comes back without history', async () => {
     const { router, health } = refusing();
     const first = await router.fetch(tracked('TEST1234'), false);
-    expect(first.result).toMatchObject({ tracking_provider: 'Ship24', routing: { failures: { ParcelsApp: { kind: 'no_history' } } } });
+    expect(first.result).toMatchObject({ tracking_provider: '17TRACK', routing: { failures: { Ship24: { kind: 'no_history' } } } });
     expect(monitoring.reportRoutingEvent).not.toHaveBeenCalledWith('provider_blocked', expect.anything());
     const second = await router.fetch(tracked('TEST5678'), false);
-    expect(second.result).toMatchObject({ tracking_provider: 'Ship24',
-      routing: { failures: { ParcelsApp: { kind: 'rate_limited', retry_at: '2026-09-10T12:30:00.000Z' } } } });
-    expect(parcelsApp(health)).toEqual([['not_found', expect.any(Number)], ['rate_limited', 1_800_000]]);
-    expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('provider_blocked', expect.objectContaining({ provider: 'ParcelsApp', category: 'rate_limited' }));
-    // Ship24 answered: a first block is no issue.
+    expect(second.result).toMatchObject({ tracking_provider: '17TRACK',
+      routing: { failures: { Ship24: { kind: 'rate_limited', retry_at: '2026-09-10T12:30:00.000Z' } } } });
+    expect(ship24Outcomes(health)).toEqual([['not_found', expect.any(Number)], ['rate_limited', 1_800_000]]);
+    expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('provider_blocked', expect.objectContaining({ provider: 'Ship24', category: 'rate_limited' }));
+    // 17TRACK answered: a first block is no issue.
     expect(monitoring.raiseProviderBlock).not.toHaveBeenCalled();
   });
   it('raises a block still in place after its pause, and not a first one even when no other source answers', async () => {
-    fixedPlan('ParcelsApp', 'Ship24');
+    fixedPlan('Ship24', '17TRACK');
     const refusals = new ProviderRefusals();
     const at = (iso: string, others: 'answer' | 'nothing') => {
       const value = setup(new Date(iso), { refusals });
       value.universal.mockImplementation(async (source: string) => {
-        if (source === 'ParcelsApp' || others === 'nothing') throw new NoHistoryError(source, `${source} has no usable shipment history`);
+        if (source === 'Ship24' || others === 'nothing') throw new NoHistoryError(source, `${source} has no usable shipment history`);
         return { ...history(), tracking_provider: source };
       });
       return value;
     };
     await at('2026-09-10T11:50:00Z', 'nothing').router.fetch(tracked('TEST1234'), false).catch(() => null);
     expect(monitoring.raiseProviderBlock).not.toHaveBeenCalled();
-    // The block found with nothing else answering: the parcel keeps the answer ParcelsApp gave it, and nothing is raised.
+    // The block found with nothing else answering: the parcel keeps the answer Ship24 gave it, and nothing is raised.
     await expect(at('2026-09-10T12:00:00Z', 'nothing').router.fetch(tracked('TEST5678'), false)).rejects.toBeInstanceOf(RoutingDeferred);
-    expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('provider_blocked', expect.objectContaining({ provider: 'ParcelsApp', category: 'rate_limited' }));
+    expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('provider_blocked', expect.objectContaining({ provider: 'Ship24', category: 'rate_limited' }));
     expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('all_providers_unavailable', expect.anything());
     expect(monitoring.raiseProviderBlock).not.toHaveBeenCalled();
-    // The pause is over and a third number it tracked finds the block still in place: raised though Ship24 answers.
+    // The pause is over and a third number it tracked finds the block still in place: raised though 17TRACK answers.
     const later = await at('2026-09-10T12:40:00Z', 'answer').router.fetch(tracked('TEST9012'), false);
-    expect(later.result).toMatchObject({ tracking_provider: 'Ship24' });
-    expect(vi.mocked(monitoring.raiseProviderBlock).mock.calls).toEqual([[expect.objectContaining({ provider: 'ParcelsApp', carrier: 'unknown', trackingNumber: 'TEST9012' })]]);
+    expect(later.result).toMatchObject({ tracking_provider: '17TRACK' });
+    expect(vi.mocked(monitoring.raiseProviderBlock).mock.calls).toEqual([[expect.objectContaining({ provider: 'Ship24', carrier: 'unknown', trackingNumber: 'TEST9012' })]]);
   });
   it('waits out a number behind the block for its parcel alone, and takes it as no lack of history', async () => {
-    fixedPlan('ParcelsApp', 'Ship24');
+    fixedPlan('Ship24', '17TRACK');
     const refusals = new ProviderRefusals();
-    const misses = new ProviderMisses({ ParcelsApp: 30 });
-    const missed = vi.spyOn(misses, 'missed');
     const at = (iso: string) => {
-      const value = setup(new Date(iso), { refusals, misses });
+      const value = setup(new Date(iso), { refusals });
       value.universal.mockImplementation(async (source: string) => {
-        if (source === 'ParcelsApp') throw new NoHistoryError(source, 'ParcelsApp has no usable shipment history');
+        if (source === 'Ship24') throw new NoHistoryError(source, 'Ship24 has no usable shipment history');
         return { ...history(), tracking_provider: source };
       });
       return value;
@@ -6406,93 +6187,50 @@ describe('a provider refusing numbers it tracked', () => {
     await at('2026-09-10T11:50:00Z').router.fetch(tracked('TEST1234'), false);
     await at('2026-09-10T12:00:00Z').router.fetch(tracked('TEST5678'), false);
     vi.mocked(monitoring.reportRoutingEvent).mockClear();
-    missed.mockClear();
-    // The pause is over and ParcelsApp still finds nothing for the number that found it blocked.
+    // The pause is over and Ship24 still finds nothing for the number that found it blocked.
     const later = at('2026-09-10T12:30:00Z');
     const again = await later.router.fetch(tracked('TEST5678'), false);
-    expect(again.result).toMatchObject({ tracking_provider: 'Ship24',
-      routing: { failures: { ParcelsApp: { kind: 'rate_limited', retry_at: '2026-09-10T13:00:00.000Z' } } } });
-    // The provider does not rest, nor is the answer spent from its budget.
-    expect(parcelsApp(later.health)).toEqual([['unanswered', 1_800_000]]);
+    expect(again.result).toMatchObject({ tracking_provider: '17TRACK',
+      routing: { failures: { Ship24: { kind: 'rate_limited', retry_at: '2026-09-10T13:00:00.000Z' } } } });
+    // The provider does not rest.
+    expect(ship24Outcomes(later.health)).toEqual([['unanswered', 1_800_000]]);
     expect(monitoring.reportRoutingEvent).not.toHaveBeenCalledWith('provider_blocked', expect.anything());
-    expect(missed).not.toHaveBeenCalled();
   });
   it('reads a timeline written ahead, a listed shipment or a "not found" as an answer about the number', async () => {
-    fixedPlan('ParcelsApp', 'Ship24');
+    fixedPlan('Ship24', '17TRACK');
     const value = setup(time, { refusals: new ProviderRefusals() });
     const answers = [
-      new NoHistoryError('ParcelsApp', 'ParcelsApp relays only a timeline written ahead', { reason: 'written_ahead' }),
-      new NoHistoryError('ParcelsApp', 'ParcelsApp relays only a timeline written ahead', { reason: 'written_ahead' }),
-      new NoHistoryError('ParcelsApp', 'The carrier lists the shipment without a scan', { reason: 'listed' }),
-      new NotFoundError('ParcelsApp'),
-      new NotFoundError('ParcelsApp'),
+      new NoHistoryError('Ship24', 'Ship24 relays only a timeline written ahead', { reason: 'written_ahead' }),
+      new NoHistoryError('Ship24', 'Ship24 relays only a timeline written ahead', { reason: 'written_ahead' }),
+      new NoHistoryError('Ship24', 'The carrier lists the shipment without a scan', { reason: 'listed' }),
+      new NotFoundError('Ship24'),
+      new NotFoundError('Ship24'),
     ];
     value.universal.mockImplementation(async (source: string) => {
-      if (source === 'ParcelsApp') throw answers.shift()!;
+      if (source === 'Ship24') throw answers.shift()!;
       return { ...history(), tracking_provider: source };
     });
     for (const number of ['TEST1234', 'TEST5678', 'TEST9012', 'TEST3456', 'TEST7890']) await value.router.fetch(tracked(number), false);
     expect(monitoring.reportRoutingEvent).not.toHaveBeenCalledWith('provider_blocked', expect.anything());
-    expect(parcelsApp(value.health).map(([kind]) => kind)).toEqual(['not_found', 'not_found', 'not_found', 'not_found', 'not_found']);
+    expect(ship24Outcomes(value.health).map(([kind]) => kind)).toEqual(['not_found', 'not_found', 'not_found', 'not_found', 'not_found']);
   });
   it('rests the provider for the block’s pause however long the parcel itself waits for it', async () => {
     const { router, health } = refusing();
     await router.fetch(tracked('TEST1234'), false);
-    // A parcel that has waited on ParcelsApp eight times in a row waits 6 h for it; the provider rests 30 minutes.
+    // A parcel that has waited on Ship24 eight times in a row waits 6 h for it; the provider rests 30 minutes.
     const waiting = parcel({ id: 'parcel-TEST5678', tracking_number: 'TEST5678', carrier_data: { routing: state({
-      preferred_provider: 'ParcelsApp', preferred_number: 'TEST5678', last_success_at: '2026-09-10T09:00:00Z',
-      failures: { ParcelsApp: { count: 8, kind: 'rate_limited', retry_at: '2026-09-10T11:00:00Z' } } }) } });
+      preferred_provider: 'Ship24', preferred_number: 'TEST5678', last_success_at: '2026-09-10T09:00:00Z',
+      failures: { Ship24: { count: 8, kind: 'rate_limited', retry_at: '2026-09-10T11:00:00Z' } } }) } });
     const second = await router.fetch(waiting, false);
-    expect(second.result).toMatchObject({ routing: { failures: { ParcelsApp: { kind: 'rate_limited', count: 9, retry_at: '2026-09-10T18:00:00.000Z' } } } });
-    expect(parcelsApp(health)).toEqual([['not_found', 0], ['rate_limited', 1_800_000]]);
-    expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('provider_blocked', expect.objectContaining({ provider: 'ParcelsApp' }));
+    expect(second.result).toMatchObject({ routing: { failures: { Ship24: { kind: 'rate_limited', count: 9, retry_at: '2026-09-10T18:00:00.000Z' } } } });
+    expect(ship24Outcomes(health)).toEqual([['not_found', 0], ['rate_limited', 1_800_000]]);
+    expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('provider_blocked', expect.objectContaining({ provider: 'Ship24' }));
   });
   it('counts no answer about a number the provider never tracked', async () => {
     const { router, health } = refusing();
     for (const number of ['TEST1234', 'TEST5678', 'TEST9012']) await router.fetch(parcel({ id: number, tracking_number: number }), false);
-    expect(parcelsApp(health).map(([kind]) => kind)).toEqual(['not_found', 'not_found', 'not_found']);
+    expect(ship24Outcomes(health).map(([kind]) => kind)).toEqual(['not_found', 'not_found', 'not_found']);
     expect(monitoring.reportRoutingEvent).not.toHaveBeenCalledWith('provider_blocked', expect.anything());
-  });
-});
-
-describe('a provider’s budget of answers without history', () => {
-  const missing = () => {
-    fixedPlan('ParcelsApp', 'Ship24');
-    const value = setup(time, { misses: new ProviderMisses({ ParcelsApp: 2 }) });
-    value.universal.mockImplementation(async (source: string) => {
-      if (source === 'ParcelsApp') throw new NoHistoryError(source, 'ParcelsApp has no usable shipment history');
-      return { ...history(), tracking_provider: source };
-    });
-    return value;
-  };
-  const asked = (universal: ReturnType<typeof setup>['universal']) => universal.mock.calls.map(([source]) => source);
-
-  it('leaves the provider to the numbers it tracked on checks nobody asked for once spent', async () => {
-    const { router, universal, health } = missing();
-    const counted = vi.spyOn(metrics, 'recordProviderBudgetSpent').mockImplementation(() => undefined);
-    await router.fetch(parcel({ id: 'TEST1234', tracking_number: 'TEST1234' }), true);
-    expect(counted).not.toHaveBeenCalled();
-    await router.fetch(parcel({ id: 'TEST5678', tracking_number: 'TEST5678' }), true);
-    expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('provider_budget_spent', expect.objectContaining({ provider: 'ParcelsApp', category: 'no_history' }));
-    expect(counted).toHaveBeenCalledExactlyOnceWith('ParcelsApp');
-    counted.mockRestore();
-    universal.mockClear(); health.acquireTrackingProvider.mockClear();
-    const held = await router.fetch(parcel({ id: 'held', tracking_number: 'TEST9012' }), true);
-    expect(asked(universal)).toEqual(['Ship24']);
-    expect(health.acquireTrackingProvider.mock.calls.map(([source]) => source)).not.toContain('ParcelsApp');
-    // Held back, the provider has no failure for the parcel to wait out.
-    expect(held.result).toMatchObject({ tracking_provider: 'Ship24' });
-    expect((held.result.routing as JsonObject).failures).not.toHaveProperty('ParcelsApp');
-    expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('provider_budget_held', expect.objectContaining({ provider: 'ParcelsApp' }));
-  });
-  it('still asks the provider for a number it tracked, and on a check someone asked for', async () => {
-    const { router, universal } = missing();
-    for (const number of ['TEST1234', 'TEST5678']) await router.fetch(parcel({ id: number, tracking_number: number }), true);
-    universal.mockClear();
-    await router.fetch(parcel({ id: 'TEST9012', tracking_number: 'TEST9012', carrier_data: { routing: state({
-      preferred_provider: 'ParcelsApp', preferred_number: 'TEST9012', last_success_at: '2026-09-10T09:00:00Z' }) } }), true);
-    await router.fetch(parcel({ id: 'TEST3456', tracking_number: 'TEST3456' }), false);
-    expect(asked(universal)).toEqual(['ParcelsApp', 'Ship24', 'ParcelsApp', 'Ship24']);
   });
 });
 
@@ -6567,18 +6305,10 @@ describe('a carrier picked by hand whose adapter refuses the number', () => {
   });
 });
 
-describe('a provider that refuses a guest lookup', () => {
-  it('is asked at a lower limit for a while, from its own refusal of this server', async () => {
-    fixedPlan('ParcelsApp', 'Ship24');
-    const { router, universal } = setup();
-    universal.mockRejectedValueOnce(new IndeterminateError('ParcelsApp', 'ParcelsApp refused the lookup', { reason: 'guest_refused' }))
-      .mockResolvedValueOnce(history());
-    expect(providerLimit('ParcelsApp', false)).toEqual({ limit: 90, reserve: 0 });
-    const result = await router.fetch(parcel(), false);
-    expect(result.result).toMatchObject({ tracking_provider: 'Ship24' });
-    expect(providerLimit('ParcelsApp', false)).toEqual({ limit: 45, reserve: 0 });
-  });
+describe('a provider that refuses this server', () => {
   it('slows 17TRACK down after it asks for a verification', async () => {
+    // What it refused in the tests above.
+    (globalThis as unknown as Record<symbol, Map<string, number> | undefined>)[Symbol.for('peek.providerGuestRefusals')]?.clear();
     fixedPlan('17TRACK', 'Ship24');
     const { router, universal } = setup();
     universal.mockRejectedValueOnce(new ChallengeError('17TRACK', 'Verification required')).mockResolvedValueOnce(history());

@@ -213,7 +213,7 @@ function sameReading(mapped: string, seen: unknown): boolean {
  * and so is a hand-over it reads as accepted that the sync filed in transit,
  * such as DPD's "parcel handed". A wording rule scoped to the carrier behind
  * the scan, and to the provider that relayed it (`scope`), reads it first, as
- * the provider's reading does: BUFFALO's "Dispatching" from ParcelsApp. Wording
+ * the provider's reading does: BUFFALO's "Dispatching" as a tracker relays it. Wording
  * none of them reads, or reads as another stage, stays for review. Other
  * carriers' scans are mapped only by their own map.
  */

@@ -1,27 +1,19 @@
 import 'server-only';
+import { AsyncLocalStorage } from 'node:async_hooks';
 import { carrierErrorKind, retryAfterMsOf, normalizeCarrierResult, universalPlan, type CarrierResult, type UniversalSource } from 'universal-parcel-scraper';
-import { latestResultTime } from 'universal-parcel-scraper/app';
-import { UniversalTracker } from 'universal-parcel-scraper/node';
-import { universalAdapterEnvironment } from './adapterRegistry';
+import { UniversalTracker, type AdapterEnvironment, type StepRecorder } from 'universal-parcel-scraper/node';
+import { hostAdapterEnvironment } from './adapterRegistry';
 import { answeredWithoutHistory, askingCarrier, foreignHistory, plausibleInputRequest, servedInputRequest, type ProviderHealth } from './trackingRouting';
 import type { ApiCarrierId } from '../generated/apiContract';
 import { providerCarrier } from './providerCarrier';
 import { refusesNumber } from './numberRefusal';
-import { reportRoutingEvent } from './observability';
-import { recordProviderBudgetSpent, recordProviderLimited, withLookupPurpose } from './metrics';
-import { providerMisses } from './providerMisses';
-import { providerAllowed, providerRefused } from './providerPolicy';
-import { stoppable, stoppableEnvironment, withinSignal } from './stoppedLookup';
+import { recordProviderLimited, withLookupPurpose } from './metrics';
+import { askedProviders, providerAllowed, providerRefused } from './providerPolicy';
 
 export type PreflightOutcome = { provider: UniversalSource; outcome: 'history' | 'no_history' | 'input_required' | 'unavailable' | 'deferred' };
 const BUDGET_MS = 8_000;
-/**
- * Once one provider has dated history the visitor has their answer. The other
- * may still finish within this second, to agree on the carrier and keep its
- * history for the save; then it is cancelled. A second covers an answer that
- * is already arriving, and bounds what the visitor waits beyond the first.
- */
-const GRACE_MS = 1_000;
+/** The universal provider an Add waits for: it answers over plain HTTP within the budget, as the browser-service ones don't. */
+const PREFLIGHT_PROVIDERS: UniversalSource[] = ['Ship24'];
 /** A lookup given the time left stops a few milliseconds before the budget does: a failure this close to its end is the cut. */
 const CUT_MARGIN_MS = 100;
 const TTL_MS = 5 * 60_000;
@@ -39,27 +31,41 @@ const key = Symbol.for('peek.trackingPreflight');
 const scope = globalThis as typeof globalThis & { [key]?: State };
 const state: State = scope[key] ??= { histories: new Map(), answers: new Map(), pending: new Map() };
 let tracker: UniversalTracker | undefined;
-/** History with a scan at a known instant: enough to answer without the other provider. */
-function datedHistory(result: CarrierResult): boolean {
-  return latestResultTime({ events: result.events ?? [] }, 'unknown') > 0;
+/** The signal that ends the provider call running in this context, when the preflight no longer waits for it. */
+const stopped = new AsyncLocalStorage<AbortSignal>();
+/** A call the preflight cancelled did not fail: its steps stay out of metrics, logs and Sentry. */
+function unlessStopped(recorder: StepRecorder | undefined): StepRecorder {
+  return {
+    step(record) { if (!stopped.getStore()?.aborted) recorder?.step(record); },
+    lookup(record) { if (!stopped.getStore()?.aborted) recorder?.lookup(record); },
+  };
+}
+function preflightEnvironment(): Partial<AdapterEnvironment> {
+  const environment = hostAdapterEnvironment();
+  return { ...environment, recorder: unlessStopped(environment.recorder) };
 }
 function remember<T>(map: Map<string, T>, key: string, value: T) {
   map.delete(key); map.set(key, value);
   if (map.size > MAX_ENTRIES) map.delete(map.keys().next().value!);
 }
 
+function withinSignal<T>(promise: Promise<T>, signal: AbortSignal): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const abort = () => { signal.removeEventListener('abort', abort); reject(signal.reason); };
+    signal.addEventListener('abort', abort, { once: true });
+    promise.then((value) => { signal.removeEventListener('abort', abort); resolve(value); },
+      (error: unknown) => { signal.removeEventListener('abort', abort); reject(error); });
+    if (signal.aborted) abort();
+  });
+}
+
 async function lookup(number: string, health: ProviderHealth, signal: AbortSignal): Promise<KeptAnswer> {
-  // Settled once one provider has dated history and the other's grace is over, or once both are done.
-  const settled = new AbortController();
-  const stop = AbortSignal.any([signal, settled.signal]);
-  const bounded = AbortSignal.any([stop, AbortSignal.timeout(BUDGET_MS)]);
+  const bounded = AbortSignal.any([signal, AbortSignal.timeout(BUDGET_MS)]);
   const deadline = performance.now() + BUDGET_MS;
-  const sources = universalPlan({ trackingNumber: number }).sources.filter((source) => (source === 'Ship24' || source === 'ParcelsApp')
-    && providerAllowed(source, process.env.TRACKING_UNIVERSAL_PROVIDERS));
+  const sources = universalPlan({ trackingNumber: number }).sources.filter((source) => PREFLIGHT_PROVIDERS.includes(source)
+    && providerAllowed(source, askedProviders()));
   const identities = new Set<ApiCarrierId | undefined>();
-  let grace: ReturnType<typeof setTimeout> | undefined;
-  // A provider cancelled after the other answered has no outcome to report.
-  const outcomes = await Promise.all(sources.map(async (provider): Promise<KeptOutcome | null> => {
+  const providers = await Promise.all(sources.map(async (provider): Promise<KeptOutcome> => {
     let lease: Awaited<ReturnType<ProviderHealth['acquireTrackingProvider']>>;
     try {
       bounded.throwIfAborted();
@@ -69,31 +75,25 @@ async function lookup(number: string, health: ProviderHealth, signal: AbortSigna
       }).catch(() => undefined);
       lease = await withinSignal(acquiring, bounded);
     }
-    catch { return settled.signal.aborted ? null : { provider, outcome: 'unavailable' }; }
+    catch { return { provider, outcome: 'unavailable' }; }
     if (!lease.token) {
       if (lease.limited) recordProviderLimited(provider);
       return { provider, outcome: 'deferred' };
     }
     const started = performance.now();
-    // An answer without history counts against the provider's budget, as on a sync (providerMisses.ts), which an Add never waits for.
-    const missed = () => {
-      if (!providerMisses.missed(provider, Date.now())) return;
-      reportRoutingEvent('provider_budget_spent', { carrier: 'unknown', provider, category: 'no_history' });
-      recordProviderBudgetSpent(provider);
-    };
     let retryAfterMs = 0;
     let kind: Parameters<ProviderHealth['finishTrackingProvider']>[2] = null;
     try {
       bounded.throwIfAborted();
-      const universal = tracker ??= new UniversalTracker({ providers: ['Ship24', 'ParcelsApp'], environment: stoppableEnvironment(universalAdapterEnvironment()) });
+      const universal = tracker ??= new UniversalTracker({ providers: PREFLIGHT_PROVIDERS, environment: preflightEnvironment() });
       // No carrier is filed yet, and the answer may name one: a guess sent with the lookup could only come back as proof.
       // Nor is a sure one sent: a number whose shape names a carrier confidently is filed under it without a preflight
       // (carrierDetection.ts), so any carrier here would be a guess.
-      const fetching = stoppable(stop, () => universal.fetchSource(provider, number, Math.max(1, Math.floor(deadline - performance.now())), null, null, bounded, null, null));
+      const fetching = stopped.run(signal, () => universal.fetchSource(provider, number, Math.max(1, Math.floor(deadline - performance.now())), null, null, bounded, null, null));
       const result = normalizeCarrierResult(await withinSignal(fetching, bounded));
       bounded.throwIfAborted();
       if (!result.events?.length && (!result.status || ['unknown', 'pending'].includes(result.status))) {
-        kind = 'not_found'; missed(); return { provider, outcome: 'no_history' };
+        kind = 'not_found'; return { provider, outcome: 'no_history' };
       }
       // A reused number's earlier parcel is no history for the one being added, as on a sync.
       if (foreignHistory(result, 'unknown', new Date().toISOString(), number)) { kind = 'not_found'; return { provider, outcome: 'no_history' }; }
@@ -101,11 +101,10 @@ async function lookup(number: string, health: ProviderHealth, signal: AbortSigna
       // A carrier whose adapter refuses the number does not identify it, as on a sync.
       const named = providerCarrier(result, number);
       identities.add(named && await refusesNumber(named, number) ? undefined : named);
-      if (datedHistory(result)) grace ??= setTimeout(() => settled.abort(), GRACE_MS);
       return { provider, outcome: 'history' };
     } catch (error) {
-      // Cancelled because nobody waits any more, or because the other provider answered: not this provider's failure.
-      if (stop.aborted) { kind = 'unanswered'; return signal.aborted ? { provider, outcome: 'unavailable' } : null; }
+      // Cancelled because nobody waits any more: not the provider's failure.
+      if (signal.aborted) { kind = 'unanswered'; return { provider, outcome: 'unavailable' }; }
       const failure = carrierErrorKind(error);
       providerRefused(provider, error);
       retryAfterMs = Math.max(0, Math.min(7 * 86_400_000, retryAfterMsOf(error) ?? 0));
@@ -121,7 +120,7 @@ async function lookup(number: string, health: ProviderHealth, signal: AbortSigna
       // refused) keep it closed too, but they are no answer, so they end no run of failures.
       if (failure === 'not_found' || failure === 'indeterminate' || failure === 'invalid_input') {
         kind = failure === 'indeterminate' && !answeredWithoutHistory(error) ? 'unanswered' : 'not_found';
-        missed(); return { provider, outcome: 'no_history' };
+        return { provider, outcome: 'no_history' };
       }
       // The sheet's short wait ended the call, which a lookup reports as a network failure: the provider was still
       // working on its answer and rests no longer than after any answer. A saved parcel's check gives it its full
@@ -134,12 +133,9 @@ async function lookup(number: string, health: ProviderHealth, signal: AbortSigna
       await withinSignal(health.finishTrackingProvider(provider, lease.token, kind, retryAfterMs, performance.now() - started), bounded).catch(() => undefined);
     }
   }));
-  clearTimeout(grace);
   signal.throwIfAborted();
-  settled.abort();
-  const providers = outcomes.filter((outcome) => outcome !== null);
-  // A cancelled provider might have named another carrier: like a conflict, that leaves it unresolved.
-  const carrier = identities.size === 1 && providers.length === outcomes.length ? [...identities][0] : undefined;
+  // Providers that name different carriers leave it unresolved.
+  const carrier = identities.size === 1 ? [...identities][0] : undefined;
   return { providers, ...(providers.some(({ outcome }) => outcome === 'history') ? { trackingFound: true } : {}),
     ...(carrier ? { carrier } : {}) };
 }

@@ -23,14 +23,14 @@ describe('existing Amazon Logistics parcels', () => {
     render(<ParcelDetail
       parcel={{ id: 'amazon-parcel', carrier, trackingNumber: 'FR3000000001', label: 'Books',
         createdAt: '2026-09-10T12:00:00Z', syncStatus: 'error', syncError: 'Old provider failure',
-        trackingProvider: 'ParcelsApp', events: [] }}
+        trackingProvider: 'Ship24', events: [] }}
       onBack={vi.fn()} onRename={vi.fn()} onChangeCarrier={vi.fn()} onSetNotificationsMuted={vi.fn()}
       onRefresh={vi.fn()} onRestore={vi.fn()} onArchive={vi.fn()} onDelete={vi.fn()}
     />, { wrapper: servingGuides });
     expect(screen.getByRole('note')).toHaveTextContent('Amazon Logistics deliveries are usually tracked in Your Orders on Amazon');
     expect(pageLinks().map((link) => link.getAttribute('href')))
       .toEqual(['https://www.amazon.fr/gp/your-account/order-history', '/guides/amazon-order-tracking']);
-    expect(screen.queryByText('ParcelsApp')).not.toBeInTheDocument();
+    expect(screen.queryByText('Ship24')).not.toBeInTheDocument();
   });
 
   it('links no guide on a site that serves none', () => {

@@ -78,7 +78,7 @@ describe('a provider standing in while our own pacing refuses the parcel\'s carr
     run.direct.mockClear();
     run.direct.mockResolvedValue(directAnswer);
     run.universal.mockClear();
-    await run.router().fetch(parcel(routing, { tracking_provider: 'ParcelsApp' }), true).catch(() => undefined);
+    await run.router().fetch(parcel(routing, { tracking_provider: 'Ship24' }), true).catch(() => undefined);
     return { asked: run.direct.mock.calls.length > 0, directRetryAt: routing.direct_retry_at };
   }
 
@@ -109,7 +109,7 @@ describe('a provider standing in while our own pacing refuses the parcel\'s carr
     run.advance(HOUR);
     run.direct.mockClear();
     run.direct.mockResolvedValue({ ...directAnswer, sourceCarrierId: 'poste-italiane' });
-    await run.router().fetch(poste(routing, { tracking_provider: 'ParcelsApp' }), true).catch(() => undefined);
+    await run.router().fetch(poste(routing, { tracking_provider: 'Ship24' }), true).catch(() => undefined);
     expect(run.direct.mock.calls.length, `direct_retry_at left at ${String(routing.direct_retry_at)}`).toBe(1);
   });
 });

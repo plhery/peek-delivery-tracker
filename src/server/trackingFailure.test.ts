@@ -28,7 +28,7 @@ describe('public tracking failure codes', () => {
 
   it('tells sources that all answered without a scan from an outage', () => {
     expect(answeredWithoutNews({ jrt: { kind: 'no_history' }, Ship24: { kind: 'not_found' } })).toBe(true);
-    expect(answeredWithoutNews({ jrt: { kind: 'no_history' }, ParcelsApp: { kind: 'transport' } })).toBe(false);
+    expect(answeredWithoutNews({ jrt: { kind: 'no_history' }, Ordertracker: { kind: 'transport' } })).toBe(false);
     expect(answeredWithoutNews({ jrt: { kind: 'rate_limited' } })).toBe(false);
     expect(answeredWithoutNews({})).toBe(false);
     // A delivery partner refusing the number for its leg answered; the parcel's own carrier refusing it did not.

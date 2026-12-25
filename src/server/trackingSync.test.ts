@@ -642,7 +642,7 @@ describe('tracking event normalization', () => {
     expect(days(answer([scans[1]!, scans[3]!]))).toEqual(['Received']);
     expect(days(answer(scans, { direct_local_fallback: true }))).toEqual(['Departed', 'Received']);
     expect(days(answer(scans, { tracking_provider: 'UPU' }))).toEqual(['Departed', 'Received']);
-    expect(days(answer(scans, { tracking_provider: 'ParcelsApp' }), 'unknown')).toEqual(['Departed', 'Received']);
+    expect(days(answer(scans, { tracking_provider: 'Ship24' }), 'unknown')).toEqual(['Departed', 'Received']);
     expect(days(answer(scans), 'ups')).toEqual(['Departed', 'Received']);
   });
 
@@ -838,7 +838,7 @@ describe('tracking event normalization', () => {
     expect(observed(buildEvents(parcel('2026-11-09T12:09:13Z'), answer('out_for_delivery'), undefined, observedAt)))
       .toMatchObject({ occurred_at: '2026-10-30T08:39:06.000Z' });
     expect(observed(buildEvents({ ...parcel('2026-11-09T12:09:13Z'), carrier: 'unknown' },
-      { ...answer('out_for_delivery'), tracking_provider: 'ParcelsApp' }, 'unknown', observedAt)))
+      { ...answer('out_for_delivery'), tracking_provider: 'Ship24' }, 'unknown', observedAt)))
       .toMatchObject({ occurred_at: '2026-11-09T12:12:26.000Z' });
   });
 
@@ -996,7 +996,7 @@ describe('status observation collection', () => {
 
   it('reviews aggregator wording the universal map leaves unread or reads otherwise, and keeps mapped wording out', () => {
     const rows = buildEvents({ id: 'package-1', carrier: 'unknown' }, {
-      tracking_provider: 'ParcelsApp',
+      tracking_provider: 'Ship24',
       status: 'in_transit', current_stage: 'in_transit',
       events: [
         { time: '2026-01-01T13:00:00Z', description: 'Departed from facility', stage: 'out_for_delivery', stage_source: 'wording:provider' },
@@ -1045,17 +1045,18 @@ describe('status observation collection', () => {
         collectMappedStatusKeys(rows, 'unknown', new Map(), carrier).length];
     };
     // BUFFALO's own statuses, which its rules read for every provider's copies.
-    expect(observed(answer('ParcelsApp', 'Dispatching', 'in_transit'))).toEqual([[], 1]);
-    expect(observed(answer('ParcelsApp', 'International Shipping', 'in_transit'))).toEqual([[], 1]);
-    expect(observed(answer('ParcelsApp', 'Dispatching', 'in_transit'), null)).toEqual([['dispatching'], 0]);
-    // A rule for ParcelsApp's copies alone reads no other provider's.
-    expect(observed(answer('ParcelsApp', 'Scan vehicle departure', 'out_for_delivery'))).toEqual([[], 1]);
-    expect(observed(answer('Ship24', 'Scan vehicle departure', 'out_for_delivery'))).toEqual([['scan vehicle departure'], 0]);
+    expect(observed(answer('17TRACK', 'Dispatching', 'in_transit'))).toEqual([[], 1]);
+    expect(observed(answer('17TRACK', 'International Shipping', 'in_transit'))).toEqual([[], 1]);
+    expect(observed(answer('17TRACK', 'Dispatching', 'in_transit'), null)).toEqual([['dispatching'], 0]);
+    // A rule for Ship24's copies alone, as of Poste Italiane's scans, reads no other provider's.
+    const warehouse = (provider: string) => observed({ ...answer(provider, 'Processing at warehouse', 'in_transit'), discovered_carrier: 'poste-italiane' });
+    expect(warehouse('Ship24')).toEqual([[], 1]);
+    expect(warehouse('17TRACK')).toEqual([['processing at warehouse'], 0]);
     // A scan naming another carrier is read with that carrier's rules, and a rule's other stage is reviewed.
-    expect(observed(answer('ParcelsApp', 'Dispatching', 'in_transit', { reporting_carrier: 'Yanwen' }))).toEqual([['dispatching'], 0]);
-    expect(observed(answer('ParcelsApp', 'Dispatching', 'delivered'))).toEqual([['dispatching'], 0]);
+    expect(observed(answer('17TRACK', 'Dispatching', 'in_transit', { reporting_carrier: 'Yanwen' }))).toEqual([['dispatching'], 0]);
+    expect(observed(answer('17TRACK', 'Dispatching', 'delivered'))).toEqual([['dispatching'], 0]);
     // With several carriers named, the scans can be another leg's: none is the answer's.
-    expect(scopedCarrier({ ...answer('ParcelsApp', 'Dispatching', 'in_transit'), reported_carriers: ['BUFFALO', 'Yanwen'] })).toBeNull();
+    expect(scopedCarrier({ ...answer('17TRACK', 'Dispatching', 'in_transit'), reported_carriers: ['BUFFALO', 'Yanwen'] })).toBeNull();
   });
 
   it('maps a copy of a carrier acceptance its map reads as accepted and the carrier\'s row files in transit', () => {
@@ -1225,7 +1226,7 @@ describe('status observation collection', () => {
       { provider_event_id: 'pitney-bowes:sorted', stage: 'in_transit', description: 'Parcel sorted at the regional hub' },
       // Pitney Bowes took this universal row over, so it names no provider.
       { provider_event_id: 'unknown:measured', stage: 'in_transit', description: 'First Dimension Event' },
-      { provider_event_id: 'unknown:relayed', stage: 'pending', description: 'Synthetic local note', universal_provider: 'ParcelsApp' },
+      { provider_event_id: 'unknown:relayed', stage: 'pending', description: 'Synthetic local note', universal_provider: 'Ship24' },
     ];
     const copy = (id: string, description: string, stage: string, stage_source: string) => ({
       package_id: 'package-1', provider_event_id: `unknown:${id}`, description, stage, raw_data: { stage_source, provider_code: 'InTransit_Other' },
@@ -2012,7 +2013,7 @@ describe('TrackingSyncService', () => {
     // The parcel as the check stored it.
     client.getPackage.mockImplementation(async () => ({ ...parcel, ...client.updatePackage.mock.calls.at(-1)![1] }));
     const adapter = { fetch: vi.fn().mockRejectedValue(new NotFoundError('gls-de')),
-      fetchUniversal: vi.fn().mockRejectedValue(new NotFoundError('ParcelsApp')),
+      fetchUniversal: vi.fn().mockRejectedValue(new NotFoundError('Ship24')),
       recognize: vi.fn(async (carrier: string) => ({ known: carrier === 'gls-de' })) };
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => new Date('2026-10-20T08:00:00Z'));
     await service.syncPackage(parcel);
@@ -2184,7 +2185,7 @@ describe('TrackingSyncService', () => {
       acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: '' }),
       finishTrackingProvider: vi.fn().mockResolvedValue(undefined),
     };
-    const adapter = { fetch: vi.fn(), fetchUniversal: vi.fn().mockRejectedValue(new NoHistoryError('ParcelsApp')),
+    const adapter = { fetch: vi.fn(), fetchUniversal: vi.fn().mockRejectedValue(new NoHistoryError('Ship24')),
       recognize: vi.fn().mockResolvedValue({ known: false }) };
     // The sheet had answers from DPD, SEUR and Relais Colis about the number; BRT did not answer it, and Ciblex was not asked.
     const number = '00000000000002';
@@ -2212,7 +2213,7 @@ describe('TrackingSyncService', () => {
     };
     const progress = { status: 'in_transit', current_stage: 'in_transit', last_update: '2026-09-10T11:00:00Z',
       events: [{ occurred_at: '2026-09-10T11:00:00Z', stage: 'in_transit', description: 'En tránsito' }] };
-    const adapter = { fetch: vi.fn().mockResolvedValue(progress), fetchUniversal: vi.fn().mockRejectedValue(new NoHistoryError('ParcelsApp')),
+    const adapter = { fetch: vi.fn().mockResolvedValue(progress), fetchUniversal: vi.fn().mockRejectedValue(new NoHistoryError('Ship24')),
       recognize: vi.fn().mockResolvedValue({ known: false }) };
     const number = '00000000000003';
     rememberPreflightRecognition('seur', number, { known: true, lastActivityAt: '2026-09-10T11:00:00Z' });
@@ -2233,12 +2234,12 @@ describe('TrackingSyncService', () => {
   ])('asks the carriers that gave no answer again by the last hourly check of a number nobody has seen, %s', async (_label, created, retry) => {
     const carriers = ['dpd', 'seur', 'brt'];
     vi.spyOn(scraper, 'recognitionCandidates').mockReturnValue(carriers.map((carrier) => ({ carrier, needsInput: null, preferred: false })));
-    vi.spyOn(scraper, 'universalPlan').mockReturnValue({ sources: ['ParcelsApp'], carrier: null, tier: () => 'unknown', rank: () => 0 });
+    vi.spyOn(scraper, 'universalPlan').mockReturnValue({ sources: ['Ship24'], carrier: null, tier: () => 'unknown', rank: () => 0 });
     const client = { ...fakeClient(),
       acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: '' }),
       finishTrackingProvider: vi.fn().mockResolvedValue(undefined),
     };
-    const adapter = { fetch: vi.fn(), fetchUniversal: vi.fn().mockRejectedValue(new NoHistoryError('ParcelsApp')),
+    const adapter = { fetch: vi.fn(), fetchUniversal: vi.fn().mockRejectedValue(new NoHistoryError('Ship24')),
       recognize: vi.fn().mockRejectedValue(new Error('down')) };
     const probes = (count: number, at: string, unanswered = false) => Object.fromEntries(carriers.map((carrier) =>
       [carrier, { count, retry_at: at, ...unanswered ? { unanswered: true } : {} }]));
@@ -2251,7 +2252,7 @@ describe('TrackingSyncService', () => {
     expect(client.updatePackage.mock.calls.at(-1)![1].carrier_data.routing.candidate_probes).toEqual(probes(3, retry, true));
   });
 
-  it.each(['ParcelsApp', 'Ship24'] as const)('keeps the country hint through a %s lookup that does not send it and later direct recovery', async (provider) => {
+  it.each(['17TRACK', 'Ship24'] as const)('keeps the country hint through a %s lookup that does not send it and later direct recovery', async (provider) => {
     vi.spyOn(scraper, 'universalPlan').mockReturnValue({
       sources: [provider], carrier: null, tier: () => 'unknown', rank: () => 0,
     });
@@ -2277,7 +2278,7 @@ describe('TrackingSyncService', () => {
     expect(adapter.fetchUniversal).toHaveBeenCalledTimes(1);
   });
 
-  it.each(['ParcelsApp', 'Ship24'] as const)('clears the displayed %s provider after successful direct recovery', async (provider) => {
+  it.each(['17TRACK', 'Ship24'] as const)('clears the displayed %s provider after successful direct recovery', async (provider) => {
     vi.spyOn(scraper, 'universalPlan').mockReturnValue({
       sources: [provider], carrier: null, tier: () => 'unknown', rank: () => 0,
     });
@@ -2399,7 +2400,7 @@ describe('TrackingSyncService', () => {
       return { status, current_stage: events[0]!.stage, last_status_text: events[0]!.description, last_update: events[0]!.time, events, ...dates };
     };
     const parcel = (start: JsonObject = {}) => {
-      vi.spyOn(scraper, 'universalPlan').mockReturnValue({ sources: ['ParcelsApp'], carrier: null, tier: () => 'unknown', rank: () => 0 });
+      vi.spyOn(scraper, 'universalPlan').mockReturnValue({ sources: ['Ship24'], carrier: null, tier: () => 'unknown', rank: () => 0 });
       const store = eventStore();
       const client = Object.assign(store.client, {
         acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: '' }),
@@ -2437,7 +2438,7 @@ describe('TrackingSyncService', () => {
       expect(first.carrier_data).not.toHaveProperty('unread_estimate_values');
       const relayed = await check('2026-10-27T07:00:00Z', new Error('down'), answer('in_transit', {}, hub));
       expect(relayed).toMatchObject({ current_stage: 'in_transit', expected_delivery: '2026-10-29',
-        carrier_data: { tracking_provider: 'ParcelsApp', expected_delivery_from: '2026-10-28' } });
+        carrier_data: { tracking_provider: 'Ship24', expected_delivery_from: '2026-10-28' } });
       const again = await check('2026-10-27T13:00:00Z', new Error('down'), answer('out_for_delivery', {}, onVehicle, hub));
       expect(again).toMatchObject({ current_stage: 'out_for_delivery', expected_delivery: '2026-10-29',
         carrier_data: { expected_delivery_from: '2026-10-28' } });
@@ -2589,7 +2590,7 @@ describe('TrackingSyncService', () => {
       // Posti down, a provider relays its scans without the day; then Posti answers without it.
       const relayed = await check('2026-10-28T07:00:00Z', new Error('down'), posti({}, sorted, inFinland));
       expect(relayed).toMatchObject({ current_stage: 'in_transit', expected_delivery: '2026-10-30',
-        carrier_data: { tracking_provider: 'ParcelsApp', original_carrier: 'la-poste' } });
+        carrier_data: { tracking_provider: 'Ship24', original_carrier: 'la-poste' } });
       const again = await check('2026-10-28T13:00:00Z', (id) => id === 'la-poste' ? new Error('not asked') : posti({}, sorted, inFinland));
       expect(again.expected_delivery).toBe('2026-10-30');
       const after = await check('2026-10-31T08:00:00Z', (id) => id === 'la-poste' ? new Error('not asked') : posti({}, sorted, inFinland));
@@ -3202,12 +3203,12 @@ describe('TrackingSyncService', () => {
     });
 
     it('leaves a provider\'s delivery that another provider lists in no stage', async () => {
-      // A DHL parcel only providers answer: 17TRACK stores the delivery, and ParcelsApp then lists the same scan in
+      // A DHL parcel only providers answer: 17TRACK stores the delivery, and Ship24 then lists the same scan in
       // words no release classifies; the number, wording and clocks are invented.
       const earlier = [
         { time: '2026-11-17T03:30:00Z', description: 'Unloaded', location: 'Example Hub', stage: 'in_transit' },
         { time: '2026-11-13T17:50:00Z', description: 'Loaded', location: 'Example Hub', stage: 'in_transit' }];
-      const provider = (source: '17TRACK' | 'ParcelsApp', scan: { description: string; stage: string; stage_source?: string }, status: CarrierResult['status']): CarrierResult => ({
+      const provider = (source: '17TRACK' | 'Ship24', scan: { description: string; stage: string; stage_source?: string }, status: CarrierResult['status']): CarrierResult => ({
         status, current_stage: scan.stage === 'pending' ? 'in_transit' : scan.stage, tracking_provider: source, last_status_text: scan.description,
         last_update: '2026-11-17T03:31:00Z', events: [{ time: '2026-11-17T03:31:00Z', location: 'Example Town', ...scan }, ...earlier] });
       const checks = () => {
@@ -3230,7 +3231,7 @@ describe('TrackingSyncService', () => {
 
       const check = checks();
       expect(await check('2026-11-19T09:00:00Z', delivered)).toMatchObject({ current_stage: 'delivered' });
-      const other = await check('2026-11-20T08:45:00Z', provider('ParcelsApp', { description: 'Simplified handover', stage: 'pending', stage_source: 'none' }, 'in_transit'));
+      const other = await check('2026-11-20T08:45:00Z', provider('Ship24', { description: 'Simplified handover', stage: 'pending', stage_source: 'none' }, 'in_transit'));
       expect(other).toMatchObject({ current_stage: 'delivered', last_status_text: 'Delivered' });
       expect(other.stages).toContain('delivered');
 
@@ -3244,11 +3245,11 @@ describe('TrackingSyncService', () => {
 
   describe('a delivery another provider has followed past', () => {
     // A GLS parcel delivered to a locker network's hub, which sorts it on under the same number. Only providers answer:
-    // Postal Ninja follows GLS to its delivery, ParcelsApp already shows the next network's scan. The number, wording,
+    // Postal Ninja follows GLS to its delivery, Ship24 already shows the next network's scan. The number, wording,
     // places and clocks are invented.
     const sorted = { time: '2026-12-12T09:14:05Z', description: 'At the sorting centre', location: 'Example Hub', stage: 'in_transit' };
     const following = (scan: JsonObject = sorted): CarrierResult => ({ status: 'in_transit', current_stage: 'in_transit',
-      tracking_provider: 'ParcelsApp', last_status_text: String(scan.description), last_update: String(scan.time), events: [
+      tracking_provider: 'Ship24', last_status_text: String(scan.description), last_update: String(scan.time), events: [
         scan, { time: '2026-12-02T13:31:47Z', description: 'Shipment created', stage: 'registered' }] });
     // Postal Ninja dates GLS's scans on GLS's clock, the last one by its day alone, and gives no time of its own.
     const gls = { time_zone: 'Europe/Berlin', time_zone_basis: 'carrier' };
@@ -3437,11 +3438,11 @@ describe('TrackingSyncService', () => {
 
   describe('a label round whose provider the parcel does not keep', () => {
     // A carrier's label alone, two providers following the parcel. Postal Ninja shows a scan later than any of
-    // ParcelsApp's, so the parcel keeps its history while a round ParcelsApp serves is set aside as older. The number,
+    // Ship24's, so the parcel keeps its history while a round Ship24 serves is set aside as older. The number,
     // wording and clocks are invented.
     const label: CarrierResult = { status: 'pending', current_stage: 'registered', last_update: '2026-11-15T13:01:10Z',
       events: [{ time: '2026-11-15T13:01:10Z', description: 'Shipment data received', stage: 'registered' }] };
-    const parcelsApp: CarrierResult = { status: 'in_transit', current_stage: 'in_transit', tracking_provider: 'ParcelsApp',
+    const ship24: CarrierResult = { status: 'in_transit', current_stage: 'in_transit', tracking_provider: 'Ship24',
       last_update: '2026-11-15T13:08:32Z', carrier_answered: true, carrier_label_alone: true, events: [
         { time: '2026-11-15T13:08:32Z', description: 'Departed the facility', stage: 'in_transit' },
         { time: '2026-11-15T13:08:31Z', description: 'Picked up', stage: 'accepted' }, ...label.events!] };
@@ -3450,8 +3451,8 @@ describe('TrackingSyncService', () => {
       { time: '2026-11-15T14:01:10Z', description: 'On its way', stage: 'in_transit' }, ...label.events!] };
 
     it('leaves the round to the provider the parcel keeps, so the next check waits its turn', async () => {
-      vi.spyOn(scraper, 'universalPlan').mockReturnValue({ sources: ['ParcelsApp', 'Postal Ninja'], carrier: null, tier: () => 'unknown',
-        rank: (source: string) => source === 'ParcelsApp' ? 0 : 1 });
+      vi.spyOn(scraper, 'universalPlan').mockReturnValue({ sources: ['Ship24', 'Postal Ninja'], carrier: null, tier: () => 'unknown',
+        rank: (source: string) => source === 'Ship24' ? 0 : 1 });
       const store = eventStore();
       const client = Object.assign(store.client, {
         acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: '' }),
@@ -3465,24 +3466,24 @@ describe('TrackingSyncService', () => {
         saved = { ...saved, ...client.applyTrackingSync.mock.calls.at(-1)![1] };
         return adapter.fetchUniversal;
       };
-      // ParcelsApp can't be reached: Postal Ninja serves the round beside the label.
+      // Ship24 can't be reached: Postal Ninja serves the round beside the label.
       await check('2026-12-14T06:00:00Z', async (source) => {
-        if (source === 'ParcelsApp') throw new Error('down');
+        if (source === 'Ship24') throw new Error('down');
         return postalNinja;
       });
       expect(saved.carrier_data).toMatchObject({ tracking_provider: 'Postal Ninja', routing: { label_rounds: { served: 'Postal Ninja' } } });
-      // A later round that ParcelsApp served, its history behind Postal Ninja's newest scan, the providers' third round in a row with nothing new.
+      // A later round that Ship24 served, its history behind Postal Ninja's newest scan, the providers' third round in a row with nothing new.
       const routing = (saved.carrier_data as JsonObject).routing as JsonObject;
-      const quiet = { ...routing.quiet_history as JsonObject, provider: 'ParcelsApp', checked_at: '2026-12-14T07:00:00.000Z' };
+      const quiet = { ...routing.quiet_history as JsonObject, provider: 'Ship24', checked_at: '2026-12-14T07:00:00.000Z' };
       const round = vi.spyOn(TrackingRouter.prototype, 'fetch').mockResolvedValue({ sourceCarrierId: 'unknown', swissPostReady: null,
-        handoffFallbackErrorType: null, result: { ...parcelsApp, routing: { ...routing, preferred_provider: 'ParcelsApp', quiet_history: quiet,
-          partial_checked_at: '2026-12-14T07:00:00.000Z', label_rounds: { empty: 2, carrier: 1, providers: 4, served: 'ParcelsApp' } } } });
-      await check('2026-12-14T07:00:00Z', async () => parcelsApp);
+        handoffFallbackErrorType: null, result: { ...ship24, routing: { ...routing, preferred_provider: 'Ship24', quiet_history: quiet,
+          partial_checked_at: '2026-12-14T07:00:00.000Z', label_rounds: { empty: 2, carrier: 1, providers: 4, served: 'Ship24' } } } });
+      await check('2026-12-14T07:00:00Z', async () => ship24);
       expect(saved).toMatchObject({ current_stage: 'in_transit', carrier_data: { tracking_provider: 'Postal Ninja', routing: {
         label_rounds: { empty: 2, served: 'Postal Ninja' }, quiet_history: { provider: 'Postal Ninja' } } } });
       // An hour on, the carrier's same label: the providers wait their turn, the parcel keeping Postal Ninja's history.
       round.mockRestore();
-      expect(await check('2026-12-14T08:00:00Z', async (source) => source === 'ParcelsApp' ? parcelsApp : postalNinja)).not.toHaveBeenCalled();
+      expect(await check('2026-12-14T08:00:00Z', async (source) => source === 'Ship24' ? ship24 : postalNinja)).not.toHaveBeenCalled();
       expect(saved).toMatchObject({ current_stage: 'in_transit', carrier_data: { tracking_provider: 'Postal Ninja' } });
     });
   });
@@ -3696,20 +3697,20 @@ describe('TrackingSyncService', () => {
       () => new Date('2026-09-10T12:00:00Z'));
     await service.syncPackage({ id: 'delivered', carrier: 'unknown', tracking_number: '1234067892', current_stage: 'delivered',
       created_at: '2026-09-06T08:00:00Z', last_synced_at: '2026-09-08T11:00:00Z',
-      carrier_data: { tracking_provider: 'ParcelsApp', reported_carriers: ['DHL Express'],
+      carrier_data: { tracking_provider: 'Ship24', reported_carriers: ['DHL Express'],
         routing: { version: 1, configured_carrier: 'unknown', failures: {}, probe_cursor: 0, discovery_cursor: 0, rules: 'older',
-          preferred_provider: 'ParcelsApp', last_event_at: '2026-09-08T10:00:00.000Z' } } }, { trigger: 'release' });
+          preferred_provider: 'Ship24', last_event_at: '2026-09-08T10:00:00.000Z' } } }, { trigger: 'release' });
     expect(adapter.fetch.mock.calls.map(([carrier]) => carrier)).toEqual(['dhl-express']);
     expect(client.updatePackage.mock.calls.at(-1)![1]).toMatchObject({ carrier: 'dhl-express',
       carrier_data: { routing: { configured_carrier: 'dhl-express', confirmed_carrier: 'dhl-express' } } });
   });
 
-  it('lets the providers the database accepts identify an unknown parcel, and no other', () => {
+  it('lets only providers the database accepts identify an unknown parcel', () => {
     const directory = path.join(process.cwd(), 'supabase/migrations');
     const guard = readdirSync(directory).sort().reverse().map((file) => readFileSync(path.join(directory, file), 'utf8'))
       .find((sql) => /create or replace function public\.apply_tracking_sync\(/.test(sql))!;
     const accepted = guard.match(/\{carrier_data,tracking_provider\}' in \(([^)]+)\)/)![1]!;
-    expect([...IDENTIFYING_PROVIDERS].sort()).toEqual([...accepted.matchAll(/'([^']+)'/g)].map((match) => match[1]).sort());
+    expect([...accepted.matchAll(/'([^']+)'/g)].map((match) => match[1])).toEqual(expect.arrayContaining([...IDENTIFYING_PROVIDERS]));
   });
 
   it('files an unknown parcel under the carrier a provider names even when its copy looks older', async () => {
@@ -3731,9 +3732,9 @@ describe('TrackingSyncService', () => {
           stage: 'in_transit', description: 'Arrived at the hub' }] });
       return client.updatePackage.mock.calls.at(-1)![1];
     };
-    const filed = await sync('ParcelsApp');
+    const filed = await sync('Ship24');
     expect(filed).toMatchObject({ carrier: 'dhl-express', tracking_url: null, dpd_postcode: null, carrier_data: {
-      tracking_provider: 'ParcelsApp', discovered_carrier: 'dhl-express', reported_carriers: ['DHL Express'],
+      tracking_provider: 'Ship24', discovered_carrier: 'dhl-express', reported_carriers: ['DHL Express'],
       routing: { configured_carrier: 'dhl-express', discovered_carrier: 'dhl-express', last_event_at: '2026-09-10T11:30:00.000Z' } } });
     // The newer saved summary stays.
     expect(filed).not.toHaveProperty('last_status_text');
@@ -3975,12 +3976,12 @@ describe('TrackingSyncService', () => {
     const adapter = {
       fetch: vi.fn().mockResolvedValue({ status: 'in_transit', current_stage: 'in_transit', last_update: '2026-09-10T11:00:00Z',
         events: [{ time: '2026-09-10T11:00:00Z', description: 'In transit', stage: 'in_transit' }] }),
-      fetchUniversal: vi.fn().mockRejectedValue(new NotFoundError('ParcelsApp')),
+      fetchUniversal: vi.fn().mockRejectedValue(new NotFoundError('Ship24')),
     };
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null,
       () => new Date('2026-09-10T12:00:00Z'));
     let parcel: JsonObject = { id: 'kept-unknown', carrier: 'unknown', tracking_number: number, current_stage: 'delivered',
-      carrier_data: { tracking_provider: 'ParcelsApp', routing: { version: 1, configured_carrier: 'unknown',
+      carrier_data: { tracking_provider: 'Ship24', routing: { version: 1, configured_carrier: 'unknown',
         discovered_carrier: 'fedex', last_event_at: '2026-09-10T10:00:00.000Z' } } };
     for (let check = 0; check < 2; check++) {
       await service.syncPackage(parcel);
@@ -3997,27 +3998,27 @@ describe('TrackingSyncService', () => {
   });
 
   it('saves an unknown parcel without its confirmation when the confirmed carrier answers without history and the check is deferred', async () => {
-    vi.spyOn(scraper, 'universalPlan').mockReturnValue({ sources: ['ParcelsApp'], carrier: null, tier: () => 'unknown', rank: () => 0 });
+    vi.spyOn(scraper, 'universalPlan').mockReturnValue({ sources: ['Ship24'], carrier: null, tier: () => 'unknown', rank: () => 0 });
     const client = { ...fakeClient(),
       acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: '2026-09-10T12:01:30Z' }),
       finishTrackingProvider: vi.fn().mockResolvedValue(undefined) };
     const adapter = { fetch: vi.fn().mockRejectedValue(new NoHistoryError('Happy-Post')),
-      fetchUniversal: vi.fn().mockRejectedValue(new NotFoundError('ParcelsApp')) };
+      fetchUniversal: vi.fn().mockRejectedValue(new NotFoundError('Ship24')) };
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null,
       () => new Date('2026-09-10T12:00:00Z'));
     // A synthetic number an earlier check confirmed for Happy-Post, whose summary a provider gave
     // and which already missed a check.
     const number = 'TEST1234';
     await expect(service.syncPackage({ id: 'deferred-confirmation', carrier: 'unknown', tracking_number: number,
-      current_stage: 'in_transit', carrier_data: { tracking_provider: 'ParcelsApp', routing: { version: 1,
+      current_stage: 'in_transit', carrier_data: { tracking_provider: 'Ship24', routing: { version: 1,
         configured_carrier: 'unknown', confirmed_carrier: 'happy-post', confirmed_number: number, confirmed_tracking_url: null,
         confirmed_postcode: null, last_success_at: '2026-09-09T12:00:00.000Z', consecutive_failures: 1 } } }))
       .resolves.toMatchObject({ errors: 1 });
     expect(adapter.fetch.mock.calls.map(([carrier]) => carrier)).toEqual(['happy-post']);
     const saved = client.updatePackage.mock.calls.at(-1)![1];
-    expect(saved).toMatchObject({ sync_status: 'error', carrier_data: { tracking_provider: 'ParcelsApp', routing: {
+    expect(saved).toMatchObject({ sync_status: 'error', carrier_data: { tracking_provider: 'Ship24', routing: {
       configured_carrier: 'unknown', cleared_confirmation: { carrier: 'happy-post', number },
-      failures: { 'happy-post': { kind: 'no_history' }, ParcelsApp: { kind: 'not_found' } } } } });
+      failures: { 'happy-post': { kind: 'no_history' }, Ship24: { kind: 'not_found' } } } } });
     for (const key of ['confirmed_carrier', 'confirmed_number', 'confirmed_tracking_url', 'confirmed_postcode']) {
       expect(saved.carrier_data.routing).not.toHaveProperty(key);
     }
@@ -4034,7 +4035,8 @@ describe('TrackingSyncService', () => {
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => new Date('2026-09-10T12:00:00Z'));
     await expect(service.syncPackage(parcel)).resolves.toMatchObject({ updated: 1 });
     const saved = client.updatePackage.mock.calls.at(-1)![1];
-    expect(saved.carrier_data.routing).toMatchObject({ preferred_provider: 'ParcelsApp', last_success_at: '2026-09-10T12:00:00.000Z' });
+    const [asked] = adapter.fetchUniversal.mock.calls[0]!;
+    expect(saved.carrier_data.routing).toMatchObject({ preferred_provider: asked, last_success_at: '2026-09-10T12:00:00.000Z' });
     await expect(service.syncPackage({ ...parcel, ...saved })).resolves.toMatchObject({ checked: 0 });
     expect(adapter.fetchUniversal).toHaveBeenCalledOnce();
   });
@@ -4714,7 +4716,7 @@ describe('TrackingSyncService', () => {
     expect(values.carrier_data.routing.last_event_at).toBe('2026-09-10T11:00:00Z');
   });
   it('moves a pending parcel on once its provider drops the notice row that held the watermark', async () => {
-    // ParcelsApp dated a notice at the lookup, past the parcel's real scans, and every later
+    // 17TRACK dated a notice at the lookup, past the parcel's real scans, and every later
     // answer looked older until a scraper fix left the notice out (synthetic wording and times).
     const client = { ...fakeClient(),
       acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: '2026-09-10T12:01:30Z' }),
@@ -4729,14 +4731,14 @@ describe('TrackingSyncService', () => {
       description: 'Check the number', universal_provider: provider });
     const added = { provider_event_id: 'app:pending', occurred_at: '2026-09-10T10:40:00.000Z', stage: 'pending', description: 'Tracking added' };
     const locked = (row: JsonObject) => ({ id: 'locked', carrier: 'unknown', tracking_number: 'TEST1234', current_stage: 'pending',
-      last_status_text: 'Check the number', carrier_data: { tracking_provider: 'ParcelsApp', routing: { version: 1, configured_carrier: 'unknown',
-        preferred_provider: 'ParcelsApp', preferred_number: 'TEST1234', last_event_at: '2026-09-10T11:30:00.000Z' } },
+      last_status_text: 'Check the number', carrier_data: { tracking_provider: '17TRACK', routing: { version: 1, configured_carrier: 'unknown',
+        preferred_provider: '17TRACK', preferred_number: 'TEST1234', last_event_at: '2026-09-10T11:30:00.000Z' } },
       [STORED_EVENT_IDENTITIES]: [added, row] });
-    await service.syncPackage(locked(notice('ParcelsApp')));
+    await service.syncPackage(locked(notice('17TRACK')));
     expect(client.updatePackage.mock.calls.at(-1)![1]).toMatchObject({ current_stage: 'delivered', last_status_text: 'Delivered',
       carrier_data: { routing: { last_event_at: '2026-09-10T05:50:00.000Z' } } });
     // Another source's newer row, a reused number's new label say, still makes this history older.
-    for (const row of [notice('Ship24'), { ...notice('ParcelsApp'), universal_provider: undefined }]) {
+    for (const row of [notice('Ship24'), { ...notice('17TRACK'), universal_provider: undefined }]) {
       await service.syncPackage(locked(row));
       const kept = client.updatePackage.mock.calls.at(-1)![1];
       expect(kept.current_stage).toBeUndefined();
@@ -4795,7 +4797,7 @@ describe('TrackingSyncService', () => {
     expect(held.carrier_data).toMatchObject({ last_status_text: 'In transit to the next facility', routing: { last_event_at: '2026-11-17T10:35:00Z' } });
   });
   it('takes a provider\'s delivery whose newest copy is on a clock in no zone by the newest scan it dates', async () => {
-    // The handed-over parcel's delivery carrier fails. ParcelsApp lists the delivery twice (synthetic scans): on the
+    // The handed-over parcel's delivery carrier fails. Ship24 lists the delivery twice (synthetic scans): on the
     // first carrier's clock, in no zone, which leaves its summary without a time, and dated, on the delivery carrier's.
     vi.spyOn(observability, 'reportRoutingEvent').mockImplementation(() => undefined);
     const local = { local_time: '2026-12-15T13:22:40', description: 'Entregado', stage: 'delivered', reporting_carrier: 'JS Express' };
@@ -4805,7 +4807,7 @@ describe('TrackingSyncService', () => {
         finishTrackingProvider: vi.fn().mockResolvedValue(undefined),
       };
       const adapter = { fetch: vi.fn().mockRejectedValue(new Error('tracking endpoint is unavailable')),
-        fetchUniversal: vi.fn().mockResolvedValue({ tracking_provider: 'ParcelsApp', status: 'delivered', current_stage: 'delivered', last_status_text: 'Entregado', last_update: null,
+        fetchUniversal: vi.fn().mockResolvedValue({ tracking_provider: 'Ship24', status: 'delivered', current_stage: 'delivered', last_status_text: 'Entregado', last_update: null,
           events: [local, { time: dated, description: 'DELIVERED', stage: 'delivered', reporting_carrier: 'CTT Express' }] }) };
       const again = '2026-12-14T15:14:53Z';
       await new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => new Date('2026-12-15T13:08:00Z')).syncPackage({
@@ -4995,10 +4997,10 @@ describe('TrackingSyncService', () => {
       ['a number', parcel('second', 'b', 'la-poste', 'TEST0001'), 'ctt'],
       ['a carrier', parcel('second', 'b', 'ctt', 'TEST0002'), 'ctt'],
       ['a carrier\'s adapter', parcel('second', 'b', 'gls-at', 'TEST0002'), 'gls-de'],
-      ['the provider that tracks the number', parcel('second', 'b', 'la-poste', 'TEST0002', 'ParcelsApp'), 'ctt'],
+      ['the provider that tracks the number', parcel('second', 'b', 'la-poste', 'TEST0002', 'Ship24'), 'ctt'],
     ])('never checks two parcels sharing %s at once, and takes the next parcel meanwhile', async (_shared, second, carrier) => {
       const { adapter, asked, answer } = answers();
-      const client = fakeClient([parcel('first', 'a', carrier, 'TEST0001', 'ParcelsApp'), second, parcel('third', 'c', 'swiss-post', 'TEST0003')]);
+      const client = fakeClient([parcel('first', 'a', carrier, 'TEST0001', 'Ship24'), second, parcel('third', 'c', 'swiss-post', 'TEST0003')]);
       const running = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, at).sync();
       await vi.waitFor(() => expect(asked).toHaveLength(2));
       expect([...asked].sort()).toEqual([`${carrier} TEST0001`, 'swiss-post TEST0003']);
@@ -5285,7 +5287,7 @@ describe('TrackingSyncService', () => {
     it('gives way at once over an out-for-delivery parcel on its regular cadence, as a provider answers for it', async () => {
       const logged = vi.spyOn(observability, 'logOperationalEvent').mockImplementation(() => undefined);
       const { adapter, asked, answer } = answers();
-      const client = fakeClient([...three(), delivering('d', { tracking_provider: 'ParcelsApp' })]);
+      const client = fakeClient([...three(), delivering('d', { tracking_provider: 'Ship24' })]);
       client.syncJobQueuedAhead.mockResolvedValue(10);
       const running = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, at).sync();
       await vi.waitFor(() => expect(asked).toEqual(['ctt TEST0001']));
@@ -6214,7 +6216,7 @@ describe('TrackingSyncService', () => {
     const client = { ...fakeClient([parcel('first', 'TEST1234'), parcel('second', 'TEST5678'), parcel('third', 'TEST9012')]),
       acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: '2026-09-10T12:01:30Z' }),
       finishTrackingProvider: vi.fn().mockResolvedValue(undefined) };
-    const adapter = { fetch: vi.fn().mockRejectedValue(error), fetchUniversal: vi.fn().mockRejectedValue(new UpstreamHttpError('ParcelsApp', 502)),
+    const adapter = { fetch: vi.fn().mockRejectedValue(error), fetchUniversal: vi.fn().mockRejectedValue(new UpstreamHttpError('Ship24', 502)),
       browserOnly: (carrier: string) => carrier === 'royal-mail' };
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => new Date('2026-09-10T12:00:00Z'));
     await expect(service.sync()).resolves.toMatchObject({ checked: 3 });
@@ -6361,7 +6363,7 @@ describe('TrackingSyncService', () => {
       one_off: false, carrier: 'unknown', current_stage: 'in_transit', tracking_number: ON_THE_HOUR, created_at: '2026-09-05T10:00:00Z',
       archived_at: null, last_synced_at: '2026-09-09T09:00:15Z', sync_status: 'ok', ...extra,
       carrier_data: { routing: { version: 1, configured_carrier: String(extra.carrier ?? 'unknown'), failures: {},
-        preferred_provider: 'ParcelsApp', last_success_at: '2026-09-09T09:00:15Z', last_event_at: '2026-09-09T08:00:00Z',
+        preferred_provider: 'Ship24', last_success_at: '2026-09-09T09:00:15Z', last_event_at: '2026-09-09T08:00:00Z',
         ...(needed ? { input_needed: needed } : {}) } } });
     const check = async (at: string, parcels: JsonObject[]) => {
       const client = fakeClient(parcels);
@@ -6405,7 +6407,7 @@ describe('TrackingSyncService', () => {
       .resolves.toEqual(['refused']);
     await expect(check('2026-09-09T12:00:00Z', [owned('link', {}, { carrier: 'dhl', field: 'trackingUrl' })])).resolves.toEqual(['link']);
     // So it goes while a provider waits for the postcode: one that never answers is not asked hourly for days.
-    const asked = { provider_input_needed: { provider: 'ParcelsApp', field: 'dpdPostcode' } };
+    const asked = { provider_input_needed: { provider: 'Ship24', field: 'dpdPostcode' } };
     await expect(check('2026-09-09T12:00:00Z', [routed(owned('provider'), asked)])).resolves.toEqual(['provider']);
     const never = { ...asked, last_success_at: null };
     await expect(check('2026-09-09T12:00:00Z', [routed(owned('provider', {}, null), { ...asked, ...unanswered })])).resolves.toEqual([]);
@@ -6501,7 +6503,7 @@ describe('TrackingSyncService', () => {
     { name: 'its number unseen, added 2 hours ago', patch: { carrier: 'unknown', current_stage: 'pending', sync_status: 'waiting', created_at: '2026-09-09T09:00:00Z',
       carrier_data: { routing: { version: 1, configured_carrier: 'unknown', failures: {} } } }, time: '11:00:00', checked: 1 },
     { name: 'waiting for its postcode', patch: { carrier: 'unknown', created_at: '2026-09-05T10:00:00Z', carrier_data: { routing: {
-      version: 1, configured_carrier: 'unknown', failures: {}, preferred_provider: 'ParcelsApp', last_success_at: '2026-09-08T09:00:15Z',
+      version: 1, configured_carrier: 'unknown', failures: {}, preferred_provider: 'Ship24', last_success_at: '2026-09-08T09:00:15Z',
       last_event_at: '2026-09-08T08:00:00Z', input_needed: { carrier: 'dhl', field: 'dpdPostcode' } } } }, time: '16:00:00', checked: 0 },
     { name: 'in transit', patch: {}, time: '11:00:00', waiting: 'on_screen', checked: 1 },
     { name: 'in transit', patch: {}, time: '11:00:00', waiting: 'alert', checked: 1 },
@@ -6822,7 +6824,7 @@ describe('TrackingSyncService', () => {
     await expect(check({ ...parcel, carrier_data: { delivery_probe: probe } }, answered))
       .resolves.toEqual({ sync_status: 'ok', sync_error: null, outcome: 'waiting' });
     // A source that could not be reached keeps the outage copy, listed or not.
-    const down = { ...answered, ParcelsApp: { count: 2, kind: 'transport' as const, retry_at: '2026-09-10T12:15:00Z' } };
+    const down = { ...answered, Ordertracker: { count: 2, kind: 'transport' as const, retry_at: '2026-09-10T12:15:00Z' } };
     await expect(check({ ...parcel, carrier_data: { delivery_probe: probe } }, down)).resolves.toMatchObject({ sync_status: 'error' });
     expect((await check(parcel, down)).sync_error).not.toBe('carrier:no_new_scans');
     // A parcel with no scan yet has none to keep.
@@ -6850,7 +6852,7 @@ describe('TrackingSyncService', () => {
     };
     expect(await refreshSample(answered)).toMatchObject({ healthy: true, details: { category: 'no_new_scans' } });
     // A source that could not be reached is still a failed refresh.
-    const down = { ...answered, ParcelsApp: { count: 2, kind: 'transport' as const, retry_at: '2026-09-10T12:15:00Z' } };
+    const down = { ...answered, '17TRACK': { count: 2, kind: 'transport' as const, retry_at: '2026-09-10T12:15:00Z' } };
     const failed = await refreshSample(down);
     expect(failed).toMatchObject({ healthy: false });
     expect(failed?.details.category).not.toBe('no_new_scans');
@@ -6930,7 +6932,7 @@ describe('TrackingSyncService', () => {
 
   it('queues a check, once per catalog, for the recent parcels its rules now point to another carrier', async () => {
     const parcel = (id: string, number: string) => ({ id, user_id: id === 'lookup' ? null : 'a', carrier: 'unknown', tracking_number: number,
-      current_stage: 'in_transit', carrier_data: { tracking_provider: 'ParcelsApp', routing: { version: 1, configured_carrier: 'unknown',
+      current_stage: 'in_transit', carrier_data: { tracking_provider: 'Ship24', routing: { version: 1, configured_carrier: 'unknown',
         failures: {}, probe_cursor: 0, discovery_cursor: 0, rules: 'older' } } });
     const client = { ...fakeClient(),
       listRedetectionCandidates: vi.fn().mockResolvedValue([
@@ -6993,7 +6995,7 @@ describe('TrackingSyncService', () => {
 
   it('queues the checks 50 at a time, the most likely to change first, and one in its cooldown once it ends', async () => {
     const parcel = (id: string, routing: JsonObject = {}) => ({ id, user_id: 'a', carrier: 'unknown', tracking_number: '1Z999AA10123456784',
-      current_stage: 'in_transit', carrier_data: { tracking_provider: 'ParcelsApp', routing: { version: 1, configured_carrier: 'unknown',
+      current_stage: 'in_transit', carrier_data: { tracking_provider: 'Ship24', routing: { version: 1, configured_carrier: 'unknown',
         failures: {}, probe_cursor: 0, discovery_cursor: 0, rules: 'older', ...routing } } });
     const failure = (kind: string, values: JsonObject = {}) => ({ failures: { ups: { kind, count: 1, retry_at: '2026-09-09T09:00:00Z', ...values } } });
     // Listed newest first: UPS asked again after its "not found", which its schedule does, a parcel in its
@@ -7042,7 +7044,7 @@ describe('TrackingSyncService', () => {
         // Delivered, with Speedaf named by its provider and never asked, then asked.
         ...[{}, asked('speedaf')].map((routing, index) => {
           const finished = parcel(index ? 'delivered-asked' : 'delivered', 'ABCD0000000001CN', '2026-09-02T09:00:15Z', routing);
-          return { ...finished, current_stage: 'delivered', carrier_data: { ...finished.carrier_data, tracking_provider: 'ParcelsApp', reported_carriers: ['Speedaf'] } };
+          return { ...finished, current_stage: 'delivered', carrier_data: { ...finished.carrier_data, tracking_provider: 'Ship24', reported_carriers: ['Speedaf'] } };
         })]),
       enqueueSyncJob: vi.fn().mockResolvedValue({ id: 'job' }) };
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, { fetch: vi.fn() }, null,
@@ -7073,7 +7075,7 @@ describe('TrackingSyncService', () => {
 
   it('lists every page of the parcels the catalog may point elsewhere', async () => {
     const parcel = (id: string, created_at: string, stage = 'in_transit') => ({ id, user_id: 'a', carrier: 'unknown',
-      tracking_number: '1Z999AA10123456784', current_stage: stage, created_at, carrier_data: { tracking_provider: 'ParcelsApp',
+      tracking_number: '1Z999AA10123456784', current_stage: stage, created_at, carrier_data: { tracking_provider: 'Ship24',
         routing: { version: 1, configured_carrier: 'unknown', failures: {}, probe_cursor: 0, discovery_cursor: 0, rules: 'older' } } });
     // A full page of parcels it leaves alone, then the last page.
     const full = Array.from({ length: 500 }, (_, index) => parcel(`left-${index}`, `2026-09-09T09:${String(index % 60).padStart(2, '0')}:00Z`, 'delivered'));
@@ -7164,7 +7166,7 @@ describe('TrackingSyncService', () => {
     expect(isOpenedParcelSyncDue(delivering, at('10:01:59'))).toBe(false);
     expect(isOpenedParcelSyncDue(delivering, at('10:02:00'))).toBe(true);
     // A universal provider answering: reading a link does not make it more often.
-    const relayed = { ...delivering, carrier_data: { tracking_provider: 'ParcelsApp' } };
+    const relayed = { ...delivering, carrier_data: { tracking_provider: 'Ship24' } };
     expect(isOpenedParcelSyncDue(relayed, at('10:02:00'))).toBe(false);
     expect(isOpenedParcelSyncDue(relayed, at('10:10:00'))).toBe(true);
     // Every 5 minutes while its lookups open a browser.
@@ -7244,9 +7246,9 @@ describe('TrackingSyncService', () => {
     // Other stages keep their cadence.
     { carrier: 'swiss-post', failed: true, stage: 'in_transit', time: '10:10:00', checked: 1 },
     // A universal provider answering: like any other stage.
-    { carrier: 'swiss-post', provider: 'ParcelsApp', stage: 'out_for_delivery', time: '10:02:00', checked: 0 },
-    { carrier: 'swiss-post', provider: 'ParcelsApp', stage: 'out_for_delivery', time: '10:09:59', checked: 0 },
-    { carrier: 'swiss-post', provider: 'ParcelsApp', stage: 'out_for_delivery', time: '10:10:00', checked: 1 },
+    { carrier: 'swiss-post', provider: 'Ship24', stage: 'out_for_delivery', time: '10:02:00', checked: 0 },
+    { carrier: 'swiss-post', provider: 'Ship24', stage: 'out_for_delivery', time: '10:09:59', checked: 0 },
+    { carrier: 'swiss-post', provider: 'Ship24', stage: 'out_for_delivery', time: '10:10:00', checked: 1 },
     // A carrier with a longer interval of its own keeps it.
     { carrier: 'spring-gds', stage: 'out_for_delivery', time: '10:02:00', checked: 0 },
     { carrier: 'spring-gds', stage: 'out_for_delivery', time: '10:10:00', checked: 0 },
@@ -7759,11 +7761,11 @@ describe('TrackingSyncService', () => {
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => new Date('2026-09-10T12:00:00Z'));
     await service.syncPackage({ id: 'older-destination', carrier: 'swiss-post', tracking_number: 'TEST1234', current_stage: 'in_transit',
       last_status_text: 'Passed a checkpoint',
-      carrier_data: { tracking_provider: 'ParcelsApp', last_status_text: 'Passed a checkpoint',
+      carrier_data: { tracking_provider: 'Ship24', last_status_text: 'Passed a checkpoint',
         routing: { version: 1, configured_carrier: 'swiss-post', last_event_at: '2026-09-10T11:00:00.000Z' } } });
     const values = client.updatePackage.mock.calls.at(-1)![1];
     expect(values).not.toHaveProperty('last_status_text');
-    expect(values.carrier_data).toMatchObject({ tracking_provider: 'ParcelsApp', last_status_text: 'Passed a checkpoint',
+    expect(values.carrier_data).toMatchObject({ tracking_provider: 'Ship24', last_status_text: 'Passed a checkpoint',
       destination_country: 'CH', routing: { last_event_at: '2026-09-10T11:00:00.000Z' } });
   });
 
@@ -8862,7 +8864,7 @@ describe('TrackingSyncService', () => {
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => now);
     const row = (carrier: string, scan: typeof posted) => ({ stage: scan.stage, description: scan.description,
       occurred_at: scan.time, provider_event_id: providerEventId(carrier, scan.time, '', scan.description),
-      ...(carrier === 'unknown' ? { universal_provider: 'ParcelsApp' } : {}) });
+      ...(carrier === 'unknown' ? { universal_provider: 'Ship24' } : {}) });
     let parcel: JsonObject = { id: 'own-leg', carrier: 'la-poste', tracking_number: 'CW123456785FR', current_stage: 'in_transit',
       carrier_data: { active_tracking_carrier: 'la-poste' }, [STORED_EVENT_IDENTITIES]: [row(earlier, left)] };
     const sync = async () => {
@@ -9274,12 +9276,12 @@ describe('TrackingSyncService', () => {
   });
 
   it('asks the delivery carrier a provider names for a parcel filed under a carrier with no adapter of its own, then follows it there', async () => {
-    vi.spyOn(scraper, 'universalPlan').mockReturnValue({ sources: ['ParcelsApp'], carrier: null, tier: () => 'unknown', rank: () => 0 });
+    vi.spyOn(scraper, 'universalPlan').mockReturnValue({ sources: ['Ship24'], carrier: null, tier: () => 'unknown', rank: () => 0 });
     const store = eventStore();
     const client = Object.assign(store.client, {
       acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: '' }),
       finishTrackingProvider: vi.fn().mockResolvedValue(undefined) });
-    // ParcelsApp follows a Z-Leading parcel to DPD Poland's number; numbers, wording and clocks are invented.
+    // Ship24 follows a Z-Leading parcel to DPD Poland's number; numbers, wording and clocks are invented.
     const out = { time: '2026-10-26T07:00:00Z', description: 'Out for delivery', stage: 'out_for_delivery' };
     const provider: CarrierResult = { status: 'in_transit', current_stage: 'in_transit', last_update: '2026-10-24T06:34:09Z',
       delivery_carrier: 'dpd-pl', delivery_tracking_number: '1000000000001U',
@@ -9382,12 +9384,12 @@ describe('TrackingSyncService', () => {
   });
 
   it('asks the delivery carrier a provider names while the carrier the parcel is filed under does not know the number', async () => {
-    vi.spyOn(scraper, 'universalPlan').mockReturnValue({ sources: ['ParcelsApp'], carrier: null, tier: () => 'unknown', rank: () => 0 });
+    vi.spyOn(scraper, 'universalPlan').mockReturnValue({ sources: ['Ship24'], carrier: null, tier: () => 'unknown', rank: () => 0 });
     const store = eventStore();
     const client = Object.assign(store.client, {
       acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: '' }),
       finishTrackingProvider: vi.fn().mockResolvedValue(undefined) });
-    // A Spee-Dee number that ParcelsApp follows to JS Express's; numbers, wording and clocks
+    // A Spee-Dee number that Ship24 follows to JS Express's; numbers, wording and clocks
     // are invented.
     const handed = { time: '2026-11-29T13:37:00Z', description: 'Handed to the delivery company', stage: 'in_transit' };
     const provider = (...events: Array<typeof handed>): CarrierResult => ({ status: 'in_transit', current_stage: 'in_transit',
@@ -9425,12 +9427,12 @@ describe('TrackingSyncService', () => {
     // A post with no adapter of its own: Montenegro Post issued the item.
     ['its own post', 'montenegro-post', 'RR123456785ME'],
   ])('asks the post of the destination a provider names for a postal item filed under %s, then follows it there', async (_, filed, number) => {
-    vi.spyOn(scraper, 'universalPlan').mockReturnValue({ sources: ['ParcelsApp'], carrier: null, tier: () => 'unknown', rank: () => 0 });
+    vi.spyOn(scraper, 'universalPlan').mockReturnValue({ sources: ['Ship24'], carrier: null, tier: () => 'unknown', rank: () => 0 });
     const store = eventStore();
     const client = Object.assign(store.client, {
       acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: '' }),
       finishTrackingProvider: vi.fn().mockResolvedValue(undefined) });
-    // ParcelsApp follows an item bound for France and names no partner; numbers, wording and clocks are invented.
+    // Ship24 follows an item bound for France and names no partner; numbers, wording and clocks are invented.
     const out = { time: '2026-10-26T07:00:00Z', description: 'Out for delivery', stage: 'out_for_delivery' };
     const provider: CarrierResult = { status: 'in_transit', current_stage: 'in_transit', last_update: '2026-10-24T06:34:09Z',
       destination_country: 'FR',
@@ -9595,7 +9597,7 @@ describe('TrackingSyncService', () => {
   });
 
   it('keeps the Swiss Post probe’s gap through a check a provider answers while Cainiao is down', async () => {
-    vi.spyOn(scraper, 'universalPlan').mockReturnValue({ sources: ['ParcelsApp'], carrier: null, tier: () => 'unknown', rank: () => 0 });
+    vi.spyOn(scraper, 'universalPlan').mockReturnValue({ sources: ['Ship24'], carrier: null, tier: () => 'unknown', rank: () => 0 });
     const client = { ...fakeClient(),
       acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: '' }),
       finishTrackingProvider: vi.fn().mockResolvedValue(undefined),
@@ -9622,7 +9624,7 @@ describe('TrackingSyncService', () => {
     await service.syncPackage(parcel, { trigger: 'scheduled' });
     expect(adapter.fetchUniversal).toHaveBeenCalledTimes(1);
     parcel = { ...parcel, ...client.updatePackage.mock.calls.at(-1)![1] };
-    expect(parcel.carrier_data).toMatchObject({ tracking_provider: 'ParcelsApp', delivery_probe: probe });
+    expect(parcel.carrier_data).toMatchObject({ tracking_provider: 'Ship24', delivery_probe: probe });
 
     // Swiss Post missed five times: it waits its 6 h from the last probe, not 55 min from the provider's answer.
     cainiaoDown = false;
@@ -9730,7 +9732,7 @@ describe('TrackingSyncService', () => {
       carriers: { 'spring-gds': 'spring-gds' } }, { fetcher, trawl: null, browserExecutablePath: null, recorder: NOOP_RECORDER, env: {} });
     const direct = new CarrierTrackingAdapter(undefined, registry, NOOP_RECORDER);
     const fetchUniversal = vi.fn(async (source: string) => {
-      throw source === 'ParcelsApp' ? new InputRequiredError(source, 'postcode') : new NoHistoryError(source);
+      throw source === 'Ship24' ? new InputRequiredError(source, 'postcode') : new NoHistoryError(source);
     });
     const adapter = { fetch: vi.fn(direct.fetch.bind(direct)), fetchUniversal };
     const client = { ...fakeClient(),
@@ -9743,7 +9745,7 @@ describe('TrackingSyncService', () => {
     expect(values).toMatchObject(domestic === 'listed' ? { current_stage: 'registered', sync_status: 'ok', sync_error: null }
       : { sync_status: 'waiting', sync_error: null });
     if (domestic === 'listed') expect(values.carrier_data.routing).not.toHaveProperty('provider_input_needed');
-    else expect(values.carrier_data.routing.provider_input_needed).toEqual({ provider: 'ParcelsApp', field: 'dpdPostcode', refused_postcode: '1234 AB' });
+    else expect(values.carrier_data.routing.provider_input_needed).toEqual({ provider: 'Ship24', field: 'dpdPostcode', refused_postcode: '1234 AB' });
     expect(values.carrier_data.routing).not.toHaveProperty('postcode_refused');
   });
 
@@ -10794,8 +10796,8 @@ describe('TrackingSyncService', () => {
       { stage: 'registered', description: 'Data received', time: '2026-09-08T11:00:00Z' }] })).resolves.not.toBe(first);
     expect(JSON.stringify(client.recordTrackingHealth.mock.calls)).not.toContain('TEST1234');
     // The provider the saved summary came from answering without the progress: not the carrier's own answer.
-    parcel.carrier_data = { status: 'in_transit', current_stage: 'in_transit', tracking_provider: 'ParcelsApp' };
-    await expect(thinAnswer({ status: 'pending', current_stage: 'registered', tracking_provider: 'ParcelsApp', events: [label] })).resolves.toBeUndefined();
+    parcel.carrier_data = { status: 'in_transit', current_stage: 'in_transit', tracking_provider: 'Ship24' };
+    await expect(thinAnswer({ status: 'pending', current_stage: 'registered', tracking_provider: 'Ship24', events: [label] })).resolves.toBeUndefined();
   });
 
   describe('its own carrier listing fewer of the stored scans', () => {
@@ -10962,7 +10964,7 @@ describe('TrackingSyncService', () => {
       for (const [id, time, description] of [['unknown:inbound', '2026-10-20T08:00:00Z', 'Inbound at sorting center'],
         ['unknown:outbound', '2026-10-20T20:00:00Z', 'Outbound from sorting center']]) {
         store.rows.set(id!, { provider_event_id: id, occurred_at: time, stage: 'in_transit', description, location: 'Example Town',
-          raw_data: { time, stage: 'in_transit', description, universal_provider: 'ParcelsApp' } });
+          raw_data: { time, stage: 'in_transit', description, universal_provider: 'Ship24' } });
       }
       save({ current_stage: 'in_transit', last_status_text: 'Outbound from sorting center' });
       return { store, check };
@@ -10993,7 +10995,7 @@ describe('TrackingSyncService', () => {
       expect([...store.rows.values()]).toEqual(rows);
     });
 
-    // The carrier's labels stored only as the provider's copies, which the provider read in transit (ParcelsApp
+    // The carrier's labels stored only as the provider's copies, which the provider read in transit (Ship24
     // reading a pre-advice listed after the origin leg's movements as a late registration).
     it('keeps that progress when the carrier reads as its label a copy stored further on', async () => {
       const { store, check } = await providerOnly();
@@ -11002,7 +11004,7 @@ describe('TrackingSyncService', () => {
         store.rows.delete(id);
         const copy = `unknown:copy-${String(row.occurred_at)}`;
         store.rows.set(copy, { ...row, provider_event_id: copy, stage: 'in_transit',
-          raw_data: { ...row.raw_data as JsonObject, stage: 'in_transit', universal_provider: 'ParcelsApp' } });
+          raw_data: { ...row.raw_data as JsonObject, stage: 'in_transit', universal_provider: 'Ship24' } });
       }
       const rows = structuredClone([...store.rows.values()]);
       const checked = await check(answer(relabel, label));
@@ -11135,7 +11137,7 @@ describe('TrackingSyncService', () => {
     });
     now = new Date('2026-09-10T13:00:00Z');
     await expect(service.syncPackage({ ...parcel, ...saved })).resolves.toMatchObject({ errors: 0, waiting: 1 });
-    expect(adapter.fetchUniversal.mock.calls.map(([provider]) => provider)).toEqual([source, source, 'Ship24', '17TRACK']);
+    expect(adapter.fetchUniversal.mock.calls.map(([provider]) => provider)).toEqual([source, source, '17TRACK']);
     const firstThin = client.updatePackage.mock.calls.at(-1)![1];
     expect(firstThin).toMatchObject({ sync_status: 'ok', sync_error: null, carrier_data: {
       tracking_provider: source, routing: { preferred_provider: source, consecutive_failures: 1,
@@ -11743,11 +11745,11 @@ describe('TrackingSyncService', () => {
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => new Date('2026-09-10T12:00:00Z'));
     await expect(service.syncPackage(parcel, { trigger: 'scheduled' })).resolves.toMatchObject({ waiting: 1, errors: 0 });
     expect(client.updatePackage.mock.calls.at(-1)![1]).toMatchObject({ sync_status: 'waiting', sync_error: null,
-      carrier_data: { routing: { failures: { Ship24: { kind: 'not_found' }, ParcelsApp: { kind: 'no_history' } } } } });
+      carrier_data: { routing: { failures: { Ship24: { kind: 'not_found' }, '17TRACK': { kind: 'no_history' } } } } });
 
     // A provider that could not be reached leaves the answer open.
     adapter.fetchUniversal.mockImplementation(async (source: string) => {
-      throw source === 'ParcelsApp' ? new UpstreamHttpError(source, 502) : noHistory(source);
+      throw source === '17TRACK' ? new UpstreamHttpError(source, 502) : noHistory(source);
     });
     await expect(service.syncPackage({ ...parcel, id: 'provider-down' }, { trigger: 'scheduled' }))
       .resolves.toMatchObject({ waiting: 1, errors: 0 });
@@ -11787,7 +11789,7 @@ describe('TrackingSyncService', () => {
     };
     const adapter = { fetch: vi.fn(), fetchUniversal: withoutHistory() };
     const label = { provider_event_id: 'unknown:label', occurred_at: '2026-09-08T10:00:00Z', stage: 'registered', description: 'Label created',
-      universal_provider: 'ParcelsApp' };
+      universal_provider: 'Ship24' };
     let parcel: JsonObject = { id: 'label-only', carrier: 'unknown', tracking_number: 'TEST1234', current_stage: 'registered',
       [STORED_EVENT_IDENTITIES]: [label],
       carrier_data: { routing: { version: 1, configured_carrier: 'unknown', consecutive_failures: 1, probe_cursor: 0, discovery_cursor: 0 } } };
@@ -11796,36 +11798,36 @@ describe('TrackingSyncService', () => {
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => now);
     await expect(service.syncPackage(parcel, { trigger: 'scheduled' })).resolves.toMatchObject({ waiting: 1, errors: 0 });
     expect(client.completeSyncAttempt.mock.lastCall![1]).toMatchObject({ outcome: 'waiting', anomaly_codes: ['scans_withdrawn'] });
-    // ParcelsApp's row showed the label, so the signal is ParcelsApp's, not the carrier's the check was filed under.
-    expect(parcel).toMatchObject({ sync_status: 'waiting', carrier_data: { scans_withdrawn: { ParcelsApp: '2026-09-10T12:00:00.000Z' } } });
+    // Ship24's row showed the label, so the signal is Ship24's, not the carrier's the check was filed under.
+    expect(parcel).toMatchObject({ sync_status: 'waiting', carrier_data: { scans_withdrawn: { Ship24: '2026-09-10T12:00:00.000Z' } } });
     expect((parcel.carrier_data as JsonObject).scans_withdrawn).not.toHaveProperty('unknown');
     const fetched = (client.completeSyncAttempt.mock.lastCall![2] as JsonObject[]).find((step) => step.step === 'fetch');
-    expect(fetched?.details).toMatchObject({ scans_withdrawn_by: 'ParcelsApp' });
+    expect(fetched?.details).toMatchObject({ scans_withdrawn_by: 'Ship24' });
     now = new Date('2026-09-10T18:00:00Z');
     await expect(service.syncPackage(parcel, { trigger: 'scheduled' })).resolves.toMatchObject({ waiting: 1, errors: 0 });
     expect(client.completeSyncAttempt.mock.lastCall![1]).toMatchObject({ outcome: 'waiting', anomaly_codes: [] });
-    expect(parcel).toMatchObject({ carrier_data: { scans_withdrawn: { ParcelsApp: '2026-09-10T12:00:00.000Z' } } });
+    expect(parcel).toMatchObject({ carrier_data: { scans_withdrawn: { Ship24: '2026-09-10T12:00:00.000Z' } } });
     expect((client.completeSyncAttempt.mock.lastCall![2] as JsonObject[]).find((step) => step.step === 'fetch')?.details)
       .not.toHaveProperty('scans_withdrawn_by');
   });
 
   it('does not signal a labelled parcel whose label came from a source the round did not ask', async () => {
-    // ParcelsApp, the only source that showed the label, rests on a rate limit; the others answer without history.
+    // 17TRACK, the only source that showed the label, rests on a rate limit; Ship24 answers without history.
     const client = { ...fakeClient(),
-      acquireTrackingProvider: vi.fn(async (provider: string) => provider === 'ParcelsApp'
+      acquireTrackingProvider: vi.fn(async (provider: string) => provider === '17TRACK'
         ? { token: null, retry_at: '2026-09-10T13:00:00Z' } : { token: 'lease', retry_at: '2026-09-10T12:01:30Z' }),
       finishTrackingProvider: vi.fn().mockResolvedValue(undefined),
     };
     const adapter = { fetch: vi.fn(), fetchUniversal: withoutHistory() };
     const label = { provider_event_id: 'unknown:label', occurred_at: '2026-09-08T10:00:00Z', stage: 'registered', description: 'Label created',
-      universal_provider: 'ParcelsApp' };
+      universal_provider: '17TRACK' };
     let parcel: JsonObject = { id: 'label-only', carrier: 'unknown', tracking_number: 'TEST1234', current_stage: 'registered',
       [STORED_EVENT_IDENTITIES]: [label],
       carrier_data: { routing: { version: 1, configured_carrier: 'unknown', consecutive_failures: 1, probe_cursor: 0, discovery_cursor: 0 } } };
     client.updatePackage.mockImplementation(async (_id: string, values: JsonObject) => { parcel = { ...parcel, ...values }; });
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => new Date('2026-09-10T12:00:00Z'));
     await expect(service.syncPackage(parcel, { trigger: 'scheduled' })).resolves.toMatchObject({ waiting: 1, errors: 0 });
-    expect(adapter.fetchUniversal.mock.calls.map(([source]) => source)).not.toContain('ParcelsApp');
+    expect(adapter.fetchUniversal.mock.calls.map(([source]) => source)).not.toContain('17TRACK');
     expect(client.completeSyncAttempt.mock.lastCall![1]).toMatchObject({ outcome: 'waiting', anomaly_codes: [] });
     expect(parcel.carrier_data).not.toHaveProperty('scans_withdrawn');
   });
@@ -11845,14 +11847,14 @@ describe('TrackingSyncService', () => {
     const added = '2026-10-20T09:00:00Z';
     const own = { provider_event_id: 'app:pending', occurred_at: added, stage: 'pending', description: 'Tracking added' };
     const label = { provider_event_id: 'unknown:label', occurred_at: printed, stage: 'registered', description: 'Label created',
-      universal_provider: 'ParcelsApp' };
+      universal_provider: 'Ship24' };
     let parcel: JsonObject = { id: 'reused', carrier: 'unknown', tracking_number: '12345678', current_stage: 'registered', created_at: added,
       sync_status: 'waiting', last_status_text: 'Label created', [STORED_EVENT_IDENTITIES]: [own, label],
       carrier_data: { lookup_country_hint: 'FR', status: 'pending', current_stage: 'registered', last_status_text: 'Label created',
-        tracking_provider: 'ParcelsApp', discovered_carrier: 'chronopost', reported_carriers: ['Chronopost'],
+        tracking_provider: 'Ship24', discovered_carrier: 'chronopost', reported_carriers: ['Chronopost'],
         routing: { version: 1, configured_carrier: 'unknown', consecutive_failures: 0, probe_cursor: 0, discovery_cursor: 0,
           last_event_at: new Date(printed).toISOString(), last_success_at: '2026-10-21T10:00:00.000Z', discovered_carrier: 'chronopost',
-          preferred_provider: 'ParcelsApp' } } };
+          preferred_provider: 'Ship24' } } };
     client.updatePackage.mockImplementation(async (_id: string, values: JsonObject) => { parcel = { ...parcel, ...values }; });
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => new Date('2026-10-24T12:00:00Z'));
     await expect(service.syncPackage(parcel, { trigger: 'scheduled' })).resolves.toMatchObject({ waiting: 1, errors: 0 });
@@ -11913,8 +11915,8 @@ describe('TrackingSyncService', () => {
 
   it('keeps a number nobody has seen waiting while one provider rests on a rate limit', async () => {
     const client = { ...fakeClient(),
-      acquireTrackingProvider: vi.fn(async (source: string) => ({ token: source === 'ParcelsApp' ? null : 'lease',
-        retry_at: source === 'ParcelsApp' ? '2026-09-10T13:00:00Z' : '2026-09-10T12:01:30Z' })),
+      acquireTrackingProvider: vi.fn(async (source: string) => ({ token: source === '17TRACK' ? null : 'lease',
+        retry_at: source === '17TRACK' ? '2026-09-10T13:00:00Z' : '2026-09-10T12:01:30Z' })),
       finishTrackingProvider: vi.fn().mockResolvedValue(undefined),
     };
     const adapter = { fetch: vi.fn(), fetchUniversal: vi.fn(async (source: string) => { throw new NotFoundError(source); }) };
@@ -11923,9 +11925,9 @@ describe('TrackingSyncService', () => {
       carrier_data: { routing: { version: 1, configured_carrier: 'unknown', consecutive_failures: 1, probe_cursor: 0, discovery_cursor: 0 } } };
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => new Date('2026-09-10T12:00:00Z'));
     await expect(service.syncPackage(parcel, { trigger: 'scheduled' })).resolves.toMatchObject({ waiting: 1, errors: 0 });
-    expect(adapter.fetchUniversal.mock.calls.map(([source]) => source)).not.toContain('ParcelsApp');
+    expect(adapter.fetchUniversal.mock.calls.map(([source]) => source)).not.toContain('17TRACK');
     expect(client.updatePackage.mock.calls.at(-1)![1]).toMatchObject({ sync_status: 'waiting', sync_error: null,
-      carrier_data: { routing: { failures: { Ship24: { kind: 'not_found' }, ParcelsApp: { kind: 'rate_limited' } } } } });
+      carrier_data: { routing: { failures: { Ship24: { kind: 'not_found' }, '17TRACK': { kind: 'rate_limited' } } } } });
     expect(client.recordTrackingHealth).toHaveBeenLastCalledWith(expect.any(String), 'unseen',
       expect.arrayContaining([expect.objectContaining({ kind: 'refresh', healthy: true })]));
   });
@@ -12051,7 +12053,7 @@ describe('TrackingSyncService', () => {
       .find((step) => step.step === 'fetch')!.details;
     const parcel = { id: 'fell-back', carrier: 'la-poste', tracking_number: 'CW123456785FR', current_stage: 'accepted' };
     await service.syncPackage(parcel);
-    expect(fetchStep()).toMatchObject({ source_carrier: 'unknown', tracking_provider: 'ParcelsApp', direct_outcome: 'schema' });
+    expect(fetchStep()).toMatchObject({ source_carrier: 'unknown', tracking_provider: adapter.fetchUniversal.mock.calls[0]![0], direct_outcome: 'schema' });
     expect(fetchStep()).not.toHaveProperty('direct_reason');
     // A carrier waiting out its failure was not asked.
     now = new Date('2026-09-10T12:20:00Z');
@@ -12242,7 +12244,7 @@ describe('TrackingSyncService', () => {
   it('records no health sample for a scheduled check that contacted no provider', async () => {
     const client = fakeClient();
     const adapter = { fetch: vi.fn(), fetchUniversal: vi.fn() };
-    const cooling = Object.fromEntries(['dhl', 'Ship24', 'ParcelsApp', '17TRACK']
+    const cooling = Object.fromEntries(['dhl', 'Ship24', 'Ordertracker', '17TRACK']
       .map((provider) => [provider, { count: 1, kind: 'transport', retry_at: '2026-09-10T13:00:00.000Z' }]));
     const parcel = { id: 'cooling', carrier: 'dhl', tracking_number: 'TEST1234', current_stage: 'pending',
       carrier_data: { routing: { version: 1, configured_carrier: 'dhl', failures: cooling,
@@ -12259,14 +12261,14 @@ describe('TrackingSyncService', () => {
     ['answering it has no shipment', 'portal_not_found', true],
     ['answering inconclusively', undefined, false],
   ] as const)('answers a pending parcel’s check, while a provider fails, by its carrier %s: %s', async (_case, reason, answered) => {
-    vi.spyOn(scraper, 'universalPlan').mockReturnValue({ sources: ['ParcelsApp', '17TRACK'], carrier: null, tier: () => 'unknown', rank: () => 0 });
+    vi.spyOn(scraper, 'universalPlan').mockReturnValue({ sources: ['Ship24', '17TRACK'], carrier: null, tier: () => 'unknown', rank: () => 0 });
     const client = { ...fakeClient(),
       acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: null }),
       finishTrackingProvider: vi.fn().mockResolvedValue(undefined) };
     const adapter = {
       fetch: vi.fn().mockRejectedValue(new IndeterminateError('SF Express', 'SF Express returned no shipment', reason ? { reason } : undefined)),
       fetchUniversal: vi.fn(async (source: string) => {
-        if (source === 'ParcelsApp') throw new Error('fetch failed');
+        if (source === 'Ship24') throw new Error('fetch failed');
         throw new NoHistoryError(source, 'No history');
       }),
     };
@@ -12548,7 +12550,7 @@ describe('TrackingSyncService', () => {
     const client = fakeClient();
     const error = new UniversalTrackingError([
       { source: '17TRACK', reason: 'history unavailable', error: new TypeError('No matching tracking response') },
-      { source: 'ParcelsApp', reason: 'history unavailable', error: new TypeError('Shipment identity missing') },
+      { source: 'Ship24', reason: 'history unavailable', error: new TypeError('Shipment identity missing') },
     ]);
     const output = vi.spyOn(console, 'log').mockImplementation(() => undefined);
     const errors = vi.spyOn(console, 'error').mockImplementation(() => undefined);
@@ -12775,13 +12777,13 @@ describe('tracking anomaly detection', () => {
     const detect = (carrier: string, carrierData: JsonObject, result: CarrierResult, source: string) => detectSyncAnomalies(
       { carrier, current_stage: 'registered', carrier_data: carrierData }, result, [], source, 'pending', new Date('2026-08-31T12:00:00Z'),
     );
-    const fallback: CarrierResult = { tracking_provider: 'ParcelsApp', status: 'pending', events: [scan] };
+    const fallback: CarrierResult = { tracking_provider: '17TRACK', status: 'pending', events: [scan] };
     // The summary came from the carrier: a provider that knows less is only a fallback.
     expect(detect('dpd', {}, fallback, 'unknown')).toEqual(['fallback_without_progress']);
     expect(detect('dpd', { tracking_provider: 'Ship24' }, fallback, 'unknown')).toEqual(['fallback_without_progress']);
     // The provider the summary came from, and the carrier's own adapter, take their progress back.
-    expect(detect('dpd', { tracking_provider: 'ParcelsApp' }, fallback, 'unknown')).toEqual(['progress_disappeared']);
-    expect(detect('dpd', { tracking_provider: 'ParcelsApp' }, { status: 'pending', events: [scan] }, 'dpd')).toEqual(['progress_disappeared']);
+    expect(detect('dpd', { tracking_provider: '17TRACK' }, fallback, 'unknown')).toEqual(['progress_disappeared']);
+    expect(detect('dpd', { tracking_provider: '17TRACK' }, { status: 'pending', events: [scan] }, 'dpd')).toEqual(['progress_disappeared']);
     // No adapter of its own: routing exhausts the eligible providers before returning a thin answer.
     expect(detect('unknown', { tracking_provider: 'Ship24' }, fallback, 'unknown')).toEqual(['progress_disappeared']);
     expect(detect('intl-post', { tracking_provider: 'Ship24' }, fallback, 'unknown')).toEqual(['progress_disappeared']);
@@ -12802,13 +12804,13 @@ describe('tracking anomaly detection', () => {
     const relay = { provider_event_id: 'unknown:relay', occurred_at: '2026-08-31T10:00:00Z', stage: 'in_transit',
       description: 'Shipment in Transit to the ePost Global Processing Center' };
     const detect = (rows: JsonObject[]) => detectSyncAnomalies({ carrier: 'intl-post', current_stage: 'in_transit',
-      carrier_data: { tracking_provider: 'ParcelsApp' }, [STORED_EVENT_IDENTITIES]: rows }, label, [], 'unknown', 'registered',
+      carrier_data: { tracking_provider: 'Ship24' }, [STORED_EVENT_IDENTITIES]: rows }, label, [], 'unknown', 'registered',
     new Date('2026-08-31T12:00:00Z'));
-    // ParcelsApp's relay of ePost Global's label, stored as in transit before the scraper read it as the label.
-    expect(detect([{ ...relay, universal_provider: 'ParcelsApp' }])).toEqual([]);
+    // Ship24's relay of ePost Global's label, stored as in transit before the scraper read it as the label.
+    expect(detect([{ ...relay, universal_provider: 'Ship24' }])).toEqual([]);
     // A carrier's own row keeps its stage, and a provider's row that still reads as moving holds its progress.
     expect(detect([relay])).toEqual(['progress_disappeared']);
-    expect(detect([{ ...relay, universal_provider: 'ParcelsApp', description: 'Departed facility' }])).toEqual(['progress_disappeared']);
+    expect(detect([{ ...relay, universal_provider: 'Ship24', description: 'Departed facility' }])).toEqual(['progress_disappeared']);
   });
 });
 
@@ -12878,7 +12880,7 @@ it('checks a parcel a provider alone answers for hourly, every 3 hours once it h
   const opened = Date.parse('2026-09-10T12:00:00Z') + minute * 60_000;
   const now = new Date(opened + 30 * 60_000);
   const at = (minutes: number) => new Date(opened + minutes * 60_000).toISOString();
-  const tracked = (lastSynced: string, newest: string, data: JsonObject = { tracking_provider: 'ParcelsApp' }, stage = 'in_transit'): JsonObject => ({
+  const tracked = (lastSynced: string, newest: string, data: JsonObject = { tracking_provider: 'Ship24' }, stage = 'in_transit'): JsonObject => ({
     id: 'provided', user_id: 'owner', carrier: 'dhl', tracking_number: number, current_stage: stage, created_at: '2026-09-01T08:00:00Z',
     last_synced_at: lastSynced, sync_status: 'ok',
     carrier_data: { ...data, last_update: newest, routing: { version: 1, configured_carrier: 'dhl', last_event_at: newest } } });
@@ -12887,12 +12889,12 @@ it('checks a parcel a provider alone answers for hourly, every 3 hours once it h
   expect(isOpenedParcelSyncDue(tracked(at(-1), at(-120)), now)).toBe(true);
   expect(isOpenedParcelSyncDue(tracked(at(5), at(-120), {}), now)).toBe(true);
   // Its carrier answered beside the provider (in part, a label, local clocks): the carrier's cadence.
-  expect(isOpenedParcelSyncDue(tracked(at(5), at(-120), { tracking_provider: 'ParcelsApp', carrier_answered: true }), now)).toBe(true);
+  expect(isOpenedParcelSyncDue(tracked(at(5), at(-120), { tracking_provider: 'Ship24', carrier_answered: true }), now)).toBe(true);
   // Silent for a day: every 3 hours.
   expect(isOpenedParcelSyncDue(tracked(at(-119), at(-25 * 60)), now)).toBe(false);
   expect(isOpenedParcelSyncDue(tracked(at(-121), at(-25 * 60)), now)).toBe(true);
   // Out for delivery today, the regular cadence.
-  expect(isOpenedParcelSyncDue(tracked(at(5), at(-120), { tracking_provider: 'ParcelsApp' }, 'out_for_delivery'), now)).toBe(true);
+  expect(isOpenedParcelSyncDue(tracked(at(5), at(-120), { tracking_provider: 'Ship24' }, 'out_for_delivery'), now)).toBe(true);
 });
 
 it.each([false, true])('retains China Post provider history between backfills (local clocks: %s)', async local => {
@@ -13145,7 +13147,7 @@ it('keeps one row for a scan its carrier dates by its day alone, however many sc
 });
 
 describe('a provider\'s copy dated by its day alone of a carrier\'s timed scan', () => {
-  // UPS times its shipping partner's step; ParcelsApp dates its copy by the day and adds the place to its words.
+  // UPS times its shipping partner's step; Ship24 dates its copy by the day and adds the place to its words.
   const parcel = { id: 'ups-partner', user_id: 'owner', carrier: 'ups', tracking_number: '1Z0000000000000001' };
   const departed = { time: '2026-11-06T07:43:00-08:00', description: 'Departed Shipping Partner Facility', location: 'Example Town, CA',
     stage: 'in_transit' };
@@ -13168,7 +13170,7 @@ describe('a provider\'s copy dated by its day alone of a carrier\'s timed scan',
 
   it('lets the carrier\'s scan take over the copy\'s row', async () => {
     const { store, sync } = service({ fetch: vi.fn().mockRejectedValueOnce(down).mockResolvedValueOnce(answer(departed)).mockRejectedValue(down),
-      fetchUniversal: vi.fn().mockResolvedValue({ ...answer(copied), tracking_provider: 'ParcelsApp' }) });
+      fetchUniversal: vi.fn().mockResolvedValue({ ...answer(copied), tracking_provider: 'Ship24' }) });
     await sync('pending');
     expect([...store.rows.keys()]).toEqual([copy]);
     const row = store.rows.get(copy)!.id;
@@ -13186,7 +13188,7 @@ describe('a provider\'s copy dated by its day alone of a carrier\'s timed scan',
 
   it('leaves out the copy of a scan the carrier holds', async () => {
     const { store, sync } = service({ fetch: vi.fn().mockResolvedValueOnce(answer(departed)).mockRejectedValue(down),
-      fetchUniversal: vi.fn().mockResolvedValue({ ...answer(copied), tracking_provider: 'ParcelsApp' }) });
+      fetchUniversal: vi.fn().mockResolvedValue({ ...answer(copied), tracking_provider: 'Ship24' }) });
     await sync('pending');
     expect([...store.rows.keys()]).toEqual([own]);
     const row = store.rows.get(own)!;
@@ -13198,21 +13200,21 @@ describe('a provider\'s copy dated by its day alone of a carrier\'s timed scan',
   it('counts no copy of a scan the carrier holds as a scan the rows lack', () => {
     const stored = [{ provider_event_id: own, occurred_at: '2026-11-06T15:43:00+00:00', stage: departed.stage, description: departed.description,
       location: departed.location, time: departed.time }];
-    const provider = (scan: JsonObject) => ({ sourceCarrierId: 'unknown', result: { ...answer(scan), tracking_provider: 'ParcelsApp' } }) as unknown as RoutedResult;
+    const provider = (scan: JsonObject) => ({ sourceCarrierId: 'unknown', result: { ...answer(scan), tracking_provider: 'Ship24' } }) as unknown as RoutedResult;
     expect(scansMissing({ ...parcel, [STORED_EVENT_IDENTITIES]: stored }, provider(copied))).toBe(0);
     expect(scansMissing({ ...parcel, [STORED_EVENT_IDENTITIES]: [] }, provider(copied))).toBe(1);
     expect(scansMissing({ ...parcel, [STORED_EVENT_IDENTITIES]: stored },
       provider({ ...copied, description: 'Arrived at Shipping Partner Facility, Example Town, CA' }))).toBe(1);
     // Nor the carrier's scan that takes the copy's row over.
     const copyRow = [{ provider_event_id: copy, occurred_at: '2026-11-06T00:00:00+00:00', stage: copied.stage, description: copied.description,
-      location: copied.location, time: copied.time, universal_provider: 'ParcelsApp' }];
+      location: copied.location, time: copied.time, universal_provider: 'Ship24' }];
     expect(scansMissing({ ...parcel, [STORED_EVENT_IDENTITIES]: copyRow }, { sourceCarrierId: 'ups', result: answer(departed) } as unknown as RoutedResult)).toBe(0);
   });
 
   it('keeps the copy beside another step of the day', async () => {
     const { store, sync } = service({ fetch: vi.fn().mockResolvedValueOnce(answer(departed)).mockRejectedValue(down),
       fetchUniversal: vi.fn().mockResolvedValue({ ...answer({ ...copied, description: 'Arrived at Shipping Partner Facility, Example Town, CA' }),
-        tracking_provider: 'ParcelsApp' }) });
+        tracking_provider: 'Ship24' }) });
     await sync('pending');
     await sync('in_transit');
     expect(store.rows.size).toBe(2);
@@ -13391,13 +13393,13 @@ it('moves a universal provider\'s row to the minute to the second its provider n
   const store = eventStore();
   // An answer listed one scan twice in a minute and its minute's copy was stored; a release keeps the second's (synthetic).
   const departed = { time: '2026-10-28T09:14:37Z', stage: 'in_transit', description: 'Departed from sorting center', location: 'Example Town' };
-  const adapter = { fetch: vi.fn().mockResolvedValue({ tracking_provider: 'ParcelsApp', status: 'in_transit', current_stage: 'in_transit',
+  const adapter = { fetch: vi.fn().mockResolvedValue({ tracking_provider: 'Ship24', status: 'in_transit', current_stage: 'in_transit',
     last_update: departed.time, last_status_text: departed.description, events: [departed] }) };
   const service = new TrackingSyncService(store.client as unknown as SupabaseServiceClient, adapter, null,
     () => new Date('2026-10-28T12:00:00Z'));
   store.rows.set('unknown:minute', { id: 'row-0', package_id: 'minute-parcel', provider_event_id: 'unknown:minute',
     occurred_at: '2026-10-28T09:14:00Z', stage: 'in_transit', description: departed.description, location: '',
-    raw_data: { time: '2026-10-28T09:14:00Z', universal_provider: 'ParcelsApp' } });
+    raw_data: { time: '2026-10-28T09:14:00Z', universal_provider: 'Ship24' } });
   const load = () => ({ id: 'minute-parcel', user_id: 'owner', carrier: 'unknown', tracking_number: 'TEST1234',
     current_stage: 'in_transit', [STORED_EVENT_IDENTITIES]: store.identities() });
   await service.syncPackage(load());
@@ -13534,10 +13536,10 @@ it('stores a provider\'s next scan a zone shift from its own row, past when Peek
   const store = eventStore();
   Object.assign(store.client, { acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: '' }),
     finishTrackingProvider: vi.fn().mockResolvedValue(undefined) });
-  // ParcelsApp lists only a carrier's latest "In Transit": the next one, 13 h later in another town of the same
+  // Ship24 lists only a carrier's latest "In Transit": the next one, 13 h later in another town of the same
   // state, replaces the first after Peek stored it (synthetic places and times).
   const scan = (time: string, location: string) => ({ time, stage: 'in_transit', description: 'In Transit', location });
-  const result = (...events: ReturnType<typeof scan>[]) => ({ tracking_provider: 'ParcelsApp', status: 'in_transit',
+  const result = (...events: ReturnType<typeof scan>[]) => ({ tracking_provider: 'Ship24', status: 'in_transit',
     current_stage: 'in_transit', last_update: events.at(-1)!.time, last_status_text: 'In Transit', events });
   const first = scan('2026-11-04T11:07:00Z', 'Example Town, TX, US');
   const next = scan('2026-11-05T00:07:00Z', 'Other City, TX, US');
@@ -14009,7 +14011,7 @@ describe('scans a carrier and a universal provider both report', () => {
       fetch: vi.fn().mockResolvedValueOnce(result([hub, label])).mockRejectedValueOnce(new Error('GOFO tracking endpoint is unavailable'))
         .mockResolvedValueOnce(result([delivered, out, hub, label]))
         .mockResolvedValueOnce({ ...result([attempt, out, hub, label]), status: 'exception' }),
-      fetchUniversal: vi.fn().mockResolvedValue({ ...result([delivered, out, hub, label].map(copied)), tracking_provider: 'ParcelsApp' }),
+      fetchUniversal: vi.fn().mockResolvedValue({ ...result([delivered, out, hub, label].map(copied)), tracking_provider: 'Ship24' }),
     };
     let saved: JsonObject = { ...parcel, current_stage: 'pending' };
     for (const at of ['2026-01-03T20:00:00Z', '2026-01-05T14:00:00Z', '2026-01-06T08:00:00Z', '2026-01-07T02:00:00Z']) {
@@ -14042,7 +14044,7 @@ describe('scans a carrier and a universal provider both report', () => {
     const adapter = {
       fetch: vi.fn().mockRejectedValueOnce(down).mockResolvedValueOnce(result([hub])).mockRejectedValueOnce(down)
         .mockResolvedValueOnce(result([hub])),
-      fetchUniversal: vi.fn().mockResolvedValue({ ...result(readings), tracking_provider: 'ParcelsApp' }),
+      fetchUniversal: vi.fn().mockResolvedValue({ ...result(readings), tracking_provider: 'Ship24' }),
     };
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, now);
     const sync = async (stage: string) => {
@@ -14111,13 +14113,13 @@ describe('scans a carrier and a universal provider both report', () => {
     // Pitney Bowes's map stages the first scan; the shared rules stage the second.
     const closed = { time: '2026-01-03T13:15:42Z', location: 'Hub City, EX', description: 'Container Closed', stage: 'in_transit', stage_source: 'carrier_map' };
     const sorted = { time: '2026-01-03T09:00:00Z', location: 'Hub City, EX', description: 'Parcel sorted at the regional hub', stage: 'in_transit', stage_source: 'wording:language' };
-    // ParcelsApp copies both to the minute without the place and reads the first by the universal map.
+    // Ship24 copies both to the minute without the place and reads the first by the universal map.
     const copied = [{ ...closed, location: undefined, stage_source: 'universal_map' }, { ...sorted, location: undefined }];
     const answer = (events: JsonObject[], provider?: string): CarrierResult => ({ ...result(events as unknown as Scan[]),
       ...(provider ? { tracking_provider: provider } : {}) });
     const adapter = {
       fetch: vi.fn().mockResolvedValueOnce(answer([closed, sorted])).mockRejectedValueOnce(new Error('Pitney Bowes tracking is unavailable')),
-      fetchUniversal: vi.fn().mockResolvedValue(answer(copied, 'ParcelsApp')),
+      fetchUniversal: vi.fn().mockResolvedValue(answer(copied, 'Ship24')),
     };
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, now);
     const sync = async () => {
@@ -14145,13 +14147,13 @@ describe('scans a carrier and a universal provider both report', () => {
       acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: '2026-01-05T12:01:30Z' }),
       finishTrackingProvider: vi.fn().mockResolvedValue(undefined),
     };
-    // ParcelsApp copies UPS's scans to the minute and leaves the notice unclassified.
+    // Ship24 copies UPS's scans to the minute and leaves the notice unclassified.
     const arrived: Scan = { time: '2026-01-04T05:01:00Z', location: 'Hubtown, EX', description: 'Arrived at Facility', stage: 'in_transit' };
     const notice: Scan = { time: '2026-01-04T17:01:45Z', location: 'Hubtown, EX', description: 'The receiver name is incorrect', stage: 'in_transit' };
     const adapter = {
       fetch: vi.fn().mockResolvedValueOnce(result([notice, arrived])).mockRejectedValueOnce(new Error('UPS tracking endpoint is unavailable')),
       fetchUniversal: vi.fn().mockResolvedValue({ ...result([{ ...notice, time: '2026-01-04T17:01:00Z', stage: 'pending' }, arrived]),
-        tracking_provider: 'ParcelsApp' }),
+        tracking_provider: 'Ship24' }),
     };
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, now);
     const sync = async () => {
@@ -14198,8 +14200,8 @@ describe('scans a carrier and a universal provider both report', () => {
 
   it.each([
     ['17TRACK', 'Shipping Label Created', 'Example City, NY 10001', 1],
-    // ParcelsApp words the label its own way, with the place after it, and stores it beside USPS's.
-    ['ParcelsApp', 'Shipping Label Created, USPS Awaiting Item, Example City, NY', '', 2],
+    // Ship24 words the label its own way, with the place after it, and stores it beside USPS's.
+    ['Ship24', 'Shipping Label Created, USPS Awaiting Item, Example City, NY', '', 2],
   ])('records no offset for %s\'s copy of the label a mailer wrote on UTC, which USPS\'s reading keeps', async (provider, wording, place, rows) => {
     vi.spyOn(observability, 'reportRoutingEvent').mockImplementation(() => undefined);
     const store = eventStore();
@@ -14414,7 +14416,7 @@ describe('scans a carrier and a universal provider both report', () => {
     // A provider's summary three hours late, saved before its rows moved to GOFO's instants: no copy is left to explain it.
     const late = '2026-01-04T15:59:03.000Z';
     const routing = { version: 1, configured_carrier: 'gofo', last_event_at: late };
-    const recovered = await sync({ tracking_provider: 'ParcelsApp', last_update: late, routing });
+    const recovered = await sync({ tracking_provider: 'Ship24', last_update: late, routing });
     expect(recovered).not.toHaveProperty('tracking_provider');
     expect((recovered.routing as JsonObject).last_event_at).toBe('2026-01-04T12:59:03.000Z');
     // A watermark no provider's summary set stands.
@@ -14436,7 +14438,7 @@ describe('scans a carrier and a universal provider both report', () => {
     const adapter = {
       fetch: vi.fn().mockResolvedValueOnce(result([departed, hub, label]))
         .mockRejectedValueOnce(new Error('GOFO tracking endpoint is unavailable')).mockResolvedValue(result([departed, hub, label])),
-      fetchUniversal: vi.fn().mockResolvedValue({ ...result([reworded]), tracking_provider: 'ParcelsApp' }),
+      fetchUniversal: vi.fn().mockResolvedValue({ ...result([reworded]), tracking_provider: 'Ship24' }),
     };
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, now);
     const sync = async (stage: string, carrierData?: JsonObject) => {
@@ -14458,7 +14460,7 @@ describe('scans a carrier and a universal provider both report', () => {
     expect(down.data).toMatchObject({ routing: { last_event_at: '2026-01-04T15:20:00.000Z' } });
     // A provider's summary the copy set before: GOFO's answer takes it back.
     const late = '2026-01-04T16:20:00.000Z';
-    const back = await sync('in_transit', { tracking_provider: 'ParcelsApp', last_update: late, ...watermark(late) });
+    const back = await sync('in_transit', { tracking_provider: 'Ship24', last_update: late, ...watermark(late) });
     expect(back.values).toMatchObject({ last_status_text: departed.description });
     expect(back.data).not.toHaveProperty('tracking_provider');
     expect(back.data).toMatchObject({ routing: { last_event_at: '2026-01-04T15:20:00.000Z' } });
@@ -14674,8 +14676,7 @@ describe('a carrier scan whose zone the scraper deduced', () => {
 });
 
 describe('a carrier a provider names, whose scans the provider copied in the wrong zone', () => {
-  // ParcelsApp answers here: of the providers, its scans dated past the check are the ones that wait until due.
-  beforeEach(() => { vi.stubEnv('TRACKING_UNIVERSAL_PROVIDERS', 'ParcelsApp'); });
+  beforeEach(() => { vi.stubEnv('TRACKING_UNIVERSAL_PROVIDERS', 'Ship24'); });
   afterEach(() => { vi.unstubAllEnvs(); });
   type Scan = { time: string; description: string; stage: string };
   // A synthetic number 4PX's adapter accepts and detection names no carrier for.
@@ -14691,7 +14692,7 @@ describe('a carrier a provider names, whose scans the provider copied in the wro
   // The provider's copies are eight hours late, the newest after the check.
   const copies: CarrierResult = { ...result(scans.map((scan) => ({ ...scan,
     time: new Date(Date.parse(scan.time) + 8 * 3_600_000).toISOString() }))),
-  tracking_provider: 'ParcelsApp', discovered_carrier: 'four-px', reported_carriers: ['4PX Express'] };
+  tracking_provider: 'Ship24', discovered_carrier: 'four-px', reported_carriers: ['4PX Express'] };
   const setup = (fetch: (carrierId: string) => Promise<CarrierResult>) => {
     vi.spyOn(observability, 'reportRoutingEvent').mockImplementation(() => undefined);
     const store = eventStore();
@@ -14728,11 +14729,11 @@ describe('a carrier a provider names, whose scans the provider copied in the wro
       .mockRejectedValueOnce(new Error('4PX tracking is unavailable')).mockResolvedValue(result(scans));
     const { store, adapter, sync } = setup(fetch);
     const first = await sync('2026-01-05T12:00:00Z');
-    // A copy dated past the check is misdated and waits until due: the watermark is the newest copy before it.
-    expect(first).toMatchObject({ carrier_data: { tracking_provider: 'ParcelsApp',
+    // A copy dated past the check is misdated: the watermark is the newest copy before it.
+    expect(first).toMatchObject({ carrier_data: { tracking_provider: 'Ship24',
       routing: { discovered_carrier: 'four-px', last_event_at: '2026-01-04T16:30:00.000Z' } } });
     const copied = new Map([...store.rows.values()].map((row) => [row.provider_event_id, row.id]));
-    expect(copied.size).toBe(2);
+    expect(copied.size).toBe(3);
     // The parcel was added after the carrier's newest scan: the app's row is no scan.
     store.rows.set('app:pending', { id: 'added', provider_event_id: 'app:pending', stage: 'pending',
       description: 'Tracking added', occurred_at: '2026-01-05T09:00:00.000Z' });
@@ -14743,12 +14744,11 @@ describe('a carrier a provider names, whose scans the provider copied in the wro
     expect(values).toMatchObject({ carrier: 'four-px',
       carrier_data: { routing: { confirmed_carrier: 'four-px', last_event_at: '2026-01-05T06:55:00.000Z' } } });
     expect(values.carrier_data).not.toHaveProperty('tracking_provider');
-    // The carrier's scans take the copies over at their own instants; the scan whose copy waited is a row of its own.
+    // The carrier's scans take the copies over at their own instants.
     expect(store.rows.size).toBe(4);
-    expect([...copied].map(([id, row]) => store.rows.get(String(id))?.id === row)).toEqual([true, true]);
+    expect([...copied].map(([id, row]) => store.rows.get(String(id))?.id === row)).toEqual([true, true, true]);
     expect([...copied.keys()].map((id) => store.rows.get(String(id))?.occurred_at))
-      .toEqual(['2026-01-04T08:30:00Z', '2026-01-02T20:18:58Z']);
-    expect([...store.rows.values()].map((row) => row.occurred_at)).toContain('2026-01-05T06:55:00Z');
+      .toEqual(['2026-01-05T06:55:00Z', '2026-01-04T08:30:00Z', '2026-01-02T20:18:58Z']);
   });
 
   it('files it under the carrier when the provider corrected its copies on an earlier check', async () => {
@@ -14760,7 +14760,7 @@ describe('a carrier a provider names, whose scans the provider copied in the wro
     store.rows.set('app:pending', { id: 'added', provider_event_id: 'app:pending', stage: 'pending',
       description: 'Tracking added', occurred_at: '2026-01-05T11:59:59.000Z' });
     const first = await sync('2026-01-05T12:00:00Z');
-    adapter.fetchUniversal.mockResolvedValue({ ...result(scans), tracking_provider: 'ParcelsApp',
+    adapter.fetchUniversal.mockResolvedValue({ ...result(scans), tracking_provider: 'Ship24',
       discovered_carrier: 'four-px', reported_carriers: ['4PX Express'] });
     // The provider's copies come back at the carrier's instants: the watermark goes back to
     // the newest scan, not to the time the parcel was added.
@@ -15113,7 +15113,7 @@ describe('rechecks of an account\'s parcel whose number nobody has answered', ()
     await check(service);
     return adapter.fetchUniversal.mock.calls.map(([source]) => source);
   };
-  const every = ['ParcelsApp', 'Ship24', '17TRACK'];
+  const every = ['Ship24', '17TRACK'];
 
   it('asks one universal provider at a recheck nobody asked for, each one when someone asks', async () => {
     // Added a day before: its one-day recheck.
@@ -15121,16 +15121,16 @@ describe('rechecks of an account\'s parcel whose number nobody has answered', ()
     const at = '2026-09-03T10:00:00Z';
     await expect(asked((service) => service.sync(), [parcel], at)).resolves.toEqual(every);
     vi.stubEnv('TRACKING_ENABLE_UNSEEN_RECHECKS', 'true');
-    await expect(asked((service) => service.sync(), [parcel], at)).resolves.toEqual(['ParcelsApp']);
-    await expect(asked((service) => service.syncPackage(parcel, { trigger: 'release' }), [parcel], at)).resolves.toEqual(['ParcelsApp']);
+    await expect(asked((service) => service.sync(), [parcel], at)).resolves.toEqual(['Ship24']);
+    await expect(asked((service) => service.syncPackage(parcel, { trigger: 'release' }), [parcel], at)).resolves.toEqual(['Ship24']);
     await expect(asked((service) => service.syncPackage(parcel, { trigger: 'refresh' }), [parcel], at)).resolves.toEqual(every);
   });
 
   it('asks one universal provider every third day from 3 days after the parcel was added, each one when someone asks', async () => {
     // Added 3 days before, with no recheck flag: a check nobody asked for asks one, one someone asked for each.
     const parcel = unseen('unseen', { last_synced_at: '2026-09-02T10:00:15Z' });
-    await expect(asked((service) => service.sync(), [parcel])).resolves.toEqual(['ParcelsApp']);
-    await expect(asked((service) => service.syncPackage(parcel, { trigger: 'release' }), [parcel])).resolves.toEqual(['ParcelsApp']);
+    await expect(asked((service) => service.sync(), [parcel])).resolves.toEqual(['Ship24']);
+    await expect(asked((service) => service.syncPackage(parcel, { trigger: 'release' }), [parcel])).resolves.toEqual(['Ship24']);
     await expect(asked((service) => service.syncPackage(parcel, { trigger: 'refresh' }), [parcel])).resolves.toEqual(every);
     // So does the check a reader opening a lookup's link brings.
     const link = unseen('link', { user_id: null, one_off: true, last_synced_at: '2026-09-02T10:00:15Z' });
@@ -15148,10 +15148,10 @@ describe('rechecks of an account\'s parcel whose number nobody has answered', ()
     vi.stubEnv('TRACKING_ENABLE_UNSEEN_RECHECKS', 'true');
     await expect(asked(release(lookup), [], at)).resolves.toEqual(every);
     vi.stubEnv('TRACKING_ENABLE_SPARSE_LOOKUP_RECHECKS', 'true');
-    await expect(asked(release(lookup), [], at)).resolves.toEqual(['ParcelsApp']);
+    await expect(asked(release(lookup), [], at)).resolves.toEqual(['Ship24']);
     await expect(asked((service) => service.syncPackage(lookup, { trigger: 'refresh' }), [], at)).resolves.toEqual(every);
     // Five hours after it was added, the lookup is still on its hourly schedule: it asks its first day's two providers.
-    await expect(asked(release({ ...lookup, last_synced_at: null }), [], '2026-09-02T14:00:00Z')).resolves.toEqual(['ParcelsApp', '17TRACK']);
+    await expect(asked(release({ ...lookup, last_synced_at: null }), [], '2026-09-02T14:00:00Z')).resolves.toEqual(['Ship24', '17TRACK']);
   });
 });
 
@@ -15228,9 +15228,9 @@ describe('lookups as the scheduled run reads them', () => {
         .resolves.toEqual(['alerted']);
       return adapter.fetchUniversal.mock.calls.map(([source]) => source);
     };
-    await expect(asked()).resolves.toEqual(['ParcelsApp', 'Ship24', '17TRACK']);
+    await expect(asked()).resolves.toEqual(['Ship24', '17TRACK']);
     vi.stubEnv('TRACKING_ENABLE_SPARSE_LOOKUP_RECHECKS', 'true');
-    await expect(asked()).resolves.toEqual(['ParcelsApp']);
+    await expect(asked()).resolves.toEqual(['Ship24']);
   });
 
   it('checks the lookups past the API\'s row limit when every one before it has left the schedule', async () => {

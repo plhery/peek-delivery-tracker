@@ -368,7 +368,7 @@ describe('a circle\'s shared Passports', () => {
         // Sam: a provider's copy of a scan ten hours off, left out as a copy of the confirmed carrier's, and a placeholder
         // number whose carrier answers are other people's shipments.
         held(sam, 'swiss-post', [['accepted', '2026-09-01T10:00:00Z', 'Bern, CH'], ['delivered', '2026-09-02T09:00:00Z', 'Zürich, CH'],
-          ['accepted', '2026-09-01T00:00:00Z', 'Bern, CH', { provider_event_id: 'unknown:parcelsapp:1', raw_data: { universal_provider: 'parcelsapp' } }]],
+          ['accepted', '2026-09-01T00:00:00Z', 'Bern, CH', { provider_event_id: 'unknown:ship24:1', raw_data: { universal_provider: 'ship24' } }]],
         { carrier_data: { routing: { confirmed_carrier: 'swiss-post' } } }),
         journey(sam, 'dhl', ['2026-04-01T10:00:00Z', 'Berlin, DE'], ['2026-04-02T10:00:00Z', 'Berlin, DE'], [], { tracking_number: '000000000' }),
         // Noor shares no stats, and the stranger is no friend: neither's parcels are read.

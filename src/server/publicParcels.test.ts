@@ -714,7 +714,7 @@ describe('what a link shows', () => {
     for (const kind of ['verification', 'rate_limited', 'schema', 'transport']) expect(unanswered(failed(kind)), kind).toBe(true);
     for (const kind of ['not_found', 'no_history', 'input_required', 'invalid_input']) expect(unanswered(failed(kind)), kind).toBeUndefined();
     // Another source's failure says nothing of the carrier's own answer.
-    expect(unanswered(failed('verification', 'parcelsapp'))).toBeUndefined();
+    expect(unanswered(failed('verification', 'ship24'))).toBeUndefined();
     expect(unanswered({ failures: { 'amazon-order': { kind: 'verification' } } })).toBeUndefined();
     expect(unanswered(undefined)).toBeUndefined();
   });

@@ -106,9 +106,7 @@ interface PrometheusRuntime {
   typoCandidateTotal: Counter<'checksum' | 'carrier' | 'origin' | 'first_check'>;
   dpdAppSessionTotal: Counter<'outcome' | 'trigger'>;
   routingSignalTotal: Counter<'signal' | 'carrier' | 'subject'>;
-  providerBudgetSpentTotal: Counter<'provider'>;
   providerLimitedTotal: Counter<'provider'>;
-  providerBesideTotal: Counter<'provider' | 'outcome'>;
   providerRefusedTotal: Counter<'provider' | 'reason'>;
   syncAnomalyTotal: Counter<'carrier' | 'anomaly'>;
   healthIncidentTotal: Counter<'kind' | 'subject' | 'state'>;
@@ -489,27 +487,15 @@ function createRuntime(): PrometheusRuntime {
       labelNames: ['signal', 'carrier', 'subject'] as const,
       registers: [registry],
     }),
-    providerBudgetSpentTotal: new Counter({
-      name: 'tracking_provider_budget_spent_total',
-      help: 'Universal providers that spent their budget of answers without history, at most once in 30 minutes each, by provider.',
-      labelNames: ['provider'] as const,
-      registers: [registry],
-    }),
     providerLimitedTotal: new Counter({
       name: 'tracking_provider_limited_total',
       help: 'Lookups a universal provider\'s hourly allowance turned away (provider_limited), by provider: the check or the Add asked the next provider.',
       labelNames: ['provider'] as const,
       registers: [registry],
     }),
-    providerBesideTotal: new Counter({
-      name: 'tracking_provider_beside_total',
-      help: 'First checks whose first provider was slow, by the provider asked beside it and the outcome: won (its answer served the check), lost (the slow one\'s did), neither, or unasked (it had no lease to give).',
-      labelNames: ['provider', 'outcome'] as const,
-      registers: [registry],
-    }),
     providerRefusedTotal: new Counter({
       name: 'tracking_provider_refused_total',
-      help: 'Universal providers\' answers that refused the server, by provider and reason: guest_refused (ParcelsApp on the server\'s own route), challenge or rate_limited (17TRACK), each slowing the provider down for six hours; blocked, a provider found refusing whatever it is asked.',
+      help: 'Universal providers\' answers that refused the server, by provider and reason: challenge or rate_limited (17TRACK), each slowing the provider down for six hours; blocked, a provider found refusing whatever it is asked.',
       labelNames: ['provider', 'reason'] as const,
       registers: [registry],
     }),
@@ -1207,22 +1193,9 @@ export function recordRoutingSignal(signal: string, carrier: string, subject: st
   });
 }
 
-/**
- * A universal provider spent its budget of answers without history (providerMisses.ts): the budget at work, no error.
- * A count, not a Sentry event; a provider that finds nothing for hours is the source alert's.
- */
-export function recordProviderBudgetSpent(provider: string): void {
-  count(runtime.providerBudgetSpentTotal, 'tracking_provider_budget_spent_total', { provider });
-}
-
 /** A lookup a universal provider's hourly allowance turned away (`provider_limited`). */
 export function recordProviderLimited(provider: string): void {
   count(runtime.providerLimitedTotal, 'tracking_provider_limited_total', { provider });
-}
-
-/** A provider asked beside a slow one in a parcel's first check (trackingRouting.ts `askBeside`), and whose answer served it. */
-export function recordProviderBeside(provider: string, outcome: 'won' | 'lost' | 'neither' | 'unasked'): void {
-  count(runtime.providerBesideTotal, 'tracking_provider_beside_total', { provider, outcome });
 }
 
 /** A universal provider's answer that refused the server (providerPolicy.ts `providerRefused`), or a block found (`blocked`). */

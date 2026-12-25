@@ -44,7 +44,7 @@ describe('universal tracking dispatch', () => {
   it('does not treat an exhausted provider chain as an unannounced shipment', () => {
     const error = new UniversalTrackingError([
       { source: 'Ship24', reason: 'history unavailable', error: new Error('Unavailable') },
-      { source: 'ParcelsApp', reason: 'history unavailable', error: new Error('Unavailable') },
+      { source: 'Ordertracker', reason: 'history unavailable', error: new Error('Unavailable') },
     ]);
     expect(isUnannouncedTrackingError(error)).toBe(false);
     expect(String(error)).toContain('Ship24');

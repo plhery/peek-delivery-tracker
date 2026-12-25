@@ -470,9 +470,9 @@ function withMinuteCopies(
 /**
  * Two or more universal providers' rows of one scan, which no rule leaves out without a carrier's scan beside them:
  * the same instant and stage, or the same minute and stage when only one instant of it has seconds and no provider has
- * two rows in it (ParcelsApp gives to the minute the China Post scan 17TRACK gives to the second), each its provider's
+ * two rows in it (a provider gives to the minute the China Post scan 17TRACK gives to the second), each its provider's
  * only row there, from places that are not apart or of which one names only the country the other's town is in
- * (ParcelsApp names the country of a posting Ship24 places in its town). Each row with the id of the row it is shown
+ * (a provider names the country of a posting Ship24 places in its town). Each row with the id of the row it is shown
  * under: of those, the one whose place says most, a town before a country before none, then the first stored. Rows in
  * `paired` are in no such group. Universal rows stored without a provider's name stand for one more provider (China
  * Post's scans to the minute, beside 17TRACK's to the second).
@@ -508,13 +508,13 @@ export function providerTwins(events: readonly JsonObject[], paired: ReadonlySet
 }
 
 /**
- * One scan stored in Chinese and in English (17TRACK's Chinese and ParcelsApp's English of a consolidator's scan, or a
+ * One scan stored in Chinese and in English (17TRACK's Chinese and a provider's English of a consolidator's scan, or a
  * carrier that writes each scan in both): each Chinese row with the id of the English row the timeline shows it under,
  * served in the English words (eventPlaces.ts), so the step shows once, in the words more readers read. Only rows no
  * other pair holds, dated to the second, at one instant and stage, that instant's only Chinese row and only English one
  * of that stage, from places that are not apart: a place written in Chinese letters names no other. When one source
  * wrote both rows, it must write two of the parcel's scans so at least, or have told the scan again in the other
- * language at a later check (ParcelsApp's English words of a customs scan it gave in Chinese a check before): a carrier
+ * language at a later check (a provider's English words of a customs scan it gave in Chinese a check before): a carrier
  * that words some scans in Chinese and others in English stamps two of them at one second now and then (SF Express's
  * arrival in a town beside its departure for the next), and they come in one answer. Two rows of one language never pair.
  */

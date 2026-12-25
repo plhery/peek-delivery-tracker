@@ -1847,7 +1847,6 @@ class CarrierCatalog private constructor(
         if (provider == null || data.carrierAnswered == true) return links
         val raw = when (provider) {
             "17TRACK" -> "https://t.17track.net/en#nums=$number"
-            "ParcelsApp" -> "https://parcelsapp.com/en/tracking/$number"
             "Ship24" -> "https://www.ship24.com/tracking?p=$number"
             "UPU" -> "https://globaltracktrace.ptc.post/gtt.web/Search.aspx"
             // Public entry point, without guessing a private/session-specific URL.
@@ -1977,10 +1976,8 @@ class CarrierCatalog private constructor(
             val siteLanguage = if (catalogLanguage in listOf(AppLanguage.En, AppLanguage.De, AppLanguage.Fr, AppLanguage.It)) catalogLanguage else AppLanguage.En
             components.queryItems = (components.queryItems ?: emptyList()).filter { it.name != "lang" } +
                 UrlComponents.QueryItem("lang", siteLanguage.rawValue)
-        } else if (components.host == "t.17track.net" || components.host == "parcelsapp.com") {
-            // Parcels has no Polish page; 17TRACK has every catalog language.
-            val siteLanguage = if (components.host == "parcelsapp.com" && catalogLanguage == AppLanguage.Pl) AppLanguage.En else catalogLanguage
-            components.path = foundationReplacing(components.path, "^/[a-z]{2}(?=/|$)", "/${siteLanguage.rawValue}")
+        } else if (components.host == "t.17track.net") {
+            components.path = foundationReplacing(components.path, "^/[a-z]{2}(?=/|$)", "/${catalogLanguage.rawValue}")
         }
         return components.url
     }

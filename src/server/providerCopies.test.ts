@@ -5,7 +5,7 @@ const scan = (id: string, source: string, occurredAt: string, extra: Record<stri
   id, stage: 'in_transit', description: `Scan ${id}`, location: null, occurred_at: occurredAt,
   provider_event_id: `${source}:${id}`, ...extra,
 });
-const named = { universal_provider: 'ParcelsApp' };
+const named = { universal_provider: 'Ship24' };
 const confirmed = { routing: { confirmed_carrier: 'posti' } };
 
 describe('providerCopies', () => {
@@ -149,7 +149,7 @@ describe('providerCopies', () => {
   });
 
   it('leaves out a provider\'s other rows of the minute it read a zone away, and only those', () => {
-    // Swiss Post dates a London office's departure on Swiss time; ParcelsApp tells it on London's, twice.
+    // Swiss Post dates a London office's departure on Swiss time; Ship24 tells it on London's, twice.
     const events = [
       scan('c1', 'swiss-post', '2026-10-16T15:27:00Z', { description: 'Arrival at the processing point' }),
       scan('c2', 'swiss-post', '2026-10-16T15:57:00Z', { description: 'The consignment has left the border point' }),
@@ -167,7 +167,7 @@ describe('providerCopies', () => {
   });
 
   it('leaves out a provider\'s twin of its copy, in its words, place and stage whole hours from it, and its rows of that minute', () => {
-    // ParcelsApp tells a posting at the carrier's minute, and again on the posting office's wall clock read as UTC.
+    // Ship24 tells a posting at the carrier's minute, and again on the posting office's wall clock read as UTC.
     const events = [
       scan('c1', 'correos-chile', '2026-10-08T00:12:00Z', { description: 'Dispatched', location: 'Origin' }),
       scan('u1', 'unknown', '2026-10-08T00:12:00Z', { ...named, stage: 'accepted', description: 'Posting', location: 'Office 1' }),
@@ -235,15 +235,15 @@ describe('providerCopies', () => {
   });
 
   it('leaves out a provider\'s copy dated by the same day alone, in the words and stage of the carrier\'s', () => {
-    // USPS dates its label by the day alone; ParcelsApp's copy of it is dated by that day alone too.
-    const parcelsApp = { universal_provider: 'ParcelsApp', stage: 'registered', description: 'Shipping Label Created' };
+    // USPS dates its label by the day alone; Ship24's copy of it is dated by that day alone too.
+    const ship24 = { universal_provider: 'Ship24', stage: 'registered', description: 'Shipping Label Created' };
     const events = [
       scan('c1', 'usps', '2026-11-20T00:00:00Z', { stage: 'registered', description: 'Shipping Label Created', local_time: '2026-11-20' }),
       scan('c2', 'usps', '2026-11-21T14:05:00Z', { stage: 'accepted', description: 'USPS in possession of item', time: '2026-11-21T09:05:00-05:00' }),
-      scan('u1', 'unknown', '2026-11-20T00:00:01Z', { ...parcelsApp, local_time: '2026-11-20' }),
+      scan('u1', 'unknown', '2026-11-20T00:00:01Z', { ...ship24, local_time: '2026-11-20' }),
       // Another day, or other words, stay.
-      scan('u2', 'unknown', '2026-11-21T00:00:00Z', { ...parcelsApp, local_time: '2026-11-21' }),
-      scan('u3', 'unknown', '2026-11-20T00:00:02Z', { ...parcelsApp, description: 'Pre-Shipment Info Sent', local_time: '2026-11-20' }),
+      scan('u2', 'unknown', '2026-11-21T00:00:00Z', { ...ship24, local_time: '2026-11-21' }),
+      scan('u3', 'unknown', '2026-11-20T00:00:02Z', { ...ship24, description: 'Pre-Shipment Info Sent', local_time: '2026-11-20' }),
     ];
     const row = { carrier_data: { routing: { confirmed_carrier: 'usps' } }, tracking_events: events };
     expect(providerCopyScans(row)).toEqual(new Map([['u1', new Set(['c1'])]]));
@@ -262,8 +262,8 @@ describe('providerCopies', () => {
   });
 
   it('leaves out a provider\'s rows dated by their day alone in a stage the carrier scanned that day as often or more', () => {
-    // Japan Post times its posting and export steps; ParcelsApp gives each its day alone, at midnight and a counter.
-    const parcelsApp = (id: string, occurredAt: string, stage: string, day: string) =>
+    // Japan Post times its posting and export steps; Ship24 gives each its day alone, at midnight and a counter.
+    const ship24 = (id: string, occurredAt: string, stage: string, day: string) =>
       scan(id, 'unknown', occurredAt, { ...named, stage, description: `Step ${id}`, local_time: day });
     const timed = (id: string, occurredAt: string, stage: string, local: string) =>
       scan(id, 'japan-post', occurredAt, { stage, time: occurredAt, local_time: local });
@@ -272,18 +272,18 @@ describe('providerCopies', () => {
       timed('c2', '2026-11-15T03:19:00Z', 'in_transit', '2026-11-15T12:19:00'),
       timed('c3', '2026-11-15T03:20:00Z', 'in_transit', '2026-11-15T12:20:00'),
       // The provider's pre-advice, a stage the carrier did not scan that day, and a day it did not scan, stay.
-      parcelsApp('u1', '2026-11-14T00:00:00Z', 'registered', '2026-11-14'),
-      parcelsApp('u2', '2026-11-14T00:00:01Z', 'accepted', '2026-11-14'),
-      parcelsApp('u3', '2026-11-15T00:00:00Z', 'in_transit', '2026-11-15'),
-      parcelsApp('u4', '2026-11-15T00:00:01Z', 'in_transit', '2026-11-15'),
-      parcelsApp('u5', '2026-11-16T00:00:00Z', 'in_transit', '2026-11-16'),
+      ship24('u1', '2026-11-14T00:00:00Z', 'registered', '2026-11-14'),
+      ship24('u2', '2026-11-14T00:00:01Z', 'accepted', '2026-11-14'),
+      ship24('u3', '2026-11-15T00:00:00Z', 'in_transit', '2026-11-15'),
+      ship24('u4', '2026-11-15T00:00:01Z', 'in_transit', '2026-11-15'),
+      ship24('u5', '2026-11-16T00:00:00Z', 'in_transit', '2026-11-16'),
     ];
     const row = { carrier_data: { routing: { confirmed_carrier: 'japan-post' } }, tracking_events: events };
     expect(providerCopyScans(row)).toEqual(new Map([
       ['u2', new Set(['c1'])], ['u3', new Set(['c2', 'c3'])], ['u4', new Set(['c2', 'c3'])],
     ]));
     // More of the provider's rows in a stage that day than the carrier's scans: one is a step of its own, so all stay.
-    const more = [...events, parcelsApp('u6', '2026-11-14T00:00:02Z', 'accepted', '2026-11-14')];
+    const more = [...events, ship24('u6', '2026-11-14T00:00:02Z', 'accepted', '2026-11-14')];
     expect([...providerCopies({ ...row, tracking_events: more })].sort()).toEqual(['u3', 'u4']);
     // A carrier's scan dated by its day alone has no time of day to tell the provider's from.
     const untimed = events.map((event) => event.id === 'c1' ? { ...event, time: undefined, local_time: '2026-11-14' } : event);
@@ -311,24 +311,24 @@ describe('providerCopies', () => {
   });
 
   it('reads the day of a carrier\'s scan from its own offset when it has no local time', () => {
-    // Poczta Polska gives its time with its offset; ParcelsApp gives the scans of that day their day alone.
-    const parcelsApp = (id: string, occurredAt: string, stage: string, day: string) =>
+    // Poczta Polska gives its time with its offset; Ship24 gives the scans of that day their day alone.
+    const ship24 = (id: string, occurredAt: string, stage: string, day: string) =>
       scan(id, 'unknown', occurredAt, { ...named, stage, description: `Step ${id}`, local_time: day });
     const events = [
       scan('c1', 'poczta-polska', '2026-11-09T15:25:08Z', { stage: 'accepted', time: '2026-11-09T16:25:08+01:00' }),
       scan('c2', 'poczta-polska', '2026-11-11T01:19:19Z', { time: '2026-11-11T02:19:19+01:00' }),
       // A time in UTC alone tells no wall clock's day: 23:30 UTC is the next day in Warsaw.
       scan('c3', 'poczta-polska', '2026-11-12T23:30:00Z', { time: '2026-11-12T23:30:00Z' }),
-      parcelsApp('u1', '2026-11-09T00:00:00Z', 'accepted', '2026-11-09'),
-      parcelsApp('u2', '2026-11-11T00:00:00Z', 'in_transit', '2026-11-11'),
-      parcelsApp('u3', '2026-11-13T00:00:00Z', 'in_transit', '2026-11-13'),
+      ship24('u1', '2026-11-09T00:00:00Z', 'accepted', '2026-11-09'),
+      ship24('u2', '2026-11-11T00:00:00Z', 'in_transit', '2026-11-11'),
+      ship24('u3', '2026-11-13T00:00:00Z', 'in_transit', '2026-11-13'),
     ];
     const row = { carrier_data: { routing: { confirmed_carrier: 'poczta-polska' } }, tracking_events: events };
     expect(providerCopyScans(row)).toEqual(new Map([['u1', new Set(['c1'])], ['u2', new Set(['c2'])]]));
   });
 
   it('leaves out a provider\'s copy whole hours from a carrier\'s scan to its second, in any stage and words', () => {
-    // ParcelsApp reads a Japanese scan an hour off, as another stage, with a Chinese line added.
+    // Ship24 reads a Japanese scan an hour off, as another stage, with a Chinese line added.
     const events = [
       scan('c1', 'ecms-express', '2026-10-21T11:46:56Z', { stage: 'accepted', description: 'Arrived at origin facility.', location: 'NRT' }),
       scan('c2', 'ecms-express', '2026-10-22T15:00:00Z', { stage: 'customs' }),
@@ -364,7 +364,7 @@ describe('providerCopies', () => {
   });
 
   it('leaves out a provider\'s row, at any place, by the shift its copies show', () => {
-    // ParcelsApp reads Pitney Bowes's customs scans an hour late; its clearance has no place, and the carrier's
+    // Ship24 reads Pitney Bowes's customs scans an hour late; its clearance has no place, and the carrier's
     // scan of it is read as another stage. It reads the depot's sorting scan on the same clock.
     const events = [
       scan('c1', 'pitney-bowes', '2026-10-21T07:55:00Z', { stage: 'customs', description: 'Customs Clearance', location: 'IT' }),
@@ -423,7 +423,7 @@ describe('providerCopies', () => {
   });
 
   it('leaves out the later rows whatever their place once the provider tells three of the scans so', () => {
-    // ParcelsApp dates SkyPostal's scans when its hub sends them on, and places them at that hub.
+    // Ship24 dates SkyPostal's scans when its hub sends them on, and places them at that hub.
     const told = (n: number) => [
       scan(`c${n}`, 'posti', `2026-12-1${n}T06:00:00Z`, { description: `Step ${n}`, location: `TOWN ${n}` }),
       scan(`u${n}`, 'unknown', `2026-12-1${n}T10:2${n}:00Z`, { ...named, description: `Step ${n}`, location: 'Hub (HUB), Bogota, CO' }),

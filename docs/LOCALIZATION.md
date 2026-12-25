@@ -58,7 +58,7 @@ translating the rest.
   region, so Brazilian Portuguese (`pt-br`) asks for Portuguese. One language per parcel, never
   per viewer, or each check would reword the stored scans back and forth; copies of a
   number whose owners read different languages don't share the carrier's answer. UPU,
-  EMS, Ship24, ParcelsApp and 17TRACK are asked for English; La Poste for French. That
+  EMS, Ship24 and 17TRACK are asked for English; La Poste for French. That
   doesn't guarantee the language of every event.
 - Event identity ([`providerEventId`](../src/server/trackingSync.ts)) hashes carrier, time,
   location and description. Rewriting stored descriptions per language would duplicate

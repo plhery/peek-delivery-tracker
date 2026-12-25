@@ -1782,11 +1782,11 @@ describe('unknown postal carrier links', () => {
   it.each(['es', 'pt', 'pl'])('uses supported external-site languages for %s', (locale) => {
     const [swissPost] = parcelTrackingLinks({ carrier: 'swiss-post', trackingNumber: '993412345699999980' }, locale);
     expect(new URL(swissPost.url).searchParams.get('lang')).toBe('en');
-    const [parcels] = parcelTrackingLinks({
+    const [universal] = parcelTrackingLinks({
       carrier: 'unknown', trackingNumber: 'ZZ12345678900',
-      trackingUrl: 'https://parcelsapp.com/fr/tracking/ZZ12345678900',
+      trackingUrl: 'https://t.17track.net/fr#nums=ZZ12345678900',
     }, locale);
-    expect(parcels.url).toBe(`https://parcelsapp.com/${locale === 'pl' ? 'en' : locale}/tracking/ZZ12345678900`);
+    expect(universal.url).toBe(`https://t.17track.net/${locale}#nums=ZZ12345678900`);
   });
 
   it.each([
@@ -2300,7 +2300,6 @@ describe('deliveryLineKey', () => {
 describe('links follow successful tracking retrieval', () => {
   it.each([
     ['17TRACK', 'https://t.17track.net/fr#nums=TEST1234'],
-    ['ParcelsApp', 'https://parcelsapp.com/fr/tracking/TEST1234'],
     ['Ship24', 'https://www.ship24.com/tracking?p=TEST1234'],
     ['UPU', 'https://globaltracktrace.ptc.post/gtt.web/Search.aspx'],
     ['Postal Ninja', 'https://postal.ninja/en/track'],
@@ -2350,7 +2349,7 @@ describe('links follow successful tracking retrieval', () => {
 describe('Amazon Logistics account links', () => {
   it('replaces saved public tracker URLs with Amazon orders', () => {
     const [link] = parcelTrackingLinks({ carrier: 'amazon-logistics', trackingNumber: 'FR3000000001',
-      trackingUrl: 'https://track.amazon.fr/tracking/FR3000000001', trackingProvider: 'ParcelsApp' });
+      trackingUrl: 'https://track.amazon.fr/tracking/FR3000000001', trackingProvider: 'Ship24' });
     expect(link).toMatchObject({ name: 'Amazon Logistics', url: 'https://www.amazon.fr/gp/your-account/order-history' });
     expect(tracksAutomatically('amazon-logistics')).toBe(false);
   });

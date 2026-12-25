@@ -43,7 +43,7 @@ import { storedFile } from '../parcelFiles';
 import { assistantNote, MAX_PARCEL_FILES, type AssistantNote } from '../parcelNotes';
 import { accountOrders, createOrder, findOrder, ORDER_STAGES, orderNumber, removeOrder, setOrderArchived, updateOrder } from '../parcelOrders';
 import { holdsPostcodeCountry, savePostcodeCountry } from '../postcodeCountry';
-import { privateValues, redactedScans, senderMayBePrivate, viewerStatusText } from '../privateDetails';
+import { parcelPrivateValues, redactedScans, senderMayBePrivate, viewerStatusText } from '../privateDetails';
 import { accountShopWaits, removeShopWait } from '../shopWaits';
 import { assistantServerTitle, parcelFeedbackOn } from '../siteSettings';
 import { SupabaseError, type SameParcelAnswer, type SupabaseServiceClient } from '../supabase';
@@ -324,7 +324,7 @@ function locationWords({ location, place, writtenPlace }: TrackingEvent): string
  */
 function asParcel(row: Parameters<typeof withEventPlaces>[0]): ParcelWithEvents {
   const placed = withEventPlaces(row) as unknown as ApiPackageRow;
-  const recipient = privateValues(placed.carrier_data);
+  const recipient = parcelPrivateValues(placed.carrier_data, row.tracking_events);
   const parcel = toParcel({ ...placed, tracking_events: redactedScans(placed.tracking_events ?? [],
     (stage) => stageWords(placed.sent_back && stage === 'returned' ? 'sent_back' : stage), recipient) });
   const statusText = viewerStatusText(parcel.lastStatusText ?? null, currentStage(parcel.events, parcel.returnHeld), recipient);

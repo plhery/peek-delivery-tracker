@@ -1717,6 +1717,16 @@ describe('withEventPlaces', () => {
     ]);
   });
 
+  it('serves a marked scan to its owner in its own words, without the marks', () => {
+    // Which of its texts someone the parcel is shared with never reads (privateDetails.ts) is the server's to know.
+    const row = { id: 'parcel', carrier: 'dhl', tracking_events: [{ id: 'round', stage: 'out_for_delivery', description: 'On its way with Ben Sample',
+      location: 'Example Town', occurred_at: '2026-11-07T09:30:00Z', provider_event_id: 'dhl:round', private_words: true, private_place: true }] };
+    for (const served of [withEventPlaces(row), withoutEventSources(row)]) {
+      expect((served as typeof row).tracking_events[0]).toMatchObject({ description: 'On its way with Ben Sample', location: 'Example Town' });
+      expect(JSON.stringify(served)).not.toContain('private_');
+    }
+  });
+
   it('serves a carrier\'s notices that keep the stage after a delivery, stored pending, under the delivery', () => {
     // Synthetic RAM rows: the proof of delivery returned and captured hours after the delivery. The carrier's map says
     // they keep the stage (keptNotices); after a delivery the sync stores them pending (scanStages).

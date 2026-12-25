@@ -1,8 +1,8 @@
 import 'server-only';
 import { hasPrivateDeliveryDetails, inferStage } from 'universal-parcel-scraper';
-import { senderMayBePrivate as namesPeople, trackingPlace } from 'universal-parcel-scraper/app';
+import { scanWords, senderMayBePrivate as namesPeople, trackingPlace } from 'universal-parcel-scraper/app';
 import { locatePlace } from 'universal-parcel-scraper/places';
-import { isRecord } from './types';
+import { isRecord, type JsonObject } from './types';
 
 /** What a viewer reads of a delivery: who took it, where it was left and with what code are the recipient's. */
 export const VIEWER_DELIVERY_DESCRIPTION = 'Delivered';
@@ -100,6 +100,85 @@ function namesRecipient(text: string, values: readonly string[]): boolean {
   if (hasPrivateDeliveryDetails(text)) return true;
   const lower = text.toLocaleLowerCase();
   return values.some((value) => holdsValue(lower, value));
+}
+
+/**
+ * The marks of a stored scan whose words, or whose place, held one of the parcel's private details when Peek had it: a
+ * later answer can leave the detail out, as with another courier or another carrier, while the scan still names it. A
+ * mark says so and never what the detail was. The database keeps it when the row is written again.
+ */
+export const PRIVATE_WORDS = 'private_words';
+export const PRIVATE_PLACE = 'private_place';
+
+/** A detail that marks the scans holding it: `handedOver` when only those that hand the parcel over can name it. */
+export interface LastingDetail { value: string; handedOver?: true }
+/** Where a signatory is named: before it, a word some carriers give for one ("Scan", "Recipient") is an ordinary one. */
+const HANDED_OVER: ReadonlySet<unknown> = new Set(['delivered', 'returned']);
+
+/**
+ * The details of an answer or of carrier data that mark a scan. Not an address: one is often a town alone, which would
+ * keep the scans made there from viewers for good, while the street of one hides as long as the parcel holds it.
+ */
+export function lastingDetails(carrierData: unknown): LastingDetail[] {
+  if (!isRecord(carrierData)) return [];
+  return [
+    ...privateValues({ ...carrierData, receiver_address: null, signed_by: null }).map((value) => ({ value })),
+    ...privateValues({ signed_by: carrierData.signed_by }).map((value) => ({ value, handedOver: true as const })),
+  ];
+}
+
+/**
+ * The words and places of the marked scans, stored or as they are served (`scanWords`), by which a copy of such a scan
+ * and a status line that repeats it are found too. `told` words them as the texts they are looked up in.
+ */
+export function markedTexts(storedScans: unknown, told: (text: string) => string = (text) => text): string[] {
+  return (Array.isArray(storedScans) ? storedScans.filter(isRecord) : []).flatMap((scan) => {
+    const stage = typeof scan.stage === 'string' ? scan.stage : null;
+    const location = typeof scan.location === 'string' ? scan.location : null;
+    return [
+      ...scan[PRIVATE_WORDS] === true && typeof scan.description === 'string'
+        ? [scan.description, scanWords(scan.description, stage, location)].map((words) => withoutPhones(told(words))) : [],
+      ...scan[PRIVATE_PLACE] === true && location !== null ? [told(location)] : [],
+    ];
+  }).map((text) => text.trim().toLocaleLowerCase()).filter(Boolean);
+}
+
+/** What tells a viewer's text apart from the owner's on a stored parcel: the details its carrier data holds now, and those its marked scans held (`markedTexts`). */
+export function parcelPrivateValues(carrierData: unknown, storedScans: unknown, told?: (text: string) => string): string[] {
+  return [...new Set([...privateValues(carrierData), ...markedTexts(storedScans, told)])];
+}
+
+/**
+ * The marks a scan is owed for the private details its words, as they are served (`scanWords`), or its place hold, of
+ * those it does not bear yet. Of a row in Chinese and in English, only the English is read: a name in the other half
+ * marks nothing.
+ */
+function owedMarks(scan: JsonObject, marks: unknown, details: readonly LastingDetail[]): JsonObject {
+  const borne = isRecord(marks) ? marks : {};
+  const stage = typeof scan.stage === 'string' ? scan.stage : null;
+  const location = typeof scan.location === 'string' ? scan.location : null;
+  const holds = (text: string) => details.some(({ value, handedOver }) => (!handedOver || HANDED_OVER.has(stage))
+    && holdsValue(text.toLocaleLowerCase(), value));
+  return {
+    ...borne[PRIVATE_WORDS] !== true && typeof scan.description === 'string' && holds(withoutPhones(scanWords(scan.description, stage, location)))
+      ? { [PRIVATE_WORDS]: true } : {},
+    ...borne[PRIVATE_PLACE] !== true && location !== null && holds(location) ? { [PRIVATE_PLACE]: true } : {},
+  };
+}
+
+/** Scans about to be stored, each with the marks it is owed for these details. */
+export function withPrivateMarks(scans: readonly JsonObject[], details: readonly LastingDetail[]): JsonObject[] {
+  return scans.map((scan) => {
+    const marks = details.length > 0 ? owedMarks(scan, scan.raw_data, details) : {};
+    return Object.keys(marks).length > 0 ? { ...scan, raw_data: { ...isRecord(scan.raw_data) ? scan.raw_data : {}, ...marks } } : scan;
+  });
+}
+
+/** The stored scans owed a mark for one of these details, by their identities. */
+export function unmarkedPrivateScans(stored: readonly JsonObject[], details: readonly LastingDetail[]): { words: string[]; places: string[] } {
+  const owed = details.length > 0 ? stored.map((scan) => ({ id: String(scan.provider_event_id), marks: owedMarks(scan, scan, details) })) : [];
+  const ids = (mark: string) => owed.flatMap(({ id, marks }) => marks[mark] === true ? [id] : []);
+  return { words: ids(PRIVATE_WORDS), places: ids(PRIVATE_PLACE) };
 }
 
 /** So many digits, together or in groups, that are the whole number. */

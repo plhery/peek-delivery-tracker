@@ -33,7 +33,7 @@ import type { LookupVerification } from './lookupVerification';
 import {
   type AllowanceHolder, allowanceForecast, captureOverallAllowance, captureSharedAllowance, logOperationalEvent, type SharedAllowanceSign,
 } from './observability';
-import { privateValues, senderMayBePrivate, viewerScans, viewerStatusText, withoutTemplate } from './privateDetails';
+import { parcelPrivateValues, senderMayBePrivate, viewerScans, viewerStatusText, withoutTemplate } from './privateDetails';
 import { pushServices } from './push';
 import { legacyHosts } from './siteHosts';
 import type { PublicAllowance, StoredParcelLink, SupabaseServiceClient } from './supabase';
@@ -708,7 +708,7 @@ export function publicParcelResponse(
     ...(typeof stored.expires_at === 'string' ? { expires_at: stored.expires_at } : {}),
     place: (isRecord(stored.place) ? stored.place : null) as ApiPlannedTrackingEvent['place'],
   });
-  const recipient = privateValues(carrierData);
+  const recipient = parcelPrivateValues(carrierData, found.package.tracking_events, told);
   const shown = <T extends ApiTrackingEventRow | ApiPlannedTrackingEvent>(scans: T[]): T[] => owner ? scans : viewerScans(scans, recipient);
   const planned = shown(storedPlanned.map(step));
   const written = shown(storedWritten.map(step));

@@ -25,6 +25,7 @@ import { deliveryRequest } from './deliveryRequest';
 import { deliveryRound } from './deliveryRound';
 import { returnScan } from './returnInProgress';
 import { servedSentBack } from './sentBack';
+import { PRIVATE_PLACE, PRIVATE_WORDS } from './privateDetails';
 import { RETURN_STATE } from './returnState';
 import { noteShownEstimate, peekAiCall, type PeekAiCall } from './peekAi';
 import { storedAhead as storedAheadOf } from './futureScans';
@@ -42,8 +43,9 @@ let reported = false;
 /**
  * The stored point only feeds the place, the source, provider and stage source only tell
  * Peek's own rows, relay copies, provider copies and notices apart, the status code and the time the carrier's
- * system wrote the scan only feed Peek AI (peekAi.ts), and what a scan says of a return names the parcel's
- * (`return_scan`, returnInProgress.ts): the API returns none of them. A row of a relay pair names the other row instead (`relayLeads`),
+ * system wrote the scan only feed Peek AI (peekAi.ts), what a scan says of a return names the parcel's
+ * (`return_scan`, returnInProgress.ts), and its marks tell what a link's viewer never reads (privateDetails.ts): the API
+ * returns none of them. A row of a relay pair names the other row instead (`relayLeads`),
  * a carrier's repeat of a scan the newest of its run (scanRepeats.ts), which names the run's first scan when the parcel
  * sat with it (`first_of_run`), and a
  * carrier's notice in the stage of its scan before it that scan (stageNotices.ts). A
@@ -71,6 +73,8 @@ function served(event: JsonObject, parcelCarrier: unknown, relayOf?: string, fir
   delete rest[RETURN_STATE];
   delete rest.provider_code;
   delete rest.written_at;
+  delete rest[PRIVATE_WORDS];
+  delete rest[PRIVATE_PLACE];
   delete rest[STORED_WORDS];
   if (tieOrder(rest.tie_order) < 0) delete rest.tie_order;
   if (rest.timed_position !== true) delete rest.timed_position;
@@ -410,6 +414,8 @@ export function withoutEventSources(row: JsonObject): JsonObject {
       delete rest.universal_provider;
       delete rest.stage_source;
       delete rest.kept_stage;
+      delete rest[PRIVATE_WORDS];
+      delete rest[PRIVATE_PLACE];
       return rest;
     }),
   };

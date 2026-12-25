@@ -304,6 +304,33 @@ describe('what a link shows', () => {
       .toEqual([undefined, undefined]);
   });
 
+  it('keeps a courier\'s name to the owner in a marked scan, its other carrier\'s copy and the status line, on a page that hides the number too', () => {
+    // Synthetic wording: the parcel's carrier data names nobody any more, and the scan is marked from when it did.
+    const words = 'On its way with Ben Sample as TESTPARCEL983456';
+    const scan = (id: string, stage: string, description: string, at: string, more: JsonObject = {}) => ({ id, package_id: 'parcel', stage, description,
+      location: 'Leipzig, DE', occurred_at: at, provider_event_id: id, point: null, ...more });
+    const shown = (link: JsonObject) => publicParcelResponse({
+      link: { id: 'k7Qm2xHd9RtW', created_at: '2026-10-02T08:00:00Z', forget_at: null, ...link },
+      package: { id: 'parcel', tracking_number: 'TESTPARCEL983456', carrier: 'dhl', sync_status: 'ok', created_at: '2026-10-02T08:00:00Z',
+        current_stage: 'out_for_delivery', last_status_text: words, carrier_data: {},
+        tracking_events: [scan('dhl:round', 'out_for_delivery', words, '2026-10-05T08:00:00+00:00', { private_words: true }),
+          scan('unknown:round', 'out_for_delivery', words, '2026-10-05T08:00:20+00:00'),
+          scan('dhl:hub', 'in_transit', 'Sorted', '2026-10-04T08:00:00+00:00')] },
+    }, alerts).package;
+    const owner = shown({ owner: true });
+    expect(owner.last_status_text).toBe(words);
+    expect(owner.tracking_events.map(({ description }) => description)).toContain(words);
+    for (const link of [{ owner: false, show_number: true }, { owner: false, show_number: false }]) {
+      const viewer = shown(link);
+      expect(viewer.last_status_text).toBeNull();
+      expect(viewer.tracking_events).toContainEqual(expect.objectContaining({ id: 'dhl:round', stage: 'out_for_delivery', description: '',
+        location: 'Leipzig, DE', occurred_at: '2026-10-05T08:00:00+00:00', place: expect.objectContaining({ name: 'Leipzig' }) }));
+      expect(viewer.tracking_events).toContainEqual(expect.objectContaining({ id: 'dhl:hub', description: 'Sorted' }));
+      expect(JSON.stringify(viewer)).not.toContain('Ben Sample');
+    }
+    expect(JSON.stringify([owner, shown({ owner: false })])).not.toContain('private_');
+  });
+
   it('publishes exactly the carrier details the contract lists', () => {
     const schema = contract.components.schemas.PublicPackage;
     const listed = Object.keys(schema.properties.carrier_data.properties).sort();

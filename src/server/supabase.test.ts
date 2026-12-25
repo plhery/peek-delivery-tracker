@@ -130,6 +130,15 @@ describe('guarded tracking writes', () => {
     await expect(client.applyTrackingSync({ id: 'package-1' }, {})).rejects.toThrow('generation');
   });
 
+  it('marks stored scans through the function only the server can call', async () => {
+    const client = new SupabaseServiceClient('https://database.example', 'service-key');
+    const request = vi.spyOn(client, 'request').mockResolvedValue(2);
+    await client.markPrivateScans('package-1', ['sto:round'], ['sto:door']);
+    expect(request).toHaveBeenCalledExactlyOnceWith('/rest/v1/rpc/mark_private_scans', {
+      method: 'POST', body: { p_package_id: 'package-1', p_words: ['sto:round'], p_places: ['sto:door'] },
+    });
+  });
+
   it('follows its own writes, and answers null when another check wrote the parcel since it was read', async () => {
     const client = new SupabaseServiceClient('https://database.example', 'service-key');
     let stored = 7;
@@ -207,7 +216,7 @@ describe('guarded tracking writes', () => {
     await user.listPackages();
     await user.listActivePackages();
 
-    const identities = `${STORED_EVENT_IDENTITIES}:tracking_events(provider_event_id,occurred_at,stage,description,location,time:raw_data->>time,provider_code:raw_data->>provider_code,observed_without_provider_timestamp:raw_data->observed_without_provider_timestamp,universal_provider:raw_data->>universal_provider,local_time:raw_data->>local_time,time_zone:raw_data->>time_zone,time_zone_basis:raw_data->>time_zone_basis,time_provenance:raw_data->>time_provenance,provider_time_iso:raw_data->>provider_time_iso,retimed_from:raw_data->>retimed_from,stage_source:raw_data->>stage_source,summary_snapshot:raw_data->summary_snapshot,provider_leg:raw_data->>provider_leg,created_at)`;
+    const identities = `${STORED_EVENT_IDENTITIES}:tracking_events(provider_event_id,occurred_at,stage,description,location,time:raw_data->>time,provider_code:raw_data->>provider_code,observed_without_provider_timestamp:raw_data->observed_without_provider_timestamp,universal_provider:raw_data->>universal_provider,local_time:raw_data->>local_time,time_zone:raw_data->>time_zone,time_zone_basis:raw_data->>time_zone_basis,time_provenance:raw_data->>time_provenance,provider_time_iso:raw_data->>provider_time_iso,retimed_from:raw_data->>retimed_from,stage_source:raw_data->>stage_source,summary_snapshot:raw_data->summary_snapshot,provider_leg:raw_data->>provider_leg,private_words:raw_data->private_words,private_place:raw_data->private_place,created_at)`;
     // With the mark on a parcel to verify and what its first answer is checked against (firstAnswer.ts), and the carrier's
     // number the phone read on a shop's page (shopImport/readings.ts).
     expect(select(serviceRequest, 0).endsWith(`,owner_locale,verify_until,verify_context,shop_number,${identities}`)).toBe(true);
@@ -219,13 +228,13 @@ describe('guarded tracking writes', () => {
     // the parcel joined its account. When a scan was stored only dates the parcel's news, and with the time a carrier
     // re-dated it from, tells a delivery stored ahead of its time. The carrier's status code and the time its system wrote
     // a scan are read only for Peek AI, which eventPlaces.ts serves without them, as it does the stage the server keeps the
-    // parcel in, which tells the scans dated after its end from its story.
+    // parcel in, which tells the scans dated after its end from its story, and the marks of a scan its owner alone reads.
     const apiShape = 'id,tracking_number,label,carrier,created_at,expected_delivery,last_status_text,'
       + 'last_synced_at,sync_status,sync_error,tracking_url,dpd_postcode,phone_digits,carrier_data,archived_at,marked_delivered_at,'
       + 'notifications_muted,email_muted,seen_at,shop_name,shop_site,shop_read_at,shop_paused,shop_updates,shop_return,shop_wait_id,shop_stage,shop_stage_at,saved_stage:current_stage,tracking_events(id,package_id,stage,description,location,occurred_at,stored_at:created_at,provider_event_id,point:raw_data->point,'
       + 'time:raw_data->>time,local_time:raw_data->>local_time,observed:raw_data->observed_without_provider_timestamp,universal_provider:raw_data->>universal_provider,'
       + 'recipient_action:raw_data->>recipient_action,return_state:raw_data->>return_state,tie_order:raw_data->tie_order,timed_position:raw_data->timed_position,stage_source:raw_data->>stage_source,kept_stage:raw_data->kept_stage,'
-      + 'retimed_from:raw_data->>retimed_from,provider_time_iso:raw_data->>provider_time_iso,provider_code:raw_data->>provider_code,written_at:raw_data->>written_at)';
+      + 'retimed_from:raw_data->>retimed_from,provider_time_iso:raw_data->>provider_time_iso,provider_code:raw_data->>provider_code,written_at:raw_data->>written_at,private_words:raw_data->private_words,private_place:raw_data->private_place)';
     // The owner's own reads add whether the parcel is to verify (toVerify.ts), and its private note and its files; the
     // service role's never do.
     const ownerShape = `${apiShape},verify_until,${NOTE_EMBED}`;

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
-  privateValues, redactedScans, senderMayBePrivate, VIEWER_DELIVERY_DESCRIPTION, viewerLocation, viewerScan, viewerScans, viewerStatusText,
+  lastingDetails, markedTexts, parcelPrivateValues, privateValues, redactedScans, senderMayBePrivate, unmarkedPrivateScans, VIEWER_DELIVERY_DESCRIPTION, viewerLocation, viewerScan,
+  viewerScans, viewerStatusText, withPrivateMarks,
 } from './privateDetails';
 
 describe('a sender who can be a private person', () => {
@@ -190,5 +191,75 @@ describe('a scan as a viewer reads it', () => {
     expect(viewerStatusText('Out for delivery to Ann Example', 'out_for_delivery', values)).toBeNull();
     expect(viewerStatusText('In transit', 'in_transit', values)).toBe('In transit');
     expect(viewerStatusText(null, 'in_transit')).toBeNull();
+  });
+});
+
+describe('a scan marked while the detail it names is known', () => {
+  const details = lastingDetails({ courier_name: 'Ann Example', receiver_address: '12 Example Street\nManchester' });
+  const round = { provider_event_id: 'sto:round', stage: 'out_for_delivery', description: 'On its way with Ann Example', location: 'Manchester' };
+  const door = { provider_event_id: 'sto:door', stage: 'in_transit', description: 'Sorted', location: 'Ann Example, Manchester' };
+  const hub = { provider_event_id: 'sto:hub', stage: 'in_transit', description: 'Sorted', location: 'Manchester' };
+
+  it('is marked for a person, a code or a note, never for an address, which can be a town alone', () => {
+    const answer = { signed_by: 'A. Example', receiver_name: 'Ann Example', pickup_code: '4815', courier_name: 'Ben Sample', courier_phone: '07700 900123',
+      delivery_note: 'Behind the shed', receiver_address: 'Example Town' };
+    expect(lastingDetails(answer).map(({ value }) => value).sort()).toEqual(privateValues(answer).filter((value) => value !== 'example town').sort());
+    expect(unmarkedPrivateScans([{ ...hub, location: 'Example Town' }], lastingDetails(answer))).toEqual({ words: [], places: [] });
+    expect(lastingDetails(null)).toEqual([]);
+  });
+
+  it('is marked for a signatory only where the parcel is handed over: some carriers give an ordinary word for one', () => {
+    const signed = lastingDetails({ signed_by: 'SCAN' });
+    const scans = ['in_transit', 'delivered', 'returned'].map((stage) => ({ provider_event_id: `dhl:${stage}`, stage, description: 'Export Scan', location: 'Manchester' }));
+    expect(unmarkedPrivateScans(scans, signed)).toEqual({ words: ['dhl:delivered', 'dhl:returned'], places: [] });
+    expect(unmarkedPrivateScans(scans, lastingDetails({ courier_name: 'SCAN' })).words).toHaveLength(3);
+  });
+
+  it('is not marked for a name in the half of its words nobody reads', () => {
+    const both = { ...round, description: '快递员张三正在派送。The parcel is out for delivery' };
+    const courier = lastingDetails({ courier_name: '张三' });
+    expect(unmarkedPrivateScans([both], courier)).toEqual({ words: [], places: [] });
+    expect(unmarkedPrivateScans([{ ...both, description: '快递员张三正在派送' }], courier)).toEqual({ words: ['sto:round'], places: [] });
+  });
+
+  it('says which part holds one, never the detail, and leaves any other scan as it is', () => {
+    const answered = [round, door, hub].map((scan) => ({ ...scan, raw_data: { time: '2026-12-01' } }));
+    const marked = withPrivateMarks(answered, details);
+    expect(marked.map(({ raw_data }) => raw_data)).toEqual([
+      { time: '2026-12-01', private_words: true }, { time: '2026-12-01', private_place: true }, { time: '2026-12-01' },
+    ]);
+    expect(marked[2]).toBe(answered[2]);
+    expect(withPrivateMarks([round], details)[0].raw_data).toEqual({ private_words: true });
+    expect(withPrivateMarks(answered, [])).toEqual(answered);
+  });
+
+  it('is asked of the stored scans that do not bear it yet', () => {
+    expect(unmarkedPrivateScans([round, door, hub], details)).toEqual({ words: ['sto:round'], places: ['sto:door'] });
+    expect(unmarkedPrivateScans([{ ...round, private_words: true }, { ...door, private_place: true }, hub], details)).toEqual({ words: [], places: [] });
+    expect(unmarkedPrivateScans([round], [])).toEqual({ words: [], places: [] });
+    // A courier's phone number goes from the words by itself, and is no reason to lose the rest.
+    const phone = { ...round, description: 'With the courier, phone 07700 900123' };
+    expect(unmarkedPrivateScans([phone], lastingDetails({ courier_phone: '07700 900123' }))).toEqual({ words: [], places: [] });
+  });
+
+  it('is hidden without the detail, with its copies and the status line that repeats it', () => {
+    const stored = [{ ...round, private_words: true }, { ...door, private_place: true }, hub];
+    const known = parcelPrivateValues({ status: 'out_for_delivery' }, stored);
+    expect(viewerScan({ ...round, place: { name: 'Manchester' } }, known)).toMatchObject({ stage: 'out_for_delivery', description: '', location: 'Manchester', place: { name: 'Manchester' } });
+    expect(viewerScan(door, known)).toMatchObject({ stage: 'in_transit', description: 'Sorted', location: null });
+    expect(viewerScan(hub, known)).toBe(hub);
+    expect(viewerStatusText(round.description, 'out_for_delivery', known)).toBeNull();
+    // A copy of it, stored under another carrier.
+    expect(unmarkedPrivateScans([...stored, { ...round, provider_event_id: 'unknown:round' }], markedTexts(stored).map((value) => ({ value })))).toEqual({ words: ['unknown:round'], places: [] });
+    expect(redactedScans([round, hub], (stage) => `Stage ${stage}`, known).map(({ description }) => description)).toEqual(['Stage out_for_delivery', 'Sorted']);
+    // Its words alone don't tell that they name someone.
+    expect(viewerScan(round, parcelPrivateValues({}, [round]))).toBe(round);
+  });
+
+  it('is found in the words a page masks numbers in and cuts phone numbers from', () => {
+    const text = 'On its way with Ann Example as TESTPARCEL983456, phone 07700 900123';
+    const told = (words: string) => words.replace('TESTPARCEL983456', '••• 3456');
+    const known = parcelPrivateValues({}, [{ ...round, description: text, private_words: true }], told);
+    expect(viewerScan({ ...round, description: told(text) }, known).description).toBe('');
   });
 });

@@ -72,9 +72,10 @@ const PACKAGE_COLUMNS = [
  * stored ahead (`shownEvents`).
  * The scraper's `recipient_action`, `tie_order` and `timed_position` are served as they were stored. Peek AI reads a scan's status code
  * (`provider_code`) and when the carrier's system wrote it (`written_at`), and what a scan says of a return
- * (`return_state`) tells where one started (returnInProgress.ts): the response leaves them out too.
+ * (`return_state`) tells where one started (returnInProgress.ts): the response leaves them out too. So it does the marks
+ * of a scan whose words or place only the parcel's owner reads (`private_words`, `private_place`, privateDetails.ts).
  */
-const PACKAGE_EVENTS = 'tracking_events(id,package_id,stage,description,location,occurred_at,stored_at:created_at,provider_event_id,point:raw_data->point,time:raw_data->>time,local_time:raw_data->>local_time,observed:raw_data->observed_without_provider_timestamp,universal_provider:raw_data->>universal_provider,recipient_action:raw_data->>recipient_action,return_state:raw_data->>return_state,tie_order:raw_data->tie_order,timed_position:raw_data->timed_position,stage_source:raw_data->>stage_source,kept_stage:raw_data->kept_stage,retimed_from:raw_data->>retimed_from,provider_time_iso:raw_data->>provider_time_iso,provider_code:raw_data->>provider_code,written_at:raw_data->>written_at)';
+const PACKAGE_EVENTS = 'tracking_events(id,package_id,stage,description,location,occurred_at,stored_at:created_at,provider_event_id,point:raw_data->point,time:raw_data->>time,local_time:raw_data->>local_time,observed:raw_data->observed_without_provider_timestamp,universal_provider:raw_data->>universal_provider,recipient_action:raw_data->>recipient_action,return_state:raw_data->>return_state,tie_order:raw_data->tie_order,timed_position:raw_data->timed_position,stage_source:raw_data->>stage_source,kept_stage:raw_data->kept_stage,retimed_from:raw_data->>retimed_from,provider_time_iso:raw_data->>provider_time_iso,provider_code:raw_data->>provider_code,written_at:raw_data->>written_at,private_words:raw_data->private_words,private_place:raw_data->private_place)';
 /**
  * The stage the server keeps the parcel in, under a name of its own: it only tells the scans dated after the parcel's end
  * from its story (`withoutLateStages` in eventPlaces.ts), and the response leaves it out, as the apps read the stage from the scans.
@@ -102,7 +103,7 @@ const ACTIVE_PACKAGE_SELECT = 'id,user_id,one_off,tracking_number,label,carrier,
  * mapper reads it.
  */
 export const STORED_EVENT_IDENTITIES = 'stored_event_identities';
-const SYNC_EVENT_IDENTITIES = `${STORED_EVENT_IDENTITIES}:tracking_events(provider_event_id,occurred_at,stage,description,location,time:raw_data->>time,provider_code:raw_data->>provider_code,observed_without_provider_timestamp:raw_data->observed_without_provider_timestamp,universal_provider:raw_data->>universal_provider,local_time:raw_data->>local_time,time_zone:raw_data->>time_zone,time_zone_basis:raw_data->>time_zone_basis,time_provenance:raw_data->>time_provenance,provider_time_iso:raw_data->>provider_time_iso,retimed_from:raw_data->>retimed_from,stage_source:raw_data->>stage_source,summary_snapshot:raw_data->summary_snapshot,provider_leg:raw_data->>provider_leg,created_at)`;
+const SYNC_EVENT_IDENTITIES = `${STORED_EVENT_IDENTITIES}:tracking_events(provider_event_id,occurred_at,stage,description,location,time:raw_data->>time,provider_code:raw_data->>provider_code,observed_without_provider_timestamp:raw_data->observed_without_provider_timestamp,universal_provider:raw_data->>universal_provider,local_time:raw_data->>local_time,time_zone:raw_data->>time_zone,time_zone_basis:raw_data->>time_zone_basis,time_provenance:raw_data->>time_provenance,provider_time_iso:raw_data->>provider_time_iso,retimed_from:raw_data->>retimed_from,stage_source:raw_data->>stage_source,summary_snapshot:raw_data->summary_snapshot,provider_leg:raw_data->>provider_leg,private_words:raw_data->private_words,private_place:raw_data->private_place,created_at)`;
 /**
  * What the sync loaders read besides the parcel's columns: the owner's app language (a computed
  * field, migration 20261025180000), in which a carrier that words its scans in several languages
@@ -2810,6 +2811,13 @@ export class SupabaseServiceClient extends SupabaseClient {
       return true;
     }
     return applied === null ? null : false;
+  }
+
+  /** Marks stored scans whose words or place only the parcel's owner reads (privateDetails.ts), by their identities; nothing else of them or of the parcel changes. */
+  async markPrivateScans(packageId: string, words: readonly string[], places: readonly string[]): Promise<void> {
+    await this.request('/rest/v1/rpc/mark_private_scans', {
+      method: 'POST', body: { p_package_id: packageId, p_words: words, p_places: places },
+    });
   }
 
   async startSyncAttempt(attemptId: string, values: JsonObject, lease?: { jobId: string; workerId: string }): Promise<void> {

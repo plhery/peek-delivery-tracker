@@ -86,6 +86,9 @@ import { carrierMovedAt, DELIVERY_FOLLOWED_MS, eventStage, keptNotices, RETURN_F
 import { DIRECT_HISTORY, directHistory, heldRows, providerCopies } from './providerCopies';
 import { currentCarrier, earlierCarrier } from './relayCopies';
 import { remembered } from './remembered';
+import {
+  type LastingDetail, lastingDetails, markedTexts, PRIVATE_PLACE, PRIVATE_WORDS, unmarkedPrivateScans, withPrivateMarks,
+} from './privateDetails';
 import { RETURN_STATE, returnState } from './returnState';
 import { tellsArrival } from './sentBack';
 import { inTurns, keptInTurns } from './turns';
@@ -3737,6 +3740,8 @@ export class TrackingSyncService {
     // The earlier carrier's follow-up the check made while the delivery carrier failed: its new scans, and when it
     // was asked, are saved whether the check fails or another source answers.
     const outage: { earlier?: EarlierInOutage } = {};
+    // The people's details the check's answers gave, those of an answer or a carrier the parcel doesn't keep among them.
+    const detailsGiven: LastingDetail[] = [];
 
     const persist = async (
       values: JsonObject,
@@ -3758,9 +3763,29 @@ export class TrackingSyncService {
         delete data.add_recognition_pending;
         values.carrier_data = data;
       }
+      // A scan that names one of these details is marked while they are known: a later answer can leave a detail out, and
+      // those the parcel is shared with read none of the words that still name it (privateDetails.ts).
+      const rows = storedEventIdentities(parcel);
+      const details = [...markedTexts(rows).map((value) => ({ value })), ...detailsGiven,
+        ...[parcel.carrier_data, values.carrier_data, outage.earlier?.answer].flatMap(lastingDetails)];
+      const mark = async (stored: JsonObject[]) => {
+        const { words, places } = unmarkedPrivateScans(stored, details);
+        if (words.length === 0 && places.length === 0) return;
+        await this.client.markPrivateScans(String(parcel.id), words, places);
+        for (const row of rows) {
+          if (words.includes(String(row.provider_event_id))) row[PRIVATE_WORDS] = true;
+          if (places.includes(String(row.provider_event_id))) row[PRIVATE_PLACE] = true;
+        }
+      };
+      newEvents = withPrivateMarks(newEvents, details);
+      const rewritten = new Set([...deleteEventIds, ...newEvents.map((event) => String(event.provider_event_id))]);
+      await mark(rows.filter((row) => !rewritten.has(String(row.provider_event_id))));
       const applied = context.lease
         ? await this.client.applyTrackingSync(parcel, values, newEvents, deleteDescriptions, deleteEventIds, context.lease)
         : await this.client.applyTrackingSync(parcel, values, newEvents, deleteDescriptions, deleteEventIds);
+      // Nothing was written: the scans it read, and those of its answer another check has stored since, are marked where
+      // they are, for what this check alone knows.
+      if (!applied) await mark([...rows, ...newEvents]);
       if (applied === null) throw new OvertakenTrackingSync('Another check wrote the parcel during the check');
       if (!applied) {
         throw new SupersededTrackingSync('Tracking configuration changed during the check');
@@ -4043,6 +4068,7 @@ export class TrackingSyncService {
           result: Object.fromEntries(Object.entries(fetched.result).filter(([key]) => !HANDED_OVER_FROM.includes(key))) as CarrierResult };
       }
       ({ result, sourceCarrierId } = fetched);
+      detailsGiven.push(...lastingDetails(result), ...lastingDetails(fetched.earlierResult));
       // A universal provider keeps a scan it can't place on its wall clock alone (`local_time`), as Ship24
       // does most of a history for a number filed under no carrier: such a scan is dated on the zone the scraper deduces,
       // as a carrier's own answer is and as the stored-scan replay dates the provider's rows, or the check kept only the

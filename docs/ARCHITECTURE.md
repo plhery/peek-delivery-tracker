@@ -273,8 +273,14 @@ Key server modules:
     by its stage; a notice in no stage, another scan's copy, a place and a status line that name
     one are left out. A text names one when the scraper's `hasPrivateDeliveryDetails` matches it
     or it holds, in whole words, one of the details the parcel's carrier data holds
-    (`PRIVATE_CARRIER_DATA` in `privateDetails.ts`; of an address, its street). A scan's words
-    lose a phone number, as a courier's.
+    (`PRIVATE_CARRIER_DATA` in `privateDetails.ts`; of an address, its street). A later answer
+    can leave that detail out, as with another courier, so a check marks the scans whose words
+    or place hold one while it is known (`private_words` and `private_place` in the row's
+    `raw_data`, true and never the detail): not for an address, which can be a town alone, nor
+    for a signatory before the parcel is handed over, which can be an ordinary word. The database
+    keeps the marks when the row is written again or joins another parcel's, a viewer and an
+    assistant read neither those words nor a copy of them, and the owner's answer leaves the
+    marks out. A scan's words lose a phone number, as a courier's.
     A place loses a postcode that leads to a street, as Britain's do, and names its town instead.
     Nor does a viewer get the town the parcel is addressed to that the owner's map heads for,
     or the town the owner's parcels are usually delivered to; emails draw neither.

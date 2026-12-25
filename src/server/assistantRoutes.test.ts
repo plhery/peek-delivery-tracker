@@ -843,6 +843,20 @@ describe('the MCP endpoint', () => {
     expect(answers[1]!.result!.structuredContent!.history).toContainEqual(expect.objectContaining({ status: 'returned', description: 'Returned to sender' }));
   });
 
+  it('reads a scan marked for a courier\'s name in its stage\'s words once the answer names the courier no more', async () => {
+    const base = stored(9, 'out_for_delivery');
+    const parcel = { ...base, last_status_text: 'On its way with Ben Sample', carrier_data: { sender_name: 'Example Shop' },
+      tracking_events: [base.tracking_events[0]!, { ...base.tracking_events[1]!, description: 'On its way with Ben Sample', private_words: true }] };
+    vi.spyOn(service, 'listAccountPackages').mockResolvedValue([parcel]);
+    vi.spyOn(service, 'getOwnedPackage').mockResolvedValue(parcel);
+    const secret = connect(['parcels:read']);
+    const list = await call(secret, 'list_parcels', { status: 'all' });
+    const read = await call(secret, 'get_parcel', { parcel: parcel.id });
+    // Its time, its stage and its place stay.
+    expect(read.result!.structuredContent!.history).toContainEqual({ time: LATEST, status: 'out_for_delivery', description: 'Out for delivery', location: 'Example Hub' });
+    for (const text of [JSON.stringify(list), JSON.stringify(read)]) expect(text).not.toMatch(/Ben Sample|private_/);
+  });
+
   it('reads the scans as a link\'s viewer does: no recipient, signatory, code or door in any text', async () => {
     // Synthetic wording: a delivery that names who took it, a scan and a place that name the receiver, a status line
     // that names the signatory, and a scan with a collection code.

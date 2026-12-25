@@ -1,0 +1,6 @@
+If a parcel’s address is wrong or incomplete, its page says who can correct it.
+If a carrier can’t be reached to check your ZIP code, Peek saves it, tells you and keeps trying.
+If a carrier finds nothing with the phone digits you gave, the parcel’s page says so and lets you change them.
+For more carriers than before, the link to their website opens your parcel directly.
+Your search and filters are cleared when you switch accounts.
+If your session expires, the sign-in screen says so.

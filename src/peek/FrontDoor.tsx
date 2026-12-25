@@ -508,14 +508,13 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
                   onFocus={touch}
                   onPaste={() => {
                     pasting.current = true;
-                    // A paste that changes nothing must not make the next keystroke look pasted.
+                    // A paste may come in several inputs, one for each line; the next keystroke is no part of it.
                     setTimeout(() => { pasting.current = false; });
                   }}
                   onInput={(event) => {
                     touch();
                     came.current = pasting.current ? 'paste' : 'typing';
                     send({ type: 'edit', text: event.currentTarget.value, via: came.current });
-                    pasting.current = false;
                   }}
                   onBlur={() => send({ type: 'blur' })}
                   onKeyDown={onKeyDown} />

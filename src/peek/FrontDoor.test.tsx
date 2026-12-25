@@ -230,6 +230,23 @@ describe('FrontDoor', () => {
     await waitFor(() => expect(onTracked).toHaveBeenCalledOnce());
   });
 
+  it.each([
+    ['goes on after a paste that comes line by line', false],
+    ['waits for Track when something is typed after a paste', true],
+  ])('%s', async (_, typed) => {
+    let answer: (value: unknown) => void = () => undefined;
+    mocks.detect.mockReturnValueOnce(new Promise((resolve) => { answer = resolve; }));
+    const { field } = door();
+    const text = `Your order has shipped!\nTracking number: ${SHARED}`;
+    fireEvent.paste(field);
+    type(field, text);
+    fireEvent.input(field);
+    await act(async () => { await new Promise((resolve) => { setTimeout(resolve); }); });
+    if (typed) type(field, `${text} `);
+    await act(async () => { answer({ trackingNumber: SHARED, carrier: 'seur', asked: ['dpd', 'seur'] }); });
+    expect(mocks.lookup).toHaveBeenCalledTimes(typed ? 0 : 1);
+  });
+
   it('looks up a pasted Express-shaped number without a carrier after recognition finds none', async () => {
     const number = '0000000046';
     mocks.detect.mockResolvedValueOnce({ trackingNumber: number, carrier: 'unknown', asked: ['relais-colis', 'tipsa'] });

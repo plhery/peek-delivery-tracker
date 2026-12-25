@@ -295,6 +295,9 @@ describe('what a link shows', () => {
     // Shanghai and Amsterdam's airport by their codes: neither St Helena nor three letters.
     expect(read({}, [scan('here', 'in_transit', 'AMS', '09'), scan('there', 'in_transit', 'SH', '07')]))
       .toEqual([expect.objectContaining({ country: 'NL', name: 'Amsterdam' }), expect.objectContaining({ country: 'CN', name: 'Shanghai' })]);
+    // A town named as its country is reads as the country alone, as "Hong Kong" in words does.
+    expect(read({}, [scan('here', 'in_transit', 'HKG', '09'), scan('there', 'in_transit', 'Hong Kong', '07')]))
+      .toEqual([expect.objectContaining({ country: 'HK', name: '' }), expect.objectContaining({ country: 'HK', name: '' })]);
     expect(read({}, [scan('door', 'in_transit', '12 Example Street, Example Town', '09')], { receiver_address: '12 Example Street\nExample Town' }))
       .toEqual([undefined]);
     expect(read({ gift: true, shared: true }, [scan('here', 'in_transit', 'AMS', '09'), scan('there', 'accepted', 'Shenzhen, CN', '07')]))

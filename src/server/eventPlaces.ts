@@ -1047,10 +1047,14 @@ function writtenPlaces(locations: readonly (string | null)[], placed: readonly (
 /** A place written as a code alone, as an airport's ("AMS") or a Chinese province's or city's ("SH"). */
 const CODE_ALONE = /^[A-Z]{2,3}$/;
 
-/** How a location's words read (`writtenPlaces`), a code alone by the town it was placed in: "AMS" is Amsterdam. */
+/**
+ * How a location's words read (`writtenPlaces`), a code alone by the town it was placed in: "AMS" is Amsterdam. A town
+ * that shares its country's name reads as the country alone, as that name in words does: "HKG" is Hong Kong, said once.
+ */
 function placedCodeName(location: unknown, place: EventPlace | null, written: JsonObject): JsonObject {
-  return place?.precision === 'city' && typeof location === 'string' && CODE_ALONE.test(location.trim())
-    ? { ...written, country: place.country, name: place.name } : written;
+  if (place?.precision !== 'city' || typeof location !== 'string' || !CODE_ALONE.test(location.trim())) return written;
+  const named = trackingPlace(place.name);
+  return { ...written, country: place.country, name: named.country === place.country ? named.place : place.name };
 }
 
 const countedImplausible = new Set<string>();

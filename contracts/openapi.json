@@ -170824,7 +170824,7 @@
           "first_of_run": {
             "type": "string",
             "format": "uuid",
-            "description": "Set on the newest scan of a carrier's run of the very same update (see relay_of) that lasted longer than an hour (a day for a USPS or BRT departure, which its carrier re-dates), with the id of the run's first scan, served under this one: the parcel sat since then. Apps show a muted line under the scan, \"Same update since\" that scan's time when it was on the same day as this one, or its day otherwise (timeline.sameSince)."
+            "description": "Set on the newest scan of a carrier's run of the very same update (see relay_of) that lasted longer than an hour (a day for a USPS or BRT departure, which its carrier re-dates), with the id of the run's first scan, served under this one: the parcel sat since then. Or on an announcement told again over longer than an hour (see relay_of), with the id of its oldest. Apps show a muted line under the scan, \"Same update since\" that scan's time when it was on the same day as this one, or its day otherwise (timeline.sameSince)."
           },
           "recipient_action": {
             "$ref": "#/components/schemas/RecipientAction",

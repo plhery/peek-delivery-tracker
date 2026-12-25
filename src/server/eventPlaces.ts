@@ -14,7 +14,7 @@ import { DIRECT_HISTORY, heldRows, providerCopies, providerCopyScans, toldLater 
 import { outdatedTimetable } from './forwarderTimetable';
 import { copyTellsProblem, currentCarrier, languageTwins, providerTwins, relayCopies } from './relayCopies';
 import { otherLanguages, scanLanguage } from './scanLanguage';
-import { laterLeads, lineLeads, readWords, repeatFolds, scanSource, wordingTwins } from './scanRepeats';
+import { laterLeads, lineLeads, readWords, repeatFolds, RUN_MS, scanSource, wordingTwins } from './scanRepeats';
 import { servedTemplate, STORED_WORDS } from './scanTemplates';
 import { latestNotice, newestFirst, noticeScan, stageNotices } from './stageNotices';
 import { servedCarrierOutage, servedCarrierRefusal } from './carrierOutages';
@@ -1184,6 +1184,14 @@ function placedEvents(row: JsonObject, events: readonly JsonObject[], copyScans:
   // Two of one instant go in the apps' order (`sortEventsDesc`): the database gives them in any.
   const later = laterLeads(events.filter((event) => !steps.has(String(event.id)))
     .sort((left, right) => newestFirst(left, right) || String(right.id).localeCompare(String(left.id))), heldRows(stored), stored.carrier);
+  // Such an announcement says since when it was told, as a parcel that sat does: from its oldest row, or the first of that row's own run.
+  const timeOf = new Map(events.map((event) => [String(event.id), Date.parse(String(event.occurred_at))]));
+  const stageOf = new Map(events.map((event) => [String(event.id), event.stage]));
+  for (const lead of new Set(later.values())) {
+    const rows = [lead, ...[...later].flatMap(([id, top]) => top === lead && stageOf.get(id) === stageOf.get(lead) ? [id] : [])];
+    const first = rows.map((id) => starts.get(id) ?? id).reduce((oldest, id) => timeOf.get(id)! < timeOf.get(oldest)! ? id : oldest);
+    if (timeOf.get(lead)! - timeOf.get(first)! > RUN_MS) starts.set(lead, first);
+  }
   const under = new Set([...steps.keys(), ...later.keys()]);
   const latest = latestNotice(events, under, new Set(relays.keys()));
   row = latest ? { ...row, latest_notice: latest } : row;

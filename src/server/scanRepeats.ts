@@ -35,7 +35,7 @@ export type RepeatScan = {
 };
 
 /** A run takes a scan in other words or another place than its first's up to an hour after the first. */
-const RUN_MS = 60 * 60 * 1_000;
+export const RUN_MS = 60 * 60 * 1_000;
 
 /** Stages whose scan told again later is news: the parcel went out again, the courier tried again. */
 const ROUNDS: ReadonlySet<string> = new Set(['out_for_delivery', 'failed_attempt']);
@@ -252,8 +252,8 @@ const oneArrival = (first: RepeatScan, scan: RepeatScan) => scan.stage !== first
 /**
  * Each row shown under a newer one that tells the same common scan, with that one's id: an announcement told again
  * (`announcements`), or a scan the next moves on (`oneArrival`). Unlike a repeat's, each such row was news as it came:
- * it announces (`repeatedScans` leaves it), and the line keeps the newest's time. `events` are the rows the apps show,
- * newest first, without those `lineLeads` puts under another; `held` as in `repeatFolds`.
+ * it announces (`repeatedScans` leaves it), and the line keeps the newest's time and says since when it was told.
+ * `events` are the rows the apps show, newest first, without those `lineLeads` puts under another; `held` as in `repeatFolds`.
  */
 export function laterLeads(events: readonly JsonObject[], held: ReadonlySet<string> = new Set(), parcelCarrier?: unknown): Map<string, string> {
   const scans = events.map((event) => repeatScan(event, held, parcelCarrier)).reverse()

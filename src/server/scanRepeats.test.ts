@@ -107,17 +107,28 @@ describe('a parcel announced more than once before anyone has it', () => {
     expect(under([['words', '09:00:00', 'registered', 'Example words no rule reads'], booked, told])).toEqual({ words: null, booked: 'told', told: null });
   });
 
-  it('keeps the shown line\'s own time over weeks, and says nothing of since when', () => {
-    // The older line sat: told alone, its two rows read "Same update since" the first one's day.
+  it('keeps the shown line\'s own time over weeks, and says since when it was told', () => {
+    // The older line sat, so the line says since that one's first row.
     const early = (id: string, day: string): Row => ['early-' + id, '08:00:00', 'registered', 'Order placed',
       { provider_event_id: `aliexpress:${id}`, occurred_at: `2026-11-${day}T08:00:00Z` }];
     const rows = served([early('one', '16'), early('two', '18'), told]);
     expect(rows.map(({ id, occurred_at, relay_of, first_of_run }) => [id, occurred_at, relay_of ?? null, first_of_run ?? null])).toEqual([
       ['early-one', '2026-11-16T08:00:00Z', 'told', null],
       ['early-two', '2026-11-18T08:00:00Z', 'told', 'early-one'],
-      ['told', '2026-12-20T14:20:00Z', null, null],
+      ['told', '2026-12-20T14:20:00Z', null, 'early-one'],
     ]);
     expect(rows[1]!.description).toBe('Order placed');
+    // Told again an hour on or less, it says nothing of it; nor does a scan that moved on in its minute.
+    const since = (list: Row[]) => served(list).flatMap(({ id, first_of_run }) => first_of_run ? [[id, first_of_run]] : []);
+    const again = (time: string): Row => ['again', time, 'registered', 'Parcel information received', { provider_event_id: 'yunexpress:again' }];
+    const once: Row = ['once', '08:00:00', 'registered', 'Shipment information received', { provider_event_id: 'yunexpress:once' }];
+    expect(since([once, again('09:00:00')])).toEqual([]);
+    expect(since([once, again('09:00:01')])).toEqual([['again', 'once']]);
+    // The shown carrier told it itself before the other did: the oldest of them all says since when.
+    const sat = (id: string, day: string): Row => [id, '08:00:00', 'registered', 'Shipment information received', { provider_event_id: `yunexpress:${id}`, occurred_at: `2026-12-${day}T08:00:00Z` }];
+    expect(since([sat('sat', '10'), sat('sits', '12')])).toEqual([['sits', 'sat']]);
+    expect(since([sat('sat', '10'), ['between', '08:00:00', 'registered', 'Order placed', { provider_event_id: 'aliexpress:between', occurred_at: '2026-12-11T08:00:00Z' }], sat('sits', '12')]))
+      .toEqual([['sits', 'sat']]);
   });
 
   it('shows the one of two at one instant that the apps list first, in whichever order the rows are read', () => {

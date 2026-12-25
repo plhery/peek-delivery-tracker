@@ -103,6 +103,7 @@ describe('Import from shops for guests', () => {
     let create: ReturnType<typeof vi.spyOn>;
     beforeEach(() => {
       vi.spyOn(SupabaseServiceClient.prototype, 'claimPublicAllowance').mockResolvedValue({ allowed: true, scope: null, overallUsed: 1 });
+      vi.spyOn(SupabaseServiceClient.prototype, 'markLookupApp').mockResolvedValue(undefined);
       create = vi.spyOn(SupabaseServiceClient.prototype, 'createOneOffParcel').mockResolvedValue({
         link: storedLink(), package: storedPackage({ shop_read_at: null }), created: true,
       });

@@ -40,7 +40,8 @@ create table if not exists auth.audit_log_entries (
 
 create table if not exists auth.sessions (
   id uuid primary key,
-  user_id uuid not null references auth.users(id) on delete cascade
+  user_id uuid not null references auth.users(id) on delete cascade,
+  user_agent text
 );
 
 create or replace function auth.uid()

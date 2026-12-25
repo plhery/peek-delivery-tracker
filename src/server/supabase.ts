@@ -3710,6 +3710,11 @@ export class SupabaseServiceClient extends SupabaseClient {
     }) === true;
   }
 
+  /** Says on a lookup's link where it was made, once (`parcel_links.looked_up_on`). */
+  async markLookupApp(linkId: string, app: 'web' | 'apple' | 'android'): Promise<void> {
+    await this.request('/rest/v1/rpc/note_lookup_app', { method: 'POST', body: { p_link_id: linkId, p_app: app } });
+  }
+
   /**
    * The delivery postcode the device of a one-off parcel's owner keeps, when the parcel has a single link and that link
    * holds one; null otherwise. Only a sync reads it: no answer shows it.
@@ -3991,12 +3996,13 @@ export class SupabaseServiceClient extends SupabaseClient {
   }
 
   /**
-   * Counts yesterday's measures of every carrier once it is over (`metrics.carrier_quality_days`); later calls find it
-   * counted. Rejects when a day of the last week could not be, once the others are.
+   * Counts yesterday's measures of every carrier once it is over (`metrics.carrier_quality_days`), and how soon the
+   * parcels of the day before it showed news (`metrics.first_news_days`); later calls find them counted. Rejects when a
+   * day of the last week could not be, once the others are.
    */
   async recordCarrierQuality(): Promise<void> {
     const missed = await this.request('/rest/v1/rpc/record_carrier_quality', { method: 'POST', body: {}, timeoutMs: 60_000 });
-    if (typeof missed === 'string' && missed) throw new Error(`Carrier measures not counted: ${missed}`);
+    if (typeof missed === 'string' && missed) throw new Error(`Daily measures not counted: ${missed}`);
   }
 
   /** Counts an install as seen today, by the keyed hash of its counting id. */

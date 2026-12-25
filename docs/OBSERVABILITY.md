@@ -827,6 +827,7 @@ big one does; the table's comments define them, and `metrics.carrier_measures` g
 sync calls `record_carrier_quality` after its counts (`carrier_quality_failed` when that fails), which counts the day
 that ended, once: a stored day is final, whatever happens to its rows later. A day missed is made up for within a week;
 `select metrics.record_carrier_quality('<day>')` fills an older one, as far back as the checks are kept (90 days). The
+same call counts how soon new parcels showed news (`metrics.first_news_days`, with the usage dashboard below). The
 "Tracking quality" row shows the carriers by the measure chosen at the top of the dashboard.
 
 `metrics.carrier_worse(day)` names the carriers that got clearly worse than their own past by a measure, for the review
@@ -1703,7 +1704,7 @@ as the alert sync does.
 
 [ops/grafana/users-and-parcels.json](../ops/grafana/users-and-parcels.json) shows the
 accounts, their sign-ins by platform and way in (Apple, Google, email code), why they failed and how many then signed in another way from Umami, how many open their deliveries, the guests, and the parcels added and being tracked,
-by UTC day. It reads the database's `metrics` schema through a PostgreSQL data source that
+and how soon a new one shows news, by UTC day. It reads the database's `metrics` schema through a PostgreSQL data source that
 connects as `metrics_reader`, and the guests' lookups by proof, kept lookups, networks,
 assistants' tool calls, orders kept without a number and numbers given to them later by where each came from, and emails received at forwarding addresses from Prometheus, and the web's failed browser checks, by the message shown and whether a lookup
 followed, and the website's links to a number, opened, checked and tapped, Edge's silent question about notifications and the phone numbers on carrier pages, shown and tapped, and the several numbers pasted in Add and the number shared while Add is open for an order, on each platform, and the pages of orders and shop waits, opened and used on each platform, the shop's order page offered and opened from a parcel's or an order's menu and the shop's stage said on a parcel's page, orders archived, restored and deleted, the swipe-left choice in Settings, shown and changed, and the swipes that archived or asked to delete, by guest or account, the links to a carrier's
@@ -1765,6 +1766,12 @@ the Supabase stack's network to reach the database.
   server keeps it on a new parcel only, and an unknown carrier as nobody's. Parcels from emails,
   assistants and shared links say nothing. The "Who names the carrier" row shows the days and
   the share Peek named.
+- `metrics.first_news_days`: parcels added each UTC day by how long they took to show any status, and a real scan: with
+  or without an account, and on the website or in an app (a lookup's link says where it was made, `parcel_links.looked_up_on`;
+  an account's parcel names its sign-in). Those whose carrier was down for half the day and that had nothing within a minute
+  count apart (`carrier_down`). `record_carrier_quality` counts a day once, when its last parcel is a day old, and makes
+  up for a day missed within a week; `select metrics.record_first_news('<day>')` fills an older one, without the parcels
+  deleted since. The "How soon a new parcel shows news" row draws the share within a minute. No alert reads it.
 - `metrics.unrecognized_number_weeks`: parcels added with an ID of letters alone that no carrier's
   rule recognizes, which Add takes all the same (`packages.unrecognized_number`: under no carrier
   or a carrier picked by hand), by week of addition, with how many of those 7 days old had a scan

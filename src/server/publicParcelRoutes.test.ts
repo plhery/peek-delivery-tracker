@@ -175,6 +175,7 @@ beforeEach(() => {
   vi.spyOn(console, 'error').mockImplementation(() => undefined);
   wake = vi.spyOn(background, 'wakeSyncWorker').mockImplementation(() => undefined);
   vi.spyOn(SupabaseServiceClient.prototype, 'updatePackage').mockResolvedValue(undefined);
+  vi.spyOn(SupabaseServiceClient.prototype, 'markLookupApp').mockResolvedValue(undefined);
   enqueue = vi.spyOn(SupabaseServiceClient.prototype, 'enqueueSyncJob').mockResolvedValue({ row: { id: 'job' }, queued: true });
   vi.spyOn(SupabaseServiceClient.prototype, 'readerCheckUnderWay').mockResolvedValue(null);
   vi.spyOn(SupabaseServiceClient.prototype, 'refreshChecks').mockResolvedValue(new Map());
@@ -230,6 +231,30 @@ describe('looking up a parcel without an account', () => {
     // Cases detection opened on the start of the number, as it was typed, close.
     expect(SupabaseServiceClient.prototype.ignoreTypedTrackingSupportCases)
       .toHaveBeenCalledExactlyOnceWith(trackingNumber, expect.any(Date), expect.any(String), expect.any(String));
+  });
+
+  it.each([
+    ['the website', 'Mozilla/5.0 (iPhone; CPU iPhone OS 27_2 like Mac OS X)', 'web'],
+    ['nothing', undefined, 'web'],
+    ['the iPhone app', 'PeekDeliveryTracker/120 CFNetwork/3860.100.1 Darwin/27.2.0', 'apple'],
+    ['the Android app', 'PeekDeliveryTracker/40 okhttp/5.1.0 Android/16', 'android'],
+  ])('says on the link that %s made the lookup, new or joined', async (_name, agent, app) => {
+    allow();
+    store(false);
+    const response = await lookup({ trackingNumber }, nextIp(), agent ? { 'user-agent': agent } : {});
+    expect(response.status).toBe(201);
+    expect(SupabaseServiceClient.prototype.markLookupApp).toHaveBeenCalledExactlyOnceWith(linkId, app);
+  });
+
+  it('answers the lookup when where it was made could not be said', async () => {
+    allow();
+    store();
+    const failure = new SupabaseError('database down', 503);
+    vi.mocked(SupabaseServiceClient.prototype.markLookupApp).mockRejectedValue(failure);
+    const report = vi.spyOn(observability, 'captureOperationalError').mockReturnValue(null);
+    expect((await lookup({ trackingNumber })).status).toBe(201);
+    expect(report).toHaveBeenCalledExactlyOnceWith(failure, { component: 'parcel-links', operation: 'looked_up_on' });
+    expect(enqueue).toHaveBeenCalledExactlyOnceWith({ packageId, reason: 'added' });
   });
 
   it('saves a trusted visitor country only for a newly created lookup', async () => {

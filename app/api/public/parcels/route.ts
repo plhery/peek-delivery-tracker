@@ -5,6 +5,7 @@ import { wakeSyncWorker } from '../../../../src/server/background';
 import { carrierNamedBy, noteLookupCarrierNamedBy } from '../../../../src/server/carrierNamedBy';
 import { lookupCountry, rememberLookupCountry } from '../../../../src/server/lookupCountry';
 import { recordPublicLookup, recordShopImportAdded, type PublicLookupOutcome } from '../../../../src/server/metrics';
+import { noteLookupApp } from '../../../../src/server/lookupApp';
 import { appPlatform } from '../../../../src/server/nativeVerification';
 import { addedFromShop } from '../../../../src/server/shopImport/access';
 import { siteShop } from '../../../../src/server/shopImport/rules';
@@ -85,8 +86,11 @@ async function lookUp(context: ApiContext, progress: { stage: LookupStage; parce
     const namedBy = carrierNamedBy(body.carrierFrom, values.carrier);
     if (namedBy) await noteLookupCarrierNamedBy(service, String(created.package.id), namedBy);
   }
-  // Before its first check, which gives the parcel the postcode the device keeps, while no other lookup shares it.
-  await keepDevicePostcode(service, String(created.link.id), ownerKeyHash(key), context.request);
+  await Promise.all([
+    // Before its first check, which gives the parcel the postcode the device keeps, while no other lookup shares it.
+    keepDevicePostcode(service, String(created.link.id), ownerKeyHash(key), context.request),
+    noteLookupApp(service, String(created.link.id), context.request),
+  ]);
   await settleTypedSupportCases(service, values.trackingNumber);
   recordLookup(created.created ? 'created' : 'reused', context.requestId, progress.parcel);
   try {

@@ -11605,6 +11605,449 @@
           "rawSql": "with sites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n)\nselect date_trunc('week', e.created_at)::date as \"Week\", substr(s.platform, 3) as \"Platform\",\n  case when e.event_name like 'parcel-import-charges-%' then 'Import charges to pay online'\n    when p.string_value = 'recipient' then 'Address: the reader corrects it'\n    when p.string_value = 'sender' then 'Address: only the sender corrects it'\n    when p.string_value = 'contact' then 'Address: ask the carrier or the shop'\n    else coalesce(p.string_value, 'not sent') end as \"Line\",\n  count(*) filter (where e.event_name like '%-shown') as \"Shown\",\n  count(distinct e.session_id) filter (where e.event_name like '%-shown') as \"Sessions shown\",\n  count(*) filter (where e.event_name like '%-open') as \"Opened\",\n  count(distinct e.session_id) filter (where e.event_name like '%-open') as \"Sessions opened\"\nfrom website_event e\njoin sites s on s.website_id = e.website_id\nleft join event_data p on p.website_event_id = e.event_id and p.data_key = 'reason'\nwhere $__timeFilter(e.created_at) and e.event_type = 2\n  and e.event_name in ('parcel-delivery-request-shown', 'parcel-delivery-request-open', 'parcel-import-charges-shown', 'parcel-import-charges-open')\ngroup by 1, 2, 3\norder by 1 desc, 2, 4 desc"
         }
       ]
+    },
+    {
+      "type": "row",
+      "id": 182,
+      "title": "How soon a new parcel shows news",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 753,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "type": "timeseries",
+      "id": 183,
+      "title": "New parcels with any status within a minute, per day",
+      "description": "Of the parcels added each UTC day, the share whose page showed anything its carrier says, an announced label included, within a minute (metrics.first_news_days). Parcels whose carrier's site was down or refused every lookup for half that day or more, and that had nothing within a minute, are left out: the table under this counts them. Account: typed, pasted or scanned by hand. Orders and imports from shops are not counted. A day appears two days later, once its last parcel is a day old, and is never counted again. A lookup says where it was made only since its link keeps it, so its website and app lines start later.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 754,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${datasource}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "time_series",
+          "rawSql": "select (day::timestamp at time zone 'UTC') as time,\n  100.0 * sum(at_once + within_minute) filter (where added = 'lookup') / nullif(sum(parcels - carrier_down) filter (where added = 'lookup'), 0) as \"No account: all\",\n  100.0 * sum(at_once + within_minute) filter (where added = 'lookup' and app = 'web') / nullif(sum(parcels - carrier_down) filter (where added = 'lookup' and app = 'web'), 0) as \"No account: website\",\n  100.0 * sum(at_once + within_minute) filter (where added = 'lookup' and app in ('apple', 'android')) / nullif(sum(parcels - carrier_down) filter (where added = 'lookup' and app in ('apple', 'android')), 0) as \"No account: apps\",\n  100.0 * sum(at_once + within_minute) filter (where added = 'hand' and app = 'web') / nullif(sum(parcels - carrier_down) filter (where added = 'hand' and app = 'web'), 0) as \"Account: website\",\n  100.0 * sum(at_once + within_minute) filter (where added = 'hand' and app in ('apple', 'android')) / nullif(sum(parcels - carrier_down) filter (where added = 'hand' and app in ('apple', 'android')), 0) as \"Account: apps\"\nfrom metrics.first_news_days\nwhere news = 'status' and $__timeFilter(day)\ngroup by day\norder by 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "axisSoftMin": 40,
+            "axisSoftMax": 100
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "No account: all"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#898781"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "No account: website"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#3987e5"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "No account: apps"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#d95926"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Account: website"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#3987e5"
+                }
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dash",
+                  "dash": [
+                    8,
+                    6
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Account: apps"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#d95926"
+                }
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dash",
+                  "dash": [
+                    8,
+                    6
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "type": "timeseries",
+      "id": 184,
+      "title": "New parcels with a real scan within a minute, per day",
+      "description": "Of the parcels added each UTC day, the share whose page showed a scan past the announcement within a minute (metrics.first_news_days). Parcels whose carrier's site was down or refused every lookup for half that day or more, and that had nothing within a minute, are left out: the table under this counts them. Account: typed, pasted or scanned by hand. Orders and imports from shops are not counted. A day appears two days later, once its last parcel is a day old, and is never counted again. A parcel the shop has only announced has none yet, whatever Peek does, so this moves with how early readers add their parcels too.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 754,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${datasource}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "time_series",
+          "rawSql": "select (day::timestamp at time zone 'UTC') as time,\n  100.0 * sum(at_once + within_minute) filter (where added = 'lookup') / nullif(sum(parcels - carrier_down) filter (where added = 'lookup'), 0) as \"No account: all\",\n  100.0 * sum(at_once + within_minute) filter (where added = 'lookup' and app = 'web') / nullif(sum(parcels - carrier_down) filter (where added = 'lookup' and app = 'web'), 0) as \"No account: website\",\n  100.0 * sum(at_once + within_minute) filter (where added = 'lookup' and app in ('apple', 'android')) / nullif(sum(parcels - carrier_down) filter (where added = 'lookup' and app in ('apple', 'android')), 0) as \"No account: apps\",\n  100.0 * sum(at_once + within_minute) filter (where added = 'hand' and app = 'web') / nullif(sum(parcels - carrier_down) filter (where added = 'hand' and app = 'web'), 0) as \"Account: website\",\n  100.0 * sum(at_once + within_minute) filter (where added = 'hand' and app in ('apple', 'android')) / nullif(sum(parcels - carrier_down) filter (where added = 'hand' and app in ('apple', 'android')), 0) as \"Account: apps\"\nfrom metrics.first_news_days\nwhere news = 'scan' and $__timeFilter(day)\ngroup by day\norder by 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "axisSoftMin": 40,
+            "axisSoftMax": 100
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "No account: all"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#898781"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "No account: website"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#3987e5"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "No account: apps"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#d95926"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Account: website"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#3987e5"
+                }
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dash",
+                  "dash": [
+                    8,
+                    6
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Account: apps"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#d95926"
+                }
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dash",
+                  "dash": [
+                    8,
+                    6
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "type": "table",
+      "id": 185,
+      "title": "How soon new parcels showed news, over the range",
+      "description": "Parcels added in the range chosen at the top, by how they were added and where, and the share that showed any status, or a real scan, within each time (metrics.first_news_days). Within 3 seconds is mostly a parcel Peek knew already. Carrier down: nothing within a minute, whatever came later, from a carrier whose site was down or refused every lookup for half that day or more; they are left out of the shares. Not known: a lookup made before its link said where, a sign-in that is over, an assistant or an email.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 763,
+        "w": 24,
+        "h": 10
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Within 3 seconds"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percentunit"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Within a minute"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percentunit"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Within 10 minutes"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percentunit"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Within a day"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percentunit"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Not in a day"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percentunit"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${datasource}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "select case added when 'lookup' then 'No account' when 'hand' then 'Account, by hand' when 'assistant' then 'Account, by an assistant' else 'Account, from an email' end as \"Added\",\n  case app when 'web' then 'Website' when 'apple' then 'iPhone, iPad and Mac' when 'android' then 'Android' else 'Not known' end as \"Where\",\n  case news when 'status' then 'Any status' else 'A real scan' end as \"News\",\n  sum(parcels) as \"Parcels\", sum(carrier_down) as \"Carrier down\",\n  sum(at_once)::numeric / nullif(sum(parcels - carrier_down), 0) as \"Within 3 seconds\",\n  sum(at_once + within_minute)::numeric / nullif(sum(parcels - carrier_down), 0) as \"Within a minute\",\n  sum(at_once + within_minute + within_ten_minutes)::numeric / nullif(sum(parcels - carrier_down), 0) as \"Within 10 minutes\",\n  sum(at_once + within_minute + within_ten_minutes + within_day)::numeric / nullif(sum(parcels - carrier_down), 0) as \"Within a day\",\n  sum(not_in_day)::numeric / nullif(sum(parcels - carrier_down), 0) as \"Not in a day\"\nfrom metrics.first_news_days\nwhere $__timeFilter(day)\ngroup by added, app, news\norder by array_position(array['lookup', 'hand', 'assistant', 'email'], added), array_position(array['web', 'apple', 'android', 'unknown'], app), news desc"
+        }
+      ]
     }
   ]
 }

@@ -203,12 +203,15 @@ export function AddParcelSheet({
     const element = backdrop.current;
     if (!viewport || !element) return;
     const update = () => {
+      // All read before anything is written: each of them read after a change lays the page out again.
+      const { scale, height, offsetTop } = viewport;
+      const keyboard = height < window.innerHeight - 100;
       // Leave native pinch zoom alone rather than shrinking the form with it.
-      if (viewport.scale !== 1) return;
-      element.style.setProperty('--add-viewport-height', `${viewport.height}px`);
-      element.style.setProperty('--add-viewport-top', `${viewport.offsetTop}px`);
+      if (scale !== 1) return;
+      element.style.setProperty('--add-viewport-height', `${height}px`);
+      element.style.setProperty('--add-viewport-top', `${offsetTop}px`);
       // The keyboard covers the home indicator, so its safe-area padding goes.
-      element.toggleAttribute('data-keyboard', viewport.height < window.innerHeight - 100);
+      element.toggleAttribute('data-keyboard', keyboard);
       revealFocusedField(fields.current);
     };
     update();

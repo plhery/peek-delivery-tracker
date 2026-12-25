@@ -412,21 +412,17 @@ function useArrival(stand: RefObject<HTMLDivElement | null>, kind: ParcelFeedbac
         : { opacity: [0, 1], transform: ['translateY(10px)', 'none'] }, { duration: 460, delay: pip ? 150 : 0, easing: pip ? SPRING : SETTLE, fill: 'backwards' }),
     ].filter((move): move is Animation => !!move);
     if (!moves.length) return;
-    for (const move of moves) move.pause();
-    const play = () => { for (const move of moves) move.play(); };
-    const box = element.getBoundingClientRect();
-    if (box.top < window.innerHeight && box.bottom > 0) {
-      play();
-      return () => { for (const move of moves) move.cancel(); };
-    }
     if (typeof IntersectionObserver === 'undefined') {
       for (const move of moves) move.cancel();
       return;
     }
+    for (const move of moves) move.pause();
+    // The observer tells at once of a question already in view. Asking the element where it stands would lay the page out
+    // for that answer alone, before the browser has all there is to lay out.
     const watch = new IntersectionObserver((entries) => {
       if (!entries.some((entry) => entry.isIntersecting)) return;
       watch.disconnect();
-      play();
+      for (const move of moves) move.play();
     });
     watch.observe(element);
     return () => {

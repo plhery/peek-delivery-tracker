@@ -20,7 +20,8 @@
  * instant, in two wordings, is shown once (`wordingTwins`). A delivery round a carrier's answer lists several times at
  * one instant, each time with another delivery window in its words, is a run too (`oneRound`). Two rows of one minute
  * and place that read alike, a scan told under two codes or in two languages, are one line whatever lies between them
- * (`oneLine`): the newest is shown, and the first announces.
+ * (`oneLine`): the newest is shown, and the first announces. So are a parcel's announcements before anyone has it, from
+ * any source (`announcementLeads`), each of which announces.
  */
 import { stepRank } from '../lib/stages';
 import { REDATED_DEPARTURE_WITHIN_MS, redatedDeparture, UNWORDED_STEP } from './eventIdentity';
@@ -218,6 +219,34 @@ export function repeatedScans(scans: readonly RepeatScan[], fresh?: ReadonlySet<
 export function lineLeads(events: readonly JsonObject[], held: ReadonlySet<string> = new Set(), parcelCarrier?: unknown): Map<string, string> {
   return new Map(sameLines(events.map((event) => repeatScan(event, held, parcelCarrier)).reverse())
     .flatMap((line) => line.slice(0, -1).map(({ id }): [string, string] => [id, line.at(-1)!.id])));
+}
+
+/** The common scans that announce a parcel its carrier has yet to receive: its data, or its label. */
+const ANNOUNCEMENTS: ReadonlySet<string> = new Set(['shipment_info_received', 'label_created']);
+
+/**
+ * The announcements of a parcel nobody has yet, by the common scan they are, two or more to a line: before its first
+ * scan in another stage than `registered`, the line its sender booked with and the carrier that will deliver it each
+ * say they received its data, minutes or days apart, at any place. A label and the data are two steps.
+ */
+function announcements(scans: readonly RepeatScan[]): RepeatScan[][] {
+  const moved = scans.findIndex((scan) => scan.stage !== 'registered');
+  const lines = new Map<string, RepeatScan[]>();
+  for (const scan of moved < 0 ? scans : scans.slice(0, moved)) {
+    if (scan.template && ANNOUNCEMENTS.has(scan.template)) lines.set(scan.template, [...lines.get(scan.template) ?? [], scan]);
+  }
+  return [...lines.values()].filter((line) => line.length > 1);
+}
+
+/**
+ * Each row shown under a newer one that tells the parcel's announcement again (`announcements`), with the newest's id.
+ * Unlike a repeat's, each such row was news as it came: it announces (`repeatedScans` leaves it), and the line keeps
+ * the newest's time. `events` are the rows the apps show, newest first, without those `lineLeads` puts under another.
+ */
+export function announcementLeads(events: readonly JsonObject[], parcelCarrier?: unknown): Map<string, string> {
+  const scans = events.map((event) => repeatScan(event, new Set(), parcelCarrier)).reverse()
+    .filter((scan) => scan.source !== '' && scan.source !== 'app' && Number.isFinite(scan.at));
+  return new Map(announcements(scans).flatMap((line) => line.slice(0, -1).map(({ id }): [string, string] => [id, line.at(-1)!.id])));
 }
 
 /** A row's words as a reader tells them apart. */

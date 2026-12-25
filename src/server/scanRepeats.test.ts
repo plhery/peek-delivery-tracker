@@ -5,12 +5,13 @@ import type { JsonObject } from './types';
 
 /** Synthetic rows, `[id, time, stage, words, extra]`, served as a parcel's: each id with the row it is shown under. */
 type Row = [id: string, time: string, stage: string, words: string, extra?: JsonObject];
-const served = (rows: Row[]) => (withEventPlaces({
+const parcel = (rows: Row[]) => withEventPlaces({
   id: 'parcel', carrier: 'dhl', tracking_events: rows.map(([id, time, stage, words, extra]) => ({
     id, package_id: 'parcel', stage, description: words, location: 'Example Depot', occurred_at: `2026-12-20T${time}Z`,
     provider_event_id: `dhl:${id}`, point: null, recipient_action: null, ...extra,
   })),
-}) as { tracking_events: JsonObject[] }).tracking_events;
+}) as JsonObject & { tracking_events: JsonObject[] };
+const served = (rows: Row[]) => parcel(rows).tracking_events;
 const under = (rows: Row[]) => Object.fromEntries(served(rows).map(({ id, relay_of }) => [id, relay_of ?? null]));
 
 describe('two rows of one minute and place that read as one line', () => {
@@ -70,5 +71,61 @@ describe('two rows of one minute and place that read as one line', () => {
     expect(repeatedScans(pair, new Set(['one']))).toEqual(['one']);
     expect(repeatedScans([pair[0]!, scan('two', '11:18:01', 'Zugestellt')])).toEqual([]);
     expect(repeatedScans([pair[0]!, scan('two', '11:17:58', 'Zugestellt', { source: 'correos-spain' })])).toEqual([]);
+  });
+});
+
+describe('a parcel announced more than once before anyone has it', () => {
+  // The line its sender booked with, and the carrier that delivers it: both rows are the common "Shipment information received".
+  const booked: Row = ['booked', '08:00:00', 'registered', 'Order placed',
+    { provider_event_id: 'aliexpress:booked', location: 'Example City', occurred_at: '2026-12-18T08:00:00Z' }];
+  const told: Row = ['told', '14:20:00', 'registered', 'The instruction data for this shipment have been provided by the sender to DHL electronically'];
+  const taken: Row = ['taken', '18:00:00', 'accepted', 'Example intake'];
+
+  it('shows two carriers\' announcements as one line, whatever lies between their times and places', () => {
+    expect(under([booked, told, taken])).toEqual({ booked: 'told', told: null, taken: null });
+    expect(under([booked, told])).toEqual({ booked: 'told', told: null });
+  });
+
+  it('shows one carrier\'s two wordings minutes apart as one line, with what each has under it', () => {
+    expect(under([
+      ['first', '14:20:00', 'registered', 'Shipment information received', { provider_event_id: 'yunexpress:first' }],
+      ['again', '14:21:30', 'registered', 'Shipment information received', { provider_event_id: 'yunexpress:again' }],
+      ['other', '14:26:00', 'registered', 'Parcel information received', { provider_event_id: 'yunexpress:other' }],
+      taken,
+    ])).toEqual({ first: 'other', again: 'other', other: null, taken: null });
+  });
+
+  it('keeps a label and the sender\'s data, and an announcement told once the parcel moved', () => {
+    expect(under([['label', '14:10:00', 'registered', 'Label created'], told, taken])).toEqual({ label: null, told: null, taken: null });
+    expect(under([['label', '14:10:00', 'registered', 'Label created'], booked, told])).toEqual({ label: null, booked: 'told', told: null });
+    expect(under([booked, ['taken', '10:00:00', 'accepted', 'Example intake'], told])).toEqual({ booked: null, taken: null, told: null });
+  });
+
+  it('leaves Peek\'s own rows and registrations in words no rule reads', () => {
+    const added: Row = ['added', '07:00:00', 'pending', 'Tracking added', { provider_event_id: 'app:added', occurred_at: '2026-12-17T07:00:00Z' }];
+    expect(under([added, booked, told])).toEqual({ added: null, booked: 'told', told: null });
+    expect(under([['words', '09:00:00', 'registered', 'Example words no rule reads'], booked, told])).toEqual({ words: null, booked: 'told', told: null });
+  });
+
+  it('keeps the shown line\'s own time over weeks, and says nothing of since when', () => {
+    // The older line sat: told alone, its two rows read "Same update since" the first one's day.
+    const early = (id: string, day: string): Row => ['early-' + id, '08:00:00', 'registered', 'Order placed',
+      { provider_event_id: `aliexpress:${id}`, occurred_at: `2026-11-${day}T08:00:00Z` }];
+    const rows = served([early('one', '16'), early('two', '18'), told]);
+    expect(rows.map(({ id, occurred_at, relay_of, first_of_run }) => [id, occurred_at, relay_of ?? null, first_of_run ?? null])).toEqual([
+      ['early-one', '2026-11-16T08:00:00Z', 'told', null],
+      ['early-two', '2026-11-18T08:00:00Z', 'told', 'early-one'],
+      ['told', '2026-12-20T14:20:00Z', null, null],
+    ]);
+    expect(rows[1]!.description).toBe('Order placed');
+  });
+
+  it('announces each and marks the parcel\'s news as the later arrives', () => {
+    const stored = (row: Row, stored_at: string): Row => [row[0], row[1], row[2], row[3], { ...row[4], stored_at }];
+    expect(parcel([stored(booked, '2026-12-18T09:00:00Z'), stored(told, '2026-12-20T15:00:00Z')]).news_at).toBe('2026-12-20T15:00:00Z');
+    const scan = (id: string, source: string, at: string): RepeatScan => ({ id, source, stage: 'registered', description: id, location: '',
+      at: Date.parse(at), template: 'shipment_info_received' });
+    expect(repeatedScans([scan('booked', 'aliexpress', '2026-12-18T08:00:00Z'), scan('told', 'dhl', '2026-12-20T14:20:00Z')])).toEqual([]);
+    expect(repeatedScans([scan('booked', 'dhl', '2026-12-20T14:15:00Z'), scan('told', 'dhl', '2026-12-20T14:20:00Z')])).toEqual([]);
   });
 });

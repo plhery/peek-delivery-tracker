@@ -14,7 +14,7 @@ import { DIRECT_HISTORY, heldRows, providerCopies, providerCopyScans, toldLater 
 import { outdatedTimetable } from './forwarderTimetable';
 import { copyTellsProblem, currentCarrier, languageTwins, providerTwins, relayCopies } from './relayCopies';
 import { otherLanguages, scanLanguage } from './scanLanguage';
-import { lineLeads, readWords, repeatFolds, scanSource, wordingTwins } from './scanRepeats';
+import { announcementLeads, lineLeads, readWords, repeatFolds, scanSource, wordingTwins } from './scanRepeats';
 import { servedTemplate, STORED_WORDS } from './scanTemplates';
 import { latestNotice, newestFirst, noticeScan, stageNotices } from './stageNotices';
 import { servedCarrierOutage, servedCarrierRefusal } from './carrierOutages';
@@ -932,9 +932,9 @@ function peekAi(row: JsonObject, served: JsonObject, counted: boolean): PeekAiCa
  * dates last, so older history filled in later is no news. A row the timeline shows under another (`under`, by id:
  * a relay copy, a carrier's repeat or its notice) tells that row's step, and so does a provider's copy the timeline
  * leaves out once the carrier tells the scan itself (`copied`, by the scan's id): the step counts from when the first
- * of them was stored. Of the steps at the latest moment, one in a stage none stored before it is in, or in other
- * words from the same source, is a scan of its own and news when it arrives; another source's copy of one is not.
- * Peek's own rows are no scans.
+ * of them was stored. An announcement shown under a later one is a step of its own (`Timeline`). Of the steps at the
+ * latest moment, one in a stage none stored before it is in, or in other words from the same source, is a scan of its
+ * own and news when it arrives; another source's copy of one is not. Peek's own rows are no scans.
  */
 export function newsAt(shown: readonly JsonObject[], copied: ReadonlyMap<string, string> = new Map(),
   under: ReadonlyMap<string, string> = new Map()): string | null {
@@ -964,9 +964,10 @@ export function newsAt(shown: readonly JsonObject[], copied: ReadonlyMap<string,
 }
 
 /** The news visible on a shared timeline after removing recipient-only rows. */
-export function visibleNewsAt(row: JsonObject, placed: JsonObject, ids: ReadonlySet<string>): string | null {
+export function visibleNewsAt(row: JsonObject, ids: ReadonlySet<string>): string | null {
   const copyScans = providerCopyScans(row);
-  return newsAt(shownEvents(row, copyScans.keys()).filter((event) => ids.has(String(event.id))), storedAsCopies(row, copyScans), shownUnder(placed));
+  const { steps } = timelineOf(withReceivedBy(withShopReading(row)));
+  return newsAt(shownEvents(row, copyScans.keys()).filter((event) => ids.has(String(event.id))), storedAsCopies(row, copyScans), steps);
 }
 
 /** Two rows of one moment tell one scan when they are in one stage, from two sources or in the same words. */
@@ -1092,6 +1093,8 @@ interface Timeline {
   shown: JsonObject[];
   /** The row with those scans placed and worded as they are served (`placedEvents`). */
   placed: JsonObject;
+  /** The rows that tell another's step, with its id: those shown under another, but announcements under a later one. */
+  steps: ReadonlyMap<string, string>;
   /** When its latest scan was first stored (`newsAt`). */
   news: string | null;
 }
@@ -1131,8 +1134,8 @@ function timelineOf(row: JsonObject): Timeline {
     forget(oldest, last);
   }
   // The caller's own rows: what one read does to them changes no other.
-  const { placed, shown, news } = timeline;
-  return { news, shown: [...shown], placed: { ...placed, tracking_events: (placed.tracking_events as JsonObject[]).map((event) => ({ ...event })) } };
+  const { placed, shown, news, steps } = timeline;
+  return { news, steps, shown: [...shown], placed: { ...placed, tracking_events: (placed.tracking_events as JsonObject[]).map((event) => ({ ...event })) } };
 }
 
 /** What a timeline takes of `KEPT_SCANS`: a parcel with no scan to show takes room too. */
@@ -1146,15 +1149,15 @@ function forget(key: string, timeline: Timeline): void {
 function readTimeline(row: JsonObject): Timeline {
   const copyScans = providerCopyScans(row);
   const shown = shownEvents(row, copyScans.keys());
-  const placed = placedEvents(row, shown, copyScans);
-  return { shown, placed, news: newsAt(shown, storedAsCopies(row, copyScans), shownUnder(placed)) };
+  const { placed, steps } = placedEvents(row, shown, copyScans);
+  return { shown, placed, steps, news: newsAt(shown, storedAsCopies(row, copyScans), steps) };
 }
 
-/** The row with the scans its timeline shows (`events`) placed and worded as they are served. `copyScans` are its provider copies. */
-function placedEvents(row: JsonObject, events: readonly JsonObject[], copyScans: ReadonlyMap<string, ReadonlySet<string>>): JsonObject {
+/** The row with the scans its timeline shows (`events`) placed and worded as they are served, and their steps. `copyScans` are its provider copies. */
+function placedEvents(row: JsonObject, events: readonly JsonObject[], copyScans: ReadonlyMap<string, ReadonlySet<string>>): Pick<Timeline, 'placed' | 'steps'> {
   const stored = row;
   row = withoutPlaceholderAnswers(withPaymentPage(withoutServiceData(row, events)));
-  if (!Array.isArray(row.tracking_events) || !row.tracking_events.length) return row;
+  if (!Array.isArray(row.tracking_events) || !row.tracking_events.length) return { placed: row, steps: new Map() };
   const relayed = relayCopies({ ...row, tracking_events: events });
   const twins = new Map([...relayed, ...providerTwins(events, new Set([...relayed.keys(), ...relayed.values()]))]);
   const translated = languageTwins(events.map(asStored), new Set([...twins.keys(), ...twins.values()]));
@@ -1172,7 +1175,14 @@ function placedEvents(row: JsonObject, events: readonly JsonObject[], copyScans:
   const headed = new Set([...relays.keys(), ...repeats.keys(), ...notices.keys()]);
   const lines = lineLeads(events.filter((event) => !headed.has(String(event.id))).sort(newestFirst), heldRows(stored), stored.carrier);
   for (const [id, lead] of lines) if (starts.has(id) && !starts.has(lead)) starts.set(lead, starts.get(id)!);
-  const under = new Set([...headed, ...lines.keys()]);
+  const steps = new Map(events.flatMap(({ id }): [string, string][] => {
+    const lead = relays.get(String(id)) ?? notices.get(String(id)) ?? repeats.get(String(id));
+    const line = lines.get(lead ?? String(id)) ?? lead;
+    return line ? [[String(id), line]] : [];
+  }));
+  // The announcements left of a parcel nobody has yet are shown as the newest, whoever tells them.
+  const announced = announcementLeads(events.filter((event) => !steps.has(String(event.id))).sort(newestFirst), stored.carrier);
+  const under = new Set([...steps.keys(), ...announced.keys()]);
   const latest = latestNotice(events, under, new Set(relays.keys()));
   row = latest ? { ...row, latest_notice: latest } : row;
   const byId = new Map(events.map((event) => [String(event.id), event]));
@@ -1217,25 +1227,25 @@ function placedEvents(row: JsonObject, events: readonly JsonObject[], copyScans:
   const handed = handedOverAcceptances(events, under);
   const shown = (event: JsonObject) => {
     const relayOf = relays.get(String(event.id));
+    const step = steps.get(String(event.id));
     const staged = handed.has(String(event.id)) ? { ...event, stage: 'in_transit' } : event;
     const words = below.get(String(event.id)) ?? wordedBy(event, relayOf ? byId.get(relayOf) : undefined);
-    const lead = relayOf ?? notices.get(String(event.id)) ?? repeats.get(String(event.id));
     return served(words === event ? staged : { ...staged, description: words.description }, stored.carrier,
-      lines.get(lead ?? String(event.id)) ?? lead, starts.get(String(event.id)), words);
+      announced.get(step ?? String(event.id)) ?? step, starts.get(String(event.id)), words);
   };
   // A map is a nice extra: the parcel still loads without one.
   if (!places) {
     const plain = { ...row, tracking_events: events.map(shown) };
     unplaced.add(plain);
-    return plain;
+    return { placed: plain, steps };
   }
-  return {
+  return { steps, placed: {
     ...row,
     tracking_events: events.map((event, index) => {
       const { place, written } = places[index]!;
       return { ...shown(event), ...located[index] !== event ? { location: located[index]!.location } : {}, place, ...written ? { written_place: written } : {} };
     }),
-  };
+  } };
 }
 
 /** Where a scan was, as it is served: its place, or null, and the country or town its words don't write (`writtenPlaces`). */

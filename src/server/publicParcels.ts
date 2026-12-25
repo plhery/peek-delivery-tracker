@@ -714,7 +714,7 @@ export function publicParcelResponse(
   const written = shown(storedWritten.map(step));
   const viewed = shown(events);
   const news = wrapped ? null : viewed.length === events.length ? row.news_at
-    : visibleNewsAt(found.package, row, new Set(viewed.map((event) => event.id)));
+    : visibleNewsAt(found.package, new Set(viewed.map((event) => event.id)));
   const destination = typeof carrierData.destination_country === 'string' && /^[A-Za-z]{2}$/.test(carrierData.destination_country)
     ? carrierData.destination_country.toUpperCase() : null;
   const shownLink: ApiParcelLink = {

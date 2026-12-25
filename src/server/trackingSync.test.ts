@@ -11991,6 +11991,49 @@ describe('TrackingSyncService', () => {
     }
   });
 
+  it.each([
+    // Looked up ten months after its delivery: the number's earlier parcel.
+    ['takes the new label', 'ended long before it was added', '2026-10-22T14:00:00Z', true],
+    ['keeps the delivery', 'was followed to its delivery', '2025-11-20T14:00:00Z', false],
+  ])('%s once a carrier gives the number of a parcel that %s again', async (_does, _parcel, added, takes) => {
+    const client = { ...fakeClient(),
+      acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: '2026-12-25T09:01:30Z' }),
+      finishTrackingProvider: vi.fn().mockResolvedValue(undefined),
+    };
+    const label = { status: 'pending', current_stage: 'registered', last_update: '2026-12-24T10:00:00Z', last_status_text: 'Label created',
+      events: [{ time: '2026-12-24T10:00:00Z', description: 'Label created', stage: 'registered' }] };
+    const adapter = { fetch: vi.fn().mockResolvedValue(label), fetchUniversal: withoutHistory() };
+    let parcel: JsonObject = { id: 'again', carrier: 'ups', tracking_number: 'TEST1234', current_stage: 'delivered', created_at: added,
+      sync_status: 'error', last_status_text: 'Delivered', expected_delivery: null,
+      [STORED_EVENT_IDENTITIES]: [{ provider_event_id: 'app:pending', occurred_at: added, stage: 'pending', description: 'Tracking added' },
+        { provider_event_id: 'unknown:done', occurred_at: '2025-12-05T16:00:00+00:00', stage: 'delivered', description: 'Delivered',
+          universal_provider: '17TRACK' },
+        { provider_event_id: 'ups:label', occurred_at: '2026-02-16T14:00:00+00:00', stage: 'registered', description: 'Label created' }],
+      carrier_data: { lookup_country_hint: 'US', status: 'delivered', current_stage: 'delivered', signed_by: 'RECEIVER', delivered_at: '2025-12-05',
+        routing: { version: 1, configured_carrier: 'ups', consecutive_failures: 0, probe_cursor: 0, discovery_cursor: 0, failures: {},
+          last_event_at: '2026-02-16T14:00:00.000Z', confirmed_carrier: 'ups', confirmed_number: 'TEST1234', preferred_provider: '17TRACK',
+          discovered_carrier: 'ups' } } };
+    client.updatePackage.mockImplementation(async (_id: string, values: JsonObject) => { parcel = { ...parcel, ...values }; });
+    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => new Date('2026-12-25T09:00:00Z'));
+    const counts = await service.syncPackage(parcel, { trigger: 'added' });
+    const [, , events, , deleted] = client.applyTrackingSync.mock.lastCall as unknown as [JsonObject, JsonObject, JsonObject[], string[], string[]];
+    const [, completion, steps] = client.completeSyncAttempt.mock.lastCall as unknown as [string, JsonObject, JsonObject[]];
+    if (takes) {
+      expect(counts).toMatchObject({ updated: 1, errors: 0 });
+      expect(completion).toMatchObject({ outcome: 'updated', anomaly_codes: [] });
+      expect(deleted).toEqual(['unknown:done', 'ups:label']);
+      expect(events).toMatchObject([{ stage: 'registered', occurred_at: '2026-12-24T10:00:00Z' }]);
+      expect(steps.find((step) => step.step === 'persist_package')?.details).toMatchObject({ saved_stage: 'registered', earlier_parcel_rows: 2 });
+      expect(parcel).toMatchObject({ current_stage: 'registered', last_status_text: 'Label created', sync_status: 'ok', sync_error: null,
+        carrier_data: { lookup_country_hint: 'US', routing: { last_event_at: '2026-12-24T10:00:00.000Z', confirmed_carrier: 'ups' } } });
+      for (const key of ['signed_by', 'delivered_at']) expect(parcel.carrier_data).not.toHaveProperty(key);
+      for (const key of ['preferred_provider', 'discovered_carrier']) expect((parcel.carrier_data as JsonObject).routing).not.toHaveProperty(key);
+    } else {
+      expect(deleted).toEqual([]);
+      expect(parcel).toMatchObject({ current_stage: 'delivered', last_status_text: 'Delivered' });
+    }
+  });
+
   it('forgets the earlier parcel its own carrier still lists, and the confirmation it gave', async () => {
     const client = { ...fakeClient(),
       acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: '2026-10-24T12:01:30Z' }),

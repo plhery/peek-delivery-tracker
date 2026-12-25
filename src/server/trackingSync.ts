@@ -72,7 +72,7 @@ import {
 import { isRecord, type JsonObject } from './types';
 import { UniversalTracker } from 'universal-parcel-scraper/node';
 import { UNIVERSAL_SOURCES, universalPlan, type UniversalSource } from 'universal-parcel-scraper';
-import { catalogRules, clearConfirmation, detectionExpects, directCarrier, earlierParcelRows, FRESHNESS_WINDOW_MS, hasRoutingProgress, minimumInterval, quietUntil, rereadStage, RoutingDeferred, routingFailure, routingState, TrackingRouter, usable, withoutEarlierParcel, type RoutedResult, type RoutingState } from './trackingRouting';
+import { catalogRules, clearConfirmation, detectionExpects, directCarrier, earlierParcelRows, FRESHNESS_WINDOW_MS, givenAgainRows, hasRoutingProgress, minimumInterval, quietUntil, rereadStage, RoutingDeferred, routingFailure, routingGivenAgain, routingState, TrackingRouter, usable, withoutEarlierParcel, type RoutedResult, type RoutingState } from './trackingRouting';
 import { askedForReader, carriersForReader, lateCarriers, lateUnfiled, newDeliveryPartner, REDETECTION_WINDOW_MS, rerouteAskable, unownedLookup } from './redetection';
 import { upuHistory } from './upuHistory';
 import { ALERTED_UNSEEN_MS, NUMBER_UNKNOWN_AFTER_MS, sparseLookupRecheck, unansweredProbeTurn, UNSEEN_HOURLY_MS, unseenFor, unseenIntervalHours, unseenRecheckDue } from './unseenLookup';
@@ -3687,7 +3687,7 @@ export class TrackingSyncService {
     const read = context.trigger === 'opened' || context.trigger === 'refresh' || !unownedLookup(parcel);
     const owed = !unsupported && read ? carriersForReader(parcel, now.getTime()) : [];
     if (owed.length) parcel.carrier_data = askedForReader(parcel, owed, now.getTime());
-    const previousStage = String(parcel.current_stage ?? 'pending');
+    let previousStage = String(parcel.current_stage ?? 'pending');
     const addition = isRecord(parcel.carrier_data) && parcel.carrier_data.add_recognition_pending === true;
     let consumeAddition = addition;
     // The delivery probe the check's lookups last made or kept: whatever the check saves carries it, though the
@@ -4032,6 +4032,16 @@ export class TrackingSyncService {
         handoff_fallback_error_type: handoffFallbackErrorType,
         ...sharedAnswers(checks),
       });
+
+      // The carrier has given the number again: its answer lists the new parcel alone, and the stored rows are those of the
+      // one that ended long before this one was added. They go, and the answer is saved as a first one.
+      const givenAgain = sourceCarrierId === carrierId && typeof result.tracking_provider !== 'string' && !fetched.earlierResult
+        && !fetched.correction ? givenAgainRows(parcel, result) : null;
+      if (givenAgain) {
+        if (isRecord(result.routing)) result = { ...result, routing: routingGivenAgain(parcel, result.routing) };
+        Object.assign(parcel, withoutEarlierParcel(parcel));
+        previousStage = String(parcel.current_stage);
+      }
 
       operation = 'normalize';
       const normalized = await audit.step('normalize', () => {
@@ -4541,7 +4551,7 @@ export class TrackingSyncService {
       const dated = datedObservations(eventsToPersist.filter((event) => !relayed(event)),
         stored, { ...matches, absorbed: shared.absorbed, relays: eventsToPersist.filter(relayed) });
       const absorbed = !setAside && eventsToPersist.length > 0 ? [...new Set([...shared.absorbed, ...undated, ...dated.absorbed])] : [];
-      const removed = preserveSummary ? absorbed : [...absorbed, ...disputedRows];
+      const removed = [...givenAgain ?? [], ...absorbed, ...preserveSummary ? [] : disputedRows];
       const keptEvents = eventsToPersist.filter((event) => !matches.skipped.has(String(event.provider_event_id))
         && !dated.skipped.has(String(event.provider_event_id)));
       const persistedEvents = withIdentities(keptEvents, new Map([...matches.reused, ...dated.reused]), stored, retimed);
@@ -4838,6 +4848,7 @@ export class TrackingSyncService {
         outcome,
         selected_stage: selectedStage,
         saved_stage: savedStage,
+        ...(givenAgain ? { earlier_parcel_rows: givenAgain.length } : {}),
         ...(selectedStage !== null && savedStage !== selectedStage
           ? { stage_held: preserveSummary ? 'answer_set_aside' : EARLY_STAGES.includes(selectedStage) ? 'earlier_stage' : 'newer_scan' } : {}),
         // The review's "Expected days dropped" leaves out a day the carrier withdrew (ops/review/signals.sql).

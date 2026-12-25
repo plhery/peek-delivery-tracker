@@ -1,6 +1,7 @@
 import 'server-only';
 import { createHash } from 'node:crypto';
 import { setTimeout as sleep } from 'node:timers/promises';
+import { isDeepStrictEqual } from 'node:util';
 import { ABSTAINED_REASONS, carrierErrorReason, PHONE_REASON, refusedNumberCode, selfPacedRefusal, sharedQuotaRefusal, SUMMARY_ONLY, trackingFailureCode, UNKNOWN_ITEM_REASONS, WITHHELD_REASON } from './trackingFailure';
 
 import { DateTime } from 'luxon';
@@ -1013,6 +1014,20 @@ export function foreignHistory(result: CarrierResult, carrier: string, addedAt: 
 }
 /** A row Peek writes itself (`app:` source), such as "Tracking added". */
 const ownRow = (row: JsonObject) => String(row.provider_event_id ?? '').startsWith('app:');
+/** The stored rows of a parcel, all but Peek's own, read as one answer: null when they were not loaded, when there is none, or for a handoff. */
+function storedAnswer(parcel: JsonObject): { ids: string[]; answer: CarrierResult } | null {
+  const stored = parcel[STORED_EVENT_IDENTITIES];
+  const data = isRecord(parcel.carrier_data) ? parcel.carrier_data : {};
+  if (!Array.isArray(stored) || data.original_carrier) return null;
+  const rows = stored.filter(isRecord).filter((row) => !ownRow(row));
+  if (!rows.length || !rows.every((row) => typeof row.provider_event_id === 'string')) return null;
+  return { ids: rows.map((row) => String(row.provider_event_id)),
+    answer: { status: 'pending', current_stage: String(parcel.current_stage ?? 'pending') as CarrierResult['current_stage'],
+      last_update: null, events: rows.map((row) => ({ description: String(row.description ?? ''), stage: String(row.stage ?? 'pending'),
+        // A stage change a check stored when it saw it is dated by that check, not by the carrier.
+        ...(row.observed_without_provider_timestamp === true ? {} : { time: String(row.occurred_at ?? '') }),
+        ...(typeof row.local_time === 'string' ? { local_time: row.local_time } : {}) })) } };
+}
 /**
  * The stored rows of a parcel that are all a reused number's earlier parcel, as `oldLabel`
  * reads an answer today: the parcel's stage and its rows, other than Peek's own, whose newest
@@ -1023,17 +1038,22 @@ const ownRow = (row: JsonObject) => String(row.provider_event_id ?? '').startsWi
  * than the parcel, and they stay (`scans_withdrawn`).
  */
 export function earlierParcelRows(parcel: JsonObject): string[] | null {
-  const stored = parcel[STORED_EVENT_IDENTITIES];
-  const data = isRecord(parcel.carrier_data) ? parcel.carrier_data : {};
-  if (!Array.isArray(stored) || data.original_carrier) return null;
-  const rows = stored.filter(isRecord).filter((row) => !ownRow(row));
-  if (!rows.length || !rows.every((row) => typeof row.provider_event_id === 'string')) return null;
-  const answer: CarrierResult = { status: 'pending', current_stage: String(parcel.current_stage ?? 'pending') as CarrierResult['current_stage'],
-    last_update: null, events: rows.map((row) => ({ description: String(row.description ?? ''), stage: String(row.stage ?? 'pending'),
-      // A stage change a check stored when it saw it is dated by that check, not by the carrier.
-      ...(row.observed_without_provider_timestamp === true ? {} : { time: String(row.occurred_at ?? '') }),
-      ...(typeof row.local_time === 'string' ? { local_time: row.local_time } : {}) })) };
-  return oldLabel(parcel.created_at, answer) ? rows.map((row) => String(row.provider_event_id)) : null;
+  const stored = storedAnswer(parcel);
+  return stored && oldLabel(parcel.created_at, stored.answer) ? stored.ids : null;
+}
+/**
+ * The stored rows of a parcel that are all the number's earlier parcel, now that its carrier has given the number again:
+ * they reached a delivery or return and ended a month before the parcel was added, and every scan of the carrier's own
+ * answer came a month after them (UPS then lists the new label alone). The provider ids of those rows, or null. A
+ * parcel its owner followed to its end was added before it, and keeps it.
+ */
+export function givenAgainRows(parcel: JsonObject, result: CarrierResult): string[] | null {
+  const stored = storedAnswer(parcel);
+  if (!stored || !finished(stored.answer)) return null;
+  const ended = newestScan([stored.answer]);
+  const scans = (result.events ?? []).map((event) => Date.parse(eventTimestamp(event.time ?? event.local_time) ?? ''));
+  return ended > 0 && ended < millis(parcel.created_at) - OTHER_CARRIER_GAP
+    && scans.length > 0 && scans.every((at) => at > ended + OTHER_CARRIER_GAP) ? stored.ids : null;
 }
 /** What a parcel keeps of its carrier data once it forgets a reused number's earlier parcel: what the owner gave and the number's cooldowns. */
 const KEPT_WITHOUT_EARLIER_PARCEL = ['lookup_country_hint', 'lookup_language', 'postcode_country', 'account_postcode', 'universal_input', 'add_recognition_pending', 'delivery_probe', 'earlier_checked_at'];
@@ -1055,6 +1075,12 @@ export function withoutEarlierParcel(parcel: JsonObject): JsonObject {
   return { ...parcel, current_stage: 'pending', last_status_text: null, expected_delivery: null,
     carrier_data: { ...Object.fromEntries(KEPT_WITHOUT_EARLIER_PARCEL.filter((key) => data[key] !== undefined).map((key) => [key, data[key]])), routing },
     ...(Array.isArray(stored) ? { [STORED_EVENT_IDENTITIES]: stored.filter((row) => isRecord(row) && ownRow(row)) } : {}) };
+}
+/** The routing an answer about the number's next parcel leaves (`givenAgainRows`): what the earlier parcel had taught goes, what the answer set stays. */
+export function routingGivenAgain(parcel: JsonObject, routing: JsonObject): JsonObject {
+  const before: JsonObject = routingState(parcel);
+  return Object.fromEntries(Object.entries(routing)
+    .filter(([key, value]) => !EARLIER_PARCEL_ROUTING.includes(key) || !isDeepStrictEqual(value, before[key])));
 }
 /** Whether a carrier has an adapter of its own for the router to ask. */
 export function directCarrier(carrier: string): boolean {

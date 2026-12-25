@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { UpstreamHttpError } from 'universal-parcel-scraper/node';
-import { directCarrier, earlierParcelRows, foreignHistory, minimumInterval, opensBrowser, lastResort, recheckSources, recognitionAsk, recognizers, RoutingDeferred, routingState, suggestedInput, TrackingRouter, withoutEarlierParcel, type RoutedResult } from './trackingRouting';
+import { directCarrier, earlierParcelRows, foreignHistory, givenAgainRows, minimumInterval, opensBrowser, lastResort, recheckSources, recognitionAsk, recognizers, RoutingDeferred, routingState, suggestedInput, TrackingRouter, withoutEarlierParcel, type RoutedResult } from './trackingRouting';
 import { AUTOMATIC_CARRIER_IDS, carrierAdapter } from './carriers';
 import { refusesNumber } from './numberRefusal';
 import { STORED_EVENT_IDENTITIES } from './supabase';
@@ -6134,6 +6134,35 @@ describe('a universal history naming the filed carrier by a name of several netw
     // Read with a number of the other network, or naming another carrier, it is still another carrier's.
     expect(foreignHistory(old('Jumppoint'), 'jumppoint-international', added, 'JP012345678901')).toBe(true);
     expect(foreignHistory(old('FedEx'), 'jumppoint-international', added, 'JPAB0123456789')).toBe(true);
+  });
+});
+describe('a number its carrier has given again', () => {
+  const added = '2026-10-20T09:00:00Z';
+  const own = { provider_event_id: 'app:pending', occurred_at: added, stage: 'pending', description: 'Tracking added' };
+  // Delivered ten months before the parcel was added.
+  const delivered = { provider_event_id: 'ups:done', occurred_at: '2025-12-05T16:00:00+00:00', stage: 'delivered', description: 'Delivered' };
+  const stored = (rows: JsonObject[], overrides: JsonObject = {}) => parcel({ carrier: 'ups', created_at: added,
+    current_stage: 'delivered', [STORED_EVENT_IDENTITIES]: [own, ...rows], ...overrides });
+  const label = (time: string | null) => ({ status: 'pending', current_stage: 'registered', last_update: time,
+    events: [{ time, description: 'Label created', stage: 'registered' }] }) as unknown as CarrierResult;
+
+  it('finds the earlier parcel\'s rows once the carrier lists only a newer label', () => {
+    expect(givenAgainRows(stored([delivered]), label('2026-11-23T10:00:00Z'))).toEqual(['ups:done']);
+    // A provider's copies are the earlier parcel's too, as is a label made after its delivery.
+    const later = { provider_event_id: 'unknown:label', occurred_at: '2026-02-16T10:00:00+00:00', stage: 'registered', description: 'Label created' };
+    expect(givenAgainRows(stored([delivered, later]), label('2026-11-23T10:00:00Z'))).toEqual(['ups:done', 'unknown:label']);
+  });
+
+  it.each<[string, JsonObject[], string | null, JsonObject]>([
+    ['its owner followed to its delivery', [{ ...delivered, occurred_at: '2026-10-25T16:00:00+00:00' }], '2026-12-23T10:00:00Z', {}],
+    ['delivered within the month before it was added', [{ ...delivered, occurred_at: '2026-10-01T16:00:00+00:00' }], '2026-12-23T10:00:00Z', {}],
+    ['whose carrier lists a scan of the weeks after its delivery', [delivered], '2025-12-20T10:00:00Z', {}],
+    ['whose carrier dates nothing', [delivered], null, {}],
+    ['that never ended', [{ ...delivered, stage: 'in_transit' }], '2026-11-23T10:00:00Z', { current_stage: 'in_transit' }],
+    ['handed to another carrier', [delivered], '2026-11-23T10:00:00Z', { carrier_data: { original_carrier: 'asendia' } }],
+    ['whose rows were not loaded', [delivered], '2026-11-23T10:00:00Z', { [STORED_EVENT_IDENTITIES]: undefined }],
+  ])('keeps the rows of a parcel %s', (_label, rows, printed, overrides) => {
+    expect(givenAgainRows(stored(rows, overrides), label(printed))).toBeNull();
   });
 });
 describe('a reused number\'s earlier parcel an older release stored', () => {

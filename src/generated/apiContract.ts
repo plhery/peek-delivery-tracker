@@ -7011,7 +7011,9 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Tokyo",
     "tracking": {
       "mode": "automatic",
-      "adapter": "sagawa"
+      "adapter": "sagawa",
+      "recognitionRank": 88,
+      "recognitionServedCountriesOnly": true
     },
     "trackingUrlTemplate": "https://k2k.sagawa-exp.co.jp/p/sagawa/web/okurijoinput.jsp",
     "linkRules": [

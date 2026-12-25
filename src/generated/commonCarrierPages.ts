@@ -386,4 +386,4 @@ export const WITHOUT_PARCEL_PAGE: readonly string[] = ["a-tu-hora-express","alph
 export const HIDE_DESTINATION_LEG: readonly string[] = ["spring-gds"];
 
 /** The tracking services that have a page for a parcel. */
-export const PROVIDERS_WITH_PAGE: readonly string[] = ["17TRACK","Ordertracker","ParcelsApp","Postal Ninja","Ship24","UPU"];
+export const PROVIDERS_WITH_PAGE: readonly string[] = ["17TRACK","Ordertracker","Postal Ninja","Ship24","UPU"];

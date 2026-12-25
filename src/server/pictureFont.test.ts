@@ -9,7 +9,7 @@ import { SUPPORTED_LOCALES } from '../lib/locale';
 import { languageTags } from '../lib/messages';
 import { formatJourneyDuration } from '../lib/passport';
 import { refuseTheWeb } from '../test/pictureRequests';
-import { GEIST, NOTO_SANS_SC, PICTURE_FACES, pictureFont, textWidth, writable, type PictureFont } from './pictureFont';
+import { fitted, GEIST, NOTO_SANS_SC, PICTURE_FACES, pictureFont, textWidth, writable, type PictureFont } from './pictureFont';
 import { messagesFor } from './requestLocale';
 
 /** The serif of the invitation's picture: a second face, with other characters. */
@@ -101,6 +101,20 @@ describe('textWidth', () => {
     expect(textWidth('深圳', 20, ...PICTURE_FACES)).toBeCloseTo(40, 0);
     expect(textWidth('Zürich 深圳', 20, ...PICTURE_FACES)).toBeCloseTo(textWidth('Zürich ', 20, GEIST) + textWidth('深圳', 20, NOTO_SANS_SC), 6);
     expect(textWidth('Zürich', 20, ...PICTURE_FACES)).toBe(textWidth('Zürich', 20, GEIST));
+  });
+});
+
+describe('fitted', () => {
+  it('keeps text that fits, and ends the rest in an ellipsis within its room', () => {
+    const name = 'Service des Postes et Télécommunications de Wallis et Futuna';
+    const whole = textWidth(name, 12, ...PICTURE_FACES);
+    expect(fitted(name, 12, whole, ...PICTURE_FACES)).toBe(name);
+    const cut = fitted(name, 12, 200, ...PICTURE_FACES);
+    expect(cut).toMatch(/^Service des Postes et .*[^ ]…$/);
+    expect(textWidth(cut, 12, ...PICTURE_FACES)).toBeLessThanOrEqual(200);
+    expect(textWidth(cut, 12, ...PICTURE_FACES)).toBeGreaterThan(180);
+    expect(writable(cut, ...PICTURE_FACES)).toBe(cut);
+    expect(fitted('包裹服务有限公司', 12, 40, ...PICTURE_FACES)).toBe('包裹…');
   });
 });
 

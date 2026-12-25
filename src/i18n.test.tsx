@@ -71,6 +71,9 @@ describe('localization', () => {
       expect(email).toContain(`if eq .Data.locale "${locale}" -}}`);
       expect(email).toContain(`$lang = "${documentLanguage(locale)}"`);
     }
+    // The line under the name is the app's own, as in its other emails.
+    expect([...email.matchAll(/\$tagline :?= "([^"]*)"/g)].map(([, tagline]) => tagline).sort())
+      .toEqual(SUPPORTED_LOCALES.map((locale) => translate(locale, 'app.tagline')).sort());
     expect(email.match(/\{\{-? ?if /g)).toHaveLength(1);
     expect(email.match(/\{\{-? ?end /g)).toHaveLength(1);
   });

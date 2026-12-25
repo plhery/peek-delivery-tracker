@@ -139,3 +139,12 @@ export function textWidth(text: string, size: number, ...faces: PictureFont[]): 
   }
   return width * size;
 }
+
+/** Text the faces can write, whole where it fits `room` at a font size, else as much of it as does, with an ellipsis. */
+export function fitted(text: string, size: number, room: number, ...faces: PictureFont[]): string {
+  if (textWidth(text, size, ...faces) <= room) return text;
+  const kept = [...graphemes.segment(text)].map(({ segment }) => segment);
+  const cut = () => `${kept.join('').trimEnd()}…`;
+  while (kept.length > 1 && textWidth(cut(), size, ...faces) > room) kept.pop();
+  return cut();
+}

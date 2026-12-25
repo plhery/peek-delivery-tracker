@@ -47,6 +47,14 @@ const FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, s
 /** The column's width, and the card's inside it. */
 const COLUMN = 520;
 const CARD = 456;
+/** Words the owner or the carrier wrote: one longer than the line breaks, or it would widen the whole email on a phone. */
+const BREAKS = 'overflow-wrap: anywhere; word-break: break-word';
+/**
+ * Nothing to read, for the rest of the preview, up to five lines on a phone: a mail app fills what is left of it with
+ * the start of the email. No line breaks within it, so a space comes first, or the preview's last word would go to the
+ * next line with it.
+ */
+const BLANK = ` ${'\u034f\u200c\u00a0'.repeat(350)}`;
 
 const ENTITIES: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 
@@ -58,6 +66,12 @@ export function escapeHtml(text: string): string {
 /** The system's typeface in one of the theme's colours: mail clients do not hand a font down into a table. */
 const type = (color: string = COLOR.ink) => `font-family: ${FONT}; color: ${color}`;
 const link = (url: string, label: string, color: string) => `<a href="${escapeHtml(url)}" style="color: ${color}; text-decoration: underline">${escapeHtml(label)}</a>`;
+
+/** What a mail app shows beside the subject: the sentence, and the last day to collect the parcel where the email has one. */
+function preview(words: EmailWords): string {
+  // Chinese puts no space between sentences.
+  return [words.sentence, words.collectBy].filter(Boolean).join(words.lang.startsWith('zh') ? '' : ' ');
+}
 
 /** The footer sentence with its two links in place of their markers, as quiet as the words around them. */
 function footerHtml(words: EmailWords): string {
@@ -93,8 +107,8 @@ export function emailHtml(words: EmailWords): string {
 <tr>
 <td bgcolor="${COLOR.ground}" style="padding: 14px 16px; border-radius: 16px; background-color: ${COLOR.ground}">
 <p style="margin: 0; ${type(COLOR.soft)}; font-size: 12px; line-height: 1.4">${escapeHtml(words.place.label)}</p>
-<p style="margin: 2px 0 0; ${type()}; font-size: 15px; line-height: 1.4; font-weight: 600">${escapeHtml(words.place.name)}</p>${words.place.address === null ? '' : `
-<p style="margin: 0; ${type(COLOR.soft)}; font-size: 14px; line-height: 1.4">${escapeHtml(words.place.address)}</p>`}
+<p style="margin: 2px 0 0; ${type()}; font-size: 15px; line-height: 1.4; font-weight: 600; ${BREAKS}">${escapeHtml(words.place.name)}</p>${words.place.address === null ? '' : `
+<p style="margin: 0; ${type(COLOR.soft)}; font-size: 14px; line-height: 1.4; ${BREAKS}">${escapeHtml(words.place.address)}</p>`}
 <p style="margin: 8px 0 0; ${type()}; font-size: 14px; line-height: 1.4">${link(words.place.url, words.place.link, COLOR.ink)}</p>
 </td>
 </tr>
@@ -113,7 +127,7 @@ export function emailHtml(words: EmailWords): string {
 <title>${escapeHtml(words.subject)}</title>
 </head>
 <body style="margin: 0; padding: 0; background-color: ${COLOR.ground}; -webkit-text-size-adjust: 100%; text-size-adjust: 100%">
-<div style="display: none; max-height: 0; max-width: 0; overflow: hidden; opacity: 0; font-size: 1px; line-height: 1px; color: ${COLOR.ground}; mso-hide: all">${escapeHtml(words.sentence)}</div>
+<div style="display: none; max-height: 0; max-width: 0; overflow: hidden; opacity: 0; font-size: 1px; line-height: 1px; color: ${COLOR.ground}; mso-hide: all">${escapeHtml(preview(words))}${BLANK}</div>
 <table ${table} width="100%" bgcolor="${COLOR.ground}" style="background-color: ${COLOR.ground}">
 <tr>
 <td align="center" style="padding: 24px 12px">
@@ -127,8 +141,8 @@ ${gutter}
 <td width="88%" align="left" style="padding: 32px 0; ${type()}; font-size: 15px; line-height: 1.5">
 <p style="margin: 0; ${type()}; font-size: 16px; line-height: 1.1; font-weight: 700; letter-spacing: -.4px">${escapeHtml(words.brand)}</p>
 <p style="margin: 2px 0 0; ${type(COLOR.soft)}; font-size: 10px; line-height: 1.1">${escapeHtml(words.tagline)}</p>
-<h1 style="margin: 26px 0 6px; ${type()}; font-size: 30px; line-height: 1.1; font-weight: 600; letter-spacing: -1px">${escapeHtml(words.title)}</h1>${words.shop === null ? '' : `
-<p style="margin: 0 0 4px; ${type(COLOR.soft)}; font-size: 13px; line-height: 1.4; font-weight: 600">${escapeHtml(words.shop)}</p>`}
+<h1 style="margin: 26px 0 6px; ${type()}; font-size: 30px; line-height: 1.1; font-weight: 600; letter-spacing: -1px; ${BREAKS}">${escapeHtml(words.title)}</h1>${words.shop === null ? '' : `
+<p style="margin: 0 0 4px; ${type(COLOR.soft)}; font-size: 13px; line-height: 1.4; font-weight: 600; ${BREAKS}">${escapeHtml(words.shop)}</p>`}
 <p style="margin: 0; ${type(COLOR.soft)}; font-size: 14px; line-height: 1.5">${escapeHtml(words.sentence)}</p>${words.collectBy === null ? '' : `
 <p style="margin: 4px 0 0; ${type()}; font-size: 14px; line-height: 1.5; font-weight: 600">${escapeHtml(words.collectBy)}</p>`}${place}${card}
 <table ${table} width="100%" style="margin: 20px 0 0">

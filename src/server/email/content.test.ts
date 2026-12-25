@@ -222,6 +222,31 @@ describe('deliveryEmailContent', () => {
     expect(html).toMatch(new RegExp(`<table [^>]*width="100%" style="margin: 20px 0 0">\\s*<tr>\\s*<td align="center" bgcolor="#f3cf48"[^>]*><a href="${JOURNEY.replace('?', '\\?')}" style="display: block; padding: 15px 20px;[^"]*text-align: center[^"]*">${en['email.delivered.button']}</a></td>`));
   });
 
+  it('fills the preview line with the sentence and the last day to collect it, and nothing of the header', async () => {
+    const preview = (html: string) => /<div style="display: none;[^"]*">([^<]+)<\/div>/.exec(html)![1]!;
+    const blank = / (?:\u034f\u200c\u00a0){350}$/;
+    const delivered = preview((await deliveryEmailContent(input())).html);
+    expect(delivered).toMatch(blank);
+    expect(delivered.replace(blank, '')).toBe(english('email.delivered.by.today', { carrier: 'DHL', time: '14:12' }));
+    const waiting = (locale: DeliveryEmailInput['locale']) => deliveryEmailContent(input({ locale, stage: 'ready_for_pickup', parcel: row({
+      pickup_deadline: '2026-10-12', tracking_events: [event('accepted', '2026-10-01T09:00:00+00:00'), event('ready_for_pickup', '2026-10-03T12:12:00+00:00')],
+    }) }));
+    expect(preview((await waiting('en')).html).replace(blank, '')).toBe(`${english('email.pickup.by.today', { carrier: 'DHL', time: '14:12' })} Collect by Mon 12 Oct`);
+    // Chinese puts no space after its full stop.
+    expect(preview((await waiting('zh')).html).replace(blank, '')).toMatch(/。最晚[^ ]+取件$/);
+  });
+
+  it('lets a word longer than the line break, in the title, the shop and the pickup point', async () => {
+    const long = 'Weihnachtsgeschenkverpackungsmaschinenzubehör';
+    const { html } = await deliveryEmailContent(input({ stage: 'ready_for_pickup', parcel: row({
+      label: long, from_shop: { id: null, name: `${long} Shop` }, carrier_data: { pickup_point: `${long} Kiosk\n${long}weg 2, 8888 Kioskdorf` },
+      tracking_events: [event('accepted', '2026-10-01T09:00:00+00:00'), event('ready_for_pickup', '2026-10-03T12:12:00+00:00')],
+    }) }));
+    const styles = [...html.slice(html.indexOf('<body')).matchAll(new RegExp(`<(?:h1|p) style="([^"]*)">[^<]*${long}`, 'g'))].map(([, style]) => style);
+    expect(styles).toHaveLength(4);
+    for (const style of styles) expect(style).toContain('overflow-wrap: anywhere; word-break: break-word');
+  });
+
   it('ends with why it came, how to stop it, and the two addresses of its last line', async () => {
     const email = await deliveryEmailContent(input());
     const footer = english('email.delivered.footer', { setting: en['email.setting.title'], off: en['email.delivered.footerOff'], alerts: en['email.delivered.footerAlerts'] });

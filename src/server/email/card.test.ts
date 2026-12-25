@@ -6,6 +6,7 @@ import { SUPPORTED_LOCALES, type Locale } from '../../lib/locale';
 import { languageTags, translateMessage, type Translate } from '../../lib/messages';
 import { refuseTheWeb } from '../../test/pictureRequests';
 import type { EventPlace, ParcelWithEvents, Stage } from '../../types';
+import { PICTURE_FACES, textWidth } from '../pictureFont';
 import { messagesFor } from '../requestLocale';
 import { CARD_PIXELS, deliveryCard, type DeliveryCardInput } from './card';
 
@@ -76,6 +77,30 @@ describe('deliveryCard', () => {
     expect(red).toBeGreaterThan(200);
     expect(green).toBeGreaterThan(150);
     expect(blue).toBeLessThan(90);
+  });
+
+  it('keeps the time on one line beside a long carrier name, which is cut before it', async () => {
+    // Without a map, whatever is drawn in the top row stands on the card's bare surface.
+    const unplaced = parcel([['accepted', '2026-10-01T16:48:00Z'], ['delivered', '2026-10-03T12:12:00Z']]);
+    const long = carrierInfo('wallis-and-futuna-post', 'en');
+    const { png } = await deliveryCard(input('en', { parcel: unplaced, carrier: long, delivery: long, when: 'Aujourd’hui, 14:12' }));
+    const { data, info } = await sharp(png).greyscale().raw().toBuffer({ resolveWithObject: true });
+    /** Whether anything is drawn in a box of the card, in its CSS pixels. */
+    const drawn = (left: number, top: number, right: number, bottom: number) => {
+      const at = (value: number) => Math.round(value * CARD_PIXELS / 456);
+      const shades = new Set<number>();
+      for (let y = at(top); y < at(bottom); y += 1) for (let x = at(left); x < at(right); x += 1) shades.add(data[(y * info.width + x) * info.channels]!);
+      return shades.size > 1;
+    };
+    // The time, about a hundred pixels wide, ends at the margin; nothing of it stands above its line or past the margin.
+    expect(drawn(360, 20, 440, 30)).toBe(true);
+    expect(drawn(360, 6, 440, 16)).toBe(false);
+    expect(drawn(442, 26, 456, 60)).toBe(false);
+    // The first carrier's name ends short of it, and the second's, on a line of its own, does not.
+    const time = 440 - textWidth('Aujourd’hui, 14:12', 11, ...PICTURE_FACES);
+    expect(drawn(time - 9, 18, time - 2, 32)).toBe(false);
+    expect(drawn(time - 40, 18, time - 12, 32)).toBe(true);
+    expect(drawn(time - 9, 43, time + 20, 57)).toBe(true);
   });
 
   it('gives a parcel without a single placed scan the card without the map', async () => {

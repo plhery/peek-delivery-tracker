@@ -12,7 +12,7 @@ import { formatJourneyDuration } from '../../lib/passport';
 import { CORE_STAGES, stageMeta } from '../../lib/stages';
 import type { ParcelWithEvents } from '../../types';
 import { pipSvg, truckSvg, wordmark } from '../carrierDrawings';
-import { GEIST, PICTURE_FACES, PICTURE_FONTS, textWidth, writable } from '../pictureFont';
+import { fitted, GEIST, PICTURE_FACES, PICTURE_FONTS, textWidth, writable } from '../pictureFont';
 import { journeyMap, LABEL_SIZE, type Tint } from './cardMap';
 import type { ScanEmailStage } from './types';
 
@@ -23,8 +23,13 @@ export const CARD_PIXELS = 1040;
 const SCALE = CARD_PIXELS / WIDTH;
 /** The map across the top of the card, with the room the app's own card keeps around the route. */
 const MAP = { height: 236, insets: { top: 48, right: 18, bottom: 56, left: 18 } };
-/** The carrier and the time, in the top corners. */
-const TOP = { inset: 16, height: 18 };
+/** The carrier and the time, in the top corners: how far from the card's top and sides, and how far a long name keeps off the time. */
+const TOP = { inset: 16, height: 18, left: 20, right: 16, gap: 12 };
+/** The carrier's truck, with the space between it and the name. */
+const TRUCK = { width: 27, gap: 7 };
+/** The sizes the carrier's name and the time are written in. */
+const NAME_SIZE = 12;
+const TIME_SIZE = 11;
 /** How far under the first carrier's mark a second one stands, as on the app's card. */
 const MARK_GAP = 7;
 /**
@@ -53,24 +58,27 @@ function Drawing({ svg, width, height, style }: { svg: string; width: number; he
   return <img src={`data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`} width={u(width)} height={u(height)} alt="" style={style} />;
 }
 
-/** The carrier's mark: its truck, and its name in its own colour. */
-function CarrierMark({ carrier }: { carrier: CarrierInfo }) {
+/** The carrier's mark: its truck, and its name in its own colour, cut where it is wider than its `room`. */
+function CarrierMark({ carrier, room }: { carrier: CarrierInfo; room: number }) {
   const palette = carrierBrand(carrier.color, CARRIER_PALETTES[carrier.id]);
   const brand = palette['brand-light'];
   const { family, name } = wordmark(carrier);
-  return <div style={{ display: 'flex', alignItems: 'center', height: u(TOP.height), fontSize: u(12), color: brand }}>
-    <Drawing svg={truckSvg(carrier, palette)} width={27} height={27 * CARRIER_TRUCK.viewBox.height / CARRIER_TRUCK.viewBox.width} />
+  return <div style={{ display: 'flex', alignItems: 'center', height: u(TOP.height), fontSize: u(NAME_SIZE), color: brand, whiteSpace: 'nowrap' }}>
+    <Drawing svg={truckSvg(carrier, palette)} width={TRUCK.width} height={TRUCK.width * CARRIER_TRUCK.viewBox.height / CARRIER_TRUCK.viewBox.width} />
     {/* DHL's wordmark leans. */}
-    {name && <span style={{ marginLeft: u(7), ...heavy(.6, brand), ...(family === 'dhl' ? { transform: 'skewX(-12deg)' } : {}) }}>{name}</span>}
+    {name && <span style={{ marginLeft: u(TRUCK.gap), ...heavy(.6, brand), ...(family === 'dhl' ? { transform: 'skewX(-12deg)' } : {}) }}>{fitted(name, NAME_SIZE, room - TRUCK.width - TRUCK.gap, ...PICTURE_FACES)}</span>}
     {name && family === 'gls' && <span style={{ color: '#b98a00', ...heavy(.6, '#b98a00') }}>.</span>}
   </div>;
 }
 
+/** The widest a mark may be with nothing beside it. */
+const MARK_ROOM = WIDTH - TOP.left - TOP.right;
+
 /** The box a second carrier's mark takes on the card, in CSS pixels: the map keeps its route, names and Pip off it. */
 function secondMarkBox(carrier: CarrierInfo): Rect {
   const { family, name } = wordmark(carrier);
-  const words = name ? 7 + textWidth(family === 'gls' ? `${name}.` : name, 12, ...PICTURE_FACES) : 0;
-  return { x: 20, y: TOP.inset + TOP.height + MARK_GAP, width: 27 + words + 2, height: TOP.height };
+  const words = name ? TRUCK.gap + textWidth(family === 'gls' ? `${name}.` : name, NAME_SIZE, ...PICTURE_FACES) : 0;
+  return { x: TOP.left, y: TOP.inset + TOP.height + MARK_GAP, width: Math.min(TRUCK.width + words + 2, MARK_ROOM), height: TOP.height };
 }
 
 /** What the app's map tells of a finished journey: how far, through how many countries, in how long. */
@@ -142,6 +150,8 @@ export async function deliveryCard({ parcel, carrier, delivery = null, when, tim
   const reached = stageMeta(stage).progress;
   const facts = map ? journeyFacts(map.route, parcel, timed, t, languageTag, distanceUnit) : null;
   const time = when ? writable(when, ...PICTURE_FACES) : null;
+  // The time keeps its one line, and the first carrier's name leaves it its room.
+  const beside = MARK_ROOM - (time ? textWidth(time, TIME_SIZE, ...PICTURE_FACES) + TOP.gap : 0);
   const from = map?.route.origin?.place.name;
   const to = (map?.route.destination ?? map?.route.current?.place)?.name;
   const pipHeight = (width: number) => width * PIP_FRAME.height / PIP_FRAME.width;
@@ -164,14 +174,14 @@ export async function deliveryCard({ parcel, carrier, delivery = null, when, tim
         {map.pip && <Drawing svg={pipSvg(tint, open)} width={map.pip.width} height={pipHeight(map.pip.width)} style={{ position: 'absolute', left: u(map.pip.x), top: u(map.pip.y) }} />}
       </div>}
       <div style={{
-        display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', height: u(top),
-        ...(map ? { position: 'absolute', left: u(20), right: u(16), top: u(TOP.inset) } : { margin: `${u(TOP.inset)}px ${u(16)}px 0 ${u(20)}px` }),
+        display: 'flex', height: u(top),
+        ...(map ? { position: 'absolute', left: u(TOP.left), right: u(TOP.right), top: u(TOP.inset) } : { position: 'relative', margin: `${u(TOP.inset)}px ${u(TOP.right)}px 0 ${u(TOP.left)}px` }),
       }}>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          {carrier && <CarrierMark carrier={carrier} />}
-          {second && <div style={{ display: 'flex', marginTop: u(MARK_GAP) }}><CarrierMark carrier={second} /></div>}
+          {carrier && <CarrierMark carrier={carrier} room={beside} />}
+          {second && <div style={{ display: 'flex', marginTop: u(MARK_GAP) }}><CarrierMark carrier={second} room={MARK_ROOM} /></div>}
         </div>
-        {time && <div style={{ display: 'flex', alignItems: 'center', height: u(TOP.height), fontSize: u(11), color: tone }}>{time}</div>}
+        {time && <div style={{ display: 'flex', alignItems: 'center', position: 'absolute', right: 0, top: 0, height: u(TOP.height), fontSize: u(TIME_SIZE), color: tone, whiteSpace: 'nowrap' }}>{time}</div>}
       </div>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: `0 ${u(20)}px`, ...(map ? {} : { marginTop: u(BESIDE.gap) }) }}>
         <div style={{ display: 'flex', flexDirection: 'column' }}>

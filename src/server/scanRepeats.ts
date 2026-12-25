@@ -30,7 +30,7 @@ import { isRecord, type JsonObject } from './types';
 
 export type RepeatScan = {
   id: string; source: string; stage: string; description: string; location: string; at: number; held?: boolean;
-  /** The common scan it is (`servedTemplate`), which a reader of another language than its words' reads in theirs. */
+  /** The common scan its words are (`servedTemplate`), whatever its stage has them say: a repeat can be told a stage on. */
   template?: string;
 };
 
@@ -47,7 +47,7 @@ export function scanSource(providerEventId: unknown, universalProvider: unknown)
 }
 
 function repeatScan(event: JsonObject, held: ReadonlySet<string>, parcelCarrier?: unknown): RepeatScan {
-  const template = servedTemplate(event, parcelCarrier)?.id;
+  const template = servedTemplate({ ...event, stage: null }, parcelCarrier)?.id;
   return {
     id: String(event.id), source: scanSource(event.provider_event_id, event.universal_provider),
     stage: String(event.stage ?? ''), description: String(event.description ?? '').trim(),

@@ -6,7 +6,10 @@ import type { JsonObject } from './types';
 /** The words a scan was stored with, beside the plainer ones it is shown in (`plainlyWorded`, eventPlaces.ts). The API returns none of them. */
 export const STORED_WORDS = 'stored_words';
 
-const templateOf = remembered((source: string, providerCode: string | null, description: string) => scanTemplate(source, { providerCode, description }));
+const templateOf = remembered((source: string, providerCode: string | null, description: string, stage: string) => {
+  const scan = { providerCode, description, stage };
+  return scanTemplate(source, scan);
+});
 
 /**
  * The template of a carrier's scan whose status record names one for its code or words (`scanTemplate`), with the
@@ -14,6 +17,8 @@ const templateOf = remembered((source: string, providerCode: string | null, desc
  * none, and a universal provider's copy of the carrier's scan is read by its words alone, since its code is the
  * provider's. So is a row stored under no carrier (`unknown:`: before the parcel's was known, or a provider's row of a
  * third carrier or in other words), as a scan of the carrier the parcel has now (`parcelCarrier`): without one it takes none.
+ * The scan's stage goes with it: carriers use the same words for a parcel they only heard of, or for one on its way back to
+ * its sender, and the text says that step.
  */
 export function servedTemplate(event: JsonObject, parcelCarrier?: unknown): { id: string; language: string } | undefined {
   const stored = typeof event.provider_event_id === 'string' ? event.provider_event_id.split(':')[0]! : '';
@@ -23,7 +28,8 @@ export function servedTemplate(event: JsonObject, parcelCarrier?: unknown): { id
   if (['', 'app', 'unknown'].includes(source) || !description || description === UNWORDED_STEP) return undefined;
   const relayed = early || (typeof event.universal_provider === 'string' && event.universal_provider !== '');
   const providerCode = !relayed && typeof event.provider_code === 'string' ? event.provider_code : null;
-  const template = templateOf(source, providerCode, description)
-    ?? (typeof event[STORED_WORDS] === 'string' ? templateOf(source, providerCode, event[STORED_WORDS]) : undefined);
+  const stage = typeof event.stage === 'string' ? event.stage : '';
+  const template = templateOf(source, providerCode, description, stage)
+    ?? (typeof event[STORED_WORDS] === 'string' ? templateOf(source, providerCode, event[STORED_WORDS], stage) : undefined);
   return template ? { id: template.id, language: template.language } : undefined;
 }

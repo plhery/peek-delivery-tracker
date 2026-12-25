@@ -54,7 +54,7 @@ let reported = false;
  * stage. A scan in which the carrier asks
  * the recipient to act names what (`recipient_action`, see `scanAction`), and a common scan the template that words
  * it in every language (`template`, scanTemplates.ts): the template of the row whose words it is served in (`words`),
- * its own or another row's of the same scan.
+ * its own or another row's of the same scan, at the stage of the line that shows them.
  */
 function served(event: JsonObject, parcelCarrier: unknown, relayOf?: string, firstOfRun?: string, words: JsonObject = event): JsonObject {
   const action = scanAction(event);
@@ -703,7 +703,7 @@ function noticeLeads(events: readonly JsonObject[], relays: ReadonlyMap<string, 
 const OFFICE_TEMPLATES: ReadonlySet<string> = new Set(['shipment_info_received', 'awaiting_delivery_company', 'shipment_data_received',
   'order_confirmed', 'shipment_data_updated', 'tracking_number_changed', 'label_created', 'sender_preparing', 'awaiting_sender',
   'awaiting_carrier_pickup', 'collection_failed', 'customs_data_sent', 'customs_data_approved', 'customs_status_updated', 'duties_due',
-  'duties_paid', 'local_carrier_notified', 'recipient_notified', 'recipient_asked', 'delivery_address_changed',
+  'duties_paid', 'duties_paid_or_billed', 'local_carrier_notified', 'recipient_notified', 'recipient_asked', 'delivery_address_changed',
   'delivery_preference_set', 'redelivery_booked']);
 
 /**
@@ -1229,19 +1229,24 @@ function placedEvents(row: JsonObject, events: readonly JsonObject[], copyScans:
     const row = byId.get(id);
     const top = byId.get(lead);
     if (!row || !top || !toldBelow(row, top)) continue;
-    const reads = (event: JsonObject) => servedTemplate(told(event), stored.carrier) !== undefined;
+    const reads = (event: JsonObject) => servedTemplate({ ...told(event), stage: top.stage }, stored.carrier) !== undefined;
     const words = reads(top) || !reads(row) ? told(top) : told(row);
     below.set(id, words);
     if (!below.has(lead)) below.set(lead, words);
   }
   const handed = handedOverAcceptances(events, under);
+  const staged = (event: JsonObject): JsonObject => handed.has(String(event.id)) ? { ...event, stage: 'in_transit' } : event;
+  const wordsOf = (event: JsonObject, relayOf: string | undefined) =>
+    below.get(String(event.id)) ?? wordedBy(event, relayOf ? byId.get(relayOf) : undefined);
   const shown = (event: JsonObject) => {
     const relayOf = relays.get(String(event.id));
     const step = steps.get(String(event.id));
-    const staged = handed.has(String(event.id)) ? { ...event, stage: 'in_transit' } : event;
-    const words = below.get(String(event.id)) ?? wordedBy(event, relayOf ? byId.get(relayOf) : undefined);
-    return served(words === event ? staged : { ...staged, description: words.description }, stored.carrier,
-      later.get(step ?? String(event.id)) ?? step, starts.get(String(event.id)), words);
+    const words = wordsOf(event, relayOf);
+    // A row in the words of the row it is shown under reads as that one, whatever its own stage, so the step shows once.
+    const top = relayOf ? byId.get(relayOf) : undefined;
+    const line = top && wordsOf(top, relays.get(relayOf!)).description === words.description ? top : event;
+    return served(words === event ? staged(event) : { ...staged(event), description: words.description }, stored.carrier,
+      later.get(step ?? String(event.id)) ?? step, starts.get(String(event.id)), { ...words, stage: staged(line).stage });
   };
   // A map is a nice extra: the parcel still loads without one.
   if (!places) {

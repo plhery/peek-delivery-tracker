@@ -1,6 +1,6 @@
 import { subscribe } from 'node:diagnostics_channel';
 import type { Socket } from 'node:net';
-import { Dispatcher, getGlobalDispatcher, ProxyAgent } from 'undici';
+import { Agent, Dispatcher, Pool, ProxyAgent } from 'undici';
 
 const HOST = /^[a-z0-9]+(?:[.-][a-z0-9]+)*$/;
 /**
@@ -8,6 +8,23 @@ const HOST = /^[a-z0-9]+(?:[.-][a-z0-9]+)*$/;
  * lookups are read-only. La Poste Tunisienne's HTTPS certificate chain is incomplete, so its adapter reads HTTP.
  */
 const PLAIN_HTTP_HOSTS: ReadonlySet<string> = new Set(['rapidposte.poste.tn']);
+/**
+ * How long a direct connection to a carrier waits for its next request. Two lookups of one carrier are mostly further
+ * apart than undici's own 4 s, and a new connection costs several round trips, half a second and more to Asia. Most
+ * carriers' servers keep an idle connection for a minute or longer; undici keeps to a shorter time a server names.
+ * Routed hosts keep undici's time: a kept tunnel would hold one exit of the proxy's pool.
+ */
+const KEPT_CONNECTION_MS = 45_000;
+/**
+ * Busy hosts that close an idle connection sooner (after 20 s and 15 s) and don't name the time. A request sent just as
+ * the server closes fails, so Peek closes first.
+ */
+const KEPT_LESS_MS: ReadonlyMap<string, number> = new Map([['track.yw56.com.cn', 17_000], ['spx.com.br', 12_000]]);
+/**
+ * The oldest a direct connection gets. A lookup that times out on HTTP/2 closes its own stream, not the connection, so
+ * one that went silent would fail every lookup of its carrier for as long as they keep coming.
+ */
+const CONNECTION_AGE_MS = 90_000;
 /** undici's error when the proxy answers the tunnel with another status than 200: it sent nothing to the host. */
 const TUNNEL_REFUSED = /^Proxy response \((\d{3})\) !== 200 when HTTP Tunneling$/;
 
@@ -94,6 +111,8 @@ export function trackingProxyFetcher(env: Readonly<Record<string, string | undef
   if (!routes.size) return undefined;
   if (onBytes) meterTunnels(new Map([...routes].map(([host, route]) => [host, proxyLogin(route.uri, route.token)])), onBytes);
   const dispatchers = new Map<string, ProxyAgent>();
+  const kept = new Agent({ factory: (origin, options) => new Pool(origin, { ...options, clientTtl: CONNECTION_AGE_MS,
+    keepAliveTimeout: KEPT_LESS_MS.get(new URL(origin).hostname) ?? KEPT_CONNECTION_MS }) });
   function destination(origin: URL, direct: Dispatcher) {
     const route = routes.get(origin.hostname);
     if (!route) return direct;
@@ -107,7 +126,7 @@ export function trackingProxyFetcher(env: Readonly<Record<string, string | undef
     return agent;
   }
   return async (input, init) => {
-    const direct = (init as (RequestInit & { dispatcher?: Dispatcher }) | undefined)?.dispatcher ?? getGlobalDispatcher();
+    const direct = (init as (RequestInit & { dispatcher?: Dispatcher }) | undefined)?.dispatcher ?? kept;
     let hops = 0;
     const dispatcher = {
       dispatch(options: Dispatcher.DispatchOptions, handler: Dispatcher.DispatchHandler) {

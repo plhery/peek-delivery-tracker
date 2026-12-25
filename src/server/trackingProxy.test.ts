@@ -1,7 +1,10 @@
 import { channel } from 'node:diagnostics_channel';
+import dns, { type LookupAddress } from 'node:dns';
 import { EventEmitter } from 'node:events';
+import { createServer } from 'node:http';
+import type { AddressInfo } from 'node:net';
 import { describe, expect, it, vi } from 'vitest';
-import { getGlobalDispatcher, MockAgent, ProxyAgent, type Dispatcher } from 'undici';
+import { Agent, MockAgent, ProxyAgent, type Dispatcher } from 'undici';
 import { proxyTunnelStatus, trackingProxyFetcher } from './trackingProxy';
 
 describe('tracking proxy scope', () => {
@@ -13,7 +16,7 @@ describe('tracking proxy scope', () => {
     await proxy('https://tracking.example/lookup', { signal, headers: { Accept: 'application/json' } });
     const options = fetcher.mock.calls[0]![1] as RequestInit & { dispatcher: ProxyAgent };
     expect(options).toMatchObject({ signal, headers: { Accept: 'application/json' } });
-    const direct = vi.spyOn(getGlobalDispatcher(), 'dispatch').mockReturnValue(true);
+    const direct = vi.spyOn(Agent.prototype, 'dispatch').mockReturnValue(true);
     const via = vi.spyOn(ProxyAgent.prototype, 'dispatch').mockReturnValue(true);
     try {
       const dispatch = (origin: string) => options.dispatcher.dispatch({ origin, path: '/', method: 'GET' }, {});
@@ -62,6 +65,44 @@ describe('tracking proxy scope', () => {
     } finally {
       dispatch.mockRestore();
       await Promise.all([direct.close(), proxied.close()]);
+    }
+  });
+
+  it('keeps a direct connection open between lookups, less long to a host that closes sooner, and never for good', async () => {
+    let connections = 0;
+    const server = createServer((_request, response) => { response.end('{}'); });
+    // Node's server names its idle time in each reply unless it has none, as most carriers' servers name none.
+    server.keepAliveTimeout = 0;
+    server.on('connection', () => { connections += 1; });
+    await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+    const { port } = server.address() as AddressInfo;
+    vi.spyOn(dns, 'lookup').mockImplementation(((_host: string, _options: unknown, done: (error: null, found: LookupAddress[]) => void) => {
+      done(null, [{ address: '127.0.0.1', family: 4 }]);
+    }) as unknown as typeof dns.lookup);
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
+    const tracked = trackingProxyFetcher({ TRACKING_PROXY_ROUTES: '{"carrier.example":"http://proxy.example"}' })!;
+    const opened = async (host: string, ...idleMs: number[]) => {
+      const before = connections;
+      await (await tracked(`http://${host}:${port}/`)).text();
+      for (const idle of idleMs) {
+        await vi.advanceTimersByTimeAsync(idle);
+        await (await tracked(`http://${host}:${port}/`)).text();
+      }
+      return connections - before;
+    };
+    try {
+      expect(await opened('direct.example', 40_000)).toBe(1);
+      expect(await opened('another.example', 50_000)).toBe(2);
+      expect(await opened('spx.com.br', 10_000)).toBe(1);
+      expect(await opened('track.yw56.com.cn', 19_500)).toBe(2);
+      // A connection in steady use is still replaced after a minute and a half, in case it went silent.
+      expect(await opened('steady.example', 30_000, 30_000, 25_000)).toBe(1);
+      expect(await opened('steadier.example', 30_000, 30_000, 35_000)).toBe(2);
+    } finally {
+      vi.useRealTimers();
+      vi.restoreAllMocks();
+      server.closeAllConnections();
+      server.close();
     }
   });
 

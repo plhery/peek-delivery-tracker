@@ -2,6 +2,7 @@ import type { Locale } from '../i18n';
 import type { AlertsReason } from '../lib/analytics';
 import { pageLocale } from '../lib/locale';
 import { decodePublicKey } from '../lib/pushKey';
+import { activeWorker } from '../lib/pwaUpdates';
 import { askForNotifications } from '../lib/silentRequest';
 import { uid } from '../lib/uid';
 import { linkNote, notedAlerts, noteLink, type DeviceAlert } from './deviceNotes';
@@ -22,8 +23,8 @@ export type AlertSupport = 'ready' | 'install' | 'blocked' | 'unsupported' | 'un
 
 /**
  * Why turning alerts on stopped short of the server. A refused request reaches the caller as its `ParcelLinkError`.
- * `silent`: Edge put its question behind the bell in its address bar. `worker`: the page's service worker wasn't ready
- * in time; the reader is told as for `unsupported`.
+ * `silent`: Edge put its question behind the bell in its address bar. `worker`: the browser could not install the
+ * page's service worker, as when the line drops meanwhile; trying again installs it again.
  */
 export class AlertError extends Error {
   constructor(readonly kind: 'blocked' | 'dismissed' | 'silent' | 'unsupported' | 'worker' | 'failed', cause?: unknown) {
@@ -42,8 +43,6 @@ export function alertFailure(error: unknown): AlertsReason {
   return REFUSED_KINDS.includes(error.kind) ? 'refused' : 'server';
 }
 
-/** How long the page waits for its service worker before saying this browser cannot be reached. */
-const WORKER_READY_MS = 8_000;
 /** A demo alert's address: no push service stands behind it. */
 const LOCAL_ENDPOINT = 'demo:';
 
@@ -64,18 +63,6 @@ export function alertSupport(alerts: ParcelAlerts | undefined): AlertSupport {
   // A link without a push key is the device demo's: its alerts never leave the browser.
   if (!hasNotifications() || (alerts.vapidPublicKey && !hasPush())) return 'unsupported';
   return Notification.permission === 'denied' ? 'blocked' : 'ready';
-}
-
-async function worker(): Promise<ServiceWorkerRegistration> {
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  try {
-    return await Promise.race([
-      navigator.serviceWorker.ready,
-      new Promise<never>((_, reject) => { timer = setTimeout(() => reject(new AlertError('worker')), WORKER_READY_MS); }),
-    ]);
-  } finally {
-    clearTimeout(timer);
-  }
 }
 
 function pushKeys(subscription: PushSubscription): { endpoint: string; keys: { p256dh: string; auth: string } } {
@@ -155,7 +142,8 @@ export async function turnOnAlert({ linkId, key, alerts, preset, locale }: {
   let created = false;
   let address: { endpoint: string; keys: { p256dh: string; auth: string } };
   if (alerts!.vapidPublicKey) {
-    const registration = await worker();
+    const registration = await activeWorker();
+    if (!registration) throw new AlertError('worker');
     try {
       subscription = await registration.pushManager.getSubscription();
       if (!subscription) {

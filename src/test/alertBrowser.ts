@@ -26,14 +26,14 @@ export const IPHONE_X = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) 
  * what the person answers when asked, and whether it already holds a push
  * subscription. Undo with `restoreAlertBrowser`.
  */
-export function stubAlertBrowser({ permission = 'default', answer = 'granted', existing = false, ready = true, userAgent }: {
+export function stubAlertBrowser({ permission = 'default', answer = 'granted', existing = false, installing = false, userAgent }: {
   permission?: Permission;
   /** What the person answers when asked. */
   answer?: Permission;
   /** The browser already has a push subscription, as from a signed-in account. */
   existing?: boolean;
-  /** Whether the page's service worker ever gets ready. */
-  ready?: boolean;
+  /** The page's service worker is still being installed, until `install` ends it. */
+  installing?: boolean;
   userAgent?: string;
 } = {}) {
   const state = { permission };
@@ -50,12 +50,21 @@ export function stubAlertBrowser({ permission = 'default', answer = 'granted', e
   const requestPermission = vi.fn(async () => { state.permission = answer; return answer; });
   vi.stubGlobal('Notification', { get permission() { return state.permission; }, requestPermission });
   vi.stubGlobal('PushManager', function PushManager() { /* The browser has one. */ });
+  const worker = Object.assign(new EventTarget(), { state: installing ? 'installing' : 'activated' });
+  const registration = { pushManager, installing: installing ? worker : null, waiting: null, active: installing ? null : worker };
+  /** Ends the installation as a browser does: the worker takes over, or is thrown away and gone from the registration. */
+  const install = (state: 'activated' | 'redundant') => {
+    worker.state = state;
+    Object.assign(registration, { installing: null, active: state === 'activated' ? worker : null });
+    worker.dispatchEvent(new Event('statechange'));
+  };
+  const register = vi.fn(async () => registration);
   Object.defineProperty(navigator, 'serviceWorker', {
     configurable: true,
-    value: { ready: ready ? Promise.resolve({ pushManager }) : new Promise(() => undefined), getRegistration: vi.fn(async () => ({ pushManager })) },
+    value: { ready: installing ? new Promise(() => undefined) : Promise.resolve(registration), getRegistration: vi.fn(async () => registration), register },
   });
   if (userAgent) vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(userAgent);
-  return { state, subscription, pushManager, requestPermission, drop: () => { current = null; } };
+  return { state, subscription, pushManager, requestPermission, register, registration, worker, install, drop: () => { current = null; } };
 }
 
 /** The bell in Edge's address bar: `answer` is what the reader chooses there, after the page's request was settled. */

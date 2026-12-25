@@ -8,6 +8,7 @@ import {
   DESKTOP_EDGE, IPHONE_CHROME, IPHONE_FACEBOOK, IPHONE_LINKEDIN, IPHONE_SAFARI, IPHONE_SAFARI_27, IPHONE_X, restoreAlertBrowser, stubAlertBrowser, stubBell, TEST_PUSH_ENDPOINT, TEST_PUSH_KEY,
 } from '../../test/alertBrowser';
 import type { ApiPublicParcelResponse } from '../../generated/apiContract';
+import { registerPwaServiceWorker } from '../../lib/pwaUpdates';
 import { LINK_ID, OWNER_KEY } from '../../test/parcelLinks';
 import { alertsForAll, setAlertsForAll } from '../alertsForAll';
 import { forgetAllLinkNotes, linkNote, noteLink } from '../deviceNotes';
@@ -205,6 +206,32 @@ describe('the Notify me sheet', () => {
     expect(screen.queryByRole('button', { name: 'Turn on' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Add to calendar' })).toBeNull();
     expect(screen.getByRole('button', { name: 'Sign in' })).toBeVisible();
+  });
+
+  it('stays at work while a first visit still installs the service worker, then turns them on', async () => {
+    const { install } = stubAlertBrowser({ installing: true });
+    await registerPwaServiceWorker();
+    open();
+    vi.useFakeTimers();
+    fireEvent.click(screen.getByRole('button', { name: 'Turn on' }));
+    await act(() => vi.advanceTimersByTimeAsync(60_000));
+    vi.useRealTimers();
+    expect(screen.getByRole('button', { name: 'Enabling…' })).toHaveAttribute('aria-busy', 'true');
+    expect(screen.queryByRole('alert')).toBeNull();
+    await act(async () => install('activated'));
+    expect(await screen.findByText('Notifications are on in this browser')).toBeVisible();
+    expect(mocks.track).toHaveBeenCalledExactlyOnceWith('parcel-link-alerts', 'success');
+  });
+
+  it('asks to try again when the service worker could not be installed, and never says the browser can’t', async () => {
+    const { install } = stubAlertBrowser({ installing: true });
+    await registerPwaServiceWorker();
+    open();
+    await userEvent.click(screen.getByRole('button', { name: 'Turn on' }));
+    await act(async () => install('redundant'));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Couldn’t turn on notifications. Check your connection and try again.');
+    expect(screen.getByRole('button', { name: 'Turn on' })).toBeEnabled();
+    expect(mocks.track).toHaveBeenCalledExactlyOnceWith('parcel-link-alerts', 'error', undefined, 'worker');
   });
 
   it.each([

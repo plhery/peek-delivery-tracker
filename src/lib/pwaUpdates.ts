@@ -17,6 +17,9 @@ const UPGRADE_RELOAD_KEY = 'sdt.upgrade-reload.v1';
 const UPGRADE_RELOAD_EVERY_MS = 10 * 60_000;
 const INPUT_EVENTS = ['pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll'] as const;
 
+/** Registers this page's worker, as it did when it started; null until then, and where the page has none. */
+let registerWorker: (() => Promise<ServiceWorkerRegistration>) | null = null;
+
 /**
  * Register the production worker without allowing an HTTP cache to pin an old build. On a site that serves no
  * documents of its own (`LEGAL_PAGES`), the worker is told to keep no privacy notice.
@@ -27,10 +30,32 @@ export async function registerPwaServiceWorker(
   documents = true,
 ): Promise<ServiceWorkerRegistration | null> {
   if (!serviceWorker) return null;
-  return await serviceWorker.register(documents ? '/sw.js' : `/sw.js?${WORKER_WITHOUT_DOCUMENTS}`, {
+  registerWorker = () => serviceWorker.register(documents ? '/sw.js' : `/sw.js?${WORKER_WITHOUT_DOCUMENTS}`, {
     scope: '/',
     updateViaCache: 'none',
   });
+  return await registerWorker();
+}
+
+/**
+ * The page's worker once it is active, as push notifications need it, or null where the browser could not install it.
+ * A first visit downloads the whole app for it, which takes a slow line far longer than any fixed wait: the page waits
+ * for as long as the browser is at it. A worker whose installation failed is asked for again.
+ */
+export async function activeWorker(): Promise<ServiceWorkerRegistration | null> {
+  try {
+    const kept = await navigator.serviceWorker.getRegistration();
+    // Asked while the worker installs, the browser answers with that same installation.
+    const registration = kept?.active ? kept : await registerWorker?.() ?? kept;
+    while (registration && !registration.active) {
+      const coming = [registration.installing, registration.waiting].find((worker) => worker && worker.state !== 'redundant');
+      if (!coming) return null;
+      await new Promise((resolve) => { coming.addEventListener('statechange', resolve, { once: true }); });
+    }
+    return registration ?? null;
+  } catch {
+    return null;
+  }
 }
 
 // Screen state a reload would lose that the address does not keep: open sheets

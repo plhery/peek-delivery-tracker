@@ -1,5 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { restoreAlertBrowser, stubAlertBrowser } from '../test/alertBrowser';
 import {
+  activeWorker,
   canReplacePage,
   checkForUpdatesOnResume,
   enablePwaLiveReload,
@@ -276,5 +278,46 @@ describe('registerPwaServiceWorker', () => {
 
   it('is inert when service workers are unsupported', async () => {
     await expect(registerPwaServiceWorker(null)).resolves.toBeNull();
+  });
+});
+
+describe('activeWorker', () => {
+  afterEach(restoreAlertBrowser);
+
+  it('gives the worker a browser already has, and asks for nothing', async () => {
+    const { register, registration } = stubAlertBrowser();
+    await expect(activeWorker()).resolves.toBe(registration);
+    expect(register).not.toHaveBeenCalled();
+  });
+
+  it('follows an installation through its steps until the worker is active', async () => {
+    const { registration, worker, install } = stubAlertBrowser({ installing: true });
+    await registerPwaServiceWorker();
+    const found = vi.fn();
+    const waiting = activeWorker().then(found);
+    await new Promise((resolve) => { setTimeout(resolve); });
+    // Installed, it waits a moment for its turn.
+    Object.assign(registration, { installing: null, waiting: Object.assign(worker, { state: 'installed' }) });
+    worker.dispatchEvent(new Event('statechange'));
+    await new Promise((resolve) => { setTimeout(resolve); });
+    expect(found).not.toHaveBeenCalled();
+    install('activated');
+    await waiting;
+    expect(found).toHaveBeenCalledExactlyOnceWith(registration);
+  });
+
+  it('has none where the installation failed, the browser refuses one, or the page has none', async () => {
+    const { worker, register } = stubAlertBrowser({ installing: true });
+    await registerPwaServiceWorker();
+    const waiting = activeWorker();
+    await vi.waitFor(() => expect(register).toHaveBeenCalledTimes(2));
+    // The worker says it is thrown away before its registration lets go of it.
+    worker.state = 'redundant';
+    worker.dispatchEvent(new Event('statechange'));
+    await expect(waiting).resolves.toBeNull();
+    register.mockRejectedValueOnce(new DOMException('The operation is insecure.', 'SecurityError'));
+    await expect(activeWorker()).resolves.toBeNull();
+    restoreAlertBrowser();
+    await expect(activeWorker()).resolves.toBeNull();
   });
 });

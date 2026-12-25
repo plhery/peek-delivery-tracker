@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DESKTOP_EDGE, IPHONE_SAFARI, restoreAlertBrowser, stubAlertBrowser, TEST_PUSH_ENDPOINT, TEST_PUSH_KEY } from '../test/alertBrowser';
+import { registerPwaServiceWorker } from '../lib/pwaUpdates';
 import { LINK_ID, OTHER_LINK_ID, OWNER_KEY, testView } from '../test/parcelLinks';
 import { AlertError, alertFailure, alertSupport, deviceAlert, followAlertLanguage, turnOffAlert, turnOnAlert } from './alerts';
 import { forgetAllLinkNotes, linkNote, noteLink } from './deviceNotes';
@@ -117,13 +118,33 @@ describe('turning alerts on', () => {
     expect(requestPermission).not.toHaveBeenCalled();
   });
 
-  it('gives up on a service worker that never gets ready, and on a subscription the browser refuses', async () => {
+  it('waits for a service worker that is still installing, however long a slow line takes', async () => {
     vi.useFakeTimers();
-    browser({ ready: false });
+    const { install, pushManager } = browser({ installing: true });
+    await registerPwaServiceWorker();
+    const outcome = vi.fn();
+    const waiting = turnOn().finally(outcome);
+    await vi.advanceTimersByTimeAsync(120_000);
+    expect(outcome).not.toHaveBeenCalled();
+    expect(pushManager.getSubscription).not.toHaveBeenCalled();
+    install('activated');
+    expect(await waiting).toMatchObject({ endpoint: ENDPOINT });
+    expect(mocks.set).toHaveBeenCalledTimes(1);
+  });
+
+  it('says so when the service worker could not be installed, and installs it again on the next try', async () => {
+    const { install, register, registration, worker } = browser({ installing: true });
+    await registerPwaServiceWorker();
     const waiting = failed(turnOn());
-    await vi.advanceTimersByTimeAsync(8_000);
+    await vi.waitFor(() => expect(register).toHaveBeenCalledTimes(2));
+    install('redundant');
     expect(await waiting).toMatchObject({ name: 'AlertError', kind: 'worker' });
-    vi.useRealTimers();
+    expect(mocks.set).not.toHaveBeenCalled();
+    register.mockImplementationOnce(async () => Object.assign(registration, { active: Object.assign(worker, { state: 'activated' }) }));
+    expect(await turnOn()).toMatchObject({ endpoint: ENDPOINT });
+  });
+
+  it('gives up on a subscription the browser refuses', async () => {
     const { pushManager } = browser();
     pushManager.subscribe.mockRejectedValueOnce(new DOMException('Registration failed', 'AbortError'));
     expect(await failed(turnOn())).toMatchObject({ kind: 'failed' });

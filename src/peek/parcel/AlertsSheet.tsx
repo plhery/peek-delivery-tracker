@@ -33,7 +33,7 @@ const SUPPORT_GUIDANCE: Partial<Record<AlertSupport, MessageKey>> = {
 function failureKey(error: unknown): MessageKey {
   if (error instanceof AlertError) {
     return error.kind === 'blocked' ? 'alerts.blocked' : error.kind === 'dismissed' ? 'alerts.dismissed' : error.kind === 'silent' ? 'notifications.prompt.edge'
-      : error.kind === 'unsupported' || error.kind === 'worker' ? 'alerts.unsupported' : 'notifications.error.enable';
+      : error.kind === 'unsupported' ? 'alerts.unsupported' : 'notifications.error.enable';
   }
   if (error instanceof ParcelLinkError && ['full', 'unconfigured', 'stopped', 'unavailable', 'burst', 'offline'].includes(error.kind)) return parcelLinkErrorKey(error);
   return 'notifications.error.enable';

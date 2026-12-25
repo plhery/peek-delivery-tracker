@@ -14,6 +14,11 @@
 // with conditions, parameters or a cookie. Without the flag or the `.br` files, or when a manifest
 // can't be read, Next.js serves everything as before, with gzip.
 //
+// It also gives an answer a route has compressed itself its real headers back: Next.js drops the Content-Encoding a
+// route sets, and would compress the answer once more. Such a route sends it as `application/x-brotli`, which Next.js
+// leaves as it is, with its own type in `X-Packed-Type`, and only where this file is loaded, which it says in
+// `globalThis[Symbol.for('peek.packed-answers')]`.
+//
 // With `STATIC_ARCHIVE_DIR`, it also keeps the build's static files in that folder, shared by every container
 // of the site, and answers a request for a static file of another build there, which Next.js would answer
 // with a 404 (`static-archive.mjs`).
@@ -203,6 +208,23 @@ function precompressed(listener, files, earlier) {
   };
 }
 
+/** Names an answer's own type and its compression just before its headers leave, after Next.js has let it through. */
+function unpacked(listener) {
+  return function unpackedAnswer(request, response) {
+    const { writeHead } = response;
+    response.writeHead = function writeRealHead(...parts) {
+      const type = response.getHeader('X-Packed-Type');
+      if (type !== undefined && !response.headersSent) {
+        response.removeHeader('X-Packed-Type');
+        response.setHeader('Content-Type', type);
+        response.setHeader('Content-Encoding', 'br');
+      }
+      return writeHead.apply(this, parts);
+    };
+    return listener.call(this, request, response);
+  };
+}
+
 /** The build's static files kept in the shared folder `directory`, or null without one. */
 function archiveIn(directory, root) {
   if (!directory) return null;
@@ -222,6 +244,8 @@ http.createServer = function createServerOnce(...parts) {
   http.createServer = createServer;
   const at = parts.findIndex((part) => typeof part === 'function');
   if (at !== -1) {
+    parts[at] = unpacked(parts[at]);
+    globalThis[Symbol.for('peek.packed-answers')] = true;
     try {
       const { files, headersFor, basePath } = readFiles(import.meta.dirname);
       const archive = archiveIn(process.env.STATIC_ARCHIVE_DIR, import.meta.dirname);

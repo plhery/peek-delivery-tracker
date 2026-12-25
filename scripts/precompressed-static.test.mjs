@@ -3,10 +3,11 @@ import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { request } from 'node:http';
+import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { brotliDecompressSync } from 'node:zlib';
+import { brotliCompressSync, brotliDecompressSync, gunzipSync } from 'node:zlib';
 import test from 'node:test';
 import { precompress } from './prepare-standalone.mjs';
 import { openArchive } from './static-archive.mjs';
@@ -14,6 +15,9 @@ import { openArchive } from './static-archive.mjs';
 const preload = fileURLToPath(new URL('./precompressed-static.mjs', import.meta.url));
 const archiveModule = fileURLToPath(new URL('./static-archive.mjs', import.meta.url));
 const script = 'console.log("A script that compresses well.");\n'.repeat(400);
+const list = JSON.stringify({ carriers: Array.from({ length: 300 }, (_, index) => `Carrier ${index}`) });
+const packedList = brotliCompressSync(list);
+const compression = createRequire(import.meta.url).resolve('next/dist/compiled/compression');
 const style = 'body { color: black; }\n'.repeat(200);
 const securityHeaders = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
@@ -76,7 +80,17 @@ async function standalone(t, { manifests = true, archive } = {}) {
   // Stands in for Next.js: its own server, then a second one the preload must leave alone.
   await writeFile(join(root, 'server.js'), `
     const http = require('node:http');
-    const next = (request, response) => { response.setHeader('X-Served-By', 'next'); response.end('next'); };
+    // Next.js's own compression of the answers it sends.
+    const compress = require(${JSON.stringify(compression)})();
+    const next = (request, response) => compress(request, response, () => {
+      response.setHeader('X-Served-By', 'next');
+      if (!request.url.startsWith('/packed')) return response.end('next');
+      const ready = globalThis[Symbol.for('peek.packed-answers')] && request.headers['accept-encoding'].includes('br');
+      response.setHeader('Content-Type', ready ? 'application/x-brotli' : 'application/json');
+      if (ready) { response.setHeader('X-Packed-Type', 'application/json'); response.setHeader('Vary', 'Accept-Encoding'); }
+      response.write(ready ? Buffer.from(${JSON.stringify(packedList.toString('base64'))}, 'base64') : ${JSON.stringify(list)});
+      response.end();
+    });
     const first = http.createServer(next).listen(0, '127.0.0.1', () => {
       const second = http.createServer(next).listen(0, '127.0.0.1', () => {
         console.log(JSON.stringify([first.address().port, second.address().port]));
@@ -109,6 +123,20 @@ async function standalone(t, { manifests = true, archive } = {}) {
   });
   return { ask, otherPort, errors: () => errors, output: () => output, stderr: child.stderr };
 }
+
+test('an answer a route compressed itself goes out once, under its own type', async (t) => {
+  const { ask } = await standalone(t);
+  const packed = await ask('/packed');
+  assert.equal(packed.headers['content-encoding'], 'br');
+  assert.equal(packed.headers['content-type'], 'application/json');
+  assert.equal(packed.headers['x-packed-type'], undefined);
+  assert.equal(packed.headers.vary, 'Accept-Encoding');
+  assert.equal(brotliDecompressSync(packed.body).toString(), list);
+  // Next.js compresses any other answer, and this one for a client without Brotli.
+  const zipped = await ask('/packed', { headers: { 'accept-encoding': 'gzip' } });
+  assert.equal(zipped.headers['content-encoding'], 'gzip');
+  assert.equal(gunzipSync(zipped.body).toString(), list);
+});
 
 test('scripts and stylesheets go out compressed with Brotli, with the headers Next.js gives them', async (t) => {
   const { ask } = await standalone(t);

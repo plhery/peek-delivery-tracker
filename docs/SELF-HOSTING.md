@@ -61,8 +61,9 @@ which is too slow to run per request. The image's start ([start.sh](../scripts/s
 `node --import ./precompressed-static.mjs server.js`, and `npm start` does the same: the preload
 ([scripts/precompressed-static.mjs](../scripts/precompressed-static.mjs)) sends those copies, with
 the headers Next.js gives the files, to browsers that take Brotli, and leaves every other request
-to Next.js. Cloudflare passes them on as they are. A server started without it sends gzip
-throughout.
+to Next.js. `/api/carriers`, the same for everyone until the next release, is compressed once and
+sent through it in the same way. Cloudflare passes them on as they are. A server started without it
+sends gzip throughout.
 
 ## 2. The database
 

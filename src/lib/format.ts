@@ -46,6 +46,41 @@ export function scanDate(event: Pick<TrackingEvent, 'occurredAt' | 'day' | 'obse
   return event.observed ? { date: new Date(date.getFullYear(), date.getMonth(), date.getDate()), timed: false } : { date, timed: true };
 }
 
+const languages = new Map<string, string>();
+/** The language of a tag: "zh" for "zh-CN". */
+function languageOf(languageTag: string): string {
+  let language = languages.get(languageTag);
+  if (!language) languages.set(languageTag, language = new Intl.Locale(languageTag).language);
+  return language;
+}
+
+type ZonedOptions = Intl.DateTimeFormatOptions & { timeZone: string };
+const dateFormats = new Map<string, Intl.DateTimeFormat>();
+/** More than a reader's screens ask for; a server that writes in every reader's language and zone starts over past it. */
+const DATE_FORMATS_KEPT = 100;
+
+/**
+ * The formatter for these options, made once: making one takes many times what writing a date with it does, and a list
+ * of parcels writes hundreds. It is asked for by zone, never for the device's own: see `onReadersClock`.
+ */
+function dateFormat(languageTag: string, options: ZonedOptions): Intl.DateTimeFormat {
+  const key = `${languageTag} ${JSON.stringify(options)}`;
+  let format = dateFormats.get(key);
+  if (!format) {
+    if (dateFormats.size >= DATE_FORMATS_KEPT) dateFormats.clear();
+    dateFormats.set(key, format = new Intl.DateTimeFormat(languageTag, options));
+  }
+  return format;
+}
+
+/**
+ * The date and time the reader's clock shows at `date`, as that same date and time in UTC, for a formatter of UTC. One
+ * made for the device's own zone would keep to it after the reader has landed in another.
+ */
+function onReadersClock(date: Date): Date {
+  return new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate(), date.getHours(), date.getMinutes()));
+}
+
 const zoneNames = new Map<string, string>();
 
 /**
@@ -161,7 +196,7 @@ const FIRST_OF_MONTH: Record<string, string> = { fr: '1er', 'pt-BR': '1º' };
 
 /** A day and its month as Intl writes them ("1 janvier 2027"), with the first of the month as the language says it. */
 export function firstOfMonth(written: string, languageTag: string): string {
-  const first = FIRST_OF_MONTH[languageTag] ?? FIRST_OF_MONTH[new Intl.Locale(languageTag).language];
+  const first = FIRST_OF_MONTH[languageTag] ?? FIRST_OF_MONTH[languageOf(languageTag)];
   return first ? written.replace(/(?<!\d)1(?= \p{L})/u, first) : written;
 }
 
@@ -173,10 +208,10 @@ export function firstOfMonth(written: string, languageTag: string): string {
  */
 export function localizedCalendarDate(date: Date, languageTag: string, now: number = Date.now(), { weekday = true } = {}): string {
   const withYear = dateShowsYear(date, now);
-  const language = new Intl.Locale(languageTag).language;
-  const options: Intl.DateTimeFormatOptions = { ...(weekday && { weekday: 'short' }), day: 'numeric', month: 'short' };
-  if (language === 'zh') return new Intl.DateTimeFormat(language, { ...options, ...(withYear && { year: 'numeric' }) }).format(date);
-  const parts = new Intl.DateTimeFormat(language, options).formatToParts(date);
+  const language = languageOf(languageTag);
+  const options: ZonedOptions = { ...(weekday && { weekday: 'short' }), day: 'numeric', month: 'short', timeZone: 'UTC' };
+  if (language === 'zh') return dateFormat(language, { ...options, ...(withYear && { year: 'numeric' }) }).format(onReadersClock(date));
+  const parts = dateFormat(language, options).formatToParts(onReadersClock(date));
   const index = (type: Intl.DateTimeFormatPartTypes) => parts.findIndex((entry) => entry.type === type);
   const part = (type: Intl.DateTimeFormatPartTypes) => parts[index(type)]!.value.replaceAll('.', '');
   const dayPeriod = parts[index('day') + 1]?.value.startsWith('.') ? '.' : '';
@@ -186,7 +221,7 @@ export function localizedCalendarDate(date: Date, languageTag: string, now: numb
 
 /** A day and a time on it: "tomorrow, 09:00–12:00". Chinese runs them together with a space: "明天 09:00–12:00". */
 export function dayAndTime(day: string, time: string, languageTag: string): string {
-  return new Intl.Locale(languageTag).language === 'zh' ? `${day} ${time}` : `${day}, ${time}`;
+  return languageOf(languageTag) === 'zh' ? `${day} ${time}` : `${day}, ${time}`;
 }
 
 /** Sentences one after another. Chinese sets no space after its own full stop or question mark. */
@@ -214,13 +249,13 @@ export function nameList(names: readonly string[], languageTag: string, type: 'c
  * capitals in every region, as the iPhone and Android apps do.
  */
 export function localizedClockTime(date: Date, languageTag: string, use24HourTime = true, timeZone?: string): string {
-  const time = new Intl.DateTimeFormat(languageTag, {
+  const time = dateFormat(languageTag, {
     hour: use24HourTime ? '2-digit' : 'numeric',
     minute: '2-digit',
     hourCycle: use24HourTime ? 'h23' : 'h12',
-    timeZone,
-  }).format(date);
-  return use24HourTime || new Intl.Locale(languageTag).language !== 'en' ? time : time.toUpperCase();
+    timeZone: timeZone ?? 'UTC',
+  }).format(timeZone ? date : onReadersClock(date));
+  return use24HourTime || languageOf(languageTag) !== 'en' ? time : time.toUpperCase();
 }
 
 export function localizedCalendarDateTime(date: Date, languageTag: string, use24HourTime = true, now: number = Date.now()): string {
@@ -233,7 +268,8 @@ export function localizedCalendarDateTime(date: Date, languageTag: string, use24
  * 2024, 14:32", "2024年11月28日星期四 14:32".
  */
 export function localizedFullDate(date: Date, languageTag: string, time?: { use24HourTime: boolean }): string {
-  const day = firstOfMonth(new Intl.DateTimeFormat(languageTag, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(date), languageTag);
+  const day = firstOfMonth(dateFormat(languageTag, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+    .format(onReadersClock(date)), languageTag);
   return time ? dayAndTime(day, localizedClockTime(date, languageTag, time.use24HourTime), languageTag) : day;
 }
 

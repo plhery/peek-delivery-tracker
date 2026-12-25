@@ -5,6 +5,7 @@ import {
   firstOfMonth,
   localizedCalendarDate,
   localizedCalendarDateTime,
+  localizedClockTime,
   localizedFullDate,
   nameList,
   sentences,
@@ -125,6 +126,33 @@ describe('readable localized calendar dates', () => {
     const short = (locale: string, now = date.getTime()) => localizedCalendarDate(date, locale, now, { weekday: false });
     expect([short('en-GB'), short('de-DE'), short('fr-FR'), short('ru-RU'), short('zh-CN')]).toEqual(['12 Sep', '12. Sept', '12 sept', '12 сент', '9月12日']);
     expect(short('en-GB', new Date(2027, 8, 12).getTime())).toBe('12 Sep 2026');
+  });
+
+  it('writes on the clock of the zone the reader is in now, also after a flight with the page open', () => {
+    const zone = process.env.TZ;
+    const at = new Date('2026-09-12T22:30:00Z');
+    const written = (place: string) => {
+      process.env.TZ = place;
+      return [localizedCalendarDateTime(at, 'en-GB', true, at.getTime()), localizedFullDate(at, 'en-US', { use24HourTime: false })];
+    };
+    try {
+      expect(written('Europe/Zurich')).toEqual(['Sun 13 Sep, 00:30', 'Sunday, September 13, 2026, 12:30 AM']);
+      expect(written('America/New_York')).toEqual(['Sat 12 Sep, 18:30', 'Saturday, September 12, 2026, 6:30 PM']);
+      // An hour both sides of the clocks going back reads the same twice.
+      const back = [new Date('2026-11-01T05:30:00Z'), new Date('2026-11-01T06:30:00Z')];
+      expect(back.map((date) => localizedClockTime(date, 'en-GB'))).toEqual(['01:30', '01:30']);
+      expect(localizedClockTime(at, 'en-GB', true, 'Asia/Tokyo')).toBe('07:30');
+    } finally {
+      if (zone === undefined) delete process.env.TZ;
+      else process.env.TZ = zone;
+    }
+  });
+
+  it('makes a formatter once for a whole list', () => {
+    const made = vi.spyOn(Intl, 'DateTimeFormat');
+    const write = (day: number) => localizedCalendarDateTime(new Date(2026, 8, day, 14, day), 'nl-BE', true, new Date(2026, 8, 12).getTime());
+    expect([write(1), write(2), write(3)]).toEqual(['di 1 sep, 14:01', 'wo 2 sep, 14:02', 'do 3 sep, 14:03']);
+    expect(made).toHaveBeenCalledTimes(2);
   });
 });
 

@@ -8266,15 +8266,17 @@ describe('TrackingSyncService', () => {
     expect(await sync('2026-01-12T10:30:00Z')).toEqual(['la-poste', 'posti']);
     expect(parcel.carrier_data).toMatchObject({ active_tracking_carrier: 'posti', handed_over_at: '2026-01-12T10:30:00.000Z' });
     expect(await sync('2026-01-12T11:00:00Z')).toEqual(['posti']);
-    // A late scan, stamped after the delivery carrier's newest one, joins the history but not the watermark.
-    origin = { ...origin, last_update: '2026-01-12T10:00:30Z', events: [...origin.events!,
+    // A late scan, stamped after the delivery carrier's newest one, joins the history but not the watermark, and the
+    // weight told with it, which the delivery carrier does not tell, stays.
+    origin = { ...origin, weight_kg: 1.2, last_update: '2026-01-12T10:00:30Z', events: [...origin.events!,
       { time: '2026-01-12T10:00:30Z', description: 'Handed to the delivery carrier', stage: 'in_transit' }] };
     expect(await sync('2026-01-12T11:30:00Z')).toEqual(['posti', 'la-poste']);
     expect(client.insertEvents.mock.calls[0][0].map((event: JsonObject) => event.description))
       .toContain('Handed to the delivery carrier');
     expect(parcel).toMatchObject({ current_stage: 'ready_for_pickup', carrier_data: {
-      earlier_checked_at: '2026-01-12T11:30:00.000Z', routing: { last_event_at: '2026-01-12T10:00:00.000Z' } } });
+      weight_kg: 1.2, earlier_checked_at: '2026-01-12T11:30:00.000Z', routing: { last_event_at: '2026-01-12T10:00:00.000Z' } } });
     expect(await sync('2026-01-12T12:00:00Z')).toEqual(['posti']);
+    expect(parcel.carrier_data).toMatchObject({ weight_kg: 1.2 });
     // A failed follow-up leaves the delivery carrier's answer, and waits an hour like any other.
     origin = new Error('La Poste is down');
     expect(await sync('2026-01-12T12:30:00Z')).toEqual(['posti', 'la-poste']);

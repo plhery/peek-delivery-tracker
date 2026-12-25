@@ -4446,8 +4446,11 @@ export class TrackingSyncService {
       if (result.sender_name === undefined && typeof previousSender === 'string') {
         carrierData.sender_name = previousSender;
       }
-      // A carrier the router swapped to tracks another shipment, so it inherits nothing of this one.
-      if (!fetched.correction) Object.assign(carrierData, toldBefore(previousData, result));
+      // A carrier the router swapped to tracks another shipment, so it inherits nothing of this one. An earlier carrier
+      // asked again after the handoff may tell its weight only then.
+      if (!fetched.correction) {
+        Object.assign(carrierData, fetched.earlierResult && toldBefore(fetched.earlierResult, result), toldBefore(previousData, result));
+      }
       if (handoff) {
         carrierData.active_tracking_carrier = sourceCarrierId;
         carrierData.swiss_post_ready = swissPostReady;

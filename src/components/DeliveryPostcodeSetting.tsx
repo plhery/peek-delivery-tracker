@@ -1,3 +1,4 @@
+import '../cascade';
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { countryFlag, countryName } from 'universal-parcel-scraper/app';
 import { useI18n } from '../i18n';

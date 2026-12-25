@@ -1,3 +1,4 @@
+import './cascade';
 import { Suspense, useCallback, useEffect, useMemo, type ComponentProps, type ReactNode } from 'react';
 import App from './App';
 import type { useAuth } from './auth/AuthContext';

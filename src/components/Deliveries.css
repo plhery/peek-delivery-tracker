@@ -1,19 +1,11 @@
-/* Quiet stack: a bounded feed, with tools sharing the active section heading. */
-.app--deliveries .deliveries-page { max-width: 660px; margin-inline: auto; }
-.app--deliveries .delivery-overview { min-height: 44px; margin: 0 0 10px; gap: 12px; }
 .app--deliveries .delivery-overview > .parcel-section__heading { margin: 0; flex: 1; }
-.app--deliveries .delivery-overview__actions { margin-left: auto; }
-.app--deliveries .delivery-overview__actions .icon-button { color: var(--ink-soft); }
-.app--deliveries .delivery-overview__actions svg { width: 18px; height: 18px; stroke-width: 1.4; }
 .app--deliveries .parcel-section__heading h2 { font-size: 17px; font-weight: 600; letter-spacing: -.3px; }
 .app--deliveries .parcel-section__heading > span { min-width: 20px; height: 20px; padding: 0 6px; font-size: 11px; font-weight: 400; }
 .app--deliveries .parcel-sections { display: flex; flex-direction: column; gap: 24px; margin-top: 24px; }
-.app--deliveries .parcel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .app--deliveries .delivery-attention { margin-bottom: 10px; }
 /* An odd last flagged card spans the row so the next grid does not start after a hole. */
 .app--deliveries .delivery-attention .parcel-card-swipe:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .app--deliveries .delivery-next { margin-bottom: 10px; }
-.app--deliveries .parcel-card { height: 100%; min-height: 102px; padding: 13px 15px; border-radius: 16px; gap: 5px; }
 .app--deliveries .parcel-card__top { margin-bottom: 3px; }
 .app--deliveries .parcel-card__label { font-size: 17px; font-weight: 600; }
 .app--deliveries .parcel-card__state { display: flex; align-items: center; gap: 5px; }
@@ -46,7 +38,6 @@
 @media (max-width: 760px) {
   /* On a phone the name has its own line, over the links. */
   .app-foot__name { flex-basis: 100%; justify-content: center; }
-  .app--deliveries .parcel-grid { grid-template-columns: 1fr; }
   .app--deliveries .parcel-card--hero { padding: 17px 18px 18px; }
   .app--deliveries .parcel-card__hero-main { margin: 19px 0 15px; }
 }
@@ -60,7 +51,6 @@
 /* A parcel delivered since the list was last shown says so where its card stands: the words change,
    the postmark comes down on the stamp and the card gives under it. Then the card travels to the
    past deliveries in a box of its own, drawn over the list and moving with it. */
-.app--deliveries .deliveries-page { position: relative; }
 .parcel-card-swipe[data-arrived=""] .parcel-card__next-label { visibility: hidden; }
 /* Its flag fades as the card shrinks (ParcelCard). */
 .parcel-card__notice[data-leaving] { overflow: hidden; }

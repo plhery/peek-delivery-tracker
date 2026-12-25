@@ -1,10 +1,4 @@
 html.has-pull-refresh { overscroll-behavior-y: none; }
-.refresh-glyph { display: inline-flex; align-items: center; justify-content: center; }
-.icon-button[data-refreshing], .detail__refresh[data-refreshing] { background: var(--control); }
-/* Touch screens pull the list to refresh; the button stays for keyboards and screen readers. */
-@media (pointer: coarse) {
-  .delivery-refresh:not(:focus-visible) { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-}
 
 .pull-refresh { position: relative; }
 /* The gesture writes the content transform and the indicator's variables each

@@ -1,5 +1,6 @@
 'use client';
 
+import './cascade.door';
 import type { ComponentProps } from 'react';
 import { ClientApplication } from './ClientApplication';
 import * as door from './peek/FrontDoor';

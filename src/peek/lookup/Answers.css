@@ -1,0 +1,175 @@
+/* What the front door shows past its first screen: its answers, the parcels on this device, the sheet that moves them. */
+.door[data-view=first] .door-found { text-align: center; }
+.door-found { margin: 6px 0 0; color: var(--ink-soft); font-size: 12px; overflow-wrap: anywhere; }
+.door-found strong { padding: 1px 5px; border-radius: 5px; background: var(--yellow-soft); color: var(--ink); font: 400 12px ui-monospace, SFMono-Regular, Menlo, monospace; }
+.door-line { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.door-line__text small.is-attention { color: var(--ochre); }
+.door-line__opening { margin-inline-start: -4px; }
+.door-line__change { flex-shrink: 0; min-height: 44px; padding: 0 2px 0 8px; background: transparent; color: var(--ink-soft); font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
+.door-aside { margin: 6px 2px 0; color: var(--ink-soft); font-size: 12px; line-height: 1.5; }
+.door-link { display: inline; padding: 0; background: none; color: var(--ink); font-size: inherit; font-weight: 600; line-height: inherit; text-align: start; text-decoration: underline; text-underline-offset: 3px; }
+
+/* A check digit that does not add up is a question, with the likely answer one tap away. */
+.door-typo { display: grid; justify-items: start; gap: 10px; }
+.door-said:not(:empty) + .door-typo { margin-top: 6px; }
+.door-suggestion { min-height: 40px; padding: 9px 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); font-size: 12.5px; text-align: start; }
+.door-suggestion__number { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.door-suggestion mark { padding: 0 2px; border-radius: 3px; background: var(--yellow-soft); color: inherit; }
+.door-as-typed { min-height: 44px; padding: 0; background: transparent; color: var(--ink-soft); font-size: 12px; font-weight: 550; }
+.door-number { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 10px 14px; border-radius: 14px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; }
+.door-number[data-checked] { background: var(--yellow-soft); box-shadow: inset 0 0 0 1.5px var(--ochre); }
+.door-number input { flex-shrink: 0; width: 20px; height: 20px; margin: 0; accent-color: var(--ochre); }
+.door-number__text { display: grid; gap: 1px; min-width: 0; }
+.door-number__text strong { font-size: 13px; font-weight: 600; }
+.door-number__text span { color: var(--ink-soft); font: 500 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+.door-carrier { display: grid; gap: 6px; padding: 14px 16px; border-radius: 18px; background: var(--tone-surface); cursor: pointer; }
+.door-carrier > span:last-child { color: var(--tone); font-size: 12px; }
+.door-carrier[data-checked] { box-shadow: inset 0 0 0 2px var(--tone); }
+.door-carrier:has(input:focus-visible) { outline: 3px solid var(--blue); outline-offset: 3px; }
+.door-input__field { width: 100%; min-width: 0; min-height: 54px; padding: 6px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); font-size: 16px; transition: border-color .2s, box-shadow .2s; }
+.door-input__field--postcode { text-transform: uppercase; }
+.door-input__field::placeholder { color: var(--ink-soft); opacity: max(.72, var(--unfaded)); }
+.door-input__field:focus { outline: none; border-color: var(--ochre); box-shadow: 0 0 0 3px color-mix(in srgb, var(--yellow) 22%, transparent); }
+.door-input__field[aria-invalid] { border-color: var(--orange); }
+.door-input .door-suggestion, .door-input__forget { justify-self: start; }
+.door-input__forget { min-height: 44px; margin: -8px 0; padding: 0 2px; background: transparent; color: var(--ink-soft); font-size: 12px; font-weight: 550; }
+.door-private { display: flex; align-items: center; gap: 6px; margin: -2px 2px 0; color: var(--ink-soft); font-size: 11.5px; }
+.door-private svg { flex-shrink: 0; width: 13px; height: 13px; }
+/* The app, offered under a failed browser check on a phone or a tablet, across the note. */
+.door-note__app { justify-self: stretch; margin-top: 8px; }
+/* The way in for assistants, under a failed browser check: a quiet line after what readers need. */
+.door-note__text .door-note__agents { margin-top: 4px; font-size: 11.5px; }
+.door-note__agents a { color: inherit; font-weight: 600; }
+.door-shapes { margin-top: 12px; padding: 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); }
+.door-shapes h2 { margin: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: 0; }
+.door-shapes ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.door-shapes li { display: grid; grid-template-columns: 27px minmax(74px, max-content) minmax(0, 1fr); align-items: center; gap: 10px; font-size: 12.5px; }
+.door-shapes li strong { font-weight: 600; }
+.door-shapes li span:last-child { color: var(--ink-soft); }
+
+/* On this device: each parcel in its carrier's colours, with its route small at the card's end. */
+.door-device { margin-top: 26px; text-align: start; }
+.door-device__heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-height: 44px; margin: 0 2px 10px; }
+.door-device__heading h2 { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0; }
+.door-device__tools { display: flex; align-items: center; gap: 4px; }
+.door-device__icon { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 12px; background: none; color: var(--ink-soft); }
+.door-device__icon[aria-expanded=true] { background: var(--control); color: var(--ink); }
+.door-device__icon svg { width: 18px; height: 18px; }
+.door-device__find { margin: 0 0 10px; }
+.door-device__find label { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); }
+.door-device__find label:focus-within { border-color: var(--ochre); box-shadow: 0 0 0 3px color-mix(in srgb, var(--yellow) 20%, transparent); }
+.door-device__find svg { width: 17px; height: 17px; flex: 0 0 auto; color: var(--ink-soft); }
+.door-device__find input { flex: 1; min-width: 0; min-height: 46px; padding: 0; border: 0; background: none; color: var(--ink); font-size: 16px; }
+.door-device__find input:focus { outline: none; }
+.door-device__forget { min-height: 44px; padding: 0; background: none; color: var(--ink-soft); font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
+.door-device__question { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin-bottom: 10px; padding: 10px 10px 10px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); }
+.door-device__question:focus { outline: none; }
+.door-device__question p { margin: 0; font-size: 13px; font-weight: 600; }
+.door-device__question div { display: flex; gap: 6px; margin-inline-start: auto; }
+.door-device__cancel, .door-device__confirm { min-height: 44px; padding: 0 14px; border-radius: 12px; font-size: 13px; }
+.door-device__cancel { background: transparent; color: var(--ink-soft); }
+.door-device__confirm { background: var(--control); font-weight: 600; }
+/* A parcel that has just arrived says so on its card; when the list is then led by another, each card travels to its new place. */
+.door-device__cards { position: relative; display: grid; gap: 8px; }
+.door-device__cards .delivered-moves { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.door-device__cards .delivered-move { position: absolute; --delivered-shadow: drop-shadow(0 16px 22px light-dark(rgb(18 20 14 / 20%), rgb(0 0 0 / 55%))); }
+.door-device__cards :is(.delivered-move__clip, .delivered-move__next, .delivered-move__ground) { position: absolute; inset: 0; }
+/* The sections the deliveries have, under their headings and counts; the past ones on paler cards. */
+.door-device__cards > .parcel-section__heading, .door-section .parcel-section__heading { margin: 0 2px; }
+.door-device__cards .parcel-section__heading h3 { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0; }
+.door-device__cards .parcel-section__heading > span { min-width: 20px; height: 20px; padding: 0 6px; font-size: 11px; font-weight: 400; }
+.door-section { display: grid; gap: 8px; }
+.door-device__cards > .door-section--past { margin-top: 10px; }
+.door-section--past .door-parcel { background: color-mix(in srgb, var(--tone-surface) 35%, var(--paper)); }
+.door-section--past .card-route { --tone-surface: color-mix(in srgb, light-dark(var(--carrier-surface-light), var(--carrier-surface-dark)) 35%, var(--paper)); }
+/* A card swipes away to archive, as on the deliveries: it fills its row, and lets go of its press as a swipe starts. */
+.door-device__list > li { display: grid; }
+.door-swipe--lead .parcel-card-swipe__clip { border-radius: 24px; }
+.door-swipe :is(.door-parcel, .door-nextup) { z-index: 1; touch-action: pan-y pinch-zoom; }
+.door-swipe[data-swipe] :is(.door-parcel, .door-nextup) { scale: none; transition: none; }
+.door-swipe[data-swipe="dragging"] :is(.door-parcel, .door-nextup) { cursor: grabbing; -webkit-user-select: none; user-select: none; }
+/* What a parcel needs, or why no update comes, under its status. */
+.door-parcel .parcel-card__notice, .door-nextup .parcel-card__notice { justify-self: start; margin-top: 2px; }
+.door-device__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.door-parcel { position: relative; isolation: isolate; overflow: hidden; display: grid; align-content: space-between; gap: 4px; height: 100%; min-height: 112px; padding: 14px 16px; border-radius: 18px; background: var(--tone-surface); color: var(--ink); text-decoration: none; transition: scale .2s var(--spring); }
+.door-parcel:active { scale: .988; }
+.door-parcel__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.door-parcel__when, .door-parcel__state { color: var(--tone); }
+.door-parcel__when { font-size: 11px; text-align: end; text-wrap: balance; }
+.door-parcel__when::first-letter { text-transform: uppercase; }
+.door-parcel strong { font-size: 16px; font-weight: 650; letter-spacing: -.4px; overflow-wrap: anywhere; }
+.door-parcel__state { font-size: 12px; }
+/* The words keep clear of the route; the date above it stands on the land only. */
+.door-parcel--route > :not(.card-route) { position: relative; }
+.door-parcel--route > :is(strong, .parcel-card__sender, .door-parcel__state, .parcel-card__notice) { max-width: calc(100% - 116px); }
+/* The parcel that matters now leads the list on the card its own page gives it: the words beside its route. */
+.door-device__lead { grid-column: 1 / -1; }
+.door-nextup { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; min-height: 236px; padding: 18px 20px 20px; border-radius: 24px; background: var(--tone-surface); color: var(--ink); text-decoration: none; transition: scale .2s var(--spring); }
+.door-nextup:active { scale: .992; }
+.door-nextup__map { position: absolute; inset: 0 0 0 36%; z-index: -1; }
+.door-nextup .door-nextup__canvas {
+  --map-space: transparent; --map-ocean: transparent; --map-land: color-mix(in srgb, var(--tone) 10%, transparent);
+  --map-visited: color-mix(in srgb, var(--tone) 17%, transparent); --map-border: color-mix(in srgb, var(--tone-surface) 80%, transparent);
+  --map-night: transparent; --map-grid: transparent; --map-shade: transparent; --map-current-ring: var(--paper); --map-limb: color-mix(in srgb, var(--tone) 16%, transparent);
+  --map-route: var(--tone); --map-route-muted: color-mix(in srgb, var(--tone) 45%, transparent); --map-accent: var(--tone);
+  --map-label: var(--tone); --map-label-strong: var(--tone); --map-label-bg: color-mix(in srgb, var(--tone-surface) 92%, transparent);
+  --map-dot-ring: var(--tone-surface);
+  --map-mask: linear-gradient(to right, transparent, black 26%);
+  position: absolute; inset: 0; animation: door-fade .5s var(--ease-out) both;
+}
+.door-nextup .door-nextup__canvas * { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.door-nextup__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 26px; }
+.door-nextup__fresh { display: inline-flex; align-items: center; gap: 7px; color: var(--tone); font-size: 11px; line-height: 1.2; white-space: nowrap; }
+.door-nextup__fresh i { flex-shrink: 0; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.door-nextup__text { display: grid; gap: 2px; max-width: 46%; margin-top: auto; }
+.door-nextup__name { font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+.door-nextup__text strong { font-size: 30px; line-height: 1.1; letter-spacing: -.9px; font-weight: 650; text-wrap: balance; overflow-wrap: anywhere; }
+/* The headline is the lead card's status line: its new-update dot grows with it. */
+.door-nextup__text strong > .parcel-card__new { height: 8px; }
+.door-nextup__text strong > .parcel-card__new[data-on] { width: 8px; margin-right: 9px; }
+.door-nextup__detail { margin-top: 6px; color: var(--tone); font-size: 15px; font-weight: 500; line-height: 1.35; }
+.door-nextup__detail::first-letter { text-transform: uppercase; }
+.door-nextup__progress { max-width: 46%; margin-top: 16px; }
+.door-nextup .progress-track { gap: 4px; }
+.door-nextup .progress-track__dot { background: color-mix(in srgb, var(--tone) 13%, transparent); }
+.door-nextup .progress-track__dot--filled { background: color-mix(in srgb, var(--tone) 55%, var(--tone-surface)); }
+.door-device > .door-aside { margin-top: 14px; }
+/* The sheet that opens the list on another device: the code on white, as a camera reads it best, then the link. */
+.door-move .sheet__intro { margin-bottom: 16px; }
+.door-move__frame { display: grid; place-items: center; width: min(100%, 248px); aspect-ratio: 1; margin: 0 auto 14px; padding: 8px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+.door-move__code { display: block; width: 100%; height: 100%; }
+.door-move__private { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 16px; color: var(--ink-soft); font-size: 13px; line-height: 1.45; }
+.door-move__private svg { flex: 0 0 auto; width: 16px; height: 16px; margin-top: 1px; }
+.door-move__actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+.door-move__actions .button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.door-move__actions svg { width: 17px; height: 17px; }
+.door-archived { margin-top: 10px; }
+.door-archived > summary { list-style: none; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 9px 4px; border-radius: 15px; color: var(--ink-soft); font-size: 14px; cursor: pointer; }
+.door-archived > summary::-webkit-details-marker { display: none; }
+.door-archived > summary svg { width: 18px; height: 18px; flex: 0 0 auto; }
+.door-archived__count { margin-inline-start: auto; padding: 1px 7px; border-radius: 10px; background: var(--control); font-size: 12px; font-variant-numeric: tabular-nums; }
+.door-archived > summary .door-archived__chevron { width: 16px; height: 16px; rotate: 90deg; transition: rotate .2s; }
+.door-archived[open] .door-archived__chevron { rotate: -90deg; }
+.door-archived__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.door-archived .door-parcel { background: color-mix(in srgb, var(--tone-surface) 35%, var(--paper)); }
+@media (hover: hover) {
+  .door-line__change:hover, .door-device__forget:hover, .door-device__icon:hover, .door-as-typed:hover, .door-input__forget:hover { color: var(--ink); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .door-nextup .door-nextup__canvas { animation: none; }
+}
+
+@media (max-width: 760px) {
+  .door-line__opening { display: none; }
+  .door-device__list, .door-archived__list { grid-template-columns: minmax(0, 1fr); }
+  /* On a phone the route runs across the top of the lead card, and the words stand under it. */
+  .door-nextup { min-height: 0; padding: 150px 18px 18px; }
+  .door-nextup__map { inset: 0 0 auto; height: 176px; }
+  .door-nextup .door-nextup__canvas { --map-mask: linear-gradient(black 74%, transparent); }
+  .door-nextup__top { position: absolute; top: 14px; right: 16px; left: 18px; }
+  .door-nextup__text, .door-nextup__progress { max-width: none; }
+  .door-nextup__text strong { font-size: 27px; }
+}
+@media (max-width: 360px) {
+  .door-number { gap: 10px; padding-inline: 12px; }
+}

@@ -106,3 +106,4 @@
 @media (prefers-reduced-motion: reduce) {
   .door-app__picture, .door-app__picture .door-app__canvas, .door-app__caption, .door-app__pings > [data-on] { animation: none; }
 }
+@keyframes door-fade { from { opacity: 0; } }

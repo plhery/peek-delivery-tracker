@@ -45,6 +45,9 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: process.env.BUILD_WITHOUT_TYPES === 'true',
   },
   experimental: {
+    // A page names the stylesheets it imports, and no other page's for the sake of one request fewer: the browser draws
+    // nothing before they are all in.
+    cssChunking: { type: 'graph', requestCost: 1000 },
     // CI's builds and the image's start from nothing and keep nothing for the next one.
     turbopackFileSystemCacheForBuild: !process.env.CI,
     // Keep the server's production stack traces actionable.

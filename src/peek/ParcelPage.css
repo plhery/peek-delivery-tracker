@@ -1,4 +1,4 @@
-/* The parcel page. The card and everything that speaks for the parcel take the carrier's colours. */
+/* The parcel page, as it starts: what stands around its card is in Around.css. The card and everything that speaks for the parcel take the carrier's colours. */
 .peekp, .peekp-sent {
   --tone: light-dark(var(--carrier-ink-light, #5f6a5a), var(--carrier-ink-dark, #c2baaa));
   --tone-surface: light-dark(var(--carrier-surface-light, #eceee7), var(--carrier-surface-dark, #322f28));
@@ -17,22 +17,11 @@
   .peekp-sent__wide { display: block; }
 }
 .peekp-shape { visibility: hidden; }
-/* A page opened from the front door lies over it and scrolls on its own; it moves and scales from its top left corner
-   when it leaves or returns to its card. */
-.sheet-backdrop.peekp-backdrop { display: block; padding: 0; z-index: 40; }
-.peekp-over { position: fixed; inset: 0; height: 100dvh; overflow-y: auto; overscroll-behavior: none; background: var(--canvas); transform-origin: 0 0; outline: none; }
 .peekp-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 64px; padding: max(10px, env(safe-area-inset-top)) 16px 6px 20px; }
 .peekp-home { min-height: 44px; padding: 0; border-radius: 12px; background: transparent; }
 .peekp-header .peek-lockup__tagline { display: none; }
 .peekp-header__controls { display: flex; align-items: center; gap: 2px; }
 .peekp-header__controls svg { width: 20px; height: 20px; }
-.peekp-header__share > span { display: none; }
-.peekp-header__signin { flex-shrink: 0; min-height: 44px; margin-inline-start: 6px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); color: var(--ink); font-size: 13px; font-weight: 550; line-height: 1.35; white-space: nowrap; transition: scale .18s var(--spring); }
-.peekp-header__signin:active { scale: .96; }
-.peekp-offline { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 36px; margin: 0; padding: max(6px, env(safe-area-inset-top)) 16px 6px; background: var(--control); color: var(--ink-soft); font-size: 12px; text-align: center; }
-.peekp-offline svg { width: 15px; height: 15px; flex: 0 0 auto; }
-.peekp-offline + .peekp-header { padding-top: 10px; }
-.peekp-maintenance { background: var(--yellow-soft); color: var(--ink); }
 .peekp-main { padding: 2px 16px 0; }
 .peekp-columns { display: grid; gap: 12px; width: min(100%, 520px); margin: 0 auto; }
 .peekp-column { display: grid; gap: 12px; align-content: start; min-width: 0; }
@@ -46,7 +35,7 @@
 .peekp-card__top .carrier-mark { min-width: 0; }
 .peekp-card__top .carrier-mark__truck { width: 27px; height: 18px; flex-shrink: 0; overflow: visible; }
 /* Handed from one carrier to another, the card carries both marks: the delivering carrier's under the first, in its own
-   colours. The shop it came from stands in its pill beside the first mark where it has room (styles.css), else under
+   colours. The shop it came from stands in its pill beside the first mark where it has room (Screens.css), else under
    the marks. The first mark stays where it is on any other card. */
 .peekp-card__top:has(.peekp-card__marks) { align-items: flex-start; }
 .peekp-card__marks { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 7px 8px; min-width: 0; padding-top: 9px; }
@@ -103,18 +92,6 @@
 .peekp-pip:not(.peekp-pip--open) .parcel-illustration__pip:has(~ .parcel-illustration__ribbon) > path:last-child { opacity: 0; }
 .peekp-card__gift { display: inline-flex; align-items: center; gap: 5px; margin: 0 0 6px; padding: 3px 9px 3px 7px; border-radius: 10px; background: color-mix(in srgb, var(--paper) 72%, transparent); color: var(--lilac); font-size: 11.5px; font-weight: 600; }
 .peekp-card__gift svg { width: 13px; height: 13px; }
-.peekp-surprise { display: flex; align-items: flex-start; gap: 8px; margin: 0 4px; color: var(--ink-soft); font-size: 12.5px; line-height: 1.5; }
-.peekp-surprise svg { width: 16px; height: 16px; flex: 0 0 auto; margin-top: 1px; }
-.peekp-giftnote { padding: 20px; border: 1px solid light-dark(#ebe5d6, #45413a); border-radius: 20px; background: light-dark(#fffdf7, #2c2a24); rotate: -.8deg; }
-.peekp-giftnote p { margin: 0; overflow-wrap: anywhere; }
-.peekp-giftnote__text, .peekp-giftnote__from { font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 600; }
-.peekp-giftnote__text { color: light-dark(#3b3a33, #ece7da); font-size: 20px; line-height: 1.45; }
-.peekp-giftnote__text + .peekp-giftnote__from { margin-top: 10px; }
-.peekp-giftnote__from { color: light-dark(#6b675a, #b9b3a4); font-size: 17px; }
-.peekp-giftnote__inside { display: flex; align-items: flex-start; gap: 8px; color: var(--ink-soft); font-size: 12.5px; line-height: 1.5; }
-.peekp-giftnote__inside:not(:first-child) { margin-top: 16px; padding-top: 12px; border-top: 1px dashed light-dark(#d8cfb8, #55503f); }
-.peekp-giftnote__inside svg { width: 15px; height: 15px; flex: 0 0 auto; margin-top: 2px; }
-.peekp-giftnote__inside strong { color: var(--ink); font-weight: 600; }
 
 /* A gift's way into the alerts, in its card's corner. */
 .peekp-bell { position: relative; display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; min-height: 32px; padding: 0; background: none; color: var(--tone); font-size: 12px; font-weight: 600; line-height: 1.2; white-space: nowrap; transition: scale .18s var(--spring); }
@@ -123,28 +100,9 @@
 .peekp-bell svg { width: 15px; height: 15px; flex: 0 0 auto; }
 .peekp-bell[data-on] svg { fill: currentColor; }
 
-/* When the carrier was last asked, said quietly under the journal. */
-.peekp-fresh { display: flex; align-items: center; margin: 0 6px; color: var(--ink-soft); font-size: 11px; }
-.peekp-fresh button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; background: none; color: var(--tone); }
-.peekp-fresh button svg { width: 18px; height: 18px; }
-.peekp-fresh button[aria-busy=true] { opacity: .6; }
-
 /* The route, in the card's ink. On a phone it runs across the top of the card. */
 .peekp-map { position: relative; }
 .peekp-map__drawing { position: absolute; inset: 0; }
-.peekp-map .peekp-map__canvas {
-  --map-space: transparent; --map-ocean: transparent; --map-land: color-mix(in srgb, var(--tone) 10%, transparent);
-  --map-visited: color-mix(in srgb, var(--tone) 17%, transparent); --map-border: color-mix(in srgb, var(--tone-surface) 80%, transparent);
-  --map-night: transparent; --map-grid: transparent; --map-shade: transparent; --map-current-ring: var(--paper); --map-limb: color-mix(in srgb, var(--tone) 16%, transparent);
-  --map-route: var(--tone); --map-route-muted: color-mix(in srgb, var(--tone) 45%, transparent); --map-accent: var(--tone);
-  --map-label: var(--tone); --map-label-strong: var(--tone); --map-label-bg: color-mix(in srgb, var(--tone-surface) 92%, transparent);
-  --map-dot-ring: var(--tone-surface);
-  --map-mask: linear-gradient(black 78%, transparent);
-  position: absolute; inset: 0; animation: peekp-fade .5s var(--ease-out) both;
-}
-.peekp-map .peekp-map__canvas * { -webkit-backdrop-filter: none; backdrop-filter: none; }
-/* A page that opens out of its card carries the card's picture on: the map is there from the start. */
-.peekp-over--from-card .peekp-map .peekp-map__canvas { animation: none; }
 .peekp-map__open { position: absolute; inset: 0; width: 100%; padding: 0; border-radius: inherit; background: none; cursor: pointer; }
 .peekp-map__open:disabled { cursor: default; }
 .peekp-map__open:focus-visible { outline-offset: -5px; }
@@ -160,166 +118,16 @@
 .peekp-card--map .peekp-card__top button { pointer-events: auto; }
 .peekp-card--map .peekp-card__body { margin-top: 0; }
 .peekp-map--tile { height: 360px; overflow: hidden; border-radius: 28px; background: var(--tone-surface); }
-.peekp-map__facts { position: absolute; bottom: 18px; left: 24px; display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; color: var(--tone); font-size: 12px; font-variant-numeric: tabular-nums; pointer-events: none; }
-
-/* What can be done with the parcel. */
-.peekp-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.peekp-action { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); font-size: 13px; font-weight: 550; text-align: start; transition: scale .18s var(--spring); }
-.peekp-action:active { scale: .975; }
-.peekp-action svg { width: 17px; height: 17px; flex: 0 0 auto; }
-.peekp-action__long { display: none; }
-/* Beside a recipient's two actions, the name's pencil says enough. */
-.peekp-action--compact > span, .peekp-columns[data-beside] .peekp-action--name > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.peekp-actions--led .peekp-actions__lead { width: 100%; }
-/* The row's ••• menu, as on an account's parcel page: its choices open under it, from its end. */
-.peekp-more { position: relative; }
-.peekp-more__toggle { list-style: none; cursor: pointer; letter-spacing: 2px; }
-.peekp-more__toggle::-webkit-details-marker { display: none; }
-.peekp-more[open] .peekp-more__toggle { background: var(--control); }
-.peekp-more__menu { position: absolute; top: calc(100% + 6px); inset-inline-end: 0; z-index: 3; width: max-content; min-width: 200px; max-width: calc(100vw - 48px); padding: 6px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); box-shadow: 0 10px 30px rgb(0 0 0 / 12%); }
-.peekp-more__menu :is(button, a) { display: block; width: 100%; min-height: 44px; padding: 12px; border-radius: 10px; background: transparent; color: inherit; font-size: 13px; text-align: start; text-decoration: none; box-sizing: border-box; }
-@media (hover: hover) { .peekp-more__menu :is(button, a):hover { background: color-mix(in srgb, var(--ink) 6%, transparent); } }
-.peekp-actions__lead svg { width: 19px; height: 19px; flex: 0 0 auto; }
-.peekp-name { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.peekp-name input { grid-column: 1 / -1; min-width: 0; min-height: 50px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); font-size: 16px; }
-.peekp-name input:focus { outline: none; border-color: var(--ochre); box-shadow: 0 0 0 3px color-mix(in srgb, var(--yellow) 20%, transparent); }
-.peekp-name .button { min-height: 44px; padding: 10px 14px; border-radius: 14px; font-size: 13px; }
-.peekp-add { display: grid; gap: 6px; }
-.peekp-add p { margin: 0; color: var(--ink-soft); font-size: 11.5px; text-align: center; }
-.peekp-add .peekp-add__error { color: var(--orange-text); font-size: 12.5px; }
 .peekp-shared { display: flex; align-items: center; gap: 8px; margin: 0 4px -2px; color: var(--ink-soft); font-size: 12px; }
 .peekp-shared svg { width: 15px; height: 15px; }
-.peekp-sample { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: -8px 4px -6px; }
-.peekp-sample .peekp-shared { margin: 0; }
-.peekp-keeppage { margin: 0 4px; color: var(--ink-soft); font-size: 12.5px; line-height: 1.5; }
-.peekp-choose { justify-self: start; }
-
-/* Notes beside the card. */
-.peekp-notes { display: grid; gap: 12px; }
 .peekp-note, .peekp-already { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border-radius: 16px; background: var(--control); }
-.peekp-note--paper { border: 1px solid var(--line); background: var(--paper); }
-/* A note that is only a link: its icon on the link's line, the link's own height its padding. */
-.peekp-note--link { align-items: center; padding-block: 6px; }
-.peekp-note--link .peekp-note__icon { padding-top: 0; display: flex; }
-.peekp-note--link .peekp-note__link { margin-top: 0; min-height: 36px; }
 .peekp-note__icon, .peekp-already > span { padding-top: 1px; color: var(--ink-soft); }
 .peekp-note__icon svg, .peekp-already > span svg { width: 18px; height: 18px; }
-.peekp-note--stopped .peekp-note__icon { color: var(--orange-text); }
 .peekp-note > div, .peekp-already > div { display: grid; gap: 3px; flex: 1; min-width: 0; }
 .peekp-note strong, .peekp-already strong { font-size: 13px; font-weight: 600; }
 .peekp-note p, .peekp-note blockquote, .peekp-already p { margin: 0; color: var(--ink-soft-on-tint); font-size: 12.5px; line-height: 1.5; overflow-wrap: anywhere; }
-.peekp-note blockquote { quotes: '“' '”'; }
-.peekp-note blockquote::before { content: open-quote; }
-.peekp-note__link { display: flex; align-items: center; gap: 6px; width: fit-content; min-height: 32px; margin-top: 2px; color: var(--tone); font-size: 12.5px; font-weight: 600; text-decoration: none; }
-.peekp-note__link svg { width: 12px; height: 12px; }
-.peekp-note__action { padding: 0; border: 0; background: none; font-family: inherit; text-align: start; cursor: pointer; }
-.peekp-note__action:disabled { opacity: .6; cursor: default; }
-.peekp-note blockquote::after { content: close-quote; }
-.peekp-note a { display: inline-flex; align-items: center; gap: 6px; width: fit-content; min-height: 36px; color: var(--ink); font-size: 13px; font-weight: 600; text-decoration: none; }
-.peekp-note a svg { width: 13px; height: 13px; }
 .peekp-already { background: var(--yellow-soft); color: var(--ochre); }
 .peekp-already > span, .peekp-already p { color: var(--ochre); }
-.peekp .pickup-card, .peekp .note-card { margin: 0; }
-
-/* The number, the carrier's page and the journal. */
-.peekp-number { margin: 0 6px; padding: 4px 0 14px; border-bottom: 1px solid var(--line); }
-.peekp-number__row { display: flex; align-items: center; gap: 8px; min-height: 44px; }
-.peekp-number__row > div { display: grid; gap: 2px; flex: 1; min-width: 0; }
-.peekp-number__row span { color: var(--ink-soft); font-size: 10px; }
-.peekp-number__row strong { font: 400 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
-.peekp-number__row button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; background: none; color: var(--ink-soft); }
-.peekp-number__row button svg { width: 15px; height: 15px; stroke-width: 1.2; }
-.peekp-number__error { margin: 4px 0 0; color: var(--orange-text); font-size: 12px; }
-.peekp-number__link { display: flex; align-items: center; gap: 7px; width: fit-content; min-height: 36px; padding: 4px 0; color: var(--tone); font-size: 12px; text-decoration: none; }
-.peekp-number__link svg { width: 13px; height: 13px; }
-/* A page with no number of its own says what it is, at the end of its line. */
-.peekp-number__link:has(small) { width: auto; }
-.peekp-number__link small { margin-left: auto; color: var(--ink-soft); font-size: 10px; }
-/* A second number, with its own carrier's page, stands a little apart from the first. */
-.peekp-number__link + .peekp-number__row { margin-top: 10px; }
-.peekp-facts { display: grid; gap: 10px; margin: 2px 6px 0; font-size: 13px; }
-.peekp-facts p { margin: 0; color: var(--ink-soft); font-size: 12px; overflow-wrap: anywhere; }
-.peekp-facts dl { display: grid; gap: 10px; margin: 0; }
-.peekp-facts dl > div { display: grid; grid-template-columns: minmax(90px, 1fr) minmax(0, 2fr); gap: 16px; }
-.peekp-facts dt { color: var(--ink-soft); font-size: 12px; }
-.peekp-facts dd { margin: 0; overflow-wrap: anywhere; white-space: pre-line; }
-.peekp-journal { margin: 4px 6px 0; }
-.peekp-main[data-news] .tracking-journal__current { margin-inline: -10px; padding: 10px; border-radius: 14px; background: var(--control); }
-
-/* The account, keeping, the passport and the device's other parcels. */
-.peekp-keep, .peekp-passport { display: flex; align-items: center; gap: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 20px; background: var(--paper); }
-.peekp-keep > div, .peekp-passport > div { display: grid; gap: 4px; flex: 1; min-width: 0; }
-.peekp-keep h2, .peekp-passport h2, .peekp-yours h2 { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: -.1px; }
-.peekp-keep p, .peekp-passport p, .peekp-yours p { margin: 0; color: var(--ink-soft); font-size: 12px; line-height: 1.5; }
-.peekp-keep__ways { display: flex; flex-wrap: wrap; gap: 0 18px; }
-/* The account, under the card: the whole row is the way in. */
-.peekp-account { display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px 14px 12px 16px; border: 1px solid var(--line); border-radius: 20px; background: var(--paper); color: var(--ink); text-align: start; transition: scale .2s var(--spring); }
-.peekp-account:active { scale: .988; }
-.peekp-account > span:last-child { display: grid; gap: 2px; flex: 1; min-width: 0; }
-.peekp-account strong { font-size: 14px; font-weight: 600; letter-spacing: -.1px; }
-.peekp-account .peekp-textlink { min-height: 0; }
-/* Its close, once it has one: at the row's end, clear of its words. */
-.peekp-account-row { position: relative; }
-.peekp-account-row:has(> .peekp-account__hide) .peekp-account { padding-inline-end: 52px; }
-.peekp-account__hide {
-  position: absolute; inset-inline-end: 6px; top: 50%; display: grid; place-items: center; width: 40px; height: 40px; translate: 0 -50%;
-  border-radius: 50%; background: none; color: var(--ink-soft); transition: scale .18s var(--spring);
-}
-.peekp-account__hide::before { content: ''; position: absolute; inset: -2px; }
-.peekp-account__hide:active { scale: .92; }
-.peekp-account__hide svg { width: 16px; height: 16px; }
-/* The sample's way to a parcel of one's own: the words, then the button; side by side where the map stands beside the card. */
-.peekp-yours { display: grid; gap: 12px; padding: 16px; border: 1px solid var(--line); border-radius: 20px; background: var(--paper); }
-.peekp-yours > div { display: grid; gap: 4px; }
-.peekp-yours .button svg { width: 18px; height: 18px; }
-.peekp-stack { position: relative; flex-shrink: 0; width: 58px; height: 50px; }
-.peekp-stack > span { position: absolute; display: flex; align-items: center; width: 46px; height: 30px; padding: 0 6px; border-radius: 8px; box-shadow: 0 1px 3px rgb(0 0 0 / 10%); }
-.peekp-stack > span:nth-child(1) { top: 0; left: 0; background: light-dark(#dfebfa, #263748); transform: rotate(-9deg); }
-.peekp-stack > span:nth-child(2) { top: 8px; left: 4px; background: light-dark(#fff8db, #453c1c); transform: rotate(4deg); }
-.peekp-stack > span:nth-child(3) { top: 16px; left: 8px; background: var(--tone-surface); transform: rotate(-2deg); }
-.peekp-stack .carrier-mark__truck { display: block; width: 22px; height: 15px; overflow: visible; }
-.peekp-passport__stamp { flex-shrink: 0; padding: 0 4px; animation: peekp-land .6s var(--spring) .8s both; }
-.peekp-passport__stamp .parcel-stamp { display: block; width: 48px; height: 61px; rotate: -6deg; }
-.peekp-another { display: grid; gap: 8px; margin-top: 10px; }
-.peekp-another h2 { margin: 0 4px 2px; font-size: 13px; font-weight: 600; letter-spacing: 0; }
-.peekp-another .button svg { width: 18px; height: 18px; }
-.peekp-another__heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-.peekp-another__all { min-height: 44px; margin-inline-end: 4px; padding: 0; background: none; color: var(--ink-soft); font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
-.peekp-another ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.peekp-another p { margin: 4px 4px 0; color: var(--ink-soft); font-size: 12px; line-height: 1.5; }
-.peekp-another__account { display: inline; padding: 0; background: none; color: var(--ink); font-size: inherit; font-weight: 600; line-height: inherit; text-align: start; text-decoration: underline; text-underline-offset: 3px; }
-.peekp-other {
-  --tone: light-dark(var(--carrier-ink-light), var(--carrier-ink-dark));
-  --tone-surface: light-dark(var(--carrier-surface-light), var(--carrier-surface-dark));
-  display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 10px 14px; border-radius: 16px; background: var(--tone-surface); color: var(--ink); text-decoration: none; transition: scale .2s var(--spring);
-}
-.peekp-other:active { scale: .988; }
-.peekp-other .carrier-truck { display: inline-flex; flex: none; }
-.peekp-other .carrier-mark__truck { display: block; width: 27px; height: 18px; overflow: visible; stroke: none; stroke-width: 0; }
-.peekp-other > span:nth-of-type(2) { display: grid; gap: 1px; flex: 1; min-width: 0; }
-.peekp-other strong { font-size: 14px; font-weight: 600; letter-spacing: -.2px; overflow-wrap: anywhere; }
-.peekp-other small { color: var(--tone); font-size: 12px; }
-.peekp-other > svg { width: 14px; height: 14px; color: var(--tone); }
-.peekp-footer { display: grid; gap: 4px; justify-items: center; padding: 18px 0 8px; color: var(--ink-soft); font-size: 11.5px; line-height: 1.5; text-align: center; }
-.peekp-footer p { margin: 0; text-wrap: balance; }
-.peekp-footer p svg { display: inline-block; width: 13px; height: 13px; margin-right: 6px; vertical-align: -2px; stroke-width: 1.5; }
-.peekp-footer__forget { min-height: 36px; padding: 0; background: none; color: var(--ink); font-weight: 550; text-decoration: underline; text-underline-offset: 3px; }
-.peekp-footer a { display: inline-block; padding: 9px 0; }
-
-/* The sheet to sign in and keep the parcel. */
-/* The sheet stands outside the page, so its parcel line carries the carrier's colours itself. */
-.peekp-keepsheet__parcel {
-  --tone: light-dark(var(--carrier-ink-light), var(--carrier-ink-dark)); --tone-surface: light-dark(var(--carrier-surface-light), var(--carrier-surface-dark));
-  display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 18px; background: var(--tone-surface);
-}
-.peekp-keepsheet__parcel .carrier-mark__truck { display: block; width: 27px; height: 18px; overflow: visible; }
-.peekp-keepsheet__parcel > span:last-child { display: grid; gap: 1px; flex: 1; min-width: 0; }
-.peekp-keepsheet__parcel strong { font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
-.peekp-keepsheet__parcel small { color: var(--tone); font-size: 12px; }
-.peekp-keepsheet__what { margin: 14px 2px 18px; color: var(--ink-soft); font-size: 13px; line-height: 1.5; }
-.peekp-keepsheet .sheet__heading { margin-bottom: 18px; }
-.peekp-keepsheet .auth-flow__heading { display: none; }
-.peekp-keepsheet .auth-flow__privacy { margin-top: 14px; }
 
 /* Waiting for a first answer, and a link that leads nowhere. */
 .peekp-waiting, .peekp-gone { display: grid; justify-items: center; gap: 12px; width: min(100%, 420px); margin: 0 auto; padding: 44px 8px 0; text-align: center; }
@@ -334,19 +142,8 @@
 
 /* The reveal: the card rises, its newest step fills, the scans arrive one after another. */
 .peekp-main[data-entrance=reveal] .peekp-card { animation: peekp-rise .55s var(--spring) both; }
-.peekp-main[data-entrance=reveal] .peekp-actions { animation: peekp-in .4s var(--ease-out) .6s both; }
 .peekp-card[data-settled] .progress-track__dot--current { transform-origin: left; animation: peekp-fill .7s var(--ease-out) .4s both; }
-.peekp-main[data-entrance=reveal] .tracking-journal__events > li { animation: peekp-in .4s var(--ease-out) both; }
-.peekp-main[data-entrance=reveal] .tracking-journal__days > li:nth-child(2) .tracking-journal__events > li { animation-delay: .24s; }
-.peekp-main[data-entrance=reveal] .tracking-journal__days > li:nth-child(n+3) .tracking-journal__events > li { animation-delay: .42s; }
-.peekp-main[data-entrance=reveal] .tracking-journal__events > li:nth-child(2) { animation-delay: .06s; }
-.peekp-main[data-entrance=reveal] .tracking-journal__events > li:nth-child(3) { animation-delay: .12s; }
-.peekp-main[data-entrance=reveal] .tracking-journal__events > li:nth-child(n+4) { animation-delay: .18s; }
-.peekp-main[data-entrance=reveal] .tracking-journal__days > li:nth-child(2) .tracking-journal__events > li:nth-child(n+2) { animation-delay: .3s; }
-@keyframes peekp-in { from { opacity: 0; transform: translateY(7px); } }
-@keyframes peekp-fade { from { opacity: 0; } }
 @keyframes peekp-fill { from { transform: scaleX(0); } }
-@keyframes peekp-land { from { opacity: 0; transform: scale(1.3) rotate(-16deg); } }
 @keyframes peekp-spark { 0%, 100% { opacity: 0; transform: scale(.6) rotate(-10deg); } 45% { opacity: 1; transform: scale(1.1) rotate(8deg); } }
 
 /* Room for the map beside the card. */
@@ -354,14 +151,7 @@
   .peekp-header { min-height: 80px; padding: 0 44px; }
   .peekp-header .peek-lockup__tagline { display: block; }
   .peekp-header__controls { gap: 8px; }
-  .peekp-header__share { width: auto; min-height: 44px; gap: 9px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); font-size: 13px; font-weight: 550; }
-  .peekp-header__share svg { width: 17px; height: 17px; }
-  .peekp-header__share > span { display: inline; }
-  .peekp-header__signin { margin-inline-start: 0; }
   .peekp-main { padding: 10px 32px 0; }
-  .peekp-footer { padding-top: 40px; }
-  .peekp-action__short { display: none; }
-  .peekp-action__long { display: inline; }
 }
 .peekp-columns[data-beside] { grid-template-columns: 420px minmax(0, 600px); gap: 40px; width: fit-content; max-width: 100%; }
 .peekp-columns[data-beside] .peekp-column { gap: 14px; }
@@ -370,10 +160,8 @@
 .peekp-columns[data-beside] .peekp-card--hero h1 { font-size: 44px; letter-spacing: -1.4px; }
 .peekp-columns[data-beside] .peekp-pip--hero { width: 300px; }
 .peekp-columns[data-beside] .peekp-column:last-child { gap: 20px; }
-.peekp-columns[data-beside] .peekp-yours { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 20px; padding-inline-start: 20px; }
 @media (max-width: 360px) {
   .peekp-header { padding-left: 16px; padding-right: 10px; }
-  .peekp-header__signin { margin-inline-start: 2px; padding-inline: 10px; }
   .peekp-main { padding-inline: 12px; }
   .peekp-card { padding: 16px; }
   .peekp-card h1 { font-size: 23px; letter-spacing: -.6px; }
@@ -382,12 +170,6 @@
   .peekp-pip--hero { width: min(200px, 68%); margin: -6px auto -20px; }
   .peekp-card__body { gap: 10px; }
   .peekp-card--wrapped h1 { font-size: 25px; }
-  /* Three actions in a row: the name's pencil says enough. */
-  .peekp-actions:not(.peekp-actions--led) .peekp-action:nth-child(n+3).peekp-action--name > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .peekp-actions { gap: 6px; }
-  .peekp-action { gap: 6px; padding-inline: 10px; font-size: 12.5px; }
-  .peekp-giftnote { padding: 16px; }
-  .peekp-giftnote__text { font-size: 18px; }
   .peekp-card--map { padding-top: 200px; }
   .peekp-map--card { height: 200px; }
   .peekp-card--map.peekp-card--rows1 { padding-top: 224px; }
@@ -396,12 +178,7 @@
   .peekp-card--map.peekp-card--rows2 .peekp-map--card { height: 248px; }
   .peekp-card--map .peekp-card__top { top: 12px; right: 12px; left: 16px; }
 }
-/* A visitor's header holds four controls: on the narrowest phones Peek's name gives way to them, its mark stays. */
-@media (max-width: 340px) {
-  .peekp-header:has(.peekp-header__signin) .peek-lockup__text { display: none; }
-}
 @media (prefers-reduced-motion: reduce) {
   .peekp-pip .parcel-illustration__ribbon { transition: none; }
-  .peekp-main[data-entrance=reveal] .tracking-journal__events > li, .peekp-card[data-settled] .progress-track__dot--current,
-  .peekp-pip .parcel-illustration__body, .peekp-pip .parcel-illustration__eye, .peekp-pip--open .parcel-illustration__light, .peekp-pip--open .parcel-illustration__sparkle { animation: none !important; }
+  .peekp-card[data-settled] .progress-track__dot--current, .peekp-pip .parcel-illustration__body, .peekp-pip .parcel-illustration__eye, .peekp-pip--open .parcel-illustration__light, .peekp-pip--open .parcel-illustration__sparkle { animation: none !important; }
 }

@@ -1,6 +1,6 @@
 import { useId, type CSSProperties } from 'react';
 import { KraftSides, PARCEL, ParcelFlap } from '../Icon';
-import styles from './map.module.css';
+import styles from './Pip.module.css';
 import { EAGER_LIFT, PIP_FRAME, type PipMood, type PipSide } from './pipGeometry';
 
 // The card's ink mixed toward its surface, as custom properties set where Pip is placed.

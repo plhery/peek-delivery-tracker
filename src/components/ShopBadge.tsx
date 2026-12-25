@@ -4,7 +4,7 @@ import type { FromShop } from '../types';
 
 /**
  * The shop a parcel came from, as a small neutral pill after the carrier's mark: on the mark's line while that leaves it
- * its whole name, or a good part of a long one, else on a line of its own under the mark (styles.css). It is the same on
+ * its whole name, or a good part of a long one, else on a line of its own under the mark (Screens.css). It is the same on
  * every parcel that has a shop, whatever its name says. A screen reader reads "From Amazon"; a long name ends in an
  * ellipsis before the carrier's mark gives way.
  */
@@ -20,7 +20,7 @@ export function ShopBadge({ shop, className = '', ref }: { shop: FromShop | null
 
 /**
  * Whether the shop's pill went on a line of its own under the marks it follows: `marks` wraps it there when the room
- * beside them is too short (styles.css). The parcel's page and a link's card then give it a row of their map's room;
+ * beside them is too short (Screens.css). The parcel's page and a link's card then give it a row of their map's room;
  * beside the marks it takes none. Without a layout to read, as in tests, it counts as under.
  */
 export function useShopUnder(marks: RefObject<HTMLElement | null>, shown: boolean): boolean {

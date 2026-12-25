@@ -1,0 +1,559 @@
+/* The screens of the application, past what every one starts with (AppFrame.css). */
+.skip-link:focus { position: fixed; z-index: 200; left: 20px; top: 12px; padding: 12px 20px; border-radius: 12px; background: var(--yellow); color: var(--on-yellow); }
+.eyebrow { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; text-transform: uppercase; letter-spacing: 1.8px; }
+.button--danger { background: var(--control); color: var(--ink); }
+.text-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; background: transparent; padding: 8px 0; font-weight: 550; transition: scale .18s; }
+.demo-banner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 46px; padding: 5px 32px; color: var(--ink-soft); border-bottom: 1px solid var(--line); font-size: 12px; }
+.demo-banner button { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; background: transparent; font-size: 12px; font-weight: 600; color: var(--ink); }
+.demo-banner svg { width: 16px; height: 16px; border: 1px solid var(--line); border-radius: 50%; padding: 2px; }
+.delivery-search, .delivery-filters { position: relative; }
+.delivery-search[aria-expanded="true"], .delivery-filters[aria-expanded="true"] { background: var(--control); }
+.delivery-overview__dot { position: absolute; top: 8px; right: 7px; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 2px var(--canvas); }
+.delivery-next { margin-bottom: 20px; }
+.delivery-on-the-way { margin-bottom: 20px; }
+.delivery-on-the-way > .delivery-next:last-child { margin-bottom: 0; }
+.delivery-on-the-way > .parcel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.parcel-sections { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 20px; margin-top: 24px; }
+.parcel-section { min-width: 0; }
+.archived-section, .parcel-section:only-child { grid-column: 1 / -1; }
+.parcel-section__heading, .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 3px 12px; }
+.parcel-section__heading { justify-content: flex-start; align-items: center; gap: 9px; }
+.parcel-section__heading > span { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; padding: 0 8px; border-radius: 999px; background: var(--control); font-weight: 600; }
+.parcel-section__heading h2, .section-heading h2 { margin: 0; }
+.parcel-section__heading > span, .section-heading > span { color: var(--ink-soft); font-size: 13px; font-variant-numeric: tabular-nums; }
+.delivery-next { position: relative; }
+.parcel-card-swipe { min-width: 0; display: grid; grid-template-rows: 1fr; }
+.parcel-card-swipe__clip { min-height: 0; position: relative; overflow: hidden; border-radius: 18px; background: transparent; isolation: isolate; }
+/* While a row moves, its clip is its own layer: Safari otherwise can drop the clip for a frame as the motion starts, showing the action beyond the row. */
+.parcel-card-swipe[data-swipe] .parcel-card-swipe__clip { will-change: transform; }
+.parcel-card-swipe { --tone: light-dark(var(--carrier-ink-light), var(--carrier-ink-dark)); --tone-surface: light-dark(var(--carrier-surface-light), var(--carrier-surface-dark)); --carrier-brand: light-dark(var(--carrier-brand-light), var(--carrier-brand-dark)); }
+.parcel-card-swipe[data-swipe="dragging"] .parcel-card { cursor: grabbing; -webkit-user-select: none; user-select: none; }
+.parcel-card-swipe:not([data-swipe]) .parcel-card:active:not(:disabled) { scale: .988; }
+/* A press that becomes a swipe drops its shrink at once; easing back would uncover the action around the card. */
+.parcel-card-swipe[data-swipe] .parcel-card { transition: none; }
+.parcel-card__top, .parcel-card__hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.parcel-card__top { margin-bottom: 5px; }
+/* The shop a parcel came from, in a neutral pill after its carrier's mark. It stays on the mark's line while the room
+   there shows its whole name, or 6em of a long one, and goes on a line of its own under the mark otherwise: a short
+   name is never cut to its first letters. On a card's top row the marks give way before the dates beside them, but
+   never narrower than the carrier's mark, or than the pill under it, which a card holds to 11em of a long name. */
+.parcel-card__marks { display: flex; flex: 0 1000 auto; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: min-content; }
+.parcel-card__marks .shop-badge__name { max-width: 11em; }
+.parcel-card__marks > .carrier-mark { flex: none; }
+.parcel-card__marks > .carrier-mark .carrier-mark__name { white-space: nowrap; }
+.parcel-card__label { font-size: 18px; font-weight: 650; letter-spacing: -.4px; line-height: 1.3; overflow-wrap: anywhere; }
+.parcel-card__sender { font-size: 12px; line-height: 1.4; color: var(--ink-soft-on-tint); overflow-wrap: anywhere; }
+.parcel-card__stopped { color: var(--orange-text); font-weight: 500; }
+.shop-stopped-banners { display: grid; gap: 8px; margin-bottom: 18px; }
+.shop-stopped-banner { display: flex; gap: 10px; align-items: flex-start; padding: 12px 16px; border-radius: 14px; background: var(--orange-soft); color: var(--orange-text); font-size: 13px; line-height: 1.4; }
+.shop-stopped-banner__icon { display: inline-flex; flex-shrink: 0; width: 18px; height: 18px; margin-top: 1px; }
+.shop-stopped-banner__icon svg { width: 100%; height: 100%; }
+.shop-stopped-banner p { display: grid; gap: 2px; margin: 0; overflow-wrap: anywhere; }
+.shop-stopped-banner strong { font-weight: 600; }
+.shop-stopped-banner span:not(.shop-stopped-banner__icon) { color: var(--ink-soft); }
+.parcel-card__state, .parcel-card__eta, .parcel-card__completion, .parcel-card__place { font-size: 12px; font-weight: 400; line-height: 1.4; color: var(--tone); }
+/* New since the parcel was last opened: a dot in the status line's own colour. It fades, and the words slide back, as it clears. */
+.parcel-card__new { display: inline-block; flex: none; width: 0; height: 5px; margin-right: 0; border-radius: 50%; background: currentColor; opacity: 0; vertical-align: middle; }
+.parcel-card__new[data-on] { width: 5px; margin-right: 5px; opacity: .8; }
+@media (prefers-reduced-motion: no-preference) { .parcel-card__new { transition: opacity .3s ease, width .3s ease, margin-right .3s ease; } }
+/* Beside a pickup point's name the stage stays whole on its line: the name gives way. */
+.parcel-card__stage { flex: none; }
+.parcel-card__place { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.parcel-card__top > .parcel-card__eta, .parcel-card__top > .parcel-card__completion { font-size: 11px; text-align: right; flex: 0 1 auto; max-width: 52%; text-wrap: balance; }
+/* The carrier left a check unanswered: when the parcel was last checked, in the status line's own colour, dimmed. */
+.parcel-card__checked { font-size: 12px; font-weight: 400; line-height: 1.4; color: color-mix(in srgb, var(--tone) 70%, transparent); white-space: nowrap; }
+.parcel-card__error { font-size: 12px; line-height: 1.45; color: var(--orange-text); }
+.parcel-card__notice { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; max-width: 100%; margin-top: 4px; padding: 4px 10px 4px 8px; border-radius: 12px; background: color-mix(in srgb, var(--paper) 72%, transparent); color: var(--orange-text); font-size: 12px; font-weight: 500; line-height: 1.4; }
+.parcel-card__notice > svg { width: 13px; height: 13px; flex-shrink: 0; stroke-width: 1.8; }
+.parcel-card__notice--calm { color: var(--ink-soft); }
+.parcel-card__error { background: var(--orange-soft); margin: 6px 0 0; padding: 12px; border-radius: 12px; }
+.parcel-card--hero { padding: 21px; border-radius: 24px; min-height: 200px; gap: 0; }
+.parcel-card__next-label { font-size: 9px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--tone); opacity: max(.75, var(--unfaded)); flex-shrink: 0; }
+.parcel-card__hero-main { display: flex; align-items: center; gap: 16px; justify-content: space-between; min-height: 65px; margin: 25px 0 20px; }
+.parcel-card--hero .parcel-card__label { font-size: 24px; letter-spacing: -.65px; flex: 1; min-width: 0; }
+.parcel-card__summary { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; color: var(--tone); }
+.parcel-card__collect { flex-basis: 100%; }
+.parcel-card--hero .parcel-card__notice { margin-top: 8px; }
+/* Swipe to archive or delete: the action rides on the card's edge, then leaps to it past the commit point. */
+.parcel-card-swipe__tray { position: absolute; inset: 0; background: var(--orange-soft); }
+.parcel-card-swipe:not([data-swipe]) .parcel-card-swipe__tray { visibility: hidden; }
+.parcel-card-swipe__block { position: absolute; top: 0; bottom: 0; left: calc(100% - 88px); width: 100%; background: var(--orange-text); }
+/* A delete is the apps' system red, its tray that red at 15%. */
+.parcel-card-swipe__tray--delete { background: color-mix(in srgb, var(--red) 15%, transparent); }
+.parcel-card-swipe__tray--delete .parcel-card-swipe__block { background: var(--red); }
+/* Fills under the card's round corners while the action touches it, and runs on past the row's end: iOS Safari leaves the block
+   unpainted under the edge of a same-coloured fill, so an edge inside the action showed the tray as a 1 px line. */
+.parcel-card-swipe__ears { position: absolute; inset: 0 -24px; background: inherit; }
+.parcel-card-swipe__archive { position: absolute; left: 0; top: 0; bottom: 0; width: 88px; padding: 0; background: none; color: var(--canvas); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 5px; font-size: 10px; font-weight: 600; }
+.parcel-card-swipe__archive svg { transition: scale .3s var(--spring); }
+.parcel-card-swipe[data-armed] .parcel-card-swipe__archive svg { scale: 1.2; }
+.archived-section > details > summary { list-style: none; display: flex; align-items: center; gap: 8px; cursor: pointer; min-height: 48px; border-radius: 15px; color: var(--ink-soft); font-size: 14px; padding: 9px 4px; }
+.archived-section__chevron { width: 16px; height: 16px; rotate: 90deg; transition: rotate .2s; }
+.archived-section > details[open] .archived-section__chevron { rotate: -90deg; }
+.archived-section summary::-webkit-details-marker { display: none; }
+.archived-section__count { margin-left: auto; font-variant-numeric: tabular-nums; font-size: 12px; padding: 1px 7px; background: var(--control); border-radius: 10px; }
+/* Search is one quiet field under the heading, as a phone's own search fields are; it eases open and shut. */
+.parcel-view-shell { display: grid; grid-template-rows: 1fr; margin-bottom: 16px; animation: search-open .34s var(--spring) both; }
+
+/* Search expands only when it is useful. */
+.parcel-view { min-height: 0; overflow: clip; }
+.parcel-view__search { display: flex; align-items: center; flex: 1; min-width: 0; padding: 0 6px 0 14px; background: var(--control); border-radius: 22px; transition: box-shadow .18s; }
+.parcel-view__search > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.parcel-view__search svg { flex-shrink: 0; width: 17px; height: 17px; stroke: var(--ink-soft); fill: none; stroke-width: 1.6; stroke-linecap: round; }
+.parcel-view__search input { width: 100%; min-width: 0; min-height: 44px; background: transparent; border: 0; padding: 10px 8px; font-size: 16px; }
+.parcel-view__search input::placeholder { color: var(--ink-soft); opacity: max(.8, var(--unfaded)); }
+.parcel-view__search:focus-within { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 24%, transparent); }
+.parcel-view__search input:focus { outline: none; }
+.parcel-view__meta { display: flex; align-items: center; gap: 10px; margin-top: 10px; animation: search-part .22s ease-out both; }
+.parcel-view__meta:first-child { margin-top: 0; }
+.parcel-view__chips { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; min-width: 0; }
+.parcel-view__chips button { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; border-radius: 17px; padding: 6px 12px; background: var(--control); color: var(--ink); font-size: 12px; font-weight: 550; }
+.parcel-view__chips button b { color: var(--ink-soft); font-weight: 400; }
+.parcel-view__chips .parcel-view__clear { background: transparent; color: var(--ink-soft); font-weight: 400; padding-inline: 8px; }
+.parcel-view__advanced { display: grid; grid-template-rows: 1fr; animation: search-open .3s var(--spring) both; }
+.parcel-view__selects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; min-height: 0; overflow: clip; padding-top: 12px; }
+.parcel-view__selects label { display: grid; gap: 6px; font-size: 12px; color: var(--ink-soft); }
+.parcel-view__selects select { width: 100%; min-height: 44px; border: 0; background: var(--control); color: var(--ink); border-radius: 12px; padding: 8px 10px; font-size: 13px; }
+.parcel-view__count { flex-shrink: 0; margin: 0 4px 0 auto; color: var(--ink-soft); font-size: 12px; font-variant-numeric: tabular-nums; }
+/* The count is only worth a line once the list has been narrowed. */
+.parcel-view__meta--quiet { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+@media (forced-colors: active) { .parcel-view__search:focus-within { outline: 2px solid Highlight; } }
+.sheet__eyebrow { color: var(--ink-soft); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.3px; margin: 0 0 5px; }
+.sheet__intro, .sheet__carrier-hint { color: var(--ink-soft); font-size: 13px; margin-bottom: 20px; }
+.sheet__form { display: grid; gap: 20px; }
+.field__input--tracking { resize: vertical; min-height: 102px; font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--yellow-soft); border-color: color-mix(in srgb, var(--ochre) 20%, transparent); }
+.field__input--postcode { text-transform: uppercase; }
+/* A postcode and, beside it, the country it is from: the list lies unseen over the flag and code. */
+.postcode-input { display: flex; gap: 8px; min-width: 0; }
+.postcode-input > input { flex: 1; }
+.postcode-country { position: relative; display: inline-flex; flex-shrink: 0; align-items: center; min-height: 54px; padding: 0 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); font-size: 15px; font-weight: 600; white-space: nowrap; transition: border-color .2s, box-shadow .2s; }
+.postcode-country select { position: absolute; inset: 0; width: 100%; opacity: 0; font-size: 16px; cursor: pointer; }
+.postcode-country:has(select:focus-visible) { border-color: var(--ochre); box-shadow: 0 0 0 3px color-mix(in srgb, var(--yellow) 20%, transparent); }
+.postcode-country:has(select:disabled) { opacity: .6; }
+.field__inline-action { display: flex; align-items: center; gap: 5px; margin: -8px 0 -8px auto; min-height: 44px; padding: 5px 8px; color: var(--ink-soft); background: transparent; font-size: 12px; border-radius: 9px; }
+.field__inline-action svg { width: 16px; height: 16px; }
+.field__help { color: var(--ink-soft); font-size: 12px; line-height: 1.5; }
+.field__help.is-attention { color: var(--ochre); }
+.field__suggestion { justify-self: start; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: none; color: inherit; font: inherit; font-size: 12px; cursor: pointer; }
+.sheet__actions, .delete-parcel-dialog__actions { display: flex; gap: 10px; padding-top: 4px; }
+.sheet__actions > *, .delete-parcel-dialog__actions > * { flex: 1; }
+.sheet__error .text-button { display: block; }
+.error-banner { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.error-banner__action { flex-shrink: 0; background: transparent; color: inherit; text-decoration: underline; min-height: 44px; font-size: 12px; padding: 4px; }
+
+/* Account is in the same place on both tabs. */
+.settings-profile { display: flex; align-items: center; gap: 14px; padding: 18px; background: var(--paper); border-radius: 20px; }
+.settings-profile__avatar { width: 46px; height: 46px; flex-shrink: 0; display: grid; place-items: center; background: var(--yellow); color: var(--on-yellow); border-radius: 50%; font-weight: 650; }
+.settings-profile > div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.settings-profile > div > span { color: var(--ink-soft); font-size: 11px; }
+.settings-profile strong { font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+.settings-section { margin: 24px 0 0; }
+.settings-section legend { font-size: 12px; color: var(--ink-soft); margin: 0 0 10px 3px; font-weight: 600; }
+.appearance-control > div { display: flex; gap: 5px; background: var(--control); border-radius: 17px; padding: 5px; }
+.appearance-control button { display: flex; flex: 1; align-items: center; justify-content: center; gap: 7px; font-size: 12px; min-height: 46px; padding: 10px 8px; border-radius: 13px; background: transparent; color: var(--ink-soft); transition: background .16s, color .16s, scale .16s; }
+.appearance-control button[aria-pressed="true"] { background: var(--paper); color: var(--ink); box-shadow: var(--shadow); }
+.appearance-control button:active { scale: .97; }
+.appearance-control svg { width: 18px; height: 18px; }
+.settings-links { background: var(--paper); border-radius: 20px; overflow: hidden; }
+.settings-links > .settings-row + .settings-row { border-top: 1px solid var(--line); }
+.settings-row--danger, .settings-row--danger > svg { color: var(--ink-soft); }
+.settings-row--exit { margin-top: 10px; background: var(--yellow-soft); border-radius: 17px; color: var(--ochre); }
+.settings-row--exit svg { color: inherit; }
+.settings-row--reset { margin-top: 6px; border-radius: 17px; }
+.settings-delete, .settings-reset { padding-top: 24px; font-size: 13px; }
+.settings-delete p, .settings-reset p { color: var(--ink-soft); }
+.settings-delete .sheet__actions, .settings-reset .sheet__actions { padding-top: 20px; }
+.notification-status { display: flex; align-items: center; gap: 13px; padding: 18px; border-radius: 18px; background: var(--control); font-size: 14px; }
+.notification-status > div { display: flex; flex-direction: column; gap: 3px; }
+.notification-status strong { font-weight: 600; }
+.notification-status p { font-size: 12px; color: var(--ink-soft); margin: 4px 0 0; }
+.notification-status--enabled { background: var(--green-soft); }
+.notification-status__mark { width: 9px; height: 9px; flex: 0 0 9px; border-radius: 50%; background: var(--ink-soft); }
+.notification-status--enabled .notification-status__mark { background: var(--green); }
+.notification-schedule { color: var(--ink-soft); font-size: 12px; margin: 14px 3px 24px; }
+.notification-preferences fieldset > legend { font-size: 13px; font-weight: 600; padding-bottom: 10px; }
+.notification-preferences__option, .notification-preferences__quiet { display: flex; align-items: center; gap: 12px; padding: 13px 14px; background: var(--paper); border-radius: 14px; margin-bottom: 7px; cursor: pointer; min-height: 64px; }
+.notification-preferences__option:has(input:checked) { box-shadow: inset 0 0 0 1.5px var(--ochre); background: var(--yellow-soft); }
+.notification-preferences input[type="radio"], .notification-preferences input[type="checkbox"] { accent-color: var(--ochre); width: 20px; height: 20px; flex: 0 0 20px; }
+.notification-preferences__option > span, .notification-preferences__quiet > span { display: grid; gap: 3px; }
+.notification-preferences strong { font-size: 13px; font-weight: 600; }
+.notification-preferences small { color: var(--ink-soft); font-size: 12px; }
+.notification-preferences__quiet { margin-top: 20px; }
+.notification-preferences__times { display: flex; gap: 12px; margin: 12px 0; }
+.notification-preferences__times label { display: grid; flex: 1; gap: 5px; font-size: 12px; min-width: 0; }
+.notification-preferences__saved { color: var(--green); font-size: 12px; }
+.notification-action { margin-top: 16px; width: 100%; }
+
+/* Journal: one total, a stamp shelf, then quiet supporting details. */
+.passport-page { display: flex; flex-direction: column; gap: 28px; width: 100%; max-width: 480px; margin: 0 auto; padding-top: 12px; }
+.passport-page h2 { font-size: 13px; font-weight: 600; letter-spacing: -.1px; margin: 0 0 16px; }
+.passport-cover__main { display: flex; align-items: center; justify-content: space-between; gap: 20px; width: 100%; min-height: 118px; background: transparent; color: inherit; text-align: left; }
+.passport-cover__main > span:first-child { display: flex; flex-direction: column; gap: 9px; font-size: 13px; }
+.passport-cover__main > span:first-child > span { opacity: .7; }
+.passport-stamps__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; gap: 8px; }
+.stamp-card { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; min-height: 96px; padding: 2px 0; background: transparent; color: var(--ink-soft); text-align: center; border-radius: 8px; transition: scale .2s var(--spring); }
+.stamp-card--earned { color: var(--ink); }
+.stamp-card > span:last-child { font-size: 10px; font-weight: 400; line-height: 1.4; overflow-wrap: anywhere; }
+.passport-collection-toggle { display: block; min-height: 44px; padding: 0; margin: 8px 0 -10px; background: transparent; color: var(--ink-soft); font-size: 12px; text-align: left; border-radius: 6px; }
+.passport-note { font-size: 12px; line-height: 1.6; color: var(--ink-soft); margin: 0; }
+/* Native popovers live above the page and never move the journal beneath them. */
+.passport-bubble { position: fixed; inset: auto; margin: 0; width: min(300px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto; padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); color: var(--ink); box-shadow: 0 8px 32px rgb(0 0 0 / 12%); opacity: 0; scale: .55; transform-origin: var(--bubble-from, 50% 0); transition: opacity .14s ease-in, scale .16s ease-in, display .16s allow-discrete, overlay .16s allow-discrete; }
+/* The bubble grows out of the stamp it explains, and goes back into it. */
+.passport-bubble:popover-open[data-positioned="true"] { opacity: 1; scale: 1; transition: opacity .18s ease-out, scale .42s cubic-bezier(.3,1.3,.45,1); }
+.passport-bubble:focus { outline: none; }
+/* An older browser would lay every closed bubble over the page, unseen, and take the taps meant for the stamps. */
+@supports not selector(:popover-open) { .passport-bubble { display: none; } }
+.passport-bubble h3 { font-size: 14px; font-weight: 600; margin: 0 0 8px; }
+.passport-bubble p { font-size: 13px; line-height: 1.65; white-space: pre-line; overflow-wrap: anywhere; color: var(--ink-soft); margin: 0; }
+
+/* A shipment opens as a full page on a phone and a focused paper panel on desktop. */
+.detail { position: fixed; inset: 0; z-index: 40; margin: 0 auto; width: 100%; max-width: 740px; height: 100dvh; background: var(--canvas); overflow-y: auto; overscroll-behavior: none; animation: detail-arrive .32s var(--spring) both; box-shadow: 0 0 0 100vmax var(--scrim); padding-bottom: max(28px, env(safe-area-inset-bottom)); }
+.detail--from-card { animation: none; }
+.detail__header { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; min-height: 76px; gap: 12px; padding: max(12px, env(safe-area-inset-top)) 24px 12px; background: var(--canvas); border-bottom: 1px solid var(--line); }
+.detail__header > span { font-size: 13px; color: var(--ink-soft); }
+.detail__back { display: flex; align-items: center; gap: 5px; min-height: 44px; border-radius: 14px; padding: 8px 8px 8px 0; background: transparent; font-size: 13px; font-weight: 550; }
+.detail__back svg { width: 18px; height: 18px; }
+.detail__actions-menu { position: relative; }
+.detail__actions-menu summary { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--control); list-style: none; cursor: pointer; letter-spacing: 2px; }
+.detail__actions-menu summary::-webkit-details-marker { display: none; }
+.detail__actions-menu > div { position: absolute; top: 52px; right: 0; width: 230px; max-width: calc(100vw - 48px); padding: 6px; background: var(--paper); border: 1px solid var(--line); box-shadow: 0 10px 30px rgb(0 0 0 / 12%); border-radius: 16px; animation: page-arrive .15s; }
+.detail__actions-menu button, .detail__actions-menu a { display: block; width: 100%; text-align: left; padding: 12px; min-height: 44px; background: transparent; border-radius: 10px; font-size: 13px; color: inherit; text-decoration: none; box-sizing: border-box; }
+.detail__actions-menu-danger { color: var(--ink-soft); }
+.detail__hero { margin: 24px; background: var(--tone-surface); border-radius: 26px; padding: 24px; }
+.detail__hero-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.detail__carrier { display: inline-flex; align-items: center; gap: 7px; background: transparent; color: var(--tone); font-size: 13px; font-weight: 550; padding: 4px 0; min-height: 44px; }
+.detail__carrier svg { width: 19px; height: 19px; }
+.detail__state { font-size: 11px; text-align: right; color: var(--tone); font-weight: 600; }
+.detail__title-row { display: flex; align-items: flex-start; gap: 8px; margin-top: 22px; }
+.detail__title { margin: 0; font-size: 34px; line-height: 1.15; letter-spacing: -1.1px; font-weight: 650; overflow-wrap: anywhere; }
+.detail__title-edit { width: 36px; height: 36px; padding: 8px; opacity: .55; margin-left: auto; }
+.detail__title-edit svg { width: 17px; height: 17px; }
+.detail__arrival { font-size: 16px; margin: 10px 0 0; color: var(--tone); font-weight: 500; }
+.detail__title-form { margin-top: 20px; }
+.detail__title-input { width: 100%; border: 1px solid var(--tone); background: var(--paper); border-radius: 12px; min-height: 54px; padding: 12px; font-size: 23px; }
+.detail__title-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 12px; }
+.detail__title-actions .button { min-height: 44px; padding: 10px 14px; font-size: 13px; }
+.detail__progress { display: flex; gap: 36px; align-items: center; padding: 16px 0 20px; }
+.detail__progress .postage-stamp { width: 56px; height: 67px; padding: 7px; }
+.detail__progress .postage-stamp svg { width: 24px; height: 24px; }
+.detail__shipment { display: grid; gap: 10px; }
+.detail__tracking-ticket { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 5px 12px; padding: 15px; border: 1px dashed color-mix(in srgb, var(--tone) 35%, transparent); border-radius: 15px; background: color-mix(in srgb, var(--paper) 65%, transparent); }
+.detail__tracking-label { font-size: 10px; color: var(--ink-soft); }
+.detail__tracking-ticket strong { grid-column: 1; font: 500 14px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+.detail__tracking-copy { grid-column: 2; grid-row: 1 / 3; min-height: 44px; border-radius: 10px; padding: 8px; background: transparent; font-size: 12px; font-weight: 550; color: var(--tone); }
+.detail__carrier-links { display: grid; gap: 6px; }
+.detail__carrier-link { min-height: 44px; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 2px; text-decoration: none; font-size: 12px; color: var(--tone); }
+
+.detail__carrier-link small { margin-left: auto; font-size: 10px; opacity: .75; }
+.detail__tracking-help { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 16px; font-size: 12px; }
+.detail__tracking-help p { color: var(--ink-soft); }
+.detail__tracking-help .button { font-size: 12px; min-height: 42px; }
+/* When the carrier was last asked and last said something, and beside it the way to ask again.
+   It stands over the rounded end of the page that Pip's question draws below. */
+.detail__freshness { position: relative; z-index: 1; display: flex; align-items: center; gap: 2px; padding-top: 14px; }
+.detail__freshness-times { display: grid; gap: 3px; font-size: 12px; font-weight: 500; line-height: 1.35; color: var(--ink-soft); }
+/* 36 px to the touch, as tall as a line to the layout. */
+.detail__refresh { width: 36px; height: 36px; margin-block: -8px; padding: 8px; color: var(--tone); }
+.detail__refresh svg { width: 19px; height: 19px; stroke-width: 1.6; }
+.detail__sync-error, .detail__check-error, .detail__copy-error, .detail__title-error { font-size: 12px; color: var(--orange-text); margin: 12px 0 0; }
+.detail__check-notice { color: var(--tone); font-size: 12px; margin: 12px 0 0; }
+.detail__check-line { margin: 4px 0 0; color: var(--tone); font-size: 12px; }
+.detail__no-answer { color: var(--orange-text); }
+.detail__outage { margin: 12px 0 0; color: var(--ink-soft); font-size: 12px; }
+.detail__outage p { margin: 0; }
+.detail__outage-link { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; color: var(--ink); font-weight: 500; text-decoration: none; }
+.detail__outage-link svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.detail__timeline { margin: 32px 30px; }
+.detail__section-title { font-size: 20px; margin-bottom: 24px; }
+.timeline-empty { color: var(--ink-soft); font-size: 13px; padding: 16px 0; }
+.detail__footer { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 24px 0; }
+.detail__footer > button { flex: 1; min-height: 50px; border-radius: 16px; padding: 12px 16px; font-size: 13px; font-weight: 550; }
+.detail__restore { background: var(--yellow); color: var(--on-yellow); }
+.detail__delete { background: var(--control); color: var(--ink); }
+.delete-parcel-dialog { color: var(--ink); background: var(--canvas); border: 1px solid var(--line); width: min(440px, calc(100vw - 36px)); max-height: calc(100dvh - 48px); border-radius: 24px; padding: 26px; box-shadow: 0 20px 60px rgb(0 0 0 / 15%); animation: sheet-arrive .25s var(--spring); }
+.delete-parcel-dialog::backdrop { background: rgb(15 22 15 / 45%); }
+.delete-parcel-dialog > p:not(.sheet__eyebrow) { font-size: 13px; color: var(--ink-soft); }
+.delete-parcel-dialog__actions { padding-top: 18px; }
+
+/* The package stays in the scene as it opens and moves into sign-in. */
+.arrival { min-height: 100dvh; padding: 0 32px 40px; overflow: clip; }
+.arrival__header { display: flex; align-items: center; justify-content: space-between; width: min(100%, 1044px); min-height: 104px; margin: 0 auto; gap: 18px; }
+.arrival__actions { display: flex; align-items: center; gap: 16px; min-width: 0; }
+/* Short of room, the language narrows: the name keeps its size and place from the front door to sign-in. */
+.arrival__header > .peek-lockup, .arrival__back { flex-shrink: 0; }
+.arrival__actions .language-control, .arrival__actions .language-control select { min-width: 0; }
+.arrival__back { font-size: 13px; }
+.arrival__back svg { width: 17px; height: 17px; }
+.arrival__scene { position: relative; width: min(100%, 820px); min-height: min(680px, calc(100dvh - 144px)); margin: 12px auto 0; }
+.arrival__welcome { position: relative; text-align: center; display: flex; align-items: center; flex-direction: column; padding-top: 28px; }
+.arrival__welcome h1 { font-size: clamp(38px, 5vw, 58px); line-height: 1.06; letter-spacing: -2.6px; font-weight: 650; white-space: pre-line; margin: 0; max-width: 680px; transition: opacity .35s, transform .55s var(--ease-out); }
+.arrival--invitation .arrival__welcome h1,
+.arrival--invitation .auth-flow__heading h1 { max-width: 520px; font-size: clamp(28px, 3.5vw, 36px); line-height: 1.2; letter-spacing: -.8px; font-weight: 500; overflow-wrap: anywhere; }
+.invitation-name { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 600; }
+.invitation-accept .auth-flow__heading { margin-bottom: 24px; }
+.arrival--invitation.arrival--welcome .arrival__parcel { top: var(--invite-parcel-top, 132px); }
+.invitation-notice { color: var(--ink-soft); font-size: 14px; text-align: center; max-width: 340px; }
+.invitation-notice p { margin: 0 0 10px; }
+.arrival__app-link { padding: 12px 0; color: var(--ink-soft); font-size: 12px; line-height: 1.3; text-align: center; text-underline-offset: 4px; }
+.invitation-accept .button--primary { width: 100%; }
+.invitation-accept h1 { overflow-wrap: anywhere; }
+.arrival__parcel { position: absolute; top: 128px; left: 50%; width: 350px; margin-left: -175px; pointer-events: none; transition: transform .85s var(--spring), top .85s var(--spring); z-index: 1; }
+.arrival__tilt { transform-origin: 50% 64%; transform: perspective(850px) rotateX(calc(var(--parcel-y, 0) * -4deg)) rotateY(calc(var(--parcel-x, 0) * 5deg)) translate3d(calc(var(--parcel-x, 0) * 7px), calc(var(--parcel-y, 0) * 4px), 0); }
+.arrival__press { transform-origin: 50% 85%; transition: transform .25s var(--spring); }
+.arrival:has(.arrival__open:active) .arrival__press { transform: translateY(3px) scale(.976); }
+.arrival__ground { position: absolute; top: 91%; left: 24%; width: 52%; height: 5%; border-radius: 50%; background: #352b20; filter: blur(8px); opacity: .1; translate: calc(var(--parcel-x, 0) * -4px) calc(var(--parcel-y, 0) * -2px); animation: parcel-ground 5.4s ease-in-out infinite; }
+.arrival .parcel-illustration__shadow { opacity: 0; animation: none; }
+.arrival[data-motion-paused="true"] .parcel-illustration__body, .arrival[data-motion-paused="true"] .arrival__ground, .arrival[data-motion-paused="true"] .parcel-illustration__eye { animation-play-state: paused; }
+.arrival__open { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; width: 350px; max-width: 100%; background: transparent; padding: 0; border-radius: 24px; color: var(--ink-soft); }
+.arrival__parcel-space { height: 345px; width: 100%; }
+.arrival__open > span:last-child { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 8px 12px; font-size: 14px; font-weight: 550; transition: opacity .2s, transform .3s; }
+.arrival__open svg { width: 16px; height: 16px; color: var(--ochre); }
+.arrival__open:active > span:last-child { transform: translateY(2px); }
+.arrival--opening .arrival__welcome h1 { opacity: 0; transform: translateY(-16px); }
+.arrival--opening .arrival__open > span:last-child { opacity: 0; transform: translateY(10px); }
+.arrival--opening .parcel-illustration__body { animation: parcel-unseal .96s var(--ease-out) both; }
+.arrival--sign-in .parcel-illustration__body { animation: none; }
+.arrival--opening .arrival__tilt, .arrival--sign-in .arrival__tilt { transform: none; transition: transform .35s var(--ease-out); }
+.arrival--opening .arrival__ground, .arrival--sign-in .arrival__ground { animation: none; opacity: .06; scale: .87; transition: opacity .7s, scale .7s; }
+.arrival--opening .parcel-illustration__shadow, .arrival--sign-in .parcel-illustration__shadow { animation: none; }
+.arrival--opening .parcel-illustration__flap, .arrival--sign-in .parcel-illustration__flap { --fold: 1; opacity: 1; }
+.arrival--opening .parcel-illustration__tape, .arrival--sign-in .parcel-illustration__tape { opacity: 0; transform: translate(-6px, -19px) rotate(-8deg); }
+.arrival--opening .parcel-illustration__delivery-card, .arrival--sign-in .parcel-illustration__delivery-card { opacity: 1; transform: translateY(-69px) rotate(-5deg); }
+.arrival--opening .parcel-illustration__check, .arrival--sign-in .parcel-illustration__check { stroke-dashoffset: 0; }
+.arrival--opening .parcel-illustration__eye, .arrival--sign-in .parcel-illustration__eye { opacity: 0; }
+.arrival--opening .parcel-illustration__happy-eye, .arrival--sign-in .parcel-illustration__happy-eye { opacity: 1; }
+.arrival--sign-in .parcel-illustration__eye { animation: none; }
+.arrival--opening .parcel-illustration__light { animation: parcel-light 1.2s ease-out .14s both; }
+.arrival--opening .parcel-illustration__glints { opacity: 1; }
+.arrival--opening .parcel-illustration__sparkle { animation: parcel-sparkle 1.65s ease-out calc(.28s + var(--sparkle-delay)) both; }
+.arrival--sign-in .arrival__parcel { top: 94px; transform: translateX(-220px) scale(.8) rotate(-4deg); }
+.arrival__sign-in { position: relative; width: 370px; max-width: 100%; margin-left: auto; padding-top: 98px; animation: sign-in-arrive .65s var(--spring) .1s both; }
+.arrival__demo { display: flex; margin: 22px auto 0; color: var(--ink-soft); font-size: 13px; gap: 7px; }
+.arrival__demo svg { width: 14px; height: 14px; }
+.loading-screen p { font-size: 13px; color: var(--ink-soft); margin: 12px 0; }
+.empty-state { padding: 30px 24px 48px; text-align: center; max-width: 500px; margin: 0 auto; }
+.empty-state__parcel { width: 190px; margin: 0 auto 16px; }
+.empty-state h2 { font-size: 25px; letter-spacing: -.8px; margin-bottom: 10px; }
+.empty-state > p:not(.empty-state__eyebrow) { color: var(--ink-soft); font-size: 13px; margin-bottom: 24px; }
+.empty-state__eyebrow { font-size: 11px; color: var(--ink-soft); margin-bottom: 10px; }
+.empty-state--filtered { padding-top: 50px; }
+.passport-loading { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.passport-loading .skeleton:first-child { min-height: 280px; }
+.undo-toast__message { min-width: 0; }
+.spin { animation: spin .8s linear infinite; }
+@media (hover: hover) {
+  .detail__title-edit:hover, .field__inline-action:hover { background: var(--control); }
+  .parcel-card-swipe:not([data-swipe="dragging"]) .parcel-card:hover .parcel-stamp { scale: 1.025; }
+  .stamp-card:hover, .country-ink:hover { scale: 1.012; }
+  .arrival__open:hover { color: var(--ink); }
+  .detail__actions-menu button:hover, .detail__actions-menu a:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+  .arrival__demo:hover { color: var(--ink); }
+}
+
+@media (max-width: 760px) {
+  .demo-banner { margin: 0 20px; border-top: 1px solid var(--line); padding: 2px 0; min-height: 40px; font-size: 11px; }
+  .demo-banner button { font-size: 11px; }
+  .delivery-next { margin-bottom: 16px; }
+  .delivery-on-the-way > .parcel-grid { grid-template-columns: 1fr; }
+  .parcel-sections { grid-template-columns: 1fr; gap: 26px; margin-top: 25px; }
+  .parcel-card__label { font-size: 16px; }
+  .parcel-section__heading h2 { font-size: 18px; }
+
+  .parcel-view__selects { grid-template-columns: 1fr; }
+  .parcel-view__selects label { grid-template-columns: 80px 1fr; align-items: center; }
+  .sheet__form { gap: 18px; }
+  .passport-page { padding-top: 8px; }
+  .detail { max-width: none; box-shadow: none; }
+  .detail__header { min-height: 68px; padding-left: 20px; padding-right: 20px; }
+  .detail__hero { margin: 18px; padding: 20px; }
+  .detail__title { font-size: 29px; }
+  .detail__timeline { margin: 28px 24px; }
+  .detail__progress { gap: 20px; }
+  .detail__tracking-ticket strong { font-size: 12px; }
+  .detail__footer { margin-left: 18px; margin-right: 18px; }
+  .detail .demo-banner { margin: 0 20px; }
+  .arrival { padding: env(safe-area-inset-top) 24px 32px; }
+  .arrival__header { min-height: 86px; }
+  .arrival--arriving .arrival__header, .arrival--sign-in .arrival__header { gap: 10px; }
+  .arrival__actions { gap: 8px; }
+  .arrival__header .language-control select { font-size: 12px; max-width: 118px; }
+  .arrival__scene { min-height: 580px; margin-top: 16px; }
+  .arrival__welcome { padding-top: 25px; }
+  .arrival__welcome h1 { font-size: clamp(34px, 9vw, 48px); letter-spacing: -1.6px; }
+  .arrival__parcel { width: 290px; margin-left: -145px; top: 132px; }
+  .arrival__parcel-space { height: 300px; }
+  .arrival__open { width: 290px; }
+  .arrival--sign-in .arrival__parcel { top: -28px; transform: scale(.56) rotate(-4deg); }
+  .arrival__sign-in { width: 370px; margin: 0 auto; padding-top: 218px; }
+  .arrival__demo { margin-top: 20px; }
+  .passport-loading { grid-template-columns: 1fr; }
+}
+@media (max-width: 360px) {
+  .parcel-card__label { font-size: 15px; }.stamp-card > span:last-child { font-size: 9px; }
+  .appearance-control button { flex-direction: column; gap: 4px; }
+  .arrival { padding-left: 20px; padding-right: 20px; }
+  /* Beside Back and the language, the narrowest screens keep the name alone. */
+  .arrival--arriving .peek-lockup__tagline, .arrival--sign-in .peek-lockup__tagline { display: none; }
+  .arrival__header .language-control select { max-width: 95px; }
+  .sheet__actions .button { padding: 12px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .parcel-card-swipe:not([data-swipe="dragging"]) .parcel-card:hover .parcel-stamp { scale: 1; }
+  .arrival__tilt, .arrival__press { transform: none !important; }
+}
+@media (forced-colors: active) {
+  .stamp-card, .country-ink { border: 1px solid ButtonText; }
+}
+.undo-toast__message { display: grid; gap: 4px; }
+.undo-toast__message small { color: var(--orange-text); }
+@media (max-width: 760px) { .error-banner { flex-wrap: wrap; } }
+
+/* Friends uses the same paper, ink and postage system as the personal Passport. */
+.friends-page { max-width: 840px; margin: 0 auto; display: grid; gap: 18px; animation: page-arrive .3s var(--ease-out) both; }
+.friends-page[data-empty="true"] { max-width: 520px; }
+.friends-summary { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 18px; }
+.friends-page[data-empty="true"] .friends-summary { grid-template-columns: 1fr; }
+.friends-summary > .friends-cover { display: grid; align-content: center; }
+.friends-cover { background: var(--yellow); color: var(--on-yellow); padding: 22px; border-radius: 26px; overflow: hidden; }
+.friends-cover__main { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.friends-cover__main > div:first-child { display: grid; gap: 5px; max-width: 60%; }
+.friends-cover__main strong { font-size: 48px; line-height: 1; letter-spacing: -2px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.friends-cover__main span { font-size: 14px; }
+.friends-postage { display: flex; align-items: center; padding: 10px 8px; }
+.friends-postage .postage-stamp { width: 64px; height: 76px; transform: rotate(-12deg); flex-shrink: 0; }
+.friends-postage .postage-stamp + .postage-stamp { transform: rotate(10deg) translateY(-8px); margin-left: -18px; }
+.friends-actions { display: grid; gap: 4px; }
+.friends-code-link { justify-self: center; font-size: 13px; min-height: 44px; gap: 7px; }
+.friends-code-link svg { width: 15px; }
+.friends-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.friend-card { position: relative; display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 18px; border-radius: 24px; background: var(--tone-surface); border: 1px solid color-mix(in srgb, var(--tone) 12%, transparent); color: var(--ink); text-align: left; }
+button.friend-card { transition: scale .22s var(--spring), box-shadow .22s; }
+button.friend-card:active { scale: .985; }
+.friend-card__heading { display: flex; align-items: center; gap: 12px; }
+.friend-card__name { min-width: 0; display: grid; gap: 2px; }
+.friend-card__name small { color: var(--tone); font-size: 11px; font-weight: 400; }
+.friend-card__name strong { font-size: 20px; letter-spacing: -.5px; overflow-wrap: anywhere; font-weight: 650; }
+.friend-avatar { position: relative; flex: 0 0 auto; color: var(--tone); animation: friend-stamp-land .55s var(--spring) both; }
+.friend-avatar .postage-stamp { --stamp-paper: var(--paper); width: 42px; height: 48px; padding: 6px; color: inherit; transform: rotate(-4deg); transition: scale .3s var(--spring); }
+.friend-avatar .postage-stamp__print { background: transparent; border-color: color-mix(in srgb, var(--tone) 25%, transparent); font-size: 23px; font-weight: 650; }
+.friend-avatar__spark { position: absolute; right: -6px; top: -6px; font-size: 17px; animation: friend-spark .65s ease-out both; }
+.friend-card__collection { display: grid; gap: 8px; min-height: 76px; align-content: center; }
+.friend-card__stats { display: flex; gap: 28px; }
+.friend-card__stats > span { display: grid; gap: 4px; color: var(--ink-soft); font-size: 11px; line-height: 1.2; }
+.friend-card__stats strong { font-size: 23px; line-height: 1.1; letter-spacing: -.8px; color: var(--ink); font-weight: 650; font-variant-numeric: tabular-nums; }
+.friend-card__stamps { display: flex; gap: 7px; min-height: 28px; }
+.friend-card__stamps > span { display: flex; animation: friend-stamp-land .4s var(--spring) both; }
+.friend-card__stamps > span:nth-child(2) { animation-delay: .055s; }
+.friend-card__stamps > span:nth-child(3) { animation-delay: .11s; }
+.friend-card__stamps > span:nth-child(4) { animation-delay: .165s; }
+.friend-card__stamps .postage-stamp { --stamp-paper: color-mix(in srgb, var(--tone) 9%, var(--tone-surface)); width: 25px; height: 28px; padding: 4px; color: var(--tone); filter: none; }
+.friend-card__stamps > span:nth-child(even) .postage-stamp { transform: rotate(3deg); }
+.friend-card__stamps .postage-stamp__print { border: none; background: transparent; }
+.friend-card__stamps .postage-stamp__cancel { display: none; }
+.friend-card__stamps svg { width: 15px; height: 15px; }
+.friend-card__arrival, .friend-card__private { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--tone); }
+.friend-card__arrival { border-top: 1px solid color-mix(in srgb, var(--tone) 18%, transparent); padding-top: 10px; }
+.friend-card__arrival--quiet, .friend-card__private { color: var(--ink-soft); }
+.friend-card__arrival svg, .friend-card__private svg { width: 14px; height: 14px; flex-shrink: 0; }
+.friend-card__private { min-height: 76px; animation: friend-private-reveal .2s ease-out; }
+.friend-card__more { position: absolute; right: 18px; top: 32px; color: var(--tone); }
+.friend-card__more svg { width: 17px; height: 17px; }
+button.friend-card .friend-card__heading { padding-right: 22px; }
+.friends-own { width: 100%; }
+@media (hover: hover) { button.friend-card:hover .friend-avatar .postage-stamp { scale: 1.035; } }
+button.friend-card:focus-visible .friend-avatar .postage-stamp { scale: 1.035; }
+.friends-intro { width: 100%; max-width: 520px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.friends-intro .friends-postage { flex-shrink: 0; }
+.friends-intro .postage-stamp { width: 48px; height: 60px; }
+.friends-intro h2 { font-size: 24px; line-height: 1.15; letter-spacing: -.6px; margin: 0; }
+.friends-profile { display: grid; gap: 10px; width: 100%; max-width: 520px; margin: 0 auto; }
+.friends-sharing { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.friends-name, .friends-invite label { display: grid; gap: 8px; font-size: 13px; font-weight: 600; }
+.friends-name input, .friends-invite input { width: 100%; min-width: 0; min-height: 50px; background: var(--control); color: var(--ink); border: 1px solid var(--line); border-radius: 15px; padding: 12px 14px; }
+.friends-name__field { position: relative; display: block; min-width: 0; border-radius: 15px; }
+.friends-name__field input { display: block; }
+.friends-join { position: relative; }
+.friends-attention { position: absolute; inset: -2px; border: 1.8px solid var(--yellow); border-radius: inherit; opacity: 0; pointer-events: none; }
+.friends-profile[data-attention="name"] .friends-name__field > .friends-attention,
+.friends-profile[data-attention="create"] .friends-join:not(:active) > .friends-attention { animation: friends-attention-breathe 2.6s ease-in-out .2s infinite; }
+.friends-profile[data-attention="name"] .friends-name__field { --attention-scale: 1.01; animation: friends-control-breathe 2.6s ease-in-out .2s infinite; }
+.friends-profile[data-attention="create"] .friends-join:not(:active) { --attention-scale: 1.016; animation: friends-control-breathe 2.6s ease-in-out .2s infinite; }
+@media (prefers-reduced-motion: reduce), (forced-colors: active) { .friends-attention { display: none; animation: none !important; }.friends-profile[data-attention] .friends-name__field, .friends-profile[data-attention] .friends-join { animation: none !important; } }
+.friends-toggle { display: flex; align-items: center; gap: 7px; min-height: 44px; font-size: 12px; color: var(--ink-soft); cursor: pointer; }
+.friends-toggle input { appearance: none; position: relative; width: 17px; height: 17px; margin: 0; border-radius: 4px; background: transparent; border: 1px solid var(--ink-soft); flex-shrink: 0; cursor: pointer; transition: background .18s, border-color .18s; }
+.friends-toggle input:checked { background: var(--green); border-color: var(--green); }
+.friends-toggle input:checked::after { content: ''; position: absolute; left: 5px; top: 2px; width: 4px; height: 8px; border: solid var(--paper); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.friends-preview { display: grid; gap: 8px; min-width: 0; }
+.friends-preview > p { font-size: 13px; font-weight: 400; color: var(--ink-soft); margin: 0; }
+.friends-preview .friend-card { width: 100%; }
+.friends-preview button.friend-card .friend-card__heading { padding-right: 0; }
+.friends-privacy { display: flex; align-items: flex-start; gap: 8px; font-size: 11px; line-height: 1.6; color: var(--ink-soft); margin: 0; }
+.friends-privacy svg { width: 14px; height: 14px; flex-shrink: 0; margin-top: 2px; }
+.friends-sheet { max-width: 520px; padding: 26px; }
+.friends-sheet > .sheet__heading { padding: 0; margin-bottom: 14px; }
+.friends-sheet > p { color: var(--ink-soft); font-size: 14px; line-height: 1.6; }
+.friends-invite, .friend-details { display: grid; gap: 20px; }
+.friends-invite { gap: 14px; }
+.friends-invite > p, .friends-remove-confirm p { font-size: 13px; color: var(--ink-soft); line-height: 1.6; margin: 0; }
+.friends-invite input { font-family: ui-monospace, monospace; font-size: 12px; }
+.friends-invite small { text-align: left; color: var(--ink-soft); font-size: 12px; }
+.friends-invite__cancellations { display: grid; gap: 0; }
+.friends-invite__cancel { font-size: 12px; font-weight: 450; line-height: 1.4; color: var(--ink-soft); min-height: 34px; padding: 6px 0; }
+@media (pointer: coarse) { .friends-invite__cancel { min-height: 44px; } }
+.friends-invite__loading { display: grid; place-items: center; min-height: 88px; color: var(--ink-soft); }
+.friends-remove { display: block; color: var(--ink-soft); background: transparent; font-size: 12px; min-height: 44px; margin: 20px auto 0; text-decoration: underline; text-underline-offset: 4px; }
+.friends-sheet > .friends-remove { margin-top: 8px; }
+.friends-remove-confirm { border-top: 1px solid var(--line); padding-top: 20px; display: grid; gap: 14px; }
+.friends-stamp-album { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; }
+.friends-stamp-album button { background: transparent; padding: 4px; transition: scale .35s var(--spring), rotate .35s var(--spring); }
+.friends-stamp-album button[aria-pressed="true"] { scale: 1.1; rotate: -5deg; }
+.friends-stamp-album .postage-stamp { width: 65px; height: 78px; }
+.friends-stamp-story { display: grid; gap: 8px; font-size: 13px; line-height: 1.6; color: var(--ink-soft); animation: page-arrive .25s var(--spring); }
+.friends-stamp-story strong { color: var(--ink); }
+.friends-error { padding: 14px; background: var(--orange-soft); color: var(--orange-text); border-radius: 14px; font-size: 13px; }
+.friends-notice { display: flex; align-items: center; gap: 8px; color: var(--green); font-size: 13px; }
+.friends-notice svg { width: 18px; }
+.friends-empty-title { font-size: 20px; line-height: 1.2; letter-spacing: -.5px; margin: 4px 0 0; }
+.friends-loading .skeleton { height: 280px; border-radius: 28px; background: var(--control); }
+@media (max-width: 600px) { .friends-grid, .friends-summary { grid-template-columns: 1fr; }.friends-cover .postage-stamp { width: 57px; height: 69px; }.friends-sheet { padding: 18px 22px max(18px, env(safe-area-inset-bottom)); }.friends-sheet .sheet__title { font-size: 22px; line-height: 1.15; }.friends-sheet > .sheet__grabber { margin-bottom: 12px; }.friends-sheet > .friends-remove { margin-top: 4px; } }
+@media (forced-colors: active) { .friend-card { border-color: ButtonText; }.friends-toggle input { border-color: ButtonText; }.friends-toggle input:checked { background: Highlight; border-color: Highlight; forced-color-adjust: none; }.friends-toggle input:checked::after { border-color: HighlightText; } }
+@media (prefers-reduced-motion: reduce) { .friend-avatar, .friend-avatar__spark, .friend-card__stamps > span, .friend-card__private { animation: none; }.friend-avatar__spark { opacity: .5; }button.friend-card:active, button.friend-card:hover .friend-avatar .postage-stamp, button.friend-card:focus-visible .friend-avatar .postage-stamp { scale: 1; } .friends-stamp-album button[aria-pressed="true"] { scale: 1; rotate: 0deg; } }
+
+.parcel-added-burst { position: fixed; inset: 0; z-index: 150; overflow: hidden; pointer-events: none; contain: strict; }
+.parcel-added-burst > span { position: absolute; left: var(--burst-x); top: var(--burst-y); display: grid; place-items: center; width: 1.4em; height: 1.4em; margin: -.7em; line-height: 1; opacity: 0; user-select: none; }
+.parcel-added-burst[data-phase="waiting"] { visibility: hidden; }
+.parcel-added-burst[data-reduced="true"] > span { display: none; }
+
+/* A friendship is delivered onto the same parcel before its card arrives. */
+.friendship-receipt { position: absolute; left: 52%; top: 44%; width: 30%; aspect-ratio: 100 / 116; transform: rotate(-9deg); pointer-events: none; animation: friendship-stamp-land .55s cubic-bezier(.2,.85,.3,1.15) both; }
+.friendship-receipt .postage-stamp { --stamp-paper: var(--paper); width: 100%; height: 100%; color: var(--green); filter: drop-shadow(0 4px 3px #0003); }
+.friendship-receipt .postage-stamp__print { background: var(--green-soft); flex-direction: column; gap: 5px; border: 1px dashed currentColor; }
+.friendship-receipt svg { width: 48%; height: 40%; }
+.friendship-receipt svg:last-child { width: 30%; height: 26%; }
+.friend-card[data-arriving] { transition: transform .55s cubic-bezier(.2,.8,.25,1), opacity .4s ease-out; }
+.friend-card[data-arriving="waiting"] { opacity: 0; transform: translateX(80px) rotate(2deg); }
+.friend-card[data-arriving="landed"] { opacity: 1; transform: translateX(0) rotate(0); }
+.friend-accepted-notice { position: fixed; z-index: 50; top: max(14px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); width: min(520px, calc(100% - 32px)); display: flex; align-items: center; gap: 6px; padding: 10px 12px 10px 16px; border-radius: 22px; background: var(--paper); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 8px 30px #0002; animation: friend-notice-enter .35s ease-out; }
+.friend-accepted-notice__open { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; text-align: left; border: 0; background: none; color: inherit; font: inherit; font-size: 14px; font-weight: 550; padding: 0; min-height: 44px; cursor: pointer; }
+.friend-accepted-notice__open > span:not(.postage-stamp) { flex: 1; }
+.friend-accepted-notice .postage-stamp { width: 32px; height: 40px; padding: 5px; flex-shrink: 0; color: #24613e; }
+.friend-accepted-notice .postage-stamp svg { width: 15px; height: 15px; }
+.friend-accepted-notice .icon-button { flex-shrink: 0; }
+@media (prefers-reduced-motion: reduce) { .friendship-receipt { animation: none; }.friend-card[data-arriving="waiting"] { transform: none; }.friend-card[data-arriving] { transition: opacity .15s; }.friend-accepted-notice { animation: none; } }
+.friends-received-card { width: 100%; max-width: 520px; margin-bottom: 18px; }
+.friends-received-card > .friend-card { width: 100%; }
+
+.parcel-card-swipe--hero .parcel-card-swipe__clip { border-radius: 24px; }
+@keyframes search-open { from { grid-template-rows: 0fr; margin-bottom: 0; opacity: 0; } }
+@keyframes search-part { from { opacity: 0; translate: 0 -4px; } }
+
+@keyframes detail-arrive { from { opacity: .4; transform: translateX(35px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes sign-in-arrive { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes parcel-ground { 0%, 100% { transform: scale(1); opacity: .1; } 50% { transform: scale(.86); opacity: .065; } }
+@keyframes friend-stamp-land { from { opacity: 0; transform: translateY(4px) rotate(-3deg) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes friend-spark { 0% { opacity: 0; transform: scale(.6); } 45% { opacity: 1; transform: scale(1.2); } 100% { opacity: .5; transform: scale(1); } }
+@keyframes friend-private-reveal { from { opacity: .4; } to { opacity: 1; } }
+@keyframes friends-attention-breathe { 0%, 62%, 100% { opacity: 0; transform: scale(1); } 31% { opacity: .85; transform: scale(1.012, 1.09); } }
+@keyframes friends-control-breathe { 0%, 62%, 100% { scale: 1; } 31% { scale: var(--attention-scale); } }
+@keyframes friendship-stamp-land { 0%, 25% { opacity: 0; transform: translateY(-80px) scale(1.8) rotate(-23deg); } 65% { opacity: 1; transform: translateY(3px) scale(.94) rotate(-8deg); } 100% { opacity: 1; transform: translateY(0) scale(1) rotate(-9deg); } }
+@keyframes friend-notice-enter { from { opacity: 0; transform: translate(-50%, -14px); } to { opacity: 1; transform: translate(-50%, 0); } }

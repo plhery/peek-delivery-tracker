@@ -1,3 +1,4 @@
+import '../../cascade';
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent, type ReactNode, type RefObject } from 'react';
 import { useCardSwipe } from '../../components/CardSwipe';
 import { CarrierMark } from '../../components/CarrierMark';

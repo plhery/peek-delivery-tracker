@@ -1,40 +1,9 @@
-/* Shared settings hierarchy: compact groups, quiet rows, and visual appearance choices. */
-.refined-settings.sheet { width: min(100%, 430px); background: var(--canvas); padding: 24px; }
-.refined-settings .sheet__heading { margin-bottom: 23px; }
-.refined-settings .sheet__title { font-size: 25px; letter-spacing: -.8px; }
-.refined-settings .sheet__title:focus { outline: none; }
 .refined-settings .settings-profile { padding: 0; background: transparent; gap: 11px; margin-bottom: 27px; }
 .refined-settings .settings-profile__avatar { width: 37px; height: 37px; border-radius: 12px; background: var(--yellow-soft); color: var(--ochre); font-size: 12px; }
 .refined-settings .settings-profile strong { font-weight: 550; font-size: 14px; }
-.settings-group { margin-bottom: 24px; }
-.settings-group__lead { margin: 0 2px 9px; color: var(--ink-soft); font-size: 12px; line-height: 1.45; }
-.settings-group__title { color: var(--ink-soft); font-size: 10px; font-weight: 550; letter-spacing: 1.1px; text-transform: uppercase; margin: 0 0 9px 2px; }
-.settings-box { border: 1px solid var(--line); border-radius: 16px; background: var(--paper); overflow: hidden; }
-.refined-settings .settings-row { min-height: 54px; padding: 13px 14px; font-size: 13px; font-weight: 400; gap: 10px; border-radius: 0; }
-.settings-box > .settings-row + .settings-row { border-top: 1px solid var(--line); }
-.refined-settings .settings-row svg { width: 16px; height: 16px; stroke-width: 1.4; }
 .settings-chevron { color: var(--ink-soft); font-size: 19px; font-weight: 300; margin-left: auto; }
 .settings-value { max-width: 45%; margin-left: auto; color: var(--ink-soft); font-size: 11px; text-align: right; }
 .settings-value + .settings-chevron { margin-left: 0; }
-.refined-settings .settings-row > span:not(.settings-value, .settings-chevron) { min-width: 0; overflow-wrap: anywhere; }
-.settings-appearance { padding: 15px; }
-.settings-appearance legend { float: left; width: 100%; font-size: 13px; margin-bottom: 13px; }
-.settings-appearance > div { clear: both; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
-.settings-appearance button { display: flex; flex-direction: column; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 6px 9px; background: var(--canvas); color: var(--ink-soft); font-size: 11px; }
-.settings-appearance button[aria-pressed=true] { border-color: var(--green); box-shadow: inset 0 0 0 .5px var(--green); color: var(--ink); background: color-mix(in srgb,var(--green) 5%,var(--paper)); }
-.settings-mini-screen { display: grid; gap: 4px; align-content: start; width: min(100%,63px); height: 44px; border: 1px solid #cfd4c5; border-radius: 5px; padding: 7px; background: #f2f4eb; }
-.settings-mini-screen i { height: 6px; border-radius: 2px; background: #dce2d1; }
-/* The Dark and System tiles preview the kraft palette in either appearance. */
-.settings-mini-screen--dark { background: #1f1c17; border-color: #57524a; }
-.settings-mini-screen--dark i { background: #433f38; }
-.settings-mini-screen--system { background: linear-gradient(90deg,#f2f4eb 50%,#1f1c17 50%); }
-.settings-mini-screen--system i { background: linear-gradient(90deg,#dce2d1 50%,#433f38 50%); }
-.refined-settings .language-control--account { padding: 5px 13px; min-height: 54px; border-top: 1px solid var(--line); }
-/* On a narrow phone the label wraps first, down to its longest word (never cut: overflow is visible), then the value gives way. */
-.refined-settings .language-control--account > span { flex-shrink: 1000; overflow: visible; font-weight: 400; }
-.refined-settings .settings-mark { border-top: 1px solid var(--line); padding: 10px 13px; }
-.settings-mark__text { display: grid; gap: 2px; flex: 1; }
-.settings-mark__text small { color: var(--ink-soft); font-size: 11px; line-height: 1.5; }
 /* The account's delivery postcode: its name and hint, then the postcode beside its country and Save, or the ✕ that forgets it. */
 .settings-postcode { display: grid; gap: 10px; padding: 10px 13px 13px; border-top: 1px solid var(--line); font-size: 13px; }
 .settings-postcode .field__input, .settings-postcode .postcode-country { min-height: 44px; border-radius: 12px; }
@@ -44,10 +13,8 @@
 .settings-postcode__forget svg { width: 16px; height: 16px; }
 .settings-postcode__forget:disabled { opacity: .5; cursor: default; }
 .settings-postcode__note { color: var(--ink-soft); font-size: 11px; }
-.refined-settings .language-control--account select { background: transparent; color: var(--ink-soft); min-width: 0; padding-inline: 0; font-size: 12px; max-width: 76%; text-overflow: ellipsis; }
 .settings-back { display: flex; gap: 6px; align-items: center; background: transparent; color: var(--ink-soft); padding: 0; min-height: 44px; font-size: 12px; }
 .settings-back > span { font-size: 23px; font-weight: 300; }
-.settings-description { font-size: 12px; color: var(--ink-soft); margin-bottom: 24px; overflow-wrap: anywhere; }
 .settings-notice { padding: 13px 16px; border-radius: 14px; background: var(--control); font-size: 13px; margin: 0 0 18px; overflow-wrap: anywhere; }
 .settings-delete-link { display: block; min-height: 44px; padding: 12px 2px; margin-top: 8px; color: var(--ochre); font-size: 12px; background: transparent; }
 .refined-settings .settings-delete, .refined-settings .settings-reset { padding-top: 0; }
@@ -65,11 +32,6 @@
 .refined-settings .notification-preferences strong { font-weight: 400; }
 .refined-settings .notification-preferences small { font-size: 11px; line-height: 1.5; }
 .refined-settings .notification-schedule { margin: 18px 0 0; font-size: 11px; }
-/* A visitor's settings (GuestSettings): the preferences alone, and where they are kept. */
-.guest-settings .settings-group { margin-bottom: 14px; }
-.guest-settings .guest-settings__kept { margin: 0 2px; }
-@media(max-width:480px) { .refined-settings.sheet { padding: 22px 20px max(24px,env(safe-area-inset-bottom)); } }
-@media(forced-colors:active) { .settings-appearance button[aria-pressed=true] { outline: 2px solid Highlight; } }
 
 /* The delivery email: one switch that saves at once, in a box of its own under the event choice. */
 .notification-email { margin-top: 24px; }
@@ -101,10 +63,6 @@
 .notification-app-qr > span { display: grid; gap: 3px; font-size: 13px; line-height: 1.4; }
 .notification-app-qr strong { font-weight: 600; }
 .notification-app-qr > span > span { color: var(--ink-soft); }
-.settings-switch { display: block; flex: 0 0 33px; width: 33px; height: 20px; margin-left: auto; border-radius: 20px; background: var(--line); position: relative; }
-.settings-switch::after { content: ''; position: absolute; width: 16px; height: 16px; top: 2px; left: 2px; border-radius: 50%; background: white; box-shadow: 0 1px 2px #0001; }
-[aria-checked=true] > .settings-switch { background: var(--green); }
-[aria-checked=true] > .settings-switch::after { left: 15px; }
 
 /* A page's content until the server answers what it offers: a placeholder, or the failed read and its retry. */
 .offer-wait { display: grid; gap: 12px; justify-items: start; font-size: 14px; color: var(--ink-soft); }

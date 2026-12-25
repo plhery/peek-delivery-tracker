@@ -1,0 +1,42 @@
+/* The parts of the share and alerts sheets that the landing shows as well. They stand outside the page, in the deliveries app too. */
+.peeks .sheet__heading { margin-bottom: 18px; }
+.peeks .sheet__title { font-size: 24px; letter-spacing: -.7px; line-height: 1.15; overflow-wrap: anywhere; }
+.peeks .sheet__close svg { width: 18px; height: 18px; }
+.peeks-preview {
+  --tone: light-dark(var(--carrier-ink-light, #5f6a5a), var(--carrier-ink-dark, #c2baaa));
+  --tone-surface: light-dark(var(--carrier-surface-light, #eceee7), var(--carrier-surface-dark, #322f28));
+  --carrier-brand: light-dark(var(--carrier-brand-light, #20251e), var(--carrier-brand-dark, #faf6eb));
+  display: flex; align-items: center; gap: 12px; overflow: hidden; padding: 14px 16px; border-radius: 18px; background: var(--tone-surface);
+}
+/* A gift is lilac for whoever gets it, whatever carries it. */
+.peeks-preview[data-gift] { --tone: var(--lilac); --tone-surface: var(--lilac-soft); }
+.peeks-preview__text { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.peeks-preview .carrier-mark, .peeks-preview__nocarrier { margin-bottom: 6px; }
+.peeks-preview .carrier-mark__truck { width: 27px; height: 18px; flex-shrink: 0; overflow: visible; }
+.peeks-preview strong { font-size: 19px; font-weight: 650; letter-spacing: -.5px; line-height: 1.2; overflow-wrap: anywhere; }
+.peeks-preview__detail { color: var(--tone); font-size: 12.5px; font-weight: 500; }
+/* Pip, as on the page: its label while it travels, the open box once it has arrived, a ribbon for a gift. */
+.peeks-preview__pip { flex: 0 0 auto; width: 84px; margin: -10px -4px -10px 0; }
+/* He keeps still beside the switches: only his eyes blink. */
+.peeks-preview__pip .parcel-illustration__shadow, .peeks-preview__pip .parcel-illustration__body { animation: none; }
+.peeks-preview__pip .parcel-illustration__shadow { opacity: 0; }
+/* The ribbon runs where Pip smiles: until the box opens, the eyes say it all. */
+.peeks-preview__pip:not(.peeks-preview__pip--open) .parcel-illustration__pip:has(~ .parcel-illustration__ribbon) > path:last-child { opacity: 0; }
+
+/* What the link shows: real switches. */
+.peeks-switches { display: grid; gap: 7px; margin-top: 14px; }
+.peeks-switch { min-width: 0; border-radius: 14px; background: var(--paper); }
+.peeks-switch > label { position: relative; display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 13px 14px; cursor: pointer; }
+.peeks-switch[data-disabled] > label { cursor: default; }
+.peeks-switch__icon { color: var(--ink-soft); }
+.peeks-switch__icon svg { display: block; width: 18px; height: 18px; }
+.peeks-switch__text { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.peeks-switch__text strong { font-size: 13px; font-weight: 600; }
+.peeks-switch__text small { color: var(--ink-soft); font-size: 11.5px; line-height: 1.4; overflow-wrap: anywhere; }
+.peeks-switch input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+
+@media (max-width: 360px) {
+  .peeks-switch > label { gap: 10px; padding-inline: 12px; }
+  .peeks-preview { padding-inline: 14px; }
+  .peeks-preview__pip { width: 72px; }
+}

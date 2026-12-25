@@ -10,17 +10,6 @@
 .arrival--onboarding.arrival--arriving .arrival__parcel,
 .arrival--onboarding.arrival--sign-in .arrival__parcel { top: 60px; transform: translateX(-210px) scale(.78) rotate(-4deg); }
 .arrival--sign-in.arrival--opening .parcel-illustration__body { animation: parcel-unseal .96s var(--ease-out) both; }
-.auth-flow--card { background: var(--paper); border: 1px solid var(--line); border-radius: 24px; padding: 25px 22px; }
-.auth-flow--card .auth-flow__heading h1 { font-size: 28px; letter-spacing: -.8px; margin-bottom: 9px; }
-.auth-flow--card .auth-flow__heading > p { font-size: 12px; margin-bottom: 23px; }
-.auth-flow--card .auth-flow__methods { gap: 9px; }
-.auth-flow--card .auth-flow__methods > .button { min-height: 48px; font-size: 13px; border-radius: 13px; }
-/* Apple's custom button keeps its title at 43% of the button height; Google's matches it. */
-.auth-flow--card .auth-flow__methods > :is(.auth-flow__google, .auth-flow__apple) { font-size: min(20.5px, (100cqi - 74px) / 11); }
-.auth-flow--card .auth-flow__form input { min-width: 0; width: 100%; }
-.auth-flow--card .auth-flow__privacy { margin: 18px 0 0; }
-.auth-flow--card .auth-flow__privacy > svg { width: 12px; }
-.auth-flow--card .auth-flow__privacy p { font-size: 10px; }
 .arrival--onboarding .arrival__demo { font-size: 12px; margin-top: 12px; }
 @media (max-width: 760px) {
   .arrival--onboarding .arrival__header { min-height: 76px; }
@@ -31,10 +20,8 @@
   .arrival--onboarding .arrival__sign-in { padding-top: 172px; margin: 0 auto; }
   .arrival--onboarding.arrival--arriving .arrival__parcel,
   .arrival--onboarding.arrival--sign-in .arrival__parcel { top: -31px; transform: scale(.5) rotate(-4deg); }
-  .auth-flow--card { padding: 23px 20px; }
 }
 @media (max-width: 360px) {
   .arrival--onboarding { padding-left: 17px; padding-right: 17px; }
-  .auth-flow--card { padding: 21px 17px; }
   .arrival__explanation { font-size: 12px; }
 }

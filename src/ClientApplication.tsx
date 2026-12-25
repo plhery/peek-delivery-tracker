@@ -1,6 +1,5 @@
 'use client';
 
-import './cascade';
 import { startAnalytics } from './lib/analytics';
 import { catalogCode } from './lib/catalogCode';
 import { countEmailFollow } from './lib/emailFollow';

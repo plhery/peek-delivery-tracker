@@ -1,3 +1,4 @@
+import '../../cascade';
 import { useMemo, useState } from 'react';
 import { ParcelCard } from '../../components/ParcelCard';
 import { useI18n } from '../../i18n';

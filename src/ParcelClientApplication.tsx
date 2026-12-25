@@ -1,5 +1,6 @@
 'use client';
 
+import './cascade.parcel';
 import type { ComponentProps } from 'react';
 import { ClientApplication } from './ClientApplication';
 import { frontDoorCode } from './peek/frontDoorCode';

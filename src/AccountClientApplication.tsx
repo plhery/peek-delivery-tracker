@@ -1,5 +1,6 @@
 'use client';
 
+import './cascade';
 import type { ComponentProps } from 'react';
 import * as account from './AccountApplication';
 import { accountCode } from './accountCode';

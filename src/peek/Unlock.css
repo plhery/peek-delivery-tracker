@@ -1,3 +1,22 @@
+/* The sign-in card, in a sheet as beside the open parcel. */
+.auth-flow--card { background: var(--paper); border: 1px solid var(--line); border-radius: 24px; padding: 25px 22px; }
+.auth-flow--card .auth-flow__heading h1 { font-size: 28px; letter-spacing: -.8px; margin-bottom: 9px; }
+.auth-flow--card .auth-flow__heading > p { font-size: 12px; margin-bottom: 23px; }
+.auth-flow--card .auth-flow__methods { gap: 9px; }
+.auth-flow--card .auth-flow__methods > .button { min-height: 48px; font-size: 13px; border-radius: 13px; }
+/* Apple's custom button keeps its title at 43% of the button height; Google's matches it. */
+.auth-flow--card .auth-flow__methods > :is(.auth-flow__google, .auth-flow__apple) { font-size: min(20.5px, (100cqi - 74px) / 11); }
+.auth-flow--card .auth-flow__form input { min-width: 0; width: 100%; }
+.auth-flow--card .auth-flow__privacy { margin: 18px 0 0; }
+.auth-flow--card .auth-flow__privacy > svg { width: 12px; }
+.auth-flow--card .auth-flow__privacy p { font-size: 10px; }
+@media (max-width: 760px) {
+  .auth-flow--card { padding: 23px 20px; }
+}
+@media (max-width: 360px) {
+  .auth-flow--card { padding: 21px 17px; }
+}
+
 /* "Sign in to unlock this": the reason, then the sign-in card, as the keep sheet shows it. */
 .peek-unlock .sheet__heading { margin-bottom: 4px; }
 .peek-unlock__what { margin: 0 2px 18px; color: var(--ink-soft); font-size: 13px; line-height: 1.5; }

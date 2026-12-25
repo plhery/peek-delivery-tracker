@@ -1,29 +1,5 @@
-/* The passport's paper seals, the line a delivered card carries for a new one, and the dot on the tab. Timings and
-   curves are the ones the iPhone and Android apps use: drop falls faster and faster, settle is quick then soft, move
-   is in-out. */
-.tone-rose { --tone: var(--rose); --tone-surface: var(--rose-soft); }
-:root { --passport-drop: cubic-bezier(.5,0,.9,.4); --passport-settle: cubic-bezier(.2,.8,.3,1); --passport-move: cubic-bezier(.3,0,.2,1); }
-
-.passport-seal { overflow: visible; }
-.passport-seal__numeral { font-size: 20px; font-weight: 300; font-variant-numeric: tabular-nums; }
-.passport-seal .passport-postmark { position: absolute; right: -11px; bottom: -3px; width: 27px; height: 27px; stroke-width: 1.05; opacity: .34; }
-.passport-postmark__outer { transform: rotate(-150deg); transform-origin: 16px 16px; }
-.passport-seal--cover .passport-postmark { right: -9px; bottom: 3px; width: 33px; height: 33px; }
-.passport-seal--mini { width: 24px; height: 30px; padding: 3px; }
-.passport-seal--mini svg { width: 14px; height: 14px; stroke-width: 1.4; }
-.passport-seal--mini .passport-seal__numeral { font-size: 10px; font-weight: 500; }
-
-/* A new seal is pressed in, then postmarked. */
-.passport-seal--press { animation: passport-press 480ms var(--press-delay) both, passport-ink-in 100ms var(--press-delay) linear both; }
-.passport-seal--press .passport-postmark__outer { stroke-dasharray: 1; animation: passport-ring 320ms calc(var(--press-delay) + 276ms) var(--passport-move) both; }
-.passport-seal--press .passport-postmark__inner { animation: passport-ink-in 160ms calc(var(--press-delay) + 436ms) linear both; }
-@keyframes passport-press {
-  0% { scale: 1.5; rotate: -8deg; animation-timing-function: var(--passport-drop); }
-  45% { scale: .94; rotate: 0deg; animation-timing-function: var(--passport-settle); }
-  100% { scale: 1; rotate: 0deg; }
-}
-@keyframes passport-ink-in { from { opacity: 0; } }
-@keyframes passport-ring { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+/* The pages: labels with a sliding pill, then one track of paper sheets, the neighbour's edge showing. */
+:root { --passport-flip: cubic-bezier(.22,.8,.2,1); }
 @keyframes passport-pop { from { opacity: 0; scale: .6; } }
 @keyframes passport-rise { from { opacity: 0; translate: 0 8px; } }
 
@@ -44,16 +20,6 @@
 .passport-news-line__country { display: grid; flex: none; place-items: center; width: 30px; height: 30px; color: var(--tone); font-size: 10px; font-weight: 700; letter-spacing: .3px; border: 1.4px solid currentColor; border-radius: 50%; }
 @keyframes passport-line-open { from { max-height: 18px; } to { max-height: 96px; } }
 
-/* The dot on the Passport tab, a little after the line, so the eye goes from the card to the tab. */
-.app__navigation-dot { position: absolute; top: 6px; left: 26px; width: 7px; height: 7px; background: var(--orange); border: 1.5px solid var(--control); border-radius: 50%; box-sizing: content-box; animation: passport-dot 320ms 750ms both; }
-@keyframes passport-dot {
-  0% { scale: 0; opacity: 0; animation-timing-function: var(--passport-move); }
-  37% { opacity: 1; }
-  59% { scale: 1.25; opacity: 1; animation-timing-function: var(--passport-settle); }
-  100% { scale: 1; opacity: 1; }
-}
-@media (max-width: 760px) { .app__navigation-dot { top: 5px; left: calc(50% + 5px); border-color: var(--paper); } }
-
 /* "Your 2026 in parcels": a quiet row, then the picture in a sheet with what to do with it. */
 .passport-year__open { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; padding: 12px 16px; background: var(--control); color: var(--ink); font-size: 13px; font-weight: 600; border-radius: 14px; transition: scale .2s var(--spring); }
 .passport-year__open:active { scale: .98; }
@@ -64,9 +30,6 @@
 .passport-year__picture img, .passport-year__picture .skeleton { display: block; width: 100%; height: 100%; min-height: 0; border-radius: 14px; }
 .passport-year__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .passport-year__actions > * { flex: 1 1 120px; }
-
-/* The pages: labels with a sliding pill, then one track of paper sheets, the neighbour's edge showing. */
-:root { --passport-flip: cubic-bezier(.22,.8,.2,1); }
 .passport-pages { display: flex; flex-direction: column; gap: 14px; }
 .passport-pages__tabs { position: relative; display: grid; grid-template-columns: repeat(var(--tabs), minmax(0, 1fr)); border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line); }
 .passport-pages__pill { position: absolute; inset: 0 auto 0 0; width: calc(100% / var(--tabs)); border-radius: 999px; background: var(--yellow-soft); translate: calc(var(--tab) * 100%) 0; transition: translate 240ms var(--passport-move); }
@@ -145,8 +108,6 @@
   .country-ink--new .country-ink__name, .country-ink--new .country-ink__count { animation: none; }
   .passport-change__old { display: none; }
   .passport-change__new { animation: none; }
-  .passport-seal--press, .passport-seal--press .passport-postmark__outer, .passport-seal--press .passport-postmark__inner,
   .passport-new-pill, .passport-news-line > :first-child, .passport-news-line__text { animation: none; }
   .passport-news-line { animation: passport-ink-in 200ms linear both; }
-  .app__navigation-dot { animation: passport-ink-in 150ms linear both; }
 }

@@ -1670,9 +1670,13 @@ stands it stays: a later answer that only the catalog can draw waits for it behi
 once its code is here, which an owner's page fetches after the catalog. The page links the search and help pages of the carriers with
 a page on Peek from a short list too, and fetches every carrier's for any other one, before it takes over
 ([`carrierPagesCode.ts`](../src/lib/carrierPagesCode.ts)). The front door, where leaving the parcel leads, comes
-after the page ([`frontDoorCode.ts`](../src/peek/frontDoorCode.ts)); the landing's addresses bring it along. Every page
-of the app loads all the stylesheets, in one order, from [`cascade.ts`](../src/cascade.ts)
-alone: a screen that imported one as well would split them into more files on every page. A
+after the page ([`frontDoorCode.ts`](../src/peek/frontDoorCode.ts)); the landing's addresses bring it along. The browser
+draws a page once the stylesheets its HTML names are in, so an address names only those of what it draws first: the base
+styles every page of the site has ([`styles.css`](../src/styles.css)), then the landing's
+([`cascade.door.ts`](../src/cascade.door.ts)) or a parcel's page's
+([`cascade.parcel.ts`](../src/cascade.parcel.ts)). Code fetched later brings the whole list,
+[`cascade.ts`](../src/cascade.ts), in one order: a component never imports a listed stylesheet itself, and
+[`cascade.test.ts`](../src/cascade.test.ts) names a rule that stands in too late a stylesheet. A
 guide is drawn by the server alone, with the site's base styles and its own
 [`guides.css`](../src/guides/guides.css): the only script it adds to the page's own is its
 usage count. A carrier's page is drawn the same way, and adds one more: its tracking box,

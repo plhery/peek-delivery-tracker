@@ -15,7 +15,7 @@
 .detail--postcard .detail__carrier .carrier-mark__truck { width: 27px; height: 18px; }
 /* Handed from one carrier to another, the card carries both marks: the delivering carrier's under the first, in its own
    colours. The shop the parcel came from stands in its pill beside the first mark, centred on it, where the buttons
-   leave it room (styles.css), else under the marks, 7px under the last as the second mark is under the first (the
+   leave it room (Screens.css), else under the marks, 7px under the last as the second mark is under the first (the
    button's 36px already hold 5 of them). The first mark and the buttons beside it stay where they are on any other
    card. */
 .detail--postcard .detail__hero--stacked .detail__hero-meta { align-items: flex-start; }

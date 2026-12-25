@@ -1787,17 +1787,18 @@ export class SupabaseServiceClient extends SupabaseClient {
   }
 
   /**
-   * Scheduled sync candidates, with their stored event identities: every
-   * account's open parcels, archived ones included. One-off parcels come from
-   * listFollowedOneOffPackages and listUnfiledOneOffPackages.
+   * Scheduled sync candidates: every account's open parcels, archived ones included. One-off parcels come from
+   * listFollowedOneOffPackages and listUnfiledOneOffPackages. All three lists come without what the sync loaders
+   * read besides the columns (SYNC_EXTRAS): every run reads thousands of parcels to check a few dozen. listSyncCandidates
+   * reads with them the ones the run takes, and those whose cadence reads their stored rows.
    */
   override async listActivePackages(): Promise<JsonObject[]> {
-    return await this.activePackages(`${ACTIVE_PACKAGE_SELECT},${SYNC_EXTRAS}`, [['one_off', 'is.false']]);
+    return await this.activePackages(ACTIVE_PACKAGE_SELECT, [['one_off', 'is.false']]);
   }
 
   /**
-   * The account's open parcels, unarchived, in the shape of listActivePackages without the stored rows: those an
-   * opening of its apps may bring a check forward for (openingChecks.ts), whose check reads the parcel again whole.
+   * The account's open parcels, unarchived, in the shape of listActivePackages: those an opening of its apps may
+   * bring a check forward for (openingChecks.ts), whose check reads the parcel again whole.
    */
   async listOpenAccountPackages(userId: string): Promise<JsonObject[]> {
     return await this.activePackages(ACTIVE_PACKAGE_SELECT,
@@ -1843,7 +1844,7 @@ export class SupabaseServiceClient extends SupabaseClient {
    * listActivePackages.
    */
   async listFollowedOneOffPackages(openedSince: Date): Promise<JsonObject[]> {
-    return await this.everyCandidate('/rest/v1/rpc/followed_one_off_packages', [['select', `${ACTIVE_PACKAGE_SELECT},${SYNC_EXTRAS}`]], {
+    return await this.everyCandidate('/rest/v1/rpc/followed_one_off_packages', [['select', ACTIVE_PACKAGE_SELECT]], {
       method: 'POST', body: { p_opened_since: openedSince.toISOString() },
     });
   }
@@ -1852,10 +1853,7 @@ export class SupabaseServiceClient extends SupabaseClient {
    * The open, unarchived one-off parcels filed under one of `carriers` (no
    * carrier, or one with no adapter of its own) and added since `addedSince`,
    * followed or not, the least recently checked first, in the shape of
-   * listActivePackages without what the sync loaders read besides the columns
-   * (SYNC_EXTRAS): thousands of them, most of which have left the schedule, and
-   * the cadence of one nobody follows reads none of it. listSyncCandidates reads
-   * the ones a run takes with it. The carriers go in the body: hundreds of them in
+   * listActivePackages. The carriers go in the body: hundreds of them in
    * the URL pass the gateway's limit on its length.
    */
   async listUnfiledOneOffPackages(addedSince: Date, carriers: readonly string[]): Promise<JsonObject[]> {
@@ -1865,9 +1863,9 @@ export class SupabaseServiceClient extends SupabaseClient {
   }
 
   /**
-   * These parcels by id, in the shape of listActivePackages: the ones a scheduled
-   * run takes from listUnfiledOneOffPackages, with their stored event identities.
-   * One deleted since is left out.
+   * These parcels by id, in the shape of listActivePackages with what the sync loaders read besides the columns
+   * (SYNC_EXTRAS), their stored event identities among it: the ones a scheduled run takes from its lists, and those
+   * whose cadence reads their stored rows. One deleted since is left out.
    */
   async listSyncCandidates(ids: readonly string[]): Promise<JsonObject[]> {
     const found: JsonObject[] = [];

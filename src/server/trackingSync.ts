@@ -1341,6 +1341,20 @@ export function checksStopped(parcel: JsonObject, now: Date): boolean {
   return servedWrittenAhead(parcel) !== null && writtenDeliveryChecksStop(parcel, storedEventIdentities(parcel), now.getTime()) !== null;
 }
 
+/**
+ * Whether the schedule reads the stored rows of a parcel, which a run lists without them: a round's, for its news and
+ * its clock (`quietFor`, `carrierClock`); an expected day's, where a scan names the clock it is on (`knownCarrierClock`);
+ * and those of a delivery written in advance that would stop its checks (`checksStopped`), which a real scan among them
+ * keeps going. A rule that comes to read them belongs here.
+ */
+function scheduleReadsRows(parcel: JsonObject, now: Date): boolean {
+  if (parcel.current_stage === 'out_for_delivery' || checksStopped(parcel, now)) return true;
+  if (typeof parcel.expected_delivery !== 'string' || !parcel.expected_delivery.trim()) return false;
+  const active = isRecord(parcel.carrier_data) ? parcel.carrier_data.active_tracking_carrier : undefined;
+  const carrier = deliveringCarrier(parcel);
+  return pageClock(carrier) || (typeof active === 'string' && active !== carrier);
+}
+
 /** Whether the parcel's cadence checks it now (scheduledSyncDue). */
 function cadenceDue(
   parcel: JsonObject,
@@ -2783,7 +2797,10 @@ export class TrackingSyncService {
       const [unwatched, waitedFor, { active, shared }, lookupLists, releaseJobs] = await allRead([
         this.unwatchedPackages(now, context.signal),
         this.waitingPackages(now, context.signal),
-        this.client.listActivePackages().then(async (active) => ({ active, shared: await this.sharedAlertPackages(active, context.signal) })),
+        this.client.listActivePackages().then(async (listed) => {
+          const [active, shared] = await allRead([this.withScheduleRows(listed, now), this.sharedAlertPackages(listed, context.signal)]);
+          return { active, shared };
+        }),
         this.readOneOffPackages(now, context.signal),
         this.releaseChecks(now, context.signal),
       ]);
@@ -2845,7 +2862,7 @@ export class TrackingSyncService {
       const releases = [...releaseJobs.keys()].filter((parcel) => !dueIds.has(String(parcel.id))).slice(0, MAX_RELEASE_CHECKS_PER_SYNC);
       const lookupShare = MAX_ONE_OFF_PACKAGES_PER_SYNC - releases.length;
       const oneOff = await this.oneOffPackages(lookupLists, due(true), due(true, true), now, lookupShare,
-        late, dueSince, context.signal, admit);
+        late, dueSince, admit);
       if (!admitted) admit([], lookupShare);
       if (lookupLists.failed.size === 0) this.#lastDue = { at: now.getTime(), since: dueSince };
       if (limitLeft) summary.limit_left = limitLeft;
@@ -2853,20 +2870,31 @@ export class TrackingSyncService {
         summary.lookups_due = oneOff.backlog.due;
         summary.lookup_overdue_s = Math.round(oneOff.backlog.overdueMs / 1_000);
       }
+      const followed = new Set(lookupLists.followed.map((parcel) => String(parcel.id)));
+      const owners = [...shares.filter((parcel) => !rechecks.has(parcel)),
+        ...shares.filter((parcel) => rechecks.has(parcel)).slice(0, MAX_UNSEEN_RECHECKS_PER_SYNC)];
+      // The lists come without the stored rows: the parcels the run takes are read again with them. Without the
+      // lookups' the accounts' are still checked, as without their lists.
+      const [ownersRead, lookupsRead] = await allRead([
+        this.withStoredRows(owners, (parcel) => due(false)(parcel, now)),
+        this.readList('read_one_off_packages', () => this.withStoredRows([...oneOff.parcels, ...oneOff.spare],
+          (parcel) => due(true, !followed.has(String(parcel.id)))(parcel, now)), lookupLists.failed, context.signal),
+      ]);
+      const readAgain = new Set([...ownersRead, ...lookupsRead]);
+      const takenLookups = oneOff.parcels.filter((parcel) => readAgain.has(parcel));
       // The run's out-for-delivery checks, due on the last mile's 2 or 5 minutes: a check queued ahead of
       // the run waits for them. A lookup nobody follows any more is never on the last mile.
-      const followed = new Set(lookupLists.followed.map((parcel) => String(parcel.id)));
-      const lastMile = new Set([...shares.filter((parcel) => schedule(false)(parcel, now) === 'last_mile'),
-        ...oneOff.parcels.filter((parcel) => followed.has(String(parcel.id)) && schedule(true)(parcel, now) === 'last_mile')]);
+      const lastMile = new Set([...ownersRead.filter((parcel) => schedule(false)(parcel, now) === 'last_mile'),
+        ...takenLookups.filter((parcel) => followed.has(String(parcel.id)) && schedule(true)(parcel, now) === 'last_mile')]);
       // A release's re-check of a lookup the run takes anyway is that lookup's own check. The others go first among the
       // lookups, but for those out for delivery: no account's parcel starts later for them.
-      const taken = new Set(oneOff.parcels.map((parcel) => String(parcel.id)));
+      const taken = new Set(takenLookups.map((parcel) => String(parcel.id)));
       const released = new Set(releases.filter((parcel) => !taken.has(String(parcel.id))));
       const releasedIds = new Set([...released].map((parcel) => String(parcel.id)));
-      const parcels = inPlacesOf(urgentFirst([...latestFirst([...shares.filter((parcel) => !rechecks.has(parcel)), ...oneOff.parcels], late),
-        ...shares.filter((parcel) => rechecks.has(parcel)).slice(0, MAX_UNSEEN_RECHECKS_PER_SYNC)], now),
+      const parcels = inPlacesOf(urgentFirst([...latestFirst([...ownersRead.filter((parcel) => !rechecks.has(parcel)), ...takenLookups], late),
+        ...ownersRead.filter((parcel) => rechecks.has(parcel))], now),
       [...released], (parcel) => parcel.one_off === true && !lastMile.has(parcel));
-      const spare = oneOff.spare.filter((parcel) => !releasedIds.has(String(parcel.id)));
+      const spare = oneOff.spare.filter((parcel) => readAgain.has(parcel) && !releasedIds.has(String(parcel.id)));
       // Copies of one number, in several accounts or followed without one, share their lookups, with
       // those of the run that stopped for another check before this one, while its time lasts.
       const lookups = new SharedLookups([...parcels, ...spare], earlier && performance.now() < earlier.until ? earlier : undefined);
@@ -3324,10 +3352,8 @@ export class TrackingSyncService {
     limit: number,
     late: Map<string, number>,
     dueSince: Map<string, number>,
-    signal?: AbortSignal,
     admit: (parcels: JsonObject[], limit: number) => JsonObject[] = (parcels) => parcels,
   ): Promise<{ parcels: JsonObject[]; spare: JsonObject[]; left: number; backlog?: { due: number; overdueMs: number } }> {
-    const list = (operation: string, read: () => Promise<JsonObject[]>) => this.readList(operation, read, failed, signal);
     const listed = new Set(followed.map((parcel) => String(parcel.id)));
     const unfollowed = new Set(await keptInTurns(unfiled, (parcel) => !listed.has(String(parcel.id)) && unfollowedDue(parcel, now)));
     const followedNow = await keptInTurns(followed, (parcel) => followedDue(parcel, now));
@@ -3344,17 +3370,7 @@ export class TrackingSyncService {
     const due = admit(latestFirst([...followedNow, ...unfollowed], late), limit);
     const taken = due.slice(0, limit);
     const past = due.slice(limit).filter((parcel) => refreshLimit(parcel) === undefined).slice(0, MAX_SPARE_LOOKUPS_PER_SYNC);
-    // The unfiled list comes without the stored rows, which the cadence of a lookup nobody follows
-    // does not read: the ones taken are read again with them, and checked if still due.
-    const ids = [...taken, ...past].filter((parcel) => unfollowed.has(parcel)).map((parcel) => String(parcel.id));
-    const read = new Map((ids.length ? await list('read_unfiled_one_off_packages', () => this.client.listSyncCandidates(ids)) : [])
-      .map((parcel) => [String(parcel.id), parcel]));
-    const current = (parcels: JsonObject[]) => parcels.flatMap((parcel) => {
-      if (!unfollowed.has(parcel)) return [parcel];
-      const stored = read.get(String(parcel.id));
-      return stored && unfollowedDue(stored, now) ? [stored] : [];
-    });
-    return { left: due.length - taken.length, parcels: current(taken), spare: current(past),
+    return { left: due.length - taken.length, parcels: taken, spare: past,
       ...followedRead ? { backlog: { due: followedNow.length, overdueMs: overdue } } : {} };
   }
 
@@ -3362,12 +3378,41 @@ export class TrackingSyncService {
   private async readOneOffPackages(now: Date, signal?: AbortSignal): Promise<OneOffLists> {
     const failed = new Set<string>();
     const [followed, unfiled] = await Promise.all([
-      this.readList('list_one_off_packages',
-        () => this.client.listFollowedOneOffPackages(new Date(now.getTime() - ONE_OFF_FOLLOWED_MS)), failed, signal),
+      this.readList('list_one_off_packages', async () => await this.withScheduleRows(
+        await this.client.listFollowedOneOffPackages(new Date(now.getTime() - ONE_OFF_FOLLOWED_MS)), now), failed, signal),
       this.readList('list_unfiled_one_off_packages',
         () => this.client.listUnfiledOneOffPackages(new Date(now.getTime() - REDETECTION_WINDOW_MS), PROVIDER_TRACKED_CARRIERS), failed, signal),
     ]);
     return { followed, unfiled, failed };
+  }
+
+  /**
+   * The listed parcels, those whose schedule reads their stored rows (`scheduleReadsRows`) as the database now holds them
+   * with these: the lists come without, thousands of parcels of which it reads the rows of a few hundred.
+   */
+  private async withScheduleRows(listed: JsonObject[], now: Date): Promise<JsonObject[]> {
+    const reading = await keptInTurns(listed, (parcel) => scheduleReadsRows(parcel, now));
+    if (!reading.length) return listed;
+    const stored = await this.storedParcels(reading);
+    return listed.map((parcel) => stored.get(String(parcel.id)) ?? parcel);
+  }
+
+  /** The parcels as the database now holds them with their stored rows, by id: one deleted or merged into its twin is left out. */
+  private async storedParcels(parcels: readonly JsonObject[]): Promise<Map<string, JsonObject>> {
+    if (!parcels.length) return new Map();
+    return new Map((await this.client.listSyncCandidates(parcels.map((parcel) => String(parcel.id)))).map((parcel) => [String(parcel.id), parcel]));
+  }
+
+  /**
+   * Those of the parcels a run takes that are still due, each now as the database holds it with its stored rows: one
+   * deleted, merged into its twin or checked since the run listed it is left out.
+   */
+  private async withStoredRows(parcels: readonly JsonObject[], stillDue: (parcel: JsonObject) => boolean): Promise<JsonObject[]> {
+    const stored = await this.storedParcels(parcels);
+    return parcels.filter((parcel) => {
+      const current = stored.get(String(parcel.id));
+      return current !== undefined && (current.last_synced_at ?? null) === (parcel.last_synced_at ?? null) && stillDue(Object.assign(parcel, current));
+    });
   }
 
   /** A list of parcels the run reads, empty when it cannot be read, whose operation `failed` then names. */

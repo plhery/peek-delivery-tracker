@@ -212,6 +212,8 @@ describe('guarded tracking writes', () => {
     // number the phone read on a shop's page (shopImport/readings.ts).
     expect(select(serviceRequest, 0).endsWith(`,owner_locale,verify_until,verify_context,shop_number,${identities}`)).toBe(true);
     expect(select(serviceRequest, 1).endsWith(`,owner_locale,verify_until,verify_context,shop_number,${identities}`)).toBe(true);
+    // The parcels a scheduled run lists come without them.
+    expect(select(serviceRequest, 2)).not.toMatch(/owner_locale|verify|shop_number|tracking_events/);
     // The API's package shape reads provider_event_id only to tell Peek's own rows, the stage source and its mark only to
     // tell a notice, and the stored times only to name a scan's day, which eventPlaces.ts serves without them, and never when
     // the parcel joined its account. When a scan was stored only dates the parcel's news, and with the time a carrier
@@ -405,7 +407,7 @@ describe('one-off parcels and their links', () => {
     }
   });
 
-  it('reads the unfiled lookups a run takes again by id, with their stored event identities', async () => {
+  it('reads the parcels a run takes again by id, with the columns of its lists and their stored event identities', async () => {
     const client = service();
     const request = vi.spyOn(client, 'request').mockResolvedValue([{ id: 'lookup' }]);
     const ids = Array.from({ length: 150 }, (_, index) => `lookup-${index}`);
@@ -413,7 +415,8 @@ describe('one-off parcels and their links', () => {
     expect(request.mock.calls.map(([path]) => params(path).get('id')))
       .toEqual([`in.(${ids.slice(0, 100).join(',')})`, `in.(${ids.slice(100).join(',')})`]);
     await client.listActivePackages();
-    expect(params(request.mock.calls[0][0]).get('select')).toBe(params(request.mock.calls[2][0]).get('select'));
+    expect(params(request.mock.calls[0][0]).get('select')!.startsWith(
+      `${params(request.mock.calls[2][0]).get('select')},owner_locale,verify_until,verify_context,shop_number,${STORED_EVENT_IDENTITIES}:`)).toBe(true);
     await expect(client.listSyncCandidates([])).resolves.toEqual([]);
     expect(request).toHaveBeenCalledTimes(4);
   });
@@ -450,7 +453,7 @@ describe('one-off parcels and their links', () => {
     vi.useRealTimers();
   });
 
-  it('lists the new one-off parcels filed under the given carriers in the shape of the other candidates, without their events', async () => {
+  it('lists the new one-off parcels filed under the given carriers in the shape of the other candidates', async () => {
     const client = service();
     const request = vi.spyOn(client, 'request').mockResolvedValueOnce([{ id: 'unfiled', one_off: true }]).mockResolvedValue([]);
     await expect(client.listUnfiledOneOffPackages(new Date('2026-09-21T10:00:00Z'), ['unknown', 'intl-post', 'z-leading']))
@@ -460,11 +463,7 @@ describe('one-off parcels and their links', () => {
     expect(path).toMatch(/^\/rest\/v1\/rpc\/unfiled_one_off_packages\?/);
     expect(options).toEqual({ method: 'POST',
       body: { p_added_since: '2026-09-21T10:00:00.000Z', p_carriers: ['unknown', 'intl-post', 'z-leading'], p_after: null, p_limit: 1000 } });
-    // The other candidates' columns, without what the sync loaders read besides them.
-    expect(params(request.mock.calls[2][0]).get('select')!.startsWith(
-      `${params(path).get('select')},owner_locale,verify_until,verify_context,shop_number,${STORED_EVENT_IDENTITIES}:`))
-      .toBe(true);
-    expect(params(path).get('select')).not.toContain(STORED_EVENT_IDENTITIES);
+    expect(params(path).get('select')).toBe(params(request.mock.calls[2][0]).get('select'));
     expect(params(path).get('order')).toBe('id.asc');
   });
 

@@ -4,6 +4,7 @@ import type { CarrierResult } from 'universal-parcel-scraper';
 import type { SupabaseServiceClient } from './supabase';
 import { TrackingSyncService } from './trackingSync';
 import type { JsonObject } from './types';
+import { withListedParcels } from '../test/listedParcels';
 
 vi.mock(import('universal-parcel-scraper'), async (importOriginal) => ({ ...await importOriginal() }));
 afterEach(() => vi.restoreAllMocks());
@@ -15,14 +16,13 @@ function client(packages: JsonObject[]) {
   // acquire_tracking_provider: one call at a time per provider; a held lease answers no token
   // and retry_at = lease_until (90 s), as the SQL function does.
   const leases = new Set<string>();
-  return {
+  return withListedParcels({
     listActivePackages: vi.fn().mockResolvedValue(packages),
     getPackage: vi.fn(async (id: string) => packages.find((parcel) => parcel.id === id) ?? null),
     syncJobQueuedAhead: vi.fn().mockResolvedValue(null),
     listFollowedOneOffPackages: vi.fn().mockResolvedValue([]),
     waitingReleaseChecks: vi.fn().mockResolvedValue([]), finishReleaseChecks: vi.fn().mockResolvedValue(undefined),
     listUnfiledOneOffPackages: vi.fn().mockResolvedValue([]),
-    listSyncCandidates: vi.fn().mockResolvedValue([]),
     listUnwatchedPackageIds: vi.fn().mockResolvedValue([]),
     listWaitingPackages: vi.fn().mockResolvedValue(new Map()),
     sharedAlertPackageIds: vi.fn().mockResolvedValue(new Set()),
@@ -46,7 +46,7 @@ function client(packages: JsonObject[]) {
       return { token: `lease-${source}`, retry_at: new Date(at().getTime() + 90_000).toISOString() };
     }),
     finishTrackingProvider: vi.fn(async (source: string) => { leases.delete(source); }),
-  };
+  });
 }
 
 const parcel = (id: string, user: string, carrier: string, number: string): JsonObject => ({

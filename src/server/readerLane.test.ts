@@ -5,6 +5,7 @@ import { CheckHolds } from './checkHolds';
 import { SCHEDULED_SYNC_PRIORITY, type SupabaseServiceClient } from './supabase';
 import { MAX_ONE_OFF_PACKAGES_PER_SYNC, TrackingSyncService } from './trackingSync';
 import type { JsonObject } from './types';
+import { withListedParcels } from '../test/listedParcels';
 
 // Readers' checks run beside the scheduled run, in a lane of their own, and share with it what keeps one number asked
 // once at a time, each carrier's pace and the browser slots.
@@ -13,14 +14,13 @@ const at = () => new Date('2026-09-04T10:00:00Z');
 afterEach(() => { vi.restoreAllMocks(); vi.useRealTimers(); });
 
 function client(packages: JsonObject[]) {
-  return {
+  return withListedParcels({
     listActivePackages: vi.fn().mockResolvedValue(packages),
     getPackage: vi.fn(async (id: string) => packages.find((parcel) => parcel.id === id) ?? null),
     syncJobQueuedAhead: vi.fn().mockResolvedValue(null),
     listFollowedOneOffPackages: vi.fn().mockResolvedValue([]),
     waitingReleaseChecks: vi.fn().mockResolvedValue([]), finishReleaseChecks: vi.fn().mockResolvedValue(undefined),
     listUnfiledOneOffPackages: vi.fn().mockResolvedValue([]),
-    listSyncCandidates: vi.fn().mockResolvedValue([]),
     listUnwatchedPackageIds: vi.fn().mockResolvedValue([]),
     listWaitingPackages: vi.fn().mockResolvedValue(new Map()),
     sharedAlertPackageIds: vi.fn().mockResolvedValue(new Set()),
@@ -38,7 +38,7 @@ function client(packages: JsonObject[]) {
     recordTrackingStatusObservations: vi.fn().mockResolvedValue(undefined),
     closeTrackingStatusObservations: vi.fn().mockResolvedValue(1),
     applyTrackingSync: vi.fn().mockResolvedValue(true),
-  };
+  });
 }
 
 const parcel = (id: string, user: string, carrier: string, number: string, data?: JsonObject): JsonObject => ({

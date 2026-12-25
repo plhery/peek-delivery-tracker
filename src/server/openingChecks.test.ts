@@ -4,6 +4,7 @@ import type { SupabaseServiceClient } from './supabase';
 import { askedFor, scheduledCheck } from './trackingAudit';
 import { accountOnScreen, isAccountOpenedSyncDue, openingChecks, TrackingSyncService } from './trackingSync';
 import type { JsonObject } from './types';
+import { withListedParcels } from '../test/listedParcels';
 
 // Synthetic parcels only. An account whose apps open after a while away gets the checks the schedule then owes its
 // parcels out for delivery or expected today brought forward, and the run counts each as its own next check.
@@ -60,14 +61,13 @@ describe('a check an opening brought forward', () => {
   });
 
   function fake(rows: JsonObject[]) {
-    return {
+    return withListedParcels({
       listActivePackages: vi.fn(async () => rows),
       getPackage: vi.fn(async (id: string) => rows.find((row) => row.id === id) ?? null),
       syncJobQueuedAhead: vi.fn().mockResolvedValue(null),
       listFollowedOneOffPackages: vi.fn().mockResolvedValue([]),
       waitingReleaseChecks: vi.fn().mockResolvedValue([]), finishReleaseChecks: vi.fn().mockResolvedValue(undefined),
       listUnfiledOneOffPackages: vi.fn().mockResolvedValue([]),
-      listSyncCandidates: vi.fn().mockResolvedValue([]),
       listUnwatchedPackageIds: vi.fn().mockResolvedValue([]),
       listWaitingPackages: vi.fn(async () => new Map(rows.map((row) => [String(row.id), 'on_screen']))),
       sharedAlertPackageIds: vi.fn().mockResolvedValue(new Set()),
@@ -89,7 +89,7 @@ describe('a check an opening brought forward', () => {
         Object.assign(rows.find((stored) => stored.id === row.id)!, values);
         return true;
       }),
-    };
+    });
   }
 
   /** One account's parcel expected today, checked at 09:40; an opening at 10:09:30, and the runs at 10:10 and 10:20. */

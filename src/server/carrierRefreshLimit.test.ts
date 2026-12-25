@@ -4,19 +4,19 @@ import { NoHistoryError, type CarrierResult } from 'universal-parcel-scraper';
 import type { SupabaseServiceClient } from './supabase';
 import { isRefreshDue, isTrackingSyncDue, refreshDueAt, refreshHold, TrackingSyncService, trackingSyncDueAt } from './trackingSync';
 import type { JsonObject } from './types';
+import { withListedParcels } from '../test/listedParcels';
 
 // A carrier's catalog limit (tracking.refresh.minMinutes) counts from the parcel's last check, whether or not
 // it also sets a wait after a failure: a check late in one clock hour is not followed by another as the next starts.
 
 function client(packages: JsonObject[], lookups: JsonObject[] = []) {
-  return {
+  return withListedParcels({
     listActivePackages: vi.fn().mockResolvedValue(packages),
     getPackage: vi.fn(async (id: string) => [...packages, ...lookups].find((parcel) => parcel.id === id) ?? null),
     syncJobQueuedAhead: vi.fn().mockResolvedValue(null),
     listFollowedOneOffPackages: vi.fn().mockResolvedValue(lookups),
     waitingReleaseChecks: vi.fn().mockResolvedValue([]), finishReleaseChecks: vi.fn().mockResolvedValue(undefined),
     listUnfiledOneOffPackages: vi.fn().mockResolvedValue([]),
-    listSyncCandidates: vi.fn().mockResolvedValue([]),
     listUnwatchedPackageIds: vi.fn().mockResolvedValue([]),
     listWaitingPackages: vi.fn().mockResolvedValue(new Map()),
     sharedAlertPackageIds: vi.fn().mockResolvedValue(new Set()),
@@ -34,7 +34,7 @@ function client(packages: JsonObject[], lookups: JsonObject[] = []) {
     recordTrackingStatusObservations: vi.fn().mockResolvedValue(undefined),
     closeTrackingStatusObservations: vi.fn().mockResolvedValue(1),
     applyTrackingSync: vi.fn().mockResolvedValue(true),
-  };
+  });
 }
 
 // Checked late in the 10:00 hour (a backlog), then a run at 11:00:30, 10.5 minutes later.

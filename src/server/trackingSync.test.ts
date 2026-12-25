@@ -10,6 +10,7 @@ import { idlePollDelay, secondsUntilNextSync, syncWindowStart, workerPollDelay }
 import { deployedVersion } from './reviewQueues';
 import { normalizeCarrierResult, type CarrierResult } from 'universal-parcel-scraper';
 import { STORED_EVENT_IDENTITIES, SupabaseError, SupabaseServiceClient, type WaitingReleaseCheck } from './supabase';
+import { withListedParcels } from '../test/listedParcels';
 import { postgrestTables } from '../test/postgrest';
 import { AdapterRegistry, type AdapterEnvironment } from 'universal-parcel-scraper/node';
 import type { StepRecorder } from 'universal-parcel-scraper/node';
@@ -1860,18 +1861,12 @@ describe('status observation collection', () => {
 });
 
 function fakeClient(packages: JsonObject[] = []) {
-  const listUnfiledOneOffPackages = vi.fn().mockResolvedValue([]);
-  const client = {
+  const client = withListedParcels({
     listActivePackages: vi.fn().mockResolvedValue(packages),
     getPackage: vi.fn(async (id: string): Promise<JsonObject | null> => packages.find((parcel) => parcel.id === id) ?? null),
     syncJobQueuedAhead: vi.fn().mockResolvedValue(null),
     listFollowedOneOffPackages: vi.fn().mockResolvedValue([]),
-    listUnfiledOneOffPackages,
-    // The unfiled lookups a run takes, read again by id as the unfiled list gave them.
-    listSyncCandidates: vi.fn(async (ids: string[]): Promise<JsonObject[]> => {
-      const listed: JsonObject[] = await listUnfiledOneOffPackages.mock.results.at(-1)?.value ?? [];
-      return listed.filter((parcel) => ids.includes(String(parcel.id)));
-    }),
+    listUnfiledOneOffPackages: vi.fn().mockResolvedValue([]),
     waitingReleaseChecks: vi.fn().mockResolvedValue([]),
     finishReleaseChecks: vi.fn().mockResolvedValue(undefined),
     listUnwatchedPackageIds: vi.fn().mockResolvedValue([]),
@@ -1890,7 +1885,7 @@ function fakeClient(packages: JsonObject[] = []) {
     previousThinAnswer: vi.fn().mockResolvedValue(null),
     recordTrackingStatusObservations: vi.fn().mockResolvedValue(undefined),
     closeTrackingStatusObservations: vi.fn().mockResolvedValue(1),
-  };
+  });
   return {
     ...client,
     applyTrackingSync: vi.fn(async (
@@ -5225,7 +5220,7 @@ describe('TrackingSyncService', () => {
         const client = fakeClient(owned);
         client.listFollowedOneOffPackages.mockResolvedValue(lookups);
         client.waitingReleaseChecks.mockResolvedValue(jobs);
-        client.listSyncCandidates.mockImplementation(async (ids) => stored.filter((row) => ids.includes(String(row.id))));
+        client.listSyncCandidates.mockImplementation(async (ids) => ids.flatMap((id): JsonObject[] => [...stored, ...owned, ...lookups].filter((row) => row.id === id).slice(0, 1)));
         client.getPackage.mockImplementation(async (id) => [...owned, ...lookups, ...stored].find((row) => row.id === id) ?? null);
         return { client, asked, run: () => new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, at).sync() };
       };
@@ -6290,30 +6285,31 @@ describe('TrackingSyncService', () => {
     expect(adapter.browserOnly('swiss-post')).toBe(false);
   });
 
-  it('checks the followed lookups when the unfiled ones a run takes cannot be read again with their stored rows', async () => {
+  it('checks the accounts when the lookups a run takes cannot be read again with their stored rows', async () => {
     const report = vi.spyOn(observability, 'captureOperationalError').mockReturnValue(null);
     const routing = { version: 1, configured_carrier: 'unknown', failures: {}, last_success_at: '2026-09-08T10:00:00Z',
       last_event_at: '2026-09-08T09:00:00Z' };
     const lookup = (id: string): JsonObject => ({ id, user_id: null, one_off: true, carrier: 'unknown', current_stage: 'in_transit',
       tracking_number: ON_THE_HOUR, created_at: '2026-09-05T10:00:00Z', archived_at: null, last_synced_at: '2026-09-09T06:00:15Z',
       sync_status: 'ok', carrier_data: { routing } });
-    const client = fakeClient();
+    const owned = { ...lookup('owned'), user_id: 'owner', one_off: false };
+    const client = fakeClient([owned]);
     client.listFollowedOneOffPackages.mockResolvedValue([lookup('followed')]);
     client.listUnfiledOneOffPackages.mockResolvedValue([lookup('unfiled')]);
     client.listUnwatchedPackageIds.mockResolvedValue(['followed', 'unfiled']);
     const failure = new Error('unavailable');
-    client.listSyncCandidates.mockRejectedValue(failure);
+    client.listSyncCandidates.mockImplementation(async (ids) => { if (ids.includes('owned')) return [owned]; throw failure; });
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient,
       { fetch: vi.fn(), fetchUniversal: vi.fn().mockResolvedValue({ status: 'in_transit' }) }, null, () => new Date('2026-09-09T12:00:00Z'));
     await service.sync();
-    expect(client.listSyncCandidates).toHaveBeenCalledExactlyOnceWith(['unfiled']);
-    expect(client.startSyncAttempt.mock.calls.map(([, values]) => values.package_id)).toEqual(['followed']);
-    expect(report).toHaveBeenCalledExactlyOnceWith(failure, { component: 'tracking', operation: 'read_unfiled_one_off_packages' });
+    expect(client.listSyncCandidates.mock.calls).toEqual([[['owned']], [['followed', 'unfiled']]]);
+    expect(client.startSyncAttempt.mock.calls.map(([, values]) => values.package_id)).toEqual(['owned']);
+    expect(report).toHaveBeenCalledExactlyOnceWith(failure, { component: 'tracking', operation: 'read_one_off_packages' });
     // One checked since the run listed it is left for the next run.
-    client.listSyncCandidates.mockReset().mockResolvedValue([{ ...lookup('unfiled'), last_synced_at: '2026-09-09T11:59:00Z' }]);
+    client.listSyncCandidates.mockReset().mockResolvedValue([owned, lookup('followed'), { ...lookup('unfiled'), last_synced_at: '2026-09-09T11:59:00Z' }]);
     client.startSyncAttempt.mockClear();
     await service.sync();
-    expect(client.startSyncAttempt.mock.calls.map(([, values]) => values.package_id)).toEqual(['followed']);
+    expect(client.startSyncAttempt.mock.calls.map(([, values]) => values.package_id)).toEqual(['owned', 'followed']);
   });
 
   it('still checks the accounts when the one-off parcels cannot be listed', async () => {
@@ -7764,6 +7760,43 @@ describe('TrackingSyncService', () => {
     expect(await checked('03:00:00', '13:30:15', '13:32:00', { expected_delivery: '2026-09-09 15:00–17:00' })).toBe(1);
     // A parcel loaded without its rows keeps the 2 minutes.
     expect(await checked('03:00:00', '11:00:15', '11:02:00', { [STORED_EVENT_IDENTITIES]: undefined })).toBe(1);
+  });
+
+  it('reads the stored rows of the listed parcels whose schedule reads them before it chooses, and those of no other', async () => {
+    // Landmark Global states its scans on US Central time: near London its round began at 06:30, before 06:00 in Chicago.
+    const parcel = (id: string, fields: JsonObject = {}): JsonObject => ({
+      id, carrier: 'landmark-global', current_stage: 'in_transit', tracking_number: `TEST-${id}`, last_synced_at: '2026-09-09T05:50:15Z', sync_status: 'ok',
+      carrier_data: { last_update: '2026-09-09T00:30:00-05:00', routing: { version: 1, configured_carrier: 'landmark-global', last_event_at: '2026-09-09T05:30:00Z' } },
+      [STORED_EVENT_IDENTITIES]: [{ provider_event_id: 'landmark-global:out', occurred_at: '2026-09-09T05:30:00Z', stage: 'out_for_delivery', location: 'Feltham, SRY' }],
+      ...fields });
+    const client = fakeClient([parcel('round', { current_stage: 'out_for_delivery' }), parcel('expected', { expected_delivery: '2026-09-10' }), parcel('no day'),
+      parcel('one clock', { carrier: 'swiss-post', expected_delivery: '2026-09-10', carrier_data: {} }),
+      parcel('earlier leg', { carrier: 'swiss-post', expected_delivery: '2026-09-10', carrier_data: { active_tracking_carrier: 'landmark-global' } })]);
+    client.listFollowedOneOffPackages.mockResolvedValue([parcel('lookup round', { one_off: true, current_stage: 'out_for_delivery' }), parcel('lookup', { one_off: true })]);
+    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient,
+      { fetch: vi.fn().mockResolvedValue({ status: 'out_for_delivery' }) }, null, () => new Date('2026-09-09T05:52:00Z'));
+    await expect(service.sync()).resolves.toMatchObject({ checked: 2 });
+    expect(client.listSyncCandidates.mock.calls.map(([ids]) => ids)).toEqual([
+      ['round', 'expected', 'earlier leg'], ['lookup round'], ['round'], ['lookup round']]);
+    expect(client.startSyncAttempt.mock.calls.map(([, values]) => values.package_id).sort()).toEqual(['lookup round', 'round']);
+  });
+
+  it('checks the parcels it takes as the database holds them with their stored rows, but for one checked or deleted since it listed them', async () => {
+    const listed = (id: string): JsonObject => ({ id, user_id: id, one_off: false, carrier: 'swiss-post', current_stage: 'in_transit', tracking_number: `TEST-${id}`,
+      created_at: '2026-09-05T10:00:00Z', archived_at: null, last_synced_at: '2026-09-09T06:00:15Z', sync_status: 'ok', carrier_data: {} });
+    const rows = [{ provider_event_id: 'swiss-post:stored', occurred_at: '2026-09-08T18:00:00Z', stage: 'in_transit' }];
+    const client = fakeClient(['taken', 'checked', 'deleted'].map(listed));
+    client.listSyncCandidates.mockResolvedValue([{ ...listed('taken'), [STORED_EVENT_IDENTITIES]: rows },
+      { ...listed('checked'), last_synced_at: '2026-09-09T11:59:59Z', [STORED_EVENT_IDENTITIES]: rows }]);
+    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient,
+      { fetch: vi.fn().mockResolvedValue({ status: 'in_transit' }) }, null, () => new Date('2026-09-09T12:00:00Z'));
+    const synced = vi.spyOn(service as unknown as { syncOne: (parcel: JsonObject) => Promise<string> }, 'syncOne');
+    await expect(service.sync()).resolves.toMatchObject({ checked: 1 });
+    expect(client.listSyncCandidates.mock.calls.map(([ids]) => [...ids].sort())).toEqual([['checked', 'deleted', 'taken']]);
+    expect(synced.mock.calls.map(([parcel]) => [parcel.id, parcel[STORED_EVENT_IDENTITIES]])).toEqual([['taken', rows]]);
+    // Without its accounts' parcels a run fails, and is made again.
+    client.listSyncCandidates.mockRejectedValue(new Error('unavailable'));
+    await expect(service.sync()).rejects.toThrow('unavailable');
   });
 
   it.each([

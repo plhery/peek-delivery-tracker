@@ -25,9 +25,11 @@ import java.util.Locale
 import java.util.TimeZone
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.coroutines.cancellation.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
@@ -183,29 +185,46 @@ class CarrierCatalog private constructor(
             if (response.statusCode != 200 || response.body.size > maximumResponseBytes) {
                 return CarrierCatalogRefreshResult.Failed
             }
-            val contract = decodeContract(response.body)
-            val carriers = LinkedHashMap(contract.carriers)
-            // A carrier this build cannot read keeps the definition it has; the others refresh.
-            for (key in contract.unreadable) {
-                definitions[CarrierId(key)]?.let { carriers[key] = it }
-            }
-            // A server older than the forms says nothing of them: each carrier keeps those it has.
-            if (carriers.values.none { it.trackingUrlForms != null }) {
-                carriers.replaceAll { key, definition -> definition.copy(trackingUrlForms = definitions[CarrierId(key)]?.trackingUrlForms) }
-            }
-            val refreshed = validatedDefinitions(carriers)
             val etag = response.header("ETag")
-            publish(refreshed)
-            guidePagesState.value = contract.guidePages
-            carrierPagesState.value = contract.carrierPages
+            // The catalog holds thousands of carriers: it is read, checked and saved off the caller's thread, the main
+            // one, which would stop drawing for it.
+            val held = definitions
+            val answer = withContext(Dispatchers.Default) { answer(response.body, held) }
+            publish(answer.definitions)
+            guidePagesState.value = answer.contract.guidePages
+            carrierPagesState.value = answer.contract.carrierPages
             cachedETag = etag
-            saveCache(carriers, etag, contract.guidePages, contract.carrierPages)
+            withContext(Dispatchers.Default) {
+                saveCache(answer.carriers, etag, answer.contract.guidePages, answer.contract.carrierPages)
+            }
             CarrierCatalogRefreshResult.Updated
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (_: Exception) {
             CarrierCatalogRefreshResult.Failed
         }
+    }
+
+    /** What a server answered, read and checked: `carriers` as they are kept, and `definitions` as they are used. */
+    private class Answer(
+        val contract: Contract,
+        val carriers: Map<String, CarrierDefinition>,
+        val definitions: Map<CarrierId, CarrierDefinition>,
+    )
+
+    /** Reads and checks a server's answer over the carriers the app has (`held`). */
+    private fun answer(body: ByteArray, held: Map<CarrierId, CarrierDefinition>): Answer {
+        val contract = decodeContract(body)
+        val carriers = LinkedHashMap(contract.carriers)
+        // A carrier this build cannot read keeps the definition it has; the others refresh.
+        for (key in contract.unreadable) {
+            held[CarrierId(key)]?.let { carriers[key] = it }
+        }
+        // A server older than the forms says nothing of them: each carrier keeps those it has.
+        if (carriers.values.none { it.trackingUrlForms != null }) {
+            carriers.replaceAll { key, definition -> definition.copy(trackingUrlForms = held[CarrierId(key)]?.trackingUrlForms) }
+        }
+        return Answer(contract, carriers, validatedDefinitions(carriers))
     }
 
     fun info(carrier: CarrierId, language: AppLanguage? = null): CarrierDefinition {

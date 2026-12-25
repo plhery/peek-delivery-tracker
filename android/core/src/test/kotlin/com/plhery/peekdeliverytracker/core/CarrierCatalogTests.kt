@@ -29,6 +29,7 @@ import java.io.IOException
 import java.time.Duration
 import java.time.Instant
 import java.util.UUID
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
@@ -2627,6 +2628,21 @@ class CarrierCatalogTests {
         assertEquals(CarrierCatalogRefreshResult.Updated, result)
         assertEquals(futureCarrier, catalog.detect("FX12345678").carrier)
         assertEquals(futureCarrier, catalog.parse(link).carrier)
+    }
+
+    /** A new catalog is read and checked beside the thread that asked, the main one, which goes on meanwhile. */
+    @Test
+    fun aNewCatalogIsReadWhileTheCallersThreadGoesOn() = runTest {
+        var turned = false
+        val catalog = CarrierCatalog(
+            bundledCatalogData,
+            loader = {
+                launch { turned = true }
+                CarrierCatalog.Response(200, body = futureCatalogData)
+            },
+        )
+        assertEquals(CarrierCatalogRefreshResult.Updated, catalog.refresh("https://delivery.example", force = true))
+        assertTrue(turned)
     }
 
     @Test

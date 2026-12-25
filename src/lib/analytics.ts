@@ -47,7 +47,7 @@ export type ShopReason = ShopId | 'other';
  * Why the owner of a lookup is asked for a postcode, sent with `parcel-link-postcode-shown` and `parcel-link-postcode`
  * ([ANALYTICS.md](../../docs/ANALYTICS.md)).
  */
-export type PostcodeAskReason = 'other' | 'own' | 'suggested' | 'refused' | 'unverified' | 'provider';
+export type PostcodeAskReason = 'other' | 'own' | 'suggested' | 'refused' | 'unverified' | 'provider' | 'more';
 /** Why a reader waits for a parcel's check, sent with the `parcel-checking-*` events: the apps or a link opened, or a refresh. */
 export type CheckReason = 'opened' | 'refresh';
 /**

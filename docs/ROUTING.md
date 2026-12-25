@@ -1199,11 +1199,14 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   [`devicePostcode.ts`](../src/server/devicePostcode.ts)); the link keeps it (`parcel_links.delivery_postcode`) and no
   answer shows it. While that link is its parcel's only one, the lookup is given it in both cases above as an account's
   parcel is given the Settings one (`give_link_delivery_postcode`), never an account's. Its owner sees it on the page as
-  one they typed, with whether the carrier refused it, and may type another.
+  one they typed, with whether the carrier refused it, and may type another. With none to give, their page offers to add
+  one as an account's does, once a scan is known: the link tells its owner (`postcodeShowsMore`), and the answer is
+  checked with the carrier first, as any postcode given to a link, which refuses any for a number it doesn't know yet.
   J&T Express Mexico and China show their scans only with the last four digits of the
   recipient's or sender's phone (`phone_digits`, the catalog's optional `phoneDigits`). The
   owner gives them on Add, on a carrier change or from the parcel page, which offers them once
-  a check has run without them. A guest's page is told by the link (`phoneDigitsShowMore`, its owner alone); the apps
+  a check has run without them. A guest's page is told by the link (`phoneDigitsShowMore`, its owner alone, and never
+  beside `postcodeShowsMore`: a page asks for one of the two); the apps
   note whether digits went with a lookup, never the digits. They go to that carrier's own lookup alone: never to a
   candidate, another leg's carrier or a universal provider, and never in `routing.input_needed`,
   where the apps read a postcode or link. A new carrier or number forgets them

@@ -24,7 +24,8 @@ function askedWords({ ask, given }: PostcodeRequest, provider: ParcelWithEvents[
   if (ask === 'refused' || ask === 'unverified') {
     return t(ask === 'refused' ? 'detail.postcodeRefused' : 'detail.postcodeNotVerified', { carrier: name, postcode: given ?? '' });
   }
-  return t(ask === 'suggested' ? 'detail.inputSuggested' : ask === 'other' ? 'detail.inputNeeded' : 'detail.carrierInputNeeded', { carrier: name });
+  return t(ask === 'more' ? 'detail.postcodeShowsMore' : ask === 'suggested' ? 'detail.inputSuggested'
+    : ask === 'other' ? 'detail.inputNeeded' : 'detail.carrierInputNeeded', { carrier: name });
 }
 
 /** The button that opens the sheet, and its title: another postcode for one given already. */

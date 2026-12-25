@@ -270,6 +270,7 @@ export function parcelLinkView(response: ApiPublicParcelResponse): ParcelLinkVie
         : link.role === 'owner' && (link.inputSuggested?.field === 'dpdPostcode' || link.inputSuggested?.field === 'phoneDigits')
           && typeof link.inputSuggested.carrier === 'string'
           ? { inputSuggested: { carrier: link.inputSuggested.carrier, field: link.inputSuggested.field } } : {}),
+      ...(owner && link.postcodeShowsMore === true ? { postcodeShowsMore: true as const } : {}),
       ...(owner && link.phoneDigitsShowMore === true ? { phoneDigitsShowMore: true as const } : {}),
       // Only a link that says it was stopped is: an answer from before sharing could be stopped is a shared one.
       shared: link.shared !== false,

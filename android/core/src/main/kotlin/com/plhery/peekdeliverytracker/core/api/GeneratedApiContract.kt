@@ -12130,6 +12130,7 @@ data class ParcelLink(
     val postcode: ParcelLinkPostcode? = null,
     @Serializable(with = LenientParcelLinkProviderInputNeededSerializer::class) val providerInputNeeded: ParcelLinkProviderInputNeeded? = null,
     val refusedPhoneDigits: String? = null,
+    val postcodeShowsMore: Boolean? = null,
     val phoneDigitsShowMore: Boolean? = null,
 )
 

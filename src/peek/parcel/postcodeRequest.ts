@@ -4,8 +4,8 @@ import type { CarrierId, ParcelWithEvents } from '../../types';
 /**
  * Why the postcode is asked for: another carrier holds the parcel (`other`), its own carrier can't find it without one
  * (`own`), a carrier the number points to may have it and can't be asked without one (`suggested`), its own carrier
- * refused the one it holds (`refused`) or could not check it (`unverified`), or a tracking service asks for it
- * (`provider`). Sent as the `reason` of the prompt's events.
+ * refused the one it holds (`refused`) or could not check it (`unverified`), a tracking service asks for it
+ * (`provider`), or its own carrier tells more with one (`more`). Sent as the `reason` of the prompt's events.
  */
 export type PostcodeAsk = PostcodeAskReason;
 

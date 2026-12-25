@@ -174041,6 +174041,11 @@
             "description": "The last digits of a phone the lookup was given, once its carrier refused them and while the parcel is on its way: they are not this parcel's, or the carrier found nothing with them. The owner gives others with changePublicParcelCarrier, under the same carrier. Sent to the owner of a lookup only.",
             "type": "string"
           },
+          "postcodeShowsMore": {
+            "description": "The lookup's carrier shows more with the delivery postcode, and the lookup was made without it: true once a scan is known and while the parcel is on its way, unless the last check itself asked for it (carrier:input_required). Not at the stage pending: the carrier, asked with the postcode first, would refuse any for a number it doesn't know yet. The owner gives it with addPublicParcelPostcode, under the same carrier. Never beside phoneDigitsShowMore. Sent to the owner of a lookup only.",
+            "type": "boolean",
+            "const": true
+          },
           "phoneDigitsShowMore": {
             "description": "The lookup's carrier shows its own scans only with the last digits of a phone, and the lookup was made without them: true once a check has run and while the parcel is on its way, unless the check itself asked for them (carrier:input_required). The owner gives them with changePublicParcelCarrier, under the same carrier. Sent to the owner of a lookup only.",
             "type": "boolean",

@@ -60,8 +60,8 @@ import { Leave, Shell } from './parcel/Frame';
 import { AccountRow, AddToDeliveries, KeepSheet, PassportTeaser } from './parcel/Keep';
 import { OtherParcels } from './parcel/OtherParcels';
 import { cardCheck, cardNotes, parcelCard } from './parcel/parcelCard';
-import { PhoneDigitsMore } from './parcel/PhoneDigitsMore';
-import { postcodeRequest } from './parcel/postcodeRequest';
+import { PhoneDigitsMore, PostcodeMore } from './parcel/ShowsMore';
+import { postcodeRequest, type PostcodeRequest } from './parcel/postcodeRequest';
 import { RouteMap } from './parcel/RouteMap';
 import { SampleInvitation, SampleNote } from './parcel/Sample';
 import { copyText, shareParcelLink } from './parcel/share';
@@ -411,11 +411,12 @@ export function ParcelPage({ linkId, entrance, standing = false, state, view, on
   const detailAsked = !!key && !frozen && !houseNumberAsked && !digitsField && !requested && !!parcel.trackingNumber
     && (parcel.syncError === 'carrier:input_required' || parcel.syncError === 'carrier:invalid_input')
     && displayed.id === parcel.carrier && !!asking()?.carrierRequirements(parcel.carrier, parcel.trackingNumber).length;
-  // Or it shows its scans only with the digits the lookup was made without (J&T, JD Logistics, BUFFALO), which the server
-  // says: with nothing else asked, on a parcel still followed here. The page asks without waiting for the field, undefined
-  // until the catalog is here.
-  const moreDigitsField = key && !frozen && !marked && !state.archived && link.phoneDigitsShowMore && !requested && !detailAsked
-    && parcel.syncError !== REFUSED_NUMBER ? catalogParts.read()?.phoneDigitsField(parcel) : null;
+  // Or it shows more with what the lookup was made without, which the server says, one of the two at most: the postcode
+  // (DPD, Evri, J&T Germany) or the phone digits (J&T, JD Logistics, BUFFALO). With nothing else asked, on a parcel still
+  // followed here. The page asks without waiting for the catalog: the digits' field is undefined until it is here.
+  const mayTellMore = !!key && !frozen && !marked && !state.archived && !requested && !detailAsked && parcel.syncError !== REFUSED_NUMBER;
+  const postcodeMore = mayTellMore && !!link.postcodeShowsMore;
+  const moreDigitsField = mayTellMore && link.phoneDigitsShowMore ? catalogParts.read()?.phoneDigitsField(parcel) : null;
   const digitsForm = digitsField ?? moreDigitsField;
   // An answer takes its ask off the page, and the sheet with it: closed as it comes, the sheet doesn't open by itself when
   // the carrier later refuses what was given.
@@ -424,6 +425,12 @@ export function ParcelPage({ linkId, entrance, standing = false, state, view, on
   const [editingDigits, setEditingDigits] = useState(false);
   const parts = question || requested || digitsSuggested || digitsField ? asking() : null;
   const digitsParts = editingDigits && digitsForm ? catalogParts.read() : null;
+  const postcodeForm: PostcodeRequest | null = requested ?? (postcodeMore ? { carrier: parcel.carrier, ask: 'more' } : null);
+  // An ask that goes while its sheet is open takes the sheet's state too: the next ask opens nothing by itself. The digits'
+  // field is undefined, not null, while a tap waits for the catalog.
+  if (addingPostcode && !postcodeForm) closePostcode();
+  if (editingDigits && digitsForm === null) setEditingDigits(false);
+  const postcodeParts = addingPostcode && postcodeForm ? catalogParts.read() : null;
 
   // Archive is among the page's actions once the journey is over; before then, and once they are gone, at its foot.
   const archiveInRow = !afterwards && (final || frozen);
@@ -587,6 +594,7 @@ export function ParcelPage({ linkId, entrance, standing = false, state, view, on
         {parts && requested && !question && <parts.PostcodeAsked request={requested} provider={parcel.providerInputNeeded} onAdd={() => setAddingPostcode(true)} />}
         {parts && digitsField && <parts.PhoneDigitsRefused parcel={parcel} onEdit={() => setEditingDigits(true)} />}
         {parts && digitsSuggested && <parts.PhoneDigitsSuggested carrier={digitsSuggested} onAdd={() => chooseCarrier(digitsSuggested)} />}
+        {postcodeMore && <PostcodeMore parcel={parcel} onAdd={() => { setAddingPostcode(true); void catalogParts.insist(); }} />}
         {moreDigitsField !== null && <PhoneDigitsMore parcel={parcel} onAdd={() => { setEditingDigits(true); void catalogParts.insist(); }} />}
         {owner && link.shared === false && <p className="peekp-shared"><Glyph name="info" />{t('share.stopped.owner')}</p>}
         {parts && question && <parts.CarrierQuestion question={question} parcelId={linkId} trackingNumber={parcel.trackingNumber}
@@ -677,7 +685,7 @@ export function ParcelPage({ linkId, entrance, standing = false, state, view, on
       calendar={calendarWindow} onCalendar={calendarFile}
       onSignIn={session.account === 'visitor' && !sample ? signInFor : undefined} everyParcel={session.account === 'visitor' && !sample}
       onClose={() => setAlerting(false)} />}
-    {parts && addingPostcode && requested && key && <parts.PostcodeSheet linkId={linkId} ownerKey={key} request={requested}
+    {postcodeParts && postcodeForm && key && <postcodeParts.PostcodeSheet linkId={linkId} ownerKey={key} request={postcodeForm}
       provider={parcel.providerInputNeeded} trackingNumber={parcel.trackingNumber} destination={parcel.destinationCountry}
       onAdded={(next) => { closePostcode(); adopt(next); }} onClose={closePostcode} />}
     {digitsParts && digitsForm && key && <digitsParts.PhoneDigitsSheet linkId={linkId} ownerKey={key} parcel={parcel} requirement={digitsForm}

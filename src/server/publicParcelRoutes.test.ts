@@ -1270,11 +1270,36 @@ describe('the postcode another carrier asks for', () => {
       return (await (await open(linkId, link.owner ? ownerKey : undefined)).json()).link.phoneDigitsShowMore;
     };
     for (const carrier of ['jd-logistics', 'buffalo-ex', 'j-and-t-cn', 'j-and-t-mx']) expect(await asked({ carrier }), carrier).toBe(true);
+    // Before any scan too: without them its carrier may show nothing at all.
+    expect(await asked({ current_stage: 'pending' })).toBe(true);
     expect(await asked({}, {})).toBeUndefined();
     // Given digits, whatever the carrier made of them; a first check still to come, one that asked for them itself, a parcel
     // that is over, and a carrier that shows it all without.
     for (const row of [{ phone_digits: '0472' }, { last_synced_at: null }, { sync_error: 'carrier:input_required' }, { current_stage: 'delivered' },
       { current_stage: 'returned' }, { carrier: 'dhl' }, { carrier: 'unknown' }]) expect(await asked(row), JSON.stringify(row)).toBeUndefined();
+  });
+
+  it('tells the owner of a lookup made without a postcode, and no one else, that its carrier shows more with it', async () => {
+    const without = { carrier: 'dpd-de', tracking_number: '01234567890123', dpd_postcode: null, phone_digits: null,
+      last_synced_at: '2026-10-02T09:00:00Z', current_stage: 'in_transit', sync_error: null, carrier_data: {} };
+    const asked = async (row: Record<string, unknown>, link: Record<string, unknown> = { owner: true }) => {
+      find(link, { ...without, ...row });
+      return (await (await open(linkId, link.owner ? ownerKey : undefined)).json()).link;
+    };
+    for (const carrier of ['dpd-de', 'dpd', 'evri-uk', 'j-and-t-de', 'gls-at']) {
+      const link = await asked({ carrier });
+      expect(link.postcodeShowsMore, carrier).toBe(true);
+      expect(link, carrier).not.toHaveProperty('phoneDigitsShowMore');
+    }
+    expect(await asked({}, {})).not.toHaveProperty('postcodeShowsMore');
+    // Given one, whatever the carrier made of it; a first check still to come, one that asked for it itself, a number its
+    // carrier doesn't know yet, a parcel that is over, and a carrier that shows more with digits, needs the postcode before
+    // anything (Mondial Relay) or takes none.
+    for (const row of [{ dpd_postcode: heldPostcode }, { last_synced_at: null }, { sync_error: 'carrier:input_required' },
+      { current_stage: 'pending' }, { current_stage: 'delivered' }, { current_stage: 'returned' }, { carrier: 'jd-logistics', tracking_number: 'JD0123456789012' },
+      { carrier: 'mondial-relay', tracking_number: '12345678' }, { carrier: 'fedex' }, { carrier: 'unknown' }]) {
+      expect(await asked(row), JSON.stringify(row)).not.toHaveProperty('postcodeShowsMore');
+    }
   });
 
   it('tells the owner of a lookup, and no one else, that a tracking service asks for the postcode', async () => {

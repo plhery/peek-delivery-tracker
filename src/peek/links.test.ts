@@ -91,12 +91,12 @@ describe('parcel link model', () => {
       .parcel).toMatchObject({ dpdPostcode: '8000', postcodeRefused: undefined, dpdPostcodeVerified: undefined, providerInputNeeded: undefined });
   });
 
-  it('tells its owner alone that the carrier shows more with phone digits', () => {
+  it.each(['postcodeShowsMore', 'phoneDigitsShowMore'] as const)('tells its owner alone that the carrier shows more: %s', (field) => {
     const read = (answer: ApiPublicParcelResponse) =>
-      parcelLinkView({ ...answer, link: { ...answer.link, phoneDigitsShowMore: true } } as ApiPublicParcelResponse).link.phoneDigitsShowMore;
+      parcelLinkView({ ...answer, link: { ...answer.link, [field]: true } } as ApiPublicParcelResponse).link[field];
     expect(read(owner as ApiPublicParcelResponse)).toBe(true);
     expect(read(viewer)).toBeUndefined();
-    expect(parcelLinkView(owner as ApiPublicParcelResponse).link.phoneDigitsShowMore).toBeUndefined();
+    expect(parcelLinkView(owner as ApiPublicParcelResponse).link[field]).toBeUndefined();
   });
 
   it('gives its owner alone the phone digits the carrier refused', () => {

@@ -9481,7 +9481,7 @@
       "type": "table",
       "id": 125,
       "title": "Postcode asks on a lookup's page: shown and answered, per week",
-      "description": "The postcode a lookup's owner is asked for on its page, each week (from Monday, UTC), by platform and why: another carrier holds the parcel (other), its own carrier needs one (own), a carrier the number points to may have it (suggested), its own carrier refused the postcode given (refused) or could not check it (unverified), or a tracking service asks for one (provider). Older pages and apps say nothing (not sent). Shown: the ask shown, once per page load or open, and the sessions it was shown in. Given: a postcode the service took. Refused or failed: one the carrier refused, or that could not be sent. From Umami's parcel-link-postcode-shown and parcel-link-postcode events.",
+      "description": "The postcode a lookup's owner is asked for on its page, each week (from Monday, UTC), by platform and why: another carrier holds the parcel (other), its own carrier needs one (own), a carrier the number points to may have it (suggested), its own carrier refused the postcode given (refused) or could not check it (unverified), a tracking service asks for one (provider), or its own carrier shows more with one (more: DPD, Evri, J&T Germany; counted on the web alone, the apps ask without counting). Older pages and apps say nothing (not sent). Shown: the ask shown, once per page load or open, and the sessions it was shown in. Given: a postcode the service took. Refused or failed: one the carrier refused, or that could not be sent. From Umami's parcel-link-postcode-shown and parcel-link-postcode events.",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "${umami}"

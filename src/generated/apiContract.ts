@@ -165909,6 +165909,7 @@ export interface ApiParcelLink {
   "refusedPostcode"?: string;
 };
   "refusedPhoneDigits"?: string;
+  "postcodeShowsMore"?: boolean;
   "phoneDigitsShowMore"?: boolean;
 }
 

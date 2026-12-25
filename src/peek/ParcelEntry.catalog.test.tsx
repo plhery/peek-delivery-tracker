@@ -154,19 +154,22 @@ describe('a parcel\'s page before the carrier catalog', () => {
     await waitFor(() => expect(catalogParts.read()).toBeDefined(), WAIT);
   });
 
-  it('asks at once for the phone digits its carrier shows more with, and opens their form once the catalog is here', async () => {
-    const lookup = testView({ parcel: { carrier: 'jd-logistics', trackingNumber: 'JD0123456789012' } });
-    const view = { ...lookup, link: { ...lookup.link, phoneDigitsShowMore: true } };
+  it.each([
+    ['postcode', { carrier: 'dpd-de', trackingNumber: '01234567890123' }, { postcodeShowsMore: true }, 'Add postcode'],
+    ['phone digits', { carrier: 'jd-logistics', trackingNumber: 'JD0123456789012' }, { phoneDigitsShowMore: true }, 'Add the digits'],
+  ] as const)('asks at once for the %s its carrier shows more with, and opens the form once the catalog is here', async (_, parcel, link, action) => {
+    const lookup = testView({ parcel });
+    const view = { ...lookup, link: { ...lookup.link, ...link } };
     rememberParcel({ id: LINK_ID, key: OWNER_KEY, view });
     await open(view);
     // The tap asks for the form itself: one whose fetches had failed would never come.
     const { catalogParts } = await import('./parcelCode');
     const fetched = vi.spyOn(catalogParts, 'insist');
-    fireEvent.click(await screen.findByRole('button', { name: 'Add the digits' }, WAIT));
+    fireEvent.click(await screen.findByRole('button', { name: action }, WAIT));
     expect(fetched).toHaveBeenCalledOnce();
     expect(screen.queryByRole('dialog')).toBeNull();
     await act(async () => { mocks.bring(); mocks.bringParts(); });
-    expect(await screen.findByRole('dialog', { name: 'Add the digits' }, WAIT)).toBeInTheDocument();
+    expect(await screen.findByRole('dialog', { name: action }, WAIT)).toBeInTheDocument();
   });
 
   it('stays open when a later answer asks its owner for something, and shows it once its code is here', async () => {

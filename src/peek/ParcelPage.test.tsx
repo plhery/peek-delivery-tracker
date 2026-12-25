@@ -1731,44 +1731,112 @@ describe('ParcelPage actions', () => {
       .toEqual([['phone-digits-more-shown'], ['phone-digits-more-given', 'success'], ['phone-digits-refused-shown']]);
   });
 
-  const digitsLookup = (parcel: Partial<ParcelLinkView['parcel']> = {}, link: Partial<ParcelLinkView['link']> = {}): ParcelLinkView => {
-    const lookup = testView({ parcel: { carrier: 'jd-logistics', trackingNumber: 'JD0123456789012', ...parcel } });
-    return { ...lookup, link: { ...lookup.link, phoneDigitsShowMore: true, ...link } };
+  /** A lookup made without what its carrier shows more with, by the link's field that says so. */
+  const MORE = {
+    postcodeShowsMore: { carrier: 'dpd-de', trackingNumber: '01234567890123', words: 'DPD Germany shows more with the delivery postcode.' },
+    phoneDigitsShowMore: { carrier: 'jd-logistics', trackingNumber: 'JD0123456789012',
+      words: 'JD Logistics shows its scans with the last 4 digits of the recipient’s or sender’s phone.' },
+  } as const;
+  const MORE_FIELDS = Object.keys(MORE) as (keyof typeof MORE)[];
+  const showsMore = (field: keyof typeof MORE, parcel: Partial<ParcelLinkView['parcel']> = {}, link: Partial<ParcelLinkView['link']> = {},
+    owner = true): ParcelLinkView => {
+    const { carrier, trackingNumber } = MORE[field];
+    const lookup = testView({ owner, parcel: { carrier, trackingNumber, ...parcel } });
+    return { ...lookup, link: { ...lookup.link, [field]: true, ...link } };
   };
 
+  it('asks the owner for the postcode the parcel’s carrier shows more with, and stays closed if that one is refused later', async () => {
+    onTestFinished(() => window.localStorage.clear());
+    const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
+    onTestFinished(() => counted.mockRestore());
+    const lookup = showsMore('postcodeShowsMore');
+    const { carrier } = lookup.parcel;
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: lookup });
+    mocks.read.mockResolvedValue(lookup);
+    mocks.addPostcode.mockRejectedValueOnce(new ParcelLinkError('refused'))
+      .mockResolvedValueOnce(view(journey, { carrier, dpdPostcode: '10115' }));
+    const user = userEvent.setup();
+    open();
+    const words = 'DPD Germany shows more with the delivery postcode.';
+    const prompt = await screen.findByText(words);
+    await user.click(within(prompt.parentElement!).getByRole('button', { name: 'Add postcode' }));
+    const sheet = await screen.findByRole('dialog', { name: 'Add postcode' });
+    expect(sheet).toHaveTextContent(words);
+    await user.type(within(sheet).getByRole('textbox'), '10117');
+    await user.click(within(sheet).getByRole('button', { name: 'Add postcode' }));
+    expect(await within(sheet).findByRole('alert')).toHaveTextContent('DPD Germany doesn’t have this parcel for that postcode. Check it and try again.');
+    await user.clear(within(sheet).getByRole('textbox'));
+    await user.type(within(sheet).getByRole('textbox'), '10115');
+    await user.click(within(sheet).getByRole('button', { name: 'Add postcode' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    expect(mocks.addPostcode.mock.lastCall?.slice(0, 4)).toEqual([LINK_ID, OWNER_KEY, carrier, '10115']);
+    expect(screen.queryByText(words)).toBeNull();
+    // The carrier answers later that it could not check it: said on the page, with no sheet in the way.
+    mocks.read.mockResolvedValue(view(journey, { carrier, dpdPostcode: '10115', dpdPostcodeVerified: false }));
+    await user.click(await screen.findByRole('button', { name: /Check now/ }));
+    expect(await screen.findByRole('button', { name: 'Edit postcode' })).toBeInTheDocument();
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(counted.mock.calls.filter(([action]) => action.startsWith('parcel-link-postcode'))).toEqual([
+      ['parcel-link-postcode-shown', undefined, undefined, 'more'], ['parcel-link-postcode', 'error', undefined, 'more'],
+      ['parcel-link-postcode', 'success', undefined, 'more'], ['parcel-link-postcode-shown', undefined, undefined, 'unverified'],
+    ]);
+  });
+
   it.each([
+    ['postcodeShowsMore', 'Add postcode', { dpdPostcode: '10117', dpdPostcodeVerified: false }, 'Edit postcode'],
+    ['phoneDigitsShowMore', 'Add the digits', { phoneDigits: '0472', phoneDigitsRefused: true }, 'Edit the digits'],
+  ] as const)('opens no sheet by itself when a %s ask goes while its sheet is open and another comes later', async (field, add, given, edit) => {
+    onTestFinished(() => window.localStorage.clear());
+    const { carrier, trackingNumber } = MORE[field];
+    const lookup = showsMore(field);
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: lookup });
+    mocks.read.mockResolvedValue(lookup);
+    const user = userEvent.setup();
+    open();
+    await user.click(await screen.findByRole('button', { name: add }));
+    await screen.findByRole('dialog', { name: add });
+    // The owner's other device has given it, or its carrier shows the parcel by now.
+    mocks.read.mockResolvedValue(testView({ parcel: { carrier, trackingNumber } }));
+    act(() => { window.dispatchEvent(new Event('online')); });
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    mocks.read.mockResolvedValue(testView({ parcel: { carrier, trackingNumber, ...given } }));
+    act(() => { window.dispatchEvent(new Event('online')); });
+    expect(await screen.findByRole('button', { name: edit })).toBeInTheDocument();
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it.each(MORE_FIELDS.flatMap((field) => ([
     ['another carrier’s postcode', {}, { inputNeeded: { carrier: 'gls-de', field: 'dpdPostcode' } }, 'Add postcode'],
     ['a tracking service’s postcode', { providerInputNeeded: { provider: 'Example Tracking', field: 'dpdPostcode' } }, {}, 'Add postcode'],
     ['another detail for one it refused', { syncError: 'carrier:invalid_input' }, {}, 'Update tracking details'],
     ['another carrier for a number it refuses', { syncError: 'carrier:refused_number' }, {}, 'Choose another carrier'],
-  ] as const)('asks for no phone digits beside %s', async (_, parcel, link, asked) => {
-    const lookup = digitsLookup(parcel, link);
+  ] as const).map((row) => [field, ...row] as const)))('has no %s ask beside %s', async (field, _, parcel, link, asked) => {
+    const lookup = showsMore(field, parcel, link);
     rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: lookup });
     mocks.read.mockResolvedValue(lookup);
     open();
     expect(await screen.findByRole('button', { name: asked })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Add the digits' })).toBeNull();
+    expect(screen.queryByText(MORE[field].words)).toBeNull();
   });
 
-  it.each([
+  it.each(MORE_FIELDS.flatMap((field) => ([
     ['marked as delivered', markRecentDelivered],
     ['archived', archiveRecent],
-  ])('asks for no phone digits once its reader has the parcel %s', async (_, put) => {
-    const lookup = digitsLookup();
+  ] as const).map((row) => [field, ...row] as const)))('has no %s ask once its reader has the parcel %s', async (field, _, put) => {
+    const lookup = showsMore(field);
     rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: lookup });
     mocks.read.mockResolvedValue(lookup);
     open();
-    expect(await screen.findByRole('button', { name: 'Add the digits' })).toBeInTheDocument();
+    expect(await screen.findByText(MORE[field].words)).toBeInTheDocument();
     act(() => { put(LINK_ID, true); });
-    await waitFor(() => expect(screen.queryByRole('button', { name: 'Add the digits' })).toBeNull());
+    await waitFor(() => expect(screen.queryByText(MORE[field].words)).toBeNull());
   });
 
-  it('asks for no phone digits on a page of someone who only has the link', async () => {
-    const lookup = testView({ owner: false, parcel: { carrier: 'jd-logistics', trackingNumber: 'JD0123456789012' } });
-    mocks.read.mockResolvedValue({ ...lookup, link: { ...lookup.link, phoneDigitsShowMore: true } });
+  it.each(MORE_FIELDS)('has no %s ask on a page of someone who only has the link', async (field) => {
+    mocks.read.mockResolvedValue(showsMore(field, {}, {}, false));
     open();
     await screen.findByRole('heading', { level: 1 });
-    expect(screen.queryByRole('button', { name: 'Add the digits' })).toBeNull();
+    expect(screen.queryByText(MORE[field].words)).toBeNull();
   });
 
   it('never offers again the postcode its carrier could not check', async () => {

@@ -12222,6 +12222,7 @@ struct ParcelLink: Codable, Equatable, Hashable, Sendable, Identifiable {
     var postcode: ParcelLinkPostcode? = nil
     var providerInputNeeded: ParcelLinkProviderInputNeeded? = nil
     var refusedPhoneDigits: String? = nil
+    var postcodeShowsMore: Bool? = nil
     var phoneDigitsShowMore: Bool? = nil
 
     private enum CodingKeys: String, CodingKey {
@@ -12243,6 +12244,7 @@ struct ParcelLink: Codable, Equatable, Hashable, Sendable, Identifiable {
         case postcode
         case providerInputNeeded
         case refusedPhoneDigits
+        case postcodeShowsMore
         case phoneDigitsShowMore
     }
 }
@@ -13719,6 +13721,7 @@ extension ParcelLink {
         postcode = try values.decodeIfPresent(ParcelLinkPostcode.self, forKey: .postcode)
         providerInputNeeded = try? values.decodeIfPresent(ParcelLinkProviderInputNeeded.self, forKey: .providerInputNeeded)
         refusedPhoneDigits = try values.decodeIfPresent(String.self, forKey: .refusedPhoneDigits)
+        postcodeShowsMore = try values.decodeIfPresent(Bool.self, forKey: .postcodeShowsMore)
         phoneDigitsShowMore = try values.decodeIfPresent(Bool.self, forKey: .phoneDigitsShowMore)
     }
 }

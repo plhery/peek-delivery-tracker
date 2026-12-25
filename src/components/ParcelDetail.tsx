@@ -275,9 +275,10 @@ export function ParcelDetail({
     && parcel.carrier === 'unknown' && !parcel.archivedAt && !current ? parcel.inputSuggested : undefined;
   const inputPrompt = inputNeeded ?? inputSuggested;
   // Or its carrier shows more with the delivery postcode it was saved without. An account's own postcode is given at
-  // the next check (docs/ROUTING.md), so this asks those who gave none, once the parcel has been checked.
+  // the next check (docs/ROUTING.md), so this asks those who gave none, once the parcel has been checked, and not about a
+  // number the carrier refuses.
   const postcodeShowsMore = !inputPrompt && !parcel.dpdPostcode && !parcel.archivedAt && Boolean(parcel.lastSyncedAt)
-    && !['delivered', 'returned'].includes(current?.stage ?? '')
+    && parcel.syncError !== REFUSED_NUMBER && !['delivered', 'returned'].includes(current?.stage ?? '')
     && carrierRequirements(parcel.carrier, parcel.trackingNumber).some(({ field, showsMore }) => field === 'dpdPostcode' && showsMore);
   // Or its carrier shows its own scans only with the phone digits it was saved without (J&T Express Mexico and China),
   // unless the sync error already asks for them, or says that the carrier refuses the number itself.

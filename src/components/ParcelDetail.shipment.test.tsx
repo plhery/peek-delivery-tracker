@@ -529,9 +529,11 @@ describe('shipment details', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Add postcode' }));
     expect(screen.getByRole('textbox', { name: /^Delivery postcode/ })).toBeInTheDocument();
     view.unmount();
-    // Not before its first check, which gives it the account's own postcode, nor with one, nor once archived.
+    // Not before its first check, which gives it the account's own postcode, nor with one, nor once archived, nor about a
+    // number the carrier refuses.
     const checked = '2026-10-20T08:00:00Z';
-    for (const values of [{}, { lastSyncedAt: checked, dpdPostcode: '8000' }, { lastSyncedAt: checked, archivedAt: checked }]) {
+    for (const values of [{}, { lastSyncedAt: checked, dpdPostcode: '8000' }, { lastSyncedAt: checked, archivedAt: checked },
+      { lastSyncedAt: checked, syncError: 'carrier:refused_number' }] as const) {
       const again = show({ carrier: 'dpd', trackingNumber: '06080000000002', ...values });
       expect(screen.queryByText(/shows more with the delivery postcode/)).not.toBeInTheDocument();
       again.unmount();

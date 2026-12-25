@@ -141,6 +141,13 @@ describe('deliveryEmailContent', () => {
     }
   });
 
+  it('writes braces in a name as they are', async () => {
+    const label = 'Gift {{carrier}} {{time}} {{off}}';
+    const email = await deliveryEmailContent(input({ parcel: row({ label }) }));
+    expect(email.subject).toBe(english('email.delivered.subject', { name: label }));
+    for (const part of [email.text, email.html]) expect(part).toContain(label);
+  });
+
   it('cuts a long name like a push title and keeps the subject on one line', async () => {
     const long = await deliveryEmailContent(input({ parcel: row({ label: 'n'.repeat(200) }) }));
     expect(long.subject).toBe(english('email.delivered.subject', { name: `${'n'.repeat(79)}…` }));

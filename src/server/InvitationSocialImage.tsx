@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { invitationInitial } from '../lib/invitationInitial';
 import { invitationInitialPath } from '../lib/invitationInitialPath';
 import type { Locale } from '../lib/locale';
+import { aroundValue } from '../lib/messages';
 import { GEIST, NOTO_SANS_SC, pictureFont, PICTURE_FONTS, writable } from './pictureFont';
 import { wordsIn } from './sitePreview';
 
@@ -33,13 +34,17 @@ function writtenName(nickname: string | null): string | null {
 export function invitationSocialImage(nickname: string | null, locale: Locale = 'en'): ImageResponse {
   const t = wordsIn(locale);
   const name = writtenName(nickname);
-  // The sentence around the name, as the page splits it; without a name, the invitation alone.
-  const [before = '', after = ''] = t('friends.invitationTitle').split('{{name}}').map((part) => part.trim());
+  // The sentence around the name, as the page splits it; without a name, the invitation alone. Chinese sets no space
+  // beside a Chinese name: the words there are `joined`.
+  const words = (part: string, joined = false) => part.split(' ').filter(Boolean)
+    .map((word, index) => ({ word, named: false, joined: joined && index === 0 }));
+  const [before, after] = aroundValue(locale, t('friends.invitationTitle'), 'name', name ?? '');
   const sentence = name
-    ? [...before.split(' ').filter(Boolean).map((word) => ({ word, named: false })), { word: name, named: true }, ...after.split(' ').filter(Boolean).map((word) => ({ word, named: false }))]
-    : t('friends.invitationGeneric').split(' ').map((word) => ({ word, named: false }));
+    ? [...words(before), { word: name, named: true, joined: /\S$/.test(before) }, ...words(after, !after.startsWith(' '))]
+    : words(t('friends.invitationGeneric'));
   const length = sentence.reduce((sum, { word }) => sum + [...word].length + 1, 0);
   const sentenceSize = length > 52 ? 40 : length > 40 ? 46 : 54;
+  const space = sentenceSize * 0.26;
   const initial = invitationInitial(name);
   const initialPath = invitationInitialPath(initial);
   // An initial with no drawing of its own is set in type, when the faces have it.
@@ -54,8 +59,10 @@ export function invitationSocialImage(nickname: string | null, locale: Locale = 
     <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', background: '#F4F5F1', color: '#26372E', padding: '38px 60px', fontFamily: 'Geist' }}>
       <div style={{ display: 'flex', alignItems: 'center', fontSize: 20, color: '#637568', letterSpacing: 1 }}>PEEK</div>
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', width: 1020, height: 160, marginTop: 4, textAlign: 'center', fontWeight: 700, lineHeight: 1.15 }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'center', columnGap: sentenceSize * 0.26, fontSize: sentenceSize }}>
-          {sentence.map(({ word, named }, index) => <span key={index} style={named ? { fontFamily: 'Gelasio', fontStyle: 'italic', fontWeight: 600 } : undefined}>{word}</span>)}
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'center', columnGap: space, fontSize: sentenceSize }}>
+          {sentence.map(({ word, named, joined }, index) => <span key={index} style={{
+            ...(named ? { fontFamily: 'Gelasio', fontStyle: 'italic', fontWeight: 600 } : {}), ...(joined ? { marginLeft: -space } : {}),
+          }}>{word}</span>)}
         </div>
       </div>
       <div style={{ display: 'flex', position: 'relative', width: 360, height: parcelHeight }}>

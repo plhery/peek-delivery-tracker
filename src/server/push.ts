@@ -15,7 +15,7 @@ import { locatePlace } from 'universal-parcel-scraper/places';
 import { CARRIER_CAPABILITIES, type ApiParcelAlertPreset } from '../generated/apiContract';
 import { dayAndTime, firstOfMonth } from '../lib/format';
 import { catalogLanguage, tagLocale, type Locale } from '../lib/locale';
-import { deliveryWallClock, languageTags, translateMessage, withClockTime } from '../lib/messages';
+import { deliveryWallClock, filled, languageTags, translateMessage, withClockTime } from '../lib/messages';
 import { collectByWords } from '../lib/parcelStatus';
 import { ALERT_PRESET_STAGES } from '../lib/notificationPresets';
 import { pickupPoint } from '../lib/pickupPoint';
@@ -643,8 +643,7 @@ function notificationLocale(value: unknown): Locale {
 export function friendNotificationCopy(language: unknown, name: string): { locale: Locale; title: string; body: string } {
   const locale = notificationLocale(language);
   const copy = pushCopy(locale);
-  // A function, so that a nickname with a dollar sign is written as it is.
-  return { locale, title: copy.friend_title!.replace('{{name}}', () => name), body: copy.friend_body! };
+  return { locale, title: filled(locale, copy.friend_title!, { name }), body: copy.friend_body! };
 }
 
 /**
@@ -667,7 +666,7 @@ export function assistantAddedNotificationCopy(
 ): { locale: Locale; title: string; body: string } {
   const { locale, body } = emailAddedNotificationCopy(language, label, carrier);
   const name = notificationText(assistant, 40) || 'AI';
-  return { locale, title: pushCopy(locale).assistant_added_title!.replace('{{name}}', () => name), body };
+  return { locale, title: filled(locale, pushCopy(locale).assistant_added_title!, { name }), body };
 }
 
 /**

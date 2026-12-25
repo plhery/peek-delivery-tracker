@@ -31,7 +31,7 @@ import {
   type MessageKey,
 } from './i18n';
 import { documentLanguage } from './lib/locale';
-import { deliveryWindowOpen, languageTags, translateMessage } from './lib/messages';
+import { aroundValue, deliveryWindowOpen, languageTags, translateMessage } from './lib/messages';
 import { localizedScanWording } from './lib/scanWording';
 
 function TranslationProbe() {
@@ -551,6 +551,21 @@ describe('the little words before a value', () => {
   it('ends a sentence with one full stop after a value that has its own', () => {
     expect(written('es', 'Se entregó ayer a las {{time}}.', { time: '2:10 p. m.' })).toBe('Se entregó ayer a las 2:10 p. m.');
     expect(written('es', 'Se entregó ayer a las {{time}}.', { time: '14:10' })).toBe('Se entregó ayer a las 14:10.');
+  });
+
+  it('reads no value as a placeholder, whichever comes first', () => {
+    const [name, carrier] = ['Gift {{carrier}} $& {{name}}', 'DHL'];
+    for (const values of [{ name, carrier }, { carrier, name }]) {
+      expect(written('en', '{{name}} from {{carrier}}.', values)).toBe('Gift {{carrier}} $& {{name}} from DHL.');
+      expect(written('zh', '{{carrier}} 派送 {{name}}', values)).toBe('DHL 派送 Gift {{carrier}} $& {{name}}');
+    }
+    expect(written('en', '{{name}} at {{time}}', { name: 'Lamp' })).toBe('Lamp at {{time}}');
+  });
+
+  it('gives the words around a value that is drawn on its own', () => {
+    expect(aroundValue('zh', '你的好友 {{name}} 给你发来了邀请', 'name', '小明')).toEqual(['你的好友', '给你发来了邀请']);
+    expect(aroundValue('zh', '你的好友 {{name}} 给你发来了邀请', 'name', 'Anna')).toEqual(['你的好友 ', ' 给你发来了邀请']);
+    expect(aroundValue('fr', 'Le colis de {{name}}', 'name', 'Anna')).toEqual(['Le colis d’', '']);
   });
 });
 

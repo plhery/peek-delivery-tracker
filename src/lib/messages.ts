@@ -58,22 +58,32 @@ function chineseSpaces(message: string, values: Record<string, string | number>)
       space ? meets(name, /\p{Script=Han}$/u) ? `{{${name}}}` : whole : meets(name, /[\p{Script=Latin}\d]$/u) ? `${whole} ` : whole);
 }
 
-/**
- * A message with its values written in, its little words suited to them. A value with a full stop of its own ends the
- * sentence with it: "a la 1:10 p. m.", not "p. m..".
- */
-function filled(locale: Locale, message: string, values: Record<string, string | number>): string {
+/** A message ready for its values: the little words and spaces beside them suited to what they say. */
+function suited(locale: Locale, message: string, values: Record<string, string | number>): string {
   for (const { word, before, written } of LITTLE_WORDS[locale] ?? []) {
     message = message.replace(word, (whole, head: string, name: string) =>
       name in values && before.test(String(values[name])) ? `${head}${written}{{${name}}}` : whole);
   }
-  if (locale === 'zh') message = chineseSpaces(message, values);
-  for (const [name, value] of Object.entries(values)) {
-    const text = String(value);
-    if (text.endsWith('.')) message = message.replaceAll(`{{${name}}}.`, () => text);
-    message = message.replaceAll(`{{${name}}}`, () => text);
-  }
-  return message;
+  return locale === 'zh' ? chineseSpaces(message, values) : message;
+}
+
+/**
+ * A message with its values written in, its little words suited to them. A value with a full stop of its own ends the
+ * sentence with it: "a la 1:10 p. m.", not "p. m..". All in one pass, so that braces in a value stay as they are
+ * written: a reader may name a parcel "Gift {{carrier}}".
+ */
+export function filled(locale: Locale, message: string, values: Record<string, string | number>): string {
+  return suited(locale, message, values).replace(/\{\{(\w+)\}\}(\.?)/g, (whole, name: string, stop: string) => {
+    if (!Object.hasOwn(values, name)) return whole;
+    const text = String(values[name]);
+    return text.endsWith('.') ? text : text + stop;
+  });
+}
+
+/** What a message says before and after one value, suited to it, for a value drawn in a type of its own. */
+export function aroundValue(locale: Locale, message: string, name: string, value: string): [before: string, after: string] {
+  const [before = '', after = ''] = suited(locale, message, { [name]: value }).split(`{{${name}}}`);
+  return [before, after];
 }
 
 /** One message of a language, with its count form and its variables filled in. */

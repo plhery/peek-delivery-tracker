@@ -3,6 +3,7 @@ import { useI18n, type MessageKey } from '../i18n';
 import type { ApiFriendProfile, ApiFriendsActionResponse, ApiFriendsSnapshot } from '../generated/apiContract';
 import { FriendsError, ownFriendCard, type FriendsClient } from '../lib/friends';
 import { previewInvitation, type PendingInvitationState } from '../lib/friendInvites';
+import { aroundValue } from '../lib/messages';
 import type { ParcelWithEvents } from '../types';
 import { ArrivalScreen } from './ArrivalScreen';
 import { FriendProfileForm, FriendsSheet, FriendPostcard, FriendSharingPreview } from './Friends';
@@ -23,7 +24,7 @@ type Props = ComponentProps<typeof SignInScreen> & {
 const emptyParcels: ParcelWithEvents[] = [];
 
 export function FriendInvitation({ invitation, onDismiss, client, parcels = emptyParcels, ...signIn }: Props) {
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
   const appStore = useAppStore();
   const activity = useFriendsActivity();
   const experience = useEntryExperience();
@@ -84,7 +85,7 @@ export function FriendInvitation({ invitation, onDismiss, client, parcels = empt
     document.addEventListener('visibilitychange', load);
     return () => { disposed = true; controller?.abort(); document.removeEventListener('visibilitychange', load); };
   }, [code, client, retry]);
-  const [beforeName, afterName] = t('friends.invitationTitle').split('{{name}}');
+  const [beforeName, afterName] = aroundValue(locale, t('friends.invitationTitle'), 'name', nickname ?? '');
   const title = nickname ? <>{beforeName}<em className="invitation-name">{nickname}</em>{afterName}</> : t('friends.invitationGeneric');
   const failure = !code ? 'friends.inviteUnavailable' : error;
   const notice = failure ? <div className="invitation-notice" role="alert"><p>{t(failure)}</p>{failure !== 'friends.inviteUnavailable' && <button className="text-button" onClick={() => setRetry((value) => value + 1)}>{t('common.retry')}</button>}</div> : !nickname ? <p className="invitation-notice" role="status">{t('auth.loading')}</p> : undefined;

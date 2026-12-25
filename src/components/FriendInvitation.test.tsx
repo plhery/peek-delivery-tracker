@@ -5,6 +5,8 @@ import { usePendingInvitation } from '../lib/friendInvites';
 import { FriendsError, type FriendsClient } from '../lib/friends';
 import type { ApiFriendsSnapshot } from '../generated/apiContract';
 import { SiteProvider } from '../SiteContext';
+import zh from '../../shared/locales/zh.json';
+import { I18nProvider } from '../i18n';
 import { PEEK_SITE, renderOnPeek } from '../test/site';
 import { FriendInvitation } from './FriendInvitation';
 
@@ -208,6 +210,12 @@ it('clears sender information on background and ignores a late preview', async (
   fireEvent(document, new Event('visibilitychange'));
   await act(async () => finish(new Response(JSON.stringify({ previewNickname: 'Paul' }))));
   expect(screen.queryByRole('heading', { name: 'Your friend Paul sent you an invitation' })).toBeNull();
+});
+
+it.each([['小明', '你的好友小明给你发来了邀请'], ['Anna', '你的好友 Anna 给你发来了邀请']])('spaces the Chinese heading by who invites: %s', async (previewNickname, heading) => {
+  vi.mocked(fetch).mockResolvedValue(new Response(JSON.stringify({ previewNickname })));
+  render(<I18nProvider initialLocale="zh" initialMessages={zh}><Harness /></I18nProvider>);
+  expect((await screen.findAllByRole('heading', { level: 1 })).map((title) => title.textContent)).toContain(heading);
 });
 
 it.each([

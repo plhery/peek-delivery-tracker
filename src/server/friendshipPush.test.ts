@@ -30,7 +30,10 @@ describe('friendship receipts', () => {
     expect(payload.native).not.toHaveProperty('parcel_id');
   });
   it('writes a nickname as it is', () => {
-    expect(friendshipNotification({ ...row, locale: 'en', nickname: 'A$&B' }).web.title).toBe('A$&B is in');
+    for (const nickname of ['A$&B', '{{name}}', '{{site}}']) {
+      expect(friendshipNotification({ ...row, locale: 'en', nickname }).web.title).toBe(`${nickname} is in`);
+    }
+    expect(friendshipNotification({ ...row, locale: 'zh', nickname: '小明' }).web.title).toBe('小明已加入');
   });
   it('acknowledges each successful device delivery with its lease', async () => {
     const { service, client, web, native } = fixture([row, { ...row, id: 'native-receipt', subscription_id: null, device_id: 'iphone' }]);

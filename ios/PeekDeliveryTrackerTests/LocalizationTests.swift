@@ -19,6 +19,25 @@ final class LocalizationTests: XCTestCase {
         XCTAssertEqual(localizer.text("status.waitingFor", ["carrier": "Amazon"]), "Waiting for Amazon")
     }
 
+    func testNoValueIsReadAsAPlaceholder() {
+        // A dictionary has no order of its own: several names, so that one filled value after another would show.
+        let values = ["name": "Gift {{carrier}} $1 {{name}}", "carrier": "DHL {{detail}}", "detail": "{{count}}", "count": "2"]
+        XCTAssertEqual(LittleWords.filled("{{name}} from {{carrier}}: {{detail}}, {{count}}.", values, languageCode: "en"),
+                       "Gift {{carrier}} $1 {{name}} from DHL {{detail}}: {{count}}, 2.")
+        XCTAssertEqual(LittleWords.filled("{{name}} at {{time}}", ["name": "Lamp"], languageCode: "en"), "Lamp at {{time}}")
+        XCTAssertEqual(LittleWords.filled("{{a}}{{b}}", ["a": "日", "b": "."], languageCode: "zh"), "日.")
+        XCTAssertEqual(LittleWords.filled("{{time}}. {{b}}", ["time": "1:10 p. m.", "b": "b"], languageCode: "es"), "1:10 p. m. b")
+    }
+
+    func testTheWordsAroundAValueDrawnOnItsOwnSuitIt() {
+        for (value, before, after) in [("小明", "你的好友", "给你发来了邀请"), ("Anna", "你的好友 ", " 给你发来了邀请")] {
+            let around = LittleWords.around("你的好友 {{name}} 给你发来了邀请", "name", value: value, languageCode: "zh")
+            XCTAssertEqual([around.before, around.after], [before, after])
+        }
+        let around = LittleWords.around("Le colis de {{name}}", "name", value: "Anna", languageCode: "fr")
+        XCTAssertEqual([around.before, around.after], ["Le colis d’", ""])
+    }
+
     // The cases of src/i18n.test.tsx, "the little words before a value".
     func testTheLittleWordsSuitTheValueAfterThem() {
         let cases: [(String, String, String, String)] = [

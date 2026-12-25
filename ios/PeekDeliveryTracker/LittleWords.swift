@@ -40,21 +40,38 @@ enum LittleWords {
     }()
 
     /// A message with its values written in, its little words suited to them. A value with a full stop of its own ends
-    /// the sentence with it: "a la 1:10 p. m.", not "p. m..".
+    /// the sentence with it: "a la 1:10 p. m.", not "p. m..". All in one pass, so that braces in a value stay as they are
+    /// written: a reader may name a parcel "Gift {{carrier}}".
     static func filled(_ message: String, _ values: [String: String], languageCode: String) -> String {
         guard !values.isEmpty, message.contains("{{") else { return message }
+        let message = suited(message, values, languageCode: languageCode)
+        var (written, rest) = ("", message[...])
+        while let open = rest.range(of: "{{"), let close = rest[open.upperBound...].range(of: "}}") {
+            let value = values[String(rest[open.upperBound..<close.lowerBound])]
+            written += rest[..<open.lowerBound]
+            written += value ?? String(rest[open.lowerBound..<close.upperBound])
+            rest = rest[close.upperBound...]
+            if value?.hasSuffix(".") == true, rest.hasPrefix(".") { rest = rest.dropFirst() }
+        }
+        return written + rest
+    }
+
+    /// What a message says before and after one value, suited to it, for a value drawn in a type of its own.
+    static func around(_ message: String, _ name: String, value: String, languageCode: String) -> (before: String, after: String) {
+        let message = suited(message, [name: value], languageCode: languageCode)
+        guard let slot = message.range(of: placeholder(name)) else { return (message, "") }
+        return (String(message[..<slot.lowerBound]), String(message[slot.upperBound...]))
+    }
+
+    /// A message ready for its values: the little words and spaces beside them suited to what they say.
+    private static func suited(_ message: String, _ values: [String: String], languageCode: String) -> String {
         var message = message
         for rule in rules[languageCode] ?? [] {
             for (name, value) in values where matches(rule.before, value) {
                 message = replaced(message, rule.word + pattern(name), with: "$1\(rule.written)\(placeholder(name))")
             }
         }
-        if languageCode == "zh" { message = chineseSpaces(message, values) }
-        for (name, value) in values {
-            if value.hasSuffix(".") { message = message.replacingOccurrences(of: placeholder(name) + ".", with: value) }
-            message = message.replacingOccurrences(of: placeholder(name), with: value)
-        }
-        return message
+        return languageCode == "zh" ? chineseSpaces(message, values) : message
     }
 
     /// Chinese sets a space between its characters and Latin letters or digits, and none between two characters,
@@ -105,9 +122,9 @@ enum LittleWords {
     }
 
     private static let startsChinese = expression("^\\p{Script=Han}")
-    private static let endsChinese = expression("\\p{Script=Han}$")
+    private static let endsChinese = expression("\\p{Script=Han}\\z")
     private static let startsLatin = expression("^[\\p{Script=Latin}0-9]")
-    private static let endsLatin = expression("[\\p{Script=Latin}0-9]$")
+    private static let endsLatin = expression("[\\p{Script=Latin}0-9]\\z")
 
     private static func placeholder(_ name: String) -> String { "{{\(name)}}" }
 

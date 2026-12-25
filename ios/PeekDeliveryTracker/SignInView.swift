@@ -1012,13 +1012,13 @@ private struct InvitationHeading: View {
 
     private var sentence: AttributedString {
         guard let nickname else { return AttributedString(localizer.text("friends.invitationGeneric")) }
-        let template = localizer.text("friends.invitationTitle")
-        guard let slot = template.range(of: "{{name}}") else { return AttributedString(template) }
-        var text = AttributedString(String(template[..<slot.lowerBound]))
+        let around = LittleWords.around(
+            localizer.text("friends.invitationTitle"), "name", value: nickname, languageCode: localizer.language.rawValue)
+        var text = AttributedString(around.before)
         var name = AttributedString(nickname)
         name.font = .system(.title, design: .serif, weight: .semibold).italic()
         text.append(name)
-        text.append(AttributedString(String(template[slot.upperBound...])))
+        text.append(AttributedString(around.after))
         return text
     }
 

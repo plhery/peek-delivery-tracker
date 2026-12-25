@@ -1181,7 +1181,9 @@ function placedEvents(row: JsonObject, events: readonly JsonObject[], copyScans:
     return line ? [[String(id), line]] : [];
   }));
   // Of the rows left, the announcements of a parcel nobody has yet are shown as the newest, whoever tells them, and a scan as the one its carrier moves it on with.
-  const later = laterLeads(events.filter((event) => !steps.has(String(event.id))).sort(newestFirst), heldRows(stored), stored.carrier);
+  // Two of one instant go in the apps' order (`sortEventsDesc`): the database gives them in any.
+  const later = laterLeads(events.filter((event) => !steps.has(String(event.id)))
+    .sort((left, right) => newestFirst(left, right) || String(right.id).localeCompare(String(left.id))), heldRows(stored), stored.carrier);
   const under = new Set([...steps.keys(), ...later.keys()]);
   const latest = latestNotice(events, under, new Set(relays.keys()));
   row = latest ? { ...row, latest_notice: latest } : row;

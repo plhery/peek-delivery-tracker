@@ -120,6 +120,12 @@ describe('a parcel announced more than once before anyone has it', () => {
     expect(rows[1]!.description).toBe('Order placed');
   });
 
+  it('shows the one of two at one instant that the apps list first, in whichever order the rows are read', () => {
+    const one: Row = ['one', '14:20:00', 'registered', 'Order placed', { provider_event_id: 'aliexpress:one' }];
+    const two: Row = ['two', '14:20:00', 'registered', 'Shipment information received', { provider_event_id: 'yunexpress:two' }];
+    expect([under([one, two]), under([two, one])]).toEqual([{ one: 'two', two: null }, { one: 'two', two: null }]);
+  });
+
   it('announces each and marks the parcel\'s news as the later arrives', () => {
     const stored = (row: Row, stored_at: string): Row => [row[0], row[1], row[2], row[3], { ...row[4], stored_at }];
     expect(parcel([stored(booked, '2026-12-18T09:00:00Z'), stored(told, '2026-12-20T15:00:00Z')]).news_at).toBe('2026-12-20T15:00:00Z');

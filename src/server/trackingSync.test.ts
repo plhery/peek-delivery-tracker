@@ -13994,6 +13994,25 @@ describe('a carrier\'s scan a release reads on another clock', () => {
     await service.syncPackage(load(store));
     expect(rows(store)).toEqual([{ ...stored, occurred_at: eventTimestamp('2026-11-06T08:42:39-05:00', 'UTC'), time: '2026-11-06T08:42:39-05:00' }, label]);
   });
+
+  it('keeps the rows of scans moved together to a later hour, however fresh the newest was when it was stored', async () => {
+    const store = eventStore();
+    const words = ['Held for documents', 'Flight arrived', 'Flight departed'];
+    const answer = (...times: string[]): CarrierResult => ({ status: 'in_transit', current_stage: 'in_transit', last_update: times[0]!,
+      last_status_text: words[0]!, events: times.map((time, index) => ({ time, stage: 'in_transit', description: words[index]!, location: 'EXAMPLE TOWN, US' })) });
+    const adapter = { fetch: vi.fn().mockResolvedValueOnce(answer('2026-11-06T07:40:00Z', '2026-11-04T09:20:00Z', '2026-11-04T01:00:00Z'))
+      .mockResolvedValue(answer('2026-11-06T15:40:00Z', '2026-11-04T17:20:00Z', '2026-11-04T09:00:00Z')) };
+    let now = new Date('2026-11-06T08:00:00Z');
+    const service = new TrackingSyncService(store.client as unknown as SupabaseServiceClient, adapter, null, () => now);
+    await service.syncPackage(load(store));
+    [...store.rows.values()].forEach((row) => { row.created_at = '2026-11-06T08:00:00Z'; });
+    const stored = [...store.rows.keys()];
+    for (const at of ['2026-11-06T13:00:00Z', '2026-11-06T16:00:00Z', '2026-11-06T19:00:00Z']) {
+      now = new Date(at);
+      await service.syncPackage(load(store));
+      expect([...store.rows.keys()]).toEqual(stored);
+    }
+  });
 });
 
 describe('reworded DPD scans', () => {

@@ -1204,6 +1204,50 @@ describe('a scan a release reads on another clock', () => {
     expect(rezonedScans([{ ...town, location: 'OTHER TOWN, US' }], [beijing], 'huaya-express').size).toBe(0);
   });
 
+  it('takes over the rows of two scans or more a release moved by as many hours', () => {
+    // PostNord's scans in China, read in UTC from Swedish clocks, then on China's (synthetic times).
+    const china = (time: string, id: string, description: string, extra: JsonObject = {}) =>
+      at(time, `postnord:${id}`, { description, location: 'China', raw_data: { time, provider_code: 'STOPPED' }, ...extra });
+    const stored = [china('2026-11-04T06:15:00Z', 'held', 'Import documents are missing'),
+      china('2026-11-03T10:40:00Z', 'customs', 'The shipment item is being customs cleared', { stage: 'customs' }),
+      china('2026-11-02T18:25:00Z', 'arrived', 'The shipment item has arrived at the country of destination')];
+    const read = [china('2026-11-04T07:15:00+08:00', 'held-again', 'Import documents are missing'),
+      china('2026-11-03T11:40:00+08:00', 'customs-again', 'The shipment item is being customs cleared', { stage: 'customs' }),
+      china('2026-11-02T19:25:00+08:00', 'arrived-again', 'The shipment item has arrived at the country of destination')];
+    expect([...rezonedScans(read, stored, 'postnord')]).toEqual([['postnord:held-again', 'postnord:held'],
+      ['postnord:customs-again', 'postnord:customs'], ['postnord:arrived-again', 'postnord:arrived']]);
+    // The same label on both, as a system that writes its own clock leaves them.
+    const relabelled = read.map((scan) => ({ ...scan, raw_data: { ...scan.raw_data, time: new Date(scan.occurred_at).toISOString() } }));
+    expect(rezonedScans(relabelled, stored, 'postnord').size).toBe(3);
+    // One alone, a row the answer still lists, another shift each, other places or codes, days alone: scans of their own.
+    expect(rezonedScans(read.slice(0, 1), stored, 'postnord').size).toBe(0);
+    expect(rezonedScans([...read.slice(0, 2), stored[0]!], stored, 'postnord').size).toBe(0);
+    expect(rezonedScans([read[0]!, china('2026-11-03T12:40:00+08:00', 'customs-again', 'The shipment item is being customs cleared', { stage: 'customs' })],
+      stored, 'postnord').size).toBe(0);
+    expect(rezonedScans(read.map((scan) => ({ ...scan, location: 'Hong Kong' })), stored, 'postnord').size).toBe(0);
+    expect(rezonedScans(read.map((scan) => ({ ...scan, raw_data: { ...scan.raw_data, provider_code: 'EN_ROUTE' } })), stored, 'postnord').size).toBe(0);
+    // Once one is past when its row was first stored, all keep their rows' times, so the next check finds them together.
+    const held = new Map<string, string>();
+    const early = stored.map((row) => ({ ...row, created_at: '2026-11-04T06:20:00Z' }));
+    const later = [china('2026-11-04T22:15:00+08:00', 'held-later', 'Import documents are missing'),
+      china('2026-11-04T02:40:00+08:00', 'customs-later', 'The shipment item is being customs cleared', { stage: 'customs' })];
+    expect(rezonedScans(later, early, 'postnord', new Map(), held).size).toBe(2);
+    expect([...held]).toEqual([['postnord:held-later', 'postnord:held'], ['postnord:customs-later', 'postnord:customs']]);
+  });
+
+  it('leaves a later scan told in two languages at one instant', () => {
+    const told = (time: string, id: string, description: string) => at(time, `jrt:${id}`, { description, location: 'Guangzhou, CN' });
+    const both = (time: string, id: string) => [told(time, `${id}-en`, 'On the way'), told(time, `${id}-zh`, '途中')];
+    expect(rezonedScans(both('2026-11-05T15:40:00+08:00', 'later'), both('2026-11-05T10:10:00+08:00', 'earlier'), 'jrt').size).toBe(0);
+  });
+
+  it('leaves the scans of a carrier that tells one step each day in the same words', () => {
+    const step = (time: string, id: string) => at(time, `usps:${id}`, { description: 'In Transit to Next Facility', location: null });
+    // The answer lists the latest two steps; whole hours lie between some of the four, never the same twice.
+    expect(rezonedScans([step('2026-11-05T09:10:00-05:00', 'a'), step('2026-11-05T21:10:00-05:00', 'b')],
+      [step('2026-11-05T00:10:00-05:00', 'c'), step('2026-11-05T02:10:00-05:00', 'd')], 'usps').size).toBe(0);
+  });
+
   it('matches one to one', () => {
     const twin = at('2026-11-06T08:42:39-06:00', 'huaya-express:twin');
     expect(rezonedScans([town, twin], [beijing], 'huaya-express').size).toBe(0);

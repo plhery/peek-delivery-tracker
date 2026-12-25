@@ -27,7 +27,8 @@
  *   its wall clock under another offset with the same wording, place and
  *   stage, takes over the row stored under the old offset (`rezonedScans`),
  *   as does one a release also gave or dropped the place of, or moved a
- *   whole number of quarter hours, up to three hours (`rereadClock`).
+ *   whole number of quarter hours, up to three hours (`rereadClock`), or up
+ *   to 14 h where it moved two scans or more by as much (`shiftedTogether`).
  *   A scan of one code its carrier tells with its place in one answer and
  *   without it in another, in the same minute of the wall clock, is one row,
  *   the one with the place (`placelessScans`).
@@ -1399,7 +1400,7 @@ export function supersededSnapshots(
  * (`sameWallClock`), and no scan of the answer carries it. Whatever the source's policy: a scan
  * whose only change is its offset is the one stored, and a row of its own would announce it again.
  * A release that also gave or dropped the scan's place, or read its wall clock as well, is matched
- * too (`rereadClock`). So is a row filed under no carrier that names no provider (`heldByCarrier`): the carrier's own
+ * too (`rereadClock`), and one of several it moved alike (`shiftedTogether`). So is a row filed under no carrier that names no provider (`heldByCarrier`): the carrier's own
  * scan, stored before the parcel had its carrier. Scans and rows another rule matched, observations and a provider's
  * or the app's rows are left out, and the match is one to one. With `held`, a scan dated past when the row was first
  * stored keeps the row's time (`withHeldClocks`).
@@ -1421,7 +1422,42 @@ export function rezonedScans(
   const rows = stored.filter((row) => (own(row) || unnamed(row)) && !listed.has(identity(row)));
   matchLeft(rezoned, new Map([[0, scans]]), new Map([[0, rows]]),
     (scan, row) => stageOf(scan) === stageOf(row) && (sameWallClock(scan, row) || rereadClock(scan, row)), held);
+  shiftedTogether(rezoned, scans, rows, held);
   return rezoned;
+}
+
+/**
+ * Adds to `rezoned` the scans left that stand the same whole number of quarter hours, up to 14 h, from a row left in
+ * their very wording, place and stage, when there are two or more: a release read the carrier on another clock
+ * (PostNord's scans in China, seven hours early). One scan alone can be the carrier's next in the same words, and so can
+ * one it tells in two languages at the same instant (JRT's), which count once. Of two rows a scan could take over so, or
+ * two scans a row, the shift more scans show wins, and neither when as many do. Once one scan of a shift is past its
+ * row's first storing, `held` keeps the whole shift at its rows' times: the scan held back would stand alone at the next
+ * check, and be stored as another one.
+ */
+function shiftedTogether(rezoned: Map<string, string>, scans: readonly JsonObject[], rows: readonly JsonObject[], held?: Map<string, string>): void {
+  const taken = new Set(rezoned.values());
+  const clocked = (row: JsonObject) => !dayAlone(row) && labelledTime(row) !== null;
+  const pairs = scans.filter((scan) => !rezoned.has(identity(scan)) && clocked(scan) && wordingOf(scan) !== '').flatMap((scan) => rows
+    .filter((row) => !taken.has(identity(row)) && clocked(row) && stageOf(scan) === stageOf(row) && wordingOf(scan) === wordingOf(row)
+      && placeOf(scan) === placeOf(row) && codesAgree(scan, row) && zoneApart(instantOf(scan), instantOf(row)))
+    .map((row) => ({ scan, row, quarters: Math.round((instantOf(scan) - instantOf(row)) / QUARTER_HOUR_MS) })));
+  const instants = new Map<number, Set<number>>();
+  for (const { scan, quarters } of pairs) instants.set(quarters, (instants.get(quarters) ?? new Set()).add(instantOf(scan)));
+  // How many scans moved as far as each pair a scan or a row stands in.
+  const moved = new Map<JsonObject, number[]>();
+  for (const { scan, row, quarters } of pairs) {
+    for (const one of [scan, row]) moved.set(one, [...moved.get(one) ?? [], instants.get(quarters)!.size]);
+  }
+  const won = pairs.filter(({ scan, row, quarters }) => {
+    const alike = instants.get(quarters)!.size;
+    return alike >= 2 && [scan, row].every((one) => moved.get(one)!.filter((other) => other >= alike).length === 1);
+  });
+  const past = new Set(won.filter(({ scan, row }) => pastFirstStored(scan, row)).map(({ quarters }) => quarters));
+  for (const { scan, row, quarters } of won) {
+    rezoned.set(identity(scan), identity(row));
+    if (held && past.has(quarters)) held.set(identity(scan), identity(row));
+  }
 }
 
 /**
@@ -1430,7 +1466,8 @@ export function rezonedScans(
  * Post's scans read on the place's zone, then on the carrier's without the place), or where one names more of it than
  * the other (JCEX's flight arrival "US", on New York's clock, then "Chicago, US", on Chicago's), or at the same place a whole number
  * of quarter hours apart, up to three hours, where a release misread the offset it turned the wall clock with (JRT's
- * partner departure, read on Beijing time an hour early, then on the town's zone). Further apart, it is another scan.
+ * partner departure, read on Beijing time an hour early, then on the town's zone). Further apart, it is another scan,
+ * unless others moved with it (`shiftedTogether`).
  */
 function rereadClock(scan: JsonObject, row: JsonObject): boolean {
   const shown = labelledTime(scan);

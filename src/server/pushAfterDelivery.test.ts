@@ -116,6 +116,20 @@ describe('a scan dated after the end the server keeps the parcel at', () => {
     expect((await told([round, delivery, back, off], ['off'])).sent).toEqual([]);
   });
 
+  it('is news when the earlier carrier\'s copy of it tells a problem, as the page heads with it', async () => {
+    const hub: Scan = { ...closing, id: 'hub', at: '2026-11-05T12:35:20Z', stored: '2026-11-05T12:40:00Z' };
+    const copy: Scan = { ...hub, id: 'copy', stage: 'exception' };
+    const handedOver = (...rows: (Scan & { by?: string })[]) => vi.mocked(SupabaseServiceClient.prototype.relayScans).mockResolvedValue([{
+      id: 'pkg', carrier: 'india-post', carrier_data: { original_carrier: 'india-post', active_tracking_carrier: 'royal-mail' },
+      tracking_events: rows.map(({ id, stage, at, stored, by = 'royal-mail' }) => ({ id, stage, occurred_at: at, created_at: stored, provider_event_id: `${by}:${id}` })),
+    }]);
+    handedOver(round, delivery, hub, { ...copy, by: 'india-post' });
+    expect((await told([round, delivery, hub, copy], ['hub', 'copy'])).sent).toEqual(['copy: Needs attention']);
+    // A copy that tells the scan's own step is no more news than the scan.
+    handedOver(round, delivery, hub, { ...copy, stage: 'in_transit', by: 'india-post' });
+    expect((await told([round, delivery, hub, { ...copy, stage: 'in_transit' }], ['hub', 'copy'])).sent).toEqual([]);
+  });
+
   it('is news when it is the next day\'s round, over a hub\'s scan too', async () => {
     const before: Scan = { ...delivery, at: '2026-11-04T10:40:00Z', stored: '2026-11-04T10:45:00Z' };
     const hub: Scan = { ...closing, id: 'hub', at: '2026-11-04T19:05:00Z', stored: '2026-11-04T19:10:00Z' };

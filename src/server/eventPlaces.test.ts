@@ -1979,6 +1979,31 @@ it('lists a scan dated after the end the server keeps the parcel at without its 
   expect(withoutEventSources({ id: 'parcel', saved_stage: 'delivered', tracking_events: [] })).not.toHaveProperty('saved_stage');
 });
 
+it('counts the scans after a delivery as the steps its page lists, a scan told twice once', () => {
+  const at = (id: string, carrier: string, stage: string, occurredAt: string, extra: Record<string, unknown> = {}) => ({
+    ...event(id, null, occurredAt), provider_event_id: `${carrier}:${id}`, stage, description: `Fixture ${id}`, stored_at: '2026-12-15T14:31:07+00:00', ...extra,
+  });
+  const door = at('door', 'la-poste', 'delivered', '2026-12-14T09:00:12Z');
+  const hub = at('hub', 'la-poste', 'in_transit', '2026-12-14T19:18:20Z');
+  const depot = at('depot', 'la-poste', 'in_transit', '2026-12-15T06:40:31Z');
+  const stages = (...tracking_events: object[]) => Object.fromEntries((withEventPlaces({ id: 'parcel', carrier: 'india-post', saved_stage: 'delivered',
+    carrier_data: { original_carrier: 'india-post', active_tracking_carrier: 'la-poste' }, tracking_events }) as { tracking_events: Array<Record<string, unknown>> })
+    .tracking_events.map((row) => [row.id, row.relay_of ? `${String(row.stage)} under ${String(row.relay_of)}` : row.stage]));
+  // The earlier carrier tells both scans too: four rows of two steps.
+  const copies = [at('hub-copy', 'india-post', 'in_transit', '2026-12-14T19:18:00Z'), at('depot-copy', 'india-post', 'in_transit', '2026-12-15T06:40:00Z')];
+  expect(stages(door, hub, depot, ...copies)).toEqual({
+    door: 'delivered', hub: 'pending', 'hub-copy': 'pending under hub', depot: 'pending', 'depot-copy': 'pending under depot',
+  });
+  // Three steps are a trip that goes on, and so is a return only the copy tells of.
+  expect(stages(door, hub, depot, at('out', 'la-poste', 'in_transit', '2026-12-15T09:05:44Z'))).toMatchObject({ out: 'in_transit' });
+  expect(stages(door, hub, { ...copies[0]!, return_state: 'under_way' })).toMatchObject({ hub: 'in_transit' });
+  // So is a problem only the copy tells, at the scan's own second: the page heads with it.
+  expect(stages(door, hub, { ...copies[0]!, stage: 'exception', occurred_at: hub.occurred_at })).toMatchObject({ hub: 'in_transit under hub-copy', 'hub-copy': 'exception' });
+  // The earlier carrier's copy of the delivery on a clock thirteen hours ahead is no delivery after the hub's scan.
+  expect(stages(door, hub, at('door-copy', 'india-post', 'delivered', '2026-12-14T22:00:12Z', { description: 'Fixture door' })))
+    .toEqual({ door: 'delivered', hub: 'pending', 'door-copy': 'delivered under door' });
+});
+
 it('shows a scan and the stage its check\'s summary gave in its words as one step, at the scan\'s time', () => {
   const at = (id: string, stage: string, occurredAt: string, extra: Record<string, unknown> = {}) => ({
     ...event(id, null, occurredAt), provider_event_id: `shouwu:${id}`, stage, description: 'Nobody home, new round tomorrow',

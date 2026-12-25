@@ -313,13 +313,44 @@ function withStoredStage(row: JsonObject, shown: JsonObject[]): JsonObject[] {
 /**
  * The scans dated after the end the server keeps the parcel at (`keptEnd`) without their stage, in their own words: the
  * journal lists them, and no app takes one for the parcel's current step. One without words has nothing left to say.
+ * They are counted as the steps a notification reads (`pageScans`, push.ts): a row of a scan told twice, or a notice,
+ * is part of the step it is shown under, and loses its stage with it.
  */
 function withoutLateStages(row: JsonObject, shown: JsonObject[]): JsonObject[] {
+  const saved = savedStage(row);
   const scans = shown.filter((event) => !isOwnRow(event) && event.stage !== 'pending').sort(newestFirst);
-  const end = keptEnd(scans, savedStage(row));
+  const first = scans.map((scan) => scan.stage).lastIndexOf(saved);
+  if (!SETTLED_STAGES.has(String(saved)) || !scans.slice(0, Math.max(first, 0)).some((scan) => scan.stage !== saved)) return shown;
+  const copies = relayCopies({ ...row, tracking_events: shown });
+  const under = new Map([...providerTwins(shown, new Set([...copies.keys(), ...copies.values()])), ...stageNotices(shown.map(noticeScan)), ...copies]);
+  const stepOf = (event: JsonObject) => topRow(under, String(event.id));
+  const rowsOf = new Map<string, JsonObject[]>();
+  for (const scan of scans) rowsOf.set(stepOf(scan), [...rowsOf.get(stepOf(scan)) ?? [], scan]);
+  // What only a row under a scan says is its step's news too: a return, or a problem (`copyTellsProblem`).
+  const steps = scans.filter((scan) => stepOf(scan) === String(scan.id)).map((scan): JsonObject => {
+    const rows = rowsOf.get(String(scan.id))!;
+    return { ...scan, stage: rows.find((row) => copyTellsProblem(row, scan))?.stage ?? scan.stage,
+      [RETURN_STATE]: scan[RETURN_STATE] ?? rows.find((row) => row[RETURN_STATE])?.[RETURN_STATE] };
+  });
+  const end = keptEnd(steps, saved);
   if (!end) return shown;
-  const late = new Set(scans.slice(0, scans.indexOf(end)));
-  return shown.flatMap((event) => !late.has(event) ? [event] : worded(event) ? [{ ...event, stage: 'pending' }] : []);
+  const at = steps.indexOf(end);
+  const [late, before] = [steps.slice(0, at), steps.slice(at)].map((some) => new Set(some.map((step) => String(step.id))));
+  // A row under one without a stage is no step, and is late by its own time.
+  const past = new Set(scans.slice(0, scans.findIndex((scan) => String(scan.id) === String(end.id))));
+  const isLate = (event: JsonObject) => late!.has(stepOf(event)) || (past.has(event) && !before!.has(stepOf(event)));
+  return shown.flatMap((event) => event.stage === 'pending' || !isLate(event) ? [event] : worded(event) ? [{ ...event, stage: 'pending' }] : []);
+}
+
+/** The row a row is shown under at the end of `under`, which names the one above each: itself when nothing is above it. */
+function topRow(under: ReadonlyMap<string, string>, id: string): string {
+  const seen = new Set<string>();
+  let at = id;
+  while (under.has(at) && !seen.has(at)) {
+    seen.add(at);
+    at = under.get(at)!;
+  }
+  return at;
 }
 
 /**
@@ -580,18 +611,9 @@ function relayLeads(events: readonly JsonObject[], relays: Map<string, string>, 
     || handOver(copy, scan, current) || handedOn(copy, scan));
   // A scan told by several rows, or by a row that is itself told again, is one step: the first of its copies that leads
   // is on top and every other row of it goes under that one, as the apps show one row under another and no further.
-  const top = (id: string) => {
-    const seen = new Set<string>();
-    let at = id;
-    while (relays.has(at) && !seen.has(at)) {
-      seen.add(at);
-      at = relays.get(at)!;
-    }
-    return at;
-  };
   const steps = new Map<string, string[]>();
   for (const copy of relays.keys()) {
-    const scan = top(copy);
+    const scan = topRow(relays, copy);
     if (scan !== copy) steps.set(scan, [...steps.get(scan) ?? [], copy]);
   }
   const shown = new Map<string, string>();

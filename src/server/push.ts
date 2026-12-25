@@ -1221,13 +1221,17 @@ function wayBackWords(recent: RecentScans, scansOf: ReturnType<typeof pageScans>
 
 /**
  * A parcel's steps as its page reads them (`pageScans`), newest first, up to `now` or to the scan told when that one is
- * dated later: without the app's own and the pending ones, with the place of the scan told among them.
+ * dated later: without the app's own and the pending ones, each with what a row under it says of a return or of a problem
+ * (`copyTellsProblem`), and with the place of the scan told among them.
  */
 function pageSteps(scansOf: ReturnType<typeof pageScans>, now: number) {
   return (told: JsonObject): { steps: RecentScan[]; index: number } => {
-    const { listed, shownAs } = scansOf(stringField(told, 'package_id'));
+    const { listed, relays, shownAs } = scansOf(stringField(told, 'package_id'));
     const until = Math.max(now, Date.parse(stringField(told, 'occurred_at')) || 0);
-    const steps = sortEventsDesc(listed.filter((scan) => scan.stage !== 'pending' && scan.source !== 'app' && Date.parse(scan.occurredAt) <= until));
+    const problem = (scan: RecentScan) => relays.get(scan.id)
+      ?.find((row) => copyTellsProblem({ stage: row.stage, stage_source: row.stageSource }, { stage: scan.stage }))?.stage;
+    const steps = sortEventsDesc(withRelayStates(listed, relays).map((scan) => ({ ...scan, stage: problem(scan) ?? scan.stage }))
+      .filter((scan) => scan.stage !== 'pending' && scan.source !== 'app' && Date.parse(scan.occurredAt) <= until));
     const id = shownAs(stringField(told, 'event_id'));
     return { steps, index: steps.findIndex((scan) => scan.id === id) };
   };

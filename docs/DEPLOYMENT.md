@@ -203,8 +203,8 @@ with a warning that names it. When that was the only failure in the Android or i
 run's third attempt, while it is still the workflow's newest run on `main`.
 Documentation skips application tests. SQL changes run migration tests; iPhone and Android
 changes run their app's tests, and the data files and widget sample the Android app copies
-from the iPhone app run both; web changes run web checks, unit tests, browser journeys and the
-image build. Dependencies and shared client data run web, iPhone and Android tests. Scraper
+from the iPhone app run both; web changes run web checks, unit and server tests, browser journeys
+and the image build. Dependencies and shared client data run web, iPhone and Android tests. Scraper
 updates keep browser journeys because the package supplies browser code too.
 
 Runs on `main` go one at a time, in CI and in the native apps' workflows; of the pushes that

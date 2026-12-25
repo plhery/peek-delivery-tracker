@@ -282,6 +282,23 @@ it('re-runs a native run on main whose failed jobs never got a runner', () => {
   assert.match(workflow, /grep -q '\^ran ' failed\.txt[\s\S]*exit 0[\s\S]*gh run rerun "\$RUN" --failed/);
 });
 
+// Each suite runs once, wherever its job is.
+it('runs every web suite', () => {
+  const runs = Object.values(load(read('.github/workflows/ci.yml')).jobs).flatMap(({ steps }) => steps.map(({ run }) => run));
+  for (const suite of ['lint', 'typecheck', 'test:scripts', 'test:contract', 'test:dev', 'test:coverage', 'test:coverage:server', 'test:deployment', 'test:pwa']) {
+    assert.equal(runs.filter((run) => run === `npm run ${suite}`).length, 1, suite);
+  }
+});
+
+// The browser journeys' builds leave the types to the checks job, whose own build and the image's read them too.
+it('type-checks every commit, and leaves the types out of the browser journeys\' builds alone', () => {
+  const { jobs } = load(read('.github/workflows/ci.yml'));
+  const unread = Object.entries(jobs).flatMap(([id, { steps }]) => steps.filter((step) => step.env?.BUILD_WITHOUT_TYPES).map(() => id));
+  assert.deepEqual(unread, ['browser']);
+  assert.ok(jobs.checks.steps.some((step) => step.run === 'npm run typecheck'));
+  assert.doesNotMatch(read('Dockerfile'), /BUILD_WITHOUT_TYPES/);
+});
+
 // An outage of the audit endpoint skips the audit; a vulnerability still fails the job.
 it('audits the production dependencies through the script that tells the two apart', () => {
   const ci = read('.github/workflows/ci.yml');
@@ -294,9 +311,10 @@ it('hands a tested commit on main to the Deploy workflow, which alone deploys', 
   const ci = read('.github/workflows/ci.yml');
   const handoff = job(ci, 'deploy');
   assert.match(handoff, new RegExp(`\n {4}name: ${HANDOFF_JOB}\n`));
-  for (const need of ['changes.result', 'checks.result', 'unit.result', 'browser.result', 'image.result', 'migrations.result']) {
-    assert.ok(handoff.includes(`needs.${need}`), need);
-  }
+  // Every job of the workflow, so that one added or split off is waited for, and one that failed deploys nothing.
+  const { deploy, ...tests } = load(ci).jobs;
+  assert.deepEqual(deploy.needs, Object.keys(tests));
+  for (const id of Object.keys(tests)) assert.ok(deploy.if.includes(`needs.${id}.result == 'success'`), id);
   assert.match(handoff, /github\.ref == 'refs\/heads\/main'/);
   assert.match(handoff, /\n {4}permissions:\n {6}contents: read\n {6}actions: write\n {4}steps:/);
   assert.match(handoff, /gh workflow run deploy\.yml --repo "\$GITHUB_REPOSITORY" --ref main -f commit="\$GITHUB_SHA" && break/);

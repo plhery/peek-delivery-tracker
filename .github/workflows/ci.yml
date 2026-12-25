@@ -28,6 +28,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
+          # The history's commits and file names, which the choice reads, without the files' earlier contents.
+          filter: blob:none
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
         with:
           node-version: 26
@@ -55,13 +57,28 @@ jobs:
       - run: npm run test:scripts
       - run: npm run test:contract
       - run: npm run test:dev
-      - run: npm run test:coverage:server
       - run: npm run build
       - run: npm run test:deployment
       - run: npm run test:pwa
       # A vulnerability fails the job. An audit endpoint that keeps failing skips the audit
       # with a warning (scripts/npm-audit.mjs).
       - run: node scripts/npm-audit.mjs --omit=dev
+
+  # A job of its own: among the checks above, these tests made the whole run half as long again.
+  server:
+    name: Server tests
+    needs: changes
+    if: needs.changes.outputs.web == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: npm run test:coverage:server
 
   unit:
     name: Unit tests
@@ -148,6 +165,8 @@ jobs:
       - run: npm run build
         env:
           NEXT_PUBLIC_USE_API: 'false'
+          # The checks job type-checks the same commit.
+          BUILD_WITHOUT_TYPES: 'true'
       - run: npm run test:e2e -- --shard=${{ matrix.shard }}/8
 
   # Builds the container while the tests run. On main, where the instance's public build
@@ -243,11 +262,11 @@ jobs:
       ${{ always() && !cancelled()
         && github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true'
         && needs.changes.result == 'success' && needs.changes.outputs.web == 'true'
-        && needs.checks.result == 'success' && needs.unit.result == 'success'
+        && needs.checks.result == 'success' && needs.server.result == 'success' && needs.unit.result == 'success'
         && needs.browser.result == 'success' && needs.image.result == 'success'
         && (needs.migrations.result == 'success'
           || (needs.changes.outputs.migrations == 'false' && needs.migrations.result == 'skipped')) }}
-    needs: [changes, checks, unit, migrations, browser, image]
+    needs: [changes, checks, server, unit, migrations, browser, image]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

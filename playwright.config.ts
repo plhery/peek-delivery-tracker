@@ -17,8 +17,9 @@ export default defineConfig({
   use: {
     baseURL,
     browserName: 'chromium',
-    screenshot: 'only-on-failure',
-    trace: 'retain-on-failure',
+    // CI keeps neither, and recording every test's trace took its runners as much work as the tests.
+    screenshot: process.env.CI ? 'off' : 'only-on-failure',
+    trace: process.env.CI ? 'off' : 'retain-on-failure',
   },
   projects: [
     {

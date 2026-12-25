@@ -259,8 +259,8 @@ describe('deployment gating', () => {
     github: { event_name: 'push', ref: 'refs/heads/main' }, vars: { DEPLOY_ENABLED: 'true' },
     needs: {
       changes: { result: 'success', outputs: { web: 'true', migrations: 'false' } },
-      checks: { result: 'success' }, unit: { result: 'success' }, browser: { result: 'success' },
-      image: { result: 'success' }, migrations: { result: 'skipped' }, ...overrides,
+      checks: { result: 'success' }, server: { result: 'success' }, unit: { result: 'success' },
+      browser: { result: 'success' }, image: { result: 'success' }, migrations: { result: 'skipped' }, ...overrides,
     },
   });
 
@@ -272,11 +272,11 @@ describe('deployment gating', () => {
   });
 
   it('blocks failed or canceled checks and selected suites that were skipped', () => {
-    for (const suite of ['changes', 'checks', 'unit', 'browser', 'image', 'migrations']) {
+    for (const suite of ['changes', 'checks', 'server', 'unit', 'browser', 'image', 'migrations']) {
       for (const result of ['failure', 'cancelled']) assert.equal(allowed({ [suite]: { result } }), false);
     }
     assert.equal(allowed({ changes: { result: 'success', outputs: { web: 'true', migrations: 'true' } } }), false);
-    assert.equal(allowed({ browser: { result: 'skipped' } }), false);
+    for (const suite of ['server', 'browser']) assert.equal(allowed({ [suite]: { result: 'skipped' } }), false);
     assert.equal(allowed({}, true), false);
     assert.equal(allowed({ changes: { result: 'success', outputs: { web: 'false', migrations: 'false' } } }), false);
   });
